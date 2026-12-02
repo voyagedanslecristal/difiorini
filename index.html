@@ -25,9 +25,14 @@
     .light-card{background:rgba(250,248,245,0.72)!important;box-shadow:0 24px 80px rgba(120,100,80,0.15)!important;}
     .light-card h2,.light-card h3{color:#2c2622!important;}
     .light-card p,.light-card span,.light-card a{color:#58504a!important;}
+    .nav-logo{color:#eee8d8!important;transition:font-size .4s ease;}
+    .nav-left,.nav-right{transition:opacity .4s ease,visibility .4s ease;}
+    nav.nav-scrolled .nav-left,nav.nav-scrolled .nav-right{opacity:0;visibility:hidden;pointer-events:none;}
     @media (max-width: 720px){
-      nav.glass-nav{display:flex!important;flex-wrap:wrap;justify-content:center;align-items:center;height:auto!important;padding:10px 12px 8px!important;row-gap:2px;column-gap:20px;}
-      .nav-logo{order:-1;flex:0 0 100%;padding:0 0 4px!important;font-size:22px!important;text-align:center;}
+      nav.nav-scrolled .nav-left,nav.nav-scrolled .nav-right{display:none!important;}
+      nav.nav-scrolled .nav-logo{padding-bottom:0!important;}
+      nav.glass-nav{display:flex!important;flex-wrap:wrap;justify-content:center;align-items:center;height:auto!important;padding:18px 12px 14px!important;row-gap:16px;column-gap:20px;}
+      .nav-logo{order:-1;flex:0 0 100%;padding:0 0 6px!important;font-size:34px!important;text-align:center;}
       .nav-left,.nav-right{gap:18px!important;justify-content:center!important;}
       .nav-left button,.nav-right button{letter-spacing:2px!important;font-size:10px!important;}
       .nav-lang{margin-left:4px!important;gap:8px!important;}
@@ -451,8 +456,14 @@ function Hr({ w = 44, s = {} }) { return <div style={{ width: w, height: "0.5px"
 
 function Nav({ current, onChange, lang, setLang }) {
   const tr = useT();
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const f = () => setScrolled(window.scrollY > 40);
+    f(); window.addEventListener("scroll", f, { passive: true });
+    return () => window.removeEventListener("scroll", f);
+  }, []);
   return (
-    <nav className="glass-nav" style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 100, display: "grid", gridTemplateColumns: "1fr auto 1fr", alignItems: "center", padding: "0 48px", height: "72px" }}>
+    <nav className={"glass-nav" + (scrolled ? " nav-scrolled" : "")} style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 100, display: "grid", gridTemplateColumns: "1fr auto 1fr", alignItems: "center", padding: "0 48px", height: "72px" }}>
       <div className="nav-left" style={{ display: "flex", gap: "32px", alignItems: "center" }}>
         <button onClick={() => { onChange("Profile"); window.scrollTo({top:0,behavior:"smooth"}); }} style={{ background: "none", border: "none", fontFamily: "'Outfit',sans-serif", fontSize: "10.5px", fontWeight: current === "Profile" ? 500 : 350, letterSpacing: "3px", textTransform: "uppercase", color: "#9e948a", padding: "6px 0", position: "relative", transition: "color 0.4s ease", cursor: "pointer" }}>
           {tr("About")}
@@ -465,7 +476,7 @@ function Nav({ current, onChange, lang, setLang }) {
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
         </a>
       </div>
-      <button className="nav-logo" onClick={() => { onChange("Profile"); window.scrollTo({top:0,behavior:"smooth"}); }} style={{ background: "none", border: "none", padding: "0 40px", fontFamily: "'EB Garamond',serif", fontSize: "26px", fontWeight: 300, fontStyle: "italic", letterSpacing: "1px", color: "#2c2622", cursor: "pointer" }}>Di Fiorini</button>
+      <button className="nav-logo" onClick={() => { onChange("Profile"); window.scrollTo({top:0,behavior:"smooth"}); }} style={{ background: "none", border: "none", padding: "0 40px", fontFamily: "'EB Garamond',serif", fontSize: "34px", fontWeight: 300, fontStyle: "italic", letterSpacing: "1px", color: "#eee8d8", cursor: "pointer" }}>Di Fiorini</button>
       <div className="nav-right" style={{ display: "flex", gap: "36px", justifyContent: "flex-end", alignItems: "center" }}>
         {["Direction","Research","Writing"].map(s => (
           <button key={s} onClick={() => { onChange(s); window.scrollTo({top:0,behavior:"smooth"}); }} style={{ background: "none", border: "none", fontFamily: "'Outfit',sans-serif", fontSize: "10.5px", fontWeight: current === s ? 500 : 350, letterSpacing: "3px", textTransform: "uppercase", color: "#9e948a", padding: "6px 0", position: "relative", transition: "color 0.4s ease", cursor: "pointer" }}>
@@ -523,7 +534,7 @@ function Profile() {
             ["An Independent Practice", "Alongside this strategic dimension, Laura-Rachel maintains an independent artistic practice as a writer and visual artist.\n\nHer work explores the tangible heritage of objects and the intangible heritage of narratives, engaging with themes of time, metamorphosis, cosmology, and the sublime.\n\nHer interdisciplinary approach draws on ancient myths, symbolic systems, and material history, translating complex cultural structures into visual and textual forms."],
           ].map(([title, text], i) => (
             <div key={i} style={{ margin: i < 3 ? "0 0 40px" : "0" }}>
-              <p style={{ fontFamily: "'Outfit',sans-serif", fontSize: "10px", letterSpacing: "3px", textTransform: "uppercase", color: "#2c2622", margin: "0 0 14px", fontWeight: 500, background: "none", padding: "0 0 8px 0", borderBottom: "1px solid #1a3a6e", display: "block" }}>{tr(title)}</p>
+              <p style={{ fontFamily: "'Outfit',sans-serif", fontSize: "10px", letterSpacing: "3px", textTransform: "uppercase", color: "#2c2622", margin: "0 0 14px", fontWeight: 500, background: "none", padding: "0 0 8px 0", borderBottom: "1px solid #58504a", display: "block" }}>{tr(title)}</p>
               {tr(text).split('\n\n').map((para, j) => (
                 <p key={j} style={{ fontFamily: "'Outfit',sans-serif", fontSize: "15px", lineHeight: 2, fontWeight: 300, margin: j < text.split('\n\n').length - 1 ? "0 0 16px" : "0", textAlign: "left" }}>{para}</p>
               ))}
