@@ -50,6 +50,9 @@
     .key-list li{font-family:'Outfit',sans-serif;font-weight:300;font-size:14px;letter-spacing:.04em;color:#58504a;padding:8px 0;display:flex;justify-content:center;gap:10px;align-items:baseline;position:relative;}
     .key-list li+li::before{content:'';position:absolute;top:0;left:50%;width:28px;height:0.5px;background:rgba(88,80,74,0.35);transform:translateX(-50%);}
     .key-list li em{font-family:'EB Garamond',serif;font-size:15px;color:#8a7f74;}
+    .key-group+.key-group{margin-top:22px;}
+    .key-group-t{font-family:'EB Garamond',serif;font-style:italic;font-size:19px;color:#2c2622;margin:0 0 4px;}
+    .key-group .key-list li{padding:5px 0;}
     .key-logos{display:flex;flex-direction:column;align-items:center;gap:30px;padding:6px 0 4px;}
     .key-logos img{display:block;width:auto;max-width:230px;opacity:.85;}
     .key-edu li{flex-direction:column;align-items:center;gap:2px;padding:12px 0;}
@@ -102,6 +105,9 @@ const TEXT_SIZES = [
 ];
 
 const I18N = { fr: {
+"Strategy": "Stratégie",
+"Creation": "Création",
+"Humanities": "Sciences humaines",
 "Communications": "Communication",
 "Luxury Markets": "Marchés du luxe",
 "Storytelling": "Storytelling",
@@ -291,6 +297,9 @@ const I18N = { fr: {
 "Editorial Research · Lectures": "Recherche éditoriale · Conférences",
 "Art Thinking · Jewellery Art History": "Art Thinking · Histoire de l'art du bijou"
 }, it: {
+"Strategy": "Strategia",
+"Creation": "Creazione",
+"Humanities": "Scienze umane",
 "Communications": "Comunicazione",
 "Luxury Markets": "Mercati del lusso",
 "Storytelling": "Storytelling",
@@ -480,6 +489,9 @@ const I18N = { fr: {
 "Editorial Research · Lectures": "Ricerca editoriale · Conferenze",
 "Art Thinking · Jewellery Art History": "Art Thinking · Storia dell'arte del gioiello"
 }, zh: {
+"Strategy": "战略",
+"Creation": "创作",
+"Humanities": "人文学科",
 "Communications": "传播",
 "Luxury Markets": "奢侈品市场",
 "Storytelling": "品牌叙事",
@@ -723,7 +735,7 @@ function Lbl({ children, s = {} }) { return <p style={{ fontFamily: "'Outfit',sa
 function Hr({ w = 44, s = {} }) { return <div style={{ width: w, height: "0.5px", background: "#c8bfb4", ...s }} />; }
 
 const KEY_TILES = [
-  { title: "Expertise", items: ["Creative Direction", "Marketing Strategy", "Brand Strategy", "Communications", "Luxury Markets", "Storytelling", "Visual Content Creation", "Filmmaking", "Writing", "Art History", "Jewellery Art History", "Philosophy", "Mythology"] },
+  { title: "Expertise", groups: [["Strategy", ["Marketing Strategy", "Brand Strategy", "Communications", "Luxury Markets"]], ["Creation", ["Creative Direction", "Storytelling", "Visual Content Creation", "Filmmaking", "Writing"]], ["Humanities", ["Art History", "Jewellery Art History", "Philosophy", "Mythology"]]] },
   { title: "Clients", logos: [["Cartier", "logo-cartier.svg", 38], ["De Beers Group", "logo-debeers.svg", 16], ["Chopard", "logo-chopard.svg", 46], ["Richemont", "logo-richemont.svg", 12]] },
   { title: "Education", edu: [["Bauhaus-Universität", "Marketing, Art & Design"], ["Sotheby's Institute of Art", "History & Philosophy of Art"], ["Christie's Education", "History of Jewellery & Luxury Markets"]] },
   { title: "Languages", langs: [["French", "Fluent"], ["Italian", "Fluent"], ["English", "Fluent"], ["German", "Fluent"], ["Ancient Greek · Latin", "Basic knowledge"]] },
@@ -749,6 +761,7 @@ function KeyTiles() {
             <button className="key-close" onClick={() => setOpen(null)} aria-label="Close">×</button>
             <h3 className="key-pop-title">{tr(t.title)}</h3>
             {t.items && <ul className="key-list">{t.items.map(x => <li key={x}>{tr(x)}</li>)}</ul>}
+            {t.groups && t.groups.map(([g, xs]) => <div key={g} className="key-group"><p className="key-group-t">{tr(g)}</p><ul className="key-list">{xs.map(x => <li key={x}>{tr(x)}</li>)}</ul></div>)}
             {t.logos && <div className="key-logos">{t.logos.map(([n, f, h]) => <img key={n} src={f} alt={n} style={{ height: h + "px" }} />)}</div>}
             {t.edu && <ul className="key-list key-edu">{t.edu.map(([u, d]) => <li key={u}><span>{u}</span><em>{tr(d)}</em></li>)}</ul>}
             {t.langs && <ul className="key-list">{t.langs.map(([l, lv]) => <li key={l}><span>{tr(l)}</span><em>{tr(lv)}</em></li>)}</ul>}
