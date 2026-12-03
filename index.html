@@ -42,13 +42,13 @@
     .key-tile:hover .key-plus{opacity:1;}
     .key-overlay{position:fixed;inset:0;z-index:2000;background:rgba(5,8,18,0.35);display:flex;align-items:center;justify-content:center;padding:20px;animation:keyfade .35s ease;}
     @keyframes keyfade{from{opacity:0}to{opacity:1}}
-    .key-pop{position:relative;width:100%;max-width:440px;background:rgba(250,248,245,0.6);backdrop-filter:blur(22px) saturate(1.2);-webkit-backdrop-filter:blur(22px) saturate(1.2);border:0.5px solid rgba(255,255,255,0.55);padding:44px 44px 40px;box-shadow:0 24px 80px rgba(0,0,0,0.35);text-align:center;color:#2c2622;}
+    .key-pop{position:relative;width:100%;max-width:440px;max-height:88vh;overflow-y:auto;background:rgba(250,248,245,0.6);backdrop-filter:blur(22px) saturate(1.2);-webkit-backdrop-filter:blur(22px) saturate(1.2);border:0.5px solid rgba(255,255,255,0.55);padding:44px 44px 40px;box-shadow:0 24px 80px rgba(0,0,0,0.35);text-align:center;color:#2c2622;}
     .key-close{position:absolute;top:10px;right:16px;background:none;border:none;font-family:'Outfit',sans-serif;font-weight:200;font-size:26px;color:#58504a!important;padding:4px;}
-    .key-pop-title{font-family:'EB Garamond',serif;font-style:italic;font-weight:400;font-size:34px;margin:6px 0 16px;color:#2c2622;}
+    .key-pop-title{position:absolute;top:20px;left:24px;margin:0;font-family:'Outfit',sans-serif;font-weight:400;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#8a7f74;}
     .key-rule{width:44px;height:0.5px;background:#58504a;margin:0 auto 26px;}
     .key-list{list-style:none;padding:0;margin:0;}
-    .key-list li{font-family:'Outfit',sans-serif;font-weight:300;font-size:14px;letter-spacing:.04em;color:#58504a;padding:9px 0;border-bottom:0.5px solid rgba(88,80,74,0.18);display:flex;justify-content:center;gap:10px;align-items:baseline;}
-    .key-list li:last-child{border-bottom:none;}
+    .key-list li{font-family:'Outfit',sans-serif;font-weight:300;font-size:14px;letter-spacing:.04em;color:#58504a;padding:8px 0;display:flex;justify-content:center;gap:10px;align-items:baseline;position:relative;}
+    .key-list li+li::before{content:'';position:absolute;top:0;left:50%;width:28px;height:0.5px;background:rgba(88,80,74,0.35);transform:translateX(-50%);}
     .key-list li em{font-family:'EB Garamond',serif;font-size:15px;color:#8a7f74;}
     .key-logos{display:flex;flex-direction:column;align-items:center;gap:30px;padding:6px 0 4px;}
     .key-logos img{display:block;width:auto;max-width:230px;opacity:.85;}
@@ -102,6 +102,12 @@ const TEXT_SIZES = [
 ];
 
 const I18N = { fr: {
+"Communications": "Communication",
+"Luxury Markets": "Marchés du luxe",
+"Storytelling": "Storytelling",
+"Visual Content Creation": "Création de contenus visuels",
+"Filmmaking": "Réalisation de films",
+"Brand Strategy": "Stratégie de marque",
 "Education": "Formation",
 "Marketing, Art & Design": "Marketing, art et design",
 "History & Philosophy of Art": "Histoire et philosophie de l'art",
@@ -285,6 +291,12 @@ const I18N = { fr: {
 "Editorial Research · Lectures": "Recherche éditoriale · Conférences",
 "Art Thinking · Jewellery Art History": "Art Thinking · Histoire de l'art du bijou"
 }, it: {
+"Communications": "Comunicazione",
+"Luxury Markets": "Mercati del lusso",
+"Storytelling": "Storytelling",
+"Visual Content Creation": "Creazione di contenuti visivi",
+"Filmmaking": "Regia cinematografica",
+"Brand Strategy": "Strategia di marca",
 "Education": "Formazione",
 "Marketing, Art & Design": "Marketing, arte e design",
 "History & Philosophy of Art": "Storia e filosofia dell'arte",
@@ -468,6 +480,12 @@ const I18N = { fr: {
 "Editorial Research · Lectures": "Ricerca editoriale · Conferenze",
 "Art Thinking · Jewellery Art History": "Art Thinking · Storia dell'arte del gioiello"
 }, zh: {
+"Communications": "传播",
+"Luxury Markets": "奢侈品市场",
+"Storytelling": "品牌叙事",
+"Visual Content Creation": "视觉内容创作",
+"Filmmaking": "电影制作",
+"Brand Strategy": "品牌战略",
 "Education": "教育背景",
 "Marketing, Art & Design": "营销、艺术与设计",
 "History & Philosophy of Art": "艺术史与艺术哲学",
@@ -705,7 +723,7 @@ function Lbl({ children, s = {} }) { return <p style={{ fontFamily: "'Outfit',sa
 function Hr({ w = 44, s = {} }) { return <div style={{ width: w, height: "0.5px", background: "#c8bfb4", ...s }} />; }
 
 const KEY_TILES = [
-  { title: "Expertise", items: ["Marketing Strategy", "Art History", "Jewellery Art History", "Philosophy", "Mythology"] },
+  { title: "Expertise", items: ["Creative Direction", "Marketing Strategy", "Brand Strategy", "Communications", "Luxury Markets", "Storytelling", "Visual Content Creation", "Filmmaking", "Writing", "Art History", "Jewellery Art History", "Philosophy", "Mythology"] },
   { title: "Clients", logos: [["Cartier", "logo-cartier.svg", 38], ["De Beers Group", "logo-debeers.svg", 16], ["Chopard", "logo-chopard.svg", 46], ["Richemont", "logo-richemont.svg", 12]] },
   { title: "Education", edu: [["Bauhaus-Universität", "Marketing, Art & Design"], ["Sotheby's Institute of Art", "History & Philosophy of Art"], ["Christie's Education", "History of Jewellery & Luxury Markets"]] },
   { title: "Languages", langs: [["French", "Fluent"], ["Italian", "Fluent"], ["English", "Fluent"], ["German", "Fluent"], ["Ancient Greek · Latin", "Basic knowledge"]] },
@@ -730,7 +748,6 @@ function KeyTiles() {
           <div className="key-pop" onClick={e => e.stopPropagation()}>
             <button className="key-close" onClick={() => setOpen(null)} aria-label="Close">×</button>
             <h3 className="key-pop-title">{tr(t.title)}</h3>
-            <div className="key-rule" />
             {t.items && <ul className="key-list">{t.items.map(x => <li key={x}>{tr(x)}</li>)}</ul>}
             {t.logos && <div className="key-logos">{t.logos.map(([n, f, h]) => <img key={n} src={f} alt={n} style={{ height: h + "px" }} />)}</div>}
             {t.edu && <ul className="key-list key-edu">{t.edu.map(([u, d]) => <li key={u}><span>{u}</span><em>{tr(d)}</em></li>)}</ul>}
