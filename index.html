@@ -40,9 +40,9 @@
     .key-t{font-family:'EB Garamond',serif;font-style:italic;font-size:24px;letter-spacing:.02em;}
     .key-plus{position:absolute;bottom:10px;right:14px;font-family:'Outfit',sans-serif;font-weight:200;font-size:16px;opacity:.55;transition:opacity .45s ease;}
     .key-tile:hover .key-plus{opacity:1;}
-    .key-overlay{position:fixed;inset:0;z-index:2000;background:rgba(5,8,18,0.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;animation:keyfade .35s ease;}
+    .key-overlay{position:fixed;inset:0;z-index:2000;background:rgba(5,8,18,0.35);display:flex;align-items:center;justify-content:center;padding:20px;animation:keyfade .35s ease;}
     @keyframes keyfade{from{opacity:0}to{opacity:1}}
-    .key-pop{position:relative;width:100%;max-width:440px;background:rgba(250,248,245,0.96);padding:44px 44px 40px;box-shadow:0 24px 80px rgba(0,0,0,0.35);text-align:center;color:#2c2622;}
+    .key-pop{position:relative;width:100%;max-width:440px;background:rgba(250,248,245,0.6);backdrop-filter:blur(22px) saturate(1.2);-webkit-backdrop-filter:blur(22px) saturate(1.2);border:0.5px solid rgba(255,255,255,0.55);padding:44px 44px 40px;box-shadow:0 24px 80px rgba(0,0,0,0.35);text-align:center;color:#2c2622;}
     .key-close{position:absolute;top:10px;right:16px;background:none;border:none;font-family:'Outfit',sans-serif;font-weight:200;font-size:26px;color:#58504a!important;padding:4px;}
     .key-pop-title{font-family:'EB Garamond',serif;font-style:italic;font-weight:400;font-size:34px;margin:6px 0 16px;color:#2c2622;}
     .key-rule{width:44px;height:0.5px;background:#58504a;margin:0 auto 26px;}
@@ -51,7 +51,7 @@
     .key-list li:last-child{border-bottom:none;}
     .key-list li em{font-family:'EB Garamond',serif;font-size:15px;color:#8a7f74;}
     .key-logos{display:flex;flex-direction:column;align-items:center;gap:30px;padding:6px 0 4px;}
-    .key-logos img{display:block;max-width:190px;max-height:46px;width:auto;height:auto;opacity:.88;}
+    .key-logos img{display:block;width:auto;max-width:230px;opacity:.85;}
     .key-edu li{flex-direction:column;align-items:center;gap:2px;padding:12px 0;}
     .key-t{font-size:21px;}
     @media (max-width: 720px){.key-tiles{gap:8px;grid-template-columns:repeat(2,1fr);}.key-tile{aspect-ratio:2.8/1;}.key-t{font-size:19px;}.key-n{font-size:11px;letter-spacing:2px;}.key-plus{bottom:6px;right:9px;font-size:13px;}.key-pop{padding:38px 24px 30px;}}
@@ -706,7 +706,7 @@ function Hr({ w = 44, s = {} }) { return <div style={{ width: w, height: "0.5px"
 
 const KEY_TILES = [
   { title: "Expertise", items: ["Marketing Strategy", "Art History", "Jewellery Art History", "Philosophy", "Mythology"] },
-  { title: "Clients", logos: [["Cartier", "logo-cartier.svg"], ["De Beers Group", "logo-debeers.svg"], ["Chopard", "logo-chopard.svg"], ["Richemont", "logo-richemont.svg"]] },
+  { title: "Clients", logos: [["Cartier", "logo-cartier.svg", 34], ["De Beers Group", "logo-debeers.svg", 19], ["Chopard", "logo-chopard.svg", 42], ["Richemont", "logo-richemont.svg", 17]] },
   { title: "Education", edu: [["Bauhaus-Universität", "Marketing, Art & Design"], ["Sotheby's Institute of Art", "History & Philosophy of Art"], ["Christie's Education", "History of Jewellery & Luxury Markets"]] },
   { title: "Languages", langs: [["French", "Fluent"], ["Italian", "Fluent"], ["English", "Fluent"], ["German", "Fluent"], ["Ancient Greek · Latin", "Basic knowledge"]] },
 ];
@@ -732,7 +732,7 @@ function KeyTiles() {
             <h3 className="key-pop-title">{tr(t.title)}</h3>
             <div className="key-rule" />
             {t.items && <ul className="key-list">{t.items.map(x => <li key={x}>{tr(x)}</li>)}</ul>}
-            {t.logos && <div className="key-logos">{t.logos.map(([n, f]) => <img key={n} src={f} alt={n} />)}</div>}
+            {t.logos && <div className="key-logos">{t.logos.map(([n, f, h]) => <img key={n} src={f} alt={n} style={{ height: h + "px" }} />)}</div>}
             {t.edu && <ul className="key-list key-edu">{t.edu.map(([u, d]) => <li key={u}><span>{u}</span><em>{tr(d)}</em></li>)}</ul>}
             {t.langs && <ul className="key-list">{t.langs.map(([l, lv]) => <li key={l}><span>{tr(l)}</span><em>{tr(lv)}</em></li>)}</ul>}
           </div>
