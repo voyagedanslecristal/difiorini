@@ -33,8 +33,8 @@
     .float-box{background:rgba(237,229,216,0.45);border:1px solid #0d1f44;border-radius:50%;}
     .float-btn:hover{opacity:.6;}
     @media (max-width: 720px){.float-ui .float-left{left:14px;bottom:16px;}.float-ui .float-top{right:14px;bottom:16px;}.float-btn{width:34px;height:34px;}}
-    .key-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 32px;}
-    .key-tile{aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(60,62,70,0.38);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:0.5px solid rgba(238,232,216,0.32);color:#eee8d8!important;padding:0;position:relative;transition:transform .45s ease,border-color .45s ease,background .45s ease;}
+    .key-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 32px;}
+    .key-tile{aspect-ratio:1.6/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(60,62,70,0.38);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:0.5px solid rgba(238,232,216,0.32);color:#eee8d8!important;padding:0;position:relative;transition:transform .45s ease,border-color .45s ease,background .45s ease;}
     .key-tile:hover{transform:translateY(-4px);border-color:rgba(238,232,216,0.75);background:rgba(60,62,70,0.55);}
     .key-n{font-family:'EB Garamond',serif;font-size:13px;letter-spacing:3px;opacity:.75;}
     .key-t{font-family:'EB Garamond',serif;font-style:italic;font-size:24px;letter-spacing:.02em;}
@@ -50,9 +50,11 @@
     .key-list li{font-family:'Outfit',sans-serif;font-weight:300;font-size:14px;letter-spacing:.04em;color:#58504a;padding:9px 0;border-bottom:0.5px solid rgba(88,80,74,0.18);display:flex;justify-content:center;gap:10px;align-items:baseline;}
     .key-list li:last-child{border-bottom:none;}
     .key-list li em{font-family:'EB Garamond',serif;font-size:15px;color:#8a7f74;}
-    .key-clients{display:flex;flex-direction:column;gap:18px;}
-    .key-clients span{font-family:'EB Garamond',serif;font-size:24px;letter-spacing:.14em;text-transform:uppercase;color:#2c2622;}
-    @media (max-width: 720px){.key-tiles{gap:8px;}.key-t{font-size:17px;}.key-n{font-size:11px;letter-spacing:2px;}.key-plus{bottom:6px;right:9px;font-size:13px;}.key-pop{padding:38px 24px 30px;}}
+    .key-logos{display:flex;flex-direction:column;align-items:center;gap:30px;padding:6px 0 4px;}
+    .key-logos img{display:block;max-width:190px;max-height:46px;width:auto;height:auto;opacity:.88;}
+    .key-edu li{flex-direction:column;align-items:center;gap:2px;padding:12px 0;}
+    .key-t{font-size:21px;}
+    @media (max-width: 720px){.key-tiles{gap:8px;grid-template-columns:repeat(2,1fr);}.key-tile{aspect-ratio:2.8/1;}.key-t{font-size:19px;}.key-n{font-size:11px;letter-spacing:2px;}.key-plus{bottom:6px;right:9px;font-size:13px;}.key-pop{padding:38px 24px 30px;}}
     .nav-logo{color:#eee8d8!important;transition:font-size .4s ease;}
     .nav-left,.nav-right{transition:opacity .4s ease,visibility .4s ease;}
     nav.nav-scrolled .nav-left,nav.nav-scrolled .nav-right{opacity:0;visibility:hidden;pointer-events:none;}
@@ -100,6 +102,10 @@ const TEXT_SIZES = [
 ];
 
 const I18N = { fr: {
+"Education": "Formation",
+"Marketing, Art & Design": "Marketing, art et design",
+"History & Philosophy of Art": "Histoire et philosophie de l'art",
+"History of Jewellery & Luxury Markets": "Histoire du bijou et des marchés du luxe",
 "Expertise": "Expertise",
 "Clients": "Clients",
 "Languages": "Langues",
@@ -279,6 +285,10 @@ const I18N = { fr: {
 "Editorial Research · Lectures": "Recherche éditoriale · Conférences",
 "Art Thinking · Jewellery Art History": "Art Thinking · Histoire de l'art du bijou"
 }, it: {
+"Education": "Formazione",
+"Marketing, Art & Design": "Marketing, arte e design",
+"History & Philosophy of Art": "Storia e filosofia dell'arte",
+"History of Jewellery & Luxury Markets": "Storia del gioiello e dei mercati del lusso",
 "Expertise": "Competenze",
 "Clients": "Clienti",
 "Languages": "Lingue",
@@ -458,6 +468,10 @@ const I18N = { fr: {
 "Editorial Research · Lectures": "Ricerca editoriale · Conferenze",
 "Art Thinking · Jewellery Art History": "Art Thinking · Storia dell'arte del gioiello"
 }, zh: {
+"Education": "教育背景",
+"Marketing, Art & Design": "营销、艺术与设计",
+"History & Philosophy of Art": "艺术史与艺术哲学",
+"History of Jewellery & Luxury Markets": "珠宝史与奢侈品市场史",
 "Expertise": "专长",
 "Clients": "客户",
 "Languages": "语言",
@@ -691,9 +705,10 @@ function Lbl({ children, s = {} }) { return <p style={{ fontFamily: "'Outfit',sa
 function Hr({ w = 44, s = {} }) { return <div style={{ width: w, height: "0.5px", background: "#c8bfb4", ...s }} />; }
 
 const KEY_TILES = [
-  { n: "I", title: "Expertise", items: ["Marketing Strategy", "Art History", "Jewellery Art History", "Philosophy", "Mythology"] },
-  { n: "II", title: "Clients", clients: ["Cartier", "De Beers Group", "Chopard", "Richemont"] },
-  { n: "III", title: "Languages", langs: [["French", "Fluent"], ["Italian", "Fluent"], ["English", "Fluent"], ["German", "Fluent"], ["Ancient Greek · Latin", "Basic knowledge"]] },
+  { title: "Expertise", items: ["Marketing Strategy", "Art History", "Jewellery Art History", "Philosophy", "Mythology"] },
+  { title: "Clients", logos: [["Cartier", "logo-cartier.svg"], ["De Beers Group", "logo-debeers.svg"], ["Chopard", "logo-chopard.svg"], ["Richemont", "logo-richemont.svg"]] },
+  { title: "Education", edu: [["Bauhaus-Universität", "Marketing, Art & Design"], ["Sotheby's Institute of Art", "History & Philosophy of Art"], ["Christie's Education", "History of Jewellery & Luxury Markets"]] },
+  { title: "Languages", langs: [["French", "Fluent"], ["Italian", "Fluent"], ["English", "Fluent"], ["German", "Fluent"], ["Ancient Greek · Latin", "Basic knowledge"]] },
 ];
 function KeyTiles() {
   const tr = useT();
@@ -705,7 +720,6 @@ function KeyTiles() {
       <div className="key-tiles">
         {KEY_TILES.map((k, i) => (
           <button key={i} className="key-tile" onClick={() => setOpen(i)}>
-            <span className="key-n">{k.n}</span>
             <span className="key-t">{tr(k.title)}</span>
             <span className="key-plus">+</span>
           </button>
@@ -715,11 +729,11 @@ function KeyTiles() {
         <div className="key-overlay" onClick={() => setOpen(null)}>
           <div className="key-pop" onClick={e => e.stopPropagation()}>
             <button className="key-close" onClick={() => setOpen(null)} aria-label="Close">×</button>
-            <span className="key-n" style={{ color: "#8a7f74" }}>{t.n}</span>
             <h3 className="key-pop-title">{tr(t.title)}</h3>
             <div className="key-rule" />
             {t.items && <ul className="key-list">{t.items.map(x => <li key={x}>{tr(x)}</li>)}</ul>}
-            {t.clients && <div className="key-clients">{t.clients.map(x => <span key={x}>{x}</span>)}</div>}
+            {t.logos && <div className="key-logos">{t.logos.map(([n, f]) => <img key={n} src={f} alt={n} />)}</div>}
+            {t.edu && <ul className="key-list key-edu">{t.edu.map(([u, d]) => <li key={u}><span>{u}</span><em>{tr(d)}</em></li>)}</ul>}
             {t.langs && <ul className="key-list">{t.langs.map(([l, lv]) => <li key={l}><span>{tr(l)}</span><em>{tr(lv)}</em></li>)}</ul>}
           </div>
         </div>
@@ -744,7 +758,7 @@ function Nav({ current, onChange, lang, setLang }) {
           {tr("About")}
           <span style={{ position: "absolute", bottom: 0, left: "50%", transform: "translateX(-50%)", width: current === "Profile" ? "100%" : "0%", height: "1px", background: "currentColor", transition: "width 0.4s ease" }} />
         </button>
-        <a href="https://www.linkedin.com/in/laura-rachel-dubos-di-fiorini" target="_blank" rel="noopener noreferrer" style={{ color: "#9e948a", display: "flex", alignItems: "center", transition: "opacity 0.3s" }} onMouseEnter={e=>e.currentTarget.style.opacity="0.6"} onMouseLeave={e=>e.currentTarget.style.opacity="1"}>
+        <a href="https://www.linkedin.com/in/difiorini" target="_blank" rel="noopener noreferrer" style={{ color: "#9e948a", display: "flex", alignItems: "center", transition: "opacity 0.3s" }} onMouseEnter={e=>e.currentTarget.style.opacity="0.6"} onMouseLeave={e=>e.currentTarget.style.opacity="1"}>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
         </a>
         <a href="mailto:laurarachel.dubos@gmail.com" style={{ color: "#9e948a", display: "flex", alignItems: "center", transition: "opacity 0.3s" }} onMouseEnter={e=>e.currentTarget.style.opacity="0.6"} onMouseLeave={e=>e.currentTarget.style.opacity="1"}>
@@ -764,7 +778,7 @@ function Nav({ current, onChange, lang, setLang }) {
     </nav>
     <div className={"float-ui" + (scrolled ? " on" : "")}>
       <div className="float-left">
-        <a className="float-btn float-box" href="https://www.linkedin.com/in/laura-rachel-dubos-di-fiorini" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+        <a className="float-btn float-box" href="https://www.linkedin.com/in/difiorini" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
         </a>
         <a className="float-btn float-box" href="mailto:laurarachel.dubos@gmail.com" aria-label="Email">
@@ -1398,7 +1412,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(<App />);
     #night-panel {
       animation: night-fade linear both;
       animation-timeline: scroll(root);
-      animation-range: 0px 400px;
+      animation-range: 150px 1100px;
     }
     #day-zone {
       animation: day-fade linear both;
