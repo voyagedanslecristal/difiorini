@@ -11,7 +11,7 @@
   <style>
     *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
     body,html{background:#050812;-webkit-font-smoothing:antialiased;}
-    body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background:url('bg.jpg') center center/cover no-repeat;opacity:0.18;z-index:0;pointer-events:none;}
+    body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background:url('bg.jpg') center center/cover no-repeat;opacity:var(--bgop,0.18);z-index:0;pointer-events:none;}
     #root{position:relative;z-index:1;}
     #root > div{background:transparent!important;}
     a,button{color:inherit}
@@ -1053,6 +1053,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(<App />);
       const e = t < 0.5 ? 2*t*t : -1+(4-2*t)*t;
 
       document.body.style.background = lerpColor(BG_NIGHT, BG_DAY, e);
+      document.body.style.setProperty('--bgop', (0.18 + 0.22*e).toFixed(3));
 
       const nav = document.querySelector('nav');
       if (nav) nav.style.removeProperty('background');
@@ -1121,7 +1122,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(<App />);
       const day = document.getElementById('day-zone');
       if (!night || !day) { setTimeout(init, 100); return; }
       night.style.setProperty('background','rgba(7,12,26,0.82)','important');
-      day.style.setProperty('background','rgba(250,248,245,0.82)','important');
+      day.style.setProperty('background','rgba(250,248,245,0.55)','important');
       document.getElementById('root').children[0].style.background = 'transparent';
       const tw = document.getElementById('root')?.children[0]?.children[0];
       if (tw) tw.style.setProperty('opacity','1','important');
