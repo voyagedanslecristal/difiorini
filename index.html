@@ -25,13 +25,15 @@
     .light-card{background:rgba(250,248,245,0.72)!important;box-shadow:0 24px 80px rgba(120,100,80,0.15)!important;}
     .light-card h2,.light-card h3{color:#2c2622!important;}
     .light-card p,.light-card span,.light-card a{color:#58504a!important;}
-    .float-ui .float-left{position:fixed;left:22px;bottom:22px;display:flex;gap:10px;z-index:999;}
+    .float-ui .float-left{position:fixed;left:22px;bottom:22px;display:flex;flex-direction:column;z-index:999;}
     .float-ui .float-top{position:fixed;right:22px;bottom:22px;z-index:999;}
     .float-ui .float-left,.float-ui .float-top{opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .5s ease,transform .5s ease,visibility .5s;}
     .float-ui.on .float-left,.float-ui.on .float-top{opacity:1;visibility:visible;transform:none;}
-    .float-btn{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(5,8,18,0.42);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:0.5px solid rgba(238,232,216,0.25);color:#eee8d8!important;padding:0;transition:background .3s ease;}
-    .float-btn:hover{background:rgba(5,8,18,0.7);}
-    @media (max-width: 720px){.float-ui .float-left{left:14px;bottom:16px;gap:8px;}.float-ui .float-top{right:14px;bottom:16px;}.float-btn{width:36px;height:36px;}}
+    .float-btn{width:38px;height:38px;display:flex;align-items:center;justify-content:center;background:none;border:none;color:#eee8d8!important;padding:0;transition:opacity .3s ease;}
+    .float-box{background:rgba(5,8,18,0.42);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:0.5px solid rgba(238,232,216,0.28);border-radius:2px;}
+    .float-btn:hover{opacity:.6;}
+    .float-left .float-btn + .float-btn{border-top:0.5px solid rgba(238,232,216,0.22);}
+    @media (max-width: 720px){.float-ui .float-left{left:14px;bottom:16px;}.float-ui .float-top{right:14px;bottom:16px;}.float-btn{width:34px;height:34px;}}
     .nav-logo{color:#eee8d8!important;transition:font-size .4s ease;}
     .nav-left,.nav-right{transition:opacity .4s ease,visibility .4s ease;}
     nav.nav-scrolled .nav-left,nav.nav-scrolled .nav-right{opacity:0;visibility:hidden;pointer-events:none;}
@@ -496,7 +498,7 @@ function Nav({ current, onChange, lang, setLang }) {
       </div>
     </nav>
     <div className={"float-ui" + (scrolled ? " on" : "")}>
-      <div className="float-left">
+      <div className="float-left float-box">
         <a className="float-btn" href="https://www.linkedin.com/in/laura-rachel-dubos-di-fiorini" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
         </a>
@@ -504,8 +506,8 @@ function Nav({ current, onChange, lang, setLang }) {
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
         </a>
       </div>
-      <button className="float-btn float-top" onClick={() => window.scrollTo({top:0,behavior:"smooth"})} aria-label="Top">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 20V5"/><path d="m6 11 6-6 6 6"/></svg>
+      <button className="float-btn float-top float-box" onClick={() => window.scrollTo({top:0,behavior:"smooth"})} aria-label="Top">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round"><path d="m5 15 7-7 7 7"/></svg>
       </button>
     </div>
     </>
