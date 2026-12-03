@@ -67,6 +67,8 @@
       .nav-left button,.nav-right button{letter-spacing:2px!important;font-size:10px!important;}
       .nav-lang{margin-left:4px!important;gap:8px!important;}
       .content-card{padding:36px 22px 72px!important;}
+      #night-panel{padding-bottom:40px!important;}
+      #night-panel-2{padding:30px 22px!important;}
       #cur{display:none!important;}
       .page-wrap{padding-top:132px!important;padding-left:14px!important;padding-right:14px!important;}
       .page-wrap.wide{padding-left:14px!important;padding-right:14px!important;}
@@ -102,6 +104,9 @@ const TEXT_SIZES = [
 ];
 
 const I18N = { fr: {
+"French-Italian, based in Paris": "Franco-italienne, établie à Paris",
+"Fifteen years of experience in luxury creative strategy for high jewellery, gemmology and watchmaking": "Quinze ans d'expérience en stratégie créative du luxe pour la haute joaillerie, la gemmologie et l'horlogerie",
+"Senior expertise in living heritage, history, myths and tales around the art of adornment": "Expertise senior en patrimoine vivant, histoire, mythes et récits autour de l'art de la parure",
 "Education": "Formation",
 "Marketing, Art & Design": "Marketing, art et design",
 "History & Philosophy of Art": "Histoire et philosophie de l'art",
@@ -285,6 +290,9 @@ const I18N = { fr: {
 "Editorial Research · Lectures": "Recherche éditoriale · Conférences",
 "Art Thinking · Jewellery Art History": "Art Thinking · Histoire de l'art du bijou"
 }, it: {
+"French-Italian, based in Paris": "Franco-italiana, vive a Parigi",
+"Fifteen years of experience in luxury creative strategy for high jewellery, gemmology and watchmaking": "Quindici anni di esperienza nella strategia creativa del lusso per l'alta gioielleria, la gemmologia e l'orologeria",
+"Senior expertise in living heritage, history, myths and tales around the art of adornment": "Competenza senior nel patrimonio vivente, nella storia, nei miti e nei racconti legati all'arte dell'ornamento",
 "Education": "Formazione",
 "Marketing, Art & Design": "Marketing, arte e design",
 "History & Philosophy of Art": "Storia e filosofia dell'arte",
@@ -468,6 +476,9 @@ const I18N = { fr: {
 "Editorial Research · Lectures": "Ricerca editoriale · Conferenze",
 "Art Thinking · Jewellery Art History": "Art Thinking · Storia dell'arte del gioiello"
 }, zh: {
+"French-Italian, based in Paris": "法意双籍，常居巴黎",
+"Fifteen years of experience in luxury creative strategy for high jewellery, gemmology and watchmaking": "十五年奢侈品创意战略经验，专注高级珠宝、宝石学与制表",
+"Senior expertise in living heritage, history, myths and tales around the art of adornment": "资深专长于活态遗产、历史，以及围绕饰物艺术的神话与传说",
 "Education": "教育背景",
 "Marketing, Art & Design": "营销、艺术与设计",
 "History & Philosophy of Art": "艺术史与艺术哲学",
@@ -806,7 +817,7 @@ function Profile() {
     <div style={{ maxWidth: "660px", margin: "72px auto 0", padding: "80px 0 0" }} className="page-wrap">
 
       {/* ZONE NUIT — nom, titre, intro */}
-      <div id="night-panel" className="content-card" style={{ padding: "64px 56px 56px", marginBottom: "32px" }}>
+      <div id="night-panel" className="content-card" style={{ padding: "64px 56px 52px", marginBottom: "24px" }}>
         <div style={{ ...fa(r, 0), textAlign: "center" }}>
           <h1 style={{ fontFamily: "'EB Garamond',serif", fontSize: "clamp(32px, 4.5vw, 58px)", fontWeight: 400, fontStyle: "normal", lineHeight: 1.1, margin: "0 0 12px", letterSpacing: "0.02em", textAlign: "center" }}>
             Laura-Rachel
@@ -816,12 +827,15 @@ function Profile() {
           </h1>
         </div>
         <div style={fa(r, 1)}>
-          <p style={{ fontFamily: "'EB Garamond',serif", fontStyle: "normal", fontSize: "22px", letterSpacing: "0.04em", lineHeight: "1.8", fontWeight: 400, margin: "0 0 48px", textAlign: "center" }}>{tr("Creative & Strategic Director")}<br />{tr("Art & Jewellery Historian")}</p>
+          <p style={{ fontFamily: "'EB Garamond',serif", fontStyle: "normal", fontSize: "22px", letterSpacing: "0.04em", lineHeight: "1.8", fontWeight: 400, margin: "0", textAlign: "center" }}>{tr("Creative & Strategic Director")}<br />{tr("Art & Jewellery Historian")}</p>
         </div>
+      </div>
+
+      <div id="night-panel-2" className="content-card" style={{ padding: "40px 48px", marginBottom: "32px" }}>
         <div style={fa(r, 2)}>
-          <p id="profile-intro" style={{ fontFamily: "'Outfit',sans-serif", fontSize: "14px", fontWeight: 300, lineHeight: 2, letterSpacing: "0.02em", margin: "0", textAlign: "center" }}>
-            {tr("French-Italian, based in Paris ﹒ Fifteen years of experience in luxury creative strategy for high jewellery, gemmology and watchmaking ﹒ Senior expertise in living heritage, history, myths and tales around the art of adornment ﹒ Fluent in French, Italian, English and German — proficient in Ancient Greek.")}
-          </p>
+          {["French-Italian, based in Paris", "Fifteen years of experience in luxury creative strategy for high jewellery, gemmology and watchmaking", "Senior expertise in living heritage, history, myths and tales around the art of adornment"].map((line, k) => (
+            <p key={k} className="profile-fact" style={{ fontFamily: "'Outfit',sans-serif", fontSize: "14px", fontWeight: 300, lineHeight: 1.8, letterSpacing: "0.02em", margin: k < 2 ? "0 0 18px" : "0", textAlign: "center" }}>{tr(line)}</p>
+          ))}
         </div>
       </div>
 
@@ -1409,7 +1423,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(<App />);
     /* Scroll-driven animations — natif Chrome, zéro JS */
     @keyframes night-fade { from { opacity: 1; } to { opacity: 0; } }
     @keyframes day-fade   { from { opacity: 0; } to { opacity: 1; } }
-    #night-panel {
+    #night-panel, #night-panel-2 {
       animation: night-fade linear both;
       animation-timeline: scroll(root);
       animation-range: 150px 1100px;
@@ -1427,6 +1441,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(<App />);
       const day = document.getElementById('day-zone');
       if (!night || !day) { setTimeout(init, 100); return; }
       night.style.setProperty('background','rgba(7,12,26,0.82)','important');
+      const night2 = document.getElementById('night-panel-2'); if (night2) night2.style.setProperty('background','rgba(7,12,26,0.82)','important');
       day.style.setProperty('background','rgba(250,248,245,0.55)','important');
       document.getElementById('root').children[0].style.background = 'transparent';
       const tw = document.getElementById('root')?.children[0]?.children[0];
