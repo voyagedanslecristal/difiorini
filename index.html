@@ -140,9 +140,7 @@
   <script>
   (function(){
     var el=document.getElementById('intro');
-    var seen=false; try{seen=sessionStorage.getItem('introSeen')==='1';}catch(e){}
-    if(seen||window.matchMedia('(prefers-reduced-motion: reduce)').matches){el.parentNode.removeChild(el);return;}
-    try{sessionStorage.setItem('introSeen','1');}catch(e){}
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){el.parentNode.removeChild(el);return;}
     document.documentElement.style.overflow='hidden';
     var v=el.querySelector('video'), done=false, mob=innerWidth/innerHeight<0.8;
     v.poster=mob?'intro-mobile.jpg?v=1':'intro-desktop.jpg?v=1';
