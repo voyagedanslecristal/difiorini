@@ -20,6 +20,11 @@
     @keyframes boil{0%{translate:0 0;rotate:0deg}25%{translate:1px -1px;rotate:.08deg}50%{translate:-1px 1px;rotate:-.06deg}75%{translate:1px 1px;rotate:.04deg}}
     #intro{position:fixed;inset:0;z-index:2147483000;overflow:hidden;background:#0a0d18;cursor:pointer;}
     #intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+    .wcard .wimg{filter:grayscale(100%);transition:filter .5s ease,opacity .55s ease;}
+    .wcard:hover .wimg{filter:grayscale(0%);}
+    .wcard.has-cut:hover .wimg{opacity:0;}
+    .wcard .wcut{position:absolute;inset:34px;opacity:0;transform:scale(.9) rotate(-3deg);transition:opacity .5s ease,transform .7s cubic-bezier(.2,.8,.2,1);background-size:contain;background-repeat:no-repeat;background-position:center;filter:drop-shadow(0 10px 14px rgba(60,40,20,.28)) drop-shadow(0 2px 3px rgba(60,40,20,.2));pointer-events:none;}
+    .wcard:hover .wcut{opacity:1;transform:none;}
     #cur{position:fixed;top:0;left:0;pointer-events:none;z-index:2147483647;transform:translate(-50%,-50%)}
     .glass-nav{background:rgba(5,8,18,0.22)!important;backdrop-filter:blur(20px)!important;-webkit-backdrop-filter:blur(20px)!important;border-bottom:1px solid rgba(255,255,255,0.04)!important;z-index:1000!important;}
     .content-card{background:rgba(7,12,26,0.82);border:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 24px 80px rgba(0,0,0,0.35);}
@@ -886,17 +891,17 @@ function useT() { const lang = React.useContext(LangContext); return s => (lang 
 const SECTIONS = ["Profile", "Direction", "Research", "Writing", "Contact"];
 
 const TEXTS = [
-  { title: "L'Expressionnisme Abstrait — Cheval de Troie de la CIA", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "pollock.jpg", textFile: "critique-pollock.txt", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/lexpressionnisme-abstrait-cheval-de-troie-de-la-cia", text: "" },
-  { title: "Le Radeau de la Méduse — Naufrage Théâtral d'un Monde en Déclin", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/JEAN_LOUIS_TH%C3%89ODORE_G%C3%89RICAULT_-_La_Balsa_de_la_Medusa_%28Museo_del_Louvre%2C_1818-19%29.jpg/960px-JEAN_LOUIS_TH%C3%89ODORE_G%C3%89RICAULT_-_La_Balsa_de_la_Medusa_%28Museo_del_Louvre%2C_1818-19%29.jpg", textFile: "critique-radeau.txt", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/le-radeau-de-la-meduse-naufrage-theatral-dun-monde-en-declin", text: "" },
-  { title: "La Persistance de la Mémoire — L'Orfèvre et le Temps", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "writing-dali.jpg", textFile: "critique-persistance.txt", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/la-persistance-de-la-memoire-lorfevre-et-le-temps", text: "" },
-  { title: "De Basquiat à Black Lives Matter — De la Rage Picturale à la Révolte Sociale", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "writing-basquiat.jpg", textFile: "critique-basquiat.txt", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/de-basquiat-a-black-lives-matter-de-la-rage-picturale-a-la-revolte-sociale", text: "" },
-  { title: "Le Fléau Pandémique à Travers le Prisme de l'Art", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/The_Triumph_of_Death_by_Pieter_Bruegel_the_Elder.jpg/960px-The_Triumph_of_Death_by_Pieter_Bruegel_the_Elder.jpg", textFile: "critique-fleau.txt", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/le-fleau-pandemique-a-travers-le-prisme-de-lart", text: "" },
-  { title: "Naoshima & the Chichu Art Museum", category: "Essay", publication: "Independent", period: "2021–2024", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Chichu_art_museum01s2560.jpg/960px-Chichu_art_museum01s2560.jpg", pdf: "lile-de-lart.pdf", text: "" },
-  { title: "The Power of Myths", category: "Research", publication: "Cartier", period: "2022", image: "writing-power-of-myths.jpg", pdf: "cartier-myths-2023.pdf", text: "" },
+  { title: "L'Expressionnisme Abstrait — Cheval de Troie de la CIA", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "pollock.jpg", cut: "cut-pollock.webp", textFile: "critique-pollock.txt", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/lexpressionnisme-abstrait-cheval-de-troie-de-la-cia", text: "" },
+  { title: "Le Radeau de la Méduse — Naufrage Théâtral d'un Monde en Déclin", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/JEAN_LOUIS_TH%C3%89ODORE_G%C3%89RICAULT_-_La_Balsa_de_la_Medusa_%28Museo_del_Louvre%2C_1818-19%29.jpg/960px-JEAN_LOUIS_TH%C3%89ODORE_G%C3%89RICAULT_-_La_Balsa_de_la_Medusa_%28Museo_del_Louvre%2C_1818-19%29.jpg", textFile: "critique-radeau.txt", cut: "cut-radeau.webp", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/le-radeau-de-la-meduse-naufrage-theatral-dun-monde-en-declin", text: "" },
+  { title: "La Persistance de la Mémoire — L'Orfèvre et le Temps", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "writing-dali.jpg", cut: "cut-dali.webp", textFile: "critique-persistance.txt", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/la-persistance-de-la-memoire-lorfevre-et-le-temps", text: "" },
+  { title: "De Basquiat à Black Lives Matter — De la Rage Picturale à la Révolte Sociale", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "writing-basquiat.jpg", cut: "cut-basquiat.webp", textFile: "critique-basquiat.txt", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/de-basquiat-a-black-lives-matter-de-la-rage-picturale-a-la-revolte-sociale", text: "" },
+  { title: "Le Fléau Pandémique à Travers le Prisme de l'Art", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/The_Triumph_of_Death_by_Pieter_Bruegel_the_Elder.jpg/960px-The_Triumph_of_Death_by_Pieter_Bruegel_the_Elder.jpg", textFile: "critique-fleau.txt", cut: "cut-bruegel.webp", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/le-fleau-pandemique-a-travers-le-prisme-de-lart", text: "" },
+  { title: "Naoshima & the Chichu Art Museum", category: "Essay", publication: "Independent", period: "2021–2024", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Chichu_art_museum01s2560.jpg/960px-Chichu_art_museum01s2560.jpg", pdf: "lile-de-lart.pdf", cut: "cut-chichu.webp", text: "" },
+  { title: "The Power of Myths", category: "Research", publication: "Cartier", period: "2022", image: "writing-power-of-myths.jpg", pdf: "cartier-myths-2023.pdf", cut: "cut-myths.webp", text: "" },
   { title: "Beauté, Amour & Fécondité", category: "Mythologie Cartier", publication: "Cartier", period: "Mai 2022", image: "writing-beaute.jpg", pdf: "mythologie-beaute-amour-fecondite.pdf", text: "" },
   { title: "La Panthère", category: "Mythologie Cartier", publication: "Cartier", period: "Juin 2022", image: "writing-panthere.jpg", pdf: "mythologie-panthere.pdf", text: "" },
   { title: "Cartier Magicien, Révélation & Transformation", category: "Mythologie Cartier", publication: "Cartier", period: "Juin 2022", image: "writing-magicien.jpg", pdf: "mythologie-magicien.pdf", text: "" },
-  { title: "Rock Crystal Brooch, New York, 1926", category: "Hidden Stories", publication: "Cartier", period: "", image: "writing-rock-crystal.jpg", pdf: "rock-crystal-brooch.pdf", text: "" },
+  { title: "Rock Crystal Brooch, New York, 1926", category: "Hidden Stories", publication: "Cartier", period: "", image: "writing-rock-crystal.jpg", pdf: "rock-crystal-brooch.pdf", cut: "cut-crystal.webp", text: "" },
 ];
 
 const CREATIVE_WORKS = [
@@ -1530,19 +1535,18 @@ function TextsEssays() {
         {TEXTS.map((article, i) => {
           const s = sizes[i] || {col:'span 1',row:'span 1'};
           return (
-            <div key={i} style={{ ...fa(r, i+1), gridColumn: s.col, gridRow: s.row, boxShadow: "1px 0 0 0 rgba(44,38,34,0.4), 0 1px 0 0 rgba(44,38,34,0.4), inset 1px 0 0 0 rgba(44,38,34,0.4), inset 0 1px 0 0 rgba(44,38,34,0.4)", display: "flex", flexDirection: "column", cursor: "pointer", overflow: "hidden", transition: "background 0.3s", background: "#ede5d6" }}
+            <div key={i} className={"wcard" + (article.cut ? " has-cut" : "")} style={{ ...fa(r, i+1), gridColumn: s.col, gridRow: s.row, boxShadow: "1px 0 0 0 rgba(44,38,34,0.4), 0 1px 0 0 rgba(44,38,34,0.4), inset 1px 0 0 0 rgba(44,38,34,0.4), inset 0 1px 0 0 rgba(44,38,34,0.4)", display: "flex", flexDirection: "column", cursor: "pointer", overflow: "hidden", transition: "background 0.3s", background: "#ede5d6" }}
               onClick={() => setActive(article)}
               onMouseEnter={e => e.currentTarget.style.background = "#e4dacb"}
               onMouseLeave={e => e.currentTarget.style.background = "#ede5d6"}
             >
               <div style={{ flex: 1, minHeight: 0, position: "relative", display: "flex", alignItems: "center", justifyContent: "center" }}>
                 {article.image
-                  ? <img src={article.image} style={{ position: "absolute", top: "24px", left: "24px", width: "calc(100% - 48px)", height: "calc(100% - 48px)", objectFit: "cover", display: "block", filter: "grayscale(100%)", transition: "filter 0.5s ease" }}
-                      onMouseEnter={e => e.target.style.filter = "grayscale(0%)"}
-                      onMouseLeave={e => e.target.style.filter = "grayscale(100%)"}
+                  ? <img className="wimg" src={article.image} style={{ position: "absolute", top: "24px", left: "24px", width: "calc(100% - 48px)", height: "calc(100% - 48px)", objectFit: "cover", display: "block" }}
                       onError={e => e.target.style.display='none'} />
                   : <span style={{ fontFamily: "'EB Garamond',serif", fontSize: s.col === "span 2" ? "72px" : "48px", color: "rgba(44,38,34,0.06)", fontStyle: "italic" }}>{i + 1}</span>
                 }
+                {article.cut && <div className="wcut" style={{ backgroundImage: "url(" + article.cut + ")" }} />}
               </div>
               <div style={{ padding: "16px 24px 20px", borderTop: "1px solid rgba(44,38,34,0.2)", flexShrink: 0 }}>
                 <p style={{ fontFamily: "'Outfit',sans-serif", fontSize: "8px", letterSpacing: "2.5px", textTransform: "uppercase", color: "#a69e94", margin: "0 0 8px", fontWeight: 400 }}>{tr(article.category)}</p>
