@@ -56,6 +56,44 @@
     .key-list li.key-gap{margin-top:22px;}
     .key-list li.key-gap::before{display:none;}
     .key-list li,.key-group-t{text-shadow:0 1px 6px rgba(0,0,0,0.55);}
+    .eye-btn{background:none;border:none;padding:2px 0 2px 10px;color:#58504a!important;opacity:.7;transition:opacity .3s ease,transform .3s ease;display:flex;align-items:center;}
+    .eye-btn:hover{opacity:1;transform:scale(1.08);}
+    .anim-pop{max-width:520px;padding:52px 24px 24px;}
+    .anim-svg{width:100%;height:auto;display:block;overflow:visible;}
+    .anim-svg .ln{fill:none;stroke:rgba(236,231,221,0.55);stroke-width:.8;}
+    .anim-svg .ln.faint{stroke:rgba(236,231,221,0.18);}
+    .anim-svg .ln.gold{stroke:#cbb791;stroke-width:1;}
+    .anim-svg .ln.thin{stroke-width:.6;opacity:.7;}
+    .anim-svg .dot{fill:#cbb791;}
+    .anim-svg .faintdot{fill:rgba(236,231,221,0.6);}
+    .anim-svg .lbl{font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;fill:#ece7dd;opacity:0;animation:lblIn 6s ease-in-out infinite;}
+    @keyframes lblIn{0%,8%{opacity:0}20%,80%{opacity:1}92%,100%{opacity:0}}
+    .anim-svg .spin-slow{animation:spin 60s linear infinite;}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .anim-svg .ray{stroke-dasharray:118;stroke-dashoffset:118;animation:draw 6s ease-in-out infinite;}
+    @keyframes draw{0%{stroke-dashoffset:118}35%,75%{stroke-dashoffset:0}100%{stroke-dashoffset:-118}}
+    .anim-svg .gem-pulse{animation:pulse 4s ease-in-out infinite;}
+    @keyframes pulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.08);opacity:1}}
+    .anim-svg .stratum{opacity:0;animation:strat 9s ease-in-out infinite;}
+    .anim-svg .stratum .lbl{animation:none;opacity:1;}
+    @keyframes strat{0%{opacity:0;transform:translateY(8px)}10%,85%{opacity:1;transform:none}100%{opacity:0}}
+    .anim-svg .rise{stroke-dasharray:234;stroke-dashoffset:234;animation:rise 9s ease-in-out infinite;}
+    @keyframes rise{0%,40%{stroke-dashoffset:234}70%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
+    .anim-svg .rise-dot{opacity:0;animation:riseDot 9s ease-in-out infinite;}
+    @keyframes riseDot{0%,68%{opacity:0}75%,92%{opacity:1}100%{opacity:0}}
+    .anim-svg .beam{stroke-dasharray:240;stroke-dashoffset:240;animation:beam 7s ease-in-out infinite;}
+    @keyframes beam{0%{stroke-dashoffset:240}30%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:-240}}
+    .anim-svg .twinkle{animation:twinkle 3.5s ease-in-out infinite;}
+    @keyframes twinkle{0%,100%{opacity:.2}50%{opacity:1}}
+    .anim-svg .orbit{animation:spin 14s linear infinite;}
+    .anim-svg .morph .m1{animation:m1 10s ease-in-out infinite;}
+    .anim-svg .morph .m2{opacity:0;animation:m2 10s ease-in-out infinite;}
+    .anim-svg .morph .m3{opacity:0;animation:m3 10s ease-in-out infinite;}
+    @keyframes m1{0%,25%{opacity:1}33%,92%{opacity:0}100%{opacity:1}}
+    @keyframes m2{0%,25%{opacity:0}33%,58%{opacity:1}66%,100%{opacity:0}}
+    @keyframes m3{0%,58%{opacity:0}66%,92%{opacity:1}100%{opacity:0}}
+    .anim-svg .cycle{animation:cyc 10s ease-in-out infinite;}
+    @keyframes cyc{0%{opacity:0}5%,20%{opacity:1}25%,100%{opacity:0}}
     .key-logos{display:flex;flex-direction:column;align-items:center;gap:26px;padding:6px 0 4px;}
     .key-logos img{display:block;width:auto;max-width:230px;opacity:.95;filter:grayscale(1) brightness(0) invert(.93) sepia(.18);}
     .key-wordmark{font-family:'EB Garamond',serif;font-size:19px;letter-spacing:.16em;text-transform:uppercase;color:#ece7dd;opacity:.88;}
@@ -81,7 +119,7 @@
   </style>
 </head>
 <body>
-  <div id="cur"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14"><polygon id="cp" points="7,1.5 12.5,7 7,12.5 1.5,7" fill="none" stroke="#002B7F" stroke-width="1.2" stroke-linejoin="miter" stroke-miterlimit="50"/></svg></div>
+  <div id="cur"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14"><polygon id="cp" points="7,1.5 12.5,7 7,12.5 1.5,7" fill="none" stroke="#0d1f44" stroke-width="1.2" stroke-linejoin="miter" stroke-miterlimit="50"/></svg></div>
   <div id="root"></div>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
@@ -109,6 +147,19 @@ const TEXT_SIZES = [
 ];
 
 const I18N = { fr: {
+"Jewellery": "Joaillerie",
+"Gemmology": "Gemmologie",
+"Sociology": "Sociologie",
+"Art & Design": "Art et design",
+"Communication": "Communication",
+"Philosophy of Art": "Philosophie de l'art",
+"Jewellery & Luxury Markets": "Bijou et marchés du luxe",
+"Meaning": "Sens",
+"Imagination": "Imaginaire",
+"Time": "Temps",
+"Metamorphosis": "Métamorphose",
+"Cosmology": "Cosmologie",
+"The Sublime": "Le sublime",
 "Ancient Greek": "Grec ancien",
 "Latin": "Latin",
 "3D & Motion Design": "Design 3D et motion design",
@@ -155,14 +206,14 @@ const I18N = { fr: {
 "Ancient Greek & Latin": "Grec ancien et latin",
 "Native": "Langue maternelle",
 "Fluent": "Courant",
-"Basic knowledge": "Notions",
+"Rudiments": "Notions",
 "Direction": "Direction",
 "Research": "Recherche",
 "Writing": "Écriture",
 "About": "À propos",
 "Creative & Strategic Director": "Directrice Créative & Stratégique",
 "Art & Jewellery Historian": "Historienne de l'Art & de la Joaillerie",
-"French-Italian, based in Paris ﹒ Fifteen years of experience in luxury creative strategy for high jewellery, gemmology and watchmaking ﹒ Senior expertise in living heritage, history, myths and tales around the art of adornment ﹒ Fluent in French, Italian, English and German — proficient in Ancient Greek and Latin.": "Franco-italienne, établie à Paris ﹒ Quinze ans d'expérience en stratégie créative du luxe pour la haute joaillerie, la gemmologie et l'horlogerie ﹒ Expertise senior en patrimoine vivant, histoire, mythes et récits autour de l'art de la parure ﹒ Parle couramment le français, l'italien, l'anglais et l'allemand — notions de grec ancien et de latin.",
+"French-Italian, based in Paris ﹒ Fifteen years of experience in luxury creative strategy for high jewellery, gemmology and watchmaking ﹒ Senior expertise in living heritage, history, myths and tales around the art of adornment ﹒ Fluent in French, Italian, English and German — with rudiments of Ancient Greek and Latin.": "Franco-italienne, établie à Paris ﹒ Quinze ans d'expérience en stratégie créative du luxe pour la haute joaillerie, la gemmologie et l'horlogerie ﹒ Expertise senior en patrimoine vivant, histoire, mythes et récits autour de l'art de la parure ﹒ Parle couramment le français, l'italien, l'anglais et l'allemand — notions de grec ancien et de latin.",
 "An Authorial Practice": "Une pratique d'auteur",
 "Laura-Rachel Dubos di Fiorini is a French-Italian, Paris-based creative and strategic director, art historian, writer, art critic, and visual artist whose work operates at the intersection of art history, jewellery, gemmology, mythology, philosophy, and sociology.\n\nAt the core of her professional activity lies her work for the executive leadership of major luxury Maisons. She operates at the level of strategic direction, developing high-level marketing and communication frameworks grounded in historical depth, cultural legitimacy, and intellectual coherence.\n\nHer practice articulates heritage, material knowledge, and symbolic systems into long-term narratives that shape vision, meaning, and projection, positioning marketing as a central vector of cultural construction within the Maison.": "Laura-Rachel Dubos di Fiorini, directrice créative et stratégique franco-italienne établie à Paris, historienne de l'art, écrivaine, critique d'art et artiste visuelle, mène un travail situé à la croisée de l'histoire de l'art, de la joaillerie, de la gemmologie, de la mythologie, de la philosophie et de la sociologie.\n\nAu cœur de son activité professionnelle se trouve son travail auprès des directions générales des grandes Maisons du luxe. Elle intervient au niveau de la direction stratégique, en élaborant des cadres de marketing et de communication de haut niveau, fondés sur la profondeur historique, la légitimité culturelle et la cohérence intellectuelle.\n\nSa pratique articule patrimoine, connaissance des matières et systèmes symboliques en récits de long terme qui façonnent la vision, le sens et la projection, faisant du marketing un vecteur central de construction culturelle au sein de la Maison.",
 "A Scholarly Foundation": "Une formation académique",
@@ -320,6 +371,19 @@ const I18N = { fr: {
 "Editorial Research · Lectures": "Recherche éditoriale · Conférences",
 "Art Thinking · Jewellery Art History": "Art Thinking · Histoire de l'art du bijou"
 }, it: {
+"Jewellery": "Gioielleria",
+"Gemmology": "Gemmologia",
+"Sociology": "Sociologia",
+"Art & Design": "Arte e design",
+"Communication": "Comunicazione",
+"Philosophy of Art": "Filosofia dell'arte",
+"Jewellery & Luxury Markets": "Gioiello e mercati del lusso",
+"Meaning": "Senso",
+"Imagination": "Immaginario",
+"Time": "Tempo",
+"Metamorphosis": "Metamorfosi",
+"Cosmology": "Cosmologia",
+"The Sublime": "Il sublime",
 "Ancient Greek": "Greco antico",
 "Latin": "Latino",
 "3D & Motion Design": "Design 3D e motion design",
@@ -366,14 +430,14 @@ const I18N = { fr: {
 "Ancient Greek & Latin": "Greco antico e latino",
 "Native": "Madrelingua",
 "Fluent": "Fluente",
-"Basic knowledge": "Nozioni",
+"Rudiments": "Rudimenti",
 "Direction": "Direzione",
 "Research": "Ricerca",
 "Writing": "Scrittura",
 "About": "Profilo",
 "Creative & Strategic Director": "Direttrice creativa e strategica",
 "Art & Jewellery Historian": "Storica dell'arte e del gioiello",
-"French-Italian, based in Paris ﹒ Fifteen years of experience in luxury creative strategy for high jewellery, gemmology and watchmaking ﹒ Senior expertise in living heritage, history, myths and tales around the art of adornment ﹒ Fluent in French, Italian, English and German — proficient in Ancient Greek and Latin.": "Franco-italiana, vive a Parigi ﹒ Quindici anni di esperienza nella strategia creativa del lusso per l'alta gioielleria, la gemmologia e l'orologeria ﹒ Competenza senior nel patrimonio vivente, nella storia, nei miti e nei racconti legati all'arte dell'ornamento ﹒ Parla correntemente francese, italiano, inglese e tedesco — buona conoscenza del greco antico e del latino.",
+"French-Italian, based in Paris ﹒ Fifteen years of experience in luxury creative strategy for high jewellery, gemmology and watchmaking ﹒ Senior expertise in living heritage, history, myths and tales around the art of adornment ﹒ Fluent in French, Italian, English and German — with rudiments of Ancient Greek and Latin.": "Franco-italiana, vive a Parigi ﹒ Quindici anni di esperienza nella strategia creativa del lusso per l'alta gioielleria, la gemmologia e l'orologeria ﹒ Competenza senior nel patrimonio vivente, nella storia, nei miti e nei racconti legati all'arte dell'ornamento ﹒ Parla correntemente francese, italiano, inglese e tedesco — buona conoscenza del greco antico e del latino.",
 "An Authorial Practice": "Una pratica d'autore",
 "Laura-Rachel Dubos di Fiorini is a French-Italian, Paris-based creative and strategic director, art historian, writer, art critic, and visual artist whose work operates at the intersection of art history, jewellery, gemmology, mythology, philosophy, and sociology.\n\nAt the core of her professional activity lies her work for the executive leadership of major luxury Maisons. She operates at the level of strategic direction, developing high-level marketing and communication frameworks grounded in historical depth, cultural legitimacy, and intellectual coherence.\n\nHer practice articulates heritage, material knowledge, and symbolic systems into long-term narratives that shape vision, meaning, and projection, positioning marketing as a central vector of cultural construction within the Maison.": "Laura-Rachel Dubos di Fiorini è una direttrice creativa e strategica franco-italiana con sede a Parigi, storica dell'arte, scrittrice, critica d'arte e artista visiva, il cui lavoro si colloca all'incrocio tra storia dell'arte, gioielleria, gemmologia, mitologia, filosofia e sociologia.\n\nAl centro della sua attività professionale si trova il lavoro svolto per la direzione delle grandi Maison del lusso. Opera al livello della direzione strategica, elaborando quadri di marketing e di comunicazione di alto profilo, fondati sulla profondità storica, sulla legittimità culturale e sulla coerenza intellettuale.\n\nLa sua pratica articola patrimonio, conoscenza dei materiali e sistemi simbolici in narrazioni di lungo periodo che danno forma alla visione, al significato e alla proiezione, facendo del marketing un vettore centrale di costruzione culturale all'interno della Maison.",
 "A Scholarly Foundation": "Una formazione accademica",
@@ -531,6 +595,19 @@ const I18N = { fr: {
 "Editorial Research · Lectures": "Ricerca editoriale · Conferenze",
 "Art Thinking · Jewellery Art History": "Art Thinking · Storia dell'arte del gioiello"
 }, zh: {
+"Jewellery": "珠宝",
+"Gemmology": "宝石学",
+"Sociology": "社会学",
+"Art & Design": "艺术与设计",
+"Communication": "传播",
+"Philosophy of Art": "艺术哲学",
+"Jewellery & Luxury Markets": "珠宝与奢侈品市场",
+"Meaning": "意义",
+"Imagination": "想象",
+"Time": "时间",
+"Metamorphosis": "蜕变",
+"Cosmology": "宇宙论",
+"The Sublime": "崇高",
 "Ancient Greek": "古希腊语",
 "Latin": "拉丁语",
 "3D & Motion Design": "3D与动态设计",
@@ -577,14 +654,14 @@ const I18N = { fr: {
 "Ancient Greek & Latin": "古希腊语与拉丁语",
 "Native": "母语",
 "Fluent": "流利",
-"Basic knowledge": "基础",
+"Rudiments": "入门",
 "Direction": "创意指导",
 "Research": "研究",
 "Writing": "写作",
 "About": "关于",
 "Creative & Strategic Director": "创意与战略总监",
 "Art & Jewellery Historian": "艺术与珠宝史学家",
-"French-Italian, based in Paris ﹒ Fifteen years of experience in luxury creative strategy for high jewellery, gemmology and watchmaking ﹒ Senior expertise in living heritage, history, myths and tales around the art of adornment ﹒ Fluent in French, Italian, English and German — proficient in Ancient Greek and Latin.": "法意双籍，常居巴黎 ﹒ 十五年奢侈品创意战略经验，专注高级珠宝、宝石学与制表 ﹒ 资深专长于活态遗产、历史，以及围绕饰物艺术的神话与传说 ﹒ 精通法语、意大利语、英语和德语，并具备古希腊语与拉丁语基础。",
+"French-Italian, based in Paris ﹒ Fifteen years of experience in luxury creative strategy for high jewellery, gemmology and watchmaking ﹒ Senior expertise in living heritage, history, myths and tales around the art of adornment ﹒ Fluent in French, Italian, English and German — with rudiments of Ancient Greek and Latin.": "法意双籍，常居巴黎 ﹒ 十五年奢侈品创意战略经验，专注高级珠宝、宝石学与制表 ﹒ 资深专长于活态遗产、历史，以及围绕饰物艺术的神话与传说 ﹒ 精通法语、意大利语、英语和德语，并具备古希腊语与拉丁语基础。",
 "An Authorial Practice": "作者实践",
 "Laura-Rachel Dubos di Fiorini is a French-Italian, Paris-based creative and strategic director, art historian, writer, art critic, and visual artist whose work operates at the intersection of art history, jewellery, gemmology, mythology, philosophy, and sociology.\n\nAt the core of her professional activity lies her work for the executive leadership of major luxury Maisons. She operates at the level of strategic direction, developing high-level marketing and communication frameworks grounded in historical depth, cultural legitimacy, and intellectual coherence.\n\nHer practice articulates heritage, material knowledge, and symbolic systems into long-term narratives that shape vision, meaning, and projection, positioning marketing as a central vector of cultural construction within the Maison.": "劳拉-蕾切尔·杜博斯·迪·菲奥里尼（Laura-Rachel Dubos di Fiorini）是一位法意双籍、常居巴黎的创意与战略总监、艺术史学家、作家、艺术评论家和视觉艺术家，其工作处于艺术史、珠宝、宝石学、神话学、哲学与社会学的交汇之处。\n\n她职业活动的核心，是为各大奢侈品世家的最高管理层提供服务。她在战略层面开展工作，构建以历史深度、文化正当性与思想连贯性为根基的高端营销与传播框架。\n\n她的实践将传承、材料知识与象征体系融汇为长期叙事，塑造品牌的愿景、意义与投射，使营销成为品牌世家内部文化建构的核心载体。",
 "A Scholarly Foundation": "学术根基",
@@ -799,7 +876,7 @@ const KEY_TILES = [
   { title: "Expertise", groups: [["Strategy", ["Marketing Strategy", "Brand Strategy", "Storytelling", "Communications", "Visual & Corporate Identity", "Digital Strategy", "Luxury Markets"]], ["Creation", ["Creative Direction", "Visual Content Creation", "Filmmaking", "Video Production", "3D & Motion Design", "Writing"]], ["Scholarship", ["Art History", "Jewellery Art History", "Philosophy", "Mythology"]]] },
   { title: "Clients", logos: [["Cartier", "logo-cartier.svg", 24], ["De Beers Group", "logo-debeers.svg", 14], ["Chopard", "logo-chopard.svg", 32], ["Richemont", "logo-richemont.svg", 9], ["Mediobanca", "logo-mediobanca.png", 34], ["Havas", "logo-havas.svg", 20], ["McCann", "logo-mccann.svg", 20], ["Bilan", "logo-bilan.svg", 24], ["Imprimerie du Marais", "logo-imprimerie.svg", 15]] },
   { title: "Education", edu: [["Christie's Education", "History of Jewellery Design, 1880 to Now"], ["Sotheby's Institute of Art", "Art History & Philosophy"], ["Université de Lille", "BA History of Art"], ["ESTRI", "MA Management & Communications"], ["Université Lumière Lyon 2", "BA Communication Sciences"], ["Bauhaus-Universität Weimar", "BA Art & Design, European Media Culture"]] },
-  { title: "Languages", langs: [["French", "Native"], ["English", "Bilingual"], ["German", "Bilingual"], ["Italian", "Bilingual"], ["Japanese", "Basic knowledge"], ["Ancient Greek", "Basic knowledge"], ["Latin", "Basic knowledge"]] },
+  { title: "Languages", langs: [["French", "Native"], ["English", "Bilingual"], ["German", "Bilingual"], ["Italian", "Bilingual"], ["Japanese", "Rudiments"], ["Ancient Greek", "Rudiments"], ["Latin", "Rudiments"]] },
 ];
 function KeyTiles() {
   const tr = useT();
@@ -890,9 +967,97 @@ function Transition({ children, page }) {
   return <div style={{ opacity: show ? 1 : 0, transform: show ? "none" : "translateY(18px)", transition: "opacity 0.7s cubic-bezier(.22,.68,0,1), transform 0.7s cubic-bezier(.22,.68,0,1)" }}>{children}</div>;
 }
 
+const ABOUT_ANIMS = {
+  "An Authorial Practice": function AnimAuthorial({ tr }) {
+    const fields = ["Art History", "Jewellery", "Gemmology", "Mythology", "Philosophy", "Sociology"];
+    return (
+      <svg viewBox="0 0 320 320" className="anim-svg">
+        <g className="spin-slow" style={{ transformOrigin: "160px 160px" }}>
+          <circle cx="160" cy="160" r="118" className="ln faint" />
+          {fields.map((f, i) => { const a = (i / 6) * Math.PI * 2 - Math.PI / 2; const x = 160 + 118 * Math.cos(a), y = 160 + 118 * Math.sin(a);
+            return <g key={f}><line x1={x} y1={y} x2="160" y2="160" className="ln ray" style={{ animationDelay: (i * 0.5) + "s" }} /><circle cx={x} cy={y} r="3" className="dot" /></g>; })}
+        </g>
+        {fields.map((f, i) => { const a = (i / 6) * Math.PI * 2 - Math.PI / 2; const x = 160 + 142 * Math.cos(a), y = 160 + 142 * Math.sin(a) + 3;
+          return <text key={f} x={x} y={y} textAnchor="middle" className="lbl" style={{ animationDelay: (i * 0.5) + "s" }}>{tr(f)}</text>; })}
+        <g className="gem-pulse" style={{ transformOrigin: "160px 160px" }}>
+          <polygon points="160,132 186,150 160,190 134,150" className="ln gold" />
+          <polyline points="134,150 186,150" className="ln gold" /><polyline points="148,140 160,150 172,140" className="ln gold thin" /><polyline points="160,150 160,190" className="ln gold thin" />
+        </g>
+      </svg>
+    );
+  },
+  "A Scholarly Foundation": function AnimScholar({ tr }) {
+    const strata = ["Art & Design", "Communication", "Art History", "Philosophy of Art", "Jewellery & Luxury Markets"];
+    return (
+      <svg viewBox="0 0 320 320" className="anim-svg">
+        {strata.map((s, i) => { const y = 258 - i * 40; return (
+          <g key={s} className="stratum" style={{ animationDelay: (i * 0.9) + "s" }}>
+            <line x1={70 + i * 10} y1={y} x2={250 - i * 10} y2={y} className="ln gold" />
+            <text x="160" y={y - 12} textAnchor="middle" className="lbl">{tr(s)}</text>
+          </g>); })}
+        <line x1="160" y1="282" x2="160" y2="48" className="ln faint rise" />
+        <circle cx="160" cy="44" r="3.5" className="dot rise-dot" />
+      </svg>
+    );
+  },
+  "Narrative Strategy": function AnimNarrative({ tr }) {
+    const ends = [["Heritage", 50], ["Meaning", 160], ["Imagination", 270]];
+    return (
+      <svg viewBox="0 0 320 320" className="anim-svg">
+        <g className="gem-pulse" style={{ transformOrigin: "160px 250px" }}>
+          <polygon points="160,226 184,242 160,276 136,242" className="ln gold" />
+          <polyline points="136,242 184,242" className="ln gold thin" />
+        </g>
+        {ends.map(([w, x], i) => (
+          <g key={w}>
+            <path d={`M160 230 Q ${(160 + x) / 2} ${150 - Math.abs(160 - x) * 0.2} ${x} 70`} className="ln gold beam" style={{ animationDelay: (i * 0.8) + "s" }} />
+            <circle cx={x} cy="70" r="3" className="dot twinkle" style={{ animationDelay: (i * 0.8 + 1.6) + "s" }} />
+            <text x={x} y="52" textAnchor="middle" className="lbl" style={{ animationDelay: (i * 0.8 + 1.6) + "s" }}>{tr(w)}</text>
+          </g>
+        ))}
+        {[...Array(14)].map((_, k) => <circle key={k} cx={30 + (k * 53) % 260} cy={20 + (k * 37) % 120} r="0.9" className="dot twinkle faintdot" style={{ animationDelay: (k * 0.37) + "s" }} />)}
+      </svg>
+    );
+  },
+  "An Independent Practice": function AnimIndependent({ tr }) {
+    const words = ["Time", "Metamorphosis", "Cosmology", "The Sublime"];
+    return (
+      <svg viewBox="0 0 320 320" className="anim-svg">
+        <ellipse cx="160" cy="160" rx="120" ry="44" className="ln faint" transform="rotate(-18 160 160)" />
+        <g className="orbit" style={{ transformOrigin: "160px 160px" }}><circle cx="280" cy="160" r="3" className="dot" /></g>
+        <circle cx="160" cy="160" r="70" className="ln faint" />
+        <g className="morph"><circle cx="160" cy="160" r="20" className="ln gold m1" /><polygon points="160,138 182,160 160,182 138,160" className="ln gold m2" /><polygon points="160,134 166,154 186,160 166,166 160,186 154,166 134,160 154,154" className="ln gold m3" /></g>
+        {words.map((w, i) => <text key={w} x="160" y="262" textAnchor="middle" className="lbl cycle" style={{ animationDelay: (i * 2.5) + "s" }}>{tr(w)}</text>)}
+      </svg>
+    );
+  },
+};
+function AboutAnimModal({ title, onClose }) {
+  const tr = useT();
+  useEffect(() => { const k = e => { if (e.key === "Escape") onClose(); }; window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, []);
+  const A = ABOUT_ANIMS[title];
+  return (
+    <div className="key-overlay" onClick={onClose}>
+      <div className="key-pop anim-pop" onClick={e => e.stopPropagation()}>
+        <button className="key-close" onClick={onClose} aria-label="Close">×</button>
+        <h3 className="key-pop-title">{tr(title)}</h3>
+        {A && <A tr={tr} />}
+      </div>
+    </div>
+  );
+}
+function EyeButton({ onClick }) {
+  return (
+    <button className="eye-btn" onClick={onClick} aria-label="View">
+      <svg width="18" height="12" viewBox="0 0 24 16" fill="none" stroke="currentColor" strokeWidth="1.1"><path d="M1 8 C 5 2, 19 2, 23 8 C 19 14, 5 14, 1 8 Z"/><circle cx="12" cy="8" r="3"/></svg>
+    </button>
+  );
+}
+
 function Profile() {
   const r = useReveal(6, 100);
   const tr = useT();
+  const [anim, setAnim] = useState(null);
   return (
     <div style={{ maxWidth: "660px", margin: "72px auto 0", padding: "80px 0 0" }} className="page-wrap">
 
@@ -911,12 +1076,13 @@ function Profile() {
         </div>
         <div style={fa(r, 2)}>
           <p id="profile-intro" style={{ fontFamily: "'Outfit',sans-serif", fontSize: "14px", fontWeight: 300, lineHeight: 2, letterSpacing: "0.02em", margin: "0", textAlign: "center" }}>
-            {tr("French-Italian, based in Paris ﹒ Fifteen years of experience in luxury creative strategy for high jewellery, gemmology and watchmaking ﹒ Senior expertise in living heritage, history, myths and tales around the art of adornment ﹒ Fluent in French, Italian, English and German — proficient in Ancient Greek and Latin.")}
+            {tr("French-Italian, based in Paris ﹒ Fifteen years of experience in luxury creative strategy for high jewellery, gemmology and watchmaking ﹒ Senior expertise in living heritage, history, myths and tales around the art of adornment ﹒ Fluent in French, Italian, English and German — with rudiments of Ancient Greek and Latin.")}
           </p>
         </div>
       </div>
 
       <KeyTiles />
+      {anim && <AboutAnimModal title={anim} onClose={() => setAnim(null)} />}
 
       {/* ZONE JOUR — texte long, apparaît dans le beige */}
       <div id="day-zone" className="content-card light-card" style={{ padding: "56px 56px 120px" }}>
@@ -930,7 +1096,7 @@ function Profile() {
             ["An Independent Practice", "Alongside this strategic dimension, Laura-Rachel maintains an independent artistic practice as a writer and visual artist.\n\nHer work explores the tangible heritage of objects and the intangible heritage of narratives, engaging with themes of time, metamorphosis, cosmology, and the sublime.\n\nHer interdisciplinary approach draws on ancient myths, symbolic systems, and material history, translating complex cultural structures into visual and textual forms."],
           ].map(([title, text], i) => (
             <div key={i} style={{ margin: i < 3 ? "0 0 40px" : "0" }}>
-              <p style={{ fontFamily: "'Outfit',sans-serif", fontSize: "10px", letterSpacing: "3px", textTransform: "uppercase", color: "#2c2622", margin: "0 0 14px", fontWeight: 500, background: "none", padding: "0 0 8px 0", borderBottom: "1px solid #58504a", display: "block" }}>{tr(title)}</p>
+              <p style={{ fontFamily: "'Outfit',sans-serif", fontSize: "10px", letterSpacing: "3px", textTransform: "uppercase", color: "#2c2622", margin: "0 0 14px", fontWeight: 500, background: "none", padding: "0 0 8px 0", borderBottom: "1px solid #58504a", display: "flex", justifyContent: "space-between", alignItems: "center" }}><span>{tr(title)}</span><EyeButton onClick={() => setAnim(title)} /></p>
               {tr(text).split('\n\n').map((para, j) => (
                 <p key={j} style={{ fontFamily: "'Outfit',sans-serif", fontSize: "15px", lineHeight: 2, fontWeight: 300, margin: j < text.split('\n\n').length - 1 ? "0 0 16px" : "0", textAlign: "left" }}>{para}</p>
               ))}
@@ -1405,13 +1571,27 @@ ReactDOM.createRoot(document.getElementById("root")).render(<App />);
     (function(){
       const cur = document.getElementById('cur');
       const cp = document.getElementById('cp');
+      const NAVY='#0d1f44', GOLD='#cbb791'; let lx=0, ly=0, ticking=false, col=NAVY;
+      function isDark(el){
+        while(el && el!==document.documentElement){
+          if(el.tagName==='IMG'||el.tagName==='VIDEO'||el.tagName==='IFRAME'||el.tagName==='CANVAS') return true;
+          const c=getComputedStyle(el).backgroundColor; const m=c.match(/[\d.]+/g);
+          if(m){ const a=m.length>3?parseFloat(m[3]):1; if(a>0.25){ const L=(0.299*m[0]+0.587*m[1]+0.114*m[2])/255; return L<0.45; } }
+          el=el.parentElement;
+        }
+        const b=getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g); if(b){return (0.299*b[0]+0.587*b[1]+0.114*b[2])/255<0.45;} return false;
+      }
+      function update(){ ticking=false; const el=document.elementFromPoint(lx,ly); const c=isDark(el)?GOLD:NAVY; if(c!==col){col=c; cp.setAttribute('stroke',c); if(cp.getAttribute('fill')!=='none') cp.setAttribute('fill',c);} }
+      cp.setAttribute('stroke',NAVY);
       document.addEventListener('mousemove', function(e){
         cur.style.left = e.clientX + 'px';
         cur.style.top = e.clientY + 'px';
+        lx=e.clientX; ly=e.clientY; if(!ticking){ticking=true; requestAnimationFrame(update);}
       }, {passive:true});
+      document.addEventListener('scroll', function(){ if(!ticking){ticking=true; requestAnimationFrame(update);} }, {passive:true});
       document.addEventListener('mouseover', function(e){
         if(e.target.closest('a,button,nav span,[onclick]')){
-          cp.setAttribute('fill','#002B7F');
+          cp.setAttribute('fill',col);
         }
       });
       document.addEventListener('mouseout', function(e){
@@ -1465,7 +1645,6 @@ ReactDOM.createRoot(document.getElementById("root")).render(<App />);
 
       // Curseur — bleu la nuit, bleu nuit le jour
       const cp = document.getElementById('cp');
-      if (cp) cp.setAttribute('stroke', '#002B7F');
 
       // Zone jour — apparaît à partir de 40% du scroll
       const dayZone = document.getElementById('day-zone');
