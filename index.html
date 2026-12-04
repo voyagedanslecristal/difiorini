@@ -17,6 +17,15 @@
     a,button{color:inherit}
     button{font:inherit}
     *{cursor:none!important}
+    #intro{position:fixed;inset:0;z-index:2147483000;perspective:1400px;pointer-events:auto;}
+    #intro .intro-sheet{position:absolute;inset:-2%;background:rgba(236,230,218,0.58);backdrop-filter:blur(14px) saturate(.9);-webkit-backdrop-filter:blur(14px) saturate(.9);transform-origin:50% 0%;transition:transform 1.3s cubic-bezier(.7,0,.25,1),opacity 1.3s ease;box-shadow:0 30px 80px rgba(0,0,0,0.25);}
+    #intro .intro-sheet::before{content:'';position:absolute;inset:0;opacity:.22;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .5  0 0 0 0 .45  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23p)'/></svg>");}
+    #intro .intro-tape{position:absolute;left:0;right:0;top:50%;height:34px;margin-top:-17px;background:rgba(250,248,244,0.55);box-shadow:0 1px 0 rgba(255,255,255,0.6) inset,0 1px 3px rgba(0,0,0,0.08);transition:opacity .6s ease .3s;}
+    #intro .intro-label{position:absolute;left:50%;top:50%;width:min(300px,64vw);height:82px;margin:-41px 0 0 calc(min(300px,64vw) / -2);background:#d8c9a8;background-image:linear-gradient(160deg,rgba(255,255,255,0.18),rgba(0,0,0,0.04));box-shadow:0 2px 4px rgba(60,40,10,0.18),0 8px 18px rgba(60,40,10,0.12);transform:rotate(-7deg);transform-origin:8% 50%;display:flex;align-items:center;justify-content:center;transition:transform 1s cubic-bezier(.55,0,.3,1),box-shadow 1s ease,opacity .5s ease .7s;}
+    #intro .intro-label span{font-family:'EB Garamond',serif;font-style:italic;font-weight:400;font-size:40px;letter-spacing:.02em;color:#2c2622;}
+    #intro.peel .intro-label{transform:rotate(-14deg) translate(40px,-150px) rotateY(-28deg) rotateX(22deg);box-shadow:0 30px 50px rgba(60,40,10,0.28);opacity:0;}
+    #intro.peel .intro-tape{opacity:0;}
+    #intro.lift .intro-sheet{transform:translateY(-104%) rotateX(14deg);opacity:.4;}
     #cur{position:fixed;top:0;left:0;pointer-events:none;z-index:2147483647;transform:translate(-50%,-50%)}
     .glass-nav{background:rgba(5,8,18,0.22)!important;backdrop-filter:blur(20px)!important;-webkit-backdrop-filter:blur(20px)!important;border-bottom:1px solid rgba(255,255,255,0.04)!important;z-index:1000!important;}
     .content-card{background:rgba(7,12,26,0.82);border:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 24px 80px rgba(0,0,0,0.35);}
@@ -130,6 +139,26 @@
   </style>
 </head>
 <body>
+  <div id="intro" aria-hidden="true">
+    <div class="intro-sheet">
+      <div class="intro-tape"></div>
+      <div class="intro-label"><span>Di Fiorini</span></div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var el=document.getElementById('intro');
+    var seen=false; try{seen=sessionStorage.getItem('introSeen')==='1';}catch(e){}
+    if(seen||window.matchMedia('(prefers-reduced-motion: reduce)').matches){el.parentNode.removeChild(el);return;}
+    try{sessionStorage.setItem('introSeen','1');}catch(e){}
+    document.documentElement.style.overflow='hidden';
+    function done(){ if(!el.parentNode) return; document.documentElement.style.overflow=''; el.parentNode.removeChild(el); }
+    setTimeout(function(){ el.classList.add('peel'); }, 1100);
+    setTimeout(function(){ el.classList.add('lift'); }, 2300);
+    setTimeout(done, 3700);
+    el.addEventListener('click', function(){ el.classList.add('peel','lift'); setTimeout(done, 900); });
+  })();
+  </script>
   <div id="cur"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14"><polygon id="cp" points="7,1.5 12.5,7 7,12.5 1.5,7" fill="none" stroke="#0d1f44" stroke-width="1.2" stroke-linejoin="miter" stroke-miterlimit="50"/></svg></div>
   <div id="root"></div>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
