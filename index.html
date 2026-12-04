@@ -53,8 +53,9 @@
     .key-group+.key-group{margin-top:22px;}
     .key-group-t{font-family:'EB Garamond',serif;font-style:italic;font-size:19px;color:#2c2622;margin:0 0 4px;}
     .key-group .key-list li{padding:5px 0;}
-    .key-logos{display:flex;flex-direction:column;align-items:center;gap:30px;padding:6px 0 4px;}
-    .key-logos img{display:block;width:auto;max-width:230px;opacity:.85;}
+    .key-logos{display:flex;flex-direction:column;align-items:center;gap:24px;padding:6px 0 4px;}
+    .key-logos img{display:block;width:auto;max-width:230px;opacity:.85;filter:grayscale(1) brightness(.45);mix-blend-mode:multiply;}
+    .key-wordmark{font-family:'EB Garamond',serif;font-size:19px;letter-spacing:.16em;text-transform:uppercase;color:#2c2622;opacity:.85;}
     .key-edu li{flex-direction:column;align-items:center;gap:2px;padding:12px 0;}
     .key-t{font-size:19px;}
     @media (max-width: 720px){.key-tiles{gap:8px;grid-template-columns:repeat(2,1fr);}.key-tile:last-child{grid-column:1 / -1;aspect-ratio:5.8/1;}.key-tile{aspect-ratio:2.8/1;}.key-t{font-size:19px;}.key-n{font-size:11px;letter-spacing:2px;}.key-plus{bottom:6px;right:9px;font-size:13px;}.key-pop{padding:38px 24px 30px;}}
@@ -785,7 +786,7 @@ function Hr({ w = 44, s = {} }) { return <div style={{ width: w, height: "0.5px"
 const KEY_TILES = [
   { title: "Expertise", groups: [["Strategy", ["Marketing Strategy", "Brand Strategy", "Communications", "Visual & Corporate Identity", "Digital Strategy", "Luxury Markets"]], ["Creation", ["Creative Direction", "Storytelling", "Visual Content Creation", "Filmmaking", "Video Production", "Writing"]], ["Scholarship", ["Art History", "Jewellery Art History", "Philosophy", "Mythology"]]] },
   { title: "Experience", edu: [["De Beers Group", "2025 – present"], ["Cartier", "2021 – 2025"], ["Bilan", "Art, Philosophy & Luxury Columnist · 2020 – 2022"], ["Imprimerie du Marais", "2021"], ["Mediobanca Group · RAM AI", "2019 – 2020"], ["Chopard", "2016 – 2019"], ["Havas · McCann", "2012 – 2013"]] },
-  { title: "Clients", logos: [["Cartier", "logo-cartier.svg", 38], ["De Beers Group", "logo-debeers.svg", 16], ["Chopard", "logo-chopard.svg", 46], ["Richemont", "logo-richemont.svg", 12]] },
+  { title: "Clients", logos: [["Cartier", "logo-cartier.svg", 38], ["De Beers Group", "logo-debeers.svg", 16], ["Chopard", "logo-chopard.svg", 46], ["Richemont", "logo-richemont.svg", 12], ["Mediobanca", "logo-mediobanca.png", 30], ["Havas", "logo-havas.svg", 22], ["McCann", "logo-mccann.png", 22], ["Bilan", null], ["Imprimerie du Marais", null]] },
   { title: "Education", edu: [["Christie's Education", "History of Jewellery Design, 1880 to Now"], ["Sotheby's Institute of Art", "Art History & Philosophy"], ["Université de Lille", "BA History of Art"], ["ESTRI", "Master Intercultural Management & Communications"], ["Université Lumière Lyon 2", "BA Communication Sciences"], ["Bauhaus-Universität Weimar", "BA Art & Design, European Media Culture"]] },
   { title: "Languages", langs: [["French", "Native"], ["English", "Bilingual"], ["German", "Bilingual"], ["Italian", "Bilingual"], ["Japanese", "Basic knowledge"], ["Ancient Greek & Latin", "Basic knowledge"]] },
 ];
@@ -811,7 +812,7 @@ function KeyTiles() {
             <h3 className="key-pop-title">{tr(t.title)}</h3>
             {t.items && <ul className="key-list">{t.items.map(x => <li key={x}>{tr(x)}</li>)}</ul>}
             {t.groups && t.groups.map(([g, xs]) => <div key={g} className="key-group"><p className="key-group-t">{tr(g)}</p><ul className="key-list">{xs.map(x => <li key={x}>{tr(x)}</li>)}</ul></div>)}
-            {t.logos && <div className="key-logos">{t.logos.map(([n, f, h]) => <img key={n} src={f} alt={n} style={{ height: h + "px" }} />)}</div>}
+            {t.logos && <div className="key-logos">{t.logos.map(([n, f, h]) => f ? <img key={n} src={f} alt={n} style={{ height: h + "px" }} /> : <span key={n} className="key-wordmark">{n}</span>)}</div>}
             {t.edu && <ul className="key-list key-edu">{t.edu.map(([u, d]) => <li key={u}><span>{u}</span><em>{tr(d)}</em></li>)}</ul>}
             {t.langs && <ul className="key-list">{t.langs.map(([l, lv]) => <li key={l}><span>{tr(l)}</span><em>{tr(lv)}</em></li>)}</ul>}
           </div>
