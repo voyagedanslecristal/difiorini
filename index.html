@@ -33,7 +33,7 @@
     .float-box{background:rgba(237,229,216,0.45);border:1px solid #0d1f44;border-radius:50%;}
     .float-btn:hover{opacity:.6;}
     @media (max-width: 720px){.float-ui .float-left{left:14px;bottom:16px;}.float-ui .float-top{right:14px;bottom:16px;}.float-btn{width:34px;height:34px;}}
-    .key-tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:0 0 32px;}
+    .key-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 32px;}
     .key-tile{aspect-ratio:1.6/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(60,62,70,0.38);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:0.5px solid rgba(238,232,216,0.32);color:#eee8d8!important;padding:0;position:relative;transition:transform .45s ease,border-color .45s ease,background .45s ease;}
     .key-tile:hover{transform:translateY(-4px);border-color:rgba(238,232,216,0.75);background:rgba(60,62,70,0.55);}
     .key-n{font-family:'EB Garamond',serif;font-size:13px;letter-spacing:3px;opacity:.75;}
@@ -58,7 +58,7 @@
     .key-wordmark{font-family:'EB Garamond',serif;font-size:19px;letter-spacing:.16em;text-transform:uppercase;color:#2c2622;opacity:.85;}
     .key-edu li{flex-direction:column;align-items:center;gap:2px;padding:12px 0;}
     .key-t{font-size:19px;}
-    @media (max-width: 720px){.key-tiles{gap:8px;grid-template-columns:repeat(2,1fr);}.key-tile:last-child{grid-column:1 / -1;aspect-ratio:5.8/1;}.key-tile{aspect-ratio:2.8/1;}.key-t{font-size:19px;}.key-n{font-size:11px;letter-spacing:2px;}.key-plus{bottom:6px;right:9px;font-size:13px;}.key-pop{padding:38px 24px 30px;}}
+    @media (max-width: 720px){.key-tiles{gap:8px;grid-template-columns:repeat(2,1fr);}.key-tile{aspect-ratio:2.8/1;}.key-t{font-size:19px;}.key-n{font-size:11px;letter-spacing:2px;}.key-plus{bottom:6px;right:9px;font-size:13px;}.key-pop{padding:38px 24px 30px;}}
     .nav-logo{color:#eee8d8!important;transition:font-size .4s ease;}
     .nav-left,.nav-right{transition:opacity .4s ease,visibility .4s ease;}
     nav.nav-scrolled .nav-left,nav.nav-scrolled .nav-right{opacity:0;visibility:hidden;pointer-events:none;}
@@ -788,7 +788,6 @@ function Hr({ w = 44, s = {} }) { return <div style={{ width: w, height: "0.5px"
 
 const KEY_TILES = [
   { title: "Expertise", groups: [["Strategy", ["Marketing Strategy", "Brand Strategy", "Storytelling", "Communications", "Visual & Corporate Identity", "Digital Strategy", "Luxury Markets"]], ["Creation", ["Creative Direction", "Visual Content Creation", "Filmmaking", "Video Production", "3D & Motion Design", "Writing"]], ["Scholarship", ["Art History", "Jewellery Art History", "Philosophy", "Mythology"]]] },
-  { title: "Experience", edu: [["De Beers Group", "2025 – present"], ["Cartier", "2021 – 2025"], ["Bilan", "Art, Philosophy & Luxury Columnist · 2020 – 2022"], ["Imprimerie du Marais", "2021"], ["Mediobanca Group · RAM AI", "2019 – 2020"], ["Chopard", "2016 – 2019"], ["Havas · McCann", "2012 – 2013"]] },
   { title: "Clients", logos: [["Cartier", "logo-cartier.svg", 24], ["De Beers Group", "logo-debeers.svg", 14], ["Chopard", "logo-chopard.svg", 32], ["Richemont", "logo-richemont.svg", 9], ["Mediobanca", "logo-mediobanca.png", 34], ["Havas", "logo-havas.svg", 20], ["McCann", "logo-mccann.svg", 20], ["Bilan", "logo-bilan.svg", 24], ["Imprimerie du Marais", "logo-imprimerie.svg", 15]] },
   { title: "Education", edu: [["Christie's Education", "History of Jewellery Design, 1880 to Now"], ["Sotheby's Institute of Art", "Art History & Philosophy"], ["Université de Lille", "BA History of Art"], ["ESTRI", "Master Intercultural Management & Communications"], ["Université Lumière Lyon 2", "BA Communication Sciences"], ["Bauhaus-Universität Weimar", "BA Art & Design, European Media Culture"]] },
   { title: "Languages", langs: [["French", "Native"], ["English", "Bilingual"], ["German", "Bilingual"], ["Italian", "Bilingual"], ["Japanese", "Basic knowledge"], ["Ancient Greek & Latin", "Basic knowledge"]] },
