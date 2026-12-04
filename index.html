@@ -149,7 +149,7 @@
     var gl=cv.getContext('webgl',{premultipliedAlpha:true,alpha:true});
     if(!gl){el.parentNode.removeChild(el);return;}
     document.documentElement.style.overflow='hidden';
-    var v=document.createElement('video'); v.muted=true; v.defaultMuted=true; v.setAttribute('muted',''); v.playsInline=true; v.setAttribute('playsinline',''); v.preload='auto'; v.crossOrigin='anonymous'; var wide=innerWidth/innerHeight>0.9, VA=wide?16/9:9/16; v.src=wide?'intro-veil-wide.mp4?v=2':'intro-veil.mp4?v=1';
+    var v=document.createElement('video'); v.muted=true; v.defaultMuted=true; v.setAttribute('muted',''); v.playsInline=true; v.setAttribute('playsinline',''); v.preload='auto'; v.crossOrigin='anonymous'; var wide=innerWidth/innerHeight>0.9, VA=wide?16/9:9/16; v.src=wide?'intro-veil-wide.mp4?v=3':'intro-veil.mp4?v=1';
     function sh(t,src){var o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return o;}
     var pr=gl.createProgram();
     gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}'));
