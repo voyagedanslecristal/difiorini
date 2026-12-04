@@ -147,14 +147,18 @@
     if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){el.parentNode.removeChild(el);return;}
     document.documentElement.style.overflow='hidden';
     var v=el.querySelector('video'), done=false, mob=innerWidth/innerHeight<0.8;
-    v.poster=mob?'intro-mobile.jpg?v=1':'intro-desktop.jpg?v=1';
+    v.poster=mob?'intro-mobile.jpg?v=1':'intro-desktop.jpg?v=1'; v.preload='auto';
     v.src=mob?'intro-mobile.mp4?v=1':'intro-desktop.mp4?v=1';
     function finish(){ if(done) return; done=true; document.documentElement.style.overflow=''; el.style.transition='opacity .9s ease'; el.style.opacity='0'; setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); },950); }
     v.addEventListener('ended',function(){ setTimeout(finish,250); });
     v.addEventListener('error',finish);
     el.addEventListener('click',finish);
-    var p=v.play(); if(p&&p.catch) p.catch(finish);
-    setTimeout(finish,12000);
+    v.muted=true; v.defaultMuted=true; v.setAttribute('muted','');
+    var started=false;
+    function start(){ if(started||done) return; started=true; setTimeout(function(){ var p=v.play(); if(p&&p.catch) p.catch(finish); },900); }
+    v.addEventListener('canplaythrough',start);
+    setTimeout(start,3500);
+    setTimeout(finish,16000);
   })();
   </script>
   <div id="cur"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14"><polygon id="cp" points="7,1.5 12.5,7 7,12.5 1.5,7" fill="none" stroke="#0d1f44" stroke-width="1.2" stroke-linejoin="miter" stroke-miterlimit="50"/></svg></div>
