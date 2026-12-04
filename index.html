@@ -22,6 +22,16 @@
     .wcard:hover .wimg{filter:grayscale(0%);}
     .wcard .wcut{position:absolute;right:4px;bottom:6px;width:min(48%,280px);height:72%;opacity:0;transform:translate(14px,10px) scale(.9) rotate(4deg);transition:opacity .5s ease,transform .7s cubic-bezier(.2,.8,.2,1);background-size:contain;background-repeat:no-repeat;background-position:right bottom;filter:drop-shadow(0 12px 16px rgba(40,25,10,.38)) drop-shadow(0 2px 3px rgba(40,25,10,.25));pointer-events:none;z-index:2;}
     .wcard:hover .wcut{opacity:1;transform:rotate(-2deg);}
+    .page-head{margin:0 0 40px;padding:0 4px;}
+    .page-head h2{font-family:'EB Garamond',serif;font-weight:400;color:#f4eee3;margin:0 0 14px;text-shadow:0 2px 24px rgba(0,0,0,.55);}
+    .page-head p{font-family:'Outfit',sans-serif;font-weight:300;color:#ddd3c2;font-size:14.5px;line-height:1.85;margin:0;max-width:600px;text-shadow:0 1px 14px rgba(0,0,0,.6);}
+    .proj-list{padding:0 72px 24px;}
+    .pv-A .page-head h2{font-size:56px;letter-spacing:.01em;}
+    .pv-A .proj-item{position:relative;}
+    .pv-A .proj-item + .proj-item{border-top:1px solid rgba(44,38,34,.4);margin:0 -72px;padding:14px 72px 0;}
+    .pv-A .proj-item + .proj-item::before{left:28px;top:60px;}
+    .pv-A .proj-item::before{content:attr(data-n);position:absolute;left:-44px;top:46px;font-family:'EB Garamond',serif;font-size:13px;letter-spacing:2px;color:#a88c5c;}
+    @media (max-width:760px){ .proj-list{padding:0 22px 16px!important;} .pv-A .proj-item + .proj-item{margin:0 -22px!important;padding:14px 22px 0!important;} .pv-A .proj-item::before{position:static;display:block;padding-top:28px;margin-bottom:-24px;} .page-head h2{font-size:42px!important;} }
     #cur{position:fixed;top:0;left:0;pointer-events:none;z-index:2147483647;transform:translate(-50%,-50%)}
     .glass-nav{background:rgba(5,8,18,0.22)!important;backdrop-filter:blur(20px)!important;-webkit-backdrop-filter:blur(20px)!important;border-bottom:1px solid rgba(255,255,255,0.04)!important;z-index:1000!important;}
     .content-card{background:rgba(7,12,26,0.82);border:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 24px 80px rgba(0,0,0,0.35);}
@@ -1355,32 +1365,29 @@ function ProjectCard({ project, isCreative, onPdf, boxed }) {
   );
 }
 
-function CreativeDirection({ onPdf }) {
-  const r = useReveal(CREATIVE_WORKS.length + 1, 80);
+function PageSection({ title, sub, items, isCreative, onPdf }) {
+  const r = useReveal(items.length + 1, 80);
   const tr = useT();
+  const V = 'A';
   return (
-    <div style={{ maxWidth: "660px", margin: "72px auto 0", padding: "80px 0 120px" }} className="page-wrap">
-      <div className="content-card light-card sep-card" style={{ padding: "48px 72px 44px", ...fa(r, 0) }}>
-        <h2 style={{ fontFamily: "'EB Garamond',serif", fontSize: "44px", fontWeight: 400, color: "#2c2622", margin: "0 0 12px" }}>{tr("Direction")}</h2>
-        <p style={{ fontFamily: "'Outfit',sans-serif", fontSize: "14px", lineHeight: 1.8, color: "#8a8078", fontWeight: 300, margin: "0", maxWidth: "660px" }}>{tr("Immersive films, narrative worlds, and visual universes conceived for the great houses of luxury — each grounded in original art-historical and mythological research.")}</p>
+    <div style={{ maxWidth: "660px", margin: "72px auto 0", padding: "80px 0 120px" }} className={"page-wrap pv-" + V}>
+      <div className="page-head" style={fa(r, 0)}>
+        <h2>{tr(title)}</h2>
+        <p>{tr(sub)}</p>
       </div>
-      {CREATIVE_WORKS.map((w, i) => <div key={i} className="content-card light-card sep-card" style={{ padding: "0 72px", marginTop: "14px", ...fa(r, i + 1) }}><ProjectCard project={w} isCreative boxed onPdf={onPdf} /></div>)}
+      <div className="content-card light-card proj-list" style={{ ...fa(r, 1) }}>
+        {items.map((w, i) => <div key={i} className="proj-item" data-n={String(i + 1).padStart(2, '0')}><ProjectCard project={w} isCreative={isCreative} boxed onPdf={onPdf} /></div>)}
+      </div>
     </div>
   );
 }
 
+function CreativeDirection({ onPdf }) {
+  return <PageSection title="Direction" sub="Immersive films, narrative worlds, and visual universes conceived for the great houses of luxury — each grounded in original art-historical and mythological research." items={CREATIVE_WORKS} isCreative onPdf={onPdf} />;
+}
+
 function WritingResearch({ onPdf }) {
-  const r = useReveal(WRITINGS.length + 1, 80);
-  const tr = useT();
-  return (
-    <div style={{ maxWidth: "660px", margin: "72px auto 0", padding: "80px 0 120px" }} className="page-wrap">
-      <div className="content-card light-card sep-card" style={{ padding: "48px 72px 44px", ...fa(r, 0) }}>
-        <h2 style={{ fontFamily: "'EB Garamond',serif", fontSize: "44px", fontWeight: 400, color: "#2c2622", margin: "0 0 12px" }}>{tr("Research")}</h2>
-        <p style={{ fontFamily: "'Outfit',sans-serif", fontSize: "14px", lineHeight: 1.8, color: "#8a8078", fontWeight: 300, margin: "0", maxWidth: "660px" }}>{tr("Research drawing on art history, mythology, philosophy, anthropology and the sociology of luxury, applied to adornment and cultural heritage — establishing the foundations of a brand, a collection or a work.")}</p>
-      </div>
-      {WRITINGS.map((w, i) => <div key={i} className="content-card light-card sep-card" style={{ padding: "0 72px", marginTop: "14px", ...fa(r, i + 1) }}><ProjectCard project={w} isCreative={false} boxed onPdf={onPdf} /></div>)}
-    </div>
-  );
+  return <PageSection title="Research" sub="Research drawing on art history, mythology, philosophy, anthropology and the sociology of luxury, applied to adornment and cultural heritage — establishing the foundations of a brand, a collection or a work." items={WRITINGS} isCreative={false} onPdf={onPdf} />;
 }
 
 function Contact() {
