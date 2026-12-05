@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <base href="/" />
+  <script>(function(){var q=new URLSearchParams(location.search);var p=q.get('p');if(p){q.delete('p');var r=q.toString();history.replaceState(null,'',p+(r?'?'+r:'')+location.hash);}})();</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Di Fiorini — Laura-Rachel Dubos di Fiorini</title>
@@ -1658,7 +1660,13 @@ function TextsEssays() {
 }
 
 function App() {
-  const [page, setPage] = useState("Profile");
+  const ROUTES = { Profile: "/", Direction: "/creative-direction", Research: "/research", Writing: "/writing" };
+  const TITLES = { Profile: "Di Fiorini", Direction: "Creative Direction · Di Fiorini", Research: "Research · Di Fiorini", Writing: "Writing · Di Fiorini" };
+  const fromPath = () => { const p = location.pathname.replace(/\/+$/, "") || "/"; return Object.keys(ROUTES).find(k => ROUTES[k] === p) || "Profile"; };
+  const [page, setPageRaw] = useState(fromPath);
+  const setPage = p => { setPageRaw(p); if (ROUTES[p] && location.pathname !== ROUTES[p]) history.pushState({ page: p }, "", ROUTES[p]); };
+  useEffect(() => { const f = () => setPageRaw(fromPath()); window.addEventListener("popstate", f); return () => window.removeEventListener("popstate", f); }, []);
+  useEffect(() => { document.title = TITLES[page] || "Di Fiorini"; }, [page]);
   const [pdfUrl, setPdfUrl] = useState(null);
   const [pdfLabel, setPdfLabel] = useState('');
   const [lang, setLang] = useState(() => { try { return localStorage.getItem('lang') || 'en'; } catch (e) { return 'en'; } });
