@@ -30,6 +30,17 @@
     .wcard{position:relative;}
 
 
+    .wgrow{position:fixed;left:0;right:0;bottom:0;z-index:40;pointer-events:none;display:flex;justify-content:center;align-items:flex-end;}
+    .wgrow img{display:block;transform-origin:50% 100%;transform:scaleY(.35) scaleX(.96);opacity:0;clip-path:inset(100% 0 0 0);transition:clip-path 1.8s cubic-bezier(.2,.75,.25,1),transform 1.8s cubic-bezier(.2,.75,.25,1),opacity .5s ease;filter:drop-shadow(0 -2px 10px rgba(40,30,15,.12));}
+    .wgrow.on img{clip-path:inset(0 0 0 0);transform:none;opacity:1;}
+    .wgrow.g-wide img{width:100vw;height:38vh;object-fit:cover;object-position:50% 30%;}
+    .wgrow.g-tree{justify-content:flex-start;padding-left:4vw;}
+    .wgrow.g-tree img{height:38vh;width:auto;}
+    @media (max-width:760px){.wgrow{display:none;}}
+    @media (min-width:721px){ .float-ui .float-box{background:none!important;border-color:#c9a45e!important;} .float-ui .float-btn{color:#c9a45e!important;} body.paper .float-ui .float-box{border-color:#0d1f44!important;} body.paper .float-ui .float-btn{color:#0d1f44!important;} }
+    nav.glass-nav .nav-left button,nav.glass-nav .nav-left a,nav.glass-nav .nav-right button{transition:color .9s ease,opacity .3s ease!important;}
+    nav.glass-nav.nav-scrolled .nav-left button,nav.glass-nav.nav-scrolled .nav-left a,nav.glass-nav.nav-scrolled .nav-right button{color:#e4d9c6!important;}
+    nav.glass-nav.nav-scrolled .nav-lang button{opacity:.55;} nav.glass-nav.nav-scrolled .nav-lang button.on{opacity:1;}
     .wfields{display:flex;margin:0 -24px 12px;border-bottom:0.6px solid rgba(24,20,16,.55);}
     .wfields span{font-family:'Outfit',sans-serif;font-size:8px;letter-spacing:2.4px;text-transform:uppercase;color:#6d645b;padding:9px 12px 8px;border-right:0.6px solid rgba(24,20,16,.55);white-space:nowrap;}
     .wfields span:first-child{padding-left:24px;}
@@ -967,11 +978,11 @@ const SECTIONS = ["Profile", "Direction", "Research", "Writing", "Contact"];
 const TEXTS = [
   { title: "Abstract Expressionism, the CIA's Trojan Horse", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "pollock.jpg", cut: "cut-pollock.webp", artist: "Jackson Pollock", work: "Autumn Rhythm, 1950", textFile: "critique-pollock.txt", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/lexpressionnisme-abstrait-cheval-de-troie-de-la-cia", text: "" },
   { title: "The Raft of the Medusa, Theatrical Shipwreck of a World in Decline", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "writing-radeau.jpg", textFile: "critique-radeau.txt", cut: "cut-radeau.webp", artist: "Théodore Géricault", work: "The Raft of the Medusa, 1819", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/le-radeau-de-la-meduse-naufrage-theatral-dun-monde-en-declin", text: "" },
-  { title: "The Persistence of Memory, the Goldsmith and Time", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "writing-dali.jpg", cut: "cut-dali.webp", artist: "Salvador Dalí", work: "The Persistence of Memory, 1931", textFile: "critique-persistance.txt", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/la-persistance-de-la-memoire-lorfevre-et-le-temps", text: "" },
+  { title: "The Persistence of Memory, the Goldsmith and Time", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "writing-dali.jpg", cut: "cut-dali.webp", grow: "grow-dali.webp", artist: "Salvador Dalí", work: "The Persistence of Memory, 1931", textFile: "critique-persistance.txt", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/la-persistance-de-la-memoire-lorfevre-et-le-temps", text: "" },
   { title: "From Basquiat to Black Lives Matter, from Pictorial Rage to Social Revolt", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "writing-basquiat.jpg", cut: "cut-basquiat.webp", artist: "Jean-Michel Basquiat", work: "Defacement, 1983", textFile: "critique-basquiat.txt", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/de-basquiat-a-black-lives-matter-de-la-rage-picturale-a-la-revolte-sociale", text: "" },
   { title: "The Pandemic Scourge Through the Prism of Art", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "writing-bruegel.jpg", textFile: "critique-fleau.txt", cut: "cut-bruegel.webp", artist: "Pieter Bruegel the Elder", work: "The Triumph of Death, c. 1562", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/le-fleau-pandemique-a-travers-le-prisme-de-lart", text: "" },
   { title: "Naoshima & the Chichu Art Museum", category: "Essay", publication: "Independent", period: "2021–2024", image: "writing-chichu.jpg", pdf: "lile-de-lart.pdf", cut: "cut-chichu.webp", artist: "Tadao Ando", work: "Chichu Art Museum, Naoshima, 2004", text: "" },
-  { title: "The Power of Myths", category: "Research", publication: "Cartier", period: "2022", image: "writing-power-of-myths.jpg", pdf: "cartier-myths-2023.pdf", cut: "cut-myths.webp", artist: "Henri Rousseau", work: "The Dream, 1910", text: "" },
+  { title: "The Power of Myths", category: "Research", publication: "Cartier", period: "2022", image: "writing-power-of-myths.jpg", pdf: "cartier-myths-2023.pdf", cut: "cut-myths.webp", grow: "grow-rousseau.webp", artist: "Henri Rousseau", work: "The Dream, 1910", text: "" },
   { title: "Beauty, Love & Fertility", category: "Mythologie Cartier", publication: "Cartier", period: "Mai 2022", image: "writing-beaute-hd.jpg", textFile: "texte-beaute.txt", artist: "Camillo Boccaccino", work: "Venus Suckling Cupid", text: "" },
   { title: "The Panther", category: "Mythologie Cartier", publication: "Cartier", period: "Juin 2022", image: "writing-panthere-hd.jpg", textFile: "texte-panthere.txt", artist: "Franz Marc", work: "The Tiger, 1912", text: "" },
   { title: "Cartier the Magician, Revelation & Transformation", category: "Mythologie Cartier", publication: "Cartier", period: "Juin 2022", image: "writing-magicien-hd.jpg", textFile: "texte-magicien.txt", artist: "Jan Brueghel the Elder", work: "Allegory of Fire", text: "" },
@@ -1081,7 +1092,7 @@ function Nav({ current, onChange, lang, setLang }) {
             <span style={{ position: "absolute", bottom: 0, left: "50%", transform: "translateX(-50%)", width: current === s ? "100%" : "0%", height: "1px", background: "currentColor", transition: "width 0.4s ease" }} />
           </button>
         ))}
-        <span className="nav-lang" style={{ display: "flex", gap: "10px", marginLeft: "12px" }}>{['en','fr','it','zh'].map(l => <button key={l} onClick={() => setLang(l)} style={{ background: "none", border: "none", fontFamily: "'Outfit',sans-serif", fontSize: "10px", fontWeight: lang === l ? 500 : 300, letterSpacing: "2px", textTransform: "uppercase", color: "#9e948a", padding: "6px 0", cursor: "pointer", opacity: lang === l ? 1 : 0.6, transition: "color 0.4s ease" }}>{l === "zh" ? "中文" : l}</button>)}</span>
+        <span className="nav-lang" style={{ display: "flex", gap: "10px", marginLeft: "12px" }}>{['en','fr','it','zh'].map(l => <button key={l} className={lang === l ? 'on' : ''} onClick={() => setLang(l)} style={{ background: "none", border: "none", fontFamily: "'Outfit',sans-serif", fontSize: "10px", fontWeight: lang === l ? 500 : 300, letterSpacing: "2px", textTransform: "uppercase", color: "#9e948a", padding: "6px 0", cursor: "pointer", opacity: lang === l ? 1 : 0.6, transition: "color 0.4s ease" }}>{l === "zh" ? "中文" : l}</button>)}</span>
       </div>
     </nav>
     <div className={"float-ui" + (scrolled ? " on" : "")}>
@@ -1572,8 +1583,10 @@ function TextsEssays() {
   const r = useReveal(TEXTS.length + 1, 60);
   const tr = useT();
   const [active, setActive] = useState(null);
+  const [grow, setGrow] = useState({ src: null, on: false });
 
   useEffect(() => {
+    document.body.classList.add('paper');
     document.body.style.background = '#ede5d6'; document.body.style.transition = 'background-color .7s ease';
     const style = document.createElement('style');
     style.id = 'paper-bg';
@@ -1582,6 +1595,7 @@ function TextsEssays() {
     document.querySelectorAll('nav button, nav span, nav a').forEach(el => { el.style.color = 'rgb(210,200,180)'; });
     return () => {
       document.body.style.background = '';
+      document.body.classList.remove('paper');
       document.getElementById('paper-bg')?.remove();
     };
   }, []);
@@ -1601,6 +1615,7 @@ function TextsEssays() {
   return (
     <div className="page-wrap wide" style={{ maxWidth: "1100px", margin: "72px auto 0", padding: "80px 40px 120px" }}>
       {active && <ArticleModal article={active} onClose={() => setActive(null)} />}
+      {TEXTS.filter(a => a.grow).map(a => <div key={a.grow} className={"wgrow " + (a.grow.includes("rousseau") ? "g-wide" : "g-tree") + (grow.on && grow.src === a.grow ? " on" : "")}><img src={a.grow} alt="" /></div>)}
       <div style={fa(r, 0)}>
         <h2 className="whead" style={{ fontFamily: "'EB Garamond',serif", fontSize: "44px", fontWeight: 400, color: "#2c2622", margin: "0 0 48px", fontStyle: "italic" }}>{tr("Writing")}</h2>
       </div>
@@ -1610,6 +1625,8 @@ function TextsEssays() {
           return (
             <div key={i} className={"wcard" + (article.cut ? " has-cut" : "")} style={{ ...fa(r, i+1), gridColumn: s.col, gridRow: s.row, boxShadow: "0.6px 0 0 0 rgba(24,20,16,0.85), 0 0.6px 0 0 rgba(24,20,16,0.85), inset 0.6px 0 0 0 rgba(24,20,16,0.85), inset 0 0.6px 0 0 rgba(24,20,16,0.85)", display: "flex", flexDirection: "column", cursor: "pointer", overflow: "hidden", transition: "background 0.3s", background: "#ede5d6" }}
               onClick={() => setActive(article)}
+              onMouseEnter={() => { if (article.grow) setGrow({ src: article.grow, on: true }); }}
+              onMouseLeave={() => setGrow(g => ({ ...g, on: false }))}
             >
               <div className="wpic" style={{ flex: 1, minHeight: 0, position: "relative", display: "flex", alignItems: "center", justifyContent: "center" }}>
                 {article.image
