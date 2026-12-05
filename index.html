@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Di Fiorini — Laura-Rachel Dubos di Fiorini</title>
   <meta name="description" content="Creative & Strategic Director · Art & Jewellery Historian · Writer & Art Critic. Selected works for De Beers, Cartier, and Chopard." />
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Playfair+Display:wght@400&family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Playfair+Display:wght@400&family=Homemade+Apple&family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet" />
   <style>
   </style>
   <style>
@@ -21,11 +21,25 @@
     .wcard{transition:background .7s ease,box-shadow .7s ease!important;}
     .wgrid{transition:background .7s ease,outline-color .7s ease;}
     .wcard .wimg{filter:grayscale(100%) contrast(1.02);transition:filter .6s ease;}
-    .wcard .wtint{position:absolute;top:24px;left:24px;width:calc(100% - 48px);height:calc(100% - 48px);background:linear-gradient(135deg,#d9b36a,#b8893f 55%,#e6c98a);mix-blend-mode:multiply;opacity:0;transition:opacity .6s ease;pointer-events:none;}
+    .wpic::before{content:"";position:absolute;inset:12px 14px;border:0.6px solid rgba(24,20,16,.42);pointer-events:none;}
+    .wgrid::before{content:"";position:absolute;inset:-7px;border:0.6px solid rgba(24,20,16,.7);pointer-events:none;}
+    .wprint{position:absolute;inset:22px 26px;--pb:3px;background:#f3eee5;padding:3px;box-sizing:border-box;box-shadow:0 0 0 .5px rgba(70,52,34,.10),0 1px 1px rgba(70,52,34,.07),0 5px 10px -7px rgba(70,52,34,.32);}
+    .wprint img{width:100%;height:100%;object-fit:cover;display:block;}
+    .wcard:hover .wimg{filter:none!important;}
+    .wnote{position:absolute;right:18px;bottom:3px;z-index:6;font-family:'Homemade Apple',cursive;color:#1e1a17;font-size:12px;line-height:1.5;text-align:right;transform:rotate(-4deg);transform-origin:right bottom;pointer-events:none;clip-path:inset(0 0 0 100%);opacity:.9;text-shadow:0 0 6px rgba(243,238,229,.55);transition:clip-path 1.3s cubic-bezier(.4,.1,.3,1) .15s;}
+    .wnote span{display:block;white-space:nowrap;}
+    .wnote span+span{margin-right:-8px;font-size:11px;}
+    .wcard:hover .wnote{clip-path:inset(-10px -10px -10px -20px);}
+    .wfields{display:flex;margin:0 -24px 12px;border-bottom:0.6px solid rgba(24,20,16,.55);}
+    .wfields span{font-family:'Outfit',sans-serif;font-size:8px;letter-spacing:2.4px;text-transform:uppercase;color:#6d645b;padding:9px 12px 8px;border-right:0.6px solid rgba(24,20,16,.55);white-space:nowrap;}
+    .wfields span:first-child{padding-left:24px;}
+    .wfields span:nth-child(2){flex:1;}
+    .wfields span:last-child{border-right:none;padding-right:24px;}
+    .wcard .wtint{display:none!important;position:absolute;top:8px;left:8px;right:8px;bottom:var(--pb);width:auto;height:auto;background:linear-gradient(135deg,#d9b36a,#b8893f 55%,#e6c98a);mix-blend-mode:multiply;opacity:0;transition:opacity .6s ease;pointer-events:none;}
     .wcard:hover .wtint{opacity:.85;}
     .whead{transition:color .7s ease;}
     .wtxt p,.wtxt span{transition:color .7s ease,border-color .7s ease;}
-    .wcard .wcut{position:absolute;inset:24px;display:flex;align-items:center;justify-content:center;gap:5%;opacity:0;transform:scale(.96);transition:opacity .6s ease,transform .9s cubic-bezier(.2,.8,.2,1);pointer-events:none;container-type:size;}
+    .wcard .wcut{position:absolute;inset:30px 34px;display:flex;align-items:center;justify-content:center;gap:5%;opacity:0;transform:scale(.96);transition:opacity .6s ease,transform .9s cubic-bezier(.2,.8,.2,1);pointer-events:none;container-type:size;}
     .wcard:hover .wcut{opacity:1;transform:none;}
     .wcut img{max-width:46%;max-height:70%;object-fit:contain;filter:drop-shadow(0 8px 12px rgba(40,10,0,.3));}
     .wcut .br{font-family:'Playfair Display','EB Garamond',serif;font-weight:400;line-height:.8;color:#0d0b09;font-size:clamp(40px,78cqh,170px);}
@@ -905,17 +919,17 @@ function useT() { const lang = React.useContext(LangContext); return s => (lang 
 const SECTIONS = ["Profile", "Direction", "Research", "Writing", "Contact"];
 
 const TEXTS = [
-  { title: "L'Expressionnisme Abstrait — Cheval de Troie de la CIA", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "pollock.jpg", cut: "cut-pollock.webp", textFile: "critique-pollock.txt", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/lexpressionnisme-abstrait-cheval-de-troie-de-la-cia", text: "" },
-  { title: "Le Radeau de la Méduse — Naufrage Théâtral d'un Monde en Déclin", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/JEAN_LOUIS_TH%C3%89ODORE_G%C3%89RICAULT_-_La_Balsa_de_la_Medusa_%28Museo_del_Louvre%2C_1818-19%29.jpg/960px-JEAN_LOUIS_TH%C3%89ODORE_G%C3%89RICAULT_-_La_Balsa_de_la_Medusa_%28Museo_del_Louvre%2C_1818-19%29.jpg", textFile: "critique-radeau.txt", cut: "cut-radeau.webp", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/le-radeau-de-la-meduse-naufrage-theatral-dun-monde-en-declin", text: "" },
-  { title: "La Persistance de la Mémoire — L'Orfèvre et le Temps", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "writing-dali.jpg", cut: "cut-dali.webp", textFile: "critique-persistance.txt", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/la-persistance-de-la-memoire-lorfevre-et-le-temps", text: "" },
-  { title: "De Basquiat à Black Lives Matter — De la Rage Picturale à la Révolte Sociale", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "writing-basquiat.jpg", cut: "cut-basquiat.webp", textFile: "critique-basquiat.txt", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/de-basquiat-a-black-lives-matter-de-la-rage-picturale-a-la-revolte-sociale", text: "" },
-  { title: "Le Fléau Pandémique à Travers le Prisme de l'Art", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/The_Triumph_of_Death_by_Pieter_Bruegel_the_Elder.jpg/960px-The_Triumph_of_Death_by_Pieter_Bruegel_the_Elder.jpg", textFile: "critique-fleau.txt", cut: "cut-bruegel.webp", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/le-fleau-pandemique-a-travers-le-prisme-de-lart", text: "" },
-  { title: "Naoshima & the Chichu Art Museum", category: "Essay", publication: "Independent", period: "2021–2024", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Chichu_art_museum01s2560.jpg/960px-Chichu_art_museum01s2560.jpg", pdf: "lile-de-lart.pdf", cut: "cut-chichu.webp", text: "" },
-  { title: "The Power of Myths", category: "Research", publication: "Cartier", period: "2022", image: "writing-power-of-myths.jpg", pdf: "cartier-myths-2023.pdf", cut: "cut-myths.webp", text: "" },
+  { title: "L'Expressionnisme Abstrait — Cheval de Troie de la CIA", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "pollock.jpg", cut: "cut-pollock.webp", artist: "Jackson Pollock", work: "Autumn Rhythm, 1950", textFile: "critique-pollock.txt", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/lexpressionnisme-abstrait-cheval-de-troie-de-la-cia", text: "" },
+  { title: "Le Radeau de la Méduse — Naufrage Théâtral d'un Monde en Déclin", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/JEAN_LOUIS_TH%C3%89ODORE_G%C3%89RICAULT_-_La_Balsa_de_la_Medusa_%28Museo_del_Louvre%2C_1818-19%29.jpg/960px-JEAN_LOUIS_TH%C3%89ODORE_G%C3%89RICAULT_-_La_Balsa_de_la_Medusa_%28Museo_del_Louvre%2C_1818-19%29.jpg", textFile: "critique-radeau.txt", cut: "cut-radeau.webp", artist: "Théodore Géricault", work: "Le Radeau de la Méduse, 1819", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/le-radeau-de-la-meduse-naufrage-theatral-dun-monde-en-declin", text: "" },
+  { title: "La Persistance de la Mémoire — L'Orfèvre et le Temps", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "writing-dali.jpg", cut: "cut-dali.webp", artist: "Salvador Dalí", work: "La Persistance de la mémoire, 1931", textFile: "critique-persistance.txt", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/la-persistance-de-la-memoire-lorfevre-et-le-temps", text: "" },
+  { title: "De Basquiat à Black Lives Matter — De la Rage Picturale à la Révolte Sociale", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "writing-basquiat.jpg", cut: "cut-basquiat.webp", artist: "Jean-Michel Basquiat", work: "Defacement, 1983", textFile: "critique-basquiat.txt", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/de-basquiat-a-black-lives-matter-de-la-rage-picturale-a-la-revolte-sociale", text: "" },
+  { title: "Le Fléau Pandémique à Travers le Prisme de l'Art", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/The_Triumph_of_Death_by_Pieter_Bruegel_the_Elder.jpg/960px-The_Triumph_of_Death_by_Pieter_Bruegel_the_Elder.jpg", textFile: "critique-fleau.txt", cut: "cut-bruegel.webp", artist: "Pieter Bruegel l'Ancien", work: "Le Triomphe de la Mort, v. 1562", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/le-fleau-pandemique-a-travers-le-prisme-de-lart", text: "" },
+  { title: "Naoshima & the Chichu Art Museum", category: "Essay", publication: "Independent", period: "2021–2024", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Chichu_art_museum01s2560.jpg/960px-Chichu_art_museum01s2560.jpg", pdf: "lile-de-lart.pdf", cut: "cut-chichu.webp", artist: "Tadao Ando", work: "Chichu Art Museum, Naoshima, 2004", text: "" },
+  { title: "The Power of Myths", category: "Research", publication: "Cartier", period: "2022", image: "writing-power-of-myths.jpg", pdf: "cartier-myths-2023.pdf", cut: "cut-myths.webp", artist: "Henri Rousseau", work: "Le Rêve, 1910", text: "" },
   { title: "Beauté, Amour & Fécondité", category: "Mythologie Cartier", publication: "Cartier", period: "Mai 2022", image: "writing-beaute.jpg", pdf: "mythologie-beaute-amour-fecondite.pdf", text: "" },
   { title: "La Panthère", category: "Mythologie Cartier", publication: "Cartier", period: "Juin 2022", image: "writing-panthere.jpg", pdf: "mythologie-panthere.pdf", text: "" },
   { title: "Cartier Magicien, Révélation & Transformation", category: "Mythologie Cartier", publication: "Cartier", period: "Juin 2022", image: "writing-magicien.jpg", pdf: "mythologie-magicien.pdf", text: "" },
-  { title: "Rock Crystal Brooch, New York, 1926", category: "Hidden Stories", publication: "Cartier", period: "", image: "writing-rock-crystal.jpg", pdf: "rock-crystal-brooch.pdf", cut: "cut-crystal.webp", text: "" },
+  { title: "Rock Crystal Brooch, New York, 1926", category: "Hidden Stories", publication: "Cartier", period: "", image: "writing-rock-crystal.jpg", pdf: "rock-crystal-brooch.pdf", cut: "cut-crystal.webp", artist: "Cartier New York", work: "Broche en cristal de roche, 1926", text: "" },
 ];
 
 const CREATIVE_WORKS = [
@@ -1542,24 +1556,25 @@ function TextsEssays() {
       <div style={fa(r, 0)}>
         <h2 className="whead" style={{ fontFamily: "'EB Garamond',serif", fontSize: "44px", fontWeight: 400, color: "#2c2622", margin: "0 0 48px", fontStyle: "italic" }}>{tr("Writing")}</h2>
       </div>
-      <div className="wgrid" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gridAutoRows: "300px", gridAutoFlow: "row dense", background: "#ede5d6", outline: "1px solid rgba(44,38,34,0.4)" }}>
+      <div className="wgrid" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gridAutoRows: "300px", gridAutoFlow: "row dense", background: "#ede5d6", outline: "0.6px solid rgba(24,20,16,0.85)", position: "relative" }}>
         {TEXTS.map((article, i) => {
           const s = sizes[i] || {col:'span 1',row:'span 1'};
           return (
-            <div key={i} className={"wcard" + (article.cut ? " has-cut" : "")} style={{ ...fa(r, i+1), gridColumn: s.col, gridRow: s.row, boxShadow: "1px 0 0 0 rgba(44,38,34,0.4), 0 1px 0 0 rgba(44,38,34,0.4), inset 1px 0 0 0 rgba(44,38,34,0.4), inset 0 1px 0 0 rgba(44,38,34,0.4)", display: "flex", flexDirection: "column", cursor: "pointer", overflow: "hidden", transition: "background 0.3s", background: "#ede5d6" }}
+            <div key={i} className={"wcard" + (article.cut ? " has-cut" : "")} style={{ ...fa(r, i+1), gridColumn: s.col, gridRow: s.row, boxShadow: "0.6px 0 0 0 rgba(24,20,16,0.85), 0 0.6px 0 0 rgba(24,20,16,0.85), inset 0.6px 0 0 0 rgba(24,20,16,0.85), inset 0 0.6px 0 0 rgba(24,20,16,0.85)", display: "flex", flexDirection: "column", cursor: "pointer", overflow: "hidden", transition: "background 0.3s", background: "#ede5d6" }}
               onClick={() => setActive(article)}
             >
-              <div style={{ flex: 1, minHeight: 0, position: "relative", display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <div className="wpic" style={{ flex: 1, minHeight: 0, position: "relative", display: "flex", alignItems: "center", justifyContent: "center" }}>
                 {article.image
-                  ? <img className="wimg" src={article.image} style={{ position: "absolute", top: "24px", left: "24px", width: "calc(100% - 48px)", height: "calc(100% - 48px)", objectFit: "cover", display: "block" }}
-                      onError={e => e.target.style.display='none'} />
+                  ? <div className="wprint">
+                      <img className="wimg" src={article.image} alt="" onError={e => e.target.style.display='none'} />
+                      </div>
                   : <span style={{ fontFamily: "'EB Garamond',serif", fontSize: s.col === "span 2" ? "72px" : "48px", color: "rgba(44,38,34,0.06)", fontStyle: "italic" }}>{i + 1}</span>
                 }
-                {article.image && <div className="wtint" />}
+                {article.artist && <div className="wnote"><span>{article.artist},</span><span>{article.work}</span></div>}
                 {article.cut && (() => { const B = [["(",")"],["{","}"],["[","]"]][i % 3]; return <div className="wcut"><span className="br">{B[0]}</span><img src={article.cut} alt="" /><span className="br">{B[1]}</span></div>; })()}
               </div>
-              <div className="wtxt" style={{ padding: "16px 24px 20px", borderTop: "1px solid rgba(44,38,34,0.2)", flexShrink: 0, transition: "border-color .55s ease" }}>
-                <p style={{ fontFamily: "'Outfit',sans-serif", fontSize: "8px", letterSpacing: "2.5px", textTransform: "uppercase", color: "#a69e94", margin: "0 0 8px", fontWeight: 400 }}>{tr(article.category)}</p>
+              <div className="wtxt" style={{ padding: "0 24px 20px", borderTop: "0.6px solid rgba(24,20,16,0.85)", flexShrink: 0, transition: "border-color .55s ease" }}>
+                <div className="wfields"><span>N° {String(i + 1).padStart(2, "0")}</span><span>{tr(article.category)}</span><span>{article.period || "—"}</span></div>
                 <p style={{ fontFamily: "'EB Garamond',serif", fontSize: s.col === "span 2" ? "19px" : "15px", fontStyle: "italic", color: "#2c2622", margin: "0 0 12px", lineHeight: 1.35 }}>{article.title}</p>
                 <span style={{ fontFamily: "'Outfit',sans-serif", fontSize: "8px", letterSpacing: "2px", textTransform: "uppercase", color: "#58504a", borderBottom: "0.5px solid rgba(44,38,34,0.3)", paddingBottom: "2px" }}>{tr("Read")} →</span>
               </div>
