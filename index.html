@@ -33,28 +33,32 @@
 
 
     .wgrow{position:fixed;left:0;right:0;bottom:0;z-index:40;pointer-events:none;display:flex;justify-content:center;align-items:flex-end;}
-    .wgrow img{display:block;opacity:0;transform:translateY(26px);filter:blur(6px);transition:opacity 1.1s ease,transform 1.4s cubic-bezier(.2,.7,.2,1),filter 1.1s ease;}
-    .wgrow.on img{opacity:1;transform:none;filter:drop-shadow(0 6px 14px rgba(40,30,15,.18));}
+    .wgrow img{display:block;opacity:0;transition:opacity 1.6s cubic-bezier(.4,0,.2,1);}
+    .wgrow.on img{opacity:1;}
     .wgrow.g-plants{display:block;height:0;}
     .wgrow.g-plants img{position:fixed;bottom:0;width:auto;}
     .wgrow.g-plants .p1{left:3vw;height:15vh;transition-delay:.25s;}
     .wgrow.g-plants .p2{left:9vw;height:32vh;}
     .wgrow.g-plants .p3{right:4vw;height:13vh;transition-delay:.45s;}
     .wgrow.g-plants:not(.on) img{transition-delay:0s;}
-    .wgrow.g-tree{justify-content:flex-start;padding-left:2vw;}
-    .wgrow.g-tree img{height:30vh;width:auto;max-width:calc((100vw - 1100px)/2 + 60px);object-fit:contain;object-position:left bottom;}
+    .wgrow.g-tree{justify-content:flex-start;padding-left:1.5vw;}
+    .wgrow.g-tree img{height:52vh;width:auto;filter:drop-shadow(0 8px 18px rgba(40,30,15,.16));}
     @media (max-width:760px){.wgrow{display:none;}}
     @media (min-width:721px){ .float-ui .float-box{background:none!important;border-color:var(--ic,#c9a45e)!important;} .float-ui .float-btn{color:var(--ic,#c9a45e)!important;}  body.paper .float-ui .float-box{border-color:#1a1714!important;} body.paper .float-ui .float-btn{color:#1a1714!important;} .float-ui .float-box{transition:border-color .25s linear,color .25s linear,opacity .5s ease,transform .5s ease,visibility .5s!important;} }
     nav.glass-nav .nav-left button,nav.glass-nav .nav-left a,nav.glass-nav .nav-right button{transition:color .9s ease,opacity .3s ease!important;}
     nav.glass-nav.nav-scrolled .nav-left button,nav.glass-nav.nav-scrolled .nav-left a,nav.glass-nav.nav-scrolled .nav-right button{color:#e4d9c6!important;}
     nav.glass-nav.nav-scrolled .nav-lang button{opacity:.55;} nav.glass-nav.nav-scrolled .nav-lang button.on{opacity:1;}
     nav.glass-nav .nav-left > button,nav.glass-nav .nav-right > button{transition:color .9s ease,text-shadow .35s ease!important;}
-    nav.glass-nav .nav-left > button:hover,nav.glass-nav .nav-right > button:hover{text-shadow:.35px 0 0 currentColor,-.15px 0 0 currentColor;}
     nav.glass-nav .nav-left > button:hover > span,nav.glass-nav .nav-right > button:hover > span{width:100%!important;}
     .mz-groups{display:flex;flex-direction:column;gap:40px;padding:8px 0 24px;}
     .mz-groups h4{margin:0 0 14px;font-family:'Outfit',sans-serif;font-weight:400;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:#2c2622;padding-bottom:10px;border-bottom:0.6px solid rgba(44,38,34,.3);}
     .mz-ggrid{display:grid;gap:12px;}
     nav.glass-nav.nav-scrolled .nav-left > button > span,nav.glass-nav.nav-scrolled .nav-right > button > span{background:#e4d9c6!important;}
+    .read-cursor{position:fixed;left:0;top:0;z-index:2147483646;pointer-events:none;width:0;height:0;}
+    .read-cursor span{position:absolute;left:-36px;top:-36px;width:72px;height:72px;border-radius:50%;background:#1a1714;color:#ede5d6;display:flex;align-items:center;justify-content:center;font-family:'Outfit',sans-serif;font-size:9px;letter-spacing:2.6px;padding-left:2.6px;text-transform:uppercase;transform:scale(0);transition:transform .45s cubic-bezier(.2,.8,.2,1);}
+    .read-cursor.on span{transform:scale(1);}
+    body.rc-on #cur{opacity:0;}
+    @media (hover:none){.read-cursor{display:none;}}
     .wfields{display:flex;margin:0 -24px 12px;border-bottom:0.6px solid rgba(24,20,16,.55);}
     .wfields span{font-family:'Outfit',sans-serif;font-size:8px;letter-spacing:2.4px;text-transform:uppercase;color:#6d645b;padding:9px 12px 8px;border-right:0.6px solid rgba(24,20,16,.55);white-space:nowrap;}
     .wfields span:first-child{padding-left:24px;}
@@ -96,7 +100,7 @@
     .float-ui.on .float-left,.float-ui.on .float-top{opacity:1;visibility:visible;transform:none;}
     .float-btn{width:38px;height:38px;display:flex;align-items:center;justify-content:center;background:none;border:none;color:#0d1f44!important;padding:0;transition:opacity .3s ease;}
     .float-box{background:rgba(237,229,216,0.45);border:1px solid #0d1f44;border-radius:50%;}
-    .float-btn:hover{opacity:.6;}
+    .float-btn:hover{opacity:1;} .float-box{transition:border-width .3s ease;} .float-box:hover{border-width:1.7px!important;} .float-btn svg{transition:stroke-width .3s ease;} .float-btn:hover svg{stroke-width:2;} .float-btn:hover svg[fill='currentColor']{stroke:currentColor;stroke-width:1.1;}
     @media (max-width: 720px){.float-ui .float-left{left:14px;bottom:16px;}.float-ui .float-top{right:14px;bottom:16px;}.float-btn{width:34px;height:34px;}}
     .key-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 14px;}
     .key-tile{aspect-ratio:2.7/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(60,62,70,0.38);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:0.5px solid rgba(238,232,216,0.32);color:#eee8d8!important;padding:0;position:relative;transition:transform .45s ease,border-color .45s ease,background .45s ease;}
@@ -1004,9 +1008,10 @@ const TEXTS = [
 ];
 
 const CREATIVE_WORKS = [
-  { title: "Voyage through the Diamond Realm", subtitle: "Film Installation", house: "De Beers", period: "2025–2026", locations: "Frieze Masters London · India Art Fair · Shanghai · Los Angeles · New York", role: "Concept, Research, Creative Direction & Film", text: "An immersive cinematic and spatial experience tracing the origins of natural diamonds through history, myth, and symbolic narratives. From their birth as stardust in the fiery hearts of stars to their discovery within rivers, deserts, and polar landscapes.", tags: ["Film", "Installation", "Scenography"], video: "https://www.youtube.com/watch?v=h8Md9xaytuQ", banner: "banner-diamond-realm.jpg", bannerHeight: "120px", images: [], mosaics: [{ label: "View the Installation", title: "Frieze Masters London", masonry: true, cols: 3, items: [{ src: "install-02-river.jpg", ar: 1.5 }, { src: "install-04-canyon.jpg", ar: 0.8 }, { src: "install-01-fire.jpg", ar: 0.922 }, { src: "install-03-forest.jpg", ar: 1.012 }, { src: "install-05-entrance.jpg", ar: 1.778 }, { src: "install-06-ice-room.jpg", ar: 0.727 }, { src: "install-07-falls.jpg", ar: 0.937 }] }, { label: "Short Films", title: "Short Films", groups: [{ label: "Films", cols: 3, items: [{ video: "frieze-trailer-1.mp4", poster: "frieze-trailer-1.jpg", label: "Katabasis", ratio: "16 / 9", ar: 1.778 }, { video: "frieze-trailer-2.mp4", poster: "frieze-trailer-2.jpg", label: "Kimberlite", ratio: "16 / 9", ar: 1.778 }, { video: "frieze-trailer-3.mp4", poster: "frieze-trailer-3.jpg", label: "Desert Diamonds", ratio: "16 / 9", ar: 1.778 }, { video: "frieze-trailer-4.mp4", poster: "frieze-trailer-4.jpg", label: "River Diamonds", ratio: "16 / 9", ar: 1.778 }, { video: "frieze-trailer-5.mp4", poster: "frieze-trailer-5.jpg", label: "Ice Diamonds", ratio: "16 / 9", ar: 1.778 }, { video: "frieze-trailer-6.mp4", poster: "frieze-trailer-6.jpg", label: "Cosmic Diamonds", ratio: "16 / 9", ar: 1.778 }] }, { label: "Reels", cols: 5, items: [{ video: "frieze-reel-1.mp4", poster: "frieze-reel-1.jpg", label: "Reel · Geology", ratio: "9 / 16", ar: 0.5625 }, { video: "frieze-reel-2.mp4", poster: "frieze-reel-2.jpg", label: "Reel · Desert Diamonds", ratio: "9 / 16", ar: 0.5625 }, { video: "frieze-reel-3.mp4", poster: "frieze-reel-3.jpg", label: "Reel · River Diamonds", ratio: "9 / 16", ar: 0.5625 }, { video: "frieze-reel-4.mp4", poster: "frieze-reel-4.jpg", label: "Reel · Ice Diamonds", ratio: "9 / 16", ar: 0.5625 }, { video: "frieze-reel-5.mp4", poster: "frieze-reel-5.jpg", label: "Reel · Cosmic Diamonds", ratio: "9 / 16", ar: 0.5625 }] }], items: [{ video: "frieze-trailer-1.mp4", poster: "frieze-trailer-1.jpg", label: "Katabasis", ratio: "16 / 9", ar: 1.778 }, { video: "frieze-trailer-2.mp4", poster: "frieze-trailer-2.jpg", label: "Kimberlite", ratio: "16 / 9", ar: 1.778 }, { video: "frieze-trailer-3.mp4", poster: "frieze-trailer-3.jpg", label: "Desert Diamonds", ratio: "16 / 9", ar: 1.778 }, { video: "frieze-trailer-4.mp4", poster: "frieze-trailer-4.jpg", label: "River Diamonds", ratio: "16 / 9", ar: 1.778 }, { video: "frieze-trailer-5.mp4", poster: "frieze-trailer-5.jpg", label: "Ice Diamonds", ratio: "16 / 9", ar: 1.778 }, { video: "frieze-trailer-6.mp4", poster: "frieze-trailer-6.jpg", label: "Cosmic Diamonds", ratio: "16 / 9", ar: 1.778 }, { video: "frieze-reel-1.mp4", poster: "frieze-reel-1.jpg", label: "Reel · Geology", ratio: "9 / 16", ar: 0.5625 }, { video: "frieze-reel-2.mp4", poster: "frieze-reel-2.jpg", label: "Reel · Desert Diamonds", ratio: "9 / 16", ar: 0.5625 }, { video: "frieze-reel-3.mp4", poster: "frieze-reel-3.jpg", label: "Reel · River Diamonds", ratio: "9 / 16", ar: 0.5625 }, { video: "frieze-reel-4.mp4", poster: "frieze-reel-4.jpg", label: "Reel · Ice Diamonds", ratio: "9 / 16", ar: 0.5625 }, { video: "frieze-reel-5.mp4", poster: "frieze-reel-5.jpg", label: "Reel · Cosmic Diamonds", ratio: "9 / 16", ar: 0.5625 }] }, { label: "Advertising", title: "Advertising", free: true, items: [{ src: "frieze-ad-spread.jpg", row: 0, w: 0.635 }, { src: "frieze-ad-page.jpg", row: 0, w: 0.33 }] }, { label: "Press", title: "Press", masonry: true, cols: 3, items: [{ src: "press-01-art-newspaper.jpg", ar: 0.539 }, { src: "press-04-perfect.jpg", ar: 0.537 }, { src: "press-03-de-beers-group.jpg", ar: 0.641 }, { src: "press-02-only-natural-diamonds.jpg", ar: 0.983 }, { src: "press-05-india-art-fair-thumb.jpg", full: "press-05-india-art-fair.jpg", ar: 1.064 }] }] },
+  { title: "Voyage through the Diamond Realm", subtitle: "Film Installation", house: "De Beers", period: "2025–2026", locations: "Frieze Masters London · India Art Fair · Shanghai · Los Angeles · New York", role: "Concept, Research, Creative Direction & Film", text: "An immersive cinematic and spatial experience tracing the origins of natural diamonds through history, myth, and symbolic narratives. From their birth as stardust in the fiery hearts of stars to their discovery within rivers, deserts, and polar landscapes.", tags: ["Film", "Installation", "Scenography"], video: "https://www.youtube.com/watch?v=h8Md9xaytuQ", banner: "banner-diamond-realm.jpg", bannerHeight: "120px", images: [], mosaics: [{ label: "View the Installation", title: "Frieze Masters London", masonry: true, cols: 3, items: [{ src: "install-02-river.jpg", ar: 1.5 }, { src: "install-04-canyon.jpg", ar: 0.8 }, { src: "install-01-fire.jpg", ar: 0.922 }, { src: "install-03-forest.jpg", ar: 1.012 }, { src: "install-05-entrance.jpg", ar: 1.778 }, { src: "install-06-ice-room.jpg", ar: 0.727 }, { src: "install-07-falls.jpg", ar: 0.937 }] }, { label: "Short Films", title: "Short Films", masonry: true, cols: 3, items: [{ video: "frieze-trailer-1.mp4", poster: "frieze-trailer-1.jpg", label: "Katabasis", ratio: "16 / 9", ar: 1.778 }, { video: "frieze-reel-1.mp4", poster: "frieze-reel-1.jpg", label: "Reel · Geology", ratio: "9 / 16", ar: 0.5625 }, { video: "frieze-trailer-3.mp4", poster: "frieze-trailer-3.jpg", label: "Desert Diamonds", ratio: "16 / 9", ar: 1.778 }, { video: "frieze-reel-2.mp4", poster: "frieze-reel-2.jpg", label: "Reel · Desert Diamonds", ratio: "9 / 16", ar: 0.5625 }, { video: "frieze-reel-3.mp4", poster: "frieze-reel-3.jpg", label: "Reel · River Diamonds", ratio: "9 / 16", ar: 0.5625 }, { video: "frieze-trailer-2.mp4", poster: "frieze-trailer-2.jpg", label: "Kimberlite", ratio: "16 / 9", ar: 1.778 }, { video: "frieze-trailer-4.mp4", poster: "frieze-trailer-4.jpg", label: "River Diamonds", ratio: "16 / 9", ar: 1.778 }, { video: "frieze-trailer-5.mp4", poster: "frieze-trailer-5.jpg", label: "Ice Diamonds", ratio: "16 / 9", ar: 1.778 }, { video: "frieze-reel-4.mp4", poster: "frieze-reel-4.jpg", label: "Reel · Ice Diamonds", ratio: "9 / 16", ar: 0.5625 }, { video: "frieze-trailer-6.mp4", poster: "frieze-trailer-6.jpg", label: "Cosmic Diamonds", ratio: "16 / 9", ar: 1.778 }, { video: "frieze-reel-5.mp4", poster: "frieze-reel-5.jpg", label: "Reel · Cosmic Diamonds", ratio: "9 / 16", ar: 0.5625 }] }, { label: "Advertising", title: "Advertising", free: true, items: [{ src: "frieze-ad-spread.jpg", row: 0, w: 0.635 }, { src: "frieze-ad-page.jpg", row: 0, w: 0.33 }] }, { label: "Press", title: "Press", masonry: true, cols: 3, items: [{ src: "press-01-art-newspaper.jpg", ar: 0.539 }, { src: "press-04-perfect.jpg", ar: 0.537 }, { src: "press-03-de-beers-group.jpg", ar: 0.641 }, { src: "press-02-only-natural-diamonds.jpg", ar: 0.983 }, { src: "press-05-india-art-fair-thumb.jpg", full: "press-05-india-art-fair.jpg", ar: 1.064 }] }] },
   { title: "Art Book on the Origins of Diamonds", subtitle: "Art Book & Notebook in a Slipcase", house: "De Beers", period: "2025", locations: "Frieze Masters London", role: "Concept, Writing, Research & Creative Direction", text: "An art book conceived alongside the film installation, translating its visual and intellectual universe into a printed object. Bound in cloth with blind embossing and gold and silver foil, the book unfolds in chapters — geology, fluorescence, ice, river and desert diamonds — weaving science, myth and drawing. A companion notebook shares the slipcase.", tags: ["Art Book", "Writing", "Illustration"], banner: "book-03-ribbon.jpg", bannerPos: "center 48%", bannerHeight: "120px", mosaics: [{ label: "View Book", title: "Voyage through the Diamond Realm", masonry: true, cols: 4, items: [{ src: "book-01-slipcase.jpg", ar: 1.498 }, { src: "book-11-river.jpg", ar: 0.75 }, { src: "visual-04.jpg", ar: 2.332 }, { src: "visual-12.jpg", ar: 0.567 }, { src: "book-06-chapter.jpg", ar: 1.498 }, { src: "visual-10.jpg", ar: 0.684 }, { src: "book-05-covers-detail.jpg", ar: 1.498 }, { src: "visual-14.jpg", ar: 3.347 }, { src: "visual-03.jpg", ar: 0.59 }, { src: "book-02-spine.jpg", ar: 1.498 }, { src: "visual-11.jpg", ar: 0.636 }, { src: "visual-05.jpg", ar: 0.607 }, { src: "book-04-covers.jpg", ar: 1.498 }, { src: "visual-01.jpg", ar: 0.779 }, { src: "book-09-ice.jpg", ar: 0.75 }, { src: "visual-02.jpg", ar: 0.638 }, { src: "visual-09.jpg", ar: 0.809 }, { src: "book-03-ribbon.jpg", ar: 1.498 }, { src: "book-08-fluorescence.jpg", ar: 0.75 }, { src: "visual-13.jpg", ar: 0.678 }, { src: "book-07-geology.jpg", ar: 0.75 }, { src: "visual-07.jpg", ar: 1.64 }, { src: "book-10-myth.jpg", ar: 0.75 }, { src: "visual-06.jpg", ar: 0.668 }, { src: "visual-08.jpg", ar: 1.284 }] }] },
   { title: "ORIGIN by De Beers Group", subtitle: "Ingredient Brand for Natural Diamonds", house: "De Beers Group", period: "2025–2026", locations: "London · Antwerp · Botswana", role: "Creative Direction & Content Production", text: "ORIGIN is De Beers Group's ingredient brand for natural diamonds, giving each stone a traceable identity from the ground it came from to its finished cut. Creative direction and content production across the brand book, the films, the campaign imagery and the digital experience that accompanies every diamond.", tags: ["Brand Identity", "Film", "Digital Experience"], mosaics: [{ label: "View Project", title: "Films & Visuals", masonry: true, cols: 4, items: [{ src: "origin-02-acacia.jpg", ar: 0.75 }, { src: "origin-11-dune.jpg", ar: 1 }, { video: "origin-antwerp.mp4", poster: "origin-poster-antwerp.jpg", label: "Antwerp Film", ratio: "16 / 9", ar: 1.778 }, { video: "origin-talking-gem.mp4", poster: "origin-poster-talking-gem.jpg", label: "Talking Gem", ratio: "16 / 9", ar: 1.778 }, { src: "origin-03-pear.webp", ar: 1 }, { video: "origin-mtm-a.mp4", poster: "origin-poster-mtm-a.jpg", label: "Bespoke Series I", ratio: "4 / 5", ar: 0.8 }, { src: "origin-15-hands.jpg", ar: 0.75 }, { src: "origin-10-ice.jpg", ar: 1 }, { video: "origin-craftsmanship.mp4", poster: "origin-poster-craftsmanship.jpg", label: "Craftsmanship", ratio: "1 / 1", ar: 1 }, { src: "origin-04-app-botswana.jpg", ar: 0.7335 }, { src: "origin-14-river.jpg", ar: 1 }, { video: "origin-sym-a.mp4", poster: "origin-poster-sym-a.jpg", label: "Symmetry I", ratio: "4 / 5", ar: 0.8 }, { src: "origin-17-round.webp", ar: 1 }, { video: "origin-mtm-b.mp4", poster: "origin-poster-mtm-b.jpg", label: "Bespoke Series II", ratio: "4 / 5", ar: 0.8 }, { src: "origin-01-valentine.jpg", ar: 0.6675 }, { src: "origin-16-rough.jpg", ar: 1 }, { video: "origin-sym-b.mp4", poster: "origin-poster-sym-b.jpg", label: "Symmetry II", ratio: "4 / 5", ar: 0.8 }, { src: "origin-06-app-canada.jpg", ar: 0.7335 }, { src: "origin-20-seabed.jpg", ar: 1 }, { video: "origin-mtm-c.mp4", poster: "origin-poster-mtm-c.jpg", label: "Bespoke Series III", ratio: "4 / 5", ar: 0.8 }, { src: "origin-08-princess.webp", ar: 1 }, { video: "origin-sym-b-text.mp4", poster: "origin-poster-sym-b-text.jpg", label: "Symmetry III", ratio: "4 / 5", ar: 0.8 }, { src: "origin-18-app-namibia.jpg", ar: 0.7335 }, { src: "origin-12-rocks.jpg", ar: 1 }, { src: "origin-07-crystal.jpg", ar: 1 }, { src: "origin-05-radiant.webp", ar: 1 }, { src: "origin-19-app-south-africa.jpg", ar: 0.7335 }, { src: "origin-13-sand.jpg", ar: 1 }, { src: "origin-09-rock.jpg", ar: 1 }, { src: "origin-logo.png", ar: 3.98 }] }], docs: [{ label: "Brand Book", url: "origin-brand-book-excerpts.pdf", last: true }, { label: "Book", url: "origin-book.pdf", last: true }], banner: "banner-origin.jpg", bannerHeight: "120px", bannerPos: "center 45%", images: [] },
+  { title: "Cutting & Polishing", subtitle: "Film Series", house: "De Beers Group", period: "2025", locations: "Botswana · India · Namibia · South Africa", role: "Creative Direction, Editing & Film", text: "A series of short films following the natural diamond from rough to polished stone, in the cutting and polishing centres where De Beers diamonds are transformed. Each film portrays a country, its landscapes and the hands of the craftspeople who reveal the light held within the stone.", tags: [], mosaics: [{ label: "Watch Films", title: "Cutting & Polishing", masonry: true, cols: 2, items: [{ video: "cp-botswana.mp4", poster: "cp-botswana.jpg", label: "Botswana", ratio: "16 / 9", ar: 1.778 }, { video: "cp-india.mp4", poster: "cp-india.jpg", label: "India", ratio: "16 / 9", ar: 1.778 }, { video: "cp-namibia.mp4", poster: "cp-namibia.jpg", label: "Namibia", ratio: "16 / 9", ar: 1.778 }, { video: "cp-south-africa.mp4", poster: "cp-south-africa.jpg", label: "South Africa", ratio: "16 / 9", ar: 1.778 }] }], banner: "banner-cutting.jpg", bannerHeight: "130px", bannerPos: "center 55%" },
   { title: "The Mythological Labyrinth", subtitle: "Open-World Narrative", house: "Cartier", period: "2022", locations: "Paris · Geneva", role: "Concept, Research & Narrative Direction", text: "An original narrative universe structured around interconnected realms and gardens — spaces dedicated to love, beauty, fertility, metamorphosis, craftsmanship, and initiation. At its core, the Labyrinth mirrors the act of jewellery creation itself: an ordering of the primordial into form, light, and symbol.", tags: ["Narrative Universe", "Mythology", "World-Building"], videos: [{ label: "Teaser", url: "https://www.youtube.com/watch?v=dldoGX0GERg" }], docs: [{ label: "Creative Direction", url: "labyrinth-creative-direction.pdf" }], mosaics: [{ label: "Illustrations", title: "Illustrations", free: true, items: [{ src: "lab-ill-boat.png", w: 0.6266, row: 0 }, { src: "lab-ill-facade.png", w: 0.3184, row: 0 }, { src: "lab-ill-goddess.png", w: 0.2463, row: 1 }, { src: "lab-ill-fertility.png", w: 0.2621, row: 1 }, { src: "lab-ill-airplane.png", w: 0.3816, row: 1 }, { src: "lab-ill-worlds.png", w: 0.4618, row: 2 }, { src: "lab-ill-basket.png", w: 0.4832, row: 2 }, { src: "lab-ill-palace.png", w: 0.5368, row: 3 }, { src: "lab-ill-crypt.png", w: 0.4082, row: 3 }, { src: "lab-ill-pagoda.png", w: 0.1540, row: 4 }, { src: "lab-ill-steps.png", w: 0.7910, row: 4 }] }], banner: "banner-labyrinth.jpg", bannerHeight: "120px", images: [] },
   { title: "The Panther Myth", subtitle: "Triptych Film", house: "Cartier", period: "2023", locations: "Marrakech", role: "Creative Direction, Research & Filmmaking", text: "A cinematic exploration of the panther as a mythological, cultural, and symbolic figure at the core of Cartier's imaginary. The film unfolds in three interrelated movements, tracing the panther across deep time and civilisations. The panther appears as goddess, predator, guide, alter ego, and creative force — never illustrated, always invoked.", tags: ["Film", "Mythology", "Triptych"], video: "https://www.youtube.com/watch?v=j68485v3Y74", images: [], mosaics: [{ label: "View the Performance", title: "Performance Capture", masonry: true, cols: 4, items: [{ src: "panther-01.jpg", ar: 1.811 }, { src: "panther-02.jpg", ar: 1.812 }, { src: "panther-03.jpg", ar: 1.806 }, { src: "panther-04.jpg", ar: 1.803 }, { src: "panther-05.jpg", ar: 1.791 }, { src: "panther-12.jpg", ar: 1.819 }, { src: "panther-06.jpg", ar: 1.801 }, { src: "panther-07.jpg", ar: 1.802 }, { src: "panther-08.jpg", ar: 1.793 }, { src: "panther-09.jpg", ar: 1.785 }, { src: "panther-10.jpg", ar: 1.791 }, { src: "panther-11.jpg", ar: 1.804 }] }], banner: "banner-panther.jpg", bannerHeight: "120px" },
   { title: "Living Heritage Tarot", subtitle: "Research & Card Game inspired by the Italian Renaissance Philosophical Tarot", house: "Cartier", period: "2023", locations: "Paris", role: "Research, Creative Direction & Illustration", text: "A research-driven visual project situating the tarot within the intellectual climate of nineteenth-century Paris. The project draws a parallel between the tarot as a composed system and jewellery as an object of transformation: both operate through precision, symbolism, and the controlled orchestration of material and meaning.", tags: ["Research", "Illustration", "Card Game"], images: ["tarot-00-mat.jpg", "tarot-01-artisan.jpg"], galleryLabel: "View Cards", mosaics: [{ label: "View the Research", title: "Initial Research", masonry: true, cols: 3, items: [{ src: "tarot-research-08.jpg", ar: 1.781 }, { src: "tarot-research-01.jpg", ar: 1.781 }, { src: "tarot-research-02.jpg", ar: 1.778 }, { src: "tarot-research-03.jpg", ar: 1.776 }, { src: "tarot-research-04.jpg", ar: 1.779 }, { src: "tarot-research-05.jpg", ar: 1.785 }, { src: "tarot-research-06.jpg", ar: 1.784 }, { src: "tarot-research-07.jpg", ar: 1.782 }, { src: "tarot-research-09.jpg", ar: 1.779 }] }], banner: "banner-tarot.jpg", bannerHeight: "120px", bannerPos: "center top" },
@@ -1362,6 +1367,42 @@ function Gallery({ images, label, onClose, start }) {
   );
 }
 
+function JustifiedRows({ items, cols, onOpen }) {
+  const ref = React.useRef(null);
+  const [W, setW] = useState(0);
+  useEffect(() => { const f = () => ref.current && setW(ref.current.clientWidth); f(); window.addEventListener('resize', f); return () => window.removeEventListener('resize', f); }, []);
+  const gap = 10;
+  const ars = items.map(it => it.ar || 1);
+  const n = ars.length;
+  const mobile = window.innerWidth < 760;
+  const targetH = W ? (mobile ? W * 0.55 : W / ((cols || 3) * 0.95)) : 300;
+  const total = ars.reduce((a, b) => a + b, 0);
+  const k = Math.max(1, Math.min(n, Math.round(total * targetH / Math.max(W, 1)) || 1));
+  // linear partition: split ars into k contiguous rows minimising max row ar-sum
+  const rows = (() => {
+    if (k >= n) return ars.map((_, i) => [i]);
+    const pre = [0]; ars.forEach(a => pre.push(pre[pre.length - 1] + a));
+    const cost = (a, b) => { const s = pre[b] - pre[a]; const ideal = total / k; return (s - ideal) * (s - ideal); };
+    const D = Array.from({ length: n + 1 }, () => Array(k + 1).fill(Infinity)), P = Array.from({ length: n + 1 }, () => Array(k + 1).fill(0));
+    D[0][0] = 0;
+    for (let i = 1; i <= n; i++) for (let r = 1; r <= Math.min(i, k); r++) for (let j = r - 1; j < i; j++) { const v = D[j][r - 1] + cost(j, i); if (v < D[i][r]) { D[i][r] = v; P[i][r] = j; } }
+    const out = []; let i = n; for (let r = k; r > 0; r--) { const j = P[i][r]; out.unshift(Array.from({ length: i - j }, (_, t) => j + t)); i = j; }
+    return out;
+  })();
+  return (
+    <div ref={ref} style={{ display: 'flex', flexDirection: 'column', gap: gap + 'px' }}>
+      {W > 0 && rows.map((row, ri) => { const s = row.reduce((a, i) => a + ars[i], 0); const h = (W - gap * (row.length - 1)) / s; return (
+        <div key={ri} style={{ display: 'flex', gap: gap + 'px', height: h + 'px' }}>
+          {row.map(i => { const it = items[i]; return (
+            <div key={i} onClick={() => onOpen(it)} style={{ width: (h * ars[i]) + 'px', flex: '0 0 auto', cursor: 'pointer', position: 'relative', background: it.bg || 'transparent' }}>
+              {it.video ? <video src={it.video} poster={it.poster} muted loop autoPlay playsInline preload="metadata" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} /> : <img src={it.src} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />}
+              {it.video && <span className="mz-label" style={{ position: 'absolute', right: '10px', bottom: '8px', fontFamily: "'Outfit',sans-serif", fontSize: '9px', color: '#fff', textShadow: '0 1px 6px rgba(0,0,0,0.6)' }}>▶</span>}
+            </div>); })}
+        </div>); })}
+    </div>
+  );
+}
+
 function Mosaic({ items, label, cols, strips, masonry, free, groups, onClose }) {
   const [zoom, setZoom] = useState(null);
   const [vid, setVid] = useState(null);
@@ -1408,17 +1449,7 @@ function Mosaic({ items, label, cols, strips, masonry, free, groups, onClose }) 
                   </div>
                 ))}
               </div>)); })()}
-          </div> : masonry ? <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
-            {(() => { const n = (window.innerWidth < 760 ? Math.min(2, cols || 3) : (cols || 3)); const colsArr = Array.from({ length: n }, () => []); const h = Array(n).fill(0); items.forEach(it => { let k = 0; for (let j = 1; j < n; j++) if (h[j] < h[k] - 0.01) k = j; colsArr[k].push(it); h[k] += 1 / (it.ar || 1); }); return colsArr.map((col, ci) => (
-              <div key={ci} style={{ flex: '1 1 0', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                {col.map((it, i) => (
-                  <div key={i} onClick={() => it.video ? setVid(it) : setZoom(imgs.indexOf(it))} style={{ cursor: 'pointer', position: 'relative', background: it.bg || 'transparent' }}>
-                    {it.video ? <video src={it.video} poster={it.poster} muted loop autoPlay playsInline preload="metadata" style={{ width: '100%', height: 'auto', display: 'block' }} /> : <img src={it.src} loading="lazy" style={{ width: '100%', height: 'auto', display: 'block' }} />}
-                    {it.video && <span className="mz-label" style={{ position: 'absolute', right: '10px', bottom: '8px', fontFamily: "'Outfit',sans-serif", fontSize: '9px', letterSpacing: '2.5px', textTransform: 'uppercase', color: '#fff', textShadow: '0 1px 6px rgba(0,0,0,0.6)' }}>▶</span>}
-                  </div>
-                ))}
-              </div>)); })()}
-          </div> : strips ? <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
+          </div> : masonry ? <JustifiedRows items={items} cols={cols} onOpen={it => it.video ? setVid(it) : setZoom(imgs.indexOf(it))} /> : strips ? <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
             {items.map((it, i) => (
               <div key={i} onClick={() => setZoom(i)} style={{ flex: (it.c || 1) + ' 1 0', minWidth: 0, cursor: 'pointer' }}>
                 <img src={it.src} loading="lazy" style={{ width: '100%', height: 'auto', display: 'block' }} />
@@ -1607,6 +1638,19 @@ function ArticleModal({ article, onClose }) {
   );
 }
 
+function ReadCursor() {
+  const tr = useT();
+  const ref = React.useRef(null);
+  useEffect(() => {
+    let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y, on = false, raf;
+    const mv = e => { x = e.clientX; y = e.clientY; const c = e.target.closest && e.target.closest('.wcard'); if (!!c !== on) { on = !!c; ref.current && ref.current.classList.toggle('on', on); document.body.classList.toggle('rc-on', on); } };
+    const loop = () => { cx += (x - cx) * 0.16; cy += (y - cy) * 0.16; if (ref.current) ref.current.style.transform = 'translate(' + cx + 'px,' + cy + 'px)'; raf = requestAnimationFrame(loop); };
+    window.addEventListener('mousemove', mv); loop();
+    return () => { window.removeEventListener('mousemove', mv); cancelAnimationFrame(raf); document.body.classList.remove('rc-on'); };
+  }, []);
+  return <div ref={ref} className="read-cursor"><span>{tr("Read")}</span></div>;
+}
+
 function TextsEssays() {
   const r = useReveal(TEXTS.length + 1, 60);
   const tr = useT();
@@ -1643,6 +1687,7 @@ function TextsEssays() {
   return (
     <div className="page-wrap wide" style={{ maxWidth: "1100px", margin: "72px auto 0", padding: "80px 40px 120px" }}>
       {active && <ArticleModal article={active} onClose={() => setActive(null)} />}
+      <ReadCursor />
       {TEXTS.filter(a => a.grow).map(a => a.grow.includes("rousseau")
         ? <div key={a.grow} className={"wgrow g-plants" + (grow.on && grow.src === a.grow ? " on" : "")}><img className="p1" src="grow-r-bud1.webp" alt="" /><img className="p2" src="grow-r-leaf.webp" alt="" /><img className="p3" src="grow-r-bud2.webp" alt="" /></div>
         : <div key={a.grow} className={"wgrow g-tree" + (grow.on && grow.src === a.grow ? " on" : "")}><img src={a.grow} alt="" /></div>)}
@@ -1835,7 +1880,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(<App />);
     #day-zone {
       animation: day-fade linear both;
       animation-timeline: scroll(root);
-      animation-range: 0px 110px;
+      animation-range: 0px 480px;
     }
   </style>
   <script>
