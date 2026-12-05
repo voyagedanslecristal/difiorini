@@ -1456,7 +1456,7 @@ function Mosaic({ items, label, cols, strips, masonry, free, groups, films, onCl
           <button onClick={onClose} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '15px', color: '#2c2622', padding: '0 0 0 28px', fontFamily: "'Outfit',sans-serif" }}>✕</button>
         </div>
         <div ref={rootRef} style={{ flex: 1, minHeight: 0, overflowY: 'auto', padding: '28px' }}>
-          {films ? <div className={"fv " + (window.__FV || "fv1")}>
+          {films ? <div className={"fv " + (window.__FV || "fv2")}>
             {items.map((it, i) => (
               <figure key={i} onClick={() => setVid(it)}>
                 <div className="fv-media"><video src={it.video} poster={it.poster} muted loop autoPlay playsInline preload="metadata" /><span>▶</span></div>
