@@ -43,7 +43,9 @@
       .proj-item{position:relative;transition:transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .7s ease,background-color .7s ease;transform-origin:center;z-index:0;}
       .pv-A .proj-item:first-child{margin:0 -72px;padding:0 72px;}
       .pv-A .proj-item:first-child::before{left:28px;}
-      .proj-item:hover{transform:scale(1.008);background-color:rgba(255,253,249,.28);box-shadow:0 10px 30px rgba(20,14,8,.12),0 1px 4px rgba(20,14,8,.06);z-index:2;}
+      .proj-item::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .7s ease;background:linear-gradient(135deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,.05) 32%,rgba(255,255,255,0) 62%,rgba(255,255,255,.1) 100%);border:0.5px solid rgba(255,255,255,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(140,120,100,.12);}
+      .proj-item:hover::after{opacity:1;}
+      .proj-item:hover{transform:scale(1.008);background-color:rgba(255,255,255,.08);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);box-shadow:0 14px 36px rgba(20,14,8,.14),0 2px 6px rgba(20,14,8,.06);z-index:2;}
       .proj-item:hover + .proj-item{border-top-color:transparent!important;}
     }
     #cur{position:fixed;top:0;left:0;pointer-events:none;z-index:2147483647;transform:translate(-50%,-50%)}
