@@ -31,7 +31,7 @@
     .pv-A .proj-item + .proj-item{border-top:1px solid rgba(44,38,34,.4);margin:0 -72px;padding:14px 72px 0;}
     .pv-A .proj-item + .proj-item::before{left:28px;top:60px;}
     .pv-A .proj-item::before{content:attr(data-n);position:absolute;left:-44px;top:46px;font-family:'EB Garamond',serif;font-size:13px;letter-spacing:2px;color:#a88c5c;}
-    @media (max-width:760px){ .proj-list{padding:0 22px 16px!important;} .pv-A .proj-item + .proj-item{margin:0 -22px!important;padding:14px 22px 0!important;} .pv-A .proj-item::before{position:static;display:block;padding-top:28px;margin-bottom:-24px;} .page-head h2{font-size:42px!important;} }
+    @media (max-width:760px){ .mz-label{font-size:8px!important;letter-spacing:1.5px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:calc(100% - 16px);right:8px!important;bottom:6px!important;} .proj-list{padding:0 22px 16px!important;} .pv-A .proj-item + .proj-item{margin:0 -22px!important;padding:14px 22px 0!important;} .pv-A .proj-item::before{position:static;display:block;padding-top:28px;margin-bottom:-24px;} .page-head h2{font-size:42px!important;} }
     #cur{position:fixed;top:0;left:0;pointer-events:none;z-index:2147483647;transform:translate(-50%,-50%)}
     .glass-nav{background:rgba(5,8,18,0.22)!important;backdrop-filter:blur(20px)!important;-webkit-backdrop-filter:blur(20px)!important;border-bottom:1px solid rgba(255,255,255,0.04)!important;z-index:1000!important;}
     .content-card{background:rgba(7,12,26,0.82);border:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 24px 80px rgba(0,0,0,0.35);}
@@ -1287,12 +1287,12 @@ function Mosaic({ items, label, cols, strips, masonry, free, onClose }) {
                 ))}
               </div>)); })()}
           </div> : masonry ? <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
-            {(() => { const n = cols || 3; const colsArr = Array.from({ length: n }, () => []); const h = Array(n).fill(0); items.forEach(it => { let k = 0; for (let j = 1; j < n; j++) if (h[j] < h[k] - 0.01) k = j; colsArr[k].push(it); h[k] += 1 / (it.ar || 1); }); return colsArr.map((col, ci) => (
+            {(() => { const n = (window.innerWidth < 760 ? Math.min(2, cols || 3) : (cols || 3)); const colsArr = Array.from({ length: n }, () => []); const h = Array(n).fill(0); items.forEach(it => { let k = 0; for (let j = 1; j < n; j++) if (h[j] < h[k] - 0.01) k = j; colsArr[k].push(it); h[k] += 1 / (it.ar || 1); }); return colsArr.map((col, ci) => (
               <div key={ci} style={{ flex: '1 1 0', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 {col.map((it, i) => (
                   <div key={i} onClick={() => it.video ? setVid(it) : setZoom(imgs.indexOf(it))} style={{ cursor: 'pointer', position: 'relative', background: it.bg || 'transparent' }}>
                     {it.video ? <video src={it.video} poster={it.poster} muted loop autoPlay playsInline preload="metadata" style={{ width: '100%', height: 'auto', display: 'block' }} /> : <img src={it.src} loading="lazy" style={{ width: '100%', height: 'auto', display: 'block' }} />}
-                    {it.video && <span style={{ position: 'absolute', right: '10px', bottom: '8px', fontFamily: "'Outfit',sans-serif", fontSize: '9px', letterSpacing: '2.5px', textTransform: 'uppercase', color: '#fff', textShadow: '0 1px 6px rgba(0,0,0,0.6)' }}>▶ {it.label || 'Film'}</span>}
+                    {it.video && <span className="mz-label" style={{ position: 'absolute', right: '10px', bottom: '8px', fontFamily: "'Outfit',sans-serif", fontSize: '9px', letterSpacing: '2.5px', textTransform: 'uppercase', color: '#fff', textShadow: '0 1px 6px rgba(0,0,0,0.6)' }}>▶ {it.label || 'Film'}</span>}
                   </div>
                 ))}
               </div>)); })()}
@@ -1306,7 +1306,7 @@ function Mosaic({ items, label, cols, strips, masonry, free, onClose }) {
             {items.map((it, i) => (
               <div key={i} onClick={() => it.video ? setVid(it) : setZoom(imgs.indexOf(it))} style={{ gridColumn: 'span ' + (it.c || 1), gridRow: 'span ' + (it.r || 1), overflow: 'hidden', cursor: 'pointer', background: 'rgba(214,206,198,0.3)', position: 'relative' }}>
                 {it.video ? <video src={it.video} poster={it.poster} muted loop autoPlay playsInline preload="metadata" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} /> : <img src={it.src} loading="lazy" style={{ width: '100%', height: '100%', objectFit: it.fit || 'cover', objectPosition: it.pos || 'center', display: 'block', transition: 'transform 0.8s cubic-bezier(0.2,0.6,0.2,1)' }} onMouseEnter={e => e.target.style.transform = 'scale(1.035)'} onMouseLeave={e => e.target.style.transform = 'scale(1)'} />}
-                {it.video && <span style={{ position: 'absolute', right: '10px', bottom: '8px', fontFamily: "'Outfit',sans-serif", fontSize: '9px', letterSpacing: '2.5px', textTransform: 'uppercase', color: '#fff', textShadow: '0 1px 6px rgba(0,0,0,0.6)' }}>▶ {it.label || 'Film'}</span>}
+                {it.video && <span className="mz-label" style={{ position: 'absolute', right: '10px', bottom: '8px', fontFamily: "'Outfit',sans-serif", fontSize: '9px', letterSpacing: '2.5px', textTransform: 'uppercase', color: '#fff', textShadow: '0 1px 6px rgba(0,0,0,0.6)' }}>▶ {it.label || 'Film'}</span>}
               </div>
             ))}
           </div>}
