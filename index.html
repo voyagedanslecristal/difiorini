@@ -204,6 +204,7 @@ const TEXT_SIZES = [
 ];
 
 const I18N = { fr: {
+"Venus Suckling Cupid": "Vénus allaitant l'Amour",
 "The Tiger, 1912": "Le Tigre, 1912",
 "Allegory of Fire": "Allégorie du Feu",
 "Jan Brueghel the Elder": "Jan Brueghel l'Ancien",
@@ -456,6 +457,7 @@ const I18N = { fr: {
 "Editorial Research · Lectures": "Recherche éditoriale · Conférences",
 "Art Thinking · Jewellery Art History": "Art Thinking · Histoire de l'art du bijou"
 }, it: {
+"Venus Suckling Cupid": "Venere che allatta Amore",
 "The Tiger, 1912": "La tigre, 1912",
 "Allegory of Fire": "Allegoria del Fuoco",
 "Jan Brueghel the Elder": "Jan Brueghel il Vecchio",
@@ -708,6 +710,8 @@ const I18N = { fr: {
 "Editorial Research · Lectures": "Ricerca editoriale · Conferenze",
 "Art Thinking · Jewellery Art History": "Art Thinking · Storia dell'arte del gioiello"
 }, zh: {
+"Venus Suckling Cupid": "《维纳斯哺育丘比特》",
+"Camillo Boccaccino": "卡米洛·博卡奇诺",
 "The Tiger, 1912": "《虎》，1912",
 "Allegory of Fire": "《火的寓言》",
 "Jan Brueghel the Elder": "老扬·勃鲁盖尔",
@@ -962,13 +966,13 @@ const SECTIONS = ["Profile", "Direction", "Research", "Writing", "Contact"];
 
 const TEXTS = [
   { title: "Abstract Expressionism, the CIA's Trojan Horse", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "pollock.jpg", cut: "cut-pollock.webp", artist: "Jackson Pollock", work: "Autumn Rhythm, 1950", textFile: "critique-pollock.txt", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/lexpressionnisme-abstrait-cheval-de-troie-de-la-cia", text: "" },
-  { title: "The Raft of the Medusa, Theatrical Shipwreck of a World in Decline", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/JEAN_LOUIS_TH%C3%89ODORE_G%C3%89RICAULT_-_La_Balsa_de_la_Medusa_%28Museo_del_Louvre%2C_1818-19%29.jpg/960px-JEAN_LOUIS_TH%C3%89ODORE_G%C3%89RICAULT_-_La_Balsa_de_la_Medusa_%28Museo_del_Louvre%2C_1818-19%29.jpg", textFile: "critique-radeau.txt", cut: "cut-radeau.webp", artist: "Théodore Géricault", work: "The Raft of the Medusa, 1819", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/le-radeau-de-la-meduse-naufrage-theatral-dun-monde-en-declin", text: "" },
+  { title: "The Raft of the Medusa, Theatrical Shipwreck of a World in Decline", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "writing-radeau.jpg", textFile: "critique-radeau.txt", cut: "cut-radeau.webp", artist: "Théodore Géricault", work: "The Raft of the Medusa, 1819", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/le-radeau-de-la-meduse-naufrage-theatral-dun-monde-en-declin", text: "" },
   { title: "The Persistence of Memory, the Goldsmith and Time", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "writing-dali.jpg", cut: "cut-dali.webp", artist: "Salvador Dalí", work: "The Persistence of Memory, 1931", textFile: "critique-persistance.txt", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/la-persistance-de-la-memoire-lorfevre-et-le-temps", text: "" },
   { title: "From Basquiat to Black Lives Matter, from Pictorial Rage to Social Revolt", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "writing-basquiat.jpg", cut: "cut-basquiat.webp", artist: "Jean-Michel Basquiat", work: "Defacement, 1983", textFile: "critique-basquiat.txt", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/de-basquiat-a-black-lives-matter-de-la-rage-picturale-a-la-revolte-sociale", text: "" },
-  { title: "The Pandemic Scourge Through the Prism of Art", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/The_Triumph_of_Death_by_Pieter_Bruegel_the_Elder.jpg/960px-The_Triumph_of_Death_by_Pieter_Bruegel_the_Elder.jpg", textFile: "critique-fleau.txt", cut: "cut-bruegel.webp", artist: "Pieter Bruegel the Elder", work: "The Triumph of Death, c. 1562", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/le-fleau-pandemique-a-travers-le-prisme-de-lart", text: "" },
-  { title: "Naoshima & the Chichu Art Museum", category: "Essay", publication: "Independent", period: "2021–2024", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Chichu_art_museum01s2560.jpg/960px-Chichu_art_museum01s2560.jpg", pdf: "lile-de-lart.pdf", cut: "cut-chichu.webp", artist: "Tadao Ando", work: "Chichu Art Museum, Naoshima, 2004", text: "" },
+  { title: "The Pandemic Scourge Through the Prism of Art", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "writing-bruegel.jpg", textFile: "critique-fleau.txt", cut: "cut-bruegel.webp", artist: "Pieter Bruegel the Elder", work: "The Triumph of Death, c. 1562", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/le-fleau-pandemique-a-travers-le-prisme-de-lart", text: "" },
+  { title: "Naoshima & the Chichu Art Museum", category: "Essay", publication: "Independent", period: "2021–2024", image: "writing-chichu.jpg", pdf: "lile-de-lart.pdf", cut: "cut-chichu.webp", artist: "Tadao Ando", work: "Chichu Art Museum, Naoshima, 2004", text: "" },
   { title: "The Power of Myths", category: "Research", publication: "Cartier", period: "2022", image: "writing-power-of-myths.jpg", pdf: "cartier-myths-2023.pdf", cut: "cut-myths.webp", artist: "Henri Rousseau", work: "The Dream, 1910", text: "" },
-  { title: "Beauty, Love & Fertility", category: "Mythologie Cartier", publication: "Cartier", period: "Mai 2022", image: "writing-beaute-hd.jpg", textFile: "texte-beaute.txt", text: "" },
+  { title: "Beauty, Love & Fertility", category: "Mythologie Cartier", publication: "Cartier", period: "Mai 2022", image: "writing-beaute-hd.jpg", textFile: "texte-beaute.txt", artist: "Camillo Boccaccino", work: "Venus Suckling Cupid", text: "" },
   { title: "The Panther", category: "Mythologie Cartier", publication: "Cartier", period: "Juin 2022", image: "writing-panthere-hd.jpg", textFile: "texte-panthere.txt", artist: "Franz Marc", work: "The Tiger, 1912", text: "" },
   { title: "Cartier the Magician, Revelation & Transformation", category: "Mythologie Cartier", publication: "Cartier", period: "Juin 2022", image: "writing-magicien-hd.jpg", textFile: "texte-magicien.txt", artist: "Jan Brueghel the Elder", work: "Allegory of Fire", text: "" },
   { title: "Rock Crystal Brooch, New York, 1926", category: "Hidden Stories", publication: "Cartier", period: "", image: "writing-rock-crystal.jpg", pdf: "rock-crystal-brooch.pdf", cut: "cut-crystal.webp", artist: "Cartier New York", work: "Rock Crystal Brooch, 1926", text: "" },
