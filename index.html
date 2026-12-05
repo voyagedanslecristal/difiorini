@@ -39,10 +39,6 @@
     .wcard:hover .wtint{opacity:.85;}
     .whead{transition:color .7s ease;}
     .wtxt p,.wtxt span{transition:color .7s ease,border-color .7s ease;}
-    .wcard .wcut{position:absolute;inset:30px 34px;display:flex;align-items:center;justify-content:center;gap:5%;opacity:0;transform:scale(.96);transition:opacity .6s ease,transform .9s cubic-bezier(.2,.8,.2,1);pointer-events:none;container-type:size;}
-    .wcard:hover .wcut{opacity:1;transform:none;}
-    .wcut img{max-width:46%;max-height:70%;object-fit:contain;filter:drop-shadow(0 8px 12px rgba(40,10,0,.3));}
-    .wcut .br{font-family:'Playfair Display','EB Garamond',serif;font-weight:400;line-height:.8;color:#0d0b09;font-size:clamp(40px,78cqh,170px);}
     .page-head{margin:0 0 40px;padding:0 4px;}
     .page-head h2{font-family:'EB Garamond',serif;font-weight:400;color:#f4eee3;margin:0 0 14px;text-shadow:0 2px 24px rgba(0,0,0,.55);}
     .page-head p{font-family:'Outfit',sans-serif;font-weight:300;color:#ddd3c2;font-size:14.5px;line-height:1.85;margin:0;max-width:600px;text-shadow:0 1px 14px rgba(0,0,0,.6);}
@@ -1570,7 +1566,6 @@ function TextsEssays() {
                       </div>
                   : <span style={{ fontFamily: "'EB Garamond',serif", fontSize: s.col === "span 2" ? "72px" : "48px", color: "rgba(44,38,34,0.06)", fontStyle: "italic" }}>{i + 1}</span>
                 }
-                {article.cut && (() => { const B = [["(",")"],["{","}"],["[","]"]][i % 3]; return <div className="wcut"><span className="br">{B[0]}</span><img src={article.cut} alt="" /><span className="br">{B[1]}</span></div>; })()}
               </div>
               <div className="wtxt" style={{ padding: "0 24px 20px", borderTop: "0.6px solid rgba(24,20,16,0.85)", flexShrink: 0, transition: "border-color .55s ease" }}>
                 <div className="wfields"><span>{tr(article.category)}</span></div>
