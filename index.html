@@ -156,7 +156,7 @@
     .glass-nav button,.nav-logo{white-space:nowrap;}
     @media (min-width:721px) and (max-width:1180px){ nav.glass-nav{padding:0 22px!important;} .nav-left,.nav-right{gap:14px!important;} .nav-left button,.nav-right button{letter-spacing:1.5px!important;font-size:9.5px!important;} .nav-logo{font-size:25px!important;} .nav-lang{gap:6px!important;margin-left:4px!important;} }
     .nav-left,.nav-right{transition:opacity .4s ease,visibility .4s ease;}
-    @media (min-width: 721px){ nav.glass-nav.nav-scrolled{background:rgba(8,10,20,0.86)!important;} }
+    @media (min-width: 721px){ nav.glass-nav.nav-scrolled{background:rgba(0,0,0,0.72)!important;} }
     @media (max-width: 720px){
       nav.nav-scrolled .nav-left,nav.nav-scrolled .nav-right{display:none!important;}
       nav.nav-scrolled .nav-logo{padding-bottom:0!important;}
@@ -204,6 +204,9 @@ const TEXT_SIZES = [
 ];
 
 const I18N = { fr: {
+"The Tiger, 1912": "Le Tigre, 1912",
+"Allegory of Fire": "Allégorie du Feu",
+"Jan Brueghel the Elder": "Jan Brueghel l'Ancien",
 "Abstract Expressionism, the CIA's Trojan Horse": "L'Expressionnisme Abstrait, Cheval de Troie de la CIA",
 "The Raft of the Medusa, Theatrical Shipwreck of a World in Decline": "Le Radeau de la Méduse, Naufrage Théâtral d'un Monde en Déclin",
 "The Persistence of Memory, the Goldsmith and Time": "La Persistance de la Mémoire, L'Orfèvre et le Temps",
@@ -453,6 +456,9 @@ const I18N = { fr: {
 "Editorial Research · Lectures": "Recherche éditoriale · Conférences",
 "Art Thinking · Jewellery Art History": "Art Thinking · Histoire de l'art du bijou"
 }, it: {
+"The Tiger, 1912": "La tigre, 1912",
+"Allegory of Fire": "Allegoria del Fuoco",
+"Jan Brueghel the Elder": "Jan Brueghel il Vecchio",
 "Abstract Expressionism, the CIA's Trojan Horse": "L'Espressionismo astratto, cavallo di Troia della CIA",
 "The Raft of the Medusa, Theatrical Shipwreck of a World in Decline": "La Zattera della Medusa, naufragio teatrale di un mondo in declino",
 "The Persistence of Memory, the Goldsmith and Time": "La persistenza della memoria, l'orafo e il tempo",
@@ -702,6 +708,10 @@ const I18N = { fr: {
 "Editorial Research · Lectures": "Ricerca editoriale · Conferenze",
 "Art Thinking · Jewellery Art History": "Art Thinking · Storia dell'arte del gioiello"
 }, zh: {
+"The Tiger, 1912": "《虎》，1912",
+"Allegory of Fire": "《火的寓言》",
+"Jan Brueghel the Elder": "老扬·勃鲁盖尔",
+"Franz Marc": "弗朗茨·马尔克",
 "Abstract Expressionism, the CIA's Trojan Horse": "抽象表现主义：中情局的特洛伊木马",
 "The Raft of the Medusa, Theatrical Shipwreck of a World in Decline": "《梅杜萨之筏》：一个衰落世界的戏剧性沉没",
 "The Persistence of Memory, the Goldsmith and Time": "《记忆的永恒》：金匠与时间",
@@ -958,9 +968,9 @@ const TEXTS = [
   { title: "The Pandemic Scourge Through the Prism of Art", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/The_Triumph_of_Death_by_Pieter_Bruegel_the_Elder.jpg/960px-The_Triumph_of_Death_by_Pieter_Bruegel_the_Elder.jpg", textFile: "critique-fleau.txt", cut: "cut-bruegel.webp", artist: "Pieter Bruegel the Elder", work: "The Triumph of Death, c. 1562", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/le-fleau-pandemique-a-travers-le-prisme-de-lart", text: "" },
   { title: "Naoshima & the Chichu Art Museum", category: "Essay", publication: "Independent", period: "2021–2024", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Chichu_art_museum01s2560.jpg/960px-Chichu_art_museum01s2560.jpg", pdf: "lile-de-lart.pdf", cut: "cut-chichu.webp", artist: "Tadao Ando", work: "Chichu Art Museum, Naoshima, 2004", text: "" },
   { title: "The Power of Myths", category: "Research", publication: "Cartier", period: "2022", image: "writing-power-of-myths.jpg", pdf: "cartier-myths-2023.pdf", cut: "cut-myths.webp", artist: "Henri Rousseau", work: "The Dream, 1910", text: "" },
-  { title: "Beauty, Love & Fertility", category: "Mythologie Cartier", publication: "Cartier", period: "Mai 2022", image: "writing-beaute.jpg", pdf: "mythologie-beaute-amour-fecondite.pdf", text: "" },
-  { title: "The Panther", category: "Mythologie Cartier", publication: "Cartier", period: "Juin 2022", image: "writing-panthere.jpg", pdf: "mythologie-panthere.pdf", text: "" },
-  { title: "Cartier the Magician, Revelation & Transformation", category: "Mythologie Cartier", publication: "Cartier", period: "Juin 2022", image: "writing-magicien.jpg", pdf: "mythologie-magicien.pdf", text: "" },
+  { title: "Beauty, Love & Fertility", category: "Mythologie Cartier", publication: "Cartier", period: "Mai 2022", image: "writing-beaute-hd.jpg", textFile: "texte-beaute.txt", text: "" },
+  { title: "The Panther", category: "Mythologie Cartier", publication: "Cartier", period: "Juin 2022", image: "writing-panthere-hd.jpg", textFile: "texte-panthere.txt", artist: "Franz Marc", work: "The Tiger, 1912", text: "" },
+  { title: "Cartier the Magician, Revelation & Transformation", category: "Mythologie Cartier", publication: "Cartier", period: "Juin 2022", image: "writing-magicien-hd.jpg", textFile: "texte-magicien.txt", artist: "Jan Brueghel the Elder", work: "Allegory of Fire", text: "" },
   { title: "Rock Crystal Brooch, New York, 1926", category: "Hidden Stories", publication: "Cartier", period: "", image: "writing-rock-crystal.jpg", pdf: "rock-crystal-brooch.pdf", cut: "cut-crystal.webp", artist: "Cartier New York", work: "Rock Crystal Brooch, 1926", text: "" },
 ];
 
@@ -1509,6 +1519,8 @@ function Inline({ text }) {
 function RichText({ text }) {
   return text.split('\n\n').map((p, i) => {
     if (p.startsWith('## ')) return <h3 key={i} style={{ fontFamily: "'EB Garamond',serif", fontSize: '24px', fontWeight: 400, fontStyle: 'italic', color: '#2c2622', margin: '48px 0 20px', lineHeight: 1.3 }}><Inline text={p.slice(3)} /></h3>;
+    if (p.startsWith('> ')) { const ls = p.slice(2).split('\n'); const att = ls.length > 1 && /^— /.test(ls[ls.length-1]) ? ls.pop() : null; return <blockquote key={i} style={{ margin: '8px 0 36px', padding: '0 0 0 28px', borderLeft: '0.6px solid rgba(44,38,34,0.35)' }}><p style={{ fontFamily: "'EB Garamond',serif", fontSize: '18px', lineHeight: 1.65, fontStyle: 'italic', color: '#3a3430', margin: 0, whiteSpace: 'pre-line' }}><Inline text={ls.join('\n')} /></p>{att && <p style={{ fontFamily: "'Outfit',sans-serif", fontSize: '10px', letterSpacing: '2px', textTransform: 'uppercase', color: '#8a8078', margin: '14px 0 0' }}>{att}</p>}</blockquote>; }
+    if (p.startsWith('¹')) return <p key={i} style={{ fontFamily: "'Outfit',sans-serif", fontSize: '12.5px', lineHeight: 1.8, fontWeight: 300, color: '#6d645b', margin: '40px 0 0', paddingTop: '18px', borderTop: '0.6px solid rgba(44,38,34,0.25)' }}><Inline text={p} /></p>;
     if (p.startsWith('**')) return <p key={i} style={{ fontFamily: "'Outfit',sans-serif", fontSize: '15px', lineHeight: 1.9, fontWeight: 500, color: '#2c2622', margin: '32px 0 16px' }}><Inline text={p.slice(2)} /></p>;
     return <p key={i} style={{ fontFamily: "'Outfit',sans-serif", fontSize: '15px', lineHeight: 2, fontWeight: 300, color: '#3a3430', margin: '0 0 24px', textAlign: 'justify', hyphens: 'auto' }}><Inline text={p} /></p>;
   });
@@ -1561,7 +1573,7 @@ function TextsEssays() {
     document.body.style.background = '#ede5d6'; document.body.style.transition = 'background-color .7s ease';
     const style = document.createElement('style');
     style.id = 'paper-bg';
-    style.textContent = 'body::before { opacity: 0 !important; } #root, #root > div { background: transparent !important; } .glass-nav { background: rgba(5,8,18,0.92) !important; }';
+    style.textContent = 'body::before { opacity: 0 !important; } #root, #root > div { background: transparent !important; } .glass-nav { background: rgba(0,0,0,0.72) !important; }';
     document.head.appendChild(style);
     document.querySelectorAll('nav button, nav span, nav a').forEach(el => { el.style.color = 'rgb(210,200,180)'; });
     return () => {
