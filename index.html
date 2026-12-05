@@ -44,10 +44,13 @@
     .wgrow.g-tree{justify-content:flex-start;padding-left:4vw;}
     .wgrow.g-tree img{height:38vh;width:auto;}
     @media (max-width:760px){.wgrow{display:none;}}
-    @media (min-width:721px){ .float-ui .float-box{background:none!important;border-color:#c9a45e!important;} .float-ui .float-btn{color:#c9a45e!important;} body.paper .float-ui .float-box{border-color:#0d1f44!important;} body.paper .float-ui .float-btn{color:#0d1f44!important;} }
+    @media (min-width:721px){ .float-ui .float-box{background:none!important;border-color:#c9a45e!important;} .float-ui .float-btn{color:#c9a45e!important;} body.bg-gold .float-ui .float-box{border-color:#0d1f44!important;} body.bg-gold .float-ui .float-btn{color:#0d1f44!important;} body.paper .float-ui .float-box{border-color:#1a1714!important;} body.paper .float-ui .float-btn{color:#1a1714!important;} .float-ui .float-box{transition:border-color .6s ease,color .6s ease,opacity .5s ease,transform .5s ease,visibility .5s!important;} }
     nav.glass-nav .nav-left button,nav.glass-nav .nav-left a,nav.glass-nav .nav-right button{transition:color .9s ease,opacity .3s ease!important;}
     nav.glass-nav.nav-scrolled .nav-left button,nav.glass-nav.nav-scrolled .nav-left a,nav.glass-nav.nav-scrolled .nav-right button{color:#e4d9c6!important;}
     nav.glass-nav.nav-scrolled .nav-lang button{opacity:.55;} nav.glass-nav.nav-scrolled .nav-lang button.on{opacity:1;}
+    nav.glass-nav .nav-left > button,nav.glass-nav .nav-right > button{transition:color .9s ease,text-shadow .35s ease!important;}
+    nav.glass-nav .nav-left > button:hover,nav.glass-nav .nav-right > button:hover{text-shadow:.35px 0 0 currentColor,-.15px 0 0 currentColor;}
+    nav.glass-nav .nav-left > button:hover > span,nav.glass-nav .nav-right > button:hover > span{width:100%!important;}
     .wfields{display:flex;margin:0 -24px 12px;border-bottom:0.6px solid rgba(24,20,16,.55);}
     .wfields span{font-family:'Outfit',sans-serif;font-size:8px;letter-spacing:2.4px;text-transform:uppercase;color:#6d645b;padding:9px 12px 8px;border-right:0.6px solid rgba(24,20,16,.55);white-space:nowrap;}
     .wfields span:first-child{padding-left:24px;}
@@ -1790,7 +1793,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(<App />);
         requestAnimationFrame(function() {
           const maxScroll = document.body.scrollHeight - window.innerHeight;
           const t = maxScroll > 0 ? Math.min(window.scrollY / maxScroll, 1) : 0;
-          applyTheme(t);
+          applyTheme(t); document.body.classList.toggle('bg-gold', t > 0.42);
           ticking = false;
         });
         ticking = true;
