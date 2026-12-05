@@ -136,13 +136,14 @@
       nav.glass-nav{display:flex!important;flex-wrap:wrap;justify-content:center;align-items:center;height:auto!important;padding:18px 12px 14px!important;row-gap:16px;column-gap:20px;}
       .nav-logo{order:-1;flex:0 0 100%;padding:0 0 6px!important;font-size:34px!important;text-align:center;}
       .nav-left,.nav-right{gap:18px!important;justify-content:center!important;}
-      .nav-left button,.nav-right button{letter-spacing:2px!important;font-size:10px!important;}
+      .nav-left button,.nav-right button{letter-spacing:2px!important;font-size:10px!important;white-space:nowrap;}
+      .nav-right{flex-wrap:wrap;row-gap:12px;}
       .nav-lang{margin-left:4px!important;gap:8px!important;}
       .content-card{padding:36px 22px 72px!important;}
       .content-card.sep-card{padding:0 22px!important;}
       .content-card.sep-card:first-child{padding:36px 22px 32px!important;}
       #cur{display:none!important;}
-      .page-wrap{padding-top:132px!important;padding-left:14px!important;padding-right:14px!important;}
+      .page-wrap{padding-top:176px!important;padding-left:14px!important;padding-right:14px!important;}
       .page-wrap.wide{padding-left:14px!important;padding-right:14px!important;}
     }
   </style>
@@ -993,7 +994,7 @@ function Nav({ current, onChange, lang, setLang }) {
       <div className="nav-right" style={{ display: "flex", gap: "36px", justifyContent: "flex-end", alignItems: "center" }}>
         {["Direction","Research","Writing"].map(s => (
           <button key={s} onClick={() => { onChange(s); window.scrollTo({top:0,behavior:"smooth"}); }} style={{ background: "none", border: "none", fontFamily: "'Outfit',sans-serif", fontSize: "10.5px", fontWeight: current === s ? 500 : 350, letterSpacing: "3px", textTransform: "uppercase", color: "#9e948a", padding: "6px 0", position: "relative", transition: "color 0.4s ease", cursor: "pointer" }}>
-            {tr(s)}
+            {tr(s === "Direction" ? "Creative Direction" : s)}
             <span style={{ position: "absolute", bottom: 0, left: "50%", transform: "translateX(-50%)", width: current === s ? "100%" : "0%", height: "1px", background: "currentColor", transition: "width 0.4s ease" }} />
           </button>
         ))}
@@ -1383,7 +1384,7 @@ function PageSection({ title, sub, items, isCreative, onPdf }) {
 }
 
 function CreativeDirection({ onPdf }) {
-  return <PageSection title="Direction" sub="Creative direction begins with the research itself — every project is grounded in original research into history, art, sociology, anthropology, myths and tales. On this foundation, a creative vision takes shape and is carried independently through each stage of its production. From films and visuals to texts, motion design, illustrations, art books and installations, every element is conceived, written and produced by the same hand, ensuring a work of complete coherence from the first idea to the final result." items={CREATIVE_WORKS} isCreative onPdf={onPdf} />;
+  return <PageSection title="Creative Direction" sub="Creative direction begins with the research itself — every project is grounded in original research into history, art, sociology, anthropology, myths and tales. On this foundation, a creative vision takes shape and is carried independently through each stage of its production. From films and visuals to texts, motion design, illustrations, art books and installations, every element is conceived, written and produced by the same hand, ensuring a work of complete coherence from the first idea to the final result." items={CREATIVE_WORKS} isCreative onPdf={onPdf} />;
 }
 
 function WritingResearch({ onPdf }) {
