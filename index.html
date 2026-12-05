@@ -204,6 +204,20 @@ const TEXT_SIZES = [
 ];
 
 const I18N = { fr: {
+"Abstract Expressionism, the CIA's Trojan Horse": "L'Expressionnisme Abstrait, Cheval de Troie de la CIA",
+"The Raft of the Medusa, Theatrical Shipwreck of a World in Decline": "Le Radeau de la Méduse, Naufrage Théâtral d'un Monde en Déclin",
+"The Persistence of Memory, the Goldsmith and Time": "La Persistance de la Mémoire, L'Orfèvre et le Temps",
+"From Basquiat to Black Lives Matter, from Pictorial Rage to Social Revolt": "De Basquiat à Black Lives Matter, De la Rage Picturale à la Révolte Sociale",
+"The Pandemic Scourge Through the Prism of Art": "Le Fléau Pandémique à Travers le Prisme de l'Art",
+"Beauty, Love & Fertility": "Beauté, Amour & Fécondité",
+"The Panther": "La Panthère",
+"Cartier the Magician, Revelation & Transformation": "Cartier Magicien, Révélation & Transformation",
+"The Raft of the Medusa, 1819": "Le Radeau de la Méduse, 1819",
+"The Persistence of Memory, 1931": "La Persistance de la mémoire, 1931",
+"The Triumph of Death, c. 1562": "Le Triomphe de la Mort, v. 1562",
+"The Dream, 1910": "Le Rêve, 1910",
+"Rock Crystal Brooch, 1926": "Broche en cristal de roche, 1926",
+"Pieter Bruegel the Elder": "Pieter Bruegel l'Ancien",
 "Bauhaus": "Bauhaus",
 "Sotheby's": "Sotheby's",
 "Christie's": "Christie's",
@@ -439,6 +453,20 @@ const I18N = { fr: {
 "Editorial Research · Lectures": "Recherche éditoriale · Conférences",
 "Art Thinking · Jewellery Art History": "Art Thinking · Histoire de l'art du bijou"
 }, it: {
+"Abstract Expressionism, the CIA's Trojan Horse": "L'Espressionismo astratto, cavallo di Troia della CIA",
+"The Raft of the Medusa, Theatrical Shipwreck of a World in Decline": "La Zattera della Medusa, naufragio teatrale di un mondo in declino",
+"The Persistence of Memory, the Goldsmith and Time": "La persistenza della memoria, l'orafo e il tempo",
+"From Basquiat to Black Lives Matter, from Pictorial Rage to Social Revolt": "Da Basquiat a Black Lives Matter, dalla rabbia pittorica alla rivolta sociale",
+"The Pandemic Scourge Through the Prism of Art": "Il flagello pandemico attraverso il prisma dell'arte",
+"Beauty, Love & Fertility": "Bellezza, amore e fecondità",
+"The Panther": "La Pantera",
+"Cartier the Magician, Revelation & Transformation": "Cartier mago, rivelazione e trasformazione",
+"The Raft of the Medusa, 1819": "La Zattera della Medusa, 1819",
+"The Persistence of Memory, 1931": "La persistenza della memoria, 1931",
+"The Triumph of Death, c. 1562": "Il trionfo della Morte, c. 1562",
+"The Dream, 1910": "Il sogno, 1910",
+"Rock Crystal Brooch, 1926": "Spilla in cristallo di rocca, 1926",
+"Pieter Bruegel the Elder": "Pieter Bruegel il Vecchio",
 "Bauhaus": "Bauhaus",
 "Sotheby's": "Sotheby's",
 "Christie's": "Christie's",
@@ -674,6 +702,14 @@ const I18N = { fr: {
 "Editorial Research · Lectures": "Ricerca editoriale · Conferenze",
 "Art Thinking · Jewellery Art History": "Art Thinking · Storia dell'arte del gioiello"
 }, zh: {
+"Abstract Expressionism, the CIA's Trojan Horse": "抽象表现主义：中情局的特洛伊木马",
+"The Raft of the Medusa, Theatrical Shipwreck of a World in Decline": "《梅杜萨之筏》：一个衰落世界的戏剧性沉没",
+"The Persistence of Memory, the Goldsmith and Time": "《记忆的永恒》：金匠与时间",
+"From Basquiat to Black Lives Matter, from Pictorial Rage to Social Revolt": "从巴斯奎特到“黑人的命也是命”：从绘画之怒到社会反抗",
+"The Pandemic Scourge Through the Prism of Art": "透过艺术之镜看大流行之灾",
+"Beauty, Love & Fertility": "美、爱与生育",
+"The Panther": "猎豹",
+"Cartier the Magician, Revelation & Transformation": "魔法师卡地亚：启示与变化",
 "Bauhaus": "包豪斯",
 "Sotheby's": "苏富比",
 "Christie's": "佳士得",
@@ -915,17 +951,17 @@ function useT() { const lang = React.useContext(LangContext); return s => (lang 
 const SECTIONS = ["Profile", "Direction", "Research", "Writing", "Contact"];
 
 const TEXTS = [
-  { title: "L'Expressionnisme Abstrait — Cheval de Troie de la CIA", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "pollock.jpg", cut: "cut-pollock.webp", artist: "Jackson Pollock", work: "Autumn Rhythm, 1950", textFile: "critique-pollock.txt", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/lexpressionnisme-abstrait-cheval-de-troie-de-la-cia", text: "" },
-  { title: "Le Radeau de la Méduse — Naufrage Théâtral d'un Monde en Déclin", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/JEAN_LOUIS_TH%C3%89ODORE_G%C3%89RICAULT_-_La_Balsa_de_la_Medusa_%28Museo_del_Louvre%2C_1818-19%29.jpg/960px-JEAN_LOUIS_TH%C3%89ODORE_G%C3%89RICAULT_-_La_Balsa_de_la_Medusa_%28Museo_del_Louvre%2C_1818-19%29.jpg", textFile: "critique-radeau.txt", cut: "cut-radeau.webp", artist: "Théodore Géricault", work: "Le Radeau de la Méduse, 1819", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/le-radeau-de-la-meduse-naufrage-theatral-dun-monde-en-declin", text: "" },
-  { title: "La Persistance de la Mémoire — L'Orfèvre et le Temps", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "writing-dali.jpg", cut: "cut-dali.webp", artist: "Salvador Dalí", work: "La Persistance de la mémoire, 1931", textFile: "critique-persistance.txt", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/la-persistance-de-la-memoire-lorfevre-et-le-temps", text: "" },
-  { title: "De Basquiat à Black Lives Matter — De la Rage Picturale à la Révolte Sociale", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "writing-basquiat.jpg", cut: "cut-basquiat.webp", artist: "Jean-Michel Basquiat", work: "Defacement, 1983", textFile: "critique-basquiat.txt", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/de-basquiat-a-black-lives-matter-de-la-rage-picturale-a-la-revolte-sociale", text: "" },
-  { title: "Le Fléau Pandémique à Travers le Prisme de l'Art", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/The_Triumph_of_Death_by_Pieter_Bruegel_the_Elder.jpg/960px-The_Triumph_of_Death_by_Pieter_Bruegel_the_Elder.jpg", textFile: "critique-fleau.txt", cut: "cut-bruegel.webp", artist: "Pieter Bruegel l'Ancien", work: "Le Triomphe de la Mort, v. 1562", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/le-fleau-pandemique-a-travers-le-prisme-de-lart", text: "" },
+  { title: "Abstract Expressionism, the CIA's Trojan Horse", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "pollock.jpg", cut: "cut-pollock.webp", artist: "Jackson Pollock", work: "Autumn Rhythm, 1950", textFile: "critique-pollock.txt", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/lexpressionnisme-abstrait-cheval-de-troie-de-la-cia", text: "" },
+  { title: "The Raft of the Medusa, Theatrical Shipwreck of a World in Decline", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/JEAN_LOUIS_TH%C3%89ODORE_G%C3%89RICAULT_-_La_Balsa_de_la_Medusa_%28Museo_del_Louvre%2C_1818-19%29.jpg/960px-JEAN_LOUIS_TH%C3%89ODORE_G%C3%89RICAULT_-_La_Balsa_de_la_Medusa_%28Museo_del_Louvre%2C_1818-19%29.jpg", textFile: "critique-radeau.txt", cut: "cut-radeau.webp", artist: "Théodore Géricault", work: "The Raft of the Medusa, 1819", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/le-radeau-de-la-meduse-naufrage-theatral-dun-monde-en-declin", text: "" },
+  { title: "The Persistence of Memory, the Goldsmith and Time", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "writing-dali.jpg", cut: "cut-dali.webp", artist: "Salvador Dalí", work: "The Persistence of Memory, 1931", textFile: "critique-persistance.txt", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/la-persistance-de-la-memoire-lorfevre-et-le-temps", text: "" },
+  { title: "From Basquiat to Black Lives Matter, from Pictorial Rage to Social Revolt", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "writing-basquiat.jpg", cut: "cut-basquiat.webp", artist: "Jean-Michel Basquiat", work: "Defacement, 1983", textFile: "critique-basquiat.txt", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/de-basquiat-a-black-lives-matter-de-la-rage-picturale-a-la-revolte-sociale", text: "" },
+  { title: "The Pandemic Scourge Through the Prism of Art", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/The_Triumph_of_Death_by_Pieter_Bruegel_the_Elder.jpg/960px-The_Triumph_of_Death_by_Pieter_Bruegel_the_Elder.jpg", textFile: "critique-fleau.txt", cut: "cut-bruegel.webp", artist: "Pieter Bruegel the Elder", work: "The Triumph of Death, c. 1562", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/le-fleau-pandemique-a-travers-le-prisme-de-lart", text: "" },
   { title: "Naoshima & the Chichu Art Museum", category: "Essay", publication: "Independent", period: "2021–2024", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Chichu_art_museum01s2560.jpg/960px-Chichu_art_museum01s2560.jpg", pdf: "lile-de-lart.pdf", cut: "cut-chichu.webp", artist: "Tadao Ando", work: "Chichu Art Museum, Naoshima, 2004", text: "" },
-  { title: "The Power of Myths", category: "Research", publication: "Cartier", period: "2022", image: "writing-power-of-myths.jpg", pdf: "cartier-myths-2023.pdf", cut: "cut-myths.webp", artist: "Henri Rousseau", work: "Le Rêve, 1910", text: "" },
-  { title: "Beauté, Amour & Fécondité", category: "Mythologie Cartier", publication: "Cartier", period: "Mai 2022", image: "writing-beaute.jpg", pdf: "mythologie-beaute-amour-fecondite.pdf", text: "" },
-  { title: "La Panthère", category: "Mythologie Cartier", publication: "Cartier", period: "Juin 2022", image: "writing-panthere.jpg", pdf: "mythologie-panthere.pdf", text: "" },
-  { title: "Cartier Magicien, Révélation & Transformation", category: "Mythologie Cartier", publication: "Cartier", period: "Juin 2022", image: "writing-magicien.jpg", pdf: "mythologie-magicien.pdf", text: "" },
-  { title: "Rock Crystal Brooch, New York, 1926", category: "Hidden Stories", publication: "Cartier", period: "", image: "writing-rock-crystal.jpg", pdf: "rock-crystal-brooch.pdf", cut: "cut-crystal.webp", artist: "Cartier New York", work: "Broche en cristal de roche, 1926", text: "" },
+  { title: "The Power of Myths", category: "Research", publication: "Cartier", period: "2022", image: "writing-power-of-myths.jpg", pdf: "cartier-myths-2023.pdf", cut: "cut-myths.webp", artist: "Henri Rousseau", work: "The Dream, 1910", text: "" },
+  { title: "Beauty, Love & Fertility", category: "Mythologie Cartier", publication: "Cartier", period: "Mai 2022", image: "writing-beaute.jpg", pdf: "mythologie-beaute-amour-fecondite.pdf", text: "" },
+  { title: "The Panther", category: "Mythologie Cartier", publication: "Cartier", period: "Juin 2022", image: "writing-panthere.jpg", pdf: "mythologie-panthere.pdf", text: "" },
+  { title: "Cartier the Magician, Revelation & Transformation", category: "Mythologie Cartier", publication: "Cartier", period: "Juin 2022", image: "writing-magicien.jpg", pdf: "mythologie-magicien.pdf", text: "" },
+  { title: "Rock Crystal Brooch, New York, 1926", category: "Hidden Stories", publication: "Cartier", period: "", image: "writing-rock-crystal.jpg", pdf: "rock-crystal-brooch.pdf", cut: "cut-crystal.webp", artist: "Cartier New York", work: "Rock Crystal Brooch, 1926", text: "" },
 ];
 
 const CREATIVE_WORKS = [
@@ -1498,7 +1534,7 @@ function ArticleModal({ article, onClose }) {
         {article.pdf ? <PdfViewer url={article.pdf} /> :
         <div style={{ flex: 1, overflowY: 'auto', padding: '48px 56px' }}>
           <p style={{ fontFamily: "'Outfit',sans-serif", fontSize: '10px', letterSpacing: '3px', textTransform: 'uppercase', color: '#a69e94', margin: '0 0 24px' }}>{tr(article.period)}</p>
-          <h2 style={{ fontFamily: "'EB Garamond',serif", fontSize: '34px', fontWeight: 400, color: '#2c2622', margin: '0 0 40px', lineHeight: 1.25 }}>{article.title}</h2>
+          <h2 style={{ fontFamily: "'EB Garamond',serif", fontSize: '34px', fontWeight: 400, color: '#2c2622', margin: '0 0 40px', lineHeight: 1.25 }}>{tr(article.title).replace(/\s+—\s+/g, ", ")}</h2>
           {article.url && <a href={article.url} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-block', margin: '0 0 36px', fontFamily: "'Outfit',sans-serif", fontSize: '10.5px', letterSpacing: '2.5px', textTransform: 'uppercase', color: '#2c2622', textDecoration: 'none', borderBottom: '1px solid #2c2622', paddingBottom: '3px', fontWeight: 450 }}>{tr("Read the article on")} {article.publication} →</a>}
           {article.image && <img src={article.image} style={{ display: 'block', width: '100%', height: 'auto', margin: '0 0 40px' }} />}
           {body
@@ -1569,8 +1605,8 @@ function TextsEssays() {
               </div>
               <div className="wtxt" style={{ padding: "0 24px 20px", borderTop: "0.6px solid rgba(24,20,16,0.85)", flexShrink: 0, transition: "border-color .55s ease" }}>
                 <div className="wfields"><span>{tr(article.category)}</span></div>
-                <p style={{ fontFamily: "'EB Garamond',serif", fontSize: s.col === "span 2" ? "19px" : "15px", fontStyle: "italic", color: "#2c2622", margin: "0 0 12px", lineHeight: 1.35 }}>{article.title.replace(/\s+—\s+/g, ", ")}</p>
-                {article.artist && (() => { const m = article.work.match(/^(.*),\s*([^,]+)$/); return <p className="wwork">{article.artist}, <em>{m ? m[1] : article.work}</em>{m ? ", " + m[2] : ""}</p>; })()}
+                <p style={{ fontFamily: "'EB Garamond',serif", fontSize: s.col === "span 2" ? "19px" : "15px", fontStyle: "italic", color: "#2c2622", margin: "0 0 12px", lineHeight: 1.35 }}>{tr(article.title).replace(/\s+—\s+/g, ", ")}</p>
+                {article.artist && (() => { const wk = tr(article.work); const m = wk.match(/^(.*),\s*([^,]+)$/); return <p className="wwork">{tr(article.artist)}, <em>{m ? m[1] : wk}</em>{m ? ", " + m[2] : ""}</p>; })()}
                 <span style={{ fontFamily: "'Outfit',sans-serif", fontSize: "8px", letterSpacing: "2px", textTransform: "uppercase", color: "#58504a", borderBottom: "0.5px solid rgba(44,38,34,0.3)", paddingBottom: "2px" }}>{tr("Read")} →</span>
               </div>
             </div>
