@@ -90,10 +90,10 @@
       .proj-item.in-focus .pbanner img{filter:none;transform:scale(1.07) translateX(-1.2%);}
     }
     p.pm-loc .loc-tx{white-space:nowrap;overflow:hidden;min-width:0;flex:1;}
-    .light-card p.pm-cats,p.pm-cats{margin:14px 0 0!important;display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;}
-    p.pm-cats button{background:none;border:none;padding:0 0 2px;font:inherit;letter-spacing:inherit;text-transform:inherit;color:#a88c5c;cursor:pointer;border-bottom:.5px solid transparent;transition:border-color .4s ease,color .4s ease;}
-    p.pm-cats button:hover{border-bottom-color:currentColor;color:#8a6f42;}
-    p.pm-cats .dot{color:#c9b48e;}
+    .light-card p.pm-cats,p.pm-cats{margin:16px 0 0!important;display:flex;flex-wrap:wrap;align-items:center;gap:8px;}
+    p.pm-cats button{background:transparent;border:.6px solid rgba(44,38,34,.55);padding:6px 10px 5px;font-family:'Outfit',sans-serif;font-size:9px;letter-spacing:2.4px;text-transform:uppercase;font-weight:400;color:#2c2622;cursor:pointer;line-height:1.2;transition:border-color .4s ease,color .4s ease,background-color .4s ease;}
+    p.pm-cats button:hover{border-color:#a88c5c;color:#8a6f42;}
+    p.pm-cats button.on{background:#e2d9c8;border-color:#e2d9c8;color:#2c2622;}
     .nav-sub{display:flex;flex-direction:column;align-items:center;gap:3px;margin-top:7px;font-family:'Outfit',sans-serif;font-style:normal;font-size:9px;letter-spacing:2.6px;text-transform:uppercase;font-weight:350;color:#b8ae9f;white-space:nowrap;}
     .nav-sub i{display:none;}
     @media (max-width: 720px){ .nav-sub{font-size:8.5px;letter-spacing:2.2px;gap:3px;margin-top:6px;} }
@@ -1724,7 +1724,7 @@ function Mosaic({ items, label, cols, strips, masonry, free, groups, films, onCl
   );
 }
 
-function ProjectCard({ project, isCreative, onPdf, boxed, onCat }) {
+function ProjectCard({ project, isCreative, onPdf, boxed, onCat, curCat }) {
   const locRef = React.useRef(null);
   useEffect(() => { const el = locRef.current; if (!el) return; const fit = () => { el.style.fontSize = ''; el.style.letterSpacing = ''; const p = el.parentElement; let fs = parseFloat(getComputedStyle(p).fontSize), ls = parseFloat(getComputedStyle(p).letterSpacing) || 0; let n = 0; while (el.scrollWidth > el.clientWidth + 1 && n++ < 40) { if (ls > 0.8) ls -= 0.2; else fs -= 0.25; el.style.letterSpacing = ls + 'px'; el.style.fontSize = fs + 'px'; } }; fit(); const t = setTimeout(fit, 600); window.addEventListener('resize', fit); return () => { clearTimeout(t); window.removeEventListener('resize', fit); }; }, []);
   const tr = useT();
@@ -1769,7 +1769,7 @@ function ProjectCard({ project, isCreative, onPdf, boxed, onCat }) {
         ))}</div>}
       </div>
       {project.banner && <div className="pbanner" style={{ marginTop: "32px", height: project.bannerHeight || "110px" }}><img src={project.banner} alt="" style={{ objectPosition: project.bannerPos || "center" }} /></div>}
-      {isCreative && PROJ_TYPES[project.title] && <p className="pm pm-cats">{PROJ_TYPES[project.title].map((c, i) => <React.Fragment key={c}>{i > 0 && <span className="dot">·</span>}<button onClick={() => onCat && onCat(c)}>{tr(c)}</button></React.Fragment>)}</p>}
+      {isCreative && PROJ_TYPES[project.title] && <p className="pm pm-cats">{PROJ_TYPES[project.title].map(c => <button key={c} className={curCat === c ? "on" : ""} onClick={() => onCat && onCat(c)}>{tr(c)}</button>)}</p>}
     </div>
   );
 }
@@ -1811,7 +1811,7 @@ function PageSection({ title, sub, items, isCreative, onPdf }) {
       </div>
       {avail.length > 1 && <div className="pfilters" style={fa(r, 1)}>{avail.map(x => <button key={x} className={f === x ? "on" : ""} onClick={() => pickCat(x)}>{tr(FILTER_LABEL[x])}</button>)}</div>}
       <div className="content-card light-card proj-list" style={{ ...fa(r, 1) }}>
-        {items.map((w, i) => <div key={i} className={"proj-item" + (show(w) ? "" : " pf-hide")} data-n={String(i + 1).padStart(2, '0')}><ProjectCard project={w} isCreative={isCreative} boxed onPdf={onPdf} onCat={pickCat} /></div>)}
+        {items.map((w, i) => <div key={i} className={"proj-item" + (show(w) ? "" : " pf-hide")} data-n={String(i + 1).padStart(2, '0')}><ProjectCard project={w} isCreative={isCreative} boxed onPdf={onPdf} onCat={pickCat} curCat={f} /></div>)}
       </div>
     </div>
   );
