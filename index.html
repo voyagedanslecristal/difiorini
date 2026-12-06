@@ -54,10 +54,8 @@
     .mz-groups h4{margin:0 0 14px;font-family:'Outfit',sans-serif;font-weight:400;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:#2c2622;padding-bottom:10px;border-bottom:0.6px solid rgba(44,38,34,.3);}
     .mz-ggrid{display:grid;gap:12px;}
     nav.glass-nav.nav-scrolled .nav-left > button > span,nav.glass-nav.nav-scrolled .nav-right > button > span{background:#e4d9c6!important;}
-    .wglow{position:absolute;left:0;top:0;width:var(--gs,max(380px,48%));aspect-ratio:1;height:auto;margin:calc(var(--gs,max(380px,48%))/-2) 0 0 calc(var(--gs,max(380px,48%))/-2);border-radius:50%;transform:translate(var(--gx,-999px),var(--gy,-999px)) scale(.4);opacity:0;pointer-events:none;z-index:4;filter:blur(70px);transition:opacity 1.4s .1s ease,transform 1.6s cubic-bezier(.2,.8,.2,1);background:#ede5d6;mix-blend-mode:var(--gb,difference);}
-    .wcard:hover .wglow{opacity:var(--go,1);transform:translate(var(--gx),var(--gy)) scale(1);}
-    .wcard{--gc:#ede5d6;--gb:difference;}
-    .wcard:hover .wimg{filter:grayscale(1)!important;}
+    .wglow{position:absolute;left:0;top:0;width:var(--gs,max(480px,60%));aspect-ratio:1;height:auto;margin:calc(var(--gs,max(480px,60%))/-2) 0 0 calc(var(--gs,max(480px,60%))/-2);border-radius:50%;transform:translate(var(--gx,-999px),var(--gy,-999px)) scale(.4);opacity:0;pointer-events:none;z-index:4;filter:blur(90px);transition:opacity 1.4s .1s ease,transform 1.6s cubic-bezier(.2,.8,.2,1);background:#1a1512;mix-blend-mode:multiply;}
+    .wcard:hover .wglow{opacity:.42;transform:translate(var(--gx),var(--gy)) scale(1);}
     
     .read-cursor{position:fixed;left:0;top:0;z-index:2147483646;pointer-events:none;width:0;height:0;}
     .read-cursor span{position:absolute;left:-36px;top:-36px;width:72px;height:72px;border-radius:50%;background:#1a1714;color:#ede5d6;display:flex;align-items:center;justify-content:center;font-family:'Outfit',sans-serif;font-size:9px;letter-spacing:2.6px;padding-left:2.6px;text-transform:uppercase;transform:scale(0);transition:transform .45s cubic-bezier(.2,.8,.2,1);}
