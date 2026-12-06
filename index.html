@@ -94,9 +94,9 @@
     p.pm-cats button{background:transparent;border:.6px solid rgba(44,38,34,.55);padding:6px 10px 5px;font-family:'Outfit',sans-serif;font-size:9px;letter-spacing:2.4px;text-transform:uppercase;font-weight:400;color:#2c2622;cursor:pointer;line-height:1.2;transition:border-color .4s ease,color .4s ease,background-color .4s ease;}
     p.pm-cats button:hover{border-color:#a88c5c;color:#8a6f42;}
     p.pm-cats button.on{background:#e2d9c8;border-color:#e2d9c8;color:#2c2622;}
-    .nav-sub{display:flex;flex-direction:column;align-items:center;gap:3px;margin-top:7px;font-family:'Outfit',sans-serif;font-style:normal;font-size:9px;letter-spacing:2.6px;text-transform:uppercase;font-weight:350;color:#b8ae9f;white-space:nowrap;}
-    .nav-sub i{display:none;}
-    @media (max-width: 720px){ .nav-sub{font-size:8.5px;letter-spacing:2.2px;gap:3px;margin-top:6px;} }
+    .nav-sub{display:flex;flex-direction:column;align-items:center;gap:3px;margin-top:7px;font-family:'Outfit',sans-serif;font-style:normal;font-size:7.5px;letter-spacing:1.5px;text-transform:uppercase;font-weight:350;color:#b8ae9f;white-space:nowrap;}
+    .nav-sub i{display:none;} .nav-sub span{padding-left:1.5px;}
+    @media (max-width: 720px){ .nav-sub{font-size:7px;letter-spacing:1.25px;gap:3px;margin-top:7px;line-height:1.35;} .nav-sub span{padding-left:1.25px;} }
     @media (max-width: 720px){
       .mpanel{width:100vw!important;max-width:none!important;height:100dvh!important;max-height:none!important;border-radius:0!important;border:none!important;}
       .mpanel > div:first-child{padding:18px 20px!important;}
@@ -282,7 +282,7 @@
       nav.nav-scrolled .nav-left,nav.nav-scrolled .nav-right{display:none!important;}
       nav.nav-scrolled .nav-logo{padding-bottom:0!important;}
       nav.glass-nav{display:flex!important;flex-wrap:wrap;justify-content:center;align-items:center;height:auto!important;padding:18px 12px 14px!important;row-gap:16px;column-gap:20px;}
-      .nav-logo{order:-1;flex:0 0 100%;padding:0 0 6px!important;font-size:34px!important;text-align:center;}
+      .nav-logo{order:-1;flex:0 0 100%;padding:0 0 6px!important;font-size:40px!important;text-align:center;}
       .nav-left,.nav-right{gap:18px!important;justify-content:center!important;}
       .nav-left button,.nav-right button{letter-spacing:2px!important;font-size:10px!important;white-space:nowrap;}
       .nav-right{flex-wrap:wrap;row-gap:12px;}
@@ -1246,7 +1246,7 @@ function Nav({ current, onChange, lang, setLang }) {
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
         </a>
       </div>
-      <button className="nav-logo" onClick={() => { onChange("Profile"); window.scrollTo({top:0,behavior:"smooth"}); }} style={{ background: "none", border: "none", padding: "0 40px", fontFamily: "'EB Garamond',serif", fontSize: "34px", fontWeight: 300, fontStyle: "italic", letterSpacing: "1px", color: "#eee8d8", cursor: "pointer", display: "flex", flexDirection: "column", alignItems: "center", lineHeight: 1 }}><span>Di Fiorini</span><span className="nav-sub"><span>{tr("Creative & Strategic Director")}</span><span>{tr("Art & Jewellery Historian")}</span></span></button>
+      <button className="nav-logo" onClick={() => { onChange("Profile"); window.scrollTo({top:0,behavior:"smooth"}); }} style={{ background: "none", border: "none", padding: "0 40px", fontFamily: "'EB Garamond',serif", fontSize: "40px", fontWeight: 300, fontStyle: "italic", letterSpacing: "1px", color: "#eee8d8", cursor: "pointer", display: "flex", flexDirection: "column", alignItems: "center", lineHeight: 1 }}><span>Di Fiorini</span><span className="nav-sub"><span>{tr("Creative & Strategic Director")}</span><span>{tr("Art & Jewellery Historian")}</span></span></button>
       <div className="nav-right" style={{ display: "flex", gap: "36px", justifyContent: "flex-end", alignItems: "center" }}>
         {["Direction","Research","Writing"].map(s => (
           <button key={s} onClick={() => { onChange(s); window.scrollTo({top:0,behavior:"smooth"}); }} style={{ background: "none", border: "none", fontFamily: "'Outfit',sans-serif", fontSize: "10.5px", fontWeight: current === s ? 500 : 350, letterSpacing: "3px", textTransform: "uppercase", color: "#9e948a", padding: "6px 0", position: "relative", transition: "color 0.4s ease", cursor: "pointer", whiteSpace: "nowrap" }}>
