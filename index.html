@@ -62,7 +62,6 @@
     .read-cursor{position:fixed;left:0;top:0;z-index:2147483646;pointer-events:none;width:0;height:0;}
     .read-cursor span{position:absolute;left:-36px;top:-36px;width:72px;height:72px;border-radius:50%;background:#1a1714;color:#ede5d6;display:flex;align-items:center;justify-content:center;font-family:'Outfit',sans-serif;font-size:9px;letter-spacing:2.6px;padding-left:2.6px;text-transform:uppercase;transform:scale(0);transition:transform .45s cubic-bezier(.2,.8,.2,1);}
     .read-cursor.on span{transform:scale(1);}
-    body.rc-on #cur{opacity:0;}
     @media (hover:none){.read-cursor{display:none;}}
     .fv figure{margin:0;cursor:pointer;}
     .fv-media{position:relative;aspect-ratio:16/9;overflow:hidden;background:#111;}
@@ -1703,12 +1702,12 @@ function ReadCursor() {
   const ref = React.useRef(null);
   useEffect(() => {
     let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y, on = false, raf;
-    const mv = e => { x = e.clientX; y = e.clientY; const c = e.target.closest && e.target.closest('.wcard'); if (!!c !== on) { on = !!c; ref.current && ref.current.classList.toggle('on', on); document.body.classList.toggle('rc-on', on); } };
+    const mv = e => { x = e.clientX; y = e.clientY; const c = e.target.closest && e.target.closest('.wcard'); };
     let gx = x, gy = y; const loop = () => { cx += (x - cx) * 0.16; cy += (y - cy) * 0.16; gx += (x - gx) * 0.07; gy += (y - gy) * 0.07; if (ref.current) ref.current.style.transform = 'translate(' + cx + 'px,' + cy + 'px)'; document.querySelectorAll('.wcard').forEach(c => { const b = c.getBoundingClientRect(); c.style.setProperty('--gx', (gx - b.left) + 'px'); c.style.setProperty('--gy', (gy - b.top) + 'px'); }); raf = requestAnimationFrame(loop); };
     window.addEventListener('mousemove', mv); loop();
     return () => { window.removeEventListener('mousemove', mv); cancelAnimationFrame(raf); document.body.classList.remove('rc-on'); };
   }, []);
-  return <div ref={ref} className="read-cursor"><span>{tr("Read")}</span></div>;
+  return <div ref={ref} className="read-cursor"></div>;
 }
 
 function TextsEssays() {
