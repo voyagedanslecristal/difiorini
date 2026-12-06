@@ -77,6 +77,9 @@
     .fv4 figure:first-child{border-top:0.6px solid rgba(44,38,34,.3);}
     .fv4 figcaption{padding:0;flex-direction:row-reverse;justify-content:flex-end;gap:22px;}
     .fv4 figcaption b{font-family:'EB Garamond',serif;font-style:italic;font-size:22px;letter-spacing:0;text-transform:none;}
+    .light-card p.pm,p.pm{font-family:'Outfit',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:350;color:#8a8078!important;line-height:1.6;}
+    .light-card p.pm-loc,p.pm-loc{text-transform:none;letter-spacing:1px;font-size:11px;}
+    .pl-row > *{font-size:9.5px!important;font-weight:400!important;border-bottom-width:0.6px!important;border-bottom-color:rgba(44,38,34,.45)!important;}
     .wfields{display:flex;margin:0 -24px 12px;border-bottom:0.6px solid rgba(24,20,16,.55);}
     .wfields span{font-family:'Outfit',sans-serif;font-size:8px;letter-spacing:2.4px;text-transform:uppercase;color:#6d645b;padding:9px 12px 8px;border-right:0.6px solid rgba(24,20,16,.55);white-space:nowrap;}
     .wfields span:first-child{padding-left:24px;}
@@ -104,7 +107,9 @@
       .pv-A .proj-item{transition:transform 1.1s cubic-bezier(.22,.61,.36,1),background-color 1.1s ease,box-shadow 1.1s ease,border-color .6s ease;}
       .pv-A .proj-item:hover,.pv-A .proj-item:hover + .proj-item{border-top-color:transparent;}
     }
-    #cur{position:fixed;top:0;left:0;pointer-events:none;z-index:2147483647;transform:translate(-50%,-50%)}
+    #cur{position:fixed;top:0;left:0;pointer-events:none;z-index:2147483647;transform:translate(-50%,-50%);mix-blend-mode:difference;}
+    #cur #cp{stroke:#fff!important;}
+    #cur #cp[fill]:not([fill='none']){fill:#fff!important;}
     .glass-nav{background:rgba(5,8,18,0.22)!important;backdrop-filter:blur(20px)!important;-webkit-backdrop-filter:blur(20px)!important;border-bottom:1px solid rgba(255,255,255,0.04)!important;z-index:1000!important;}
     .content-card{background:rgba(7,12,26,0.82);border:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 24px 80px rgba(0,0,0,0.35);}
     .content-card h1,.content-card h2,.content-card h3{color:#eee8d8;}
@@ -1530,13 +1535,13 @@ function ProjectCard({ project, isCreative, onPdf, boxed }) {
           {isCreative ? project.house : tr(project.publication)}
         </span>
       </div>
-      <p style={{ fontFamily: "'Outfit',sans-serif", fontSize: "11px", letterSpacing: "2px", textTransform: "uppercase", color: "#b4aaa0", margin: "6px 0 0", fontWeight: 350 }}>{tr(project.subtitle)}</p>
-      {project.locations && <p style={{ fontFamily: "'Outfit',sans-serif", fontSize: "11px", letterSpacing: "1px", color: "#c4bab0", margin: "4px 0 0", fontWeight: 300 }}>{project.locations}</p>}
-      <Lbl s={{ margin: "22px 0 10px" }}>{tr(project.role)}</Lbl>
+      <p className="pm" style={{ margin: "10px 0 0" }}>{tr(project.subtitle)}</p>
+      {project.locations && <p className="pm pm-loc" style={{ margin: "5px 0 0" }}>{project.locations}</p>}
+      <p className="pm" style={{ margin: "5px 0 20px" }}>{tr(project.role)}</p>
       <p style={{ fontFamily: "'Outfit',sans-serif", fontSize: "14px", lineHeight: 1.85, color: "#58504a", fontWeight: 300, margin: "0 0 20px", maxWidth: "740px" }}>{tr(project.text)}</p>
       {false && project.tags && <div style={{ display: "flex", gap: "8px", flexWrap: "nowrap", overflow: "hidden", marginBottom: "18px" }}>{project.tags.map(t => (<span key={t} style={{ fontFamily: "'Outfit',sans-serif", fontSize: "9px", letterSpacing: "2px", textTransform: "uppercase", color: "#a69e94", background: "rgba(44,38,34,0.035)", padding: "5px 14px", borderRadius: "14px", fontWeight: 400 }}>{tr(t)}</span>))}</div>}
       <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: "10px 32px" }}>
+        <div className="pl-row" style={{ display: "flex", flexWrap: "wrap", gap: "10px 32px" }}>
         {videos.map((v, i) => <a key={i} href={v.url} onClick={e => { e.preventDefault(); setShowVideo(v); }} style={{ fontFamily: "'Outfit',sans-serif", fontSize: "10.5px", letterSpacing: "2.5px", textTransform: "uppercase", color: "#2c2622", textDecoration: "none", borderBottom: "1px solid #2c2622", paddingBottom: "3px", fontWeight: 450, display: "inline-block", alignSelf: "flex-start" }}>{tr(v.label)} →</a>)}
         {project.images && project.images.length > 0 && <button onClick={() => setShowGallery(true)} style={{ fontFamily: "'Outfit',sans-serif", fontSize: "10.5px", letterSpacing: "2.5px", textTransform: "uppercase", color: "#2c2622", background: "none", border: "none", borderBottom: "1px solid #2c2622", paddingBottom: "3px", fontWeight: 450, cursor: "pointer", alignSelf: "flex-start", padding: "0 0 3px 0" }}>{tr(project.galleryLabel || "View Gallery")} →</button>}
         {project.docs && project.docs.filter(d => !d.last).map((d, i) => <button key={"d"+i} onClick={() => onPdf && onPdf(d.url, tr(project.title) + ' · ' + tr(d.label))} style={{ fontFamily: "'Outfit',sans-serif", fontSize: "10.5px", letterSpacing: "2.5px", textTransform: "uppercase", color: "#2c2622", background: "none", border: "none", borderBottom: "1px solid #2c2622", paddingBottom: "3px", fontWeight: 450, cursor: "pointer", alignSelf: "flex-start", padding: "0 0 3px 0" }}>{tr(d.label)} →</button>)}
