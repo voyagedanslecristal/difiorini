@@ -98,8 +98,9 @@
     .nav-sub i{display:none;} .nav-sub span{padding-left:1.5px;}
     @media (max-width: 720px){ .nav-sub{font-size:7px;letter-spacing:1.25px;gap:3px;margin-top:7px;line-height:1.35;} .nav-sub span{padding-left:1.25px;} }
     @media (max-width: 720px){
-      .mpanel{width:100vw!important;max-width:none!important;height:100dvh!important;max-height:none!important;border-radius:0!important;border:none!important;}
-      .mpanel > div:first-child{padding:18px 20px!important;}
+      .mpanel{width:94vw!important;max-width:none!important;max-height:86dvh!important;}
+      .mpanel:not([data-auto]){height:86dvh!important;}
+      .mpanel > div:first-child{padding:14px 18px!important;}
       .fv2{grid-template-columns:1fr!important;gap:22px!important;}
       .fv2 figure:first-child{grid-row:auto!important;}
       .fv figcaption b,.fv figcaption i{font-size:10px!important;}
@@ -1635,7 +1636,7 @@ function JustifiedRows({ items, cols, onOpen }) {
   const ars = items.map(it => it.ar || 1);
   const n = ars.length;
   const mobile = window.innerWidth < 760;
-  const targetH = W ? (mobile ? W * 0.55 : W / ((cols || 3) * 0.95)) : 300;
+  const targetH = W ? (mobile ? W * 1.05 : W / ((cols || 3) * 0.95)) : 300;
   const total = ars.reduce((a, b) => a + b, 0);
   const k = Math.max(1, Math.min(n, Math.round(total * targetH / Math.max(W, 1)) || 1));
   // linear partition: split ars into k contiguous rows minimising max row ar-sum
