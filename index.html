@@ -57,6 +57,12 @@
     .wglow{position:absolute;left:0;top:0;width:var(--gs,max(380px,48%));aspect-ratio:1;height:auto;margin:calc(var(--gs,max(380px,48%))/-2) 0 0 calc(var(--gs,max(380px,48%))/-2);border-radius:50%;transform:translate(var(--gx,-999px),var(--gy,-999px)) scale(.4);opacity:0;pointer-events:none;z-index:4;filter:blur(70px);transition:opacity 1.4s .1s ease,transform 1.6s cubic-bezier(.2,.8,.2,1);background:#ede5d6;mix-blend-mode:var(--gb,difference);}
     .wcard:hover .wglow{opacity:var(--go,1);transform:translate(var(--gx),var(--gy)) scale(1);}
     .wcard{--gc:#ede5d6;--gb:difference;}
+    .pfilters{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 14px;margin:-4px 0 34px;font-family:'Outfit',sans-serif;}
+    .pfilters button{background:none;border:none;padding:0 0 5px;font-family:inherit;font-size:9.5px;letter-spacing:2.2px;text-transform:uppercase;font-weight:400;color:rgba(238,232,220,.55);cursor:pointer;position:relative;transition:color .4s ease;}
+    .pfilters button::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:.6px;background:currentColor;transition:right .5s cubic-bezier(.2,.8,.2,1);}
+    .pfilters button:hover{color:rgba(238,232,220,.9);} .pfilters button:hover::after,.pfilters button.on::after{right:0;}
+    .pfilters button.on{color:#eee8dc;}
+    .proj-item.pf-hide{display:none;}
     .pbanner{position:relative;overflow:hidden;}
     .pbanner img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.55) sepia(.28) brightness(1.02);transform:scale(1.001);transition:filter 1.2s ease,transform 7s cubic-bezier(.2,.6,.2,1);}
     .pbanner::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(201,164,94,.30),rgba(232,205,150,.18) 50%,rgba(176,134,70,.28));mix-blend-mode:soft-light;opacity:1;transition:opacity 1.2s ease;pointer-events:none;}
@@ -439,6 +445,11 @@ const I18N = { fr: {
 "Teaser": "Teaser",
 "Creative Direction": "Direction créative",
 "Illustrations": "Illustrations",
+"All": "Tout",
+"Films": "Films",
+"Installations": "Installations",
+"Books": "Livres",
+"Digital Worlds": "Mondes numériques",
 "Gardens of the Labyrinth": "Les Jardins du Labyrinthe",
 "Art Book & Notebook in a Slipcase": "Livre d'art et carnet sous coffret",
 "Concept, Writing, Research & Creative Direction": "Concept, écriture, recherche et direction créative",
@@ -699,6 +710,11 @@ const I18N = { fr: {
 "Teaser": "Teaser",
 "Creative Direction": "Direzione creativa",
 "Illustrations": "Illustrazioni",
+"All": "Tutto",
+"Films": "Film",
+"Installations": "Installazioni",
+"Books": "Libri",
+"Digital Worlds": "Mondi digitali",
 "Gardens of the Labyrinth": "I Giardini del Labirinto",
 "Art Book & Notebook in a Slipcase": "Libro d'arte e taccuino in cofanetto",
 "Concept, Writing, Research & Creative Direction": "Concetto, scrittura, ricerca e direzione creativa",
@@ -955,6 +971,11 @@ const I18N = { fr: {
 "Teaser": "预告片",
 "Creative Direction": "创意指导",
 "Illustrations": "插画",
+"All": "全部",
+"Films": "影片",
+"Installations": "装置",
+"Books": "书籍",
+"Digital Worlds": "数字世界",
 "Gardens of the Labyrinth": "迷宫花园",
 "Art Book & Notebook in a Slipcase": "艺术书与笔记本，附书匣",
 "Concept, Writing, Research & Creative Direction": "概念、写作、研究与创意指导",
@@ -1684,18 +1705,34 @@ function ProjectCard({ project, isCreative, onPdf, boxed }) {
   );
 }
 
+const PROJ_TYPES = {
+  "Voyage through the Diamond Realm": ["Film", "Installation"],
+  "Art Book on the Origins of Diamonds": ["Book", "Illustration"],
+  "ORIGIN Brand Identity": ["Brand Identity", "Film", "Book"],
+  "Diamond Cutting & Polishing Films": ["Film"],
+  "Mythological Labyrinth Metaverse": ["Digital World", "Illustration"],
+  "The Panther Myth Film": ["Film"],
+  "Living Heritage Tarot": ["Illustration", "Book"],
+  "Living Heritage Cosmogony": ["Digital World"]
+};
+const FILTER_LABEL = { "All": "All", "Film": "Films", "Installation": "Installations", "Book": "Books", "Brand Identity": "Brand Identity", "Digital World": "Digital Worlds", "Illustration": "Illustrations" };
+const FILTERS = ["All", "Film", "Installation", "Book", "Brand Identity", "Digital World", "Illustration"];
 function PageSection({ title, sub, items, isCreative, onPdf }) {
   const r = useReveal(items.length + 1, 80);
   const tr = useT();
   const V = 'A';
+  const [f, setF] = useState("All");
+  const show = w => f === "All" || (PROJ_TYPES[w.title] || []).includes(f);
+  const avail = isCreative ? FILTERS.filter(x => x === "All" || items.some(w => (PROJ_TYPES[w.title] || []).includes(x))) : [];
   return (
     <div style={{ maxWidth: "660px", margin: "72px auto 0", padding: "80px 0 120px" }} className={"page-wrap pv-" + V}>
       <div className="page-head" style={fa(r, 0)}>
         <h2>{tr(title)}</h2>
         <p>{tr(sub)}</p>
       </div>
+      {avail.length > 1 && <div className="pfilters" style={fa(r, 1)}>{avail.map(x => <button key={x} className={f === x ? "on" : ""} onClick={() => setF(x)}>{tr(FILTER_LABEL[x])}</button>)}</div>}
       <div className="content-card light-card proj-list" style={{ ...fa(r, 1) }}>
-        {items.map((w, i) => <div key={i} className="proj-item" data-n={String(i + 1).padStart(2, '0')}><ProjectCard project={w} isCreative={isCreative} boxed onPdf={onPdf} /></div>)}
+        {items.map((w, i) => <div key={i} className={"proj-item" + (show(w) ? "" : " pf-hide")} data-n={String(i + 1).padStart(2, '0')}><ProjectCard project={w} isCreative={isCreative} boxed onPdf={onPdf} /></div>)}
       </div>
     </div>
   );
