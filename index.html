@@ -82,11 +82,8 @@
     .pfilters button.on{color:#eee8dc;}
     .proj-item.pf-hide{display:none;}
     .pbanner{position:relative;overflow:hidden;}
-    .pbanner img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.55) sepia(.28) brightness(1.02);transform:scale(1.001);transition:filter 1.2s ease,transform 7s cubic-bezier(.2,.6,.2,1);}
-    .pbanner::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(201,164,94,.30),rgba(232,205,150,.18) 50%,rgba(176,134,70,.28));mix-blend-mode:soft-light;opacity:1;transition:opacity 1.2s ease;pointer-events:none;}
-    .pbanner::before{content:"";position:absolute;inset:0;background:rgba(214,182,120,.10);mix-blend-mode:multiply;z-index:1;opacity:1;transition:opacity 1.2s ease;pointer-events:none;}
+    .pbanner img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1);transform:scale(1.001);transition:filter 1.2s ease,transform 7s cubic-bezier(.2,.6,.2,1);}
     .pbanner:hover img{filter:none;transform:scale(1.07) translateX(-1.2%);}
-    .pbanner:hover::after,.pbanner:hover::before{opacity:0;}
     .wcard .wprint{z-index:5;}
     p.pm-loc{display:flex;align-items:flex-start;gap:8px;} p.pm-loc .loc-ic{flex-shrink:0;margin-top:1px;color:currentColor;}
     
