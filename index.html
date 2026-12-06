@@ -58,6 +58,7 @@
     .wcard:hover .wglow{opacity:var(--go,1);transform:translate(var(--gx),var(--gy)) scale(1);}
     .wcard{--gc:#ede5d6;--gb:difference;}
     .wcard .wprint{z-index:5;}
+    p.pm-loc{display:flex;align-items:flex-start;gap:8px;} p.pm-loc .loc-ic{flex-shrink:0;margin-top:1px;color:currentColor;}
     
     .ytp iframe{width:100%!important;height:100%!important;border:0;}
     .read-cursor{position:fixed;left:0;top:0;z-index:2147483646;pointer-events:none;width:0;height:0;}
@@ -1609,7 +1610,7 @@ function ProjectCard({ project, isCreative, onPdf, boxed }) {
         </span>
       </div>
       <p className="pm pm-sub" style={{ margin: "10px 0 0" }}>{tr(project.subtitle)}</p>
-      {project.locations && <p className="pm pm-loc" style={{ margin: "5px 0 0" }}>{project.locations}</p>}
+      {project.locations && <p className="pm pm-loc" style={{ margin: "5px 0 0" }}><svg className="loc-ic" viewBox="0 0 12 16" width="8" height="11" aria-hidden="true"><path d="M6 15.2C6 15.2 1.2 9.8 1.2 6a4.8 4.8 0 0 1 9.6 0c0 3.8-4.8 9.2-4.8 9.2z" fill="none" stroke="currentColor" strokeWidth="0.9"/><circle cx="6" cy="6" r="1.5" fill="none" stroke="currentColor" strokeWidth="0.9"/></svg><span>{project.locations}</span></p>}
       <p className="pm pm-role" style={{ margin: "5px 0 20px" }}>{tr(project.role)}</p>
       <p style={{ fontFamily: "'Outfit',sans-serif", fontSize: "14px", lineHeight: 1.85, color: "#58504a", fontWeight: 300, margin: "0 0 20px", maxWidth: "740px" }}>{tr(project.text)}</p>
       {false && project.tags && <div style={{ display: "flex", gap: "8px", flexWrap: "nowrap", overflow: "hidden", marginBottom: "18px" }}>{project.tags.map(t => (<span key={t} style={{ fontFamily: "'Outfit',sans-serif", fontSize: "9px", letterSpacing: "2px", textTransform: "uppercase", color: "#a69e94", background: "rgba(44,38,34,0.035)", padding: "5px 14px", borderRadius: "14px", fontWeight: 400 }}>{tr(t)}</span>))}</div>}
