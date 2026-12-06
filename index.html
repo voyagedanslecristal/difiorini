@@ -84,10 +84,13 @@
       .proj-item.in-focus .pbanner img{filter:none;transform:scale(1.07) translateX(-1.2%);}
     }
     p.pm-loc .loc-tx{white-space:nowrap;overflow:hidden;min-width:0;flex:1;}
-    .light-card p.pm-cats,p.pm-cats{margin:8px 0 0!important;display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;}
+    .light-card p.pm-cats,p.pm-cats{margin:14px 0 0!important;display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;}
     p.pm-cats button{background:none;border:none;padding:0 0 2px;font:inherit;letter-spacing:inherit;text-transform:inherit;color:#a88c5c;cursor:pointer;border-bottom:.5px solid transparent;transition:border-color .4s ease,color .4s ease;}
     p.pm-cats button:hover{border-bottom-color:currentColor;color:#8a6f42;}
     p.pm-cats .dot{color:#c9b48e;}
+    .nav-sub{display:flex;gap:8px;margin-top:6px;font-family:'Outfit',sans-serif;font-style:normal;font-size:7.5px;letter-spacing:2.4px;text-transform:uppercase;font-weight:350;color:#b8ae9f;white-space:nowrap;}
+    .nav-sub i{font-style:normal;opacity:.6;}
+    @media (max-width: 720px){ .nav-sub{font-size:7px;letter-spacing:1.6px;gap:6px;margin-top:5px;} }
     .pfilters{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 14px;margin:-4px 0 34px;font-family:'Outfit',sans-serif;}
     .pfilters button{background:none;border:none;padding:0 0 5px;font-family:inherit;font-size:9.5px;letter-spacing:2.2px;text-transform:uppercase;font-weight:400;color:rgba(238,232,220,.55);cursor:pointer;position:relative;transition:color .4s ease;}
     .pfilters button::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:.6px;background:currentColor;transition:right .5s cubic-bezier(.2,.8,.2,1);}
@@ -1208,6 +1211,7 @@ function Nav({ current, onChange, lang, setLang }) {
   const tr = useT();
   const [scrolled, setScrolled] = useState(false);
   const [mOpen, setMOpen] = useState(false);
+  useEffect(() => { if (!scrolled) setMOpen(false); }, [scrolled]);
   useEffect(() => {
     const f = () => { setScrolled(window.scrollY > 40); };
     f(); window.addEventListener("scroll", f, { passive: true });
@@ -1228,7 +1232,7 @@ function Nav({ current, onChange, lang, setLang }) {
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
         </a>
       </div>
-      <button className="nav-logo" onClick={() => { onChange("Profile"); window.scrollTo({top:0,behavior:"smooth"}); }} style={{ background: "none", border: "none", padding: "0 40px", fontFamily: "'EB Garamond',serif", fontSize: "34px", fontWeight: 300, fontStyle: "italic", letterSpacing: "1px", color: "#eee8d8", cursor: "pointer" }}>Di Fiorini</button>
+      <button className="nav-logo" onClick={() => { onChange("Profile"); window.scrollTo({top:0,behavior:"smooth"}); }} style={{ background: "none", border: "none", padding: "0 40px", fontFamily: "'EB Garamond',serif", fontSize: "34px", fontWeight: 300, fontStyle: "italic", letterSpacing: "1px", color: "#eee8d8", cursor: "pointer", display: "flex", flexDirection: "column", alignItems: "center", lineHeight: 1 }}><span>Di Fiorini</span><span className="nav-sub">{tr("Creative & Strategic Director")}<i>·</i>{tr("Art & Jewellery Historian")}</span></button>
       <div className="nav-right" style={{ display: "flex", gap: "36px", justifyContent: "flex-end", alignItems: "center" }}>
         {["Direction","Research","Writing"].map(s => (
           <button key={s} onClick={() => { onChange(s); window.scrollTo({top:0,behavior:"smooth"}); }} style={{ background: "none", border: "none", fontFamily: "'Outfit',sans-serif", fontSize: "10.5px", fontWeight: current === s ? 500 : 350, letterSpacing: "3px", textTransform: "uppercase", color: "#9e948a", padding: "6px 0", position: "relative", transition: "color 0.4s ease", cursor: "pointer", whiteSpace: "nowrap" }}>
@@ -1240,7 +1244,7 @@ function Nav({ current, onChange, lang, setLang }) {
       </div>
       <button className={"mburger" + (mOpen ? " open" : "")} onClick={() => setMOpen(o => !o)} aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18"><polygon points="9,1 17,9 9,17 1,9" fill={mOpen ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1" /><path d="M5.5 9 H12.5" stroke="currentColor" strokeWidth="1" style={{ opacity: mOpen ? 0 : 1, transition: "opacity .3s" }} /></svg></button>
     </nav>
-    <div className={"mmenu" + (mOpen && scrolled ? " open" : "")}>
+    <div className={"mmenu" + (mOpen && scrolled ? " open" : "")} style={{ top: (typeof document !== "undefined" && document.querySelector("nav.glass-nav") ? Math.round(document.querySelector("nav.glass-nav").getBoundingClientRect().bottom) : 58) + "px" }}>
       {[["Profile","About"],["Direction","Creative Direction"],["Research","Research"],["Writing","Writing"]].map(([k, l]) => (
         <button key={k} className={current === k ? "on" : ""} onClick={() => { setMOpen(false); onChange(k); window.scrollTo({top:0,behavior:"smooth"}); }}><span>{tr(l)}</span><span className="arr">→</span></button>
       ))}
@@ -1731,7 +1735,6 @@ function ProjectCard({ project, isCreative, onPdf, boxed, onCat }) {
       </div>
       <p className="pm pm-sub" style={{ margin: "10px 0 0" }}>{tr(project.subtitle)}</p>
       {project.locations && <p className="pm pm-loc" style={{ margin: "5px 0 0" }}><svg className="loc-ic" viewBox="0 0 12 16" width="8" height="11" aria-hidden="true"><path d="M6 15.2C6 15.2 1.2 9.8 1.2 6a4.8 4.8 0 0 1 9.6 0c0 3.8-4.8 9.2-4.8 9.2z" fill="none" stroke="currentColor" strokeWidth="0.9"/><circle cx="6" cy="6" r="1.5" fill="none" stroke="currentColor" strokeWidth="0.9"/></svg><span ref={locRef} className="loc-tx">{project.locations}</span></p>}
-      {isCreative && PROJ_TYPES[project.title] && <p className="pm pm-cats">{PROJ_TYPES[project.title].map((c, i) => <React.Fragment key={c}>{i > 0 && <span className="dot">·</span>}<button onClick={() => onCat && onCat(c)}>{tr(c)}</button></React.Fragment>)}</p>}
       <p className="pm pm-role" style={{ margin: "5px 0 20px" }}>{tr(project.role)}</p>
       <p style={{ fontFamily: "'Outfit',sans-serif", fontSize: "14px", lineHeight: 1.85, color: "#58504a", fontWeight: 300, margin: "0 0 20px", maxWidth: "740px" }}>{tr(project.text)}</p>
       {false && project.tags && <div style={{ display: "flex", gap: "8px", flexWrap: "nowrap", overflow: "hidden", marginBottom: "18px" }}>{project.tags.map(t => (<span key={t} style={{ fontFamily: "'Outfit',sans-serif", fontSize: "9px", letterSpacing: "2px", textTransform: "uppercase", color: "#a69e94", background: "rgba(44,38,34,0.035)", padding: "5px 14px", borderRadius: "14px", fontWeight: 400 }}>{tr(t)}</span>))}</div>}
@@ -1752,6 +1755,7 @@ function ProjectCard({ project, isCreative, onPdf, boxed, onCat }) {
         ))}</div>}
       </div>
       {project.banner && <div className="pbanner" style={{ marginTop: "32px", height: project.bannerHeight || "110px" }}><img src={project.banner} alt="" style={{ objectPosition: project.bannerPos || "center" }} /></div>}
+      {isCreative && PROJ_TYPES[project.title] && <p className="pm pm-cats">{PROJ_TYPES[project.title].map((c, i) => <React.Fragment key={c}>{i > 0 && <span className="dot">·</span>}<button onClick={() => onCat && onCat(c)}>{tr(c)}</button></React.Fragment>)}</p>}
     </div>
   );
 }
