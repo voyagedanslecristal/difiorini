@@ -41,6 +41,9 @@
     .wgrow.g-plants .p2{left:9vw;height:32vh;}
     .wgrow.g-plants .p3{right:4vw;height:13vh;transition-delay:.45s;}
     .wgrow.g-plants:not(.on) img{transition-delay:0s;}
+    .wgrow.g-flowers{display:block;}
+    .wgrow.g-flowers canvas{display:block;width:100vw;height:auto;max-height:46vh;object-fit:contain;object-position:bottom;opacity:0;transform:translateY(5vh);filter:saturate(.95);transition:opacity 1.8s cubic-bezier(.4,0,.2,1),transform 2.2s cubic-bezier(.2,.7,.2,1);}
+    .wgrow.g-flowers.on canvas{opacity:1;transform:none;}
     .wgrow.g-tree{justify-content:flex-start;padding-left:1.5vw;}
     .wgrow.g-tree img{height:52vh;width:auto;filter:drop-shadow(0 8px 18px rgba(40,30,15,.16));}
     @media (max-width:760px){.wgrow{display:none;}}
@@ -1853,6 +1856,32 @@ function ReadCursor() {
   return <div ref={ref} className="read-cursor"></div>;
 }
 
+function AlphaVideo({ src, on }) {
+  const cv = React.useRef(null), vd = React.useRef(null);
+  useEffect(() => {
+    const c = cv.current, v = vd.current; if (!c || !v) return;
+    const gl = c.getContext('webgl', { premultipliedAlpha: true, alpha: true }); if (!gl) return;
+    const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
+    const pr = gl.createProgram();
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p;varying vec2 u;void main(){u=vec2((p.x+1.)/2.,(1.-p.y)/2.);gl_Position=vec4(p,0.,1.);}'));
+    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, 'precision mediump float;varying vec2 u;uniform sampler2D t;void main(){vec3 c=texture2D(t,vec2(u.x,u.y*.5)).rgb;float a=texture2D(t,vec2(u.x,.5+u.y*.5)).r;a=smoothstep(.02,.98,a);gl_FragColor=vec4(c*a,a);}'));
+    gl.linkProgram(pr); gl.useProgram(pr);
+    const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+    const l = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
+    const tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx);
+    [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(k => gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE));
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    let raf, dead = false;
+    const paint = () => { if (v.readyState >= 2) { if (c.width !== v.videoWidth) { c.width = v.videoWidth; c.height = v.videoHeight / 2; gl.viewport(0, 0, c.width, c.height); } gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, v); gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); } };
+    const loop = () => { if (dead) return; paint(); raf = v.requestVideoFrameCallback ? v.requestVideoFrameCallback(loop) : requestAnimationFrame(loop); };
+    const start = () => loop();
+    v.addEventListener('loadeddata', paint); v.addEventListener('play', start);
+    return () => { dead = true; v.removeEventListener('loadeddata', paint); v.removeEventListener('play', start); };
+  }, []);
+  useEffect(() => { const v = vd.current; if (!v) return; let t; if (on) { v.play().catch(() => {}); } else { t = setTimeout(() => v.pause(), 1800); } return () => clearTimeout(t); }, [on]);
+  return <><video ref={vd} src={src} muted loop playsInline preload="auto" style={{ display: 'none' }} /><canvas ref={cv} /></>;
+}
+
 function TextsEssays() {
   const r = useReveal(TEXTS.length + 1, 60);
   const tr = useT();
@@ -1891,7 +1920,7 @@ function TextsEssays() {
       {active && <ArticleModal article={active} onClose={() => setActive(null)} />}
       <ReadCursor />
       {TEXTS.filter(a => a.grow).map(a => a.grow.includes("rousseau")
-        ? <div key={a.grow} className={"wgrow g-plants" + (grow.on && grow.src === a.grow ? " on" : "")}><img className="p1" src="grow-r-bud1.webp" alt="" /><img className="p2" src="grow-r-leaf.webp" alt="" /><img className="p3" src="grow-r-bud2.webp" alt="" /></div>
+        ? <div key={a.grow} className={"wgrow g-flowers" + (grow.on && grow.src === a.grow ? " on" : "")}><AlphaVideo src="fleurs-rousseau.mp4" on={grow.on && grow.src === a.grow} /></div>
         : <div key={a.grow} className={"wgrow g-tree" + (grow.on && grow.src === a.grow ? " on" : "")}><img src={a.grow} alt="" /></div>)}
       <div style={fa(r, 0)}>
         <h2 className="whead" style={{ fontFamily: "'EB Garamond',serif", fontSize: "44px", fontWeight: 400, color: "#2c2622", margin: "0 0 48px", fontStyle: "italic" }}>{tr("Writing")}</h2>
