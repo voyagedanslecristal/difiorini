@@ -57,6 +57,12 @@
     .wglow{position:absolute;left:0;top:0;width:var(--gs,max(380px,48%));aspect-ratio:1;height:auto;margin:calc(var(--gs,max(380px,48%))/-2) 0 0 calc(var(--gs,max(380px,48%))/-2);border-radius:50%;transform:translate(var(--gx,-999px),var(--gy,-999px)) scale(.4);opacity:0;pointer-events:none;z-index:4;filter:blur(70px);transition:opacity 1.4s .1s ease,transform 1.6s cubic-bezier(.2,.8,.2,1);background:#ede5d6;mix-blend-mode:var(--gb,difference);}
     .wcard:hover .wglow{opacity:var(--go,1);transform:translate(var(--gx),var(--gy)) scale(1);}
     .wcard{--gc:#ede5d6;--gb:difference;}
+    .pbanner{position:relative;overflow:hidden;}
+    .pbanner img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.55) sepia(.28) brightness(1.02);transform:scale(1.001);transition:filter 1.2s ease,transform 7s cubic-bezier(.2,.6,.2,1);}
+    .pbanner::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(201,164,94,.30),rgba(232,205,150,.18) 50%,rgba(176,134,70,.28));mix-blend-mode:soft-light;opacity:1;transition:opacity 1.2s ease;pointer-events:none;}
+    .pbanner::before{content:"";position:absolute;inset:0;background:rgba(214,182,120,.10);mix-blend-mode:multiply;z-index:1;opacity:1;transition:opacity 1.2s ease;pointer-events:none;}
+    .pbanner:hover img{filter:none;transform:scale(1.07) translateX(-1.2%);}
+    .pbanner:hover::after,.pbanner:hover::before{opacity:0;}
     .wcard .wprint{z-index:5;}
     p.pm-loc{display:flex;align-items:flex-start;gap:8px;} p.pm-loc .loc-ic{flex-shrink:0;margin-top:1px;color:currentColor;}
     
@@ -1348,6 +1354,46 @@ function PdfViewer({ url }) {
   );
 }
 
+const FLIPBOOKS = { 'origin-book.pdf': { dir: 'obook-p', n: 42, ar: 919 / 1300 } };
+function FlipBook({ dir, n, ar }) {
+  const L = Math.ceil(n / 2);
+  const [k, setK] = useState(0);
+  const wrap = React.useRef(null);
+  const [sz, setSz] = useState({ w: 0, h: 0 });
+  useEffect(() => { const fit = () => { const el = wrap.current; if (!el) return; const W = el.clientWidth - 80, H = el.clientHeight - 70; let h = H, w = h * ar; if (w * 2 > W) { w = W / 2; h = w / ar; } setSz({ w, h }); }; fit(); window.addEventListener('resize', fit); return () => window.removeEventListener('resize', fit); }, []);
+  const next = () => setK(v => Math.min(L, v + 1)), prev = () => setK(v => Math.max(0, v - 1));
+  useEffect(() => { const onKey = e => { if (e.key === 'ArrowRight') next(); if (e.key === 'ArrowLeft') prev(); }; window.addEventListener('keydown', onKey); return () => window.removeEventListener('keydown', onKey); }, []);
+  const src = i => dir + String(i).padStart(2, '0') + '.jpg';
+  const shift = k === 0 ? -sz.w / 2 : k === L ? sz.w / 2 : 0;
+  const face = { position: 'absolute', inset: 0, backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden', background: '#f3efe8 center/cover no-repeat' };
+  const pageNo = k === 0 ? '' : k === L ? '' : (2 * k - 1) + ' – ' + (2 * k);
+  return (
+    <div ref={wrap} style={{ flex: 1, minHeight: 0, position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: 'rgba(30,26,22,0.06)', userSelect: 'none' }}>
+      <div style={{ position: 'relative', width: sz.w * 2, height: sz.h, perspective: '2600px', transform: 'translateX(' + shift + 'px)', transition: 'transform .9s cubic-bezier(.45,.05,.25,1)' }}>
+        {Array.from({ length: L }).map((_, i) => {
+          const turned = i < k;
+          const z = turned ? i + 1 : L - i + 1;
+          const back = 2 * i + 1 < n ? src(2 * i + 1) : null;
+          return (
+            <div key={i} style={{ position: 'absolute', left: '50%', top: 0, width: sz.w, height: sz.h, transformOrigin: 'left center', transformStyle: 'preserve-3d', transform: 'rotateY(' + (turned ? -180 : 0) + 'deg)', transition: 'transform .9s cubic-bezier(.45,.05,.25,1), z-index 0s .45s', zIndex: z }}>
+              <div style={{ ...face, backgroundImage: 'url(' + src(2 * i) + ')', boxShadow: i === k ? '0 14px 34px rgba(0,0,0,.22)' : 'none' }}><div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(0,0,0,.10), rgba(0,0,0,0) 6%)' }} /></div>
+              <div style={{ ...face, backgroundImage: back ? 'url(' + back + ')' : 'none', transform: 'rotateY(180deg)', boxShadow: i === k - 1 ? '0 14px 34px rgba(0,0,0,.22)' : 'none' }}><div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(270deg, rgba(0,0,0,.10), rgba(0,0,0,0) 6%)' }} /></div>
+            </div>
+          );
+        })}
+        <div onClick={prev} style={{ position: 'absolute', left: 0, top: 0, width: '50%', height: '100%', zIndex: L + 5, cursor: k > 0 ? 'w-resize' : 'default' }} />
+        <div onClick={next} style={{ position: 'absolute', right: 0, top: 0, width: '50%', height: '100%', zIndex: L + 5, cursor: k < L ? 'e-resize' : 'default' }} />
+      </div>
+      <div style={{ position: 'absolute', bottom: 18, left: 0, right: 0, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 26, fontFamily: "'Outfit',sans-serif", fontSize: 9.5, letterSpacing: '2.6px', textTransform: 'uppercase', color: '#2c2622' }}>
+        <button onClick={prev} disabled={k === 0} style={{ background: 'none', border: 'none', cursor: k ? 'pointer' : 'default', opacity: k ? 1 : .3, color: 'inherit', font: 'inherit', letterSpacing: 'inherit' }}>←</button>
+        <span style={{ minWidth: 70, textAlign: 'center' }}>{pageNo || (k === 0 ? 'Cover' : 'Back')}</span>
+        <button onClick={next} disabled={k === L} style={{ background: 'none', border: 'none', cursor: k < L ? 'pointer' : 'default', opacity: k < L ? 1 : .3, color: 'inherit', font: 'inherit', letterSpacing: 'inherit' }}>→</button>
+      </div>
+      <div style={{ display: 'none' }}>{Array.from({ length: n }).map((_, i) => <img key={i} src={src(i)} alt="" loading="eager" />)}</div>
+    </div>
+  );
+}
+
 function PdfModal({ url, label, onClose }) {
   const tr = useT();
   useEffect(() => {
@@ -1362,7 +1408,7 @@ function PdfModal({ url, label, onClose }) {
           <span style={{ fontFamily: "'Outfit',sans-serif", fontSize: '10px', letterSpacing: '3px', textTransform: 'uppercase', color: '#2c2622', fontWeight: 400 }}>{label}</span>
           <button onClick={onClose} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '15px', color: '#2c2622', padding: '0 0 0 28px', fontFamily: "'Outfit',sans-serif" }}>✕</button>
         </div>
-        <PdfViewer url={url} />
+        {FLIPBOOKS[url] ? <FlipBook {...FLIPBOOKS[url]} /> : <PdfViewer url={url} />}
       </div>
     </div>,
     document.body
@@ -1633,7 +1679,7 @@ function ProjectCard({ project, isCreative, onPdf, boxed }) {
           <a key={i} href={l.url} target="_blank" rel="noopener noreferrer" style={{ fontFamily: "'Outfit',sans-serif", fontSize: "13px", color: "#2c2622", textDecoration: "none", borderBottom: "0.5px solid #d6cec6", paddingBottom: "3px", fontWeight: 350, transition: "border-color 0.3s", maxWidth: "600px" }} onMouseEnter={e => e.target.style.borderColor = "#2c2622"} onMouseLeave={e => e.target.style.borderColor = "#d6cec6"}>{tr(l.label)} →</a>
         ))}</div>}
       </div>
-      {project.banner && <div style={{ marginTop: "32px", height: project.bannerHeight || "110px", overflow: "hidden" }}><img src={project.banner} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: project.bannerPos || "center", display: "block", filter: "grayscale(100%)", transition: "filter 0.9s ease" }} onMouseEnter={e => e.target.style.filter = "grayscale(0%)"} onMouseLeave={e => e.target.style.filter = "grayscale(100%)"} /></div>}
+      {project.banner && <div className="pbanner" style={{ marginTop: "32px", height: project.bannerHeight || "110px" }}><img src={project.banner} alt="" style={{ objectPosition: project.bannerPos || "center" }} /></div>}
     </div>
   );
 }
