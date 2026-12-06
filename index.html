@@ -54,6 +54,11 @@
     .mz-groups h4{margin:0 0 14px;font-family:'Outfit',sans-serif;font-weight:400;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:#2c2622;padding-bottom:10px;border-bottom:0.6px solid rgba(44,38,34,.3);}
     .mz-ggrid{display:grid;gap:12px;}
     nav.glass-nav.nav-scrolled .nav-left > button > span,nav.glass-nav.nav-scrolled .nav-right > button > span{background:#e4d9c6!important;}
+    .wglow{position:absolute;left:0;top:0;width:var(--gs,300px);height:var(--gs,300px);margin:calc(var(--gs,300px)/-2) 0 0 calc(var(--gs,300px)/-2);border-radius:50%;transform:translate(var(--gx,-999px),var(--gy,-999px)) scale(.4);opacity:0;pointer-events:none;z-index:4;filter:blur(48px);transition:opacity 1s .1s ease,transform 1.1s cubic-bezier(.2,.8,.2,1);background:var(--gc,#fff);mix-blend-mode:var(--gb,difference);}
+    .wcard:hover .wglow{opacity:var(--go,1);transform:translate(var(--gx),var(--gy)) scale(1);}
+    .wcard{--gc:#ede5d6;--gb:difference;}
+    .wcard:hover .wimg{filter:grayscale(1)!important;}
+    
     .read-cursor{position:fixed;left:0;top:0;z-index:2147483646;pointer-events:none;width:0;height:0;}
     .read-cursor span{position:absolute;left:-36px;top:-36px;width:72px;height:72px;border-radius:50%;background:#1a1714;color:#ede5d6;display:flex;align-items:center;justify-content:center;font-family:'Outfit',sans-serif;font-size:9px;letter-spacing:2.6px;padding-left:2.6px;text-transform:uppercase;transform:scale(0);transition:transform .45s cubic-bezier(.2,.8,.2,1);}
     .read-cursor.on span{transform:scale(1);}
@@ -1699,7 +1704,7 @@ function ReadCursor() {
   useEffect(() => {
     let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y, on = false, raf;
     const mv = e => { x = e.clientX; y = e.clientY; const c = e.target.closest && e.target.closest('.wcard'); if (!!c !== on) { on = !!c; ref.current && ref.current.classList.toggle('on', on); document.body.classList.toggle('rc-on', on); } };
-    const loop = () => { cx += (x - cx) * 0.16; cy += (y - cy) * 0.16; if (ref.current) ref.current.style.transform = 'translate(' + cx + 'px,' + cy + 'px)'; raf = requestAnimationFrame(loop); };
+    let gx = x, gy = y; const loop = () => { cx += (x - cx) * 0.16; cy += (y - cy) * 0.16; gx += (x - gx) * 0.07; gy += (y - gy) * 0.07; if (ref.current) ref.current.style.transform = 'translate(' + cx + 'px,' + cy + 'px)'; document.querySelectorAll('.wcard').forEach(c => { const b = c.getBoundingClientRect(); c.style.setProperty('--gx', (gx - b.left) + 'px'); c.style.setProperty('--gy', (gy - b.top) + 'px'); }); raf = requestAnimationFrame(loop); };
     window.addEventListener('mousemove', mv); loop();
     return () => { window.removeEventListener('mousemove', mv); cancelAnimationFrame(raf); document.body.classList.remove('rc-on'); };
   }, []);
@@ -1766,6 +1771,7 @@ function TextsEssays() {
                   : <span style={{ fontFamily: "'EB Garamond',serif", fontSize: s.col === "span 2" ? "72px" : "48px", color: "rgba(44,38,34,0.06)", fontStyle: "italic" }}>{i + 1}</span>
                 }
               </div>
+              <span className="wglow" aria-hidden="true"></span>
               <div className="wtxt" style={{ padding: "0 24px 20px", borderTop: "0.6px solid rgba(24,20,16,0.85)", flexShrink: 0, transition: "border-color .55s ease" }}>
                 <div className="wfields"><span>{tr(article.category)}</span></div>
                 <p style={{ fontFamily: "'EB Garamond',serif", fontSize: s.col === "span 2" ? "19px" : "15px", fontStyle: "italic", color: "#2c2622", margin: "0 0 12px", lineHeight: 1.35 }}>{tr(article.title).replace(/\s+—\s+/g, ", ")}</p>
