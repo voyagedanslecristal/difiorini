@@ -59,6 +59,7 @@
     .wcard{--gc:#ede5d6;--gb:difference;}
     .wcard:hover .wimg{filter:grayscale(1)!important;}
     
+    .ytp iframe{width:100%!important;height:100%!important;border:0;}
     .read-cursor{position:fixed;left:0;top:0;z-index:2147483646;pointer-events:none;width:0;height:0;}
     .read-cursor span{position:absolute;left:-36px;top:-36px;width:72px;height:72px;border-radius:50%;background:#1a1714;color:#ede5d6;display:flex;align-items:center;justify-content:center;font-family:'Outfit',sans-serif;font-size:9px;letter-spacing:2.6px;padding-left:2.6px;text-transform:uppercase;transform:scale(0);transition:transform .45s cubic-bezier(.2,.8,.2,1);}
     .read-cursor.on span{transform:scale(1);}
@@ -1364,6 +1365,61 @@ function PdfModal({ url, label, onClose }) {
   );
 }
 
+function ytApi() {
+  if (window.YT && window.YT.Player) return Promise.resolve(window.YT);
+  if (!window.__ytP) window.__ytP = new Promise(res => { const prev = window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady = () => { prev && prev(); res(window.YT); }; const t = document.createElement('script'); t.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(t); });
+  return window.__ytP;
+}
+function fmtT(t) { t = Math.max(0, Math.floor(t || 0)); const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s).padStart(2, '0'); }
+function YTPlayer({ id, label }) {
+  const box = React.useRef(null), host = React.useRef(null), pl = React.useRef(null);
+  const [st, setSt] = useState({ ready: false, playing: false, started: false, veil: true, t: 0, d: 0, muted: false, ui: true });
+  const up = o => setSt(s => ({ ...s, ...o }));
+  useEffect(() => {
+    let alive = true, iv, veilT;
+    ytApi().then(YT => {
+      if (!alive || !host.current) return;
+      pl.current = new YT.Player(host.current, { videoId: id, width: '100%', height: '100%', playerVars: { autoplay: 1, controls: 0, rel: 0, modestbranding: 1, playsinline: 1, iv_load_policy: 3, disablekb: 1, fs: 0, cc_load_policy: 0, origin: location.origin },
+        events: {
+          onReady: e => { up({ ready: true, d: e.target.getDuration() }); try { e.target.playVideo(); } catch (x) {} },
+          onStateChange: e => {
+            const S = YT.PlayerState;
+            if (e.data === S.PLAYING) { up({ playing: true, started: true, d: e.target.getDuration() }); clearTimeout(veilT); veilT = setTimeout(() => up({ veil: false }), 2600); }
+            else if (e.data === S.PAUSED) { clearTimeout(veilT); up({ playing: false, veil: true }); }
+            else if (e.data === S.ENDED) { clearTimeout(veilT); up({ playing: false, veil: true, t: 0 }); }
+          } } });
+      iv = setInterval(() => { const p = pl.current; if (p && p.getCurrentTime) up({ t: p.getCurrentTime() }); }, 250);
+    });
+    return () => { alive = false; clearInterval(iv); clearTimeout(veilT); try { pl.current && pl.current.destroy(); } catch (x) {} };
+  }, [id]);
+  useEffect(() => { let h; const mv = () => { up({ ui: true }); clearTimeout(h); h = setTimeout(() => up({ ui: false }), 2200); }; const el = box.current; el && el.addEventListener('mousemove', mv); mv(); return () => { el && el.removeEventListener('mousemove', mv); clearTimeout(h); }; }, []);
+  const toggle = () => { const p = pl.current; if (!p || !p.getPlayerState) return; st.playing ? p.pauseVideo() : p.playVideo(); };
+  const seek = e => { const p = pl.current; if (!p || !st.d) return; const r = e.currentTarget.getBoundingClientRect(); const t = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * st.d; p.seekTo(t, true); up({ t }); };
+  const mute = () => { const p = pl.current; if (!p) return; st.muted ? p.unMute() : p.mute(); up({ muted: !st.muted }); };
+  const fs = () => { const el = box.current; if (document.fullscreenElement) document.exitFullscreen(); else el && (el.requestFullscreen || el.webkitRequestFullscreen).call(el); };
+  const poster = 'https://i.ytimg.com/vi/' + id + '/maxresdefault.jpg';
+  const showUi = st.ui || !st.playing;
+  return (
+    <div ref={box} className="ytp" style={{ position: 'absolute', inset: 0, background: '#000', overflow: 'hidden', cursor: showUi ? 'default' : 'none' }}>
+      <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}><div ref={host} style={{ width: '100%', height: '100%' }} /></div>
+      <div onClick={toggle} style={{ position: 'absolute', inset: 0, cursor: 'pointer' }} />
+      <div onClick={toggle} style={{ position: 'absolute', inset: 0, background: '#000 url(' + poster + ') center/cover no-repeat', opacity: st.veil ? 1 : 0, transition: 'opacity 1.2s ease', pointerEvents: st.veil ? 'auto' : 'none', cursor: 'pointer' }}>
+        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,.45) 100%)' }} />
+        <div style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)', width: 74, height: 74, borderRadius: '50%', border: '0.6px solid rgba(255,255,255,.75)', display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: (st.playing && st.veil) ? 0 : 1, transition: 'opacity .5s ease' }}>
+          <svg width="16" height="18" viewBox="0 0 16 18"><path d="M2 1.5 L14.5 9 L2 16.5 Z" fill="none" stroke="#fff" strokeWidth="0.9" /></svg>
+        </div>
+      </div>
+      <div className="ytp-bar" style={{ position: 'absolute', left: 0, right: 0, bottom: 0, padding: '28px 26px 18px', background: 'linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.55))', display: 'flex', alignItems: 'center', gap: 18, opacity: showUi ? 1 : 0, transition: 'opacity .6s ease', fontFamily: "'Outfit',sans-serif", color: '#eee8dc', fontSize: 10, letterSpacing: '2px' }}>
+        <button onClick={toggle} aria-label="play" style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', color: 'inherit', display: 'flex' }}>{st.playing ? <svg width="12" height="14" viewBox="0 0 12 14"><path d="M2.5 1 V13 M9.5 1 V13" stroke="currentColor" strokeWidth="1" /></svg> : <svg width="12" height="14" viewBox="0 0 12 14"><path d="M1.5 1 L11 7 L1.5 13 Z" fill="none" stroke="currentColor" strokeWidth="0.9" /></svg>}</button>
+        <span style={{ minWidth: 86, fontVariantNumeric: 'tabular-nums' }}>{fmtT(st.t)} / {fmtT(st.d)}</span>
+        <div onClick={seek} style={{ flex: 1, height: 14, display: 'flex', alignItems: 'center', cursor: 'pointer' }}><div style={{ position: 'relative', width: '100%', height: 1, background: 'rgba(238,232,220,.3)' }}><div style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: (st.d ? st.t / st.d * 100 : 0) + '%', background: '#eee8dc' }} /></div></div>
+        <button onClick={mute} style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', color: 'inherit', fontFamily: 'inherit', fontSize: 9.5, letterSpacing: '2.4px', textTransform: 'uppercase' }}>{st.muted ? 'Sound off' : 'Sound on'}</button>
+        <button onClick={fs} aria-label="fullscreen" style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', color: 'inherit', display: 'flex' }}><svg width="13" height="13" viewBox="0 0 13 13"><path d="M1 4.5 V1 H4.5 M8.5 1 H12 V4.5 M12 8.5 V12 H8.5 M4.5 12 H1 V8.5" fill="none" stroke="currentColor" strokeWidth="0.9" /></svg></button>
+      </div>
+    </div>
+  );
+}
+
 function VideoModal({ url, label, ratio, onClose }) {
   const [rw, rh] = (ratio || '16 / 9').split('/').map(Number);
   useEffect(() => {
@@ -1382,7 +1438,7 @@ function VideoModal({ url, label, ratio, onClose }) {
           <button onClick={onClose} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '15px', color: '#2c2622', padding: '0 0 0 28px', fontFamily: "'Outfit',sans-serif" }}>✕</button>
         </div>
         <div style={{ position: 'relative', width: '100%', aspectRatio: ratio || '16 / 9', background: '#000' }}>
-          {native ? <video src={url} controls autoPlay playsInline style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', background: '#000' }} /> : <iframe src={src} title={label} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 'none' }} />}
+          {native ? <video src={url} controls autoPlay playsInline style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', background: '#000' }} /> : m ? <YTPlayer id={m[1]} label={label} /> : <iframe src={src} title={label} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 'none' }} />}
         </div>
       </div>
     </div>,
