@@ -273,7 +273,7 @@
     .key-edu li{flex-direction:column;align-items:center;gap:2px;padding:12px 0;}
     .key-t{font-size:19px;}
     @media (max-width: 720px){.key-tiles{gap:8px;grid-template-columns:repeat(2,1fr);}.key-tile{aspect-ratio:2.8/1;}.key-t{font-size:19px;}.key-n{font-size:11px;letter-spacing:2px;}.key-plus{bottom:6px;right:9px;font-size:13px;}.key-pop{padding:38px 24px 30px;}}
-    .nav-logo{color:#eee8d8!important;transition:font-size .4s ease;} .nav-logo > span:first-child{color:#eee8d8!important;} .nav-sub,.nav-sub span{color:#b8ae9f!important;}
+    .nav-logo{color:#eee8d8!important;transition:font-size .4s ease;} @media (min-width:721px){ .nav-logo{position:relative;top:3px;} } .nav-logo > span:first-child{color:#eee8d8!important;} .nav-sub,.nav-sub span{color:#b8ae9f!important;}
     .glass-nav button,.nav-logo{white-space:nowrap;}
     @media (min-width:721px) and (max-width:1180px){ nav.glass-nav{padding:0 22px!important;} .nav-left,.nav-right{gap:14px!important;} .nav-left button,.nav-right button{letter-spacing:1.5px!important;font-size:9.5px!important;} .nav-logo{font-size:25px!important;} .nav-lang{gap:6px!important;margin-left:4px!important;} }
     .nav-left,.nav-right{transition:opacity .4s ease,visibility .4s ease;}
@@ -420,6 +420,9 @@ const I18N = { fr: {
 "Rudiments": "Notions",
 "Direction": "Direction",
 "Research": "Recherche",
+"Claude Monet, the Sacred and Insular Experience of the Water Lilies": "Claude Monet, l'expérience sacrée et insulaire des Nymphéas",
+"James Turrell, the Colour of Our Dreams through the Prism of Light": "James Turrell, la couleur de nos songes à travers le prisme de la lumière",
+"Walter De Maria, from the Imaginary of Travel to the Aesthetics of Presence": "Walter De Maria, de l'imaginaire du voyage à l'esthétique de la présence",
 "Writing": "Écriture",
 "About": "À propos",
 "Creative & Strategic Director": "Directrice Créative & Stratégique",
@@ -1140,6 +1143,9 @@ const TEXTS = [
   { title: "From Basquiat to Black Lives Matter, from Pictorial Rage to Social Revolt", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "writing-basquiat.jpg", cut: "cut-basquiat.webp", artist: "Jean-Michel Basquiat", work: "Defacement, 1983", textFile: "critique-basquiat.txt", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/de-basquiat-a-black-lives-matter-de-la-rage-picturale-a-la-revolte-sociale", text: "" },
   { title: "The Pandemic Scourge Through the Prism of Art", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "writing-bruegel.jpg", textFile: "critique-fleau.txt", cut: "cut-bruegel.webp", artist: "Pieter Bruegel the Elder", work: "The Triumph of Death, c. 1562", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/le-fleau-pandemique-a-travers-le-prisme-de-lart", text: "" },
   { title: "Naoshima & the Chichu Art Museum", category: "Essay", publication: "Independent", period: "2021–2024", image: "writing-chichu.jpg", pdf: "lile-de-lart.pdf", cut: "cut-chichu.webp", artist: "Tadao Ando", work: "Chichu Art Museum, Naoshima, 2004", text: "" },
+  { title: "Claude Monet, the Sacred and Insular Experience of the Water Lilies", category: "Art Criticism", publication: "L'Île de l'Art", period: "2023", image: "writing-naoshima-monet.jpg", textFile: "critique-naoshima-monet.txt", artist: "Claude Monet", work: "Water Lilies, Chichu Art Museum, Naoshima", text: "" },
+  { title: "James Turrell, the Colour of Our Dreams through the Prism of Light", category: "Art Criticism", publication: "L'Île de l'Art", period: "2023", image: "writing-naoshima-turrell.jpg", textFile: "critique-naoshima-turrell.txt", artist: "James Turrell", work: "Open Sky, Chichu Art Museum, Naoshima, 2004", text: "" },
+  { title: "Walter De Maria, from the Imaginary of Travel to the Aesthetics of Presence", category: "Art Criticism", publication: "L'Île de l'Art", period: "2023", image: "writing-naoshima-demaria.jpg", textFile: "critique-naoshima-demaria.txt", artist: "Walter De Maria", work: "Time / Timeless / No Time, Chichu Art Museum, Naoshima, 2004", text: "" },
   { title: "The Power of Myths", category: "Research", publication: "Cartier", period: "2022", image: "writing-power-of-myths.jpg", pdf: "cartier-myths-2023.pdf", cut: "cut-myths.webp", grow: "grow-rousseau", artist: "Henri Rousseau", work: "The Dream, 1910", text: "" },
   { title: "Beauty, Love & Fertility", category: "Mythologie Cartier", publication: "Cartier", period: "Mai 2022", image: "writing-beaute-hd.jpg", textFile: "texte-beaute.txt", artist: "Camillo Boccaccino", work: "Venus Suckling Cupid", text: "" },
   { title: "The Panther", category: "Mythologie Cartier", publication: "Cartier", period: "Juin 2022", image: "writing-panthere-hd.jpg", textFile: "texte-panthere.txt", artist: "Franz Marc", work: "The Tiger, 1912", text: "" },
@@ -2001,7 +2007,10 @@ function TextsEssays() {
     {col:'span 1',row:'span 1'},
     {col:'span 2',row:'span 1'},
     {col:'span 1',row:'span 1'},
+    {col:'span 1',row:'span 1'},
+    {col:'span 1',row:'span 1'},
     {col:'span 2',row:'span 1'},
+    {col:'span 1',row:'span 1'},
     {col:'span 1',row:'span 1'},
     {col:'span 2',row:'span 1'},
     {col:'span 2',row:'span 1'},
