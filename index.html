@@ -2211,7 +2211,7 @@ const CAT_INTRO = {
 const AR_FIX = { "frieze-ad-spread.jpg": 1.543, "frieze-ad-page.jpg": 0.771, "lab-ill-airplane.png": 1.389, "lab-ill-basket.png": 1.777, "lab-ill-boat.png": 1.879, "lab-ill-crypt.png": 0.545, "lab-ill-facade.png": 0.768, "lab-ill-fertility.png": 1.079, "lab-ill-goddess.png": 0.712, "lab-ill-pagoda.png": 0.712, "lab-ill-palace.png": 1.132, "lab-ill-steps.png": 2.923, "lab-ill-worlds.png": 2.108, "tarot-00-mat.jpg": 0.536, "tarot-01-artisan.jpg": 0.536 };
 const CAT_SOURCES = {
   "Film": [["Voyage through the Diamond Realm", "Chapters"], ["Diamond Cutting & Polishing Films", "Watch Films"], ["Voyage through the Diamond Realm", "Short Films"], ["ORIGIN Brand Identity", "Brand Identity", "videos"], ["The Panther Myth Film", "@video"]],
-  "Editorial": [["Art Book on the Origins of Diamonds", "Book"], ["ORIGIN Brand Identity", "@book"], ["Art Book on the Origins of Diamonds", "Illustrations"], ["ORIGIN Brand Identity", "@keyvis"], ["ORIGIN Christmas Campaign", "View Campaign"], ["Voyage through the Diamond Realm", "Advertising"]],
+  "Editorial": [["Art Book on the Origins of Diamonds", "Book"], ["ORIGIN Brand Identity", "@book"], ["Art Book on the Origins of Diamonds", "Illustrations"], ["Mythological Labyrinth Metaverse", "Illustrations"], ["ORIGIN Brand Identity", "@keyvis"], ["ORIGIN Christmas Campaign", "View Campaign"], ["Voyage through the Diamond Realm", "Advertising"]],
   "Brand Identity": [["ORIGIN Brand Identity", "Brand Identity"], ["ORIGIN Brand Identity", "@brandbook"]],
   "Installation": [["Voyage through the Diamond Realm", "Installation"]],
   "Digital Worlds": [["Mythological Labyrinth Metaverse", "@labx"], ["Mythological Labyrinth Metaverse", "Illustrations"], ["Living Heritage Cosmogony", "View World"]]
@@ -2341,7 +2341,7 @@ function CategoryPage({ cat, onCat }) {
               <div className="catwall"><Collage items={its} onOpen={open} film hero={sc === "Motion Design" ? /talking-gem/ : null} /></div>
             </section>) : null; })}</div>
         : cat === "Editorial"
-        ? <div style={fa(r, 2)}>{[["Art Books", /^book-/], ["Brand Publications", /^obook-/], ["Illustration", /^visual-/], ["Key Visuals", /^(origin-|xmas-|frieze-ad)/]].map(([h, re]) => { const its = items.filter(it => re.test(it.src || it.poster || "")); return its.length ? (
+        ? <div style={fa(r, 2)}>{[["Art Books", /^book-/], ["Brand Publications", /^obook-/], ["Illustration", /^lab-ill-/], ["Visual Art", /^visual-/], ["Key Visuals", /^(origin-|xmas-|frieze-ad)/]].map(([h, re]) => { const its = items.filter(it => re.test(it.src || it.poster || "")); return its.length ? (
             <section key={h} className="cat-sec">
               <div className="cat-sec-h"><h3>{tr(h)}</h3></div>
               <div className="catwall"><Collage items={its} onOpen={open} film /></div>
