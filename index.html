@@ -123,9 +123,8 @@
     .collage .cl-media{transition:transform .7s cubic-bezier(.22,.61,.36,1),box-shadow .7s ease;z-index:0;}
     .collage .cl-media .cl-in{position:absolute;inset:0;overflow:hidden;}
     .collage .cl-media img,.collage .cl-media video{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.4s cubic-bezier(.22,.61,.36,1),opacity .6s ease;}
-    .collage .cl-media video.hv{position:absolute;inset:0;opacity:0;}
+    .collage .cl-media video.hv{position:absolute;inset:0;opacity:1;}
     .collage .cl-media:hover{transform:scale(1.045);z-index:3;box-shadow:0 24px 50px -12px rgba(0,0,0,.6);}
-    .collage .cl-media:hover video.hv{opacity:1;}
     .collage .cl-media:hover img{transform:scale(1.06);}
     .collage .cl-media .jr-cap,.collage .cl-media .mz-label{z-index:2;}
     .catwall .cl-media:hover .jr-cap{opacity:1;}
@@ -2195,23 +2194,23 @@ function Collage({ items, onOpen }) {
   useEffect(() => { const f = () => ref.current && setW(ref.current.clientWidth); f(); window.addEventListener('resize', f); return () => window.removeEventListener('resize', f); }, []);
   const mobile = typeof window !== 'undefined' && window.innerWidth < 760;
   const GAP = mobile ? 6 : 10;
-  const sorted = React.useMemo(() => items.slice().sort((a, b) => hueOf(a) - hueOf(b)), [items]);
+  const sorted = React.useMemo(() => { const x = items.slice().sort((a, b) => hueOf(a) - hueOf(b)); const pi = x.findIndex(it => /cp-antwerp/.test(it.video || '')); if (pi > 0) x.unshift(x.splice(pi, 1)[0]); return x; }, [items]);
   const HS = mobile ? [200, 130, 170, 120] : [340, 190, 260, 170, 300, 210];
   const rows = [];
   if (W) { let row = [], k = 0, acc = 0;
     sorted.forEach(it => { const ar = it.ar || 1.5; row.push(it); acc += ar; const h = HS[k % HS.length]; if (acc * h + GAP * (row.length - 1) >= W) { rows.push(row); row = []; acc = 0; k++; } });
     if (row.length) rows.push(row); }
   return (
-    <div ref={ref} className="collage" style={{ display: 'flex', flexDirection: 'column', gap: GAP + 'px' }}>
+    <div ref={ref} className="collage" onMouseLeave={() => document.querySelectorAll('.catwall .cl-media video').forEach(v => v.play().catch(() => {}))} style={{ display: 'flex', flexDirection: 'column', gap: GAP + 'px' }}>
       {W > 0 && rows.map((row, ri) => { const sum = row.reduce((a, it) => a + (it.ar || 1.5), 0); const last = ri === rows.length - 1;
         let h = (W - GAP * (row.length - 1)) / sum; if (last) h = Math.min(h, HS[ri % HS.length]);
         return (
         <div key={ri} style={{ display: 'flex', gap: GAP + 'px', height: h + 'px' }}>
           {row.map((it, i) => (
-            <div key={i} onClick={() => onOpen(it)} className="cl-media" onMouseEnter={e => { const v = e.currentTarget.querySelector('video.hv'); if (v) { v.play().catch(() => {}); } }} onMouseLeave={e => { const v = e.currentTarget.querySelector('video.hv'); if (v) v.pause(); }} style={{ width: h * (it.ar || 1.5) + 'px', flex: '0 0 auto', position: 'relative', cursor: 'pointer' }}>
+            <div key={i} onClick={() => onOpen(it)} className="cl-media" onMouseEnter={e => { const me = e.currentTarget.querySelector('video'); document.querySelectorAll('.catwall .cl-media video').forEach(v => { if (v === me) v.play().catch(() => {}); else v.pause(); }); }} style={{ width: h * (it.ar || 1.5) + 'px', flex: '0 0 auto', position: 'relative', cursor: 'pointer' }}>
               <div className="cl-in">
               {it.video && !it.still ? <video src={it.video} poster={it.poster} muted loop autoPlay playsInline preload="metadata" /> : <img src={it.still ? it.poster : it.src} loading="lazy" alt="" />}
-              {it.still && !it.yt && <video className="hv" src={it.video} muted loop playsInline preload="none" />}
+              {it.still && !it.yt && <video className="hv" src={it.video} poster={it.poster} muted loop autoPlay playsInline preload="metadata" />}
               </div>
               {it.cap && <span className="jr-cap">{it.cap}</span>}
               {it.video && <span className="mz-label" style={{ position: 'absolute', right: '10px', bottom: '8px' }}><PlayIcon /></span>}
