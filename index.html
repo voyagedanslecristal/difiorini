@@ -2323,7 +2323,7 @@ function catMedia(cat) {
     if (key === "@keyvis") { ((p.mosaics || [])[0] || { items: [] }).items.forEach(it => { if (!it.video && /\.jpg$/.test(it.src || "")) out.push({ src: it.src, ar: it.ar || 1, cap: "ORIGIN · Campaign" }); }); return; }
     if (key === "@origin") {
       const S = (sec, o) => out.push({ ...o, sec, cap: "ORIGIN by De Beers Group" });
-      ["origin-bb-cover.jpg", "origin-bb-pillars.jpg", "origin-bb-page.jpg"].forEach(src => S(1, { src, ar: 1.778 }));
+      ["origin-bb-01.jpg", "origin-bb-11.jpg", "origin-bb-18.jpg", "origin-bb-20.jpg", "origin-bb-21.jpg", "origin-bb-41.jpg", "origin-bb-47.jpg", "origin-bb-56.jpg", "origin-bb-73.jpg", "origin-bb-75.jpg", "origin-bb-76.jpg", "origin-bb-82.jpg"].forEach(src => S(1, { src, ar: 1.778 }));
       ["origin-02-acacia.jpg", "origin-11-dune.jpg", "origin-15-hands.jpg", "origin-10-ice.jpg", "origin-14-river.jpg", "origin-16-rough.jpg", "origin-20-seabed.jpg", "origin-12-rocks.jpg", "origin-07-crystal.jpg", "origin-13-sand.jpg", "origin-09-rock.jpg"].forEach(src => S(2, { src, ar: (((p.mosaics || [])[0] || { items: [] }).items.find(x => x.src === src) || {}).ar || 1 }));
       ["origin-03-pear.webp", "origin-17-round.webp", "origin-08-princess.webp", "origin-05-radiant.webp"].forEach(src => S(3, { src, ar: 1 }));
       ["origin-04-app-botswana.webp", "origin-06-app-canada.webp", "origin-18-app-namibia.webp", "origin-19-app-south-africa.webp"].forEach(src => S(4, { src, ar: 0.7335 }));
@@ -2333,7 +2333,7 @@ function catMedia(cat) {
       return; }
     if (key === "@panther") { ["panther-x01.jpg:1.392", "panther-x02.jpg:1.744", "panther-x03.jpg:2.860", "panther-x04.jpg:1.662", "panther-x06.jpg:2.179", "panther-x07.jpg:2.900", "panther-x08.jpg:2.900", "panther-x10.jpg:1.864", "panther-x12.jpg:2.743"].forEach(x => { const [src, ar] = x.split(":"); out.push({ still: true, yt: true, video: p.video, poster: src, ar: +ar, cap }); }); return; }
     if (key === "@labx") { [1, 2, 3, 4, 5, 6, 7].forEach(n => out.push({ still: true, video: "lab-clip-" + n + ".mp4", poster: "lab-clip-" + n + ".jpg", ar: 1.778, cap })); return; }
-    if (key === "@brandbook") { ["origin-bb-cover.jpg", "origin-bb-pillars.jpg", "origin-bb-page.jpg"].forEach(src => out.push({ src, ar: 1.778, cap: "ORIGIN · Brand Book" })); return; }
+    if (key === "@brandbook") { ["origin-bb-01.jpg", "origin-bb-11.jpg", "origin-bb-18.jpg", "origin-bb-20.jpg", "origin-bb-21.jpg", "origin-bb-41.jpg", "origin-bb-47.jpg", "origin-bb-56.jpg", "origin-bb-73.jpg", "origin-bb-75.jpg", "origin-bb-76.jpg", "origin-bb-82.jpg"].forEach(src => out.push({ src, ar: 1.778, cap: "ORIGIN · Brand Book" })); return; }
     if (key === "@book") { [3, 5, 6, 10, 13, 14, 18, 23, 28, 33].forEach(n => out.push({ src: 'obook-c' + String(n).padStart(2, '0') + '.jpg', ar: 0.707, cap: 'ORIGIN · Book' })); return; }
     if (key === "@images") { (p.images || []).forEach(src => out.push({ src, ar: AR_FIX[src] || 0.75, cap })); return; }
     const mz = (p.mosaics || []).find(m => m.label === key); if (!mz) return;
