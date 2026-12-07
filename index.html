@@ -1816,7 +1816,7 @@ function PageSection({ title, sub, items, isCreative, onPdf }) {
     return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); cancelAnimationFrame(raf); };
   }, [f]);
   const listRef = React.useRef(null);
-  const pickCat = c => { setF(c); setTimeout(() => { const el = document.querySelector('.pfilters'); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - 110, behavior: 'smooth' }); }, 30); };
+  const pickCat = c => { setF(c); };
   const show = w => f === "All" || (PROJ_TYPES[w.title] || []).includes(f);
   const avail = isCreative ? FILTERS.filter(x => x === "All" || items.some(w => (PROJ_TYPES[w.title] || []).includes(x))) : [];
   return (
