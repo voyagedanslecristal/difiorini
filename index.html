@@ -32,6 +32,10 @@
     .wcard{position:relative;}
 
 
+    .wcard{position:relative;}
+    .wcard::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;opacity:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .08 0 0 0 0 .06 0 0 0 1.6 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:220px 220px;-webkit-mask-image:radial-gradient(ellipse 60% 55% at var(--gx,50%) var(--gy,50%),#000 0%,rgba(0,0,0,.55) 45%,transparent 75%);mask-image:radial-gradient(ellipse 60% 55% at var(--gx,50%) var(--gy,50%),#000 0%,rgba(0,0,0,.55) 45%,transparent 75%);mix-blend-mode:multiply;transition:opacity .9s ease;animation:grainShift 1.1s steps(6) infinite;animation-play-state:paused;}
+    .wcard:hover::after{opacity:.68;animation-play-state:running;}
+    @keyframes grainShift{0%{background-position:0 0}20%{background-position:-37px 21px}40%{background-position:52px -44px}60%{background-position:-18px 63px}80%{background-position:71px 12px}100%{background-position:0 0}}
     .wgrow{position:fixed;left:0;right:0;bottom:0;z-index:40;pointer-events:none;display:flex;justify-content:center;align-items:flex-end;}
     .wgrow img{display:block;opacity:0;transition:opacity 1.6s cubic-bezier(.4,0,.2,1);}
     .wgrow.on img{opacity:1;}
@@ -42,7 +46,7 @@
     .wgrow.g-plants .p3{right:4vw;height:13vh;transition-delay:.45s;}
     .wgrow.g-plants:not(.on) img{transition-delay:0s;}
     .wgrow.g-flowers{display:block;}
-    .wgrow.g-flowers canvas{display:block;width:100vw;height:auto;max-height:46vh;object-fit:contain;object-position:bottom;opacity:0;transform:translateY(5vh);filter:saturate(.95);transition:opacity 1.8s cubic-bezier(.4,0,.2,1),transform 2.2s cubic-bezier(.2,.7,.2,1);}
+    .wgrow.g-flowers canvas{display:block;width:100vw;height:auto;max-height:30vh;object-fit:contain;object-position:bottom;opacity:0;transform:translateY(5vh);filter:saturate(.95);transition:opacity 1.8s cubic-bezier(.4,0,.2,1),transform 2.2s cubic-bezier(.2,.7,.2,1);}
     .wgrow.g-flowers.on canvas{opacity:1;transform:none;}
     .wgrow.g-tree{justify-content:flex-start;padding-left:1.5vw;}
     .wgrow.g-tree img{height:52vh;width:auto;filter:drop-shadow(0 8px 18px rgba(40,30,15,.16));}
@@ -2094,7 +2098,7 @@ function AlphaVideo({ src, on }) {
     const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
     const pr = gl.createProgram();
     gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p;varying vec2 u;void main(){u=vec2((p.x+1.)/2.,(1.-p.y)/2.);gl_Position=vec4(p,0.,1.);}'));
-    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, 'precision mediump float;varying vec2 u;uniform sampler2D t;void main(){vec3 c=texture2D(t,vec2(u.x,u.y*.5)).rgb;float a=texture2D(t,vec2(u.x,.5+u.y*.5)).r;a=smoothstep(.02,.98,a);gl_FragColor=vec4(c*a,a);}'));
+    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, 'precision mediump float;varying vec2 u;uniform sampler2D t;void main(){vec3 c=texture2D(t,vec2(u.x,u.y*.5)).rgb;float a=texture2D(t,vec2(u.x,.5+u.y*.5)).r;a=smoothstep(.32,.92,a);gl_FragColor=vec4(c*a,a);}'));
     gl.linkProgram(pr); gl.useProgram(pr);
     const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
     const l = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
@@ -2166,6 +2170,7 @@ function TextsEssays() {
               onClick={() => setActive(article)}
               onMouseEnter={() => { if (article.grow) setGrow({ src: article.grow, on: true }); }}
               onMouseLeave={() => setGrow(g => ({ ...g, on: false }))}
+              onMouseMove={e => { const b = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty('--gx', ((e.clientX - b.left) / b.width * 100) + '%'); e.currentTarget.style.setProperty('--gy', ((e.clientY - b.top) / b.height * 100) + '%'); }}
             >
               <div className="wpic" style={{ flex: 1, minHeight: 0, position: "relative", display: "flex", alignItems: "center", justifyContent: "center" }}>
                 {article.image
