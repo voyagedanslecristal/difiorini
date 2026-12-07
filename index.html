@@ -106,16 +106,12 @@
       .fv figcaption b,.fv figcaption i{font-size:10px!important;}
     }
     .cd-wrap{position:relative;display:inline-flex;}
-    .scroll-cue{display:flex;flex-direction:column;align-items:center;gap:7px;margin:30px auto 0;background:none;border:none;padding:6px 14px;cursor:pointer;color:rgba(238,232,220,.74);opacity:0;transition:color .4s ease,opacity 1.2s ease .5s;position:relative;z-index:2;}
-    .scroll-cue.in{opacity:1;}
-    .scroll-cue:hover{color:#f3ede2;}
-    .scroll-cue .sc-line{display:block;width:.6px;height:34px;background:linear-gradient(to bottom,transparent,currentColor);transform-origin:top;animation:scLine 2.8s cubic-bezier(.6,0,.4,1) infinite;}
-    .scroll-cue svg{animation:scDrift 2.8s cubic-bezier(.6,0,.4,1) infinite;}
-    .scroll-cue.gone{opacity:0!important;pointer-events:none;transition:opacity .6s ease;}
+    .scroll-cue-wrap{position:relative;height:0;}
+    .scroll-cue{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);background:none;border:none;padding:10px 14px;cursor:pointer;color:rgba(238,232,220,.72);opacity:0;pointer-events:none;transition:opacity .9s ease,color .4s ease;z-index:50;}
+    .scroll-cue.in{opacity:1;pointer-events:auto;}
+    .scroll-cue:hover{color:#f6f1e7;}
     .scroll-cue:focus{outline:none;}
-    @keyframes scLine{0%{transform:scaleY(0);opacity:0}35%{transform:scaleY(1);opacity:1}75%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
-    @keyframes scDrift{0%,30%{transform:translateY(-3px);opacity:.4}60%{transform:translateY(2px);opacity:1}100%{transform:translateY(4px);opacity:0}}
-    .cd-bar{position:fixed;top:96px;left:0;right:0;height:46px;display:flex;justify-content:space-between;align-items:center;padding:0 48px;background:rgba(5,8,18,.5);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:.6px solid rgba(201,169,110,.26);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .4s ease,transform .4s ease,visibility 0s linear .4s,background .5s ease;z-index:999;}
+    .cd-bar{position:fixed;top:96px;left:0;right:0;height:46px;display:flex;justify-content:center;align-items:center;gap:26px;padding:0 48px;background:rgba(5,8,18,.5);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:.6px solid rgba(201,169,110,.26);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .4s ease,transform .4s ease,visibility 0s linear .4s,background .5s ease;z-index:999;}
     .cd-bar.sc{background:rgba(8,10,20,.86);}
     .cd-bar.open{opacity:1;visibility:visible;transform:none;transition:opacity .4s ease,transform .4s ease,background .5s ease;}
     .cd-bar::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px;}
@@ -1453,14 +1449,14 @@ function EyeButton({ onClick }) {
 
 function ScrollCue({ show }) {
   const [gone, setGone] = useState(false);
-  const vis = show;
-  useEffect(() => { const f = () => setGone(window.scrollY > 120); f(); window.addEventListener('scroll', f, { passive: true }); return () => window.removeEventListener('scroll', f); }, []);
+  useEffect(() => { const f = () => setGone(window.scrollY > 24); f(); window.addEventListener('scroll', f, { passive: true }); window.addEventListener('resize', f); return () => { window.removeEventListener('scroll', f); window.removeEventListener('resize', f); }; }, []);
   const go = () => { const el = document.getElementById('day-zone'); el && window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 140, behavior: 'smooth' }); };
   return (
-    <button className={"scroll-cue" + (vis ? " in" : "") + (gone ? " gone" : "")} onClick={go} aria-label="Scroll">
-      <span className="sc-line" />
-      <svg width="13" height="7" viewBox="0 0 13 7"><path d="M.5.5 6.5 6.2 12.5.5" fill="none" stroke="currentColor" strokeWidth=".7" strokeLinecap="round" strokeLinejoin="round" /></svg>
-    </button>
+    <div className="scroll-cue-wrap">
+      <button className={"scroll-cue" + (show && !gone ? " in" : "")} onClick={go} aria-label="Scroll">
+        <svg width="22" height="10" viewBox="0 0 22 10"><path d="M.6.6 11 9.2 21.4.6" fill="none" stroke="currentColor" strokeWidth=".7" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      </button>
+    </div>
   );
 }
 
