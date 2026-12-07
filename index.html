@@ -208,6 +208,16 @@
     .cat-sec-h h3 .bi-n{font-family:'EB Garamond',serif;font-style:italic;font-size:17px;letter-spacing:0;color:#c9a45e;margin-right:16px;}
     .bi-d{font-family:'Outfit',sans-serif;font-weight:300;font-size:13.5px;line-height:1.8;color:#cfc5b4;margin:-10px 0 22px;max-width:640px;}
     .cat-sec-h span{font-family:'Outfit',sans-serif;font-size:10px;letter-spacing:2.4px;color:#c9a45e;}
+    .catpage .page-head h2,.catpage .cat-sec-h h3,.catpage .bi-head h3{color:var(--tx1,#f4eee3)!important;transition:color .3s;}
+    .catpage .page-head p,.catpage .bi-head p,.catpage .bi-d{color:var(--tx2,#ddd3c2)!important;}
+    .catpage .cat-sec-h{border-bottom-color:rgba(var(--lnc,238,232,220),.5)!important;} .catpage .cat-thin{border-top-color:rgba(var(--lnc,238,232,220),.28)!important;}
+    @media (max-width:720px){
+    html body:not(.paper):not(.mm-open) nav.glass-nav .nav-logo,html body:not(.paper):not(.mm-open) nav.glass-nav .nav-logo > span,html body:not(.paper):not(.mm-open) nav.glass-nav .nav-sub span,html body:not(.paper):not(.mm-open) nav.glass-nav .mburger{color:var(--cdtx,#eee8d8)!important;}
+    body:not(.paper) .cd-bar{background:rgba(var(--cdbg,8,10,20),.86);border-top-color:rgba(var(--lnc,238,232,220),.14);}
+    body:not(.paper) .cd-bar button,body:not(.paper) .cd-bar button.aw,body:not(.paper) .cd-bar button.on{color:var(--cdtx,#f3ecdf)!important;}
+    body:not(.paper) .cd-bar .aw-rule{background:rgba(var(--lnc,238,232,220),.35);} body:not(.paper) .cd-bar .dot{color:rgba(var(--lnc,238,232,220),.45);}
+    }
+
     .pfilters{display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 34px;font-family:'Outfit',sans-serif;}
     .pfilters button{background:transparent;border:.6px solid rgba(238,232,220,.45);padding:7px 11px 6px;font-family:inherit;font-size:9px;letter-spacing:2.4px;text-transform:uppercase;font-weight:400;color:rgba(238,232,220,.78);cursor:pointer;line-height:1.2;transition:border-color .4s ease,color .4s ease,background-color .4s ease;}
     .pfilters button:hover{border-color:#c9a45e;color:#e6cf9f;}
@@ -2595,6 +2605,9 @@ ReactDOM.createRoot(document.getElementById("root")).render(<App />);
 
       document.body.style.background = lerpColor(BG_NIGHT, BG_DAY, e);
       document.body.style.setProperty('--bgop', (0.18 + 0.22*e).toFixed(3));
+      { const R = document.documentElement.style, mx = (p, q) => p.map((v, i) => Math.round(v + (q[i] - v) * e)).join(',');
+        R.setProperty('--tx1', 'rgb(' + mx([244,238,227],[40,34,30]) + ')'); R.setProperty('--tx2', 'rgb(' + mx([221,211,194],[84,76,68]) + ')');
+        R.setProperty('--lnc', mx([238,232,220],[44,38,34])); R.setProperty('--cdbg', mx([8,10,20],[240,236,229])); R.setProperty('--cdtx', 'rgb(' + mx([238,232,220],[44,38,34]) + ')'); }
 
       const nav = document.querySelector('nav');
       if (nav) nav.style.removeProperty('background');
