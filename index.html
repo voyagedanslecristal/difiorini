@@ -156,6 +156,7 @@
     .cat-sec{margin:0 0 72px;}
     .cat-sec-h{border-bottom:.8px solid rgba(238,232,220,.55);padding-bottom:14px;margin-bottom:24px;}
     .cat-sec-h h3{font-family:'Outfit',sans-serif;font-weight:400;font-size:13px;letter-spacing:4px;text-transform:uppercase;color:#f4eee3;margin:0;}
+    .cat-thin{height:0;border-top:.5px solid rgba(238,232,220,.28);margin:34px 0;}
     .bi-head{margin:0 0 56px;max-width:720px;}
     .bi-head h3{font-family:'EB Garamond',serif;font-weight:400;font-size:34px;color:#f4eee3;margin:0 0 16px;letter-spacing:.01em;}
     .bi-head h3 i{font-size:26px;}
@@ -2228,7 +2229,7 @@ const CAT_INTRO = {
 };
 const AR_FIX = { "frieze-ad-spread.jpg": 1.543, "frieze-ad-page.jpg": 0.771, "lab-ill-airplane.png": 1.389, "lab-ill-basket.png": 1.777, "lab-ill-boat.png": 1.879, "lab-ill-crypt.png": 0.545, "lab-ill-facade.png": 0.768, "lab-ill-fertility.png": 1.079, "lab-ill-goddess.png": 0.712, "lab-ill-pagoda.png": 0.712, "lab-ill-palace.png": 1.132, "lab-ill-steps.png": 2.923, "lab-ill-worlds.png": 2.108, "tarot-00-mat.jpg": 0.536, "tarot-01-artisan.jpg": 0.536 };
 const CAT_SOURCES = {
-  "Film": [["Voyage through the Diamond Realm", "Chapters"], ["Diamond Cutting & Polishing Films", "Watch Films"], ["Voyage through the Diamond Realm", "Short Films"], ["ORIGIN Brand Identity", "Brand Identity", "videos"], ["The Panther Myth Film", "@video"]],
+  "Film": [["Voyage through the Diamond Realm", "Chapters"], ["Diamond Cutting & Polishing Films", "Watch Films"], ["Voyage through the Diamond Realm", "Short Films"], ["ORIGIN Brand Identity", "Brand Identity", "videos"], ["The Panther Myth Film", "@panther"]],
   "Editorial": [["Art Book on the Origins of Diamonds", "Book"], ["ORIGIN Brand Identity", "@book"], ["Art Book on the Origins of Diamonds", "Illustrations"], ["Mythological Labyrinth Metaverse", "Illustrations"], ["ORIGIN Brand Identity", "@keyvis"], ["ORIGIN Christmas Campaign", "View Campaign"], ["Voyage through the Diamond Realm", "Advertising"]],
   "Brand Identity": [["ORIGIN Brand Identity", "@origin"]],
   "Installation": [["Voyage through the Diamond Realm", "Installation"]],
@@ -2253,6 +2254,7 @@ function catMedia(cat) {
       ((p.mosaics || [])[0] || { items: [] }).items.filter(x => x.video).forEach(x => S(6, { still: true, video: x.video, poster: x.poster, ar: x.ar || 1.778 }));
       S(7, { src: "origin-01-valentine.jpg", ar: 0.6675 }); ["xmas-botswana.jpg", "xmas-namibia.jpg", "xmas-south-africa.jpg", "xmas-canada.jpg", "xmas-sierra-leone.jpg"].forEach(src => S(7, { src, ar: 0.728 }));
       return; }
+    if (key === "@panther") { ["panther-x01.jpg:1.392", "panther-x02.jpg:1.744", "panther-x03.jpg:2.860", "panther-x04.jpg:1.662", "panther-x06.jpg:2.179", "panther-x07.jpg:2.900", "panther-x08.jpg:2.900", "panther-x10.jpg:1.864", "panther-x12.jpg:2.743"].forEach(x => { const [src, ar] = x.split(":"); out.push({ still: true, yt: true, video: p.video, poster: src, ar: +ar, cap }); }); return; }
     if (key === "@labx") { [1, 2, 3, 4, 5, 6, 7].forEach(n => out.push({ still: true, video: "lab-clip-" + n + ".mp4", poster: "lab-clip-" + n + ".jpg", ar: 1.778, cap })); return; }
     if (key === "@brandbook") { ["origin-bb-cover.jpg", "origin-bb-pillars.jpg", "origin-bb-page.jpg"].forEach(src => out.push({ src, ar: 1.778, cap: "ORIGIN · Brand Book" })); return; }
     if (key === "@book") { [3, 5, 6, 10, 13, 14, 18, 23, 28, 33].forEach(n => out.push({ src: 'obook-c' + String(n).padStart(2, '0') + '.jpg', ar: 0.707, cap: 'ORIGIN · Book' })); return; }
@@ -2366,7 +2368,10 @@ function CategoryPage({ cat, onCat }) {
         ? <div style={fa(r, 2)}>{["Brand Film", "Motion Design", "Artistic Film"].map(sc => { const its = items.filter(it => filmSub(it) === sc); return its.length ? (
             <section key={sc} className="cat-sec">
               <div className="cat-sec-h"><h3>{tr(sc === "Brand Film" ? "Brand Stories" : sc)}</h3></div>
-              <div className="catwall"><Collage items={its} onOpen={open} film hero={sc === "Motion Design" ? /talking-gem/ : null} /></div>
+              {sc === "Artistic Film" ? <>
+                <div className="catwall"><Collage items={its.filter(it => !(it.cap || "").startsWith("The Panther"))} onOpen={open} film /></div>
+                {its.some(it => (it.cap || "").startsWith("The Panther")) && <><div className="cat-thin" /><div className="catwall"><Collage items={its.filter(it => (it.cap || "").startsWith("The Panther"))} onOpen={open} film /></div></>}
+              </> : <div className="catwall"><Collage items={its} onOpen={open} film hero={sc === "Motion Design" ? /talking-gem/ : null} /></div>}
             </section>) : null; })}</div>
         : cat === "Editorial"
         ? <div style={fa(r, 2)}>{[["Art Books", /^book-/], ["Brand Publications", /^obook-/], ["Illustration", /^lab-ill-/], ["Visual Art", /^visual-/], ["Key Visuals", /^(origin-|xmas-|frieze-ad)/]].map(([h, re]) => { const its = items.filter(it => re.test(it.src || it.poster || "")); return its.length ? (
