@@ -48,6 +48,9 @@
     .wgrow.g-flowers{display:block;}
     .wgrow.g-flowers canvas{display:block;width:100vw;height:auto;max-height:30vh;object-fit:contain;object-position:bottom;opacity:0;transform:translateY(5vh);filter:saturate(.95);transition:opacity 1.8s cubic-bezier(.4,0,.2,1),transform 2.2s cubic-bezier(.2,.7,.2,1);}
     .wgrow.g-flowers.on canvas{opacity:1;transform:none;}
+    .wgrow.g-dali{justify-content:flex-start;padding-left:2vw;}
+    .wgrow.g-dali canvas{display:block;height:34vh;width:auto;opacity:0;transform:translateY(3vh);filter:drop-shadow(0 8px 18px rgba(40,30,15,.14));transition:opacity 1.6s cubic-bezier(.4,0,.2,1),transform 2s cubic-bezier(.2,.7,.2,1);}
+    .wgrow.g-dali.on canvas{opacity:.92;transform:none;}
     .wgrow.g-tree{justify-content:flex-start;padding-left:1.5vw;}
     .wgrow.g-tree img{height:52vh;width:auto;filter:drop-shadow(0 8px 18px rgba(40,30,15,.16));}
     @media (max-width:760px){.wgrow{display:none;}}
@@ -247,7 +250,8 @@
       .pv-A .proj-item{transition:transform 1.1s cubic-bezier(.22,.61,.36,1),background-color 1.1s ease,box-shadow 1.1s ease,border-color .6s ease;}
       .pv-A .proj-item:hover,.pv-A .proj-item:hover + .proj-item{border-top-color:transparent;}
     }
-    #cur{position:fixed;top:0;left:0;pointer-events:none;z-index:2147483647;transform:translate(-50%,-50%);mix-blend-mode:difference;}
+    #cur{position:fixed;top:0;left:0;pointer-events:none;z-index:2147483647;transform:translate(-50%,-50%);mix-blend-mode:difference;transition:transform .35s cubic-bezier(.22,.61,.36,1);}
+    #cur.lnk{transform:translate(-50%,-50%) scale(1.4);}
     #cur #cp{stroke:#fff!important;}
     #cur #cp[fill]:not([fill='none']){fill:#fff!important;}
     .glass-nav{background:rgba(5,8,18,0.22)!important;backdrop-filter:blur(20px)!important;-webkit-backdrop-filter:blur(20px)!important;border-bottom:1px solid rgba(255,255,255,0.04)!important;z-index:1000!important;}
@@ -2147,7 +2151,7 @@ function ReadCursor() {
   return <div ref={ref} className="read-cursor"></div>;
 }
 
-function AlphaVideo({ src, on }) {
+function AlphaVideo({ src, on, edge }) {
   const cv = React.useRef(null), vd = React.useRef(null);
   useEffect(() => {
     const c = cv.current, v = vd.current; if (!c || !v) return;
@@ -2155,7 +2159,7 @@ function AlphaVideo({ src, on }) {
     const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
     const pr = gl.createProgram();
     gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p;varying vec2 u;void main(){u=vec2((p.x+1.)/2.,(1.-p.y)/2.);gl_Position=vec4(p,0.,1.);}'));
-    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, 'precision mediump float;varying vec2 u;uniform sampler2D t;void main(){vec3 c=texture2D(t,vec2(u.x,u.y*.5)).rgb;float a=texture2D(t,vec2(u.x,.5+u.y*.5)).r;a=smoothstep(.32,.92,a);a*=smoothstep(.0,.16,u.x)*smoothstep(1.,.96,u.x);gl_FragColor=vec4(c*a,a);}'));
+    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, 'precision mediump float;varying vec2 u;uniform sampler2D t;void main(){vec3 c=texture2D(t,vec2(u.x,u.y*.5)).rgb;float a=texture2D(t,vec2(u.x,.5+u.y*.5)).r;a=smoothstep(.32,.92,a);' + (edge ? 'a*=smoothstep(.0,.16,u.x)*smoothstep(1.,.96,u.x);' : '') + 'gl_FragColor=vec4(c*a,a);}'));
     gl.linkProgram(pr); gl.useProgram(pr);
     const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
     const l = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
@@ -2214,7 +2218,8 @@ function TextsEssays() {
       {active && <ArticleModal article={active} onClose={() => setActive(null)} />}
       <ReadCursor />
       {TEXTS.filter(a => a.grow).map(a => a.grow.includes("rousseau")
-        ? <div key={a.grow} className={"wgrow g-flowers" + (grow.on && grow.src === a.grow ? " on" : "")}><AlphaVideo src="fleurs-rousseau.mp4" on={grow.on && grow.src === a.grow} /></div>
+        ? <div key={a.grow} className={"wgrow g-flowers" + (grow.on && grow.src === a.grow ? " on" : "")}><AlphaVideo edge src="fleurs-rousseau.mp4" on={grow.on && grow.src === a.grow} /></div>
+        : a.grow.includes("dali") ? <div key={a.grow} className={"wgrow g-dali" + (grow.on && grow.src === a.grow ? " on" : "")}><AlphaVideo src="dali-montre.mp4" on={grow.on && grow.src === a.grow} /></div>
         : <div key={a.grow} className={"wgrow g-tree" + (grow.on && grow.src === a.grow ? " on" : "")}><img src={a.grow} alt="" /></div>)}
       <div style={fa(r, 0)}>
         <h2 className="whead" style={{ fontFamily: "'EB Garamond',serif", fontSize: "44px", fontWeight: 400, color: "#2c2622", margin: "0 0 48px", fontStyle: "italic" }}>{tr("Writing")}</h2>
@@ -2500,6 +2505,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(<App />);
         if(e.target.closest('a,button,nav span,[onclick]')){
           cp.setAttribute('fill',col);
         }
+        cur.classList.toggle('lnk', !!e.target.closest('a,button,nav span,[onclick],.wcard,.cl-media,.proj-item img,.vm-ch'));
       });
       document.addEventListener('mouseout', function(e){
         if(e.target.closest('a,button,nav span,[onclick]')){
