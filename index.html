@@ -2229,7 +2229,8 @@ function catMedia(cat) {
     mz.items.forEach(it => {
       if (only === 'videos' && !it.video) return;
       if (it.video && cat === "Film" && /origin-antwerp/.test(it.video)) return;
-      if (it.video && out.some(o => o.video === it.video)) return;
+      if (it.video && /voyage-ch\d/.test(it.video)) { [0, 1, 2].forEach(k => out.push({ still: true, video: it.video, poster: it.poster, start: (it.start || 0) + k * 37, pos: ['0%', '50%', '100%'][k], ar: 1.684, panel: k, cap: cap + (it.label ? ' · ' + it.label : '') })); return; }
+      if (it.video && !it.panel && out.some(o => o.video === it.video && o.panel === undefined)) return;
       if (it.video) out.push({ still: true, video: it.video, poster: it.poster, start: it.start, ar: it.ar || 1.778, cap: cap + (it.label ? ' · ' + it.label : '') });
       else out.push({ src: it.src, full: it.full, ar: it.ar || AR_FIX[it.src] || 1.3, cap });
     });
@@ -2252,7 +2253,7 @@ function Collage({ items, onOpen, film, hero }) {
   useEffect(() => { const f = () => ref.current && setW(ref.current.clientWidth); f(); window.addEventListener('resize', f); return () => window.removeEventListener('resize', f); }, []);
   const mobile = typeof window !== 'undefined' && window.innerWidth < 760;
   const GAP = mobile ? 6 : 10;
-  const sorted = React.useMemo(() => { const x = items.slice().sort((a, b) => hueOf(a) - hueOf(b)); const pi = x.findIndex(it => /cp-antwerp/.test(it.video || '')); if (pi > 0) x.unshift(x.splice(pi, 1)[0]); const ch = x.filter(it => /voyage-ch\d/.test(it.video || '')).sort((a, b) => a.video.localeCompare(b.video)); if (ch.length) return ch.concat(x.filter(it => !ch.includes(it))); const lb = x.filter(it => /lab-ill-/.test(it.src || '')); return lb.length ? lb.concat(x.filter(it => !lb.includes(it))) : x; }, [items]);
+  const sorted = React.useMemo(() => { const x = items.slice().sort((a, b) => hueOf(a) - hueOf(b)); const pi = x.findIndex(it => /cp-antwerp/.test(it.video || '')); if (pi > 0) x.unshift(x.splice(pi, 1)[0]); const ch = x.filter(it => /voyage-ch\d/.test(it.video || '')); if (ch.length) { const byC = {}; ch.forEach(it => { const n = it.video.match(/ch(\d)/)[1]; (byC[n] = byC[n] || []).push(it); }); const keys = Object.keys(byC).sort(); const seq = []; for (let r = 0; r < 3; r++) keys.forEach((n, j) => { const arr = byC[n].sort((a, b) => a.panel - b.panel); const it = arr[(j + r) % arr.length]; if (it && !seq.includes(it)) seq.push(it); }); ch.forEach(it => { if (!seq.includes(it)) seq.push(it); }); const rest = x.filter(it => !ch.includes(it)); const outS = []; let a = 0, b = 0; while (a < seq.length || b < rest.length) { if (a < seq.length) outS.push(seq[a++]); if (a < seq.length) outS.push(seq[a++]); if (b < rest.length) outS.push(rest[b++]); } return outS; } const lb = x.filter(it => /lab-ill-/.test(it.src || '')); return lb.length ? lb.concat(x.filter(it => !lb.includes(it))) : x; }, [items]);
   const HS = mobile ? [200, 130, 170, 120] : [340, 190, 260, 170, 300, 210];
   const rows = [];
   if (W && film) {
@@ -2271,8 +2272,8 @@ function Collage({ items, onOpen, film, hero }) {
   const tile = (it, i, w, hh) => (
             <div key={i} onClick={() => onOpen(it)} className={"cl-media" + (/lab-ill-/.test(it.src || "") ? " paper" : "")} onMouseEnter={e => { const me = e.currentTarget.querySelector('video'); document.querySelectorAll('.catwall .cl-media video').forEach(v => { if (v === me) v.play().catch(() => {}); else v.pause(); }); }} style={{ width: w + 'px', height: hh ? hh + 'px' : undefined, flex: '0 0 auto', position: 'relative', cursor: 'pointer' }}>
               <div className="cl-in">
-              {it.video && !it.still ? <video src={it.video} poster={it.poster} muted loop autoPlay playsInline preload="metadata" /> : <img src={it.still ? it.poster : it.src} loading="lazy" alt="" />}
-              {it.still && !it.yt && <video className="hv" src={it.video + (it.start ? "#t=" + it.start : "")} poster={it.poster} muted loop autoPlay playsInline preload="metadata" />}
+              {it.video && !it.still ? <video src={it.video} poster={it.poster} muted loop autoPlay playsInline preload="metadata" /> : <img src={it.still ? it.poster : it.src} loading="lazy" alt="" style={it.pos ? { objectPosition: it.pos + ' 50%' } : undefined} />}
+              {it.still && !it.yt && <video className="hv" style={it.pos ? { objectPosition: it.pos + ' 50%' } : undefined} src={it.video + (it.start ? "#t=" + it.start : "")} poster={it.poster} muted loop autoPlay playsInline preload="metadata" />}
               </div>
               {it.cap && <span className="jr-cap">{it.cap}</span>}
               {it.video && <span className="mz-label" style={{ position: 'absolute', right: '10px', bottom: '8px' }}><PlayIcon /></span>}
