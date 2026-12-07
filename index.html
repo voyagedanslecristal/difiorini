@@ -2225,7 +2225,7 @@ function catMedia(cat) {
   (CAT_SOURCES[cat] || []).forEach(([title, key, only]) => {
     const p = CREATIVE_WORKS.find(w => w.title === title); if (!p) return;
     const cap = p.title;
-    if (key === "@video") { const m = (p.video || '').match(/(?:v=|youtu\.be\/)([\w-]{11})/); if (m) out.push({ still: true, video: p.video, poster: 'https://i.ytimg.com/vi/' + m[1] + '/maxresdefault.jpg', ar: p.title.startsWith('Voyage') ? 3.9 : 1.778, cap, yt: true }); return; }
+    if (key === "@video") { const m = (p.video || '').match(/(?:v=|youtu\.be\/)([\w-]{11})/); if (m) out.push({ still: true, video: p.video, poster: p.title.startsWith('The Panther') ? 'panther-01.jpg' : 'https://i.ytimg.com/vi/' + m[1] + '/maxresdefault.jpg', ar: p.title.startsWith('Voyage') ? 3.9 : 1.778, cap, yt: true }); return; }
     if (key === "@keyvis") { ((p.mosaics || [])[0] || { items: [] }).items.forEach(it => { if (!it.video && /\.jpg$/.test(it.src || "")) out.push({ src: it.src, ar: it.ar || 1, cap: "ORIGIN · Campaign" }); }); return; }
     if (key === "@origin") {
       const S = (sec, o) => out.push({ ...o, sec, cap: "ORIGIN by De Beers Group" });
