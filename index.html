@@ -120,6 +120,9 @@
     .catwall div:hover > .jr-cap{opacity:1;}
     .catwall img{filter:none!important;}
     .jr-cap{display:none;} .catwall .jr-cap{display:block;}
+    .collage .cl-media img,.collage .cl-media video{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.22,.61,.36,1);}
+    .collage .cl-media:hover img,.collage .cl-media:hover video{transform:scale(1.04);}
+    .catwall .cl-media:hover .jr-cap{opacity:1;}
     .pfilters{display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 34px;font-family:'Outfit',sans-serif;}
     .pfilters button{background:transparent;border:.6px solid rgba(238,232,220,.45);padding:7px 11px 6px;font-family:inherit;font-size:9px;letter-spacing:2.4px;text-transform:uppercase;font-weight:400;color:rgba(238,232,220,.78);cursor:pointer;line-height:1.2;transition:border-color .4s ease,color .4s ease,background-color .4s ease;}
     .pfilters button:hover{border-color:#c9a45e;color:#e6cf9f;}
@@ -511,6 +514,10 @@ const I18N = { fr: {
 "Creative Direction": "Direction créative",
 "Illustrations": "Illustrations",
 "All": "Tout",
+"All Films": "Tous les films",
+"Artistic Film": "Film d'auteur",
+"Motion Design": "Motion design",
+"Brand Film": "Film de marque",
 "All Works": "Tous les projets",
 "Every film, trailer and reel across the projects, gathered on a single wall.": "Tous les films, bandes-annonces et formats courts des projets, réunis sur un même mur.",
 "Books, brand books, illustrations and printed objects, conceived and written from the first page to the last.": "Livres, brand books, illustrations et objets imprimés, conçus et écrits de la première à la dernière page.",
@@ -786,6 +793,10 @@ const I18N = { fr: {
 "Creative Direction": "Direzione creativa",
 "Illustrations": "Illustrazioni",
 "All": "Tutto",
+"All Films": "Tutti i film",
+"Artistic Film": "Film d'autore",
+"Motion Design": "Motion design",
+"Brand Film": "Film di marca",
 "All Works": "Tutti i progetti",
 "Film": "Film",
 "Editorial": "Editoriale",
@@ -1052,6 +1063,10 @@ const I18N = { fr: {
 "Creative Direction": "创意指导",
 "Illustrations": "插画",
 "All": "全部",
+"All Films": "全部影片",
+"Artistic Film": "艺术影片",
+"Motion Design": "动态设计",
+"Brand Film": "品牌影片",
 "All Works": "全部作品",
 "Film": "影片",
 "Editorial": "出版",
@@ -2144,13 +2159,54 @@ function catMedia(cat) {
   });
   return out;
 }
+const HUE = {"ukiyo-02-conferenciers.jpg":424,"panther-08.jpg":493,"deck-c3.jpg":199,"visual-13.jpg":27,"banner-cutting.jpg":21,"book-09-ice.jpg":433,"origin-02-acacia.jpg":23,"book-01-slipcase.jpg":440,"tarot-00-mat.jpg":415,"visual-08.jpg":463,"visual-05.jpg":479,"press-05-india-art-fair-thumb.jpg":483,"ill-10-floating-island.jpg":403,"origin-poster-mtm-a.jpg":9,"origin-brochure-18.jpg":23,"obook-p28.jpg":406,"obook-p06.jpg":446,"tarot-01-artisan.jpg":41,"tarot-research-02.jpg":36,"writing-dali.jpg":23,"ill-12-platform.jpg":402,"deck-d3.jpg":466,"book-02-spine.jpg":435,"writing-magicien.jpg":42,"origin-14-river.jpg":31,"panther-06.jpg":495,"press-03-de-beers-group.jpg":427,"panther-01.jpg":12,"book-07-geology.jpg":435,"banner-dali.jpg":463,"writing-panthere.jpg":42,"writing-chichu.jpg":454,"press-02-only-natural-diamonds.jpg":30,"writing-naoshima-turrell.jpg":223,"world-03-pavilion.jpg":204,"origin-brochure-21.jpg":36,"banner-cosmogony.jpg":464,"origin-16-rough.jpg":23,"tarot-research-04.jpg":34,"world-02-blossom-tree.jpg":222,"origin-brochure-15.jpg":413,"panther-07.jpg":495,"banner-origin.jpg":28,"origin-brochure-06.jpg":424,"origin-06-app-canada.jpg":222,"origin-poster-sym-b-text.jpg":32,"ill-03-love.jpg":404,"writing-panthere-hd.jpg":67,"tarot-research-09.jpg":35,"banner-diamond-realm.jpg":457,"install-04-canyon.jpg":466,"origin-bb-page.jpg":27,"origin-poster-antwerp.jpg":465,"book-08-fluorescence.jpg":437,"visual-09.jpg":211,"panther-04.jpg":304,"ill-13-pagoda.jpg":409,"ill-11-palace.jpg":407,"deck-b4.jpg":432,"panther-12.jpg":495,"frieze-ad-page.jpg":30,"ill-06-main-room.jpg":452,"install-05-entrance.jpg":29,"deck-b1.jpg":436,"frieze-reel-5.jpg":211,"origin-poster-mtm-b.jpg":6,"visual-02.jpg":360,"origin-15-hands.jpg":32,"origin-brochure-20.jpg":423,"cp-namibia.jpg":19,"origin-brochure-23.jpg":25,"deck-c5.jpg":28,"deck-a4.jpg":23,"obook-p14.jpg":209,"visual-06.jpg":455,"visual-04.jpg":492,"frieze-reel-1.jpg":459,"frieze-ad-spread.jpg":36,"cp-south-africa.jpg":25,"writing-beaute-hd.jpg":32,"origin-12-rocks.jpg":32,"frieze-trailer-4.jpg":447,"cp-antwerp.jpg":446,"frieze-reel-4.jpg":272,"deck-b5.jpg":25,"banner-panther.jpg":31,"intro-desktop.jpg":432,"frieze-trailer-2.jpg":456,"press-01-art-newspaper.jpg":418,"visual-07.jpg":446,"world-10-bridge.jpg":458,"deck-b2.jpg":447,"banner-tarot.jpg":34,"visual-14.jpg":438,"visual-03.jpg":360,"origin-bb-cover.jpg":16,"writing-radeau.jpg":28,"writing-basquiat.jpg":210,"obook-p23.jpg":418,"origin-19-app-south-africa.jpg":26,"origin-13-sand.jpg":28,"banner-ukiyo.jpg":426,"obook-p18.jpg":329,"tarot-research-07.jpg":30,"visual-12.jpg":476,"origin-04-app-botswana.jpg":27,"deck-d5.jpg":441,"panther-05.jpg":492,"deck-d1.jpg":404,"visual-01.jpg":4,"ill-02-global.jpg":402,"panther-11.jpg":494,"origin-brochure-02.jpg":420,"cp-india.jpg":20,"tarot-research-01.jpg":44,"panther-09.jpg":196,"origin-poster-sym-a.jpg":51,"obook-p03.jpg":421,"world-00-rabbit.jpg":465,"panther-02.jpg":336,"ill-04-garden-sketch.jpg":402,"origin-brochure-05.jpg":424,"book-06-chapter.jpg":444,"deck-c2.jpg":457,"origin-18-app-namibia.jpg":20,"ill-05-sketch-steps.jpg":402,"origin-08-princess.jpg":495,"deck-d2.jpg":456,"install-06-ice-room.jpg":199,"install-01-fire.jpg":3,"ill-01-title.jpg":407,"writing-power-of-myths.jpg":480,"origin-brochure-08.jpg":445,"deck-c1.jpg":3,"banner-boad.jpg":487,"book-10-myth.jpg":447,"writing-ars-electronica.jpg":443,"world-11-globe.jpg":463,"deck-a1.jpg":488,"origin-br-cover.jpg":20,"obook-p10.jpg":435,"world-09-torii.jpg":468,"origin-20-seabed.jpg":206,"frieze-trailer-3.jpg":29,"origin-10-ice.jpg":441,"origin-brochure-04.jpg":434,"press-05-india-art-fair.jpg":482,"install-02-river.jpg":473,"origin-brochure-09.jpg":37,"world-07-white-tree.jpg":437,"book-04-covers.jpg":440,"panther-03.jpg":491,"tarot-research-08.jpg":439,"visual-11.jpg":481,"frieze-reel-3.jpg":29,"origin-br-character.jpg":412,"origin-brochure-13.jpg":412,"origin-17-round.jpg":490,"deck-a2.jpg":41,"writing-naoshima-monet.jpg":421,"obook-p33.jpg":23,"cp-botswana.jpg":458,"tarot-research-05.jpg":37,"ill-09-beauty.jpg":404,"banner-labyrinth.jpg":495,"origin-brochure-01.jpg":20,"deck-a5.jpg":437,"world-05-moon.jpg":477,"frieze-reel-2.jpg":22,"ukiyo-03-origata.jpg":24,"origin-poster-mtm-c.jpg":3,"deck-d4.jpg":408,"book-11-river.jpg":444,"panther-10.jpg":314,"world-08-ruins.jpg":473,"origin-brochure-03.jpg":418,"banner-adif.jpg":465,"deck-b3.jpg":404,"writing-rock-crystal.jpg":440,"world-04-grove.jpg":471,"pollock.jpg":34,"intro-hands.jpg":29,"world-06-archipelago.jpg":208,"frieze-trailer-1.jpg":297,"frieze-trailer-5.jpg":251,"ill-14-fertility.jpg":407,"install-03-forest.jpg":160,"writing-beaute.jpg":42,"origin-poster-talking-gem.jpg":21,"origin-brochure-12.jpg":426,"ill-07-second-step.jpg":452,"banner-lhc.jpg":64,"origin-11-dune.jpg":28,"tarot-research-06.jpg":38,"origin-brochure-16.jpg":37,"origin-br-rough.jpg":492,"visual-10.jpg":458,"origin-poster-sym-b.jpg":68,"writing-magicien-hd.jpg":32,"origin-brochure-14.jpg":422,"origin-brochure-17.jpg":37,"origin-07-crystal.jpg":197,"deck-c4.jpg":412,"origin-03-pear.jpg":495,"ukiyo-04-invitation.jpg":411,"origin-05-radiant.jpg":495,"bg.jpg":26,"writing-bruegel.jpg":33,"install-07-falls.jpg":457,"world-01-island-moon.jpg":211,"tarot-research-03.jpg":415,"origin-poster-bespoke.jpg":6,"origin-09-rock.jpg":471,"obook-p05.jpg":422,"origin-brochure-11.jpg":449,"writing-naoshima-demaria.jpg":495,"origin-bb-pillars.jpg":410,"book-03-ribbon.jpg":435,"origin-brochure-19.jpg":425,"origin-01-valentine.jpg":17,"ukiyo-01-programme.jpg":18,"intro-mobile.jpg":437,"deck-a3.jpg":466,"press-04-perfect.jpg":417,"frieze-trailer-6.jpg":218,"origin-brochure-22.jpg":405,"book-05-covers-detail.jpg":439,"ill-08-crypt.jpg":401,"origin-poster-craftsmanship.jpg":32,"origin-brochure-07.jpg":24,"obook-p13.jpg":455,"banner-ars.jpg":19,"origin-brochure-10.jpg":492,"lab-ill-goddess.png":489,"logo-mediobanca.png":407,"lab-ill-crypt.png":489,"lab-ill-fertility.png":489,"lab-ill-boat.png":489,"lab-ill-pagoda.png":489,"origin-logo.png":500,"lab-ill-steps.png":489,"logo-mccann.png":430,"lab-ill-airplane.png":489,"lab-ill-worlds.png":489,"lab-ill-basket.png":489,"lab-ill-palace.png":489,"lab-ill-facade.png":489,"origin-08-princess.webp":477,"origin-04-app-botswana.webp":27,"grow-rousseau.webp":92,"origin-17-round.webp":484,"grow-dali.webp":40,"cut-chichu.webp":453,"origin-03-pear.webp":490,"cut-crystal.webp":471,"cut-basquiat.webp":494,"origin-05-radiant.webp":479,"cut-radeau.webp":30,"origin-06-app-canada.webp":221,"origin-19-app-south-africa.webp":27,"cut-myths.webp":464,"grow-r-bud2.webp":52,"cut-bruegel.webp":43,"cut-dali.webp":17,"grow-r-bud1.webp":60,"cut-pollock.webp":34,"origin-18-app-namibia.webp":20,"grow-r-leaf.webp":106};
+const FILM_SUBS = ["All Films", "Artistic Film", "Motion Design", "Brand Film"];
+function filmSub(it) {
+  const f = (it.video || it.src || '') + ' ' + (it.poster || '');
+  if (/frieze-reel|origin-(sym|mtm)/.test(f)) return "Motion Design";
+  if (/cp-|origin-(antwerp|talking|craft)/.test(f)) return "Brand Film";
+  return "Artistic Film";
+}
+function hueOf(it) { const k = (it.poster || it.src || '').split('/').pop(); return HUE[k] !== undefined ? HUE[k] : 30; }
+function Collage({ items, onOpen }) {
+  const ref = React.useRef(null);
+  const [W, setW] = useState(0);
+  useEffect(() => { const f = () => ref.current && setW(ref.current.clientWidth); f(); window.addEventListener('resize', f); return () => window.removeEventListener('resize', f); }, []);
+  const mobile = typeof window !== 'undefined' && window.innerWidth < 760;
+  const GAP = mobile ? 6 : 10;
+  const sorted = React.useMemo(() => items.slice().sort((a, b) => hueOf(a) - hueOf(b)), [items]);
+  const HS = mobile ? [200, 130, 170, 120] : [340, 190, 260, 170, 300, 210];
+  const rows = [];
+  if (W) { let row = [], k = 0, acc = 0;
+    sorted.forEach(it => { const ar = it.ar || 1.5; row.push(it); acc += ar; const h = HS[k % HS.length]; if (acc * h + GAP * (row.length - 1) >= W) { rows.push(row); row = []; acc = 0; k++; } });
+    if (row.length) rows.push(row); }
+  return (
+    <div ref={ref} className="collage" style={{ display: 'flex', flexDirection: 'column', gap: GAP + 'px' }}>
+      {W > 0 && rows.map((row, ri) => { const sum = row.reduce((a, it) => a + (it.ar || 1.5), 0); const last = ri === rows.length - 1;
+        let h = (W - GAP * (row.length - 1)) / sum; if (last) h = Math.min(h, HS[ri % HS.length]);
+        return (
+        <div key={ri} style={{ display: 'flex', gap: GAP + 'px', height: h + 'px' }}>
+          {row.map((it, i) => (
+            <div key={i} onClick={() => onOpen(it)} className="cl-media" style={{ width: h * (it.ar || 1.5) + 'px', flex: '0 0 auto', position: 'relative', overflow: 'hidden', cursor: 'pointer' }}>
+              {it.video && !it.still ? <video src={it.video} poster={it.poster} muted loop autoPlay playsInline preload="metadata" /> : <img src={it.still ? it.poster : it.src} loading="lazy" alt="" />}
+              {it.cap && <span className="jr-cap">{it.cap}</span>}
+              {it.video && <span className="mz-label" style={{ position: 'absolute', right: '10px', bottom: '8px' }}><PlayIcon /></span>}
+            </div>))}
+        </div>); })}
+    </div>
+  );
+}
+
 function CategoryPage({ cat, onCat }) {
   const tr = useT();
   const r = useReveal(3, 90);
   const items = React.useMemo(() => catMedia(cat), [cat]);
+  const [sub, setSub] = useState("All Films");
+  useEffect(() => setSub("All Films"), [cat]);
+  const shown = cat === "Film" && sub !== "All Films" ? items.filter(it => filmSub(it) === sub) : items;
   const [vid, setVid] = useState(null);
   const [gal, setGal] = useState(null);
-  const imgs = items.filter(i => !i.video);
+  const imgs = shown.filter(i => !i.video);
   const open = it => { if (it.video) setVid(it); else setGal(imgs.indexOf(it)); };
   return (
     <div className="page-wrap catpage" style={{ maxWidth: "1180px", margin: "72px auto 0", padding: "80px 32px 120px" }}>
@@ -2159,8 +2215,10 @@ function CategoryPage({ cat, onCat }) {
         <h2 style={{ fontStyle: "italic", fontSize: "64px" }}>{tr(cat)}</h2>
         <p>{tr(CAT_INTRO[cat])}</p>
       </div>
-      <div className="pfilters" style={fa(r, 1)}>{FILTERS.map(x => <button key={x} className={x === cat ? "on" : ""} onClick={() => onCat(x)}>{tr(FILTER_LABEL[x])}</button>)}</div>
-      <div className="catwall" style={fa(r, 2)}><JustifiedRows items={items} cols={6} onOpen={open} /></div>
+      {cat === "Film"
+        ? <div className="pfilters" style={fa(r, 1)}>{FILM_SUBS.map(x => <button key={x} className={x === sub ? "on" : ""} onClick={() => setSub(x)}>{tr(x)}</button>)}</div>
+        : <div className="pfilters" style={fa(r, 1)}>{FILTERS.map(x => <button key={x} className={x === cat ? "on" : ""} onClick={() => onCat(x)}>{tr(FILTER_LABEL[x])}</button>)}</div>}
+      <div className="catwall" style={fa(r, 2)}><Collage key={cat + sub} items={shown} onOpen={open} /></div>
       {vid && <VideoModal url={vid.video} ratio={vid.yt ? '16 / 9' : (vid.ar < 1 ? '9 / 16' : '16 / 9')} label={vid.cap} onClose={() => setVid(null)} />}
       {gal !== null && <Gallery images={imgs.map(i => i.full || i.src)} label={tr(cat)} start={gal} onClose={() => setGal(null)} />}
     </div>
