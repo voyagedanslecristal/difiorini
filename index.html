@@ -2208,10 +2208,10 @@ const CAT_INTRO = {
   "Installation": "Spaces conceived as immersive narratives, where film, light and scenography meet.",
   "Digital Worlds": "Open worlds and narrative universes built as places to wander, read and discover."
 };
-const AR_FIX = { "lab-ill-airplane.png": 1.389, "lab-ill-basket.png": 1.777, "lab-ill-boat.png": 1.879, "lab-ill-crypt.png": 0.545, "lab-ill-facade.png": 0.768, "lab-ill-fertility.png": 1.079, "lab-ill-goddess.png": 0.712, "lab-ill-pagoda.png": 0.712, "lab-ill-palace.png": 1.132, "lab-ill-steps.png": 2.923, "lab-ill-worlds.png": 2.108, "tarot-00-mat.jpg": 0.536, "tarot-01-artisan.jpg": 0.536 };
+const AR_FIX = { "frieze-ad-spread.jpg": 1.543, "frieze-ad-page.jpg": 0.771, "lab-ill-airplane.png": 1.389, "lab-ill-basket.png": 1.777, "lab-ill-boat.png": 1.879, "lab-ill-crypt.png": 0.545, "lab-ill-facade.png": 0.768, "lab-ill-fertility.png": 1.079, "lab-ill-goddess.png": 0.712, "lab-ill-pagoda.png": 0.712, "lab-ill-palace.png": 1.132, "lab-ill-steps.png": 2.923, "lab-ill-worlds.png": 2.108, "tarot-00-mat.jpg": 0.536, "tarot-01-artisan.jpg": 0.536 };
 const CAT_SOURCES = {
   "Film": [["Voyage through the Diamond Realm", "Chapters"], ["Diamond Cutting & Polishing Films", "Watch Films"], ["Voyage through the Diamond Realm", "Short Films"], ["ORIGIN Brand Identity", "Brand Identity", "videos"], ["The Panther Myth Film", "@video"]],
-  "Editorial": [["Art Book on the Origins of Diamonds", "Book"], ["ORIGIN Brand Identity", "@book"], ["Art Book on the Origins of Diamonds", "Illustrations"]],
+  "Editorial": [["Art Book on the Origins of Diamonds", "Book"], ["ORIGIN Brand Identity", "@book"], ["Art Book on the Origins of Diamonds", "Illustrations"], ["ORIGIN Brand Identity", "@keyvis"], ["ORIGIN Christmas Campaign", "View Campaign"], ["Voyage through the Diamond Realm", "Advertising"]],
   "Brand Identity": [["ORIGIN Brand Identity", "Brand Identity"], ["ORIGIN Brand Identity", "@brandbook"]],
   "Installation": [["Voyage through the Diamond Realm", "Installation"]],
   "Digital Worlds": [["Mythological Labyrinth Metaverse", "@labx"], ["Mythological Labyrinth Metaverse", "Illustrations"], ["Living Heritage Cosmogony", "View World"]]
@@ -2223,6 +2223,7 @@ function catMedia(cat) {
     const p = CREATIVE_WORKS.find(w => w.title === title); if (!p) return;
     const cap = p.title;
     if (key === "@video") { const m = (p.video || '').match(/(?:v=|youtu\.be\/)([\w-]{11})/); if (m) out.push({ still: true, video: p.video, poster: 'https://i.ytimg.com/vi/' + m[1] + '/maxresdefault.jpg', ar: p.title.startsWith('Voyage') ? 3.9 : 1.778, cap, yt: true }); return; }
+    if (key === "@keyvis") { ((p.mosaics || [])[0] || { items: [] }).items.forEach(it => { if (!it.video && /\.jpg$/.test(it.src || "")) out.push({ src: it.src, ar: it.ar || 1, cap: "ORIGIN · Campaign" }); }); return; }
     if (key === "@labx") { [5, 15, 26, 35, 42, 47, 54, 64].forEach(t => out.push({ still: true, lazy: true, shot: true, video: "labyrinth-teaser-2.mp4", poster: "lab-x-" + t + ".jpg", start: t, ar: 1.778, cap })); return; }
     if (key === "@brandbook") { ["origin-bb-cover.jpg", "origin-bb-pillars.jpg", "origin-bb-page.jpg"].forEach(src => out.push({ src, ar: 1.778, cap: "ORIGIN · Brand Book" })); return; }
     if (key === "@book") { [3, 5, 6, 10, 13, 14, 18, 23, 28, 33].forEach(n => out.push({ src: 'obook-c' + String(n).padStart(2, '0') + '.jpg', ar: 0.707, cap: 'ORIGIN · Book' })); return; }
@@ -2264,9 +2265,11 @@ function Collage({ items, onOpen, film, hero }) {
     let pool = sorted.slice(), row = [], acc = 0, k = 0;
     const nat = (r, a) => (W - GAP * (r.length - 1)) / a;
     if (hero) { const hi = pool.findIndex(it => hero.test(it.video || '')); if (hi >= 0) { const H0 = pool.splice(hi, 1)[0]; const side = pool.filter(it => (it.ar || 1.5) < 1).slice(0, 2); pool = pool.filter(it => !side.includes(it)); rows.push([H0, ...side]); k++; } }
+    const hasShots = pool.some(it => it.shot && /voyage-ch/.test(it.video || '')); const feat = hasShots ? pool.filter(it => !it.shot) : []; pool = pool.filter(it => !feat.includes(it));
     const wides = pool.filter(it => (it.ar || 1.5) > 3); pool = pool.filter(it => !wides.includes(it)); const base = rows.length;
     pool.forEach(it => { const ar = it.ar || 1.5; row.push(it); acc += ar; if (nat(row, acc) <= TS[k % TS.length]) { rows.push(row); row = []; acc = 0; k++; } });
     if (row.length) { const prev = rows[rows.length - 1]; const h = nat(row, acc); if (h > TS[k % TS.length] * 1.45 && prev && !(prev.length === 1 && (prev[0].ar || 1.5) > 3) && !(hero && rows.length === 1)) rows[rows.length - 1] = prev.concat(row); else rows.push(row); }
+    if (feat.length) { const tall = feat.filter(it => (it.ar || 1.5) < 1), flat = feat.filter(it => (it.ar || 1.5) >= 1); const frows = []; let flip = 0; while (tall.length || flat.length) { const g = flip % 2 === 0 ? [tall.shift(), flat.shift(), tall.shift()] : [flat.shift(), tall.shift(), flat.shift()]; const gg = g.filter(Boolean); if (gg.length === 1 && frows.length) frows[frows.length - 1].push(gg[0]); else if (gg.length) frows.push(gg); flip++; } const norm = rows.splice(base); const out = []; let fi = 0; norm.forEach((r, i) => { out.push(r); if (i % 2 === 1 && fi < frows.length) out.push(frows[fi++]); }); while (fi < frows.length) out.push(frows[fi++]); rows.push(...out); }
     if (wides.length) { const norm = rows.splice(base); const out = []; const m = Math.max(wides.length, norm.length); for (let i = 0; i < m; i++) { if (wides[i]) out.push([wides[i]]); if (norm[i]) out.push(norm[i]); } rows.push(...out); }
   }
   else if (W) { let row = [], k = 0, acc = 0;
@@ -2301,7 +2304,7 @@ function Collage({ items, onOpen, film, hero }) {
   return (
     <div ref={ref} className="collage" onMouseLeave={() => document.querySelectorAll('.catwall .cl-media video').forEach(v => v.play().catch(() => {}))} style={{ display: 'flex', flexDirection: 'column', gap: GAP + 'px' }}>
       {W > 0 && rows.map((row, ri) => { const sum = row.reduce((a, it) => a + (it.ar || 1.5), 0); const last = ri === rows.length - 1;
-        let h = (W - GAP * (row.length - 1)) / sum; if (last && !film) h = Math.min(h, HS[ri % HS.length]); if (film) h = Math.min(h, 400);
+        let h = (W - GAP * (row.length - 1)) / sum; if (last && !film) h = Math.min(h, HS[ri % HS.length]); if (film) h = Math.min(h, row.some(x => !x.shot) && row.length <= 3 ? 470 : 400);
         return (
         <div key={ri} style={{ display: 'flex', gap: GAP + 'px', height: h + 'px' }}>
           {row.map((it, i) => tile(it, i, h * (it.ar || 1.5)))}
@@ -2332,6 +2335,12 @@ function CategoryPage({ cat, onCat }) {
             <section key={sc} className="cat-sec">
               <div className="cat-sec-h"><h3>{tr(sc === "Brand Film" ? "Brand Stories" : sc)}</h3></div>
               <div className="catwall"><Collage items={its} onOpen={open} film hero={sc === "Motion Design" ? /talking-gem/ : null} /></div>
+            </section>) : null; })}</div>
+        : cat === "Editorial"
+        ? <div style={fa(r, 2)}>{[["Art Books", /^book-/], ["Brand Publications", /^obook-/], ["Illustration", /^visual-/], ["Key Visuals", /^(origin-|xmas-|frieze-ad)/]].map(([h, re]) => { const its = items.filter(it => re.test(it.src || it.poster || "")); return its.length ? (
+            <section key={h} className="cat-sec">
+              <div className="cat-sec-h"><h3>{tr(h)}</h3></div>
+              <div className="catwall"><Collage items={its} onOpen={open} film /></div>
             </section>) : null; })}</div>
         : cat === "Digital Worlds"
         ? <div style={fa(r, 2)}>{[["The Mythological Labyrinth", "Mythological"], ["Living Heritage Cosmogony", "Living Heritage"]].map(([h, k]) => { const its = items.filter(it => (it.cap || "").startsWith(k)); return its.length ? (
