@@ -110,6 +110,9 @@
     .pfilters button:hover{border-color:#c9a45e;color:#e6cf9f;}
     .pfilters button.on{background:#e2d9c8;border-color:#e2d9c8;color:#2c2622;}
     .proj-item.pf-hide{display:none;}
+    .proj-list .pl-row > *{transition:opacity .5s ease;}
+    .proj-list .pl-row.has-hl > *:not(.hl){opacity:.3!important;}
+    .proj-list .pl-row.has-hl > .hl{font-weight:500!important;color:#2c2622!important;border-bottom-color:#2c2622!important;}
     .pbanner{position:relative;overflow:hidden;}
     .pbanner img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1);transform:scale(1.001);transition:filter 1.2s ease,transform 7s cubic-bezier(.2,.6,.2,1);}
     .pbanner:hover img{filter:none;transform:scale(1.07) translateX(-1.2%);}
@@ -1747,6 +1750,20 @@ function Mosaic({ items, label, cols, strips, masonry, free, groups, films, onCl
 }
 
 function ProjectCard({ project, isCreative, onPdf, boxed, onCat, curCat }) {
+  const rowRef = React.useRef(null);
+  useEffect(() => {
+    const row = rowRef.current; if (!row) return;
+    const kids = [...row.children];
+    kids.forEach(k => k.classList.remove('hl'));
+    row.classList.remove('has-hl');
+    if (!curCat || curCat === 'All') return;
+    const labels = (CAT_LINKS[curCat] || []).map(l => tr(l).toLowerCase());
+    const extra = (curCat === 'Film' && project.videoLabel ? [tr(project.videoLabel).toLowerCase()] : []).concat(((CAT_LINKS_PROJ[project.title] || {})[curCat] || []).map(l => tr(l).toLowerCase()));
+    const want = labels.concat(extra);
+    let any = false;
+    kids.forEach(k => { const t = k.textContent.replace(/→/g, '').trim().toLowerCase(); if (want.includes(t)) { k.classList.add('hl'); any = true; } });
+    if (any) row.classList.add('has-hl');
+  });
   const locRef = React.useRef(null);
   useEffect(() => { const el = locRef.current; if (!el) return; const fit = () => { el.style.fontSize = ''; el.style.letterSpacing = ''; const p = el.parentElement; let fs = parseFloat(getComputedStyle(p).fontSize), ls = parseFloat(getComputedStyle(p).letterSpacing) || 0; let n = 0; while (el.scrollWidth > el.clientWidth + 1 && n++ < 40) { if (ls > 0.8) ls -= 0.2; else fs -= 0.25; el.style.letterSpacing = ls + 'px'; el.style.fontSize = fs + 'px'; } }; fit(); const t = setTimeout(fit, 600); window.addEventListener('resize', fit); return () => { clearTimeout(t); window.removeEventListener('resize', fit); }; }, []);
   const tr = useT();
@@ -1775,7 +1792,7 @@ function ProjectCard({ project, isCreative, onPdf, boxed, onCat, curCat }) {
       <p style={{ fontFamily: "'Outfit',sans-serif", fontSize: "14px", lineHeight: 1.85, color: "#58504a", fontWeight: 300, margin: "0 0 20px", maxWidth: "740px" }}>{tr(project.text)}</p>
       {false && project.tags && <div style={{ display: "flex", gap: "8px", flexWrap: "nowrap", overflow: "hidden", marginBottom: "18px" }}>{project.tags.map(t => (<span key={t} style={{ fontFamily: "'Outfit',sans-serif", fontSize: "9px", letterSpacing: "2px", textTransform: "uppercase", color: "#a69e94", background: "rgba(44,38,34,0.035)", padding: "5px 14px", borderRadius: "14px", fontWeight: 400 }}>{tr(t)}</span>))}</div>}
       <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-        <div className="pl-row" style={{ display: "flex", flexWrap: "wrap", gap: "10px 32px" }}>
+        <div className="pl-row" ref={rowRef} style={{ display: "flex", flexWrap: "wrap", gap: "10px 32px" }}>
         {videos.map((v, i) => <a key={i} href={v.url} onClick={e => { e.preventDefault(); setShowVideo(v); }} style={{ fontFamily: "'Outfit',sans-serif", fontSize: "10.5px", letterSpacing: "2.5px", textTransform: "uppercase", color: "#2c2622", textDecoration: "none", borderBottom: "1px solid #2c2622", paddingBottom: "3px", fontWeight: 450, display: "inline-block", alignSelf: "flex-start" }}>{tr(v.label)} →</a>)}
         {project.images && project.images.length > 0 && <button onClick={() => setShowGallery(true)} style={{ fontFamily: "'Outfit',sans-serif", fontSize: "10.5px", letterSpacing: "2.5px", textTransform: "uppercase", color: "#2c2622", background: "none", border: "none", borderBottom: "1px solid #2c2622", paddingBottom: "3px", fontWeight: 450, cursor: "pointer", alignSelf: "flex-start", padding: "0 0 3px 0" }}>{tr(project.galleryLabel || "View Gallery")} →</button>}
         {project.docs && project.docs.filter(d => !d.last).map((d, i) => <button key={"d"+i} onClick={() => onPdf && onPdf(d.url, tr(project.title) + ' · ' + tr(d.label))} style={{ fontFamily: "'Outfit',sans-serif", fontSize: "10.5px", letterSpacing: "2.5px", textTransform: "uppercase", color: "#2c2622", background: "none", border: "none", borderBottom: "1px solid #2c2622", paddingBottom: "3px", fontWeight: 450, cursor: "pointer", alignSelf: "flex-start", padding: "0 0 3px 0" }}>{tr(d.label)} →</button>)}
@@ -1807,6 +1824,14 @@ const PROJ_TYPES = {
   "Living Heritage Cosmogony": ["Digital Worlds"]
 };
 const FILTER_LABEL = { "All": "All", "Film": "Film", "Editorial": "Editorial", "Brand Identity": "Brand Identity", "Installation": "Installation", "Digital Worlds": "Digital Worlds" };
+const CAT_LINKS = {
+  "Film": ["Film", "Short Films", "Watch Films", "Watch Film", "Teaser"],
+  "Editorial": ["Book", "Brand Book", "Book on Origin Diamonds", "Illustrations", "Journal", "View Cards"],
+  "Brand Identity": ["Brand Identity", "Brand Book"],
+  "Installation": ["Installation"],
+  "Digital Worlds": ["View World", "Teaser", "Creative Direction"]
+};
+const CAT_LINKS_PROJ = { "ORIGIN Brand Identity": { "Film": ["Brand Identity"] } };
 const FILTERS = ["All", "Film", "Editorial", "Brand Identity", "Installation", "Digital Worlds"];
 function PageSection({ title, sub, items, isCreative, onPdf }) {
   const r = useReveal(items.length + 1, 80);
