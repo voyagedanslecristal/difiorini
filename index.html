@@ -164,12 +164,12 @@
     .cat-sec-h h3{font-family:'Outfit',sans-serif;font-weight:400;font-size:13px;letter-spacing:4px;text-transform:uppercase;color:#f4eee3;margin:0;}
     .cat-thin{height:0;border-top:.5px solid rgba(238,232,220,.28);margin:34px 0;}
     .bp-wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:stretch;}
-    .b3d{perspective:2600px;height:620px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;transition:opacity .6s ease;}
+    .b3d{perspective:2600px;height:620px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;transition:opacity .7s ease;}
     .b3d.b3d-fade{opacity:0;}
     .b3d::after{content:"";position:absolute;left:50%;bottom:9%;width:min(34%,280px);height:26px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(0,0,0,.28),rgba(0,0,0,0) 70%);filter:blur(6px);transition:width .9s cubic-bezier(.4,0,.2,1);pointer-events:none;}
     .b3d.b3d-open::after{width:min(68%,560px);}
-    .b3d-book{position:relative;width:min(34%,280px);aspect-ratio:919/1300;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.4,0,.2,1);margin-left:34%;}
-    .b3d-leaf{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;transition:transform .95s cubic-bezier(.45,0,.2,1);}
+    .b3d-book{position:relative;width:min(34%,280px);aspect-ratio:919/1300;transform-style:preserve-3d;transition:transform 1.3s cubic-bezier(.37,0,.63,1);margin-left:34%;}
+    .b3d-leaf{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;transition:transform 1.35s cubic-bezier(.37,0,.63,1);will-change:transform;}
     .b3d-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#f6f3ee;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.06),0 8px 22px rgba(0,0,0,.14);}
     .b3d-face img{width:100%;height:100%;object-fit:cover;display:block;}
     .b3d-face::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.10),rgba(0,0,0,0) 7%,rgba(255,255,255,0) 94%,rgba(255,255,255,.08));pointer-events:none;}
@@ -1591,16 +1591,17 @@ function Book3D({ cover, pages, back }) {
   const imgs = [cover, ...pages, back]; const leaves = []; for (let i = 0; i < imgs.length; i += 2) leaves.push([imgs[i], imgs[i + 1]]);
   const N = leaves.length; const [step, setStep] = useState(0); const [fade, setFade] = useState(false);
   useEffect(() => {
-    const d = step === 0 ? 1800 : step === N ? 2000 : 1250;
-    const t = setTimeout(() => { if (step === N) { setFade(true); setTimeout(() => { setStep(0); setTimeout(() => setFade(false), 80); }, 700); } else setStep(step + 1); }, d);
+    const d = step === 0 ? 2000 : step === N ? 2200 : 1700;
+    const t = setTimeout(() => { if (step === N) { setFade(true); setTimeout(() => { setStep(0); setTimeout(() => setFade(false), 80); }, 800); } else setStep(step + 1); }, d);
     return () => clearTimeout(t);
   }, [step]);
+  useEffect(() => { imgs.forEach(src => { const i = new Image(); i.src = src; }); }, []);
   const open = step > 0 && step < N;
   return (
     <div className={"b3d" + (fade ? " b3d-fade" : "") + (open ? " b3d-open" : "")}>
       <div className="b3d-book" style={{ transform: 'rotateX(8deg) translateX(' + (open ? '0' : step === N ? '50%' : '-50%') + ')' }}>
         {leaves.map(([f, b], k) => { const flipped = k < step; return (
-          <div key={k} className="b3d-leaf" style={{ transform: 'rotateY(' + (flipped ? -180 + k * 0.15 : -k * 0.15) + 'deg)', zIndex: flipped ? k : N - k, transition: fade ? 'none' : undefined }}>
+          <div key={k} className="b3d-leaf" style={{ transform: 'rotateY(' + (flipped ? -180 + k * 0.15 : -k * 0.15) + 'deg)', zIndex: k === step - 1 ? N + 2 : flipped ? k : N - k, transition: fade ? 'none' : undefined }}>
             <div className="b3d-face"><img src={f} alt="" /></div>
             <div className="b3d-face b3d-back">{b && <img src={b} alt="" />}</div>
           </div>); })}
