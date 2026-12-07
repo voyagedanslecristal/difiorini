@@ -138,6 +138,8 @@
     .jr-cap{display:none;} .catwall .jr-cap{display:block;}
     .collage .cl-media{transition:transform .7s cubic-bezier(.22,.61,.36,1),box-shadow .7s ease;z-index:0;}
     .collage .cl-media .cl-in{position:absolute;inset:0;overflow:hidden;}
+    .collage .cl-media.paper .cl-in{background:#ece4d4;}
+    .collage .cl-media.paper .cl-in img{object-fit:contain!important;padding:6%;box-sizing:border-box;mix-blend-mode:multiply;}
     .collage .cl-media img,.collage .cl-media video{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.4s cubic-bezier(.22,.61,.36,1),opacity .6s ease;}
     .collage .cl-media video.hv{position:absolute;inset:0;opacity:1;}
     .collage .cl-media:hover{transform:scale(1.045);z-index:3;box-shadow:0 24px 50px -12px rgba(0,0,0,.6);}
@@ -2212,7 +2214,7 @@ const CAT_SOURCES = {
   "Editorial": [["Art Book on the Origins of Diamonds", "Book"], ["ORIGIN Brand Identity", "@book"], ["Art Book on the Origins of Diamonds", "Illustrations"]],
   "Brand Identity": [["ORIGIN Brand Identity", "Brand Identity"], ["ORIGIN Brand Identity", "@brandbook"]],
   "Installation": [["Voyage through the Diamond Realm", "Installation"]],
-  "Digital Worlds": [["Living Heritage Cosmogony", "View World"], ["Mythological Labyrinth Metaverse", "Illustrations"]]
+  "Digital Worlds": [["Mythological Labyrinth Metaverse", "Illustrations"], ["Living Heritage Cosmogony", "View World"]]
 };
 function catMedia(cat) {
   const out = [];
@@ -2250,7 +2252,7 @@ function Collage({ items, onOpen, film, hero }) {
   useEffect(() => { const f = () => ref.current && setW(ref.current.clientWidth); f(); window.addEventListener('resize', f); return () => window.removeEventListener('resize', f); }, []);
   const mobile = typeof window !== 'undefined' && window.innerWidth < 760;
   const GAP = mobile ? 6 : 10;
-  const sorted = React.useMemo(() => { const x = items.slice().sort((a, b) => hueOf(a) - hueOf(b)); const pi = x.findIndex(it => /cp-antwerp/.test(it.video || '')); if (pi > 0) x.unshift(x.splice(pi, 1)[0]); const ch = x.filter(it => /voyage-ch\d/.test(it.video || '')).sort((a, b) => a.video.localeCompare(b.video)); return ch.length ? ch.concat(x.filter(it => !ch.includes(it))) : x; }, [items]);
+  const sorted = React.useMemo(() => { const x = items.slice().sort((a, b) => hueOf(a) - hueOf(b)); const pi = x.findIndex(it => /cp-antwerp/.test(it.video || '')); if (pi > 0) x.unshift(x.splice(pi, 1)[0]); const ch = x.filter(it => /voyage-ch\d/.test(it.video || '')).sort((a, b) => a.video.localeCompare(b.video)); if (ch.length) return ch.concat(x.filter(it => !ch.includes(it))); const lb = x.filter(it => /lab-ill-/.test(it.src || '')); return lb.length ? lb.concat(x.filter(it => !lb.includes(it))) : x; }, [items]);
   const HS = mobile ? [200, 130, 170, 120] : [340, 190, 260, 170, 300, 210];
   const rows = [];
   if (W && film) {
@@ -2267,7 +2269,7 @@ function Collage({ items, onOpen, film, hero }) {
     sorted.forEach(it => { const ar = it.ar || 1.5; if (ar > 3) { if (row.length) { rows.push(row); row = []; acc = 0; k++; } rows.push([it]); return; } row.push(it); acc += ar; const h = HS[k % HS.length]; if (acc * h + GAP * (row.length - 1) >= W) { rows.push(row); row = []; acc = 0; k++; } });
     if (row.length) rows.push(row); }
   const tile = (it, i, w, hh) => (
-            <div key={i} onClick={() => onOpen(it)} className="cl-media" onMouseEnter={e => { const me = e.currentTarget.querySelector('video'); document.querySelectorAll('.catwall .cl-media video').forEach(v => { if (v === me) v.play().catch(() => {}); else v.pause(); }); }} style={{ width: w + 'px', height: hh ? hh + 'px' : undefined, flex: '0 0 auto', position: 'relative', cursor: 'pointer' }}>
+            <div key={i} onClick={() => onOpen(it)} className={"cl-media" + (/lab-ill-/.test(it.src || "") ? " paper" : "")} onMouseEnter={e => { const me = e.currentTarget.querySelector('video'); document.querySelectorAll('.catwall .cl-media video').forEach(v => { if (v === me) v.play().catch(() => {}); else v.pause(); }); }} style={{ width: w + 'px', height: hh ? hh + 'px' : undefined, flex: '0 0 auto', position: 'relative', cursor: 'pointer' }}>
               <div className="cl-in">
               {it.video && !it.still ? <video src={it.video} poster={it.poster} muted loop autoPlay playsInline preload="metadata" /> : <img src={it.still ? it.poster : it.src} loading="lazy" alt="" />}
               {it.still && !it.yt && <video className="hv" src={it.video + (it.start ? "#t=" + it.start : "")} poster={it.poster} muted loop autoPlay playsInline preload="metadata" />}
