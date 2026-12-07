@@ -130,8 +130,8 @@
     .collage .cl-media .jr-cap,.collage .cl-media .mz-label{z-index:2;}
     .catwall .cl-media:hover .jr-cap{opacity:1;}
     .cat-sec{margin:0 0 72px;}
-    .cat-sec-h{display:flex;align-items:baseline;justify-content:space-between;border-bottom:.6px solid rgba(238,232,220,.3);padding-bottom:12px;margin-bottom:22px;}
-    .cat-sec-h h3{font-family:'EB Garamond',serif;font-style:italic;font-weight:400;font-size:34px;color:#f4eee3;margin:0;}
+    .cat-sec-h{border-bottom:.8px solid rgba(238,232,220,.55);padding-bottom:14px;margin-bottom:24px;}
+    .cat-sec-h h3{font-family:'Outfit',sans-serif;font-weight:400;font-size:13px;letter-spacing:4px;text-transform:uppercase;color:#f4eee3;margin:0;}
     .cat-sec-h span{font-family:'Outfit',sans-serif;font-size:10px;letter-spacing:2.4px;color:#c9a45e;}
     .pfilters{display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 34px;font-family:'Outfit',sans-serif;}
     .pfilters button{background:transparent;border:.6px solid rgba(238,232,220,.45);padding:7px 11px 6px;font-family:inherit;font-size:9px;letter-spacing:2.4px;text-transform:uppercase;font-weight:400;color:rgba(238,232,220,.78);cursor:pointer;line-height:1.2;transition:border-color .4s ease,color .4s ease,background-color .4s ease;}
@@ -524,6 +524,7 @@ const I18N = { fr: {
 "Creative Direction": "Direction créative",
 "Illustrations": "Illustrations",
 "All": "Tout",
+"Brand Stories": "Brand stories",
 "Tarot, An Introduction": "Le Tarot, une introduction",
 "Research on the History, Iconography & Philosophy of the Tarot": "Recherche sur l'histoire, l'iconographie et la philosophie du tarot",
 "Research & Presentation": "Recherche et présentation",
@@ -810,6 +811,7 @@ const I18N = { fr: {
 "Creative Direction": "Direzione creativa",
 "Illustrations": "Illustrazioni",
 "All": "Tutto",
+"Brand Stories": "Brand stories",
 "All Films": "Tutti i film",
 "Artistic Film": "Film d'autore",
 "Motion Design": "Motion design",
@@ -1080,6 +1082,7 @@ const I18N = { fr: {
 "Creative Direction": "创意指导",
 "Illustrations": "插画",
 "All": "全部",
+"Brand Stories": "品牌故事",
 "All Films": "全部影片",
 "Artistic Film": "艺术影片",
 "Motion Design": "动态设计",
@@ -1881,7 +1884,7 @@ const PROJ_TYPES = {
   "Diamond Cutting & Polishing Films": ["Film"],
   "Mythological Labyrinth Metaverse": ["Digital Worlds"],
   "The Panther Myth Film": ["Film"],
-  "Living Heritage Tarot": ["Editorial"],
+  "Living Heritage Tarot": [],
   "Living Heritage Cosmogony": ["Digital Worlds"]
 };
 const FILTER_LABEL = { "All": "All", "Film": "Film", "Editorial": "Editorial", "Brand Identity": "Brand Identity", "Installation": "Installation", "Digital Worlds": "Digital Worlds" };
@@ -2155,7 +2158,7 @@ const CAT_INTRO = {
 const AR_FIX = { "lab-ill-airplane.png": 1.389, "lab-ill-basket.png": 1.777, "lab-ill-boat.png": 1.879, "lab-ill-crypt.png": 0.545, "lab-ill-facade.png": 0.768, "lab-ill-fertility.png": 1.079, "lab-ill-goddess.png": 0.712, "lab-ill-pagoda.png": 0.712, "lab-ill-palace.png": 1.132, "lab-ill-steps.png": 2.923, "lab-ill-worlds.png": 2.108, "tarot-00-mat.jpg": 0.536, "tarot-01-artisan.jpg": 0.536 };
 const CAT_SOURCES = {
   "Film": [["Voyage through the Diamond Realm", "@video"], ["Diamond Cutting & Polishing Films", "Watch Films"], ["Voyage through the Diamond Realm", "Short Films"], ["ORIGIN Brand Identity", "Brand Identity", "videos"], ["The Panther Myth Film", "@video"], ["The Panther Myth Film", "View the Performance"]],
-  "Editorial": [["Art Book on the Origins of Diamonds", "Book"], ["ORIGIN Brand Identity", "@book"], ["Art Book on the Origins of Diamonds", "Illustrations"], ["Living Heritage Tarot", "@images"]],
+  "Editorial": [["Art Book on the Origins of Diamonds", "Book"], ["ORIGIN Brand Identity", "@book"], ["Art Book on the Origins of Diamonds", "Illustrations"]],
   "Brand Identity": [["ORIGIN Brand Identity", "Brand Identity"]],
   "Installation": [["Voyage through the Diamond Realm", "Installation"]],
   "Digital Worlds": [["Living Heritage Cosmogony", "View World"], ["Mythological Labyrinth Metaverse", "Illustrations"]]
@@ -2240,7 +2243,7 @@ function CategoryPage({ cat, onCat }) {
       {cat === "Film"
         ? <div style={fa(r, 2)}>{["Brand Film", "Motion Design", "Artistic Film"].map(sc => { const its = items.filter(it => filmSub(it) === sc); return its.length ? (
             <section key={sc} className="cat-sec">
-              <div className="cat-sec-h"><h3>{tr(sc)}</h3><span>{String(its.length).padStart(2, '0')}</span></div>
+              <div className="cat-sec-h"><h3>{tr(sc === "Brand Film" ? "Brand Stories" : sc)}</h3></div>
               <div className="catwall"><Collage items={its} onOpen={open} /></div>
             </section>) : null; })}</div>
         : <div className="catwall" style={fa(r, 2)}><Collage key={cat} items={shown} onOpen={open} /></div>}
