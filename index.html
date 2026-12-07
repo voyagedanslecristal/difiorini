@@ -51,12 +51,12 @@
     nav.glass-nav .nav-left button,nav.glass-nav .nav-left a,nav.glass-nav .nav-right button{transition:color .9s ease,opacity .3s ease!important;}
     nav.glass-nav.nav-scrolled .nav-left button,nav.glass-nav.nav-scrolled .nav-left a,nav.glass-nav.nav-scrolled .nav-right button{color:#e4d9c6!important;}
     nav.glass-nav.nav-scrolled .nav-lang button{opacity:.55;} nav.glass-nav.nav-scrolled .nav-lang button.on{opacity:1;}
-    nav.glass-nav .nav-left > button,nav.glass-nav .nav-right > button{transition:color .9s ease,text-shadow .35s ease!important;}
-    nav.glass-nav .nav-left > button:hover > span,nav.glass-nav .nav-right > button:hover > span{width:100%!important;}
+    nav.glass-nav .nav-left > button,nav.glass-nav .nav-right > button,nav.glass-nav .cd-wrap > button{transition:color .9s ease,text-shadow .35s ease!important;}
+    nav.glass-nav .nav-left > button:hover > span,nav.glass-nav .nav-right > button:hover > span,nav.glass-nav .cd-wrap:hover > button > span{width:100%!important;}
     .mz-groups{display:flex;flex-direction:column;gap:40px;padding:8px 0 24px;}
     .mz-groups h4{margin:0 0 14px;font-family:'Outfit',sans-serif;font-weight:400;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:#2c2622;padding-bottom:10px;border-bottom:0.6px solid rgba(44,38,34,.3);}
     .mz-ggrid{display:grid;gap:12px;}
-    nav.glass-nav.nav-scrolled .nav-left > button > span,nav.glass-nav.nav-scrolled .nav-right > button > span{background:#e4d9c6!important;}
+    nav.glass-nav.nav-scrolled .nav-left > button > span,nav.glass-nav.nav-scrolled .nav-right > button > span,nav.glass-nav.nav-scrolled .nav-right > .cd-wrap > button > span{background:#e4d9c6!important;}
     .wglow{position:absolute;left:0;top:0;width:var(--gs,max(380px,48%));aspect-ratio:1;height:auto;margin:calc(var(--gs,max(380px,48%))/-2) 0 0 calc(var(--gs,max(380px,48%))/-2);border-radius:50%;transform:translate(var(--gx,-999px),var(--gy,-999px)) scale(.4);opacity:0;pointer-events:none;z-index:4;filter:blur(70px);transition:opacity 1.4s .1s ease,transform 1.6s cubic-bezier(.2,.8,.2,1);background:var(--gc);mix-blend-mode:var(--gb,difference);}
     .wcard:hover .wglow{opacity:var(--go,1);transform:translate(var(--gx),var(--gy)) scale(1);}
     .wcard{--gc:#b39a6c;--gb:multiply;--go:.72;}
@@ -105,6 +105,21 @@
       .fv2 figure:first-child{grid-row:auto!important;}
       .fv figcaption b,.fv figcaption i{font-size:10px!important;}
     }
+    .cd-wrap{position:relative;display:inline-flex;}
+    .cd-dd{position:absolute;top:100%;left:-14px;right:-14px;padding:14px 14px 10px;margin-top:10px;background:rgba(12,16,32,.62);backdrop-filter:blur(18px) saturate(130%);-webkit-backdrop-filter:blur(18px) saturate(130%);border:.6px solid rgba(238,232,220,.08);box-shadow:0 18px 40px rgba(0,0,0,.28);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .35s ease,transform .35s ease,visibility 0s linear .35s;z-index:1001;}
+    .cd-dd::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px;}
+    .cd-wrap:hover .cd-dd{opacity:1;visibility:visible;transform:none;transition:opacity .35s ease,transform .35s ease;}
+    .cd-dd button{display:block;width:100%;text-align:left;background:none;border:none;padding:9px 0;font-family:'Outfit',sans-serif;font-size:9px;letter-spacing:2.6px;text-transform:uppercase;font-weight:350;color:rgba(238,232,220,.62)!important;cursor:pointer;white-space:nowrap;transition:color .3s ease;}
+    .cd-dd button:first-child{color:#eee8dc!important;padding-bottom:12px;margin-bottom:4px;border-bottom:.6px solid rgba(238,232,220,.18);}
+    .cd-dd button:hover,.cd-dd button.on{color:#eee8dc!important;}
+    .cd-dd button.on{font-weight:450;}
+    @media (max-width: 720px){ .cd-dd{display:none;} }
+    .catpage .cat-kicker{font-family:'Outfit',sans-serif;font-size:9.5px;letter-spacing:3px;text-transform:uppercase;color:#c9a45e;margin-bottom:6px;}
+    .catwall .jr-cap{position:absolute;left:12px;bottom:10px;right:44px;font-family:'Outfit',sans-serif;font-size:8.5px;letter-spacing:2.2px;text-transform:uppercase;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6);opacity:0;transition:opacity .4s ease;pointer-events:none;}
+    .catwall .jr-cap + .mz-label{opacity:1;}
+    .catwall div:hover > .jr-cap{opacity:1;}
+    .catwall img{filter:none!important;}
+    .jr-cap{display:none;} .catwall .jr-cap{display:block;}
     .pfilters{display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 34px;font-family:'Outfit',sans-serif;}
     .pfilters button{background:transparent;border:.6px solid rgba(238,232,220,.45);padding:7px 11px 6px;font-family:inherit;font-size:9px;letter-spacing:2.4px;text-transform:uppercase;font-weight:400;color:rgba(238,232,220,.78);cursor:pointer;line-height:1.2;transition:border-color .4s ease,color .4s ease,background-color .4s ease;}
     .pfilters button:hover{border-color:#c9a45e;color:#e6cf9f;}
@@ -496,6 +511,12 @@ const I18N = { fr: {
 "Creative Direction": "Direction créative",
 "Illustrations": "Illustrations",
 "All": "Tout",
+"All Works": "Tous les projets",
+"Every film, trailer and reel across the projects, gathered on a single wall.": "Tous les films, bandes-annonces et formats courts des projets, réunis sur un même mur.",
+"Books, brand books, illustrations and printed objects, conceived and written from the first page to the last.": "Livres, brand books, illustrations et objets imprimés, conçus et écrits de la première à la dernière page.",
+"The visual and narrative identity of a brand, from its films and imagery to its digital experience.": "L'identité visuelle et narrative d'une marque, de ses films et de ses images à son expérience numérique.",
+"Spaces conceived as immersive narratives, where film, light and scenography meet.": "Des espaces conçus comme des récits immersifs, où se rencontrent le film, la lumière et la scénographie.",
+"Open worlds and narrative universes built as places to wander, read and discover.": "Des mondes ouverts et des univers narratifs pensés comme des lieux où l'on erre, lit et découvre.",
 "Film": "Film",
 "Editorial": "Éditorial",
 "Installation": "Installation",
@@ -765,6 +786,7 @@ const I18N = { fr: {
 "Creative Direction": "Direzione creativa",
 "Illustrations": "Illustrazioni",
 "All": "Tutto",
+"All Works": "Tutti i progetti",
 "Film": "Film",
 "Editorial": "Editoriale",
 "Installation": "Installazione",
@@ -1030,6 +1052,7 @@ const I18N = { fr: {
 "Creative Direction": "创意指导",
 "Illustrations": "插画",
 "All": "全部",
+"All Works": "全部作品",
 "Film": "影片",
 "Editorial": "出版",
 "Installation": "装置",
@@ -1231,6 +1254,7 @@ function KeyTiles() {
 
 function Nav({ current, onChange, lang, setLang }) {
   const tr = useT();
+  const isOn = s => current === s || (s === "Direction" && String(current).startsWith("cat:"));
   const [scrolled, setScrolled] = useState(false);
   const [mOpen, setMOpen] = useState(false);
   useEffect(() => {
@@ -1271,12 +1295,15 @@ function Nav({ current, onChange, lang, setLang }) {
       </div>
       <button className="nav-logo" onClick={() => { onChange("Profile"); window.scrollTo({top:0,behavior:"smooth"}); }} style={{ background: "none", border: "none", padding: "0 40px", fontFamily: "'EB Garamond',serif", fontSize: "40px", fontWeight: 300, fontStyle: "italic", letterSpacing: "1px", color: "#eee8d8", cursor: "pointer", display: "flex", flexDirection: "column", alignItems: "center", lineHeight: 1 }}><span>Di Fiorini</span><span className="nav-sub"><span>{tr("Creative & Strategic Director")}</span><span>{tr("Art & Jewellery Historian")}</span></span></button>
       <div className="nav-right" style={{ display: "flex", gap: "36px", justifyContent: "flex-end", alignItems: "center" }}>
-        {["Direction","Research","Writing"].map(s => (
-          <button key={s} onClick={() => { onChange(s); window.scrollTo({top:0,behavior:"smooth"}); }} style={{ background: "none", border: "none", fontFamily: "'Outfit',sans-serif", fontSize: "10.5px", fontWeight: current === s ? 500 : 350, letterSpacing: "3px", textTransform: "uppercase", color: "#9e948a", padding: "6px 0", position: "relative", transition: "color 0.4s ease", cursor: "pointer", whiteSpace: "nowrap" }}>
+        {["Direction","Research","Writing"].map(s => { const b = (<button key={s} onClick={() => { onChange(s); window.scrollTo({top:0,behavior:"smooth"}); }} style={{ background: "none", border: "none", fontFamily: "'Outfit',sans-serif", fontSize: "10.5px", fontWeight: isOn(s) ? 500 : 350, letterSpacing: "3px", textTransform: "uppercase", color: "#9e948a", padding: "6px 0", position: "relative", transition: "color 0.4s ease", cursor: "pointer", whiteSpace: "nowrap" }}>
             {tr(s === "Direction" ? "Creative Direction" : s)}
-            <span style={{ position: "absolute", bottom: 0, left: "50%", transform: "translateX(-50%)", width: current === s ? "100%" : "0%", height: "1px", background: "currentColor", transition: "width 0.4s ease" }} />
-          </button>
-        ))}
+            <span style={{ position: "absolute", bottom: 0, left: "50%", transform: "translateX(-50%)", width: isOn(s) ? "100%" : "0%", height: "1px", background: "currentColor", transition: "width 0.4s ease" }} />
+          </button>); return s !== "Direction" ? b : (
+          <span key={s} className="cd-wrap">{b}
+            <div className="cd-dd">
+              {["All", "Film", "Editorial", "Brand Identity", "Installation", "Digital Worlds"].map(c => <button key={c} className={(c === "All" ? current === "Direction" : current === "cat:" + c) ? "on" : ""} onClick={() => { onChange(c === "All" ? "Direction" : "cat:" + c); window.scrollTo({ top: 0, behavior: "smooth" }); }}>{tr(c === "All" ? "All Works" : c)}</button>)}
+            </div>
+          </span>); })}
         <span className="nav-lang" style={{ display: "flex", gap: "10px", marginLeft: "12px" }}>{['en','fr','it','zh'].map(l => <button key={l} className={lang === l ? 'on' : ''} onClick={() => setLang(l)} style={{ background: "none", border: "none", fontFamily: "'Outfit',sans-serif", fontSize: "10px", fontWeight: lang === l ? 500 : 300, letterSpacing: "2px", textTransform: "uppercase", color: "#9e948a", padding: "6px 0", cursor: "pointer", opacity: lang === l ? 1 : 0.6, transition: "color 0.4s ease" }}>{l === "zh" ? "中文" : l}</button>)}</span>
       </div>
       <button className={"mburger" + (mOpen ? " open" : "")} onClick={() => setMOpen(o => !o)} aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18"><polygon points="9,1 17,9 9,17 1,9" fill={mOpen ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1" /><path d="M5.5 9 H12.5" stroke="currentColor" strokeWidth="1" style={{ opacity: mOpen ? 0 : 1, transition: "opacity .3s" }} /></svg></button>
@@ -1645,7 +1672,7 @@ function JustifiedRows({ items, cols, onOpen }) {
   const ars = items.map(it => it.ar || 1);
   const n = ars.length;
   const mobile = window.innerWidth < 760;
-  const targetH = W ? (mobile ? W * 1.05 : W / ((cols || 3) * 0.95)) : 300;
+  const targetH = W ? (mobile ? W * (cols >= 6 ? 0.6 : 1.05) : W / ((cols || 3) * 0.95)) : 300;
   const total = ars.reduce((a, b) => a + b, 0);
   const k = Math.max(1, Math.min(n, Math.round(total * targetH / Math.max(W, 1)) || 1));
   // linear partition: split ars into k contiguous rows minimising max row ar-sum
@@ -1665,7 +1692,8 @@ function JustifiedRows({ items, cols, onOpen }) {
         <div key={ri} style={{ display: 'flex', gap: gap + 'px', height: h + 'px' }}>
           {row.map(i => { const it = items[i]; return (
             <div key={i} onClick={() => onOpen(it)} style={{ width: (h * ars[i]) + 'px', flex: '0 0 auto', cursor: 'pointer', position: 'relative', background: it.bg || 'transparent' }}>
-              {it.video ? <video src={it.video} poster={it.poster} muted loop autoPlay playsInline preload="metadata" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} /> : <img src={it.src} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />}
+              {it.video && !it.still ? <video src={it.video} poster={it.poster} muted loop autoPlay playsInline preload="metadata" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} /> : it.still ? <img src={it.poster} loading="lazy" alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} /> : <img src={it.src} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />}
+              {it.cap && <span className="jr-cap">{it.cap}</span>}
               {it.video && <span className="mz-label" style={{ position: 'absolute', right: '10px', bottom: '8px', fontFamily: "'Outfit',sans-serif", fontSize: '9px', color: '#fff', textShadow: '0 1px 6px rgba(0,0,0,0.6)' }}><PlayIcon /></span>}
             </div>); })}
         </div>); })}
@@ -2083,9 +2111,65 @@ function TextsEssays() {
   );
 }
 
+const CAT_SLUG = { "Film": "film", "Editorial": "editorial", "Brand Identity": "brand-identity", "Installation": "installation", "Digital Worlds": "digital-worlds" };
+const CAT_INTRO = {
+  "Film": "Every film, trailer and reel across the projects, gathered on a single wall.",
+  "Editorial": "Books, brand books, illustrations and printed objects, conceived and written from the first page to the last.",
+  "Brand Identity": "The visual and narrative identity of a brand, from its films and imagery to its digital experience.",
+  "Installation": "Spaces conceived as immersive narratives, where film, light and scenography meet.",
+  "Digital Worlds": "Open worlds and narrative universes built as places to wander, read and discover."
+};
+const AR_FIX = { "lab-ill-airplane.png": 1.389, "lab-ill-basket.png": 1.777, "lab-ill-boat.png": 1.879, "lab-ill-crypt.png": 0.545, "lab-ill-facade.png": 0.768, "lab-ill-fertility.png": 1.079, "lab-ill-goddess.png": 0.712, "lab-ill-pagoda.png": 0.712, "lab-ill-palace.png": 1.132, "lab-ill-steps.png": 2.923, "lab-ill-worlds.png": 2.108, "tarot-00-mat.jpg": 0.536, "tarot-01-artisan.jpg": 0.536 };
+const CAT_SOURCES = {
+  "Film": [["Voyage through the Diamond Realm", "@video"], ["Diamond Cutting & Polishing Films", "Watch Films"], ["Voyage through the Diamond Realm", "Short Films"], ["ORIGIN Brand Identity", "Brand Identity", "videos"], ["The Panther Myth Film", "@video"], ["The Panther Myth Film", "View the Performance"]],
+  "Editorial": [["Art Book on the Origins of Diamonds", "Book"], ["ORIGIN Brand Identity", "@book"], ["Art Book on the Origins of Diamonds", "Illustrations"], ["Living Heritage Tarot", "@images"], ["Living Heritage Tarot", "View the Research"]],
+  "Brand Identity": [["ORIGIN Brand Identity", "Brand Identity"]],
+  "Installation": [["Voyage through the Diamond Realm", "Installation"]],
+  "Digital Worlds": [["Living Heritage Cosmogony", "View World"], ["Mythological Labyrinth Metaverse", "Illustrations"]]
+};
+function catMedia(cat) {
+  const out = [];
+  (CAT_SOURCES[cat] || []).forEach(([title, key, only]) => {
+    const p = CREATIVE_WORKS.find(w => w.title === title); if (!p) return;
+    const cap = p.title;
+    if (key === "@video") { const m = (p.video || '').match(/(?:v=|youtu\.be\/)([\w-]{11})/); if (m) out.push({ still: true, video: p.video, poster: 'https://i.ytimg.com/vi/' + m[1] + '/maxresdefault.jpg', ar: 1.778, cap, yt: true }); return; }
+    if (key === "@book") { [3, 5, 6, 10, 13, 14, 18, 23, 28, 33].forEach(n => out.push({ src: 'obook-p' + String(n).padStart(2, '0') + '.jpg', ar: 0.707, cap: 'ORIGIN · Book' })); return; }
+    if (key === "@images") { (p.images || []).forEach(src => out.push({ src, ar: AR_FIX[src] || 0.75, cap })); return; }
+    const mz = (p.mosaics || []).find(m => m.label === key); if (!mz) return;
+    mz.items.forEach(it => {
+      if (only === 'videos' && !it.video) return;
+      if (it.video) out.push({ still: true, video: it.video, poster: it.poster, ar: it.ar || 1.778, cap: cap + (it.label ? ' · ' + it.label : '') });
+      else out.push({ src: it.src, full: it.full, ar: it.ar || AR_FIX[it.src] || 1.3, cap });
+    });
+  });
+  return out;
+}
+function CategoryPage({ cat, onCat }) {
+  const tr = useT();
+  const r = useReveal(3, 90);
+  const items = React.useMemo(() => catMedia(cat), [cat]);
+  const [vid, setVid] = useState(null);
+  const [gal, setGal] = useState(null);
+  const imgs = items.filter(i => !i.video);
+  const open = it => { if (it.video) setVid(it); else setGal(imgs.indexOf(it)); };
+  return (
+    <div className="page-wrap catpage" style={{ maxWidth: "1180px", margin: "72px auto 0", padding: "80px 32px 120px" }}>
+      <div className="page-head" style={fa(r, 0)}>
+        <div className="cat-kicker">{tr("Creative Direction")}</div>
+        <h2 style={{ fontStyle: "italic", fontSize: "64px" }}>{tr(cat)}</h2>
+        <p>{tr(CAT_INTRO[cat])}</p>
+      </div>
+      <div className="pfilters" style={fa(r, 1)}>{FILTERS.map(x => <button key={x} className={x === cat ? "on" : ""} onClick={() => onCat(x)}>{tr(FILTER_LABEL[x])}</button>)}</div>
+      <div className="catwall" style={fa(r, 2)}><JustifiedRows items={items} cols={6} onOpen={open} /></div>
+      {vid && <VideoModal url={vid.video} ratio={vid.yt ? '16 / 9' : (vid.ar < 1 ? '9 / 16' : '16 / 9')} label={vid.cap} onClose={() => setVid(null)} />}
+      {gal !== null && <Gallery images={imgs.map(i => i.full || i.src)} label={tr(cat)} start={gal} onClose={() => setGal(null)} />}
+    </div>
+  );
+}
+
 function App() {
-  const ROUTES = { Profile: "/", Direction: "/creative-direction", Research: "/research", Writing: "/writing" };
-  const TITLES = { Profile: "Di Fiorini", Direction: "Creative Direction · Di Fiorini", Research: "Research · Di Fiorini", Writing: "Writing · Di Fiorini" };
+  const ROUTES = { Profile: "/", Direction: "/creative-direction", Research: "/research", Writing: "/writing", "cat:Film": "/film", "cat:Editorial": "/editorial", "cat:Brand Identity": "/brand-identity", "cat:Installation": "/installation", "cat:Digital Worlds": "/digital-worlds" };
+  const TITLES = { Profile: "Di Fiorini", Direction: "Creative Direction · Di Fiorini", Research: "Research · Di Fiorini", Writing: "Writing · Di Fiorini", "cat:Film": "Film · Di Fiorini", "cat:Editorial": "Editorial · Di Fiorini", "cat:Brand Identity": "Brand Identity · Di Fiorini", "cat:Installation": "Installation · Di Fiorini", "cat:Digital Worlds": "Digital Worlds · Di Fiorini" };
   const fromPath = () => { const p = location.pathname.replace(/\/+$/, "") || "/"; return Object.keys(ROUTES).find(k => ROUTES[k] === p) || "Profile"; };
   const [page, setPageRaw] = useState(fromPath);
   const setPage = p => { setPageRaw(p); if (ROUTES[p] && location.pathname !== ROUTES[p]) history.pushState({ page: p }, "", ROUTES[p]); };
@@ -2105,6 +2189,7 @@ function App() {
         {page === "Direction" && <CreativeDirection onPdf={(url, label) => { setPdfUrl(url); setPdfLabel(label); }} />}
         {page === "Research" && <WritingResearch onPdf={(url, label) => { setPdfUrl(url); setPdfLabel(label); }} />}
         {page === "Writing" && <TextsEssays />}
+        {page.startsWith("cat:") && <CategoryPage cat={page.slice(4)} onCat={c => { setPage(c === "All" ? "Direction" : "cat:" + c); window.scrollTo({ top: 0, behavior: "smooth" }); }} />}
         {page === "Contact" && <Contact />}
       </Transition>
       <footer style={{ textAlign: "center", padding: "48px 56px", borderTop: "0.5px solid rgba(48,40,32,0.04)" }}>
