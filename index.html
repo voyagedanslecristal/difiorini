@@ -2157,7 +2157,7 @@ const CAT_INTRO = {
 };
 const AR_FIX = { "lab-ill-airplane.png": 1.389, "lab-ill-basket.png": 1.777, "lab-ill-boat.png": 1.879, "lab-ill-crypt.png": 0.545, "lab-ill-facade.png": 0.768, "lab-ill-fertility.png": 1.079, "lab-ill-goddess.png": 0.712, "lab-ill-pagoda.png": 0.712, "lab-ill-palace.png": 1.132, "lab-ill-steps.png": 2.923, "lab-ill-worlds.png": 2.108, "tarot-00-mat.jpg": 0.536, "tarot-01-artisan.jpg": 0.536 };
 const CAT_SOURCES = {
-  "Film": [["Voyage through the Diamond Realm", "@video"], ["Diamond Cutting & Polishing Films", "Watch Films"], ["Voyage through the Diamond Realm", "Short Films"], ["ORIGIN Brand Identity", "Brand Identity", "videos"], ["The Panther Myth Film", "@video"], ["The Panther Myth Film", "View the Performance"]],
+  "Film": [["Voyage through the Diamond Realm", "@video"], ["Diamond Cutting & Polishing Films", "Watch Films"], ["Voyage through the Diamond Realm", "Short Films"], ["ORIGIN Brand Identity", "Brand Identity", "videos"], ["The Panther Myth Film", "@video"]],
   "Editorial": [["Art Book on the Origins of Diamonds", "Book"], ["ORIGIN Brand Identity", "@book"], ["Art Book on the Origins of Diamonds", "Illustrations"]],
   "Brand Identity": [["ORIGIN Brand Identity", "Brand Identity"]],
   "Installation": [["Voyage through the Diamond Realm", "Installation"]],
@@ -2168,7 +2168,7 @@ function catMedia(cat) {
   (CAT_SOURCES[cat] || []).forEach(([title, key, only]) => {
     const p = CREATIVE_WORKS.find(w => w.title === title); if (!p) return;
     const cap = p.title;
-    if (key === "@video") { const m = (p.video || '').match(/(?:v=|youtu\.be\/)([\w-]{11})/); if (m) out.push({ still: true, video: p.video, poster: 'https://i.ytimg.com/vi/' + m[1] + '/maxresdefault.jpg', ar: 1.778, cap, yt: true }); return; }
+    if (key === "@video") { const m = (p.video || '').match(/(?:v=|youtu\.be\/)([\w-]{11})/); if (m) out.push({ still: true, video: p.video, poster: 'https://i.ytimg.com/vi/' + m[1] + '/maxresdefault.jpg', ar: p.title.startsWith('Voyage') ? 3.9 : 1.778, cap, yt: true }); return; }
     if (key === "@book") { [3, 5, 6, 10, 13, 14, 18, 23, 28, 33].forEach(n => out.push({ src: 'obook-p' + String(n).padStart(2, '0') + '.jpg', ar: 0.707, cap: 'ORIGIN · Book' })); return; }
     if (key === "@images") { (p.images || []).forEach(src => out.push({ src, ar: AR_FIX[src] || 0.75, cap })); return; }
     const mz = (p.mosaics || []).find(m => m.label === key); if (!mz) return;
@@ -2184,7 +2184,7 @@ const HUE = {"ukiyo-02-conferenciers.jpg":424,"panther-08.jpg":493,"deck-c3.jpg"
 const FILM_SUBS = ["All Films", "Artistic Film", "Motion Design", "Brand Film"];
 function filmSub(it) {
   const f = (it.video || it.src || '') + ' ' + (it.poster || '');
-  if (/frieze-reel|origin-(sym|mtm)/.test(f)) return "Motion Design";
+  if (/origin-(sym|mtm|talking)/.test(f)) return "Motion Design";
   if (/cp-|origin-(antwerp|talking|craft)/.test(f)) return "Brand Film";
   return "Artistic Film";
 }
