@@ -120,9 +120,19 @@
     .catwall div:hover > .jr-cap{opacity:1;}
     .catwall img{filter:none!important;}
     .jr-cap{display:none;} .catwall .jr-cap{display:block;}
-    .collage .cl-media img,.collage .cl-media video{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.22,.61,.36,1);}
-    .collage .cl-media:hover img,.collage .cl-media:hover video{transform:scale(1.04);}
+    .collage .cl-media{transition:transform .7s cubic-bezier(.22,.61,.36,1),box-shadow .7s ease;z-index:0;}
+    .collage .cl-media .cl-in{position:absolute;inset:0;overflow:hidden;}
+    .collage .cl-media img,.collage .cl-media video{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.4s cubic-bezier(.22,.61,.36,1),opacity .6s ease;}
+    .collage .cl-media video.hv{position:absolute;inset:0;opacity:0;}
+    .collage .cl-media:hover{transform:scale(1.045);z-index:3;box-shadow:0 24px 50px -12px rgba(0,0,0,.6);}
+    .collage .cl-media:hover video.hv{opacity:1;}
+    .collage .cl-media:hover img{transform:scale(1.06);}
+    .collage .cl-media .jr-cap,.collage .cl-media .mz-label{z-index:2;}
     .catwall .cl-media:hover .jr-cap{opacity:1;}
+    .cat-sec{margin:0 0 72px;}
+    .cat-sec-h{display:flex;align-items:baseline;justify-content:space-between;border-bottom:.6px solid rgba(238,232,220,.3);padding-bottom:12px;margin-bottom:22px;}
+    .cat-sec-h h3{font-family:'EB Garamond',serif;font-style:italic;font-weight:400;font-size:34px;color:#f4eee3;margin:0;}
+    .cat-sec-h span{font-family:'Outfit',sans-serif;font-size:10px;letter-spacing:2.4px;color:#c9a45e;}
     .pfilters{display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 34px;font-family:'Outfit',sans-serif;}
     .pfilters button{background:transparent;border:.6px solid rgba(238,232,220,.45);padding:7px 11px 6px;font-family:inherit;font-size:9px;letter-spacing:2.4px;text-transform:uppercase;font-weight:400;color:rgba(238,232,220,.78);cursor:pointer;line-height:1.2;transition:border-color .4s ease,color .4s ease,background-color .4s ease;}
     .pfilters button:hover{border-color:#c9a45e;color:#e6cf9f;}
@@ -514,6 +524,13 @@ const I18N = { fr: {
 "Creative Direction": "Direction créative",
 "Illustrations": "Illustrations",
 "All": "Tout",
+"Tarot, An Introduction": "Le Tarot, une introduction",
+"Research on the History, Iconography & Philosophy of the Tarot": "Recherche sur l'histoire, l'iconographie et la philosophie du tarot",
+"Research & Presentation": "Recherche et présentation",
+"Card Game inspired by the Italian Renaissance Philosophical Tarot": "Jeu de cartes inspiré du tarot philosophique de la Renaissance italienne",
+"Creative Direction & Illustration": "Direction créative et illustration",
+"Tarot · An Introduction": "Le Tarot, une introduction",
+"A research presentation retracing the history of the tarot, from the Mamluk cards of the Levant and the Italian Renaissance triumphs to the occult readings of eighteenth- and nineteenth-century Paris, and studying the iconography of its major arcana. It situates the tarot within the intellectual climate of nineteenth-century Paris and draws a parallel with jewellery as an object of transformation.": "Une présentation de recherche qui retrace l'histoire du tarot, des cartes mameloukes du Levant et des triomphes de la Renaissance italienne aux lectures occultes du Paris des XVIIIe et XIXe siècles, et qui étudie l'iconographie de ses arcanes majeurs. Elle situe le tarot dans le climat intellectuel du Paris du XIXe siècle et dresse un parallèle avec le bijou, objet de transformation.",
 "All Films": "Tous les films",
 "Artistic Film": "Film d'auteur",
 "Motion Design": "Motion design",
@@ -1201,7 +1218,7 @@ const CREATIVE_WORKS = [
   { title: "Diamond Cutting & Polishing Films", subtitle: "Film Series", house: "De Beers", period: "2025", locations: "Antwerp · Botswana · India · Namibia · South Africa", role: "Creative Direction, Editing & Film", text: "A series of short films following the natural diamond from rough to polished stone, in the cutting and polishing centres where De Beers diamonds are transformed. Each film portrays a country, its landscapes and the hands of the craftspeople who reveal the light held within the stone.", tags: [], mosaics: [{ label: "Watch Films", title: "Films", films: true, items: [{ video: "cp-antwerp.mp4", poster: "cp-antwerp.jpg", label: "Antwerp", ratio: "16 / 9", ar: 1.778 }, { video: "cp-botswana.mp4", poster: "cp-botswana.jpg", label: "Botswana", ratio: "16 / 9", ar: 1.778 }, { video: "cp-india.mp4", poster: "cp-india.jpg", label: "India", ratio: "16 / 9", ar: 1.778 }, { video: "cp-namibia.mp4", poster: "cp-namibia.jpg", label: "Namibia", ratio: "16 / 9", ar: 1.778 }, { video: "cp-south-africa.mp4", poster: "cp-south-africa.jpg", label: "South Africa", ratio: "16 / 9", ar: 1.778 }] }], banner: "banner-cutting.jpg", bannerHeight: "130px", bannerPos: "center 55%" },
   { title: "Mythological Labyrinth Metaverse", subtitle: "Open-World Narrative", house: "Cartier", period: "2022", locations: "Paris · Geneva", role: "Concept, Research & Narrative Direction", text: "An original narrative universe structured around interconnected realms and gardens — spaces dedicated to love, beauty, fertility, metamorphosis, craftsmanship, and initiation. At its core, the Labyrinth mirrors the act of jewellery creation itself: an ordering of the primordial into form, light, and symbol.", tags: ["Narrative Universe", "Mythology", "World-Building"], videos: [{ label: "Teaser", url: "https://www.youtube.com/watch?v=dldoGX0GERg" }], docs: [{ label: "Creative Direction", url: "labyrinth-creative-direction.pdf" }], mosaics: [{ label: "Illustrations", title: "Illustrations", free: true, items: [{ src: "lab-ill-boat.png", w: 0.6266, row: 0 }, { src: "lab-ill-facade.png", w: 0.3184, row: 0 }, { src: "lab-ill-goddess.png", w: 0.2463, row: 1 }, { src: "lab-ill-fertility.png", w: 0.2621, row: 1 }, { src: "lab-ill-airplane.png", w: 0.3816, row: 1 }, { src: "lab-ill-worlds.png", w: 0.4618, row: 2 }, { src: "lab-ill-basket.png", w: 0.4832, row: 2 }, { src: "lab-ill-palace.png", w: 0.5368, row: 3 }, { src: "lab-ill-crypt.png", w: 0.4082, row: 3 }, { src: "lab-ill-pagoda.png", w: 0.1540, row: 4 }, { src: "lab-ill-steps.png", w: 0.7910, row: 4 }] }], banner: "banner-labyrinth.jpg", bannerHeight: "120px", images: [] },
   { title: "The Panther Myth Film", subtitle: "Triptych Film", house: "Cartier", period: "2023", locations: "Marrakech", role: "Creative Direction, Research & Filmmaking", text: "A cinematic exploration of the panther as a mythological, cultural, and symbolic figure at the core of Cartier's imaginary. The film unfolds in three interrelated movements, tracing the panther across deep time and civilisations. The panther appears as goddess, predator, guide, alter ego, and creative force — never illustrated, always invoked.", tags: ["Film", "Mythology", "Triptych"], video: "https://www.youtube.com/watch?v=j68485v3Y74", images: [], mosaics: [{ label: "View the Performance", title: "Performance Capture", masonry: true, cols: 4, items: [{ src: "panther-01.jpg", ar: 1.811 }, { src: "panther-02.jpg", ar: 1.812 }, { src: "panther-03.jpg", ar: 1.806 }, { src: "panther-04.jpg", ar: 1.803 }, { src: "panther-05.jpg", ar: 1.791 }, { src: "panther-12.jpg", ar: 1.819 }, { src: "panther-06.jpg", ar: 1.801 }, { src: "panther-07.jpg", ar: 1.802 }, { src: "panther-08.jpg", ar: 1.793 }, { src: "panther-09.jpg", ar: 1.785 }, { src: "panther-10.jpg", ar: 1.791 }, { src: "panther-11.jpg", ar: 1.804 }] }], banner: "banner-panther.jpg", bannerHeight: "120px" },
-  { title: "Living Heritage Tarot", subtitle: "Research & Card Game inspired by the Italian Renaissance Philosophical Tarot", house: "Cartier", period: "2023", locations: "Paris", role: "Research, Creative Direction & Illustration", text: "A research-driven visual project situating the tarot within the intellectual climate of nineteenth-century Paris. The project draws a parallel between the tarot as a composed system and jewellery as an object of transformation: both operate through precision, symbolism, and the controlled orchestration of material and meaning.", tags: ["Research", "Illustration", "Card Game"], images: ["tarot-00-mat.jpg", "tarot-01-artisan.jpg"], galleryLabel: "View Cards", mosaics: [{ label: "View the Research", title: "Initial Research", masonry: true, cols: 3, items: [{ src: "tarot-research-08.jpg", ar: 1.781 }, { src: "tarot-research-01.jpg", ar: 1.781 }, { src: "tarot-research-02.jpg", ar: 1.778 }, { src: "tarot-research-03.jpg", ar: 1.776 }, { src: "tarot-research-04.jpg", ar: 1.779 }, { src: "tarot-research-05.jpg", ar: 1.785 }, { src: "tarot-research-06.jpg", ar: 1.784 }, { src: "tarot-research-07.jpg", ar: 1.782 }, { src: "tarot-research-09.jpg", ar: 1.779 }] }], banner: "banner-tarot.jpg", bannerHeight: "120px", bannerPos: "center top" },
+  { title: "Living Heritage Tarot", subtitle: "Card Game inspired by the Italian Renaissance Philosophical Tarot", house: "Cartier", period: "2023", locations: "Paris", role: "Creative Direction & Illustration", text: "A card game conceived as a composed system of images, drawing a parallel between the tarot as a composed system and jewellery as an object of transformation: both operate through precision, symbolism, and the controlled orchestration of material and meaning.", tags: ["Research", "Illustration", "Card Game"], images: ["tarot-00-mat.jpg", "tarot-01-artisan.jpg"], galleryLabel: "View Cards", banner: "banner-tarot.jpg", bannerHeight: "120px", bannerPos: "center top" },
   { title: "Living Heritage Cosmogony", subtitle: "Open-World Metaverse", house: "Cartier", period: "2023", locations: "Paris", role: "Creative Direction & Production", text: "An open-world digital universe structured around a constellation of islands, landscapes, and symbolic spaces, each connected to a facet of the Maison's history. The structure of interconnected islands — above and below the surface — serves as metaphor for the visible and invisible layers of a Maison's history.", tags: ["Metaverse", "Heritage", "World-Building"], images: [], mosaics: [{ label: "View World", title: "The World", masonry: true, cols: 4, items: [{ src: "world-11-globe.jpg", ar: 1.782 }, { src: "world-01-island-moon.jpg", ar: 0.638 }, { src: "world-04-grove.jpg", ar: 1.768 }, { src: "world-02-blossom-tree.jpg", ar: 2.0 }, { src: "world-07-white-tree.jpg", ar: 0.902 }, { src: "world-05-moon.jpg", ar: 1.764 }, { src: "world-00-rabbit.jpg", ar: 1.588 }, { src: "world-03-pavilion.jpg", ar: 0.915 }, { src: "world-10-bridge.jpg", ar: 1.781 }, { src: "world-06-archipelago.jpg", ar: 1.783 }, { src: "world-08-ruins.jpg", ar: 1.789 }, { src: "world-09-torii.jpg", ar: 1.781 }] }], docs: [{ label: "Journal", url: "lhc-journal.pdf", last: true }], banner: "banner-cosmogony.jpg", bannerHeight: "120px", bannerPos: "center 55%" },
 ];
 
@@ -1215,6 +1232,7 @@ const WRITINGS = [
     { label: "Conference 3 — Building Bridges over Blurred Borders · Read Excerpts", url: "lhc-conference-3-excerpts.pdf", pdf: true },
     { label: "Conference 4 — Like the Sun, Like the Moon, Like Water, Like Gold · Read Excerpts", url: "lhc-conference-4-excerpts.pdf", pdf: true },
   ], banner: "banner-lhc.jpg" },
+  { title: "Tarot, An Introduction", subtitle: "Research on the History, Iconography & Philosophy of the Tarot", publication: "Cartier", period: "2023", locations: "Paris", role: "Research & Presentation", text: "A research presentation retracing the history of the tarot, from the Mamluk cards of the Levant and the Italian Renaissance triumphs to the occult readings of eighteenth- and nineteenth-century Paris, and studying the iconography of its major arcana. It situates the tarot within the intellectual climate of nineteenth-century Paris and draws a parallel with jewellery as an object of transformation.", mosaics: [{ label: "View the Research", title: "Tarot · An Introduction", masonry: true, cols: 3, items: [{ src: "tarot-research-08.jpg", ar: 1.781 }, { src: "tarot-research-01.jpg", ar: 1.781 }, { src: "tarot-research-02.jpg", ar: 1.778 }, { src: "tarot-research-03.jpg", ar: 1.776 }, { src: "tarot-research-04.jpg", ar: 1.779 }, { src: "tarot-research-05.jpg", ar: 1.785 }, { src: "tarot-research-06.jpg", ar: 1.784 }, { src: "tarot-research-07.jpg", ar: 1.782 }, { src: "tarot-research-09.jpg", ar: 1.779 }] }], banner: "banner-tarot.jpg", bannerPos: "center top" },
   { title: "Ars Electronica", subtitle: "Critical Research on Art, Technology & Society", publication: "Cartier", period: "2022", locations: "Paris", role: "Research, Critical Analysis & Dialogues", text: "A critical cartography where artificial intelligence, ecological urgency, post-human imaginaries, and technological acceleration are approached as interconnected expressions of a broader cultural shift — technological futures understood as cultural and ethical landscapes shaped as much by imagination and myth as by code and computation.", links: [{ label: "Read Excerpts", url: "ars-electronica-excerpts.pdf", pdf: true }], banner: "banner-ars.jpg" },
   { title: "Ukiyo-e: Art & Philosophy Conference", subtitle: "Japonism Event with Cartier & Sorbonne University", publication: "Imprimerie du Marais", period: "2021", locations: "Paris", role: "Strategy, Creative Direction & Event Management", text: "A site-specific conference held in a historic Parisian printing manufactory. The programme included a keynote by Cyrille Vigneron alongside an intervention by Sophie Basch, Sorbonne professor and Proust specialist, establishing bridges between Japanese art, French literature, and Western visual thought.", links: [], mosaics: [{ label: "View the Invitation", title: "Invitation", strips: true, items: [{ src: "ukiyo-04-invitation.jpg", c: 1034 }, { src: "ukiyo-01-programme.jpg", c: 420 }, { src: "ukiyo-02-conferenciers.jpg", c: 673 }, { src: "ukiyo-03-origata.jpg", c: 351 }] }], banner: "banner-ukiyo.jpg" },
 ];
@@ -2137,7 +2155,7 @@ const CAT_INTRO = {
 const AR_FIX = { "lab-ill-airplane.png": 1.389, "lab-ill-basket.png": 1.777, "lab-ill-boat.png": 1.879, "lab-ill-crypt.png": 0.545, "lab-ill-facade.png": 0.768, "lab-ill-fertility.png": 1.079, "lab-ill-goddess.png": 0.712, "lab-ill-pagoda.png": 0.712, "lab-ill-palace.png": 1.132, "lab-ill-steps.png": 2.923, "lab-ill-worlds.png": 2.108, "tarot-00-mat.jpg": 0.536, "tarot-01-artisan.jpg": 0.536 };
 const CAT_SOURCES = {
   "Film": [["Voyage through the Diamond Realm", "@video"], ["Diamond Cutting & Polishing Films", "Watch Films"], ["Voyage through the Diamond Realm", "Short Films"], ["ORIGIN Brand Identity", "Brand Identity", "videos"], ["The Panther Myth Film", "@video"], ["The Panther Myth Film", "View the Performance"]],
-  "Editorial": [["Art Book on the Origins of Diamonds", "Book"], ["ORIGIN Brand Identity", "@book"], ["Art Book on the Origins of Diamonds", "Illustrations"], ["Living Heritage Tarot", "@images"], ["Living Heritage Tarot", "View the Research"]],
+  "Editorial": [["Art Book on the Origins of Diamonds", "Book"], ["ORIGIN Brand Identity", "@book"], ["Art Book on the Origins of Diamonds", "Illustrations"], ["Living Heritage Tarot", "@images"]],
   "Brand Identity": [["ORIGIN Brand Identity", "Brand Identity"]],
   "Installation": [["Voyage through the Diamond Realm", "Installation"]],
   "Digital Worlds": [["Living Heritage Cosmogony", "View World"], ["Mythological Labyrinth Metaverse", "Illustrations"]]
@@ -2187,8 +2205,11 @@ function Collage({ items, onOpen }) {
         return (
         <div key={ri} style={{ display: 'flex', gap: GAP + 'px', height: h + 'px' }}>
           {row.map((it, i) => (
-            <div key={i} onClick={() => onOpen(it)} className="cl-media" style={{ width: h * (it.ar || 1.5) + 'px', flex: '0 0 auto', position: 'relative', overflow: 'hidden', cursor: 'pointer' }}>
+            <div key={i} onClick={() => onOpen(it)} className="cl-media" onMouseEnter={e => { const v = e.currentTarget.querySelector('video.hv'); if (v) { v.play().catch(() => {}); } }} onMouseLeave={e => { const v = e.currentTarget.querySelector('video.hv'); if (v) v.pause(); }} style={{ width: h * (it.ar || 1.5) + 'px', flex: '0 0 auto', position: 'relative', cursor: 'pointer' }}>
+              <div className="cl-in">
               {it.video && !it.still ? <video src={it.video} poster={it.poster} muted loop autoPlay playsInline preload="metadata" /> : <img src={it.still ? it.poster : it.src} loading="lazy" alt="" />}
+              {it.still && !it.yt && <video className="hv" src={it.video} muted loop playsInline preload="none" />}
+              </div>
               {it.cap && <span className="jr-cap">{it.cap}</span>}
               {it.video && <span className="mz-label" style={{ position: 'absolute', right: '10px', bottom: '8px' }}><PlayIcon /></span>}
             </div>))}
@@ -2206,7 +2227,7 @@ function CategoryPage({ cat, onCat }) {
   const shown = cat === "Film" && sub !== "All Films" ? items.filter(it => filmSub(it) === sub) : items;
   const [vid, setVid] = useState(null);
   const [gal, setGal] = useState(null);
-  const imgs = shown.filter(i => !i.video);
+  const imgs = items.filter(i => !i.video);
   const open = it => { if (it.video) setVid(it); else setGal(imgs.indexOf(it)); };
   return (
     <div className="page-wrap catpage" style={{ maxWidth: "1180px", margin: "72px auto 0", padding: "80px 32px 120px" }}>
@@ -2215,10 +2236,14 @@ function CategoryPage({ cat, onCat }) {
         <h2 style={{ fontStyle: "italic", fontSize: "64px" }}>{tr(cat)}</h2>
         <p>{tr(CAT_INTRO[cat])}</p>
       </div>
+      {cat !== "Film" && <div className="pfilters" style={fa(r, 1)}>{FILTERS.map(x => <button key={x} className={x === cat ? "on" : ""} onClick={() => onCat(x)}>{tr(FILTER_LABEL[x])}</button>)}</div>}
       {cat === "Film"
-        ? <div className="pfilters" style={fa(r, 1)}>{FILM_SUBS.map(x => <button key={x} className={x === sub ? "on" : ""} onClick={() => setSub(x)}>{tr(x)}</button>)}</div>
-        : <div className="pfilters" style={fa(r, 1)}>{FILTERS.map(x => <button key={x} className={x === cat ? "on" : ""} onClick={() => onCat(x)}>{tr(FILTER_LABEL[x])}</button>)}</div>}
-      <div className="catwall" style={fa(r, 2)}><Collage key={cat + sub} items={shown} onOpen={open} /></div>
+        ? <div style={fa(r, 2)}>{["Brand Film", "Motion Design", "Artistic Film"].map(sc => { const its = items.filter(it => filmSub(it) === sc); return its.length ? (
+            <section key={sc} className="cat-sec">
+              <div className="cat-sec-h"><h3>{tr(sc)}</h3><span>{String(its.length).padStart(2, '0')}</span></div>
+              <div className="catwall"><Collage items={its} onOpen={open} /></div>
+            </section>) : null; })}</div>
+        : <div className="catwall" style={fa(r, 2)}><Collage key={cat} items={shown} onOpen={open} /></div>}
       {vid && <VideoModal url={vid.video} ratio={vid.yt ? '16 / 9' : (vid.ar < 1 ? '9 / 16' : '16 / 9')} label={vid.cap} onClose={() => setVid(null)} />}
       {gal !== null && <Gallery images={imgs.map(i => i.full || i.src)} label={tr(cat)} start={gal} onClose={() => setGal(null)} />}
     </div>
