@@ -106,7 +106,7 @@
       .fv figcaption b,.fv figcaption i{font-size:10px!important;}
     }
     .cd-wrap{position:relative;display:inline-flex;}
-    .scroll-cue{display:flex;flex-direction:column;align-items:center;gap:7px;margin:30px auto 0;background:none;border:none;padding:6px 14px;cursor:pointer;color:rgba(238,232,220,.74);opacity:0;transition:color .4s ease,opacity 1.4s ease;position:relative;z-index:2;}
+    .scroll-cue{display:flex;flex-direction:column;align-items:center;gap:7px;margin:30px auto 0;background:none;border:none;padding:6px 14px;cursor:pointer;color:rgba(238,232,220,.74);opacity:0;transition:color .4s ease,opacity 1.2s ease .5s;position:relative;z-index:2;}
     .scroll-cue.in{opacity:1;}
     .scroll-cue:hover{color:#f3ede2;}
     .scroll-cue .sc-line{display:block;width:.6px;height:34px;background:linear-gradient(to bottom,transparent,currentColor);transform-origin:top;animation:scLine 2.8s cubic-bezier(.6,0,.4,1) infinite;}
@@ -115,16 +115,17 @@
     .scroll-cue:focus{outline:none;}
     @keyframes scLine{0%{transform:scaleY(0);opacity:0}35%{transform:scaleY(1);opacity:1}75%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
     @keyframes scDrift{0%,30%{transform:translateY(-3px);opacity:.4}60%{transform:translateY(2px);opacity:1}100%{transform:translateY(4px);opacity:0}}
-    .cd-bar{position:fixed;top:96px;left:0;right:0;height:42px;display:flex;justify-content:center;align-items:center;gap:44px;background:rgba(10,14,28,.78);backdrop-filter:blur(26px) saturate(130%);-webkit-backdrop-filter:blur(26px) saturate(130%);border-bottom:.6px solid rgba(238,232,220,.08);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .4s ease,transform .4s ease,visibility 0s linear .4s;z-index:999;}
-    .cd-bar.open{opacity:1;visibility:visible;transform:none;transition:opacity .4s ease,transform .4s ease;}
+    .cd-bar{position:fixed;top:96px;left:0;right:0;height:46px;display:flex;justify-content:space-between;align-items:center;padding:0 48px;background:rgba(5,8,18,.5);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:.6px solid rgba(201,169,110,.26);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .4s ease,transform .4s ease,visibility 0s linear .4s,background .5s ease;z-index:999;}
+    .cd-bar.sc{background:rgba(8,10,20,.86);}
+    .cd-bar.open{opacity:1;visibility:visible;transform:none;transition:opacity .4s ease,transform .4s ease,background .5s ease;}
     .cd-bar::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px;}
-    .cd-bar button{position:relative;background:none;border:none;padding:6px 0;font-family:'Outfit',sans-serif;font-size:9.5px;letter-spacing:2.8px;text-transform:uppercase;font-weight:350;color:rgba(238,232,220,.7)!important;cursor:pointer;white-space:nowrap;transition:color .3s ease;}
-    .cd-bar button::after{content:"";position:absolute;left:50%;bottom:0;width:0;height:.6px;background:currentColor;transform:translateX(-50%);transition:width .4s ease;}
-    .cd-bar button:hover{color:#fff!important;}
+    .cd-bar button{position:relative;background:none;border:none;padding:6px 0;font-family:'Outfit',sans-serif;font-size:9px;letter-spacing:2.6px;text-transform:uppercase;font-weight:350;color:rgba(238,232,220,.62)!important;cursor:pointer;white-space:nowrap;transition:color .3s ease;}
+    .cd-bar button::after{content:"";position:absolute;left:0;right:2.6px;bottom:0;height:.8px;background:currentColor;transform:scaleX(0);transition:transform .4s ease;}
+    .cd-bar button:hover{color:#f3ede2!important;}
     .cd-bar button.on{color:#f6f1e7!important;font-weight:450;}
-    .cd-bar button.on::after,.cd-bar button:hover::after{width:100%;}
-    .cd-bar .sep{width:.6px;height:12px;background:rgba(238,232,220,.22);margin:0 -18px;}
-    .site-main{transition:padding-top .4s ease;} body.cd-bar-on .site-main{padding-top:42px;}
+    .cd-bar button.on::after{transform:scaleX(1);}
+    .cd-bar .dot{font-family:'Outfit',sans-serif;font-size:9px;color:rgba(238,232,220,.32);}
+    .site-main{transition:padding-top .4s ease;} body.cd-bar-on .site-main{padding-top:46px;}
     @media (max-width: 720px){ .cd-bar{display:none;} body.cd-bar-on .site-main{padding-top:0;} }
     .catpage .cat-kicker{font-family:'Outfit',sans-serif;font-size:9.5px;letter-spacing:3px;text-transform:uppercase;color:#c9a45e;margin-bottom:6px;}
     .catwall .jr-cap{position:absolute;left:12px;bottom:10px;right:44px;font-family:'Outfit',sans-serif;font-size:8.5px;letter-spacing:2.2px;text-transform:uppercase;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6);opacity:0;transition:opacity .4s ease;pointer-events:none;}
@@ -1368,10 +1369,10 @@ function Nav({ current, onChange, lang, setLang }) {
       </div>
       <button className={"mburger" + (mOpen ? " open" : "")} onClick={() => setMOpen(o => !o)} aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18"><polygon points="9,1 17,9 9,17 1,9" fill={mOpen ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1" /><path d="M5.5 9 H12.5" stroke="currentColor" strokeWidth="1" style={{ opacity: mOpen ? 0 : 1, transition: "opacity .3s" }} /></svg></button>
     </nav>
-    <div className={"cd-bar" + (inDir || ddHover ? " open" : "")} onMouseEnter={openDd} onMouseLeave={closeDd}>
+    <div className={"cd-bar" + (inDir || ddHover ? " open" : "") + (scrolled ? " sc" : "")} onMouseEnter={openDd} onMouseLeave={closeDd}>
       {["All", "Film", "Editorial", "Brand Identity", "Installation", "Digital Worlds"].map((c, i) => <React.Fragment key={c}>
         <button className={(c === "All" ? current === "Direction" : current === "cat:" + c) ? "on" : ""} onClick={() => { onChange(c === "All" ? "Direction" : "cat:" + c); window.scrollTo({ top: 0, behavior: "smooth" }); }}>{tr(c === "All" ? "Overview" : c)}</button>
-        {i === 0 && <span className="sep" />}
+        {i > 0 && i < 5 && <span className="dot">·</span>}
       </React.Fragment>)}
     </div>
     <div className={"mmenu" + (mOpen && scrolled ? " open" : "")}>
@@ -1450,10 +1451,9 @@ function EyeButton({ onClick }) {
   );
 }
 
-function ScrollCue() {
+function ScrollCue({ show }) {
   const [gone, setGone] = useState(false);
-  const [vis, setVis] = useState(false);
-  useEffect(() => { const t = setTimeout(() => setVis(true), 1600); return () => clearTimeout(t); }, []);
+  const vis = show;
   useEffect(() => { const f = () => setGone(window.scrollY > 120); f(); window.addEventListener('scroll', f, { passive: true }); return () => window.removeEventListener('scroll', f); }, []);
   const go = () => { const el = document.getElementById('day-zone'); el && window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 140, behavior: 'smooth' }); };
   return (
@@ -1491,8 +1491,8 @@ function Profile() {
         </div>
       </div>
 
-      <KeyTiles />
-      <ScrollCue />
+      <div style={fa(r, 3)}><KeyTiles /></div>
+      <ScrollCue show={r.includes(5)} />
       {anim && <AboutAnimModal title={anim} onClose={() => setAnim(null)} />}
 
       {/* ZONE JOUR — texte long, apparaît dans le beige */}
