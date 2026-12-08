@@ -1421,19 +1421,19 @@ function useT() { const lang = React.useContext(LangContext); return s => (lang 
 const SECTIONS = ["Profile", "Direction", "Research", "Writing", "Contact"];
 
 const TEXTS = [
-  { title: "Abstract Expressionism, the CIA's Trojan Horse", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "pollock.jpg", cut: "cut-pollock.webp", artist: "Jackson Pollock", work: "Autumn Rhythm, 1950", textFile: "critique-pollock.txt", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/lexpressionnisme-abstrait-cheval-de-troie-de-la-cia", text: "" },
-  { title: "The Raft of the Medusa, Theatrical Shipwreck of a World in Decline", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "writing-radeau.jpg", textFile: "critique-radeau.txt", cut: "cut-radeau.webp", artist: "Théodore Géricault", work: "The Raft of the Medusa, 1819", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/le-radeau-de-la-meduse-naufrage-theatral-dun-monde-en-declin", text: "" },
+  { title: "Abstract Expressionism, the CIA's Trojan Horse", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "pollock.jpg", anim: "pollock-anim.mp4", live: true, cut: "cut-pollock.webp", artist: "Jackson Pollock", work: "Autumn Rhythm, 1950", textFile: "critique-pollock.txt", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/lexpressionnisme-abstrait-cheval-de-troie-de-la-cia", text: "" },
+  { title: "The Raft of the Medusa, Theatrical Shipwreck of a World in Decline", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "writing-radeau.jpg", anim: "radeau-anim.mp4", live: true, textFile: "critique-radeau.txt", cut: "cut-radeau.webp", artist: "Théodore Géricault", work: "The Raft of the Medusa, 1819", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/le-radeau-de-la-meduse-naufrage-theatral-dun-monde-en-declin", text: "" },
   { title: "The Persistence of Memory, the Goldsmith and Time", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "writing-dali.jpg", cut: "cut-dali.webp", grow: "grow-dali.webp", artist: "Salvador Dalí", work: "The Persistence of Memory, 1931", textFile: "critique-persistance.txt", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/la-persistance-de-la-memoire-lorfevre-et-le-temps", text: "" },
-  { title: "From Basquiat to Black Lives Matter, from Pictorial Rage to Social Revolt", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "writing-basquiat.jpg", cut: "cut-basquiat.webp", artist: "Jean-Michel Basquiat", work: "Defacement, 1983", textFile: "critique-basquiat.txt", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/de-basquiat-a-black-lives-matter-de-la-rage-picturale-a-la-revolte-sociale", text: "" },
+  { title: "From Basquiat to Black Lives Matter, from Pictorial Rage to Social Revolt", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "writing-basquiat.jpg", anim: "basquiat-anim.mp4", live: true, cut: "cut-basquiat.webp", artist: "Jean-Michel Basquiat", work: "Defacement, 1983", textFile: "critique-basquiat.txt", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/de-basquiat-a-black-lives-matter-de-la-rage-picturale-a-la-revolte-sociale", text: "" },
   { title: "The Pandemic Scourge Through the Prism of Art", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "writing-bruegel.jpg", anim: "triumph-anim.mp4", live: true, grow: "bruegel-duo.webp", textFile: "critique-fleau.txt", cut: "cut-bruegel.webp", artist: "Pieter Bruegel the Elder", work: "The Triumph of Death, c. 1562", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/le-fleau-pandemique-a-travers-le-prisme-de-lart", text: "" },
   { title: "Naoshima & the Chichu Art Museum", category: "Essay", publication: "Independent", period: "2021–2024", image: "writing-chichu.jpg", pdf: "lile-de-lart.pdf", cut: "cut-chichu.webp", artist: "Tadao Ando", work: "Chichu Art Museum, Naoshima, 2004", text: "" },
   { title: "Claude Monet, the Sacred and Insular Experience of the Water Lilies", category: "Art Criticism", publication: "L'Île de l'Art", period: "2023", image: "writing-naoshima-monet.jpg", anim: "monet-anim.mp4", live: true, textFile: "critique-naoshima-monet.txt", artist: "Claude Monet", work: "Water Lilies, Chichu Art Museum, Naoshima", text: "" },
-  { title: "James Turrell, the Colour of Our Dreams through the Prism of Light", category: "Art Criticism", publication: "L'Île de l'Art", period: "2023", image: "writing-naoshima-turrell.jpg", textFile: "critique-naoshima-turrell.txt", artist: "James Turrell", work: "Open Sky, Chichu Art Museum, Naoshima, 2004", text: "" },
+  { title: "James Turrell, the Colour of Our Dreams through the Prism of Light", category: "Art Criticism", publication: "L'Île de l'Art", period: "2023", image: "writing-naoshima-turrell.jpg", anim: "turrell-anim.mp4", live: true, textFile: "critique-naoshima-turrell.txt", artist: "James Turrell", work: "Open Sky, Chichu Art Museum, Naoshima, 2004", text: "" },
   { title: "Walter De Maria, from the Imaginary of Travel to the Aesthetics of Presence", category: "Art Criticism", publication: "L'Île de l'Art", period: "2023", image: "writing-naoshima-demaria.jpg", textFile: "critique-naoshima-demaria.txt", artist: "Walter De Maria", work: "Time / Timeless / No Time, Chichu Art Museum, Naoshima, 2004", text: "" },
   { title: "The Power of Myths", category: "Research", publication: "Cartier", period: "2022", image: "writing-power-of-myths.jpg", pdf: "cartier-myths-2023.pdf", cut: "cut-myths.webp", anim: "rousseau-anim.mp4", live: true, grow: "grow-rousseau", artist: "Henri Rousseau", work: "The Dream, 1910", text: "" },
-  { title: "Beauty, Love & Fertility", category: "Mythologie Cartier", publication: "Cartier", period: "Mai 2022", image: "writing-beaute-hd.jpg", textFile: "texte-beaute.txt", artist: "Camillo Boccaccino", work: "Venus Suckling Cupid", text: "" },
+  { title: "Beauty, Love & Fertility", category: "Mythologie Cartier", publication: "Cartier", period: "Mai 2022", image: "writing-beaute-hd.jpg", anim: "beaute-anim.mp4", live: true, textFile: "texte-beaute.txt", artist: "Camillo Boccaccino", work: "Venus Suckling Cupid", text: "" },
   { title: "The Panther", category: "Mythologie Cartier", publication: "Cartier", period: "Juin 2022", image: "writing-panthere-hd.jpg", textFile: "texte-panthere.txt", artist: "Franz Marc", work: "The Tiger, 1912", text: "" },
-  { title: "Cartier the Magician, Revelation & Transformation", category: "Mythologie Cartier", publication: "Cartier", period: "Juin 2022", image: "writing-magicien-hd.jpg", textFile: "texte-magicien.txt", artist: "Jan Brueghel the Elder", work: "Allegory of Fire", text: "" },
+  { title: "Cartier the Magician, Revelation & Transformation", category: "Mythologie Cartier", publication: "Cartier", period: "Juin 2022", image: "writing-magicien-hd.jpg", anim: "magicien-anim.mp4", live: true, textFile: "texte-magicien.txt", artist: "Jan Brueghel the Elder", work: "Allegory of Fire", text: "" },
   { title: "Rock Crystal Brooch, New York, 1926", category: "Hidden Stories", publication: "Cartier", period: "", image: "writing-rock-crystal.jpg", pdf: "rock-crystal-brooch.pdf", cut: "cut-crystal.webp", artist: "Cartier New York", work: "Rock Crystal Brooch, 1926", text: "" },
 ];
 
@@ -2708,13 +2708,14 @@ ReactDOM.createRoot(document.getElementById("root")).render(<App />);
       }, {passive:true});
       document.addEventListener('scroll', function(){ if(!ticking){ticking=true; requestAnimationFrame(update);} }, {passive:true});
       document.addEventListener('mouseover', function(e){
-        if(e.target.closest('a,button,nav span,[onclick]')){
+        if(e.target.closest('a,button,nav span,[onclick],.wcard')){
           cp.setAttribute('fill',col);
         }
         cur.classList.toggle('lnk', !!e.target.closest('a,button,nav span,[onclick],.wcard,.cl-media,.proj-item img,.vm-ch'));
       });
       document.addEventListener('mouseout', function(e){
-        if(e.target.closest('a,button,nav span,[onclick]')){
+        const to=e.relatedTarget; if(to && to.closest && to.closest('a,button,nav span,[onclick],.wcard')) return;
+        if(e.target.closest('a,button,nav span,[onclick],.wcard')){
           cp.setAttribute('fill','none');
         }
       });
