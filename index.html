@@ -2707,18 +2707,13 @@ ReactDOM.createRoot(document.getElementById("root")).render(<App />);
         lx=e.clientX; ly=e.clientY; if(!ticking){ticking=true; requestAnimationFrame(update);}
       }, {passive:true});
       document.addEventListener('scroll', function(){ if(!ticking){ticking=true; requestAnimationFrame(update);} }, {passive:true});
+      const LNK='a,button,label,[role=button],nav span,[onclick],.wcard,.cl-media,.proj-item img,.vm-ch,.pl-row,.b3d,select,summary';
       document.addEventListener('mouseover', function(e){
-        if(e.target.closest('a,button,nav span,[onclick],.wcard')){
-          cp.setAttribute('fill',col);
-        }
-        cur.classList.toggle('lnk', !!e.target.closest('a,button,nav span,[onclick],.wcard,.cl-media,.proj-item img,.vm-ch'));
+        const on=!!(e.target.closest && e.target.closest(LNK));
+        cp.setAttribute('fill', on ? col : 'none');
+        cur.classList.toggle('lnk', on);
       });
-      document.addEventListener('mouseout', function(e){
-        const to=e.relatedTarget; if(to && to.closest && to.closest('a,button,nav span,[onclick],.wcard')) return;
-        if(e.target.closest('a,button,nav span,[onclick],.wcard')){
-          cp.setAttribute('fill','none');
-        }
-      });
+      document.addEventListener('mouseleave', function(){ cp.setAttribute('fill','none'); cur.classList.remove('lnk'); });
     })();
   </script>
 
