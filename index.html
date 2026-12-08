@@ -1424,6 +1424,7 @@ const I18N = { fr: {
 "Art Thinking · Jewellery Art History": "艺术思维 · 珠宝艺术史",
 } };
 
+const jl = (a, b) => { if (!b) return a; const x = String(a).toLowerCase(), y = String(b).toLowerCase().replace(/^(watch|view|voir|regarder)\s+/, ''); return x.includes(y) ? a : a + ' · ' + b; };
 const LangContext = React.createContext('en');
 function useT() { const lang = React.useContext(LangContext); return s => (lang !== 'en' && I18N[lang] && I18N[lang][s]) || s; }
 
@@ -2129,9 +2130,9 @@ function ProjectCard({ project, isCreative, onPdf, boxed, onCat, curCat }) {
   const [linkVideo, setLinkVideo] = useState(null);
   return (
     <div style={{ borderTop: boxed ? "none" : "0.5px solid #d6cec6", padding: "40px 0 48px" }}>
-      {showVideo && <VideoModal url={showVideo.url} ratio={showVideo.ratio} label={tr(project.title) + ' · ' + tr(showVideo.label)} chapters={chapMz ? chapMz.items : null} onClose={() => setShowVideo(null)} />}
+      {showVideo && <VideoModal url={showVideo.url} ratio={showVideo.ratio} label={jl(tr(project.title), tr(showVideo.label))} chapters={chapMz ? chapMz.items : null} onClose={() => setShowVideo(null)} />}
       {linkVideo && <VideoModal url={linkVideo.url} label={linkVideo.label} onClose={() => setLinkVideo(null)} />}
-      {mosaic !== null && project.mosaics && <Mosaic items={project.mosaics[mosaic].items} cols={project.mosaics[mosaic].cols} strips={project.mosaics[mosaic].strips} masonry={project.mosaics[mosaic].masonry} groups={project.mosaics[mosaic].groups} films={project.mosaics[mosaic].films} free={project.mosaics[mosaic].free} label={tr(project.title) + ' · ' + tr(project.mosaics[mosaic].title)} onClose={() => setMosaic(null)} />}
+      {mosaic !== null && project.mosaics && <Mosaic items={project.mosaics[mosaic].items} cols={project.mosaics[mosaic].cols} strips={project.mosaics[mosaic].strips} masonry={project.mosaics[mosaic].masonry} groups={project.mosaics[mosaic].groups} films={project.mosaics[mosaic].films} free={project.mosaics[mosaic].free} label={jl(tr(project.title), tr(project.mosaics[mosaic].title))} onClose={() => setMosaic(null)} />}
       {showGallery && project.images && project.images.length > 0 && <Gallery images={project.images} label={tr(project.title) + (project.house ? ' · ' + project.house : '')} onClose={() => setShowGallery(false)} />}
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", gap: "8px" }}>
         <div style={{ display: "flex", alignItems: "baseline", gap: "16px", flexWrap: "wrap" }}>
@@ -2158,7 +2159,7 @@ function ProjectCard({ project, isCreative, onPdf, boxed, onCat, curCat }) {
         {project.links && project.links.length > 0 && <div style={{ display: "flex", flexDirection: "column", gap: "10px", marginTop: videos.length ? "6px" : 0 }}>{project.links.map((l, i) => l.pdf ? (
           <button key={i} onClick={() => onPdf && onPdf(l.url, tr(l.label))} style={{ fontFamily: "'Outfit',sans-serif", fontSize: "13px", color: "#2c2622", background: "none", border: "none", borderBottom: "0.5px solid #d6cec6", paddingBottom: "3px", fontWeight: 350, cursor: "pointer", textAlign: "left", maxWidth: "600px", padding: "0 0 3px 0" }}>{tr(l.label)} →</button>
         ) : /youtu\.be\/|youtube\.com\//.test(l.url) ? (
-          <button key={i} onClick={() => setLinkVideo({ url: l.url, label: tr(project.title) + ' · ' + tr(l.label) })} style={{ fontFamily: "'Outfit',sans-serif", fontSize: "13px", color: "#2c2622", background: "none", border: "none", borderBottom: "0.5px solid #d6cec6", paddingBottom: "3px", fontWeight: 350, cursor: "pointer", textAlign: "left", maxWidth: "600px", padding: "0 0 3px 0", transition: "border-color 0.3s" }} onMouseEnter={e => e.target.style.borderColor = "#2c2622"} onMouseLeave={e => e.target.style.borderColor = "#d6cec6"}>{tr(l.label)} →</button>
+          <button key={i} onClick={() => setLinkVideo({ url: l.url, label: jl(tr(project.title), tr(l.label)) })} style={{ fontFamily: "'Outfit',sans-serif", fontSize: "13px", color: "#2c2622", background: "none", border: "none", borderBottom: "0.5px solid #d6cec6", paddingBottom: "3px", fontWeight: 350, cursor: "pointer", textAlign: "left", maxWidth: "600px", padding: "0 0 3px 0", transition: "border-color 0.3s" }} onMouseEnter={e => e.target.style.borderColor = "#2c2622"} onMouseLeave={e => e.target.style.borderColor = "#d6cec6"}>{tr(l.label)} →</button>
         ) : (
           <a key={i} href={l.url} target="_blank" rel="noopener noreferrer" style={{ fontFamily: "'Outfit',sans-serif", fontSize: "13px", color: "#2c2622", textDecoration: "none", borderBottom: "0.5px solid #d6cec6", paddingBottom: "3px", fontWeight: 350, transition: "border-color 0.3s", maxWidth: "600px" }} onMouseEnter={e => e.target.style.borderColor = "#2c2622"} onMouseLeave={e => e.target.style.borderColor = "#d6cec6"}>{tr(l.label)} →</a>
         ))}</div>}
