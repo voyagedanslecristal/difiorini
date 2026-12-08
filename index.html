@@ -196,18 +196,18 @@
     .bp-pdf > div{padding:20px 24px!important;gap:16px!important;}
     @media (max-width:760px){ .bp-wrap{grid-template-columns:1fr;} .b3d{height:500px;} .bp-pdf{height:520px;} }
     .nav-logo{position:relative;}
-    .nav-logo > span:not(.nl-icon){transition:opacity .5s ease,filter .5s ease,color .8s ease;} .nav-sub span{transition:color .8s ease;}
-    .nav-logo.ico > span:not(.nl-icon){opacity:0;filter:blur(3px);}
-    .nl-icon{position:absolute;left:50%;top:50%;width:132px;height:66px;transform:translate(-50%,-50%);color:#eee8d8;pointer-events:none;animation:niIn .5s ease both, niOut .7s ease 4.3s both;}
+    .nav-logo > span:not(.nl-icon){transition:opacity .7s ease,filter .7s ease,transform .8s cubic-bezier(.4,0,.2,1),letter-spacing .8s ease,color .8s ease;} .nav-sub span{transition:color .8s ease;}
+    .nav-logo.ico > span:not(.nl-icon){opacity:0;filter:blur(6px);transform:scale(.82);letter-spacing:-.04em;transition:opacity .55s ease,filter .55s ease,transform .6s cubic-bezier(.4,0,.2,1),letter-spacing .6s ease;}
+    .nl-icon{position:absolute;left:50%;top:50%;width:132px;height:66px;transform:translate(-50%,-50%);color:#eee8d8;pointer-events:none;animation:niIn .7s ease .15s both, niOut .7s ease 3.85s both;}
     .nl-icon svg{width:100%;height:100%;overflow:visible;}
     .ni-draw{stroke-dasharray:1;stroke-dashoffset:1;animation-name:niDraw;animation-timing-function:cubic-bezier(.45,.05,.45,.95);animation-fill-mode:forwards;}
     .ni-spark{opacity:0;transform-origin:60px 30px;animation:niSpark 1.2s ease 1.4s both;}
     @keyframes niDraw{to{stroke-dashoffset:0}}
-    @keyframes niIn{from{opacity:0}to{opacity:1}}
+    @keyframes niIn{from{opacity:0;filter:blur(4px)}to{opacity:1;filter:none}}
     @keyframes niOut{to{opacity:0}}
     @keyframes niSpark{0%{opacity:0;transform:scale(.6)}50%{opacity:1}100%{opacity:.85;transform:scale(1)}}
     @media (max-width:760px){ .nl-icon{display:none;} .nav-logo.ico > span{opacity:1;filter:none;} }
-    .ni-txt{stroke-dasharray:420;stroke-dashoffset:420;animation:niTxt 4s cubic-bezier(.45,.05,.45,.95) forwards;} @keyframes niTxt{to{stroke-dashoffset:0}}
+    .ni-txt{stroke-dasharray:420;stroke-dashoffset:420;animation:niTxt 3s cubic-bezier(.45,.05,.45,.95) .2s forwards;} @keyframes niTxt{to{stroke-dashoffset:0}}
     .ni-fade{opacity:0;animation:niIn 1s ease forwards;}
     .bi-head{margin:0 0 56px;max-width:720px;}
     .bi-head h3{font-family:'EB Garamond',serif;font-weight:400;font-size:34px;color:#f4eee3;margin:0 0 16px;letter-spacing:.01em;}
@@ -1421,19 +1421,19 @@ function useT() { const lang = React.useContext(LangContext); return s => (lang 
 const SECTIONS = ["Profile", "Direction", "Research", "Writing", "Contact"];
 
 const TEXTS = [
-  { title: "Abstract Expressionism, the CIA's Trojan Horse", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "pollock.jpg", anim: "pollock-anim.mp4", live: true, cut: "cut-pollock.webp", artist: "Jackson Pollock", work: "Autumn Rhythm, 1950", textFile: "critique-pollock.txt", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/lexpressionnisme-abstrait-cheval-de-troie-de-la-cia", text: "" },
-  { title: "The Raft of the Medusa, Theatrical Shipwreck of a World in Decline", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "writing-radeau.jpg", anim: "radeau-anim.mp4", live: true, textFile: "critique-radeau.txt", cut: "cut-radeau.webp", artist: "Théodore Géricault", work: "The Raft of the Medusa, 1819", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/le-radeau-de-la-meduse-naufrage-theatral-dun-monde-en-declin", text: "" },
+  { title: "Abstract Expressionism, the CIA's Trojan Horse", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "pollock.jpg", cut: "cut-pollock.webp", artist: "Jackson Pollock", work: "Autumn Rhythm, 1950", textFile: "critique-pollock.txt", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/lexpressionnisme-abstrait-cheval-de-troie-de-la-cia", text: "" },
+  { title: "The Raft of the Medusa, Theatrical Shipwreck of a World in Decline", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "writing-radeau.jpg", textFile: "critique-radeau.txt", cut: "cut-radeau.webp", artist: "Théodore Géricault", work: "The Raft of the Medusa, 1819", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/le-radeau-de-la-meduse-naufrage-theatral-dun-monde-en-declin", text: "" },
   { title: "The Persistence of Memory, the Goldsmith and Time", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "writing-dali.jpg", cut: "cut-dali.webp", grow: "grow-dali.webp", artist: "Salvador Dalí", work: "The Persistence of Memory, 1931", textFile: "critique-persistance.txt", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/la-persistance-de-la-memoire-lorfevre-et-le-temps", text: "" },
-  { title: "From Basquiat to Black Lives Matter, from Pictorial Rage to Social Revolt", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "writing-basquiat.jpg", anim: "basquiat-anim.mp4", live: true, cut: "cut-basquiat.webp", artist: "Jean-Michel Basquiat", work: "Defacement, 1983", textFile: "critique-basquiat.txt", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/de-basquiat-a-black-lives-matter-de-la-rage-picturale-a-la-revolte-sociale", text: "" },
+  { title: "From Basquiat to Black Lives Matter, from Pictorial Rage to Social Revolt", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "writing-basquiat.jpg", cut: "cut-basquiat.webp", artist: "Jean-Michel Basquiat", work: "Defacement, 1983", textFile: "critique-basquiat.txt", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/de-basquiat-a-black-lives-matter-de-la-rage-picturale-a-la-revolte-sociale", text: "" },
   { title: "The Pandemic Scourge Through the Prism of Art", category: "Art Criticism", publication: "Bilan Magazine", period: "2020", image: "writing-bruegel.jpg", anim: "triumph-anim.mp4", live: true, grow: "bruegel-duo.webp", textFile: "critique-fleau.txt", cut: "cut-bruegel.webp", artist: "Pieter Bruegel the Elder", work: "The Triumph of Death, c. 1562", url: "https://www.bilan.ch/opinions/laura-rachel-dubos/le-fleau-pandemique-a-travers-le-prisme-de-lart", text: "" },
   { title: "Naoshima & the Chichu Art Museum", category: "Essay", publication: "Independent", period: "2021–2024", image: "writing-chichu.jpg", pdf: "lile-de-lart.pdf", cut: "cut-chichu.webp", artist: "Tadao Ando", work: "Chichu Art Museum, Naoshima, 2004", text: "" },
   { title: "Claude Monet, the Sacred and Insular Experience of the Water Lilies", category: "Art Criticism", publication: "L'Île de l'Art", period: "2023", image: "writing-naoshima-monet.jpg", anim: "monet-anim.mp4", live: true, textFile: "critique-naoshima-monet.txt", artist: "Claude Monet", work: "Water Lilies, Chichu Art Museum, Naoshima", text: "" },
-  { title: "James Turrell, the Colour of Our Dreams through the Prism of Light", category: "Art Criticism", publication: "L'Île de l'Art", period: "2023", image: "writing-naoshima-turrell.jpg", anim: "turrell-anim.mp4", live: true, textFile: "critique-naoshima-turrell.txt", artist: "James Turrell", work: "Open Sky, Chichu Art Museum, Naoshima, 2004", text: "" },
+  { title: "James Turrell, the Colour of Our Dreams through the Prism of Light", category: "Art Criticism", publication: "L'Île de l'Art", period: "2023", image: "writing-naoshima-turrell.jpg", textFile: "critique-naoshima-turrell.txt", artist: "James Turrell", work: "Open Sky, Chichu Art Museum, Naoshima, 2004", text: "" },
   { title: "Walter De Maria, from the Imaginary of Travel to the Aesthetics of Presence", category: "Art Criticism", publication: "L'Île de l'Art", period: "2023", image: "writing-naoshima-demaria.jpg", textFile: "critique-naoshima-demaria.txt", artist: "Walter De Maria", work: "Time / Timeless / No Time, Chichu Art Museum, Naoshima, 2004", text: "" },
   { title: "The Power of Myths", category: "Research", publication: "Cartier", period: "2022", image: "writing-power-of-myths.jpg", pdf: "cartier-myths-2023.pdf", cut: "cut-myths.webp", anim: "rousseau-anim.mp4", live: true, grow: "grow-rousseau", artist: "Henri Rousseau", work: "The Dream, 1910", text: "" },
-  { title: "Beauty, Love & Fertility", category: "Mythologie Cartier", publication: "Cartier", period: "Mai 2022", image: "writing-beaute-hd.jpg", anim: "beaute-anim.mp4", live: true, textFile: "texte-beaute.txt", artist: "Camillo Boccaccino", work: "Venus Suckling Cupid", text: "" },
+  { title: "Beauty, Love & Fertility", category: "Mythologie Cartier", publication: "Cartier", period: "Mai 2022", image: "writing-beaute-hd.jpg", textFile: "texte-beaute.txt", artist: "Camillo Boccaccino", work: "Venus Suckling Cupid", text: "" },
   { title: "The Panther", category: "Mythologie Cartier", publication: "Cartier", period: "Juin 2022", image: "writing-panthere-hd.jpg", textFile: "texte-panthere.txt", artist: "Franz Marc", work: "The Tiger, 1912", text: "" },
-  { title: "Cartier the Magician, Revelation & Transformation", category: "Mythologie Cartier", publication: "Cartier", period: "Juin 2022", image: "writing-magicien-hd.jpg", anim: "magicien-anim.mp4", live: true, textFile: "texte-magicien.txt", artist: "Jan Brueghel the Elder", work: "Allegory of Fire", text: "" },
+  { title: "Cartier the Magician, Revelation & Transformation", category: "Mythologie Cartier", publication: "Cartier", period: "Juin 2022", image: "writing-magicien-hd.jpg", textFile: "texte-magicien.txt", artist: "Jan Brueghel the Elder", work: "Allegory of Fire", text: "" },
   { title: "Rock Crystal Brooch, New York, 1926", category: "Hidden Stories", publication: "Cartier", period: "", image: "writing-rock-crystal.jpg", pdf: "rock-crystal-brooch.pdf", cut: "cut-crystal.webp", artist: "Cartier New York", work: "Rock Crystal Brooch, 1926", text: "" },
 ];
 
@@ -1517,13 +1517,20 @@ function NavIcon({ kind }) {
   const G = '#cbb791';
   if (kind === 'Writing') return <svg viewBox="0 0 120 60" className="ni">
       <text x="60" y="47" textAnchor="middle" fontFamily="'Cormorant Garamond',serif" fontWeight="300" fontStyle="italic" fontSize="58" fill="none" stroke="currentColor" strokeWidth=".55" className="ni-txt">&amp;</text>
-      <path d="M42 54 H 78" {...P} strokeWidth=".5" stroke={G} pathLength="1" className="ni-draw" style={{ animationDuration: '1.4s', animationDelay: '2.6s' }} /></svg>;
+      <path d="M40 55 H 80" {...P} strokeWidth=".8" stroke={G} pathLength="1" className="ni-draw" style={{ animationDuration: '1s', animationDelay: '2.4s' }} /></svg>;
+  if (kind === 'About') return <svg viewBox="16 2 92 56" className="ni">
+      <path d="M33 15 C 48 7, 72 6, 90 13" {...P} strokeWidth="1.1" pathLength="1" className="ni-draw" style={{ animationDuration: '1.1s' }} />
+      <path d="M35 29 C 47 18, 72 17, 88 27 L 101 27" {...P} pathLength="1" className="ni-draw" style={{ animationDuration: '1.3s', animationDelay: '.4s' }} />
+      <path d="M35 29 C 49 37, 70 37, 88 27" {...P} pathLength="1" className="ni-draw" style={{ animationDuration: '1.1s', animationDelay: '.7s' }} />
+      <circle cx="60" cy="27" r="6.2" fill={G} className="ni-fade" style={{ animationDelay: '1.5s' }} />
+      <path d="M51 35 L 48 52" {...P} pathLength="1" className="ni-draw" style={{ animationDuration: '.7s', animationDelay: '1.8s' }} />
+      <path d="M62 35 C 63 44, 70 50, 78 48 C 86 46, 86 38, 80 37 C 76 37, 75 41, 78 43" {...P} pathLength="1" className="ni-draw" style={{ animationDuration: '1.2s', animationDelay: '2.1s' }} /></svg>;
   if (kind === 'Research') return <svg viewBox="0 0 120 60" className="ni">
       <circle cx="60" cy="30" r="24" {...P} pathLength="1" className="ni-draw" style={{ animationDuration: '2s' }} />
       <circle cx="60" cy="30" r="16" {...P} strokeWidth=".5" opacity=".7" pathLength="1" className="ni-draw" style={{ animationDuration: '2s', animationDelay: '.25s' }} />
       <ellipse cx="60" cy="30" rx="24" ry="8.5" {...P} strokeWidth=".5" stroke={G} pathLength="1" className="ni-draw" style={{ animationDuration: '2s', animationDelay: '.5s' }} />
       <g className="ni-fade" style={{ animationDelay: '.8s' }}><animateTransform attributeName="transform" type="rotate" values="0 60 30;200 60 30" dur="3s" begin="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".45 .05 .45 .95" /><path d="M60 30 L60 8" {...P} strokeWidth="1" /><circle cx="60" cy="30" r="1.3" fill="currentColor" /></g></svg>;
-  return <svg viewBox="0 0 120 60" className="ni">
+  return <svg viewBox="27 9 66 42" className="ni">
       <rect x="31" y="12" width="58" height="36" {...P} strokeWidth=".5" opacity=".7" pathLength="1" className="ni-draw" style={{ animationDuration: '2s' }} />
       <path d="M67 12 V 48 M67 34 H 89 M75 34 V 48 M67 40 H 75" {...P} strokeWidth=".4" opacity=".55" className="ni-fade" style={{ animationDelay: '.6s' }} />
       <path d="M31 48 A36 36 0 0 1 67 12 A22 22 0 0 1 89 34 A14 14 0 0 1 75 48 A8 8 0 0 1 67 40 A6 6 0 0 1 73 34" {...P} strokeWidth=".9" stroke={G} pathLength="1" className="ni-draw" style={{ animationDuration: '3s', animationDelay: '.5s' }} /></svg>;
@@ -1534,8 +1541,8 @@ function Nav({ current, onChange, lang, setLang }) {
   const isOn = s => current === s || (s === "Direction" && String(current).startsWith("cat:"));
   const [scrolled, setScrolled] = useState(false);
   const [mOpen, setMOpen] = useState(false);
-  const [icon, setIcon] = useState(null); const icT = React.useRef(null);
-  const showIcon = k => { clearTimeout(icT.current); setIcon(k); icT.current = setTimeout(() => setIcon(null), 5000); };
+  const [icon, setIcon] = useState(null); const [icoOut, setIcoOut] = useState(false); const icK = React.useRef(0); const icT = React.useRef(null); const icT2 = React.useRef(null);
+  const showIcon = k => { clearTimeout(icT.current); clearTimeout(icT2.current); setIcoOut(false); if (icon !== k) icK.current = Date.now(); setIcon(k); const d = ({ Writing: 4600, Research: 4600, Direction: 4400, About: 4400 })[k] || 4600; icT2.current = setTimeout(() => setIcoOut(true), d - 800); icT.current = setTimeout(() => { setIcon(null); setIcoOut(false); }, d); };
   const [ddHover, setDdHover] = useState(false);
   const ddT = React.useRef(null);
   const openDd = () => { clearTimeout(ddT.current); setDdHover(true); };
@@ -1571,7 +1578,7 @@ function Nav({ current, onChange, lang, setLang }) {
     <>
     <nav className={"glass-nav" + (scrolled ? " nav-scrolled" : "")} style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 100, display: "grid", gridTemplateColumns: "1fr auto 1fr", alignItems: "center", padding: "0 48px", height: "96px" }}>
       <div className="nav-left" style={{ display: "flex", gap: "32px", alignItems: "center" }}>
-        <button onClick={() => { onChange("Profile"); window.scrollTo({top:0,behavior:"smooth"}); }} style={{ background: "none", border: "none", fontFamily: "'Outfit',sans-serif", fontSize: "10.5px", fontWeight: current === "Profile" ? 500 : 350, letterSpacing: "3px", textTransform: "uppercase", color: "#9e948a", padding: "6px 0", position: "relative", transition: "color 0.4s ease", cursor: "pointer" }}>
+        <button onMouseEnter={() => showIcon("About")} onClick={() => { onChange("Profile"); window.scrollTo({top:0,behavior:"smooth"}); }} style={{ background: "none", border: "none", fontFamily: "'Outfit',sans-serif", fontSize: "10.5px", fontWeight: current === "Profile" ? 500 : 350, letterSpacing: "3px", textTransform: "uppercase", color: "#9e948a", padding: "6px 0", position: "relative", transition: "color 0.4s ease", cursor: "pointer" }}>
           {tr("About")}
           <span style={{ position: "absolute", bottom: 0, left: "50%", transform: "translateX(-50%)", width: current === "Profile" ? "100%" : "0%", height: "1px", background: "currentColor", transition: "width 0.4s ease" }} />
         </button>
@@ -1582,7 +1589,7 @@ function Nav({ current, onChange, lang, setLang }) {
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
         </a>
       </div>
-      <button className={"nav-logo" + (icon ? " ico" : "")} onClick={() => { onChange("Profile"); window.scrollTo({top:0,behavior:"smooth"}); }} style={{ background: "none", border: "none", padding: "0 40px", fontFamily: "'EB Garamond',serif", fontSize: "40px", fontWeight: 300, fontStyle: "italic", letterSpacing: "1px", color: "#eee8d8", cursor: "pointer", display: "flex", flexDirection: "column", alignItems: "center", lineHeight: 1 }}><span className="nl-name">Di Fiorini</span><span className="nav-sub"><span>{tr("Creative & Strategic Director")}</span><span>{tr("Art & Jewellery Historian")}</span></span>{icon && <span className="nl-icon" key={icon + Date.now()}><NavIcon kind={icon} /></span>}</button>
+      <button className={"nav-logo" + (icon && !icoOut ? " ico" : "")} onClick={() => { onChange("Profile"); window.scrollTo({top:0,behavior:"smooth"}); }} style={{ background: "none", border: "none", padding: "0 40px", fontFamily: "'EB Garamond',serif", fontSize: "40px", fontWeight: 300, fontStyle: "italic", letterSpacing: "1px", color: "#eee8d8", cursor: "pointer", display: "flex", flexDirection: "column", alignItems: "center", lineHeight: 1 }}><span className="nl-name">Di Fiorini</span><span className="nav-sub"><span>{tr("Creative & Strategic Director")}</span><span>{tr("Art & Jewellery Historian")}</span></span>{icon && <span className="nl-icon" key={icon + icK.current} style={{ animationDelay: "0s, " + ((({ Writing: 4600, Research: 4600, Direction: 4400, About: 4400 })[icon] || 4600) / 1000 - .75) + "s" }}><NavIcon kind={icon} /></span>}</button>
       <div className="nav-right" style={{ display: "flex", gap: "36px", justifyContent: "flex-end", alignItems: "center" }}>
         {["Direction","Research","Writing"].map(s => { const b = (<button key={s} onMouseEnter={() => showIcon(s)} onClick={() => { onChange(s); window.scrollTo({top:0,behavior:"smooth"}); }} style={{ background: "none", border: "none", fontFamily: "'Outfit',sans-serif", fontSize: "10.5px", fontWeight: isOn(s) ? 500 : 350, letterSpacing: "3px", textTransform: "uppercase", color: "#9e948a", padding: "6px 0", position: "relative", transition: "color 0.4s ease", cursor: "pointer", whiteSpace: "nowrap" }}>
             {tr(s === "Direction" ? "Creative Direction" : s)}
