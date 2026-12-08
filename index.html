@@ -27,7 +27,7 @@
     .wcard .wimg{filter:grayscale(100%) contrast(1.02);transition:filter .6s ease;}
     .wpic::before{display:none;}
     .wprint{position:absolute;inset:22px 26px;--pb:0px;box-shadow:0 0 0 .5px rgba(40,28,16,.20),0 1px 1px rgba(40,28,16,.14),0 1.5px 3px -1px rgba(40,28,16,.12);}
-    .wprint img{width:100%;height:100%;object-fit:cover;display:block;}
+    .wprint picture{display:block;width:100%;height:100%;} .wprint img{width:100%;height:100%;object-fit:cover;display:block;}
     .wanim{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease;pointer-events:none;} .wcard:hover .wanim{opacity:1;} @media (hover:none){ .wcard.inview .wanim{opacity:1;} }
     .wcard:hover .wimg{filter:none!important;}
     .wwork{font-family:'EB Garamond',serif;font-size:13.5px;color:#6d645b;margin:-6px 0 12px;line-height:1.35;}
@@ -2302,7 +2302,7 @@ function TextsEssays() {
               <div className="wpic" style={{ flex: 1, minHeight: 0, position: "relative", display: "flex", alignItems: "center", justifyContent: "center" }}>
                 {article.image
                   ? <div className="wprint">
-                      <img className="wimg" src={article.image} alt="" onError={e => e.target.style.display='none'} />
+                      <picture><source media="(max-width:760px)" srcSet={article.image.replace(/\.\w+$/, "-m.jpg")} /><img className="wimg" src={article.image} alt="" decoding="async" onError={e => e.target.style.display='none'} /></picture>
                       {article.anim && <video className="wanim" src={article.anim} muted loop playsInline preload="none" />}
                       </div>
                   : <span style={{ fontFamily: "'EB Garamond',serif", fontSize: s.col === "span 2" ? "72px" : "48px", color: "rgba(44,38,34,0.06)", fontStyle: "italic" }}>{i + 1}</span>
