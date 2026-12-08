@@ -196,18 +196,18 @@
     .bp-pdf > div{padding:20px 24px!important;gap:16px!important;}
     @media (max-width:760px){ .bp-wrap{grid-template-columns:1fr;} .b3d{height:500px;} .bp-pdf{height:520px;} }
     .nav-logo{position:relative;}
-    .nav-logo > span:not(.nl-icon){transition:opacity .7s ease,filter .7s ease,transform .8s cubic-bezier(.4,0,.2,1),letter-spacing .8s ease,color .8s ease;} .nav-sub span{transition:color .8s ease;}
-    .nav-logo.ico > span:not(.nl-icon){opacity:0;filter:blur(6px);transform:scale(.82);letter-spacing:-.04em;transition:opacity .55s ease,filter .55s ease,transform .6s cubic-bezier(.4,0,.2,1),letter-spacing .6s ease;}
-    .nl-icon{position:absolute;left:50%;top:50%;width:132px;height:66px;transform:translate(-50%,-50%);color:#eee8d8;pointer-events:none;animation:niIn .7s ease .15s both, niOut .7s ease 3.85s both;}
+    .nav-logo > span:not(.nl-icon){transition:opacity .75s cubic-bezier(.4,0,.2,1),filter .75s cubic-bezier(.4,0,.2,1),color .8s ease;} .nav-sub span{transition:color .8s ease;}
+    .nav-logo.ico > span:not(.nl-icon){opacity:0;filter:blur(5px);transition:opacity .6s cubic-bezier(.4,0,.2,1),filter .6s cubic-bezier(.4,0,.2,1);}
+    .nl-icon{position:absolute;left:50%;top:50%;width:132px;height:66px;transform:translate(-50%,-50%);color:#eee8d8;pointer-events:none;animation:niIn .75s cubic-bezier(.4,0,.2,1) .2s both, niOut .7s cubic-bezier(.4,0,.2,1) 2.2s both;}
     .nl-icon svg{width:100%;height:100%;overflow:visible;}
     .ni-draw{stroke-dasharray:1;stroke-dashoffset:1;animation-name:niDraw;animation-timing-function:cubic-bezier(.45,.05,.45,.95);animation-fill-mode:forwards;}
     .ni-spark{opacity:0;transform-origin:60px 30px;animation:niSpark 1.2s ease 1.4s both;}
     @keyframes niDraw{to{stroke-dashoffset:0}}
-    @keyframes niIn{from{opacity:0;filter:blur(4px)}to{opacity:1;filter:none}}
-    @keyframes niOut{to{opacity:0}}
+    @keyframes niIn{from{opacity:0;filter:blur(5px)}to{opacity:1;filter:blur(0)}}
+    @keyframes niOut{to{opacity:0;filter:blur(5px)}}
     @keyframes niSpark{0%{opacity:0;transform:scale(.6)}50%{opacity:1}100%{opacity:.85;transform:scale(1)}}
     @media (max-width:760px){ .nl-icon{display:none;} .nav-logo.ico > span{opacity:1;filter:none;} }
-    .ni-txt{stroke-dasharray:420;stroke-dashoffset:420;animation:niTxt 3s cubic-bezier(.45,.05,.45,.95) .2s forwards;} @keyframes niTxt{to{stroke-dashoffset:0}}
+    .ni-txt{stroke-dasharray:420;stroke-dashoffset:420;animation:niTxt 1.7s cubic-bezier(.45,.05,.45,.95) .2s forwards;} @keyframes niTxt{to{stroke-dashoffset:0}}
     .ni-fade{opacity:0;animation:niIn 1s ease forwards;}
     .bi-head{margin:0 0 56px;max-width:720px;}
     .bi-head h3{font-family:'EB Garamond',serif;font-weight:400;font-size:34px;color:#f4eee3;margin:0 0 16px;letter-spacing:.01em;}
@@ -1517,23 +1517,23 @@ function NavIcon({ kind }) {
   const G = '#cbb791';
   if (kind === 'Writing') return <svg viewBox="0 0 120 60" className="ni">
       <text x="60" y="47" textAnchor="middle" fontFamily="'Cormorant Garamond',serif" fontWeight="300" fontStyle="italic" fontSize="58" fill="none" stroke="currentColor" strokeWidth=".55" className="ni-txt">&amp;</text>
-      <path d="M40 55 H 80" {...P} strokeWidth=".8" stroke={G} pathLength="1" className="ni-draw" style={{ animationDuration: '1s', animationDelay: '2.4s' }} /></svg>;
+      <path d="M40 55 H 80" {...P} strokeWidth=".8" stroke={G} pathLength="1" className="ni-draw" style={{ animationDuration: '.4s', animationDelay: '1.6s' }} /></svg>;
   if (kind === 'About') return <svg viewBox="16 2 92 56" className="ni">
-      <path d="M33 15 C 48 7, 72 6, 90 13" {...P} strokeWidth="1.1" pathLength="1" className="ni-draw" style={{ animationDuration: '1.1s' }} />
-      <path d="M35 29 C 47 18, 72 17, 88 27 L 101 27" {...P} pathLength="1" className="ni-draw" style={{ animationDuration: '1.3s', animationDelay: '.4s' }} />
-      <path d="M35 29 C 49 37, 70 37, 88 27" {...P} pathLength="1" className="ni-draw" style={{ animationDuration: '1.1s', animationDelay: '.7s' }} />
-      <circle cx="60" cy="27" r="6.2" fill={G} className="ni-fade" style={{ animationDelay: '1.5s' }} />
-      <path d="M51 35 L 48 52" {...P} pathLength="1" className="ni-draw" style={{ animationDuration: '.7s', animationDelay: '1.8s' }} />
-      <path d="M62 35 C 63 44, 70 50, 78 48 C 86 46, 86 38, 80 37 C 76 37, 75 41, 78 43" {...P} pathLength="1" className="ni-draw" style={{ animationDuration: '1.2s', animationDelay: '2.1s' }} /></svg>;
+      <path d="M33 15 C 48 7, 72 6, 90 13" {...P} strokeWidth="1.1" pathLength="1" className="ni-draw" style={{ animationDuration: '0.68s' }} />
+      <path d="M35 29 C 47 18, 72 17, 88 27 L 101 27" {...P} pathLength="1" className="ni-draw" style={{ animationDuration: '0.81s', animationDelay: '0.25s' }} />
+      <path d="M35 29 C 49 37, 70 37, 88 27" {...P} pathLength="1" className="ni-draw" style={{ animationDuration: '0.68s', animationDelay: '0.43s' }} />
+      <circle cx="60" cy="27" r="6.2" fill={G} className="ni-fade" style={{ animationDelay: '0.93s' }} />
+      <path d="M51 35 L 48 52" {...P} pathLength="1" className="ni-draw" style={{ animationDuration: '0.43s', animationDelay: '1.12s' }} />
+      <path d="M62 35 C 63 44, 70 50, 78 48 C 86 46, 86 38, 80 37 C 76 37, 75 41, 78 43" {...P} pathLength="1" className="ni-draw" style={{ animationDuration: '0.74s', animationDelay: '1.30s' }} /></svg>;
   if (kind === 'Research') return <svg viewBox="0 0 120 60" className="ni">
-      <circle cx="60" cy="30" r="24" {...P} pathLength="1" className="ni-draw" style={{ animationDuration: '2s' }} />
-      <circle cx="60" cy="30" r="16" {...P} strokeWidth=".5" opacity=".7" pathLength="1" className="ni-draw" style={{ animationDuration: '2s', animationDelay: '.25s' }} />
-      <ellipse cx="60" cy="30" rx="24" ry="8.5" {...P} strokeWidth=".5" stroke={G} pathLength="1" className="ni-draw" style={{ animationDuration: '2s', animationDelay: '.5s' }} />
-      <g className="ni-fade" style={{ animationDelay: '.8s' }}><animateTransform attributeName="transform" type="rotate" values="0 60 30;200 60 30" dur="3s" begin="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".45 .05 .45 .95" /><path d="M60 30 L60 8" {...P} strokeWidth="1" /><circle cx="60" cy="30" r="1.3" fill="currentColor" /></g></svg>;
+      <circle cx="60" cy="30" r="24" {...P} pathLength="1" className="ni-draw" style={{ animationDuration: '1.2s' }} />
+      <circle cx="60" cy="30" r="16" {...P} strokeWidth=".5" opacity=".7" pathLength="1" className="ni-draw" style={{ animationDuration: '1.1s', animationDelay: '.15s' }} />
+      <ellipse cx="60" cy="30" rx="24" ry="8.5" {...P} strokeWidth=".5" stroke={G} pathLength="1" className="ni-draw" style={{ animationDuration: '1.1s', animationDelay: '.3s' }} />
+      <g className="ni-fade" style={{ animationDelay: '.5s' }}><animateTransform attributeName="transform" type="rotate" values="0 60 30;200 60 30" dur="1.6s" begin="0.5s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".45 .05 .45 .95" /><path d="M60 30 L60 8" {...P} strokeWidth="1" /><circle cx="60" cy="30" r="1.3" fill="currentColor" /></g></svg>;
   return <svg viewBox="27 9 66 42" className="ni">
-      <rect x="31" y="12" width="58" height="36" {...P} strokeWidth=".5" opacity=".7" pathLength="1" className="ni-draw" style={{ animationDuration: '2s' }} />
-      <path d="M67 12 V 48 M67 34 H 89 M75 34 V 48 M67 40 H 75" {...P} strokeWidth=".4" opacity=".55" className="ni-fade" style={{ animationDelay: '.6s' }} />
-      <path d="M31 48 A36 36 0 0 1 67 12 A22 22 0 0 1 89 34 A14 14 0 0 1 75 48 A8 8 0 0 1 67 40 A6 6 0 0 1 73 34" {...P} strokeWidth=".9" stroke={G} pathLength="1" className="ni-draw" style={{ animationDuration: '3s', animationDelay: '.5s' }} /></svg>;
+      <rect x="31" y="12" width="58" height="36" {...P} strokeWidth=".5" opacity=".7" pathLength="1" className="ni-draw" style={{ animationDuration: '1.1s' }} />
+      <path d="M67 12 V 48 M67 34 H 89 M75 34 V 48 M67 40 H 75" {...P} strokeWidth=".4" opacity=".55" className="ni-fade" style={{ animationDelay: '.4s' }} />
+      <path d="M31 48 A36 36 0 0 1 67 12 A22 22 0 0 1 89 34 A14 14 0 0 1 75 48 A8 8 0 0 1 67 40 A6 6 0 0 1 73 34" {...P} strokeWidth=".9" stroke={G} pathLength="1" className="ni-draw" style={{ animationDuration: '1.7s', animationDelay: '.3s' }} /></svg>;
 }
 
 function Nav({ current, onChange, lang, setLang }) {
@@ -1542,7 +1542,7 @@ function Nav({ current, onChange, lang, setLang }) {
   const [scrolled, setScrolled] = useState(false);
   const [mOpen, setMOpen] = useState(false);
   const [icon, setIcon] = useState(null); const [icoOut, setIcoOut] = useState(false); const icK = React.useRef(0); const icT = React.useRef(null); const icT2 = React.useRef(null);
-  const showIcon = k => { clearTimeout(icT.current); clearTimeout(icT2.current); setIcoOut(false); if (icon !== k) icK.current = Date.now(); setIcon(k); const d = ({ Writing: 4600, Research: 4600, Direction: 4400, About: 4400 })[k] || 4600; icT2.current = setTimeout(() => setIcoOut(true), d - 800); icT.current = setTimeout(() => { setIcon(null); setIcoOut(false); }, d); };
+  const showIcon = k => { clearTimeout(icT.current); clearTimeout(icT2.current); setIcoOut(false); if (icon !== k) icK.current = Date.now(); setIcon(k); const d = ({ Writing: 2900, Research: 2900, Direction: 3000, About: 3000 })[k] || 3000; icT2.current = setTimeout(() => setIcoOut(true), d - 750); icT.current = setTimeout(() => { setIcon(null); setIcoOut(false); }, d); };
   const [ddHover, setDdHover] = useState(false);
   const ddT = React.useRef(null);
   const openDd = () => { clearTimeout(ddT.current); setDdHover(true); };
@@ -1589,7 +1589,7 @@ function Nav({ current, onChange, lang, setLang }) {
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
         </a>
       </div>
-      <button className={"nav-logo" + (icon && !icoOut ? " ico" : "")} onClick={() => { onChange("Profile"); window.scrollTo({top:0,behavior:"smooth"}); }} style={{ background: "none", border: "none", padding: "0 40px", fontFamily: "'EB Garamond',serif", fontSize: "40px", fontWeight: 300, fontStyle: "italic", letterSpacing: "1px", color: "#eee8d8", cursor: "pointer", display: "flex", flexDirection: "column", alignItems: "center", lineHeight: 1 }}><span className="nl-name">Di Fiorini</span><span className="nav-sub"><span>{tr("Creative & Strategic Director")}</span><span>{tr("Art & Jewellery Historian")}</span></span>{icon && <span className="nl-icon" key={icon + icK.current} style={{ animationDelay: "0s, " + ((({ Writing: 4600, Research: 4600, Direction: 4400, About: 4400 })[icon] || 4600) / 1000 - .75) + "s" }}><NavIcon kind={icon} /></span>}</button>
+      <button className={"nav-logo" + (icon && !icoOut ? " ico" : "")} onClick={() => { onChange("Profile"); window.scrollTo({top:0,behavior:"smooth"}); }} style={{ background: "none", border: "none", padding: "0 40px", fontFamily: "'EB Garamond',serif", fontSize: "40px", fontWeight: 300, fontStyle: "italic", letterSpacing: "1px", color: "#eee8d8", cursor: "pointer", display: "flex", flexDirection: "column", alignItems: "center", lineHeight: 1 }}><span className="nl-name">Di Fiorini</span><span className="nav-sub"><span>{tr("Creative & Strategic Director")}</span><span>{tr("Art & Jewellery Historian")}</span></span>{icon && <span className="nl-icon" key={icon + icK.current} style={{ animationDelay: ".2s, " + ((({ Writing: 2900, Research: 2900, Direction: 3000, About: 3000 })[icon] || 3000) / 1000 - .75) + "s" }}><NavIcon kind={icon} /></span>}</button>
       <div className="nav-right" style={{ display: "flex", gap: "36px", justifyContent: "flex-end", alignItems: "center" }}>
         {["Direction","Research","Writing"].map(s => { const b = (<button key={s} onMouseEnter={() => showIcon(s)} onClick={() => { onChange(s); window.scrollTo({top:0,behavior:"smooth"}); }} style={{ background: "none", border: "none", fontFamily: "'Outfit',sans-serif", fontSize: "10.5px", fontWeight: isOn(s) ? 500 : 350, letterSpacing: "3px", textTransform: "uppercase", color: "#9e948a", padding: "6px 0", position: "relative", transition: "color 0.4s ease", cursor: "pointer", whiteSpace: "nowrap" }}>
             {tr(s === "Direction" ? "Creative Direction" : s)}
