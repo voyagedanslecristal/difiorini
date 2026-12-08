@@ -55,7 +55,7 @@
     .wgrow.g-dali{justify-content:flex-start;padding-left:2vw;}
     .wgrow.g-dali canvas{display:block;height:28vh;width:auto;opacity:0;transform:translateY(calc(18% + 3vh));filter:drop-shadow(0 8px 18px rgba(40,30,15,.14));transition:opacity 1.6s cubic-bezier(.4,0,.2,1),transform 2s cubic-bezier(.2,.7,.2,1);}
     .wgrow.g-dali.on canvas{opacity:.82;transform:translateY(18%);}
-    .wgrow.g-duo{justify-content:flex-end;padding-right:3vw;} .wgrow.g-duo img{height:34vh;width:auto;transform:translateY(calc(6% + 3vh));filter:drop-shadow(0 8px 16px rgba(40,30,15,.16));transition:opacity 1.4s cubic-bezier(.4,0,.2,1),transform 1.9s cubic-bezier(.2,.7,.2,1);} .wgrow.g-duo.on img{opacity:.95;transform:translateY(6%);} @keyframes duoIn{from{opacity:0;transform:translateY(calc(6% + 3vh));}to{opacity:.95;transform:translateY(6%);}} .wgrow.g-duo.on img{animation:duoIn 1.6s cubic-bezier(.3,.6,.2,1) both;}
+    .wgrow.g-duo{justify-content:flex-end;padding-right:3vw;} .wgrow.g-duo img{height:22vh;width:auto;transform:translateY(calc(6% + 3vh));filter:drop-shadow(0 8px 16px rgba(40,30,15,.16));transition:opacity 1.4s cubic-bezier(.4,0,.2,1),transform 1.9s cubic-bezier(.2,.7,.2,1);} .wgrow.g-duo.on img{opacity:.95;transform:translateY(6%);} @keyframes duoIn{from{opacity:0;transform:translateY(calc(6% + 3vh));}to{opacity:.95;transform:translateY(6%);}} .wgrow.g-duo.on img{animation:duoIn 1.6s cubic-bezier(.3,.6,.2,1) both;}
     .wgrow.g-tree{justify-content:flex-start;padding-left:1.5vw;}
     .wgrow.g-tree img{height:52vh;width:auto;filter:drop-shadow(0 8px 18px rgba(40,30,15,.16));}
     @media (max-width:760px){.wgrow{display:none;}}
@@ -177,10 +177,9 @@
     .cat-sec-h h3{font-family:'Outfit',sans-serif;font-weight:400;font-size:13px;letter-spacing:4px;text-transform:uppercase;color:#f4eee3;margin:0;}
     .cat-thin{height:0;border-top:.5px solid rgba(238,232,220,.28);margin:34px 0;}
     .bp-wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:stretch;}
-    .b3d{perspective:2600px;height:620px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;transition:opacity .7s ease;}
-    .b3d.b3d-fade{opacity:0;}
-    .b3d::after{content:"";position:absolute;left:50%;bottom:9%;width:min(34%,280px);height:26px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(0,0,0,.28),rgba(0,0,0,0) 70%);filter:blur(6px);transition:width .9s cubic-bezier(.4,0,.2,1);pointer-events:none;}
-    .b3d.b3d-open::after{width:min(68%,560px);}
+    .b3d{position:relative;height:620px;} .b3d canvas{display:block;width:100%;height:100%;}
+    .bp-t{font-family:'EB Garamond',serif;font-size:19px;color:var(--tx1,#f4eee3);margin:0 0 14px;} .bp-t em{font-style:italic;}
+    .b3d-old{perspective:2600px;height:620px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;transition:opacity .7s ease;}
     .b3d-book{position:relative;width:min(34%,280px);aspect-ratio:919/1300;transform-style:preserve-3d;transition:transform 1.3s cubic-bezier(.37,0,.63,1);margin-left:34%;}
     .b3d-leaf{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;transition:transform 1.35s cubic-bezier(.37,0,.63,1);will-change:transform;}
     .b3d-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#f6f3ee;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.06),0 8px 22px rgba(0,0,0,.14);}
@@ -418,6 +417,109 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+/* Livre relié en vraie 3D (three.js r128). makeBook(container, {cover, pages:[...]}) */
+function makeBook(el, opt) {
+  const T = THREE, N = Math.floor(opt.pages.length / 2);
+  const W = 1, H = opt.ratio || 736 / 520, t = 0.034, d = 0.0025, B = N * d, S = B + 2 * t, m = 0.01, mz = 0.05;
+  const Wb = W + m, Hb = H + 2 * mz, xc = -(t + S / 2), SEG = 28;
+  const lin = h => new T.Color(h).convertSRGBToLinear();
+  const renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputEncoding = T.sRGBEncoding; renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
+  el.appendChild(renderer.domElement); renderer.domElement.style.cssText = 'display:block;width:100%;height:100%';
+  const scene = new T.Scene(), cam = new T.PerspectiveCamera(26, 1, 0.5, 30);
+  scene.add(new T.AmbientLight(0xffffff, 0.66));
+  const sun = new T.DirectionalLight(0xfff4e6, 0.46); sun.position.set(-2.2, 5, -1.6); sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048); const sc = sun.shadow.camera; sc.left = -2.6; sc.right = 2.6; sc.top = 2.6; sc.bottom = -2.6; sc.near = 1; sc.far = 12;
+  sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.012; sun.shadow.radius = 5; scene.add(sun);
+  const floor = new T.Mesh(new T.PlaneGeometry(14, 14), new T.ShadowMaterial({ opacity: 0.22 })); floor.rotation.x = -Math.PI / 2; floor.position.y = -0.001; floor.receiveShadow = true; scene.add(floor);
+  const book = new T.Group(); book.rotation.y = 0.15; scene.add(book);
+  const tl = new T.TextureLoader(), aniso = renderer.capabilities.getMaxAnisotropy();
+  const tex = (src, flip) => { const x = tl.load(src, () => { dirty = true; }); x.encoding = T.sRGBEncoding; x.minFilter = T.LinearMipmapLinearFilter; x.anisotropy = aniso; if (flip) { x.wrapS = T.RepeatWrapping; x.repeat.x = -1; x.offset.x = 1; } return x; };
+  const cloth = new T.MeshLambertMaterial({ color: lin(opt.cloth || 0x9a4a22) }), endp = new T.MeshLambertMaterial({ color: lin(0xe9dfcc) });
+  const coverMat = new T.MeshLambertMaterial({ map: tex(opt.cover) });
+  // plats
+  const back = new T.Mesh(new T.BoxGeometry(Wb, t, Hb), [cloth, cloth, endp, cloth, cloth, cloth]); back.position.set(Wb / 2, t / 2, 0); back.castShadow = back.receiveShadow = true; book.add(back);
+  const spineG = new T.Group(); spineG.position.set(-t, 0, 0); book.add(spineG);
+  const spine = new T.Mesh(new T.BoxGeometry(t, S, Hb), [endp, cloth, cloth, cloth, cloth, cloth]); spine.position.set(t / 2, S / 2, 0); spine.castShadow = spine.receiveShadow = true; spineG.add(spine);
+  const frontG = new T.Group(); frontG.position.set(0, S, 0); spineG.add(frontG);
+  const fgeo = new T.BoxGeometry(Wb, t, Hb, 20, 1, 1), fbase = fgeo.attributes.position.array.slice();
+  const front = new T.Mesh(fgeo, [cloth, cloth, coverMat, endp, cloth, cloth]); front.position.set(t + Wb / 2, -t / 2, 0); front.castShadow = front.receiveShadow = true; frontG.add(front);
+  // charnières : comblent les gorges entre les plats et le dos une fois le livre ouvert
+  const j1 = new T.Mesh(new T.BoxGeometry(t * 0.985, t, Hb - 0.002), [cloth, cloth, endp, cloth, cloth, cloth]); j1.position.set(-t / 2, t * 0.5, 0); j1.receiveShadow = true; book.add(j1);
+  const j2 = new T.Mesh(new T.BoxGeometry(t * 0.985, t - 0.002, Hb - 0.002), [cloth, cloth, cloth, endp, cloth, cloth]); j2.position.set(t / 2, -t * 0.5 - 0.001, 0); j2.receiveShadow = true; frontG.add(j2);
+  // feuillets
+  const blockG = new T.Group(); book.add(blockG);
+  const idx = []; for (let i = 0; i < SEG; i++) { const a = i * 2, b = a + 1, c = a + 2, e = a + 3; idx.push(a, b, c, c, b, e); }
+  const leaves = [];
+  for (let k = 0; k < N; k++) {
+    const g = new T.BufferGeometry(), pos = new Float32Array((SEG + 1) * 6), uv = new Float32Array((SEG + 1) * 4);
+    for (let i = 0; i <= SEG; i++) { uv[i * 4] = uv[i * 4 + 2] = i / SEG; uv[i * 4 + 1] = 1; uv[i * 4 + 3] = 0; }
+    g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('uv', new T.BufferAttribute(uv, 2)); g.setIndex(idx);
+    const mf = new T.Mesh(g, new T.MeshLambertMaterial({ map: tex(opt.pages[2 * k]), side: T.FrontSide }));
+    const mb = new T.Mesh(g, new T.MeshLambertMaterial({ map: tex(opt.pages[2 * k + 1], true), side: T.BackSide }));
+    mf.receiveShadow = mb.receiveShadow = true; mf.castShadow = true; mf.frustumCulled = mb.frustumCulled = false;
+    blockG.add(mf, mb); leaves.push({ g, pos, mf, mb, last: -9, lastDir: 0 });
+  }
+  const ease = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2, cl = x => Math.max(0, Math.min(1, x));
+  function poseLeaf(k, p, dir) {
+    const L = leaves[k]; if (L.last === p && L.lastDir === dir) return; L.last = p; L.lastDir = dir;
+    const th = Math.PI * p, y0 = t + (N - 1 - k) * d + d * 0.5, y1 = t + k * d + d * 0.5;
+    let x = 0, y = y0 + (y1 - y0) * p; const ds = W / SEG, K = 0.62 * Math.sin(th) * dir, P = L.pos;
+    for (let i = 0; i <= SEG; i++) {
+      P[i * 6] = x; P[i * 6 + 1] = y; P[i * 6 + 2] = -H / 2; P[i * 6 + 3] = x; P[i * 6 + 4] = y; P[i * 6 + 5] = H / 2;
+      const u = (i + 0.5) / SEG, a = Math.max(0, Math.min(Math.PI, th - K * Math.pow(u, 1.7)));
+      x += Math.cos(a) * ds; y += Math.sin(a) * ds;
+    }
+    L.g.attributes.position.needsUpdate = true; L.g.computeVertexNormals();
+  }
+  function poseCover(c, bend) {
+    const a = c * Math.PI / 2; spineG.rotation.z = a; frontG.rotation.z = a;
+    const P = fgeo.attributes.position.array;
+    for (let i = 0; i < P.length; i += 3) { const u = (fbase[i] + Wb / 2) / Wb; P[i + 1] = fbase[i + 1] - bend * u * u; }
+    fgeo.attributes.position.needsUpdate = true; fgeo.computeVertexNormals();
+    blockG.position.x = xc * c + 0.004 * (1 - c);
+    book.position.x = (-(Wb / 2) * (1 - c) + (-xc) * c) * Math.cos(book.rotation.y);
+  }
+  let dirty = true, lastKey = '';
+  // chronologie
+  const D0 = 1.5, DC = 2.3, H1 = 0.7, DT = 1.3, HT = 2.1, HL = 2.6, DX = 2.9, TOTAL = D0 + DC + H1 + N * DT + (N - 1) * HT + HL + DX;
+  function frame(time) {
+    let s = time % TOTAL, c = 0, bend = 0; const p = new Array(N).fill(0), dr = new Array(N).fill(1);
+    if (s < D0) { }
+    else if ((s -= D0) < DC) { const q = s / DC; c = ease(q); bend = 0.05 * Math.sin(Math.PI * q); }
+    else if ((s -= DC) < H1) { c = 1; }
+    else {
+      s -= H1; c = 1; const open = N * DT + (N - 1) * HT + HL;
+      if (s < open) { for (let k = 0; k < N; k++) { const q = cl((s - k * (DT + HT)) / DT); p[k] = ease(q); } }
+      else {
+        s -= open;
+        for (let k = 0; k < N; k++) { const q = cl((s - (N - 1 - k) * 0.14) / 1.2); p[k] = 1 - ease(q); dr[k] = -1; }
+        const q = cl((s - 0.8) / 1.95); c = 1 - ease(q); bend = -0.05 * Math.sin(Math.PI * q);
+      }
+    }
+    const key = c.toFixed(5) + '|' + bend.toFixed(5) + '|' + p.map(v => v.toFixed(5)).join(',');
+    if (key === lastKey && !dirty) return; lastKey = key; dirty = false;
+    poseCover(c, bend); for (let k = 0; k < N; k++) { poseLeaf(k, p[k], dr[k]); const hid = (p[k] === 0 && k > 0 && p[k - 1] === 0) || (p[k] === 1 && k < N - 1 && p[k + 1] === 1); leaves[k].mf.visible = leaves[k].mb.visible = !hid; }
+    renderer.render(scene, cam);
+  }
+  function size() {
+    const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); cam.aspect = w / h;
+    const dist = 5.1 * Math.max(1, 1.25 / cam.aspect) * (H / 1.415); const e = 0.93;
+    cam.position.set(0, Math.sin(e) * dist, Math.cos(e) * dist + 0.1); cam.lookAt(0, 0.22, 0.1); cam.updateProjectionMatrix(); dirty = true;
+  }
+  size();
+  let vis = true, t0 = null, manual = false, alive = true, tp = 0, acc = 0;
+  const ro = new ResizeObserver(size); ro.observe(el);
+  const io = new IntersectionObserver(es => { vis = es[0].isIntersecting; }); io.observe(el);
+  function loop(now) { if (!alive) return; if (!manual && vis) { if (t0 === null) { t0 = now; tp = now; } acc += Math.min(100, now - tp); frame(acc / 1000); } tp = now; requestAnimationFrame(loop); }
+  requestAnimationFrame(loop);
+  return { seek: s => { manual = true; frame(s); }, total: TOTAL, dispose: () => { alive = false; ro.disconnect(); io.disconnect(); renderer.dispose(); renderer.domElement.remove(); } };
+}
+
+  </script>
   <script type="text/babel">
 const { useState, useEffect } = React;
 
@@ -1612,27 +1714,10 @@ function Profile() {
   );
 }
 
-function Book3D({ cover, pages, back }) {
-  const imgs = [cover, ...pages, back]; const leaves = []; for (let i = 0; i < imgs.length; i += 2) leaves.push([imgs[i], imgs[i + 1]]);
-  const N = leaves.length; const [step, setStep] = useState(0); const [fade, setFade] = useState(false);
-  useEffect(() => {
-    const d = step === 0 ? 2000 : step === N ? 2200 : 1700;
-    const t = setTimeout(() => { if (step === N) { setFade(true); setTimeout(() => { setStep(0); setTimeout(() => setFade(false), 80); }, 800); } else setStep(step + 1); }, d);
-    return () => clearTimeout(t);
-  }, [step]);
-  useEffect(() => { imgs.forEach(src => { const i = new Image(); i.src = src; }); }, []);
-  const open = step > 0 && step < N;
-  return (
-    <div className={"b3d" + (fade ? " b3d-fade" : "") + (open ? " b3d-open" : "")}>
-      <div className="b3d-book" style={{ transform: 'rotateX(8deg) translateX(' + (open ? '0' : step === N ? '50%' : '-50%') + ')' }}>
-        {leaves.map(([f, b], k) => { const flipped = k < step; return (
-          <div key={k} className="b3d-leaf" style={{ transform: 'rotateY(' + (flipped ? -180 + k * 0.15 : -k * 0.15) + 'deg)', zIndex: k === step - 1 ? N + 2 : flipped ? k : N - k, transition: fade ? 'none' : undefined }}>
-            <div className="b3d-face"><img src={f} alt="" /></div>
-            <div className="b3d-face b3d-back">{b && <img src={b} alt="" />}</div>
-          </div>); })}
-      </div>
-    </div>
-  );
+function Book3D({ cover, pages, ratio, cloth }) {
+  const ref = React.useRef(null);
+  useEffect(() => { if (!window.THREE || !ref.current) return; const b = makeBook(ref.current, { cover, pages, ratio, cloth }); return () => b.dispose(); }, []);
+  return <div className="b3d" ref={ref} />;
 }
 
 function PdfViewer({ url }) {
@@ -2483,7 +2568,7 @@ function CategoryPage({ cat, onCat }) {
             <section key={h} className="cat-sec">
               <div className="cat-sec-h"><h3>{tr(h)}</h3></div>
               {h === "Illustration" ? <div className="catwall"><Collage items={its.map(it => { const k = (it.src.match(/lab-ill-(\w+)/) || [])[1]; return k ? { ...it, src: "lab-paper-" + k + ".jpg", full: "lab-paper-" + k + ".jpg", ar: LABPAPER[k] } : it; })} onOpen={open} film /></div> : h === "Brand Publications"
-                ? <div className="bp-wrap"><Book3D cover="obook-p00.jpg" back="obook-p41.jpg" pages={its.map(it => it.src).sort()} /><div className="bp-pdf"><PdfViewer url="origin-book.pdf" /></div></div>
+                ? <><p className="bp-t">ORIGIN <i>by</i> De Beers Group · <em>{tr("The Book")}</em></p><div className="bp-wrap"><Book3D cover="obook-p00.jpg" pages={its.map(it => it.src).sort()} /><div className="bp-pdf"><PdfViewer url="origin-book.pdf" /></div></div><p className="bp-t" style={{ marginTop: 56 }}>ORIGIN <i>by</i> De Beers Group · <em>{tr("The Art Notebook")}</em></p><div className="bp-wrap"><Book3D cover="anb-001.jpg" cloth={0xa98b66} ratio={510.236 / 325.984} pages={["anb-002.jpg", "anb-003.jpg", "anb-004.jpg", "anb-015.jpg", "anb-016.jpg", "anb-017.jpg", "anb-018.jpg", "anb-035.jpg", "anb-036.jpg", "anb-049.jpg", "anb-050.jpg", "anb-067.jpg", "anb-068.jpg", "anb-079.jpg", "anb-080.jpg", "anb-081.jpg", "anb-082.jpg", "anb-099.jpg", "anb-100.jpg", "anb-131.jpg", "anb-132.jpg", "anb-143.jpg", "anb-144.jpg", "anb-164.jpg"]} /><div className="bp-pdf"><PdfViewer url="origin-notebook.pdf" /></div></div></>
                 : <div className="catwall"><Collage items={its} onOpen={open} film /></div>}
             </section>) : null; })}</div>
         : cat === "Brand Identity"
