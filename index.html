@@ -2564,7 +2564,7 @@ function CategoryPage({ cat, onCat }) {
               {sc === "Artistic Film" ? <>
                 <div className="catwall"><Collage items={its.filter(it => !(it.cap || "").startsWith("The Panther"))} onOpen={open} film /></div>
                 {its.some(it => (it.cap || "").startsWith("The Panther")) && <><div className="cat-thin" /><div className="catwall"><Collage items={its.filter(it => (it.cap || "").startsWith("The Panther"))} onOpen={open} film /></div></>}
-              </> : <div className="catwall"><Collage items={its} onOpen={open} film hero={sc === "Motion Design" ? /talking-gem/ : null} /></div>}
+              </> : <div className="catwall"><Collage items={its} onOpen={open} film hero={sc === "Motion Design" ? /talking-gem/ : sc === "Brand Film" ? /antwerp/ : null} /></div>}
             </section>) : null; })}</div>
         : cat === "Editorial"
         ? <div style={fa(r, 2)}>{[["Art Books", /^book-/], ["Brand Publications", /^obook-/], ["Illustration", /^lab-ill-/], ["Visual Art", /^visual-/]].map(([h, re]) => { const its = items.filter(it => re.test(it.src || it.poster || "")); return its.length ? (
