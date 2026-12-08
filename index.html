@@ -207,6 +207,7 @@
     @keyframes niOut{to{opacity:0}}
     @keyframes niSpark{0%{opacity:0;transform:scale(.6)}50%{opacity:1}100%{opacity:.85;transform:scale(1)}}
     @media (max-width:760px){ .nl-icon{display:none;} .nav-logo.ico > span{opacity:1;filter:none;} }
+    .nav-logo.ico > span:not(.nl-icon){opacity:1!important;filter:none!important;} .nl-icon{display:none!important;}
     .bi-head{margin:0 0 56px;max-width:720px;}
     .bi-head h3{font-family:'EB Garamond',serif;font-weight:400;font-size:34px;color:#f4eee3;margin:0 0 16px;letter-spacing:.01em;}
     .bi-head h3 i{font-size:26px;}
@@ -698,11 +699,9 @@ const I18N = { fr: {
 "Film": "Film",
 "Installation": "Installation",
 "Scenography": "Scénographie",
-"View the Installation": "Voir l'installation",
 "Press": "Presse",
 "Short Films": "Courts métrages",
 "Advertising": "Publicité",
-"Watch Film": "Voir le film",
 "From Stellar Carbon to Crystal, in Four Parts": "Du carbone stellaire au cristal, en quatre parties",
 "A research project on the origins of diamonds, written for De Beers Group and structured in four parts: Stellar Origins, Cosmic Journey, Birth of Life & Diamonds, Metamorphosis. It follows a single carbon atom from the first stars to the cratonic keel of the Earth, and from the kimberlite eruption to the rough crystal.": "Projet de recherche sur les origines du diamant, rédigé pour De Beers Group et structuré en quatre parties : Origines stellaires, Voyage cosmique, Naissance de la vie et des diamants, Métamorphose. Il suit un seul atome de carbone depuis les premières étoiles jusqu'à la quille cratonique de la Terre, puis de l'éruption kimberlitique au cristal brut.",
 "Documentary Research on the Artist and His Universe": "Recherche documentaire sur l'artiste et son univers",
@@ -717,7 +716,7 @@ const I18N = { fr: {
 "Symmetry II": "Symétrie II",
 "Symmetry III": "Symétrie III",
 "Films & Visuals": "Films et visuels",
-"View Project": "Voir le projet",
+"Project": "Projet",
 "Films, Visuals & Documents": "Films, visuels et documents",
 "Ingredient Brand for Natural Diamonds": "Marque ingrédient pour les diamants naturels",
 "Creative Direction & Content Production": "Direction créative et production de contenus",
@@ -725,22 +724,22 @@ const I18N = { fr: {
 "Antwerp Film": "Film d'Anvers",
 "Bespoke Series": "Série sur mesure",
 "Craftsmanship": "Savoir-faire",
-"View Visuals": "Voir les visuels",
+"Visuals": "Visuels",
 "Visual Universe": "Univers visuel",
 "Brand Book": "Brand book",
 "Brochure": "Brochure",
 "Brand Identity": "Identité de marque",
 "Book on Origin Diamonds": "Livre sur les diamants ORIGIN",
 "Digital Experience": "Expérience numérique",
-"Conference 4 — Like the Sun, Like the Moon, Like Water, Like Gold · Read Excerpts": "Conférence 4 — Comme le soleil, comme la lune, comme l'eau, comme l'or · Lire des extraits",
-"Conference 3 — Building Bridges over Blurred Borders · Read Excerpts": "Conférence 3 — Bâtir des ponts par-dessus des frontières floues · Lire des extraits",
-"Conference 2 — Hidden Light of the Feminine · Read Excerpts": "Conférence 2 — La lumière cachée du féminin · Lire des extraits",
-"Conference 1 — Hong Kong City, Centre and Circle · Read Excerpts": "Conférence 1 — Hong Kong, la ville, le centre et le cercle · Lire des extraits",
+"Conference 4 — Like the Sun, Like the Moon, Like Water, Like Gold · Excerpts": "Conférence 4 — Comme le soleil, comme la lune, comme l'eau, comme l'or · Extraits",
+"Conference 3 — Building Bridges over Blurred Borders · Excerpts": "Conférence 3 — Bâtir des ponts par-dessus des frontières floues · Extraits",
+"Conference 2 — Hidden Light of the Feminine · Excerpts": "Conférence 2 — La lumière cachée du féminin · Extraits",
+"Conference 1 — Hong Kong City, Centre and Circle · Excerpts": "Conférence 1 — Hong Kong, la ville, le centre et le cercle · Extraits",
 "Strategic Research on the Life of a Slogan, 1947–2025": "Recherche stratégique sur la vie d'un slogan, 1947–2025",
 "Research, Strategy & Writing": "Recherche, stratégie et écriture",
 "Strategic foundation of De Beers' A Diamond is Forever platform. The research retraces the cultural life of a sentence written in 1947, examines the conditions it now faces, from laboratory-grown stones to new generations across the United States, India and China, and sets out a response built on storytelling as cultural transmission.": "Fondement stratégique de la plateforme A Diamond is Forever de De Beers. La recherche retrace la vie culturelle d'une phrase écrite en 1947, examine les conditions qu'elle affronte aujourd'hui, des pierres de synthèse aux nouvelles générations, aux États-Unis, en Inde et en Chine, et propose une réponse fondée sur le récit comme transmission culturelle.",
-"Read Excerpts": "Lire des extraits",
-"View World": "Voir le monde",
+"Excerpts": "Extraits",
+"World": "Monde",
 "Journal": "Journal",
 "The World": "Le Monde",
 "Teaser": "Teaser",
@@ -751,7 +750,7 @@ const I18N = { fr: {
 "ORIGIN Christmas Campaign": "Campagne de Noël ORIGIN",
 "Motion Design Campaign": "Campagne en motion design",
 "Creative Direction & Motion Design": "Direction créative et motion design",
-"View Campaign": "Voir la campagne",
+"Campaign": "Campagne",
 "Christmas Campaign": "Campagne de Noël",
 "A festive campaign for ORIGIN in which each piece of jewellery appears within the landscape where its diamond was born. Painted deserts, rivers, waterfalls and starry skies from Botswana, Namibia, South Africa, Canada and Sierra Leone come to life in motion, carrying the message of a diamond with a unique story.": "Une campagne de fêtes pour ORIGIN, où chaque bijou apparaît dans le paysage qui a vu naître son diamant. Déserts peints, rivières, cascades et ciels étoilés du Botswana, de Namibie, d'Afrique du Sud, du Canada et de Sierra Leone s'animent, portant le message d'un diamant à l'histoire unique.",
 "Brand Stories": "Brand stories",
@@ -787,7 +786,6 @@ const I18N = { fr: {
 "Art Book on the Origins of Diamonds": "Livre d'art sur les origines du diamant",
 "Art Book": "Livre d'art",
 "Illustration": "Illustration",
-"View Book": "Feuilleter le livre",
 "The Mythological Labyrinth": "Le Labyrinthe mythologique",
 "Open-World Narrative": "Récit en monde ouvert",
 "Concept, Research & Narrative Direction": "Concept, recherche et direction narrative",
@@ -800,15 +798,14 @@ const I18N = { fr: {
 "Creative Direction, Research & Filmmaking": "Direction créative, recherche et réalisation",
 "A cinematic exploration of the panther as a mythological, cultural, and symbolic figure at the core of Cartier's imaginary. The film unfolds in three interrelated movements, tracing the panther across deep time and civilisations. The panther appears as goddess, predator, guide, alter ego, and creative force — never illustrated, always invoked.": "Une exploration cinématographique de la panthère comme figure mythologique, culturelle et symbolique au cœur de l'imaginaire Cartier. Le film se déploie en trois mouvements liés, suivant la panthère à travers le temps profond et les civilisations. La panthère y apparaît en déesse, prédatrice, guide, alter ego et force créatrice : jamais illustrée, toujours invoquée.",
 "Triptych": "Triptyque",
-"View the Performance": "Voir la performance",
+"Performance": "Performance",
 "Performance Capture": "Performance Capture",
 "Living Heritage Tarot": "Tarot Living Heritage",
 "Research & Card Game inspired by the Italian Renaissance Philosophical Tarot": "Recherche et jeu de cartes inspiré du tarot philosophique de la Renaissance italienne",
 "Research, Creative Direction & Illustration": "Recherche, direction créative et illustration",
 "A research-driven visual project situating the tarot within the intellectual climate of nineteenth-century Paris. The project draws a parallel between the tarot as a composed system and jewellery as an object of transformation: both operate through precision, symbolism, and the controlled orchestration of material and meaning.": "Un projet visuel fondé sur la recherche, qui situe le tarot dans le climat intellectuel du Paris du XIXe siècle. Le projet trace un parallèle entre le tarot comme système composé et le bijou comme objet de transformation : l'un et l'autre opèrent par la précision, le symbolisme et l'orchestration maîtrisée de la matière et du sens.",
 "Card Game": "Jeu de cartes",
-"View Cards": "Voir les cartes",
-"View the Research": "Voir la recherche",
+"Cards": "Cartes",
 "Initial Research": "Recherche initiale",
 "Living Heritage Cosmogony": "Cosmogonie Living Heritage",
 "Open-World Metaverse": "Métavers en monde ouvert",
@@ -828,7 +825,7 @@ const I18N = { fr: {
 "The Art Island": "L'Île de l'art",
 "Art Criticism on Key Masterpieces": "Critique d'art sur des chefs-d'œuvre majeurs",
 "Works by Claude Monet, James Turrell, and Walter De Maria examined as threshold experiences — sites where art ceases to be an object of contemplation and becomes an instrument of transformation.": "Des œuvres de Claude Monet, James Turrell et Walter De Maria examinées comme des expériences de seuil : des lieux où l'art cesse d'être objet de contemplation pour devenir instrument de transformation.",
-"Read the manuscript": "Lire le manuscrit",
+"Manuscript": "Manuscrit",
 "The Power of Myths": "Le Pouvoir des mythes",
 "Research-Driven Authorial Writing on History, Myths & Tales": "Écriture d'auteur nourrie par la recherche, sur l'histoire, les mythes et les contes",
 "Research, Writing & Curation": "Recherche, écriture et curation",
@@ -850,7 +847,6 @@ const I18N = { fr: {
 "Japonism Event with Cartier & Sorbonne University": "Événement sur le japonisme avec Cartier et Sorbonne Université",
 "Strategy, Creative Direction & Event Management": "Stratégie, direction créative et organisation de l'événement",
 "A site-specific conference held in a historic Parisian printing manufactory. The programme included a keynote by Cyrille Vigneron alongside an intervention by Sophie Basch, Sorbonne professor and Proust specialist, establishing bridges between Japanese art, French literature, and Western visual thought.": "Une conférence in situ tenue dans une manufacture d'imprimerie parisienne historique. Le programme réunissait une intervention principale de Cyrille Vigneron et une communication de Sophie Basch, professeure à la Sorbonne et spécialiste de Proust, jetant des ponts entre l'art japonais, la littérature française et la pensée visuelle occidentale.",
-"View the Invitation": "Voir l'invitation",
 "Invitation": "Invitation",
 "Essay": "Essai",
 "Independent": "Indépendant",
@@ -992,11 +988,9 @@ const I18N = { fr: {
 "Film": "Film",
 "Installation": "Installazione",
 "Scenography": "Scenografia",
-"View the Installation": "Vedi l'installazione",
 "Press": "Stampa",
 "Short Films": "Cortometraggi",
 "Advertising": "Pubblicità",
-"Watch Film": "Guarda il film",
 "From Stellar Carbon to Crystal, in Four Parts": "Dal carbonio stellare al cristallo, in quattro parti",
 "A research project on the origins of diamonds, written for De Beers Group and structured in four parts: Stellar Origins, Cosmic Journey, Birth of Life & Diamonds, Metamorphosis. It follows a single carbon atom from the first stars to the cratonic keel of the Earth, and from the kimberlite eruption to the rough crystal.": "Progetto di ricerca sulle origini del diamante, scritto per De Beers Group e strutturato in quattro parti: Origini stellari, Viaggio cosmico, Nascita della vita e dei diamanti, Metamorfosi. Segue un singolo atomo di carbonio dalle prime stelle alla chiglia cratonica della Terra, poi dall'eruzione kimberlitica al cristallo grezzo.",
 "Documentary Research on the Artist and His Universe": "Ricerca documentaria sull'artista e il suo universo",
@@ -1011,7 +1005,7 @@ const I18N = { fr: {
 "Symmetry II": "Simmetria II",
 "Symmetry III": "Simmetria III",
 "Films & Visuals": "Film e immagini",
-"View Project": "Vedi il progetto",
+"Project": "Progetto",
 "Films, Visuals & Documents": "Film, immagini e documenti",
 "Ingredient Brand for Natural Diamonds": "Ingredient brand per i diamanti naturali",
 "Creative Direction & Content Production": "Direzione creativa e produzione di contenuti",
@@ -1019,22 +1013,22 @@ const I18N = { fr: {
 "Antwerp Film": "Film di Anversa",
 "Bespoke Series": "Serie su misura",
 "Craftsmanship": "Artigianalità",
-"View Visuals": "Vedi le immagini",
+"Visuals": "Immagini",
 "Visual Universe": "Universo visivo",
 "Brand Book": "Brand book",
 "Brochure": "Brochure",
 "Brand Identity": "Identità di marca",
 "Book on Origin Diamonds": "Libro sui diamanti ORIGIN",
 "Digital Experience": "Esperienza digitale",
-"Conference 4 — Like the Sun, Like the Moon, Like Water, Like Gold · Read Excerpts": "Conferenza 4 — Come il sole, come la luna, come l'acqua, come l'oro · Leggi gli estratti",
-"Conference 3 — Building Bridges over Blurred Borders · Read Excerpts": "Conferenza 3 — Costruire ponti su confini sfumati · Leggi gli estratti",
-"Conference 2 — Hidden Light of the Feminine · Read Excerpts": "Conferenza 2 — La luce nascosta del femminile · Leggi gli estratti",
-"Conference 1 — Hong Kong City, Centre and Circle · Read Excerpts": "Conferenza 1 — Hong Kong, città, centro e cerchio · Leggi gli estratti",
+"Conference 4 — Like the Sun, Like the Moon, Like Water, Like Gold · Excerpts": "Conferenza 4 — Come il sole, come la luna, come l'acqua, come l'oro · Estratti",
+"Conference 3 — Building Bridges over Blurred Borders · Excerpts": "Conferenza 3 — Costruire ponti su confini sfumati · Estratti",
+"Conference 2 — Hidden Light of the Feminine · Excerpts": "Conferenza 2 — La luce nascosta del femminile · Estratti",
+"Conference 1 — Hong Kong City, Centre and Circle · Excerpts": "Conferenza 1 — Hong Kong, città, centro e cerchio · Estratti",
 "Strategic Research on the Life of a Slogan, 1947–2025": "Ricerca strategica sulla vita di uno slogan, 1947–2025",
 "Research, Strategy & Writing": "Ricerca, strategia e scrittura",
 "Strategic foundation of De Beers' A Diamond is Forever platform. The research retraces the cultural life of a sentence written in 1947, examines the conditions it now faces, from laboratory-grown stones to new generations across the United States, India and China, and sets out a response built on storytelling as cultural transmission.": "Fondamento strategico della piattaforma A Diamond is Forever di De Beers. La ricerca ripercorre la vita culturale di una frase scritta nel 1947, esamina le condizioni che affronta oggi, dalle pietre sintetiche alle nuove generazioni, negli Stati Uniti, in India e in Cina, e propone una risposta fondata sulla narrazione come trasmissione culturale.",
-"Read Excerpts": "Leggi gli estratti",
-"View World": "Vedi il mondo",
+"Excerpts": "Estratti",
+"World": "Mondo",
 "Journal": "Giornale",
 "The World": "Il Mondo",
 "Teaser": "Teaser",
@@ -1063,7 +1057,6 @@ const I18N = { fr: {
 "Art Book on the Origins of Diamonds": "Libro d'arte sulle origini dei diamanti",
 "Art Book": "Libro d'arte",
 "Illustration": "Illustrazione",
-"View Book": "Sfoglia il libro",
 "The Mythological Labyrinth": "Il Labirinto Mitologico",
 "Open-World Narrative": "Narrazione open-world",
 "Concept, Research & Narrative Direction": "Concetto, ricerca e direzione narrativa",
@@ -1076,15 +1069,14 @@ const I18N = { fr: {
 "Creative Direction, Research & Filmmaking": "Direzione creativa, ricerca e regia",
 "A cinematic exploration of the panther as a mythological, cultural, and symbolic figure at the core of Cartier's imaginary. The film unfolds in three interrelated movements, tracing the panther across deep time and civilisations. The panther appears as goddess, predator, guide, alter ego, and creative force — never illustrated, always invoked.": "Un'esplorazione cinematografica della pantera come figura mitologica, culturale e simbolica al cuore dell'immaginario Cartier. Il film si sviluppa in tre movimenti correlati, seguendo la pantera attraverso il tempo profondo e le civiltà. La pantera appare come dea, predatrice, guida, alter ego e forza creatrice: mai illustrata, sempre evocata.",
 "Triptych": "Trittico",
-"View the Performance": "Vedi la performance",
+"Performance": "Performance",
 "Performance Capture": "Performance Capture",
 "Living Heritage Tarot": "Tarocchi Living Heritage",
 "Research & Card Game inspired by the Italian Renaissance Philosophical Tarot": "Ricerca e gioco di carte ispirato ai tarocchi filosofici del Rinascimento italiano",
 "Research, Creative Direction & Illustration": "Ricerca, direzione creativa e illustrazione",
 "A research-driven visual project situating the tarot within the intellectual climate of nineteenth-century Paris. The project draws a parallel between the tarot as a composed system and jewellery as an object of transformation: both operate through precision, symbolism, and the controlled orchestration of material and meaning.": "Un progetto visivo fondato sulla ricerca, che situa i tarocchi nel clima intellettuale della Parigi ottocentesca. Il progetto traccia un parallelo tra i tarocchi come sistema composto e il gioiello come oggetto di trasformazione: entrambi operano attraverso la precisione, il simbolismo e l'orchestrazione controllata della materia e del significato.",
 "Card Game": "Gioco di carte",
-"View Cards": "Vedi le carte",
-"View the Research": "Vedi la ricerca",
+"Cards": "Carte",
 "Initial Research": "Ricerca iniziale",
 "Living Heritage Cosmogony": "Cosmogonia Living Heritage",
 "Open-World Metaverse": "Metaverso open-world",
@@ -1104,7 +1096,7 @@ const I18N = { fr: {
 "The Art Island": "L'isola dell'arte",
 "Art Criticism on Key Masterpieces": "Critica d'arte su capolavori fondamentali",
 "Works by Claude Monet, James Turrell, and Walter De Maria examined as threshold experiences — sites where art ceases to be an object of contemplation and becomes an instrument of transformation.": "Opere di Claude Monet, James Turrell e Walter De Maria esaminate come esperienze di soglia: luoghi in cui l'arte cessa di essere oggetto di contemplazione per diventare strumento di trasformazione.",
-"Read the manuscript": "Leggi il manoscritto",
+"Manuscript": "Manoscritto",
 "The Power of Myths": "Il potere dei miti",
 "Research-Driven Authorial Writing on History, Myths & Tales": "Scrittura d'autore fondata sulla ricerca, su storia, miti e racconti",
 "Research, Writing & Curation": "Ricerca, scrittura e curatela",
@@ -1126,7 +1118,6 @@ const I18N = { fr: {
 "Japonism Event with Cartier & Sorbonne University": "Evento sul giapponismo con Cartier e l'Università della Sorbona",
 "Strategy, Creative Direction & Event Management": "Strategia, direzione creativa e organizzazione dell'evento",
 "A site-specific conference held in a historic Parisian printing manufactory. The programme included a keynote by Cyrille Vigneron alongside an intervention by Sophie Basch, Sorbonne professor and Proust specialist, establishing bridges between Japanese art, French literature, and Western visual thought.": "Una conferenza site-specific tenuta in una storica manifattura tipografica parigina. Il programma comprendeva un intervento principale di Cyrille Vigneron e una relazione di Sophie Basch, professoressa alla Sorbona e specialista di Proust, gettando ponti tra l'arte giapponese, la letteratura francese e il pensiero visivo occidentale.",
-"View the Invitation": "Vedi l'invito",
 "Invitation": "Invito",
 "Essay": "Saggio",
 "Independent": "Indipendente",
@@ -1264,11 +1255,9 @@ const I18N = { fr: {
 "Film": "电影",
 "Installation": "装置",
 "Scenography": "场景设计",
-"View the Installation": "观看装置",
 "Press": "媒体报道",
 "Short Films": "短片",
 "Advertising": "广告",
-"Watch Film": "观看电影",
 "From Stellar Carbon to Crystal, in Four Parts": "从恒星之碳到晶体，四个篇章",
 "A research project on the origins of diamonds, written for De Beers Group and structured in four parts: Stellar Origins, Cosmic Journey, Birth of Life & Diamonds, Metamorphosis. It follows a single carbon atom from the first stars to the cratonic keel of the Earth, and from the kimberlite eruption to the rough crystal.": "一项关于钻石起源的研究项目，为戴比尔斯集团撰写，分为四个部分：恒星起源、宇宙之旅、生命与钻石的诞生、蜕变。它追随一个碳原子，从最初的恒星直至地球的克拉通龙骨，从金伯利岩喷发直至钻石原石。",
 "Documentary Research on the Artist and His Universe": "关于艺术家及其宇宙的文献研究",
@@ -1283,7 +1272,7 @@ const I18N = { fr: {
 "Symmetry II": "对称 II",
 "Symmetry III": "对称 III",
 "Films & Visuals": "电影与视觉",
-"View Project": "查看项目",
+"Project": "项目",
 "Films, Visuals & Documents": "电影、视觉与文件",
 "Ingredient Brand for Natural Diamonds": "天然钻石成分品牌",
 "Creative Direction & Content Production": "创意指导与内容制作",
@@ -1291,22 +1280,22 @@ const I18N = { fr: {
 "Antwerp Film": "安特卫普影片",
 "Bespoke Series": "定制系列",
 "Craftsmanship": "匠心工艺",
-"View Visuals": "查看视觉",
+"Visuals": "视觉",
 "Visual Universe": "视觉宇宙",
 "Brand Book": "品牌手册",
 "Brochure": "手册",
 "Brand Identity": "品牌形象",
 "Book on Origin Diamonds": "ORIGIN 钻石之书",
 "Digital Experience": "数字体验",
-"Conference 4 — Like the Sun, Like the Moon, Like Water, Like Gold · Read Excerpts": "第四场讲座：如日，如月，如水，如金 · 阅读节选",
-"Conference 3 — Building Bridges over Blurred Borders · Read Excerpts": "第三场讲座：在模糊的边界上架起桥梁 · 阅读节选",
-"Conference 2 — Hidden Light of the Feminine · Read Excerpts": "第二场讲座：女性的隐秘之光 · 阅读节选",
-"Conference 1 — Hong Kong City, Centre and Circle · Read Excerpts": "第一场讲座：香港，城市、中心与圆 · 阅读节选",
+"Conference 4 — Like the Sun, Like the Moon, Like Water, Like Gold · Excerpts": "第四场讲座：如日，如月，如水，如金 · 节选",
+"Conference 3 — Building Bridges over Blurred Borders · Excerpts": "第三场讲座：在模糊的边界上架起桥梁 · 节选",
+"Conference 2 — Hidden Light of the Feminine · Excerpts": "第二场讲座：女性的隐秘之光 · 节选",
+"Conference 1 — Hong Kong City, Centre and Circle · Excerpts": "第一场讲座：香港，城市、中心与圆 · 节选",
 "Strategic Research on the Life of a Slogan, 1947–2025": "一句口号的生命史战略研究，1947–2025",
 "Research, Strategy & Writing": "研究、战略与写作",
 "Strategic foundation of De Beers' A Diamond is Forever platform. The research retraces the cultural life of a sentence written in 1947, examines the conditions it now faces, from laboratory-grown stones to new generations across the United States, India and China, and sets out a response built on storytelling as cultural transmission.": "戴比尔斯「钻石恒久远」（A Diamond is Forever）平台的战略基础。该研究追溯了这句写于1947年的话语的文化生命，审视它如今面临的处境，从实验室培育钻石到美国、印度和中国的新一代消费者，并提出以叙事作为文化传承的应对之道。",
-"Read Excerpts": "阅读节选",
-"View World": "查看世界",
+"Excerpts": "节选",
+"World": "世界",
 "Journal": "日志",
 "The World": "世界",
 "Teaser": "预告片",
@@ -1335,7 +1324,6 @@ const I18N = { fr: {
 "Art Book on the Origins of Diamonds": "关于钻石起源的艺术书",
 "Art Book": "艺术书",
 "Illustration": "插画",
-"View Book": "查看书籍",
 "The Mythological Labyrinth": "神话迷宫",
 "Open-World Narrative": "开放世界叙事",
 "Concept, Research & Narrative Direction": "概念、研究与叙事指导",
@@ -1348,15 +1336,14 @@ const I18N = { fr: {
 "Creative Direction, Research & Filmmaking": "创意指导、研究与电影制作",
 "A cinematic exploration of the panther as a mythological, cultural, and symbolic figure at the core of Cartier's imaginary. The film unfolds in three interrelated movements, tracing the panther across deep time and civilisations. The panther appears as goddess, predator, guide, alter ego, and creative force — never illustrated, always invoked.": "一部电影，探索猎豹作为卡地亚想象世界核心的神话、文化与象征形象。影片分为三个相互关联的乐章，追溯猎豹穿越漫长时间与诸多文明的轨迹。猎豹化身女神、猎手、向导、另一个自我与创造之力，从不被描绘，始终被召唤。",
 "Triptych": "三联",
-"View the Performance": "观看表演",
+"Performance": "表演",
 "Performance Capture": "动作捕捉",
 "Living Heritage Tarot": "活态遗产塔罗",
 "Research & Card Game inspired by the Italian Renaissance Philosophical Tarot": "受意大利文艺复兴哲学塔罗启发的研究与卡牌游戏",
 "Research, Creative Direction & Illustration": "研究、创意指导与插画",
 "A research-driven visual project situating the tarot within the intellectual climate of nineteenth-century Paris. The project draws a parallel between the tarot as a composed system and jewellery as an object of transformation: both operate through precision, symbolism, and the controlled orchestration of material and meaning.": "一个以研究为驱动的视觉项目，将塔罗置于十九世纪巴黎的思想氛围之中。该项目在塔罗作为一个构成体系与珠宝作为一种蜕变之物之间建立平行：两者皆以精确、象征以及对材料与意义的精妙编排而运作。",
 "Card Game": "卡牌游戏",
-"View Cards": "查看卡牌",
-"View the Research": "查看研究",
+"Cards": "卡牌",
 "Initial Research": "初步研究",
 "Living Heritage Cosmogony": "活态遗产宇宙起源",
 "Open-World Metaverse": "开放世界元宇宙",
@@ -1375,7 +1362,7 @@ const I18N = { fr: {
 "The Art Island": "The Art Island",
 "Art Criticism on Key Masterpieces": "关于重要杰作的艺术评论",
 "Works by Claude Monet, James Turrell, and Walter De Maria examined as threshold experiences — sites where art ceases to be an object of contemplation and becomes an instrument of transformation.": "克劳德·莫奈、詹姆斯·特瑞尔与沃尔特·德·玛丽亚的作品被视为门槛体验：在这些场所，艺术不再是凝视的对象，而成为蜕变的工具。",
-"Read the manuscript": "阅读手稿",
+"Manuscript": "手稿",
 "The Power of Myths": "神话的力量",
 "Research-Driven Authorial Writing on History, Myths & Tales": "以研究为驱动、关于历史、神话与传说的作者写作",
 "Research, Writing & Curation": "研究、写作与策展",
@@ -1397,7 +1384,6 @@ const I18N = { fr: {
 "Japonism Event with Cartier & Sorbonne University": "与卡地亚及索邦大学合作的日本主义活动",
 "Strategy, Creative Direction & Event Management": "战略、创意指导与活动管理",
 "A site-specific conference held in a historic Parisian printing manufactory. The programme included a keynote by Cyrille Vigneron alongside an intervention by Sophie Basch, Sorbonne professor and Proust specialist, establishing bridges between Japanese art, French literature, and Western visual thought.": "一场在巴黎一座历史悠久的印刷工坊中举办的特定场域讲座。活动包括施纳德（Cyrille Vigneron）的主旨演讲，以及索邦大学教授、普鲁斯特专家索菲·巴施（Sophie Basch）的发言，在日本艺术、法国文学与西方视觉思想之间架起桥梁。",
-"View the Invitation": "查看邀请函",
 "Invitation": "邀请函",
 "Essay": "随笔",
 "Independent": "独立",
@@ -1451,27 +1437,27 @@ const CREATIVE_WORKS = [
   { title: "Voyage through the Diamond Realm", videoLabel: "Film", subtitle: "Film Installation", house: "De Beers", period: "2025–2026", locations: "London · India · Shanghai · Los Angeles · New York", role: "Concept, Research, Creative Direction & Film", text: "An immersive cinematic and spatial experience tracing the origins of natural diamonds through history, myth, and symbolic narratives. From their birth as stardust in the fiery hearts of stars to their discovery within rivers, deserts, and polar landscapes.", tags: ["Film", "Installation", "Scenography"], video: "https://www.youtube.com/watch?v=h8Md9xaytuQ", docs: [{ label: "Project Presentation", url: "voyage-presentation.pdf" }], videoRatio: "4 / 1", linkOrder: ["d:Project Presentation", "v:Film", "m:Short Films", "|", "m:Advertising", "m:Press", "m:Installation"], banner: "banner-diamond-realm.jpg", bannerHeight: "120px", images: [], mosaics: [{ label: "Chapters", title: "Five Chapters", hidden: true, masonry: true, cols: 1, items: [{ video: "voyage-ch1.mp4", poster: "voyage-ch1.jpg", start: 125, label: "Chapter I · Geology", ratio: "1920 / 380", ar: 5.05 }, { video: "voyage-ch2.mp4", poster: "voyage-ch2.jpg", start: 180, label: "Chapter II · Desert Diamonds", ratio: "1920 / 380", ar: 5.05 }, { video: "voyage-ch3.mp4", poster: "voyage-ch3.jpg", start: 14, label: "Chapter III · River Diamonds", ratio: "1920 / 380", ar: 5.05 }, { video: "voyage-ch4.mp4", poster: "voyage-ch4.jpg", start: 14, label: "Chapter IV · Ice Diamonds", ratio: "1920 / 380", ar: 5.05 }, { video: "voyage-ch5.mp4", poster: "voyage-ch5.jpg", start: 62, label: "Chapter V · Cosmic Diamonds", ratio: "1920 / 380", ar: 5.05 }] }, { label: "Short Films", title: "Short Films", masonry: true, cols: 3, items: [{ video: "frieze-trailer-1.mp4", poster: "frieze-trailer-1.jpg", label: "Katabasis", ratio: "16 / 9", ar: 1.778 }, { video: "frieze-reel-1.mp4", poster: "frieze-reel-1.jpg", label: "Reel · Geology", ratio: "9 / 16", ar: 0.5625 }, { video: "frieze-trailer-3.mp4", poster: "frieze-trailer-3.jpg", label: "Desert Diamonds", ratio: "16 / 9", ar: 1.778 }, { video: "frieze-reel-2.mp4", poster: "frieze-reel-2.jpg", label: "Reel · Desert Diamonds", ratio: "9 / 16", ar: 0.5625 }, { video: "frieze-reel-3.mp4", poster: "frieze-reel-3.jpg", label: "Reel · River Diamonds", ratio: "9 / 16", ar: 0.5625 }, { video: "frieze-trailer-2.mp4", poster: "frieze-trailer-2.jpg", label: "Kimberlite", ratio: "16 / 9", ar: 1.778 }, { video: "frieze-trailer-4.mp4", poster: "frieze-trailer-4.jpg", label: "River Diamonds", ratio: "16 / 9", ar: 1.778 }, { video: "frieze-trailer-5.mp4", poster: "frieze-trailer-5.jpg", label: "Ice Diamonds", ratio: "16 / 9", ar: 1.778 }, { video: "frieze-reel-4.mp4", poster: "frieze-reel-4.jpg", label: "Reel · Ice Diamonds", ratio: "9 / 16", ar: 0.5625 }, { video: "frieze-trailer-6.mp4", poster: "frieze-trailer-6.jpg", label: "Cosmic Diamonds", ratio: "16 / 9", ar: 1.778 }, { video: "frieze-reel-5.mp4", poster: "frieze-reel-5.jpg", label: "Reel · Cosmic Diamonds", ratio: "9 / 16", ar: 0.5625 }] }, { label: "Installation", title: "Frieze Masters London", masonry: true, cols: 3, items: [{ src: "install-02-river.jpg", ar: 1.5 }, { src: "install-04-canyon.jpg", ar: 0.8 }, { src: "install-01-fire.jpg", ar: 0.922 }, { src: "install-03-forest.jpg", ar: 1.012 }, { src: "install-05-entrance.jpg", ar: 1.778 }, { src: "install-06-ice-room.jpg", ar: 0.727 }, { src: "install-07-falls.jpg", ar: 0.937 }] }, { label: "Advertising", title: "Advertising", free: true, items: [{ src: "frieze-ad-spread.jpg", row: 0, w: 0.635 }, { src: "frieze-ad-page.jpg", row: 0, w: 0.33 }] }, { label: "Press", title: "Press", masonry: true, cols: 3, items: [{ src: "press-01-art-newspaper.jpg", ar: 0.539 }, { src: "press-04-perfect.jpg", ar: 0.537 }, { src: "press-03-de-beers-group.jpg", ar: 0.641 }, { src: "press-02-only-natural-diamonds.jpg", ar: 0.983 }, { src: "press-05-india-art-fair-thumb.jpg", full: "press-05-india-art-fair.jpg", ar: 1.064 }, { src: "press-06-stirworld.jpg", ar: 1.397 }, { src: "press-07-platform.jpg", ar: 1.209 }, { src: "press-08-european-business.jpg", ar: 1.651 }, { src: "press-09-malay-mail.jpg", ar: 0.949 }, { src: "press-10-zawya.jpg", ar: 1.32 }, { src: "press-11-a-diamond-is-forever-india.jpg", ar: 1.437 }] }] },
   { title: "Art Book on the Origins of Diamonds", subtitle: "Art Book & Notebook in a Slipcase", house: "De Beers", period: "2025", locations: "London · India · Shanghai · Los Angeles · New York", role: "Concept, Writing, Research & Creative Direction", text: "An art book conceived alongside the film installation, translating its visual and intellectual universe into a printed object. Bound in cloth with blind embossing and gold and silver foil, the book unfolds in chapters — geology, fluorescence, ice, river and desert diamonds — weaving science, myth and drawing. A companion notebook shares the slipcase.", tags: ["Art Book", "Writing", "Illustration"], banner: "book-03-ribbon.jpg", bannerPos: "center 48%", bannerHeight: "120px", mosaics: [{ label: "Book", title: "Book", masonry: true, cols: 3, items: [{ src: "book-01-slipcase.jpg", ar: 1.498 }, { src: "book-11-river.jpg", ar: 0.75 }, { src: "book-06-chapter.jpg", ar: 1.498 }, { src: "book-05-covers-detail.jpg", ar: 1.498 }, { src: "book-02-spine.jpg", ar: 1.498 }, { src: "book-04-covers.jpg", ar: 1.498 }, { src: "book-09-ice.jpg", ar: 0.75 }, { src: "book-03-ribbon.jpg", ar: 1.498 }, { src: "book-08-fluorescence.jpg", ar: 0.75 }, { src: "book-07-geology.jpg", ar: 0.75 }, { src: "book-10-myth.jpg", ar: 0.75 }] }, { label: "Illustrations", title: "Illustrations", masonry: true, cols: 4, items: [{ src: "visual-04.jpg", ar: 2.332 }, { src: "visual-12.jpg", ar: 0.567 }, { src: "visual-10.jpg", ar: 0.684 }, { src: "visual-14.jpg", ar: 3.347 }, { src: "visual-03.jpg", ar: 0.59 }, { src: "visual-11.jpg", ar: 0.636 }, { src: "visual-05.jpg", ar: 0.607 }, { src: "visual-01.jpg", ar: 0.779 }, { src: "visual-02.jpg", ar: 0.638 }, { src: "visual-09.jpg", ar: 0.809 }, { src: "visual-13.jpg", ar: 0.678 }, { src: "visual-07.jpg", ar: 1.64 }, { src: "visual-06.jpg", ar: 0.668 }, { src: "visual-08.jpg", ar: 1.284 }] }] },
   { title: "ORIGIN Brand Identity", subtitle: "Ingredient Brand for Natural Diamonds", house: "De Beers", period: "2025–2026", locations: "London · USA", role: "Creative Direction & Content Production", text: "ORIGIN is De Beers Group's ingredient brand for natural diamonds, giving each stone a traceable identity from the ground it came from to its finished cut. Creative direction and content production across the brand book, the films, the campaign imagery and the digital experience that accompanies every diamond.", tags: ["Brand Identity", "Film", "Digital Experience"], mosaics: [{ label: "Brand Identity", title: "Brand Identity", masonry: true, cols: 4, items: [{ src: "origin-02-acacia.jpg", ar: 0.75 }, { src: "origin-11-dune.jpg", ar: 1 }, { video: "origin-antwerp.mp4", poster: "origin-poster-antwerp.jpg", label: "Antwerp Film", ratio: "16 / 9", ar: 1.778 }, { video: "origin-talking-gem.mp4", poster: "origin-poster-talking-gem.jpg", label: "Talking Gem", ratio: "16 / 9", ar: 1.778 }, { video: "origin-travelling.mp4", poster: "origin-poster-travelling.jpg", label: "Travelling", ratio: "16 / 9", ar: 1.778 }, { src: "origin-03-pear.webp", ar: 1 }, { video: "origin-mtm-a.mp4", poster: "origin-poster-mtm-a-2.jpg", start: 9.6, label: "Bespoke Series I", ratio: "4 / 5", ar: 0.8 }, { src: "origin-15-hands.jpg", ar: 0.75 }, { src: "origin-10-ice.jpg", ar: 1 }, { video: "origin-craftsmanship.mp4", poster: "origin-poster-craftsmanship.jpg", label: "Craftsmanship", ratio: "1 / 1", ar: 1 }, { src: "origin-04-app-botswana.webp", ar: 0.7335 }, { src: "origin-14-river.jpg", ar: 1 }, { video: "origin-sym-a.mp4", poster: "origin-poster-sym-a-t.jpg", start: 5.5, label: "Symmetry I", ratio: "4 / 5", ar: 0.8 }, { src: "origin-17-round.webp", ar: 1 }, { video: "origin-mtm-b.mp4", poster: "origin-poster-mtm-b-2.jpg", start: 9.6, label: "Bespoke Series II", ratio: "4 / 5", ar: 0.8 }, { src: "origin-01-valentine.jpg", ar: 0.6675 }, { src: "origin-16-rough.jpg", ar: 1 }, { video: "origin-sym-b.mp4", poster: "origin-poster-sym-b-t.jpg", start: 7, label: "Symmetry II", ratio: "4 / 5", ar: 0.8 }, { src: "origin-06-app-canada.webp", ar: 0.7335 }, { src: "origin-20-seabed.jpg", ar: 1 }, { video: "origin-mtm-c.mp4", poster: "origin-poster-mtm-c-2.jpg", start: 9.6, label: "Bespoke Series III", ratio: "4 / 5", ar: 0.8 }, { src: "origin-08-princess.webp", ar: 1 }, { video: "origin-sym-b-text.mp4", poster: "origin-poster-sym-b-text-t.jpg", start: 6, label: "Symmetry III", ratio: "4 / 5", ar: 0.8 }, { src: "origin-18-app-namibia.webp", ar: 0.7335 }, { src: "origin-12-rocks.jpg", ar: 1 }, { src: "origin-07-crystal.jpg", ar: 1 }, { src: "origin-05-radiant.webp", ar: 1 }, { src: "origin-19-app-south-africa.webp", ar: 0.7335 }, { src: "origin-13-sand.jpg", ar: 1 }, { src: "origin-09-rock.jpg", ar: 1 }, { src: "origin-logo.png", ar: 3.98 }] }], docs: [{ label: "Brand Book", url: "origin-brand-book-excerpts.pdf", last: true }, { label: "Book on Origin Diamonds", url: "origin-book.pdf", last: true }], banner: "banner-origin.jpg", bannerHeight: "120px", bannerPos: "center 45%", images: [] },
-  { title: "ORIGIN Christmas Campaign", subtitle: "Motion Design Campaign", house: "De Beers", period: "2025", locations: "Botswana · Namibia · South Africa · Canada · Sierra Leone", role: "Creative Direction & Motion Design", text: "A festive campaign for ORIGIN in which each piece of jewellery appears within the landscape where its diamond was born. Painted deserts, rivers, waterfalls and starry skies from Botswana, Namibia, South Africa, Canada and Sierra Leone come to life in motion, carrying the message of a diamond with a unique story.", mosaics: [{ label: "View Campaign", title: "Christmas Campaign", masonry: true, cols: 2, items: [{ video: "xmas-anim.mp4", poster: "xmas-anim.jpg", label: "Animation", ratio: "1080 / 1482", ar: 0.729 }, { src: "xmas-botswana.jpg", ar: 0.728 }, { src: "xmas-namibia.jpg", ar: 0.728 }, { src: "xmas-south-africa.jpg", ar: 0.728 }, { src: "xmas-canada.jpg", ar: 0.728 }, { src: "xmas-sierra-leone.jpg", ar: 0.728 }] }], banner: "xmas-namibia.jpg", bannerHeight: "120px", bannerPos: "center 60%" },
-  { title: "Diamond Cutting & Polishing Films", subtitle: "Film Series", house: "De Beers", period: "2025", locations: "Antwerp · Botswana · India · Namibia · South Africa", role: "Creative Direction, Editing & Film", text: "A series of short films following the natural diamond from rough to polished stone, in the cutting and polishing centres where De Beers diamonds are transformed. Each film portrays a country, its landscapes and the hands of the craftspeople who reveal the light held within the stone.", tags: [], mosaics: [{ label: "Watch Films", title: "Films", films: true, items: [{ video: "cp-antwerp.mp4", poster: "cp-antwerp.jpg", label: "Antwerp", ratio: "16 / 9", ar: 1.778 }, { video: "cp-botswana.mp4", poster: "cp-botswana.jpg", label: "Botswana", ratio: "16 / 9", ar: 1.778 }, { video: "cp-india.mp4", poster: "cp-india.jpg", label: "India", ratio: "16 / 9", ar: 1.778 }, { video: "cp-namibia.mp4", poster: "cp-namibia.jpg", label: "Namibia", ratio: "16 / 9", ar: 1.778 }, { video: "cp-south-africa.mp4", poster: "cp-south-africa.jpg", label: "South Africa", ratio: "16 / 9", ar: 1.778 }] }], banner: "banner-cutting.jpg", bannerHeight: "130px", bannerPos: "center 55%" },
+  { title: "ORIGIN Christmas Campaign", subtitle: "Motion Design Campaign", house: "De Beers", period: "2025", locations: "Botswana · Namibia · South Africa · Canada · Sierra Leone", role: "Creative Direction & Motion Design", text: "A festive campaign for ORIGIN in which each piece of jewellery appears within the landscape where its diamond was born. Painted deserts, rivers, waterfalls and starry skies from Botswana, Namibia, South Africa, Canada and Sierra Leone come to life in motion, carrying the message of a diamond with a unique story.", mosaics: [{ label: "Campaign", title: "Christmas Campaign", masonry: true, cols: 2, items: [{ video: "xmas-anim.mp4", poster: "xmas-anim.jpg", label: "Animation", ratio: "1080 / 1482", ar: 0.729 }, { src: "xmas-botswana.jpg", ar: 0.728 }, { src: "xmas-namibia.jpg", ar: 0.728 }, { src: "xmas-south-africa.jpg", ar: 0.728 }, { src: "xmas-canada.jpg", ar: 0.728 }, { src: "xmas-sierra-leone.jpg", ar: 0.728 }] }], banner: "xmas-namibia.jpg", bannerHeight: "120px", bannerPos: "center 60%" },
+  { title: "Diamond Cutting & Polishing Films", subtitle: "Film Series", house: "De Beers", period: "2025", locations: "Antwerp · Botswana · India · Namibia · South Africa", role: "Creative Direction, Editing & Film", text: "A series of short films following the natural diamond from rough to polished stone, in the cutting and polishing centres where De Beers diamonds are transformed. Each film portrays a country, its landscapes and the hands of the craftspeople who reveal the light held within the stone.", tags: [], mosaics: [{ label: "Films", title: "Films", films: true, items: [{ video: "cp-antwerp.mp4", poster: "cp-antwerp.jpg", label: "Antwerp", ratio: "16 / 9", ar: 1.778 }, { video: "cp-botswana.mp4", poster: "cp-botswana.jpg", label: "Botswana", ratio: "16 / 9", ar: 1.778 }, { video: "cp-india.mp4", poster: "cp-india.jpg", label: "India", ratio: "16 / 9", ar: 1.778 }, { video: "cp-namibia.mp4", poster: "cp-namibia.jpg", label: "Namibia", ratio: "16 / 9", ar: 1.778 }, { video: "cp-south-africa.mp4", poster: "cp-south-africa.jpg", label: "South Africa", ratio: "16 / 9", ar: 1.778 }] }], banner: "banner-cutting.jpg", bannerHeight: "130px", bannerPos: "center 55%" },
   { title: "Mythological Labyrinth Metaverse", subtitle: "Open-World Narrative", house: "Cartier", period: "2022", locations: "Paris · Geneva", role: "Concept, Research & Narrative Direction", text: "An original narrative universe structured around interconnected realms and gardens — spaces dedicated to love, beauty, fertility, metamorphosis, craftsmanship, and initiation. At its core, the Labyrinth mirrors the act of jewellery creation itself: an ordering of the primordial into form, light, and symbol.", tags: ["Narrative Universe", "Mythology", "World-Building"], videos: [{ label: "Teaser", url: "https://www.youtube.com/watch?v=dldoGX0GERg" }], docs: [{ label: "Creative Direction", url: "labyrinth-creative-direction.pdf" }], mosaics: [{ label: "Illustrations", title: "Illustrations", free: true, items: [{ src: "lab-ill-boat.png", w: 0.6266, row: 0 }, { src: "lab-ill-facade.png", w: 0.3184, row: 0 }, { src: "lab-ill-goddess.png", w: 0.2463, row: 1 }, { src: "lab-ill-fertility.png", w: 0.2621, row: 1 }, { src: "lab-ill-airplane.png", w: 0.3816, row: 1 }, { src: "lab-ill-worlds.png", w: 0.4618, row: 2 }, { src: "lab-ill-basket.png", w: 0.4832, row: 2 }, { src: "lab-ill-palace.png", w: 0.5368, row: 3 }, { src: "lab-ill-crypt.png", w: 0.4082, row: 3 }, { src: "lab-ill-pagoda.png", w: 0.1540, row: 4 }, { src: "lab-ill-steps.png", w: 0.7910, row: 4 }] }], banner: "banner-labyrinth.jpg", bannerHeight: "120px", images: [] },
-  { title: "The Panther Myth Film", subtitle: "Triptych Film", house: "Cartier", period: "2023", locations: "Marrakech", role: "Creative Direction, Research & Filmmaking", text: "A cinematic exploration of the panther as a mythological, cultural, and symbolic figure at the core of Cartier's imaginary. The film unfolds in three interrelated movements, tracing the panther across deep time and civilisations. The panther appears as goddess, predator, guide, alter ego, and creative force — never illustrated, always invoked.", tags: ["Film", "Mythology", "Triptych"], video: "https://www.youtube.com/watch?v=j68485v3Y74", images: [], mosaics: [{ label: "View the Performance", title: "Performance Capture", masonry: true, cols: 4, items: [{ src: "panther-01.jpg", ar: 1.811 }, { src: "panther-02.jpg", ar: 1.812 }, { src: "panther-03.jpg", ar: 1.806 }, { src: "panther-04.jpg", ar: 1.803 }, { src: "panther-05.jpg", ar: 1.791 }, { src: "panther-12.jpg", ar: 1.819 }, { src: "panther-06.jpg", ar: 1.801 }, { src: "panther-07.jpg", ar: 1.802 }, { src: "panther-08.jpg", ar: 1.793 }, { src: "panther-09.jpg", ar: 1.785 }, { src: "panther-10.jpg", ar: 1.791 }, { src: "panther-11.jpg", ar: 1.804 }] }], banner: "banner-panther.jpg", bannerHeight: "120px" },
-  { title: "Living Heritage Tarot", subtitle: "Card Game inspired by the Italian Renaissance Philosophical Tarot", house: "Cartier", period: "2023", locations: "Paris", role: "Creative Direction & Illustration", text: "A card game conceived as a composed system of images, drawing a parallel between the tarot as a composed system and jewellery as an object of transformation: both operate through precision, symbolism, and the controlled orchestration of material and meaning.", tags: ["Research", "Illustration", "Card Game"], images: ["tarot-00-mat.jpg", "tarot-01-artisan.jpg"], galleryLabel: "View Cards", banner: "banner-tarot.jpg", bannerHeight: "120px", bannerPos: "center top" },
-  { title: "Living Heritage Cosmogony", subtitle: "Open-World Metaverse", house: "Cartier", period: "2023", locations: "Paris", role: "Creative Direction & Production", text: "An open-world digital universe structured around a constellation of islands, landscapes, and symbolic spaces, each connected to a facet of the Maison's history. The structure of interconnected islands — above and below the surface — serves as metaphor for the visible and invisible layers of a Maison's history.", tags: ["Metaverse", "Heritage", "World-Building"], images: [], mosaics: [{ label: "View World", title: "The World", masonry: true, cols: 4, items: [{ src: "world-11-globe.jpg", ar: 1.782 }, { src: "world-01-island-moon.jpg", ar: 0.638 }, { src: "world-04-grove.jpg", ar: 1.768 }, { src: "world-02-blossom-tree.jpg", ar: 2.0 }, { src: "world-07-white-tree.jpg", ar: 0.902 }, { src: "world-05-moon.jpg", ar: 1.764 }, { src: "world-00-rabbit.jpg", ar: 1.588 }, { src: "world-03-pavilion.jpg", ar: 0.915 }, { src: "world-10-bridge.jpg", ar: 1.781 }, { src: "world-06-archipelago.jpg", ar: 1.783 }, { src: "world-08-ruins.jpg", ar: 1.789 }, { src: "world-09-torii.jpg", ar: 1.781 }] }], docs: [{ label: "Journal", url: "lhc-journal.pdf", last: true }], banner: "banner-cosmogony.jpg", bannerHeight: "120px", bannerPos: "center 55%" },
+  { title: "The Panther Myth Film", subtitle: "Triptych Film", house: "Cartier", period: "2023", locations: "Marrakech", role: "Creative Direction, Research & Filmmaking", text: "A cinematic exploration of the panther as a mythological, cultural, and symbolic figure at the core of Cartier's imaginary. The film unfolds in three interrelated movements, tracing the panther across deep time and civilisations. The panther appears as goddess, predator, guide, alter ego, and creative force — never illustrated, always invoked.", tags: ["Film", "Mythology", "Triptych"], video: "https://www.youtube.com/watch?v=j68485v3Y74", images: [], mosaics: [{ label: "Performance", title: "Performance Capture", masonry: true, cols: 4, items: [{ src: "panther-01.jpg", ar: 1.811 }, { src: "panther-02.jpg", ar: 1.812 }, { src: "panther-03.jpg", ar: 1.806 }, { src: "panther-04.jpg", ar: 1.803 }, { src: "panther-05.jpg", ar: 1.791 }, { src: "panther-12.jpg", ar: 1.819 }, { src: "panther-06.jpg", ar: 1.801 }, { src: "panther-07.jpg", ar: 1.802 }, { src: "panther-08.jpg", ar: 1.793 }, { src: "panther-09.jpg", ar: 1.785 }, { src: "panther-10.jpg", ar: 1.791 }, { src: "panther-11.jpg", ar: 1.804 }] }], banner: "banner-panther.jpg", bannerHeight: "120px" },
+  { title: "Living Heritage Tarot", subtitle: "Card Game inspired by the Italian Renaissance Philosophical Tarot", house: "Cartier", period: "2023", locations: "Paris", role: "Creative Direction & Illustration", text: "A card game conceived as a composed system of images, drawing a parallel between the tarot as a composed system and jewellery as an object of transformation: both operate through precision, symbolism, and the controlled orchestration of material and meaning.", tags: ["Research", "Illustration", "Card Game"], images: ["tarot-00-mat.jpg", "tarot-01-artisan.jpg"], galleryLabel: "Cards", banner: "banner-tarot.jpg", bannerHeight: "120px", bannerPos: "center top" },
+  { title: "Living Heritage Cosmogony", subtitle: "Open-World Metaverse", house: "Cartier", period: "2023", locations: "Paris", role: "Creative Direction & Production", text: "An open-world digital universe structured around a constellation of islands, landscapes, and symbolic spaces, each connected to a facet of the Maison's history. The structure of interconnected islands — above and below the surface — serves as metaphor for the visible and invisible layers of a Maison's history.", tags: ["Metaverse", "Heritage", "World-Building"], images: [], mosaics: [{ label: "World", title: "The World", masonry: true, cols: 4, items: [{ src: "world-11-globe.jpg", ar: 1.782 }, { src: "world-01-island-moon.jpg", ar: 0.638 }, { src: "world-04-grove.jpg", ar: 1.768 }, { src: "world-02-blossom-tree.jpg", ar: 2.0 }, { src: "world-07-white-tree.jpg", ar: 0.902 }, { src: "world-05-moon.jpg", ar: 1.764 }, { src: "world-00-rabbit.jpg", ar: 1.588 }, { src: "world-03-pavilion.jpg", ar: 0.915 }, { src: "world-10-bridge.jpg", ar: 1.781 }, { src: "world-06-archipelago.jpg", ar: 1.783 }, { src: "world-08-ruins.jpg", ar: 1.789 }, { src: "world-09-torii.jpg", ar: 1.781 }] }], docs: [{ label: "Journal", url: "lhc-journal.pdf", last: true }], banner: "banner-cosmogony.jpg", bannerHeight: "120px", bannerPos: "center 55%" },
 ];
 
 const WRITINGS = [
-  { title: "A Diamond is Forever", subtitle: "Strategic Research on the Life of a Slogan, 1947–2025", publication: "De Beers", period: "2025", locations: "London", role: "Research, Strategy & Writing", text: "Strategic foundation of De Beers' A Diamond is Forever platform. The research retraces the cultural life of a sentence written in 1947, examines the conditions it now faces, from laboratory-grown stones to new generations across the United States, India and China, and sets out a response built on storytelling as cultural transmission.", links: [{ label: "Read Excerpts", url: "adif-excerpts.pdf", pdf: true }], banner: "banner-adif.jpg" },
-  { title: "Birth of a Diamond", subtitle: "From Stellar Carbon to Crystal, in Four Parts", publication: "De Beers", period: "2026", locations: "London", role: "Research & Writing", text: "A research project on the origins of diamonds, written for De Beers Group and structured in four parts: Stellar Origins, Cosmic Journey, Birth of Life & Diamonds, Metamorphosis. It follows a single carbon atom from the first stars to the cratonic keel of the Earth, and from the kimberlite eruption to the rough crystal.", links: [{ label: "Read Excerpts", url: "boad-excerpts.pdf", pdf: true }], banner: "banner-boad.jpg" },
-  { title: "Salvador Dalí", subtitle: "Documentary Research on the Artist and His Universe", publication: "Richemont", period: "2026", locations: "Geneva", role: "Research & Writing", text: "A documentary research dossier on Salvador Dalí prepared for Richemont. It surveys the artist's universe in the 1960s and 1970s, the figures and Maisons around him, the places he frequented in Paris, and his own activity as watchmaker and jeweller.", links: [{ label: "Read Excerpts", url: "dali-excerpts.pdf", pdf: true }], banner: "banner-dali.jpg" },
+  { title: "A Diamond is Forever", subtitle: "Strategic Research on the Life of a Slogan, 1947–2025", publication: "De Beers", period: "2025", locations: "London", role: "Research, Strategy & Writing", text: "Strategic foundation of De Beers' A Diamond is Forever platform. The research retraces the cultural life of a sentence written in 1947, examines the conditions it now faces, from laboratory-grown stones to new generations across the United States, India and China, and sets out a response built on storytelling as cultural transmission.", links: [{ label: "Excerpts", url: "adif-excerpts.pdf", pdf: true }], banner: "banner-adif.jpg" },
+  { title: "Birth of a Diamond", subtitle: "From Stellar Carbon to Crystal, in Four Parts", publication: "De Beers", period: "2026", locations: "London", role: "Research & Writing", text: "A research project on the origins of diamonds, written for De Beers Group and structured in four parts: Stellar Origins, Cosmic Journey, Birth of Life & Diamonds, Metamorphosis. It follows a single carbon atom from the first stars to the cratonic keel of the Earth, and from the kimberlite eruption to the rough crystal.", links: [{ label: "Excerpts", url: "boad-excerpts.pdf", pdf: true }], banner: "banner-boad.jpg" },
+  { title: "Salvador Dalí", subtitle: "Documentary Research on the Artist and His Universe", publication: "Richemont", period: "2026", locations: "Geneva", role: "Research & Writing", text: "A documentary research dossier on Salvador Dalí prepared for Richemont. It surveys the artist's universe in the 1960s and 1970s, the figures and Maisons around him, the places he frequented in Paris, and his own activity as watchmaker and jeweller.", links: [{ label: "Excerpts", url: "dali-excerpts.pdf", pdf: true }], banner: "banner-dali.jpg" },
   { title: "Living Heritage Conferences", subtitle: "Research into Cultural Heritage, Mythological Systems & Femininity", publication: "Cartier", period: "2022", locations: "Hong Kong", role: "Research & Conferences", text: "A research and conference programme engaging with Chinese cosmogonies, Taoist and Confucian philosophies, calligraphic space, the logic of ornament, and the relationship between nature, circulation, and transformation.", links: [
-    { label: "Conference 1 — Hong Kong City, Centre and Circle · Read Excerpts", url: "lhc-conference-1-excerpts.pdf", pdf: true },
-    { label: "Conference 2 — Hidden Light of the Feminine · Read Excerpts", url: "lhc-conference-2-excerpts.pdf", pdf: true },
-    { label: "Conference 3 — Building Bridges over Blurred Borders · Read Excerpts", url: "lhc-conference-3-excerpts.pdf", pdf: true },
-    { label: "Conference 4 — Like the Sun, Like the Moon, Like Water, Like Gold · Read Excerpts", url: "lhc-conference-4-excerpts.pdf", pdf: true },
+    { label: "Conference 1 — Hong Kong City, Centre and Circle · Excerpts", url: "lhc-conference-1-excerpts.pdf", pdf: true },
+    { label: "Conference 2 — Hidden Light of the Feminine · Excerpts", url: "lhc-conference-2-excerpts.pdf", pdf: true },
+    { label: "Conference 3 — Building Bridges over Blurred Borders · Excerpts", url: "lhc-conference-3-excerpts.pdf", pdf: true },
+    { label: "Conference 4 — Like the Sun, Like the Moon, Like Water, Like Gold · Excerpts", url: "lhc-conference-4-excerpts.pdf", pdf: true },
   ], banner: "banner-lhc.jpg" },
-  { title: "Renaissance Tarot Research", subtitle: "Research on the History, Iconography & Philosophy of the Tarot", publication: "Cartier", period: "2023", locations: "Paris", role: "Research & Presentation", text: "A research presentation retracing the history of the tarot, from the Mamluk cards of the Levant and the Italian Renaissance triumphs to the occult readings of eighteenth- and nineteenth-century Paris, and studying the iconography of its major arcana. It situates the tarot within the intellectual climate of nineteenth-century Paris and draws a parallel with jewellery as an object of transformation.", mosaics: [{ label: "View the Research", title: "Renaissance Tarot Research", masonry: true, cols: 3, items: [{ src: "tarot-research-08.jpg", ar: 1.781 }, { src: "tarot-research-01.jpg", ar: 1.781 }, { src: "tarot-research-02.jpg", ar: 1.778 }, { src: "tarot-research-03.jpg", ar: 1.776 }, { src: "tarot-research-04.jpg", ar: 1.779 }, { src: "tarot-research-05.jpg", ar: 1.785 }, { src: "tarot-research-06.jpg", ar: 1.784 }, { src: "tarot-research-07.jpg", ar: 1.782 }, { src: "tarot-research-09.jpg", ar: 1.779 }] }], banner: "banner-tarot.jpg", bannerPos: "center top" },
-  { title: "Ars Electronica Trend Report", subtitle: "Critical Research on Art, Technology & Society", publication: "Cartier", period: "2022", locations: "Paris", role: "Research, Critical Analysis & Dialogues", text: "A critical cartography where artificial intelligence, ecological urgency, post-human imaginaries, and technological acceleration are approached as interconnected expressions of a broader cultural shift — technological futures understood as cultural and ethical landscapes shaped as much by imagination and myth as by code and computation.", links: [{ label: "Read Excerpts", url: "ars-electronica-excerpts.pdf", pdf: true }], banner: "banner-ars.jpg" },
-  { title: "Ukiyo-e: Art & Philosophy Conference", subtitle: "Japonism Event with Cartier & Sorbonne University", publication: "Imprimerie du Marais", period: "2021", locations: "Paris", role: "Strategy, Creative Direction & Event Management", text: "A site-specific conference held in a historic Parisian printing manufactory. The programme included a keynote by Cyrille Vigneron alongside an intervention by Sophie Basch, Sorbonne professor and Proust specialist, establishing bridges between Japanese art, French literature, and Western visual thought.", links: [], mosaics: [{ label: "View the Invitation", title: "Invitation", strips: true, items: [{ src: "ukiyo-04-invitation.jpg", c: 1034 }, { src: "ukiyo-01-programme.jpg", c: 420 }, { src: "ukiyo-02-conferenciers.jpg", c: 673 }, { src: "ukiyo-03-origata.jpg", c: 351 }] }], banner: "banner-ukiyo.jpg" },
+  { title: "Renaissance Tarot Research", subtitle: "Research on the History, Iconography & Philosophy of the Tarot", publication: "Cartier", period: "2023", locations: "Paris", role: "Research & Presentation", text: "A research presentation retracing the history of the tarot, from the Mamluk cards of the Levant and the Italian Renaissance triumphs to the occult readings of eighteenth- and nineteenth-century Paris, and studying the iconography of its major arcana. It situates the tarot within the intellectual climate of nineteenth-century Paris and draws a parallel with jewellery as an object of transformation.", mosaics: [{ label: "Research", title: "Renaissance Tarot Research", masonry: true, cols: 3, items: [{ src: "tarot-research-08.jpg", ar: 1.781 }, { src: "tarot-research-01.jpg", ar: 1.781 }, { src: "tarot-research-02.jpg", ar: 1.778 }, { src: "tarot-research-03.jpg", ar: 1.776 }, { src: "tarot-research-04.jpg", ar: 1.779 }, { src: "tarot-research-05.jpg", ar: 1.785 }, { src: "tarot-research-06.jpg", ar: 1.784 }, { src: "tarot-research-07.jpg", ar: 1.782 }, { src: "tarot-research-09.jpg", ar: 1.779 }] }], banner: "banner-tarot.jpg", bannerPos: "center top" },
+  { title: "Ars Electronica Trend Report", subtitle: "Critical Research on Art, Technology & Society", publication: "Cartier", period: "2022", locations: "Paris", role: "Research, Critical Analysis & Dialogues", text: "A critical cartography where artificial intelligence, ecological urgency, post-human imaginaries, and technological acceleration are approached as interconnected expressions of a broader cultural shift — technological futures understood as cultural and ethical landscapes shaped as much by imagination and myth as by code and computation.", links: [{ label: "Excerpts", url: "ars-electronica-excerpts.pdf", pdf: true }], banner: "banner-ars.jpg" },
+  { title: "Ukiyo-e: Art & Philosophy Conference", subtitle: "Japonism Event with Cartier & Sorbonne University", publication: "Imprimerie du Marais", period: "2021", locations: "Paris", role: "Strategy, Creative Direction & Event Management", text: "A site-specific conference held in a historic Parisian printing manufactory. The programme included a keynote by Cyrille Vigneron alongside an intervention by Sophie Basch, Sorbonne professor and Proust specialist, establishing bridges between Japanese art, French literature, and Western visual thought.", links: [], mosaics: [{ label: "Invitation", title: "Invitation", strips: true, items: [{ src: "ukiyo-04-invitation.jpg", c: 1034 }, { src: "ukiyo-01-programme.jpg", c: 420 }, { src: "ukiyo-02-conferenciers.jpg", c: 673 }, { src: "ukiyo-03-origata.jpg", c: 351 }] }], banner: "banner-ukiyo.jpg" },
 ];
 
 function useReveal(count, delay = 80) {
@@ -2124,7 +2110,7 @@ function ProjectCard({ project, isCreative, onPdf, boxed, onCat, curCat }) {
   const [showGallery, setShowGallery] = useState(false);
   const [mosaic, setMosaic] = useState(null);
   const [showVideo, setShowVideo] = useState(null);
-  const videos = project.videos || (project.video ? [{ label: project.videoLabel || "Watch Film", url: project.video, ratio: project.videoRatio }] : []);
+  const videos = project.videos || (project.video ? [{ label: project.videoLabel || "Film", url: project.video, ratio: project.videoRatio }] : []);
   const ord = k => { const o = project.linkOrder; if (!o) return 0; const i = o.indexOf(k); return i < 0 ? 50 : i; };
   const chapMz = (project.mosaics || []).find(m => m.label === "Chapters");
   const [linkVideo, setLinkVideo] = useState(null);
@@ -2151,7 +2137,7 @@ function ProjectCard({ project, isCreative, onPdf, boxed, onCat, curCat }) {
         <div className="pl-row" ref={rowRef} style={{ display: "flex", flexWrap: "wrap", gap: "10px 32px" }}>
         {project.linkOrder && <span style={{ flexBasis: "100%", height: 0, order: project.linkOrder.indexOf("|") }} />}
         {videos.map((v, i) => <a key={i} href={v.url} onClick={e => { e.preventDefault(); setShowVideo(v); }} style={{ order: ord("v:" + v.label), fontFamily: "'Outfit',sans-serif", fontSize: "10.5px", letterSpacing: "2.5px", textTransform: "uppercase", color: "#2c2622", textDecoration: "none", borderBottom: "1px solid #2c2622", paddingBottom: "3px", fontWeight: 450, display: "inline-block", alignSelf: "flex-start" }}>{tr(v.label)} →</a>)}
-        {project.images && project.images.length > 0 && <button onClick={() => setShowGallery(true)} style={{ fontFamily: "'Outfit',sans-serif", fontSize: "10.5px", letterSpacing: "2.5px", textTransform: "uppercase", color: "#2c2622", background: "none", border: "none", borderBottom: "1px solid #2c2622", paddingBottom: "3px", fontWeight: 450, cursor: "pointer", alignSelf: "flex-start", padding: "0 0 3px 0" }}>{tr(project.galleryLabel || "View Gallery")} →</button>}
+        {project.images && project.images.length > 0 && <button onClick={() => setShowGallery(true)} style={{ fontFamily: "'Outfit',sans-serif", fontSize: "10.5px", letterSpacing: "2.5px", textTransform: "uppercase", color: "#2c2622", background: "none", border: "none", borderBottom: "1px solid #2c2622", paddingBottom: "3px", fontWeight: 450, cursor: "pointer", alignSelf: "flex-start", padding: "0 0 3px 0" }}>{tr(project.galleryLabel || "Gallery")} →</button>}
         {project.docs && project.docs.filter(d => !d.last).map((d, i) => <button key={"d"+i} onClick={() => onPdf && onPdf(d.url, tr(project.title) + ' · ' + tr(d.label))} style={{ order: ord("d:" + d.label), fontFamily: "'Outfit',sans-serif", fontSize: "10.5px", letterSpacing: "2.5px", textTransform: "uppercase", color: "#2c2622", background: "none", border: "none", borderBottom: "1px solid #2c2622", paddingBottom: "3px", fontWeight: 450, cursor: "pointer", alignSelf: "flex-start", padding: "0 0 3px 0" }}>{d.label === "Project Presentation" ? <><span className="lbl-full">{tr(d.label)}</span><span className="lbl-short">{tr("Project")}</span></> : tr(d.label)} →</button>)}
         {project.mosaics && project.mosaics.map((m, i) => m.hidden ? null : <button key={i} onClick={() => setMosaic(i)} style={{ order: ord("m:" + m.label), fontFamily: "'Outfit',sans-serif", fontSize: "10.5px", letterSpacing: "2.5px", textTransform: "uppercase", color: "#2c2622", background: "none", border: "none", borderBottom: "1px solid #2c2622", paddingBottom: "3px", fontWeight: 450, cursor: "pointer", alignSelf: "flex-start", padding: "0 0 3px 0" }}>{tr(m.label)} →</button>)}
         {project.docs && project.docs.filter(d => d.last).map((d, i) => <button key={"dl"+i} onClick={() => onPdf && onPdf(d.url, tr(project.title) + ' · ' + tr(d.label))} style={{ fontFamily: "'Outfit',sans-serif", fontSize: "10.5px", letterSpacing: "2.5px", textTransform: "uppercase", color: "#2c2622", background: "none", border: "none", borderBottom: "1px solid #2c2622", paddingBottom: "3px", fontWeight: 450, cursor: "pointer", alignSelf: "flex-start", padding: "0 0 3px 0" }}>{tr(d.label)} →</button>)}
@@ -2183,11 +2169,11 @@ const PROJ_TYPES = {
 };
 const FILTER_LABEL = { "All": "All", "Film": "Film", "Editorial": "Editorial", "Brand Identity": "Brand Identity", "Installation": "Installation", "Digital Worlds": "Digital Worlds" };
 const CAT_LINKS = {
-  "Film": ["Film", "Short Films", "Watch Films", "Watch Film", "Teaser", "View Campaign"],
-  "Editorial": ["Book", "Book on Origin Diamonds", "Illustrations", "Journal", "View Cards"],
+  "Film": ["Film", "Short Films", "Films", "Film", "Teaser", "Campaign"],
+  "Editorial": ["Book", "Book on Origin Diamonds", "Illustrations", "Journal", "Cards"],
   "Brand Identity": ["Brand Identity", "Brand Book"],
   "Installation": ["Installation"],
-  "Digital Worlds": ["View World", "Teaser", "Creative Direction"]
+  "Digital Worlds": ["World", "Teaser", "Creative Direction"]
 };
 const CAT_LINKS_PROJ = { "ORIGIN Brand Identity": { "Film": ["Brand Identity"] } };
 const FILTERS = ["All", "Film", "Editorial", "Brand Identity", "Installation", "Digital Worlds"];
@@ -2399,7 +2385,15 @@ function TextsEssays() {
     {col:'span 2',row:'span 1'},
     {col:'span 1',row:'span 1'},
   ];
-  useEffect(() => { if (!window.matchMedia('(hover: none)').matches) return; const io = new IntersectionObserver(es => es.forEach(e => { e.target.classList.toggle('inview', e.isIntersecting); const gs = e.target.dataset.grow; if (gs) { if (e.isIntersecting) setGrow({ src: gs, on: true }); else setGrow(g => g.src === gs ? { ...g, on: false } : g); } const v = e.target.querySelector('.wanim'); if (v) { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); } }), { rootMargin: '-38% 0px -38% 0px' }); const t = setTimeout(() => document.querySelectorAll('.wgrid .wcard').forEach(c => io.observe(c)), 300); return () => { clearTimeout(t); io.disconnect(); }; }, []);
+  useEffect(() => { if (!window.matchMedia('(hover: none)').matches) return; const vis = new Set(); let cur = null;
+    const pick = () => { const mid = window.innerHeight / 2; let best = null, bd = 1e9; vis.forEach(c => { const b = c.getBoundingClientRect(); const d = Math.abs((b.top + b.bottom) / 2 - mid); if (d < bd) { bd = d; best = c; } });
+      if (best === cur) return;
+      if (cur) { cur.classList.remove('inview'); const gs = cur.dataset.grow; if (gs) setGrow(g => g.src === gs ? { ...g, on: false } : g); const v = cur.querySelector('.wanim:not(.wlive)'); if (v) v.pause(); }
+      cur = best;
+      if (cur) { cur.classList.add('inview'); const gs = cur.dataset.grow; if (gs) setGrow({ src: gs, on: true }); const v = cur.querySelector('.wanim'); if (v) v.play().catch(() => {}); } };
+    const io = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) vis.add(e.target); else vis.delete(e.target); }); pick(); }, { rootMargin: '-30% 0px -30% 0px' });
+    const onScroll = () => pick(); window.addEventListener('scroll', onScroll, { passive: true });
+    const t = setTimeout(() => document.querySelectorAll('.wgrid .wcard').forEach(c => io.observe(c)), 300); return () => { clearTimeout(t); io.disconnect(); window.removeEventListener('scroll', onScroll); }; }, []);
   return (
     <div className="page-wrap wide" style={{ maxWidth: "1100px", margin: "72px auto 0", padding: "80px 40px 120px" }}>
       {active && <ArticleModal article={active} onClose={() => setActive(null)} />}
@@ -2458,11 +2452,11 @@ const CAT_INTRO = {
 };
 const AR_FIX = { "frieze-ad-spread.jpg": 1.543, "frieze-ad-page.jpg": 0.771, "lab-ill-airplane.png": 1.389, "lab-ill-basket.png": 1.777, "lab-ill-boat.png": 1.879, "lab-ill-crypt.png": 0.545, "lab-ill-facade.png": 0.768, "lab-ill-fertility.png": 1.079, "lab-ill-goddess.png": 0.712, "lab-ill-pagoda.png": 0.712, "lab-ill-palace.png": 1.132, "lab-ill-steps.png": 2.923, "lab-ill-worlds.png": 2.108, "tarot-00-mat.jpg": 0.536, "tarot-01-artisan.jpg": 0.536 };
 const CAT_SOURCES = {
-  "Film": [["Voyage through the Diamond Realm", "Chapters"], ["Diamond Cutting & Polishing Films", "Watch Films"], ["Voyage through the Diamond Realm", "Short Films"], ["ORIGIN Brand Identity", "Brand Identity", "videos"], ["The Panther Myth Film", "@panther"]],
+  "Film": [["Voyage through the Diamond Realm", "Chapters"], ["Diamond Cutting & Polishing Films", "Films"], ["Voyage through the Diamond Realm", "Short Films"], ["ORIGIN Brand Identity", "Brand Identity", "videos"], ["The Panther Myth Film", "@panther"]],
   "Editorial": [["Art Book on the Origins of Diamonds", "Book"], ["ORIGIN Brand Identity", "@book"], ["Art Book on the Origins of Diamonds", "Illustrations"], ["Mythological Labyrinth Metaverse", "Illustrations"]],
   "Brand Identity": [["ORIGIN Brand Identity", "@origin"]],
   "Installation": [["Voyage through the Diamond Realm", "Installation"]],
-  "Digital Worlds": [["Mythological Labyrinth Metaverse", "@labx"], ["Living Heritage Cosmogony", "View World"]]
+  "Digital Worlds": [["Mythological Labyrinth Metaverse", "@labx"], ["Living Heritage Cosmogony", "World"]]
 };
 const LUM = {"banner-adif.jpg":93.8,"banner-ars.jpg":116.5,"banner-boad.jpg":31.3,"banner-cosmogony.jpg":89.7,"banner-cutting.jpg":153.1,"banner-dali.jpg":95.0,"banner-diamond-realm.jpg":112.9,"banner-labyrinth.jpg":15.9,"banner-lhc.jpg":176.7,"banner-origin.jpg":122.8,"banner-panther.jpg":64.4,"banner-tarot.jpg":177.3,"banner-ukiyo.jpg":190.2,"bg.jpg":133.5,"book-01-slipcase.jpg":159.0,"book-02-spine.jpg":170.4,"book-03-ribbon.jpg":169.5,"book-04-covers.jpg":154.2,"book-05-covers-detail.jpg":155.7,"book-06-chapter.jpg":142.4,"book-07-geology.jpg":169.1,"book-08-fluorescence.jpg":161.1,"book-09-ice.jpg":173.8,"book-10-myth.jpg":129.0,"book-11-river.jpg":146.6,"cp-antwerp.jpg":143.1,"cp-botswana.jpg":106.0,"cp-india.jpg":93.3,"cp-namibia.jpg":146.8,"cp-south-africa.jpg":54.1,"cut-basquiat.webp":15.2,"cut-bruegel.webp":132.7,"cut-chichu.webp":121.3,"cut-crystal.webp":76.7,"cut-dali.webp":93.7,"cut-myths.webp":102.9,"cut-pollock.webp":144.1,"cut-radeau.webp":55.6,"deck-a1.jpg":31.3,"deck-a2.jpg":229.9,"deck-a3.jpg":88.1,"deck-a4.jpg":85.6,"deck-a5.jpg":161.4,"deck-b1.jpg":166.3,"deck-b2.jpg":129.1,"deck-b3.jpg":244.1,"deck-b4.jpg":174.5,"deck-b5.jpg":146.1,"deck-c1.jpg":32.6,"deck-c2.jpg":111.8,"deck-c3.jpg":81.1,"deck-c4.jpg":224.9,"deck-c5.jpg":96.3,"deck-d1.jpg":244.3,"deck-d2.jpg":110.6,"deck-d3.jpg":89.1,"deck-d4.jpg":239.8,"deck-d5.jpg":147.2,"frieze-ad-page.jpg":172.6,"frieze-ad-spread.jpg":185.8,"frieze-reel-1.jpg":107.2,"frieze-reel-2.jpg":95.1,"frieze-reel-3.jpg":153.2,"frieze-reel-4.jpg":85.3,"frieze-reel-5.jpg":38.6,"frieze-trailer-1.jpg":44.1,"frieze-trailer-2.jpg":106.1,"frieze-trailer-3.jpg":140.1,"frieze-trailer-4.jpg":141.8,"frieze-trailer-5.jpg":69.9,"frieze-trailer-6.jpg":16.4,"grow-dali.webp":33.1,"grow-r-bud1.webp":104.1,"grow-r-bud2.webp":109.5,"grow-r-leaf.webp":88.4,"grow-rousseau.webp":68.0,"ill-01-title.jpg":238.3,"ill-02-global.jpg":250.3,"ill-03-love.jpg":243.9,"ill-04-garden-sketch.jpg":248.7,"ill-05-sketch-steps.jpg":251.0,"ill-06-main-room.jpg":132.6,"ill-07-second-step.jpg":132.5,"ill-08-crypt.jpg":251.9,"ill-09-beauty.jpg":244.7,"ill-10-floating-island.jpg":246.3,"ill-11-palace.jpg":237.9,"ill-12-platform.jpg":248.9,"ill-13-pagoda.jpg":232.4,"ill-14-fertility.jpg":236.5,"install-01-fire.jpg":30.0,"install-02-river.jpg":69.1,"install-03-forest.jpg":30.3,"install-04-canyon.jpg":89.0,"install-05-entrance.jpg":156.9,"install-06-ice-room.jpg":82.6,"install-07-falls.jpg":114.3,"intro-desktop.jpg":175.2,"intro-hands.jpg":150.0,"intro-mobile.jpg":162.0,"lab-ill-airplane.png":28.0,"lab-ill-basket.png":28.0,"lab-ill-boat.png":28.0,"lab-ill-crypt.png":28.0,"lab-ill-facade.png":28.0,"lab-ill-fertility.png":28.0,"lab-ill-goddess.png":28.0,"lab-ill-pagoda.png":28.0,"lab-ill-palace.png":28.0,"lab-ill-steps.png":28.0,"lab-ill-worlds.png":28.0,"lab-x-15.jpg":134.7,"lab-x-26.jpg":125.9,"lab-x-35.jpg":100.8,"lab-x-42.jpg":18.8,"lab-x-47.jpg":53.4,"lab-x-5.jpg":105.2,"lab-x-54.jpg":45.2,"lab-x-64.jpg":37.6,"logo-mccann.png":177.8,"logo-mediobanca.png":235.3,"obook-c03.jpg":202.8,"obook-c05.jpg":199.6,"obook-c06.jpg":139.6,"obook-c10.jpg":163.2,"obook-c13.jpg":120.2,"obook-c14.jpg":159.5,"obook-c18.jpg":19.7,"obook-c23.jpg":209.5,"obook-c28.jpg":240.4,"obook-c33.jpg":126.5,"obook-p03.jpg":202.9,"obook-p05.jpg":199.6,"obook-p06.jpg":139.6,"obook-p10.jpg":163.2,"obook-p13.jpg":120.2,"obook-p14.jpg":159.5,"obook-p18.jpg":19.7,"obook-p23.jpg":209.5,"obook-p28.jpg":240.5,"obook-p33.jpg":126.4,"origin-01-valentine.jpg":42.5,"origin-02-acacia.jpg":80.6,"origin-03-pear.jpg":13.1,"origin-03-pear.webp":24.9,"origin-04-app-botswana.jpg":72.5,"origin-04-app-botswana.webp":72.9,"origin-05-radiant.jpg":13.4,"origin-05-radiant.webp":53.6,"origin-06-app-canada.jpg":53.4,"origin-06-app-canada.webp":53.7,"origin-07-crystal.jpg":109.4,"origin-08-princess.jpg":13.1,"origin-08-princess.webp":57.6,"origin-09-rock.jpg":74.6,"origin-10-ice.jpg":148.0,"origin-11-dune.jpg":122.8,"origin-12-rocks.jpg":96.1,"origin-13-sand.jpg":108.0,"origin-14-river.jpg":93.7,"origin-15-hands.jpg":159.6,"origin-16-rough.jpg":78.8,"origin-17-round.jpg":25.1,"origin-17-round.webp":41.8,"origin-18-app-namibia.jpg":57.6,"origin-18-app-namibia.webp":58.0,"origin-19-app-south-africa.jpg":56.6,"origin-19-app-south-africa.webp":56.9,"origin-20-seabed.jpg":49.1,"origin-bb-cover.jpg":106.5,"origin-bb-page.jpg":150.7,"origin-bb-pillars.jpg":232.1,"origin-br-character.jpg":225.3,"origin-br-cover.jpg":93.9,"origin-br-rough.jpg":18.2,"origin-brochure-01.jpg":94.0,"origin-brochure-02.jpg":205.2,"origin-brochure-03.jpg":210.2,"origin-brochure-04.jpg":170.1,"origin-brochure-05.jpg":193.8,"origin-brochure-06.jpg":192.4,"origin-brochure-07.jpg":210.3,"origin-brochure-08.jpg":140.7,"origin-brochure-09.jpg":235.3,"origin-brochure-10.jpg":18.2,"origin-brochure-11.jpg":132.5,"origin-brochure-12.jpg":190.5,"origin-brochure-13.jpg":225.3,"origin-brochure-14.jpg":199.9,"origin-brochure-15.jpg":222.3,"origin-brochure-16.jpg":222.2,"origin-brochure-17.jpg":234.0,"origin-brochure-18.jpg":183.8,"origin-brochure-19.jpg":190.4,"origin-brochure-20.jpg":198.4,"origin-brochure-21.jpg":127.3,"origin-brochure-22.jpg":242.0,"origin-brochure-23.jpg":107.8,"origin-logo.png":0.0,"origin-poster-antwerp.jpg":90.7,"origin-poster-bespoke.jpg":25.3,"origin-poster-craftsmanship.jpg":130.1,"origin-poster-mtm-a.jpg":33.4,"origin-poster-mtm-b.jpg":36.9,"origin-poster-mtm-c.jpg":23.2,"origin-poster-sym-a.jpg":45.0,"origin-poster-sym-b-text.jpg":172.8,"origin-poster-sym-b.jpg":166.9,"origin-poster-talking-gem.jpg":82.7,"panther-01.jpg":78.5,"panther-02.jpg":33.2,"panther-03.jpg":22.4,"panther-04.jpg":31.2,"panther-05.jpg":20.5,"panther-06.jpg":12.0,"panther-07.jpg":7.3,"panther-08.jpg":17.0,"panther-09.jpg":61.6,"panther-10.jpg":57.2,"panther-11.jpg":13.8,"panther-12.jpg":11.2,"pollock.jpg":149.2,"press-01-art-newspaper.jpg":209.3,"press-02-only-natural-diamonds.jpg":208.1,"press-03-de-beers-group.jpg":184.0,"press-04-perfect.jpg":213.9,"press-05-india-art-fair-thumb.jpg":46.8,"press-05-india-art-fair.jpg":46.0,"tarot-00-mat.jpg":219.2,"tarot-01-artisan.jpg":191.5,"tarot-research-01.jpg":230.7,"tarot-research-02.jpg":227.0,"tarot-research-03.jpg":218.5,"tarot-research-04.jpg":219.3,"tarot-research-05.jpg":181.8,"tarot-research-06.jpg":184.8,"tarot-research-07.jpg":151.9,"tarot-research-08.jpg":160.6,"tarot-research-09.jpg":162.4,"ukiyo-01-programme.jpg":203.3,"ukiyo-02-conferenciers.jpg":195.0,"ukiyo-03-origata.jpg":222.8,"ukiyo-04-invitation.jpg":228.8,"visual-01.jpg":43.3,"visual-02.jpg":67.6,"visual-03.jpg":38.9,"visual-04.jpg":23.8,"visual-05.jpg":54.2,"visual-06.jpg":112.3,"visual-07.jpg":137.4,"visual-08.jpg":94.7,"visual-09.jpg":121.0,"visual-10.jpg":105.3,"visual-11.jpg":47.5,"visual-12.jpg":61.6,"visual-13.jpg":174.9,"visual-14.jpg":163.1,"voyage-ch1.jpg":39.4,"voyage-ch2.jpg":67.1,"voyage-ch3.jpg":169.7,"voyage-ch4.jpg":143.5,"voyage-ch5.jpg":28.0,"vs-01.jpg":70.5,"vs-02.jpg":38.8,"vs-03.jpg":34.7,"vs-04.jpg":53.7,"vs-05.jpg":88.3,"vs-06.jpg":61.0,"vs-07.jpg":59.7,"vs-08.jpg":74.3,"vs-09.jpg":77.3,"vs-10.jpg":87.5,"vs-11.jpg":90.5,"vs-12.jpg":59.1,"vs-13.jpg":44.2,"vs-14.jpg":83.4,"vs-15.jpg":39.6,"vs-16.jpg":80.3,"vs-17.jpg":115.6,"vs-18.jpg":126.6,"vs-19.jpg":147.1,"vs-20.jpg":75.7,"vs-21.jpg":53.1,"vs-22.jpg":65.7,"vs-23.jpg":71.1,"vs-24.jpg":87.4,"vs-25.jpg":85.0,"vs-26.jpg":87.4,"vs-27.jpg":104.7,"vs-28.jpg":131.4,"vs-29.jpg":139.5,"vs-30.jpg":168.2,"vs-31.jpg":166.6,"vs-32.jpg":164.3,"vs-33.jpg":176.4,"vs-34.jpg":180.4,"vs-35.jpg":151.1,"vs-36.jpg":182.0,"vs-37.jpg":152.1,"vs-38.jpg":180.5,"vs-39.jpg":180.7,"vs-40.jpg":138.0,"vs-41.jpg":133.5,"vs-42.jpg":153.5,"vs-43.jpg":162.7,"vs-44.jpg":180.8,"vs-45.jpg":144.9,"vs-46.jpg":145.9,"vs-47.jpg":168.9,"vs-48.jpg":173.3,"vs-49.jpg":177.5,"vs-50.jpg":84.4,"vs-51.jpg":49.6,"vs-52.jpg":70.9,"vs-53.jpg":116.9,"vs-54.jpg":117.5,"vs-55.jpg":111.8,"vs-56.jpg":145.3,"vs-57.jpg":147.7,"vs-58.jpg":127.8,"vs-59.jpg":133.5,"vs-60.jpg":115.7,"vs-61.jpg":122.9,"vs-62.jpg":103.2,"vs-63.jpg":118.9,"vs-64.jpg":127.2,"vs-65.jpg":116.9,"vs-66.jpg":127.1,"vs-67.jpg":162.4,"vs-68.jpg":191.3,"vs-69.jpg":126.2,"vs-70.jpg":33.4,"vs-71.jpg":40.8,"vs-72.jpg":112.5,"vs-73.jpg":53.4,"vs-74.jpg":112.8,"vs-75.jpg":101.0,"vs-76.jpg":101.1,"vs-77.jpg":147.5,"vs-78.jpg":229.0,"vs-79.jpg":206.4,"world-00-rabbit.jpg":90.5,"world-01-island-moon.jpg":82.2,"world-02-blossom-tree.jpg":28.2,"world-03-pavilion.jpg":104.6,"world-04-grove.jpg":72.4,"world-05-moon.jpg":58.5,"world-06-archipelago.jpg":98.1,"world-07-white-tree.jpg":160.3,"world-08-ruins.jpg":62.8,"world-09-torii.jpg":85.2,"world-10-bridge.jpg":110.3,"world-11-globe.jpg":91.7,"writing-ars-electronica.jpg":143.9,"writing-basquiat.jpg":184.6,"writing-beaute-hd.jpg":54.6,"writing-beaute.jpg":223.6,"writing-bruegel.jpg":106.9,"writing-chichu.jpg":124.8,"writing-dali.jpg":127.5,"writing-magicien-hd.jpg":87.2,"writing-magicien.jpg":223.6,"writing-naoshima-demaria.jpg":11.9,"writing-naoshima-monet.jpg":198.1,"writing-naoshima-turrell.jpg":58.7,"writing-panthere-hd.jpg":90.0,"writing-panthere.jpg":224.0,"writing-power-of-myths.jpg":52.6,"writing-radeau.jpg":68.9,"writing-rock-crystal.jpg":156.0,"xmas-botswana.jpg":134.2,"xmas-canada.jpg":131.3,"xmas-namibia.jpg":116.1,"xmas-sierra-leone.jpg":117.7,"xmas-south-africa.jpg":114.3};
 const SHOTS = [["vs-01.jpg",1,4.5,1],["vs-02.jpg",1,73.5,1],["vs-03.jpg",1,118.5,1],["vs-05.jpg",1,124.5,2],["vs-06.jpg",1,154.5,0],["vs-07.jpg",1,154.5,1],["vs-11.jpg",1,169.5,1],["vs-12.jpg",1,226.5,0],["vs-15.jpg",2,85.5,0],["vs-20.jpg",2,154.5,2],["vs-21.jpg",2,157.5,1],["vs-28.jpg",3,10.5,0],["vs-29.jpg",3,10.5,1],["vs-38.jpg",3,76.5,2],["vs-39.jpg",3,85.5,1],["vs-54.jpg",4,10.5,1],["vs-69.jpg",4,115.5,0],["vs-70.jpg",5,52.5,1],["vs-71.jpg",5,73.5,1]];
