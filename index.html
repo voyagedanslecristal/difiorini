@@ -40,6 +40,7 @@
     .wcard:hover::after{opacity:.65;animation-play-state:running;}
     @media (hover:none){ .wcard.inview::after{opacity:.85;animation-play-state:running;} }
     @keyframes grainShift{0%{background-position:0 0}20%{background-position:-37px 21px}40%{background-position:52px -44px}60%{background-position:-18px 63px}80%{background-position:71px 12px}100%{background-position:0 0}}
+    body.art-open .wgrow{z-index:10000;}
     .wgrow{position:fixed;left:0;right:0;bottom:0;z-index:40;pointer-events:none;display:flex;justify-content:center;align-items:flex-end;}
     .wgrow img{display:block;opacity:0;transition:opacity 1.6s cubic-bezier(.4,0,.2,1);}
     .wgrow.on img{opacity:1;}
@@ -2681,7 +2682,7 @@ function TextsEssays() {
   const [active, setActive] = useState(null);
   const [grow, setGrow] = useState({ src: null, on: false });
   const activeRef = React.useRef(null);
-  useEffect(() => { activeRef.current = active; if (!active) setGrow(g => ({ ...g, on: false })); }, [active]);
+  useEffect(() => { activeRef.current = active; document.body.classList.toggle('art-open', !!active); if (!active) setGrow(g => ({ ...g, on: false })); return () => document.body.classList.remove('art-open'); }, [active]);
   const [outs, setOuts] = useState([]);
   const gPrev = useRef(null), gTimers = useRef({});
   useEffect(() => {
