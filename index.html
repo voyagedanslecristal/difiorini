@@ -95,6 +95,7 @@
     .wcard:hover .wglow{opacity:.3;transform:translate(-50%,-50%) scale(1);animation-play-state:running;}
     @media (hover:hover){ .wcard:hover::after{opacity:0!important;} }
     @media (hover:none){ .wcard.inview .wglow{opacity:.3;transform:translate(-50%,-50%) scale(1);animation-play-state:running;} }
+    .wcard::after,.wcard .wglow{display:none!important;} .wprint{transition:transform 1.4s cubic-bezier(.22,.61,.36,1);} .wcard:hover .wprint{transform:scale(1.035);} @media (hover:none){ .wcard.inview .wprint{transform:scale(1.02);} }
     .wcard{--gc:#b39a6c;--gb:multiply;--go:.72;}
     .mburger,.mmenu{display:none;}
     @media (max-width: 720px){
