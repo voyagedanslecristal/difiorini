@@ -457,6 +457,7 @@
     .kw-nodes svg{position:absolute;left:5px;top:0;overflow:visible;pointer-events:none;}
     .kw-nodes path{fill:none;stroke-width:.6;stroke:rgba(236,231,221,.3);} .kw-nodes path.f{stroke:url(#kwgr);stroke-width:1.7;transition:stroke-dashoffset 1.2s cubic-bezier(.22,.61,.36,1);}
     .kw-nd{background:none;border:0;color:#ece7dd!important;text-align:left;padding:0 10px 0 0;position:relative;align-self:start;font-family:inherit;}
+    .kw-nd:focus,.kw-nd:focus-visible,.kw-nx:focus,.kw-x-btn:focus{outline:none;}
     .kw-dot{display:block;width:11px;height:11px;border-radius:50%;background:#0f1730;border:1px solid #cbb791;box-shadow:0 0 0 4px rgba(203,183,145,.12);transition:background .6s,box-shadow .6s;}
     .kw-nd.done .kw-dot{background:#cbb791;} .kw-nd.on .kw-dot{background:#cbb791;box-shadow:0 0 0 6px rgba(203,183,145,.2);}
     .kw-nd.next .kw-dot{animation:kwbr 2.6s ease-in-out infinite;}
@@ -1679,7 +1680,7 @@ function ExpertisePath({ tr }) {
     const d = to(M - 1); sv.setAttribute('width', w); sv.setAttribute('height', H + 10); sv.setAttribute('viewBox', '0 0 ' + w + ' ' + (H + 10));
     const pb = sv.querySelector('.b'), pf = sv.querySelector('.f'); pf.setAttribute('d', d); const T = pf.getTotalLength(); let len = 0; const kk = kRef.current;
     if (kk > 0) { pb.setAttribute('d', to(kk)); len = pb.getTotalLength(); } pb.setAttribute('d', d);
-    const first = !pf.dataset.ready; if (first) pf.style.transition = 'none'; pf.style.strokeDasharray = T; pf.style.strokeDashoffset = kk === N - 1 ? 0 : T - len; if (first) { pf.getBoundingClientRect(); pf.style.transition = ''; pf.dataset.ready = '1'; }
+    const first = !pf.dataset.ready; if (first) pf.style.transition = 'none'; pf.style.strokeDasharray = T; pf.style.strokeDashoffset = T - len; if (first) { pf.getBoundingClientRect(); pf.style.transition = ''; pf.dataset.ready = '1'; }
     return { pb, T };
   };
   useEffect(() => { draw(); }, [k]);
@@ -1696,7 +1697,7 @@ function ExpertisePath({ tr }) {
       <div className="kw-nodes">
         <svg><defs><linearGradient id="kwgr" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stopColor="#7d6234" /><stop offset="1" stopColor="#f6ead0" /></linearGradient></defs><path className="b" /><path className="f" /></svg>
         {KW_PATH.map((p, i) => <button key={p[1]} className={"kw-nd" + (i === k ? " on" : "") + (i < k ? " done" : "") + (i === k + 1 ? " next" : "")} onClick={() => setK(i)}><i className="kw-dot"></i><small>{tr(p[0])}</small><span>{tr(p[1])}</span></button>)}
-        <i className={"kw-dia" + (k === 2 ? " on" : "")}></i>
+        <i className="kw-dia"></i>
       </div>
       <div className="kw-panes" onTouchStart={e => { tx.current = e.touches[0].clientX; }} onTouchEnd={e => { if (tx.current === null) return; const dx = e.changedTouches[0].clientX - tx.current; tx.current = null; if (Math.abs(dx) < 50) return; const n = k + (dx < 0 ? 1 : -1); if (n >= 0 && n < 3) setK(n); }}>
         <div className="kw-pane" key={k}>
