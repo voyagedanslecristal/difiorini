@@ -2736,6 +2736,8 @@ function TextsEssays() {
     <div className="page-wrap wide" style={{ maxWidth: "1100px", margin: "72px auto 0", padding: "80px 40px 120px" }}>
       {active && <ArticleModal article={active} onClose={() => setActive(null)} />}
       <ReadCursor />
+      {ReactDOM.createPortal(
+        <>
       {TEXTS.filter(a => a.grow).map(a => a.grow.includes("rousseau")
         ? <div key={a.grow} className={"wgrow g-flowers" + (grow.on && grow.src === a.grow ? " on" : "")}>{gMount(a.grow) && <img className="gfl" src="grow-rousseau.svg" alt="" />}</div>
         : a.grow.includes("dali") ? <div key={a.grow} className={"wgrow g-dali" + (grow.on && grow.src === a.grow ? " on" : "")}><AlphaVideo src="dali-montre.mp4" on={grow.on && grow.src === a.grow} /></div>
@@ -2745,6 +2747,7 @@ function TextsEssays() {
         : a.grow.includes("ciel") ? <div key={a.grow} className={"wgrow g-ciel" + (grow.on && grow.src === a.grow ? " on" : "")}>{gMount(a.grow) && <img className="wcm" src={a.grow} alt="" />}</div>
         : a.grow.includes("duo") ? <div key={a.grow} className={"wgrow g-duo" + (grow.on && grow.src === a.grow ? " on" : "")}>{gMount(a.grow) && <img className="wcm" src={a.grow} alt="" />}</div>
         : <div key={a.grow} className={"wgrow g-tree" + (grow.on && grow.src === a.grow ? " on" : "")}><img className="wcm" src={a.grow} alt="" /></div>)}
+        </>, document.body)}
       <div style={fa(r, 0)}>
         <h2 className="whead" style={{ fontFamily: "'EB Garamond',serif", fontSize: "44px", fontWeight: 400, color: "#2c2622", margin: "0 0 48px", fontStyle: "italic" }}>{tr("Writing")}</h2>
       </div>
