@@ -415,6 +415,28 @@
     .key-edu li{flex-direction:column;align-items:center;gap:2px;padding:12px 0;}
     .key-t{font-size:19px;}
     @media (max-width: 720px){.key-tiles{gap:8px;grid-template-columns:repeat(2,1fr);}.key-tile{aspect-ratio:2.8/1;}.key-t{font-size:19px;}.key-n{font-size:11px;letter-spacing:2px;}.key-plus{bottom:6px;right:9px;font-size:13px;}.key-pop{padding:38px 24px 30px;}}
+    .key-overlay{background:rgba(5,6,10,.28);animation:keyfade .7s ease;}
+    .key-pop{max-width:520px;max-height:92vh;padding:14px;background:rgba(238,231,219,.8);backdrop-filter:blur(14px) saturate(1.1);-webkit-backdrop-filter:blur(14px) saturate(1.1);box-shadow:0 30px 80px rgba(0,0,0,.45);color:#2b2823;text-align:left;}
+    .key-frame{border:.5px solid rgba(43,40,35,.45);padding:44px 40px 40px;}
+    .key-close{top:20px;right:24px;color:rgba(43,40,35,.6)!important;}
+    .key-head{text-align:center;margin-bottom:28px;}
+    .key-num{display:block;font-family:'Outfit',sans-serif;font-weight:400;font-size:10px;letter-spacing:.3em;color:#8a6f3d;margin-bottom:12px;}
+    .key-pop-title{position:static;font-family:'EB Garamond',serif;font-style:italic;font-weight:400;font-size:34px;line-height:1;letter-spacing:0;text-transform:none;color:#2b2823;margin:0;}
+    .key-pop-title::after{content:"";display:block;width:36px;height:.5px;background:#8a6f3d;margin:18px auto 0;}
+    .key-group{text-align:center;} .key-group+.key-group{margin-top:28px;padding-top:26px;border-top:.5px solid rgba(43,40,35,.4);}
+    .key-group-t{font-family:'Outfit',sans-serif;font-style:normal;font-weight:400;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#8a6f3d;margin:0 0 6px;text-shadow:none;}
+    .key-group-d{font-family:'EB Garamond',serif;font-style:italic;font-size:16px;line-height:1.4;color:#5a5347;margin:0 0 14px;}
+    .key-skills{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 0;}
+    .key-skills li{font-family:'EB Garamond',serif;font-size:20px;line-height:1.25;color:#2b2823;white-space:nowrap;}
+    .key-skills li:not(:last-child)::after{content:"·";color:#8a6f3d;margin:0 10px;}
+    .key-rows{list-style:none;margin:0;padding:0;}
+    .key-rows li{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:11px 0;border-bottom:.5px solid rgba(43,40,35,.22);font-family:'EB Garamond',serif;font-size:17px;color:#2b2823;}
+    .key-rows li:last-child{border-bottom:0;}
+    .key-rows em{font-family:'Outfit',sans-serif;font-style:normal;font-weight:300;font-size:11.5px;letter-spacing:.06em;color:#665d4e;text-align:right;}
+    .key-logos{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 18px;align-items:center;justify-items:center;padding:6px 0;}
+    .key-logos img{max-width:100%;opacity:.85;filter:grayscale(1) brightness(0);}
+    .key-wordmark{color:#2b2823;}
+    @media (max-width:720px){.key-pop{padding:12px;}.key-frame{padding:38px 22px 30px;}.key-skills li{font-size:19px;}.key-logos{grid-template-columns:repeat(2,1fr);}.key-rows li{flex-direction:column;gap:2px;}.key-rows em{text-align:left;}}
     .nav-logo{color:#eee8d8!important;transition:font-size .4s ease;} @media (min-width:721px){ .nav-logo{position:relative;top:-3px;} } .nav-logo > span:first-child{color:#eee8d8!important;} .nav-sub,.nav-sub span{color:#b8ae9f!important;}
     .glass-nav button,.nav-logo{white-space:nowrap;}
     @media (min-width:721px) and (max-width:1180px){ nav.glass-nav{padding:0 22px!important;} .nav-left,.nav-right{gap:14px!important;} .nav-left button,.nav-right button{letter-spacing:1.5px!important;font-size:9.5px!important;} .nav-logo{font-size:25px!important;} .nav-lang{gap:6px!important;margin-left:4px!important;} }
@@ -1495,7 +1517,7 @@ function Lbl({ children, s = {} }) { return <p style={{ fontFamily: "'Outfit',sa
 function Hr({ w = 44, s = {} }) { return <div style={{ width: w, height: "0.5px", background: "#c8bfb4", ...s }} />; }
 
 const KEY_TILES = [
-  { title: "Expertise", groups: [["Strategy", ["Marketing Strategy", "Brand Strategy", "Storytelling", "Communications", "Visual & Corporate Identity", "Digital Strategy", "Luxury Markets"]], ["Creation", ["Creative Direction", "Visual Content Creation", "Filmmaking", "Video Production", "3D & Motion Design", "Writing"]], ["Scholarship", ["Art History", "Jewellery Art History", "Philosophy", "Mythology"]]] },
+  { title: "Expertise", groups: [["Strategy", ["Marketing Strategy", "Brand Strategy", "Storytelling", "Communications", "Visual & Corporate Identity", "Digital Strategy", "Luxury Markets"], "Positioning Maisons, their narratives and their markets."], ["Creation", ["Creative Direction", "Visual Content Creation", "Filmmaking", "Video Production", "3D & Motion Design", "Writing"], "Direction and production, from concept to final cut."], ["Scholarship", ["Art History", "Jewellery Art History", "Philosophy", "Mythology"], "History and thought as the ground of every project."]] },
   { title: "Clients", logos: [["Cartier", "logo-cartier.svg", 24], ["De Beers Group", "logo-debeers.svg", 14], ["Chopard", "logo-chopard.svg", 32], ["Richemont", "logo-richemont.svg", 9], ["Mediobanca", "logo-mediobanca.png", 34], ["Havas", "logo-havas.svg", 20], ["McCann", "logo-mccann.svg", 20], ["Bilan", "logo-bilan.svg", 24], ["Imprimerie du Marais", "logo-imprimerie.svg", 15]] },
   { title: "Education", edu: [["Christie's Education", "History of Jewellery Design, 1880 to Now"], ["Sotheby's Institute of Art", "Art History & Philosophy"], ["Université de Lille", "BA History of Art"], ["ESTRI", "MA Management & Communications"], ["Université Lumière Lyon 2", "BA Communication Sciences"], ["Bauhaus-Universität Weimar", "BA Art & Design, European Media Culture"]] },
   { title: "Languages", langs: [["French", "Native"], ["English", "Bilingual"], ["German", "Bilingual"], ["Italian", "Bilingual"], ["Japanese", "Rudiments"], ["Ancient Greek", "Rudiments"], ["Latin", "Rudiments"]] },
@@ -1519,12 +1541,13 @@ function KeyTiles() {
         <div className="key-overlay" onClick={() => setOpen(null)}>
           <div className="key-pop" onClick={e => e.stopPropagation()}>
             <button className="key-close" onClick={() => setOpen(null)} aria-label="Close">×</button>
-            <h3 className="key-pop-title">{tr(t.title)}</h3>
-            {t.items && <ul className="key-list">{t.items.map(x => <li key={x}>{tr(x)}</li>)}</ul>}
-            {t.groups && t.groups.map(([g, xs]) => <div key={g} className="key-group"><p className="key-group-t">{tr(g)}</p><ul className="key-list">{xs.map(x => <li key={x}>{tr(x)}</li>)}</ul></div>)}
-            {t.logos && <div className="key-logos">{t.logos.map(([n, f, h]) => f ? <img key={n} src={f} alt={n} style={{ height: h + "px" }} /> : <span key={n} className="key-wordmark">{n}</span>)}</div>}
-            {t.edu && <ul className="key-list key-edu">{t.edu.map(([u, d]) => <li key={u}><span>{u}</span><em>{tr(d)}</em></li>)}</ul>}
-            {t.langs && <ul className="key-list">{t.langs.map(([l, lv], k) => <li key={l} className={k === 4 ? "key-gap" : ""}><span>{tr(l)}</span><em>{tr(lv)}</em></li>)}</ul>}
+            <div className="key-frame">
+              <div className="key-head"><span className="key-num">{["I", "II", "III", "IV"][open]} / IV</span><h3 className="key-pop-title">{tr(t.title)}</h3></div>
+              {t.groups && t.groups.map(([g, xs, d]) => <div key={g} className="key-group"><p className="key-group-t">{tr(g)}</p>{d && <p className="key-group-d">{tr(d)}</p>}<ul className="key-skills">{xs.map(x => <li key={x}>{tr(x)}</li>)}</ul></div>)}
+              {t.logos && <div className="key-logos">{t.logos.map(([n, f, h]) => f ? <img key={n} src={f} alt={n} style={{ height: h + "px" }} /> : <span key={n} className="key-wordmark">{n}</span>)}</div>}
+              {t.edu && <ul className="key-rows">{t.edu.map(([u, d]) => <li key={u}><span>{u}</span><em>{tr(d)}</em></li>)}</ul>}
+              {t.langs && <ul className="key-rows">{t.langs.map(([l, lv]) => <li key={l}><span>{tr(l)}</span><em>{tr(lv)}</em></li>)}</ul>}
+            </div>
           </div>
         </div>
       )}
