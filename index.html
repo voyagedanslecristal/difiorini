@@ -451,6 +451,23 @@
     .kw-nodes svg{position:absolute;left:5px;top:0;overflow:visible;pointer-events:none;}
     .kw-nodes path{fill:none;stroke-width:.6;stroke:rgba(236,231,221,.3);} .kw-nodes path.f{stroke:url(#kwgr);stroke-width:1.7;transition:stroke-dashoffset 1.2s cubic-bezier(.22,.61,.36,1);}
     .kw-nd{background:none;border:0;color:#ece7dd!important;text-align:left;padding:0 10px 0 0;position:relative;align-self:start;font-family:inherit;}
+    .kw-nodes{display:block!important;}
+    .kw-nd{position:absolute;padding:0;margin:0!important;white-space:nowrap;}
+    .kw-nd .kw-dot{position:absolute;top:0;}
+    .kw-nd small{margin-top:0!important;}
+    .kw-nd span{font-size:clamp(17px,2.2vw,28px)!important;}
+    .kw-nd.endn .kw-dot{border-radius:0;transform:rotate(45deg);width:12px;height:12px;}
+    .kw-why{margin-top:4px;} .kw-why p{font-family:'EB Garamond',serif;font-size:18px;line-height:1.55;color:#e4dfd4;margin:0 0 14px;}
+    .kw-adv{list-style:none;margin:26px 0 0;padding:6px 0 0;border-top:.5px solid rgba(203,183,145,.45);}
+    .kw-adv li{display:grid;grid-template-columns:150px 1fr;gap:0 22px;padding:12px 0;border-bottom:.5px solid rgba(236,231,221,.14);align-items:baseline;} .kw-adv li:last-child{border-bottom:0;}
+    .kw-adv b{font-family:'Outfit',sans-serif;font-weight:400;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#cbb791;}
+    .kw-adv span{font-family:'EB Garamond',serif;font-size:17px;line-height:1.45;}
+    .kw-dots{display:flex;justify-content:flex-end;gap:12px;align-items:center;margin-top:24px;}
+    .kw-dots button{background:none;border:0;padding:4px;display:flex;}
+    .kw-dots i{display:block;width:6px;height:6px;border-radius:50%;border:.5px solid #cbb791;transition:background .5s,transform .5s;}
+    .kw-dots button.on i{background:#cbb791;transform:scale(1.25);} .kw-dots button.d i{border-radius:0;transform:rotate(45deg);} .kw-dots button.d.on i{transform:rotate(45deg) scale(1.25);}
+    .kw-dots button:focus{outline:none;}
+    @media (max-width:900px){.kw-adv li{grid-template-columns:1fr;gap:4px;}.kw-nd span{font-size:17px!important;}}
     .kw-nd:focus,.kw-nd:focus-visible,.kw-nx:focus,.kw-x-btn:focus{outline:none;}
     .kw-dot{display:block;width:11px;height:11px;border-radius:50%;background:#0f1730;border:1px solid #cbb791;box-shadow:0 0 0 4px rgba(203,183,145,.12);transition:background .6s,box-shadow .6s;}
     .kw-nd.done .kw-dot{background:#cbb791;} .kw-nd.on .kw-dot{background:#cbb791;box-shadow:0 0 0 6px rgba(203,183,145,.2);}
@@ -762,6 +779,20 @@ const I18N = { fr: {
 "History & Philosophy of Art": "Histoire et philosophie de l'art",
 "History of Jewellery & Luxury Markets": "Histoire du bijou et des marchés du luxe",
 "Expertise": "Expertise",
+"Result": "Résultat",
+"Integrated authorship,": "Une signature intégrée,",
+"a strategic advantage from insight to execution.": "un avantage stratégique, de l’intuition à l’exécution.",
+"Because the same person reads the archives, writes the strategy and directs the film, nothing is lost between understanding a Maison and expressing it. The insight drawn from research reaches the final image intact, without being rewritten by successive teams.": "Parce que la même personne lit les archives, écrit la stratégie et réalise le film, rien ne se perd entre la compréhension d’une Maison et son expression. L’intuition née de la recherche atteint l’image finale intacte, sans être réécrite par des équipes successives.",
+"Decisions are taken in one conversation instead of passing through a chain of approvals, which shortens every timeline and keeps costs legible. The Maison deals with a single interlocutor who answers for the whole, and confidential material never leaves that circle.": "Les décisions se prennent en une seule conversation au lieu de traverser une chaîne de validations, ce qui raccourcit chaque délai et garde les coûts lisibles. La Maison traite avec un interlocuteur unique qui répond de l’ensemble, et les informations confidentielles ne quittent jamais ce cercle.",
+"The idea": "L’idée",
+"The insight found in the archives reaches the final image without being rewritten along the way.": "L’intuition trouvée dans les archives atteint l’image finale sans être réécrite en chemin.",
+"The Maison": "La Maison",
+"One interlocutor, accountable for the whole, from the first brief to the delivery.": "Un interlocuteur unique, responsable de l’ensemble, du premier brief à la livraison.",
+"Decisions are taken in a single conversation, without rounds of handovers.": "Les décisions se prennent en une seule conversation, sans passations successives.",
+"Budget": "Le budget",
+"No coordination layers and no duplicated meetings, so the cost stays legible.": "Ni strates de coordination ni réunions redondantes : le coût reste lisible.",
+"Discretion": "La discrétion",
+"Confidential material stays within one trusted circle.": "Les informations confidentielles restent dans un seul cercle de confiance.",
 "Step": "Étape",
 "Digital Marketing Strategy": "Stratégie de marketing digital",
 "Secondary studies": "Études secondaires",
@@ -1082,6 +1113,21 @@ const I18N = { fr: {
 "History & Philosophy of Art": "Storia e filosofia dell'arte",
 "History of Jewellery & Luxury Markets": "Storia del gioiello e dei mercati del lusso",
 "Expertise": "Competenze",
+"Result": "Risultato",
+"Integrated authorship,": "Una firma integrata,",
+"a strategic advantage from insight to execution.": "un vantaggio strategico, dall’intuizione all’esecuzione.",
+"Because the same person reads the archives, writes the strategy and directs the film, nothing is lost between understanding a Maison and expressing it. The insight drawn from research reaches the final image intact, without being rewritten by successive teams.": "Poiché la stessa persona legge gli archivi, scrive la strategia e dirige il film, nulla si perde tra la comprensione di una Maison e la sua espressione. L’intuizione nata dalla ricerca giunge intatta all’immagine finale, senza essere riscritta da team successivi.",
+"Decisions are taken in one conversation instead of passing through a chain of approvals, which shortens every timeline and keeps costs legible. The Maison deals with a single interlocutor who answers for the whole, and confidential material never leaves that circle.": "Le decisioni si prendono in un’unica conversazione invece di attraversare una catena di approvazioni, il che accorcia ogni tempistica e mantiene i costi leggibili. La Maison tratta con un unico interlocutore che risponde dell’insieme, e le informazioni riservate non lasciano mai quel cerchio.",
+"The idea": "L’idea",
+"The insight found in the archives reaches the final image without being rewritten along the way.": "L’intuizione trovata negli archivi giunge all’immagine finale senza essere riscritta lungo il percorso.",
+"The Maison": "La Maison",
+"One interlocutor, accountable for the whole, from the first brief to the delivery.": "Un unico interlocutore, responsabile dell’insieme, dal primo brief alla consegna.",
+"Time": "I tempi",
+"Decisions are taken in a single conversation, without rounds of handovers.": "Le decisioni si prendono in un’unica conversazione, senza passaggi di consegne.",
+"Budget": "Il budget",
+"No coordination layers and no duplicated meetings, so the cost stays legible.": "Nessun livello di coordinamento né riunioni doppie: il costo resta leggibile.",
+"Discretion": "La discrezione",
+"Confidential material stays within one trusted circle.": "Le informazioni riservate restano in un unico cerchio di fiducia.",
 "Step": "Fase",
 "What an agency distributes among many hands is here the work of one. The historian who reads the archives is also the strategist who positions the Maison and the director who films it, so that an idea crosses every stage without translation. The Maison gains a coherence no relay can offer, and the discretion of a single confidant.": "Ciò che un’agenzia distribuisce fra molte mani è qui opera di una sola. La storica che legge gli archivi è anche la stratega che posiziona la Maison e la regista che la filma, così che un’idea attraversa ogni fase senza traduzione. La Maison ne ricava una coerenza che nessun passaggio di mano può offrire, e la discrezione di un’unica confidente.",
 "A single author, from the source to the final cut.": "Un’unica autrice, dalla fonte al montaggio finale.",
@@ -1374,6 +1420,21 @@ const I18N = { fr: {
 "History & Philosophy of Art": "艺术史与艺术哲学",
 "History of Jewellery & Luxury Markets": "珠宝史与奢侈品市场史",
 "Expertise": "专长",
+"Result": "成果",
+"Integrated authorship,": "一体化创作，",
+"a strategic advantage from insight to execution.": "从洞见到执行的战略优势。",
+"Because the same person reads the archives, writes the strategy and directs the film, nothing is lost between understanding a Maison and expressing it. The insight drawn from research reaches the final image intact, without being rewritten by successive teams.": "由于研读档案、撰写策略和执导影片的是同一个人，从理解一个品牌到表达它的过程中没有任何损失。研究所得的洞见完整地抵达最终影像，不会被一个又一个团队改写。",
+"Decisions are taken in one conversation instead of passing through a chain of approvals, which shortens every timeline and keeps costs legible. The Maison deals with a single interlocutor who answers for the whole, and confidential material never leaves that circle.": "决策在一次对话中完成，而不必经过层层审批，这缩短了每一个周期，也让成本清晰可控。品牌只需面对一位对整体负责的对接人，机密信息始终不出这个圈子。",
+"The idea": "理念",
+"The insight found in the archives reaches the final image without being rewritten along the way.": "在档案中发现的洞见直达最终影像，途中不被改写。",
+"The Maison": "品牌",
+"One interlocutor, accountable for the whole, from the first brief to the delivery.": "一位对整体负责的对接人，从首份简报到最终交付。",
+"Time": "时间",
+"Decisions are taken in a single conversation, without rounds of handovers.": "决策在一次对话中完成，无需层层交接。",
+"Budget": "预算",
+"No coordination layers and no duplicated meetings, so the cost stays legible.": "没有协调层级，也没有重复会议，成本清晰可控。",
+"Discretion": "保密",
+"Confidential material stays within one trusted circle.": "机密信息始终留在一个可信赖的圈子内。",
 "Step": "步骤",
 "What an agency distributes among many hands is here the work of one. The historian who reads the archives is also the strategist who positions the Maison and the director who films it, so that an idea crosses every stage without translation. The Maison gains a coherence no relay can offer, and the discretion of a single confidant.": "代理机构分派给众人之手的工作，在此由一人完成。研读档案的历史学者，同时也是为世家品牌定位的策略师和为其掌镜的导演，因此一个理念无需转译即可贯穿每个阶段。品牌由此获得任何接力都无法提供的连贯性，以及唯一知己所能给予的审慎。",
 "A single author, from the source to the final cut.": "从源头到最终剪辑，出自同一位作者。",
@@ -1673,6 +1734,7 @@ const KW_LANG = [
   ["Currently learning", [["Japanese", ""]], true],
 ];
 function KwLead({ a, b }) { return <p className="kw-lead"><b>{a}</b> <span>{b}</span></p>; }
+const KW_ADV = [["The idea", "The insight found in the archives reaches the final image without being rewritten along the way."], ["The Maison", "One interlocutor, accountable for the whole, from the first brief to the delivery."], ["Time", "Decisions are taken in a single conversation, without rounds of handovers."], ["Budget", "No coordination layers and no duplicated meetings, so the cost stays legible."], ["Discretion", "Confidential material stays within one trusted circle."]];
 function ExpertisePath({ tr }) {
   const [k, setK] = useState(0);
   const box = useRef(null);
@@ -1680,11 +1742,18 @@ function ExpertisePath({ tr }) {
   const tx = useRef(null);
   const draw = () => {
     const b = box.current; if (!b) return;
-    const nds = b.querySelectorAll('.kw-nd'), sv = b.querySelector('svg'), N = 3, M = 4;
-    const w = sv.parentNode.clientWidth - 5, s = window.innerWidth < 900 ? 17 : 42, colw = (w + 5) / 3, x = [0, colw, 2 * colw, w], y = [3 * s, 2 * s, s, 0], H = 3 * s;
-    nds.forEach((e, i) => { e.style.marginTop = y[i] + 'px'; });
+    const area = b.querySelector('.kw-nodes'), nds = area.querySelectorAll('.kw-nd'), sv = area.querySelector('svg');
+    const mob = window.innerWidth < 900, w = area.clientWidth - 11, s = mob ? 16 : 40, x = [0, w / 3, 2 * w / 3, w], y = [3 * s, 2 * s, s, 0], H = 3 * s, lab = mob ? 52 : 66, top = mob ? lab : 0, al = ['l', 'c', 'c', 'r'];
+    nds.forEach((e, i) => {
+      const d = e.querySelector('.kw-dot'), a = al[i], dy = top + y[i], above = mob && i % 2 === 1;
+      e.style.left = (x[i] + 5) + 'px'; e.style.transform = a === 'l' ? 'translateX(-5px)' : a === 'r' ? 'translateX(calc(-100% + 6px))' : 'translateX(-50%)'; e.style.textAlign = a === 'l' ? 'left' : a === 'r' ? 'right' : 'center';
+      if (above) { e.style.top = 'auto'; e.style.bottom = 'calc(100% - ' + (dy + 11) + 'px)'; e.style.paddingTop = '0'; e.style.paddingBottom = '20px'; d.style.top = 'auto'; d.style.bottom = '0'; }
+      else { e.style.top = dy + 'px'; e.style.bottom = 'auto'; e.style.paddingTop = '24px'; e.style.paddingBottom = '0'; d.style.top = '0'; d.style.bottom = 'auto'; }
+      d.style.left = a === 'l' ? '0' : a === 'r' ? 'auto' : '50%'; d.style.right = a === 'r' ? '0' : 'auto'; d.style.marginLeft = a === 'c' ? '-5.5px' : '0';
+    });
+    area.style.height = (top + H + 24 + lab) + 'px'; sv.style.top = top + 'px';
     const to = n => { let d = 'M0,' + (y[0] + 5); for (let j = 1; j <= n; j++) { const g = x[j] - x[j - 1]; d += ' C' + (x[j - 1] + g * .55) + ',' + (y[j - 1] + 5) + ' ' + (x[j] - g * .55) + ',' + (y[j] + 5) + ' ' + x[j] + ',' + (y[j] + 5); } return d; };
-    const d = to(M - 1); sv.setAttribute('width', w); sv.setAttribute('height', H + 10); sv.setAttribute('viewBox', '0 0 ' + w + ' ' + (H + 10));
+    const d = to(3); sv.setAttribute('width', w + 6); sv.setAttribute('height', H + 10); sv.setAttribute('viewBox', '0 0 ' + (w + 6) + ' ' + (H + 10));
     const pb = sv.querySelector('.b'), pf = sv.querySelector('.f'); pf.setAttribute('d', d); const T = pf.getTotalLength(); let len = 0; const kk = kRef.current;
     if (kk > 0) { pb.setAttribute('d', to(kk)); len = pb.getTotalLength(); } pb.setAttribute('d', d);
     const first = !pf.dataset.ready; if (first) pf.style.transition = 'none'; pf.style.strokeDasharray = T; pf.style.strokeDashoffset = T - len; if (first) { pf.getBoundingClientRect(); pf.style.transition = ''; pf.dataset.ready = '1'; }
@@ -1697,25 +1766,27 @@ function ExpertisePath({ tr }) {
     const t = setTimeout(draw, 700);
     return () => { window.removeEventListener('resize', on); clearTimeout(t); };
   }, []);
+  const steps = KW_PATH.concat([["Result", ""]]);
   const g = KW_PATH[k];
   return (
     <div ref={box} className="kw-intro">
       <p className="kw-cap">{tr("A single author, from the source to the final cut.")}<sup>*</sup></p>
       <div className="kw-nodes">
         <svg><defs><linearGradient id="kwgr" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stopColor="#7d6234" /><stop offset="1" stopColor="#f6ead0" /></linearGradient></defs><path className="b" /><path className="f" /></svg>
-        {KW_PATH.map((p, i) => <button key={p[1]} className={"kw-nd" + (i === k ? " on" : "") + (i < k ? " done" : "") + (i === k + 1 ? " next" : "")} onClick={() => setK(i)}><i className="kw-dot"></i><small>{tr(p[0])}</small><span>{tr(p[1])}</span></button>)}
-        <i className="kw-dia"></i>
+        {steps.map((p, i) => <button key={p[0]} className={"kw-nd" + (i === 3 ? " endn" : "") + (i === k ? " on" : "") + (i < k ? " done" : "") + (i === k + 1 ? " next" : "")} onClick={() => setK(i)}><i className="kw-dot"></i><small>{tr(p[0])}</small>{p[1] && <span>{tr(p[1])}</span>}</button>)}
       </div>
-      <div className="kw-panes" onTouchStart={e => { tx.current = e.touches[0].clientX; }} onTouchEnd={e => { if (tx.current === null) return; const dx = e.changedTouches[0].clientX - tx.current; tx.current = null; if (Math.abs(dx) < 50) return; const n = k + (dx < 0 ? 1 : -1); if (n >= 0 && n < 3) setK(n); }}>
+      <div className="kw-panes" onTouchStart={e => { tx.current = e.touches[0].clientX; }} onTouchEnd={e => { if (tx.current === null) return; const dx = e.changedTouches[0].clientX - tx.current; tx.current = null; if (Math.abs(dx) < 50) return; const n = k + (dx < 0 ? 1 : -1); if (n >= 0 && n < 4) setK(n); }}>
         <div className="kw-pane" key={k}>
-          <div className="kw-body"><KwLead a={tr(g[2][0])} b={tr(g[2][1])} /><ul className="kw-sk">{g[3].map(x => <li key={x}>{tr(x)}</li>)}</ul></div>
-          {k < 2 && <div className="kw-nxrow"><button className="kw-nx" onClick={() => setK(k + 1)}><small>{tr("Step")} {["I", "II", "III"][k + 1]}</small><em>{tr(KW_PATH[k + 1][1])}</em><i>→</i></button></div>}
+          {k < 3 ? <div className="kw-body"><KwLead a={tr(g[2][0])} b={tr(g[2][1])} /><ul className="kw-sk">{g[3].map(x => <li key={x}>{tr(x)}</li>)}</ul></div>
+            : <><KwLead a={tr("Integrated authorship,")} b={tr("a strategic advantage from insight to execution.")} /><div className="kw-why"><p>{tr("Because the same person reads the archives, writes the strategy and directs the film, nothing is lost between understanding a Maison and expressing it. The insight drawn from research reaches the final image intact, without being rewritten by successive teams.")}</p><p>{tr("Decisions are taken in one conversation instead of passing through a chain of approvals, which shortens every timeline and keeps costs legible. The Maison deals with a single interlocutor who answers for the whole, and confidential material never leaves that circle.")}</p></div><ul className="kw-adv">{KW_ADV.map(([t, x]) => <li key={t}><b>{tr(t)}</b><span>{tr(x)}</span></li>)}</ul></>}
+          <div className="kw-dots">{steps.map((p, i) => <button key={i} className={(i === k ? "on" : "") + (i === 3 ? " d" : "")} onClick={() => setK(i)} aria-label={tr(p[1] || p[0])}><i></i></button>)}</div>
         </div>
       </div>
       <p className="kw-fn"><sup>*</sup>{tr("What an agency distributes among many hands is here the work of one. The historian who reads the archives is also the strategist who positions the Maison and the director who films it, so that an idea crosses every stage without translation. The Maison gains a coherence no relay can offer, and the discretion of a single confidant.")}</p>
     </div>
   );
 }
+
 function KeyTiles() {
   const tr = useT();
   const [open, setOpen] = useState(null);
