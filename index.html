@@ -424,6 +424,7 @@
     .kw-top h3{font-family:'Outfit',sans-serif;font-weight:400;font-size:11px;letter-spacing:.34em;text-transform:uppercase;margin:0;color:#ece7dd;}
     .kw-x-btn{background:none;border:0;padding:0 2px;font-family:'Outfit',sans-serif;font-weight:200;font-size:26px;line-height:.6;color:rgba(236,231,221,.7)!important;}
     .kw-cap{font-family:'EB Garamond',serif;font-style:italic;font-size:clamp(19px,2.2vw,26px);line-height:1.3;margin:0 0 clamp(24px,3.4vw,42px);max-width:620px;}
+    .kw-cap sup,.kw-fn sup{color:#cbb791;font-style:normal;font-size:.7em;margin-left:3px;vertical-align:super;line-height:0;} .kw-fn{margin:clamp(22px,3vw,32px) 0 0;padding-top:14px;border-top:.5px solid rgba(236,231,221,.18);font-family:'EB Garamond',serif;font-style:italic;font-size:14.5px;line-height:1.5;color:#b9b5a8;} .kw-fn sup{margin:0 6px 0 0;}
     .kw-lead{margin:0 0 26px;} .kw-lead b{display:block;font-family:'EB Garamond',serif;font-weight:400;font-size:clamp(23px,2.6vw,31px);line-height:1.2;}
     .kw-lead span{display:block;font-family:'EB Garamond',serif;font-style:italic;font-size:clamp(17px,1.7vw,20px);line-height:1.4;color:#cfc9bb;margin-top:10px;}
     .kw-lead span::before{content:"";display:inline-block;width:34px;height:.5px;background:#cbb791;vertical-align:middle;margin:0 14px 3px 0;}
@@ -731,6 +732,7 @@ const I18N = { fr: {
 "History & Philosophy of Art": "Histoire et philosophie de l'art",
 "History of Jewellery & Luxury Markets": "Histoire du bijou et des marchés du luxe",
 "Expertise": "Expertise",
+"What an agency distributes among many hands is here the work of one. The historian who reads the archives is also the strategist who positions the Maison and the director who films it, so that an idea crosses every stage without translation. The Maison gains a coherence no relay can offer, and the discretion of a single confidant.": "Ce qu’une agence répartit entre de nombreuses mains relève ici d’une seule. L’historienne qui lit les archives est aussi la stratège qui positionne la Maison et la réalisatrice qui la filme, de sorte qu’une idée traverse chaque étape sans traduction. La Maison y gagne une cohérence qu’aucun relais ne peut offrir, et la discrétion d’une confidente unique.",
 "A single author, from the source to the final cut.": "Une seule auteure, de la source au montage final.",
 "Source": "Source",
 "Method": "Méthode",
@@ -1046,6 +1048,7 @@ const I18N = { fr: {
 "History & Philosophy of Art": "Storia e filosofia dell'arte",
 "History of Jewellery & Luxury Markets": "Storia del gioiello e dei mercati del lusso",
 "Expertise": "Competenze",
+"What an agency distributes among many hands is here the work of one. The historian who reads the archives is also the strategist who positions the Maison and the director who films it, so that an idea crosses every stage without translation. The Maison gains a coherence no relay can offer, and the discretion of a single confidant.": "Ciò che un’agenzia distribuisce fra molte mani è qui opera di una sola. La storica che legge gli archivi è anche la stratega che posiziona la Maison e la regista che la filma, così che un’idea attraversa ogni fase senza traduzione. La Maison ne ricava una coerenza che nessun passaggio di mano può offrire, e la discrezione di un’unica confidente.",
 "A single author, from the source to the final cut.": "Un’unica autrice, dalla fonte al montaggio finale.",
 "Source": "Fonte",
 "Method": "Metodo",
@@ -1336,6 +1339,7 @@ const I18N = { fr: {
 "History & Philosophy of Art": "艺术史与艺术哲学",
 "History of Jewellery & Luxury Markets": "珠宝史与奢侈品市场史",
 "Expertise": "专长",
+"What an agency distributes among many hands is here the work of one. The historian who reads the archives is also the strategist who positions the Maison and the director who films it, so that an idea crosses every stage without translation. The Maison gains a coherence no relay can offer, and the discretion of a single confidant.": "代理机构分派给众人之手的工作，在此由一人完成。研读档案的历史学者，同时也是为世家品牌定位的策略师和为其掌镜的导演，因此一个理念无需转译即可贯穿每个阶段。品牌由此获得任何接力都无法提供的连贯性，以及唯一知己所能给予的审慎。",
 "A single author, from the source to the final cut.": "从源头到最终剪辑，出自同一位作者。",
 "Source": "源头",
 "Method": "方法",
@@ -1659,7 +1663,7 @@ function ExpertisePath({ tr }) {
   const g = KW_PATH[k];
   return (
     <div ref={box} className="kw-intro">
-      <p className="kw-cap">{tr("A single author, from the source to the final cut.")}</p>
+      <p className="kw-cap">{tr("A single author, from the source to the final cut.")}<sup>*</sup></p>
       <div className="kw-nodes">
         <svg><defs><linearGradient id="kwgr" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stopColor="#7d6234" /><stop offset="1" stopColor="#f6ead0" /></linearGradient></defs><path className="b" /><path className="f" /></svg>
         {KW_PATH.map((p, i) => <button key={p[1]} className={"kw-nd" + (i === k ? " on" : "") + (i < k ? " done" : "") + (i === k + 1 ? " next" : "")} onClick={() => setK(i)}><i className="kw-dot"></i><small>{tr(p[0])}</small><span>{tr(p[1])}</span></button>)}
@@ -1671,6 +1675,7 @@ function ExpertisePath({ tr }) {
           {k < 2 && <div className="kw-nxrow"><button className="kw-nx" onClick={() => setK(k + 1)}><small>{tr(KW_PATH[k + 1][0])}</small><em>{tr(KW_PATH[k + 1][1])}</em><i>→</i></button></div>}
         </div>
       </div>
+      <p className="kw-fn"><sup>*</sup>{tr("What an agency distributes among many hands is here the work of one. The historian who reads the archives is also the strategist who positions the Maison and the director who films it, so that an idea crosses every stage without translation. The Maison gains a coherence no relay can offer, and the discretion of a single confidant.")}</p>
     </div>
   );
 }
