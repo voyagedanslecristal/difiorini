@@ -73,6 +73,8 @@
     .wgrow.g-gericault{justify-content:flex-start;padding-left:0;padding-right:0;} .wgrow.g-gericault img{height:34vh;width:auto;}
     @media (max-width:760px){ .wgrow.g-gericault img{height:21vh;} }
     @media (max-width:760px){ .wgrow.g-naoshima img{width:62vw;} }
+    .wgrow.g-duo{bottom:max(0px,var(--cb,0px));padding-right:calc(var(--cr,3vw) + 18px);}
+    .wgrow.g-duo img{transform:none!important;margin:0;}
     .wgrow.g-tigre{bottom:max(0px,var(--cb,0px));padding-right:calc(var(--cr,3vw) + 14px);} .wgrow.g-tigre img{height:30vh;} @media (max-width:760px){ .wgrow.g-tigre img{height:20vh;} }
     .wgrow.g-ciel{top:0;bottom:auto;align-items:flex-start;justify-content:flex-start;padding-left:3vw;}
     .wgrow.g-ciel img{height:28vh;width:auto;transform:translateY(calc(var(--navh,96px) + 2vh));filter:drop-shadow(0 10px 22px rgba(40,30,15,.14));}
@@ -101,9 +103,9 @@
     .wgrow.g-venus img{height:30vh;} .g-basq img{height:31vh;} .wgrow.g-tree img{height:46vh;}
     .wgrow.g-chand img{height:30vh;} .wgrow.g-heph img{height:28vh;} .wgrow.g-dali canvas{height:24vh;}
     .wgrow.g-duo img{height:19vh;} .wgrow.g-bijou img{height:17vh;} .wgrow.g-sphere img{height:17vh;}
-    .wgrow.g-nymph .nyw{width:min(35vw,520px);} .wgrow.g-flowers .gfl{max-height:30vh;}
+    .wgrow.g-nymph .nyw{width:min(35vw,520px);} .wgrow.g-flowers .gfl{max-height:44vh;}
     .wgrow.g-plants .p1{height:13vh;} .wgrow.g-plants .p2{height:28vh;} .wgrow.g-plants .p3{height:11vh;}
-    @media (max-width:760px){ .wgrow.g-venus img{height:19vh;} .wgrow.g-tree img{height:26vh;} .wgrow.g-heph img{height:17vh;} .wgrow.g-dali canvas{height:19vh;} .wgrow.g-flowers .gfl{max-height:18vh;} }
+    @media (max-width:760px){ .wgrow.g-venus img{height:19vh;} .wgrow.g-tree img{height:26vh;} .wgrow.g-heph img{height:17vh;} .wgrow.g-dali canvas{height:19vh;} .wgrow.g-flowers .gfl{max-height:26vh;} }
     /* aquarelle : encre qui diffuse dans les fibres du papier, depuis plusieurs gouttes à la fois, sans direction d'ensemble */
     .wgrow.g-dali canvas,.wgrow .wcm,.wgrow .wcd{-webkit-mask-image:url(wash-a.webp);mask-image:url(wash-a.webp);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:1000% 600%;mask-size:1000% 600%;-webkit-mask-position:0% 0%;mask-position:0% 0%;}
     .wgrow.g-flowers .gfl{-webkit-mask-image:url(wash-b.webp);mask-image:url(wash-b.webp);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:1000% 600%;mask-size:1000% 600%;-webkit-mask-position:0% 0%;mask-position:0% 0%;}
@@ -113,7 +115,7 @@
     .wgrow.g-dali:not(.on) canvas,.wgrow.g-flowers:not(.on) .gfl,.wgrow:not(.on) .wcm,.wgrow:not(.on) .wcd{animation:washOut 1.35s step-end both;transition:opacity .01s linear 1.33s!important;}
     .wgrow.g-dali.on canvas,.wgrow.g-duo.on img,.wgrow.g-nymph.on .nyw{opacity:1!important;}
     /* les extraits apparaissent sur place, sans montée ni descente */
-    .wgrow.g-flowers .gfl,.wgrow.g-fig img{transform:none!important;} .wgrow.g-dali canvas{transform:translateY(18%)!important;} .wgrow.g-duo img{transform:translateY(6%)!important;}
+    .wgrow.g-flowers .gfl,.wgrow.g-fig img{transform:none!important;} .wgrow.g-dali canvas{transform:translateY(18%)!important;}
     .wgrow.g-tigre img{display:block;margin:0;}
     .wcard::after,.wcard .wglow{display:none!important;} .wprint{transition:transform 1.4s cubic-bezier(.22,.61,.36,1);} .wcard:hover .wprint{transform:scale(1.035);} @media (hover:none){ .wcard.inview .wprint{transform:scale(1.02);} }
     .wcard{--gc:#b39a6c;--gb:multiply;--go:.72;}
@@ -2678,6 +2680,8 @@ function TextsEssays() {
   const tr = useT();
   const [active, setActive] = useState(null);
   const [grow, setGrow] = useState({ src: null, on: false });
+  const activeRef = React.useRef(null);
+  useEffect(() => { activeRef.current = active; if (!active) setGrow(g => ({ ...g, on: false })); }, [active]);
   const [outs, setOuts] = useState([]);
   const gPrev = useRef(null), gTimers = useRef({});
   useEffect(() => {
@@ -2721,7 +2725,7 @@ function TextsEssays() {
   useEffect(() => { if (!window.matchMedia('(hover: none)').matches) return; const vis = new Set(); let cur = null;
     const pick = () => { const mid = window.innerHeight / 2; let best = null, bd = 1e9; vis.forEach(c => { const b = c.getBoundingClientRect(); const d = Math.abs((b.top + b.bottom) / 2 - mid); if (d < bd) { bd = d; best = c; } });
       if (best === cur) return;
-      if (cur) { cur.classList.remove('inview'); const gs = cur.dataset.grow; if (gs) setGrow(g => g.src === gs ? { ...g, on: false } : g); const v = cur.querySelector('.wanim:not(.wlive)'); if (v) v.pause(); }
+      if (cur) { cur.classList.remove('inview'); const gs = cur.dataset.grow; if (gs && !activeRef.current) setGrow(g => g.src === gs ? { ...g, on: false } : g); const v = cur.querySelector('.wanim:not(.wlive)'); if (v) v.pause(); }
       cur = best;
       if (cur) { cur.classList.add('inview'); const gs = cur.dataset.grow; if (gs) setGrow({ src: gs, on: true }); const v = cur.querySelector('.wanim'); if (v) v.play().catch(() => {}); } };
     const io = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) vis.add(e.target); else vis.delete(e.target); }); pick(); }, { rootMargin: '-30% 0px -30% 0px' });
@@ -2748,9 +2752,9 @@ function TextsEssays() {
           const s = sizes[i] || {col:'span 1',row:'span 1'};
           return (
             <div key={i} data-grow={article.grow || undefined} className={"wcard" + (article.cut ? " has-cut" : "")} style={{ ...fa(r, i+1), gridColumn: s.col, gridRow: s.row, boxShadow: "0.6px 0 0 0 rgba(24,20,16,0.85), 0 0.6px 0 0 rgba(24,20,16,0.85), inset 0.6px 0 0 0 rgba(24,20,16,0.85), inset 0 0.6px 0 0 rgba(24,20,16,0.85)", display: "flex", flexDirection: "column", cursor: "pointer", overflow: "hidden", transition: "background 0.3s", background: "#ede5d6" }}
-              onClick={() => setActive(article)}
+              onClick={() => { if (article.grow) setGrow({ src: article.grow, on: true }); setActive(article); }}
               onMouseEnter={e => { const b0 = e.currentTarget.getBoundingClientRect(); document.documentElement.style.setProperty('--cb', (window.innerHeight - b0.bottom) + 'px'); document.documentElement.style.setProperty('--cr', (window.innerWidth - b0.right) + 'px'); if (article.grow) setGrow({ src: article.grow, on: true }); const v = e.currentTarget.querySelector('.wanim'); if (v) { v.play().catch(() => {}); } }}
-              onMouseLeave={e => { setGrow(g => ({ ...g, on: false })); const v = e.currentTarget.querySelector('.wanim:not(.wlive)'); if (v) setTimeout(() => v.pause(), 700); }}
+              onMouseLeave={e => { setGrow(g => (activeRef.current ? g : { ...g, on: false })); const v = e.currentTarget.querySelector('.wanim:not(.wlive)'); if (v) setTimeout(() => v.pause(), 700); }}
               onMouseMove={e => { const b = e.currentTarget.getBoundingClientRect(); document.documentElement.style.setProperty('--cb', (window.innerHeight - b.bottom) + 'px'); document.documentElement.style.setProperty('--cr', (window.innerWidth - b.right) + 'px'); e.currentTarget.style.setProperty('--gx', ((e.clientX - b.left) / b.width * 100) + '%'); e.currentTarget.style.setProperty('--gy', ((e.clientY - b.top) / b.height * 100) + '%'); e.currentTarget.style.setProperty('--px', (e.clientX - b.left) + 'px'); e.currentTarget.style.setProperty('--py', (e.clientY - b.top) + 'px'); }}
             >
               <div className="wpic" style={{ flex: 1, minHeight: 0, position: "relative", display: "flex", alignItems: "center", justifyContent: "center" }}>
