@@ -342,6 +342,7 @@
     #cur.lnk{transform:translate(-50%,-50%) scale(1.35);}
     #cur #cp{stroke:#fff!important;}
     #cur #cp[fill]:not([fill='none']){fill:#fff!important;}
+    #cur.wc #cp{stroke:#cbb791!important;} #cur.wc #cp[fill]:not([fill='none']){fill:#cbb791!important;}
     .glass-nav{transition:background-color .8s ease,box-shadow .8s ease!important;background:rgba(5,8,18,0.22)!important;backdrop-filter:blur(20px)!important;-webkit-backdrop-filter:blur(20px)!important;border-bottom:1px solid rgba(255,255,255,0.04)!important;z-index:1000!important;}
     .content-card{background:rgba(7,12,26,0.82);border:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 24px 80px rgba(0,0,0,0.35);}
     .content-card h1,.content-card h2,.content-card h3{color:#eee8d8;}
@@ -2940,8 +2941,9 @@ ReactDOM.createRoot(document.getElementById("root")).render(<App />);
         const on=!!(e.target.closest && e.target.closest(LNK));
         cp.setAttribute('fill', on ? col : 'none');
         cur.classList.toggle('lnk', on);
+        cur.classList.toggle('wc', !!(e.target.closest && e.target.closest('.wcard')));
       });
-      document.addEventListener('mouseleave', function(){ cp.setAttribute('fill','none'); cur.classList.remove('lnk'); });
+      document.addEventListener('mouseleave', function(){ cp.setAttribute('fill','none'); cur.classList.remove('lnk'); cur.classList.remove('wc'); });
     })();
   </script>
 
