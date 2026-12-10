@@ -2825,7 +2825,7 @@ function TextsEssays() {
                 <div className="wfields"><span>{tr(article.category)}</span></div>
                 <p style={{ fontFamily: "'EB Garamond',serif", fontSize: s.col === "span 2" ? "19px" : "15px", fontStyle: "italic", color: "#2c2622", margin: "0 0 12px", lineHeight: 1.35 }}>{tr(article.title).replace(/\s+—\s+/g, ", ")}</p>
                 {article.artist && (() => { const wk = tr(article.work); const m = wk.match(/^(.*),\s*([^,]+)$/); return <p className="wwork">{tr(article.artist)}, <em>{m ? m[1] : wk}</em>{m ? ", " + m[2] : ""}</p>; })()}
-                <span style={{ fontFamily: "'Outfit',sans-serif", fontSize: "8px", letterSpacing: "2px", textTransform: "uppercase", color: "#58504a", borderBottom: "0.5px solid rgba(44,38,34,0.3)", paddingBottom: "2px" }}>{tr("Read")} →</span>
+                <div style={{ display: "flex", justifyContent: "flex-end" }}><span style={{ fontFamily: "'Outfit',sans-serif", fontSize: "8px", letterSpacing: "2px", textTransform: "uppercase", color: "#58504a", borderBottom: "0.5px solid rgba(44,38,34,0.3)", paddingBottom: "2px" }}>{tr("Read")} →</span></div>
               </div>
             </div>
           );
