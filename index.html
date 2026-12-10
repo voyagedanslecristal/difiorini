@@ -491,7 +491,8 @@
     .kw-pane{animation:kwup .8s cubic-bezier(.22,.61,.36,1);}
     .kw-body{display:grid;grid-template-columns:1fr 1.2fr;gap:0 clamp(22px,3.6vw,54px);align-items:start;}
     .kw-body .kw-lead{margin-bottom:18px;}
-    .kw-sk{display:grid;grid-template-columns:1fr 1fr;gap:0 26px;}
+    .kw-sk{display:block;columns:2;column-gap:26px;}
+    .kw-sk li{break-inside:avoid;-webkit-column-break-inside:avoid;}
     .kw-sk li{font-family:'EB Garamond',serif;font-size:17.5px;line-height:1.25;padding:10px 0;border-bottom:.5px solid rgba(236,231,221,.16);animation:kwup .9s cubic-bezier(.22,.61,.36,1) both;}
     .kw-sk li:nth-child(1){animation-delay:.15s}.kw-sk li:nth-child(2){animation-delay:.22s}.kw-sk li:nth-child(3){animation-delay:.29s}.kw-sk li:nth-child(4){animation-delay:.36s}.kw-sk li:nth-child(5){animation-delay:.43s}.kw-sk li:nth-child(6){animation-delay:.5s}.kw-sk li:nth-child(7){animation-delay:.57s}
     .kw-nxrow{display:flex;justify-content:flex-end;margin-top:22px;}
@@ -510,7 +511,7 @@
     .kw-lang li{display:flex;justify-content:space-between;align-items:baseline;}
     .kw-lang b{font-family:'EB Garamond',serif;font-style:normal;font-weight:400;font-size:19px;line-height:1.25;letter-spacing:.01em;} .kw-lang em{font-family:'EB Garamond',serif;font-style:italic;font-weight:400;font-size:15.5px;letter-spacing:0;text-transform:none;color:#b9b3a6;}
     .kw-lang.sm b{font-size:17.5px;color:#d6d1c6;}
-    @media (max-width:900px){.kw-body{grid-template-columns:1fr;}.kw-sk{grid-template-columns:1fr;}.kw-nd small{font-size:8px;letter-spacing:.2em;}.kw-logos{grid-template-columns:repeat(2,1fr);gap:34px 24px;padding:10px 0 4px;}.kw-logos span{height:64px;}.kw-logos img{max-width:80%;}}
+    @media (max-width:900px){.kw-body{grid-template-columns:1fr;}.kw-sk{columns:1;}.kw-nd small{font-size:8px;letter-spacing:.2em;}.kw-logos{grid-template-columns:repeat(2,1fr);gap:34px 24px;padding:10px 0 4px;}.kw-logos span{height:64px;}.kw-logos img{max-width:80%;}}
     .nav-logo{color:#eee8d8!important;transition:font-size .4s ease;} @media (min-width:721px){ .nav-logo{position:relative;top:-3px;} } .nav-logo > span:first-child{color:#eee8d8!important;} .nav-sub,.nav-sub span{color:#b8ae9f!important;}
     .glass-nav button,.nav-logo{white-space:nowrap;}
     @media (min-width:721px) and (max-width:1180px){ nav.glass-nav{padding:0 22px!important;} .nav-left,.nav-right{gap:14px!important;} .nav-left button,.nav-right button{letter-spacing:1.5px!important;font-size:9.5px!important;} .nav-logo{font-size:25px!important;} .nav-lang{gap:6px!important;margin-left:4px!important;} }
