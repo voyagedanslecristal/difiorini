@@ -105,17 +105,13 @@
     .wcard:hover .wglow{opacity:.3;transform:translate(-50%,-50%) scale(1);animation-play-state:running;}
     @media (hover:hover){ .wcard:hover::after{opacity:0!important;} }
     @media (hover:none){ .wcard.inview .wglow{opacity:.3;transform:translate(-50%,-50%) scale(1);animation-play-state:running;} }
-    /* figures de survol : un peu plus petites ; lavis qui monte et se retire, bords fondus */
-    .wgrow.g-venus img{height:30vh;} .g-basq img{height:31vh;} .wgrow.g-tree img{height:46vh;}
+    /* placement des figures de survol ; fleurs plus hautes */
     .wgrow.g-basq{justify-content:flex-end;padding-right:var(--gr,3vw);}
     .wgrow.g-or{top:0;bottom:auto;align-items:flex-start;justify-content:flex-end;padding-right:3vw;}
     .wgrow.g-or img{height:36vh;width:auto;transform:translateY(calc(var(--navh,96px) + 2vh));}
     @media (max-width:760px){ .wgrow.g-or img{height:21vh;} }
-    .wgrow.g-chand img{height:30vh;} .wgrow.g-heph img{height:28vh;} .wgrow.g-dali canvas{height:24vh;}
-    .wgrow.g-duo img{height:19vh;} .wgrow.g-bijou img{height:17vh;} .wgrow.g-sphere img{height:17vh;}
-    .wgrow.g-nymph .nyw{width:min(35vw,520px);} .wgrow.g-flowers .gfl{max-height:58vh;}
-    .wgrow.g-plants .p1{height:13vh;} .wgrow.g-plants .p2{height:28vh;} .wgrow.g-plants .p3{height:11vh;}
-    @media (max-width:760px){ .wgrow.g-venus img{height:19vh;} .wgrow.g-tree img{height:26vh;} .wgrow.g-heph img{height:17vh;} .wgrow.g-dali canvas{height:19vh;} .wgrow.g-flowers .gfl{max-height:26vh;} }
+    .wgrow.g-flowers .gfl{max-height:58vh;}
+    @media (max-width:760px){ .wgrow.g-flowers .gfl{max-height:26vh;} }
     /* aquarelle : encre qui diffuse dans les fibres du papier, depuis plusieurs gouttes à la fois, sans direction d'ensemble */
     .wgrow.g-dali canvas,.wgrow .wcm,.wgrow .wcd{-webkit-mask-image:url(wash-a.webp);mask-image:url(wash-a.webp);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:1000% 600%;mask-size:1000% 600%;-webkit-mask-position:0% 0%;mask-position:0% 0%;}
     .wgrow.g-flowers .gfl{-webkit-mask-image:url(wash-b.webp);mask-image:url(wash-b.webp);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:1000% 600%;mask-size:1000% 600%;-webkit-mask-position:0% 0%;mask-position:0% 0%;}
@@ -2764,7 +2760,8 @@ function TextsEssays() {
       cur = best;
       if (cur) { cur.classList.add('inview'); const gs = cur.dataset.grow; if (gs) setGrow({ src: gs, on: true }); const v = cur.querySelector('.wanim'); if (v) v.play().catch(() => {}); } };
     const io = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) vis.add(e.target); else vis.delete(e.target); }); pick(); }, { rootMargin: '-30% 0px -30% 0px' });
-    const onScroll = () => { pick(); if (cur) { const b = cur.getBoundingClientRect(); cur.style.setProperty('--gy', Math.max(0, Math.min(100, (window.innerHeight / 2 - b.top) / b.height * 100)) + '%'); } }; window.addEventListener('scroll', onScroll, { passive: true });
+    const anchor = el => { const b = el.getBoundingClientRect(); const g = el.closest('.wgrid'); const s = document.documentElement.style; s.setProperty('--cb', (window.innerHeight - b.bottom) + 'px'); s.setProperty('--cr', (window.innerWidth - b.right) + 'px'); if (g) s.setProperty('--gr', (window.innerWidth - g.getBoundingClientRect().right) + 'px'); };
+    const onScroll = () => { pick(); if (cur) { anchor(cur); const b = cur.getBoundingClientRect(); cur.style.setProperty('--gy', Math.max(0, Math.min(100, (window.innerHeight / 2 - b.top) / b.height * 100)) + '%'); } }; window.addEventListener('scroll', onScroll, { passive: true });
     const t = setTimeout(() => document.querySelectorAll('.wgrid .wcard').forEach(c => io.observe(c)), 300); return () => { clearTimeout(t); io.disconnect(); window.removeEventListener('scroll', onScroll); }; }, []);
   return (
     <div className="page-wrap wide" style={{ maxWidth: "1100px", margin: "72px auto 0", padding: "80px 40px 120px" }}>
