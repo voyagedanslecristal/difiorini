@@ -41,6 +41,11 @@
     @media (hover:none){ .wcard.inview::after{opacity:.85;animation-play-state:running;} }
     @keyframes grainShift{0%{background-position:0 0}20%{background-position:-37px 21px}40%{background-position:52px -44px}60%{background-position:-18px 63px}80%{background-position:71px 12px}100%{background-position:0 0}}
     body.art-open .wgrow{z-index:10000;}
+.wcopy i{display:none;font-style:normal;font-family:'Outfit',sans-serif;font-size:9px;letter-spacing:2.4px;text-transform:uppercase;color:#2c2622;line-height:1;}
+.wcopy.ok i{display:inline;}
+.wcopy:hover{opacity:1!important;}
+.wcopy svg{transition:transform .5s cubic-bezier(.22,.61,.36,1);}
+.wcopy:hover svg{transform:translate(1.5px,-1.5px);}
     .wgrow{position:fixed;left:0;right:0;bottom:0;z-index:40;pointer-events:none;display:flex;justify-content:center;align-items:flex-end;}
     .wgrow img{display:block;opacity:0;transition:opacity 1.6s cubic-bezier(.4,0,.2,1);}
     .wgrow.on img{opacity:1;}
@@ -2636,7 +2641,7 @@ function ArticleModal({ article, onClose }) {
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px 28px', borderBottom: '0.5px solid rgba(214,206,198,0.4)', flexShrink: 0, background: 'rgba(200,196,190,0.4)' }}>
           <span style={{ fontFamily: "'Outfit',sans-serif", fontSize: '10px', letterSpacing: '3px', textTransform: 'uppercase', color: '#2c2622', fontWeight: 400 }}>{tr(article.category)} · {article.publication}</span>
           <span style={{ display: 'flex', alignItems: 'center', gap: '18px' }}>
-            <button onClick={e => { navigator.clipboard && navigator.clipboard.writeText(location.href); const b = e.currentTarget; const o = b.textContent; b.textContent = 'Lien copié'; setTimeout(() => { b.textContent = o; }, 1600); }} style={{ background: 'none', border: 'none', cursor: 'pointer', fontFamily: "'Outfit',sans-serif", fontSize: '9px', letterSpacing: '2.4px', textTransform: 'uppercase', color: '#2c2622', padding: 0, opacity: .75 }}>Copier le lien</button>
+            <button className="wcopy" title="Copier le lien" aria-label="Copier le lien" onClick={e => { navigator.clipboard && navigator.clipboard.writeText(location.href); const b = e.currentTarget; b.classList.add('ok'); setTimeout(() => { b.classList.remove('ok'); }, 1700); }} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#2c2622', padding: 0, opacity: .75, display: 'flex', alignItems: 'center', gap: '9px', lineHeight: 0 }}><i>Lien copié</i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="0.85" strokeLinecap="round" strokeLinejoin="round" style={{ display: 'block' }}><path d="M4.5 19.5L18.6 5.4"/><path d="M11.9 5.2l6.9-.2-.2 6.9"/></svg></button>
             <button onClick={onClose} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '15px', color: '#2c2622', padding: 0 }}>✕</button>
           </span>
         </div>
