@@ -40,7 +40,12 @@
     .wcard:hover::after{opacity:.65;animation-play-state:running;}
     @media (hover:none){ .wcard.inview::after{opacity:.85;animation-play-state:running;} }
     @keyframes grainShift{0%{background-position:0 0}20%{background-position:-37px 21px}40%{background-position:52px -44px}60%{background-position:-18px 63px}80%{background-position:71px 12px}100%{background-position:0 0}}
-    body.art-open .wgrow{z-index:10000;}
+    body.art-open .wgrow{z-index:10000;justify-content:flex-start!important;align-items:flex-end;padding:0 0 0 10px!important;}
+    body.art-open .wgrow>img,body.art-open .wgrow canvas,body.art-open .wgrow .nyw,body.art-open .wgrow .gfl{max-width:calc((100vw - var(--mpw,72vw))/2 - 20px)!important;width:auto!important;height:auto!important;max-height:30vh!important;object-position:left bottom!important;}
+    body.art-open .wgrow .nyw{position:fixed!important;left:10px!important;right:auto!important;}
+    body.art-open .wgrow .nyr{display:none!important;}
+    body.art-open .wgrow.g-flowers{display:none!important;}
+    @media (max-width:900px){ body.art-open .wgrow{display:none!important;} }
     .wgrow{position:fixed;left:0;right:0;bottom:0;z-index:40;pointer-events:none;display:flex;justify-content:center;align-items:flex-end;}
     .wgrow img{display:block;opacity:0;transition:opacity 1.6s cubic-bezier(.4,0,.2,1);}
     .wgrow.on img{opacity:1;}
@@ -2618,12 +2623,18 @@ function ArticleModal({ article, onClose }) {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, []);
+  const panelRef = useRef(null);
+  useEffect(() => {
+    const set = () => { const w = panelRef.current ? panelRef.current.getBoundingClientRect().width : 0; document.documentElement.style.setProperty('--mpw', Math.round(w) + 'px'); };
+    set(); window.addEventListener('resize', set);
+    return () => { window.removeEventListener('resize', set); document.documentElement.style.removeProperty('--mpw'); };
+  }, [article]);
   const [loaded, setLoaded] = useState(null);
   useEffect(() => { if (article.textFile) fetch(article.textFile).then(r => r.text()).then(setLoaded).catch(() => {}); }, [article.textFile]);
   const body = article.text || loaded;
   return ReactDOM.createPortal(
     <div onClick={onClose} style={{ position: 'fixed', inset: 0, background: 'rgba(5,8,18,0.35)', zIndex: 9999, display: 'flex', alignItems: 'center', justifyContent: 'center', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)' }}>
-      <div className="mpanel" onClick={e => e.stopPropagation()} style={{ width: article.pdf ? '86vw' : '72vw', maxWidth: article.pdf ? '1300px' : '860px', height: '88vh', background: 'rgba(240,237,232,0.55)', backdropFilter: 'blur(24px) saturate(180%)', WebkitBackdropFilter: 'blur(24px) saturate(180%)', borderRadius: '2px', display: 'flex', flexDirection: 'column', overflow: 'hidden', boxShadow: '0 24px 60px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.15)', border: '0.5px solid rgba(255,255,255,0.2)' }}>
+      <div className="mpanel" ref={panelRef} onClick={e => e.stopPropagation()} style={{ width: article.pdf ? '86vw' : '72vw', maxWidth: article.pdf ? '1300px' : '860px', height: '88vh', background: 'rgba(240,237,232,0.55)', backdropFilter: 'blur(24px) saturate(180%)', WebkitBackdropFilter: 'blur(24px) saturate(180%)', borderRadius: '2px', display: 'flex', flexDirection: 'column', overflow: 'hidden', boxShadow: '0 24px 60px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.15)', border: '0.5px solid rgba(255,255,255,0.2)' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px 28px', borderBottom: '0.5px solid rgba(214,206,198,0.4)', flexShrink: 0, background: 'rgba(200,196,190,0.4)' }}>
           <span style={{ fontFamily: "'Outfit',sans-serif", fontSize: '10px', letterSpacing: '3px', textTransform: 'uppercase', color: '#2c2622', fontWeight: 400 }}>{tr(article.category)} · {article.publication}</span>
           <span style={{ display: 'flex', alignItems: 'center', gap: '18px' }}>
