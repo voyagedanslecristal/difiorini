@@ -103,9 +103,12 @@
     /* figures de survol : un peu plus petites ; lavis qui monte et se retire, bords fondus */
     .wgrow.g-venus img{height:30vh;} .g-basq img{height:31vh;} .wgrow.g-tree img{height:46vh;}
     .wgrow.g-basq{justify-content:flex-end;padding-right:var(--gr,3vw);}
+    .wgrow.g-or{top:0;bottom:auto;align-items:flex-start;justify-content:flex-end;padding-right:3vw;}
+    .wgrow.g-or img{height:36vh;width:auto;transform:translateY(calc(var(--navh,96px) + 2vh));}
+    @media (max-width:760px){ .wgrow.g-or img{height:21vh;} }
     .wgrow.g-chand img{height:30vh;} .wgrow.g-heph img{height:28vh;} .wgrow.g-dali canvas{height:24vh;}
     .wgrow.g-duo img{height:19vh;} .wgrow.g-bijou img{height:17vh;} .wgrow.g-sphere img{height:17vh;}
-    .wgrow.g-nymph .nyw{width:min(35vw,520px);} .wgrow.g-flowers .gfl{max-height:44vh;}
+    .wgrow.g-nymph .nyw{width:min(35vw,520px);} .wgrow.g-flowers .gfl{max-height:58vh;}
     .wgrow.g-plants .p1{height:13vh;} .wgrow.g-plants .p2{height:28vh;} .wgrow.g-plants .p3{height:11vh;}
     @media (max-width:760px){ .wgrow.g-venus img{height:19vh;} .wgrow.g-tree img{height:26vh;} .wgrow.g-heph img{height:17vh;} .wgrow.g-dali canvas{height:19vh;} .wgrow.g-flowers .gfl{max-height:26vh;} }
     /* aquarelle : encre qui diffuse dans les fibres du papier, depuis plusieurs gouttes à la fois, sans direction d'ensemble */
@@ -2613,7 +2616,10 @@ function ArticleModal({ article, onClose }) {
       <div className="mpanel" onClick={e => e.stopPropagation()} style={{ width: article.pdf ? '86vw' : '72vw', maxWidth: article.pdf ? '1300px' : '860px', height: '88vh', background: 'rgba(240,237,232,0.55)', backdropFilter: 'blur(24px) saturate(180%)', WebkitBackdropFilter: 'blur(24px) saturate(180%)', borderRadius: '2px', display: 'flex', flexDirection: 'column', overflow: 'hidden', boxShadow: '0 24px 60px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.15)', border: '0.5px solid rgba(255,255,255,0.2)' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px 28px', borderBottom: '0.5px solid rgba(214,206,198,0.4)', flexShrink: 0, background: 'rgba(200,196,190,0.4)' }}>
           <span style={{ fontFamily: "'Outfit',sans-serif", fontSize: '10px', letterSpacing: '3px', textTransform: 'uppercase', color: '#2c2622', fontWeight: 400 }}>{tr(article.category)} · {article.publication}</span>
-          <button onClick={onClose} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '15px', color: '#2c2622', padding: '0 0 0 28px' }}>✕</button>
+          <span style={{ display: 'flex', alignItems: 'center', gap: '18px' }}>
+            <button onClick={e => { navigator.clipboard && navigator.clipboard.writeText(location.href); const b = e.currentTarget; const o = b.textContent; b.textContent = 'Lien copié'; setTimeout(() => { b.textContent = o; }, 1600); }} style={{ background: 'none', border: 'none', cursor: 'pointer', fontFamily: "'Outfit',sans-serif", fontSize: '9px', letterSpacing: '2.4px', textTransform: 'uppercase', color: '#2c2622', padding: 0, opacity: .75 }}>Copier le lien</button>
+            <button onClick={onClose} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '15px', color: '#2c2622', padding: 0 }}>✕</button>
+          </span>
         </div>
         {article.pdf ? <PdfViewer url={article.pdf} /> :
         <div style={{ flex: 1, overflowY: 'auto', padding: '48px 56px' }}>
@@ -2683,6 +2689,9 @@ function TextsEssays() {
   const [active, setActive] = useState(null);
   const [grow, setGrow] = useState({ src: null, on: false });
   const activeRef = React.useRef(null);
+  const aslug = t => (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 64);
+  useEffect(() => { const sync = () => { const q = new URLSearchParams(location.search).get('a'); setActive(q ? (TEXTS.find(x => aslug(x.title) === q) || null) : null); }; sync(); window.addEventListener('popstate', sync); return () => window.removeEventListener('popstate', sync); }, []);
+  useEffect(() => { const want = location.pathname + (active ? '?a=' + aslug(active.title) : ''); if (location.pathname + location.search !== want) history.pushState({}, '', want); }, [active]);
   useEffect(() => { activeRef.current = active; document.body.classList.toggle('art-open', !!active); if (!active) setGrow(g => ({ ...g, on: false })); return () => document.body.classList.remove('art-open'); }, [active]);
   const [outs, setOuts] = useState([]);
   const gPrev = useRef(null), gTimers = useRef({});
@@ -2743,7 +2752,8 @@ function TextsEssays() {
         ? <div key={a.grow} className={"wgrow g-flowers" + (grow.on && grow.src === a.grow ? " on" : "")}>{gMount(a.grow) && <img className="gfl" src="grow-rousseau.svg" alt="" />}</div>
         : a.grow.includes("dali") ? <div key={a.grow} className={"wgrow g-dali" + (grow.on && grow.src === a.grow ? " on" : "")}><AlphaVideo src="dali-montre.mp4" on={grow.on && grow.src === a.grow} /></div>
         : a.grow.includes("nymph") ? <div key={a.grow} className={"wgrow g-nymph" + (grow.on && grow.src === a.grow ? " on" : "")}>{gMount(a.grow) && <><div className="nyw nyl wcm"><div className="nyc nyc1"><img src="grow-nympheas.svg" alt="" /></div></div><div className="nyw nyr wcm"><div className="nyc nyc2"><img src="grow-nympheas.svg" alt="" /></div></div></>}</div>
-        : /venus|sphere|bijou|basquiat|tigre|naoshima|gericault/.test(a.grow) ? <div key={a.grow} className={"wgrow g-fig " + (a.grow.includes("venus") ? "g-venus" : a.grow.includes("gericault") ? "g-gericault" : a.grow.includes("naoshima") ? "g-naoshima" : a.grow.includes("tigre") ? "g-tigre" : a.grow.includes("bijou") ? "g-bijou" : a.grow.includes("basquiat") ? "g-basq" : "g-sphere") + (grow.on && grow.src === a.grow ? " on" : "")}>{gMount(a.grow) && <img className="wcm" src={a.grow} alt="" />}</div>
+        : a.grow.includes("sphere") ? <React.Fragment key={a.grow}><div className={"wgrow g-fig g-sphere" + (grow.on && grow.src === a.grow ? " on" : "")}>{gMount(a.grow) && <img className="wcm" src={a.grow} alt="" />}</div><div className={"wgrow g-or" + (grow.on && grow.src === a.grow ? " on" : "")}>{gMount(a.grow) && <img className="wcm" src="grow-demaria-or.webp" alt="" />}</div></React.Fragment>
+        : /venus|bijou|basquiat|tigre|naoshima|gericault/.test(a.grow) ? <div key={a.grow} className={"wgrow g-fig " + (a.grow.includes("venus") ? "g-venus" : a.grow.includes("gericault") ? "g-gericault" : a.grow.includes("naoshima") ? "g-naoshima" : a.grow.includes("tigre") ? "g-tigre" : a.grow.includes("bijou") ? "g-bijou" : a.grow.includes("basquiat") ? "g-basq" : "g-sphere") + (grow.on && grow.src === a.grow ? " on" : "")}>{gMount(a.grow) && <img className="wcm" src={a.grow} alt="" />}</div>
         : a.grow.includes("chandelier") ? <React.Fragment key={a.grow}><div className={"wgrow g-chand" + (grow.on && grow.src === a.grow ? " on" : "")}>{gMount(a.grow) && <img className="wcd" src={a.grow} alt="" />}</div><div className={"wgrow g-fig g-heph" + (grow.on && grow.src === a.grow ? " on" : "")}>{gMount(a.grow) && <img className="wcm" src="grow-hephaistos.webp" alt="" />}</div></React.Fragment>
         : a.grow.includes("ciel") ? <div key={a.grow} className={"wgrow g-ciel" + (grow.on && grow.src === a.grow ? " on" : "")}>{gMount(a.grow) && <img className="wcm" src={a.grow} alt="" />}</div>
         : a.grow.includes("duo") ? <div key={a.grow} className={"wgrow g-duo" + (grow.on && grow.src === a.grow ? " on" : "")}>{gMount(a.grow) && <img className="wcm" src={a.grow} alt="" />}</div>
