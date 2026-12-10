@@ -256,7 +256,7 @@
     @keyframes niIn{from{opacity:0;filter:blur(6px);transform:translate(-50%,-50%) scale(.975)}to{opacity:1;filter:blur(0);transform:translate(-50%,-50%) scale(1)}}
     @keyframes niOut{to{opacity:0;filter:blur(6px);transform:translate(-50%,-50%) scale(1.018)}}
     @keyframes niSpark{0%{opacity:0;transform:scale(.6)}50%{opacity:1}100%{opacity:.85;transform:scale(1)}}
-    @media (max-width:760px){ .nl-icon{display:none;} .nav-logo.ico > span{opacity:1;filter:none;} }
+    @media (max-width:760px){ .nl-icon{width:116px;height:58px;} }
     .ni-txt{stroke-dasharray:420;stroke-dashoffset:420;animation:niTxt 1.7s cubic-bezier(.3,0,.45,.95) 0s forwards;} @keyframes niTxt{to{stroke-dashoffset:0}}
     .ni-fade{opacity:0;animation:niFade 1s ease forwards;} @keyframes niFade{from{opacity:0;filter:blur(3px)}to{opacity:1;filter:blur(0)}}
     .bi-head{margin:0 0 56px;max-width:720px;}
@@ -1880,6 +1880,14 @@ function Nav({ current, onChange, lang, setLang }) {
   const [mOpen, setMOpen] = useState(false);
   const [icon, setIcon] = useState(null); const [icoOut, setIcoOut] = useState(false); const icK = React.useRef(0); const icT = React.useRef(null); const icT2 = React.useRef(null);
   const showIcon = k => { clearTimeout(icT.current); clearTimeout(icT2.current); setIcoOut(false); if (icon !== k) icK.current = Date.now(); setIcon(k); const d = ({ Writing: 3300, Research: 3300, Direction: 3400, About: 3400 })[k] || 3400; icT2.current = setTimeout(() => setIcoOut(true), d - 1050); icT.current = setTimeout(() => { setIcon(null); setIcoOut(false); }, d); };
+  const navFirst = React.useRef(true);
+  useEffect(() => {
+    if (navFirst.current) { navFirst.current = false; return; }
+    if (window.matchMedia && !window.matchMedia('(hover: hover)').matches) {
+      const k = current === "Profile" ? "About" : (String(current).indexOf("cat:") === 0 ? "Direction" : current);
+      if (["About","Direction","Research","Writing"].indexOf(k) >= 0) showIcon(k);
+    }
+  }, [current]);
   const [ddHover, setDdHover] = useState(false);
   const ddT = React.useRef(null);
   const openDd = () => { clearTimeout(ddT.current); setDdHover(true); };
