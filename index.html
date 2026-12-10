@@ -399,7 +399,7 @@
     .ab2-ind{height:1.5px;background:#2c2622;margin-top:-1px;width:40px;transition:transform .5s cubic-bezier(.4,0,.2,1),width .5s cubic-bezier(.4,0,.2,1);}
     .ab2-sec{padding:44px 0 30px;}
     .ab2-sec h3{font-family:'EB Garamond',serif;font-style:italic;font-weight:400;font-size:34px;line-height:1.15;letter-spacing:.01em;text-align:center;margin:0 0 12px;color:#2c2622;}
-    .light-card p.ab2-kw,p.ab2-kw{font-family:'EB Garamond',serif;font-style:italic;font-size:16.5px;letter-spacing:.02em;color:#58504a!important;line-height:1.7;text-align:center;margin:0 auto 24px;max-width:440px;cursor:pointer;}
+    .light-card p.ab2-kw,p.ab2-kw{font-family:'EB Garamond',serif;font-style:italic;font-size:16.5px;letter-spacing:.02em;color:#58504a!important;line-height:1.7;text-align:center;margin:0 auto 24px;max-width:440px;cursor:pointer;text-wrap:balance;}
     .ab2-kw i{font-style:normal;color:#aaa29a;margin:0 5px;} .ab2-kw span{white-space:nowrap;}
     .ab2-eye{display:flex;justify-content:center;margin:0 0 20px;} .ab2-eye .eye-btn{padding:2px 0;}
     .light-card p.ab2-lead,p.ab2-lead{font-family:'EB Garamond',serif;font-size:21px;line-height:1.5;color:#2c2622!important;margin:0 0 18px;}
@@ -468,7 +468,7 @@
     @media (max-width: 720px){.key-tiles{gap:8px;grid-template-columns:repeat(2,1fr);}.key-tile{aspect-ratio:2.8/1;}.key-t{font-size:19px;}.key-n{font-size:11px;letter-spacing:2px;}.key-plus{bottom:6px;right:9px;font-size:13px;}.key-pop{padding:38px 24px 30px;}}
     .kw-ov{background:rgba(5,6,10,.42);animation:keyfade .7s ease;padding:14px;}
     .kw{position:relative;width:100%;max-width:540px;max-height:92vh;overflow-y:auto;overflow-x:hidden;color:#ece7dd;text-align:left;padding:12px;background:linear-gradient(115deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.07) 22%,rgba(255,255,255,0) 34%,rgba(255,255,255,0) 70%,rgba(255,255,255,.04) 82%,rgba(255,255,255,0) 90%),rgba(16,24,46,.5);backdrop-filter:blur(12px) saturate(1.2) contrast(1.05);-webkit-backdrop-filter:blur(12px) saturate(1.2) contrast(1.05);box-shadow:inset 0 1px 1px rgba(255,255,255,.12),inset 0 -1px 1px rgba(0,0,0,.35),inset 0 0 40px rgba(0,0,0,.25),0 24px 70px rgba(0,0,0,.5);scrollbar-width:none;}
-    .kw::-webkit-scrollbar{display:none;} .kw.kw-x{max-width:880px;} .kw.kw-c{max-width:740px;}
+    .kw::-webkit-scrollbar{display:none;} .kw.kw-x{max-width:880px;} .kw.kw-c{max-width:1020px;}
     .kw ul{list-style:none;margin:0;padding:0;}
     .kw-in{border:.5px solid rgba(236,231,221,.26);padding:clamp(22px,3vw,40px) clamp(18px,3vw,42px);}
     .kw-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:clamp(20px,3vw,34px);}
@@ -526,9 +526,12 @@
     .kw-nx:hover{opacity:1;}
     .kw-nx small{font-family:'Outfit',sans-serif;font-weight:400;font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:#cbb791;}
     .kw-nx em{font-family:'EB Garamond',serif;font-style:italic;font-size:17px;line-height:1;} .kw-nx i{font-family:'Outfit',sans-serif;font-style:normal;font-weight:300;font-size:14px;color:#cbb791;transition:transform .5s;} .kw-nx:hover i{transform:translateX(4px);}
-    .kw-logos{display:grid;grid-template-columns:repeat(3,1fr);gap:46px 36px;padding:14px 8px 6px;}
-    .kw-logos span{height:78px;display:flex;align-items:center;justify-content:center;padding:0 6px;}
-    .kw-logos img{width:auto;max-width:84%;object-fit:contain;filter:grayscale(1) brightness(0) invert(.93) sepia(.18);opacity:.9;transition:opacity .6s,transform .6s;} .kw-logos span:hover img{opacity:1;transform:scale(1.04);} @media (min-width:901px){.kw-logos span:last-child:nth-child(3n+1){grid-column:2;}}
+    .kw-sectors{display:grid;grid-template-columns:repeat(3,1fr);padding:6px 0 4px;}
+    .kw-sector{padding:0 26px;border-left:.5px solid rgba(203,183,145,.28);display:flex;flex-direction:column;} .kw-sector:first-child{border-left:0;padding-left:0;} .kw-sector:last-child{padding-right:0;}
+    .kw-sec-t{font-family:'Outfit',sans-serif;font-size:9.5px;font-weight:400;letter-spacing:.26em;text-transform:uppercase;color:#cbb791;text-align:center;margin:0 0 18px;white-space:nowrap;}
+    .kw-logos{display:flex;flex-direction:column;justify-content:space-around;flex:1;gap:14px;}
+    .kw-logos span{height:92px;display:flex;align-items:center;justify-content:center;}
+    .kw-logos img{width:auto;max-width:92%;object-fit:contain;filter:grayscale(1) brightness(0) invert(.93) sepia(.18);opacity:.9;transition:opacity .6s,transform .6s;} .kw-logos span:hover img{opacity:1;transform:scale(1.04);}
     .kw-fam+.kw-fam{margin-top:40px;}
     .kw-fam h4{font-family:'Outfit',sans-serif;font-weight:400;font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:#cbb791;margin:0 0 12px;display:flex;align-items:center;gap:14px;}
     .kw-fam h4::after{content:"";flex:1;height:.5px;background:rgba(203,183,145,.28);}
@@ -537,7 +540,7 @@
     .kw-lang li{display:flex;justify-content:space-between;align-items:baseline;}
     .kw-lang b{font-family:'EB Garamond',serif;font-style:normal;font-weight:400;font-size:19px;line-height:1.25;letter-spacing:.01em;} .kw-lang em{font-family:'EB Garamond',serif;font-style:italic;font-weight:400;font-size:15.5px;letter-spacing:0;text-transform:none;color:#b9b3a6;}
     .kw-lang.sm b{font-size:17.5px;color:#d6d1c6;}
-    @media (max-width:900px){.kw-body{grid-template-columns:1fr;}.kw-sk{columns:1;}.kw-nd small{font-size:8px;letter-spacing:.2em;}.kw-logos{grid-template-columns:repeat(2,1fr);gap:34px 24px;padding:10px 0 4px;}.kw-logos span{height:64px;}.kw-logos img{max-width:80%;}}
+    @media (max-width:900px){.kw-body{grid-template-columns:1fr;}.kw-sk{columns:1;}.kw-nd small{font-size:8px;letter-spacing:.2em;}.kw-sectors{grid-template-columns:1fr;}.kw-sector{padding:26px 0 8px!important;border-left:0;border-top:.5px solid rgba(203,183,145,.28);}.kw-sector:first-child{border-top:0;padding-top:0!important;}.kw-sec-t{margin-bottom:10px;}.kw-logos{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 20px;}.kw-logos span{height:84px;}.kw-logos img{max-width:86%;}}
     .nav-logo{color:#eee8d8!important;transition:font-size .4s ease;} @media (min-width:721px){ .nav-logo{position:relative;top:-3px;} } .nav-logo > span:first-child{color:#eee8d8!important;} .nav-sub,.nav-sub span{color:#b8ae9f!important;}
     .glass-nav button,.nav-logo{white-space:nowrap;}
     @media (min-width:721px) and (max-width:1180px){ nav.glass-nav{padding:0 22px!important;} .nav-left,.nav-right{gap:14px!important;} .nav-left button,.nav-right button{letter-spacing:1.5px!important;font-size:9.5px!important;} .nav-logo{font-size:25px!important;} .nav-lang{gap:6px!important;margin-left:4px!important;} }
@@ -852,6 +855,9 @@ const I18N = { fr: {
 "Direction and production,": "Direction et production,",
 "from concept to final cut.": "du concept au montage final.",
 "Maisons and groups": "Maisons et groupes",
+"Luxury Maisons": "Maisons de luxe",
+"Groups & Finance": "Groupes & finance",
+"Agencies, Media & Print": "Agences, presse & édition",
 "across the luxury industry.": "de toute l’industrie du luxe.",
 "From the Bauhaus to Christie's": "Du Bauhaus à Christie’s",
 "a path through art and its markets.": "un parcours à travers l’art et ses marchés.",
@@ -1194,6 +1200,9 @@ const I18N = { fr: {
 "Direction and production,": "Direzione e produzione,",
 "from concept to final cut.": "dal concept al montaggio finale.",
 "Maisons and groups": "Maison e gruppi",
+"Luxury Maisons": "Maison del lusso",
+"Groups & Finance": "Gruppi & finanza",
+"Agencies, Media & Print": "Agenzie, stampa & editoria",
 "across the luxury industry.": "di tutta l’industria del lusso.",
 "From the Bauhaus to Christie's": "Dal Bauhaus a Christie’s",
 "a path through art and its markets.": "un percorso attraverso l’arte e i suoi mercati.",
@@ -1512,6 +1521,9 @@ const I18N = { fr: {
 "Direction and production,": "指导与制作，",
 "from concept to final cut.": "从概念到最终剪辑。",
 "Maisons and groups": "世家品牌与集团",
+"Luxury Maisons": "奢侈品世家",
+"Groups & Finance": "集团与金融",
+"Agencies, Media & Print": "广告、媒体与印刷",
 "across the luxury industry.": "遍及整个奢侈品行业。",
 "From the Bauhaus to Christie's": "从包豪斯到佳士得",
 "a path through art and its markets.": "一条贯穿艺术及其市场的道路。",
@@ -1785,7 +1797,11 @@ function Lbl({ children, s = {} }) { return <p style={{ fontFamily: "'Outfit',sa
 function Hr({ w = 44, s = {} }) { return <div style={{ width: w, height: "0.5px", background: "#c8bfb4", ...s }} />; }
 
 const KEY_TILES = ["Expertise", "Clients", "Education", "Languages"];
-const KEY_LOGOS = [["Cartier", "logo-cartier.svg", 24], ["De Beers Group", "logo-debeers.svg", 14], ["ORIGIN by De Beers", "logo-origin.png", 25], ["Chopard", "logo-chopard.svg", 32], ["Richemont", "logo-richemont.svg", 9], ["Mediobanca", "logo-mediobanca.png", 34], ["Havas", "logo-havas.svg", 20], ["McCann", "logo-mccann.svg", 20], ["Bilan", "logo-bilan.svg", 24], ["Imprimerie du Marais", "logo-imprimerie.svg", 15]];
+const KEY_LOGOS = [
+  ["Luxury Maisons", [["Cartier", "logo-cartier.svg", 24], ["Chopard", "logo-chopard.svg", 32], ["De Beers Group", "logo-debeers.svg", 14], ["ORIGIN by De Beers", "logo-origin.png", 25]]],
+  ["Groups & Finance", [["Richemont", "logo-richemont.svg", 9], ["Mediobanca", "logo-mediobanca.png", 34]]],
+  ["Agencies, Media & Print", [["Havas", "logo-havas.svg", 20], ["McCann", "logo-mccann.svg", 20], ["Bilan", "logo-bilan.svg", 24], ["Imprimerie du Marais", "logo-imprimerie.svg", 15]]],
+];
 const KW_PATH = [
   ["Source", "Research", ["History and thought", "as the ground of every project."], ["Art History", "Jewellery Art History", "Philosophy", "Mythology"]],
   ["Method", "Strategy", ["Positioning Maisons,", "their narratives and their markets."], ["Marketing Strategy", "Brand Strategy", "Storytelling", "Communications", "Visual & Corporate Identity", "Digital Strategy", "Luxury Markets"]],
@@ -1876,7 +1892,7 @@ function KeyTiles() {
             <div className="kw-in">
               <div className="kw-top"><h3>{tr(KEY_TILES[open])}</h3><button className="kw-x-btn" onClick={() => setOpen(null)} aria-label="Close">×</button></div>
               {open === 0 && <ExpertisePath tr={tr} />}
-              {open === 1 && <><KwLead a={tr("Maisons and groups")} b={tr("across the luxury industry.")} /><div className="kw-logos">{KEY_LOGOS.map(([n, f, h]) => <span key={n}><img src={f} alt={n} style={{ height: Math.round(h * 1.25) + "px" }} /></span>)}</div></>}
+              {open === 1 && <><KwLead a={tr("Maisons and groups")} b={tr("across the luxury industry.")} /><div className="kw-sectors">{KEY_LOGOS.map(([sec, list]) => <div className="kw-sector" key={sec}><p className="kw-sec-t">{tr(sec)}</p><div className="kw-logos">{list.map(([n, f, h]) => <span key={n}><img src={f} alt={n} style={{ height: Math.round(h * 1.6) + "px" }} /></span>)}</div></div>)}</div></>}
               {open === 2 && <><KwLead a={tr("From the Bauhaus to Christie's")} b={tr("a path through art and its markets.")} />{KW_EDU.map(([t, xs]) => <div key={t} className="kw-fam"><h4>{tr(t)}</h4><ul className="kw-edu">{xs.map(([u, d]) => <li key={u}><b>{u}</b><em>{tr(d)}</em></li>)}</ul></div>)}</>}
               {open === 3 && <><KwLead a={tr("Living and ancient")} b={tr("from Latin to Japanese.")} />{KW_LANG.map(([t, xs, sm]) => <div key={t} className="kw-fam"><h4>{tr(t)}</h4><ul className={"kw-lang" + (sm ? " sm" : "")}>{xs.map(([l, lv]) => <li key={l}><b>{tr(l)}</b>{lv && <em>{tr(lv)}</em>}</li>)}</ul></div>)}</>}
             </div>
