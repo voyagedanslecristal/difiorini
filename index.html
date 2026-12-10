@@ -135,7 +135,7 @@
       .mmenu.open{opacity:1;visibility:visible;transition:opacity .6s ease;}
       .mmenu > button{display:block;width:100%;background:none;border:none;border-bottom:.6px solid rgba(44,38,34,.25);padding:14px 0 12px;font-family:'EB Garamond',serif;font-size:30px;letter-spacing:0;text-transform:none;color:#2c2622;font-weight:400;text-align:left;opacity:0;transform:translateY(6px);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.7,.2,1);}
       .mmenu.open > button{opacity:1;transform:none;}
-      .mmenu.open > button:nth-child(2){transition-delay:.06s} .mmenu.open > button:nth-child(3){transition-delay:.12s} .mmenu.open > button:nth-child(4){transition-delay:.18s}
+      .mmenu.open > button:nth-child(2){transition-delay:.06s} .mmenu.open > button:nth-child(3){transition-delay:.12s} .mmenu.open > button:nth-child(4){transition-delay:.18s} .mmenu.open > button:nth-child(5){transition-delay:.24s}
       .mmenu > button .arr{display:none;}
       .mmenu > button.on{font-style:italic;}
       .mlang{display:flex;gap:16px;padding-top:30px;}
@@ -541,6 +541,8 @@
     .nav-logo{color:#eee8d8!important;transition:font-size .4s ease;} @media (min-width:721px){ .nav-logo{position:relative;top:-3px;} } .nav-logo > span:first-child{color:#eee8d8!important;} .nav-sub,.nav-sub span{color:#b8ae9f!important;}
     .glass-nav button,.nav-logo{white-space:nowrap;}
     @media (min-width:721px) and (max-width:1180px){ nav.glass-nav{padding:0 22px!important;} .nav-left,.nav-right{gap:14px!important;} .nav-left button,.nav-right button{letter-spacing:1.5px!important;font-size:9.5px!important;} .nav-logo{font-size:25px!important;} .nav-lang{gap:6px!important;margin-left:4px!important;} }
+    @media (min-width:721px) and (max-width:900px){ nav.glass-nav{padding:0 14px!important;} .nav-left,.nav-right{gap:10px!important;} .nav-left button,.nav-right button{letter-spacing:1px!important;font-size:9px!important;} .nav-logo{padding:0 12px!important;} .nav-lang{gap:5px!important;margin-left:2px!important;} }
+    @media (min-width:1181px) and (max-width:1230px){ nav.glass-nav{padding:0 30px!important;} .nav-left{gap:22px!important;} .nav-right{gap:28px!important;} }
     .nav-left,.nav-right{transition:opacity .4s ease,visibility .4s ease;}
     @media (min-width: 721px){ nav.glass-nav.nav-scrolled{background:rgba(9,9,10,0.88)!important;} } body.paper nav.glass-nav,body.paper nav.glass-nav.nav-scrolled{background:rgba(0,0,0,0.72)!important;} html body.paper nav.glass-nav:not(.nav-scrolled){background:#020306!important;} html body.paper:not(.mm-open) nav.glass-nav,html body.paper:not(.mm-open) nav.glass-nav.nav-scrolled,html body.paper.cd-bar-vis:not(.mm-open) nav.glass-nav,html body.paper.cd-bar-vis:not(.mm-open) nav.glass-nav.nav-scrolled{background:#0c0b0a!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
     @media (max-width: 720px){
@@ -711,6 +713,7 @@ function makeBook(el, opt) {
 }
 
   </script>
+  <script src="perspectives.js"></script>
   <script type="text/babel">
 const { useState, useEffect, useRef } = React;
 
@@ -1220,6 +1223,7 @@ const I18N = { fr: {
 "Direction": "Direzione",
 "Research": "Ricerca",
 "Writing": "Scrittura",
+"Perspectives": "Prospettive",
 "About": "Profilo",
 "Creative & Strategic Director": "Direttrice creativa e strategica",
 "Art & Jewellery Historian": "Storica dell'arte e del gioiello",
@@ -1537,6 +1541,7 @@ const I18N = { fr: {
 "Direction": "创意指导",
 "Research": "研究",
 "Writing": "写作",
+"Perspectives": "视角",
 "About": "关于",
 "Creative & Strategic Director": "创意与战略总监",
 "Art & Jewellery Historian": "艺术与珠宝史学家",
@@ -1960,6 +1965,10 @@ function Nav({ current, onChange, lang, setLang }) {
           {tr("About")}
           <span style={{ position: "absolute", bottom: 0, left: "50%", transform: "translateX(-50%)", width: current === "Profile" ? "100%" : "0%", height: "1px", background: "currentColor", transition: "width 0.16s ease" }} />
         </button>
+        <button onClick={() => { onChange("Perspectives"); window.scrollTo({top:0,behavior:"smooth"}); }} style={{ background: "none", border: "none", fontFamily: "'Outfit',sans-serif", fontSize: "10.5px", fontWeight: current === "Perspectives" ? 500 : 350, letterSpacing: "3px", textTransform: "uppercase", color: "#9e948a", padding: "6px 0", position: "relative", transition: "color 0.4s ease", cursor: "pointer" }}>
+          {tr("Perspectives")}
+          <span style={{ position: "absolute", bottom: 0, left: "50%", transform: "translateX(-50%)", width: current === "Perspectives" ? "100%" : "0%", height: "1px", background: "currentColor", transition: "width 0.16s ease" }} />
+        </button>
         <a href="https://www.linkedin.com/in/difiorini" target="_blank" rel="noopener noreferrer" style={{ color: "#9e948a", display: "flex", alignItems: "center", transition: "opacity 0.3s" }} onMouseEnter={e=>e.currentTarget.style.opacity="0.6"} onMouseLeave={e=>e.currentTarget.style.opacity="1"}>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
         </a>
@@ -1985,7 +1994,7 @@ function Nav({ current, onChange, lang, setLang }) {
       </React.Fragment>)}
     </div>
     <div className={"mmenu" + (mOpen && scrolled ? " open" : "")}>
-      {[["Profile","About"],["Direction","Creative Direction"],["Research","Research"],["Writing","Writing"]].map(([k, l]) => (
+      {[["Profile","About"],["Perspectives","Perspectives"],["Direction","Creative Direction"],["Research","Research"],["Writing","Writing"]].map(([k, l]) => (
         <button key={k} className={current === k ? "on" : ""} onClick={() => { setMOpen(false); onChange(k); window.scrollTo({top:0,behavior:"smooth"}); }}><span>{tr(l)}</span><span className="arr">→</span></button>
       ))}
       <div className="mlang">{['en','fr','it','zh'].map(l => <button key={l} className={lang === l ? 'on' : ''} onClick={() => setLang(l)}>{l === "zh" ? "中文" : l}</button>)}</div>
@@ -3098,10 +3107,18 @@ function CategoryPage({ cat, onCat }) {
   );
 }
 
+function Perspectives({ onNav }) {
+  const lang = React.useContext(LangContext);
+  const host = React.useRef(null);
+  useEffect(() => { const P = window.DFPerspectives; if (P && host.current) P.mount(host.current, { lang, onNav }); return () => { if (P) P.unmount(); }; }, []);
+  useEffect(() => { if (window.DFPerspectives) window.DFPerspectives.setLang(lang); }, [lang]);
+  return <div ref={host} />;
+}
+
 function App() {
-  const ROUTES = { Profile: "/", Direction: "/creative-direction", Research: "/research", Writing: "/writing", "cat:Film": "/film", "cat:Editorial": "/editorial", "cat:Brand Identity": "/brand-identity", "cat:Installation": "/installation", "cat:Digital Worlds": "/digital-worlds" };
-  const TITLES = { Profile: "Di Fiorini", Direction: "Creative Direction · Di Fiorini", Research: "Research · Di Fiorini", Writing: "Writing · Di Fiorini", "cat:Film": "Film · Di Fiorini", "cat:Editorial": "Editorial · Di Fiorini", "cat:Brand Identity": "Brand Identity · Di Fiorini", "cat:Installation": "Installation · Di Fiorini", "cat:Digital Worlds": "Digital Worlds · Di Fiorini" };
-  const fromPath = () => { const p = location.pathname.replace(/\/+$/, "") || "/"; if (/^\/writing\/[a-z0-9-]+$/.test(p)) return "Writing"; return Object.keys(ROUTES).find(k => ROUTES[k] === p) || "Profile"; };
+  const ROUTES = { Profile: "/", Direction: "/creative-direction", Research: "/research", Writing: "/writing", Perspectives: "/perspectives", "cat:Film": "/film", "cat:Editorial": "/editorial", "cat:Brand Identity": "/brand-identity", "cat:Installation": "/installation", "cat:Digital Worlds": "/digital-worlds" };
+  const TITLES = { Profile: "Di Fiorini", Direction: "Creative Direction · Di Fiorini", Research: "Research · Di Fiorini", Writing: "Writing · Di Fiorini", Perspectives: "Perspectives · Di Fiorini", "cat:Film": "Film · Di Fiorini", "cat:Editorial": "Editorial · Di Fiorini", "cat:Brand Identity": "Brand Identity · Di Fiorini", "cat:Installation": "Installation · Di Fiorini", "cat:Digital Worlds": "Digital Worlds · Di Fiorini" };
+  const fromPath = () => { const p = location.pathname.replace(/\/+$/, "") || "/"; if (/^\/writing\/[a-z0-9-]+$/.test(p)) return "Writing"; if (/^\/perspectives\/[a-z0-9-]+$/.test(p)) return "Perspectives"; return Object.keys(ROUTES).find(k => ROUTES[k] === p) || "Profile"; };
   const [page, setPageRaw] = useState(fromPath);
   const setPage = p => { setPageRaw(p); if (ROUTES[p] && location.pathname !== ROUTES[p]) history.pushState({ page: p }, "", ROUTES[p]); };
   useEffect(() => { const f = () => setPageRaw(fromPath()); window.addEventListener("popstate", f); return () => window.removeEventListener("popstate", f); }, []);
@@ -3120,6 +3137,7 @@ function App() {
         {page === "Direction" && <CreativeDirection onPdf={(url, label) => { setPdfUrl(url); setPdfLabel(label); }} />}
         {page === "Research" && <WritingResearch onPdf={(url, label) => { setPdfUrl(url); setPdfLabel(label); }} />}
         {page === "Writing" && <TextsEssays />}
+        {page === "Perspectives" && <Perspectives onNav={setPage} />}
         {page.startsWith("cat:") && <CategoryPage cat={page.slice(4)} onCat={c => { setPage(c === "All" ? "Direction" : "cat:" + c); window.scrollTo({ top: 0, behavior: "smooth" }); }} />}
         {page === "Contact" && <Contact />}
       </Transition></div>

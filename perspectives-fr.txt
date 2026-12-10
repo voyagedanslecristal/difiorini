@@ -1,0 +1,380 @@
+=== public-luxury
+rubric: heritage
+title: Le joyau, luxe public
+standfirst: Les plus grandes pierres ont longtemps appartenu à des sanctuaires et à des couronnes avant d'appartenir à des personnes. Le vol du Louvre a rappelé que cette propriété commune survit dans les esprits, et que les Maisons en ont aujourd'hui la charge.
+dek: Du trésor de Saint-Denis au vol du Louvre, la splendeur commune.
+
+Le dimanche 19 octobre 2025, au matin, huit joyaux de la Couronne ont quitté la galerie d'Apollon par une fenêtre, en quelques minutes, et un pays entier s'est senti dépouillé de parures qu'aucun de ses citoyens n'avait portées ni ne porterait jamais. L'émotion a dépassé de loin les quatre-vingt-huit millions d'euros de l'estimation rendue publique par le parquet, et elle mérite l'attention d'une industrie qui tient d'ordinaire le bijou pour l'objet privé par excellence, acquis pour une personne et porté sur un seul corps. Elle révèle que le joyau possède une seconde vie, publique celle-là, dont l'histoire remonte bien plus haut que celle de la place Vendôme, et qu'Emma Carenini invite à relire lorsqu'elle rappelle que le luxe fut longtemps pensé comme un bien commun, des thermes romains aux jardins royaux ouverts à la promenade.
+
+Pline l'Ancien rapporte, au livre XXXVII de son *Histoire naturelle*, que Pompée consacra au Capitole le cabinet de pierres gravées pris à Mithridate et que César, à son exemple, en dédia six dans le temple de Vénus Genitrix. Les gemmes arrachées à l'Orient entraient ainsi dans les sanctuaires, sous les yeux de la foule, et le prestige du donateur se mesurait à ce qu'il abandonnait au regard commun. Rome condamnait volontiers le luxe privé par ses lois somptuaires, alors qu'elle tenait pour une vertu civique la magnificence offerte à la cité.
+
+Le Moyen Âge chrétien a porté ce geste à son comble et l'a aussitôt mis en procès, à Saint-Denis, où l'abbé Suger, dans les années 1140, couvre l'autel d'or et de gemmes et fait monter en aigle de vermeil un vase antique de porphyre retrouvé au fond d'un coffre. Il justifie la dépense par un argument resté célèbre, selon lequel la contemplation des pierres conduit l'esprit des choses matérielles aux immatérielles, et répond ainsi, sans le nommer, à Bernard de Clairvaux, dont l'*Apologie* adressée vers 1125 à Guillaume de Saint-Thierry montrait une Église resplendissante dans ses murs et démunie dans ses pauvres. La grande querelle médiévale du luxe a donc des gemmes pour objet, et les deux adversaires s'accordent sur un point que notre époque a perdu de vue, puisque la splendeur qu'ils se disputent s'adresse à quiconque franchit le seuil de l'abbatiale, au pèlerin comme au roi. L'aigle de Suger a d'ailleurs longtemps voisiné avec les diamants de la Couronne, sous les voûtes de cette même galerie d'Apollon.
+
+La monarchie française a donné à cette propriété commune sa forme juridique lorsque François Ier, en 1530, a déclaré inaliénables huit joyaux, soustraits dès lors au patrimoine du roi pour entrer dans celui de la Couronne, dont le souverain devenait le simple usager. La République a d'abord mal compris cet héritage, au point de disperser aux enchères, en mai 1887, l'essentiel des diamants de la Couronne afin d'ôter aux prétendants les insignes de leur cause. Les neuf vacations tenues au Louvre même rapportèrent un peu moins de sept millions de francs, dont Tiffany fut le premier acheteur. L'État ne conserva que quelques pièces jugées utiles à l'histoire ou à la minéralogie, parmi lesquelles le Régent, et un siècle lui fut nécessaire pour se raviser, puisque plusieurs des parures volées en 2025 avaient été rachetées une à une par le musée à partir des années 1980, comme on rachète un bien de famille imprudemment vendu.
+
+Les Maisons occupent aujourd'hui une part de la place laissée vacante, à commencer par Cartier, dont la Collection, constituée à partir de 1983, voyage de musée en musée depuis sa première rétrospective au Petit Palais en 1989. L'exposition que le Victoria and Albert Museum lui a consacrée en 2025 a affiché complet des mois durant, devant un public dont l'immense majorité n'acquerra jamais une pièce de haute joaillerie, et L'École des Arts Joailliers, que soutient Van Cleef & Arpels, ouvre gratuitement ses expositions parisiennes à tous. Ces visiteurs refont le geste des pèlerins de Saint-Denis, puisqu'ils viennent prendre leur part d'une splendeur qui ne leur appartient pas en propre, et leur admiration entre pour beaucoup dans l'économie joaillière. Le prix que consentent quelques acquéreurs repose sur le désir de tous ceux qui regardent, de sorte qu'une pierre soustraite à tous les regards perd une part de ce qui la rend désirable.
+
+Cette fonction publique importe d'autant plus que le luxe traverse une crise de légitimité, nourrie par des hausses de prix répétées qui ont éloigné une partie de sa clientèle, au point que le cabinet Bain estimait dès 2024 à une cinquantaine de millions le nombre d'acheteurs perdus en deux ans. Une industrie dont les objets s'éloignent du plus grand nombre a tout intérêt à demeurer présente à tous autrement que par ses vitrines, et l'exposition patrimoniale lui rend cette présence commune que les thermes et les jardins assuraient au luxe d'autrefois.
+
+Il en découle pour les Maisons une responsabilité plus large que le mécénat, car leur patrimoine prend son sens lorsqu'il circule, prêté aux musées et documenté pour les chercheurs. Les collections publiques, qui n'ont ni leurs moyens ni leurs ateliers, gagneraient à trouver en elles des alliées pour protéger ce qu'elles montrent. La galerie d'Apollon a rouvert le 22 juillet 2026 sans ses vitrines, alors que les huit joyaux demeurent introuvables, et ce vide enseigne ce que les pierres y faisaient : elles donnaient à chacun le sentiment d'hériter. Le luxe le plus sûr de sa valeur demeure celui que tous peuvent regarder.
+
+refs:
+- Pline l'Ancien, *Histoire naturelle*, XXXVII, 11.
+- Suger, *Œuvres*, t. I, Paris, 1996.
+- Bernard de Clairvaux, *Apologie à Guillaume de Saint-Thierry*, XII, 28.
+- Erwin Panofsky, *Abbot Suger on the Abbey Church of St.-Denis and Its Art Treasures*, Princeton, 1946.
+- Bernard Morel, *Les Joyaux de la Couronne de France*, Anvers, 1988.
+- Emma Carenini, *Une autre histoire du luxe*, Paris, 2026.
+- Bain & Company et Altagamma, *Luxury Goods Worldwide Market Study*, novembre 2024.
+
+=== art-deco-india
+rubric: heritage
+title: Ce que l'Art déco doit à l'Inde
+standfirst: Le débat sur l'appropriation culturelle gagne à quitter les principes pour un dossier précis. Les commandes passées par les princes indiens aux joailliers parisiens des années 1920 offrent un critère plus fin que l'opposition de l'emprunt et du pillage, celui de la réciprocité.
+dek: Patiala, Cartier et le critère de la réciprocité.
+
+Le 2 mai 2022, sur les marches du Metropolitan Museum, une jeune vidéaste californienne portait un tour de cou de diamants prêté par Cartier, vestige du collier de cérémonie que le maharajah de Patiala avait commandé rue de la Paix dans les années 1920, et les réseaux sociaux indiens ont aussitôt parlé de bijou volé. L'accusation méconnaissait l'histoire de la pièce, alors que le malaise qu'elle exprimait touchait juste, et l'épisode montre combien le débat sur l'appropriation culturelle s'égare lorsqu'il raisonne par principes. Le dossier des commandes princières permet d'en juger sur pièces.
+
+Jacques Cartier, le cadet des trois frères, qui dirigeait la succursale de Londres, embarque pour l'Inde à l'automne 1911 afin d'assister au durbar de Delhi, où George V doit être proclamé empereur. Il emporte des bijoux à vendre et découvre que les princes attendent de Paris un tout autre service, puisqu'ils veulent voir leurs propres pierres, héritées de trésors parfois séculaires, remontées sur platine dans le goût du jour. Il revient avec des commandes, avec des émeraudes gravées et des rubis taillés en feuilles, toute une grammaire de la couleur et du volume que l'Europe du diamant blanc ignorait.
+
+La commande de Patiala donne la mesure de cet échange lorsque le maharajah Bhupinder Singh fait porter rue de la Paix, en 1925, des coffres entiers de pierres de son trésor, dont Cartier tire en trois ans une parure d'apparat. Le grand collier achevé en 1928 compte cinq rangs de chaînes de platine et 2 930 diamants, pour près de mille carats, autour du De Beers, un diamant jaune de 234,65 carats. Cette pierre, sortie de terre à Kimberley en 1888, avait été montrée à Paris lors de l'Exposition universelle de 1889 avant d'entrer dans le trésor de Patiala, et revenait donc rue de la Paix pour y recevoir sa monture. Le prince fixait le programme et fournissait la matière, l'atelier parisien apportait le dessin et la technique du platine.
+
+Paris a reçu en retour bien davantage que des honoraires, à commencer par les pierres gravées mogholes et par l'accord du rubis, de l'émeraude et du saphir, que le goût européen tenait jusque-là pour criard et que la Maison ne baptisera « Tutti Frutti » que dans les années 1970. Le collier Hindou commandé par Daisy Fellowes en 1936 en marque l'aboutissement, et les aigrettes des années 1910 descendent en droite ligne des ornements de turban. Boucheron reçoit à son tour le maharajah de Patiala place Vendôme, en 1928, avec des cassettes dont la Maison tirera cent quarante-neuf parures, et la palette entière de ce que nous appelons l'Art déco joaillier porte la marque de ce commerce.
+
+L'histoire de cette parure fournit un critère que les notions d'emprunt et de pillage ne donnent pas, celui de la réciprocité, qui se vérifie à deux signes : la partie d'où vient la forme a eu l'initiative de l'échange, et elle en a retiré de quoi enrichir son propre répertoire. À Patiala, les deux conditions sont remplies, puisque le prince commande et que la joaillerie de cour indienne adopte à son tour le platine et le serti à jour venus de Paris. Elles ne le sont pas pour le Koh-i-Noor, cédé à la Couronne britannique par le traité de Lahore en 1849 et retaillé à Londres trois ans plus tard, exemple d'une pierre qui change de mains sous la contrainte et y perd jusqu'à sa forme.
+
+La suite de l'histoire explique pourtant le malaise de 2022, car le collier disparaît du trésor de Patiala vers 1948, au lendemain de l'Indépendance, et le De Beers reparaît seul dans une vente genevoise en 1982. En 1998, un représentant de Cartier retrouve chez un marchand londonien la carcasse de platine dépouillée de ses grandes pierres, que la Maison rachète et restaure avec des pierres de substitution. Le tour de cou porté à New York appartient donc à son fabricant, qui l'a sauvé de la fonte, et il demeure aux yeux du Pendjab le reste d'un trésor princier exhibé loin des siens.
+
+La réciprocité se joue aussi dans le récit, et une Maison qui tire de ses archives indiennes une part de son style doit nommer le prince au même rang que le dessinateur et montrer ces pièces en Inde aussi volontiers qu'à Londres ou à Paris. L'Art déco doit à l'Inde ses couleurs comme l'Inde princière doit à Paris la lumière du platine. Une dette croisée de cette sorte s'honore en la racontant entière.
+
+refs:
+- Hans Nadelhoffer, *Cartier*, Paris, 1984.
+- Judy Rudoe, *Cartier 1900-1939*, Londres, 1997.
+- Katherine Prior et John Adamson, *Bijoux de maharadjas*, Paris, 2000.
+- Amin Jaffer (dir.), *Beyond Extravagance. A Royal Collection of Gems and Jewels*, New York, 2013.
+- Francesca Cartier Brickell, *The Cartiers*, New York, 2019.
+
+=== archive
+rubric: heritage
+title: L'archive, matière première
+standfirst: Le patrimoine des Maisons passe pour un héritage reçu, alors qu'il résulte d'une construction récente, menée pièce à pièce dans les salles de ventes. Une Maison choisit le passé dont elle hérite, et ce choix engage sa création.
+dek: Une Maison choisit le passé dont elle hérite.
+
+À Genève, en 1973, Cartier se porte acquéreur aux enchères d'une pendule mystérieuse à portique sortie de ses ateliers un demi-siècle plus tôt, et rachète ainsi pour la première fois l'une de ses propres créations. Dix ans passent avant que la Maison ne décide, en 1983, de constituer une collection représentative de toute sa production, qu'elle montre au Petit Palais en 1989 et qui dépasse aujourd'hui trois mille pièces. Fondée en 1847, elle ne possède donc son propre passé que depuis une quarantaine d'années. Auparavant, un joaillier conservait des dessins et des registres, soit la mémoire de son travail, tandis que les bijoux eux-mêmes partaient chez les clients, où beaucoup finissaient démontés ou fondus.
+
+La date de 1983 offre une coïncidence instructive, puisque paraît cette année-là à Cambridge *The Invention of Tradition*, où Eric Hobsbawm et Terence Ranger montrent que nombre de traditions réputées immémoriales, du tartan des clans écossais au cérémonial de la monarchie britannique, ont été assemblées au XIXe siècle. Le rapprochement laisse intacte l'authenticité des pièces, bien sorties des ateliers aux dates indiquées, et il éclaire l'opération par laquelle on les choisit et on les nomme. Le terme « Tutti Frutti » date des années 1970 et désigne des bijoux créés un demi-siècle plus tôt, de même que l'expression « Art déco » s'impose dans les années 1960 pour qualifier un style que ses contemporains appelaient moderne. Le patrimoine reçoit ses noms après coup.
+
+Le moment de cette construction se comprend par l'état des Maisons à la fin des années 1970, lorsque Cartier vient de réunir ses trois branches, longtemps séparées, et diffuse depuis 1973, sous le nom de Must, des objets accessibles à une clientèle élargie. Une Maison qui s'ouvre au grand nombre a besoin d'un récit de hauteur et d'unité, et le patrimoine lui sert de contrepoids. Les grands noms de la place Vendôme ont suivi dans les deux décennies suivantes, chacun se dotant d'un département d'archives et d'un budget d'acquisition.
+
+Le marché de l'art en a été transformé, car les Maisons comptent désormais parmi les premiers enchérisseurs sur leurs propres pièces anciennes. Lors de la dispersion des bijoux de la duchesse de Windsor, à Genève, en avril 1987, Cartier rachète notamment la panthère de 1949 juchée sur un saphir cabochon de plus de cent cinquante carats. Une pièce ainsi rachetée entre dans les expositions et dans les catalogues, ce qui rehausse la cote des pièces comparables restées en mains privées et, par ricochet, le prestige des créations nouvelles. La signature vaut prime en salle des ventes parce qu'une institution veille sur elle.
+
+L'archive nourrit enfin la création, au point que certaines collections de haute joaillerie procèdent chaque année d'un dossier d'archives, comme la série *Histoire de style* de Boucheron, qui a repris en 2022 la commande du maharajah de Patiala. Le procédé a sa pente, celle de l'autocitation, et une Maison qui se cite sans cesse finit par se pasticher. L'archive se montre féconde lorsqu'elle transmet un principe de dessin ou de construction, et stérile lorsqu'elle ne livre que des motifs à reproduire.
+
+Hériter revient donc à choisir, et chaque acquisition engage une décision stratégique sur les ancêtres que l'on se donne. Cartier a retenu l'Inde et la panthère, quand d'autres filiations dormaient dans ses registres. Les archives ont aussi leurs silences, au premier rang desquels les ateliers et les dessinateurs, dont les noms n'apparaissent presque jamais. Charles Jacqueau, qui dessina pour Cartier une large part du répertoire des années 1910 à 1930, n'est sorti de l'ombre qu'avec la donation de ses dessins au Petit Palais en 1998. Le prochain chantier du patrimoine concerne ces mains, et les Maisons qui dépensent chaque année en salle des ventes de quoi écrire leur passé gagneraient à y inscrire ceux qui l'ont fait.
+
+refs:
+- Eric Hobsbawm et Terence Ranger (dir.), *The Invention of Tradition*, Cambridge, 1983.
+- Hans Nadelhoffer, *Cartier*, Paris, 1984.
+- Sotheby's, *The Jewels of the Duchess of Windsor*, Genève, 1987.
+- Judy Rudoe, *Cartier 1900-1939*, Londres, 1997.
+- Cartier, [chronologie de la Maison](https://timeline.cartier.com/en), entrées 1973, 1983 et 1989.
+
+=== lab-grown
+rubric: diamonds
+title: Le diamant de synthèse, nouvelle querelle du luxe
+standfirst: Accessibilité contre rareté, progrès contre corruption du goût : les arguments échangés autour de la pierre de laboratoire rejouent ceux de Voltaire et de Rousseau sur le superflu. La querelle se dénouera comme la première, par un partage des usages.
+dek: Voltaire et Rousseau au chevet de la pierre de laboratoire.
+
+À la fin de l'année 2026, un diamant de synthèse d'un carat s'affiche autour de cinq cents dollars chez les détaillants américains, quand la pierre naturelle de même grade en vaut plusieurs milliers. Les prix de gros ont perdu neuf dixièmes de leur valeur depuis 2018, selon l'estimation que De Beers a donnée en mai 2025 en annonçant la fermeture de Lightbox, la marque de pierres de laboratoire que le groupe avait lui-même lancée sept ans plus tôt à huit cents dollars le carat. Plus de la moitié des bagues de fiançailles vendues aux États-Unis portent désormais une pierre de synthèse, d'après l'enquête annuelle du site The Knot. Une industrie entière se demande ce que vaut un diamant lorsque le carbone cristallisé ne coûte presque plus rien, et la question est plus vieille de deux siècles et demi qu'elle ne le croit.
+
+La querelle du luxe, qui occupe tout le XVIIIe siècle, oppose deux camps dont on retrouve aujourd'hui les arguments presque mot pour mot. Voltaire donne au premier sa formule dans *Le Mondain*, en 1736, « Le superflu, chose très nécessaire », après que Mandeville et Melon en ont fourni les raisons économiques : le luxe fait travailler les artisans et polit les mœurs. Rousseau lui répond en 1750, dans le *Discours sur les sciences et les arts*, que le luxe dissout la vertu et creuse l'inégalité, et qu'un peuple s'amollit à mesure qu'il se pare.
+
+Les promoteurs de la pierre de laboratoire parlent la langue de Voltaire lorsqu'ils vantent un éclat jadis réservé à quelques-uns et mis par l'ingéniosité technique à la portée du grand nombre. La surprise vient de la répartition des rôles moraux, car l'argument de vertu, qui servait hier aux adversaires du luxe, sert aujourd'hui au produit industriel, présenté comme propre et sans mine. Les défenseurs de la pierre naturelle répondent par le Botswana, dont le diamant a financé les écoles et les hôpitaux, et par l'énergie que consomment les réacteurs, au point que la Federal Trade Commission a mis en garde plusieurs vendeurs américains, en 2019, contre des allégations écologiques sans preuve. Chacun des deux camps emprunte ainsi à Rousseau l'opposition de la nature et de l'artifice, le premier pour dénoncer la mine, le second pour dénoncer l'usine.
+
+La chimie ne départage personne, puisque les deux pierres présentent le même réseau de carbone et que seul un laboratoire les distingue. Elles diffèrent par l'origine et par l'âge, l'une ayant grandi en quelques semaines dans un réacteur, l'autre s'étant formée voici plus d'un milliard d'années à cent cinquante kilomètres sous terre. L'écart de prix, qui va de un à huit environ pour un carat et se creuse bien au-delà pour les grosses pierres, mesure donc à nu ce que le marché consent à payer pour une provenance. Le diamant naturel rejoint ainsi le régime des pierres de couleur, où l'origine fait depuis longtemps une part du prix.
+
+La première querelle s'est achevée sans vainqueur, par une distinction que Hume formule en 1752 lorsqu'il sépare le luxe innocent du luxe vicieux, et la seconde prend le même chemin. Depuis le 1er octobre 2025, le Gemological Institute of America ne décrit plus les pierres de laboratoire selon l'échelle de couleur et de pureté qu'il avait créée pour les diamants naturels, et les range en deux classes, « Premium » et « Standard ». La France maintient de son côté, par un décret de 2002 que Bercy a refusé de modifier, le seul qualificatif de « synthétique », à l'exclusion de toute mention de culture. Le vocabulaire entérine un partage des usages, la pierre de synthèse allant à la parure, où elle libère la taille et le dessin, tandis que la pierre naturelle garde le rite et la transmission. Les perles ont connu ce partage il y a un siècle, lorsque la perle de culture a pris le marché du grand nombre et laissé à la perle fine le rang de rareté de collection.
+
+Les Maisons en tireront deux conséquences, dont la première touche aux preuves, puisqu'une pierre vendue pour son origine doit pouvoir l'établir et que la traçabilité devient la condition du prix. La seconde touche à la création, car quelques horlogers emploient déjà le diamant de laboratoire pour des formes que la nature ne livre pas, à l'image de la couronne taillée d'un seul bloc que TAG Heuer a montrée en 2022 sur sa Carrera Plasma. La querelle s'éteindra lorsque chacune des deux pierres aura trouvé son désir, celui de briller pour l'une, celui de durer et de venir de loin pour l'autre.
+
+refs:
+- Voltaire, *Le Mondain*, 1736.
+- Jean-Jacques Rousseau, *Discours sur les sciences et les arts*, 1750.
+- David Hume, « Of Luxury », *Political Discourses*, Édimbourg, 1752.
+- Emma Carenini, *Une autre histoire du luxe*, Paris, 2026.
+- Décret n° 2002-65 du 14 janvier 2002 relatif au commerce des pierres gemmes et des perles, article 4.
+- Gemological Institute of America, [communiqué du 2 juin 2025](https://www.gia.edu/gia-news-press/new-descriptive-terminology-for-laboratory-grown-diamonds).
+- Rapaport, [« De Beers to Close Lightbox Lab-Grown Diamond Brand »](https://rapaport.com/news/de-beers-to-close-lightbox-lab-grown-diamond-brand/), mai 2025.
+
+=== forever
+rubric: diamonds
+title: Éternel, vraiment ?
+standfirst: Le diamant brûle et la perle se dessèche. L'éternité des gemmes tient à une chaîne de soins et de transmissions que le plus célèbre slogan du siècle dernier a su faire oublier.
+dek: L'éternité des gemmes tient à ceux qui les gardent.
+
+En 1772, Lavoisier et ses confrères de l'Académie des sciences soumettent des diamants au feu d'un fourneau, puis au foyer d'une grande lentille ardente dressée dans le jardin de l'Infante, au pied du Louvre, et les regardent disparaître. Un joaillier nommé Maillard, persuadé que la pierre résiste à tout, avait obtenu que l'on enferme les siennes à l'abri de l'air, où elles sortirent intactes du brasier, et l'expérience établit que le diamant brûle, pourvu qu'on lui donne de l'air. Vingt-cinq ans plus tard, l'Anglais Smithson Tennant démontre qu'il se compose de carbone pur, comme le charbon. L'*adamas* des Grecs, l'indomptable, appartient donc à la famille des combustibles.
+
+Les autres gemmes se montrent plus fragiles encore, à commencer par la perle, matière organique qui contient un peu d'eau, se ternit lorsqu'on cesse de la porter et craint les parfums comme la sueur. L'émeraude doit une part de sa limpidité à l'huile dont on emplit ses fissures et qui finit par s'évaporer, et le diamant lui-même, la plus dure des matières naturelles, se fend d'un coup sec porté dans le sens de son clivage. Aucune pierre ne dure seule.
+
+L'histoire du Régent montre ce qui dure en réalité, puisque ce diamant trouvé en Inde vers 1698 et acquis par Philippe d'Orléans en 1717 a changé de monture à chaque règne. Il orne la couronne du sacre de Louis XV en 1722, la garde de l'épée du Premier consul, la couronne de Charles X en 1825, puis le diadème à la grecque de l'impératrice Eugénie. Volé en 1792 et retrouvé l'année suivante, il a été mis en gage sous le Directoire pour financer les armées, avant d'être épargné par la vente de 1887 comme par les voleurs de 2025. Toutes ses montures ont péri et la pierre demeure, parce qu'à chaque génération quelqu'un l'a jugée digne d'être gardée et remontée.
+
+En 1947, Frances Gerety, rédactrice à l'agence N. W. Ayer de Philadelphie, écrit pour De Beers quatre mots, *A Diamond Is Forever*, que ses collègues accueillent sans enthousiasme et que la revue *Advertising Age* sacrera slogan du siècle en 1999. Une fiancée américaine sur dix recevait une bague de diamant en 1939, et huit sur dix en 1990. La phrase convertit une propriété physique, la dureté, en promesse de durée, et décourage au passage la revente, puisqu'une pierre éternelle ne se remet pas sur le marché.
+
+Le slogan dit pourtant plus vrai qu'on ne le croit, à condition d'entendre que l'éternité désigne ici une pratique. Un rang de perles se renfile tous les deux ou trois ans et une pierre se remonte pour une petite-fille, de sorte que la durée du bijou tient à une suite de gestes dont les Maisons assurent une part dans leurs ateliers de restauration et dans leurs archives. L'après-vente, que les organigrammes relèguent au rang de service, constitue en vérité le lieu où le *forever* s'accomplit, et il prend d'autant plus de prix que le laboratoire sait désormais produire la matière à volonté.
+
+L'éternité que promet la pierre répond à la brièveté de ceux qui la portent, et le slogan doit sa force à cette vérité qu'il tait. Éternel se dit de ce qu'une suite de mains a choisi de ne pas laisser périr.
+
+refs:
+- Antoine Lavoisier, « Premier mémoire sur la destruction du diamant par le feu », *Mémoires de l'Académie royale des sciences*, 1772.
+- Smithson Tennant, « On the Nature of the Diamond », *Philosophical Transactions of the Royal Society*, vol. 87, 1797.
+- Bernard Morel, *Les Joyaux de la Couronne de France*, Anvers, 1988.
+- Edward Jay Epstein, « Have You Ever Tried to Sell a Diamond? », *The Atlantic*, février 1982.
+- Bain & Company, *The Global Diamond Industry*, 2011.
+
+=== inclusion
+rubric: diamonds
+title: L'inclusion, éloge du défaut
+standfirst: Le métier a longtemps noté la pureté des pierres tout en gardant ses circuits dans l'ombre. Les inclusions, que le vocabulaire marchand range parmi les défauts, sont devenues la preuve d'origine que le marché réclame.
+dek: Le défaut devenu preuve d'origine.
+
+Le vocabulaire du négoce range parmi les défauts tout ce qu'une pierre contient d'étranger à elle-même, et l'échelle de pureté que le Gemological Institute of America a fixée en 1953 descend par degrés du diamant sans défaut au diamant « inclus ». Les lapidaires français parlent de givres et de crapauds, et chaque accident visible à la loupe retire quelque chose au prix. Une seule gemme échappe à cette sévérité, l'émeraude, dont les inclusions portent le nom de jardin, comme si le métier avait pressenti qu'un défaut pouvait aussi composer un paysage.
+
+Eduard Gübelin, gemmologue de Lucerne, a donné à cette intuition la rigueur d'une science en photographiant au microscope, dès les années 1940, l'intérieur de milliers de pierres, et en montrant que chaque gisement y laisse sa signature. L'émeraude de Colombie présente des cavités à trois phases, où une bulle de gaz et un cristal de sel flottent dans un liquide, quand le rubis de Birmanie se reconnaît à ses fines aiguilles de rutile, que le métier appelle la soie. Le grenat démantoïde de l'Oural doit même une part de sa valeur aux fibres en queue de cheval qui attestent son origine. L'inclusion devient acte de naissance, et preuve de nature par surcroît, puisque le rubis de synthèse se trahit par ses bulles et ses stries courbes et qu'une pierre trop limpide éveille désormais le soupçon.
+
+Le diamant pousse cette logique à son terme, car les minéraux qu'il a emprisonnés en cristallisant sont les seuls échantillons intacts que nous possédions des profondeurs de la Terre. Les grenats inclus dans des diamants d'Afrique du Sud ont permis en 1984 de dater ces pierres de plus de trois milliards d'années, et un grain de ringwoodite découvert en 2014 dans un diamant brésilien a révélé la présence d'eau à plus de cinq cents kilomètres de profondeur. Cette pierre brune, sans valeur marchande, avait coûté une vingtaine de dollars aux chercheurs.
+
+Le métier, qui exigeait des pierres une transparence qu'il ne s'appliquait pas, se voit aujourd'hui retourner la demande. Le processus de Kimberley certifie depuis 2003 l'origine des diamants bruts, mais sa garantie se perd à la taille, où les lots se mélangent. Les sanctions décidées par le G7 contre les diamants russes ont changé l'échelle du problème, et l'Union européenne exige depuis le 1er janvier 2026 une preuve documentée d'origine pour tout diamant taillé d'un demi-carat ou plus qui entre sur son territoire. La traçabilité, longtemps tenue pour un argument de communication, relève désormais du droit douanier.
+
+La réponse technique passe par ce que le commerce appelait défaut, puisque l'origine d'une pierre de couleur se lit dans ses inclusions et dans ses éléments traces. Le laboratoire Gübelin propose même depuis 2017 de marquer les émeraudes à la mine au moyen de particules invisibles, porteuses d'un code, qui se logent dans leurs fissures. Le diamant, trop pur chimiquement pour livrer seul sa provenance, doit s'en remettre à une chaîne de documents, ce qui explique l'essor des registres numériques.
+
+Les Maisons peuvent en tirer une règle de conduite, qui consiste à traiter leurs filières comme le gemmologue traite une pierre. Le rapport d'un laboratoire comporte un schéma où chaque inclusion est reportée à sa place, sans rien dissimuler, et la valeur de la pierre s'établit sur cette carte. Un rapport d'approvisionnement qui situerait avec la même franchise les zones encore opaques d'une filière inspirerait davantage confiance qu'une déclaration de pureté. Le défaut reconnu fait foi.
+
+refs:
+- Eduard J. Gübelin, *Inclusions as a Means of Gemstone Identification*, Los Angeles, 1953.
+- Stephen H. Richardson et al., « Origin of diamonds in old enriched mantle », *Nature*, vol. 310, 1984.
+- Eduard J. Gübelin et John I. Koivula, *Photoatlas of Inclusions in Gemstones*, Zurich, 1986.
+- D. Graham Pearson et al., « Hydrous mantle transition zone indicated by ringwoodite included within diamond », *Nature*, vol. 507, 2014.
+- Commission européenne, [questions et réponses sur les sanctions visant les diamants russes](https://finance.ec.europa.eu/system/files/2023-12/faqs-sanctions-russia-diamonds_en.pdf).
+
+=== trust
+rubric: markets
+title: La confiance, monnaie des pierres
+standfirst: Du rubis de synthèse à la perle de culture, chaque invention a d'abord paru ruiner les pierres, puis s'est bornée à déplacer la confiance, de la parole du marchand vers le rapport du laboratoire. Elle se déplace aujourd'hui vers le registre.
+dek: De la parole du marchand au rapport du laboratoire.
+
+En 1917, Pierre Cartier obtient l'hôtel particulier du financier Morton Plant, à l'angle de la Cinquième Avenue et de la 52e Rue, en échange de cent dollars et d'un collier de cent vingt-huit perles fines à double rang, estimé un million de dollars, dont Maisie Plant s'était éprise. En janvier 1957, après la mort de sa propriétaire, le collier passe en vente publique à New York et n'atteint pas deux cent mille dollars. L'immeuble abrite toujours la Maison, et sa valeur n'a cessé de croître, tandis que les perles ont perdu plus des quatre cinquièmes de leur prix. Entre ces deux dates, la perle de culture est arrivée sur le marché, et cette parabole de la valeur raconte en vérité l'histoire d'une confiance.
+
+Les premières perles rondes de Mikimoto parviennent en 1921 à Londres, où un journal crie à la fraude, puis à Paris, où les négociants, maîtres d'un commerce dont la ville était alors la capitale, portent l'affaire en justice. Les experts, parmi lesquels le zoologiste Louis Boutan, concluent que la perle japonaise présente la même substance que la perle fine, et la justice française tranche en mai 1924 que ces perles sont bien des perles, à charge pour le vendeur d'en déclarer la culture. L'œil du marchand ne suffit plus à distinguer les deux, et sa parole, sur laquelle reposait tout le négoce, perd du même coup son autorité.
+
+La réponse du métier tient en une institution nouvelle, le laboratoire, que la chambre de commerce de Londres ouvre en 1925 pour examiner les perles et que la chambre syndicale parisienne crée à son tour en 1929. Le Gemological Institute of America naît à Los Angeles deux ans plus tard. Le rubis de synthèse de Verneuil, annoncé en 1902, avait déjà contraint les négociants à s'équiper d'instruments, et le scénario se répète à l'identique, une invention rendant l'œil insuffisant jusqu'à ce qu'un appareil prenne le relais et que la confiance passe de la personne au document. La valeur survit au déplacement, puisque la perle de culture a ouvert un marché de masse et que la perle fine, devenue rareté, a retrouvé depuis les années 2000 des prix de collection.
+
+Le certificat devient alors une monnaie, car depuis que le Gemological Institute of America a codifié la gradation du diamant dans les années 1950 et que Martin Rapaport publie, à partir de 1978, une cote indexée sur ces grades, un diamant se négocie sur papier. Cette monnaie connaît ses taux de change, les rapports des laboratoires réputés indulgents valant moins que les autres, et elle a ses faux-monnayeurs. Un second déplacement s'opère sous nos yeux, du rapport sur la pierre vers le rapport sur son parcours, depuis le processus de Kimberley, en 2003, jusqu'aux registres numériques où chaque pierre reçoit une identité dès la mine.
+
+Chaque choc enseigne que l'invention laisse la valeur intacte et la redistribue entre ce qui se fabrique et ce qui s'atteste, et que tout déplacement de la confiance crée un nouveau gardien, laboratoire hier, registre demain, avec ses faiblesses propres. La question de savoir qui garde les gardiens ramène alors aux Maisons, institutions de confiance plus anciennes que tous les laboratoires. Une pièce signée vaut en salle des ventes un multiple de la même pièce anonyme, parce que la signature engage un nom et des archives.
+
+Les Maisons auraient tort de sous-traiter entièrement cette confiance aux certificateurs, car garantir à vie et délivrer des extraits d'archives relèvent du même métier que sertir. Les pierres n'ont jamais eu d'autre monnaie que la confiance, et chaque génération frappe la sienne.
+
+refs:
+- Auguste Verneuil, « Mémoire sur la reproduction artificielle du rubis par fusion », *Annales de chimie et de physique*, 1904.
+- Louis Boutan, *La Perle*, Paris, 1925.
+- Francesca Cartier Brickell, *The Cartiers*, New York, 2019.
+- Kjell Ericson, [« Judging the Perle Japonaise »](https://muse.jhu.edu/article/819771), *Technology and Culture*, vol. 62, n° 4, 2021.
+
+=== rarity
+rubric: markets
+title: La rareté après la rareté
+standfirst: Les économistes ont fait du diamant leur paradoxe fondateur, et les gemmologues savent distinguer deux raretés, celle du gisement et celle que le négoce organise. Le laboratoire abolit l'une et l'autre pour le diamant blanc et reporte la valeur sur l'origine.
+dek: Du gisement au comptoir, la rareté change de gardien.
+
+Adam Smith ouvre en 1776 l'un des problèmes les plus célèbres de l'économie lorsqu'il observe que rien n'est plus utile que l'eau, qui ne s'échange contre presque rien, alors qu'un diamant, dépourvu de presque toute valeur d'usage, s'obtient contre une grande quantité d'autres biens. Ses successeurs ont résolu le paradoxe par la rareté, et le diamant est resté depuis l'exemple d'école de la valeur. Le mot recouvre pourtant deux réalités que les gemmologues ne confondent pas.
+
+La première tient au gisement, et le Cachemire en donne le modèle depuis qu'un glissement de terrain, vers 1881, a mis au jour dans une haute vallée du Zanskar des saphirs d'un bleu velouté que le maharajah fit aussitôt garder par ses soldats. La poche principale était épuisée en 1887, si bien qu'un siècle et demi de ventes aux enchères vit sur six années d'extraction. La mine d'Argyle, en Australie-Occidentale, a fourni plus de neuf diamants roses sur dix entre 1983 et sa fermeture en novembre 2020, et la tanzanite ne provient que de quelques kilomètres carrés au pied du Kilimandjaro. Personne ne décide de cette rareté, qui relève du fait géologique.
+
+La seconde s'organise, comme le montre l'histoire du diamant depuis que les découvertes sud-africaines des années 1870 ont menacé de le rendre commun. Cecil Rhodes regroupe les mines au sein de De Beers en 1888, puis Ernest Oppenheimer confie dans les années 1930 la vente de l'essentiel du brut mondial à un comptoir unique, qui stocke dans les mauvaises années et écoule dans les bonnes. Le système a tenu jusqu'au tournant du siècle, et le prix du diamant fut pendant cent ans une décision autant qu'un fait de nature. Cette rareté-là suppose un gardien de l'écluse.
+
+Le laboratoire abolit les deux à la fois pour le diamant blanc, puisqu'il rend l'offre illimitée et qu'aucun comptoir ne règle le débit des réacteurs, dont la production se vend désormais au prix de revient. Restent rares l'origine et l'âge, que nul procédé ne fabrique, ainsi que les grandes pierres et les couleurs que la nature livre au compte-gouttes. Le marché des pierres de couleur paie l'origine depuis des décennies, un saphir du Cachemire valant plusieurs fois un saphir de Ceylan de même apparence dès lors qu'un laboratoire atteste sa provenance. Le diamant naturel entre à son tour dans ce régime, et son avenir ressemble au présent du saphir.
+
+Les Maisons le savent, qui se disputent les pierres que personne d'autre ne pourra offrir. Graff a payé cinquante-trois millions de dollars en 2017 le Lesedi La Rona, brut de 1 109 carats sorti d'une mine du Botswana, et Louis Vuitton a acquis en 2020 le Sewelô, de 1 758 carats. La rareté d'édition, celle des séries limitées et numérotées, pèse peu en regard, car l'or et les petites pierres se reproduisent à volonté. Les seules raretés que la concurrence ne peut imiter tiennent aux pierres d'exception et aux mains capables de les mettre en œuvre.
+
+La rareté change donc de gardien, car un vendeur unique l'a tenue pendant un siècle et des preuves la tiendront demain, certificats d'origine et registres de provenance. Les Maisons qui détiendront ces preuves tiendront le prix.
+
+refs:
+- Adam Smith, *Recherches sur la nature et les causes de la richesse des nations*, 1776, livre I, chap. IV.
+- Edward Jay Epstein, *The Diamond Invention*, Londres, 1982.
+- Karin Hofmeester, « Les diamants, de la mine à la bague », *Le Mouvement social*, n° 241, 2012.
+- Richard W. Hughes, *Ruby & Sapphire. A Gemologist's Guide*, Bangkok, 2017.
+- Rio Tinto, annonce de la fermeture de la mine d'Argyle, novembre 2020.
+
+=== gold
+rubric: markets
+title: L'or ne meurt jamais
+standfirst: La joaillerie pratique l'économie circulaire depuis l'Antiquité, puisque l'or se refond sans perte et que les pierres changent de taille comme de monture. Cette vieille habitude donne sa profondeur au discours sur l'or recyclé et en marque aussi les limites.
+dek: Le métal se refond, les formes meurent à sa place.
+
+Tout l'or extrait depuis les origines tiendrait dans un cube de vingt-deux mètres de côté, soit quelque deux cent vingt mille tonnes à la fin de 2025 selon le Conseil mondial de l'or, dont près de la moitié sous forme de bijoux. Presque rien n'en a été perdu, car ce métal ne s'oxyde pas et vaut trop cher pour qu'on le jette, de sorte que l'alliance achetée aujourd'hui peut contenir des atomes d'un aureus romain ou d'un ornement inca. L'or est la seule matière que l'espèce n'ait jamais mise au rebut.
+
+Cette permanence du métal a pour prix la mort des formes, comme le rappellent les lingots que les conquistadors tirèrent en 1533 de la rançon d'Atahualpa, où disparut l'orfèvrerie d'un empire. Chaque génération a refondu les bijoux de la précédente pour s'en faire de nouveaux, si bien que les parures anciennes parvenues jusqu'à nous sortent presque toutes de tombes ou de trésors enfouis. L'or ne garde aucun souvenir de ce qu'il fut.
+
+Les pierres gardent davantage de mémoire et la paient en poids, à l'exemple du Koh-i-Noor, retaillé à Londres en 1852 pour satisfaire le goût européen de l'éclat, qui passe alors de 186 à 105 carats. Le grand diamant bleu que Tavernier vend à Louis XIV pèse environ 115 carats et n'en compte plus que 69 après la taille de 1673. Volé au Garde-Meuble en 1792, il reparaît à Londres vingt ans plus tard, ramené à 45 carats, sous le nom de Hope, et la filiation n'a été établie avec certitude qu'en 2007, lorsque François Farges a retrouvé au Muséum le moulage en plomb de la pierre royale. Une gemme se lit comme un palimpseste.
+
+Le discours contemporain sur l'or recyclé s'inscrit dans cette longue habitude, que la hausse des cours rend plus vive encore, puisque le recyclage a fourni 1 404 tonnes en 2025, soit un peu plus du quart de l'offre mondiale, l'année même où l'once franchissait pour la première fois les quatre mille dollars. Pandora s'approvisionne exclusivement en or et en argent recyclés depuis 2024, et Prada a fait de l'or recyclé certifié l'argument de sa ligne de joaillerie lancée en 2022.
+
+La critique est venue des acteurs mêmes de la filière responsable, dans une lettre ouverte d'avril 2024 intitulée « Old jewellery is not waste! », où l'Alliance pour une mine responsable fait valoir que l'or, jamais jeté, a toujours été refondu, de sorte que le qualifier de recyclé ne retire pas un gramme à l'extraction, dont le volume reste stable autour de 3 600 tonnes par an. Elle propose de parler d'or retraité, et rappelle que les circuits de l'or de récupération peuvent servir à blanchir un métal fraîchement extrait dans de mauvaises conditions. Le choix du tout-recyclé prive en outre de débouchés les mineurs artisanaux, que seule la demande d'acheteurs exigeants peut tirer vers de meilleures pratiques. Chopard a pris l'autre voie en 2018, en associant à l'or issu de filières certifiées un or artisanal tracé jusqu'à la mine.
+
+La circularité de l'or relève donc du constat, et sa vertu se joue dans la traçabilité du métal neuf comme dans le sort fait aux formes. Chaque flambée des cours envoie au creuset des bijoux anciens que personne ne refera, et les Maisons qui rachètent et restaurent leurs propres pièces exercent contre la fonte un office de conservation. La tradition du bijou transformable, diadème qui devient collier ou clip qui se dédouble, offre un autre modèle de circularité, celui de l'usage. L'or ne meurt jamais parce que les formes meurent à sa place, et il revient aux Maisons de décider ce qui, d'un bijou, mérite d'échapper au creuset.
+
+refs:
+- François Farges et al., « The French Blue and the Hope: New Data from the Discovery of a Historical Lead Cast », *Gems & Gemology*, vol. 45, n° 1, 2009.
+- William Dalrymple et Anita Anand, *Koh-i-Noor*, Londres, 2017.
+- Alliance for Responsible Mining, [« Old jewellery is not waste! »](https://www.responsiblemines.org/wp-content/uploads/2024/04/Open-letter-to-ISO_LBMA_RJC_RMI_13APR24-2.pdf), lettre ouverte, avril 2024.
+- World Gold Council, [« Above-ground stock »](https://www.gold.org/goldhub/data/how-much-gold) et *Gold Demand Trends*, bilan de l'année 2025.
+
+=== icon
+rubric: maisons
+title: Naissance d'une icône
+standfirst: On dit volontiers d'une icône qu'elle « advient », ce qui dispense d'expliquer comment. La Tank et le bracelet Love partagent pourtant des propriétés qui se laissent décrire, suivies de décennies d'édition patiente.
+dek: Six montres en 1919, un siècle de patience.
+
+En 1917, Louis Cartier dessine une montre rectangulaire dont les deux flancs se prolongent pour tenir le bracelet, à la manière des chenilles d'un char Renault vu du dessus, et la Maison n'en fabrique que six exemplaires lorsqu'elle la met en vente en novembre 1919. En 1969, à New York, Aldo Cipullo conçoit pour Cartier un jonc d'or ovale en deux moitiés que l'on visse au poignet à l'aide d'un petit tournevis, et dont la légende veut qu'on ne pût l'acheter que pour l'offrir. Aucun de ces deux objets ne s'est imposé du jour au lendemain, la Tank étant restée pendant des décennies une montre de production confidentielle. Leur fortune s'explique, et les raisons en sont assez constantes pour former une grammaire.
+
+La première propriété tient à une géométrie que l'on peut tracer de mémoire, en quelques traits, et reconnaître d'un bout à l'autre d'une pièce, un rectangle entre deux barres pour la Tank, un ovale ponctué de têtes de vis pour le Love. Le quadrilobe de l'Alhambra, chez Van Cleef & Arpels, obéit depuis 1968 à la même règle. La deuxième consiste à faire entrer dans la joaillerie une forme venue d'ailleurs, engin de guerre ou quincaillerie d'atelier, à laquelle Cipullo ajoutera un clou en 1971, et ce déplacement donne à l'objet une étrangeté qui se retient.
+
+La troisième propriété relève du geste, puisque le Love se ferme par la main d'un autre, tournevis en main, et que cette petite cérémonie accomplit l'engagement qu'elle signifie. La Tank se remonte et les trois anneaux de la Trinity roulent sur le doigt, chaque icône ayant ainsi sa manière d'être touchée. La quatrième, enfin, réside dans une simplicité assez ferme pour supporter la variation, comme le montrent la Tank Cintrée de 1921, la Louis Cartier de 1922, la Must de 1977 ou la Française de 1996, qui déclinent le même dessin sans l'entamer.
+
+Le mot lui-même mérite d'être pris au sérieux, car l'icône byzantine tire sa valeur de la fidélité à un prototype et de la répétition d'un canon, devant lequel le peintre s'efface, au point que la tradition tenait les plus vénérées pour des images non faites de main d'homme. L'icône joaillière fonctionne de même : les premiers bracelets Love portaient la signature de Cipullo, qui en a disparu depuis, et l'objet semble avoir toujours existé. Le discours qui la dit advenue entretient cet effacement, alors qu'elle résulte d'un dessin daté et d'un travail d'édition.
+
+L'édition fait le reste, par la constance d'une présence au catalogue et par la qualité de ceux qui adoptent l'objet. Andy Warhol portait une Tank qu'il se flattait de ne jamais remonter, ce qui revenait à dire que la montre valait par sa forme seule. Le rôle du marketing ressemble ici à celui d'un éditeur, qui règle le rythme des rééditions et refuse les variantes qui brouilleraient le texte.
+
+Cette rente a son revers, car quelques lignes portent aujourd'hui l'essentiel des ventes des grandes Maisons, et l'omniprésence use le désir autant qu'elle nourrit la contrefaçon. La question décisive porte sur les icônes de 2050, que l'on ne fera pas naître en exigeant de chaque lancement qu'il en soit une dès la première saison. Six montres en 1919 : une icône réclame un dessin que l'on trace de mémoire et une Maison assez patiente pour le répéter pendant un siècle.
+
+refs:
+- Franco Cologni, *Cartier. La montre Tank*, Paris, 1998.
+- Hans Belting, *Image et culte. Une histoire de l'image avant l'époque de l'art*, Paris, 1998.
+- Francesca Cartier Brickell, *The Cartiers*, New York, 2019.
+- Vivienne Becker, *Cipullo. Making Jewelry Modern*, New York, 2020.
+
+=== hand
+rubric: maisons
+title: La main qui sait
+standfirst: La ressource la plus rare de la haute joaillerie tient dans des gestes qu'aucun manuel ne contient. La croissance du secteur a désormais pour borne le nombre de mains formées.
+dek: La croissance a pour borne le nombre de mains formées.
+
+Lorsque Diderot annonce l'*Encyclopédie*, en 1750, il raconte avoir parcouru les ateliers pour interroger les artisans et avoue sa surprise : « À peine, entre mille, en trouve-t-on une douzaine en état de s'exprimer avec quelque clarté sur les instruments qu'ils emploient et sur les ouvrages qu'ils fabriquent. » Le savoir de la main ne passe pas dans les mots, et les planches que l'ouvrage consacrera au metteur en œuvre montrent des outils rangés sur un établi et laissent hors champ le geste qui les anime. Deux siècles et demi plus tard, la haute joaillerie bute sur le même obstacle, qui commande désormais sa croissance.
+
+Le serti mystérieux en fournit la démonstration depuis le 2 décembre 1933, date à laquelle Van Cleef & Arpels dépose le brevet d'un procédé mis au point par l'atelier Langlois, où chaque pierre, creusée d'une rainure, glisse sur un rail d'or de sorte qu'aucun métal ne paraît en surface. La taille d'une seule pierre peut demander huit heures et un clip en réclame environ trois cents, pour une poignée d'artisans capables de l'exécuter. Le brevet appartient depuis longtemps au domaine public, où chacun peut le lire, et presque personne ne sait le réaliser. Le secret loge dans les mains, mieux gardé que par le droit.
+
+La glyptique, art de graver et de sculpter les pierres dures, montre à quoi tient la survie d'un tel savoir depuis que Cartier a intégré en 2010 l'atelier de Philippe Nicolas, l'un des derniers maîtres d'art de la discipline, à charge pour lui de former des élèves. Émilie Marques, entrée en apprentissage auprès de lui à dix-sept ans, lui a succédé en 2022 à la tête d'une équipe de cinq artisanes. Le titre de maître d'art, créé par le ministère de la Culture en 1994 sur le modèle des trésors nationaux vivants du Japon, oblige son détenteur à transmettre à un élève, ce qui revient à reconnaître officiellement que ces savoirs ne voyagent que d'un corps à un autre.
+
+La joaillerie connaît la plus forte croissance du luxe, que l'étude de Bain et d'Altagamma situe entre huit et dix pour cent en 2026 dans un marché par ailleurs étale, et les Maisons bâtissent en conséquence. Bulgari a inauguré en 2025, à Valenza, une manufacture de trente-trois mille mètres carrés, passée de 370 salariés en 2017 à 1 100, où la Maison entend recruter cinq cents artisans de plus d'ici 2029 et qu'elle a dotée d'une école. LVMH recense plus de trente métiers en tension parmi ses 280 métiers d'excellence, dont celui de joaillier. Des murs se construisent en deux ans, quand une main de haute joaillerie en demande une dizaine, de sorte que la capacité réelle d'une Maison se mesure au nombre de maîtres capables d'enseigner.
+
+Il en découle d'abord que la transmission constitue un investissement, à compter comme tel, puisqu'un maître qui forme produit moins et qu'aucun tableau de bord trimestriel ne récompense ce ralentissement. Il en découle ensuite une question de reconnaissance, car des métiers dont dépend la croissance d'un secteur entier restent anonymes derrière la signature de la Maison. La conception assistée par ordinateur et l'impression des cires soulagent la série, sans remplacer en haute joaillerie la main qui corrige ce que le fichier n'avait pas prévu.
+
+La transmission qui compte va de la main ancienne à la main jeune et demande des années côte à côte, ce que ne remplace aucun programme. Un atelier se mesure au nombre d'années de geste qu'il rassemble, et ce capital, que nul bilan n'inscrit, décide de tout ce qu'une Maison pourra promettre.
+
+refs:
+- Denis Diderot, *Prospectus de l'Encyclopédie*, Paris, 1750.
+- Richard Sennett, *Ce que sait la main. La culture de l'artisanat*, Paris, 2010.
+- Van Cleef & Arpels, [« Le Serti Mystérieux, une signature virtuose »](https://www.vancleefarpels.com/mc/fr/the-maison/articles/the-mystery-set--a-jewelry-making-feat.html).
+- Cartier, [« Métiers d'art »](https://www.cartier.com/en-ca/la-maison/culture-and-commitments/metiers-dart-1).
+- LVMH, [« Bvlgari dévoile la plus grande manufacture de joaillerie au monde à Valenza »](https://www.lvmh.com/fr/les-actualites-lvmh/bvlgari-devoile-la-plus-grande-manufacture-de-joaillerie-au-monde-a-valenza), 7 mai 2025.
+
+=== time
+rubric: maisons
+title: Le temps des pierres, le temps des Maisons
+standfirst: Un diamant compte plus d'un milliard d'années et un bijou traverse plusieurs générations, alors qu'une Maison cotée rend des comptes chaque semestre. La stratégie joaillière consiste à accorder ces horloges.
+dek: Accorder le milliard d'années et le semestre.
+
+Les diamants que l'on sertit aujourd'hui ont cristallisé il y a un à trois milliards d'années, à plus de cent cinquante kilomètres sous la surface, où ils ont attendu qu'une éruption les remonte, ce qu'elle fit en quelques heures à peine selon les géologues. Les rubis de Mogok sont nés du soulèvement de l'Himalaya, voici quelques dizaines de millions d'années, et une perle demande deux ou trois ans à l'huître qui la porte. Chaque gemme contient ainsi une durée, et la joaillerie travaille une matière dont l'unité de compte dépasse de très loin celle de toute autre industrie.
+
+Le bijou possède à son tour une longévité sans équivalent parmi les objets de luxe, puisqu'il s'achète pour un événement et se transmet de génération en génération, sans obsolescence et réparable à l'infini. Une bague de fiançailles peut être portée soixante ans avant de passer à une petite-fille. L'horizon du client se compte donc en décennies, et celui de sa famille en siècles.
+
+L'entreprise vit sur une troisième horloge, celle des résultats semestriels et des ventes trimestrielles, à laquelle s'est ajoutée la cadence de la mode. L'arrivée des couturiers en joaillerie, Chanel en 1993 puis Dior en 1998, a transplanté place Vendôme le calendrier des collections, et la haute joaillerie, jadis présentée une fois l'an, se décline désormais en chapitres successifs. Hartmut Rosa a décrit cette accélération comme le trait dominant de la modernité, où chaque gain de vitesse resserre l'étau qu'il prétendait desserrer.
+
+Les trois horloges se heurtent en des points précis, à commencer par le stock de pierres, puisque l'assemblage d'une suite de gemmes appairées peut demander des années et immobilise un capital que la logique trimestrielle supporte mal. La formation d'une main réclame une décennie, comme la naissance d'une icône. Les hausses de prix répétées, enfin, améliorent la marge d'un exercice et entament une confiance qui s'était bâtie sur plusieurs générations, ce dont témoignent les dizaines de millions de clients que le luxe a perdus depuis 2022.
+
+La question de savoir s'il faut aller plus vite ou plus lentement appelle donc une distribution des tempos, où la vitesse convient au service, délai d'une réparation ou réponse à un client, et la lenteur à ce qui fait la valeur, les pierres et les mains. La résistance de la joaillerie dans un marché étale, où elle progresse de huit à dix pour cent en 2026 selon Bain et Altagamma, récompense précisément ces actifs lents. Les Maisons familiales ou contrôlées de longue main tiennent mieux la longue horloge, et les groupes cotés gagneraient à se donner des indicateurs à sa mesure, tels que l'ancienneté des relations de clientèle ou les années de formation réunies dans un atelier.
+
+La pierre a patienté plus d'un milliard d'années avant une remontée de quelques heures, et cette leçon de tempo vaut pour ceux qui la sertissent, auxquels elle enseigne la très longue préparation qui autorise le geste prompt.
+
+refs:
+- Hartmut Rosa, *Accélération. Une critique sociale du temps*, Paris, 2010.
+- Steven B. Shirey et James E. Shigley, « Recent Advances in Understanding the Geology of Diamonds », *Gems & Gemology*, vol. 49, n° 4, 2013.
+- Bain & Company et Altagamma, *Luxury Goods Worldwide Market Study*, novembre 2026 ([compte rendu de WWD](https://wwd.com/business-news/business-features/bain-altagamma-global-luxury-market-long-term-growth-1239425122/)).
+
+=== virtues
+rubric: clients
+title: Les vertus des pierres
+standfirst: Avant de désigner une qualité morale, le mot « vertu » nommait le pouvoir d'une pierre. Des lapidaires médiévaux aux talismans de la place Vendôme, cette fonction n'a jamais quitté le bijou, et les Maisons auraient tort de l'abandonner aux marchands de cristaux.
+dek: Des lapidaires médiévaux aux talismans de la place Vendôme.
+
+Le latin *virtus* désigne d'abord une force agissante, et le Moyen Âge parle des vertus des herbes et des pierres comme nous parlons des propriétés d'un médicament. À la fin du XIe siècle, Marbode, futur évêque de Rennes, compose en hexamètres un *Livre des pierres* qui décrit soixante gemmes et leurs pouvoirs, où l'améthyste préserve de l'ivresse, comme le veut son nom grec, tandis que le diamant, l'*adamas* indomptable, chasse les terreurs de la nuit et les poisons. Traduit en français dès le siècle suivant et copié jusqu'à la Renaissance, le poème compte parmi les textes les plus diffusés de son temps, avec plus d'une centaine de manuscrits conservés.
+
+Le lapidaire forme un système, où chaque pierre possède un caractère et répond à une planète. Les douze gemmes du pectoral d'Aaron et celles des fondations de la Jérusalem céleste en fournissent la trame, que les clercs rapprochent des douze signes et des douze mois. La pierre agit par contact, portée sur la peau, et le bijou sert de véhicule à une efficacité que personne ne songe alors à séparer de sa beauté.
+
+Les Lumières ont moqué ces croyances, et la chimie a rangé les gemmes selon leur composition, sans que la fonction disparaisse pour autant. Elle passe au XIXe siècle dans le bijou de sentiment, où Nitot compose pour l'impératrice Marie-Louise des bracelets dont les pierres, lues par leurs initiales, épellent des prénoms et des dates. En 1912, l'association des joailliers américains arrête à Kansas City la liste officielle des pierres de naissance, et George Frederick Kunz, le gemmologue de Tiffany, publie l'année suivante *The Curious Lore of Precious Stones*, somme érudite des anciennes vertus. Le commerce fixe l'usage au moment même où le savant en recueille la tradition, et la liste a depuis été retouchée au gré des gisements, la tanzanite y entrant en 2002.
+
+Les Maisons n'ont jamais cessé de vendre des talismans, sans toujours le dire, à l'exemple de l'Alhambra, née en 1968 du goût de Jacques Arpels pour les trèfles à quatre feuilles, qu'il cueillait dans son jardin pour les offrir à ses collaborateurs. Cartier lance en 2014 une ligne qui s'appelle Amulette, et De Beers nomme Talisman, dès 2005, une collection de diamants bruts. Ces lignes de prix accessible, faites pour être portées chaque jour, pèsent lourd dans les volumes de plusieurs Maisons, dont l'assise économique repose ainsi sur une fonction que leur discours laisse dans l'implicite.
+
+La même demande nourrit, hors des Maisons, le commerce florissant de la lithothérapie, où des cristaux se vendent avec des promesses de guérison. La Direction générale de la concurrence relève dans ses enquêtes sur les bijoux des allégations de bien-être prêtées aux pierres, à côté de dénominations fantaisistes. Ce marché prospère sur un besoin réel, celui de demander à un objet une protection ou une chance, et il y répond avec des pierres douteuses et un savoir improvisé. Les Maisons disposent de tout ce qui lui manque, des gemmes véritables et la tradition authentique des lapidaires, qu'elles peuvent raconter comme une histoire, sans jamais la donner pour une promesse.
+
+Prendre les vertus au sérieux revient à reconnaître que le client achète ce qu'une pierre fait pour lui autant que ce qu'elle est. L'industrie moderne a perfectionné la mesure de l'être, poids, couleur, pureté, taille, et laissé en friche la culture du pouvoir, qui touche pourtant à la naissance, au mois, au signe, au passage. Le certificat dit ce qu'une pierre est, et le client demande encore ce qu'elle peut.
+
+refs:
+- Marbode de Rennes, *Poème des pierres précieuses*, trad. Pierre Monat, Grenoble, 1996.
+- Léopold Pannier, *Les Lapidaires français du Moyen Âge*, Paris, 1882.
+- George Frederick Kunz, *The Curious Lore of Precious Stones*, Philadelphie, 1913.
+- Joan Evans, *Magical Jewels of the Middle Ages and the Renaissance*, Oxford, 1922.
+- DGCCRF, [enquête sur la qualité et la conformité des bijoux comportant des pierres](https://www.economie.gouv.fr/dgccrf/laction-de-la-dgccrf/les-enquetes/qualite-et-conformite-des-bijoux-comportant-des-pierres).
+
+=== self-purchase
+rubric: clients
+title: S'offrir un bijou
+standfirst: Le bijou s'est longtemps reçu, en dot ou en gage d'amour. L'achat pour soi, que le marché croit avoir inventé vers 2003, renoue avec une fonction plus ancienne que le présent amoureux, celle d'un bien que les femmes possédaient en propre.
+dek: L'achat pour soi renoue avec un bien que les femmes possédaient.
+
+En 2003, De Beers et l'agence J. Walter Thompson lancent aux États-Unis la campagne de la bague de main droite, dont le texte oppose la main gauche, qui dit « nous », à la main droite, qui dit « moi », et invite les femmes du monde entier à lever cette dernière. Les détaillants constatent aussitôt la hausse de leurs ventes, et le *Diamond Insight Report* de 2017 établit qu'un tiers des bijoux en diamant portés par les Américaines, hors fiançailles, ont été achetés par elles-mêmes, contre moins d'un quart en 2005. Le marché présente depuis cet achat pour soi comme une nouveauté et comme une émancipation.
+
+L'histoire raconte autre chose, car le bijou a constitué pendant des siècles le bien propre des femmes. Les contrats de mariage de l'Ancien Régime réservaient à l'épouse ses « bagues et joyaux », qu'elle reprenait avant tout partage, et le droit hindou nomme *stridhan* la fortune personnelle de la femme, faite pour l'essentiel de ses parures. Celles qui ne pouvaient posséder ni terre ni charge détenaient là un capital portatif, qui suivait leur corps et qu'elles pouvaient engager en cas de malheur. Le bijou se recevait, certes, mais il appartenait à celle qui le portait, et cette fonction patrimoniale précède de loin le présent d'amour.
+
+Le XXe siècle a recouvert ce fond d'un récit unique lorsque la bague de fiançailles en diamant, que recevait une Américaine sur dix en 1939 et huit sur dix en 1990, a fait du bijou la preuve d'un sentiment et de l'homme son acheteur naturel. Eva Illouz a montré comment la romance et la marchandise se sont engendrées l'une l'autre au cours de cette période, et la joaillerie en offre l'exemple le plus pur. La campagne de 2003 prolonge ce récit en le transposant, l'amour de soi y prenant la place de l'amour de l'autre.
+
+Les causes du changement sont pourtant d'un autre ordre, puisque les mariages se font plus tard à mesure que les revenus féminins progressent, et que les trois quarts des Américaines interrogées pour De Beers déclarent ne pas avoir besoin d'un conjoint pour se sentir accomplies. Les occasions d'achat se déplacent vers une promotion ou un diplôme, et jusque vers la séparation, comme l'ont montré en 2024 les bagues de divorce, où la pierre des fiançailles est remontée pour celle qui la garde. Le dessin suit, avec des pièces faites pour être portées chaque jour et accumulées au fil des années.
+
+Les Maisons gagneraient à élargir leur récit au-delà de l'amour, vers ce que le bijou a toujours signifié d'autre, un patrimoine et une souveraineté. La cliente qui achète pour elle-même pose aussi des questions que l'amoureux n'osait pas poser, sur la qualité des pierres et sur la valeur de revente, et le discours du *forever*, conçu pour écarter ces questions, la laisse sans réponse. La transparence sur la valeur devient ici une condition de la vente, de même que les services de transformation qui permettent à un bijou de changer de sens sans changer de pierre.
+
+S'offrir un bijou revient à se doter soi-même, et ce geste, que la publicité habille d'amour-propre, retrouve le sens le plus ancien de la parure féminine, celui d'un bien à soi que l'on porte sur soi.
+
+refs:
+- Eva Illouz, *Consuming the Romantic Utopia. Love and the Cultural Contradictions of Capitalism*, Berkeley, 1997.
+- Diana Scarisbrick, *Rings. Jewelry of Power, Love and Loyalty*, Londres, 2007.
+- Bain & Company, *The Global Diamond Industry*, 2011.
+- Rachelle Bergstein, *Brilliance and Fire. A Biography of Diamonds*, New York, 2016.
+- De Beers Group, *The Diamond Insight Report*, 2017 ([compte rendu de JCK](https://www.jckonline.com/editorial-article/female-self-purchases-of-diamonds-hit-record-levels-de-beers-says/)).
+
+=== purpose
+rubric: clients
+title: À quoi sert un bijou ?
+standfirst: Trente-trois coquillages percés, vieux d'au moins cent quarante-deux mille ans, précèdent de très loin toute image peinte et toute écriture. Ce que la parure faisait alors éclaire ce que vendent encore les Maisons.
+dek: Trente-trois coquillages, cent quarante-deux mille ans.
+quote: Un bijou sert à tenir ensemble les vivants, et les vivants avec leurs morts.
+
+Dans la grotte de Bizmoune, près d'Essaouira, l'équipe d'Abdeljalil Bouzouggar a mis au jour trente-trois petits coquillages marins de l'espèce *Tritia gibbosula*, percés et polis par le frottement d'un lien, où subsistent des traces d'ocre rouge, que la datation publiée en 2021 fait remonter à cent quarante-deux mille ans au moins. Ces perles, les plus anciennes parures connues, précèdent de cent mille ans les peintures de Chauvet et de plus encore l'invention de l'écriture. La même espèce de coquillage se retrouve, percée de la même façon, à Taforalt et jusqu'au Levant, sur des dizaines de millénaires, comme si une convention s'était transmise d'un groupe à l'autre à travers tout le nord de l'Afrique.
+
+Étrangers aux nécessités de la survie, ces objets relèvent pour les préhistoriens Steven Kuhn et Mary Stiner d'une technique d'information, faite de signes durables et standardisés, lisibles à distance par des inconnus. La perle dit à celui qui ne vous connaît pas à quel groupe vous appartenez et quel rang vous y tenez, et elle apparaît au moment où les populations deviennent assez nombreuses pour se rencontrer. La parure s'adresse d'emblée à l'autre.
+
+Elle s'adresse aussi aux morts, comme le montrent les sépultures de Sungir, en Russie, où reposent depuis quelque trente-quatre mille ans un homme et deux enfants couverts de milliers de perles d'ivoire de mammouth, dont chacune a demandé près d'une heure de travail. Une communauté de chasseurs a donc retiré aux vivants des milliers d'heures pour les donner à ceux qui partaient. Le bijou servait déjà à lier, et à lier jusque par-delà la mort.
+
+J'appelle *Homo adornatus* l'hypothèse que ces faits autorisent, selon laquelle la parure constitue le premier art symbolique de l'espèce et la matrice de ceux qui ont suivi. Le grec en garde la trace dans le mot *kosmos*, qui désigne à la fois l'ordre du monde et l'ornement, de même que le verbe *kosmein* signifie ranger aussi bien que parer. Les hommes ont ordonné des perles sur leur corps bien avant de nommer l'ordre du ciel, et ils ont donné à l'univers le nom du geste qu'ils connaissaient déjà.
+
+La fonction n'a pas changé, puisqu'un bijou important s'achète presque toujours pour un passage, au sens que l'ethnologue Arnold Van Gennep a donné à ce mot en 1909, qu'il s'agisse d'une naissance, d'une union, d'une majorité ou d'un deuil. L'objet demeure quand la cérémonie s'achève, et il en porte la mémoire d'une génération à l'autre. L'achat pour soi lui-même marque un seuil franchi.
+
+Les Maisons vendent donc des rites avant de vendre des objets, et leur organisation gagnerait à s'en souvenir. Les outils de gestion traitent le bijou en produit, avec ses collections et ses rotations de stock, alors que le client vit en boutique une cérémonie dont l'écrin et la gravure sont les gestes. Une Maison ordonnée selon les rites se demanderait pour chaque pièce quel passage elle accompagne et qui en héritera. La constance des rites explique aussi la résistance de la joaillerie aux crises, car les naissances et les deuils ignorent la conjoncture.
+
+Des mains ont enfilé des coquillages cent mille ans avant de peindre des grottes, et la préhistoire répond sans hésiter à la question de savoir à quoi sert un bijou : il sert à tenir ensemble les vivants, et les vivants avec leurs morts.
+
+refs:
+- Arnold Van Gennep, *Les Rites de passage*, Paris, 1909.
+- Steven L. Kuhn et Mary C. Stiner, « Body Ornamentation as Information Technology », dans *Rethinking the Human Revolution*, Cambridge, 2007.
+- Francesco d'Errico et al., « Additional evidence on the use of personal ornaments in the Middle Paleolithic of North Africa », *Proceedings of the National Academy of Sciences*, vol. 106, n° 38, 2009.
+- Erik Trinkaus et al., *The People of Sunghir*, Oxford, 2014.
+- El Mehdi Sehasseh et al., « Early Middle Stone Age personal ornaments from Bizmoune Cave, Essaouira, Morocco », *Science Advances*, vol. 7, n° 39, 2021.
