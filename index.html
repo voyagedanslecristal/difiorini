@@ -392,6 +392,24 @@
     .key-list li.key-gap{margin-top:22px;}
     .key-list li.key-gap::before{display:none;}
     .key-list li,.key-group-t{text-shadow:0 1px 6px rgba(0,0,0,0.55);}
+    .ab2-bar{position:sticky;top:var(--navh,96px);z-index:5;margin:0 -56px;padding:14px 56px 0;background:rgba(250,248,245,.5);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);}
+    .ab2-tabs{position:relative;display:flex;justify-content:space-between;border-bottom:1px solid rgba(44,38,34,.2);}
+    .ab2-tabs button{background:none;border:0;padding:0 0 11px;font-family:'Outfit',sans-serif;font-size:10px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#958d84!important;cursor:pointer;transition:color .4s;white-space:nowrap;}
+    .ab2-tabs button.on{color:#2c2622!important;}
+    .ab2-ind{height:1.5px;background:#2c2622;margin-top:-1px;width:40px;transition:transform .5s cubic-bezier(.4,0,.2,1),width .5s cubic-bezier(.4,0,.2,1);}
+    .ab2-sec{padding:44px 0 30px;}
+    .ab2-sec h3{font-family:'EB Garamond',serif;font-style:italic;font-weight:400;font-size:34px;line-height:1.15;letter-spacing:.01em;text-align:center;margin:0 0 12px;color:#2c2622;}
+    .light-card p.ab2-kw,p.ab2-kw{font-family:'EB Garamond',serif;font-style:italic;font-size:16.5px;letter-spacing:.02em;color:#58504a!important;line-height:1.7;text-align:center;margin:0 auto 6px;max-width:440px;}
+    .ab2-kw i{font-style:normal;color:#aaa29a;margin:0 5px;} .ab2-kw span{white-space:nowrap;}
+    .ab2-eye{display:flex;justify-content:center;margin:0 0 20px;} .ab2-eye .eye-btn{padding:2px 0;}
+    .light-card p.ab2-lead,p.ab2-lead{font-family:'EB Garamond',serif;font-size:21px;line-height:1.5;color:#2c2622!important;margin:0 0 18px;}
+    .light-card p.ab2-body,p.ab2-body{font-family:'Outfit',sans-serif;font-size:14.5px;line-height:1.8;font-weight:300;color:#58504a!important;margin:0 0 13px;}
+    .ab2-more{max-height:54px;overflow:hidden;transition:max-height .8s ease;-webkit-mask-image:linear-gradient(#000 15%,transparent);mask-image:linear-gradient(#000 15%,transparent);}
+    .ab2-sec.o .ab2-more{max-height:1400px;-webkit-mask-image:none;mask-image:none;}
+    .ab2-cont{display:flex;align-items:center;gap:14px;width:100%;background:none;border:0;padding:0;margin-top:10px;cursor:pointer;font-family:'EB Garamond',serif;font-style:italic;font-size:16.5px;letter-spacing:.02em;color:#2c2622!important;}
+    .ab2-cont:before,.ab2-cont:after{content:"";flex:1;height:1px;background:rgba(44,38,34,.3);}
+    .ab2-orn{text-align:center;font-size:12px;color:#8a8279;padding-top:4px;}
+    @media (max-width:760px){ .ab2-bar{margin:0 -22px;padding:12px 22px 0;} .ab2-tabs button{font-size:8.5px;letter-spacing:.18em;} .ab2-sec{padding:36px 0 26px;} .ab2-sec h3{font-size:29px;} .light-card p.ab2-kw,p.ab2-kw{font-size:15px;} .ab2-kw i{margin:0 3px;} .light-card p.ab2-lead,p.ab2-lead{font-size:19px;} .light-card p.ab2-body,p.ab2-body{font-size:13.5px;line-height:1.75;} .ab2-cont{font-size:15.5px;} }
     .eye-btn{background:none;border:none;padding:2px 0 2px 10px;color:#58504a!important;opacity:.7;transition:opacity .3s ease,transform .3s ease;display:flex;align-items:center;}
     .eye-btn:hover{opacity:1;transform:scale(1.08);}
     .anim-pop{max-width:520px;padding:52px 24px 24px;background:linear-gradient(115deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0.06) 22%,rgba(255,255,255,0) 34%),rgba(12,15,22,0.78)!important;backdrop-filter:blur(8px) saturate(1.2)!important;-webkit-backdrop-filter:blur(8px) saturate(1.2)!important;}
@@ -1027,6 +1045,9 @@ const I18N = { fr: {
 "Research, Critical Analysis & Dialogues": "Recherche, analyse critique et dialogues",
 "A critical cartography where artificial intelligence, ecological urgency, post-human imaginaries, and technological acceleration are approached as interconnected expressions of a broader cultural shift — technological futures understood as cultural and ethical landscapes shaped as much by imagination and myth as by code and computation.": "Une cartographie critique où l'intelligence artificielle, l'urgence écologique, les imaginaires post-humains et l'accélération technologique sont abordés comme les expressions liées d'une mutation culturelle plus vaste : des futurs technologiques entendus comme des paysages culturels et éthiques, façonnés par l'imaginaire et le mythe autant que par le code et le calcul.",
 "Read more": "Lire la suite",
+"Continue reading": "Lire la suite",
+"Foundation": "Fondements",
+"Close": "Fermer",
 "Ukiyo-e: Art & Philosophy Conference": "Ukiyo-e : conférence artistique et philosophique",
 "Japonism Event with Cartier & Sorbonne University": "Événement sur le japonisme avec Cartier et Sorbonne Université",
 "Strategy, Creative Direction & Event Management": "Stratégie, direction créative et organisation de l'événement",
@@ -1345,6 +1366,9 @@ const I18N = { fr: {
 "Research, Critical Analysis & Dialogues": "Ricerca, analisi critica e dialoghi",
 "A critical cartography where artificial intelligence, ecological urgency, post-human imaginaries, and technological acceleration are approached as interconnected expressions of a broader cultural shift — technological futures understood as cultural and ethical landscapes shaped as much by imagination and myth as by code and computation.": "Una cartografia critica in cui intelligenza artificiale, urgenza ecologica, immaginari post-umani e accelerazione tecnologica sono affrontati come espressioni interconnesse di una più ampia mutazione culturale: futuri tecnologici intesi come paesaggi culturali ed etici, plasmati dall'immaginazione e dal mito quanto dal codice e dal calcolo.",
 "Read more": "Leggi di più",
+"Continue reading": "Continua a leggere",
+"Foundation": "Fondamenti",
+"Close": "Chiudi",
 "Ukiyo-e: Art & Philosophy Conference": "Ukiyo-e: conferenza di arte e filosofia",
 "Japonism Event with Cartier & Sorbonne University": "Evento sul giapponismo con Cartier e l'Università della Sorbona",
 "Strategy, Creative Direction & Event Management": "Strategia, direzione creativa e organizzazione dell'evento",
@@ -1658,6 +1682,9 @@ const I18N = { fr: {
 "Research, Critical Analysis & Dialogues": "研究、批判分析与对话",
 "A critical cartography where artificial intelligence, ecological urgency, post-human imaginaries, and technological acceleration are approached as interconnected expressions of a broader cultural shift — technological futures understood as cultural and ethical landscapes shaped as much by imagination and myth as by code and computation.": "一幅批判性的地图，将人工智能、生态紧迫性、后人类想象与技术加速视为更广泛文化转变的相互关联的表现。技术的未来被理解为文化与伦理的景观，它由想象与神话塑造，一如由代码与计算塑造。",
 "Read more": "阅读更多",
+"Continue reading": "继续阅读",
+"Foundation": "学养",
+"Close": "收起",
 "Ukiyo-e: Art & Philosophy Conference": "浮世绘：艺术与哲学讲座",
 "Japonism Event with Cartier & Sorbonne University": "与卡地亚及索邦大学合作的日本主义活动",
 "Strategy, Creative Direction & Event Management": "战略、创意指导与活动管理",
@@ -2025,6 +2052,39 @@ function AboutAnimModal({ title, onClose }) {
     </div>
   );
 }
+const AB_SHORT = ["Practice", "Foundation", "Strategy", "Independent"];
+function AboutSections({ sections, setAnim }) {
+  const tr = useT();
+  const [open, setOpen] = useState({});
+  const [cur, setCur] = useState(0);
+  const secs = React.useRef([]), tabs = React.useRef([]), ind = React.useRef(null), bar = React.useRef(null);
+  const off = () => { const n = document.querySelector('nav.glass-nav'); return (n ? n.getBoundingClientRect().bottom : 0) + (bar.current ? bar.current.offsetHeight : 0); };
+  useEffect(() => {
+    const on = () => { const o = off() + 60; let k = 0; secs.current.forEach((x, i) => { if (x && x.getBoundingClientRect().top <= o) k = i; }); setCur(k); };
+    window.addEventListener('scroll', on, { passive: true }); window.addEventListener('resize', on); on();
+    return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); };
+  }, []);
+  useEffect(() => { const b = tabs.current[cur]; if (b && ind.current) { ind.current.style.width = b.offsetWidth + 'px'; ind.current.style.transform = 'translateX(' + b.offsetLeft + 'px)'; } });
+  const go = i => { setOpen(o => ({ ...o, [i]: true })); const x = secs.current[i]; if (x) window.scrollTo({ top: x.getBoundingClientRect().top + window.scrollY - off() - 8, behavior: 'smooth' }); };
+  return (
+    <div className="ab2">
+      <div className="ab2-bar" ref={bar}><div className="ab2-tabs">{AB_SHORT.map((l, i) => <button key={l} ref={e => tabs.current[i] = e} className={cur === i ? "on" : ""} onClick={() => go(i)}>{tr(l)}</button>)}</div><div className="ab2-ind" ref={ind} /></div>
+      {sections.map(([title, text], i) => { const ps = tr(text).split('\n\n'); const w = (ABOUT_DECKS[title] || {}).words || []; return (
+        <React.Fragment key={i}>
+          {i > 0 && <div className="ab2-orn">◇</div>}
+          <section className={"ab2-sec" + (open[i] ? " o" : "")} ref={e => secs.current[i] = e}>
+            <h3>{tr(title)}</h3>
+            <p className="ab2-kw">{w.map((x, j) => <React.Fragment key={j}>{j > 0 && <>{" "}<i>·</i>{" "}</>}<span>{tr(x)}</span></React.Fragment>)}</p>
+            <div className="ab2-eye"><EyeButton onClick={() => setAnim(title)} /></div>
+            <p className="ab2-lead">{ps[0]}</p>
+            {ps.length > 1 && <><div className="ab2-more"><div>{ps.slice(1).map((para, j) => <p key={j} className="ab2-body">{para}</p>)}</div></div>
+            <button className="ab2-cont" onClick={() => setOpen(o => ({ ...o, [i]: !o[i] }))}><span>{tr(open[i] ? "Close" : "Continue reading")}</span></button></>}
+          </section>
+        </React.Fragment>); })}
+    </div>
+  );
+}
+
 function EyeButton({ onClick }) {
   return (
     <button className="eye-btn" onClick={onClick} aria-label="View">
@@ -2080,21 +2140,13 @@ function Profile() {
       {/* ZONE JOUR — texte long, apparaît dans le beige */}
       <div id="day-zone" className="content-card light-card" style={{ padding: "56px 56px 120px" }}>
         <div style={fa(r, 3)}>
-          <h2 style={{ fontFamily: "'EB Garamond',serif", fontSize: "44px", fontWeight: 400, fontStyle: "italic", color: "#2c2622", margin: "0 0 28px", letterSpacing: "0.02em" }}>{tr("About")}</h2>
-          <div style={{ width: "48px", height: "0.5px", background: "#c8bfb4", margin: "0 0 36px" }} />
-          {[
+          <h2 style={{ fontFamily: "'EB Garamond',serif", fontSize: "44px", fontWeight: 400, fontStyle: "italic", color: "#2c2622", margin: "0 0 18px", letterSpacing: "0.02em" }}>{tr("About")}</h2>
+          <AboutSections sections={[
             ["An Authorial Practice", "Laura-Rachel Dubos di Fiorini is a French-Italian, Paris-based creative and strategic director, art historian, writer, art critic, and visual artist whose work operates at the intersection of art history, jewellery, gemmology, mythology, philosophy, and sociology.\n\nAt the core of her professional activity lies her work for the executive leadership of major luxury Maisons. She operates at the level of strategic direction, developing high-level marketing and communication frameworks grounded in historical depth, cultural legitimacy, and intellectual coherence.\n\nHer practice articulates heritage, material knowledge, and symbolic systems into long-term narratives that shape vision, meaning, and projection, positioning marketing as a central vector of cultural construction within the Maison."],
             ["A Scholarly Foundation", "Educated in art and design at the historically renowned Bauhaus University, then in communication sciences and intercultural management in Lyon, she further specialised in the history and philosophy of art, as well as the history of jewellery and luxury markets, at Sotheby's Institute of Art and Christie's Education.\n\nShe has published art critiques in the Swiss press, offering reflections on contemporary events through the lens of major artworks, material culture, and philosophical thought, and is the author of an essay entitled The Art Island, sur le rite initiatique et la métamorphose engendrée par toute rencontre avec une œuvre d'art.\n\nHer practice spans high-level creative direction, visual creation, writing, and narrative strategy. Working at the crossroads of art and luxury, Laura-Rachel develops cultural and storytelling frameworks for major Maisons, including Cartier, Chopard, and De Beers. Her work is rooted in research-driven storytelling, where marketing is approached as a cultural discipline — one that transmits heritage, meaning, and imagination at the highest level of the luxury ecosystem."],
             ["Narrative Strategy", "An expert in storytelling as a tool of projection and desire, she conceives narratives designed to make audiences dream while remaining anchored in intellectual rigour and historical depth.\n\nThrough immersive experiences, films, open-world digital environments, and long-form narratives, she contributes to expanding how luxury articulates itself, extending the language of art into contemporary luxury culture."],
             ["An Independent Practice", "Alongside this strategic dimension, Laura-Rachel maintains an independent artistic practice as a writer and visual artist.\n\nHer work explores the tangible heritage of objects and the intangible heritage of narratives, engaging with themes of time, metamorphosis, cosmology, and the sublime.\n\nHer interdisciplinary approach draws on ancient myths, symbolic systems, and material history, translating complex cultural structures into visual and textual forms."],
-          ].map(([title, text], i) => (
-            <div key={i} style={{ margin: i < 3 ? "0 0 40px" : "0" }}>
-              <p style={{ fontFamily: "'Outfit',sans-serif", fontSize: "10px", letterSpacing: "3px", textTransform: "uppercase", color: "#2c2622", margin: "0 0 14px", fontWeight: 500, background: "none", padding: "0 0 8px 0", borderBottom: "1px solid #58504a", display: "flex", justifyContent: "space-between", alignItems: "center" }}><span>{tr(title)}</span><EyeButton onClick={() => setAnim(title)} /></p>
-              {tr(text).split('\n\n').map((para, j) => (
-                <p key={j} style={{ fontFamily: "'Outfit',sans-serif", fontSize: "15px", lineHeight: 2, fontWeight: 300, margin: j < text.split('\n\n').length - 1 ? "0 0 16px" : "0", textAlign: "left" }}>{para}</p>
-              ))}
-            </div>
-          ))}
+          ].map(x => x)} setAnim={setAnim} />
         </div>
       </div>
 
