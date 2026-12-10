@@ -392,14 +392,14 @@
     .key-list li.key-gap{margin-top:22px;}
     .key-list li.key-gap::before{display:none;}
     .key-list li,.key-group-t{text-shadow:0 1px 6px rgba(0,0,0,0.55);}
-    .ab2-bar{position:sticky;top:var(--navh,96px);z-index:5;margin:0 -56px;padding:14px 56px 0;background:rgba(250,248,245,.5);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);}
+    .ab2-bar{position:sticky;top:var(--navh,96px);z-index:5;margin:0 -56px;padding:14px 56px 0;background:rgba(var(--abbar,246,243,237),.97);}
     .ab2-tabs{position:relative;display:flex;justify-content:space-between;border-bottom:1px solid rgba(44,38,34,.2);}
     .ab2-tabs button{background:none;border:0;padding:0 0 11px;font-family:'Outfit',sans-serif;font-size:10px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#958d84!important;cursor:pointer;transition:color .4s;white-space:nowrap;}
     .ab2-tabs button.on{color:#2c2622!important;}
     .ab2-ind{height:1.5px;background:#2c2622;margin-top:-1px;width:40px;transition:transform .5s cubic-bezier(.4,0,.2,1),width .5s cubic-bezier(.4,0,.2,1);}
     .ab2-sec{padding:44px 0 30px;}
     .ab2-sec h3{font-family:'EB Garamond',serif;font-style:italic;font-weight:400;font-size:34px;line-height:1.15;letter-spacing:.01em;text-align:center;margin:0 0 12px;color:#2c2622;}
-    .light-card p.ab2-kw,p.ab2-kw{font-family:'EB Garamond',serif;font-style:italic;font-size:16.5px;letter-spacing:.02em;color:#58504a!important;line-height:1.7;text-align:center;margin:0 auto 6px;max-width:440px;}
+    .light-card p.ab2-kw,p.ab2-kw{font-family:'EB Garamond',serif;font-style:italic;font-size:16.5px;letter-spacing:.02em;color:#58504a!important;line-height:1.7;text-align:center;margin:0 auto 24px;max-width:440px;cursor:pointer;}
     .ab2-kw i{font-style:normal;color:#aaa29a;margin:0 5px;} .ab2-kw span{white-space:nowrap;}
     .ab2-eye{display:flex;justify-content:center;margin:0 0 20px;} .ab2-eye .eye-btn{padding:2px 0;}
     .light-card p.ab2-lead,p.ab2-lead{font-family:'EB Garamond',serif;font-size:21px;line-height:1.5;color:#2c2622!important;margin:0 0 18px;}
@@ -2074,8 +2074,7 @@ function AboutSections({ sections, setAnim }) {
           {i > 0 && <div className="ab2-orn">◇</div>}
           <section className={"ab2-sec" + (open[i] ? " o" : "")} ref={e => secs.current[i] = e}>
             <h3>{tr(title)}</h3>
-            <p className="ab2-kw">{w.map((x, j) => <React.Fragment key={j}>{j > 0 && <>{" "}<i>·</i>{" "}</>}<span>{tr(x)}</span></React.Fragment>)}</p>
-            <div className="ab2-eye"><EyeButton onClick={() => setAnim(title)} /></div>
+            <p className="ab2-kw" role="button" onClick={() => setAnim(title)}>{w.map((x, j) => <React.Fragment key={j}>{j > 0 && <>{" "}<i>·</i>{" "}</>}<span>{tr(x)}</span></React.Fragment>)}</p>
             <p className="ab2-lead">{ps[0]}</p>
             {ps.length > 1 && <><div className="ab2-more"><div>{ps.slice(1).map((para, j) => <p key={j} className="ab2-body">{para}</p>)}</div></div>
             <button className="ab2-cont" onClick={() => setOpen(o => ({ ...o, [i]: !o[i] }))}><span>{tr(open[i] ? "Close" : "Continue reading")}</span></button></>}
@@ -3198,7 +3197,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(<App />);
       document.body.style.setProperty('--bgop', (0.18 + 0.22*e).toFixed(3));
       { const R = document.documentElement.style, mx = (p, q) => p.map((v, i) => Math.round(v + (q[i] - v) * e)).join(',');
         R.setProperty('--tx1', 'rgb(' + mx([244,238,227],[40,34,30]) + ')'); R.setProperty('--tx2', 'rgb(' + mx([221,211,194],[84,76,68]) + ')');
-        R.setProperty('--lnc', mx([238,232,220],[44,38,34])); R.setProperty('--cdbg', mx([8,10,20],[240,236,229])); R.setProperty('--cdtx', 'rgb(' + mx([238,232,220],[44,38,34]) + ')'); }
+        R.setProperty('--lnc', mx([238,232,220],[44,38,34])); R.setProperty('--cdbg', mx([8,10,20],[240,236,229])); R.setProperty('--abbar', mx([190,190,191],[246,243,237])); R.setProperty('--cdtx', 'rgb(' + mx([238,232,220],[44,38,34]) + ')'); }
 
       const nav = document.querySelector('nav');
       if (nav) nav.style.removeProperty('background');
