@@ -1775,7 +1775,7 @@ function ExpertisePath({ tr }) {
       d.style.left = a === 'l' ? '0' : a === 'r' ? 'auto' : '50%'; d.style.right = a === 'r' ? '0' : 'auto'; d.style.marginLeft = a === 'c' ? '-5.5px' : '0';
     });
     area.style.height = (top + H + 24 + lab) + 'px'; sv.style.top = top + 'px';
-    const to = n => { let d = 'M0,' + (y[0] + 5); for (let j = 1; j <= n; j++) { const g = x[j] - x[j - 1]; d += ' C' + (x[j - 1] + g * .55) + ',' + (y[j - 1] + 5) + ' ' + (x[j] - g * .55) + ',' + (y[j] + 5) + ' ' + x[j] + ',' + (y[j] + 5); } return d; };
+    const to = n => { let d = 'M0,' + (y[0] + 5); for (let j = 1; j <= n; j++) { const g = x[j] - x[j - 1]; const last = j === 3; d += ' C' + (x[j - 1] + g * .55) + ',' + (y[j - 1] + 5) + ' ' + (x[j] - g * (last ? .3 : .55)) + ',' + (y[j] + 5 + (last ? s * .55 : 0)) + ' ' + x[j] + ',' + (y[j] + 5); } return d; };
     const d = to(3); sv.setAttribute('width', w + 6); sv.setAttribute('height', H + 10); sv.setAttribute('viewBox', '0 0 ' + (w + 6) + ' ' + (H + 10));
     const pb = sv.querySelector('.b'), pf = sv.querySelector('.f'); pf.setAttribute('d', d); const T = pf.getTotalLength(); let len = 0; const kk = kRef.current;
     if (kk > 0) { pb.setAttribute('d', to(kk)); len = pb.getTotalLength(); } pb.setAttribute('d', d);
