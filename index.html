@@ -510,7 +510,7 @@
     .kw-nx em{font-family:'EB Garamond',serif;font-style:italic;font-size:17px;line-height:1;} .kw-nx i{font-family:'Outfit',sans-serif;font-style:normal;font-weight:300;font-size:14px;color:#cbb791;transition:transform .5s;} .kw-nx:hover i{transform:translateX(4px);}
     .kw-logos{display:grid;grid-template-columns:repeat(3,1fr);gap:46px 36px;padding:14px 8px 6px;}
     .kw-logos span{height:78px;display:flex;align-items:center;justify-content:center;padding:0 6px;}
-    .kw-logos img{width:auto;max-width:84%;object-fit:contain;filter:grayscale(1) brightness(0) invert(.93) sepia(.18);opacity:.9;transition:opacity .6s,transform .6s;} .kw-logos span:hover img{opacity:1;transform:scale(1.04);}
+    .kw-logos img{width:auto;max-width:84%;object-fit:contain;filter:grayscale(1) brightness(0) invert(.93) sepia(.18);opacity:.9;transition:opacity .6s,transform .6s;} .kw-logos span:hover img{opacity:1;transform:scale(1.04);} @media (min-width:901px){.kw-logos span:last-child:nth-child(3n+1){grid-column:2;}}
     .kw-fam+.kw-fam{margin-top:40px;}
     .kw-fam h4{font-family:'Outfit',sans-serif;font-weight:400;font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:#cbb791;margin:0 0 12px;display:flex;align-items:center;gap:14px;}
     .kw-fam h4::after{content:"";flex:1;height:.5px;background:rgba(203,183,145,.28);}
@@ -1747,7 +1747,7 @@ function Lbl({ children, s = {} }) { return <p style={{ fontFamily: "'Outfit',sa
 function Hr({ w = 44, s = {} }) { return <div style={{ width: w, height: "0.5px", background: "#c8bfb4", ...s }} />; }
 
 const KEY_TILES = ["Expertise", "Clients", "Education", "Languages"];
-const KEY_LOGOS = [["Cartier", "logo-cartier.svg", 24], ["De Beers Group", "logo-debeers.svg", 14], ["Chopard", "logo-chopard.svg", 32], ["Richemont", "logo-richemont.svg", 9], ["Mediobanca", "logo-mediobanca.png", 34], ["Havas", "logo-havas.svg", 20], ["McCann", "logo-mccann.svg", 20], ["Bilan", "logo-bilan.svg", 24], ["Imprimerie du Marais", "logo-imprimerie.svg", 15]];
+const KEY_LOGOS = [["Cartier", "logo-cartier.svg", 24], ["De Beers Group", "logo-debeers.svg", 14], ["ORIGIN by De Beers", "logo-origin.png", 25], ["Chopard", "logo-chopard.svg", 32], ["Richemont", "logo-richemont.svg", 9], ["Mediobanca", "logo-mediobanca.png", 34], ["Havas", "logo-havas.svg", 20], ["McCann", "logo-mccann.svg", 20], ["Bilan", "logo-bilan.svg", 24], ["Imprimerie du Marais", "logo-imprimerie.svg", 15]];
 const KW_PATH = [
   ["Source", "Research", ["History and thought", "as the ground of every project."], ["Art History", "Jewellery Art History", "Philosophy", "Mythology"]],
   ["Method", "Strategy", ["Positioning Maisons,", "their narratives and their markets."], ["Marketing Strategy", "Brand Strategy", "Storytelling", "Communications", "Visual & Corporate Identity", "Digital Strategy", "Luxury Markets"]],
