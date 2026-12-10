@@ -442,7 +442,7 @@
     @media (max-width: 720px){.key-tiles{gap:8px;grid-template-columns:repeat(2,1fr);}.key-tile{aspect-ratio:2.8/1;}.key-t{font-size:19px;}.key-n{font-size:11px;letter-spacing:2px;}.key-plus{bottom:6px;right:9px;font-size:13px;}.key-pop{padding:38px 24px 30px;}}
     .kw-ov{background:rgba(5,6,10,.42);animation:keyfade .7s ease;padding:14px;}
     .kw{position:relative;width:100%;max-width:540px;max-height:92vh;overflow-y:auto;overflow-x:hidden;color:#ece7dd;text-align:left;padding:12px;background:linear-gradient(115deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.07) 22%,rgba(255,255,255,0) 34%,rgba(255,255,255,0) 70%,rgba(255,255,255,.04) 82%,rgba(255,255,255,0) 90%),rgba(16,24,46,.5);backdrop-filter:blur(12px) saturate(1.2) contrast(1.05);-webkit-backdrop-filter:blur(12px) saturate(1.2) contrast(1.05);box-shadow:inset 0 1px 1px rgba(255,255,255,.12),inset 0 -1px 1px rgba(0,0,0,.35),inset 0 0 40px rgba(0,0,0,.25),0 24px 70px rgba(0,0,0,.5);scrollbar-width:none;}
-    .kw::-webkit-scrollbar{display:none;} .kw.kw-x{max-width:880px;}
+    .kw::-webkit-scrollbar{display:none;} .kw.kw-x{max-width:880px;} .kw.kw-c{max-width:740px;}
     .kw ul{list-style:none;margin:0;padding:0;}
     .kw-in{border:.5px solid rgba(236,231,221,.26);padding:clamp(22px,3vw,40px) clamp(18px,3vw,42px);}
     .kw-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:clamp(20px,3vw,34px);}
@@ -499,9 +499,9 @@
     .kw-nx:hover{opacity:1;}
     .kw-nx small{font-family:'Outfit',sans-serif;font-weight:400;font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:#cbb791;}
     .kw-nx em{font-family:'EB Garamond',serif;font-style:italic;font-size:17px;line-height:1;} .kw-nx i{font-family:'Outfit',sans-serif;font-style:normal;font-weight:300;font-size:14px;color:#cbb791;transition:transform .5s;} .kw-nx:hover i{transform:translateX(4px);}
-    .kw-logos{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 18px;padding:8px 0;}
-    .kw-logos span{height:72px;display:flex;align-items:center;justify-content:center;}
-    .kw-logos img{max-width:100%;filter:grayscale(1) brightness(0) invert(.93) sepia(.18);opacity:.9;transition:opacity .6s,transform .6s;} .kw-logos span:hover img{opacity:1;transform:scale(1.05);}
+    .kw-logos{display:grid;grid-template-columns:repeat(3,1fr);gap:46px 36px;padding:14px 8px 6px;}
+    .kw-logos span{height:78px;display:flex;align-items:center;justify-content:center;padding:0 6px;}
+    .kw-logos img{width:auto;max-width:84%;object-fit:contain;filter:grayscale(1) brightness(0) invert(.93) sepia(.18);opacity:.9;transition:opacity .6s,transform .6s;} .kw-logos span:hover img{opacity:1;transform:scale(1.04);}
     .kw-fam+.kw-fam{margin-top:40px;}
     .kw-fam h4{font-family:'Outfit',sans-serif;font-weight:400;font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:#cbb791;margin:0 0 12px;display:flex;align-items:center;gap:14px;}
     .kw-fam h4::after{content:"";flex:1;height:.5px;background:rgba(203,183,145,.28);}
@@ -510,7 +510,7 @@
     .kw-lang li{display:flex;justify-content:space-between;align-items:baseline;}
     .kw-lang b{font-family:'EB Garamond',serif;font-style:normal;font-weight:400;font-size:19px;line-height:1.25;letter-spacing:.01em;} .kw-lang em{font-family:'EB Garamond',serif;font-style:italic;font-weight:400;font-size:15.5px;letter-spacing:0;text-transform:none;color:#b9b3a6;}
     .kw-lang.sm b{font-size:17.5px;color:#d6d1c6;}
-    @media (max-width:900px){.kw-body{grid-template-columns:1fr;}.kw-sk{grid-template-columns:1fr;}.kw-nd small{font-size:8px;letter-spacing:.2em;}.kw-logos{gap:26px 8px;}.kw-logos img{transform:scale(.8);}}
+    @media (max-width:900px){.kw-body{grid-template-columns:1fr;}.kw-sk{grid-template-columns:1fr;}.kw-nd small{font-size:8px;letter-spacing:.2em;}.kw-logos{grid-template-columns:repeat(2,1fr);gap:34px 24px;padding:10px 0 4px;}.kw-logos span{height:64px;}.kw-logos img{max-width:80%;}}
     .nav-logo{color:#eee8d8!important;transition:font-size .4s ease;} @media (min-width:721px){ .nav-logo{position:relative;top:-3px;} } .nav-logo > span:first-child{color:#eee8d8!important;} .nav-sub,.nav-sub span{color:#b8ae9f!important;}
     .glass-nav button,.nav-logo{white-space:nowrap;}
     @media (min-width:721px) and (max-width:1180px){ nav.glass-nav{padding:0 22px!important;} .nav-left,.nav-right{gap:14px!important;} .nav-left button,.nav-right button{letter-spacing:1.5px!important;font-size:9.5px!important;} .nav-logo{font-size:25px!important;} .nav-lang{gap:6px!important;margin-left:4px!important;} }
@@ -1822,11 +1822,11 @@ function KeyTiles() {
       </div>
       {open !== null && (
         <div className="key-overlay kw-ov" onClick={() => setOpen(null)}>
-          <div className={"kw" + (open === 0 ? " kw-x" : "")} onClick={e => e.stopPropagation()}>
+          <div className={"kw" + (open === 0 ? " kw-x" : open === 1 ? " kw-c" : "")} onClick={e => e.stopPropagation()}>
             <div className="kw-in">
               <div className="kw-top"><h3>{tr(KEY_TILES[open])}</h3><button className="kw-x-btn" onClick={() => setOpen(null)} aria-label="Close">×</button></div>
               {open === 0 && <ExpertisePath tr={tr} />}
-              {open === 1 && <><KwLead a={tr("Maisons and groups")} b={tr("across the luxury industry.")} /><div className="kw-logos">{KEY_LOGOS.map(([n, f, h]) => <span key={n}><img src={f} alt={n} style={{ height: Math.round(h * 1.35) + "px" }} /></span>)}</div></>}
+              {open === 1 && <><KwLead a={tr("Maisons and groups")} b={tr("across the luxury industry.")} /><div className="kw-logos">{KEY_LOGOS.map(([n, f, h]) => <span key={n}><img src={f} alt={n} style={{ height: Math.round(h * 1.25) + "px" }} /></span>)}</div></>}
               {open === 2 && <><KwLead a={tr("From the Bauhaus to Christie's")} b={tr("a path through art and its markets.")} />{KW_EDU.map(([t, xs]) => <div key={t} className="kw-fam"><h4>{tr(t)}</h4><ul className="kw-edu">{xs.map(([u, d]) => <li key={u}><b>{u}</b><em>{tr(d)}</em></li>)}</ul></div>)}</>}
               {open === 3 && <><KwLead a={tr("Living and ancient")} b={tr("from Latin to Japanese.")} />{KW_LANG.map(([t, xs, sm]) => <div key={t} className="kw-fam"><h4>{tr(t)}</h4><ul className={"kw-lang" + (sm ? " sm" : "")}>{xs.map(([l, lv]) => <li key={l}><b>{tr(l)}</b>{lv && <em>{tr(lv)}</em>}</li>)}</ul></div>)}</>}
             </div>
