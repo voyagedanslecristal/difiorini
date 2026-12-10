@@ -715,6 +715,8 @@ const TEXT_SIZES = [
 ];
 
 const I18N = { fr: {
+"Luxury Strategy": "Stratégie du luxe",
+"Art & Technology": "Art et technologie",
 "Read Excerpts": "Lire les extraits",
 "Presentation": "Présentation",
 "Preliminary Research on the Jewels of Love, in Fifteen Chapters": "Recherche préliminaire sur les bijoux de l'amour, en quinze chapitres",
@@ -1054,6 +1056,8 @@ const I18N = { fr: {
 "Editorial Research · Lectures": "Recherche éditoriale · Conférences",
 "Art Thinking · Jewellery Art History": "Art Thinking · Histoire de l'art du bijou"
 }, it: {
+"Luxury Strategy": "Strategia del lusso",
+"Art & Technology": "Arte e tecnologia",
 "Read Excerpts": "Leggi gli estratti",
 "Presentation": "Presentazione",
 "Preliminary Research on the Jewels of Love, in Fifteen Chapters": "Ricerca preliminare sui gioielli dell'amore, in quindici capitoli",
@@ -1370,6 +1374,8 @@ const I18N = { fr: {
 "Editorial Research · Lectures": "Ricerca editoriale · Conferenze",
 "Art Thinking · Jewellery Art History": "Art Thinking · Storia dell'arte del gioiello"
 }, zh: {
+"Luxury Strategy": "奢侈品战略",
+"Art & Technology": "艺术与科技",
 "Read Excerpts": "阅读节选",
 "Presentation": "演示文稿",
 "Preliminary Research on the Jewels of Love, in Fifteen Chapters": "关于爱之珠宝的前期研究，共十五章",
@@ -2509,7 +2515,7 @@ function ProjectCard({ project, isCreative, onPdf, boxed, onCat, curCat }) {
         ))}</div>}
       </div>
       {project.banner && <div className="pbanner" style={{ marginTop: "32px", height: project.bannerHeight || "110px" }}><img src={project.banner} alt="" style={{ objectPosition: project.bannerPos || "center" }} /></div>}
-      {isCreative && PROJ_TYPES[project.title] && <p className="pm pm-cats">{PROJ_TYPES[project.title].map(c => <button key={c} className={curCat === c ? "on" : ""} onClick={() => onCat && onCat(c)}>{tr(c)}</button>)}</p>}
+      {(isCreative ? PROJ_TYPES : RES_TYPES)[project.title] && <p className="pm pm-cats">{(isCreative ? PROJ_TYPES : RES_TYPES)[project.title].map(c => <button key={c} className={curCat === c ? "on" : ""} onClick={() => onCat && onCat(c)}>{tr(c)}</button>)}</p>}
     </div>
   );
 }
@@ -2535,6 +2541,17 @@ const CAT_LINKS = {
 };
 const CAT_LINKS_PROJ = { "ORIGIN Brand Identity": { "Film": ["Brand Identity"] } };
 const FILTERS = ["All", "Film", "Editorial", "Brand Identity", "Installation", "Digital Worlds"];
+const RES_TYPES = {
+  "Love & Jewels": ["Jewellery Art History", "Mythology"],
+  "A Diamond is Forever": ["Luxury Strategy"],
+  "Birth of a Diamond": ["Gemmology"],
+  "Salvador Dalí": ["Art History"],
+  "Living Heritage Conferences": ["Jewellery Art History", "Mythology"],
+  "Renaissance Tarot Research": ["Art History", "Philosophy"],
+  "Ars Electronica Trend Report": ["Art & Technology"],
+  "Ukiyo-e: Art & Philosophy Conference": ["Art History", "Philosophy"]
+};
+const RES_FILTERS = ["All", "Jewellery Art History", "Gemmology", "Art History", "Mythology", "Philosophy", "Luxury Strategy", "Art & Technology"];
 function PageSection({ title, sub, items, isCreative, onPdf }) {
   const r = useReveal(items.length + 1, 80);
   const tr = useT();
@@ -2550,15 +2567,16 @@ function PageSection({ title, sub, items, isCreative, onPdf }) {
   }, [f]);
   const listRef = React.useRef(null);
   const pickCat = c => { setF(c); };
-  const show = w => f === "All" || (PROJ_TYPES[w.title] || []).includes(f);
-  const avail = isCreative ? FILTERS.filter(x => x === "All" || items.some(w => (PROJ_TYPES[w.title] || []).includes(x))) : [];
+  const TY = isCreative ? PROJ_TYPES : RES_TYPES;
+  const show = w => f === "All" || (TY[w.title] || []).includes(f);
+  const avail = (isCreative ? FILTERS : RES_FILTERS).filter(x => x === "All" || items.some(w => (TY[w.title] || []).includes(x)));
   return (
     <div style={{ maxWidth: "660px", margin: "72px auto 0", padding: "80px 0 120px" }} className={"page-wrap pv-" + V}>
       <div className="page-head" style={fa(r, 0)}>
         <h2>{tr(title)}</h2>
         <p>{tr(sub)}</p>
       </div>
-      {avail.length > 1 && <div className="pfilters" style={fa(r, 1)}>{avail.map(x => <button key={x} className={f === x ? "on" : ""} onClick={() => pickCat(x)}>{tr(FILTER_LABEL[x])}</button>)}</div>}
+      {avail.length > 1 && <div className="pfilters" style={fa(r, 1)}>{avail.map(x => <button key={x} className={f === x ? "on" : ""} onClick={() => pickCat(x)}>{tr(FILTER_LABEL[x] || x)}</button>)}</div>}
       <div className="content-card light-card proj-list" style={{ ...fa(r, 1) }}>
         {items.map((w, i) => <div key={i} className={"proj-item" + (show(w) ? "" : " pf-hide")} data-n={String(i + 1).padStart(2, '0')}><ProjectCard project={w} isCreative={isCreative} boxed onPdf={onPdf} onCat={pickCat} curCat={f} /></div>)}
       </div>
