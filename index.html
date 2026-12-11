@@ -234,7 +234,7 @@
     .cat-sec{margin:0 0 72px;}
     .cat-sec-h{border-bottom:.8px solid rgba(238,232,220,.55);padding-bottom:14px;margin-bottom:24px;}
     .cat-sec-h h3{font-family:'Outfit',sans-serif;font-weight:400;font-size:13px;letter-spacing:4px;text-transform:uppercase;color:#f4eee3;margin:0;}
-    .ch-h{font-family:'EB Garamond',serif;font-size:19px;color:var(--tx1,#f4eee3);margin:0 0 14px;letter-spacing:.01em;} .ch-h em{font-style:italic;}
+    .ch-h{font-family:'EB Garamond',serif;font-size:19px;color:var(--tx1,#f4eee3);margin:0 0 14px;letter-spacing:.01em;text-shadow:0 1px 12px rgba(0,0,0,.55),0 0 3px rgba(0,0,0,.4);} .ch-h em{font-style:italic;}
     .cat-thin{height:0;border-top:.5px solid rgba(238,232,220,.28);margin:34px 0;}
     .bp-wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:stretch;}
     .b3d{position:relative;height:720px;} .b3d canvas{display:block;width:100%;height:100%;}
@@ -583,7 +583,7 @@
 /* Livre relié en vraie 3D (three.js r128). makeBook(container, {cover, pages:[...]}) */
 function makeBook(el, opt) {
   const T = THREE, PG = opt.pages.map(p => typeof p === 'string' ? { s: p } : (p || {})), N = Math.floor(PG.length / 2);
-  const W = 1, H = opt.ratio || 736 / 520, t = 0.034, d = 0.0025, B = N * d, S = B + 2 * t, m = 0.01, mz = 0.05, CW = opt.calqueW || 0.876, CH = opt.calqueH || 0.743;
+  const W = 1, H = opt.ratio || 736 / 520, t = 0.034, d = 0.0025, B = N * d, S = B + 2 * t, m = 0.02, mz = 0.02, CW = opt.calqueW || 0.876, CH = opt.calqueH || 0.743;
   const Wb = W + m, Hb = H + 2 * mz, xc = -(t + S / 2), SEG = 28;
   const lin = h => new T.Color(h).convertSRGBToLinear();
   const renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
@@ -688,17 +688,21 @@ function makeBook(el, opt) {
         const q = cl((s - 0.8) / 1.95); c = 1 - ease(q); bend = -0.05 * Math.sin(Math.PI * q);
       }
     }
+    if (Math.abs(zoom - zoomT) > 0.0004) { zoom += (zoomT - zoom) * 0.09; place(); }
     const key = time.toFixed(2) + '|' + c.toFixed(5) + '|' + bend.toFixed(5) + '|' + p.map(v => v.toFixed(5)).join(',');
     if (key === lastKey && !dirty) return; lastKey = key; dirty = false;
     glint.position.set(-1.6 + 3.2 * (0.5 + 0.5 * Math.sin(time * 0.45)), 1.5, 0.9 - 0.6 * Math.cos(time * 0.45));
     poseCover(c, bend); for (let k = 0; k < N; k++) { poseLeaf(k, p[k], dr[k]); const hid = (p[k] === 0 && k > 0 && p[k - 1] === 0) || (p[k] === 1 && k < N - 1 && p[k + 1] === 1); leaves[k].mf.visible = leaves[k].mb.visible = !hid; }
     renderer.render(scene, cam);
   }
+  let zoom = 1, zoomT = 1, baseDist = 0;
+  function place() { const e = 0.93, dist = baseDist * zoom; cam.position.set(0, Math.sin(e) * dist, Math.cos(e) * dist + 0.1); cam.lookAt(0, 0.22, 0.1); cam.updateProjectionMatrix(); dirty = true; }
   function size() {
     const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); cam.aspect = w / h;
-    const dist = 4.35 * Math.max(1, 1.2 / cam.aspect) * (H / 1.415); const e = 0.93;
-    cam.position.set(0, Math.sin(e) * dist, Math.cos(e) * dist + 0.1); cam.lookAt(0, 0.22, 0.1); cam.updateProjectionMatrix(); dirty = true;
+    baseDist = 4.78 * Math.max(1, 1.2 / cam.aspect) * (H / 1.415); place();
   }
+  el.addEventListener('pointerenter', () => { zoomT = 0.86; });
+  el.addEventListener('pointerleave', () => { zoomT = 1; });
   size();
   let vis = true, t0 = null, manual = false, alive = true, tp = 0, acc = 0;
   const ro = new ResizeObserver(size); ro.observe(el);
@@ -744,6 +748,7 @@ const TEXT_SIZES = [
 ];
 
 const I18N = { fr: {
+"a film on the myth of the panther": "un film sur le mythe de la panthère",
 "Luxury Strategy": "Stratégie du luxe",
 "Art & Technology": "Art et technologie",
 "Read Excerpts": "Lire les extraits",
@@ -1091,6 +1096,7 @@ const I18N = { fr: {
 "Editorial Research · Lectures": "Recherche éditoriale · Conférences",
 "Art Thinking · Jewellery Art History": "Art Thinking · Histoire de l'art du bijou"
 }, it: {
+"a film on the myth of the panther": "un film sul mito della pantera",
 "Luxury Strategy": "Strategia del lusso",
 "Art & Technology": "Arte e tecnologia",
 "Read Excerpts": "Leggi gli estratti",
@@ -1416,6 +1422,7 @@ const I18N = { fr: {
 "Editorial Research · Lectures": "Ricerca editoriale · Conferenze",
 "Art Thinking · Jewellery Art History": "Art Thinking · Storia dell'arte del gioiello"
 }, zh: {
+"a film on the myth of the panther": "一部关于黑豹神话的影片",
 "Luxury Strategy": "奢侈品战略",
 "Art & Technology": "艺术与科技",
 "Read Excerpts": "阅读节选",
@@ -2189,6 +2196,7 @@ function Book3D({ cover, pages, ratio, cloth }) {
   return <div className="b3d" ref={ref} />;
 }
 
+const NARROW_LEFT = { 'voyage-art-book.pdf': [21, 58] };
 function PdfViewer({ url }) {
   const tr = useT();
   const boxRef = React.useRef(null);
@@ -2204,11 +2212,20 @@ function PdfViewer({ url }) {
       if (cancelled) return;
       docRef.current = doc;
       const first = await doc.getPage(1);
-      const vp = first.getViewport({ scale: 1 });
-      const box = boxRef.current;
-      const portrait = vp.height > vp.width;
-      const w = Math.min((box ? box.clientWidth : 900) - 96, portrait ? 760 : 1100);
-      setPages({ n: doc.numPages, w, ratio: vp.height / vp.width });
+      const v1 = first.getViewport({ scale: 1 });
+      const sw = Math.min(v1.width, v1.height * 0.8), box = boxRef.current;
+      const narrowLeft = (NARROW_LEFT[url] || []);
+      const nums = Array.from({ length: doc.numPages }, (_, i) => i + 1);
+      const vps = await Promise.all(nums.map(n => (n === 1 ? Promise.resolve(first) : doc.getPage(n)).then(pg => pg.getViewport({ scale: 1 }))));
+      if (cancelled) return;
+      const views = [];
+      nums.forEach((n, i) => { const v = vps[i];
+        if (v.width > sw * 1.35) { const lw = narrowLeft.indexOf(n) >= 0 ? v.width - sw : sw;
+          views.push({ p: n, x0: 0, w: lw, r: v.height / lw }, { p: n, x0: lw, w: v.width - lw, r: v.height / (v.width - lw) }); }
+        else views.push({ p: n, x0: 0, w: v.width, r: v.height / v.width });
+      });
+      const w = Math.min((box ? box.clientWidth : 900) - 96, 760);
+      setPages({ views, w });
     }).catch(() => setFailed(true));
     return () => { cancelled = true; if (docRef.current) docRef.current.destroy(); };
   }, [url]);
@@ -2219,24 +2236,25 @@ function PdfViewer({ url }) {
       const el = en.target;
       if (!en.isIntersecting || el.dataset.done) return;
       el.dataset.done = '1';
-      docRef.current.getPage(+el.dataset.p).then(page => {
-        const base = page.getViewport({ scale: 1 });
-        const vp = page.getViewport({ scale: pages.w / base.width * dpr });
+      const view = pages.views[+el.dataset.i];
+      docRef.current.getPage(view.p).then(page => {
+        const sc = pages.w / view.w * dpr;
+        const vp = page.getViewport({ scale: sc });
         const c = document.createElement('canvas');
-        c.width = vp.width; c.height = vp.height;
+        c.width = Math.round(view.w * sc); c.height = Math.round(vp.height);
         c.style.cssText = 'width:100%;height:auto;display:block';
-        page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise.then(() => { el.style.height = 'auto'; el.innerHTML = ''; el.appendChild(c); });
+        page.render({ canvasContext: c.getContext('2d'), viewport: vp, transform: [1, 0, 0, 1, -view.x0 * sc, 0] }).promise.then(() => { el.style.height = 'auto'; el.innerHTML = ''; el.appendChild(c); });
       });
     }), { root: boxRef.current, rootMargin: '1200px 0px' });
-    boxRef.current.querySelectorAll('[data-p]').forEach(el => obs.observe(el));
+    boxRef.current.querySelectorAll('[data-i]').forEach(el => obs.observe(el));
     return () => obs.disconnect();
   }, [pages]);
   return (
     <div ref={boxRef} style={{ flex: 1, minHeight: 0, overflowY: 'auto', padding: '40px 48px 56px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '28px' }}>
       {failed && <a href={url} target="_blank" rel="noopener noreferrer" style={{ fontFamily: "'Outfit',sans-serif", fontSize: '10.5px', letterSpacing: '2.5px', textTransform: 'uppercase', color: '#2c2622', borderBottom: '1px solid #2c2622', paddingBottom: '3px', textDecoration: 'none', marginTop: '40px' }}>{tr("Open the document")} →</a>}
       {!pages && !failed && <p style={{ fontFamily: "'Outfit',sans-serif", fontSize: '10px', letterSpacing: '3px', textTransform: 'uppercase', color: '#8a8078', marginTop: '40px' }}>Loading…</p>}
-      {pages && Array.from({ length: pages.n }, (_, i) => (
-        <div key={i} data-p={i + 1} style={{ width: pages.w + 'px', maxWidth: '100%', height: Math.round(pages.w * pages.ratio) + 'px', background: '#fff', boxShadow: '0 10px 36px rgba(44,38,34,0.16)', flexShrink: 0 }} />
+      {pages && pages.views.map((v, i) => (
+        <div key={i} data-i={i} style={{ width: pages.w + 'px', maxWidth: '100%', height: Math.round(pages.w * v.r) + 'px', background: '#fff', boxShadow: '0 10px 36px rgba(44,38,34,0.16)', flexShrink: 0 }} />
       ))}
     </div>
   );
@@ -2952,7 +2970,7 @@ const CAT_SOURCES = {
   "Digital Worlds": [["Mythological Labyrinth Metaverse", "@labx"], ["Living Heritage Cosmogony", "World"]]
 };
 const LUM = {"banner-adif.jpg":93.8,"banner-ars.jpg":116.5,"banner-boad.jpg":31.3,"banner-cosmogony.jpg":89.7,"banner-cutting.jpg":153.1,"banner-dali.jpg":95.0,"banner-diamond-realm.jpg":112.9,"banner-labyrinth.jpg":15.9,"banner-lhc.jpg":176.7,"banner-origin.jpg":122.8,"banner-panther.jpg":64.4,"banner-tarot.jpg":177.3,"banner-ukiyo.jpg":190.2,"bg.jpg":133.5,"book-01-slipcase.jpg":159.0,"book-02-spine.jpg":170.4,"book-03-ribbon.jpg":169.5,"book-04-covers.jpg":154.2,"book-05-covers-detail.jpg":155.7,"book-06-chapter.jpg":142.4,"book-07-geology.jpg":169.1,"book-08-fluorescence.jpg":161.1,"book-09-ice.jpg":173.8,"book-10-myth.jpg":129.0,"book-11-river.jpg":146.6,"cp-antwerp.jpg":143.1,"cp-botswana.jpg":106.0,"cp-india.jpg":93.3,"cp-namibia.jpg":146.8,"cp-south-africa.jpg":54.1,"cut-basquiat.webp":15.2,"cut-bruegel.webp":132.7,"cut-chichu.webp":121.3,"cut-crystal.webp":76.7,"cut-dali.webp":93.7,"cut-myths.webp":102.9,"cut-pollock.webp":144.1,"cut-radeau.webp":55.6,"deck-a1.jpg":31.3,"deck-a2.jpg":229.9,"deck-a3.jpg":88.1,"deck-a4.jpg":85.6,"deck-a5.jpg":161.4,"deck-b1.jpg":166.3,"deck-b2.jpg":129.1,"deck-b3.jpg":244.1,"deck-b4.jpg":174.5,"deck-b5.jpg":146.1,"deck-c1.jpg":32.6,"deck-c2.jpg":111.8,"deck-c3.jpg":81.1,"deck-c4.jpg":224.9,"deck-c5.jpg":96.3,"deck-d1.jpg":244.3,"deck-d2.jpg":110.6,"deck-d3.jpg":89.1,"deck-d4.jpg":239.8,"deck-d5.jpg":147.2,"frieze-ad-page.jpg":172.6,"frieze-ad-spread.jpg":185.8,"frieze-reel-1.jpg":107.2,"frieze-reel-2.jpg":95.1,"frieze-reel-3.jpg":153.2,"frieze-reel-4.jpg":85.3,"frieze-reel-5.jpg":38.6,"frieze-trailer-1.jpg":44.1,"frieze-trailer-2.jpg":106.1,"frieze-trailer-3.jpg":140.1,"frieze-trailer-4.jpg":141.8,"frieze-trailer-5.jpg":69.9,"frieze-trailer-6.jpg":16.4,"grow-dali.webp":33.1,"grow-r-bud1.webp":104.1,"grow-r-bud2.webp":109.5,"grow-r-leaf.webp":88.4,"grow-rousseau.webp":68.0,"ill-01-title.jpg":238.3,"ill-02-global.jpg":250.3,"ill-03-love.jpg":243.9,"ill-04-garden-sketch.jpg":248.7,"ill-05-sketch-steps.jpg":251.0,"ill-06-main-room.jpg":132.6,"ill-07-second-step.jpg":132.5,"ill-08-crypt.jpg":251.9,"ill-09-beauty.jpg":244.7,"ill-10-floating-island.jpg":246.3,"ill-11-palace.jpg":237.9,"ill-12-platform.jpg":248.9,"ill-13-pagoda.jpg":232.4,"ill-14-fertility.jpg":236.5,"install-01-fire.jpg":30.0,"install-02-river.jpg":69.1,"install-03-forest.jpg":30.3,"install-04-canyon.jpg":89.0,"install-05-entrance.jpg":156.9,"install-06-ice-room.jpg":82.6,"install-07-falls.jpg":114.3,"intro-desktop.jpg":175.2,"intro-hands.jpg":150.0,"intro-mobile.jpg":162.0,"lab-ill-airplane.png":28.0,"lab-ill-basket.png":28.0,"lab-ill-boat.png":28.0,"lab-ill-crypt.png":28.0,"lab-ill-facade.png":28.0,"lab-ill-fertility.png":28.0,"lab-ill-goddess.png":28.0,"lab-ill-pagoda.png":28.0,"lab-ill-palace.png":28.0,"lab-ill-steps.png":28.0,"lab-ill-worlds.png":28.0,"lab-x-15.jpg":134.7,"lab-x-26.jpg":125.9,"lab-x-35.jpg":100.8,"lab-x-42.jpg":18.8,"lab-x-47.jpg":53.4,"lab-x-5.jpg":105.2,"lab-x-54.jpg":45.2,"lab-x-64.jpg":37.6,"logo-mccann.png":177.8,"logo-mediobanca.png":235.3,"obook-c03.jpg":202.8,"obook-c05.jpg":199.6,"obook-c06.jpg":139.6,"obook-c10.jpg":163.2,"obook-c13.jpg":120.2,"obook-c14.jpg":159.5,"obook-c18.jpg":19.7,"obook-c23.jpg":209.5,"obook-c28.jpg":240.4,"obook-c33.jpg":126.5,"obook-p03.jpg":202.9,"obook-p05.jpg":199.6,"obook-p06.jpg":139.6,"obook-p10.jpg":163.2,"obook-p13.jpg":120.2,"obook-p14.jpg":159.5,"obook-p18.jpg":19.7,"obook-p23.jpg":209.5,"obook-p28.jpg":240.5,"obook-p33.jpg":126.4,"origin-01-valentine.jpg":42.5,"origin-02-acacia.jpg":80.6,"origin-03-pear.jpg":13.1,"origin-03-pear.webp":24.9,"origin-04-app-botswana.jpg":72.5,"origin-04-app-botswana.webp":72.9,"origin-05-radiant.jpg":13.4,"origin-05-radiant.webp":53.6,"origin-06-app-canada.jpg":53.4,"origin-06-app-canada.webp":53.7,"origin-07-crystal.jpg":109.4,"origin-08-princess.jpg":13.1,"origin-08-princess.webp":57.6,"origin-09-rock.jpg":74.6,"origin-10-ice.jpg":148.0,"origin-11-dune.jpg":122.8,"origin-12-rocks.jpg":96.1,"origin-13-sand.jpg":108.0,"origin-14-river.jpg":93.7,"origin-15-hands.jpg":159.6,"origin-16-rough.jpg":78.8,"origin-17-round.jpg":25.1,"origin-17-round.webp":41.8,"origin-18-app-namibia.jpg":57.6,"origin-18-app-namibia.webp":58.0,"origin-19-app-south-africa.jpg":56.6,"origin-19-app-south-africa.webp":56.9,"origin-20-seabed.jpg":49.1,"origin-bb-cover.jpg":106.5,"origin-bb-page.jpg":150.7,"origin-bb-pillars.jpg":232.1,"origin-br-character.jpg":225.3,"origin-br-cover.jpg":93.9,"origin-br-rough.jpg":18.2,"origin-brochure-01.jpg":94.0,"origin-brochure-02.jpg":205.2,"origin-brochure-03.jpg":210.2,"origin-brochure-04.jpg":170.1,"origin-brochure-05.jpg":193.8,"origin-brochure-06.jpg":192.4,"origin-brochure-07.jpg":210.3,"origin-brochure-08.jpg":140.7,"origin-brochure-09.jpg":235.3,"origin-brochure-10.jpg":18.2,"origin-brochure-11.jpg":132.5,"origin-brochure-12.jpg":190.5,"origin-brochure-13.jpg":225.3,"origin-brochure-14.jpg":199.9,"origin-brochure-15.jpg":222.3,"origin-brochure-16.jpg":222.2,"origin-brochure-17.jpg":234.0,"origin-brochure-18.jpg":183.8,"origin-brochure-19.jpg":190.4,"origin-brochure-20.jpg":198.4,"origin-brochure-21.jpg":127.3,"origin-brochure-22.jpg":242.0,"origin-brochure-23.jpg":107.8,"origin-logo.png":0.0,"origin-poster-antwerp.jpg":90.7,"origin-poster-bespoke.jpg":25.3,"origin-poster-craftsmanship.jpg":130.1,"origin-poster-mtm-a.jpg":33.4,"origin-poster-mtm-b.jpg":36.9,"origin-poster-mtm-c.jpg":23.2,"origin-poster-sym-a.jpg":45.0,"origin-poster-sym-b-text.jpg":172.8,"origin-poster-sym-b.jpg":166.9,"origin-poster-talking-gem.jpg":82.7,"panther-01.jpg":78.5,"panther-02.jpg":33.2,"panther-03.jpg":22.4,"panther-04.jpg":31.2,"panther-05.jpg":20.5,"panther-06.jpg":12.0,"panther-07.jpg":7.3,"panther-08.jpg":17.0,"panther-09.jpg":61.6,"panther-10.jpg":57.2,"panther-11.jpg":13.8,"panther-12.jpg":11.2,"pollock.jpg":149.2,"press-01-art-newspaper.jpg":209.3,"press-02-only-natural-diamonds.jpg":208.1,"press-03-de-beers-group.jpg":184.0,"press-04-perfect.jpg":213.9,"press-05-india-art-fair-thumb.jpg":46.8,"press-05-india-art-fair.jpg":46.0,"tarot-00-mat.jpg":219.2,"tarot-01-artisan.jpg":191.5,"tarot-research-01.jpg":230.7,"tarot-research-02.jpg":227.0,"tarot-research-03.jpg":218.5,"tarot-research-04.jpg":219.3,"tarot-research-05.jpg":181.8,"tarot-research-06.jpg":184.8,"tarot-research-07.jpg":151.9,"tarot-research-08.jpg":160.6,"tarot-research-09.jpg":162.4,"ukiyo-01-programme.jpg":203.3,"ukiyo-02-conferenciers.jpg":195.0,"ukiyo-03-origata.jpg":222.8,"ukiyo-04-invitation.jpg":228.8,"visual-01.jpg":43.3,"visual-02.jpg":67.6,"visual-03.jpg":38.9,"visual-04.jpg":23.8,"visual-05.jpg":54.2,"visual-06.jpg":112.3,"visual-07.jpg":137.4,"visual-08.jpg":94.7,"visual-09.jpg":121.0,"visual-10.jpg":105.3,"visual-11.jpg":47.5,"visual-12.jpg":61.6,"visual-13.jpg":174.9,"visual-14.jpg":163.1,"voyage-ch1.jpg":39.4,"voyage-ch2.jpg":67.1,"voyage-ch3.jpg":169.7,"voyage-ch4.jpg":143.5,"voyage-ch5.jpg":28.0,"vs-01.jpg":70.5,"vs-02.jpg":38.8,"vs-03.jpg":34.7,"vs-04.jpg":53.7,"vs-05.jpg":88.3,"vs-06.jpg":61.0,"vs-07.jpg":59.7,"vs-08.jpg":74.3,"vs-09.jpg":77.3,"vs-10.jpg":87.5,"vs-11.jpg":90.5,"vs-12.jpg":59.1,"vs-13.jpg":44.2,"vs-14.jpg":83.4,"vs-15.jpg":39.6,"vs-16.jpg":80.3,"vs-17.jpg":115.6,"vs-18.jpg":126.6,"vs-19.jpg":147.1,"vs-20.jpg":75.7,"vs-21.jpg":53.1,"vs-22.jpg":65.7,"vs-23.jpg":71.1,"vs-24.jpg":87.4,"vs-25.jpg":85.0,"vs-26.jpg":87.4,"vs-27.jpg":104.7,"vs-28.jpg":131.4,"vs-29.jpg":139.5,"vs-30.jpg":168.2,"vs-31.jpg":166.6,"vs-32.jpg":164.3,"vs-33.jpg":176.4,"vs-34.jpg":180.4,"vs-35.jpg":151.1,"vs-36.jpg":182.0,"vs-37.jpg":152.1,"vs-38.jpg":180.5,"vs-39.jpg":180.7,"vs-40.jpg":138.0,"vs-41.jpg":133.5,"vs-42.jpg":153.5,"vs-43.jpg":162.7,"vs-44.jpg":180.8,"vs-45.jpg":144.9,"vs-46.jpg":145.9,"vs-47.jpg":168.9,"vs-48.jpg":173.3,"vs-49.jpg":177.5,"vs-50.jpg":84.4,"vs-51.jpg":49.6,"vs-52.jpg":70.9,"vs-53.jpg":116.9,"vs-54.jpg":117.5,"vs-55.jpg":111.8,"vs-56.jpg":145.3,"vs-57.jpg":147.7,"vs-58.jpg":127.8,"vs-59.jpg":133.5,"vs-60.jpg":115.7,"vs-61.jpg":122.9,"vs-62.jpg":103.2,"vs-63.jpg":118.9,"vs-64.jpg":127.2,"vs-65.jpg":116.9,"vs-66.jpg":127.1,"vs-67.jpg":162.4,"vs-68.jpg":191.3,"vs-69.jpg":126.2,"vs-70.jpg":33.4,"vs-71.jpg":40.8,"vs-72.jpg":112.5,"vs-73.jpg":53.4,"vs-74.jpg":112.8,"vs-75.jpg":101.0,"vs-76.jpg":101.1,"vs-77.jpg":147.5,"vs-78.jpg":229.0,"vs-79.jpg":206.4,"world-00-rabbit.jpg":90.5,"world-01-island-moon.jpg":82.2,"world-02-blossom-tree.jpg":28.2,"world-03-pavilion.jpg":104.6,"world-04-grove.jpg":72.4,"world-05-moon.jpg":58.5,"world-06-archipelago.jpg":98.1,"world-07-white-tree.jpg":160.3,"world-08-ruins.jpg":62.8,"world-09-torii.jpg":85.2,"world-10-bridge.jpg":110.3,"world-11-globe.jpg":91.7,"writing-ars-electronica.jpg":143.9,"writing-basquiat.jpg":184.6,"writing-beaute-hd.jpg":54.6,"writing-beaute.jpg":223.6,"writing-bruegel.jpg":106.9,"writing-chichu.jpg":124.8,"writing-dali.jpg":127.5,"writing-magicien-hd.jpg":87.2,"writing-magicien.jpg":223.6,"writing-naoshima-demaria.jpg":11.9,"writing-naoshima-monet.jpg":198.1,"writing-naoshima-turrell.jpg":58.7,"writing-panthere-hd.jpg":90.0,"writing-panthere.jpg":224.0,"writing-power-of-myths.jpg":52.6,"writing-radeau.jpg":68.9,"writing-rock-crystal.jpg":156.0,"xmas-botswana.jpg":134.2,"xmas-canada.jpg":131.3,"xmas-namibia.jpg":116.1,"xmas-sierra-leone.jpg":117.7,"xmas-south-africa.jpg":114.3};
-const SHOTS = [["vs-01.jpg",1,4.5,1],["vs-02.jpg",1,73.5,1],["vs-03.jpg",1,118.5,1],["vs-05.jpg",1,124.5,2],["vs-06.jpg",1,154.5,0],["vs-07.jpg",1,154.5,1],["vs-11.jpg",1,169.5,1],["vs-12.jpg",1,226.5,0],["vs-15.jpg",2,85.5,0],["vs-20.jpg",2,154.5,2],["vs-21.jpg",2,157.5,1],["vs-28.jpg",3,10.5,0],["vs-29.jpg",3,10.5,1],["vs-38.jpg",3,76.5,2],["vs-39.jpg",3,85.5,1],["vs-54.jpg",4,10.5,1],["vs-69.jpg",4,115.5,0],["vs-70.jpg",5,52.5,1],["vs-71.jpg",5,73.5,1]];
+const SHOTS = [["vs-01.jpg",1,4.5,1],["vs-02.jpg",1,73.5,1],["vs-03.jpg",1,118.5,1],["vs-05.jpg",1,124.5,2],["vs-06.jpg",1,154.5,0],["vs-07.jpg",1,154.5,1],["vs-11.jpg",1,169.5,1],["vs-12.jpg",1,226.5,0],["vs-15.jpg",2,85.5,0],["vs-20.jpg",2,154.5,2],["vs-21.jpg",2,157.5,1],["vs-28.jpg",3,10.5,0],["vs-29.jpg",3,10.5,1],["vs-38.jpg",3,76.5,2],["vs-39.jpg",3,85.5,1],["vs-54.jpg",4,10.5,1],["vs-69.jpg",4,115.5,0],["vs-70.jpg",5,52.5,1],["vs-71.jpg",5,84,1]];
 const LABPAPER = {"worlds": 1.829, "pagoda": 0.752, "fertility": 1.068, "palace": 1.112, "basket": 1.606, "boat": 1.675, "crypt": 0.608, "goddess": 0.752, "steps": 2.311, "facade": 0.8, "airplane": 1.318};
 function catMedia(cat) {
   const out = [];
@@ -2980,8 +2998,8 @@ function catMedia(cat) {
     mz.items.forEach(it => {
       if (only === 'videos' && !it.video) return;
       if (it.video && cat === "Film" && /origin-antwerp|frieze-trailer-2/.test(it.video)) return;
-      if (it.video && cat === "Film" && /frieze-reel/.test(it.video)) { out.push({ still: true, lazy: true, video: it.video, poster: it.poster, ar: it.ar, cap: cap + (it.label ? ' · ' + it.label : '') }); return; }
-      if (it.video && /voyage-ch\d/.test(it.video) && cat === "Film") { const n = +it.video.match(/ch(\d)/)[1]; SHOTS.filter(x => x[1] === n).forEach(([src, c, t, k]) => out.push({ still: true, lazy: true, video: it.video, poster: src, start: t, pos: ['0%', '50%', '100%'][k], ar: 1.684, panel: k, shot: src !== 'vs-06.jpg', cap: cap + (it.label ? ' · ' + it.label : '') })); return; }
+      if (it.video && cat === "Film" && /frieze-reel/.test(it.video)) { out.push({ still: true, video: it.video, poster: it.poster, ar: it.ar, cap: cap + (it.label ? ' · ' + it.label : '') }); return; }
+      if (it.video && /voyage-ch\d/.test(it.video) && cat === "Film") { const n = +it.video.match(/ch(\d)/)[1]; SHOTS.filter(x => x[1] === n).forEach(([src, c, t, k]) => out.push({ still: true, video: it.video, poster: src, start: t, pos: ['0%', '50%', '100%'][k], ar: 1.684, panel: k, shot: src !== 'vs-06.jpg', cap: cap + (it.label ? ' · ' + it.label : '') })); return; }
       if (it.video && /voyage-ch\d/.test(it.video)) { [0, 1, 2].forEach(k => out.push({ still: true, video: it.video, poster: it.poster, start: (it.start || 0) + k * 37, pos: ['0%', '50%', '100%'][k], ar: 1.684, panel: k, cap: cap + (it.label ? ' · ' + it.label : '') })); return; }
       if (it.video && !it.panel && out.some(o => o.video === it.video && o.panel === undefined)) return;
       if (it.video) out.push({ still: true, video: it.video, poster: it.poster, start: it.start, ar: it.ar || 1.778, cap: cap + (it.label ? ' · ' + it.label : '') });
@@ -3016,17 +3034,18 @@ function Collage({ items, onOpen, film, hero }) {
   const sorted = React.useMemo(() => { const x = items.slice().sort((a, b) => hueOf(a) - hueOf(b)); const pi = x.findIndex(it => /cp-antwerp/.test(it.video || '')); if (pi > 0) x.unshift(x.splice(pi, 1)[0]); const sh = x.filter(it => it.shot); if (sh.length) { const rest = x.filter(it => !it.shot); const outS = []; let b = 0; sh.forEach((it, i) => { outS.push(it); if (i % 6 === 5 && b < rest.length) outS.push(rest[b++]); }); while (b < rest.length) outS.push(rest[b++]); return outS; } const ch = x.filter(it => /voyage-ch\d/.test(it.video || '')); if (ch.length) { const byC = {}; ch.forEach(it => { const n = it.video.match(/ch(\d)/)[1]; (byC[n] = byC[n] || []).push(it); }); const keys = Object.keys(byC).sort(); const seq = []; for (let r = 0; r < 3; r++) keys.forEach((n, j) => { const arr = byC[n].sort((a, b) => a.panel - b.panel); const it = arr[(j + r) % arr.length]; if (it && !seq.includes(it)) seq.push(it); }); ch.forEach(it => { if (!seq.includes(it)) seq.push(it); }); const rest = x.filter(it => !ch.includes(it)); const outS = []; let a = 0, b = 0; while (a < seq.length || b < rest.length) { if (a < seq.length) outS.push(seq[a++]); if (a < seq.length) outS.push(seq[a++]); if (b < rest.length) outS.push(rest[b++]); } return outS; } const lb = x.filter(it => /lab-ill-/.test(it.src || '')); return lb.length ? lb.concat(x.filter(it => !lb.includes(it))) : x; }, [items]);
   const HS = mobile ? [200, 130, 170, 120] : [340, 190, 260, 170, 300, 210];
   const rows = [];
+  let fh = null;
   if (W && film) {
     const TS = mobile ? [190, 140, 175] : [330, 215, 270, 175, 300, 200];
     let pool = sorted.slice(), row = [], acc = 0, k = 0;
     const nat = (r, a) => (W - GAP * (r.length - 1)) / a;
-    if (hero) { const hi = pool.findIndex(it => hero.test(it.video || '')); if (hi >= 0) { const H0 = pool.splice(hi, 1)[0]; const side = []; pool = pool.filter(it => !side.includes(it)); rows.push([H0, ...side]); k++; } }
+    if (hero) { const hi = pool.findIndex(it => hero.test(it.video || '')); if (hi >= 0) { const H0 = pool.splice(hi, 1)[0]; fh = { H0, side: pool.splice(0, 2) }; } }
     const lumOf = it => { const k = (it.poster || it.src || '').split('/').pop(); return LUM[k] !== undefined ? LUM[k] : 80; };
-    if (!hero) { pool.sort((a, b) => lumOf(a) - lumOf(b)); const ai = pool.findIndex(it => /cp-antwerp/.test(it.video || '')); if (ai > 0) pool.unshift(pool.splice(ai, 1)[0]); }
+    if (!hero) { pool.sort((a, b) => lumOf(a) - lumOf(b)); const ai = pool.findIndex(it => /cp-antwerp/.test(it.video || '')); if (ai > 0) pool.unshift(pool.splice(ai, 1)[0]); const ti = pool.findIndex(it => /vs-02\.jpg/.test(it.poster || '')); if (ti > 0) pool.unshift(pool.splice(ti, 1)[0]); }
     const hasShots = pool.some(it => it.shot && /voyage-ch/.test(it.video || '')); const feat = hasShots ? pool.filter(it => !it.shot) : []; pool = pool.filter(it => !feat.includes(it));
     const wides = pool.filter(it => (it.ar || 1.5) > 3); pool = pool.filter(it => !wides.includes(it)); const base = rows.length;
     pool.forEach(it => { const ar = it.ar || 1.5; row.push(it); acc += ar; if (nat(row, acc) <= TS[k % TS.length]) { rows.push(row); row = []; acc = 0; k++; } });
-    if (row.length) { const prev = rows[rows.length - 1]; const h = nat(row, acc); if (h > TS[k % TS.length] * 1.45 && prev && !(prev.length === 1 && (prev[0].ar || 1.5) > 3) && !(hero && rows.length === 1)) { const all = prev.concat(row); const tot = all.reduce((q, it) => q + (it.ar || 1.5), 0); if (nat(all, tot) >= 150) rows[rows.length - 1] = all; else { let c = 0, i = 0; while (i < all.length - 1 && c + (all[i].ar || 1.5) <= tot / 2 + 0.3) c += all[i++].ar || 1.5; rows[rows.length - 1] = all.slice(0, i); rows.push(all.slice(i)); } } else rows.push(row); }
+    if (row.length) { const prev = rows[rows.length - 1]; if (prev && !(prev.length === 1 && (prev[0].ar || 1.5) > 3)) { prev.push(...row); } else { rows.push(row); } row = []; acc = 0; }
     if (feat.length) { const tall = feat.filter(it => (it.ar || 1.5) < 1).sort((a, b) => lumOf(a) - lumOf(b)), flat = feat.filter(it => (it.ar || 1.5) >= 1).sort((a, b) => lumOf(a) - lumOf(b)); const frows = []; let flip = 0; if (mobile) { const tt = tall.splice(0), ff = flat.splice(0); while (tt.length || ff.length) { if (ff.length) frows.push([ff.shift()]); if (tt.length) frows.push(tt.splice(0, tt.length === 3 ? 3 : 2)); } } while (tall.length || flat.length) { const g = flip % 2 === 0 ? [tall.shift(), flat.shift()] : [flat.shift(), tall.shift()]; const gg = g.filter(Boolean); if (gg.length === 1 && frows.length) frows[frows.length - 1].push(gg[0]); else if (gg.length) frows.push(gg); flip++; } const norm = rows.splice(base); const avg = r => r.reduce((x, it) => x + lumOf(it), 0) / r.length; const out = norm.slice(); frows.sort((a, b) => avg(a) - avg(b)).forEach(fr => { const v = avg(fr); let at = out.findIndex(r => avg(r) > v); if (at < 0) at = out.length; if (at > 0 && out[at - 1] && out[at - 1].some(x => !x.shot)) at = Math.min(out.length, at + 1); out.splice(at, 0, fr); }); rows.push(...out); }
     if (wides.length) { const norm = rows.splice(base); const out = []; const m = Math.max(wides.length, norm.length); for (let i = 0; i < m; i++) { if (wides[i]) out.push([wides[i]]); if (norm[i]) out.push(norm[i]); } rows.push(...out); }
   }
@@ -3061,8 +3080,16 @@ function Collage({ items, onOpen, film, hero }) {
   }
   return (
     <div ref={ref} className="collage" onMouseLeave={() => document.querySelectorAll('.catwall .cl-media video').forEach(v => v.play().catch(() => {}))} style={{ display: 'flex', flexDirection: 'column', gap: GAP + 'px' }}>
+      {W > 0 && fh && (() => { const aH = fh.H0.ar || 1.778, sd = fh.side;
+        if (sd.length < 2) { const h = W / aH; return <div style={{ display: 'flex', height: h + 'px' }}>{tile(fh.H0, 'h', W, h)}</div>; }
+        const aS = ((sd[0].ar || 1.778) + (sd[1].ar || 1.778)) / 2;
+        const Hh = (W - GAP + GAP * aS / 2) / (aH + aS / 2), colW = W - GAP - Hh * aH, ih = (Hh - GAP) / 2;
+        return (<div style={{ display: 'flex', gap: GAP + 'px', height: Hh + 'px' }}>
+          {tile(fh.H0, 'h', Hh * aH, Hh)}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: GAP + 'px' }}>{sd.map((it, i) => tile(it, 'hs' + i, colW, ih))}</div>
+        </div>); })()}
       {W > 0 && rows.map((row, ri) => { const sum = row.reduce((a, it) => a + (it.ar || 1.5), 0); const last = ri === rows.length - 1;
-        let h = (W - GAP * (row.length - 1)) / sum; if (last && !film) h = Math.min(h, HS[ri % HS.length]); if (film) h = Math.min(h, row.some(x => !x.shot) && row.length <= 3 ? 500 : 400);
+        let h = (W - GAP * (row.length - 1)) / sum; if (last && !film) h = Math.min(h, HS[ri % HS.length]);
         return (
         <div key={ri} style={{ display: 'flex', gap: GAP + 'px', height: h + 'px' }}>
           {row.map((it, i) => tile(it, i, h * (it.ar || 1.5)))}
@@ -3095,14 +3122,14 @@ function CategoryPage({ cat, onCat }) {
               {sc === "Artistic Film" ? <>
                 {[[1, "Geology"], [2, "Desert Diamonds"], [3, "River Diamonds"], [4, "Ice Diamonds"], [5, "Cosmic Diamonds"]].map(([n, t], j) => { const ci = its.filter(it => !(it.cap || "").startsWith("The Panther") && voyCh(it) === n); return ci.length ? <React.Fragment key={n}>{j > 0 && <div className="cat-thin" />}<p className="ch-h"><em>{tr("Chapter")} {["I", "II", "III", "IV", "V"][n - 1]}</em> · {tr(t)}</p><div className="catwall"><Collage items={ci} onOpen={open} film /></div></React.Fragment> : null; })}
                 {(() => { const ci = its.filter(it => !(it.cap || "").startsWith("The Panther") && !voyCh(it)); return ci.length ? <><div className="cat-thin" /><div className="catwall"><Collage items={ci} onOpen={open} film /></div></> : null; })()}
-                {its.some(it => (it.cap || "").startsWith("The Panther")) && <><div className="cat-thin" /><div className="catwall"><Collage items={its.filter(it => (it.cap || "").startsWith("The Panther"))} onOpen={open} film /></div></>}
+                {its.some(it => (it.cap || "").startsWith("The Panther")) && <><div className="cat-thin" /><p className="ch-h"><em>{tr("The Panther Myth")}</em> · {tr("a film on the myth of the panther")}</p><div className="catwall"><Collage items={its.filter(it => (it.cap || "").startsWith("The Panther"))} onOpen={open} film /></div></>}
               </> : <div className="catwall"><Collage items={its} onOpen={open} film hero={sc === "Motion Design" ? /talking-gem/ : sc === "Brand Film" ? /antwerp/ : null} /></div>}
             </section>) : null; })}</div>
         : cat === "Editorial"
         ? <div style={fa(r, 2)}>{[["Art Books", /^book-/], ["Brand Publications", /^obook-/], ["Illustration", /^lab-ill-/], ["Visual Art", /^visual-/]].map(([h, re]) => { const its = items.filter(it => re.test(it.src || it.poster || "")); return its.length ? (
             <section key={h} className="cat-sec">
               <div className="cat-sec-h"><h3>{tr(h)}</h3></div>
-              {h === "Art Books" ? <><p className="bp-t">Voyage through the Diamond Realm · <em>{tr("The Art Book")}</em></p><div className="bp-wrap"><Book3D cover="vab-cover.jpg" cloth={0x8c8474} ratio={496.063 / 311.811} pages={[null, {s:"vab-002.jpg",u:[0,.5]}, {s:"vab-002.jpg",u:[.5,1]}, {s:"vab-004.jpg",u:[0,.5]}, {s:"vab-004.jpg",u:[.5,1]}, {s:"vab-007.jpg",u:[0,.5]}, {s:"vab-007.jpg",u:[.5,1]}, {s:"vab-008.jpg",u:[0,.5]}, {s:"vab-008.jpg",u:[.5,1]}, {s:"vab-010.jpg",u:[0,.5]}, {s:"vab-010.jpg",u:[.5,1]}, {s:"vab-014.jpg",u:[0,.5]}, {s:"vab-014.jpg",u:[.5,1]}, {s:"vab-016.jpg",u:[0,.5]}, {s:"vab-016.jpg",u:[.5,1]}, {s:"vab-020.jpg",u:[0,.53302]}, {s:"vab-020.jpg",u:[.53302,1],c:1}, {s:"vab-021.jpg",u:[0,.46698],c:1}, {s:"vab-021.jpg",u:[.46698,1]}, {s:"vab-023.jpg",u:[0,.5]}, {s:"vab-023.jpg",u:[.5,1]}, {s:"vab-029.jpg",u:[0,.5]}, {s:"vab-029.jpg",u:[.5,1]}, {s:"vab-031.jpg",u:[0,.5]}, {s:"vab-031.jpg",u:[.5,1]}, {s:"vab-037.jpg",u:[0,.5]}, {s:"vab-037.jpg",u:[.5,1]}, {s:"vab-038.jpg",u:[0,.5]}, {s:"vab-038.jpg",u:[.5,1]}, {s:"vab-044.jpg",u:[0,.5]}, {s:"vab-044.jpg",u:[.5,1]}, {s:"vab-049.jpg",u:[0,.5]}, {s:"vab-049.jpg",u:[.5,1]}, {s:"vab-054.jpg",u:[0,.5]}, {s:"vab-054.jpg",u:[.5,1]}, {s:"vab-056.jpg",u:[0,.5]}, {s:"vab-056.jpg",u:[.5,1]}, {s:"vab-057.jpg",u:[0,.53302]}, {s:"vab-057.jpg",u:[.53302,1],c:1}, {s:"vab-058.jpg",u:[0,.46698],c:1}, {s:"vab-058.jpg",u:[.46698,1]}, {s:"vab-061.jpg",u:[0,.5]}, {s:"vab-061.jpg",u:[.5,1]}, {s:"vab-064.jpg",u:[0,.5]}, {s:"vab-064.jpg",u:[.5,1]}, {s:"vab-067.jpg",u:[0,.5]}, {s:"vab-067.jpg",u:[.5,1]}, {s:"vab-070.jpg",u:[0,.5]}, {s:"vab-070.jpg",u:[.5,1]}, {s:"vab-076.jpg",u:[0,.5]}, {s:"vab-076.jpg",u:[.5,1]}, null]} /><div className="bp-pdf"><PdfViewer url="voyage-art-book.pdf" /></div></div><div className="cat-thin" /><div className="catwall"><Collage items={its} onOpen={open} film /></div></> : h === "Illustration" ? <div className="catwall"><Collage items={its.map(it => { const k = (it.src.match(/lab-ill-(\w+)/) || [])[1]; return k ? { ...it, src: "lab-paper-" + k + ".jpg", full: "lab-paper-" + k + ".jpg", ar: LABPAPER[k] } : it; })} onOpen={open} film /></div> : h === "Brand Publications"
+              {h === "Art Books" ? <><p className="bp-t">Voyage through the Diamond Realm · <em>{tr("The Art Book")}</em></p><div className="bp-wrap"><Book3D cover="vab-cover.jpg" cloth={0x8c8474} ratio={496.063 / 311.811} pages={[null, {s:"vab-002.jpg",u:[0,.5]}, {s:"vab-002.jpg",u:[.5,1]}, {s:"vab-004.jpg",u:[0,.5]}, {s:"vab-004.jpg",u:[.5,1]}, {s:"vab-007.jpg",u:[0,.5]}, {s:"vab-007.jpg",u:[.5,1]}, {s:"vab-008.jpg",u:[0,.5]}, {s:"vab-008.jpg",u:[.5,1]}, {s:"vab-010.jpg",u:[0,.5]}, {s:"vab-010.jpg",u:[.5,1]}, {s:"vab-014.jpg",u:[0,.5]}, {s:"vab-014.jpg",u:[.5,1]}, {s:"vab-016.jpg",u:[0,.5]}, {s:"vab-016.jpg",u:[.5,1]}, {s:"vab-020.jpg",u:[0,.53302]}, {s:"vab-020.jpg",u:[.53302,1],c:1}, {s:"vab-021.jpg",u:[0,.46698],c:1}, {s:"vab-021.jpg",u:[.46698,1]}, {s:"vab-023.jpg",u:[0,.5]}, {s:"vab-023.jpg",u:[.5,1]}, {s:"vab-029.jpg",u:[0,.5]}, {s:"vab-029.jpg",u:[.5,1]}, {s:"vab-031.jpg",u:[0,.5]}, {s:"vab-031.jpg",u:[.5,1]}, {s:"vab-037.jpg",u:[0,.5]}, {s:"vab-037.jpg",u:[.5,1]}, {s:"vab-038.jpg",u:[0,.5]}, {s:"vab-038.jpg",u:[.5,1]}, {s:"vab-044.jpg",u:[0,.5]}, {s:"vab-044.jpg",u:[.5,1]}, {s:"vab-049.jpg",u:[0,.5]}, {s:"vab-049.jpg",u:[.5,1]}, {s:"vab-054.jpg",u:[0,.5]}, {s:"vab-054.jpg",u:[.5,1]}, {s:"vab-056.jpg",u:[0,.5]}, {s:"vab-056.jpg",u:[.5,1]}, {s:"vab-057.jpg",u:[0,.53302]}, {s:"vab-057.jpg",u:[.53302,1],c:1}, {s:"vab-058.jpg",u:[0,.46698],c:1}, {s:"vab-058.jpg",u:[.46698,1]}, {s:"vab-061.jpg",u:[0,.5]}, {s:"vab-061.jpg",u:[.5,1]}, {s:"vab-064.jpg",u:[0,.5]}, {s:"vab-064.jpg",u:[.5,1]}, {s:"vab-067.jpg",u:[0,.5]}, {s:"vab-067.jpg",u:[.5,1]}, {s:"vab-070.jpg",u:[0,.5]}, {s:"vab-070.jpg",u:[.5,1]}, {s:"vab-076.jpg",u:[0,.5]}, {s:"vab-076.jpg",u:[.5,1]}, null]} /><div className="bp-pdf"><PdfViewer url="voyage-art-book.pdf" /></div></div><div className="catwall"><Collage items={its} onOpen={open} film /></div></> : h === "Illustration" ? <div className="catwall"><Collage items={its.map(it => { const k = (it.src.match(/lab-ill-(\w+)/) || [])[1]; return k ? { ...it, src: "lab-paper-" + k + ".jpg", full: "lab-paper-" + k + ".jpg", ar: LABPAPER[k] } : it; })} onOpen={open} film /></div> : h === "Brand Publications"
                 ? <><p className="bp-t">ORIGIN <i>by</i> De Beers Group · <em>{tr("The Book")}</em></p><div className="bp-wrap"><Book3D cover="obook-p00.jpg" pages={its.map(it => it.src).sort()} /><div className="bp-pdf"><PdfViewer url="origin-book.pdf" /></div></div><p className="bp-t" style={{ marginTop: 56 }}>ORIGIN <i>by</i> De Beers Group · <em>{tr("The Art Notebook")}</em></p><div className="bp-wrap"><Book3D cover="anb-001.jpg" cloth={0xa98b66} ratio={510.236 / 325.984} pages={["anb-002.jpg", "anb-003.jpg", "anb-004.jpg", "anb-015.jpg", "anb-016.jpg", "anb-017.jpg", "anb-018.jpg", "anb-035.jpg", "anb-036.jpg", "anb-049.jpg", "anb-050.jpg", "anb-067.jpg", "anb-068.jpg", "anb-079.jpg", "anb-080.jpg", "anb-081.jpg", "anb-082.jpg", "anb-099.jpg", "anb-100.jpg", "anb-131.jpg", "anb-132.jpg", "anb-143.jpg", "anb-144.jpg", "anb-146.jpg"]} /><div className="bp-pdf"><PdfViewer url="origin-notebook.pdf" /></div></div></>
                 : <div className="catwall"><Collage items={its} onOpen={open} film /></div>}
             </section>) : null; })}</div>
