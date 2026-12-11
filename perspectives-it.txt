@@ -3,6 +3,10 @@ rubric: heritage
 title: Il gioiello, lusso pubblico
 standfirst: Le pietre più grandi sono appartenute a lungo a santuari e a corone prima di appartenere a singole persone. Il furto del Louvre ha ricordato che questa proprietà comune sopravvive nelle coscienze, e che oggi ne hanno la custodia le Maison.
 dek: Dal tesoro di Saint-Denis al furto del Louvre, lo splendore comune.
+fig: banner-cutting.jpg
+figlabel: Diamante grezzo
+figcap: Un diamante grezzo sopra un paesaggio desertico. Immagine dal portfolio Di Fiorini.
+lede: 2
 
 La mattina di domenica 19 ottobre 2025 otto gioielli della Corona hanno lasciato la Galleria di Apollo da una finestra, in pochi minuti, e un intero paese si è sentito spogliato di ornamenti che nessuno dei suoi cittadini aveva mai portato né avrebbe mai portato. L'emozione ha superato di gran lunga gli ottantotto milioni di euro della stima resa pubblica dalla procura, e merita l'attenzione di un'industria che considera di solito il gioiello l'oggetto privato per eccellenza, acquistato per una persona e portato su un solo corpo. Rivela che il gioiello possiede una seconda vita, questa volta pubblica, la cui storia risale ben più indietro di quella di place Vendôme, e che Emma Carenini invita a rileggere quando ricorda che il lusso fu a lungo pensato come un bene comune, dalle terme romane ai giardini reali aperti al passeggio.
 
@@ -357,6 +361,8 @@ title: A che cosa serve un gioiello?
 standfirst: Trentatré conchiglie forate, vecchie di almeno centoquarantaduemila anni, precedono di gran lunga ogni immagine dipinta e ogni scrittura. Ciò che l'ornamento faceva allora illumina ciò che le Maison vendono ancora.
 dek: Trentatré conchiglie, centoquarantaduemila anni.
 quote: Un gioiello serve a tenere insieme i vivi, e i vivi con i loro morti.
+img: book-04-covers.jpg
+imgalt: Due libri rilegati in tela, nella tinta della fascia
 
 Nella grotta di Bizmoune, presso Essaouira, l'équipe di Abdeljalil Bouzouggar ha portato alla luce trentatré piccole conchiglie marine della specie *Tritia gibbosula*, forate e levigate dallo sfregamento di un legaccio, su cui restano tracce di ocra rossa, che la datazione pubblicata nel 2021 fa risalire ad almeno centoquarantaduemila anni fa. Queste perline, i più antichi ornamenti conosciuti, precedono di centomila anni le pitture di Chauvet e di più ancora l'invenzione della scrittura. La stessa specie di conchiglia si ritrova, forata allo stesso modo, a Taforalt e fino al Levante, per decine di millenni, come se una convenzione si fosse trasmessa da un gruppo all'altro attraverso tutto il nord dell'Africa.
 

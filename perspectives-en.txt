@@ -3,6 +3,10 @@ rubric: heritage
 title: The Jewel as Public Luxury
 standfirst: The greatest stones long belonged to sanctuaries and crowns before they belonged to individuals. The Louvre theft was a reminder that this common ownership survives in people's minds, and that the Maisons are now its custodians.
 dek: From the treasury of Saint-Denis to the Louvre theft, a shared splendour.
+fig: banner-cutting.jpg
+figlabel: Rough diamond
+figcap: A rough diamond above a desert landscape. Image from the Di Fiorini portfolio.
+lede: 2
 
 On the morning of Sunday 19 October 2025, eight of the French Crown Jewels left the Galerie d'Apollon through a window, in a matter of minutes, and an entire country felt robbed of ornaments that none of its citizens had ever worn or ever would. The emotion far exceeded the eighty-eight million euros of the estimate made public by the Paris prosecutor's office, and it deserves the attention of an industry that usually regards the jewel as the private object par excellence, acquired for one person and worn on a single body. It reveals that the jewel has a second life, a public one, whose history reaches back much further than that of the place Vendôme, and which Emma Carenini invites us to reread when she recalls that luxury was long conceived as a common good, from the Roman baths to the royal gardens opened to strollers.
 
@@ -357,6 +361,8 @@ title: What Is a Jewel For?
 standfirst: Thirty-three pierced shells, at least one hundred and forty-two thousand years old, precede by far every painted image and all writing. What adornment did then sheds light on what the Maisons still sell.
 dek: Thirty-three shells, one hundred and forty-two thousand years.
 quote: A jewel serves to hold the living together, and the living with their dead.
+img: book-04-covers.jpg
+imgalt: Two cloth-bound books, tinted in the tone of the panel
 
 In the cave of Bizmoune, near Essaouira, the team of Abdeljalil Bouzouggar brought to light thirty-three small marine shells of the species *Tritia gibbosula*, pierced and polished by the rubbing of a cord, on which traces of red ochre remain, and which the dating published in 2021 places at one hundred and forty-two thousand years at least. These beads, the oldest known ornaments, precede the paintings of Chauvet by a hundred thousand years and the invention of writing by more still. The same species of shell is found, pierced in the same way, at Taforalt and as far as the Levant, over tens of millennia, as though a convention had been handed on from one group to another across the whole of North Africa.
 

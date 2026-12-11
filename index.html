@@ -1257,7 +1257,6 @@ const I18N = { fr: {
 "Direction": "Direzione",
 "Research": "Ricerca",
 "Writing": "Scrittura",
-"Perspectives": "Prospettive",
 "About": "Profilo",
 "Creative & Strategic Director": "Direttrice creativa e strategica",
 "Art & Jewellery Historian": "Storica dell'arte e del gioiello",
@@ -1579,7 +1578,6 @@ const I18N = { fr: {
 "Direction": "创意指导",
 "Research": "研究",
 "Writing": "写作",
-"Perspectives": "视角",
 "About": "关于",
 "Creative & Strategic Director": "创意与战略总监",
 "Art & Jewellery Historian": "艺术与珠宝史学家",
@@ -2008,7 +2006,7 @@ function Nav({ current, onChange, lang, setLang }) {
           <span style={{ position: "absolute", bottom: 0, left: "50%", transform: "translateX(-50%)", width: current === "Profile" ? "100%" : "0%", height: "1px", background: "currentColor", transition: "width 0.16s ease" }} />
         </button>
         <button onClick={() => { onChange("Perspectives"); window.scrollTo({top:0,behavior:"smooth"}); }} style={{ background: "none", border: "none", fontFamily: "'Outfit',sans-serif", fontSize: "10.5px", fontWeight: current === "Perspectives" ? 500 : 350, letterSpacing: "3px", textTransform: "uppercase", color: "#9e948a", padding: "6px 0", position: "relative", transition: "color 0.4s ease", cursor: "pointer" }}>
-          {tr("Perspectives")}
+          {tr("The Art of Adornment")}
           <span style={{ position: "absolute", bottom: 0, left: "50%", transform: "translateX(-50%)", width: current === "Perspectives" ? "100%" : "0%", height: "1px", background: "currentColor", transition: "width 0.16s ease" }} />
         </button>
         <a href="https://www.linkedin.com/in/difiorini" target="_blank" rel="noopener noreferrer" style={{ color: "#9e948a", display: "flex", alignItems: "center", transition: "opacity 0.3s" }} onMouseEnter={e=>e.currentTarget.style.opacity="0.6"} onMouseLeave={e=>e.currentTarget.style.opacity="1"}>
@@ -2036,7 +2034,7 @@ function Nav({ current, onChange, lang, setLang }) {
       </React.Fragment>)}
     </div>
     <div className={"mmenu" + (mOpen && scrolled ? " open" : "")}>
-      {[["Profile","About"],["Perspectives","Perspectives"],["Direction","Creative Direction"],["Research","Research"],["Writing","Writing"]].map(([k, l]) => (
+      {[["Profile","About"],["Perspectives","The Art of Adornment"],["Direction","Creative Direction"],["Research","Research"],["Writing","Writing"]].map(([k, l]) => (
         <button key={k} className={current === k ? "on" : ""} onClick={() => { setMOpen(false); onChange(k); window.scrollTo({top:0,behavior:"smooth"}); }}><span>{tr(l)}</span><span className="arr">→</span></button>
       ))}
       <div className="mlang">{['en','fr','it','zh'].map(l => <button key={l} className={lang === l ? 'on' : ''} onClick={() => setLang(l)}>{l === "zh" ? "中文" : l}</button>)}</div>
@@ -3179,9 +3177,9 @@ function Perspectives({ onNav }) {
 }
 
 function App() {
-  const ROUTES = { Profile: "/", Direction: "/creative-direction", Research: "/research", Writing: "/writing", Perspectives: "/perspectives", "cat:Film": "/film", "cat:Editorial": "/editorial", "cat:Brand Identity": "/brand-identity", "cat:Installation": "/installation", "cat:Digital Worlds": "/digital-worlds" };
-  const TITLES = { Profile: "Di Fiorini", Direction: "Creative Direction · Di Fiorini", Research: "Research · Di Fiorini", Writing: "Writing · Di Fiorini", Perspectives: "Perspectives · Di Fiorini", "cat:Film": "Film · Di Fiorini", "cat:Editorial": "Editorial · Di Fiorini", "cat:Brand Identity": "Brand Identity · Di Fiorini", "cat:Installation": "Installation · Di Fiorini", "cat:Digital Worlds": "Digital Worlds · Di Fiorini" };
-  const fromPath = () => { const p = location.pathname.replace(/\/+$/, "") || "/"; if (/^\/writing\/[a-z0-9-]+$/.test(p)) return "Writing"; if (/^\/perspectives\/[a-z0-9-]+$/.test(p)) return "Perspectives"; return Object.keys(ROUTES).find(k => ROUTES[k] === p) || "Profile"; };
+  const ROUTES = { Profile: "/", Direction: "/creative-direction", Research: "/research", Writing: "/writing", Perspectives: "/the-art-of-adornment", "cat:Film": "/film", "cat:Editorial": "/editorial", "cat:Brand Identity": "/brand-identity", "cat:Installation": "/installation", "cat:Digital Worlds": "/digital-worlds" };
+  const TITLES = { Profile: "Di Fiorini", Direction: "Creative Direction · Di Fiorini", Research: "Research · Di Fiorini", Writing: "Writing · Di Fiorini", Perspectives: "The Art of Adornment · Di Fiorini", "cat:Film": "Film · Di Fiorini", "cat:Editorial": "Editorial · Di Fiorini", "cat:Brand Identity": "Brand Identity · Di Fiorini", "cat:Installation": "Installation · Di Fiorini", "cat:Digital Worlds": "Digital Worlds · Di Fiorini" };
+  const fromPath = () => { const p = location.pathname.replace(/\/+$/, "") || "/"; if (/^\/writing\/[a-z0-9-]+$/.test(p)) return "Writing"; if (/^\/(?:the-art-of-adornment|kaleidoscope|perspectives)(?:\/[a-z0-9-]+)?$/.test(p)) return "Perspectives"; return Object.keys(ROUTES).find(k => ROUTES[k] === p) || "Profile"; };
   const [page, setPageRaw] = useState(fromPath);
   const setPage = p => { setPageRaw(p); if (ROUTES[p] && location.pathname !== ROUTES[p]) history.pushState({ page: p }, "", ROUTES[p]); };
   useEffect(() => { const f = () => setPageRaw(fromPath()); window.addEventListener("popstate", f); return () => window.removeEventListener("popstate", f); }, []);

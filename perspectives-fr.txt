@@ -3,6 +3,10 @@ rubric: heritage
 title: Le joyau, luxe public
 standfirst: Les plus grandes pierres ont longtemps appartenu à des sanctuaires et à des couronnes avant d'appartenir à des personnes. Le vol du Louvre a rappelé que cette propriété commune survit dans les esprits, et que les Maisons en ont aujourd'hui la charge.
 dek: Du trésor de Saint-Denis au vol du Louvre, la splendeur commune.
+fig: banner-cutting.jpg
+figlabel: Diamant brut
+figcap: Un diamant brut au-dessus d'un paysage désertique. Image du portfolio Di Fiorini.
+lede: 2
 
 Le dimanche 19 octobre 2025, au matin, huit joyaux de la Couronne ont quitté la galerie d'Apollon par une fenêtre, en quelques minutes, et un pays entier s'est senti dépouillé de parures qu'aucun de ses citoyens n'avait portées ni ne porterait jamais. L'émotion a dépassé de loin les quatre-vingt-huit millions d'euros de l'estimation rendue publique par le parquet, et elle mérite l'attention d'une industrie qui tient d'ordinaire le bijou pour l'objet privé par excellence, acquis pour une personne et porté sur un seul corps. Elle révèle que le joyau possède une seconde vie, publique celle-là, dont l'histoire remonte bien plus haut que celle de la place Vendôme, et qu'Emma Carenini invite à relire lorsqu'elle rappelle que le luxe fut longtemps pensé comme un bien commun, des thermes romains aux jardins royaux ouverts à la promenade.
 
@@ -357,6 +361,8 @@ title: À quoi sert un bijou ?
 standfirst: Trente-trois coquillages percés, vieux d'au moins cent quarante-deux mille ans, précèdent de très loin toute image peinte et toute écriture. Ce que la parure faisait alors éclaire ce que vendent encore les Maisons.
 dek: Trente-trois coquillages, cent quarante-deux mille ans.
 quote: Un bijou sert à tenir ensemble les vivants, et les vivants avec leurs morts.
+img: book-04-covers.jpg
+imgalt: Deux livres reliés en toile, teintés dans le ton du bandeau
 
 Dans la grotte de Bizmoune, près d'Essaouira, l'équipe d'Abdeljalil Bouzouggar a mis au jour trente-trois petits coquillages marins de l'espèce *Tritia gibbosula*, percés et polis par le frottement d'un lien, où subsistent des traces d'ocre rouge, que la datation publiée en 2021 fait remonter à cent quarante-deux mille ans au moins. Ces perles, les plus anciennes parures connues, précèdent de cent mille ans les peintures de Chauvet et de plus encore l'invention de l'écriture. La même espèce de coquillage se retrouve, percée de la même façon, à Taforalt et jusqu'au Levant, sur des dizaines de millénaires, comme si une convention s'était transmise d'un groupe à l'autre à travers tout le nord de l'Afrique.
 
