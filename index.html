@@ -618,7 +618,8 @@ function makeBook(el, opt) {
   }
   const tex = (src, flip, mat, win) => { const x = tl.load(src, im => { dirty = true; if (mat) goldify(mat, im.image, flip, win); }); x.encoding = T.sRGBEncoding; x.minFilter = T.LinearMipmapLinearFilter; x.anisotropy = aniso; setWin(x, flip, win); return x; };
   const cloth = new T.MeshLambertMaterial({ color: lin(opt.cloth || 0x9a4a22) }), endp = new T.MeshLambertMaterial({ color: lin(0xe9dfcc) });
-  const coverMat = new T.MeshStandardMaterial({ metalness: 0, roughness: .8 }); coverMat.map = tex(opt.cover, false, coverMat);
+  const coverMat = new T.MeshStandardMaterial({ metalness: 0, roughness: .92 }); coverMat.map = tex(opt.cover, false, coverMat);
+  if (opt.coverRelief) { coverMat.bumpMap = tex(opt.coverRelief); coverMat.bumpScale = 0.045; }
   // plats
   const back = new T.Mesh(new T.BoxGeometry(Wb, t, Hb), [cloth, cloth, endp, cloth, cloth, cloth]); back.position.set(Wb / 2, t / 2, 0); back.castShadow = back.receiveShadow = true; book.add(back);
   const spineG = new T.Group(); spineG.position.set(-t, 0, 0); book.add(spineG);
@@ -650,6 +651,19 @@ function makeBook(el, opt) {
     mf.receiveShadow = mb.receiveShadow = true; mf.castShadow = !cal; mf.frustumCulled = mb.frustumCulled = false;
     mf.renderOrder = mb.renderOrder = cal ? 1 : 0;
     blockG.add(mf, mb); leaves.push({ g, pos, mf, mb, W: lw, z0, z1, last: -9, lastDir: 0 });
+  }
+  const gilt = new T.MeshStandardMaterial({ color: lin(0xC3A24A), metalness: 1, roughness: 0.3 });
+  const edgeM = new T.MeshStandardMaterial({ color: lin(0xEFE7D6), metalness: 0, roughness: 0.92 });
+  const mkBlock = left => { const m = new T.Mesh(new T.BoxGeometry(1, 1, 1),
+    left ? [edgeM, gilt, edgeM, edgeM, gilt, gilt] : [gilt, edgeM, edgeM, edgeM, gilt, gilt]);
+    m.castShadow = m.receiveShadow = true; book.add(m); return m; };
+  const blkR = mkBlock(false), blkL = mkBlock(true);
+  function poseBlocks(p) {
+    let nL = 0, nR = 0;
+    for (let k = 0; k < N; k++) { if (p[k] > 0.995) nL++; else if (p[k] < 0.005) nR++; }
+    const put = (m, n, sign) => { const hh = n * d - d / 2 - 0.0004; m.visible = hh > 0.0006;
+      if (!m.visible) return; m.scale.set(W, hh, H); m.position.set(sign * W / 2, t + hh / 2, 0); };
+    put(blkR, nR, 1); put(blkL, nL, -1);
   }
   const ease = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2, cl = x => Math.max(0, Math.min(1, x));
   function poseLeaf(k, p, dir) {
@@ -692,7 +706,7 @@ function makeBook(el, opt) {
     const key = time.toFixed(2) + '|' + c.toFixed(5) + '|' + bend.toFixed(5) + '|' + p.map(v => v.toFixed(5)).join(',');
     if (key === lastKey && !dirty) return; lastKey = key; dirty = false;
     glint.position.set(-1.6 + 3.2 * (0.5 + 0.5 * Math.sin(time * 0.45)), 1.5, 0.9 - 0.6 * Math.cos(time * 0.45));
-    poseCover(c, bend); for (let k = 0; k < N; k++) { poseLeaf(k, p[k], dr[k]); const hid = (p[k] === 0 && k > 0 && p[k - 1] === 0) || (p[k] === 1 && k < N - 1 && p[k + 1] === 1); leaves[k].mf.visible = leaves[k].mb.visible = !hid; }
+    poseCover(c, bend); poseBlocks(p); for (let k = 0; k < N; k++) { poseLeaf(k, p[k], dr[k]); const hid = (p[k] === 0 && k > 0 && p[k - 1] === 0) || (p[k] === 1 && k < N - 1 && p[k + 1] === 1); leaves[k].mf.visible = leaves[k].mb.visible = !hid; }
     renderer.render(scene, cam);
   }
   let zoom = 1, zoomT = 1, baseDist = 0;
@@ -2190,9 +2204,9 @@ function Profile() {
   );
 }
 
-function Book3D({ cover, pages, ratio, cloth }) {
+function Book3D({ cover, coverRelief, pages, ratio, cloth }) {
   const ref = React.useRef(null);
-  useEffect(() => { if (!window.THREE || !ref.current) return; const b = makeBook(ref.current, { cover, pages, ratio, cloth }); return () => b.dispose(); }, []);
+  useEffect(() => { if (!window.THREE || !ref.current) return; const b = makeBook(ref.current, { cover, coverRelief, pages, ratio, cloth }); return () => b.dispose(); }, []);
   return <div className="b3d" ref={ref} />;
 }
 
@@ -3129,7 +3143,7 @@ function CategoryPage({ cat, onCat }) {
         ? <div style={fa(r, 2)}>{[["Art Books", /^book-/], ["Brand Publications", /^obook-/], ["Illustration", /^lab-ill-/], ["Visual Art", /^visual-/]].map(([h, re]) => { const its = items.filter(it => re.test(it.src || it.poster || "")); return its.length ? (
             <section key={h} className="cat-sec">
               <div className="cat-sec-h"><h3>{tr(h)}</h3></div>
-              {h === "Art Books" ? <><p className="bp-t">Voyage through the Diamond Realm · <em>{tr("The Art Book")}</em></p><div className="bp-wrap"><Book3D cover="vab-cover.jpg" cloth={0x8c8474} ratio={496.063 / 311.811} pages={[null, {s:"vab-002.jpg",u:[0,.5]}, {s:"vab-002.jpg",u:[.5,1]}, {s:"vab-004.jpg",u:[0,.5]}, {s:"vab-004.jpg",u:[.5,1]}, {s:"vab-007.jpg",u:[0,.5]}, {s:"vab-007.jpg",u:[.5,1]}, {s:"vab-008.jpg",u:[0,.5]}, {s:"vab-008.jpg",u:[.5,1]}, {s:"vab-010.jpg",u:[0,.5]}, {s:"vab-010.jpg",u:[.5,1]}, {s:"vab-014.jpg",u:[0,.5]}, {s:"vab-014.jpg",u:[.5,1]}, {s:"vab-016.jpg",u:[0,.5]}, {s:"vab-016.jpg",u:[.5,1]}, {s:"vab-020.jpg",u:[0,.53302]}, {s:"vab-020.jpg",u:[.53302,1],c:1}, {s:"vab-021.jpg",u:[0,.46698],c:1}, {s:"vab-021.jpg",u:[.46698,1]}, {s:"vab-023.jpg",u:[0,.5]}, {s:"vab-023.jpg",u:[.5,1]}, {s:"vab-029.jpg",u:[0,.5]}, {s:"vab-029.jpg",u:[.5,1]}, {s:"vab-031.jpg",u:[0,.5]}, {s:"vab-031.jpg",u:[.5,1]}, {s:"vab-037.jpg",u:[0,.5]}, {s:"vab-037.jpg",u:[.5,1]}, {s:"vab-038.jpg",u:[0,.5]}, {s:"vab-038.jpg",u:[.5,1]}, {s:"vab-044.jpg",u:[0,.5]}, {s:"vab-044.jpg",u:[.5,1]}, {s:"vab-049.jpg",u:[0,.5]}, {s:"vab-049.jpg",u:[.5,1]}, {s:"vab-054.jpg",u:[0,.5]}, {s:"vab-054.jpg",u:[.5,1]}, {s:"vab-056.jpg",u:[0,.5]}, {s:"vab-056.jpg",u:[.5,1]}, {s:"vab-057.jpg",u:[0,.53302]}, {s:"vab-057.jpg",u:[.53302,1],c:1}, {s:"vab-058.jpg",u:[0,.46698],c:1}, {s:"vab-058.jpg",u:[.46698,1]}, {s:"vab-061.jpg",u:[0,.5]}, {s:"vab-061.jpg",u:[.5,1]}, {s:"vab-064.jpg",u:[0,.5]}, {s:"vab-064.jpg",u:[.5,1]}, {s:"vab-067.jpg",u:[0,.5]}, {s:"vab-067.jpg",u:[.5,1]}, {s:"vab-070.jpg",u:[0,.5]}, {s:"vab-070.jpg",u:[.5,1]}, {s:"vab-076.jpg",u:[0,.5]}, {s:"vab-076.jpg",u:[.5,1]}, null]} /><div className="bp-pdf"><PdfViewer url="voyage-art-book.pdf" /></div></div><div className="catwall"><Collage items={its} onOpen={open} film /></div></> : h === "Illustration" ? <div className="catwall"><Collage items={its.map(it => { const k = (it.src.match(/lab-ill-(\w+)/) || [])[1]; return k ? { ...it, src: "lab-paper-" + k + ".jpg", full: "lab-paper-" + k + ".jpg", ar: LABPAPER[k] } : it; })} onOpen={open} film /></div> : h === "Brand Publications"
+              {h === "Art Books" ? <><p className="bp-t">Voyage through the Diamond Realm · <em>{tr("The Art Book")}</em></p><div className="bp-wrap"><Book3D cover="vab-cover.jpg" coverRelief="vab-cover-relief.jpg" cloth={0x8c8474} ratio={496.063 / 311.811} pages={[null, {s:"vab-002.jpg",u:[0,.5]}, {s:"vab-002.jpg",u:[.5,1]}, {s:"vab-004.jpg",u:[0,.5]}, {s:"vab-004.jpg",u:[.5,1]}, {s:"vab-007.jpg",u:[0,.5]}, {s:"vab-007.jpg",u:[.5,1]}, {s:"vab-008.jpg",u:[0,.5]}, {s:"vab-008.jpg",u:[.5,1]}, {s:"vab-010.jpg",u:[0,.5]}, {s:"vab-010.jpg",u:[.5,1]}, {s:"vab-014.jpg",u:[0,.5]}, {s:"vab-014.jpg",u:[.5,1]}, {s:"vab-016.jpg",u:[0,.5]}, {s:"vab-016.jpg",u:[.5,1]}, {s:"vab-020.jpg",u:[0,.53302]}, {s:"vab-020.jpg",u:[.53302,1],c:1}, {s:"vab-021.jpg",u:[0,.46698],c:1}, {s:"vab-021.jpg",u:[.46698,1]}, {s:"vab-023.jpg",u:[0,.5]}, {s:"vab-023.jpg",u:[.5,1]}, {s:"vab-029.jpg",u:[0,.5]}, {s:"vab-029.jpg",u:[.5,1]}, {s:"vab-031.jpg",u:[0,.5]}, {s:"vab-031.jpg",u:[.5,1]}, {s:"vab-037.jpg",u:[0,.5]}, {s:"vab-037.jpg",u:[.5,1]}, {s:"vab-038.jpg",u:[0,.5]}, {s:"vab-038.jpg",u:[.5,1]}, {s:"vab-044.jpg",u:[0,.5]}, {s:"vab-044.jpg",u:[.5,1]}, {s:"vab-049.jpg",u:[0,.5]}, {s:"vab-049.jpg",u:[.5,1]}, {s:"vab-054.jpg",u:[0,.5]}, {s:"vab-054.jpg",u:[.5,1]}, {s:"vab-056.jpg",u:[0,.5]}, {s:"vab-056.jpg",u:[.5,1]}, {s:"vab-057.jpg",u:[0,.53302]}, {s:"vab-057.jpg",u:[.53302,1],c:1}, {s:"vab-058.jpg",u:[0,.46698],c:1}, {s:"vab-058.jpg",u:[.46698,1]}, {s:"vab-061.jpg",u:[0,.5]}, {s:"vab-061.jpg",u:[.5,1]}, {s:"vab-064.jpg",u:[0,.5]}, {s:"vab-064.jpg",u:[.5,1]}, {s:"vab-067.jpg",u:[0,.5]}, {s:"vab-067.jpg",u:[.5,1]}, {s:"vab-070.jpg",u:[0,.5]}, {s:"vab-070.jpg",u:[.5,1]}, {s:"vab-076.jpg",u:[0,.5]}, {s:"vab-076.jpg",u:[.5,1]}, null]} /><div className="bp-pdf"><PdfViewer url="voyage-art-book.pdf" /></div></div><div className="catwall"><Collage items={its} onOpen={open} film /></div></> : h === "Illustration" ? <div className="catwall"><Collage items={its.map(it => { const k = (it.src.match(/lab-ill-(\w+)/) || [])[1]; return k ? { ...it, src: "lab-paper-" + k + ".jpg", full: "lab-paper-" + k + ".jpg", ar: LABPAPER[k] } : it; })} onOpen={open} film /></div> : h === "Brand Publications"
                 ? <><p className="bp-t">ORIGIN <i>by</i> De Beers Group · <em>{tr("The Book")}</em></p><div className="bp-wrap"><Book3D cover="obook-p00.jpg" pages={its.map(it => it.src).sort()} /><div className="bp-pdf"><PdfViewer url="origin-book.pdf" /></div></div><p className="bp-t" style={{ marginTop: 56 }}>ORIGIN <i>by</i> De Beers Group · <em>{tr("The Art Notebook")}</em></p><div className="bp-wrap"><Book3D cover="anb-001.jpg" cloth={0xa98b66} ratio={510.236 / 325.984} pages={["anb-002.jpg", "anb-003.jpg", "anb-004.jpg", "anb-015.jpg", "anb-016.jpg", "anb-017.jpg", "anb-018.jpg", "anb-035.jpg", "anb-036.jpg", "anb-049.jpg", "anb-050.jpg", "anb-067.jpg", "anb-068.jpg", "anb-079.jpg", "anb-080.jpg", "anb-081.jpg", "anb-082.jpg", "anb-099.jpg", "anb-100.jpg", "anb-131.jpg", "anb-132.jpg", "anb-143.jpg", "anb-144.jpg", "anb-146.jpg"]} /><div className="bp-pdf"><PdfViewer url="origin-notebook.pdf" /></div></div></>
                 : <div className="catwall"><Collage items={its} onOpen={open} film /></div>}
             </section>) : null; })}</div>
