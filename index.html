@@ -628,10 +628,14 @@ html body.mm-open nav.glass-nav .nav-strip,html body.mm-open nav.glass-nav .nav-
   nav.glass-nav .nav-strip .nav-links svg{display:block;width:14px;height:14px}
 }
 @media (min-width:721px){ .cd-bar{top:var(--navh,132px)!important} }
-/* ===== Icônes : trait lumineux ; clair de lune sur Writing ===== */
-.nl-icon .ni{color:#f4eedf;filter:drop-shadow(0 0 1.5px rgba(244,238,223,.7)) drop-shadow(0 0 7px rgba(203,183,145,.32))}
-body.paper .nl-icon .ni{color:#e6ecf7;filter:drop-shadow(0 0 1.6px rgba(210,222,248,.75)) drop-shadow(0 0 8px rgba(160,185,240,.36))}
-body.paper .nl-icon .ni [stroke="#cbb791"]{stroke:#d9c9a4}
+/* ===== Icônes : clair de lune pour les lignes, or lumineux pour les accents, sur toutes les pages ===== */
+.nl-icon .ni{color:#e6ecf7}
+.nl-icon .ni > *{--gl:drop-shadow(0 0 1.6px rgba(210,222,248,.75)) drop-shadow(0 0 8px rgba(160,185,240,.36));filter:var(--gl)}
+.nl-icon .ni [stroke="#cbb791"],.nl-icon .ni [fill="#cbb791"]{--gl:drop-shadow(0 0 1.6px rgba(232,212,160,.9)) drop-shadow(0 0 7px rgba(203,183,145,.5))}
+.nl-icon .ni [stroke="#cbb791"]{stroke:#e6d2a0}
+.nl-icon .ni [fill="#cbb791"]{fill:#e6d2a0}
+.nl-icon .ni-fade{animation-name:niFadeG}
+@keyframes niFadeG{from{opacity:0;filter:blur(3px) var(--gl)}to{opacity:1;filter:blur(0) var(--gl)}}
 </style>
 </head>
 <body>
