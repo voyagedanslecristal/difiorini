@@ -15,9 +15,9 @@
     body,html{background:#050812;-webkit-font-smoothing:antialiased;}
     body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background:url('bg.jpg') center center/cover no-repeat;opacity:var(--bgop,0.18);z-index:0;pointer-events:none;}
     #root{position:relative;z-index:1;}
-    .lune-fiche{position:fixed;left:26px;bottom:24px;z-index:6;pointer-events:none;color:var(--lfc,#f8f3e9);display:none;}
-    .lune-fiche p{margin:0;white-space:nowrap;} .lf-n{font-family:'EB Garamond',serif;font-style:italic;font-size:17px;letter-spacing:.01em;margin-bottom:4px!important;opacity:.66;}
-    .lf-l{font-family:'Outfit',sans-serif;font-size:8.5px;font-weight:400;letter-spacing:.24em;line-height:2.1;opacity:.5;} .lf-l{text-transform:none;} .lf-d{opacity:.32;}
+    .lune-fiche{position:fixed;left:26px;bottom:24px;z-index:6;pointer-events:none;color:var(--lfc,#b9a47a);display:none;}
+    .lune-fiche p{margin:0;white-space:nowrap;} .lf-n{font-family:'EB Garamond',serif;font-style:italic;font-size:17px;letter-spacing:.01em;margin-bottom:4px!important;opacity:.6;}
+    .lf-l{font-family:'Outfit',sans-serif;font-size:8.5px;font-weight:400;letter-spacing:.24em;line-height:2.1;opacity:.48;} .lf-l{text-transform:none;} .lf-d{opacity:.34;}
     .lf-u{text-transform:uppercase;}
     @media (min-width:1100px){ .lune-fiche{display:block;} } body.mm-open .lune-fiche{opacity:0;}
     .astres{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;opacity:0;}
@@ -384,9 +384,9 @@
     .float-ui.on .float-left,.float-ui.on .float-top{opacity:1;visibility:visible;transform:none;}
     .float-btn{width:38px;height:38px;display:flex;align-items:center;justify-content:center;background:none;border:none;color:#0d1f44!important;padding:0;transition:opacity .3s ease;}
     .float-box{background:rgba(237,229,216,0.45);border:1px solid #0d1f44;border-radius:50%;}
-    @media (min-width:721px){ .float-ui .float-btn.top-word{color:var(--lfc,#f8f3e9)!important;} }
+    @media (min-width:721px){ .float-ui .float-btn.top-word{color:var(--tpc,#f8f3e9)!important;} }
     .float-btn.top-word{width:auto;height:auto;flex-direction:column;gap:9px;padding:6px 8px;cursor:pointer;opacity:1;} .float-btn.top-word i{display:block;width:1px;height:40px;background:currentColor;transition:height .4s ease;}
-    .float-btn.top-word b{font-family:'Outfit',sans-serif;font-weight:500;font-size:10px;letter-spacing:.3em;text-transform:uppercase;writing-mode:vertical-rl;transform:rotate(180deg);} .float-btn.top-word:hover i{height:54px;}
+    .float-btn.top-word b{font-family:'Outfit',sans-serif;font-weight:500;font-size:10px;letter-spacing:.3em;text-transform:uppercase;writing-mode:vertical-rl;transform:rotate(180deg);} .float-btn.top-word:hover i{height:54px;} .float-btn.top-word b{white-space:nowrap;} .float-btn.top-word b.zh{transform:none;letter-spacing:.34em;font-weight:400;font-size:11px;}
     .float-btn:hover{opacity:1;} .float-box{transition:border-width .3s ease;} .float-box:hover{border-width:1.7px!important;} .float-btn svg{transition:stroke-width .3s ease;} .float-btn:hover svg{stroke-width:2;} .float-btn:hover svg[fill='currentColor']{stroke:currentColor;stroke-width:1.1;}
     @media (max-width: 720px){.float-ui .float-left{left:14px;bottom:16px;}.float-ui .float-top{right:14px;bottom:16px;}.float-btn{width:34px;height:34px;}}
     .key-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 14px;}
@@ -1150,6 +1150,7 @@ const I18N = { fr: {
 "A critical cartography where artificial intelligence, ecological urgency, post-human imaginaries, and technological acceleration are approached as interconnected expressions of a broader cultural shift — technological futures understood as cultural and ethical landscapes shaped as much by imagination and myth as by code and computation.": "Une cartographie critique où l'intelligence artificielle, l'urgence écologique, les imaginaires post-humains et l'accélération technologique sont abordés comme les expressions liées d'une mutation culturelle plus vaste : des futurs technologiques entendus comme des paysages culturels et éthiques, façonnés par l'imaginaire et le mythe autant que par le code et le calcul.",
 "Read more": "Lire la suite",
 "Continue reading": "Lire la suite",
+"Back to top": "Haut de page",
 "New Moon": "Nouvelle lune",
 "Waxing Crescent": "Premier croissant",
 "First Quarter": "Premier quartier",
@@ -1485,6 +1486,7 @@ const I18N = { fr: {
 "A critical cartography where artificial intelligence, ecological urgency, post-human imaginaries, and technological acceleration are approached as interconnected expressions of a broader cultural shift — technological futures understood as cultural and ethical landscapes shaped as much by imagination and myth as by code and computation.": "Una cartografia critica in cui intelligenza artificiale, urgenza ecologica, immaginari post-umani e accelerazione tecnologica sono affrontati come espressioni interconnesse di una più ampia mutazione culturale: futuri tecnologici intesi come paesaggi culturali ed etici, plasmati dall'immaginazione e dal mito quanto dal codice e dal calcolo.",
 "Read more": "Leggi di più",
 "Continue reading": "Continua a leggere",
+"Back to top": "Torna su",
 "New Moon": "Luna nuova",
 "Waxing Crescent": "Luna crescente",
 "First Quarter": "Primo quarto",
@@ -1815,6 +1817,7 @@ const I18N = { fr: {
 "A critical cartography where artificial intelligence, ecological urgency, post-human imaginaries, and technological acceleration are approached as interconnected expressions of a broader cultural shift — technological futures understood as cultural and ethical landscapes shaped as much by imagination and myth as by code and computation.": "一幅批判性的地图，将人工智能、生态紧迫性、后人类想象与技术加速视为更广泛文化转变的相互关联的表现。技术的未来被理解为文化与伦理的景观，它由想象与神话塑造，一如由代码与计算塑造。",
 "Read more": "阅读更多",
 "Continue reading": "继续阅读",
+"Back to top": "返回顶部",
 "New Moon": "新月",
 "Waxing Crescent": "蛾眉月",
 "First Quarter": "上弦月",
@@ -2147,7 +2150,7 @@ function Nav({ current, onChange, lang, setLang }) {
       <div className="mlang">{['en','fr','it','zh'].map(l => <button key={l} className={lang === l ? 'on' : ''} onClick={() => setLang(l)}>{l === "zh" ? "中文" : l}</button>)}</div>
     </div>
     <div className={"float-ui" + (scrolled ? " on" : "")}>
-      <button className="float-btn float-top top-word" onClick={() => window.scrollTo({top:0,behavior:"smooth"})} aria-label="Top"><i /><b>Top</b></button>
+      <button className="float-btn float-top top-word" onClick={() => window.scrollTo({top:0,behavior:"smooth"})} aria-label="Back to top"><i /><b className={lang === "zh" ? "zh" : ""}>{tr("Back to top")}</b></button>
     </div>
     </>
   );
@@ -3514,7 +3517,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(<App />);
       document.body.style.setProperty('--bgop', (0.18 + 0.22*e).toFixed(3));
       { const R = document.documentElement.style, mx = (p, q) => p.map((v, i) => Math.round(v + (q[i] - v) * e)).join(',');
         const dk = e > 0.5; R.setProperty('--tx1', dk ? 'rgb(34,28,24)' : 'rgb(248,243,233)'); R.setProperty('--tx2', dk ? 'rgb(58,50,43)' : 'rgb(232,224,209)');
-        R.setProperty('--lnc', dk ? '44,38,34' : '238,232,220'); R.setProperty('--cdbg', mx([8,10,20],[240,236,229])); R.setProperty('--abbar', mx([190,190,191],[246,243,237])); { const u = Math.min(1, Math.max(0, (e - .3) / .4)), w = u * u * (3 - 2 * u); R.setProperty('--lfc', 'rgb(' + [248,243,233].map((v, i) => Math.round(v + ([34,28,24][i] - v) * w)).join(',') + ')'); } R.setProperty('--cdtx', 'rgb(' + mx([238,232,220],[44,38,34]) + ')'); }
+        R.setProperty('--lnc', dk ? '44,38,34' : '238,232,220'); R.setProperty('--cdbg', mx([8,10,20],[240,236,229])); R.setProperty('--abbar', mx([190,190,191],[246,243,237])); { const u = Math.min(1, Math.max(0, (e - .3) / .4)), w = u * u * (3 - 2 * u); R.setProperty('--tpc', 'rgb(' + [248,243,233].map((v, i) => Math.round(v + ([34,28,24][i] - v) * w)).join(',') + ')'); R.setProperty('--lfc', 'rgb(' + [185,164,122].map((v, i) => Math.round(v + ([118,104,86][i] - v) * w)).join(',') + ')'); } R.setProperty('--cdtx', 'rgb(' + mx([238,232,220],[44,38,34]) + ')'); }
 
       const nav = document.querySelector('nav');
       if (nav) nav.style.removeProperty('background');
