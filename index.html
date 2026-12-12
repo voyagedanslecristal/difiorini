@@ -2884,27 +2884,78 @@ function ReadCursor() {
   return <div ref={ref} className="read-cursor"></div>;
 }
 
-// Fige les figures de survol pendant la lecture d'un article : chaque image animée est remplacée par l'instantané de ce qu'elle montre, puis rétablie une fois la fenêtre refermée et l'aquarelle retirée.
+// Pendant la lecture d'un article, les figures de survol continuent de bouger, mais au ralenti (W_SLOW) et en fondu d'une image à la suivante.
+// Les WebP animés sont rejoués image par image sur un canevas posé exactement sur l'image d'origine ; les SVG passent sur leur copie lente ; à défaut de décodeur, la figure se fige.
+const W_SLOW = 0.28, wPrepCache = {}, wLive = new Map();
+function wPrep(src) {
+  if (wPrepCache[src]) return wPrepCache[src];
+  return (wPrepCache[src] = (async () => {
+    if (!('ImageDecoder' in window)) return null;
+    const resp = await fetch(src);
+    const dec = new ImageDecoder({ data: resp.body, type: 'image/webp' });
+    await dec.completed;
+    const n = dec.tracks.selectedTrack.frameCount; if (!(n > 1)) return null;
+    const c = document.createElement('canvas'); c.width = c.height = 24; const x = c.getContext('2d', { willReadFrequently: true });
+    const sigs = [], durs = [];
+    for (let i = 0; i < n; i++) { const { image } = await dec.decode({ frameIndex: i }); x.clearRect(0, 0, 24, 24); x.drawImage(image, 0, 0, 24, 24); sigs.push(x.getImageData(0, 0, 24, 24).data); durs.push(Math.max(20, (image.duration || 80000) / 1000)); image.close(); }
+    return { dec, n, sigs, durs };
+  })().catch(() => null));
+}
+function wSnap(im, ref) {
+  if (!ref.current || im.dataset.live) return;
+  try {
+    const r = im.getBoundingClientRect(), k = Math.min(2, window.devicePixelRatio || 1);
+    const w = Math.max(2, Math.round((r.width || im.naturalWidth) * k)), h = Math.max(2, Math.round((r.height || im.naturalHeight) * k));
+    const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(im, 0, 0, w, h);
+    const u = c.toDataURL('image/webp', 0.92); im.dataset.live = im.getAttribute('src'); im.src = u;
+  } catch (e) {}
+}
+async function wSlowOn(im, ref) {
+  const src = im.getAttribute('src'), st = { dead: false, stop: () => { st.dead = true; } }; wLive.set(im, st);
+  const P = await wPrep(src);
+  if (st.dead || !ref.current) return;
+  if (!P) { wSnap(im, ref); return; }
+  let idx = 0;
+  try { const c = document.createElement('canvas'); c.width = c.height = 24; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0, 24, 24); const d = x.getImageData(0, 0, 24, 24).data; let bv = Infinity; P.sigs.forEach((sg, i) => { let v = 0; for (let k = 0; k < d.length; k++) v += Math.abs(d[k] - sg[k]); if (v < bv) { bv = v; idx = i; } }); } catch (e) {}
+  const get = i => P.dec.decode({ frameIndex: i }).then(r => r.image);
+  let cur, nxt;
+  try { cur = await get(idx); nxt = await get((idx + 1) % P.n); } catch (e) { wSnap(im, ref); return; }
+  if (st.dead || !ref.current) { cur.close(); nxt.close(); return; }
+  const box = im.parentElement, cv = document.createElement('canvas'), W = im.naturalWidth, H = im.naturalHeight;
+  cv.width = W; cv.height = H; cv.className = im.className;
+  const r = im.getBoundingClientRect(), bx = box.getBoundingClientRect();
+  cv.style.cssText = 'position:absolute;left:' + (r.left - bx.left) + 'px;top:' + (r.top - bx.top) + 'px;width:' + r.width + 'px;height:' + r.height + 'px;max-width:none;max-height:none;margin:0;transform:none;pointer-events:none;';
+  const an = im.getAnimations ? im.getAnimations()[0] : null, ct = an && typeof an.currentTime === 'number' ? an.currentTime : 1e5;
+  cv.style.animationDelay = '-' + Math.round(Math.min(ct, 2400)) + 'ms';
+  const tDelay = setTimeout(() => { cv.style.animationDelay = ''; }, 2600);
+  const g = cv.getContext('2d'); let acc = 0, last = performance.now(), busy = false, raf = 0;
+  const draw = () => { g.clearRect(0, 0, W, H); g.globalAlpha = 1; g.drawImage(cur, 0, 0, W, H); const f = Math.min(1, acc / P.durs[idx]); if (f > 0) { g.globalAlpha = f; g.drawImage(nxt, 0, 0, W, H); } };
+  const tick = now => {
+    if (st.dead) return;
+    acc += Math.min(100, now - last) * W_SLOW; last = now;
+    if (acc >= P.durs[idx] && !busy) { busy = true; const ni = (idx + 1) % P.n; get((ni + 1) % P.n).then(f => { if (st.dead) { f.close(); return; } cur.close(); cur = nxt; nxt = f; acc = Math.max(0, acc - P.durs[idx]); idx = ni; busy = false; }).catch(() => { busy = false; }); }
+    draw(); raf = requestAnimationFrame(tick);
+  };
+  draw(); box.appendChild(cv); im.style.visibility = 'hidden'; raf = requestAnimationFrame(tick);
+  st.stop = () => {
+    if (st.dead) return; st.dead = true; cancelAnimationFrame(raf); clearTimeout(tDelay); cv.style.animationDelay = '';
+    setTimeout(() => { cv.remove(); im.style.visibility = ''; try { cur.close(); nxt.close(); } catch (e) {} }, 1500);
+  };
+}
 function wFreeze(on, ref) {
   if (on) {
     document.querySelectorAll('.wgrow.on img').forEach(im => {
-      if (im.dataset.live) return;
+      if (im.dataset.live || wLive.has(im)) return;
       const src = im.getAttribute('src') || '';
-      if (!/\.(webp|svg)$/i.test(src)) return;
       const go = () => {
-        if (!ref.current || im.dataset.live) return;
-        try {
-          const r = im.getBoundingClientRect(), k = Math.min(2, window.devicePixelRatio || 1);
-          const w = Math.max(2, Math.round((r.width || im.naturalWidth) * k)), h = Math.max(2, Math.round((r.height || im.naturalHeight) * k));
-          const c = document.createElement('canvas'); c.width = w; c.height = h;
-          c.getContext('2d').drawImage(im, 0, 0, w, h);
-          const u = c.toDataURL('image/webp', 0.92);
-          im.dataset.live = src; im.src = u;
-        } catch (e) {}
+        if (!ref.current || im.dataset.live || wLive.has(im)) return;
+        if (/\.svg$/i.test(src)) { const slow = src.replace(/\.svg$/i, '-slow.svg'), pre = new Image(); pre.onload = () => { if (ref.current && !im.dataset.live) { im.dataset.live = src; im.src = slow; } }; pre.src = slow; }
+        else if (/\.webp$/i.test(src)) wSlowOn(im, ref);
       };
       if (im.complete && im.naturalWidth) go(); else im.addEventListener('load', go, { once: true });
     });
   } else {
+    wLive.forEach(st => st.stop()); wLive.clear();
     setTimeout(() => {
       if (ref.current) return;
       document.querySelectorAll('.wgrow img[data-live]').forEach(im => { im.src = im.dataset.live; delete im.dataset.live; });
@@ -2948,7 +2999,7 @@ function TextsEssays() {
   const aslug = a => (typeof a === 'string' ? long_slug(a) : (a && a.slug) || long_slug(a && a.title));
   useEffect(() => { const sync = () => { const m = location.pathname.match(/^\/writing\/([a-z0-9-]+)\/?$/); const q = (m && m[1]) || new URLSearchParams(location.search).get('a'); setActive(q ? (TEXTS.find(x => x.slug === q || long_slug(x.title) === q) || null) : null); }; sync(); window.addEventListener('popstate', sync); return () => window.removeEventListener('popstate', sync); }, []);
   useEffect(() => { const want = active ? '/writing/' + aslug(active) : '/writing'; if (location.pathname + location.search !== want) history.pushState({}, '', want); }, [active]);
-  useEffect(() => { activeRef.current = active; document.body.classList.toggle('art-open', !!active); document.querySelectorAll('.wgrow video').forEach(v => { if (active) v.pause(); }); wFreeze(!!active, activeRef); if (!active) setGrow(g => ({ ...g, on: false })); return () => document.body.classList.remove('art-open'); }, [active]);
+  useEffect(() => { activeRef.current = active; document.body.classList.toggle('art-open', !!active); document.querySelectorAll('.wgrow video').forEach(v => { v.playbackRate = active ? 0.28 : 1; }); wFreeze(!!active, activeRef); if (!active) setGrow(g => ({ ...g, on: false })); return () => document.body.classList.remove('art-open'); }, [active]);
   const [outs, setOuts] = useState([]);
   const gPrev = useRef(null), gTimers = useRef({});
   useEffect(() => {
