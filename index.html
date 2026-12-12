@@ -628,12 +628,9 @@ html body.mm-open nav.glass-nav .nav-strip,html body.mm-open nav.glass-nav .nav-
   nav.glass-nav .nav-strip .nav-links svg{display:block;width:14px;height:14px}
 }
 @media (min-width:721px){ .cd-bar{top:var(--navh,132px)!important} }
-/* ===== Icônes : fil de lumière ; clair de lune sur Writing ===== */
-.nl-icon .ni{filter:drop-shadow(0 0 1.6px rgba(238,232,216,.5)) drop-shadow(0 0 6px rgba(203,183,145,.22))}
-.nl-icon .ni-head{stroke-dasharray:.045 .955;stroke-dashoffset:.045;stroke-width:1.9;stroke:#fff8e6;filter:blur(1.1px);pointer-events:none;animation-name:niHead;animation-timing-function:cubic-bezier(.45,.05,.45,.95);animation-fill-mode:forwards}
-@keyframes niHead{0%{stroke-dashoffset:.045;opacity:1}88%{opacity:1}100%{stroke-dashoffset:-.955;opacity:0}}
-body.paper .nl-icon .ni{color:#e4ebf7;filter:drop-shadow(0 0 1.8px rgba(205,219,248,.6)) drop-shadow(0 0 8px rgba(160,185,240,.32))}
-body.paper .nl-icon .ni-head{stroke:#f4f8ff;filter:blur(1.2px)}
+/* ===== Icônes : trait lumineux ; clair de lune sur Writing ===== */
+.nl-icon .ni{color:#f4eedf;filter:drop-shadow(0 0 1.5px rgba(244,238,223,.7)) drop-shadow(0 0 7px rgba(203,183,145,.32))}
+body.paper .nl-icon .ni{color:#e6ecf7;filter:drop-shadow(0 0 1.6px rgba(210,222,248,.75)) drop-shadow(0 0 8px rgba(160,185,240,.36))}
 body.paper .nl-icon .ni [stroke="#cbb791"]{stroke:#d9c9a4}
 </style>
 </head>
@@ -2126,7 +2123,7 @@ function Nav({ current, onChange, lang, setLang }) {
           <span style={{ position: "absolute", bottom: 0, left: "50%", transform: "translateX(-50%)", width: current === "Perspectives" ? "100%" : "0%", height: "1px", background: "currentColor", transition: "width 0.16s ease" }} />
         </button>
       </div>
-      <button className={"nav-logo" + (icon && !icoOut ? " ico" : "")} onClick={() => { onChange("Profile"); window.scrollTo({top:0,behavior:"smooth"}); }} style={{ background: "none", border: "none", padding: "0 40px", fontFamily: "'EB Garamond',serif", fontSize: "40px", fontWeight: 300, fontStyle: "italic", letterSpacing: "1px", color: "#eee8d8", cursor: "pointer", display: "flex", flexDirection: "column", alignItems: "center", lineHeight: 1 }}><span className="nl-name">Di Fiorini</span><span className="nav-sub"><span>{tr("Creative & Strategic Director")}</span><span>{tr("Art & Jewellery Historian")}</span></span>{icon && <span className="nl-icon" key={icon + icK.current} ref={el => { if (!el || el.querySelector('.ni-head')) return; el.querySelectorAll('.ni-draw').forEach(p => { const h = p.cloneNode(false); h.classList.remove('ni-draw'); h.classList.add('ni-head'); h.removeAttribute('opacity'); p.after(h); }); }} style={{ animationDelay: "0s, " + ((({ Writing: 3300, Research: 3300, Direction: 3400, About: 3400, Perspectives: 3400 })[icon] || 3400) / 1000 - 1.05) + "s" }}><NavIcon kind={icon} /></span>}</button>
+      <button className={"nav-logo" + (icon && !icoOut ? " ico" : "")} onClick={() => { onChange("Profile"); window.scrollTo({top:0,behavior:"smooth"}); }} style={{ background: "none", border: "none", padding: "0 40px", fontFamily: "'EB Garamond',serif", fontSize: "40px", fontWeight: 300, fontStyle: "italic", letterSpacing: "1px", color: "#eee8d8", cursor: "pointer", display: "flex", flexDirection: "column", alignItems: "center", lineHeight: 1 }}><span className="nl-name">Di Fiorini</span><span className="nav-sub"><span>{tr("Creative & Strategic Director")}</span><span>{tr("Art & Jewellery Historian")}</span></span>{icon && <span className="nl-icon" key={icon + icK.current} style={{ animationDelay: "0s, " + ((({ Writing: 3300, Research: 3300, Direction: 3400, About: 3400, Perspectives: 3400 })[icon] || 3400) / 1000 - 1.05) + "s" }}><NavIcon kind={icon} /></span>}</button>
       <div className="nav-right" style={{ display: "flex", gap: "36px", justifyContent: "flex-end", alignItems: "center" }}>
         {["Direction","Research","Writing"].map(s => { const b = (<button key={s} onMouseEnter={() => showIcon(s)} onClick={() => { onChange(s); window.scrollTo({top:0,behavior:"smooth"}); }} style={{ background: "none", border: "none", fontFamily: "'Outfit',sans-serif", fontSize: "10.5px", fontWeight: isOn(s) ? 500 : 350, letterSpacing: "3px", textTransform: "uppercase", color: "#9e948a", padding: "6px 0", position: "relative", transition: "color 0.4s ease", cursor: "pointer", whiteSpace: "nowrap" }}>
             {tr(s === "Direction" ? "Creative Direction" : s)}
