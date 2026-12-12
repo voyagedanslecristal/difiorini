@@ -15,6 +15,11 @@
     body,html{background:#050812;-webkit-font-smoothing:antialiased;}
     body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background:url('bg.jpg') center center/cover no-repeat;opacity:var(--bgop,0.18);z-index:0;pointer-events:none;}
     #root{position:relative;z-index:1;}
+    .lune-fiche{position:fixed;left:26px;bottom:24px;z-index:6;pointer-events:none;color:var(--tx1,#f4eee3);display:none;}
+    .lune-fiche p{margin:0;white-space:nowrap;} .lf-n{font-family:'EB Garamond',serif;font-style:italic;font-size:17px;letter-spacing:.01em;margin-bottom:4px!important;opacity:.92;}
+    .lf-l{font-family:'Outfit',sans-serif;font-size:8.5px;font-weight:400;letter-spacing:.24em;line-height:2.1;opacity:.8;} .lf-l{text-transform:none;} .lf-d{opacity:.5;}
+    .lf-u{text-transform:uppercase;}
+    @media (min-width:1100px){ .lune-fiche{display:block;} } body.mm-open .lune-fiche{opacity:0;}
     .astres{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;opacity:0;}
     .astres > div{position:absolute;left:0;top:0;width:180px;height:180px;margin:-90px;opacity:0;}
     .astres svg{width:100%;height:100%;display:block;}
@@ -1145,6 +1150,15 @@ const I18N = { fr: {
 "A critical cartography where artificial intelligence, ecological urgency, post-human imaginaries, and technological acceleration are approached as interconnected expressions of a broader cultural shift — technological futures understood as cultural and ethical landscapes shaped as much by imagination and myth as by code and computation.": "Une cartographie critique où l'intelligence artificielle, l'urgence écologique, les imaginaires post-humains et l'accélération technologique sont abordés comme les expressions liées d'une mutation culturelle plus vaste : des futurs technologiques entendus comme des paysages culturels et éthiques, façonnés par l'imaginaire et le mythe autant que par le code et le calcul.",
 "Read more": "Lire la suite",
 "Continue reading": "Lire la suite",
+"New Moon": "Nouvelle lune",
+"Waxing Crescent": "Premier croissant",
+"First Quarter": "Premier quartier",
+"Waxing Gibbous": "Lune gibbeuse croissante",
+"Full Moon": "Pleine lune",
+"Waning Gibbous": "Lune gibbeuse décroissante",
+"Last Quarter": "Dernier quartier",
+"Waning Crescent": "Dernier croissant",
+"Elongation": "Élongation",
 "Foundation": "Fondements",
 "Close": "Fermer",
 "Ukiyo-e: Art & Philosophy Conference": "Ukiyo-e : conférence artistique et philosophique",
@@ -1471,6 +1485,15 @@ const I18N = { fr: {
 "A critical cartography where artificial intelligence, ecological urgency, post-human imaginaries, and technological acceleration are approached as interconnected expressions of a broader cultural shift — technological futures understood as cultural and ethical landscapes shaped as much by imagination and myth as by code and computation.": "Una cartografia critica in cui intelligenza artificiale, urgenza ecologica, immaginari post-umani e accelerazione tecnologica sono affrontati come espressioni interconnesse di una più ampia mutazione culturale: futuri tecnologici intesi come paesaggi culturali ed etici, plasmati dall'immaginazione e dal mito quanto dal codice e dal calcolo.",
 "Read more": "Leggi di più",
 "Continue reading": "Continua a leggere",
+"New Moon": "Luna nuova",
+"Waxing Crescent": "Luna crescente",
+"First Quarter": "Primo quarto",
+"Waxing Gibbous": "Gibbosa crescente",
+"Full Moon": "Luna piena",
+"Waning Gibbous": "Gibbosa calante",
+"Last Quarter": "Ultimo quarto",
+"Waning Crescent": "Luna calante",
+"Elongation": "Elongazione",
 "Foundation": "Fondamenti",
 "Close": "Chiudi",
 "Ukiyo-e: Art & Philosophy Conference": "Ukiyo-e: conferenza di arte e filosofia",
@@ -1792,6 +1815,15 @@ const I18N = { fr: {
 "A critical cartography where artificial intelligence, ecological urgency, post-human imaginaries, and technological acceleration are approached as interconnected expressions of a broader cultural shift — technological futures understood as cultural and ethical landscapes shaped as much by imagination and myth as by code and computation.": "一幅批判性的地图，将人工智能、生态紧迫性、后人类想象与技术加速视为更广泛文化转变的相互关联的表现。技术的未来被理解为文化与伦理的景观，它由想象与神话塑造，一如由代码与计算塑造。",
 "Read more": "阅读更多",
 "Continue reading": "继续阅读",
+"New Moon": "新月",
+"Waxing Crescent": "蛾眉月",
+"First Quarter": "上弦月",
+"Waxing Gibbous": "盈凸月",
+"Full Moon": "满月",
+"Waning Gibbous": "亏凸月",
+"Last Quarter": "下弦月",
+"Waning Crescent": "残月",
+"Elongation": "距角",
 "Foundation": "学养",
 "Close": "收起",
 "Ukiyo-e: Art & Philosophy Conference": "浮世绘：艺术与哲学讲座",
@@ -2115,14 +2147,6 @@ function Nav({ current, onChange, lang, setLang }) {
       <div className="mlang">{['en','fr','it','zh'].map(l => <button key={l} className={lang === l ? 'on' : ''} onClick={() => setLang(l)}>{l === "zh" ? "中文" : l}</button>)}</div>
     </div>
     <div className={"float-ui" + (scrolled ? " on" : "")}>
-      <div className="float-left">
-        <a className="float-btn float-box" href="https://www.linkedin.com/in/difiorini" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
-        </a>
-        <a className="float-btn float-box" href="mailto:laurarachel.dubos@gmail.com" aria-label="Email">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
-        </a>
-      </div>
       <button className="float-btn float-top float-box" onClick={() => window.scrollTo({top:0,behavior:"smooth"})} aria-label="Top">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round"><path d="m5 15 7-7 7 7"/></svg>
       </button>
@@ -3341,6 +3365,31 @@ function Perspectives({ onNav }) {
 
 const AST_MOON = `<svg viewBox="0 0 200 200"><defs><clipPath id="ast-cl"><path class="lit"/></clipPath><clipPath id="ast-cd"><circle cx="100" cy="100" r="40"/></clipPath></defs><circle cx="100" cy="100" r="40" fill="rgba(190,200,225,.1)"/><g clip-path="url(#ast-cd)"><image href="astre-lune.webp" x="60" y="60" width="80" height="80" clip-path="url(#ast-cl)"/></g></svg>`;
 const AST_SUN = `<svg viewBox="0 0 200 200"><defs><radialGradient id="ast-sg"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#fefaec"/><stop offset=".88" stop-color="#f6e6bc"/><stop offset="1" stop-color="#ecd096"/></radialGradient></defs><circle cx="100" cy="100" r="23" fill="url(#ast-sg)"/></svg>`;
+function moonNow() {
+  const D = Math.PI / 180, sin = x => Math.sin(x * D), cos = x => Math.cos(x * D), n360 = x => ((x % 360) + 360) % 360;
+  const T = (Date.now() / 864e5 + 2440587.5 - 2451545) / 36525;
+  const lam = n360(218.32 + 481267.881 * T + 6.29 * sin(135 + 477198.87 * T) - 1.27 * sin(259.3 - 413335.36 * T) + .66 * sin(235.7 + 890534.22 * T) + .21 * sin(269.9 + 954397.74 * T) - .19 * sin(357.5 + 35999.05 * T) - .11 * sin(186.5 + 966404.03 * T));
+  const bet = 5.13 * sin(93.3 + 483202.02 * T) + .28 * sin(228.2 + 960400.89 * T) - .28 * sin(318.3 + 6003.15 * T) - .17 * sin(217.6 - 407332.21 * T);
+  const g = 357.528 + 35999.05 * T, ls = n360(280.46 + 36000.771 * T + 1.915 * sin(g) + .02 * sin(2 * g)), eps = 23.439 - .013 * T;
+  const el = n360(lam - ls), ra = n360(Math.atan2(sin(lam) * cos(eps) - Math.tan(bet * D) * sin(eps), cos(lam)) / D), dec = Math.asin(sin(bet) * cos(eps) + cos(bet) * sin(eps) * sin(lam)) / D;
+  return { el, k: (1 - cos(el)) / 2, ra, dec };
+}
+const MOON_NAMES = ["New Moon", "Waxing Crescent", "First Quarter", "Waxing Gibbous", "Full Moon", "Waning Gibbous", "Last Quarter", "Waning Crescent"];
+function LuneFiche() {
+  const tr = useT();
+  const [m, setM] = useState(moonNow);
+  useEffect(() => { const id = setInterval(() => setM(moonNow()), 60000); return () => clearInterval(id); }, []);
+  const el = m.el, nm = el < 6 || el > 354 ? 0 : el < 84 ? 1 : el < 96 ? 2 : el < 174 ? 3 : el < 186 ? 4 : el < 264 ? 5 : el < 276 ? 6 : 7;
+  const rh = Math.floor(m.ra / 15), rm = Math.floor((m.ra / 15 - rh) * 60), ad = Math.abs(m.dec), dd = Math.floor(ad), dm = Math.floor((ad - dd) * 60);
+  return (
+    <div className="lune-fiche" aria-hidden="true">
+      <p className="lf-n">{tr(MOON_NAMES[nm])}</p>
+      <p className="lf-l lf-u">{tr("Elongation")} {Math.round(el < 180 ? el : 360 - el)}° {el < 180 ? "E" : "W"} · {Math.round(m.k * 100)} %</p>
+      <p className="lf-l lf-d">α {rh} H {String(rm).padStart(2, "0")} MIN · δ {m.dec < 0 ? "−" : "+"}{dd}° {String(dm).padStart(2, "0")}′</p>
+    </div>
+  );
+}
+
 function Astres({ page }) {
   const m = React.useRef(null), su = React.useRef(null), box = React.useRef(null), first = React.useRef(true);
   useEffect(() => {
@@ -3350,7 +3399,7 @@ function Astres({ page }) {
     id = requestAnimationFrame(wait); return () => cancelAnimationFrame(id);
   }, [page]);
   useEffect(() => {
-    const f0 = ((Date.now() - Date.UTC(2000, 0, 6, 18, 14)) / 864e5 / 29.530588853) % 1, f = f0 < 0 ? f0 + 1 : f0;
+    const f = moonNow().el / 360;
     const R = 40, c = 100, rx = (R * Math.abs(Math.cos(2 * Math.PI * f))).toFixed(2), wax = f < .5, gib = f > .25 && f < .75;
     const lit = m.current.querySelector('.lit'); if (lit) lit.setAttribute('d', 'M' + c + ' ' + (c - R) + ' A' + R + ' ' + R + ' 0 0 ' + (wax ? 1 : 0) + ' ' + c + ' ' + (c + R) + ' A' + rx + ' ' + R + ' 0 0 ' + (wax ? (gib ? 1 : 0) : (gib ? 0 : 1)) + ' ' + c + ' ' + (c - R) + 'Z');
     const halo = m.current.querySelector('.halo'); if (halo) halo.setAttribute('opacity', (.25 + .75 * (1 - Math.cos(2 * Math.PI * f)) / 2).toFixed(2));
@@ -3383,7 +3432,7 @@ function App() {
     <div style={{ minHeight: "100vh" }}>
       {pdfUrl && <PdfModal url={pdfUrl} label={pdfLabel} onClose={() => setPdfUrl(null)} />}
       <Nav current={page} onChange={setPage} lang={lang} setLang={setLang} />
-      {(page === "Profile" || page === "Direction" || page === "Research" || String(page).startsWith("cat:")) && <Astres page={page} />}
+      {(page === "Profile" || page === "Direction" || page === "Research" || String(page).startsWith("cat:")) && <><Astres page={page} /><LuneFiche /></>}
       <div className="site-main"><Transition page={page}>
         {page === "Profile" && <Profile />}
         {page === "Direction" && <CreativeDirection onPdf={(url, label) => { setPdfUrl(url); setPdfLabel(label); }} />}
