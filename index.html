@@ -33,7 +33,7 @@
     .wcard{transition:background .7s ease,box-shadow .7s ease!important;}
     .wgrid{transition:background .7s ease,outline-color .7s ease;}
     .lbl-short{display:none;} @media (max-width:720px){ .lbl-full{display:none;} .lbl-short{display:inline;} }
-    @media (max-width:760px){ .wgrid{grid-template-columns:1fr!important;grid-auto-rows:auto!important;} .wgrid .wcard{grid-column:auto!important;grid-row:auto!important;} .wgrid .wpic{flex:none!important;height:56vw;max-height:300px;} .wgrid .wprint{inset:18px 20px;} .wgrid .wcard p{font-size:18px!important;} }
+    @media (max-width:760px){ .wgrid{grid-template-columns:1fr!important;grid-auto-rows:auto!important;} .wgrid .wcard{grid-column:auto!important;grid-row:auto!important;} .wgrid .wpic{flex:none!important;height:56vw;max-height:300px;} .wgrid .wprint{inset:18px 20px 38px;} .wgrid .wcard p{font-size:18px!important;} }
     .wcard .wimg{filter:grayscale(100%) contrast(1.02);transition:filter .6s ease;}
     .wpic::before{display:none;}
     .wprint{position:absolute;inset:22px 26px;--pb:0px;box-shadow:0 0 0 .5px rgba(40,28,16,.20),0 1px 1px rgba(40,28,16,.14),0 1.5px 3px -1px rgba(40,28,16,.12);}
@@ -51,6 +51,8 @@
     @media (hover:none){ .wcard.inview::after{opacity:.85;animation-play-state:running;} }
     @keyframes grainShift{0%{background-position:0 0}20%{background-position:-37px 21px}40%{background-position:52px -44px}60%{background-position:-18px 63px}80%{background-position:71px 12px}100%{background-position:0 0}}
     body.art-open .wgrow{z-index:10000;}
+    .wgrid .wprint{inset:18px 20px 38px;}
+    .wcartel{position:absolute;right:0;top:calc(100% + 7px);max-width:100%;font-family:'EB Garamond',serif;font-size:12px;line-height:1.15;color:#6d645b;text-align:right;text-wrap:balance;pointer-events:none;}
     h1,h2,h3,h4,figcaption,blockquote{text-wrap:balance;}
     p,li{text-wrap:pretty;}
 .abody{padding:48px 15% 56px!important;}
@@ -1246,6 +1248,7 @@ const I18N = { fr: {
 "The Art Island": "L'Île de l'art",
 "Art Criticism on Key Masterpieces": "Critique d'art sur des chefs-d'œuvre majeurs",
 "Works by Claude Monet, James Turrell, and Walter De Maria examined as threshold experiences — sites where art ceases to be an object of contemplation and becomes an instrument of transformation.": "Des œuvres de Claude Monet, James Turrell et Walter De Maria examinées comme des expériences de seuil : des lieux où l'art cesse d'être objet de contemplation pour devenir instrument de transformation.",
+"Poems": "Poèmes",
 "Manuscript": "Manuscrit",
 "The Power of Myths": "Le Pouvoir des mythes",
 "Research-Driven Authorial Writing on History, Myths & Tales": "Écriture d'auteur nourrie par la recherche, sur l'histoire, les mythes et les contes",
@@ -1582,6 +1585,7 @@ const I18N = { fr: {
 "The Art Island": "L'isola dell'arte",
 "Art Criticism on Key Masterpieces": "Critica d'arte su capolavori fondamentali",
 "Works by Claude Monet, James Turrell, and Walter De Maria examined as threshold experiences — sites where art ceases to be an object of contemplation and becomes an instrument of transformation.": "Opere di Claude Monet, James Turrell e Walter De Maria esaminate come esperienze di soglia: luoghi in cui l'arte cessa di essere oggetto di contemplazione per diventare strumento di trasformazione.",
+"Poems": "Poesie",
 "Manuscript": "Manoscritto",
 "The Power of Myths": "Il potere dei miti",
 "Research-Driven Authorial Writing on History, Myths & Tales": "Scrittura d'autore fondata sulla ricerca, su storia, miti e racconti",
@@ -1913,6 +1917,7 @@ const I18N = { fr: {
 "The Art Island": "The Art Island",
 "Art Criticism on Key Masterpieces": "关于重要杰作的艺术评论",
 "Works by Claude Monet, James Turrell, and Walter De Maria examined as threshold experiences — sites where art ceases to be an object of contemplation and becomes an instrument of transformation.": "克劳德·莫奈、詹姆斯·特瑞尔与沃尔特·德·玛丽亚的作品被视为门槛体验：在这些场所，艺术不再是凝视的对象，而成为蜕变的工具。",
+"Poems": "诗歌",
 "Manuscript": "手稿",
 "The Power of Myths": "神话的力量",
 "Research-Driven Authorial Writing on History, Myths & Tales": "以研究为驱动、关于历史、神话与传说的作者写作",
@@ -1993,7 +1998,7 @@ const TEXTS = [
   { title: "Claude Monet, the Sacred and Insular Experience of the Water Lilies", slug: "monet", category: "Art Criticism", publication: "L'Île de l'Art", period: "2023", image: "writing-naoshima-monet.jpg", pos: "50% 0%", grow: "grow-nymph", anim: "monet-anim.mp4", live: true, textFile: "critique-naoshima-monet.txt", artist: "Claude Monet", work: "Water Lilies, Chichu Art Museum, Naoshima", text: "" },
   { title: "James Turrell, the Colour of Our Dreams through the Prism of Light", slug: "turrell", category: "Art Criticism", publication: "L'Île de l'Art", period: "2023", image: "writing-naoshima-turrell.jpg", grow: "grow-turrell-ciel.webp", anim: "turrell-anim.mp4", live: true, textFile: "critique-naoshima-turrell.txt", artist: "James Turrell", work: "Open Sky, Chichu Art Museum, Naoshima, 2004", text: "" },
   { title: "Walter De Maria, from the Imaginary of Travel to the Aesthetics of Presence", slug: "de-maria", category: "Art Criticism", publication: "L'Île de l'Art", period: "2023", image: "writing-naoshima-demaria.jpg", pos: "50% 72%", grow: "grow-sphere.webp", textFile: "critique-naoshima-demaria.txt", artist: "Walter De Maria", work: "Time / Timeless / No Time, Chichu Art Museum, Naoshima, 2004", text: "" },
-  { title: "The Power of Myths", slug: "rousseau", category: "Research", publication: "Cartier", period: "2022", image: "writing-power-of-myths.jpg", pos: "50% 0%", pdf: "cartier-myths-2023.pdf", cut: "cut-myths.webp", anim: "rousseau-anim.mp4", live: true, grow: "grow-rousseau", artist: "Henri Rousseau", work: "The Dream, 1910", text: "" },
+  { title: "The Power of Myths", slug: "rousseau", category: "Poems", publication: "Cartier", period: "2022", image: "writing-power-of-myths.jpg", pos: "50% 0%", pdf: "cartier-myths-2023.pdf", cut: "cut-myths.webp", anim: "rousseau-anim.mp4", live: true, grow: "grow-rousseau", artist: "Henri Rousseau", work: "The Dream, 1910", text: "" },
   { title: "Beauty, Love & Fertility", slug: "boccaccino", category: "Mythologie Cartier", publication: "Cartier", period: "Mai 2022", image: "writing-beaute-hd.jpg", pos: "100% 50%", grow: "grow-venus.webp", anim: "beaute-anim.mp4", live: true, textFile: "texte-beaute.txt", artist: "Camillo Boccaccino", work: "Venus Suckling Cupid", text: "" },
   { title: "The Panther", slug: "panther", category: "Mythologie Cartier", publication: "Cartier", period: "Juin 2022", image: "writing-panthere-hd.jpg", pos: "50% 100%", anim: "panthere-anim.mp4", live: true, grow: "grow-marc-tigre.webp", textFile: "texte-panthere.txt", artist: "Franz Marc", work: "The Tiger, 1912", text: "" },
   { title: "Cartier the Magician, Revelation & Transformation", slug: "magician", category: "Mythologie Cartier", publication: "Cartier", period: "Juin 2022", image: "writing-magicien-hd.jpg", pos: "50% 83%", grow: "grow-chandelier.webp", anim: "magicien-anim.mp4", live: true, textFile: "texte-magicien.txt", artist: "Jan Brueghel the Elder", work: "Allegory of Fire", text: "" },
@@ -2425,6 +2430,7 @@ function Book3D({ cover, coverRelief, coverFoil, coverBump, pages, ratio, cloth,
 }
 
 const NARROW_LEFT = { 'voyage-art-book.pdf': [21, 58] };
+const KEEP_SPREADS = ['cartier-myths-2023.pdf'];
 function PdfViewer({ url }) {
   const tr = useT();
   const boxRef = React.useRef(null);
@@ -2448,11 +2454,11 @@ function PdfViewer({ url }) {
       if (cancelled) return;
       const views = [];
       nums.forEach((n, i) => { const v = vps[i];
-        if (v.width > sw * 1.35) { const lw = narrowLeft.indexOf(n) >= 0 ? v.width - sw : sw;
+        if (v.width > sw * 1.35 && KEEP_SPREADS.indexOf(url) < 0) { const lw = narrowLeft.indexOf(n) >= 0 ? v.width - sw : sw;
           views.push({ p: n, x0: 0, w: lw, r: v.height / lw }, { p: n, x0: lw, w: v.width - lw, r: v.height / (v.width - lw) }); }
         else views.push({ p: n, x0: 0, w: v.width, r: v.height / v.width });
       });
-      const w = Math.min((box ? box.clientWidth : 900) - 96, 760);
+      const w = Math.min((box ? box.clientWidth : 900) - 96, KEEP_SPREADS.indexOf(url) >= 0 ? 1180 : 760);
       setPages({ views, w });
     }).catch(() => setFailed(true));
     return () => { cancelled = true; if (docRef.current) docRef.current.destroy(); };
@@ -3239,6 +3245,7 @@ function TextsEssays() {
                       {article.anim && (article.live
                         ? <video className="wanim wlive" src={article.anim} poster={article.image} muted loop playsInline autoPlay preload="auto" style={{ objectPosition: article.pos || "50% 50%" }} />
                         : <video className="wanim" src={article.anim} muted loop playsInline preload="none" style={{ objectPosition: article.pos || "50% 50%" }} />)}
+                      {article.artist && (() => { const wk = tr(article.work); const m = wk.match(/^(.*),\s*([^,]+)$/); return <span className="wcartel">{tr(article.artist)}, <em>{m ? m[1] : wk}</em>{m ? ", " + m[2] : ""}</span>; })()}
                       </div>
                   : <span style={{ fontFamily: "'EB Garamond',serif", fontSize: s.col === "span 2" ? "72px" : "48px", color: "rgba(44,38,34,0.06)", fontStyle: "italic" }}>{i + 1}</span>
                 }
@@ -3247,7 +3254,6 @@ function TextsEssays() {
               <div className="wtxt" style={{ padding: "0 24px 20px", borderTop: "0.6px solid rgba(24,20,16,0.85)", flexShrink: 0, transition: "border-color .55s ease" }}>
                 <div className="wfields"><span>{tr(article.category)}</span></div>
                 <p style={{ fontFamily: "'EB Garamond',serif", fontSize: s.col === "span 2" ? "19px" : "15px", fontStyle: "italic", color: "#2c2622", margin: "0 0 12px", lineHeight: 1.35 }}>{tr(article.title).replace(/\s+—\s+/g, ", ")}</p>
-                {article.artist && (() => { const wk = tr(article.work); const m = wk.match(/^(.*),\s*([^,]+)$/); return <p className="wwork">{tr(article.artist)}, <em>{m ? m[1] : wk}</em>{m ? ", " + m[2] : ""}</p>; })()}
                 <div style={{ display: "flex", justifyContent: "flex-end" }}><span style={{ fontFamily: "'Outfit',sans-serif", fontSize: "8px", letterSpacing: "2px", textTransform: "uppercase", color: "#58504a", borderBottom: "0.5px solid rgba(44,38,34,0.3)", paddingBottom: "2px" }}>{tr("Read")} →</span></div>
               </div>
             </div>
