@@ -681,6 +681,13 @@ function makeBook(el, opt) {
     const bk = new T.Mesh(new T.PlaneGeometry(14, 6), white(0.3)); bk.position.set(0, 0, -0.05); win.add(bk);
     add(7.86, 1.74, -5.93, 2.8, 4.2, 1.3); add(-8.66, 3.17, -3.86, 2.8, 4.2, 1.3); add(0, -4, 6, 18, 10, 0.6); add(0, 9.5, 2, 6, 2, 0.4);
     return pm.fromScene(es, 0.02).texture; })();
+  const foilEnv = (() => { const es = new T.Scene(), R = 30, g = new T.SphereGeometry(R, 48, 32), col = [], P = g.attributes.position, c = new T.Color();
+    // luminance selon la direction : sol brun sombre, bandeau clair au fond vers 45-60 degrés, pénombre chaude au zénith et devant
+    for (let i = 0; i < P.count; i++) { const x = P.getX(i) / R, y = P.getY(i) / R, z = P.getZ(i) / R, el = Math.asin(Math.max(-1, Math.min(1, y))), back = Math.max(0, -z / Math.max(1e-4, Math.hypot(x, z)));
+      const band = Math.exp(-Math.pow((el - 0.9) / 0.5, 2)) * (0.35 + 0.65 * back), side = Math.exp(-Math.pow((el - 0.5) / 0.3, 2)) * 0.25 * Math.abs(x);
+      const v = 0.12 + 0.18 * Math.max(0, y) + 0.62 * band + side; c.setRGB(v * 1.0, v * 0.965, v * 0.9); col.push(c.r, c.g, c.b); }
+    g.setAttribute('color', new T.Float32BufferAttribute(col, 3)); es.add(new T.Mesh(g, new T.MeshBasicMaterial({ vertexColors: true, side: T.BackSide })));
+    return pm.fromScene(es, 0.03).texture; })();
   const glint = new T.PointLight(0xfff0d0, 0.9, 6); glint.position.set(-1.5, 1.6, 1); scene.add(glint);
   const sun = new T.DirectionalLight(0xfff4e6, 0.46); sun.position.set(-2.2, 5, -1.6); sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048); const sc = sun.shadow.camera; sc.left = -2.6; sc.right = 2.6; sc.top = 2.6; sc.bottom = -2.6; sc.near = 1; sc.far = 12;
@@ -707,7 +714,7 @@ function makeBook(el, opt) {
   // Autres pages : seuls les aplats franchement dorés.
   function gild(e, wins) {
     if (e.metal !== undefined) return e.metal;
-    const img = e.img, wide = img.width > img.height, big = wins.some(q => q.rel), w = big ? (wide ? 1024 : 512) : (wide ? 640 : 320), h = Math.round(w * img.height / img.width), cv = document.createElement('canvas');
+    const img = e.img, wide = img.width > img.height, big = wins.some(q => q.rel), w = big ? (wide ? 1024 : 512) : Math.min(img.width, 1400), h = Math.round(w * img.height / img.width), cv = document.createElement('canvas');
     cv.width = w; cv.height = h; const cx = cv.getContext('2d'); cx.drawImage(img, 0, 0, w, h);
     const D = cx.getImageData(0, 0, w, h), a = D.data, K = new Float32Array(w * h), cl = x => Math.min(1, Math.max(0, x)); let any = false;
     wins.forEach(q => { const x0 = Math.round(q.u0 * w) + (q.u0 > 0 ? 3 : 0), x1 = Math.round(q.u1 * w) - (q.u1 < 1 ? 3 : 0); let n = 0, sy = 0, bv = 0, by = 0;
@@ -735,9 +742,9 @@ function makeBook(el, opt) {
   // fer à dorer : calque métallique posé sur la page, limité par le masque ; la page elle-même garde son éclairage normal
   const foilMat = (side, map, mask, o) => new T.MeshStandardMaterial(Object.assign({ side, map, alphaMap: mask, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: 0, polygonOffsetUnits: -8,
     metalness: 1, roughness: 0.2, envMap: envTex, envMapIntensity: 1.35, bumpMap: grain, bumpScale: 0.0016 }, o || {}));
-  const GOLD = lin(0xF8D27C), SILVER = lin(0xE6E7E5);
+  const GOLD = lin(0xF8D27C), SILVER = lin(0xE6E7E5), AUTO = opt.foil !== false, SHARP = opt.sharp === undefined ? 0.7 : opt.sharp, READER = !!opt.reader;
   // fers précalculés : métal uni et lisse, sans grain, pour que les lettres restent nettes
-  const FOIL = { gold: { color: lin(0xF3C96B), emissive: lin(0x5a4010), roughness: 0.3, envMapIntensity: 1.15, bumpMap: null, bumpScale: 0 }, silver: { color: lin(0xE8E9E7), emissive: lin(0x45464a), roughness: 0.3, envMapIntensity: 1.1, bumpMap: null, bumpScale: 0 } };
+  const FOIL = { gold: { color: new T.Color(1.0, 0.78, 0.46), roughness: 0.24, envMap: foilEnv, envMapIntensity: opt.foilGain || 1, bumpScale: -0.002 }, silver: { color: new T.Color(0.93, 0.93, 0.94), roughness: 0.22, envMap: foilEnv, envMapIntensity: (opt.foilGain || 1) * 1.15, bumpScale: -0.002 } };
   const winsBy = {};
   PG.forEach((f, i) => { if (!f.s) return; const o = PG[i ^ 1] || {}; if (f.c && o.c) return; if (opt.gildOnly && !f.ag) return;
     (winsBy[f.s] = winsBy[f.s] || []).push({ u0: f.u ? f.u[0] : 0, u1: f.u ? f.u[1] : 1, rel: !!f.ag }); });
@@ -745,9 +752,9 @@ function makeBook(el, opt) {
   const coverMat = new T.MeshStandardMaterial({ metalness: 0, roughness: .92, color: lin(opt.cloth || 0x9a4a22) }), hid = new T.MeshBasicMaterial({ visible: false });
   let coverFoilMat = null;
   load(opt.cover, e => { coverMat.map = e.tex; coverMat.color.set(0xffffff); coverMat.needsUpdate = true;
-    if (!opt.coverFoil) { const m = gild(e, [{ u0: 0, u1: 1, rel: false }]); if (m) { coverFoilMat = foilMat(T.FrontSide, e.tex, m); addCoverFoil(); } } });
+    if (!opt.coverFoil && AUTO) { const m = gild(e, [{ u0: 0, u1: 1, rel: false }]); if (m) { coverFoilMat = foilMat(T.FrontSide, null, m, Object.assign({ bumpMap: m }, FOIL.gold, { bumpScale: -0.0007 })); addCoverFoil(); } } });
   if (opt.coverRelief) load(opt.coverRelief, e => { coverMat.bumpMap = e.tex; coverMat.bumpScale = opt.coverBump || 0.045; coverMat.needsUpdate = true; if (coverFoilMat && opt.coverFoil) { coverFoilMat.bumpMap = e.tex; coverFoilMat.bumpScale = 0.02; coverFoilMat.needsUpdate = true; } dirty = true; });
-  if (opt.coverFoil) load(opt.coverFoil, e => { coverFoilMat = foilMat(T.FrontSide, null, e.tex, { color: lin(0xe2e3e1), roughness: 0.26, envMapIntensity: 1.5 });
+  if (opt.coverFoil) load(opt.coverFoil, e => { coverFoilMat = foilMat(T.FrontSide, null, e.tex, { color: FOIL.silver.color, roughness: 0.24, envMap: foilEnv, envMapIntensity: 1.25 });
     if (coverMat.bumpMap) { coverFoilMat.bumpMap = coverMat.bumpMap; coverFoilMat.bumpScale = 0.02; } addCoverFoil(); });
   // plats : exactement au format des pages
   const back = new T.Mesh(new T.BoxGeometry(Wb, t, Hb), [cloth, cloth, endp, cloth, cloth, cloth]); back.position.set(Wb / 2, t / 2, 0); back.castShadow = back.receiveShadow = true; book.add(back);
@@ -756,6 +763,13 @@ function makeBook(el, opt) {
   const frontG = new T.Group(); frontG.position.set(0, S, 0); spineG.add(frontG);
   const fgeo = new T.BoxGeometry(Wb, t, Hb, 20, 1, 1), fbase = fgeo.attributes.position.array.slice();
   const front = new T.Mesh(fgeo, [cloth, cloth, coverMat, endp, cloth, cloth]); front.position.set(t + Wb / 2, -t / 2, 0); front.castShadow = front.receiveShadow = true; frontG.add(front);
+  // contreplats imprimés (brochures) : la page de gauche de la première ouverture, la page de droite de la dernière
+  function flipFace(geo, mi) { const g = geo.groups.find(q => q.materialIndex === mi), ix = geo.index.array, uv = geo.attributes.uv, seen = {};
+    for (let i = g.start; i < g.start + g.count; i++) { const v = ix[i]; if (seen[v]) continue; seen[v] = 1; uv.setXY(v, 1 - uv.getX(v), 1 - uv.getY(v)); } uv.needsUpdate = true; }
+  const lining = (mesh, mi, src) => { const m = new T.MeshStandardMaterial({ metalness: 0, roughness: .86, color: lin(0xe9dfcc) }); m.userData.tx = { value: new T.Vector3(0, 0, 0) }; m.onBeforeCompile = crisp; mesh.material[mi] = m;
+    load(src, e => { m.map = e.tex; m.color.set(0xffffff); m.needsUpdate = true; const im = e.tex.image; m.userData.tx.value.set(1 / im.width, 1 / im.height, SHARP); dirty = true; }); };
+  if (opt.inside) { flipFace(fgeo, 3); lining(front, 3, opt.inside); }
+  if (opt.insideBack) lining(back, 2, opt.insideBack);
   function addCoverFoil() { const o = new T.Mesh(fgeo, [hid, hid, coverFoilMat, hid, hid, hid]); o.position.copy(front.position); o.renderOrder = 0.5; o.receiveShadow = true; frontG.add(o); dirty = true; }
   // charnières : comblent les gorges entre les plats et le dos une fois le livre ouvert
   const j1 = new T.Mesh(new T.BoxGeometry(t * 0.985, t, Hb), [cloth, cloth, endp, cloth, cloth, cloth]); j1.position.set(-t / 2, t * 0.5, 0); j1.receiveShadow = true; book.add(j1);
@@ -764,7 +778,7 @@ function makeBook(el, opt) {
   // feuillets : resserrés vers le pli pour que la courbe de la gouttière soit lisse
   const U = []; for (let i = 0; i <= SEG; i++) U.push(Math.pow(i / SEG, 1.5));
   const idx = []; for (let i = 0; i < SEG; i++) { const a = i * 2, b = a + 1, c = a + 2, e = a + 3; idx.push(a, b, c, c, b, e); }
-  const leaves = [], SHARP = opt.sharp === undefined ? 0.7 : opt.sharp;
+  const leaves = [];
   function crisp(sh) { sh.uniforms.uTx = this.userData.tx;
     sh.fragmentShader = sh.fragmentShader.replace('uniform float opacity;', 'uniform float opacity;\nuniform vec3 uTx;').replace('#include <map_fragment>',
       '#ifdef USE_MAP\n vec4 texelColor = texture2D( map, vUv );\n vec3 tn = ( texture2D( map, vUv + vec2( uTx.x, 0.0 ) ).rgb + texture2D( map, vUv - vec2( uTx.x, 0.0 ) ).rgb + texture2D( map, vUv + vec2( 0.0, uTx.y ) ).rgb + texture2D( map, vUv - vec2( 0.0, uTx.y ) ).rgb ) * 0.25;\n texelColor.rgb = clamp( texelColor.rgb + ( texelColor.rgb - tn ) * uTx.z, 0.0, 1.0 );\n texelColor = mapTexelToLinear( texelColor );\n diffuseColor *= texelColor;\n#endif'); }
@@ -786,12 +800,12 @@ function makeBook(el, opt) {
   // les images ne sont chargées qu'à l'approche de leur feuillet
   function ensure(k) { const L = leaves[k]; if (!L || L.loaded) return; L.loaded = true;
     [[L.fa, L.matF, L.gF, T.FrontSide], [L.ba, L.matB, L.gB, T.BackSide]].forEach(([f, mt, geo, side]) => { if (!f.s) return;
-      const on = !L.cal && !(opt.gildOnly && !f.ag);
+      const on = !L.cal && !(opt.gildOnly && !f.ag) && (AUTO || !!f.ag);
       load(f.s, e => { mt.map = e.tex; mt.color.set(0xffffff); mt.needsUpdate = true; dirty = true; const im = e.tex.image; mt.userData.tx.value.set(1 / im.width, 1 / im.height, SHARP);
         if (on && f.ag && opt.foilMasks) { const u0 = f.u ? f.u[0] : 0, u1 = f.u ? f.u[1] : 1;
           load(f.s.replace(/\.\w+$/, '-f.png'), e2 => { const tx = e2.tex; tx.format = T.LuminanceFormat; tx.repeat.set(1 / (u1 - u0), 1); tx.offset.set(-u0 / (u1 - u0), 0); tx.needsUpdate = true;
-            const o = new T.Mesh(geo, foilMat(side, null, tx, FOIL[f.ag === 2 ? 'silver' : 'gold'])); o.renderOrder = 0.5; o.receiveShadow = true; o.frustumCulled = false; o.visible = L.mf.visible; book.add(o); L.ov.push(o); dirty = true; }); }
-        else if (on) { const m = gild(e, winsBy[f.s]), q = m && winsBy[f.s].find(z => z.u0 === (f.u ? f.u[0] : 0)); if (q && q.on) { const o = new T.Mesh(geo, q.rel ? foilMat(side, null, m, { color: q.kind === 'gold' ? GOLD : SILVER }) : foilMat(side, e.tex, m)); o.renderOrder = 0.5; o.receiveShadow = true; o.frustumCulled = false; o.visible = L.mf.visible; book.add(o); L.ov.push(o); } } }); }); }
+            const o = new T.Mesh(geo, foilMat(side, null, tx, Object.assign({ bumpMap: tx }, FOIL[f.ag === 2 ? 'silver' : 'gold']))); o.renderOrder = 0.5; o.receiveShadow = true; o.frustumCulled = false; o.visible = L.mf.visible; book.add(o); L.ov.push(o); dirty = true; }); }
+        else if (on) { const m = gild(e, winsBy[f.s]), q = m && winsBy[f.s].find(z => z.u0 === (f.u ? f.u[0] : 0)); if (q && q.on) { const o = new T.Mesh(geo, foilMat(side, null, m, Object.assign({ bumpMap: m }, FOIL[q.rel && q.kind !== 'gold' ? 'silver' : 'gold'], { bumpScale: -0.0007 }))); o.renderOrder = 0.5; o.receiveShadow = true; o.frustumCulled = false; o.visible = L.mf.visible; book.add(o); L.ov.push(o); } } }); }); }
   // bloc des pages : profil épousant les deux piles, tranches visibles sur les trois côtés
   const edgeKind = opt.edge || 'paper';
   const lines = (() => { const cv = document.createElement('canvas'); cv.width = 8; cv.height = 256; const cx = cv.getContext('2d'); let sd = 7;
@@ -927,7 +941,7 @@ function makeBook(el, opt) {
 
   // vues : vignette (livre de trois quarts) et livre agrandi (plus frontal, cadré au plus large)
   const EB = 1.25, YB = 0.035, TYB = 0.05, lerp = (a, b, m) => a + (b - a) * m; let TZB = 0;
-  let baseDist = 0, bigDist = 0, vb = 0, vbTo = 0, zoomed = false, zoom = null;
+  let baseDist = 0, bigDist = 0, vb = READER ? 1 : 0, vbTo = vb, zoomed = false, zoom = null;
   function aim(m, dist) { const e = lerp(0.93, EB, m), tz = lerp(0.1, TZB, m); book.rotation.y = lerp(0.15, YB, m);
     cam.position.set(0, Math.sin(e) * dist + lerp(0, TYB, m), Math.cos(e) * dist + tz); cam.lookAt(0, lerp(0.22, TYB, m), tz); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); }
   function place() { const m = vb * vb * (3 - 2 * vb); aim(m, lerp(baseDist, bigDist, m)); dirty = true; }
@@ -1014,7 +1028,7 @@ function makeBook(el, opt) {
   }
 
   // agrandissement : le livre vient au premier plan, sur un voile ; on tourne les pages soi-même
-  const LB = opt.labels || {}, canZoom = opt.zoom !== false; let zbusy = false, sx = null, sy = null, scrollWas = '';
+  const LB = opt.labels || {}, canZoom = opt.zoom !== false && !READER; let zbusy = false, sx = null, sy = null, scrollWas = '';
   function zcss() {
     if (document.getElementById('b3dz-css')) return; const st = document.createElement('style'); st.id = 'b3dz-css';
     st.textContent = '.b3dz{position:fixed;inset:0;z-index:3000;-webkit-tap-highlight-color:transparent;touch-action:none}.b3dz-veil{position:absolute;inset:0;background:rgba(4,10,22,.95);opacity:0;transition:opacity .55s ease}.b3dz.on .b3dz-veil{opacity:1}' +
@@ -1074,9 +1088,13 @@ function makeBook(el, opt) {
     if (hp.x < Q.xf - W - m || hp.x > Q.xf + W + m || Math.abs(hp.z) > H / 2 + m) return 0;
     return hp.x < Q.xf ? -1 : 1;
   }
-  el.style.touchAction = 'pan-y'; el.style.cursor = canZoom ? 'zoom-in' : 'grab';
+  el.style.touchAction = 'pan-y'; el.style.cursor = READER ? 'pointer' : canZoom ? 'zoom-in' : 'grab';
   el.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; });
-  el.addEventListener('pointerup', e => { if (sx === null) return; const dx = e.clientX - sx, dy = e.clientY - sy; sx = null; if (Math.abs(dx) > 28 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1); else if (Math.abs(dx) < 6 && Math.abs(dy) < 6) { if (canZoom) open(); else go(1); } });
+  el.addEventListener('pointerup', e => { if (sx === null) return; const dx = e.clientX - sx, dy = e.clientY - sy; sx = null; const sw = Math.abs(dx) > 28 && Math.abs(dx) > Math.abs(dy), tap = Math.abs(dx) < 6 && Math.abs(dy) < 6;
+    if (READER) { if (sw) turn(dx < 0 ? 1 : -1); else if (tap) { const h = hit(e.clientX, e.clientY); if (h) turn(h); } return; }
+    if (sw) go(dx < 0 ? 1 : -1); else if (tap) { if (canZoom) open(); else go(1); } });
+  const onKeyR = e => { if (e.key === 'ArrowRight' || e.key === 'PageDown') turn(1); else if (e.key === 'ArrowLeft' || e.key === 'PageUp') turn(-1); else return; e.preventDefault(); };
+  if (READER) { toHand(performance.now()); window.addEventListener('keydown', onKeyR); }
   el.addEventListener('pointercancel', () => { sx = null; });
   function loop(now) { if (!alive) return;
     if (vb !== vbTo) { const st = Math.min(100, now - tp) / 760; vb = vbTo > vb ? Math.min(vbTo, vb + st) : Math.max(vbTo, vb - st); place(); }
@@ -1085,8 +1103,8 @@ function makeBook(el, opt) {
     else if (!manual && vis) { if (t0 === null) { t0 = now; tp = now; } const dt = Math.min(100, now - tp); acc = GRP && speed === 1 ? gate(now, acc + dt) : acc + dt * speed; if (speed !== 1 && (speed > 0 ? acc / 1000 >= until : acc / 1000 <= until)) { acc = until * 1000; speed = 1; } if (acc < 0) acc = 0; frame(acc / 1000); }
     tp = now; requestAnimationFrame(loop); }
   requestAnimationFrame(loop);
-  return { seek: s => { manual = true; hand = false; acc = s * 1000; frame(s); }, total: TOTAL, open, close, turn, info: () => ({ hand, zoomed, hc, hn, fl: fl.length, todo: todo.length, vb, c: cc, t: acc / 1000, fly: qq.filter(q => q > 0 && q < 1).length }),
-    dispose: () => { alive = false; if (GRP) { delete GRP.beat[GID]; delete GRP.last[GID]; } ro.disconnect(); io.disconnect(); window.removeEventListener('keydown', onKey, true); if (zoom) { zoom.ro.disconnect(); zoom.root.remove(); document.documentElement.style.overflow = scrollWas; } renderer.dispose(); cv.remove(); } };
+  return { seek: s => { manual = true; hand = false; acc = s * 1000; frame(s); }, total: TOTAL, open, close, turn, info: () => ({ hand, zoomed, hc, hn, fl: fl.length, todo: todo.length, vb, c: cc, n: N, t: acc / 1000, fly: qq.filter(q => q > 0 && q < 1).length }),
+    dispose: () => { alive = false; window.removeEventListener('keydown', onKeyR); if (GRP) { delete GRP.beat[GID]; delete GRP.last[GID]; } ro.disconnect(); io.disconnect(); window.removeEventListener('keydown', onKey, true); if (zoom) { zoom.ro.disconnect(); zoom.root.remove(); document.documentElement.style.overflow = scrollWas; } renderer.dispose(); cv.remove(); } };
 }
 
   </script>
@@ -1113,6 +1131,7 @@ const TEXT_SIZES = [
 ];
 
 const I18N = { fr: {
+"Cover": "Couverture",
 "Previous page": "Page précédente",
 "Next page": "Page suivante",
 "Open the book": "Ouvrir le livre",
@@ -1480,6 +1499,7 @@ const I18N = { fr: {
 "Editorial Research · Lectures": "Recherche éditoriale · Conférences",
 "Art Thinking · Jewellery Art History": "Art Thinking · Histoire de l'art du bijou"
 }, it: {
+"Cover": "Copertina",
 "Previous page": "Pagina precedente",
 "Next page": "Pagina successiva",
 "Open the book": "Apri il libro",
@@ -1825,6 +1845,7 @@ const I18N = { fr: {
 "Editorial Research · Lectures": "Ricerca editoriale · Conferenze",
 "Art Thinking · Jewellery Art History": "Art Thinking · Storia dell'arte del gioiello"
 }, zh: {
+"Cover": "封面",
 "Previous page": "上一页",
 "Next page": "下一页",
 "Open the book": "打开书册",
@@ -2612,10 +2633,10 @@ function Profile() {
   );
 }
 
-function Book3D({ cover, coverRelief, coverFoil, coverBump, pages, ratio, cloth, edge, gildOnly, foilMasks, group }) {
+function Book3D({ cover, coverRelief, coverFoil, coverBump, pages, ratio, cloth, edge, gildOnly, foilMasks, group, inside, insideBack, foil }) {
   const tr = useT();
   const ref = React.useRef(null);
-  useEffect(() => { if (!window.THREE || !ref.current) return; const b = makeBook(ref.current, { cover, coverRelief, coverFoil, coverBump, pages, ratio, cloth, edge, gildOnly, foilMasks, group, labels: { close: tr("Close"), prev: tr("Previous page"), next: tr("Next page") } }); return () => b.dispose(); }, []);
+  useEffect(() => { if (!window.THREE || !ref.current) return; const b = makeBook(ref.current, { cover, coverRelief, coverFoil, coverBump, pages, ratio, cloth, edge, gildOnly, foilMasks, group, inside, insideBack, foil, labels: { close: tr("Close"), prev: tr("Previous page"), next: tr("Next page") } }); return () => b.dispose(); }, []);
   return <div className="b3d" ref={ref} role="button" aria-label={tr("Open the book")} />;
 }
 
@@ -2686,42 +2707,30 @@ function PdfViewer({ url }) {
   );
 }
 
+const OBOOK_PAGES = Array.from({ length: 38 }, (_, i) => "obook-p" + String(i + 2).padStart(2, "0") + ".jpg");
 const FLIPBOOKS = { 'origin-book.pdf': { dir: 'obook-p', n: 42, ar: 919 / 1300 } };
-function FlipBook({ dir, n, ar }) {
-  const L = Math.ceil(n / 2);
-  const [k, setK] = useState(0);
-  const wrap = React.useRef(null);
-  const [sz, setSz] = useState({ w: 0, h: 0 });
-  useEffect(() => { const fit = () => { const el = wrap.current; if (!el) return; const W = el.clientWidth - 80, H = el.clientHeight - 70; let h = H, w = h * ar; if (w * 2 > W) { w = W / 2; h = w / ar; } setSz({ w, h }); }; fit(); window.addEventListener('resize', fit); return () => window.removeEventListener('resize', fit); }, []);
-  const next = () => setK(v => Math.min(L, v + 1)), prev = () => setK(v => Math.max(0, v - 1));
-  useEffect(() => { const onKey = e => { if (e.key === 'ArrowRight') next(); if (e.key === 'ArrowLeft') prev(); }; window.addEventListener('keydown', onKey); return () => window.removeEventListener('keydown', onKey); }, []);
-  const src = i => dir + String(i).padStart(2, '0') + '.jpg';
-  const shift = k === 0 ? -sz.w / 2 : k === L ? sz.w / 2 : 0;
-  const face = { position: 'absolute', inset: 0, backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden', background: '#f3efe8 center/cover no-repeat' };
-  const pageNo = k === 0 ? '' : k === L ? '' : (2 * k - 1) + ' – ' + (2 * k);
+function BookReader({ dir, n, ar }) {
+  const tr = useT();
+  const ref = React.useRef(null), api = React.useRef(null);
+  const [st, setSt] = useState({ hc: 0, hn: 0, n: 1 });
+  useEffect(() => {
+    if (!window.THREE || !ref.current) return;
+    const src = i => dir + String(i).padStart(2, '0') + '.jpg';
+    const b = makeBook(ref.current, { reader: true, foil: false, ratio: 1 / ar, cover: src(0), inside: src(1), insideBack: src(n - 2), pages: Array.from({ length: n - 4 }, (_, i) => src(i + 2)) });
+    api.current = b;
+    const id = setInterval(() => { const i = b.info(); setSt(s => s.hc === i.hc && s.hn === i.hn ? s : { hc: i.hc, hn: i.hn, n: i.n }); }, 200);
+    return () => { clearInterval(id); b.dispose(); };
+  }, []);
+  const turn = d => { if (api.current) api.current.turn(d); };
+  const bt = on => ({ background: 'none', border: 'none', cursor: on ? 'pointer' : 'default', opacity: on ? 1 : .3, color: 'inherit', font: 'inherit', letterSpacing: 'inherit' });
   return (
-    <div ref={wrap} style={{ flex: 1, minHeight: 0, position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: 'rgba(30,26,22,0.06)', userSelect: 'none' }}>
-      <div style={{ position: 'relative', width: sz.w * 2, height: sz.h, perspective: '2600px', transform: 'translateX(' + shift + 'px)', transition: 'transform .9s cubic-bezier(.45,.05,.25,1)' }}>
-        {Array.from({ length: L }).map((_, i) => {
-          const turned = i < k;
-          const z = turned ? i + 1 : L - i + 1;
-          const back = 2 * i + 1 < n ? src(2 * i + 1) : null;
-          return (
-            <div key={i} style={{ position: 'absolute', left: '50%', top: 0, width: sz.w, height: sz.h, transformOrigin: 'left center', transformStyle: 'preserve-3d', transform: 'rotateY(' + (turned ? -180 : 0) + 'deg)', transition: 'transform .9s cubic-bezier(.45,.05,.25,1), z-index 0s .45s', zIndex: z }}>
-              <div style={{ ...face, backgroundImage: 'url(' + src(2 * i) + ')', boxShadow: i === k ? '0 14px 34px rgba(0,0,0,.22)' : 'none' }}><div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(0,0,0,.10), rgba(0,0,0,0) 6%)' }} /></div>
-              <div style={{ ...face, backgroundImage: back ? 'url(' + back + ')' : 'none', transform: 'rotateY(180deg)', boxShadow: i === k - 1 ? '0 14px 34px rgba(0,0,0,.22)' : 'none' }}><div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(270deg, rgba(0,0,0,.10), rgba(0,0,0,0) 6%)' }} /></div>
-            </div>
-          );
-        })}
-        <div onClick={prev} style={{ position: 'absolute', left: 0, top: 0, width: '50%', height: '100%', zIndex: L + 5, cursor: k > 0 ? 'w-resize' : 'default' }} />
-        <div onClick={next} style={{ position: 'absolute', right: 0, top: 0, width: '50%', height: '100%', zIndex: L + 5, cursor: k < L ? 'e-resize' : 'default' }} />
-      </div>
+    <div style={{ flex: 1, minHeight: 0, position: 'relative', background: 'rgba(30,26,22,0.06)', userSelect: 'none' }}>
+      <div ref={ref} role="button" style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 46 }} />
       <div style={{ position: 'absolute', bottom: 18, left: 0, right: 0, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 26, fontFamily: "'Outfit',sans-serif", fontSize: 9.5, letterSpacing: '2.6px', textTransform: 'uppercase', color: '#2c2622' }}>
-        <button onClick={prev} disabled={k === 0} style={{ background: 'none', border: 'none', cursor: k ? 'pointer' : 'default', opacity: k ? 1 : .3, color: 'inherit', font: 'inherit', letterSpacing: 'inherit' }}>←</button>
-        <span style={{ minWidth: 70, textAlign: 'center' }}>{pageNo || (k === 0 ? 'Cover' : 'Back')}</span>
-        <button onClick={next} disabled={k === L} style={{ background: 'none', border: 'none', cursor: k < L ? 'pointer' : 'default', opacity: k < L ? 1 : .3, color: 'inherit', font: 'inherit', letterSpacing: 'inherit' }}>→</button>
+        <button onClick={() => turn(-1)} disabled={!st.hc} aria-label={tr("Previous page")} style={bt(!!st.hc)}>←</button>
+        <span style={{ minWidth: 90, textAlign: 'center' }}>{st.hc ? (2 * st.hn + 1) + ' – ' + (2 * st.hn + 2) : tr("Cover")}</span>
+        <button onClick={() => turn(1)} aria-label={tr("Next page")} style={bt(true)}>→</button>
       </div>
-      <div style={{ display: 'none' }}>{Array.from({ length: n }).map((_, i) => <img key={i} src={src(i)} alt="" loading="eager" />)}</div>
     </div>
   );
 }
@@ -2740,7 +2749,7 @@ function PdfModal({ url, label, onClose }) {
           <span style={{ fontFamily: "'Outfit',sans-serif", fontSize: '10px', letterSpacing: '3px', textTransform: 'uppercase', color: '#2c2622', fontWeight: 400 }}>{label}</span>
           <button onClick={onClose} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '15px', color: '#2c2622', padding: '0 0 0 28px', fontFamily: "'Outfit',sans-serif" }}>✕</button>
         </div>
-        {FLIPBOOKS[url] ? <FlipBook {...FLIPBOOKS[url]} /> : <PdfViewer url={url} />}
+        {FLIPBOOKS[url] ? <BookReader {...FLIPBOOKS[url]} /> : <PdfViewer url={url} />}
       </div>
     </div>,
     document.body
@@ -3641,7 +3650,7 @@ function CategoryPage({ cat, onCat }) {
             <section key={h} className="cat-sec">
               <div className="cat-sec-h"><h3>{tr(h)}</h3></div>
               {h === "Art Books" ? <><p className="bp-t">Voyage through the Diamond Realm · <em>{tr("The Art Book")}</em></p><div className="bp-wrap"><Book3D cover="vab-cover.jpg" coverRelief="vab-cover-relief.jpg" coverFoil="vab-cover-foil.png" coverBump={0.012} cloth={0x7a654e} edge="silver" gildOnly foilMasks group="ed" ratio={496.063 / 311.811} pages={[{s:"vab-001.jpg"}, {s:"vab-002.jpg",u:[0,.5]}, {s:"vab-002.jpg",u:[.5,1],ag:1}, {s:"vab-004.jpg",u:[0,.5]}, {s:"vab-004.jpg",u:[.5,1]}, {s:"vab-005.jpg",u:[0,.53302]}, {s:"vab-005.jpg",u:[.53302,1],c:1}, {s:"vab-006.jpg",u:[0,.46698],c:1}, {s:"vab-006.jpg",u:[.46698,1],ag:1}, {s:"vab-007.jpg",u:[0,.5],ag:1}, {s:"vab-007.jpg",u:[.5,1]}, {s:"vab-008.jpg",u:[0,.5]}, {s:"vab-008.jpg",u:[.5,1]}, {s:"vab-010.jpg",u:[0,.5]}, {s:"vab-010.jpg",u:[.5,1]}, {s:"vab-011.jpg",u:[0,.5]}, {s:"vab-011.jpg",u:[.5,1],ag:1}, {s:"vab-012.jpg",u:[0,.53302],ag:1}, {s:"vab-012.jpg",u:[.53302,1],c:1}, {s:"vab-013.jpg",u:[0,.46698],c:1}, {s:"vab-013.jpg",u:[.46698,1]}, {s:"vab-014.jpg",u:[0,.5]}, {s:"vab-014.jpg",u:[.5,1]}, {s:"vab-015.jpg",u:[0,.5]}, {s:"vab-015.jpg",u:[.5,1],ag:1}, {s:"vab-016.jpg",u:[0,.5],ag:1}, {s:"vab-016.jpg",u:[.5,1]}, {s:"vab-017.jpg",u:[0,.5]}, {s:"vab-017.jpg",u:[.5,1],ag:1}, {s:"vab-020.jpg",u:[0,.53302]}, {s:"vab-020.jpg",u:[.53302,1],c:1}, {s:"vab-021.jpg",u:[0,.46698],c:1}, {s:"vab-021.jpg",u:[.46698,1],ag:1}, {s:"vab-022.jpg",u:[0,.5],ag:1}, {s:"vab-022.jpg",u:[.5,1]}, {s:"vab-023.jpg",u:[0,.5]}, {s:"vab-023.jpg",u:[.5,1]}, {s:"vab-026.jpg",u:[0,.5]}, {s:"vab-026.jpg",u:[.5,1],ag:1}, {s:"vab-027.jpg",u:[0,.53302],ag:1}, {s:"vab-027.jpg",u:[.53302,1],c:1}, {s:"vab-028.jpg",u:[0,.46698],c:1}, {s:"vab-028.jpg",u:[.46698,1]}, {s:"vab-029.jpg",u:[0,.5]}, {s:"vab-029.jpg",u:[.5,1]}, {s:"vab-030.jpg",u:[0,.5]}, {s:"vab-030.jpg",u:[.5,1],ag:1}, {s:"vab-031.jpg",u:[0,.5],ag:1}, {s:"vab-031.jpg",u:[.5,1]}, {s:"vab-032.jpg",u:[0,.5]}, {s:"vab-032.jpg",u:[.5,1],ag:2}, {s:"vab-035.jpg",u:[0,.53302]}, {s:"vab-035.jpg",u:[.53302,1],c:1}, {s:"vab-036.jpg",u:[0,.46698],c:1}, {s:"vab-036.jpg",u:[.46698,1],ag:2}, {s:"vab-037.jpg",u:[0,.5],ag:2}, {s:"vab-037.jpg",u:[.5,1]}, {s:"vab-038.jpg",u:[0,.5]}, {s:"vab-038.jpg",u:[.5,1]}, {s:"vab-041.jpg",u:[0,.5]}, {s:"vab-041.jpg",u:[.5,1],ag:2}, {s:"vab-042.jpg",u:[0,.53302],ag:2}, {s:"vab-042.jpg",u:[.53302,1],c:1}, {s:"vab-043.jpg",u:[0,.46698],c:1}, {s:"vab-043.jpg",u:[.46698,1]}, {s:"vab-044.jpg",u:[0,.5]}, {s:"vab-044.jpg",u:[.5,1]}, {s:"vab-045.jpg",u:[0,.5]}, {s:"vab-045.jpg",u:[.5,1],ag:2}, {s:"vab-049.jpg",u:[0,.5]}, {s:"vab-049.jpg",u:[.5,1]}, {s:"vab-054.jpg",u:[0,.5]}, {s:"vab-054.jpg",u:[.5,1]}, {s:"vab-056.jpg",u:[0,.5]}, {s:"vab-056.jpg",u:[.5,1]}, {s:"vab-057.jpg",u:[0,.53302]}, {s:"vab-057.jpg",u:[.53302,1],c:1}, {s:"vab-058.jpg",u:[0,.46698],c:1}, {s:"vab-058.jpg",u:[.46698,1]}, {s:"vab-061.jpg",u:[0,.5]}, {s:"vab-061.jpg",u:[.5,1]}, {s:"vab-062.jpg",u:[0,.5]}, {s:"vab-062.jpg",u:[.5,1],ag:1}, {s:"vab-064.jpg",u:[0,.5]}, {s:"vab-064.jpg",u:[.5,1]}, {s:"vab-065.jpg",u:[0,.53302]}, {s:"vab-065.jpg",u:[.53302,1],c:1}, {s:"vab-066.jpg",u:[0,.46698],c:1}, {s:"vab-066.jpg",u:[.46698,1],ag:1}, {s:"vab-067.jpg",u:[0,.5],ag:1}, {s:"vab-067.jpg",u:[.5,1]}, {s:"vab-070.jpg",u:[0,.5]}, {s:"vab-070.jpg",u:[.5,1]}, {s:"vab-071.jpg",u:[0,.5]}, {s:"vab-071.jpg",u:[.5,1],ag:1}, {s:"vab-072.jpg",u:[0,.53302],ag:1}, {s:"vab-072.jpg",u:[.53302,1],c:1}, {s:"vab-073.jpg",u:[0,.46698],c:1}, {s:"vab-073.jpg",u:[.46698,1]}, {s:"vab-075.jpg",u:[0,.5]}, {s:"vab-075.jpg",u:[.5,1],ag:1}, {s:"vab-076.jpg",u:[0,.5],ag:1}, {s:"vab-076.jpg",u:[.5,1]}, {s:"vab-077.jpg"}]} /><div className="bp-pdf"><PdfViewer url="voyage-art-book.pdf" /></div></div><div className="catwall"><Collage items={its} onOpen={open} film keep /></div></> : h === "Illustration" ? <div className="catwall"><Collage items={its.map(it => { const k = (it.src.match(/lab-ill-(\w+)/) || [])[1]; return k ? { ...it, src: "lab-paper-" + k + ".jpg", full: "lab-paper-" + k + ".jpg", ar: LABPAPER[k] } : it; })} onOpen={open} film /></div> : h === "Brand Publications"
-                ? <><p className="bp-t">ORIGIN <i>by</i> De Beers Group · <em>{tr("The Book")}</em></p><div className="bp-wrap"><Book3D group="ed" cover="obook-p00.jpg" pages={its.map(it => it.src).sort()} /><div className="bp-pdf"><PdfViewer url="origin-book.pdf" /></div></div><p className="bp-t" style={{ marginTop: 56 }}>ORIGIN <i>by</i> De Beers Group · <em>{tr("The Art Notebook")}</em></p><div className="bp-wrap"><Book3D group="ed" cover="anb-001.jpg" cloth={0xa98b66} ratio={510.236 / 325.984} pages={["anb-002.jpg", "anb-003.jpg", "anb-004.jpg", "anb-015.jpg", "anb-016.jpg", "anb-017.jpg", "anb-018.jpg", "anb-035.jpg", "anb-036.jpg", "anb-049.jpg", "anb-050.jpg", "anb-067.jpg", "anb-068.jpg", "anb-079.jpg", "anb-080.jpg", "anb-081.jpg", "anb-082.jpg", "anb-099.jpg", "anb-100.jpg", "anb-131.jpg", "anb-132.jpg", "anb-143.jpg", "anb-144.jpg", "anb-146.jpg"]} /><div className="bp-pdf"><PdfViewer url="origin-notebook.pdf" /></div></div></>
+                ? <><p className="bp-t">ORIGIN <i>by</i> De Beers Group · <em>{tr("The Book")}</em></p><div className="bp-wrap"><Book3D group="ed" cover="obook-p00.jpg" inside="obook-p01.jpg" insideBack="obook-p40.jpg" foil={false} pages={OBOOK_PAGES} /><div className="bp-pdf"><PdfViewer url="origin-book.pdf" /></div></div><p className="bp-t" style={{ marginTop: 56 }}>ORIGIN <i>by</i> De Beers Group · <em>{tr("The Art Notebook")}</em></p><div className="bp-wrap"><Book3D group="ed" cover="anb-001.jpg" cloth={0xa98b66} ratio={510.236 / 325.984} pages={["anb-002.jpg", "anb-003.jpg", "anb-004.jpg", "anb-015.jpg", "anb-016.jpg", "anb-017.jpg", "anb-018.jpg", "anb-035.jpg", "anb-036.jpg", "anb-049.jpg", "anb-050.jpg", "anb-067.jpg", "anb-068.jpg", "anb-079.jpg", "anb-080.jpg", "anb-081.jpg", "anb-082.jpg", "anb-099.jpg", "anb-100.jpg", "anb-131.jpg", "anb-132.jpg", "anb-143.jpg", "anb-144.jpg", "anb-146.jpg"]} /><div className="bp-pdf"><PdfViewer url="origin-notebook.pdf" /></div></div></>
                 : <div className="catwall"><Collage items={h === "Visual Art" ? withSize(byKeys(its, ORD_KEYS.va), SIZE_KEYS.va) : its} onOpen={open} film keep={h === "Visual Art"} minH={h === "Visual Art" ? 270 : undefined} /></div>}
             </section>) : null; })}</div>
         : cat === "Brand Identity"
@@ -3653,7 +3662,7 @@ function CategoryPage({ cat, onCat }) {
               <p className="bi-d">{tr(d)}</p>
               {n === 5
                 ? <div className="bi-books">
-                    <div><p className="bp-t">ORIGIN <i>by</i> De Beers Group · <em>{tr("The Book")}</em></p><Book3D group="bi" cover="obook-p00.jpg" pages={Array.from({ length: 41 }, (_, i) => "obook-p" + String(i + 1).padStart(2, "0") + ".jpg")} /></div>
+                    <div><p className="bp-t">ORIGIN <i>by</i> De Beers Group · <em>{tr("The Book")}</em></p><Book3D group="bi" cover="obook-p00.jpg" inside="obook-p01.jpg" insideBack="obook-p40.jpg" foil={false} pages={OBOOK_PAGES} /></div>
                     <div><p className="bp-t">ORIGIN <i>by</i> De Beers Group · <em>{tr("The Art Notebook")}</em></p><Book3D group="bi" cover="anb-001.jpg" cloth={0xa98b66} ratio={510.236 / 325.984} pages={["anb-002.jpg", "anb-003.jpg", "anb-004.jpg", "anb-015.jpg", "anb-016.jpg", "anb-017.jpg", "anb-018.jpg", "anb-035.jpg", "anb-036.jpg", "anb-049.jpg", "anb-050.jpg", "anb-067.jpg", "anb-068.jpg", "anb-079.jpg", "anb-080.jpg", "anb-081.jpg", "anb-082.jpg", "anb-099.jpg", "anb-100.jpg", "anb-131.jpg", "anb-132.jpg", "anb-143.jpg", "anb-144.jpg", "anb-146.jpg"]} /></div>
                   </div>
                 : <div className="catwall"><Collage items={ORD_KEYS[n] ? withSize(byKeys(its, ORD_KEYS[n]), SIZE_KEYS[n]) : its} onOpen={open} film keep={!!ORD_KEYS[n]} minH={270} split={n === 7 ? { d: [4, 5], m: [3, 3, 3] } : undefined} /></div>}
