@@ -190,8 +190,8 @@
     .vm-ch img{width:100%;height:100%;object-fit:cover;display:block;opacity:.85;transition:opacity .4s ease;}
     .vm-ch:hover img,.vm-ch.on img{opacity:1;}
     .vm-ch span{position:absolute;left:14px;bottom:10px;font-family:'Outfit',sans-serif;font-size:9.5px;letter-spacing:2.6px;text-transform:uppercase;color:#f4eee3;text-shadow:0 1px 8px rgba(0,0,0,.6);}
-    .cd-bar{position:fixed;top:96px;left:0;right:0;height:58px;display:flex;justify-content:center;align-items:center;gap:26px;padding:0 48px;background:rgba(9,9,10,.9);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:.5px solid rgba(238,232,220,.12);opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .8s cubic-bezier(.4,0,.2,1),transform .8s cubic-bezier(.4,0,.2,1),visibility 0s linear .8s,background .6s ease;z-index:999;}
-    @media (min-width:721px){ html body.cd-bar-vis nav.glass-nav,html body.cd-bar-vis nav.glass-nav.nav-scrolled{background:rgba(9,9,10,.92)!important;} }
+    .cd-bar{position:fixed;top:96px;left:0;right:0;height:58px;display:flex;justify-content:center;align-items:center;gap:26px;padding:0 48px;background:rgba(8,10,20,.9);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:.5px solid rgba(238,232,220,.12);opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .8s cubic-bezier(.4,0,.2,1),transform .8s cubic-bezier(.4,0,.2,1),visibility 0s linear .8s,background .6s ease;z-index:999;}
+    @media (min-width:721px){ html body.cd-bar-vis nav.glass-nav,html body.cd-bar-vis nav.glass-nav.nav-scrolled{background:rgba(8,10,20,.9)!important;} }
     body.paper .cd-bar{background:rgba(0,0,0,.72);border-top-color:rgba(238,232,220,.1);}
 
     .cd-bar.open{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s ease,background .6s ease;}
@@ -274,9 +274,9 @@
     .catpage .page-head p,.catpage .bi-head p,.catpage .bi-d{color:var(--tx2,#ddd3c2)!important;transition:color .3s;font-weight:400;}
     .catpage .cat-sec-h{border-bottom-color:rgba(var(--lnc,238,232,220),.5)!important;} .catpage .cat-thin{border-top-color:rgba(var(--lnc,238,232,220),.28)!important;}
     @media (max-width:720px){
-    html body:not(.mm-open) nav.glass-nav,html body:not(.mm-open) nav.glass-nav.nav-scrolled{background:rgba(9,9,10,.55)!important;}
+    html body:not(.mm-open) nav.glass-nav,html body:not(.mm-open) nav.glass-nav.nav-scrolled{background:rgba(10,12,20,.52)!important;}
     html body:not(.mm-open) nav.glass-nav .nav-logo,html body:not(.mm-open) nav.glass-nav .nav-logo > span,html body:not(.mm-open) nav.glass-nav .nav-sub span,html body:not(.mm-open) nav.glass-nav .mburger{color:#eee8d8!important;}
-    body .cd-bar{background:rgba(9,9,10,.55)!important;backdrop-filter:blur(20px)!important;-webkit-backdrop-filter:blur(20px)!important;border-top-color:rgba(var(--lnc,238,232,220),.14);}
+    body .cd-bar{background:rgba(10,12,20,.52)!important;backdrop-filter:blur(20px)!important;-webkit-backdrop-filter:blur(20px)!important;border-top-color:rgba(var(--lnc,238,232,220),.14);}
     body.paper .cd-bar,body.paper .cd-bar.sc,body.paper.cd-bar-vis .cd-bar{background:#0c0b0a!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
     body .cd-bar button,body .cd-bar button.aw,body .cd-bar button.on{color:#f3ecdf!important;}
     body:not(.paper) .cd-bar .aw-rule{background:rgba(var(--lnc,238,232,220),.35);} body:not(.paper) .cd-bar .dot{color:rgba(var(--lnc,238,232,220),.45);}
@@ -358,7 +358,7 @@
     #cur #cp{stroke:#fff!important;}
     #cur #cp[fill]:not([fill='none']){fill:#fff!important;}
     #cur.wc #cp{stroke:#cbb791!important;} #cur.wc #cp[fill]:not([fill='none']){fill:#cbb791!important;}
-    .glass-nav{transition:background-color .8s ease,box-shadow .8s ease!important;background:rgba(7,7,8,0.26)!important;backdrop-filter:blur(20px)!important;-webkit-backdrop-filter:blur(20px)!important;border-bottom:1px solid rgba(255,255,255,0.04)!important;z-index:1000!important;}
+    .glass-nav{transition:background-color .8s ease,box-shadow .8s ease!important;background:rgba(5,8,18,0.22)!important;backdrop-filter:blur(20px)!important;-webkit-backdrop-filter:blur(20px)!important;border-bottom:1px solid rgba(255,255,255,0.04)!important;z-index:1000!important;}
     .content-card{background:rgba(7,12,26,0.82);border:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 24px 80px rgba(0,0,0,0.35);}
     .content-card h1,.content-card h2,.content-card h3{color:#eee8d8;}
     .content-card p{color:#c8bfaa;}
@@ -551,7 +551,7 @@
     @media (min-width:721px) and (max-width:900px){ nav.glass-nav{padding:0 14px!important;} .nav-left,.nav-right{gap:10px!important;} .nav-left button,.nav-right button{letter-spacing:1px!important;font-size:9px!important;} .nav-logo{padding:0 12px!important;} .nav-lang{gap:5px!important;margin-left:2px!important;} }
     @media (min-width:1181px) and (max-width:1230px){ nav.glass-nav{padding:0 30px!important;} .nav-left{gap:22px!important;} .nav-right{gap:28px!important;} }
     .nav-left,.nav-right{transition:opacity .4s ease,visibility .4s ease;}
-    @media (min-width: 721px){ nav.glass-nav.nav-scrolled{background:rgba(9,9,10,0.88)!important;} } body.paper nav.glass-nav,body.paper nav.glass-nav.nav-scrolled{background:rgba(0,0,0,0.72)!important;} html body.paper nav.glass-nav:not(.nav-scrolled){background:#020306!important;} html body.paper:not(.mm-open) nav.glass-nav,html body.paper:not(.mm-open) nav.glass-nav.nav-scrolled,html body.paper.cd-bar-vis:not(.mm-open) nav.glass-nav,html body.paper.cd-bar-vis:not(.mm-open) nav.glass-nav.nav-scrolled{background:#0c0b0a!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
+    @media (min-width: 721px){ nav.glass-nav.nav-scrolled{background:rgba(8,10,20,0.86)!important;} } body.paper nav.glass-nav,body.paper nav.glass-nav.nav-scrolled{background:rgba(0,0,0,0.72)!important;} html body.paper nav.glass-nav:not(.nav-scrolled){background:#020306!important;} html body.paper:not(.mm-open) nav.glass-nav,html body.paper:not(.mm-open) nav.glass-nav.nav-scrolled,html body.paper.cd-bar-vis:not(.mm-open) nav.glass-nav,html body.paper.cd-bar-vis:not(.mm-open) nav.glass-nav.nav-scrolled{background:#0c0b0a!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
     @media (max-width: 720px){
       nav.nav-scrolled .nav-left,nav.nav-scrolled .nav-right{display:none!important;}
       nav.nav-scrolled .nav-logo{padding-bottom:0!important;}
