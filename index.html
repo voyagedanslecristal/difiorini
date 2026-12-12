@@ -413,7 +413,7 @@
     .ab2-sec.o .ab2-more{max-height:1400px;-webkit-mask-image:none;mask-image:none;}
     .ab2-cont{display:flex;align-items:center;gap:14px;width:100%;background:none;border:0;padding:0;margin-top:10px;cursor:pointer;font-family:'EB Garamond',serif;font-style:italic;font-size:16.5px;letter-spacing:.02em;color:#2c2622!important;}
     .ab2-cont:before,.ab2-cont:after{content:"";flex:1;height:1px;background:rgba(44,38,34,.3);}
-    .ab2-orn{text-align:center;font-size:12px;color:#8a8279;padding-top:4px;}
+    .ab2-orn{height:30px;}
     @media (max-width:760px){ .ab2-bar{margin:0 -22px;padding:12px 22px 0;} .ab2-tabs button{font-size:8.5px;letter-spacing:.18em;} .ab2-sec{padding:36px 0 26px;} .ab2-sec h3{font-size:29px;} .light-card p.ab2-kw,p.ab2-kw{font-size:15px;} .ab2-kw i{margin:0 3px;} .light-card p.ab2-lead,p.ab2-lead{font-size:19px;} .light-card p.ab2-body,p.ab2-body{font-size:13.5px;line-height:1.75;} .ab2-cont{font-size:15.5px;} }
     .eye-btn{background:none;border:none;padding:2px 0 2px 10px;color:#58504a!important;opacity:.7;transition:opacity .3s ease,transform .3s ease;display:flex;align-items:center;}
     .eye-btn:hover{opacity:1;transform:scale(1.08);}
@@ -551,7 +551,6 @@
     @media (min-width:721px) and (max-width:1180px){ nav.glass-nav{padding:0 22px!important;} .nav-left,.nav-right{gap:14px!important;} .nav-left button,.nav-right button{letter-spacing:1.5px!important;font-size:9.5px!important;} .nav-logo{font-size:25px!important;} .nav-lang{gap:6px!important;margin-left:4px!important;} }
     @media (min-width:721px) and (max-width:900px){ nav.glass-nav{padding:0 14px!important;} .nav-left,.nav-right{gap:10px!important;} .nav-left button,.nav-right button{letter-spacing:1px!important;font-size:9px!important;} .nav-logo{padding:0 12px!important;} .nav-lang{gap:5px!important;margin-left:2px!important;} }
     @media (min-width:1181px) and (max-width:1230px){ nav.glass-nav{padding:0 30px!important;} .nav-left{gap:22px!important;} .nav-right{gap:28px!important;} }
-    @media (min-width:1231px) and (max-width:1439px){ nav.glass-nav{padding:0 32px!important;} .nav-left{gap:22px!important;} .nav-right{gap:24px!important;} .nav-left button,.nav-right button{letter-spacing:2.4px!important;} .nav-lang{gap:7px!important;margin-left:6px!important;} .nav-logo{padding:0 28px!important;} }
     .nav-left,.nav-right{transition:opacity .4s ease,visibility .4s ease;}
     @media (min-width: 721px){ nav.glass-nav.nav-scrolled{background:rgba(9,9,10,0.88)!important;} } body.paper nav.glass-nav,body.paper nav.glass-nav.nav-scrolled{background:rgba(0,0,0,0.72)!important;} html body.paper nav.glass-nav:not(.nav-scrolled){background:#020306!important;} html body.paper:not(.mm-open) nav.glass-nav,html body.paper:not(.mm-open) nav.glass-nav.nav-scrolled,html body.paper.cd-bar-vis:not(.mm-open) nav.glass-nav,html body.paper.cd-bar-vis:not(.mm-open) nav.glass-nav.nav-scrolled{background:#0c0b0a!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
     @media (max-width: 720px){
@@ -2124,15 +2123,16 @@ function AboutSections({ sections, setAnim }) {
   }, []);
   useEffect(() => { const b = tabs.current[cur]; if (b && ind.current) { ind.current.style.width = b.offsetWidth + 'px'; ind.current.style.transform = 'translateX(' + b.offsetLeft + 'px)'; } });
   const go = i => { setOpen(o => ({ ...o, [i]: true })); const x = secs.current[i]; if (x) window.scrollTo({ top: x.getBoundingClientRect().top + window.scrollY - off() - 8, behavior: 'smooth' }); };
+  const kwFix = el => { if (!el) return; const run = () => el.querySelectorAll('i').forEach(d => { const a = d.previousElementSibling, b = d.nextElementSibling; d.style.display = ''; d.style.display = (a && b && a.offsetTop === b.offsetTop) ? '' : 'none'; }); run(); setTimeout(run, 400); if (!el._kw) { el._kw = 1; window.addEventListener('resize', run); if (document.fonts && document.fonts.ready) document.fonts.ready.then(run); } };
   return (
     <div className="ab2">
       <div className="ab2-bar" ref={bar}><div className="ab2-tabs">{AB_SHORT.map((l, i) => <button key={l} ref={e => tabs.current[i] = e} className={cur === i ? "on" : ""} onClick={() => go(i)}>{tr(l)}</button>)}</div><div className="ab2-ind" ref={ind} /></div>
       {sections.map(([title, text], i) => { const ps = tr(text).split('\n\n'); const w = (ABOUT_DECKS[title] || {}).words || []; return (
         <React.Fragment key={i}>
-          {i > 0 && <div className="ab2-orn">◇</div>}
+          {i > 0 && <div className="ab2-orn" />}
           <section className={"ab2-sec" + (open[i] ? " o" : "")} ref={e => secs.current[i] = e}>
             <h3>{tr(title)}</h3>
-            <p className="ab2-kw" role="button" onClick={() => setAnim(title)}>{w.map((x, j) => <React.Fragment key={j}>{j > 0 && <>{" "}<i>·</i>{" "}</>}<span>{tr(x)}</span></React.Fragment>)}</p>
+            <p className="ab2-kw" role="button" ref={kwFix} onClick={() => setAnim(title)}>{w.map((x, j) => <React.Fragment key={j}>{j > 0 && <>{" "}<i>·</i>{" "}</>}<span>{tr(x)}</span></React.Fragment>)}</p>
             <p className="ab2-lead">{ps[0]}</p>
             {ps.length > 1 && <><div className="ab2-more"><div>{ps.slice(1).map((para, j) => <p key={j} className="ab2-body">{para}</p>)}</div></div>
             <button className="ab2-cont" onClick={() => setOpen(o => ({ ...o, [i]: !o[i] }))}><span>{tr(open[i] ? "Close" : "Continue reading")}</span></button></>}
