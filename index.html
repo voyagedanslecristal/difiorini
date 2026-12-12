@@ -1079,7 +1079,7 @@ const I18N = { fr: {
 "Agencies, Media & Print": "Agences, presse & édition",
 "across the luxury industry.": "de toute l’industrie du luxe.",
 "From the Bauhaus to Christie's": "Du Bauhaus à Christie’s",
-"a path through art and its markets.": "un parcours à travers l’art et ses marchés.",
+"a journey through art, luxury and its markets.": "un voyage à travers l’art, le luxe et ses marchés.",
 "History of art and jewellery": "Histoire de l’art et du bijou",
 "Communication and management": "Communication et management",
 "Art and design": "Art et design",
@@ -1436,7 +1436,7 @@ const I18N = { fr: {
 "Agencies, Media & Print": "Agenzie, stampa & editoria",
 "across the luxury industry.": "di tutta l’industria del lusso.",
 "From the Bauhaus to Christie's": "Dal Bauhaus a Christie’s",
-"a path through art and its markets.": "un percorso attraverso l’arte e i suoi mercati.",
+"a journey through art, luxury and its markets.": "un viaggio attraverso l’arte, il lusso e i suoi mercati.",
 "History of art and jewellery": "Storia dell’arte e del gioiello",
 "Communication and management": "Comunicazione e management",
 "Art and design": "Arte e design",
@@ -1769,7 +1769,7 @@ const I18N = { fr: {
 "Agencies, Media & Print": "广告、媒体与印刷",
 "across the luxury industry.": "遍及整个奢侈品行业。",
 "From the Bauhaus to Christie's": "从包豪斯到佳士得",
-"a path through art and its markets.": "一条贯穿艺术及其市场的道路。",
+"a journey through art, luxury and its markets.": "一段穿越艺术、奢侈品及其市场的旅程。",
 "History of art and jewellery": "艺术史与珠宝史",
 "Communication and management": "传播与管理",
 "Art and design": "艺术与设计",
@@ -2147,7 +2147,7 @@ function KeyTiles() {
               <div className="kw-top"><h3>{tr(KEY_TILES[open])}</h3><button className="kw-x-btn" onClick={() => setOpen(null)} aria-label="Close">×</button></div>
               {open === 0 && <ExpertisePath tr={tr} />}
               {open === 1 && <><KwLead a={tr("Maisons and groups")} b={tr("across the luxury industry.")} /><div className="kw-sectors">{KEY_LOGOS.map(([sec, list]) => <div className="kw-sector" key={sec}><p className="kw-sec-t">{tr(sec)}</p><div className="kw-logos">{list.map(([n, f, h]) => <span key={n}><img src={f} alt={n} style={{ height: Math.round(h * 1.6) + "px" }} /></span>)}</div></div>)}</div></>}
-              {open === 2 && <><KwLead a={tr("From the Bauhaus to Christie's")} b={tr("a path through art and its markets.")} />{KW_EDU.map(([t, xs]) => <div key={t} className="kw-fam"><h4>{tr(t)}</h4><ul className="kw-edu">{xs.map(([u, d]) => <li key={u}><b>{u}</b><em>{tr(d)}</em></li>)}</ul></div>)}</>}
+              {open === 2 && <><KwLead a={tr("From the Bauhaus to Christie's")} b={tr("a journey through art, luxury and its markets.")} />{KW_EDU.map(([t, xs]) => <div key={t} className="kw-fam"><h4>{tr(t)}</h4><ul className="kw-edu">{xs.map(([u, d]) => <li key={u}><b>{u}</b><em>{tr(d)}</em></li>)}</ul></div>)}</>}
               {open === 3 && <><KwLead a={tr("Living and ancient")} b={tr("from Latin to Japanese.")} />{KW_LANG.map(([t, xs, sm]) => <div key={t} className="kw-fam"><h4>{tr(t)}</h4><ul className={"kw-lang" + (sm ? " sm" : "")}>{xs.map(([l, lv]) => <li key={l}><b>{tr(l)}</b>{lv && <em>{tr(lv)}</em>}</li>)}</ul></div>)}</>}
             </div>
           </div>
