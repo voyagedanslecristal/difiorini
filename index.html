@@ -652,6 +652,8 @@ function makeBook(el, opt) {
   const T = THREE, PG = opt.pages.map(p => typeof p === 'string' ? { s: p } : (p || {})), N = Math.floor(PG.length / 2);
   const W = 1, H = opt.ratio || 736 / 520, t = 0.016, d = Math.max(0.0016, Math.min(0.0026, 0.085 / N)), B = N * d, S = B + 2 * t, G = S + 2 * t, CW = opt.calqueW || 0.876, CH = opt.calqueH || 0.743;
   const Wb = W, Hb = H, xc = -G / 2, SEG = 30, EPS = 0.0006;
+  // pli : 'low' gouttière basse en S (ancien) ; 'curve' gouttière basse, courbe douce ; 'cradle' pages à niveau, plats à hauteurs différentes ; 'table' livre posé, le côté mince retombe en pente douce
+  const FOLD = opt.fold || 'curve', LEV = FOLD === 'cradle' || FOLD === 'table' ? 1 : 0, TAU = FOLD === 'table' ? 1 : 0, KAP = opt.gutter === undefined ? 0.2 : opt.gutter, ZI = 0.0004;
   const lin = h => new T.Color(h).convertSRGBToLinear();
   const renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -787,64 +789,86 @@ function makeBook(el, opt) {
   bgeo.setAttribute('position', new T.BufferAttribute(bpos, 3)); bgeo.setAttribute('uv', new T.BufferAttribute(buv, 2));
   const block = new T.Mesh(bgeo, [gilt, edgeM]); block.castShadow = block.receiveShadow = true; block.frustumCulled = false; book.add(block);
   function poseBlock(Q) {
-    const pr = [], push = (x, y, k) => pr.push(x, Math.max(t, y), k || 0);
-    if (Q.nL - Q.depL > 0) { const off = Q.depL * d + EPS, x0 = Q.att(Q.kL - Q.depL);
-      push(Q.att(0) - W, t, 1);
-      for (let i = SEG; i >= 0; i--) { const x = x0 - U[i] * W; push(x, Q.surfL(x) - off, 0); }
-    } else push(Q.nR > 0 ? Q.xgR : Q.xgL, t, 0);
-    if (Q.nR - Q.depR > 0) { const off = Q.depR * d + EPS, x0 = Q.att(Q.kR + Q.depR);
-      for (let i = 0; i <= SEG; i++) { const x = x0 + U[i] * W; push(x, Q.surfR(x) - off, i === SEG ? 1 : 0); }
-      push(Q.att(N - 1) + W, t, 0);
-    } else push(Q.nL > 0 ? Q.xgL : Q.xgR, t, 0);
-    const n = pr.length / 3, z0 = -H / 2, z1 = H / 2; let o = 0;
-    const V = y => (y - t) / d / 64;
+    const pr = [], push = (x, y, k) => pr.push(x, Math.max(Q.base(x), y), k || 0);
+    if (Q.nL - Q.depL > 0) { const off = Q.depL * d + EPS;
+      push(Q.xL0, -1, 1);
+      for (let i = SEG; i >= 0; i--) { const x = Q.xf - U[i] * W; push(x, Q.surfL(x) - off, 0); }
+    } else push(Q.xf, -1, 0);
+    if (Q.nR - Q.depR > 0) { const off = Q.depR * d + EPS;
+      for (let i = 0; i <= SEG; i++) { const x = Q.xf + U[i] * W; push(x, Q.surfR(x) - off, i === SEG ? 1 : 0); }
+      push(Q.att(N - 1) + W, -1, 0);
+    } else push(Q.xf, -1, 0);
+    const n = pr.length / 3, z0 = -H / 2, z1 = H / 2, zh = z0 + ZI, zt = z1 - ZI; let o = 0;
     const quad = (ax, ay, az, bx, by, bz, cx, cy, cz, dx, dy, dz, ua, va, ub, vb, uc, vc, ud, vd) => { bpos.set([ax, ay, az, bx, by, bz, cx, cy, cz, ax, ay, az, cx, cy, cz, dx, dy, dz], o); buv.set([ua, va, ub, vb, uc, vc, ua, va, uc, vc, ud, vd], o / 3 * 2); o += 18; };
-    const seg = (i, paper) => { const ax = pr[i * 3], ay = pr[i * 3 + 1], k = pr[i * 3 + 2], bx = pr[i * 3 + 3], by = pr[i * 3 + 4];
-      if (!paper) { quad(ax, t, z0, bx, t, z0, bx, by, z0, ax, ay, z0, ax, 0, bx, 0, bx, V(by), ax, V(ay)); quad(ax, t, z1, bx, t, z1, bx, by, z1, ax, ay, z1, ax, 0, bx, 0, bx, V(by), ax, V(ay)); }
-      if ((k === 1) !== paper) quad(ax, ay, z0, ax, ay, z1, bx, by, z1, bx, by, z0, z0, V(ay), z1, V(ay), z1, V(by), z0, V(by)); };
+    const seg = (i, paper) => { const ax = pr[i * 3], ay = pr[i * 3 + 1], k = pr[i * 3 + 2], bx = pr[i * 3 + 3], by = pr[i * 3 + 4], a0 = Q.base(ax), b0 = Q.base(bx), va = (ay - a0) / d / 64, vb = (by - b0) / d / 64;
+      if (!paper) { quad(ax, a0, zh, bx, b0, zh, bx, by, zh, ax, ay, zh, ax, 0, bx, 0, bx, vb, ax, va); quad(ax, a0, zt, bx, b0, zt, bx, by, zt, ax, ay, zt, ax, 0, bx, 0, bx, vb, ax, va); }
+      if ((k === 1) !== paper) quad(ax, ay, z0, ax, ay, z1, bx, by, z1, bx, by, z0, z0, va, z1, va, z1, vb, z0, vb); };
     for (let i = 0; i < n - 1; i++) seg(i, false); const nS = o / 3;
     for (let i = 0; i < n - 1; i++) seg(i, true); const nP = o / 3 - nS;
     bgeo.clearGroups(); bgeo.addGroup(0, nS, 0); bgeo.addGroup(nS, nP, 1); bgeo.setDrawRange(0, nS + nP);
     bgeo.attributes.position.needsUpdate = true; bgeo.attributes.uv.needsUpdate = true; bgeo.computeVertexNormals();
   }
   const ease = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2, cl = x => Math.max(0, Math.min(1, x)), sm = u => u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u);
-  // état des piles : pages attachées de proche en proche sur toute la largeur du dos, piles inclinées, pages plongeant vers le pli
+  // état des piles : pages attachées de proche en proche sur la largeur du dos ; selon le mode, les deux piles affleurent au pli et le plat du côté mince monte ou retombe
   function state(p, c) {
-    const Q = { c2: c * c }; let kL = -1, kR = N;
-    for (let k = 0; k < N; k++) { if (p[k] === 1) kL = k; }
+    const Q = { c2: c * c }; let kL = -1, kR = N, sp = 0;
+    for (let k = 0; k < N; k++) { if (p[k] === 1) kL = k; sp += p[k]; }
     for (let k = N - 1; k >= 0; k--) { if (p[k] === 0) kR = k; }
-    const Gc = G * Q.c2; Q.att = k => -Gc * (N - 1 - k) / Math.max(1, N - 1);
     Q.kL = kL; Q.kR = kR; Q.nL = kL + 1; Q.nR = N - kR;
     Q.depL = Q.nL > 0 && leaves[kL].cal ? 1 : 0; Q.depR = Q.nR > 0 && leaves[kR].cal ? 1 : 0;
-    const sL = Q.nL > 0 ? (Q.nL - 0.5) * d : 0, sR = Q.nR > 0 ? (Q.nR - 0.5) * d : 0, mn = Math.min(sL, sR);
-    Q.yg = t + mn - Math.min(0.5 * mn, 0.01); Q.topL = t + sL; Q.topR = t + sR;
+    const sL = Q.nL > 0 ? (Q.nL - 0.5) * d : 0, sR = Q.nR > 0 ? (Q.nR - 0.5) * d : 0, mn = Math.min(sL, sR), open = c > 0.999;
+    // charnière du premier plat : au-dessus ou au-dessous du second plat de la différence d'épaisseur des piles
+    const De = LEV * d * (N - 2 * sp), phi = Math.asin(Math.max(-0.98, Math.min(0.98, De / S))), cph = Math.cos(phi), tph = Math.tan(phi);
+    const beta = TAU * (De >= 0 ? Math.asin(Math.min(0.5, De / (Wb + t))) : Math.atan(-De / (Wb + t + S * cph))), cb = Math.cos(beta), sb = Math.sin(beta), tb = Math.tan(beta);
+    Q.phi = phi; Q.beta = beta; Q.roll = De < 0 ? -beta : 0;
+    const hx = -t - S * cph, hy = S * Math.sin(phi), xe = hx - t * (cb + sb), yIn = x => hy + t * cb - tb * (hx - t * sb - x);
+    const xs0 = -t + t * Math.sin(phi), ys0 = t * cph, xs1 = xs0 - S * cph;
+    // dessous du bloc : faces intérieures du second plat, du dos, puis du premier plat
+    Q.base = LEV && open ? x => x >= -t ? t : x >= xs1 ? ys0 + (xs0 - x) * tph : yIn(x) : () => t;
+    const Gc = (LEV ? -xe : G) * Q.c2; Q.att = k => -Gc * (N - 1 - k) / Math.max(1, N - 1);
+    Q.xL0 = LEV && open ? xe - W * cb : Q.att(0) - W;
     Q.xgL = Q.nL > 0 ? Q.att(kL) : -Gc; Q.xgR = Q.nR > 0 ? Q.att(kR) : 0;
     // pli commun aux deux pages du dessus : elles se rejoignent sur une même ligne, sans jour entre elles
     Q.xf = Q.nL > 0 && Q.nR > 0 ? (Q.xgL + Q.xgR) / 2 : Q.nL > 0 ? Q.xgL : Q.xgR;
-    const dL = Q.topL - Q.yg, dR = Q.topR - Q.yg;
-    Q.runL = Math.max(0.03, Math.min(0.26, 2.6 * dL)); Q.runR = Math.max(0.03, Math.min(0.26, 2.6 * dR));
-    Q.surfL = x => Q.topL - Q.c2 * dL * (1 - sm((Q.xgL - x) / Q.runL));
-    Q.surfR = x => Q.topR - Q.c2 * dR * (1 - sm((x - Q.xgR) / Q.runR));
+    const topL = LEV && open ? x => yIn(x) + sL : () => t + sL, topR = t + sR, tl = topL(Q.xf);
+    if (LEV) { const dep = Q.nL > 0 && Q.nR > 0 ? KAP * 2 * sL * sR / (sL + sR + d) + Math.min(0.5 * mn, 0.003) : 0;
+      Q.yg = (Q.nL > 0 ? (Q.nR > 0 ? Math.min(tl, topR) : tl) : topR) - dep * Q.c2; }
+    else Q.yg = t + mn - Math.min(0.5 * mn, 0.01);
+    Q.topL = tl; Q.topR = topR;
+    const dL = Math.max(0, tl - Q.yg), dR = Math.max(0, topR - Q.yg), soft = FOLD !== 'low';
+    const g = soft ? u => u >= 1 ? 0 : Math.pow(1 - Math.max(0, u), 2.2) : u => 1 - sm(u);
+    const run = v => soft ? Math.max(0.06, Math.min(0.34, 5 * v)) : Math.max(0.03, Math.min(0.26, 2.6 * v));
+    Q.runL = run(dL); Q.runR = run(dR);
+    Q.surfL = x => topL(x) - Q.c2 * dL * g((Q.xgL - x) / Q.runL);
+    Q.surfR = x => topR - Q.c2 * dR * g((x - Q.xgR) / Q.runR);
     const fl = []; for (let k = kL + 1; k < kR; k++) fl.push(k);
     Q.offR = k => 1 + fl.filter(j => j > k).length; Q.offL = k => 1 + fl.filter(j => j < k).length;
     return Q;
   }
   function poseLeaf(k, p, dir, Q) {
-    const L = leaves[k], P = L.pos, th = Math.PI * p, K = 0.62 * Math.sin(th) * dir;
-    const oR = p === 0 ? Q.kR - k : Q.offR(k), oL = p === 1 ? k - Q.kL : Q.offL(k), lo = t + 0.0016;
-    let x = p === 0 || p === 1 ? Q.xf : Q.att(k), y = Q.yg;
+    const L = leaves[k], P = L.pos, rest = p === 0 || p === 1, amax = Math.PI + Q.beta, th = amax * p, K = 0.62 * Math.sin(Math.PI * p) * dir;
+    const oR = p === 0 ? Q.kR - k : Q.offR(k), oL = p === 1 ? k - Q.kL : Q.offL(k);
+    let x = rest ? Q.xf : Q.att(k), y = Q.yg;
     for (let i = 0; i <= SEG; i++) {
-      const fy = x >= Q.xgR ? Q.surfR(x) + oR * d : x <= Q.xgL ? Q.surfL(x) + oL * d : Q.yg, yy = Math.max(y, fy, lo);
+      const fy = x >= Q.xgR ? Q.surfR(x) + oR * d : x <= Q.xgL ? Q.surfL(x) + oL * d : Q.yg, lo = Q.base(x) + 0.0016, yy = rest ? Math.max(fy, lo) : Math.max(y, fy, lo);
       P[i * 6] = x; P[i * 6 + 1] = yy; P[i * 6 + 2] = L.z0; P[i * 6 + 3] = x; P[i * 6 + 4] = yy; P[i * 6 + 5] = L.z1;
-      if (i < SEG) { const ds = (U[i + 1] - U[i]) * L.W, a = Math.max(0, Math.min(Math.PI, th - K * Math.pow((U[i] + U[i + 1]) / 2, 1.7))); x += Math.cos(a) * ds; y += Math.sin(a) * ds; }
+      if (i < SEG) { const ds = (U[i + 1] - U[i]) * L.W, a = Math.max(0, Math.min(amax, th - K * Math.pow((U[i] + U[i + 1]) / 2, 1.7))); x += Math.cos(a) * ds; y += Math.sin(a) * ds; }
     }
     L.posA.needsUpdate = true; L.gF.computeVertexNormals(); if (L.gB.attributes.normal !== L.gF.attributes.normal) L.gB.setAttribute('normal', L.gF.attributes.normal);
   }
-  function poseCover(c, bend) {
-    const a = c * Math.PI / 2; spineG.rotation.z = a; frontG.rotation.z = a; gut.visible = c > 0.985;
+  function poseCover(c, bend, Q) {
+    const aS = c * (Math.PI / 2 - Q.phi), aF = c * (Math.PI / 2 + Q.phi + Q.beta), ro = Q.roll * c;
+    spineG.rotation.z = aS; frontG.rotation.z = aF; gut.visible = !LEV && c > 0.985;
     const P = fgeo.attributes.position.array;
     for (let i = 0; i < P.length; i += 3) { const u = (fbase[i] + Wb / 2) / Wb; P[i + 1] = fbase[i + 1] - bend * u * u; }
     fgeo.attributes.position.needsUpdate = true; fgeo.computeVertexNormals();
+    // roulis et hauteur : le point le plus bas des plats repose sur le sol
+    book.rotation.z = ro;
+    const sr = Math.sin(ro), cr = Math.cos(ro), th = aS + aF, ct = Math.cos(th), st = Math.sin(th), hx = -t - S * Math.sin(aS), hy = S * Math.cos(aS);
+    let lo = 0; const low = (x, y) => { const v = x * sr + y * cr; if (v < lo) lo = v; };
+    low(Wb, 0); low(hx, hy); low(hx + t * Math.cos(aS), hy + t * Math.sin(aS));
+    [[t, 0], [t + Wb, 0], [t, -t], [t + Wb, -t]].forEach(([lx, ly]) => low(hx + lx * ct - ly * st, hy + lx * st + ly * ct));
+    book.position.y = -lo;
     book.position.x = (-(Wb / 2) * (1 - c) + (-xc) * c) * Math.cos(book.rotation.y);
   }
   // chronologie
@@ -866,7 +890,7 @@ function makeBook(el, opt) {
     const key = time.toFixed(2) + '|' + c.toFixed(5) + '|' + bend.toFixed(5) + '|' + p.map(v => v.toFixed(5)).join(',');
     if (key === lastKey && !dirty) return; lastKey = key; dirty = false;
     glint.position.set(-1.6 + 3.2 * (0.5 + 0.5 * Math.sin(time * 0.45)), 1.5, 0.9 - 0.6 * Math.cos(time * 0.45));
-    const Q = state(p, c); poseCover(c, bend); poseBlock(Q);
+    const Q = state(p, c); poseCover(c, bend, Q); poseBlock(Q);
     for (let k = 0; k < N; k++) { const L = leaves[k];
       const vis = p[k] === 0 ? (k === Q.kR || (k === Q.kR + 1 && leaves[Q.kR].cal)) : p[k] === 1 ? (k === Q.kL || (k === Q.kL - 1 && leaves[Q.kL].cal)) : true;
       L.mf.visible = L.mb.visible = vis; for (let i = 0; i < L.ov.length; i++) L.ov[i].visible = vis; if (vis) { ensure(k); poseLeaf(k, p[k], dr[k], Q); } }
