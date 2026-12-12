@@ -227,15 +227,14 @@
     .collage .cl-media.paper .cl-in img{object-fit:contain!important;padding:6%;box-sizing:border-box;mix-blend-mode:multiply;}
     .collage .cl-media img,.collage .cl-media video{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.4s cubic-bezier(.22,.61,.36,1),opacity .6s ease;}
     .collage .cl-media video.hv{position:absolute;inset:0;opacity:1;}
-    .collage .cl-media:hover{transform:scale(1.045);z-index:3;box-shadow:0 24px 50px -12px rgba(0,0,0,.6);}
-    .collage .cl-media:hover img{transform:scale(1.06);}
-    .collage .cl-media .jr-cap,.collage .cl-media .mz-label{z-index:2;}
+        .collage .cl-media .jr-cap,.collage .cl-media .mz-label{z-index:2;}
     .catwall .cl-media:hover .jr-cap{opacity:1;}
     .cat-sec{margin:0 0 72px;}
     .cat-sec-h{border-bottom:.8px solid rgba(238,232,220,.55);padding-bottom:14px;margin-bottom:24px;}
     .cat-sec-h h3{font-family:'Outfit',sans-serif;font-weight:400;font-size:13px;letter-spacing:4px;text-transform:uppercase;color:#f4eee3;margin:0;}
     .ch-h{font-family:'EB Garamond',serif;font-size:19px;color:var(--tx1,#f4eee3);margin:0 0 14px;letter-spacing:.01em;text-shadow:0 1px 12px rgba(0,0,0,.55),0 0 3px rgba(0,0,0,.4);} .ch-h em{font-style:italic;}
     .cat-thin{height:0;border-top:.5px solid rgba(238,232,220,.28);margin:34px 0;}
+    .bi-books{display:grid;grid-template-columns:1fr 1fr;gap:28px;} .bi-books .b3d{height:560px;} @media (max-width:760px){ .bi-books{grid-template-columns:1fr;} .bi-books .b3d{height:440px;} }
     .bp-wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:stretch;}
     .b3d{position:relative;height:720px;} .b3d canvas{display:block;width:100%;height:100%;}
     .bp-t{font-family:'EB Garamond',serif;font-size:19px;color:var(--tx1,#f4eee3);margin:0 0 14px;} .bp-t em{font-style:italic;}
@@ -272,7 +271,7 @@
     .bi-d{font-family:'Outfit',sans-serif;font-weight:300;font-size:13.5px;line-height:1.8;color:#cfc5b4;margin:-10px 0 22px;max-width:640px;}
     .cat-sec-h span{font-family:'Outfit',sans-serif;font-size:10px;letter-spacing:2.4px;color:#c9a45e;}
     .catpage .page-head h2,.catpage .cat-sec-h h3,.catpage .bi-head h3{color:var(--tx1,#f4eee3)!important;transition:color .3s;}
-    .catpage .page-head p,.catpage .bi-head p,.catpage .bi-d{color:var(--tx2,#ddd3c2)!important;}
+    .catpage .page-head p,.catpage .bi-head p,.catpage .bi-d{color:var(--tx2,#ddd3c2)!important;transition:color .3s;font-weight:400;}
     .catpage .cat-sec-h{border-bottom-color:rgba(var(--lnc,238,232,220),.5)!important;} .catpage .cat-thin{border-top-color:rgba(var(--lnc,238,232,220),.28)!important;}
     @media (max-width:720px){
     html body:not(.mm-open) nav.glass-nav,html body:not(.mm-open) nav.glass-nav.nav-scrolled{background:rgba(9,9,10,.55)!important;}
@@ -660,7 +659,7 @@ function makeBook(el, opt) {
     mf.renderOrder = mb.renderOrder = cal ? 1 : 0;
     blockG.add(mf, mb); leaves.push({ g, pos, mf, mb, W: lw, z0, z1, last: -9, lastDir: 0 });
   }
-  const gilt = new T.MeshStandardMaterial({ color: lin(0xC3A24A), metalness: 1, roughness: 0.3 });
+  const gilt = new T.MeshStandardMaterial({ color: lin(0xC9A24A), metalness: 1, roughness: 0.34, envMap: envTex, envMapIntensity: 1.6 });
   const edgeM = new T.MeshStandardMaterial({ color: lin(0xEFE7D6), metalness: 0, roughness: 0.92 });
   const mkBlock = left => { const m = new T.Mesh(new T.BoxGeometry(1, 1, 1),
     left ? [edgeM, gilt, edgeM, edgeM, gilt, gilt] : [gilt, edgeM, edgeM, edgeM, gilt, gilt]);
@@ -3003,7 +3002,7 @@ function catMedia(cat) {
     if (key === "@origin") {
       const S = (sec, o) => out.push({ ...o, sec, cap: "ORIGIN by De Beers Group" });
       ["origin-bb-01.jpg", "origin-bb-11.jpg", "origin-bb-18.jpg", "origin-bb-20.jpg", "origin-bb-21.jpg", "origin-bb-41.jpg", "origin-bb-47.jpg", "origin-bb-56.jpg", "origin-bb-73.jpg", "origin-bb-75.jpg", "origin-bb-76.jpg", "origin-bb-82.jpg"].forEach(src => S(1, { src, ar: 1.778 }));
-      ["origin-02-acacia.jpg", "origin-11-dune.jpg", "origin-15-hands.jpg", "origin-10-ice.jpg", "origin-14-river.jpg", "origin-16-rough.jpg", "origin-20-seabed.jpg", "origin-12-rocks.jpg", "origin-07-crystal.jpg", "origin-13-sand.jpg", "origin-09-rock.jpg"].forEach(src => S(2, { src, ar: (((p.mosaics || [])[0] || { items: [] }).items.find(x => x.src === src) || {}).ar || 1 }));
+      [{ src: "xmas-south-africa.jpg", ar: 0.7285 }, { src: "origin-02-acacia.jpg", ar: 0.75 }, { src: "origin-01-valentine.jpg", ar: 0.6675 }, { src: "origin-18-app-namibia.jpg", ar: 0.7335 }, { src: "origin-bb-01.jpg", ar: 1.7758 }, { src: "origin-14-river.jpg", ar: 1 }, { src: "origin-15-hands.jpg", ar: 0.75 }, { src: "origin-11-dune.jpg", ar: 1 }, { src: "origin-16-rough.jpg", ar: 1 }, { src: "origin-12-rocks.jpg", ar: 1 }, { src: "origin-bb-11.jpg", ar: 1.7758 }, { src: "origin-brochure-09.jpg", ar: 1.4134 }, { src: "origin-br-rough.jpg", ar: 1.4134 }, { src: "origin-bb-41.jpg", ar: 1.7758 }, { src: "origin-bb-75.jpg", ar: 1.7758 }].forEach(o => S(2, o));
       ["origin-03-pear.webp", "origin-17-round.webp", "origin-08-princess.webp", "origin-05-radiant.webp"].forEach(src => S(3, { src, ar: 1 }));
       ["origin-04-app-botswana.webp", "origin-06-app-canada.webp", "origin-18-app-namibia.webp", "origin-19-app-south-africa.webp"].forEach(src => S(4, { src, ar: 0.7335 }));
       [3, 5, 6, 10, 13, 14, 18, 23, 28, 33].forEach(n => S(5, { src: "obook-c" + String(n).padStart(2, "0") + ".jpg", ar: 0.707 }));
@@ -3046,13 +3045,13 @@ function filmSub(it) {
 }
 function hueOf(it) { const k = (it.poster || it.src || '').split('/').pop(); return HUE[k] !== undefined ? HUE[k] : 30; }
 const it0ar = row => row[0].ar || 1.5;
-function Collage({ items, onOpen, film, hero }) {
+function Collage({ items, onOpen, film, hero, minH, keep }) {
   const ref = React.useRef(null);
   const [W, setW] = useState(0);
   useEffect(() => { const f = () => ref.current && setW(ref.current.clientWidth); f(); window.addEventListener('resize', f); return () => window.removeEventListener('resize', f); }, []);
   const mobile = typeof window !== 'undefined' && window.innerWidth < 760;
   const GAP = mobile ? 6 : 10;
-  const sorted = React.useMemo(() => { const x = items.slice().sort((a, b) => hueOf(a) - hueOf(b)); const pi = x.findIndex(it => /cp-antwerp/.test(it.video || '')); if (pi > 0) x.unshift(x.splice(pi, 1)[0]); const sh = x.filter(it => it.shot); if (sh.length) { const rest = x.filter(it => !it.shot); const outS = []; let b = 0; sh.forEach((it, i) => { outS.push(it); if (i % 6 === 5 && b < rest.length) outS.push(rest[b++]); }); while (b < rest.length) outS.push(rest[b++]); return outS; } const ch = x.filter(it => /voyage-ch\d/.test(it.video || '')); if (ch.length) { const byC = {}; ch.forEach(it => { const n = it.video.match(/ch(\d)/)[1]; (byC[n] = byC[n] || []).push(it); }); const keys = Object.keys(byC).sort(); const seq = []; for (let r = 0; r < 3; r++) keys.forEach((n, j) => { const arr = byC[n].sort((a, b) => a.panel - b.panel); const it = arr[(j + r) % arr.length]; if (it && !seq.includes(it)) seq.push(it); }); ch.forEach(it => { if (!seq.includes(it)) seq.push(it); }); const rest = x.filter(it => !ch.includes(it)); const outS = []; let a = 0, b = 0; while (a < seq.length || b < rest.length) { if (a < seq.length) outS.push(seq[a++]); if (a < seq.length) outS.push(seq[a++]); if (b < rest.length) outS.push(rest[b++]); } return outS; } const lb = x.filter(it => /lab-ill-/.test(it.src || '')); return lb.length ? lb.concat(x.filter(it => !lb.includes(it))) : x; }, [items]);
+  const sorted = React.useMemo(() => { if (keep) return items.slice(); const x = items.slice().sort((a, b) => hueOf(a) - hueOf(b)); const pi = x.findIndex(it => /cp-antwerp/.test(it.video || '')); if (pi > 0) x.unshift(x.splice(pi, 1)[0]); const sh = x.filter(it => it.shot); if (sh.length) { const rest = x.filter(it => !it.shot); const outS = []; let b = 0; sh.forEach((it, i) => { outS.push(it); if (i % 6 === 5 && b < rest.length) outS.push(rest[b++]); }); while (b < rest.length) outS.push(rest[b++]); return outS; } const ch = x.filter(it => /voyage-ch\d/.test(it.video || '')); if (ch.length) { const byC = {}; ch.forEach(it => { const n = it.video.match(/ch(\d)/)[1]; (byC[n] = byC[n] || []).push(it); }); const keys = Object.keys(byC).sort(); const seq = []; for (let r = 0; r < 3; r++) keys.forEach((n, j) => { const arr = byC[n].sort((a, b) => a.panel - b.panel); const it = arr[(j + r) % arr.length]; if (it && !seq.includes(it)) seq.push(it); }); ch.forEach(it => { if (!seq.includes(it)) seq.push(it); }); const rest = x.filter(it => !ch.includes(it)); const outS = []; let a = 0, b = 0; while (a < seq.length || b < rest.length) { if (a < seq.length) outS.push(seq[a++]); if (a < seq.length) outS.push(seq[a++]); if (b < rest.length) outS.push(rest[b++]); } return outS; } const lb = x.filter(it => /lab-ill-/.test(it.src || '')); return lb.length ? lb.concat(x.filter(it => !lb.includes(it))) : x; }, [items]);
   const HS = mobile ? [200, 130, 170, 120] : [340, 190, 260, 170, 300, 210];
   const rows = [];
   let fh = null;
@@ -3062,11 +3061,12 @@ function Collage({ items, onOpen, film, hero }) {
     const nat = (r, a) => (W - GAP * (r.length - 1)) / a;
     if (hero) { const hi = pool.findIndex(it => hero.test(it.video || '')); if (hi >= 0) { const H0 = pool.splice(hi, 1)[0]; fh = { H0, side: pool.splice(0, 2) }; } }
     const lumOf = it => { const k = (it.poster || it.src || '').split('/').pop(); return LUM[k] !== undefined ? LUM[k] : 80; };
-    if (!hero) { pool.sort((a, b) => lumOf(a) - lumOf(b)); const ai = pool.findIndex(it => /cp-antwerp/.test(it.video || '')); if (ai > 0) pool.unshift(pool.splice(ai, 1)[0]); const ti = pool.findIndex(it => /vs-02\.jpg/.test(it.poster || '')); if (ti > 0) pool.unshift(pool.splice(ti, 1)[0]); }
+    if (!hero && !keep) { pool.sort((a, b) => lumOf(a) - lumOf(b)); const ai = pool.findIndex(it => /cp-antwerp/.test(it.video || '')); if (ai > 0) pool.unshift(pool.splice(ai, 1)[0]); const ti = pool.findIndex(it => /vs-02\.jpg/.test(it.poster || '')); if (ti > 0) pool.unshift(pool.splice(ti, 1)[0]); }
     const hasShots = pool.some(it => it.shot && /voyage-ch/.test(it.video || '')); const feat = hasShots ? pool.filter(it => !it.shot) : []; pool = pool.filter(it => !feat.includes(it));
-    const wides = pool.filter(it => (it.ar || 1.5) > 3); pool = pool.filter(it => !wides.includes(it)); const base = rows.length;
-    pool.forEach(it => { const ar = it.ar || 1.5; row.push(it); acc += ar; if (nat(row, acc) <= TS[k % TS.length]) { rows.push(row); row = []; acc = 0; k++; } });
+    const wides = keep ? [] : pool.filter(it => (it.ar || 1.5) > 3); pool = pool.filter(it => !wides.includes(it)); const base = rows.length;
+    pool.forEach(it => { const ar = (it.ar || 1.5) * (it.w || 1); row.push(it); acc += ar; if (nat(row, acc) <= TS[k % TS.length]) { rows.push(row); row = []; acc = 0; k++; } });
     if (row.length) { const prev = rows[rows.length - 1]; if (prev && !(prev.length === 1 && (prev[0].ar || 1.5) > 3)) { prev.push(...row); } else { rows.push(row); } row = []; acc = 0; }
+    if (minH && !mobile) { const sa = r => r.reduce((x, it) => x + (it.ar || 1.5), 0); for (let g = 0; g < 12; g++) { const cut = r => { const tot = sa(r); let best = 1, bd = 1e9, a = 0; for (let c = 1; c < r.length; c++) { a += r[c - 1].ar || 1.5; const dd = Math.abs(2 * a - tot); if (dd < bd) { bd = dd; best = c; } } return [r.slice(0, best), r.slice(best)]; }; const i = rows.findIndex((r, j) => j >= base && r.length > 2 && nat(r, sa(r)) < minH && cut(r).every(q => nat(q, sa(q)) <= 600)); if (i < 0) break; rows.splice(i, 1, ...cut(rows[i])); } }
     if (feat.length) { const tall = feat.filter(it => (it.ar || 1.5) < 1).sort((a, b) => lumOf(a) - lumOf(b)), flat = feat.filter(it => (it.ar || 1.5) >= 1).sort((a, b) => lumOf(a) - lumOf(b)); const frows = []; let flip = 0; if (mobile) { const tt = tall.splice(0), ff = flat.splice(0); while (tt.length || ff.length) { if (ff.length) frows.push([ff.shift()]); if (tt.length) frows.push(tt.splice(0, tt.length === 3 ? 3 : 2)); } } while (tall.length || flat.length) { const g = flip % 2 === 0 ? [tall.shift(), flat.shift()] : [flat.shift(), tall.shift()]; const gg = g.filter(Boolean); if (gg.length === 1 && frows.length) frows[frows.length - 1].push(gg[0]); else if (gg.length) frows.push(gg); flip++; } const norm = rows.splice(base); const avg = r => r.reduce((x, it) => x + lumOf(it), 0) / r.length; const out = norm.slice(); frows.sort((a, b) => avg(a) - avg(b)).forEach(fr => { const v = avg(fr); let at = out.findIndex(r => avg(r) > v); if (at < 0) at = out.length; if (at > 0 && out[at - 1] && out[at - 1].some(x => !x.shot)) at = Math.min(out.length, at + 1); out.splice(at, 0, fr); }); rows.push(...out); }
     if (wides.length) { const norm = rows.splice(base); const out = []; const m = Math.max(wides.length, norm.length); for (let i = 0; i < m; i++) { if (wides[i]) out.push([wides[i]]); if (norm[i]) out.push(norm[i]); } rows.push(...out); }
   }
@@ -3119,6 +3119,10 @@ function Collage({ items, onOpen, film, hero }) {
   );
 }
 
+const ORD_KEYS = { va: ['visual-05','visual-06','visual-09','visual-11','visual-07','visual-08','visual-14','visual-12','visual-10','visual-13','visual-04','visual-03','visual-02','visual-01'], 2: ['xmas-south-africa','origin-02-acacia','origin-01-valentine','origin-18-app-namibia','origin-bb-01','origin-14-river','origin-15-hands','origin-11-dune','origin-16-rough','origin-12-rocks','origin-bb-11','origin-brochure-09','origin-br-rough','origin-bb-41','origin-bb-75'], 6: ['talking-gem','mtm-a','antwerp','craftsmanship','sym-a','travelling','mtm-b','mtm-c','sym-b-text','sym-b'] };
+const SIZE_KEYS = { va: { 'visual-05': 2, 'visual-06': 2, 'visual-09': 2, 'visual-04': 2, 'visual-03': 2 }, 6: { 'talking-gem': 2, 'mtm-a': 2, 'craftsmanship': 2, 'mtm-c': 2 } };
+const withSize = (its, map) => its.map(it => { const n = (it.src || it.video || it.poster || ''); const k = Object.keys(map || {}).find(k => n.includes(k)); return k ? { ...it, w: map[k] } : it; });
+const byKeys = (its, keys) => { const ix = it => { const n = (it.src || it.video || it.poster || ''); const i = keys.findIndex(k => n.includes(k)); return i < 0 ? 99 : i; }; const r = its.map((it, j) => [it, j]); r.sort((a, b) => ix(a[0]) - ix(b[0]) || a[1] - b[1]); return r.map(x => x[0]); };
 function CategoryPage({ cat, onCat }) {
   const tr = useT();
   const r = useReveal(3, 90);
@@ -3150,9 +3154,9 @@ function CategoryPage({ cat, onCat }) {
         ? <div style={fa(r, 2)}>{[["Art Books", /^book-/], ["Brand Publications", /^obook-/], ["Illustration", /^lab-ill-/], ["Visual Art", /^visual-/]].map(([h, re]) => { const its = items.filter(it => re.test(it.src || it.poster || "")); return its.length ? (
             <section key={h} className="cat-sec">
               <div className="cat-sec-h"><h3>{tr(h)}</h3></div>
-              {h === "Art Books" ? <><p className="bp-t">Voyage through the Diamond Realm · <em>{tr("The Art Book")}</em></p><div className="bp-wrap"><Book3D cover="vab-cover.jpg" coverRelief="vab-cover-relief.jpg" cloth={0x8c8474} ratio={496.063 / 311.811} pages={[null, {s:"vab-002.jpg",u:[0,.5]}, {s:"vab-002.jpg",u:[.5,1],ag:1}, {s:"vab-004.jpg",u:[0,.5]}, {s:"vab-004.jpg",u:[.5,1]}, {s:"vab-007.jpg",u:[0,.5],ag:1}, {s:"vab-007.jpg",u:[.5,1]}, {s:"vab-008.jpg",u:[0,.5]}, {s:"vab-008.jpg",u:[.5,1]}, {s:"vab-010.jpg",u:[0,.5]}, {s:"vab-010.jpg",u:[.5,1]}, {s:"vab-014.jpg",u:[0,.5]}, {s:"vab-014.jpg",u:[.5,1]}, {s:"vab-016.jpg",u:[0,.5],ag:1}, {s:"vab-016.jpg",u:[.5,1]}, {s:"vab-017.jpg",u:[0,.5]}, {s:"vab-017.jpg",u:[.5,1],ag:1}, {s:"vab-020.jpg",u:[0,.53302]}, {s:"vab-020.jpg",u:[.53302,1],c:1}, {s:"vab-021.jpg",u:[0,.46698],c:1}, {s:"vab-021.jpg",u:[.46698,1],ag:1}, {s:"vab-023.jpg",u:[0,.5]}, {s:"vab-023.jpg",u:[.5,1]}, {s:"vab-029.jpg",u:[0,.5]}, {s:"vab-029.jpg",u:[.5,1]}, {s:"vab-031.jpg",u:[0,.5],ag:1}, {s:"vab-031.jpg",u:[.5,1]}, {s:"vab-032.jpg",u:[0,.5]}, {s:"vab-032.jpg",u:[.5,1],ag:1}, {s:"vab-037.jpg",u:[0,.5],ag:1}, {s:"vab-037.jpg",u:[.5,1]}, {s:"vab-038.jpg",u:[0,.5]}, {s:"vab-038.jpg",u:[.5,1]}, {s:"vab-044.jpg",u:[0,.5]}, {s:"vab-044.jpg",u:[.5,1]}, {s:"vab-045.jpg",u:[0,.5]}, {s:"vab-045.jpg",u:[.5,1],ag:1}, {s:"vab-049.jpg",u:[0,.5]}, {s:"vab-049.jpg",u:[.5,1]}, {s:"vab-054.jpg",u:[0,.5]}, {s:"vab-054.jpg",u:[.5,1]}, {s:"vab-056.jpg",u:[0,.5]}, {s:"vab-056.jpg",u:[.5,1]}, {s:"vab-057.jpg",u:[0,.53302]}, {s:"vab-057.jpg",u:[.53302,1],c:1}, {s:"vab-058.jpg",u:[0,.46698],c:1}, {s:"vab-058.jpg",u:[.46698,1]}, {s:"vab-061.jpg",u:[0,.5]}, {s:"vab-061.jpg",u:[.5,1]}, {s:"vab-062.jpg",u:[0,.5]}, {s:"vab-062.jpg",u:[.5,1],ag:1}, {s:"vab-064.jpg",u:[0,.5]}, {s:"vab-064.jpg",u:[.5,1]}, {s:"vab-067.jpg",u:[0,.5],ag:1}, {s:"vab-067.jpg",u:[.5,1]}, {s:"vab-070.jpg",u:[0,.5]}, {s:"vab-070.jpg",u:[.5,1]}, {s:"vab-076.jpg",u:[0,.5],ag:1}, {s:"vab-076.jpg",u:[.5,1]}, null]} /><div className="bp-pdf"><PdfViewer url="voyage-art-book.pdf" /></div></div><div className="catwall"><Collage items={its} onOpen={open} film /></div></> : h === "Illustration" ? <div className="catwall"><Collage items={its.map(it => { const k = (it.src.match(/lab-ill-(\w+)/) || [])[1]; return k ? { ...it, src: "lab-paper-" + k + ".jpg", full: "lab-paper-" + k + ".jpg", ar: LABPAPER[k] } : it; })} onOpen={open} film /></div> : h === "Brand Publications"
+              {h === "Art Books" ? <><p className="bp-t">Voyage through the Diamond Realm · <em>{tr("The Art Book")}</em></p><div className="bp-wrap"><Book3D cover="vab-cover.jpg" coverRelief="vab-cover-relief.jpg" cloth={0x8c8474} ratio={496.063 / 311.811} pages={[{s:"vab-001.jpg"}, {s:"vab-002.jpg",u:[0,.5]}, {s:"vab-002.jpg",u:[.5,1],ag:1}, {s:"vab-004.jpg",u:[0,.5]}, {s:"vab-004.jpg",u:[.5,1]}, {s:"vab-007.jpg",u:[0,.5],ag:1}, {s:"vab-007.jpg",u:[.5,1]}, {s:"vab-008.jpg",u:[0,.5]}, {s:"vab-008.jpg",u:[.5,1]}, {s:"vab-010.jpg",u:[0,.5]}, {s:"vab-010.jpg",u:[.5,1]}, {s:"vab-014.jpg",u:[0,.5]}, {s:"vab-014.jpg",u:[.5,1]}, {s:"vab-016.jpg",u:[0,.5],ag:1}, {s:"vab-016.jpg",u:[.5,1]}, {s:"vab-017.jpg",u:[0,.5]}, {s:"vab-017.jpg",u:[.5,1],ag:1}, {s:"vab-020.jpg",u:[0,.53302]}, {s:"vab-020.jpg",u:[.53302,1],c:1}, {s:"vab-021.jpg",u:[0,.46698],c:1}, {s:"vab-021.jpg",u:[.46698,1],ag:1}, {s:"vab-023.jpg",u:[0,.5]}, {s:"vab-023.jpg",u:[.5,1]}, {s:"vab-029.jpg",u:[0,.5]}, {s:"vab-029.jpg",u:[.5,1]}, {s:"vab-031.jpg",u:[0,.5],ag:1}, {s:"vab-031.jpg",u:[.5,1]}, {s:"vab-032.jpg",u:[0,.5]}, {s:"vab-032.jpg",u:[.5,1],ag:1}, {s:"vab-037.jpg",u:[0,.5],ag:1}, {s:"vab-037.jpg",u:[.5,1]}, {s:"vab-038.jpg",u:[0,.5]}, {s:"vab-038.jpg",u:[.5,1]}, {s:"vab-044.jpg",u:[0,.5]}, {s:"vab-044.jpg",u:[.5,1]}, {s:"vab-045.jpg",u:[0,.5]}, {s:"vab-045.jpg",u:[.5,1],ag:1}, {s:"vab-049.jpg",u:[0,.5]}, {s:"vab-049.jpg",u:[.5,1]}, {s:"vab-054.jpg",u:[0,.5]}, {s:"vab-054.jpg",u:[.5,1]}, {s:"vab-056.jpg",u:[0,.5]}, {s:"vab-056.jpg",u:[.5,1]}, {s:"vab-057.jpg",u:[0,.53302]}, {s:"vab-057.jpg",u:[.53302,1],c:1}, {s:"vab-058.jpg",u:[0,.46698],c:1}, {s:"vab-058.jpg",u:[.46698,1]}, {s:"vab-061.jpg",u:[0,.5]}, {s:"vab-061.jpg",u:[.5,1]}, {s:"vab-062.jpg",u:[0,.5]}, {s:"vab-062.jpg",u:[.5,1],ag:1}, {s:"vab-064.jpg",u:[0,.5]}, {s:"vab-064.jpg",u:[.5,1]}, {s:"vab-067.jpg",u:[0,.5],ag:1}, {s:"vab-067.jpg",u:[.5,1]}, {s:"vab-070.jpg",u:[0,.5]}, {s:"vab-070.jpg",u:[.5,1]}, {s:"vab-076.jpg",u:[0,.5],ag:1}, {s:"vab-076.jpg",u:[.5,1]}, {s:"vab-077.jpg"}]} /><div className="bp-pdf"><PdfViewer url="voyage-art-book.pdf" /></div></div><div className="catwall"><Collage items={its} onOpen={open} film /></div></> : h === "Illustration" ? <div className="catwall"><Collage items={its.map(it => { const k = (it.src.match(/lab-ill-(\w+)/) || [])[1]; return k ? { ...it, src: "lab-paper-" + k + ".jpg", full: "lab-paper-" + k + ".jpg", ar: LABPAPER[k] } : it; })} onOpen={open} film /></div> : h === "Brand Publications"
                 ? <><p className="bp-t">ORIGIN <i>by</i> De Beers Group · <em>{tr("The Book")}</em></p><div className="bp-wrap"><Book3D cover="obook-p00.jpg" pages={its.map(it => it.src).sort()} /><div className="bp-pdf"><PdfViewer url="origin-book.pdf" /></div></div><p className="bp-t" style={{ marginTop: 56 }}>ORIGIN <i>by</i> De Beers Group · <em>{tr("The Art Notebook")}</em></p><div className="bp-wrap"><Book3D cover="anb-001.jpg" cloth={0xa98b66} ratio={510.236 / 325.984} pages={["anb-002.jpg", "anb-003.jpg", "anb-004.jpg", "anb-015.jpg", "anb-016.jpg", "anb-017.jpg", "anb-018.jpg", "anb-035.jpg", "anb-036.jpg", "anb-049.jpg", "anb-050.jpg", "anb-067.jpg", "anb-068.jpg", "anb-079.jpg", "anb-080.jpg", "anb-081.jpg", "anb-082.jpg", "anb-099.jpg", "anb-100.jpg", "anb-131.jpg", "anb-132.jpg", "anb-143.jpg", "anb-144.jpg", "anb-146.jpg"]} /><div className="bp-pdf"><PdfViewer url="origin-notebook.pdf" /></div></div></>
-                : <div className="catwall"><Collage items={its} onOpen={open} film /></div>}
+                : <div className="catwall"><Collage items={h === "Visual Art" ? withSize(byKeys(its, ORD_KEYS.va), SIZE_KEYS.va) : its} onOpen={open} film keep={h === "Visual Art"} minH={h === "Visual Art" ? 270 : undefined} /></div>}
             </section>) : null; })}</div>
         : cat === "Brand Identity"
         ? <div style={fa(r, 2)}>
@@ -3161,7 +3165,12 @@ function CategoryPage({ cat, onCat }) {
             <section key={h} className="cat-sec">
               <div className="cat-sec-h"><h3><span className="bi-n">{String(n).padStart(2, "0")}</span>{tr(h)}</h3></div>
               <p className="bi-d">{tr(d)}</p>
-              <div className="catwall"><Collage items={its} onOpen={open} film /></div>
+              {n === 5
+                ? <div className="bi-books">
+                    <div><p className="bp-t">ORIGIN <i>by</i> De Beers Group · <em>{tr("The Book")}</em></p><Book3D cover="obook-p00.jpg" pages={Array.from({ length: 41 }, (_, i) => "obook-p" + String(i + 1).padStart(2, "0") + ".jpg")} /></div>
+                    <div><p className="bp-t">ORIGIN <i>by</i> De Beers Group · <em>{tr("The Art Notebook")}</em></p><Book3D cover="anb-001.jpg" cloth={0xa98b66} ratio={510.236 / 325.984} pages={["anb-002.jpg", "anb-003.jpg", "anb-004.jpg", "anb-015.jpg", "anb-016.jpg", "anb-017.jpg", "anb-018.jpg", "anb-035.jpg", "anb-036.jpg", "anb-049.jpg", "anb-050.jpg", "anb-067.jpg", "anb-068.jpg", "anb-079.jpg", "anb-080.jpg", "anb-081.jpg", "anb-082.jpg", "anb-099.jpg", "anb-100.jpg", "anb-131.jpg", "anb-132.jpg", "anb-143.jpg", "anb-144.jpg", "anb-146.jpg"]} /></div>
+                  </div>
+                : <div className="catwall"><Collage items={ORD_KEYS[n] ? withSize(byKeys(its, ORD_KEYS[n]), SIZE_KEYS[n]) : its} onOpen={open} film keep={!!ORD_KEYS[n]} minH={270} /></div>}
             </section>) : null; })}
           </div>
         : cat === "Digital Worlds"
@@ -3284,8 +3293,8 @@ ReactDOM.createRoot(document.getElementById("root")).render(<App />);
       document.body.style.background = lerpColor(BG_NIGHT, BG_DAY, e);
       document.body.style.setProperty('--bgop', (0.18 + 0.22*e).toFixed(3));
       { const R = document.documentElement.style, mx = (p, q) => p.map((v, i) => Math.round(v + (q[i] - v) * e)).join(',');
-        R.setProperty('--tx1', 'rgb(' + mx([244,238,227],[40,34,30]) + ')'); R.setProperty('--tx2', 'rgb(' + mx([221,211,194],[84,76,68]) + ')');
-        R.setProperty('--lnc', mx([238,232,220],[44,38,34])); R.setProperty('--cdbg', mx([8,10,20],[240,236,229])); R.setProperty('--abbar', mx([190,190,191],[246,243,237])); R.setProperty('--cdtx', 'rgb(' + mx([238,232,220],[44,38,34]) + ')'); }
+        const dk = e > 0.5; R.setProperty('--tx1', dk ? 'rgb(34,28,24)' : 'rgb(248,243,233)'); R.setProperty('--tx2', dk ? 'rgb(58,50,43)' : 'rgb(232,224,209)');
+        R.setProperty('--lnc', dk ? '44,38,34' : '238,232,220'); R.setProperty('--cdbg', mx([8,10,20],[240,236,229])); R.setProperty('--abbar', mx([190,190,191],[246,243,237])); R.setProperty('--cdtx', 'rgb(' + mx([238,232,220],[44,38,34]) + ')'); }
 
       const nav = document.querySelector('nav');
       if (nav) nav.style.removeProperty('background');
