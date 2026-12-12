@@ -15,11 +15,11 @@
     body,html{background:#050812;-webkit-font-smoothing:antialiased;}
     body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background:url('bg.jpg') center center/cover no-repeat;opacity:var(--bgop,0.18);z-index:0;pointer-events:none;}
     #root{position:relative;z-index:1;}
-    .astres{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;}
-    .astres > div{position:absolute;left:0;top:0;width:220px;height:220px;margin:-110px;opacity:0;}
+    .astres{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;opacity:0;}
+    .astres > div{position:absolute;left:0;top:0;width:180px;height:180px;margin:-90px;opacity:0;}
     .astres svg{width:100%;height:100%;display:block;}
-    .astres > div + div{width:340px;height:340px;margin:-170px;}
-    @media (max-width:760px){ .astres > div{width:170px;height:170px;margin:-85px;} .astres > div + div{width:250px;height:250px;margin:-125px;} }
+    .astres > div + div{width:280px;height:280px;margin:-140px;}
+    @media (max-width:760px){ .astres > div{width:140px;height:140px;margin:-70px;} .astres > div + div{width:206px;height:206px;margin:-103px;} }
     #root > div{background:transparent!important;}
     a,button{color:inherit}
     button{font:inherit}
@@ -3205,7 +3205,7 @@ const AST_SUN = `<svg viewBox="0 0 200 200"><defs><radialGradient id="sg2"><stop
 function Astres({ page }) {
   const m = React.useRef(null), su = React.useRef(null), box = React.useRef(null), first = React.useRef(true);
   useEffect(() => {
-    const b = box.current; if (!b) return; if (first.current) { first.current = false; return; }
+    const b = box.current; if (!b) return;
     b.style.transition = 'none'; b.style.opacity = 0; const t0 = Date.now(); let id;
     const wait = () => { if (window.scrollY <= 2 || Date.now() - t0 > 1800) { window.dispatchEvent(new Event('resize')); requestAnimationFrame(() => { b.style.transition = 'opacity .9s ease'; b.style.opacity = 1; }); } else id = requestAnimationFrame(wait); };
     id = requestAnimationFrame(wait); return () => cancelAnimationFrame(id);
