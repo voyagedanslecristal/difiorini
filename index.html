@@ -662,12 +662,12 @@ function makeBook(el, opt) {
   const W = 1, H = opt.ratio || 736 / 520, t = 0.016, d = Math.max(0.0016, Math.min(0.0026, 0.085 / N)), B = N * d, S = B + 2 * t, G = S + 2 * t, CW = opt.calqueW || 0.876, CH = opt.calqueH || 0.743;
   const Wb = W, Hb = H, xc = -G / 2, SEG = 30, EPS = 0.0006;
   // pli : 'low' gouttière basse en S (ancien) ; 'curve' gouttière basse, courbe douce ; 'cradle' pages à niveau, plats à hauteurs différentes ; 'table' livre posé, le côté mince retombe en pente douce
-  const FOLD = opt.fold || 'curve', LEV = FOLD === 'cradle' || FOLD === 'table' ? 1 : 0, TAU = FOLD === 'table' ? 1 : 0, KAP = opt.gutter === undefined ? 0.2 : opt.gutter, ZI = 0.0004;
+  const FOLD = opt.fold || 'curve', LEV = FOLD === 'cradle' || FOLD === 'table' ? 1 : 0, TAU = FOLD === 'table' ? 1 : 0, KAP = opt.gutter === undefined ? 0.55 : opt.gutter, ZI = 0.0004;
   const lin = h => new T.Color(h).convertSRGBToLinear();
   const renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.outputEncoding = T.sRGBEncoding; renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
-  el.appendChild(renderer.domElement); renderer.domElement.style.cssText = 'display:block;width:100%;height:100%';
+  const cv = renderer.domElement; el.appendChild(cv); cv.style.cssText = 'display:block;width:100%;height:100%';
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(26, 1, 0.5, 30);
   scene.add(new T.AmbientLight(0xffffff, 0.5));
   const pm = new T.PMREMGenerator(renderer);
@@ -736,6 +736,8 @@ function makeBook(el, opt) {
   const foilMat = (side, map, mask, o) => new T.MeshStandardMaterial(Object.assign({ side, map, alphaMap: mask, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: 0, polygonOffsetUnits: -8,
     metalness: 1, roughness: 0.2, envMap: envTex, envMapIntensity: 1.35, bumpMap: grain, bumpScale: 0.0016 }, o || {}));
   const GOLD = lin(0xF8D27C), SILVER = lin(0xE6E7E5);
+  // fers précalculés : métal uni et lisse, sans grain, pour que les lettres restent nettes
+  const FOIL = { gold: { color: lin(0xF3C96B), emissive: lin(0x5a4010), roughness: 0.3, envMapIntensity: 1.15, bumpMap: null, bumpScale: 0 }, silver: { color: lin(0xE8E9E7), emissive: lin(0x45464a), roughness: 0.3, envMapIntensity: 1.1, bumpMap: null, bumpScale: 0 } };
   const winsBy = {};
   PG.forEach((f, i) => { if (!f.s) return; const o = PG[i ^ 1] || {}; if (f.c && o.c) return; if (opt.gildOnly && !f.ag) return;
     (winsBy[f.s] = winsBy[f.s] || []).push({ u0: f.u ? f.u[0] : 0, u1: f.u ? f.u[1] : 1, rel: !!f.ag }); });
@@ -762,7 +764,10 @@ function makeBook(el, opt) {
   // feuillets : resserrés vers le pli pour que la courbe de la gouttière soit lisse
   const U = []; for (let i = 0; i <= SEG; i++) U.push(Math.pow(i / SEG, 1.5));
   const idx = []; for (let i = 0; i < SEG; i++) { const a = i * 2, b = a + 1, c = a + 2, e = a + 3; idx.push(a, b, c, c, b, e); }
-  const leaves = [];
+  const leaves = [], SHARP = opt.sharp === undefined ? 0.7 : opt.sharp;
+  function crisp(sh) { sh.uniforms.uTx = this.userData.tx;
+    sh.fragmentShader = sh.fragmentShader.replace('uniform float opacity;', 'uniform float opacity;\nuniform vec3 uTx;').replace('#include <map_fragment>',
+      '#ifdef USE_MAP\n vec4 texelColor = texture2D( map, vUv );\n vec3 tn = ( texture2D( map, vUv + vec2( uTx.x, 0.0 ) ).rgb + texture2D( map, vUv - vec2( uTx.x, 0.0 ) ).rgb + texture2D( map, vUv + vec2( 0.0, uTx.y ) ).rgb + texture2D( map, vUv - vec2( 0.0, uTx.y ) ).rgb ) * 0.25;\n texelColor.rgb = clamp( texelColor.rgb + ( texelColor.rgb - tn ) * uTx.z, 0.0, 1.0 );\n texelColor = mapTexelToLinear( texelColor );\n diffuseColor *= texelColor;\n#endif'); }
   for (let k = 0; k < N; k++) {
     const fa = PG[2 * k], ba = PG[2 * k + 1], cal = !!(fa.c && ba.c);
     const lw = cal ? W * CW : W, lh = cal ? H * CH : H, z0 = H / 2 - lh, z1 = H / 2;
@@ -771,7 +776,7 @@ function makeBook(el, opt) {
       for (let i = 0; i <= SEG; i++) { uv[i * 4] = uv[i * 4 + 2] = flip ? u1 - (u1 - u0) * U[i] : u0 + (u1 - u0) * U[i]; uv[i * 4 + 1] = cal ? CH : 1; uv[i * 4 + 3] = 0; }
       g.setAttribute('position', posA); g.setAttribute('uv', new T.BufferAttribute(uv, 2)); g.setIndex(idx); return g; };
     const mk = side => { const mt = new T.MeshStandardMaterial({ side, metalness: 0, roughness: cal ? .62 : .86, color: lin(0xe9dfcc) });
-      if (cal) { mt.transparent = true; mt.opacity = 0.84; } return mt; };
+      if (cal) { mt.transparent = true; mt.opacity = 0.84; } mt.userData.tx = { value: new T.Vector3(0, 0, 0) }; mt.onBeforeCompile = crisp; return mt; };
     const gF = mkGeo(fa, false), gB = mkGeo(ba, true), matF = mk(T.FrontSide), matB = mk(T.BackSide);
     const mf = new T.Mesh(gF, matF), mb = new T.Mesh(gB, matB);
     mf.receiveShadow = mb.receiveShadow = true; mf.castShadow = !cal; mf.frustumCulled = mb.frustumCulled = false;
@@ -782,8 +787,11 @@ function makeBook(el, opt) {
   function ensure(k) { const L = leaves[k]; if (!L || L.loaded) return; L.loaded = true;
     [[L.fa, L.matF, L.gF, T.FrontSide], [L.ba, L.matB, L.gB, T.BackSide]].forEach(([f, mt, geo, side]) => { if (!f.s) return;
       const on = !L.cal && !(opt.gildOnly && !f.ag);
-      load(f.s, e => { mt.map = e.tex; mt.color.set(0xffffff); mt.needsUpdate = true; dirty = true;
-        if (on) { const m = gild(e, winsBy[f.s]), q = m && winsBy[f.s].find(z => z.u0 === (f.u ? f.u[0] : 0)); if (q && q.on) { const o = new T.Mesh(geo, q.rel ? foilMat(side, null, m, { color: q.kind === 'gold' ? GOLD : SILVER }) : foilMat(side, e.tex, m)); o.renderOrder = 0.5; o.receiveShadow = true; o.frustumCulled = false; o.visible = L.mf.visible; book.add(o); L.ov.push(o); } } }); }); }
+      load(f.s, e => { mt.map = e.tex; mt.color.set(0xffffff); mt.needsUpdate = true; dirty = true; const im = e.tex.image; mt.userData.tx.value.set(1 / im.width, 1 / im.height, SHARP);
+        if (on && f.ag && opt.foilMasks) { const u0 = f.u ? f.u[0] : 0, u1 = f.u ? f.u[1] : 1;
+          load(f.s.replace(/\.\w+$/, '-f.png'), e2 => { const tx = e2.tex; tx.format = T.LuminanceFormat; tx.repeat.set(1 / (u1 - u0), 1); tx.offset.set(-u0 / (u1 - u0), 0); tx.needsUpdate = true;
+            const o = new T.Mesh(geo, foilMat(side, null, tx, FOIL[f.ag === 2 ? 'silver' : 'gold'])); o.renderOrder = 0.5; o.receiveShadow = true; o.frustumCulled = false; o.visible = L.mf.visible; book.add(o); L.ov.push(o); dirty = true; }); }
+        else if (on) { const m = gild(e, winsBy[f.s]), q = m && winsBy[f.s].find(z => z.u0 === (f.u ? f.u[0] : 0)); if (q && q.on) { const o = new T.Mesh(geo, q.rel ? foilMat(side, null, m, { color: q.kind === 'gold' ? GOLD : SILVER }) : foilMat(side, e.tex, m)); o.renderOrder = 0.5; o.receiveShadow = true; o.frustumCulled = false; o.visible = L.mf.visible; book.add(o); L.ov.push(o); } } }); }); }
   // bloc des pages : profil épousant les deux piles, tranches visibles sur les trois côtés
   const edgeKind = opt.edge || 'paper';
   const lines = (() => { const cv = document.createElement('canvas'); cv.width = 8; cv.height = 256; const cx = cv.getContext('2d'); let sd = 7;
@@ -854,14 +862,24 @@ function makeBook(el, opt) {
     Q.offR = k => 1 + fl.filter(j => j > k).length; Q.offL = k => 1 + fl.filter(j => j < k).length;
     return Q;
   }
-  function poseLeaf(k, p, dir, Q) {
-    const L = leaves[k], P = L.pos, rest = p === 0 || p === 1, amax = Math.PI + Q.beta, th = amax * p, K = 0.62 * Math.sin(Math.PI * p) * dir;
+  // tourne d'un feuillet : le bord libre se soulève le premier, la page traverse en s'arquant, puis se pose en laissant flotter son bord
+  const TURNS = { soie: { dt: 1.25, peel: 0.34, drag: 0.5, tw: 0.06, fl: 0, ea: 2, eb: 2.3 }, air: { dt: 1.5, peel: 0.5, drag: 0.72, tw: 0.09, fl: 0.04, ea: 2, eb: 2.6 }, plume: { dt: 1.85, peel: 0.62, drag: 0.92, tw: 0.11, fl: 0.06, ea: 2, eb: 3 } };
+  const TV = TURNS[opt.turn] || TURNS.air;
+  // avancement de la base du feuillet : départ retenu, longue retombée
+  const lift = q => q <= 0 ? 0 : q >= 1 ? 1 : Math.pow(q, TV.ea) / (Math.pow(q, TV.ea) + Math.pow(1 - q, TV.eb));
+  function poseLeaf(k, p, q, dir, Q) {
+    const L = leaves[k], P = L.pos, rest = p === 0 || p === 1, amax = Math.PI + Q.beta, th = amax * p;
+    const wp = rest ? 0 : Math.pow(Math.sin(Math.PI * Math.min(1, q / 0.55)), 2) * (1 - q), wd = rest ? 0 : Math.sin(Math.PI * Math.pow(q, 1.45)), wt = rest ? 0 : Math.sin(Math.PI * q);
     const oR = p === 0 ? Q.kR - k : Q.offR(k), oL = p === 1 ? k - Q.kL : Q.offL(k);
-    let x = rest ? Q.xf : Q.att(k), y = Q.yg;
-    for (let i = 0; i <= SEG; i++) {
-      const fy = x >= Q.xgR ? Q.surfR(x) + oR * d : x <= Q.xgL ? Q.surfL(x) + oL * d : Q.yg, lo = Q.base(x) + 0.0016, yy = rest ? Math.max(fy, lo) : Math.max(y, fy, lo);
-      P[i * 6] = x; P[i * 6 + 1] = yy; P[i * 6 + 2] = L.z0; P[i * 6 + 3] = x; P[i * 6 + 4] = yy; P[i * 6 + 5] = L.z1;
-      if (i < SEG) { const ds = (U[i + 1] - U[i]) * L.W, a = Math.max(0, Math.min(amax, th - K * Math.pow((U[i] + U[i + 1]) / 2, 1.7))); x += Math.cos(a) * ds; y += Math.sin(a) * ds; }
+    for (let r = 0; r < 2; r++) {   // r = 0 : bord de tête ; r = 1 : bord de pied, côté spectateur, qui mène d'un rien
+      let x = rest ? Q.xf : Q.att(k), y = Q.yg; const tw = TV.tw * wt * (r ? 1 : -1), z = r ? L.z1 : L.z0;
+      for (let i = 0; i <= SEG; i++) {
+        const fy = x >= Q.xgR ? Q.surfR(x) + oR * d : x <= Q.xgL ? Q.surfL(x) + oL * d : Q.yg, lo = Q.base(x) + 0.0016, yy = rest ? Math.max(fy, lo) : Math.max(y, fy, lo), j = i * 6 + r * 3;
+        P[j] = x; P[j + 1] = yy; P[j + 2] = z;
+        if (i < SEG) { const u = (U[i] + U[i + 1]) / 2, ds = (U[i + 1] - U[i]) * L.W;
+          const a = Math.max(0, Math.min(amax, th + dir * (TV.peel * wp * Math.pow(u, 2.2) - TV.drag * wd * Math.pow(u, 1.6) + tw * u + TV.fl * wt * Math.sin(6.283 * (1.1 * u - 0.9 * q)) * u)));
+          x += Math.cos(a) * ds; y += Math.sin(a) * ds; }
+      }
     }
     L.posA.needsUpdate = true; L.gF.computeVertexNormals(); if (L.gB.attributes.normal !== L.gF.attributes.normal) L.gB.setAttribute('normal', L.gF.attributes.normal);
   }
@@ -881,56 +899,194 @@ function makeBook(el, opt) {
     book.position.x = (-(Wb / 2) * (1 - c) + (-xc) * c) * Math.cos(book.rotation.y);
   }
   // chronologie
-  const D0 = 1.5, DC = 2.3, H1 = 0.7, DT = 0.95, HT = N > 40 ? 1.3 : 1.6, HL = 2.6, SG = 1.5, FL = 1.1, DX = 3.9, TOTAL = D0 + DC + H1 + N * DT + (N - 1) * HT + HL + DX;
-  function frame(time) {
-    let s = time % TOTAL, c = 0, bend = 0; const p = new Array(N).fill(0), dr = new Array(N).fill(1);
+  const D0 = 1.5, DC = 2.3, H1 = 0.7, DT = TV.dt, HT = N > 40 ? 1.15 : 1.5, HL = 2.6, SG = 1.5, FL = 1.25, DX = 3.9, DTM = DT * 0.9;
+  const T0 = D0 + DC + H1, tp0 = k => T0 + k * (DT + HT), TEND = T0 + N * DT + (N - 1) * HT + HL, TOTAL = TEND + DX;
+  // par feuillet : avancement de la base, avancement du vol, sens ; puis ouverture et cambrure du plat
+  const pp = new Array(N).fill(0), qq = new Array(N).fill(0), dd = new Array(N).fill(1); let cc = 0, bb = 0, lastQ = null;
+  function auto(time) {
+    let s = time % TOTAL; cc = 0; bb = 0; pp.fill(0); qq.fill(0); dd.fill(1);
     if (s < D0) { }
-    else if ((s -= D0) < DC) { const q = s / DC; c = ease(q); bend = 0.05 * Math.sin(Math.PI * q); }
-    else if ((s -= DC) < H1) { c = 1; }
-    else {
-      s -= H1; c = 1; const open = N * DT + (N - 1) * HT + HL;
-      if (s < open) { for (let k = 0; k < N; k++) { const q = cl((s - k * (DT + HT)) / DT); p[k] = ease(q); } }
-      else {
-        s -= open;
-        for (let k = 0; k < N; k++) { const q = cl((s - (N - 1 - k) / Math.max(1, N - 1) * SG) / FL); p[k] = 1 - ease(q); dr[k] = -1; }
-        const q = cl((s - SG) / 2.1); c = 1 - ease(q); bend = -0.05 * Math.sin(Math.PI * q);
-      }
-    }
-    const key = time.toFixed(2) + '|' + c.toFixed(5) + '|' + bend.toFixed(5) + '|' + p.map(v => v.toFixed(5)).join(',');
+    else if (s < D0 + DC) { const q = (s - D0) / DC; cc = ease(q); bb = 0.05 * Math.sin(Math.PI * q); }
+    else if (s < TEND) { cc = 1; for (let k = 0; k < N; k++) { const q = cl((s - tp0(k)) / DT); qq[k] = q; pp[k] = lift(q); } }
+    else { s -= TEND; for (let k = 0; k < N; k++) { const q = cl((s - (N - 1 - k) / Math.max(1, N - 1) * SG) / FL); qq[k] = q; pp[k] = 1 - lift(q); dd[k] = -1; }
+      const q = cl((s - SG) / 2.1); cc = 1 - ease(q); bb = -0.05 * Math.sin(Math.PI * q); }
+  }
+  function draw(time) {
+    const key = time.toFixed(2) + '|' + cc.toFixed(5) + '|' + bb.toFixed(5) + '|' + pp.map(v => v.toFixed(5)).join(',');
     if (key === lastKey && !dirty) return; lastKey = key; dirty = false;
     glint.position.set(-1.6 + 3.2 * (0.5 + 0.5 * Math.sin(time * 0.45)), 1.5, 0.9 - 0.6 * Math.cos(time * 0.45));
-    const Q = state(p, c); poseCover(c, bend, Q); poseBlock(Q);
+    const Q = lastQ = state(pp, cc); poseCover(cc, bb, Q); poseBlock(Q);
     for (let k = 0; k < N; k++) { const L = leaves[k];
-      const vis = p[k] === 0 ? (k === Q.kR || (k === Q.kR + 1 && leaves[Q.kR].cal)) : p[k] === 1 ? (k === Q.kL || (k === Q.kL - 1 && leaves[Q.kL].cal)) : true;
-      L.mf.visible = L.mb.visible = vis; for (let i = 0; i < L.ov.length; i++) L.ov[i].visible = vis; if (vis) { ensure(k); poseLeaf(k, p[k], dr[k], Q); } }
+      const vis = pp[k] === 0 ? (k === Q.kR || (k === Q.kR + 1 && leaves[Q.kR].cal)) : pp[k] === 1 ? (k === Q.kL || (k === Q.kL - 1 && leaves[Q.kL].cal)) : true;
+      L.mf.visible = L.mb.visible = vis; for (let i = 0; i < L.ov.length; i++) L.ov[i].visible = vis; if (vis) { ensure(k); poseLeaf(k, pp[k], qq[k], dd[k], Q); } }
     for (let k = Math.max(0, Q.kR - 1); k < Math.min(N, Q.kR + 6); k++) ensure(k);
     renderer.render(scene, cam);
   }
-  let baseDist = 0;
-  function place() { const e = 0.93, dist = baseDist; cam.position.set(0, Math.sin(e) * dist, Math.cos(e) * dist + 0.1); cam.lookAt(0, 0.22, 0.1); cam.updateProjectionMatrix(); dirty = true; }
+  function frame(time) { auto(time); draw(time); }
+  function redraw() { dirty = true; if (hand) handFrame(performance.now()); if (!hand && dirty) frame(acc / 1000); }
+
+  // vues : vignette (livre de trois quarts) et livre agrandi (plus frontal, cadré au plus large)
+  const EB = 1.25, YB = 0.035, TYB = 0.05, lerp = (a, b, m) => a + (b - a) * m; let TZB = 0;
+  let baseDist = 0, bigDist = 0, vb = 0, vbTo = 0, zoomed = false, zoom = null;
+  function aim(m, dist) { const e = lerp(0.93, EB, m), tz = lerp(0.1, TZB, m); book.rotation.y = lerp(0.15, YB, m);
+    cam.position.set(0, Math.sin(e) * dist + lerp(0, TYB, m), Math.cos(e) * dist + tz); cam.lookAt(0, lerp(0.22, TYB, m), tz); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); }
+  function place() { const m = vb * vb * (3 - 2 * vb); aim(m, lerp(baseDist, bigDist, m)); dirty = true; }
+  // vue agrandie : distance et visée auxquelles le livre ouvert tient au plus large dans le cadre, page dressée comprise
+  function fit() {
+    const hw = W + G / 2 + 0.02, hz = H / 2, cy = Math.cos(YB), sy = Math.sin(YB), v = new T.Vector3();
+    const box = [[-hw, 0, -hz], [hw, 0, -hz], [-hw, 0, hz], [hw, 0, hz], [-hw, S, -hz], [hw, S, -hz], [-hw, S, hz], [hw, S, hz]], arc = [[0, W, -hz], [0, W, hz], [-0.7 * W, 0.72 * W, -hz], [0.7 * W, 0.72 * W, -hz]];
+    const ok = (pts, fx, fy) => pts.every(q => { v.set(q[0] * cy + q[2] * sy, q[1], -q[0] * sy + q[2] * cy).project(cam); return Math.abs(v.x) <= fx && Math.abs(v.y) <= fy; });
+    let best = 1e9, bz = 0;
+    for (let z = -0.6; z < 0.31; z += 0.05) { TZB = z; let lo = 1.5, hi = 28;
+      for (let i = 0; i < 20; i++) { const mid = (lo + hi) / 2; aim(1, mid); if (ok(box, 0.93, 0.92) && ok(arc, 0.98, 0.985)) hi = mid; else lo = mid; }
+      if (hi < best - 1e-4) { best = hi; bz = z; } }
+    TZB = bz; return best;
+  }
   function size() {
-    const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); cam.aspect = w / h;
-    baseDist = 4.78 * Math.max(1, 1.2 / cam.aspect) * (H / 1.415); place();
+    const ho = zoomed ? zoom.stage : el, w = ho.clientWidth, h = ho.clientHeight; if (!w || !h) return;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2, Math.max(1, Math.sqrt(7e6 / (w * h))))); renderer.setSize(w, h, false); cam.aspect = w / h;
+    baseDist = 4.78 * Math.max(1, 1.2 / cam.aspect) * (H / 1.415); bigDist = fit(); place();
   }
   size();
-  let vis = true, t0 = null, manual = false, alive = true, tp = 0, acc = 0;
+  let vis = true, t0 = null, manual = false, alive = true, tp = 0, acc = (opt.start || 0) * 1000;
   const ro = new ResizeObserver(size); ro.observe(el);
   const io = new IntersectionObserver(es => { vis = es[0].isIntersecting; }); io.observe(el);
   let speed = 1, until = 0;
-  const T0 = D0 + DC + H1, tp0 = k => T0 + k * (DT + HT);
+  // livres voisins (même groupe) : un seul tourne une page à la fois, chacun son tour
+  const GRP = opt.group ? ((makeBook.groups = makeBook.groups || {})[opt.group] = makeBook.groups[opt.group] || { n: 0, until: 0, beat: {}, last: {} }) : null, GID = GRP ? ++GRP.n : 0, GGAP = 650;
+  function mayTurn(now) { let others = false, first = true; const a = GRP.last[GID] || 0;
+    for (const id in GRP.beat) { if (+id === GID || now - GRP.beat[id] > 400) continue; others = true; const b = GRP.last[id] || 0; if (b < a || (b === a && +id < GID)) first = false; }
+    return first && now >= GRP.until + (others ? GGAP : 0); }
+  function gate(now, na) { const s = (acc / 1000) % TOTAL, base = acc - s * 1000;
+    if (s >= T0 - 0.01 && s < tp0(N - 1) + DT) GRP.beat[GID] = now;
+    if (s > TEND + 0.001) return na;
+    const k = Math.max(0, Math.ceil((s - T0) / (DT + HT) - 1e-6)), ev = k < N ? tp0(k) : TEND, te = base + ev * 1000;
+    if (acc <= te + 0.5 && na > te) { if (!mayTurn(now)) return te; GRP.last[GID] = now; GRP.until = now + (ev === TEND ? SG + FL : DT) * 1000; }
+    return na; }
   function go(dir) {
-    const s = (acc / 1000) % TOTAL, base = acc / 1000 - s; let tgt;
-    if (dir > 0) { if (s < T0) { acc = (base + D0) * 1000; speed = 2.6; until = base + T0; return; } let k = 0; while (k < N && tp0(k) + DT <= s) k++; if (k >= N) return; const st = Math.max(s, tp0(k)); acc = st * 1000 + base * 1000; speed = 2.6; until = base + tp0(k) + DT; }
-    else { let k = -1; for (let j = 0; j < N; j++) if (tp0(j) < s) k = j; if (k < 0) return; const st = Math.min(s, tp0(k) + DT); acc = (base + st) * 1000; speed = -2.6; until = base + tp0(k); }
+    const s = (acc / 1000) % TOTAL, base = acc / 1000 - s;
+    if (dir > 0) { if (s < T0) { acc = (base + D0) * 1000; speed = 2.2; until = base + T0; return; } let k = 0; while (k < N && tp0(k) + DT <= s) k++; if (k >= N) return; const st = Math.max(s, tp0(k)); acc = st * 1000 + base * 1000; speed = 2.2; until = base + tp0(k) + DT; }
+    else { let k = -1; for (let j = 0; j < N; j++) if (tp0(j) < s) k = j; if (k < 0) return; const st = Math.min(s, tp0(k) + DT); acc = (base + st) * 1000; speed = -2.2; until = base + tp0(k); }
   }
-  let sx = null, sy = null;
-  el.style.touchAction = 'pan-y'; el.style.cursor = 'grab';
+
+  // lecture à la main, livre agrandi : chaque geste lance un vol, plusieurs feuillets peuvent être en l'air
+  let hand = false, leaving = false, hc = 0, hn = 0, fin = false; const fl = [], todo = [];
+  function toHand(now) {   // reprend l'état de la chronologie, vols en cours compris
+    const s = (acc / 1000) % TOTAL; fl.length = 0; todo.length = 0; fin = false; hc = 1; hn = 0;
+    if (s < D0) hc = 0;
+    else if (s < D0 + DC) fl.push({ k: -1, dir: 1, t0: now - (s - D0) * 1000, dur: DC * 1000 });
+    else if (s < TEND) { for (let k = 0; k < N; k++) { const q = (s - tp0(k)) / DT; if (q > 0) hn = k + 1; if (q > 0 && q < 1) fl.push({ k, dir: 1, t0: now - q * DT * 1000, dur: DT * 1000 }); } }
+    else { const e = s - TEND; hc = 0; fin = true;
+      for (let k = 0; k < N; k++) { const q = (e - (N - 1 - k) / Math.max(1, N - 1) * SG) / FL; if (q < 1) fl.push({ k, dir: -1, t0: now - q * FL * 1000, dur: FL * 1000 }); }
+      const q = (e - SG) / 2.1; if (q < 1) fl.push({ k: -1, dir: -1, t0: now - q * 2100, dur: 2100 }); }
+    hand = true; leaving = false;
+  }
+  function toAuto() { acc = (!hc ? 0 : hn > 0 ? tp0(hn - 1) + DT + 0.02 : T0) * 1000; speed = 1; hand = false; leaving = false; tp = performance.now(); }
+  const busy = k => fl.some(f => f.k === k);
+  function pump(now) {
+    while (todo.length && !fin) { const dir = todo[0], cov = busy(-1);
+      if (dir > 0) {
+        if (!hc) { if (cov) break; hc = 1; fl.push({ k: -1, dir: 1, t0: now, dur: DC * 780 }); }
+        else if (cov) break;
+        else if (hn < N) { if (busy(hn)) break; fl.push({ k: hn, dir: 1, t0: now, dur: DTM * 1000 }); hn++; }
+        else { fin = true; hn = 0; hc = 0;   // dernière page : le livre se referme
+          for (let k = 0; k < N; k++) fl.push({ k, dir: -1, t0: now + (N - 1 - k) / Math.max(1, N - 1) * SG * 1000, dur: FL * 1000 });
+          fl.push({ k: -1, dir: -1, t0: now + SG * 1000, dur: 2100 }); }
+      } else {
+        if (hn > 0) { if (cov || busy(hn - 1)) break; fl.push({ k: hn - 1, dir: -1, t0: now, dur: DTM * 1000 }); hn--; }
+        else if (hc) { if (cov || fl.length) break; hc = 0; fl.push({ k: -1, dir: -1, t0: now, dur: DC * 780 }); }
+      }
+      todo.shift();
+    }
+    if (fin) todo.length = 0;
+  }
+  function turn(dir) { if (!hand || leaving) return; if (todo.length < 3) todo.push(dir); }
+  function handFrame(now) {
+    for (let k = 0; k < N; k++) { pp[k] = k < hn ? 1 : 0; qq[k] = 0; dd[k] = 1; } cc = hc; bb = 0;
+    for (let i = fl.length - 1; i >= 0; i--) { const f = fl[i], q = (now - f.t0) / f.dur;
+      if (q >= 1) { fl.splice(i, 1); continue; } const u = Math.max(0, q);
+      if (f.k < 0) { cc = f.dir > 0 ? ease(u) : 1 - ease(u); bb = f.dir * 0.05 * Math.sin(Math.PI * u); }
+      else { qq[f.k] = u; dd[f.k] = f.dir; pp[f.k] = f.dir > 0 ? lift(u) : 1 - lift(u); } }
+    if (!fl.length) fin = false;
+    pump(now);
+    if (leaving && !zoomed && !fl.length && !todo.length) { toAuto(); return; }
+    draw(now / 1000);
+  }
+
+  // agrandissement : le livre vient au premier plan, sur un voile ; on tourne les pages soi-même
+  const LB = opt.labels || {}, canZoom = opt.zoom !== false; let zbusy = false, sx = null, sy = null, scrollWas = '';
+  function zcss() {
+    if (document.getElementById('b3dz-css')) return; const st = document.createElement('style'); st.id = 'b3dz-css';
+    st.textContent = '.b3dz{position:fixed;inset:0;z-index:3000;-webkit-tap-highlight-color:transparent;touch-action:none}.b3dz-veil{position:absolute;inset:0;background:rgba(4,10,22,.95);opacity:0;transition:opacity .55s ease}.b3dz.on .b3dz-veil{opacity:1}' +
+      '.b3dz-stage{position:absolute;inset:3.5vh 5.5vw 4.5vh;outline:none}.b3dz-stage canvas{display:block;width:100%;height:100%;transform-origin:0 0;will-change:transform}' +
+      '.b3dz button{position:absolute;margin:0;padding:0;background:none;border:0;color:#ece6d8;opacity:0;transition:opacity .4s ease;cursor:pointer;-webkit-appearance:none;appearance:none}.b3dz.on button{opacity:.62}.b3dz.on button:hover{opacity:1}' +
+      '.b3dz-x{top:20px;right:26px;width:44px;height:44px}.b3dz-x::before,.b3dz-x::after{content:"";position:absolute;left:8px;right:8px;top:50%;height:1px;background:currentColor}.b3dz-x::before{transform:rotate(45deg)}.b3dz-x::after{transform:rotate(-45deg)}' +
+      '.b3dz-a{top:50%;width:5.5vw;min-width:44px;height:120px;margin-top:-60px!important}.b3dz-a::before{content:"";position:absolute;left:50%;top:50%;width:15px;height:15px;margin:-8px 0 0 -4px;border-left:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg)}' +
+      '.b3dz-p{left:0}.b3dz-n{right:0}.b3dz-n::before{margin-left:-12px;transform:rotate(-135deg)}.b3dz.on button[disabled]{opacity:.16;pointer-events:none}' +
+      '@media (max-width:700px){.b3dz-stage{inset:9vh 1vw 12vh}.b3dz-a{top:auto;bottom:2.5vh;height:56px;width:30vw;margin-top:0!important}.b3dz-p{left:12vw}.b3dz-n{right:12vw}}';
+    document.head.appendChild(st);
+  }
+  // repères à l'écran du livre (centre et largeur), dans le canevas courant et pour la vue m
+  function mark(m) { aim(m, lerp(baseDist, bigDist, m)); const w = cv.clientWidth, h = cv.clientHeight, a = new T.Vector3(-1, 0.05, 0).project(cam), b = new T.Vector3(1, 0.05, 0).project(cam);
+    return { x: (a.x + b.x) / 4 * w + w / 2, y: -(a.y + b.y) / 4 * h + h / 2, w: Math.abs(b.x - a.x) / 2 * w }; }
+  // transformation qui place le canevas agrandi exactement sur le livre de la vignette
+  function tileTransform(m0) { const rs = zoom.stage.getBoundingClientRect(), r0 = el.getBoundingClientRect(), k = m0.w ? zoom.tile.w / m0.w : 1;
+    return 'translate(' + (r0.left + zoom.tile.x - rs.left - m0.x * k) + 'px,' + (r0.top + zoom.tile.y - rs.top - m0.y * k) + 'px) scale(' + k + ')'; }
+  function open() {
+    if (!canZoom || zoomed || zbusy) return; zbusy = true; manual = false; zcss();
+    const tile = mark(0), root = document.createElement('div'); root.className = 'b3dz';
+    root.innerHTML = '<div class="b3dz-veil"></div><div class="b3dz-stage" role="button" tabindex="-1"></div><button class="b3dz-x" type="button"></button><button class="b3dz-a b3dz-p" type="button"></button><button class="b3dz-a b3dz-n" type="button"></button>';
+    const veil = root.children[0], stage = root.children[1], bx = root.children[2], bp = root.children[3], bn = root.children[4];
+    bx.setAttribute('aria-label', LB.close || 'Close'); bp.setAttribute('aria-label', LB.prev || 'Previous page'); bn.setAttribute('aria-label', LB.next || 'Next page');
+    zoom = { root, stage, tile, bp, bn }; document.body.appendChild(root);
+    scrollWas = document.documentElement.style.overflow; document.documentElement.style.overflow = 'hidden';
+    stage.appendChild(cv); zoomed = true; zoom.ro = new ResizeObserver(size); zoom.ro.observe(stage); size();
+    cv.style.transition = 'none'; cv.style.transform = tileTransform(mark(0)); place(); toHand(performance.now()); redraw();
+    void cv.offsetWidth; cv.style.transition = 'transform .8s cubic-bezier(.3,.05,.2,1)'; cv.style.transform = 'none'; root.classList.add('on'); vbTo = 1;
+    bx.onclick = e => { e.stopPropagation(); close(); }; bp.onclick = e => { e.stopPropagation(); turn(-1); }; bn.onclick = e => { e.stopPropagation(); turn(1); };
+    root.addEventListener('click', e => { if (e.target === root || e.target === veil) close(); });
+    stage.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; });
+    stage.addEventListener('pointerup', e => { if (sx === null || zbusy) { sx = null; return; } const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+      if (Math.abs(dx) > 28 && Math.abs(dx) > Math.abs(dy)) turn(dx < 0 ? 1 : -1); else if (Math.abs(dx) < 7 && Math.abs(dy) < 7) { const h = hit(e.clientX, e.clientY); if (h === 0) close(); else turn(h); } });
+    stage.addEventListener('pointercancel', () => { sx = null; });
+    window.addEventListener('keydown', onKey, true);
+    setTimeout(() => { zbusy = false; cv.style.transition = ''; }, 820);
+  }
+  function close() {
+    if (!zoomed || zbusy) return; zbusy = true; leaving = true; todo.length = 0; vbTo = 0;
+    const m0 = mark(0); place();
+    cv.style.transition = 'transform .7s cubic-bezier(.3,.05,.2,1)'; cv.style.transform = tileTransform(m0); zoom.root.classList.remove('on');
+    window.removeEventListener('keydown', onKey, true);
+    setTimeout(() => { if (!zoom) return; zoom.ro.disconnect(); el.appendChild(cv); cv.style.transition = ''; cv.style.transform = ''; zoom.root.remove(); zoom = null; zoomed = false; vb = vbTo = 0;
+      document.documentElement.style.overflow = scrollWas; zbusy = false; size(); redraw(); }, 720);
+  }
+  function onKey(e) {
+    if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') turn(1); else if (e.key === 'ArrowLeft' || e.key === 'PageUp') turn(-1); else return;
+    e.preventDefault(); e.stopPropagation();
+  }
+  // où tombe le clic : 1 page de droite ou couverture (suite), -1 page de gauche (retour), 0 hors du livre
+  const ray = new T.Raycaster(), ndc = new T.Vector2(), pl = new T.Plane(new T.Vector3(0, 1, 0), 0), hp = new T.Vector3();
+  function hit(px, py) {
+    const r = cv.getBoundingClientRect(); ndc.set((px - r.left) / r.width * 2 - 1, -((py - r.top) / r.height * 2 - 1)); ray.setFromCamera(ndc, cam);
+    const Q = lastQ, yl = book.position.y + (cc > 0.5 && Q ? Math.max(Q.topL || 0, Q.topR || 0) : S); pl.constant = -yl; if (!ray.ray.intersectPlane(pl, hp)) return 0;
+    book.worldToLocal(hp); const m = 0.1;
+    if (cc <= 0.5 || !Q) return hp.x > -m && hp.x < Wb + m && Math.abs(hp.z) < Hb / 2 + m ? 1 : 0;
+    if (hp.x < Q.xf - W - m || hp.x > Q.xf + W + m || Math.abs(hp.z) > H / 2 + m) return 0;
+    return hp.x < Q.xf ? -1 : 1;
+  }
+  el.style.touchAction = 'pan-y'; el.style.cursor = canZoom ? 'zoom-in' : 'grab';
   el.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; });
-  el.addEventListener('pointerup', e => { if (sx === null) return; const dx = e.clientX - sx, dy = e.clientY - sy; sx = null; if (Math.abs(dx) > 28 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1); else if (Math.abs(dx) < 6 && Math.abs(dy) < 6) go(1); });
+  el.addEventListener('pointerup', e => { if (sx === null) return; const dx = e.clientX - sx, dy = e.clientY - sy; sx = null; if (Math.abs(dx) > 28 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1); else if (Math.abs(dx) < 6 && Math.abs(dy) < 6) { if (canZoom) open(); else go(1); } });
   el.addEventListener('pointercancel', () => { sx = null; });
-  function loop(now) { if (!alive) return; if (!manual && vis) { if (t0 === null) { t0 = now; tp = now; } const dt = Math.min(100, now - tp); acc += dt * speed; if (speed !== 1 && (speed > 0 ? acc / 1000 >= until : acc / 1000 <= until)) { acc = until * 1000; speed = 1; } if (acc < 0) acc = 0; frame(acc / 1000); } tp = now; requestAnimationFrame(loop); }
+  function loop(now) { if (!alive) return;
+    if (vb !== vbTo) { const st = Math.min(100, now - tp) / 760; vb = vbTo > vb ? Math.min(vbTo, vb + st) : Math.max(vbTo, vb - st); place(); }
+    if (zoom && zoom.bp) { zoom.bp.disabled = !hc && !fl.length; }
+    if (hand) handFrame(now);
+    else if (!manual && vis) { if (t0 === null) { t0 = now; tp = now; } const dt = Math.min(100, now - tp); acc = GRP && speed === 1 ? gate(now, acc + dt) : acc + dt * speed; if (speed !== 1 && (speed > 0 ? acc / 1000 >= until : acc / 1000 <= until)) { acc = until * 1000; speed = 1; } if (acc < 0) acc = 0; frame(acc / 1000); }
+    tp = now; requestAnimationFrame(loop); }
   requestAnimationFrame(loop);
-  return { seek: s => { manual = true; frame(s); }, total: TOTAL, dispose: () => { alive = false; ro.disconnect(); io.disconnect(); renderer.dispose(); renderer.domElement.remove(); } };
+  return { seek: s => { manual = true; hand = false; acc = s * 1000; frame(s); }, total: TOTAL, open, close, turn, info: () => ({ hand, zoomed, hc, hn, fl: fl.length, todo: todo.length, vb, c: cc, t: acc / 1000, fly: qq.filter(q => q > 0 && q < 1).length }),
+    dispose: () => { alive = false; if (GRP) { delete GRP.beat[GID]; delete GRP.last[GID]; } ro.disconnect(); io.disconnect(); window.removeEventListener('keydown', onKey, true); if (zoom) { zoom.ro.disconnect(); zoom.root.remove(); document.documentElement.style.overflow = scrollWas; } renderer.dispose(); cv.remove(); } };
 }
 
   </script>
@@ -957,6 +1113,14 @@ const TEXT_SIZES = [
 ];
 
 const I18N = { fr: {
+"Previous page": "Page précédente",
+"Next page": "Page suivante",
+"Open the book": "Ouvrir le livre",
+"Animations": "Animations",
+"Posters": "Affiches",
+"Namibia": "Namibie",
+"South Africa": "Afrique du Sud",
+"Botswana": "Botswana",
 "a film on the myth of the panther": "un film sur le mythe de la panthère",
 "Luxury Strategy": "Stratégie du luxe",
 "Art & Technology": "Art et technologie",
@@ -1316,6 +1480,14 @@ const I18N = { fr: {
 "Editorial Research · Lectures": "Recherche éditoriale · Conférences",
 "Art Thinking · Jewellery Art History": "Art Thinking · Histoire de l'art du bijou"
 }, it: {
+"Previous page": "Pagina precedente",
+"Next page": "Pagina successiva",
+"Open the book": "Apri il libro",
+"Animations": "Animazioni",
+"Posters": "Manifesti",
+"Namibia": "Namibia",
+"South Africa": "Sudafrica",
+"Botswana": "Botswana",
 "a film on the myth of the panther": "un film sul mito della pantera",
 "Luxury Strategy": "Strategia del lusso",
 "Art & Technology": "Arte e tecnologia",
@@ -1653,6 +1825,14 @@ const I18N = { fr: {
 "Editorial Research · Lectures": "Ricerca editoriale · Conferenze",
 "Art Thinking · Jewellery Art History": "Art Thinking · Storia dell'arte del gioiello"
 }, zh: {
+"Previous page": "上一页",
+"Next page": "下一页",
+"Open the book": "打开书册",
+"Animations": "动画",
+"Posters": "海报",
+"Namibia": "纳米比亚",
+"South Africa": "南非",
+"Botswana": "博茨瓦纳",
 "a film on the myth of the panther": "一部关于黑豹神话的影片",
 "Luxury Strategy": "奢侈品战略",
 "Art & Technology": "艺术与科技",
@@ -2014,9 +2194,9 @@ const TEXTS = [
 
 const CREATIVE_WORKS = [
   { title: "Voyage through the Diamond Realm", videoLabel: "Film", subtitle: "Film Installation", house: "De Beers", period: "2025–2026", locations: "London · India · Shanghai · Los Angeles · New York", role: "Concept, Research, Creative Direction & Film", text: "An immersive cinematic and spatial experience tracing the origins of natural diamonds through history, myth, and symbolic narratives. From their birth as stardust in the fiery hearts of stars to their discovery within rivers, deserts, and polar landscapes.", tags: ["Film", "Installation", "Scenography"], video: "https://www.youtube.com/watch?v=h8Md9xaytuQ", docs: [{ label: "Project Presentation", url: "voyage-presentation.pdf" }], videoRatio: "4 / 1", linkOrder: ["d:Project Presentation", "v:Film", "m:Short Films", "|", "m:Advertising", "m:Press", "m:Installation"], banner: "banner-diamond-realm.jpg", bannerHeight: "120px", images: [], mosaics: [{ label: "Chapters", title: "Five Chapters", hidden: true, masonry: true, cols: 1, items: [{ video: "voyage-ch1.mp4", poster: "voyage-ch1.jpg", start: 125, label: "Chapter I · Geology", ratio: "1920 / 380", ar: 5.05 }, { video: "voyage-ch2.mp4", poster: "voyage-ch2.jpg", start: 180, label: "Chapter II · Desert Diamonds", ratio: "1920 / 380", ar: 5.05 }, { video: "voyage-ch3.mp4", poster: "voyage-ch3.jpg", start: 14, label: "Chapter III · River Diamonds", ratio: "1920 / 380", ar: 5.05 }, { video: "voyage-ch4.mp4", poster: "voyage-ch4.jpg", start: 14, label: "Chapter IV · Ice Diamonds", ratio: "1920 / 380", ar: 5.05 }, { video: "voyage-ch5.mp4", poster: "voyage-ch5.jpg", start: 62, label: "Chapter V · Cosmic Diamonds", ratio: "1920 / 380", ar: 5.05 }] }, { label: "Short Films", title: "Short Films", masonry: true, cols: 3, items: [{ video: "frieze-trailer-1.mp4", poster: "frieze-trailer-1.jpg", label: "Katabasis", ratio: "16 / 9", ar: 1.778 }, { video: "frieze-reel-1.mp4", poster: "frieze-reel-1.jpg", label: "Reel · Geology", ratio: "9 / 16", ar: 0.5625 }, { video: "frieze-trailer-3.mp4", poster: "frieze-trailer-3.jpg", label: "Desert Diamonds", ratio: "16 / 9", ar: 1.778 }, { video: "frieze-reel-2.mp4", poster: "frieze-reel-2.jpg", label: "Reel · Desert Diamonds", ratio: "9 / 16", ar: 0.5625 }, { video: "frieze-reel-3.mp4", poster: "frieze-reel-3.jpg", label: "Reel · River Diamonds", ratio: "9 / 16", ar: 0.5625 }, { video: "frieze-trailer-2.mp4", poster: "frieze-trailer-2.jpg", label: "Kimberlite", ratio: "16 / 9", ar: 1.778 }, { video: "frieze-trailer-4.mp4", poster: "frieze-trailer-4.jpg", label: "River Diamonds", ratio: "16 / 9", ar: 1.778 }, { video: "frieze-trailer-5.mp4", poster: "frieze-trailer-5.jpg", label: "Ice Diamonds", ratio: "16 / 9", ar: 1.778 }, { video: "frieze-reel-4.mp4", poster: "frieze-reel-4.jpg", label: "Reel · Ice Diamonds", ratio: "9 / 16", ar: 0.5625 }, { video: "frieze-trailer-6.mp4", poster: "frieze-trailer-6.jpg", label: "Cosmic Diamonds", ratio: "16 / 9", ar: 1.778 }, { video: "frieze-reel-5.mp4", poster: "frieze-reel-5.jpg", label: "Reel · Cosmic Diamonds", ratio: "9 / 16", ar: 0.5625 }] }, { label: "Installation", title: "Frieze Masters London", masonry: true, cols: 3, items: [{ src: "install-02-river.jpg", ar: 1.5 }, { src: "install-04-canyon.jpg", ar: 0.8 }, { src: "install-01-fire.jpg", ar: 0.922 }, { src: "install-03-forest.jpg", ar: 1.012 }, { src: "install-05-entrance.jpg", ar: 1.778 }, { src: "install-06-ice-room.jpg", ar: 0.727 }, { src: "install-07-falls.jpg", ar: 0.937 }] }, { label: "Advertising", title: "Advertising", free: true, items: [{ src: "frieze-ad-spread.jpg", row: 0, w: 0.635 }, { src: "frieze-ad-page.jpg", row: 0, w: 0.33 }] }, { label: "Press", title: "Press", masonry: true, cols: 3, items: [{ src: "press-01-art-newspaper.jpg", ar: 0.539 }, { src: "press-04-perfect.jpg", ar: 0.537 }, { src: "press-03-de-beers-group.jpg", ar: 0.641 }, { src: "press-02-only-natural-diamonds.jpg", ar: 0.983 }, { src: "press-05-india-art-fair-thumb.jpg", full: "press-05-india-art-fair.jpg", ar: 1.064 }, { src: "press-06-stirworld.jpg", ar: 1.397 }, { src: "press-07-platform.jpg", ar: 1.209 }, { src: "press-08-european-business.jpg", ar: 1.651 }, { src: "press-09-malay-mail.jpg", ar: 0.949 }, { src: "press-10-zawya.jpg", ar: 1.32 }, { src: "press-11-a-diamond-is-forever-india.jpg", ar: 1.437 }] }] },
-  { title: "Art Book on the Origins of Diamonds", subtitle: "Art Book & Notebook in a Slipcase", house: "De Beers", period: "2025", locations: "London · India · Shanghai · Los Angeles · New York", role: "Concept, Writing, Research & Creative Direction", text: "An art book conceived alongside the film installation, translating its visual and intellectual universe into a printed object. Bound in cloth with blind embossing and gold and silver foil, the book unfolds in chapters — geology, fluorescence, ice, river and desert diamonds — weaving science, myth and drawing. A companion notebook shares the slipcase.", tags: ["Art Book", "Writing", "Illustration"], banner: "book-03-ribbon.jpg", bannerPos: "center 48%", bannerHeight: "120px", mosaics: [{ label: "Book", title: "Book", masonry: true, cols: 3, items: [{ src: "book-01-slipcase.jpg", ar: 1.498 }, { src: "book-11-river.jpg", ar: 0.75 }, { src: "book-06-chapter.jpg", ar: 1.498 }, { src: "book-05-covers-detail.jpg", ar: 1.498 }, { src: "book-02-spine.jpg", ar: 1.498 }, { src: "book-04-covers.jpg", ar: 1.498 }, { src: "book-09-ice.jpg", ar: 0.75 }, { src: "book-03-ribbon.jpg", ar: 1.498 }, { src: "book-08-fluorescence.jpg", ar: 0.75 }, { src: "book-07-geology.jpg", ar: 0.75 }, { src: "book-10-myth.jpg", ar: 0.75 }] }, { label: "Illustrations", title: "Illustrations", masonry: true, cols: 4, items: [{ src: "visual-04.jpg", ar: 2.332 }, { src: "visual-12.jpg", ar: 0.567 }, { src: "visual-10.jpg", ar: 0.684 }, { src: "visual-14.jpg", ar: 3.347 }, { src: "visual-03.jpg", ar: 0.59 }, { src: "visual-11.jpg", ar: 0.636 }, { src: "visual-05.jpg", ar: 0.607 }, { src: "visual-01.jpg", ar: 0.779 }, { src: "visual-02.jpg", ar: 0.638 }, { src: "visual-09.jpg", ar: 0.809 }, { src: "visual-13.jpg", ar: 0.678 }, { src: "visual-07.jpg", ar: 1.64 }, { src: "visual-06.jpg", ar: 0.668 }, { src: "visual-08.jpg", ar: 1.284 }] }] },
+  { title: "Art Book on the Origins of Diamonds", subtitle: "Art Book & Notebook in a Slipcase", house: "De Beers", period: "2025", locations: "London · India · Shanghai · Los Angeles · New York", role: "Concept, Writing, Research & Creative Direction", text: "An art book conceived alongside the film installation, translating its visual and intellectual universe into a printed object. Bound in cloth with blind embossing and gold and silver foil, the book unfolds in chapters — geology, fluorescence, ice, river and desert diamonds — weaving science, myth and drawing. A companion notebook shares the slipcase.", tags: ["Art Book", "Writing", "Illustration"], banner: "book-03-ribbon.jpg", bannerPos: "center 48%", bannerHeight: "120px", mosaics: [{ label: "Book", title: "Book", masonry: true, cols: 3, items: [{ src: "book-01-slipcase.jpg", ar: 1.498 }, { src: "book-03-ribbon.jpg", ar: 1.498 }, { src: "book-05-covers-detail.jpg", ar: 1.498 }] }, { label: "Illustrations", title: "Illustrations", masonry: true, cols: 4, items: [{ src: "visual-04.jpg", ar: 2.332 }, { src: "visual-12.jpg", ar: 0.567 }, { src: "visual-10.jpg", ar: 0.684 }, { src: "visual-14.jpg", ar: 3.347 }, { src: "visual-03.jpg", ar: 0.59 }, { src: "visual-11.jpg", ar: 0.636 }, { src: "visual-05.jpg", ar: 0.607 }, { src: "visual-01.jpg", ar: 0.779 }, { src: "visual-02.jpg", ar: 0.638 }, { src: "visual-09.jpg", ar: 0.809 }, { src: "visual-13.jpg", ar: 0.678 }, { src: "visual-07.jpg", ar: 1.64 }, { src: "visual-06.jpg", ar: 0.668 }, { src: "visual-08.jpg", ar: 1.284 }] }] },
   { title: "ORIGIN Brand Identity", subtitle: "Ingredient Brand for Natural Diamonds", house: "De Beers", period: "2025–2026", locations: "London · USA", role: "Creative Direction & Content Production", text: "ORIGIN is De Beers Group's ingredient brand for natural diamonds, giving each stone a traceable identity from the ground it came from to its finished cut. Creative direction and content production across the brand book, the films, the campaign imagery and the digital experience that accompanies every diamond.", tags: ["Brand Identity", "Film", "Digital Experience"], mosaics: [{ label: "Brand Identity", title: "Brand Identity", masonry: true, cols: 4, items: [{ src: "origin-02-acacia.jpg", ar: 0.75 }, { src: "origin-11-dune.jpg", ar: 1 }, { video: "origin-antwerp.mp4", poster: "origin-poster-antwerp.jpg", label: "Antwerp Film", ratio: "16 / 9", ar: 1.778 }, { video: "origin-talking-gem.mp4", poster: "origin-poster-talking-gem.jpg", label: "Talking Gem", ratio: "16 / 9", ar: 1.778 }, { video: "origin-travelling.mp4", poster: "origin-poster-travelling.jpg", label: "Travelling", ratio: "16 / 9", ar: 1.778 }, { src: "origin-03-pear.webp", ar: 1 }, { video: "origin-mtm-a.mp4", poster: "origin-poster-mtm-a-2.jpg", start: 9.6, label: "Bespoke Series I", ratio: "4 / 5", ar: 0.8 }, { src: "origin-15-hands.jpg", ar: 0.75 }, { src: "origin-10-ice.jpg", ar: 1 }, { video: "origin-craftsmanship.mp4", poster: "origin-poster-craftsmanship.jpg", label: "Craftsmanship", ratio: "1 / 1", ar: 1 }, { src: "origin-04-app-botswana.webp", ar: 0.7335 }, { src: "origin-14-river.jpg", ar: 1 }, { video: "origin-sym-a.mp4", poster: "origin-poster-sym-a-t.jpg", start: 5.5, label: "Symmetry I", ratio: "4 / 5", ar: 0.8 }, { src: "origin-17-round.webp", ar: 1 }, { video: "origin-mtm-b.mp4", poster: "origin-poster-mtm-b-2.jpg", start: 9.6, label: "Bespoke Series II", ratio: "4 / 5", ar: 0.8 }, { src: "origin-01-valentine.jpg", ar: 0.6675 }, { src: "origin-16-rough.jpg", ar: 1 }, { video: "origin-sym-b.mp4", poster: "origin-poster-sym-b-t.jpg", start: 7, label: "Symmetry II", ratio: "4 / 5", ar: 0.8 }, { src: "origin-06-app-canada.webp", ar: 0.7335 }, { src: "origin-20-seabed.jpg", ar: 1 }, { video: "origin-mtm-c.mp4", poster: "origin-poster-mtm-c-2.jpg", start: 9.6, label: "Bespoke Series III", ratio: "4 / 5", ar: 0.8 }, { src: "origin-08-princess.webp", ar: 1 }, { video: "origin-sym-b-text.mp4", poster: "origin-poster-sym-b-text-t.jpg", start: 6, label: "Symmetry III", ratio: "4 / 5", ar: 0.8 }, { src: "origin-18-app-namibia.webp", ar: 0.7335 }, { src: "origin-12-rocks.jpg", ar: 1 }, { src: "origin-07-crystal.jpg", ar: 1 }, { src: "origin-05-radiant.webp", ar: 1 }, { src: "origin-19-app-south-africa.webp", ar: 0.7335 }, { src: "origin-13-sand.jpg", ar: 1 }, { src: "origin-09-rock.jpg", ar: 1 }, { src: "origin-logo.png", ar: 3.98 }] }], docs: [{ label: "Brand Book", url: "origin-brand-book-excerpts.pdf", last: true }, { label: "Book on Origin Diamonds", url: "origin-book.pdf", last: true }], banner: "banner-origin.jpg", bannerHeight: "120px", bannerPos: "center 45%", images: [] },
-  { title: "ORIGIN Christmas Campaign", subtitle: "Motion Design Campaign", house: "De Beers", period: "2025", locations: "Botswana · Namibia · South Africa · Canada · Sierra Leone", role: "Creative Direction & Motion Design", text: "A festive campaign for ORIGIN in which each piece of jewellery appears within the landscape where its diamond was born. Painted deserts, rivers, waterfalls and starry skies from Botswana, Namibia, South Africa, Canada and Sierra Leone come to life in motion, carrying the message of a diamond with a unique story.", mosaics: [{ label: "Campaign", title: "Christmas Campaign", masonry: true, cols: 2, items: [{ video: "xmas-anim.mp4", poster: "xmas-anim.jpg", label: "Animation", ratio: "1080 / 1482", ar: 0.729 }, { src: "xmas-botswana.jpg", ar: 0.728 }, { src: "xmas-namibia.jpg", ar: 0.728 }, { src: "xmas-south-africa.jpg", ar: 0.728 }, { src: "xmas-canada.jpg", ar: 0.728 }, { src: "xmas-sierra-leone.jpg", ar: 0.728 }] }], banner: "xmas-namibia.jpg", bannerHeight: "120px", bannerPos: "center 60%" },
+  { title: "ORIGIN Christmas Campaign", subtitle: "Motion Design Campaign", house: "De Beers", period: "2025", locations: "Botswana · Namibia · South Africa · Canada · Sierra Leone", role: "Creative Direction & Motion Design", text: "A festive campaign for ORIGIN in which each piece of jewellery appears within the landscape where its diamond was born. Painted deserts, rivers, waterfalls and starry skies from Botswana, Namibia, South Africa, Canada and Sierra Leone come to life in motion, carrying the message of a diamond with a unique story.", mosaics: [{ label: "Animations", title: "Animations", masonry: true, cols: 3, items: [{ video: "xmas-anim.mp4", poster: "xmas-anim.jpg", label: "Botswana", ratio: "1080 / 1482", ar: 0.729 }, { video: "xmas-anim-namibia.mp4", poster: "xmas-anim-namibia.jpg", label: "Namibia", ratio: "1080 / 1482", ar: 0.729 }, { video: "xmas-anim-south-africa.mp4", poster: "xmas-anim-south-africa.jpg", label: "South Africa", ratio: "1080 / 1482", ar: 0.729 }] }, { label: "Posters", title: "Posters", masonry: true, cols: 5, items: [{ src: "xmas-botswana.jpg", ar: 0.728 }, { src: "xmas-namibia.jpg", ar: 0.728 }, { src: "xmas-south-africa.jpg", ar: 0.728 }, { src: "xmas-canada.jpg", ar: 0.728 }, { src: "xmas-sierra-leone.jpg", ar: 0.728 }] }], banner: "xmas-namibia.jpg", bannerHeight: "120px", bannerPos: "center 60%" },
   { title: "Diamond Cutting & Polishing Films", subtitle: "Film Series", house: "De Beers", period: "2025", locations: "Antwerp · Botswana · India · Namibia · South Africa", role: "Creative Direction, Editing & Film", text: "A series of short films following the natural diamond from rough to polished stone, in the cutting and polishing centres where De Beers diamonds are transformed. Each film portrays a country, its landscapes and the hands of the craftspeople who reveal the light held within the stone.", tags: [], mosaics: [{ label: "Films", title: "Films", films: true, items: [{ video: "cp-antwerp.mp4", poster: "cp-antwerp.jpg", label: "Antwerp", ratio: "16 / 9", ar: 1.778 }, { video: "cp-botswana.mp4", poster: "cp-botswana.jpg", label: "Botswana", ratio: "16 / 9", ar: 1.778 }, { video: "cp-india.mp4", poster: "cp-india.jpg", label: "India", ratio: "16 / 9", ar: 1.778 }, { video: "cp-namibia.mp4", poster: "cp-namibia.jpg", label: "Namibia", ratio: "16 / 9", ar: 1.778 }, { video: "cp-south-africa.mp4", poster: "cp-south-africa.jpg", label: "South Africa", ratio: "16 / 9", ar: 1.778 }] }], banner: "banner-cutting.jpg", bannerHeight: "130px", bannerPos: "center 55%" },
   { title: "Mythological Labyrinth Metaverse", subtitle: "Open-World Narrative", house: "Cartier", period: "2022", locations: "Paris · Geneva", role: "Concept, Research & Narrative Direction", text: "An original narrative universe structured around interconnected realms and gardens — spaces dedicated to love, beauty, fertility, metamorphosis, craftsmanship, and initiation. At its core, the Labyrinth mirrors the act of jewellery creation itself: an ordering of the primordial into form, light, and symbol.", tags: ["Narrative Universe", "Mythology", "World-Building"], videos: [{ label: "Teaser", url: "https://www.youtube.com/watch?v=dldoGX0GERg" }], docs: [{ label: "Creative Direction", url: "labyrinth-creative-direction.pdf" }], mosaics: [{ label: "Illustrations", title: "Illustrations", free: true, items: [{ src: "lab-ill-boat.png", w: 0.6266, row: 0 }, { src: "lab-ill-facade.png", w: 0.3184, row: 0 }, { src: "lab-ill-goddess.png", w: 0.2463, row: 1 }, { src: "lab-ill-fertility.png", w: 0.2621, row: 1 }, { src: "lab-ill-airplane.png", w: 0.3816, row: 1 }, { src: "lab-ill-worlds.png", w: 0.4618, row: 2 }, { src: "lab-ill-basket.png", w: 0.4832, row: 2 }, { src: "lab-ill-palace.png", w: 0.5368, row: 3 }, { src: "lab-ill-crypt.png", w: 0.4082, row: 3 }, { src: "lab-ill-pagoda.png", w: 0.1540, row: 4 }, { src: "lab-ill-steps.png", w: 0.7910, row: 4 }] }], banner: "banner-labyrinth.jpg", bannerHeight: "120px", images: [] },
   { title: "The Panther Myth Film", subtitle: "Triptych Film", house: "Cartier", period: "2023", locations: "Marrakech", role: "Creative Direction, Research & Filmmaking", text: "A cinematic exploration of the panther as a mythological, cultural, and symbolic figure at the core of Cartier's imaginary. The film unfolds in three interrelated movements, tracing the panther across deep time and civilisations. The panther appears as goddess, predator, guide, alter ego, and creative force — never illustrated, always invoked.", tags: ["Film", "Mythology", "Triptych"], video: "https://www.youtube.com/watch?v=j68485v3Y74", images: [], mosaics: [{ label: "Performance", title: "Performance Capture", masonry: true, cols: 4, items: [{ src: "panther-01.jpg", ar: 1.811 }, { src: "panther-02.jpg", ar: 1.812 }, { src: "panther-03.jpg", ar: 1.806 }, { src: "panther-04.jpg", ar: 1.803 }, { src: "panther-05.jpg", ar: 1.791 }, { src: "panther-12.jpg", ar: 1.819 }, { src: "panther-06.jpg", ar: 1.801 }, { src: "panther-07.jpg", ar: 1.802 }, { src: "panther-08.jpg", ar: 1.793 }, { src: "panther-09.jpg", ar: 1.785 }, { src: "panther-10.jpg", ar: 1.791 }, { src: "panther-11.jpg", ar: 1.804 }] }], banner: "banner-panther.jpg", bannerHeight: "120px" },
@@ -2432,13 +2612,15 @@ function Profile() {
   );
 }
 
-function Book3D({ cover, coverRelief, coverFoil, coverBump, pages, ratio, cloth, edge, gildOnly }) {
+function Book3D({ cover, coverRelief, coverFoil, coverBump, pages, ratio, cloth, edge, gildOnly, foilMasks, group }) {
+  const tr = useT();
   const ref = React.useRef(null);
-  useEffect(() => { if (!window.THREE || !ref.current) return; const b = makeBook(ref.current, { cover, coverRelief, coverFoil, coverBump, pages, ratio, cloth, edge, gildOnly }); return () => b.dispose(); }, []);
-  return <div className="b3d" ref={ref} />;
+  useEffect(() => { if (!window.THREE || !ref.current) return; const b = makeBook(ref.current, { cover, coverRelief, coverFoil, coverBump, pages, ratio, cloth, edge, gildOnly, foilMasks, group, labels: { close: tr("Close"), prev: tr("Previous page"), next: tr("Next page") } }); return () => b.dispose(); }, []);
+  return <div className="b3d" ref={ref} role="button" aria-label={tr("Open the book")} />;
 }
 
 const NARROW_LEFT = { 'voyage-art-book.pdf': [21, 58] };
+const PDF_COVER = { 'voyage-art-book.pdf': 'vab-cover.jpg' };
 const KEEP_SPREADS = ['cartier-myths-2023.pdf'];
 function PdfViewer({ url }) {
   const tr = useT();
@@ -2496,6 +2678,7 @@ function PdfViewer({ url }) {
     <div ref={boxRef} style={{ flex: 1, minHeight: 0, overflowY: 'auto', padding: '40px 48px 56px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '28px' }}>
       {failed && <a href={url} target="_blank" rel="noopener noreferrer" style={{ fontFamily: "'Outfit',sans-serif", fontSize: '10.5px', letterSpacing: '2.5px', textTransform: 'uppercase', color: '#2c2622', borderBottom: '1px solid #2c2622', paddingBottom: '3px', textDecoration: 'none', marginTop: '40px' }}>{tr("Open the document")} →</a>}
       {!pages && !failed && <p style={{ fontFamily: "'Outfit',sans-serif", fontSize: '10px', letterSpacing: '3px', textTransform: 'uppercase', color: '#8a8078', marginTop: '40px' }}>Loading…</p>}
+      {pages && PDF_COVER[url] && <img src={PDF_COVER[url]} alt="" style={{ width: pages.w + 'px', maxWidth: '100%', height: 'auto', display: 'block', boxShadow: '0 10px 36px rgba(44,38,34,0.16)', flexShrink: 0 }} />}
       {pages && pages.views.map((v, i) => (
         <div key={i} data-i={i} style={{ width: pages.w + 'px', maxWidth: '100%', height: Math.round(pages.w * v.r) + 'px', background: '#fff', boxShadow: '0 10px 36px rgba(44,38,34,0.16)', flexShrink: 0 }} />
       ))}
@@ -3307,7 +3490,7 @@ function catMedia(cat) {
       ["origin-04-app-botswana.webp", "origin-06-app-canada.webp", "origin-18-app-namibia.webp", "origin-19-app-south-africa.webp"].forEach(src => S(4, { src, ar: 0.7335 }));
       [3, 5, 6, 10, 13, 14, 18, 23, 28, 33].forEach(n => S(5, { src: "obook-c" + String(n).padStart(2, "0") + ".jpg", ar: 0.707 }));
       ((p.mosaics || [])[0] || { items: [] }).items.filter(x => x.video).forEach(x => S(6, { still: true, video: x.video, poster: x.poster, ar: x.ar || 1.778 }));
-      S(7, { still: true, video: "xmas-anim.mp4", poster: "xmas-anim.jpg", ar: 0.729 }); S(7, { src: "origin-01-valentine.jpg", ar: 0.6675 }); ["xmas-botswana.jpg", "xmas-namibia.jpg", "xmas-south-africa.jpg", "xmas-canada.jpg", "xmas-sierra-leone.jpg"].forEach(src => S(7, { src, ar: 0.728 }));
+      S(7, { src: "origin-01-valentine.jpg", ar: 0.6675 }); ["xmas-anim", "xmas-anim-namibia", "xmas-anim-south-africa"].forEach(v => S(7, { still: true, video: v + ".mp4", poster: v + ".jpg", ar: 0.729 })); ["xmas-botswana.jpg", "xmas-namibia.jpg", "xmas-south-africa.jpg", "xmas-canada.jpg", "xmas-sierra-leone.jpg"].forEach(src => S(7, { src, ar: 0.728 }));
       return; }
     if (key === "@panther") { ["panther-x01.jpg:1.392", "panther-x02.jpg:1.744", "panther-x03.jpg:2.860", "panther-x04.jpg:1.662", "panther-x06.jpg:2.179", "panther-x07.jpg:2.900", "panther-x08.jpg:2.900", "panther-x10.jpg:1.864", "panther-x12.jpg:2.743"].forEach(x => { const [src, ar] = x.split(":"); out.push({ still: true, yt: true, video: p.video, poster: src, ar: +ar, cap }); }); return; }
     if (key === "@labx") { [1, 2, 3, 4, 5, 6, 7].forEach(n => out.push({ still: true, video: "lab-clip-" + n + ".mp4", poster: "lab-clip-" + n + ".jpg", ar: 1.778, cap })); return; }
@@ -3316,6 +3499,7 @@ function catMedia(cat) {
     if (key === "@images") { (p.images || []).forEach(src => out.push({ src, ar: AR_FIX[src] || 0.75, cap })); return; }
     const mz = (p.mosaics || []).find(m => m.label === key); if (!mz) return;
     mz.items.forEach(it => {
+      if (cat === "Installation" && /entrance/.test(it.src || "")) return;
       if (only === 'videos' && !it.video) return;
       if (it.video && cat === "Film" && /origin-antwerp|frieze-trailer-2/.test(it.video)) return;
       if (it.video && cat === "Film" && /frieze-reel/.test(it.video)) { out.push({ still: true, video: it.video, poster: it.poster, ar: it.ar, cap: cap + (it.label ? ' · ' + it.label : '') }); return; }
@@ -3345,7 +3529,7 @@ function filmSub(it) {
 }
 function hueOf(it) { const k = (it.poster || it.src || '').split('/').pop(); return HUE[k] !== undefined ? HUE[k] : 30; }
 const it0ar = row => row[0].ar || 1.5;
-function Collage({ items, onOpen, film, hero, minH, keep }) {
+function Collage({ items, onOpen, film, hero, minH, keep, split }) {
   const ref = React.useRef(null);
   const [W, setW] = useState(0);
   useEffect(() => { const f = () => ref.current && setW(ref.current.clientWidth); f(); window.addEventListener('resize', f); return () => window.removeEventListener('resize', f); }, []);
@@ -3364,9 +3548,11 @@ function Collage({ items, onOpen, film, hero, minH, keep }) {
     if (!hero && !keep) { pool.sort((a, b) => lumOf(a) - lumOf(b)); const ai = pool.findIndex(it => /cp-antwerp/.test(it.video || '')); if (ai > 0) pool.unshift(pool.splice(ai, 1)[0]); const ti = pool.findIndex(it => /vs-02\.jpg/.test(it.poster || '')); if (ti > 0) pool.unshift(pool.splice(ti, 1)[0]); }
     const hasShots = pool.some(it => it.shot && /voyage-ch/.test(it.video || '')); const feat = hasShots ? pool.filter(it => !it.shot) : []; pool = pool.filter(it => !feat.includes(it));
     const wides = keep ? [] : pool.filter(it => (it.ar || 1.5) > 3); pool = pool.filter(it => !wides.includes(it)); const base = rows.length;
-    pool.forEach(it => { const ar = (it.ar || 1.5) * (it.w || 1); row.push(it); acc += ar; if (nat(row, acc) <= TS[k % TS.length]) { rows.push(row); row = []; acc = 0; k++; } });
-    if (row.length) { const prev = rows[rows.length - 1]; if (prev && !(prev.length === 1 && (prev[0].ar || 1.5) > 3)) { prev.push(...row); } else { rows.push(row); } row = []; acc = 0; }
-    if (minH && !mobile) { const sa = r => r.reduce((x, it) => x + (it.ar || 1.5), 0); for (let g = 0; g < 12; g++) { const cut = r => { const tot = sa(r); let best = 1, bd = 1e9, a = 0; for (let c = 1; c < r.length; c++) { a += r[c - 1].ar || 1.5; const dd = Math.abs(2 * a - tot); if (dd < bd) { bd = dd; best = c; } } return [r.slice(0, best), r.slice(best)]; }; const i = rows.findIndex((r, j) => j >= base && r.length > 2 && nat(r, sa(r)) < minH && cut(r).every(q => nat(q, sa(q)) <= 600)); if (i < 0) break; rows.splice(i, 1, ...cut(rows[i])); } }
+    const sp = split && (mobile ? split.m : split.d), spOn = !!sp && sp.reduce((x, y) => x + y, 0) === pool.length;
+    if (spOn) { let i = 0; sp.forEach(n => { rows.push(pool.slice(i, i + n)); i += n; }); }
+    else { pool.forEach(it => { const ar = (it.ar || 1.5) * (it.w || 1); row.push(it); acc += ar; if (nat(row, acc) <= TS[k % TS.length]) { rows.push(row); row = []; acc = 0; k++; } });
+    if (row.length) { const prev = rows[rows.length - 1]; if (prev && !(prev.length === 1 && (prev[0].ar || 1.5) > 3)) { prev.push(...row); } else { rows.push(row); } row = []; acc = 0; } }
+    if (minH && !mobile && !spOn) { const sa = r => r.reduce((x, it) => x + (it.ar || 1.5), 0); for (let g = 0; g < 12; g++) { const cut = r => { const tot = sa(r); let best = 1, bd = 1e9, a = 0; for (let c = 1; c < r.length; c++) { a += r[c - 1].ar || 1.5; const dd = Math.abs(2 * a - tot); if (dd < bd) { bd = dd; best = c; } } return [r.slice(0, best), r.slice(best)]; }; const i = rows.findIndex((r, j) => j >= base && r.length > 2 && nat(r, sa(r)) < minH && cut(r).every(q => nat(q, sa(q)) <= 600)); if (i < 0) break; rows.splice(i, 1, ...cut(rows[i])); } }
     if (feat.length) { const tall = feat.filter(it => (it.ar || 1.5) < 1).sort((a, b) => lumOf(a) - lumOf(b)), flat = feat.filter(it => (it.ar || 1.5) >= 1).sort((a, b) => lumOf(a) - lumOf(b)); const frows = []; let flip = 0; if (mobile) { const tt = tall.splice(0), ff = flat.splice(0); while (tt.length || ff.length) { if (ff.length) frows.push([ff.shift()]); if (tt.length) frows.push(tt.splice(0, tt.length === 3 ? 3 : 2)); } } while (tall.length || flat.length) { const g = flip % 2 === 0 ? [tall.shift(), flat.shift()] : [flat.shift(), tall.shift()]; const gg = g.filter(Boolean); if (gg.length === 1 && frows.length) frows[frows.length - 1].push(gg[0]); else if (gg.length) frows.push(gg); flip++; } const norm = rows.splice(base); const avg = r => r.reduce((x, it) => x + lumOf(it), 0) / r.length; const out = norm.slice(); frows.sort((a, b) => avg(a) - avg(b)).forEach(fr => { const v = avg(fr); let at = out.findIndex(r => avg(r) > v); if (at < 0) at = out.length; if (at > 0 && out[at - 1] && out[at - 1].some(x => !x.shot)) at = Math.min(out.length, at + 1); out.splice(at, 0, fr); }); rows.push(...out); }
     if (wides.length) { const norm = rows.splice(base); const out = []; const m = Math.max(wides.length, norm.length); for (let i = 0; i < m; i++) { if (wides[i]) out.push([wides[i]]); if (norm[i]) out.push(norm[i]); } rows.push(...out); }
   }
@@ -3419,7 +3605,7 @@ function Collage({ items, onOpen, film, hero, minH, keep }) {
   );
 }
 
-const ORD_KEYS = { va: ['visual-05','visual-06','visual-09','visual-11','visual-07','visual-08','visual-14','visual-12','visual-10','visual-13','visual-04','visual-03','visual-02','visual-01'], 2: ['xmas-south-africa','origin-02-acacia','origin-01-valentine','origin-18-app-namibia','origin-bb-01','origin-14-river','origin-15-hands','origin-11-dune','origin-16-rough','origin-12-rocks','origin-bb-11','origin-brochure-09','origin-br-rough','origin-bb-41','origin-bb-75'], 6: ['talking-gem','mtm-a','antwerp','craftsmanship','sym-a','travelling','mtm-b','mtm-c','sym-b-text','sym-b'] };
+const ORD_KEYS = { 7: ['origin-01-valentine','xmas-anim.mp4','xmas-anim-namibia','xmas-anim-south-africa','xmas-botswana','xmas-namibia','xmas-south-africa','xmas-canada','xmas-sierra-leone'], va: ['visual-05','visual-06','visual-09','visual-11','visual-07','visual-08','visual-14','visual-12','visual-10','visual-13','visual-04','visual-03','visual-02','visual-01'], 2: ['xmas-south-africa','origin-02-acacia','origin-01-valentine','origin-18-app-namibia','origin-bb-01','origin-14-river','origin-15-hands','origin-11-dune','origin-16-rough','origin-12-rocks','origin-bb-11','origin-brochure-09','origin-br-rough','origin-bb-41','origin-bb-75'], 6: ['talking-gem','mtm-a','antwerp','craftsmanship','sym-a','travelling','mtm-b','mtm-c','sym-b-text','sym-b'] };
 const SIZE_KEYS = { va: { 'visual-05': 2, 'visual-06': 2, 'visual-09': 2, 'visual-04': 2, 'visual-03': 2 }, 6: { 'talking-gem': 2, 'mtm-a': 2, 'craftsmanship': 2, 'mtm-c': 2 } };
 const withSize = (its, map) => its.map(it => { const n = (it.src || it.video || it.poster || ''); const k = Object.keys(map || {}).find(k => n.includes(k)); return k ? { ...it, w: map[k] } : it; });
 const byKeys = (its, keys) => { const ix = it => { const n = (it.src || it.video || it.poster || ''); const i = keys.findIndex(k => n.includes(k)); return i < 0 ? 99 : i; }; const r = its.map((it, j) => [it, j]); r.sort((a, b) => ix(a[0]) - ix(b[0]) || a[1] - b[1]); return r.map(x => x[0]); };
@@ -3454,8 +3640,8 @@ function CategoryPage({ cat, onCat }) {
         ? <div style={fa(r, 2)}>{[["Art Books", /^book-/], ["Brand Publications", /^obook-/], ["Illustration", /^lab-ill-/], ["Visual Art", /^visual-/]].map(([h, re]) => { const its = items.filter(it => re.test(it.src || it.poster || "")); return its.length ? (
             <section key={h} className="cat-sec">
               <div className="cat-sec-h"><h3>{tr(h)}</h3></div>
-              {h === "Art Books" ? <><p className="bp-t">Voyage through the Diamond Realm · <em>{tr("The Art Book")}</em></p><div className="bp-wrap"><Book3D cover="vab-cover.jpg" coverRelief="vab-cover-relief.jpg" coverFoil="vab-cover-foil.png" coverBump={0.012} cloth={0x7a654e} edge="silver" gildOnly ratio={496.063 / 311.811} pages={[{s:"vab-001.jpg"}, {s:"vab-002.jpg",u:[0,.5]}, {s:"vab-002.jpg",u:[.5,1],ag:1}, {s:"vab-004.jpg",u:[0,.5]}, {s:"vab-004.jpg",u:[.5,1]}, {s:"vab-005.jpg",u:[0,.53302]}, {s:"vab-005.jpg",u:[.53302,1],c:1}, {s:"vab-006.jpg",u:[0,.46698],c:1}, {s:"vab-006.jpg",u:[.46698,1],ag:1}, {s:"vab-007.jpg",u:[0,.5],ag:1}, {s:"vab-007.jpg",u:[.5,1]}, {s:"vab-008.jpg",u:[0,.5]}, {s:"vab-008.jpg",u:[.5,1]}, {s:"vab-010.jpg",u:[0,.5]}, {s:"vab-010.jpg",u:[.5,1]}, {s:"vab-011.jpg",u:[0,.5]}, {s:"vab-011.jpg",u:[.5,1],ag:1}, {s:"vab-012.jpg",u:[0,.53302],ag:1}, {s:"vab-012.jpg",u:[.53302,1],c:1}, {s:"vab-013.jpg",u:[0,.46698],c:1}, {s:"vab-013.jpg",u:[.46698,1]}, {s:"vab-014.jpg",u:[0,.5]}, {s:"vab-014.jpg",u:[.5,1]}, {s:"vab-015.jpg",u:[0,.5]}, {s:"vab-015.jpg",u:[.5,1],ag:1}, {s:"vab-016.jpg",u:[0,.5],ag:1}, {s:"vab-016.jpg",u:[.5,1]}, {s:"vab-017.jpg",u:[0,.5]}, {s:"vab-017.jpg",u:[.5,1],ag:1}, {s:"vab-020.jpg",u:[0,.53302]}, {s:"vab-020.jpg",u:[.53302,1],c:1}, {s:"vab-021.jpg",u:[0,.46698],c:1}, {s:"vab-021.jpg",u:[.46698,1],ag:1}, {s:"vab-022.jpg",u:[0,.5],ag:1}, {s:"vab-022.jpg",u:[.5,1]}, {s:"vab-023.jpg",u:[0,.5]}, {s:"vab-023.jpg",u:[.5,1]}, {s:"vab-026.jpg",u:[0,.5]}, {s:"vab-026.jpg",u:[.5,1],ag:1}, {s:"vab-027.jpg",u:[0,.53302],ag:1}, {s:"vab-027.jpg",u:[.53302,1],c:1}, {s:"vab-028.jpg",u:[0,.46698],c:1}, {s:"vab-028.jpg",u:[.46698,1]}, {s:"vab-029.jpg",u:[0,.5]}, {s:"vab-029.jpg",u:[.5,1]}, {s:"vab-030.jpg",u:[0,.5]}, {s:"vab-030.jpg",u:[.5,1],ag:1}, {s:"vab-031.jpg",u:[0,.5],ag:1}, {s:"vab-031.jpg",u:[.5,1]}, {s:"vab-032.jpg",u:[0,.5]}, {s:"vab-032.jpg",u:[.5,1],ag:1}, {s:"vab-035.jpg",u:[0,.53302]}, {s:"vab-035.jpg",u:[.53302,1],c:1}, {s:"vab-036.jpg",u:[0,.46698],c:1}, {s:"vab-036.jpg",u:[.46698,1],ag:1}, {s:"vab-037.jpg",u:[0,.5],ag:1}, {s:"vab-037.jpg",u:[.5,1]}, {s:"vab-038.jpg",u:[0,.5]}, {s:"vab-038.jpg",u:[.5,1]}, {s:"vab-041.jpg",u:[0,.5]}, {s:"vab-041.jpg",u:[.5,1],ag:1}, {s:"vab-042.jpg",u:[0,.53302],ag:1}, {s:"vab-042.jpg",u:[.53302,1],c:1}, {s:"vab-043.jpg",u:[0,.46698],c:1}, {s:"vab-043.jpg",u:[.46698,1]}, {s:"vab-044.jpg",u:[0,.5]}, {s:"vab-044.jpg",u:[.5,1]}, {s:"vab-045.jpg",u:[0,.5]}, {s:"vab-045.jpg",u:[.5,1],ag:1}, {s:"vab-049.jpg",u:[0,.5]}, {s:"vab-049.jpg",u:[.5,1]}, {s:"vab-054.jpg",u:[0,.5]}, {s:"vab-054.jpg",u:[.5,1]}, {s:"vab-056.jpg",u:[0,.5]}, {s:"vab-056.jpg",u:[.5,1]}, {s:"vab-057.jpg",u:[0,.53302]}, {s:"vab-057.jpg",u:[.53302,1],c:1}, {s:"vab-058.jpg",u:[0,.46698],c:1}, {s:"vab-058.jpg",u:[.46698,1]}, {s:"vab-061.jpg",u:[0,.5]}, {s:"vab-061.jpg",u:[.5,1]}, {s:"vab-062.jpg",u:[0,.5]}, {s:"vab-062.jpg",u:[.5,1],ag:1}, {s:"vab-064.jpg",u:[0,.5]}, {s:"vab-064.jpg",u:[.5,1]}, {s:"vab-065.jpg",u:[0,.53302]}, {s:"vab-065.jpg",u:[.53302,1],c:1}, {s:"vab-066.jpg",u:[0,.46698],c:1}, {s:"vab-066.jpg",u:[.46698,1],ag:1}, {s:"vab-067.jpg",u:[0,.5],ag:1}, {s:"vab-067.jpg",u:[.5,1]}, {s:"vab-070.jpg",u:[0,.5]}, {s:"vab-070.jpg",u:[.5,1]}, {s:"vab-071.jpg",u:[0,.5]}, {s:"vab-071.jpg",u:[.5,1],ag:1}, {s:"vab-072.jpg",u:[0,.53302],ag:1}, {s:"vab-072.jpg",u:[.53302,1],c:1}, {s:"vab-073.jpg",u:[0,.46698],c:1}, {s:"vab-073.jpg",u:[.46698,1]}, {s:"vab-075.jpg",u:[0,.5]}, {s:"vab-075.jpg",u:[.5,1],ag:1}, {s:"vab-076.jpg",u:[0,.5],ag:1}, {s:"vab-076.jpg",u:[.5,1]}, {s:"vab-077.jpg"}]} /><div className="bp-pdf"><PdfViewer url="voyage-art-book.pdf" /></div></div><div className="catwall"><Collage items={its} onOpen={open} film /></div></> : h === "Illustration" ? <div className="catwall"><Collage items={its.map(it => { const k = (it.src.match(/lab-ill-(\w+)/) || [])[1]; return k ? { ...it, src: "lab-paper-" + k + ".jpg", full: "lab-paper-" + k + ".jpg", ar: LABPAPER[k] } : it; })} onOpen={open} film /></div> : h === "Brand Publications"
-                ? <><p className="bp-t">ORIGIN <i>by</i> De Beers Group · <em>{tr("The Book")}</em></p><div className="bp-wrap"><Book3D cover="obook-p00.jpg" pages={its.map(it => it.src).sort()} /><div className="bp-pdf"><PdfViewer url="origin-book.pdf" /></div></div><p className="bp-t" style={{ marginTop: 56 }}>ORIGIN <i>by</i> De Beers Group · <em>{tr("The Art Notebook")}</em></p><div className="bp-wrap"><Book3D cover="anb-001.jpg" cloth={0xa98b66} ratio={510.236 / 325.984} pages={["anb-002.jpg", "anb-003.jpg", "anb-004.jpg", "anb-015.jpg", "anb-016.jpg", "anb-017.jpg", "anb-018.jpg", "anb-035.jpg", "anb-036.jpg", "anb-049.jpg", "anb-050.jpg", "anb-067.jpg", "anb-068.jpg", "anb-079.jpg", "anb-080.jpg", "anb-081.jpg", "anb-082.jpg", "anb-099.jpg", "anb-100.jpg", "anb-131.jpg", "anb-132.jpg", "anb-143.jpg", "anb-144.jpg", "anb-146.jpg"]} /><div className="bp-pdf"><PdfViewer url="origin-notebook.pdf" /></div></div></>
+              {h === "Art Books" ? <><p className="bp-t">Voyage through the Diamond Realm · <em>{tr("The Art Book")}</em></p><div className="bp-wrap"><Book3D cover="vab-cover.jpg" coverRelief="vab-cover-relief.jpg" coverFoil="vab-cover-foil.png" coverBump={0.012} cloth={0x7a654e} edge="silver" gildOnly foilMasks group="ed" ratio={496.063 / 311.811} pages={[{s:"vab-001.jpg"}, {s:"vab-002.jpg",u:[0,.5]}, {s:"vab-002.jpg",u:[.5,1],ag:1}, {s:"vab-004.jpg",u:[0,.5]}, {s:"vab-004.jpg",u:[.5,1]}, {s:"vab-005.jpg",u:[0,.53302]}, {s:"vab-005.jpg",u:[.53302,1],c:1}, {s:"vab-006.jpg",u:[0,.46698],c:1}, {s:"vab-006.jpg",u:[.46698,1],ag:1}, {s:"vab-007.jpg",u:[0,.5],ag:1}, {s:"vab-007.jpg",u:[.5,1]}, {s:"vab-008.jpg",u:[0,.5]}, {s:"vab-008.jpg",u:[.5,1]}, {s:"vab-010.jpg",u:[0,.5]}, {s:"vab-010.jpg",u:[.5,1]}, {s:"vab-011.jpg",u:[0,.5]}, {s:"vab-011.jpg",u:[.5,1],ag:1}, {s:"vab-012.jpg",u:[0,.53302],ag:1}, {s:"vab-012.jpg",u:[.53302,1],c:1}, {s:"vab-013.jpg",u:[0,.46698],c:1}, {s:"vab-013.jpg",u:[.46698,1]}, {s:"vab-014.jpg",u:[0,.5]}, {s:"vab-014.jpg",u:[.5,1]}, {s:"vab-015.jpg",u:[0,.5]}, {s:"vab-015.jpg",u:[.5,1],ag:1}, {s:"vab-016.jpg",u:[0,.5],ag:1}, {s:"vab-016.jpg",u:[.5,1]}, {s:"vab-017.jpg",u:[0,.5]}, {s:"vab-017.jpg",u:[.5,1],ag:1}, {s:"vab-020.jpg",u:[0,.53302]}, {s:"vab-020.jpg",u:[.53302,1],c:1}, {s:"vab-021.jpg",u:[0,.46698],c:1}, {s:"vab-021.jpg",u:[.46698,1],ag:1}, {s:"vab-022.jpg",u:[0,.5],ag:1}, {s:"vab-022.jpg",u:[.5,1]}, {s:"vab-023.jpg",u:[0,.5]}, {s:"vab-023.jpg",u:[.5,1]}, {s:"vab-026.jpg",u:[0,.5]}, {s:"vab-026.jpg",u:[.5,1],ag:1}, {s:"vab-027.jpg",u:[0,.53302],ag:1}, {s:"vab-027.jpg",u:[.53302,1],c:1}, {s:"vab-028.jpg",u:[0,.46698],c:1}, {s:"vab-028.jpg",u:[.46698,1]}, {s:"vab-029.jpg",u:[0,.5]}, {s:"vab-029.jpg",u:[.5,1]}, {s:"vab-030.jpg",u:[0,.5]}, {s:"vab-030.jpg",u:[.5,1],ag:1}, {s:"vab-031.jpg",u:[0,.5],ag:1}, {s:"vab-031.jpg",u:[.5,1]}, {s:"vab-032.jpg",u:[0,.5]}, {s:"vab-032.jpg",u:[.5,1],ag:2}, {s:"vab-035.jpg",u:[0,.53302]}, {s:"vab-035.jpg",u:[.53302,1],c:1}, {s:"vab-036.jpg",u:[0,.46698],c:1}, {s:"vab-036.jpg",u:[.46698,1],ag:2}, {s:"vab-037.jpg",u:[0,.5],ag:2}, {s:"vab-037.jpg",u:[.5,1]}, {s:"vab-038.jpg",u:[0,.5]}, {s:"vab-038.jpg",u:[.5,1]}, {s:"vab-041.jpg",u:[0,.5]}, {s:"vab-041.jpg",u:[.5,1],ag:2}, {s:"vab-042.jpg",u:[0,.53302],ag:2}, {s:"vab-042.jpg",u:[.53302,1],c:1}, {s:"vab-043.jpg",u:[0,.46698],c:1}, {s:"vab-043.jpg",u:[.46698,1]}, {s:"vab-044.jpg",u:[0,.5]}, {s:"vab-044.jpg",u:[.5,1]}, {s:"vab-045.jpg",u:[0,.5]}, {s:"vab-045.jpg",u:[.5,1],ag:2}, {s:"vab-049.jpg",u:[0,.5]}, {s:"vab-049.jpg",u:[.5,1]}, {s:"vab-054.jpg",u:[0,.5]}, {s:"vab-054.jpg",u:[.5,1]}, {s:"vab-056.jpg",u:[0,.5]}, {s:"vab-056.jpg",u:[.5,1]}, {s:"vab-057.jpg",u:[0,.53302]}, {s:"vab-057.jpg",u:[.53302,1],c:1}, {s:"vab-058.jpg",u:[0,.46698],c:1}, {s:"vab-058.jpg",u:[.46698,1]}, {s:"vab-061.jpg",u:[0,.5]}, {s:"vab-061.jpg",u:[.5,1]}, {s:"vab-062.jpg",u:[0,.5]}, {s:"vab-062.jpg",u:[.5,1],ag:1}, {s:"vab-064.jpg",u:[0,.5]}, {s:"vab-064.jpg",u:[.5,1]}, {s:"vab-065.jpg",u:[0,.53302]}, {s:"vab-065.jpg",u:[.53302,1],c:1}, {s:"vab-066.jpg",u:[0,.46698],c:1}, {s:"vab-066.jpg",u:[.46698,1],ag:1}, {s:"vab-067.jpg",u:[0,.5],ag:1}, {s:"vab-067.jpg",u:[.5,1]}, {s:"vab-070.jpg",u:[0,.5]}, {s:"vab-070.jpg",u:[.5,1]}, {s:"vab-071.jpg",u:[0,.5]}, {s:"vab-071.jpg",u:[.5,1],ag:1}, {s:"vab-072.jpg",u:[0,.53302],ag:1}, {s:"vab-072.jpg",u:[.53302,1],c:1}, {s:"vab-073.jpg",u:[0,.46698],c:1}, {s:"vab-073.jpg",u:[.46698,1]}, {s:"vab-075.jpg",u:[0,.5]}, {s:"vab-075.jpg",u:[.5,1],ag:1}, {s:"vab-076.jpg",u:[0,.5],ag:1}, {s:"vab-076.jpg",u:[.5,1]}, {s:"vab-077.jpg"}]} /><div className="bp-pdf"><PdfViewer url="voyage-art-book.pdf" /></div></div><div className="catwall"><Collage items={its} onOpen={open} film keep /></div></> : h === "Illustration" ? <div className="catwall"><Collage items={its.map(it => { const k = (it.src.match(/lab-ill-(\w+)/) || [])[1]; return k ? { ...it, src: "lab-paper-" + k + ".jpg", full: "lab-paper-" + k + ".jpg", ar: LABPAPER[k] } : it; })} onOpen={open} film /></div> : h === "Brand Publications"
+                ? <><p className="bp-t">ORIGIN <i>by</i> De Beers Group · <em>{tr("The Book")}</em></p><div className="bp-wrap"><Book3D group="ed" cover="obook-p00.jpg" pages={its.map(it => it.src).sort()} /><div className="bp-pdf"><PdfViewer url="origin-book.pdf" /></div></div><p className="bp-t" style={{ marginTop: 56 }}>ORIGIN <i>by</i> De Beers Group · <em>{tr("The Art Notebook")}</em></p><div className="bp-wrap"><Book3D group="ed" cover="anb-001.jpg" cloth={0xa98b66} ratio={510.236 / 325.984} pages={["anb-002.jpg", "anb-003.jpg", "anb-004.jpg", "anb-015.jpg", "anb-016.jpg", "anb-017.jpg", "anb-018.jpg", "anb-035.jpg", "anb-036.jpg", "anb-049.jpg", "anb-050.jpg", "anb-067.jpg", "anb-068.jpg", "anb-079.jpg", "anb-080.jpg", "anb-081.jpg", "anb-082.jpg", "anb-099.jpg", "anb-100.jpg", "anb-131.jpg", "anb-132.jpg", "anb-143.jpg", "anb-144.jpg", "anb-146.jpg"]} /><div className="bp-pdf"><PdfViewer url="origin-notebook.pdf" /></div></div></>
                 : <div className="catwall"><Collage items={h === "Visual Art" ? withSize(byKeys(its, ORD_KEYS.va), SIZE_KEYS.va) : its} onOpen={open} film keep={h === "Visual Art"} minH={h === "Visual Art" ? 270 : undefined} /></div>}
             </section>) : null; })}</div>
         : cat === "Brand Identity"
@@ -3467,10 +3653,10 @@ function CategoryPage({ cat, onCat }) {
               <p className="bi-d">{tr(d)}</p>
               {n === 5
                 ? <div className="bi-books">
-                    <div><p className="bp-t">ORIGIN <i>by</i> De Beers Group · <em>{tr("The Book")}</em></p><Book3D cover="obook-p00.jpg" pages={Array.from({ length: 41 }, (_, i) => "obook-p" + String(i + 1).padStart(2, "0") + ".jpg")} /></div>
-                    <div><p className="bp-t">ORIGIN <i>by</i> De Beers Group · <em>{tr("The Art Notebook")}</em></p><Book3D cover="anb-001.jpg" cloth={0xa98b66} ratio={510.236 / 325.984} pages={["anb-002.jpg", "anb-003.jpg", "anb-004.jpg", "anb-015.jpg", "anb-016.jpg", "anb-017.jpg", "anb-018.jpg", "anb-035.jpg", "anb-036.jpg", "anb-049.jpg", "anb-050.jpg", "anb-067.jpg", "anb-068.jpg", "anb-079.jpg", "anb-080.jpg", "anb-081.jpg", "anb-082.jpg", "anb-099.jpg", "anb-100.jpg", "anb-131.jpg", "anb-132.jpg", "anb-143.jpg", "anb-144.jpg", "anb-146.jpg"]} /></div>
+                    <div><p className="bp-t">ORIGIN <i>by</i> De Beers Group · <em>{tr("The Book")}</em></p><Book3D group="bi" cover="obook-p00.jpg" pages={Array.from({ length: 41 }, (_, i) => "obook-p" + String(i + 1).padStart(2, "0") + ".jpg")} /></div>
+                    <div><p className="bp-t">ORIGIN <i>by</i> De Beers Group · <em>{tr("The Art Notebook")}</em></p><Book3D group="bi" cover="anb-001.jpg" cloth={0xa98b66} ratio={510.236 / 325.984} pages={["anb-002.jpg", "anb-003.jpg", "anb-004.jpg", "anb-015.jpg", "anb-016.jpg", "anb-017.jpg", "anb-018.jpg", "anb-035.jpg", "anb-036.jpg", "anb-049.jpg", "anb-050.jpg", "anb-067.jpg", "anb-068.jpg", "anb-079.jpg", "anb-080.jpg", "anb-081.jpg", "anb-082.jpg", "anb-099.jpg", "anb-100.jpg", "anb-131.jpg", "anb-132.jpg", "anb-143.jpg", "anb-144.jpg", "anb-146.jpg"]} /></div>
                   </div>
-                : <div className="catwall"><Collage items={ORD_KEYS[n] ? withSize(byKeys(its, ORD_KEYS[n]), SIZE_KEYS[n]) : its} onOpen={open} film keep={!!ORD_KEYS[n]} minH={270} /></div>}
+                : <div className="catwall"><Collage items={ORD_KEYS[n] ? withSize(byKeys(its, ORD_KEYS[n]), SIZE_KEYS[n]) : its} onOpen={open} film keep={!!ORD_KEYS[n]} minH={270} split={n === 7 ? { d: [4, 5], m: [3, 3, 3] } : undefined} /></div>}
             </section>) : null; })}
           </div>
         : cat === "Digital Worlds"
@@ -3479,7 +3665,7 @@ function CategoryPage({ cat, onCat }) {
               <div className="cat-sec-h"><h3>{tr(h)}</h3></div>
               <div className="catwall"><Collage items={its} onOpen={open} film /></div>
             </section>) : null; })}</div>
-        : <div className="catwall" style={fa(r, 2)}><Collage key={cat} items={shown} onOpen={open} /></div>}
+        : <div className="catwall" style={fa(r, 2)}><Collage key={cat} items={shown} onOpen={open} film keep split={{ d: [3, 3], m: [2, 2, 2] }} /></div>}
       {vid && <VideoModal url={vid.video} ratio={vid.yt ? '16 / 9' : (vid.ar < 1 ? '9 / 16' : '16 / 9')} label={vid.cap} onClose={() => setVid(null)} />}
       {gal !== null && <Gallery images={imgs.map(i => i.full || i.src)} label={tr(cat)} start={gal} onClose={() => setGal(null)} />}
     </div>
