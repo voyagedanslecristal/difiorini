@@ -46,11 +46,14 @@
     @media (hover:none){ .wcard.inview::after{opacity:.85;animation-play-state:running;} }
     @keyframes grainShift{0%{background-position:0 0}20%{background-position:-37px 21px}40%{background-position:52px -44px}60%{background-position:-18px 63px}80%{background-position:71px 12px}100%{background-position:0 0}}
     body.art-open .wgrow{z-index:10000;}
+    h1,h2,h3,h4,figcaption,blockquote{text-wrap:balance;}
+    p,li{text-wrap:pretty;}
 .abody{padding:48px 15% 56px!important;}
+.abody .atitle{margin-left:-14%!important;margin-right:-14%!important;}
 .abody .alead{width:142.86%!important;max-width:none!important;margin-left:-21.43%!important;margin-right:-21.43%!important;}
 .abody .afig{margin-left:-21.43%!important;margin-right:-21.43%!important;}
 .abody .afig figcaption{margin-left:15%!important;margin-right:15%!important;}
-@media (max-width:760px){ .abody{padding:32px 22px 44px!important;} .abody .alead{width:calc(100% + 44px)!important;margin-left:-22px!important;margin-right:-22px!important;} .abody .afig{margin-left:-22px!important;margin-right:-22px!important;} .abody .afig figcaption{margin-left:22px!important;margin-right:22px!important;} }
+@media (max-width:760px){ .abody{padding:32px 22px 44px!important;} .abody .atitle{margin-left:0!important;margin-right:0!important;} .abody .alead{width:calc(100% + 44px)!important;margin-left:-22px!important;margin-right:-22px!important;} .abody .afig{margin-left:-22px!important;margin-right:-22px!important;} .abody .afig figcaption{margin-left:22px!important;margin-right:22px!important;} }
 .wcopy i{display:none;font-style:normal;font-family:'Outfit',sans-serif;font-size:9px;letter-spacing:2.4px;text-transform:uppercase;color:#2c2622;line-height:1;}
 .wcopy.ok i{display:inline;}
 .wcopy:hover{opacity:1!important;}
@@ -2802,8 +2805,7 @@ function ArticleModal({ article, onClose }) {
         </div>
         {article.pdf ? <PdfViewer url={article.pdf} /> :
         <div className="abody" style={{ flex: 1, overflowY: 'auto', padding: '48px 56px' }}>
-          <p style={{ fontFamily: "'Outfit',sans-serif", fontSize: '10px', letterSpacing: '3px', textTransform: 'uppercase', color: '#8a8077', margin: '0 0 24px', textAlign: 'center' }}>{tr(article.period)}</p>
-          <h2 style={{ fontFamily: "'EB Garamond',serif", fontSize: '34px', fontWeight: 400, color: '#2c2622', margin: '0 0 40px', lineHeight: 1.25, textAlign: 'center' }}>{tr(article.title).replace(/\s+—\s+/g, ", ")}</h2>
+          <h2 className="atitle" style={{ fontFamily: "'EB Garamond',serif", fontSize: (L => L > 112 ? '26px' : L > 92 ? '29px' : '34px')(tr(article.title).length), fontWeight: 400, color: '#2c2622', margin: '0 0 40px', lineHeight: 1.25, textAlign: 'center', textWrap: 'balance' }}>{tr(article.title).replace(/\s+—\s+/g, ", ")}</h2>
           {article.url && <a href={article.url} target="_blank" rel="noopener noreferrer" style={{ display: 'table', margin: '0 auto 36px', fontFamily: "'Outfit',sans-serif", fontSize: '10.5px', letterSpacing: '2.5px', textTransform: 'uppercase', color: '#2c2622', textDecoration: 'none', borderBottom: '1px solid #2c2622', paddingBottom: '3px', fontWeight: 450 }}>{tr("Read the article on")} {article.publication} →</a>}
           {article.image && (article.anim
             ? <video className="alead" src={article.anim} poster={article.image} muted loop playsInline autoPlay preload="auto" ref={v => { if (v) v.playbackRate = 0.35; }} onLoadedData={e => { e.currentTarget.playbackRate = 0.35; }} style={{ display: 'block', width: '100%', height: 'auto', margin: '0 0 40px' }} />
