@@ -552,7 +552,7 @@
     .kw-sector{padding:36px 0 20px;border-top:.5px solid rgba(203,183,145,.28);} .kw-sector:first-child{border-top:0;padding-top:0;}
     .kw-sec-t{font-family:'Outfit',sans-serif;font-size:9.5px;font-weight:400;letter-spacing:.26em;text-transform:uppercase;color:#cbb791;text-align:center;margin:0 0 24px;white-space:nowrap;}
     .kw-logos{display:grid;grid-template-columns:repeat(4,1fr);align-items:center;gap:10px 34px;}
-    @media (min-width:901px){ .kw-sector:has(.kw-logos > span:nth-child(2):last-child) .kw-logos{grid-template-columns:repeat(2,1fr);width:50%;margin:0 auto;} }
+    @media (min-width:901px){ .kw-logos{max-width:760px;margin:0 auto;gap:10px 18px;} .kw-sector:has(.kw-logos > span:nth-child(2):last-child) .kw-logos{grid-template-columns:repeat(2,1fr);max-width:380px;margin:0 auto;} }
     .kw-logos span{height:92px;display:flex;align-items:center;justify-content:center;}
     .kw-logos img{width:auto;max-width:92%;object-fit:contain;filter:grayscale(1) brightness(0) invert(.93) sepia(.18);opacity:.9;transition:opacity .6s,transform .6s;} .kw-logos span:hover img{opacity:1;transform:scale(1.04);}
     .kw-fam+.kw-fam{margin-top:40px;}
