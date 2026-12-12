@@ -16,9 +16,9 @@
     body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background:url('bg.jpg') center center/cover no-repeat;opacity:var(--bgop,0.18);z-index:0;pointer-events:none;}
     #root{position:relative;z-index:1;}
     .astres{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;}
-    .astres > div{position:absolute;left:0;top:0;width:380px;height:380px;margin:-190px;opacity:0;filter:blur(4px);will-change:transform,opacity;}
+    .astres > div{position:absolute;left:0;top:0;width:260px;height:260px;margin:-130px;opacity:0;will-change:transform,opacity;}
     .astres svg{width:100%;height:100%;display:block;}
-    @media (max-width:760px){ .astres > div{width:270px;height:270px;margin:-135px;filter:blur(3px);} }
+    @media (max-width:760px){ .astres > div{width:200px;height:200px;margin:-100px;} }
     #root > div{background:transparent!important;}
     a,button{color:inherit}
     button{font:inherit}
