@@ -18,7 +18,8 @@
     .astres{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;}
     .astres > div{position:absolute;left:0;top:0;width:260px;height:260px;margin:-130px;opacity:0;will-change:transform,opacity;}
     .astres svg{width:100%;height:100%;display:block;}
-    @media (max-width:760px){ .astres > div{width:200px;height:200px;margin:-100px;} }
+    .astres > div + div{width:400px;height:400px;margin:-200px;}
+    @media (max-width:760px){ .astres > div{width:200px;height:200px;margin:-100px;} .astres > div + div{width:300px;height:300px;margin:-150px;} }
     #root > div{background:transparent!important;}
     a,button{color:inherit}
     button{font:inherit}
@@ -535,8 +536,8 @@
     .kw-nx small{font-family:'Outfit',sans-serif;font-weight:400;font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:#cbb791;}
     .kw-nx em{font-family:'EB Garamond',serif;font-style:italic;font-size:17px;line-height:1;} .kw-nx i{font-family:'Outfit',sans-serif;font-style:normal;font-weight:300;font-size:14px;color:#cbb791;transition:transform .5s;} .kw-nx:hover i{transform:translateX(4px);}
     .kw-sectors{display:block;padding:6px 0 4px;}
-    .kw-sector{padding:26px 0 8px;border-top:.5px solid rgba(203,183,145,.28);} .kw-sector:first-child{border-top:0;padding-top:0;}
-    .kw-sec-t{font-family:'Outfit',sans-serif;font-size:9.5px;font-weight:400;letter-spacing:.26em;text-transform:uppercase;color:#cbb791;text-align:center;margin:0 0 6px;white-space:nowrap;}
+    .kw-sector{padding:36px 0 20px;border-top:.5px solid rgba(203,183,145,.28);} .kw-sector:first-child{border-top:0;padding-top:0;}
+    .kw-sec-t{font-family:'Outfit',sans-serif;font-size:9.5px;font-weight:400;letter-spacing:.26em;text-transform:uppercase;color:#cbb791;text-align:center;margin:0 0 24px;white-space:nowrap;}
     .kw-logos{display:grid;grid-template-columns:repeat(4,1fr);align-items:center;gap:10px 34px;}
     @media (min-width:901px){ .kw-sector:has(.kw-logos > span:nth-child(2):last-child) .kw-logos{grid-template-columns:repeat(2,1fr);width:50%;margin:0 auto;} }
     .kw-logos span{height:92px;display:flex;align-items:center;justify-content:center;}
@@ -549,7 +550,7 @@
     .kw-lang li{display:flex;justify-content:space-between;align-items:baseline;}
     .kw-lang b{font-family:'EB Garamond',serif;font-style:normal;font-weight:400;font-size:19px;line-height:1.25;letter-spacing:.01em;} .kw-lang em{font-family:'EB Garamond',serif;font-style:italic;font-weight:400;font-size:15.5px;letter-spacing:0;text-transform:none;color:#b9b3a6;}
     .kw-lang.sm b{font-size:17.5px;color:#d6d1c6;}
-    @media (max-width:900px){.kw-body{grid-template-columns:1fr;}.kw-sk{columns:1;}.kw-nd small{font-size:8px;letter-spacing:.2em;}.kw-sectors{grid-template-columns:1fr;}.kw-sector{padding:26px 0 8px!important;border-left:0;border-top:.5px solid rgba(203,183,145,.28);}.kw-sector:first-child{border-top:0;padding-top:0!important;}.kw-sec-t{margin-bottom:10px;}.kw-logos{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 20px;}.kw-logos span{height:84px;}.kw-logos img{max-width:86%;}}
+    @media (max-width:900px){.kw-body{grid-template-columns:1fr;}.kw-sk{columns:1;}.kw-nd small{font-size:8px;letter-spacing:.2em;}.kw-sectors{grid-template-columns:1fr;}.kw-sector{padding:32px 0 14px!important;border-left:0;border-top:.5px solid rgba(203,183,145,.28);}.kw-sector:first-child{border-top:0;padding-top:0!important;}.kw-sec-t{margin-bottom:20px;}.kw-logos{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 20px;}.kw-logos span{height:84px;}.kw-logos img{max-width:86%;}}
     .nav-logo{color:#eee8d8!important;transition:font-size .4s ease;} @media (min-width:721px){ .nav-logo{position:relative;top:-3px;} } .nav-logo > span:first-child{color:#eee8d8!important;} .nav-sub,.nav-sub span{color:#b8ae9f!important;}
     .glass-nav button,.nav-logo{white-space:nowrap;}
     @media (min-width:721px) and (max-width:1180px){ nav.glass-nav{padding:0 22px!important;} .nav-left,.nav-right{gap:14px!important;} .nav-left button,.nav-right button{letter-spacing:1.5px!important;font-size:9.5px!important;} .nav-logo{font-size:25px!important;} .nav-lang{gap:6px!important;margin-left:4px!important;} }
@@ -3200,7 +3201,7 @@ function Perspectives({ onNav }) {
 }
 
 const AST_MOON = `<svg viewBox="0 0 200 200"><defs><filter id="ast-mt" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="4" seed="3"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.9 0 0 0 -.95"/><feGaussianBlur stdDeviation="1.1"/></filter><filter id="ast-mc"><feTurbulence type="fractalNoise" baseFrequency=".22" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.4 0 0 0 -.78"/></filter><filter id="ast-mb"><feGaussianBlur stdDeviation="1.6"/></filter><radialGradient id="ast-mg" cx=".42" cy=".4" r=".7"><stop offset="0" stop-color="#f4f1e6"/><stop offset=".7" stop-color="#cfccc0"/><stop offset="1" stop-color="#9d9b92"/></radialGradient><radialGradient id="ast-mh"><stop offset=".38" stop-color="rgba(225,230,245,.26)"/><stop offset=".62" stop-color="rgba(225,230,245,.07)"/><stop offset="1" stop-color="rgba(225,230,245,0)"/></radialGradient><clipPath id="ast-cp"><circle cx="100" cy="100" r="40"/></clipPath><mask id="ast-mk"><path class="lit" fill="#fff" filter="url(#ast-mb)"/></mask></defs><circle class="halo" cx="100" cy="100" r="100" fill="url(#ast-mh)"/><circle cx="100" cy="100" r="40" fill="rgba(190,200,225,.07)"/><g clip-path="url(#ast-cp)"><g mask="url(#ast-mk)"><circle cx="100" cy="100" r="40" fill="url(#ast-mg)"/><rect x="55" y="55" width="90" height="90" fill="#5d5f66" opacity=".5" filter="url(#ast-mt)"/><rect x="55" y="55" width="90" height="90" fill="#fff" opacity=".22" filter="url(#ast-mc)"/></g></g></svg>`;
-const AST_SUN = `<svg viewBox="0 0 200 200"><defs><radialGradient id="sg2"><stop offset="0" stop-color="#ffffff"/><stop offset="0.7" stop-color="#fdf7e6"/><stop offset="1" stop-color="#f1dcae"/></radialGradient><radialGradient id="sh2"><stop offset="0.24" stop-color="rgba(248,232,190,0.22)"/><stop offset="0.42" stop-color="rgba(248,232,190,0.055)"/><stop offset="1" stop-color="rgba(248,232,190,0)"/></radialGradient><linearGradient id="sr2" gradientUnits="userSpaceOnUse" x1="100" y1="100" x2="100" y2="0"><stop offset="0" stop-color="#d9a84e"/><stop offset="1" stop-color="#d9a84e" stop-opacity="0"/></linearGradient><filter id="sf2"><feGaussianBlur stdDeviation=".7"/></filter></defs><circle cx="100" cy="100" r="100" fill="url(#sh2)"/><circle cx="100" cy="100" r="23" fill="url(#sg2)" filter="url(#sf2)"/></svg>`;
+const AST_SUN = `<svg viewBox="0 0 200 200"><defs><radialGradient id="sg2"><stop offset="0" stop-color="#ffffff"/><stop offset="0.7" stop-color="#fdf7e6"/><stop offset="1" stop-color="#f1dcae"/></radialGradient><radialGradient id="sh2"><stop offset="0.24" stop-color="rgba(248,232,190,0.22)"/><stop offset="0.42" stop-color="rgba(248,232,190,0.055)"/><stop offset="1" stop-color="rgba(248,232,190,0)"/></radialGradient><linearGradient id="sr2" gradientUnits="userSpaceOnUse" x1="100" y1="100" x2="100" y2="0"><stop offset="0" stop-color="#d9a84e"/><stop offset="1" stop-color="#d9a84e" stop-opacity="0"/></linearGradient><filter id="sf2"><feGaussianBlur stdDeviation=".7"/></filter></defs><circle cx="100" cy="100" r="100" fill="url(#sh2)"/><circle cx="100" cy="100" r="23" fill="url(#sg2)"/></svg>`;
 function Astres() {
   const m = React.useRef(null), su = React.useRef(null);
   useEffect(() => {
@@ -3208,11 +3209,11 @@ function Astres() {
     const R = 40, c = 100, rx = (R * Math.abs(Math.cos(2 * Math.PI * f))).toFixed(2), wax = f < .5, gib = f > .25 && f < .75;
     const lit = m.current.querySelector('.lit'); if (lit) lit.setAttribute('d', 'M' + c + ' ' + (c - R) + ' A' + R + ' ' + R + ' 0 0 ' + (wax ? 1 : 0) + ' ' + c + ' ' + (c + R) + ' A' + rx + ' ' + R + ' 0 0 ' + (wax ? (gib ? 1 : 0) : (gib ? 0 : 1)) + ' ' + c + ' ' + (c - R) + 'Z');
     const halo = m.current.querySelector('.halo'); if (halo) halo.setAttribute('opacity', (.25 + .75 * (1 - Math.cos(2 * Math.PI * f)) / 2).toFixed(2));
-    const place = (el, t, o) => { const W = window.innerWidth, H = window.innerHeight, a = Math.PI * (1 - t * .8); el.style.transform = 'translate(' + (W / 2 + W * .46 * Math.cos(a)).toFixed(1) + 'px,' + (H * .8 - Math.min(H * .52, W * .9) * Math.sin(a)).toFixed(1) + 'px)'; el.style.opacity = (o * .5).toFixed(3); };
+    const place = (el, t, o, k) => { const W = window.innerWidth, H = window.innerHeight, a = Math.PI * (1 - t * .8); el.style.transform = 'translate(' + (W / 2 + W * .46 * Math.cos(a)).toFixed(1) + 'px,' + (H * .8 - Math.min(H * .52, W * .9) * Math.sin(a)).toFixed(1) + 'px)'; el.style.opacity = (o * k).toFixed(3); };
     let tick = false;
     const upd = () => { tick = false; const max = document.body.scrollHeight - window.innerHeight; const p = max > 0 ? Math.min(window.scrollY / Math.max(max, 3200), 1) : 0;
       const tm = Math.min(1, p / .44), ts = Math.min(1, Math.max(0, (p - .52) / .48));
-      place(m.current, tm, p < .44 ? Math.min(1, (1 - tm) / .3) : 0); place(su.current, ts, p > .52 ? Math.min(1, ts / .25) : 0); };
+      place(m.current, tm, p < .44 ? Math.min(1, (1 - tm) / .3) : 0, .5); place(su.current, ts, p > .52 ? Math.min(1, ts / .25) : 0, .38); };
     const on = () => { if (!tick) { tick = true; requestAnimationFrame(upd); } };
     window.addEventListener('scroll', on, { passive: true }); window.addEventListener('resize', on); upd();
     return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); };
