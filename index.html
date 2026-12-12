@@ -640,7 +640,7 @@ html body.mm-open nav.glass-nav .nav-strip,html body.mm-open nav.glass-nav .nav-
 @keyframes niFadeG{from{opacity:0;filter:blur(3px) var(--gl)}to{opacity:1;filter:blur(0) var(--gl)}}
 /* ===== Trois étoiles d'or sur la barre pendant l'icône ===== */
 .nav-stars{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
-.nav-stars i{position:absolute;display:block;width:2px;height:2px;border-radius:50%;background:#efdcae;box-shadow:0 0 4px rgba(232,212,160,.9),0 0 9px rgba(203,183,145,.45);opacity:0;animation:nsDot 2.2s ease-in-out var(--t,0s) forwards}
+.nav-stars i{position:absolute;display:block;width:2.5px;height:2.5px;border-radius:50%;background:#f6e6bd;box-shadow:0 0 5px rgba(240,220,170,1),0 0 12px rgba(203,183,145,.65);opacity:0;animation:nsDot 2.4s ease-in-out var(--t,0s) forwards}
 body.paper .nav-stars i{background:#e2cc9c}
 @keyframes nsDot{0%{opacity:0;transform:scale(.4)}40%{opacity:var(--o,.7);transform:scale(1)}100%{opacity:0;transform:scale(.6)}}
 </style>
@@ -2191,7 +2191,7 @@ function Nav({ current, onChange, lang, setLang }) {
   const [scrolled, setScrolled] = useState(false);
   const [mOpen, setMOpen] = useState(false);
   const [icon, setIcon] = useState(null); const [icoOut, setIcoOut] = useState(false); const icK = React.useRef(0); const icT = React.useRef(null); const icT2 = React.useRef(null); const starsRef = React.useRef(null);
-  const spawnStars = k => { const L = starsRef.current; if (!L) return; L.innerHTML = ''; const g = ({ Writing: .8, Research: .5, Direction: .3, About: .93, Perspectives: 1.3 })[k] || 1; const Z = [[3, 30, 34, 90], [70, 97, 34, 90], [36, 84, 6, 22]]; const r = (a, b) => a + Math.random() * (b - a); let h = ''; for (let i = 0; i < 3; i++) { const z = Z[(i + Math.floor(Math.random() * 3)) % 3]; h += '<i style="left:' + r(z[0], z[1]).toFixed(1) + '%;top:' + r(z[2], z[3]).toFixed(1) + '%;--t:' + (g + i * .18).toFixed(2) + 's;--o:' + r(.55, .8).toFixed(2) + '"></i>'; } L.innerHTML = h; };
+  const spawnStars = k => { const L = starsRef.current; if (!L) return; L.innerHTML = ''; const g = ({ Writing: .8, Research: .5, Direction: .3, About: .93, Perspectives: 1.3 })[k] || 1; const Z = [[3, 30, 34, 90], [70, 97, 34, 90], [36, 84, 6, 22]]; const r = (a, b) => a + Math.random() * (b - a); let h = ''; for (let i = 0; i < 3; i++) { const z = Z[(i + Math.floor(Math.random() * 3)) % 3]; h += '<i style="left:' + r(z[0], z[1]).toFixed(1) + '%;top:' + r(z[2], z[3]).toFixed(1) + '%;--t:' + (g + i * .18).toFixed(2) + 's;--o:' + r(.85, 1).toFixed(2) + '"></i>'; } L.innerHTML = h; };
   const showIcon = k => { clearTimeout(icT.current); clearTimeout(icT2.current); setIcoOut(false); if (icon !== k) icK.current = Date.now(); if (icon !== k) spawnStars(k); setIcon(k); const d = ({ Writing: 3300, Research: 3300, Direction: 3400, About: 3400, Perspectives: 3400 })[k] || 3400; icT2.current = setTimeout(() => setIcoOut(true), d - 1050); icT.current = setTimeout(() => { setIcon(null); setIcoOut(false); }, d); };
   const navFirst = React.useRef(true);
   useEffect(() => {
