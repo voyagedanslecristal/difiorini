@@ -15,6 +15,10 @@
     body,html{background:#050812;-webkit-font-smoothing:antialiased;}
     body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background:url('bg.jpg') center center/cover no-repeat;opacity:var(--bgop,0.18);z-index:0;pointer-events:none;}
     #root{position:relative;z-index:1;}
+    .astres{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;}
+    .astres > div{position:absolute;left:0;top:0;width:190px;height:190px;margin:-95px;opacity:0;will-change:transform,opacity;}
+    .astres svg{width:100%;height:100%;display:block;}
+    @media (max-width:760px){ .astres > div{width:150px;height:150px;margin:-75px;} }
     #root > div{background:transparent!important;}
     a,button{color:inherit}
     button{font:inherit}
@@ -530,10 +534,11 @@
     .kw-nx:hover{opacity:1;}
     .kw-nx small{font-family:'Outfit',sans-serif;font-weight:400;font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:#cbb791;}
     .kw-nx em{font-family:'EB Garamond',serif;font-style:italic;font-size:17px;line-height:1;} .kw-nx i{font-family:'Outfit',sans-serif;font-style:normal;font-weight:300;font-size:14px;color:#cbb791;transition:transform .5s;} .kw-nx:hover i{transform:translateX(4px);}
-    .kw-sectors{display:grid;grid-template-columns:repeat(3,1fr);padding:6px 0 4px;}
-    .kw-sector{padding:0 26px;border-left:.5px solid rgba(203,183,145,.28);display:flex;flex-direction:column;} .kw-sector:first-child{border-left:0;padding-left:0;} .kw-sector:last-child{padding-right:0;}
-    .kw-sec-t{font-family:'Outfit',sans-serif;font-size:9.5px;font-weight:400;letter-spacing:.26em;text-transform:uppercase;color:#cbb791;text-align:center;margin:0 0 18px;white-space:nowrap;}
-    .kw-logos{display:flex;flex-direction:column;justify-content:space-around;flex:1;gap:14px;}
+    .kw-sectors{display:block;padding:6px 0 4px;}
+    .kw-sector{padding:26px 0 8px;border-top:.5px solid rgba(203,183,145,.28);} .kw-sector:first-child{border-top:0;padding-top:0;}
+    .kw-sec-t{font-family:'Outfit',sans-serif;font-size:9.5px;font-weight:400;letter-spacing:.26em;text-transform:uppercase;color:#cbb791;text-align:center;margin:0 0 6px;white-space:nowrap;}
+    .kw-logos{display:grid;grid-template-columns:repeat(4,1fr);align-items:center;gap:10px 34px;}
+    @media (min-width:901px){ .kw-sector:has(.kw-logos > span:nth-child(2):last-child) .kw-logos{grid-template-columns:repeat(2,1fr);width:50%;margin:0 auto;} }
     .kw-logos span{height:92px;display:flex;align-items:center;justify-content:center;}
     .kw-logos img{width:auto;max-width:92%;object-fit:contain;filter:grayscale(1) brightness(0) invert(.93) sepia(.18);opacity:.9;transition:opacity .6s,transform .6s;} .kw-logos span:hover img{opacity:1;transform:scale(1.04);}
     .kw-fam+.kw-fam{margin-top:40px;}
@@ -3194,6 +3199,27 @@ function Perspectives({ onNav }) {
   return <div ref={host} />;
 }
 
+const AST_MOON = `<svg viewBox="0 0 200 200"><defs><filter id="ast-mt" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="4" seed="3"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.9 0 0 0 -.95"/><feGaussianBlur stdDeviation="1.1"/></filter><filter id="ast-mc"><feTurbulence type="fractalNoise" baseFrequency=".22" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.4 0 0 0 -.78"/></filter><filter id="ast-mb"><feGaussianBlur stdDeviation="1.6"/></filter><radialGradient id="ast-mg" cx=".42" cy=".4" r=".7"><stop offset="0" stop-color="#f4f1e6"/><stop offset=".7" stop-color="#cfccc0"/><stop offset="1" stop-color="#9d9b92"/></radialGradient><radialGradient id="ast-mh"><stop offset=".38" stop-color="rgba(225,230,245,.26)"/><stop offset=".62" stop-color="rgba(225,230,245,.07)"/><stop offset="1" stop-color="rgba(225,230,245,0)"/></radialGradient><clipPath id="ast-cp"><circle cx="100" cy="100" r="40"/></clipPath><mask id="ast-mk"><path class="lit" fill="#fff" filter="url(#ast-mb)"/></mask></defs><circle class="halo" cx="100" cy="100" r="100" fill="url(#ast-mh)"/><circle cx="100" cy="100" r="40" fill="rgba(190,200,225,.07)"/><g clip-path="url(#ast-cp)"><g mask="url(#ast-mk)"><circle cx="100" cy="100" r="40" fill="url(#ast-mg)"/><rect x="55" y="55" width="90" height="90" fill="#5d5f66" opacity=".5" filter="url(#ast-mt)"/><rect x="55" y="55" width="90" height="90" fill="#fff" opacity=".22" filter="url(#ast-mc)"/></g></g></svg>`;
+const AST_SUN = `<svg viewBox="0 0 200 200"><defs><radialGradient id="sg2"><stop offset="0" stop-color="#ffffff"/><stop offset="0.7" stop-color="#fdf7e6"/><stop offset="1" stop-color="#f1dcae"/></radialGradient><radialGradient id="sh2"><stop offset="0.24" stop-color="rgba(248,232,190,0.22)"/><stop offset="0.42" stop-color="rgba(248,232,190,0.055)"/><stop offset="1" stop-color="rgba(248,232,190,0)"/></radialGradient><linearGradient id="sr2" gradientUnits="userSpaceOnUse" x1="100" y1="100" x2="100" y2="0"><stop offset="0" stop-color="#d9a84e"/><stop offset="1" stop-color="#d9a84e" stop-opacity="0"/></linearGradient><filter id="sf2"><feGaussianBlur stdDeviation=".7"/></filter></defs><circle cx="100" cy="100" r="100" fill="url(#sh2)"/><circle cx="100" cy="100" r="23" fill="url(#sg2)" filter="url(#sf2)"/></svg>`;
+function Astres() {
+  const m = React.useRef(null), su = React.useRef(null);
+  useEffect(() => {
+    const f0 = ((Date.now() - Date.UTC(2000, 0, 6, 18, 14)) / 864e5 / 29.530588853) % 1, f = f0 < 0 ? f0 + 1 : f0;
+    const R = 40, c = 100, rx = (R * Math.abs(Math.cos(2 * Math.PI * f))).toFixed(2), wax = f < .5, gib = f > .25 && f < .75;
+    const lit = m.current.querySelector('.lit'); if (lit) lit.setAttribute('d', 'M' + c + ' ' + (c - R) + ' A' + R + ' ' + R + ' 0 0 ' + (wax ? 1 : 0) + ' ' + c + ' ' + (c + R) + ' A' + rx + ' ' + R + ' 0 0 ' + (wax ? (gib ? 1 : 0) : (gib ? 0 : 1)) + ' ' + c + ' ' + (c - R) + 'Z');
+    const halo = m.current.querySelector('.halo'); if (halo) halo.setAttribute('opacity', (.25 + .75 * (1 - Math.cos(2 * Math.PI * f)) / 2).toFixed(2));
+    const place = (el, t, o) => { const W = window.innerWidth, H = window.innerHeight, a = Math.PI * (1 - t * .8); el.style.transform = 'translate(' + (W / 2 + W * .46 * Math.cos(a)).toFixed(1) + 'px,' + (H * .8 - Math.min(H * .52, W * .9) * Math.sin(a)).toFixed(1) + 'px)'; el.style.opacity = o.toFixed(3); };
+    let tick = false;
+    const upd = () => { tick = false; const max = document.body.scrollHeight - window.innerHeight; const p = max > 0 ? Math.min(window.scrollY / Math.max(max, 3200), 1) : 0;
+      const tm = Math.min(1, p / .44), ts = Math.min(1, Math.max(0, (p - .52) / .48));
+      place(m.current, tm, p < .44 ? Math.min(1, (1 - tm) / .3) : 0); place(su.current, ts, p > .52 ? Math.min(1, ts / .25) : 0); };
+    const on = () => { if (!tick) { tick = true; requestAnimationFrame(upd); } };
+    window.addEventListener('scroll', on, { passive: true }); window.addEventListener('resize', on); upd();
+    return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); };
+  }, []);
+  return <div className="astres" aria-hidden="true"><div ref={m} dangerouslySetInnerHTML={{ __html: AST_MOON }} /><div ref={su} dangerouslySetInnerHTML={{ __html: AST_SUN }} /></div>;
+}
+
 function App() {
   const ROUTES = { Profile: "/", Direction: "/creative-direction", Research: "/research", Writing: "/writing", Perspectives: "/the-art-of-adornment", "cat:Film": "/film", "cat:Editorial": "/editorial", "cat:Brand Identity": "/brand-identity", "cat:Installation": "/installation", "cat:Digital Worlds": "/digital-worlds" };
   const TITLES = { Profile: "Di Fiorini", Direction: "Creative Direction · Di Fiorini", Research: "Research · Di Fiorini", Writing: "Writing · Di Fiorini", Perspectives: "The Art of Adornment · Di Fiorini", "cat:Film": "Film · Di Fiorini", "cat:Editorial": "Editorial · Di Fiorini", "cat:Brand Identity": "Brand Identity · Di Fiorini", "cat:Installation": "Installation · Di Fiorini", "cat:Digital Worlds": "Digital Worlds · Di Fiorini" };
@@ -3211,6 +3237,7 @@ function App() {
     <div style={{ minHeight: "100vh" }}>
       {pdfUrl && <PdfModal url={pdfUrl} label={pdfLabel} onClose={() => setPdfUrl(null)} />}
       <Nav current={page} onChange={setPage} lang={lang} setLang={setLang} />
+      {(page === "Direction" || page === "Research" || String(page).startsWith("cat:")) && <Astres />}
       <div className="site-main"><Transition page={page}>
         {page === "Profile" && <Profile />}
         {page === "Direction" && <CreativeDirection onPdf={(url, label) => { setPdfUrl(url); setPdfLabel(label); }} />}
