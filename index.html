@@ -3977,7 +3977,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(<App />);
       animation-timeline: scroll(root);
       animation-range: 150px 1100px;
     }
-    #day-zone { backdrop-filter:blur(55px) brightness(1.48)!important; -webkit-backdrop-filter:blur(55px) brightness(1.48)!important; }
+    #day-zone { background:rgba(250,248,245,.45)!important; backdrop-filter:blur(55px) brightness(1.48)!important; -webkit-backdrop-filter:blur(55px) brightness(1.48)!important; }
     #day-zone {
       animation: day-fade linear both;
       animation-timeline: scroll(root);
@@ -3991,7 +3991,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(<App />);
       const day = document.getElementById('day-zone');
       if (!night || !day) { setTimeout(init, 100); return; }
       night.style.setProperty('background','rgba(7,12,26,0.82)','important');
-      day.style.setProperty('background','rgba(250,248,245,0.3)','important');
+      day.style.setProperty('background','rgba(250,248,245,0.45)','important');
       document.getElementById('root').children[0].style.background = 'transparent';
       const tw = document.getElementById('root')?.children[0]?.children[0];
       if (tw) tw.style.setProperty('opacity','1','important');
