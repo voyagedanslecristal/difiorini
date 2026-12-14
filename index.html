@@ -418,7 +418,7 @@
     .key-list li,.key-group-t{text-shadow:0 1px 6px rgba(0,0,0,0.55);}
     .ab2-bar{position:sticky;top:var(--navh,96px);z-index:5;margin:0 -56px;padding:14px 56px 0;background:transparent;}
     .ab2-tabs{position:relative;display:flex;justify-content:space-between;border-bottom:1px solid rgba(44,38,34,.2);}
-    .ab2-tabs button{background:none;border:0;padding:0 0 11px;font-family:'Outfit',sans-serif;font-size:10px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#958d84!important;cursor:pointer;transition:color .4s;white-space:nowrap;}
+    .ab2-tabs button{background:none;border:0;padding:0 0 11px;font-family:'Outfit',sans-serif;font-size:10px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#6e665e!important;cursor:pointer;transition:color .4s;white-space:nowrap;}
     .ab2-tabs button.on{color:#2c2622!important;}
     .ab2-ind{height:1.5px;background:#2c2622;margin-top:-1px;width:40px;transition:transform .5s cubic-bezier(.4,0,.2,1),width .5s cubic-bezier(.4,0,.2,1);}
     .ab2-sec{padding:44px 0 30px;}
@@ -3977,7 +3977,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(<App />);
       animation-timeline: scroll(root);
       animation-range: 150px 1100px;
     }
-    #day-zone { background:rgba(250,248,245,.45)!important; backdrop-filter:blur(55px) brightness(1.48)!important; -webkit-backdrop-filter:blur(55px) brightness(1.48)!important; }
+    #day-zone { background:rgba(250,248,245,.56)!important; backdrop-filter:blur(55px) brightness(1.48)!important; -webkit-backdrop-filter:blur(55px) brightness(1.48)!important; }
     #day-zone {
       animation: day-fade linear both;
       animation-timeline: scroll(root);
@@ -3991,7 +3991,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(<App />);
       const day = document.getElementById('day-zone');
       if (!night || !day) { setTimeout(init, 100); return; }
       night.style.setProperty('background','rgba(7,12,26,0.82)','important');
-      day.style.setProperty('background','rgba(250,248,245,0.45)','important');
+      day.style.setProperty('background','rgba(250,248,245,0.56)','important');
       document.getElementById('root').children[0].style.background = 'transparent';
       const tw = document.getElementById('root')?.children[0]?.children[0];
       if (tw) tw.style.setProperty('opacity','1','important');
