@@ -1,3 +1,3 @@
 <!doctype html><html><head><meta charset="utf-8"><title>Di Fiorini</title>
-<script>var p=location.pathname.replace(/\/+$/,'');location.replace('/?p='+encodeURIComponent(p||'/')+(location.search?'&'+location.search.slice(1):'')+location.hash);</script>
+<script>var p=location.pathname.replace(/\/+$/,'');var m=p.match(/^\/the-art-of-adornment(\/[a-z0-9-]+)$/);if(m){location.replace('/the-art-of-adornment/?p='+encodeURIComponent(m[1])+location.hash);}else location.replace('/?p='+encodeURIComponent(p||'/')+(location.search?'&'+location.search.slice(1):'')+location.hash);</script>
 </head><body></body></html>
