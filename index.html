@@ -53,6 +53,10 @@
     @media (hover:none){ .wcard.inview::after{opacity:.85;animation-play-state:running;} }
     @keyframes grainShift{0%{background-position:0 0}20%{background-position:-37px 21px}40%{background-position:52px -44px}60%{background-position:-18px 63px}80%{background-position:71px 12px}100%{background-position:0 0}}
     body.art-open .wgrow{z-index:10000;}
+    .wline{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;}
+    .wheadrow{display:flex;align-items:baseline;gap:26px;flex-wrap:wrap;margin:0 0 44px;}
+    .wchap{font-family:'EB Garamond',serif;font-size:18px;color:#58504a;margin:0;}
+    @media (max-width:760px){ .wheadrow .whead{font-size:48px!important;} .wheadrow{gap:6px 18px;margin-bottom:28px;} .wchap{font-size:15px;} .wline{gap:14px;} }
     .wgrid .wprint{inset:18px 20px 38px;}
     .wcartel{position:absolute;right:0;top:calc(100% + 7px);max-width:100%;font-family:'EB Garamond',serif;font-size:12px;line-height:1.15;color:#6d645b;text-align:right;text-wrap:balance;pointer-events:none;}
     h1,h2,h3,h4,figcaption,blockquote{text-wrap:balance;}
@@ -1460,6 +1464,7 @@ const I18N = { fr: {
 "Art Criticism on Key Masterpieces": "Critique d'art sur des chefs-d'œuvre majeurs",
 "Works by Claude Monet, James Turrell, and Walter De Maria examined as threshold experiences — sites where art ceases to be an object of contemplation and becomes an instrument of transformation.": "Des œuvres de Claude Monet, James Turrell et Walter De Maria examinées comme des expériences de seuil : des lieux où l'art cesse d'être objet de contemplation pour devenir instrument de transformation.",
 "Poems": "Poèmes",
+"Art criticism and essays, from Géricault to Turrell": "Critique d'art et essais, de Géricault à Turrell",
 "Manuscript": "Manuscrit",
 "The Power of Myths": "Le Pouvoir des mythes",
 "Research-Driven Authorial Writing on History, Myths & Tales": "Écriture d'auteur nourrie par la recherche, sur l'histoire, les mythes et les contes",
@@ -1827,6 +1832,7 @@ const I18N = { fr: {
 "Art Criticism on Key Masterpieces": "Critica d'arte su capolavori fondamentali",
 "Works by Claude Monet, James Turrell, and Walter De Maria examined as threshold experiences — sites where art ceases to be an object of contemplation and becomes an instrument of transformation.": "Opere di Claude Monet, James Turrell e Walter De Maria esaminate come esperienze di soglia: luoghi in cui l'arte cessa di essere oggetto di contemplazione per diventare strumento di trasformazione.",
 "Poems": "Poesie",
+"Art criticism and essays, from Géricault to Turrell": "Critica d'arte e saggi, da Géricault a Turrell",
 "Manuscript": "Manoscritto",
 "The Power of Myths": "Il potere dei miti",
 "Research-Driven Authorial Writing on History, Myths & Tales": "Scrittura d'autore fondata sulla ricerca, su storia, miti e racconti",
@@ -2189,6 +2195,7 @@ const I18N = { fr: {
 "Art Criticism on Key Masterpieces": "关于重要杰作的艺术评论",
 "Works by Claude Monet, James Turrell, and Walter De Maria examined as threshold experiences — sites where art ceases to be an object of contemplation and becomes an instrument of transformation.": "克劳德·莫奈、詹姆斯·特瑞尔与沃尔特·德·玛丽亚的作品被视为门槛体验：在这些场所，艺术不再是凝视的对象，而成为蜕变的工具。",
 "Poems": "诗歌",
+"Art criticism and essays, from Géricault to Turrell": "艺术评论与随笔，从热里科到特瑞尔",
 "Manuscript": "手稿",
 "The Power of Myths": "神话的力量",
 "Research-Driven Authorial Writing on History, Myths & Tales": "以研究为驱动、关于历史、神话与传说的作者写作",
@@ -3492,7 +3499,7 @@ function TextsEssays() {
         : <div key={a.grow} className={"wgrow g-tree" + (grow.on && grow.src === a.grow ? " on" : "")}><img className="wcm" src={a.grow} alt="" /></div>)}
         </>, document.body)}
       <div style={fa(r, 0)}>
-        <h2 className="whead" style={{ fontFamily: "'EB Garamond',serif", fontSize: "44px", fontWeight: 400, color: "#2c2622", margin: "0 0 48px", fontStyle: "italic" }}>{tr("Writing")}</h2>
+        <div className="wheadrow"><h2 className="whead" style={{ fontFamily: "'EB Garamond',serif", fontSize: "72px", lineHeight: 1, fontWeight: 400, color: "#2c2622", margin: 0, fontStyle: "italic" }}>{tr("Writing")}</h2><p className="wchap">{tr("Art criticism and essays, from Géricault to Turrell")}</p></div>
       </div>
       <div className="wgrid" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gridAutoRows: "300px", gridAutoFlow: "row dense", background: "#ede5d6", outline: "0.6px solid rgba(24,20,16,0.85)", position: "relative" }}>
         {TEXTS.map((article, i) => {
@@ -3519,8 +3526,8 @@ function TextsEssays() {
               <span className="wglow" aria-hidden="true"></span>
               <div className="wtxt" style={{ padding: "0 24px 20px", borderTop: "0.6px solid rgba(24,20,16,0.85)", flexShrink: 0, transition: "border-color .55s ease" }}>
                 <div className="wfields"><span>{tr(article.category)}</span></div>
-                <p style={{ fontFamily: "'EB Garamond',serif", fontSize: s.col === "span 2" ? "19px" : "15px", fontStyle: "italic", color: "#2c2622", margin: "0 0 12px", lineHeight: 1.35 }}>{tr(article.title).replace(/\s+—\s+/g, ", ")}</p>
-                <div style={{ display: "flex", justifyContent: "flex-end" }}><span style={{ fontFamily: "'Outfit',sans-serif", fontSize: "8px", letterSpacing: "2px", textTransform: "uppercase", color: "#58504a", borderBottom: "0.5px solid rgba(44,38,34,0.3)", paddingBottom: "2px" }}>{tr("Read")} →</span></div>
+                <div className="wline"><p style={{ fontFamily: "'EB Garamond',serif", fontSize: s.col === "span 2" ? "19px" : "15px", fontStyle: "italic", color: "#2c2622", margin: 0, lineHeight: 1.35, flex: "1 1 auto", minWidth: 0 }}>{tr(article.title).replace(/\s+—\s+/g, ", ")}</p>
+                <span style={{ flex: "none", whiteSpace: "nowrap", marginBottom: "4px", fontFamily: "'Outfit',sans-serif", fontSize: "8px", letterSpacing: "2px", textTransform: "uppercase", color: "#58504a", borderBottom: "0.5px solid rgba(44,38,34,0.3)", paddingBottom: "2px" }}>{tr("Read")} →</span></div>
               </div>
             </div>
           );
