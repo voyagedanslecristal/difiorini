@@ -671,7 +671,13 @@
       for (; i < lines.length && lines[i].trim(); i++) { m = lines[i].match(/^(\w+):\s*(.*)$/); if (m) e[m[1]] = m[2]; }
       var body = lines.slice(i).join('\n'), k = body.search(/^refs:\s*$/m);
       var main = k < 0 ? body : body.slice(0, k), rf = k < 0 ? '' : body.slice(k).replace(/^refs:\s*/, '');
-      e.paras = main.split(/\n\s*\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+      /* « fig: fichier | légende » : une image entre deux paragraphes ; e.figs[n] précède le paragraphe n */
+      e.figs = {};
+      main.split(/\n\s*\n/).forEach(function (s) {
+        s = s.trim(); if (!s) return;
+        var f = s.match(/^fig:\s*(\S+)\s*\|\s*([\s\S]+)$/);
+        if (f) (e.figs[e.paras.length] = e.figs[e.paras.length] || []).push([f[1], f[2]]); else e.paras.push(s);
+      });
       e.refs = rf.split('\n').map(function (s) { return s.replace(/^-\s*/, '').trim(); }).filter(Boolean);
       if (e.title) out.push(e);
     });
@@ -762,6 +768,13 @@
       '<div class="pv-iw"><img src="' + asset(e.fig) + '" alt="' + esc(plain(e.figcap || '')) + '"></div></div>' +
       (e.figcap ? '<figcaption class="pv-dim pv-fc">' + fmt(e.figcap, dl) + '</figcaption>' : '') + '</figure>';
   }
+  /* images au fil de l'essai, sur toute la largeur de la page */
+  function plates(l, dl) {
+    return (l || []).map(function (f) {
+      var alt = plain(f[1]).replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+      return '<figure class="tfig"><img src="' + asset(f[0]) + '" alt="' + esc(alt) + '" width="1280" height="800" loading="lazy" decoding="async"><figcaption>' + fmt(f[1], dl) + '</figcaption></figure>';
+    }).join('');
+  }
   function article(d, slug, u, dl) {
     var e = null, i; for (i = 0; i < d.length; i++) if (d[i].slug === slug) { e = d[i]; break; }
     if (!e) return null;
@@ -770,7 +783,7 @@
     return '<article class="pv-ar"><a class="pv-cap pv-lt pv-bk" href="' + BASE + '" data-front="1">← ' + u.front + '</a>' + kicker(e, u) +
       '<h1 class="pv-hl pv-at">' + T(e.title) + '</h1><div class="pv-asd">' + T(e.standfirst) + '</div>' +
       '<div class="pv-cap pv-lt pv-am"><span class="pv-dim">' + meta(e, u, dl) + '</span></div>' + figure(e, u, dl) +
-      '<div class="pv-tx">' + e.paras.map(function (p, j) { return '<p>' + (j ? T(p) : dropcap(p, dl)) + '</p>'; }).join('') + '</div>' +
+      '<div class="pv-tx">' + e.paras.map(function (p, j) { return plates(e.figs && e.figs[j], dl) + '<p>' + (j ? T(p) : dropcap(p, dl)) + '</p>'; }).join('') + '</div>' +
       (e.refs.length ? '<div class="pv-rf"><div class="pv-cap">' + u.refs + '</div><ul>' + e.refs.map(function (r) { return '<li>' + T(r) + '</li>'; }).join('') + '</ul></div>' : '') +
       '<div class="pv-pn">' + pn(prev, '← ' + u.prev, '') + pn(next, u.next + ' →', 'pv-nx') + '</div></article>';
   }
