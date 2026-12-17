@@ -1425,16 +1425,16 @@
     'archive': { fr: '23112', en: '2313', it: '22132', zh: '7345' },
     'lab-grown': { fr: '421221', en: '321221', it: '421212', zh: '5585' },
     'forever': { fr: '223322', en: '24323', it: '222322', zh: '475574' },
-    'inclusion': { fr: '3223322', en: '342332', it: '313332', zh: '10 4 4 10 3' },
-    'trust': { fr: '2422', en: '1224', it: '2422', zh: '365' },
+    'inclusion': { fr: '3223322', en: '31323311', it: '3112332', zh: '10 4 4 10 3' },
+    'trust': { fr: '2422', en: '1224', it: '23122', zh: '365' },
     'rarity': { fr: '22233', en: '33233', it: '22233', zh: '7373' },
     'gold': { fr: '31222', en: '31222', it: '31222', zh: '6845' },
-    'icon': { fr: '32421233', en: '32332324', it: '2332234', zh: '10 8 2 10 6 7' },
+    'icon': { fr: '32421233', en: '32332324', it: '23322124', zh: '10 8 2 10 6 7' },
     'hand': { fr: '32232', en: '2343', it: '32232', zh: '765' },
-    'time': { fr: '331122', en: '24123', it: '24122', zh: '5975' },
+    'time': { fr: '2131122', en: '24123', it: '24122', zh: '5975' },
     'virtues': { fr: '34232323', en: '4532424', it: '23242221', zh: '10 5 5 7 4 5' },
     'self-purchase': { fr: '223312', en: '1422', it: '222412', zh: '647' },
-    'purpose': { fr: '432322', en: '252322', it: '252322', zh: '47465' } };
+    'purpose': { fr: '432322', en: '252322', it: '2232322', zh: '47465' } };
   function vers(slug, q) {
     var b = el('blockquote', 'xg'), t = el('span', 'xg-t'), zh = L() === 'zh', c = (XL[slug] || {})[L()] || '', u = zh ? Array.from(q.trim()) : q.trim().split(/[ \n]+/), n = (c.indexOf(' ') < 0 ? c.split('') : c.split(' ')).map(Number), i = 0;
     b.setAttribute('aria-hidden', 'true'); b.appendChild(t);
@@ -1453,8 +1453,8 @@
     var r = t.getBoundingClientRect(), z = r.width / (t.offsetWidth || 1) || 1, ok = r.left >= 245;
     t.classList.toggle('xg-m', ok); if (!ok) return; r = t.getBoundingClientRect();
     var p = x.previousElementSibling, n = x.nextElementSibling, q = n && n.nextElementSibling;
-    var a = (p && p.tagName === 'P' ? p : n).getBoundingClientRect(), e = (q && q.tagName === 'P' ? q : n).getBoundingClientRect(), gap = r.left < 330 ? 36 : 56, w = Math.min(r.left - gap - 20, 300 * z);
-    var v = { '--xt': (a.top - r.top) / z + 'px', '--xh': (e.bottom - a.top) / z + 'px', '--xg': gap / z + 'px', '--xw': w / z + 'px', '--xf': Math.min(27, w / z / 8.6).toFixed(2) + 'px', '--xs': Math.max(150, innerHeight * .25) / z + 'px' };
+    var a = (p && p.tagName === 'P' ? p : n).getBoundingClientRect(), e = (q && q.tagName === 'P' ? q : n).getBoundingClientRect(), gap = r.left < 330 ? 32 : 48, w = Math.min(r.left - gap - 24, 320 * z), top = Math.max(146, innerHeight * .22), nl = x.querySelectorAll('.xg-l').length || 8;
+    var v = { '--xt': (a.top - r.top) / z + 'px', '--xh': (e.bottom - a.top) / z + 'px', '--xg': gap / z + 'px', '--xw': w / z + 'px', '--xf': Math.min(38, w / z / 8.15, (innerHeight - top - 24) / z / nl / 1.22).toFixed(2) + 'px', '--xs': top / z + 'px' };
     for (var k in v) if (x.style.getPropertyValue(k) !== v[k]) x.style.setProperty(k, v[k]);
   }
   window.addEventListener('resize', function () { marge(); });
