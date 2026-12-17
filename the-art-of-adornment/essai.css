@@ -1821,13 +1821,17 @@ html.st-a .sky i.r::before,html.st-a .sky i.r::after{display:none}
 .fz[data-t=w] .ft-st{height:178px}.fz[data-t=w] .ft-y{padding-top:.09em}.fg[data-v=p]::before,.fz[data-t=w] .ft-st::before{opacity:.32}
 @media (max-width:760px){.fz[data-t=w] .ft-st{height:124px}}
 @media (max-width:760px){.pz-w{padding-bottom:86px}}
-/* images au fil de l'essai : toute la largeur de la page, bord à bord sur téléphone */
-#host .pv-tx .tfig{margin:52px -224px 54px;text-indent:0}
+/* images au fil de l'essai : à la largeur du texte, sans débord */
+#host .pv-tx .tfig{margin:46px 0 48px;text-indent:0}
 #host .pv-tx .tfig img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;background:#E4DED3}
-#host .pv-tx .tfig figcaption{margin:12px auto 0;max-width:640px;text-align:center;text-wrap:balance;font:italic 13.5px/1.45 'EB Garamond','Noto Serif SC',serif;color:var(--dim)}
+#host .pv-tx .tfig figcaption{margin:12px auto 0;text-align:center;text-wrap:balance;font:italic 13.5px/1.45 'EB Garamond','Noto Serif SC',serif;color:var(--dim)}
 #host .pv-tx .tfig figcaption em{font-style:normal}
 #host .pv-tx .tfig figcaption a{color:inherit;text-decoration:underline;text-decoration-thickness:.5px;text-underline-offset:2px}
 #host .pv-tx .tfig:first-child{margin-top:34px}
 .zh #host .pv-tx .tfig figcaption{font-style:normal}
-@media (max-width:900px){#host .pv-tx .tfig{margin:40px -76px 42px}}
-@media (max-width:600px){#host .pv-tx .tfig{margin:32px -22px 34px}#host .pv-tx .tfig figcaption{padding:0 22px}}
+@media (max-width:600px){#host .pv-tx .tfig{margin:34px 0 36px}}
+/* plus de losanges : ni exergue, ni sources, ni listes d'essais */
+.i34 #host .pv-tx .xg::before,#host .pv-rf li::before,#host .pv-orn b,#host .pv-sec::before,#host .pv-sec .pv-sl::after,#host .pv-oh::before,.rp-h::before,#host .ph-q::before,.ph .ph-k::before{content:none!important;display:none!important}
+#host .pv-sq,.pv-sq{display:none!important}
+#host .pv-rf li{padding-left:0}
+.i34 #host .pv-tx .xg{margin-left:0;margin-right:0}

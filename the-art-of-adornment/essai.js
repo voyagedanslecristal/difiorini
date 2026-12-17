@@ -12,11 +12,11 @@
   /* une image par essai : œuvres du domaine public, collection en accès libre du Met.
      [fichier, point d'intérêt gardé au cadrage] */
   var IM = {
-    'public-luxury': ['met-public-luxury.jpg', '50% 25%'], 'art-deco-india': ['met-art-deco-india.jpg', '40% 42%'], 'archive': ['met-archive.jpg', '50% 45%'],
+    'public-luxury': ['met-public-luxury.jpg', '50% 25%'], 'art-deco-india': ['met-art-deco-india.jpg', '40% 22%'], 'archive': ['met-archive.jpg', '50% 45%'],
     'lab-grown': ['met-lab-grown.jpg', '50% 30%'], 'forever': ['met-forever.jpg', '50% 80%'], 'inclusion': ['met-inclusion.jpg', '50% 60%'],
-    'trust': ['met-trust.jpg', '50% 22%'], 'rarity': ['met-rarity.jpg', '50% 40%'], 'gold': ['met-gold.jpg', '50% 50%'],
+    'trust': ['met-trust.jpg', '50% 6%'], 'rarity': ['met-rarity.jpg', '50% 40%'], 'gold': ['met-gold.jpg', '50% 40%'],
     'icon': ['met-icon.jpg', '50% 68%'], 'hand': ['met-hand.jpg', '50% 26%'], 'time': ['met-time.jpg', '50% 55%'],
-    'virtues': ['met-virtues.jpg', '45% 55%'], 'self-purchase': ['met-self-purchase.jpg', '50% 16%'], 'purpose': ['met-purpose.jpg', '50% 55%']
+    'virtues': ['met-virtues.jpg', '50% 12%'], 'self-purchase': ['met-self-purchase.jpg', '50% 16%'], 'purpose': ['met-purpose.jpg', '50% 55%']
   };
   var HERO = { 'public-luxury': ['met-hero.jpg', '50% 16%'] };
   /* cartels : [auteur (ou [français, anglais]), [titre, date] en français, [titre, date] du catalogue du musée] */
@@ -29,11 +29,11 @@
     'inclusion': ['', ['Pendentif-amulette, sphère de cristal de roche', 'IVe-Ve siècle'], ['Rock Crystal Amuletic Sphere Pendant', '4th–5th century']],
     'trust': ['Petrus Christus', ['Un orfèvre dans son atelier', '1449'], ['A Goldsmith in his Shop', '1449']],
     'rarity': ['Nicolas Antoine Taunay', ['Grand Collier en Brillants des Srs Boehmer et Bassange', 'vers 1785'], ['Grand Collier en Brillants des Srs Boehmer et Bassange', 'ca. 1785']],
-    'gold': ['', ['Couronne en or, art étrusque', 'IVe-IIIe siècle av. J.-C.'], ['Etruscan gold wreath', '4th–3rd century BCE']],
+    'gold': ['', ['Couronne de lierre en or, art grec', 'IVe-IIIe siècle av. J.-C.'], ['Wreath of ivy and berries, Greek', '4th–3rd century BCE']],
     'icon': ['Wetherell & Janaway', ['Montre', 'vers 1790'], ['Watch', 'ca. 1790']],
     'hand': ['Charles Sprague Pearce', ['Le Joaillier arabe', 'vers 1882'], ['The Arab Jeweler', 'ca. 1882']],
     'time': ['George Harrison', ['Boîtier de montre', 'vers 1770'], ['Watch case', 'ca. 1770']],
-    'virtues': ['', ['Bague, Angleterre', 'XIVe siècle'], ['Finger Ring, British', '14th century']],
+    'virtues': ['', ['Broche aux saphirs et aux grenats, Angleterre ou France', '1250-1300'], ['Ring Brooch, British or French', '1250–1300']],
     'self-purchase': ['Jean Auguste Dominique Ingres', ['La Princesse de Broglie', '1851-1853'], ['Princesse de Broglie', '1851–53']],
     'purpose': ['', ['Collier de coquillages, Venado Beach', 'Ve-Xe siècle'], ['Shell Necklace, Venado Beach', '5th–10th century']]
   };
@@ -100,7 +100,7 @@
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function ty(s) { return (s || '').replace(/'/g, '’').replace(/ ([?!:;»])/g, ' $1').replace(/« /g, '« '); }
   function norm(s) { return (s || '').replace(/[’']/g, "'").replace(/[   \s]+/g, ' ').trim(); }
-  function pic(slug, big) { var d = (big && HERO[slug]) || IM[slug], im = new Image(); im.alt = ''; im.decoding = 'async'; im.src = d[0]; im.style.objectPosition = d[1]; return im; }
+  function pic(slug, big) { var d = (big && HERO[slug]) || IM[slug], im = new Image(); im.alt = ''; im.decoding = 'async'; im.src = big ? d[0].replace('met-', 'grand-') : d[0]; im.style.objectPosition = d[1]; return im; }
   function work(slug) { var w = WK[slug]; if (!w) return null; var fr = L() === 'fr', a = w[0], t = fr ? w[1] : w[2]; if (a && a.pop) a = fr ? a[0] : a[1]; return { a: a, t: t[0], d: t[1] }; }
   function cartel(slug) { var w = work(slug); return w ? (w.a ? w.a + ', ' : '') + w.t + ', ' + w.d : ''; }
   function cartelNode(slug, cls) { var w = work(slug), s = el('span', cls); if (!w) return s; if (w.a) s.appendChild(document.createTextNode(w.a + ', ')); s.appendChild(el('i', '', w.t)); s.appendChild(put(el('span'), ', ' + w.d)); return s; }
@@ -430,7 +430,7 @@
     });
   }
   /* frise en images : cimaise (m), grand format (n) ; frise typographique : ligne claire (o) */
-  var FZIM = [['met-purpose.jpg', '50% 55%'], ['met-public-luxury.jpg', '50% 25%'], ['met-forever.jpg', '50% 85%'], ['met-hero.jpg', '0% 60%'], ['met-icon.jpg', '50% 68%'], ['met-trust.jpg', '60% 30%'], ['met-art-deco-india.jpg', '40% 42%'], ['met-hand.jpg', '50% 30%'], ['met-forever.jpg', '50% 25%'], ['met-virtues.jpg', '45% 55%'], ['met-archive.jpg', '50% 45%'], ['met-inclusion.jpg', '50% 60%'], ['met-public-luxury.jpg', '20% 70%']];
+  var FZIM = [['met-purpose.jpg', '50% 55%'], ['met-public-luxury.jpg', '50% 25%'], ['met-forever.jpg', '50% 85%'], ['met-hero.jpg', '0% 60%'], ['met-icon.jpg', '50% 68%'], ['met-trust.jpg', '60% 30%'], ['met-art-deco-india.jpg', '40% 42%'], ['met-hand.jpg', '50% 30%'], ['met-forever.jpg', '50% 25%'], ['met-virtues.jpg', '50% 12%'], ['met-archive.jpg', '50% 45%'], ['met-inclusion.jpg', '50% 60%'], ['met-public-luxury.jpg', '20% 70%']];
   function fzImg(x, t) { var q = FZIM[t.fzd.indexOf(x)] || FZIM[0], im = new Image(); im.alt = ''; im.decoding = 'async'; im.src = q[0]; im.style.objectPosition = q[1]; return im; }
   function friseM(f, d, items, t, v) {
     var n = items.length;
@@ -1600,7 +1600,7 @@
     var list = vwList(), d = DATA[L()]; if (!list.length) return; if (!vwEl || vwEl.lang !== L()) vwBuild();
     vwAt = (i + list.length) % list.length; var slug = list[vwAt], e = d.by[slug], w = work(slug), o = vwEl;
     o.n.textContent = (vwAt < 9 ? '0' : '') + (vwAt + 1) + ' / ' + list.length;
-    o.im.src = IM[slug][0]; o.im.alt = cartel(slug);
+    o.im.src = IM[slug][0].replace('met-', 'grand-'); o.im.alt = cartel(slug);
     o.ca.textContent = w && w.a ? w.a : ''; o.ct.textContent = w ? w.t : ''; put(o.cd, (w ? w.d + ' · ' : '') + MET);
     o.lk.dataset.open = slug; o.lk.dataset.rb = e.rubric; o.k.textContent = rubric(e.rubric); o.lt.textContent = ty(e.title);
   }
@@ -1635,7 +1635,7 @@
     var list = d.order.filter(function (k) { return d.by[k].rubric === sec; }); if (!list.length) return;
     var t = tx(), inn = el('div', 'rp-in'), hd = el('header', 'rp-h'), lead = d.by[list[0]], la = el('a', 'rp-l'), li = el('span', 'rp-li'), lx = el('span', 'rp-lx'), g = el('div', 'rp-g'), ot = el('nav', 'rp-o');
     hd.appendChild(el('div', 'rp-k', t.res(list.length))); hd.appendChild(el('h1', 'rp-t', rubric(sec))); inn.appendChild(hd);
-    la.dataset.open = lead.slug; la.href = '#'; if (IM[lead.slug]) li.appendChild(pic(lead.slug)); la.appendChild(li);
+    la.dataset.open = lead.slug; la.href = '#'; if (IM[lead.slug]) li.appendChild(pic(lead.slug, true)); la.appendChild(li);
     lx.appendChild(el('span', 'rp-lt', ty(lead.title))); lx.appendChild(el('span', 'rp-ls', ty(lead.standfirst || lead.dek))); lx.appendChild(el('span', 'rp-lr', t.vwr + ' →')); la.appendChild(lx); inn.appendChild(la);
     list.slice(1).forEach(function (k) {
       var e = d.by[k], a = el('a', 'rp-c'), ci = el('span', 'rp-ci'); a.dataset.open = k; a.href = '#'; if (IM[k]) ci.appendChild(pic(k)); a.appendChild(ci);
