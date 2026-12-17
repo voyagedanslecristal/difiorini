@@ -460,9 +460,6 @@ nav.tb .hd-sl{display:none}
 
 /* ---------- 34 : exergue ---------- */
 .xg{display:none}
-.i34 #host .pv-tx .xg{display:block;margin:36px -84px 38px;padding:24px 0 26px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);text-align:center;text-indent:0;font-family:'Libre Caslon Display','EB Garamond','Noto Serif SC',serif;font-size:31px;line-height:1.24;letter-spacing:-.2px;color:var(--ink);text-wrap:balance;hyphens:manual}
-.i34 #host .pv-tx .xg::before{content:'';display:block;width:7px;height:7px;background:var(--ac);transform:rotate(45deg);margin:0 auto 18px}
-@media (max-width:900px){.i34 #host .pv-tx .xg{margin:28px 0 30px;font-size:23px;padding:20px 0 22px}}
 
 /* ---------- 35 : signature ---------- */
 .by{display:none}.i35 .by{display:inline}
@@ -483,7 +480,6 @@ nav.tb .hd-sl{display:none}
   .rg-s{display:flex;flex-direction:column;position:sticky;transition:top .25s ease,height .25s ease}
   .i36.art #host .pv-ct>.pv-ar{grid-column:2;max-width:none;margin:0}
   .i36.art #host .ah,.i36.art #host .pv-ar .pv-fg{display:none}
-  .i36.art #host .pv-tx .xg{margin-left:0;margin-right:0}
   .rg-i{position:relative;flex:1;min-height:0;overflow:hidden;background:#111}
   .rg-i img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .rg-c{display:block;flex:none;padding:10px 20px 12px var(--hrx,36px);font:13.5px/1.4 'EB Garamond','Noto Serif SC',serif;color:var(--dim);background:var(--bg)}
@@ -1831,7 +1827,16 @@ html.st-a .sky i.r::before,html.st-a .sky i.r::after{display:none}
 .zh #host .pv-tx .tfig figcaption{font-style:normal}
 @media (max-width:600px){#host .pv-tx .tfig{margin:34px 0 36px}}
 /* plus de losanges : ni exergue, ni sources, ni listes d'essais */
-.i34 #host .pv-tx .xg::before,#host .pv-rf li::before,#host .pv-orn b,#host .pv-sec::before,#host .pv-sec .pv-sl::after,#host .pv-oh::before,.rp-h::before,#host .ph-q::before,.ph .ph-k::before{content:none!important;display:none!important}
+#host .pv-rf li::before,#host .pv-orn b,#host .pv-sec::before,#host .pv-sec .pv-sl::after,#host .pv-oh::before,.rp-h::before,#host .ph-q::before,.ph .ph-k::before{content:none!important;display:none!important}
 #host .pv-sq,.pv-sq{display:none!important}
 #host .pv-rf li{padding-left:0}
-.i34 #host .pv-tx .xg{margin-left:0;margin-right:0}
+
+/* ---------- l'exergue dans la marge : grande italique au fer à droite, coupée au sens ---------- */
+.i34 #host .pv-tx .xg{display:block;margin:36px 0 38px;padding:0 0 0 14%;text-align:left;text-indent:0;hyphens:manual;-webkit-hyphens:manual;font:italic 400 25px/1.36 'EB Garamond','Noto Serif SC',serif;color:var(--ink)}
+.xg-t,.xg-l{display:block}.xg-l{white-space:nowrap}.xg-w{text-wrap:balance}
+.i34 #host .pv-tx.xg-m{position:relative}
+.i34 #host .pv-tx.xg-m .xg{position:absolute;right:calc(100% + var(--xg,38px));top:var(--xt,0);height:var(--xh,auto);width:var(--xw,240px);margin:0;padding:0;text-align:right;font-size:var(--xf,26px)}
+.xg-m .xg-t{position:sticky;top:var(--xs,150px)}
+.xg-m .xg-p{margin-right:-.23em}
+.zh.i34 #host .pv-tx .xg{font-style:normal;line-height:1.7;font-size:21px;letter-spacing:.04em}
+.zh.i34 #host .pv-tx.xg-m .xg{font-size:calc(var(--xf,26px)*.82)}.zh .xg-m .xg-p{margin-right:-.6em}

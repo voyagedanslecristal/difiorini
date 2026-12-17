@@ -1419,6 +1419,45 @@
       if (on[36]) fitRg(rg, ct, ar);
     }
   }
+  /* l'exergue est coupé au sens, comme un vers : nombre de mots par ligne (de signes en chinois) ; si le texte change, la coupe se fait seule */
+  var XL = { 'public-luxury': { fr: '3132232', en: '233134', it: '133134', zh: '10 3 10 8' },
+    'art-deco-india': { fr: '34331', en: '3241', it: '33321', zh: '9654' },
+    'archive': { fr: '23112', en: '2313', it: '22132', zh: '7345' },
+    'lab-grown': { fr: '421221', en: '321221', it: '421212', zh: '5585' },
+    'forever': { fr: '223322', en: '24323', it: '222322', zh: '475574' },
+    'inclusion': { fr: '3223322', en: '342332', it: '313332', zh: '10 4 4 10 3' },
+    'trust': { fr: '2422', en: '1224', it: '2422', zh: '365' },
+    'rarity': { fr: '22233', en: '33233', it: '22233', zh: '7373' },
+    'gold': { fr: '31222', en: '31222', it: '31222', zh: '6845' },
+    'icon': { fr: '32421233', en: '32332324', it: '2332234', zh: '10 8 2 10 6 7' },
+    'hand': { fr: '32232', en: '2343', it: '32232', zh: '765' },
+    'time': { fr: '331122', en: '24123', it: '24122', zh: '5975' },
+    'virtues': { fr: '34232323', en: '4532424', it: '23242221', zh: '10 5 5 7 4 5' },
+    'self-purchase': { fr: '223312', en: '1422', it: '222412', zh: '647' },
+    'purpose': { fr: '432322', en: '252322', it: '252322', zh: '47465' } };
+  function vers(slug, q) {
+    var b = el('blockquote', 'xg'), t = el('span', 'xg-t'), zh = L() === 'zh', c = (XL[slug] || {})[L()] || '', u = zh ? Array.from(q.trim()) : q.trim().split(/[ \n]+/), n = (c.indexOf(' ') < 0 ? c.split('') : c.split(' ')).map(Number), i = 0;
+    b.setAttribute('aria-hidden', 'true'); b.appendChild(t);
+    if (n.reduce(function (a, x) { return a + x; }, 0) !== u.length) { t.className += ' xg-w'; t.textContent = q; return b; }
+    n.forEach(function (k) {
+      var l = u.slice(i, i + k).join(zh ? '' : ' '), m = /^(.*?)([.,，。])$/.exec(l), s = el('span', 'xg-l', m ? m[1] : l); i += k;
+      if (m) s.appendChild(el('span', 'xg-p', m[2])); t.appendChild(s); t.appendChild(document.createTextNode(' '));
+    });
+    return b;
+  }
+  /* la marge : l'exergue reste présent du paragraphe qui précède à celui qui suit ; sans place à gauche, il revient en retrait dans le texte */
+  var xro = null, xrt = null;
+  function marge() {
+    var t = host.querySelector('.pv-ar .pv-tx'), x = t && t.querySelector('.xg'); if (!x) return;
+    if (window.ResizeObserver && xrt !== t) { if (xro) xro.disconnect(); xrt = t; xro = new ResizeObserver(function () { marge(); }); xro.observe(t); }
+    var r = t.getBoundingClientRect(), z = r.width / (t.offsetWidth || 1) || 1, ok = r.left >= 245;
+    t.classList.toggle('xg-m', ok); if (!ok) return; r = t.getBoundingClientRect();
+    var p = x.previousElementSibling, n = x.nextElementSibling, q = n && n.nextElementSibling;
+    var a = (p && p.tagName === 'P' ? p : n).getBoundingClientRect(), e = (q && q.tagName === 'P' ? q : n).getBoundingClientRect(), gap = r.left < 330 ? 36 : 56, w = Math.min(r.left - gap - 20, 300 * z);
+    var v = { '--xt': (a.top - r.top) / z + 'px', '--xh': (e.bottom - a.top) / z + 'px', '--xg': gap / z + 'px', '--xw': w / z + 'px', '--xf': Math.min(27, w / z / 8.6).toFixed(2) + 'px', '--xs': Math.max(150, innerHeight * .25) / z + 'px' };
+    for (var k in v) if (x.style.getPropertyValue(k) !== v[k]) x.style.setProperty(k, v[k]);
+  }
+  window.addEventListener('resize', function () { marge(); });
   function article() {
     var ar = host.querySelector('.pv-ar'); root.classList.toggle('art', !!ar); if (!ar) { root.style.removeProperty('--pgc'); return; }
     var d = DATA[L()], slug = curSlug(ar); if (!d || !slug) return;
@@ -1437,10 +1476,10 @@
       [['LinkedIn', 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(u)], ['X', 'https://twitter.com/intent/tweet?url=' + encodeURIComponent(u) + '&text=' + encodeURIComponent(ti)], [t.mail, 'mailto:?subject=' + encodeURIComponent(ti) + '&body=' + encodeURIComponent(u)]].forEach(function (x) { var a = el('a', '', x[0]); a.href = x[1]; a.target = '_blank'; a.rel = 'noopener'; sh.appendChild(a); });
       am.appendChild(sh);
     }
-    /* 34 : l'exergue précède le paragraphe d'où il est tiré */
+    /* 34 : l'exergue, en italique dans la marge, accompagne le paragraphe d'où il est tiré */
     if (txb && !txb.querySelector('.xg') && XG[slug]) {
       var x = XG[slug], ps = [].filter.call(txb.children, function (c) { return c.tagName === 'P'; }), ss = sents(e.paras[x[0]], L() === 'zh');
-      if (ps.length === e.paras.length && ss.length === x[2] && ss[x[1]]) txb.insertBefore(el('blockquote', 'xg', ty(ss[x[1]])), ps[x[0]]);
+      if (ps.length === e.paras.length && ss.length === x[2] && ss[x[1]]) { txb.insertBefore(vers(slug, ty(ss[x[1]])), ps[x[0]]); marge(); }
     }
     /* 35 : la signature ferme l'essai, après les sources */
     if (!ar.querySelector('.sg')) {
