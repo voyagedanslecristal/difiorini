@@ -1831,12 +1831,12 @@ html.st-a .sky i.r::before,html.st-a .sky i.r::after{display:none}
 #host .pv-sq,.pv-sq{display:none!important}
 #host .pv-rf li{padding-left:0}
 
-/* ---------- l'exergue dans la marge : grande italique au fer à droite, coupée au sens ---------- */
-.i34 #host .pv-tx .xg{display:block;margin:42px 0 46px;padding:0 0 0 12%;text-align:left;text-indent:0;hyphens:manual;-webkit-hyphens:manual;font:italic 400 32px/1.22 'EB Garamond','Noto Serif SC',serif;color:var(--ink)}
+/* ---------- l'exergue dans la marge : grande italique au fer à droite, en bloc serré ---------- */
+.i34 #host .pv-tx .xg{display:block;margin:42px 0 46px;padding:0 0 0 12%;text-align:left;text-indent:0;hyphens:manual;-webkit-hyphens:manual;font:italic 400 27px/1.3 'EB Garamond','Noto Serif SC',serif;color:var(--ink)}
 .xg-t,.xg-l{display:block}.xg-l{white-space:nowrap}.xg-w{text-wrap:balance}
 .i34 #host .pv-tx.xg-m{position:relative}
 .i34 #host .pv-tx.xg-m .xg{position:absolute;right:calc(100% + var(--xg,38px));top:var(--xt,0);height:var(--xh,auto);width:var(--xw,240px);margin:0;padding:0;text-align:right;font-size:var(--xf,26px)}
 .xg-m .xg-t{position:sticky;top:var(--xs,150px)}
 .xg-m .xg-p{margin-right:-.23em}
-.zh.i34 #host .pv-tx .xg{font-style:normal;line-height:1.6;font-size:25px;letter-spacing:.04em}
-.zh.i34 #host .pv-tx.xg-m .xg{font-size:calc(var(--xf,26px)*.78)}.zh .xg-m .xg-p{margin-right:-.6em}
+.zh.i34 #host .pv-tx .xg{font-style:normal;line-height:1.6;font-size:22px;letter-spacing:.04em}
+.zh.i34 #host .pv-tx.xg-m .xg{font-size:calc(var(--xf,26px)*.82)}.zh .xg-m .xg-p{margin-right:-.6em}

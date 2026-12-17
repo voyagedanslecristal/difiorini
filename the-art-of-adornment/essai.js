@@ -1419,22 +1419,22 @@
       if (on[36]) fitRg(rg, ct, ar);
     }
   }
-  /* l'exergue est coupé au sens, comme un vers : nombre de mots par ligne (de signes en chinois) ; si le texte change, la coupe se fait seule */
-  var XL = { 'public-luxury': { fr: '3132232', en: '233134', it: '133134', zh: '10 3 10 8' },
-    'art-deco-india': { fr: '34331', en: '3241', it: '33321', zh: '9654' },
-    'archive': { fr: '23112', en: '2313', it: '22132', zh: '7345' },
-    'lab-grown': { fr: '421221', en: '321221', it: '421212', zh: '5585' },
-    'forever': { fr: '223322', en: '24323', it: '222322', zh: '475574' },
-    'inclusion': { fr: '3223322', en: '31323311', it: '3112332', zh: '10 4 4 10 3' },
-    'trust': { fr: '2422', en: '1224', it: '23122', zh: '365' },
-    'rarity': { fr: '22233', en: '33233', it: '22233', zh: '7373' },
-    'gold': { fr: '31222', en: '31222', it: '31222', zh: '6845' },
-    'icon': { fr: '32421233', en: '32332324', it: '23322124', zh: '10 8 2 10 6 7' },
-    'hand': { fr: '32232', en: '2343', it: '32232', zh: '765' },
-    'time': { fr: '2131122', en: '24123', it: '24122', zh: '5975' },
-    'virtues': { fr: '34232323', en: '4532424', it: '23242221', zh: '10 5 5 7 4 5' },
-    'self-purchase': { fr: '223312', en: '1422', it: '222412', zh: '647' },
-    'purpose': { fr: '432322', en: '252322', it: '2232322', zh: '47465' } };
+  /* l'exergue forme un bloc serré aux lignes égales : nombre de mots par ligne (de signes en chinois) ; si le texte change, la coupe se fait seule */
+  var XL = { 'public-luxury': { fr: '33334', en: '34234', it: '32334', zh: '10 3 10 8' },
+    'art-deco-india': { fr: '3452', en: '334', it: '3342', zh: '969' },
+    'archive': { fr: '423', en: '423', it: '325', zh: '10 9' },
+    'lab-grown': { fr: '5241', en: '23231', it: '52212', zh: '10 8 5' },
+    'forever': { fr: '3443', en: '563', it: '32332', zh: '4 7 10 11' },
+    'inclusion': { fr: '43532', en: '332342', it: '32442', zh: '10 8 10 3' },
+    'trust': { fr: '343', en: '333', it: '433', zh: '95' },
+    'rarity': { fr: '3333', en: '4334', it: '2334', zh: '10 10' },
+    'gold': { fr: '433', en: '433', it: '433', zh: '689' },
+    'icon': { fr: '3532322', en: '444334', it: '353233', zh: '10 10 10 6 7' },
+    'hand': { fr: '435', en: '354', it: '435', zh: '7 11' },
+    'time': { fr: '33222', en: '3423', it: '23222', zh: '5975' },
+    'virtues': { fr: '434344', en: '56445', it: '334332', zh: '10 10 7 9' },
+    'self-purchase': { fr: '3433', en: '243', it: '43312', zh: '10 7' },
+    'purpose': { fr: '44332', en: '6343', it: '5434', zh: '11 4 11' } };
   function vers(slug, q) {
     var b = el('blockquote', 'xg'), t = el('span', 'xg-t'), zh = L() === 'zh', c = (XL[slug] || {})[L()] || '', u = zh ? Array.from(q.trim()) : q.trim().split(/[ \n]+/), n = (c.indexOf(' ') < 0 ? c.split('') : c.split(' ')).map(Number), i = 0;
     b.setAttribute('aria-hidden', 'true'); b.appendChild(t);
@@ -1453,8 +1453,8 @@
     var r = t.getBoundingClientRect(), z = r.width / (t.offsetWidth || 1) || 1, ok = r.left >= 245;
     t.classList.toggle('xg-m', ok); if (!ok) return; r = t.getBoundingClientRect();
     var p = x.previousElementSibling, n = x.nextElementSibling, q = n && n.nextElementSibling;
-    var a = (p && p.tagName === 'P' ? p : n).getBoundingClientRect(), e = (q && q.tagName === 'P' ? q : n).getBoundingClientRect(), gap = r.left < 330 ? 32 : 48, w = Math.min(r.left - gap - 24, 320 * z), top = Math.max(146, innerHeight * .22), nl = x.querySelectorAll('.xg-l').length || 8;
-    var v = { '--xt': (a.top - r.top) / z + 'px', '--xh': (e.bottom - a.top) / z + 'px', '--xg': gap / z + 'px', '--xw': w / z + 'px', '--xf': Math.min(38, w / z / 8.15, (innerHeight - top - 24) / z / nl / 1.22).toFixed(2) + 'px', '--xs': top / z + 'px' };
+    var a = (p && p.tagName === 'P' ? p : n).getBoundingClientRect(), e = (q && q.tagName === 'P' ? q : n).getBoundingClientRect(), gap = (r.left < 330 ? 36 : 50) * z, w = Math.min(r.left - gap - 16, 320 * z), top = Math.max(146, innerHeight * .23);
+    var v = { '--xt': (a.top - r.top) / z + 'px', '--xh': (e.bottom - a.top) / z + 'px', '--xg': gap / z + 'px', '--xw': w / z + 'px', '--xf': Math.min(28.35, w / z / 9).toFixed(2) + 'px', '--xs': top / z + 'px' };
     for (var k in v) if (x.style.getPropertyValue(k) !== v[k]) x.style.setProperty(k, v[k]);
   }
   window.addEventListener('resize', function () { marge(); });
