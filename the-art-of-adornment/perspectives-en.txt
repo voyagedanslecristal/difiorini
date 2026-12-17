@@ -26,7 +26,7 @@ fig: art-public-luxury-pompee.jpg | Gabriel de Saint-Aubin, *The Triumph of Pomp
 
 More than a thousand years later, at Saint-Denis, a porphyry vase is waiting in a chest. Abbot Suger discovers it, admires the polish of this antique stone and imagines another destiny for it. He commissions a mount of gilded silver and makes wings and an eagle's head spring up around the vase. Matter receives the form of flight. Intended for the service of the altar, the object seems to make visible the movement to which Suger invites the soul.
 
-fig: art-public-luxury-aigle.jpg | *Suger’s Eagle*, antique porphyry vase mounted in silver-gilt in the twelfth century, detail. Musée du Louvre, Paris. Photo Shonagon, CC0.
+fig: art-public-luxury-aigle.jpg | *Suger’s Eagle*, antique porphyry vase mounted in silver-gilt in the twelfth century, colour plate, c. 1876-1883, detail. Rijksmuseum, Amsterdam, CC0.
 
 In his writings, the abbot describes the strange state into which the beauty of gems plunges him. Their brilliance tears him from outward cares and leads him from material things to the immaterial, in a region that seems to him to lie between earth and heaven. The stone becomes the beginning of a passage. Its preciousness opens the gaze to what exceeds matter, as if light, in crossing the gems, could draw the mind along after it.
 
@@ -78,7 +78,7 @@ title: What Art Deco Owes to India
 standfirst: In 1928, the Patiala necklace gives a princely treasure the new lines of platinum. In its stones several histories meet, which the jeweller's signature is not enough to tell. India helped to shape the modernity of adornment, even in the works that Europe claims as its own.
 dek: The Patiala necklace, the work of a prince as much as of a workshop.
 
-fig: art-art-deco-india-a1.jpg | Bhupinder Singh, Maharaja of Patiala, anonymous photograph, c. 1910, detail. Public domain.
+fig: art-art-deco-india-a1.jpg | Bhupinder Singh, Maharaja of Patiala, anonymous photograph, 1911, detail. Public domain.
 
 In 1928, Cartier completes for Bhupinder Singh, Maharaja of Patiala, a necklace whose five rows of chains descend over the chest like an architecture of light. Two thousand nine hundred and thirty diamonds make up a parure of nearly a thousand carats. At its centre, the De Beers displays its 234.65 yellow carats. Discovered at Kimberley in 1888, shown at the Exposition Universelle in Paris the following year, the African stone joined the Indian treasury before returning to France to receive a setting. The necklace already carries more worlds than a single gaze can embrace.
 
@@ -137,7 +137,7 @@ This unity has its self-evidence, and its share of construction. Jewels long pur
 
 In that same year, 1983, there appears in Cambridge *The Invention of Tradition*, edited by Eric Hobsbawm and Terence Ranger. The book examines the formation of traditions on which an apparent antiquity confers authority, notably the attribution of tartans to the Scottish clans and certain rituals of the British monarchy. The comparison sheds light on how jewellery heritages are constituted. The works do possess a history of their own. To bring them together nonetheless supposes choosing what they will represent in one another's company. Between their birth and their exhibition comes the gaze of another age.
 
-fig: art-archive-b3.jpg | Robert Ronald McIan, *Buchanan*, plate from *The Clans of the Scottish Highlands*, 1845, detail.
+fig: art-archive-b3.jpg | Henry Raeburn, *Colonel Alastair Ranaldson Macdonell of Glengarry*, 1812, detail. National Galleries of Scotland, Edinburgh.
 
 The vocabulary bears the trace of it. The jewels of carved stones that Cartier creates in the 1920s and 1930s wait until the 1970s to receive the name "Tutti Frutti". The expression "Art Deco" spreads widely in the 1960s, long after the forms it gathers under its authority. These names help us to recognise. They also direct our gaze, bringing certain works together and leaving others in the margins. A style ends by seeming always to have possessed the unity we give it after the fact.
 
@@ -224,7 +224,7 @@ title: Forever, Really?
 standfirst: At the foot of the Louvre, Lavoisier watches diamonds burn away. Nearly two centuries later, an advertising line promises them eternity. Between the chemist's experiment and the desire of lovers, the stone reveals a stubborn confusion between what withstands time and what might escape it.
 dek: The eternity of gems depends on those who keep them.
 
-fig: art-forever-d1.jpg | Jacques-Louis David, *Antoine Laurent Lavoisier and His Wife*, 1788, detail of the instruments. The Metropolitan Museum of Art, New York.
+fig: art-forever-d1.jpg | Jacques-Louis David, *Antoine Laurent Lavoisier and His Wife*, 1788, detail. The Metropolitan Museum of Art, New York.
 
 In the Jardin de l'Infante, at the foot of the Louvre, the rays of the sun gather at the focus of a lens. The year is 1772. Lavoisier and his colleagues are pursuing their research into the destruction of diamond by fire. Under the effect of heat, the stone burns away. What seemed to oppose an absolute resistance to the world can disappear before the eyes of those observing it. The light the diamond appeared to contain with such magnificence now supplies the energy of its destruction.
 
@@ -242,7 +242,7 @@ fig: art-forever-d2.jpg | Hyacinthe Rigaud, *Louis XV at the Age of Five in the 
 
 It adorns the sword of the First Consul, then later joins the Greek diadem of the Empress Eugénie. In 1887, the Regent escapes the sale of the Crown diamonds and is assigned to the Louvre. It also remains out of reach during the theft of 2025. Its permanence impresses us because so many of the powers to which it lent its brilliance have vanished. Yet at each stage, a decision made the next one possible. Someone recognised what it represented and decided that it deserved to be preserved.
 
-fig: art-forever-d3.jpg | The Regent. Musée du Louvre, Paris. Photo Tangopaso, public domain.
+fig: art-forever-d3.jpg | The Regent. Musée du Louvre, Paris. Photo [Mickaël Schauli](https://commons.wikimedia.org/wiki/File:Le_r%C3%A9gent_au_Mus%C3%A9e_du_Louvre.jpg), cropped, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/deed.en).
 
 In 1947, Frances Gerety, a copywriter at N. W. Ayer in Philadelphia, writes for De Beers four words that have become familiar. *A Diamond Is Forever*. The line brings together the resistance of the mineral and the aspiration of people who love each other. It slides a physical property towards an emotional promise. The diamond is given the task of guaranteeing what no one can know of the future. A human uncertainty thus finds its expression in the apparent solidity of a stone.
 
@@ -300,7 +300,7 @@ The word flaw belongs to the judgement passed on this encounter. It supposes an 
 
 The photographs of Gübelin and John Koivula give this reading a sensory depth. Enlarged, the inner figures seem to acquire the expanse of a landscape. We lend them the names of familiar beings or things in order to approach forms born in conditions foreign to our experience. The silk and the garden also express this attempt at taming. Through them, language brings the depths into the visible world. The microscope then extends the gaze into spaces of which their smallness had deprived us.
 
-fig: art-inclusion-e4.jpg | A landscape of inclusions in a spinel. Photo [Laurent Massi](https://commons.wikimedia.org/wiki/File:Cosmic-like_landscape_inclusions_in_a_gem_spinel.png), cropped, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.en).
+fig: art-inclusion-e4.jpg | *Pietra paesina*, a limestone whose cut surface draws a landscape. Museo di storia naturale, Gagliole, Italy, CC0.
 
 The Juína diamond leads us back to this threshold. Its derisory price belongs to the history of trade, the ringwoodite it shelters to that of the depths of the Earth. The two values coexisted in the same stone before researchers knew how to open the second. A few millimetres contained an access to hundreds of kilometres of darkness. What we called a flaw was already there, available to a gaze capable of recognising in the minute a part of immensity.
 
@@ -410,7 +410,7 @@ title: Gold Never Dies
 standfirst: Gold crosses the centuries by changing form. A wedding ring may receive a matter once devoted to gods whose names we have forgotten. Its permanence confronts us with a more secret fragility, that of the works that disappear so that it may go on living.
 dek: The metal remains, the works disappear.
 
-fig: art-gold-h2.jpg | Funerary mask in gold, Lambayeque (Sicán), Peru, ninth to eleventh century. The Metropolitan Museum of Art, New York.
+fig: art-gold-h2.jpg | Funerary mask, Lambayeque (Sicán), Peru, tenth to eleventh century. The Metropolitan Museum of Art, New York.
 
 At Cajamarca, in 1533, a treasure becomes a quantity. The riches gathered for the ransom of Atahualpa pass through the fire, then across the scales of the conquerors. The goldsmith's art of an entire world is turned into ingots. Works whose form carried a sacred meaning enter the language of weight. The metal remains, available for other uses, while the figures to which hands had devoted their art disappear. The history of gold contains this strange possibility of surviving the destruction of what it embodied.
 
@@ -459,7 +459,7 @@ fig: art-icon-i1.jpg | Renault FT tank, 1918, Glade of the Armistice, Rethondes.
 
 Half a century later, in New York, a small screwdriver accompanies a bracelet. In 1969, Aldo Cipullo designs for Cartier the Love, an oval bangle composed of two halves that screw together around the wrist. The object arrives with an operation to be performed. Closing it demands attention and readily calls for another hand. Conceived in the spirit of a jewel shared by a couple, it gives attachment a form that can be felt physically. The screw holds the gold around the body, and the name of the bracelet invites us to read in this mechanism the promise of a bond.
 
-fig: art-icon-i2.jpg | Taxis on Fifth Avenue, New York, August 1973. Photo Dan McCoy, National Archives, Washington.
+fig: art-icon-i2.jpg | Lower Manhattan seen from the harbour, c. 1969. Photo [Dada1960](https://commons.wikimedia.org/wiki/File:Lower_Manhattan_Skyline_from_New_York_Harbor,_circa_1966-1969.jpg), cropped, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.en).
 
 This promise keeps an ambiguity. What binds can reassure as much as it restrains. The jewel makes perceptible, in a few grams of metal, a difficulty of love, the desire to give duration to what remains free to escape us. Its clasp shares in its meaning. Opening and closing become charged gestures, capable of receiving different senses according to the history of those who perform them. The design resolves nothing of this tension. It gives it a form precise enough for a body to inhabit.
 
@@ -541,7 +541,7 @@ title: The Time of Stones, the Time of Maisons
 standfirst: A diamond may have crossed billions of years before receiving a form and a name. Then a few decades are enough for it to keep the memory of a person. Between the depth of the Earth and that of a life, the jewel holds together durations that everything seemed to separate.
 dek: A billion years in the hollow of a hand.
 
-fig: art-time-k1.jpg | Diamond crystal in kimberlite, Mir mine, Siberia. Photo [James St. John](https://commons.wikimedia.org/wiki/File:Diamond_in_kimberlite_%28Mir_Kimberlite_Pipe%2C_Malo-Botuoba_Kimberlite_Field%2C_~354-360_Ma%3B_Mir_Diamond_Mine%2C_Siberia%2C_Russia%29_%2817440851983%29.jpg), cropped, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/deed.en).
+fig: art-time-k1.jpg | Diamond crystal on kimberlite, South Africa. Photo [Géry Parent](https://commons.wikimedia.org/wiki/File:Diamant_sur_kimberlite_%28R%C3%A9publique_d%27Afrique_du_Sud%29.JPG), cropped, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.en).
 
 For more than a billion years, a diamond may remain in the depths of the Earth. Then comes the ascent. In a few hours, sometimes a few days, a kimberlite magma tears it from its long residence in the mantle and carries it towards the surface. Geologists describe this journey from depths of one hundred and fifty to two hundred kilometres for many of the diamonds that reach us. In the history of a single stone, an almost inconceivable waiting and a lightning speed may thus follow each other. Jewellery receives this meeting of times in the hollow of a hand.
 
@@ -629,7 +629,7 @@ fig: art-self-purchase-m4.jpg | Johannes Vermeer, *Young Woman with a Pearl Neck
 
 In the archives of Arles, a woman appears through the jewels with which she has had to part. Her husband is ill; she has pledged them at the municipal pawnshop. The episode, noted by the historian Patricia Payn-Echalier, brings to the surface what portraits of women in their finery often leave outside the frame. Wealth worn on the body can become a resource when life gives way. In notarial deeds, "rings and jewels" belong to the vocabulary of goods that are counted and whose fate is decided. Their brilliance has this weight, too.
 
-fig: art-self-purchase-m1.jpg | Ferdinand Heilbuth, *The Mont-de-Piété*, c. 1861, detail. Musée des Beaux-Arts, Dijon.
+fig: art-self-purchase-m1.jpg | After Ferdinand Heilbuth, *The Mont-de-Piété*, print, 1895, detail. Musée Carnavalet, Paris.
 
 Certain contracts of the Ancien Régime reserve these objects for the wife, under provisions whose reach varies with local custom. Inventories reveal, amid the household goods, what a woman keeps as her own. The intimacy of the jewel takes on a material meaning here. What accompanies the body may offer a hold on the world, sometimes a fragile one, when other forms of possession remain less accessible to her. A history of adornment must look at this capacity to act as much as at the beauty of the stones.
 

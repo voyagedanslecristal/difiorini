@@ -26,7 +26,7 @@ fig: art-public-luxury-pompee.jpg | Gabriel de Saint-Aubin, *Le Triomphe de Pomp
 
 Plus de mille ans plus tard, à Saint-Denis, un vase de porphyre attend dans un coffre. L’abbé Suger le découvre, admire le poli de cette pierre antique et lui imagine une autre destinée. Il commande une monture d’argent doré, fait surgir des ailes et une tête d’aigle autour du vase. La matière reçoit la forme de l’envol. Destiné au service de l’autel, l’objet semble rendre visible le mouvement auquel Suger convie l’âme.
 
-fig: art-public-luxury-aigle.jpg | *L’Aigle de Suger*, vase de porphyre antique monté en vermeil au XIIe siècle, détail. Musée du Louvre, Paris. Photo Shonagon, CC0.
+fig: art-public-luxury-aigle.jpg | *L’Aigle de Suger*, vase de porphyre antique monté en vermeil au XIIe siècle, planche en couleurs, vers 1876-1883, détail. Rijksmuseum, Amsterdam, CC0.
 
 Dans ses écrits, l’abbé décrit l’étrange état où le plonge la beauté des gemmes. Leur éclat l’arrache aux préoccupations extérieures et le conduit des choses matérielles aux immatérielles, dans une région qui lui semble tenir entre la terre et le ciel. La pierre devient le commencement d’un passage. Sa préciosité ouvre le regard à ce qui excède la matière, comme si la lumière, en traversant les gemmes, pouvait entraîner l’esprit à sa suite.
 
@@ -78,7 +78,7 @@ title: Ce que l’Art déco doit à l’Inde
 standfirst: En 1928, le collier de Patiala donne à un trésor princier les lignes nouvelles du platine. Dans ses pierres se rencontrent plusieurs histoires que la signature du joaillier ne suffit pas à raconter. L’Inde a contribué à façonner la modernité de la parure, jusque dans les œuvres que l’Europe revendique.
 dek: Le collier de Patiala, œuvre d’un prince autant que d’un atelier.
 
-fig: art-art-deco-india-a1.jpg | Bhupinder Singh, maharajah de Patiala, photographie anonyme, vers 1910, détail. Domaine public.
+fig: art-art-deco-india-a1.jpg | Bhupinder Singh, maharajah de Patiala, photographie anonyme, 1911, détail. Domaine public.
 
 En 1928, Cartier achève pour Bhupinder Singh, maharajah de Patiala, un collier dont les cinq rangs de chaînes descendent sur la poitrine comme une architecture de lumière. Deux mille neuf cent trente diamants composent une parure de près de mille carats. Au centre, le De Beers déploie ses 234,65 carats jaunes. Découverte à Kimberley en 1888, présentée à l’Exposition universelle de Paris l’année suivante, la pierre africaine a rejoint le trésor indien avant de revenir en France recevoir une monture. Le collier porte déjà davantage de mondes qu’un seul regard ne peut en embrasser.
 
@@ -137,7 +137,7 @@ Cette unité possède son évidence, et sa part de construction. Les bijoux ont 
 
 En cette même année 1983 paraît à Cambridge *The Invention of Tradition*, sous la direction d’Eric Hobsbawm et de Terence Ranger. L’ouvrage examine la formation de traditions auxquelles leur apparente ancienneté confère une autorité, notamment l’attribution des tartans aux clans écossais et certains rituels de la monarchie britannique. Le rapprochement éclaire la constitution des patrimoines joailliers. Les œuvres possèdent bien leur histoire propre. Les réunir suppose toutefois de choisir ce qu’elles vont représenter ensemble. Entre leur naissance et leur exposition s’interpose le regard d’une autre époque.
 
-fig: art-archive-b3.jpg | Robert Ronald McIan, *Buchanan*, planche de *The Clans of the Scottish Highlands*, 1845, détail.
+fig: art-archive-b3.jpg | Henry Raeburn, *Le colonel Alastair Ranaldson Macdonell de Glengarry*, 1812, détail. National Galleries of Scotland, Édimbourg.
 
 Le vocabulaire en porte la trace. Les bijoux de pierres sculptées que Cartier crée dans les années 1920 et 1930 attendent les années 1970 pour recevoir le nom de « Tutti Frutti ». L’expression « Art déco » se diffuse largement dans les années 1960, longtemps après les formes qu’elle rassemble sous son autorité. Ces noms nous aident à reconnaître. Ils orientent aussi notre regard, rapprochent certaines œuvres et en laissent d’autres aux marges. Un style finit par sembler avoir toujours possédé l’unité que nous lui donnons après coup.
 
@@ -224,7 +224,7 @@ title: Éternel, vraiment ?
 standfirst: Au pied du Louvre, Lavoisier regarde des diamants se consumer. Près de deux siècles plus tard, une phrase publicitaire leur promet l’éternité. Entre l’expérience du chimiste et le désir des amants, la pierre révèle une confusion tenace entre ce qui résiste au temps et ce qui pourrait lui échapper.
 dek: L’éternité des gemmes tient à ceux qui les gardent.
 
-fig: art-forever-d1.jpg | Jacques-Louis David, *Antoine Laurent Lavoisier et sa femme*, 1788, détail des instruments. The Metropolitan Museum of Art, New York.
+fig: art-forever-d1.jpg | Jacques-Louis David, *Antoine Laurent Lavoisier et sa femme*, 1788, détail. The Metropolitan Museum of Art, New York.
 
 Dans le jardin de l’Infante, au pied du Louvre, les rayons du soleil se concentrent au foyer d’une lentille. Nous sommes en 1772. Lavoisier et ses confrères poursuivent leurs recherches sur la destruction du diamant par le feu. Sous l’effet de la chaleur, la pierre se consume. Ce qui semblait opposer au monde une résistance absolue peut disparaître sous les yeux de ceux qui l’observent. La lumière, que le diamant semblait contenir avec tant de magnificence, fournit désormais l’énergie de sa destruction.
 
@@ -242,7 +242,7 @@ fig: art-forever-d2.jpg | Hyacinthe Rigaud, *Louis XV à cinq ans en costume de 
 
 Elle orne l’épée du Premier consul, puis rejoint plus tard le diadème à la grecque de l’impératrice Eugénie. En 1887, le Régent échappe à la vente des Diamants de la Couronne et est attribué au Louvre. Il demeure également hors d’atteinte lors du vol de 2025. Sa permanence nous impressionne parce que tant de pouvoirs auxquels il a prêté son éclat ont disparu. Pourtant, à chaque étape, une décision a rendu possible la suivante. Quelqu’un a reconnu ce qu’elle représentait et décidé qu’elle méritait d’être conservée.
 
-fig: art-forever-d3.jpg | Le Régent. Musée du Louvre, Paris. Photo Tangopaso, domaine public.
+fig: art-forever-d3.jpg | Le Régent. Musée du Louvre, Paris. Photo [Mickaël Schauli](https://commons.wikimedia.org/wiki/File:Le_r%C3%A9gent_au_Mus%C3%A9e_du_Louvre.jpg), recadrée, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/deed.fr).
 
 En 1947, Frances Gerety, rédactrice chez N. W. Ayer, à Philadelphie, écrit pour De Beers quatre mots devenus familiers. *A Diamond Is Forever*. La phrase rapproche la résistance du minéral et l’aspiration des êtres qui s’aiment. Elle fait glisser une propriété physique vers une promesse affective. Le diamant reçoit la tâche de garantir ce que personne ne peut savoir de l’avenir. Une incertitude humaine trouve ainsi son expression dans la solidité apparente d’une pierre.
 
@@ -300,7 +300,7 @@ Le mot défaut appartient au jugement porté sur cette rencontre. Il suppose une
 
 Les photographies de Gübelin et de John Koivula donnent à cette lecture une profondeur sensible. Agrandies, les figures intérieures semblent acquérir l’étendue d’un paysage. Nous leur prêtons les noms d’êtres ou de choses familières pour approcher des formes nées dans des conditions étrangères à notre expérience. La soie et le jardin disent aussi cette tentative d’apprivoisement. À travers eux, la langue fait entrer les profondeurs dans le monde visible. Le microscope prolonge alors le regard jusqu’à des espaces dont la petitesse nous avait privés.
 
-fig: art-inclusion-e4.jpg | Paysage d’inclusions dans un spinelle. Photo [Laurent Massi](https://commons.wikimedia.org/wiki/File:Cosmic-like_landscape_inclusions_in_a_gem_spinel.png), recadrée, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).
+fig: art-inclusion-e4.jpg | *Pietra paesina*, calcaire dont la coupe dessine un paysage. Museo di storia naturale, Gagliole, Italie, CC0.
 
 Le diamant de Juína nous reconduit à ce seuil. Son prix dérisoire appartient à l’histoire du commerce, la ringwoodite qu’il abrite à celle des profondeurs terrestres. Les deux valeurs ont coexisté dans la même pierre, avant que des chercheurs ne sachent ouvrir la seconde. Quelques millimètres contenaient un accès à des centaines de kilomètres d’obscurité. Ce que nous appelions défaut était déjà là, disponible à un regard capable de reconnaître dans l’infime une part de l’immensité.
 
@@ -410,7 +410,7 @@ title: L’or ne meurt jamais
 standfirst: L’or traverse les siècles en changeant de forme. Une alliance peut accueillir une matière autrefois vouée à des dieux dont nous avons oublié le nom. Sa permanence nous confronte à une fragilité plus secrète, celle des œuvres qui disparaissent pour lui permettre de poursuivre sa vie.
 dek: Le métal demeure, les œuvres disparaissent.
 
-fig: art-gold-h2.jpg | Masque funéraire en or, Lambayeque (Sicán), Pérou, IXe-XIe siècle. The Metropolitan Museum of Art, New York.
+fig: art-gold-h2.jpg | Masque funéraire, Lambayeque (Sicán), Pérou, Xe-XIe siècle. The Metropolitan Museum of Art, New York.
 
 À Cajamarca, en 1533, un trésor devient une quantité. Les richesses rassemblées pour la rançon d’Atahualpa passent au feu, puis à la balance des conquérants. L’orfèvrerie d’un monde se change en lingots. Des œuvres dont la forme portait une signification sacrée entrent dans le langage du poids. Le métal demeure, disponible pour d’autres usages, tandis que disparaissent les figures auxquelles des mains avaient consacré leur art. L’histoire de l’or contient cette étrange possibilité de survivre à la destruction de ce qu’il incarnait.
 
@@ -459,7 +459,7 @@ fig: art-icon-i1.jpg | Char Renault FT, 1918, clairière de l’Armistice, Retho
 
 Un demi-siècle plus tard, à New York, un petit tournevis accompagne un bracelet. En 1969, Aldo Cipullo conçoit pour Cartier le Love, un jonc ovale composé de deux moitiés qui se vissent autour du poignet. L’objet arrive avec une opération à accomplir. Le fermer demande de l’attention et appelle volontiers une autre main. Conçu dans l’esprit d’un bijou partagé par un couple, il donne à l’attachement une forme que l’on peut éprouver physiquement. La vis retient l’or autour du corps, et le nom du bracelet invite à lire dans cette mécanique la promesse d’un lien.
 
-fig: art-icon-i2.jpg | Taxis sur la Cinquième Avenue, New York, août 1973. Photo Dan McCoy, National Archives, Washington.
+fig: art-icon-i2.jpg | Le sud de Manhattan vu du port, vers 1969. Photo [Dada1960](https://commons.wikimedia.org/wiki/File:Lower_Manhattan_Skyline_from_New_York_Harbor,_circa_1966-1969.jpg), recadrée, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).
 
 Cette promesse conserve une ambiguïté. Ce qui attache peut rassurer autant que retenir. Le bijou rend sensible, dans quelques grammes de métal, une difficulté de l’amour, ce désir de donner une durée à ce qui demeure libre de nous échapper. Son fermoir participe de sa signification. L’ouverture et la fermeture deviennent des gestes chargés, susceptibles de recevoir des sens différents selon l’histoire de ceux qui les accomplissent. Le dessin ne résout rien de cette tension. Il lui donne une forme assez précise pour qu’un corps puisse l’habiter.
 
@@ -541,7 +541,7 @@ title: Le temps des pierres, le temps des Maisons
 standfirst: Un diamant peut avoir traversé des milliards d’années avant de recevoir une forme et un nom. Puis quelques décennies suffisent pour qu’il garde le souvenir d’un être. Entre la profondeur de la Terre et celle d’une vie, le bijou fait tenir ensemble des durées que tout semblait séparer.
 dek: Un milliard d’années au creux d’une main.
 
-fig: art-time-k1.jpg | Cristal de diamant dans la kimberlite, mine Mir, Sibérie. Photo [James St. John](https://commons.wikimedia.org/wiki/File:Diamond_in_kimberlite_%28Mir_Kimberlite_Pipe%2C_Malo-Botuoba_Kimberlite_Field%2C_~354-360_Ma%3B_Mir_Diamond_Mine%2C_Siberia%2C_Russia%29_%2817440851983%29.jpg), recadrée, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/deed.fr).
+fig: art-time-k1.jpg | Cristal de diamant sur la kimberlite, Afrique du Sud. Photo [Géry Parent](https://commons.wikimedia.org/wiki/File:Diamant_sur_kimberlite_%28R%C3%A9publique_d%27Afrique_du_Sud%29.JPG), recadrée, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.fr).
 
 Pendant plus d’un milliard d’années, un diamant peut demeurer dans les profondeurs de la Terre. Puis vient la remontée. En quelques heures, parfois quelques jours, un magma kimberlitique l’arrache à sa longue résidence dans le manteau et le transporte vers la surface. Les géologues décrivent ce voyage depuis des profondeurs de cent cinquante à deux cents kilomètres, pour nombre des diamants qui parviennent jusqu’à nous. Dans l’histoire d’une même pierre, l’attente presque inconcevable et la fulgurance peuvent ainsi se succéder. La joaillerie reçoit cette rencontre des temps dans le creux d’une main.
 
@@ -629,7 +629,7 @@ fig: art-self-purchase-m4.jpg | Johannes Vermeer, *La Jeune Fille au collier de 
 
 Dans les archives d’Arles, une femme apparaît à travers les bijoux dont elle a dû se séparer. Son mari est malade ; elle les a engagés au mont-de-piété. L’épisode, relevé par l’historienne Patricia Payn-Echalier, fait affleurer ce que les portraits de femmes parées laissent souvent hors du cadre. La richesse portée sur le corps peut devenir une ressource lorsque l’existence se dérobe. Dans les actes notariés, les « bagues et joyaux » appartiennent au vocabulaire des biens que l’on compte et dont on décide du sort. Leur éclat possède aussi ce poids-là.
 
-fig: art-self-purchase-m1.jpg | Ferdinand Heilbuth, *Le Mont-de-piété*, vers 1861, détail. Musée des Beaux-Arts, Dijon.
+fig: art-self-purchase-m1.jpg | D’après Ferdinand Heilbuth, *Le Mont-de-piété*, estampe, 1895, détail. Musée Carnavalet, Paris.
 
 Certains contrats de l’Ancien Régime réservent ces objets à l’épouse, selon des dispositions dont la portée varie avec les coutumes. Les inventaires font apparaître, au milieu des biens domestiques, ce que la femme garde en propre. L’intimité du bijou prend ici un sens matériel. Ce qui accompagne le corps peut offrir une prise sur le monde, parfois fragile, lorsque d’autres formes de possession lui demeurent moins accessibles. Une histoire de la parure doit regarder cette capacité d’agir autant que la beauté des pierres.
 
