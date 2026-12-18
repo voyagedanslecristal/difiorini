@@ -1,0 +1,65 @@
+/* The Art of Adornment · la frise : le voyage dans la profondeur du temps.
+   Bloc autonome de la une, posé après la première rubrique. La frise vit dans sa propre page (frise/), montrée dans un cadre
+   qui reste à l'écran pendant qu'on fait défiler la revue : le défilement de la page fait avancer dans le temps. */
+(function () {
+  'use strict';
+  var B = window.TAOA; if (!B || !B.host || !window.MutationObserver || !window.postMessage) return;
+  var host = B.host, DIR = (window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment') + '/', Q = '?v=1218c';
+  var UI = { en: ['Timeline', 'Stars: XHIP compilation (extended Hipparcos). Works: The Metropolitan Museum of Art, public domain.'],
+    fr: ['La frise', 'Étoiles : compilation XHIP (Hipparcos étendu). Œuvres : The Metropolitan Museum of Art, domaine public.'],
+    it: ['La linea del tempo', 'Stelle: compilazione XHIP (Hipparcos esteso). Opere: The Metropolitan Museum of Art, pubblico dominio.'],
+    zh: ['年表', '星表：XHIP（扩展依巴谷星表）。作品：大都会艺术博物馆，公有领域。'] };
+  var box, sp, fr, sl, cr, lang = '', H = 0, S = 0, Z = true, ready = false, raf = 0, lastY = -1;
+  function L() { var l = B.lang ? B.lang() : 'en'; return UI[l] ? l : 'en'; }
+  function el(t, c) { var e = document.createElement(t); if (c) e.className = c; return e; }
+  function navH() { return B.nav ? Math.round(B.nav.getBoundingClientRect().bottom) : 0; }
+  /* le cadre : la hauteur de la scène, centré dans la fenêtre sous l'en-tête */
+  function frameH() { return Math.max(300, Math.round(S || (innerHeight - navH()))); }
+  function lay() {
+    if (!box) return;
+    /* sur écran tactile, la frise se parcourt du doigt dans son propre cadre : le bloc prend simplement sa hauteur */
+    if (ready && !Z) { fr.style.position = 'relative'; fr.style.top = '0px'; fr.style.height = H + 'px'; sp.style.height = H + 'px'; return; }
+    fr.style.position = ''; var fh = frameH(), top = navH() + Math.max(0, Math.round((innerHeight - navH() - fh) / 2));
+    fr.style.height = fh + 'px'; fr.style.top = top + 'px'; sp.style.height = Math.max(fh, H || fh) + 'px'; push();
+  }
+  function y0() { return parseFloat(fr.style.top) || navH(); }
+  function push() {
+    if (!ready || !Z || !fr.contentWindow) return; var r = sp.getBoundingClientRect(), max = Math.max(0, (H || 0) - frameH());
+    var y = Math.round(Math.max(0, Math.min(max, y0() - r.top))); if (y === lastY) return; lastY = y;
+    fr.contentWindow.postMessage({ frise: 'y', y: y }, '*');
+  }
+  var nh = -1;
+  function tick() { if (raf) return; raf = requestAnimationFrame(function () { raf = 0; var n = navH(); if (n !== nh) { nh = n; lay(); } else push(); }); }
+  window.addEventListener('message', function (e) {
+    var d = e.data; if (!d || !d.frise || !fr || e.source !== fr.contentWindow) return;
+    if (d.frise === 'size') { H = +d.h || 0; S = +d.s || 0; Z = !!d.z; ready = true; lastY = -1; lay(); }
+    else if (d.frise === 'go') { var r = sp.getBoundingClientRect(); window.scrollTo({ top: Math.round(scrollY + r.top - y0() + d.y), behavior: d.smooth ? 'smooth' : 'auto' }); }
+  });
+  function make() {
+    if (!document.getElementById('tf-css')) {
+      var s = el('style'); s.id = 'tf-css';
+      s.textContent = '.tf{position:relative;margin:0 0 34px}.tf-sp{position:relative}.tf-fr{position:sticky;display:block;width:100%;border:0;background:transparent}' +
+        '.tf-cr{margin:14px 0 0;font:italic 13px/1.4 "EB Garamond",serif;color:#7A6F64}@media (max-width:560px){.tf{margin-bottom:26px}}';
+      document.head.appendChild(s);
+    }
+    box = el('div', 'tf'); var hd = el('div', 'pv-sec pv-cap'); sl = el('span', 'pv-sl'); hd.appendChild(sl); box.appendChild(hd);
+    sp = el('div', 'tf-sp'); fr = el('iframe', 'tf-fr'); fr.title = 'The Art of Adornment'; fr.setAttribute('loading', 'lazy'); fr.setAttribute('scrolling', 'no');
+    fr.style.height = (innerHeight - navH()) + 'px'; sp.appendChild(fr); box.appendChild(sp);
+    cr = el('p', 'tf-cr'); box.appendChild(cr);
+    var go = function () { if (!fr.src) fr.src = DIR + 'frise/' + Q; };
+    if (window.IntersectionObserver) { var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { go(); io.disconnect(); } }, { rootMargin: '1200px 0px' }); io.observe(box); } else go();
+  }
+  function label() { var u = UI[lang]; sl.textContent = u[0]; cr.textContent = u[1]; }
+  /* la une se recompose à chaque changement de langue et à chaque retour d'un essai : le bloc, gardé entier, y reprend sa place */
+  function ensure() {
+    var ct = host.querySelector('.pv-ct'); if (!ct || ct.querySelector('.pv-ar')) return; var rs = ct.querySelectorAll('.pv-rs'); if (rs.length < 2) return;
+    if (!box) make();
+    var ok = false; for (var n = rs[0].nextElementSibling; n && !n.classList.contains('pv-rs'); n = n.nextElementSibling) if (n === box) { ok = true; break; }
+    if (!ok) { rs[0].parentNode.insertBefore(box, rs[0].nextSibling); lastY = -1; lay(); }
+    var l = L(); if (l !== lang) { lang = l; label(); }
+  }
+  new MutationObserver(ensure).observe(host, { childList: true, subtree: true });
+  window.addEventListener('scroll', tick, { passive: true });
+  window.addEventListener('resize', function () { lay(); });
+  ensure();
+})();
