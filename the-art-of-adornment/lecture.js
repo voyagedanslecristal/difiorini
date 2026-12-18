@@ -71,7 +71,7 @@
   }
   function ouverture(e, E, cap) {
     var t = ty(E.title), L = coupe(e, t), n = L.length, li = function () { return L.map(function (x, i) { return '<span class="' + (i === n - 1 ? 'ld' : 'ls') + '"><i>' + esc(x) + '</i></span>'; }).join(''); }, o = OE[e];
-    return '<div class="lc-ou' + (e === 'archive' ? ' pale' : '') + '" data-e="' + e + '"><span class="lc-k">' + esc(nom(E.rubric)) + '</span><div class="lc-t de" role="heading" aria-level="1" aria-label="' + esc(t) + '">' + li() + '</div>' + im(e).replace('class="', 'class="lc-oe ').replace('alt=""', 'alt="' + esc(cap.replace(/<[^>]+>/g, '')) + '"') + '<div class="lc-t dv" aria-hidden="true">' + li() + '</div>' + (o[6] ? '<div class="lc-mk" aria-hidden="true"><div class="lc-t">' + li() + '</div></div>' : '') + '<p class="lc-s">' + ri(E.standfirst) + '</p><p class="lc-c">' + cap + '</p></div>';
+    return '<div class="lc-ou' + (e === 'archive' ? ' pale' : '') + '" data-e="' + e + '"><span class="lc-k">' + esc(nom(E.rubric)) + '</span><div class="lc-t de" role="heading" aria-level="1" aria-label="' + esc(t) + '">' + li() + '</div>' + im(e).replace('class="', 'class="lc-oe ').replace('alt=""', 'alt="' + esc(cap.replace(/<br>/g, ', ').replace(/<[^>]+>/g, '')) + '"' + (/^(self-purchase|virtues|art-deco-india)$/.test(e) ? '' : ' data-zoom="' + e + '"')) + '<div class="lc-t dv" aria-hidden="true">' + li() + '</div>' + (o[6] ? '<div class="lc-mk" aria-hidden="true"><div class="lc-t">' + li() + '</div></div>' : '') + '<p class="lc-s">' + ri(E.standfirst) + '</p><p class="lc-c">' + cap + '</p></div>';
   }
   var navH = 185, Z = 1;
   /* la hauteur de l'en-tête déployé, même lorsqu'il est replié ou en train de s'ouvrir */
@@ -82,13 +82,13 @@
     var u = fl ? W / 1440 : Math.min(cw / 1284, Math.max(.7, (H - navH) / 650)); [cur.o, cur.s, cur.p].forEach(function (n) { if (!n) return; n.style.setProperty('--u', u.toFixed(4) + 'px'); n.style.zoom = Math.abs(Z - 1) > .002 ? (1 / Z).toFixed(5) : ''; n.style.setProperty('--ml', -(n === cur.p ? n.parentNode.getBoundingClientRect().left + parseFloat(getComputedStyle(n.parentNode).paddingLeft) * Z : r.left + pl).toFixed(2) + 'px'); n.style.setProperty('--vw', W + 'px'); });
     body.style.setProperty('--lcu', u.toFixed(4) + 'px');
     o.style.marginTop = '0px'; var y = o.getBoundingClientRect().top + scrollY; o.style.marginTop = (navH - y) + 'px';
-    var hh = fl ? 0 : Math.max(470 * u, H - navH - 14); ou.style.height = fl ? '' : hh + 'px'; var X = OE[ou.dataset.e], ow = ou.clientWidth, g = q1('.lc-oe', ou), T = $('.lc-t', ou), L = $('.lc-t.de span i', ou), n = L.length;
+    var hh = fl ? 0 : Math.max(470 * u, Math.min(H - navH - 14, 790 * u)); bd.style.setProperty('--lcw', cw + 'px'); ou.style.height = fl ? '' : hh + 'px'; var X = OE[ou.dataset.e], ow = ou.clientWidth, g = q1('.lc-oe', ou), T = $('.lc-t', ou), L = $('.lc-t.de span i', ou), n = L.length;
     T.forEach(function (t) { t.style.fontSize = '100px'; }); var ws = L.map(function (i) { return i.offsetWidth; }), ls = Math.max.apply(0, ws.slice(0, -1).concat([1])), ld = ws[n - 1], lh = lang === 'zh' ? 1.12 : .98, fs;
     var R = X[1] / X[2], h, w, x, top;
     if (!fl) {
       fs = Math.min(250 * u, ow * (n > 2 ? .56 : .6) / ls * 100, ow * (n > 2 ? .97 : .9) / ld * 100, (hh * .72 - 14 * u) / (n * lh)); h = Math.min(X[3] * u, hh - (X[5] ? 12 : 34) * u); w = h * R;
       var bout = ls * fs / 100; x = Math.max(440 * u - (X[5] ? 0 : w * .08), bout - w * .16); x = Math.min(x, ow - w - 188 * u); if (x < bout * .55) x = Math.min(bout * .72, ow - w); top = X[5] ? hh - h : Math.max(8, Math.min((hh - h) * .42, hh - h - 20));
-      if (/jpg$/.test(X[0])) top = Math.max(top, Math.min(fs * lh * (n - 1) * (X[8] ? .62 : .9), hh - h - 30 * u));
+      if (!X[5] && /webp$/.test(X[0])) top = Math.min(top, fs * lh * (n - 1) * (R > 1.7 ? .98 : .62)); if (/jpg$/.test(X[0])) top = Math.max(top, Math.min(fs * lh * (n - 1) * (X[8] ? .62 : .9), hh - h - 30 * u));
       var ac = /^[ÀÂÉÈÊÎÔÛÙ]/.test(L[0].textContent) ? fs * .1 : 0; T.forEach(function (t) { t.style.fontSize = fs + 'px'; t.style.lineHeight = lh; t.style.top = 12 * u + ac + 'px'; }); q1('.lc-s', ou).style.paddingTop = '';
     } else {
       fs = Math.min(21.5 * W / 100, ow * .8 / ls * 100, ow / ld * 100); h = X[4] * W / 100; w = h * R; if (w > ow) { w = ow; h = w / R; } top = 54 + (n - 1) * fs * lh - fs * (X[8] ? .34 : /jpg$/.test(X[0]) ? -.04 : X[5] ? -.42 : .34); x = Math.min(ow - w, Math.max(0, (ow - w) * .62));
