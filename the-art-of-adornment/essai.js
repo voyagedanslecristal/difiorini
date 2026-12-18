@@ -32,7 +32,7 @@
     'gold': ['', ['Couronne de lierre en or, art grec', 'IVe-IIIe siècle av. J.-C.'], ['Wreath of ivy and berries, Greek', '4th–3rd century BCE']],
     'icon': ['Wetherell & Janaway', ['Montre', 'vers 1790'], ['Watch', 'ca. 1790']],
     'hand': ['Charles Sprague Pearce', ['Le Joaillier arabe', 'vers 1882'], ['The Arab Jeweler', 'ca. 1882']],
-    'time': ['George Harrison', ['Boîtier de montre', 'vers 1770'], ['Watch case', 'ca. 1770']],
+    'time': ['Francis Perigal', ['Montre à répétition, Londres', 'vers 1770'], ['Repeating watch, London', 'ca. 1770']],
     'virtues': ['', ['Broche aux saphirs et aux grenats, Angleterre ou France', '1250-1300'], ['Ring Brooch, British or French', '1250–1300']],
     'self-purchase': ['Jean Auguste Dominique Ingres', ['La Princesse de Broglie', '1851-1853'], ['Princesse de Broglie', '1851–53']],
     'purpose': ['', ['Collier de coquillages, Venado Beach', 'Ve-Xe siècle'], ['Shell Necklace, Venado Beach', '5th–10th century']]
