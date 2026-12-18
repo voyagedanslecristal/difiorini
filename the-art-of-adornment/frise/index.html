@@ -1063,6 +1063,32 @@ html[data-zmarg=respire] .zw{margin-top:110px!important;margin-bottom:110px!impo
 .zca .zcau{display:none}
 .zst[data-zcau=lumiere] .zca .zcau{display:block;position:absolute;left:6%;right:6%;bottom:-54px;height:46px;z-index:-2;background:radial-gradient(ellipse 50% 48% at 50% 35%,rgba(255,253,246,.95),rgba(255,250,238,.4) 50%,rgba(255,250,238,0) 100%);filter:blur(2px);opacity:0;transition:opacity 1.2s ease .3s}
 .zst[data-zcau=lumiere] .zca.on .zcau{opacity:1}
+/* 18 déc. 13 h 10 */
+.zca .zag{display:none}
+.zst[data-zcany=oui] .zca .zag{display:block;margin-top:7px;font:500 8px/1 Outfit,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:rgba(70,62,54,.62)}
+.zve{position:absolute;inset:0;z-index:870;pointer-events:none;opacity:0;background:radial-gradient(ellipse 80% 70% at 50% 45%,rgba(255,255,255,.9),rgba(255,253,248,.55) 55%,rgba(255,253,248,0) 100%)}
+.zve.on{animation:zveA 1.6s ease-out both}
+@keyframes zveA{0%{opacity:0}28%{opacity:.62}100%{opacity:0}}
+.znv button span .zbn{display:none}
+.zst[data-zbornes=oui] .znv button span .zbn{display:block;position:absolute;left:50%;top:100%;margin-top:5px;transform:translateX(-50%);font:italic 400 11px/1 'EB Garamond',serif;letter-spacing:.02em;text-transform:none;white-space:nowrap}
+.zst[data-zhov=leve] .zi{transition:scale .7s cubic-bezier(.2,.7,.2,1)}
+.zst[data-zhov=leve] .zi:hover{scale:1.045}
+/* 18 déc. 13 h 20 */
+.zst[data-ztitres=italique] .zk b{font-family:'EB Garamond',serif!important;font-style:italic!important;font-weight:400!important;text-transform:none!important;letter-spacing:.005em!important}
+.zst[data-ztitres=italique] .zk.zpr b{font-size:42px!important;letter-spacing:0!important}
+.zst[data-zhudit=italique] .zht b{font-family:'EB Garamond',serif!important;font-style:italic!important;font-weight:400!important;text-transform:none!important;letter-spacing:.005em!important;font-size:27px!important}
+.zst[data-zcomp=fin] .zhy .odo{font-size:64px!important;font-weight:300!important;letter-spacing:.01em}
+.zst[data-zcomp=discret] .zhy .odo{font-size:36px!important;opacity:.82}
+.zst[data-zcpit=italique] .zca .zp{font-style:italic!important}
+.zst[data-zcalign=centre] .zca{text-align:center}
+.zst[data-zcink=sepia] .zca .zp,.zst[data-zcink=sepia] .zca .zy{color:#5E4632!important}
+.zst[data-zcink=sepia] .zca .zc2,.zst[data-zcink=sepia] .zca .zag{color:rgba(110,80,54,.75)!important}
+.zst[data-zrubc=encre] .zca .zr{color:rgba(70,62,54,.66)!important}
+.zst[data-zlumi=ivoire] .zcv{filter:sepia(.07) saturate(1.03) brightness(1.02)}
+.zst[data-zlumi=nacree] .zcv{filter:saturate(.82) brightness(1.04) contrast(.97)}
+.zst[data-zbords=tout]{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 26px,#000 calc(100% - 16px),transparent 100%),linear-gradient(to right,transparent 0,#000 34px,#000 calc(100% - 34px),transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent 0,#000 26px,#000 calc(100% - 16px),transparent 100%),linear-gradient(to right,transparent 0,#000 34px,#000 calc(100% - 34px),transparent 100%);mask-composite:intersect}
+/* 18 déc. 15 h */
+.zslt .zpvi{display:block;max-width:170px;max-height:130px;width:auto;height:auto;margin:4px auto 12px;object-fit:contain}
 </style>
 <style id="site">
 html{overflow:hidden!important}html,body{background:transparent!important;margin:0!important;padding:0!important}
@@ -1073,7 +1099,7 @@ section.pr,.pg{margin:0!important;padding:0!important;max-width:none!important;w
 </style>
 </head>
 <body>
-<div class="top"><span class="k">The Art of Adornment · frise</span><h1>La frise, sous le ciel</h1><p>Le verre liquide forme la base, avec ses bords irisés et une plaque qui s’efface au repos. Huit réglages nouveaux, dans le volet.</p></div>
+<div class="top"><span class="k">The Art of Adornment · frise</span><h1>La frise, sous le ciel</h1><p>La base reste celle de la frise en ligne, avec l’ancienneté de l’œuvre dans le cartel. Quatre réglages nouveaux, plus marquants, dans le volet.</p></div>
 <section class="pr"><div class="pg">
 <div class="vg pre" id="vgp"></div>
 <div class="sec"><em>Repères</em><div class="ar"><button id="pv" aria-label="Date précédente">←</button><button id="nx" aria-label="Date suivante">→</button></div></div>
@@ -1235,8 +1261,8 @@ document.fonts.ready.then(lay);lay();
 window.__go=go;window.__D=D;window.__sx=function(v){tsx=v;clamp();apply(true)};window.__tsx=function(v){tsx=v;clamp();kick()};window.__TW=function(){return [TW,VW,sx]};
 })();
 </script>
-<script src="ciel-frise.js"></script>
-<script src="temps.js"></script>
+<script src="ciel-frise.js?v=1218e"></script>
+<script src="temps.js?v=1218e"></script>
 <script>
 /* la frise vit dans la page de la revue : celle-ci mène le défilement, la frise lui renvoie ses propres déplacements */
 (function(){if(window.parent===window)return;var oTo=window.scrollTo.bind(window),P=window.parent;
