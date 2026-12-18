@@ -4,7 +4,7 @@
   var B = window.TAOA; if (!B) return;
   var host = B.host, nav = B.nav, root = document.documentElement, menu = nav.querySelector('.hd-m');
   function L() { return B.lang(); }
-  var SITE = 'https://difiorini.com/the-art-of-adornment/';
+  var SITE = window.TAOA_BASE === '' ? 'https://adornment.art/' : 'https://difiorini.com/the-art-of-adornment/';
   var MET = 'The Metropolitan Museum of Art, New York';
   var AUTHOR = 'Laura-Rachel Dubos di Fiorini';
   var VALID = [2, 3, 4, 5, 6, 9, 10, 16, 22, 23, 24, 27, 28, 34, 39, 40];   /* mise en ligne du 15 décembre : le validé, sans les blocs encore en travail (chiffres, frise, atlas, phrase) */   /* base du 12 décembre, puis la sélection envoyée le même jour, sur fond lin */

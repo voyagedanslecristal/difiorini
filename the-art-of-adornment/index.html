@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <base href="/the-art-of-adornment/">
+<script>/* la revue vit à deux adresses : difiorini.com/the-art-of-adornment, et adornment.art où elle est à la racine */
+window.TAOA_BASE = document.querySelector('base').getAttribute('href').replace(/\/$/, '');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Art of Adornment</title>
 <meta name="description" content="The Art of Adornment. Thoughts on the first of the arts and the luxury market: essays on jewellery, gems, heritage, Maisons and markets, in English, French, Italian and Chinese.">
@@ -14,7 +16,7 @@
 <script>
   /* adresse d'un essai ouverte directement : 404.html la transmet ici, elle est rétablie avant l'affichage */
   (function () {
-    var R = '/the-art-of-adornment', m = location.search.match(/[?&]p=([^&]*)/);
+    var R = window.TAOA_BASE, m = location.search.match(/[?&]p=([^&]*)/);
     if (!m) return;
     var p = ''; try { p = decodeURIComponent(m[1]); } catch (e) {}
     history.replaceState(null, '', /^\/[a-z0-9-]{1,80}$/.test(p) ? R + p : R + '/');
@@ -68,14 +70,14 @@
   @media (max-width:560px){#host .pv-ct{padding-top:0}}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="essai.css?v=1224">
+<link rel="stylesheet" href="essai.css?v=1225">
 </head>
 <body>
 <nav class="glass-nav tb" aria-label="The Art of Adornment">
   <div class="hd-1">
     <button type="button" class="hd-i hd-b" aria-label="Menu" aria-expanded="false"><svg width="19" height="14" viewBox="0 0 19 14" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 1h19M0 7h19M0 13h19"/></svg></button>
     <button type="button" class="hd-i hd-s" data-find="1" aria-label="Search"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M21 21l-6-6"/></svg></button>
-    <a class="hd-t" href="/the-art-of-adornment/" data-front="1"><span class="hd-n">The Art of Adornment</span><span class="hd-g"></span></a>
+    <a class="hd-t" href="./" data-front="1"><span class="hd-n">The Art of Adornment</span><span class="hd-g"></span></a>
     <span class="tb-l" role="group" aria-label="Language"><button type="button" data-l="en">en</button><button type="button" data-l="fr">fr</button><button type="button" data-l="it">it</button><button type="button" data-l="zh">中文</button></span>
     <button type="button" class="hd-i hd-s2" data-find="1" aria-label="Search"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M21 21l-6-6"/></svg></button>
   </div>
@@ -84,10 +86,10 @@
 </nav>
 <div id="host"></div>
 <noscript><p style="padding:80px 24px;font:18px Georgia,serif">The Art of Adornment. Thoughts on the first of the arts and the luxury market. This review needs JavaScript to be read.</p></noscript>
-<script src="perspectives.js?v=1218"></script>
+<script src="perspectives.js?v=1225"></script>
 <script>
   (function () {
-    var R = '/the-art-of-adornment', host = document.getElementById('host'), P = window.DFPerspectives, lang = '';
+    var R = window.TAOA_BASE, host = document.getElementById('host'), P = window.DFPerspectives, lang = '';
     try { var k = localStorage.getItem('taoa-lang'); if (k && /^(en|fr|it|zh)$/.test(k)) lang = k; } catch (e) {}
     if (!lang) { var n = (navigator.language || 'en').slice(0, 2).toLowerCase(); lang = /^(fr|it|zh)$/.test(n) ? n : 'en'; }
     var nav = document.querySelector('nav.tb'), bar = nav.querySelector('.hd-2'), menu = nav.querySelector('.hd-m'), burger = nav.querySelector('.hd-b');
@@ -148,15 +150,15 @@
     window.TAOA = { host: host, P: P, nav: nav, align: align, lang: function () { return lang; } };
     /* les essais paraissent aussi sur difiorini.com, qui en reste l'adresse de référence pour les moteurs de recherche */
     var c = document.getElementById('canon'), t = document.querySelector('title');
-    function canon() { var m = location.pathname.match(/^\/the-art-of-adornment\/([a-z0-9-]+)\/?$/); c.href = 'https://difiorini.com/the-art-of-adornment' + (m ? '/' + m[1] : ''); }
+    function canon() { var m = location.pathname.slice(R.length).match(/^\/([a-z0-9-]+)\/?$/); c.href = 'https://difiorini.com/the-art-of-adornment' + (m ? '/' + m[1] : ''); }
     canon(); if (window.MutationObserver) new MutationObserver(canon).observe(t, { childList: true, characterData: true, subtree: true });
   })();
 </script>
-<script src="essai.js?v=1224"></script>
-<script src="globe.js?v=1216"></script>
+<script src="essai.js?v=1225"></script>
+<script src="globe.js?v=1225"></script>
 <!-- titres.js : LE TITRE VALIDÉ par Laura-Rachel le 17 décembre 2026. Grand écran : ADORNMENT sur toute la largeur, « THE ART of » au-dessus, A penchés. Petit écran et en-tête replié : une seule ligne. À conserver. -->
-<script src="titres.js?v=1224"></script>
+<script src="titres.js?v=1225"></script>
 <!-- une.js : la une, quatre œuvres en fondu ; une figure passe toujours devant les lettres d’ADORNMENT. À conserver. -->
-<script src="une.js?v=1224"></script>
+<script src="une.js?v=1225"></script>
 </body>
 </html>

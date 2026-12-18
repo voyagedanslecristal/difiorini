@@ -8,7 +8,8 @@
   var RUB = ['heritage', 'diamonds', 'markets', 'maisons', 'clients'];
   var RIMG = { heritage: 'rub-heritage.jpg', diamonds: 'rub-gems.jpg', markets: 'rub-markets.jpg', maisons: 'rub-maisons.jpg', clients: 'rub-homo.jpg' };
   var LAYOUT = { lead: 'public-luxury', cards: ['lab-grown', 'trust'], opinion: ['gold', 'icon', 'self-purchase'], selection: ['inclusion', 'rarity', 'time'], band: 'purpose', bandAfter: 'markets' };
-  var BASE = '/the-art-of-adornment';
+  var BASE = window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment';   /* '' quand la revue vit à la racine de son domaine, adornment.art */
+  var DANS = BASE ? /^\/(?:the-art-of-adornment|kaleidoscope|perspectives)(\/|$)/ : /^\//, UN = BASE ? /^\/(?:the-art-of-adornment|kaleidoscope|perspectives)\/([a-z0-9-]+)\/?$/ : /^\/([a-z0-9-]+)\/?$/;
 
   var UI = {
     en: { name: 'The Art of Adornment', tag: '{ thoughts on the first of the arts and the luxury market }', front: 'Front page', rub: { heritage: 'Living Heritage', diamonds: 'Gems', markets: 'Markets', maisons: 'Maisons', clients: 'Homo adornatus' }, opinion: 'Opinion', sections: 'Sections', archive: 'Arch·ive', all: 'all essays', cont: 'Continue reading', same: 'In the same section', refs: 'References', min: 'min', paris: 'Written in Paris', essay: 'Essay', prev: 'Previous', next: 'Next', site: ['About', 'Creative Direction', 'Research', 'Writing'], contact: 'Contact', email: 'Email', months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] },
@@ -857,7 +858,7 @@
   }
   /* hors du site (aperçu), l'adresse reste en mémoire : st.mem */
   function curPath() { return st.mem != null ? st.mem : location.pathname; }
-  function slugFromPath() { var m = curPath().match(/^\/(?:the-art-of-adornment|kaleidoscope|perspectives)\/([a-z0-9-]+)\/?$/); return m ? m[1] : null; }
+  function slugFromPath() { var m = curPath().match(UN); return m ? m[1] : null; }
   function stopFix() { clearTimeout(st.secT); ['touchstart', 'wheel', 'keydown'].forEach(function (k) { window.removeEventListener(k, stopFix); }); }
   function toSection(r, pass) {
     var t = document.getElementById('pv-s-' + r); if (!t) return;
@@ -870,7 +871,7 @@
     ['touchstart', 'wheel', 'keydown'].forEach(function (k) { window.addEventListener(k, stopFix, { passive: true }); });
   }
   function go(slug, sec) {
-    var want = slug ? BASE + '/' + slug : BASE;
+    var want = slug ? BASE + '/' + slug : BASE || '/';
     if (st.mem != null) st.mem = want; else if (location.pathname !== want) history.pushState({ page: 'Perspectives' }, '', want);
     if (sec && !st.slug && !slug) return toSection(sec);
     st.slug = slug; st.pendingSec = sec || null; render();
@@ -901,7 +902,7 @@
     else if (d.front) { ev.preventDefault(); go(null); }
     else if (d.go && st.onNav) { ev.preventDefault(); st.onNav(d.go); window.scrollTo(0, 0); }
   }
-  function sync() { if (!st.el) return; var s = slugFromPath(); if (s !== st.slug && /^\/(?:the-art-of-adornment|kaleidoscope|perspectives)(\/|$)/.test(curPath())) { st.slug = s; render(); } }
+  function sync() { if (!st.el) return; var s = slugFromPath(); if (s !== st.slug && DANS.test(curPath())) { st.slug = s; render(); } }
   function lateSync() { setTimeout(sync, 0); }
 
   function ensureHead() {
@@ -932,7 +933,7 @@
       o = o || {}; ensureHead();
       st.el = el; st.variant = o.variant == null ? '2' : o.variant; st.titles = o.titles == null ? 'b' : o.titles; st.order = o.order || ''; st.heads = o.heads || ''; st.opin = o.opinion || ''; st.lang = UI[o.lang] ? o.lang : 'en'; st.onNav = o.onNav || null; st.base = o.base; st.site = o.site || ''; st.mem = o.memory ? BASE : null;
       /* l'ancienne adresse /perspectives prend la nouvelle */
-      if (st.mem == null && /^\/(?:perspectives|kaleidoscope)(\/|$)/.test(location.pathname)) { try { history.replaceState(history.state, '', location.pathname.replace(/^\/(?:perspectives|kaleidoscope)/, BASE) + location.search); } catch (e) {} }
+      if (BASE && st.mem == null && /^\/(?:perspectives|kaleidoscope)(\/|$)/.test(location.pathname)) { try { history.replaceState(history.state, '', location.pathname.replace(/^\/(?:perspectives|kaleidoscope)/, BASE) + location.search); } catch (e) {} }
       st.slug = slugFromPath(); st.mounted = true;
       zhFont();
       night(); st.top = 0; measure(); fit();
