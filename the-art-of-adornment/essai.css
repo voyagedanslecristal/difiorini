@@ -1841,22 +1841,3 @@ html.st-a .sky i.r::before,html.st-a .sky i.r::after{display:none}
 .zh.i34 #host .pv-tx .xg{font-style:normal;line-height:1.6;font-size:22px;letter-spacing:.04em}
 .zh.i34 #host .pv-tx.xg-m .xg{font-size:calc(var(--xf,26px)*.82)}.zh .xg-m .xg-p{margin-right:-.6em}
 
-/* ---------- la une : les œuvres se succèdent en fondu ---------- */
-.hr-sl{position:absolute;inset:0}
-.hr-sl::after{content:'';position:absolute;z-index:1;inset:0 0 auto;height:270px;background:linear-gradient(180deg,rgba(16,12,9,.66),rgba(16,12,9,.46) 55%,rgba(16,12,9,0))}
-.hr-sl img{position:absolute;inset:0}
-.hr-sl .hr-in{animation:hrin 1.9s ease both}
-@keyframes hrin{from{opacity:0}}
-.hr-n{position:absolute;z-index:3;left:var(--hrx,36px);bottom:6px;display:flex;gap:8px}
-.hr-n button{display:block;width:34px;height:26px;padding:0;border:0;background:none;cursor:pointer;position:relative}
-.hr-n button::after{content:'';position:absolute;left:0;right:0;top:12px;height:1px;background:rgba(255,255,255,.5);transition:background .5s}
-.hr-n button[aria-current=true]::after{height:2px;background:#fff}
-.hr-n button:focus-visible{outline:1px solid #fff;outline-offset:1px}
-.hr-f .hr-c{max-width:calc(100% - 2*var(--hrx,36px) - 320px)}
-@media (max-width:900px){
-  .hr-f{height:540px}
-  .hr-f .hr-b{bottom:84px}
-  .hr-f .hr-c{display:block;left:var(--hrx,36px);bottom:40px;max-width:none;white-space:normal;text-align:left;line-height:1.5;letter-spacing:.8px;min-height:26px}
-  .hr-n{bottom:8px}
-}
-@media (prefers-reduced-motion:reduce){.hr-sl .hr-in{animation:none}}

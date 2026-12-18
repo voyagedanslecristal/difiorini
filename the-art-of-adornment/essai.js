@@ -1367,41 +1367,11 @@
     var gap = ar.getBoundingClientRect().top + window.scrollY - top0; rg.style.marginTop = gap > .5 && gap < 120 ? (-gap / z) + 'px' : '';
   }
   function heroBox(cls, slug, k, t, s, link) {
-    var h = el('div', 'hr ' + cls); h.dataset.of = slug; h.appendChild(pic(slug, true));
+    var h = el('div', 'hr ' + cls); h.dataset.of = slug; h.appendChild(link ? el('div', 'hr-sl') : pic(slug, true));   /* la une : les œuvres qui se succèdent sont posées par une.js */
     if (link) { var a = el('a', 'hr-go'); a.dataset.slug = slug; a.href = '#'; a.setAttribute('aria-label', t); h.appendChild(a); } else h.appendChild(zoomBtn(slug));
     var b = el('div', 'hr-b'), tb = el('div', 'hr-t');
     tb.appendChild(el('div', 'hr-k', k)); tb.appendChild(el(link ? 'div' : 'h1', 'hr-h', t)); tb.appendChild(el('div', 'hr-s', s)); b.appendChild(tb); h.appendChild(b);
     h.appendChild(put(el('div', 'hr-c'), credit(slug))); return h;
-  }
-  /* la une : un seul essai, quatre œuvres qui se succèdent en fondu. [fichier, point d'intérêt, cartel fr, en, it, zh, point d'intérêt sur téléphone] */
-  var UNES = [
-    ['une-alma.jpg', '82% 0%', ['Lawrence Alma-Tadema, La Rencontre d’Antoine et Cléopâtre, 1885 · Collection particulière', 'Lawrence Alma-Tadema, The Meeting of Antony and Cleopatra, 1885 · Private collection', 'Lawrence Alma-Tadema, L’incontro di Antonio e Cleopatra, 1885 · Collezione privata', '劳伦斯·阿尔玛-塔德玛，《安东尼与克莱奥帕特拉的会面》，1885年 · 私人收藏']],
-    ['une-rubens.jpg', '62% 0%', ['Pierre Paul Rubens, Le Couronnement de Marie de Médicis à Saint-Denis, 1622-1625 · Musée du Louvre, Paris', 'Peter Paul Rubens, The Coronation of Marie de’ Medici at Saint-Denis, 1622–1625 · Musée du Louvre, Paris', 'Pieter Paul Rubens, L’incoronazione di Maria de’ Medici a Saint-Denis, 1622-1625 · Museo del Louvre, Parigi', '彼得·保罗·鲁本斯，《玛丽·德·美第奇在圣但尼加冕》，1622–1625年 · 卢浮宫博物馆，巴黎']],
-    ['une-cosimo.jpg', '42% 0%', ['Piero di Cosimo, Portrait de femme, dit de Simonetta Vespucci, vers 1490 · Musée Condé, Chantilly', 'Piero di Cosimo, Portrait of a Woman, said to be Simonetta Vespucci, c. 1490 · Musée Condé, Chantilly', 'Piero di Cosimo, Ritratto di donna, detto di Simonetta Vespucci, 1490 circa · Musée Condé, Chantilly', '皮耶罗·迪·科西莫，《女子肖像》（传为西莫内塔·韦斯普奇），约1490年 · 孔代博物馆，尚蒂伊'], '52% 0%'],
-    ['une-tiepolo.jpg', '36% 0%', ['Giambattista Tiepolo, Le Banquet de Cléopâtre, 1743-1744 · National Gallery of Victoria, Melbourne', 'Giambattista Tiepolo, The Banquet of Cleopatra, 1743–1744 · National Gallery of Victoria, Melbourne', 'Giambattista Tiepolo, Il banchetto di Cleopatra, 1743-1744 · National Gallery of Victoria, Melbourne', '詹巴蒂斯塔·提埃波罗，《克莱奥帕特拉的宴会》，1743–1744年 · 维多利亚国立美术馆，墨尔本']]
-  ], uneI = 0, uneT = 0, uneHold = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
-  function uneLg() { return Math.max(0, ['fr', 'en', 'it', 'zh'].indexOf(L())); }
-  function unePic(i) { var d = UNES[i], im = new Image(); im.alt = d[2][uneLg()]; im.decoding = 'async'; im.src = d[0]; im.style.objectPosition = (window.innerWidth <= 900 && d[3]) || d[1]; return im; }
-  function uneCap(h, i) {
-    var c = h.querySelector('.hr-c'), d = UNES[i]; put(c, d[2][uneLg()]);
-    [].forEach.call(h.querySelectorAll('.hr-n button'), function (b, k) { b.setAttribute('aria-current', k === i ? 'true' : 'false'); });
-  }
-  function uneGo(h, i) {
-    var im = unePic(i), q = h._q = (h._q || 0) + 1;
-    function show() {
-      if (h._q !== q || !h.isConnected) return; uneI = i; im.className = 'hr-in'; var sl = h.querySelector('.hr-sl'); sl.appendChild(im); uneCap(h, i); unePlan();
-      setTimeout(function () { while (sl.firstChild !== im && im.parentNode === sl) sl.removeChild(sl.firstChild); }, 2100);
-    }
-    (im.decode ? im.decode() : Promise.resolve()).then(show, function () { if (h._q === q) unePlan(); });
-  }
-  function unePlan() {
-    clearTimeout(uneT); if (uneHold) return;
-    uneT = setTimeout(function () { var h = host.querySelector('.hr-f'); if (!h || document.hidden || !h.offsetParent) { unePlan(); return; } uneGo(h, (uneI + 1) % UNES.length); }, 6500);
-  }
-  function uneBox(h) {
-    var sl = el('div', 'hr-sl'), o = h.querySelector('img'), n = el('div', 'hr-n'); h.replaceChild(sl, o); sl.appendChild(unePic(uneI));
-    UNES.forEach(function (d, i) { var b = el('button'); b.type = 'button'; b.setAttribute('aria-label', d[2][uneLg()]); b.addEventListener('click', function (e) { e.stopPropagation(); uneHold = true; uneGo(h, i); }); n.appendChild(b); });
-    h.appendChild(n); uneCap(h, uneI); unePlan(); return h;
   }
   /* couverture : les autres titres de une, repris au bas de l'image */
   function coverLines(h) {
@@ -1428,7 +1398,7 @@
       var h = ct.querySelector('.hr-f'), la = lw.querySelector('a[data-slug]'), slug = la && la.dataset.slug;
       if (!h && slug && IM[slug]) {
         var k = lw.querySelector('.pv-r'), t = lw.querySelector('.pv-lh'), sd = lw.querySelector('.pv-sd .pv-w') || lw.querySelector('.pv-sd');
-        h = heroBox('hr-f', slug, k ? k.textContent : '', t ? t.textContent : '', sd ? sd.textContent : '', true); uneBox(h); ct.insertBefore(h, gr);
+        h = heroBox('hr-f', slug, k ? k.textContent : '', t ? t.textContent : '', sd ? sd.textContent : '', true); ct.insertBefore(h, gr);
       }
       if (h) {
         coverLines(h);

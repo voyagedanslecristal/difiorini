@@ -1,0 +1,91 @@
+/* LA UNE DE LA REVUE, validée les 17 et 18 décembre 2026.
+   Quatre œuvres se succèdent en fondu sous le titre d'un seul essai, des traits fins pour repère.
+   Sur grand écran, une figure de chaque œuvre passe toujours devant les lettres d'ADORNMENT, et les filets des rubriques s'ouvrent autour d'elle.
+   Pour ajouter une œuvre : une-<clé>.webp (2 800 px de large), une-<clé>-m.webp (1 700 px, petits écrans), une-<clé>-tete.webp (la figure détourée, qui sert de masque), puis une ligne ci-dessous. */
+(function () {
+  var nav = document.querySelector('nav.tb'), host = document.getElementById('host'), root = document.documentElement; if (!nav || !host) return;
+  /* r : hauteur/largeur de l'image ; f : cadre de la figure détourée ; x et y : où tombent son milieu et son sommet, en part de la largeur du titre ;
+     g : l'ouverture des filets ; p : petit écran [point de l'image x, y, place x, y dans la fenêtre, grossissement] */
+  var O = [
+    { k: 'alma', r: 1880 / 2800, f: [.76582, .31748, .10493, .18841], x: .836, y: .146, g: [.765, .88], p: [.79, .40, .60, .36, 1.12], c: ['Lawrence Alma-Tadema, La Rencontre d’Antoine et Cléopâtre, 1885 · Collection particulière', 'Lawrence Alma-Tadema, The Meeting of Antony and Cleopatra, 1885 · Private collection', 'Lawrence Alma-Tadema, L’incontro di Antonio e Cleopatra, 1885 · Collezione privata', '劳伦斯·阿尔玛-塔德玛，《安东尼与克莱奥帕特拉的会面》，1885年 · 私人收藏'] },
+    { k: 'rubens', r: 1526 / 2800, f: [.74209, .18304, .18735, .2394], x: .904, y: .150, g: [.785, .935], p: [.63, .38, .52, .42, 1.05], c: ['Pierre Paul Rubens, Le Couronnement de Marie de Médicis à Saint-Denis, 1622-1625 · Musée du Louvre, Paris', 'Peter Paul Rubens, The Coronation of Marie de’ Medici at Saint-Denis, 1622–1625 · Musée du Louvre, Paris', 'Pieter Paul Rubens, L’incoronazione di Maria de’ Medici a Saint-Denis, 1622-1625 · Museo del Louvre, Parigi', '彼得·保罗·鲁本斯，《玛丽·德·美第奇在圣但尼加冕》，1622–1625年 · 卢浮宫博物馆，巴黎'] },
+    { k: 'cosimo', r: 1873 / 2800, f: [.32026, .10909, .46502, .40045], x: .567, y: .103, g: [.33, .785], p: [.50, .40, .55, .34, 1], c: ['Piero di Cosimo, Portrait de femme, dit de Simonetta Vespucci, vers 1490 · Musée Condé, Chantilly', 'Piero di Cosimo, Portrait of a Woman, said to be Simonetta Vespucci, c. 1490 · Musée Condé, Chantilly', 'Piero di Cosimo, Ritratto di donna, detto di Simonetta Vespucci, 1490 circa · Musée Condé, Chantilly', '皮耶罗·迪·科西莫，《女子肖像》（传为西莫内塔·韦斯普奇），约1490年 · 孔代博物馆，尚蒂伊'] },
+    { k: 'tiepolo', r: 1880 / 2800, f: [.72993, .28442, .19678, .19429], x: .899, y: .142, g: [.755, .925], p: [.36, .52, .48, .38, 1.15], c: ['Giambattista Tiepolo, Le Banquet de Cléopâtre, 1743-1744 · National Gallery of Victoria, Melbourne', 'Giambattista Tiepolo, The Banquet of Cleopatra, 1743–1744 · National Gallery of Victoria, Melbourne', 'Giambattista Tiepolo, Il banchetto di Cleopatra, 1743-1744 · National Gallery of Victoria, Melbourne', '詹巴蒂斯塔·提埃波罗，《克莱奥帕特拉的宴会》，1743–1744年 · 维多利亚国立美术馆，墨尔本'] }
+  ], PAS = 6500, FONDU = 1900;
+  var mq = window.matchMedia('(min-width:1100px),(min-width:1020px) and (orientation:landscape)'), calme = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var cur = 0, jeton = 0, minuteur = 0, tenu = calme, cadre = 0, attente = 0;
+  function el(t, c) { var e = document.createElement(t); if (c) e.className = c; return e; }
+  function lg() { return Math.max(0, ['fr', 'en', 'it', 'zh'].indexOf(window.TAOA ? TAOA.lang() : 'fr')); }
+  function fichier(o) { return 'une-' + o.k + (mq.matches ? '' : '-m') + '.webp'; }
+  var V1 = 'linear-gradient(180deg,rgba(16,12,9,.66),rgba(16,12,9,.42) 55%,rgba(16,12,9,0))', V2 = 'linear-gradient(180deg,rgba(16,12,9,0) 26%,rgba(16,12,9,.56) 58%,rgba(16,12,9,.92) 100%)';
+  try { ['--f0', '--f1'].forEach(function (n) { CSS.registerProperty({ name: n, syntax: '<length>', inherits: true, initialValue: '0px' }); }); } catch (e) {}
+  var A = 'html.une-n.ovh nav.tb.ov ', css = [
+    '.hr-sl{position:absolute;inset:0;overflow:hidden}.hr-sl img{position:absolute;display:block;max-width:none;object-fit:fill}',
+    '.hr-sl::after{content:"";position:absolute;z-index:1;inset:0 0 auto;height:300px;background:' + V1 + '}.hr-f::before{display:none}',
+    '.une-in{animation:une-in ' + FONDU + 'ms ease both}.une-out{animation:une-in ' + FONDU + 'ms ease reverse both}@keyframes une-in{from{opacity:0}}',
+    '.hr-n{position:absolute;z-index:3;left:var(--hrx,36px);bottom:6px;display:flex;gap:8px}',
+    '.hr-n button{display:block;width:34px;height:26px;padding:0;border:0;background:none;cursor:pointer;position:relative}',
+    '.hr-n button::after{content:"";position:absolute;left:0;right:0;top:12px;height:1px;background:rgba(255,255,255,.5);transition:background .5s}.hr-n button[aria-current=true]::after{height:2px;background:#fff}',
+    '.hr-n button:focus-visible{outline:1px solid #fff;outline-offset:1px}.hr-f .hr-c{max-width:calc(100% - 2*var(--hrx,36px) - 200px)}',
+    '@media (max-width:900px){.hr-f{height:540px}.hr-f .hr-b{bottom:84px}.hr-f .hr-c{display:block;left:var(--hrx,36px);bottom:40px;max-width:none;white-space:normal;text-align:left;line-height:1.5;letter-spacing:.8px;min-height:26px}.hr-n{bottom:8px}}',
+    'html.une-n nav.tb.ov .tt-fig{overflow:hidden}',
+    A + '.hd-2{justify-content:flex-start;padding-left:52px;border-color:transparent;transition:--f0 ' + FONDU + 'ms ease,--f1 ' + FONDU + 'ms ease;background:linear-gradient(90deg,rgba(255,255,255,.4) 0 var(--f0),transparent var(--f0) var(--f1),rgba(255,255,255,.4) var(--f1)) 0 0/100% 1px no-repeat,linear-gradient(90deg,rgba(255,255,255,.72) 0 var(--f0),transparent var(--f0) var(--f1),rgba(255,255,255,.72) var(--f1)) 0 100%/100% 1px no-repeat;background-origin:border-box}',
+    A + '.hd-2 a,' + A + '.hd-1 .tb-l button{text-shadow:0 0 14px rgba(16,12,9,.6),0 0 3px rgba(16,12,9,.4)}' + A + '.hd-1 .tb-l button{color:rgba(255,255,255,.86)!important}' + A + '.hd-1 .tb-l button.on{color:#fff!important}',
+    'html.une-s1.ovh nav.tb.ov .hd-2 a{letter-spacing:1.3px;padding-left:9px;padding-right:9px}html.une-s2.ovh nav.tb.ov .hd-2 a{font-size:10px;letter-spacing:.8px;padding-left:6px;padding-right:6px}',
+    '@media (prefers-reduced-motion:reduce){.une-in,.une-out{animation:none}}'
+  ].join('\n'), st = el('style'); st.textContent = css; document.head.appendChild(st);
+  var fig = nav.querySelector('.tt-fig'); if (!fig) { fig = el('span', 'tt-fig'); nav.appendChild(fig); } fig.textContent = '';
+
+  /* place l'image : le point (ax, ay) tombe en (tx, ty), sans jamais découvrir un bord */
+  function poser(o, W, H, hw, grand) {
+    var h1 = W * o.r, ax, ay, tx, ty, s = 1;
+    if (grand) { ax = o.f[0] + o.f[2] / 2; ay = o.f[1]; tx = Math.max((W - hw) / 2 + o.x * hw, W - (1 - ax) * W * 1.3); ty = o.y * hw; } else { ax = o.p[0]; ay = o.p[1]; tx = o.p[2] * W; ty = o.p[3] * H; s = o.p[4]; }
+    s = Math.max(s, H / h1, tx / (ax * W), (W - tx) / ((1 - ax) * W), ty / (ay * h1), (H - ty) / ((1 - ay) * h1));
+    return { x: tx - ax * W * s, y: ty - ay * h1 * s, w: W * s, h: h1 * s };
+  }
+  function ranger() {
+    var h = host.querySelector('.hr-f'); if (!h || !h.offsetParent) { root.classList.remove('une-n'); return; }
+    var r = h.getBoundingClientRect(), z = h.offsetWidth ? r.width / h.offsetWidth : 1, W = r.width, H = r.height, hw = parseFloat(nav.style.getPropertyValue('--hw')) || Math.min(W - 64, 1284), grand = mq.matches;
+    [].forEach.call(h.querySelectorAll('.hr-sl img'), function (im) { var g = poser(O[+im.dataset.i], W, H, hw, grand); im.style.cssText = 'left:' + g.x / z + 'px;top:' + g.y / z + 'px;width:' + g.w / z + 'px;height:' + g.h / z + 'px'; });
+    root.classList.toggle('une-n', grand); if (!grand) return;
+    fig.style.height = (hw * .1853).toFixed(1) + 'px';
+    [].forEach.call(fig.children, function (e) {
+      var o = O[+e.dataset.i], g = poser(o, W, H, hw, true), m = 'url(une-' + o.k + '-tete.webp) ' + (g.x + o.f[0] * g.w) + 'px ' + (g.y + o.f[1] * g.h) + 'px/' + o.f[2] * g.w + 'px ' + o.f[3] * g.h + 'px no-repeat';
+      e.style.cssText = 'position:absolute;display:block;left:0;top:0;width:' + W + 'px;height:' + H + 'px;background:' + V2 + ' 0 0/100% 100% no-repeat,' + V1 + ' 0 0/100% ' + 300 * z + 'px no-repeat,url(' + fichier(o) + ') ' + g.x + 'px ' + g.y + 'px/' + g.w + 'px ' + g.h + 'px no-repeat;-webkit-mask:' + m + ';mask:' + m;
+    });
+    if (nav.classList.contains('ov')) {
+      var o = O[cur], g = poser(o, W, H, hw, true), hx = (W - hw) / 2, c = root.classList, a = nav.querySelectorAll('.hd-2 a'), tl = nav.querySelector('.hd-1 .tb-l'), libre = hw - 52 - (tl ? tl.offsetWidth : 0) - 30, tot = function () { var t = 0; [].forEach.call(a, function (x) { t += x.offsetWidth; }); return t; };
+      nav.style.setProperty('--f0', Math.max(0, g.x + o.g[0] * g.w - hx).toFixed(0) + 'px'); nav.style.setProperty('--f1', Math.min(hw, g.x + o.g[1] * g.w - hx).toFixed(0) + 'px');
+      c.remove('une-s1', 'une-s2'); if (tot() > libre) { c.add('une-s1'); if (tot() > libre) c.add('une-s2'); }
+    }
+  }
+  function bientot() { if (!cadre) cadre = requestAnimationFrame(function () { cadre = 0; monter(); ranger(); }); }
+  function legende(h, i) { h.querySelector('.hr-c').textContent = O[i].c[lg()]; [].forEach.call(h.querySelectorAll('.hr-n button'), function (b, k) { b.setAttribute('aria-current', k === i ? 'true' : 'false'); }); }
+  function image(i, cls) { var im = new Image(); im.alt = O[i].c[lg()]; im.decoding = 'async'; im.dataset.i = i; im.className = cls || ''; im.src = fichier(O[i]); return im; }
+  function figure(i, cls) { var e = el('i', cls); e.dataset.i = i; return e; }
+  function monter() {
+    var h = host.querySelector('.hr-f'), sl = h && h.querySelector('.hr-sl'); if (!sl || sl.firstChild) return;
+    sl.appendChild(image(cur)); fig.textContent = ''; fig.appendChild(figure(cur));
+    var n = el('div', 'hr-n'); O.forEach(function (o, i) { var b = el('button'); b.type = 'button'; b.setAttribute('aria-label', o.c[lg()]); b.addEventListener('click', function (e) { e.stopPropagation(); tenu = true; aller(i); }); n.appendChild(b); }); h.appendChild(n);
+    legende(h, cur); prevoir();
+  }
+  function aller(i) {
+    var h = host.querySelector('.hr-f'), sl = h && h.querySelector('.hr-sl'); if (!sl) return; var j = ++jeton, im = image(i, 'une-in'), mk = new Image(); mk.src = 'une-' + O[i].k + '-tete.webp';
+    Promise.all([im.decode ? im.decode() : 0, mq.matches && mk.decode ? mk.decode() : 0]).then(function () {
+      if (j !== jeton || !sl.isConnected) return; if (i === cur) { prevoir(); return; } cur = i;
+      [].forEach.call(fig.children, function (e) { e.className = 'une-out'; }); fig.appendChild(figure(i, 'une-in')); sl.appendChild(im); legende(h, i); ranger(); prevoir();
+      clearTimeout(attente); attente = setTimeout(function () { while (sl.children.length > 1) sl.removeChild(sl.firstChild); while (fig.children.length > 1) fig.removeChild(fig.firstChild); }, FONDU + 150);
+    }, function () { if (j === jeton) prevoir(); });
+  }
+  function prevoir() {
+    clearTimeout(minuteur); if (tenu) return;
+    minuteur = setTimeout(function () { var h = host.querySelector('.hr-f'); if (!h || document.hidden || !h.offsetParent || window.scrollY > h.offsetHeight) { prevoir(); return; } aller((cur + 1) % O.length); }, PAS);
+  }
+  window.addEventListener('resize', bientot);
+  if (mq.addEventListener) mq.addEventListener('change', function () { var h = host.querySelector('.hr-f'), im = h && h.querySelector('.hr-sl img:last-child'); if (im) im.src = fichier(O[cur]); bientot(); });
+  new MutationObserver(bientot).observe(host, { childList: true, subtree: true });
+  new MutationObserver(bientot).observe(nav, { attributes: true, attributeFilter: ['class'] });
+  var hd = nav.querySelector('.hd-2'); if (hd) new MutationObserver(bientot).observe(hd, { childList: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(bientot);
+  bientot(); setTimeout(bientot, 400); setTimeout(bientot, 1500);
+})();
