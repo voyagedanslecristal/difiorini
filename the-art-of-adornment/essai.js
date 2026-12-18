@@ -1669,7 +1669,7 @@
     if (!rp.classList.contains('open')) return; rp.classList.remove('open'); rpSec = ''; lock();
     window.dispatchEvent(new Event('scroll'));                 /* l'en-tête retrouve la rubrique de la page */
   }
-  B.rub = rpClose;
+  B.rub = rpClose; B.rubrique = function (k) { rpOpen(k); };
   function rpOpen(sec) {
     var d = DATA[L()]; if (!d) { load(L(), function () { rpOpen(sec); }); return; }
     var list = d.order.filter(function (k) { return d.by[k].rubric === sec; }); if (!list.length) return;

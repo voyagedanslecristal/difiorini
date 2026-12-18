@@ -43,6 +43,8 @@
   function ri(s) { return sup(ty(s)).replace(/\[([^\]]+)\]\([^)\s]*(?:\([^)]*\)[^)\s]*)*\)/g, '$1').replace(/\*([^*]+)\*/g, '<em>$1</em>'); }
   function nu(s) { return ty(s).replace(/\[([^\]]+)\]\([^)\s]*\)+/g, '$1').replace(/\*/g, ''); }
   var cl = function (x) { return Math.max(0, Math.min(1, x)); };
+  B.ph = function (r, l) { return ((UI[l] || UI.en).ph || {})[r] || ''; };
+  [].forEach.call(document.querySelectorAll('.n-rk .m-ph'), function (x) { if (!x.textContent) x.textContent = B.ph(x.closest('.n-rk').dataset.r, B.lang()); });
   function nom(r) { var a = q1('.hd-2 a[data-sec="' + r + '"]', nav); return a ? a.textContent : r; }
   function src(e) { return D + OE[e][0]; }
   function classe(e) { return OE[e][8] ? 'mul' : /webp$/.test(OE[e][0]) ? 'jo' : ''; }

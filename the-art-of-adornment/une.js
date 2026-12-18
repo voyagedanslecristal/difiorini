@@ -67,8 +67,10 @@
     var h = host.querySelector('.hr-f'), sl = h && h.querySelector('.hr-sl'); if (!sl || sl.firstChild) return;
     sl.appendChild(image(cur)); fig.textContent = ''; fig.appendChild(figure(cur));
     var n = el('div', 'hr-n'); O.forEach(function (o, i) { var b = el('button'); b.type = 'button'; b.setAttribute('aria-label', o.c[lg()]); b.addEventListener('click', function (e) { e.stopPropagation(); tenu = true; aller(i); }); n.appendChild(b); }); h.appendChild(n);
-    legende(h, cur); prevoir();
+    legende(h, cur); prevoir(); court(h);
   }
+  /* au téléphone, une phrase suffit sous le titre */
+  function court(h) { var s = h.querySelector('.hr-s'), n = host.querySelector('.pv-lw .pv-sd .pv-n'); if (!s || !n || s.querySelector('.hr-cx')) return; var a = el('span', 'hr-lx'), b = el('span', 'hr-cx'); while (s.firstChild) a.appendChild(s.firstChild); b.textContent = n.textContent; s.appendChild(a); s.appendChild(b); }
   function aller(i) {
     var h = host.querySelector('.hr-f'), sl = h && h.querySelector('.hr-sl'); if (!sl) return; var j = ++jeton, im = image(i, 'une-in'), mk = new Image(); mk.src = 'une-' + O[i].k + '-tete.webp';
     Promise.all([im.decode ? im.decode() : 0, mq.matches && mk.decode ? mk.decode() : 0]).then(function () {

@@ -11,19 +11,19 @@ Object.keys(CF.o||{}).forEach(function(k){if(k in O)O[k]=CF.o[k]});
 if(CF.query)location.search.replace(/[?&](\w+)=([\w-]+)/g,function(_,k,v){if(k in O)O[k]=v});
 var GOLD='164,130,63',GOLD2='134,102,40',SUNC='192,154,62',INK='38,34,30',BLUES=['27,56,116','40,74,142','70,106,178','112,142,202'];
 var TX={
- fr:{sun:'soleil',moon:'lune',kick:function(n){return 'Atlas · '+n+' lieux'},st:{jour:'il fait jour',nuit:'il fait nuit',aube:'le jour se lève',soir:'le jour tombe'},rs:['lever du soleil à ','coucher du soleil à '],sep:', ',w:'O',read:'Lire l’essai',
+ fr:{sun:'soleil',moon:'lune',kick:function(n){return n+' lieux'},st:{jour:'il fait jour',nuit:'il fait nuit',aube:'le jour se lève',soir:'le jour tombe'},rs:['lever du soleil à ','coucher du soleil à '],sep:', ',w:'O',read:'Lire l’essai',
   ph:['nouvelle lune','premier croissant de lune','premier quartier de lune','lune gibbeuse croissante','pleine lune','lune gibbeuse décroissante','dernier quartier de lune','dernier croissant de lune'],
   zod:['Bélier','Taureau','Gémeaux','Cancer','Lion','Vierge','Balance','Scorpion','Sagittaire','Capricorne','Verseau','Poissons'],pln:['Mercure','Vénus','Mars','Jupiter','Saturne','Uranus','Neptune'],
   ui:['Lieu précédent','Lieu suivant','Approcher','Éloigner']},
- en:{sun:'sun',moon:'moon',kick:function(n){return 'Atlas · '+n+' places'},st:{jour:'it is day',nuit:'it is night',aube:'day is breaking',soir:'night is falling'},rs:['sunrise at ','sunset at '],sep:', ',w:'W',read:'Read the essay',
+ en:{sun:'sun',moon:'moon',kick:function(n){return n+' places'},st:{jour:'it is day',nuit:'it is night',aube:'day is breaking',soir:'night is falling'},rs:['sunrise at ','sunset at '],sep:', ',w:'W',read:'Read the essay',
   ph:['new moon','waxing crescent moon','first quarter moon','waxing gibbous moon','full moon','waning gibbous moon','last quarter moon','waning crescent moon'],
   zod:['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpius','Sagittarius','Capricornus','Aquarius','Pisces'],pln:['Mercury','Venus','Mars','Jupiter','Saturn','Uranus','Neptune'],
   ui:['Previous place','Next place','Zoom in','Zoom out']},
- it:{sun:'sole',moon:'luna',kick:function(n){return 'Atlante · '+n+' luoghi'},st:{jour:'è giorno',nuit:'è notte',aube:'spunta il giorno',soir:'cala la sera'},rs:['alba alle ','tramonto alle '],sep:', ',w:'O',read:'Leggi il saggio',
+ it:{sun:'sole',moon:'luna',kick:function(n){return n+' luoghi'},st:{jour:'è giorno',nuit:'è notte',aube:'spunta il giorno',soir:'cala la sera'},rs:['alba alle ','tramonto alle '],sep:', ',w:'O',read:'Leggi il saggio',
   ph:['luna nuova','luna crescente','primo quarto di luna','luna gibbosa crescente','luna piena','luna gibbosa calante','ultimo quarto di luna','luna calante'],
   zod:['Ariete','Toro','Gemelli','Cancro','Leone','Vergine','Bilancia','Scorpione','Sagittario','Capricorno','Acquario','Pesci'],pln:['Mercurio','Venere','Marte','Giove','Saturno','Urano','Nettuno'],
   ui:['Luogo precedente','Luogo successivo','Avvicina','Allontana']},
- zh:{sun:'太阳',moon:'月亮',kick:function(n){return '地图 · '+n+' 处'},st:{jour:'白昼',nuit:'夜晚',aube:'破晓',soir:'黄昏'},rs:['日出 ','日落 '],sep:'，',w:'W',read:'阅读文章',
+ zh:{sun:'太阳',moon:'月亮',kick:function(n){return n+' 处'},st:{jour:'白昼',nuit:'夜晚',aube:'破晓',soir:'黄昏'},rs:['日出 ','日落 '],sep:'，',w:'W',read:'阅读文章',
   ph:['新月','蛾眉月','上弦月','盈凸月','满月','亏凸月','下弦月','残月'],
   zod:['白羊座','金牛座','双子座','巨蟹座','狮子座','室女座','天秤座','天蝎座','人马座','摩羯座','宝瓶座','双鱼座'],pln:['水星','金星','火星','木星','土星','天王星','海王星'],
   ui:['上一处','下一处','放大','缩小']}};

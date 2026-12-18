@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var B = window.TAOA; if (!B || !B.host || !window.MutationObserver || !window.postMessage) return;
-  var host = B.host, DIR = (window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment') + '/', Q = '?v=1218e';
+  var host = B.host, DIR = (window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment') + '/', Q = '?v=1240';
   var UI = { en: ['Timeline', 'Stars: XHIP compilation (extended Hipparcos). Works: The Metropolitan Museum of Art, public domain.'],
     fr: ['La frise', 'Étoiles : compilation XHIP (Hipparcos étendu). Œuvres : The Metropolitan Museum of Art, domaine public.'],
     it: ['La linea del tempo', 'Stelle: compilazione XHIP (Hipparcos esteso). Opere: The Metropolitan Museum of Art, pubblico dominio.'],
@@ -13,14 +13,22 @@
   function L() { var l = B.lang ? B.lang() : 'en'; return UI[l] ? l : 'en'; }
   function el(t, c) { var e = document.createElement(t); if (c) e.className = c; return e; }
   function navH() { return B.nav ? Math.round(B.nav.getBoundingClientRect().bottom) : 0; }
-  /* le cadre : la hauteur de la scène, centré dans la fenêtre sous l'en-tête */
-  function frameH() { return Math.max(300, Math.round(S || (innerHeight - navH()))); }
+  /* le cadre occupe tout l'écran sous l'en-tête, d'un bord à l'autre de la fenêtre */
+  /* au téléphone, la barre du navigateur se replie et se déploie : on garde la plus petite hauteur vue, pour que rien ne saute */
+  var doigt = !!(window.matchMedia && matchMedia('(hover:none)').matches), vw0 = 0, vh0 = 0, nv0 = 0;
+  function frameH() {
+    if (!doigt) return Math.max(360, innerHeight - navH());
+    if (vw0 !== innerWidth) { vw0 = innerWidth; vh0 = innerHeight; nv0 = 0; } vh0 = Math.min(vh0, innerHeight); if (scrollY > 200) nv0 = navH();
+    return Math.max(360, vh0 - (nv0 || Math.min(navH(), 51)));
+  }
+  function large() {
+    var p = box.parentNode; if (!p || !p.offsetWidth) return; var r = p.getBoundingClientRect(), z = r.width / p.offsetWidth, cs = getComputedStyle(p), W = document.documentElement.clientWidth;
+    box.style.zoom = Math.abs(z - 1) > .002 ? (1 / z).toFixed(5) : ''; box.style.width = W + 'px'; box.style.marginLeft = -(r.left + parseFloat(cs.paddingLeft) * z).toFixed(2) + 'px';
+    box.style.setProperty('--tfx', Math.max(0, r.left + parseFloat(cs.paddingLeft) * z).toFixed(1) + 'px');
+  }
   function lay() {
-    if (!box) return;
-    /* sur écran tactile, la frise se parcourt du doigt dans son propre cadre : le bloc prend simplement sa hauteur */
-    if (ready && !Z) { fr.style.position = 'relative'; fr.style.top = '0px'; fr.style.height = H + 'px'; sp.style.height = H + 'px'; return; }
-    fr.style.position = ''; var fh = frameH(), top = navH() + Math.max(0, Math.round((innerHeight - navH() - fh) / 2));
-    fr.style.height = fh + 'px'; fr.style.top = top + 'px'; sp.style.height = Math.max(fh, H || fh) + 'px'; push();
+    if (!box || !box.parentNode) return; large(); var fh = frameH();
+    fr.style.height = fh + 'px'; fr.style.top = navH() + 'px'; sp.style.height = Math.max(fh, ready && Z ? H : fh) + 'px'; push();
   }
   function y0() { return parseFloat(fr.style.top) || navH(); }
   function push() {
@@ -38,13 +46,15 @@
   function make() {
     if (!document.getElementById('tf-css')) {
       var s = el('style'); s.id = 'tf-css';
-      s.textContent = '.tf{position:relative;margin:0 0 34px}.tf-sp{position:relative}.tf-fr{position:sticky;display:block;width:100%;border:0;background:transparent}' +
-        '.tf-cr{margin:14px 0 0;font:italic 13px/1.4 "EB Garamond",serif;color:#7A6F64}@media (max-width:560px){.tf{margin-bottom:26px}}';
+      s.textContent = '.tf{position:relative;margin:0 0 34px;max-width:none}.tf>.pv-sec,.tf-cr{margin-left:var(--tfx,0)!important;margin-right:var(--tfx,0)!important}.tf-sp{position:relative}.tf-fr{position:sticky;display:block;width:100%;border:0;background:transparent}' +
+        '.tf-cr{margin-top:14px;margin-bottom:0;font:italic 13px/1.4 "EB Garamond",serif;color:#7A6F64}@media (max-width:560px){.tf{margin-bottom:26px}}';
       document.head.appendChild(s);
     }
     box = el('div', 'tf'); var hd = el('div', 'pv-sec pv-cap'); sl = el('span', 'pv-sl'); hd.appendChild(sl); box.appendChild(hd);
     sp = el('div', 'tf-sp'); fr = el('iframe', 'tf-fr'); fr.title = 'The Art of Adornment'; fr.setAttribute('loading', 'lazy'); fr.setAttribute('scrolling', 'no');
     fr.style.height = (innerHeight - navH()) + 'px'; sp.appendChild(fr); box.appendChild(sp);
+    /* au doigt : la page défile sans que le cadre la retienne, et chaque toucher est transmis à la frise */
+    if (doigt) { fr.style.pointerEvents = 'none'; sp.addEventListener('click', function (e) { var r = fr.getBoundingClientRect(); if (fr.contentWindow) fr.contentWindow.postMessage({ frise: 'tap', x: e.clientX - r.left, y: e.clientY - r.top }, '*'); }); }
     cr = el('p', 'tf-cr'); box.appendChild(cr);
     var go = function () { if (!fr.src) fr.src = DIR + 'frise/' + Q; };
     if (window.IntersectionObserver) { var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { go(); io.disconnect(); } }, { rootMargin: '1200px 0px' }); io.observe(box); } else go();

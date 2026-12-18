@@ -1,0 +1,156 @@
+/* The Art of Adornment · LA UNE AU TÉLÉPHONE, 18 décembre 2026.
+   Un papier par partie (lin, puis beige chaud), les noms et les textes à l'encre, une colonne, une seule touche pour ouvrir un essai.
+   Et, sur tous les écrans, l'en-tête replié de la une : le titre ne se dit qu'une fois, en grand, au sommet. */
+
+/* ——— l'en-tête replié de la une : une seule ligne, sans répéter le titre ——— */
+@media (min-width:901px){
+html.nv-une nav.tb.tb:not(.ov) .hd-t{display:none!important}
+html.nv-une nav.tb.tb:not(.ov) .hd-1{position:absolute;z-index:3;left:var(--hx,32px);right:var(--hx,32px);top:0;height:48px;padding:0!important;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+html.nv-une nav.tb.tb:not(.ov) .hd-1>*{pointer-events:auto}
+html.nv-une nav.tb.tb:not(.ov) .hd-2{border-top:0;height:48px;align-items:stretch}
+html.nv-une nav.tb.tb:not(.ov) .hd-2 a{display:flex;align-items:center;padding-top:3px!important;padding-bottom:0!important}
+}
+@media (max-width:900px){
+html.nv-une nav.tb.tb.sc:not(.ov) .hd-t{visibility:hidden;height:0;overflow:hidden}
+html.nv-une nav.tb.tb.sc:not(.ov) .hd-1{position:absolute;z-index:3;left:16px;right:16px;top:0;height:50px;padding:0!important;pointer-events:none}
+html.nv-une nav.tb.tb.sc:not(.ov) .hd-1>*{pointer-events:auto}html.nv-une nav.tb.tb.sc:not(.ov) .hd-1>.hd-t{pointer-events:none}
+html.nv-une nav.tb.tb.sc:not(.ov) .hd-2{border-top:0;height:50px;margin:0 -16px;padding:0 46px;scroll-padding:0 46px;-webkit-mask-image:linear-gradient(90deg,transparent 46px,#000 64px,#000 calc(100% - 64px),transparent calc(100% - 46px));mask-image:linear-gradient(90deg,transparent 46px,#000 64px,#000 calc(100% - 64px),transparent calc(100% - 46px));border-bottom:0}
+html.nv-une nav.tb.tb.sc:not(.ov)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:#26221E}
+html.nv-une nav.tb.tb.sc:not(.ov) .hd-2 a{display:flex;align-items:center;padding:3px 12px 0!important;margin:0}
+}
+
+.m-seul,.hr-cx{display:none}
+.m-bj{display:contents}
+@media (max-width:760px){
+.m-seul,.hr-cx{display:block}.m-cache{display:none!important}
+html.nv-une{--lin:#F7F2E8;--sable:#E8DBC3;--creux:24px}
+html.nv-une body{background-color:var(--lin)!important}
+html.nv-une #host .pv-ct>*:not(.hr){margin-top:0!important;margin-bottom:0!important}
+
+/* la une : le tableau, le titre, une phrase */
+#host .hr-f .hr-b{bottom:76px!important}
+#host .hr-f .hr-h{font-size:clamp(36px,10.4vw,46px)!important;line-height:1.04!important}
+#host .hr-f .hr-s{font-size:19px!important;line-height:1.36!important;margin-top:12px!important}
+#host .hr-f .hr-k{font-size:11.5px!important}
+#host .hr-f .hr-c{font-size:10px!important;letter-spacing:.3px!important;text-transform:none!important;bottom:36px!important;min-height:0!important}
+
+#host .hr-f .hr-lx{display:none}
+
+/* les deux essais de tête */
+html.nv-une #host .pv-gr{padding:38px 0 44px!important}
+html.nv-une #host .pv-gr .pv-cd .pv-lt{display:none!important}
+html.nv-une #host .pv-gr .pv-cd .pv-hl{font-size:21px!important;line-height:1.16!important;text-wrap:balance}
+html.nv-une #host .pv-gr .pv-cd .pv-r{font-size:11px!important}
+
+/* chaque partie sur son papier */
+.nv.nv .bk{padding:46px 0 52px!important;background:var(--lin)!important}
+html.nv-une #host .pv-rs{padding:0!important;border:0!important}
+.nv.nv .op0,.nv.nv .n-rk[data-r=heritage],.nv.nv .n-rk[data-r=diamonds],.nv.nv .n-rk[data-r=maisons],.nv.nv .vit{background:var(--sable)!important}
+html.nv-une #host .tg{background:var(--sable);margin:0 calc(-1*var(--tgx,22px))!important;padding:46px var(--tgx,22px) 44px}
+html.nv-une #host .nv-pied{padding:0!important}html.nv-une #host .pv-ct,html.nv-une #host .pv,html.nv-une #host .pv-fr,html.nv-une #host .pv-sh{padding-bottom:0!important;margin-bottom:0!important}html.nv-une{background:#DCCBA9}
+.nv.nv-pied .bk{background:#DCCBA9!important;padding:52px 0 8px!important}
+html.nv-une #host .pv-ft,html.nv-une #host .cr,html.nv-une #host .pv-ft~.pv-bl{background:#DCCBA9!important;box-shadow:0 0 0 100vmax #DCCBA9;clip-path:inset(0 -100vmax)}
+html.nv-une #host .pv-ft{padding:26px 0 8px!important}
+
+/* les noms : à l'encre, sur deux lignes quand ils sont longs */
+.nv.nv .mj,.nv.nv .mot,.nv.nv .n-rk .mj,.nv.nv .vit .mj{color:#26221E!important}
+html.nv-on #host .tf>.pv-sec .pv-sl,html.nv-on #host .tg>.pv-sec .pv-sl{color:#26221E!important;font-size:15vw!important;margin:0!important;line-height:1!important}
+.nv.nv .n-rk .st,.nv.nv .n-rk .n-rb{position:static!important;display:block!important;width:auto!important;height:auto!important;padding:0!important;margin:0!important;border:0!important;transform:none!important}
+.nv.nv .n-rk .mj.mj.mj{position:relative;top:auto;left:auto;right:auto;margin:0 24px;display:flex;flex-wrap:wrap;justify-content:flex-start;gap:0 .01em;font-size:14.6vw!important;line-height:1;letter-spacing:.01em}
+.nv.nv .n-rk .m-heritage.m-heritage.mj{font-size:15.4vw!important}.nv.nv .n-rk .m-clients.m-clients.mj{font-size:13.4vw!important}
+.nv.nv .n-rk .mj .sp{width:100%;height:0;flex:0 0 100%}
+.nv.nv .n-rk .dv.dv{position:absolute;left:0;top:46px;width:100%;margin:0;z-index:4;pointer-events:none}
+.nv.nv .n-rk{position:relative}.nv.nv .n-rk .dv .mj.mj.mj{color:transparent!important}
+.nv.nv .n-rk .dv{display:none!important}
+.m-jw.m-jw{position:absolute;right:24px;top:38px;height:18vw;width:auto;max-width:28vw;object-fit:contain;filter:drop-shadow(0 7px 7px rgba(84,58,22,.22))}
+.nv:is([lang=fr],[lang=it]) .n-rk[data-r=heritage] .m-jw{top:calc(46px + 14.6vw);height:17vw}
+.n-rk[data-r=clients] .m-jw{height:18vw;right:30vw;top:38px}
+.nv.nv[lang=it] .n-rk .m-heritage.m-heritage.mj{font-size:12.6vw!important}.nv.nv[lang^=zh] .n-rk .mj.mj.mj.mj{font-size:14.6vw!important}
+.m-ph{margin:12px 24px 0;font:italic 400 20px/1.36 'EB Garamond','Noto Serif SC',serif;color:#4A423A;text-wrap:balance}
+
+/* les essais d'une rubrique : des fiches égales, à faire glisser */
+.nv.nv .n-rk .ca.ca{display:flex;align-items:stretch;gap:16px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;margin:26px 0 0!important;padding:0 24px!important;scroll-padding:0 24px;transform:none}
+.nv.nv .n-rk .ca.ca::-webkit-scrollbar{display:none}
+.nv.nv .n-rk .es.es.es{display:block;flex:0 0 calc(100vw - 84px);margin:0!important;scroll-snap-align:start;opacity:1!important;translate:none!important}
+.nv.nv .n-rk .es>div{padding:0!important}
+.nv.nv .n-rk .es .im{aspect-ratio:3/2;overflow:visible}
+.nv.nv .n-rk .es .im img{width:100%;height:100%;object-fit:contain;scale:1!important}
+.nv.nv .n-rk .es .im:not(.jo) img{object-fit:cover}
+.nv.nv .n-rk .es h4{font:400 29px/1.1 var(--cd)!important;margin:18px 0 0!important;text-wrap:balance}
+.nv.nv .n-rk .es p{font-size:18px!important;line-height:1.36!important;margin:9px 0 0!important;color:#4A423A!important}
+.nv.nv .n-rk .ct{font-size:12.5px!important;line-height:1.45!important;margin-top:12px!important;color:#62584E}
+.m-su{display:flex;align-items:center;justify-content:space-between;margin:24px 24px 0;padding-top:14px;border-top:1px solid rgba(38,34,30,.3)}
+.m-su span{display:flex;gap:7px}.m-su i{display:block;width:26px;height:2px;background:rgba(38,34,30,.22);transition:background .3s}.m-su i.on{background:#26221E}
+.m-su button{font:500 12px/1 Outfit,'Noto Sans SC',sans-serif;letter-spacing:.6px;color:#26221E;background:none;border:0;padding:10px 0 10px 16px;margin:-10px 0}
+
+/* Opinion : les trois œuvres restent allumées, une touche ouvre l'essai */
+.nv.nv .op0::before,.nv.nv .op0 .hal{display:none!important}
+.nv.nv .op0 .q13{width:auto!important;margin:0 24px!important}
+.nv.nv .op0 .sc.sc{height:64vw!important;border-bottom:1px solid #26221E}
+.nv.nv .op0 .mot.mot{top:0!important;font-size:20.4vw!important;scale:1!important;opacity:1!important}
+.nv.nv .op0 .mot i{color:#26221E!important}
+.nv.nv .op0 .sc img{opacity:1!important;visibility:visible!important;scale:1!important;translate:none!important}
+.nv.nv .op0 .sc .o-rembrandt.o-rembrandt.o-rembrandt{width:43vw!important;margin-left:-22vw!important}
+.nv.nv .op0 .sc .o-couronne.o-couronne.o-couronne{width:29vw!important;left:-2vw!important;margin:0!important;bottom:2vw!important}
+.nv.nv .op0 .sc .o-montre.o-montre.o-montre{width:18vw!important;left:auto!important;right:0!important;margin:0!important;bottom:2vw!important}
+.nv.nv .op0 .n-tr.n-tr{display:block!important;margin:0!important;padding:0!important}
+.nv.nv .op0 .n-tx.n-tx{position:relative;display:block!important;width:100%;min-height:0!important;padding:20px 34px 20px 0!important;margin:0!important;text-align:left!important;justify-items:start!important;opacity:1!important;border-bottom:1px solid rgba(38,34,30,.24)!important}
+.nv.nv .op0 .n-tx:last-child{border-bottom:0!important;padding-bottom:0!important}
+.nv.nv .op0 .n-tx span{text-align:left!important;opacity:1!important}
+.nv.nv .op0 .n-tx .r{display:block;font-size:11px!important;color:#62584E}
+.nv.nv .op0 .n-tx .t{display:block;font:400 28px/1.12 var(--cd)!important;margin-top:8px!important;color:#26221E!important}
+.nv.nv .op0 .n-tx .d{display:block!important;position:static!important;font-size:18px!important;line-height:1.34!important;margin-top:6px!important;color:#4A423A!important}
+.nv.nv .op0 .n-tx .f{display:none!important}
+.nv.nv .op0 .n-tx::after{content:"→";position:absolute;right:0;top:44px;font:400 18px/1 Outfit,sans-serif;color:#26221E}
+
+html[lang=it] .nv.nv .op0 .mot.mot,.nv.nv[lang=it] .op0 .mot.mot{font-size:18vw!important}
+/* la Sélection : cinq lignes, chacune avec son œuvre */
+.nv.nv .n-sel{padding:46px 24px 34px!important}
+.nv.nv .n-sg{display:block!important}.nv.nv .n-si{display:none!important}
+.nv.nv .n-sn{display:block!important}
+.nv.nv .n-sn p{font:400 15vw/1 var(--cd)!important;color:#26221E!important;margin:0 0 14px!important;text-transform:uppercase;letter-spacing:.01em}
+.nv.nv .n-sn a.n7{display:flex!important;align-items:center;justify-content:space-between;gap:20px;min-height:98px;padding:12px 0;border-top:1px solid rgba(38,34,30,.24);font:400 25px/1.14 var(--cd)!important;color:#26221E!important;opacity:1!important;translate:none!important;text-wrap:balance}
+.nv.nv .n-sn p+a.n7{border-top-color:#26221E}
+.n7 .m-v{flex:0 0 92px;width:92px;height:74px}.n7 .m-v img{width:100%;height:100%;object-fit:contain}
+
+/* la frise et l'atlas */
+html.nv-une #host .tg .gl-n{top:50px!important;right:var(--tgx,22px)!important}
+html.nv-une #host .tf{background:var(--lin);padding:46px 0 30px!important}
+html.nv-une #host .tf>.pv-sec{margin-bottom:6px!important}
+.tf-cr{font-size:13px!important}
+html.nv-une #host .tg>.pv-sec{margin-bottom:14px!important}
+
+/* la phrase : le collier, puis trois lignes qui suivent sa courbe */
+.nv.nv .phr .s2{display:none!important}.nv.nv .phr .s3{display:block}
+.nv.nv .phr button{width:100vw!important;margin:0!important}
+.nv.nv .phr .s3 .q{font:italic 400 24px 'EB Garamond','Noto Serif SC',serif}
+
+/* la vitrine : chaque bijou avec le nom de son essai */
+.nv.nv .vit .st{width:auto!important;height:auto!important;margin:0 24px!important}
+.nv.nv .vit .mj.mj{position:static;font-size:19.4vw!important;line-height:1!important}
+.nv.nv .n-vw{margin:26px 0 0!important;height:auto!important;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 24px}
+
+.nv.nv .n-vw.n-vw{touch-action:auto;cursor:default}.nv.nv .vt.vt{border:0!important;transform:none!important;align-items:flex-end;gap:14px!important;height:auto!important;padding:0 24px!important}
+.nv.nv .vt button{display:flex;flex-direction:column;align-items:center;width:64vw;flex:0 0 64vw;scroll-snap-align:start;translate:none!important;opacity:1!important}
+.nv.nv .vt .m-bj{display:flex;align-items:flex-end;justify-content:center;width:100%;height:62vw;border-bottom:1px solid #26221E}
+.nv.nv .vt .m-bj img{width:auto!important;height:auto!important;max-width:88%!important;max-height:94%!important}
+.nv.nv .vt .m-lg{display:block;margin-top:14px;min-height:54px;font:400 21px/1.18 var(--cd);color:#26221E;text-align:center;text-wrap:balance}
+.nv.nv .vit .vl{display:none!important}
+
+/* le pied de page */
+html.nv-une #host .pv-ft>div{font-size:17px!important;line-height:1.6!important}
+html.nv-une #host .pv-ft .pv-cap{font-size:11.5px!important}
+}
+.nv .phr .s3{display:none}
+@media (max-width:760px){.nv.nv .phr .s3{display:block}}
+/* l'essai qui s'ouvre : le nom de la rubrique ne se dit qu'une fois, en grand derrière l'œuvre */
+.nv .ess .tx2 .r{display:none!important}
+/* la page d'une rubrique, au téléphone */
+@media (max-width:760px){
+.rp-in{padding-left:24px!important;padding-right:24px!important;padding-top:34px!important}
+.rp-h{text-align:left!important;border-bottom:1px solid #26221E!important;padding:0 0 18px!important;margin-bottom:28px!important}
+.rp-k{color:#62584E!important;font-size:11.5px!important}
+.rp-t{font-size:13.4vw!important;line-height:1!important;letter-spacing:.01em!important;text-transform:uppercase;overflow-wrap:normal}
+.rp-l{border-bottom-color:rgba(38,34,30,.3)!important}.rp-lt{font-size:34px!important}.rp-ls{font-size:19px!important;color:#4A423A!important}.rp-lr{font-size:11.5px!important}
+.rp-g{border-bottom:1px solid #26221E!important;row-gap:34px!important}.rp-ct{font-family:'Libre Caslon Display','Noto Serif SC',serif!important;font-size:29px!important;line-height:1.12!important}.rp-cd{color:#4A423A!important}
+}

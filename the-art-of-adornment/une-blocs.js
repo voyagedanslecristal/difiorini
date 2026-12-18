@@ -34,10 +34,10 @@
   };
   var MET = 'The Metropolitan Museum of Art, New York';
   var UI = {
-    fr: { vit: 'Vitrine', v1: 'Les bijoux de la revue', v2: 'Chacun mène à son essai.', un: 'Revenir à la une', li: 'Lire l’essai', pr: 'Essai précédent', su: 'Essai suivant', zo: 'Déplacez-vous sur l’œuvre, cliquez pour revenir', dp: 'Domaine public' },
-    en: { vit: 'Vitrine', v1: 'The jewels of the review', v2: 'Each one leads to its essay.', un: 'Back to the front page', li: 'Read the essay', pr: 'Previous essay', su: 'Next essay', zo: 'Move over the work, click to return', dp: 'Public domain' },
-    it: { vit: 'Vetrina', v1: 'I gioielli della rivista', v2: 'Ciascuno conduce al suo saggio.', un: 'Torna alla prima pagina', li: 'Leggi il saggio', pr: 'Saggio precedente', su: 'Saggio successivo', zo: 'Spostatevi sull’opera, cliccate per tornare', dp: 'Pubblico dominio' },
-    zh: { vit: '橱窗', v1: '本刊的珠宝', v2: '每一件都通向一篇文章。', un: '返回首页', li: '阅读文章', pr: '上一篇', su: '下一篇', zo: '移动以细看作品，点击返回', dp: '公有领域' }
+    fr: { vit: 'Vitrine', v1: 'Les bijoux de la revue', v2: 'Chacun mène à son essai.', un: 'Revenir à la une', li: 'Lire l’essai', pr: 'Essai précédent', su: 'Essai suivant', zo: 'Déplacez-vous sur l’œuvre, cliquez pour revenir', dp: 'Domaine public', tt: 'Toute la rubrique' },
+    en: { vit: 'Vitrine', v1: 'The jewels of the review', v2: 'Each one leads to its essay.', un: 'Back to the front page', li: 'Read the essay', pr: 'Previous essay', su: 'Next essay', zo: 'Move over the work, click to return', dp: 'Public domain', tt: 'The whole section' },
+    it: { vit: 'Vetrina', v1: 'I gioielli della rivista', v2: 'Ciascuno conduce al suo saggio.', un: 'Torna alla prima pagina', li: 'Leggi il saggio', pr: 'Saggio precedente', su: 'Saggio successivo', zo: 'Spostatevi sull’opera, cliccate per tornare', dp: 'Pubblico dominio', tt: 'Tutta la sezione' },
+    zh: { vit: '橱窗', v1: '本刊的珠宝', v2: '每一件都通向一篇文章。', un: '返回首页', li: '阅读文章', pr: '上一篇', su: '下一篇', zo: '移动以细看作品，点击返回', dp: '公有领域', tt: '查看整个栏目' }
   };
   root.classList.add('nv-on');
 
@@ -72,8 +72,9 @@
   }
   function rubrique(k) {
     var f = FORM[k], h = nom(k), c = ES[k].map(es).join('');
-    return '<div class="bk n-rk" data-r="' + k + '">' + (f === 'A31' ? '<div class="n-rb A31"><div class="st bx">' + h + '</div><div class="ca lg">' : '<div class="n-rb F2 ' + (f === 'F23' ? 'F23' : 'ton') + ' st">' + h + '<div class="ca">') + c + '</div><div class="dv b" aria-hidden="true">' + nom(k, 1) + '</div></div></div>';
+    h += '<img class="m-seul m-jw" src="' + D + VJ[k][0] + '.webp" loading="lazy" decoding="async" alt=""><p class="m-seul m-ph">' + esc(PH(k)) + '</p>'; return '<div class="bk n-rk" data-r="' + k + '">' + (f === 'A31' ? '<div class="n-rb A31"><div class="st bx">' + h + '</div><div class="ca lg">' : '<div class="n-rb F2 ' + (f === 'F23' ? 'F23' : 'ton') + ' st">' + h + '<div class="ca">') + c + '</div><div class="m-seul"><div class="m-su"><span aria-hidden="true">' + ES[k].map(function (e, i) { return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join('') + '</span><button type="button" data-tout="' + k + '">' + UI[lang].tt + ' →</button></div></div><div class="dv b" aria-hidden="true">' + nom(k, 1) + '</div></div></div>';
   }
+  function PH(k) { return B.ph ? B.ph(k, lang) : ''; }
   function debut(e) { var s = ty((DATA[lang][e] || {}).standfirst), p = s.match(/[^.!?。！？]+[.!?。！？]+\s*/g) || [s], o = p[0], m = lang === 'zh' ? 46 : 128; for (var i = 1; i < p.length && (o + p[i]).trim().length <= m; i++) o += p[i]; return o.trim(); }
   function opinion() {
     var w = NOM.opinion.toLocaleUpperCase(lang), n = w.length;
@@ -84,27 +85,35 @@
   }
   /* la Sélection : cinq titres, l'œuvre de chacun paraît à côté */
   var SI = { 'public-luxury': 'eugenie.webp', 'art-deco-india': 'patiala.webp', archive: 'r-archive.jpg', 'lab-grown': 'v-plume.webp', forever: 'pectoral.webp', inclusion: 'cristal.webp', trust: 'r-trust.jpg', rarity: 'r-rarity.jpg', gold: 'couronne.webp', icon: 'montre.webp', hand: 'r-hand.jpg', time: 'v-urne.webp', virtues: 'v-intaille.webp', 'self-purchase': 'rembrandt.webp', purpose: 'coquillages.webp' };
+  /* dans l'ordre : ceux que ni la une, ni Opinion, ni la rubrique qui suit ne montrent déjà */
+  var SEL = ['inclusion', 'rarity', 'time', 'forever', 'purpose', 'hand', 'virtues', 'archive', 'art-deco-india'];
   function selection(L) {
-    return '<div class="bk n-sel"><div class="n-sg"><div class="n-sn"><p>' + esc(NOM.sel) + '</p>' + L.map(function (e, i) { return '<a href="' + T[e].h + '" data-s7="' + e + '"' + (i ? '' : ' class="on"') + '>' + esc(T[e].t) + '</a>'; }).join('') + '</div><div class="n-si">' + L.map(function (e, i) { return '<img class="' + (i ? '' : 'on ') + (e === 'archive' || e === 'rarity' ? 'mul' : /webp$/.test(SI[e]) ? 'jo' : '') + '" data-i7="' + e + '" src="' + D + SI[e] + '" loading="lazy" decoding="async" alt="">'; }).join('') + '</div></div></div>';
+    return '<div class="bk n-sel"><div class="n-sg"><div class="n-sn"><p>' + esc(NOM.sel) + '</p>' + L.map(function (e, i) { return '<a href="' + T[e].h + '" data-s7="' + e + '" class="n7' + (i ? '' : ' on') + '"><span>' + esc(T[e].t) + '</span><span class="m-seul m-v"><img src="' + D + SI[e] + '" loading="lazy" decoding="async" alt=""></span></a>'; }).join('') + '</div><div class="n-si">' + L.map(function (e, i) { return '<img class="' + (i ? '' : 'on ') + (e === 'archive' || e === 'rarity' ? 'mul' : /webp$/.test(SI[e]) ? 'jo' : '') + '" data-i7="' + e + '" src="' + D + SI[e] + '" loading="lazy" decoding="async" alt="">'; }).join('') + '</div></div></div>';
   }
   function selire(n) {
     var A = $('.n-sn a', n), k = 0, pause = 0; if (!A.length) return; function va(e) { A.forEach(function (a, i) { var o = a.dataset.s7 === e; a.classList.toggle('on', o); if (o) k = i; }); $('.n-si img', n).forEach(function (i) { i.classList.toggle('on', i.dataset.i7 === e); }); }
-    function ouvre(e) { entrer(e, q1('.es[data-e="' + e + '"] .im img', host), q1('[data-i7="' + e + '"]', n).getBoundingClientRect()); }
+    function ouvre(e) { entrer(e, q1('.es[data-e="' + e + '"] .im img', host), (petit() ? q1('[data-s7="' + e + '"] .m-v img', n) : q1('[data-i7="' + e + '"]', n)).getBoundingClientRect()); }
     A.forEach(function (a) { var e = a.dataset.s7; a.addEventListener('pointerenter', function (ev) { if (ev.pointerType === 'mouse') va(e); }); a.addEventListener('focus', function () { if (a.matches(':focus-visible')) va(e); }); a.addEventListener('click', function (ev) { if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button) return; ev.preventDefault(); ev.stopPropagation(); pause = 1; va(e); ouvre(e); }); });
     $('.n-si img', n).forEach(function (i) { i.addEventListener('click', function () { ouvre(i.dataset.i7); }); });
     n.addEventListener('pointerenter', function () { pause = 1; }); n.addEventListener('pointerleave', function () { pause = 0; });
     var t = setInterval(function () { if (!document.contains(n)) return clearInterval(t); var r = n.getBoundingClientRect(); if (pause || calme || vo || document.hidden || r.bottom < 0 || r.top > innerHeight) return; va(A[(k + 1) % A.length].dataset.s7); }, 3400);
   }
+  function petit() { return root.clientWidth <= 760; }
   function deux(s) { if (lang === 'zh') { if (s.length < 9) return [s, '']; var m = s.search(/[，,]/); m = m > 0 ? m + 1 : Math.ceil(s.length / 2); return [s.slice(0, m), s.slice(m)]; } var w = s.split(' '), b = 1, best = 1e9; for (var i = 1; i < w.length; i++) { var d = Math.abs(w.slice(0, i).join(' ').length - w.slice(i).join(' ').length); if (d < best) { best = d; b = i; } } return [w.slice(0, b).join(' '), w.slice(b).join(' ')]; }
   function deuxCourbe(s) { if (lang === 'zh') return deux(s); var w = s.split(' '), o = '', i = 0, m = s.length * .42; while (i < w.length && (o + w[i]).length < m) o += w[i++] + ' '; return [o.trim(), w.slice(i).join(' ')]; }
+  function trois(p, t, Q, m) {
+    var zh = lang === 'zh', w = zh ? Q.split('') : Q.split(' '), g = zh ? '' : ' ', best = null, bd = 1e9, n = w.length, i, j, L = function (a, b) { return w.slice(a, b).join(g); };
+    for (i = 1; i < n - 1; i++) for (j = i + 1; j < n; j++) { var l = [L(0, i), L(i, j), L(j)], d = Math.max(l[0].length, l[1].length * .97, l[2].length * 1.04); if (d < bd) { bd = d; best = l; } }
+    return '<svg class="s3" viewBox="0 0 390 356" aria-hidden="true"><defs>' + best.map(function (x, k) { var y = 236 + k * 37; return '<path id="nvc' + k + '" d="M 18 ' + y + ' Q 195 ' + (y + 54) + ' 372 ' + y + '"/>'; }).join('') + '</defs><image href="' + p + '" x="30" y="30" width="330" height="168.5"/><text ' + m + ' x="195" y="52" font-size="22">' + esc(t[0]) + '</text><text ' + m + ' x="195" y="77" font-size="22">' + esc(t[1]) + '</text>' + best.map(function (x, k) { return '<text class="q"><textPath href="#nvc' + k + '" startOffset="50%" ' + m + '>' + esc(x) + '</textPath></text>'; }).join('') + '</svg>';
+  }
   function phrase() {
     var Q = NOM.phrase, t = deux(T.purpose.t.replace(/\u00a0(?=[?!])/g, '\u00a0')), c = deuxCourbe(Q), A = 'M 84 60 A 476 468 0 0 0 1036 60', p = D + 'coquillages.webp', m = 'text-anchor="middle"';
     return '<div class="bk phr"><button type="button" data-e="purpose" aria-label="' + esc(Q + ' ' + T.purpose.t) + '"><svg class="s1" viewBox="0 0 1120 560" aria-hidden="true"><defs><path id="nva1" d="' + A + '"/><mask id="nvm1" maskUnits="userSpaceOnUse" x="-60" y="-60" width="1240" height="700"><path class="pt" pathLength="1" d="' + A + '"/></mask></defs><image href="' + p + '" x="165" y="40" width="790" height="403"/><text ' + m + ' x="560" y="96" font-size="46">' + esc(t[0]) + '</text><text ' + m + ' x="560" y="146" font-size="46">' + esc(t[1]) + '</text><g mask="url(#nvm1)"><text class="q"><textPath href="#nva1" startOffset="50%" ' + m + '>' + esc(Q) + '</textPath></text></g></svg>' +
-      '<svg class="s2" viewBox="0 0 358 270" aria-hidden="true"><defs><path id="nvb1" d="M 40 40 A 139 158 0 0 0 318 40"/><path id="nvb2" d="M 8 40 A 171 190 0 0 0 350 40"/></defs><image href="' + p + '" x="64" y="30" width="230" height="117.4"/><text ' + m + ' x="179" y="46" font-size="15">' + esc(t[0]) + '</text><text ' + m + ' x="179" y="63" font-size="15">' + esc(t[1]) + '</text><text class="q"><textPath href="#nvb1" startOffset="50%" ' + m + '>' + esc(c[0]) + '</textPath></text><text class="q"><textPath href="#nvb2" startOffset="50%" ' + m + '>' + esc(c[1]) + '</textPath></text></svg></button></div>';
+      '<svg class="s2" viewBox="0 0 358 270" aria-hidden="true"><defs><path id="nvb1" d="M 40 40 A 139 158 0 0 0 318 40"/><path id="nvb2" d="M 8 40 A 171 190 0 0 0 350 40"/></defs><image href="' + p + '" x="64" y="30" width="230" height="117.4"/><text ' + m + ' x="179" y="46" font-size="15">' + esc(t[0]) + '</text><text ' + m + ' x="179" y="63" font-size="15">' + esc(t[1]) + '</text><text class="q"><textPath href="#nvb1" startOffset="50%" ' + m + '>' + esc(c[0]) + '</textPath></text><text class="q"><textPath href="#nvb2" startOffset="50%" ' + m + '>' + esc(c[1]) + '</textPath></text></svg>' + trois(p, t, Q, m) + '</button></div>';
   }
   function vitrine() {
     var u = UI[lang];
-    return '<div class="bk vit"><div class="st"><h2 class="mj" aria-label="' + u.vit + '">' + u.vit.toLocaleUpperCase(lang).split('').map(function (c) { return '<i>' + c + '</i>'; }).join('') + '</h2></div><div class="n-vw"><div class="vt">' + VIT.map(function (v) { return '<button type="button" data-e="' + v[0] + '" aria-label="' + esc(T[v[0]].t) + '"><img src="' + D + v[1] + '.webp" width="' + v[3] + '" height="' + v[4] + '" loading="lazy" decoding="async" style="--h:calc(' + v[2] + '*var(--u))" alt=""></button>'; }).join('') + '</div></div><div class="vl" aria-live="polite"><p class="on">' + u.v1 + '<small>' + u.v2 + '</small></p>' + VIT.map(function (v) { return '<p data-e="' + v[0] + '">' + esc(T[v[0]].t) + '<small>' + sup(ct(v[0])[0]) + '</small></p>'; }).join('') + '</div></div>';
+    return '<div class="bk vit"><div class="st"><h2 class="mj" aria-label="' + u.vit + '">' + u.vit.toLocaleUpperCase(lang).split('').map(function (c) { return '<i>' + c + '</i>'; }).join('') + '</h2></div><div class="n-vw"><div class="vt">' + VIT.map(function (v) { return '<button type="button" data-e="' + v[0] + '" aria-label="' + esc(T[v[0]].t) + '"><span class="m-bj"><img src="' + D + v[1] + '.webp" width="' + v[3] + '" height="' + v[4] + '" loading="lazy" decoding="async" style="--h:calc(' + v[2] + '*var(--u))" alt=""></span><span class="m-seul m-lg">' + esc(T[v[0]].t) + '</span></button>'; }).join('') + '</div></div><div class="vl" aria-live="polite"><p class="on">' + u.v1 + '<small>' + u.v2 + '</small></p>' + VIT.map(function (v) { return '<p data-e="' + v[0] + '">' + esc(T[v[0]].t) + '<small>' + sup(ct(v[0])[0]) + '</small></p>'; }).join('') + '</div></div>';
   }
   function pied() { var m = q1('.tt-m'), s = q1('.tt-ms'); if (!m || !s) return ''; return '<div class="bk pied"><div class="tit"><svg class="ms" viewBox="' + s.getAttribute('viewBox') + '" aria-hidden="true">' + s.innerHTML + '</svg><svg class="m" viewBox="' + m.getAttribute('viewBox') + '" role="img" aria-label="The Art of Adornment">' + m.innerHTML + '</svg><img class="col" src="' + D + 'pectoral.webp" width="2000" height="1429" loading="lazy" decoding="async" alt="' + esc(ct('forever').join(', ')) + '"><span class="n-tg">' + esc(NOM.tag) + '</span></div></div>'; }
 
@@ -120,7 +129,7 @@
     ORD.forEach(function (r) { var s = q1('#pv-s-' + r + ' .pv-sl', ctn); NOM[r] = s ? (s.getAttribute('aria-label') || s.textContent) : r; });
     NOM.opinion = (q1('.pv-ol', ctn) || { textContent: 'Opinion' }).textContent; NOM.phrase = lr ? q1('.pv-pq', lr).textContent : ty(DATA[l].purpose.quote); NOM.sel = (q1('.pv-ix .pv-sl', ctn) || { textContent: '' }).textContent; NOM.tag = (q1('.pv-tg', ctn) || { textContent: '' }).textContent.replace(/[{}]/g, '').trim();
     for (var i = 0; i < KE.length; i++) if (!T[KE[i]]) { root.classList.remove('nv-on'); return; }
-    var sel = $('.pv-ix a[data-slug]', ctn).map(function (a) { return a.dataset.slug; });
+    var haut = $('.hr-f [data-slug]', ctn).map(function (a) { return a.dataset.slug; }).concat(['gold', 'self-purchase', 'icon']), sel = SEL.filter(function (e) { return haut.indexOf(e) < 0; }).slice(0, 5);
     root.classList.add('nv-on', 'nv-une');
     var o = bloc(opinion()); apres(gr, o); if (sel.length) apres(o, bloc(selection(sel)));
     ORD.forEach(function (r) { var p = q1('#pv-s-' + r, ctn); p = p && p.closest('.pv-rs'); if (p) p.appendChild(bloc(rubrique(r))); });
@@ -173,14 +182,15 @@
     function va(k) { F.setAttribute('data-foc', k); Bt.forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.k === k); }); }
     Bt.forEach(function (x) {
       var k = x.dataset.k;
-      x.addEventListener('click', function (e) { if (fin || e.detail === 0 || F.getAttribute('data-foc') === k) return entrer(CL[k], q1(IO[k], F)); va(k); });
+      x.addEventListener('click', function (e) { if (fin || petit() || e.detail === 0 || F.getAttribute('data-foc') === k) return entrer(CL[k], q1(IO[k], F)); va(k); });
       x.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') va(k); }); x.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') va(''); });
     });
-    $('.sc img', o).forEach(function (i) { var k = i.classList.contains('o-couronne') ? 'gold' : i.classList.contains('o-montre') ? 'icon' : 'self'; i.style.cursor = 'pointer'; i.addEventListener('click', function () { if (fin || F.getAttribute('data-foc') === k) entrer(CL[k], i); else va(k); }); i.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') va(k); }); i.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') va(''); }); });
+    $('.sc img', o).forEach(function (i) { var k = i.classList.contains('o-couronne') ? 'gold' : i.classList.contains('o-montre') ? 'icon' : 'self'; i.style.cursor = 'pointer'; i.addEventListener('click', function () { if (fin || petit() || F.getAttribute('data-foc') === k) entrer(CL[k], i); else va(k); }); i.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') va(k); }); i.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') va(''); }); });
     NV.forEach(function (n) {
       $('.es', n).forEach(function (z) { z.addEventListener('click', function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return; e.preventDefault(); e.stopPropagation(); entrer(z.dataset.e, q1('img', z)); }); });
       if (fin) n.addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse' || calme) return; oE = n.firstChild; var x = e.clientX / innerWidth * 2 - 1, y = e.clientY / innerHeight * 2 - 1; oB = [x, y]; if (!oR) oR = requestAnimationFrame(ombr); if (n === o) { cx = x; cy = y; if (!ra) ra = requestAnimationFrame(doux); } }, { passive: true });
     });
+    RK.forEach(function (k) { var ca = q1('.ca', k), pt = $('.m-su i', k), b = q1('[data-tout]', k); ca.addEventListener('scroll', function () { var w = ca.firstChild.offsetWidth + 16, i = ca.scrollLeft + ca.clientWidth >= ca.scrollWidth - 6 ? pt.length - 1 : Math.round(ca.scrollLeft / w); pt.forEach(function (x, j) { x.classList.toggle('on', i === j); }); }, { passive: true }); b.addEventListener('click', function (e) { e.stopPropagation(); if (B.rubrique) B.rubrique(b.dataset.tout); }); });
     q1('button', phr).addEventListener('click', function () { var im = $('image', phr).filter(function (x) { return x.getBoundingClientRect().width > 0; })[0]; entrer('purpose', q1('[data-e=purpose] .im img', host), im.getBoundingClientRect()); });
     $('button', vt).forEach(function (x) { function sur(k) { $('.vl p', vit).forEach(function (p) { p.classList.toggle('on', (p.dataset.e || '') === k); }); } x.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') sur(x.dataset.e); }); x.addEventListener('focus', function () { sur(x.dataset.e); }); x.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') sur(''); }); x.addEventListener('click', function () { sur(x.dataset.e); entrer(x.dataset.e, q1('img', x)); }); });
     vw.addEventListener('pointerdown', function (e) { if (!fin || e.button) return; act = true; cancelAnimationFrame(rf); x0 = lx = e.clientX; b0 = parseFloat(vt.style.getPropertyValue('--vx') || 0); vx = 0; bg = 0; });
