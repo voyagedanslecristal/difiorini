@@ -20,17 +20,8 @@ html.nv-une #host .tg::before{content:"";position:absolute;z-index:-1;pointer-ev
 
 /* ——— ordinateur ——— */
 @media (min-width:761px){
-.nv.nv .n-rk{padding:calc(46*var(--u)) 0 calc(54*var(--u))!important}
-.nv.nv .n-rk .n-rb{padding-top:0!important;width:calc(1284*var(--u))!important;margin-inline:auto!important}
-.nv.nv .n-hd{display:flex;align-items:baseline;justify-content:space-between;gap:calc(40*var(--u));padding-bottom:calc(14*var(--u));margin-bottom:calc(34*var(--u));border-bottom:1px solid rgba(38,34,30,.34)}
-.nv.nv .n-rk .bx{position:static!important;transform:none!important;width:100%!important}
-.nv.nv .n-rk .mj.mj.mj{position:static!important;display:flex;justify-content:flex-start;font-size:calc(66*var(--u))!important;line-height:1;letter-spacing:.02em;color:var(--or)!important}
-.nv.nv .n-rk .mj .sp{width:.28em!important;height:auto;flex:0 0 auto}
-.nv.nv .n-rk:hover .mj.mj.mj,.nv.nv .n-rk.mid .mj.mj.mj{color:var(--ink)!important}
-.nv.nv .n-hd .m-ph{font:italic 400 calc(24*var(--u))/1.25 var(--g);color:var(--dk);text-align:right}
-.nv.nv .n-rk .ca.ca{width:100%!important;margin:0!important;display:grid;grid-template-columns:repeat(3,calc(372*var(--u)));justify-content:space-between;gap:0}
-.nv.nv .n-rk .lg .es>div{padding:0!important}
-.nv.nv .n-rk .es:nth-child(1){margin-top:0}.nv.nv .n-rk .es:nth-child(2){margin-top:calc(34*var(--u))}.nv.nv .n-rk .es:nth-child(3){margin-top:calc(14*var(--u))}
+/* rubriques : grands titres validés, les œuvres passent devant (rétabli le 19 déc.) */
+@media (min-width:761px){.nv.nv .n-hd{display:contents}.nv.nv .n-hd .m-ph{display:none}}
 html.nv-on #host .tf>.pv-sec .pv-sl,html.nv-on #host .tg>.pv-sec .pv-sl{font-size:calc(66*var(--ub,1px))!important;letter-spacing:.02em;color:var(--or)!important}
 /* Opinion */
 .nv.nv.k1 .op0{padding-top:calc(70*var(--u))!important;padding-bottom:calc(40*var(--u))!important}
