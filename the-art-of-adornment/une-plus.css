@@ -324,19 +324,6 @@ nav.tb .tb-x{display:none}
   .nv.nv .n-rk.up-h .es:nth-child(3) .im{translate:calc(var(--mx,0)*calc(-14*var(--u))) calc(var(--sy,0)*calc(-30*var(--u)) + var(--my,0)*calc(-5*var(--u)))}
   .nv.nv .n-rk.up-h[data-foc="0"] .es:nth-child(1) .im,.nv.nv .n-rk.up-h[data-foc="1"] .es:nth-child(2) .im,.nv.nv .n-rk.up-h[data-foc="2"] .es:nth-child(3) .im{scale:1.07}
 }
-/* La une : bande des quatre essais, plus d'air en bas, colonnes séparées d'un filet */
-@media (min-width:761px){
-  #host .hr-f .hr-b{bottom:calc(92*var(--ub,1px))!important}
-  #host .hr-f .hr-c{bottom:calc(40*var(--ub,1px))!important}
-  #host .hr-f .hr-n{bottom:calc(33*var(--ub,1px))!important}
-  #host .hr-f .hr-l{column-gap:0;padding-top:0;margin-top:calc(34*var(--ub,1px));border-top:1px solid rgba(255,255,255,.5)}
-  #host .hr-f .hr-l a{padding:18px 26px 4px;border-left:1px solid rgba(255,255,255,.22);transition:background .5s}
-  #host .hr-f .hr-l a:first-child{padding-left:0;border-left:0}
-  #host .hr-f .hr-l a:hover{background:linear-gradient(rgba(255,255,255,.1),rgba(255,255,255,0))}
-  #host .hr-f .hr-lk{letter-spacing:2.6px}
-  #host .hr-f .hr-lt{font-size:18px;line-height:1.24;margin-top:9px}
-  #host .hr-f .hr-l a:hover .hr-lt{text-decoration:none}
-}
 /* La une : deux autres bandes à essayer (?hb=2, ?hb=3) */
 @media (min-width:761px){
   html.up-hb2 #host .hr-f .hr-l{border-top:0;margin-top:calc(30*var(--ub,1px))}
@@ -399,4 +386,26 @@ nav.tb .tb-x{display:none}
   #host .up-b4.fin .b4-i{display:none}
   #host .up-b4.fin .b4-k{font-size:8.5px}
   #host .up-b4.fin .b4-t{font:italic 400 18px/1.22 'EB Garamond',serif;margin-top:7px}
+}
+/* Menu : trois versions du panneau des rubriques à essayer (?mn=1 le grand mot, ?mn=2 la nuit, ?mn=3 le fil) */
+@media (min-width:901px){
+  html.up-mn1 .lc-fe,html.up-mn3 .lc-fe{background:linear-gradient(#F0E7D7,#E9DDC9);box-shadow:0 .5px 0 rgba(38,34,30,.45),0 30px 40px -30px rgba(40,28,14,.45)}
+  html.up-mn1 .lc-fe .fi{position:relative;grid-template-columns:repeat(3,minmax(0,1fr));padding:calc(78*var(--u)) 0 calc(30*var(--u));row-gap:calc(18*var(--u))}
+  html.up-mn1 .lc-fe .fi::before{content:attr(data-t);position:absolute;left:0;right:0;top:calc(10*var(--u));text-align:center;white-space:nowrap;text-transform:uppercase;font:400 min(calc(200*var(--u)),calc(1284*var(--u)*1.32/var(--n,8)))/1 var(--cd);letter-spacing:.06em;margin-right:-.06em;color:#CDB88F;pointer-events:none}
+  html.up-mn1 .lc-fe .fi button{position:relative}
+  html.up-mn1 .lc-fe img{height:calc(190*var(--u))}
+  html.up-mn1 .lc-fe b{min-height:0}
+  html.up-mn1 body nav.tb.tb.tb.tb .lc-fe .fp{grid-column:1/-1;order:9;text-align:center;font-size:calc(19*var(--u));padding-top:calc(16*var(--u));border-top:.5px solid rgba(38,34,30,.3)}
+  html.up-mn2 .lc-fe{background:linear-gradient(rgba(27,21,16,.96),rgba(20,15,11,.97));box-shadow:0 -1px 0 rgba(205,184,143,.5) inset,0 30px 50px -30px rgba(0,0,0,.7)}
+  html.up-mn2 body nav.tb.tb.tb.tb .lc-fe button{color:#F4ECDD!important}
+  html.up-mn2 body nav.tb.tb.tb.tb .lc-fe .fp{color:#D9C59C!important;font-size:calc(26*var(--u));align-self:stretch;display:flex;align-items:center;border-right:.5px solid rgba(205,184,143,.5);padding-right:calc(30*var(--u))}
+  html.up-mn2 .lc-fe .fi{padding:calc(40*var(--u)) 0 calc(36*var(--u))}
+  html.up-mn2 .lc-fe img{height:calc(200*var(--u))}
+  html.up-mn2 .lc-fe .jo{filter:drop-shadow(0 14px 16px rgba(0,0,0,.6))}
+  html.up-mn2 .lc-fe b{min-height:0}
+  html.up-mn3 .lc-fe .fi{grid-template-columns:calc(250*var(--u)) repeat(3,minmax(0,1fr));gap:0;padding:calc(20*var(--u)) 0;align-items:center}
+  html.up-mn3 .lc-fe .fi button[data-v]{display:grid;grid-template-columns:calc(104*var(--u)) 1fr;gap:calc(20*var(--u));align-items:center;text-align:left;padding:calc(4*var(--u)) calc(22*var(--u));border-left:.5px solid rgba(38,34,30,.28)}
+  html.up-mn3 .lc-fe img{height:calc(86*var(--u));margin:0}
+  html.up-mn3 .lc-fe b{font-size:calc(21*var(--u));min-height:0}
+  html.up-mn3 body nav.tb.tb.tb.tb .lc-fe .fp{font-size:calc(20*var(--u));padding-right:calc(24*var(--u))}
 }

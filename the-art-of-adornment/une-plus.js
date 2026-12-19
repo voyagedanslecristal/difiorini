@@ -192,6 +192,9 @@
       c.addEventListener('click', function (ev) { ev.preventDefault(); a.click(); }); b.appendChild(c); });
     hr.parentNode.insertBefore(b, hr.nextSibling); var hb = q1('.hr-b', hr); if (hb) b.style.setProperty('--b4x', Math.round(hb.getBoundingClientRect().left - hr.getBoundingClientRect().left) + 'px');
   }
+  /* Menu : versions du panneau des rubriques (?mn=1 à 3) ; le nom de la rubrique est passé au panneau pour le grand mot */
+  var MN = (location.search.match(/[?&]mn=([123])/) || [])[1] || '';
+  if (MN) { document.documentElement.classList.add('up-mn' + MN); var nv0 = document.querySelector('nav.tb'); if (nv0) new MutationObserver(function () { var fi = nv0.querySelector('.lc-fe .fi'), fp = fi && fi.querySelector('.fp'); if (!fp || fi.dataset.t) return; var a = nv0.querySelector('.hd-2 a[data-sec="' + fp.dataset.sec7 + '"]'), t = a ? a.textContent.trim() : ''; fi.dataset.t = t; fi.style.setProperty('--n', Math.max(5, t.length)); }).observe(nv0, { childList: true, subtree: true }); }
   var t = 0;
   /* sous les langues (219) : l'Encyclopédie et le Lexique des pierres, en petites capitales discrètes ; sur téléphone, dans le menu */
   function savoirs() {
