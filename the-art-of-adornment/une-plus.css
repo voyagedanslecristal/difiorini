@@ -67,3 +67,75 @@
   .up-pi{margin:0 0 34px}.up-rg{justify-content:flex-start;gap:16px}
   .up-mj{grid-template-columns:1fr;gap:6px}.up-mj i,.up-mt,.up-mj .up-to{grid-column:1;grid-row:auto}.up-mj .up-to{margin-left:0;justify-self:start}
 }
+/* Sélection : variantes ?sel=1..5 (propositions) */
+.up-mot,.up-n{display:none}.up-c{display:contents}
+.nv .up-sel{position:relative}
+.nv .up-sel:not(.s0) .up-g{display:flex}
+.nv .up-sel:not(.s0) .up-g a{border:0;padding:0;flex:0 0 auto;display:block;position:relative}
+.nv .up-sel:not(.s0) .up-c{display:flex;flex-direction:column;gap:6px}
+.nv .up-sel.s3 .up-n{display:block;font:400 10px/1 var(--o);letter-spacing:.24em;color:var(--or)}
+/* 1 Le travelling */
+.nv .up-sel.s1 .up-w{overflow:hidden;width:var(--vw,100vw);margin-left:calc((1284*var(--u) - var(--vw,100vw))/2)}
+.nv .up-sel.s1 .up-g{gap:calc(70*var(--u));padding:0 calc(70*var(--u));width:max-content;will-change:transform}
+.nv .up-sel.s1 .up-g a{width:calc(400*var(--u))}
+.nv .up-sel.s1 .up-i{height:calc(360*var(--u));align-items:flex-end;justify-content:flex-start;margin-bottom:calc(18*var(--u))}
+.nv .up-sel.s1 .up-n{margin-bottom:10px}
+.nv .up-sel.s1 .up-t{font-size:calc(30*var(--u))}
+/* 2 A la une et quatre */
+.nv .up-sel.s2 .up-g{display:grid!important;grid-template-columns:7fr 5fr;grid-template-rows:repeat(4,auto);column-gap:calc(64*var(--u))}
+.nv .up-sel.s2 .up-g a:first-child{grid-row:1/5;display:grid;grid-template-columns:1fr}
+.nv .up-sel.s2 .up-g a:first-child .up-i{grid-area:1/1;height:calc(560*var(--u));justify-content:flex-end;align-items:flex-end;padding-bottom:calc(64*var(--u));padding-right:calc(40*var(--u));margin:0;position:relative;z-index:2;pointer-events:none}
+.nv .up-sel.s2 .up-g a:first-child .up-i img{max-width:62%;max-height:100%}
+.nv .up-sel.s2 .up-g a:first-child .up-c{grid-area:1/1;align-self:end;z-index:1;max-width:88%;padding-bottom:calc(10*var(--u))}
+.nv .up-sel.s2 .up-g a:first-child .up-t{font-size:calc(96*var(--u));line-height:1.02;text-wrap:balance}
+.nv .up-sel.s2 .up-g a:first-child .up-d{font-size:calc(22*var(--u));max-width:80%}
+.nv .up-sel.s2 .up-g a:first-child .up-n{position:absolute;top:0;left:0}
+.nv .up-sel.s2 .up-g a:not(:first-child){display:grid;grid-template-columns:calc(130*var(--u)) 1fr;gap:calc(26*var(--u));align-items:center;padding:calc(20*var(--u)) 0;border-top:.5px solid rgba(38,34,30,.28)}
+.nv .up-sel.s2 .up-g a:nth-child(2){border-top:0;padding-top:0}
+.nv .up-sel.s2 .up-g a:not(:first-child) .up-n{position:absolute;left:calc(156*var(--u));top:calc(20*var(--u))}
+.nv .up-sel.s2 .up-g a:nth-child(2) .up-n{top:0}
+
+.nv .up-sel.s2 .up-g a:not(:first-child) .up-i{height:calc(120*var(--u));margin:0;align-items:center}
+.nv .up-sel.s2 .up-g a:not(:first-child) .up-d{font-size:15px}
+/* 3 L'index et l'oeuvre au curseur */
+.nv .up-sel.s3 .up-g{flex-direction:column}
+.nv .up-sel.s3 .up-g a{display:grid;grid-template-columns:calc(70*var(--u)) 1fr calc(230*var(--u));align-items:baseline;padding:calc(16*var(--u)) 0;border-top:.5px solid rgba(38,34,30,.3);--x:62%}
+.nv .up-sel.s3 .up-g a:last-child{border-bottom:.5px solid rgba(38,34,30,.3)}
+.nv .up-sel.s3 .up-c{display:contents}
+.nv .up-sel.s3 .up-t{grid-column:2;grid-row:1;font-size:calc(60*var(--u));line-height:1.05;position:relative;z-index:1}
+.nv .up-sel.s3 .up-r{grid-column:3;grid-row:1;text-align:right}
+.nv .up-sel.s3 .up-d{display:none}
+.nv .up-sel.s3 .up-n{grid-column:1;grid-row:1}
+.nv .up-sel.s3 .up-i{position:absolute;z-index:3;left:var(--x);top:50%;height:calc(300*var(--u));width:calc(300*var(--u));translate:-50% -50%;margin:0;pointer-events:none;opacity:0;scale:.92;transition:opacity .35s,scale .5s cubic-bezier(.2,.7,.2,1);align-items:center}
+.nv .up-sel.s3 .up-g a:hover .up-i,.nv .up-sel.s3 .up-g a.vu .up-i{opacity:1;scale:1}
+.nv .up-sel.s3 .up-g:hover a:not(:hover) .up-t{opacity:.35}
+.nv .up-sel.s3 .up-g a:hover,.nv .up-sel.s3 .up-g a.vu{z-index:4}
+/* 4 L'etagere du musee */
+.nv .up-sel.s4 .up-g{justify-content:space-between;align-items:flex-end;border-bottom:1px solid rgba(38,34,30,.55);box-shadow:0 7px 9px -8px rgba(84,58,22,.35);padding-bottom:0;margin-bottom:calc(26*var(--u))}
+.nv .up-sel.s4 .up-g a{width:18.5%}
+.nv .up-sel.s4 .up-i{height:calc(320*var(--u));margin:0;align-items:flex-end}
+.nv .up-sel.s4 .up-g a:nth-child(2) .up-i,.nv .up-sel.s4 .up-g a:nth-child(4) .up-i{height:calc(230*var(--u))}
+.nv .up-sel.s4 .up-g a:nth-child(3) .up-i{height:calc(360*var(--u))}
+.nv .up-sel.s4 .up-c{position:absolute;top:calc(100% + 26*var(--u));left:0;right:0;border-left:1px solid var(--or);padding-left:12px}
+.nv .up-sel.s4 .up-w{padding-bottom:calc(190*var(--u))}
+.nv .up-sel.s4 .up-t{font:italic 400 calc(24*var(--u))/1.15 var(--g)}
+.nv .up-sel.s4 .up-d{font-size:14.5px}
+/* 5 Le mot derriere */
+.nv .up-sel.s5 .up-mot{display:block;position:absolute;left:50%;translate:-50% 0;top:calc(60*var(--u));font:italic 400 calc(290*var(--u))/1 var(--cd);color:var(--mo);letter-spacing:-.02em;white-space:nowrap;z-index:0;pointer-events:none}
+.nv .up-sel.s5 .up-w{position:relative;z-index:1}
+.nv .up-sel.s5 .up-g{justify-content:space-between;align-items:flex-start;padding-top:calc(40*var(--u))}
+.nv .up-sel.s5 .up-g a{width:18%;text-align:center}
+.nv .up-sel.s5 .up-g a:nth-child(even){margin-top:calc(110*var(--u))}
+.nv .up-sel.s5 .up-i{height:calc(250*var(--u));margin-bottom:calc(16*var(--u));justify-content:center}
+.nv .up-sel.s5 .up-c{align-items:center}
+.nv .up-sel.s5 .up-t{font-size:calc(26*var(--u))}
+.nv .up-sel.s5 .up-d{font-size:15px}
+@media (max-width:760px){
+  .nv .up-sel:not(.s0) .up-g{display:flex!important;flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;gap:18px;margin:0 -24px;padding:0 24px;transform:none!important;width:auto}
+  .nv .up-sel:not(.s0) .up-w{width:auto;margin:0;padding:0;overflow:visible}
+  .nv .up-sel:not(.s0) .up-g a{flex:0 0 64vw;width:auto;display:block!important;margin:0!important;scroll-snap-align:start;border:0!important;padding:0!important}
+  .nv .up-sel:not(.s0) .up-i{position:static;opacity:1;scale:1;translate:none;height:46vw!important;width:auto;margin-bottom:10px}
+  .nv .up-sel:not(.s0) .up-c{display:flex!important;position:static;max-width:none!important;padding:0!important;border:0}
+  .nv .up-sel:not(.s0) .up-t{font-size:22px!important}.nv .up-sel:not(.s0) .up-d{display:block}
+  .nv .up-sel.s5 .up-mot{font-size:96px;top:30px}
+}

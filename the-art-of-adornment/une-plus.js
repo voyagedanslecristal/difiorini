@@ -27,12 +27,16 @@
     return { e: e, t: a.textContent, h: a.getAttribute('href'), d: (q1('p', z) || {}).textContent || '', src: q1('img', im).getAttribute('src'), jo: im.classList.contains('jo'), r: rk ? nomR(rk.dataset.r) : '' };
   }
 
+  var SV = (location.search.match(/[?&]sel=([0-5])/) || [])[1] || '0';
   function selection() {
     var s = q1('.n-sel'); if (!s || s.classList.contains('up')) return; var u = UI[L()], t = q1('.n-sn p', s);
     var E = $('.n-sn a[data-s7]', s).map(function (a) { return essai(a.dataset.s7); }).filter(Boolean); if (!E.length) return;
-    s.classList.add('up');
-    s.appendChild(el('div', 'up-sel', '<div class="up-hd"><span class="up-nm">' + esc(t ? t.textContent : '') + '</span><span class="up-ss">' + esc(u.selp) + '</span></div><div class="up-g">' +
-      E.map(function (x) { return '<a href="' + esc(x.h) + '" data-up="' + x.e + '"><span class="up-i' + (x.jo ? ' jo' : '') + '"><img src="' + esc(x.src) + '" alt="" loading="lazy" decoding="async"></span><span class="up-r">' + esc(x.r) + '</span><span class="up-t">' + esc(x.t) + '</span><span class="up-d">' + esc(x.d) + '</span></a>'; }).join('') + '</div>'));
+    s.classList.add('up'); var R = ['I', 'II', 'III', 'IV', 'V'];
+    s.appendChild(el('div', 'up-sel s' + SV, '<div class="up-mot" aria-hidden="true">' + esc(t ? t.textContent : '') + '</div><div class="up-hd"><span class="up-nm">' + esc(t ? t.textContent : '') + '</span><span class="up-ss">' + esc(u.selp) + '</span></div><div class="up-w"><div class="up-g">' +
+      E.map(function (x, i) { return '<a href="' + esc(x.h) + '" data-up="' + x.e + '"><span class="up-n">' + R[i] + '</span><span class="up-i' + (x.jo ? ' jo' : '') + '"><img src="' + esc(x.src) + '" alt="" loading="lazy" decoding="async"></span><span class="up-c"><span class="up-r">' + esc(x.r) + '</span><span class="up-t">' + esc(x.t) + '</span><span class="up-d">' + esc(x.d) + '</span></span></a>'; }).join('') + '</div></div>'));
+    var us = q1('.up-sel', s), ug = q1('.up-g', s);
+    if (SV === '1') { var tr = function () { var r = us.getBoundingClientRect(), vh = innerHeight, k = Math.max(0, Math.min(1, (vh - r.top) / (vh + r.height))), m = Math.max(0, ug.scrollWidth - us.clientWidth); ug.style.transform = 'translateX(' + (-k * m).toFixed(1) + 'px)'; }; addEventListener('scroll', tr, { passive: true }); addEventListener('resize', tr); tr(); }
+    if (SV === '3') $('.up-g a', s).forEach(function (a) { a.addEventListener('mousemove', function (ev) { var r = a.getBoundingClientRect(); a.style.setProperty('--x', (ev.clientX - r.left) + 'px'); }); });
     $('.up-g a', s).forEach(function (a) { a.addEventListener('click', function (ev) { if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button || !B.une) return; ev.preventDefault(); B.une(a.dataset.up, q1('img', a).getBoundingClientRect()); }); });
   }
 
