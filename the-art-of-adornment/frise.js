@@ -5,11 +5,12 @@
   'use strict';
   var B = window.TAOA; if (!B || !B.host || !window.MutationObserver || !window.postMessage) return;
   var host = B.host, DIR = (window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment') + '/', Q = '?v=1250';
+  var SK = { en: 'Skip the timeline', fr: 'Passer la frise', it: 'Salta la linea del tempo', zh: '跳过年表' };
   var UI = { en: ['Timeline', 'Stars: XHIP compilation (extended Hipparcos). Works: The Metropolitan Museum of Art, public domain.'],
     fr: ['La frise', 'Étoiles : compilation XHIP (Hipparcos étendu). Œuvres : The Metropolitan Museum of Art, domaine public.'],
     it: ['La linea del tempo', 'Stelle: compilazione XHIP (Hipparcos esteso). Opere: The Metropolitan Museum of Art, pubblico dominio.'],
     zh: ['年表', '星表：XHIP（扩展依巴谷星表）。作品：大都会艺术博物馆，公有领域。'] };
-  var box, sp, fr, sl, cr, lang = '', H = 0, S = 0, Z = true, ready = false, raf = 0, lastY = -1;
+  var box, sp, fr, sl, cr, sk, lang = '', H = 0, S = 0, Z = true, ready = false, raf = 0, lastY = -1;
   function L() { var l = B.lang ? B.lang() : 'en'; return UI[l] ? l : 'en'; }
   function el(t, c) { var e = document.createElement(t); if (c) e.className = c; return e; }
   function navH() { return B.nav ? Math.round(B.nav.getBoundingClientRect().bottom) : 0; }
@@ -28,12 +29,15 @@
   }
   function lay() {
     if (!box || !box.parentNode) return; large(); var fh = frameH();
-    fr.style.height = fh + 'px'; fr.style.top = navH() + 'px'; sp.style.height = Math.max(fh, ready && Z ? H : fh) + 'px'; push();
+    fr.style.height = fh + 'px'; fr.style.top = navH() + 'px'; sp.style.height = (fh + course()) + 'px'; push();
   }
+  /* 19 décembre : le voyage se fait toujours en défilant la page, mais sur trois écrans et demi au plus, et non plus sur trente :
+     le défilement est rapporté à toute la profondeur du temps, et un lien permet de passer la frise */
+  function course() { var fh = frameH(); return ready && Z ? Math.min(Math.max(0, H - fh), Math.round(fh * 3.5)) : 0; }
   function y0() { return parseFloat(fr.style.top) || navH(); }
   function push() {
-    if (!ready || !Z || !fr.contentWindow) return; var r = sp.getBoundingClientRect(), max = Math.max(0, (H || 0) - frameH());
-    var y = Math.round(Math.max(0, Math.min(max, y0() - r.top))); if (y === lastY) return; lastY = y;
+    if (!ready || !Z || !fr.contentWindow) return; var r = sp.getBoundingClientRect(), max = Math.max(0, (H || 0) - frameH()), T = course();
+    var y = Math.round(T ? max * Math.max(0, Math.min(1, (y0() - r.top) / T)) : 0); if (y === lastY) return; lastY = y;
     fr.contentWindow.postMessage({ frise: 'y', y: y }, '*');
   }
   var nh = -1;
@@ -41,12 +45,13 @@
   window.addEventListener('message', function (e) {
     var d = e.data; if (!d || !d.frise || !fr || e.source !== fr.contentWindow) return;
     if (d.frise === 'size') { H = +d.h || 0; S = +d.s || 0; Z = !!d.z; ready = true; lastY = -1; lay(); }
-    else if (d.frise === 'go') { var r = sp.getBoundingClientRect(); window.scrollTo({ top: Math.round(scrollY + r.top - y0() + d.y), behavior: d.smooth ? 'smooth' : 'auto' }); }
+    else if (d.frise === 'go') { var r = sp.getBoundingClientRect(); var mx = Math.max(1, H - frameH()); window.scrollTo({ top: Math.round(scrollY + r.top - y0() + course() * Math.min(1, d.y / mx)), behavior: d.smooth ? 'smooth' : 'auto' }); }
   });
   function make() {
     if (!document.getElementById('tf-css')) {
       var s = el('style'); s.id = 'tf-css';
       s.textContent = '.tf{position:relative;margin:0 0 34px;max-width:none}.tf>.pv-sec,.tf-cr{margin-left:var(--tfx,0)!important;margin-right:var(--tfx,0)!important}.tf-sp{position:relative}.tf-fr{position:sticky;display:block;width:100%;border:0;background:transparent}' +
+        '.tf-sk{display:block;margin:10px var(--tfx,24px) 0 auto;background:none;border:0;border-bottom:1px solid currentColor;padding:6px 0 3px;font:500 10.5px/1 Outfit,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#26221E;cursor:pointer}.tf-sk:hover{color:#A12C1C}' +
         '.tf-cr{margin-top:14px;margin-bottom:0;font:italic 13px/1.4 "EB Garamond",serif;color:#7A6F64}@media (max-width:560px){.tf{margin-bottom:26px}}';
       document.head.appendChild(s);
     }
@@ -56,10 +61,12 @@
     /* au doigt : la page défile sans que le cadre la retienne, et chaque toucher est transmis à la frise */
     if (doigt) { fr.style.pointerEvents = 'none'; sp.addEventListener('click', function (e) { var r = fr.getBoundingClientRect(); if (fr.contentWindow) fr.contentWindow.postMessage({ frise: 'tap', x: e.clientX - r.left, y: e.clientY - r.top }, '*'); }); }
     cr = el('p', 'tf-cr'); box.appendChild(cr);
+    sk = el('button', 'tf-sk'); sk.type = 'button'; box.appendChild(sk);
+    sk.addEventListener('click', function () { var n = box.nextElementSibling; if (n) window.scrollTo({ top: Math.round(scrollY + n.getBoundingClientRect().top - navH()), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); });
     var go = function () { if (!fr.src) fr.src = DIR + 'frise/' + Q; };
     if (window.IntersectionObserver) { var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { go(); io.disconnect(); } }, { rootMargin: '1200px 0px' }); io.observe(box); } else go();
   }
-  function label() { var u = UI[lang]; sl.textContent = u[0]; cr.textContent = u[1]; }
+  function label() { var u = UI[lang]; sl.textContent = u[0]; cr.textContent = u[1]; sk.textContent = SK[lang] + ' ↓'; }
   /* la une se recompose à chaque changement de langue et à chaque retour d'un essai : le bloc, gardé entier, y reprend sa place */
   function ensure() {
     var ct = host.querySelector('.pv-ct'); if (!ct || ct.querySelector('.pv-ar')) return; var rs = ct.querySelectorAll('.pv-rs'); if (rs.length < 2) return;

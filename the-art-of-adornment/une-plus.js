@@ -1,0 +1,62 @@
+/* The Art of Adornment · la une, 19 décembre 2026 au soir. Styles : une-plus.css (chargé après air.css).
+   Se pose sur la une validée sans la modifier :
+   - la Sélection en sommaire illustré : cinq essais, chacun avec son œuvre entière, sa rubrique et son chapô ;
+   - la Vitrine en cabinet : les huit bijoux à la fois, chacun avec son essai et sa rubrique, le grand mot derrière eux ;
+   - après Gemmes, le bandeau des pierres (220) : une rangée de pierres dessinées mène au lexique, le mot du jour à l'encyclopédie. */
+(function () {
+  'use strict';
+  var B = window.TAOA; if (!B || !B.host || !window.MutationObserver) return;
+  var host = B.host, LEX = (window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment') + '/lexique/';
+  var UI = {
+    fr: { selp: 'cinq essais à lire d’abord', pi: 'Lexique des pierres', pis: 'Les pierres de la parure, de la plus dure à la plus tendre', mj: 'Le mot du jour', tl: 'Tout le lexique', te: 'Toute l’encyclopédie', ln: 'Lire la notice' },
+    en: { selp: 'five essays to read first', pi: 'Lexicon of stones', pis: 'The stones of adornment, from the hardest to the softest', mj: 'Word of the day', tl: 'The whole lexicon', te: 'The whole encyclopaedia', ln: 'Read the entry' },
+    it: { selp: 'cinque saggi da leggere per primi', pi: 'Lessico delle pietre', pis: 'Le pietre dell’ornamento, dalla più dura alla più tenera', mj: 'La parola del giorno', tl: 'Tutto il lessico', te: 'Tutta l’enciclopedia', ln: 'Leggi la voce' },
+    zh: { selp: '先读这五篇', pi: '宝石词汇', pis: '饰物之石，由硬至软', mj: '今日一词', tl: '全部宝石', te: '全部词条', ln: '阅读词条' }
+  };
+  /* la rangée de pierres : de la plus dure à la plus tendre */
+  var RANG = ['Diamant', 'Rubis', 'Saphir', 'Émeraude', 'Spinelle', 'Aigue-marine', 'Tourmaline', 'Améthyste', 'Grenat', 'Opale', 'Turquoise', 'Lapis-lazuli', 'Perle'];
+  function L() { var l = B.lang ? B.lang() : 'en'; return UI[l] ? l : 'en'; }
+  function $(q, r) { return [].slice.call((r || document).querySelectorAll(q)); }
+  function q1(q, r) { return (r || document).querySelector(q); }
+  function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function slug(s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+  function nomR(k) { var h = q1('.n-rk[data-r="' + k + '"] h2.mj'); return h ? h.getAttribute('aria-label') : k; }
+  function essai(e) {
+    var z = q1('.n-rk .es[data-e="' + e + '"]'); if (!z) return null; var a = q1('h4 a', z), im = q1('.im', z), rk = z.closest('.n-rk');
+    return { e: e, t: a.textContent, h: a.getAttribute('href'), d: (q1('p', z) || {}).textContent || '', src: q1('img', im).getAttribute('src'), jo: im.classList.contains('jo'), r: rk ? nomR(rk.dataset.r) : '' };
+  }
+
+  function selection() {
+    var s = q1('.n-sel'); if (!s || s.classList.contains('up')) return; var u = UI[L()], t = q1('.n-sn p', s);
+    var E = $('.n-sn a[data-s7]', s).map(function (a) { return essai(a.dataset.s7); }).filter(Boolean); if (!E.length) return;
+    s.classList.add('up');
+    s.appendChild(el('div', 'up-sel', '<div class="up-hd"><span class="up-nm">' + esc(t ? t.textContent : '') + '</span><span class="up-ss">' + esc(u.selp) + '</span></div><div class="up-g">' +
+      E.map(function (x) { return '<a href="' + esc(x.h) + '" data-up="' + x.e + '"><span class="up-i' + (x.jo ? ' jo' : '') + '"><img src="' + esc(x.src) + '" alt="" loading="lazy" decoding="async"></span><span class="up-r">' + esc(x.r) + '</span><span class="up-t">' + esc(x.t) + '</span><span class="up-d">' + esc(x.d) + '</span></a>'; }).join('') + '</div>'));
+    $('.up-g a', s).forEach(function (a) { a.addEventListener('click', function (ev) { if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button || !B.une) return; ev.preventDefault(); B.une(a.dataset.up, q1('img', a).getBoundingClientRect()); }); });
+  }
+
+  function vitrine() {
+    var v = q1('.vit'); if (!v || v.classList.contains('up')) return; v.classList.add('up');
+    $('.vt button[data-e]', v).forEach(function (b) { var x = essai(b.dataset.e); if (x) b.appendChild(el('span', 'up-vr', esc(x.r))); });
+  }
+
+  var DATA = null;
+  function bandeau() {
+    var g = q1('.n-rk[data-r="diamonds"]'), rs = g && g.closest('.pv-rs'); if (!rs || q1('.up-pi')) return;
+    if (!window.TAOAGemme) return; if (!DATA) { DATA = 'wait'; fetch(LEX + 'lexique.json').then(function (r) { return r.json(); }).then(function (d) { DATA = d; bandeau(); }).catch(function () { DATA = null; }); return; } if (DATA === 'wait') return;
+    var u = UI[L()], G = window.TAOAGemme, P = {}; DATA.pierres.forEach(function (p) { P[p.n] = p; });
+    var mots = DATA.mots.slice().sort(function (a, b) { return a.n.localeCompare(b.n, 'fr'); }), d = new Date(), j = mots[(d.getFullYear() * 372 + d.getMonth() * 31 + d.getDate()) % mots.length];
+    var rang = RANG.filter(function (n) { return P[n]; }).map(function (n) { var p = P[n], c = (p.pl.match(/#[0-9A-Fa-f]{6}/) || [])[0], f = (p.pl.split(',')[0] || '').trim();
+      return '<a href="' + LEX + '#pierre-' + slug(n) + '" title="' + esc(n) + '">' + G.gemme(c, f, 64) + '<span>' + esc(n) + '</span></a>'; }).join('');
+    var n = el('div', 'up-pi', '<div class="up-st"><div class="up-hd"><span class="up-nm">' + esc(u.pi) + '</span><span class="up-ss">' + esc(u.pis) + '</span><a class="up-to" href="' + LEX + '#pierres">' + esc(u.tl) + ' →</a></div>' +
+      '<div class="up-rg">' + rang + '</div>' +
+      '<a class="up-mj" href="' + LEX + '#mot-' + slug(j.n) + '"><span class="up-k">' + esc(u.mj) + '</span><b>' + esc(j.n) + '</b>' + (j.e ? '<i>' + esc(j.e) + '</i>' : '') + '<span class="up-mt">' + esc(j.t[0]) + '</span><span class="up-to">' + esc(u.ln) + ' →</span></a></div>');
+    n.lang = 'fr'; rs.parentNode.insertBefore(n, rs.nextSibling);
+  }
+
+  var t = 0;
+  function tout() { t = 0; if (q1('.pv-ar', host)) return; selection(); vitrine(); bandeau(); }
+  new MutationObserver(function () { if (!t) t = requestAnimationFrame(tout); }).observe(host, { childList: true, subtree: true });
+  tout();
+})();

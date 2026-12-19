@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encyclopédie et lexique des pierres · The Art of Adornment</title>
+<meta name="description" content="Les mots de la parure et les pierres de la parure, de la plus dure à la plus tendre.">
+<meta name="theme-color" content="#EFE5D3">
+<style>
+  /* The Art of Adornment · Encyclopédie et Lexique des pierres (choix 219 à 243 du 19 décembre 2026).
+     Les textes viennent de lexique.json ; ils attendent encore la relecture de Laura-Rachel. */
+  @font-face{font-family:'Outfit';font-weight:400;font-display:swap;src:url(../outfit-latin-400-normal.woff2) format('woff2')}
+  @font-face{font-family:'EB Garamond';font-style:normal;font-weight:400;font-display:swap;src:url(../eb-garamond-latin-400-normal.woff2) format('woff2')}
+  @font-face{font-family:'EB Garamond';font-style:italic;font-weight:400;font-display:swap;src:url(../eb-garamond-latin-400-italic.woff2) format('woff2')}
+  @font-face{font-family:'Libre Caslon Display';font-weight:400;font-display:swap;src:url(../libre-caslon-display-latin-400-normal.woff2) format('woff2')}
+  :root{--pa:#EFE5D3;--ink:#26221E;--dk:#62584E;--h:rgba(38,34,30,.3);--red:#A12C1C;--or:#9C7C46;--cd:'Libre Caslon Display','EB Garamond',serif;--g:'EB Garamond',Georgia,serif;--o:Outfit,system-ui,sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+  body{background:var(--pa);color:var(--ink);font:18px/1.5 var(--g);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .w{max-width:1200px;margin:0 auto;padding:0 28px}
+  header.tt{text-align:center;padding:30px 0 0}
+  header.tt a.rv{display:inline-block;font:400 clamp(16px,3vw,30px)/1 var(--cd);letter-spacing:.2em;padding-left:.2em;text-transform:uppercase;text-decoration:none}
+  nav.sv{display:flex;justify-content:center;gap:28px;margin-top:18px;padding:12px 0 10px;border-top:.5px solid var(--h);border-bottom:1px solid var(--ink)}
+  nav.sv a{font:400 11px/1 var(--o);letter-spacing:.22em;text-transform:uppercase;text-decoration:none;color:var(--dk)}
+  nav.sv a:hover,nav.sv a.on{color:var(--ink)}
+  h1{font:400 clamp(44px,7vw,92px)/1 var(--cd);color:var(--or);letter-spacing:.02em;margin:64px 0 8px}
+  .sst{font:italic 400 22px/1.3 var(--g);color:var(--dk);margin-bottom:34px}
+  section{padding-bottom:40px}
+  /* le mot du jour (230) */
+  .jour{display:grid;grid-template-columns:200px 1fr;gap:34px;border-top:1px solid var(--ink);border-bottom:.5px solid var(--h);padding:26px 0 30px;margin-bottom:30px}
+  .k{font:400 10.5px/1.3 var(--o);letter-spacing:.2em;text-transform:uppercase;color:var(--dk)}
+  .jour h3{font:400 clamp(34px,4vw,52px)/1.05 var(--cd);margin:8px 0 6px}
+  .jour p{max-width:62ch}
+  /* la recherche (228) */
+  .ch{display:flex;align-items:center;gap:14px;margin:0 0 28px}
+  .ch input{flex:1;max-width:420px;font:400 19px/1.2 var(--g);padding:10px 0;border:0;border-bottom:1px solid var(--ink);background:transparent;color:var(--ink)}
+  .ch input:focus{outline:0;border-bottom-color:var(--red)}
+  .rien{font-style:italic;color:var(--dk);display:none}
+  /* le dictionnaire (222) */
+  .dico{columns:2;column-gap:56px;column-rule:.5px solid var(--h);text-align:justify;hyphens:auto}
+  .lt{font:italic 400 64px/1 var(--cd);color:var(--or);margin:6px 0 8px;break-after:avoid}
+  .no{break-inside:avoid;padding:0 0 20px}
+  .no h4{font:400 24px/1.15 var(--cd);text-align:left;scroll-margin-top:20px}
+  .no .et{font-style:italic;color:var(--dk);font-size:16.5px;text-align:left}
+  .no .fa{font:400 9.5px/1 var(--o);letter-spacing:.2em;text-transform:uppercase;color:var(--dk);margin:6px 0 6px}
+  .no p{margin-top:6px}
+  .no .va{font-size:16px;color:var(--dk);text-align:left}
+  .no .va a{text-decoration:none;border-bottom:.5px solid var(--h)}.no .va a:hover{color:var(--red)}
+  .no:target h4{color:var(--red)}
+  figure.fg{margin:10px 0 4px;text-align:center}figure.fg svg{width:220px;max-width:100%;height:auto}
+  /* le registre (234) */
+  .reg{width:100%;border-collapse:collapse;font-size:16.5px;margin-bottom:44px}
+  .reg th{font:400 10.5px/1.2 var(--o);letter-spacing:.18em;text-transform:uppercase;color:var(--dk);text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--ink);cursor:pointer;white-space:nowrap}
+  .reg th:hover,.reg th.on{color:var(--ink)}
+  .reg td{padding:9px 12px 9px 0;border-bottom:.5px solid var(--h);vertical-align:top}
+  .reg td:first-child a{font:400 19px/1.2 var(--cd);text-decoration:none}.reg td:first-child a:hover{color:var(--red)}
+  .reg .gm{width:30px;padding-right:8px}.reg .gm svg{width:26px;height:26px;display:block}
+  .sc{overflow-x:auto}
+  /* les fiches de pierre : la pierre de lumière (238), le cristal brut (239), la règle de Mohs (240), le joyau (242) */
+  .pi{display:grid;grid-template-columns:260px 1fr;gap:40px;padding:34px 0;border-top:.5px solid var(--h);scroll-margin-top:10px}
+  .pi:target{background:linear-gradient(90deg,transparent,rgba(252,240,214,.7),transparent)}
+  .pl{display:flex;align-items:center;justify-content:center;gap:18px;align-self:start;padding-top:20px}
+  .pl svg{display:block}
+  .pi h3{font:400 40px/1 var(--cd)}
+  .pi .me{font:italic 400 17px/1.3 var(--g);color:var(--dk);margin:6px 0 12px}
+  .pi p{max-width:64ch}
+  .pi .jo{margin-top:12px;font-size:16.5px}.pi .jo b{font:400 10.5px/1 var(--o);letter-spacing:.2em;text-transform:uppercase;color:var(--red);font-weight:400;margin-right:10px}
+  .pi .gi{margin-top:8px;font-size:16px;color:var(--dk)}
+  .mohs{position:relative;height:30px;margin:16px 0 0;max-width:360px}
+  .mohs i{position:absolute;top:8px;left:0;right:0;border-top:1px solid var(--ink)}
+  .mohs s{position:absolute;top:4px;height:9px;border-left:.5px solid var(--ink);text-decoration:none}
+  .mohs s span{position:absolute;top:12px;left:-4px;font:400 10px/1 var(--o);color:var(--dk)}
+  .mohs b{position:absolute;top:3px;height:11px;border-radius:6px;background:var(--or);min-width:11px;margin-left:-5px}
+  .mohs em{position:absolute;right:0;top:-12px;font:400 9.5px/1 var(--o);letter-spacing:.18em;text-transform:uppercase;color:var(--dk);font-style:normal}
+  footer{border-top:1px solid var(--ink);padding:22px 0 40px;margin-top:20px;font:italic 15px/1.4 var(--g);color:var(--dk)}
+  @media (max-width:760px){
+    .w{padding:0 20px}.dico{columns:1}.jour{grid-template-columns:1fr;gap:6px}
+    .pi{grid-template-columns:1fr;gap:16px}.pl{justify-content:flex-start}
+    .reg .hm{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="tt w">
+  <a class="rv" href="../">The Art of Adornment</a>
+  <nav class="sv"><a href="#encyclopedie">Encyclopédie</a><a href="#pierres">Lexique des pierres</a><a href="../">La revue</a></nav>
+</header>
+<main class="w">
+  <section id="encyclopedie">
+    <h1>Encyclopédie</h1>
+    <p class="sst">Les mots de la parure</p>
+    <div class="jour" id="jour"></div>
+    <div class="ch"><input id="q" type="search" placeholder="Chercher un mot" aria-label="Chercher un mot" autocomplete="off"></div>
+    <p class="rien" id="rien">Aucun mot ne répond à cette recherche.</p>
+    <div class="dico" id="dico"></div>
+  </section>
+  <section id="pierres">
+    <h1>Lexique des pierres</h1>
+    <p class="sst">Les pierres de la parure, de la plus dure à la plus tendre</p>
+    <div class="sc"><table class="reg" id="reg"></table></div>
+    <div id="fiches"></div>
+  </section>
+  <footer>The Art of Adornment · Encyclopédie et lexique des pierres. Textes en cours de relecture.</footer>
+</main>
+<script src="gemme.js?v=1219"></script>
+<script>
+{
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const slug = s => plain(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const $ = id => document.getElementById(id);
+
+  const { gemme, brut } = window.TAOAGemme;
+  const teinte = pl => (pl.match(/#[0-9A-Fa-f]{6}/) || [])[0];
+  const forme = pl => (pl.split(',')[0] || '').trim();
+
+  fetch('lexique.json').then(r => r.json()).then(D => {
+    const mots = D.mots.slice().sort((a, b) => a.n.localeCompare(b.n, 'fr')), PI = D.pierres;
+    const pid = new Set(PI.map(p => slug(p.n))), mid = new Set(mots.map(m => slug(m.n)));
+    /* les renvois (227) deviennent des liens vers la notice ou la fiche */
+    const liens = s => esc(s).replace(/(Voir aussi|Pierres|Dans l’encyclopédie|Sur l’atlas)\s*:\s*([^.]*)/g, (all, lab, list) => lab + ' : ' + list.split(/,\s*/).map(w => { const k = slug(w.replace(/&[^;]+;/g, '')); return lab === 'Pierres' && pid.has(k) ? `<a href="#pierre-${k}">${w}</a>` : (lab === 'Voir aussi' || lab === 'Dans l’encyclopédie') && mid.has(k) ? `<a href="#mot-${k}">${w}</a>` : w; }).join(', '));
+    const notice = m => `<article class="no" id="mot-${slug(m.n)}" data-q="${esc(plain(m.n + ' ' + m.t.join(' ')))}"><h4>${esc(m.n)}</h4>${m.e ? `<div class="et">${esc(m.e)}</div>` : ''}<div class="fa">${esc(m.f)}</div>${m.t.map(p => `<p>${esc(p)}</p>`).join('')}${m.v ? `<p class="va">${liens(m.v)}</p>` : ''}</article>`;
+    let h = '', L = '';
+    mots.forEach(m => { const l = plain(m.n)[0].toUpperCase(); if (l !== L) { L = l; h += `<div class="lt" data-l="${l}">${l}</div>`; } h += notice(m); });
+    $('dico').innerHTML = h;
+    /* le mot du jour : le même pour tous, le jour durant */
+    const d = new Date(), j = mots[(d.getFullYear() * 372 + d.getMonth() * 31 + d.getDate()) % mots.length];
+    $('jour').innerHTML = `<div class="k">Le mot du jour</div><div><h3>${esc(j.n)}</h3>${j.e ? `<div class="et" style="font-style:italic;color:var(--dk)">${esc(j.e)}</div>` : ''}<p style="margin-top:8px">${esc(j.t[0])}</p><p style="margin-top:10px"><a href="#mot-${slug(j.n)}" class="k">Lire la notice →</a></p></div>`;
+    $('q').addEventListener('input', e => {
+      const q = plain(e.target.value.trim()); let n = 0;
+      document.querySelectorAll('.no').forEach(a => { const ok = !q || a.dataset.q.includes(q); a.hidden = !ok; if (ok) n++; });
+      document.querySelectorAll('.lt').forEach(t => { let x = t.nextElementSibling, v = false; while (x && !x.classList.contains('lt')) { if (!x.hidden) v = true; x = x.nextElementSibling; } t.hidden = !v; });
+      $('rien').style.display = n ? 'none' : 'block';
+    });
+    /* le registre, trié par colonne */
+    const R = D.registre, hdr = ['', 'Pierre', 'Espèce', 'Dureté', 'Système', 'Gisements'], col = [null, 0, 1, 3, 4, 5];
+    const tint = n => teinte((PI.find(p => p.n === n) || {}).pl || '');
+    const hard = s => { const m = String(s).match(/[\d,]+/); return m ? parseFloat(m[0].replace(',', '.')) : -1; };
+    let tri = 3, dir = -1;
+    function table() {
+      const rows = R.slice().sort((a, b) => tri === 3 ? (hard(a[3]) - hard(b[3])) * dir : a[tri].localeCompare(b[tri], 'fr') * dir);
+      $('reg').innerHTML = `<thead><tr>${hdr.map((t, i) => `<th${i === 0 ? '' : ` data-c="${col[i]}"`}${col[i] === tri ? ' class="on"' : ''}${i === 5 ? ' class="hm"' : ''}>${t}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr><td class="gm">${gemme(tint(r[0]), forme((PI.find(p => p.n === r[0]) || {}).pl || ''), 26)}</td><td><a href="#pierre-${slug(r[0])}">${esc(r[0])}</a></td><td>${esc(r[1])}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td><td class="hm">${esc(r[5])}</td></tr>`).join('')}</tbody>`;
+      document.querySelectorAll('#reg th[data-c]').forEach(th => th.addEventListener('click', () => { const c = +th.dataset.c; dir = c === tri ? -dir : (c === 3 ? -1 : 1); tri = c; table(); }));
+    }
+    table();
+    /* la règle de Mohs (240) */
+    const mohs = m => { const x = (m.match(/dureté ([\d,]+)(?: à ([\d,]+))?/) || []); if (!x[1]) return ''; const a = parseFloat(x[1].replace(',', '.')), b = x[2] ? parseFloat(x[2].replace(',', '.')) : a, p = v => ((v - 1) / 9 * 100).toFixed(1) + '%';
+      return `<div class="mohs" aria-label="Dureté ${esc(x[0].slice(7))} sur l’échelle de Mohs"><em>Échelle de Mohs</em><i></i>${[1,2,3,4,5,6,7,8,9,10].map(v => `<s style="left:${p(v)}"><span>${v}</span></s>`).join('')}<b style="left:${p(a)};width:calc(${p(b)} - ${p(a)} + 11px)"></b></div>`; };
+    $('fiches').innerHTML = PI.map(p => { const c = teinte(p.pl), f = forme(p.pl), cr = (p.pl.split(',')[1] || '').trim();
+      return `<article class="pi" id="pierre-${slug(p.n)}"><div class="pl">${gemme(c, f, 150)}${brut(cr, c)}</div><div><h3>${esc(p.n)}</h3><div class="me">${esc(p.m)}</div>${p.t.map(t => `<p>${esc(t)}</p>`).join('')}${p.j ? `<p class="jo"><b>Un joyau</b>${esc(p.j)}</p>` : ''}<p class="gi">${liens(p.g)}</p>${mohs(p.m)}</div></article>`; }).join('');
+    if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+/* The Art of Adornment · la une, 19 décembre 2026 au soir : Sélection, Vitrine, bandeau des pierres. Script : une-plus.js. À charger après air.css.
+   Les images restent entières, jamais recoupées ; un seul filet fin au-dessus de chaque bloc. */
+
+/* ——— la Sélection : un sommaire illustré ——— */
+.nv.nv .n-sel.up .n-sg{display:none!important}
+.nv .up-sel{width:calc(1284*var(--u));margin:0 auto}
+.up-hd{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;border-top:1px solid rgba(38,34,30,.34);padding-top:12px;margin-bottom:26px}
+.up-nm{font:400 11px/1.2 Outfit,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#26221E}
+.up-ss{font:italic 400 16px/1.2 'EB Garamond',serif;color:#62584E}
+.up-to{margin-left:auto;font:400 10.5px/1 Outfit,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#26221E;text-decoration:none;padding:4px 0;border-bottom:1px solid transparent}
+.up-to:hover{color:#A12C1C;border-bottom-color:#A12C1C}
+.nv .up-g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.nv .up-g a{display:flex;flex-direction:column;gap:8px;padding:0 calc(22*var(--u));border-left:.5px solid rgba(38,34,30,.28);color:var(--ink);text-decoration:none}
+.nv .up-g a:first-child{border-left:0;padding-left:0}.nv .up-g a:last-child{padding-right:0}
+.nv .up-i{height:calc(190*var(--u));display:flex;align-items:flex-end;justify-content:center;margin-bottom:8px}
+.nv .up-i img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;transition:translate .7s cubic-bezier(.2,.7,.2,1)}
+.nv .up-i.jo img{filter:drop-shadow(0 12px 12px rgba(84,58,22,.22))}
+.nv .up-g a:hover .up-i img{translate:0 -6px}
+.nv .up-r{font:400 9.5px/1.2 var(--o);letter-spacing:.2em;text-transform:uppercase;color:var(--dk)}
+.nv .up-t{font:400 calc(25*var(--u))/1.14 var(--cd);text-wrap:balance;transition:color .4s}
+.nv .up-g a:hover .up-t{color:var(--red)}
+.nv .up-d{font:italic 400 16px/1.35 var(--g);color:var(--dk);text-wrap:balance}
+@media (max-width:760px){
+  .nv .up-sel{width:auto;margin:0}
+  .nv .up-g{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:18px;margin:0 -24px;padding:0 24px}
+  .nv .up-g::-webkit-scrollbar{display:none}
+  .nv .up-g a,.nv .up-g a:first-child,.nv .up-g a:last-child{flex:0 0 62vw;border:0;padding:0;scroll-snap-align:start}
+  .nv .up-i{height:44vw}.nv .up-t{font-size:22px}
+}
+
+/* ——— la Vitrine : un cabinet, le grand mot derrière les bijoux ——— */
+@media (min-width:761px){
+  .nv.nv.nv .vit{padding:calc(40*var(--u)) 0 calc(56*var(--u))!important}
+  .nv.nv.nv .vit .st{height:auto!important;position:relative}
+  .nv.nv.nv .vit .mj.mj{position:relative!important;top:0!important;justify-content:space-between;font-size:calc(250*var(--u))!important;letter-spacing:0;color:var(--mo)!important}
+  .nv.nv.nv .vit .n-vw{height:auto!important;width:calc(1284*var(--u))!important;margin:calc(-128*var(--u)) auto 0!important;overflow:visible!important;position:relative;z-index:3}
+  .nv.nv.nv .vit .vt{position:static!important;translate:none!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:0!important;padding:0!important;border:0!important;width:auto!important}
+  .nv.nv.nv .vit .vt button{display:flex!important;flex-direction:column;align-items:center;justify-content:flex-end;width:auto;padding:calc(24*var(--u)) calc(14*var(--u)) calc(22*var(--u));border-right:.5px solid rgba(38,34,30,.26);border-bottom:.5px solid rgba(38,34,30,.26);opacity:1!important;background:none;cursor:pointer}
+  .nv.nv.nv .vit .vt button:nth-child(4n){border-right:0}
+  .nv.nv.nv .vit .vt button:nth-child(n+5){border-bottom:0}
+  .nv.nv.nv .vit .vt .m-bj{height:calc(220*var(--u));display:flex;align-items:flex-end;justify-content:center;width:100%;border:0}
+  .nv.nv.nv .vit .vt img{height:auto!important;max-height:100%;max-width:86%;width:auto}
+  .nv.nv.nv .vit .vt .m-lg{display:block!important;margin-top:calc(16*var(--u));min-height:0;font:400 calc(21*var(--u))/1.18 var(--cd);color:var(--ink);text-align:center;text-wrap:balance;transition:color .4s}
+  .nv.nv.nv .vit .vt button:hover .m-lg{color:var(--red)}
+  .nv.nv.nv .vit .vl{display:none!important}
+}
+.nv .vit .up-vr{display:block;margin-top:7px;font:400 9.5px/1.2 var(--o);letter-spacing:.2em;text-transform:uppercase;color:var(--dk)}
+@media (max-width:760px){.nv .vit .up-vr{display:none}}
+
+/* ——— après Gemmes, le bandeau des pierres (220) ——— */
+.up-pi{margin:10px 0 50px}
+.up-rg{display:flex;justify-content:space-between;gap:10px;overflow-x:auto;scrollbar-width:none;padding:6px 0 4px}
+.up-rg::-webkit-scrollbar{display:none}
+.up-rg a{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:#26221E;min-width:62px}
+.up-rg svg{width:56px;height:56px;filter:drop-shadow(0 6px 6px rgba(84,58,22,.18));transition:translate .6s cubic-bezier(.2,.7,.2,1)}
+.up-rg a:hover svg{translate:0 -5px}
+.up-rg span{font:400 9px/1.2 Outfit,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#62584E;white-space:nowrap}
+.up-rg a:hover span{color:#A12C1C}
+.up-mj{display:grid;grid-template-columns:170px auto 1fr auto;align-items:baseline;gap:6px 22px;margin-top:24px;padding-top:14px;border-top:.5px solid rgba(38,34,30,.28);text-decoration:none;color:#26221E}
+.up-k{font:400 10px/1.2 Outfit,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#62584E}
+.up-mj b{font:400 30px/1 'Libre Caslon Display',serif;font-weight:400}
+.up-mj i{grid-column:2;font:italic 400 15px/1.2 'EB Garamond',serif;color:#62584E}
+.up-mt{grid-column:3;grid-row:1/3;font:400 17px/1.4 'EB Garamond',serif;max-width:64ch}
+.up-mj .up-to{grid-column:4;grid-row:1}
+.up-mj:hover b{color:#A12C1C}
+@media (max-width:760px){
+  .up-pi{margin:0 0 34px}.up-rg{justify-content:flex-start;gap:16px}
+  .up-mj{grid-template-columns:1fr;gap:6px}.up-mj i,.up-mt,.up-mj .up-to{grid-column:1;grid-row:auto}.up-mj .up-to{margin-left:0;justify-self:start}
+}
