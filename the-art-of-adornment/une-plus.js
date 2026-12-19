@@ -27,12 +27,13 @@
     return { e: e, t: a.textContent, h: a.getAttribute('href'), d: (q1('p', z) || {}).textContent || '', src: q1('img', im).getAttribute('src'), jo: im.classList.contains('jo'), r: rk ? nomR(rk.dataset.r) : '' };
   }
 
-  var SV = (location.search.match(/[?&]sel=([0-7])/) || [])[1] || '0';
+  var SV = (location.search.match(/[?&]sel=([0-8])/) || [])[1] || '0';
   function selection() {
     var s = q1('.n-sel'); if (!s || s.classList.contains('up')) return; var u = UI[L()], t = q1('.n-sn p', s);
     var E = $('.n-sn a[data-s7]', s).map(function (a) { return essai(a.dataset.s7); }).filter(Boolean); if (!E.length) return;
     var R = ['I', 'II', 'III', 'IV', 'V'];
     E.forEach(function (x) { var im = q1('.n-si img[data-i7="' + x.e + '"]', s); if (im) { x.src = im.getAttribute('src'); x.cl = im.classList.contains('mul') ? 'mul' : im.classList.contains('jo') ? 'jo' : ''; } else x.cl = x.jo ? 'jo' : ''; });
+    if (SV === '8') return serti(s, E, t ? t.textContent : '', u, R);
     if (SV === '6' || SV === '7') return grand(s, E, t ? t.textContent : '', u, R);
     s.classList.add('up');
     s.appendChild(el('div', 'up-sel s' + SV, '<div class="up-mot" aria-hidden="true">' + esc(t ? t.textContent : '') + '</div><div class="up-hd"><span class="up-nm">' + esc(t ? t.textContent : '') + '</span><span class="up-ss">' + esc(u.selp) + '</span></div><div class="up-w"><div class="up-g">' +
@@ -61,6 +62,23 @@
       h += '<div class="sc-l">' + E.map(function (x, i) { return '<a class="sc" href="' + esc(x.h) + '" data-up="' + x.e + '"><span class="sc-r"><b>' + R[i] + '</b>' + esc(x.r) + '</span><span class="sc-t">' + esc(x.t) + '</span><span class="sc-d">' + esc(x.d) + '</span><span class="sc-i ' + x.cl + '"><img src="' + esc(x.src) + '" alt="" decoding="async"></span></a>'; }).join('') + '</div>';
       var m = el('div', 'up-sel s7', h); s.appendChild(m); $('.sc', m).forEach(ouvre);
     }
+  }
+
+  /* Les titres sertis : l'œuvre prend la place d'une lettre du titre, comme une pierre dans sa monture */
+  var SERT = { inclusion: 'o', time: 'O', virtues: 'o', purpose: 'U', forever: 'v' };
+  function sertit(x) {
+    var t = x.t, k = SERT[x.e], i = -1, im = '<span class="st-j st-' + (k ? k.toLowerCase() : 'q') + ' ' + x.cl + '" aria-hidden="true"><img src="' + esc(x.src) + '" alt="" decoding="async"></span>';
+    if (k) i = k === k.toUpperCase() ? t.toLowerCase().lastIndexOf(k.toLowerCase()) : t.toLowerCase().indexOf(k);
+    if (i >= 0) return '<span class="st-m">' + esc(t.slice(0, i)) + im + esc(t.slice(i + 1)) + '</span>';
+    var m = t.length / 2, b = -1; for (var j = 0; j < t.length; j++) if (t[j] === ' ' && (b < 0 || Math.abs(j - m) < Math.abs(b - m))) b = j;
+    im = im.replace(/st-[ouv] /, 'st-q ');
+    return b < 0 ? '<span class="st-m">' + esc(t) + '</span>' + im : '<span class="st-m">' + esc(t.slice(0, b)) + '</span>' + im + '<span class="st-m">' + esc(t.slice(b + 1)) + '</span>';
+  }
+  function serti(s, E, nom, u, R) {
+    s.classList.add('up', 'up-8');
+    var n = el('div', 'up-sel s8', '<div class="up-hd"><span class="up-nm">' + esc(nom) + '</span><span class="up-ss">' + esc(u.selp) + '</span></div><div class="st-l">' +
+      E.map(function (x, i) { return '<a class="st" href="' + esc(x.h) + '" data-up="' + x.e + '" aria-label="' + esc(x.t) + '"><span class="st-r"><b>' + R[i] + '</b>' + esc(x.r) + '</span><span class="st-t">' + sertit(x) + '</span><span class="st-d">' + esc(x.d) + '</span></a>'; }).join('') + '</div>');
+    s.appendChild(n); $('.st', n).forEach(ouvre);
   }
 
   function vitrine() {
