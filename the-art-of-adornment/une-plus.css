@@ -289,3 +289,4 @@
   .nv .sx .sx-T{font-size:86px;top:16vw}.nv .sx .sx-a .sj{height:46vw;width:56vw}.nv .sx .sx-J{gap:30vw}
   .nv .sl .sl-r{display:flex;overflow-x:auto;gap:14px;margin:0 -24px;padding:0 24px}.nv .sl .sl-a{flex:0 0 46vw}.nv .sl .sl-l{display:none}.nv .sl .sl-n{font-size:19px}
 }
+@media (max-width:760px){.nv .sx .sx-n{font-size:16px}}

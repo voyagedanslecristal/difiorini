@@ -27,7 +27,7 @@
     return { e: e, t: a.textContent, h: a.getAttribute('href'), d: (q1('p', z) || {}).textContent || '', src: q1('img', im).getAttribute('src'), jo: im.classList.contains('jo'), r: rk ? nomR(rk.dataset.r) : '' };
   }
 
-  var SV = (location.search.match(/[?&]sel=([0-9a-e])/) || [])[1] || '0';
+  var SV = (location.search.match(/[?&]sel=([0-9a-e])/) || [])[1] || 'd';
   function selection() {
     var s = q1('.n-sel'); if (!s || s.classList.contains('up')) return; var u = UI[L()], t = q1('.n-sn p', s);
     var E = $('.n-sn a[data-s7]', s).map(function (a) { return essai(a.dataset.s7); }).filter(Boolean); if (!E.length) return;
