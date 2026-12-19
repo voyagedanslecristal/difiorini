@@ -72,7 +72,7 @@
   }
   function rubrique(k) {
     var f = FORM[k], h = nom(k), c = ES[k].map(es).join('');
-    h += '<img class="m-seul m-jw" src="' + D + VJ[k][0] + '.webp" loading="lazy" decoding="async" alt=""><p class="m-seul m-ph">' + esc(PH(k)) + '</p>'; return '<div class="bk n-rk" data-r="' + k + '">' + (f === 'A31' ? '<div class="n-rb A31"><div class="st bx">' + h + '</div><div class="ca lg">' : '<div class="n-rb F2 ' + (f === 'F23' ? 'F23' : 'ton') + ' st">' + h + '<div class="ca">') + c + '</div><div class="m-seul"><div class="m-su"><span aria-hidden="true">' + ES[k].map(function (e, i) { return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join('') + '</span><button type="button" data-tout="' + k + '">' + UI[lang].tt + ' →</button></div></div><div class="dv b" aria-hidden="true">' + nom(k, 1) + '</div></div></div>';
+    h = '<div class="n-hd">' + h + '<p class="m-ph">' + esc(PH(k)) + '</p></div>'; return '<div class="bk n-rk" data-r="' + k + '">' + (f === 'A31' ? '<div class="n-rb A31"><div class="st bx">' + h + '</div><div class="ca lg">' : '<div class="n-rb F2 ' + (f === 'F23' ? 'F23' : 'ton') + ' st">' + h + '<div class="ca">') + c + '</div><div class="m-seul"><div class="m-su"><span aria-hidden="true">' + ES[k].map(function (e, i) { return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join('') + '</span><button type="button" data-tout="' + k + '">' + UI[lang].tt + ' →</button></div></div></div></div>';
   }
   function PH(k) { return B.ph ? B.ph(k, lang) : ''; }
   function debut(e) { var s = ty((DATA[lang][e] || {}).standfirst), p = s.match(/[^.!?。！？]+[.!?。！？]+\s*/g) || [s], o = p[0], m = lang === 'zh' ? 46 : 128; for (var i = 1; i < p.length && (o + p[i]).trim().length <= m; i++) o += p[i]; return o.trim(); }
@@ -165,8 +165,8 @@
     t += .3 * cl((H - v.top) / (H * .9));
     var f = phr.getBoundingClientRect(); phr.style.setProperty('--w', calme ? 1 : cl((H * .92 - f.top) / (H * .62)).toFixed(3));
     if (fin) { var d = vt.scrollWidth - root.clientWidth; vt.style.setProperty('--vx', (tire !== null ? tire : -d * cl((H * 1.02 - v.top) / (v.height * 1.02 + 60))).toFixed(1)); }
-    if (PP === null) PP = '#F4EFE6';
-    root.style.setProperty('--pp', mix([244, 239, 230], [231, 218, 194], t)); root.style.setProperty('--nv-mo', mix([220, 204, 176], [205, 184, 148], t)); root.style.setProperty('--nv-dk', mix([98, 88, 78], [80, 70, 59], t));
+    if (PP === null) PP = '#EFE5D3';
+    root.style.setProperty('--pp', mix([239, 229, 211], [226, 209, 178], t)); root.style.setProperty('--nv-mo', mix([208, 187, 150], [190, 164, 118], t)); root.style.setProperty('--nv-dk', mix([98, 88, 78], [80, 70, 59], t));
   }
   /* hors de la une, le papier reprend sa teinte */
   var PP = null; function lin() { if (PP === null) return; if (PP) root.style.setProperty('--pp', PP); else root.style.removeProperty('--pp'); root.style.removeProperty('--nv-mo'); root.style.removeProperty('--nv-dk'); PP = null; }

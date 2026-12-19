@@ -24,7 +24,6 @@ html.nv-une nav.tb.tb.sc:not(.ov) .hd-2 a{display:flex;align-items:center;paddin
 @media (max-width:760px){
 .m-seul,.hr-cx{display:block}.m-cache{display:none!important}
 html.nv-une{--lin:#F7F2E8;--sable:#E8DBC3;--creux:24px}
-html.nv-une body{background-color:var(--lin)!important}
 html.nv-une #host .pv-ct>*:not(.hr){margin-top:0!important;margin-bottom:0!important}
 
 /* la une : le tableau, le titre, une phrase */
@@ -62,9 +61,6 @@ html.nv-on #host .tf>.pv-sec .pv-sl,html.nv-on #host .tg>.pv-sec .pv-sl{color:#2
 .nv.nv .n-rk .dv.dv{position:absolute;left:0;top:46px;width:100%;margin:0;z-index:4;pointer-events:none}
 .nv.nv .n-rk{position:relative}.nv.nv .n-rk .dv .mj.mj.mj{color:transparent!important}
 .nv.nv .n-rk .dv{display:none!important}
-.m-jw.m-jw{position:absolute;right:24px;top:38px;height:18vw;width:auto;max-width:28vw;object-fit:contain;filter:drop-shadow(0 7px 7px rgba(84,58,22,.22))}
-.nv:is([lang=fr],[lang=it]) .n-rk[data-r=heritage] .m-jw{top:calc(46px + 14.6vw);height:17vw}
-.n-rk[data-r=clients] .m-jw{height:18vw;right:30vw;top:38px}
 .nv.nv[lang=it] .n-rk .m-heritage.m-heritage.mj{font-size:12.6vw!important}.nv.nv[lang^=zh] .n-rk .mj.mj.mj.mj{font-size:14.6vw!important}
 .m-ph{margin:12px 24px 0;font:italic 400 20px/1.36 'EB Garamond','Noto Serif SC',serif;color:#4A423A;text-wrap:balance}
 

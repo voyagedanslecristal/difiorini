@@ -370,7 +370,7 @@ button{font:inherit;color:inherit}
 .stage.mk-10 .pin.on i::before,.stage.mk-10 .pin.on::after{content:'';position:absolute;border-radius:50%;box-shadow:inset 0 0 0 .6px rgba(184,146,63,.9);animation:mk2 4.4s ease-in-out infinite}
 .stage.mk-10 .pin.on i::before{left:50%;top:50%;width:18px;height:18px;margin:-9px}
 .stage.mk-10 .pin.on::after{left:-15px;top:-15px;width:30px;height:30px;animation-delay:2.2s;box-shadow:inset 0 0 0 .5px rgba(161,44,28,.5)}
-.stage.white{background:radial-gradient(ellipse at 54% 48%,#fff 0,#fff 42%,rgba(255,255,255,0) 72%)}
+.stage.white{background:none}
 .vb button{border:1px solid #BDB3A4;background:#F9F6F0;font:500 10px/1 Outfit,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:10px 11px 9px;cursor:pointer}
 .vb button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .pins{position:absolute;inset:0;pointer-events:none}
