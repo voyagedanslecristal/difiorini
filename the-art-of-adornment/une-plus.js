@@ -156,6 +156,18 @@
     n.lang = 'fr'; rs.parentNode.insertBefore(n, rs.nextSibling);
   }
 
+  /* Séparations entre rubriques (propositions : ?sep=1 le rang de pierres, 2 le chiffre, 3 le fil d'or) */
+  var SP = (location.search.match(/[?&]sep=([1-3])/) || [])[1] || '';
+  var TEINTE = { heritage: ['#E4A23A', 'taille coussin'], diamonds: ['#0E7A52', 'taille émeraude'], markets: ['#A0122A', 'taille ovale'], maisons: ['#1D3F96', 'taille coussin'], clients: ['#7A4BA0', 'taille poire'] };
+  function separe() {
+    if (!SP || !window.TAOAGemme) return; var G = window.TAOAGemme, R = ['I', 'II', 'III', 'IV', 'V'];
+    $('.n-rk').forEach(function (rk, i) { if (q1('.up-sp', rk)) return; var k = rk.dataset.r, c = TEINTE[k] || TEINTE.heritage, ph = (q1('.m-ph', rk) || {}).textContent || '', h;
+      if (SP === '1') h = '<div class="sp-l"><i></i><span class="sp-g">' + [18, 25, 38, 25, 18].map(function (w) { return G.gemme(c[0], c[1], w); }).join('') + '</span><i></i></div>';
+      else if (SP === '2') h = '<div class="sp-l"><i></i><b>' + R[i] + '</b><i></i></div>';
+      else h = '<div class="sp-f"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0,0 Q50,200 100,0" fill="none" vector-effect="non-scaling-stroke"/></svg><span class="sp-p">' + G.gemme(c[0], c[1], 34) + '</span></div>';
+      var n = el('div', 'up-sp sp' + SP, h + '<p>' + esc(ph) + '</p>'); rk.insertBefore(n, rk.firstChild); });
+  }
+
   var t = 0;
   /* sous les langues (219) : l'Encyclopédie et le Lexique des pierres, en petites capitales discrètes ; sur téléphone, dans le menu */
   function savoirs() {
@@ -164,7 +176,7 @@
     if (x && x.dataset.l !== L()) { x.dataset.l = L(); x.innerHTML = '<a href="' + LEX + '#encyclopedie">' + esc(u.en) + '</a><a href="' + LEX + '#pierres">' + esc(u.pi) + '</a>'; }
     if (mm) { $('a.tb-xm', mm).forEach(function (a) { a.remove(); }); var ml = q1('.tb-l', mm); [[u.en, '#encyclopedie'], [u.pi, '#pierres']].forEach(function (v) { var a = el('a', 'tb-xm'); a.href = LEX + v[1]; a.textContent = v[0]; mm.insertBefore(a, ml); }); }
   }
-  function tout() { t = 0; savoirs(); if (q1('.pv-ar', host)) return; selection(); vitrine(); bandeau(); }
+  function tout() { t = 0; savoirs(); if (q1('.pv-ar', host)) return; selection(); vitrine(); bandeau(); separe(); }
   new MutationObserver(function () { if (!t) t = requestAnimationFrame(tout); }).observe(host, { childList: true, subtree: true });
   tout();
 })();
