@@ -169,7 +169,7 @@
   }
 
   /* Rubriques : les effets d'Opinion sur les grands titres (couleur du mot, lettres qui s'encrent au survol d'un essai, œuvre qui grandit, léger relief à la souris et au défilement) */
-  var RKS = [], rkt = 0, fin = matchMedia('(hover:hover)').matches || /[?&]fx=1/.test(location.search), RUB = (location.search.match(/[?&]rub=([12])/) || [])[1] || '';
+  var RKS = [], rkt = 0, fin = matchMedia('(hover:hover)').matches || /[?&]fx=1/.test(location.search), RUB = (location.search.match(/[?&]rub=([123])/) || [])[1] || '';
   function rubriques() {
     $('.n-rk').forEach(function (rk) { if (rk.dataset.fx) return; var m = q1('.mj', rk), L = m ? $('i', m).filter(function (i) { return !i.classList.contains('sp'); }) : [], es = $('.es', rk); if (!m || !es.length) return; rk.dataset.fx = '1'; rk.classList.add('up-fx'); if (fin) rk.classList.add('up-h'); if (RUB) rk.classList.add('up-r' + RUB);
       L.forEach(function (i, j) { i.classList.add('f' + Math.min(es.length - 1, Math.floor((j + .5) / L.length * es.length))); });
@@ -180,11 +180,13 @@
   }
 
   /* La une : variantes de la bande des quatre essais (?hb=2 noms de rubrique en grand, ?hb=3 bande Lin sous le tableau, avec les œuvres) */
-  var HB = (location.search.match(/[?&]hb=([23])/) || [])[1] || '';
+  var HB = (location.search.match(/[?&]hb=([2-6])/) || [])[1] || '', hbt = 0;
   function bande4() {
-    if (!HB) return; document.documentElement.classList.add('up-hb' + HB); if (HB !== '3') return;
+    if (!HB) return; document.documentElement.classList.add('up-hb' + HB);
+    if (HB === '5' && !hbt) { hbt = 1; var n = 0, tour = function () { var x = $('.hr.hr-f .hr-l a', host); if (!x.length) return; x.forEach(function (e, i) { e.classList.toggle('on', i === n % x.length); }); n++; }; tour(); setInterval(tour, 3600); }
+    if (HB !== '3' && HB !== '6') return;
     var hr = q1('.hr.hr-f', host), l = hr && q1('.hr-l', hr); if (!l) return; var as = $('a', l), sig = as.map(function (a) { var e = q1('.n-rk [href$="' + a.dataset.slug + '"]', host); e = e && (e.closest('.es') || e); var im = e && q1('.im img', e); return a.dataset.slug + (im ? im.getAttribute('src') : ''); }).join('|');
-    var b = q1('.up-b4', host); if (b && b.dataset.s === sig) return; if (b) b.remove(); b = el('div', 'up-b4'); b.dataset.s = sig;
+    var b = q1('.up-b4', host); if (b && b.dataset.s === sig) return; if (b) b.remove(); b = el('div', 'up-b4' + (HB === '6' ? ' fin' : '')); b.dataset.s = sig;
     as.forEach(function (a) { var e = q1('.n-rk [href$="' + a.dataset.slug + '"]', host); e = e && (e.closest('.es') || e); var im = e && q1('.im img', e), c = el('a'); c.href = '#';
       c.innerHTML = '<span class="b4-i">' + (im ? '<img alt="" src="' + esc(im.getAttribute('src')) + '">' : '') + '</span><span class="b4-x"><span class="b4-k">' + esc(q1('.hr-lk', a).textContent) + '</span><span class="b4-t">' + esc(q1('.hr-lt', a).textContent) + '</span></span>';
       c.addEventListener('click', function (ev) { ev.preventDefault(); a.click(); }); b.appendChild(c); });

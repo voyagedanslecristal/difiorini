@@ -358,3 +358,45 @@ nav.tb .tb-x{display:none}
   #host .up-b4 .b4-t{display:block;font:400 17.5px/1.2 "Libre Caslon Display",serif;margin-top:8px}
 }
 @media (max-width:760px){#host .up-b4{display:none}}
+/* Rubriques : trois titres plus fins à essayer (?rub=1 gravé, ?rub=2 la ligne, ?rub=3 en marge) */
+@media (min-width:761px){
+  .nv.nv .n-rk.up-r1 .mj.mj,.nv.nv .n-rk.up-r1:hover .mj.mj{color:transparent!important;-webkit-text-stroke:.8px var(--mo)}
+  .nv.nv .n-rk.up-r1 .mj i{transition:color .6s}
+  .nv.nv .n-rk.up-r1[data-foc="0"] .mj i.f0,.nv.nv .n-rk.up-r1[data-foc="1"] .mj i.f1,.nv.nv .n-rk.up-r1[data-foc="2"] .mj i.f2{color:var(--mo)!important}
+  .nv.nv .n-rk.up-r2 .n-rb{padding-top:calc(96*var(--u))}
+  .nv.nv .n-rk.up-r2 .mj.mj{font-size:calc(58*var(--u));top:0;left:calc((100% - 1284*var(--u))/2);right:calc((100% - 1284*var(--u))/2);justify-content:flex-start;align-items:center;translate:none}
+  .nv.nv .n-rk.up-r2 .n-rb.st .mj.mj{left:0;right:0}
+  .nv.nv .n-rk.up-r2 .mj .sp{width:calc(18*var(--u))}
+  .nv.nv .n-rk.up-r2 .mj::after{content:'';flex:1;height:0;border-top:.5px solid var(--or);margin-left:calc(28*var(--u));translate:0 calc(4*var(--u))}
+  .nv.nv .n-rk.up-r2[data-foc="0"] .mj i,.nv.nv .n-rk.up-r2[data-foc="1"] .mj i,.nv.nv .n-rk.up-r2[data-foc="2"] .mj i,.nv.nv .n-rk.up-r3[data-foc="0"] .mj i,.nv.nv .n-rk.up-r3[data-foc="1"] .mj i,.nv.nv .n-rk.up-r3[data-foc="2"] .mj i{color:var(--ink)!important}
+  .nv.nv .n-rk.up-r3 .n-rb{padding-top:calc(12*var(--u))}
+  .nv.nv .n-rk.up-r3 .mj.mj{writing-mode:vertical-rl;rotate:180deg;font:400 calc(40*var(--u))/1 var(--cd);font-size:calc(40*var(--u))!important;top:calc(14*var(--u));bottom:auto;height:auto;width:auto;left:calc((100% - 1284*var(--u))/2 - 62*var(--u));right:auto;justify-content:flex-start;gap:calc(5*var(--u));translate:none}
+  .nv.nv .n-rk.up-r3 .n-rb.st .mj.mj{left:calc(-62*var(--u))}
+  .nv.nv .n-rk.up-r3 .mj .sp{width:auto;height:calc(8*var(--u))}
+}
+/* La une : trois autres bandes (?hb=4 le sommaire, ?hb=5 la ligne tournante, ?hb=6 le fil sous le tableau) */
+@media (min-width:761px){
+  html.up-hb4 #host .hr-f .hr-b,html.up-hb5 #host .hr-f .hr-b,html.up-hb6 #host .hr-f .hr-b{bottom:calc(74*var(--ub,1px))!important}
+  html.up-hb4 #host .hr-f .hr-c,html.up-hb5 #host .hr-f .hr-c,html.up-hb6 #host .hr-f .hr-c{bottom:calc(26*var(--ub,1px))!important}
+  html.up-hb4 #host .hr-f .hr-n,html.up-hb5 #host .hr-f .hr-n,html.up-hb6 #host .hr-f .hr-n{bottom:calc(30*var(--ub,1px))!important}
+  html.up-hb4 #host .hr-f .hr-l{display:block;position:absolute;right:0;bottom:0;width:300px;margin:0;padding:0;border-top:0}
+  html.up-hb4 #host .hr-f .hr-l a{display:block;padding:11px 0 11px;border-left:0;border-top:1px solid rgba(255,255,255,.34);text-align:right}
+  html.up-hb4 #host .hr-f .hr-l a:last-child{border-bottom:1px solid rgba(255,255,255,.34)}
+  html.up-hb4 #host .hr-f .hr-l a:hover{background:none}
+  html.up-hb4 #host .hr-f .hr-lk{font-size:8.5px}
+  html.up-hb4 #host .hr-f .hr-lt{font:italic 400 17px/1.2 'EB Garamond',serif;margin-top:5px}
+  html.up-hb5 #host .hr-f .hr-l{display:block;position:relative;height:26px;margin-top:22px;padding:0;border-top:0}
+  html.up-hb5 #host .hr-f .hr-l a{position:absolute;left:0;top:0;display:flex;align-items:baseline;gap:16px;padding:0;border:0;white-space:nowrap;opacity:0;translate:0 8px;pointer-events:none;transition:opacity .8s,translate .8s cubic-bezier(.2,.7,.2,1)}
+  html.up-hb5 #host .hr-f .hr-l a.on{opacity:1;translate:none;pointer-events:auto}
+  html.up-hb5 #host .hr-f .hr-l a:hover{background:none}
+  html.up-hb5 #host .hr-f .hr-lk{padding-right:16px;border-right:1px solid rgba(255,255,255,.5)}
+  html.up-hb5 #host .hr-f .hr-lt{font:italic 400 19px/1.2 'EB Garamond',serif;margin:0}
+  html.up-hb5 #host .hr-f .hr-lt::after{content:'  →';font-style:normal;white-space:pre}
+  html.up-hb6 #host .hr-f .hr-l{display:none}
+  #host .up-b4.fin{padding:20px 0 22px}
+  #host .up-b4.fin a{display:block;padding:0 18px}
+  #host .up-b4.fin a:first-child{padding-left:0}
+  #host .up-b4.fin .b4-i{display:none}
+  #host .up-b4.fin .b4-k{font-size:8.5px}
+  #host .up-b4.fin .b4-t{font:italic 400 18px/1.22 'EB Garamond',serif;margin-top:7px}
+}
