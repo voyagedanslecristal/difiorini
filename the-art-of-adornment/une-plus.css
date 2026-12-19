@@ -204,3 +204,47 @@
 .nv .s8 .st:hover .st-o{rotate:14deg;scale:1.06}.nv .s8 .st:hover .st-u,.nv .s8 .st:hover .st-v,.nv .s8 .st:hover .st-q{scale:1.06;rotate:-3deg}
 .nv .s8 .st-d{font:italic 400 calc(22*var(--u))/1.3 var(--g);color:var(--dk);margin-top:calc(30*var(--u))}
 @media (max-width:760px){.nv .s8 .st-t{font-size:44px}.nv .s8 .st{padding:22px 0}.nv .s8 .st-r{margin-bottom:16px}.nv .s8 .st-d{font-size:17px;margin-top:14px}}
+/* Sélection 9 : la phrase sertie */
+.nv .s8 .st-n{font:400 10px/1 var(--o);letter-spacing:.2em;color:var(--or);vertical-align:1.6em;margin-right:.5em;display:none}
+.nv .s9 .st-n,.nv .sa .st-n{display:inline}
+.nv .s9 .st-p{margin:calc(26*var(--u)) auto 0;max-width:calc(1284*var(--u));text-align:center;font:400 calc(66*var(--u))/1.42 var(--cd);letter-spacing:-.015em;text-wrap:balance}
+.nv .s9 .st{display:inline;padding:0;color:var(--ink);text-decoration:none;transition:opacity .5s;margin:0 .22em}
+.nv .s9 .st-t{font:inherit;letter-spacing:inherit}
+.nv .s9 .st-p:hover .st:not(:hover){opacity:.3}
+.nv .s9 .st-n{font-size:calc(13*var(--u));vertical-align:2.1em;margin-right:.7em}
+.nv .s9 .st-x{text-align:center;font:italic 400 calc(22*var(--u))/1.3 var(--g);color:var(--dk);margin:calc(22*var(--u)) 0 0;opacity:0;transition:opacity .4s}
+.nv .s9 .st-x.on{opacity:1}
+/* Sélection a : le ruban */
+.nv .sa .rb{overflow:hidden;width:var(--vw,100vw);margin:calc(6*var(--u)) 0 0 calc((1284*var(--u) - var(--vw,100vw))/2);padding:calc(30*var(--u)) 0 calc(34*var(--u));border-bottom:.5px solid rgba(38,34,30,.3)}
+.nv .sa .rb-t{display:flex;width:max-content;animation:rbd 70s linear infinite}
+.nv .sa .rb:hover .rb-t{animation-play-state:paused}
+@keyframes rbd{to{transform:translateX(-50%)}}
+.nv .sa .st{flex:0 0 auto;display:block;padding:0 calc(40*var(--u));white-space:nowrap;color:var(--ink);text-decoration:none;transition:opacity .5s}
+.nv .sa .st-t{font:400 calc(92*var(--u))/1.1 var(--cd);letter-spacing:-.02em}
+.nv .sa .st-n{font-size:calc(12*var(--u));vertical-align:5.4em;margin-right:1.2em}
+.nv .sa .rb:hover .st:not(:hover){opacity:.3}
+@media (prefers-reduced-motion:reduce){.nv .sa .rb-t{animation:none}.nv .sa .rb{overflow-x:auto}}
+/* Sélection b : le fil */
+.nv .n-sel.up-8 .n-sg{display:none}
+.nv .sb .fl{position:relative;height:calc(340*var(--u));width:var(--vw,100vw);margin-left:calc((1284*var(--u) - var(--vw,100vw))/2);--sag:calc(70*var(--u))}
+.nv .sb .fl svg{position:absolute;left:0;top:0;width:100%;height:var(--sag);overflow:visible}
+.nv .sb .fl path{stroke:var(--or);stroke-width:1}
+.nv .sb .fl-a{position:absolute;top:calc(var(--y)*var(--sag));width:calc(240*var(--u));margin-left:calc(-120*var(--u));display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--ink);text-decoration:none}
+.nv .sb .fl-i{height:calc(170*var(--u));display:flex;align-items:flex-start;justify-content:center;transform-origin:50% 0;transition:rotate 1.4s cubic-bezier(.3,1.6,.4,1);margin-top:-2px}
+.nv .sb .fl-a:nth-child(2) .fl-i{rotate:2deg}.nv .sb .fl-a:nth-child(6) .fl-i{rotate:-2deg}
+.nv .sb .fl-a:hover .fl-i{rotate:-5deg}
+.nv .sb .fl-i img{display:block;max-height:100%;max-width:calc(220*var(--u));width:auto;height:auto}
+.nv .sb .fl-i.jo img{filter:drop-shadow(0 14px 12px rgba(84,58,22,.26))}
+.nv .sb .fl-r{font:400 9px/1 var(--o);letter-spacing:.24em;text-transform:uppercase;color:var(--dk);margin-top:calc(20*var(--u))}
+.nv .sb .fl-r b{font-weight:400;color:var(--or);margin-right:10px}
+.nv .sb .fl-t{font:400 calc(25*var(--u))/1.15 var(--cd);margin-top:8px;text-wrap:balance;transition:color .4s}
+.nv .sb .fl-a:hover .fl-t{color:var(--red)}
+@media (max-width:760px){
+  .nv .s9 .st-p{font-size:30px;line-height:1.5}.nv .s9 .st-x{display:none}
+  .nv .sa .rb{width:auto;margin:0 -24px;padding:22px 0}.nv .sa .st-t{font-size:44px}.nv .sa .st{padding:0 22px}
+  .nv .sb .fl{width:auto;margin:0 -24px;height:auto;display:flex;overflow-x:auto;gap:8px;padding:0 24px 6px;border-top:1px solid var(--or)}.nv .sb .fl svg{display:none}
+  .nv .sb .fl-a{position:static;flex:0 0 52vw;margin:0;width:auto}.nv .sb .fl-i{height:40vw}.nv .sb .fl-i img{max-width:48vw}.nv .sb .fl-t{font-size:20px}
+}
+.nv .s8 .st-w{white-space:nowrap}
+.nv .sa .st-t{white-space:nowrap;text-wrap:nowrap;max-width:none}
+.nv .up-sel.sa .rb-t .st{width:max-content!important;max-width:none!important;flex:0 0 auto}

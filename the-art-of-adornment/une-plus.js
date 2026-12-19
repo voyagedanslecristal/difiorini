@@ -27,12 +27,13 @@
     return { e: e, t: a.textContent, h: a.getAttribute('href'), d: (q1('p', z) || {}).textContent || '', src: q1('img', im).getAttribute('src'), jo: im.classList.contains('jo'), r: rk ? nomR(rk.dataset.r) : '' };
   }
 
-  var SV = (location.search.match(/[?&]sel=([0-8])/) || [])[1] || '0';
+  var SV = (location.search.match(/[?&]sel=([0-9abc])/) || [])[1] || '0';
   function selection() {
     var s = q1('.n-sel'); if (!s || s.classList.contains('up')) return; var u = UI[L()], t = q1('.n-sn p', s);
     var E = $('.n-sn a[data-s7]', s).map(function (a) { return essai(a.dataset.s7); }).filter(Boolean); if (!E.length) return;
     var R = ['I', 'II', 'III', 'IV', 'V'];
     E.forEach(function (x) { var im = q1('.n-si img[data-i7="' + x.e + '"]', s); if (im) { x.src = im.getAttribute('src'); x.cl = im.classList.contains('mul') ? 'mul' : im.classList.contains('jo') ? 'jo' : ''; } else x.cl = x.jo ? 'jo' : ''; });
+    if (SV === '9' || SV === 'a' || SV === 'b') return compact(s, E, t ? t.textContent : '', u, R);
     if (SV === '8') return serti(s, E, t ? t.textContent : '', u, R);
     if (SV === '6' || SV === '7') return grand(s, E, t ? t.textContent : '', u, R);
     s.classList.add('up');
@@ -69,7 +70,7 @@
   function sertit(x) {
     var t = x.t, k = SERT[x.e], i = -1, im = '<span class="st-j st-' + (k ? k.toLowerCase() : 'q') + ' ' + x.cl + '" aria-hidden="true"><img src="' + esc(x.src) + '" alt="" decoding="async"></span>';
     if (k) i = k === k.toUpperCase() ? t.toLowerCase().lastIndexOf(k.toLowerCase()) : t.toLowerCase().indexOf(k);
-    if (i >= 0) return '<span class="st-m">' + esc(t.slice(0, i)) + im + esc(t.slice(i + 1)) + '</span>';
+    if (i >= 0) { var a = t.lastIndexOf(' ', i) + 1, z = t.indexOf(' ', i); if (z < 0) z = t.length; if (t.slice(z).trim().length < 2) z = t.length; return '<span class="st-m">' + esc(t.slice(0, a)) + '<span class="st-w">' + esc(t.slice(a, i)) + im + esc(t.slice(i + 1, z)) + '</span>' + esc(t.slice(z)) + '</span>'; }
     var m = t.length / 2, b = -1; for (var j = 0; j < t.length; j++) if (t[j] === ' ' && (b < 0 || Math.abs(j - m) < Math.abs(b - m))) b = j;
     im = im.replace(/st-[ouv] /, 'st-q ');
     return b < 0 ? '<span class="st-m">' + esc(t) + '</span>' + im : '<span class="st-m">' + esc(t.slice(0, b)) + '</span>' + im + '<span class="st-m">' + esc(t.slice(b + 1)) + '</span>';
@@ -79,6 +80,22 @@
     var n = el('div', 'up-sel s8', '<div class="up-hd"><span class="up-nm">' + esc(nom) + '</span><span class="up-ss">' + esc(u.selp) + '</span></div><div class="st-l">' +
       E.map(function (x, i) { return '<a class="st" href="' + esc(x.h) + '" data-up="' + x.e + '" aria-label="' + esc(x.t) + '"><span class="st-r"><b>' + R[i] + '</b>' + esc(x.r) + '</span><span class="st-t">' + sertit(x) + '</span><span class="st-d">' + esc(x.d) + '</span></a>'; }).join('') + '</div>');
     s.appendChild(n); $('.st', n).forEach(ouvre);
+  }
+
+  /* Variantes compactes : 9 la phrase sertie, a le ruban, b le fil */
+  function compact(s, E, nom, u, R) {
+    s.classList.add('up', 'up-8'); var hd = '<div class="up-hd"><span class="up-nm">' + esc(nom) + '</span><span class="up-ss">' + esc(u.selp) + '</span></div>', n, h;
+    function it(x, i) { return '<a class="st" href="' + esc(x.h) + '" data-up="' + x.e + '" data-d="' + esc(x.d) + '" aria-label="' + esc(x.t) + '"><b class="st-n">' + R[i] + '</b><span class="st-t">' + sertit(x) + '</span></a>'; }
+    if (SV === '9') {
+      n = el('div', 'up-sel s8 s9', hd + '<p class="st-p">' + E.map(it).join(' ') + '</p><p class="st-x">&nbsp;</p>');
+      var x = q1('.st-x', n); $('.st', n).forEach(function (a) { a.addEventListener('mouseenter', function () { x.textContent = a.dataset.d; x.classList.add('on'); }); a.addEventListener('mouseleave', function () { x.classList.remove('on'); }); });
+    } else if (SV === 'a') {
+      h = E.map(it).join(''); n = el('div', 'up-sel s8 sa', hd + '<div class="rb"><div class="rb-t">' + h + h + '</div></div>');
+    } else {
+      n = el('div', 'up-sel sb', hd + '<div class="fl"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0,0 Q50,200 100,0" fill="none" vector-effect="non-scaling-stroke"/></svg>' +
+        E.map(function (x, i) { var t = (i * 2 + 1) / 10; return '<a class="fl-a" href="' + esc(x.h) + '" data-up="' + x.e + '" style="left:' + (t * 100) + '%;--y:' + (4 * t * (1 - t)).toFixed(3) + '"><span class="fl-i ' + x.cl + '"><img src="' + esc(x.src) + '" alt="" decoding="async"></span><span class="fl-r"><b>' + R[i] + '</b>' + esc(x.r) + '</span><span class="fl-t">' + esc(x.t) + '</span></a>'; }).join('') + '</div>');
+    }
+    s.appendChild(n); $('.st,.fl-a', n).forEach(ouvre);
   }
 
   function vitrine() {
