@@ -1288,6 +1288,14 @@ window.scrollTo=function(a,b){var o=a&&typeof a==='object',y=o?a.top:b;if(y==nul
 window.scrollBy=function(a,b){var o=a&&typeof a==='object',dy=o?(a.top||0):b;go(scrollY+dy,o&&a.behavior==='smooth')};
 Element.prototype.scrollIntoView=function(){};
 addEventListener('message',function(e){var d=e.data;if(d&&d.frise==='y'&&e.source===P)oTo(0,d.y);if(d&&d.frise==='tap'&&e.source===P){var t=document.elementFromPoint(d.x,d.y);if(t)t.dispatchEvent(new MouseEvent('click',{bubbles:true,clientX:d.x,clientY:d.y}))}});
+/* 19 décembre : survolée, la frise ne retient jamais la page. Quel que soit le navigateur (Safari ne rend pas toujours la molette
+   d'un cadre à la page), chaque tour de molette ou de pavé est rendu tel quel à la revue, qui défile comme partout ailleurs :
+   le temps avance, puis la page passe à la suite. Les glissés de côté restent à la frise. */
+addEventListener('wheel',function(e){var dx=e.deltaX,dy=e.deltaY;if(e.ctrlKey||!dy||Math.abs(dx)>Math.abs(dy))return;
+ var k=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;e.preventDefault();P.postMessage({frise:'wheel',dy:dy*k},'*')},{passive:false,capture:true});
+/* le clavier aussi : espace, pages, flèches haut et bas, si la frise ne s'en est pas servie */
+addEventListener('keydown',function(e){if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey)return;var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT|BUTTON/.test(a.tagName)&&e.key===' ')return;
+ var h=innerHeight*.85,m={' ':e.shiftKey?-h:h,PageDown:h,PageUp:-h,ArrowDown:60,ArrowUp:-60}[e.key];if(m==null)return;e.preventDefault();P.postMessage({frise:'wheel',dy:m,smooth:/Page| /.test(e.key)},'*')});
 var last='';function size(){var zs=document.querySelector('.zst'),z=document.documentElement.classList.contains('zon')&&zs&&zs.offsetHeight>0,h=z?document.documentElement.scrollHeight:document.body.scrollHeight,k=h+'|'+(zs?zs.offsetHeight:0)+'|'+z;if(k===last)return;last=k;P.postMessage({frise:'size',h:h,s:z?zs.offsetHeight:0,z:z},'*')}
 setInterval(size,500);addEventListener('resize',size);addEventListener('load',size);size();
 })();
