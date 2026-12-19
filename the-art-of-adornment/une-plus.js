@@ -2,16 +2,17 @@
    Se pose sur la une validée sans la modifier :
    - la Sélection en sommaire illustré : cinq essais, chacun avec son œuvre entière, sa rubrique et son chapô ;
    - la Vitrine en cabinet : les huit bijoux à la fois, chacun avec son essai et sa rubrique, le grand mot derrière eux ;
-   - après Gemmes, le bandeau des pierres (220) : une rangée de pierres dessinées mène au lexique, le mot du jour à l'encyclopédie. */
+   - après Gemmes, le bandeau des pierres (220) : une rangée de pierres dessinées mène au lexique, le mot du jour à l'encyclopédie ;
+   - sous les langues (219), l'Encyclopédie et le Lexique des pierres ; sur téléphone, dans le menu. */
 (function () {
   'use strict';
   var B = window.TAOA; if (!B || !B.host || !window.MutationObserver) return;
   var host = B.host, LEX = (window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment') + '/lexique/';
   var UI = {
-    fr: { selp: 'cinq essais à lire d’abord', pi: 'Lexique des pierres', pis: 'Les pierres de la parure, de la plus dure à la plus tendre', mj: 'Le mot du jour', tl: 'Tout le lexique', te: 'Toute l’encyclopédie', ln: 'Lire la notice' },
-    en: { selp: 'five essays to read first', pi: 'Lexicon of stones', pis: 'The stones of adornment, from the hardest to the softest', mj: 'Word of the day', tl: 'The whole lexicon', te: 'The whole encyclopaedia', ln: 'Read the entry' },
-    it: { selp: 'cinque saggi da leggere per primi', pi: 'Lessico delle pietre', pis: 'Le pietre dell’ornamento, dalla più dura alla più tenera', mj: 'La parola del giorno', tl: 'Tutto il lessico', te: 'Tutta l’enciclopedia', ln: 'Leggi la voce' },
-    zh: { selp: '先读这五篇', pi: '宝石词汇', pis: '饰物之石，由硬至软', mj: '今日一词', tl: '全部宝石', te: '全部词条', ln: '阅读词条' }
+    fr: { selp: 'cinq essais à lire d’abord', pi: 'Lexique des pierres', pis: 'Les pierres de la parure, de la plus dure à la plus tendre', mj: 'Le mot du jour', tl: 'Tout le lexique', te: 'Toute l’encyclopédie', ln: 'Lire la notice', en: 'Encyclopédie' },
+    en: { selp: 'five essays to read first', pi: 'Lexicon of stones', pis: 'The stones of adornment, from the hardest to the softest', mj: 'Word of the day', tl: 'The whole lexicon', te: 'The whole encyclopaedia', ln: 'Read the entry', en: 'Encyclopaedia' },
+    it: { selp: 'cinque saggi da leggere per primi', pi: 'Lessico delle pietre', pis: 'Le pietre dell’ornamento, dalla più dura alla più tenera', mj: 'La parola del giorno', tl: 'Tutto il lessico', te: 'Tutta l’enciclopedia', ln: 'Leggi la voce', en: 'Enciclopedia' },
+    zh: { selp: '先读这五篇', pi: '宝石词汇', pis: '饰物之石，由硬至软', mj: '今日一词', tl: '全部宝石', te: '全部词条', ln: '阅读词条', en: '百科' }
   };
   /* la rangée de pierres : de la plus dure à la plus tendre */
   var RANG = ['Diamant', 'Rubis', 'Saphir', 'Émeraude', 'Spinelle', 'Aigue-marine', 'Tourmaline', 'Améthyste', 'Grenat', 'Opale', 'Turquoise', 'Lapis-lazuli', 'Perle'];
@@ -156,7 +157,14 @@
   }
 
   var t = 0;
-  function tout() { t = 0; if (q1('.pv-ar', host)) return; selection(); vitrine(); bandeau(); }
+  /* sous les langues (219) : l'Encyclopédie et le Lexique des pierres, en petites capitales discrètes ; sur téléphone, dans le menu */
+  function savoirs() {
+    var nav = q1('nav.tb'); if (!nav) return; var u = UI[L()], lg = q1('.hd-1 .tb-l', nav), mm = q1('.hd-m', nav);
+    var x = q1('.tb-x', nav); if (!x && lg) { x = el('span', 'tb-x'); x.setAttribute('role', 'group'); lg.parentNode.insertBefore(x, lg.nextSibling); }
+    if (x && x.dataset.l !== L()) { x.dataset.l = L(); x.innerHTML = '<a href="' + LEX + '#encyclopedie">' + esc(u.en) + '</a><a href="' + LEX + '#pierres">' + esc(u.pi) + '</a>'; }
+    if (mm) { $('a.tb-xm', mm).forEach(function (a) { a.remove(); }); var ml = q1('.tb-l', mm); [[u.en, '#encyclopedie'], [u.pi, '#pierres']].forEach(function (v) { var a = el('a', 'tb-xm'); a.href = LEX + v[1]; a.textContent = v[0]; mm.insertBefore(a, ml); }); }
+  }
+  function tout() { t = 0; savoirs(); if (q1('.pv-ar', host)) return; selection(); vitrine(); bandeau(); }
   new MutationObserver(function () { if (!t) t = requestAnimationFrame(tout); }).observe(host, { childList: true, subtree: true });
   tout();
 })();

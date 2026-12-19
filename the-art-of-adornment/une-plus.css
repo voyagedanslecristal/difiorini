@@ -290,3 +290,11 @@
   .nv .sl .sl-r{display:flex;overflow-x:auto;gap:14px;margin:0 -24px;padding:0 24px}.nv .sl .sl-a{flex:0 0 46vw}.nv .sl .sl-l{display:none}.nv .sl .sl-n{font-size:19px}
 }
 @media (max-width:760px){.nv .sx .sx-n{font-size:16px}}
+
+/* 219 · sous les langues : Encyclopédie et Lexique des pierres, en petites capitales discrètes (grand écran, sur la une) ; sur téléphone, dans le menu */
+nav.tb .tb-x{display:none}
+@media (min-width:1100px),(min-width:1020px) and (orientation:landscape){
+  html.tt-on.ovh nav.tb.ov .hd-1 .tb-x{display:flex;gap:18px;position:absolute;right:6px;top:calc(100% + 60px);z-index:3}
+  html.tt-on.ovh nav.tb.ov .tb-x a{font:400 9.5px/1 Outfit,'Noto Sans SC',sans-serif;letter-spacing:2px;text-transform:uppercase;color:rgba(255,252,244,.8)!important;text-shadow:0 0 12px rgba(16,12,9,.85),0 0 3px rgba(16,12,9,.6);text-decoration:none}
+  html.tt-on.ovh nav.tb.ov .tb-x a:hover{color:#fff!important}
+}
