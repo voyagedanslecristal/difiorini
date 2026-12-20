@@ -54,13 +54,31 @@
 .nv .bz5 .bz-gt{font-family:var(--cd);letter-spacing:-.02em}
 .nv .bz5 .bz-q{position:absolute;left:50%;transform:translateX(-50%);width:min(24em,86%);text-align:center;text-wrap:balance;font-size:calc(3.6*var(--b))}
 .nv .bz5 .bz-fl{z-index:1}.nv .bz5 .bz-pp img{z-index:2}
-.nv .bz6 canvas{position:absolute;left:0;top:0;width:100%;height:100%;-webkit-mask-image:radial-gradient(circle at 50% 46%,#000 calc(var(--k,1)*88%),transparent calc(var(--k,1)*88% + 14%));mask-image:radial-gradient(circle at 50% 46%,#000 calc(var(--k,1)*88%),transparent calc(var(--k,1)*88% + 14%))}
-.nv .bz6 .bz-h{position:absolute;left:50%;transform:translateX(-50%);text-align:center;z-index:5}
-.nv .bz6 .bz-ey i{display:none}.nv .bz6 .bz-ey span{display:block}
-.nv .bz6 .bz-t{font-size:calc(7.4*var(--b));margin:calc(2.4*var(--b)) 0 calc(2.2*var(--b))}
-.nv .bz6 .bz-q{font-size:calc(3.3*var(--b));text-wrap:balance}
+.nv .bz6 canvas,.nv .bz7 canvas,.nv .bz8 canvas{position:absolute;left:0;top:0;width:100%;height:100%;-webkit-mask-image:radial-gradient(ellipse 80% 120% at 50% 60%,#000 calc(var(--k,1)*92%),transparent calc(var(--k,1)*92% + 16%));mask-image:radial-gradient(ellipse 80% 120% at 50% 60%,#000 calc(var(--k,1)*92%),transparent calc(var(--k,1)*92% + 16%))}
+.nv .bz6 .bz-h,.nv .bz7 .bz-h{position:absolute;transform:translateX(-50%);text-align:center;z-index:5}
+.nv .bz8 .bz-h{position:absolute;transform:translateY(-50%);text-align:left;z-index:5}
+.nv .bz6 .bz-ey i,.nv .bz7 .bz-ey i{display:inline}
+.nv .bzL .bz-ey{font-size:10px;letter-spacing:.28em;color:#8E6F3C}
+/* 6 : la phrase est le texte ; la question, en petites capitales, l'annonce */
+.nv .bz6 .bz-t{font:500 11.5px/1.4 var(--o);letter-spacing:.36em;text-transform:uppercase;color:var(--ink)}
+.nv .bz6 .bz-t::after{content:"";display:block;width:34px;height:1px;background:#A9864C;margin:calc(3.4*var(--b)) auto calc(3.6*var(--b))}
+.nv .bz6 .bz-q{font:italic 400 calc(7.4*var(--b))/1.2 var(--g);letter-spacing:-.004em;text-wrap:balance;color:var(--ink)}
+.nv .bz6 .bz-ey{position:absolute;left:0;right:0;bottom:calc(1.5*var(--b));text-align:center}
+/* 7 : la question en Caslon dans le creux, la phrase sur la courbe */
+.nv .bz7 .bz-t{font:400 calc(10.5*var(--b))/1.05 var(--cd);letter-spacing:-.01em;margin-top:calc(3*var(--b))}
+.nv .bz7 .bz-qc{font-family:var(--g);font-style:italic;fill:var(--ink);letter-spacing:.01em}
+.nv .bz7 .bz-fl{z-index:4}
+/* 8 : le texte à gauche, le collier sort de la page à droite */
+.nv .bz8 .bz-ey i{display:none}.nv .bz8 .bz-ey span{display:block}
+.nv .bz8 .bz-t{font:400 calc(14*var(--b))/1.02 var(--cd);letter-spacing:-.012em;margin:calc(4*var(--b)) 0 calc(4.4*var(--b))}
+.nv .bz8 .bz-q{font:italic 400 calc(6.4*var(--b))/1.28 var(--g);text-wrap:balance}
 
 @media (max-width:700px){
+  .nv .bz6 .bz-q{font-size:calc(5*var(--b))}
+  .nv .bz7 .bz-t{font-size:calc(6*var(--b))}
+  .nv .bz8 .bz-h{transform:translateX(-50%);text-align:center}
+  .nv .bz8 .bz-t{font-size:calc(6*var(--b));margin:calc(2*var(--b)) 0}
+  .nv .bz8 .bz-q{font-size:calc(3.6*var(--b))}
   .nv .bz1 .bz-t{font-size:calc(5.6*var(--b))}
   .nv .bz1 .bz-q{font-size:calc(2.7*var(--b))}
   .nv .bz1 .bz-ey,.nv .bz2 .bz-ey,.nv .bz3 .bz-ey{font-size:9px}

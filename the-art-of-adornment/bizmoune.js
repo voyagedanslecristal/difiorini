@@ -6,11 +6,11 @@
    2 Le rang : une faille de nuit traverse toute la page ; le rang passe en très gros plan, le fil dans les perforations, la lumière au centre.
    3 La descente : on descend de cent quarante-deux mille ans, le compteur tourne, et les coquillages attendent au fond, la réponse avec eux.
    Puis, après son refus du noir et des très gros plans, trois mises en scène claires, sur le lin (?bz=4 à 6) :
-   4 La phrase enfilée : les mots et les coquillages alternent sur le même fil. 5 Les lettres de nuit : le titre en très grand, le collier posé en travers. 6 L'ocre soufflée : le pigment soufflé autour du collier, comme sur une paroi.
+   4 La phrase enfilée : les mots et les coquillages alternent sur le même fil. 5 Les lettres de nuit : le titre en très grand, le collier posé en travers. 6 à 8 L'ocre soufflée, qu'elle a retenue : le pigment soufflé autour du collier, comme sur une paroi, en guirlande basse et en trois écritures.
    Styles : bizmoune.css. Le clic garde l'entrée dans l'essai de la une. */
 (function () {
   'use strict';
-  var BZ = (location.search.match(/[?&]bz=([1-6])/) || [])[1]; if (!BZ) return;
+  var BZ = (location.search.match(/[?&]bz=([1-8])/) || [])[1]; if (!BZ) return;
   var B = window.TAOA; if (!B || !B.host || !window.MutationObserver) return;
   var host = B.host, calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var TX = {
@@ -56,7 +56,9 @@
     if (BZ === '3') w.innerHTML = '<div class="bz-st">' + fond + '<div class="bz-h">' + '<p class="bz-ey">' + esc(u.lieu) + '</p>' + ti + '</div><p class="bz-n"><span></span><small>' + esc(u.ans) + '</small></p>' + per + qu + '</div>';
     if (BZ === '4') w.innerHTML = '<div class="bz-st"><div class="bz-h">' + ey + ti + '</div>' + fond + per + '</div>';
     if (BZ === '5') w.innerHTML = '<div class="bz-st">' + ey + fond + per + qu + '</div>';
-    if (BZ === '6') w.innerHTML = '<div class="bz-st"><canvas></canvas>' + per + '<div class="bz-h">' + ey + ti + qu + '</div></div>';
+    if (BZ === '6') w.innerHTML = '<div class="bz-st"><canvas></canvas>' + per + '<div class="bz-h">' + ti + qu + '</div>' + ey + '</div>';
+    if (BZ === '7') w.innerHTML = '<div class="bz-st"><canvas></canvas>' + per + '<div class="bz-h">' + ey + ti + '</div></div>';
+    if (BZ === '8') w.innerHTML = '<div class="bz-st"><canvas></canvas>' + per + '<div class="bz-h">' + ey + '<h2 class="bz-t">' + esc(d.t[0] || '') + '<br>' + esc(d.t[1] || '') + '</h2>' + qu + '</div></div>';
     w.insertAdjacentHTML('beforeend', '<p class="bz-cr">' + esc(u.cr) + '</p>');
     phr.appendChild(w); phr.classList.add('bz-on');
     w.addEventListener('click', function () { if (d.b) d.b.click(); });
@@ -66,7 +68,7 @@
     var E = PP.map(function (p, i) { var im = document.createElement('img'); im.src = base + 'p' + (i < 10 ? '0' : '') + i + '.webp'; im.alt = ''; im.draggable = false; im.decoding = 'async'; pp.appendChild(im); return im; });
     var r = alea(23), J = PP.map(function () { return [r(), r(), r()]; });
     cur = { w: w, st: st, pp: pp, E: E, J: J, u: u, d: d, th: q1('.bz-fl path', w), fd: q1('.bz-fd', w), z: 1, W: 0, V: 0 };
-    [bouche, rang, descente, enfilee, lettres, ocre][BZ - 1](cur);
+    [bouche, rang, descente, enfilee, lettres, ocre, ocre, ocre][BZ - 1](cur);
     if (!raf) boucle();
   }
 
@@ -260,34 +262,48 @@
     };
   }
 
-  /* 6 L'ocre soufflée : comme sur une paroi, le pigment est soufflé autour du collier et garde sa place en réserve */
+  /* 6, 7, 8 L'ocre soufflée : comme sur une paroi, le pigment est soufflé autour du collier, qui garde sa place en réserve.
+     Le collier est une guirlande basse, d'un bord à l'autre ; trois écritures : 6 la phrase en grand dans le creux, 7 la phrase qui épouse la courbe, 8 le texte à gauche et le collier qui sort de la page. */
   function ocre(c) {
-    var G = null, hd = q1('.bz-h', c.w), cn = q1('canvas', c.w);
+    var G = null, hd = q1('.bz-h', c.w), cn = q1('canvas', c.w), M = +BZ, fl = q1('.bz-fl', c.w);
     function plan() {
-      var W = c.W, V = c.V, tel = W < 700, H = Math.round(tel ? V * .92 : Math.min(V * .96, W * .66)); c.st.style.height = H + 'px';
-      var cx = W / 2, ax = W * (tel ? .43 : .37), y0 = H * .04, dep = H * .78, n = 160, P = [], L = [0], i;
-      function pt(u) { var x = cx + ax * (2 * u - 1), v = 2 * u - 1; return [x, y0 + dep * (1 - Math.pow(Math.abs(v), 2.6))]; }
+      var W = c.W, V = c.V, tel = W < 700, cote = M === 8 && !tel, i;
+      var H = Math.round(tel ? V * (M === 7 ? .7 : .66) : M === 6 ? Math.min(V * .66, W * .42) : M === 7 ? Math.min(V * .64, W * .41) : Math.min(V * .47, W * .3)); c.st.style.height = H + 'px';
+      var xa = cote ? W * .41 : W * (tel ? .03 : .05), xb = cote ? W * 1.05 : W * (tel ? .97 : .95), y0 = H * (cote ? .1 : tel && M !== 7 ? .42 : M === 6 ? .1 : .07), dep = cote ? H * .56 : tel && M !== 7 ? H * .34 : H * (M === 7 ? .5 : .66), e = M === 6 ? 2.6 : 2.15, n = 200, P = [], L = [0];
+      function pt(u) { var v = 2 * u - 1; return [xa + (xb - xa) * u, y0 + dep * (1 - Math.pow(Math.abs(v), e))]; }
       for (i = 0; i <= n; i++) { P.push(pt(i / n)); if (i) L.push(L[i - 1] + Math.sqrt(Math.pow(P[i][0] - P[i - 1][0], 2) + Math.pow(P[i][1] - P[i - 1][1], 2))); }
-      var len = L[n], h = Math.min(len / (N + 3) / .6, H * .16), res = h * .62, dpr = Math.min(2, window.devicePixelRatio || 1) * c.z;
+      var len = L[n], h = Math.min(len / (N + 2) / .6, H * .2), res = h * .6, bas = M === 7 ? h * 2.35 : res, dpr = Math.min(2, window.devicePixelRatio || 1) * c.z;
       cn.width = Math.round(W * dpr); cn.height = Math.round(H * dpr); var g = cn.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
-      var r = alea(77), col = ['#8E3A1E', '#A2481F', '#7A2E18', '#B25A2A', '#96401C'], nd = tel ? 26000 : 70000, sp = W * (tel ? .075 : .05);
+      /* l'ocre : une poussière fine, dense au bord de la réserve, qui se perd en s'éloignant */
+      var r = alea(77), col = ['#8A3519', '#9C421C', '#7A2C15', '#A8501F', '#8F3A1A', '#6E2712'], nd = Math.round((tel ? 30000 : 95000) * (cote ? .75 : 1)), sp = Math.max(H * .085, W * .028);
       function ga() { return Math.sqrt(-2 * Math.log(r() + 1e-9)) * Math.cos(2 * Math.PI * r()); }
       for (i = 0; i < nd; i++) {
-        var j = 1 + Math.floor(r() * (n - 2)), fr = r(), a0 = P[j], b = P[j + 1], a = [a0[0] + (b[0] - a0[0]) * fr, a0[1] + (b[1] - a0[1]) * fr], tx = b[0] - a0[0], ty = b[1] - a0[1], tl = Math.sqrt(tx * tx + ty * ty) || 1, loin = r() < .1, d = (res + Math.abs(ga()) * sp * (loin ? 3.2 : 1)) * (r() < .5 ? -1 : 1), x = a[0] - ty / tl * d + ga() * sp * .25, y = a[1] + tx / tl * d + ga() * sp * .25;
-        if (a[1] < y0 + H * .05 && Math.abs(d) < res * 1.6) continue;
-        g.globalAlpha = (loin ? .28 : .34 + r() * .5) * Math.min(1, (y - 0) / (H * .08)); g.fillStyle = col[Math.floor(r() * col.length)]; g.beginPath(); g.arc(x, y, (loin ? .5 : .45) + r() * r() * 1.5, 0, 6.3); g.fill();
+        var j = Math.floor(r() * n), fr = r(), a0 = P[j], b = P[j + 1], ax = a0[0] + (b[0] - a0[0]) * fr, ay = a0[1] + (b[1] - a0[1]) * fr, tx = b[0] - a0[0], ty = b[1] - a0[1], tl = Math.sqrt(tx * tx + ty * ty) || 1;
+        var dessous = r() < .62, typ = r(), d = dessous ? bas + Math.abs(ga()) * sp * (typ < .4 ? .3 : typ < .92 ? 1 : 2.6) : -(res * .95 + Math.abs(ga()) * sp * (typ < .5 ? .16 : M === 6 ? .34 : .6));
+        var x = ax - ty / tl * d + ga() * sp * .12, y = ay + tx / tl * d + ga() * sp * .12, bord = Math.min(1, Math.min(x - (cote ? W * .36 : 0), W - x) / (W * .05) + (cote && x > W * .9 ? 1 : 0)); if (bord <= 0) continue;
+        g.globalAlpha = (.22 + r() * .55) * Math.min(1, Math.max(0, y) / (H * .06)) * Math.min(1, Math.max(0, H - y) / (H * .08)) * Math.min(1, bord); g.fillStyle = col[Math.floor(r() * col.length)]; g.beginPath(); g.arc(x, y, .32 + r() * r() * r() * 2.1, 0, 6.3); g.fill();
       }
-      q1('.bz-fl', c.w).setAttribute('viewBox', '0 0 ' + W.toFixed(0) + ' ' + H);
-      var S = [], sp2 = len / (N + 1), jj = 0; for (i = 0; i < N; i++) { var want = sp2 * (i + 1); while (jj < n && L[jj + 1] < want) jj++; var f = (want - L[jj]) / ((L[jj + 1] - L[jj]) || 1); S.push([P[jj][0] + (P[jj + 1][0] - P[jj][0]) * f, P[jj][1] + (P[jj + 1][1] - P[jj][1]) * f]); }
-      c.th.setAttribute('d', 'M' + P[0][0].toFixed(1) + ' -40L' + pl(P).slice(1) + 'L' + P[n][0].toFixed(1) + ' -40');
-      hd.style.top = (H * (tel ? .2 : .17)).toFixed(0) + 'px'; hd.style.width = (ax * (tel ? 1.5 : 1.25)).toFixed(0) + 'px';
-      G = { S: S, h: h, H: H }; c.w.style.setProperty('--b', (H / 100).toFixed(2) + 'px');
+      fl.setAttribute('viewBox', '0 0 ' + W.toFixed(0) + ' ' + H);
+      var S = [], sp2 = len / (N + 1), jj = 0; for (i = 0; i < N; i++) { var want = sp2 * (i + 1); while (jj < n - 1 && L[jj + 1] < want) jj++; var f = (want - L[jj]) / ((L[jj + 1] - L[jj]) || 1); S.push([P[jj][0] + (P[jj + 1][0] - P[jj][0]) * f, P[jj][1] + (P[jj + 1][1] - P[jj][1]) * f]); }
+      c.th.setAttribute('d', 'M' + (P[0][0] - W * .08).toFixed(1) + ' ' + (P[0][1] - H * .16).toFixed(1) + 'L' + pl(P).slice(1) + 'L' + (P[n][0] + W * .08).toFixed(1) + ' ' + (P[n][1] - H * .16).toFixed(1));
+      var old = q1('.bz-qc', fl); if (old) old.remove(); old = q1('defs', fl); if (old) old.remove();
+      if (M === 7) {
+        /* la phrase suit le collier, juste dessous, dans la même réserve */
+        var Q = [], off = h * 1.72; for (i = Math.round(n * .04); i <= n * .96; i++) { var p0 = P[Math.max(0, i - 1)], p1 = P[Math.min(n, i + 1)], ux = p1[0] - p0[0], uy = p1[1] - p0[1], ul = Math.sqrt(ux * ux + uy * uy) || 1; Q.push([P[i][0] - uy / ul * off, P[i][1] + ux / ul * off]); }
+        var fq = Math.min(W * (tel ? .05 : .0265), 36);
+        fl.insertAdjacentHTML('afterbegin', '<defs><path id="bzq" d="' + pl(Q) + '"/></defs>'); fl.insertAdjacentHTML('beforeend', '<text class="bz-qc" font-size="' + fq.toFixed(1) + '"><textPath href="#bzq" startOffset="50%" text-anchor="middle">' + esc(c.d.q) + '</textPath></text>');
+        var te = q1('.bz-qc', fl), tp = q1('textPath', te), ql = len * .9, wl = tp.getComputedTextLength ? tp.getComputedTextLength() : 0; if (wl > ql) te.setAttribute('font-size', (fq * ql / wl).toFixed(1));
+      }
+      c.w.style.setProperty('--b', (H / 100).toFixed(2) + 'px');
+      if (cote) { hd.style.width = (W * .3).toFixed(0) + 'px'; hd.style.left = (W * .075).toFixed(0) + 'px'; hd.style.top = '50%'; }
+      else { hd.style.left = '50%'; hd.style.width = (W * (tel ? .86 : M === 7 ? .5 : .52)).toFixed(0) + 'px'; hd.style.top = tel && M !== 7 ? (H * .04).toFixed(0) + 'px' : (M === 7 ? y0 + dep * .1 : H * .035).toFixed(0) + 'px'; }
+      G = { S: S, h: h, H: H };
     }
     c.f = function (t) {
       if (cadre(c) || !G) plan();
-      var V = c.V, top = c.st.getBoundingClientRect().top / c.z, k = ease((V - top) / (V * .85));
+      var V = c.V, top = c.st.getBoundingClientRect().top / c.z, k = ease((V - top) / (V * .7));
       c.w.style.setProperty('--k', k.toFixed(3));
-      for (var i = 0; i < N; i++) { var s = G.S[i], bal = calme ? 0 : Math.sin(t / 1700 + i * .9) * 2.2, h = G.h * PP[i][1] / 480, p = pendu(i, s[0], s[1], h, bal + (i - (N - 1) / 2) * -1.1); pose(c.E[i], p[0], p[1], h, p[2], 1, i % 2 ? 3 : 2); }
+      for (var i = 0; i < N; i++) { var s = G.S[i], bal = calme ? 0 : Math.sin(t / 1700 + i * .9) * 2, h = G.h * PP[i][1] / 480, p = pendu(i, s[0], s[1], h, bal + (i - (N - 1) / 2) * -.7); pose(c.E[i], p[0], p[1], h, p[2], 1, i % 2 ? 3 : 2); }
     };
   }
 
