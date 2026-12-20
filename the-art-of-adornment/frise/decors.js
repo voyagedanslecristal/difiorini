@@ -10,6 +10,7 @@
 (function () {
   'use strict';
   var m = /[?&]decor=(\d)/.exec(location.search), V = m ? +m[1] : 0; if (!V) return;
+  if (V === 4) return chassis();
   var N = ['prehistoire', 'antiquite', 'moyenage', 'renaissance', 'grandsiecle', 'lumieres', 'xixe', 'artdeco', 'trente', 'present'];
   function src(k, s) { return 'd/' + N[k] + (s ? '-' + s : '') + (k > 6 ? '.png' : '.webp'); }
   function cla(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
@@ -73,4 +74,60 @@
     });
   }
   requestAnimationFrame(frame);
+
+  /* 4 · Les châssis découpés : chaque époque a ses éléments de décor peints, détourés un à un dans des aquarelles du Met
+     (domaine public), posés sur des plans différents. Quand l'époque arrive, ils sortent des coulisses, de gauche et de droite,
+     le plus lointain d'abord ; quand elle s'achève, ils y repartent pendant que les suivants entrent. */
+  function chassis() {
+    // f: fichier, s: côté, p: plan (0 devant), h: hauteur (part de la scène), o: part de la largeur cachée en coulisse, b: pied (part de la hauteur)
+    var C = {
+      1: [{ f: 'antiquite-l2', s: 'l', p: 2, h: .44, o: .30, b: .80 }, { f: 'antiquite-l1', s: 'l', p: 0, h: .96, o: .06, b: .95 },
+          { f: 'antiquite-r1', s: 'r', p: 0, h: .92, o: .02, b: .93 }],
+      2: [{ f: 'moyenage-l2', s: 'l', p: 2, h: .34, o: .02, b: .70 }, { f: 'moyenage-l1', s: 'l', p: 0, h: 1.04, o: .12, b: .97 },
+          { f: 'moyenage-r1', s: 'r', p: 0, h: 1.04, o: .14, b: .97 }],
+      5: [{ f: 'lumieres-l1', s: 'l', p: 0, h: .94, o: .10, b: .93 }, { f: 'lumieres-r2', s: 'r', p: 1, h: .66, o: .22, b: .86 }]
+    };
+    var st0 = document.createElement('style');
+    st0.textContent = '.zdec4{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}' +
+      '.zdec4 img{position:absolute;left:0;top:0;display:block;will-change:transform,opacity;opacity:0;transform-origin:50% 100%;user-select:none}' +
+      '.zdec4 img.p0{filter:drop-shadow(14px 10px 14px rgba(70,52,30,.16))}.zdec4 img.p1{filter:drop-shadow(9px 7px 10px rgba(70,52,30,.12))}';
+    document.head.appendChild(st0);
+    var box = null, L = [];
+    function build(S) {
+      box = document.createElement('div'); box.className = 'zdec4';
+      S.insertBefore(box, S.querySelector('.zly') || null);
+      Object.keys(C).forEach(function (k) {
+        C[k].forEach(function (c) {
+          var im = new Image(); im.decoding = 'async'; im.alt = ''; im.className = 'p' + c.p; im.src = 'd/f-' + c.f + '.webp';
+          im.style.zIndex = 5 - c.p; box.appendChild(im); L.push({ k: +k, c: c, el: im });
+        });
+      });
+    }
+    function frame() {
+      requestAnimationFrame(frame);
+      var st = window.__zst && window.__zst(); if (!st || !st.on || !st.s || !st.k || !st.k.length) return;
+      if (!box) build(st.s);
+      var W = st.s.clientWidth, H = st.s.clientHeight, z = st.z, K = st.k;
+      L.forEach(function (q) {
+        var c = q.c, el = q.el, k = q.k; if (!el.naturalWidth || !K[k]) { el.style.opacity = 0; return; }
+        var a = K[k].z, b = k < K.length - 1 ? K[k + 1].z : a + 30, x = z - a, len = Math.max(.6, b - a),
+          dl = c.p * .12,                                   // le plus lointain entre d'abord
+          pin = sm(-.75 + (2 - c.p) * .1, .3 + (2 - c.p) * .1, x), pout = sm(len - 1.0 + dl, len - .35 + dl, x);
+        if (pin < .001 || pout > .999) { el.style.opacity = 0; return; }
+        var h = Math.min(H * c.h, H * (c.b - (c.s === 'r' ? .17 : .12))), w = h * el.naturalWidth / el.naturalHeight, cap = W * (c.p ? .27 : .24) / (1 - c.o);
+        if (w > cap) { h *= cap / w; w = cap; }
+        var vis = w * (1 - c.o), run = vis + 60 + c.p * 20,
+          drift = (c.p === 0 ? 26 : c.p === 1 ? 12 : 5) * cla(x / len),      // parallaxe : les plans de devant s'écartent davantage
+          e = 1 - pin, e2 = e * e * (3 - 2 * e) * .15 + e * .85,
+          off = e2 * run + pout * pout * run * 1.1 + drift,
+          sc = 1 + .05 * (2 - c.p) * cla(x / len),
+          X = c.s === 'l' ? -w * c.o - off : W - vis + off, Y = H * c.b - h;
+        el.style.width = w.toFixed(1) + 'px'; el.style.height = h.toFixed(1) + 'px';
+        el.style.transformOrigin = (c.s === 'l' ? '0%' : '100%') + ' 100%';
+        el.style.transform = 'translate3d(' + X.toFixed(1) + 'px,' + Y.toFixed(1) + 'px,0) scale(' + sc.toFixed(4) + ')';
+        el.style.opacity = Math.min(1, pin * 2.2) * (1 - pout * pout) + '';
+      });
+    }
+    requestAnimationFrame(frame);
+  }
 })();
