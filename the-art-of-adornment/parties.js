@@ -6,7 +6,7 @@
    Styles : parties.css. Rien ne change sans ?pt=. */
 (function () {
   var PA = (location.search.match(/[?&]pt=([1-4])/) || [])[1] || ''; if (!PA) return;
-  var H = document.documentElement; H.classList.add('pa', 'pa' + PA);
+  var H = document.documentElement; H.classList.add('gp', 'gp' + PA);
   var LIN = [239, 229, 211], INK = [38, 34, 30];
   /* pierre de chaque partie : [mur (salles), lumière (pierre), velours (écrin)] */
   var P = {
@@ -31,7 +31,7 @@
   }
 
   /* une couche fixe derrière la page */
-  var fond = document.createElement('div'); fond.className = 'pa-fond'; fond.setAttribute('aria-hidden', 'true');
+  var fond = document.createElement('div'); fond.className = 'gp-fond'; fond.setAttribute('aria-hidden', 'true');
   document.body.insertBefore(fond, document.body.firstChild);
 
   /* poids de chaque partie au centre de l'écran (fondu sur ~0,45 écran autour des seuils) */
@@ -44,14 +44,14 @@
   /* ?pt=1 les salles */
   function salles() {
     var w = poids(), bg = LIN, s = 0; parts.forEach(function (p, i) { if (w[i] > 0 && P[p.k]) { bg = mix(bg, P[p.k].mur, w[i]); s = Math.max(s, w[i]); } });
-    fond.style.background = rgb(bg); H.style.setProperty('--pa-fg', rgb(mix(INK, [236, 226, 206], ease((s - 0.25) / 0.5))));
-    H.style.setProperty('--pa-s', s.toFixed(3)); H.classList.toggle('pa-nuit', s > 0.5);
+    fond.style.background = rgb(bg); H.style.setProperty('--gp-fg', rgb(mix(INK, [236, 226, 206], ease((s - 0.25) / 0.5))));
+    H.style.setProperty('--gp-s', s.toFixed(3)); H.classList.toggle('gp-nuit', s > 0.5);
   }
 
   /* ?pt=2 la lumière de la pierre : caustiques (WebGL), teintes de la pierre, un peu de feu (dispersion) */
   var gl, prog, cv, t0 = performance.now(), uT, uC, uR, vis = 0, tint = [1, 1, 1];
   function lumiere() {
-    cv = document.createElement('canvas'); cv.className = 'pa-cv'; fond.appendChild(cv);
+    cv = document.createElement('canvas'); cv.className = 'gp-cv'; fond.appendChild(cv);
     gl = cv.getContext('webgl', { premultipliedAlpha: false, alpha: true }); if (!gl) return;
     var vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
     var fs = 'precision mediump float;uniform float t;uniform vec3 col;uniform vec2 res;' +
@@ -74,10 +74,10 @@
       var w = parts.map(function (p) { if (!p.rk) return 0; var b = p.rk.getBoundingClientRect(), m = (b.top + b.height / 2) / innerHeight - 0.5; return ease(1 - Math.abs(m) / 0.75); }), s = 0, c = [0, 0, 0], n = 0; parts.forEach(function (p, i) { if (w[i] > 0 && P[p.k]) { s = Math.max(s, w[i]); var l = P[p.k].lu; c = [c[0] + l[0] * w[i], c[1] + l[1] * w[i], c[2] + l[2] * w[i]]; n += w[i]; } });
       if (n) tint = c.map(function (x) { return x / n / 255; });
       cv.style.opacity = (s * 0.6).toFixed(3);
-      if (s > 0.01) { var tt = (window.PA_T != null ? window.PA_T : (performance.now() - t0) / 1000); gl.uniform1f(uT, tt); gl.uniform3f(uC, tint[0], tint[1], tint[2]); gl.uniform2f(uR, cv.width, cv.height); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
-      if (!window.PA_STOP) requestAnimationFrame(pas);
+      if (s > 0.01) { var tt = (window.GP_T != null ? window.GP_T : (performance.now() - t0) / 1000); gl.uniform1f(uT, tt); gl.uniform3f(uC, tint[0], tint[1], tint[2]); gl.uniform2f(uR, cv.width, cv.height); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
+      if (!window.GP_STOP) requestAnimationFrame(pas);
     }
-    window.PA_PAS = pas; requestAnimationFrame(pas);
+    window.GP_PAS = pas; requestAnimationFrame(pas);
   }
 
   /* ?pt=3 le projecteur : un voile fixe au-dessus de la page, ouvert sur le titre qui arrive */
@@ -88,16 +88,16 @@
       /* la nuit tombe quand le titre entre par le bas, la plus profonde quand il est aux deux tiers, la lumière revient quand il monte au tiers */
       var u = (cy - vh * 0.30) / (vh * 0.75), d = u < 0 ? 0 : u > 1 ? 0 : Math.sin(Math.PI * Math.pow(u, 0.8)); if (d > best) { best = d; X = (b.left + b.width / 2) / innerWidth * 100; Y = cy / vh * 100; R = Math.max(18, 62 - 44 * d); } });
     voile.style.setProperty('--x', X.toFixed(1) + '%'); voile.style.setProperty('--y', Y.toFixed(1) + '%'); voile.style.setProperty('--r', R.toFixed(1) + 'vw');
-    voile.style.opacity = (best * 0.94).toFixed(3); H.style.setProperty('--pa-s', best.toFixed(3));
+    voile.style.opacity = (best * 0.94).toFixed(3); H.style.setProperty('--gp-s', best.toFixed(3));
   }
 
   /* ?pt=4 l'écrin : deux battants de velours sur le grand titre, qui s'écartent en défilant */
   function ecrins() {
-    parts.forEach(function (p) { var rk = p.rk; if (!rk || rk.querySelector('.pa-ec') || !P[p.k]) return; var hd = rk.querySelector('.n-hd'); if (!hd) return;
-      var v = P[p.k].ve, e = document.createElement('div'); e.className = 'pa-ec'; e.setAttribute('aria-hidden', 'true');
+    parts.forEach(function (p) { var rk = p.rk; if (!rk || rk.querySelector('.gp-ec') || !P[p.k]) return; var hd = rk.querySelector('.n-hd'); if (!hd) return;
+      var v = P[p.k].ve, e = document.createElement('div'); e.className = 'gp-ec'; e.setAttribute('aria-hidden', 'true');
       e.style.setProperty('--ve', rgb(v)); e.style.setProperty('--ve2', rgb(mix(v, [0, 0, 0], 0.55))); e.style.setProperty('--ve3', rgb(mix(v, [255, 230, 190], 0.22)));
       e.innerHTML = '<i class="h"></i><i class="b"></i>'; rk.appendChild(e); });
-    var vh = innerHeight; parts.forEach(function (p) { var e = p.rk && p.rk.querySelector('.pa-ec'), mj = p.rk && p.rk.querySelector('.mj'); if (!e || !mj) return;
+    var vh = innerHeight; parts.forEach(function (p) { var e = p.rk && p.rk.querySelector('.gp-ec'), mj = p.rk && p.rk.querySelector('.mj'); if (!e || !mj) return;
       var rb = p.rk.getBoundingClientRect(), b = mj.getBoundingClientRect(); e.style.top = (b.top - rb.top - b.height * 0.08) + 'px'; e.style.height = (b.height * 1.16) + 'px';
       var o = ease((vh * 0.92 - (b.top + b.height / 2)) / (vh * 0.42)); e.style.setProperty('--o', o.toFixed(3)); });
   }
@@ -106,8 +106,8 @@
   function tout() { tk = 0; mesure(); if (PA === '1') salles(); else if (PA === '3') projecteur(); else if (PA === '4') ecrins(); }
   function demande() { if (!tk) tk = requestAnimationFrame(tout); }
   if (PA === '2') lumiere();
-  if (PA === '3') { voile = document.createElement('div'); voile.className = 'pa-voile'; voile.setAttribute('aria-hidden', 'true'); document.body.appendChild(voile); }
+  if (PA === '3') { voile = document.createElement('div'); voile.className = 'gp-voile'; voile.setAttribute('aria-hidden', 'true'); document.body.appendChild(voile); }
   addEventListener('scroll', demande, { passive: true }); addEventListener('resize', demande);
   new MutationObserver(demande).observe(document.body, { childList: true, subtree: true });
-  setInterval(demande, 1500); window.PA_TOUT = tout; demande();
+  setInterval(demande, 1500); window.GP_TOUT = tout; demande();
 })();
