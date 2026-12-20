@@ -468,3 +468,59 @@ html.up-lg nav.tb.sc .tt-a{display:none}
   html.up-lg nav.tb .tt-a{font-size:clamp(7px,1.55vw,9.5px);letter-spacing:.2em;margin-top:9px;line-height:1.8}
 }
 html.up-lg nav.tb .tt-a span,html.up-lg nav.tb .tt-a i{color:inherit!important}
+/* Menu, idées nouvelles (20 décembre 2026) : ?mn=6 les pendentifs, ?mn=7 la vitrine, ?mn=8 la constellation */
+@media (min-width:901px){
+  html.up-mn6 .lc-fe,html.up-mn7 .lc-fe,html.up-mn8 .lc-fe{height:calc(100vh - var(--ft,200px));overflow:hidden;clip-path:none;transition:opacity .5s,visibility 0s .5s}
+  html.up-mn6 .lc-fe.on,html.up-mn7 .lc-fe.on,html.up-mn8 .lc-fe.on{clip-path:none;transition:opacity .5s}
+  html.up-mn6 .lc-fe .fi,html.up-mn7 .lc-fe .fi,html.up-mn8 .lc-fe .fi{position:relative;height:100%;box-sizing:border-box}
+  html.up-mn6 .lc-fe b,html.up-mn7 .lc-fe b,html.up-mn8 .lc-fe b{min-height:0}
+
+  /* 6 · les pendentifs : pas de panneau, un voile ; chaque œuvre pend à la ligne du menu par un fil d'or et se balance en arrivant */
+  html.up-mn6 .lc-fe{background:radial-gradient(ellipse 70% 80% at 50% 36%,#FFFBF0 0,#EADFCB 72%)}
+  html.up-mn6.ovh nav.tb.ov .lc-fe{background:radial-gradient(ellipse 70% 80% at 50% 36%,#35281B 0,#17110C 72%)}
+  html.up-mn6 .lc-fe .fi{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 calc(40*var(--u));padding:0 calc(70*var(--u));align-items:start}
+  html.up-mn6 .lc-fe .fi button[data-v]{position:relative;padding-top:var(--fil);transform-origin:50% 0;animation:up-pend 2.6s cubic-bezier(.3,.1,.3,1) both}
+  html.up-mn6 .lc-fe .fi button[data-v]:nth-of-type(2){--fil:calc(70*var(--u));--a:5deg}
+  html.up-mn6 .lc-fe .fi button[data-v]:nth-of-type(3){--fil:calc(150*var(--u));--a:-4deg;animation-delay:.12s}
+  html.up-mn6 .lc-fe .fi button[data-v]:nth-of-type(4){--fil:calc(104*var(--u));--a:3.4deg;animation-delay:.22s}
+  html.up-mn6 .lc-fe .fi button[data-v]::before{content:'';position:absolute;left:50%;top:0;height:var(--fil);border-left:.5px solid #B4925A}
+  html.up-mn6 .lc-fe .fi button[data-v]::after{content:'';position:absolute;left:50%;top:var(--fil);width:calc(7*var(--u));height:calc(7*var(--u));margin:calc(-4*var(--u)) 0 0 calc(-3.5*var(--u));border:.5px solid #B4925A;border-radius:50%}
+  html.up-mn6 .lc-fe img{height:min(calc(100vh - var(--ft,200px) - 330*var(--u)),calc(250*var(--u)));margin:calc(4*var(--u)) 0 calc(34*var(--u))}
+  html.up-mn6 .lc-fe b{font-size:calc(21*var(--u));line-height:1.22}
+  html.up-mn6 .lc-fe .fi button[data-v]:hover{animation:up-pend2 1.8s ease-in-out both}
+  html.up-mn6 body nav.tb.tb.tb.tb .lc-fe .fp{position:absolute;left:0;right:0;bottom:calc(36*var(--u));text-align:center;font-size:calc(19*var(--u));animation:up-ph 1.4s .7s ease both}
+  html.up-mn6.ovh body nav.tb.tb.tb.tb.ov .lc-fe button{color:#F4ECDD!important}
+  html.up-mn6.ovh body nav.tb.tb.tb.tb.ov .lc-fe .fp{color:#D9C59C!important}
+  html.up-mn6.ovh nav.tb.ov .lc-fe img{mix-blend-mode:normal!important}
+
+  /* 7 · la vitrine : un sommaire fin à gauche, une seule œuvre à la fois, très grande, à droite */
+  html.up-mn7 .lc-fe{background:radial-gradient(ellipse 46% 62% at 68% 50%,#FFFBF0 0,rgba(255,251,240,.55) 50%,rgba(255,251,240,0) 100%),linear-gradient(#EEE4D3,#E7DAC5)}
+  html.up-mn7 .lc-fe .fi{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:0;padding:0 0 calc(30*var(--u));counter-reset:es}
+  html.up-mn7 body nav.tb.tb.tb.tb .lc-fe .fp{font-size:calc(21*var(--u));color:#9C7C46!important;margin-bottom:calc(34*var(--u));width:calc(470*var(--u));text-align:left;align-self:flex-start}
+  html.up-mn7 .lc-fe .fi button[data-v]{counter-increment:es;width:calc(470*var(--u));text-align:left;padding:calc(22*var(--u)) 0;border-top:.5px solid rgba(38,34,30,.3);display:flex;align-items:baseline;gap:calc(22*var(--u));animation:up-li 1s cubic-bezier(.2,.7,.2,1) both}
+  html.up-mn7 .lc-fe .fi button[data-v]:nth-of-type(3){animation-delay:.08s}
+  html.up-mn7 .lc-fe .fi button[data-v]:nth-of-type(4){animation-delay:.16s;border-bottom:.5px solid rgba(38,34,30,.3)}
+  html.up-mn7 .lc-fe .fi button[data-v]::before{content:counter(es,upper-roman);font:400 calc(11*var(--u))/1 var(--o);letter-spacing:.2em;color:#9C7C46;width:calc(26*var(--u));flex:none}
+  html.up-mn7 .lc-fe b{font-size:calc(30*var(--u));line-height:1.14;text-wrap:balance}
+  html.up-mn7 .lc-fe img{position:absolute;left:calc(560*var(--u));right:0;top:50%;width:calc(100% - 560*var(--u));height:min(calc(100vh - var(--ft,200px) - 90*var(--u)),calc(540*var(--u)));margin:0;translate:calc(30*var(--u)) -50%;rotate:2deg;scale:.94;opacity:0;transition:opacity .7s,translate 1s cubic-bezier(.2,.7,.2,1),rotate 1s cubic-bezier(.2,.7,.2,1),scale 1s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+  html.up-mn7 .lc-fe .fi button[data-v]:hover img,html.up-mn7 .lc-fe .fi:not(:has(button[data-v]:hover)) button[data-v]:nth-of-type(2) img{opacity:1;translate:0 -50%;rotate:0deg;scale:1}
+
+  /* 8 · la constellation : les trois essais reliés par un fil d'or qui se trace, comme dans l'Atlas */
+  html.up-mn8 .lc-fe{background:radial-gradient(ellipse 70% 80% at 50% 40%,#FFFBF0 0,rgba(255,251,240,.5) 50%,rgba(255,251,240,0) 100%),linear-gradient(#EEE4D3,#E7DAC5)}
+  html.up-mn8 .lc-fe .fi{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:0;align-items:start}
+  html.up-mn8 .lc-fe .up-ct{position:absolute;left:calc((100% - 100vw)/2);top:0;width:100vw;height:100%;pointer-events:none;overflow:visible}
+  html.up-mn8 .lc-fe .up-ct path{fill:none;stroke:#B4925A;stroke-width:.6;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;animation:up-trace 2.2s .15s cubic-bezier(.4,.1,.3,1) forwards}
+  html.up-mn8 .lc-fe .up-ct circle{fill:#B4925A;animation:up-ph 1s both}
+  html.up-mn8 .lc-fe .fi button[data-v]{position:relative;margin-top:var(--y);animation:up-ast 1.2s cubic-bezier(.2,.7,.2,1) both}
+  html.up-mn8 .lc-fe .fi button[data-v]:nth-of-type(2){--y:38%;animation-delay:.2s}
+  html.up-mn8 .lc-fe .fi button[data-v]:nth-of-type(3){--y:8%;animation-delay:.7s}
+  html.up-mn8 .lc-fe .fi button[data-v]:nth-of-type(4){--y:26%;animation-delay:1.2s}
+  html.up-mn8 .lc-fe img{height:min(calc((100vh - var(--ft,200px))*.42),calc(240*var(--u)));margin:0 0 calc(18*var(--u))}
+  html.up-mn8 .lc-fe b{font-size:calc(21*var(--u));line-height:1.22}
+  html.up-mn8 body nav.tb.tb.tb.tb .lc-fe .fp{position:absolute;right:0;bottom:calc(36*var(--u));text-align:right;font-size:calc(19*var(--u));animation:up-ph 1.4s 1.5s ease both}
+}
+@keyframes up-pend{0%{opacity:0;rotate:var(--a);translate:0 calc(-40*var(--u))}18%{opacity:1;translate:0 0}40%{rotate:calc(var(--a)*-.55)}62%{rotate:calc(var(--a)*.28)}82%{rotate:calc(var(--a)*-.1)}100%{rotate:0deg}}
+@keyframes up-pend2{0%{rotate:0deg}25%{rotate:1.8deg}60%{rotate:-1.1deg}100%{rotate:0deg}}
+@keyframes up-li{from{opacity:0;margin-left:calc(-24*var(--u))}}
+@keyframes up-trace{to{stroke-dashoffset:0}}
+@keyframes up-ast{from{opacity:0;scale:.9}}
