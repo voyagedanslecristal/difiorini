@@ -1369,3 +1369,6 @@ html{--trh:var(--mp-h,46px)!important}
 #host .tg > .mp-era.v19 .ea svg{width:24px}
 @media (max-width:1180px){#host .tg > .mp-era.v19 .yr{font-size:23px;margin-top:-3px}#host .tg > .mp-era.v19 .en{font-size:15.5px}#host .tg > .mp-era.v19 .ew{gap:0 8px}}
 @media (max-width:700px){#host .tg > .mp-rule.v19 .yb:nth-of-type(odd):not(.end){top:-1px}#host .tg > .mp-rule.v19 .er b{font-size:10.5px;top:15px;white-space:normal;line-height:1.05}#host .tg > .mp-rule.v19 .yb{font-size:10.5px}#host .tg > .mp-rule.v19 .yb.end{display:none}}
+/* 311 · l'objet au survol de la ligne du temps */
+#host .tg > .mp-rule.v19 .tip{text-align:center}
+#host .tg > .mp-rule.v19 .tip img.ob{display:block;margin:0 auto 6px;max-width:96px;max-height:84px;width:auto;height:auto;filter:drop-shadow(0 5px 7px rgba(38,34,30,.2))}
