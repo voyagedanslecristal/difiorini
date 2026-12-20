@@ -28,7 +28,7 @@ html.gp2 .nv .n-rk[data-foc="0"] .mj i.f0,html.gp2 .nv .n-rk[data-foc="1"] .mj i
 
 /* ───────── 3. le dessin d'atelier : un tracé au compas derrière chaque grand titre ───────── */
 html.gp3 .nv .n-rk{position:relative}
-html.gp3 .pv-ct > .pv-rs{margin-top:150px}
+html.gp3 .pv-ct > .pv-rs{padding-top:150px!important}
 html.gp3 .gp-de{position:absolute;left:50%;top:calc(118*var(--u));width:calc(840*var(--u));height:calc(672*var(--u));translate:-50% -50%;z-index:1;pointer-events:none;overflow:visible}
 html.gp3 .gp-de g{transform-box:view-box;transform-origin:50% 50%}
 html.gp3 .gp-de path{fill:none;stroke:rgb(168,138,88);stroke-width:.8px;vector-effect:non-scaling-stroke;stroke-linecap:round;opacity:.62;
@@ -62,3 +62,21 @@ html.gp9 .gp-b::before{content:"";position:absolute;left:38px;top:36px;bottom:36
 html.gp9 .gp-b span{position:sticky;top:0;height:100vh;width:110px;display:flex;align-items:center;justify-content:center;padding-left:24px}
 html.gp9 .gp-b i{writing-mode:vertical-rl;rotate:180deg;font:400 34px/1 'Libre Caslon Display','EB Garamond',serif;font-style:normal;letter-spacing:.04em;white-space:nowrap;color:rgb(168,138,88)}
 @media (max-width:900px){html.gp9 .gp-lay{display:none}}
+
+/* ───────── troisième série ───────── */
+/* a. le linteau */
+html.gpa .gp-lt{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+html.gpa .gp-lt div{position:absolute;display:none;justify-content:space-between;font:400 100px/1 'Libre Caslon Display','EB Garamond',serif;color:rgb(208,187,150);white-space:nowrap}
+html.gpa .gp-lt i{font-style:normal}
+/* b. le croisement des parties */
+html.gpb body{overflow-x:clip}
+html.gpb .nv .n-rk .mj{transform:translateX(calc(var(--gp-x,0)*1vw))}
+html.gpb .nv .n-rk .ca .es{transform:translateX(calc(var(--gp-x,0)*-.55vw))}
+html.gpb .nv .n-rk .ca .es:nth-child(2){transform:translateX(calc(var(--gp-x,0)*-.85vw))}
+html.gpb .nv .n-rk .ca .es:nth-child(3){transform:translateX(calc(var(--gp-x,0)*-1.15vw))}
+/* c. le seuil */
+@media (min-width:761px){
+  html.gpc .pv-ct > .pv-rs{padding-top:clamp(170px,32vh,300px)!important}
+  html.gpc .nv.nv .n-hd .m-ph{display:block;position:absolute;left:0;right:0;top:calc(-150*var(--u));margin:0;text-align:center;font:italic 400 calc(40*var(--u))/1.2 'EB Garamond',serif;color:var(--ink,#26221E);z-index:3}
+  html.gpc .nv.nv .n-rk{position:relative}
+}

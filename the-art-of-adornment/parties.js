@@ -10,9 +10,13 @@
    ?pt=7 l'éveil (les œuvres sont en gris, celles de la partie où l'on entre prennent leurs couleurs)
    ?pt=8 les deux lins (une partie sur deux sur un Lin un peu plus soutenu, d'un bord à l'autre)
    ?pt=9 la marge (le nom de la partie accompagne la lecture, vertical, dans la marge)
+   Troisième série, à partir du croisement et des grands titres :
+   ?pt=a le linteau (le grand titre reste en haut de l'écran pendant toute sa partie, tout passe devant lui, le titre suivant le pousse)
+   ?pt=b le croisement des parties (le titre entre d'un côté, ses œuvres de l'autre, ils se rejoignent ; un côté sur deux)
+   ?pt=c le seuil (un grand silence de Lin, puis la phrase de la partie, puis le titre)
    Styles : parties.css. */
 (function () {
-  var M = (location.search.match(/[?&]pt=([1-9])/) || [])[1] || ''; if (!M) return;
+  var M = (location.search.match(/[?&]pt=([1-9a-c])/) || [])[1] || ''; if (!M) return;
   var H = document.documentElement; H.classList.add('gp', 'gp' + M);
   var NS = 'http://www.w3.org/2000/svg', PI = Math.PI;
   function $(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
@@ -293,10 +297,31 @@
     });
   }
 
+  /* ───────── troisième série ───────── */
+  var lt = [], PIN = 58;
+  function linteau() {
+    lay = document.createElement('div'); lay.className = 'gp-lt'; lay.setAttribute('aria-hidden', 'true'); document.body.insertBefore(lay, document.body.firstChild);
+    Z.forEach(function (p) { var mj = p.el.querySelector('.mj'); if (!mj) { lt.push(null); return; } var c = document.createElement('div'); c.innerHTML = mj.innerHTML; lay.appendChild(c); lt.push({ c: c, mj: mj }); });
+  }
+  function pasLinteau() {
+    Z.forEach(function (p, i) { var l = lt[i]; if (!l) return; var b = l.mj.getBoundingClientRect(), fin = p.y1 - scrollY - b.height - 50;
+      var pris = b.top <= PIN && fin > -b.height - 40;
+      l.mj.style.visibility = pris ? 'hidden' : ''; l.c.style.display = pris ? 'flex' : 'none'; if (!pris) return;
+      var y = Math.min(PIN, fin), q = cl((PIN - b.top) / 260);
+      l.c.style.left = b.left + 'px'; l.c.style.width = b.width + 'px'; l.c.style.fontSize = b.height + 'px'; l.c.style.top = y + 'px'; l.c.style.opacity = (1 - 0.5 * q).toFixed(3); });
+  }
+  function pasCroisement() {
+    $('.pv-ct > .pv-rs .n-rk').forEach(function (rk, i) {
+      var b = rk.getBoundingClientRect(); if (b.bottom < -400 || b.top > innerHeight + 500) return;
+      var a = ease((innerHeight * 1.02 - b.top) / (innerHeight * 0.78)), d = i % 2 ? -1 : 1;
+      rk.style.setProperty('--gp-x', ((1 - a) * 78 * d).toFixed(3));
+    });
+  }
+
   /* ───────── boucle ───────── */
   var pret = false;
   function pas() {
-    if (pret) { if (M === '1') pasFenetres(); else if (M === '2') pasMetiers(); else if (M === '3') pasDessin(); else if (M === '4') pasHorizon(); else if (M === '5' || M === '7') pasRubriques(); }
+    if (pret) { if (M === '1') pasFenetres(); else if (M === '2') pasMetiers(); else if (M === '3') pasDessin(); else if (M === '4') pasHorizon(); else if (M === '5' || M === '7') pasRubriques(); else if (M === 'a') pasLinteau(); else if (M === 'b') pasCroisement(); }
     if (!window.GP_STOP) requestAnimationFrame(pas);
   }
   function depart() {
@@ -306,6 +331,7 @@
     if (M === '2') { metiers(); titres = $('.pv-ct > .pv-rs .n-rk'); }
     if (M === '3') dessin();
     if (M === '4') horizon();
+    if (M === 'a') linteau();
     if (M === '6' || M === '8' || M === '9') { couche(); poseBandes(); setInterval(poseBandes, 1600); }
     pret = true; window.GP_PAS = pas; pas();
     setInterval(mesure, 1500); addEventListener('resize', mesure);
