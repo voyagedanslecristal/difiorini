@@ -1,0 +1,63 @@
+/* The Art of Adornment · « À quoi sert un bijou ? », quatre mises en scène à essayer (?pa=1 à 4). Script : parure.js. Après une-plus.css. */
+.nv.nv .phr.pa-on{padding:calc(40*var(--u)) 0 calc(56*var(--u))!important;background-image:none!important}
+.nv .phr.pa-on>button{display:none!important}
+.nv .pa{position:relative;cursor:pointer;color:var(--ink);--or:#9C7C46;outline:0}
+.nv .pa-st{position:relative;width:min(1200px,94vw);margin:0 auto}
+.nv .pa svg{display:block;width:100%;height:auto;overflow:visible}
+.nv .pa text{font-family:var(--cd);fill:var(--ink)}
+.nv .pa-t{display:block;font:400 clamp(30px,3.3vw,48px)/1.06 var(--cd);letter-spacing:-.005em;text-align:center;color:var(--ink)}
+.nv .pa-ks,.nv .pa-cr,.nv .pa-li{font:500 11px/1.4 var(--o);letter-spacing:.24em;text-transform:uppercase;color:var(--dim);text-align:center;margin:0}
+.nv .pa-cr{letter-spacing:.14em;font-size:10px;opacity:.8}
+.nv .pa-im{filter:drop-shadow(0 18px 16px rgba(84,58,22,.28)) drop-shadow(0 3px 3px rgba(84,58,22,.2))}
+.nv .pa-pe{fill:#C9A86A;stroke:#8A6A34;stroke-width:.8}
+.nv .pa .pa-q{font:italic 400 27px var(--g);fill:var(--ink)}
+.nv .pa:hover .pa-im{filter:drop-shadow(0 22px 18px rgba(84,58,22,.32)) drop-shadow(0 3px 3px rgba(84,58,22,.2)) brightness(1.03)}
+
+/* 1 Kosmos : orbites d'or, à l'avant et à l'arrière du collier */
+.nv .pa1 .pa-st{background:radial-gradient(closest-side ellipse at 50% 60%,rgba(252,240,214,.75),transparent)}
+.nv .pa1 .pa-ks{position:absolute;left:0;right:0;top:-6px;color:var(--or)}
+.nv .pa1 .pa-h{position:absolute;left:0;right:0;top:9%}
+.nv .pa1 .pa-cr{margin-top:10px}
+.nv .pa1 .pa-ob{fill:none;stroke:var(--or);stroke-width:1;opacity:.75}
+.nv .pa1 .pa-bk .pa-ob{opacity:.42}
+
+/* 2 Les rangs : la page prend le relais du collier */
+.nv .pa2 .pa-st{background:radial-gradient(closest-side ellipse at 50% 20%,rgba(252,240,214,.7),transparent)}
+.nv .pa2 .pa-h{position:absolute;left:0;right:0;top:2px}
+.nv .pa2 .pa-h .pa-t{font-size:clamp(24px,2.2vw,32px)}
+.nv .pa2 svg{-webkit-mask-image:linear-gradient(180deg,transparent 12%,#000 30%);mask-image:linear-gradient(180deg,transparent 12%,#000 30%)}
+.nv .pa2 .pa-rl{fill:none;stroke:var(--or);stroke-width:1;stroke-dasharray:1;opacity:.8}
+.nv .pa2 .pa-rd{stroke-width:7;stroke-dasharray:.0035 .0045;opacity:.55;stroke:#B89660}
+.nv .pa2 .pa-rq{font:italic 400 34px var(--g)}
+.nv .pa2 .pa-rk{font:500 13px var(--o);letter-spacing:.32em;text-transform:uppercase;fill:var(--or)}
+.nv .pa2 .pa-rs{font:400 19px var(--g);fill:var(--dim)}
+
+/* 3 Le fil : d'un bord à l'autre */
+.nv .pa3 .pa-st{width:100%;max-width:none}
+.nv .pa3 svg{width:100%}
+.nv .pa3 .pa-ks{position:absolute;left:0;right:0;top:6px;font:italic 400 19px var(--g);letter-spacing:0;text-transform:none}
+.nv .pa3 .pa-h{position:absolute;left:0;right:0;top:71%}
+.nv .pa3 .pa-cr{margin-top:6px}
+.nv .pa3 .pa-fl{fill:none;stroke:#A9864C;stroke-width:1.3;stroke-dasharray:1}
+.nv .pa3 .pa-fi{stroke-dasharray:none;opacity:.9}
+.nv .pa3 .pa-q{font-size:27px}
+
+/* 4 L'empreinte : la phrase gaufrée dans le lin, la lumière rasante */
+.nv .pa4 .pa-st{--lx:30%;--ly:20%;width:100%;max-width:none;height:min(78vh,700px);min-height:520px;overflow:hidden;display:grid;place-items:center}
+.nv .pa4 .pa-lum{position:absolute;inset:0;-webkit-mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent);background:radial-gradient(circle at var(--lx) var(--ly),rgba(255,246,226,.85),rgba(252,240,214,.3) 28%,transparent 62%),radial-gradient(ellipse at 50% 100%,rgba(140,108,62,.12),transparent 70%);pointer-events:none}
+.nv .pa4 .pa-g{position:absolute;left:0;right:0;margin:0;text-align:center;font:400 clamp(44px,6.4vw,100px)/1.02 var(--cd);letter-spacing:-.01em;color:#E6DCC8;
+  text-shadow:var(--ex) var(--ey) 0 rgba(255,250,238,.95),calc(-1*var(--ex)) calc(-1*var(--ey)) 0 rgba(150,118,72,.45),calc(-2*var(--ex)) calc(-2*var(--ey)) 3px rgba(120,92,52,.18);white-space:nowrap}
+.nv .pa4 .pa-g1{top:13%}.nv .pa4 .pa-g2{top:63%;font-size:clamp(34px,4.6vw,74px)}
+.nv .pa4 .pa-o{position:relative;top:-2%;width:min(500px,40vw);z-index:2;transform:translateY(calc((1 - var(--k,1))*30px));opacity:calc(.2 + .8*var(--k,1))}
+.nv .pa4 .pa-o img{display:block;width:100%;height:auto;filter:drop-shadow(var(--sx) var(--sy) 14px rgba(70,46,16,.34)) drop-shadow(calc(var(--sx)*.25) calc(var(--sy)*.25) 3px rgba(70,46,16,.25))}
+.nv .pa4 .pa-h{position:absolute;left:0;right:0;bottom:2%;z-index:3}
+.nv .pa4 .pa-h .pa-t{font-size:clamp(24px,2.3vw,34px)}
+.nv .pa4 .pa-li{display:block;margin-top:10px;color:var(--or)}
+
+@media (max-width:760px){
+  .nv .pa .pa-q{font-size:34px}
+  .nv .pa3 .pa-ks{font-size:15px;padding:0 20px}
+  .nv .pa4 .pa-st{height:78vh;min-height:0}
+  .nv .pa4 .pa-g{white-space:normal;text-align:center;font-size:12vw;padding:0 4vw}
+  .nv .pa4 .pa-o{width:80vw}
+}
