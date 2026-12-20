@@ -4,17 +4,20 @@
    2 Les rangs : les rangs du collier se prolongent dans la page, en arcs d'or et en lignes de texte qui se tracent au défilement.
    3 Le fil : un fil d'or traverse toute la largeur et passe dans le collier ; les deux moitiés de la phrase y glissent vers lui.
    4 L'empreinte : la phrase gaufrée dans le lin, le collier posé dessus, une lumière rasante qui suit la main et déplace son ombre.
+   20 décembre, après sa remarque (le collier de Venado Beach n'est pas Bizmoune) : la grotte de Bizmoune elle-même, dessinée en coupe.
+   5 La coupe : la grotte en courbes gravées sur le lin ; au défilement, les trente-trois coquillages quittent le niveau le plus profond et s'enfilent en collier.
+   6 À la torche : la même grotte dans le noir ; la lumière d'une flamme suit la souris, révèle la paroi et le collier suspendu.
    Styles : parure.css. Le clic garde l'entrée dans l'essai de la une. */
 (function () {
   'use strict';
-  var PA = (location.search.match(/[?&]pa=([1-4])/) || [])[1]; if (!PA) return;
+  var PA = (location.search.match(/[?&]pa=([1-6])/) || [])[1]; if (!PA) return;
   var B = window.TAOA; if (!B || !B.host || !window.MutationObserver) return;
   var host = B.host, NS = 'http://www.w3.org/2000/svg', calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var TX = {
-    fr: { dek: 'Trente-trois coquillages, cent quarante-deux mille ans', ks: 'Kosmos · l’ordre et la parure', fil: 'Le fil a disparu. Le corps qui le portait aussi.', so: 'Dans une grotte du Maroc, de petits coquillages conservent la trace d’un lien disparu depuis plus de cent quarante mille ans', cr: 'Collier de coquillages, Venado Beach, Panama · The Metropolitan Museum of Art', li: 'Lire l’essai' },
-    en: { dek: 'Thirty-three shells, one hundred and forty-two thousand years', ks: 'Kosmos · order and adornment', fil: 'The thread is gone. So is the body that wore it.', so: 'In a cave in Morocco, small shells keep the trace of a bond vanished more than a hundred and forty thousand years ago', cr: 'Shell necklace, Venado Beach, Panama · The Metropolitan Museum of Art', li: 'Read the essay' },
-    it: { dek: 'Trentatré conchiglie, centoquarantaduemila anni', ks: 'Kosmos · l’ordine e l’ornamento', fil: 'Il filo è scomparso. Anche il corpo che lo portava.', so: 'In una grotta del Marocco, piccole conchiglie conservano la traccia di un legame scomparso da oltre centoquarantamila anni', cr: 'Collana di conchiglie, Venado Beach, Panama · The Metropolitan Museum of Art', li: 'Leggi il saggio' },
-    zh: { dek: '三十三枚贝壳，十四万二千年', ks: 'Kosmos · 秩序与饰物', fil: '线已消失，佩戴它的身体也已消失。', so: '在摩洛哥的一个洞穴里，几枚小贝壳保存着一种消失了十四万年的联系的痕迹', cr: '贝壳项链，巴拿马维纳多海滩 · 大都会艺术博物馆', li: '阅读文章' }
+    fr: { biz: 'Grotte de Bizmoune, Essaouira · il y a cent quarante-deux mille ans', dess: 'La grotte, dessin d’interprétation · coquillages Tritia gibbosula', dek: 'Trente-trois coquillages, cent quarante-deux mille ans', ks: 'Kosmos · l’ordre et la parure', fil: 'Le fil a disparu. Le corps qui le portait aussi.', so: 'Dans une grotte du Maroc, de petits coquillages conservent la trace d’un lien disparu depuis plus de cent quarante mille ans', cr: 'Collier de coquillages, Venado Beach, Panama · The Metropolitan Museum of Art', li: 'Lire l’essai' },
+    en: { biz: 'Bizmoune Cave, Essaouira · one hundred and forty-two thousand years ago', dess: 'The cave, interpretive drawing · Tritia gibbosula shells', dek: 'Thirty-three shells, one hundred and forty-two thousand years', ks: 'Kosmos · order and adornment', fil: 'The thread is gone. So is the body that wore it.', so: 'In a cave in Morocco, small shells keep the trace of a bond vanished more than a hundred and forty thousand years ago', cr: 'Shell necklace, Venado Beach, Panama · The Metropolitan Museum of Art', li: 'Read the essay' },
+    it: { biz: 'Grotta di Bizmoune, Essaouira · centoquarantaduemila anni fa', dess: 'La grotta, disegno interpretativo · conchiglie Tritia gibbosula', dek: 'Trentatré conchiglie, centoquarantaduemila anni', ks: 'Kosmos · l’ordine e l’ornamento', fil: 'Il filo è scomparso. Anche il corpo che lo portava.', so: 'In una grotta del Marocco, piccole conchiglie conservano la traccia di un legame scomparso da oltre centoquarantamila anni', cr: 'Collana di conchiglie, Venado Beach, Panama · The Metropolitan Museum of Art', li: 'Leggi il saggio' },
+    zh: { biz: '埃萨维拉，比兹穆恩洞穴 · 十四万二千年前', dess: '洞穴示意图 · Tritia gibbosula 贝壳', dek: '三十三枚贝壳，十四万二千年', ks: 'Kosmos · 秩序与饰物', fil: '线已消失，佩戴它的身体也已消失。', so: '在摩洛哥的一个洞穴里，几枚小贝壳保存着一种消失了十四万年的联系的痕迹', cr: '贝壳项链，巴拿马维纳多海滩 · 大都会艺术博物馆', li: '阅读文章' }
   };
   function L() { var l = B.lang ? B.lang() : 'en'; return TX[l] ? l : 'en'; }
   function q1(q, r) { return (r || document).querySelector(q); }
@@ -45,6 +48,7 @@
     if (PA === '1') w.innerHTML = '<div class="pa-st"><p class="pa-ks">' + esc(u.ks) + '</p><svg viewBox="0 0 1200 600" aria-hidden="true"></svg><div class="pa-h">' + titre + '</div><p class="pa-cr">' + esc(u.cr) + '</p></div>';
     if (PA === '2') w.innerHTML = '<div class="pa-st"><svg viewBox="0 0 1200 720" aria-hidden="true"></svg><div class="pa-h">' + titre + '</div></div>';
     if (PA === '3') w.innerHTML = '<div class="pa-st"><p class="pa-ks">' + esc(u.fil) + '</p><svg viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg><div class="pa-h">' + titre + '</div><p class="pa-cr">' + esc(u.cr) + '</p></div>';
+    if (PA === '5' || PA === '6') w.innerHTML = '<div class="pa-st"><p class="pa-ks">' + esc(u.biz) + '</p><svg viewBox="0 0 1440 760" aria-hidden="true"></svg><p class="pa-qq">' + esc(d.q) + '</p><p class="pa-cr">' + esc(u.dess) + '</p></div>';
     if (PA === '4') { var c = coupe(d.q); w.innerHTML = '<div class="pa-st"><div class="pa-lum"></div><p class="pa-g pa-g1">' + esc(c[0]) + '</p><p class="pa-g pa-g2">' + esc(c[1]) + '</p><div class="pa-o"><img src="' + esc(d.src) + '" alt="" draggable="false"></div><div class="pa-h">' + titre + lien + '</div></div>'; }
     phr.appendChild(w); phr.classList.add('pa-on');
     w.addEventListener('click', function () { if (d.b) d.b.click(); });
@@ -52,7 +56,7 @@
     w.addEventListener('keydown', function (e) { if (e.key === 'Enter') d.b && d.b.click(); });
     var svg = q1('svg', w);
     cur = { w: w, d: d, svg: svg, u: u };
-    if (PA === '1') kosmos(cur); if (PA === '2') rangs(cur); if (PA === '3') fil(cur); if (PA === '4') empreinte(cur);
+    if (PA === '1') kosmos(cur); if (PA === '2') rangs(cur); if (PA === '3') fil(cur); if (PA === '4') empreinte(cur); if (PA === '5' || PA === '6') grotte(cur);
     if (!raf) boucle();
   }
 
@@ -155,6 +159,63 @@
       st.style.setProperty('--ex', (-dx / dd * 1.4).toFixed(2) + 'px'); st.style.setProperty('--ey', (-dy / dd * 1.4).toFixed(2) + 'px');
       c.w.style.setProperty('--k', k.toFixed(3));
     };
+  }
+
+
+  /* ——— 5 La coupe, 6 À la torche : la grotte de Bizmoune ——— */
+  var CB = '<path fill="url(#pa-cg)" stroke="#6B4A2C" stroke-width=".8" d="M0 -18C17 -18 25 -4 24 12C23 28 11 34 0 34C-11 34 -23 28 -24 12C-25 -4 -17 -18 0 -18Z"/>' +
+    '<path fill="url(#pa-cg)" stroke="#6B4A2C" stroke-width=".8" d="M-9 -15C-6 -21 -3 -26 0 -28C3 -26 6 -21 9 -15C3 -12.5 -3 -12.5 -9 -15Z"/>' +
+    '<path fill="none" stroke="#7A5A38" stroke-width=".5" opacity=".55" d="M-6 -20C-2 -19 2 -19 6 -20.5M17 0C20 8 20 18 16 26M-14 30C-8 33 -2 34 4 33"/>';
+  var COQ = '<g id="pa-cv">' + CB + '<path fill="#F3EAD8" stroke="#8A6A44" stroke-width=".5" d="M-4 -11C-17 -5 -20 16 -11 27C-3 32 8 30 13 22C6 17 2 4 -4 -11Z"/><path fill="#5A3E26" opacity=".75" d="M-1 -6C-7 4 -7 17 -2 25C2 21 3 8 -1 -6Z"/></g>' +
+    '<g id="pa-cd">' + CB + '<path fill="#4A3420" opacity=".85" d="M2 -9C7 -11 12 -7 11 -2C10 3 4 4 1 1C-1 -2 -1 -7 2 -9Z"/><path fill="none" stroke="#F8EFDF" stroke-width=".7" opacity=".7" d="M0 -10C5 -13 12 -9 12 -4"/></g>';
+  function grotte(c) {
+    var s = c.svg, base = c.d.src.replace(/[^\/]*$/, ''), dark = PA === '6';
+    fetch(base + 'bizmoune-grotte.json').then(function (r) { return r.json(); }).then(function (G) {
+      var h = '<defs><clipPath id="pa-v"><path d="' + G.wall[0] + '"/></clipPath>' +
+        '<radialGradient id="pa-cg" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#F7EFDF"/><stop offset=".55" stop-color="#DCC8A4"/><stop offset="1" stop-color="#A88A60"/></radialGradient>' +
+        '<radialGradient id="pa-tg"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>' +
+        '<mask id="pa-tm" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="760"><rect width="1440" height="760" fill="#fff" fill-opacity=".16"/><circle class="pa-tc" cx="500" cy="420" r="420" fill="url(#pa-tg)"/></mask>' + COQ + '</defs>';
+      h += '<g' + (dark ? ' mask="url(#pa-tm)"' : '') + '><g class="pa-rk">' + G.rock.map(function (x) { return '<path d="' + x[1] + '" style="opacity:' + Math.max(.2, 1 - (x[0] - 1) * .55).toFixed(2) + '"/>'; }).join('') + '</g>' +
+        '<path class="pa-wl" d="' + G.wall[0] + '"/>' +
+        '<g clip-path="url(#pa-v)"><g class="pa-sd"></g><g class="pa-sl">' + G.strata.map(function (x) { return '<path d="' + x[1] + '"/>'; }).join('') + '</g></g></g>' +
+        '<g class="pa-lb"><text x="236" y="420">' + esc({ fr: 'aujourd’hui', en: 'today', it: 'oggi', zh: '今天' }[L()]) + '</text><text x="262" y="534">−142 000</text></g>' +
+        '<path class="pa-th" pathLength="1"/><g class="pa-cq"></g>' +
+        '<text class="pa-gt" x="690" y="228" text-anchor="middle">' + esc(c.d.t[0] || '') + '</text><text class="pa-gt" x="690" y="272" text-anchor="middle">' + esc(c.d.t[1] || '') + '</text>';
+      s.innerHTML = h;
+      /* le sédiment, pointillé comme dans les relevés de fouille */
+      var sd = q1('.pa-sd', s), rnd = (function () { var x = 7; return function () { x = (x * 16807) % 2147483647; return (x - 1) / 2147483646; }; })(), dots = '';
+      for (var i = 0; i < 1500; i++) { var x = 200 + rnd() * 1240, y = 418 + Math.pow(rnd(), .8) * 150; dots += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (.6 + rnd() * 1.1).toFixed(2) + '"/>'; }
+      sd.innerHTML = dots;
+      /* trente-trois coquillages : du niveau profond au collier */
+      var N = 33, C = [], g = q1('.pa-cq', s), th = q1('.pa-th', s), pts = [];
+      for (i = 0; i < N; i++) {
+        var a = -Math.PI / 2 * .96 + Math.PI * .96 * i / (N - 1), ex = 690 + 318 * Math.sin(a), ey = 150 + 225 * Math.cos(a), tan = Math.atan2(-225 * Math.sin(a), 318 * Math.cos(a)) * 180 / Math.PI;
+        pts.push([ex, ey]);
+        var e = S('use', { href: rnd() < .6 ? '#pa-cv' : '#pa-cd', class: rnd() < .3 ? 'oc' : '' }, g);
+        C.push({ e: e, sx: 290 + rnd() * 760, sy: 520 + rnd() * 28, sr: rnd() * 360, ex: ex, ey: ey, er: tan + 90 + (rnd() - .5) * 18, fl: rnd() < .5 ? -1 : 1, d: rnd() });
+      }
+      th.setAttribute('d', 'M 372 60 L ' + pts.map(function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' L ') + ' L 1008 60');
+      var tc = q1('.pa-tc', s), st = q1('.pa-st', c.w), tx = .35, ty = .55;
+      if (dark) { st.addEventListener('mousemove', function (e) { var r = st.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width; my = (e.clientY - r.top) / r.height; hasM = true; }); st.addEventListener('mouseleave', function () { hasM = false; }); }
+      c.f = function (t) {
+        var k = dark ? 1 : prog(c.w); c.w.style.setProperty('--k', k.toFixed(3));
+        var sw = calme ? 0 : Math.sin(t / 1500) * 1.2;
+        C.forEach(function (o, i) {
+          var p = dark ? 1 : ease((k - .18 - o.d * .22) / .42), lift = Math.sin(Math.PI * p) * 70;
+          var x = o.sx + (o.ex - o.sx) * p, y = o.sy + (o.ey - o.sy) * p - lift, r = o.sr + (o.er - o.sr) * p + sw * p * (o.ey - 160) / 200;
+          o.e.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + r.toFixed(1) + ') scale(' + (.6 * o.fl).toFixed(2) + ' .6)');
+        });
+        th.style.strokeDashoffset = (1 - (dark ? 1 : ease((k - .55) / .3))).toFixed(3);
+        g.setAttribute('transform', 'rotate(' + (sw * .5).toFixed(2) + ' 690 70)'); th.setAttribute('transform', g.getAttribute('transform'));
+        if (dark) {
+          var gx = hasM ? mx : .5 + .3 * Math.sin(t / 2600), gy = hasM ? my : .5 + .15 * Math.cos(t / 1900);
+          tx += (gx - tx) * .07; ty += (gy - ty) * .07;
+          var fl = calme ? 0 : Math.sin(t / 90) * 6 + Math.sin(t / 37) * 4 + Math.sin(t / 211) * 9;
+          tc.setAttribute('cx', (tx * 1440).toFixed(0)); tc.setAttribute('cy', (ty * 760).toFixed(0)); tc.setAttribute('r', (400 + fl).toFixed(0));
+          st.style.setProperty('--fx', (tx * 100).toFixed(1) + '%'); st.style.setProperty('--fy', (ty * 100).toFixed(1) + '%');
+        }
+      };
+    });
   }
 
   function boucle() { raf = requestAnimationFrame(function (now) { raf = 0; if (cur && cur.f && document.contains(cur.w)) { var r = cur.w.getBoundingClientRect(); if (r.bottom > -200 && r.top < innerHeight + 200) cur.f(now - t0); } boucle(); }); }

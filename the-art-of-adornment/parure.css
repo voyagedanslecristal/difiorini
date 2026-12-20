@@ -61,3 +61,36 @@
   .nv .pa4 .pa-g{white-space:normal;text-align:center;font-size:12vw;padding:0 4vw}
   .nv .pa4 .pa-o{width:80vw}
 }
+
+/* 5 La coupe : la grotte de Bizmoune gravée sur le lin ; 6 À la torche : la même, dans le noir */
+.nv :is(.pa5,.pa6) .pa-st{width:100%;max-width:none}
+.nv :is(.pa5,.pa6) svg{width:min(1440px,100%);margin:0 auto}
+.nv :is(.pa5,.pa6) .pa-ks{margin-bottom:6px;color:var(--or)}
+.nv :is(.pa5,.pa6) .pa-qq{margin:-6px auto 0;max-width:820px;text-align:center;font:italic 400 clamp(22px,2.1vw,30px)/1.3 var(--g);color:var(--ink)}
+.nv :is(.pa5,.pa6) .pa-cr{margin-top:12px}
+.nv .pa5 .pa-rk path{fill:none;stroke:#8A6A44;stroke-width:1}
+.nv .pa5 .pa-wl{fill:rgba(252,240,214,.6);stroke:#5A3F26;stroke-width:2.2}
+.nv .pa5 .pa-sl path{fill:none;stroke:#9B7A52;stroke-width:1;stroke-dasharray:6 4}
+.nv .pa5 .pa-sd circle{fill:#A98A62;opacity:.55}
+.nv :is(.pa5,.pa6) .pa-lb text{font:500 10px var(--o);letter-spacing:.22em;text-transform:uppercase;fill:var(--dim)}
+.nv :is(.pa5,.pa6) .pa-th{fill:none;stroke:#8A6A34;stroke-width:1.2;stroke-dasharray:1}
+.nv :is(.pa5,.pa6) .pa-gt{font:400 40px var(--cd);fill:var(--ink)}
+.nv :is(.pa5,.pa6) .cb{fill:url(#pa-cg);stroke:#6B4A2C;stroke-width:.8}
+.nv :is(.pa5,.pa6) .cl{fill:none;stroke:#7A5A38;stroke-width:.6;opacity:.7}
+.nv :is(.pa5,.pa6) .ch{fill:#3A2716}
+.nv :is(.pa5,.pa6) .cr{fill:none;stroke:#FBF3E4;stroke-width:.8;opacity:.8}
+.nv :is(.pa5,.pa6) use.oc{filter:sepia(.5) saturate(1.6) hue-rotate(-12deg) brightness(.93)}
+.nv .pa5 .pa-cq use{filter:drop-shadow(0 3px 2px rgba(84,58,22,.3))}
+.nv.nv .phr.pa-on:has(.pa6){background:radial-gradient(ellipse at 50% 50%,#2A1D14,#1C130D 70%)!important;padding:calc(56*var(--u)) 0 calc(48*var(--u))!important}
+.nv .pa6 .pa-st{background:radial-gradient(circle at var(--fx,40%) var(--fy,55%),rgba(214,140,60,.22),transparent 38%)}
+.nv .pa6 .pa-rk path{fill:none;stroke:#C99A5C;stroke-width:1}
+.nv .pa6 .pa-wl{fill:rgba(60,38,22,.55);stroke:#E0B070;stroke-width:2}
+.nv .pa6 .pa-sl path{fill:none;stroke:#B48858;stroke-width:1;stroke-dasharray:6 4}
+.nv .pa6 .pa-sd circle{fill:#C4965C;opacity:.5}
+.nv .pa6 .pa-lb text{fill:#B8A07E}
+.nv .pa6 .pa-th{stroke:#D9AE6A}
+.nv .pa6 .pa-gt{fill:#F1E4CC}
+.nv .pa6 .pa-ks{color:#D9AE6A}
+.nv .pa6 .pa-qq{color:#F1E4CC}
+.nv .pa6 .pa-cr{color:#B8A07E}
+.nv .pa6 .pa-cq use{filter:drop-shadow(0 0 6px rgba(240,170,80,.35))}
