@@ -1,0 +1,277 @@
+/* Les grandes parties de la une (Héritage, Gemmes, Marchés, « À quoi sert le bijou », Maisons, Homo adornatus) :
+   propositions pour les distinguer, à essayer. Rien ne change sans ?pt=.
+   ?pt=1 les fenêtres : chaque partie est une salle, éclairée par sa fenêtre (la lumière du jour tombe sur le Lin)
+   ?pt=2 les métiers de l'or : chaque grand titre est ouvragé dans un métier (taille-douce, facettes, guilloché, serti, martelé)
+   ?pt=3 le dessin d'atelier : derrière chaque grand titre, un tracé au compas se dessine pendant qu'on arrive
+   Styles : parties.css. */
+(function () {
+  var M = (location.search.match(/[?&]pt=([1-3])/) || [])[1] || ''; if (!M) return;
+  var H = document.documentElement; H.classList.add('gp', 'gp' + M);
+  var NS = 'http://www.w3.org/2000/svg', PI = Math.PI;
+  function $(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function cl(t) { return Math.max(0, Math.min(1, t)); }
+  function ease(t) { t = cl(t); return t * t * (3 - 2 * t); }
+  function f(n) { return (Math.round(n * 1000) / 1000).toString(); }
+  function temps() { return window.GP_T != null ? window.GP_T : performance.now() / 1000; }
+
+  /* les parties : d'un grand titre au suivant ; « À quoi sert le bijou » est une partie à lui seul */
+  var Z = [];
+  function mesure() {
+    var ct = document.querySelector('.pv-ct'); if (!ct) return; var y = scrollY, z = [];
+    Array.prototype.forEach.call(ct.children, function (k) {
+      var key = null;
+      if (k.classList.contains('pv-rs')) key = k.getAttribute('data-rb');
+      else if (k.querySelector('.phr')) key = 'phrase';
+      else if (k.classList.contains('tf')) key = 'frise'; /* la frise a son propre ciel : pas de fenêtre sur elle */
+      else if (k.querySelector('.vit') || k.classList.contains('pv-ft')) key = 'fin';
+      if (!key) return; var b = k.getBoundingClientRect(); if (!b.height) return;
+      z.push({ k: key, el: k, y0: b.top + y });
+    });
+    z.forEach(function (p, i) { p.y1 = z[i + 1] ? z[i + 1].y0 : p.y0 + 800; });
+    Z = z.filter(function (p) { return p.k !== 'fin'; });
+  }
+  /* poids de chaque partie au milieu de l'écran, fondu sur une demi-hauteur */
+  function poids(p) { var c = scrollY + innerHeight * 0.5, d = innerHeight * 0.5; return Math.min(ease((c - p.y0 + d * 0.6) / d), 1 - ease((c - p.y1 + d * 0.6) / d)); }
+
+  /* ───────── 1. les fenêtres ───────── */
+  var fond, fen = {};
+  function rect(x, y, w, h) { return 'M' + f(x) + ' ' + f(y) + 'h' + f(w) + 'v' + f(h) + 'h' + f(-w) + 'z'; }
+  function poly(pts) { return 'M' + pts.map(function (p) { return f(p[0]) + ' ' + f(p[1]); }).join('L') + 'z'; }
+  function cercle(cx, cy, r) { return 'M' + f(cx - r) + ' ' + f(cy) + 'a' + f(r) + ' ' + f(r) + ' 0 1 0 ' + f(2 * r) + ' 0a' + f(r) + ' ' + f(r) + ' 0 1 0 ' + f(-2 * r) + ' 0z'; }
+  /* un secteur d'anneau, rétréci d'une demi-épaisseur de plomb */
+  function secteur(cx, cy, r0, r1, a0, a1, g) {
+    var d0 = g / Math.max(r0, g), d1 = g / r1, p = function (r, a) { return f(cx + r * Math.cos(a)) + ' ' + f(cy + r * Math.sin(a)); };
+    return 'M' + p(r0, a0 + d0) + 'L' + p(r1, a0 + d1) + 'A' + f(r1) + ' ' + f(r1) + ' 0 0 1 ' + p(r1, a1 - d1) + 'L' + p(r0, a1 - d0) + 'A' + f(r0) + ' ' + f(r0) + ' 0 0 0 ' + p(r0, a0 + d0) + 'z';
+  }
+  /* chaque fenêtre : les jours (ce qui laisse passer la lumière), dans un repère 1000 × 1400 */
+  var FEN = {
+    /* Héritage : trois lancettes et une rose */
+    heritage: function () {
+      var d = '', i, a;
+      for (i = 0; i < 3; i++) { var x = 150 + i * 250, w = 200; d += 'M' + x + ' 1340V760Q' + x + ' 560 ' + (x + w / 2) + ' 470Q' + (x + w) + ' 560 ' + (x + w) + ' 760V1340z'; }
+      for (i = 0; i < 8; i++) { a = i * PI / 4; d += secteur(500, 230, 62, 190, a, a + PI / 4, 9); }
+      d += cercle(500, 230, 44);
+      return d;
+    },
+    /* Gemmes : un oculus taillé comme un brillant, vu par la table */
+    diamonds: function () {
+      var c = [500, 620], R = 440, d = '', k, P = function (r, a) { return [c[0] + r * Math.cos(a), c[1] + r * Math.sin(a)]; };
+      function ret(pts, g) { var m = [0, 0]; pts.forEach(function (p) { m[0] += p[0] / pts.length; m[1] += p[1] / pts.length; }); return pts.map(function (p) { var dx = m[0] - p[0], dy = m[1] - p[1], l = Math.sqrt(dx * dx + dy * dy) || 1; return [p[0] + dx / l * g, p[1] + dy / l * g]; }); }
+      var T = [], S = [], G = [], G2 = [];
+      for (k = 0; k < 8; k++) { var a = k * PI / 4 + PI / 8; T.push(P(R * 0.5, a)); S.push(P(R * 0.72, a + PI / 8)); G.push(P(R, a)); G2.push(P(R, a + PI / 8)); }
+      d += poly(ret(T, 12));
+      for (k = 0; k < 8; k++) { var n = (k + 1) % 8, p = (k + 7) % 8;
+        d += poly(ret([T[k], S[k], T[n]], 11));                 /* étoile */
+        d += poly(ret([T[k], S[p], G[k], S[k]], 11));           /* bezel */
+        d += poly(ret([S[k], G[k], G2[k]], 10)); d += poly(ret([S[k], G2[k], G[n]], 10)); /* haléfis */
+      }
+      return d;
+    },
+    /* Marchés : deux hautes croisées à petits carreaux, comme au comptoir */
+    markets: function () {
+      var d = '', w, i, j;
+      for (w = 0; w < 2; w++) for (i = 0; i < 2; i++) for (j = 0; j < 6; j++) d += rect(90 + w * 450 + i * 190, 120 + j * 200, 172, 182);
+      return d;
+    },
+    /* Maisons : deux arcades de la place, imposte en éventail */
+    maisons: function () {
+      var d = '', w, i, j;
+      for (w = 0; w < 2; w++) { var x = 80 + w * 450, cx = x + 190, cy = 520;
+        for (i = 0; i < 5; i++) d += secteur(cx, cy, 70, 190, PI + i * PI / 5, PI + (i + 1) * PI / 5, 8);
+        d += secteur(cx, cy, 0.01, 54, PI, 2 * PI, 0.001);
+        for (i = 0; i < 2; i++) for (j = 0; j < 4; j++) d += rect(x + i * 195, 545 + j * 200, 185, 184);
+      }
+      return d;
+    },
+    /* Homo adornatus : un claustra, la lumière passe par cent petits jours */
+    clients: function () {
+      var d = '', i, j, pas = 74;
+      for (j = 0; j < 17; j++) for (i = 0; i < 12; i++) {
+        var x = 110 + i * pas + (j % 2 ? pas / 2 : 0), y = 130 + j * pas * 0.866, dx = (x - 500) / 400, top = 330 - 210 * Math.sqrt(Math.max(0, 1 - dx * dx));
+        if (x < 100 || x > 900 || y < top) continue;
+        d += cercle(x, y, 25);
+      }
+      return d;
+    }
+  };
+  function fenetres() {
+    fond = document.createElement('div'); fond.className = 'gp-fond'; fond.setAttribute('aria-hidden', 'true');
+    document.body.insertBefore(fond, document.body.firstChild);
+    Object.keys(FEN).forEach(function (k) {
+      var w = document.createElement('div'); w.className = 'gp-fe gp-fe-' + k;
+      /* le mur dans l'ombre, percé des jours (evenodd) ; un second calque, plus doux, donne la pénombre */
+      var d = 'M-6000 -6000h13000v13400h-13000z' + FEN[k]();
+      w.innerHTML = '<div class="gp-pj"><svg viewBox="0 0 1000 1400" class="gp-o1"><path fill-rule="evenodd" d="' + d + '"/></svg><svg viewBox="0 0 1000 1400" class="gp-o2"><path fill-rule="evenodd" d="' + d + '"/></svg></div>';
+      fond.appendChild(w); fen[k] = w;
+    });
+  }
+  function pasFenetres() {
+    var t = temps();
+    Z.forEach(function (p) {
+      var w = fen[p.k]; if (!w) return; var o = poids(p);
+      w.style.opacity = o.toFixed(3); w.style.visibility = o > 0.004 ? 'visible' : 'hidden'; if (o <= 0.004) return;
+      /* la tache de lumière glisse sur le sol à mesure qu'on traverse la salle, et le soleil tourne très lentement */
+      var a = (scrollY + innerHeight * 0.5 - p.y0) / Math.max(1, p.y1 - p.y0);
+      w.style.setProperty('--gp-x', ((a - 0.5) * -9 + Math.sin(t * 0.21) * 0.7).toFixed(2) + 'vw');
+      w.style.setProperty('--gp-y', ((a - 0.5) * -26 + Math.cos(t * 0.17) * 0.5).toFixed(2) + 'vh');
+    });
+  }
+
+  /* ───────── 2. les métiers de l'or ───────── */
+  function uri(svg) { return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")'; }
+  function alea(s) { return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
+  var OR = ['#D2BC92', '#C6AE82', '#B99F70', '#AC9060', '#DCCBA5', '#E8DABA'];
+  var MET = {
+    /* Héritage : la taille-douce, les tailles du burin */
+    heritage: function () {
+      var s = '<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48"><rect width="48" height="48" fill="#CFBA91"/>', i;
+      for (i = -8; i < 16; i++) { var x = i * 6; s += '<path d="M' + x + ' 48Q' + (x + 14) + ' 30 ' + (x + 24) + ' 24T' + (x + 48) + ' 0" fill="none" stroke="#9A7C48" stroke-width="' + (i % 2 ? 1.7 : 0.9) + '"/>'; }
+      for (i = 0; i < 8; i++) { s += '<path d="M0 ' + (i * 6 + 3) + 'h48" stroke="#A88C5C" stroke-width=".6" stroke-dasharray="9 5 3 7" stroke-dashoffset="' + (i * 5) + '"/>'; }
+      return [s + '</svg>', '.2em'];
+    },
+    /* Gemmes : les facettes */
+    diamonds: function () {
+      var r = alea(7), n = 5, c = 40, P = [], i, j, s = '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">';
+      for (j = 0; j < n; j++) { P[j] = []; for (i = 0; i < n; i++) P[j][i] = [i * c + (r() - 0.5) * 24, j * c + (r() - 0.5) * 24]; }
+      function pt(i, j) { var p = P[(j + n) % n][(i + n) % n]; return [p[0] + Math.floor(i / n) * 200, p[1] + Math.floor(j / n) * 200]; }
+      function tri(a, b, cc) { var k = Math.floor(r() * OR.length); return '<path d="M' + [a, b, cc].map(function (p) { return f(p[0]) + ' ' + f(p[1]); }).join('L') + 'z" fill="' + OR[k] + '" stroke="' + OR[k] + '" stroke-width=".6"/>'; }
+      for (j = -1; j < n; j++) for (i = -1; i < n; i++) { var a = pt(i, j), b = pt(i + 1, j), d = pt(i + 1, j + 1), e = pt(i, j + 1);
+        if (r() < 0.5) { s += tri(a, b, d) + tri(a, d, e); } else { s += tri(a, b, e) + tri(b, d, e); } }
+      return [s + '</svg>', '.62em'];
+    },
+    /* Marchés : le guilloché, celui des billets et des cadrans */
+    markets: function () {
+      var W = 96, Hh = 48, s = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + Hh + '" viewBox="0 0 ' + W + ' ' + Hh + '"><rect width="' + W + '" height="' + Hh + '" fill="#D2BE96"/>', k, x, row;
+      for (row = -1; row < 3; row++) for (k = 0; k < 6; k++) { var d = '';
+        for (x = 0; x <= W; x += 3) { var y = row * 24 + 12 + 13 * Math.sin(2 * PI * x / W * 2 + k * PI / 3) + 4 * Math.sin(2 * PI * x / W * 6 + k); d += (x ? 'L' : 'M') + x + ' ' + f(y); }
+        s += '<path d="' + d + '" fill="none" stroke="' + (k % 2 ? '#98794A' : '#AE9264') + '" stroke-width=".8"/>'; }
+      return [s + '</svg>', '.4em'];
+    },
+    /* Maisons : le serti, pierre contre pierre */
+    maisons: function () {
+      var p = 14, h = p * 0.866 * 2, s = '<svg xmlns="http://www.w3.org/2000/svg" width="' + p + '" height="' + f(h) + '" viewBox="0 0 ' + p + ' ' + f(h) + '"><defs><radialGradient id="g" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#F1E6CB"/><stop offset=".45" stop-color="#D9C7A2"/><stop offset="1" stop-color="#A48655"/></radialGradient></defs><rect width="' + p + '" height="' + f(h) + '" fill="#BDA273"/>';
+      [[0, 0], [p, 0], [p / 2, h / 2], [0, h], [p, h]].forEach(function (c) { s += '<circle cx="' + c[0] + '" cy="' + f(c[1]) + '" r="5.7" fill="url(#g)"/>'; });
+      [[p / 2, h / 6], [0, h / 3], [p, h / 3], [p / 2, h * 5 / 6], [0, h * 2 / 3], [p, h * 2 / 3]].forEach(function (c) { s += '<circle cx="' + f(c[0]) + '" cy="' + f(c[1]) + '" r="1.25" fill="#EADBBB"/>'; });
+      return [s + '</svg>', '.085em'];
+    },
+    /* Homo adornatus : l'or martelé, le premier geste */
+    clients: function () {
+      var s = '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240"><filter id="m" x="0" y="0" width="100%" height="100%"><feTurbulence type="turbulence" baseFrequency=".034" numOctaves="2" seed="11" stitchTiles="stitch" result="n"/><feGaussianBlur in="n" stdDeviation="1.1" result="b"/><feDiffuseLighting in="b" surfaceScale="7" diffuseConstant="1.08" lighting-color="#DCC79E"><feDistantLight azimuth="225" elevation="48"/></feDiffuseLighting></filter><rect width="240" height="240" filter="url(#m)"/></svg>';
+      return [s, '.9em'];
+    }
+  };
+  function metiers() {
+    Object.keys(MET).forEach(function (k) { var m = MET[k](); H.style.setProperty('--gp-m-' + k, uri(m[0])); H.style.setProperty('--gp-s-' + k, m[1]); });
+  }
+  var titres = [];
+  function pasMetiers() {
+    titres.forEach(function (rk) {
+      var b = rk.getBoundingClientRect(); if (b.bottom < -200 || b.top > innerHeight + 200) return;
+      var mj = rk.querySelector('.mj'); if (!mj) return; var m = mj.getBoundingClientRect();
+      /* le reflet traverse le titre pendant qu'il traverse l'écran */
+      var a = 1 - (m.top + m.height / 2) / innerHeight;
+      rk.style.setProperty('--gp-l', (a * 1.5 - 0.25).toFixed(4));
+    });
+  }
+
+  /* ───────── 3. le dessin d'atelier ───────── */
+  function arc(cx, cy, r, a0, a1) { var p = function (a) { return f(cx + r * Math.cos(a)) + ' ' + f(cy + r * Math.sin(a)); }; return 'M' + p(a0) + 'A' + f(r) + ' ' + f(r) + ' 0 ' + (Math.abs(a1 - a0) > PI ? 1 : 0) + ' 1 ' + p(a1); }
+  function rond(cx, cy, r) { return arc(cx, cy, r, -PI / 2, PI / 2) + arc(cx, cy, r, PI / 2, PI * 1.5); }
+  function seg(a, b) { return 'M' + f(a[0]) + ' ' + f(a[1]) + 'L' + f(b[0]) + ' ' + f(b[1]); }
+  function pol(r, a) { return [r * Math.cos(a), r * Math.sin(a)]; }
+  /* chaque tracé : liste de [chemin, retard 0..1, gras] dans un cercle de rayon 1 */
+  var DES = {
+    /* Héritage : la rosace au compas */
+    heritage: function () {
+      var L = [], i;
+      L.push([rond(0, 0, 1), 0, 1], [rond(0, 0, 0.5), 0.1], [rond(0, 0, 0.134), 0.5]);
+      for (i = 0; i < 12; i++) { var a = i * PI / 6 - PI / 2, c = pol(0.5, a); L.push([rond(c[0], c[1], 0.5), 0.15 + i * 0.045]); }
+      for (i = 0; i < 12; i++) { var b = i * PI / 6 + PI / 12; L.push([seg(pol(1, b), pol(1.07, b)), 0.75]); }
+      L.push([rond(0, 0, 1.07), 0.7]);
+      return L;
+    },
+    /* Gemmes : la taille brillant, couronne vue par la table */
+    diamonds: function () {
+      var L = [], k, T = [], S = [], G = [], G2 = [];
+      for (k = 0; k < 8; k++) { var a = k * PI / 4 + PI / 8 - PI / 2; T.push(pol(0.53, a)); S.push(pol(0.74, a + PI / 8)); G.push(pol(1, a)); G2.push(pol(1, a + PI / 8)); }
+      L.push([rond(0, 0, 1), 0, 1]);
+      for (k = 0; k < 8; k++) { var n = (k + 1) % 8, p = (k + 7) % 8, o = k * 0.04;
+        L.push([seg(T[k], T[n]), 0.12 + o, 1]);
+        L.push([seg(T[k], S[k]), 0.3 + o], [seg(S[k], T[n]), 0.32 + o]);
+        L.push([seg(T[k], G[k]), 0.2 + o]);
+        L.push([seg(S[k], G[k]), 0.45 + o], [seg(S[k], G[n]), 0.47 + o], [seg(S[k], G2[k]), 0.55 + o]);
+      }
+      L.push([rond(0, 0, 1.07), 0.7]);
+      for (k = 0; k < 32; k++) { var b = k * PI / 16; L.push([seg(pol(1.07, b), pol(k % 4 ? 1.09 : 1.12, b)), 0.8]); }
+      return L;
+    },
+    /* Marchés : le globe des routes, méridiens, parallèles et trois voyages de pierres */
+    markets: function () {
+      var L = [], i; L.push([rond(0, 0, 1), 0, 1]);
+      for (i = 1; i < 9; i++) { var l = i * PI / 9 - PI / 2, rx = Math.abs(Math.sin(l)); if (rx < 0.02) { L.push([seg([0, -1], [0, 1]), 0.3]); continue; }
+        L.push(['M0 -1A' + f(rx) + ' 1 0 0 ' + (l > 0 ? 1 : 0) + ' 0 1', 0.12 + i * 0.04]); }
+      for (i = -3; i <= 3; i++) { var y = Math.sin(i * PI / 9 * 1.1), w = Math.sqrt(1 - y * y); L.push([seg([-w, y], [w, y]), 0.35 + (i + 3) * 0.04]); }
+      L.push(['M.62 .1Q.2 -.62 -.3 -.38', 0.7, 1], ['M.62 .1Q.1 -.2 -.36 -.3', 0.76, 1], ['M-.3 -.38Q-.62 -.3 -.78 -.02', 0.84, 1]);
+      [[0.62, 0.1], [-0.3, -0.38], [-0.36, -0.3], [-0.78, -0.02]].forEach(function (c) { L.push([rond(c[0], c[1], 0.022), 0.9, 1]); });
+      return L;
+    },
+    /* Maisons : le plan de la place, pans coupés, colonne au centre */
+    maisons: function () {
+      var L = [], a = 1.02, b = 0.86, c = 0.24, i;
+      function oct(k) { var x = a * k, y = b * k, cc = c * k; return 'M' + f(-x + cc) + ' ' + f(-y) + 'L' + f(x - cc) + ' ' + f(-y) + 'L' + f(x) + ' ' + f(-y + cc) + 'L' + f(x) + ' ' + f(y - cc) + 'L' + f(x - cc) + ' ' + f(y) + 'L' + f(-x + cc) + ' ' + f(y) + 'L' + f(-x) + ' ' + f(y - cc) + 'L' + f(-x) + ' ' + f(-y + cc) + 'z'; }
+      L.push([oct(1), 0, 1], [oct(1.09), 0.15]);
+      L.push([seg([0, -1.3], [0, 1.3]), 0.3], [seg([-1.45, 0], [1.45, 0]), 0.35]);
+      L.push([rond(0, 0, 0.07), 0.55, 1], [rond(0, 0, 0.13), 0.6], [rond(0, 0, 0.42), 0.65]);
+      for (i = -6; i <= 6; i++) { if (Math.abs(i) < 1) continue; var x = i * 0.118; L.push([seg([x, -b], [x, -b * 1.09]), 0.7], [seg([x, b], [x, b * 1.09]), 0.72]); }
+      for (i = -4; i <= 4; i++) { var y = i * 0.13; L.push([seg([-a, y], [-a * 1.09, y]), 0.78], [seg([a, y], [a * 1.09, y]), 0.8]); }
+      return L;
+    },
+    /* Homo adornatus : le collier à rangs, mesuré sur le corps (cercle et carré) */
+    clients: function () {
+      var L = [], i, a0 = PI * 0.08, a1 = PI * 0.92;
+      L.push([rond(0, 0, 1), 0], ['M-1 -1H1V1H-1z', 0.1]);
+      [0.42, 0.56, 0.7, 0.84, 0.98].forEach(function (r, k) { L.push([arc(0, -0.28, r, a1, a0).replace(' 1 ', ' 0 '), 0.25 + k * 0.07, k === 4 || k === 0 ? 1 : 0]); });
+      for (i = 0; i <= 28; i++) { var a = a0 + (a1 - a0) * i / 28, p = pol(0.56, a), q = pol(0.98, a); L.push([seg([p[0], p[1] - 0.28], [q[0], q[1] - 0.28]), 0.55 + i * 0.012]); }
+      L.push([seg([0, -1.12], [0, 1.12]), 0.2]);
+      return L;
+    }
+  };
+  var dessins = [];
+  function dessin() {
+    $('.pv-ct > .pv-rs').forEach(function (r) {
+      var k = r.getAttribute('data-rb'), rk = r.querySelector('.n-rk'); if (!DES[k] || !rk || rk.querySelector('.gp-de')) return;
+      var s = document.createElementNS(NS, 'svg'); s.setAttribute('class', 'gp-de gp-de-' + k); s.setAttribute('viewBox', '-1.5 -1.2 3 2.4'); s.setAttribute('aria-hidden', 'true');
+      var g = document.createElementNS(NS, 'g'); s.appendChild(g);
+      DES[k]().forEach(function (l) { var p = document.createElementNS(NS, 'path'); p.setAttribute('d', l[0]); p.setAttribute('pathLength', '1'); p.style.setProperty('--o', l[1]); if (l[2]) p.setAttribute('class', 'gp-g'); g.appendChild(p); });
+      /* les deux lignes de construction du titre, d'un bord à l'autre de l'écran */
+      var li = document.createElement('div'); li.className = 'gp-li'; li.setAttribute('aria-hidden', 'true');
+      rk.insertBefore(li, rk.firstChild); rk.insertBefore(s, rk.firstChild); dessins.push({ rk: rk, s: s, g: g, k: k });
+    });
+  }
+  function pasDessin() {
+    dessins.forEach(function (d) {
+      var b = d.rk.getBoundingClientRect(); if (b.bottom < -300 || b.top > innerHeight + 300) return;
+      var a = cl((innerHeight * 0.96 - b.top) / (innerHeight * 0.62));
+      d.rk.style.setProperty('--gp-d', a.toFixed(4));
+      var t = (innerHeight * 0.5 - b.top) / innerHeight;
+      d.g.style.transform = d.k === 'maisons' || d.k === 'clients' ? 'none' : 'rotate(' + (t * 14).toFixed(2) + 'deg)';
+    });
+  }
+
+  /* ───────── boucle ───────── */
+  var pret = false;
+  function pas() {
+    if (pret) { if (M === '1') pasFenetres(); else if (M === '2') pasMetiers(); else pasDessin(); }
+    if (!window.GP_STOP) requestAnimationFrame(pas);
+  }
+  function depart() {
+    if (!document.querySelector('.pv-ct > .pv-rs .n-rk .mj')) { setTimeout(depart, 200); return; }
+    mesure();
+    if (M === '1') fenetres();
+    if (M === '2') { metiers(); titres = $('.pv-ct > .pv-rs .n-rk'); }
+    if (M === '3') dessin();
+    pret = true; window.GP_PAS = pas; pas();
+    setInterval(mesure, 1500); addEventListener('resize', mesure);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', depart); else depart();
+})();

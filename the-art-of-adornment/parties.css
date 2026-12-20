@@ -1,0 +1,40 @@
+/* Les grandes parties de la une : propositions à essayer (?pt=1 à 3), voir parties.js. Rien ne s'applique sans ?pt=. */
+
+/* ───────── 1. les fenêtres : chaque partie est une salle éclairée par sa fenêtre ───────── */
+html.gp1 .gp-fond{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+html.gp1 .gp-fe{position:absolute;inset:0;opacity:0;visibility:hidden;will-change:opacity}
+/* la fenêtre est haute et à gauche : sa lumière tombe en biais sur le Lin */
+html.gp1 .gp-pj{position:absolute;left:50%;top:50%;width:62vw;aspect-ratio:1000/1400;transform-origin:50% 50%;
+  transform:translate(calc(-50% + var(--gp-x,0vw)),calc(-50% + var(--gp-y,0vh))) rotate(-7deg) skewX(-31deg) scale(1.42,.92);will-change:transform}
+html.gp1 .gp-pj svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+html.gp1 .gp-o1{fill:rgb(126,92,46);opacity:.085;filter:blur(5px)}
+html.gp1 .gp-o2{fill:rgb(150,112,60);opacity:.06;filter:blur(26px)}
+@media (max-width:760px){html.gp1 .gp-pj{width:120vw}}
+
+/* ───────── 2. les métiers de l'or : chaque grand titre ouvragé dans un métier ───────── */
+html.gp2 .nv .n-rk .mj i{
+  background-image:linear-gradient(100deg,rgba(255,247,226,0) 38%,rgba(255,247,226,.78) 50%,rgba(255,247,226,0) 62%),var(--gp-m);
+  background-size:320% 100%,var(--gp-s) auto;background-repeat:no-repeat,repeat;
+  background-position:calc((var(--gp-l,0) - var(--i,1)*.035)*100%) 0,0 0;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  transition:transform 1.1s cubic-bezier(.2,.7,.2,1),opacity .9s,filter .6s}
+html.gp2 .nv .n-rk[data-r="heritage"]{--gp-m:var(--gp-m-heritage);--gp-s:var(--gp-s-heritage)}
+html.gp2 .nv .n-rk[data-r="diamonds"]{--gp-m:var(--gp-m-diamonds);--gp-s:var(--gp-s-diamonds)}
+html.gp2 .nv .n-rk[data-r="markets"]{--gp-m:var(--gp-m-markets);--gp-s:var(--gp-s-markets)}
+html.gp2 .nv .n-rk[data-r="maisons"]{--gp-m:var(--gp-m-maisons);--gp-s:var(--gp-s-maisons)}
+html.gp2 .nv .n-rk[data-r="clients"]{--gp-m:var(--gp-m-clients);--gp-s:var(--gp-s-clients)}
+/* la lettre de l'essai survolé : le métal fonce au lieu de passer à l'encre */
+html.gp2 .nv .n-rk[data-foc="0"] .mj i.f0,html.gp2 .nv .n-rk[data-foc="1"] .mj i.f1,html.gp2 .nv .n-rk[data-foc="2"] .mj i.f2{filter:brightness(.62) saturate(1.25)}
+
+/* ───────── 3. le dessin d'atelier : un tracé au compas derrière chaque grand titre ───────── */
+html.gp3 .nv .n-rk{position:relative}
+html.gp3 .pv-ct > .pv-rs{margin-top:150px}
+html.gp3 .gp-de{position:absolute;left:50%;top:calc(118*var(--u));width:calc(840*var(--u));height:calc(672*var(--u));translate:-50% -50%;z-index:1;pointer-events:none;overflow:visible}
+html.gp3 .gp-de g{transform-box:view-box;transform-origin:50% 50%}
+html.gp3 .gp-de path{fill:none;stroke:rgb(168,138,88);stroke-width:.8px;vector-effect:non-scaling-stroke;stroke-linecap:round;opacity:.62;
+  stroke-dasharray:1 1;stroke-dashoffset:clamp(0,calc(1 - (var(--gp-d,0)*2.1 - var(--o,0))*1.6),1)}
+html.gp3 .gp-de path.gp-g{stroke-width:1.15px;opacity:.85}
+html.gp3 .gp-li{position:absolute;left:50%;top:calc(22*var(--u));width:100vw;height:calc(190*var(--u));translate:-50% 0;z-index:1;pointer-events:none;
+  border-top:1px solid rgba(168,138,88,.5);border-bottom:1px solid rgba(168,138,88,.5);
+  clip-path:inset(0 calc((1 - var(--gp-d,0)*1.6)*50%))}
+@media (max-width:760px){html.gp3 .gp-de{top:11vw;width:92vw;height:73.6vw}html.gp3 .gp-li{top:2vw;height:15vw}}
