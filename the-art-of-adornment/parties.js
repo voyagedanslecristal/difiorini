@@ -14,9 +14,14 @@
    ?pt=a le linteau (le grand titre reste en haut de l'écran pendant toute sa partie, tout passe devant lui, le titre suivant le pousse)
    ?pt=b le croisement des parties (le titre entre d'un côté, ses œuvres de l'autre, ils se rejoignent ; un côté sur deux)
    ?pt=c le seuil (un grand silence de Lin, puis la phrase de la partie, puis le titre)
+   Quatrième série, par le fond (son choix du 20 décembre), sans perdre de place :
+   ?pt=d les terres (chaque partie sur sa terre claire, d'un bord à l'autre, bord net)
+   ?pt=e la journée (le fond change d'heure au fil de la page, du Lin du matin à l'ambre du soir)
+   ?pt=f le jour et la nuit (Gemmes et Maisons sur un brun de nuit, les bijoux y brillent ; le reste sur le Lin)
+   ?pt=g les terres fondues (les mêmes terres, fondues l'une dans l'autre, plus claires au centre)
    Styles : parties.css. */
 (function () {
-  var M = (location.search.match(/[?&]pt=([1-9a-c])/) || [])[1] || ''; if (!M) return;
+  var M = (location.search.match(/[?&]pt=([1-9a-g])/) || [])[1] || ''; if (!M) return;
   var H = document.documentElement; H.classList.add('gp', 'gp' + M);
   var NS = 'http://www.w3.org/2000/svg', PI = Math.PI;
   function $(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
@@ -297,6 +302,17 @@
     });
   }
 
+  /* ───────── quatrième série : par le fond ───────── */
+  var HEURES = { heritage: '#EFE5D3', diamonds: '#EBD9B6', markets: '#E5C89F', phrase: '#DFBC96', maisons: '#D6AC8C', clients: '#C99C80' }, jour;
+  function journee() {
+    if (!lay || !Z.length) return; if (!jour) { jour = document.createElement('div'); jour.className = 'gp-jr'; lay.appendChild(jour); }
+    var y0 = Z[0].y0, fin = Math.max(document.documentElement.scrollHeight, Z[Z.length - 1].y1) - y0, g = [];
+    Z.forEach(function (p, i) { var c = HEURES[p.k] || '#EFE5D3'; g.push(c + ' ' + Math.round(p.y0 - y0 + (i ? 60 : 0)) + 'px', c + ' ' + Math.round(p.y1 - y0 - 240) + 'px'); });
+    g.push('#C99C80 ' + Math.round(fin) + 'px');
+    jour.style.top = Math.round(y0) + 'px'; jour.style.height = Math.round(fin) + 'px'; jour.style.background = 'linear-gradient(to bottom,' + g.join(',') + ')';
+  }
+  function nuit() { Z.forEach(function (p) { if (p.k !== 'diamonds' && p.k !== 'maisons') return; var e = p.el; while (e && e.getBoundingClientRect().top + scrollY < p.y1 - 2) { e.classList.add('gp-nuit'); e = e.nextElementSibling; } }); }
+
   /* ───────── troisième série ───────── */
   var lt = [], PIN = 58;
   function linteau() {
@@ -332,7 +348,9 @@
     if (M === '3') dessin();
     if (M === '4') horizon();
     if (M === 'a') linteau();
-    if (M === '6' || M === '8' || M === '9') { couche(); poseBandes(); setInterval(poseBandes, 1600); }
+    if (M === '6' || M === '8' || M === '9' || M === 'd' || M === 'f' || M === 'g') { couche(); poseBandes(); setInterval(poseBandes, 1600); }
+    if (M === 'e') { couche(); journee(); setInterval(journee, 1600); }
+    if (M === 'f') { nuit(); setInterval(nuit, 1600); }
     pret = true; window.GP_PAS = pas; pas();
     setInterval(mesure, 1500); addEventListener('resize', mesure);
   }

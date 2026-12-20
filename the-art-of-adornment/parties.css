@@ -80,3 +80,26 @@ html.gpb .nv .n-rk .ca .es:nth-child(3){transform:translateX(calc(var(--gp-x,0)*
   html.gpc .nv.nv .n-hd .m-ph{display:block;position:absolute;left:0;right:0;top:calc(-150*var(--u));margin:0;text-align:center;font:italic 400 calc(40*var(--u))/1.2 'EB Garamond',serif;color:var(--ink,#26221E);z-index:3}
   html.gpc .nv.nv .n-rk{position:relative}
 }
+
+/* ───────── quatrième série : par le fond ───────── */
+/* d. les terres, g. les terres fondues */
+html.gpd .gp-b-diamonds,html.gpg .gp-b-diamonds{--gp-t:#DDD6C3}
+html.gpd .gp-b-markets,html.gpg .gp-b-markets{--gp-t:#E7CFA2}
+html.gpd .gp-b-maisons,html.gpg .gp-b-maisons{--gp-t:#DFC0A8}
+html.gpd .gp-b-clients,html.gpg .gp-b-clients{--gp-t:#CFBB9B}
+html.gpd .gp-b{background:var(--gp-t,transparent)}
+html.gpg .gp-b{top:0;background:radial-gradient(ellipse 75% 60% at 50% 45%,rgba(239,229,211,.5),rgba(239,229,211,0)),linear-gradient(to bottom,transparent,var(--gp-t,transparent) 220px,var(--gp-t,transparent) calc(100% - 220px),transparent)}
+html.gpd .n-rk[data-r="diamonds"],html.gpg .n-rk[data-r="diamonds"]{--mo:#BDB39A}
+html.gpd .n-rk[data-r="markets"],html.gpg .n-rk[data-r="markets"]{--mo:#C9A869}
+html.gpd .n-rk[data-r="maisons"],html.gpg .n-rk[data-r="maisons"]{--mo:#C39C80}
+html.gpd .n-rk[data-r="clients"],html.gpg .n-rk[data-r="clients"]{--mo:#AE9671}
+/* e. la journée */
+html.gpe .gp-jr{position:absolute;left:0;width:100%}
+html.gpe .n-rk[data-r="markets"]{--mo:#C6A473}
+html.gpe .n-rk[data-r="maisons"]{--mo:#B98C6B}
+html.gpe .n-rk[data-r="clients"]{--mo:#A97C60}
+/* f. le jour et la nuit */
+html.gpf .gp-b-diamonds,html.gpf .gp-b-maisons{background:#1F1A15}
+html.gpf .gp-nuit,html.gpf .gp-nuit *{color:#EFE5D3!important;border-color:rgba(239,229,211,.3)!important}
+html.gpf .gp-nuit .n-rk{--mo:#8E7650}
+html.gpf .gp-nuit .mj,html.gpf .gp-nuit .mj *{color:#8E7650!important}
