@@ -1,0 +1,58 @@
+/* The Art of Adornment · « À quoi sert un bijou ? » dans la grotte de Bizmoune, trois mises en scène à essayer (?bz=1 à 3). Script : bizmoune.js. Après une-plus.css.
+   --b : un centième de la hauteur de la scène, pour que les textes suivent sa taille. */
+.nv.nv .phr.bz-on{padding:calc(26*var(--u)) 0 calc(40*var(--u))!important;background-image:none!important}
+.nv .phr.bz-on>button{display:none!important}
+.nv .bz{position:relative;cursor:pointer;outline:0;--lin:#EDE2CC;--orc:#C9A56B;--b:7px}
+.nv .bz-st{position:relative}
+.nv .bz-in{position:absolute;inset:0;will-change:transform}
+.nv .bz-fd{position:absolute;left:0;top:0;width:100%;height:100%;display:block;overflow:visible}
+.nv .bz-pp{position:absolute;inset:0}
+.nv .bz-pp img{position:absolute;left:0;top:0;width:auto;max-width:none;display:block;will-change:transform,opacity;pointer-events:none;user-select:none}
+.nv .bz-fl{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;z-index:1}
+.nv .bz-fl path{fill:none;stroke:#B48E55;stroke-width:1.4;stroke-linejoin:round;opacity:.85}
+.nv .bz-ey{font:500 11px/1.5 var(--o);letter-spacing:.26em;text-transform:uppercase;color:var(--orc);margin:0}
+.nv .bz-ey i{font-style:normal}
+.nv .bz-t{font:400 calc(8.6*var(--b))/1.04 var(--cd);letter-spacing:-.005em;color:var(--lin);margin:0}
+.nv .bz-q{font:italic 400 calc(3.7*var(--b))/1.32 var(--g);color:var(--lin);margin:0}
+.nv .bz-cr{font:500 10px/1.4 var(--o);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);text-align:center;margin:calc(10*var(--u)) 0 0;opacity:.8}
+
+/* 1 La bouche de la grotte */
+.nv .bz1 .bz-h{position:absolute;left:50%;transform:translateX(-50%);text-align:center;z-index:200}
+.nv .bz1 .bz-ey span{display:block}
+.nv .bz1 .bz-ey i{display:none}
+.nv .bz1 .bz-t{margin:calc(2.6*var(--b)) 0 calc(2.2*var(--b));font-size:calc(8.2*var(--b))}
+.nv .bz1 .bz-q{font-size:calc(3.5*var(--b));max-width:30em;margin:0 auto;text-wrap:balance}
+
+/* 2 Le rang */
+.nv .bz2 .bz-st{overflow:hidden}
+.nv .bz2 .bz-h{position:absolute;left:7%;top:calc(15*var(--b));width:52%}
+.nv .bz2 .bz-t{font-size:calc(11*var(--b));margin-top:calc(2.4*var(--b))}
+.nv .bz2 .bz-q{position:absolute;right:7%;top:calc(19.5*var(--b));width:27%;font-size:calc(3.9*var(--b))}
+.nv .bz2 .bz-cm{position:absolute;left:7%;bottom:calc(8.6*var(--b));margin:0;font:500 10px/1 var(--o);letter-spacing:.22em;text-transform:uppercase;color:var(--orc);display:flex;align-items:center;gap:12px}
+.nv .bz2 .bz-cm b{display:block;height:5px;border:1px solid var(--orc);border-top:0;opacity:.9}
+.nv .bz2 .bz-cm span{opacity:.6;margin-left:14px;letter-spacing:.18em}
+
+/* 3 La descente */
+.nv .bz3 .bz-st{overflow:hidden}
+.nv .bz3 .bz-h{position:absolute;left:0;right:0;top:calc(13*var(--b));text-align:center}
+.nv .bz3 .bz-t{font-size:calc(8.4*var(--b));margin-top:calc(2.4*var(--b))}
+.nv .bz3 .bz-n{position:absolute;left:50%;top:0;margin:0;white-space:nowrap;font:400 calc(21*var(--b))/1 var(--cd);letter-spacing:-.01em;color:var(--lin);font-variant-numeric:lining-nums tabular-nums;will-change:transform}
+.nv .bz3 .bz-n small{font:500 11px/1 var(--o);letter-spacing:.3em;text-transform:uppercase;color:var(--orc);margin-left:1.6em;vertical-align:.9em}
+.nv .bz3 .bz-rg{font:500 10px var(--o);letter-spacing:.2em;text-transform:uppercase;fill:var(--orc);opacity:.8}
+.nv .bz3 .bz-q{position:absolute;left:50%;transform:translateX(-50%);width:min(19em,84%);text-align:center;text-wrap:balance;font-size:calc(4.4*var(--b))}
+
+@media (max-width:700px){
+  .nv .bz1 .bz-t{font-size:calc(5.6*var(--b))}
+  .nv .bz1 .bz-q{font-size:calc(2.7*var(--b))}
+  .nv .bz1 .bz-ey,.nv .bz2 .bz-ey,.nv .bz3 .bz-ey{font-size:9px}
+  .nv .bz2 .bz-h{width:86%;top:calc(11*var(--b))}
+  .nv .bz2 .bz-t{font-size:calc(6.4*var(--b))}
+  .nv .bz2 .bz-ey i{display:none}
+  .nv .bz2 .bz-ey span{display:block}
+  .nv .bz2 .bz-q{left:7%;right:7%;width:auto;top:calc(31*var(--b));font-size:calc(3*var(--b))}
+  .nv .bz2 .bz-cm span{display:none}
+  .nv .bz3 .bz-t{font-size:calc(6*var(--b))}
+  .nv .bz3 .bz-n{font-size:calc(9.5*var(--b))}
+  .nv .bz3 .bz-q{font-size:calc(3.2*var(--b))}
+  .nv .bz-cr{font-size:8px;padding:0 16px}
+}
