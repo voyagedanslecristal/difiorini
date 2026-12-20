@@ -108,3 +108,5 @@ html.nv-une #host .tf iframe{mix-blend-mode:multiply}
 /* fenêtre étroite sur ordinateur : les rubriques ne touchent plus les langues */
 @media (min-width:901px) and (max-width:1140px){html.nv-une nav.tb.tb.sc:not(.ov) .hd-2 a{letter-spacing:1.35px!important;font-size:9.8px!important;padding-left:9px!important;padding-right:9px!important}}
 @media (min-width:901px) and (max-width:1010px){html.nv-une nav.tb.tb.sc:not(.ov) .hd-2 a{letter-spacing:.8px!important;font-size:9.4px!important;padding-left:6px!important;padding-right:6px!important}}
+/* Opinion : le halo se fond dans la page, sans bord visible en haut ni en bas (19 déc.) */
+@media (min-width:761px){.nv.nv .op0 .hal{background:radial-gradient(ellipse calc(330*var(--u)) 44% at 50% 46%,#FFFBF0 0,rgba(255,251,240,.75) 42%,rgba(255,251,240,0) 100%)}}
