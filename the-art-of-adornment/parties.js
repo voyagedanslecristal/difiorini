@@ -3,9 +3,16 @@
    ?pt=1 les fenêtres : chaque partie est une salle, éclairée par sa fenêtre (la lumière du jour tombe sur le Lin)
    ?pt=2 les métiers de l'or : chaque grand titre est ouvragé dans un métier (taille-douce, facettes, guilloché, serti, martelé)
    ?pt=3 le dessin d'atelier : derrière chaque grand titre, un tracé au compas se dessine pendant qu'on arrive
+   Deuxième série, sobre, sans ornement :
+   ?pt=4 l'horizon (le nom de la partie où l'on est affleure en bas de l'écran, en très grand, derrière la page)
+   ?pt=5 le mot vient à vous (le grand titre arrive immense et se pose à sa taille)
+   ?pt=6 les feuillets (chaque partie est une feuille posée sur la précédente, une ombre fine au bord)
+   ?pt=7 l'éveil (les œuvres sont en gris, celles de la partie où l'on entre prennent leurs couleurs)
+   ?pt=8 les deux lins (une partie sur deux sur un Lin un peu plus soutenu, d'un bord à l'autre)
+   ?pt=9 la marge (le nom de la partie accompagne la lecture, vertical, dans la marge)
    Styles : parties.css. */
 (function () {
-  var M = (location.search.match(/[?&]pt=([1-3])/) || [])[1] || ''; if (!M) return;
+  var M = (location.search.match(/[?&]pt=([1-9])/) || [])[1] || ''; if (!M) return;
   var H = document.documentElement; H.classList.add('gp', 'gp' + M);
   var NS = 'http://www.w3.org/2000/svg', PI = Math.PI;
   function $(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
@@ -22,7 +29,7 @@
       var key = null;
       if (k.classList.contains('pv-rs')) key = k.getAttribute('data-rb');
       else if (k.querySelector('.phr')) key = 'phrase';
-      else if (k.classList.contains('tf')) key = 'frise'; /* la frise a son propre ciel : pas de fenêtre sur elle */
+      else if (M === '1' && k.classList.contains('tf')) key = 'frise'; /* la frise a son propre ciel : pas de fenêtre sur elle */
       else if (k.querySelector('.vit') || k.classList.contains('pv-ft')) key = 'fin';
       if (!key) return; var b = k.getBoundingClientRect(); if (!b.height) return;
       z.push({ k: key, el: k, y0: b.top + y });
@@ -258,10 +265,38 @@
     });
   }
 
+  /* ───────── deuxième série ───────── */
+  function nom(p) { var mj = p.el.querySelector('.mj'); if (mj) return mj.getAttribute('aria-label') || mj.textContent; var t = (p.el.textContent || '').match(/^[^?？]{3,40}[?？]/); return t ? t[0].replace(/([a-zà-ÿ])([A-Z])/g, '$1 $2') : ''; }
+  var lay, bandes = [];
+  function couche() { lay = document.createElement('div'); lay.className = 'gp-lay'; lay.setAttribute('aria-hidden', 'true'); document.body.insertBefore(lay, document.body.firstChild); }
+  function poseBandes() {
+    if (!lay) return;
+    Z.forEach(function (p, i) { var b = bandes[i];
+      if (!b) { b = document.createElement('div'); b.className = 'gp-b gp-b-' + p.k + (i % 2 ? ' gp-pair' : ''); if (M === '9') b.innerHTML = '<span><i>' + nom(p) + '</i></span>'; lay.appendChild(b); bandes[i] = b; }
+      b.style.top = Math.round(p.y0 - 30) + 'px'; b.style.height = Math.round(p.y1 - p.y0) + 'px'; });
+  }
+  var hz = [];
+  function horizon() {
+    lay = document.createElement('div'); lay.className = 'gp-hz'; lay.setAttribute('aria-hidden', 'true'); document.body.insertBefore(lay, document.body.firstChild);
+    Z.forEach(function (p) { if (p.k === 'phrase') { hz.push(null); return; } var d = document.createElement('div'); d.textContent = nom(p); lay.appendChild(d);
+      d.style.fontSize = '100px'; var w = d.scrollWidth || 1; d.style.fontSize = Math.min(innerWidth * 0.3, 100 * innerWidth * 0.92 / w).toFixed(1) + 'px'; hz.push(d); });
+  }
+  function pasHorizon() {
+    Z.forEach(function (p, i) { var d = hz[i]; if (!d) return; var mj = p.el.querySelector('.mj'), b = mj ? mj.getBoundingClientRect() : { bottom: -999 };
+      var o = poids(p) * cl(-b.bottom / 220); d.style.opacity = o.toFixed(3); d.style.transform = 'translateY(' + (9 + (1 - o) * 30).toFixed(1) + '%)'; });
+  }
+  function pasRubriques() {
+    $('.pv-ct > .pv-rs .n-rk').forEach(function (rk) {
+      var b = rk.getBoundingClientRect(); if (b.bottom < -400 || b.top > innerHeight + 400) return;
+      if (M === '5') { var a = ease((innerHeight - b.top) / (innerHeight * 0.72)); rk.style.setProperty('--gp-z', (1 + (1 - a) * (1 - a) * 2.4).toFixed(4)); rk.style.setProperty('--gp-o', (0.12 + 0.88 * a).toFixed(3)); }
+      else { var c = (b.top + Math.min(b.height, 620) / 2 - innerHeight / 2) / innerHeight; rk.style.setProperty('--gp-e', ease(1 - (Math.abs(c) - 0.2) / 0.3).toFixed(3)); }
+    });
+  }
+
   /* ───────── boucle ───────── */
   var pret = false;
   function pas() {
-    if (pret) { if (M === '1') pasFenetres(); else if (M === '2') pasMetiers(); else pasDessin(); }
+    if (pret) { if (M === '1') pasFenetres(); else if (M === '2') pasMetiers(); else if (M === '3') pasDessin(); else if (M === '4') pasHorizon(); else if (M === '5' || M === '7') pasRubriques(); }
     if (!window.GP_STOP) requestAnimationFrame(pas);
   }
   function depart() {
@@ -270,6 +305,8 @@
     if (M === '1') fenetres();
     if (M === '2') { metiers(); titres = $('.pv-ct > .pv-rs .n-rk'); }
     if (M === '3') dessin();
+    if (M === '4') horizon();
+    if (M === '6' || M === '8' || M === '9') { couche(); poseBandes(); setInterval(poseBandes, 1600); }
     pret = true; window.GP_PAS = pas; pas();
     setInterval(mesure, 1500); addEventListener('resize', mesure);
   }
