@@ -650,8 +650,6 @@ html body.mm-open nav.glass-nav .nav-strip,html body.mm-open nav.glass-nav .nav-
 body.paper .nav-stars i{background:#e2cc9c}
 @keyframes nsDot{0%{opacity:0;transform:scale(.4)}40%{opacity:var(--o,.7);transform:scale(1)}100%{opacity:0;transform:scale(.6)}}
 </style>
-  <link rel="stylesheet" href="/research/affiche.css?v=1">
-  <script src="/research/affiche.js?v=1"></script>
 </head>
 <body>
   <div id="cur"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14"><polygon id="cp" points="7,1.5 12.5,7 7,12.5 1.5,7" fill="none" stroke="#0d1f44" stroke-width="1.2" stroke-linejoin="miter" stroke-miterlimit="50"/></svg></div>
@@ -3193,16 +3191,11 @@ function PageSection({ title, sub, items, isCreative, onPdf }) {
 }
 
 function CreativeDirection({ onPdf }) {
-  return <><PageSection title="Creative Direction" sub="Creative direction begins with the research itself — every project is grounded in original research into history, art, sociology, anthropology, myths and tales. On this foundation, a creative vision takes shape and is carried independently through each stage of its production. From films and visuals to texts, motion design, illustrations, art books and installations, every element is conceived, written and produced by the same hand, ensuring a work of complete coherence from the first idea to the final result." items={CREATIVE_WORKS} isCreative onPdf={onPdf} />
-    <PageSection title="Research" sub="Research is the ground on which every project stands. Each study draws on art history, mythology, philosophy, anthropology and the sociology of luxury, and returns to the primary sources (archives, treatises, myths and works of art) to retrace the meaning of an adornment or a symbol across centuries and cultures. From this patient inquiry emerges a body of knowledge that a Maison can claim as its own, giving a brand or a collection the depth and legitimacy of its origins, and offering creation a foundation it can build upon for years to come." items={WRITINGS} isCreative={false} onPdf={onPdf} /></>;
+  return <PageSection title="Creative Direction" sub="Creative direction begins with the research itself — every project is grounded in original research into history, art, sociology, anthropology, myths and tales. On this foundation, a creative vision takes shape and is carried independently through each stage of its production. From films and visuals to texts, motion design, illustrations, art books and installations, every element is conceived, written and produced by the same hand, ensuring a work of complete coherence from the first idea to the final result." items={CREATIVE_WORKS} isCreative onPdf={onPdf} />;
 }
 
-function WritingResearch() {
-  /* PROPOSITION 20 décembre 2026 : l'affiche « Recherches sur l'art de la parure » (papier K, aquarelle), research/affiche.js.
-     La liste des recherches est conservée telle quelle, sous les projets de Creative Direction. */
-  const ref = React.useRef(null);
-  useEffect(() => { if (window.DFAffiche && ref.current) return window.DFAffiche.mount(ref.current); }, []);
-  return <section ref={ref} className="rf-page" aria-label="Research" />;
+function WritingResearch({ onPdf }) {
+  return <PageSection title="Research" sub="Research is the ground on which every project stands. Each study draws on art history, mythology, philosophy, anthropology and the sociology of luxury, and returns to the primary sources (archives, treatises, myths and works of art) to retrace the meaning of an adornment or a symbol across centuries and cultures. From this patient inquiry emerges a body of knowledge that a Maison can claim as its own, giving a brand or a collection the depth and legitimacy of its origins, and offering creation a foundation it can build upon for years to come." items={WRITINGS} isCreative={false} onPdf={onPdf} />;
 }
 
 function Contact() {
@@ -3852,7 +3845,7 @@ function App() {
     <div style={{ minHeight: "100vh" }}>
       {pdfUrl && <PdfModal url={pdfUrl} label={pdfLabel} onClose={() => setPdfUrl(null)} />}
       <Nav current={page} onChange={setPage} lang={lang} setLang={setLang} />
-      {(page === "Profile" || page === "Direction" || String(page).startsWith("cat:")) && <><Astres page={page} /><LuneFiche /></>}
+      {(page === "Profile" || page === "Direction" || page === "Research" || String(page).startsWith("cat:")) && <><Astres page={page} /><LuneFiche /></>}
       <div className="site-main"><Transition page={page}>
         {page === "Profile" && <Profile />}
         {page === "Direction" && <CreativeDirection onPdf={(url, label) => { setPdfUrl(url); setPdfLabel(label); }} />}
