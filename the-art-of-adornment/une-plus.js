@@ -156,6 +156,53 @@
     n.lang = 'fr'; rs.parentNode.insertBefore(n, rs.nextSibling);
   }
 
+  /* Séparations entre rubriques (propositions : ?sep=1 le rang de pierres, 2 le chiffre, 3 le fil d'or) */
+  var SP = (location.search.match(/[?&]sep=([1-3])/) || [])[1] || '';
+  var TEINTE = { heritage: ['#E4A23A', 'taille coussin'], diamonds: ['#0E7A52', 'taille émeraude'], markets: ['#A0122A', 'taille ovale'], maisons: ['#1D3F96', 'taille coussin'], clients: ['#7A4BA0', 'taille poire'] };
+  function separe() {
+    if (!SP || !window.TAOAGemme) return; var G = window.TAOAGemme, R = ['I', 'II', 'III', 'IV', 'V'];
+    $('.n-rk').forEach(function (rk, i) { if (q1('.up-sp', rk)) return; var k = rk.dataset.r, c = TEINTE[k] || TEINTE.heritage, ph = (q1('.m-ph', rk) || {}).textContent || '', h;
+      if (SP === '1') h = '<div class="sp-l"><i></i><span class="sp-g">' + [18, 25, 38, 25, 18].map(function (w) { return G.gemme(c[0], c[1], w); }).join('') + '</span><i></i></div>';
+      else if (SP === '2') h = '<div class="sp-l"><i></i><b>' + R[i] + '</b><i></i></div>';
+      else h = '<div class="sp-f"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0,0 Q50,200 100,0" fill="none" vector-effect="non-scaling-stroke"/></svg><span class="sp-p">' + G.gemme(c[0], c[1], 34) + '</span></div>';
+      var n = el('div', 'up-sp sp' + SP, h + '<p>' + esc(ph) + '</p>'); rk.insertBefore(n, rk.firstChild); });
+  }
+
+  /* Rubriques : les effets d'Opinion sur les grands titres (couleur du mot, lettres qui s'encrent au survol d'un essai, œuvre qui grandit, léger relief à la souris et au défilement) */
+  var RKS = [], rkt = 0, fin = matchMedia('(hover:hover)').matches || /[?&]fx=1/.test(location.search), RUB = (location.search.match(/[?&]rub=([123])/) || [])[1] || '';
+  function rubriques() {
+    $('.n-rk').forEach(function (rk) { if (rk.dataset.fx) return; var m = q1('.mj', rk), L = m ? $('i', m).filter(function (i) { return !i.classList.contains('sp'); }) : [], es = $('.es', rk); if (!m || !es.length) return; rk.dataset.fx = '1'; rk.classList.add('up-fx'); if (fin) rk.classList.add('up-h'); if (RUB) rk.classList.add('up-r' + RUB);
+      L.forEach(function (i, j) { i.classList.add('f' + Math.min(es.length - 1, Math.floor((j + .5) / L.length * es.length))); });
+      es.forEach(function (e, k) { e.addEventListener('mouseenter', function () { rk.dataset.foc = k; }); e.addEventListener('mouseleave', function () { rk.dataset.foc = ''; }); });
+      if (fin) rk.addEventListener('mousemove', function (ev) { var r = rk.getBoundingClientRect(); rk.style.setProperty('--mx', ((ev.clientX - r.left) / r.width * 2 - 1).toFixed(3)); rk.style.setProperty('--my', ((ev.clientY - r.top) / r.height * 2 - 1).toFixed(3)); });
+      RKS.push(rk); });
+    if (!rkt && RKS.length) { rkt = 1; var sy = function () { var H = innerHeight; RKS.forEach(function (rk) { var r = rk.getBoundingClientRect(); if (r.bottom > -100 && r.top < H + 100) rk.style.setProperty('--sy', Math.max(-1, Math.min(1, (r.top + r.height / 2 - H / 2) / H)).toFixed(3)); }); }; addEventListener('scroll', sy, { passive: true }); sy(); }
+  }
+
+  /* La une : variantes de la bande des quatre essais (?hb=2 noms de rubrique en grand, ?hb=3 bande Lin sous le tableau, avec les œuvres) */
+  var HB = (location.search.match(/[?&]hb=([2-6])/) || [])[1] || '', hbt = 0;
+  function bande4() {
+    if (!HB) return; document.documentElement.classList.add('up-hb' + HB);
+    if (HB === '5' && !hbt) { hbt = 1; var n = 0, tour = function () { var x = $('.hr.hr-f .hr-l a', host); if (!x.length) return; x.forEach(function (e, i) { e.classList.toggle('on', i === n % x.length); }); n++; }; tour(); setInterval(tour, 3600); }
+    if (HB !== '3' && HB !== '6') return;
+    var hr = q1('.hr.hr-f', host), l = hr && q1('.hr-l', hr); if (!l) return; var as = $('a', l), sig = as.map(function (a) { var e = q1('.n-rk [href$="' + a.dataset.slug + '"]', host); e = e && (e.closest('.es') || e); var im = e && q1('.im img', e); return a.dataset.slug + (im ? im.getAttribute('src') : ''); }).join('|');
+    var b = q1('.up-b4', host); if (b && b.dataset.s === sig) return; if (b) b.remove(); b = el('div', 'up-b4' + (HB === '6' ? ' fin' : '')); b.dataset.s = sig;
+    as.forEach(function (a) { var e = q1('.n-rk [href$="' + a.dataset.slug + '"]', host); e = e && (e.closest('.es') || e); var im = e && q1('.im img', e), c = el('a'); c.href = '#';
+      c.innerHTML = '<span class="b4-i">' + (im ? '<img alt="" src="' + esc(im.getAttribute('src')) + '">' : '') + '</span><span class="b4-x"><span class="b4-k">' + esc(q1('.hr-lk', a).textContent) + '</span><span class="b4-t">' + esc(q1('.hr-lt', a).textContent) + '</span></span>';
+      c.addEventListener('click', function (ev) { ev.preventDefault(); a.click(); }); b.appendChild(c); });
+    hr.parentNode.insertBefore(b, hr.nextSibling); var hb = q1('.hr-b', hr); if (hb) b.style.setProperty('--b4x', Math.round(hb.getBoundingClientRect().left - hr.getBoundingClientRect().left) + 'px');
+  }
+  /* Menu : versions du panneau des rubriques (?mn=1 à 3) ; le nom de la rubrique est passé au panneau pour le grand mot */
+  var MN = (location.search.match(/[?&]mn=([1-5])/) || [])[1] || '';
+  if (MN) { document.documentElement.classList.add('up-mn' + MN); var nv0 = document.querySelector('nav.tb'); if (nv0) new MutationObserver(function () { var fi = nv0.querySelector('.lc-fe .fi'), fp = fi && fi.querySelector('.fp'); if (!fp || fi.dataset.t) return; var a = nv0.querySelector('.hd-2 a[data-sec="' + fp.dataset.sec7 + '"]'), t = a ? a.textContent.trim() : ''; fi.dataset.t = t; fi.style.setProperty('--n', Math.max(5, t.length)); var fe = fi.parentNode; fe.style.setProperty('--ft', Math.round(fe.getBoundingClientRect().top) + 'px'); if (!fe.dataset.mv) { fe.dataset.mv = '1'; fe.addEventListener('mousemove', function (ev) { var r = fe.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height; fe.style.setProperty('--mx', (x * 2 - 1).toFixed(3)); fe.style.setProperty('--my', (y * 2 - 1).toFixed(3)); fe.style.setProperty('--px', (x * 100).toFixed(1) + '%'); fe.style.setProperty('--py', (y * 100).toFixed(1) + '%'); }); } }).observe(nv0, { childList: true, subtree: true }); }
+  /* Le logo : le sous-titre en petites capitales autour d'une grande esperluette (styles : une-plus.css). Le chinois garde sa ligne. */
+  (function () {
+    var nv = document.querySelector('nav.tb'), bo = nv && nv.querySelector('.tt'), so = bo && bo.querySelector('.tt-s'); if (!so) return;
+    var a = document.createElement('span'); a.className = 'tt-a'; a.setAttribute('aria-hidden', 'true'); bo.appendChild(a);
+    function deux(t, k) { var w = t.split(' '), best = 1, d = 1e9, i; if (k && w.length > k) { best = k; d = -1; } for (i = 1; i < w.length; i++) { var x = Math.abs(w.slice(0, i).join(' ').length - w.slice(i).join(' ').length); if (x < d) { d = x; best = i; } } return w.length < 2 ? esc(t) : esc(w.slice(0, best).join(' ')) + '<br>' + esc(w.slice(best).join(' ')); }
+    function ecrire() { var t = so.textContent.trim(), m = t.match(/^(.+?)\s(et|and|e|und|y)\s(.+)$/); document.documentElement.classList.toggle('up-lg', !!m); if (!m) { a.innerHTML = ''; return; } a.innerHTML = '<span class="a1">' + deux(m[1], 2) + '</span><i>&amp;</i><span class="a2">' + deux(m[3]) + '</span>'; }
+    new MutationObserver(ecrire).observe(so, { childList: true, characterData: true, subtree: true }); ecrire();
+  })();
   var t = 0;
   /* sous les langues (219) : l'Encyclopédie et le Lexique des pierres, en petites capitales discrètes ; sur téléphone, dans le menu */
   function savoirs() {
@@ -164,7 +211,7 @@
     if (x && x.dataset.l !== L()) { x.dataset.l = L(); x.innerHTML = '<a href="' + LEX + '#encyclopedie">' + esc(u.en) + '</a><a href="' + LEX + '#pierres">' + esc(u.pi) + '</a>'; }
     if (mm) { $('a.tb-xm', mm).forEach(function (a) { a.remove(); }); var ml = q1('.tb-l', mm); [[u.en, '#encyclopedie'], [u.pi, '#pierres']].forEach(function (v) { var a = el('a', 'tb-xm'); a.href = LEX + v[1]; a.textContent = v[0]; mm.insertBefore(a, ml); }); }
   }
-  function tout() { t = 0; savoirs(); if (q1('.pv-ar', host)) return; selection(); vitrine(); bandeau(); }
+  function tout() { t = 0; savoirs(); if (q1('.pv-ar', host)) return; selection(); vitrine(); bandeau(); separe(); rubriques(); bande4(); }
   new MutationObserver(function () { if (!t) t = requestAnimationFrame(tout); }).observe(host, { childList: true, subtree: true });
   tout();
 })();
