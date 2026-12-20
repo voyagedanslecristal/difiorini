@@ -434,3 +434,37 @@ nav.tb .tb-x{display:none}
 @keyframes up-mot{from{opacity:0;translate:calc(-50% + 9%) 0;letter-spacing:.12em}}
 @keyframes up-oe{from{opacity:0;transform:translate(calc(-70*var(--u)),calc(30*var(--u)))}}
 @keyframes up-ph{from{opacity:0}}
+/* Menu immersif, affiné : mot en filet, titres plus légers, filet court sous les œuvres */
+@media (min-width:901px){
+  html.up-mn4 .lc-fe .fi::before,html.up-mn5 .lc-fe .fi::before{font-size:min(calc(250*var(--u)),calc(1284*var(--u)*1.08/var(--n,8)));letter-spacing:.1em;margin-right:-.1em;top:calc(30*var(--u));color:transparent;-webkit-text-stroke:.6px rgba(156,124,70,.8)}
+  html.up-mn5 .lc-fe .fi::before{-webkit-text-stroke:.5px rgba(217,197,156,.6)}
+  html.up-mn4 .lc-fe img,html.up-mn5 .lc-fe img{height:min(calc(100vh - var(--ft,200px) - 290*var(--u)),calc(330*var(--u)));margin-bottom:calc(26*var(--u))}
+  html.up-mn4 .lc-fe .fi,html.up-mn5 .lc-fe .fi{gap:calc(26*var(--u)) calc(90*var(--u));padding:calc(40*var(--u)) calc(60*var(--u)) calc(40*var(--u))}
+  html.up-mn4 .lc-fe b,html.up-mn5 .lc-fe b{font-size:calc(22*var(--u));line-height:1.22;letter-spacing:.005em}
+  html.up-mn4 body nav.tb.tb.tb.tb .lc-fe .fp,html.up-mn5 body nav.tb.tb.tb.tb .lc-fe .fp{font-size:calc(19*var(--u));border-top:0;padding-top:calc(22*var(--u));position:relative}
+  html.up-mn4 .lc-fe .fp::before,html.up-mn5 .lc-fe .fp::before{content:'';position:absolute;left:50%;top:0;width:calc(64*var(--u));margin-left:calc(-32*var(--u));border-top:.5px solid rgba(156,124,70,.9)}
+  html.up-mn5 .lc-fe .fp::before{border-top-color:rgba(217,197,156,.7)}
+  html.up-mn4 .lc-fe{box-shadow:inset 0 .5px 0 rgba(156,124,70,.8)}
+  html.up-mn4 .lc-fe button[data-v]:hover img,html.up-mn5 .lc-fe button[data-v]:hover img{scale:1.04}
+}
+/* Le logo (20 décembre 2026, d'après l'image de Laura-Rachel) : « THE ART of » plus grand et détaché au-dessus d'ADORNMENT ;
+   le sous-titre en petites capitales, sur deux lignes de part et d'autre d'une grande esperluette. Sur toutes les pages. */
+.tt-a{display:none}
+html.up-lg nav.tb .tt-s{display:none!important}
+html.up-lg nav.tb .tt-a{display:flex;align-items:center;justify-content:center;gap:.9em;margin-top:13px;font:400 9.5px/1.9 'Libre Caslon Text','EB Garamond',serif;letter-spacing:.24em;text-transform:uppercase;white-space:nowrap;color:#4A4239!important}
+html.up-lg nav.tb .tt-a span{display:block}
+html.up-lg nav.tb .tt-a .a1{text-align:right}
+html.up-lg nav.tb .tt-a .a2{text-align:left}
+html.up-lg nav.tb .tt-a i{font:italic 400 3.5em/1 'EB Garamond',serif;letter-spacing:0;text-transform:none;translate:0 -.04em}
+html.up-lg.ovh nav.tb.ov .tt-a{color:rgba(255,252,244,.96)!important}
+html.up-lg.lc-nuit nav.tb .tt-a{color:#BBAD99!important}
+html.up-lg nav.tb.sc .tt-a{display:none}
+@media (min-width:1100px),(min-width:1020px) and (orientation:landscape){
+  html.up-lg.ovh body nav.tb:not(.ov) .tt-a{display:none}
+  html.up-lg.tt-on.ovh body nav.tb.ov .tt-ms{width:calc(var(--hw,1100px)*.242);top:calc(var(--hw,1100px)*.0265)}
+  html.up-lg.tt-on.ovh body nav.tb.ov .tt-a{position:absolute;right:2px;top:calc(var(--hw,1100px)*.0475);margin:0;translate:0 -50%;font-size:calc(var(--hw,1100px)*.0108);letter-spacing:.26em;line-height:2}
+}
+@media (max-width:1019.98px),(max-width:1099.98px) and (orientation:portrait){
+  html.up-lg nav.tb .tt-a{font-size:clamp(7px,1.55vw,9.5px);letter-spacing:.2em;margin-top:9px;line-height:1.8}
+}
+html.up-lg nav.tb .tt-a span,html.up-lg nav.tb .tt-a i{color:inherit!important}
