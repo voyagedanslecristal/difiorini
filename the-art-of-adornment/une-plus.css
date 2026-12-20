@@ -524,3 +524,57 @@ html.up-lg nav.tb .tt-a span,html.up-lg nav.tb .tt-a i{color:inherit!important}
 @keyframes up-li{from{opacity:0;margin-left:calc(-24*var(--u))}}
 @keyframes up-trace{to{stroke-dashoffset:0}}
 @keyframes up-ast{from{opacity:0;scale:.9}}
+/* Menu, panneaux compacts (20 décembre 2026) : ?mn=a le voile, b le velours, c le reflet, d le ruban, e les cartels, f le filet d'or */
+@media (min-width:901px){
+  html.up-mna .lc-fe .fi,html.up-mnb .lc-fe .fi,html.up-mnc .lc-fe .fi,html.up-mne .lc-fe .fi,html.up-mnf .lc-fe .fi{grid-template-columns:calc(230*var(--u)) repeat(3,minmax(0,1fr));gap:calc(44*var(--u));padding:calc(26*var(--u)) 0 calc(26*var(--u));align-items:end}
+  html.up-mna .lc-fe b,html.up-mnb .lc-fe b,html.up-mnc .lc-fe b,html.up-mnd .lc-fe b,html.up-mne .lc-fe b,html.up-mnf .lc-fe b{min-height:0;font-size:calc(19*var(--u));line-height:1.22}
+  html.up-mna .lc-fe img,html.up-mnb .lc-fe img,html.up-mnf .lc-fe img{height:calc(150*var(--u));margin-bottom:calc(14*var(--u))}
+  html.up-mna .lc-fe button[data-v],html.up-mnb .lc-fe button[data-v],html.up-mnc .lc-fe button[data-v],html.up-mnd .lc-fe button[data-v],html.up-mne .lc-fe button[data-v],html.up-mnf .lc-fe button[data-v]{animation:up-oe2 .9s cubic-bezier(.2,.7,.2,1) both}
+  html.up-mna .lc-fe button[data-v]:nth-of-type(3),html.up-mnb .lc-fe button[data-v]:nth-of-type(3),html.up-mnc .lc-fe button[data-v]:nth-of-type(3),html.up-mnd .lc-fe button[data-v]:nth-of-type(3),html.up-mne .lc-fe button[data-v]:nth-of-type(3),html.up-mnf .lc-fe button[data-v]:nth-of-type(3){animation-delay:.07s}
+  html.up-mna .lc-fe button[data-v]:nth-of-type(4),html.up-mnb .lc-fe button[data-v]:nth-of-type(4),html.up-mnc .lc-fe button[data-v]:nth-of-type(4),html.up-mnd .lc-fe button[data-v]:nth-of-type(4),html.up-mne .lc-fe button[data-v]:nth-of-type(4),html.up-mnf .lc-fe button[data-v]:nth-of-type(4){animation-delay:.14s}
+
+  /* a · le voile : le tableau continue sous le menu, assombri ; pas de panneau */
+  html.up-mna .lc-fe{background:linear-gradient(rgba(16,12,9,.97),rgba(20,15,11,.96));box-shadow:0 40px 60px -20px rgba(16,12,9,.5)}
+  html.up-mna body nav.tb.tb.tb.tb .lc-fe button{color:#F6EFE2!important}
+  html.up-mna body nav.tb.tb.tb.tb .lc-fe .fp{color:rgba(246,239,226,.82)!important;font-size:calc(20*var(--u))}
+  html.up-mna .lc-fe img{mix-blend-mode:normal!important}
+  html.up-mna .lc-fe .jo{filter:drop-shadow(0 12px 14px rgba(0,0,0,.6))}
+
+  /* b · le velours : un écrin brun profond, les bijoux éclairés d'en haut */
+  html.up-mnb .lc-fe{background:radial-gradient(ellipse 60% 120% at 50% 0,#4A3624 0,#2A1E14 55%,#1E150E 100%);box-shadow:inset 0 .5px 0 rgba(205,184,143,.6),inset 0 -.5px 0 rgba(205,184,143,.35)}
+  html.up-mnb body nav.tb.tb.tb.tb .lc-fe button{color:#F1E6D2!important}
+  html.up-mnb body nav.tb.tb.tb.tb .lc-fe .fp{color:#CDB88F!important;font-size:calc(20*var(--u))}
+  html.up-mnb .lc-fe img{mix-blend-mode:normal!important}
+  html.up-mnb .lc-fe .jo{filter:drop-shadow(0 14px 12px rgba(0,0,0,.55))}
+
+  /* c · le reflet : sur le Lin, chaque œuvre posée sur une glace, son reflet dessous */
+  html.up-mnc .lc-fe{background:linear-gradient(#F3EBDD,#E9DDC9)}
+  html.up-mnc .lc-fe img{height:calc(120*var(--u));margin:0;-webkit-box-reflect:below calc(2*var(--u)) linear-gradient(transparent 58%,rgba(255,255,255,.28))}
+  html.up-mnc .lc-fe b{margin-top:calc(58*var(--u))}
+  html.up-mnc body nav.tb.tb.tb.tb .lc-fe .fp{font-size:calc(20*var(--u))}
+
+  /* d · le ruban : une seule ligne fine, petite œuvre et titre côte à côte */
+  html.up-mnd .lc-fe{background:#F1E8D9;box-shadow:inset 0 -.5px 0 rgba(38,34,30,.4)}
+  html.up-mnd .lc-fe .fi{grid-template-columns:calc(230*var(--u)) repeat(3,minmax(0,1fr));gap:0;padding:calc(16*var(--u)) 0;align-items:center}
+  html.up-mnd .lc-fe .fi button[data-v]{display:grid;grid-template-columns:calc(78*var(--u)) 1fr;gap:calc(16*var(--u));align-items:center;text-align:left;padding:0 calc(22*var(--u));border-left:.5px solid rgba(38,34,30,.25)}
+  html.up-mnd .lc-fe img{height:calc(78*var(--u));margin:0}
+  html.up-mnd body nav.tb.tb.tb.tb .lc-fe .fp{font-size:calc(18*var(--u))}
+
+  /* e · les cartels : chaque œuvre suivie d'un cartel de musée, numéro et titre */
+  html.up-mne .lc-fe{background:linear-gradient(#F4ECDF,#ECE1CF)}
+  html.up-mne .lc-fe .fi{counter-reset:ct}
+  html.up-mne .lc-fe button[data-v]{counter-increment:ct;display:grid!important;grid-template-columns:calc(112*var(--u)) 1fr;gap:calc(18*var(--u));align-items:end;text-align:left!important}
+  html.up-mne .lc-fe img{height:calc(124*var(--u));margin:0}
+  html.up-mne .lc-fe b{border-top:.5px solid rgba(156,124,70,.8);padding-top:calc(10*var(--u));font-size:calc(18*var(--u))}
+  html.up-mne .lc-fe b::before{content:counter(ct,upper-roman);display:block;font:500 calc(9*var(--u))/1 var(--o);letter-spacing:.22em;color:#9C7C46;margin-bottom:calc(8*var(--u))}
+  html.up-mne body nav.tb.tb.tb.tb .lc-fe .fp{font-size:calc(20*var(--u))}
+
+  /* f · le filet d'or : Lin clair, un filet d'or court sous chaque œuvre, titres en italique */
+  html.up-mnf .lc-fe{background:radial-gradient(ellipse 55% 140% at 60% 0,#FFFBF2 0,#F1E8D9 70%);box-shadow:inset 0 .5px 0 rgba(156,124,70,.7)}
+  html.up-mnf .lc-fe button[data-v] b{font:italic 400 calc(20*var(--u))/1.22 var(--g)}
+  html.up-mnf .lc-fe button[data-v] img{margin-bottom:calc(16*var(--u))}
+  html.up-mnf .lc-fe button[data-v] b::before{content:'';display:block;width:calc(34*var(--u));margin:0 auto calc(12*var(--u));border-top:.5px solid #B4925A}
+  html.up-mnf body nav.tb.tb.tb.tb .lc-fe .fp{font:400 calc(26*var(--u))/1.15 var(--cd)!important;font-style:normal!important;color:#26221E!important}
+}
+@keyframes up-oe2{from{opacity:0;translate:0 calc(14*var(--u))}}
+html nav.tb.lc-ouv .tb-x{opacity:0;pointer-events:none}
