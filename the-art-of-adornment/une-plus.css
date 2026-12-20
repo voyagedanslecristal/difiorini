@@ -578,3 +578,54 @@ html.up-lg nav.tb .tt-a span,html.up-lg nav.tb .tt-a i{color:inherit!important}
 }
 @keyframes up-oe2{from{opacity:0;translate:0 calc(14*var(--u))}}
 html nav.tb.lc-ouv .tb-x{opacity:0;pointer-events:none}
+/* Menu, panneaux en images (20 décembre 2026) : ?mn=g le triptyque, h le grand plan, i les niches. Photographies : grand-<essai>.jpg */
+.lc-fe .gr{display:none}
+@media (min-width:901px){
+  html.up-mng .lc-fe,html.up-mnh .lc-fe,html.up-mni .lc-fe{background:#15100C;overflow:hidden}
+  html.up-mng .lc-fe img,html.up-mnh .lc-fe img,html.up-mni .lc-fe img{display:none}
+  html.up-mng body nav.tb.tb.tb.tb .lc-fe button,html.up-mnh body nav.tb.tb.tb.tb .lc-fe button,html.up-mni body nav.tb.tb.tb.tb .lc-fe button{color:#FFFCF4!important}
+  html.up-mng .lc-fe b,html.up-mnh .lc-fe b,html.up-mni .lc-fe b{min-height:0}
+
+  /* g · le triptyque : trois volets en pleine largeur ; le volet survolé s'élargit */
+  html.up-mng .lc-fe{height:max(330px,46vh)}
+  html.up-mng .lc-fe .fi{display:flex;width:100%!important;max-width:none!important;margin:0!important;padding:0;gap:0;height:100%;position:relative;align-items:stretch}
+  html.up-mng .lc-fe .fi button[data-v]{position:relative;flex:1 1 0;min-width:0;height:100%;overflow:hidden;transition:flex-grow .9s cubic-bezier(.2,.7,.2,1),opacity .5s;border-left:.5px solid rgba(217,197,156,.7);counter-increment:tr}
+  html.up-mng .lc-fe .fi{counter-reset:tr}
+  html.up-mng .lc-fe .fi button[data-v]:hover{flex-grow:1.9}
+  html.up-mng .lc-fe .gr{display:block;position:absolute;inset:0;background-size:cover;background-position:50% 40%;transition:scale 1.6s cubic-bezier(.2,.7,.2,1);animation:up-gr 1.4s cubic-bezier(.2,.7,.2,1) both}
+  html.up-mng .lc-fe button[data-v]:nth-of-type(3) .gr{animation-delay:.1s}
+  html.up-mng .lc-fe button[data-v]:nth-of-type(4) .gr{animation-delay:.2s}
+  html.up-mng .lc-fe button[data-v]:hover .gr{scale:1.06}
+  html.up-mng .lc-fe .gr::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(16,12,9,.55),rgba(16,12,9,0) 32%,rgba(16,12,9,0) 42%,rgba(16,12,9,.9) 88%)}
+  html.up-mng .lc-fe b{position:absolute;left:calc(34*var(--u));right:calc(34*var(--u));bottom:calc(28*var(--u));text-align:left;font-size:calc(27*var(--u));line-height:1.14;text-wrap:balance}
+  html.up-mng .lc-fe b::before{content:counter(tr,upper-roman);display:block;font:500 calc(9.5*var(--u))/1 var(--o);letter-spacing:.24em;color:#E3CFA3;margin-bottom:calc(12*var(--u))}
+  html.up-mng body nav.tb.tb.tb.tb .lc-fe .fp{position:absolute;left:calc(34*var(--u));top:calc(24*var(--u));z-index:3;color:#FFFCF4!important;font-size:calc(19*var(--u));text-shadow:0 0 14px rgba(16,12,9,.9);pointer-events:none}
+  html.up-mng .lc-fe .fi:has(button[data-v]:hover) button:not(:hover){opacity:1}
+  html.up-mng .lc-fe .fi:has(button[data-v]:hover) button[data-v]:not(:hover) .gr{filter:brightness(.55)}
+  html.up-mng .lc-fe .gr{transition:scale 1.6s cubic-bezier(.2,.7,.2,1),filter .6s}
+
+  /* h · le grand plan : une seule image en pleine largeur, celle de l'essai survolé ; les titres à gauche */
+  html.up-mnh .lc-fe{height:max(350px,50vh)}
+  html.up-mnh .lc-fe .fi{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;width:100%!important;max-width:none!important;margin:0!important;box-sizing:border-box;height:100%;gap:0;padding:0 0 calc(34*var(--u)) max(24px,calc((100vw - 1284*var(--u))/2));position:relative;isolation:isolate;counter-reset:tr}
+  html.up-mnh .lc-fe .gr{display:block;position:absolute;inset:0;z-index:-2;background-size:cover;background-position:50% 38%;opacity:0;scale:1.05;transition:opacity .9s,scale 2.4s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+  html.up-mnh .lc-fe .fi:has(button[data-v]:nth-of-type(2):hover) .g0,html.up-mnh .lc-fe .fi:has(button[data-v]:nth-of-type(3):hover) .g1,html.up-mnh .lc-fe .fi:has(button[data-v]:nth-of-type(4):hover) .g2,html.up-mnh .lc-fe .fi:not(:has(button[data-v]:hover)) .g0{opacity:1;scale:1}
+  html.up-mnh .lc-fe .fi::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(16,12,9,.94),rgba(16,12,9,.8) 30%,rgba(16,12,9,.25) 58%,rgba(16,12,9,0) 78%)}
+  html.up-mnh .lc-fe .fi:has(button[data-v]:hover) button:not(:hover){opacity:1}
+  html.up-mnh .lc-fe .fi:has(button[data-v]:hover) button[data-v]:not(:hover) b{opacity:.5}
+  html.up-mnh body nav.tb.tb.tb.tb .lc-fe .fp{color:#E3CFA3!important;font-size:calc(20*var(--u));margin-bottom:calc(20*var(--u));text-align:left;align-self:flex-start}
+  html.up-mnh .lc-fe .fi button[data-v]{counter-increment:tr;width:calc(460*var(--u));text-align:left;padding:calc(15*var(--u)) 0;border-top:.5px solid rgba(255,252,244,.4);display:flex;align-items:baseline;gap:calc(20*var(--u))}
+  html.up-mnh .lc-fe .fi button[data-v]:nth-of-type(4){border-bottom:.5px solid rgba(255,252,244,.4)}
+  html.up-mnh .lc-fe .fi button[data-v]::before{content:counter(tr,upper-roman);font:500 calc(9.5*var(--u))/1 var(--o);letter-spacing:.24em;color:#E3CFA3;width:calc(24*var(--u));flex:none}
+  html.up-mnh .lc-fe b{font-size:calc(26*var(--u));line-height:1.14}
+
+  /* i · les niches : trois niches en arc, comme des reliquaires, sur un brun profond */
+  html.up-mni .lc-fe{background:radial-gradient(ellipse 70% 130% at 55% 0,#3D2D1E 0,#1E160F 60%,#15100C 100%)}
+  html.up-mni .lc-fe .fi{grid-template-columns:calc(230*var(--u)) repeat(3,minmax(0,1fr));gap:calc(54*var(--u));padding:calc(34*var(--u)) 0 calc(30*var(--u));align-items:end}
+  html.up-mni .lc-fe .gr{display:block;height:calc(250*var(--u));border-radius:999px 999px 0 0;background-size:cover;background-position:50% 40%;outline:.5px solid rgba(217,197,156,.8);outline-offset:calc(7*var(--u));margin:calc(8*var(--u)) calc(8*var(--u)) calc(26*var(--u));transition:translate .8s cubic-bezier(.2,.7,.2,1);animation:up-gr 1.2s cubic-bezier(.2,.7,.2,1) both}
+  html.up-mni .lc-fe button[data-v]:nth-of-type(3) .gr{animation-delay:.1s}
+  html.up-mni .lc-fe button[data-v]:nth-of-type(4) .gr{animation-delay:.2s}
+  html.up-mni .lc-fe button[data-v]:hover .gr{translate:0 calc(-6*var(--u))}
+  html.up-mni .lc-fe b{font-size:calc(21*var(--u));line-height:1.2}
+  html.up-mni body nav.tb.tb.tb.tb .lc-fe .fp{color:#D9C59C!important;font-size:calc(21*var(--u));align-self:center}
+}
+@keyframes up-gr{from{opacity:0}}
