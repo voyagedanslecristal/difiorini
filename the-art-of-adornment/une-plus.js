@@ -223,7 +223,7 @@
       bg.dataset.r = r; void im.offsetWidth; $('img', bg).forEach(function (x) { x.classList.toggle('on', x === im); });
     }
     new MutationObserver(function () {
-      var fi = q1('.lc-fe .fi', nav), fp = fi && q1('.fp', fi); if (!fp || fi.dataset.tj) return; fi.dataset.tj = '1';
+      var fi = q1('.lc-fe .fi', nav), fp = fi && q1('.fp', fi); if (!fp || fi.dataset.tj || root.clientWidth <= 900) return; fi.dataset.tj = '1';
       var r = fp.dataset.sec7, a = q1('.hd-2 a[data-sec="' + r + '"]', nav), t = a ? a.textContent.trim() : '', l = L();
       geo(); fi.dataset.r = r;
       $('button[data-v]', fi).forEach(function (b, i) { b.style.setProperty('--i', i); var x = q1('b', b); if (x) x.dataset.n = ['I', 'II', 'III'][i]; });
@@ -235,7 +235,7 @@
     nav.addEventListener('mousemove', function (ev) { nav.style.setProperty('--mx', (ev.clientX / innerWidth * 2 - 1).toFixed(3)); nav.style.setProperty('--my', (ev.clientY / innerHeight * 2 - 1).toFixed(3)); });
     addEventListener('resize', geo); addEventListener('scroll', geo, { passive: true }); geo();
     /* les tableaux sont prêts avant qu'on les demande */
-    if (TJ) nav.addEventListener('mouseover', function pre() { nav.removeEventListener('mouseover', pre); Object.keys(CR).forEach(function (k) { new Image().src = 'menu-' + k + '.jpg'; }); });
+    if (TJ) { var prets = 0, pre = function () { if (prets || root.clientWidth <= 900) return; prets = 1; Object.keys(CR).forEach(function (k) { new Image().src = 'menu-' + k + '.jpg'; }); }; nav.addEventListener('mouseover', pre); if (matchMedia('(hover:hover)').matches) addEventListener('load', function () { setTimeout(pre, 2500); }); }
   }
   /* Le logo : le sous-titre en petites capitales autour d'une grande esperluette (styles : une-plus.css). Le chinois garde sa ligne. */
   (function () {
