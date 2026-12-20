@@ -94,3 +94,29 @@
 .nv .pa6 .pa-qq{color:#F1E4CC}
 .nv .pa6 .pa-cr{color:#B8A07E}
 .nv .pa6 .pa-cq use{filter:drop-shadow(0 0 6px rgba(240,170,80,.35))}
+
+/* 7, 8, 9 : les vraies perles de Bizmoune */
+.nv .pa-pp{position:absolute;inset:0;pointer-events:none}
+.nv .pa-pp img{position:absolute;left:0;top:0;width:auto;max-width:none;will-change:transform;filter:drop-shadow(0 6px 6px rgba(20,12,6,.45))}
+.nv .pa-fs{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.nv :is(.pa7,.pa8,.pa9) .pa-th{fill:none;stroke:#B8915A;stroke-width:1.1}
+.nv :is(.pa7,.pa8,.pa9) .pa-cr{margin-top:14px}
+.nv :is(.pa7,.pa8,.pa9) .pa-qq{margin:14px auto 0;max-width:30ch;font:italic 400 clamp(19px,1.7vw,25px)/1.35 var(--g)}
+.nv :is(.pa7,.pa8,.pa9) .pa-ks{margin-bottom:14px}
+.nv .pa-nuit{display:none}
+.nv.nv .phr.pa-on:has(:is(.pa7,.pa8)){background:radial-gradient(ellipse at 50% 45%,#2A1C12,#160E09 75%)!important;padding:calc(50*var(--u)) 0 calc(40*var(--u))!important}
+.nv :is(.pa7,.pa8) .pa-t,.nv :is(.pa7,.pa8) .pa-qq{color:#F1E4CC}
+.nv :is(.pa7,.pa8) .pa-ks{color:#D2A868}
+.nv :is(.pa7,.pa8) .pa-cr{color:#A8927A}
+.nv .pa7 .pa-st{width:min(1240px,94vw);height:max(560px,min(46vw,700px))}
+.nv .pa7 .pa-h{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,40%);text-align:center;opacity:0}
+.nv .pa7 .pa-cm{position:absolute;left:calc(50% - 30%);bottom:9%;font:500 10px var(--o);letter-spacing:.2em;color:#C8B89E;border-top:1px solid #C8B89E;padding-top:4px;width:40px;text-align:center}
+.nv .pa8 .pa-st{width:100%;max-width:none;height:max(520px,min(44vw,640px));overflow:hidden}
+.nv .pa8 .pa-h{position:absolute;left:50%;top:22%;transform:translateX(-50%);width:min(520px,70%);text-align:center;z-index:3}
+.nv .pa8 .pa-nuit{display:block;position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(circle at var(--fx,50%) var(--fy,40%),rgba(255,190,110,.12),rgba(22,14,9,0) calc(var(--fr,30%)*.35),rgba(22,14,9,.45) calc(var(--fr,30%)*.9),rgba(22,14,9,.78) calc(var(--fr,30%)*1.6))}
+.nv .pa8 .pa-pp img{filter:drop-shadow(0 8px 8px rgba(0,0,0,.55))}
+.nv .pa9 .pa-st{width:min(1320px,96vw);height:max(520px,min(40vw,620px))}
+.nv .pa9 .pa-gr{position:absolute;left:0;top:0;width:50%;height:auto;display:block;box-shadow:0 1px 0 rgba(38,34,30,.15)}
+.nv .pa9 .pa-h{position:absolute;right:0;top:4%;width:44%;text-align:left;opacity:0}
+.nv .pa9 .pa-h .pa-t,.nv .pa9 .pa-ks,.nv .pa9 .pa-qq{text-align:left;margin-left:0}
+@media (max-width:760px){.nv .pa7 .pa-st{height:120vw}.nv .pa9 .pa-gr{width:100%}.nv .pa9 .pa-st{height:auto;min-height:150vw}.nv .pa9 .pa-h{position:relative;width:100%;top:auto;margin-top:66vw}}
