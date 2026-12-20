@@ -1,11 +1,11 @@
 /* Les grandes parties de la une (Héritage, Gemmes, Marchés, Maisons, Homo adornatus) : propositions pour les distinguer.
-   ?pa=1 les salles (chaque partie a la couleur de mur de sa pierre, la page change de salle en défilant)
-   ?pa=2 la lumière de la pierre (la lumière passe à travers la pierre de la partie et danse sur le Lin)
-   ?pa=3 le projecteur (entre deux parties la salle s'éteint, un faisceau trouve le titre, puis la lumière revient)
-   ?pa=4 l'écrin (un velours de la couleur de la pierre s'ouvre sur le grand titre)
-   Styles : parties.css. Rien ne change sans ?pa=. */
+   ?pt=1 les salles (chaque partie a la couleur de mur de sa pierre, la page change de salle en défilant)
+   ?pt=2 la lumière de la pierre (la lumière passe à travers la pierre de la partie et danse sur le Lin)
+   ?pt=3 le projecteur (entre deux parties la salle s'éteint, un faisceau trouve le titre, puis la lumière revient)
+   ?pt=4 l'écrin (un velours de la couleur de la pierre s'ouvre sur le grand titre)
+   Styles : parties.css. Rien ne change sans ?pt=. */
 (function () {
-  var PA = (location.search.match(/[?&]pa=([1-4])/) || [])[1] || ''; if (!PA) return;
+  var PA = (location.search.match(/[?&]pt=([1-4])/) || [])[1] || ''; if (!PA) return;
   var H = document.documentElement; H.classList.add('pa', 'pa' + PA);
   var LIN = [239, 229, 211], INK = [38, 34, 30];
   /* pierre de chaque partie : [mur (salles), lumière (pierre), velours (écrin)] */
@@ -41,14 +41,14 @@
     return w;
   }
 
-  /* ?pa=1 les salles */
+  /* ?pt=1 les salles */
   function salles() {
     var w = poids(), bg = LIN, s = 0; parts.forEach(function (p, i) { if (w[i] > 0 && P[p.k]) { bg = mix(bg, P[p.k].mur, w[i]); s = Math.max(s, w[i]); } });
     fond.style.background = rgb(bg); H.style.setProperty('--pa-fg', rgb(mix(INK, [236, 226, 206], ease((s - 0.25) / 0.5))));
     H.style.setProperty('--pa-s', s.toFixed(3)); H.classList.toggle('pa-nuit', s > 0.5);
   }
 
-  /* ?pa=2 la lumière de la pierre : caustiques (WebGL), teintes de la pierre, un peu de feu (dispersion) */
+  /* ?pt=2 la lumière de la pierre : caustiques (WebGL), teintes de la pierre, un peu de feu (dispersion) */
   var gl, prog, cv, t0 = performance.now(), uT, uC, uR, vis = 0, tint = [1, 1, 1];
   function lumiere() {
     cv = document.createElement('canvas'); cv.className = 'pa-cv'; fond.appendChild(cv);
@@ -80,7 +80,7 @@
     window.PA_PAS = pas; requestAnimationFrame(pas);
   }
 
-  /* ?pa=3 le projecteur : un voile fixe au-dessus de la page, ouvert sur le titre qui arrive */
+  /* ?pt=3 le projecteur : un voile fixe au-dessus de la page, ouvert sur le titre qui arrive */
   var voile;
   function projecteur() {
     var vh = innerHeight, best = 0, X = 50, Y = 50, R = 30;
@@ -91,7 +91,7 @@
     voile.style.opacity = (best * 0.94).toFixed(3); H.style.setProperty('--pa-s', best.toFixed(3));
   }
 
-  /* ?pa=4 l'écrin : deux battants de velours sur le grand titre, qui s'écartent en défilant */
+  /* ?pt=4 l'écrin : deux battants de velours sur le grand titre, qui s'écartent en défilant */
   function ecrins() {
     parts.forEach(function (p) { var rk = p.rk; if (!rk || rk.querySelector('.pa-ec') || !P[p.k]) return; var hd = rk.querySelector('.n-hd'); if (!hd) return;
       var v = P[p.k].ve, e = document.createElement('div'); e.className = 'pa-ec'; e.setAttribute('aria-hidden', 'true');

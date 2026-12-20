@@ -1,4 +1,4 @@
-/* Les grandes parties de la une : propositions (?pa=1 à 4). Voir parties.js. */
+/* Les grandes parties de la une : propositions (?pt=1 à 4). Voir parties.js. */
 .pa-fond{position: fixed; inset: 0; z-index: 0; pointer-events: none; background: rgb(239,229,211);}
 html.pa body{background: rgb(239,229,211);}
 
