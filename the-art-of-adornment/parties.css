@@ -103,3 +103,10 @@ html.gpf .gp-b-diamonds,html.gpf .gp-b-maisons{background:#1F1A15}
 html.gpf .gp-nuit,html.gpf .gp-nuit *{color:#EFE5D3!important;border-color:rgba(239,229,211,.3)!important}
 html.gpf .gp-nuit .n-rk{--mo:#8E7650}
 html.gpf .gp-nuit .mj,html.gpf .gp-nuit .mj *{color:#8E7650!important}
+
+/* ───────── cinquième série : une ligne fine ───────── */
+html.gpa .gp-b,html.gph .gp-b,html.gpi .gp-b,html.gpj .gp-b,html.gpk .gp-b{height:0!important}
+html.gph .gp-b:not(:first-child){border-top:1px solid rgba(38,34,30,.55)}
+html.gpi .gp-b:not(:first-child)::before{content:"";position:absolute;left:96px;right:96px;top:0;height:1px;background:#B79C6C}
+html.gpj .gp-b:not(:first-child)::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;border-top:1px solid rgba(38,34,30,.5);border-bottom:1px solid rgba(38,34,30,.5)}
+html.gpk .gp-b:not(:first-child)::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:rgba(38,34,30,.6);transform:scaleX(var(--gp-t,0));transform-origin:50% 50%}

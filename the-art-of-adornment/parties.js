@@ -19,9 +19,14 @@
    ?pt=e la journée (le fond change d'heure au fil de la page, du Lin du matin à l'ambre du soir)
    ?pt=f le jour et la nuit (Gemmes et Maisons sur un brun de nuit, les bijoux y brillent ; le reste sur le Lin)
    ?pt=g les terres fondues (les mêmes terres, fondues l'une dans l'autre, plus claires au centre)
+   Cinquième série, une ligne fine qui délimite (sa demande du 20 décembre) :
+   ?pt=h le filet d'encre (une ligne fine d'un bord à l'autre de l'écran)
+   ?pt=i le filet d'or (la même, dorée, dans la largeur de la page)
+   ?pt=j le double filet (deux lignes fines rapprochées, comme en typographie)
+   ?pt=k le trait (la ligne se trace depuis le centre quand on arrive)
    Styles : parties.css. */
 (function () {
-  var M = (location.search.match(/[?&]pt=([1-9a-g])/) || [])[1] || ''; if (!M) return;
+  var M = (location.search.match(/[?&]pt=([1-9a-k])/) || [])[1] || ''; if (!M) return;
   var H = document.documentElement; H.classList.add('gp', 'gp' + M);
   var NS = 'http://www.w3.org/2000/svg', PI = Math.PI;
   function $(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
@@ -334,10 +339,12 @@
     });
   }
 
+  function pasTrait() { bandes.forEach(function (b) { var t = b.getBoundingClientRect().top; b.style.setProperty('--gp-t', ease((innerHeight * 0.95 - t) / (innerHeight * 0.45)).toFixed(3)); }); }
+
   /* ───────── boucle ───────── */
   var pret = false;
   function pas() {
-    if (pret) { if (M === '1') pasFenetres(); else if (M === '2') pasMetiers(); else if (M === '3') pasDessin(); else if (M === '4') pasHorizon(); else if (M === '5' || M === '7') pasRubriques(); else if (M === 'a') pasLinteau(); else if (M === 'b') pasCroisement(); }
+    if (pret) { if (M === '1') pasFenetres(); else if (M === '2') pasMetiers(); else if (M === '3') pasDessin(); else if (M === '4') pasHorizon(); else if (M === '5' || M === '7') pasRubriques(); else if (M === 'a') pasLinteau(); else if (M === 'b') pasCroisement(); else if (M === 'k') pasTrait(); }
     if (!window.GP_STOP) requestAnimationFrame(pas);
   }
   function depart() {
@@ -349,6 +356,7 @@
     if (M === '4') horizon();
     if (M === 'a') linteau();
     if (M === '6' || M === '8' || M === '9' || M === 'd' || M === 'f' || M === 'g') { couche(); poseBandes(); setInterval(poseBandes, 1600); }
+    if ('hijk'.indexOf(M) >= 0) { couche(); poseBandes(); setInterval(poseBandes, 1600); }
     if (M === 'e') { couche(); journee(); setInterval(journee, 1600); }
     if (M === 'f') { nuit(); setInterval(nuit, 1600); }
     pret = true; window.GP_PAS = pas; pas();
