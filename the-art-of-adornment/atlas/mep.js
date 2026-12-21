@@ -1305,7 +1305,7 @@
     if (!on) { [eraEl, eraPh].forEach(function (x) { if (x && x.parentNode) x.parentNode.removeChild(x); }); eraEl = eraPh = null; if (eraSel >= 0) { eraSel = -1; } if (r) each(r.querySelectorAll('.pin[data-eo]'), function (p) { delete p.dataset.eo; }); return; }
     if (!tg) return; var lg = L4(), sig = lg + '|' + eraSel;
     if (!eraEl) {
-      eraEl = el('nav', 'mp-era v19');
+      eraEl = el('div', 'mp-era v19'); eraEl.setAttribute('role', 'navigation');   /* pas de <nav> : la revue y teint de force les textes en gris pâle */
       eraEl.addEventListener('click', function (e) {
         var b = e.target.closest('button'); if (!b) return;
         if (b.dataset.n) { var d = +b.dataset.n, k = eraSel < 0 ? (d > 0 ? 0 : 5) : (eraSel + d + 6) % 6; eraSet(k, true); return; }

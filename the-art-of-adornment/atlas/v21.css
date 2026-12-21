@@ -1,0 +1,81 @@
+/* The Art of Adornment · atlas, 21 décembre : propositions (voir v21.js). */
+
+/* dans la une, le grand titre « ATLAS » est celui de la page : le titre du cadre s'efface */
+html[data-une] #host .tg > .pv-cap .pv-sl{display:none!important}
+
+/* ——— la frise des époques, en haut : de l'air avant et après ——— */
+html[class*="v21-ep"] #host .tg > .mp-era.v19{margin:54px 0 46px!important;position:relative;z-index:12}
+html[class*="v21-ep"] #host .tg > .mp-era.v19 .ew{flex:1 1 auto;justify-content:space-between}
+html[class*="v21-ep"] #host .tg > .mp-era.v19 .en{flex:1 1 0}
+html[class*="v21-ep"] #host .tg > .mp-era.v19 .ew{-webkit-mask-image:none!important;mask-image:none!important;overflow:visible!important;padding-right:0!important}
+
+/* 1 · le sommaire : les noms seuls, en italique, séparés par des filets d'or ; les dates en petites capitales dessous */
+html.v21-ep1 #host .tg > .mp-era.v19 .ew{gap:0!important}
+html.v21-ep1 #host .tg > .mp-era.v19 .ew::before,html.v21-ep1 #host .tg > .mp-era.v19 .en::before{display:none}
+html.v21-ep1 #host .tg > .mp-era.v19 .yr{display:none}
+html.v21-ep1 #host .tg > .mp-era.v19 .en{font:italic 400 21px/1 'EB Garamond','Noto Serif SC',serif!important;color:#5E554C;border-left:1px solid rgba(168,132,63,.38);padding:4px 6px 2px}
+html.v21-ep1 #host .tg > .mp-era.v19 .en:first-of-type{border-left-color:transparent}
+html.v21-ep1 #host .tg > .mp-era.v19 .en .nm{padding:0 0 12px}
+html.v21-ep1 #host .tg > .mp-era.v19 .en .bn{margin:0;font:500 8px/1 Outfit,sans-serif!important;letter-spacing:.24em;text-transform:uppercase;color:#857A6E!important}
+html.v21-ep1 #host .tg > .mp-era.v19 .en[aria-pressed="true"] .nm{color:#26221E;background:linear-gradient(#A8843F,#A8843F) 50% calc(100% - 4px)/34px 1px no-repeat}
+
+/* 2 · la règle fine : un filet d'or interrompu par les années, les noms en petites capitales au-dessus */
+html.v21-ep2 #host .tg > .mp-era.v19 .ew{gap:0 10px!important}
+html.v21-ep2 #host .tg > .mp-era.v19 .ew::before{display:none}
+html.v21-ep2 #host .tg > .mp-era.v19 .en{font:500 9px/1 Outfit,'Noto Serif SC',sans-serif!important;letter-spacing:.18em;text-transform:uppercase;color:#4E463E}
+html.v21-ep2 #host .tg > .mp-era.v19 .en .nm{padding:6px 0 16px}
+html.v21-ep2 #host .tg > .mp-era.v19 .en .nm sup{text-transform:lowercase}
+html.v21-ep2 #host .tg > .mp-era.v19 .en::before{top:28px;height:1px;border:0;background:rgba(168,132,63,.6)}
+html.v21-ep2 #host .tg > .mp-era.v19 .en[aria-pressed="true"]::before{height:2px;top:27.5px;background:#A8843F}
+html.v21-ep2 #host .tg > .mp-era.v19 .en .bn{margin-top:4px;font:italic 400 13px/1 'EB Garamond',serif!important;letter-spacing:0;text-transform:none;opacity:0;transition:opacity .3s}
+html.v21-ep2 #host .tg > .mp-era.v19 .en:hover .bn,html.v21-ep2 #host .tg > .mp-era.v19 .en[aria-pressed="true"] .bn{opacity:1}
+html.v21-ep2 #host .tg > .mp-era.v19 .yr{margin-top:18px!important;font:400 19px/1 'Libre Caslon Display','EB Garamond',serif!important;font-variant-numeric:oldstyle-nums;color:#86652A}
+
+/* 3 · les chapitres : un chiffre romain d'or au-dessus de chaque époque, comme les chapitres d'un livre */
+html.v21-ep3 #host .tg > .mp-era.v19 .ew{gap:0!important;counter-reset:ch}
+html.v21-ep3 #host .tg > .mp-era.v19 .ew::before,html.v21-ep3 #host .tg > .mp-era.v19 .en::before{display:none}
+html.v21-ep3 #host .tg > .mp-era.v19 .yr{display:none}
+html.v21-ep3 #host .tg > .mp-era.v19 .en{counter-increment:ch;font:italic 400 20px/1 'EB Garamond','Noto Serif SC',serif!important;color:#6E655C}
+html.v21-ep3 #host .tg > .mp-era.v19 .en .nm{padding:0 0 9px}
+html.v21-ep3 #host .tg > .mp-era.v19 .en .nm::before{content:counter(ch,upper-roman);display:block;width:30px;height:30px;margin:0 auto 12px;border-radius:50%;box-sizing:border-box;border:1px solid transparent;font:400 13px/29px 'Libre Caslon Display','EB Garamond',serif;font-style:normal;letter-spacing:.06em;text-align:center;color:#A8843F;transition:border-color .3s}
+html.v21-ep3 #host .tg > .mp-era.v19 .en:hover .nm::before{border-color:rgba(168,132,63,.4)}
+html.v21-ep3 #host .tg > .mp-era.v19 .en[aria-pressed="true"]{color:#26221E}
+html.v21-ep3 #host .tg > .mp-era.v19 .en[aria-pressed="true"] .nm::before{border-color:#A8843F;background:#A8843F;color:#F6F1E6}
+html.v21-ep3 #host .tg > .mp-era.v19 .en .bn{margin:0;font:italic 400 13px/1 'EB Garamond',serif!important;color:#857A6E!important}
+
+/* ——— la frise du temps, en bas ——— */
+html[class*="v21-rg"] #host .tg > .mp-rule.v19{margin:64px 0 26px!important}
+html[class*="v21-rg"] #host .tg > .mp-rule.v19 .er{border:0!important}
+
+/* 1 · le filet d'or : un trait d'or, les lieux en traits fins au-dessus, les époques en italique dessous */
+html.v21-rg1 #host .tg > .mp-rule.v19 .er{top:26px;height:1px;background:rgba(168,132,63,.75)!important}
+html.v21-rg1 #host .tg > .mp-rule.v19 .er::before{content:'';position:absolute;left:0;top:-4px;width:1px;height:9px;background:#86652A}
+html.v21-rg1 #host .tg > .mp-rule.v19 .er:first-of-type::before{display:none}
+html.v21-rg1 #host .tg > .mp-rule.v19 .er.sel{height:3px;top:25px;background:#A8843F!important}
+html.v21-rg1 #host .tg > .mp-rule.v19 .er b{top:20px;font:italic 400 15px/1 'EB Garamond','Noto Serif SC',serif!important;color:#6E655C}
+html.v21-rg1 #host .tg > .mp-rule.v19 .tk{top:14px;height:9px;background:rgba(134,102,40,.5)}
+html.v21-rg1 #host .tg > .mp-rule.v19 .tk.on{top:9px;height:15px;width:1.5px;background:#A12C1C}
+html.v21-rg1 #host .tg > .mp-rule.v19 .yb{top:-6px!important;font:400 12.5px/1 'EB Garamond',serif!important;color:#86652A}
+
+/* 2 · le ruban de lin : six bandes de lin de deux tons, les noms dedans, les lieux en traits au-dessus */
+html.v21-rg2 #host .tg > .mp-rule.v19 .mp-rl{height:72px}
+html.v21-rg2 #host .tg > .mp-rule.v19 .er{top:24px;height:34px;box-shadow:inset 0 1px rgba(38,34,30,.1),inset 0 -1px rgba(38,34,30,.1)}
+html.v21-rg2 #host .tg > .mp-rule.v19 .er.k{background:#E4D7BF!important}
+html.v21-rg2 #host .tg > .mp-rule.v19 .er.w{background:#EDE4D3!important}
+html.v21-rg2 #host .tg > .mp-rule.v19 .er.sel{background:#D8BF8E!important}
+html.v21-rg2 #host .tg > .mp-rule.v19 .er b{top:10px;font:italic 400 15px/1 'EB Garamond','Noto Serif SC',serif!important;color:#4E463E}
+html.v21-rg2 #host .tg > .mp-rule.v19 .tk{top:12px;height:8px;background:rgba(94,85,76,.45)}
+html.v21-rg2 #host .tg > .mp-rule.v19 .tk.on{top:6px;height:52px;width:1px;background:#A12C1C}
+html.v21-rg2 #host .tg > .mp-rule.v19 .yb{top:-8px!important;font:400 12.5px/1 'EB Garamond',serif!important;color:#5E554C}
+
+/* 3 · la constellation : chaque lieu est un point d'or sur un fil, le lieu choisi s'allume */
+html.v21-rg3 #host .tg > .mp-rule.v19 .er{top:24px;height:1px;background:rgba(38,34,30,.26)!important}
+html.v21-rg3 #host .tg > .mp-rule.v19 .er::before{content:'';position:absolute;left:0;top:-3px;width:1px;height:7px;background:rgba(38,34,30,.4)}
+html.v21-rg3 #host .tg > .mp-rule.v19 .er:first-of-type::before{display:none}
+html.v21-rg3 #host .tg > .mp-rule.v19 .er.sel{background:#A8843F!important}
+html.v21-rg3 #host .tg > .mp-rule.v19 .er b{top:20px;font:500 8.5px/1.2 Outfit,'Noto Serif SC',sans-serif!important;letter-spacing:.22em;text-transform:uppercase;color:#7A7066}
+html.v21-rg3 #host .tg > .mp-rule.v19 .er b sup{text-transform:lowercase}
+html.v21-rg3 #host .tg > .mp-rule.v19 .tk{top:21.5px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:rgba(168,132,63,.7)}
+html.v21-rg3 #host .tg > .mp-rule.v19 .tk.on{top:19px;width:10px;height:10px;margin-left:-5px;background:#A12C1C;box-shadow:0 0 0 5px rgba(161,44,28,.14)}
+html.v21-rg3 #host .tg > .mp-rule.v19 .yb{top:-6px!important;font:400 12.5px/1 'EB Garamond',serif!important;color:#86652A}
+html[class*="v21-rg"] #host .tg > .mp-rule.v19 .cur{top:-34px}
