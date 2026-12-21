@@ -1,0 +1,82 @@
+/* Le cabinet de curiosités : d'autres orientations (voir cabinet-essais.js). Rien ne s'applique sans ?cb=4, 5 ou 6. */
+
+/* ═════════ ?cb=4 · le tableau : « Un orfèvre dans sa boutique », Petrus Christus, 1449 ═════════ */
+html.cb4 .vit .cbt{position:relative;margin-top:calc(-96*var(--u));--cl:calc((100% - 1284*var(--u))/2);--th:calc(940*var(--u));--tw:calc(940*var(--u)*3159/3671)}
+html.cb4 .vit .cbt-sc{position:relative;height:var(--th)}
+/* le sol : le même filet d'encre que sous le cabinet, le tableau y est posé */
+html.cb4 .vit .cbt-sc::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(38,34,30,.5)}
+html.cb4 .vit .cbt-tb{position:absolute;z-index:2;left:var(--cl);top:0;width:var(--tw);height:var(--th);
+  box-shadow:0 calc(3*var(--u)) calc(9*var(--u)) rgba(50,32,10,.34),0 calc(22*var(--u)) calc(44*var(--u)) calc(-18*var(--u)) rgba(50,32,10,.5);
+  opacity:0;transform:translateX(-52vw);transition:opacity .4s}
+html.cb4 .vit .cbt.cbt-la .cbt-tb{opacity:1;transform:none;transition:transform 1.8s cubic-bezier(.16,.74,.18,1) .15s,opacity .5s linear .15s}
+/* le plan du tableau, en pixels de la photographie : au repos il tient dans son cadre, de près il remplit le bloc */
+html.cb4 .vit .cbt-pl{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;cursor:none;transition:transform 1.55s cubic-bezier(.5,0,.14,1);-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+html.cb4 .vit .cbt-pl.cbt-sans{transition:none}
+html.cb4 .vit.cbt-z .cbt-pl{cursor:zoom-out}
+html.cb4 .vit .cbt-pl img{position:absolute;left:0;top:0;max-width:none;display:block;pointer-events:none}
+html.cb4 .vit .cbt-im{width:100%;height:100%}
+html.cb4 .vit .cbt-dt{transform-origin:0 0;opacity:0;transition:opacity .5s}
+html.cb4 .vit .cbt-dt.on{opacity:1;transition:opacity .9s .95s}
+html.cb4 .vit .cbt-dt:not([src]){display:none}
+/* l'anneau qui se referme sur une curiosité quand la loupe l'approche */
+html.cb4 .vit .cbt-an{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+html.cb4 .vit .cbt-an ellipse{fill:none;vector-effect:non-scaling-stroke;opacity:0;transition:opacity .3s}
+html.cb4 .vit .cbt-an .a{stroke:rgba(26,20,14,.5);stroke-width:3.2px}
+html.cb4 .vit .cbt-an .b{stroke:rgba(252,246,230,.96);stroke-width:1.2px}
+html.cb4 .vit .cbt-an g.on ellipse,html.cb4 .vit .cbt.cbt-tous .cbt-an ellipse{opacity:1}
+html.cb4 .vit.cbt-z .cbt-an ellipse{opacity:0}
+/* la loupe */
+html.cb4 .vit .cbt-lp{position:absolute;left:0;top:0;width:calc(236*var(--u));height:calc(236*var(--u));border-radius:50%;pointer-events:none;z-index:4;opacity:0;transition:opacity .25s;background:#1b140d no-repeat;
+  box-shadow:0 0 0 1px rgba(252,246,230,.95),0 0 0 calc(3.5*var(--u)) rgba(30,22,14,.78),0 0 0 calc(4.5*var(--u)) rgba(252,246,230,.55),0 calc(18*var(--u)) calc(36*var(--u)) calc(-8*var(--u)) rgba(20,12,4,.6),inset 0 0 calc(24*var(--u)) rgba(20,12,4,.2)}
+html.cb4 .vit .cbt-lp.on{opacity:1}
+html.cb4 .vit .cbt-lp.cbt-vol{transition:opacity .25s,transform .7s cubic-bezier(.4,.1,.2,1),background-position .7s cubic-bezier(.4,.1,.2,1)}
+html.cb4 .vit .cbt-eq{position:absolute;left:0;top:0;z-index:5;width:max-content;max-width:calc(260*var(--u));box-sizing:border-box;padding:calc(10*var(--u)) calc(15*var(--u)) calc(11*var(--u));text-align:center;pointer-events:none;
+  background:linear-gradient(178deg,rgba(247,241,229,.97),rgba(242,234,218,.97));box-shadow:inset 0 0 0 1px rgba(96,72,38,.13),0 calc(8*var(--u)) calc(16*var(--u)) calc(-8*var(--u)) rgba(70,46,16,.4);opacity:0;transition:opacity .22s}
+html.cb4 .vit .cbt-eq.on{opacity:1}
+html.cb4 .vit .cbt-eq.cbt-vol{transition:opacity .22s,transform .7s cubic-bezier(.4,.1,.2,1)}
+html.cb4 .vit .cbt-eq b{display:block;font:400 calc(19.5*var(--u))/1.1 var(--cd);color:var(--ink);text-wrap:balance}
+html.cb4 .vit .cbt-eq span{display:block;margin-top:calc(4*var(--u));font:italic 400 calc(14.5*var(--u))/1.25 var(--g);color:var(--dk);text-wrap:balance}
+/* la colonne : le titre et les treize noms, qui se cochent d'un losange rouge quand on les a vus */
+html.cb4 .vit .cbt-co{position:absolute;left:calc(var(--cl) + var(--tw) + 74*var(--u));right:var(--cl);top:calc(138*var(--u));bottom:calc(22*var(--u));display:flex;flex-direction:column;opacity:0;transition:opacity .4s}
+html.cb4 .vit .cbt.cbt-la .cbt-co{opacity:1;transition:opacity 1s .9s}
+html.cb4 .vit.cbt-z .cbt.cbt-la .cbt-co{opacity:0;pointer-events:none;transition:opacity .4s}
+html.cb4 .vit .cbt-ey{font:500 calc(10.5*var(--u))/1 var(--o);letter-spacing:.22em;text-transform:uppercase;color:var(--dk);margin:0}
+html.cb4 .vit .cbt-co h3{font:400 calc(46*var(--u))/1.04 var(--cd);color:var(--ink);margin:calc(20*var(--u)) 0 0;letter-spacing:-.006em;text-wrap:balance}
+html.cb4 .vit .cbt-in{font:italic 400 calc(19.5*var(--u))/1.3 var(--g);color:var(--dk);margin:calc(16*var(--u)) 0 0;text-wrap:balance}
+html.cb4 .vit .cbt-li{list-style:none;margin:calc(28*var(--u)) 0 0;padding:calc(15*var(--u)) 0 0;border-top:1px solid rgba(38,34,30,.22)}
+html.cb4 .vit .cbt-li li{margin:0;padding:0}
+html.cb4 .vit .cbt-li button{display:flex;align-items:center;gap:calc(13*var(--u));width:100%;text-align:left;font:400 calc(22.5*var(--u))/1 var(--cd);color:var(--ink);background:none;border:0;margin:0;padding:calc(6.6*var(--u)) 0;cursor:pointer;outline:0;transition:transform .35s cubic-bezier(.2,.7,.2,1),color .3s}
+html.cb4 .vit .cbt-li button i{flex:none;width:calc(6.5*var(--u));height:calc(6.5*var(--u));transform:rotate(45deg);box-shadow:inset 0 0 0 1px rgba(38,34,30,.6);transition:background .4s,box-shadow .4s}
+html.cb4 .vit .cbt-li button.vu i{background:var(--red);box-shadow:none}
+html.cb4 .vit .cbt-li button:hover,html.cb4 .vit .cbt-li button.on,html.cb4 .vit .cbt-li button:focus-visible{transform:translateX(calc(7*var(--u)));color:var(--red)}
+html.cb4 .vit .cbt-vu{font:500 calc(10*var(--u))/1 var(--o);letter-spacing:.2em;text-transform:uppercase;color:var(--dk);margin:calc(15*var(--u)) 0 0;min-height:calc(10*var(--u))}
+html.cb4 .vit .cbt-co .cb-cr{margin-top:auto;text-align:left;text-wrap:balance}
+/* la feuille de l'explication, sur le tableau agrandi : à gauche (g) ou à droite (d), en haut (h), au milieu (m) ou en bas (b), là où elle ne cache ni l'objet ni un visage */
+html.cb4 .vit .cbt-fi{--dx:calc(-34*var(--u));--ty:-50%;left:calc((100% - 1284*var(--u))/2);right:auto;margin:0;width:calc(476*var(--u));display:block;padding:calc(50*var(--u)) calc(48*var(--u)) calc(40*var(--u));top:50%;bottom:auto;
+  transform:translate(var(--dx),var(--ty));transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .4s}
+html.cb4 .vit .cbt-fi.cbt-d{left:auto;right:calc((100% - 1284*var(--u))/2);--dx:calc(34*var(--u))}
+html.cb4 .vit .cbt-fi.cbt-h{top:calc(56*var(--u));--ty:0%}
+html.cb4 .vit .cbt-fi.cbt-b{top:auto;bottom:calc(56*var(--u));--ty:0%}
+html.cb4 .vit.cbt-z .cbt-fi{opacity:1;transform:translate(0,var(--ty));pointer-events:auto;transition:transform .9s cubic-bezier(.2,.7,.2,1) .75s,opacity .6s .75s}
+html.cb4 .vit.cbt-z .cbt-fi.cbt-ch{opacity:0;transform:translate(var(--dx),var(--ty));pointer-events:none;transition:opacity .3s,transform 0s .32s}
+html.cb4 .vit .cbt-fi.cbt-fx{transition:none!important}
+html.cb4 .vit .cbt-fi h3{font-size:calc(47*var(--u))}
+html.cb4 .vit .cbt-fi .cb-ex{max-width:none}
+html.cb4 .vit .cbt-fi .cb-fe{background:linear-gradient(90deg,rgba(246,239,225,.93),rgba(244,237,222,.95))}
+
+@media (max-width:760px){
+  html.cb4 .vit .cbt{margin-top:-24px;--cl:0px;--tw:100vw;--th:calc(100vw*3671/3159)}
+  html.cb4 .vit .cbt-sc{height:auto}
+  html.cb4 .vit .cbt-sc::after{display:none}
+  html.cb4 .vit .cbt-tb{position:relative;left:0;transform:none}
+  html.cb4 .vit .cbt-co{position:static;padding:24px 20px 26px;--u:.86px}
+  html.cb4 .vit .cbt-co .cb-cr{margin-top:18px}
+  html.cb4 .vit .cbt-lp,html.cb4 .vit .cbt-eq{display:none}
+  html.cb4 .vit .cbt-fi,html.cb4 .vit .cbt-fi.cbt-d,html.cb4 .vit .cbt-fi.cbt-h,html.cb4 .vit .cbt-fi.cbt-b{left:10px;right:10px;width:auto;top:auto;bottom:10px;padding:44px 22px 22px;--dx:0px;--ty:24px;--u:.8px}
+  html.cb4 .vit.cbt-z .cbt-fi{transform:none}
+  html.cb4 .vit .cbt-fi h3{font-size:30px}
+}
+@media (prefers-reduced-motion:reduce){
+  html.cb4 .vit .cbt-tb,html.cb4 .vit .cbt.cbt-la .cbt-tb{transform:none;transition:opacity .4s}
+  html.cb4 .vit .cbt-pl{transition:none}
+}
