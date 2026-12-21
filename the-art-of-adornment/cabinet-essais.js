@@ -1,5 +1,8 @@
 /* Le cabinet de curiosités : d'autres orientations (propositions du 21 décembre 2026). Montées par cabinet.js quand ?cb= vaut 4, 5 ou 6 ;
    rien ne s'exécute sans cela. Styles : cabinet-essais.css.
+   ?cb=6 devinez : on arrive le nez sur une curiosité, en très gros plan. « Qu'est-ce que c'est ? » : trois réponses, on peut reculer d'un pas
+         ou donner sa langue au chat ; puis la caméra recule jusqu'à l'objet entier et la feuille de calque dit ce que c'est.
+         Images : cabinet/<clef>-x.webp (détourages en pleine résolution).
    ?cb=5 les suspendus : douze bijoux pendent par un fil aux lettres du grand mot et se balancent, cinq objets sont posés au sol.
    ?cb=4 le tableau : « Un orfèvre dans sa boutique » de Petrus Christus (1449, Met, domaine public). On promène une loupe sur le tableau ;
          treize curiosités y sont à trouver. Au clic, le tableau grandit jusqu'à remplir l'écran et l'on voyage d'un détail à l'autre,
@@ -255,5 +258,139 @@
     window.CS_ETAT = function () { return P.map(function (p) { return [p.k, Math.round(p.x), Math.round(p.y), Math.round(p.L), +p.a.toFixed(3), +p.s.toFixed(2)]; }); };
   }
 
-  window.CB_ESSAIS = function (B) { var f = { '4': tableau, '5': suspendus }[B.V]; if (f) f(B); };
+  /* ═════════ ?cb=6 · devinez ═════════ */
+  /* clef, point visé (fractions de l'image), pixels d'image par pixel d'écran au plus près (sur un écran de 1626), les trois réponses, la bonne, largeur de l'image <clef>-x.webp.
+     Quinze des dix-sept curiosités : les photographies de la grenouille automate et des cubes de pyrite sont trop petites pour un gros plan. */
+  var D6 = [
+    ['oeil', .535, .553, .78, { fr: ['L\'enseigne d\'un oculiste', 'Un talisman contre le mauvais œil', 'Le portrait d\'un être aimé, réduit à son regard'], en: ['An oculist\'s shop sign', 'A charm against the evil eye', 'The portrait of a loved one, reduced to a gaze'] }, 2, 2247],
+    ['noix', .5, .265, .82, { fr: ['Un moule à hosties', 'Une boule de buis pour prier', 'Le pommeau d\'une crosse d\'évêque'], en: ['A mould for communion wafers', 'A boxwood ball to pray with', 'The knob of a bishop\'s crozier'] }, 1, 2413],
+    ['pallasite', .66, .6, .8, { fr: ['Une tranche de météorite', 'Un vitrail miniature', 'De l\'ambre pris dans du plomb'], en: ['A slice of meteorite', 'A miniature stained-glass window', 'Amber caught in lead'] }, 0, 1876],
+    ['araignees', .5, .3, .75, { fr: ['Le couvercle d\'une boîte à poisons', 'Une boucle de ceinture', 'Un bijou de nez, qui cachait la bouche'], en: ['The lid of a poison box', 'A belt buckle', 'A nose ornament that hid the mouth'] }, 2, 3329],
+    ['agate', .6, .62, .75, { fr: ['Une pierre gravée : le ciel était déjà dans l\'agate', 'Une peinture sur porcelaine', 'Un coquillage sculpté'], en: ['A carved stone: the sky was already in the agate', 'A painting on porcelain', 'A carved shell'] }, 0, 1611],
+    ['crane', .47, .44, .8, { fr: ['Une tabatière', 'Une montre', 'Le pommeau d\'une canne de médecin'], en: ['A snuffbox', 'A watch', 'The knob of a physician\'s cane'] }, 1, 1913],
+    ['goa', .8, .72, .66, { fr: ['Un brûle-parfum', 'Un encrier de voyage', 'L\'écrin d\'un remède que l\'on râpait dans sa boisson'], en: ['An incense burner', 'A travelling inkwell', 'The case of a remedy that was scraped into a drink'] }, 2, 3286],
+    ['paesina', .5, .52, .58, { fr: ['Un paysage peint sur pierre', 'Une pierre que personne n\'a peinte', 'Du bois fossile'], en: ['A landscape painted on stone', 'A stone nobody painted', 'Fossil wood'] }, 1, 1782],
+    ['labret', .66, .25, .85, { fr: ['Un bijou de lèvre', 'Une épingle à cheveux', 'Un crochet de ceinture'], en: ['A lip ornament', 'A hairpin', 'A belt hook'] }, 0, 2718],
+    ['maison', .62, .58, .7, { fr: ['Un reliquaire de poche', 'Une boîte à senteurs', 'Une bague de mariage'], en: ['A pocket reliquary', 'A scent box', 'A wedding ring'] }, 2, 1204],
+    ['neptune', .52, .63, .7, { fr: ['Un monstre taillé dans la nacre', 'Une perle irrégulière, devenue monstre marin', 'Un os de seiche émaillé'], en: ['A monster carved in mother-of-pearl', 'An irregular pearl turned sea monster', 'An enamelled cuttlebone'] }, 1, 1558],
+    ['berlin', .5, .9, .7, { fr: ['De la dentelle laquée', 'Du jais de Whitby', 'De la fonte de fer, portée par patriotisme'], en: ['Lacquered lace', 'Whitby jet', 'Cast iron, worn out of patriotism'] }, 2, 2771],
+    ['tigre', .48, .88, .7, { fr: ['Des dents de requin', 'Des griffes de tigre', 'De la corne de cerf'], en: ['Shark teeth', 'Tiger claws', 'Stag horn'] }, 1, 2544],
+    ['amants', .5, .2, .66, { fr: ['Le grain d\'un chapelet : au dos, une tête de mort', 'Le manche d\'un éventail', 'Un flacon à sels'], en: ['A rosary bead: on the back, a death\'s head', 'The handle of a fan', 'A smelling-salts bottle'] }, 0, 1042],
+    ['tete', .5, .63, .65, { fr: ['Une pièce d\'échecs', 'Le bouchon d\'un flacon', 'Un pendentif de verre, porté contre le mauvais sort'], en: ['A chess piece', 'A bottle stopper', 'A glass pendant worn against bad luck'] }, 2, 1407]
+  ];
+  var UI6 = {
+    fr: { l: 'Devinez la curiosité', no: 'Curiosité {i} sur {n}', q: 'Qu\'est-ce que c\'est ?', ai: 'Vous avez le nez sur une curiosité. Promenez la souris pour regarder autour, puis répondez.', at: 'Vous avez le nez sur une curiosité. À vous de dire laquelle.',
+      rc: 'Reculer d\'un pas', ch: 'Je donne ma langue au chat', ok: 'Bien vu, et de tout près.', ok2: 'Bien vu, avec un peu de recul.', ko: 'Ce n\'était pas cela.', ab: 'Voici ce que c\'était.',
+      sv: 'Curiosité suivante', re: 'Recommencer', sc: 'Reconnues : {a} sur {b}', fin: 'C\'était la dernière.' },
+    en: { l: 'Guess the curiosity', no: 'Curiosity {i} of {n}', q: 'What is it?', ai: 'You are nose to nose with a curiosity. Move the mouse to look around, then answer.', at: 'You are nose to nose with a curiosity. Tell us what it is.',
+      rc: 'Step back', ch: 'I give up', ok: 'Well spotted, and from up close.', ok2: 'Well spotted, from a step back.', ko: 'Not quite.', ab: 'Here is what it was.',
+      sv: 'Next curiosity', re: 'Start again', sc: 'Recognised: {a} of {b}', fin: 'That was the last one.' }
+  };
+
+  function devinez(B) {
+    var v = B.v, q1 = B.q1, $ = B.$, esc = B.esc, nb = B.nb, ty = B.ty, ex = B.ex, L = B.L, O = B.O, IX = B.IX, D = B.D, N = D6.length, u = {};
+    Object.keys(UI6[L]).forEach(function (k) { u[k] = ty(UI6[L][k]); if (L === 'fr') u[k] = nb(u[k]); });
+    function mots(d) { return d[4][L].map(function (s) { s = ty(s); return L === 'fr' ? nb(s) : s; }); }
+    var mm = window.matchMedia, calme = !!(mm && mm('(prefers-reduced-motion: reduce)').matches), doigt = !!(mm && mm('(hover: none)').matches);
+    /* le gros plan est dessiné sur une toile qui couvre tout le bloc, devant le grand mot */
+    var cv = document.createElement('canvas'); cv.className = 'cbd-cv'; cv.setAttribute('aria-hidden', 'true'); v.insertBefore(cv, B.wr); var g = cv.getContext('2d');
+    var el = document.createElement('div'); el.className = 'cbd';
+    el.innerHTML = '<div class="cbd-zo"></div><div class="cbd-fi" role="group" aria-label="' + esc(u.l) + '"><div class="cb-fe"></div><div class="cbd-in">' +
+      '<div class="cbd-a"><p class="cb-no"></p><h3 class="cbd-q">' + esc(u.q) + '</h3><p class="cbd-ai">' + esc(doigt ? u.at : u.ai) + '</p><div class="cbd-re"></div><p class="cbd-ou"><button type="button" class="cbd-rc">' + esc(u.rc) + '</button><button type="button" class="cbd-ch">' + esc(u.ch) + '</button></p></div>' +
+      '<div class="cbd-b" aria-live="polite"><p class="cb-no"></p><p class="cbd-ve"></p><h3></h3><p class="cb-ac"></p><p class="cb-ex"></p><p class="cb-me"></p><p class="cb-ph"></p><p class="cbd-nx"><button type="button" class="cbd-sv"></button><span class="cbd-sc"></span></p></div>' +
+      '</div></div>';
+    B.wr.appendChild(el);
+    if (v.parentElement && v.parentElement.classList.contains('nv')) v.parentElement.style.zIndex = '20';      /* la feuille de la partie précédente ne passe pas sur le gros plan */
+    var fi = q1('.cbd-fi', el), ca = q1('.cbd-a', el), cb = q1('.cbd-b', el), zo = q1('.cbd-zo', el), re = q1('.cbd-re', el);
+    var W = 0, Hb = 0, K = 1, Uw = 1, tel = false, AX = 0, AY = 0, RX = 0, RY = 0, RW = 1, RH = 1;
+    var n = 0, ph = 0, t = 0, tT = 0, lv = 0, lvT = 0, en = 0, pan = { x: 0, y: 0 }, vise = { x: 0, y: 0 }, sur = false, cur = null, old = null, IM = {}, sale = true, vu = false, raf = 0, t0 = 0, tenu = false, pre = false, joue = 0, trouve = 0;
+    var T_REC = calme ? .01 : 2.3, T_ENT = calme ? .01 : 1.5, T_OLD = calme ? .01 : .6;
+
+    /* les images : <clef>-l (1400) arrive vite, <clef>-x (pleine résolution) sert de près */
+    function charge(i) { var d = D6[i], k = d[0], o = O[IX[k]]; if (IM[k]) return IM[k];
+      var m = IM[k] = { k: k, d: d, o: o, iw: d[6], ih: d[6] * o[2] / o[1], l: new Image(), x: new Image(), lok: false, xok: false, t0: performance.now() };
+      m.l.onload = function () { m.lok = true; sale = true; marche(); };
+      m.x.onload = function () { function f() { m.xok = true; sale = true; marche(); } if (m.x.decode) m.x.decode().then(f, f); else f(); };
+      m.l.src = D + k + '-l.webp'; m.x.src = D + k + '-x.webp'; return m; }
+    /* la caméra : t = 0 le nez dessus, t = 1 l'objet entier posé à côté de la feuille ; le point visé glisse de l'un à l'autre pendant que l'échelle décroît */
+    function ee(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+    function cam(m) { var d = m.d, e = ee(t), sM = Uw / d[3] * Math.pow(.6, lv), sR = Math.min(RW / m.iw, RH / m.ih), q = 1 - Math.pow(1 - en, 3);
+      var s = Math.exp(Math.log(sM) * (1 - e) + Math.log(sR) * e) * (1 + .22 * (1 - q)), ax = AX + pan.x * (1 - e), ay = AY + pan.y * (1 - e), bx = RX + (d[1] - .5) * m.iw * sR, by = RY + (d[2] - .5) * m.ih * sR, px = ax + (bx - ax) * e, py = ay + (by - ay) * e;
+      return { s: s, x: px - d[1] * m.iw * s, y: py - d[2] * m.ih * s }; }
+    function image(m, c, al) {
+      var im = m.xok ? m.x : m.lok ? m.l : null; if (!im || al <= 0) return;
+      if (m.lok && c.s * m.iw * K <= m.l.naturalWidth * 1.12) im = m.l;                                          /* de loin, la petite image suffit et se réduit mieux */
+      var fx = im.naturalWidth / m.iw, fy = im.naturalHeight / m.ih, x0 = Math.max(0, -c.x / c.s), y0 = Math.max(0, -c.y / c.s), x1 = Math.min(m.iw, (W - c.x) / c.s), y1 = Math.min(m.ih, (Hb - c.y) / c.s); if (x1 <= x0 || y1 <= y0) return;
+      g.globalAlpha = al; g.drawImage(im, x0 * fx, y0 * fy, (x1 - x0) * fx, (y1 - y0) * fy, c.x + x0 * c.s, c.y + y0 * c.s, (x1 - x0) * c.s, (y1 - y0) * c.s); g.globalAlpha = 1; }
+    function dessine() { sale = false; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.setTransform(K, 0, 0, K, 0, 0); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+      if (old) { var q = Math.min(1, old.q), c = old.c, f = 1 - .12 * q * q; image(old.m, { s: c.s * f, x: RX - (RX - c.x) * f, y: RY - (RY - c.y) * f }, 1 - q); }                  /* celle qu'on quitte s'éloigne et s'efface */
+      if (cur && ph >= 1 && en > 0) image(cur, cam(cur), Math.min(1, en * 1.7)); }
+    function pas(now) {
+      raf = 0; var dt = Math.min(.05, Math.max(.001, (now - t0) / 1000)), bouge = false; t0 = now;
+      if (cur && ph >= 1) {
+        if (en < 1 && (cur.xok || (cur.lok && now - cur.t0 > 2600))) { en = Math.min(1, en + dt / T_ENT); bouge = true; }
+        if (t < tT) { t = Math.min(tT, t + dt / T_REC); bouge = true; if (t >= 1) cv.classList.add('cbd-pose'); }
+        if (Math.abs(lvT - lv) > .002) { lv += (lvT - lv) * (1 - Math.exp(-dt * 4.2)); bouge = true; }
+        /* de près, la vue suit la souris ; sans elle, elle dérive lentement */
+        var cx = 0, cy = 0; if (ph === 1 && !calme) { if (sur) { cx = vise.x; cy = vise.y; } else { cx = Math.sin(now / 5200) * 24 * Uw; cy = Math.cos(now / 6900) * 14 * Uw; } }
+        if (Math.abs(cx - pan.x) + Math.abs(cy - pan.y) > .06) { var f = 1 - Math.exp(-dt * 4.2); pan.x += (cx - pan.x) * f; pan.y += (cy - pan.y) * f; if (t < 1) bouge = true; }
+      }
+      if (old) { old.q += dt / T_OLD; bouge = true; if (old.q >= 1) { if (old.m !== cur) delete IM[old.m.k]; old = null; } }
+      if (bouge || sale) dessine();
+      if (vu && (bouge || (ph === 1 && !calme))) raf = requestAnimationFrame(pas);
+    }
+    function marche() { if (!raf && vu) { t0 = performance.now(); raf = requestAnimationFrame(pas); } }
+
+    function geo() {
+      var k = B.kz(), a = v.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1); W = a.width / k; Hb = a.height / k; K = k * dpr; Uw = W / 1626; tel = W < 760;
+      var w = Math.round(W * K), h = Math.round(Hb * K); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+      var f = fi.getBoundingClientRect(), col = B.mj.getBoundingClientRect();
+      if (tel) { var hz = (zo.getBoundingClientRect().bottom - a.top) / k; AX = RX = W / 2; AY = RY = hz * .54; RW = W - 56; RH = hz * .78; Uw = W / 900; }
+      else { var l0 = (f.right - a.left) / k, cd = (col.right - a.left) / k + 44 * Uw; AX = l0 + (W - l0) / 2; AY = Hb * .5; RX = l0 + (cd - l0) / 2; RY = Hb * .5; RW = Math.min(700 * Uw, cd - l0 - 60 * Uw); RH = Math.min(Hb * .76, 770 * Uw); }
+      sale = true; }
+    function hauteur() { fi.style.height = tel ? '' : (fi.classList.contains('cbd-rv') ? cb : ca).offsetHeight + 'px'; }
+
+    /* la feuille : la question et ses trois réponses, puis l'explication */
+    function numero(c) { q1('.cb-no', c).textContent = u.no.replace('{i}', n + 1).replace('{n}', N); }
+    function remplirA() { numero(ca); re.innerHTML = mots(D6[n]).map(function (s, i) { return '<button type="button" class="cbd-r" data-i="' + i + '"><span>' + esc(s) + '</span></button>'; }).join(''); fi.classList.remove('cbd-dit', 'cbd-rv', 'cbd-max'); }
+    function remplirB(i) { var d = D6[n], o = O[IX[d[0]]], tx = B.tx(o), fin = n === N - 1; numero(cb);
+      q1('.cbd-ve', cb).textContent = i < 0 ? u.ab : i === d[5] ? (lvT > 0 ? u.ok2 : u.ok) : u.ko;
+      q1('h3', cb).textContent = tx[0]; q1('.cb-ac', cb).textContent = tx[1]; q1('.cb-ex', cb).innerHTML = ex(tx[2]); q1('.cb-me', cb).innerHTML = ex(tx[3]).replace(/(\d) (cm|mm)\b/g, '$1\u00a0$2').replace(/ × /g, '\u00a0×\u00a0'); q1('.cb-ph', cb).textContent = (o[3] !== B.MET ? B.u.ph : '') + o[3] + '.';
+      q1('.cbd-sv', cb).textContent = fin ? u.re : u.sv; q1('.cbd-sc', cb).textContent = (fin ? u.fin + ' ' : '') + u.sc.replace('{a}', trouve).replace('{b}', joue); }
+    function repondre(i) {
+      if (ph !== 1 || en < .6) return; ph = 2; var d = D6[n], rb = $('.cbd-r', re); joue++; if (i === d[5]) trouve++;
+      if (i >= 0 && i !== d[5]) rb[i].classList.add('cbd-ko'); rb[d[5]].classList.add('cbd-ok'); fi.classList.add('cbd-dit'); remplirB(i);
+      setTimeout(function () { tT = 1; lvT = lv; marche(); }, calme ? 0 : 560);                                    /* on voit sa réponse jugée, puis la caméra recule */
+      setTimeout(function () { var dedans = fi.contains(document.activeElement); fi.classList.add('cbd-rv'); hauteur(); if (dedans) q1('.cbd-sv', cb).focus({ preventScroll: true }); }, calme ? 0 : 1250);
+      if (n + 1 < N) charge(n + 1);
+    }
+    function suivant() {
+      if (ph !== 2 || t < 1) return; old = { m: cur, c: cam(cur), q: 0 }; cv.classList.remove('cbd-pose');
+      if (n === N - 1) { n = 0; joue = 0; trouve = 0; } else n++;
+      cur = charge(n); cur.t0 = performance.now(); t = tT = 0; lv = lvT = 0; en = 0; pan.x = pan.y = 0; ph = 1; remplirA(); hauteur(); marche();
+    }
+    re.addEventListener('click', function (e) { var b = e.target.closest('.cbd-r'); if (b) { e.stopPropagation(); repondre(+b.dataset.i); } });
+    q1('.cbd-ch', el).addEventListener('click', function (e) { e.stopPropagation(); repondre(-1); });
+    q1('.cbd-rc', el).addEventListener('click', function (e) { e.stopPropagation(); if (ph !== 1) return; lvT = Math.min(2, lvT + 1); if (lvT >= 2) fi.classList.add('cbd-max'); marche(); });
+    q1('.cbd-sv', el).addEventListener('click', function (e) { e.stopPropagation(); suivant(); });
+    v.addEventListener('pointermove', function (e) { if (e.pointerType === 'touch' || calme) return; sur = true; if (ph !== 1) return;
+      if (e.target.closest('.cbd-fi')) { vise.x = vise.y = 0; return; }                                          /* sur la feuille, la vue revient à son cadrage */
+      var k = B.kz(), a = v.getBoundingClientRect(), x = (e.clientX - a.left) / k, y = (e.clientY - a.top) / k;
+      vise.x = Math.max(-1, Math.min(1, (AX - x) / (W * .5))) * 250 * Uw; vise.y = Math.max(-1, Math.min(1, (AY - y) / (Hb * .5))) * 150 * Uw; });
+    v.addEventListener('pointerleave', function () { sur = false; });
+
+    function arrive() { var r = v.getBoundingClientRect(), vh = innerHeight; vu = r.bottom > -100 && r.top < vh + 100;
+      if (!pre && r.top < vh * 2.4) { pre = true; charge(0); }                                                    /* la première image se charge avant qu'on arrive */
+      if (ph === 0 && !tenu && r.top < vh * .66 && r.bottom > 0) { cur = charge(0); cur.t0 = performance.now(); ph = 1; remplirA(); hauteur(); el.classList.add('cbd-la'); }
+      marche(); }
+    var tm = 0; function refaire() { clearTimeout(tm); tm = setTimeout(function () { geo(); hauteur(); geo(); arrive(); }, 60); }
+    addEventListener('scroll', arrive, { passive: true }); addEventListener('resize', refaire); addEventListener('load', refaire); if (document.fonts && document.fonts.ready) document.fonts.ready.then(refaire);
+    remplirA(); geo(); hauteur(); geo(); arrive();
+    window.CD_REP = repondre; window.CD_SUIV = suivant; window.CD_RECUL = function () { q1('.cbd-rc', el).click(); };
+    window.CD_ALLER = function (k) { D6.forEach(function (d, j) { if (d[0] === k) n = j; }); old = null; cv.classList.remove('cbd-pose'); cur = charge(n); cur.t0 = performance.now(); t = tT = 0; lv = lvT = 0; en = 0; ph = 1; remplirA(); hauteur(); el.classList.add('cbd-la'); sale = true; marche(); };
+    window.CD_LA = function (b) { tenu = !b; if (!b) { ph = 0; en = 0; el.classList.remove('cbd-la'); sale = true; marche(); } else arrive(); };
+    window.CD_ETAT = function () { return { n: n, k: D6[n][0], ph: ph, t: +t.toFixed(3), en: +en.toFixed(2), lv: +lv.toFixed(2), x: !!(cur && cur.xok), l: !!(cur && cur.lok), W: W, Hb: Hb, A: [AX, AY], R: [RX, RY, RW, RH], bon: D6[n][5], score: [trouve, joue] }; };
+  }
+
+  window.CB_ESSAIS = function (B) { var f = { '4': tableau, '5': suspendus, '6': devinez }[B.V]; if (f) f(B); };
 })();

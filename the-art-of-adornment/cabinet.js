@@ -4,6 +4,7 @@
          hors de la scène et amène l'étagère à porcelaines dessinée par Thomas Chippendale (1753, Met), où les dix-sept curiosités
          viennent se poser, chacune de son côté ; « Revenir au cabinet » fait le chemin inverse.
    ?cb=1 l'étagère seule, ?cb=2 le cabinet seul : les deux propositions d'origine.
+   Les trois minéraux (pierre-paysage, pyrite, pallasite) viennent de Wikimedia Commons, sous licence CC BY-SA 3.0 : leur auteur est nommé dans la fiche.
    ?cb=4 et suivants : d'autres orientations, montées par cabinet-essais.js avec les objets, les textes et la fiche d'ici.
    Au clic sur un objet, sa fiche : une feuille de calque se pose sur le cabinet, l'objet y vole en grand, avec son explication.
    Styles : cabinet.css. Images : cabinet/ (détourages, <clef>-s.webp pour le cabinet, <clef>-l.webp pour la fiche). */
@@ -40,7 +41,7 @@
     ['amants', 448, 1400, MET, {
       fr: ['Les amants et la Mort', 'On le retourne : la jeunesse a disparu.', 'Ce grain d\'ivoire terminait un chapelet. D\'un côté, deux amants ; de l\'autre, une tête de mort. En le faisant tourner entre ses doigts pendant la prière, on se rappelait que la beauté et l\'amour passent. Une émeraude pend à son extrémité.', 'Nord de la France ou Pays-Bas du Sud, vers 1500–1525 · Ivoire, émeraude, monture en métal doré · H. 13,6 cm'],
       en: ['The Lovers and Death', 'Turn it over: youth is gone.', 'This ivory bead ended a rosary. On one side, two lovers; on the other, a death\'s head. Turning it between the fingers during prayer was a reminder that beauty and love pass. An emerald hangs from its tip.', 'Northern France or Southern Netherlands, ca. 1500–1525 · Ivory, emerald, gilded metal mount · H. 13.6 cm'] }],
-    ['paesina', 1188, 457, WK, {
+    ['paesina', 1188, 457, 'Gpierlu, CC BY-SA 3.0, ' + WK, {
       fr: ['La pierre-paysage', 'Un tableau que personne n\'a peint.', 'Aucun pinceau n\'est passé ici. Ce calcaire des environs de Florence s\'est fissuré, puis des oxydes de fer et de manganèse ont dessiné dans ses failles des falaises, des ruines et un ciel. Les cabinets de curiosités en raffolaient ; des peintres y ajoutaient parfois de petits personnages.', 'Pietra paesina, Toscane · Calcaire · 26 × 9,5 cm'],
       en: ['The landscape stone', 'A picture nobody painted.', 'No brush has touched it. This limestone from the hills around Florence cracked, and iron and manganese oxides then drew cliffs, ruins and a sky along its fractures. Cabinets of curiosities loved it; painters sometimes added small figures.', 'Pietra paesina, Tuscany · Limestone · 26 × 9.5 cm'] }],
     ['goa', 1400, 763, MET, {
@@ -58,13 +59,13 @@
     ['grenouille', 1205, 845, MET, {
       fr: ['La grenouille automate', 'Sous l\'émail, un mécanisme d\'horloger.', 'Vers 1820, les ateliers suisses fabriquaient pour une clientèle princière, jusqu\'en Chine, des animaux précieux qui s\'animaient une fois remontés : chenilles, souris, oiseaux chanteurs. Cette grenouille d\'or émaillé, aux yeux de rubis, cache le sien dans six centimètres.', 'Suisse, vers 1820 · Or, émail, diamants, rubis · L. 6,2 cm'],
       en: ['The clockwork frog', 'Under the enamel, a watchmaker\'s movement.', 'Around 1820, Swiss workshops made precious animals for princely clients as far away as China: caterpillars, mice and singing birds that came to life once wound. This enamelled gold frog with ruby eyes hides its mechanism in six centimetres.', 'Swiss, ca. 1820 · Gold, enamel, diamonds, rubies · L. 6.2 cm'] }],
-    ['pyrite', 641, 835, WK, {
+    ['pyrite', 641, 835, 'JJ Harrison, CC BY-SA 3.0, ' + WK, {
       fr: ['Les cubes de pyrite', 'Aucune main ne les a taillés.', 'Ni scie ni polissoir : ces cubes aux arêtes vives ont poussé ainsi, dans la marne de Navajún, en Espagne. La pyrite est un sulfure de fer qui cristallise volontiers en cubes. Son éclat lui a valu son surnom, l\'or des fous.', 'Navajún, La Rioja, Espagne · Pyrite sur marne'],
       en: ['The pyrite cubes', 'No hand cut them.', 'No saw, no polishing wheel: these sharp-edged cubes grew this way, in the marl of Navajún, in Spain. Pyrite is an iron sulphide that readily crystallises as cubes. Its shine earned it the nickname fool\'s gold.', 'Navajún, La Rioja, Spain · Pyrite on marl'] }],
     ['oeil', 1011, 1386, MET, {
-      fr: ['L\'œil d\'amant', 'Un portrait réduit à un regard.', 'Vers 1785, le prince de Galles envoie à Maria Fitzherbert, qu\'il ne peut épouser ouvertement, le portrait de son seul œil. La mode gagne l\'Angleterre : on porte sur soi un regard aimé que nul autre ne reconnaît. Celui-ci flotte dans les nuages, peut-être en souvenir d\'un disparu ; une mèche de cheveux est logée au revers.', 'Probablement Grande-Bretagne, vers 1840 · Aquarelle sur ivoire, or, émail bleu, semences de perles, cheveux · 6,4 × 4,6 cm'],
-      en: ['The lover\'s eye', 'A portrait reduced to a gaze.', 'Around 1785 the Prince of Wales sent Maria Fitzherbert, whom he could not openly marry, a portrait of his eye alone. The fashion spread across England: people wore a beloved gaze that no one else could recognise. This one floats among clouds, perhaps in memory of someone lost; a lock of hair is set in the back.', 'Probably British, ca. 1840 · Watercolour on ivory, gold, blue enamel, seed pearls, hair · 6.4 × 4.6 cm'] }],
-    ['pallasite', 1251, 918, WK, {
+      fr: ['L\'œil d\'amant', 'Un portrait réduit à un regard.', 'Vers 1785, le prince de Galles envoie à Maria Fitzherbert, qu\'il ne peut épouser ouvertement, le portrait de son seul œil. La mode gagne l\'Angleterre : on porte sur soi un regard aimé que nul autre ne reconnaît. Celui-ci flotte dans les nuages, peut-être en souvenir d\'un disparu ; une mèche de cheveux est logée au revers.', 'Probablement Grande-Bretagne, vers 1840 · Aquarelle sur ivoire, or, émail bleu, semences de perles, pierres, cheveux · 6,4 × 4,6 cm'],
+      en: ['The lover\'s eye', 'A portrait reduced to a gaze.', 'Around 1785 the Prince of Wales sent Maria Fitzherbert, whom he could not openly marry, a portrait of his eye alone. The fashion spread across England: people wore a beloved gaze that no one else could recognise. This one floats among clouds, perhaps in memory of someone lost; a lock of hair is set in the back.', 'Probably British, ca. 1840 · Watercolour on ivory, gold, blue enamel, seed pearls, stones, hair · 6.4 × 4.6 cm'] }],
+    ['pallasite', 1251, 918, 'Captmondo, CC BY-SA 3.0, ' + WK, {
       fr: ['La pallasite', 'Des péridots tombés du ciel.', 'Cette tranche vient d\'une météorite trouvée à Esquel, en Argentine. Dans le métal, fer et nickel, sont pris des cristaux d\'olivine : la matière même du péridot des joailliers. Ils se sont formés dans un astéroïde il y a environ 4,5 milliards d\'années, avant de tomber sur Terre.', 'Météorite d\'Esquel, Chubut, Argentine · Fer-nickel et olivine'],
       en: ['The pallasite', 'Peridots fallen from the sky.', 'This slice comes from a meteorite found at Esquel, in Argentina. Olivine crystals, the very material of the jeweller\'s peridot, are caught in its iron-nickel metal. They formed inside an asteroid some 4.5 billion years ago, before falling to Earth.', 'Esquel meteorite, Chubut, Argentina · Iron-nickel and olivine'] }],
     ['berlin', 1247, 1323, MET, {
@@ -75,9 +76,9 @@
       en: ['The tiger claws', 'The tiger\'s courage, set in gold.', 'In India, tiger claws mounted in gold were believed to give the wearer the animal\'s strength and to keep danger away. Here they alternate with rubies, emeralds and diamonds. Trade in such claws is now banned.', 'India, ca. 19th century · Gold, rubies, emeralds, diamonds, spinels, tiger claws · L. 39.1 cm'] }]
   ];
   var UI = {
-    fr: { t: 'Cabinet', l: 'Cabinet de curiosités', i0: 'Dix-sept curiosités', i1: 'Cliquez sur l\'une d\'elles pour savoir ce que c\'est.', n: 'Curiosité {i} sur {n}', p: 'Précédente', s: 'Suivante', x: 'Fermer', ph: 'Photographie : ', b1: 'Tout voir les dix-sept curiosités', b2: 'Revenir au cabinet',
+    fr: { t: 'Cabinet', l: 'Cabinet de curiosités', i0: 'Dix-sept curiosités', i1: 'Cliquez sur l\'une d\'elles pour savoir ce que c\'est.', n: 'Curiosité {i} sur {n}', p: 'Précédente', s: 'Suivante', x: 'Fermer', ph: 'Photographie (détourée) : ', b1: 'Tout voir les dix-sept curiosités', b2: 'Revenir au cabinet',
       c1: 'Étagère à porcelaines dessinée par Thomas Chippendale en 1753. ' + MET + '.', c2: 'Cabinet de Melchior Baumgartner, Augsbourg, vers 1655–1659. ' + MET + '.' },
-    en: { t: 'Cabinet', l: 'Cabinet of curiosities', i0: 'Seventeen curiosities', i1: 'Click one of them to learn what it is.', n: 'Curiosity {i} of {n}', p: 'Previous', s: 'Next', x: 'Close', ph: 'Photograph: ', b1: 'See all seventeen curiosities', b2: 'Back to the cabinet',
+    en: { t: 'Cabinet', l: 'Cabinet of curiosities', i0: 'Seventeen curiosities', i1: 'Click one of them to learn what it is.', n: 'Curiosity {i} of {n}', p: 'Previous', s: 'Next', x: 'Close', ph: 'Photograph (cut out): ', b1: 'See all seventeen curiosities', b2: 'Back to the cabinet',
       c1: 'China shelf drawn by Thomas Chippendale in 1753. ' + MET + '.', c2: 'Cabinet by Melchior Baumgartner, Augsburg, ca. 1655–59. ' + MET + '.' }
   };
   var IX = {}; O.forEach(function (o, i) { IX[o[0]] = i; });
@@ -107,7 +108,7 @@
     function porte(k) { var s = B.source(k); return s && (s.closest('button') || s); }
     function remplir(i) { var o = O[i], t = tx(o);
       q1('.cb-no', fi).textContent = nb(u.n.replace('{i}', i + 1).replace('{n}', O.length)); q1('h3', fi).textContent = t[0]; q1('.cb-ac', fi).textContent = t[1]; q1('.cb-ex', fi).innerHTML = ex(t[2]); q1('.cb-me', fi).innerHTML = ex(t[3]);
-      q1('.cb-ph', fi).textContent = (o[3] === WK ? nb(u.ph) : '') + o[3] + '.';
+      q1('.cb-ph', fi).textContent = (o[3] !== MET ? nb(u.ph) : '') + o[3] + '.';
       var bx = q1('.cb-im', fi); bx.style.setProperty('--ar', o[1] / o[2]); }
     function cible(i) { var o = O[i], bx = q1('.cb-im', fi), W = bx.offsetWidth, Hh = bx.offsetHeight, ar = o[1] / o[2], w = Math.min(W, Hh * ar), hh = w / ar;
       return { x: fi.offsetLeft + bx.offsetLeft + (W - w) / 2, y: fi.offsetTop + bx.offsetTop + (Hh - hh) / 2, w: w, h: hh }; }

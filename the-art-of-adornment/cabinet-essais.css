@@ -114,3 +114,64 @@ html.cb5 .vit .cbs .cb-cr{margin-top:calc(10*var(--u));padding-bottom:calc(18*va
   html.cb5 .vit .cbs-in{font-size:15px;padding:0 20px}
   html.cb5 .vit .cbs .cb-cr{font-size:11px;padding:0 18px 16px}
 }
+
+/* ═════════ ?cb=6 · devinez : le nez sur une curiosité, puis la caméra recule ═════════ */
+html.cb6 .vit .cbd-cv{position:absolute;left:0;top:0;width:100%;height:100%;z-index:3;pointer-events:none}
+html.cb6 .vit .cbd-cv.cbd-pose{filter:drop-shadow(0 calc(16*var(--u)) calc(20*var(--u)) rgba(60,40,15,.26));transition:filter .9s}
+html.cb6 .vit .cbd{position:relative;height:calc(720*var(--u));--cl:calc((100% - 1284*var(--u))/2)}
+html.cb6 .vit .cbd-zo{display:none}
+/* la feuille de calque, en bas à gauche : elle grandit vers le haut quand vient l'explication */
+html.cb6 .vit .cbd-fi{position:absolute;left:var(--cl);bottom:calc(64*var(--u));width:calc(500*var(--u));height:calc(520*var(--u));opacity:0;transform:translateY(calc(30*var(--u)));
+  transition:height .9s cubic-bezier(.45,0,.2,1),opacity .4s,transform .5s}
+html.cb6 .vit .cbd.cbd-la .cbd-fi{opacity:1;transform:none;transition:height .9s cubic-bezier(.45,0,.2,1),opacity .7s .7s,transform .9s cubic-bezier(.2,.7,.2,1) .7s}
+html.cb6 .vit .cbd-in{position:absolute;inset:0;overflow:hidden}
+html.cb6 .vit .cbd-a,html.cb6 .vit .cbd-b{position:absolute;left:0;right:0;bottom:0;box-sizing:border-box;padding:calc(42*var(--u)) calc(46*var(--u)) calc(36*var(--u))}
+html.cb6 .vit .cbd-a{transition:opacity .5s .3s,visibility 0s}
+html.cb6 .vit .cbd-b{opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+html.cb6 .vit .cbd-fi.cbd-rv .cbd-a{opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+html.cb6 .vit .cbd-fi.cbd-rv .cbd-b{opacity:1;visibility:visible;transition:opacity .7s .4s,visibility 0s}
+html.cb6 .vit .cbd .cb-no{margin-bottom:calc(18*var(--u))}
+html.cb6 .vit .cbd-q{font:400 calc(62*var(--u))/.98 var(--cd);color:var(--ink);margin:0;letter-spacing:-.006em;text-wrap:balance}
+html.cb6 .vit .cbd-ai{font:italic 400 calc(17.5*var(--u))/1.32 var(--g);color:var(--dk);margin:calc(15*var(--u)) 0 0;text-wrap:pretty}
+html.cb6 .vit .cbd-re{margin-top:calc(22*var(--u));border-top:1px solid rgba(38,34,30,.2)}
+html.cb6 .vit .cbd-r{display:flex;align-items:baseline;gap:calc(15*var(--u));width:100%;box-sizing:border-box;margin:0;padding:calc(13*var(--u)) 0 calc(14*var(--u)) calc(3*var(--u));border:0;border-bottom:1px solid rgba(38,34,30,.2);background:none;
+  text-align:left;font:400 calc(21*var(--u))/1.24 var(--g);color:var(--ink);cursor:pointer;outline:0;transition:opacity .4s}
+html.cb6 .vit .cbd-r::before{content:"";flex:none;width:calc(7*var(--u));height:calc(7*var(--u));border:1px solid rgba(38,34,30,.72);transform:translateY(calc(-3*var(--u))) rotate(45deg);transition:background .25s,border-color .25s}
+html.cb6 .vit .cbd-r span{display:block;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+html.cb6 .vit .cbd-r:hover span,html.cb6 .vit .cbd-r:focus-visible span{transform:translateX(calc(5*var(--u)))}
+html.cb6 .vit .cbd-r:hover::before,html.cb6 .vit .cbd-r:focus-visible::before{background:var(--red);border-color:var(--red)}
+html.cb6 .vit .cbd-fi.cbd-dit .cbd-r{pointer-events:none}
+html.cb6 .vit .cbd-fi.cbd-dit .cbd-r span{transform:none}
+html.cb6 .vit .cbd-fi.cbd-dit .cbd-r::before{background:none;border-color:rgba(38,34,30,.72)}
+html.cb6 .vit .cbd-fi.cbd-dit .cbd-r:not(.cbd-ok):not(.cbd-ko){opacity:.32}
+html.cb6 .vit .cbd-fi.cbd-dit .cbd-r.cbd-ok::before{background:var(--red);border-color:var(--red)}
+html.cb6 .vit .cbd-r.cbd-ko span{text-decoration:line-through;text-decoration-thickness:1px;color:var(--dk)}
+html.cb6 .vit .cbd-ou{display:flex;justify-content:space-between;gap:calc(20*var(--u));margin:calc(22*var(--u)) 0 0;transition:opacity .4s}
+html.cb6 .vit .cbd-fi.cbd-dit .cbd-ou{opacity:.32;pointer-events:none}
+html.cb6 .vit .cbd-ou button,html.cb6 .vit .cbd-sv{font:500 calc(10.5*var(--u))/1 var(--o);letter-spacing:.2em;text-transform:uppercase;color:var(--ink);background:none;border:0;border-bottom:1px solid rgba(38,34,30,.36);margin:0;padding:calc(7*var(--u)) 0;cursor:pointer;outline:0;
+  transition:border-color .3s,opacity .4s}
+html.cb6 .vit .cbd-ou button:hover,html.cb6 .vit .cbd-ou button:focus-visible,html.cb6 .vit .cbd-sv:hover,html.cb6 .vit .cbd-sv:focus-visible{border-bottom-color:var(--red)}
+html.cb6 .vit .cbd-fi.cbd-max .cbd-rc{opacity:0;pointer-events:none}
+/* l'explication */
+html.cb6 .vit .cbd-ve{font:italic 400 calc(21*var(--u))/1.25 var(--g);color:var(--dk);margin:0 0 calc(10*var(--u))}
+html.cb6 .vit .cbd-b h3{font:400 calc(50*var(--u))/1 var(--cd);color:var(--ink);margin:0;letter-spacing:-.006em;text-wrap:balance}
+html.cb6 .vit .cbd-b .cb-ac{font-size:calc(21.5*var(--u));margin-top:calc(13*var(--u))}
+html.cb6 .vit .cbd-b .cb-ex{font-size:calc(17.5*var(--u));line-height:1.5;margin-top:calc(16*var(--u))}
+html.cb6 .vit .cbd-b .cb-me{margin-top:calc(20*var(--u));padding-top:calc(13*var(--u));text-wrap:pretty}
+html.cb6 .vit .cbd-b sup{font-size:.68em;line-height:0;vertical-align:.42em;letter-spacing:0;text-transform:lowercase}
+html.cb6 .vit .cbd-nx{display:flex;align-items:baseline;justify-content:space-between;gap:calc(20*var(--u));margin:calc(22*var(--u)) 0 0}
+html.cb6 .vit .cbd-sv::after{content:"\00a0\00a0→";display:inline-block;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+html.cb6 .vit .cbd-sv:hover::after{transform:translateX(calc(5*var(--u)))}
+html.cb6 .vit .cbd-sc{font:italic 400 calc(15.5*var(--u))/1.2 var(--g);color:var(--dk);text-align:right}
+@media (max-width:760px){
+  html.cb6 .vit .cbd{height:auto;padding:0 16px 22px;--u:.8px}
+  html.cb6 .vit .cbd-zo{display:block;height:46vh;min-height:300px}
+  html.cb6 .vit .cbd-fi{position:relative;left:auto;bottom:auto;width:auto;height:auto!important}
+  html.cb6 .vit .cbd-in{position:relative;inset:auto;overflow:visible}
+  html.cb6 .vit .cbd-a,html.cb6 .vit .cbd-b{position:relative;padding:30px 24px 26px}
+  html.cb6 .vit .cbd-b,html.cb6 .vit .cbd-fi.cbd-rv .cbd-a{display:none}
+  html.cb6 .vit .cbd-fi.cbd-rv .cbd-b{display:block}
+}
+@media (prefers-reduced-motion:reduce){
+  html.cb6 .vit .cbd-fi,html.cb6 .vit .cbd.cbd-la .cbd-fi{transition:opacity .3s}
+}
