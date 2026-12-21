@@ -536,3 +536,26 @@ nav.tb .tb-x b{font-weight:inherit}
   html.sv-9 nav.tb.ov .tb-x small{display:block;font:italic 400 14px/1 'EB Garamond',serif;letter-spacing:.2px;text-transform:none;color:rgba(255,252,244,.66)}
 }
 html.sv nav.tb .hd-1 .tb-x{pointer-events:none}html.sv nav.tb .hd-1 .tb-x a{pointer-events:auto}
+
+/* 21 déc. (3) · dans la barre de menu, à la place des langues, quatre versions (?sv=a à d) ; les langues montent en haut à droite */
+@media (min-width:1100px),(min-width:1020px) and (orientation:landscape){
+  html.sv-a.tt-on.ovh nav.tb.ov .hd-1 .tb-l,html.sv-b.tt-on.ovh nav.tb.ov .hd-1 .tb-l,html.sv-c.tt-on.ovh nav.tb.ov .hd-1 .tb-l,html.sv-d.tt-on.ovh nav.tb.ov .hd-1 .tb-l{top:14px!important;right:0!important;bottom:auto!important}
+  html.sv-a.tt-on.ovh nav.tb.ov .hd-1 .tb-x,html.sv-b.tt-on.ovh nav.tb.ov .hd-1 .tb-x,html.sv-c.tt-on.ovh nav.tb.ov .hd-1 .tb-x,html.sv-d.tt-on.ovh nav.tb.ov .hd-1 .tb-x{top:249px;right:0;height:44px;gap:0}
+  html.sv-a nav.tb.ov .tb-x a,html.sv-c nav.tb.ov .tb-x a,html.sv-d nav.tb.ov .tb-x a{font:400 10.5px/1 Outfit,'Noto Sans SC',sans-serif!important;letter-spacing:2.4px!important;text-shadow:0 0 10px rgba(16,12,9,.6)!important}
+  /* a · comme les rubriques, au bout de la barre, après un filet */
+  html.sv-a.tt-on.ovh nav.tb.ov .hd-1 .tb-x{padding-left:26px;gap:30px}
+  html.sv-a.tt-on.ovh nav.tb.ov .hd-1 .tb-x::before{content:'';position:absolute;left:0;top:13px;height:18px;border-left:.5px solid rgba(255,252,244,.4)}
+  html.sv-a nav.tb.ov .tb-x a{color:#fff!important}
+  /* b · en italique, reliés par l'esperluette d'or du slogan */
+  html.sv-b nav.tb.ov .tb-x a{font:italic 400 16px/1 'EB Garamond',serif!important;letter-spacing:.3px!important;text-transform:none!important;color:#fff!important}
+  html.sv-b nav.tb.ov .tb-x a+a::before{content:'&';font:italic 400 19px/0 'Libre Caslon Display','EB Garamond',serif;margin:0 12px 0 11px;color:rgba(222,192,132,.95)}
+  /* c · en or : les deux ouvrages de la revue, dans la couleur de l'esperluette */
+  html.sv-c.tt-on.ovh nav.tb.ov .hd-1 .tb-x{gap:0}
+  html.sv-c.tt-on.ovh nav.tb.ov .tb-x a{color:#DEC084!important}
+  html.sv-c.tt-on.ovh nav.tb.ov .tb-x a:hover{color:#fff!important}
+  html.sv-c nav.tb.ov .tb-x a+a::before{content:'';display:inline-block;width:4px;height:4px;transform:rotate(45deg);border:.5px solid #DEC084;margin:0 16px 2px;vertical-align:middle}
+  /* d · sous un filet d'or : le haut de la barre devient or au-dessus des deux ouvrages */
+  html.sv-d.tt-on.ovh nav.tb.ov .hd-1 .tb-x{gap:30px;padding-left:22px}
+  html.sv-d.tt-on.ovh nav.tb.ov .hd-1 .tb-x::before{content:'';position:absolute;left:0;right:0;top:-.5px;border-top:1.5px solid #DEC084}
+  html.sv-d nav.tb.ov .tb-x a{color:#fff!important}
+}

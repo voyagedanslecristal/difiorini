@@ -254,7 +254,7 @@
   var t = 0;
   /* sous les langues (219) : l'Encyclopédie et le Lexique des pierres, en petites capitales discrètes ; sur téléphone, dans le menu */
   function savoirs() {
-    var sv = (location.search.match(/[?&]sv=([1-9])/) || [])[1]; if (sv) document.documentElement.classList.add('sv', 'sv-' + sv);
+    var sv = (location.search.match(/[?&]sv=([1-9a-d])/) || [])[1]; if (sv) document.documentElement.classList.add('sv', 'sv-' + sv);
     var nav = q1('nav.tb'); if (!nav) return; var u = UI[L()], lg = q1('.hd-1 .tb-l', nav), mm = q1('.hd-m', nav);
     var x = q1('.tb-x', nav); if (!x && lg) { x = el('span', 'tb-x'); x.setAttribute('role', 'group'); lg.parentNode.insertBefore(x, lg.nextSibling); }
     if (x && x.dataset.l !== L()) { x.dataset.l = L(); x.innerHTML = '<a href="' + LEX + '#encyclopedie"><b>' + esc(u.en) + '</b><small>' + esc(u.ens) + '</small></a><a href="' + LEX + '#pierres"><b>' + esc(u.pi) + '</b><small>' + esc(u.pid) + '</small></a>'; }
