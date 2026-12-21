@@ -16,7 +16,7 @@ html.v21-ep1 #host .tg > .mp-era.v19 .en .nm{padding:0 0 7px}
 html.v21-ep1 #host .tg > .mp-era.v19 .en .nm::before{content:'';display:block;width:120px;height:88px;margin:0 auto 16px;background:center/contain no-repeat;filter:drop-shadow(0 7px 8px rgba(38,34,30,.2));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 html.v21-ep1 #host .tg > .mp-era.v19 .en:hover .nm::before,html.v21-ep1 #host .tg > .mp-era.v19 .en[aria-pressed="true"] .nm::before{transform:translateY(-5px) scale(1.07)}
 html.v21-ep1 #host .tg > .mp-era.v19 .en:nth-of-type(1) .nm::before{background-image:url(lieux-obj/avi.webp)}
-html.v21-ep1 #host .tg > .mp-era.v19 .en:nth-of-type(2) .nm::before{background-image:url(lieux-obj/myc.webp)}
+html.v21-ep1 #host .tg > .mp-era.v19 .en:nth-of-type(2) .nm::before{background-image:url(lieux-obj/myc.webp);padding:4px 2px 0}
 html.v21-ep1 #host .tg > .mp-era.v19 .en:nth-of-type(3) .nm::before{background-image:url(lieux-obj/sta.webp)}
 html.v21-ep1 #host .tg > .mp-era.v19 .en:nth-of-type(4) .nm::before{background-image:url(lieux-obj/pra.webp)}
 html.v21-ep1 #host .tg > .mp-era.v19 .en:nth-of-type(5) .nm::before{background-image:url(lieux-obj/rca.webp)}
@@ -97,4 +97,66 @@ html.v21-rg3 #host .tg > .mp-rule.v19 .tk.on{top:14px;height:16px;width:1.5px;ba
   html[class*="v21-ep"] #host .tg > .mp-era.v19{margin:30px 0 28px!important}
   html[class*="v21-rg"] #host .tg > .mp-rule.v19 .er b{font-size:10.5px!important}
   .v21-pd img{max-width:110px;max-height:74px}
+}
+
+/* ═══ Troisième tour (21 décembre, 12 h) : « comme mes blocs préférés », l'esprit d'Opinion ═══
+   ?ep=4 le mot ATLAS en grandes lettres espacées, six bijoux posés devant sur un filet noir, les époques en légende dessous ;
+   au survol le bijou s'éclaire, les autres s'effacent, les lettres derrière lui passent au noir. ?ep=5 : le même, sans les bijoux. */
+html:is(.v21-ep4,.v21-ep5) #host .tg > .pv-cap .pv-sl{display:none!important}
+html:is(.v21-ep4,.v21-ep5) #host .tg > .mp-era.v19{display:block!important;position:relative;margin:26px 0 64px!important;padding:0!important;z-index:12}
+html:is(.v21-ep4,.v21-ep5) #host .tg > .mp-era.v19 .ea,html:is(.v21-ep4,.v21-ep5) #host .tg > .mp-era.v19 .yr,html:is(.v21-ep4,.v21-ep5) #host .tg > .mp-era.v19 .ew::before{display:none!important}
+.v21-mot{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;padding:0 7%;margin:0;font:400 172px/1 'Libre Caslon Display','EB Garamond','Noto Serif SC',serif;color:#D0BB96;pointer-events:none;translate:calc(var(--mx,0)*9px) 0;transition:translate .6s cubic-bezier(.2,.7,.2,1)}
+.v21-mot span{transition:color .6s}
+.mp-era[data-foc="0"] .v21-mot span:nth-child(1),.mp-era[data-foc="1"] .v21-mot span:nth-child(2),.mp-era[data-foc="2"] .v21-mot span:nth-child(3),.mp-era[data-foc="3"] .v21-mot span:nth-child(3),.mp-era[data-foc="4"] .v21-mot span:nth-child(4),.mp-era[data-foc="5"] .v21-mot span:nth-child(5){color:#26221E}
+html:is(.v21-ep4,.v21-ep5) #host .tg > .mp-era.v19 .ew{display:flex!important;gap:0!important;align-items:flex-start;position:relative;padding:0!important;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important}
+html:is(.v21-ep4,.v21-ep5) #host .tg > .mp-era.v19 .ew::after{content:'';position:absolute;left:0;right:0;top:250px;height:1px;background:#26221E}
+html:is(.v21-ep4,.v21-ep5) #host .tg > .mp-era.v19 .en{flex:1 1 0;display:flex!important;flex-direction:column;align-items:center;padding:0 6px!important;white-space:normal;text-align:center;font:400 21px/1.15 'Libre Caslon Display','EB Garamond','Noto Serif SC',serif!important;font-style:normal!important;color:#26221E!important;position:relative;transition:opacity .6s}
+html:is(.v21-ep4,.v21-ep5) #host .tg > .mp-era.v19 .en::before{content:'';display:block!important;position:relative!important;left:auto;right:auto;top:auto!important;order:0;width:100%;height:170px!important;margin:80px 0 0;border:0!important;background:50% 100%/contain no-repeat content-box;padding:0 4px;box-sizing:border-box;filter:drop-shadow(0 10px 10px rgba(38,34,30,.24));translate:calc(var(--mx,0)*-12px) 0;transition:scale .8s cubic-bezier(.2,.7,.2,1),translate .6s cubic-bezier(.2,.7,.2,1),opacity .6s;transform-origin:50% 100%}
+html:is(.v21-ep4,.v21-ep5) #host .tg > .mp-era.v19 .en::after{content:'';position:absolute;left:-12%;right:-12%;top:20px;height:330px;background:radial-gradient(closest-side,rgba(255,250,236,.95),rgba(255,250,236,0));opacity:0;transition:opacity .7s;z-index:-1;pointer-events:none;display:block!important}
+html:is(.v21-ep4,.v21-ep5) #host .tg > .mp-era.v19 .en .bn{order:1;margin:26px 0 9px!important;font:500 9px/1 Outfit,'Noto Serif SC',sans-serif!important;letter-spacing:.24em;text-transform:uppercase;color:#6E655C!important;font-style:normal!important}
+html:is(.v21-ep4,.v21-ep5) #host .tg > .mp-era.v19 .en .nm{order:2;padding:0!important;font-size:24px}
+html.v21-ep4 #host .tg > .mp-era.v19 .en:nth-of-type(1)::before{background-image:url(lieux-obj/avi.webp)}
+html.v21-ep4 #host .tg > .mp-era.v19 .en:nth-of-type(2)::before{background-image:url(lieux-obj/myc.webp);padding:4px 2px 0}
+html.v21-ep4 #host .tg > .mp-era.v19 .en:nth-of-type(3)::before{background-image:url(lieux-obj/sta.webp)}
+html.v21-ep4 #host .tg > .mp-era.v19 .en:nth-of-type(4)::before{background-image:url(lieux-obj/pra.webp)}
+html.v21-ep4 #host .tg > .mp-era.v19 .en:nth-of-type(5)::before{background-image:url(lieux-obj/rca.webp);padding:0 12px}
+html.v21-ep4 #host .tg > .mp-era.v19 .en:nth-of-type(6)::before{background-image:url(lieux-obj/v33.webp);padding:10px 10px 0}
+html:is(.v21-ep4,.v21-ep5) #host .tg > .mp-era.v19[data-foc]:not([data-foc=""]) .en{opacity:.34}
+html:is(.v21-ep4,.v21-ep5) #host .tg > .mp-era.v19[data-foc="0"] .en:nth-of-type(1),html:is(.v21-ep4,.v21-ep5) #host .tg > .mp-era.v19[data-foc="1"] .en:nth-of-type(2),html:is(.v21-ep4,.v21-ep5) #host .tg > .mp-era.v19[data-foc="2"] .en:nth-of-type(3),html:is(.v21-ep4,.v21-ep5) #host .tg > .mp-era.v19[data-foc="3"] .en:nth-of-type(4),html:is(.v21-ep4,.v21-ep5) #host .tg > .mp-era.v19[data-foc="4"] .en:nth-of-type(5),html:is(.v21-ep4,.v21-ep5) #host .tg > .mp-era.v19[data-foc="5"] .en:nth-of-type(6){opacity:1}
+html.v21-ep4 #host .tg > .mp-era.v19 .en:hover::before,html.v21-ep4 #host .tg > .mp-era.v19 .en[aria-pressed="true"]::before{scale:1.08}
+html:is(.v21-ep4,.v21-ep5) #host .tg > .mp-era.v19 .en:hover::after,html:is(.v21-ep4,.v21-ep5) #host .tg > .mp-era.v19 .en[aria-pressed="true"]::after{opacity:1}
+/* 5 · sans bijoux : le mot, le filet, les époques */
+html.v21-ep5 #host .tg > .mp-era.v19 .en::before{height:0!important;margin:176px 0 0;background:none;filter:none}
+html.v21-ep5 #host .tg > .mp-era.v19 .ew::after{top:176px}
+html.v21-ep5 #host .tg > .mp-era.v19 .en::after{top:-20px;height:300px}
+
+/* ?rg=4 · les œuvres posées sur le filet : un filet noir, l'objet du lieu choisi debout dessus à sa date, sa légende dessous */
+html.v21-rg4 #host .tg > .mp-rule.v19{margin:60px 0 30px!important;padding-top:30px!important}
+html.v21-rg4 #host .tg > .mp-rule.v19 .mp-rl{height:262px}
+html.v21-rg4 #host .tg > .mp-rule.v19 .er{top:170px;height:1px;border:0!important;background:#26221E!important}
+html.v21-rg4 #host .tg > .mp-rule.v19 .er.dim{opacity:.25}
+html.v21-rg4 #host .tg > .mp-rule.v19 .er b{display:none}
+html.v21-rg4 #host .tg > .mp-rule.v19 .tk{top:163px;height:7px;background:rgba(38,34,30,.42)}
+html.v21-rg4 #host .tg > .mp-rule.v19 .tk.on{top:163px;height:7px;background:#A12C1C}
+html.v21-rg4 #host .tg > .mp-rule.v19 .yb{top:180px!important;font:500 8.5px/1 Outfit,sans-serif!important;letter-spacing:.2em;color:#8A8076;text-transform:uppercase}
+html.v21-rg4 #host .tg > .mp-rule.v19 .cur,html.v21-rg4 #host .tg > .mp-rule.v19 .hov{display:none}
+html.v21-rg4 #host .tg > .mp-rule.v19 .tip{display:none}
+html.v21-rg4 .v21-pd{top:0;height:170px;transition:left .8s cubic-bezier(.3,.7,.2,1)}
+html.v21-rg4 .v21-pd::before{left:-130px;top:0;width:260px;height:230px;background:radial-gradient(closest-side,rgba(255,250,236,.95),rgba(255,250,236,0));z-index:-1}
+html.v21-rg4 .v21-pd .in{top:0;height:170px;justify-content:flex-end}
+html.v21-rg4 .v21-pd img{max-width:230px;max-height:150px;animation:none;transform-origin:50% 100%;translate:calc(var(--mx,0)*-10px) 0;transition:translate .6s cubic-bezier(.2,.7,.2,1)}
+html.v21-rg4 .v21-pd.cad img{max-height:128px;margin:0 0 8px}
+html.v21-rg4 .v21-pd em{position:absolute;top:202px;left:50%;translate:-50% 0;margin:0;font:500 9px/1 Outfit,sans-serif;letter-spacing:.24em;color:#6E655C}
+html.v21-rg4 .v21-pd b{position:absolute;top:222px;left:50%;translate:-50% 0;margin:0;font:400 25px/1 'Libre Caslon Display','EB Garamond','Noto Serif SC',serif;font-style:normal;color:#26221E}
+html.v21-rg4 .v21-hv{opacity:.5}
+html.v21-rg4 .v21-hv img{max-height:96px;max-width:150px}
+html.v21-rg4 .v21-hv b{font-size:17px;top:218px}html.v21-rg4 .v21-hv em{display:none}
+
+@media (max-width:700px){
+  .v21-mot{font-size:19vw;padding:0 2%}
+  html:is(.v21-ep4,.v21-ep5) #host .tg > .mp-era.v19 .en::before{height:70px!important;margin-top:34px}
+  html:is(.v21-ep4,.v21-ep5) #host .tg > .mp-era.v19 .ew::after{top:104px}
+  html.v21-ep5 #host .tg > .mp-era.v19 .en::before{margin-top:84px}html.v21-ep5 #host .tg > .mp-era.v19 .ew::after{top:84px}
+  html:is(.v21-ep4,.v21-ep5) #host .tg > .mp-era.v19 .en .nm{font-size:11.5px}
+  html:is(.v21-ep4,.v21-ep5) #host .tg > .mp-era.v19 .en .bn{display:none}
 }
