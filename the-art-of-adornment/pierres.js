@@ -1,12 +1,12 @@
 /* The Art of Adornment · le lexique des pierres après Gemmes : les pierres en 3D, du brut au poli (21 décembre 2026).
    Moteur : lexique/pierre3d.js (rendu en direct ; chaque pierre tourne sur elle-même, brute, puis taillée facette après facette, puis polie).
-   Deux scènes, inactives sans ?lp= :
+   La scène est le dessin retenu par Laura-Rachel (21 décembre), par défaut ; ?lp=r montre la rivière, ?lp=0 l'ancien bandeau :
    - ?lp=s la scène : une grande pierre devant son nom en très grand, elle suit le curseur ; l'échelle des treize pierres sert de sommaire ;
    - ?lp=r la rivière : les treize pierres traversent la page avec le défilement, brutes à droite, polies à gauche, les noms passent derrière.
    Le titre est redessiné (LEXIQUE des PIERRES, dans l'esprit du logo). Ne touche qu'à l'intérieur de .up-pi. Styles : pierres.css. */
 (function () {
   'use strict';
-  var V = (location.search.match(/[?&]lp=([sr])/) || [])[1]; if (!V) return;
+  var V = (location.search.match(/[?&]lp=([sr0])/) || [])[1] || 's'; if (V === '0') return;
   var BASE = (window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment') + '/lexique/';
   var RANG = ['Diamant', 'Rubis', 'Saphir', 'Émeraude', 'Spinelle', 'Aigue-marine', 'Tourmaline', 'Améthyste', 'Grenat', 'Opale', 'Turquoise', 'Lapis-lazuli', 'Perle'];
   var DATA = null, MOTEUR = null, scene = null;
@@ -27,17 +27,20 @@
     document.documentElement.classList.add('lp', 'lp-' + V);
     var P = {}; DATA.pierres.forEach(function (p) { P[p.n] = p; });
     var L = RANG.filter(function (n) { return P[n]; });
+    /* les mots de l'interface suivent la langue du bandeau (les noms et les notices du lexique restent en français, comme sa page) */
+    var nmEl = hd && hd.querySelector('.up-nm'), titre = nmEl ? nmEl.textContent.trim() : 'Lexique des pierres', mots = titre.split(/\s+/);
+    var T = ({ Lexicon: ['Rough', 'Cut', 'Polished', 'Read the entry'], Lessico: ['Il grezzo', 'Il taglio', 'La politura', 'Leggi la voce'], Lexique: ['Le brut', 'La taille', 'Le poli', 'Lire la notice'] })[mots[0]] || ['原石', '切割', '抛光', '阅读词条'];
     /* le titre : LEXIQUE des PIERRES, capitales Caslon et « des » en italique, comme THE ART of ADORNMENT */
     if (hd && !hd.classList.contains('lp-hd')) {
       var ss = hd.querySelector('.up-ss'), to = hd.querySelector('.up-to');
       hd.classList.add('lp-hd');
-      hd.innerHTML = '<h3 class="lp-h"><span>Lexique</span> <em>des</em> <span>pierres</span></h3><p class="lp-ss">' + (ss ? esc(ss.textContent) : '') + '</p>' + (to ? to.outerHTML : '');
+      hd.innerHTML = '<h3 class="lp-h">' + (mots.length === 3 ? '<span>' + esc(mots[0]) + '</span> <em>' + esc(mots[1]) + '</em> <span>' + esc(mots[2]) + '</span>' : '<span>' + esc(titre) + '</span>') + '</h3><p class="lp-ss">' + (ss ? esc(ss.textContent) : '') + '</p>' + (to ? to.outerHTML : '');
     }
     var h = '';
     if (V === 's') {
       h = '<div class="lp-sn"><b class="lp-gn" aria-hidden="true"></b><span class="lp-p"><canvas data-px="460"></canvas></span>' +
-        '<div class="lp-et"><span>Le brut</span><span>La taille</span><span>Le poli</span><i></i></div>' +
-        '<div class="lp-tx">' + L.map(function (n, i) { var f = formes(P[n]); return '<div data-i="' + i + '"><em>' + esc(f.brut) + ', puis ' + esc(f.taille) + '</em><p>' + esc(phrase(P[n])) + '</p><a href="' + lien(n) + '">Lire la notice →</a></div>'; }).join('') + '</div></div>' +
+        '<div class="lp-et"><span>' + T[0] + '</span><span>' + T[1] + '</span><span>' + T[2] + '</span><i></i></div>' +
+        '<div class="lp-tx">' + L.map(function (n, i) { var f = formes(P[n]); return '<div data-i="' + i + '"><em>' + esc(f.brut) + ', puis ' + esc(f.taille) + '</em><p>' + esc(phrase(P[n])) + '</p><a href="' + lien(n) + '">' + T[3] + ' →</a></div>'; }).join('') + '</div></div>' +
         '<ol class="lp-ec">' + L.map(function (n, i) { return '<li><a href="' + lien(n) + '" data-i="' + i + '"><span>' + esc(dur(P[n])) + '</span><b>' + esc(n) + '</b></a></li>'; }).join('') + '</ol>';
     } else {
       h = '<div class="lp-rv"><div class="lp-nb" aria-hidden="true">' + L.map(function (n) { return '<b>' + esc(n) + '</b>'; }).join('') + '</div>' +
