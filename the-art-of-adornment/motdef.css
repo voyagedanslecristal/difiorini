@@ -267,11 +267,11 @@ html.mdq-ouv .mjx b,.mjx.mjx-h b{color:#EBCF98}
 html.mdq-m .pv-ct > .hr .hr-t,html.mdq-q .pv-ct > .hr .hr-t{transition:opacity .5s ease}
 html.mdq-pan.mdq-ouv .pv-ct > .hr .hr-t{opacity:0!important}
 /* q · La même dans le cadre d'or du verre fumé (3) */
-.mdq{border:.5px solid rgba(201,168,106,.55);outline:.5px solid rgba(201,168,106,.25);outline-offset:4px}
+.mdq{border:.5px solid rgba(214,184,124,.62)}
 
 /* t · À la place du titre : le logo s'efface, une bande du même verre prend sa place, d'un bord à l'autre de la fenêtre,
    entre le filet de tête et la barre des rubriques ; le mot en grand à gauche, la notice au milieu, les renvois à droite */
-html.mdq-t nav.glass-nav.ov .hd-t .tt{transition:opacity .6s ease .14s}
+html.mdq-t nav.glass-nav.ov .hd-t .tt,html.mdq-q nav.glass-nav.ov .hd-t .tt{transition:opacity .6s ease .14s}
 html.mdq-bande.mdq-ouv nav.glass-nav.ov .hd-t .tt{opacity:0!important;transition:opacity .36s ease}
 .mdt{display:grid;grid-template-columns:minmax(0,34fr) minmax(0,44fr) minmax(0,22fr);column-gap:3.4em;padding:0 var(--cd,8vw) 0 var(--cx,8vw);box-shadow:none;background:rgba(26,19,13,.44);-webkit-backdrop-filter:blur(30px) saturate(1.35) brightness(.86);backdrop-filter:blur(30px) saturate(1.35) brightness(.86);transform:none;filter:none;clip-path:inset(0 0 100% 0);transition:opacity .26s ease,clip-path .26s step-end}
 .mdt.on{clip-path:inset(0);transition:opacity .3s ease,clip-path .75s cubic-bezier(.2,.7,.2,1)}
@@ -291,3 +291,9 @@ html.mdq-bande.mdq-ouv nav.glass-nav.ov .hd-t .tt{opacity:0!important;transition
 /* téléphone : le verre prend la largeur de l'écran, sous le mot */
 .mty.mt-tel{width:calc(100vw - 24px);padding:1.6em 1.5em 1.7em}
 .mty.mt-tel .mt-w{font-size:3.1em}
+/* q, la plaque de verre : la même composition dans un verre fumé au fin cadre d'or, qui flotte dans la place du titre */
+.mdq.mdt{outline:0;border:.5px solid rgba(214,184,124,.62);box-shadow:0 1.6em 3.2em -1.5em rgba(0,0,0,.62);clip-path:inset(-1em -4em 100% -4em)}
+.mdq.mdt.on{clip-path:inset(-1em -4em -5em -4em)}
+.mdq.mdt .mt-a{padding:1.62em 0 .78em}
+.mdq.mdt .mt-w{font-size:6.1em}
+.mdq.mdt{column-gap:2.9em}

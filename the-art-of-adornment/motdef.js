@@ -109,7 +109,7 @@
       return x.m ? '<a href="' + LEX + '#mot-' + x.m + '" data-mot="' + x.m + '">' + esc(x.w) + '</a>' : x.h ? '<a href="' + x.h + '">' + esc(x.w) + '</a>' : esc(x.w); }).join(', ') + '</dd>'; }).join('');
     return '<div class="mt-a"><div class="mt-k">' + esc(lab) + '</div><h3 class="mt-w">' + esc(m.n) + '</h3><p class="mt-f">' + esc(m.f) + '</p></div>' +
       '<div class="mt-t">' + (m.e ? '<p class="mt-e">' + esc(m.e) + '</p>' : '') + m.t.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div>' +
-      '<div class="mt-b">' + (R ? '<dl class="mt-r">' + R + '</dl>' : '') + '<div class="mt-p"><a class="mt-l" href="' + LEX + '#mot-' + slug(m.n) + '">Lire dans le lexique</a><button class="mt-x" type="button">Fermer</button></div></div>';
+      '<div class="mt-b">' + (R ? '<dl class="mt-r">' + R + '</dl>' : '') + '<div class="mt-p"><a class="mt-l" href="' + LEX + '#mot-' + slug(m.n) + '">Lire la notice</a><button class="mt-x" type="button">Fermer</button></div></div>';
   }
   /* le mot tient sur une ligne : on réduit son corps s'il le faut, et il ne passe à la ligne qu'en dernier recours */
   function ajuste() {
@@ -147,16 +147,22 @@
   function placeT(a) {
     if (!box) return;
     var hr = a.parentNode, z = hr && hr.offsetWidth ? hr.getBoundingClientRect().width / hr.offsetWidth : 1, r = a.getBoundingClientRect(), tel = innerWidth <= 760;
-    var u = tel ? 1 : Math.max(.9, Math.min(1.3, z / 1.2)), bande = MD === 't' && !tel;
+    var u = tel ? 1 : Math.max(.9, Math.min(1.3, z / 1.2)), bande = (MD === 't' || MD === 'q') && !tel, plaque = bande && MD === 'q'; /* q : la même composition dans une plaque de verre encadrée, posée dans la place du titre */
     H.classList.toggle('mdq-bande', bande); H.classList.toggle('mdq-pan', !bande && !tel); box.classList.toggle('mdt', bande); box.classList.toggle('mdm', MD === 'm' || (MD === 't' && !bande)); box.classList.toggle('mt-tel', tel);
     box.style.fontSize = ((tel ? 17 : 18) * u) + 'px';
     var filet = tel ? r.bottom + 12 : r.top + r.height / 2 + 17.2 * z, hd2 = document.querySelector('nav.glass-nav .hd-2'), h2 = hd2 && hd2.getBoundingClientRect();
     if (bande) {
       var W = document.documentElement.clientWidth;
       var fp = filet + scrollY; /* la barre des rubriques est fixe, la ligne de tête défile : on compose comme en haut de page */
-      box.style.left = scrollX + 'px'; box.style.width = W + 'px'; box.style.top = fp + 'px';
-      box.style.height = Math.max(190, (h2 && h2.height ? h2.top : fp + 216 * u) - fp - 1) + 'px';
-      box.style.setProperty('--cx', r.left + 'px'); box.style.setProperty('--cd', Math.max(r.left, W - (h2 && h2.width ? h2.right : W - r.left)) + 'px');
+      var hb = Math.max(190, (h2 && h2.height ? h2.top : fp + 216 * u) - fp - 1), cd = Math.max(r.left, W - (h2 && h2.width ? h2.right : W - r.left));
+      if (plaque) { /* la plaque flotte dans la place du titre : un peu d'air au-dessus et au-dessous, le texte reste sur les axes de la page */
+        var mg = Math.round(9 * u), px = 1.75 * parseFloat(box.style.fontSize); /* le cadre s'aligne sur la colonne, comme le filet de tête et les filets des rubriques */
+        box.style.left = (r.left + scrollX) + 'px'; box.style.width = (W - r.left - cd) + 'px'; box.style.top = (fp + mg) + 'px'; box.style.height = (hb - 2 * mg) + 'px';
+        box.style.setProperty('--cx', px + 'px'); box.style.setProperty('--cd', px + 'px');
+      } else {
+        box.style.left = scrollX + 'px'; box.style.width = W + 'px'; box.style.top = fp + 'px'; box.style.height = hb + 'px';
+        box.style.setProperty('--cx', r.left + 'px'); box.style.setProperty('--cd', cd + 'px');
+      }
     } else {
       box.style.height = ''; box.style.width = '';
       var pl = parseFloat(getComputedStyle(box).paddingLeft) || 0, w = box.offsetWidth, x = tel ? 12 : Math.max(8, Math.min(r.left - pl, innerWidth - w - 8));
