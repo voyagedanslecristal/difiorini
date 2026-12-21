@@ -2153,6 +2153,23 @@
       for (var lo = Math.ceil((vw.lon - Hs / 2) / gs) * gs; lo <= vw.lon + Hs / 2; lo += gs) { var xx = (lo - vw.lon) / Hs * S + S / 2; x.moveTo(xx, 0); x.lineTo(xx, S); }
       x.stroke(); x.globalAlpha = 1;
     }
+    /* 21 décembre · la nuit : la lumière de la lune vient d'un côté, l'ombre gagne l'autre */
+    if (st.moon && d.view) {
+      var gm = x.createRadialGradient(S * .42, S * .12, S * .05, S * .42, S * .12, S * 1.25); gm.addColorStop(0, '#FFFFFF'); gm.addColorStop(.42, st.moonM || '#B4BAD2'); gm.addColorStop(.7, st.moon); gm.addColorStop(1, st.moonM || '#B4BAD2');
+      x.globalCompositeOperation = 'multiply'; x.fillStyle = gm; x.fillRect(0, 0, S, S); x.globalCompositeOperation = 'source-over';
+    }
+    /* … et les villes d'aujourd'hui s'allument, à la mesure de leur population */
+    if (st.lights && d.view && VIL) {
+      var vw2 = d.view, V2 = 18, Hs2 = V2 / Math.max(.2, Math.cos(vw2.lat * Math.PI / 180));
+      x.globalCompositeOperation = 'screen';
+      VIL.forEach(function (c) {
+        var yy = (vw2.lat - c[0]) / V2 * S + S / 2, xx2 = (c[1] - vw2.lon) / Hs2 * S + S / 2; if (xx2 < -40 || yy < -40 || xx2 > S + 40 || yy > S + 40) return;
+        var rr = Math.max(2.2, Math.min(14, Math.sqrt(c[2] / 1e6) * 2.6)) * k * st.lights, g = x.createRadialGradient(xx2, yy, 0, xx2, yy, rr * 3);
+        g.addColorStop(0, 'rgba(255,236,190,1)'); g.addColorStop(.1, 'rgba(255,214,140,.85)'); g.addColorStop(.3, 'rgba(230,180,96,.28)'); g.addColorStop(1, 'rgba(200,150,70,0)');
+        x.fillStyle = g; x.fillRect(xx2 - rr * 3, yy - rr * 3, rr * 6, rr * 6);
+      });
+      x.globalCompositeOperation = 'source-over';
+    }
     /* le grain */
     if (st.grain) { x.globalCompositeOperation = 'overlay'; x.globalAlpha = st.grain; x.fillStyle = x.createPattern(mgrain(), 'repeat'); x.fillRect(0, 0, S, S); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; }
     x.restore();
@@ -2161,7 +2178,7 @@
   var MSTY = {
     /* 293 · l'ocre et le bleu : un lavis d'ocre qui se fonce sur les montagnes et pâlit dans les plaines, face à une mer gris bleu, comme une estampe tirée en deux couleurs */
     /* 177 avec 293 : la nuit tombée sur le lieu, le relief au clair de lune, bleu nuit */
-    ocreN: { sea: '#46596A', shA: .7, shC: '#647889', land: '#8C7656', elev: .85, elevC: '#5E3C1E', rS: .9, rH: .4, hTint: '#EAD7AE', cast: 'rgba(12,10,8,.42)', castB: 5, castX: 1.6, castY: 2.2, coast: 'rgba(238,218,176,.62)', coastW: .7, wl2: .46, wlC: '#A6BAC8', wlW: .55, shelfC: '#A6BAC8', shelfA: .55, riv: 'rgba(176,200,218,.62)', rivW: .62, rivMax: 7, gratC: '#E8DCC2', gratA: .14, grain: .1 },   /* 21 décembre : la nuit garde la carte du jour, ocre et bleue, sous la lune */
+    ocreN: { lite: 1, sea: '#3E4C80', shA: .85, shC: '#5E6C9C', land: '#CACBD6', elev: .85, elevC: '#323C66', rS: .6, rH: .4, hTint: '#F4F2F6', cast: 'rgba(16,20,48,.3)', castB: 5, castX: 1.6, castY: 2.2, coast: 'rgba(24,30,64,.8)', coastW: .7, wl2: .5, wlC: '#38457A', wlW: .55, shelfC: '#38457A', shelfA: .55, riv: 'rgba(36,48,96,.6)', rivW: .62, rivMax: 7, gratC: '#232C52', gratA: .16, grain: .1, moon: '#2A3360', moonM: '#A4AAC6', lights: .8 },   /* 21 décembre (Laura-Rachel, F4) : la nuit d'indigo, la lune d'un côté, les villes qui veillent */
     ocre: { sea: '#AEBCC4', shA: .75, shC: '#CAD4D8', land: '#EEDDB8', elev: .9, elevC: '#A8692E', rS: .75, rH: .55, cast: 'rgba(60,52,44,.22)', castB: 5, castX: 1.6, castY: 2.2, coast: 'rgba(84,62,40,.72)', coastW: .7, wl2: .5, wlC: '#5F7584', wlW: .55, shelfC: '#5F7584', shelfA: .6, riv: 'rgba(72,98,120,.6)', rivW: .62, rivMax: 7, gratC: '#4E463E', gratA: .2, grain: .12 },
     /* le plâtre de sa référence, net : blanc sur blanc, lumière rasante du nord-ouest */
     platre: { sea: '#DBD3C6', shA: .9, shC: '#EAE4DA', land: '#F2EDE5', rS: 1, rH: 1, cast: 'rgba(58,44,30,.42)', castB: 8, castX: 3, castY: 4, hi: 'rgba(255,255,255,1)', lo: 'rgba(80,64,46,.5)', bev: 1.2, bevW: 1.5, bevB: 2.6, riv: 'rgba(120,104,84,.34)', rivW: .85, rivMax: 6, grain: .1 },
@@ -2197,9 +2214,9 @@
   var mz = { key: '' };
   function czMap(E, P) {
     var s = mstyle(), o = E.o, rl = o.querySelector('.rl');
-    if (s && MSTY[s + 'N'] && isOn(177) && sunAlt(P.lat, P.lon, new Date()) < -.8) s = s + 'N';
+    if (s && MSTY[s + 'N'] && isOn(177) && sunAlt(P.lat, P.lon, new Date()) < -.8) { s = s + 'N'; }
     var dk = !!(s && MSTY[s].dark);
-    o.classList.toggle('mv', !!s); o.classList.toggle('dk', dk);
+    o.classList.toggle('mv', !!s); o.classList.toggle('dk', dk); o.classList.toggle('nl', !!(s && MSTY[s].lite));
     /* les styles de nuit se regardent dans une lunette au bord net, cerclée d'un fil d'or : pas de bord flou */
     var lu = rl.querySelector('.lu'), H0 = E.st.clientHeight, W0 = E.st.clientWidth;
     if (cz.D) {                                                                     /* la lunette se pose dans l'espace libre, entre la navigation et la ligne du ciel */
@@ -2229,6 +2246,11 @@
     });
     return true;
   }
+  /* 21 décembre : la nuit se fond dans la page, sans bord visible (un fondu long et doux) ; les noms gardent un halo de papier */
+  S8CSS += '#mp-cz.nt.mv .rl{-webkit-mask-image:radial-gradient(closest-side,#000 28%,rgba(0,0,0,.84) 46%,rgba(0,0,0,.55) 63%,rgba(0,0,0,.26) 78%,rgba(0,0,0,.08) 90%,transparent 99%);mask-image:radial-gradient(closest-side,#000 28%,rgba(0,0,0,.84) 46%,rgba(0,0,0,.55) 63%,rgba(0,0,0,.26) 78%,rgba(0,0,0,.08) 90%,transparent 99%)}' +
+    '#mp-cz.nt.nl .nb,#mp-cz.nt.nl .gz,#mp-cz.nt.nl .vl,#mp-cz.nt.nl .nm{text-shadow:0 0 3px rgba(244,239,230,.9),0 0 7px rgba(244,239,230,.6)!important}' +
+    '#mp-cz.nt.nl .gz.s,#mp-cz.nt.nl .gz.o{color:rgba(236,238,246,.88);text-shadow:0 0 5px rgba(28,34,70,.45)!important}';
+  S8CSS += '#mp-cz.nt.nl .nm{color:#26221E;text-shadow:none}#mp-cz.nt.nl .nb{color:#3E362E;text-shadow:none}#mp-cz.nt.nl .gz,#mp-cz.nt.nl .vl,#mp-cz.nt.nl .sc{color:rgba(62,58,54,.72);text-shadow:none}#mp-cz.nt.nl .vl i{background:rgba(62,58,54,.6)}#mp-cz.nt.nl .sc i{border-color:#62584E}#mp-cz.nt.nl .sk{opacity:0}';
   S8CSS += '#mp-cz.mv .rl canvas.mp{transition:opacity .9s ease,filter 1.2s ease}' +
     '#mp-cz.mv .rl img{opacity:0!important}#mp-cz.mv .rl canvas.nt{opacity:0!important}' +
     '#mp-cz .rl canvas.mp{opacity:0;mix-blend-mode:multiply;transition:opacity .9s ease}#mp-cz .rl canvas.mp.up{opacity:1}' +

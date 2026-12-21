@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var B = window.TAOA; if (!B || !B.host || !window.MutationObserver || !window.postMessage) return;
-  var host = B.host, DIR = (window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment') + '/', Q = '?v=1250';
+  var host = B.host, DIR = (window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment') + '/', Q = '?v=1260';
   var SK = { en: 'Skip the timeline', fr: 'Passer la frise', it: 'Salta la linea del tempo', zh: '跳过年表' };
   var UI = { en: ['Timeline', 'Stars: XHIP compilation (extended Hipparcos). Works: The Metropolitan Museum of Art, public domain.'],
     fr: ['La frise', 'Étoiles : compilation XHIP (Hipparcos étendu). Œuvres : The Metropolitan Museum of Art, domaine public.'],
@@ -33,9 +33,13 @@
   }
   /* 19 décembre : le voyage se fait toujours en défilant la page, mais sur trois écrans et demi au plus, et non plus sur trente :
      le défilement est rapporté à toute la profondeur du temps, et un lien permet de passer la frise */
-  function course() { var fh = frameH(); return ready && Z ? Math.min(Math.max(0, H - fh), Math.round(fh * 3.5)) : 0; }
+  /* 20 décembre : la frise ne retient plus la descente. Elle tient dans un seul écran, que la page dépasse d'un tour de molette ;
+     on voyage dans le temps à l'intérieur, en glissant de côté, par la ligne du bas ou les flèches. Le défilement de la page ne la mène plus. */
+  var LIBRE = true;
+  function course() { if (LIBRE) return 0; var fh = frameH(); return ready && Z ? Math.min(Math.max(0, H - fh), Math.round(fh * 3.5)) : 0; }
   function y0() { return parseFloat(fr.style.top) || navH(); }
   function push() {
+    if (LIBRE) return;
     if (!ready || !Z || !fr.contentWindow) return; var r = sp.getBoundingClientRect(), max = Math.max(0, (H || 0) - frameH()), T = course();
     var y = Math.round(T ? max * Math.max(0, Math.min(1, (y0() - r.top) / T)) : 0); if (y === lastY) return; lastY = y;
     fr.contentWindow.postMessage({ frise: 'y', y: y }, '*');
@@ -45,6 +49,8 @@
   window.addEventListener('message', function (e) {
     var d = e.data; if (!d || !d.frise || !fr || e.source !== fr.contentWindow) return;
     if (d.frise === 'size') { H = +d.h || 0; S = +d.s || 0; Z = !!d.z; ready = true; lastY = -1; lay(); }
+    /* la molette rendue par la frise : la page défile comme si le cadre n'était pas là */
+    else if (d.frise === 'wheel') { var dy = +d.dy || 0; if (dy) window.scrollBy({ top: dy, behavior: d.smooth ? 'smooth' : 'auto' }); }
     else if (d.frise === 'go') { var r = sp.getBoundingClientRect(); var mx = Math.max(1, H - frameH()); window.scrollTo({ top: Math.round(scrollY + r.top - y0() + course() * Math.min(1, d.y / mx)), behavior: d.smooth ? 'smooth' : 'auto' }); }
   });
   function make() {
@@ -59,6 +65,13 @@
     sp = el('div', 'tf-sp'); fr = el('iframe', 'tf-fr'); fr.title = 'The Art of Adornment'; fr.setAttribute('loading', 'lazy'); fr.setAttribute('scrolling', 'no');
     fr.style.height = (innerHeight - navH()) + 'px'; sp.appendChild(fr); box.appendChild(sp);
     /* au doigt : la page défile sans que le cadre la retienne, et chaque toucher est transmis à la frise */
+    /* au doigt, un glissé de côté sur la frise la fait voyager ; un glissé vers le haut ou le bas reste à la page */
+    if (doigt) { var tx0 = null, ty0 = 0, txl = 0, hz = null;
+      sp.addEventListener('touchstart', function (e) { var t = e.touches[0]; tx0 = txl = t.clientX; ty0 = t.clientY; hz = null; }, { passive: true });
+      sp.addEventListener('touchmove', function (e) { if (tx0 == null) return; var t = e.touches[0], dx = t.clientX - tx0, dy = t.clientY - ty0;
+        if (hz == null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) hz = Math.abs(dx) > Math.abs(dy) * 1.2;
+        if (hz && fr.contentWindow) { fr.contentWindow.postMessage({ frise: 'dx', dx: (txl - t.clientX) * 2.2 }, '*'); txl = t.clientX; } }, { passive: true });
+      sp.addEventListener('touchend', function () { tx0 = null; }, { passive: true }); }
     if (doigt) { fr.style.pointerEvents = 'none'; sp.addEventListener('click', function (e) { var r = fr.getBoundingClientRect(); if (fr.contentWindow) fr.contentWindow.postMessage({ frise: 'tap', x: e.clientX - r.left, y: e.clientY - r.top }, '*'); }); }
     cr = el('p', 'tf-cr'); box.appendChild(cr);
     sk = el('button', 'tf-sk'); sk.type = 'button'; box.appendChild(sk);
