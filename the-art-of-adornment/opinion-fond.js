@@ -1,31 +1,40 @@
-/* Opinion : un fond paraît derrière le grand mot quand on descend (essais du 21 décembre, ?of=1 à 4).
-   1 le velours çintamani (Bursa, XVe s.), 2 la chape de velours nuit et or (XVe s.),
-   3 le damas ton sur ton (XVIIe s., remis dans le Lin), 4 le damas cramoisi (vers 1600).
-   Toutes les étoffes : The Metropolitan Museum of Art, domaine public. Sans ?of=, rien ne change. */
+/* Opinion : le fond qu'on voit derrière le calque d'Opinion, dans le jour qui le sépare de la couverture et à travers le vélin
+   quand le calque descend sous la Sélection (essais du 21 décembre, ?of=1 à 3 ; sans ?of=, rien ne change).
+   1 la toile : la peinture de la couverture se poursuit sous le calque ; 2 la nuit : la même, dans l'ombre ;
+   3 l'or : un fond d'or à la feuille, lisse. */
 (function () {
-  var m = /[?&]of=([1-4])/.exec(location.search); if (!m) return;
-  var V = { 1: ['cintamani', 1], 2: ['chape', 1], 3: ['damas', 0], 4: ['cramoisi', 1] }[m[1]];
-  var de = document.documentElement; de.classList.add('of-' + m[1]); if (V[1]) de.classList.add('of-d');
-  var op, fd, sc, raf = 0;
+  var m = /[?&]of=([1-3])/.exec(location.search); if (!m) return;
+  var V = m[1], de = document.documentElement; de.classList.add('of', 'of-' + V);
+  var fd, op, cq, raf = 0, img = '';
+  function couv() {
+    /* l'image de la couverture, telle que la page la charge */
+    var l = document.querySelector('link[rel=preload][as=image][href*="une-"]'), s = l ? l.getAttribute('href') : 'une-alma.webp';
+    if (innerWidth < 1020) s = s.replace(/\.webp$/, '-m.webp'); return s;
+  }
   function monter() {
-    op = document.querySelector('.op0'); if (!op || op.querySelector('.of-fd')) return !!op;
-    fd = document.createElement('div'); fd.className = 'of-fd'; fd.setAttribute('aria-hidden', 'true');
-    fd.innerHTML = '<div class="of-im" style="background-image:url(une/of-' + V[0] + '.webp)"></div>';
-    op.insertBefore(fd, op.firstChild); sc = op.querySelector('.sc'); maj(); return true;
+    op = document.querySelector('.op0'); cq = op && op.closest('.gp-cq'); if (!op || !cq) return false;
+    if (!fd) { fd = document.createElement('div'); fd.className = 'of-fd'; fd.setAttribute('aria-hidden', 'true'); fd.innerHTML = '<div class="of-im"></div><div class="of-vo"></div>'; document.body.insertBefore(fd, document.body.firstChild); }
+    if (V < 3) { var s = couv(); if (s !== img) { img = s; fd.firstChild.style.backgroundImage = 'url(' + s + ')'; } }
+    pose(); return true;
+  }
+  function pose() {
+    var av = cq.previousElementSibling, y = scrollY;
+    var top = av ? av.getBoundingClientRect().bottom + y : cq.getBoundingClientRect().top + y - 70;
+    /* la hauteur du calque, sans le glissement en cours, plus le chemin qu'il descend sous la Sélection */
+    var r = cq.getBoundingClientRect(), gl = parseFloat((cq.style.translate || '0 0').split(' ')[1]) || 0, bas = r.bottom + y - gl + Math.min(innerHeight * .42, r.height * .8);
+    fd.style.top = Math.round(top) + 'px'; fd.style.height = Math.round(bas - top) + 'px';
   }
   function maj() {
-    raf = 0; if (!op || !op.isConnected) { op = null; monter(); if (!op) return; }
-    var r = op.getBoundingClientRect(), h = innerHeight;
-    /* 0 quand le haut d'Opinion entre par le bas de l'écran, 1 quand le grand mot est au tiers haut */
-    var p = Math.max(0, Math.min(1, (h - r.top) / (h * .78)));
-    p = p * p * (3 - 2 * p);
-    op.style.setProperty('--ofp', p.toFixed(3));
-    op.style.setProperty('--ofy', ((r.top + r.height / 2 - h / 2) * -.12).toFixed(1) + 'px');
-    if (sc) { var s = sc.getBoundingClientRect(); fd.style.height = Math.round(s.bottom - r.top + (innerWidth < 761 ? 4 : 40)) + 'px'; }
+    raf = 0; if (!cq || !cq.isConnected) { if (!monter()) return; }
+    var r = cq.getBoundingClientRect(), h = innerHeight;
+    /* le fond paraît quand le calque d'Opinion descend : la feuille suivante (la Sélection) entre par le bas et le pousse */
+    var sv = cq.nextElementSibling, st = sv ? sv.getBoundingClientRect().top - 70 : r.bottom, d = Math.max(0, Math.min(1, (h - st) / h)), a = d * d * (3 - 2 * d);
+    var b = Math.max(0, Math.min(1, r.bottom / (h * .45)));
+    fd.style.setProperty('--ofa', (a * b).toFixed(3));
+    fd.style.setProperty('--ofy', ((r.top + r.height / 2 - h / 2) * -.08).toFixed(1) + 'px');
   }
   function tic() { if (!raf) raf = requestAnimationFrame(maj); }
-  addEventListener('scroll', tic, { passive: true }); addEventListener('resize', tic);
-  if (!monter()) { var n = 0, t = setInterval(function () { if (monter() || ++n > 80) clearInterval(t); }, 150); }
-  new MutationObserver(function () { if (!op || !op.isConnected) { op = null; monter(); } }).observe(document.body, { childList: true, subtree: true });
-  window.OF_P = function (v) { op && op.style.setProperty('--ofp', v); };
+  addEventListener('scroll', tic, { passive: true }); addEventListener('resize', function () { if (cq) { monter(); } tic(); });
+  var n = 0, t = setInterval(function () { if (monter()) { clearInterval(t); maj(); } else if (++n > 100) clearInterval(t); }, 150);
+  setInterval(function () { if (cq && cq.isConnected) pose(); else monter(); }, 1200);
 })();
