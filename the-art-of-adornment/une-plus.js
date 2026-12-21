@@ -209,8 +209,9 @@
       clients: { fr: 'Jean-Auguste-Dominique Ingres, La Princesse de Broglie, 1851-1853' + MET, en: 'Jean Auguste Dominique Ingres, The Princesse de Broglie, 1851–53' + MET, it: 'Jean-Auguste-Dominique Ingres, La principessa di Broglie, 1851-1853' + MET, zh: '让-奥古斯特-多米尼克·安格尔，《布罗伊公主》，1851–1853年' + MZ }
     }, TK = { fr: 'Trois essais', en: 'Three essays', it: 'Tre saggi', zh: '三篇文章' };
     var bg = el('div', 'tj-bg'); bg.setAttribute('aria-hidden', 'true'); nav.appendChild(bg);
-    /* essais du 21 décembre : un grain de pellicule sur le tableau (?gr=1), le travelling et la profondeur (?gr=2), l'image qui se révèle (?gr=3) */
-    var GR = +((location.search.match(/[?&]gr=([1-3])/) || [])[1] || 0);
+    /* Le grain de pellicule (21 décembre 2026). Trois degrés : 1 le grain seul ; 2 le grain, le travelling et la profondeur ; 3 la révélation, où le tableau monte
+       du noir en noir et blanc puis prend ses couleurs. Le degré retenu est GRAIN ; ?gr=0 à 3 permet de comparer. */
+    var GRAIN = 3, gm = location.search.match(/[?&]gr=([0-3])/), GR = gm ? +gm[1] : GRAIN;
     if (GR) pellicule();
     function pellicule() {
       root.classList.add('tj-gr', 'tj-gr' + GR);
@@ -228,7 +229,7 @@
         x.putImageData(im, 0, 0);
         g.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')'; g.style.setProperty('--gro', d >= 1.5 ? '.21' : '.16');   /* sur un écran fin, chaque point couvre deux pixels et s'adoucit : on peut l'appuyer un peu plus */
       }
-      new MutationObserver(function () { if (nav.classList.contains('lc-ouv')) semer(); }).observe(nav, { attributes: true, attributeFilter: ['class'] });
+      new MutationObserver(function () { if (nav.classList.contains('lc-ouv') && root.clientWidth > 900) semer(); }).observe(nav, { attributes: true, attributeFilter: ['class'] });
       /* la profondeur : le tableau glisse un peu à l'opposé de la souris */
       if (GR > 1) nav.addEventListener('mousemove', function (ev) {
         if (!nav.classList.contains('lc-ouv')) return; var r = bg.getBoundingClientRect(); if (!r.width || !r.height) return;

@@ -486,7 +486,7 @@ html.up-mnj nav.tb:not(.tj-une) .tj-bg::after{background:linear-gradient(90deg,r
 /* la bande, hors de la une : le tableau sort aussi de l'ombre sous le menu */
 html.up-mnj nav.tb:not(.tj-une) .tj-bg img{--mt:linear-gradient(180deg,transparent 0,#000 110px);object-position:var(--px,50%) var(--pb,34%)}
 
-/* ── Essais du 21 décembre : le grain de pellicule (?gr=1), le travelling (?gr=2), la révélation (?gr=3). Inactifs sans le paramètre. ── */
+/* ── Le grain de pellicule (21 décembre 2026 ; script : pellicule() dans une-plus.js). tj-gr1 le grain, tj-gr2 le travelling et la profondeur, tj-gr3 la révélation. ── */
 html.tj-gr nav.tb .tj-bg .tj-gn{position:absolute;inset:-140px;z-index:1;pointer-events:none;background-repeat:repeat;background-size:256px;opacity:var(--gro,.2);will-change:transform}
 html.tj-gr nav.tb.lc-ouv .tj-bg .tj-gn{animation:tj-grain .84s steps(1) infinite}
 @keyframes tj-grain{0%{transform:translate(0,0)}8.3%{transform:translate(-61px,37px)}16.6%{transform:translate(43px,-89px)}25%{transform:translate(-103px,-22px)}33.3%{transform:translate(71px,64px)}41.6%{transform:translate(-17px,-111px)}50%{transform:translate(98px,13px)}58.3%{transform:translate(-79px,91px)}66.6%{transform:translate(29px,-47px)}75%{transform:translate(-121px,58px)}83.3%{transform:translate(11px,109px)}91.6%{transform:translate(87px,-73px)}}
