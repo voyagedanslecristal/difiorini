@@ -23,8 +23,8 @@
   'use strict';
   var BZ = (location.search.match(/[?&]bz=([1-8a-km-t])/) || [])[1]; if (!BZ) return;
   var B = window.TAOA; if (!B || !B.host || !window.MutationObserver) return;
-  /* ?ti=1 à 4 : l'écriture du titre et de la phrase pour la scène t (voir deMain) ; HB : hauteur de la bande de paroi dans paroi.webp, large de 3840 */
-  var TI = (location.search.match(/[?&]ti=([1-4])/) || [])[1] || '1', HB = 2000;
+  /* ?ti=5 à 8 : l'écriture du titre et de la phrase pour la scène t (voir deMain) ; plus d'écriture à la main, ni les essais 1 à 4 (refusés le 21 décembre au soir). HB : hauteur de la bande de paroi dans paroi.webp, large de 3840 */
+  var TI = (location.search.match(/[?&]ti=([5-8])/) || [])[1] || '5', HB = 2000;
   var host = B.host, calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var TX = {
     fr: { lieu: 'Grotte de Bizmoune, Essaouira', age: 'il y a cent quarante-deux mille ans', cr: 'Les coquillages de Bizmoune · photographies A. Bouzouggar, INSAP · Sehasseh et al., Science Advances, 2021 · CC BY-NC', esp: 'Tritia gibbosula, percés et portés', coq: 'Les coquillages', an: 'il y a 142 000 ans', mur: 'La paroi · mains soufflées à l’ocre, Cueva de las Manos, Patagonie, dès 7300 av. J.-C.', crc: 'photographies A. Bouzouggar, INSAP · Sehasseh et al., Science Advances, 2021 · CC BY-NC', crm: 'photographie Wikimedia Commons, licence Creative Commons', auj: 'aujourd’hui', ans: 'ans', cm: '1 cm' },
@@ -53,6 +53,13 @@
 
   var cur = null, raf = 0, tick = null, t0 = performance.now();
 
+  /* un grand titre comme ceux d'Opinion, des rubriques et de la Vitrine : chaque lettre à part, pour qu'elles se répartissent sur toute la colonne et montent une à une */
+  function geant(txt) {
+    var l = L(), out = [], T = txt.toLocaleUpperCase(l === 'zh' ? 'zh' : l).replace(/[\s\u00a0\u202f]*([?!:;\uff1f\uff01])/g, '\u0001$1').split(''), k, x;
+    /* la ponctuation haute reste attachée à sa lettre (avec son espace fine, en français) : elle ne part pas seule au bout de la colonne */
+    for (k = 0; k < T.length; k++) { x = T[k]; if (x === '\u0001' && out.length) { out[out.length - 1] = out[out.length - 1].replace(/<\/i>$/, '<b>' + esc(T[++k] || '') + '</b></i>'); continue; } if (x === '\u0001') continue; out.push(/\s/.test(x) ? '<i class="sp"></i>' : '<i aria-hidden="true">' + esc(x) + '</i>'); }
+    return out.join('');
+  }
   function lire(phr) {
     var s = q1('svg.s1', phr) || q1('svg', phr); if (!s) return null;
     var tt = $('text', s).filter(function (t) { return !t.classList.contains('q'); }).map(function (t) { return t.textContent; }).filter(Boolean);
@@ -90,8 +97,8 @@
     if (BZ === 'q') { var m3 = d.q.match(COUPE[l] || /^$/), l3 = m3 ? m3.slice(1) : lignes(d.q, 3); w.innerHTML = '<div class="bz-st"><div class="bz-h">' + ti + '<p class="bz-q">' + l3.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join(' ') + '</p>' + ey + '</div>' + sc0; }
     if (BZ === 'o') w.innerHTML = '<div class="bz-st"><h2 class="bz-t"><span class="bz-l1">' + esc(d.t[0] || '') + '</span> <span class="bz-l2">' + esc(d.t[1] || '') + '</span></h2><div class="bz-pd">' + qu + ey + '</div>' + sc0;
     if (BZ === 'p') w.innerHTML = '<div class="bz-st"><div class="bz-h"><h2 class="bz-t">' + esc(d.t[0] || '') + '<br>' + esc(d.t[1] || '') + '</h2>' + qu + ey + '</div>' + sc0;
-    if (BZ === 't') { w.className += ' bzT' + TI;
-      w.innerHTML = '<div class="bz-st"><div class="bz-tt"><h2 class="bz-t">' + (TI === '2' ? '<span class="bz-sur">' + esc(d.t[0] || '') + '</span> <span class="bz-gd">' + esc(d.t[1] || '') + '</span>' : '<span>' + esc(d.t[0] || '') + '</span> <span>' + esc(d.t[1] || '') + '</span>') + '</h2>' + (TI === '3' ? qu : '') + '</div><div class="bz-mur"><canvas class="bz-pm"></canvas></div>' + per + (TI === '3' ? '' : '<div class="bz-bas">' + qu + '</div>') + '</div>'; }
+    if (BZ === 't') { w.className += ' bzT' + TI; var tout = esc(((d.t[0] || '') + ' ' + (d.t[1] || '')).trim());
+      w.innerHTML = '<div class="bz-st"><div class="bz-tt">' + (TI === '8' ? '' : '<h2 class="bz-t" aria-label="' + tout + '"></h2>') + '</div><div class="bz-mur"><canvas class="bz-pm"></canvas></div>' + per + '<div class="bz-bas">' + (TI === '8' ? '<h2 class="bz-t">' + tout + '</h2>' : '') + qu + '</div></div>'; }
     if (BZ === 'r' || BZ === 's') w.innerHTML = '<div class="bz-st"><h2 class="bz-t"><span>' + esc(d.t[0] || '') + '</span> <span>' + esc(d.t[1] || '') + '</span></h2><div class="bz-mur"><canvas class="bz-pm"></canvas>' + (BZ === 's' ? '' : qu) + '</div>' + per + (BZ === 's' ? '<div class="bz-bas">' + qu + '</div>' : '') + '</div>';
     if ('rst'.indexOf(BZ) >= 0) w.insertAdjacentHTML('beforeend', '<div class="bz-ca"><p><b>' + esc(u.coq) + '</b> · ' + esc(u.lieu) + ', ' + esc(u.an) + '<small>' + esc(u.crc) + '</small></p><p><b>' + esc(u.mur.split(' · ')[0]) + '</b> · ' + esc(u.mur.split(' · ').slice(1).join(' · ')) + '<small>' + esc(u.crm) + '</small></p></div>');
     if ('rst'.indexOf(BZ) < 0) w.insertAdjacentHTML('beforeend', '<p class="bz-cr">' + esc(u.cr) + '</p>');
@@ -896,34 +903,48 @@
     return { A: A, B: Bn, Z: Z, Z4: Z4, Gd: Gd, mw: mw, mh: mh, B1: B1, C1: C1, mc: mc, mg: mg, id: mg.createImageData(mc.width, mc.height), tc: tc };
   }
   function deMain(c) {
-    var G = null, cn = q1('.bz-pm', c.w), mur = q1('.bz-mur', c.w), tt = q1('.bz-tt', c.w), ti = q1('.bz-t', c.w), qu = q1('.bz-q', c.w), bas = q1('.bz-bas', c.w), ca = q1('.bz-ca', c.w), der = -1, im = new Image(), pret = 0, DUR = 7.2;
+    var G = null, cn = q1('.bz-pm', c.w), mur = q1('.bz-mur', c.w), h2 = q1('.bz-tt .bz-t', c.w), qu = q1('.bz-q', c.w), bas = q1('.bz-bas', c.w), ca = q1('.bz-ca', c.w), der = -1, im = new Image(), pret = 0, DUR = 7.2;
+    var coupe = '', g1 = null, g2 = null, sur = null, L1 = [], L2 = [], vu1 = -9, vu2 = -9;
     var NS = 'http://www.w3.org/2000/svg', om = document.createElementNS(NS, 'path'), nd = document.createElementNS(NS, 'path'); om.setAttribute('class', 'bz-om'); nd.setAttribute('class', 'bz-nd'); c.th.parentNode.insertBefore(om, c.th); c.th.parentNode.appendChild(nd);
-    if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('400 80px "Libre Caslon Display"'), document.fonts.load('italic 400 80px "EB Garamond"'), document.fonts.load('400 80px "La Belle Aurore"')]).then(function () { c.W = 0; }, function () {});
+    if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('400 80px "Libre Caslon Display"'), document.fonts.load('italic 400 80px "EB Garamond"'), document.fonts.load('500 12px Outfit')]).then(function () { c.W = 0; }, function () {});
     im.decoding = 'async'; im.onload = function () { pret = 1; der = -1; };
     im.src = c.base + (document.documentElement.clientWidth * (window.devicePixelRatio || 1) > 1500 ? 'paroi.webp' : 'paroi-m.webp');
     var g0 = document.createElement('canvas').getContext('2d');
-    function large(txt, font) { g0.font = font; return g0.measureText(txt).width || 100; }
-    /* l'en-tête, selon l'écriture : pose le titre et rend la hauteur où finissent ses lettres */
-    function entete(W, V, tel) {
-      var t0 = c.d.t[0] || '', t1 = c.d.t[1] || '', tout = (t0 + ' ' + t1).trim(), fz, h, y0 = V * .03, mw;
-      ti.style.top = ''; ti.style.fontSize = '';
-      if (TI === '1') {
-        mw = tel ? Math.max(large(t0, '400 100px "La Belle Aurore"'), large(t1, '400 100px "La Belle Aurore"')) : large(tout, '400 100px "La Belle Aurore"');
-        fz = tel ? Math.min(W * .2, W * .86 / mw * 100) : Math.min(V * .2, W * .78 / mw * 100); ti.style.fontSize = fz.toFixed(1) + 'px'; ti.style.top = (y0 - fz * .06).toFixed(0) + 'px';
-        h = y0 + fz * (tel ? 2.25 : 1.12);
-      } else if (TI === '2') {
-        mw = large(t1, 'italic 400 100px "EB Garamond"'); fz = tel ? Math.min(W * .3, W * .86 / mw * 100) : Math.min(V * .225, W * .56 / mw * 100); ti.style.fontSize = fz.toFixed(1) + 'px'; ti.style.top = y0.toFixed(0) + 'px';
-        h = y0 + fz * 1.13;
-      } else if (TI === '3') {
-        fz = tel ? W * .068 : Math.min(V * .072, W * .045); ti.style.top = y0.toFixed(0) + 'px'; qu.style.fontSize = fz.toFixed(1) + 'px'; qu.style.maxWidth = (tel ? W * .9 : Math.min(W * .86, fz * 21)).toFixed(0) + 'px'; qu.style.top = (y0 + (tel ? 30 : 38)).toFixed(0) + 'px';
-        h = y0 + (tel ? 30 : 38) + qu.offsetHeight + fz * .1;
-      } else {
-        var es = .2, ca0 = t0.toUpperCase(), ca1 = t1.toUpperCase(), f4 = '400 100px "Libre Caslon Display"';
-        mw = tel ? Math.max(large(ca0, f4) + ca0.length * es * 100, large(ca1, f4) + ca1.length * es * 100) : large(ca0 + ' ' + ca1, f4) + (ca0.length + ca1.length + 1) * es * 100;
-        fz = tel ? Math.min(W * .1, W * .88 / mw * 100) : Math.min(V * .074, W * .8 / mw * 100); ti.style.fontSize = fz.toFixed(1) + 'px'; ti.style.top = (y0 + fz * .1).toFixed(0) + 'px';
-        h = y0 + fz * (tel ? 2.5 : 1.3);
-      }
-      return h;
+    /* les capitales de Caslon : leur hauteur, et où tombe leur ligne de pied dans une ligne haute d'un cadratin */
+    function metr() { g0.font = '400 100px "Libre Caslon Display"'; var m = g0.measureText('H'), a = m.fontBoundingBoxAscent, d = m.fontBoundingBoxDescent; return { cap: (m.actualBoundingBoxAscent || 70) / 100, bl: a > 0 && d >= 0 ? ((100 - a - d) / 2 + a) / 100 : .83 }; }
+    function lettres(g) { return g ? $('i', g).filter(function (x) { return !x.classList.contains('sp'); }) : []; }
+    function nat(g) { g.style.fontSize = '100px'; g.style.width = 'max-content'; var w = g.offsetWidth; g.style.width = ''; return w || 100; }
+    /* le grand titre, dans la voix des rubriques : des capitales réparties sur toute la colonne. Sa coupe dépend de l'écriture, et du téléphone */
+    function tete(tel) {
+      var t0 = c.d.t[0] || '', t1 = c.d.t[1] || '', m6 = t1.match(/^(un|une|uno|una|a|an|il|lo|la)\s+(.+)$/i), cp = TI + (tel ? 't' : ''), s = '';
+      if (!h2 || cp === coupe) return; coupe = cp;
+      if (TI === '5') s = tel ? '<span class="bz-g bz-l1">' + geant(t0) + '</span><span class="bz-g bz-l2">' + geant(t1) + '</span>' : '<span class="bz-g bz-l1">' + geant(t0 + ' ' + t1) + '</span>';
+      if (TI === '6') s = '<span class="bz-sur">' + esc(m6 ? t0 + ' ' + m6[1] : t0) + '</span><span class="bz-g bz-l1">' + geant(m6 ? m6[2] : t1) + '</span>';
+      if (TI === '7') s = '<span class="bz-g bz-l1">' + geant(t0) + '</span><span class="bz-g bz-l2">' + geant(t1) + '</span>';
+      h2.innerHTML = s; g1 = q1('.bz-l1', h2); g2 = q1('.bz-l2', h2); sur = q1('.bz-sur', h2); L1 = lettres(g1); L2 = lettres(g2); vu1 = vu2 = -9;
+    }
+    /* pose le titre et la phrase pour une paroi haute de Hi, et rend où tombe la paroi et la hauteur de la scène */
+    function dispose(W, V, tel, Hi, cw, M) {
+      var Dt = Hi * (tel ? .18 : .3), b0 = Hi * (tel ? .585 : .6), Db = Hi * (tel ? .2 : .32), Hm = Math.round(b0 + Db), y0 = V * .032, x0 = (W - cw) / 2, yM = 0, fz = 0, yb = 0, yb2 = 0, yq = 0, n1 = g1 ? nat(g1) : 100, n2 = g2 ? nat(g2) : 100;
+      function place(g, f, y) { g.style.fontSize = f.toFixed(1) + 'px'; g.style.left = x0.toFixed(1) + 'px'; g.style.width = cw.toFixed(1) + 'px'; g.style.top = (y - M.bl * f).toFixed(1) + 'px'; }
+      if (TI === '5') {
+        /* une seule ligne (deux au téléphone), haut dans la dispersion : les lettres sont presque à nu, quelques grains passent devant */
+        if (g2) { fz = Math.min(cw * .93 / Math.max(n1, n2) * 100, V * .12); yb = y0 + M.cap * fz; yb2 = yb + fz * 1.04; place(g1, fz, yb); place(g2, fz, yb2); yM = Math.max(0, yb2 - Dt * .15); }
+        else { fz = Math.min(cw * .93 / n1 * 100, V * .2); yb = Math.max(y0 + M.cap * fz, Dt * .38); place(g1, fz, yb); yM = Math.max(0, yb - Dt * .38); }
+        yq = yM + b0 + Db * .56;
+      } else if (TI === '6') {
+        /* le mot, comme celui d'Opinion : plus étroit que la colonne, et la poudre lui monte aux pieds (le point d'interrogation doit rester lisible) */
+        var c6 = tel ? cw : cw * .78; fz = Math.min(c6 * .93 / n1 * 100, cw * .2045, V * .225); var hs = sur ? sur.offsetHeight || 11 : 0;
+        if (sur) sur.style.top = y0.toFixed(0) + 'px';
+        yb = y0 + hs + Math.max(12, fz * .1) + M.cap * fz; place(g1, fz, yb); g1.style.left = ((W - c6) / 2).toFixed(1) + 'px'; g1.style.width = c6.toFixed(1) + 'px'; yM = Math.max(0, yb - Dt * (tel ? .2 : .6)); yq = yM + b0 + Db * .64;
+      } else if (TI === '7') {
+        /* deux lignes de même corps : l'une au-dessus de la paroi, l'autre au-dessous ; la roche et le collier passent entre elles, devant elles */
+        var d7 = tel ? .25 : .66; fz = Math.min(cw * .93 / Math.max(n1, n2) * 100, V * .2); yb = Math.max(y0 + M.cap * fz, Dt * d7); yM = Math.max(0, yb - Dt * d7); place(g1, fz, yb);
+        yb2 = yM + b0 + Db * (tel ? .55 : .34) + M.cap * fz; place(g2, fz, yb2); yq = yb2 + Math.max(18, fz * .27);
+      } else yq = yM + b0 + Db * .5;
+      qu.style.maxWidth = (tel ? W * .86 : Math.min(cw, TI === '5' ? 600 : TI === '6' ? 560 : TI === '7' ? cw : 480)).toFixed(0) + 'px';
+      bas.style.top = yq.toFixed(0) + 'px';
+      return { Dt: Dt, b0: b0, Db: Db, Hm: Hm, yM: Math.round(yM), H: Math.round(Math.max(yM + Hm, yq + bas.offsetHeight + 8)) };
     }
     function chemin(A1, A2, sag) { var P = [], n = 90, i, u; for (i = 0; i <= n; i++) { u = i / n; P.push([A1[0] + (A2[0] - A1[0]) * u, A1[1] + (A2[1] - A1[1]) * u + sag * 4 * u * (1 - u)]); } return P; }
     /* nt coquillages, pris au milieu de la liste : leur taille vraie, un peu amenuisée vers les mains, et leur place le long du fil (ils se touchent à peine) */
@@ -934,24 +955,22 @@
       K.len = len; return K;
     }
     function plan() {
-      var W = c.W, V = c.V, tel = W < 700, i; chargees(c);
-      var hd = entete(W, V, tel), Wi, Hi;
-      /* la paroi : plus large que l'écran, pour que les mains restent grandes ; elle rapetisse si l'écran est bas */
-      if (tel) { Hi = V * .56 * HB / 1560; Wi = Hi * 3840 / HB; } else { Wi = W * 1.15; Hi = Wi * HB / 3840; var lim = (V * .97 - hd) / .8; if (Hi > lim) { Hi = Math.max(lim, V * .5); Wi = Hi * 3840 / HB; } }
+      var W = c.W, V = c.V, tel = W < 700, i, Wi, Hi, P; chargees(c); tete(tel);
+      /* la colonne des grands titres de la page : celle des titres de rubrique */
+      var ref = q1('.n-rk .mj', host), cw = tel ? W * .88 : ref && ref.offsetWidth > 300 ? Math.min(ref.offsetWidth, W * .9) : Math.min(1166, W * .84), M = metr();
+      /* la paroi : plus large que l'écran, pour que les mains restent grandes ; elle rapetisse si la scène dépasse l'écran */
+      if (tel) Hi = V * .56 * HB / 1560; else Hi = W * 1.15 * HB / 3840;
+      for (i = 0; i < 4; i++) { P = dispose(W, V, tel, Hi, cw, M); if (tel || P.H <= V * .875 || Hi <= V * .5) break; Hi = Math.max(V * .5, Hi * V * .875 / P.H * .997); }
+      Wi = Hi * 3840 / HB;
       /* la roche pleine tient entre Dt et b0 ; au-dessus, au-dessous et sur les côtés, elle se disperse longuement */
-      var Dt = Hi * (tel ? .18 : .3), b0 = Hi * (tel ? .585 : .6), Db = Hi * (tel ? .2 : TI === '3' ? .26 : .32), Hm = Math.round(b0 + Db), Ds = W * (tel ? .12 : .2);
-      var yM = Math.max(0, Math.round(hd - Dt * (TI === '3' ? .6 : TI === '2' ? .74 : .83)));
+      var Dt = P.Dt, b0 = P.b0, Db = P.Db, Hm = P.Hm, yM = P.yM, H = P.H, Ds = W * (tel ? .12 : .2);
       var pa = [925, 660], pb = tel ? [1850, 860] : [3170, 612], ax = pa[0] / 3840 * Wi, bx = pb[0] / 3840 * Wi, oc = (ax + bx) / 2 - W / 2;
       oc = Wi >= W ? Math.max(0, Math.min(Wi - W, oc)) : (Wi - W) / 2;
       /* e : la traîne (plus grand, plus rare) ; g : l'ampleur des langues du contour ; m : le contraste des amas ; k : la profondeur où la roche redevient pleine ; st : les traînées qui tombent */
       var D = { t: Dt, b0: b0, b: Db, l: oc - W * .02, r: oc + W * 1.02, s: Ds, q: tel ? 3 : 4, e: 2.6, g: .5, m: .5, k: .6, st: .3 };
       mur.style.top = yM + 'px'; mur.style.width = Wi.toFixed(1) + 'px'; mur.style.height = Hm + 'px';
       var e = Math.min(Math.min(2, window.devicePixelRatio || 1) * c.z, 3840 / Wi); cn.width = Math.round(Wi * e); cn.height = Math.round(Hm * e); cn.style.width = Wi.toFixed(1) + 'px'; cn.style.height = Hm + 'px';
-      /* la phrase au pied de la paroi, parmi les derniers grains (sauf quand elle est devenue le titre) */
-      var H = yM + Hm;
-      if (bas) { var fq = TI === '4' ? (tel ? 27 : Math.max(30, Math.min(40, W * .031))) : (tel ? Math.max(16, W * .045) : Math.max(19, Math.min(26, W * .02))); qu.style.fontSize = fq.toFixed(1) + 'px'; qu.style.maxWidth = (tel ? W * .88 : TI === '4' ? W * .8 : fq * 23).toFixed(0) + 'px';
-        var yq = yM + b0 + Db * (TI === '4' ? .5 : .6); bas.style.top = yq.toFixed(0) + 'px'; H = Math.round(Math.max(H, yq + bas.offsetHeight + 6)); }
-      c.st.style.height = H + 'px';
+      c.st.style.height = H + 'px'; if (ca) ca.style.width = tel ? '' : cw.toFixed(0) + 'px';
       var h = tel ? W * .105 : Math.min(V * .096, W * .06), A1 = [ax, yM + pa[1] / 3840 * Wi], A2 = [bx, yM + pb[1] / 3840 * Wi], fl = Hi * (tel ? .09 : .19);
       q1('.bz-fl', c.w).setAttribute('viewBox', '0 0 ' + W.toFixed(0) + ' ' + H);
       var Lf = longueurs(chemin(A1, A2, fl)), Lt = Lf[Lf.length - 1], nt = CH.length + 2, K;
@@ -1003,12 +1022,13 @@
       if (f2 > 0) { kn += 'M' + x2.toFixed(1) + ' ' + y2.toFixed(1) + 'l0 .01'; if (lb) d += 'M' + x2.toFixed(1) + ' ' + y2.toFixed(1) + 'c' + (lb * .28 * f2).toFixed(1) + ' ' + (lb * .2 * f2).toFixed(1) + ' ' + (lb * .08 * f2).toFixed(1) + ' ' + (lb * .62 * f2).toFixed(1) + ' ' + (lb * .34 * f2).toFixed(1) + ' ' + (lb * .9 * f2).toFixed(1); }
       c.th.setAttribute('d', d); om.setAttribute('d', d); nd.setAttribute('d', kn || 'M0 0'); c.th.style.opacity = om.style.opacity = nd.style.opacity = f1.toFixed(3);
     }
-    /* les écritures qui s'écrivent : le titre manuscrit à l'arrivée, la phrase manuscrite à la fin */
-    function ecrire(p, top, V, kk, W) {
-      var arr = Math.max(p / .16, cl((V * .96 - top) / (V * .42)));
-      if (TI === '1') { var e1 = calme ? 1 : ease(arr); ti.style.clipPath = ti.style.webkitClipPath = e1 >= 1 ? '' : 'inset(-40% ' + ((1 - e1) * 104).toFixed(1) + '% -40% -4%)'; }
-      if (bas) { if (TI === '4') { var e2 = calme ? 1 : ease((p - .7) / .28); qu.style.clipPath = qu.style.webkitClipPath = e2 >= 1 ? '' : 'inset(-30% ' + ((1 - e2) * 104).toFixed(1) + '% -40% -4%)'; } else bas.style.opacity = calme ? 1 : ease((p - .66) / .22).toFixed(3); }
-      tt.style.transform = 'translateX(' + (calme ? 0 : (kk - .5) * W * .02).toFixed(1) + 'px)';
+    /* comme les titres de rubrique : les lettres montent une à une à l'arrivée (la seconde ligne des « deux lignes », quand la paroi est venue) ; la phrase vient à la fin */
+    function monter(Ls, k0) { var n = Ls.length, j, k; for (j = 0; j < n; j++) { k = ease(cl(k0 * 1.7 - j / n * .7)); Ls[j].style.transform = k >= 1 ? '' : 'translateY(' + ((1 - k) * .28).toFixed(3) + 'em)'; Ls[j].style.opacity = k >= 1 ? '' : k.toFixed(3); } }
+    function ecrire(p, top, V) {
+      var arr = calme ? 1 : cl(Math.max(p / .16, (V * .96 - top) / (V * .42))), a2 = calme ? 1 : cl(TI === '7' ? (p - .58) / .26 : arr * 1.12 - .12);
+      if (Math.abs(arr - vu1) > .0005) { vu1 = arr; monter(L1, arr); if (sur) sur.style.opacity = ease(arr * 1.4).toFixed(3); }
+      if (L2.length && Math.abs(a2 - vu2) > .0005) { vu2 = a2; monter(L2, a2); }
+      bas.style.opacity = calme ? 1 : ease((p - (TI === '7' ? .8 : .66)) / .2).toFixed(3);
     }
     c.f = function (t) {
       if (cadre(c) || !G) plan();
@@ -1021,7 +1041,7 @@
       if (pret && (Math.abs(p - der) > .004 || (p >= 1 && der < 1) || (p <= 0 && der > 0))) { der = p; peindre(p); }
       if (ca) ca.style.opacity = ease((p - .45) / .3).toFixed(3);
       var ox = G.oc + (calme ? 0 : (kk - .5) * 2 * G.amp); mur.style.transform = 'translate3d(' + (-ox).toFixed(1) + 'px,0,0)';
-      ecrire(p, top, V, kk, W); tendu(t, p, ox, el);
+      ecrire(p, top, V); tendu(t, p, ox, el);
     };
   }
 
