@@ -1,9 +1,10 @@
 /* Opinion : le fond qu'on voit derrière le calque d'Opinion, dans le jour qui le sépare de la couverture et à travers le vélin
    quand le calque descend sous la Sélection (essais du 21 décembre, ?of=1 à 3 ; sans ?of=, rien ne change).
    1 la toile : la peinture de la couverture se poursuit sous le calque ; 2 la nuit : la même, dans l'ombre ;
-   3 l'or : un fond d'or à la feuille, lisse. */
+   3 l'or : un fond d'or à la feuille, lisse ;
+   4 le portrait d'Ingres ; 5 le triptyque des trois essais ; 6 le détail d'Ingres ; 7 la couronne de près ; 8 l'aube ; 9 l'ombre. */
 (function () {
-  var m = /[?&]of=([1-3])/.exec(location.search); if (!m) return;
+  var m = /[?&]of=([1-9])/.exec(location.search); if (!m) return;
   var V = m[1], de = document.documentElement; de.classList.add('of', 'of-' + V);
   var fd, op, cq, raf = 0, img = '';
   function couv() {
@@ -14,7 +15,9 @@
   function monter() {
     op = document.querySelector('.op0'); cq = op && op.closest('.gp-cq'); if (!op || !cq) return false;
     if (!fd) { fd = document.createElement('div'); fd.className = 'of-fd'; fd.setAttribute('aria-hidden', 'true'); fd.innerHTML = '<div class="of-im"></div><div class="of-vo"></div>'; document.body.insertBefore(fd, document.body.firstChild); }
-    if (V < 3) { var s = couv(); if (s !== img) { img = s; fd.firstChild.style.backgroundImage = 'url(' + s + ')'; } }
+    var IM = { 1: 1, 2: 1, 4: 'grand-self-purchase.jpg', 6: 'grand-self-purchase.jpg', 7: 'grand-gold.jpg', 5: 'grand-gold.jpg|grand-self-purchase.jpg|grand-icon.jpg' }[V];
+    if (IM) { var s = IM === 1 ? couv() : IM; if (s !== img) { img = s; var im = fd.firstChild;
+      if (V === '5') im.innerHTML = s.split('|').map(function (u) { return '<b style="background-image:url(' + u + ')"></b>'; }).join(''); else im.style.backgroundImage = 'url(' + s + ')'; } }
     pose(); return true;
   }
   function pose() {

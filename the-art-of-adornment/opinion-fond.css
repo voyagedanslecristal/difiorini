@@ -5,14 +5,31 @@
 .of-vo{position:absolute;inset:0}
 html.of .pv-sh{position:relative;z-index:1}
 /* 1 · la toile : la peinture de la couverture, un peu assourdie, pour que le vélin se lise comme posé sur elle */
-html.of-1 .of-im{filter:saturate(.88) brightness(.86)}
-html.of-1 .of-vo{background:linear-gradient(rgba(239,229,211,.22),rgba(239,229,211,.5))}
+html.of-1 .of-im{filter:saturate(.95) brightness(.9)}
+html.of-1 .of-vo{background:linear-gradient(rgba(239,229,211,.05),rgba(239,229,211,.3))}
 /* 2 · la nuit : la même peinture dans l'ombre ; sous le vélin, un brun chaud, les œuvres ressortent */
-html.of-2 .of-im{filter:saturate(.6) brightness(.3) contrast(1.08)}
-html.of-2 .of-vo{background:linear-gradient(rgba(31,26,21,.15),rgba(31,26,21,.4))}
+html.of-2 .of-im{filter:saturate(.7) brightness(.32) contrast(1.1)}
+html.of-2 .of-vo{background:linear-gradient(rgba(31,26,21,.25),rgba(31,26,21,.55))}
 /* 3 · l'or : un fond d'or lisse, plus clair au centre, comme une feuille d'or sous le papier */
 html.of-3 .of-im{background-image:linear-gradient(170deg,#F0DDB0 0,#D9BD85 40%,#C2A266 70%,#CDAF78 100%)}
 html.of-3 .of-vo{background:radial-gradient(ellipse 60% 70% at 50% 30%,rgba(255,248,230,.35),rgba(255,248,230,0) 70%)}
 /* sur les fonds sombres, les lettres passent à l'or pâle quand on les lit à travers le vélin */
-html.of-2 .nv.nv .op0 .mot i{color:#CDB383!important}
-html.of-2 .nv .op0 .hal{display:none!important}
+html.of-2 .nv.nv .op0 .mot i,html.of-4 .nv.nv .op0 .mot i,html.of-6 .nv.nv .op0 .mot i{color:#CDB383!important}
+html.of-2 .nv .op0 .hal,html.of-4 .nv .op0 .hal,html.of-6 .nv .op0 .hal{display:none!important}
+/* 4 · le portrait : la princesse de Broglie d'Ingres, l'un des trois essais d'Opinion, en grand sous le vélin */
+html.of-4 .of-im{background-position:50% 18%;filter:saturate(.9) brightness(.8)}
+html.of-4 .of-vo{background:linear-gradient(rgba(31,26,21,0),rgba(31,26,21,.2))}
+/* 5 · le triptyque : les trois œuvres d'Opinion, chacune sous sa part du calque */
+html.of-5 .of-im{display:flex;background:none}
+html.of-5 .of-im b{flex:1;background:50% 30%/cover no-repeat;filter:saturate(.9) brightness(.85)}
+html.of-5 .of-vo{background:linear-gradient(90deg,rgba(239,229,211,.1),rgba(239,229,211,.45) 33.3%,rgba(239,229,211,.1) 33.3%,rgba(239,229,211,.45) 66.6%,rgba(239,229,211,.1) 66.6%,rgba(239,229,211,.45)),linear-gradient(rgba(239,229,211,.1),rgba(239,229,211,.4))}
+/* 8 · l'aube : la lumière du matin, rose et or, qui vient du haut */
+html.of-8 .of-im{background-image:linear-gradient(#F4DCC4 0,#EFD2B0 30%,#E6C79A 55%,#EFE5D3 100%)}
+/* 9 · l'ombre : le Lin dans l'ombre ; le calque devient la seule feuille éclairée */
+html.of-9 .of-im{background-image:linear-gradient(#CDBC9C,#D6C6A8 60%,#E3D5BA)}
+/* 6 · le détail d'Ingres : le collier et le satin bleu de la princesse, de tout près */
+html.of-6 .of-im{background-position:50% 34%;background-size:210% auto;filter:saturate(.95) brightness(.78)}
+html.of-6 .of-vo{background:linear-gradient(rgba(31,26,21,0),rgba(31,26,21,.2))}
+/* 7 · la couronne de près : les feuilles d'or de la couronne, immenses, une nappe d'or */
+html.of-7 .of-im{background-position:30% 40%;background-size:240% auto;filter:saturate(1.2) brightness(.82) contrast(1.08)}
+html.of-7 .of-vo{background:linear-gradient(rgba(239,229,211,0),rgba(239,229,211,.25))}
