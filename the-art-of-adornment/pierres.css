@@ -1,0 +1,77 @@
+/* Le lexique des pierres après Gemmes : propositions ?lp=1..4 (pierres.js). Inactif sans le paramètre. */
+html.lp .up-rg.lp-rg{display:block;overflow:visible;padding:0}
+html.lp .lp-im{display:block;width:100%;height:auto;pointer-events:none}
+html.lp .up-rg.lp-rg a{color:#26221E;text-decoration:none;min-width:0}
+html.lp .up-rg.lp-rg span{font:inherit;letter-spacing:normal;text-transform:none;color:inherit;white-space:normal}
+
+/* 1 · la planche : les pierres posées sur le papier, nom en italique, dureté en chiffre */
+html.lp-1 .lp-rg{display:grid!important;grid-template-columns:repeat(13,minmax(0,1fr));column-gap:12px;align-items:end}
+html.lp-1 .lp-rg a{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+html.lp-1 .lp-s{display:block;width:118%;margin:-12px 0 -4px;transition:translate .7s cubic-bezier(.2,.7,.2,1)}
+html.lp-1 .lp-rg a:hover .lp-s{translate:0 -6px}
+html.lp-1 .lp-rg b{font:italic 400 14.5px/1.15 'EB Garamond',serif;color:#26221E;white-space:nowrap}
+html.lp-1 .lp-rg small{font:400 11px/1 'Libre Caslon Text',serif;color:#8A7D6C;letter-spacing:.04em;margin-top:3px}
+html.lp-1 .lp-rg a:hover b{color:#A12C1C}
+
+/* 2 · l'échelle de dureté : une règle graduée de 10 à 2, chaque pierre sur sa dureté */
+html.lp-2 .lp-ech{position:relative;height:200px;margin:0 34px 0 34px}
+html.lp-2 .lp-gr{position:absolute;bottom:58px;display:flex;flex-direction:column-reverse;align-items:center;translate:-50% 0}
+html.lp-2 .lp-gr a{position:relative;display:block;width:66px;margin:-26px 0 0}html.lp-2 .lp-gr a:last-child{margin-top:0}
+html.lp-2 .up-rg.lp-rg .lp-gr b{position:absolute;left:100%;top:50%;translate:-4px -50%;z-index:3;font:italic 400 15px/1 'EB Garamond',serif;white-space:nowrap;opacity:0;transition:opacity .35s}
+html.lp-2 .lp-gr a:hover b{opacity:1;color:#A12C1C}
+html.lp-2 .lp-gr a .lp-im{transition:translate .6s cubic-bezier(.2,.7,.2,1)}
+html.lp-2 .lp-gr a:hover .lp-im{translate:0 -6px}
+html.lp-2 .lp-rl{position:absolute;left:0;right:0;bottom:50px;height:0;border-top:1px solid rgba(38,34,30,.6)}
+html.lp-2 .lp-rl i{position:absolute;top:0;width:0;height:9px;border-left:1px solid rgba(38,34,30,.6)}
+html.lp-2 .lp-rl i.lp-mi{height:5px;border-left-color:rgba(38,34,30,.35)}
+html.lp-2 .lp-rl em{position:absolute;top:13px;left:0;translate:-50% 0;font:400 20px/1 'Libre Caslon Display',serif;font-style:normal;color:#26221E}
+html.lp-2 .up-rg.lp-rg .lp-lg span{font:400 9.5px/1 Outfit,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8A7D6C}
+html.lp-2 .lp-lg{position:absolute;left:0;right:0;bottom:-6px;display:flex;justify-content:space-between;font:400 9.5px/1 Outfit,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8A7D6C}
+html.lp-2 .lp-lg span:first-child{order:2}
+html.lp-2 .lp-lg span:nth-child(2){order:1}html.lp-2 .lp-lg span:nth-child(3){order:3}
+
+/* 3 · l'index : les noms en capitales de titre, chacun précédé de sa pierre ; au survol, sa ligne de notice */
+html.lp-3 .lp-ix{margin:0;font:400 34px/1.45 'Libre Caslon Display',serif;word-spacing:.35em;color:#26221E;text-align:justify;text-align-last:justify;text-wrap:pretty}
+html.lp-3 .lp-ix a{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;transition:color .3s}
+html.lp-3 .lp-ix .lp-im{width:64px;margin:-18px -8px -12px -10px;transition:scale .5s cubic-bezier(.2,.7,.2,1)}
+html.lp-3 .lp-ix b{font-weight:400}
+html.lp-3 .lp-ix a.on b{color:#A12C1C}
+html.lp-3 .lp-ix a.on .lp-im{scale:1.18}
+html.lp-3 .lp-rg .lp-pt{display:none}
+html.lp-3 .lp-dt{position:relative;height:28px;margin-top:14px;border-top:.5px solid rgba(38,34,30,.28);padding-top:12px}
+html.lp-3 .lp-rg .lp-dt span{position:absolute;left:0;right:0;font:400 17px/1.35 'EB Garamond',serif;color:#3A332C;white-space:nowrap;opacity:0;transition:opacity .4s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.lp-3 .lp-dt span em{font-style:italic;color:#62584E}
+html.lp-3 .lp-dt span.on{opacity:1}
+
+/* 4 · la pierre en vedette : une grande pierre, sa notice, et la liste des treize comme une table des matières */
+html.lp-4 .lp-ve{display:grid;grid-template-columns:240px minmax(0,1fr) 440px;gap:0 44px;align-items:center;height:230px}
+html.lp-4 .lp-sc{position:relative;height:230px}
+html.lp-4 .lp-sc figure{position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;opacity:0;scale:.94;transition:opacity .9s,scale 1.2s cubic-bezier(.2,.7,.2,1)}
+html.lp-4 .lp-sc figure.on{opacity:1;scale:1}
+html.lp-4 .lp-sc .lp-im{width:260px;max-width:none}
+html.lp-4 .lp-tx{position:relative;height:200px}
+html.lp-4 .lp-tx>div{position:absolute;inset:0;opacity:0;transition:opacity .6s;pointer-events:none}
+html.lp-4 .lp-tx>div.on{opacity:1;pointer-events:auto}
+html.lp-4 .lp-tx b{display:block;font:400 52px/1 'Libre Caslon Display',serif;color:#26221E}
+html.lp-4 .lp-tx em{display:block;margin:10px 0 10px;font:400 10px/1.2 Outfit,sans-serif;letter-spacing:.2em;text-transform:uppercase;font-style:normal;color:#8A7D6C}
+html.lp-4 .lp-tx p{margin:0 0 12px;font:400 16.5px/1.4 'EB Garamond',serif;color:#3A332C;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+html.lp-4 .up-rg.lp-rg .lp-tx a{display:inline-block;font:400 10.5px/1 Outfit,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+html.lp-4 .lp-tx a:hover{color:#A12C1C}
+html.lp-4 .lp-li{list-style:none;margin:0;padding:0 0 0 28px;columns:3;column-gap:22px;border-left:.5px solid rgba(38,34,30,.28)}
+html.lp-4 .lp-li li{break-inside:avoid}
+html.lp-4 .up-rg.lp-rg .lp-li a{display:flex;flex-direction:row;gap:8px;align-items:baseline;padding:4px 0;font:italic 400 16px/1.25 'EB Garamond',serif;white-space:nowrap;transition:color .3s}
+html.lp-4 .up-rg.lp-rg .lp-li a span{flex:0 0 auto;order:2;font:400 10.5px/1 'Libre Caslon Text',serif;color:#A89A85}
+html.lp-4 .up-rg.lp-rg .lp-li a.on{color:#A12C1C}
+
+@media (max-width:760px){
+  html.lp-1 .lp-rg{display:flex!important;overflow-x:auto;gap:4px;scrollbar-width:none}
+  html.lp-1 .lp-rg a{flex:0 0 84px}
+  html.lp-2 .lp-ech{overflow-x:auto;margin:0}
+  html.lp-3 .lp-ix{font-size:24px;text-align:left;text-align-last:left}
+  html.lp-3 .lp-ix .lp-im{width:38px}
+  html.lp-3 .lp-dt span{white-space:normal}html.lp-3 .lp-dt{height:70px}
+  html.lp-4 .lp-ve{grid-template-columns:1fr;gap:10px}
+  html.lp-4 .lp-sc{height:200px}html.lp-4 .lp-sc .lp-im{width:260px}
+  html.lp-4 .lp-tx{height:auto;min-height:210px}html.lp-4 .lp-tx b{font-size:44px}
+  html.lp-4 .lp-li{border-left:0;padding-left:0}
+}
