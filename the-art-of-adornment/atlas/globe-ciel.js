@@ -76,7 +76,8 @@ function mask(g){var WW=g.W+2*g.mx,HH=g.H+2*g.my,k=WW+'x'+HH;if(k===mkK)return M
 /* ——— étoiles : le ciel vrai, en or ——— */
 var TT=0;
 function trueStars(c,g){if(!AS)return;var r=rot(g),o=[0,0,0],kr=KS*g.R,tw=O.tw==='oui';
- for(var i=0;i<VST.length;i+=4){tv(g,r,VST[i],VST[i+1],VST[i+2],o);if(o[2]>-.02)continue;var mg=VST[i+3],rr=Math.max(.5,2.5-.4*mg),al=Math.max(.34,1.05-.13*mg);
+ var FX=g.ex?Math.max(0,Math.hypot(g.W+g.ex,g.H+g.ey)/kr-1):0;
+ for(var i=0;i<VST.length;i+=4){tv(g,r,VST[i],VST[i+1],VST[i+2],o);if(o[2]>-.02){if(!FX)continue;var hh=Math.hypot(o[0],o[1])||1e-6,rd=(1+(1-hh)*FX)/hh;o[0]*=rd;o[1]*=rd}var mg=VST[i+3],rr=Math.max(.5,2.5-.4*mg),al=Math.max(.34,1.05-.13*mg);
   if(tw&&(i>>2)%3===0)al*=.62+.38*(.5+.5*Math.sin(TT*(.7+((i*7919)%997)/997*1.6)+i));
   c.fillStyle='rgba('+GOLD2+','+Math.min(1,al).toFixed(2)+')';c.beginPath();c.arc(g.cx+kr*o[0],g.cy-kr*o[1],rr,0,TAU);c.fill()}}
 

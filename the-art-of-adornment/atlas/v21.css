@@ -263,3 +263,8 @@ html:is(.v21-epa,.v21-epb) #host .tg > .mp-rule.v19{margin:10px 0 0!important;pa
 /* ?ci=1 · le ciel déborde : le cadre occupe toute la largeur de l'écran, le contenu garde les marges de la page */
 html.v21-ci1 body{overflow-x:hidden}
 html.v21-ci1 #host{display:block;padding-left:var(--v21-pl,0px)!important;padding-right:var(--v21-pr,0px)!important;box-sizing:border-box!important;width:100%!important;max-width:none!important}
+
+/* sixième tour, suite : l'étendue de l'époque ouverte s'écrit sous son nom ; un fil rouge relie le trait du lieu à son nom */
+.v21-rg{position:absolute;left:0;right:0;top:-12px;font:500 8.5px/1 Outfit,'Noto Serif SC',sans-serif;font-style:normal;letter-spacing:.22em;text-transform:uppercase;color:#A12C1C;opacity:0;transition:opacity .5s}
+html:is(.v21-epa,.v21-epb) #host .tg > .mp-era.v19 .en:hover .v21-rg,html:is(.v21-epa,.v21-epb) #host .tg > .mp-era.v19 .en[aria-pressed="true"] .v21-rg,html.v21-epb #host .tg > .mp-era.v19[data-ouv="0"] .en:nth-of-type(1) .v21-rg,html.v21-epb #host .tg > .mp-era.v19[data-ouv="1"] .en:nth-of-type(2) .v21-rg,html.v21-epb #host .tg > .mp-era.v19[data-ouv="2"] .en:nth-of-type(3) .v21-rg,html.v21-epb #host .tg > .mp-era.v19[data-ouv="3"] .en:nth-of-type(4) .v21-rg,html.v21-epb #host .tg > .mp-era.v19[data-ouv="4"] .en:nth-of-type(5) .v21-rg,html.v21-epb #host .tg > .mp-era.v19[data-ouv="5"] .en:nth-of-type(6) .v21-rg{opacity:1}
+.v21-lb::before{content:'';position:absolute;left:50%;top:-66px;width:1px;height:56px;background:linear-gradient(#A12C1C,rgba(161,44,28,0));translate:calc(var(--lx,0px) - 50%) 0;display:none}
