@@ -111,3 +111,17 @@ html.gph .gp-b{border-top:1px solid rgba(38,34,30,.55)}
 html.gpi .gp-b:not(:first-child)::before{content:"";position:absolute;left:96px;right:96px;top:0;height:1px;background:#B79C6C}
 html.gpj .gp-b:not(:first-child)::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;border-top:1px solid rgba(38,34,30,.5);border-bottom:1px solid rgba(38,34,30,.5)}
 html.gpk .gp-b:not(:first-child)::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:rgba(38,34,30,.6);transform:scaleX(var(--gp-t,0));transform-origin:50% 50%}
+
+/* ───────── les calques (?pt=l) ───────── */
+html.gpl,html.gpl body{overflow-x:clip}
+html.gpl .gp-cq{position:relative;will-change:transform}
+/* la feuille : du Lin opaque, d'un bord à l'autre, sous le contenu de sa partie et par-dessus la partie précédente */
+html.gpl .gp-fe{position:absolute;left:50%;top:-70px;width:400vw;margin-left:-200vw;z-index:-1;pointer-events:none;
+  background:#EFE5D3 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .32 0 0 0 0 .22 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E");
+  box-shadow:inset 0 1px 0 rgba(255,252,244,.95)}
+/* l'ombre que la feuille porte sur celle de dessous : large quand elle arrive, serrée quand elle se pose */
+html.gpl .gp-om{position:absolute;left:0;right:0;bottom:100%;height:calc(14px + (1 - var(--gp-a,0))*110px);
+  background:linear-gradient(to bottom,rgba(70,46,16,0),rgba(70,46,16,calc(.05 + var(--gp-a,0)*.05)) 60%,rgba(70,46,16,calc(.1 + var(--gp-a,0)*.12)))}
+/* la feuille de dessous s'assombrit à mesure qu'on la recouvre */
+html.gpl .gp-vo{position:absolute;inset:0;background:rgba(60,40,15,calc(var(--gp-d,0)*.07))}
+html.gpl .gp-cq:first-child .gp-om{display:none}
