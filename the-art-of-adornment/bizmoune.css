@@ -204,7 +204,7 @@ html.gpl .nv.bz-nv{transform:none!important;translate:none!important;opacity:1!i
    les grandes capitales tannées des rubriques, réparties sur la colonne, la roche et la poudre passant devant elles ; le titre d'essai ; le chapô ; les petites capitales. */
 .nv .bzt .bz-tt{position:absolute;left:0;right:0;top:0;height:0;z-index:1;pointer-events:none}
 .nv .bzt .bz-tt .bz-t{position:static;margin:0;font-size:0;line-height:0;letter-spacing:0;will-change:auto}
-.nv .bzt .bz-t .bz-g{position:absolute;display:flex;justify-content:space-between;font:400 100px/1 var(--cd);letter-spacing:0;color:var(--mo,#D0BB96);white-space:nowrap;transition:color .7s}
+.nv .bzt .bz-t .bz-g{position:absolute;will-change:transform;display:flex;justify-content:space-between;font:400 100px/1 var(--cd);letter-spacing:0;color:var(--mo,#D0BB96);white-space:nowrap;transition:color .7s}
 .nv .bzt .bz-g i{display:block;flex:0 0 auto;font-style:normal;will-change:transform,opacity}
 .nv .bzt .bz-g .sp{width:.36em}
 .nv .bzt .bz-g b{font-weight:400;margin-left:.17em}

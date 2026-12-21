@@ -23,8 +23,8 @@
   'use strict';
   var BZ = (location.search.match(/[?&]bz=([1-8a-km-t])/) || [])[1]; if (!BZ) return;
   var B = window.TAOA; if (!B || !B.host || !window.MutationObserver) return;
-  /* ?ti=5 à 8 : l'écriture du titre et de la phrase pour la scène t (voir deMain) ; plus d'écriture à la main, ni les essais 1 à 4 (refusés le 21 décembre au soir). HB : hauteur de la bande de paroi dans paroi.webp, large de 3840 */
-  var TI = (location.search.match(/[?&]ti=([5-8])/) || [])[1] || '5', HB = 2000;
+  /* ?ti=5 à 8 : l'écriture du titre et de la phrase pour la scène t (voir deMain) ; plus d'écriture à la main, ni les essais 1 à 4 (refusés le 21 décembre au soir). Elle a retenu 7, « les deux lignes » (« J'adore »), qui est l'écriture par défaut. HB : hauteur de la bande de paroi dans paroi.webp, large de 3840 */
+  var TI = (location.search.match(/[?&]ti=([5-8])/) || [])[1] || '7', HB = 2000;
   var host = B.host, calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var TX = {
     fr: { lieu: 'Grotte de Bizmoune, Essaouira', age: 'il y a cent quarante-deux mille ans', cr: 'Les coquillages de Bizmoune · photographies A. Bouzouggar, INSAP · Sehasseh et al., Science Advances, 2021 · CC BY-NC', esp: 'Tritia gibbosula, percés et portés', coq: 'Les coquillages', an: 'il y a 142 000 ans', mur: 'La paroi · mains soufflées à l’ocre, Cueva de las Manos, Patagonie, dès 7300 av. J.-C.', crc: 'photographies A. Bouzouggar, INSAP · Sehasseh et al., Science Advances, 2021 · CC BY-NC', crm: 'photographie Pablo A. Gimenez, 2012 (détail retravaillé) · Wikimedia Commons · CC BY-SA 2.0', auj: 'aujourd’hui', ans: 'ans', cm: '1 cm' },
@@ -921,6 +921,8 @@
     function tete(tel) {
       var t0 = c.d.t[0] || '', t1 = c.d.t[1] || '', m6 = t1.match(/^(un|une|uno|una|a|an|il|lo|la)\s+(.+)$/i), cp = TI + (tel ? 't' : ''), s = '';
       if (!h2 || cp === coupe) return; coupe = cp;
+      /* un titre venu d'une seule pièce (le chinois) : on le coupe après son sujet, sinon avant ses deux derniers mots */
+      if (!t1) { var mz = t0.match(/^(\u73e0\u5b9d)(.+)$/) || t0.match(/^(.+?)\s+(\S+\s+\S+)$/); if (mz) { t0 = mz[1]; t1 = mz[2]; } }
       if (TI === '5') s = tel ? '<span class="bz-g bz-l1">' + geant(t0) + '</span><span class="bz-g bz-l2">' + geant(t1) + '</span>' : '<span class="bz-g bz-l1">' + geant(t0 + ' ' + t1) + '</span>';
       if (TI === '6') s = '<span class="bz-sur">' + esc(m6 ? t0 + ' ' + m6[1] : t0) + '</span><span class="bz-g bz-l1">' + geant(m6 ? m6[2] : t1) + '</span>';
       if (TI === '7') s = '<span class="bz-g bz-l1">' + geant(t0) + '</span><span class="bz-g bz-l2">' + geant(t1) + '</span>';
@@ -929,7 +931,8 @@
     /* pose le titre et la phrase pour une paroi haute de Hi, et rend où tombe la paroi et la hauteur de la scène */
     function dispose(W, V, tel, Hi, cw, M) {
       var Dt = Hi * (tel ? .18 : .3), b0 = Hi * (tel ? .585 : .6), Db = Hi * (tel ? .2 : .32), Hm = Math.round(b0 + Db), y0 = V * .032, x0 = (W - cw) / 2, yM = 0, fz = 0, yb = 0, yb2 = 0, yq = 0, n1 = g1 ? nat(g1) : 100, n2 = g2 ? nat(g2) : 100;
-      function place(g, f, y) { g.style.fontSize = f.toFixed(1) + 'px'; g.style.left = x0.toFixed(1) + 'px'; g.style.width = cw.toFixed(1) + 'px'; g.style.top = (y - M.bl * f).toFixed(1) + 'px'; }
+      /* une ligne de deux ou trois signes (le chinois) ne s'écartèle pas d'un bord à l'autre de la colonne : elle se tient au milieu */
+      function place(g, f, y) { var peu = g.children.length <= 3; g.style.fontSize = f.toFixed(1) + 'px'; g.style.left = x0.toFixed(1) + 'px'; g.style.width = cw.toFixed(1) + 'px'; g.style.top = (y - M.bl * f).toFixed(1) + 'px'; g.style.justifyContent = peu ? 'center' : ''; g.style.columnGap = peu ? '.4em' : ''; }
       if (TI === '5') {
         /* une seule ligne (deux au téléphone), haut dans la dispersion : les lettres sont presque à nu, quelques grains passent devant */
         if (g2) { fz = Math.min(cw * .93 / Math.max(n1, n2) * 100, V * .12); yb = y0 + M.cap * fz; yb2 = yb + fz * 1.04; place(g1, fz, yb); place(g2, fz, yb2); yM = Math.max(0, yb2 - Dt * .15); }
@@ -941,9 +944,11 @@
         if (sur) sur.style.top = y0.toFixed(0) + 'px';
         yb = y0 + hs + Math.max(12, fz * .1) + M.cap * fz; place(g1, fz, yb); g1.style.left = ((W - c6) / 2).toFixed(1) + 'px'; g1.style.width = c6.toFixed(1) + 'px'; yM = Math.max(0, yb - Dt * (tel ? .2 : .6)); yq = yM + b0 + Db * .64;
       } else if (TI === '7') {
-        /* deux lignes de même corps : l'une au-dessus de la paroi, l'autre au-dessous ; la roche et le collier passent entre elles, devant elles */
-        var d7 = tel ? .25 : .66; fz = Math.min(cw * .93 / Math.max(n1, n2) * 100, V * .2); yb = Math.max(y0 + M.cap * fz, Dt * d7); yM = Math.max(0, yb - Dt * d7); place(g1, fz, yb);
-        yb2 = yM + b0 + Db * (tel ? .55 : .34) + M.cap * fz; place(g2, fz, yb2); yq = yb2 + Math.max(18, fz * .27);
+        /* deux lignes, chacune à la largeur de la colonne dans son espacement naturel : la seconde, plus courte, est donc plus grande (le mot « bijou » porte le titre).
+           L'une au-dessus de la paroi, l'autre au-dessous ; la roche et le collier passent entre elles, devant elles */
+        var d7 = tel ? .25 : .66, fz2; fz = Math.min(cw * .93 / n1 * 100, V * .2); fz2 = Math.min(cw * .93 / n2 * 100, fz * 1.3, V * .25);
+        yb = Math.max(y0 + M.cap * fz, Dt * d7); yM = Math.max(0, yb - Dt * d7); place(g1, fz, yb);
+        yb2 = yM + b0 + Db * (tel ? .55 : .28) + M.cap * fz2; place(g2, fz2, yb2); yq = yb2 + Math.max(18, fz2 * .27);
       } else yq = yM + b0 + Db * .5;
       qu.style.maxWidth = (tel ? W * .86 : Math.min(cw, TI === '5' ? 600 : TI === '6' ? 560 : TI === '7' ? cw : 480)).toFixed(0) + 'px';
       bas.style.top = yq.toFixed(0) + 'px';
@@ -981,7 +986,7 @@
       K.forEach(function (s) { s.af = Lt / 2 - K.len / 2 + s.d; });
       for (i = 0; i < N; i++) c.E[i].style.display = 'none'; K.forEach(function (s) { c.E[s.i].style.display = ''; });
       var cle = [Math.round(Wi), Hm, c.z.toFixed(3), Math.round(oc), Math.round(W), Math.round(Dt)].join('/'), Sm = G && G.cle === cle ? G.S : poudre(Wi, Hm, c.z, tel, (window.devicePixelRatio || 1) >= 1.5, D);
-      G = { H: H, yM: yM, Hm: Hm, Hi: Hi, Wi: Wi, h: h, K: K, A1: A1, A2: A2, fl: fl, oc: oc, amp: W * (tel ? .02 : .012), S: Sm, cle: cle, D: D, e: e, g: cn.getContext('2d'), dl: .2 / Math.max(1, K.length - 1) }; der = -1;
+      G = { H: H, yM: yM, Hm: Hm, Hi: Hi, Wi: Wi, h: h, K: K, A1: A1, A2: A2, fl: fl, oc: oc, amp: W * (tel ? .02 : .012), pv: TI === '8' ? 0 : Math.min(22, V * .024), S: Sm, cle: cle, D: D, e: e, g: cn.getContext('2d'), dl: .2 / Math.max(1, K.length - 1) }; der = -1;
     }
     function peindre(p) {
       var S = G.S, D = S.id.data, A = S.A, Bn = S.B, Z = S.Z, Z4 = S.Z4, Gd = S.Gd, B1 = S.B1, C1 = S.C1, n = A.length, mw = S.mw, inv = 1 / .17, i, v, a, a1, o, k, zc;
@@ -1043,7 +1048,9 @@
       /* la poudre se repeint une image sur deux environ (le collier, lui, bouge à chaque image) : la toile est grande, surtout sur un écran dense */
       if (pret && (Math.abs(p - der) > .004 || (p >= 1 && der < 1) || (p <= 0 && der > 0))) { der = p; peindre(p); }
       if (ca) ca.style.opacity = ease((p - .45) / .3).toFixed(3);
-      var ox = G.oc + (calme ? 0 : (kk - .5) * 2 * G.amp); mur.style.transform = 'translate3d(' + (-ox).toFixed(1) + 'px,0,0)';
+      /* la profondeur : au défilement, la paroi et son collier montent un peu plus vite que la page, les grandes lettres un peu moins vite ; la roche glisse ainsi devant elles */
+      var py = calme ? 0 : (kk - .5) * 2, oy = -py * G.pv, ox = G.oc + py * G.amp; mur.style.transform = 'translate3d(' + (-ox).toFixed(1) + 'px,' + oy.toFixed(1) + 'px,0)'; c.pp.style.transform = 'translate3d(0,' + oy.toFixed(1) + 'px,0)';
+      if (g1) g1.style.transform = 'translate3d(0,' + (py * G.pv * .6).toFixed(1) + 'px,0)'; if (g2) g2.style.transform = 'translate3d(0,' + (py * G.pv * .6).toFixed(1) + 'px,0)';
       ecrire(p, top, V); tendu(t, p, ox, el);
     };
   }
