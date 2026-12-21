@@ -1,0 +1,21 @@
+/* Opinion : le fond qui paraît en descendant (?of=1 à 4, voir opinion-fond.js) */
+.nv .op0 .of-fd{position:absolute;top:0;left:50%;width:var(--vw,100vw);margin-left:calc(var(--vw,100vw)/-2);height:100%;pointer-events:none;z-index:0;overflow:hidden;
+  opacity:calc(var(--ofp,0)*1);
+  --ofm:radial-gradient(ellipse calc(34% + 44%*var(--ofp,0)) calc(60% + 40%*var(--ofp,0)) at 50% 50%,#000 0,#000 50%,rgba(0,0,0,.5) 75%,transparent 100%),linear-gradient(#0000 0,#000 24%,#000 80%,#0000 100%);
+  -webkit-mask-image:var(--ofm);-webkit-mask-composite:source-in;mask-image:var(--ofm);mask-composite:intersect}
+.nv .op0 .of-im{position:absolute;inset:-12% 0;background:center/cover no-repeat;transform:translate3d(0,var(--ofy,0),0) scale(calc(1.1 - .06*var(--ofp,0)));will-change:transform}
+.nv .op0 > .q13{position:relative;z-index:1}
+
+/* les étoffes sombres : le grand mot passe à l'or pâle, la lueur claire s'efface */
+html.of-d .nv .op0 .hal{display:none!important}
+html.of-d .nv.nv .op0 .mot i{color:color-mix(in srgb,var(--mo,#DFD3C0) calc(100% - 100%*var(--ofp,0)),#E9D3A2)!important}
+html.of-d .nv.nv .op0 .q13[data-foc="gold"] .mot .g1,html.of-d .nv.nv .op0 .q13[data-foc="self"] .mot .g2,html.of-d .nv.nv .op0 .q13[data-foc="icon"] .mot .g3{color:#FBF1DC!important}
+/* 1 le velours çintamani : le rouge profond, un voile chaud pour que l'or ne crie pas */
+html.of-1 .nv .op0 .of-im{filter:saturate(.9) brightness(.62) contrast(.92)}
+/* 2 la chape : la nuit verte et l'or */
+html.of-2 .nv .op0 .of-im{filter:brightness(.85) saturate(.9)}
+/* 3 le damas ton sur ton : le Lin seul, le dessin à peine */
+html.of-3 .nv .op0 .of-im{opacity:1;filter:contrast(1.25)}
+/* 4 le damas cramoisi */
+html.of-4 .nv .op0 .of-im{filter:saturate(.85) brightness(.7)}
+html.of-4 .nv.nv .op0 .mot i{color:color-mix(in srgb,var(--mo,#DFD3C0) calc(100% - 100%*var(--ofp,0)),#F0D9A8)!important}
