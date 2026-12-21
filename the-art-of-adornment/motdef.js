@@ -1,9 +1,10 @@
 /* La définition du mot du jour, dans un encadré flottant (demande de Laura-Rachel, 21 décembre 2026).
    Un clic sur le mot du jour de la ligne de tête (.mjx, motjour.js) ouvre sa notice du lexique au lieu de quitter la une.
    Propositions : ?md=1 la fiche, 2 l'étiquette de joaillier, 3 le verre fumé, 4 le cartel, 5 la page du dictionnaire ;
-   puis, autour du verre fumé qu'elle a aimé : 6 la taille émeraude, 7 le verre gravé, 8 la lame de verre, 9 la lumière du joaillier. */
+   puis, autour du verre fumé qu'elle a aimé : 6 la taille émeraude, 7 le verre gravé, 8 la lame de verre, 9 la lumière du joaillier ;
+   puis, « élégant et simple » : a le verre nu, b suspendu au filet, c le verre clair. */
 (function () {
-  var H = document.documentElement, MD = (location.search.match(/[?&]md=([1-9])/) || [])[1] || '1';
+  var H = document.documentElement, MD = (location.search.match(/[?&]md=([1-9a-c])/) || [])[1] || '1';
   var LEX = (window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment') + '/lexique/';
   var DATA = null, box = null, ouvert = false;
   H.classList.add('md-' + MD);
@@ -42,13 +43,14 @@
     if (MD === '2') return '<div class="md-tag"><i class="md-oe"></i>' + fe + '<div class="md-k">Le mot du jour</div><h3>' + esc(m.n) + '</h3>' + et + fa + tx + gemmes(r.pierres, 34) + va + lien + '</div>';
     if (MD === '4') return fe + '<div class="md-c1"><div class="md-no">N° ' + i + ' <span>/ ' + n + '</span></div><h3>' + esc(m.n) + '</h3>' + et + fa + gemmes(r.pierres, 40) + '</div><div class="md-c2">' + tx + va + lien + '</div>';
     if (MD === '5') return '<div class="md-run"><span>Lexique</span><span>' + esc(m.n) + '</span><span>' + i + '</span></div>' + fe + '<h3>' + esc(m.n) + '</h3>' + et + fa + '<div class="md-tx">' + tx + '</div>' + gemmes(r.pierres, 44) + va + lien;
+    if (/[abc]/.test(MD)) return fe + '<h3>' + esc(m.n) + '</h3>' + (MD === 'c' ? '<i class="md-tr"></i>' : '') + et + tx + lien.replace('Lire dans le lexique →', 'Le lexique →');
     if (MD === '8') return fe + '<div class="md-c1"><div class="md-k">Le mot du jour</div><h3>' + esc(m.n) + '</h3>' + et + fa + '</div><div class="md-c2">' + tx + '</div><div class="md-c3">' + gemmes(r.pierres, 40) + va + lien + '</div>';
     if (MD === '7') return '<div class="md-gh" aria-hidden="true">' + esc(m.n) + '</div>' + fe + '<div class="md-k">Le mot du jour</div><h3>' + esc(m.n) + '</h3>' + et + fa + tx + gemmes(r.pierres, 42) + va + lien;
     return fe + '<div class="md-k">Le mot du jour</div><h3>' + esc(m.n) + '</h3>' + et + fa + tx + gemmes(r.pierres, MD === '3' ? 42 : 36) + va + lien;
   }
   function place(a) {
     if (!box || MD === '5') return;
-    var r = a.getBoundingClientRect(), w = box.offsetWidth, x = r.left + (MD === '2' ? r.width / 2 - 40 : -8), y = r.bottom + (MD === '2' ? 34 : 22);
+    var r = a.getBoundingClientRect(), w = box.offsetWidth, x = r.left + (MD === '2' ? r.width / 2 - 40 : -8), y = r.bottom + (MD === '2' ? 34 : MD === 'b' ? 13 : 22);
     if (MD === '8') { var hd = document.querySelector('.hd-1'), hb = hd && hd.getBoundingClientRect(); if (hb && hb.width > 500) { x = hb.left; w = hb.width; box.style.width = w + 'px'; } y = r.bottom + 14; }
     x = Math.max(12, Math.min(x, innerWidth - w - 12));
     box.style.left = (x + scrollX) + 'px'; box.style.top = (y + scrollY) + 'px';
@@ -78,7 +80,7 @@
       if (box) { box.remove(); box = null; } document.querySelectorAll('.md-fil,.md-voile').forEach(function (e) { e.remove(); });
       if (MD === '5') { var v = document.createElement('div'); v.className = 'md-voile'; document.body.appendChild(v); v.addEventListener('click', ferme); }
       if (MD === '2') { var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('class', 'md-fil'); document.body.appendChild(s); }
-      box = document.createElement('aside'); box.className = 'md md' + MD + (/[36789]/.test(MD) ? ' mdv' : ''); box.lang = 'fr'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', m.n);
+      box = document.createElement('aside'); box.className = 'md md' + MD + (/[36789abc]/.test(MD) ? ' mdv' : ''); box.lang = 'fr'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', m.n);
       box.innerHTML = contenu(m, d); document.body.appendChild(box);
       box.querySelector('.md-x').addEventListener('click', ferme);
       place(a); ouvert = true;

@@ -79,6 +79,26 @@
 .md9::after{content:"";position:absolute;inset:0;pointer-events:none;border:1.5px solid #F2D9A4;-webkit-mask:radial-gradient(circle 260px at var(--mx) var(--my),#000,transparent 75%);mask:radial-gradient(circle 260px at var(--mx) var(--my),#000,transparent 75%)}
 .md9 > :not(.md-x){position:relative}
 
+/* « élégant et simple » : le mot, la notice, un lien ; rien d'autre */
+.mda,.mdb,.mdc{outline:0;font-size:16.5px;line-height:1.55}
+.mda .md-et,.mdb .md-et,.mdc .md-et{margin-bottom:12px;font-size:15.5px}
+.mda .md-to,.mdb .md-to,.mdc .md-to{margin-top:4px;font-size:8.5px;opacity:.85}
+.mda .md-x,.mdb .md-x,.mdc .md-x{font-size:20px;opacity:.4}
+/* a · Le verre nu : sans cadre, un seul filet d'or sous le mot */
+.mda{width:380px;padding:30px 36px 28px;border:0;background:rgba(30,22,15,.5)}
+.mda h3{font-size:40px;margin:0 0 16px;padding-bottom:14px;position:relative}
+.mda h3::after{content:"";position:absolute;left:0;bottom:0;width:42px;height:1px;background:#C9A86A}
+.mda .md-et{margin-top:10px}
+/* b · Suspendu au filet : le verre pend du filet de tête, un fil d'or le long de son bord gauche, il descend comme un store */
+.mdb{width:360px;padding:24px 30px 24px 28px;border:0;border-left:.5px solid #C9A86A;background:rgba(30,22,15,.46);box-shadow:none;transform:none;filter:none;clip-path:inset(0 0 100% 0);transition:opacity .2s,clip-path .65s cubic-bezier(.2,.7,.2,1)}
+.mdb.on{clip-path:inset(0 -10px -60px -10px)}
+.mdb h3{font-size:36px;margin:0 0 2px}
+/* c · Le verre clair : plus léger, plus flou, tout au centre */
+.mdc{width:400px;padding:34px 44px 30px;text-align:center;border:.5px solid rgba(239,229,211,.22);background:rgba(60,46,34,.28);-webkit-backdrop-filter:blur(30px) saturate(1.3) brightness(.82);backdrop-filter:blur(30px) saturate(1.3) brightness(.82);box-shadow:0 30px 60px -24px rgba(0,0,0,.5)}
+.mdc h3{font-size:44px;margin:0}
+.md-tr{display:block;width:5px;height:5px;margin:12px auto 10px;background:#C9A86A;border-radius:50%}
+.mdc p{text-align:left;text-align-last:center}
+
 /* 4 · Le cartel : une étiquette de musée à l'horizontale, numérotée dans le lexique, gros filet noir en tête */
 .md4{width:660px;display:grid;grid-template-columns:220px 1fr;gap:0 30px;padding:24px 30px 22px;background:#EFE5D3;border-top:6px solid #26221E;box-shadow:0 22px 44px -16px rgba(20,12,6,.55);transform:translateY(12px)}
 .md4.on{transform:none}
