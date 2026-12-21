@@ -179,19 +179,6 @@
     if (!rkt && RKS.length) { rkt = 1; var sy = function () { var H = innerHeight; RKS.forEach(function (rk) { var r = rk.getBoundingClientRect(); if (r.bottom > -100 && r.top < H + 100) rk.style.setProperty('--sy', Math.max(-1, Math.min(1, (r.top + r.height / 2 - H / 2) / H)).toFixed(3)); }); }; addEventListener('scroll', sy, { passive: true }); sy(); }
   }
 
-  /* La une : variantes de la bande des quatre essais (?hb=2 noms de rubrique en grand, ?hb=3 bande Lin sous le tableau, avec les œuvres) */
-  var HB = (location.search.match(/[?&]hb=([2-6])/) || [])[1] || '', hbt = 0;
-  function bande4() {
-    if (!HB) return; document.documentElement.classList.add('up-hb' + HB);
-    if (HB === '5' && !hbt) { hbt = 1; var n = 0, tour = function () { var x = $('.hr.hr-f .hr-l a', host); if (!x.length) return; x.forEach(function (e, i) { e.classList.toggle('on', i === n % x.length); }); n++; }; tour(); setInterval(tour, 3600); }
-    if (HB !== '3' && HB !== '6') return;
-    var hr = q1('.hr.hr-f', host), l = hr && q1('.hr-l', hr); if (!l) return; var as = $('a', l), sig = as.map(function (a) { var e = q1('.n-rk [href$="' + a.dataset.slug + '"]', host); e = e && (e.closest('.es') || e); var im = e && q1('.im img', e); return a.dataset.slug + (im ? im.getAttribute('src') : ''); }).join('|');
-    var b = q1('.up-b4', host); if (b && b.dataset.s === sig) return; if (b) b.remove(); b = el('div', 'up-b4' + (HB === '6' ? ' fin' : '')); b.dataset.s = sig;
-    as.forEach(function (a) { var e = q1('.n-rk [href$="' + a.dataset.slug + '"]', host); e = e && (e.closest('.es') || e); var im = e && q1('.im img', e), c = el('a'); c.href = '#';
-      c.innerHTML = '<span class="b4-i">' + (im ? '<img alt="" src="' + esc(im.getAttribute('src')) + '">' : '') + '</span><span class="b4-x"><span class="b4-k">' + esc(q1('.hr-lk', a).textContent) + '</span><span class="b4-t">' + esc(q1('.hr-lt', a).textContent) + '</span></span>';
-      c.addEventListener('click', function (ev) { ev.preventDefault(); a.click(); }); b.appendChild(c); });
-    hr.parentNode.insertBefore(b, hr.nextSibling); var hb = q1('.hr-b', hr); if (hb) b.style.setProperty('--b4x', Math.round(hb.getBoundingClientRect().left - hr.getBoundingClientRect().left) + 'px');
-  }
   /* Menu : le tableau de la rubrique (choisi par Laura-Rachel le 20 décembre 2026 ; styles : une-plus.css).
      Plus de panneau posé sur la page : au survol d'une rubrique, la une change de tableau. Chaque rubrique a le sien, la lumière part du bijou,
      la figure sort de l'ombre ; le nom de la rubrique, sa phrase et ses trois essais prennent la place du titre de la une.
@@ -259,7 +246,7 @@
     if (x && x.dataset.l !== L()) { x.dataset.l = L(); x.innerHTML = '<a href="' + LEX + '#encyclopedie">' + esc(u.en) + '</a><a href="' + LEX + '#pierres">' + esc(u.pi) + '</a>'; }
     if (mm) { $('a.tb-xm', mm).forEach(function (a) { a.remove(); }); var ml = q1('.tb-l', mm); [[u.en, '#encyclopedie'], [u.pi, '#pierres']].forEach(function (v) { var a = el('a', 'tb-xm'); a.href = LEX + v[1]; a.textContent = v[0]; mm.insertBefore(a, ml); }); }
   }
-  function tout() { t = 0; savoirs(); if (q1('.pv-ar', host)) return; selection(); vitrine(); bandeau(); separe(); rubriques(); bande4(); }
+  function tout() { t = 0; savoirs(); if (q1('.pv-ar', host)) return; selection(); vitrine(); bandeau(); separe(); rubriques(); }
   new MutationObserver(function () { if (!t) t = requestAnimationFrame(tout); }).observe(host, { childList: true, subtree: true });
   tout();
 })();
