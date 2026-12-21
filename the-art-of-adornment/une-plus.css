@@ -486,4 +486,20 @@ html.up-mnj nav.tb:not(.tj-une) .tj-bg::after{background:linear-gradient(90deg,r
 /* la bande, hors de la une : le tableau sort aussi de l'ombre sous le menu */
 html.up-mnj nav.tb:not(.tj-une) .tj-bg img{--mt:linear-gradient(180deg,transparent 0,#000 110px);object-position:var(--px,50%) var(--pb,34%)}
 
+/* ── Essais du 21 décembre : le grain de pellicule (?gr=1), le travelling (?gr=2), la révélation (?gr=3). Inactifs sans le paramètre. ── */
+html.tj-gr nav.tb .tj-bg .tj-gn{position:absolute;inset:-140px;z-index:1;pointer-events:none;background-repeat:repeat;background-size:256px;opacity:var(--gro,.2);will-change:transform}
+html.tj-gr nav.tb.lc-ouv .tj-bg .tj-gn{animation:tj-grain .84s steps(1) infinite}
+@keyframes tj-grain{0%{transform:translate(0,0)}8.3%{transform:translate(-61px,37px)}16.6%{transform:translate(43px,-89px)}25%{transform:translate(-103px,-22px)}33.3%{transform:translate(71px,64px)}41.6%{transform:translate(-17px,-111px)}50%{transform:translate(98px,13px)}58.3%{transform:translate(-79px,91px)}66.6%{transform:translate(29px,-47px)}75%{transform:translate(-121px,58px)}83.3%{transform:translate(11px,109px)}91.6%{transform:translate(87px,-73px)}}
+/* le travelling : la caméra s'approche du bijou tant que le menu reste ouvert ; la profondeur : le tableau répond à la souris */
+html.tj-gr2 nav.tb .tj-bg img,html.tj-gr3 nav.tb .tj-bg img{transform-origin:var(--jx,60%) var(--jy,45%);translate:calc((1 - var(--mx,.4))*18px) calc((1 - var(--my,.3))*12px);transition:opacity 1s ease,translate 1.3s cubic-bezier(.2,.7,.2,1)}
+html.tj-gr2 nav.tb .tj-bg img.on,html.tj-gr3 nav.tb .tj-bg img.on{transition:opacity .3s ease,translate 1.3s cubic-bezier(.2,.7,.2,1)}
+html.tj-gr2 nav.tb.lc-ouv .tj-bg img.on{animation:tj-avance 44s cubic-bezier(.15,.45,.45,1) both,tj-jour 2.7s cubic-bezier(.4,.05,.3,1) both}
+@keyframes tj-avance{from{transform:scale(1)}to{transform:scale(1.125)}}
+/* la révélation : le tableau monte du noir en camaïeu chaud, puis prend ses couleurs ; le nom de la rubrique fait sa mise au point */
+html.tj-gr3 nav.tb.lc-ouv .tj-bg img.on{animation:tj-avance 44s cubic-bezier(.15,.45,.45,1) both,tj-jour 3.3s cubic-bezier(.4,.05,.3,1) both,tj-revele 3.6s cubic-bezier(.35,.1,.3,1) both}
+@keyframes tj-revele{0%{filter:grayscale(1) sepia(.55) brightness(.62) contrast(1.08)}38%{filter:grayscale(1) sepia(.5) brightness(.9) contrast(1.04)}100%{filter:grayscale(0) sepia(0) brightness(1) contrast(1)}}
+html.tj-gr3 nav.tb .lc-fe .tj-h{animation:tj-net 1.7s cubic-bezier(.2,.6,.2,1) .3s backwards}
+@keyframes tj-net{from{opacity:0;filter:blur(9px);letter-spacing:.03em}to{opacity:1;filter:blur(0);letter-spacing:-.008em}}
+@media (prefers-reduced-motion:reduce){html.tj-gr nav.tb.lc-ouv .tj-bg .tj-gn,html.tj-gr nav.tb .lc-fe .tj-h{animation:none}html.tj-gr nav.tb .tj-bg img{translate:none}}
+
 }/* fin du tableau de la rubrique */

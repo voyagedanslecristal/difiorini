@@ -209,6 +209,32 @@
       clients: { fr: 'Jean-Auguste-Dominique Ingres, La Princesse de Broglie, 1851-1853' + MET, en: 'Jean Auguste Dominique Ingres, The Princesse de Broglie, 1851–53' + MET, it: 'Jean-Auguste-Dominique Ingres, La principessa di Broglie, 1851-1853' + MET, zh: '让-奥古斯特-多米尼克·安格尔，《布罗伊公主》，1851–1853年' + MZ }
     }, TK = { fr: 'Trois essais', en: 'Three essays', it: 'Tre saggi', zh: '三篇文章' };
     var bg = el('div', 'tj-bg'); bg.setAttribute('aria-hidden', 'true'); nav.appendChild(bg);
+    /* essais du 21 décembre : un grain de pellicule sur le tableau (?gr=1), le travelling et la profondeur (?gr=2), l'image qui se révèle (?gr=3) */
+    var GR = +((location.search.match(/[?&]gr=([1-3])/) || [])[1] || 0);
+    if (GR) pellicule();
+    function pellicule() {
+      root.classList.add('tj-gr', 'tj-gr' + GR);
+      var g = el('i', 'tj-gn'), fait = 0; bg.appendChild(g);
+      /* le grain : une petite plaque de points clairs et sombres, tirée au sort une fois, que l'on déplace à chaque image */
+      function semer() {
+        if (fait) return; fait = 1;
+        var d = window.devicePixelRatio || 1, n = 256, c = document.createElement('canvas'), x, im, p, i, v;
+        c.width = c.height = n; x = c.getContext('2d'); im = x.createImageData(n, n); p = im.data;
+        for (i = 0; i < p.length; i += 4) {
+          v = (Math.random() + Math.random() + Math.random() + Math.random() - 2) / 2;
+          if (v > 0) { p[i] = 255; p[i + 1] = 245; p[i + 2] = 230; } else { p[i] = 9; p[i + 1] = 6; p[i + 2] = 4; }
+          p[i + 3] = Math.min(255, Math.abs(v) * 255);
+        }
+        x.putImageData(im, 0, 0);
+        g.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')'; g.style.setProperty('--gro', d >= 1.5 ? '.21' : '.16');   /* sur un écran fin, chaque point couvre deux pixels et s'adoucit : on peut l'appuyer un peu plus */
+      }
+      new MutationObserver(function () { if (nav.classList.contains('lc-ouv')) semer(); }).observe(nav, { attributes: true, attributeFilter: ['class'] });
+      /* la profondeur : le tableau glisse un peu à l'opposé de la souris */
+      if (GR > 1) nav.addEventListener('mousemove', function (ev) {
+        if (!nav.classList.contains('lc-ouv')) return; var r = bg.getBoundingClientRect(); if (!r.width || !r.height) return;
+        bg.style.setProperty('--mx', Math.max(0, Math.min(1, (ev.clientX - r.left) / r.width)).toFixed(3)); bg.style.setProperty('--my', Math.max(0, Math.min(1, (ev.clientY - r.top) / r.height)).toFixed(3));
+      });
+    }
     /* où se pose le tableau : sur la une, il prend la place de l'image jusqu'au bas du tableau de la une ; ailleurs, c'est une bande sous le menu */
     function geo() {
       var hr = q1('.hr.hr-f', host), sur = !!hr && root.classList.contains('ovh') && nav.classList.contains('ov'), h2 = q1('.hd-2', nav), nb = h2 ? h2.getBoundingClientRect().bottom : 60;
