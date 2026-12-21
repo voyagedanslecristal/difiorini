@@ -228,3 +228,66 @@
   .md5{padding:24px 26px 30px}.md5 h3{font-size:48px}
 }
 .mdg .md-hd{flex-direction:column;gap:8px;white-space:nowrap;padding:0}
+
+/* ——— m, q, t : la notice par la seule typographie, sur le verre fumé du 3 (aucun filet ajouté, aucun pictogramme) ———
+   Trois voix seulement : petites capitales Outfit (repères), Garamond italique (le mot, l'étymologie, les renvois), Garamond romain (la notice).
+   Les mesures sont en em : motdef.js règle le corps du verre sur l'échelle de la une (18 px à 1440 px de large). */
+.mty{color:#F4ECDD;font:400 18px/1.58 'EB Garamond',Georgia,serif;background:rgba(32,24,17,.52);-webkit-backdrop-filter:blur(22px) saturate(1.2);backdrop-filter:blur(22px) saturate(1.2);border:0;box-shadow:0 2.2em 4.4em -1.8em rgba(0,0,0,.6);transform:translateY(-.45em);filter:blur(4px);transition:opacity .45s ease,transform .6s cubic-bezier(.2,.7,.2,1),filter .5s ease}
+.mty.on{transform:none;filter:none}
+.mty:focus{outline:0}
+.mty.on .mt-k,.mty.on .mt-w,.mty.on .mt-f,.mty.on .mt-t p,.mty.on .mt-r dt,.mty.on .mt-r dd,.mty.on .mt-l,.mty.on .mt-x{animation:mt-leve .95s calc(.14s + var(--i,0) * .055s) cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes mt-leve{from{opacity:0;transform:translateY(.5em)}}
+.mty > *{transition:opacity .24s ease}
+.mty.mt-ch > *{opacity:0}
+.mty .mt-k{font:500 .556em/1 'Outfit',system-ui,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:#D9BD86}
+.mty .mt-w{font:italic 400 3.7em/1 'EB Garamond',Georgia,serif;letter-spacing:-.012em;color:#FBF4E6;margin:.36em 0 0 -.03em;padding:0;text-shadow:none}
+.mty .mt-f{margin:1.6em 0 0;font:500 .5em/1.5 'Outfit',system-ui,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:rgba(244,236,221,.62)}
+.mty .mt-t{margin-top:1.2em}
+.mty .mt-t p{margin:0 0 .55em;color:rgba(249,243,231,.96);text-wrap:pretty}
+.mty .mt-t p:last-child{margin-bottom:0}
+.mty .mt-t .mt-e{font-style:italic;color:rgba(244,236,221,.7);margin-bottom:.3em}
+.mty .mt-r{display:grid;grid-template-columns:max-content 1fr;gap:.3em 1.1em;align-items:baseline;margin:1.45em 0 0;padding:0}
+.mty .mt-r dt{font:500 .472em/1 'Outfit',system-ui,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:rgba(244,236,221,.55);white-space:nowrap;margin:0;padding:0}
+.mty .mt-r dd{margin:0;padding:0;font:italic 400 .93em/1.4 'EB Garamond',Georgia,serif;color:rgba(244,236,221,.9)}
+.mty .mt-r a{color:inherit;text-decoration:none;transition:color .25s}
+.mty .mt-r a:hover{color:#EBCF98}
+.mty .mt-p{display:flex;justify-content:space-between;align-items:baseline;gap:1.6em;margin-top:1.75em}
+.mty .mt-l{font:500 .528em/1 'Outfit',system-ui,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:#D9BD86;text-decoration:none;transition:color .25s}
+.mty .mt-l:hover{color:#F6E3B8}
+.mty .mt-x{-webkit-appearance:none;appearance:none;border:0!important;background:none!important;box-shadow:none!important;border-radius:0;padding:0;margin:0;min-width:0;width:auto;height:auto;font:500 .5em/1 'Outfit',system-ui,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:rgba(244,236,221,.5)!important;cursor:pointer;transition:color .25s}
+.mty .mt-x:hover,.mty .mt-x:focus-visible{color:#F4ECDD!important;outline:0}
+/* le mot du jour de la ligne de tête, tant que sa notice est ouverte */
+html.mdq-ouv .mjx b,.mjx.mjx-h b{color:#EBCF98}
+.mjx.mjx-h .mjx-k{color:#fff}
+.mjx:hover b{text-decoration:none}
+
+/* m · La notice : sans cadre, suspendue au filet de tête ; son texte tombe sur l'axe de la page (la date, le logo, le titre de la une) */
+.mdm,.mdq{width:26.4em;padding:1.85em 2.45em 2em 2.3em}
+/* tant que ce verre est ouvert, le texte de la une qu'il recouvre en partie (rubrique, titre, chapô) se retire : il ne reste que le tableau */
+html.mdq-m .pv-ct > .hr .hr-t,html.mdq-q .pv-ct > .hr .hr-t{transition:opacity .5s ease}
+html.mdq-pan.mdq-ouv .pv-ct > .hr .hr-t{opacity:0!important}
+/* q · La même dans le cadre d'or du verre fumé (3) */
+.mdq{border:.5px solid rgba(201,168,106,.55);outline:.5px solid rgba(201,168,106,.25);outline-offset:4px}
+
+/* t · À la place du titre : le logo s'efface, une bande du même verre prend sa place, d'un bord à l'autre de la fenêtre,
+   entre le filet de tête et la barre des rubriques ; le mot en grand à gauche, la notice au milieu, les renvois à droite */
+html.mdq-t nav.glass-nav.ov .hd-t .tt{transition:opacity .6s ease .14s}
+html.mdq-bande.mdq-ouv nav.glass-nav.ov .hd-t .tt{opacity:0!important;transition:opacity .36s ease}
+.mdt{display:grid;grid-template-columns:minmax(0,34fr) minmax(0,44fr) minmax(0,22fr);column-gap:3.4em;padding:0 var(--cd,8vw) 0 var(--cx,8vw);box-shadow:none;background:rgba(26,19,13,.44);-webkit-backdrop-filter:blur(30px) saturate(1.35) brightness(.86);backdrop-filter:blur(30px) saturate(1.35) brightness(.86);transform:none;filter:none;clip-path:inset(0 0 100% 0);transition:opacity .26s ease,clip-path .26s step-end}
+.mdt.on{clip-path:inset(0);transition:opacity .3s ease,clip-path .75s cubic-bezier(.2,.7,.2,1)}
+/* les notices les plus longues : la colonne du milieu s'élargit */
+.mdt.mt-lg{grid-template-columns:minmax(0,30fr) minmax(0,49fr) minmax(0,21fr);column-gap:3em}
+.mdt .mt-a{display:flex;flex-direction:column;min-width:0;padding:2.09em 0 1.1em}
+.mdt .mt-k{display:none}
+.mdt .mt-f{order:2;margin-top:0;color:#D9BD86}
+.mdt .mt-w{order:3;margin:auto 0 0 -.03em;font-size:6.6em;line-height:.92}
+.mty .mt-w.mt-2l{line-height:1.02}
+.mdt .mt-w.mt-2l{line-height:.98}
+.mdt .mt-t{align-self:start;margin:0;padding-top:1.65em;font-size:.96em;line-height:1.52}
+.mdt .mt-b{display:flex;flex-direction:column;justify-content:space-between;min-width:0;padding:1.63em 0 1.7em}
+.mdt .mt-r{margin:0}
+.mdt .mt-p{margin-top:1em}
+
+/* téléphone : le verre prend la largeur de l'écran, sous le mot */
+.mty.mt-tel{width:calc(100vw - 24px);padding:1.6em 1.5em 1.7em}
+.mty.mt-tel .mt-w{font-size:3.1em}
