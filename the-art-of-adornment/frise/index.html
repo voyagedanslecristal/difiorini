@@ -1306,6 +1306,12 @@ html.fr5 .zdbp{transform:translate3d(34px,calc(46vh - 22px),0)!important}
 html.fr5 .zdbn{transform:translate3d(calc(100vw - 118px),calc(46vh - 22px),0)!important}
 
 </style>
+<style>
+/* 21 décembre : la scène commence tout en haut du cadre. Une marge héritée de l'ancienne page la décalait de 51 px au début du voyage,
+   et la ligne du bas était coupée tant qu'on n'avait pas avancé */
+html.zon .pg>.cl.zoff{margin-top:0!important;margin-bottom:0!important}
+html.zon .pg>.zw{margin-top:0!important}
+</style>
 <script src="temps.js?v=1300"></script>
 <script>
 /* la frise vit dans la page de la revue : celle-ci mène le défilement, la frise lui renvoie ses propres déplacements */
