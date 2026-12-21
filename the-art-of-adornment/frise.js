@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var B = window.TAOA; if (!B || !B.host || !window.MutationObserver || !window.postMessage) return;
-  var host = B.host, DIR = (window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment') + '/', Q = '?v=1300';
+  var host = B.host, DIR = (window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment') + '/', Q = '?v=1310';
   var SK = { en: 'Skip the timeline', fr: 'Passer la frise', it: 'Salta la linea del tempo', zh: '跳过年表' };
   var UI = { en: ['Timeline', 'Stars: XHIP compilation (extended Hipparcos). Works: The Metropolitan Museum of Art, public domain.'],
     fr: ['La frise', 'Étoiles : compilation XHIP (Hipparcos étendu). Œuvres : The Metropolitan Museum of Art, domaine public.'],
@@ -27,6 +27,19 @@
     var p = box.parentNode; if (!p || !p.offsetWidth) return; var r = p.getBoundingClientRect(), z = r.width / p.offsetWidth, cs = getComputedStyle(p), W = document.documentElement.clientWidth;
     box.style.zoom = Math.abs(z - 1) > .002 ? (1 / z).toFixed(5) : ''; box.style.width = W + 'px'; box.style.marginLeft = -(r.left + parseFloat(cs.paddingLeft) * z).toFixed(2) + 'px';
     box.style.setProperty('--tfx', Math.max(0, r.left + parseFloat(cs.paddingLeft) * z).toFixed(1) + 'px');
+    feuille();
+  }
+  /* 21 décembre : quand la frise est posée sur une feuille de la une (parties.js), son cadre prend exactement la largeur de la feuille :
+     les textes de gauche et de droite, la ligne du bas restent dans la feuille au lieu d'en dépasser. Et la feuille suivante,
+     qui remonte sur le bas de celle-ci, ne recouvre plus la ligne du bas : la frise garde une marge sous elle */
+  var fe = '';
+  function feuille() {
+    if (!box || !fr) return; var f = box.querySelector(':scope > .gp-fe.gp-sec'), l = 0, w = 0;
+    if (f && f.offsetWidth > 240 && f.offsetWidth < box.offsetWidth - 8) { l = f.offsetLeft; w = f.offsetWidth; }
+    if (f && !f._tf && window.ResizeObserver) { f._tf = 1; new ResizeObserver(function () { feuille(); }).observe(f); }
+    var k = l + '|' + w; if (k === fe) return; fe = k;
+    fr.style.marginLeft = w ? l + 'px' : ''; fr.style.width = w ? w + 'px' : '';
+    if (FR === '5') box.style.marginBottom = f ? '44px' : '0';
   }
   function lay() {
     if (!box || !box.parentNode) return; large(); var fh = frameH();
@@ -74,7 +87,7 @@
     if (on !== capOn) { capOn = on; fr.contentWindow.postMessage({ frise: 'cap', on: on }, '*'); }
   }
   var nh = -1;
-  function tick() { if (raf) return; raf = requestAnimationFrame(function () { raf = 0; var n = navH(); if (n !== nh) { nh = n; lay(); } else push(); }); }
+  function tick() { if (raf) return; raf = requestAnimationFrame(function () { raf = 0; var n = navH(); feuille(); if (n !== nh) { nh = n; lay(); } else push(); }); }
   window.addEventListener('message', function (e) {
     var d = e.data; if (!d || !d.frise || !fr || e.source !== fr.contentWindow) return;
     if (d.frise === 'size') { H = +d.h || 0; S = +d.s || 0; Z = !!d.z; ready = true; lastY = -1; capOn = null; lay(); }
@@ -107,7 +120,7 @@
     cr = el('p', 'tf-cr'); box.appendChild(cr);
     sk = el('button', 'tf-sk'); sk.type = 'button'; box.appendChild(sk);
     sk.addEventListener('click', function () { var n = box.nextElementSibling; if (n) window.scrollTo({ top: Math.round(scrollY + n.getBoundingClientRect().top - navH()), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); });
-    var go = function () { if (!fr.src) fr.src = DIR + 'frise/' + Q + (FR ? '&fr=' + FR : ''); };
+    var go = function () { if (!fr.src) fr.src = DIR + 'frise/' + Q + (FR ? '&fr=' + FR : '') + (/[?&]tfr=3/.test(location.search) ? '&ti=3&l=' + L() : ''); };
     if (FR === '3' || FR === '5') fr.style.position = 'relative';
     if (FR === '5') { sk.style.display = 'none'; box.style.marginBottom = '0'; }
     /* le bas de la frise se fond dans la page, sans bord : la suite se devine dessous */
@@ -124,7 +137,7 @@
     if (!ok) { rs[0].parentNode.insertBefore(box, rs[0].nextSibling); lastY = -1; lay(); }
     var l = L(); if (l !== lang) { lang = l; label(); }
   }
-  new MutationObserver(ensure).observe(host, { childList: true, subtree: true });
+  new MutationObserver(function () { ensure(); feuille(); }).observe(host, { childList: true, subtree: true });
   window.addEventListener('scroll', tick, { passive: true });
   window.addEventListener('resize', function () { lay(); });
   ensure();
