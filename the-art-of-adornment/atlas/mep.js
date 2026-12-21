@@ -19,7 +19,7 @@
   function sset(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
   /* ---------- la base validée (séries 1, 2 et 3) ---------- */
-  var BASE = [1, 5, 6, 7, 8, 9, 10, 13, 14, 17, 21, 23, 24, 27, 28, 29, 33, 35, 41, 42, 45, 46, 47, 55, 56, 60, 61, 62, 64, 65, 79, 83, 98, 152, 154, 300, 125, 126, 127, 135, 137, 143, 149, 151, 160, 161, 163, 172, 173, 178, 179, 180, 182, 197];
+  var BASE = [176, 177, 1, 5, 6, 7, 8, 9, 10, 13, 14, 17, 21, 23, 24, 27, 28, 29, 33, 35, 41, 42, 45, 46, 47, 55, 56, 60, 61, 62, 64, 65, 79, 83, 98, 152, 154, 300, 125, 126, 127, 135, 137, 143, 149, 151, 160, 161, 163, 172, 173, 178, 179, 180, 182, 197];
 
   /* ---------- les propositions de la série 6 : [numéro, nom, description, portée]
      portée : p partout · o ordinateur et tablette · w écran large (à partir de 901 px) · l grand écran (à partir de 1100 px) ---------- */
@@ -1249,24 +1249,104 @@
     return false;
   }
 
-  /* — par époques (160) — */
-  var eraEl = null;
+  /* — par époques (160), redessinées le 19 décembre : 302 · les âges et leurs dates, 246 · sur un fil, 248 · les bornes,
+     250 · la phrase de l'époque, 251 · le survol qui éclaire, 252 · d'une époque à l'autre — */
+  var BORN = {
+    fr: ['avant −3000', '−3000 – 476', '476 – 1492', '1492 – 1800', '1800 – 1900', 'depuis 1900'],
+    en: ['before 3000 BC', '3000 BC – 476', '476 – 1492', '1492 – 1800', '1800 – 1900', 'since 1900'],
+    it: ['prima del 3000 a.C.', '3000 a.C. – 476', '476 – 1492', '1492 – 1800', '1800 – 1900', 'dal 1900'],
+    zh: ['公元前3000年以前', '公元前3000年–476年', '476–1492年', '1492–1800年', '1800–1900年', '1900年以来'] };
+  var EYR = ['−3000', '476', '1492', '1800', '1900'];
+  var TODAY = { fr: 'aujourd’hui', en: 'today', it: 'oggi', zh: '今天' };
+  var EARR = { fr: ['Époque précédente', 'Époque suivante'], en: ['Previous period', 'Next period'], it: ['Epoca precedente', 'Epoca successiva'], zh: ['上一时期', '下一时期'] };
+  var EPH = {
+    fr: ['Des coquillages percés de Bizmoune aux perles d’ivoire de Sungir, la parure précède l’écriture de plus de cent mille ans.',
+      'De la tombe de Puabi aux émeraudes du désert égyptien, l’or et les gemmes disent le rang des rois et la faveur des dieux.',
+      'Des couronnes votives de Guarrazar aux autels de Suger, la pierre précieuse se fait lumière divine.',
+      'Les diamants de Golconde gagnent l’Europe, et les cours rivalisent d’éclat autour du Régent et du Sancy.',
+      'Avec les mines d’Afrique australe et les maisons de la rue de la Paix, le diamant devient un marché mondial.',
+      'Entre la perle de culture et le diamant de laboratoire, le siècle redessine la valeur des pierres.'],
+    en: ['From the pierced shells of Bizmoune to the ivory beads of Sungir, adornment comes more than a hundred thousand years before writing.',
+      'From the tomb of Puabi to the emeralds of the Egyptian desert, gold and gems speak of royal rank and divine favour.',
+      'From the votive crowns of Guarrazar to Suger’s altars, the precious stone becomes divine light.',
+      'The diamonds of Golconda reach Europe, and the courts vie in brilliance around the Regent and the Sancy.',
+      'With the mines of southern Africa and the houses of the rue de la Paix, the diamond becomes a world market.',
+      'Between the cultured pearl and the laboratory diamond, the century redraws the value of stones.'],
+    it: ['Dalle conchiglie forate di Bizmoune alle perle d’avorio di Sungir, l’ornamento precede la scrittura di oltre centomila anni.',
+      'Dalla tomba di Puabi agli smeraldi del deserto egiziano, l’oro e le gemme dicono il rango dei re e il favore degli dèi.',
+      'Dalle corone votive di Guarrazar agli altari di Suger, la pietra preziosa si fa luce divina.',
+      'I diamanti di Golconda raggiungono l’Europa, e le corti gareggiano in splendore attorno al Reggente e al Sancy.',
+      'Con le miniere dell’Africa australe e le maison di rue de la Paix, il diamante diventa un mercato mondiale.',
+      'Tra la perla coltivata e il diamante di laboratorio, il secolo ridisegna il valore delle pietre.'],
+    zh: ['从比兹穆恩的穿孔贝壳到松吉尔的象牙珠，装饰比文字早了十万多年。',
+      '从普阿比之墓到埃及沙漠的祖母绿，黄金与宝石诉说着王者的地位与神的眷顾。',
+      '从瓜拉萨尔的还愿王冠到絮热的祭坛，宝石化作神圣之光。',
+      '戈尔康达的钻石来到欧洲，各国宫廷围绕摄政王钻石与桑西钻石竞相争辉。',
+      '随着南部非洲的矿山与和平街的珠宝之家，钻石成为世界性的市场。',
+      '从养殖珍珠到实验室钻石，这个世纪重新定义了宝石的价值。'] };
+  var eraEl = null, eraPh = null, eraHov = -1;
+  var ARL = '<svg viewBox="0 0 30 10" width="30" height="10" aria-hidden="true"><path d="M30 5H1M6 1L1 5l5 4" fill="none" stroke="currentColor" stroke-width="1"/></svg>';
+  var ARR = '<svg viewBox="0 0 30 10" width="30" height="10" aria-hidden="true"><path d="M0 5h29M24 1l5 4-5 4" fill="none" stroke="currentColor" stroke-width="1"/></svg>';
+  function eraFirst(k) { var o = chrono().filter(function (i) { return eraOf(yearOf(i)) === k; }); return o.length ? o[0] : -1; }
+  function eraSet(k, go) {
+    eraSel = k; era7(); rule7();
+    if (go && k >= 0 && window.__go) { var f = eraFirst(k); if (f >= 0) window.__go(f); }
+    var pb = eraEl && eraEl.querySelector('.en[aria-pressed="true"]'), w = eraEl && eraEl.querySelector('.ew');
+    if (pb && w && w.scrollWidth > w.clientWidth + 2) { try { w.scrollTo({ left: pb.offsetLeft - (w.clientWidth - pb.offsetWidth) / 2, behavior: 'smooth' }); } catch (e) {} }
+  }
+  function eraPins() {
+    var r = atR(), k = eraHov >= 0 ? eraHov : eraSel; if (!r) return;
+    each(r.querySelectorAll('#pins .pin'), function (p, i) { var out = k >= 0 && eraOf(yearOf(i)) !== k; if (out && !p.dataset.eo) p.dataset.eo = '1'; else if (!out && p.dataset.eo) delete p.dataset.eo; });
+  }
   function era7() {
     var tg = host.querySelector('.tg'), r = atR(), on = isOn(160) && cmp !== 2 && !isArt();
-    if (!on) { if (eraEl && eraEl.parentNode) eraEl.parentNode.removeChild(eraEl); eraEl = null; if (eraSel >= 0) { eraSel = -1; } if (r) each(r.querySelectorAll('.pin[data-eo]'), function (p) { delete p.dataset.eo; }); return; }
+    if (!on) { [eraEl, eraPh].forEach(function (x) { if (x && x.parentNode) x.parentNode.removeChild(x); }); eraEl = eraPh = null; if (eraSel >= 0) { eraSel = -1; } if (r) each(r.querySelectorAll('.pin[data-eo]'), function (p) { delete p.dataset.eo; }); return; }
     if (!tg) return; var lg = L4(), sig = lg + '|' + eraSel;
-    if (!eraEl || eraEl.dataset.sig !== sig) {
-      if (!eraEl) { eraEl = el('nav', 'mp-era'); eraEl.setAttribute('aria-label', ALLE[lg]); eraEl.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; var k = +b.dataset.e; eraSel = eraSel === k || k < 0 ? -1 : k; era7(); var pb = eraEl && eraEl.querySelector('[aria-pressed="true"]'); if (pb && eraEl.scrollWidth > eraEl.clientWidth + 2) { try { eraEl.scrollTo({ left: pb.offsetLeft - (eraEl.clientWidth - pb.offsetWidth) / 2, behavior: 'smooth' }); } catch (e2) {} } if (eraSel >= 0) { var ord = chrono().filter(function (i) { return eraOf(yearOf(i)) === eraSel; }); if (ord.length && window.__go) window.__go(ord[0]); } }); }
-      eraEl.dataset.sig = sig; var h = '<button type="button" data-e="-1"' + (eraSel < 0 ? ' aria-pressed="true"' : '') + '>' + ALLE[lg] + '</button>';
-      ERAS.forEach(function (e, k) { h += '<button type="button" data-e="' + k + '"' + (eraSel === k ? ' aria-pressed="true"' : '') + '>' + e.n[lg] + '</button>'; });
-      eraEl.innerHTML = h;
+    if (!eraEl) {
+      eraEl = el('nav', 'mp-era v19');
+      eraEl.addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (!b) return;
+        if (b.dataset.n) { var d = +b.dataset.n, k = eraSel < 0 ? (d > 0 ? 0 : 5) : (eraSel + d + 6) % 6; eraSet(k, true); return; }
+        var k2 = +b.dataset.e; eraSet(eraSel === k2 || k2 < 0 ? -1 : k2, eraSel !== k2 && k2 >= 0);
+      });
+      eraEl.addEventListener('pointerover', function (e) { var b = e.target.closest('.en'); var k = b ? +b.dataset.e : -1; if (k !== eraHov) { eraHov = k; eraPins(); } });
+      eraEl.addEventListener('pointerleave', function () { eraHov = -1; eraPins(); });
+    }
+    if (eraEl.dataset.sig !== sig) {
+      eraEl.dataset.sig = sig; eraEl.setAttribute('aria-label', ALLE[lg]); eraEl.classList.toggle('sel', eraSel >= 0);
+      var h = '<button type="button" class="ea" data-n="-1" aria-label="' + EARR[lg][0] + '">' + ARL + '</button><div class="ew">';
+      ERAS.forEach(function (e, k) {
+        h += '<button type="button" class="en" data-e="' + k + '"' + (eraSel === k ? ' aria-pressed="true"' : '') + '><span class="nm">' + e.n[lg] + '</span><span class="bn">' + BORN[lg][k] + '</span></button>';
+        if (k < 5) h += '<span class="yr" aria-hidden="true">' + EYR[k] + '</span>';
+      });
+      eraEl.innerHTML = h + '</div><button type="button" class="ea" data-n="1" aria-label="' + EARR[lg][1] + '">' + ARR + '</button>';
+      if (!eraPh) { eraPh = el('p', 'mp-erp'); eraPh.addEventListener('click', function (e) { if (e.target.closest('button')) eraSet(-1, false); }); }
+      eraPh.innerHTML = ''; eraPh.classList.toggle('on', eraSel >= 0);
+      if (eraSel >= 0) { eraPh.appendChild(el('span', '', EPH[lg][eraSel])); var ab = el('button', '', ALLE[lg]); ab.type = 'button'; eraPh.appendChild(ab); }
     }
     var cap = tg.querySelector('.pv-cap'); if (eraEl.parentNode !== tg) tg.insertBefore(eraEl, cap ? cap.nextSibling : tg.firstChild);
-    if (r) each(r.querySelectorAll('#pins .pin'), function (p, i) { var out = eraSel >= 0 && eraOf(yearOf(i)) !== eraSel; if (out && !p.dataset.eo) p.dataset.eo = '1'; else if (!out && p.dataset.eo) delete p.dataset.eo; });
+    if (eraPh.parentNode !== tg || eraPh.previousSibling !== eraEl) tg.insertBefore(eraPh, eraEl.nextSibling);
+    eraPins();
   }
 
-  /* — la règle du temps (161) — */
+  /* — la règle du temps (161), 310 · l'échelle gravée, 264 · l'époque en écho, 272 · le voyage dans le temps — */
   var rulEl = null, rulK = '';
+  var VOY = { fr: ['Voyager dans le temps', 'Arrêter le voyage'], en: ['Travel through time', 'Stop the journey'], it: ['Viaggio nel tempo', 'Ferma il viaggio'], zh: ['穿越时间', '停止'] };
+  var voyT = 0;
+  function voyStop() { if (!voyT) return; clearInterval(voyT); voyT = 0; rulK = ''; rule7(); }
+  function voyStep() {
+    var r = atR(); if (!r || !window.__go) { voyStop(); return; }
+    var ord = chrono().filter(function (i) { return eraSel < 0 || eraOf(yearOf(i)) === eraSel; }); if (!ord.length) { voyStop(); return; }
+    var pos = ord.indexOf(atlasIdx(r)); window.__go(ord[(pos + 1) % ord.length]);
+  }
+  function voyStart() {
+    if (voyT) return; var r = atR(); if (!r) return;
+    var ord = chrono().filter(function (i) { return eraSel < 0 || eraOf(yearOf(i)) === eraSel; });
+    if (ord.length && window.__go) window.__go(ord[0]);                       /* du plus ancien au plus récent */
+    voyT = setInterval(voyStep, 4200); rulK = ''; rule7();
+  }
+  /* un clic ailleurs arrête le voyage */
+  document.addEventListener('pointerdown', function (e) { if (!voyT) return; var pa = e.composedPath ? e.composedPath() : [e.target]; for (var i = 0; i < pa.length; i++) if (pa[i].classList && pa[i].classList.contains('mp-voy')) return; voyStop(); }, true);
   function rx(y) {                                                   /* position sur la règle : six époques de même largeur */
     var e = eraOf(y), E = ERAS[e], u;
     if (e === 0) u = 1 - (Math.log(Math.max(3001, -y)) - Math.log(3001)) / (Math.log(3e7) - Math.log(3001));
@@ -1276,20 +1356,22 @@
   }
   function rule7() {
     var tg = host.querySelector('.tg'), on = isOn(161) && cmp !== 2 && !isArt() && window.PL;
-    if (!on) { if (rulEl && rulEl.parentNode) rulEl.parentNode.removeChild(rulEl); rulEl = null; rulK = ''; return; }
-    if (!tg) return; var lg = L4(), PLs = window.PL, k = lg + '|' + PLs.length;
+    if (!on) { if (rulEl && rulEl.parentNode) rulEl.parentNode.removeChild(rulEl); rulEl = null; rulK = ''; voyStop(); return; }
+    if (!tg) return; var lg = L4(), PLs = window.PL, k = lg + '|' + PLs.length + '|' + eraSel + '|' + (voyT ? 1 : 0);
     if (!rulEl) {
-      rulEl = el('div', 'mp-rule'); rulEl.setAttribute('aria-hidden', 'true');
-      rulEl.addEventListener('pointermove', function (e) { ruleHover(e, false); });
+      rulEl = el('div', 'mp-rule v19');
+      rulEl.addEventListener('pointermove', function (e) { if (e.target.closest('.mp-voy')) return; ruleHover(e, false); });
       rulEl.addEventListener('pointerleave', function () { ruleHover(null); });
-      rulEl.addEventListener('click', function (e) { ruleHover(e, true); });
+      rulEl.addEventListener('click', function (e) { if (e.target.closest('.mp-voy')) { if (voyT) voyStop(); else voyStart(); return; } ruleHover(e, true); });
     }
     if (rulEl.parentNode !== tg) tg.appendChild(rulEl);
     if (rulK !== k) {
-      rulK = k; var h = '<div class="mp-rl"><i class="base"></i>';
-      ERAS.forEach(function (e, n) { h += '<span class="er" style="left:' + (n / 6 * 100).toFixed(3) + '%;width:' + (100 / 6).toFixed(3) + '%"><b>' + e.n[lg] + '</b></span>'; });
+      rulK = k; var h = '<button type="button" class="mp-voy' + (voyT ? ' on' : '') + '"><i></i>' + VOY[lg][voyT ? 1 : 0] + '</button><div class="mp-rl">';
+      ERAS.forEach(function (e, n) { h += '<span class="er' + (n % 2 ? ' w' : ' k') + (eraSel >= 0 ? (n === eraSel ? ' sel' : ' dim') : '') + '" style="left:' + (n / 6 * 100).toFixed(3) + '%;width:' + (100 / 6).toFixed(3) + '%"><b>' + e.n[lg] + '</b></span>'; });
+      EYR.forEach(function (y, n) { h += '<em class="yb" style="left:' + ((n + 1) / 6 * 100).toFixed(3) + '%">' + y + '</em>'; });
+      h += '<em class="yb end" style="left:100%">' + TODAY[lg] + '</em>';
       for (var i = 0; i < PLs.length; i++) h += '<i class="tk" data-i="' + i + '" style="left:' + (rx(yearOf(i)) * 100).toFixed(3) + '%"></i>';
-      h += '<i class="cur"></i><i class="hov"></i><em class="tip"></em></div>'; rulEl.innerHTML = h;
+      h += '<i class="cur"><svg viewBox="0 0 10 16" width="10" height="16" aria-hidden="true"><path d="M5 0v14M1 9.5L5 15l4-5.5" fill="none" stroke="currentColor" stroke-width="1.1"/></svg></i><i class="hov"></i><em class="tip"></em></div>'; rulEl.innerHTML = h;
     }
     var r = atR(), cur = r ? atlasIdx(r) : -1, c = rulEl.querySelector('.cur'); if (c && cur >= 0) c.style.left = (rx(yearOf(cur)) * 100).toFixed(3) + '%';
     each(rulEl.querySelectorAll('.tk'), function (t) { var i = +t.dataset.i, out = eraSel >= 0 && eraOf(yearOf(i)) !== eraSel; t.classList.toggle('dim', out); t.classList.toggle('on', i === cur); });
