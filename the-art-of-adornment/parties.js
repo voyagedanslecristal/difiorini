@@ -378,7 +378,7 @@
     });
     CQ.forEach(function (c, i) { var e = c.els[0];
       var f = e.querySelector(':scope > .gp-fe'); if (!f) { f = document.createElement('div'); f.className = 'gp-fe'; f.setAttribute('aria-hidden', 'true'); f.innerHTML = '<i class="gp-om"></i>'; e.insertBefore(f, e.firstChild); }
-      c.f = f; f.classList.toggle('gp-sec', !!c.sec); if (c.sec) f.dataset.s = String(CQ.filter(function (x, j) { return x.sec && j <= i; }).length % 2); });
+      c.f = f; f.classList.toggle('gp-sec', !!c.sec); f.classList.toggle('gp-cl', !!c.sec && e.matches('.tf,.tg-at')); if (c.sec) f.dataset.s = String(CQ.filter(function (x, j) { return x.sec && j <= i; }).length % 2); });
     poseCalques();
   }
   function poseCalques() {

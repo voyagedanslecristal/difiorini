@@ -187,3 +187,19 @@ html.gp-cq8 .gp-fe.gp-sec{filter:url(#gp-frange);border-radius:0}
 html.gp-cq9 .gp-fe.gp-sec{transform-origin:50% 0;rotate:calc((1 - var(--gp-a,1))*1.1deg*var(--gp-s,1))}
 html.gp-cq9 .gp-fe.gp-sec[data-s="1"]{--gp-s:-1}
 
+/* ───────── 21 décembre, après la mise en ligne : des calques plus fins, sans bord blanc ; la frise et le globe gardent une teinte claire ───────── */
+/* les grandes parties : plus de liseré blanc, un simple filet très fin et une ombre courte */
+html.gp-cq7 .gp-fe:not(.gp-sec){background:rgba(240,232,216,.46);box-shadow:inset 0 1px 0 rgba(96,72,38,.13)}
+html.gp-cq7 .gp-fe:not(.gp-sec)::before{opacity:.32}
+html.gp-cq7 .gp-om{height:calc(6px + (1 - var(--gp-a,0))*46px);
+  background:linear-gradient(to bottom,rgba(70,46,16,0),rgba(70,46,16,calc(.02 + var(--gp-a,0)*.025)) 60%,rgba(70,46,16,calc(.04 + var(--gp-a,0)*.05)))}
+/* les feuilles posées : plus de liseré clair, un bord fin, une ombre plus légère */
+html.gp-cq7 .gp-fe.gp-sec{border-radius:1px;
+  box-shadow:inset 0 0 0 1px rgba(96,72,38,.1),
+    0 calc(4px + (1 - var(--gp-a,1))*30px) calc(14px + (1 - var(--gp-a,1))*60px) calc(-8px + (1 - var(--gp-a,1))*6px) rgba(70,46,16,calc(.22 - (1 - var(--gp-a,1))*.1))}
+html.gp-cq7 .gp-fe.gp-sec::before{opacity:.7}
+html.gp-cq7 .gp-fe.gp-sec::after{background-image:linear-gradient(112deg,rgba(255,250,236,0) 42%,rgba(255,250,236,.22) 50%,rgba(255,250,236,0) 58%)}
+/* la frise et le globe : une feuille claire, à peine plus lumineuse que le Lin, pour ne rien ôter à ce qu'on y regarde */
+html.gp-cq7 .gp-fe.gp-sec.gp-cl{background:linear-gradient(178deg,rgba(244,237,223,.9),rgba(241,233,217,.9))}
+html.gp-cq7 .gp-fe.gp-sec.gp-cl::before{opacity:.28}
+
