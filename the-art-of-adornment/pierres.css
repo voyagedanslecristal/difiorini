@@ -1,83 +1,68 @@
-/* Le lexique des pierres après Gemmes (pierres.js) : l'échelle de dureté par défaut, choisie le 21 décembre 2026 ; autres propositions ?lp=1, 3, 4. */
+/* Le lexique des pierres après Gemmes (pierres.js) : propositions ?lp=5 le rang des treize, 6 le défilé, 7 l'œuvre en regard. Inactif sans le paramètre. */
 html.lp .up-rg.lp-rg{display:block;overflow:visible;padding:0}
 /* la feuille suivante (les calques) recouvre le bas du bandeau : on lui laisse cette marge */
 html.lp .up-pi{padding-bottom:44px}
-html.lp .lp-im{display:block;width:100%;height:auto;pointer-events:none}
+html.lp .lp-im{display:block;width:100%;height:auto;pointer-events:none;filter:drop-shadow(0 10px 9px rgba(70,48,18,.26)) drop-shadow(0 2px 2px rgba(70,48,18,.22))}
 html.lp .up-rg.lp-rg a{color:#26221E;text-decoration:none;min-width:0}
-html.lp .up-rg.lp-rg span{font:inherit;letter-spacing:normal;text-transform:none;color:inherit;white-space:normal}
+html.lp .up-rg.lp-rg span,html.lp .up-rg.lp-rg small{font:inherit;letter-spacing:normal;text-transform:none;color:inherit;white-space:normal}
+html.lp .up-rg.lp-rg em{font:italic 400 16px/1.3 'EB Garamond',serif;color:#3A332C}
+html.lp .up-rg.lp-rg small{display:block;margin-top:5px;font:400 9.5px/1.3 Outfit,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#8A7D6C}
 
-/* 1 · la planche : les pierres posées sur le papier, nom en italique, dureté en chiffre */
-html.lp-1 .lp-rg{display:grid!important;grid-template-columns:repeat(13,minmax(0,1fr));column-gap:12px;align-items:end}
-html.lp-1 .lp-rg a{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
-html.lp-1 .lp-s{display:block;width:118%;margin:-12px 0 -4px;transition:translate .7s cubic-bezier(.2,.7,.2,1)}
-html.lp-1 .lp-rg a:hover .lp-s{translate:0 -6px}
-html.lp-1 .lp-rg b{font:italic 400 14.5px/1.15 'EB Garamond',serif;color:#26221E;white-space:nowrap}
-html.lp-1 .lp-rg small{font:400 11px/1 'Libre Caslon Text',serif;color:#8A7D6C;letter-spacing:.04em;margin-top:3px}
-html.lp-1 .lp-rg a:hover b{color:#A12C1C}
+/* 5 · le rang des treize */
+html.lp-5 .lp-rang .lp-im{width:auto;height:auto;max-width:100%;max-height:190px}
+html.lp-5 .lp-rang{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));align-items:end;column-gap:10px;padding-top:0}
+html.lp-5 .lp-rang a{flex:0 1 auto;display:flex;flex-direction:column;align-items:center;gap:16px;transition:opacity .45s}
+html.lp-5 .up-rg.lp-rg .lp-f{height:190px;width:100%;display:flex;align-items:flex-end;justify-content:center;transition:translate .7s cubic-bezier(.2,.7,.2,1),scale .7s cubic-bezier(.2,.7,.2,1);transform-origin:50% 100%}
+html.lp-5 .lp-rang a:hover .lp-f{translate:0 -6px;scale:1.08}
+html.lp-5 .lp-rang:hover a:not(:hover){opacity:.42}
+html.lp-5 .lp-rang b{font:400 9px/1.2 Outfit,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#26221E;white-space:nowrap}
+html.lp-5 .lp-rang a:hover b{color:#A12C1C}
+html.lp-5 .lp-ct{position:relative;height:44px;margin:16px 0 -30px;text-align:center}
+html.lp-5 .up-rg.lp-rg .lp-ct>span{position:absolute;left:0;right:0;top:0;opacity:0;transition:opacity .4s}
+html.lp-5 .up-rg.lp-rg .lp-ct>span.on{opacity:1}
 
-/* 2 · l'échelle de dureté : une règle graduée de 10 à 2, chaque pierre sur sa dureté */
-html.lp-2 .lp-ech{position:relative;height:206px;margin:0 34px 0 34px}
-html.lp-2 .lp-gr{position:absolute;bottom:64px;display:flex;flex-direction:column-reverse;align-items:center;translate:-50% 0}
-html.lp-2 .lp-gr a{position:relative;display:block;width:66px;margin:-26px 0 0}html.lp-2 .lp-gr a:last-child{margin-top:0}
-html.lp-2 .up-rg.lp-rg .lp-gr b{position:absolute;left:100%;top:50%;translate:-4px -50%;z-index:3;font:italic 400 15px/1 'EB Garamond',serif;white-space:nowrap;opacity:0;transition:opacity .35s}
-html.lp-2 .lp-gr a:hover b{opacity:1;color:#A12C1C}
-html.lp-2 .lp-gr a .lp-im{transition:translate .6s cubic-bezier(.2,.7,.2,1)}
-html.lp-2 .lp-gr a:hover .lp-im{translate:0 -6px}
-html.lp-2 .lp-rl{position:absolute;left:0;right:0;bottom:56px;height:0;border-top:1px solid rgba(38,34,30,.6)}
-html.lp-2 .lp-rl i{position:absolute;top:0;width:0;height:9px;border-left:1px solid rgba(38,34,30,.6)}
-html.lp-2 .lp-rl i.lp-mi{height:5px;border-left-color:rgba(38,34,30,.35)}
-html.lp-2 .lp-rl em{position:absolute;top:13px;left:0;translate:-50% 0;font:400 20px/1 'Libre Caslon Display',serif;font-style:normal;color:#26221E}
-html.lp-2 .up-rg.lp-rg .lp-lg span{font:400 9.5px/1 Outfit,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8A7D6C}
-html.lp-2 .lp-lg{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;font:400 9.5px/1 Outfit,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8A7D6C}
-html.lp-2 .lp-lg span:first-child{order:2}
-html.lp-2 .lp-lg span:nth-child(2){order:1}html.lp-2 .lp-lg span:nth-child(3){order:3}
+/* 6 · le défilé */
+html.lp-6 .up-rg.lp-rg{margin:0 calc(50% - 50vw);overflow:hidden}
+html.lp-6 .lp-def{padding:0 0 34px}
+html.lp-6 .lp-bd{display:flex;width:max-content;align-items:center;animation:lp-gl 110s linear infinite}
+html.lp-6 .lp-def:hover .lp-bd{animation-play-state:paused}
+@keyframes lp-gl{to{transform:translateX(-50%)}}
+html.lp-6 .up-rg.lp-rg .lp-bd a{position:relative;display:flex;flex-direction:row;align-items:center;gap:0;height:230px;padding:0 64px 0 0}
+html.lp-6 .lp-bd b{font:400 168px/1 'Libre Caslon Display',serif;color:#CDB58C;letter-spacing:-.01em;white-space:nowrap;text-transform:uppercase}
+html.lp-6 .up-rg.lp-rg .lp-bd .lp-f{display:flex;align-items:center;height:220px;margin-left:-46px;flex:0 0 auto}
+html.lp-6 .lp-bd .lp-im{width:auto;height:auto;max-height:214px;max-width:290px}
+html.lp-6 .up-rg.lp-rg .lp-bd i{position:absolute;left:6px;bottom:-30px;font-style:normal;opacity:0;transition:opacity .4s;white-space:nowrap}
+html.lp-6 .up-rg.lp-rg .lp-bd i small{display:inline;margin-left:12px}
+html.lp-6 .lp-bd a:hover i{opacity:1}
+html.lp-6 .lp-bd a:hover b{color:#BFA273}
 
-/* 3 · l'index : les noms en capitales de titre, chacun précédé de sa pierre ; au survol, sa ligne de notice */
-html.lp-3 .lp-ix{margin:0;font:400 34px/1.45 'Libre Caslon Display',serif;word-spacing:.35em;color:#26221E;text-align:justify;text-align-last:justify;text-wrap:pretty}
-html.lp-3 .lp-ix a{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;transition:color .3s}
-html.lp-3 .lp-ix .lp-im{width:64px;margin:-18px -8px -12px -10px;transition:scale .5s cubic-bezier(.2,.7,.2,1)}
-html.lp-3 .lp-ix b{font-weight:400}
-html.lp-3 .lp-ix a.on b{color:#A12C1C}
-html.lp-3 .lp-ix a.on .lp-im{scale:1.18}
-html.lp-3 .lp-rg .lp-pt{display:none}
-html.lp-3 .lp-dt{position:relative;height:28px;margin-top:14px;border-top:.5px solid rgba(38,34,30,.28);padding-top:12px}
-html.lp-3 .lp-rg .lp-dt span{position:absolute;left:0;right:0;font:400 17px/1.35 'EB Garamond',serif;color:#3A332C;white-space:nowrap;opacity:0;transition:opacity .4s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-html.lp-3 .lp-dt span em{font-style:italic;color:#62584E}
-html.lp-3 .lp-dt span.on{opacity:1}
-
-/* 4 · la pierre en vedette : une grande pierre, sa notice, et la liste des treize comme une table des matières */
-html.lp-4 .lp-ve{display:grid;grid-template-columns:240px minmax(0,1fr) 440px;gap:0 44px;align-items:center;height:230px}
-html.lp-4 .lp-sc{position:relative;height:230px}
-html.lp-4 .lp-sc figure{position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;opacity:0;scale:.94;transition:opacity .9s,scale 1.2s cubic-bezier(.2,.7,.2,1)}
-html.lp-4 .lp-sc figure.on{opacity:1;scale:1}
-html.lp-4 .lp-sc .lp-im{width:260px;max-width:none}
-html.lp-4 .lp-tx{position:relative;height:200px}
-html.lp-4 .lp-tx>div{position:absolute;inset:0;opacity:0;transition:opacity .6s;pointer-events:none}
-html.lp-4 .lp-tx>div.on{opacity:1;pointer-events:auto}
-html.lp-4 .lp-tx b{display:block;font:400 52px/1 'Libre Caslon Display',serif;color:#26221E}
-html.lp-4 .lp-tx em{display:block;margin:10px 0 10px;font:400 10px/1.2 Outfit,sans-serif;letter-spacing:.2em;text-transform:uppercase;font-style:normal;color:#8A7D6C}
-html.lp-4 .lp-tx p{margin:0 0 12px;font:400 16.5px/1.4 'EB Garamond',serif;color:#3A332C;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-html.lp-4 .up-rg.lp-rg .lp-tx a{display:inline-block;font:400 10.5px/1 Outfit,sans-serif;letter-spacing:.2em;text-transform:uppercase}
-html.lp-4 .lp-tx a:hover{color:#A12C1C}
-html.lp-4 .lp-li{list-style:none;margin:0;padding:0 0 0 28px;columns:3;column-gap:22px;border-left:.5px solid rgba(38,34,30,.28)}
-html.lp-4 .lp-li li{break-inside:avoid}
-html.lp-4 .up-rg.lp-rg .lp-li a{display:flex;flex-direction:row;gap:8px;align-items:baseline;padding:4px 0;font:italic 400 16px/1.25 'EB Garamond',serif;white-space:nowrap;transition:color .3s}
-html.lp-4 .up-rg.lp-rg .lp-li a span{flex:0 0 auto;order:2;font:400 10.5px/1 'Libre Caslon Text',serif;color:#A89A85}
-html.lp-4 .up-rg.lp-rg .lp-li a.on{color:#A12C1C}
+/* 7 · l'œuvre en regard */
+html.lp-7 .lp-reg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 56px;align-items:center;height:270px}
+html.lp-7 .lp-sc{position:relative;height:270px}
+html.lp-7 .lp-sc figure{position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;opacity:0;scale:.95;transition:opacity .9s,scale 1.3s cubic-bezier(.2,.7,.2,1)}
+html.lp-7 .lp-sc figure.on{opacity:1;scale:1}
+html.lp-7 .lp-sc .lp-im{width:auto;height:auto;max-height:262px;max-width:100%}
+html.lp-7 .lp-tx{position:relative;height:230px}
+html.lp-7 .lp-tx>div{position:absolute;inset:0;opacity:0;transition:opacity .6s}
+html.lp-7 .lp-tx>div.on{opacity:1}
+html.lp-7 .lp-tx b{display:block;font:400 84px/1 'Libre Caslon Display',serif;color:#26221E;letter-spacing:-.005em}
+html.lp-7 .lp-tx p{margin:14px 0 16px;font:400 18px/1.42 'EB Garamond',serif;color:#3A332C;max-width:52ch;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+html.lp-7 .up-rg.lp-rg .lp-ca{display:block}
+html.lp-7 .lp-nm{margin:18px 0 0;padding-top:14px;border-top:.5px solid rgba(38,34,30,.28);display:flex;justify-content:space-between;gap:8px}
+html.lp-7 .up-rg.lp-rg .lp-nm a{font:400 9.5px/1.2 Outfit,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8A7D6C;white-space:nowrap;transition:color .3s}
+html.lp-7 .up-rg.lp-rg .lp-nm a.on{color:#A12C1C}
 
 @media (max-width:760px){
-  html.lp-1 .lp-rg{display:flex!important;overflow-x:auto;gap:4px;scrollbar-width:none}
-  html.lp-1 .lp-rg a{flex:0 0 84px}
-  html.lp-2 .up-rg.lp-rg{overflow-x:auto;scrollbar-width:none;margin:0 -24px;padding:0 24px}
-  html.lp-2 .up-rg.lp-rg::-webkit-scrollbar{display:none}
-  html.lp-2 .lp-ech{width:600px;margin:0 12px;height:190px}
   html.lp .up-pi{padding-bottom:64px}
-  html.lp-2 .lp-gr a{width:54px;margin-top:-22px}
-  html.lp-3 .lp-ix{font-size:24px;text-align:left;text-align-last:left}
-  html.lp-3 .lp-ix .lp-im{width:38px}
-  html.lp-3 .lp-dt span{white-space:normal}html.lp-3 .lp-dt{height:70px}
-  html.lp-4 .lp-ve{grid-template-columns:1fr;gap:10px}
-  html.lp-4 .lp-sc{height:200px}html.lp-4 .lp-sc .lp-im{width:260px}
-  html.lp-4 .lp-tx{height:auto;min-height:210px}html.lp-4 .lp-tx b{font-size:44px}
-  html.lp-4 .lp-li{border-left:0;padding-left:0}
+  html.lp-5 .up-rg.lp-rg{overflow-x:auto;scrollbar-width:none;margin:0 -24px;padding:0 24px}
+  html.lp-5 .lp-rang{display:flex;width:max-content;gap:26px}
+  html.lp-5 .up-rg.lp-rg .lp-f{height:120px;width:auto}
+  html.lp-5 .lp-rang .lp-im{max-height:120px;max-width:none}
+  html.lp-5 .lp-ct{display:none}
+  html.lp-6 .lp-bd b{font-size:110px}html.lp-6 .lp-bd a{height:170px;padding-right:44px}
+  html.lp-6 .up-rg.lp-rg .lp-bd .lp-f,html.lp-6 .lp-bd .lp-im{height:150px}html.lp-6 .up-rg.lp-rg .lp-bd .lp-f{margin-left:-50px}
+  html.lp-7 .lp-reg{grid-template-columns:1fr;height:auto;gap:8px}
+  html.lp-7 .lp-sc{height:220px}html.lp-7 .lp-sc .lp-im{max-height:210px}
+  html.lp-7 .lp-tx{height:250px}html.lp-7 .lp-tx b{font-size:52px}
+  html.lp-7 .lp-nm{flex-wrap:wrap;justify-content:flex-start;gap:8px 16px}
 }
