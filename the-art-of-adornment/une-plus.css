@@ -487,3 +487,72 @@ html.up-mnj nav.tb:not(.tj-une) .tj-bg::after{background:linear-gradient(90deg,r
 html.up-mnj nav.tb:not(.tj-une) .tj-bg img{--mt:linear-gradient(180deg,transparent 0,#000 110px);object-position:var(--px,50%) var(--pb,34%)}
 
 }/* fin du tableau de la rubrique */
+
+@property --lx{syntax:'<percentage>';inherits:true;initial-value:50%}
+@property --lo{syntax:'<number>';inherits:true;initial-value:0}
+/* ── La bande des quatre essais, nouveaux dessins (21 décembre 2026 ; script : bandeN() dans une-plus.js). Inactifs sans paramètre.
+   ?hb=a le fil · ?hb=b le calque · ?hb=c la feuille · ?hb=d le ruban. Tous laissent plus d'air au pied de la une. ── */
+@media (min-width:901px){
+  /* a · le fil : une seule ligne, les quatre titres enfilés sur un filet */
+  html.up-hba #host .hr-f .hr-b{bottom:66px!important}
+  html.up-hba #host .hr-f .hr-n{bottom:20px!important}
+  html.up-hba #host .hr-f .hr-c{bottom:27px!important}
+  html.up-hba #host .hr-f .hr-l{display:flex;align-items:baseline;column-gap:0;margin-top:34px;padding-top:0;border-top:0}
+  html.up-hba #host .hr-f .hr-l a{flex:0 0 auto;display:flex;align-items:baseline;white-space:nowrap;transition:opacity .6s ease}
+  html.up-hba #host .hr-f .hr-l a + a{flex:1 1 auto}
+  html.up-hba #host .hr-f .hr-l a + a::before{content:'';flex:1 1 22px;min-width:22px;height:1px;margin:0 15px;align-self:center;background:rgba(255,255,255,.42);translate:0 2px}
+  html.up-hba #host .hr-f .hr-lw{position:relative;display:block}
+  html.up-hba #host .hr-f .hr-lt{font:italic 400 var(--fs,18px)/1.2 'EB Garamond','Noto Serif SC',serif;letter-spacing:0;margin:0;text-decoration:none!important}
+  html.up-hba #host .hr-f .hr-lk{position:absolute;left:0;bottom:calc(100% + 7px);white-space:nowrap;opacity:0;translate:0 5px;transition:opacity .5s ease,translate .6s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+  html.up-hba #host .hr-f .hr-l:hover a{opacity:.5}
+  html.up-hba #host .hr-f .hr-l a:hover,html.up-hba #host .hr-f .hr-l a:focus-visible{opacity:1}
+  html.up-hba #host .hr-f .hr-l a:hover .hr-lk,html.up-hba #host .hr-f .hr-l a:focus-visible .hr-lk{opacity:1;translate:none}
+  /* au survol, le voile sombre du tableau se lève doucement derrière le titre : on revoit la peinture, à ses vraies couleurs */
+  html.up-hba #host .hr-f{transition:--lo .9s ease}
+  html.up-hba #host .hr-f.up-lv{transition:--lo .9s ease,--lx .8s cubic-bezier(.2,.7,.2,1)}
+  html.up-hba #host .hr-f.up-lo{--lo:1}
+  html.up-hba #host .hr-f::after{-webkit-mask-image:radial-gradient(ellipse 340px 270px at var(--lx) 97%,rgba(0,0,0,calc(1 - .6*var(--lo))) 0,rgba(0,0,0,calc(1 - .42*var(--lo))) 42%,#000 100%);mask-image:radial-gradient(ellipse 340px 270px at var(--lx) 97%,rgba(0,0,0,calc(1 - .6*var(--lo))) 0,rgba(0,0,0,calc(1 - .42*var(--lo))) 42%,#000 100%)}
+
+  /* b · le calque : une bande de papier calque dépoli, d'un bord à l'autre, au pied du tableau ; le tableau se devine dessous */
+  html.up-hbb #host .hr-f .hr-b,html.up-hbc #host .hr-f .hr-b{bottom:0!important}
+  html.up-hbb #host .hr-f::after{background:linear-gradient(180deg,rgba(16,12,9,0) 26%,rgba(16,12,9,.56) 58%,rgba(16,12,9,.74) calc(100% - var(--bq,130px) - 14px),rgba(16,12,9,.2) calc(100% - var(--bq,130px) + 6px),rgba(16,12,9,.08) 100%)}
+  html.up-hbb #host .hr-f .hr-l{position:relative;column-gap:0;margin:38px calc(-1*var(--hrx,36px)) 0;padding:19px var(--hrx,36px) 41px;border-top:0;
+    background:rgba(242,234,218,.7);-webkit-backdrop-filter:blur(10px) saturate(1.08) brightness(1.22);backdrop-filter:blur(10px) saturate(1.08) brightness(1.22);box-shadow:inset 0 1px 0 rgba(255,250,240,.4)}
+  html.up-hbb #host .hr-f .hr-l::before{content:'';position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.4;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .4 0 0 0 0 .26 0 0 0 .42 -.12'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E")}
+  /* c · la feuille : une feuille de vélin posée sur le tableau, dans les marges */
+  html.up-hbc #host .hr-f .hr-b{bottom:20px!important}
+  html.up-hbc #host .hr-f .hr-l{position:relative;column-gap:0;margin:36px -24px 0;padding:18px 24px 40px;border-top:0;border-radius:1px;
+    background:linear-gradient(178deg,rgba(236,224,200,.97),rgba(228,213,185,.97));box-shadow:inset 0 0 0 1px rgba(96,72,38,.1),0 1px 1px rgba(20,12,4,.3),0 12px 30px -10px rgba(8,5,2,.7)}
+  html.up-hbc #host .hr-f .hr-l::before{content:'';position:absolute;inset:0;border-radius:1px;pointer-events:none;mix-blend-mode:multiply;opacity:.7;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .31 0 0 0 0 .16 0 0 0 .5 -.12'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='c' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006' numOctaves='3' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .33 0 0 0 0 .18 0 0 0 .3 -.13'/%3E%3C/filter%3E%3Crect width='900' height='900' filter='url(%23c)'/%3E%3C/svg%3E")}
+  /* b et c : les quatre essais à l'encre, puis, sur la même feuille, les repères du tableau et son cartel */
+  html.up-hbb #host .hr-f .hr-l a,html.up-hbc #host .hr-f .hr-l a{position:relative;color:#26221E;padding:0 22px;border-left:1px solid rgba(38,34,30,.16)}
+  html.up-hbb #host .hr-f .hr-l a:first-child,html.up-hbc #host .hr-f .hr-l a:first-child{padding-left:0;border-left:0}
+  html.up-hbb #host .hr-f .hr-lk,html.up-hbc #host .hr-f .hr-lk{color:#8A6A36}
+  html.up-hbb #host .hr-f .hr-lt,html.up-hbc #host .hr-f .hr-lt{font-size:17.5px}
+  html.up-hbb #host .hr-f .hr-n button::after,html.up-hbc #host .hr-f .hr-n button::after{background:rgba(38,34,30,.34)}
+  html.up-hbb #host .hr-f .hr-n button[aria-current=true]::after,html.up-hbc #host .hr-f .hr-n button[aria-current=true]::after{background:#26221E}
+  html.up-hbb #host .hr-f .hr-c,html.up-hbc #host .hr-f .hr-c{color:rgba(38,34,30,.66)}
+  html.up-hbb #host .hr-f .hr-n{bottom:5px!important}
+  html.up-hbb #host .hr-f .hr-c{bottom:12px!important}
+  html.up-hbc #host .hr-f .hr-n{bottom:24px!important}
+  html.up-hbc #host .hr-f .hr-c{bottom:31px!important}
+
+  /* d · le ruban : les quatre titres défilent lentement, en grand, d'un bord à l'autre ; ils s'arrêtent sous la souris */
+  html.up-hbd #host .hr-f .hr-l{display:none}
+  html.up-hbd #host .hr-f .hr-b{bottom:148px!important}
+  html.up-hbd #host .hr-f .hr-n{bottom:20px!important}
+  html.up-hbd #host .hr-f .hr-c{bottom:27px!important}
+  #host .hr-f .up-rb{position:absolute;z-index:2;left:0;right:0;bottom:66px;overflow:hidden;padding:6px 0 8px;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+  #host .hr-f .up-rt{display:flex;width:max-content;animation:up-ruban 64s linear infinite}
+  #host .hr-f .up-rb:hover .up-rt,#host .hr-f .up-rb:focus-within .up-rt{animation-play-state:paused}
+  @keyframes up-ruban{to{transform:translateX(-50%)}}
+  #host .hr-f .up-rt a{display:flex;align-items:baseline;gap:16px;padding-left:44px;color:#fff;text-decoration:none;white-space:nowrap;transition:opacity .5s ease}
+  #host .hr-f .up-rt a::after{content:'';flex:0 0 64px;height:1px;margin-left:28px;align-self:center;background:rgba(255,255,255,.42)}
+  #host .hr-f .up-rt .k{font:500 9.5px Outfit,sans-serif;letter-spacing:2.2px;text-transform:uppercase;color:var(--akl,#F6D2C8)}
+  #host .hr-f .up-rt .t{font:italic 400 31px/1.2 'EB Garamond','Noto Serif SC',serif;color:rgba(255,255,255,.96)}
+  #host .hr-f .up-rb:hover .up-rt a{opacity:.5}
+  #host .hr-f .up-rb:hover .up-rt a:hover{opacity:1}
+  @media (prefers-reduced-motion:reduce){#host .hr-f .up-rt{animation:none}}
+}
+@media (max-width:900px){#host .hr-f .up-rb{display:none}}

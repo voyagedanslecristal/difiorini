@@ -259,7 +259,36 @@
     if (x && x.dataset.l !== L()) { x.dataset.l = L(); x.innerHTML = '<a href="' + LEX + '#encyclopedie">' + esc(u.en) + '</a><a href="' + LEX + '#pierres">' + esc(u.pi) + '</a>'; }
     if (mm) { $('a.tb-xm', mm).forEach(function (a) { a.remove(); }); var ml = q1('.tb-l', mm); [[u.en, '#encyclopedie'], [u.pi, '#pierres']].forEach(function (v) { var a = el('a', 'tb-xm'); a.href = LEX + v[1]; a.textContent = v[0]; mm.insertBefore(a, ml); }); }
   }
-  function tout() { t = 0; savoirs(); if (q1('.pv-ar', host)) return; selection(); vitrine(); bandeau(); separe(); rubriques(); bande4(); }
+  /* La bande des quatre essais, nouveaux dessins (21 décembre 2026), inactifs sans paramètre :
+     ?hb=a le fil (les quatre titres enfilés sur un seul filet), ?hb=b le calque (une bande de papier calque au pied du tableau),
+     ?hb=c la feuille (une feuille de vélin posée sur le tableau), ?hb=d le ruban (les titres défilent lentement, en grand). */
+  var HN = (location.search.match(/[?&]hb=([a-d])/) || [])[1] || '', hnr = 0;
+  function bandeN() {
+    if (!HN) return; var hr = q1('.hr.hr-f', host), l = hr && q1('.hr-l', hr); if (!l) return; var as = $('a', l); if (!as.length) return;
+    document.documentElement.classList.add('up-hb' + HN);
+    if (HN === 'a') {
+      /* le fil : chaque titre est précédé d'un filet qui prend la place libre ; la rubrique ne paraît qu'au survol, au-dessus du titre */
+      as.forEach(function (a) { if (q1('.hr-lw', a)) return; var w = el('span', 'hr-lw'); while (a.firstChild) w.appendChild(a.firstChild); a.appendChild(w); });
+      if (!l.dataset.lu) { l.dataset.lu = 1;
+        as.forEach(function (a) { a.addEventListener('mouseenter', function () { var w = q1('.hr-lw', a) || a, r = w.getBoundingClientRect(), h = hr.getBoundingClientRect();
+          hr.classList.toggle('up-lv', hr.classList.contains('up-lo')); hr.style.setProperty('--lx', ((r.left + r.width / 2 - h.left) / h.width * 100).toFixed(2) + '%'); hr.classList.add('up-lo'); }); });
+        l.addEventListener('mouseleave', function () { hr.classList.remove('up-lo'); });
+      }
+      /* si la ligne ne tient pas (langue plus longue, écran plus étroit), le corps diminue un peu */
+      var fs = 18; l.style.setProperty('--fs', fs + 'px'); while (l.scrollWidth > l.clientWidth + 1 && fs > 13.5) { fs -= .5; l.style.setProperty('--fs', fs + 'px'); }
+    }
+    if (HN === 'b' || HN === 'c') hr.style.setProperty('--bq', l.offsetHeight + 'px');   /* la hauteur de la feuille, pour ce qui se règle sur elle */
+    if (HN === 'd') {
+      var sig = as.map(function (a) { return a.dataset.slug + a.textContent; }).join('|'), rb = q1('.up-rb', hr); if (rb && rb.dataset.s === sig) return; if (rb) rb.remove();
+      rb = el('div', 'up-rb'); rb.dataset.s = sig; var tr = el('div', 'up-rt');
+      for (var k = 0; k < 2; k++) as.forEach(function (a) { var c = el('a'); c.href = a.getAttribute('href') || '#'; if (k) { c.setAttribute('aria-hidden', 'true'); c.tabIndex = -1; }
+        c.innerHTML = '<span class="k">' + esc((q1('.hr-lk', a) || {}).textContent || '') + '</span><span class="t">' + esc((q1('.hr-lt', a) || {}).textContent || '') + '</span>';
+        c.addEventListener('click', function (ev) { ev.preventDefault(); a.click(); }); tr.appendChild(c); });
+      rb.appendChild(tr); hr.appendChild(rb);
+    }
+    if (!hnr) { hnr = 1; window.addEventListener('resize', function () { requestAnimationFrame(bandeN); }); if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { bandeN(); }); }
+  }
+  function tout() { t = 0; savoirs(); if (q1('.pv-ar', host)) return; selection(); vitrine(); bandeau(); separe(); rubriques(); bande4(); bandeN(); }
   new MutationObserver(function () { if (!t) t = requestAnimationFrame(tout); }).observe(host, { childList: true, subtree: true });
   tout();
 })();
