@@ -1,4 +1,4 @@
-/* Le lexique des pierres après Gemmes : propositions ?lp=1..4 (pierres.js). Inactif sans le paramètre. */
+/* Le lexique des pierres après Gemmes (pierres.js) : l'échelle de dureté par défaut, choisie le 21 décembre 2026 ; autres propositions ?lp=1, 3, 4. */
 html.lp .up-rg.lp-rg{display:block;overflow:visible;padding:0}
 /* la feuille suivante (les calques) recouvre le bas du bandeau : on lui laisse cette marge */
 html.lp .up-pi{padding-bottom:44px}
@@ -16,19 +16,19 @@ html.lp-1 .lp-rg small{font:400 11px/1 'Libre Caslon Text',serif;color:#8A7D6C;l
 html.lp-1 .lp-rg a:hover b{color:#A12C1C}
 
 /* 2 · l'échelle de dureté : une règle graduée de 10 à 2, chaque pierre sur sa dureté */
-html.lp-2 .lp-ech{position:relative;height:200px;margin:0 34px 0 34px}
-html.lp-2 .lp-gr{position:absolute;bottom:58px;display:flex;flex-direction:column-reverse;align-items:center;translate:-50% 0}
+html.lp-2 .lp-ech{position:relative;height:206px;margin:0 34px 0 34px}
+html.lp-2 .lp-gr{position:absolute;bottom:64px;display:flex;flex-direction:column-reverse;align-items:center;translate:-50% 0}
 html.lp-2 .lp-gr a{position:relative;display:block;width:66px;margin:-26px 0 0}html.lp-2 .lp-gr a:last-child{margin-top:0}
 html.lp-2 .up-rg.lp-rg .lp-gr b{position:absolute;left:100%;top:50%;translate:-4px -50%;z-index:3;font:italic 400 15px/1 'EB Garamond',serif;white-space:nowrap;opacity:0;transition:opacity .35s}
 html.lp-2 .lp-gr a:hover b{opacity:1;color:#A12C1C}
 html.lp-2 .lp-gr a .lp-im{transition:translate .6s cubic-bezier(.2,.7,.2,1)}
 html.lp-2 .lp-gr a:hover .lp-im{translate:0 -6px}
-html.lp-2 .lp-rl{position:absolute;left:0;right:0;bottom:50px;height:0;border-top:1px solid rgba(38,34,30,.6)}
+html.lp-2 .lp-rl{position:absolute;left:0;right:0;bottom:56px;height:0;border-top:1px solid rgba(38,34,30,.6)}
 html.lp-2 .lp-rl i{position:absolute;top:0;width:0;height:9px;border-left:1px solid rgba(38,34,30,.6)}
 html.lp-2 .lp-rl i.lp-mi{height:5px;border-left-color:rgba(38,34,30,.35)}
 html.lp-2 .lp-rl em{position:absolute;top:13px;left:0;translate:-50% 0;font:400 20px/1 'Libre Caslon Display',serif;font-style:normal;color:#26221E}
 html.lp-2 .up-rg.lp-rg .lp-lg span{font:400 9.5px/1 Outfit,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8A7D6C}
-html.lp-2 .lp-lg{position:absolute;left:0;right:0;bottom:-6px;display:flex;justify-content:space-between;font:400 9.5px/1 Outfit,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8A7D6C}
+html.lp-2 .lp-lg{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;font:400 9.5px/1 Outfit,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8A7D6C}
 html.lp-2 .lp-lg span:first-child{order:2}
 html.lp-2 .lp-lg span:nth-child(2){order:1}html.lp-2 .lp-lg span:nth-child(3){order:3}
 
@@ -68,7 +68,11 @@ html.lp-4 .up-rg.lp-rg .lp-li a.on{color:#A12C1C}
 @media (max-width:760px){
   html.lp-1 .lp-rg{display:flex!important;overflow-x:auto;gap:4px;scrollbar-width:none}
   html.lp-1 .lp-rg a{flex:0 0 84px}
-  html.lp-2 .lp-ech{overflow-x:auto;margin:0}
+  html.lp-2 .up-rg.lp-rg{overflow-x:auto;scrollbar-width:none;margin:0 -24px;padding:0 24px}
+  html.lp-2 .up-rg.lp-rg::-webkit-scrollbar{display:none}
+  html.lp-2 .lp-ech{width:600px;margin:0 12px;height:190px}
+  html.lp .up-pi{padding-bottom:64px}
+  html.lp-2 .lp-gr a{width:54px;margin-top:-22px}
   html.lp-3 .lp-ix{font-size:24px;text-align:left;text-align-last:left}
   html.lp-3 .lp-ix .lp-im{width:38px}
   html.lp-3 .lp-dt span{white-space:normal}html.lp-3 .lp-dt{height:70px}

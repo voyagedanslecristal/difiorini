@@ -1,13 +1,17 @@
 /* The Art of Adornment · le lexique des pierres après Gemmes : propositions de design (21 décembre 2026).
-   Inactif sans ?lp= : ?lp=1 la planche, 2 l'échelle de dureté, 3 l'index, 4 la pierre en vedette.
+   Par défaut l'échelle de dureté (?lp=2, choisie le 21 décembre) ; ?lp=1 la planche, 3 l'index, 4 la pierre en vedette, 0 le bandeau d'avant.
    Les pierres sont des rendus en 3D (lexique/pierres/*.webp, fond transparent, ombre portée comprise).
    Ne touche qu'à l'intérieur de .up-pi (le bandeau construit par une-plus.js) ; le mot du jour reste tel quel. Styles : pierres.css. */
 (function () {
   'use strict';
-  var V = (location.search.match(/[?&]lp=([1-4])/) || [])[1]; if (!V) return;
+  /* choisi le 21 décembre 2026 : l'échelle de dureté (2) ; ?lp=0 rend le bandeau d'avant, ?lp=1, 3, 4 les autres propositions */
+  var V = (location.search.match(/[?&]lp=([0-4])/) || [])[1] || '2'; if (V === '0') return;
   var BASE = (window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment') + '/lexique/';
   var RANG = ['Diamant', 'Rubis', 'Saphir', 'Émeraude', 'Spinelle', 'Aigue-marine', 'Tourmaline', 'Améthyste', 'Grenat', 'Opale', 'Turquoise', 'Lapis-lazuli', 'Perle'];
   var DATA = null;
+  var LG = { fr: ['Dureté, échelle de Mohs', 'La plus dure', 'La plus tendre'], en: ['Hardness, Mohs scale', 'The hardest', 'The softest'],
+    it: ['Durezza, scala di Mohs', 'La più dura', 'La più tenera'], zh: ['莫氏硬度', '最硬', '最软'] };
+  function lg() { var l = window.TAOA && window.TAOA.lang ? window.TAOA.lang() : 'en'; return LG[l] || LG.en; }
   function slug(s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function img(n, c) { return '<img class="lp-im' + (c ? ' ' + c : '') + '" src="' + BASE + 'pierres/' + slug(n) + '.webp" alt="" decoding="async">'; }
@@ -31,7 +35,7 @@
       var ticks = ''; for (var k = hi; k >= lo; k--) ticks += '<i style="left:' + X(k) + '%"><em>' + k + '</em></i>';
       for (var k2 = hi - .5; k2 > lo; k2--) ticks += '<i class="lp-mi" style="left:' + X(k2) + '%"></i>';
       var st = Object.keys(G).map(function (v) { var g = G[v]; return '<div class="lp-gr" style="left:' + X(+v) + '%">' + g.map(function (x) { return '<a href="' + x.h + '">' + img(x.n) + '<b>' + esc(x.n) + '</b></a>'; }).join('') + '</div>'; }).join('');
-      h = '<div class="lp-ech">' + st + '<div class="lp-rl">' + ticks + '</div><div class="lp-lg"><span>Dureté, échelle de Mohs</span><span>La plus dure</span><span>La plus tendre</span></div></div>';
+      h = '<div class="lp-ech">' + st + '<div class="lp-rl">' + ticks + '</div><div class="lp-lg"><span>' + lg().map(esc).join('</span><span>') + '</span></div></div>';
     } else if (V === '3') {
       h = '<p class="lp-ix">' + L.map(function (x, i) { return '<a href="' + x.h + '" data-i="' + i + '">' + img(x.n) + '<b>' + esc(x.n) + '</b></a>'; }).join(' ') + '</p>' +
         '<div class="lp-dt">' + L.map(function (x, i) { return '<span data-i="' + i + '"><em>' + esc(famille(x.p)) + '</em>, dureté ' + esc(x.d ? x.d.t : '') + '. ' + esc(phrase(x.p)) + '</span>'; }).join('') + '</div>';
