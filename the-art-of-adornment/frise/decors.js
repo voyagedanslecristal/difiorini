@@ -1,88 +1,157 @@
-/* La frise · les décors de chaque époque, à gauche et à droite, comme au théâtre (proposition, ?decor=5).
+/* La frise · les décors de chaque époque (proposition, ?decor=6 ; choix par époque : &dc=abcde…, une lettre par époque).
    Ce sont de vraies maquettes découpées : celles d'Eugène Cicéri, peintre décorateur de l'Opéra de Paris (1813-1890),
    aquarelles et gouaches découpées conservées au Metropolitan Museum of Art (domaine public). Chaque pièce garde son
-   contour net, celui des ciseaux, sans aucun fondu : la Préhistoire, l'entrée d'une grotte (357849) ; l'Antiquité, palmiers
-   et tente, arbre (387300) devant un temple en ruine (359052) ; le Moyen Âge, une galerie gothique peinte (387290) ;
-   la Renaissance, les pins parasols (387352) ; le Grand Siècle, le rideau de scène (387324) ; les Lumières, un bosquet
-   en fleurs (387312).
-   Quand une époque arrive, ses pièces glissent chacune de son côté hors de la coulisse et s'arrêtent au bord de la scène ;
-   quand elle s'achève, elles y retournent pendant que les suivantes entrent. Elles restent pleines, jamais transparentes. */
+   contour net, celui des ciseaux, sans aucun fondu.
+   On entre dans le décor : les pièces sont plantées en profondeur le long du voyage, comme les plans d'un théâtre
+   d'optique. Quand on avance, elles viennent à nous, grandissent, et l'on passe entre elles, sous leurs arches ;
+   celles du lointain sont plus pâles, comme dans l'air. Rien ne bouge tout seul : tout suit l'avancée dans le temps. */
 (function () {
   'use strict';
-  var m = /[?&]decor=(\d)/.exec(location.search), V = m ? +m[1] : 0; if (V !== 5) return;
-  // f : fichier · s : côté (g, d) · p : plan (0 devant) · h : hauteur, part de la scène · o : part de la largeur laissée en coulisse
-  // b : pied, part de la hauteur · t : pièce suspendue (elle descend des cintres, son haut reste hors champ)
-  var C = {
-    0: [{ f: 'prehistoire-g', s: 'g', p: 0, h: .981, o: .12, b: .87, t: 1 }, { f: 'prehistoire-d', s: 'd', p: 0, h: 1.048, o: .225, b: .862, t: 1 }],
-    1: [{ f: 'antiquite-g', s: 'g', p: 0, h: .77, o: .22, b: .87 }, { f: 'antiquite-d2', s: 'd', p: 1, h: .60, o: .30, b: .84 },
-        { f: 'antiquite-d', s: 'd', p: 0, h: .68, o: .32, b: .87 }],
-    2: [{ f: 'moyenage-g', s: 'g', p: 0, h: .74, o: .28, b: .87 }, { f: 'moyenage-d', s: 'd', p: 0, h: .74, o: .28, b: .87 }],
-    3: [{ f: 'renaissance-g', s: 'g', p: 0, h: .84, o: .34, b: .87 }, { f: 'renaissance-d', s: 'd', p: 0, h: .76, o: .36, b: .87 }],
-    4: [{ f: 'grandsiecle-g', s: 'g', p: 0, h: 1.03, o: .06, b: .865, t: 1 }, { f: 'grandsiecle-d', s: 'd', p: 0, h: 1.03, o: .06, b: .865, t: 1 }],
-    5: [{ f: 'lumieres-g', s: 'g', p: 0, h: .86, o: .25, b: .87 }, { f: 'lumieres-d', s: 'd', p: 0, h: .74, o: .30, b: .87 }]
-  };
-  var CLAIR = { 0: 'gd', 4: 'gd' };                       // pièces sombres qui montent derrière un titre (g : l'époque, d : la date) : il passe en clair
-  var IN = 3400, OUT = 2600, LAG = 420;                    // durées de la glissade (ms) et retard d'un plan sur l'autre
+  var Q = location.search, m = /[?&]decor=(\d)/.exec(Q); if (!m || +m[1] !== 6) return;
+  var PICK = (/[?&]dc=([a-e]+)/.exec(Q) || [0, ''])[1];
+  var KAP = .12, VY = .5, FAR = .2, NET = 1, GR = 1.3;   // GR : les pièces sont posées un peu plus grandes que nature, pour rester nettes en nous dépassant              // perspective, ligne d'horizon, taille où une pièce apparaît, taille où elle a toutes ses couleurs
+  // Une pièce : [fichier, x, l, b, r] · x : écart à l'axe (en hauteurs de scène, pièce arrivée devant nous) · l : largeur (idem)
+  // b : bas de la pièce (part de la hauteur) · r : 1 = retournée · f : taille où elle sort de l'air (-1 : quand son bord haut
+  // a quitté l'écran, pour les voûtes et les rideaux) · t : 1 = en frise, prolongée de chaque côté par son reflet
+  // · m : taille où elle nous a dépassés (3,2 par défaut) · o : 1 = rideau d'arbres, qui s'envole dans les cintres quand on l'atteint. Un plan = plusieurs pièces à la même profondeur.
+  // Un décor : n (nom), pl (ses plans, qui se suivent en profondeur et recommencent).
+  var DEC = window.__DECORS || {};
   function cla(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
-  function doux(u) { u = Math.pow(cla(u), .82); return u * u * u * (u * (u * 6 - 15) + 10); }   // départ et arrivée sans à-coup
-  function now() { return window.__dclk != null ? window.__dclk : performance.now(); }
-  var css = document.createElement('style'), TM = 'linear-gradient(180deg,transparent 0,#000 30%,#000 74%,transparent 100%)',
-    TL = 'linear-gradient(90deg,transparent 0,transparent 27%,#000 37%,#000 63%,transparent 73%,transparent 100%)';
-  css.textContent = '.zdec5{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}' +
-    '.zdec5 img{position:absolute;left:0;top:0;display:block;will-change:transform;visibility:hidden;user-select:none;-webkit-user-drag:none;' +
-    'filter:drop-shadow(1px 2px 1.5px rgba(46,34,22,.26))}' +
-    // la brume du bas de la frise ne passe plus devant le pied des pièces
-    '.zst.zdk .zrs{-webkit-mask-image:' + TM + ',' + TL + '!important;mask-image:' + TM + ',' + TL + '!important;-webkit-mask-composite:source-in!important;mask-composite:intersect!important}' +
-    '.zst .zht b,.zst .zht small,.zst .zhy .odo,.zst .zhy small{transition:color 1.1s,text-shadow 1.1s}' +
+  var OMB = 'drop-shadow(1px 3px 3px rgba(46,34,22,.28))';
+  var css = document.createElement('style');
+  css.textContent = '.zdec6{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}' +
+    '.zdec6 div{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;visibility:hidden;' +
+    'filter:' + OMB + '}' +
+    '.zdec6 img{position:absolute;left:0;top:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}' +
+    '.zdec6 .r img,.zdec6 img.m{transform:scaleX(-1)}.zdec6 .r img.m{transform:none}' +
+    '.zdec6 img.m{left:-99.9%}.zdec6 img.m+img.m{left:99.9%}' +
+    '.zst.zdk .zrs{display:none!important}' +             // la brume du bas ne passe plus devant les pièces
+    '.zst .zht b,.zst .zht small,.zst .zhy .odo,.zst .zhy small{transition:color .7s,text-shadow .7s}' +
     '.zst.zdkg .zht b,.zst.zdkd .zhy .odo{color:#FBF4E6!important;text-shadow:0 1px 2px rgba(24,16,8,.55),0 0 9px rgba(24,16,8,.38)}' +
-    '.zst.zdkg .zht small,.zst.zdkd .zhy small{color:#FBF4E6!important;text-shadow:0 1px 2px rgba(24,16,8,.6),0 0 7px rgba(24,16,8,.45)}';
+    '.zst.zdkg .zht small,.zst.zdkd .zhy small{color:#FBF4E6!important;text-shadow:0 1px 2px rgba(24,16,8,.6),0 0 7px rgba(24,16,8,.45)}' +
+    '.zst .zk b,.zst .zk p{transition:color .7s,text-shadow .7s}' +
+    '.zst.zdkt .zk b,.zst.zdkt .zk p{color:#FBF4E6!important;text-shadow:0 1px 3px rgba(24,16,8,.6),0 0 12px rgba(24,16,8,.45)}';
   document.head.appendChild(css);
-  var box = null, L = [], cur = -1, tone = '', mist = 0;
-  function build(S) {
-    box = document.createElement('div'); box.className = 'zdec5';
-    S.insertBefore(box, S.querySelector('.zly') || null);
-    Object.keys(C).forEach(function (k) {
-      C[k].forEach(function (c) {
-        var im = new Image(); im.decoding = 'async'; im.alt = ''; im.src = 'd/m-' + c.f + '.webp';
-        im.style.zIndex = 5 - c.p; box.appendChild(im);
-        L.push({ k: +k, c: c, el: im, v: 0, v0: 0, t0: -1e9, to: 0, d: IN });
-      });
+  var box = null, L = [], IM = {}, H0 = 0, tone = '', mist = -1, tick = 0, RG = null, RD = null, RT = null;
+  function info(f) {                                       // une image : sa taille et une petite carte de ses pleins et de ses tons (pour les titres)
+    if (IM[f]) return IM[f];
+    var o = IM[f] = { ok: 0, w: 0, h: 0, a: null, l: null }, im = new Image();
+    im.onload = function () {
+      o.w = im.naturalWidth; o.h = im.naturalHeight; o.ok = 1;
+      try {
+        var c = document.createElement('canvas'), N = 32; c.width = c.height = N;
+        var x = c.getContext('2d'); x.drawImage(im, 0, 0, N, N);
+        var d = x.getImageData(0, 0, N, N).data, i; o.a = new Uint8Array(N * N); o.l = new Uint8Array(N * N);
+        for (i = 0; i < N * N; i++) { o.a[i] = d[i * 4 + 3]; o.l[i] = (d[i * 4] * 3 + d[i * 4 + 1] * 6 + d[i * 4 + 2]) / 10; }
+      } catch (e) { }
+    };
+    im.src = 'd/' + f + '.webp'; return o;
+  }
+  function build(S, K) {
+    box = document.createElement('div'); box.className = 'zdec6';
+    S.insertBefore(box, S.querySelector('.zcv') || S.querySelector('.zly') || null);   // sous le dessin de la frise : la barre des vignettes reste devant
+    Object.keys(DEC).forEach(function (k) {
+      k = +k; if (!K[k] || !DEC[k].length) return;
+      var i = PICK.charCodeAt(k) - 97; if (!(i >= 0 && i < DEC[k].length)) i = 0;
+      var D = DEC[k][i], z0 = K[k].z, z1 = k < K.length - 1 ? K[k + 1].z : z0 + 24,
+        dz = Math.min(2.75, (z1 - z0 - .8) / 4.2), n, zp;
+      for (n = 0; (zp = z0 + .8 + n * dz) < z1 - .25 * dz; n++)
+        D.pl[n % D.pl.length].forEach(function (c) { info(c[0]); L.push({ z: zp, c: c, el: null, on: 0 }); });
     });
+  }
+  function make(q, H) {                                    // la pièce est posée une fois à sa taille d'arrivée, puis seulement déplacée et agrandie
+    var c = q.c, o = IM[c[0]], d = document.createElement('div'), u = 'd/' + c[0] + '.webp', i, im;
+    if (c[4]) d.className = 'r';
+    q.bw = c[2] * H; q.bh = q.bw * o.h / o.w;
+    d.style.width = (q.bw * GR).toFixed(1) + 'px'; d.style.height = (q.bh * GR).toFixed(1) + 'px';
+    for (i = 0; i < (c[6] ? 3 : 1); i++) {                 // une pièce « en frise » se prolonge de chaque côté par son reflet :
+      im = new Image(); im.alt = ''; im.decoding = 'async'; im.src = u; if (i) im.className = 'm';   // la forêt, la roche, la mer continuent, on ne voit jamais le bord de la feuille
+      d.insertBefore(im, d.firstChild);
+    }
+    box.appendChild(d); q.el = d; q.hh = -1;
+  }
+  function loin(q) {                                       // taille où la pièce sort de l'air ; -1 : quand son bord haut a quitté l'écran
+    var c = q.c, o = IM[c[0]];
+    return c[5] > 0 ? c[5] : c[5] < 0 ? Math.min(.7, Math.max(FAR, (c[3] + .02) / (c[2] * o.h / o.w))) : FAR;
+  }
+  function couvre(q, R, W, H) {                            // la pièce passe-t-elle, sombre, derrière ce titre ?
+    var o = IM[q.c[0]]; if (!o.a || !R) return 0;
+    var n = 0, s = 0, lu = 0, i, j, x, y, u, v;
+    for (i = 0; i < 4; i++) for (j = 0; j < 2; j++) {
+      x = R.x + R.w * (i + .5) / 4; y = R.y + R.h * (j + .5) / 2; n++;
+      u = (x - q.X) / q.Wp; v = (y - q.Y) / q.Hp; if (q.c[4]) u = 1 - u;
+      if (u < 0 || u >= 1 || v < 0 || v >= 1) continue;
+      u = (u * 32 | 0) + (v * 32 | 0) * 32;
+      if (o.a[u] > 128) { s++; lu += o.l[u] + (243 - o.l[u]) * q.h; }
+    }
+    return s / n >= .5 ? (lu / s < 168 ? 2 : 1) : 0;         // 2 : couvert et sombre · 1 : couvert mais clair
+  }
+  function rect(S, sel) {
+    var e = S.querySelector(sel); if (!e) return null;
+    var a = e.getBoundingClientRect(), b = S.getBoundingClientRect();
+    return a.width ? { x: a.left - b.left, y: a.top - b.top, w: a.width, h: a.height } : null;
+  }
+  function titre(S, W, H) {                                // le grand titre d'époque, quand il est à l'écran
+    var k = S.querySelectorAll('.zk'), i, e, a, b = S.getBoundingClientRect();
+    for (i = 0; i < k.length; i++) {
+      e = k[i].firstElementChild || k[i]; if (+getComputedStyle(k[i]).opacity < .4) continue;
+      a = e.getBoundingClientRect();
+      if (a.width > 40 && a.width < W && a.right > b.left && a.left < b.right) return { x: a.left - b.left, y: a.top - b.top, w: a.width, h: a.height };
+    }
+    return null;
   }
   function frame() {
     requestAnimationFrame(frame);
     var st = window.__zst && window.__zst(); if (!st || !st.on || !st.s || !st.k || !st.k.length) return;
-    if (!box) build(st.s);
-    var W = st.s.clientWidth, H = st.s.clientHeight, z = st.z, K = st.k, t = now(), k, act = -1;
-    for (k = 0; k < K.length; k++) if (z >= K[k].z - 1.6) act = k;          // l'époque en scène
-    if (act !== cur) {
-      L.forEach(function (q) {
-        var to = q.k === act ? 1 : 0; if (to === q.to) return;
-        q.to = to; q.v0 = q.v; q.d = to ? IN : OUT;
-        q.t0 = t + (to ? (1 - q.c.p) * LAG + (q.c.s === 'd' ? 160 : 0) : q.c.p * 200);   // le fond d'abord à l'entrée, le devant d'abord à la sortie
-      });
-      cur = act;
-    }
-    var u0 = Math.min(1, W / (1.62 * H)), cl = '', vu = 0;                           // cadre étroit : les pièces se réduisent pour rester au bord
+    var S = st.s, W = S.clientWidth, H = S.clientHeight, z = st.z;
+    if (!box) build(S, st.k);
+    if (H !== H0) { L.forEach(function (q) { if (q.el) { box.removeChild(q.el); q.el = null; q.on = 0; } }); H0 = H; }
+    if (!(tick++ % 20)) { RG = rect(S, '.zht'); RD = rect(S, '.zhy'); }
+    if (!(tick % 3)) RT = titre(S, W, H);
+    var vu = 0, tg = 0, td = 0, tt = 0, zg = -1e9, zd = -1e9, zt = -1e9;
     L.forEach(function (q) {
-      var c = q.c, el = q.el, u = (t - q.t0) / q.d;
-      q.v = u <= 0 ? q.v0 : q.v0 + (q.to - q.v0) * doux(u);
-      if (!el.naturalWidth || q.v < .002 || !K[q.k]) { if (el.style.visibility !== 'hidden') el.style.visibility = 'hidden'; return; }
-      vu = 1; if (CLAIR[q.k] && q.v > .55) cl = CLAIR[q.k];
-      var a = K[q.k].z, b = q.k < K.length - 1 ? K[q.k + 1].z : a + 30, x = cla((z - a + 1.6) / Math.max(.6, b - a)),
-        h = H * c.h * u0, w = h * el.naturalWidth / el.naturalHeight, vis = w * (1 - c.o),
-        run = vis + 24,                                               // la course depuis la coulisse : la pièce part entièrement cachée
-        drift = (c.p ? 6 : 14) * x * W / 1440,                        // on avance : les pièces s'écartent à peine
-        off = (1 - q.v) * run + drift,
-        sc = 1 + (c.p ? .015 : .03) * x,
-        X = c.s === 'g' ? -w * c.o - off : W - vis + off, Y = c.t ? H * (c.b - c.h) * u0 : H * c.b - h;
-      el.style.width = w.toFixed(1) + 'px'; el.style.height = h.toFixed(1) + 'px';
-      el.style.transformOrigin = (c.s === 'g' ? '0%' : '100%') + (c.t ? ' 0%' : ' 100%');
-      el.style.transform = 'translate3d(' + X.toFixed(2) + 'px,' + Y.toFixed(2) + 'px,0) scale(' + sc.toFixed(4) + ')';
-      if (el.style.visibility !== 'visible') el.style.visibility = 'visible';
+      var d = q.z - z, s = d > -8 ? 1 / (1 + KAP * d) : 9, c = q.c, o = IM[c[0]], far = o.ok ? loin(q) : 1, mx = c[7] || 3.2, show = s >= far && s < mx && o.ok, t3 = c[6] ? 1 : 0;
+      if (show) {
+        if (!q.el) make(q, H);
+        q.Wp = q.bw * s; q.Hp = q.bh * s;
+        q.X = W / 2 + c[1] * H * s - q.Wp / 2; q.Y = (VY + (c[3] - VY) * s) * H - q.Hp;
+        if (s > 1.12 && !(c[1] === 0 && c[2] >= 1.9 && c[3] >= .93))     // une fois dépassés, les terrains descendent dans les dessous,
+          q.Y += (c[3] < .7 ? -1.2 : 1.2) * H * (s - 1.12) * (s - 1.12);  // les pièces suspendues montent dans les cintres ; les portiques, on les traverse
+        if (c[8] && s > 1.05) q.Y -= 3 * H * Math.pow(s - 1.05, 1.5);       // un rideau d'arbres s'envole dans les cintres quand on l'atteint
+        show = q.X - t3 * q.Wp < W && q.X + q.Wp * (1 + t3) > 0 && q.Y < H && q.Y + q.Hp > 0;
+      }
+      if (!show) { if (q.on) { q.el.style.visibility = 'hidden'; q.on = 0; } return; }
+      vu = 1;
+      q.h = Math.pow(cla((NET - s) / (NET - far)), .55);
+      q.el.style.transform = 'translate3d(' + q.X.toFixed(2) + 'px,' + q.Y.toFixed(2) + 'px,0) scale(' + (s / GR).toFixed(5) + ')';
+      q.el.style.zIndex = 4000 - Math.round(d * 40);
+      if (Math.abs(q.h - q.hh) > .008) {                    // le lointain est plus pâle : toute la pièce s'éclaircit, son contour reste net
+        q.hh = q.h;
+        q.el.style.filter = (q.h > .004 ? 'contrast(' + ((1 - q.h) / (1 + .78 * q.h)).toFixed(3) + ') brightness(' + (1 + .78 * q.h).toFixed(3) + ') sepia(' + (.2 * q.h).toFixed(3) + ') ' : '') + OMB;
+      }
+      q.el.style.opacity = cla((s - far) / .04).toFixed(3);
+      if (Math.abs(q.h - q.hh) > .008) {                    // le lointain est plus pâle : toute la pièce s'éclaircit, son contour reste net
+        q.hh = q.h;
+        q.el.style.filter = (q.h > .004 ? 'contrast(' + ((1 - q.h) / (1 + .78 * q.h)).toFixed(3) + ') brightness(' + (1 + .78 * q.h).toFixed(3) + ') sepia(' + (.2 * q.h).toFixed(3) + ') ' : '') + OMB;
+      }
+      q.el.style.opacity = cla((s - far) / .04).toFixed(3);
+      if (q.im) {
+        var of = s > 1.02 ? 2 * H * (s - 1.02) / s : 0, fl = c[4] ? ' scaleX(-1)' : '';
+        if (Math.abs(of - q.of) > .3) {
+          q.of = of;
+          q.im[0].style.transform = 'translateX(' + (c[4] ? of : -of).toFixed(1) + 'px)' + fl;
+          q.im[1].style.transform = 'translateX(' + (c[4] ? -of : of).toFixed(1) + 'px)' + fl;
+        }
+      }    // elle sort de l'air d'une pièce, contour net
+      if (!q.on) { q.el.style.visibility = 'visible'; q.on = 1; }
+      var a;                                               // la pièce la plus proche derrière chaque titre décide de sa couleur
+      if (-d > zg && (a = couvre(q, RG, W, H))) { zg = -d; tg = a; }
+      if (-d > zd && (a = couvre(q, RD, W, H))) { zd = -d; td = a; }
+      if (RT && -d > zt && (a = couvre(q, RT, W, H))) { zt = -d; tt = a; }
     });
-    var S = st.s; if (vu !== mist) { mist = vu; S.classList.toggle('zdk', !!vu); }
-    if (cl !== tone) { tone = cl; S.classList.toggle('zdkg', cl.indexOf('g') >= 0); S.classList.toggle('zdkd', cl.indexOf('d') >= 0); }
+    var t = (tg === 2 ? 'g' : '') + (td === 2 ? 'd' : '') + (tt === 2 ? 't' : '');
+    if (vu !== mist) { mist = vu; S.classList.toggle('zdk', !!vu); }
+    if (t !== tone) { tone = t; S.classList.toggle('zdkg', t.indexOf('g') >= 0); S.classList.toggle('zdkd', t.indexOf('d') >= 0); S.classList.toggle('zdkt', t.indexOf('t') >= 0); }
   }
   requestAnimationFrame(frame);
 })();
