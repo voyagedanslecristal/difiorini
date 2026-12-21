@@ -1799,7 +1799,7 @@ body[data-xe=satin] .col[aria-pressed] .bk .rs li{padding-top:7px!important;padd
 <!-- Publication (21 décembre 2026) : cette page est affichée dans difiorini.com/research, sous la vraie barre de menu du site
      (la même que sur Writing). Ouverte seule, elle renvoie vers /research. Les panneaux d'essais restent cachés (?essais=1 pour les revoir). -->
 <script>(function(){var q=location.search,H=document.documentElement;if(window.top===window&&!/[?&]seule=1/.test(q)){location.replace('/research'+(/[?&]essais=1/.test(q)?'?essais=1':''));return}
-if(/[?&]essais=1/.test(q))H.classList.add('essais');if(!/[?&]objets=4/.test(q))H.classList.add('sept7');H.classList.add('emb');var m=q.match(/[?&]dp=([1-3])/);if(m)H.setAttribute('data-dp',m[1]);m=q.match(/[?&]tc=([a-z]+)/);if(m)H.setAttribute('data-tc',m[1]);})();</script>
+if(/[?&]essais=1/.test(q))H.classList.add('essais');if(!/[?&]objets=4/.test(q))H.classList.add('sept7');H.classList.add('emb');var m=q.match(/[?&]dp=([1-4])/);if(m)H.setAttribute('data-dp',m[1]);m=q.match(/[?&]tc=([a-z]+)/);if(m)H.setAttribute('data-tc',m[1]);})();</script>
 <style>
 html:not(.essais) #vb,html:not(.essais) #vr,html:not(.essais) #ex{display:none!important}
 html.sept7 .hero .tw8,html.sept7 .hero .cg8,html.sept7 .hero .fig,html.sept7 .hero .xo,html.sept7 .hero .rf,html.sept7 .hero .rfo,html.sept7 .hero .au8,html.sept7 .hero .dc8:not(.s7d),html.sept7 .hero .lzw,html.sept7 .hero .dlb,html.sept7 .hero .hd{display:none!important}
@@ -1808,8 +1808,13 @@ html.emb body{padding-top:0!important}
 html.emb .stage{height:100vh!important}
 html.emb #ld,html.emb #gr,html.emb #rp,html.emb #se{top:0!important}
 /*DP*/
-/* retouches fines (?dp=) : 1 quatre bijoux glissent un peu ; 2 seuls le triton, les palmettes et la bulla bougent ; 3 rien ne bouge, les lettres claires sont renforcées */
-html[data-dp="3"] body .hero .hl.hk{filter:drop-shadow(0 0 1px rgba(30,22,12,.9)) drop-shadow(0 1px 5px rgba(30,22,12,.55))}
+/* seul le texte bouge (bijoux et aquarelle inchangés).
+   ?dp=1 : « sur l'art » monte sur la ligne de « Recherches », dans les chaînes du triton
+   ?dp=2 : de plus, « des gemmes » descend un peu pour sortir de la bulla
+   ?dp=3 : de plus, « de la » rejoint « parure, » à droite */
+html[data-dp] body .hero .hl .b{top:19%!important}
+html[data-dp="2"] body .hero .hl .e,html[data-dp="3"] body .hero .hl .e{top:61.6%!important}
+html[data-dp="3"] body .hero .hl .c{left:auto!important;right:calc(4% + 3.05em)!important}
 /* couleurs du titre (?tc=) */
 html[data-tc] body:not(#_) .hero .hl:not(.hk):not(.hg):not(.hgo) :is(span,span *){color:var(--tc)!important}
 html[data-tc="noir"]{--tc:#1C1916}
@@ -2805,9 +2810,7 @@ body.sept.s7on .hero .hl .m{opacity:0!important}
   {ch:'Ailleurs',t:'Ornement nasal moche',f:'AIL02_ornement_nasal_moche.png',x:286,y:566,w:180,h:107.4,ton:'or',rgb:'184,132,59',s:2.4},
   {ch:'Figures',t:'Cosme de Médicis en lapis-lazuli',f:'FIG02_cosme_de_medicis.png',x:62,y:262,w:150,h:200,ton:'ard',rgb:'65,111,179',s:3},
   {ch:'Mythes',t:'Triton sur une créature marine',f:'MYT02_triton.png',x:478,y:128,w:196,h:262.36,ton:'or',rgb:'167,155,90',s:1.4}];
- /* 21 décembre 2026 : retouches fines de la disposition actuelle (?dp=1 à 3), inactives par défaut */
- var DP={"1":[[300,42,184,138],[298,236,212,285],[548,428,168,168],[694,30,74,68],[286,566,180,107],[118,236,150,200],[506,36,166,222]],"2":[[300,42,184,138],[298,236,212,285],[548,428,168,168],[694,30,74,68],[286,566,180,107],[62,262,150,200],[506,36,166,222]],"3":[[300,42,184,138],[290,258,222,298],[548,428,168,168],[636,58,100,91],[286,566,180,107],[62,262,150,200],[478,128,196,262]]},dp=DP[document.documentElement.getAttribute('data-dp')];
- if(dp)O.forEach(function(o,i){o.x=dp[i][0];o.y=dp[i][1];o.w=dp[i][2];o.h=dp[i][3]});
+  var dp=document.documentElement.getAttribute('data-dp');
  var B=document.body,tries=0;
  function go(){
   var pg=document.querySelector('.hero .pg'),hk=pg&&pg.querySelector('.hl.hk'),hl=pg&&pg.querySelector('.hl:not(.hk):not(.hg):not(.hgo)');
