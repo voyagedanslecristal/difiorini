@@ -291,12 +291,22 @@
 }
 @media (max-width:760px){.nv .sx .sx-n{font-size:16px}}
 
-/* 219 · sous les langues : Encyclopédie et Lexique des pierres, en petites capitales discrètes (grand écran, sur la une) ; sur téléphone, dans le menu */
+/* 219 · Encyclopédie et Lexique des pierres au bout de la barre de menu, comme les rubriques (choix du 21 déc., « D sans fil d'or ») ; les langues montent en haut à droite de la une ; sur téléphone, dans le menu */
 nav.tb .tb-x{display:none}
 @media (min-width:1100px),(min-width:1020px) and (orientation:landscape){
-  html.tt-on.ovh nav.tb.ov .hd-1 .tb-x{display:flex;gap:18px;position:absolute;right:6px;top:calc(100% + 60px);z-index:3}
-  html.tt-on.ovh nav.tb.ov .tb-x a{font:400 9.5px/1 Outfit,'Noto Sans SC',sans-serif;letter-spacing:2px;text-transform:uppercase;color:rgba(255,252,244,.8)!important;text-shadow:0 0 12px rgba(16,12,9,.85),0 0 3px rgba(16,12,9,.6);text-decoration:none}
-  html.tt-on.ovh nav.tb.ov .tb-x a:hover{color:#fff!important}
+  html.tt-on.ovh nav.tb.ov .hd-1 .tb-l{top:14px!important;right:0!important;bottom:auto!important}
+  html.tt-on.ovh nav.tb.ov .hd-1 .tb-x{display:flex;align-items:center;gap:30px;position:absolute;right:0;top:100%;height:44px;z-index:3}
+  html.tt-on.ovh nav.tb.ov .tb-x a{font:400 10.5px/1 Outfit,'Noto Sans SC',sans-serif!important;letter-spacing:2.4px;text-transform:uppercase;color:#fff!important;text-shadow:0 0 10px rgba(16,12,9,.6);text-decoration:none}
+  html.tt-on.ovh nav.tb.ov .tb-x a:hover{color:#E9D3A2!important}
+  html.tj-ouv nav.tb .hd-1 .tb-x{opacity:0;pointer-events:none}
+}
+@media (max-width:1339px) and (min-width:1020px){
+  html.tt-on.ovh nav.tb.ov .hd-1 .tb-x{gap:18px}
+  html.tt-on.ovh nav.tb.ov .tb-x a{font-size:9.5px!important;letter-spacing:1.6px}
+}
+@media (max-width:1179px) and (min-width:1020px){
+  html.tt-on.ovh nav.tb.ov .hd-1 .tb-x{gap:14px}
+  html.tt-on.ovh nav.tb.ov .tb-x a{font-size:9px!important;letter-spacing:1.1px}
 }
 /* Séparations entre rubriques */
 .nv .up-sp{width:calc(1284*var(--u));margin:0 auto calc(46*var(--u));text-align:center}
@@ -477,85 +487,3 @@ html.up-mnj nav.tb:not(.tj-une) .tj-bg::after{background:linear-gradient(90deg,r
 html.up-mnj nav.tb:not(.tj-une) .tj-bg img{--mt:linear-gradient(180deg,transparent 0,#000 110px);object-position:var(--px,50%) var(--pb,34%)}
 
 }/* fin du tableau de la rubrique */
-
-/* 21 déc. · Encyclopédie et Lexique des pierres : cinq autres emplacements, à l'essai (?sv=1 à 5) ; sans ?sv= rien ne change */
-@media (min-width:1100px),(min-width:1020px) and (orientation:landscape){
-  html.sv.tt-on.ovh nav.tb.ov .hd-1 .tb-x{top:auto;right:auto;left:auto;gap:0;align-items:center}
-  html.sv.tj-ouv nav.tb .hd-1 .tb-x{opacity:0;pointer-events:none}
-  html.sv nav.tb.ov .tb-x a{transition:color .3s,opacity .3s}
-  /* 1 · dans la barre : entre Homo adornatus et les langues, en italique, après un filet */
-  html.sv-1.tt-on.ovh nav.tb.ov .hd-1 .tb-x{top:249px;right:150px;gap:16px;padding-left:16px;border-left:.5px solid rgba(255,252,244,.32);height:22px;margin-top:11px}
-  html.sv-1 nav.tb.ov .tb-x a{font:italic 400 14px/1 var(--g,'EB Garamond',serif)!important;letter-spacing:.2px!important;text-transform:none!important;text-shadow:0 0 10px rgba(16,12,9,.7)!important}
-  /* 2 · en titre courant : tout en haut, au milieu, comme le titre courant d'un livre */
-  html.sv-2.tt-on.ovh nav.tb.ov .hd-1 .tb-x{top:16px;left:0;right:0;justify-content:center;gap:0}
-  html.sv-2 nav.tb.ov .tb-x a{font-size:9px!important;letter-spacing:3px!important;color:rgba(255,252,244,.72)!important}
-  html.sv-2 nav.tb.ov .tb-x a+a::before{content:'';display:inline-block;width:5px;height:5px;margin:0 18px 1px;border:.5px solid rgba(214,182,120,.9);transform:rotate(45deg);vertical-align:middle}
-  html.sv-2 nav.tb.ov .tb-x::before,html.sv-2 nav.tb.ov .tb-x::after{content:'';width:46px;height:0;border-top:.5px solid rgba(255,252,244,.4);margin:0 18px}
-  /* 3 · le signet : debout contre le bord droit, comme le dos de deux volumes, sur un fil d'or */
-  html.sv-3.tt-on.ovh nav.tb.ov .hd-1 .tb-x{top:330px;left:calc(100% + 48px);flex-direction:column;gap:28px;align-items:center}
-  html.sv-3 nav.tb.ov .tb-x::before,html.sv-3 nav.tb.ov .tb-x::after{content:'';width:0;height:70px;border-left:.5px solid rgba(214,182,120,.75)}
-  html.sv-3 nav.tb.ov .tb-x a{writing-mode:vertical-rl;font-size:9.5px!important;letter-spacing:3.5px!important}
-  /* 4 · sur le filet : posés sur la ligne de la barre, sous la fin d'ADORNMENT, en italique */
-  html.sv-4.tt-on.ovh nav.tb.ov .hd-1 .tb-x{top:222px;right:0;gap:0}
-  html.sv-4 nav.tb.ov .tb-x a{font:italic 400 15px/1 var(--g,'EB Garamond',serif)!important;letter-spacing:.2px!important;text-transform:none!important}
-  html.sv-4 nav.tb.ov .tb-x a+a::before{content:'&';font-style:italic;margin:0 10px;color:rgba(214,182,120,.95)}
-  /* 5 · au pied de la une : à gauche du nom du tableau, sur la ligne de la légende */
-  html.sv-5.tt-on.ovh nav.tb.ov .hd-1 .tb-x{top:calc(100vh - 68px);left:214px;gap:0}
-  html.sv-5 nav.tb.ov .tb-x a{font-size:9.5px!important;letter-spacing:2px!important;color:rgba(255,252,244,.85)!important}
-  html.sv-5 nav.tb.ov .tb-x::before{content:'';width:0}
-  html.sv-5 nav.tb.ov .tb-x a+a::before{content:'·';margin:0 12px;color:rgba(214,182,120,.95)}
-}
-
-/* 21 déc. (suite) · à l'emplacement du titre courant, quatre versions (?sv=6 à 9) ; les langues montent en haut à droite */
-nav.tb .tb-x small{display:none}
-nav.tb .tb-x b{font-weight:inherit}
-@media (min-width:1100px),(min-width:1020px) and (orientation:landscape){
-  html.sv-6.tt-on.ovh nav.tb.ov .hd-1 .tb-l,html.sv-7.tt-on.ovh nav.tb.ov .hd-1 .tb-l,html.sv-8.tt-on.ovh nav.tb.ov .hd-1 .tb-l,html.sv-9.tt-on.ovh nav.tb.ov .hd-1 .tb-l{top:16px!important;right:0!important;bottom:auto!important}
-  html.sv-6.tt-on.ovh nav.tb.ov .hd-1 .tb-x,html.sv-7.tt-on.ovh nav.tb.ov .hd-1 .tb-x,html.sv-8.tt-on.ovh nav.tb.ov .hd-1 .tb-x,html.sv-9.tt-on.ovh nav.tb.ov .hd-1 .tb-x{left:0;right:0;justify-content:center}
-  html.sv nav.tb.ov .tb-x a:hover b{color:#E9D3A2}
-  /* 6 · petites capitales liées par l'esperluette du slogan */
-  html.sv-6.tt-on.ovh nav.tb.ov .hd-1 .tb-x{top:12px;gap:0}
-  html.sv-6 nav.tb.ov .tb-x a{font-size:9.5px!important;letter-spacing:3.2px!important;color:rgba(255,252,244,.82)!important}
-  html.sv-6 nav.tb.ov .tb-x a+a::before{content:'&';font:italic 400 19px/0 'Libre Caslon Display','EB Garamond',serif;letter-spacing:0;margin:0 16px 0 13px;color:rgba(222,192,132,.95);vertical-align:-2px}
-  /* 7 · l'italique de la revue, filet d'or qui se dessine au survol */
-  html.sv-7.tt-on.ovh nav.tb.ov .hd-1 .tb-x{top:9px;gap:44px}
-  html.sv-7 nav.tb.ov .tb-x a{font:italic 400 17px/1.1 'EB Garamond',serif!important;letter-spacing:.3px!important;text-transform:none!important;position:relative}
-  html.sv-7 nav.tb.ov .tb-x a::after{content:'';position:absolute;left:0;right:0;bottom:-4px;border-top:.5px solid rgba(222,192,132,.95);transform:scaleX(.18);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-  html.sv-7 nav.tb.ov .tb-x a:hover::after{transform:none}
-  /* 8 · la ligne de tête : un filet sur toute la largeur, les deux ouvrages au milieu, les langues au bout */
-  html.sv-8.tt-on.ovh nav.tb.ov .hd-1 .tb-x{top:12px;left:0;right:118px;gap:0;justify-content:flex-start}
-  html.sv-8.tt-on.ovh nav.tb.ov .hd-1 .tb-x::before,html.sv-8.tt-on.ovh nav.tb.ov .hd-1 .tb-x::after{content:'';flex:1;height:0;border-top:.5px solid rgba(255,252,244,.38);margin:0 22px}
-  html.sv-8.tt-on.ovh nav.tb.ov .hd-1 .tb-x::before{margin-left:0}
-  html.sv-8 nav.tb.ov .tb-x a{font-size:9.5px!important;letter-spacing:3px!important;color:rgba(255,252,244,.82)!important}
-  html.sv-8 nav.tb.ov .tb-x a+a::before{content:'';display:inline-block;width:3px;height:3px;border-radius:50%;background:rgba(222,192,132,.95);margin:0 18px 2px;vertical-align:middle}
-  html.sv-8.tt-on.ovh nav.tb.ov .hd-1 .tb-l{top:16px!important}
-  /* 9 · les deux ouvrages : titre en petites capitales et sous-titre en italique, de part et d'autre d'un filet */
-  html.sv-9.tt-on.ovh nav.tb.ov .hd-1 .tb-x{top:30px;gap:0;align-items:stretch}
-  html.sv-9 nav.tb.ov .tb-x a{display:flex;flex-direction:column;align-items:center;gap:9px;padding:0 30px;font-size:9.5px!important;letter-spacing:3px!important;color:rgba(255,252,244,.86)!important}
-  html.sv-9 nav.tb.ov .tb-x a+a{border-left:.5px solid rgba(222,192,132,.7)}
-  html.sv-9 nav.tb.ov .tb-x small{display:block;font:italic 400 14px/1 'EB Garamond',serif;letter-spacing:.2px;text-transform:none;color:rgba(255,252,244,.66)}
-}
-html.sv nav.tb .hd-1 .tb-x{pointer-events:none}html.sv nav.tb .hd-1 .tb-x a{pointer-events:auto}
-
-/* 21 déc. (3) · dans la barre de menu, à la place des langues, quatre versions (?sv=a à d) ; les langues montent en haut à droite */
-@media (min-width:1100px),(min-width:1020px) and (orientation:landscape){
-  html.sv-a.tt-on.ovh nav.tb.ov .hd-1 .tb-l,html.sv-b.tt-on.ovh nav.tb.ov .hd-1 .tb-l,html.sv-c.tt-on.ovh nav.tb.ov .hd-1 .tb-l,html.sv-d.tt-on.ovh nav.tb.ov .hd-1 .tb-l{top:14px!important;right:0!important;bottom:auto!important}
-  html.sv-a.tt-on.ovh nav.tb.ov .hd-1 .tb-x,html.sv-b.tt-on.ovh nav.tb.ov .hd-1 .tb-x,html.sv-c.tt-on.ovh nav.tb.ov .hd-1 .tb-x,html.sv-d.tt-on.ovh nav.tb.ov .hd-1 .tb-x{top:249px;right:0;height:44px;gap:0}
-  html.sv-a nav.tb.ov .tb-x a,html.sv-c nav.tb.ov .tb-x a,html.sv-d nav.tb.ov .tb-x a{font:400 10.5px/1 Outfit,'Noto Sans SC',sans-serif!important;letter-spacing:2.4px!important;text-shadow:0 0 10px rgba(16,12,9,.6)!important}
-  /* a · comme les rubriques, au bout de la barre, après un filet */
-  html.sv-a.tt-on.ovh nav.tb.ov .hd-1 .tb-x{padding-left:26px;gap:30px}
-  html.sv-a.tt-on.ovh nav.tb.ov .hd-1 .tb-x::before{content:'';position:absolute;left:0;top:13px;height:18px;border-left:.5px solid rgba(255,252,244,.4)}
-  html.sv-a nav.tb.ov .tb-x a{color:#fff!important}
-  /* b · en italique, reliés par l'esperluette d'or du slogan */
-  html.sv-b nav.tb.ov .tb-x a{font:italic 400 16px/1 'EB Garamond',serif!important;letter-spacing:.3px!important;text-transform:none!important;color:#fff!important}
-  html.sv-b nav.tb.ov .tb-x a+a::before{content:'&';font:italic 400 19px/0 'Libre Caslon Display','EB Garamond',serif;margin:0 12px 0 11px;color:rgba(222,192,132,.95)}
-  /* c · en or : les deux ouvrages de la revue, dans la couleur de l'esperluette */
-  html.sv-c.tt-on.ovh nav.tb.ov .hd-1 .tb-x{gap:0}
-  html.sv-c.tt-on.ovh nav.tb.ov .tb-x a{color:#DEC084!important}
-  html.sv-c.tt-on.ovh nav.tb.ov .tb-x a:hover{color:#fff!important}
-  html.sv-c nav.tb.ov .tb-x a+a::before{content:'';display:inline-block;width:4px;height:4px;transform:rotate(45deg);border:.5px solid #DEC084;margin:0 16px 2px;vertical-align:middle}
-  /* d · sous un filet d'or : le haut de la barre devient or au-dessus des deux ouvrages */
-  html.sv-d.tt-on.ovh nav.tb.ov .hd-1 .tb-x{gap:30px;padding-left:22px}
-  html.sv-d.tt-on.ovh nav.tb.ov .hd-1 .tb-x::before{content:'';position:absolute;left:0;right:0;top:-.5px;border-top:1.5px solid #DEC084}
-  html.sv-d nav.tb.ov .tb-x a{color:#fff!important}
-}
