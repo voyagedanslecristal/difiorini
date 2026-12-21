@@ -30,7 +30,7 @@
    Styles : parties.css. */
 (function () {
   /* le filet d'encre (?pt=h) est le réglage de la une, choisi par Laura-Rachel le 20 décembre 2026 ; ?pt=0 l'enlève, les autres lettres restent à essayer */
-  var M = (location.search.match(/[?&]pt=([0-9a-l])/) || [])[1] || 'h'; if (M === '0') return;
+  var M = (location.search.match(/[?&]pt=([0-9a-l])/) || [])[1] || 'l'; if (M === '0') return;
   var H = document.documentElement; H.classList.add('gp', 'gp' + M);
   var NS = 'http://www.w3.org/2000/svg', PI = Math.PI;
   function $(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
@@ -349,7 +349,7 @@
   /* chaque bloc est une feuille de Lin translucide : les grandes parties, et aussi la frise, le lexique, le mot du jour, l'atlas
      et le collier de Bizmoune. La nouvelle feuille glisse par-dessus ; celle de dessous ralentit et se lit à travers, en semi-opacité. */
   /* ?cq=7, 8, 9 (ou plusieurs chiffres ensemble, ?cq=789) : des raffinements posés sur le vélin (5) */
-  var CQ_S = (location.search.match(/[?&]cq=([1-9]+)/) || [])[1] || '1', CQ_X = /[789]/.test(CQ_S);
+  var CQ_S = (location.search.match(/[?&]cq=([1-9]+)/) || [])[1] || '7', CQ_X = /[789]/.test(CQ_S); /* par défaut : le vélin et le calque dépoli, choisis par Laura-Rachel le 21 décembre 2026 */
   var CQ_N = 0, CQ = [], CQ_V = CQ_X ? '5' : CQ_S.charAt(0), CQM = { '1': 48, '2': 0, '3': 48, '4': 48, '5': 48, '6': 48 }, CQ_P = CQ_V === '5' || CQ_V === '6';
   if (M === 'l') { H.classList.add('gp-cq' + CQ_V); if (CQ_X) CQ_S.split('').forEach(function (k) { if (k > '6') H.classList.add('gp-cq' + k); }); }
   /* 8 · le bord frangé : le filtre qui déchire doucement le bord de la feuille, comme un papier à la cuve */
