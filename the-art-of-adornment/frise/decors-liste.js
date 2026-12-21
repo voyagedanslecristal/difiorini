@@ -1,4 +1,5 @@
-/* Les décors proposés pour chaque époque (?decor=6&dc=…) : cinq par époque, a à e. Pièces d'Eugène Cicéri (Met, domaine public),
+/* Les décors de chaque époque (?decor=6&dc=…). Préhistoire, Antiquité, Moyen Âge, Renaissance : un décor composé avec les pièces
+   retenues par Laura-Rachel le 21 décembre. Grand Siècle et Lumières : cinq au choix, a à e. Pièces d'Eugène Cicéri (Met, domaine public),
    le numéro est celui de l'objet au musée. Une pièce : [fichier, x, largeur, bas, retournée, taille d'apparition] (voir decors.js).
    Chaque décor commence par un terrain (le titre de l'époque reste dégagé), puis alterne portiques et terrains. */
 (function () {
@@ -8,35 +9,21 @@
   function W(f, r, w, b) { w = w || 2.3; return ['p-' + f, 0, w, b || .95, r ? 1 : 0, 1.8 / w, 1]; }             // un grand portique d'arbres : sort de l'air quand il déborde l'écran, on passe dessous
   function E(f, x, w, b, r) { return ['p-' + f, x, w, b || .9, r ? 1 : 0]; }                  // une pièce posée (châssis de côté, terrain, fabrique)
   function T(f, x, w, b, r) { return ['p-' + f, x, w, b || .9, r ? 1 : 0, 0, 1]; }            // un terrain en frise (mer, balustrade, pont)
+  function D(c, h) { c[9] = h; return c; }                                                    // un demi-portique : 'g' la moitié gauche, 'd' la droite
   var LAM = [['p-387289', 0, 1.9, .4, 0, 0, 0], E(358943, -.72, .5, .95), E(358943, .72, .5, .95, 1)];
   window.__DECORS = {
-    0: [
-      { n: 'La grotte', pl: [[E(387355, -.3, .9), E(359098, .6, .4)], [G(357849)], [E(387355, .3, .8)], [G(357849, 1)]] },
-      { n: 'La grotte rouge', pl: [[E(387355, .3, .8)], [G(387374)], [E(359098, -.55, .45)], [G(387374, 1)]] },
-      { n: 'La caverne', pl: [[E(359098, -.55, .45)], [G(387341)], [E(387355, .3, .8)], [G(387341, 1)]] },
-      { n: 'Les colonnes de pierre', pl: [[E(387355, -.3, .8)], [E(387291, 0, 1.9, .93)], [E(359098, .5, .4)], [E(387291, 0, 1.9, .93, 1)]] },
-      { n: 'La for\u00eat premi\u00e8re', pl: [[E(359098, -.5, .45), E(358409, 0, 1.7, .8)], [W(387354)], [E(387355, .3, .8)], [W(387354, 1)]] }
+    0: [   // la Préhistoire : la caverne (ses deux côtés), le grand pilier de la grotte à gauche, la roche ; rien de bâti
+      { n: 'La caverne', pl: [[E(358409, 0, 1.7, .8)], [G(387341)], [D(G(357849), 'g'), D(G(387341), 'd')], [G(387341, 1)]] }
     ],
-    1: [
-      { n: 'Les palmiers', pl: [[E(358706, -.6, .7, .9, 1)], [P(387300, 0, 2)], [T(358698, 0, 1.1)], [P(387300, 1, 2)]] },
-      { n: 'L\u2019oasis', pl: [[E(358697, .5, .6, .92, 1)], [P(358700, 0, 2)], [E(358706, -.6, .7, .9, 1)], [P(358700, 1, 2)]] },
-      { n: 'La tente', pl: [[T(359046, 0, 1.7, .92)], [P(387292)], [E(358697, .5, .6, .92, 1)], [P(387292, 1)]] },
-      { n: 'Le temple', pl: [[E(358697, -.5, .6, .92)], [E(359052, .66, .8, .93)], [T(358698, 0, 1.1)], [E(359052, -.66, .8, .93, 1)]] },
-      { n: 'La pirogue', pl: [[T(359046, 0, 1.7, .92)], [P(387314)], [E(358697, -.5, .6, .92)], [P(387314, 1)]] }
+    1: [   // l'Antiquité : les palmiers, le temple, la pirogue sur la mer
+      { n: 'Palmiers, temple et pirogue', pl: [[E(358706, -.6, .7, .9, 1)], [P(387300, 0, 2)], [T(359046, 0, 1.7, .92)], [E(359052, .66, .8, .93)],
+        [E(358697, -.5, .6, .92)], [P(387314)], [T(358698, 0, 1.1)], [E(359052, .66, .8, .93), E(359052, -.66, .8, .93, 1)]] }
     ],
-    2: [
-      { n: 'La for\u00eat', pl: [[E(358702, -.3, .55)], [W(387354)], [E(359108, .3, .34)], [W(387354, 1)]] },
-      { n: 'L\u2019arche au lierre', pl: [[E(359108, -.3, .34)], [G(358941)], [E(358704, .35, .6)], [G(358941, 1)]] },
-      { n: 'La fontaine', pl: [[E(359108, .12, .5)], [E(387301, .22, 1.6, .93)], [E(358704, -.4, .6)], [E(387301, -.22, 1.6, .93, 1)]] },
-      { n: 'Le camp', pl: [[E(358702, -.4, .6)], [E(358704, .5, .7), E(387301, -.22, 1.6, .93, 1)], [E(359108, .25, .34)], [E(358702, .5, .6, .9, 1), E(387301, .22, 1.6, .93)]] },
-      { n: 'Le pont', pl: [[T(387343, 0, 1.5)], [E(387301, .22, 1.6, .93)], [E(359108, -.3, .34)], [E(387301, -.22, 1.6, .93, 1)]] }
+    2: [   // le Moyen Âge : l'arche au lierre, la fontaine gothique entière, le grand arbre
+      { n: 'L\u2019arche au lierre', pl: [[E(359108, -.46, .42)], [E(387301, .22, 1.6, .93)], [G(358941)], [E(359108, .46, .42, .9, 1)], [E(387301, -.22, 1.6, .93, 1)], [G(358941, 1)]] }
     ],
-    3: [
-      { n: 'Les pins', pl: [[E(357991, -.25, .7)], [F(387352)], [E(387356, .35, .42)], [F(387352, 1)]] },
-      { n: 'La pin\u00e8de', pl: [[E(359278, .3, .6)], [F(387353)], [E(357991, -.2, .7)], [F(387353, 1)]] },
-      { n: 'La villa', pl: [[E(387356, -.4, .42)], [E(387301, .22, 1.6, .93)], [E(357991, 0, .8)], [E(387301, -.22, 1.6, .93, 1)]] },
-      { n: 'Le treillage', pl: [[T(359294, 0, 1.2)], [P(359276)], [E(359278, 0, .6)], [P(359276, 1)]] },
-      { n: 'Le pont', pl: [[T(387343, 0, 1.4)], [F(387353)], [E(387356, -.35, .42)], [E(387301, .22, 1.6, .93)]] }
+    3: [   // la Renaissance : la villa, les pins, le treillage
+      { n: 'Villa, pins et treillage', pl: [[E(357991, -.34, .72)], [F(387352)], [E(357991, .34, .72, .9, 1), E(387356, -.5, .36)], [F(387352, 1)], [P(359276)]] }
     ],
     4: [
       { n: 'Le rideau', pl: [[T(359280, 0, 1.4)], [G(387324)], [E(359278, .25, .6)], [G(387324, 1)]] },

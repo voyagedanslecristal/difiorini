@@ -14,6 +14,7 @@
   // b : bas de la pièce (part de la hauteur) · r : 1 = retournée · f : taille où elle sort de l'air (-1 : quand les bords
   // de sa feuille ont quitté l'écran, pour les voûtes et les rideaux) · t : 1 = en frise, prolongée de chaque côté par son reflet
   // · m : taille où elle nous a dépassés (3,2 par défaut) · o : 1 = rideau d'arbres, qui descend dans les dessous quand on l'atteint. Un plan = plusieurs pièces à la même profondeur.
+  // · h : 'g' ou 'd' = demi-portique, on n'en montre que la moitié gauche ou droite (la voûte, hors de l'écran, cache la coupe).
   // Un décor : n (nom), pl (ses plans, qui se suivent en profondeur et recommencent).
   var DEC = window.__DECORS || {};
   function cla(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
@@ -68,6 +69,7 @@
       im = new Image(); im.alt = ''; im.decoding = 'async'; im.src = u; if (i) im.className = 'm';   // la forêt, la roche, la mer continuent, on ne voit jamais le bord de la feuille
       d.insertBefore(im, d.firstChild);
     }
+    if (c[9]) { var cp = c[9] === 'g' ? 'inset(-6% 50% -6% -106%)' : 'inset(-6% -106% -6% 50%)'; d.style.webkitClipPath = cp; d.style.clipPath = cp; }   // un demi-portique : on n'en garde qu'un côté
     box.appendChild(d); q.el = d; q.hh = -1;
   }
   function loin(q) {                                       // taille où la pièce sort de l'air ; -1 : quand les bords de sa feuille ont quitté l'écran
@@ -115,9 +117,12 @@
         if (!q.el) make(q, H);
         q.Wp = q.bw * s; q.Hp = q.bh * s;
         q.X = W / 2 + c[1] * H * s - q.Wp / 2; q.Y = (VY + (c[3] - VY) * s) * H - q.Hp;
-        if (s > 1.12 && !(c[1] === 0 && c[2] >= 1.9 && c[3] >= .93))     // une fois dépassés, les terrains descendent dans les dessous,
+        if (s > 1 && Math.abs(c[1]) >= .12 && c[3] >= .7 && !c[6]) {       // une pièce posée de côté sort par son côté, comme un châssis qu'on tire en coulisse :
+          q.X += (c[1] < 0 ? -1 : 1) * 2.2 * H * (s - 1) * (s - 1);       // elle glisse, son pied reste au bord de la scène, on ne la voit jamais coupée par le bas
+          if (q.Y > H - .88 * q.Hp) q.Y = H - .88 * q.Hp;
+        } else if (s > 1.12 && !(c[1] === 0 && c[2] >= 1.9 && c[3] >= .93))     // une fois dépassés, les terrains du milieu (mer, balustrade) descendent dans les dessous,
           q.Y += (c[3] < .7 ? -1.2 : 1.2) * H * (s - 1.12) * (s - 1.12);  // les pièces suspendues montent dans les cintres ; les portiques, on les traverse
-        if (c[8] && s > 1.05) q.Y += 3 * H * Math.pow(s - 1.05, 1.5);       // un rideau d'arbres descend dans les dessous quand on l'atteint
+        if (c[8] && s > 1.05) q.Y += 5 * H * Math.pow(s - 1.05, 1.4);       // un rideau d'arbres descend dans les dessous quand on l'atteint
         show = q.X - t3 * q.Wp < W && q.X + q.Wp * (1 + t3) > 0 && q.Y < H && q.Y + q.Hp > 0;
       }
       if (!show) { if (q.on) { q.el.style.visibility = 'hidden'; q.on = 0; } return; }
@@ -129,20 +134,7 @@
         q.hh = q.h;
         q.el.style.filter = (q.h > .004 ? 'contrast(' + ((1 - q.h) / (1 + .78 * q.h)).toFixed(3) + ') brightness(' + (1 + .78 * q.h).toFixed(3) + ') sepia(' + (.2 * q.h).toFixed(3) + ') ' : '') + OMB;
       }
-      q.el.style.opacity = cla((s - far) / .04).toFixed(3);
-      if (Math.abs(q.h - q.hh) > .008) {                    // le lointain est plus pâle : toute la pièce s'éclaircit, son contour reste net
-        q.hh = q.h;
-        q.el.style.filter = (q.h > .004 ? 'contrast(' + ((1 - q.h) / (1 + .78 * q.h)).toFixed(3) + ') brightness(' + (1 + .78 * q.h).toFixed(3) + ') sepia(' + (.2 * q.h).toFixed(3) + ') ' : '') + OMB;
-      }
-      q.el.style.opacity = cla((s - far) / .04).toFixed(3);
-      if (q.im) {
-        var of = s > 1.02 ? 2 * H * (s - 1.02) / s : 0, fl = c[4] ? ' scaleX(-1)' : '';
-        if (Math.abs(of - q.of) > .3) {
-          q.of = of;
-          q.im[0].style.transform = 'translateX(' + (c[4] ? of : -of).toFixed(1) + 'px)' + fl;
-          q.im[1].style.transform = 'translateX(' + (c[4] ? -of : of).toFixed(1) + 'px)' + fl;
-        }
-      }    // elle sort de l'air d'une pièce, contour net
+      q.el.style.opacity = cla((s - far) / .04).toFixed(3);   // elle sort de l'air d'une pièce, contour net
       if (!q.on) { q.el.style.visibility = 'visible'; q.on = 1; }
       var a;                                               // la pièce la plus proche derrière chaque titre décide de sa couleur
       if (-d > zg && (a = couvre(q, RG, W, H))) { zg = -d; tg = a; }
