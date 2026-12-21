@@ -1799,7 +1799,7 @@ body[data-xe=satin] .col[aria-pressed] .bk .rs li{padding-top:7px!important;padd
 <!-- Publication (21 décembre 2026) : cette page est affichée dans difiorini.com/research, sous la vraie barre de menu du site
      (la même que sur Writing). Ouverte seule, elle renvoie vers /research. Les panneaux d'essais restent cachés (?essais=1 pour les revoir). -->
 <script>(function(){var q=location.search,H=document.documentElement;if(window.top===window&&!/[?&]seule=1/.test(q)){location.replace('/research'+(/[?&]essais=1/.test(q)?'?essais=1':''));return}
-if(/[?&]essais=1/.test(q))H.classList.add('essais');if(!/[?&]objets=4/.test(q))H.classList.add('sept7');H.classList.add('emb');var m=q.match(/[?&]dp=([12])/);if(m)H.setAttribute('data-dp',m[1]);m=q.match(/[?&]tc=([a-z]+)/);if(m)H.setAttribute('data-tc',m[1]);})();</script>
+if(/[?&]essais=1/.test(q))H.classList.add('essais');if(!/[?&]objets=4/.test(q))H.classList.add('sept7');H.classList.add('emb');var m=q.match(/[?&]dp=([1-4])/);if(m)H.setAttribute('data-dp',m[1]);m=q.match(/[?&]tc=([a-z]+)/);if(m)H.setAttribute('data-tc',m[1]);})();</script>
 <style>
 html:not(.essais) #vb,html:not(.essais) #vr,html:not(.essais) #ex{display:none!important}
 html.sept7 .hero .tw8,html.sept7 .hero .cg8,html.sept7 .hero .fig,html.sept7 .hero .xo,html.sept7 .hero .rf,html.sept7 .hero .rfo,html.sept7 .hero .au8,html.sept7 .hero .dc8:not(.s7d),html.sept7 .hero .lzw,html.sept7 .hero .dlb,html.sept7 .hero .hd{display:none!important}
@@ -1808,20 +1808,13 @@ html.emb body{padding-top:0!important}
 html.emb .stage{height:100vh!important}
 html.emb #ld,html.emb #gr,html.emb #rp,html.emb #se{top:0!important}
 /*DP*/
-/* ?dp=1 : « parure, » rejoint « de la » ; ?dp=2 : les lignes alternent gauche / droite, « au luxe » au centre.
-   Dans les deux, une grande tache d'aquarelle part du centre à l'arrivée, puis s'apaise. */
-html[data-dp] body .hero .hl .d{left:26%!important;right:auto!important}
-html[data-dp="2"] body .hero .hl .e{left:auto!important;right:4%!important}
-html[data-dp="2"] body .hero .hl .f{left:33.8%!important;right:auto!important}
-.hero .s7c{position:absolute;pointer-events:none;left:calc(var(--x0) + 387*var(--u));top:calc(var(--y0) + 395*var(--u));width:calc(760*var(--u));height:calc(760*var(--u));translate:-50% -50%;
-  opacity:.95;scale:1;transition:opacity 3s ease,scale 4.2s cubic-bezier(.16,.8,.2,1)}
-.hero .s7c img{position:absolute;width:74%;height:74%;object-fit:contain;filter:blur(1.5px)}
-.hero .s7c img:nth-child(1){left:2%;top:6%}
-.hero .s7c img:nth-child(2){left:24%;top:22%;rotate:140deg}
-.hero .s7c img:nth-child(3){left:10%;top:26%;rotate:-70deg;opacity:.55}
-.stage.pre .hero .s7c{opacity:0;scale:.35;transition:none}
-.hero .s7c.fin{opacity:.3;transition:opacity 5s ease}
-@media (prefers-reduced-motion:reduce){.hero .s7c{transition:none}}
+/* seul le texte bouge (bijoux et aquarelle inchangés).
+   ?dp=1 : « sur l'art » monte sur la ligne de « Recherches », dans les chaînes du triton
+   ?dp=2 : de plus, « des gemmes » descend un peu pour sortir de la bulla
+   ?dp=3 : de plus, « de la » rejoint « parure, » à droite */
+html[data-dp] body .hero .hl .b{top:19%!important}
+html[data-dp="2"] body .hero .hl .e,html[data-dp="3"] body .hero .hl .e{top:61.6%!important}
+html[data-dp="3"] body .hero .hl .c{left:auto!important;right:calc(4% + 3.05em)!important}
 /* couleurs du titre (?tc=) */
 html[data-tc] body:not(#_) .hero .hl:not(.hk):not(.hg):not(.hgo) :is(span,span *){color:var(--tc)!important}
 html[data-tc="noir"]{--tc:#1C1916}
@@ -2817,17 +2810,12 @@ body.sept.s7on .hero .hl .m{opacity:0!important}
   {ch:'Ailleurs',t:'Ornement nasal moche',f:'AIL02_ornement_nasal_moche.png',x:286,y:566,w:180,h:107.4,ton:'or',rgb:'184,132,59',s:2.4},
   {ch:'Figures',t:'Cosme de Médicis en lapis-lazuli',f:'FIG02_cosme_de_medicis.png',x:62,y:262,w:150,h:200,ton:'ard',rgb:'65,111,179',s:3},
   {ch:'Mythes',t:'Triton sur une créature marine',f:'MYT02_triton.png',x:478,y:128,w:196,h:262.36,ton:'or',rgb:'167,155,90',s:1.4}];
- /* 21 décembre 2026 : même base, titre mieux ordonné et bijoux rangés autour (?dp=1 ou 2), inactif par défaut */
- var DP={"1":[[422,74,174,130],[459,355,168,226],[638,442,126,126],[380,591,84,77],[243,265,179,105],[43,226,135,179],[611,11,154,205]],"2":[[422,74,174,130],[132,465,149,200],[475,355,118,118],[638,368,84,77],[222,268,179,105],[43,233,126,168],[611,11,154,205]]},dp=DP[document.documentElement.getAttribute('data-dp')];
- if(dp)O.forEach(function(o,i){o.x=dp[i][0];o.y=dp[i][1];o.w=dp[i][2];o.h=dp[i][3]});
+  var dp=document.documentElement.getAttribute('data-dp');
  var B=document.body,tries=0;
  function go(){
   var pg=document.querySelector('.hero .pg'),hk=pg&&pg.querySelector('.hl.hk'),hl=pg&&pg.querySelector('.hl:not(.hk):not(.hg):not(.hgo)');
   if(!pg||!hk||!hl){if(++tries<200)return setTimeout(go,50);return}
   B.classList.add('sept');B.dataset.xpo='non';B.dataset.xlo='non';B.dataset.xau='non';B.dataset.xac='non';
-  if(dp){var c7=document.createElement('div');c7.className='s7c';c7.innerHTML='<img alt="" src="img/a2_or.webp"><img alt="" src="img/a2_ard.webp"><img alt="" src="img/a2_tur.webp">';pg.insertBefore(c7,pg.firstChild.nextSibling);
-   var st=document.getElementById('stage'),t7=0,ob=function(){if(st&&st.classList.contains('pre')){clearTimeout(t7);t7=0;c7.classList.remove('fin')}else if(!t7)t7=setTimeout(function(){c7.classList.add('fin')},9000)};
-   ob();if(st)new MutationObserver(ob).observe(st,{attributes:true,attributeFilter:['class']})}
   var first=pg.querySelector('.fig')||hl,dc=document.createElement('p');dc.className='dc8 s7d';dc.setAttribute('aria-live','polite');pg.appendChild(dc);
   var act=-1,hov=-1,nxt=5,tm=0,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var hs=[].slice.call(pg.querySelectorAll('.hs [data-go]'));
