@@ -210,24 +210,32 @@
     }, TK = { fr: 'Trois essais', en: 'Three essays', it: 'Tre saggi', zh: '三篇文章' };
     var bg = el('div', 'tj-bg'); bg.setAttribute('aria-hidden', 'true'); nav.appendChild(bg);
     /* Le grain de pellicule (21 décembre 2026). Trois degrés : 1 le grain seul ; 2 le grain, le travelling et la profondeur ; 3 la révélation, où le tableau monte
-       du noir en noir et blanc puis prend ses couleurs. Le degré retenu est GRAIN ; ?gr=0 à 3 permet de comparer. */
+       du noir en noir et blanc puis prend ses couleurs. Le degré retenu est GRAIN ; ?gr=0 à 3 permet de comparer.
+       La force du grain est FORCE : .024 un souffle, .04 léger, .064 marqué ; ?gf=0 à 3 permet de comparer (0 : sans grain). */
     var GRAIN = 3, gm = location.search.match(/[?&]gr=([0-3])/), GR = gm ? +gm[1] : GRAIN;
+    var fm = location.search.match(/[?&]gf=([0-3])/), FORCE = fm ? [0, .024, .04, .064][+fm[1]] : .04;
     if (GR) pellicule();
     function pellicule() {
       root.classList.add('tj-gr', 'tj-gr' + GR);
       var g = el('i', 'tj-gn'), fait = 0; bg.appendChild(g);
-      /* le grain : une petite plaque de points clairs et sombres, tirée au sort une fois, que l'on déplace à chaque image */
+      /* le grain : une plaque de grains clairs et de grains sombres, doux, à la taille des points de l'écran, tirée au sort une fois puis déplacée 24 fois par seconde.
+         Elle est mêlée au tableau « en incrustation » (mix-blend-mode:overlay, dans la feuille de style) : chaque grain éclaircit ou assombrit un peu ce qu'il recouvre,
+         en proportion de la lumière qui s'y trouve. Sur le noir, il ne reste rien ; sur un visage, c'est un grain de pellicule très fin. */
       function semer() {
         if (fait) return; fait = 1;
-        var d = window.devicePixelRatio || 1, n = 256, c = document.createElement('canvas'), x, im, p, i, v;
-        c.width = c.height = n; x = c.getContext('2d'); im = x.createImageData(n, n); p = im.data;
-        for (i = 0; i < p.length; i += 4) {
-          v = (Math.random() + Math.random() + Math.random() + Math.random() - 2) / 2;
-          if (v > 0) { p[i] = 255; p[i + 1] = 245; p[i + 2] = 230; } else { p[i] = 9; p[i + 1] = 6; p[i + 2] = 4; }
-          p[i + 3] = Math.min(255, Math.abs(v) * 255);
+        var fin = (window.devicePixelRatio || 1) >= 1.5, n = fin ? 512 : 256, N = n * n, a = new Float32Array(N), b = new Float32Array(N), i, x, y, s = 0, c = document.createElement('canvas'), k, im, p, v, t;
+        for (i = 0; i < N; i++) a[i] = Math.random() + Math.random() + Math.random() + Math.random() - 2;
+        if (fin) {   /* sur un écran fin, on adoucit : les grains se tiennent par petits amas ; les bords se raccordent, la plaque se répète sans couture */
+          for (y = 0; y < n; y++) for (x = 0; x < n; x++) { i = y * n + x; b[i] = (a[y * n + (x + n - 1) % n] + 2 * a[i] + a[y * n + (x + 1) % n]) / 4; }
+          for (y = 0; y < n; y++) for (x = 0; x < n; x++) { i = y * n + x; a[i] = (b[((y + n - 1) % n) * n + x] + 2 * b[i] + b[((y + 1) % n) * n + x]) / 4; }
         }
-        x.putImageData(im, 0, 0);
-        g.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')'; g.style.setProperty('--gro', d >= 1.5 ? '.21' : '.16');   /* sur un écran fin, chaque point couvre deux pixels et s'adoucit : on peut l'appuyer un peu plus */
+        for (i = 0; i < N; i++) s += a[i] * a[i]; s = Math.sqrt(s / N);
+        c.width = c.height = n; k = c.getContext('2d'); im = k.createImageData(n, n); p = im.data;
+        for (i = 0; i < N; i++) { v = a[i] / s; t = v > 0 ? 255 : 0; p[i * 4] = t; p[i * 4 + 1] = t; p[i * 4 + 2] = t; p[i * 4 + 3] = Math.min(255, Math.abs(v) * 127); }
+        k.putImageData(im, 0, 0);
+        var pose = function (u) { g.style.backgroundImage = 'url(' + u + ')'; };
+        if (c.toBlob) c.toBlob(function (bl) { pose(bl ? URL.createObjectURL(bl) : c.toDataURL('image/png')); }, 'image/png'); else pose(c.toDataURL('image/png'));
+        g.style.setProperty('--gro', (FORCE * (fin ? 1 : .8)).toFixed(3));   /* sur un écran ordinaire les grains sont plus gros : on les retient un peu */
       }
       new MutationObserver(function () { if (nav.classList.contains('lc-ouv') && root.clientWidth > 900) semer(); }).observe(nav, { attributes: true, attributeFilter: ['class'] });
       /* la profondeur : le tableau glisse un peu à l'opposé de la souris */
