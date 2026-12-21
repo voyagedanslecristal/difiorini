@@ -252,7 +252,7 @@
     new MutationObserver(ecrire).observe(so, { childList: true, characterData: true, subtree: true }); ecrire();
   })();
   var t = 0;
-  /* sous les langues (219) : l'Encyclopédie et le Lexique des pierres, en petites capitales discrètes ; sur téléphone, dans le menu */
+  /* 219 : l'Encyclopédie et le Lexique des pierres au bout de la barre de menu (21 déc.) ; sur téléphone, dans le menu */
   function savoirs() {
     var nav = q1('nav.tb'); if (!nav) return; var u = UI[L()], lg = q1('.hd-1 .tb-l', nav), mm = q1('.hd-m', nav);
     var x = q1('.tb-x', nav); if (!x && lg) { x = el('span', 'tb-x'); x.setAttribute('role', 'group'); lg.parentNode.insertBefore(x, lg.nextSibling); }
