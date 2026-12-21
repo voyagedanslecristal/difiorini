@@ -348,7 +348,8 @@
   /* ───────── les calques ───────── */
   /* chaque bloc est une feuille de Lin translucide : les grandes parties, et aussi la frise, le lexique, le mot du jour, l'atlas
      et le collier de Bizmoune. La nouvelle feuille glisse par-dessus ; celle de dessous ralentit et se lit à travers, en semi-opacité. */
-  var CQ = [];
+  var CQ_N = 0, CQ = [], CQ_V = (location.search.match(/[?&]cq=([1-4])/) || [])[1] || '1', CQM = { '1': 48, '2': 0, '3': 48, '4': 48 };
+  if (M === 'l') H.classList.add('gp-cq' + CQ_V);
   function estFeuille(e) {
     return e.classList.contains('pv-rs') || e.classList.contains('tf') || e.classList.contains('up-pi') || e.classList.contains('gp-mot') ||
       e.classList.contains('tg-at') || !!e.querySelector(':scope .phr');
@@ -358,34 +359,42 @@
     /* le mot du jour devient une feuille à lui : il sort du bandeau du lexique, avec la même mise en page */
     var mj = ct.querySelector('.up-pi .up-mj');
     if (mj && !ct.querySelector('.gp-mot')) { var w = document.createElement('div'); w.className = 'gp-mot'; w.innerHTML = '<div class="up-st"></div>'; w.firstChild.appendChild(mj); var pi = ct.querySelector('.up-pi'); pi.parentNode.insertBefore(w, pi.nextSibling); }
+    CQ_N = ct.children.length; CQ.forEach(function (c) { c.els.forEach(function (e) { e.style.transform = e.style.translate = e.style.opacity = ''; }); });
     var cur = null; CQ = [];
     Array.prototype.forEach.call(ct.children, function (e) {
       if (e.querySelector('.vit') || e.classList.contains('pv-ft')) cur = false;
       if (cur === false) return;
-      if (estFeuille(e) && (cur || e === Z[0].el)) { cur = { els: [], f: null }; CQ.push(cur); }
+      if (estFeuille(e) && (cur || e === Z[0].el)) { cur = { els: [], f: null, sec: !e.classList.contains('pv-rs') }; CQ.push(cur); }
       if (!cur) return; cur.els.push(e); e.classList.add('gp-cq'); e.style.zIndex = String(CQ.length + 1);
     });
     CQ.forEach(function (c, i) { var e = c.els[0];
       var f = e.querySelector(':scope > .gp-fe'); if (!f) { f = document.createElement('div'); f.className = 'gp-fe'; f.setAttribute('aria-hidden', 'true'); f.innerHTML = '<i class="gp-om"></i>'; e.insertBefore(f, e.firstChild); }
-      c.f = f; });
+      c.f = f; f.classList.toggle('gp-sec', !!c.sec); if (c.sec) f.dataset.s = String(CQ.filter(function (x, j) { return x.sec && j <= i; }).length % 2); });
     poseCalques();
   }
   function poseCalques() {
-    CQ.forEach(function (c) { if (!c.f) return; var e = c.els[0], last = c.els[c.els.length - 1];
-      var r = e.getBoundingClientRect(), z = r.width / (e.offsetWidth || r.width) || 1, b = last.getBoundingClientRect();
+    CQ.forEach(function (c) { if (!c.f) return; var e = c.els[0];
+      var r = e.getBoundingClientRect(), z = r.width / (e.offsetWidth || r.width) || 1, b = { bottom: r.bottom };
+      c.els.forEach(function (x) { var q = x.getBoundingClientRect(); if (q.height > 0 && q.bottom > b.bottom) b = q; });
       /* la mesure se fait sans les décalages en cours */
-      var dy = (parseFloat((e.style.transform.match(/-?[\d.]+/) || [0])[0]) || 0) + (parseFloat(((e.style.translate || '').split(' ')[1]) || 0) || 0);
-      c.z = z; c.h = b.bottom - r.top; c.f.style.height = (c.h / z + 70) + 'px'; });
+      c.z = z; c.h = b.bottom - r.top;
+      if (!c.sec) { c.f.style.height = (c.h / z + 70) + 'px'; return; }
+      /* les ajouts : une feuille plus petite, dans les marges de la page */
+      var col = document.querySelector('.pv-ct').getBoundingClientRect(), m = CQM[CQ_V] || 48, L = col.left - m, W = col.width + 2 * m;
+      if (CQ_V === '3') { if (c.f.dataset.s === '1') { W = innerWidth - L; } else { W = col.right + m; L = 0; } }
+      c.f.style.left = ((L - r.left) / z) + 'px'; c.f.style.width = (W / z) + 'px'; c.f.style.marginLeft = '0';
+      c.f.style.top = (-36 / z) + 'px'; c.f.style.height = ((c.h + 72) / z) + 'px'; });
   }
   function pasCalques() {
     var H = innerHeight;
     CQ.forEach(function (c, i) { if (!c.f) return;
-      var top = c.els[0].getBoundingClientRect().top - 70 * (c.z || 1);
+      var top = c.els[0].getBoundingClientRect().top - (c.sec ? 36 : 70);
       var t = cl((H - top) / H), a = ease(t), sous = CQ[i - 1];
       c.f.style.setProperty('--gp-a', a.toFixed(4));
-      c.els.forEach(function (e) { e.style.transform = a < 1 ? 'translateY(' + ((1 - a) * 34).toFixed(2) + 'px)' : ''; });
-      if (sous) {
-        var d = top >= H ? 0 : a, K = Math.min(H * 0.42, (c.h || H) * 0.8);
+      var sx = c.sec && CQ_V === '4' ? (c.f.dataset.s === '1' ? 1 : -1) : 0;
+      c.els.forEach(function (e) { e.style.transform = a < 1 ? (sx ? 'translateX(' + ((1 - a) * 90 * sx).toFixed(2) + 'px)' : 'translateY(' + ((1 - a) * (c.sec ? 20 : 34)).toFixed(2) + 'px)') : ''; });
+      if (sous && !c.sec) {
+        var d = top >= H ? 0 : a, K = c.sec ? 0 : Math.min(H * 0.42, (c.h || H) * 0.8, sous.sec ? (sous.h || H) * 0.25 : H);
         /* celle de dessous ralentit : on la lit à travers la nouvelle feuille, puis elle s'efface doucement */
         sous.els.forEach(function (e) {
           e.style.translate = d > 0 ? '0 ' + (d * K).toFixed(1) + 'px' : '';
@@ -430,7 +439,7 @@
     if (M === 'a') linteau();
     if (M === '6' || M === '8' || M === '9' || M === 'd' || M === 'f' || M === 'g') { couche(); poseBandes(); setInterval(poseBandes, 1600); }
     if ('hijk'.indexOf(M) >= 0) { couche(); poseBandes(); setInterval(poseBandes, 1600); }
-    if (M === 'l') { calques(); setInterval(poseCalques, 1500); }
+    if (M === 'l') { calques(); setInterval(function () { var ct = document.querySelector('.pv-ct'); if (ct && ct.children.length !== CQ_N) calques(); else poseCalques(); }, 1000); }
     if (M === 'e') { couche(); journee(); setInterval(journee, 1600); }
     if (M === 'f') { nuit(); setInterval(nuit, 1600); }
     pret = true; window.GP_PAS = pas; pas();

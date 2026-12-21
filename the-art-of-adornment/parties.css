@@ -143,3 +143,16 @@ html.gp-ta3 .gp-at h2{font:400 calc(var(--gp-fs,238px)*.4)/1 'Libre Caslon Displ
 html.gp-ta3 .gp-at p{margin:0;font:italic 400 22px/1.2 'EB Garamond',serif;color:#6a5c45}
 html.gp-ta3 .gp-at .gp-at-n{font:500 11px/1 'EB Garamond',serif;font-style:normal;letter-spacing:.2em;text-transform:uppercase;color:#8a7a5e}
 @media (max-width:760px){html.gp-ta2 .gp-at{display:block}html.gp-ta2 .gp-at p{text-align:left;font-size:19px;margin-top:8px}html.gp-ta3 .gp-at h2{font-size:15vw}}
+
+/* ───────── les ajouts (frise, lexique, mot du jour, atlas, « What Is a Jewel For? ») : des calques à part (?cq=1 à 4) ───────── */
+html.gpl .gp-fe.gp-sec .gp-om{display:none}
+/* 1 · la feuille posée : dans les marges, plus foncée, une ombre douce tout autour */
+html.gp-cq1 .gp-fe.gp-sec{background:rgba(226,211,184,.9);box-shadow:inset 0 1px 0 rgba(255,253,247,.85),0 1px 2px rgba(70,46,16,.08),0 14px 34px -10px rgba(70,46,16,.22)}
+/* 2 · la fiche : à la largeur du texte, plus foncée encore, bord net et ombre décalée comme un papier posé sur un autre */
+html.gp-cq2 .gp-fe.gp-sec{background:rgba(221,204,174,.92);box-shadow:inset 0 0 0 1px rgba(38,34,30,.14),5px 6px 0 rgba(70,46,16,.07)}
+/* 3 · le rabat : la feuille part d'un bord de l'écran et s'arrête dans la marge de l'autre, un côté puis l'autre */
+html.gp-cq3 .gp-fe.gp-sec{background:rgba(226,211,184,.9);box-shadow:inset 0 1px 0 rgba(255,253,247,.85),0 12px 30px -12px rgba(70,46,16,.22)}
+html.gp-cq3 .gp-fe.gp-sec[data-s="0"]{box-shadow:inset 0 1px 0 rgba(255,253,247,.85),8px 12px 30px -12px rgba(70,46,16,.25)}
+html.gp-cq3 .gp-fe.gp-sec[data-s="1"]{box-shadow:inset 0 1px 0 rgba(255,253,247,.85),-8px 12px 30px -12px rgba(70,46,16,.25)}
+/* 4 · glissée de côté : comme la feuille posée, mais elle arrive par le côté, une fois de gauche, une fois de droite */
+html.gp-cq4 .gp-fe.gp-sec{background:rgba(226,211,184,.9);box-shadow:inset 0 1px 0 rgba(255,253,247,.85),0 14px 34px -10px rgba(70,46,16,.22)}
