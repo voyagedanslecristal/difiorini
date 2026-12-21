@@ -160,3 +160,48 @@ html.v21-rg4 .v21-hv b{font-size:17px;top:218px}html.v21-rg4 .v21-hv em{display:
   html:is(.v21-ep4,.v21-ep5) #host .tg > .mp-era.v19 .en .nm{font-size:11.5px}
   html:is(.v21-ep4,.v21-ep5) #host .tg > .mp-era.v19 .en .bn{display:none}
 }
+
+/* ═══ Quatrième tour (21 décembre, 14 h) : plus spectaculaire, les bijoux à l'échelle d'Opinion ═══
+   ?ep=6 le trésor : six grands bijoux serrés, qui se chevauchent devant le mot ATLAS. ?ep=7 le bijou de l'époque : un seul, très grand, qui change avec l'époque.
+   ?rg=5 le cortège : tous les bijoux de l'atlas debout sur le filet, à leur date. */
+html:is(.v21-ep6,.v21-ep7) .v21-mot{font-size:262px;padding:0 2%;top:-6px}
+html.v21-ep6 #host .tg > .mp-era.v19 .ew::after{top:330px}
+html.v21-ep6 #host .tg > .mp-era.v19 .en::before{width:176%;flex:none;height:300px!important;margin:30px 0 0;padding:0}
+html.v21-ep6 #host .tg > .mp-era.v19 .en:hover,html.v21-ep6 #host .tg > .mp-era.v19 .en[aria-pressed="true"]{z-index:5}
+html.v21-ep6 #host .tg > .mp-era.v19 .en::after{top:10px;height:400px;left:-40%;right:-40%}
+html.v21-ep6 #host .tg > .mp-era.v19 .en:nth-of-type(1)::before{padding:0 30px;translate:calc(var(--mx,0)*-12px + 30px) 0}
+html.v21-ep6 #host .tg > .mp-era.v19 .en:nth-of-type(2)::before{padding:20px 18px 0;z-index:2}
+html.v21-ep6 #host .tg > .mp-era.v19 .en:nth-of-type(3)::before{padding:0 14px;z-index:3}
+html.v21-ep6 #host .tg > .mp-era.v19 .en:nth-of-type(4)::before{padding:0;z-index:2}
+html.v21-ep6 #host .tg > .mp-era.v19 .en:nth-of-type(5)::before{padding:0 26px}
+html.v21-ep6 #host .tg > .mp-era.v19 .en:nth-of-type(6)::before{padding:30px 24px 0;translate:calc(var(--mx,0)*-12px - 30px) 0}
+html.v21-ep7 #host .tg > .mp-era.v19 .en{position:static!important;padding-top:342px!important}
+html.v21-ep7 #host .tg > .mp-era.v19 .ew::after{top:320px}
+html.v21-ep7 #host .tg > .mp-era.v19 .en::before{position:absolute!important;left:0!important;right:0!important;top:0!important;width:auto;height:320px!important;margin:0;padding:6px 0 0;opacity:0;scale:.96;transition:opacity .7s,scale 1s cubic-bezier(.2,.7,.2,1),translate .6s cubic-bezier(.2,.7,.2,1)}
+html.v21-ep7 #host .tg > .mp-era.v19 .en::after{left:22%!important;right:22%!important;top:-30px;height:440px;opacity:0!important}
+html.v21-ep7 #host .tg > .mp-era.v19:is(:not([data-foc]),[data-foc=""]) .en:nth-of-type(4)::after,html.v21-ep7 #host .tg > .mp-era.v19[data-foc="0"] .en:nth-of-type(1)::after,html.v21-ep7 #host .tg > .mp-era.v19[data-foc="1"] .en:nth-of-type(2)::after,html.v21-ep7 #host .tg > .mp-era.v19[data-foc="2"] .en:nth-of-type(3)::after,html.v21-ep7 #host .tg > .mp-era.v19[data-foc="3"] .en:nth-of-type(4)::after,html.v21-ep7 #host .tg > .mp-era.v19[data-foc="4"] .en:nth-of-type(5)::after,html.v21-ep7 #host .tg > .mp-era.v19[data-foc="5"] .en:nth-of-type(6)::after{opacity:1!important}
+html.v21-ep7 #host .tg > .mp-era.v19:is(:not([data-foc]),[data-foc=""]) .en:nth-of-type(4)::before,html.v21-ep7 #host .tg > .mp-era.v19[data-foc="0"] .en:nth-of-type(1)::before,html.v21-ep7 #host .tg > .mp-era.v19[data-foc="1"] .en:nth-of-type(2)::before,html.v21-ep7 #host .tg > .mp-era.v19[data-foc="2"] .en:nth-of-type(3)::before,html.v21-ep7 #host .tg > .mp-era.v19[data-foc="3"] .en:nth-of-type(4)::before,html.v21-ep7 #host .tg > .mp-era.v19[data-foc="4"] .en:nth-of-type(5)::before,html.v21-ep7 #host .tg > .mp-era.v19[data-foc="5"] .en:nth-of-type(6)::before{opacity:1;scale:1!important}
+html.v21-ep7 #host .tg > .mp-era.v19 .en:nth-of-type(1)::before,html.v21-ep7 #host .tg > .mp-era.v19 .en:nth-of-type(3)::before{padding:120px 25% 0}
+html.v21-ep7 #host .tg > .mp-era.v19 .en:nth-of-type(5)::before{padding:60px 28% 0}
+html.v21-ep7 .v21-mot span{color:#D0BB96!important}
+
+html.v21-rg5 #host .tg > .mp-rule.v19{margin:40px 0 30px!important;padding-top:20px!important}
+html.v21-rg5 #host .tg > .mp-rule.v19 .mp-rl{height:300px}
+html.v21-rg5 #host .tg > .mp-rule.v19 .er{top:214px;height:1px;border:0!important;background:#26221E!important}
+html.v21-rg5 #host .tg > .mp-rule.v19 .er.dim{opacity:.25}
+html.v21-rg5 #host .tg > .mp-rule.v19 .tk{top:207px;height:7px;background:rgba(38,34,30,.42);display:none}html.v21-rg5 #host .tg > .mp-rule.v19 .tk.v21-sc{display:block}
+html.v21-rg5 #host .tg > .mp-rule.v19 .er b,html.v21-rg5 #host .tg > .mp-rule.v19 .cur,html.v21-rg5 #host .tg > .mp-rule.v19 .hov,html.v21-rg5 #host .tg > .mp-rule.v19 .tip{display:none!important}
+html.v21-rg5 #host .tg > .mp-rule.v19 .yb{top:224px!important;font:500 8.5px/1 Outfit,sans-serif!important;letter-spacing:.2em;color:#8A8076;text-transform:uppercase}
+.v21-ct{position:absolute;left:0;right:0;top:0;height:214px}
+.v21-ct img{position:absolute;bottom:0;height:36px;width:auto;max-width:none;translate:-50% 0;transform-origin:50% 100%;cursor:pointer;filter:drop-shadow(0 3px 4px rgba(38,34,30,.2));transition:scale .32s cubic-bezier(.2,.7,.2,1),opacity .4s}
+.v21-cc{position:absolute;top:246px;margin:0;translate:-50% 0;display:flex;flex-direction:column;align-items:center;gap:9px;white-space:nowrap;pointer-events:none;transition:opacity .3s}
+.v21-cc em{font:500 9px/1 Outfit,sans-serif;font-style:normal;letter-spacing:.24em;text-transform:uppercase;color:#6E655C}
+.v21-cc em:empty{display:none}
+.v21-cc b{font:400 25px/1 'Libre Caslon Display','EB Garamond','Noto Serif SC',serif;color:#26221E}
+
+html.v21-ep6 #host .tg > .mp-era.v19 .en{opacity:1!important}
+html.v21-ep6 #host .tg > .mp-era.v19[data-foc]:not([data-foc=""]) .en :is(.bn,.nm){opacity:.34;transition:opacity .6s}
+html.v21-ep6 #host .tg > .mp-era.v19[data-foc="0"] .en:nth-of-type(1) :is(.bn,.nm),html.v21-ep6 #host .tg > .mp-era.v19[data-foc="1"] .en:nth-of-type(2) :is(.bn,.nm),html.v21-ep6 #host .tg > .mp-era.v19[data-foc="2"] .en:nth-of-type(3) :is(.bn,.nm),html.v21-ep6 #host .tg > .mp-era.v19[data-foc="3"] .en:nth-of-type(4) :is(.bn,.nm),html.v21-ep6 #host .tg > .mp-era.v19[data-foc="4"] .en:nth-of-type(5) :is(.bn,.nm),html.v21-ep6 #host .tg > .mp-era.v19[data-foc="5"] .en:nth-of-type(6) :is(.bn,.nm){opacity:1!important}
+html.v21-ep6 #host .tg > .mp-era.v19[data-foc="0"] .en:nth-of-type(1),html.v21-ep6 #host .tg > .mp-era.v19[data-foc="1"] .en:nth-of-type(2),html.v21-ep6 #host .tg > .mp-era.v19[data-foc="2"] .en:nth-of-type(3),html.v21-ep6 #host .tg > .mp-era.v19[data-foc="3"] .en:nth-of-type(4),html.v21-ep6 #host .tg > .mp-era.v19[data-foc="4"] .en:nth-of-type(5),html.v21-ep6 #host .tg > .mp-era.v19[data-foc="5"] .en:nth-of-type(6){z-index:6}
+html.v21-ep6 #host .tg > .mp-era.v19[data-foc="0"] .en:nth-of-type(1)::before,html.v21-ep6 #host .tg > .mp-era.v19[data-foc="1"] .en:nth-of-type(2)::before,html.v21-ep6 #host .tg > .mp-era.v19[data-foc="2"] .en:nth-of-type(3)::before,html.v21-ep6 #host .tg > .mp-era.v19[data-foc="3"] .en:nth-of-type(4)::before,html.v21-ep6 #host .tg > .mp-era.v19[data-foc="4"] .en:nth-of-type(5)::before,html.v21-ep6 #host .tg > .mp-era.v19[data-foc="5"] .en:nth-of-type(6)::before{scale:1.12}
+.v21-ct img[hidden]{display:none}

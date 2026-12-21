@@ -7,11 +7,12 @@
   'use strict';
   var q = location.search, H = document.documentElement, V = {};
   ['ep', 'rg', 'al'].forEach(function (k) { var m = q.match(new RegExp('[?&]' + k + '=([0-9a-z]+)')); if (m) { V[k] = m[1]; H.classList.add('v21-' + k + m[1]); } });
+  if (V.ep === '6' || V.ep === '7') H.classList.add('v21-ep4');                /* quatrième tour : mêmes bases que le 4, bijoux beaucoup plus grands */
   function root() { var h = document.querySelector('#host .tg-h'); return h && h.shadowRoot; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   /* ——— la frise du temps ——— */
-  var CAD = {}; if (V.rg === '1' || V.rg === '4') fetch('lieux-obj/cadres.json').then(function (r) { return r.json(); }).then(function (j) { j.forEach(function (k) { CAD[k] = 1; }); }).catch(function () {});
+  var CAD = {}; if (V.rg === '1' || V.rg === '4' || V.rg === '5') fetch('lieux-obj/cadres.json').then(function (r) { return r.json(); }).then(function (j) { j.forEach(function (k) { CAD[k] = 1; }); CAD.ok = 1; }).catch(function () {});
   function regle() {
     var rl = document.querySelector('#host .tg > .mp-rule .mp-rl'), PL = window.PL; if (!rl || !PL) return;
     if (V.rg === '2' && !rl.dataset.v21) {                                   /* la poussière d'or : chaque lieu à sa date et à sa latitude */
@@ -34,6 +35,40 @@
   }
   if (V.rg === '1' || V.rg === '2' || V.rg === '4') setInterval(regle, 250);
 
+  /* ——— quatrième tour · ?rg=5 le cortège : chaque lieu a son bijou debout sur le filet, à sa date ; la souris les fait grandir à son passage ——— */
+  function cortege() {
+    var rl = document.querySelector('#host .tg > .mp-rule .mp-rl'), PL = window.PL; if (!rl || !PL) return;
+    var ct = rl.querySelector('.v21-ct');
+    if (!ct) {
+      if (!CAD.ok) return;
+      ct = document.createElement('div'); ct.className = 'v21-ct'; rl.appendChild(ct);
+      var cap = document.createElement('p'); cap.className = 'v21-cc'; cap.innerHTML = '<em></em><b></b>'; ct.appendChild(cap);
+      [].forEach.call(rl.querySelectorAll('.tk'), function (t) {
+        var i = +t.dataset.i, p = PL[i]; if (!p) return; if (CAD[p.k]) { t.classList.add('v21-sc'); return; }   /* les scènes encadrées restent un simple trait */
+        var im = document.createElement('img'); im.alt = ''; im.decoding = 'async'; im.src = 'lieux-obj/' + p.k + '.webp'; im.style.left = t.style.left; im.dataset.i = i; im.__t = t; ct.appendChild(im);
+      });
+      var last = -99, Wd = rl.clientWidth; [].slice.call(ct.querySelectorAll('img')).sort(function (a, b) { return parseFloat(a.style.left) - parseFloat(b.style.left); }).forEach(function (im) { var x = parseFloat(im.style.left) / 100 * Wd; if (x - last >= 34) { last = x; im.dataset.v = '1'; } else im.__t.classList.add('v21-sc'); });   /* un bijou tous les 34 px au plus : les autres restent des traits */
+      rl.__mx = null;
+    }
+    var ims = ct.querySelectorAll('img'), r = rl.getBoundingClientRect(), W = r.width, on = rl.querySelector('.tk.on'), oi = on ? on.dataset.i : '', mx = rl.__mx, best = null, bd = 1e9;
+    var fx = mx != null ? mx : (on ? parseFloat(on.style.left) / 100 * W : null);
+    [].forEach.call(ims, function (im) {
+      var x = parseFloat(im.style.left) / 100 * W, d = fx == null ? 1e9 : Math.abs(x - fx), k = Math.exp(-d * d / (2 * 46 * 46));
+      if (mx == null) k = im.dataset.i === oi ? 1 : 0;
+      var vis = im.dataset.v || im.dataset.i === oi; if (im.hidden === !!vis) im.hidden = !vis; if (!vis) return;
+      if (d < bd) { bd = d; best = im; }
+      
+      var sc = (1 + 3.6 * k).toFixed(3); if (im.style.scale !== sc) { im.style.scale = sc; im.style.zIndex = Math.round(k * 100); }
+    });
+    var cap2 = ct.querySelector('.v21-cc'), bi = mx != null && best ? best : (oi ? ct.querySelector('img[data-i="' + oi + '"]') : null);
+    if (bi) { var p = PL[+bi.dataset.i], x = parseFloat(bi.style.left) / 100 * W; cap2.style.left = Math.max(90, Math.min(W - 90, x)) + 'px'; cap2.querySelector('b').textContent = p.n; var ad = root() && root().getElementById('mp-ad'); cap2.querySelector('em').textContent = bi.dataset.i === oi && ad ? ad.textContent : ''; cap2.style.opacity = 1; } else cap2.style.opacity = 0;
+  }
+  if (V.rg === '5') {
+    setInterval(cortege, 120);
+    document.addEventListener('pointermove', function (e) { var rl = document.querySelector('#host .tg > .mp-rule .mp-rl'); if (!rl) return; var r = rl.getBoundingClientRect(); rl.__mx = (e.clientY < r.top - 20 || e.clientY > r.bottom + 10) ? null : e.clientX - r.left; cortege(); });
+    document.addEventListener('click', function (e) { var im = e.target.closest && e.target.closest('.v21-ct img'); if (im && window.__go) window.__go(+im.dataset.i); });
+  }
+
   /* ——— troisième tour : l'esprit d'Opinion. Le mot ATLAS derrière les époques ; la souris déplace doucement les plans ——— */
   var MOT = { fr: 'ATLAS', en: 'ATLAS', it: 'ATLANTE', zh: '地图集' };
   function opinion() {
@@ -50,7 +85,7 @@
     }
     var sel = era.querySelector('.en[aria-pressed="true"]'), f = era.dataset.hv || (sel ? sel.dataset.e : '') || (window.V21FOC != null ? String(window.V21FOC) : ''); if (era.dataset.foc !== f) era.dataset.foc = f;
   }
-  if (V.ep === '4' || V.ep === '5') setInterval(opinion, 200);
+  if (/^[4567]$/.test(V.ep || '')) setInterval(opinion, 200);
   if (V.rg === '4') document.addEventListener('pointermove', function (e) { var rl = document.querySelector('#host .tg > .mp-rule .mp-rl'); if (!rl) return; var r = rl.getBoundingClientRect(); if (e.clientY < r.top - 80 || e.clientY > r.bottom + 40) return; rl.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 2 - 1).toFixed(3)); });
 
   /* ——— le coin d'informations : le globe (globe-ciel.js) confie ses données, la proposition les dessine ——— */
