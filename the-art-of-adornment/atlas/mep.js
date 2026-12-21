@@ -2155,7 +2155,7 @@
     }
     /* 21 décembre · la nuit : la lumière de la lune vient d'un côté, l'ombre gagne l'autre */
     if (st.moon && d.view) {
-      var gm = x.createRadialGradient(S * .42, S * .12, S * .05, S * .42, S * .12, S * 1.25); gm.addColorStop(0, '#FFFFFF'); gm.addColorStop(.5, st.moonM || '#B4BAD2'); gm.addColorStop(1, st.moon);
+      var gm = x.createRadialGradient(S * .42, S * .12, S * .05, S * .42, S * .12, S * 1.25); gm.addColorStop(0, '#FFFFFF'); gm.addColorStop(.42, st.moonM || '#B4BAD2'); gm.addColorStop(.7, st.moon); gm.addColorStop(1, st.moonM || '#B4BAD2');
       x.globalCompositeOperation = 'multiply'; x.fillStyle = gm; x.fillRect(0, 0, S, S); x.globalCompositeOperation = 'source-over';
     }
     /* … et les villes d'aujourd'hui s'allument, à la mesure de leur population */
@@ -2175,36 +2175,10 @@
     x.restore();
   }
   /* les styles proposés */
-  /* 21 décembre : propositions pour la nuit, à comparer par ?nuit=a…h */
-  var NQ = (location.search.match(/[?&]nuit=([a-l])/) || [])[1] || '';
   var MSTY = {
-    /* a · encre et or : la terre en encre chaude, le relief effleuré d'or, la mer noire bleutée, dans la lunette cerclée d'or */
-    ocreN_a: { dark: 1, sea: '#0E141E', shA: .8, shC: '#18212E', land: '#2E271F', elev: .3, elevC: '#0E0B08', rS: .5, rH: .32, hTint: '#D9BC84', cast: 'rgba(0,0,0,.6)', castB: 7, castX: 2, castY: 2.8, coast: 'rgba(214,178,108,.9)', coastW: .75, wl2: .3, wlC: '#C9A45E', wlW: .5, shelfC: '#C9A45E', shelfA: .35, riv: 'rgba(201,164,94,.55)', rivW: .6, rivMax: 7, gratC: '#C9A45E', gratA: .1, grain: .1 },
-    /* b · clair de lune : la carte du jour passée à l'argent, pâle, sur le papier */
-    ocreN_b: { lite: 1, sea: '#7F91A1', shA: .8, shC: '#B6C2CB', land: '#DEDBD2', elev: .75, elevC: '#7D8792', rS: .6, rH: .4, hTint: '#F6F4EE', cast: 'rgba(40,50,62,.25)', castB: 5, castX: 1.6, castY: 2.2, coast: 'rgba(48,58,72,.7)', coastW: .7, wl2: .5, wlC: '#506273', wlW: .55, shelfC: '#506273', shelfA: .55, riv: 'rgba(62,82,104,.6)', rivW: .62, rivMax: 7, gratC: '#3E4A58', gratA: .18, grain: .1 },
-    /* c · la gravure de nuit : rien que des traits clairs, gravés sur un bleu de Prusse profond */
-    ocreN_c: { dark: 1, sea: '#0E1C2F', land: '#1F3554', rS: .3, rH: .2, hTint: '#C8D4E6', coast: 'rgba(238,230,212,.9)', coastW: .85, wl: .8, wlC: '#DCD6C6', wlW: .5, shelf: 1, shelfA: .45, shelfC: '#DCD6C6', riv: 'rgba(226,220,204,.7)', rivW: .55, rivMax: 8, grat: 2, gratA: .14, gratC: '#DCD6C6', grain: .1, shC: '#162A44' },
-    /* d · velours : bleu de minuit, le relief éclairé par la lune, le rivage d'or */
-    ocreN_d: { dark: 1, sea: '#0E1628', shA: .9, shC: '#1A2640', land: '#26344F', rS: .5, rH: .45, hTint: '#C3CEE0', cast: 'rgba(0,0,0,.55)', castB: 8, castX: 2.6, castY: 3.4, hi: 'rgba(176,192,220,.3)', lo: 'rgba(0,0,0,.5)', bev: 1.1, bevW: 1.4, bevB: 2.4, coast: 'rgba(206,170,100,.85)', coastW: .7, riv: 'rgba(176,192,214,.4)', rivW: .7, rivMax: 6, grain: .1 },
-    /* e · l'or sur le noir : seul le relief s'allume, comme une feuille d'or martelée */
-    ocreN_e: { dark: 1, sea: '#0D0C0B', shA: .6, shC: '#1A1713', land: '#1E1913', elev: .2, elevC: '#000000', rS: .45, rH: .6, hTint: '#E2BE74', cast: 'rgba(0,0,0,.7)', castB: 8, castX: 2.4, castY: 3.2, coast: 'rgba(222,186,112,.8)', coastW: .6, riv: 'rgba(206,168,96,.5)', rivW: .55, rivMax: 6, grain: .08 },
-    /* f · l'encre indigo : la carte du jour tirée à l'indigo sur le papier, la nuit par la couleur et non par le noir */
-    ocreN_f: { lite: 1, sea: '#64739A', shA: .85, shC: '#8D99B8', land: '#ECE6DA', elev: .8, elevC: '#45537A', rS: .6, rH: .4, hTint: '#F7F3EA', cast: 'rgba(30,38,70,.25)', castB: 5, castX: 1.6, castY: 2.2, coast: 'rgba(34,42,74,.78)', coastW: .7, wl2: .5, wlC: '#2E3A66', wlW: .55, shelfC: '#2E3A66', shelfA: .55, riv: 'rgba(40,54,100,.6)', rivW: .62, rivMax: 7, gratC: '#2E3A66', gratA: .16, grain: .1 },
-    /* i · l'indigo profond : la même encre, plus chargée, le papier lui-même passé au bleu de lune */
-    ocreN_i: { lite: 1, sea: '#2F3B66', shA: .85, shC: '#4A5888', land: '#BEC1D0', elev: .85, elevC: '#2C365C', rS: .6, rH: .4, hTint: '#F2F1F6', cast: 'rgba(16,20,48,.35)', castB: 5, castX: 1.6, castY: 2.2, coast: 'rgba(22,28,60,.8)', coastW: .7, wl2: .5, wlC: '#8E9AC0', wlW: .55, shelfC: '#8E9AC0', shelfA: .55, riv: 'rgba(36,48,96,.65)', rivW: .62, rivMax: 7, gratC: '#232C52', gratA: .16, grain: .1 },
-    /* j · l'indigo au clair de lune : la lune éclaire le haut de la carte, la nuit tombe en bas */
-    ocreN_j: { lite: 1, sea: '#56669A', shA: .85, shC: '#7C89B0', land: '#E6E2DA', elev: .8, elevC: '#3E4C78', rS: .6, rH: .4, hTint: '#F7F3EA', cast: 'rgba(30,38,70,.25)', castB: 5, castX: 1.6, castY: 2.2, coast: 'rgba(30,38,70,.8)', coastW: .7, wl2: .5, wlC: '#2E3A66', wlW: .55, shelfC: '#2E3A66', shelfA: .55, riv: 'rgba(40,54,100,.6)', rivW: .62, rivMax: 7, gratC: '#2E3A66', gratA: .16, grain: .1, moon: '#3A4470', moonM: '#AEB4CE' },
-    /* k · l'indigo et les villes allumées : la nuit d'indigo, les villes d'aujourd'hui en points d'or */
-    ocreN_k: { sea: '#1E2848', shA: .85, shC: '#2E3A64', land: '#555E84', elev: .8, elevC: '#232B4A', rS: .6, rH: .3, hTint: '#C9CDE0', cast: 'rgba(10,14,36,.4)', castB: 5, castX: 1.6, castY: 2.2, coast: 'rgba(214,220,238,.55)', coastW: .65, wl2: .4, wlC: '#7F8CB8', wlW: .5, shelfC: '#7F8CB8', shelfA: .5, riv: 'rgba(170,182,220,.5)', rivW: .58, rivMax: 7, gratC: '#C8CEE4', gratA: .12, grain: .1, lights: 1 },
-    /* l · la nuit complète : l'indigo, la lune d'un côté, les villes qui veillent */
-    ocreN_l: { lite: 1, sea: '#3E4C80', shA: .85, shC: '#5E6C9C', land: '#CACBD6', elev: .85, elevC: '#323C66', rS: .6, rH: .4, hTint: '#F4F2F6', cast: 'rgba(16,20,48,.3)', castB: 5, castX: 1.6, castY: 2.2, coast: 'rgba(24,30,64,.8)', coastW: .7, wl2: .5, wlC: '#38457A', wlW: .55, shelfC: '#38457A', shelfA: .55, riv: 'rgba(36,48,96,.6)', rivW: .62, rivMax: 7, gratC: '#232C52', gratA: .16, grain: .1, moon: '#2A3360', moonM: '#A4AAC6', lights: .8 },
-    /* g · l'heure bleue : juste après le coucher, l'ocre et le bleu adoucis dans un bleu gris tendre */
-    ocreN_g: { lite: 1, sea: '#7E90A2', shA: .8, shC: '#9EAEBC', land: '#CFC6B8', elev: .8, elevC: '#7A6C66', rS: .6, rH: .35, hTint: '#EEE9E0', cast: 'rgba(40,46,62,.25)', castB: 5, castX: 1.6, castY: 2.2, coast: 'rgba(52,56,72,.7)', coastW: .7, wl2: .5, wlC: '#46586C', wlW: .55, shelfC: '#46586C', shelfA: .55, riv: 'rgba(60,78,100,.6)', rivW: .62, rivMax: 7, gratC: '#3E4658', gratA: .18, grain: .1 },
-    /* h · le cyanotype : un tirage au bleu de Prusse, les traits en réserve blanche */
-    ocreN_h: { dark: 1, sea: '#1D3A6B', shA: .55, shC: '#2A4C82', land: '#24467C', rS: .35, rH: .35, hTint: '#D8E4F4', coast: 'rgba(236,242,250,.92)', coastW: .8, wl: .62, wlC: '#E6EEF8', wlW: .55, shelf: 1, shelfA: .5, shelfC: '#E6EEF8', riv: 'rgba(230,238,248,.6)', rivW: .6, rivMax: 7, grat: 2, gratA: .2, gratC: '#E6EEF8', grain: .12 },
     /* 293 · l'ocre et le bleu : un lavis d'ocre qui se fonce sur les montagnes et pâlit dans les plaines, face à une mer gris bleu, comme une estampe tirée en deux couleurs */
     /* 177 avec 293 : la nuit tombée sur le lieu, le relief au clair de lune, bleu nuit */
-    ocreN: { sea: '#46596A', shA: .7, shC: '#647889', land: '#8C7656', elev: .85, elevC: '#5E3C1E', rS: .9, rH: .4, hTint: '#EAD7AE', cast: 'rgba(12,10,8,.42)', castB: 5, castX: 1.6, castY: 2.2, coast: 'rgba(238,218,176,.62)', coastW: .7, wl2: .46, wlC: '#A6BAC8', wlW: .55, shelfC: '#A6BAC8', shelfA: .55, riv: 'rgba(176,200,218,.62)', rivW: .62, rivMax: 7, gratC: '#E8DCC2', gratA: .14, grain: .1 },   /* 21 décembre : la nuit garde la carte du jour, ocre et bleue, sous la lune */
+    ocreN: { lite: 1, sea: '#3E4C80', shA: .85, shC: '#5E6C9C', land: '#CACBD6', elev: .85, elevC: '#323C66', rS: .6, rH: .4, hTint: '#F4F2F6', cast: 'rgba(16,20,48,.3)', castB: 5, castX: 1.6, castY: 2.2, coast: 'rgba(24,30,64,.8)', coastW: .7, wl2: .5, wlC: '#38457A', wlW: .55, shelfC: '#38457A', shelfA: .55, riv: 'rgba(36,48,96,.6)', rivW: .62, rivMax: 7, gratC: '#232C52', gratA: .16, grain: .1, moon: '#2A3360', moonM: '#A4AAC6', lights: .8 },   /* 21 décembre (Laura-Rachel, F4) : la nuit d'indigo, la lune d'un côté, les villes qui veillent */
     ocre: { sea: '#AEBCC4', shA: .75, shC: '#CAD4D8', land: '#EEDDB8', elev: .9, elevC: '#A8692E', rS: .75, rH: .55, cast: 'rgba(60,52,44,.22)', castB: 5, castX: 1.6, castY: 2.2, coast: 'rgba(84,62,40,.72)', coastW: .7, wl2: .5, wlC: '#5F7584', wlW: .55, shelfC: '#5F7584', shelfA: .6, riv: 'rgba(72,98,120,.6)', rivW: .62, rivMax: 7, gratC: '#4E463E', gratA: .2, grain: .12 },
     /* le plâtre de sa référence, net : blanc sur blanc, lumière rasante du nord-ouest */
     platre: { sea: '#DBD3C6', shA: .9, shC: '#EAE4DA', land: '#F2EDE5', rS: 1, rH: 1, cast: 'rgba(58,44,30,.42)', castB: 8, castX: 3, castY: 4, hi: 'rgba(255,255,255,1)', lo: 'rgba(80,64,46,.5)', bev: 1.2, bevW: 1.5, bevB: 2.6, riv: 'rgba(120,104,84,.34)', rivW: .85, rivMax: 6, grain: .1 },
@@ -2240,7 +2214,7 @@
   var mz = { key: '' };
   function czMap(E, P) {
     var s = mstyle(), o = E.o, rl = o.querySelector('.rl');
-    if (s && MSTY[s + 'N'] && isOn(177) && sunAlt(P.lat, P.lon, new Date()) < -.8) { s = s + 'N'; if (NQ && MSTY[s + '_' + NQ]) s = s + '_' + NQ; }
+    if (s && MSTY[s + 'N'] && isOn(177) && sunAlt(P.lat, P.lon, new Date()) < -.8) { s = s + 'N'; }
     var dk = !!(s && MSTY[s].dark);
     o.classList.toggle('mv', !!s); o.classList.toggle('dk', dk); o.classList.toggle('nl', !!(s && MSTY[s].lite));
     /* les styles de nuit se regardent dans une lunette au bord net, cerclée d'un fil d'or : pas de bord flou */
@@ -2272,6 +2246,10 @@
     });
     return true;
   }
+  /* 21 décembre : la nuit se fond dans la page, sans bord visible (un fondu long et doux) ; les noms gardent un halo de papier */
+  S8CSS += '#mp-cz.nt.mv .rl{-webkit-mask-image:radial-gradient(closest-side,#000 28%,rgba(0,0,0,.84) 46%,rgba(0,0,0,.55) 63%,rgba(0,0,0,.26) 78%,rgba(0,0,0,.08) 90%,transparent 99%);mask-image:radial-gradient(closest-side,#000 28%,rgba(0,0,0,.84) 46%,rgba(0,0,0,.55) 63%,rgba(0,0,0,.26) 78%,rgba(0,0,0,.08) 90%,transparent 99%)}' +
+    '#mp-cz.nt.nl .nb,#mp-cz.nt.nl .gz,#mp-cz.nt.nl .vl,#mp-cz.nt.nl .nm{text-shadow:0 0 3px rgba(244,239,230,.9),0 0 7px rgba(244,239,230,.6)!important}' +
+    '#mp-cz.nt.nl .gz.s,#mp-cz.nt.nl .gz.o{color:rgba(236,238,246,.88);text-shadow:0 0 5px rgba(28,34,70,.45)!important}';
   S8CSS += '#mp-cz.nt.nl .nm{color:#26221E;text-shadow:none}#mp-cz.nt.nl .nb{color:#3E362E;text-shadow:none}#mp-cz.nt.nl .gz,#mp-cz.nt.nl .vl,#mp-cz.nt.nl .sc{color:rgba(62,58,54,.72);text-shadow:none}#mp-cz.nt.nl .vl i{background:rgba(62,58,54,.6)}#mp-cz.nt.nl .sc i{border-color:#62584E}#mp-cz.nt.nl .sk{opacity:0}';
   S8CSS += '#mp-cz.mv .rl canvas.mp{transition:opacity .9s ease,filter 1.2s ease}' +
     '#mp-cz.mv .rl img{opacity:0!important}#mp-cz.mv .rl canvas.nt{opacity:0!important}' +
