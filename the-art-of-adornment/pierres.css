@@ -1,68 +1,61 @@
-/* Le lexique des pierres après Gemmes (pierres.js) : propositions ?lp=5 le rang des treize, 6 le défilé, 7 l'œuvre en regard. Inactif sans le paramètre. */
+/* Le lexique des pierres après Gemmes (pierres.js) : pierres en 3D, du brut au poli. Propositions ?lp=a la pierre en regard, b le rang des treize, c les quatre états. Inactif sans le paramètre. */
 html.lp .up-rg.lp-rg{display:block;overflow:visible;padding:0}
 /* la feuille suivante (les calques) recouvre le bas du bandeau : on lui laisse cette marge */
 html.lp .up-pi{padding-bottom:44px}
-html.lp .lp-im{display:block;width:100%;height:auto;pointer-events:none;filter:drop-shadow(0 10px 9px rgba(70,48,18,.26)) drop-shadow(0 2px 2px rgba(70,48,18,.22))}
 html.lp .up-rg.lp-rg a{color:#26221E;text-decoration:none;min-width:0}
-html.lp .up-rg.lp-rg span,html.lp .up-rg.lp-rg small{font:inherit;letter-spacing:normal;text-transform:none;color:inherit;white-space:normal}
-html.lp .up-rg.lp-rg em{font:italic 400 16px/1.3 'EB Garamond',serif;color:#3A332C}
-html.lp .up-rg.lp-rg small{display:block;margin-top:5px;font:400 9.5px/1.3 Outfit,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#8A7D6C}
+html.lp .up-rg.lp-rg span{font:inherit;letter-spacing:normal;text-transform:none;color:inherit;white-space:normal}
+/* la pierre : son canvas, et son ombre sur le papier */
+html.lp .up-rg.lp-rg .lp-p{position:relative;display:block}
+html.lp .lp-p canvas{position:relative;display:block;width:100%;height:auto;z-index:1}
+html.lp .lp-p::before{content:"";position:absolute;left:14%;right:10%;top:60%;height:30%;border-radius:50%;background:radial-gradient(closest-side,rgba(70,48,18,.42),rgba(70,48,18,.16) 55%,transparent);filter:blur(6px)}
+/* la ligne des treize noms */
+html.lp .lp-nm{margin:16px 0 0;padding-top:14px;border-top:.5px solid rgba(38,34,30,.28);display:flex;justify-content:space-between;gap:8px}
+html.lp .up-rg.lp-rg .lp-nm a{font:400 9.5px/1.2 Outfit,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8A7D6C;white-space:nowrap;transition:color .3s}
+html.lp .up-rg.lp-rg .lp-nm a.on,html.lp .up-rg.lp-rg .lp-nm a:hover{color:#A12C1C}
 
-/* 5 · le rang des treize */
-html.lp-5 .lp-rang .lp-im{width:auto;height:auto;max-width:100%;max-height:190px}
-html.lp-5 .lp-rang{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));align-items:end;column-gap:10px;padding-top:0}
-html.lp-5 .lp-rang a{flex:0 1 auto;display:flex;flex-direction:column;align-items:center;gap:16px;transition:opacity .45s}
-html.lp-5 .up-rg.lp-rg .lp-f{height:190px;width:100%;display:flex;align-items:flex-end;justify-content:center;transition:translate .7s cubic-bezier(.2,.7,.2,1),scale .7s cubic-bezier(.2,.7,.2,1);transform-origin:50% 100%}
-html.lp-5 .lp-rang a:hover .lp-f{translate:0 -6px;scale:1.08}
-html.lp-5 .lp-rang:hover a:not(:hover){opacity:.42}
-html.lp-5 .lp-rang b{font:400 9px/1.2 Outfit,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#26221E;white-space:nowrap}
-html.lp-5 .lp-rang a:hover b{color:#A12C1C}
-html.lp-5 .lp-ct{position:relative;height:44px;margin:16px 0 -30px;text-align:center}
-html.lp-5 .up-rg.lp-rg .lp-ct>span{position:absolute;left:0;right:0;top:0;opacity:0;transition:opacity .4s}
-html.lp-5 .up-rg.lp-rg .lp-ct>span.on{opacity:1}
+/* a · la pierre en regard */
+html.lp-a .lp-reg{display:grid;grid-template-columns:330px minmax(0,1fr);gap:0 64px;align-items:center;height:290px}
+html.lp-a .lp-sc{width:330px;margin-top:-14px}
+html.lp-a .lp-tx{position:relative;height:230px}
+html.lp-a .lp-tx>div{position:absolute;inset:0;opacity:0;transition:opacity .7s}
+html.lp-a .lp-tx>div.on{opacity:1}
+html.lp-a .lp-tx b{display:block;font:400 92px/1 'Libre Caslon Display',serif;color:#26221E;letter-spacing:-.005em}
+html.lp-a .up-rg.lp-rg .lp-et{position:relative;display:block;height:16px;margin:12px 0 0}
+html.lp-a .up-rg.lp-rg .lp-et i{position:absolute;left:0;top:0;font:400 10px/1.3 Outfit,sans-serif;font-style:normal;letter-spacing:.22em;text-transform:uppercase;color:#8A7D6C;transition:opacity .8s,translate .8s}
+html.lp-a .up-rg.lp-rg .lp-et i+i{opacity:0;translate:0 6px;color:#A12C1C}
+html.lp-a .lp-poli .lp-et i{opacity:0;translate:0 -6px}
+html.lp-a .up-pi.lp-poli .lp-et i+i{opacity:1;translate:0 0}
+html.lp-a .lp-tx p{margin:14px 0 0;font:400 18px/1.42 'EB Garamond',serif;color:#3A332C;max-width:54ch;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 
-/* 6 · le défilé */
-html.lp-6 .up-rg.lp-rg{margin:0 calc(50% - 50vw);overflow:hidden}
-html.lp-6 .lp-def{padding:0 0 34px}
-html.lp-6 .lp-bd{display:flex;width:max-content;align-items:center;animation:lp-gl 110s linear infinite}
-html.lp-6 .lp-def:hover .lp-bd{animation-play-state:paused}
-@keyframes lp-gl{to{transform:translateX(-50%)}}
-html.lp-6 .up-rg.lp-rg .lp-bd a{position:relative;display:flex;flex-direction:row;align-items:center;gap:0;height:230px;padding:0 64px 0 0}
-html.lp-6 .lp-bd b{font:400 168px/1 'Libre Caslon Display',serif;color:#CDB58C;letter-spacing:-.01em;white-space:nowrap;text-transform:uppercase}
-html.lp-6 .up-rg.lp-rg .lp-bd .lp-f{display:flex;align-items:center;height:220px;margin-left:-46px;flex:0 0 auto}
-html.lp-6 .lp-bd .lp-im{width:auto;height:auto;max-height:214px;max-width:290px}
-html.lp-6 .up-rg.lp-rg .lp-bd i{position:absolute;left:6px;bottom:-30px;font-style:normal;opacity:0;transition:opacity .4s;white-space:nowrap}
-html.lp-6 .up-rg.lp-rg .lp-bd i small{display:inline;margin-left:12px}
-html.lp-6 .lp-bd a:hover i{opacity:1}
-html.lp-6 .lp-bd a:hover b{color:#BFA273}
+/* b · le rang des treize */
+html.lp-b .lp-rang{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));column-gap:2px;align-items:end;margin:0 -14px}
+html.lp-b .up-rg.lp-rg .lp-rang a{display:flex;flex-direction:column;align-items:stretch;gap:2px;text-align:center}
+html.lp-b .lp-rang .lp-p{margin:0 -9px;transition:scale .7s cubic-bezier(.2,.7,.2,1)}
+html.lp-b .lp-rang a:hover .lp-p{scale:1.12}
+html.lp-b .lp-rang b{font:400 9px/1.2 Outfit,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#26221E;white-space:nowrap}
+html.lp-b .lp-rang a:hover b{color:#A12C1C}
 
-/* 7 · l'œuvre en regard */
-html.lp-7 .lp-reg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 56px;align-items:center;height:270px}
-html.lp-7 .lp-sc{position:relative;height:270px}
-html.lp-7 .lp-sc figure{position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;opacity:0;scale:.95;transition:opacity .9s,scale 1.3s cubic-bezier(.2,.7,.2,1)}
-html.lp-7 .lp-sc figure.on{opacity:1;scale:1}
-html.lp-7 .lp-sc .lp-im{width:auto;height:auto;max-height:262px;max-width:100%}
-html.lp-7 .lp-tx{position:relative;height:230px}
-html.lp-7 .lp-tx>div{position:absolute;inset:0;opacity:0;transition:opacity .6s}
-html.lp-7 .lp-tx>div.on{opacity:1}
-html.lp-7 .lp-tx b{display:block;font:400 84px/1 'Libre Caslon Display',serif;color:#26221E;letter-spacing:-.005em}
-html.lp-7 .lp-tx p{margin:14px 0 16px;font:400 18px/1.42 'EB Garamond',serif;color:#3A332C;max-width:52ch;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-html.lp-7 .up-rg.lp-rg .lp-ca{display:block}
-html.lp-7 .lp-nm{margin:18px 0 0;padding-top:14px;border-top:.5px solid rgba(38,34,30,.28);display:flex;justify-content:space-between;gap:8px}
-html.lp-7 .up-rg.lp-rg .lp-nm a{font:400 9.5px/1.2 Outfit,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8A7D6C;white-space:nowrap;transition:color .3s}
-html.lp-7 .up-rg.lp-rg .lp-nm a.on{color:#A12C1C}
+/* c · les quatre états */
+html.lp-c .lp-qe{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:0 40px;align-items:center;height:250px}
+html.lp-c .lp-ti{position:relative;height:120px}
+html.lp-c .lp-ti>div{position:absolute;inset:0;opacity:0;transition:opacity .7s}
+html.lp-c .lp-ti>div.on{opacity:1}
+html.lp-c .lp-ti b{display:block;font:400 64px/1 'Libre Caslon Display',serif;color:#26221E;white-space:nowrap}
+html.lp-c .up-rg.lp-rg .lp-ti span{display:block;margin-top:14px;font:italic 400 17px/1.3 'EB Garamond',serif;color:#62584E}
+html.lp-c .lp-st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 6px}
+html.lp-c .lp-st figure{margin:0;text-align:center}
+html.lp-c .lp-st figcaption{margin-top:-2px;font:400 9.5px/1.2 Outfit,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#8A7D6C}
+html.lp-c .lp-st figure:last-child figcaption{color:#A12C1C}
 
 @media (max-width:760px){
   html.lp .up-pi{padding-bottom:64px}
-  html.lp-5 .up-rg.lp-rg{overflow-x:auto;scrollbar-width:none;margin:0 -24px;padding:0 24px}
-  html.lp-5 .lp-rang{display:flex;width:max-content;gap:26px}
-  html.lp-5 .up-rg.lp-rg .lp-f{height:120px;width:auto}
-  html.lp-5 .lp-rang .lp-im{max-height:120px;max-width:none}
-  html.lp-5 .lp-ct{display:none}
-  html.lp-6 .lp-bd b{font-size:110px}html.lp-6 .lp-bd a{height:170px;padding-right:44px}
-  html.lp-6 .up-rg.lp-rg .lp-bd .lp-f,html.lp-6 .lp-bd .lp-im{height:150px}html.lp-6 .up-rg.lp-rg .lp-bd .lp-f{margin-left:-50px}
-  html.lp-7 .lp-reg{grid-template-columns:1fr;height:auto;gap:8px}
-  html.lp-7 .lp-sc{height:220px}html.lp-7 .lp-sc .lp-im{max-height:210px}
-  html.lp-7 .lp-tx{height:250px}html.lp-7 .lp-tx b{font-size:52px}
-  html.lp-7 .lp-nm{flex-wrap:wrap;justify-content:flex-start;gap:8px 16px}
+  html.lp .lp-nm{flex-wrap:wrap;justify-content:flex-start;gap:8px 16px}
+  html.lp-a .lp-reg{grid-template-columns:1fr;height:auto;gap:0}
+  html.lp-a .lp-sc{width:250px;margin:0 auto}
+  html.lp-a .lp-tx{height:250px}html.lp-a .lp-tx b{font-size:54px}
+  html.lp-b .up-rg.lp-rg{overflow-x:auto;scrollbar-width:none;margin:0 -24px;padding:0 24px}
+  html.lp-b .lp-rang{width:1100px;margin:0}
+  html.lp-c .lp-qe{grid-template-columns:1fr;height:auto;gap:8px}
+  html.lp-c .lp-ti{height:90px}html.lp-c .lp-ti b{font-size:44px}
+  html.lp-c .lp-st{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
