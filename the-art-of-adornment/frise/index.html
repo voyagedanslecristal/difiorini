@@ -1279,7 +1279,19 @@ window.__go=go;window.__D=D;window.__sx=function(v){tsx=v;clamp();apply(true)};w
 })();
 </script>
 <script src="ciel-frise.js?v=1218e"></script>
-<script src="temps.js?v=1260"></script>
+<script>
+/* 21 décembre : façons d'avancer dans la frise posée dans la revue (?fr= transmis par la page) ; sans ?fr=, rien ne change */
+(function(){var m=location.search.match(/[?&]fr=([1-4])/),v=m?m[1]:'';window.FRMODE=v;if(!v)return;document.documentElement.classList.add('fr'+v);
+window.FRHINT={'1':'La frise avance d’elle-même. Les flèches, ou la ligne du bas, vous mènent où vous voulez.','2':'Continuez de descendre : le temps défile en un écran, puis la revue reprend.','3':'Descendez la page : le temps passe à mesure que la frise traverse l’écran.','4':'Les flèches de chaque côté, ou la ligne du bas : de Bizmoune à aujourd’hui.'}[v];})();
+</script>
+<style>
+/* les flèches au milieu de la scène, de chaque côté, grandes et visibles (propositions 1, 3 et 4) */
+html.fr1 .zdb,html.fr3 .zdb,html.fr4 .zdb,html.fr1 .zst .zdb,html.fr3 .zst .zdb,html.fr4 .zst .zdb{display:block!important;width:62px!important;height:62px!important;font:300 46px/56px 'Cormorant Garamond',serif!important;color:#6E5A3A!important;top:0!important;left:0!important;background:rgba(251,247,240,.28)!important;border:1px solid rgba(164,130,63,.45)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;transition:background .3s,color .3s}
+html.fr1 .zdb:hover,html.fr3 .zdb:hover,html.fr4 .zdb:hover{background:rgba(251,247,240,.75)!important;color:#26221E!important}
+html.fr1 .zdbp,html.fr3 .zdbp,html.fr4 .zdbp{transform:translate3d(28px,calc(46vh - 32px),0)!important}
+html.fr1 .zdbn,html.fr3 .zdbn,html.fr4 .zdbn{transform:translate3d(calc(100vw - 92px),calc(46vh - 32px),0)!important}
+</style>
+<script src="temps.js?v=1270"></script>
 <script>
 /* la frise vit dans la page de la revue : celle-ci mène le défilement, la frise lui renvoie ses propres déplacements */
 (function(){if(window.parent===window)return;var oTo=window.scrollTo.bind(window),P=window.parent;
@@ -1290,7 +1302,7 @@ window.scrollTo=function(a,b){var o=a&&typeof a==='object',y=o?a.top:b;if(y==nul
 function KX(){return Math.max(1,(document.documentElement.scrollHeight-innerHeight)/(innerWidth*6))}
 window.scrollBy=function(a,b){var o=a&&typeof a==='object',dy=o?(a.top||0):b;go(scrollY+dy,o&&a.behavior==='smooth')};window.__KX=KX;
 Element.prototype.scrollIntoView=function(){};
-addEventListener('message',function(e){var d=e.data;if(d&&d.frise==='y'&&e.source===P)oTo(0,d.y);if(d&&d.frise==='dx'&&e.source===P)go(scrollY+(+d.dx||0)*KX());if(d&&d.frise==='tap'&&e.source===P){var t=document.elementFromPoint(d.x,d.y);if(t)t.dispatchEvent(new MouseEvent('click',{bubbles:true,clientX:d.x,clientY:d.y}))}});
+addEventListener('message',function(e){var d=e.data;if(d&&d.frise==='step'&&e.source===P&&window.__fstep)window.__fstep(+d.dir||1,!!d.loop);if(d&&d.frise==='y'&&e.source===P)oTo(0,d.y);if(d&&d.frise==='dx'&&e.source===P)go(scrollY+(+d.dx||0)*KX());if(d&&d.frise==='tap'&&e.source===P){var t=document.elementFromPoint(d.x,d.y);if(t)t.dispatchEvent(new MouseEvent('click',{bubbles:true,clientX:d.x,clientY:d.y}))}});
 /* 19 décembre : survolée, la frise ne retient jamais la page. Quel que soit le navigateur (Safari ne rend pas toujours la molette
    d'un cadre à la page), chaque tour de molette ou de pavé est rendu tel quel à la revue, qui défile comme partout ailleurs :
    le temps avance, puis la page passe à la suite. Les glissés de côté restent à la frise. */
@@ -1300,6 +1312,8 @@ addEventListener('wheel',function(e){var dx=e.deltaX,dy=e.deltaY;if(e.ctrlKey||!
 addEventListener('keydown',function(e){if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey)return;var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT|BUTTON/.test(a.tagName)&&e.key===' ')return;
  var h=innerHeight*.85,m={' ':e.shiftKey?-h:h,PageDown:h,PageUp:-h,ArrowDown:60,ArrowUp:-60}[e.key];if(m==null)return;e.preventDefault();P.postMessage({frise:'wheel',dy:m,smooth:/Page| /.test(e.key)},'*')});
 /* à la souris, on attrape la scène et on la fait glisser de côté : vers la gauche on avance, vers la droite on remonte le temps */
+/* toute main posée sur la frise est signalée à la revue, qui suspend alors l'avance d'elle-même */
+addEventListener('pointerdown',function(){P.postMessage({frise:'main'},'*')},true);
 var dg=null,dgm=false;addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button!==0)return;var t=e.target;if(t.closest&&t.closest('button,a,input,.zlnv,.zdock,.zsl,canvas.zln'))return;dg={x:e.clientX,y0:scrollY};dgm=false},true);
 addEventListener('pointermove',function(e){if(!dg)return;if(!(e.buttons&1)){dg=null;return}var dx=e.clientX-dg.x;if(!dgm&&Math.abs(dx)>6){dgm=true;document.documentElement.style.cursor='grabbing'}if(dgm)go(dg.y0-dx*KX())},true);
 addEventListener('pointerup',function(){if(dg&&dgm)setTimeout(function(){dgm=false},0);dg=null;document.documentElement.style.cursor=''},true);

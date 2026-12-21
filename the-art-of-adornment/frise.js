@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var B = window.TAOA; if (!B || !B.host || !window.MutationObserver || !window.postMessage) return;
-  var host = B.host, DIR = (window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment') + '/', Q = '?v=1260';
+  var host = B.host, DIR = (window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment') + '/', Q = '?v=1270';
   var SK = { en: 'Skip the timeline', fr: 'Passer la frise', it: 'Salta la linea del tempo', zh: '跳过年表' };
   var UI = { en: ['Timeline', 'Stars: XHIP compilation (extended Hipparcos). Works: The Metropolitan Museum of Art, public domain.'],
     fr: ['La frise', 'Étoiles : compilation XHIP (Hipparcos étendu). Œuvres : The Metropolitan Museum of Art, domaine public.'],
@@ -36,13 +36,29 @@
   /* 20 décembre : la frise ne retient plus la descente. Elle tient dans un seul écran, que la page dépasse d'un tour de molette ;
      on voyage dans le temps à l'intérieur, en glissant de côté, par la ligne du bas ou les flèches. Le défilement de la page ne la mène plus. */
   var LIBRE = true;
-  function course() { if (LIBRE) return 0; var fh = frameH(); return ready && Z ? Math.min(Math.max(0, H - fh), Math.round(fh * 3.5)) : 0; }
+  /* 21 décembre : propositions pour avancer sans glisser de côté (?fr=1 elle avance seule, 2 une halte d'un écran, 3 la traversée, 4 les flèches) */
+  var FR = (location.search.match(/[?&]fr=([1-4])/) || [])[1] || '';
+  if (FR === '2') LIBRE = false;
+  function course() { if (LIBRE) return 0; var fh = frameH(); return ready && Z ? Math.min(Math.max(0, H - fh), Math.round(fh * (FR === '2' ? 1 : 3.5))) : 0; }
   function y0() { return parseFloat(fr.style.top) || navH(); }
   function push() {
+    if (FR === '3') return trav();
     if (LIBRE) return;
     if (!ready || !Z || !fr.contentWindow) return; var r = sp.getBoundingClientRect(), max = Math.max(0, (H || 0) - frameH()), T = course();
     var y = Math.round(T ? max * Math.max(0, Math.min(1, (y0() - r.top) / T)) : 0); if (y === lastY) return; lastY = y;
     fr.contentWindow.postMessage({ frise: 'y', y: y }, '*');
+  }
+  /* la traversée : la frise n'est pas retenue ; le temps avance à mesure que son cadre traverse l'écran */
+  function trav() {
+    if (!ready || !Z || !fr.contentWindow) return; var r = fr.getBoundingClientRect(), vh = innerHeight, n = navH(), max = Math.max(0, (H || 0) - frameH());
+    var a = vh * .8, b = n - r.height * .45, p = Math.max(0, Math.min(1, (a - r.top) / (a - b)));
+    var y = Math.round(max * p); if (y === lastY) return; lastY = y; fr.contentWindow.postMessage({ frise: 'y', y: y }, '*');
+  }
+  /* elle avance seule : une œuvre toutes les cinq secondes tant qu'on la voit ; une main posée dessus la suspend un moment */
+  var vis = false, rep = 0;
+  function auto() {
+    if (FR !== '1') return; var r = sp.getBoundingClientRect(); vis = r.top < innerHeight * .5 && r.bottom > innerHeight * .5;
+    if (vis && ready && !document.hidden && Date.now() > rep && fr.contentWindow) fr.contentWindow.postMessage({ frise: 'step', dir: 1, loop: 1 }, '*');
   }
   var nh = -1;
   function tick() { if (raf) return; raf = requestAnimationFrame(function () { raf = 0; var n = navH(); if (n !== nh) { nh = n; lay(); } else push(); }); }
@@ -51,6 +67,7 @@
     if (d.frise === 'size') { H = +d.h || 0; S = +d.s || 0; Z = !!d.z; ready = true; lastY = -1; lay(); }
     /* la molette rendue par la frise : la page défile comme si le cadre n'était pas là */
     else if (d.frise === 'wheel') { var dy = +d.dy || 0; if (dy) window.scrollBy({ top: dy, behavior: d.smooth ? 'smooth' : 'auto' }); }
+    else if (d.frise === 'main') rep = Date.now() + 15000;
     else if (d.frise === 'go') { var r = sp.getBoundingClientRect(); var mx = Math.max(1, H - frameH()); window.scrollTo({ top: Math.round(scrollY + r.top - y0() + course() * Math.min(1, d.y / mx)), behavior: d.smooth ? 'smooth' : 'auto' }); }
   });
   function make() {
@@ -76,7 +93,9 @@
     cr = el('p', 'tf-cr'); box.appendChild(cr);
     sk = el('button', 'tf-sk'); sk.type = 'button'; box.appendChild(sk);
     sk.addEventListener('click', function () { var n = box.nextElementSibling; if (n) window.scrollTo({ top: Math.round(scrollY + n.getBoundingClientRect().top - navH()), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); });
-    var go = function () { if (!fr.src) fr.src = DIR + 'frise/' + Q; };
+    var go = function () { if (!fr.src) fr.src = DIR + 'frise/' + Q + (FR ? '&fr=' + FR : ''); };
+    if (FR === '3') fr.style.position = 'relative';
+    if (FR === '1') setInterval(auto, 5000);
     if (window.IntersectionObserver) { var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { go(); io.disconnect(); } }, { rootMargin: '1200px 0px' }); io.observe(box); } else go();
   }
   function label() { var u = UI[lang]; sl.textContent = u[0]; cr.textContent = u[1]; sk.textContent = SK[lang] + ' ↓'; }
