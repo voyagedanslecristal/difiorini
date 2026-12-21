@@ -73,7 +73,21 @@
 .nv .bz8 .bz-t{font:400 calc(14*var(--b))/1.02 var(--cd);letter-spacing:-.012em;margin:calc(4*var(--b)) 0 calc(4.4*var(--b))}
 .nv .bz8 .bz-q{font:italic 400 calc(6.4*var(--b))/1.28 var(--g);text-wrap:balance}
 
+/* a, b, c, d : l'ocre en plein écran */
+.nv .bza canvas,.nv .bzb canvas,.nv .bzc canvas,.nv .bzd canvas{position:absolute;left:0;top:0;width:100%;height:100%}
+.nv .bza canvas,.nv .bzd canvas,.nv .bzc canvas{-webkit-mask-image:radial-gradient(ellipse 85% 110% at 50% 45%,#000 calc(var(--k,1)*96%),transparent calc(var(--k,1)*96% + 18%));mask-image:radial-gradient(ellipse 85% 110% at 50% 45%,#000 calc(var(--k,1)*96%),transparent calc(var(--k,1)*96% + 18%))}
+.nv .bza .bz-h,.nv .bzb .bz-h,.nv .bzc .bz-h,.nv .bzd .bz-h{position:absolute;left:50%;transform:translateX(-50%);text-align:center;z-index:5;width:min(34em,86%)}
+.nv .bza .bz-q{font:italic 400 calc(4.3*var(--b))/1.26 var(--g);text-wrap:balance}
+.nv .bza .bz-ey,.nv .bzd .bz-ey{margin-top:calc(2.4*var(--b))}
+.nv .bza .bz-ey i,.nv .bzd .bz-ey i{display:inline}.nv .bza .bz-ey,.nv .bzd .bz-ey{white-space:nowrap}
+.nv .bzd .bz-t{font:400 calc(5.6*var(--b))/1.1 var(--cd)}
+.nv .bzb .bz-ey i,.nv .bzc .bz-ey i{display:none}.nv .bzb .bz-ey span,.nv .bzc .bz-ey span{display:block}
+.nv .bzb .bz-t,.nv .bzc .bz-t{font:400 calc(9.4*var(--b))/1.04 var(--cd);letter-spacing:-.01em;margin:calc(2.6*var(--b)) 0 calc(2.6*var(--b))}
+.nv .bzb .bz-q,.nv .bzc .bz-q{font:italic 400 calc(4.2*var(--b))/1.28 var(--g);text-wrap:balance}
+
 @media (max-width:700px){
+  .nv .bzb .bz-t,.nv .bzc .bz-t{font-size:calc(6*var(--b))}
+  .nv .bzb .bz-q,.nv .bzc .bz-q{font-size:calc(3.1*var(--b))}
   .nv .bz6 .bz-q{font-size:calc(5*var(--b))}
   .nv .bz7 .bz-t{font-size:calc(6*var(--b))}
   .nv .bz8 .bz-h{transform:translateX(-50%);text-align:center}
