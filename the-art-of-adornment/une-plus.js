@@ -9,10 +9,10 @@
   var B = window.TAOA; if (!B || !B.host || !window.MutationObserver) return;
   var host = B.host, LEX = (window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment') + '/lexique/';
   var UI = {
-    fr: { selp: 'cinq essais à lire d’abord', pi: 'Lexique des pierres', pis: 'Les pierres de la parure, de la plus dure à la plus tendre', mj: 'Le mot du jour', tl: 'Tout le lexique', te: 'Toute l’encyclopédie', ln: 'Lire la notice', en: 'Encyclopédie' },
-    en: { selp: 'five essays to read first', pi: 'Lexicon of stones', pis: 'The stones of adornment, from the hardest to the softest', mj: 'Word of the day', tl: 'The whole lexicon', te: 'The whole encyclopaedia', ln: 'Read the entry', en: 'Encyclopaedia' },
-    it: { selp: 'cinque saggi da leggere per primi', pi: 'Lessico delle pietre', pis: 'Le pietre dell’ornamento, dalla più dura alla più tenera', mj: 'La parola del giorno', tl: 'Tutto il lessico', te: 'Tutta l’enciclopedia', ln: 'Leggi la voce', en: 'Enciclopedia' },
-    zh: { selp: '先读这五篇', pi: '宝石词汇', pis: '饰物之石，由硬至软', mj: '今日一词', tl: '全部宝石', te: '全部词条', ln: '阅读词条', en: '百科' }
+    fr: { selp: 'cinq essais à lire d’abord', pi: 'Lexique des pierres', pis: 'Les pierres de la parure, de la plus dure à la plus tendre', mj: 'Le mot du jour', tl: 'Tout le lexique', te: 'Toute l’encyclopédie', ln: 'Lire la notice', en: 'Encyclopédie', ens: 'les mots de la parure', pid: 'de la plus dure à la plus tendre' },
+    en: { selp: 'five essays to read first', pi: 'Lexicon of stones', pis: 'The stones of adornment, from the hardest to the softest', mj: 'Word of the day', tl: 'The whole lexicon', te: 'The whole encyclopaedia', ln: 'Read the entry', en: 'Encyclopaedia', ens: 'the words of adornment', pid: 'from the hardest to the softest' },
+    it: { selp: 'cinque saggi da leggere per primi', pi: 'Lessico delle pietre', pis: 'Le pietre dell’ornamento, dalla più dura alla più tenera', mj: 'La parola del giorno', tl: 'Tutto il lessico', te: 'Tutta l’enciclopedia', ln: 'Leggi la voce', en: 'Enciclopedia', ens: 'le parole dell’ornamento', pid: 'dalla più dura alla più tenera' },
+    zh: { selp: '先读这五篇', pi: '宝石词汇', pis: '饰物之石，由硬至软', mj: '今日一词', tl: '全部宝石', te: '全部词条', ln: '阅读词条', en: '百科', ens: '饰物之词', pid: '由硬至软' }
   };
   /* la rangée de pierres : de la plus dure à la plus tendre */
   var RANG = ['Diamant', 'Rubis', 'Saphir', 'Émeraude', 'Spinelle', 'Aigue-marine', 'Tourmaline', 'Améthyste', 'Grenat', 'Opale', 'Turquoise', 'Lapis-lazuli', 'Perle'];
@@ -254,10 +254,10 @@
   var t = 0;
   /* sous les langues (219) : l'Encyclopédie et le Lexique des pierres, en petites capitales discrètes ; sur téléphone, dans le menu */
   function savoirs() {
-    var sv = (location.search.match(/[?&]sv=([1-5])/) || [])[1]; if (sv) document.documentElement.classList.add('sv', 'sv-' + sv);
+    var sv = (location.search.match(/[?&]sv=([1-9])/) || [])[1]; if (sv) document.documentElement.classList.add('sv', 'sv-' + sv);
     var nav = q1('nav.tb'); if (!nav) return; var u = UI[L()], lg = q1('.hd-1 .tb-l', nav), mm = q1('.hd-m', nav);
     var x = q1('.tb-x', nav); if (!x && lg) { x = el('span', 'tb-x'); x.setAttribute('role', 'group'); lg.parentNode.insertBefore(x, lg.nextSibling); }
-    if (x && x.dataset.l !== L()) { x.dataset.l = L(); x.innerHTML = '<a href="' + LEX + '#encyclopedie">' + esc(u.en) + '</a><a href="' + LEX + '#pierres">' + esc(u.pi) + '</a>'; }
+    if (x && x.dataset.l !== L()) { x.dataset.l = L(); x.innerHTML = '<a href="' + LEX + '#encyclopedie"><b>' + esc(u.en) + '</b><small>' + esc(u.ens) + '</small></a><a href="' + LEX + '#pierres"><b>' + esc(u.pi) + '</b><small>' + esc(u.pid) + '</small></a>'; }
     if (mm) { $('a.tb-xm', mm).forEach(function (a) { a.remove(); }); var ml = q1('.tb-l', mm); [[u.en, '#encyclopedie'], [u.pi, '#pierres']].forEach(function (v) { var a = el('a', 'tb-xm'); a.href = LEX + v[1]; a.textContent = v[0]; mm.insertBefore(a, ml); }); }
   }
   function tout() { t = 0; savoirs(); if (q1('.pv-ar', host)) return; selection(); vitrine(); bandeau(); separe(); rubriques(); bande4(); }

@@ -505,3 +505,34 @@ html.up-mnj nav.tb:not(.tj-une) .tj-bg img{--mt:linear-gradient(180deg,transpare
   html.sv-5 nav.tb.ov .tb-x::before{content:'';width:0}
   html.sv-5 nav.tb.ov .tb-x a+a::before{content:'·';margin:0 12px;color:rgba(214,182,120,.95)}
 }
+
+/* 21 déc. (suite) · à l'emplacement du titre courant, quatre versions (?sv=6 à 9) ; les langues montent en haut à droite */
+nav.tb .tb-x small{display:none}
+nav.tb .tb-x b{font-weight:inherit}
+@media (min-width:1100px),(min-width:1020px) and (orientation:landscape){
+  html.sv-6.tt-on.ovh nav.tb.ov .hd-1 .tb-l,html.sv-7.tt-on.ovh nav.tb.ov .hd-1 .tb-l,html.sv-8.tt-on.ovh nav.tb.ov .hd-1 .tb-l,html.sv-9.tt-on.ovh nav.tb.ov .hd-1 .tb-l{top:16px!important;right:0!important;bottom:auto!important}
+  html.sv-6.tt-on.ovh nav.tb.ov .hd-1 .tb-x,html.sv-7.tt-on.ovh nav.tb.ov .hd-1 .tb-x,html.sv-8.tt-on.ovh nav.tb.ov .hd-1 .tb-x,html.sv-9.tt-on.ovh nav.tb.ov .hd-1 .tb-x{left:0;right:0;justify-content:center}
+  html.sv nav.tb.ov .tb-x a:hover b{color:#E9D3A2}
+  /* 6 · petites capitales liées par l'esperluette du slogan */
+  html.sv-6.tt-on.ovh nav.tb.ov .hd-1 .tb-x{top:12px;gap:0}
+  html.sv-6 nav.tb.ov .tb-x a{font-size:9.5px!important;letter-spacing:3.2px!important;color:rgba(255,252,244,.82)!important}
+  html.sv-6 nav.tb.ov .tb-x a+a::before{content:'&';font:italic 400 19px/0 'Libre Caslon Display','EB Garamond',serif;letter-spacing:0;margin:0 16px 0 13px;color:rgba(222,192,132,.95);vertical-align:-2px}
+  /* 7 · l'italique de la revue, filet d'or qui se dessine au survol */
+  html.sv-7.tt-on.ovh nav.tb.ov .hd-1 .tb-x{top:9px;gap:44px}
+  html.sv-7 nav.tb.ov .tb-x a{font:italic 400 17px/1.1 'EB Garamond',serif!important;letter-spacing:.3px!important;text-transform:none!important;position:relative}
+  html.sv-7 nav.tb.ov .tb-x a::after{content:'';position:absolute;left:0;right:0;bottom:-4px;border-top:.5px solid rgba(222,192,132,.95);transform:scaleX(.18);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+  html.sv-7 nav.tb.ov .tb-x a:hover::after{transform:none}
+  /* 8 · la ligne de tête : un filet sur toute la largeur, les deux ouvrages au milieu, les langues au bout */
+  html.sv-8.tt-on.ovh nav.tb.ov .hd-1 .tb-x{top:12px;left:0;right:118px;gap:0;justify-content:flex-start}
+  html.sv-8.tt-on.ovh nav.tb.ov .hd-1 .tb-x::before,html.sv-8.tt-on.ovh nav.tb.ov .hd-1 .tb-x::after{content:'';flex:1;height:0;border-top:.5px solid rgba(255,252,244,.38);margin:0 22px}
+  html.sv-8.tt-on.ovh nav.tb.ov .hd-1 .tb-x::before{margin-left:0}
+  html.sv-8 nav.tb.ov .tb-x a{font-size:9.5px!important;letter-spacing:3px!important;color:rgba(255,252,244,.82)!important}
+  html.sv-8 nav.tb.ov .tb-x a+a::before{content:'';display:inline-block;width:3px;height:3px;border-radius:50%;background:rgba(222,192,132,.95);margin:0 18px 2px;vertical-align:middle}
+  html.sv-8.tt-on.ovh nav.tb.ov .hd-1 .tb-l{top:16px!important}
+  /* 9 · les deux ouvrages : titre en petites capitales et sous-titre en italique, de part et d'autre d'un filet */
+  html.sv-9.tt-on.ovh nav.tb.ov .hd-1 .tb-x{top:30px;gap:0;align-items:stretch}
+  html.sv-9 nav.tb.ov .tb-x a{display:flex;flex-direction:column;align-items:center;gap:9px;padding:0 30px;font-size:9.5px!important;letter-spacing:3px!important;color:rgba(255,252,244,.86)!important}
+  html.sv-9 nav.tb.ov .tb-x a+a{border-left:.5px solid rgba(222,192,132,.7)}
+  html.sv-9 nav.tb.ov .tb-x small{display:block;font:italic 400 14px/1 'EB Garamond',serif;letter-spacing:.2px;text-transform:none;color:rgba(255,252,244,.66)}
+}
+html.sv nav.tb .hd-1 .tb-x{pointer-events:none}html.sv nav.tb .hd-1 .tb-x a{pointer-events:auto}
