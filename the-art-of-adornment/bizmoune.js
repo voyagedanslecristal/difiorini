@@ -620,7 +620,9 @@
       if (M === 'q') {
         /* la phrase en grand, sur trois lignes de plus en plus courtes, qui épousent le creux du collier */
         var sp3 = $('span', qu), ws = sp3.map(function (x) { g0.font = 'italic 400 100px "EB Garamond", Georgia, serif'; return g0.measureText(x.textContent).width || 900; }), y0 = H * (tel ? .16 : .15) + ti.offsetHeight + H * .035, lh; fq = H * .11;
-        for (k = 0; k < 4; k++) { lh = fq * 1.1; var mieux = 1e9; ws.forEach(function (w, j) { mieux = Math.min(mieux, 2 * (demi(y0 + j * lh + fq * .86) - h * .56) / w * 100); }); fq = Math.max(tel ? 17 : 24, Math.min(H * .125, mieux)); }
+        /* la place libre entre les coquillages, à la hauteur d'une ligne (chaque coquillage compté comme un ovale) */
+        var libre = function (ya, yz) { var m = 1e9; sil.forEach(function (q) { var b = q[3] * .5, dy = q[2] < ya ? ya - q[2] : q[2] > yz ? q[2] - yz : 0; if (dy < b) m = Math.min(m, Math.abs(q[1] - cx) - q[3] * .41 * Math.sqrt(1 - dy * dy / (b * b))); }); return m; };
+        for (k = 0; k < 8; k++) { lh = fq * 1.1; var mieux = 1e9; ws.forEach(function (w, j) { mieux = Math.min(mieux, 2 * (libre(y0 + j * lh + fq * .32, y0 + j * lh + fq * 1.06) - fq * .24) / w * 100); }); fq = Math.max(tel ? 17 : 24, Math.min(H * .125, fq * .45 + mieux * .55)); }
         qu.style.fontSize = fq.toFixed(1) + 'px'; ti.style.marginBottom = (H * .035).toFixed(0) + 'px'; hd.style.top = (H * (tel ? .16 : .15)).toFixed(0) + 'px'; ey.style.top = (H * .955 - H * (tel ? .16 : .15)).toFixed(0) + 'px';
       } else {
         for (k = 0; k < 3; k++) fz = Math.min(H * .21, 2 * (demi(yT - fz * .3) - h * .5) / mw * 100);
