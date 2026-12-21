@@ -1017,7 +1017,8 @@
       if (c.av == null) { c.av = cible >= 1 && top < -G.H * .5 ? 1 : 0; c.avT = t; }
       var dt = Math.max(0, Math.min(.25, (t - c.avT) / 1000)), pas = dt / DUR; c.avT = t; c.av += Math.max(-pas * 3, Math.min(pas, cible - c.av)); p = calme ? 1 : c.av;
       if (window.BZ_P != null) p = window.BZ_P;
-      if (pret && (Math.abs(p - der) > .0015 || (p >= 1 && der < 1))) { der = p; peindre(p); }
+      /* la poudre se repeint une image sur deux environ (le collier, lui, bouge à chaque image) : la toile est grande, surtout sur un écran dense */
+      if (pret && (Math.abs(p - der) > .004 || (p >= 1 && der < 1) || (p <= 0 && der > 0))) { der = p; peindre(p); }
       if (ca) ca.style.opacity = ease((p - .45) / .3).toFixed(3);
       var ox = G.oc + (calme ? 0 : (kk - .5) * 2 * G.amp); mur.style.transform = 'translate3d(' + (-ox).toFixed(1) + 'px,0,0)';
       ecrire(p, top, V, kk, W); tendu(t, p, ox, el);
