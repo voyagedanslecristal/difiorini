@@ -167,6 +167,34 @@
 /* i · Le verre poli : une seule colonne, le verre et la typographie seuls font le luxe */
 .mdi{width:440px;padding:34px 44px 28px}
 
+/* À partir du verre nu (« nu, propose plus beau ») : pas de cadre, un verre très flou et uniforme, tout le contenu, une entrée en cascade */
+.mdn{width:430px;padding:36px 44px 30px;border:0;outline:0;font-size:16.5px;line-height:1.62;background:rgba(22,16,11,.4);-webkit-backdrop-filter:blur(44px) saturate(1.25) brightness(.78);backdrop-filter:blur(44px) saturate(1.25) brightness(.78);box-shadow:0 40px 80px -36px rgba(0,0,0,.6);transform:translateY(-4px);filter:none}
+.mdn > *{position:relative}.mdn .md-x{position:absolute}
+.mdn.on > :not(.md-x){animation:md-casc .9s calc(.08s + var(--i,0) * .06s) cubic-bezier(.2,.7,.2,1) both}
+.mdn .md-hd{padding-right:30px;display:flex;justify-content:space-between;gap:16px;font:400 8.5px/1 'Outfit',sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#C9A86A;margin-bottom:22px}
+.mdn .md-hd span+span{color:rgba(239,229,211,.48)}
+.mdn h3{font:italic 400 50px/.95 'EB Garamond',serif;margin:0;color:#FBF3E4;letter-spacing:-.01em}
+.mdn .md-et{margin-top:8px;font-size:15.5px}
+.mdn .md-tr{display:block;width:42px;height:1px;margin:20px 0 18px;background:#C9A86A}
+.mdn.on .md-tr{animation:md-trait 1s .3s cubic-bezier(.2,.7,.2,1) both}
+.mdn p{color:rgba(246,238,224,.93)}
+.mdn .md-gm{gap:26px;margin:16px 0 4px}.mdn .md-gm a{font-size:7.5px;letter-spacing:.22em;gap:8px}
+.mdn .md-pv{border-top:0;padding-top:0;margin-top:18px}
+/* j · La brume : le verre n'a plus de bords, il se fond dans le tableau comme une haleine sur une vitre */
+.mdj{width:500px;padding:56px 76px 52px;background:rgba(22,16,11,.46);box-shadow:none;-webkit-mask:radial-gradient(farthest-side,#000 74%,transparent);mask:radial-gradient(farthest-side,#000 74%,transparent);-webkit-mask-size:100% 100%;mask-size:100% 100%}
+.mdj{-webkit-mask:linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent),linear-gradient(transparent,#000 12%,#000 88%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent),linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-composite:intersect}
+.mdj .md-x{top:40px;right:58px}
+/* k · Le grand mot qui déborde : le mot, immense, sort du verre par le haut, le reste se tient tranquille dessous */
+.mdk{padding-top:70px}
+.mdk h3{position:absolute!important;top:-28px;left:36px;font-size:84px;line-height:1;white-space:nowrap;text-shadow:0 6px 30px rgba(0,0,0,.35)}
+.mdk .md-hd{margin-bottom:6px}
+.mdk .md-et{margin-top:0}
+/* l · Les pierres éclairées : les pierres reposent sur une lueur chaude, comme sous la lampe d'une vitrine */
+.mdl .md-gm{gap:34px;margin:22px 0 8px}
+.mdl .md-gm a{position:relative}
+.mdl .md-gm a::before{content:"";position:absolute;left:50%;top:22px;width:110px;height:70px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,226,170,.30),transparent);pointer-events:none}
+.mdl .md-gm svg{position:relative;filter:drop-shadow(0 8px 10px rgba(0,0,0,.5))}
+
 /* 4 · Le cartel : une étiquette de musée à l'horizontale, numérotée dans le lexique, gros filet noir en tête */
 .md4{width:660px;display:grid;grid-template-columns:220px 1fr;gap:0 30px;padding:24px 30px 22px;background:#EFE5D3;border-top:6px solid #26221E;box-shadow:0 22px 44px -16px rgba(20,12,6,.55);transform:translateY(12px)}
 .md4.on{transform:none}
