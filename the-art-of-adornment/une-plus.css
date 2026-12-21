@@ -477,3 +477,31 @@ html.up-mnj nav.tb:not(.tj-une) .tj-bg::after{background:linear-gradient(90deg,r
 html.up-mnj nav.tb:not(.tj-une) .tj-bg img{--mt:linear-gradient(180deg,transparent 0,#000 110px);object-position:var(--px,50%) var(--pb,34%)}
 
 }/* fin du tableau de la rubrique */
+
+/* 21 déc. · Encyclopédie et Lexique des pierres : cinq autres emplacements, à l'essai (?sv=1 à 5) ; sans ?sv= rien ne change */
+@media (min-width:1100px),(min-width:1020px) and (orientation:landscape){
+  html.sv.tt-on.ovh nav.tb.ov .hd-1 .tb-x{top:auto;right:auto;left:auto;gap:0;align-items:center}
+  html.sv.tj-ouv nav.tb .hd-1 .tb-x{opacity:0;pointer-events:none}
+  html.sv nav.tb.ov .tb-x a{transition:color .3s,opacity .3s}
+  /* 1 · dans la barre : entre Homo adornatus et les langues, en italique, après un filet */
+  html.sv-1.tt-on.ovh nav.tb.ov .hd-1 .tb-x{top:249px;right:150px;gap:16px;padding-left:16px;border-left:.5px solid rgba(255,252,244,.32);height:22px;margin-top:11px}
+  html.sv-1 nav.tb.ov .tb-x a{font:italic 400 14px/1 var(--g,'EB Garamond',serif)!important;letter-spacing:.2px!important;text-transform:none!important;text-shadow:0 0 10px rgba(16,12,9,.7)!important}
+  /* 2 · en titre courant : tout en haut, au milieu, comme le titre courant d'un livre */
+  html.sv-2.tt-on.ovh nav.tb.ov .hd-1 .tb-x{top:16px;left:0;right:0;justify-content:center;gap:0}
+  html.sv-2 nav.tb.ov .tb-x a{font-size:9px!important;letter-spacing:3px!important;color:rgba(255,252,244,.72)!important}
+  html.sv-2 nav.tb.ov .tb-x a+a::before{content:'';display:inline-block;width:5px;height:5px;margin:0 18px 1px;border:.5px solid rgba(214,182,120,.9);transform:rotate(45deg);vertical-align:middle}
+  html.sv-2 nav.tb.ov .tb-x::before,html.sv-2 nav.tb.ov .tb-x::after{content:'';width:46px;height:0;border-top:.5px solid rgba(255,252,244,.4);margin:0 18px}
+  /* 3 · le signet : debout contre le bord droit, comme le dos de deux volumes, sur un fil d'or */
+  html.sv-3.tt-on.ovh nav.tb.ov .hd-1 .tb-x{top:330px;left:calc(100% + 48px);flex-direction:column;gap:28px;align-items:center}
+  html.sv-3 nav.tb.ov .tb-x::before,html.sv-3 nav.tb.ov .tb-x::after{content:'';width:0;height:70px;border-left:.5px solid rgba(214,182,120,.75)}
+  html.sv-3 nav.tb.ov .tb-x a{writing-mode:vertical-rl;font-size:9.5px!important;letter-spacing:3.5px!important}
+  /* 4 · sur le filet : posés sur la ligne de la barre, sous la fin d'ADORNMENT, en italique */
+  html.sv-4.tt-on.ovh nav.tb.ov .hd-1 .tb-x{top:222px;right:0;gap:0}
+  html.sv-4 nav.tb.ov .tb-x a{font:italic 400 15px/1 var(--g,'EB Garamond',serif)!important;letter-spacing:.2px!important;text-transform:none!important}
+  html.sv-4 nav.tb.ov .tb-x a+a::before{content:'&';font-style:italic;margin:0 10px;color:rgba(214,182,120,.95)}
+  /* 5 · au pied de la une : à gauche du nom du tableau, sur la ligne de la légende */
+  html.sv-5.tt-on.ovh nav.tb.ov .hd-1 .tb-x{top:calc(100vh - 68px);left:214px;gap:0}
+  html.sv-5 nav.tb.ov .tb-x a{font-size:9.5px!important;letter-spacing:2px!important;color:rgba(255,252,244,.85)!important}
+  html.sv-5 nav.tb.ov .tb-x::before{content:'';width:0}
+  html.sv-5 nav.tb.ov .tb-x a+a::before{content:'·';margin:0 12px;color:rgba(214,182,120,.95)}
+}
