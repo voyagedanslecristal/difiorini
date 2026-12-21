@@ -1,8 +1,9 @@
 /* La définition du mot du jour, dans un encadré flottant (demande de Laura-Rachel, 21 décembre 2026).
    Un clic sur le mot du jour de la ligne de tête (.mjx, motjour.js) ouvre sa notice du lexique au lieu de quitter la une.
-   Propositions : ?md=1 la fiche, 2 l'étiquette de joaillier, 3 le verre fumé, 4 le cartel, 5 la page du dictionnaire. */
+   Propositions : ?md=1 la fiche, 2 l'étiquette de joaillier, 3 le verre fumé, 4 le cartel, 5 la page du dictionnaire ;
+   puis, autour du verre fumé qu'elle a aimé : 6 la taille émeraude, 7 le verre gravé, 8 la lame de verre, 9 la lumière du joaillier. */
 (function () {
-  var H = document.documentElement, MD = (location.search.match(/[?&]md=([1-5])/) || [])[1] || '1';
+  var H = document.documentElement, MD = (location.search.match(/[?&]md=([1-9])/) || [])[1] || '1';
   var LEX = (window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment') + '/lexique/';
   var DATA = null, box = null, ouvert = false;
   H.classList.add('md-' + MD);
@@ -41,17 +42,29 @@
     if (MD === '2') return '<div class="md-tag"><i class="md-oe"></i>' + fe + '<div class="md-k">Le mot du jour</div><h3>' + esc(m.n) + '</h3>' + et + fa + tx + gemmes(r.pierres, 34) + va + lien + '</div>';
     if (MD === '4') return fe + '<div class="md-c1"><div class="md-no">N° ' + i + ' <span>/ ' + n + '</span></div><h3>' + esc(m.n) + '</h3>' + et + fa + gemmes(r.pierres, 40) + '</div><div class="md-c2">' + tx + va + lien + '</div>';
     if (MD === '5') return '<div class="md-run"><span>Lexique</span><span>' + esc(m.n) + '</span><span>' + i + '</span></div>' + fe + '<h3>' + esc(m.n) + '</h3>' + et + fa + '<div class="md-tx">' + tx + '</div>' + gemmes(r.pierres, 44) + va + lien;
+    if (MD === '8') return fe + '<div class="md-c1"><div class="md-k">Le mot du jour</div><h3>' + esc(m.n) + '</h3>' + et + fa + '</div><div class="md-c2">' + tx + '</div><div class="md-c3">' + gemmes(r.pierres, 40) + va + lien + '</div>';
+    if (MD === '7') return '<div class="md-gh" aria-hidden="true">' + esc(m.n) + '</div>' + fe + '<div class="md-k">Le mot du jour</div><h3>' + esc(m.n) + '</h3>' + et + fa + tx + gemmes(r.pierres, 42) + va + lien;
     return fe + '<div class="md-k">Le mot du jour</div><h3>' + esc(m.n) + '</h3>' + et + fa + tx + gemmes(r.pierres, MD === '3' ? 42 : 36) + va + lien;
   }
   function place(a) {
     if (!box || MD === '5') return;
     var r = a.getBoundingClientRect(), w = box.offsetWidth, x = r.left + (MD === '2' ? r.width / 2 - 40 : -8), y = r.bottom + (MD === '2' ? 34 : 22);
+    if (MD === '8') { var hd = document.querySelector('.hd-1'), hb = hd && hd.getBoundingClientRect(); if (hb && hb.width > 500) { x = hb.left; w = hb.width; box.style.width = w + 'px'; } y = r.bottom + 14; }
     x = Math.max(12, Math.min(x, innerWidth - w - 12));
     box.style.left = (x + scrollX) + 'px'; box.style.top = (y + scrollY) + 'px';
     box.style.setProperty('--ax', (r.left + r.width / 2 - x) + 'px');
     if (MD === '2') { var fil = document.querySelector('.md-fil'); if (fil) { var x0 = r.left + r.width / 2, y0 = r.bottom + 4, x1 = x + 40 + 20, y1 = y + 22, mx = (x0 + x1) / 2;
       fil.style.left = scrollX + 'px'; fil.style.top = scrollY + 'px'; fil.setAttribute('width', innerWidth); fil.setAttribute('height', y1 + 10);
       fil.innerHTML = '<path d="M' + x0 + ' ' + y0 + ' C' + (x0 - 6) + ' ' + (y0 + 26) + ',' + (mx + 8) + ' ' + (y1 - 30) + ',' + x1 + ' ' + y1 + '"/><circle cx="' + x0 + '" cy="' + y0 + '" r="1.6"/>'; } }
+  }
+  /* la taille émeraude : le contour à pans coupés et ses gradins, dessinés à la taille de l'encadré */
+  function facettes(b) {
+    var W = b.offsetWidth, h = b.offsetHeight, c = 30, o = function (d) { var k = c - d * .41; return [[k + d, d], [W - k - d, d], [W - d, k + d], [W - d, h - k - d], [W - k - d, h - d], [k + d, h - d], [d, h - k - d], [d, k + d]]; };
+    var poly = function (d, op) { return '<polygon points="' + o(d).map(function (q) { return q.join(','); }).join(' ') + '" stroke-opacity="' + op + '"/>'; };
+    var A = o(.5), B = o(14), lignes = A.map(function (q, i) { return '<line x1="' + q[0] + '" y1="' + q[1] + '" x2="' + B[i][0] + '" y2="' + B[i][1] + '"/>'; }).join('');
+    var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('class', 'md-fc'); s.setAttribute('viewBox', '0 0 ' + W + ' ' + h);
+    s.innerHTML = poly(.5, .95) + poly(7, .45) + poly(14, .7) + lignes; b.insertBefore(s, b.firstChild);
+    b.style.clipPath = 'polygon(' + o(0).map(function (q) { return q[0] + 'px ' + q[1] + 'px'; }).join(',') + ')';
   }
   function ferme() {
     if (!box) return; ouvert = false; var b = box, f = document.querySelector('.md-fil'), v = document.querySelector('.md-voile');
@@ -65,10 +78,12 @@
       if (box) { box.remove(); box = null; } document.querySelectorAll('.md-fil,.md-voile').forEach(function (e) { e.remove(); });
       if (MD === '5') { var v = document.createElement('div'); v.className = 'md-voile'; document.body.appendChild(v); v.addEventListener('click', ferme); }
       if (MD === '2') { var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('class', 'md-fil'); document.body.appendChild(s); }
-      box = document.createElement('aside'); box.className = 'md md' + MD; box.lang = 'fr'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', m.n);
+      box = document.createElement('aside'); box.className = 'md md' + MD + (/[36789]/.test(MD) ? ' mdv' : ''); box.lang = 'fr'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', m.n);
       box.innerHTML = contenu(m, d); document.body.appendChild(box);
       box.querySelector('.md-x').addEventListener('click', ferme);
       place(a); ouvert = true;
+      if (MD === '6') facettes(box);
+      if (MD === '9') box.addEventListener('mousemove', function (e) { var b = box.getBoundingClientRect(); box.style.setProperty('--mx', (e.clientX - b.left) + 'px'); box.style.setProperty('--my', (e.clientY - b.top) + 'px'); });
       requestAnimationFrame(function () { requestAnimationFrame(function () { box.classList.add('on'); document.querySelectorAll('.md-fil,.md-voile').forEach(function (e) { e.classList.add('on'); }); }); });
     });
   }
