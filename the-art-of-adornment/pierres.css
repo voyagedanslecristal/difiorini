@@ -1,5 +1,7 @@
 /* Le lexique des pierres après Gemmes : propositions ?lp=1..4 (pierres.js). Inactif sans le paramètre. */
 html.lp .up-rg.lp-rg{display:block;overflow:visible;padding:0}
+/* la feuille suivante (les calques) recouvre le bas du bandeau : on lui laisse cette marge */
+html.lp .up-pi{padding-bottom:44px}
 html.lp .lp-im{display:block;width:100%;height:auto;pointer-events:none}
 html.lp .up-rg.lp-rg a{color:#26221E;text-decoration:none;min-width:0}
 html.lp .up-rg.lp-rg span{font:inherit;letter-spacing:normal;text-transform:none;color:inherit;white-space:normal}
