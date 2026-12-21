@@ -19,7 +19,7 @@
       rl.dataset.v21 = '1';
       [].forEach.call(rl.querySelectorAll('.tk'), function (t) { var p = PL[+t.dataset.i]; if (p) t.style.setProperty('--y', Math.max(0, Math.min(1, (64 - p.lat) / 102)).toFixed(4)); });
     }
-    if (V.rg === '1' || V.rg === '4') {                                      /* le pendentif (1) ; posé sur le filet (4) : l'objet du lieu choisi pend au fil, à sa date */
+    if (V.rg === '1' || V.rg === '4' || V.rg === '6') {                                      /* le pendentif (1) ; posé sur le filet (4) : l'objet du lieu choisi pend au fil, à sa date */
       var on = rl.querySelector('.tk.on'), pd = rl.querySelector('.v21-pd'); if (!on) return; var i = +on.dataset.i, p = PL[i]; if (!p) return;
       if (!pd) { pd = document.createElement('div'); pd.className = 'v21-pd'; pd.innerHTML = '<span class="in"><img alt="" decoding="async"><b></b><em></em></span>'; rl.appendChild(pd); }
       var r = root(), ad = r && r.getElementById('mp-ad'), dt = ad ? ad.textContent : '', sig = p.k + '|' + p.n + '|' + dt;
@@ -33,7 +33,8 @@
       inn.style.transform = 'translateX(calc(-50% + ' + dx.toFixed(1) + 'px))';
     }
   }
-  if (V.rg === '1' || V.rg === '2' || V.rg === '4') setInterval(regle, 250);
+  if (V.rg === '1' || V.rg === '2' || V.rg === '4' || V.rg === '6') setInterval(regle, 250);
+  if (V.rg === '6') H.classList.add('v21-rg4');                                  /* cinquième tour : le filet du 4, sans l'objet */
 
   /* ——— quatrième tour · ?rg=5 le cortège : chaque lieu a son bijou debout sur le filet, à sa date ; la souris les fait grandir à son passage ——— */
   function cortege() {
@@ -85,7 +86,11 @@
     }
     var sel = era.querySelector('.en[aria-pressed="true"]'), f = era.dataset.hv || (sel ? sel.dataset.e : '') || (window.V21FOC != null ? String(window.V21FOC) : ''); if (era.dataset.foc !== f) era.dataset.foc = f;
   }
-  if (/^[4567]$/.test(V.ep || '')) setInterval(opinion, 200);
+  if (/^[4-9]$/.test(V.ep || '')) setInterval(opinion, 200);
+  if (V.ep === '9') setInterval(function () {                                  /* le globe monte devant le mot : la scène et le ciel remontent, la fiche reste à sa place */
+    var r = root(); if (!r || r.getElementById('v21-e9')) return; var st = document.createElement('style'); st.id = 'v21-e9';
+    st.textContent = '.atl > .stage,.atl > canvas.sky{transform:translateY(-64px)}'; r.appendChild(st);
+  }, 300);
   if (V.rg === '4') document.addEventListener('pointermove', function (e) { var rl = document.querySelector('#host .tg > .mp-rule .mp-rl'); if (!rl) return; var r = rl.getBoundingClientRect(); if (e.clientY < r.top - 80 || e.clientY > r.bottom + 40) return; rl.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 2 - 1).toFixed(3)); });
 
   /* ——— le coin d'informations : le globe (globe-ciel.js) confie ses données, la proposition les dessine ——— */

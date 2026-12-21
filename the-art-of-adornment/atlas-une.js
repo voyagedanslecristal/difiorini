@@ -18,7 +18,7 @@
     fr = document.createElement('iframe'); fr.title = 'Atlas'; fr.setAttribute('loading', 'lazy'); fr.setAttribute('allowtransparency', 'true'); box.appendChild(fr);
     if (window.IntersectionObserver) { io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) load(); }, { rootMargin: '1200px 0px' }); io.observe(box); } else load();
   }
-  function load() { if (on) return; on = true; if (io) { io.disconnect(); io = null; } var xp = (location.search.match(/[?&](ep|rg|al|tt)=[0-9a-z]+/g) || []).map(function (x) { return x.slice(1); }).join('&'); fr.src = DIR + 'atlas/?une=1&v=2142' + (xp ? '&' + xp : ''); fr.addEventListener('load', langue); }
+  function load() { if (on) return; on = true; if (io) { io.disconnect(); io = null; } var xp = (location.search.match(/[?&](ep|rg|al|tt)=[0-9a-z]+/g) || []).map(function (x) { return x.slice(1); }).join('&'); fr.src = DIR + 'atlas/?une=1&v=2153' + (xp ? '&' + xp : ''); fr.addEventListener('load', langue); }
   function langue() { if (fr && fr.contentWindow) fr.contentWindow.postMessage({ taoaAtlas: 'l', l: L() }, location.origin); }
   window.addEventListener('message', function (ev) {
     if (ev.origin !== location.origin || !fr || ev.source !== fr.contentWindow || !ev.data) return;
@@ -37,7 +37,7 @@
   }
   /* le titre. Sans ?tt= : grandes capitales comme les rubriques. ?tt=1 le méridien (le mot sur un arc gradué en longitudes) ·
      ?tt=2 la planche (une échelle gravée ouvre et ferme l'atlas, comme le bord d'une carte) · ?tt=3 le globe passe devant (grand italique derrière le globe) */
-  var TT = { fr: 'Atlas', en: 'Atlas', it: 'Atlante', zh: '地图集' }, TV = /[?&]ep=[4-7]/.test(location.search) ? '0' : (location.search.match(/[?&]tt=([1-3])/) || [])[1] || '';   /* ep=4, 5 : le mot ATLAS est dans le cadre, derrière les époques */
+  var TT = { fr: 'Atlas', en: 'Atlas', it: 'Atlante', zh: '地图集' }, TV = /[?&]ep=[4-9]/.test(location.search) ? '0' : (location.search.match(/[?&]tt=([1-3])/) || [])[1] || '';   /* ep=4, 5 : le mot ATLAS est dans le cadre, derrière les époques */
   function meridien(up) {
     var cx = 600, R = 1500, cy = 200 + Math.sqrt(R * R - 540 * 540), A = Math.asin(540 / R), P = function (r, f) { return (cx + r * Math.sin(f)).toFixed(1) + ' ' + (cy - r * Math.cos(f)).toFixed(1); };
     var arc = function (r) { return 'M' + P(r, -A) + 'A' + r + ' ' + r + ' 0 0 1 ' + P(r, A); }, s = '<svg viewBox="0 0 1200 236" aria-hidden="true"><defs><path id="at-arc" d="' + arc(R) + '"/></defs>';

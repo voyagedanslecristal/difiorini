@@ -205,3 +205,31 @@ html.v21-ep6 #host .tg > .mp-era.v19[data-foc="0"] .en:nth-of-type(1) :is(.bn,.n
 html.v21-ep6 #host .tg > .mp-era.v19[data-foc="0"] .en:nth-of-type(1),html.v21-ep6 #host .tg > .mp-era.v19[data-foc="1"] .en:nth-of-type(2),html.v21-ep6 #host .tg > .mp-era.v19[data-foc="2"] .en:nth-of-type(3),html.v21-ep6 #host .tg > .mp-era.v19[data-foc="3"] .en:nth-of-type(4),html.v21-ep6 #host .tg > .mp-era.v19[data-foc="4"] .en:nth-of-type(5),html.v21-ep6 #host .tg > .mp-era.v19[data-foc="5"] .en:nth-of-type(6){z-index:6}
 html.v21-ep6 #host .tg > .mp-era.v19[data-foc="0"] .en:nth-of-type(1)::before,html.v21-ep6 #host .tg > .mp-era.v19[data-foc="1"] .en:nth-of-type(2)::before,html.v21-ep6 #host .tg > .mp-era.v19[data-foc="2"] .en:nth-of-type(3)::before,html.v21-ep6 #host .tg > .mp-era.v19[data-foc="3"] .en:nth-of-type(4)::before,html.v21-ep6 #host .tg > .mp-era.v19[data-foc="4"] .en:nth-of-type(5)::before,html.v21-ep6 #host .tg > .mp-era.v19[data-foc="5"] .en:nth-of-type(6)::before{scale:1.12}
 .v21-ct img[hidden]{display:none}
+
+/* ═══ Cinquième tour (21 décembre, 14 h 20) : elle a choisi « le mot géant, sans bijoux » : ATLAS en très grandes lettres, le globe pour seule image, des frises très sobres ═══
+   ?ep=8 le grand mot noir, comme un titre de rubrique, les époques en petites capitales dessous (comme la barre du menu).
+   ?ep=9 le mot derrière le globe : le globe passe devant les lettres. ?rg=6 : un simple filet, le lieu choisi en légende. */
+html:is(.v21-ep8,.v21-ep9) #host .tg > .pv-cap .pv-sl{display:none!important}
+html:is(.v21-ep8,.v21-ep9) #host .tg > .mp-era.v19{display:block!important;position:relative;margin:10px 0 44px!important;padding:0!important}
+html:is(.v21-ep8,.v21-ep9) #host .tg > .mp-era.v19 :is(.ea,.yr,.bn),html:is(.v21-ep8,.v21-ep9) #host .tg > .mp-era.v19 .ew::before,html:is(.v21-ep8,.v21-ep9) #host .tg > .mp-era.v19 .en::before,html:is(.v21-ep8,.v21-ep9) #host .tg > .mp-era.v19 .en::after{display:none!important}
+html:is(.v21-ep8,.v21-ep9) .v21-mot{position:relative;font-size:266px;line-height:.86;padding:0;top:0;color:#26221E;translate:none;margin:0 -4px 0 -10px}
+html:is(.v21-ep8,.v21-ep9) .v21-mot span{color:inherit!important}
+html:is(.v21-ep8,.v21-ep9) #host .tg > .mp-era.v19 .ew{display:flex!important;justify-content:space-between;gap:0!important;margin:26px 0 0;padding:0 0 15px!important;border-bottom:1px solid #26221E;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important}
+html:is(.v21-ep8,.v21-ep9) #host .tg > .mp-era.v19 .en{display:block!important;flex:none;position:relative;padding:0!important;background:none!important;border:0!important;font:500 10.5px/1 Outfit,'Noto Serif SC',sans-serif!important;font-style:normal!important;letter-spacing:2.4px;text-transform:uppercase;color:#26221E!important;opacity:.62;white-space:nowrap;transition:opacity .4s}
+html:is(.v21-ep8,.v21-ep9) #host .tg > .mp-era.v19 .en .nm{padding:0!important;font:inherit!important}
+html:is(.v21-ep8,.v21-ep9) #host .tg > .mp-era.v19 .en:hover,html:is(.v21-ep8,.v21-ep9) #host .tg > .mp-era.v19 .en[aria-pressed="true"]{opacity:1}
+html:is(.v21-ep8,.v21-ep9) #host .tg > .mp-era.v19 .en[aria-pressed="true"]::after{content:'';display:block!important;position:absolute;left:-12px;right:-12px;top:auto;bottom:-17px;height:3px;background:#A12C1C;opacity:1;z-index:1}
+html.v21-ep9 #host .tg > .mp-era.v19{z-index:0!important;margin:30px 0 0!important;display:flex!important;flex-direction:column}
+html.v21-ep9 #host .tg > .mp-era.v19 .ew{order:-1;width:100%;box-sizing:border-box;margin:0 0 34px}
+html.v21-ep9 .v21-mot{color:#D3BF9B;width:calc(100% + 14px);box-sizing:border-box;flex:none}
+html.v21-ep9 #host .tg > .tg-h{position:relative;z-index:1}
+html.v21-rg6 .v21-pd img,html.v21-rg6 .v21-pd::before{display:none!important}
+html.v21-rg6 #host .tg > .mp-rule.v19 .mp-rl{height:112px}
+html.v21-rg6 #host .tg > .mp-rule.v19 .er{top:20px}
+html.v21-rg6 #host .tg > .mp-rule.v19 .tk,html.v21-rg6 #host .tg > .mp-rule.v19 .tk.on{top:13px}
+html.v21-rg6 #host .tg > .mp-rule.v19 .tk.on{top:6px;height:14px;width:2px}
+html.v21-rg6 #host .tg > .mp-rule.v19 .yb{top:30px!important}
+html.v21-rg6 .v21-pd{top:0;height:20px}
+html.v21-rg6 .v21-pd em{top:58px}
+html.v21-rg6 .v21-pd b{top:78px}
+html.v21-rg6 #host .tg > .mp-rule.v19{margin:30px 0 20px!important;padding-top:10px!important}
