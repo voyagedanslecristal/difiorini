@@ -3191,7 +3191,26 @@ function PageSection({ title, sub, items, isCreative, onPdf }) {
 }
 
 function CreativeDirection({ onPdf }) {
-  return <PageSection title="Creative Direction" sub="Creative direction begins with the research itself — every project is grounded in original research into history, art, sociology, anthropology, myths and tales. On this foundation, a creative vision takes shape and is carried independently through each stage of its production. From films and visuals to texts, motion design, illustrations, art books and installations, every element is conceived, written and produced by the same hand, ensuring a work of complete coherence from the first idea to the final result." items={CREATIVE_WORKS} isCreative onPdf={onPdf} />;
+  return <><PageSection title="Creative Direction" sub="Creative direction begins with the research itself — every project is grounded in original research into history, art, sociology, anthropology, myths and tales. On this foundation, a creative vision takes shape and is carried independently through each stage of its production. From films and visuals to texts, motion design, illustrations, art books and installations, every element is conceived, written and produced by the same hand, ensuring a work of complete coherence from the first idea to the final result." items={CREATIVE_WORKS} isCreative onPdf={onPdf} />
+    {/* 20 décembre 2026 : Research devient la Bibliothèque de recherche (/research/) ; la liste des recherches est conservée ici. */}
+    <PageSection title="Research" sub="Research is the ground on which every project stands. Each study draws on art history, mythology, philosophy, anthropology and the sociology of luxury, and returns to the primary sources (archives, treatises, myths and works of art) to retrace the meaning of an adornment or a symbol across centuries and cultures. From this patient inquiry emerges a body of knowledge that a Maison can claim as its own, giving a brand or a collection the depth and legitimacy of its origins, and offering creation a foundation it can build upon for years to come." items={WRITINGS} isCreative={false} onPdf={onPdf} /></>;
+}
+
+/* 21 décembre 2026 : Research = la Bibliothèque de recherche (bibliotheque/), affichée sous la vraie barre de menu du site. */
+function ResearchLibrary() {
+  const [top, setTop] = useState(132);
+  useEffect(() => {
+    const nav = document.querySelector("nav.glass-nav"); if (!nav) return;
+    const f = () => setTop(Math.round(nav.getBoundingClientRect().height));
+    f(); const ro = new ResizeObserver(f); ro.observe(nav); window.addEventListener("resize", f);
+    const ov = document.body.style.overflow; document.body.style.overflow = "hidden"; window.scrollTo(0, 0);
+    /* même barre noire que sur Writing (body.paper) */
+    document.body.classList.add("paper");
+    const st = document.createElement("style"); st.id = "paper-bg"; st.textContent = ".glass-nav { background: rgba(0,0,0,0.72) !important; }"; document.head.appendChild(st);
+    const els = Array.from(document.querySelectorAll("nav button, nav span, nav a")); els.forEach(el => { el.style.color = "rgb(210,200,180)"; });
+    return () => { ro.disconnect(); window.removeEventListener("resize", f); document.body.style.overflow = ov; document.body.classList.remove("paper"); st.remove(); els.forEach(el => { el.style.color = ""; }); };
+  }, []);
+  return <iframe title="Research" src={"/bibliotheque/" + location.search} style={{ position: "fixed", left: 0, right: 0, bottom: 0, top, width: "100%", height: "calc(100% - " + top + "px)", border: 0, background: "#EBE4D7", zIndex: 5 }} />;
 }
 
 function WritingResearch({ onPdf }) {
@@ -3845,11 +3864,11 @@ function App() {
     <div style={{ minHeight: "100vh" }}>
       {pdfUrl && <PdfModal url={pdfUrl} label={pdfLabel} onClose={() => setPdfUrl(null)} />}
       <Nav current={page} onChange={setPage} lang={lang} setLang={setLang} />
-      {(page === "Profile" || page === "Direction" || page === "Research" || String(page).startsWith("cat:")) && <><Astres page={page} /><LuneFiche /></>}
+      {(page === "Profile" || page === "Direction" || String(page).startsWith("cat:")) && <><Astres page={page} /><LuneFiche /></>}
       <div className="site-main"><Transition page={page}>
         {page === "Profile" && <Profile />}
         {page === "Direction" && <CreativeDirection onPdf={(url, label) => { setPdfUrl(url); setPdfLabel(label); }} />}
-        {page === "Research" && <WritingResearch onPdf={(url, label) => { setPdfUrl(url); setPdfLabel(label); }} />}
+        {page === "Research" && <ResearchLibrary />}
         {page === "Writing" && <TextsEssays />}
         {page === "Perspectives" && <Perspectives onNav={setPage} />}
         {page.startsWith("cat:") && <CategoryPage cat={page.slice(4)} onCat={c => { setPage(c === "All" ? "Direction" : "cat:" + c); window.scrollTo({ top: 0, behavior: "smooth" }); }} />}

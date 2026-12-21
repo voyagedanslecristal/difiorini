@@ -291,12 +291,22 @@
 }
 @media (max-width:760px){.nv .sx .sx-n{font-size:16px}}
 
-/* 219 · sous les langues : Encyclopédie et Lexique des pierres, en petites capitales discrètes (grand écran, sur la une) ; sur téléphone, dans le menu */
+/* 219 · Encyclopédie et Lexique des pierres au bout de la barre de menu, comme les rubriques (choix du 21 déc., « D sans fil d'or ») ; les langues montent en haut à droite de la une ; sur téléphone, dans le menu */
 nav.tb .tb-x{display:none}
 @media (min-width:1100px),(min-width:1020px) and (orientation:landscape){
-  html.tt-on.ovh nav.tb.ov .hd-1 .tb-x{display:flex;gap:18px;position:absolute;right:6px;top:calc(100% + 60px);z-index:3}
-  html.tt-on.ovh nav.tb.ov .tb-x a{font:400 9.5px/1 Outfit,'Noto Sans SC',sans-serif;letter-spacing:2px;text-transform:uppercase;color:rgba(255,252,244,.8)!important;text-shadow:0 0 12px rgba(16,12,9,.85),0 0 3px rgba(16,12,9,.6);text-decoration:none}
-  html.tt-on.ovh nav.tb.ov .tb-x a:hover{color:#fff!important}
+  html.tt-on.ovh nav.tb.ov .hd-1 .tb-l{top:14px!important;right:0!important;bottom:auto!important}
+  html.tt-on.ovh nav.tb.ov .hd-1 .tb-x{display:flex;align-items:center;gap:30px;position:absolute;right:0;top:100%;height:44px;z-index:3}
+  html.tt-on.ovh nav.tb.ov .tb-x a{font:400 10.5px/1 Outfit,'Noto Sans SC',sans-serif!important;letter-spacing:2.4px;text-transform:uppercase;color:#fff!important;text-shadow:0 0 10px rgba(16,12,9,.6);text-decoration:none}
+  html.tt-on.ovh nav.tb.ov .tb-x a:hover{color:#E9D3A2!important}
+  html.tj-ouv nav.tb .hd-1 .tb-x{opacity:0;pointer-events:none}
+}
+@media (max-width:1339px) and (min-width:1020px){
+  html.tt-on.ovh nav.tb.ov .hd-1 .tb-x{gap:18px}
+  html.tt-on.ovh nav.tb.ov .tb-x a{font-size:9.5px!important;letter-spacing:1.6px}
+}
+@media (max-width:1179px) and (min-width:1020px){
+  html.tt-on.ovh nav.tb.ov .hd-1 .tb-x{gap:14px}
+  html.tt-on.ovh nav.tb.ov .tb-x a{font-size:9px!important;letter-spacing:1.1px}
 }
 /* Séparations entre rubriques */
 .nv .up-sp{width:calc(1284*var(--u));margin:0 auto calc(46*var(--u));text-align:center}
@@ -387,66 +397,6 @@ nav.tb .tb-x{display:none}
   #host .up-b4.fin .b4-k{font-size:8.5px}
   #host .up-b4.fin .b4-t{font:italic 400 18px/1.22 'EB Garamond',serif;margin-top:7px}
 }
-/* Menu : trois versions du panneau des rubriques à essayer (?mn=1 le grand mot, ?mn=2 la nuit, ?mn=3 le fil) */
-@media (min-width:901px){
-  html.up-mn1 .lc-fe,html.up-mn3 .lc-fe{background:linear-gradient(#F0E7D7,#E9DDC9);box-shadow:0 .5px 0 rgba(38,34,30,.45),0 30px 40px -30px rgba(40,28,14,.45)}
-  html.up-mn1 .lc-fe .fi{position:relative;grid-template-columns:repeat(3,minmax(0,1fr));padding:calc(78*var(--u)) 0 calc(30*var(--u));row-gap:calc(18*var(--u))}
-  html.up-mn1 .lc-fe .fi::before{content:attr(data-t);position:absolute;left:0;right:0;top:calc(10*var(--u));text-align:center;white-space:nowrap;text-transform:uppercase;font:400 min(calc(200*var(--u)),calc(1284*var(--u)*1.14/var(--n,8)))/1 var(--cd);letter-spacing:.06em;margin-right:-.06em;color:#CDB88F;pointer-events:none}
-  html.up-mn1 .lc-fe .fi button{position:relative}
-  html.up-mn1 .lc-fe img{height:calc(190*var(--u))}
-  html.up-mn1 .lc-fe b{min-height:0}
-  html.up-mn1 body nav.tb.tb.tb.tb .lc-fe .fp{grid-column:1/-1;order:9;text-align:center;font-size:calc(19*var(--u));padding-top:calc(16*var(--u));border-top:.5px solid rgba(38,34,30,.3)}
-  html.up-mn2 .lc-fe{background:linear-gradient(#1D1712,#15100C);box-shadow:0 -1px 0 rgba(205,184,143,.5) inset,0 30px 50px -30px rgba(0,0,0,.7)}
-  html.up-mn2 body nav.tb.tb.tb.tb .lc-fe button{color:#F4ECDD!important}
-  html.up-mn2 body nav.tb.tb.tb.tb .lc-fe .fp{color:#D9C59C!important;font-size:calc(26*var(--u));align-self:stretch;display:flex;align-items:center;border-right:.5px solid rgba(205,184,143,.5);padding-right:calc(30*var(--u))}
-  html.up-mn2 .lc-fe .fi{padding:calc(40*var(--u)) 0 calc(36*var(--u))}
-  html.up-mn2 .lc-fe img{height:calc(200*var(--u));mix-blend-mode:normal!important;opacity:1!important}
-  html.up-mn2 .lc-fe .jo{filter:drop-shadow(0 14px 16px rgba(0,0,0,.6))}
-  html.up-mn2 .lc-fe b{min-height:0}
-  html.up-mn3 .lc-fe .fi{grid-template-columns:calc(250*var(--u)) repeat(3,minmax(0,1fr));gap:0;padding:calc(20*var(--u)) 0;align-items:center}
-  html.up-mn3 .lc-fe .fi button[data-v]{display:grid;grid-template-columns:calc(104*var(--u)) 1fr;gap:calc(20*var(--u));align-items:center;text-align:left;padding:calc(4*var(--u)) calc(22*var(--u));border-left:.5px solid rgba(38,34,30,.28)}
-  html.up-mn3 .lc-fe img{height:calc(86*var(--u));margin:0}
-  html.up-mn3 .lc-fe b{font-size:calc(21*var(--u));min-height:0}
-  html.up-mn3 body nav.tb.tb.tb.tb .lc-fe .fp{font-size:calc(20*var(--u));padding-right:calc(24*var(--u))}
-}
-/* Menu immersif : le panneau prend tout l'écran (?mn=4 l'entrée en rubrique, ?mn=5 la lampe du joaillier) */
-@media (min-width:901px){
-  html.up-mn4 .lc-fe,html.up-mn5 .lc-fe{height:calc(100vh - var(--ft,200px));overflow:hidden}
-  html.up-mn4 .lc-fe .fi,html.up-mn5 .lc-fe .fi{position:relative;height:100%;box-sizing:border-box;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:1fr auto;align-items:end;gap:calc(30*var(--u)) calc(50*var(--u));padding:calc(40*var(--u)) 0 calc(34*var(--u))}
-  html.up-mn4 .lc-fe .fi::before,html.up-mn5 .lc-fe .fi::before{content:attr(data-t);position:absolute;left:50%;top:calc(6*var(--u));white-space:nowrap;text-transform:uppercase;font:400 min(calc(330*var(--u)),calc(1284*var(--u)*1.3/var(--n,8)))/1 var(--cd);letter-spacing:.03em;pointer-events:none;translate:calc(-50% + var(--mx,0)*calc(-26*var(--u))) 0;animation:up-mot 1.5s cubic-bezier(.2,.7,.2,1) both;transition:translate .6s cubic-bezier(.2,.7,.2,1)}
-  html.up-mn4 .lc-fe .fi button[data-v],html.up-mn5 .lc-fe .fi button[data-v]{position:relative;align-self:end;animation:up-oe 1.2s cubic-bezier(.2,.7,.2,1) both;translate:calc(var(--mx,0)*calc(16*var(--u))) calc(var(--my,0)*calc(8*var(--u)));transition:opacity .35s,translate .6s cubic-bezier(.2,.7,.2,1)}
-  html.up-mn4 .lc-fe .fi button[data-v]:nth-of-type(3),html.up-mn5 .lc-fe .fi button[data-v]:nth-of-type(3){animation-delay:.12s;translate:calc(var(--mx,0)*calc(26*var(--u))) calc(var(--my,0)*calc(12*var(--u)))}
-  html.up-mn4 .lc-fe .fi button[data-v]:nth-of-type(4),html.up-mn5 .lc-fe .fi button[data-v]:nth-of-type(4){animation-delay:.24s}
-  html.up-mn4 .lc-fe img,html.up-mn5 .lc-fe img{height:min(calc(100vh - var(--ft,200px) - 250*var(--u)),calc(430*var(--u)));margin-bottom:calc(24*var(--u));transition:scale .8s cubic-bezier(.2,.7,.2,1);transform-origin:50% 100%}
-  html.up-mn4 .lc-fe button[data-v]:hover img,html.up-mn5 .lc-fe button[data-v]:hover img{scale:1.06}
-  html.up-mn4 .lc-fe b,html.up-mn5 .lc-fe b{font-size:calc(30*var(--u));min-height:2.36em}
-  html.up-mn4 body nav.tb.tb.tb.tb .lc-fe .fp,html.up-mn5 body nav.tb.tb.tb.tb .lc-fe .fp{grid-column:1/-1;grid-row:2;text-align:center;align-self:end;font-size:calc(25*var(--u));padding-top:calc(20*var(--u));animation:up-ph 1.4s .5s ease both}
-  html.up-mn4 .lc-fe{background:radial-gradient(ellipse 62% 70% at calc(50% + var(--mx,0)*6%) 46%,#FFFBF0 0,rgba(255,251,240,.6) 45%,rgba(255,251,240,0) 100%),linear-gradient(#EEE4D3,#E6D9C3)}
-  html.up-mn4 .lc-fe .fi::before{color:#CDB88F}
-  html.up-mn4 body nav.tb.tb.tb.tb .lc-fe .fp{border-top:.5px solid rgba(38,34,30,.35)}
-  html.up-mn5 .lc-fe{background:radial-gradient(circle calc(520*var(--u)) at var(--px,50%) var(--py,45%),rgba(255,214,150,.2) 0,rgba(255,214,150,.07) 45%,rgba(255,214,150,0) 100%),radial-gradient(ellipse 80% 90% at 50% 40%,#33261A 0,#1B140E 62%,#100C08 100%)}
-  html.up-mn5 .lc-fe .fi::before{color:transparent;-webkit-text-stroke:.8px rgba(217,197,156,.75)}
-  html.up-mn5 body nav.tb.tb.tb.tb .lc-fe button{color:#F4ECDD!important}
-  html.up-mn5 body nav.tb.tb.tb.tb .lc-fe .fp{color:#D9C59C!important;border-top:.5px solid rgba(217,197,156,.45)}
-  html.up-mn5 .lc-fe img{mix-blend-mode:normal!important;opacity:1!important}
-  html.up-mn5 .lc-fe .jo{filter:drop-shadow(0 22px 22px rgba(0,0,0,.65))}
-}
-@keyframes up-mot{from{opacity:0;translate:calc(-50% + 9%) 0;letter-spacing:.12em}}
-@keyframes up-oe{from{opacity:0;transform:translate(calc(-70*var(--u)),calc(30*var(--u)))}}
-@keyframes up-ph{from{opacity:0}}
-/* Menu immersif, affiné : mot en filet, titres plus légers, filet court sous les œuvres */
-@media (min-width:901px){
-  html.up-mn4 .lc-fe .fi::before,html.up-mn5 .lc-fe .fi::before{font-size:min(calc(250*var(--u)),calc(1284*var(--u)*1.08/var(--n,8)));letter-spacing:.1em;margin-right:-.1em;top:calc(30*var(--u));color:transparent;-webkit-text-stroke:.6px rgba(156,124,70,.8)}
-  html.up-mn5 .lc-fe .fi::before{-webkit-text-stroke:.5px rgba(217,197,156,.6)}
-  html.up-mn4 .lc-fe img,html.up-mn5 .lc-fe img{height:min(calc(100vh - var(--ft,200px) - 290*var(--u)),calc(330*var(--u)));margin-bottom:calc(26*var(--u))}
-  html.up-mn4 .lc-fe .fi,html.up-mn5 .lc-fe .fi{gap:calc(26*var(--u)) calc(90*var(--u));padding:calc(40*var(--u)) calc(60*var(--u)) calc(40*var(--u))}
-  html.up-mn4 .lc-fe b,html.up-mn5 .lc-fe b{font-size:calc(22*var(--u));line-height:1.22;letter-spacing:.005em}
-  html.up-mn4 body nav.tb.tb.tb.tb .lc-fe .fp,html.up-mn5 body nav.tb.tb.tb.tb .lc-fe .fp{font-size:calc(19*var(--u));border-top:0;padding-top:calc(22*var(--u));position:relative}
-  html.up-mn4 .lc-fe .fp::before,html.up-mn5 .lc-fe .fp::before{content:'';position:absolute;left:50%;top:0;width:calc(64*var(--u));margin-left:calc(-32*var(--u));border-top:.5px solid rgba(156,124,70,.9)}
-  html.up-mn5 .lc-fe .fp::before{border-top-color:rgba(217,197,156,.7)}
-  html.up-mn4 .lc-fe{box-shadow:inset 0 .5px 0 rgba(156,124,70,.8)}
-  html.up-mn4 .lc-fe button[data-v]:hover img,html.up-mn5 .lc-fe button[data-v]:hover img{scale:1.04}
-}
 /* Le logo (20 décembre 2026, d'après l'image de Laura-Rachel) : « THE ART of » plus grand et détaché au-dessus d'ADORNMENT ;
    le sous-titre en petites capitales, sur deux lignes de part et d'autre d'une grande esperluette. Sur toutes les pages. */
 .tt-a{display:none}
@@ -468,3 +418,72 @@ html.up-lg nav.tb.sc .tt-a{display:none}
   html.up-lg nav.tb .tt-a{font-size:clamp(7px,1.55vw,9.5px);letter-spacing:.2em;margin-top:9px;line-height:1.8}
 }
 html.up-lg nav.tb .tt-a span,html.up-lg nav.tb .tt-a i{color:inherit!important}
+
+/* ───── Menu : le tableau de la rubrique (choisi par Laura-Rachel le 20 décembre 2026 ; script : une-plus.js, mondes()) ─────
+   Rien n'est posé sur la page : le fond est un calque de l'en-tête, le texte reste celui du panneau d'origine. */
+@property --tjr{syntax:'<percentage>';inherits:false;initial-value:140%}
+/* au téléphone le menu reste celui d'avant : le tableau ne s'ouvre qu'à la souris, sur grand écran */
+@media (max-width:900px){nav.tb .tj-bg{display:none!important}}
+@media (min-width:901px){/* le tableau de la rubrique */
+
+html.up-mnj nav.tb .tj-bg{position:absolute;left:0;top:100%;width:100%;height:calc(var(--tjh,500px) - var(--tjn,60px));z-index:-1;overflow:hidden;pointer-events:none;background:#120D0A;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s .6s}
+html.up-mnj nav.tb.lc-ouv .tj-bg{opacity:1;visibility:visible;transition:opacity .42s ease}
+html.up-mnj .hr.hr-f .hr-b,html.up-mnj .hr.hr-f .hr-c,html.up-mnj .hr.hr-f .hr-n{transition:opacity .5s ease .2s}
+html.up-mnj.tj-ouv.ovh .hr.hr-f .hr-b,html.up-mnj.tj-ouv.ovh .hr.hr-f .hr-c,html.up-mnj.tj-ouv.ovh .hr.hr-f .hr-n{opacity:0;transition:opacity .2s ease}
+html.up-mnj nav.tb .tj-bg img{position:absolute;right:0;top:0;width:var(--bw,76%);height:100%;max-width:none;object-fit:cover;object-position:var(--px,50%) var(--py,30%);opacity:0;transition:opacity 1s ease;transform-origin:60% 45%;--mt:linear-gradient(#000,#000);--ml:linear-gradient(90deg,transparent 0,#000 var(--fl,42%));--mr:radial-gradient(circle at var(--jx,60%) var(--jy,45%),#000 var(--tjr),transparent calc(var(--tjr) + 26%));-webkit-mask-image:var(--mr),var(--mt),var(--ml);mask-image:var(--mr),var(--mt),var(--ml);-webkit-mask-composite:source-in;mask-composite:intersect}
+html.up-mnj nav.tb .tj-bg img.on{opacity:1;transition:opacity .3s ease}
+html.up-mnj nav.tb.lc-ouv .tj-bg img.on{animation:tj-pose 7s cubic-bezier(.16,.6,.2,1) both,tj-jour 2.7s cubic-bezier(.4,.05,.3,1) both}
+@keyframes tj-jour{0%{--tjr:-26%}26%{--tjr:-8%}100%{--tjr:140%}}
+@keyframes tj-pose{from{transform:scale(1.05)}to{transform:scale(1)}}
+html.up-mnj nav.tb .tj-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,12,9,0) 52%,rgba(16,12,9,.42) 74%,rgba(16,12,9,.86) 100%)}
+html.up-mnj nav.tb .tj-bg img[data-r=diamonds]{--bw:76%;--fl:40%;--px:50%;--py:30%;--jx:47%;--jy:43%}
+html.up-mnj nav.tb .tj-bg img[data-r=clients]{--bw:62%;--fl:36%;--px:50%;--py:30%;--jx:53%;--jy:75%}
+html.up-mnj nav.tb .tj-bg img[data-r=heritage]{--bw:100%;--fl:0%;--px:70%;--py:30%;--jx:63%;--jy:49%}
+html.up-mnj nav.tb .tj-bg img[data-r=maisons]{--bw:80%;--fl:36%;--px:50%;--py:30%;--pb:52%;--jx:44%;--jy:76%}
+html.up-mnj nav.tb .tj-bg img[data-r=markets]{--bw:45%;--fl:34%;--px:50%;--py:30%;--jx:76%;--jy:62%}
+html.up-mnj nav.tb .tj-bg[data-r=diamonds]{background:#110C08}
+html.up-mnj nav.tb .tj-bg[data-r=clients]{background:#131310}
+html.up-mnj nav.tb .tj-bg[data-r=heritage]{background:#12130D}
+html.up-mnj nav.tb .tj-bg[data-r=maisons]{background:#14110D}
+html.up-mnj nav.tb .tj-bg[data-r=markets]{background:#120C08}
+html.up-mnj nav.tb .tj-bg[data-r=heritage]::after{background:linear-gradient(90deg,rgba(16,12,9,.6) 0,rgba(16,12,9,.28) 36%,rgba(16,12,9,0) 60%),linear-gradient(180deg,rgba(16,12,9,0) 40%,rgba(16,12,9,.46) 70%,rgba(16,12,9,.88) 100%)}
+/* sur la une : le tableau prend toute l'image, et sort de l'ombre sous le titre de la revue */
+html.up-mnj nav.tb.tj-une .tj-bg{top:0;height:var(--tjh,100vh)}
+html.up-mnj nav.tb.tj-une .tj-bg img{top:calc(var(--tjn,293px) - 160px);height:calc(100% - var(--tjn,293px) + 160px);--mt:linear-gradient(180deg,transparent 0,rgba(0,0,0,.45) 120px,#000 230px)}
+html.up-mnj nav.tb.tj-une .tj-bg img[data-r=markets],html.up-mnj nav.tb.tj-une .tj-bg img[data-r=clients]{--mt:linear-gradient(180deg,transparent 0,rgba(0,0,0,.1) 130px,rgba(0,0,0,.55) 200px,#000 270px)}
+/* la figure détourée de la une s'efface ; les deux filets du menu, dessinés sous elle, restent et se referment d'un bord à l'autre */
+html.up-mnj nav.tb.tj-une .tt-fig>i{transition:opacity .6s ease}
+html.up-mnj nav.tb.tj-une.lc-ouv .tt-fig>i{opacity:0!important}
+html.up-mnj nav.tb.tj-une.lc-ouv .tt-fig>.une-fil>b{-webkit-mask:none!important;mask:none!important}
+html.up-mnj nav.tb.tj-une.lc-ouv .tt-fig>.une-fil>b:not(:last-child){display:none!important}
+html.up-mnj nav.tb.tj-une.lc-ouv .tt-fig>.une-fil>b:last-child{animation:none!important;opacity:1!important}
+html.up-mnj.ovh nav.tb.ov.lc-ouv .hd-2{--f0:0px!important;--f1:0px!important}
+/* le texte : le panneau d'origine, sans son fond, posé en bas à gauche comme le titre de la une */
+html.up-mnj nav.tb .lc-fe{background:none;clip-path:none;height:calc(var(--tjh,500px) - var(--tjn,60px));transition:opacity .35s ease,visibility 0s .35s}
+html.up-mnj nav.tb .lc-fe.on{clip-path:none;transition:opacity .35s ease}
+html.up-mnj nav.tb .lc-fe .fi{--w:var(--hw,min(1166px,calc(100vw - 96px)));position:absolute;left:var(--hx,48px);bottom:calc(var(--w)*.041);width:var(--w);max-width:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:calc(var(--w)*.031);row-gap:0;align-items:start;text-align:left}
+html.up-mnj nav.tb .lc-fe .fi>*{animation:tj-leve .8s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes tj-leve{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+html.up-mnj nav.tb .lc-fe .tj-k{grid-column:1/-1;font:500 calc(var(--w)*.0108)/1.3 Outfit,'Noto Sans SC',sans-serif;letter-spacing:.25em;text-transform:uppercase;color:#F6D2C8;animation-delay:.3s}
+html.up-mnj nav.tb .lc-fe .tj-h{grid-column:1/-1;margin-top:calc(var(--w)*.0103);font:400 calc(var(--w)*.064)/1 'Libre Caslon Display','EB Garamond','Noto Serif SC',serif;letter-spacing:-.008em;color:#fff;animation-delay:.38s}
+html.up-mnj body nav.tb.tb.tb.tb .lc-fe .fp{grid-column:1/-1;justify-self:start;align-self:start;max-width:calc(var(--w)*.46);margin-top:calc(var(--w)*.014);padding:0;font:italic 400 calc(var(--w)*.0216)/1.42 'EB Garamond','Noto Serif SC',serif;color:rgba(255,255,255,.93)!important;text-align:left;animation-delay:.48s}
+html.up-mnj nav.tb .lc-fe .fi::after{content:'';grid-column:1/-1;grid-row:4;height:1px;margin-top:calc(var(--w)*.026);background:rgba(255,255,255,.42);transform-origin:0 50%;animation:tj-trait 1.1s cubic-bezier(.2,.7,.2,1) .52s both}
+@keyframes tj-trait{from{transform:scaleX(0)}to{transform:none}}
+html.up-mnj body nav.tb.tb.tb.tb .lc-fe .fi button[data-v]{grid-row:5;display:block;padding:calc(var(--w)*.0135) 0 0;text-align:left;color:#fff!important;opacity:1;animation-delay:calc(.64s + var(--i,0)*.09s);transition:opacity .4s ease}
+/* l'image de l'essai reste là, invisible, au-dessus de son titre : c'est de là que l'œuvre s'envole quand on ouvre l'essai */
+html.up-mnj nav.tb .lc-fe .fi button[data-v]{position:relative}
+html.up-mnj nav.tb .lc-fe .fi button[data-v] img{display:block;position:absolute;left:0;bottom:100%;width:calc(var(--w)*.07);height:calc(var(--w)*.07);margin:0;object-fit:contain;object-position:0 100%;opacity:0;pointer-events:none;-webkit-box-reflect:unset}
+html.up-mnj nav.tb .lc-fe .fi button[data-v] b{display:block;min-height:0;font:400 calc(var(--w)*.0175)/1.24 'Libre Caslon Text','EB Garamond','Noto Serif SC',serif;letter-spacing:-.005em;text-wrap:balance;max-width:17em}
+html.up-mnj nav.tb .lc-fe .fi button[data-v] b::before{content:attr(data-n);display:block;margin-bottom:calc(var(--w)*.006);font:500 calc(var(--w)*.0098)/1.3 Outfit,sans-serif;letter-spacing:.24em;color:#F6D2C8}
+html.up-mnj body nav.tb.tb.tb.tb .lc-fe .fi:has(button[data-v]:hover) button[data-v]:not(:hover){opacity:.46}
+html.up-mnj nav.tb .lc-fe .tj-c{position:absolute;right:0;bottom:calc(var(--w)*-.027);font:400 calc(var(--w)*.0088)/1.3 Outfit,'Noto Sans SC',sans-serif;letter-spacing:.165em;text-transform:uppercase;color:rgba(255,255,255,.72);white-space:nowrap;animation:tj-fondu 1s ease .9s both}
+@keyframes tj-fondu{from{opacity:0}to{opacity:1}}
+/* ailleurs : la même composition dans une bande, sous le menu réduit */
+html.up-mnj nav.tb:not(.tj-une) .lc-fe .fi{bottom:calc(var(--w)*.036)}
+html.up-mnj nav.tb:not(.tj-une) .lc-fe .tj-h{font-size:calc(var(--w)*.05)}
+html.up-mnj nav.tb:not(.tj-une) .tj-bg::after{background:linear-gradient(90deg,rgba(16,12,9,.7) 0,rgba(16,12,9,.36) 36%,rgba(16,12,9,0) 62%),linear-gradient(180deg,rgba(16,12,9,.1) 0,rgba(16,12,9,.46) 55%,rgba(16,12,9,.9) 100%)}
+@media (prefers-reduced-motion:reduce){html.up-mnj nav.tb .lc-fe .fi>*,html.up-mnj nav.tb .lc-fe .fi::after,html.up-mnj nav.tb.lc-ouv .tj-bg img.on,html.up-mnj nav.tb .lc-fe .tj-c{animation:none}}
+/* la bande, hors de la une : le tableau sort aussi de l'ombre sous le menu */
+html.up-mnj nav.tb:not(.tj-une) .tj-bg img{--mt:linear-gradient(180deg,transparent 0,#000 110px);object-position:var(--px,50%) var(--pb,34%)}
+
+}/* fin du tableau de la rubrique */
