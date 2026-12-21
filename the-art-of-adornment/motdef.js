@@ -2,9 +2,10 @@
    Un clic sur le mot du jour de la ligne de tête (.mjx, motjour.js) ouvre sa notice du lexique au lieu de quitter la une.
    Propositions : ?md=1 la fiche, 2 l'étiquette de joaillier, 3 le verre fumé, 4 le cartel, 5 la page du dictionnaire ;
    puis, autour du verre fumé qu'elle a aimé : 6 la taille émeraude, 7 le verre gravé, 8 la lame de verre, 9 la lumière du joaillier ;
-   puis, « élégant et simple » : a le verre nu, b suspendu au filet, c le verre clair. */
+   puis, « élégant et simple » : a le verre nu, b suspendu au filet, c le verre clair ;
+   puis, « encore plus élégant, avec tous les éléments » : d la notice, e la marge des pierres, f le verre clair complet. */
 (function () {
-  var H = document.documentElement, MD = (location.search.match(/[?&]md=([1-9a-c])/) || [])[1] || '1';
+  var H = document.documentElement, MD = (location.search.match(/[?&]md=([1-9a-f])/) || [])[1] || '1';
   var LEX = (window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment') + '/lexique/';
   var DATA = null, box = null, ouvert = false;
   H.classList.add('md-' + MD);
@@ -43,6 +44,12 @@
     if (MD === '2') return '<div class="md-tag"><i class="md-oe"></i>' + fe + '<div class="md-k">Le mot du jour</div><h3>' + esc(m.n) + '</h3>' + et + fa + tx + gemmes(r.pierres, 34) + va + lien + '</div>';
     if (MD === '4') return fe + '<div class="md-c1"><div class="md-no">N° ' + i + ' <span>/ ' + n + '</span></div><h3>' + esc(m.n) + '</h3>' + et + fa + gemmes(r.pierres, 40) + '</div><div class="md-c2">' + tx + va + lien + '</div>';
     if (MD === '5') return '<div class="md-run"><span>Lexique</span><span>' + esc(m.n) + '</span><span>' + i + '</span></div>' + fe + '<h3>' + esc(m.n) + '</h3>' + et + fa + '<div class="md-tx">' + tx + '</div>' + gemmes(r.pierres, 44) + va + lien;
+    if (/[def]/.test(MD)) {
+      var hd = '<div class="md-hd"><span>Le mot du jour</span><span>' + esc(m.f) + '</span></div>', ti = '<h3>' + esc(m.n) + '</h3>' + et + '<i class="md-tr"></i>';
+      var pied = (va ? va.replace('<p class="md-va">', '<p class="md-va md-pv">') : '') + '<div class="md-bas">' + lien.replace('Lire dans le lexique →', 'Le lexique →') + '</div>';
+      if (MD === 'e') return fe + '<div class="md-c1">' + hd + ti + tx + '</div><div class="md-c2">' + gemmes(r.pierres, 30) + '</div><div class="md-c3">' + pied + '</div>';
+      return fe + hd + ti + tx + gemmes(r.pierres, MD === 'f' ? 32 : 28) + pied;
+    }
     if (/[abc]/.test(MD)) return fe + '<h3>' + esc(m.n) + '</h3>' + (MD === 'c' ? '<i class="md-tr"></i>' : '') + et + tx + lien.replace('Lire dans le lexique →', 'Le lexique →');
     if (MD === '8') return fe + '<div class="md-c1"><div class="md-k">Le mot du jour</div><h3>' + esc(m.n) + '</h3>' + et + fa + '</div><div class="md-c2">' + tx + '</div><div class="md-c3">' + gemmes(r.pierres, 40) + va + lien + '</div>';
     if (MD === '7') return '<div class="md-gh" aria-hidden="true">' + esc(m.n) + '</div>' + fe + '<div class="md-k">Le mot du jour</div><h3>' + esc(m.n) + '</h3>' + et + fa + tx + gemmes(r.pierres, 42) + va + lien;
@@ -80,7 +87,7 @@
       if (box) { box.remove(); box = null; } document.querySelectorAll('.md-fil,.md-voile').forEach(function (e) { e.remove(); });
       if (MD === '5') { var v = document.createElement('div'); v.className = 'md-voile'; document.body.appendChild(v); v.addEventListener('click', ferme); }
       if (MD === '2') { var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('class', 'md-fil'); document.body.appendChild(s); }
-      box = document.createElement('aside'); box.className = 'md md' + MD + (/[36789abc]/.test(MD) ? ' mdv' : ''); box.lang = 'fr'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', m.n);
+      box = document.createElement('aside'); box.className = 'md md' + MD + (/[36789a-f]/.test(MD) ? ' mdv' : ''); box.lang = 'fr'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', m.n);
       box.innerHTML = contenu(m, d); document.body.appendChild(box);
       box.querySelector('.md-x').addEventListener('click', ferme);
       place(a); ouvert = true;
