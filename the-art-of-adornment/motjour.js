@@ -8,6 +8,8 @@
 (function () {
   var V = (location.search.match(/[?&]mj=([1-5])/) || [])[1]; if (!V) return;
   var H = document.documentElement; H.classList.add('mj-on', 'mj-' + V);
+  /* ligne de tête : plus d'air entre la ligne et le logo (?mt=1 le logo descend, 2 le filet de tête, 3 le bandeau) */
+  var MT = (location.search.match(/[?&]mt=([1-3])/) || [])[1]; if (V === '1' && MT) H.classList.add('mt-' + MT);
   var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
   function esc(s) { return String(s || '').replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function txt(e, s) { var q = e.querySelector(s); return q ? q.textContent : ''; }
@@ -24,6 +26,7 @@
       if (!hr || !hd) return;
       a.innerHTML = '<span class="mjx-d">' + esc(date) + '</span><span class="mjx-k">' + esc(m.k) + '</span><b>' + esc(m.n) + '</b>';
       hr.appendChild(a);
+      if (MT === '3') { var bd = document.createElement('div'); bd.className = 'mt-bd'; bd.setAttribute('aria-hidden', 'true'); hr.insertBefore(bd, a); }
     } else if (V === '2') {
       if (!hr || !hd) return;
       a.innerHTML = '<span class="mjx-k">' + esc(m.k) + '</span><b>' + esc(m.n) + '</b><i>' + esc(phrase(m.t)) + '</i>';
@@ -49,7 +52,7 @@
     var a = document.querySelector('.mjx'), hr = document.querySelector('.pv-ct > .hr'), hd = document.querySelector('.hd-1'); if (!a || !hr || !hd || (V !== '1' && V !== '2')) return;
     /* la une est zoomée : on ramène les mesures de l'écran aux pixels de la une */
     var r = hr.getBoundingClientRect(), z = r.width / (hr.offsetWidth || r.width) || 1, b = hd.getBoundingClientRect(), x = document.querySelector('.hd-1 .tb-x'), l = document.querySelector('.hd-1 .tb-l');
-    if (V === '1') { var lr = l && l.getBoundingClientRect(); a.style.left = ((b.left - r.left) / z) + 'px'; a.style.top = (lr && lr.height ? (lr.top + lr.height / 2 - r.top) / z : 14) + 'px'; }
+    if (V === '1') { var lr = l && l.getBoundingClientRect(); a.style.left = ((b.left - r.left) / z) + 'px'; a.style.top = (lr && lr.height ? (lr.top + lr.height / 2 - r.top) / z : 14) + 'px'; a.style.setProperty('--mt-w', (b.width / z) + 'px'); }
     else { var xr = x && x.getBoundingClientRect(); a.style.right = ((r.right - b.right) / z) + 'px'; a.style.top = (((xr && xr.height ? xr.bottom : b.bottom) - r.top) / z + 22) + 'px'; }
   }
   var n = 0, iv = setInterval(function () { pose(); if (fait || ++n > 120) clearInterval(iv); }, 250);
