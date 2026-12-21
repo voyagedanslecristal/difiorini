@@ -12,17 +12,23 @@
    Puis, le texte en réserve dans l'ocre lui paraissant kitsch et l'ocre trop présente (?bz=i, j, k, m) : l'ocre n'est plus qu'un halo léger, le texte est à l'encre et bouge avec le défilement : i le grand titre lettre à lettre, j la phrase qui se lit en défilant, k la phrase qui glisse sur le fil, m la phrase sur la voûte.
    Puis, cette ronde lui paraissant laide et pas du tout immersive (?bz=n, q, o, p) : retour au plein écran. Le collier est plus grand que l'écran, les coquillages en grand, espacés sur leur fil ; le pigment est soufflé en nuage fin (un voile et de la poudre), et c'est le défilement qui l'apporte, d'un bord à l'autre ; le texte est à l'encre, pris dans la scène :
    n le souffle (le titre géant au creux du collier, que le souffle découvre), q la phrase au creux du collier (la phrase en grand, sur trois lignes de plus en plus courtes qui épousent le creux), o entre les mots (le collier passe entre les deux lignes du titre, qui se croisent), p sous la voûte (une arche de pigment d'un bord à l'autre, les coquillages y glissent, le titre tient dessous).
+   Puis, toute cette famille (coquillages sur le lin, pigment dessiné par le programme, grandes lettres) lui paraissant laide (?bz=t, r, s) : une matière réelle. Une vraie paroi de mains soufflées à l'ocre
+   (Cueva de las Manos, Patagonie ; une/bizmoune/mains.webp, jamais floutée, donnée pour ce qu'elle est en légende), d'un bord à l'autre de l'écran, plus large que lui, qui glisse avec le défilement.
+   Elle n'apparaît pas en fondu : elle se dépose en gouttelettes, main après main, comme le pigment soufflé (semis() prépare le masque, peindre() le pose). Les coquillages de Bizmoune passent devant, en relief.
+   t d'une main à l'autre (une main paraît, les coquillages au creux de la paume, une seconde main, le fil se tend de l'une à l'autre, les coquillages s'y égrènent, puis toute la foule des mains),
+   r la paroi des mains (la phrase sur la roche nue, le rang glisse en bas), s les mains levées (le rang sous le titre, toutes les mains libres, la phrase au pied).
+   Avec ?bz, le bloc quitte sa place (avant Maisons) pour se tenir entre Homo adornatus et la Vitrine, comme elle l'a demandé le 21 décembre.
    Styles : bizmoune.css. Le clic garde l'entrée dans l'essai de la une. */
 (function () {
   'use strict';
-  var BZ = (location.search.match(/[?&]bz=([1-8a-km-q])/) || [])[1]; if (!BZ) return;
+  var BZ = (location.search.match(/[?&]bz=([1-8a-km-t])/) || [])[1]; if (!BZ) return;
   var B = window.TAOA; if (!B || !B.host || !window.MutationObserver) return;
   var host = B.host, calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var TX = {
-    fr: { lieu: 'Grotte de Bizmoune, Essaouira', age: 'il y a cent quarante-deux mille ans', cr: 'Les coquillages de Bizmoune · photographies A. Bouzouggar, INSAP · Sehasseh et al., Science Advances, 2021 · CC BY-NC', esp: 'Tritia gibbosula, percés et portés', auj: 'aujourd’hui', ans: 'ans', cm: '1 cm' },
-    en: { lieu: 'Bizmoune Cave, Essaouira', age: 'one hundred and forty-two thousand years ago', cr: 'The Bizmoune shells · photographs A. Bouzouggar, INSAP · Sehasseh et al., Science Advances, 2021 · CC BY-NC', esp: 'Tritia gibbosula, pierced and worn', auj: 'today', ans: 'years', cm: '1 cm' },
-    it: { lieu: 'Grotta di Bizmoune, Essaouira', age: 'centoquarantaduemila anni fa', cr: 'Le conchiglie di Bizmoune · fotografie A. Bouzouggar, INSAP · Sehasseh et al., Science Advances, 2021 · CC BY-NC', esp: 'Tritia gibbosula, forate e indossate', auj: 'oggi', ans: 'anni', cm: '1 cm' },
-    zh: { lieu: '埃萨维拉，比兹穆恩洞穴', age: '十四万二千年前', cr: '比兹穆恩贝壳 · 摄影 A. Bouzouggar, INSAP · Sehasseh et al., Science Advances, 2021 · CC BY-NC', esp: 'Tritia gibbosula，穿孔佩戴', auj: '今天', ans: '年', cm: '1 厘米' }
+    fr: { lieu: 'Grotte de Bizmoune, Essaouira', age: 'il y a cent quarante-deux mille ans', cr: 'Les coquillages de Bizmoune · photographies A. Bouzouggar, INSAP · Sehasseh et al., Science Advances, 2021 · CC BY-NC', esp: 'Tritia gibbosula, percés et portés', coq: 'Les coquillages', an: 'il y a 142 000 ans', mur: 'La paroi · mains soufflées à l’ocre, Cueva de las Manos, Patagonie, dès 7300 av. J.-C.', crc: 'photographies A. Bouzouggar, INSAP · Sehasseh et al., Science Advances, 2021 · CC BY-NC', crm: 'photographie Wikimedia Commons, licence Creative Commons', auj: 'aujourd’hui', ans: 'ans', cm: '1 cm' },
+    en: { lieu: 'Bizmoune Cave, Essaouira', age: 'one hundred and forty-two thousand years ago', cr: 'The Bizmoune shells · photographs A. Bouzouggar, INSAP · Sehasseh et al., Science Advances, 2021 · CC BY-NC', esp: 'Tritia gibbosula, pierced and worn', coq: 'The shells', an: '142,000 years ago', mur: 'The wall · hands stencilled in blown ochre, Cueva de las Manos, Patagonia, from 7300 BC', crc: 'photographs A. Bouzouggar, INSAP · Sehasseh et al., Science Advances, 2021 · CC BY-NC', crm: 'photograph Wikimedia Commons, Creative Commons licence', auj: 'today', ans: 'years', cm: '1 cm' },
+    it: { lieu: 'Grotta di Bizmoune, Essaouira', age: 'centoquarantaduemila anni fa', cr: 'Le conchiglie di Bizmoune · fotografie A. Bouzouggar, INSAP · Sehasseh et al., Science Advances, 2021 · CC BY-NC', esp: 'Tritia gibbosula, forate e indossate', coq: 'Le conchiglie', an: '142 000 anni fa', mur: 'La parete · mani soffiate con l’ocra, Cueva de las Manos, Patagonia, dal 7300 a.C.', crc: 'fotografie A. Bouzouggar, INSAP · Sehasseh et al., Science Advances, 2021 · CC BY-NC', crm: 'fotografia Wikimedia Commons, licenza Creative Commons', auj: 'oggi', ans: 'anni', cm: '1 cm' },
+    zh: { lieu: '埃萨维拉，比兹穆恩洞穴', age: '十四万二千年前', cr: '比兹穆恩贝壳 · 摄影 A. Bouzouggar, INSAP · Sehasseh et al., Science Advances, 2021 · CC BY-NC', esp: 'Tritia gibbosula，穿孔佩戴', coq: '贝壳', an: '14.2万年前', mur: '岩壁 · 赭石吹绘的手印，巴塔哥尼亚手洞，始于公元前7300年', crc: '摄影 A. Bouzouggar, INSAP · Sehasseh et al., Science Advances, 2021 · CC BY-NC', crm: '摄影 Wikimedia Commons，知识共享许可', auj: '今天', ans: '年', cm: '1 厘米' }
   };
   /* largeur, hauteur du détourage, puis centre de la perforation (0 à 1) */
   var PP = [[403,545,.332,.677],[400,520,.312,.61],[372,497,.358,.647],[358,478,.5,.5],[349,450,.434,.632],[404,500,.44,.665],[372,488,.364,.638],[398,478,.502,.649],[373,461,.38,.654],[383,495,.372,.66],[403,482,.376,.598],[367,480,.429,.645],[281,402,.5,.5],[341,392,.421,.655],[410,498,.387,.685],[368,500,.5,.5],[440,507,.5,.5],[365,449,.363,.673],[391,495,.368,.656],[311,475,.5,.5],[361,422,.359,.627],[353,428,.385,.627],[359,432,.387,.692],[360,386,.322,.695],[390,448,.348,.659],[372,444,.454,.67],[347,415,.413,.668],[310,366,.412,.721],[328,400,.422,.652],[369,459,.395,.654],[371,421,.401,.713],[338,376,.365,.661]], N = PP.length;
@@ -82,7 +88,8 @@
     if (BZ === 'q') { var m3 = d.q.match(COUPE[l] || /^$/), l3 = m3 ? m3.slice(1) : lignes(d.q, 3); w.innerHTML = '<div class="bz-st"><div class="bz-h">' + ti + '<p class="bz-q">' + l3.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join(' ') + '</p>' + ey + '</div>' + sc0; }
     if (BZ === 'o') w.innerHTML = '<div class="bz-st"><h2 class="bz-t"><span class="bz-l1">' + esc(d.t[0] || '') + '</span> <span class="bz-l2">' + esc(d.t[1] || '') + '</span></h2><div class="bz-pd">' + qu + ey + '</div>' + sc0;
     if (BZ === 'p') w.innerHTML = '<div class="bz-st"><div class="bz-h"><h2 class="bz-t">' + esc(d.t[0] || '') + '<br>' + esc(d.t[1] || '') + '</h2>' + qu + ey + '</div>' + sc0;
-    w.insertAdjacentHTML('beforeend', '<p class="bz-cr">' + esc(u.cr) + '</p>');
+    if ('rst'.indexOf(BZ) >= 0) w.innerHTML = '<div class="bz-st"><h2 class="bz-t"><span>' + esc(d.t[0] || '') + '</span> <span>' + esc(d.t[1] || '') + '</span></h2><div class="bz-mur"><canvas class="bz-pm"></canvas>' + (BZ === 's' ? '' : qu) + '</div>' + per + (BZ === 's' ? '<div class="bz-bas">' + qu + '</div>' : '') + '</div><div class="bz-ca"><p><b>' + esc(u.coq) + '</b> · ' + esc(u.lieu) + ', ' + esc(u.an) + '<small>' + esc(u.crc) + '</small></p><p><b>' + esc(u.mur.split(' · ')[0]) + '</b> · ' + esc(u.mur.split(' · ').slice(1).join(' · ')) + '<small>' + esc(u.crm) + '</small></p></div>';
+    if ('rst'.indexOf(BZ) < 0) w.insertAdjacentHTML('beforeend', '<p class="bz-cr">' + esc(u.cr) + '</p>');
     phr.appendChild(w); phr.classList.add('bz-on');
     w.addEventListener('click', function () { if (d.b) d.b.click(); });
     w.setAttribute('role', 'link'); w.tabIndex = 0; w.setAttribute('aria-label', (d.t.join(' ') + ' ' + d.q).trim());
@@ -90,8 +97,8 @@
     var st = q1('.bz-st', w), pp = q1('.bz-pp', w), base = d.src.replace(/[^\/]*$/, '') + 'bizmoune/';
     var E = PP.map(function (p, i) { var im = document.createElement('img'); im.src = base + 'p' + (i < 10 ? '0' : '') + i + '.webp'; im.alt = ''; im.draggable = false; im.decoding = 'async'; pp.appendChild(im); return im; });
     var r = alea(23), J = PP.map(function () { return [r(), r(), r()]; });
-    cur = { w: w, st: st, pp: pp, E: E, J: J, u: u, d: d, th: q1('.bz-fl path', w), fd: q1('.bz-fd', w), z: 1, W: 0, V: 0 };
-    ({ a: paroi, b: souffle, c: voute, d: paroi, e: ocre2, f: ocre2, g: voute, h: ocre2, i: scene, j: scene, k: scene, m: scene, n: soufflee, o: entre, p: sousVoute, q: soufflee }[BZ] || [bouche, rang, descente, enfilee, lettres, ocre, ocre, ocre][BZ - 1])(cur);
+    cur = { w: w, st: st, pp: pp, E: E, J: J, u: u, d: d, base: base, th: q1('.bz-fl path', w), fd: q1('.bz-fd', w), z: 1, W: 0, V: 0 };
+    ({ a: paroi, b: souffle, c: voute, d: paroi, e: ocre2, f: ocre2, g: voute, h: ocre2, i: scene, j: scene, k: scene, m: scene, n: soufflee, o: entre, p: sousVoute, q: soufflee, r: mains, s: mains, t: mains }[BZ] || [bouche, rang, descente, enfilee, lettres, ocre, ocre, ocre][BZ - 1])(cur);
     if (!raf) boucle();
   }
 
@@ -699,6 +706,117 @@
       }
       var ga = surFil(G.P, G.L, Lc - W * .62), dr = surFil(G.P, G.L, Lc + W * .62); fil(c, 'M' + ga[0].toFixed(1) + ' ' + ga[1].toFixed(1), pts, 'L' + dr[0].toFixed(1) + ' ' + dr[1].toFixed(1));
       var dx = calme ? 0 : (kk - .5) * W * .09; l1.style.transform = 'translateX(' + (-dx).toFixed(1) + 'px)'; l2.style.transform = 'translateX(' + dx.toFixed(1) + 'px)';
+    };
+  }
+
+  /* ───────── r, s, t : la paroi des mains ─────────
+     Une vraie paroi : celle de la Cueva de las Manos, en Patagonie, où l'on a soufflé l'ocre autour des mains posées sur la roche. La photographie tient d'un bord à l'autre de l'écran.
+     Elle n'est jamais une boîte : ses bords se défont en gouttelettes, comme le pigment soufflé, et c'est le défilement qui la souffle sur la page, main après main.
+     Le masque est calculé par points (un point pour un pixel et demi d'écran) : chaque point naît à son heure, à partir de la main la plus proche, puis on tire au sort, contre un grain fixe, s'il porte du pigment. */
+  var SEMIS = [[880,640],[1480,560],[2480,640],[1830,800],[3100,640],[1420,1130],[400,180],[2980,1130],[3340,860],[640,960],[1900,1380],[3500,1100],[2300,400],[960,1300],[2540,1180],[3300,220],[1200,260],[3700,520],[2060,880],[2800,300],[160,700],[3760,1300],[300,1350]];
+  function semis(Wi, Hm, Hi, z, tel, deux, fin) {
+    var mw = Math.round(Wi * z / 1.5), mh = Math.round(Hm * z / 1.5), n = mw * mh, A = new Float32Array(n), Bn = new Float32Array(n), Z = new Float32Array(n), B1 = deux ? new Float32Array(n) : null, C1 = deux ? new Float32Array(n) : null, r = alea(911), k = Wi / mw, x, y, j, i = 0, n5 = bruitN(59, Math.max(3, Math.round(mw / 34)), Math.max(2, Math.round(mh / 34)));
+    var bh = tel ? 40 : 60, bb = tel ? 40 : 58, n1 = bruitN(41, 12, 1), n2 = bruitN(43, 14, 1), n3 = bruitN(47, Math.max(3, Math.round(mw / 22)), Math.max(3, Math.round(mh / 22))), n4 = bruitN(53, Math.max(3, Math.round(mw / 110)), Math.max(2, Math.round(mh / 110)));
+    var rg = 0, S = SEMIS.map(function (s, q) { var T = .56 * q / (SEMIS.length - 1), R = 0; if (deux) { if (q === 0 || q === (tel ? 3 : 4)) { T = q ? .08 : 0; R = Wi * (tel ? .15 : .118); } else T = .42 + .26 * (rg++) / (SEMIS.length - 3); } return [s[0] / 3840 * Wi, s[1] / 1560 * Hi, T, R]; }), vit = 1 / (Wi * (deux ? (tel ? .5 : .62) : tel ? .42 : .5));
+    for (y = 0; y < mh; y++) for (x = 0; x < mw; x++, i++) {
+      var X = (x + .5) * k, Y = (y + .5) * k, u = x / mw, v = y / mh, a = Math.min((Y - bh * (.1 + .9 * n1(u, .5))) / bh, (Hm - Y - bb * (.1 + .9 * n2(u, .5))) / bb);
+      if (a <= 0) a = 0; else if (a < 1) { a = a * a * (3 - 2 * a); a = Math.min(.985, Math.pow(a, 1.25) * (.66 + .68 * n3(u, v))); } else a = 1;
+      A[i] = a; Z[i] = r();
+      var b = 9, tw = .8 + .4 * n4(u, v); for (j = 0; j < S.length; j++) { var dx = X - S[j][0], dy = Y - S[j][1], ds = Math.sqrt(dx * dx + dy * dy) * tw, d = S[j][2] + ds * vit; if (S[j][3]) { var qq = ds / (S[j][3] * (.62 + .76 * n5(u, v))); if (qq < 1) { var c1 = qq < .4 ? 1 : 1 - (qq - .4) / .6; if (c1 < 1) { c1 = c1 * c1 * (3 - 2 * c1); c1 = Math.min(.985, Math.pow(c1, 1.5) * (.6 + .8 * n3(u, v))); } c1 = Math.min(c1, a); if (c1 > C1[i]) { C1[i] = c1; B1[i] = S[j][2] + ds * vit; } } continue; } if (d < b) b = d; }
+      Bn[i] = b > .83 ? .83 : b; if (deux && !C1[i]) B1[i] = 9;
+    }
+    /* sur un écran dense, chaque point se divise en quatre gouttelettes, tirées au sort une à une : le grain reste fin */
+    var Z4 = null; if (fin) { Z4 = new Float32Array(n * 4); for (i = 0; i < n * 4; i++) Z4[i] = r(); }
+    var mc = document.createElement('canvas'); mc.width = mw * (fin ? 2 : 1); mc.height = mh * (fin ? 2 : 1); var mg = mc.getContext('2d');
+    return { A: A, B: Bn, Z: Z, Z4: Z4, mw: mw, mh: mh, B1: B1, C1: C1, mc: mc, mg: mg, id: mg.createImageData(mc.width, mc.height) };
+  }
+  function mains(c) {
+    var G = null, cn = q1('.bz-pm', c.w), mur = q1('.bz-mur', c.w), ti = q1('.bz-t', c.w), qu = q1('.bz-q', c.w), bas = q1('.bz-bas', c.w), der = -1, im = new Image(), pret = 0, M = BZ; polices(c);
+    im.decoding = 'async'; im.onload = function () { pret = 1; der = -1; };
+    im.src = c.base + (document.documentElement.clientWidth * (window.devicePixelRatio || 1) > 1500 ? 'mains.webp' : 'mains-m.webp');
+    function plan() {
+      var W = c.W, V = c.V, tel = W < 700, i; chargees(c);
+      var g0 = document.createElement('canvas').getContext('2d'); g0.font = '400 100px "Libre Caslon Display", "EB Garamond", serif';
+      var mw = tel ? Math.max(g0.measureText(c.d.t[0] || '').width, g0.measureText(c.d.t[1] || '').width) || 440 : g0.measureText(ti.textContent).width || 860;
+      var fz = tel ? Math.min(W * .19, W * .88 / mw * 100) : Math.min(V * .21, W * .9 / mw * 100), ht = tel ? fz * 1.98 : fz;
+      ti.style.fontSize = fz.toFixed(1) + 'px';
+      /* la paroi : plus large que l'écran, pour que les mains soient presque grandeur nature et qu'elle glisse quand on défile */
+      var yM = Math.round(ht * (tel ? .8 : .54)), Hi = tel ? V * (M === 't' ? .56 : .68) : W * 1.25 * 1560 / 3840, Hm = Math.round(tel ? V * (M === 't' ? .52 : .62) : Math.min(V * (M === 's' ? .69 : .73), Hi * (M === 's' ? .85 : .9))), Wi = Hi * 3840 / 1560, H = yM + Hm;
+      if (Hi < Hm) { Hi = Hm; Wi = Hi * 3840 / 1560; }
+      c.st.style.height = H + 'px'; mur.style.top = yM + 'px'; mur.style.width = Wi.toFixed(1) + 'px'; mur.style.height = Hm + 'px';
+      var e = Math.min(Math.min(2, window.devicePixelRatio || 1) * c.z, 3840 / Wi); cn.width = Math.round(Wi * e); cn.height = Math.round(Hm * e); cn.style.width = Wi.toFixed(1) + 'px'; cn.style.height = Hm + 'px';
+      /* la phrase, à l'encre, sur la dalle nue de la paroi : elle voyage avec la roche */
+      var fq = tel ? Math.max(16, W * .047) : Math.max(19, Math.min(30, W * .0212)), qx = Wi * .372, qy = Hi * .205;
+      qu.style.fontSize = fq.toFixed(1) + 'px'; qu.style.maxWidth = (tel ? W * .86 : fq * 21).toFixed(0) + 'px';
+      var oc = Math.max(0, Math.min(Wi - W, qx - W * (tel ? .5 : .31))), amp = Math.min(oc, Wi - W - oc) * .85;
+      if (M === 's') { /* la phrase au pied de la paroi, dans les dernières gouttelettes */ bas.style.top = (yM + Hm - fq * 1.05).toFixed(0) + 'px'; H = Math.round(yM + Hm - fq * 1.05 + bas.offsetHeight + 4); c.st.style.height = H + 'px'; oc = (Wi - W) * .5; amp = (Wi - W) * .4; }
+      else { qu.style.left = qx.toFixed(1) + 'px'; qu.style.top = qy.toFixed(1) + 'px'; }
+      /* le collier : plus long que l'écran, tendu devant la paroi */
+      var h = tel ? W * .19 : M === 's' ? Math.min(V * .088, W * .055) : Math.min(V * .125, W * .08), sp = h * (M === 's' ? .9 : .84), yF = M === 's' ? yM + Hi * (tel ? .12 : .168) : yM + Hm * (tel ? .7 : .69), sag = M === 's' ? V * .012 : V * .06, n = 200, P = [], xa = W / 2 - W * 1.9, xb = W / 2 + W * 1.9;
+      for (i = 0; i <= n; i++) { var x = xa + (xb - xa) * i / n, uu = (x - W / 2) / (W / 2); P.push([x, yF + sag * (1 - Math.min(1.6, uu * uu))]); }
+      var nt = N;
+      if (M === 't') {
+        /* d'une main à l'autre : le fil part de la paume d'une main et va jusqu'à la paume d'une autre (coordonnées de la paroi) */
+        /* sur un téléphone, les deux mains sont plus proches, pour tenir ensemble à l'écran */
+        var pa = window.BZ_A || [925, 660], pb = window.BZ_B || (tel ? [1850, 860] : [3170, 612]), A1 = [pa[0] / 3840 * Wi, yM + pa[1] / 1560 * Hi], A2 = [pb[0] / 3840 * Wi, yM + pb[1] / 1560 * Hi], fl = Hi * (window.BZ_F || (tel ? .1 : .2));
+        h = tel ? W * .115 : Math.min(V * .1, W * .062); sp = h * .86; P = [];
+        if (tel) { oc = Math.max(0, Math.min(Wi - W, (A1[0] + A2[0]) / 2 - W / 2)); amp = Math.min(amp, W * .03); }
+        for (i = 0; i <= n; i++) { var u2 = i / n; P.push([A1[0] + (A2[0] - A1[0]) * u2, A1[1] + (A2[1] - A1[1]) * u2 + fl * 4 * u2 * (1 - u2)]); }
+        var Lt = longueurs(P); nt = Math.min(N, Math.max(3, Math.floor(Lt[n] / sp) - 1));
+      }
+      q1('.bz-fl', c.w).setAttribute('viewBox', '0 0 ' + W.toFixed(0) + ' ' + H);
+      var cle = [Math.round(Wi), Hm, Math.round(Hi * 10), c.z.toFixed(3)].join('/'), Sm = G && G.cle === cle ? G.S : semis(Wi, Hm, Hi, c.z, tel, M === 't', (window.devicePixelRatio || 1) >= 1.5);
+      G = { H: H, yM: yM, Hm: Hm, Hi: Hi, Wi: Wi, nt: nt, h: h, P: P, L: longueurs(P), sp: sp, course: Math.max(amp * 4.4, W * .16), oc: oc, amp: amp, S: Sm, cle: cle, g: cn.getContext('2d') }; der = -1;
+    }
+    function peindre(p) {
+      var S = G.S, D = S.id.data, A = S.A, Bn = S.B, Z = S.Z, Z4 = S.Z4, B1 = S.B1, C1 = S.C1, n = A.length, mw = S.mw, inv = 1 / .17, i, v, a, a1, o, k, zc;
+      for (i = 0; i < n; i++) {
+        a = 0; v = (p - Bn[i]) * inv; if (v > 0) { a = A[i]; if (v < 1) a *= v * v * (3 - 2 * v); }
+        if (B1) { v = (p - B1[i]) * inv; if (v > 0) { a1 = C1[i]; if (v < 1) a1 *= v * v * (3 - 2 * v); if (a1 > a) a = a1; } }
+        if (!Z4) { if (a <= 0) D[i * 4 + 3] = 0; else if (a >= .999) D[i * 4 + 3] = 255; else { a = (a - Z[i]) * 5; D[i * 4 + 3] = a <= 0 ? 0 : a >= 1 ? 255 : a * 255; } continue; }
+        o = (((i / mw) | 0) * 4 * mw + (i % mw) * 2) * 4 + 3;
+        if (a <= 0) D[o] = D[o + 4] = D[o + mw * 8] = D[o + mw * 8 + 4] = 0; else if (a >= .999) D[o] = D[o + 4] = D[o + mw * 8] = D[o + mw * 8 + 4] = 255;
+        else { zc = Z[i] * .4; for (k = 0; k < 4; k++) { v = (a - zc - Z4[i * 4 + k] * .6) * 5; D[o + (k & 1) * 4 + (k >> 1) * mw * 8] = v <= 0 ? 0 : v >= 1 ? 255 : v * 255; } }
+      }
+      S.mg.putImageData(S.id, 0, 0);
+      var g = G.g; g.globalCompositeOperation = 'copy'; g.imageSmoothingEnabled = true; g.drawImage(S.mc, 0, 0, cn.width, cn.height);
+      g.globalCompositeOperation = 'source-in'; g.drawImage(im, 0, 0, im.naturalWidth, im.naturalHeight * Math.min(1, G.Hm / G.Hi), 0, 0, cn.width, cn.height); g.globalCompositeOperation = 'source-over';
+    }
+    /* t D'une main à l'autre : les coquillages tiennent d'abord dans la paume d'une main, tout petits ; le fil part vers une autre main, et ils glissent dessus un à un en grandissant, jusqu'à tendre le collier d'une main à l'autre */
+    function tendu(t, p, ox, el) {
+      var P = G.P, Lg = G.L, n = P.length - 1, Lt = Lg[n], nt = G.nt, bout = Lt * ease((p - .17) / .22), pts = [], tete = 0, om = .2 + .38 * ease((p - .5) / .25), i, k;
+      for (i = 0; i < N; i++) {
+        if (i >= nt) { c.E[i].style.opacity = 0; continue; }
+        var af = Lt / 2 + (i - (nt - 1) / 2) * G.sp, av = ease((p - .2 - (nt - 1 - i) * .011) / .27), arc = Math.min(af * av, Math.max(0, bout - 4)), gr = .36 + .64 * ease(arc / af), hh = G.h * PP[i][1] / 480 * gr;
+        var s = surFil(P, Lg, Math.max(.5, arc)) || P[0], lib = cl(arc / (G.h * .5)), th = i / nt * 6.283 + .6, ry = G.h * .27 * (1 - lib);
+        var X = s[0] - ox + Math.cos(th) * ry, Y = s[1] + Math.sin(th) * ry;
+        var a = pendu(i, X, Y, hh, ((calme ? 0 : Math.sin(t / 1700 + i * .9) * 2) + el * Math.sin(i * 1.7 + 1)) * lib + (th * 57.3 + 90) * (1 - lib));
+        pose(c.E[i], a[0], a[1], hh, a[2], 1, i % 2 ? 5 : 4); c.E[i].style.opacity = ease((p - .1 - i / nt * .05) / .05).toFixed(3);
+        c.E[i].style.filter = 'drop-shadow(0 ' + (9 * gr).toFixed(1) + 'px ' + (8 * gr).toFixed(1) + 'px rgba(40,14,5,' + om.toFixed(2) + ')) drop-shadow(0 ' + (2 * gr).toFixed(1) + 'px ' + (2 * gr).toFixed(1) + 'px rgba(30,10,4,' + (om + .04).toFixed(2) + '))';
+        if (arc > G.h * .4) { pts.push(percee(i, a[0], a[1], hh, a[2])); if (arc > tete) tete = arc; }
+      }
+      var fin = surFil(P, Lg, Math.max(.5, Math.min(Lt - .5, bout))) || P[0], d0 = 'M' + (P[0][0] - ox).toFixed(1) + ' ' + P[0][1].toFixed(1), d1 = '';
+      for (k = 1; k <= 30; k++) { var q = surFil(P, Lg, Math.max(.5, Math.min(Lt - .5, tete + G.h * .3 + (bout - tete - G.h * .3) * k / 30))); if (q && bout > tete + G.h * .3) d1 += 'L' + (q[0] - ox).toFixed(1) + ' ' + q[1].toFixed(1); }
+      if (bout >= Lt - 1) d1 += 'L' + (fin[0] - ox).toFixed(1) + ' ' + fin[1].toFixed(1);
+      fil(c, d0, pts, d1); c.th.style.opacity = bout > 1 ? 1 : 0;
+    }
+    c.f = function (t) {
+      if (cadre(c) || !G) plan();
+      var W = c.W, V = c.V, top = c.st.getBoundingClientRect().top / c.z, kk = cl((V - top) / (V + G.H)), cible = calme ? 1 : cl((V * .64 - top) / (V * .5)), el = elan(c, top), pts = [], Lc = G.L[G.L.length - 1] / 2, i, p;
+      /* le souffle suit le défilement, mais à son pas : même si l'on arrive vite, les mains viennent une à une */
+      if (c.av == null) { c.av = cible >= 1 && top < -G.H * .5 ? 1 : 0; c.avT = t; }
+      var dt = Math.max(0, Math.min(.25, (t - c.avT) / 1000)), pas = dt / (M === 't' ? 6.4 : 4.8); c.avT = t; c.av += Math.max(-pas * 3, Math.min(pas, cible - c.av)); p = calme ? 1 : c.av;
+      if (window.BZ_P != null) p = window.BZ_P;
+      if (pret && (Math.abs(p - der) > .0015 || (p >= 1 && der < 1))) { der = p; peindre(p); }
+      var ox = G.oc + (calme ? 0 : (kk - .5) * 2 * G.amp); mur.style.transform = 'translate3d(' + (-ox).toFixed(1) + 'px,0,0)';
+      ti.style.transform = 'translateX(' + (calme ? 0 : (kk - .5) * W * .028).toFixed(1) + 'px)';
+      if (M === 't') { tendu(t, p, ox, el); return; }
+      var dec = calme ? 0 : (.5 - kk) * G.course + (1 - ease((p - .4) / .52)) * (W + G.h * 2);
+      for (i = 0; i < N; i++) {
+        var s = surFil(G.P, G.L, Lc - W / 2 - G.h * .9 + i * G.sp + dec); if (!s || s[0] < -G.h || s[0] > W + G.h) { c.E[i].style.opacity = 0; pts.push(null); continue; }
+        var hh = G.h * PP[i][1] / 480, a = pendu(i, s[0], s[1], hh, (calme ? 0 : Math.sin(t / 1700 + i * .9) * 2) + el * Math.sin(i * 1.7 + 1)); pose(c.E[i], a[0], a[1], hh, a[2], 1, i % 2 ? 5 : 4); c.E[i].style.opacity = 1; pts.push(percee(i, a[0], a[1], hh, a[2]));
+      }
+      var ga = surFil(G.P, G.L, Lc - W * .62), dr = surFil(G.P, G.L, Lc + W * .62); fil(c, 'M' + ga[0].toFixed(1) + ' ' + ga[1].toFixed(1), pts, 'L' + dr[0].toFixed(1) + ' ' + dr[1].toFixed(1)); c.th.style.opacity = ease((p - .3) / .1).toFixed(3);
     };
   }
 
