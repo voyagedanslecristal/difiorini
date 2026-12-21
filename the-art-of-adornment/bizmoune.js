@@ -731,7 +731,7 @@
     return { A: A, B: Bn, Z: Z, Z4: Z4, mw: mw, mh: mh, B1: B1, C1: C1, mc: mc, mg: mg, id: mg.createImageData(mc.width, mc.height) };
   }
   function mains(c) {
-    var G = null, cn = q1('.bz-pm', c.w), mur = q1('.bz-mur', c.w), ti = q1('.bz-t', c.w), qu = q1('.bz-q', c.w), bas = q1('.bz-bas', c.w), der = -1, im = new Image(), pret = 0, M = BZ; polices(c);
+    var G = null, cn = q1('.bz-pm', c.w), mur = q1('.bz-mur', c.w), ti = q1('.bz-t', c.w), qu = q1('.bz-q', c.w), bas = q1('.bz-bas', c.w), ca = q1('.bz-ca', c.w), der = -1, im = new Image(), pret = 0, M = BZ; polices(c);
     im.decoding = 'async'; im.onload = function () { pret = 1; der = -1; };
     im.src = c.base + (document.documentElement.clientWidth * (window.devicePixelRatio || 1) > 1500 ? 'mains.webp' : 'mains-m.webp');
     function plan() {
@@ -808,6 +808,8 @@
       var dt = Math.max(0, Math.min(.25, (t - c.avT) / 1000)), pas = dt / (M === 't' ? 6.4 : 4.8); c.avT = t; c.av += Math.max(-pas * 3, Math.min(pas, cible - c.av)); p = calme ? 1 : c.av;
       if (window.BZ_P != null) p = window.BZ_P;
       if (pret && (Math.abs(p - der) > .0015 || (p >= 1 && der < 1))) { der = p; peindre(p); }
+      /* les légendes ne nomment la paroi que lorsqu'elle est là */
+      if (ca) ca.style.opacity = ease((p - .45) / .3).toFixed(3);
       var ox = G.oc + (calme ? 0 : (kk - .5) * 2 * G.amp); mur.style.transform = 'translate3d(' + (-ox).toFixed(1) + 'px,0,0)';
       ti.style.transform = 'translateX(' + (calme ? 0 : (kk - .5) * W * .028).toFixed(1) + 'px)';
       if (M === 't') { tendu(t, p, ox, el); return; }
@@ -823,7 +825,15 @@
   function boucle() { raf = requestAnimationFrame(function (now) { raf = 0; if (cur && cur.f && document.contains(cur.w)) { var r = cur.w.getBoundingClientRect(); if (r.bottom > -300 && r.top < innerHeight + 300 || !cur.vu) { cur.vu = 1; cur.f(window.BZ_T != null ? window.BZ_T : now - t0); } } boucle(); }); }
   window.TAOABiz = { pas: function (ms) { if (cur && cur.f) cur.f(ms); } };   /* pour les captures : avancer l'horloge à la main */
 
-  function voir() { var p = q1('.nv .phr', host); if (p && !q1('.bz', p) && q1('svg', p)) monte(p); }
+  /* à l'essai, le bloc se tient entre Homo adornatus et la Vitrine (demande du 21 décembre 2026). Une fois la scène choisie, c'est phrase() dans une-blocs.js qui l'y posera, et ceci disparaîtra.
+     Les calques (parties.js) ne refont leur compte que si le nombre de blocs change : un témoin vide est ajouté, ou retiré, à chaque déplacement. */
+  function place(p) {
+    var b = p.closest('.nv'), v = q1('.pv-ct .vit', host), ct, m; v = v && v.closest('.nv');
+    if (!b || !v || v === b || b.parentNode !== v.parentNode || b.nextElementSibling === v) return;
+    ct = v.parentNode; ct.insertBefore(b, v); if ('rst'.indexOf(BZ) >= 0) b.classList.add('bz-nv');
+    m = q1(':scope > .bz-ici', ct); if (m) m.remove(); else { m = document.createElement('i'); m.className = 'bz-ici'; m.hidden = true; ct.appendChild(m); }
+  }
+  function voir() { var p = q1('.nv .phr', host); if (!p) return; place(p); if (!q1('.bz', p) && q1('svg', p)) monte(p); }
   new MutationObserver(function () { clearTimeout(tick); tick = setTimeout(voir, 60); }).observe(host, { childList: true, subtree: true });
   voir();
 })();

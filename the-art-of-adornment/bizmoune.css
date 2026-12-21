@@ -192,5 +192,9 @@
 @media (max-width:700px){
   .nv .bzr .bz-t,.nv .bzs .bz-t,.nv .bzt .bz-t{white-space:normal;line-height:.99}
   .nv .bzr .bz-t span,.nv .bzs .bz-t span,.nv .bzt .bz-t span{display:block}
-  .nv .bz-ca{display:block;width:86%;text-align:center;font-size:8.5px;white-space:normal}.nv .bz-ca p+p{text-align:center;margin-top:4px}
+  .nv .bz-ca{display:block;width:86%;text-align:center;font-size:8.5px;white-space:normal}.nv .bz-ca p{max-width:none}.nv .bz-ca p+p{text-align:center;margin-top:4px}
 }
+
+/* parmi les calques de la page (parties.css) : la paroi est sa propre matière, d'un bord à l'autre. Pas de feuille de vélin derrière elle, et elle ne se « dépose » pas (la scène se mesure à chaque image). */
+html.gpl .nv.bz-nv > .gp-fe{display:none}
+html.gpl .nv.bz-nv{transform:none!important;translate:none!important;opacity:1!important}
