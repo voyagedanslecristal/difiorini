@@ -167,10 +167,23 @@ html.gp-cq5 .gp-fe.gp-sec,html.gp-cq6 .gp-fe.gp-sec{border-radius:2px;
 /* le grain : fin (fibres de la pâte) et large (les nuages d'une feuille faite à la main) */
 html.gp-cq5 .gp-fe.gp-sec::before,html.gp-cq6 .gp-fe.gp-sec::before{content:"";position:absolute;inset:0;border-radius:2px;mix-blend-mode:multiply;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .31 0 0 0 0 .16 0 0 0 .5 -.12'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='c' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006' numOctaves='3' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .33 0 0 0 0 .18 0 0 0 .42 -.16'/%3E%3C/filter%3E%3Crect width='900' height='900' filter='url(%23c)'/%3E%3C/svg%3E")}
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='c' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006' numOctaves='3' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .33 0 0 0 0 .18 0 0 0 .3 -.13'/%3E%3C/filter%3E%3Crect width='900' height='900' filter='url(%23c)'/%3E%3C/svg%3E")}
 html.gp-cq6 .gp-fe.gp-sec::before{mix-blend-mode:normal;background:var(--gp-fib),
   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .31 0 0 0 0 .16 0 0 0 .4 -.12'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")}
 /* le reflet : une lumière rasante traverse la feuille pendant qu'elle se pose */
 html.gp-cq5 .gp-fe.gp-sec::after,html.gp-cq6 .gp-fe.gp-sec::after{content:"";position:absolute;inset:0;border-radius:2px;
   background:linear-gradient(112deg,rgba(255,250,236,0) 42%,rgba(255,250,236,.42) 50%,rgba(255,250,236,0) 58%) no-repeat;background-size:320% 100%;
   background-position:calc(var(--gp-a,1)*115% - 8%) 0;opacity:calc(1 - var(--gp-a,1)*var(--gp-a,1)*var(--gp-a,1))}
+
+/* ───────── raffinements du vélin (?cq=7, 8, 9, ou ensemble ?cq=789) ───────── */
+/* 7 · le calque dépoli : les grandes feuilles deviennent un vrai papier calque, ce qui passe dessous se lit adouci, avec un grain très fin */
+html.gp-cq7 .gp-fe:not(.gp-sec){background:rgba(241,233,217,.5);-webkit-backdrop-filter:blur(2.2px) saturate(.92);backdrop-filter:blur(2.2px) saturate(.92);
+  box-shadow:inset 0 1px 0 rgba(255,253,247,1),inset 0 3px 0 rgba(255,253,247,.35)}
+html.gp-cq7 .gp-fe:not(.gp-sec)::before{content:"";position:absolute;inset:0;mix-blend-mode:multiply;opacity:.55;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .4 0 0 0 0 .26 0 0 0 .42 -.12'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* 8 · le bord frangé : le bord de la feuille posée n'est plus coupé à la règle */
+html.gp-cq8 .gp-fe.gp-sec{filter:url(#gp-frange);border-radius:0}
+/* 9 · posée à la main : la feuille arrive très légèrement de biais, une fois d'un côté, une fois de l'autre, et se redresse en se posant */
+html.gp-cq9 .gp-fe.gp-sec{transform-origin:50% 0;rotate:calc((1 - var(--gp-a,1))*1.1deg*var(--gp-s,1))}
+html.gp-cq9 .gp-fe.gp-sec[data-s="1"]{--gp-s:-1}
+

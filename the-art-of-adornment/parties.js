@@ -348,8 +348,13 @@
   /* ───────── les calques ───────── */
   /* chaque bloc est une feuille de Lin translucide : les grandes parties, et aussi la frise, le lexique, le mot du jour, l'atlas
      et le collier de Bizmoune. La nouvelle feuille glisse par-dessus ; celle de dessous ralentit et se lit à travers, en semi-opacité. */
-  var CQ_N = 0, CQ = [], CQ_V = (location.search.match(/[?&]cq=([1-6])/) || [])[1] || '1', CQM = { '1': 48, '2': 0, '3': 48, '4': 48, '5': 48, '6': 48 }, CQ_P = CQ_V === '5' || CQ_V === '6';
-  if (M === 'l') H.classList.add('gp-cq' + CQ_V);
+  /* ?cq=7, 8, 9 (ou plusieurs chiffres ensemble, ?cq=789) : des raffinements posés sur le vélin (5) */
+  var CQ_S = (location.search.match(/[?&]cq=([1-9]+)/) || [])[1] || '1', CQ_X = /[789]/.test(CQ_S);
+  var CQ_N = 0, CQ = [], CQ_V = CQ_X ? '5' : CQ_S.charAt(0), CQM = { '1': 48, '2': 0, '3': 48, '4': 48, '5': 48, '6': 48 }, CQ_P = CQ_V === '5' || CQ_V === '6';
+  if (M === 'l') { H.classList.add('gp-cq' + CQ_V); if (CQ_X) CQ_S.split('').forEach(function (k) { if (k > '6') H.classList.add('gp-cq' + k); }); }
+  /* 8 · le bord frangé : le filtre qui déchire doucement le bord de la feuille, comme un papier à la cuve */
+  if (M === 'l' && CQ_S.indexOf('8') >= 0) document.addEventListener('DOMContentLoaded', function () { var d = document.createElement('div'); d.setAttribute('aria-hidden', 'true'); d.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
+    d.innerHTML = '<svg width="0" height="0"><filter id="gp-frange" x="-2%" y="-2%" width="104%" height="104%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".022 .03" numOctaves="4" seed="11" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter></svg>'; document.body.appendChild(d); });
   if (M === 'l' && CQ_V === '6') { (function () { var r = alea(23), w = 520, h = 520, o = '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '">', i;
     for (i = 0; i < 90; i++) { var x = r() * w, y = r() * h, l = 30 + r() * 110, an = r() * PI * 2, dx = Math.cos(an) * l, dy = Math.sin(an) * l, k = (r() - 0.5) * 40, cl2 = r() < 0.55 ? '255,250,236' : '120,88,44';
       [[0, 0], [-w, 0], [w, 0], [0, -h], [0, h]].forEach(function (q) { o += '<path d="M' + f(x + q[0]) + ' ' + f(y + q[1]) + 'q' + f(dx / 2 + k) + ' ' + f(dy / 2 - k) + ' ' + f(dx) + ' ' + f(dy) + '" fill="none" stroke="rgba(' + cl2 + ',' + (0.1 + r() * 0.16).toFixed(2) + ')" stroke-width="' + (0.5 + r() * 0.7).toFixed(2) + '"/>'; }); }
