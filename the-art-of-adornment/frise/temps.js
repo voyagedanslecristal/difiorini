@@ -847,6 +847,8 @@ function zScroll(){if(!ZON)return;var r=ZW.getBoundingClientRect(),tot=r.height-
 function zGo(z){if(!ZON)return;var r=ZW.getBoundingClientRect(),tot=r.height-ZHH,p=zZ2P(z);scrollTo({top:scrollY+r.top-zTop()+p*tot,behavior:'smooth'})}
 addEventListener('scroll',function(){if(!ZON)return;zScroll();clearTimeout(ZAT);if(O.zarr==='oeuvre'&&!ZVOY)ZAT=setTimeout(function(){if(!ZON||ZVOY)return;var bz=null,bd=1e9;ZIT.forEach(function(o){var dd=Math.abs(o.z-ZT);if(dd<bd){bd=dd;bz=o.z}});if(O.zsnp==='epoques')ZK.forEach(function(o,k){if(!k)return;var zc=o.z-.32,dd=Math.abs(zc-ZT);if(dd<bd){bd=dd;bz=zc}});if(bz!=null&&bd>.02&&bd<.6)zGo(bz)},180)},{passive:true});
 function zKick(){if(!ZR)ZR=requestAnimationFrame(zFrame)}
+/* l'état du voyage, lu par le titre et les décors */
+window.__zst=function(){return {z:ZZ,k:ZK,s:ZS,on:ZON}};
 function zFrame(){ZR=0;if(!ZON)return;var dz=ZT-ZZ,ds=ZSWT-ZSW,dy=ZSYT-ZSY;ZV=Math.abs(dz)<.0015?0:dz*.14;ZZ+=Math.abs(dz)<.0015?dz:dz*.14;ZSW+=Math.abs(ds)<.002?ds:ds*.1;ZSY+=Math.abs(dy)<.002?dy:dy*.1;zRender();if(Math.abs(ZT-ZZ)>.0005||Math.abs(ZSWT-ZSW)>.0005||Math.abs(ZSYT-ZSY)>.0005)zKick();else if(ZV){ZV=0;zRender()}}
 /* la projection : une profondeur d, un facteur s */
 function zS(d){var k=O.zfoc==='grand'?1.05:O.zfoc==='longue'?2.8:1.7;return k/(k+d)}
