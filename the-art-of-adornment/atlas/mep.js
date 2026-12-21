@@ -2153,13 +2153,30 @@
       for (var lo = Math.ceil((vw.lon - Hs / 2) / gs) * gs; lo <= vw.lon + Hs / 2; lo += gs) { var xx = (lo - vw.lon) / Hs * S + S / 2; x.moveTo(xx, 0); x.lineTo(xx, S); }
       x.stroke(); x.globalAlpha = 1;
     }
+    /* 21 décembre · la nuit : la lumière de la lune vient d'un côté, l'ombre gagne l'autre */
+    if (st.moon && d.view) {
+      var gm = x.createRadialGradient(S * .42, S * .12, S * .05, S * .42, S * .12, S * 1.25); gm.addColorStop(0, '#FFFFFF'); gm.addColorStop(.5, st.moonM || '#B4BAD2'); gm.addColorStop(1, st.moon);
+      x.globalCompositeOperation = 'multiply'; x.fillStyle = gm; x.fillRect(0, 0, S, S); x.globalCompositeOperation = 'source-over';
+    }
+    /* … et les villes d'aujourd'hui s'allument, à la mesure de leur population */
+    if (st.lights && d.view && VIL) {
+      var vw2 = d.view, V2 = 18, Hs2 = V2 / Math.max(.2, Math.cos(vw2.lat * Math.PI / 180));
+      x.globalCompositeOperation = 'screen';
+      VIL.forEach(function (c) {
+        var yy = (vw2.lat - c[0]) / V2 * S + S / 2, xx2 = (c[1] - vw2.lon) / Hs2 * S + S / 2; if (xx2 < -40 || yy < -40 || xx2 > S + 40 || yy > S + 40) return;
+        var rr = Math.max(2.2, Math.min(14, Math.sqrt(c[2] / 1e6) * 2.6)) * k * st.lights, g = x.createRadialGradient(xx2, yy, 0, xx2, yy, rr * 3);
+        g.addColorStop(0, 'rgba(255,236,190,1)'); g.addColorStop(.1, 'rgba(255,214,140,.85)'); g.addColorStop(.3, 'rgba(230,180,96,.28)'); g.addColorStop(1, 'rgba(200,150,70,0)');
+        x.fillStyle = g; x.fillRect(xx2 - rr * 3, yy - rr * 3, rr * 6, rr * 6);
+      });
+      x.globalCompositeOperation = 'source-over';
+    }
     /* le grain */
     if (st.grain) { x.globalCompositeOperation = 'overlay'; x.globalAlpha = st.grain; x.fillStyle = x.createPattern(mgrain(), 'repeat'); x.fillRect(0, 0, S, S); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; }
     x.restore();
   }
   /* les styles proposés */
   /* 21 décembre : propositions pour la nuit, à comparer par ?nuit=a…h */
-  var NQ = (location.search.match(/[?&]nuit=([a-h])/) || [])[1] || '';
+  var NQ = (location.search.match(/[?&]nuit=([a-l])/) || [])[1] || '';
   var MSTY = {
     /* a · encre et or : la terre en encre chaude, le relief effleuré d'or, la mer noire bleutée, dans la lunette cerclée d'or */
     ocreN_a: { dark: 1, sea: '#0E141E', shA: .8, shC: '#18212E', land: '#2E271F', elev: .3, elevC: '#0E0B08', rS: .5, rH: .32, hTint: '#D9BC84', cast: 'rgba(0,0,0,.6)', castB: 7, castX: 2, castY: 2.8, coast: 'rgba(214,178,108,.9)', coastW: .75, wl2: .3, wlC: '#C9A45E', wlW: .5, shelfC: '#C9A45E', shelfA: .35, riv: 'rgba(201,164,94,.55)', rivW: .6, rivMax: 7, gratC: '#C9A45E', gratA: .1, grain: .1 },
@@ -2173,6 +2190,14 @@
     ocreN_e: { dark: 1, sea: '#0D0C0B', shA: .6, shC: '#1A1713', land: '#1E1913', elev: .2, elevC: '#000000', rS: .45, rH: .6, hTint: '#E2BE74', cast: 'rgba(0,0,0,.7)', castB: 8, castX: 2.4, castY: 3.2, coast: 'rgba(222,186,112,.8)', coastW: .6, riv: 'rgba(206,168,96,.5)', rivW: .55, rivMax: 6, grain: .08 },
     /* f · l'encre indigo : la carte du jour tirée à l'indigo sur le papier, la nuit par la couleur et non par le noir */
     ocreN_f: { lite: 1, sea: '#64739A', shA: .85, shC: '#8D99B8', land: '#ECE6DA', elev: .8, elevC: '#45537A', rS: .6, rH: .4, hTint: '#F7F3EA', cast: 'rgba(30,38,70,.25)', castB: 5, castX: 1.6, castY: 2.2, coast: 'rgba(34,42,74,.78)', coastW: .7, wl2: .5, wlC: '#2E3A66', wlW: .55, shelfC: '#2E3A66', shelfA: .55, riv: 'rgba(40,54,100,.6)', rivW: .62, rivMax: 7, gratC: '#2E3A66', gratA: .16, grain: .1 },
+    /* i · l'indigo profond : la même encre, plus chargée, le papier lui-même passé au bleu de lune */
+    ocreN_i: { lite: 1, sea: '#2F3B66', shA: .85, shC: '#4A5888', land: '#BEC1D0', elev: .85, elevC: '#2C365C', rS: .6, rH: .4, hTint: '#F2F1F6', cast: 'rgba(16,20,48,.35)', castB: 5, castX: 1.6, castY: 2.2, coast: 'rgba(22,28,60,.8)', coastW: .7, wl2: .5, wlC: '#8E9AC0', wlW: .55, shelfC: '#8E9AC0', shelfA: .55, riv: 'rgba(36,48,96,.65)', rivW: .62, rivMax: 7, gratC: '#232C52', gratA: .16, grain: .1 },
+    /* j · l'indigo au clair de lune : la lune éclaire le haut de la carte, la nuit tombe en bas */
+    ocreN_j: { lite: 1, sea: '#56669A', shA: .85, shC: '#7C89B0', land: '#E6E2DA', elev: .8, elevC: '#3E4C78', rS: .6, rH: .4, hTint: '#F7F3EA', cast: 'rgba(30,38,70,.25)', castB: 5, castX: 1.6, castY: 2.2, coast: 'rgba(30,38,70,.8)', coastW: .7, wl2: .5, wlC: '#2E3A66', wlW: .55, shelfC: '#2E3A66', shelfA: .55, riv: 'rgba(40,54,100,.6)', rivW: .62, rivMax: 7, gratC: '#2E3A66', gratA: .16, grain: .1, moon: '#3A4470', moonM: '#AEB4CE' },
+    /* k · l'indigo et les villes allumées : la nuit d'indigo, les villes d'aujourd'hui en points d'or */
+    ocreN_k: { sea: '#1E2848', shA: .85, shC: '#2E3A64', land: '#555E84', elev: .8, elevC: '#232B4A', rS: .6, rH: .3, hTint: '#C9CDE0', cast: 'rgba(10,14,36,.4)', castB: 5, castX: 1.6, castY: 2.2, coast: 'rgba(214,220,238,.55)', coastW: .65, wl2: .4, wlC: '#7F8CB8', wlW: .5, shelfC: '#7F8CB8', shelfA: .5, riv: 'rgba(170,182,220,.5)', rivW: .58, rivMax: 7, gratC: '#C8CEE4', gratA: .12, grain: .1, lights: 1 },
+    /* l · la nuit complète : l'indigo, la lune d'un côté, les villes qui veillent */
+    ocreN_l: { lite: 1, sea: '#3E4C80', shA: .85, shC: '#5E6C9C', land: '#CACBD6', elev: .85, elevC: '#323C66', rS: .6, rH: .4, hTint: '#F4F2F6', cast: 'rgba(16,20,48,.3)', castB: 5, castX: 1.6, castY: 2.2, coast: 'rgba(24,30,64,.8)', coastW: .7, wl2: .5, wlC: '#38457A', wlW: .55, shelfC: '#38457A', shelfA: .55, riv: 'rgba(36,48,96,.6)', rivW: .62, rivMax: 7, gratC: '#232C52', gratA: .16, grain: .1, moon: '#2A3360', moonM: '#A4AAC6', lights: .8 },
     /* g · l'heure bleue : juste après le coucher, l'ocre et le bleu adoucis dans un bleu gris tendre */
     ocreN_g: { lite: 1, sea: '#7E90A2', shA: .8, shC: '#9EAEBC', land: '#CFC6B8', elev: .8, elevC: '#7A6C66', rS: .6, rH: .35, hTint: '#EEE9E0', cast: 'rgba(40,46,62,.25)', castB: 5, castX: 1.6, castY: 2.2, coast: 'rgba(52,56,72,.7)', coastW: .7, wl2: .5, wlC: '#46586C', wlW: .55, shelfC: '#46586C', shelfA: .55, riv: 'rgba(60,78,100,.6)', rivW: .62, rivMax: 7, gratC: '#3E4658', gratA: .18, grain: .1 },
     /* h · le cyanotype : un tirage au bleu de Prusse, les traits en réserve blanche */
