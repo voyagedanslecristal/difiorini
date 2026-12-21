@@ -1,5 +1,6 @@
 /* Le cabinet de curiosités : d'autres orientations (propositions du 21 décembre 2026). Montées par cabinet.js quand ?cb= vaut 4, 5 ou 6 ;
    rien ne s'exécute sans cela. Styles : cabinet-essais.css.
+   ?cb=5 les suspendus : douze bijoux pendent par un fil aux lettres du grand mot et se balancent, cinq objets sont posés au sol.
    ?cb=4 le tableau : « Un orfèvre dans sa boutique » de Petrus Christus (1449, Met, domaine public). On promène une loupe sur le tableau ;
          treize curiosités y sont à trouver. Au clic, le tableau grandit jusqu'à remplir l'écran et l'on voyage d'un détail à l'autre,
          une feuille de calque donnant l'explication. Images : cabinet/orfevre/ (tableau-m et tableau-g, plus deux photographies de détail
@@ -150,5 +151,109 @@
     window.CT_POINT = function (k) { var r = pl.getBoundingClientRect(), t = T.filter(function (t) { return t[0] === k; })[0]; return [r.left + t[1] / PW * r.width, r.top + t[2] / PH * r.height]; };
   }
 
-  window.CB_ESSAIS = function (B) { var f = { '4': tableau }[B.V]; if (f) f(B); };
+  /* ═════════ ?cb=5 · les suspendus ═════════
+     Comme dans les cabinets du XVIe siècle, où les curiosités pendaient du plafond : douze bijoux pendent par un fil aux lettres du grand mot,
+     cinq pierres et objets sont posés au sol. Les suspendus se balancent ; la souris les pousse en passant, on peut les tirer et les lâcher,
+     et la page qui défile fait courir un souffle. Un clic ouvre la fiche (celle de cabinet.js). */
+  /* les suspendus : clef, lettre du mot (0 = C … 6 = T), place dans la largeur de la lettre, trait d'où part le fil (h = le plus haut, b = le plus bas),
+     longueur du fil et hauteur de l'objet (unités de la une), point d'accroche sur l'objet (fractions de sa largeur et de sa hauteur),
+     et l'angle dont il penche pour que son poids tombe sous le fil (le crâne pend par son anneau, qui n'est pas au milieu) */
+  var S5 = [
+    ['tigre', 0, .5, 'b', 150, 205, .481, 0, 2.7], ['maison', 1, .08, 'b', 372, 150, .521, 0, -2], ['amants', 1, .35, 'b', 84, 250, .503, 0, 0], ['crane', 1, .95, 'b', 290, 160, .304, 0, 17.9],
+    ['neptune', 2, .55, 'b', 44, 232, .542, 0, -.9], ['oeil', 3, .5, 'b', 200, 188, .513, 0, -.8], ['agate', 4, .05, 'b', 402, 150, .491, 0, .8], ['noix', 4, .5, 'b', 96, 196, .495, 0, 1.2],
+    ['grenouille', 4, .8, 'b', 262, 122, .514, .036, 0], ['labret', 5, .4, 'b', 60, 150, .521, .109, 0], ['tete', 5, .7, 'b', 390, 142, .618, 0, -9.6], ['berlin', 6, .5, 'b', 150, 250, .543, 0, -4.4]
+  ];
+  /* les posés : clef, centre (unités depuis le bord gauche de la colonne), hauteur, côté d'où ils entrent */
+  var P5 = [['pyrite', 92, 178, -1], ['araignees', 372, 166, -1], ['paesina', 684, 108, -1], ['goa', 968, 148, 1], ['pallasite', 1212, 172, 1]];
+  var SOL5 = 742;                                                                       /* le sol, sous la ligne de base du mot */
+  var UI5 = {
+    fr: { i: 'Douze curiosités pendent aux lettres, cinq sont posées. Poussez-les, tirez-les, lâchez-les : un clic dit ce que c\'est.', c: 'Objets : The Metropolitan Museum of Art, New York, et Wikimedia Commons.' },
+    en: { i: 'Twelve curiosities hang from the letters, five stand below. Push them, pull them, let them go: a click tells you what they are.', c: 'Objects: The Metropolitan Museum of Art, New York, and Wikimedia Commons.' }
+  };
+
+  function suspendus(B) {
+    var v = B.v, q1 = B.q1, $ = B.$, esc = B.esc, nb = B.nb, ty = B.ty, L = B.L, O = B.O, IX = B.IX, D = B.D, mj = B.mj, u = {};
+    Object.keys(UI5[L]).forEach(function (k) { u[k] = ty(UI5[L][k]); if (L === 'fr') u[k] = nb(u[k]); });
+    function lab(k) { var t = B.tx(O[IX[k]]); return '<span class="cbs-eq"><b>' + esc(t[0]) + '</b><span>' + esc(t[1]) + '</span></span>'; }
+    function img(k) { var o = O[IX[k]]; return '<img src="' + D + k + '-s.webp" width="' + o[1] + '" height="' + o[2] + '" alt="" decoding="async" draggable="false">'; }
+    /* les fils passent derrière le grand mot : ils sortent des lettres */
+    var fl = document.createElement('div'); fl.className = 'cbs-fl'; fl.setAttribute('aria-hidden', 'true'); fl.innerHTML = S5.map(function () { return '<i></i>'; }).join(''); v.insertBefore(fl, v.firstChild);
+    var el = document.createElement('div'); el.className = 'cbs';
+    el.innerHTML = '<div class="cbs-sc">' + S5.map(function (s, i) { return '<div class="cbs-p" style="z-index:' + (s[4] > 200 ? 3 : 2) + '"><button type="button" class="cbs-o" data-k="' + s[0] + '" data-i="' + i + '" data-cb="1" aria-label="' + esc(B.tx(O[IX[s[0]]])[0]) + '">' + img(s[0]) + lab(s[0]) + '</button></div>'; }).join('') +
+      P5.map(function (s) { return '<button type="button" class="cbs-o cbs-po" data-k="' + s[0] + '" data-cb="1" style="--c:' + s[3] + '" aria-label="' + esc(B.tx(O[IX[s[0]]])[0]) + '"><span class="cbs-om"></span>' + img(s[0]) + lab(s[0]) + '</button>'; }).join('') +
+      '<span class="cbs-sol"></span></div><p class="cbs-in">' + esc(u.i) + '</p><p class="cb-cr">' + esc(u.c) + '</p>';
+    B.wr.appendChild(el);
+    var sc = q1('.cbs-sc', el), fils = $('i', fl), bo = $('.cbs-p', sc), po = $('.cbs-po', sc), la = false, tenu = false, vu = false, t0 = 0, raf = 0, pris = null, sx = 0, sy = 0, lastY = scrollY, U = 1;
+    var G = 1500, Z = .028;
+    var P = S5.map(function (s, i) { var o = O[IX[s[0]]]; return { k: s[0], i: i, li: s[1], fx: s[2], tr: s[3], L0: s[4], h0: s[5], hx: s[6], hy: s[7], r0: s[8] * Math.PI / 180, ar: o[1] / o[2], a: 0, w: 0, b: 0, bw: 0, s: 0, t1: 0, tenu: 0, x: 0, y: 0, f: .5 + (i * 37 % 10) / 14, ph: i * 1.7, f2: fils[i], p: bo[i], o: q1('.cbs-o', bo[i]) }; });
+    B.source = function (k) { return q1('.cbs-o[data-k="' + k + '"] img', sc); };
+    function kz() { return B.kz(); }
+    /* où est l'encre de chaque lettre : on la redessine pour savoir de quel trait part le fil */
+    function encre(le, fx, tr, by) {
+      var st = getComputedStyle(le), fs = parseFloat(st.fontSize), w = Math.ceil(le.offsetWidth), hh = Math.ceil(fs * 1.3), c = document.createElement('canvas'), x = Math.max(0, Math.min(w - 1, Math.round(fx * w)));
+      c.width = w; c.height = hh; var g = c.getContext('2d'); g.font = st.fontStyle + ' ' + st.fontWeight + ' ' + fs + 'px ' + st.fontFamily; g.textBaseline = 'alphabetic'; g.fillText(le.textContent, 0, fs);
+      var d; try { d = g.getImageData(x, 0, 1, hh).data; } catch (e) { return null; }
+      var runs = [], y0 = -1; for (var y = 0; y < hh; y++) { var on = d[y * 4 + 3] > 120; if (on && y0 < 0) y0 = y; if (!on && y0 >= 0) { runs.push([y0, y]); y0 = -1; } } if (y0 >= 0) runs.push([y0, hh]);
+      if (!runs.length) return null; var r = tr === 'h' ? runs[0] : runs[runs.length - 1]; return by - fs + (r[1] - r[0] > 12 ? r[1] - 6 : (r[0] + r[1]) / 2);      /* le fil part de l'intérieur du trait, près de son bord bas */
+    }
+    function mesure() {
+      var k = kz(), a = v.getBoundingClientRect(), le = $('i', mj), pr = document.createElement('span'); if (le.length < 7) return;
+      pr.style.cssText = 'display:inline-block;width:0;height:0'; le[0].appendChild(pr); var by = (pr.getBoundingClientRect().bottom - a.top) / k; le[0].removeChild(pr);
+      var col = mj.getBoundingClientRect(); U = col.width / k / 1284; var cx = (col.left - a.left) / k;
+      sc.style.height = '0px'; var s0 = sc.getBoundingClientRect(), stx = (s0.left - a.left) / k, sty = (s0.top - a.top) / k;
+      sc.style.height = Math.max(120, by + SOL5 * U - sty) + 'px'; sx = stx; sy = sty;
+      P.forEach(function (p) { var r = le[p.li].getBoundingClientRect(), x = (r.left - a.left) / k + p.fx * r.width / k, y = encre(le[p.li], p.fx, p.tr, by); if (y == null) y = by - 4;
+        p.x = x; p.y = y; p.L = p.L0 * U; p.h = p.h0 * U; p.wd = p.h * p.ar; p.le = p.L + p.h * .5;
+        p.f2.style.left = x + 'px'; p.f2.style.top = y + 'px'; p.p.style.left = (x - stx) + 'px'; p.p.style.top = (y - sty) + 'px';
+        p.o.style.width = p.wd + 'px'; p.o.style.height = p.h + 'px'; p.o.style.left = (-p.hx * p.wd) + 'px'; p.o.style.top = (-p.hy * p.h) + 'px'; p.o.style.transformOrigin = (p.hx * 100) + '% ' + (p.hy * 100) + '%'; p.w0 = Math.sqrt(G / Math.max(60, p.le)); });
+      P5.forEach(function (s, i) { var o = O[IX[s[0]]], h = s[2] * U, w = h * o[1] / o[2], b = po[i]; b.style.width = w + 'px'; b.style.height = h + 'px'; b.style.left = (cx - stx + s[1] * U - w / 2) + 'px'; });
+      dessine();
+    }
+    function dessine() { P.forEach(function (p) { var l = p.L * (.12 + .88 * p.s);
+      p.f2.style.height = l + 'px'; p.f2.style.transform = 'rotate(' + (-p.a) + 'rad)'; p.f2.style.opacity = p.s > 0 ? 1 : 0;
+      p.p.style.transform = 'rotate(' + (-p.a) + 'rad)'; p.o.style.transform = 'translateY(' + l + 'px) rotate(' + (p.r0 - p.b) + 'rad)'; p.o.style.opacity = Math.min(1, p.s * 3.2); p.o.style.setProperty('--r', (p.a + p.b - p.r0) + 'rad'); }); }
+    function pas(t) {
+      raf = 0; var dt = Math.min(.034, Math.max(.001, (t - t0) / 1000)); t0 = t;
+      P.forEach(function (p) {
+        if (la && p.s < 1) { if (!p.t1) p.t1 = t + p.i * 85; var q = Math.max(0, Math.min(1, (t - p.t1) / 1500)); p.s = 1 - Math.pow(1 - q, 3); }
+        if (pris !== p) { var w0 = p.w0, m = w0 * 1.02, te = p.tenu > t; if (te) p.w *= Math.pow(.0004, dt);
+          p.w += (-w0 * w0 * Math.sin(p.a) * (te ? .12 : 1) - 2 * Z * w0 * p.w + .016 * Math.sin(t / 1000 * p.f + p.ph)) * dt; p.w = Math.max(-m, Math.min(m, p.w)); p.a += p.w * dt;
+          if (Math.abs(p.a) > 1.2) { p.a = p.a > 0 ? 1.2 : -1.2; p.w *= -.25; } }
+        var c = -p.w * .085; p.bw += ((c - p.b) * 70 - p.bw * 9) * dt; p.b += p.bw * dt;
+      });
+      dessine(); if (vu) raf = requestAnimationFrame(pas);
+    }
+    function marche() { if (!raf && vu) { t0 = performance.now(); raf = requestAnimationFrame(pas); } }
+    /* la souris qui passe pousse ce qu'elle touche */
+    var mx = 0, my = 0, mt = 0, vx = 0;
+    function pt(e) { var k = kz(), a = v.getBoundingClientRect(); return [(e.clientX - a.left) / k, (e.clientY - a.top) / k]; }
+    sc.addEventListener('pointermove', function (e) {
+      var q = pt(e), t = performance.now(), d = Math.max(8, t - mt); vx = vx * .5 + (q[0] - mx) / d * 1000 * .5; mx = q[0]; my = q[1]; mt = t; if (pris || e.pointerType === 'touch') return;
+      P.forEach(function (p) { if (p.s < 1) return; var l = p.L + p.h * .5, cx = p.x + l * Math.sin(p.a), cy = p.y + l * Math.cos(p.a), r = Math.max(p.wd, p.h) * .46, dx = mx - cx, dy = my - cy;
+        if (dx * dx + dy * dy < r * r) { if (Math.abs(vx) > 430) { var cible = Math.max(-p.w0 * .8, Math.min(p.w0 * .8, vx / l)); p.w += (cible - p.w) * .16; } else p.tenu = t + 240; } });       /* vite, on le pousse ; doucement, on le retient du bout du doigt */
+    });
+    /* on peut aussi en tirer un et le lâcher ; sans bouger, c'est un clic : la fiche */
+    P.forEach(function (p) { var x0 = 0, y0 = 0, bouge = false, a0 = 0, ta = 0;
+      p.o.addEventListener('pointerdown', function (e) { if (e.button) return; pris = p; x0 = e.clientX; y0 = e.clientY; bouge = false; a0 = p.a; ta = performance.now(); try { p.o.setPointerCapture(e.pointerId); } catch (z) {} p.o.classList.add('cbs-pr'); });
+      p.o.addEventListener('pointermove', function (e) { if (pris !== p) return; if (!bouge && Math.abs(e.clientX - x0) + Math.abs(e.clientY - y0) < 7) return; bouge = true;
+        var q = pt(e), t = performance.now(), c = Math.max(-1.1, Math.min(1.1, Math.atan2(q[0] - p.x, Math.max(20, q[1] - p.y)))), n = p.a + (c - p.a) * .45, d = Math.max(8, t - ta) / 1000; p.w = p.w * .5 + (n - p.a) / d * .5; p.a = n; ta = t; });
+      function fin(e) { if (pris !== p) return; pris = null; p.o.classList.remove('cbs-pr'); if (performance.now() - ta > 120) p.w = 0; if (!bouge && e.type === 'pointerup') { B.ouvrir(p.k); } }
+      p.o.addEventListener('pointerup', fin); p.o.addEventListener('pointercancel', fin);
+      p.o.addEventListener('click', function (e) { e.stopPropagation(); if (e.detail === 0) B.ouvrir(p.k); }); });
+    po.forEach(function (b) { b.addEventListener('click', function (e) { e.stopPropagation(); B.ouvrir(b.dataset.k); }); });
+    /* la page qui défile fait courir un souffle */
+    addEventListener('scroll', function () { var d = scrollY - lastY; lastY = scrollY; if (vu && la && Math.abs(d) > 1) P.forEach(function (p) { p.w += Math.max(-90, Math.min(90, d)) * .0009 * (.5 + (p.i * 53 % 10) / 10) * (p.i % 3 === 0 ? -1 : 1); }); arrive(); }, { passive: true });
+    function arrive() { var r = sc.getBoundingClientRect(), vh = innerHeight; vu = r.bottom > -200 && r.top < vh + 200;
+      if (!la && !tenu && r.top < vh * .62 && r.bottom > 0) { la = true; el.classList.add('cbs-la'); P.forEach(function (p, i) { p.s = 0; p.t1 = 0; p.a = (i % 2 ? -1 : 1) * (.16 + (i * 29 % 10) / 60); p.w = 0; }); }
+      else if (la && r.top > vh * 1.05) { la = false; el.classList.remove('cbs-la'); P.forEach(function (p) { p.s = 0; p.t1 = 0; }); dessine(); }
+      marche(); }
+    var tm = 0; function refaire() { clearTimeout(tm); tm = setTimeout(function () { mesure(); arrive(); }, 60); }
+    addEventListener('resize', refaire); addEventListener('load', refaire); if (document.fonts && document.fonts.ready) document.fonts.ready.then(refaire);
+    mesure(); arrive();
+    window.CS_LA = function (b) { tenu = !b; if (!b) { la = false; el.classList.remove('cbs-la'); P.forEach(function (p) { p.s = 0; p.t1 = 0; }); dessine(); } else arrive(); };
+    window.CS_POINT = function (k) { var p = P.filter(function (p) { return p.k === k; })[0], a = v.getBoundingClientRect(), z = kz(); if (!p) { var b = q1('.cbs-po[data-k="' + k + '"]', sc).getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; } var l = p.L + p.h * .5; return [a.left + (p.x + l * Math.sin(p.a)) * z, a.top + (p.y + l * Math.cos(p.a)) * z]; };
+    window.CS_ETAT = function () { return P.map(function (p) { return [p.k, Math.round(p.x), Math.round(p.y), Math.round(p.L), +p.a.toFixed(3), +p.s.toFixed(2)]; }); };
+  }
+
+  window.CB_ESSAIS = function (B) { var f = { '4': tableau, '5': suspendus }[B.V]; if (f) f(B); };
 })();

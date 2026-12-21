@@ -80,3 +80,37 @@ html.cb4 .vit .cbt-fi .cb-fe{background:linear-gradient(90deg,rgba(246,239,225,.
   html.cb4 .vit .cbt-tb,html.cb4 .vit .cbt.cbt-la .cbt-tb{transform:none;transition:opacity .4s}
   html.cb4 .vit .cbt-pl{transition:none}
 }
+
+/* ═════════ ?cb=5 · les suspendus : douze bijoux pendent aux lettres du grand mot, cinq objets sont posés au sol ═════════ */
+html.cb5 .vit .cbs-fl{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;pointer-events:none}
+html.cb5 .vit .cbs-fl i{position:absolute;display:block;width:1px;margin-left:-.5px;background:rgba(38,34,30,.62);transform-origin:50% 0;will-change:transform}
+html.cb5 .vit .cbs{position:relative;margin-top:calc(-40*var(--u))}
+html.cb5 .vit .cbs-sc{position:relative}
+html.cb5 .vit .cbs-sol{position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(38,34,30,.5)}
+html.cb5 .vit .cbs-p{position:absolute;width:0;height:0;transform-origin:0 0;will-change:transform}
+html.cb5 .vit .cbs-o{position:absolute;top:0;display:block;margin:0;padding:0;border:0;background:none;outline:0;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;will-change:transform}
+html.cb5 .vit .cbs-o.cbs-pr{cursor:grabbing}
+html.cb5 .vit .cbs-o img{display:block;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 calc(10*var(--u)) calc(9*var(--u)) rgba(70,46,16,.2))}
+html.cb5 .vit .cbs-o.cb-pris{visibility:hidden}
+/* l'étiquette, toujours droite sous l'objet qui penche */
+html.cb5 .vit .cbs-eq{position:absolute;left:50%;top:calc(100% + 12*var(--u));width:max-content;max-width:calc(236*var(--u));box-sizing:border-box;padding:calc(10*var(--u)) calc(15*var(--u)) calc(11*var(--u));text-align:center;pointer-events:none;z-index:6;
+  background:linear-gradient(178deg,rgba(247,241,229,.97),rgba(242,234,218,.97));box-shadow:inset 0 0 0 1px rgba(96,72,38,.13),0 calc(8*var(--u)) calc(16*var(--u)) calc(-8*var(--u)) rgba(70,46,16,.4);
+  opacity:0;transform:translateX(-50%) rotate(var(--r,0rad));transform-origin:50% 0;transition:opacity .3s}
+html.cb5 .vit .cbs-o:hover .cbs-eq,html.cb5 .vit .cbs-o:focus-visible .cbs-eq{opacity:1}
+html.cb5 .vit .cbs-p:hover,html.cb5 .vit .cbs-p:focus-within{z-index:5!important}
+html.cb5 .vit .cbs-eq b{display:block;font:400 calc(19.5*var(--u))/1.1 var(--cd);color:var(--ink);text-wrap:balance}
+html.cb5 .vit .cbs-eq span{display:block;margin-top:calc(4*var(--u));font:italic 400 calc(14.5*var(--u))/1.25 var(--g);color:var(--dk);text-wrap:balance}
+/* les posés : ils entrent par leur côté et se soulèvent un peu sous la souris */
+html.cb5 .vit .cbs-po{top:auto;bottom:0;cursor:pointer;z-index:2;opacity:0;transform:translateX(calc(var(--c)*46vw));transition:opacity .4s,transform .5s cubic-bezier(.2,.7,.2,1)}
+html.cb5 .vit .cbs.cbs-la .cbs-po{opacity:1;transform:none;transition:transform 1.7s cubic-bezier(.16,.74,.18,1) .35s,opacity .5s linear .35s}
+html.cb5 .vit .cbs.cbs-la .cbs-po:hover,html.cb5 .vit .cbs.cbs-la .cbs-po:focus-visible{transform:translateY(calc(-7*var(--u)));transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+html.cb5 .vit .cbs-po img{filter:none}
+html.cb5 .vit .cbs-om{position:absolute;left:5%;right:5%;bottom:calc(-5*var(--u));height:calc(11*var(--u));border-radius:50%;background:radial-gradient(closest-side,rgba(60,40,14,.34),rgba(60,40,14,0));transition:opacity .45s,transform .45s}
+html.cb5 .vit .cbs-po:hover .cbs-om{opacity:.5;transform:translateY(calc(7*var(--u))) scale(.86)}
+html.cb5 .vit .cbs-po .cbs-eq{top:auto;bottom:calc(100% + 14*var(--u));transform:translateX(-50%)}
+html.cb5 .vit .cbs-in{font:italic 400 calc(18.5*var(--u))/1.3 var(--g);color:var(--dk);text-align:center;margin:calc(22*var(--u)) auto 0;max-width:calc(820*var(--u));text-wrap:balance}
+html.cb5 .vit .cbs .cb-cr{margin-top:calc(10*var(--u));padding-bottom:calc(18*var(--u))}
+@media (max-width:760px){
+  html.cb5 .vit .cbs-in{font-size:15px;padding:0 20px}
+  html.cb5 .vit .cbs .cb-cr{font-size:11px;padding:0 18px 16px}
+}
