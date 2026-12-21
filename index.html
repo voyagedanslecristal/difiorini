@@ -3191,7 +3191,9 @@ function PageSection({ title, sub, items, isCreative, onPdf }) {
 }
 
 function CreativeDirection({ onPdf }) {
-  return <PageSection title="Creative Direction" sub="Creative direction begins with the research itself — every project is grounded in original research into history, art, sociology, anthropology, myths and tales. On this foundation, a creative vision takes shape and is carried independently through each stage of its production. From films and visuals to texts, motion design, illustrations, art books and installations, every element is conceived, written and produced by the same hand, ensuring a work of complete coherence from the first idea to the final result." items={CREATIVE_WORKS} isCreative onPdf={onPdf} />;
+  return <><PageSection title="Creative Direction" sub="Creative direction begins with the research itself — every project is grounded in original research into history, art, sociology, anthropology, myths and tales. On this foundation, a creative vision takes shape and is carried independently through each stage of its production. From films and visuals to texts, motion design, illustrations, art books and installations, every element is conceived, written and produced by the same hand, ensuring a work of complete coherence from the first idea to the final result." items={CREATIVE_WORKS} isCreative onPdf={onPdf} />
+    {/* 20 décembre 2026 : Research devient la Bibliothèque de recherche (/research/) ; la liste des recherches est conservée ici. */}
+    <PageSection title="Research" sub="Research is the ground on which every project stands. Each study draws on art history, mythology, philosophy, anthropology and the sociology of luxury, and returns to the primary sources (archives, treatises, myths and works of art) to retrace the meaning of an adornment or a symbol across centuries and cultures. From this patient inquiry emerges a body of knowledge that a Maison can claim as its own, giving a brand or a collection the depth and legitimacy of its origins, and offering creation a foundation it can build upon for years to come." items={WRITINGS} isCreative={false} onPdf={onPdf} /></>;
 }
 
 function WritingResearch({ onPdf }) {
@@ -3833,7 +3835,7 @@ function App() {
   const TITLES = { Profile: "Di Fiorini", Direction: "Creative Direction · Di Fiorini", Research: "Research · Di Fiorini", Writing: "Writing · Di Fiorini", Perspectives: "The Art of Adornment · Di Fiorini", "cat:Film": "Film · Di Fiorini", "cat:Editorial": "Editorial · Di Fiorini", "cat:Brand Identity": "Brand Identity · Di Fiorini", "cat:Installation": "Installation · Di Fiorini", "cat:Digital Worlds": "Digital Worlds · Di Fiorini" };
   const fromPath = () => { const p = location.pathname.replace(/\/+$/, "") || "/"; if (/^\/writing\/[a-z0-9-]+$/.test(p)) return "Writing"; if (/^\/(?:the-art-of-adornment|kaleidoscope|perspectives)(?:\/[a-z0-9-]+)?$/.test(p)) return "Perspectives"; return Object.keys(ROUTES).find(k => ROUTES[k] === p) || "Profile"; };
   const [page, setPageRaw] = useState(fromPath);
-  const setPage = p => { if (p === "Perspectives") { location.assign("/the-art-of-adornment/"); return; } setPageRaw(p); if (ROUTES[p] && location.pathname !== ROUTES[p]) history.pushState({ page: p }, "", ROUTES[p]); };
+  const setPage = p => { if (p === "Perspectives") { location.assign("/the-art-of-adornment/"); return; } if (p === "Research") { location.assign("/research/"); return; } setPageRaw(p); if (ROUTES[p] && location.pathname !== ROUTES[p]) history.pushState({ page: p }, "", ROUTES[p]); };
   useEffect(() => { const f = () => setPageRaw(fromPath()); window.addEventListener("popstate", f); return () => window.removeEventListener("popstate", f); }, []);
   useEffect(() => { document.title = TITLES[page] || "Di Fiorini"; }, [page]);
   const [pdfUrl, setPdfUrl] = useState(null);
