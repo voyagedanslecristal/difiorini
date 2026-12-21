@@ -1799,7 +1799,7 @@ body[data-xe=satin] .col[aria-pressed] .bk .rs li{padding-top:7px!important;padd
 <!-- Publication (21 décembre 2026) : cette page est affichée dans difiorini.com/research, sous la vraie barre de menu du site
      (la même que sur Writing). Ouverte seule, elle renvoie vers /research. Les panneaux d'essais restent cachés (?essais=1 pour les revoir). -->
 <script>(function(){var q=location.search,H=document.documentElement;if(window.top===window&&!/[?&]seule=1/.test(q)){location.replace('/research'+(/[?&]essais=1/.test(q)?'?essais=1':''));return}
-if(/[?&]essais=1/.test(q))H.classList.add('essais');if(!/[?&]objets=4/.test(q))H.classList.add('sept7');H.classList.add('emb');})();</script>
+if(/[?&]essais=1/.test(q))H.classList.add('essais');if(!/[?&]objets=4/.test(q))H.classList.add('sept7');H.classList.add('emb');var m=q.match(/[?&]dp=([1-3])/);if(m)H.setAttribute('data-dp',m[1]);m=q.match(/[?&]tc=([a-z]+)/);if(m)H.setAttribute('data-tc',m[1]);})();</script>
 <style>
 html:not(.essais) #vb,html:not(.essais) #vr,html:not(.essais) #ex{display:none!important}
 html.sept7 .hero .tw8,html.sept7 .hero .cg8,html.sept7 .hero .fig,html.sept7 .hero .xo,html.sept7 .hero .rf,html.sept7 .hero .rfo,html.sept7 .hero .au8,html.sept7 .hero .dc8:not(.s7d),html.sept7 .hero .lzw,html.sept7 .hero .dlb,html.sept7 .hero .hd{display:none!important}
@@ -1807,6 +1807,29 @@ html.emb .sb{display:none!important}
 html.emb body{padding-top:0!important}
 html.emb .stage{height:100vh!important}
 html.emb #ld,html.emb #gr,html.emb #rp,html.emb #se{top:0!important}
+/*DP*/
+/* dispositions (?dp=) : 1 le titre garde sa place, les bijoux passent dans les vides ; 2 le titre en colonne à gauche ; 3 le titre au centre */
+html[data-dp="2"] body .hero .hl .a{left:3.2%!important;top:15.6%!important}
+html[data-dp="2"] body .hero .hl .b{left:3.2%!important;right:auto!important;top:28.1%!important}
+html[data-dp="2"] body .hero .hl .c{left:3.2%!important;top:40.6%!important}
+html[data-dp="2"] body .hero .hl .d{left:26%!important;right:auto!important;top:40.6%!important}
+html[data-dp="2"] body .hero .hl .e{left:3.2%!important;top:53.1%!important}
+html[data-dp="2"] body .hero .hl .f{left:3.2%!important;right:auto!important;top:65.6%!important}
+html[data-dp="3"] body .hero .hl .a{left:25.8%!important;top:16.6%!important}
+html[data-dp="3"] body .hero .hl .b{left:33.7%!important;right:auto!important;top:29.1%!important}
+html[data-dp="3"] body .hero .hl .c{left:23.9%!important;top:41.6%!important}
+html[data-dp="3"] body .hero .hl .d{left:46.7%!important;right:auto!important;top:41.6%!important}
+html[data-dp="3"] body .hero .hl .e{left:24.2%!important;top:54.1%!important}
+html[data-dp="3"] body .hero .hl .f{left:33.8%!important;right:auto!important;top:66.6%!important}
+/* couleurs du titre (?tc=) */
+html[data-tc] body:not(#_) .hero .hl:not(.hk):not(.hg):not(.hgo) :is(span,span *){color:var(--tc)!important}
+html[data-tc="noir"]{--tc:#1C1916}
+html[data-tc="sepia"]{--tc:#4A3324}
+html[data-tc="nuit"]{--tc:#14213F}
+html[data-tc="lapis"]{--tc:#233F8C}
+html[data-tc="grenat"]{--tc:#5C1D24}
+html[data-tc="bronze"]{--tc:#39402C}
+/*/DP*/
 </style>
 </head>
 <body data-xpz="fivm" data-xau="oui" data-xac="oui" data-xaq="oui" data-xeb="oui" data-xcn="oui" data-xe="satin" data-mb="deb" data-mh="mo" data-mk="bas" data-ul="plu" data-ca="band" data-se="mont" data-vt="oui" data-bg="cha" data-in="mar" data-hi="non" data-pl="chaude" data-tx="haut" data-tt="my" data-fi="cl" data-tr="no" data-om="no" data-so="glissee" data-bt="non" data-on="non" data-pa="carton" data-hr="lt" data-ht="affiche" data-ls="epure" data-im="nu" data-it="pc" data-fl="fins" data-cb="nuit" data-cy="pc" data-ce="non" data-ck="non" data-ch="fin" data-tc="encre" data-tp="pied" data-ti="lia" data-sw="my" data-sv="di" data-ic="tj" data-ig="doux" data-ot="pap" data-oc="une" data-ol="sans" data-os="oui" data-og="bouton" data-ok="haut" data-nv="non" data-dv="lig" data-hk="olive" data-ho="oui" data-kc="musee" data-kh="gauche" data-kf="creme" data-kb="fin" data-kw="et" data-kd="out" data-rv="gli" data-bs="contour" data-co="ouv" data-io="id" data-iz="fixe" data-vz="gr" data-uc="or" data-bc="gauche" data-hy="aff" data-hz="my" data-gl="non" data-hq="oui" data-hs="oui" data-hw="pc" data-ft="gar" data-km="aplat" data-kv="plat" data-ki="filet" data-kq="or" data-tk="rom" data-te="brun" data-sl="non" data-sj="just" data-ss="gar" data-sp="aere" data-kx="non" data-ef="lig" data-ry="vif" data-cu="non" data-pt="oui" data-bf="oui" data-px="non" data-at="fondu" data-ar="pose" data-ac="encre" data-ao="fondu" data-al="toujours" data-am="fixe" data-ak="creme" data-af="papier" data-ag="fin" data-ae="sans" data-ad="sans" data-wf="filet" data-wa="fondu" data-wp="gauche" data-nf="index" data-np="large" data-na="ens" data-nh="couleur" data-qf="ital" data-as="ens" data-mr="non" data-mm="papier" data-mo="non" data-mv="img" data-md="breve" data-mz="moy" data-mw="oui" data-gv="pap" data-gr="passe" data-gi="vis" data-lm="velin" data-lf="carre" data-la="sans" data-lo="plat" data-mi="casa" data-ms="aff" data-hl="lettre" data-ld="sans" data-qap="oui" data-qbn="oui" data-qbm="oui" data-qfp="oui" data-qca="oui" data-qts="oui" data-qam="oui" data-qtc="oui" data-yt="deu" data-eh="oui" data-ea="oui" data-eb="oui" data-ee="oui" data-ra="col" data-yc="cla" data-ys="oui" data-dg="par" data-ds="oui" data-ja="oui" data-jc="oui" data-sn="oui" data-gn="oui" data-dm="oui" data-xla="lam" data-xor="oui" data-xba="oui" data-xjo="oui" data-xpo="oui" data-xtr="fil" data-xfg="cri">
@@ -2793,6 +2816,9 @@ body.sept.s7on .hero .hl .m{opacity:0!important}
   {ch:'Ailleurs',t:'Ornement nasal moche',f:'AIL02_ornement_nasal_moche.png',x:286,y:566,w:180,h:107.4,ton:'or',rgb:'184,132,59',s:2.4},
   {ch:'Figures',t:'Cosme de Médicis en lapis-lazuli',f:'FIG02_cosme_de_medicis.png',x:62,y:262,w:150,h:200,ton:'ard',rgb:'65,111,179',s:3},
   {ch:'Mythes',t:'Triton sur une créature marine',f:'MYT02_triton.png',x:478,y:128,w:196,h:262.36,ton:'or',rgb:'167,155,90',s:1.4}];
+ /* 21 décembre 2026 : dispositions proposées pour une lecture plus facile (?dp=1 à 3), inactives par défaut */
+ var DP={"1":[[393,118,168,126],[327,271,174,232],[595,452,135,135],[206,589,89,82],[138,263,168,100],[327,576,118,158],[574,8,181,242]],"2":[[385,97,174,130],[414,426,205,274],[296,531,147,147],[317,237,84,77],[611,42,158,95],[632,478,137,182],[569,158,196,262]],"3":[[569,42,174,130],[601,442,174,232],[22,421,131,131],[327,37,84,77],[12,547,158,95],[22,226,137,182],[601,200,168,225]]},dp=DP[document.documentElement.getAttribute('data-dp')];
+ if(dp)O.forEach(function(o,i){o.x=dp[i][0];o.y=dp[i][1];o.w=dp[i][2];o.h=dp[i][3]});
  var B=document.body,tries=0;
  function go(){
   var pg=document.querySelector('.hero .pg'),hk=pg&&pg.querySelector('.hl.hk'),hl=pg&&pg.querySelector('.hl:not(.hk):not(.hg):not(.hgo)');
