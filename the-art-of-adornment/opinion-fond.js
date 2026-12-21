@@ -36,8 +36,10 @@
     raf = 0; if (!cq || !cq.isConnected) { if (!monter()) return; }
     var r = fd.getBoundingClientRect(), h = innerHeight;
     /* le fond paraît quand OPINION monte dans l'écran, s'éteint quand la bande sort par le haut */
-    var d = Math.max(0, Math.min(1, (h - r.top) / (h * .55))), a = d * d * (3 - 2 * d);
-    var b = Math.max(0, Math.min(1, (r.bottom + 40) / (r.height + 40)));
+    /* invisible quand Opinion arrive ; le fond vient peu à peu à mesure qu'on descend, plein quand le calque remplit l'écran */
+    var d = Math.max(0, Math.min(1, (h * .7 - r.top) / (h * .85))), a = d * d * (3 - 2 * d);
+    var b = Math.max(0, Math.min(1, (r.bottom + 40) / (r.height * .6 + 40)));
+    fd.style.setProperty('--ofs', (1 + (1 - a) * .06).toFixed(4));
     fd.style.setProperty('--ofa', (a * b).toFixed(3));
     fd.style.setProperty('--ofy', ((r.top + r.height / 2 - h / 2) * -.06).toFixed(1) + 'px');
   }
