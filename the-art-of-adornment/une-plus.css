@@ -380,6 +380,11 @@ nav.tb .tb-x{display:none}
   html.up-hb5 #host .hr-f .hr-lt{font:italic 400 19px/1.2 'EB Garamond',serif;margin:0}
   html.up-hb5 #host .hr-f .hr-lt::after{content:'  →';font-style:normal;white-space:pre}
   html.up-hb6 #host .hr-f .hr-l{display:none}
+  /* ?hb=0 : la une sans la bande des quatre essais. Le titre et son chapeau descendent, l'air revient en bas. */
+  html.up-hb0 #host .hr-f .hr-l{display:none}
+  html.up-hb0 #host .hr-f .hr-b{bottom:calc(78*var(--ub,1px))!important}
+  html.up-hb0 #host .hr-f .hr-c{bottom:calc(28*var(--ub,1px))!important}
+  html.up-hb0 #host .hr-f .hr-n{bottom:calc(32*var(--ub,1px))!important}
   #host .up-b4.fin{padding:20px 0 22px}
   #host .up-b4.fin a{display:block;padding:0 18px}
   #host .up-b4.fin a:first-child{padding-left:0}

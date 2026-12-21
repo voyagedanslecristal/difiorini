@@ -180,7 +180,7 @@
   }
 
   /* La une : variantes de la bande des quatre essais (?hb=2 noms de rubrique en grand, ?hb=3 bande Lin sous le tableau, avec les œuvres) */
-  var HB = (location.search.match(/[?&]hb=([2-6])/) || [])[1] || '', hbt = 0;
+  var HB = (location.search.match(/[?&]hb=([02-6])/) || [])[1] || '', hbt = 0;
   function bande4() {
     if (!HB) return; document.documentElement.classList.add('up-hb' + HB);
     if (HB === '5' && !hbt) { hbt = 1; var n = 0, tour = function () { var x = $('.hr.hr-f .hr-l a', host); if (!x.length) return; x.forEach(function (e, i) { e.classList.toggle('on', i === n % x.length); }); n++; }; tour(); setInterval(tour, 3600); }
