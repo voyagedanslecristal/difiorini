@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var B = window.TAOA; if (!B || !B.host || !window.MutationObserver || !window.postMessage) return;
-  var host = B.host, DIR = (window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment') + '/', Q = '?v=1280';
+  var host = B.host, DIR = (window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment') + '/', Q = '?v=1291';
   var SK = { en: 'Skip the timeline', fr: 'Passer la frise', it: 'Salta la linea del tempo', zh: '跳过年表' };
   var UI = { en: ['Timeline', 'Stars: XHIP compilation (extended Hipparcos). Works: The Metropolitan Museum of Art, public domain.'],
     fr: ['La frise', 'Étoiles : compilation XHIP (Hipparcos étendu). Œuvres : The Metropolitan Museum of Art, domaine public.'],
@@ -17,7 +17,7 @@
   /* le cadre occupe tout l'écran sous l'en-tête, d'un bord à l'autre de la fenêtre */
   /* au téléphone, la barre du navigateur se replie et se déploie : on garde la plus petite hauteur vue, pour que rien ne saute */
   var doigt = !!(window.matchMedia && matchMedia('(hover:none)').matches), vw0 = 0, vh0 = 0, nv0 = 0;
-  function frameH() { var k = rawH(); return FR === '5' ? Math.max(320, k - Math.round(innerHeight * .32)) : k; }
+  function frameH() { var k = rawH(); return FR === '5' ? Math.max(320, k - Math.round(innerHeight * .12)) : k; }
   function rawH() {
     if (!doigt) return Math.max(360, innerHeight - navH());
     if (vw0 !== innerWidth) { vw0 = innerWidth; vh0 = innerHeight; nv0 = 0; } vh0 = Math.min(vh0, innerHeight); if (scrollY > 200) nv0 = navH();
@@ -108,7 +108,9 @@
     sk.addEventListener('click', function () { var n = box.nextElementSibling; if (n) window.scrollTo({ top: Math.round(scrollY + n.getBoundingClientRect().top - navH()), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); });
     var go = function () { if (!fr.src) fr.src = DIR + 'frise/' + Q + (FR ? '&fr=' + FR : ''); };
     if (FR === '3' || FR === '5') fr.style.position = 'relative';
-    if (FR === '5') sk.style.display = 'none';
+    if (FR === '5') { sk.style.display = 'none'; box.style.marginBottom = '0'; }
+    /* le bas de la frise se fond dans la page, sans bord : la suite se devine dessous */
+    if (FR === '5') { var mk = 'linear-gradient(180deg,#000 calc(100% - 14px),transparent)'; fr.style.webkitMaskImage = mk; fr.style.maskImage = mk; }
     if (FR === '1') setInterval(auto, 5000);
     if (window.IntersectionObserver) { var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { go(); io.disconnect(); } }, { rootMargin: '1200px 0px' }); io.observe(box); } else go();
   }

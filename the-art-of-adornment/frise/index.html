@@ -1291,7 +1291,20 @@ html.fr1 .zdb:hover,html.fr3 .zdb:hover,html.fr4 .zdb:hover,html.fr5 .zdb:hover{
 html.fr1 .zdbp,html.fr3 .zdbp,html.fr4 .zdbp,html.fr5 .zdbp{transform:translate3d(28px,calc(46vh - 32px),0)!important}
 html.fr1 .zdbn,html.fr3 .zdbn,html.fr4 .zdbn,html.fr5 .zdbn{transform:translate3d(calc(100vw - 92px),calc(46vh - 32px),0)!important}
 </style>
-<script src="temps.js?v=1280"></script>
+<style>
+/* 21 décembre, 12 h : pour ?fr=5, des flèches fines comme un trait de graveur, sans pastille ; la plaque de verre de la ligne des œuvres reste visible */
+html.fr5 .zdb,html.fr5 .zst .zdb{width:84px!important;height:44px!important;font-size:0!important;color:transparent!important;background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:0!important;opacity:.62;transition:opacity .4s}
+html.fr5 .zdb::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 44'%3E%3Cpath d='M4 22H80M66 12.5L80 22L66 31.5' fill='none' stroke='%2326221E' stroke-width='.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/84px 44px no-repeat;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+html.fr5 .zdbp::after{transform:scaleX(-1)}
+html.fr5 .zdb:hover{opacity:1;background:none!important}
+html.fr5 .zdbn:hover::after{transform:translateX(6px)}
+html.fr5 .zst .zhi{translate:0 -24px}
+html.fr5 .zdbp:hover::after{transform:scaleX(-1) translateX(6px)}
+html.fr5 .zdbp{transform:translate3d(34px,calc(46vh - 22px),0)!important}
+html.fr5 .zdbn{transform:translate3d(calc(100vw - 118px),calc(46vh - 22px),0)!important}
+
+</style>
+<script src="temps.js?v=1291"></script>
 <script>
 /* la frise vit dans la page de la revue : celle-ci mène le défilement, la frise lui renvoie ses propres déplacements */
 (function(){if(window.parent===window)return;var oTo=window.scrollTo.bind(window),P=window.parent;
