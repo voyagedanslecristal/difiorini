@@ -878,6 +878,8 @@
     var p = atlasPlace(r), k = p ? p.k : '', w = fg.firstChild, im = w.firstChild, pk = imgPick(k);
     if (pk === 'd' && !DSN) dsnLoad();
     var dk = pk === 'd' ? (DSN && DSN[k] ? (isOn(153) ? 'i' : 'a') : '') : pk ? '' : dwOn(k) ? (isOn(153) ? 'i' : 'a') : '', vk = pk === 'r' || pk === 'c' ? pk : '';
+    /* 21 décembre (Laura-Rachel) : à la place du dessin, la carte gravée sur le globe ; la photo détourée de l'objet dans la vue de près */
+    if (k && cmp !== 2) { dk = ''; vk = cz.on && window.PL && window.PL[cz.i] && window.PL[cz.i].k === k ? 'o' : 'c'; }
     if (fg.dataset.k === k && (fg.dataset.dw || '') === dk && (fg.dataset.vg || '') === vk) { atlasFit(fg); return; }
     fg.dataset.k = k; fg.dataset.dw = dk; fg.dataset.vg = vk;
     if (vk) { w.classList.add('off'); dwHide(fg); vgShow(fg, k, vk); return; }   /* série 8 : la vignette validée, relief ou carte gravée */
@@ -1435,14 +1437,8 @@
   /* les images qui ne se détourent pas (une scène, une gravure, une salle) se posent en vignette encadrée d'un filet */
   var OCAD = {}; fetch('lieux-obj/cadres.json').then(function (r) { return r.json(); }).then(function (j) { j.forEach(function (k) { OCAD[k] = 1; }); objK = ''; }).catch(function () {});
   function obj19() {
-    var r = atR(); if (!r || cmp === 2 || isArt() || !window.PL) return; var st = r.getElementById('stage'); if (!st) return;
-    if (!r.getElementById('mp-o19')) { var sc = document.createElement('style'); sc.id = 'mp-o19'; sc.textContent = O19CSS; r.appendChild(sc); }
-    if (!objEl || !objEl.isConnected) { objEl = el('div', 'mp-obj' + (OBJ_TOUCH ? ' tch' : '')); objEl.setAttribute('aria-hidden', 'true'); objEl.innerHTML = '<img alt="" decoding="async"><span class="ct"><i></i><b></b></span>'; st.appendChild(objEl); objK = ''; }
-    var i = atlasIdx(r), P = i >= 0 && window.PL[i]; if (!P) return; var k = P.k + '|' + L4();
-    if (k === objK) return; objK = k;
-    var im = objEl.firstChild; objEl.classList.remove('ok'); objEl.classList.toggle('cad', !!OCAD[P.k]);
-    im.onload = function () { if (objK === k) objEl.classList.add('ok'); }; im.onerror = function () { objEl.classList.remove('ok'); };
-    im.src = objSrc(P.k); objEl.querySelector('.ct i').textContent = P.n; objEl.querySelector('.ct b').textContent = dateOf(i);
+    if (objEl && objEl.parentNode) objEl.parentNode.removeChild(objEl);   /* 21 décembre : l'objet ne flotte plus près de la carte, il prend la place du dessin sous la fiche */
+    var r = atR(); if (r && window.PL) atlasPic(r);                        /* la vue de près s'ouvre ou se ferme : l'image sous la fiche suit */
   }
   var s7T = 0;
   function stage7() {
@@ -1724,7 +1720,7 @@
   /* la vignette du lieu sous le texte, quand le relief ou la carte gravée sont validés */
   function vgShow(fg, k, c) {
     var v = fg.querySelector('.vg'); if (v && v.dataset.k === k + c) return; if (v) v.parentNode.removeChild(v);
-    v = el('span', 'vg ' + c); v.dataset.k = k + c; v.innerHTML = '<span class="in"><img alt="" decoding="async" src="' + czSrc(k, c === 'r' ? '-v' : '-c') + '"></span>'; fg.appendChild(v);
+    v = el('span', 'vg ' + c + (c === 'o' && OCAD[k] ? ' cad' : '')); v.dataset.k = k + c; v.innerHTML = '<span class="in"><img alt="" decoding="async" src="' + (c === 'o' ? objSrc(k) : czSrc(k, c === 'r' ? '-v' : '-c')) + '"></span>'; fg.appendChild(v);
     fg.classList.add('mp-vgon');
   }
   function vgHide(fg) { var v = fg && fg.querySelector('.vg'); if (v) v.parentNode.removeChild(v); if (fg) fg.classList.remove('mp-vgon'); }
@@ -1778,7 +1774,7 @@
     '#mp-cz .rl{position:absolute;left:0;top:0;opacity:0;transform-origin:50% 50%;will-change:transform,opacity;-webkit-mask-image:radial-gradient(closest-side,#000 52%,rgba(0,0,0,.55) 76%,transparent 100%);mask-image:radial-gradient(closest-side,#000 52%,rgba(0,0,0,.55) 76%,transparent 100%)}' +
     '#mp-cz .rl img,#mp-cz .rl canvas{position:absolute;left:0;top:0;width:100%;height:100%;mix-blend-mode:multiply;opacity:0;transition:opacity .9s ease}#mp-cz .rl img.up{opacity:1}' +
     '#mp-cz .rl canvas{mix-blend-mode:normal}#mp-cz.nt .rl img.up{opacity:0}#mp-cz.nt .rl canvas{opacity:1}' +
-    '#mp-cz.nt .rl{-webkit-mask-image:radial-gradient(closest-side,#000 38%,rgba(0,0,0,.5) 66%,transparent 92%);mask-image:radial-gradient(closest-side,#000 38%,rgba(0,0,0,.5) 66%,transparent 92%)}' +
+    '#mp-cz.nt:not(.mv) .rl{-webkit-mask-image:radial-gradient(closest-side,#000 38%,rgba(0,0,0,.5) 66%,transparent 92%);mask-image:radial-gradient(closest-side,#000 38%,rgba(0,0,0,.5) 66%,transparent 92%)}' +
     '#mp-cz .rl .tm,#mp-cz .rl .te{position:absolute;inset:0;mix-blend-mode:multiply;opacity:0;pointer-events:none}' +
     '#mp-cz.lt .rl .tm{background:linear-gradient(262deg,rgba(240,166,104,.3) 0%,rgba(240,166,104,.07) 46%,rgba(96,110,170,.13) 100%);animation:czl1 18s ease-in-out infinite}' +
     '#mp-cz.lt .rl .te{background:linear-gradient(98deg,rgba(226,118,76,.32) 0%,rgba(226,118,76,.09) 46%,rgba(70,66,128,.2) 100%);animation:czl3 18s ease-in-out infinite}' +
@@ -1797,7 +1793,8 @@
     '#mp-cz .gz.m,#mp-cz .gz.d{font:500 9.5px/1 Outfit,"Noto Serif SC",sans-serif;letter-spacing:.38em;text-transform:uppercase;color:rgba(38,34,30,.6)}' +
     '#atlas[data-cz="1"] .hlw{z-index:6}#atlas[data-cz="1"]:not(.mp-czn) .hlw .hl{text-shadow:0 0 6px #F4EFE6,0 0 6px #F4EFE6,0 0 12px #F4EFE6}' +    /* la ligne du ciel reste lisible sur le relief */
     '#mp-cz .sc{position:absolute;display:flex;align-items:center;gap:8px;font:400 10.5px/1 Outfit,sans-serif;letter-spacing:.08em;color:#62584E;pointer-events:none}#mp-cz .sc i{display:block;height:5px;border:1px solid #62584E;border-top:0}' +
-    '#mp-cz.nt .nm{color:#F3EEE4;text-shadow:0 0 8px rgba(10,20,46,.9),0 0 16px rgba(10,20,46,.8)}#mp-cz.nt .nb{color:#DCD5C7;text-shadow:0 0 6px rgba(10,20,46,.95)}#mp-cz.nt .nb:hover{color:#F2D79A}' +
+    '#mp-cz.nt .nm{color:#F3EEE4;text-shadow:0 0 6px rgba(36,26,16,.8),0 0 12px rgba(36,26,16,.5)}#mp-cz.nt .nb{color:#EDE6D8;text-shadow:0 0 3px rgba(36,26,16,.75)}#mp-cz.nt .nb:hover{color:#F2D79A}' +
+    '#mp-cz.nt.mv .gz,#mp-cz.nt.mv .vl,#mp-cz.nt.mv .sc{text-shadow:0 0 3px rgba(36,26,16,.7),0 0 1px rgba(36,26,16,.6)}' +
     '#mp-cz.nt .gz.s,#mp-cz.nt .gz.o{color:rgba(220,213,199,.8)}#mp-cz.nt .gz.m,#mp-cz.nt .gz.d{color:rgba(220,213,199,.62)}#mp-cz.nt .sc{color:#CFC8BA}#mp-cz.nt .sc i{border-color:#CFC8BA}' +
     '#mp-czb{position:absolute;right:0;bottom:50px;z-index:6;display:flex;align-items:center;gap:9px;height:38px;padding:0 18px 0 14px;border-radius:19px;border:1px solid rgba(38,34,30,.18);background:rgba(246,243,236,.66);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);box-shadow:0 6px 18px rgba(38,34,30,.1),inset 0 1px 0 rgba(255,255,255,.65);font:500 10px/1 Outfit,"Noto Serif SC",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#26221E;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s linear .4s,background .3s}' +
     '#mp-czb.v{opacity:1;visibility:visible;transition:opacity .4s ease,background .3s}#mp-czb:hover{background:rgba(246,243,236,.94)}#mp-czb .i{display:flex}' +
@@ -1814,6 +1811,8 @@
     '#mp-ai .vg.r img{mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 50%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 50%,transparent 100%)}' +
     '#mp-ai .vg.c .in::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;box-shadow:inset 0 0 0 1px #8A682C,0 0 0 2.5px rgba(244,239,230,.92);background:radial-gradient(circle,#8A682C 0 1.5px,transparent 2px)}' +
     '#mp-ai .vg.c img{-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 58%,transparent 100%)}' +
+    '#mp-ai .vg.o .in{aspect-ratio:auto;width:100%}#mp-ai .vg.o img{object-position:0 50%;filter:drop-shadow(0 8px 10px rgba(38,34,30,.2))}' +
+    '#mp-ai .vg.o.cad img{inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);filter:none}' +
     '#mp-ich{display:flex;align-items:flex-end;flex-wrap:wrap;gap:12px 16px;margin:14px 0 0;max-width:420px}' +
     '#mp-ich .t{flex:0 0 100%;font:500 9px/1 Outfit,"Noto Serif SC",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#9A8F82}' +
     '#mp-ich button{appearance:none;background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;gap:7px;align-items:flex-start;font:500 8.5px/1 Outfit,"Noto Serif SC",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#7A7066}' +
@@ -2162,7 +2161,7 @@
   var MSTY = {
     /* 293 · l'ocre et le bleu : un lavis d'ocre qui se fonce sur les montagnes et pâlit dans les plaines, face à une mer gris bleu, comme une estampe tirée en deux couleurs */
     /* 177 avec 293 : la nuit tombée sur le lieu, le relief au clair de lune, bleu nuit */
-    ocreN: { sea: '#101A2E', shA: .6, shC: '#1E2C4A', land: '#3E4C6B', elev: .55, elevC: '#2A3550', rS: .95, rH: .9, hTint: '#A9BBDD', cast: 'rgba(0,0,0,.35)', castB: 6, castX: 1.6, castY: 2.2, coast: 'rgba(214,200,160,.55)', coastW: .65, wl2: .42, wlC: '#6A80A8', wlW: .5, shelfC: '#6A80A8', shelfA: .5, riv: 'rgba(150,172,210,.55)', rivW: .6, rivMax: 7, gratC: '#93A4C6', gratA: .16, grain: .1 },
+    ocreN: { sea: '#46596A', shA: .7, shC: '#647889', land: '#8C7656', elev: .85, elevC: '#5E3C1E', rS: .9, rH: .4, hTint: '#EAD7AE', cast: 'rgba(12,10,8,.42)', castB: 5, castX: 1.6, castY: 2.2, coast: 'rgba(238,218,176,.62)', coastW: .7, wl2: .46, wlC: '#A6BAC8', wlW: .55, shelfC: '#A6BAC8', shelfA: .55, riv: 'rgba(176,200,218,.62)', rivW: .62, rivMax: 7, gratC: '#E8DCC2', gratA: .14, grain: .1 },   /* 21 décembre : la nuit garde la carte du jour, ocre et bleue, sous la lune */
     ocre: { sea: '#AEBCC4', shA: .75, shC: '#CAD4D8', land: '#EEDDB8', elev: .9, elevC: '#A8692E', rS: .75, rH: .55, cast: 'rgba(60,52,44,.22)', castB: 5, castX: 1.6, castY: 2.2, coast: 'rgba(84,62,40,.72)', coastW: .7, wl2: .5, wlC: '#5F7584', wlW: .55, shelfC: '#5F7584', shelfA: .6, riv: 'rgba(72,98,120,.6)', rivW: .62, rivMax: 7, gratC: '#4E463E', gratA: .2, grain: .12 },
     /* le plâtre de sa référence, net : blanc sur blanc, lumière rasante du nord-ouest */
     platre: { sea: '#DBD3C6', shA: .9, shC: '#EAE4DA', land: '#F2EDE5', rS: 1, rH: 1, cast: 'rgba(58,44,30,.42)', castB: 8, castX: 3, castY: 4, hi: 'rgba(255,255,255,1)', lo: 'rgba(80,64,46,.5)', bev: 1.2, bevW: 1.5, bevB: 2.6, riv: 'rgba(120,104,84,.34)', rivW: .85, rivMax: 6, grain: .1 },
