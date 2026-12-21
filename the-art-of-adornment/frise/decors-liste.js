@@ -3,8 +3,8 @@
    Chaque décor commence par un terrain (le titre de l'époque reste dégagé), puis alterne portiques et terrains. */
 (function () {
   function P(f, r, w, b) { return ['p-' + f, 0, w || 1.95, b || .93, r ? 1 : 0, 0, 1]; }      // un portique d'arbres, en frise, qu'on voit venir de loin
-  function G(f, r, w, b) { return ['p-' + f, 0, w || 1.95, b || .95, r ? 1 : 0, -1, 1]; }     // une voûte, un rideau : sort de l'air quand son bord haut a quitté l'écran
-  function F(f, r, w, b) { w = w || 2.3; return ['p-' + f, 0, w, b || .95, r ? 1 : 0, 1.8 / w, 0, 1.65, 1]; }  // un rideau d'arbres : sort de l'air quand il déborde l'écran, puis s'envole dans les cintres
+  function G(f, r, w, b) { return ['p-' + f, 0, w || 2.4, b || .95, r ? 1 : 0, -1, 1]; }      // une voûte, un rideau : sort de l'air quand les bords de sa feuille ont quitté l'écran
+  function F(f, r, w, b) { w = w || 2.3; return ['p-' + f, 0, w, b || .95, r ? 1 : 0, 1.8 / w, 0, 1.65, 1]; }  // un rideau d'arbres : sort de l'air quand il déborde l'écran, puis descend dans les dessous
   function W(f, r, w, b) { w = w || 2.3; return ['p-' + f, 0, w, b || .95, r ? 1 : 0, 1.8 / w, 1]; }             // un grand portique d'arbres : sort de l'air quand il déborde l'écran, on passe dessous
   function E(f, x, w, b, r) { return ['p-' + f, x, w, b || .9, r ? 1 : 0]; }                  // une pièce posée (châssis de côté, terrain, fabrique)
   function T(f, x, w, b, r) { return ['p-' + f, x, w, b || .9, r ? 1 : 0, 0, 1]; }            // un terrain en frise (mer, balustrade, pont)
@@ -41,14 +41,14 @@
     4: [
       { n: 'Le rideau', pl: [[T(359280, 0, 1.4)], [G(387324)], [E(359278, .25, .6)], [G(387324, 1)]] },
       { n: 'Le lambrequin', pl: [[T(359294, 0, 1.2)], LAM, [E(359091, .3, .42)], LAM] },
-      { n: 'Le dais', pl: [[T(359294, 0, 1.2)], [['p-358954', 0, 1.95, .42, 0, -1, 1]], [E(359091, -.3, .42)], [G(387324)]] },
+      { n: 'Le dais', pl: [[T(359294, 0, 1.2)], [['p-358954', 0, 2.4, .42, 0, -1, 1]], [E(359091, -.3, .42)], [G(387324)]] },
       { n: 'La terrasse', pl: [[T(359280, 0, 1.4)], [P(387312)], [E(359278, 0, .6)], [P(387312, 1)]] },
       { n: 'Le bassin', pl: [[E(359278, 0, .7)], [['p-387289', 0, 1.9, .4, 0, 0, 0]], [T(359294, 0, 1.2)], [['p-387289', 0, 1.9, .4, 1, 0, 0]]] }
     ],
     5: [
       { n: 'Le bosquet', pl: [[E(387356, -.3, .42)], [P(387312)], [E(359091, .3, .42)], [P(387312, 1)]] },
       { n: 'La rocaille', pl: [[E(359091, -.28, .42)], [['p-387288', 0, 1.95, .95, 0, 0, 0]], [E(359278, .25, .6)], [['p-387288', 0, 1.95, .95, 1, 0, 0]]] },
-      { n: 'La treille', pl: [[E(359278, 0, .6)], [['p-387320', 0, 1.9, .62, 0, -1, 1]], [T(359294, 0, 1.2)], [['p-387320', 0, 1.9, .62, 1, -1, 1]]] },
+      { n: 'La treille', pl: [[E(359278, 0, .6)], [['p-387320', 0, 2.4, .62, 0, -1, 1]], [T(359294, 0, 1.2)], [['p-387320', 0, 2.4, .62, 1, -1, 1]]] },
       { n: 'Le naufrage', pl: [[E(359049, .1, 1.0)], [P(387314)], [E(387356, -.3, .42)], [P(387314, 1)]] },
       { n: 'Le parc', pl: [[E(359091, -.3, .42)], [E(387301, .22, 1.6, .93)], [T(359294, 0, 1.2)], [E(387301, -.22, 1.6, .93, 1)]] }
     ]

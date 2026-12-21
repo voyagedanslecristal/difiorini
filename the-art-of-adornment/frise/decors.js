@@ -11,9 +11,9 @@
   var PICK = (/[?&]dc=([a-e]+)/.exec(Q) || [0, ''])[1];
   var KAP = .12, VY = .5, FAR = .2, NET = 1, GR = 1.3;   // GR : les pièces sont posées un peu plus grandes que nature, pour rester nettes en nous dépassant              // perspective, ligne d'horizon, taille où une pièce apparaît, taille où elle a toutes ses couleurs
   // Une pièce : [fichier, x, l, b, r] · x : écart à l'axe (en hauteurs de scène, pièce arrivée devant nous) · l : largeur (idem)
-  // b : bas de la pièce (part de la hauteur) · r : 1 = retournée · f : taille où elle sort de l'air (-1 : quand son bord haut
-  // a quitté l'écran, pour les voûtes et les rideaux) · t : 1 = en frise, prolongée de chaque côté par son reflet
-  // · m : taille où elle nous a dépassés (3,2 par défaut) · o : 1 = rideau d'arbres, qui s'envole dans les cintres quand on l'atteint. Un plan = plusieurs pièces à la même profondeur.
+  // b : bas de la pièce (part de la hauteur) · r : 1 = retournée · f : taille où elle sort de l'air (-1 : quand les bords
+  // de sa feuille ont quitté l'écran, pour les voûtes et les rideaux) · t : 1 = en frise, prolongée de chaque côté par son reflet
+  // · m : taille où elle nous a dépassés (3,2 par défaut) · o : 1 = rideau d'arbres, qui descend dans les dessous quand on l'atteint. Un plan = plusieurs pièces à la même profondeur.
   // Un décor : n (nom), pl (ses plans, qui se suivent en profondeur et recommencent).
   var DEC = window.__DECORS || {};
   function cla(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
@@ -70,9 +70,9 @@
     }
     box.appendChild(d); q.el = d; q.hh = -1;
   }
-  function loin(q) {                                       // taille où la pièce sort de l'air ; -1 : quand son bord haut a quitté l'écran
+  function loin(q) {                                       // taille où la pièce sort de l'air ; -1 : quand les bords de sa feuille ont quitté l'écran
     var c = q.c, o = IM[c[0]];
-    return c[5] > 0 ? c[5] : c[5] < 0 ? Math.min(.7, Math.max(FAR, (c[3] + .02) / (c[2] * o.h / o.w))) : FAR;
+    return c[5] > 0 ? c[5] : c[5] < 0 ? Math.min(.9, Math.max(FAR, 1.8 / c[2], (c[3] + .02) / (c[2] * o.h / o.w))) : FAR;
   }
   function couvre(q, R, W, H) {                            // la pièce passe-t-elle, sombre, derrière ce titre ?
     var o = IM[q.c[0]]; if (!o.a || !R) return 0;
@@ -117,7 +117,7 @@
         q.X = W / 2 + c[1] * H * s - q.Wp / 2; q.Y = (VY + (c[3] - VY) * s) * H - q.Hp;
         if (s > 1.12 && !(c[1] === 0 && c[2] >= 1.9 && c[3] >= .93))     // une fois dépassés, les terrains descendent dans les dessous,
           q.Y += (c[3] < .7 ? -1.2 : 1.2) * H * (s - 1.12) * (s - 1.12);  // les pièces suspendues montent dans les cintres ; les portiques, on les traverse
-        if (c[8] && s > 1.05) q.Y -= 3 * H * Math.pow(s - 1.05, 1.5);       // un rideau d'arbres s'envole dans les cintres quand on l'atteint
+        if (c[8] && s > 1.05) q.Y += 3 * H * Math.pow(s - 1.05, 1.5);       // un rideau d'arbres descend dans les dessous quand on l'atteint
         show = q.X - t3 * q.Wp < W && q.X + q.Wp * (1 + t3) > 0 && q.Y < H && q.Y + q.Hp > 0;
       }
       if (!show) { if (q.on) { q.el.style.visibility = 'hidden'; q.on = 0; } return; }
