@@ -731,7 +731,7 @@
     return { A: A, B: Bn, Z: Z, Z4: Z4, mw: mw, mh: mh, B1: B1, C1: C1, mc: mc, mg: mg, id: mg.createImageData(mc.width, mc.height) };
   }
   function mains(c) {
-    var G = null, cn = q1('.bz-pm', c.w), mur = q1('.bz-mur', c.w), ti = q1('.bz-t', c.w), qu = q1('.bz-q', c.w), bas = q1('.bz-bas', c.w), ca = q1('.bz-ca', c.w), der = -1, im = new Image(), pret = 0, M = BZ; polices(c);
+    var G = null, cn = q1('.bz-pm', c.w), mur = q1('.bz-mur', c.w), ti = q1('.bz-t', c.w), qu = q1('.bz-q', c.w), bas = q1('.bz-bas', c.w), ca = q1('.bz-ca', c.w), haut = null, der = -1, im = new Image(), pret = 0, M = BZ; polices(c);
     im.decoding = 'async'; im.onload = function () { pret = 1; der = -1; };
     im.src = c.base + (document.documentElement.clientWidth * (window.devicePixelRatio || 1) > 1500 ? 'mains.webp' : 'mains-m.webp');
     function plan() {
@@ -741,16 +741,24 @@
       var fz = tel ? Math.min(W * .19, W * .88 / mw * 100) : Math.min(V * .21, W * .9 / mw * 100), ht = tel ? fz * 1.98 : fz;
       ti.style.fontSize = fz.toFixed(1) + 'px';
       /* la paroi : plus large que l'écran, pour que les mains soient presque grandeur nature et qu'elle glisse quand on défile */
-      var yM = Math.round(ht * (tel ? .8 : .54)), Hi = tel ? V * (M === 't' ? .56 : .68) : W * 1.25 * 1560 / 3840, Hm = Math.round(tel ? V * (M === 't' ? .52 : .62) : Math.min(V * (M === 's' ? .69 : .73), Hi * (M === 's' ? .85 : .9))), Wi = Hi * 3840 / 1560, H = yM + Hm;
+      /* sur un téléphone, la phrase quitte la roche (r, t) : elle se lit sur le lin, entre le titre et la paroi */
+      var fq = tel ? Math.max(16, W * .047) : Math.max(19, Math.min(30, W * .0212)), hq = 0;
+      if (M !== 's') {
+        if (tel) { if (!haut) { haut = document.createElement('div'); haut.className = 'bz-bas'; c.st.appendChild(haut); } if (qu.parentNode !== haut) haut.appendChild(qu); }
+        else if (haut && qu.parentNode === haut) mur.appendChild(qu);
+        if (haut) haut.style.display = tel ? '' : 'none';
+      }
+      qu.style.fontSize = fq.toFixed(1) + 'px'; qu.style.maxWidth = (tel ? W * .86 : fq * 21).toFixed(0) + 'px';
+      if (tel && M !== 's') { haut.style.top = (ht + fq * .3).toFixed(0) + 'px'; hq = qu.offsetHeight + fq * .3; }
+      var yM = Math.round(tel ? (M === 's' ? ht * .8 : ht + hq - fq * .5) : ht * .54), Hi = tel ? V * (M === 't' ? .56 : .68) : W * 1.25 * 1560 / 3840, Hm = Math.round(tel ? V * (M === 't' ? .52 : .62) : Math.min(V * (M === 's' ? .69 : .73), Hi * (M === 's' ? .85 : .9))), Wi = Hi * 3840 / 1560, H = yM + Hm;
       if (Hi < Hm) { Hi = Hm; Wi = Hi * 3840 / 1560; }
       c.st.style.height = H + 'px'; mur.style.top = yM + 'px'; mur.style.width = Wi.toFixed(1) + 'px'; mur.style.height = Hm + 'px';
       var e = Math.min(Math.min(2, window.devicePixelRatio || 1) * c.z, 3840 / Wi); cn.width = Math.round(Wi * e); cn.height = Math.round(Hm * e); cn.style.width = Wi.toFixed(1) + 'px'; cn.style.height = Hm + 'px';
       /* la phrase, à l'encre, sur la dalle nue de la paroi : elle voyage avec la roche */
-      var fq = tel ? Math.max(16, W * .047) : Math.max(19, Math.min(30, W * .0212)), qx = Wi * .372, qy = Hi * .205;
-      qu.style.fontSize = fq.toFixed(1) + 'px'; qu.style.maxWidth = (tel ? W * .86 : fq * 21).toFixed(0) + 'px';
+      var qx = Wi * .372, qy = Hi * .205;
       var oc = Math.max(0, Math.min(Wi - W, qx - W * (tel ? .5 : .31))), amp = Math.min(oc, Wi - W - oc) * .85;
       if (M === 's') { /* la phrase au pied de la paroi, dans les dernières gouttelettes */ bas.style.top = (yM + Hm - fq * 1.05).toFixed(0) + 'px'; H = Math.round(yM + Hm - fq * 1.05 + bas.offsetHeight + 4); c.st.style.height = H + 'px'; oc = (Wi - W) * .5; amp = (Wi - W) * .4; }
-      else { qu.style.left = qx.toFixed(1) + 'px'; qu.style.top = qy.toFixed(1) + 'px'; }
+      else if (!tel) { qu.style.left = qx.toFixed(1) + 'px'; qu.style.top = qy.toFixed(1) + 'px'; }
       /* le collier : plus long que l'écran, tendu devant la paroi */
       var h = tel ? W * .19 : M === 's' ? Math.min(V * .088, W * .055) : Math.min(V * .125, W * .08), sp = h * (M === 's' ? .9 : .84), yF = M === 's' ? yM + Hi * (tel ? .12 : .168) : yM + Hm * (tel ? .7 : .69), sag = M === 's' ? V * .012 : V * .06, n = 200, P = [], xa = W / 2 - W * 1.9, xb = W / 2 + W * 1.9;
       for (i = 0; i <= n; i++) { var x = xa + (xb - xa) * i / n, uu = (x - W / 2) / (W / 2); P.push([x, yF + sag * (1 - Math.min(1.6, uu * uu))]); }
