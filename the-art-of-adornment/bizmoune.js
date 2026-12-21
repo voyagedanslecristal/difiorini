@@ -9,10 +9,11 @@
    4 La phrase enfilée : les mots et les coquillages alternent sur le même fil. 5 Les lettres de nuit : le titre en très grand, le collier posé en travers. 6 à 8 L'ocre soufflée, qu'elle a retenue : le pigment soufflé autour du collier, comme sur une paroi, en guirlande basse et en trois écritures.
    Puis l'ocre en plein écran (?bz=a à d) : a la paroi (titre géant et collier en réserve dans l'ocre), d la phrase en réserve, b le souffle (l'ocre traverse l'écran au défilement et se dépose), c la voûte d'ocre (une arche de pigment où glisse le collier).
    Puis, cette direction lui plaisant, les mêmes plus ramassées et vivantes (?bz=e à h), avec une poussière d'ocre dans l'air qui dérive et s'écarte sous la souris : e la paroi sur une ligne, f le souffle qui écrit le titre, g la voûte basse, h l'horizon (la phrase en réserve sur deux lignes).
+   Puis, le texte en réserve dans l'ocre lui paraissant kitsch et l'ocre trop présente (?bz=i, j, k, m) : l'ocre n'est plus qu'un halo léger, le texte est à l'encre et bouge avec le défilement : i le grand titre lettre à lettre, j la phrase qui se lit en défilant, k la phrase qui glisse sur le fil, m la phrase sur la voûte.
    Styles : bizmoune.css. Le clic garde l'entrée dans l'essai de la une. */
 (function () {
   'use strict';
-  var BZ = (location.search.match(/[?&]bz=([1-8a-h])/) || [])[1]; if (!BZ) return;
+  var BZ = (location.search.match(/[?&]bz=([1-8a-km])/) || [])[1]; if (!BZ) return;
   var B = window.TAOA; if (!B || !B.host || !window.MutationObserver) return;
   var host = B.host, calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var TX = {
@@ -68,6 +69,9 @@
     var air0 = '<canvas class="bz-air"></canvas>';
     if (BZ === 'e' || BZ === 'f') w.innerHTML = toile0 + air0 + '<div class="bz-h">' + qu + ey + '</div></div>';
     if (BZ === 'h') w.innerHTML = toile0 + air0 + '<div class="bz-h">' + ti + ey + '</div></div>';
+    if (BZ === 'i') w.innerHTML = toile0 + air0 + '<div class="bz-h">' + ey + '<h2 class="bz-gt">' + ((d.t[0] || '') + ' ' + (d.t[1] || '')).split(' ').map(function (m) { return '<span>' + m.split('').map(function (x) { return '<i>' + esc(x) + '</i>'; }).join('') + '</span>'; }).join(' ') + '</h2></div><div class="bz-pd">' + qu + '</div></div>';
+    if (BZ === 'j') w.innerHTML = toile0 + air0 + '<div class="bz-h">' + ti + '<p class="bz-q">' + d.q.split(' ').map(function (m) { return '<b>' + esc(m) + '</b>'; }).join(' ') + '</p></div><div class="bz-pd">' + ey + '</div></div>';
+    if (BZ === 'k' || BZ === 'm') w.innerHTML = toile0 + air0 + '<div class="bz-h">' + ey + ti + '</div></div>';
     if (BZ === 'g') w.innerHTML = toile0 + air0 + '<div class="bz-h">' + ey + ti + qu + '</div></div>';
     w.insertAdjacentHTML('beforeend', '<p class="bz-cr">' + esc(u.cr) + '</p>');
     phr.appendChild(w); phr.classList.add('bz-on');
@@ -78,7 +82,7 @@
     var E = PP.map(function (p, i) { var im = document.createElement('img'); im.src = base + 'p' + (i < 10 ? '0' : '') + i + '.webp'; im.alt = ''; im.draggable = false; im.decoding = 'async'; pp.appendChild(im); return im; });
     var r = alea(23), J = PP.map(function () { return [r(), r(), r()]; });
     cur = { w: w, st: st, pp: pp, E: E, J: J, u: u, d: d, th: q1('.bz-fl path', w), fd: q1('.bz-fd', w), z: 1, W: 0, V: 0 };
-    ({ a: paroi, b: souffle, c: voute, d: paroi, e: ocre2, f: ocre2, g: voute, h: ocre2 }[BZ] || [bouche, rang, descente, enfilee, lettres, ocre, ocre, ocre][BZ - 1])(cur);
+    ({ a: paroi, b: souffle, c: voute, d: paroi, e: ocre2, f: ocre2, g: voute, h: ocre2, i: scene, j: scene, k: scene, m: scene }[BZ] || [bouche, rang, descente, enfilee, lettres, ocre, ocre, ocre][BZ - 1])(cur);
     if (!raf) boucle();
   }
 
@@ -420,7 +424,7 @@
   /* ——— e, f, g, h : l'ocre en plein écran, resserrée et vivante ——— */
   /* la poussière dans l'air : quelques grains plus gros, devant la paroi, qui dérivent, suivent le défilement et s'écartent au passage de la souris, comme sous un souffle */
   function air(c, H, yo) {
-    var cn = q1('.bz-air', c.w), g = toile(c, cn, H), W = c.W, tel = W < 700, n = tel ? 260 : 820, r = alea(131), A = [], i, mx = -9999, my = -9999;
+    var cn = q1('.bz-air', c.w), g = toile(c, cn, H), W = c.W, tel = W < 700, n = Math.round((tel ? 260 : 820) * ('ijkm'.indexOf(BZ) >= 0 ? .4 : 1)), r = alea(131), A = [], i, mx = -9999, my = -9999;
     for (i = 0; i < n; i++) A.push({ x: r() * W, y: Math.pow(r(), .8) * (yo + c.V * .06), z: .3 + r() * .7, s: .7 + Math.pow(r(), 2) * 2.3, c: OC[Math.floor(r() * OC.length)], p: r() * 6.3, ox: 0, oy: 0 });
     if (!c.airOn) { c.airOn = 1; c.st.addEventListener('mousemove', function (e) { var b = c.st.getBoundingClientRect(); c.mx = (e.clientX - b.left) / c.z; c.my = (e.clientY - b.top) / c.z; }); c.st.addEventListener('mouseleave', function () { c.mx = c.my = -9999; }); c.mx = c.my = -9999; }
     return function (t, top) {
@@ -473,6 +477,59 @@
         for (i = 0; i < N; i++) c.E[i].style.opacity = ease((k * 1.3 - i / N * .5) / .3).toFixed(3); c.th.style.opacity = ease((k - .2) / .4).toFixed(3); pied.style.opacity = ease((k - .6) / .3).toFixed(3);
       } else c.w.style.setProperty('--k', ease((V - top) / (V * .75)).toFixed(3));
       G.air(t, top); balance(c, G.S, G.h, t);
+    };
+  }
+
+  /* ——— i, j, k, m : l'ocre discrète, le texte à l'encre, en mouvement ——— */
+  /* un halo léger de pigment le long d'une courbe ; cote : 1 dessous, −1 dessus, 0 des deux côtés (surtout dessous) */
+  function halo(g, r, P, W, H, res, sp, n, cote, haut) {
+    var m = P.length - 1;
+    for (var i = 0; i < n; i++) {
+      var j = Math.floor(r() * m), fr = r(), a = P[j], b = P[j + 1], tx = b[0] - a[0], ty = b[1] - a[1], tl = Math.sqrt(tx * tx + ty * ty) || 1, typ = r(), s = cote || (r() < .78 ? 1 : -1);
+      var d = s > 0 ? res + Math.abs(gauss(r)) * sp * (typ < .45 ? .32 : typ < .93 ? 1 : 2.6) : -((haut || res) + Math.abs(gauss(r)) * sp * (typ < .6 ? .2 : .6));
+      var x = a[0] + tx * fr - ty / tl * d + gauss(r) * sp * .14, y = a[1] + ty * fr + tx / tl * d + gauss(r) * sp * .14; if (y < 0 || y > H) continue;
+      grain(g, r, x, y, (.14 + r() * .36) * Math.min(1, y / (H * .06)) * Math.min(1, (H - y) / (H * .1)) * Math.min(1, Math.min(x + W * .02, W * 1.02 - x) / (W * .07)));
+    }
+  }
+  function scene(c) {
+    var G = null, cn = q1('canvas', c.w), hd = q1('.bz-h', c.w), pd = q1('.bz-pd', c.w), fl = q1('.bz-fl', c.w), M = BZ, mots = $('.bz-q b', c.w), lett = $('.bz-gt i', c.w); polices(c);
+    function chemin(Q, fq, cls) { var o = q1('.bz-qc', fl); if (o) o.remove(); o = q1('defs', fl); if (o) o.remove(); fl.insertAdjacentHTML('afterbegin', '<defs><path id="bzq" d="' + pl(Q) + '"/></defs>'); fl.insertAdjacentHTML('beforeend', '<text class="bz-qc" font-size="' + fq.toFixed(1) + '"><textPath href="#bzq" startOffset="50%" text-anchor="middle">' + esc(c.d.q) + '</textPath></text>'); return q1('.bz-qc textPath', fl); }
+    function plan() {
+      var W = c.W, V = c.V, tel = W < 700, r = alea(77), i, H, C, h, g, P, tp = null, len = 0;
+      c.w.style.setProperty('--b', (V / 100).toFixed(2) + 'px'); c.w.style.setProperty('--w', (W / 100).toFixed(2) + 'px');
+      if (M === 'i' || M === 'j') {
+        var y1 = V * .06 + hd.offsetHeight, dep = V * (tel ? .08 : .12), y0 = y1 + V * (M === 'i' ? .03 : .035); C = guirlande(W * (tel ? .03 : .05), W * (tel ? .97 : .95), y0, dep, 2.15, 200); h = Math.min(C.len / (N + 2) / .6, V * .115);
+        var yo = y0 + dep + h * 1.22; pd.style.top = (yo + V * .045).toFixed(0) + 'px'; H = Math.round(yo + V * .045 + pd.offsetHeight + V * .03); c.st.style.height = H + 'px'; hd.style.top = (V * .06).toFixed(0) + 'px';
+        g = toile(c, cn, H); halo(g, r, C.P, W, H, h * .6, Math.max(V * .05, W * .022), tel ? 9000 : 24000, 0, h * .55);
+        P = C.P; c.th.setAttribute('d', 'M' + (P[0][0] - W * .08).toFixed(1) + ' ' + (P[0][1] - V * .1).toFixed(1) + 'L' + pl(P).slice(1) + 'L' + (P[200][0] + W * .08).toFixed(1) + ' ' + (P[200][1] - V * .1).toFixed(1));
+        G = { S: places(C), h: h, H: H, air: air(c, H, yo) };
+      } else if (M === 'k') {
+        H = Math.round(V * (tel ? .76 : .72)); c.st.style.height = H + 'px'; C = guirlande(W * (tel ? .03 : .09), W * (tel ? .97 : .91), H * .06, H * .62, 2.3, 200); h = Math.min(C.len / (N + 3) / .6, H * .15); P = C.P;
+        g = toile(c, cn, H); halo(g, r, P, W, H, h * .62, Math.max(H * .07, W * .03), tel ? 9000 : 26000, 1);
+        var fq = Math.min(W * (tel ? .046 : .0245), 32), off = h * .52 + fq * .3, Q = []; for (i = 6; i <= 194; i++) { var p0 = P[i - 1], p1 = P[i + 1], ux = p1[0] - p0[0], uy = p1[1] - p0[1], ul = Math.sqrt(ux * ux + uy * uy) || 1; Q.push([P[i][0] + uy / ul * off, P[i][1] - ux / ul * off]); }
+        tp = chemin(Q, fq); c.th.setAttribute('d', 'M' + P[0][0].toFixed(1) + ' -40L' + pl(P).slice(1) + 'L' + P[200][0].toFixed(1) + ' -40');
+        hd.style.top = (H * (tel ? .2 : .14)).toFixed(0) + 'px'; hd.style.width = (W * (tel ? .7 : .6)).toFixed(0) + 'px';
+        G = { S: places(C), h: h, H: H, air: air(c, H, H * .8), tp: tp };
+      } else {
+        H = Math.round(V * (tel ? .72 : .66)); c.st.style.height = H + 'px'; var R = W * (tel ? 1.3 : .95), cx = W / 2, ty = H * .2, cy = ty + R, A = Math.asin(Math.min(1, (W / 2 + 60) / R)); h = Math.min(2 * Math.PI * R / N * .7, H * .17);
+        var fm = Math.min(W * (tel ? .05 : .027), 36), Rt = R + h * .46 + fm * .3; P = []; var Q2 = []; for (i = 0; i <= 120; i++) { var a = -A + 2 * A * i / 120; P.push([cx + R * Math.sin(a), cy - R * Math.cos(a)]); Q2.push([cx + Rt * Math.sin(a), cy - Rt * Math.cos(a)]); }
+        g = toile(c, cn, H); halo(g, r, Q2, W, H, 0, H * .08, tel ? 8000 : 22000, -1, fm * 1.5);
+        tp = chemin(Q2, fm); c.th.setAttribute('d', pl(P)); hd.style.top = (ty + h * 1.25 + H * .07).toFixed(0) + 'px'; hd.style.width = (W * (tel ? .84 : .7)).toFixed(0) + 'px';
+        G = { R: R, cx: cx, cy: cy, h: h, A: A, H: H, air: air(c, H, H * .45), tp: tp, len: 2 * A * Rt };
+      }
+      fl.setAttribute('viewBox', '0 0 ' + W.toFixed(0) + ' ' + H);
+    }
+    c.f = function (t) {
+      if (cadre(c) || !G) plan();
+      var V = c.V, top = c.st.getBoundingClientRect().top / c.z, k = ease((V - top) / (V * .75)), i; c.w.style.setProperty('--k', k.toFixed(3)); G.air(t, top);
+      if (M === 'm') {
+        var pas = G.h * .88 / G.R, rot = (V - top) / V * .5 - .3 + (calme ? 0 : t / 110000);
+        for (i = 0; i < N; i++) { var th = (i - (N - 1) / 2) * pas + rot; if (Math.abs(th) > G.A + .15) { c.E[i].style.opacity = 0; continue; } var X = G.cx + G.R * Math.sin(th), Y = G.cy - G.R * Math.cos(th), hh = G.h * PP[i][1] / 480, p = pendu(i, X, Y, hh, (calme ? 0 : Math.sin(t / 1700 + i * .9) * 2.2) + th * 20); pose(c.E[i], p[0], p[1], hh, p[2], 1, i % 2 ? 3 : 2); c.E[i].style.opacity = 1; }
+        G.tp.setAttribute('startOffset', (50 + rot * G.R / G.len * 100 * .3).toFixed(2) + '%');
+      } else balance(c, G.S, G.h, t);
+      if (M === 'k') { var kk = cl((V - top) / (V * .9)); G.tp.setAttribute('startOffset', (50 + (1 - ease(kk)) * 22).toFixed(2) + '%'); G.tp.parentNode.style.opacity = ease((kk - .25) / .4).toFixed(3); }
+      if (M === 'j') { var pr = (V * .92 - top) / (V * .5) * mots.length; for (i = 0; i < mots.length; i++) mots[i].style.opacity = (.13 + .87 * cl(pr - i)).toFixed(3); }
+      if (M === 'i') { var pl2 = (V * .95 - top) / (V * .45) * lett.length; for (i = 0; i < lett.length; i++) { var e = ease((pl2 - i) / 6); lett[i].style.opacity = e.toFixed(3); lett[i].style.transform = 'translateY(' + ((1 - e) * 26).toFixed(1) + '%)'; } hd.style.transform = 'translate(-50%,' + ((1 - cl((V - top) / V)) * V * .07).toFixed(1) + 'px)'; }
     };
   }
 
