@@ -1798,66 +1798,86 @@ body[data-xe=satin] .col[aria-pressed] .bk .rs li{padding-top:7px!important;padd
 </style>
 <!-- Publication (21 décembre 2026) : posé dans <head> pour que rien n'apparaisse un instant à l'ouverture.
      Les panneaux d'essais restent cachés aux visiteurs (?essais=1 pour les revoir) ; les anciens objets ne s'affichent plus avant les sept bijoux.
-     ?nav=1 à 6 : propositions de barre de menu propre à Research (aucune par défaut). -->
-<script>(function(){var q=location.search,H=document.documentElement;if(/[?&]essais=1/.test(q))H.classList.add('essais');if(!/[?&]objets=4/.test(q))H.classList.add('sept7');var n=q.match(/[?&]nav=(\d)/);if(n)H.setAttribute('data-nav',n[1]);})();</script>
+     ?nav=a à d : propositions de barre de menu propre à Research (aucune par défaut). -->
+<script>(function(){var q=location.search,H=document.documentElement;if(/[?&]essais=1/.test(q))H.classList.add('essais');if(!/[?&]objets=4/.test(q))H.classList.add('sept7');var n=q.match(/[?&]nav=([a-d])/);if(n)H.setAttribute('data-nav',n[1]);})();</script>
 <style>
 html:not(.essais) #vb,html:not(.essais) #vr,html:not(.essais) #ex{display:none!important}
 html.sept7 .hero .tw8,html.sept7 .hero .cg8,html.sept7 .hero .fig,html.sept7 .hero .xo,html.sept7 .hero .rf,html.sept7 .hero .rfo,html.sept7 .hero .au8,html.sept7 .hero .dc8:not(.s7d),html.sept7 .hero .lzw,html.sept7 .hero .dlb,html.sept7 .hero .hd{display:none!important}
 
-/* 1 · Page de garde : le papier K continue sous le menu, encre sépia, un filet fin */
-html[data-nav="1"] .sb{background:#ece4d3 url(img/ph_ivm.webp) center/cover;border-bottom:1px solid rgba(60,48,34,.28)}
-html[data-nav="1"] .sb .st{border-bottom-color:rgba(60,48,34,.14);color:#8a7c68}
-html[data-nav="1"] .sb .st b,html[data-nav="1"] .sb .lg{color:#2a241d}
-html[data-nav="1"] .sb .nv{color:#6d6152}
-html[data-nav="1"] .sb .nv b{color:#2a241d}
-html[data-nav="1"] .sb .lg small{color:#8a7c68}
+/* hauteur du menu, pour les propositions qui la changent */
+html[data-nav]{--nh:92px}
+html[data-nav] body{padding-top:var(--nh)!important}
+html[data-nav] .stage{height:calc(100vh - var(--nh))!important}
+html[data-nav] #ld,html[data-nav] #gr,html[data-nav] #rp,html[data-nav] #se{top:var(--nh)!important}
 
-/* 2 · Du papier aux volets : ivoire à gauche, le ton des volets à droite */
-html[data-nav="2"] .sb{background:linear-gradient(90deg,#e9e1cf 0%,#e4dac6 46%,#9d9282 62%,#5d5448 100%);border-bottom:0}
-html[data-nav="2"] .sb::after{content:"";position:absolute;inset:0;background:url(img/ph_ivm.webp) center/cover;mix-blend-mode:multiply;opacity:.55;pointer-events:none}
-html[data-nav="2"] .sb>*{position:relative;z-index:1}
-html[data-nav="2"] .sb .st{border-bottom-color:rgba(60,48,34,.14);color:#7d705e}
-html[data-nav="2"] .sb .st span:last-child{color:#efe7d6}
-html[data-nav="2"] .sb .st b{color:#2a241d}
-html[data-nav="2"] .sb .nv{color:#6d6152}
-html[data-nav="2"] .sb .nv.r{color:#e2d9c6}
-html[data-nav="2"] .sb .nv.r b{color:#fbf5e8}
-html[data-nav="2"] .sb .lg{color:#2a241d}
-html[data-nav="2"] .sb .lg small{color:#6d6152}
+/* a · Le fil : une seule ligne, dans la langue du pied de page (petites capitales Garamond, points médians, filet fin) */
+html[data-nav="a"]{--nh:50px}
+html[data-nav="a"] .sb{height:50px;display:flex;align-items:center;gap:0;padding:0 24px;background:#EBE4D7 url(img/ph_ivm.webp) left top/775px auto;border-bottom:0;box-shadow:inset 0 -1px 0 rgba(60,52,42,.22)}
+html[data-nav="a"] .sb .st{display:contents}
+html[data-nav="a"] .sb .st span{font:italic 400 13.5px/1 'EB Garamond',Georgia,serif;color:#9a8f80;white-space:nowrap}
+html[data-nav="a"] .sb .st b{color:#3b393b;font-weight:400}
+html[data-nav="a"] .sb .st span:first-child{order:0;flex:0 0 220px;text-align:left}
+html[data-nav="a"] .sb .nv{order:1;flex:1 1 0;justify-content:flex-end;align-items:baseline;gap:0;font:400 14.5px/1 'EB Garamond',Georgia,serif;font-variant:small-caps;text-transform:none;letter-spacing:.09em;color:#7C7569}
+html[data-nav="a"] .sb .nv>*+*::before{content:"·";margin:0 .8em;color:#b3a899;font-style:normal}
+html[data-nav="a"] .sb .lg{order:2;padding:0 44px;font:italic 400 25px/1 'EB Garamond',Georgia,serif;letter-spacing:.2px;color:#3b393b}
+html[data-nav="a"] .sb .lg small{display:none}
+html[data-nav="a"] .sb .nv.r{order:3;justify-content:flex-start}
+html[data-nav="a"] .sb .nv b{font-weight:400;color:#3b393b;border-bottom:0;padding-bottom:0;font-style:italic;font-variant:normal;letter-spacing:.02em;font-size:16px}
+html[data-nav="a"] .sb .st span:last-child{order:4;flex:0 0 220px;text-align:right}
+html[data-nav="a"] .sb .nv>span:hover{color:#3b393b}
 
-/* 3 · La reliure : toile brune des dos de livres, lettres dorées, double filet d'or */
-html[data-nav="3"] .sb{background:#33261c url(img/ph_ivm.webp) center/cover;background-blend-mode:multiply;border-bottom:0;box-shadow:inset 0 -1px 0 #b8954f,inset 0 -4px 0 #33261c,inset 0 -5px 0 rgba(184,149,79,.7)}
-html[data-nav="3"] .sb .st{border-bottom-color:rgba(201,168,96,.18);color:#a88b5b}
-html[data-nav="3"] .sb .st b,html[data-nav="3"] .sb .lg{color:#e2c47f}
-html[data-nav="3"] .sb .nv{color:#b39867}
-html[data-nav="3"] .sb .nv b{color:#ecd08c}
-html[data-nav="3"] .sb .lg small{color:#a88b5b}
+/* b · Le dos : le menu devient un volet, à gauche, écrit de bas en haut comme les titres des collections */
+html[data-nav="b"]{--nh:0px;--nw:70px}
+html[data-nav="b"] body{padding-left:var(--nw)!important}
+html[data-nav="b"] #ld,html[data-nav="b"] #gr,html[data-nav="b"] #rp,html[data-nav="b"] #se,html[data-nav="b"] #fp{left:var(--nw)!important}
+html[data-nav="b"] #bar{margin-left:var(--nw)}
+html[data-nav="b"] .sb{left:0;right:auto;top:0;bottom:0;width:var(--nw);height:auto;display:flex;flex-direction:column-reverse;align-items:center;justify-content:flex-start;padding:2.6vh 0 2vh;
+  background:#5A5148 url(img/ph_ivm.webp) center/cover;background-blend-mode:multiply;border-bottom:0;box-shadow:inset -1px 0 0 rgba(20,16,12,.45)}
+html[data-nav="b"] .sb .lg,html[data-nav="b"] .sb .nv{writing-mode:vertical-rl;transform:rotate(180deg)}
+html[data-nav="b"] .sb .lg{order:0;padding:0;margin-bottom:0;font:italic 400 clamp(20px,3.2vh,30px)/1 'EB Garamond',Georgia,serif;letter-spacing:.3px;color:#F1EADB}
+html[data-nav="b"] .sb .lg small{display:none}
+html[data-nav="b"] .sb .nv{order:1;display:flex;flex-direction:row;gap:0;margin-bottom:3.4vh;font:400 clamp(10.5px,1.6vh,15px)/1 'EB Garamond',Georgia,serif;font-variant:small-caps;text-transform:none;letter-spacing:.06em;color:#CFC6B5}
+html[data-nav="b"] .sb .nv.r{order:2;margin-bottom:0}
+html[data-nav="b"] .sb .nv.r::before{content:"·";margin:.6em 0;color:#9c9282}
+html[data-nav="b"] .sb .nv>*+*::before{content:"·";margin:.6em 0;color:#9c9282;font-style:normal}
+html[data-nav="b"] .sb .nv b{font-weight:400;color:#FBF6EA;border-bottom:0;padding-bottom:0;font-style:italic;font-variant:normal;letter-spacing:.02em;font-size:1.15em}
+html[data-nav="b"] .sb .st{order:3;margin-top:auto;height:auto;display:flex;flex-direction:column;gap:1.4vh;align-items:center;border-bottom:0;font:italic 400 clamp(9.5px,1.35vh,12.5px)/1.5 'EB Garamond',Georgia,serif;color:#B5AB9B;white-space:normal;text-align:center;width:100%}
+html[data-nav="b"] .sb .st span{display:flex;flex-direction:column;width:60px;font-size:0;line-height:0}
+html[data-nav="b"] .sb .st span::before{display:block;font-size:clamp(9.5px,1.35vh,12.5px);line-height:1.5;white-space:pre}
+html[data-nav="b"] .sb .st span:first-child::before{content:"Français\A Italiano\A 中文"}
+html[data-nav="b"] .sb .st span:last-child::before{content:"LinkedIn\A Contact"}
+html[data-nav="b"] .sb .st b{order:-1;display:block;font-size:clamp(9.5px,1.35vh,12.5px);line-height:1.5}
+html[data-nav="b"] .sb .st b{color:#FBF6EA}
+html[data-nav="b"] .sb .nv>span:hover{color:#FBF6EA}
 
-/* 4 · Le lavis : papier ivoire, une tache d'aquarelle dorée qui déborde sous le nom */
-html[data-nav="4"] .sb{background:#ebe3d2 url(img/ph_ivm.webp) center/cover;border-bottom:0;overflow:visible}
-html[data-nav="4"] .sb::before{content:"";position:absolute;left:50%;top:-60px;width:620px;height:230px;translate:-50% 0;background:url(img/a2_or.webp) center/100% 100%;opacity:.5;filter:blur(2px);
-  -webkit-mask-image:radial-gradient(closest-side,#000 30%,transparent);mask-image:radial-gradient(closest-side,#000 30%,transparent);pointer-events:none}
-html[data-nav="4"] .sb::after{content:"";position:absolute;left:0;right:0;bottom:-26px;height:26px;background:linear-gradient(#ebe3d2,rgba(235,227,210,0));pointer-events:none}
-html[data-nav="4"] .sb>*{position:relative;z-index:1}
-html[data-nav="4"] .sb .st{border-bottom-color:rgba(60,48,34,.12);color:#8a7c68}
-html[data-nav="4"] .sb .st b,html[data-nav="4"] .sb .lg{color:#2a241d}
-html[data-nav="4"] .sb .nv{color:#6d6152}
-html[data-nav="4"] .sb .nv b{color:#2a241d}
-html[data-nav="4"] .sb .lg small{color:#7d6f5c}
+/* c · L'ex-libris : pas de bandeau ; le papier monte jusqu'en haut, le nom en grand Garamond, une touche d'aquarelle dorée sous Research */
+html[data-nav="c"]{--nh:84px}
+html[data-nav="c"] .sb{height:84px;grid-template-rows:24px 60px;padding:0 24px;background:#EBE4D7 url(img/ph_ivm.webp) left top/775px auto;border-bottom:0}
+html[data-nav="c"] .sb .st{height:24px;border-bottom:0;align-items:flex-end;font:italic 400 13px/1 'EB Garamond',Georgia,serif;color:#a0968a}
+html[data-nav="c"] .sb .st b{color:#3b393b}
+html[data-nav="c"] .sb .nv{gap:34px;font:italic 400 18px/1 'EB Garamond',Georgia,serif;text-transform:none;letter-spacing:.01em;color:#6f675d}
+html[data-nav="c"] .sb .nv b{position:relative;font-weight:400;color:#2C2622;border-bottom:0;padding-bottom:0;isolation:isolate}
+html[data-nav="c"] .sb .nv b::before{content:"";position:absolute;z-index:-1;left:-34px;right:-34px;top:-26px;bottom:-26px;background:url(img/a2_or.webp) center/100% 100%;opacity:.8;
+  -webkit-mask-image:radial-gradient(closest-side,#000 25%,transparent);mask-image:radial-gradient(closest-side,#000 25%,transparent)}
+html[data-nav="c"] .sb .lg{padding:0 40px;font:italic 400 40px/1 'EB Garamond',Georgia,serif;letter-spacing:0;color:#3b393b}
+html[data-nav="c"] .sb .lg small{margin-top:5px;font:400 6.5px/1.5 var(--of);letter-spacing:2.4px;color:#8f8578}
+html[data-nav="c"] .sb .nv>span:hover{color:#2C2622}
 
-/* 5 · Le titre courant : comme l'en-tête d'un livre imprimé, Garamond en petites capitales, filet double */
-html[data-nav="5"] .sb{background:#ede6d6 url(img/ph_ivm.webp) center/cover;border-bottom:0;box-shadow:inset 0 -1px 0 rgba(42,36,29,.55),inset 0 -4px 0 transparent,inset 0 -5px 0 rgba(42,36,29,.25)}
-html[data-nav="5"] .sb .st{border-bottom:0;color:#8a7c68}
-html[data-nav="5"] .sb .st b{color:#2a241d}
-html[data-nav="5"] .sb .nv{font:400 15px/1 'EB Garamond',Georgia,serif;font-variant:small-caps;text-transform:lowercase;letter-spacing:2.4px;color:#6d6152}
-html[data-nav="5"] .sb .nv b{font-weight:400;color:#2a241d;border-bottom:0;font-style:italic}
-html[data-nav="5"] .sb .lg{color:#2a241d}
-html[data-nav="5"] .sb .lg small{color:#8a7c68}
-
-/* 6 · La nuit dorée : le bleu nuit du site reste, mais un voile sépia des volets et un filet d'or le relient à la page */
-html[data-nav="6"] .sb{background:linear-gradient(180deg,#0A0D18 0%,#1d1a17 70%,#3a3128 100%);border-bottom:0;box-shadow:inset 0 -1px 0 rgba(201,168,96,.75)}
-html[data-nav="6"] .sb .lg{color:#efe3c4}
-html[data-nav="6"] .sb .nv b{color:#e2c47f}
+/* d · Le fil de nuit : la même ligne unique, dans le bleu nuit du site, avec un filet d'or */
+html[data-nav="d"]{--nh:50px}
+html[data-nav="d"] .sb{height:50px;display:flex;align-items:center;gap:0;padding:0 24px;background:#0A0D18;border-bottom:0;box-shadow:inset 0 -1px 0 rgba(201,168,96,.6)}
+html[data-nav="d"] .sb .st{display:contents}
+html[data-nav="d"] .sb .st span{font:italic 400 13.5px/1 'EB Garamond',Georgia,serif;color:#8a8275;white-space:nowrap}
+html[data-nav="d"] .sb .st b{color:#EEE8D8;font-weight:400}
+html[data-nav="d"] .sb .st span:first-child{order:0;flex:0 0 220px;text-align:left}
+html[data-nav="d"] .sb .nv{order:1;flex:1 1 0;justify-content:flex-end;align-items:baseline;gap:0;font:400 14.5px/1 'EB Garamond',Georgia,serif;font-variant:small-caps;text-transform:none;letter-spacing:.09em;color:#a39a8b}
+html[data-nav="d"] .sb .nv>*+*::before{content:"·";margin:0 .8em;color:#6f685d;font-style:normal}
+html[data-nav="d"] .sb .lg{order:2;padding:0 44px;font:italic 400 25px/1 'EB Garamond',Georgia,serif;letter-spacing:.2px;color:#EEE8D8}
+html[data-nav="d"] .sb .lg small{display:none}
+html[data-nav="d"] .sb .nv.r{order:3;justify-content:flex-start}
+html[data-nav="d"] .sb .nv b{font-weight:400;color:#E2C47F;border-bottom:0;padding-bottom:0;font-style:italic;font-variant:normal;letter-spacing:.02em;font-size:16px}
+html[data-nav="d"] .sb .st span:last-child{order:4;flex:0 0 220px;text-align:right}
+html[data-nav="d"] .sb .nv>span:hover{color:#EEE8D8}
 </style>
 </head>
 <body data-xpz="fivm" data-xau="oui" data-xac="oui" data-xaq="oui" data-xeb="oui" data-xcn="oui" data-xe="satin" data-mb="deb" data-mh="mo" data-mk="bas" data-ul="plu" data-ca="band" data-se="mont" data-vt="oui" data-bg="cha" data-in="mar" data-hi="non" data-pl="chaude" data-tx="haut" data-tt="my" data-fi="cl" data-tr="no" data-om="no" data-so="glissee" data-bt="non" data-on="non" data-pa="carton" data-hr="lt" data-ht="affiche" data-ls="epure" data-im="nu" data-it="pc" data-fl="fins" data-cb="nuit" data-cy="pc" data-ce="non" data-ck="non" data-ch="fin" data-tc="encre" data-tp="pied" data-ti="lia" data-sw="my" data-sv="di" data-ic="tj" data-ig="doux" data-ot="pap" data-oc="une" data-ol="sans" data-os="oui" data-og="bouton" data-ok="haut" data-nv="non" data-dv="lig" data-hk="olive" data-ho="oui" data-kc="musee" data-kh="gauche" data-kf="creme" data-kb="fin" data-kw="et" data-kd="out" data-rv="gli" data-bs="contour" data-co="ouv" data-io="id" data-iz="fixe" data-vz="gr" data-uc="or" data-bc="gauche" data-hy="aff" data-hz="my" data-gl="non" data-hq="oui" data-hs="oui" data-hw="pc" data-ft="gar" data-km="aplat" data-kv="plat" data-ki="filet" data-kq="or" data-tk="rom" data-te="brun" data-sl="non" data-sj="just" data-ss="gar" data-sp="aere" data-kx="non" data-ef="lig" data-ry="vif" data-cu="non" data-pt="oui" data-bf="oui" data-px="non" data-at="fondu" data-ar="pose" data-ac="encre" data-ao="fondu" data-al="toujours" data-am="fixe" data-ak="creme" data-af="papier" data-ag="fin" data-ae="sans" data-ad="sans" data-wf="filet" data-wa="fondu" data-wp="gauche" data-nf="index" data-np="large" data-na="ens" data-nh="couleur" data-qf="ital" data-as="ens" data-mr="non" data-mm="papier" data-mo="non" data-mv="img" data-md="breve" data-mz="moy" data-mw="oui" data-gv="pap" data-gr="passe" data-gi="vis" data-lm="velin" data-lf="carre" data-la="sans" data-lo="plat" data-mi="casa" data-ms="aff" data-hl="lettre" data-ld="sans" data-qap="oui" data-qbn="oui" data-qbm="oui" data-qfp="oui" data-qca="oui" data-qts="oui" data-qam="oui" data-qtc="oui" data-yt="deu" data-eh="oui" data-ea="oui" data-eb="oui" data-ee="oui" data-ra="col" data-yc="cla" data-ys="oui" data-dg="par" data-ds="oui" data-ja="oui" data-jc="oui" data-sn="oui" data-gn="oui" data-dm="oui" data-xla="lam" data-xor="oui" data-xba="oui" data-xjo="oui" data-xpo="oui" data-xtr="fil" data-xfg="cri">
