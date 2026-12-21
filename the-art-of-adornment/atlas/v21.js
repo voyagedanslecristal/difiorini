@@ -1,29 +1,84 @@
-/* The Art of Adornment · atlas, 21 décembre : propositions demandées par Laura-Rachel.
-   ?ep=1..3  la frise des époques (en haut) · ?rg=1..3  la frise du temps (en bas) · ?al=1..2  le coin d'informations sous le globe.
-   Dans la une, le titre « Atlas » est porté par la page (atlas-une.js) : celui du cadre s'efface. */
+/* The Art of Adornment · atlas, 21 décembre : secondes propositions demandées par Laura-Rachel (les premières, refusées, sont retirées).
+   ?ep=  la frise des époques : 1 les six bijoux · 2 le rang de perles · 3 une seule frise (celle du bas choisit l'époque)
+   ?rg=  la frise du temps : 1 le pendentif · 2 la poussière d'or (dates × latitudes) · 3 les festons
+   ?al=  le coin d'informations : 1 le cadran · 2 l'horizon · 3 dans la fiche
+   Dans la une, le titre est porté par la page (atlas-une.js, ?tt=) : celui du cadre s'efface. */
 (function () {
   'use strict';
-  var q = location.search, H = document.documentElement;
-  ['ep', 'rg', 'al'].forEach(function (k) { var m = q.match(new RegExp('[?&]' + k + '=([0-9a-z]+)')); if (m) H.classList.add('v21-' + k + m[1]); });
-  /* le coin d'informations vit dans le globe (ombre) : son style y est posé */
-  var AL = {
-    /* 1 · aéré : la ligne du lieu en italique, deux colonnes larges, un papier calme sous le texte */
-    '1': '.hl.alm{column-gap:30px!important;row-gap:16px!important;padding:22px 30px 20px!important;margin-left:-30px;max-width:400px!important;background:radial-gradient(closest-side,rgba(244,239,230,.94) 62%,rgba(244,239,230,0))!important;grid-template-columns:auto 34px auto!important}' +
-      '.hl.alm .al-h{gap:10px!important;align-items:center!important}.hl.alm .al-h b,.hl.alm .al-h{font:italic 400 17px/1.2 "EB Garamond","Noto Serif SC",serif!important;letter-spacing:0!important;text-transform:none!important;color:#3E362E!important}' +
-      '.hl.alm .al-c{gap:8px!important}.hl.alm .al-c em{font-size:19px!important;margin-bottom:6px!important}' +
-      '.hl.alm .al-c>span{font:500 9px/1.5 Outfit,"Noto Serif SC",sans-serif!important;letter-spacing:.2em!important;color:#7A7066!important}.hl.alm .al-c b{font:400 15px/1 "EB Garamond",serif!important;letter-spacing:.02em!important;font-variant-numeric:oldstyle-nums;color:#26221E!important;margin-left:6px;text-transform:none!important}' +
-      '.hl.alm .al-s{grid-column:1!important}.hl.alm .al-f{grid-column:2!important;justify-self:center;opacity:.45!important}.hl.alm .al-m{grid-column:3!important;column-gap:12px!important;row-gap:8px!important}.hl.alm .al-p{max-width:120px!important;font:500 9px/1.5 Outfit,sans-serif!important;letter-spacing:.2em!important;color:#7A7066!important}',
-    /* 2 · une ligne d'almanach : le lieu et l'heure, puis le soleil et la lune côte à côte, filets fins */
-    '2': '.hl.alm{display:flex!important;flex-wrap:wrap;align-items:baseline!important;column-gap:0!important;row-gap:12px!important;padding:18px 28px!important;margin-left:-28px;background:radial-gradient(closest-side,rgba(244,239,230,.94) 66%,rgba(244,239,230,0))!important;max-width:560px!important}' +
-      '.hl.alm .al-h{flex:0 0 100%;padding-bottom:12px;border-bottom:1px solid rgba(38,34,30,.16);font:italic 400 18px/1.2 "EB Garamond","Noto Serif SC",serif!important;letter-spacing:0!important;text-transform:none!important;color:#26221E!important;gap:10px!important;align-items:center!important}.hl.alm .al-h b{font:inherit!important;letter-spacing:0!important;text-transform:none!important}' +
-      '.hl.alm .al-c{flex-direction:row!important;align-items:baseline!important;gap:16px!important;display:flex!important}.hl.alm .al-c em{font-size:17px!important;margin:0!important}' +
-      '.hl.alm .al-c>span,.hl.alm .al-p{font:500 8.5px/1 Outfit,sans-serif!important;letter-spacing:.2em!important;color:#7A7066!important}.hl.alm .al-c b{font:400 15px/1 "EB Garamond",serif!important;font-variant-numeric:oldstyle-nums;letter-spacing:0!important;color:#26221E!important;margin-left:5px;text-transform:none!important}' +
-      '.hl.alm .al-f{display:none!important}.hl.alm .al-s{flex:0 0 100%}.hl.alm .al-m svg{align-self:center;width:18px!important;height:18px!important}'
+  var q = location.search, H = document.documentElement, V = {};
+  ['ep', 'rg', 'al'].forEach(function (k) { var m = q.match(new RegExp('[?&]' + k + '=([0-9a-z]+)')); if (m) { V[k] = m[1]; H.classList.add('v21-' + k + m[1]); } });
+  function root() { var h = document.querySelector('#host .tg-h'); return h && h.shadowRoot; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  /* ——— la frise du temps ——— */
+  var CAD = {}; if (V.rg === '1') fetch('lieux-obj/cadres.json').then(function (r) { return r.json(); }).then(function (j) { j.forEach(function (k) { CAD[k] = 1; }); }).catch(function () {});
+  function regle() {
+    var rl = document.querySelector('#host .tg > .mp-rule .mp-rl'), PL = window.PL; if (!rl || !PL) return;
+    if (V.rg === '2' && !rl.dataset.v21) {                                   /* la poussière d'or : chaque lieu à sa date et à sa latitude */
+      rl.dataset.v21 = '1';
+      [].forEach.call(rl.querySelectorAll('.tk'), function (t) { var p = PL[+t.dataset.i]; if (p) t.style.setProperty('--y', Math.max(0, Math.min(1, (64 - p.lat) / 102)).toFixed(4)); });
+    }
+    if (V.rg === '1') {                                                      /* le pendentif : l'objet du lieu choisi pend au fil, à sa date */
+      var on = rl.querySelector('.tk.on'), pd = rl.querySelector('.v21-pd'); if (!on) return; var i = +on.dataset.i, p = PL[i]; if (!p) return;
+      if (!pd) { pd = document.createElement('div'); pd.className = 'v21-pd'; pd.innerHTML = '<span class="in"><img alt="" decoding="async"><b></b><em></em></span>'; rl.appendChild(pd); }
+      var r = root(), ad = r && r.getElementById('mp-ad'), dt = ad ? ad.textContent : '', sig = p.k + '|' + p.n + '|' + dt;
+      if (pd.style.left !== on.style.left) pd.style.left = on.style.left;
+      if (pd.dataset.s !== sig) {
+        pd.dataset.s = sig; var im = pd.querySelector('img'); pd.classList.remove('ok'); pd.classList.toggle('cad', !!CAD[p.k]);
+        im.onload = function () { if (pd.dataset.s === sig) pd.classList.add('ok'); }; im.src = 'lieux-obj/' + p.k + '.webp';
+        pd.querySelector('b').textContent = p.n; pd.querySelector('em').textContent = dt;
+      }
+      var W = rl.clientWidth, x = parseFloat(on.style.left) / 100 * W, inn = pd.firstChild, w = inn.offsetWidth / 2, dx = x - w < 0 ? w - x : x + w > W ? W - x - w : 0;
+      inn.style.transform = 'translateX(calc(-50% + ' + dx.toFixed(1) + 'px))';
+    }
+  }
+  if (V.rg === '1' || V.rg === '2') setInterval(regle, 250);
+
+  /* ——— le coin d'informations : le globe (globe-ciel.js) confie ses données, la proposition les dessine ——— */
+  var ALCSS = '.hl.alm{display:block!important;max-width:none!important}.hlw{left:8px!important}' +
+    '.v21a{display:flex;align-items:center;gap:26px;padding:14px 34px 14px 0;text-transform:none;letter-spacing:0;color:#26221E}' +
+    '.v21a svg{display:block;flex:none;overflow:visible}.v21a text{font:400 12.5px "EB Garamond",serif;fill:#4E463E;font-variant-numeric:oldstyle-nums}.v21a text.k{font:500 7px Outfit,sans-serif;letter-spacing:.2em;fill:#8A8076}' +
+    '.v21a .tx{display:flex;flex-direction:column;gap:7px;max-width:150px}.v21a.hz{flex-direction:column;align-items:flex-start;gap:4px}.v21a.hz .tx{order:-1;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:4px 12px;max-width:330px;padding-left:6px}.v21a.hz .tx b{font-size:27px}.v21a.hz .tx small{margin:0 0 0 6px;flex:0 0 100%}.v21a .tx b{font:400 34px/1 "Libre Caslon Display","EB Garamond",serif;font-variant-numeric:oldstyle-nums;color:#26221E}' +
+    '.v21a .tx cite{font:italic 400 17px/1.1 "EB Garamond","Noto Serif SC",serif;color:#5E554C}' +
+    '.v21a .tx small{display:flex;align-items:center;gap:8px;margin-top:5px;font:500 8.5px/1.4 Outfit,"Noto Serif SC",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#7A7066}.v21a .tx small svg{width:14px;height:14px}' +
+    (V.al === '3' ? '' : '.hlw::before{content:"";position:absolute;left:-40px;right:-10px;top:-26px;bottom:-22px;background:radial-gradient(closest-side,rgba(244,239,230,.96) 58%,rgba(244,239,230,0));z-index:-1}') +
+    '.v21-cl{display:flex!important;align-items:center;gap:8px;margin:7px 0 0!important;font:italic 400 15.5px/1.25 "EB Garamond","Noto Serif SC",serif!important;color:#6A6056!important}.v21-cl svg{width:13px;height:13px;flex:none}.v21-cl u{text-decoration:none;font-variant-numeric:oldstyle-nums;color:#26221E}' +
+    '@media (max-width:700px){.v21a{gap:14px;padding:8px 0}.v21a .tx b{font-size:24px}.v21a .tx cite{font-size:14px}.v21a svg.g{width:150px;height:auto}}';
+  function hm(s) { var m = String(s).match(/(\d+)\D+(\d+)/); return m ? (+m[1]) + (+m[2]) / 60 : NaN; }
+  function cadran(d) {                                                      /* le cadran des vingt-quatre heures : midi en haut, minuit en bas, l'arc d'or du jour */
+    var cx = 100, cy = 70, R = 50, P = function (h, r) { var a = h / 24 * 2 * Math.PI; return [(cx - r * Math.sin(a)).toFixed(1), (cy + r * Math.cos(a)).toFixed(1)]; };
+    var a = hm(d.rs[0]), b = hm(d.rs[1]), n = hm(d.h), s = '<svg class="g" width="200" height="140" viewBox="0 0 200 140" aria-hidden="true"><circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="none" stroke="rgba(38,34,30,.3)" stroke-width="1"/>';
+    for (var h = 0; h < 24; h++) { var p1 = P(h, R + 4), p2 = P(h, R + (h % 6 ? 7 : 11)); s += '<path d="M' + p1 + 'L' + p2 + '" stroke="rgba(38,34,30,' + (h % 6 ? '.3' : '.6') + ')" stroke-width=".8"/>'; }
+    if (a === a && b === b) {
+      var A = P(a, R), B = P(b, R); s += '<path d="M' + A + 'A' + R + ' ' + R + ' 0 ' + (b - a > 12 ? 1 : 0) + ' 1 ' + B + '" fill="none" stroke="#B8923F" stroke-width="2.6" stroke-linecap="round"/>';
+      var ta = P(a, R + 18), tb = P(b, R + 18); s += '<text x="' + ta[0] + '" y="' + (+ta[1] + 4) + '" text-anchor="end">' + esc(d.rs[0]) + '</text><text x="' + tb[0] + '" y="' + (+tb[1] + 4) + '">' + esc(d.rs[1]) + '</text>';
+    }
+    if (n === n) { var S = P(n, R), day = d.st === 'jour'; s += '<circle cx="' + S[0] + '" cy="' + S[1] + '" r="' + (day ? 6.5 : 4.5) + '" fill="' + (day ? '#D9B25A' : '#F4EFE6') + '" stroke="' + (day ? '#F4EFE6' : '#26221E') + '" stroke-width="' + (day ? 2 : 1.2) + '"/>'; }
+    return s + '<g transform="translate(' + (cx - 13) + ' ' + (cy - 13) + ') scale(1.45)">' + d.moon.replace(/<\/?svg[^>]*>/g, '') + '</g></svg>';
+  }
+  function horizon(d) {                                                     /* l'horizon : la course du soleil au-dessus de la ligne, du lever au coucher */
+    var a = hm(d.rs[0]), b = hm(d.rs[1]), n = hm(d.h), x0 = 34, x1 = 246, y = 74, rx = (x1 - x0) / 2, ry = 52, cx = (x0 + x1) / 2;
+    var s = '<svg class="g" width="280" height="112" viewBox="0 0 280 112" aria-hidden="true"><path d="M6 ' + y + 'H274" stroke="rgba(38,34,30,.5)" stroke-width="1"/>' +
+      '<path d="M' + x0 + ' ' + y + 'A' + rx + ' ' + ry + ' 0 0 1 ' + x1 + ' ' + y + '" fill="none" stroke="#B8923F" stroke-width="1" stroke-dasharray="1 5" stroke-linecap="round"/>' +
+      '<path d="M' + x0 + ' ' + (y - 4) + 'v8M' + x1 + ' ' + (y - 4) + 'v8" stroke="#26221E" stroke-width="1"/>' +
+      '<text x="' + x0 + '" y="' + (y + 22) + '" text-anchor="middle">' + esc(d.rs[0]) + '</text><text x="' + x1 + '" y="' + (y + 22) + '" text-anchor="middle">' + esc(d.rs[1]) + '</text>' +
+      '<text class="k" x="' + x0 + '" y="' + (y + 35) + '" text-anchor="middle">' + esc(d.a[1]).toUpperCase() + '</text><text class="k" x="' + x1 + '" y="' + (y + 35) + '" text-anchor="middle">' + esc(d.a[2]).toUpperCase() + '</text>';
+    if (a === a && b === b && n === n) {
+      var day = n >= a && n <= b, f = day ? (n - a) / (b - a) : ((n - b + 24) % 24) / (24 - (b - a)), an = Math.PI * f;
+      var sx = day ? cx - rx * Math.cos(an) : cx + rx * Math.cos(an), sy = day ? y - ry * Math.sin(an) : y + 15 * Math.sin(an);
+      s += day ? '<circle cx="' + sx.toFixed(1) + '" cy="' + sy.toFixed(1) + '" r="13" fill="rgba(217,178,90,.2)"/><circle cx="' + sx.toFixed(1) + '" cy="' + sy.toFixed(1) + '" r="6.5" fill="#D9B25A" stroke="#F4EFE6" stroke-width="2"/>'
+        : '<circle cx="' + sx.toFixed(1) + '" cy="' + sy.toFixed(1) + '" r="4.5" fill="#F4EFE6" stroke="rgba(38,34,30,.6)" stroke-width="1.1"/>';
+    }
+    return s + '</svg>';
+  }
+  if (V.al) window.V21AL = function (hl, d) {
+    var r = hl.getRootNode(); if (r && r.getElementById && !r.getElementById('v21-al')) { var st = document.createElement('style'); st.id = 'v21-al'; st.textContent = ALCSS; r.appendChild(st); }
+    var sig = [V.al, d.n, d.h, d.st, d.rs.join(), d.ph, d.a[0]].join('|'); if (hl.dataset.v21 === sig && (V.al !== '3' ? hl.firstChild : r.querySelector('.v21-cl'))) return; hl.dataset.v21 = sig;
+    if (V.al === '3') {                                                      /* dans la fiche : le coin se vide, une ligne de plus sous l'heure du lieu */
+      hl.innerHTML = ''; var ct = r.querySelector('.cot'); if (!ct) { hl.dataset.v21 = ''; return; }
+      var cl = r.querySelector('.v21-cl'); if (!cl) { cl = document.createElement('p'); cl.className = 'v21-cl'; ct.parentNode.insertBefore(cl, ct.nextSibling); }
+      cl.innerHTML = d.moon + '<span>' + esc(d.a[0]) + ' <u>' + esc(d.rs[0]) + ' – ' + esc(d.rs[1]) + '</u> · ' + esc(d.ph.toLowerCase()) + '</span>'; return;
+    }
+    hl.innerHTML = '<span class="v21a' + (V.al === '2' ? ' hz' : '') + '">' + (V.al === '1' ? cadran(d) : horizon(d)) + '<span class="tx"><b>' + esc(d.h) + '</b><cite>' + esc(d.n) + ', ' + esc(d.sl) + '</cite>' + (V.al === '2' ? '<small>' + d.moon + esc(d.ph) + '</small>' : '<small>' + esc(d.ph) + '</small>') + '</span></span>';
   };
-  var m = q.match(/[?&]al=([12])/), css = m ? AL[m[1]] : '';
-  if (css) (function pose() {
-    var h = document.querySelector('#host .tg-h'), r = h && h.shadowRoot;
-    if (!r || !r.querySelector('style')) { setTimeout(pose, 300); return; }
-    if (!r.getElementById('v21-al')) { var s = document.createElement('style'); s.id = 'v21-al'; s.textContent = css; r.appendChild(s); }
-  })();
 })();

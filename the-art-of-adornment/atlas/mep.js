@@ -1364,7 +1364,9 @@
       rulEl = el('div', 'mp-rule v19');
       rulEl.addEventListener('pointermove', function (e) { if (e.target.closest('.mp-voy')) return; ruleHover(e, false); });
       rulEl.addEventListener('pointerleave', function () { ruleHover(null); });
-      rulEl.addEventListener('click', function (e) { if (e.target.closest('.mp-voy')) { if (voyT) voyStop(); else voyStart(); return; } ruleHover(e, true); });
+      rulEl.addEventListener('click', function (e) { if (e.target.closest('.mp-voy')) { if (voyT) voyStop(); else voyStart(); return; }
+        var eb = e.target.closest('.er b'); if (eb && document.documentElement.classList.contains('v21-ep3')) { var en = [].indexOf.call(rulEl.querySelectorAll('.er'), eb.parentNode); eraSet(eraSel === en ? -1 : en, eraSel !== en); return; }   /* une seule frise : le nom d'une époque la choisit */
+        ruleHover(e, true); });
     }
     if (rulEl.parentNode !== tg) tg.appendChild(rulEl);
     if (rulK !== k) {

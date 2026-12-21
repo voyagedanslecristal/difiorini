@@ -348,7 +348,7 @@ function sunRS(p){var k=p.k+'rs'+Math.floor(Date.now()/3e5);if(k in RS)return RS
 function moonSvg(){if(!AS)return '';var a=AS.phase*D2R,c=Math.cos(a),R=9,w=Math.abs(c)*R,wax=AS.phase<180,lit='#E9E1CF',dk='rgba(38,34,30,.62)';
  var d='M10 1 A9 9 0 0 '+(wax?1:0)+' 10 19 A'+w.toFixed(2)+' 9 0 0 '+((c>0)===wax?0:1)+' 10 1Z';
  return '<svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="'+dk+'"/><path d="'+d+'" fill="'+lit+'"/><circle cx="10" cy="10" r="9" fill="none" stroke="rgba(134,102,40,.7)" stroke-width=".6"/></svg>'}
-function alma(p,l,t){var a=ALM[LG]||ALM.en,rs=sunRS(p),h='<span class="al-h">'+dot(l.st)+'<b></b></span><span class="al-c al-s"><em>'+a[0]+'</em><span>'+a[1]+' <b>'+rs[0]+'</b></span><span>'+a[2]+' <b>'+rs[1]+'</b></span></span><i class="al-f"></i><span class="al-c al-m"><em>'+a[3]+'</em>'+moonSvg()+'<span class="al-p"></span></span>';
+function alma(p,l,t){var a=ALM[LG]||ALM.en,rs=sunRS(p);if(window.V21AL){hl.classList.add('alm');window.V21AL(hl,{n:p.n,h:l.h,st:l.st,sl:t.st[l.st],a:a,rs:rs,moon:moonSvg(),ph:AS?phaseName():''});return}var h='<span class="al-h">'+dot(l.st)+'<b></b></span><span class="al-c al-s"><em>'+a[0]+'</em><span>'+a[1]+' <b>'+rs[0]+'</b></span><span>'+a[2]+' <b>'+rs[1]+'</b></span></span><i class="al-f"></i><span class="al-c al-m"><em>'+a[3]+'</em>'+moonSvg()+'<span class="al-p"></span></span>';
  hl.classList.add('alm');hl.innerHTML=h;hl.querySelector('.al-h b').textContent=p.n+' · '+l.h+' · '+t.st[l.st];if(AS)hl.querySelector('.al-p').textContent=phaseName()}
 function hour(){var p=PL[cur()],l=local(p),t=T();hl.style.display=l.st?'':'none';
  if(l.st)alma(p,l,t);keep();
