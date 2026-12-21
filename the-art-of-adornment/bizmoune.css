@@ -1,0 +1,233 @@
+/* The Art of Adornment · « À quoi sert un bijou ? » dans la grotte de Bizmoune, trois mises en scène à essayer (?bz=1 à 3). Script : bizmoune.js. Après une-plus.css.
+   --b : un centième de la hauteur de la scène, pour que les textes suivent sa taille. */
+.nv.nv .phr.bz-on{padding:calc(26*var(--u)) 0 calc(40*var(--u))!important;background-image:none!important}
+.nv .phr.bz-on>button{display:none!important}
+.nv .bz{position:relative;cursor:pointer;outline:0;--lin:#EDE2CC;--orc:#C9A56B;--b:7px}
+.nv .bz-st{position:relative}
+.nv .bz-in{position:absolute;inset:0;will-change:transform}
+.nv .bz-fd{position:absolute;left:0;top:0;width:100%;height:100%;display:block;overflow:visible}
+.nv .bz-pp{position:absolute;inset:0}
+.nv .bz-pp img{position:absolute;left:0;top:0;width:auto;max-width:none;display:block;will-change:transform,opacity;pointer-events:none;user-select:none}
+.nv .bz-fl{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;z-index:1}
+.nv .bz-fl path{fill:none;stroke:#B48E55;stroke-width:1.4;stroke-linejoin:round;opacity:.85}
+.nv .bz-ey{font:500 11px/1.5 var(--o);letter-spacing:.26em;text-transform:uppercase;color:var(--orc);margin:0}
+.nv .bz-ey i{font-style:normal}
+.nv .bz-t{font:400 calc(8.6*var(--b))/1.04 var(--cd);letter-spacing:-.005em;color:var(--lin);margin:0}
+.nv .bz-q{font:italic 400 calc(3.7*var(--b))/1.32 var(--g);color:var(--lin);margin:0}
+.nv .bz-cr{font:500 10px/1.4 var(--o);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);text-align:center;margin:calc(10*var(--u)) 0 0;opacity:.8}
+
+/* 1 La bouche de la grotte */
+.nv .bz1 .bz-h{position:absolute;left:50%;transform:translateX(-50%);text-align:center;z-index:200}
+.nv .bz1 .bz-ey span{display:block}
+.nv .bz1 .bz-ey i{display:none}
+.nv .bz1 .bz-t{margin:calc(2.6*var(--b)) 0 calc(2.2*var(--b));font-size:calc(8.2*var(--b))}
+.nv .bz1 .bz-q{font-size:calc(3.5*var(--b));max-width:30em;margin:0 auto;text-wrap:balance}
+
+/* 2 Le rang */
+.nv .bz2 .bz-st{overflow:hidden}
+.nv .bz2 .bz-h{position:absolute;left:7%;top:calc(15*var(--b));width:52%}
+.nv .bz2 .bz-t{font-size:calc(11*var(--b));margin-top:calc(2.4*var(--b))}
+.nv .bz2 .bz-q{position:absolute;right:7%;top:calc(19.5*var(--b));width:27%;font-size:calc(3.9*var(--b))}
+.nv .bz2 .bz-cm{position:absolute;left:7%;bottom:calc(8.6*var(--b));margin:0;font:500 10px/1 var(--o);letter-spacing:.22em;text-transform:uppercase;color:var(--orc);display:flex;align-items:center;gap:12px}
+.nv .bz2 .bz-cm b{display:block;height:5px;border:1px solid var(--orc);border-top:0;opacity:.9}
+.nv .bz2 .bz-cm span{opacity:.6;margin-left:14px;letter-spacing:.18em}
+
+/* 3 La descente */
+.nv .bz3 .bz-st{overflow:hidden}
+.nv .bz3 .bz-h{position:absolute;left:0;right:0;top:calc(13*var(--b));text-align:center}
+.nv .bz3 .bz-t{font-size:calc(8.4*var(--b));margin-top:calc(2.4*var(--b))}
+.nv .bz3 .bz-n{position:absolute;left:50%;top:0;margin:0;white-space:nowrap;font:400 calc(21*var(--b))/1 var(--cd);letter-spacing:-.01em;color:var(--lin);font-variant-numeric:lining-nums tabular-nums;will-change:transform}
+.nv .bz3 .bz-n small{font:500 11px/1 var(--o);letter-spacing:.3em;text-transform:uppercase;color:var(--orc);margin-left:1.6em;vertical-align:.9em}
+.nv .bz3 .bz-rg{font:500 10px var(--o);letter-spacing:.2em;text-transform:uppercase;fill:var(--orc);opacity:.8}
+.nv .bz3 .bz-q{position:absolute;left:50%;transform:translateX(-50%);width:min(19em,84%);text-align:center;text-wrap:balance;font-size:calc(4.4*var(--b))}
+
+/* 4, 5, 6 : en clair, sur le lin */
+.nv .bzL{--lin:var(--ink);--orc:#9C7C46}
+.nv .bzL .bz-pp img{filter:drop-shadow(0 calc(9*var(--u)) calc(8*var(--u)) rgba(84,58,22,.3)) drop-shadow(0 2px 2px rgba(84,58,22,.22))}
+.nv .bzL .bz-fl path,.nv .bzL .bz-th{fill:none;stroke:#A9864C;stroke-width:1.2;opacity:.9}
+.nv .bzL .bz-st{overflow:hidden}
+.nv .bz4 .bz-h{position:absolute;left:0;right:0;top:calc(7*var(--b));text-align:center}
+.nv .bz4 .bz-ey i{display:none}.nv .bz4 .bz-ey span{display:block}
+.nv .bz4 .bz-t{font-size:calc(6.4*var(--b));margin-top:calc(2.2*var(--b))}
+.nv .bz4 .bz-fd text{font-family:var(--g);font-style:italic;fill:var(--ink)}
+.nv .bz5 .bz-ey{position:absolute;left:0;right:0;text-align:center}
+.nv .bz5 .bz-gt{font-family:var(--cd);letter-spacing:-.02em}
+.nv .bz5 .bz-q{position:absolute;left:50%;transform:translateX(-50%);width:min(24em,86%);text-align:center;text-wrap:balance;font-size:calc(3.6*var(--b))}
+.nv .bz5 .bz-fl{z-index:1}.nv .bz5 .bz-pp img{z-index:2}
+.nv .bz6 canvas,.nv .bz7 canvas,.nv .bz8 canvas{position:absolute;left:0;top:0;width:100%;height:100%;-webkit-mask-image:radial-gradient(ellipse 80% 120% at 50% 60%,#000 calc(var(--k,1)*92%),transparent calc(var(--k,1)*92% + 16%));mask-image:radial-gradient(ellipse 80% 120% at 50% 60%,#000 calc(var(--k,1)*92%),transparent calc(var(--k,1)*92% + 16%))}
+.nv .bz6 .bz-h,.nv .bz7 .bz-h{position:absolute;transform:translateX(-50%);text-align:center;z-index:5}
+.nv .bz8 .bz-h{position:absolute;transform:translateY(-50%);text-align:left;z-index:5}
+.nv .bz6 .bz-ey i,.nv .bz7 .bz-ey i{display:inline}
+.nv .bzL .bz-ey{font-size:10px;letter-spacing:.28em;color:#8E6F3C}
+/* 6 : la phrase est le texte ; la question, en petites capitales, l'annonce */
+.nv .bz6 .bz-t{font:500 11.5px/1.4 var(--o);letter-spacing:.36em;text-transform:uppercase;color:var(--ink)}
+.nv .bz6 .bz-t::after{content:"";display:block;width:34px;height:1px;background:#A9864C;margin:calc(3.4*var(--b)) auto calc(3.6*var(--b))}
+.nv .bz6 .bz-q{font:italic 400 calc(7.4*var(--b))/1.2 var(--g);letter-spacing:-.004em;text-wrap:balance;color:var(--ink)}
+.nv .bz6 .bz-ey{position:absolute;left:0;right:0;bottom:calc(1.5*var(--b));text-align:center}
+/* 7 : la question en Caslon dans le creux, la phrase sur la courbe */
+.nv .bz7 .bz-t{font:400 calc(10.5*var(--b))/1.05 var(--cd);letter-spacing:-.01em;margin-top:calc(3*var(--b))}
+.nv .bz7 .bz-qc{font-family:var(--g);font-style:italic;fill:var(--ink);letter-spacing:.01em}
+.nv .bz7 .bz-fl{z-index:4}
+/* 8 : le texte à gauche, le collier sort de la page à droite */
+.nv .bz8 .bz-ey i{display:none}.nv .bz8 .bz-ey span{display:block}
+.nv .bz8 .bz-t{font:400 calc(14*var(--b))/1.02 var(--cd);letter-spacing:-.012em;margin:calc(4*var(--b)) 0 calc(4.4*var(--b))}
+.nv .bz8 .bz-q{font:italic 400 calc(6.4*var(--b))/1.28 var(--g);text-wrap:balance}
+
+/* a, b, c, d : l'ocre en plein écran */
+.nv .bza canvas,.nv .bzb canvas,.nv .bzc canvas,.nv .bzd canvas{position:absolute;left:0;top:0;width:100%;height:100%}
+.nv .bza canvas,.nv .bzd canvas,.nv .bzc canvas{-webkit-mask-image:radial-gradient(ellipse 85% 110% at 50% 45%,#000 calc(var(--k,1)*96%),transparent calc(var(--k,1)*96% + 18%));mask-image:radial-gradient(ellipse 85% 110% at 50% 45%,#000 calc(var(--k,1)*96%),transparent calc(var(--k,1)*96% + 18%))}
+.nv .bza .bz-h,.nv .bzb .bz-h,.nv .bzc .bz-h,.nv .bzd .bz-h{position:absolute;left:50%;transform:translateX(-50%);text-align:center;z-index:5;width:min(34em,86%)}
+.nv .bza .bz-q{font:italic 400 calc(4.3*var(--b))/1.26 var(--g);text-wrap:balance}
+.nv .bza .bz-ey,.nv .bzd .bz-ey{margin-top:calc(2.4*var(--b))}
+.nv .bza .bz-ey i,.nv .bzd .bz-ey i{display:inline}.nv .bza .bz-ey,.nv .bzd .bz-ey{white-space:nowrap}
+.nv .bzd .bz-t{font:400 calc(5.6*var(--b))/1.1 var(--cd)}
+.nv .bzb .bz-ey i,.nv .bzc .bz-ey i{display:none}.nv .bzb .bz-ey span,.nv .bzc .bz-ey span{display:block}
+.nv .bzb .bz-t,.nv .bzc .bz-t{font:400 calc(9.4*var(--b))/1.04 var(--cd);letter-spacing:-.01em;margin:calc(2.6*var(--b)) 0 calc(2.6*var(--b))}
+.nv .bzb .bz-q,.nv .bzc .bz-q{font:italic 400 calc(4.2*var(--b))/1.28 var(--g);text-wrap:balance}
+
+/* e, f, g, h : resserrées et vivantes */
+.nv .bze canvas,.nv .bzf canvas,.nv .bzg canvas,.nv .bzh canvas{position:absolute;left:0;top:0;width:100%;height:100%}
+.nv .bz .bz-air{z-index:4;pointer-events:none;-webkit-mask-image:none!important;mask-image:none!important}
+.nv .bze canvas,.nv .bzh canvas,.nv .bzg canvas{-webkit-mask-image:radial-gradient(ellipse 85% 110% at 50% 45%,#000 calc(var(--k,1)*96%),transparent calc(var(--k,1)*96% + 18%));mask-image:radial-gradient(ellipse 85% 110% at 50% 45%,#000 calc(var(--k,1)*96%),transparent calc(var(--k,1)*96% + 18%))}
+.nv .bze .bz-h,.nv .bzf .bz-h,.nv .bzg .bz-h,.nv .bzh .bz-h{position:absolute;left:50%;transform:translateX(-50%);text-align:center;z-index:5;width:min(40em,88%)}
+.nv .bze .bz-q,.nv .bzf .bz-q{font:italic 400 calc(4.1*var(--b))/1.24 var(--g);text-wrap:balance}
+.nv .bze .bz-ey,.nv .bzf .bz-ey,.nv .bzh .bz-ey{margin-top:calc(1.8*var(--b));white-space:nowrap}
+.nv .bze .bz-ey i,.nv .bzf .bz-ey i,.nv .bzh .bz-ey i{display:inline}
+.nv .bzh .bz-t{font:400 calc(5.2*var(--b))/1.1 var(--cd)}
+.nv .bzg .bz-ey i{display:none}.nv .bzg .bz-ey span{display:block}
+.nv .bzg .bz-t{font:400 calc(10.5*var(--b))/1.04 var(--cd);letter-spacing:-.01em;margin:calc(2.6*var(--b)) 0 calc(2.4*var(--b))}
+.nv .bzg .bz-q{font:italic 400 calc(4.8*var(--b))/1.26 var(--g);text-wrap:balance}
+
+/* i, j, k, m : l'ocre discrète, le texte à l'encre (--w : un centième de la largeur) */
+.nv .bzi canvas,.nv .bzj canvas,.nv .bzk canvas,.nv .bzm canvas{position:absolute;left:0;top:0;width:100%;height:100%}
+.nv .bzi .bz-h,.nv .bzj .bz-h,.nv .bzk .bz-h,.nv .bzm .bz-h{position:absolute;left:50%;transform:translateX(-50%);text-align:center;z-index:5}
+.nv .bzi .bz-h,.nv .bzj .bz-h{width:94%}
+.nv .bz-pd{position:absolute;left:50%;transform:translateX(-50%);text-align:center;z-index:5;width:min(40em,88%)}
+.nv .bzi .bz-ey i,.nv .bzj .bz-ey i{display:inline}
+.nv .bz-gt{font:400 calc(10.6*var(--w))/1 var(--cd);letter-spacing:-.015em;color:var(--ink);margin:calc(1.6*var(--b)) 0 0;white-space:nowrap}
+.nv .bz-gt span{display:inline-block;white-space:nowrap}.nv .bz-gt i{display:inline-block;font-style:normal;will-change:transform,opacity}
+.nv .bzi .bz-q{font:italic 400 calc(4.2*var(--b))/1.24 var(--g);text-wrap:balance}
+.nv .bzj .bz-t{font:500 11.5px/1.4 var(--o);letter-spacing:.36em;text-transform:uppercase;color:var(--ink)}
+.nv .bzj .bz-t::after{content:"";display:block;width:34px;height:1px;background:#A9864C;margin:calc(2.6*var(--b)) auto calc(2.8*var(--b))}
+.nv .bzj .bz-q{font:italic 400 calc(5.9*var(--w))/1.14 var(--g);letter-spacing:-.008em;text-wrap:balance;max-width:15.5em;margin:0 auto}
+.nv .bzj .bz-q b{font-weight:400}
+.nv .bzk .bz-ey i,.nv .bzm .bz-ey i{display:none}.nv .bzk .bz-ey span,.nv .bzm .bz-ey span{display:block}
+.nv .bzk .bz-t,.nv .bzm .bz-t{font:400 calc(9.6*var(--b))/1.02 var(--cd);letter-spacing:-.012em;margin-top:calc(2.6*var(--b));white-space:nowrap}
+.nv .bz .bz-qc{font-family:var(--g);font-style:italic;fill:var(--ink);letter-spacing:.012em}
+.nv .bzk .bz-fl,.nv .bzm .bz-fl{z-index:4}
+
+@media (max-width:700px){
+  .nv .bzn .bz-ey,.nv .bzo .bz-ey,.nv .bzp .bz-ey,.nv .bzq .bz-ey{white-space:normal;padding:0 8%}
+  .nv .bzn .bz-ey i,.nv .bzo .bz-ey i,.nv .bzp .bz-ey i,.nv .bzq .bz-ey i{display:none}
+  .nv .bzn .bz-ey span,.nv .bzo .bz-ey span,.nv .bzp .bz-ey span,.nv .bzq .bz-ey span{display:block}
+  .nv .bzo .bz-q,.nv .bzp .bz-q{padding:0 6%}
+  .nv .bz-gt{white-space:normal;font-size:calc(17*var(--w))}
+  .nv .bzj .bz-q{font-size:calc(9*var(--w))}
+  .nv .bzk .bz-t,.nv .bzm .bz-t{font-size:calc(6.4*var(--b));white-space:normal}
+  .nv .bzg .bz-t{font-size:calc(7*var(--b))}.nv .bzg .bz-q{font-size:calc(3.6*var(--b))}
+  .nv .bze .bz-ey,.nv .bzf .bz-ey,.nv .bzh .bz-ey{white-space:normal}
+  .nv .bzb .bz-t,.nv .bzc .bz-t{font-size:calc(6*var(--b))}
+  .nv .bzb .bz-q,.nv .bzc .bz-q{font-size:calc(3.1*var(--b))}
+  .nv .bz6 .bz-q{font-size:calc(5*var(--b))}
+  .nv .bz7 .bz-t{font-size:calc(6*var(--b))}
+  .nv .bz8 .bz-h{transform:translateX(-50%);text-align:center}
+  .nv .bz8 .bz-t{font-size:calc(6*var(--b));margin:calc(2*var(--b)) 0}
+  .nv .bz8 .bz-q{font-size:calc(3.6*var(--b))}
+  .nv .bz1 .bz-t{font-size:calc(5.6*var(--b))}
+  .nv .bz1 .bz-q{font-size:calc(2.7*var(--b))}
+  .nv .bz1 .bz-ey,.nv .bz2 .bz-ey,.nv .bz3 .bz-ey{font-size:9px}
+  .nv .bz2 .bz-h{width:86%;top:calc(11*var(--b))}
+  .nv .bz2 .bz-t{font-size:calc(6.4*var(--b))}
+  .nv .bz2 .bz-ey i{display:none}
+  .nv .bz2 .bz-ey span{display:block}
+  .nv .bz2 .bz-q{left:7%;right:7%;width:auto;top:calc(31*var(--b));font-size:calc(3*var(--b))}
+  .nv .bz2 .bz-cm span{display:none}
+  .nv .bz3 .bz-t{font-size:calc(6*var(--b))}
+  .nv .bz3 .bz-n{font-size:calc(9.5*var(--b))}
+  .nv .bz3 .bz-q{font-size:calc(3.2*var(--b))}
+  .nv .bz-cr{font-size:8px;padding:0 16px}
+}
+
+/* n, q, o, p : le pigment soufflé en nuage fin, le collier plus grand que l'écran ; le texte à l'encre sous la poudre, les coquillages devant */
+.nv .bzn canvas,.nv .bzp canvas,.nv .bzq canvas{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.nv .bzn .bz-pl,.nv .bzp .bz-pl,.nv .bzq .bz-pl{z-index:2}
+.nv .bzn .bz-fl,.nv .bzp .bz-fl,.nv .bzq .bz-fl{z-index:3}
+.nv .bzn .bz-air,.nv .bzp .bz-air,.nv .bzq .bz-air{z-index:6}
+.nv .bzn .bz-h,.nv .bzp .bz-h,.nv .bzq .bz-h{position:absolute;left:50%;transform:translateX(-50%);text-align:center;z-index:1}
+.nv .bzn .bz-t,.nv .bzp .bz-t,.nv .bzq .bz-t{font:400 80px/1 var(--cd);letter-spacing:-.012em;color:var(--ink);margin:0;white-space:nowrap}
+.nv .bzn .bz-q,.nv .bzp .bz-q,.nv .bzq .bz-q{font:italic 400 28px/1.24 var(--g);color:var(--ink);text-wrap:balance;margin-left:auto;margin-right:auto}
+.nv .bzn .bz-ey i,.nv .bzp .bz-ey i,.nv .bzq .bz-ey i{display:inline}
+.nv .bzn .bz-ey,.nv .bzp .bz-ey,.nv .bzq .bz-ey{white-space:nowrap}
+.nv .bzn .bz-t{padding:.12em 0 .3em;margin:-.12em 0 -.3em;-webkit-mask-image:linear-gradient(90deg,#000 calc(var(--m,300%) - 30%),transparent var(--m,300%));mask-image:linear-gradient(90deg,#000 calc(var(--m,300%) - 30%),transparent var(--m,300%))}
+.nv .bzp .bz-ey{margin-bottom:calc(1.2*var(--b,7px))}
+.nv .bzo canvas{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.nv .bzo .bz-pl{z-index:2}.nv .bzo .bz-fl{z-index:3}.nv .bzo .bz-air{z-index:6}
+.nv .bzo .bz-ey{white-space:nowrap}.nv .bzo .bz-ey i{display:inline}
+.nv .bzo .bz-t{margin:0;font-size:0}
+.nv .bzo .bz-l1,.nv .bzo .bz-l2{position:absolute;left:0;width:100%;text-align:center;white-space:nowrap;font:400 80px/1 var(--cd);letter-spacing:-.012em;color:var(--ink);z-index:1;will-change:transform}
+.nv .bzo .bz-pd{z-index:1}
+.nv .bzo .bz-q{font:italic 400 28px/1.24 var(--g);color:var(--ink);text-wrap:balance;max-width:22em;margin:0 auto}
+.nv .bzn .bz-fl path,.nv .bzo .bz-fl path,.nv .bzp .bz-fl path,.nv .bzq .bz-fl path{stroke:#7C5B2B;stroke-width:1.3;opacity:1}
+.nv .bzq .bz-ey{position:absolute;left:0;right:0;text-align:center;margin:0}
+.nv .bzq .bz-t{font:500 11.5px/1.4 var(--o);letter-spacing:.36em;text-transform:uppercase;white-space:nowrap}
+.nv .bzq .bz-t::after{content:"";display:block;width:34px;height:1px;background:#A9864C;margin:calc(2.2*var(--b,7px)) auto 0}
+.nv .bzq .bz-q{line-height:1.1;letter-spacing:-.006em;max-width:none;padding:.1em 0 .3em;margin-bottom:-.3em;-webkit-mask-image:linear-gradient(90deg,#000 calc(var(--m,300%) - 30%),transparent var(--m,300%));mask-image:linear-gradient(90deg,#000 calc(var(--m,300%) - 30%),transparent var(--m,300%))}
+.nv .bzq .bz-q span{display:block;white-space:nowrap}
+
+/* r, s, t : la paroi des mains (la vraie paroi, d'un bord à l'autre ; rien n'est une boîte, les bords se défont en gouttelettes) */
+.nv .bzr .bz-st,.nv .bzs .bz-st,.nv .bzt .bz-st{overflow:hidden}
+.nv .bz-mur{position:absolute;left:0;top:0;z-index:2;will-change:transform}
+.nv .bz-pm{display:block;position:absolute;left:0;top:0}
+.nv .bzr .bz-t,.nv .bzs .bz-t,.nv .bzt .bz-t{position:absolute;left:0;right:0;top:0;margin:0;text-align:center;font:400 100px/1 var(--cd);letter-spacing:-.014em;color:var(--ink);white-space:nowrap;z-index:3;pointer-events:none;will-change:transform}
+.nv .bz-mur .bz-q{position:absolute;transform:translate(-50%,-50%);width:max-content;text-align:center;font:italic 400 24px/1.26 var(--g);color:#2A1B12;text-wrap:balance;margin:0;z-index:1}
+.nv .bz-bas{position:absolute;left:0;right:0;z-index:3;text-align:center;pointer-events:none}
+.nv .bz-bas .bz-q{display:inline-block;font:italic 400 26px/1.26 var(--g);color:#2A1B12;text-wrap:balance;margin:0}
+.nv .bzr .bz-pp,.nv .bzs .bz-pp,.nv .bzt .bz-pp{z-index:4}
+.nv .bzr .bz-pp img,.nv .bzs .bz-pp img,.nv .bzt .bz-pp img{filter:drop-shadow(0 9px 8px rgba(40,14,5,.58)) drop-shadow(0 2px 2px rgba(30,10,4,.6))}
+.nv .bzr .bz-fl path,.nv .bzs .bz-fl path,.nv .bzt .bz-fl path{stroke:#2E1B10;stroke-width:1.3;opacity:.8}
+.nv .bz-ca{display:flex;justify-content:space-between;gap:28px;margin:10px auto 0;width:min(1166px,84%);font:500 9.5px/1.5 var(--o);letter-spacing:.17em;text-transform:uppercase;color:#8E6F3C;white-space:nowrap}
+.nv .bz-ca p{margin:0}.nv .bz-ca p+p{text-align:right}.nv .bz-ca b{font-weight:500;color:var(--ink)}
+.nv .bz-ca small{display:block;font-size:8.5px;letter-spacing:.14em;color:var(--dim);opacity:.85;margin-top:2px}
+@media (max-width:1240px){.nv .bz-ca{white-space:normal}.nv .bz-ca p{flex:1 1 0;max-width:46%}}
+@media (max-width:700px){
+  .nv .bzr .bz-t,.nv .bzs .bz-t,.nv .bzt .bz-t{white-space:normal;line-height:.99}
+  .nv .bzr .bz-t span,.nv .bzs .bz-t span,.nv .bzt .bz-t span{display:block}
+  .nv .bz-ca{display:block;width:86%;text-align:center;font-size:8.5px;white-space:normal}.nv .bz-ca p{max-width:none}.nv .bz-ca p+p{text-align:center;margin-top:4px}
+}
+
+/* parmi les calques de la page (parties.css) : la paroi est sa propre matière, d'un bord à l'autre. Pas de feuille de vélin derrière elle, et elle ne se « dépose » pas (la scène se mesure à chaque image). */
+html.gpl .nv.bz-nv > .gp-fe{display:none}
+html.gpl .nv.bz-nv{transform:none!important;translate:none!important;opacity:1!important}
+
+/* t, reprise du 21 décembre : la paroi se défait en poudre tout autour, le fil est un trait fin avec son ombre.
+   Le soir : plus d'écriture à la main (refusée, avec les essais ?ti=1 à 4). Quatre écritures dans les voix de la une (?ti=5 à 8) :
+   les grandes capitales tannées des rubriques, réparties sur la colonne, la roche et la poudre passant devant elles ; le titre d'essai ; le chapô ; les petites capitales. */
+.nv .bzt .bz-tt{position:absolute;left:0;right:0;top:0;height:0;z-index:1;pointer-events:none}
+.nv .bzt .bz-tt .bz-t{position:static;margin:0;font-size:0;line-height:0;letter-spacing:0;will-change:auto}
+.nv .bzt .bz-t .bz-g{position:absolute;will-change:transform;display:flex;justify-content:space-between;font:400 100px/1 var(--cd);letter-spacing:0;color:var(--mo,#D0BB96);white-space:nowrap;transition:color .7s}
+.nv .bzt .bz-g i{display:block;flex:0 0 auto;font-style:normal;will-change:transform,opacity}
+.nv .bzt .bz-g .sp{width:.36em}
+.nv .bzt .bz-g b{font-weight:400;margin-left:.17em}
+.nv .bzt[lang=en] .bz-g b,.nv .bzt[lang=it] .bz-g b,.nv .bzt[lang^=zh] .bz-g b{margin-left:.03em}
+.nv .bzt:hover .bz-g,.nv .bzt:focus-visible .bz-g{color:var(--ink)}
+.nv .bzt .bz-t .bz-sur{position:absolute;left:0;right:0;display:block;text-align:center;font:500 11px/1 var(--o);letter-spacing:.36em;text-indent:.36em;text-transform:uppercase;color:#8E6F3C;white-space:nowrap}
+/* le fil : une fibre claire, fine, et son ombre portée sur la roche */
+.nv .bzt .bz-fl path{stroke:#EFE2C8;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;opacity:1}
+.nv .bzt .bz-fl path.bz-om{stroke:rgba(34,12,4,.5);stroke-width:2;transform:translate(1.5px,4.5px);filter:blur(1.3px)}
+.nv .bzt .bz-fl path.bz-nd{stroke-width:3.2}
+/* 5 · le grand titre : la phrase dans la voix des titres d'essai */
+.nv .bzT5 .bz-bas .bz-q{font:400 27px/1.18 var(--cd);letter-spacing:-.005em;color:var(--ink)}
+/* 6 · le grand mot : la phrase en petites capitales, comme une légende */
+.nv .bzT6 .bz-bas .bz-q{font:500 11px/2 var(--o);letter-spacing:.26em;text-transform:uppercase;color:#4A3A28}
+/* 7 · les deux lignes : la phrase en chapô, sous la seconde ligne */
+.nv .bzT7 .bz-bas .bz-q{font:italic 400 19.5px/1.3 var(--g);color:#4E443A}
+/* 8 · comme un essai : la question en titre d'essai, la phrase en chapô */
+.nv .bzT8 .bz-bas .bz-t{position:static;display:block;margin:0 0 9px;font:400 35px/1.08 var(--cd);letter-spacing:-.006em;color:var(--ink);white-space:normal;text-align:center}
+.nv .bzT8 .bz-bas .bz-q{font:italic 400 19px/1.34 var(--g);color:#4E443A}
+@media (max-width:700px){
+  .nv .bzT5 .bz-bas .bz-q{font-size:20px}
+  .nv .bzT6 .bz-bas .bz-q{font-size:9.5px;letter-spacing:.2em}
+  .nv .bzT7 .bz-bas .bz-q{font-size:17px}
+  .nv .bzT8 .bz-bas .bz-t{font-size:28px}.nv .bzT8 .bz-bas .bz-q{font-size:17px}
+  .nv .bzt .bz-sur{font-size:9.5px}
+}
