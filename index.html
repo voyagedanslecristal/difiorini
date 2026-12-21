@@ -3210,7 +3210,7 @@ function ResearchLibrary() {
     const els = Array.from(document.querySelectorAll("nav button, nav span, nav a")); els.forEach(el => { el.style.color = "rgb(210,200,180)"; });
     return () => { ro.disconnect(); window.removeEventListener("resize", f); document.body.style.overflow = ov; document.body.classList.remove("paper"); st.remove(); els.forEach(el => { el.style.color = ""; }); };
   }, []);
-  return <iframe title="Research" src={"/bibliotheque/" + (location.search.indexOf("essais=1") >= 0 ? "?essais=1" : "")} style={{ position: "fixed", left: 0, right: 0, bottom: 0, top, width: "100%", height: "calc(100% - " + top + "px)", border: 0, background: "#EBE4D7", zIndex: 5 }} />;
+  return <iframe title="Research" src={"/bibliotheque/" + location.search} style={{ position: "fixed", left: 0, right: 0, bottom: 0, top, width: "100%", height: "calc(100% - " + top + "px)", border: 0, background: "#EBE4D7", zIndex: 5 }} />;
 }
 
 function WritingResearch({ onPdf }) {
