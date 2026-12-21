@@ -33,7 +33,7 @@
       var st = Object.keys(G).map(function (v) { var g = G[v]; return '<div class="lp-gr" style="left:' + X(+v) + '%">' + g.map(function (x) { return '<a href="' + x.h + '">' + img(x.n) + '<b>' + esc(x.n) + '</b></a>'; }).join('') + '</div>'; }).join('');
       h = '<div class="lp-ech">' + st + '<div class="lp-rl">' + ticks + '</div><div class="lp-lg"><span>Dureté, échelle de Mohs</span><span>La plus dure</span><span>La plus tendre</span></div></div>';
     } else if (V === '3') {
-      h = '<p class="lp-ix">' + L.map(function (x, i) { return '<a href="' + x.h + '" data-i="' + i + '">' + img(x.n) + '<b>' + esc(x.n) + '</b></a>'; }).join('<span class="lp-pt"> · </span>') + '</p>' +
+      h = '<p class="lp-ix">' + L.map(function (x, i) { return '<a href="' + x.h + '" data-i="' + i + '">' + img(x.n) + '<b>' + esc(x.n) + '</b></a>'; }).join(' ') + '</p>' +
         '<div class="lp-dt">' + L.map(function (x, i) { return '<span data-i="' + i + '"><em>' + esc(famille(x.p)) + '</em>, dureté ' + esc(x.d ? x.d.t : '') + '. ' + esc(phrase(x.p)) + '</span>'; }).join('') + '</div>';
     } else {
       h = '<div class="lp-ve"><div class="lp-sc">' + L.map(function (x, i) { return '<figure data-i="' + i + '">' + img(x.n) + '</figure>'; }).join('') + '</div>' +
@@ -41,6 +41,8 @@
         '<ol class="lp-li">' + L.map(function (x, i) { return '<li><a href="' + x.h + '" data-i="' + i + '"><span>' + esc(x.d ? x.d.t : '') + '</span>' + esc(x.n) + '</a></li>'; }).join('') + '</ol></div>';
     }
     rg.innerHTML = h; rg.classList.add('lp-rg');
+    /* les calques (parties.js) mesurent les blocs : on leur signale la nouvelle hauteur */
+    [60, 600, 1500].forEach(function (t) { setTimeout(function () { window.dispatchEvent(new Event('resize')); }, t); });
     if (V === '3' || V === '4') {
       var cur = 0, auto = true, sel = function (i) { cur = i; [].forEach.call(pi.querySelectorAll('[data-i]'), function (e) { e.classList.toggle('on', +e.dataset.i === i); }); };
       sel(0);
