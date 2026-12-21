@@ -86,7 +86,7 @@
 
   /* ——— les treize pierres ——— */
   var DEF = {
-    'Diamant': { t: brillant(1, 1), b: 'octa', ior: 2.42, disp: .05, c: [1, 1, 1], ab: 0, m: 0 },
+    'Diamant': { t: brillant(1, 1), b: 'octa', ior: 2.42, disp: .075, c: [1, 1, 1], ab: 0, m: 0 },
     'Rubis': { t: brillant(1, .86, { table: .6 }), b: 'bipy', ior: 1.77, disp: .018, c: [.9, .02, .1], ab: 1.1, m: 0 },
     'Saphir': { t: brillant(1, .76, { table: .58 }), b: 'bipy', ior: 1.77, disp: .018, c: [.03, .12, .8], ab: 1.25, m: 0 },
     'Émeraude': { t: degres(1, .76, .22), b: 'hex', ior: 1.58, disp: .014, c: [.02, .62, .3], ab: 1.15, m: 0 },
@@ -141,7 +141,7 @@
     'vec3 env(vec3 d){float y=d.y;vec3 c=mix(vec3(.025,.022,.02),vec3(.42,.4,.37),smoothstep(-.5,.9,y));',
     ' c+=vec3(5.2,5.,4.7)*bx(d,vec3(.5,.9,.45),.42,.1);c+=vec3(3.4,3.5,3.7)*bx(d,vec3(-.85,.45,.35),.3,.08);',
     ' c+=vec3(2.6,2.4,2.1)*bx(d,vec3(.2,.25,-1.),.36,.12);c+=vec3(9.,8.6,8.)*bx(d,vec3(-.25,.95,-.3),.1,.03);',
-    ' c+=vec3(7.,7.,7.4)*bx(d,vec3(.95,.2,-.25),.08,.03);c+=vec3(1.5,1.35,1.1)*bx(d,vec3(0.,-1.,.2),.7,.4);',
+    ' c+=vec3(7.,7.,7.4)*bx(d,vec3(.95,.2,-.25),.08,.03);c+=vec3(14.,13.,12.)*bx(d,vec3(.1,.6,.8),.045,.015);c+=vec3(12.,12.5,13.)*bx(d,vec3(-.7,.7,-.1),.04,.015);c+=vec3(10.,9.,8.)*bx(d,vec3(.6,.3,.75),.035,.012);c+=vec3(1.5,1.35,1.1)*bx(d,vec3(0.,-1.,.2),.7,.4);',
     ' c*=1.-.9*bx(d,vec3(-.3,.5,.9),.36,.1);c*=1.-.85*bx(d,vec3(.9,-.2,.5),.34,.12);c*=1.-.8*bx(d,vec3(-.6,-.5,-.6),.5,.2);return c;}',
     /* entrée et sortie d\'un rayon dans la pierre (plans + ellipsoïde) */
     'bool hit(vec3 ro,vec3 rd,out float tn,out float tf,out vec3 nn,out vec3 nf,out float fn,out float ff){tn=-1e9;tf=1e9;nn=vec3(0);nf=vec3(0);fn=0.;ff=0.;',
@@ -153,7 +153,7 @@
     'vec3 hue(float h){return clamp(abs(fract(h+vec3(0.,.667,.333))*6.-3.)-1.,0.,1.);}',
     'vec4 px(vec2 q){vec3 ro=M*vec3(q*ZO,4.),rd=M*vec3(0.,0.,-1.);float tn,tf,fn,ff;vec3 nn,nf;if(!hit(ro,rd,tn,tf,nn,nf,fn,ff))return vec4(0);',
     ' vec3 p=ro+rd*tn,n=nn,V=-rd;vec3 nw=n*M,vw=vec3(0,0,1);',   /* n*M = transposée(M)·n : vers le repère de l\'atelier */
-    ' float gr=fbm(p*9.)-.5;vec3 nb=normalize(n+fn*.22*vec3(ns(p*23.)-.5,ns(p*23.+9.)-.5,ns(p*23.+19.)-.5));vec3 nbw=nb*M;',
+    ' float gr=fbm(p*9.)-.5;float st=sin(dot(p,vec3(.3,.2,46.))+fbm(p*3.)*7.)*.09;vec3 nb=normalize(n+fn*(.2*vec3(ns(p*23.)-.5,ns(p*23.+9.)-.5,ns(p*23.+19.)-.5)+.62*vec3(ns(p*3.6)-.5,ns(p*3.6+5.)-.5,ns(p*3.6+11.)-.5)+vec3(st,st*.5,st)));vec3 nbw=nb*M;',
     ' vec3 L1=normalize(vec3(.5,.9,.45)),L2=normalize(vec3(-.85,.45,.35));float dif=.62*max(dot(nbw,L1),0.)+.26*max(dot(nbw,L2),0.)+.2+.12*nbw.y;',
     ' vec3 rw=reflect(-vw,nbw);vec3 col;',
     ' if(MAT==0){',
@@ -166,8 +166,8 @@
     '   thr*=Fi;d=reflect(d,-k);q0=e-k*1e-3;if(max(thr.r,max(thr.g,thr.b))<.02)break;}',
     '  acc+=thr*vec3(.42,.4,.37);',
     '  vec3 clair=refl*F+acc*(1.-F);',
-    '  float ep=tf-tn;vec3 tr=exp(-(1.-COL)*(AB*1.6+.12)*ep*1.5)*(.3+.75*smoothstep(2.6,.1,ep));vec3 peau=mix(vec3(.8,.78,.75),COL,.7)*(dif*.75+.06);vec3 mat=mix(tr*(.5+.6*dif),peau,.3+.6*smoothstep(.9,0.,ep))+gr*.04+acc*.22;mat+=.22*pow(max(dot(rw,L1),0.),22.)+.1*pow(max(dot(rw,L2),0.),10.);',
-    '  col=mix(clair,mat,fn*.7);',
+    '  float ep=tf-tn;vec3 tr=exp(-(1.-COL)*(AB*1.6+.12)*ep*1.5)*(.3+.75*smoothstep(2.6,.1,ep));vec3 peau=mix(vec3(.8,.78,.75),COL,.7)*(dif*.75+.06);vec3 pm=p+refract(rd,n,.66)*ep*.4;float giv=smoothstep(.55,.72,fbm(pm*2.6+1.7));vec3 mat=mix(tr*(.5+.6*dif)*(1.+.9*giv),peau,.26+.6*smoothstep(.9,0.,ep))*(.8+.45*fbm(p*13.))+acc*.26;mat+=.22*pow(max(dot(rw,L1),0.),22.)+.1*pow(max(dot(rw,L2),0.),10.);',
+    '  col=mix(clair,mat,fn*.74);',
     ' }else{vec3 al;float spec=.05,gl=40.;vec3 po=p;',
     '  if(MAT==1){float v=fbm(po*2.3+3.);float w=abs(fbm(po*3.1+11.)-.5);float ve=smoothstep(.035,.0,w)*.85+smoothstep(.02,0.,abs(fbm(po*5.+2.)-.5))*.5;al=mix(vec3(.05,.5,.52),vec3(.16,.66,.6),v);al=mix(al,vec3(.25,.17,.1),clamp(ve,0.,1.)*.9);}',
     '  else if(MAT==3){float v=fbm(po*2.6+5.);al=mix(vec3(.012,.03,.22),vec3(.04,.1,.46),v);al=mix(al,vec3(.6,.64,.72),smoothstep(.7,.84,fbm(po*1.9+20.))*.5);float py=step(.985,h3(floor(po*60.)))*smoothstep(.45,.6,ns(po*3.+4.));al=mix(al,vec3(1.,.78,.3)*1.6,py);}',
@@ -193,9 +193,10 @@
     return {
       noms: Object.keys(DEF),
       /* cible : un canvas 2D ; t de 0 (brut) à 1 (poli) ; angle : rotation sur elle-même (radians) ; aa : 1 à 3 */
-      dessiner: function (cible, nom, t, angle, aa) {
+      couleur: function (nom) { var D = DEF[nom]; return D.c || ({ 1: [.1, .6, .56], 2: [.75, .8, .84], 3: [.05, .12, .5], 4: [.9, .85, .8] })[D.m]; },
+      dessiner: function (cible, nom, t, angle, aa, incl) {
         var D = DEF[nom]; if (!D) return; var w = cible.width, h = cible.height; if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
-        var e = etat(D, t), ca = Math.cos(angle), sa = Math.sin(angle), inc = .72, ci = Math.cos(inc), si = Math.sin(inc);
+        var e = etat(D, t), ca = Math.cos(angle), sa = Math.sin(angle), inc = incl == null ? .72 : incl, ci = Math.cos(inc), si = Math.sin(inc);
         /* M : de l'atelier vers la pierre. La pierre tourne autour de son axe (z), puis s'incline vers nous. */
         var Rz = [ca, sa, 0, -sa, ca, 0, 0, 0, 1], Rx = [1, 0, 0, 0, ci, si, 0, -si, ci], m = new Float32Array(9), i, j, k;
         /* objet = Rz^T · Rx^T · monde  → colonnes (ordre GL) */
