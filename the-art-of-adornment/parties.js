@@ -359,8 +359,10 @@
     for (i = 0; i < 90; i++) { var x = r() * w, y = r() * h, l = 30 + r() * 110, an = r() * PI * 2, dx = Math.cos(an) * l, dy = Math.sin(an) * l, k = (r() - 0.5) * 40, cl2 = r() < 0.55 ? '255,250,236' : '120,88,44';
       [[0, 0], [-w, 0], [w, 0], [0, -h], [0, h]].forEach(function (q) { o += '<path d="M' + f(x + q[0]) + ' ' + f(y + q[1]) + 'q' + f(dx / 2 + k) + ' ' + f(dy / 2 - k) + ' ' + f(dx) + ' ' + f(dy) + '" fill="none" stroke="rgba(' + cl2 + ',' + (0.1 + r() * 0.16).toFixed(2) + ')" stroke-width="' + (0.5 + r() * 0.7).toFixed(2) + '"/>'; }); }
     H.style.setProperty('--gp-fib', uri(o + '</svg>')); })(); }
+  /* les grands calques, d'un bord à l'autre : les rubriques, et aussi Opinion et Sélection (demande du 21 décembre) */
+  function grande(e) { return e.classList.contains('pv-rs') || !!e.querySelector(':scope > .op0, :scope > .n-sel'); }
   function estFeuille(e) {
-    return e.classList.contains('pv-rs') || e.classList.contains('tf') || e.classList.contains('up-pi') || e.classList.contains('gp-mot') ||
+    return grande(e) || e.classList.contains('tf') || e.classList.contains('up-pi') || e.classList.contains('gp-mot') ||
       e.classList.contains('tg-at') || !!e.querySelector(':scope .phr');
   }
   function calques() {
@@ -373,7 +375,7 @@
     Array.prototype.forEach.call(ct.children, function (e) {
       if (e.querySelector('.vit') || e.classList.contains('pv-ft')) cur = false;
       if (cur === false) return;
-      if (estFeuille(e) && (cur || e === Z[0].el)) { cur = { els: [], f: null, sec: !e.classList.contains('pv-rs') }; CQ.push(cur); }
+      if (estFeuille(e)) { cur = { els: [], f: null, sec: !grande(e) }; CQ.push(cur); }
       if (!cur) return; cur.els.push(e); e.classList.add('gp-cq'); e.style.zIndex = String(CQ.length + 1);
     });
     CQ.forEach(function (c, i) { var e = c.els[0];
