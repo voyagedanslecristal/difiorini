@@ -6,7 +6,7 @@
 (function () {
   'use strict';
   var q = location.search, H = document.documentElement, V = {};
-  ['ep', 'rg', 'al'].forEach(function (k) { var m = q.match(new RegExp('[?&]' + k + '=([0-9a-z]+)')); if (m) { V[k] = m[1]; H.classList.add('v21-' + k + m[1]); } });
+  ['ep', 'rg', 'al', 'ci'].forEach(function (k) { var m = q.match(new RegExp('[?&]' + k + '=([0-9a-z]+)')); if (m) { V[k] = m[1]; H.classList.add('v21-' + k + m[1]); } });
   if (V.ep === '6' || V.ep === '7') H.classList.add('v21-ep4');                /* quatrième tour : mêmes bases que le 4, bijoux beaucoup plus grands */
   function root() { var h = document.querySelector('#host .tg-h'); return h && h.shadowRoot; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -92,6 +92,42 @@
     st.textContent = '.atl > .stage,.atl > canvas.sky{transform:translateY(-64px)}'; r.appendChild(st);
   }, 300);
   if (V.rg === '4') document.addEventListener('pointermove', function (e) { var rl = document.querySelector('#host .tg > .mp-rule .mp-rl'); if (!rl) return; var r = rl.getBoundingClientRect(); if (e.clientY < r.top - 80 || e.clientY > r.bottom + 40) return; rl.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 2 - 1).toFixed(3)); });
+
+  /* ——— sixième tour · ?ep=a les grandes dates, ?ep=b l'accordéon : la frise des époques d'origine, en grand, devient la seule chronologie.
+     Chaque lieu y a son trait, à sa date, dans son époque ; la frise du bas s'efface (il en reste « Voyager dans le temps »). ——— */
+  function frise() {
+    var era = document.querySelector('#host .tg > .mp-era'), rl = document.querySelector('#host .tg > .mp-rule .mp-rl'), PL = window.PL; if (!era || !rl || !PL) return;
+    var ens = era.querySelectorAll('.en'), ers = rl.querySelectorAll('.er'), tks = rl.querySelectorAll('.tk'); if (!ens.length || ens.length !== ers.length || !tks.length) return;
+    if (!era.querySelector('.v21-tks')) {
+      var R = rl.getBoundingClientRect(), W = R.width || 1, seg = [].map.call(ers, function (e) { var r = e.getBoundingClientRect(); return [(r.left - R.left) / W * 100, r.width / W * 100]; });
+      var box = [].map.call(ens, function (b) { var s = document.createElement('span'); s.className = 'v21-tks'; b.appendChild(s); return s; });
+      [].forEach.call(tks, function (t) {
+        var L = parseFloat(t.style.left), k = seg.length - 1; for (var j = 0; j < seg.length; j++) if (L <= seg[j][0] + seg[j][1] + .001) { k = j; break; }
+        var u = document.createElement('u'); u.className = 'v21-t'; u.dataset.i = t.dataset.i; u.style.left = Math.max(0, Math.min(100, (L - seg[k][0]) / seg[k][1] * 100)).toFixed(2) + '%'; box[k].appendChild(u);
+      });
+    }
+    if (!era.querySelector('.v21-lb')) { var lb = document.createElement('p'); lb.className = 'v21-lb'; lb.innerHTML = '<em></em><b></b>'; era.appendChild(lb); }
+    if (!era.__v21f) {
+      era.__v21f = 1;
+      era.addEventListener('pointerover', function (e) { var t = e.target.closest && e.target.closest('.v21-t'); era.__hv = t ? t.dataset.i : null; });
+      era.addEventListener('pointerleave', function () { era.__hv = null; });
+      era.addEventListener('click', function (e) { var t = e.target.closest && e.target.closest('.v21-t'); if (!t) return; e.stopPropagation(); e.preventDefault(); if (window.__go) window.__go(+t.dataset.i); }, true);
+    }
+    var on = rl.querySelector('.tk.on'), oi = on ? on.dataset.i : '', hv = era.__hv != null ? era.__hv : (window.V21HV != null ? String(window.V21HV) : null), cur = hv != null ? hv : oi, tg = null;
+    [].forEach.call(era.querySelectorAll('.v21-t'), function (u) { var o = u.dataset.i === oi, h = u.dataset.i === hv; if (u.classList.contains('on') !== o) u.classList.toggle('on', o); if (u.classList.contains('hv') !== h) u.classList.toggle('hv', h); if (u.dataset.i === cur) tg = u; });
+    var lb2 = era.querySelector('.v21-lb'); if (!tg) { lb2.style.opacity = 0; return; }
+    var p = PL[+cur], ad = root() && root().getElementById('mp-ad'), r1 = tg.getBoundingClientRect(), r0 = era.getBoundingClientRect(), x = r1.left - r0.left, dt = cur === oi && ad ? ad.textContent : '';
+    if (lb2.dataset.s !== cur + '|' + dt + '|' + p.n) { lb2.dataset.s = cur + '|' + dt + '|' + p.n; lb2.querySelector('b').textContent = p.n; lb2.querySelector('em').textContent = dt; }
+    var hw = lb2.offsetWidth / 2; lb2.style.left = Math.max(hw, Math.min(r0.width - hw, x)).toFixed(1) + 'px'; lb2.style.setProperty('--lx', x.toFixed(1) + 'px'); lb2.style.opacity = 1;
+  }
+  if (V.ep === 'a' || V.ep === 'b') setInterval(frise, 150);
+
+  /* ——— ?ci=1 · le ciel déborde (demande du 21 décembre) : étoiles, planètes et comètes ne tiennent plus dans un carré autour du globe ;
+     le ciel va jusqu'aux bords du cadre, que la une étend d'un bord de l'écran à l'autre (atlas-une.js) ——— */
+  if (/[?&]ci=1/.test(q)) setInterval(function () {
+    var r = root(), st = r && r.getElementById('stage'); if (!st) return; var b = st.getBoundingClientRect(); if (!b.width) return;
+    var mx = Math.max(70, Math.round(b.left)), my = Math.max(64, Math.round(b.top)); if (!window.V21SKY || window.V21SKY[0] !== mx || window.V21SKY[1] !== my) window.V21SKY = [mx, my];
+  }, 400);
 
   /* ——— le coin d'informations : le globe (globe-ciel.js) confie ses données, la proposition les dessine ——— */
   var ALCSS = '.hl.alm{display:block!important;max-width:none!important}.hlw{left:8px!important}' +

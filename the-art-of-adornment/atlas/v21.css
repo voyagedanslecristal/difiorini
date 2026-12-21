@@ -233,3 +233,33 @@ html.v21-rg6 .v21-pd{top:0;height:20px}
 html.v21-rg6 .v21-pd em{top:58px}
 html.v21-rg6 .v21-pd b{top:78px}
 html.v21-rg6 #host .tg > .mp-rule.v19{margin:30px 0 20px!important;padding-top:10px!important}
+
+/* ═══ Sixième tour (21 décembre, 14 h 30) : « il fallait améliorer ça » (sa frise des époques : noms en italique, grandes dates, filet). On garde son principe, en grand et à l'encre ;
+   elle devient la seule chronologie : chaque lieu y a son trait. Le titre ATLAS reste tout en haut de la partie (atlas-une.js). ?ep=a les grandes dates · ?ep=b l'accordéon (l'époque survolée ou choisie s'ouvre). ═══ */
+html:is(.v21-epa,.v21-epb) #host .tg > .mp-era.v19{display:block!important;position:relative;margin:38px 0 34px!important;padding:0!important}
+html:is(.v21-epa,.v21-epb) #host .tg > .mp-era.v19 .ea,html:is(.v21-epa,.v21-epb) #host .tg > .mp-era.v19 .bn{display:none!important}
+html:is(.v21-epa,.v21-epb) #host .tg > .mp-era.v19 .ew{display:flex!important;gap:0!important;align-items:flex-start;position:relative;height:178px;padding:0!important;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important}
+html:is(.v21-epa,.v21-epb) #host .tg > .mp-era.v19 .ew::before{content:'';display:block!important;position:absolute;left:0;right:0;top:46px;height:1px;background:#26221E}
+html:is(.v21-epa,.v21-epb) #host .tg > .mp-era.v19 .en{flex:1 1 0;min-width:0;display:block!important;position:relative;height:120px;padding:0!important;text-align:center;font:italic 400 20.5px/1 'EB Garamond','Noto Serif SC',serif!important;color:#8A8076!important;white-space:nowrap;transition:flex-grow .8s cubic-bezier(.3,.7,.2,1),color .35s}
+html:is(.v21-epa,.v21-epb) #host .tg > .mp-era.v19 .en .nm{display:block;position:absolute;left:0;right:0;top:10px;padding:0!important}
+html:is(.v21-epa,.v21-epb) #host .tg > .mp-era.v19 .en:hover,html:is(.v21-epa,.v21-epb) #host .tg > .mp-era.v19 .en[aria-pressed="true"]{color:#26221E!important}
+html:is(.v21-epa,.v21-epb) #host .tg > .mp-era.v19 .en::before{content:'';display:block!important;position:absolute;left:0;right:0;top:38px;height:17px;border:0;border-left:1px solid #26221E;background:none!important}
+html:is(.v21-epa,.v21-epb) #host .tg > .mp-era.v19 .en:last-of-type::before{border-right:1px solid #26221E}
+html:is(.v21-epa,.v21-epb) #host .tg > .mp-era.v19 .en::after{content:'';display:block!important;position:absolute;left:0;right:0;top:45px;height:3px;background:#26221E;opacity:0;transition:opacity .35s}
+html:is(.v21-epa,.v21-epb) #host .tg > .mp-era.v19 .en[aria-pressed="true"]::after{opacity:1}
+html:is(.v21-epa,.v21-epb) #host .tg > .mp-era.v19 .yr{flex:none;width:0;display:flex!important;justify-content:center;white-space:nowrap;align-self:flex-start;margin:72px 0 0!important;font:400 40px/1 'Libre Caslon Display','EB Garamond',serif!important;font-variant-numeric:lining-nums;letter-spacing:0;color:#26221E!important;pointer-events:none}
+.v21-tks{position:absolute;left:7px;right:7px;top:47px;height:16px}
+.v21-t{position:absolute;top:0;width:1px;height:8px;margin-left:-.5px;background:rgba(38,34,30,.5);text-decoration:none;cursor:pointer;transition:height .25s,background .25s}
+.v21-t::before{content:'';position:absolute;left:-3px;right:-3px;top:-6px;bottom:-10px}
+.v21-t.hv,.v21-t.on{height:16px;width:2px;margin-left:-1px;background:#A12C1C}
+.v21-lb{position:absolute;top:128px;margin:0;translate:-50% 0;display:flex;flex-direction:column;align-items:center;gap:8px;white-space:nowrap;pointer-events:none;transition:opacity .3s,left .5s cubic-bezier(.3,.7,.2,1)}
+.v21-lb em{font:500 9px/1 Outfit,sans-serif;font-style:normal;letter-spacing:.24em;text-transform:uppercase;color:#A12C1C}
+.v21-lb em:empty{display:none}
+.v21-lb b{font:400 26px/1 'Libre Caslon Display','EB Garamond','Noto Serif SC',serif;color:#26221E}
+html.v21-epb #host .tg > .mp-era.v19 .en:hover,html.v21-epb #host .tg > .mp-era.v19 .en[aria-pressed="true"],html.v21-epb #host .tg > .mp-era.v19[data-ouv="0"] .en:nth-of-type(1),html.v21-epb #host .tg > .mp-era.v19[data-ouv="1"] .en:nth-of-type(2),html.v21-epb #host .tg > .mp-era.v19[data-ouv="2"] .en:nth-of-type(3),html.v21-epb #host .tg > .mp-era.v19[data-ouv="3"] .en:nth-of-type(4),html.v21-epb #host .tg > .mp-era.v19[data-ouv="4"] .en:nth-of-type(5),html.v21-epb #host .tg > .mp-era.v19[data-ouv="5"] .en:nth-of-type(6){flex-grow:2.3;color:#26221E!important}
+html:is(.v21-epa,.v21-epb) #host .tg > .mp-rule.v19 .mp-rl{height:0!important;visibility:hidden;overflow:hidden}
+html:is(.v21-epa,.v21-epb) #host .tg > .mp-rule.v19{margin:10px 0 0!important;padding:0!important;min-height:26px}
+
+/* ?ci=1 · le ciel déborde : le cadre occupe toute la largeur de l'écran, le contenu garde les marges de la page */
+html.v21-ci1 body{overflow-x:hidden}
+html.v21-ci1 #host{display:block;padding-left:var(--v21-pl,0px)!important;padding-right:var(--v21-pr,0px)!important;box-sizing:border-box!important;width:100%!important;max-width:none!important}
