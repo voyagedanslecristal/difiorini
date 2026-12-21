@@ -1,5 +1,5 @@
 /* The Art of Adornment · Encyclopédie : quatre propositions (21 décembre 2026), actives seulement avec ?en=a, b, c ou d. */
-html.en #encyclopedie > :not(.en-root){display:none!important}
+html.en #encyclopedie > :not(.en-root):not(.sl){display:none!important}
 html.en #encyclopedie{padding-bottom:90px}
 .en-root{--tan:#B79B6E;--lin:#EFE5D3;--lin2:#E8DCC6;position:relative}
 .en-hd{text-align:center;padding:70px 0 26px}

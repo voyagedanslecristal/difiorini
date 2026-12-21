@@ -4,6 +4,7 @@
 (function () {
   'use strict';
   const V = (new URLSearchParams(location.search).get('en') || '').toLowerCase();
+  window.TAOAPlanche = { planche: (k) => planche(k), has: (k) => ['table', 'couronne', 'rondiste', 'culasse', 'colette', 'taille-brillant', 'taille-a-degres'].includes(k) };
   if (!/^[abcd]$/.test(V)) return;
   document.documentElement.classList.add('en', 'en-' + V);
 
