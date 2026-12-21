@@ -1799,7 +1799,7 @@ body[data-xe=satin] .col[aria-pressed] .bk .rs li{padding-top:7px!important;padd
 <!-- Publication (21 décembre 2026) : cette page est affichée dans difiorini.com/research, sous la vraie barre de menu du site
      (la même que sur Writing). Ouverte seule, elle renvoie vers /research. Les panneaux d'essais restent cachés (?essais=1 pour les revoir). -->
 <script>(function(){var q=location.search,H=document.documentElement;if(window.top===window&&!/[?&]seule=1/.test(q)){location.replace('/research'+(/[?&]essais=1/.test(q)?'?essais=1':''));return}
-if(/[?&]essais=1/.test(q))H.classList.add('essais');if(!/[?&]objets=4/.test(q))H.classList.add('sept7');H.classList.add('emb');})();</script>
+if(/[?&]essais=1/.test(q))H.classList.add('essais');if(!/[?&]objets=4/.test(q))H.classList.add('sept7');H.classList.add('emb');var m=q.match(/[?&]ac=([12])/);if(m)H.setAttribute('data-ac',m[1]);m=q.match(/[?&]tc=([a-z]+)/);if(m)H.setAttribute('data-tc',m[1]);m=q.match(/[?&]td=([1-3])/);if(m)H.setAttribute('data-td',m[1]);})();</script>
 <style>
 html:not(.essais) #vb,html:not(.essais) #vr,html:not(.essais) #ex{display:none!important}
 html.sept7 .hero .tw8,html.sept7 .hero .cg8,html.sept7 .hero .fig,html.sept7 .hero .xo,html.sept7 .hero .rf,html.sept7 .hero .rfo,html.sept7 .hero .au8,html.sept7 .hero .dc8:not(.s7d),html.sept7 .hero .lzw,html.sept7 .hero .dlb,html.sept7 .hero .hd{display:none!important}
@@ -1808,31 +1808,53 @@ html.emb body{padding-top:0!important}
 html.emb .stage{height:100vh!important}
 html.emb #ld,html.emb #gr,html.emb #rp,html.emb #se{top:0!important}
 /*DP*/
-/* Accueil, titre « grands mots, petits mots » (choisi le 21 décembre 2026).
-   Les lignes sont posées par leur ligne de base, dans les unités des bijoux (--x0, --y0, --u) : le texte garde la même place
-   par rapport à eux sur tous les écrans, et aucune lettre n'est coupée ni frôlée par le bord d'un bijou. Seul « de la »
-   traverse le camée, en clair sur le lapis. Le triton prend place dans la ligne, entre « sur l’ » et « art ».
-   Les mots de liaison (classe .lw, posée par le script des sept objets) sont en petit italique.
-   Rien de tout cela ne s'applique à l'ancienne page aux quatre objets (?objets=4), ni au téléphone, qui garde sa mise en place. */
+/* Accueil, essais du 21 décembre 2026. Rien n'est actif sans paramètre dans l'adresse.
+   ?ac= le placement du titre. Les lignes sont posées par leur ligne de base, dans les unités des bijoux (--x0, --y0, --u) :
+        le texte garde la même place par rapport à eux sur tous les écrans. Plus aucune lettre n'est coupée ni frôlée par
+        le bord d'un bijou ; seul « de la » traverse encore le camée, en clair sur le lapis.
+        1 : le triton prend place dans la ligne, entre « sur l’ » et « art » ; 2 : « sur l’art » d'un seul tenant, à gauche du triton.
+   ?tc= l'encre du titre (noir, bistre, nuit, lapis, grenat, beige).
+   ?td= le dessin du texte : 1 les mots de liaison en italique ; 2 grands mots et petits mots ; 3 Cormorant, plus fin. */
 @media (min-width:761px){
 /* --fu : corps du titre en unités des bijoux ; --fc : son plafond sur une page étroite (les mots gardent leur place entre les bijoux) ;
    --kb : hauteur de la ligne de base dans la boîte du mot ; --awe : largeur du mot « art » (en corps) ;
-   --xs : bord droit de « sur l’ » (unités des bijoux) */
-html.sept7{--fu:87.84;--fc:11.65cqw;--kb:.8545;--awe:1.0112;--xs:511}
-/* --rc : marge de la colonne de droite ; --rb : celle de « art », qui reste au bord droit à distance de l'anse du triton
-   et l'accompagne quand la page s'élargit */
-html.sept7 body[data-hy=aff] .hero .hl{--fs:min(calc(var(--fu)*var(--u)),var(--fc));--aw:calc(var(--fs)*var(--awe));--rc:max(calc(12*var(--u)),min(calc(24.8*var(--u)),calc(100cqw - var(--x0) - 643.3*var(--u) - var(--aw))));--rb:max(var(--rc),calc(100cqw - var(--x0) - 661.3*var(--u) - var(--aw)));font-size:var(--fs)!important}
-html.sept7 body[data-hy=aff] .hero .hl .a{top:calc(var(--y0) + 206.26*var(--u) - var(--fs)*var(--kb))!important}
-html.sept7 body[data-hy=aff] .hero .hl .b{top:calc(var(--y0) + 286.06*var(--u) - var(--fs)*var(--kb))!important;right:var(--rb)!important}
-html.sept7 body[data-hy=aff] .hero .hl .b .s7q{margin-right:calc(100cqw - var(--rb) - var(--aw) - var(--x0) - var(--xs)*var(--u))}
-html.sept7 body[data-hy=aff] .hero .hl .c{left:calc(var(--x0) + 88*var(--u))!important;top:calc(var(--y0) + 409.06*var(--u) - var(--fs)*var(--kb))!important}
-html.sept7 body[data-hy=aff] .hero .hl .d{top:calc(var(--y0) + 424.2*var(--u) - var(--fs)*var(--kb))!important;right:var(--rc)!important}
-html.sept7 body[data-hy=aff] .hero .hl .e{top:calc(var(--y0) + 558.3*var(--u) - var(--fs)*var(--kb))!important}
-html.sept7 body[data-hy=aff] .hero .hl .f{top:calc(var(--y0) + 670.37*var(--u) - var(--fs)*var(--kb)*1.06)!important;right:var(--rc)!important}
-html.sept7 .hero .hl .lw{font-style:italic;font-size:.64em}
+   --xs : bord droit de « sur l’ » (unités des bijoux) ; --dy : décalage des lignes pour une autre police */
+html[data-ac]{--fu:87.84;--fc:11.65cqw;--kb:.8545;--awe:1.0112;--xs:516;--dy:0}
+html[data-ac][data-td="1"]{--xs:513}
+html[data-ac][data-td="2"]{--xs:511}
+html[data-ac][data-td="3"]{--fu:86.1;--fc:11.2cqw;--kb:.8185;--awe:1.0906;--xs:519;--dy:.9}
+html[data-ac] body[data-hy=aff] .hero .hl{--fs:min(calc(var(--fu)*var(--u)),var(--fc));--aw:calc(var(--fs)*var(--awe));font-size:var(--fs)!important}
+html[data-ac] body[data-hy=aff] .hero .hl .a{top:calc(var(--y0) + (206.26 + var(--dy))*var(--u) - var(--fs)*var(--kb))!important}
+html[data-ac] body[data-hy=aff] .hero .hl .b{top:calc(var(--y0) + (286.06 + var(--dy))*var(--u) - var(--fs)*var(--kb))!important}
+html[data-ac] body[data-hy=aff] .hero .hl :is(.c,.d){top:calc(var(--y0) + (424.2 + var(--dy))*var(--u) - var(--fs)*var(--kb))!important}
+html[data-ac] body[data-hy=aff] .hero .hl .e{top:calc(var(--y0) + (558.3 + var(--dy))*var(--u) - var(--fs)*var(--kb))!important}
+html[data-ac] body[data-hy=aff] .hero .hl .f{top:calc(var(--y0) + (670.37 + var(--dy))*var(--u) - var(--fs)*var(--kb)*1.06)!important}
+html[data-ac] body[data-hy=aff] .hero .hl :is(.d,.f){right:calc(24.8*var(--u))!important}
+/* 1 : « art » reste au bord droit, à distance de l'anse du triton ; quand la page s'élargit et que le triton s'éloigne du bord,
+       « art » l'accompagne. « sur l’ » se tient à gauche du triton. --rc : marge de la colonne de droite, --rb : celle de « art ». */
+html[data-ac="1"] body[data-hy=aff] .hero .hl{--rc:max(calc(12*var(--u)),min(calc(24.8*var(--u)),calc(100cqw - var(--x0) - 643.3*var(--u) - var(--aw))));--rb:max(var(--rc),calc(100cqw - var(--x0) - 661.3*var(--u) - var(--aw)))}
+html[data-ac="1"] body[data-hy=aff] .hero .hl :is(.d,.f){right:var(--rc)!important}
+html[data-ac="1"] body[data-hy=aff] .hero .hl .b{right:var(--rb)!important}
+html[data-ac="1"] body[data-hy=aff] .hero .hl .b .s7q{margin-right:calc(100cqw - var(--rb) - var(--aw) - var(--x0) - var(--xs)*var(--u))}
+/* en italique, « sur l’ » descend plus près de la bélière de la bulla : la ligne remonte d'un rien */
+html[data-ac="1"][data-td="1"] body[data-hy=aff] .hero .hl .b{top:calc(var(--y0) + 284*var(--u) - var(--fs)*var(--kb))!important}
+/* 2 : la ligne entière s'arrête juste avant le triton, au-dessus de la bulla */
+html[data-ac="2"] body[data-hy=aff] .hero .hl .b{right:calc(100cqw - var(--x0) - 505*var(--u))!important;top:calc(var(--y0) + (283.6 + var(--dy))*var(--u) - var(--fs)*var(--kb))!important}
+/* dessins du texte */
+html[data-td="1"] .hero .hl .lw,html[data-td="2"] .hero .hl .lw{font-style:italic}
+html[data-td="2"] .hero .hl .lw{font-size:.64em}
+html[data-ac][data-td="2"] body[data-hy=aff] .hero .hl .c{left:calc(var(--x0) + 88*var(--u))!important;top:calc(var(--y0) + 409.06*var(--u) - var(--fs)*var(--kb))!important}
+html[data-td="3"] body[data-hy=aff] .hero .hl{font-family:'Cormorant Garamond','EB Garamond',Georgia,serif!important;font-weight:500}
 }
-/* encre du titre : bistre */
-html.sept7 body:not(#_) .hero .hl:not(.hk):not(.hg):not(.hgo) :is(span,span *){color:#3A2A1F!important}
+/* encres du titre */
+html[data-tc] body:not(#_) .hero .hl:not(.hk):not(.hg):not(.hgo) :is(span,span *){color:var(--tc)!important}
+html[data-tc="noir"]{--tc:#1C1916}
+html[data-tc="bistre"]{--tc:#3A2A1F}
+html[data-tc="nuit"]{--tc:#14213F}
+html[data-tc="lapis"]{--tc:#233F8C}
+html[data-tc="grenat"]{--tc:#5C1D24}
+/* beige : la teinte du titre aux premiers réglages de la page (--ha du réglage « olive »), avant le gris graphite */
+html[data-tc="beige"]{--tc:#968768}
 /*/DP*/
 </style>
 </head>
@@ -2820,14 +2842,14 @@ body.sept.s7on .hero .hl .m{opacity:0!important}
   {ch:'Ailleurs',t:'Ornement nasal moche',f:'AIL02_ornement_nasal_moche.png',x:286,y:566,w:180,h:107.4,ton:'or',rgb:'184,132,59',s:2.4},
   {ch:'Figures',t:'Cosme de Médicis en lapis-lazuli',f:'FIG02_cosme_de_medicis.png',x:62,y:262,w:150,h:200,ton:'ard',rgb:'65,111,179',s:3},
   {ch:'Mythes',t:'Triton sur une créature marine',f:'MYT02_triton.png',x:478,y:128,w:196,h:262.36,ton:'or',rgb:'167,155,90',s:1.4}];
+  var TD=document.documentElement.getAttribute('data-td');
  var B=document.body,tries=0;
  function go(){
   var pg=document.querySelector('.hero .pg'),hk=pg&&pg.querySelector('.hl.hk'),hl=pg&&pg.querySelector('.hl:not(.hk):not(.hg):not(.hgo)');
   if(!pg||!hk||!hl){if(++tries<200)return setTimeout(go,50);return}
   B.classList.add('sept');B.dataset.xpo='non';B.dataset.xlo='non';B.dataset.xau='non';B.dataset.xac='non';
   [].forEach.call(pg.querySelectorAll('.hl .b .ch'),function(c){if(c.textContent==='\u2019')c.classList.add('s7q')});
-  /* les mots de liaison (« sur l’ », « de la », « des », « au ») reçoivent la classe .lw : le petit italique du titre */
-  {var LW={b:6,c:9,e:3,f:2};[].forEach.call(pg.querySelectorAll('.hl'),function(h){Object.keys(LW).forEach(function(k){var sp=h.querySelector('.'+k+' .li'),n=LW[k];if(!sp)return;
+  if(TD==='1'||TD==='2'){var LW={b:6,c:9,e:3,f:2};[].forEach.call(pg.querySelectorAll('.hl'),function(h){Object.keys(LW).forEach(function(k){var sp=h.querySelector('.'+k+' .li'),n=LW[k];if(!sp)return;
     (function w(nd){[].slice.call(nd.childNodes).forEach(function(c){if(n<=0)return;if(c.nodeType===3){var t=c.nodeValue,e=document.createElement('span');e.className='lw';e.textContent=t.slice(0,n);var r=t.slice(n);n-=t.length;nd.insertBefore(e,c);if(r)c.nodeValue=r;else nd.removeChild(c)}else if(c.children.length)w(c);else{c.classList.add('lw');n-=c.textContent.length}})})(sp)})})}
   var first=pg.querySelector('.fig')||hl,dc=document.createElement('p');dc.className='dc8 s7d';dc.setAttribute('aria-live','polite');pg.appendChild(dc);
   var act=-1,hov=-1,nxt=5,tm=0,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
