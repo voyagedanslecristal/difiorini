@@ -487,3 +487,60 @@ html.up-mnj nav.tb:not(.tj-une) .tj-bg::after{background:linear-gradient(90deg,r
 html.up-mnj nav.tb:not(.tj-une) .tj-bg img{--mt:linear-gradient(180deg,transparent 0,#000 110px);object-position:var(--px,50%) var(--pb,34%)}
 
 }/* fin du tableau de la rubrique */
+
+/* ===== La bande des quatre essais « comme le menu » (21 décembre 2026), inactive sans ?hb=m =====
+   Au repos, la bande garde son filet et ses quatre titres ; les repères du tableau montent au bout du filet, et le bas de la une respire.
+   Au survol d'un titre, le tableau de l'essai sort de l'ombre comme dans le menu des rubriques. */
+@media (min-width:901px){
+  html.up-hbm #host .hr-f .hr-b{bottom:54px!important}
+  html.up-hbm #host .hr-f .hr-c{bottom:19px!important}
+  html.up-hbm #host .hr-f .hr-l{position:relative;border-top:0;grid-template-columns:repeat(4,minmax(0,auto));justify-content:space-between;column-gap:34px}
+  html.up-hbm #host .hr-f .hr-l::before{content:'';position:absolute;left:0;right:176px;top:0;height:1px;background:rgba(255,255,255,.42);transition:right .6s cubic-bezier(.2,.7,.2,1)}
+  html.up-hbm #host .hr-f .hr-n{left:auto!important;right:var(--hrx,36px);bottom:calc(var(--ly,120px) - 13px)!important;transition:opacity .4s ease}
+  html.up-hbm #host .hr-f .hr-l a{transition:opacity .4s ease}
+  html.up-hbm #host .hr-f .hr-lt{text-wrap:balance}
+  /* le tableau de l'essai : même lumière que dans le menu (la figure sort de l'ombre, la lumière part du bijou) */
+  html.up-hbm #host .hr-f .up-eb{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;background:#120D0A;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s .6s}
+  html.up-hbm #host .hr-f.up-es .up-eb{opacity:1;visibility:visible;transition:opacity .42s ease}
+  html.up-hbm #host .hr-f .up-eb img{position:absolute;left:auto;right:0;top:calc(var(--en,244px) - 133px);width:var(--bw,76%);height:calc(100% - var(--en,244px) + 133px);max-width:none;object-fit:cover;object-position:var(--px,50%) var(--py,30%);opacity:0;transition:opacity 1s ease;transform-origin:60% 45%;--mt:linear-gradient(180deg,transparent 0,rgba(0,0,0,.45) 100px,#000 192px);--ml:linear-gradient(90deg,transparent 0,#000 var(--fl,42%));--mr:radial-gradient(circle at var(--jx,60%) var(--jy,45%),#000 var(--tjr),transparent calc(var(--tjr) + 26%));-webkit-mask-image:var(--mr),var(--mt),var(--ml);mask-image:var(--mr),var(--mt),var(--ml);-webkit-mask-composite:source-in;mask-composite:intersect}
+  html.up-hbm #host .hr-f .up-eb img.on{opacity:1;transition:opacity .3s ease}
+  html.up-hbm #host .hr-f.up-es .up-eb img.on{animation:tj-pose 7s cubic-bezier(.16,.6,.2,1) both,tj-jour 2.7s cubic-bezier(.4,.05,.3,1) both}
+  html.up-hbm #host .hr-f .up-eb::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,12,9,0) 52%,rgba(16,12,9,.42) 74%,rgba(16,12,9,.86) 100%)}
+  html.up-hbm #host .hr-f .up-eb img[data-r=diamonds]{--bw:76%;--fl:40%;--px:50%;--py:30%;--jx:47%;--jy:43%}
+  html.up-hbm #host .hr-f .up-eb img[data-r=clients]{--bw:62%;--fl:36%;--px:50%;--py:30%;--jx:53%;--jy:75%}
+  html.up-hbm #host .hr-f .up-eb img[data-r=heritage]{--bw:100%;--fl:0%;--px:70%;--py:30%;--jx:63%;--jy:49%}
+  html.up-hbm #host .hr-f .up-eb img[data-r=maisons]{--bw:80%;--fl:36%;--px:50%;--py:30%;--jx:44%;--jy:76%}
+  html.up-hbm #host .hr-f .up-eb img[data-r=markets]{--bw:45%;--fl:34%;--px:50%;--py:30%;--jx:76%;--jy:62%}
+  html.up-hbm #host .hr-f .up-eb img[data-r=markets],html.up-hbm #host .hr-f .up-eb img[data-r=clients]{--mt:linear-gradient(180deg,transparent 0,rgba(0,0,0,.1) 108px,rgba(0,0,0,.55) 167px,#000 225px)}
+  html.up-hbm #host .hr-f .up-eb[data-r=diamonds]{background:#110C08}
+  html.up-hbm #host .hr-f .up-eb[data-r=clients]{background:#131310}
+  html.up-hbm #host .hr-f .up-eb[data-r=maisons]{background:#14110D}
+  html.up-hbm #host .hr-f .up-eb[data-r=markets]{background:#120C08}
+  /* le texte : la rubrique, le titre et le chapô de l'essai à la place de ceux de la une, sur la même ligne de pied */
+  html.up-hbm #host .hr-f .hr-t{position:relative}
+  html.up-hbm #host .hr-f .hr-t>*{transition:opacity .5s ease .1s}
+  html.up-hbm #host .hr-f.up-es .hr-t>:not(.up-et){opacity:0;transition:opacity .2s ease}
+  html.up-hbm #host .hr-f .hr-t>.up-et{position:absolute;left:0;right:0;bottom:0;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s .25s}
+  html.up-hbm #host .hr-f.up-es .hr-t>.up-et.on{opacity:1;visibility:visible;transition:opacity .2s ease}
+  html.up-hbm #host .hr-f.up-es .up-et.on>*{animation:tj-leve .8s cubic-bezier(.2,.7,.2,1) backwards}
+  html.up-hbm #host .hr-f.up-es .up-et.on>.hr-k{animation-delay:.1s}
+  html.up-hbm #host .hr-f.up-es .up-et.on>.hr-h{animation-delay:.18s}
+  html.up-hbm #host .hr-f.up-es .up-et.on>.hr-s{animation-delay:.28s}
+  /* la bande, les repères et le crédit pendant que l'essai tient la une */
+  html.up-hbm #host .hr-f.up-es .hr-l a:not(.on){opacity:.46}
+  html.up-hbm #host .hr-f.up-es .hr-l::before{right:0}
+  html.up-hbm #host .hr-f.up-es .hr-n{opacity:0;pointer-events:none}
+  html.up-hbm #host .hr-f .hr-c{transition:opacity .4s ease}
+  html.up-hbm #host .hr-f .hr-c.up-ec{opacity:0}
+  html.up-hbm #host .hr-f.up-es .hr-c:not(.up-ec){opacity:0}
+  html.up-hbm #host .hr-f.up-es .hr-c.up-ec{opacity:1;transition:opacity .8s ease .5s}
+  /* l'en-tête : la figure du tableau de la une se retire devant les lettres, les filets se referment */
+  html.up-hbm.ovh nav.tb.ov .tt-fig>i{transition:opacity .6s ease}
+  html.up-hbm.ovh nav.tb.ov.up-es .tt-fig>i{opacity:0!important}
+  html.up-hbm.ovh nav.tb.ov.up-es .tt-fig>.une-fil>b{-webkit-mask:none!important;mask:none!important}
+  html.up-hbm.ovh nav.tb.ov.up-es .tt-fig>.une-fil>b:not(:last-child){display:none!important}
+  html.up-hbm.ovh nav.tb.ov.up-es .tt-fig>.une-fil>b:last-child{animation:none!important;opacity:1!important}
+  html.up-hbm.ovh nav.tb.ov.up-es .hd-2{--f0:0px!important;--f1:0px!important}
+  @media (prefers-reduced-motion:reduce){html.up-hbm #host .hr-f.up-es .up-eb img.on,html.up-hbm #host .hr-f.up-es .up-et.on>*{animation:none}}
+}
+@media (max-width:900px){#host .hr-f .up-eb,#host .hr-f .up-et,#host .hr-f .up-ec{display:none}}
