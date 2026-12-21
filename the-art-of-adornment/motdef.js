@@ -3,9 +3,10 @@
    Propositions : ?md=1 la fiche, 2 l'étiquette de joaillier, 3 le verre fumé, 4 le cartel, 5 la page du dictionnaire ;
    puis, autour du verre fumé qu'elle a aimé : 6 la taille émeraude, 7 le verre gravé, 8 la lame de verre, 9 la lumière du joaillier ;
    puis, « élégant et simple » : a le verre nu, b suspendu au filet, c le verre clair ;
-   puis, « encore plus élégant, avec tous les éléments » : d la notice, e la marge des pierres, f le verre clair complet. */
+   puis, « encore plus élégant, avec tous les éléments » : d la notice, e la marge des pierres, f le verre clair complet ;
+   puis « propose mieux » : g la double page, h la pierre posée sur le verre, i le verre poli. */
 (function () {
-  var H = document.documentElement, MD = (location.search.match(/[?&]md=([1-9a-f])/) || [])[1] || '1';
+  var H = document.documentElement, MD = (location.search.match(/[?&]md=([1-9a-i])/) || [])[1] || '1';
   var LEX = (window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment') + '/lexique/';
   var DATA = null, box = null, ouvert = false;
   H.classList.add('md-' + MD);
@@ -44,6 +45,12 @@
     if (MD === '2') return '<div class="md-tag"><i class="md-oe"></i>' + fe + '<div class="md-k">Le mot du jour</div><h3>' + esc(m.n) + '</h3>' + et + fa + tx + gemmes(r.pierres, 34) + va + lien + '</div>';
     if (MD === '4') return fe + '<div class="md-c1"><div class="md-no">N° ' + i + ' <span>/ ' + n + '</span></div><h3>' + esc(m.n) + '</h3>' + et + fa + gemmes(r.pierres, 40) + '</div><div class="md-c2">' + tx + va + lien + '</div>';
     if (MD === '5') return '<div class="md-run"><span>Lexique</span><span>' + esc(m.n) + '</span><span>' + i + '</span></div>' + fe + '<h3>' + esc(m.n) + '</h3>' + et + fa + '<div class="md-tx">' + tx + '</div>' + gemmes(r.pierres, 44) + va + lien;
+    if (/[ghi]/.test(MD)) {
+      var hd2 = '<div class="md-hd"><span>Le mot du jour</span><span>' + esc(m.f) + '</span></div>', pied2 = (va ? va.replace('<p class="md-va">', '<p class="md-va md-pv">') : '') + '<div class="md-bas">' + lien.replace('Lire dans le lexique →', 'Le lexique →') + '</div>';
+      if (MD === 'g') return fe + '<div class="md-c1">' + hd2 + '<h3>' + esc(m.n) + '</h3>' + et + '<i class="md-tr"></i>' + gemmes(r.pierres, 46) + '</div><div class="md-c2">' + tx + pied2 + '</div>';
+      if (MD === 'h') return (r.pierres.length ? gemmes(r.pierres, 74).replace('md-gm', 'md-gm md-pose') : '') + fe + hd2.replace('class="md-hd"', 'class="md-hd md-hc"') + '<h3>' + esc(m.n) + '</h3>' + et + '<i class="md-tr"></i>' + tx + pied2;
+      return fe + hd2 + '<h3>' + esc(m.n) + '</h3>' + et + '<i class="md-tr"></i>' + tx + gemmes(r.pierres, 40) + pied2;
+    }
     if (/[def]/.test(MD)) {
       var hd = '<div class="md-hd"><span>Le mot du jour</span><span>' + esc(m.f) + '</span></div>', ti = '<h3>' + esc(m.n) + '</h3>' + et + '<i class="md-tr"></i>';
       var pied = (va ? va.replace('<p class="md-va">', '<p class="md-va md-pv">') : '') + '<div class="md-bas">' + lien.replace('Lire dans le lexique →', 'Le lexique →') + '</div>';
@@ -87,11 +94,12 @@
       if (box) { box.remove(); box = null; } document.querySelectorAll('.md-fil,.md-voile').forEach(function (e) { e.remove(); });
       if (MD === '5') { var v = document.createElement('div'); v.className = 'md-voile'; document.body.appendChild(v); v.addEventListener('click', ferme); }
       if (MD === '2') { var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('class', 'md-fil'); document.body.appendChild(s); }
-      box = document.createElement('aside'); box.className = 'md md' + MD + (/[36789a-f]/.test(MD) ? ' mdv' : ''); box.lang = 'fr'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', m.n);
+      box = document.createElement('aside'); box.className = 'md md' + MD + (/[36789a-i]/.test(MD) ? ' mdv' : '') + (/[ghi]/.test(MD) ? ' mdp' : ''); box.lang = 'fr'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', m.n);
       box.innerHTML = contenu(m, d); document.body.appendChild(box);
       box.querySelector('.md-x').addEventListener('click', ferme);
       place(a); ouvert = true;
       if (MD === '6') facettes(box);
+      if (/[ghi]/.test(MD)) box.querySelectorAll(':scope > *, :scope > .md-c1 > *, :scope > .md-c2 > *').forEach(function (e, i) { e.style.setProperty('--i', i); });
       if (MD === '9') box.addEventListener('mousemove', function (e) { var b = box.getBoundingClientRect(); box.style.setProperty('--mx', (e.clientX - b.left) + 'px'); box.style.setProperty('--my', (e.clientY - b.top) + 'px'); });
       requestAnimationFrame(function () { requestAnimationFrame(function () { box.classList.add('on'); document.querySelectorAll('.md-fil,.md-voile').forEach(function (e) { e.classList.add('on'); }); }); });
     });

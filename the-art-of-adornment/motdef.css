@@ -129,6 +129,44 @@
 .mdf p{text-align:left;text-align-last:center}.mdf .md-gm{justify-content:center}
 .mdf .md-pv{text-align:center}.mdf .md-bas{text-align:center}
 
+/* « propose mieux » : un verre plus précieux (arête de lumière, grain, flou profond), une entrée en cascade */
+.mdp{outline:0;border:0;font-size:16.5px;line-height:1.6;background:linear-gradient(170deg,rgba(58,44,31,.5),rgba(20,15,10,.66));-webkit-backdrop-filter:blur(34px) saturate(1.35);backdrop-filter:blur(34px) saturate(1.35);
+  box-shadow:inset 0 1px 0 rgba(255,240,214,.26),inset 0 0 0 .5px rgba(255,240,214,.10),inset 0 -40px 60px -40px rgba(0,0,0,.35),0 50px 90px -30px rgba(0,0,0,.75),0 2px 8px rgba(0,0,0,.25);transform:translateY(-4px);filter:none}
+.mdp::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:screen;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.mdp::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,244,222,.07),transparent 38%)}
+.mdp > *,.mdp .md-c1 > *,.mdp .md-c2 > *{position:relative}
+.mdp.on > :not(.md-c1):not(.md-c2):not(.md-x),.mdp.on .md-c1 > *,.mdp.on .md-c2 > *{animation:md-casc .9s calc(.08s + var(--i,0) * .06s) cubic-bezier(.2,.7,.2,1) both}
+@keyframes md-casc{from{opacity:0;transform:translateY(8px);filter:blur(3px)}}
+.mdp .md-x{position:absolute}
+.mdp .md-hd{padding-right:30px;display:flex;justify-content:space-between;gap:16px;font:400 8.5px/1 'Outfit',sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#C9A86A;margin-bottom:20px}
+.mdp .md-hd span+span{color:rgba(239,229,211,.5)}
+.mdp h3{font:italic 400 54px/.95 'EB Garamond',serif;margin:0;letter-spacing:-.01em;color:#FBF3E4;text-shadow:0 1px 18px rgba(0,0,0,.25)}
+.mdp .md-et{margin-top:8px;font-size:15.5px}
+.mdp .md-tr{display:block;width:40px;height:.5px;margin:18px 0;background:linear-gradient(90deg,#E7C98E,rgba(201,168,106,0))}
+.mdp.on .md-tr{animation:md-trait 1s .35s cubic-bezier(.2,.7,.2,1) both}
+@keyframes md-trait{from{width:0}}
+.mdp p{color:rgba(246,238,224,.92)}
+.mdp .md-gm{gap:26px;margin:14px 0 4px}
+.mdp .md-gm a{font-size:7.5px;letter-spacing:.22em;gap:8px}
+.mdp .md-gm svg{filter:drop-shadow(0 6px 10px rgba(0,0,0,.45)) drop-shadow(0 0 14px rgba(255,236,200,.14))}
+.mdp .md-gm a:hover svg{transform:translateY(-2px) scale(1.04);transition:transform .3s}
+/* g · La double page : à gauche le mot et ses pierres, à droite la notice, séparées par une gouttière d'or */
+.mdg{width:720px;display:grid;grid-template-columns:250px 1fr;padding:34px 40px 30px}
+.mdg .md-c1{padding-right:34px;border-right:.5px solid rgba(201,168,106,.35)}
+.mdg .md-c2{padding:34px 0 0 34px;text-align:justify;hyphens:auto}
+.mdg .md-c2 > p:first-child::first-letter{float:left;font:italic 400 52px/.8 'EB Garamond',serif;color:#E7C98E;margin:6px 8px 0 0}
+.mdg .md-gm{flex-direction:column;align-items:flex-start;gap:16px}.mdg .md-gm a{flex-direction:row;gap:14px}
+/* h · La pierre posée sur le verre : les pierres, grandes, sont serties sur l'arête du verre, à moitié dehors */
+.mdh{width:440px;padding:62px 44px 30px;text-align:center;margin-top:36px}
+.mdh .md-pose{position:absolute!important;left:0;right:0;top:-38px;justify-content:center;gap:30px;margin:0}
+.mdh .md-pose a span{display:none}
+.mdh .md-pose svg{filter:drop-shadow(0 10px 14px rgba(0,0,0,.55)) drop-shadow(0 0 22px rgba(255,236,200,.18))}
+.mdh .md-hc{justify-content:center;gap:10px;padding:0}.mdh .md-hc span+span::before{content:"·";margin-right:10px;color:#C9A86A}
+.mdh .md-tr{margin:18px auto;background:linear-gradient(90deg,rgba(201,168,106,0),#E7C98E,rgba(201,168,106,0));width:70px}
+.mdh p{text-align:left;text-align-last:center}.mdh .md-pv,.mdh .md-bas{text-align:center}
+/* i · Le verre poli : une seule colonne, le verre et la typographie seuls font le luxe */
+.mdi{width:440px;padding:34px 44px 28px}
+
 /* 4 · Le cartel : une étiquette de musée à l'horizontale, numérotée dans le lexique, gros filet noir en tête */
 .md4{width:660px;display:grid;grid-template-columns:220px 1fr;gap:0 30px;padding:24px 30px 22px;background:#EFE5D3;border-top:6px solid #26221E;box-shadow:0 22px 44px -16px rgba(20,12,6,.55);transform:translateY(12px)}
 .md4.on{transform:none}
@@ -161,3 +199,4 @@
   .md4{width:calc(100vw - 24px);grid-template-columns:1fr}.md4 .md-c1{border:0;padding:0}.md4 .md-c2{padding-top:8px}
   .md5{padding:24px 26px 30px}.md5 h3{font-size:48px}
 }
+.mdg .md-hd{flex-direction:column;gap:8px;white-space:nowrap;padding:0}
