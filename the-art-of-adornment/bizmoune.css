@@ -117,6 +117,10 @@
 .nv .bzk .bz-fl,.nv .bzm .bz-fl{z-index:4}
 
 @media (max-width:700px){
+  .nv .bzn .bz-ey,.nv .bzo .bz-ey,.nv .bzp .bz-ey,.nv .bzq .bz-ey{white-space:normal;padding:0 8%}
+  .nv .bzn .bz-ey i,.nv .bzo .bz-ey i,.nv .bzp .bz-ey i,.nv .bzq .bz-ey i{display:none}
+  .nv .bzn .bz-ey span,.nv .bzo .bz-ey span,.nv .bzp .bz-ey span,.nv .bzq .bz-ey span{display:block}
+  .nv .bzo .bz-q,.nv .bzp .bz-q{padding:0 6%}
   .nv .bz-gt{white-space:normal;font-size:calc(17*var(--w))}
   .nv .bzj .bz-q{font-size:calc(9*var(--w))}
   .nv .bzk .bz-t,.nv .bzm .bz-t{font-size:calc(6.4*var(--b));white-space:normal}
@@ -143,3 +147,29 @@
   .nv .bz3 .bz-q{font-size:calc(3.2*var(--b))}
   .nv .bz-cr{font-size:8px;padding:0 16px}
 }
+
+/* n, q, o, p : le pigment soufflé en nuage fin, le collier plus grand que l'écran ; le texte à l'encre sous la poudre, les coquillages devant */
+.nv .bzn canvas,.nv .bzp canvas,.nv .bzq canvas{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.nv .bzn .bz-pl,.nv .bzp .bz-pl,.nv .bzq .bz-pl{z-index:2}
+.nv .bzn .bz-fl,.nv .bzp .bz-fl,.nv .bzq .bz-fl{z-index:3}
+.nv .bzn .bz-air,.nv .bzp .bz-air,.nv .bzq .bz-air{z-index:6}
+.nv .bzn .bz-h,.nv .bzp .bz-h,.nv .bzq .bz-h{position:absolute;left:50%;transform:translateX(-50%);text-align:center;z-index:1}
+.nv .bzn .bz-t,.nv .bzp .bz-t,.nv .bzq .bz-t{font:400 80px/1 var(--cd);letter-spacing:-.012em;color:var(--ink);margin:0;white-space:nowrap}
+.nv .bzn .bz-q,.nv .bzp .bz-q,.nv .bzq .bz-q{font:italic 400 28px/1.24 var(--g);color:var(--ink);text-wrap:balance;margin-left:auto;margin-right:auto}
+.nv .bzn .bz-ey i,.nv .bzp .bz-ey i,.nv .bzq .bz-ey i{display:inline}
+.nv .bzn .bz-ey,.nv .bzp .bz-ey,.nv .bzq .bz-ey{white-space:nowrap}
+.nv .bzn .bz-t{padding:.12em 0 .3em;margin:-.12em 0 -.3em;-webkit-mask-image:linear-gradient(90deg,#000 calc(var(--m,300%) - 30%),transparent var(--m,300%));mask-image:linear-gradient(90deg,#000 calc(var(--m,300%) - 30%),transparent var(--m,300%))}
+.nv .bzp .bz-ey{margin-bottom:calc(1.2*var(--b,7px))}
+.nv .bzo canvas{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.nv .bzo .bz-pl{z-index:2}.nv .bzo .bz-fl{z-index:3}.nv .bzo .bz-air{z-index:6}
+.nv .bzo .bz-ey{white-space:nowrap}.nv .bzo .bz-ey i{display:inline}
+.nv .bzo .bz-t{margin:0;font-size:0}
+.nv .bzo .bz-l1,.nv .bzo .bz-l2{position:absolute;left:0;width:100%;text-align:center;white-space:nowrap;font:400 80px/1 var(--cd);letter-spacing:-.012em;color:var(--ink);z-index:1;will-change:transform}
+.nv .bzo .bz-pd{z-index:1}
+.nv .bzo .bz-q{font:italic 400 28px/1.24 var(--g);color:var(--ink);text-wrap:balance;max-width:22em;margin:0 auto}
+.nv .bzn .bz-fl path,.nv .bzo .bz-fl path,.nv .bzp .bz-fl path,.nv .bzq .bz-fl path{stroke:#7C5B2B;stroke-width:1.3;opacity:1}
+.nv .bzq .bz-ey{position:absolute;left:0;right:0;text-align:center;margin:0}
+.nv .bzq .bz-t{font:500 11.5px/1.4 var(--o);letter-spacing:.36em;text-transform:uppercase;white-space:nowrap}
+.nv .bzq .bz-t::after{content:"";display:block;width:34px;height:1px;background:#A9864C;margin:calc(2.2*var(--b,7px)) auto 0}
+.nv .bzq .bz-q{line-height:1.1;letter-spacing:-.006em;max-width:none;padding:.1em 0 .3em;margin-bottom:-.3em;-webkit-mask-image:linear-gradient(90deg,#000 calc(var(--m,300%) - 30%),transparent var(--m,300%));mask-image:linear-gradient(90deg,#000 calc(var(--m,300%) - 30%),transparent var(--m,300%))}
+.nv .bzq .bz-q span{display:block;white-space:nowrap}
