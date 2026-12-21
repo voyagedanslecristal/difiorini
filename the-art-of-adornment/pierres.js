@@ -1,0 +1,103 @@
+/* The Art of Adornment · le lexique des pierres après Gemmes : les pierres en 3D, du brut au poli (21 décembre 2026).
+   Moteur : lexique/pierre3d.js (rendu en direct ; chaque pierre tourne sur elle-même, brute, puis taillée facette après facette, puis polie).
+   La scène est le dessin retenu par Laura-Rachel (21 décembre), par défaut ; ?lp=r montre la rivière, ?lp=0 l'ancien bandeau :
+   - ?lp=s la scène : une grande pierre devant son nom en très grand, elle suit le curseur ; l'échelle des treize pierres sert de sommaire ;
+   - ?lp=r la rivière : les treize pierres traversent la page avec le défilement, brutes à droite, polies à gauche, les noms passent derrière.
+   Le titre est redessiné (LEXIQUE des PIERRES, dans l'esprit du logo). Ne touche qu'à l'intérieur de .up-pi. Styles : pierres.css. */
+(function () {
+  'use strict';
+  var V = (location.search.match(/[?&]lp=([sr0])/) || [])[1] || 's'; if (V === '0') return;
+  var BASE = (window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment') + '/lexique/';
+  var RANG = ['Diamant', 'Rubis', 'Saphir', 'Émeraude', 'Spinelle', 'Aigue-marine', 'Tourmaline', 'Améthyste', 'Grenat', 'Opale', 'Turquoise', 'Lapis-lazuli', 'Perle'];
+  var DATA = null, MOTEUR = null, scene = null;
+  function slug(s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function phrase(p) { var t = (p && p.t[0]) || ''; var i = t.search(/[.!?](\s|$)/); return i > 0 ? t.slice(0, i + 1) : t; }
+  function lien(n) { return BASE + '#pierre-' + slug(n); }
+  function formes(p) { var a = (p.pl || '').split(','); return { taille: (a[0] || '').trim(), brut: (a[1] || '').trim() }; }
+  function dur(p) { var m = p.m.match(/dureté ([0-9,]+)(?: à ([0-9,]+))?/); return m ? (m[2] ? m[1] + '–' + m[2] : m[1]) : ''; }
+  function ease(x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
+  function rgb(c, k) { return 'rgb(' + c.map(function (v) { return Math.round(255 * Math.pow(Math.min(1, v * (k || 1)), 1 / 2.2)); }).join(',') + ')'; }
+
+  function construire() {
+    var pi = document.querySelector('.up-pi'), rg = pi && pi.querySelector('.up-rg'), hd = pi && pi.querySelector('.up-hd'); if (!rg || rg.classList.contains('lp-rg')) return;
+    if (!window.TAOAPierre3D) return;
+    if (!DATA) { if (DATA === null) { DATA = 0; fetch(BASE + 'lexique.json').then(function (r) { return r.json(); }).then(function (d) { DATA = d; construire(); }); } return; }
+    if (!MOTEUR) MOTEUR = window.TAOAPierre3D.creer(); if (!MOTEUR) return;
+    document.documentElement.classList.add('lp', 'lp-' + V);
+    var P = {}; DATA.pierres.forEach(function (p) { P[p.n] = p; });
+    var L = RANG.filter(function (n) { return P[n]; });
+    /* les mots de l'interface suivent la langue du bandeau (les noms et les notices du lexique restent en français, comme sa page) */
+    var nmEl = hd && hd.querySelector('.up-nm'), titre = nmEl ? nmEl.textContent.trim() : 'Lexique des pierres', mots = titre.split(/\s+/);
+    var T = ({ Lexicon: ['Rough', 'Cut', 'Polished', 'Read the entry'], Lessico: ['Il grezzo', 'Il taglio', 'La politura', 'Leggi la voce'], Lexique: ['Le brut', 'La taille', 'Le poli', 'Lire la notice'] })[mots[0]] || ['原石', '切割', '抛光', '阅读词条'];
+    /* le titre : LEXIQUE des PIERRES, capitales Caslon et « des » en italique, comme THE ART of ADORNMENT */
+    if (hd && !hd.classList.contains('lp-hd')) {
+      var ss = hd.querySelector('.up-ss'), to = hd.querySelector('.up-to');
+      hd.classList.add('lp-hd');
+      hd.innerHTML = '<h3 class="lp-h">' + (mots.length === 3 ? '<span>' + esc(mots[0]) + '</span> <em>' + esc(mots[1]) + '</em> <span>' + esc(mots[2]) + '</span>' : '<span>' + esc(titre) + '</span>') + '</h3><p class="lp-ss">' + (ss ? esc(ss.textContent) : '') + '</p>' + (to ? to.outerHTML : '');
+    }
+    var h = '';
+    if (V === 's') {
+      h = '<div class="lp-sn"><b class="lp-gn" aria-hidden="true"></b><span class="lp-p"><canvas data-px="460"></canvas></span>' +
+        '<div class="lp-et"><span>' + T[0] + '</span><span>' + T[1] + '</span><span>' + T[2] + '</span><i></i></div>' +
+        '<div class="lp-tx">' + L.map(function (n, i) { var f = formes(P[n]); return '<div data-i="' + i + '"><em>' + esc(f.brut) + ', puis ' + esc(f.taille) + '</em><p>' + esc(phrase(P[n])) + '</p><a href="' + lien(n) + '">' + T[3] + ' →</a></div>'; }).join('') + '</div></div>' +
+        '<ol class="lp-ec">' + L.map(function (n, i) { return '<li><a href="' + lien(n) + '" data-i="' + i + '"><span>' + esc(dur(P[n])) + '</span><b>' + esc(n) + '</b></a></li>'; }).join('') + '</ol>';
+    } else {
+      h = '<div class="lp-rv"><div class="lp-nb" aria-hidden="true">' + L.map(function (n) { return '<b>' + esc(n) + '</b>'; }).join('') + '</div>' +
+        '<div class="lp-tr">' + L.map(function (n, i) { return '<a href="' + lien(n) + '" data-i="' + i + '"><span class="lp-p"><canvas data-n="' + esc(n) + '" data-px="270"></canvas></span><b>' + esc(n) + '</b><small>dureté ' + esc(dur(P[n])) + '</small></a>'; }).join('') + '</div></div>';
+    }
+    rg.innerHTML = h; rg.classList.add('lp-rg');
+    [60, 600, 1500].forEach(function (t) { setTimeout(function () { window.dispatchEvent(new Event('resize')); }, t); });
+    lancer(pi, L);
+  }
+
+  function lancer(pi, L) {
+    if (scene) scene.fin = true;
+    var S = scene = { fin: false, vu: false, cur: 0, dep: 0, mx: 0, my: 0, ax: 0, ay: 0 };
+    var C = [].slice.call(pi.querySelectorAll('canvas')), dpr = Math.min(2, window.devicePixelRatio || 1);
+    C.forEach(function (c) { c.width = c.height = Math.min(820, Math.round(+c.dataset.px * dpr)); });
+    var horloge = function () { return window.LP_CLOCK != null ? window.LP_CLOCK : performance.now() / 1000; };
+    var gn = pi.querySelector('.lp-gn'), et = pi.querySelector('.lp-et'), sn = pi.querySelector('.lp-sn');
+    function teinte(n) { var c = MOTEUR.couleur(n); pi.style.setProperty('--lp-c', rgb(c, 1.1)); }
+    function sel(i, t) {
+      S.cur = i; S.dep = t; [].forEach.call(pi.querySelectorAll('[data-i]'), function (e) { e.classList.toggle('on', +e.dataset.i === i); });
+      if (gn) { gn.textContent = L[i]; gn.style.fontSize = '100px'; var w = gn.offsetWidth, W = sn.clientWidth; gn.style.fontSize = Math.min(330, 100 * W * .985 / w) + 'px'; }
+      teinte(L[i]);
+    }
+    pi.addEventListener('mousemove', function (e) { var r = pi.getBoundingClientRect(); S.mx = (e.clientX - r.left) / r.width * 2 - 1; S.my = (e.clientY - r.top) / r.height * 2 - 1; });
+    pi.addEventListener('mouseleave', function () { S.mx = S.my = 0; });
+    if (V === 's') {
+      sel(0, horloge());
+      pi.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('.lp-ec a[data-i]'); if (a && !e.metaKey && !e.ctrlKey) { e.preventDefault(); sel(+a.dataset.i, horloge()); S.vu = true; } });
+      window.addEventListener('resize', function () { if (!S.fin) sel(S.cur, S.dep); });
+    }
+    var DUR = 13, tr = pi.querySelector('.lp-tr'), nb = pi.querySelector('.lp-nb'), A = tr ? [].slice.call(tr.children) : [];
+    function image() {
+      if (S.fin || !document.body.contains(pi)) return; requestAnimationFrame(image);
+      var r = pi.getBoundingClientRect(), vis = r.bottom > 0 && r.top < innerHeight; if (!vis && window.LP_CLOCK == null) return;
+      var T = horloge(); if (!S.vu) { S.vu = true; S.dep = T; }
+      S.ax += (S.mx - S.ax) * .06; S.ay += (S.my - S.ay) * .06;
+      if (V === 's') {
+        var u = T - S.dep; if (u > DUR) { sel((S.cur + 1) % L.length, T); u = 0; }
+        var t = ease((u - 1.4) / 6);
+        if (et) { et.style.setProperty('--lp-t', t.toFixed(3)); et.dataset.e = t < .04 ? 0 : t < .72 ? 1 : 2; }
+        MOTEUR.dessiner(C[0], L[S.cur], t, T * .5 + S.ax * .9, 2, .72 - S.ay * .28);
+      } else {
+        /* la rivière : la piste glisse vers la gauche avec le défilement ; la pierre est taillée à mesure qu'elle traverse l'écran */
+        var W = innerWidth, pr = window.LP_PROG != null ? window.LP_PROG : Math.max(0, Math.min(1, (innerHeight - r.top) / (innerHeight + r.height)));
+        var larg = tr.scrollWidth, x = W * .62 - pr * (larg - W * .1);
+        tr.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0)';
+        if (nb) nb.style.transform = 'translate3d(' + (-(nb.scrollWidth - W) * (1 - pr)).toFixed(1) + 'px,0,0)';
+        A.forEach(function (a, i) {
+          var q = a.getBoundingClientRect(); if (q.right < -40 || q.left > W + 40) return; var cx = (q.left + q.right) / 2;
+          var t = ease((W * .86 - cx) / (W * .58)); a.classList.toggle('poli', t > .85);
+          MOTEUR.dessiner(C[i], L[i], t, T * .5 + i * .8, 2, .72);
+        });
+      }
+    }
+    requestAnimationFrame(image);
+    window.LP_SEL = function (i) { sel(i, horloge()); };
+  }
+  new MutationObserver(construire).observe(document.documentElement, { childList: true, subtree: true });
+  construire();
+})();
