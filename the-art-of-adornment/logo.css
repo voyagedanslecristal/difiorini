@@ -1,0 +1,44 @@
+/* Le logo reste en haut quand on descend sur la une (demande de Laura-Rachel, 21 décembre 2026).
+   Jusqu'ici l'en-tête replié de la une n'avait qu'une ligne, sans logo (mobile.css, 18 déc.).
+   Trois façons de le garder, au choix par ?lg= :
+   a (par défaut) « comme les autres pages » : la ligne THE ART of ADORNMENT au milieu, les rubriques dessous ;
+   b « le logo empilé » : THE ART of au-dessus d'ADORNMENT, petit, au milieu, les rubriques dessous ;
+   c « sur la ligne » : le logo en une ligne à gauche, dans la même barre que les rubriques (pas plus haute). */
+
+/* ——— grand écran ——— */
+@media (min-width:901px){
+/* a et b : deux étages, logo au-dessus des rubriques */
+html.nv-une.lg-a nav.tb.tb.tb:not(.ov) .hd-1,
+html.nv-une.lg-b nav.tb.tb.tb:not(.ov) .hd-1{position:relative;left:auto;right:auto;top:auto;height:auto;display:flex;justify-content:center;align-items:center;padding:12px 0 9px!important;pointer-events:auto}
+html.nv-une.lg-a nav.tb.tb.tb:not(.ov) .hd-t,
+html.nv-une.lg-b nav.tb.tb.tb:not(.ov) .hd-t{display:block!important;line-height:0}
+html.nv-une.lg-a nav.tb.tb.tb:not(.ov) .tt-g,html.nv-une.lg-a nav.tb.tb.tb:not(.ov) .tt-m,html.nv-une.lg-a nav.tb.tb.tb:not(.ov) .tt-ms,html.nv-une.lg-a nav.tb.tb.tb:not(.ov) .tt-a{display:none!important}
+html.nv-une.lg-a nav.tb.tb.tb:not(.ov) .tt-c{display:block!important;width:300px;margin:0 auto}
+html.nv-une.lg-b nav.tb.tb.tb:not(.ov) .tt-c,html.nv-une.lg-b nav.tb.tb.tb:not(.ov) .tt-m,html.nv-une.lg-b nav.tb.tb.tb:not(.ov) .tt-ms,html.nv-une.lg-b nav.tb.tb.tb:not(.ov) .tt-a{display:none!important}
+html.nv-une.lg-b nav.tb.tb.tb:not(.ov) .tt-g{display:block!important;width:236px;margin:0 auto}
+html.nv-une.lg-b nav.tb.tb.tb:not(.ov) .hd-1{padding:11px 0 8px!important}
+/* la recherche et les langues restent sur la ligne des rubriques */
+html.nv-une.lg-a nav.tb.tb.tb:not(.ov) .hd-s,html.nv-une.lg-b nav.tb.tb.tb:not(.ov) .hd-s{position:absolute;left:-8px;top:calc(100% + 24px);bottom:auto;margin:0;transform:translateY(-50%);z-index:3}
+html.nv-une.lg-a nav.tb.tb.tb:not(.ov) .tb-l,html.nv-une.lg-b nav.tb.tb.tb:not(.ov) .tb-l{position:absolute;right:0;top:calc(100% + 24px);bottom:auto;margin:0;transform:translateY(-50%);z-index:3}
+html.nv-une.lg-a nav.tb.tb.tb:not(.ov) .hd-2,html.nv-une.lg-b nav.tb.tb.tb:not(.ov) .hd-2{border-top:.5px solid rgba(38,34,30,.22)}
+
+/* c : une seule ligne, le logo à gauche, la recherche passe à droite près des langues */
+html.nv-une.lg-c nav.tb.tb.tb:not(.ov) .hd-t{display:block!important;position:absolute;left:0;top:50%;transform:translateY(-50%);line-height:0}
+html.nv-une.lg-c nav.tb.tb.tb:not(.ov) .tt-g,html.nv-une.lg-c nav.tb.tb.tb:not(.ov) .tt-m,html.nv-une.lg-c nav.tb.tb.tb:not(.ov) .tt-ms,html.nv-une.lg-c nav.tb.tb.tb:not(.ov) .tt-a{display:none!important}
+html.nv-une.lg-c nav.tb.tb.tb:not(.ov) .tt-c{display:block!important;width:clamp(150px,14vw,210px);margin:0}
+html.nv-une.lg-c nav.tb.tb.tb:not(.ov) .hd-s{position:absolute;right:calc(var(--lgl,150px) + 14px);margin:0}
+html.nv-une.lg-c nav.tb.tb.tb:not(.ov) .tb-l{margin-left:auto}
+html.nv-une.lg-c nav.tb.tb.tb:not(.ov) .hd-2{justify-content:center;padding-left:calc(clamp(150px,14vw,210px) + 20px)!important;padding-right:calc(var(--lgl,150px) + 50px)!important}
+html.nv-une.lg-c nav.tb.tb.tb:not(.ov) .hd-2 a{padding-left:clamp(6px,1vw,16px)!important;padding-right:clamp(6px,1vw,16px)!important}
+}
+
+/* ——— téléphone : la ligne du logo au-dessus des rubriques (a, b et c) ——— */
+@media (max-width:900px){
+html.nv-une.lg-on nav.tb.tb.sc:not(.ov) .hd-1{position:relative;left:auto;right:auto;height:40px;display:flex;align-items:center;justify-content:center;padding:0!important}
+html.nv-une.lg-on nav.tb.tb.sc:not(.ov) .hd-t{visibility:visible;height:auto;overflow:visible;line-height:0}
+html.nv-une.lg-on nav.tb.tb.sc:not(.ov) .tt-p,html.nv-une.lg-on nav.tb.tb.sc:not(.ov) .tt-c,html.nv-une.lg-on nav.tb.tb.sc:not(.ov) .tt-g,html.nv-une.lg-on nav.tb.tb.sc:not(.ov) .tt-m,html.nv-une.lg-on nav.tb.tb.sc:not(.ov) .tt-ms,html.nv-une.lg-on nav.tb.tb.sc:not(.ov) .tt-a,html.nv-une.lg-on nav.tb.tb.sc:not(.ov) .tt-s{display:none!important}
+html.nv-une.lg-on nav.tb.tb.sc:not(.ov) .tt-e{display:block!important;width:min(50vw,200px);margin:0 auto}
+html.nv-une.lg-on nav.tb.tb.sc:not(.ov) .hd-b{position:absolute;left:0}
+html.nv-une.lg-on nav.tb.tb.sc:not(.ov) .hd-1 .hd-s2{position:absolute!important;right:0!important;left:auto!important;margin:0!important}
+html.nv-une.lg-on nav.tb.tb.sc:not(.ov) .hd-2{height:42px;border-top:.5px solid rgba(38,34,30,.22)}
+}
