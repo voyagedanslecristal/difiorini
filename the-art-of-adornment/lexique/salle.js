@@ -1,4 +1,4 @@
-/* The Art of Adornment · Encyclopédie, « la salle de lecture » (?en=e, 21 décembre 2026, deuxième état).
+/* The Art of Adornment · Encyclopédie, « la salle de lecture » (21 décembre 2026, deuxième état, en ligne).
    Un outil de recherche de référence :
    - recherche plein texte (plusieurs termes, "expression exacte", champ au choix), extraits surlignés ;
    - facettes à compteurs vivants : domaine, époque de l’objet, pierres citées, lieux de l’atlas ; tris ; carnet personnel ;
@@ -11,7 +11,8 @@
 (function () {
   'use strict';
   const QS = new URLSearchParams(location.search);
-  if ((QS.get('en') || '').toLowerCase() !== 'e') return;
+  /* en ligne depuis le 21 décembre 2026 : la salle de lecture est l’encyclopédie ; ?en=a à d rouvrent les essais d’encyclo.js, ?en=0 l’ancienne page */
+  if (!['', 'e'].includes((QS.get('en') || '').toLowerCase())) return;
   const H = document.documentElement; H.classList.add('en', 'en-e');
   const LS = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
 
@@ -27,8 +28,9 @@
   const MAJ = '21 décembre 2026', MAJISO = '2026-12-21', BASE = 'https://adornment.art/lexique/';
 
   /* ---------- l’ambiance de lecture ---------- */
-  function fond(v) { FONDS.forEach(([k]) => H.classList.toggle('sl-f' + k, k === v)); LS.set('taoa-fond', v); document.querySelectorAll('.sl-am button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); }
-  const fd0 = QS.get('fd') || LS.get('taoa-fond') || '1'; H.classList.add('sl-f' + (FONDS.some(f => f[0] === fd0) ? fd0 : '1'));
+  function fond(v) { FONDS.forEach(([k]) => H.classList.toggle('sl-f' + k, k === v)); document.querySelectorAll('.sl-am button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); }
+  /* Laura-Rachel garde le lin (21 décembre 2026) : les autres fonds ne s’ouvrent plus que par ?fd= */
+  const fd0 = QS.get('fd') || '1'; H.classList.add('sl-f' + (FONDS.some(f => f[0] === fd0) ? fd0 : '1'));
 
   Promise.all(['lexique.json', 'mots/mots.json', 'mots/termes.json', 'mots/cartels.json'].map(u => fetch(u).then(r => r.json()))).then(([D, IM, TE, CA]) => {
     const mots = D.mots.slice().sort((a, b) => a.n.localeCompare(b.n, 'fr'));
@@ -69,7 +71,6 @@
       <div class="sl-tb">
         <span class="sl-tn">Salle de lecture</span>
         <nav class="sl-az" aria-label="Index alphabétique"></nav>
-        <div class="sl-am" role="group" aria-label="Ambiance de lecture"><span>Ambiance</span>${FONDS.map(([k, n]) => `<button data-v="${k}" title="${n}" aria-label="${n}" aria-pressed="false"><i></i><b>${n}</b></button>`).join('')}</div>
         <button class="sl-tk" data-a="aide" title="Raccourcis du clavier">Raccourcis <kbd>?</kbd></button>
       </div>
       <div class="sl-app">
@@ -97,7 +98,6 @@
     const $ = s => root.querySelector(s);
     const inp = $('.sl-q input'), rs = $('.sl-rs'), nb = $('.sl-nb p'), cc = $('.sl-c'), ob = $('.sl-ob'), lp = $('.sl-lp'), vw = $('.sl-vw'), g = $('.sl-g'), fc = $('.sl-fc'), az = $('.sl-az'), ex = $('.sl-ex'), ai = $('.sl-ai');
     fond(fd0);
-    $('.sl-am').addEventListener('click', e => { const b = e.target.closest('button'); if (b) fond(b.dataset.v); });
 
     /* ---------- la recherche ---------- */
     const F = { f: new Set(), ep: new Set(), pi: new Set(), li: new Set() };
