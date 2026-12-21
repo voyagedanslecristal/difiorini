@@ -1,0 +1,19 @@
+/* Le mot du jour, dans la ligne de tête de la une (choisi le 21 décembre 2026), voir motjour.js */
+/* la feuille du mot du jour, après le bandeau du lexique, n'est plus montrée */
+html.mj-on .gp-mot{display:none!important}
+
+.mjx{position:absolute;z-index:6;display:flex;align-items:baseline;gap:14px;transform:translateY(-50%);text-decoration:none;color:rgba(239,229,211,.82);white-space:nowrap}
+.mjx-d,.mjx-k{font:500 10px/1 'Outfit',sans-serif;letter-spacing:2.2px;text-transform:uppercase}
+.mjx-k::before{content:"·";margin-right:14px}
+.mjx b{font:italic 400 15px/1 'EB Garamond',serif;letter-spacing:.01em;color:#F4ECDD}
+.mjx:hover b{color:#fff;text-decoration:underline;text-decoration-thickness:.5px;text-underline-offset:3px}
+/* le filet de tête : très fin, sous la date, le mot et les langues, d'un bord à l'autre de la barre */
+.mjx::after{content:"";position:absolute;left:0;top:calc(50% + 16px);width:var(--mt-w,1166px);height:1px;background:rgba(239,229,211,.32);pointer-events:none}
+/* le logo descend pour laisser de l'air ; la barre des rubriques ne bouge pas */
+html.mj-on .glass-nav.ov .hd-t .tt{transform:translateY(14px)}
+
+@media (max-width:760px){
+  .mjx{left:22px!important;top:146px!important;transform:none;gap:10px;text-shadow:0 0 10px rgba(30,20,10,.6)}
+  .mjx-d,.mjx-k::before,.mjx::after{display:none}
+  html.mj-on .glass-nav.ov .hd-t .tt{transform:none}
+}
