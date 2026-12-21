@@ -264,7 +264,7 @@
      Au repos : les quatre essais sous leur filet, et plus d'air en bas, car les repères du tableau montent au bout du filet.
      Au survol d'un titre, la une change de tableau comme dans le menu : celui de l'essai sort de l'ombre,
      sa rubrique, son titre et son chapô prennent la place du titre de la une. Quitter la bande rend la une. */
-  var HM = /[?&]hb=m(&|$)/.test(location.search), CRM, hmt = 0, hmr = 0;
+  var HM = /[?&]hb=m(&|$)/.test(location.search), CRM, hmt = 0, hmr = 0, hme = 0, hmq = 0;
   function bandeM() {
     if (!HM) return; var hr = q1('.hr.hr-f', host), l = hr && q1('.hr-l', hr), tx = hr && q1('.hr-t', hr), nav = q1('nav.tb');
     /* si la une a été quittée pendant qu'un essai la tenait (essai ouvert d'un clic), l'en-tête retrouve sa figure */
@@ -274,9 +274,13 @@
     var eb = q1('.up-eb', hr); if (!eb) { eb = el('div', 'up-eb'); eb.setAttribute('aria-hidden', 'true'); hr.insertBefore(eb, q1('.hr-go', hr) || q1('.hr-b', hr)); }
     var et = q1('.up-et', tx); if (!et) { et = el('div', 'up-et', '<div class="hr-k"></div><div class="hr-h"></div><div class="hr-s"></div>'); et.setAttribute('aria-hidden', 'true'); tx.appendChild(et); }
     var ec = q1('.up-ec', hr); if (!ec) { ec = el('div', 'hr-c up-ec'); ec.setAttribute('aria-hidden', 'true'); hr.appendChild(ec); }
-    /* où commence le tableau (sous le menu) et où passe le filet de la bande, en points de la page agrandie */
-    var hb = hr.getBoundingClientRect(), z = hr.offsetWidth ? hb.width / hr.offsetWidth : 1, h2 = nav && q1('.hd-2', nav), en = Math.round(((h2 ? h2.getBoundingClientRect().bottom : hb.top + 293) - hb.top) / z) + 'px', ly = ((hb.bottom - l.getBoundingClientRect().top) / z).toFixed(1) + 'px';
-    if (hr.style.getPropertyValue('--en') !== en) hr.style.setProperty('--en', en); if (hr.style.getPropertyValue('--ly') !== ly) hr.style.setProperty('--ly', ly);
+    /* où commence le tableau (sous le menu) et où passe le filet de la bande, en points de la page agrandie.
+       Le haut du tableau ne se mesure que lorsque l'en-tête est posé sur la une, en haut de page : dès que la page défile,
+       l'en-tête se replie et le tableau garde sa place dans la une. */
+    var hb = hr.getBoundingClientRect(), z = hr.offsetWidth ? hb.width / hr.offsetWidth : 1, ly = ((hb.bottom - l.getBoundingClientRect().top) / z).toFixed(1) + 'px';
+    var h2 = nav && nav.classList.contains('ov') && Math.abs(hb.top + (window.scrollY || 0)) < 3 && q1('.hd-2', nav); hme = !h2;
+    if (h2) { var en = Math.round((h2.getBoundingClientRect().bottom - hb.top) / z) + 'px'; if (hr.style.getPropertyValue('--en') !== en) hr.style.setProperty('--en', en); }
+    if (hr.style.getPropertyValue('--ly') !== ly) hr.style.setProperty('--ly', ly);
     function montrer(a) {
       clearTimeout(hmt); var r = a.dataset.rb || '', im = q1('img[data-r="' + r + '"]', eb); if (!im) { im = el('img'); im.alt = ''; im.dataset.r = r; im.src = 'menu-' + r + '.jpg'; eb.appendChild(im); }
       eb.dataset.r = r; void im.offsetWidth; $('img', eb).forEach(function (x) { x.classList.toggle('on', x === im); });
@@ -293,7 +297,9 @@
       as.forEach(function (a) { a.addEventListener('mouseenter', function () { montrer(a); }); a.addEventListener('focus', function () { montrer(a); }); });
       l.addEventListener('mouseleave', cacher); l.addEventListener('focusout', function (ev) { if (!l.contains(ev.relatedTarget)) cacher(); });
     }
-    if (!hmr) { hmr = 1; addEventListener('resize', function () { requestAnimationFrame(bandeM); }); if (document.fonts && document.fonts.ready) document.fonts.ready.then(bandeM); setTimeout(bandeM, 900); setTimeout(bandeM, 2400); }
+    if (!hmr) { hmr = 1; addEventListener('resize', function () { requestAnimationFrame(bandeM); }); if (document.fonts && document.fonts.ready) document.fonts.ready.then(bandeM); setTimeout(bandeM, 900); setTimeout(bandeM, 2400);
+      /* une mesure restée en attente (page chargée ou redimensionnée alors qu'elle avait défilé) se fait au retour en haut de page */
+      addEventListener('scroll', function () { if (hme && (window.scrollY || 0) < 28) { clearTimeout(hmq); hmq = setTimeout(bandeM, 420); } }, { passive: true }); }
   }
   function tout() { t = 0; savoirs(); if (q1('.pv-ar', host)) return; selection(); vitrine(); bandeau(); separe(); rubriques(); bande4(); bandeM(); }
   new MutationObserver(function () { if (!t) t = requestAnimationFrame(tout); }).observe(host, { childList: true, subtree: true });
