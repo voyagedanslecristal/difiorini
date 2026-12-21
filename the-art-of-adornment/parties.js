@@ -1,4 +1,5 @@
-/* Les grandes parties de la une (Héritage, Gemmes, Marchés, « À quoi sert le bijou », Maisons, Homo adornatus) :
+/* VALIDÉ par Laura-Rachel le 20 décembre 2026 : une ligne fine d'encre, d'un bord à l'autre de l'écran, au-dessus de chaque grande partie (?pt=h, par défaut).
+   Les grandes parties de la une (Héritage, Gemmes, Marchés, « À quoi sert le bijou », Maisons, Homo adornatus) :
    propositions pour les distinguer, à essayer. Rien ne change sans ?pt=.
    ?pt=1 les fenêtres : chaque partie est une salle, éclairée par sa fenêtre (la lumière du jour tombe sur le Lin)
    ?pt=2 les métiers de l'or : chaque grand titre est ouvragé dans un métier (taille-douce, facettes, guilloché, serti, martelé)
@@ -26,7 +27,8 @@
    ?pt=k le trait (la ligne se trace depuis le centre quand on arrive)
    Styles : parties.css. */
 (function () {
-  var M = (location.search.match(/[?&]pt=([1-9a-k])/) || [])[1] || ''; if (!M) return;
+  /* le filet d'encre (?pt=h) est le réglage de la une, choisi par Laura-Rachel le 20 décembre 2026 ; ?pt=0 l'enlève, les autres lettres restent à essayer */
+  var M = (location.search.match(/[?&]pt=([0-9a-k])/) || [])[1] || 'h'; if (M === '0') return;
   var H = document.documentElement; H.classList.add('gp', 'gp' + M);
   var NS = 'http://www.w3.org/2000/svg', PI = Math.PI;
   function $(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
