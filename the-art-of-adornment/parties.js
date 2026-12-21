@@ -348,8 +348,12 @@
   /* ───────── les calques ───────── */
   /* chaque bloc est une feuille de Lin translucide : les grandes parties, et aussi la frise, le lexique, le mot du jour, l'atlas
      et le collier de Bizmoune. La nouvelle feuille glisse par-dessus ; celle de dessous ralentit et se lit à travers, en semi-opacité. */
-  var CQ_N = 0, CQ = [], CQ_V = (location.search.match(/[?&]cq=([1-4])/) || [])[1] || '1', CQM = { '1': 48, '2': 0, '3': 48, '4': 48 };
+  var CQ_N = 0, CQ = [], CQ_V = (location.search.match(/[?&]cq=([1-6])/) || [])[1] || '1', CQM = { '1': 48, '2': 0, '3': 48, '4': 48, '5': 48, '6': 48 }, CQ_P = CQ_V === '5' || CQ_V === '6';
   if (M === 'l') H.classList.add('gp-cq' + CQ_V);
+  if (M === 'l' && CQ_V === '6') { (function () { var r = alea(23), w = 520, h = 520, o = '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '">', i;
+    for (i = 0; i < 90; i++) { var x = r() * w, y = r() * h, l = 30 + r() * 110, an = r() * PI * 2, dx = Math.cos(an) * l, dy = Math.sin(an) * l, k = (r() - 0.5) * 40, cl2 = r() < 0.55 ? '255,250,236' : '120,88,44';
+      [[0, 0], [-w, 0], [w, 0], [0, -h], [0, h]].forEach(function (q) { o += '<path d="M' + f(x + q[0]) + ' ' + f(y + q[1]) + 'q' + f(dx / 2 + k) + ' ' + f(dy / 2 - k) + ' ' + f(dx) + ' ' + f(dy) + '" fill="none" stroke="rgba(' + cl2 + ',' + (0.1 + r() * 0.16).toFixed(2) + ')" stroke-width="' + (0.5 + r() * 0.7).toFixed(2) + '"/>'; }); }
+    H.style.setProperty('--gp-fib', uri(o + '</svg>')); })(); }
   function estFeuille(e) {
     return e.classList.contains('pv-rs') || e.classList.contains('tf') || e.classList.contains('up-pi') || e.classList.contains('gp-mot') ||
       e.classList.contains('tg-at') || !!e.querySelector(':scope .phr');
@@ -392,7 +396,9 @@
       var t = cl((H - top) / H), a = ease(t), sous = CQ[i - 1];
       c.f.style.setProperty('--gp-a', a.toFixed(4));
       var sx = c.sec && CQ_V === '4' ? (c.f.dataset.s === '1' ? 1 : -1) : 0;
-      c.els.forEach(function (e) { e.style.transform = a < 1 ? (sx ? 'translateX(' + ((1 - a) * 90 * sx).toFixed(2) + 'px)' : 'translateY(' + ((1 - a) * (c.sec ? 20 : 34)).toFixed(2) + 'px)') : ''; });
+      /* 5, 6 · la feuille se dépose : elle arrive un peu plus près de l'œil, puis descend sur la page */
+      if (c.sec && CQ_P) { c.els.forEach(function (e) { e.style.transformOrigin = '50% 0'; e.style.transform = a < 1 ? 'translateY(' + ((1 - a) * 30).toFixed(2) + 'px) scale(' + (1 + (1 - a) * 0.04).toFixed(4) + ')' : ''; }); }
+      else c.els.forEach(function (e) { e.style.transform = a < 1 ? (sx ? 'translateX(' + ((1 - a) * 90 * sx).toFixed(2) + 'px)' : 'translateY(' + ((1 - a) * (c.sec ? 20 : 34)).toFixed(2) + 'px)') : ''; });
       if (sous && !c.sec) {
         var d = top >= H ? 0 : a, K = c.sec ? 0 : Math.min(H * 0.42, (c.h || H) * 0.8, sous.sec ? (sous.h || H) * 0.25 : H);
         /* celle de dessous ralentit : on la lit à travers la nouvelle feuille, puis elle s'efface doucement */
