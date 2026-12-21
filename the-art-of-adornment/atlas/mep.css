@@ -1372,3 +1372,4 @@ html{--trh:var(--mp-h,46px)!important}
 /* 311 · l'objet au survol de la ligne du temps */
 #host .tg > .mp-rule.v19 .tip{text-align:center}
 #host .tg > .mp-rule.v19 .tip img.ob{display:block;margin:0 auto 6px;max-width:96px;max-height:84px;width:auto;height:auto;filter:drop-shadow(0 5px 7px rgba(38,34,30,.2))}
+#host .tg > .mp-rule.v19 .tip img.ob.cad{filter:none;outline:1px solid rgba(38,34,30,.4);outline-offset:2px;max-height:64px}
