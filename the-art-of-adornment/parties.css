@@ -114,14 +114,32 @@ html.gpk .gp-b:not(:first-child)::before{content:"";position:absolute;left:0;rig
 
 /* ───────── les calques (?pt=l) ───────── */
 html.gpl,html.gpl body{overflow-x:clip}
-html.gpl .gp-cq{position:relative;will-change:transform}
-/* la feuille : du Lin opaque, d'un bord à l'autre, sous le contenu de sa partie et par-dessus la partie précédente */
+html.gpl .gp-cq{position:relative}
+/* la feuille : un Lin translucide, comme un papier calque, d'un bord à l'autre ; on lit à travers ce qui passe dessous */
 html.gpl .gp-fe{position:absolute;left:50%;top:-70px;width:400vw;margin-left:-200vw;z-index:-1;pointer-events:none;
-  background:#EFE5D3 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .32 0 0 0 0 .22 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E");
-  box-shadow:inset 0 1px 0 rgba(255,252,244,.95)}
-/* l'ombre que la feuille porte sur celle de dessous : large quand elle arrive, serrée quand elle se pose */
-html.gpl .gp-om{position:absolute;left:0;right:0;bottom:100%;height:calc(14px + (1 - var(--gp-a,0))*110px);
-  background:linear-gradient(to bottom,rgba(70,46,16,0),rgba(70,46,16,calc(.05 + var(--gp-a,0)*.05)) 60%,rgba(70,46,16,calc(.1 + var(--gp-a,0)*.12)))}
-/* la feuille de dessous s'assombrit à mesure qu'on la recouvre */
-html.gpl .gp-vo{position:absolute;inset:0;background:rgba(60,40,15,calc(var(--gp-d,0)*.07))}
+  background:rgba(240,231,214,.6);box-shadow:inset 0 1px 0 rgba(255,253,247,.95),inset 0 2px 0 rgba(255,253,247,.4)}
+/* l'ombre portée sur la feuille de dessous : large quand la feuille arrive, serrée quand elle se pose */
+html.gpl .gp-om{position:absolute;left:0;right:0;bottom:100%;height:calc(10px + (1 - var(--gp-a,0))*90px);
+  background:linear-gradient(to bottom,rgba(70,46,16,0),rgba(70,46,16,calc(.03 + var(--gp-a,0)*.04)) 60%,rgba(70,46,16,calc(.07 + var(--gp-a,0)*.08)))}
 html.gpl .gp-cq:first-child .gp-om{display:none}
+/* le mot du jour, sorti du bandeau du lexique */
+html.gpl .gp-mot{margin:0 0 40px}
+html.gpl .gp-mot .up-st{padding-top:22px}
+
+/* ───────── le titre de l'Atlas (?ta=) ───────── */
+.gp-at{position:relative;z-index:2;pointer-events:none}
+.gp-at h2{margin:0;font-weight:400}
+.gp-at i{font-style:normal}
+/* 1 · comme les rubriques : grandes capitales sur toute la largeur, couleur des titres, le globe passe devant */
+html.gp-ta1 .gp-at{height:calc(var(--gp-fs,238px)*.62);margin-bottom:calc(var(--gp-fs,238px)*-.18)}
+html.gp-ta1 .gp-at h2{display:flex;justify-content:space-between;font:400 calc(var(--gp-fs,238px)*.83)/1 'Libre Caslon Display',serif;color:var(--mo,#D0BB96);color:rgb(208,187,150)}
+/* 2 · l'italique : un grand « Atlas » en Garamond italique, la phrase sur sa ligne de base */
+html.gp-ta2 .gp-at{display:flex;align-items:baseline;justify-content:space-between;gap:40px;border-bottom:1px solid rgba(38,34,30,.4);padding-bottom:14px;margin-bottom:-64px}
+html.gp-ta2 .gp-at h2{font:italic 400 calc(var(--gp-fs,238px)*.62)/.9 'EB Garamond',serif;color:#26221E;letter-spacing:-.01em}
+html.gp-ta2 .gp-at p{margin:0;font:italic 400 26px/1.2 'EB Garamond',serif;color:#6a5c45;max-width:16em;text-align:right}
+/* 3 · le cartouche : comme sur une carte ancienne, entre deux filets, la phrase au-dessus, le nombre de lieux en dessous */
+html.gp-ta3 .gp-at{text-align:center;padding:26px 0 22px;border-top:1px solid rgba(38,34,30,.5);border-bottom:1px solid rgba(38,34,30,.5);margin-bottom:-64px}
+html.gp-ta3 .gp-at h2{font:400 calc(var(--gp-fs,238px)*.4)/1 'Libre Caslon Display',serif;letter-spacing:.32em;text-indent:.32em;text-transform:uppercase;color:#26221E;margin:10px 0 12px}
+html.gp-ta3 .gp-at p{margin:0;font:italic 400 22px/1.2 'EB Garamond',serif;color:#6a5c45}
+html.gp-ta3 .gp-at .gp-at-n{font:500 11px/1 'EB Garamond',serif;font-style:normal;letter-spacing:.2em;text-transform:uppercase;color:#8a7a5e}
+@media (max-width:760px){html.gp-ta2 .gp-at{display:block}html.gp-ta2 .gp-at p{text-align:left;font-size:19px;margin-top:8px}html.gp-ta3 .gp-at h2{font-size:15vw}}

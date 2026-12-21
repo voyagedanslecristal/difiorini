@@ -346,41 +346,73 @@
   function pasTrait() { bandes.forEach(function (b) { var t = b.getBoundingClientRect().top; b.style.setProperty('--gp-t', ease((innerHeight * 0.95 - t) / (innerHeight * 0.45)).toFixed(3)); }); }
 
   /* ───────── les calques ───────── */
+  /* chaque bloc est une feuille de Lin translucide : les grandes parties, et aussi la frise, le lexique, le mot du jour, l'atlas
+     et le collier de Bizmoune. La nouvelle feuille glisse par-dessus ; celle de dessous ralentit et se lit à travers, en semi-opacité. */
   var CQ = [];
+  function estFeuille(e) {
+    return e.classList.contains('pv-rs') || e.classList.contains('tf') || e.classList.contains('up-pi') || e.classList.contains('gp-mot') ||
+      e.classList.contains('tg-at') || !!e.querySelector(':scope .phr');
+  }
   function calques() {
     var ct = document.querySelector('.pv-ct'); if (!ct || !Z.length) return;
-    var k = Array.prototype.slice.call(ct.children), n = 0, cur = null;
-    CQ = Z.map(function () { return { els: [], f: null }; });
-    k.forEach(function (e) {
-      var i = -1; Z.forEach(function (p, j) { if (p.el === e) i = j; }); if (i >= 0) cur = i;
-      if (e.querySelector('.vit') || e.classList.contains('pv-ft')) cur = -2;
-      if (cur == null || cur < 0) return; CQ[cur].els.push(e); e.classList.add('gp-cq'); e.style.zIndex = String(cur + 2);
+    /* le mot du jour devient une feuille à lui : il sort du bandeau du lexique, avec la même mise en page */
+    var mj = ct.querySelector('.up-pi .up-mj');
+    if (mj && !ct.querySelector('.gp-mot')) { var w = document.createElement('div'); w.className = 'gp-mot'; w.innerHTML = '<div class="up-st"></div>'; w.firstChild.appendChild(mj); var pi = ct.querySelector('.up-pi'); pi.parentNode.insertBefore(w, pi.nextSibling); }
+    var cur = null; CQ = [];
+    Array.prototype.forEach.call(ct.children, function (e) {
+      if (e.querySelector('.vit') || e.classList.contains('pv-ft')) cur = false;
+      if (cur === false) return;
+      if (estFeuille(e) && (cur || e === Z[0].el)) { cur = { els: [], f: null }; CQ.push(cur); }
+      if (!cur) return; cur.els.push(e); e.classList.add('gp-cq'); e.style.zIndex = String(CQ.length + 1);
     });
-    CQ.forEach(function (c, i) { var e = c.els[0]; if (!e) return;
-      var f = e.querySelector(':scope > .gp-fe'); if (!f) { f = document.createElement('div'); f.className = 'gp-fe'; f.setAttribute('aria-hidden', 'true'); f.innerHTML = '<i class="gp-om"></i><i class="gp-vo"></i>'; e.insertBefore(f, e.firstChild); }
+    CQ.forEach(function (c, i) { var e = c.els[0];
+      var f = e.querySelector(':scope > .gp-fe'); if (!f) { f = document.createElement('div'); f.className = 'gp-fe'; f.setAttribute('aria-hidden', 'true'); f.innerHTML = '<i class="gp-om"></i>'; e.insertBefore(f, e.firstChild); }
       c.f = f; });
     poseCalques();
   }
   function poseCalques() {
-    CQ.forEach(function (c, i) { if (!c.f) return; var e = c.els[0], last = c.els[c.els.length - 1];
+    CQ.forEach(function (c) { if (!c.f) return; var e = c.els[0], last = c.els[c.els.length - 1];
       var r = e.getBoundingClientRect(), z = r.width / (e.offsetWidth || r.width) || 1, b = last.getBoundingClientRect();
-      c.z = z; c.f.style.height = ((b.bottom - r.top) / z + 90) + 'px'; });
+      /* la mesure se fait sans les décalages en cours */
+      var dy = (parseFloat((e.style.transform.match(/-?[\d.]+/) || [0])[0]) || 0) + (parseFloat(((e.style.translate || '').split(' ')[1]) || 0) || 0);
+      c.z = z; c.h = b.bottom - r.top; c.f.style.height = (c.h / z + 70) + 'px'; });
   }
   function pasCalques() {
+    var H = innerHeight;
     CQ.forEach(function (c, i) { if (!c.f) return;
       var top = c.els[0].getBoundingClientRect().top - 70 * (c.z || 1);
-      /* t : 0 quand le bord de la feuille entre en bas de l'écran, 1 quand il atteint le haut */
-      var t = cl((innerHeight - top) / innerHeight), a = ease(t), sous = CQ[i - 1];
+      var t = cl((H - top) / H), a = ease(t), sous = CQ[i - 1];
       c.f.style.setProperty('--gp-a', a.toFixed(4));
       c.els.forEach(function (e) { e.style.transform = a < 1 ? 'translateY(' + ((1 - a) * 34).toFixed(2) + 'px)' : ''; });
-      if (sous && sous.f) {
-        var d = top < innerHeight && top > -40 ? a : (top <= -40 ? 1 : 0);
-        sous.f.style.setProperty('--gp-d', d.toFixed(4));
-        /* la feuille de dessous ralentit : elle descend un peu pendant que la nouvelle monte */
-        sous.els.forEach(function (e) { e.style.translate = d > 0 && d < 1 ? '0 ' + (d * 70).toFixed(2) + 'px' : (d >= 1 ? '0 70px' : ''); e.style.filter = d > 0 ? 'brightness(' + (1 - 0.1 * d).toFixed(3) + ')' : ''; });
+      if (sous) {
+        var d = top >= H ? 0 : a, K = Math.min(H * 0.42, (c.h || H) * 0.8);
+        /* celle de dessous ralentit : on la lit à travers la nouvelle feuille, puis elle s'efface doucement */
+        sous.els.forEach(function (e) {
+          e.style.translate = d > 0 ? '0 ' + (d * K).toFixed(1) + 'px' : '';
+          e.style.opacity = d > 0 ? (1 - 0.5 * d * d).toFixed(3) : '';
+        });
       }
     });
   }
+
+  /* ───────── le titre de l'Atlas (?ta=1 à 3), à combiner avec ?pt= ───────── */
+  var TA = (location.search.match(/[?&]ta=([1-3])/) || [])[1] || '';
+  var ATT = { fr: ['Atlas', 'Les lieux où la parure a fait l’histoire'], en: ['Atlas', 'The places where adornment made history'], it: ['Atlante', 'I luoghi in cui l’ornamento ha fatto la storia'], zh: ['地图集', '饰物书写历史的地方'] };
+  function titreAtlas() {
+    if (!TA) return; H.classList.add('gp-ta' + TA);
+    var box = document.querySelector('.pv-ct > .tg-at'), fr = box && box.querySelector('iframe'); if (!box || !fr) return;
+    var lg = (window.TAOA && TAOA.lang ? TAOA.lang() : 'en'), t = ATT[lg] || ATT.en;
+    var hd = box.querySelector(':scope > .gp-at');
+    if (!hd) { hd = document.createElement('div'); hd.className = 'gp-at'; box.insertBefore(hd, fr); }
+    var key = lg + TA; if (hd.dataset.k !== key) { hd.dataset.k = key;
+      if (TA === '1') hd.innerHTML = '<h2 aria-label="' + t[0] + '">' + t[0].toUpperCase().split('').map(function (c) { return '<i>' + c + '</i>'; }).join('') + '</h2>';
+      if (TA === '2') hd.innerHTML = '<h2>' + t[0] + '</h2><p>' + t[1] + '</p>';
+      if (TA === '3') hd.innerHTML = '<p class="gp-at-l">' + t[1] + '</p><h2>' + t[0] + '</h2><p class="gp-at-n">148 · ' + (lg === 'fr' ? 'de la Préhistoire à nos jours' : 'from prehistory to the present day') + '</p>'; }
+    var m = document.querySelector('.n-rk .mj.n1') || document.querySelector('.n-rk .mj'); if (m) hd.style.setProperty('--gp-fs', getComputedStyle(m).fontSize);
+    try { var d = fr.contentDocument; if (d && d.head && !d.getElementById('gp-ta')) { var st = d.createElement('style'); st.id = 'gp-ta';
+      st.textContent = '#host .tg > .pv-cap .pv-sl' + (TA !== '1' ? ',#host .tg > .pv-cap .mp-ats,#host .tg > .pv-cap .mp-atn' : '') + '{visibility:hidden!important}'; d.head.appendChild(st); } } catch (e) {}
+  }
+  if (TA) setInterval(titreAtlas, 700);
 
   /* ───────── boucle ───────── */
   var pret = false;
