@@ -1,84 +1,111 @@
-/* Le cabinet de curiosités, à la place de la Vitrine : propositions du 21 décembre 2026 (voir cabinet.js). Rien ne s'applique sans ?cb=. */
+/* Le cabinet de curiosités, à la place de la Vitrine (voir cabinet.js). Rien ne s'applique sans ?cb=.
+   .cb-v2 = le cabinet d'Augsbourg, .cb-v1 = l'étagère de Chippendale ; avec ?cb=3 les deux sont montés et l'on passe de l'un à l'autre. */
 html.cb .nv.nv.nv .vit .n-vw,html.cb .nv.nv.nv .vit .vl{display:none!important}
 html.cb .nv.nv.nv .vit{position:relative;padding-bottom:0!important;overflow:hidden}
-html.cb .vit .cb-wr{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center}
+html.cb .vit .cb-wr{position:relative;z-index:3;display:flex;flex-direction:column}   /* en colonne : la marge négative d'une vue ne se confond pas avec celle du bloc */
+html.cb .vit .cb-vue{position:relative;display:flex;flex-direction:column;align-items:center}
+html.cb .vit .cb-vue[hidden]{display:none}
 html.cb .vit button{font:inherit;color:inherit}
 html.cb .vit .cb-cr{font:italic 400 calc(12.5*var(--u))/1.3 var(--g);color:rgba(80,70,59,.82);margin:0;text-align:center;letter-spacing:.01em}
 
 /* ───────── ?cb=1 · l'étagère de Chippendale ───────── */
-html.cb1 .vit .cb-wr{margin-top:calc(-236*var(--u))}
-html.cb1 .vit .cb-sc{position:relative;width:var(--cbw,calc(1240*var(--u)));max-width:none;aspect-ratio:1600/1300;flex:none}
-html.cb1 .vit .cb-dz{position:absolute;left:0;top:0;width:100%;height:auto;max-width:none;pointer-events:none;-webkit-user-select:none;user-select:none;clip-path:inset(0 0 12.9% 0);
+html.cb .vit .cb-v1{margin-top:calc(-236*var(--u))}
+html.cb .vit .cb-v1 .cb-sc{position:relative;width:var(--cbw,calc(1240*var(--u)));max-width:none;aspect-ratio:1600/1300;flex:none}
+html.cb .vit .cb-v1 .cb-dz{position:absolute;left:0;top:0;width:100%;height:auto;max-width:none;pointer-events:none;-webkit-user-select:none;user-select:none;clip-path:inset(0 0 12.9% 0);
   opacity:0;transform:translateY(calc(14*var(--u)));transition:opacity 1.1s ease,transform 1.3s cubic-bezier(.2,.7,.2,1)}
-html.cb1 .vit .cb-sc.cb-la .cb-dz{opacity:.93;transform:none}
-html.cb1 .vit .cb-o{position:absolute;display:block;margin:0;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:0;
+html.cb .vit .cb-v1 .cb-sc.cb-la .cb-dz{opacity:.93;transform:none}
+html.cb .vit .cb-v1 .cb-o{position:absolute;display:block;margin:0;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:0;
   opacity:0;transform:translateX(calc(var(--c)*62vw));transition:opacity .45s}
-html.cb1 .vit .cb-sc.cb-la .cb-o{opacity:1;transform:none;
+html.cb .vit .cb-v1 .cb-sc.cb-la .cb-o{opacity:1;transform:none;
   transition:transform 1.7s cubic-bezier(.16,.74,.18,1) calc(.25s + var(--i)*75ms),opacity .5s linear calc(.25s + var(--i)*75ms)}
-html.cb1 .vit .cb-sc.cb-la.cb-sur .cb-o{transition:opacity .5s}
-html.cb1 .vit .cb-sc.cb-la.cb-sur .cb-o:not(.cb-on){opacity:.72}
-html.cb1 .vit .cb-o img{position:relative;display:block;width:100%;height:auto;max-width:none;transform-origin:50% 100%;
+html.cb .vit .cb-v1 .cb-sc.cb-la.cb-sur .cb-o{transition:opacity .5s}
+html.cb .vit .cb-v1 .cb-sc.cb-la.cb-sur .cb-o:not(.cb-on){opacity:.72}
+html.cb .vit .cb-v1 .cb-o img{position:relative;display:block;width:100%;height:auto;max-width:none;transform-origin:50% 100%;
   filter:drop-shadow(0 calc(2*var(--u)) calc(3*var(--u)) rgba(60,40,15,.3));transition:transform .55s cubic-bezier(.2,.7,.2,1),filter .55s}
-html.cb1 .vit .cb-o.cb-s img{transform-origin:50% 0;filter:drop-shadow(calc(3*var(--u)) calc(5*var(--u)) calc(5*var(--u)) rgba(60,40,15,.26))}
+html.cb .vit .cb-v1 .cb-o.cb-s img{transform-origin:50% 0;filter:drop-shadow(calc(3*var(--u)) calc(5*var(--u)) calc(5*var(--u)) rgba(60,40,15,.26))}
 /* l'ombre de contact sur le plateau */
-html.cb1 .vit .cb-om{position:absolute;left:4%;right:4%;bottom:calc(-5*var(--u));height:calc(11*var(--u));border-radius:50%;
+html.cb .vit .cb-v1 .cb-om{position:absolute;left:4%;right:4%;bottom:calc(-5*var(--u));height:calc(11*var(--u));border-radius:50%;
   background:radial-gradient(closest-side,rgba(50,34,14,.5),rgba(50,34,14,0));transition:opacity .55s,transform .55s}
-html.cb1 .vit .cb-o.cb-s .cb-om{display:none}
-html.cb1 .vit .cb-o.cb-on img,html.cb1 .vit .cb-o:focus-visible img{transform:translateY(-4%) scale(1.09);filter:drop-shadow(0 calc(9*var(--u)) calc(10*var(--u)) rgba(60,40,15,.26))}
-html.cb1 .vit .cb-o.cb-on .cb-om{opacity:.55;transform:scale(.86)}
-html.cb1 .vit .cb-o.cb-s.cb-on img{transform:none;animation:cb-balance 2.4s cubic-bezier(.3,0,.3,1)}
+html.cb .vit .cb-v1 .cb-o.cb-s .cb-om{display:none}
+html.cb .vit .cb-v1 .cb-o.cb-on img,html.cb .vit .cb-v1 .cb-o:focus-visible img{transform:translateY(-4%) scale(1.09);filter:drop-shadow(0 calc(9*var(--u)) calc(10*var(--u)) rgba(60,40,15,.26))}
+html.cb .vit .cb-v1 .cb-o.cb-on .cb-om{opacity:.55;transform:scale(.86)}
+html.cb .vit .cb-v1 .cb-o.cb-s.cb-on img{transform:none;animation:cb-balance 2.4s cubic-bezier(.3,0,.3,1)}
 @keyframes cb-balance{0%{transform:rotate(0)}18%{transform:rotate(3.2deg)}42%{transform:rotate(-2.2deg)}64%{transform:rotate(1.2deg)}84%{transform:rotate(-.5deg)}100%{transform:rotate(0)}}
-html.cb1 .vit .cb-o.cb-pris{visibility:hidden}
+html.cb .vit .cb-v1 .cb-o.cb-pris{visibility:hidden}
 /* le cartel, sous le dernier plateau, entre les deux colliers */
-html.cb1 .vit .cb-lg{position:absolute;left:35.5%;width:29%;top:86.2%;height:11%;text-align:center;pointer-events:none;opacity:0;transition:opacity .8s 1.2s}
-html.cb1 .vit .cb-sc.cb-la .cb-lg{opacity:1}
-html.cb1 .vit .cb-lg p{position:absolute;left:0;right:0;top:0;margin:0;opacity:0;transform:translateY(calc(5*var(--u)));transition:opacity .35s,transform .45s}
-html.cb1 .vit .cb-lg p.on{opacity:1;transform:none;transition:opacity .5s .08s,transform .6s .08s}
-html.cb1 .vit .cb-lg b{display:block;font:400 calc(28*var(--u))/1.08 var(--cd);color:var(--ink);letter-spacing:-.003em;text-wrap:balance}
-html.cb1 .vit .cb-lg span{display:block;margin-top:calc(8*var(--u));font:italic 400 calc(16.5*var(--u))/1.28 var(--g);color:var(--dk);text-wrap:balance}
-html.cb1 .vit .cb-cr{position:absolute;left:33%;width:34%;bottom:calc(15*var(--u));text-wrap:balance;opacity:0;transition:opacity .8s 1.4s}
-html.cb1 .vit .cb-sc.cb-la .cb-cr{opacity:1}
+html.cb .vit .cb-v1 .cb-lg{position:absolute;left:35.5%;width:29%;top:86.2%;height:11%;text-align:center;pointer-events:none;opacity:0;transition:opacity .8s 1.2s}
+html.cb .vit .cb-v1 .cb-sc.cb-la .cb-lg{opacity:1}
+html.cb .vit .cb-v1 .cb-lg p{position:absolute;left:0;right:0;top:0;margin:0;opacity:0;transform:translateY(calc(5*var(--u)));transition:opacity .35s,transform .45s}
+html.cb .vit .cb-v1 .cb-lg p.on{opacity:1;transform:none;transition:opacity .5s .08s,transform .6s .08s}
+html.cb .vit .cb-v1 .cb-lg b{display:block;font:400 calc(28*var(--u))/1.08 var(--cd);color:var(--ink);letter-spacing:-.003em;text-wrap:balance}
+html.cb .vit .cb-v1 .cb-lg span{display:block;margin-top:calc(8*var(--u));font:italic 400 calc(16.5*var(--u))/1.28 var(--g);color:var(--dk);text-wrap:balance}
+html.cb .vit .cb-v1 .cb-cr{position:absolute;left:33%;width:34%;bottom:calc(15*var(--u));text-wrap:balance;opacity:0;transition:opacity .8s 1.4s}
+html.cb .vit .cb-v1 .cb-sc.cb-la .cb-cr{opacity:1}
 /* le sol : un filet d'encre sur toute la largeur, l'étagère y pose ses pieds */
-html.cb1 .vit .cb-sol{position:absolute;left:50%;bottom:0;width:100vw;margin-left:-50vw;height:1px;background:rgba(38,34,30,.5)}
+html.cb .vit .cb-v1 .cb-sol{position:absolute;left:50%;bottom:0;width:100vw;margin-left:-50vw;height:1px;background:rgba(38,34,30,.5);opacity:0;transition:opacity .5s}
+html.cb .vit .cb-v1 .cb-sc.cb-la .cb-sol{opacity:1}
 /* l'étiquette de l'objet survolé, au bord de son plateau */
-html.cb1 .vit .cb-eq{position:absolute;left:50%;top:calc(100% + 16*var(--u));width:max-content;max-width:calc(236*var(--u));box-sizing:border-box;padding:calc(10*var(--u)) calc(15*var(--u)) calc(11*var(--u));text-align:center;pointer-events:none;z-index:4;
+html.cb .vit .cb-v1 .cb-eq{position:absolute;left:50%;top:calc(100% + 16*var(--u));width:max-content;max-width:calc(236*var(--u));box-sizing:border-box;padding:calc(10*var(--u)) calc(15*var(--u)) calc(11*var(--u));text-align:center;pointer-events:none;z-index:4;
   background:linear-gradient(178deg,rgba(247,241,229,.97),rgba(242,234,218,.97));box-shadow:inset 0 0 0 1px rgba(96,72,38,.13),0 calc(8*var(--u)) calc(16*var(--u)) calc(-8*var(--u)) rgba(70,46,16,.34);
   opacity:0;transform:translate(-50%,calc(5*var(--u)));transition:opacity .28s,transform .4s}
-html.cb1 .vit .cb-o.cb-s .cb-eq{top:calc(100% + 9*var(--u))}
-html.cb1 .vit .cb-o.cb-on{z-index:3}
-html.cb1 .vit .cb-o.cb-on .cb-eq,html.cb1 .vit .cb-o:focus-visible .cb-eq{opacity:1;transform:translate(-50%,0);transition:opacity .4s .06s,transform .5s .06s}
-html.cb1 .vit .cb-eq b{display:block;font:400 calc(19.5*var(--u))/1.1 var(--cd);color:var(--ink);text-wrap:balance}
-html.cb1 .vit .cb-eq span{display:block;margin-top:calc(4*var(--u));font:italic 400 calc(14.5*var(--u))/1.25 var(--g);color:var(--dk);text-wrap:balance}
+html.cb .vit .cb-v1 .cb-o.cb-s .cb-eq{top:calc(100% + 9*var(--u))}
+html.cb .vit .cb-v1 .cb-o.cb-on{z-index:3}
+html.cb .vit .cb-v1 .cb-o.cb-on .cb-eq,html.cb .vit .cb-v1 .cb-o:focus-visible .cb-eq{opacity:1;transform:translate(-50%,0);transition:opacity .4s .06s,transform .5s .06s}
+html.cb .vit .cb-v1 .cb-eq b{display:block;font:400 calc(19.5*var(--u))/1.1 var(--cd);color:var(--ink);text-wrap:balance}
+html.cb .vit .cb-v1 .cb-eq span{display:block;margin-top:calc(4*var(--u));font:italic 400 calc(14.5*var(--u))/1.25 var(--g);color:var(--dk);text-wrap:balance}
 
 /* ───────── ?cb=2 · le cabinet d'Augsbourg ───────── */
-html.cb2 .vit .cb-wr{margin-top:calc(-98*var(--u));padding-bottom:calc(16*var(--u))}
-html.cb2 .vit .cb-sc{position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--cbk,calc(880*var(--u))) minmax(0,1fr);align-items:center;width:100%;max-width:calc(1520*var(--u))}
-html.cb2 .vit .cb-mb{position:relative;aspect-ratio:2285/1608}
-html.cb2 .vit .cb-kp{position:absolute;inset:0;width:100%;height:100%;max-width:none;pointer-events:none;-webkit-user-select:none;user-select:none;
+html.cb .vit .cb-v2{margin-top:calc(-98*var(--u));padding-bottom:calc(16*var(--u))}
+html.cb .vit .cb-v2 .cb-sc{position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--cbk,calc(880*var(--u))) minmax(0,1fr);align-items:center;width:100%;max-width:calc(1520*var(--u))}
+html.cb .vit .cb-v2 .cb-mb{position:relative;aspect-ratio:2285/1608}
+html.cb .vit .cb-v2 .cb-kp{position:absolute;inset:0;width:100%;height:100%;max-width:none;pointer-events:none;-webkit-user-select:none;user-select:none;
   filter:drop-shadow(0 calc(5*var(--u)) calc(7*var(--u)) rgba(50,34,14,.34))}
-html.cb2 .vit .cb-ti{position:absolute;margin:0;padding:0;border:0;background:none;cursor:pointer;outline:0;-webkit-tap-highlight-color:transparent}
+html.cb .vit .cb-v2 .cb-ti{position:absolute;margin:0;padding:0;border:0;background:none;cursor:pointer;outline:0;-webkit-tap-highlight-color:transparent}
 /* l'intérieur du tiroir, doublé de soie aigue-marine, se voit au-dessus de la façade quand il s'ouvre */
-html.cb2 .vit .cb-ti::before{content:"";position:absolute;left:3%;right:3%;top:0;height:20%;background:linear-gradient(to bottom,#15100a 0,#1f3a36 30%,#4f8f86 68%,#7fbdb0 100%);opacity:0;transition:opacity .3s}
-html.cb2 .vit .cb-ti.cb-op::before{opacity:1}
-html.cb2 .vit .cb-ti.cb-po::before{display:none}
-html.cb2 .vit .cb-ti.cb-po.cb-op .cb-fa,html.cb2 .vit .cb-ti.cb-po:focus-visible .cb-fa{transform:scale(1.06)}
-html.cb2 .vit .cb-fa{position:absolute;inset:0;background-image:url(cabinet/kunstschrank.webp);background-repeat:no-repeat;transition:transform .8s cubic-bezier(.2,.7,.2,1),box-shadow .8s}
-html.cb2 .vit .cb-ti.cb-op{z-index:2}
-html.cb2 .vit .cb-ti.cb-op .cb-fa,html.cb2 .vit .cb-ti:focus-visible .cb-fa{transform:translateY(15%) scale(1.09);box-shadow:0 calc(10*var(--u)) calc(18*var(--u)) rgba(20,12,4,.55),0 0 0 1px rgba(20,12,4,.22)}
-html.cb2 .vit .cb-co{position:relative;align-self:stretch;transition:opacity .45s}
-html.cb2 .vit.cb-ouv .cb-co{opacity:0}
-html.cb2 .vit .cb-cu{position:absolute;left:0;right:0;top:52%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 calc(18*var(--u));transition:opacity .45s}
-html.cb2 .vit .cb-cu.cb-so{opacity:0;pointer-events:none}
-html.cb2 .vit .cb-cu button{display:block;margin:0;padding:0;border:0;background:none;cursor:pointer;outline:0}
-html.cb2 .vit .cb-cu img{display:block;width:auto;height:auto;max-width:calc(250*var(--u));max-height:calc(310*var(--u));
+html.cb .vit .cb-v2 .cb-ti::before{content:"";position:absolute;left:3%;right:3%;top:0;height:20%;background:linear-gradient(to bottom,#15100a 0,#1f3a36 30%,#4f8f86 68%,#7fbdb0 100%);opacity:0;transition:opacity .3s}
+html.cb .vit .cb-v2 .cb-ti.cb-op::before{opacity:1}
+html.cb .vit .cb-v2 .cb-ti.cb-po::before{display:none}
+html.cb .vit .cb-v2 .cb-ti.cb-po.cb-op .cb-fa,html.cb .vit .cb-v2 .cb-ti.cb-po:focus-visible .cb-fa{transform:scale(1.06)}
+html.cb .vit .cb-v2 .cb-fa{position:absolute;inset:0;background-image:url(cabinet/kunstschrank.webp);background-repeat:no-repeat;transition:transform .8s cubic-bezier(.2,.7,.2,1),box-shadow .8s}
+html.cb .vit .cb-v2 .cb-ti.cb-op{z-index:2}
+html.cb .vit .cb-v2 .cb-ti.cb-op .cb-fa,html.cb .vit .cb-v2 .cb-ti:focus-visible .cb-fa{transform:translateY(15%) scale(1.09);box-shadow:0 calc(10*var(--u)) calc(18*var(--u)) rgba(20,12,4,.55),0 0 0 1px rgba(20,12,4,.22)}
+html.cb .vit .cb-v2 .cb-co{position:relative;align-self:stretch;transition:opacity .45s}
+html.cb .vit.cb-ouv .cb-v2 .cb-co{opacity:0}
+html.cb .vit .cb-v2 .cb-cu{position:absolute;left:0;right:0;top:52%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 calc(18*var(--u));transition:opacity .45s}
+html.cb .vit .cb-v2 .cb-cu.cb-so{opacity:0;pointer-events:none}
+html.cb .vit .cb-v2 .cb-cu button{display:block;margin:0;padding:0;border:0;background:none;cursor:pointer;outline:0}
+html.cb .vit .cb-v2 .cb-cu img{display:block;width:auto;height:auto;max-width:calc(250*var(--u));max-height:calc(310*var(--u));
   filter:drop-shadow(0 calc(10*var(--u)) calc(12*var(--u)) rgba(60,40,15,.26));transition:transform 1.25s cubic-bezier(.2,.7,.15,1),opacity .5s}
-html.cb2 .vit .cb-cu.cb-en img{opacity:0;transition:none}
-html.cb2 .vit .cb-cu button.cb-pris{visibility:hidden}
-html.cb2 .vit .cb-cn{font:400 calc(28*var(--u))/1.08 var(--cd);color:var(--ink);margin:calc(24*var(--u)) 0 0;text-wrap:balance;transition:opacity .7s .55s}
-html.cb2 .vit .cb-ca{font:italic 400 calc(16.5*var(--u))/1.28 var(--g);color:var(--dk);margin:calc(8*var(--u)) 0 0;text-wrap:balance;transition:opacity .7s .7s}
-html.cb2 .vit .cb-cu.cb-en .cb-cn,html.cb2 .vit .cb-cu.cb-en .cb-ca{opacity:0;transition:none}
-html.cb2 .vit .cb-sol{display:block;width:100vw;height:1px;margin-top:calc(-3*var(--u));background:rgba(38,34,30,.5)}
-html.cb2 .vit .cb-cr{margin-top:calc(13*var(--u))}
+html.cb .vit .cb-v2 .cb-cu.cb-en img{opacity:0;transition:none}
+html.cb .vit .cb-v2 .cb-cu button.cb-pris{visibility:hidden}
+html.cb .vit .cb-v2 .cb-cn{font:400 calc(28*var(--u))/1.08 var(--cd);color:var(--ink);margin:calc(24*var(--u)) 0 0;text-wrap:balance;transition:opacity .7s .55s}
+html.cb .vit .cb-v2 .cb-ca{font:italic 400 calc(16.5*var(--u))/1.28 var(--g);color:var(--dk);margin:calc(8*var(--u)) 0 0;text-wrap:balance;transition:opacity .7s .7s}
+html.cb .vit .cb-v2 .cb-cu.cb-en .cb-cn,html.cb .vit .cb-v2 .cb-cu.cb-en .cb-ca{opacity:0;transition:none}
+html.cb .vit .cb-v2 .cb-sol{display:block;width:100vw;height:1px;margin-top:calc(-3*var(--u));background:rgba(38,34,30,.5)}
+
+/* ───────── ?cb=3 · « Tout voir » et « Revenir au cabinet » : une vue quitte la scène, l'autre y entre ───────── */
+html.cb .vit .cb-tv{margin:calc(18*var(--u)) 0 0;line-height:1;text-align:center}
+html.cb .vit .cb-bt{font:500 calc(11*var(--u))/1 var(--o);letter-spacing:.22em;text-transform:uppercase;color:var(--ink);background:none;border:0;border-bottom:1px solid rgba(38,34,30,.42);margin:0;padding:calc(8*var(--u)) 0 calc(8*var(--u)) .22em;cursor:pointer;outline:0;transition:border-color .3s}
+html.cb .vit .cb-bt:hover,html.cb .vit .cb-bt:focus-visible{border-bottom-color:var(--red)}
+html.cb .vit .cb-to::after{content:"\00a0\00a0→";display:inline-block;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+html.cb .vit .cb-to:hover::after{transform:translateX(calc(5*var(--u)))}
+html.cb .vit .cb-re::before{content:"←\00a0\00a0";display:inline-block;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+html.cb .vit .cb-re:hover::before{transform:translateX(calc(-5*var(--u)))}
+html.cb .vit .cb-v2 .cb-cr{margin-top:calc(13*var(--u))}
+html.cb .vit .cb-wr.cb-h{transition:height 1.2s cubic-bezier(.45,0,.2,1)}
+html.cb .vit.cb-chg .cb-wr{pointer-events:none}
+html.cb .vit .cb-vue.cb-sort{position:absolute;left:0;right:0;top:0}
+/* le cabinet glisse vers la coulisse de gauche, comme un châssis de théâtre, et en revient */
+html.cb .vit .cb-v2 .cb-mb{transition:transform 1.35s cubic-bezier(.5,0,.16,1)}
+html.cb .vit .cb-v2.cb-loin .cb-mb{transform:translateX(-112vw)}
+html.cb .vit .cb-v2 .cb-sol,html.cb .vit .cb-v2 .cb-tv,html.cb .vit .cb-v2 .cb-cr{transition:opacity .45s}
+html.cb .vit .cb-v2.cb-vide .cb-co,html.cb .vit .cb-v2.cb-vide .cb-sol,html.cb .vit .cb-v2.cb-vide .cb-tv,html.cb .vit .cb-v2.cb-vide .cb-cr{opacity:0;transition:opacity .35s}
+/* l'étagère : les objets repartent chacun de son côté, le dessin s'efface */
+html.cb .vit .cb-v1 .cb-sc.cb-part .cb-o{transition:transform 1s cubic-bezier(.55,0,.85,.5) calc(var(--i)*20ms),opacity .25s linear calc(.75s + var(--i)*20ms)}
+html.cb .vit .cb-v1 .cb-sc.cb-part .cb-dz{transition:opacity .7s .25s,transform .9s .25s}
+html.cb .vit .cb-v1 .cb-sc.cb-part .cb-lg,html.cb .vit .cb-v1 .cb-sc.cb-part .cb-cr{transition:opacity .3s}
+html.cb .vit .cb-v1 .cb-tv{padding-bottom:calc(20*var(--u));opacity:0;transition:opacity .3s}
+html.cb .vit .cb-v1 .cb-sc.cb-la~.cb-tv{opacity:1;transition:opacity .7s 1.7s}
 
 /* ───────── la fiche : une feuille de calque posée sur le cabinet, l'objet en grand, son explication ───────── */
 html.cb .vit .cb-fi{position:absolute;left:0;right:0;top:0;margin:0 auto;width:min(calc(1160*var(--u)),calc(100% - 32px));box-sizing:border-box;z-index:5;
@@ -120,21 +147,21 @@ html.cb .vit .cb-vol.cb-ch{opacity:0}
 
 /* ───────── téléphone : l'étagère se parcourt du doigt, la fiche en une colonne ───────── */
 @media (max-width:760px){
-  html.cb1 .vit .cb-wr{margin-top:-30px;align-items:flex-start;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-  html.cb1 .vit .cb-wr::-webkit-scrollbar{display:none}
-  html.cb1 .vit .cb-sc{--cbw:900px;--u:.72px}
-  html.cb1 .vit .cb-o{transform:none}
-  html.cb1 .vit .cb-sol{left:0;width:100%;margin-left:0}
-  html.cb2 .vit .cb-cr{font-size:11px;padding:0 18px}
-  html.cb2 .vit .cb-wr{margin-top:-20px}
-  html.cb2 .vit .cb-sc{grid-template-columns:1fr 1fr;--u:.6px}
-  html.cb2 .vit .cb-mb{grid-column:1/3;grid-row:1;width:100%}
-  html.cb2 .vit .cb-co{grid-row:2;min-height:250px}
+  html.cb .vit .cb-v1{margin-top:-30px;align-items:flex-start;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  html.cb .vit .cb-v1::-webkit-scrollbar{display:none}
+  html.cb .vit .cb-v1 .cb-sc{--cbw:900px;--u:.72px}
+  html.cb .vit .cb-v1 .cb-o{transform:none}
+  html.cb .vit .cb-v1 .cb-sol{left:0;width:100%;margin-left:0}
+  html.cb .vit .cb-v2 .cb-cr{font-size:11px;padding:0 18px}
+  html.cb .vit .cb-v2{margin-top:-20px}
+  html.cb .vit .cb-v2 .cb-sc{grid-template-columns:1fr 1fr;--u:.6px}
+  html.cb .vit .cb-v2 .cb-mb{grid-column:1/3;grid-row:1;width:100%}
+  html.cb .vit .cb-v2 .cb-co{grid-row:2;min-height:250px}
   html.cb .vit .cb-fi{grid-template-columns:1fr;padding:54px 22px 26px;--u:.8px}
   html.cb .vit .cb-im{height:230px;margin-bottom:18px}
   html.cb .vit .cb-tx h3{font-size:34px}
 }
 @media (prefers-reduced-motion:reduce){
-  html.cb1 .vit .cb-o,html.cb1 .vit .cb-sc.cb-la .cb-o{transform:none;transition:opacity .4s}
-  html.cb1 .vit .cb-o.cb-s.cb-on img{animation:none}
+  html.cb .vit .cb-v1 .cb-o,html.cb .vit .cb-v1 .cb-sc.cb-la .cb-o{transform:none;transition:opacity .4s}
+  html.cb .vit .cb-v1 .cb-o.cb-s.cb-on img{animation:none}
 }
