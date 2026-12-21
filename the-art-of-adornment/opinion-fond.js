@@ -2,9 +2,11 @@
    monte dans l'écran (sa précision du 21 décembre, 19 h 01) (essais du 21 décembre, ?of=1 à 3 ; sans ?of=, rien ne change).
    1 la toile : la peinture de la couverture se poursuit sous le calque ; 2 la nuit : la même, dans l'ombre ;
    3 l'or : un fond d'or à la feuille, lisse ;
-   4 le portrait d'Ingres ; 5 le triptyque des trois essais ; 6 le détail d'Ingres ; 7 la couronne de près ; 8 l'aube ; 9 l'ombre. */
+   4 le portrait d'Ingres ; 5 le triptyque des trois essais ; 6 le détail d'Ingres ; 7 la couronne de près ; 8 l'aube ; 9 l'ombre.
+   Quatrième série (« propose-moi des choses », 19 h 07) : a le plafond de Tiepolo, b le couchant, c le clair de lune de Dahl,
+   d le soir de Friedrich, e le ciel de Turner, f la voûte de Saint-Pierre (Panini), g la galerie de Panini, h la pietra dura, i les nuages de Loubon. */
 (function () {
-  var m = /[?&]of=([1-9])/.exec(location.search); if (!m) return;
+  var m = /[?&]of=([1-9a-i])/.exec(location.search); if (!m) return;
   var V = m[1], de = document.documentElement; de.classList.add('of', 'of-' + V);
   var fd, op, cq, raf = 0, img = '';
   function couv() {
@@ -16,6 +18,7 @@
     op = document.querySelector('.op0'); cq = op && op.closest('.gp-cq'); if (!op || !cq) return false;
     if (!fd) { fd = document.createElement('div'); fd.className = 'of-fd'; fd.setAttribute('aria-hidden', 'true'); fd.innerHTML = '<div class="of-im"></div><div class="of-vo"></div>'; document.body.insertBefore(fd, document.body.firstChild); }
     var IM = { 1: 1, 2: 1, 4: 'grand-self-purchase.jpg', 6: 'grand-self-purchase.jpg', 7: 'grand-gold.jpg', 5: 'grand-gold.jpg|grand-self-purchase.jpg|grand-icon.jpg' }[V];
+    var NV = { a: 'plafond', b: 'couchant', c: 'clair-de-lune', d: 'friedrich', e: 'turner', f: 'saint-pierre', g: 'galerie', h: 'pietra-dura', i: 'nuages' }[V]; if (NV) IM = 'une/of-' + V + '-' + NV + '.webp';
     if (IM) { var s = IM === 1 ? couv() : IM; if (s !== img) { img = s; var im = fd.firstChild;
       if (V === '5') im.innerHTML = s.split('|').map(function (u) { return '<b style="background-image:url(' + u + ')"></b>'; }).join(''); else im.style.backgroundImage = 'url(' + s + ')'; } }
     pose(); return true;
@@ -24,7 +27,9 @@
     /* la bande : du bas de la couverture au haut de la scène d'Opinion (le grand mot et les œuvres), sous la partie vide du calque */
     var av = cq.previousElementSibling, y = scrollY, sc = op.querySelector('.sc') || op;
     var top = av ? av.getBoundingClientRect().bottom + y - 2 : cq.getBoundingClientRect().top + y - 70;
-    var bas = sc.getBoundingClientRect().top + y - (parseFloat((cq.style.translate || '0 0').split(' ')[1]) || 0) + 70;
+    var gl = parseFloat((cq.style.translate || '0 0').split(' ')[1]) || 0;
+    /* séries 1 à 9 : la bande au-dessus du mot ; série a à i : tout le calque, de la couverture au bas d'Opinion */
+    var bas = /[a-i]/.test(V) ? cq.getBoundingClientRect().bottom + y - gl + 30 : sc.getBoundingClientRect().top + y - gl + 70;
     fd.style.top = Math.round(top) + 'px'; fd.style.height = Math.round(bas - top) + 'px';
   }
   function maj() {
