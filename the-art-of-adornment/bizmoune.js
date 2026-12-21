@@ -17,7 +17,7 @@
    Elle n'apparaît pas en fondu : elle se dépose en gouttelettes, main après main, comme le pigment soufflé (semis() prépare le masque, peindre() le pose). Les coquillages de Bizmoune passent devant, en relief.
    t d'une main à l'autre (une main paraît, les coquillages au creux de la paume, une seconde main, le fil se tend de l'une à l'autre, les coquillages s'y égrènent, puis toute la foule des mains),
    r la paroi des mains (la phrase sur la roche nue, le rang glisse en bas), s les mains levées (le rang sous le titre, toutes les mains libres, la phrase au pied).
-   Avec ?bz, le bloc quitte sa place (avant Maisons) pour se tenir entre Homo adornatus et la Vitrine, comme elle l'a demandé le 21 décembre.
+   Le bloc se tient désormais entre Homo adornatus et la Vitrine, comme elle l'a demandé le 21 décembre (une-blocs.js).
    Styles : bizmoune.css. Le clic garde l'entrée dans l'essai de la une. */
 (function () {
   'use strict';
@@ -825,15 +825,8 @@
   function boucle() { raf = requestAnimationFrame(function (now) { raf = 0; if (cur && cur.f && document.contains(cur.w)) { var r = cur.w.getBoundingClientRect(); if (r.bottom > -300 && r.top < innerHeight + 300 || !cur.vu) { cur.vu = 1; cur.f(window.BZ_T != null ? window.BZ_T : now - t0); } } boucle(); }); }
   window.TAOABiz = { pas: function (ms) { if (cur && cur.f) cur.f(ms); } };   /* pour les captures : avancer l'horloge à la main */
 
-  /* à l'essai, le bloc se tient entre Homo adornatus et la Vitrine (demande du 21 décembre 2026). Une fois la scène choisie, c'est phrase() dans une-blocs.js qui l'y posera, et ceci disparaîtra.
-     Les calques (parties.js) ne refont leur compte que si le nombre de blocs change : un témoin vide est ajouté, ou retiré, à chaque déplacement. */
-  function place(p) {
-    var b = p.closest('.nv'), v = q1('.pv-ct .vit', host), ct, m; v = v && v.closest('.nv');
-    if (!b || !v || v === b || b.parentNode !== v.parentNode || b.nextElementSibling === v) return;
-    ct = v.parentNode; ct.insertBefore(b, v); if ('rst'.indexOf(BZ) >= 0) b.classList.add('bz-nv');
-    m = q1(':scope > .bz-ici', ct); if (m) m.remove(); else { m = document.createElement('i'); m.className = 'bz-ici'; m.hidden = true; ct.appendChild(m); }
-  }
-  function voir() { var p = q1('.nv .phr', host); if (!p) return; place(p); if (!q1('.bz', p) && q1('svg', p)) monte(p); }
+  /* la paroi n'a pas de feuille de vélin derrière elle : le bloc qui la porte est marqué pour bizmoune.css */
+  function voir() { var p = q1('.nv .phr', host); if (!p) return; if ('rst'.indexOf(BZ) >= 0) p.closest('.nv').classList.add('bz-nv'); if (!q1('.bz', p) && q1('svg', p)) monte(p); }
   new MutationObserver(function () { clearTimeout(tick); tick = setTimeout(voir, 60); }).observe(host, { childList: true, subtree: true });
   voir();
 })();
