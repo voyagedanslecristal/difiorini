@@ -164,7 +164,7 @@
      le fil part de la première paume et rejoint l'autre (.15 à .31), un nœud à chaque bout ; les coquillages glissent un à un (.23 à .69) ; la foule des mains se dépose (.42 à .85), les légendes viennent (.45 à .75) ;
      la seconde ligne monte (.58 à .84), puis la phrase (.8 à 1). Avec les mouvements réduits, tout est posé d'emblée. */
   function deMain(c) {
-    var G = null, cn = q1('.bz-pm', c.w), mur = q1('.bz-mur', c.w), h2 = q1('.bz-t', c.w), qu = q1('.bz-q', c.w), bas = q1('.bz-bas', c.w), ca = q1('.bz-ca', c.w), der = -1, im = new Image(), pret = 0, DUR = 7.2;
+    var G = null, cn = q1('.bz-pm', c.w), mur = q1('.bz-mur', c.w), h2 = q1('.bz-t', c.w), qu = q1('.bz-q', c.w), bas = q1('.bz-bas', c.w), ca = q1('.bz-ca', c.w), der = -1, mi = null, im = new Image(), pret = 0, DUR = 7.2;
     var g1 = null, g2 = null, L1 = [], L2 = [], vu1 = -9, vu2 = -9;
     var NS = 'http://www.w3.org/2000/svg', om = document.createElementNS(NS, 'path'), nd = document.createElementNS(NS, 'path'); om.setAttribute('class', 'bz-om'); nd.setAttribute('class', 'bz-nd'); c.th.parentNode.insertBefore(om, c.th); c.th.parentNode.appendChild(nd);
     if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('400 80px "Libre Caslon Display"'), document.fonts.load('italic 400 80px "EB Garamond"'), document.fonts.load('500 12px Outfit')]).then(function () { c.W = 0; }, function () {});
@@ -229,11 +229,12 @@
       K.forEach(function (s) { s.af = Lt / 2 - K.len / 2 + s.d; });
       for (i = 0; i < N; i++) if (c.E[i]) c.E[i].style.display = 'none'; K.forEach(function (s) { c.E[s.i].style.display = ''; });
       var cle = [Math.round(Wi), Hm, c.z.toFixed(3), Math.round(oc), Math.round(W), Math.round(Dt)].join('/'), Sm = G && G.cle === cle ? G.S : poudre(Wi, Hm, c.z, tel, (window.devicePixelRatio || 1) >= 1.5, D);
-      G = { H: H, yM: yM, Hm: Hm, Hi: Hi, Wi: Wi, h: h, K: K, A1: A1, A2: A2, fl: fl, oc: oc, amp: W * (tel ? .02 : .012), pv: Math.min(22, V * .024), S: Sm, cle: cle, D: D, e: e, g: cn.getContext('2d'), dl: .2 / Math.max(1, K.length - 1) }; der = -1;
+      G = { H: H, yM: yM, Hm: Hm, Hi: Hi, Wi: Wi, h: h, K: K, A1: A1, A2: A2, fl: fl, oc: oc, amp: W * (tel ? .02 : .012), pv: Math.min(22, V * .024), S: Sm, cle: cle, D: D, e: e, g: cn.getContext('2d'), dl: .2 / Math.max(1, K.length - 1) }; der = -1; mi = null;
     }
-    function peindre(p) {
-      var S = G.S, D = S.id.data, A = S.A, Bn = S.B, Z = S.Z, Z4 = S.Z4, Gd = S.Gd, B1 = S.B1, C1 = S.C1, n = A.length, mw = S.mw, inv = 1 / .17, i, v, a, a1, o, k, zc;
-      for (i = 0; i < n; i++) {
+    /* le masque à l'heure p, pour les points de ia à ib : la part de matière de chacun, tirée contre son grain */
+    function masque(p, ia, ib) {
+      var S = G.S, D = S.id.data, A = S.A, Bn = S.B, Z = S.Z, Z4 = S.Z4, Gd = S.Gd, B1 = S.B1, C1 = S.C1, mw = S.mw, inv = 1 / .17, i, v, a, a1, o, k, zc;
+      for (i = ia; i < ib; i++) {
         a = 0; v = (p - Bn[i]) * inv; if (v > 0) { a = A[i]; if (v < 1) a *= v * v * (3 - 2 * v); }
         v = (p - B1[i]) * inv; if (v > 0) { a1 = C1[i]; if (v < 1) a1 *= v * v * (3 - 2 * v); if (a1 > a) a = a1; }
         if (!Z4) { if (a <= 0) D[i * 4 + 3] = 0; else if (a >= .999) D[i * 4 + 3] = 255; else { a = (a - Z[i]) * 5; D[i * 4 + 3] = a <= 0 ? 0 : a >= 1 ? 255 : a * 255; } continue; }
@@ -242,12 +243,23 @@
         else if (Gd[i]) { v = (a - Z[i]) * 5; D[o] = D[o + 4] = D[o + mw * 8] = D[o + mw * 8 + 4] = v <= 0 ? 0 : v >= 1 ? 255 : v * 255; }
         else { zc = Z[i] * .4; for (k = 0; k < 4; k++) { v = (a - zc - Z4[i * 4 + k] * .6) * 5; D[o + (k & 1) * 4 + (k >> 1) * mw * 8] = v <= 0 ? 0 : v >= 1 ? 255 : v * 255; } }
       }
+    }
+    /* le masque posé dans la toile : la roche ne paraît que là où il y a de la matière, et les grains lointains prennent la teinte de l'ocre */
+    function poser() {
+      var S = G.S, g = G.g, cw = cn.width, ch = cn.height;
       S.mg.putImageData(S.id, 0, 0);
-      var g = G.g, cw = cn.width, ch = cn.height;
       g.globalCompositeOperation = 'copy'; g.imageSmoothingEnabled = true; g.drawImage(S.mc, 0, 0, cw, ch);
       g.globalCompositeOperation = 'source-in'; g.drawImage(im, 0, 0, im.naturalWidth, im.naturalHeight * Math.min(1, G.Hm / G.Hi), 0, 0, cw, ch);
       g.globalCompositeOperation = 'source-atop'; g.drawImage(S.tc, 0, 0, cw, ch);
       g.globalCompositeOperation = 'source-over';
+    }
+    /* repeindre la paroi à l'heure p. Sur un écran dense, le calcul du masque est long (quatre grains par point) : il se fait en deux moitiés, sur deux images de suite,
+       pour qu'aucune image ne fasse attendre le collier. D'un seul tenant quand il faut la paroi tout de suite (premier dépôt, changement de taille) */
+    function peindre(p, vite) {
+      var S = G.S, n = S.A.length, m;
+      if (mi) { masque(mi.p, mi.m, n); poser(); der = mi.p; mi = null; return; }
+      if (!S.Z4 || vite) { masque(p, 0, n); poser(); der = p; return; }
+      m = (S.mh >> 1) * S.mw; masque(p, 0, m); mi = { p: p, m: m };
     }
     function tendu(t, p, ox, el) {
       var K = G.K, nt = K.length, av = [], rr = [], w = 0, k;
@@ -289,7 +301,7 @@
       var dt = Math.max(0, Math.min(.25, (t - c.avT) / 1000)), pas = dt / DUR; c.avT = t; c.av += Math.max(-pas * 3, Math.min(pas, cible - c.av)); p = calme ? 1 : c.av;
       if (window.BZ_P != null) p = window.BZ_P;
       /* la poudre se repeint une image sur deux environ (le collier, lui, bouge à chaque image) : la toile est grande, surtout sur un écran dense */
-      if (pret && (Math.abs(p - der) > .004 || (p >= 1 && der < 1) || (p <= 0 && der > 0))) { der = p; peindre(p); }
+      if (pret && (mi || der < 0 || Math.abs(p - der) > .004 || (p >= 1 && der < 1) || (p <= 0 && der > 0))) peindre(p, der < 0);
       if (ca) ca.style.opacity = ease((p - .45) / .3).toFixed(3);
       /* la profondeur : au défilement, la paroi et son collier montent un peu plus vite que la page, les grandes lettres un peu moins vite ; la roche glisse ainsi devant elles */
       var py = calme ? 0 : (kk - .5) * 2, oy = -py * G.pv, ox = G.oc + py * G.amp; mur.style.transform = 'translate3d(' + (-ox).toFixed(1) + 'px,' + oy.toFixed(1) + 'px,0)'; c.pp.style.transform = 'translate3d(0,' + oy.toFixed(1) + 'px,0)';
