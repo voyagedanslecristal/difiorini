@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var B = window.TAOA; if (!B || !B.host || !window.MutationObserver || !window.postMessage) return;
-  var host = B.host, DIR = (window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment') + '/', Q = '?v=1291';
+  var host = B.host, DIR = (window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment') + '/', Q = '?v=1300';
   var SK = { en: 'Skip the timeline', fr: 'Passer la frise', it: 'Salta la linea del tempo', zh: '跳过年表' };
   var UI = { en: ['Timeline', 'Stars: XHIP compilation (extended Hipparcos). Works: The Metropolitan Museum of Art, public domain.'],
     fr: ['La frise', 'Étoiles : compilation XHIP (Hipparcos étendu). Œuvres : The Metropolitan Museum of Art, domaine public.'],
@@ -40,7 +40,8 @@
   /* 21 décembre, 10 h 23 : ?fr=5, la molette sur la frise y fait voyager ; aux deux bouts du voyage, ou en dehors, la page défile.
      La frise laisse voir le haut de la suite en dessous, où la molette fait continuer la revue */
   /* 21 décembre : propositions pour avancer sans glisser de côté (?fr=1 elle avance seule, 2 une halte d'un écran, 3 la traversée, 4 les flèches) */
-  var FR = (location.search.match(/[?&]fr=([1-5])/) || [])[1] || '';
+  /* 21 décembre, 12 h 08 : ?fr=5 retenu par Laura-Rachel, c'est désormais la frise du site */
+  var FR = (location.search.match(/[?&]fr=([1-5])/) || [])[1] || '5';
   if (FR === '2') LIBRE = false;
   function course() { if (LIBRE) return 0; var fh = frameH(); return ready && Z ? Math.min(Math.max(0, H - fh), Math.round(fh * (FR === '2' ? 1 : 3.5))) : 0; }
   function y0() { return parseFloat(fr.style.top) || navH(); }

@@ -1299,12 +1299,14 @@ html.fr5 .zdbp::after{transform:scaleX(-1)}
 html.fr5 .zdb:hover{opacity:1;background:none!important}
 html.fr5 .zdbn:hover::after{transform:translateX(6px)}
 html.fr5 .zst .zhi{translate:0 -24px}
+/* 21 décembre, 12 h 08 : sans flèches */
+html.fr5 .zdb,html.fr5 .zst .zdb{display:none!important}
 html.fr5 .zdbp:hover::after{transform:scaleX(-1) translateX(6px)}
 html.fr5 .zdbp{transform:translate3d(34px,calc(46vh - 22px),0)!important}
 html.fr5 .zdbn{transform:translate3d(calc(100vw - 118px),calc(46vh - 22px),0)!important}
 
 </style>
-<script src="temps.js?v=1291"></script>
+<script src="temps.js?v=1300"></script>
 <script>
 /* la frise vit dans la page de la revue : celle-ci mène le défilement, la frise lui renvoie ses propres déplacements */
 (function(){if(window.parent===window)return;var oTo=window.scrollTo.bind(window),P=window.parent;
