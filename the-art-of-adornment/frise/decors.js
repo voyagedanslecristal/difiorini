@@ -7,7 +7,7 @@
    celles du lointain sont plus pâles, comme dans l'air. Rien ne bouge tout seul : tout suit l'avancée dans le temps. */
 (function () {
   'use strict';
-  var Q = location.search, m = /[?&]decor=(\d)/.exec(Q); if (!m || +m[1] !== 6) return;
+  var Q = location.search, m = /[?&]decor=(\d)/.exec(Q); if (m && +m[1] !== 6) return;   // 21 décembre, 19 h 09 : publiés par Laura-Rachel, les décors sont ceux de la frise (?decor=0 les retire)
   var PICK = (/[?&]dc=([a-e]+)/.exec(Q) || [0, ''])[1];
   var KAP = .12, VY = .5, FAR = .2, NET = 1, GR = 1.3;   // GR : les pièces sont posées un peu plus grandes que nature, pour rester nettes en nous dépassant              // perspective, ligne d'horizon, taille où une pièce apparaît, taille où elle a toutes ses couleurs
   // Une pièce : [fichier, x, l, b, r] · x : écart à l'axe (en hauteurs de scène, pièce arrivée devant nous) · l : largeur (idem)
