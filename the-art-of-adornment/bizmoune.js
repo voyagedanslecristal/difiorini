@@ -1,5 +1,8 @@
-/* The Art of Adornment · la une, 20 décembre 2026 : « À quoi sert un bijou ? » dans la grotte de Bizmoune.
-   Trois mises en scène à essayer, sur la une seulement (?bz=1 à 3) ; sans ?bz, la une reste telle quelle.
+/* The Art of Adornment · la une : « À quoi sert un bijou ? » avec les coquillages de Bizmoune.
+   EN LIGNE depuis le 21 décembre 2026 au soir (son oui, donné par carte) : la scène t, la paroi des mains, avec l'écriture « les deux lignes »,
+   active sans paramètre. Ce qui suit raconte les essais qui y ont mené ; leurs mises en scène (?bz=1 à 8, a à s) ont été refusées et ne restent
+   lisibles par leur paramètre qu'en attendant d'être retirées du code.
+   D'abord, le 20 décembre, trois mises en scène dans la grotte (?bz=1 à 3).
    Les trente-deux coquillages sont les vrais (photographies A. Bouzouggar, INSAP, dans Sehasseh et al., Science Advances, 2021, CC BY-NC),
    détourés un à un dans une/bizmoune/, montrés en grand, jamais rognés ni floutés. Le noir n'est jamais une boîte : c'est la roche, à bords de roche.
    1 La bouche de la grotte : une arche de nuit s'ouvre dans le lin ; on y entre au défilement, le collier y tourne en perspective, les coquillages les plus proches en très grand.
@@ -21,7 +24,7 @@
    Styles : bizmoune.css. Le clic garde l'entrée dans l'essai de la une. */
 (function () {
   'use strict';
-  var BZ = (location.search.match(/[?&]bz=([1-8a-km-t])/) || [])[1]; if (!BZ) return;
+  var BZ = (location.search.match(/[?&]bz=([1-8a-km-t])/) || [])[1] || 't';
   var B = window.TAOA; if (!B || !B.host || !window.MutationObserver) return;
   /* ?ti=5 à 8 : l'écriture du titre et de la phrase pour la scène t (voir deMain) ; plus d'écriture à la main, ni les essais 1 à 4 (refusés le 21 décembre au soir). Elle a retenu 7, « les deux lignes » (« J'adore »), qui est l'écriture par défaut. HB : hauteur de la bande de paroi dans paroi.webp, large de 3840 */
   var TI = (location.search.match(/[?&]ti=([5-8])/) || [])[1] || '7', HB = 2000;
@@ -110,7 +113,7 @@
     w.setAttribute('role', 'link'); w.tabIndex = 0; w.setAttribute('aria-label', (d.t.join(' ') + ' ' + d.q).trim());
     w.addEventListener('keydown', function (e) { if (e.key === 'Enter' && d.b) d.b.click(); });
     var st = q1('.bz-st', w), pp = q1('.bz-pp', w), base = d.src.replace(/[^\/]*$/, '') + 'bizmoune/';
-    var E = PP.map(function (p, i) { var im = document.createElement('img'); im.src = base + 'p' + (i < 10 ? '0' : '') + i + '.webp'; im.alt = ''; im.draggable = false; im.decoding = 'async'; pp.appendChild(im); return im; });
+    var E = PP.map(function (p, i) { if (BZ === 't' && CH.indexOf(i) < 0) return null; var im = document.createElement('img'); im.src = base + 'p' + (i < 10 ? '0' : '') + i + '.webp'; im.alt = ''; im.draggable = false; im.decoding = 'async'; pp.appendChild(im); return im; });
     var r = alea(23), J = PP.map(function () { return [r(), r(), r()]; });
     cur = { w: w, st: st, pp: pp, E: E, J: J, u: u, d: d, base: base, th: q1('.bz-fl path', w), fd: q1('.bz-fd', w), z: 1, W: 0, V: 0 };
     ({ a: paroi, b: souffle, c: voute, d: paroi, e: ocre2, f: ocre2, g: voute, h: ocre2, i: scene, j: scene, k: scene, m: scene, n: soufflee, o: entre, p: sousVoute, q: soufflee, r: mains, s: mains, t: deMain }[BZ] || [bouche, rang, descente, enfilee, lettres, ocre, ocre, ocre][BZ - 1])(cur);
@@ -571,7 +574,7 @@
   function percee(i, x, y, h, rot) { var p = PP[i], w = h * p[0] / p[1], hx = p[2], hy = p[3]; if (hx === .5 && hy === .5) hy = .16; var dx = (hx - .5) * w, dy = (hy - .5) * h, a = rot * Math.PI / 180; return [x + dx * Math.cos(a) - dy * Math.sin(a), y + dx * Math.sin(a) + dy * Math.cos(a)]; }
   function chargee(im) { return im.complete && im.naturalWidth > 0; }
   /* les détourages servent de pochoir : tant qu'ils ne sont pas tous arrivés, on refera le plan à leur arrivée */
-  function chargees(c) { var ok = c.E.every(chargee); if (!ok && !c.att) { c.att = 1; c.E.forEach(function (im) { im.addEventListener('load', function () { if (c.E.every(chargee)) c.W = 0; }); }); } return ok; }
+  function chargees(c) { var Es = c.E.filter(Boolean), ok = Es.every(chargee); if (!ok && !c.att) { c.att = 1; Es.forEach(function (im) { im.addEventListener('load', function () { if (Es.every(chargee)) c.W = 0; }); }); } return ok; }
   /* l'élan : quand on défile, les coquillages tintent un peu sur leur fil, puis se calment */
   function elan(c, top) { var v = c.eY == null ? 0 : top - c.eY; c.eY = top; if (v > 50) v = 50; if (v < -50) v = -50; c.eV = ((c.eV || 0) - (c.eA || 0) * .07 + v * .016) * .9; c.eA = (c.eA || 0) + c.eV; if (c.eA > 7) c.eA = 7; if (c.eA < -7) c.eA = -7; return calme ? 0 : c.eA; }
 
@@ -984,7 +987,7 @@
       var Lf = longueurs(chemin(A1, A2, fl)), Lt = Lf[Lf.length - 1], nt = CH.length + 2, K;
       do { nt -= 2; K = chute(nt, h); } while (K.len > Lt * .8 && nt > 5);
       K.forEach(function (s) { s.af = Lt / 2 - K.len / 2 + s.d; });
-      for (i = 0; i < N; i++) c.E[i].style.display = 'none'; K.forEach(function (s) { c.E[s.i].style.display = ''; });
+      for (i = 0; i < N; i++) if (c.E[i]) c.E[i].style.display = 'none'; K.forEach(function (s) { c.E[s.i].style.display = ''; });
       var cle = [Math.round(Wi), Hm, c.z.toFixed(3), Math.round(oc), Math.round(W), Math.round(Dt)].join('/'), Sm = G && G.cle === cle ? G.S : poudre(Wi, Hm, c.z, tel, (window.devicePixelRatio || 1) >= 1.5, D);
       G = { H: H, yM: yM, Hm: Hm, Hi: Hi, Wi: Wi, h: h, K: K, A1: A1, A2: A2, fl: fl, oc: oc, amp: W * (tel ? .02 : .012), pv: TI === '8' ? 0 : Math.min(22, V * .024), S: Sm, cle: cle, D: D, e: e, g: cn.getContext('2d'), dl: .2 / Math.max(1, K.length - 1) }; der = -1;
     }
