@@ -192,9 +192,57 @@
       c.addEventListener('click', function (ev) { ev.preventDefault(); a.click(); }); b.appendChild(c); });
     hr.parentNode.insertBefore(b, hr.nextSibling); var hb = q1('.hr-b', hr); if (hb) b.style.setProperty('--b4x', Math.round(hb.getBoundingClientRect().left - hr.getBoundingClientRect().left) + 'px');
   }
-  /* Menu : versions du panneau des rubriques (?mn=1 à 3) ; le nom de la rubrique est passé au panneau pour le grand mot */
-  var MN = (location.search.match(/[?&]mn=([1-5])/) || [])[1] || '';
-  if (MN) { document.documentElement.classList.add('up-mn' + MN); var nv0 = document.querySelector('nav.tb'); if (nv0) new MutationObserver(function () { var fi = nv0.querySelector('.lc-fe .fi'), fp = fi && fi.querySelector('.fp'); if (!fp || fi.dataset.t) return; var a = nv0.querySelector('.hd-2 a[data-sec="' + fp.dataset.sec7 + '"]'), t = a ? a.textContent.trim() : ''; fi.dataset.t = t; fi.style.setProperty('--n', Math.max(5, t.length)); var fe = fi.parentNode; fe.style.setProperty('--ft', Math.round(fe.getBoundingClientRect().top) + 'px'); if (!fe.dataset.mv) { fe.dataset.mv = '1'; fe.addEventListener('mousemove', function (ev) { var r = fe.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height; fe.style.setProperty('--mx', (x * 2 - 1).toFixed(3)); fe.style.setProperty('--my', (y * 2 - 1).toFixed(3)); fe.style.setProperty('--px', (x * 100).toFixed(1) + '%'); fe.style.setProperty('--py', (y * 100).toFixed(1) + '%'); }); } }).observe(nv0, { childList: true, subtree: true }); }
+  /* Menu : le tableau de la rubrique (choisi par Laura-Rachel le 20 décembre 2026 ; styles : une-plus.css).
+     Plus de panneau posé sur la page : au survol d'une rubrique, la une change de tableau. Chaque rubrique a le sien, la lumière part du bijou,
+     la figure sort de l'ombre ; le nom de la rubrique, sa phrase et ses trois essais prennent la place du titre de la une.
+     Ailleurs (page défilée, essai), le même tableau dans une bande sous le menu réduit. Au téléphone, le menu d'origine.
+     ?mn=0 rend le panneau d'origine sur grand écran. */
+  if (!/[?&]mn=0(&|$)/.test(location.search)) { document.documentElement.classList.add('up-mnj'); mondes(); }
+  function mondes() {
+    var nav = q1('nav.tb'), root = document.documentElement; if (!nav) return;
+    var MET = ' · The Metropolitan Museum of Art, New York', MZ = ' · 大都会艺术博物馆，纽约';
+    var CR = {
+      heritage: { fr: 'Franz Xaver Winterhalter, L’Impératrice Eugénie, 1854' + MET, en: 'Franz Xaver Winterhalter, The Empress Eugénie, 1854' + MET, it: 'Franz Xaver Winterhalter, L’imperatrice Eugenia, 1854' + MET, zh: '弗朗茨·克萨韦尔·温特哈尔特，《欧仁妮皇后》，1854年' + MZ },
+      diamonds: { fr: 'Rembrandt, La Femme à l’œillet, début des années 1660' + MET, en: 'Rembrandt, Woman with a Pink, early 1660s' + MET, it: 'Rembrandt, Donna con garofano, primi anni 1660' + MET, zh: '伦勃朗，《持石竹花的女子》，1660年代初' + MZ },
+      markets: { fr: 'Petrus Christus, Un orfèvre dans son atelier, 1449' + MET, en: 'Petrus Christus, A Goldsmith in his Shop, 1449' + MET, it: 'Petrus Christus, Un orafo nella sua bottega, 1449' + MET, zh: '彼得鲁斯·克里斯蒂，《作坊中的金匠》，1449年' + MZ },
+      maisons: { fr: 'Charles Sprague Pearce, Le Joaillier arabe, vers 1882' + MET, en: 'Charles Sprague Pearce, The Arab Jeweler, ca. 1882' + MET, it: 'Charles Sprague Pearce, Il gioielliere arabo, 1882 circa' + MET, zh: '查尔斯·斯普拉格·皮尔斯，《阿拉伯珠宝匠》，约1882年' + MZ },
+      clients: { fr: 'Jean-Auguste-Dominique Ingres, La Princesse de Broglie, 1851-1853' + MET, en: 'Jean Auguste Dominique Ingres, The Princesse de Broglie, 1851–53' + MET, it: 'Jean-Auguste-Dominique Ingres, La principessa di Broglie, 1851-1853' + MET, zh: '让-奥古斯特-多米尼克·安格尔，《布罗伊公主》，1851–1853年' + MZ }
+    }, TK = { fr: 'Trois essais', en: 'Three essays', it: 'Tre saggi', zh: '三篇文章' };
+    var bg = el('div', 'tj-bg'); bg.setAttribute('aria-hidden', 'true'); nav.appendChild(bg);
+    /* où se pose le tableau : sur la une, il prend la place de l'image jusqu'au bas du tableau de la une ; ailleurs, c'est une bande sous le menu */
+    function geo() {
+      var hr = q1('.hr.hr-f', host), sur = !!hr && root.classList.contains('ovh') && nav.classList.contains('ov'), h2 = q1('.hd-2', nav), nb = h2 ? h2.getBoundingClientRect().bottom : 60;
+      nav.classList.toggle('tj-une', sur); nav.style.setProperty('--tjn', Math.round(nb) + 'px');
+      nav.style.setProperty('--tjh', Math.round(sur ? Math.max(nb + 380, hr.getBoundingClientRect().bottom) : nb + Math.max(340, Math.min(440, innerHeight * .52))) + 'px');
+    }
+    function tableau(r) {
+      var im = q1('img[data-r="' + r + '"]', bg); if (!im) { im = el('img'); im.alt = ''; im.dataset.r = r; im.src = 'menu-' + r + '.jpg'; bg.appendChild(im); }
+      bg.dataset.r = r; void im.offsetWidth; $('img', bg).forEach(function (x) { x.classList.toggle('on', x === im); });
+    }
+    new MutationObserver(function () {
+      var fi = q1('.lc-fe .fi', nav), fp = fi && q1('.fp', fi); if (!fp || fi.dataset.tj || root.clientWidth <= 900) return; fi.dataset.tj = '1';
+      var r = fp.dataset.sec7, a = q1('.hd-2 a[data-sec="' + r + '"]', nav), t = a ? a.textContent.trim() : '', l = L();
+      geo(); fi.dataset.r = r;
+      $('button[data-v]', fi).forEach(function (b, i) { b.style.setProperty('--i', i); var x = q1('b', b); if (x) x.dataset.n = ['I', 'II', 'III'][i]; });
+      fi.insertAdjacentHTML('afterbegin', '<span class="tj-k">' + esc(TK[l] || TK.en) + '</span><span class="tj-h">' + esc(t) + '</span>');
+      fi.insertAdjacentHTML('beforeend', '<span class="tj-c">' + esc((CR[r] || {})[l] || (CR[r] || {}).en || '') + '</span>'); tableau(r);
+    }).observe(nav, { childList: true, subtree: true });
+    /* la page sait que le menu est ouvert (la une cède alors la place) */
+    new MutationObserver(function () { root.classList.toggle('tj-ouv', nav.classList.contains('lc-ouv')); }).observe(nav, { attributes: true, attributeFilter: ['class'] });
+    addEventListener('resize', geo); addEventListener('scroll', function () { if (nav.classList.contains('lc-ouv')) geo(); }, { passive: true }); geo();
+    /* sur la une, le tableau prend toute l'image : s'il restait ouvert tant que la souris est dessus, la une ne serait plus accessible.
+       Hors de la ligne du menu et du bloc de texte, il se referme donc de lui-même au bout d'un instant ; descendre vers les essais le garde ouvert. */
+    var tf = 0, stop = function () { clearTimeout(tf); tf = 0; }, ferme = function () { tf = 0; if (nav.classList.contains('lc-ouv')) nav.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); };
+    nav.addEventListener('mousemove', function (ev) {
+      if (!nav.classList.contains('tj-une') || !nav.classList.contains('lc-ouv')) return stop();
+      var t = ev.target, h2 = q1('.hd-2', nav), bas = h2 ? h2.getBoundingClientRect().bottom + 70 : 0;
+      if (!t.closest || !t.closest('.lc-fe') || t.closest('.fi') || ev.clientY < bas) return stop();
+      if (ev.movementY > 0) stop(); if (!tf) tf = setTimeout(ferme, 1000);
+    });
+    nav.addEventListener('mouseleave', stop);
+    /* les tableaux sont prêts avant qu'on les demande */
+    var prets = 0, pre = function () { if (prets || root.clientWidth <= 900) return; prets = 1; Object.keys(CR).forEach(function (k) { new Image().src = 'menu-' + k + '.jpg'; }); }; nav.addEventListener('mouseover', pre); if (matchMedia('(hover:hover)').matches) addEventListener('load', function () { setTimeout(pre, 2500); });
+  }
   /* Le logo : le sous-titre en petites capitales autour d'une grande esperluette (styles : une-plus.css). Le chinois garde sa ligne. */
   (function () {
     var nv = document.querySelector('nav.tb'), bo = nv && nv.querySelector('.tt'), so = bo && bo.querySelector('.tt-s'); if (!so) return;
