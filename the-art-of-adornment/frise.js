@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var B = window.TAOA; if (!B || !B.host || !window.MutationObserver || !window.postMessage) return;
-  var host = B.host, DIR = (window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment') + '/', Q = '?v=1270';
+  var host = B.host, DIR = (window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment') + '/', Q = '?v=1280';
   var SK = { en: 'Skip the timeline', fr: 'Passer la frise', it: 'Salta la linea del tempo', zh: '跳过年表' };
   var UI = { en: ['Timeline', 'Stars: XHIP compilation (extended Hipparcos). Works: The Metropolitan Museum of Art, public domain.'],
     fr: ['La frise', 'Étoiles : compilation XHIP (Hipparcos étendu). Œuvres : The Metropolitan Museum of Art, domaine public.'],
@@ -17,7 +17,8 @@
   /* le cadre occupe tout l'écran sous l'en-tête, d'un bord à l'autre de la fenêtre */
   /* au téléphone, la barre du navigateur se replie et se déploie : on garde la plus petite hauteur vue, pour que rien ne saute */
   var doigt = !!(window.matchMedia && matchMedia('(hover:none)').matches), vw0 = 0, vh0 = 0, nv0 = 0;
-  function frameH() {
+  function frameH() { var k = rawH(); return FR === '5' ? Math.max(320, k - Math.round(innerHeight * .32)) : k; }
+  function rawH() {
     if (!doigt) return Math.max(360, innerHeight - navH());
     if (vw0 !== innerWidth) { vw0 = innerWidth; vh0 = innerHeight; nv0 = 0; } vh0 = Math.min(vh0, innerHeight); if (scrollY > 200) nv0 = navH();
     return Math.max(360, vh0 - (nv0 || Math.min(navH(), 51)));
@@ -29,20 +30,23 @@
   }
   function lay() {
     if (!box || !box.parentNode) return; large(); var fh = frameH();
-    fr.style.height = fh + 'px'; fr.style.top = navH() + 'px'; sp.style.height = (fh + course()) + 'px'; push();
+    fr.style.height = fh + 'px'; fr.style.top = (FR === '3' || FR === '5') ? '0' : navH() + 'px'; sp.style.height = (fh + course()) + 'px'; push();
   }
   /* 19 décembre : le voyage se fait toujours en défilant la page, mais sur trois écrans et demi au plus, et non plus sur trente :
      le défilement est rapporté à toute la profondeur du temps, et un lien permet de passer la frise */
   /* 20 décembre : la frise ne retient plus la descente. Elle tient dans un seul écran, que la page dépasse d'un tour de molette ;
      on voyage dans le temps à l'intérieur, en glissant de côté, par la ligne du bas ou les flèches. Le défilement de la page ne la mène plus. */
   var LIBRE = true;
+  /* 21 décembre, 10 h 23 : ?fr=5, la molette sur la frise y fait voyager ; aux deux bouts du voyage, ou en dehors, la page défile.
+     La frise laisse voir le haut de la suite en dessous, où la molette fait continuer la revue */
   /* 21 décembre : propositions pour avancer sans glisser de côté (?fr=1 elle avance seule, 2 une halte d'un écran, 3 la traversée, 4 les flèches) */
-  var FR = (location.search.match(/[?&]fr=([1-4])/) || [])[1] || '';
+  var FR = (location.search.match(/[?&]fr=([1-5])/) || [])[1] || '';
   if (FR === '2') LIBRE = false;
   function course() { if (LIBRE) return 0; var fh = frameH(); return ready && Z ? Math.min(Math.max(0, H - fh), Math.round(fh * (FR === '2' ? 1 : 3.5))) : 0; }
   function y0() { return parseFloat(fr.style.top) || navH(); }
   function push() {
     if (FR === '3') return trav();
+    if (FR === '5') return cap();
     if (LIBRE) return;
     if (!ready || !Z || !fr.contentWindow) return; var r = sp.getBoundingClientRect(), max = Math.max(0, (H || 0) - frameH()), T = course();
     var y = Math.round(T ? max * Math.max(0, Math.min(1, (y0() - r.top) / T)) : 0); if (y === lastY) return; lastY = y;
@@ -60,13 +64,22 @@
     if (FR !== '1') return; var r = sp.getBoundingClientRect(); vis = r.top < innerHeight * .5 && r.bottom > innerHeight * .5;
     if (vis && ready && !document.hidden && Date.now() > rep && fr.contentWindow) fr.contentWindow.postMessage({ frise: 'step', dir: 1, loop: 1 }, '*');
   }
+  /* la frise prend la molette quand on la voit presque entière */
+  var capOn = null;
+  function cap() {
+    if (!fr.contentWindow) return; var r = fr.getBoundingClientRect(), n = navH(), v = Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, n)), on = v > r.height * .8;
+    /* la suite qu'on voit sous la frise se montre déjà : le grand titre de la rubrique suivante est révélé sans attendre */
+    if (on) { var nx = box.nextElementSibling, rk = nx && nx.querySelector('.n-rk'); if (rk && !rk.classList.contains('vu') && rk.getBoundingClientRect().top < innerHeight) rk.classList.add('vu'); }
+    if (on !== capOn) { capOn = on; fr.contentWindow.postMessage({ frise: 'cap', on: on }, '*'); }
+  }
   var nh = -1;
   function tick() { if (raf) return; raf = requestAnimationFrame(function () { raf = 0; var n = navH(); if (n !== nh) { nh = n; lay(); } else push(); }); }
   window.addEventListener('message', function (e) {
     var d = e.data; if (!d || !d.frise || !fr || e.source !== fr.contentWindow) return;
-    if (d.frise === 'size') { H = +d.h || 0; S = +d.s || 0; Z = !!d.z; ready = true; lastY = -1; lay(); }
+    if (d.frise === 'size') { H = +d.h || 0; S = +d.s || 0; Z = !!d.z; ready = true; lastY = -1; capOn = null; lay(); }
     /* la molette rendue par la frise : la page défile comme si le cadre n'était pas là */
     else if (d.frise === 'wheel') { var dy = +d.dy || 0; if (dy) window.scrollBy({ top: dy, behavior: d.smooth ? 'smooth' : 'auto' }); }
+    else if (d.frise === 'align') { var ra = fr.getBoundingClientRect(); if (Math.abs(ra.top - navH()) > 2) window.scrollTo({ top: Math.round(scrollY + ra.top - navH()), behavior: 'smooth' }); }
     else if (d.frise === 'main') rep = Date.now() + 15000;
     else if (d.frise === 'go') { var r = sp.getBoundingClientRect(); var mx = Math.max(1, H - frameH()); window.scrollTo({ top: Math.round(scrollY + r.top - y0() + course() * Math.min(1, d.y / mx)), behavior: d.smooth ? 'smooth' : 'auto' }); }
   });
@@ -94,7 +107,8 @@
     sk = el('button', 'tf-sk'); sk.type = 'button'; box.appendChild(sk);
     sk.addEventListener('click', function () { var n = box.nextElementSibling; if (n) window.scrollTo({ top: Math.round(scrollY + n.getBoundingClientRect().top - navH()), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); });
     var go = function () { if (!fr.src) fr.src = DIR + 'frise/' + Q + (FR ? '&fr=' + FR : ''); };
-    if (FR === '3') fr.style.position = 'relative';
+    if (FR === '3' || FR === '5') fr.style.position = 'relative';
+    if (FR === '5') sk.style.display = 'none';
     if (FR === '1') setInterval(auto, 5000);
     if (window.IntersectionObserver) { var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { go(); io.disconnect(); } }, { rootMargin: '1200px 0px' }); io.observe(box); } else go();
   }
