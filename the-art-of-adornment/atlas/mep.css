@@ -1308,3 +1308,68 @@ html{--trh:var(--mp-h,46px)!important}
   html #host .mp-w,html #host .mp-card.mp-w .ti,html #host .mp-card.mp-w>:not(.ti),html #host .mp-card.mp-w .ti img,html .rp a.mp-w img,html #host .rl a.rl-c.mp-w img{opacity:1!important;transform:none!important;clip-path:none!important;filter:var(--mpf-base)!important}
   html #host .hr.mp-play *,html #host .hr.mp-play>img{animation:none!important}
 }
+
+/* ===== Sélection du 19 décembre : les époques en haut de l'atlas (302 · 246 · 248 · 250 · 251 · 252) ===== */
+#host .tg > .mp-era.v19{display:flex;align-items:flex-start;justify-content:center;gap:18px;flex-wrap:nowrap;margin:22px 0 0;padding:0}
+#host .tg > .mp-era.v19 .ew{display:flex;align-items:flex-start;gap:0 14px;position:relative;padding-bottom:0;flex:0 1 auto;min-width:0}
+#host .tg > .mp-era.v19 .ew::before{content:'';position:absolute;left:0;right:0;top:27px;height:1px;background:rgba(38,34,30,.28)}
+#host .tg > .mp-era.v19 button{text-shadow:none}
+#host .tg > .mp-era.v19 button::after{display:none}
+#host .tg > .mp-era.v19 .en{display:flex;flex-direction:column;align-items:center;padding:0 2px;font:italic 400 18px/1 'EB Garamond',serif;letter-spacing:0;text-transform:none;color:#8A8076;position:relative;white-space:nowrap}
+#host .tg > .mp-era.v19 .en .nm{display:block;padding:2px 0 8px}
+#host .tg > .mp-era.v19 .en .nm sup{font-size:.62em;vertical-align:.55em;text-transform:none}
+#host .tg > .mp-era.v19 .en::before{content:'';position:absolute;left:0;right:0;top:25px;height:5px;border-left:1px solid rgba(38,34,30,.35);border-right:1px solid rgba(38,34,30,.35);transition:background .35s}
+#host .tg > .mp-era.v19 .en .bn{display:block;margin-top:9px;font:italic 400 12.5px/1 'EB Garamond',serif;font-variant-numeric:oldstyle-nums;color:#8A8076;letter-spacing:.01em}
+#host .tg > .mp-era.v19 .en:hover,#host .tg > .mp-era.v19 .en:hover .bn{color:#26221E}
+#host .tg > .mp-era.v19 .en[aria-pressed="true"],#host .tg > .mp-era.v19 .en[aria-pressed="true"] .bn{color:#26221E}
+#host .tg > .mp-era.v19 .en[aria-pressed="true"]::before{background:linear-gradient(90deg,#B8924A,#D9B66C,#A8843F);border-color:#A8843F;height:3px;top:26px}
+#host .tg > .mp-era.v19 .yr{flex:none;align-self:flex-start;margin-top:-9px;font:400 34px/1 'EB Garamond',serif;font-variant-numeric:oldstyle-nums;color:rgba(168,132,63,.62);letter-spacing:.01em;pointer-events:none}
+#host .tg > .mp-era.v19 .ea{flex:none;padding:3px 2px;color:#6E655C;margin-top:1px}
+#host .tg > .mp-era.v19 .ea:hover{color:#A12C1C}
+#host .tg > .mp-erp{margin:0;max-height:0;overflow:hidden;opacity:0;text-align:center;font:italic 400 17px/1.4 'EB Garamond',serif;color:#3E3730;transition:max-height .45s,opacity .45s,margin .45s;text-wrap:balance}
+#host .tg > .mp-erp.on{max-height:120px;opacity:1;margin:18px auto 2px;max-width:760px}
+#host .tg > .mp-erp button{appearance:none;background:none;border:0;cursor:pointer;margin-left:14px;font:500 9px/1 Outfit,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#86652A;vertical-align:2px}
+#host .tg > .mp-erp button:hover{color:#A12C1C}
+@media (max-width:1180px){#host .tg > .mp-era.v19 .yr{font-size:26px;margin-top:-5px}#host .tg > .mp-era.v19 .en{font-size:16px}#host .tg > .mp-era.v19 .ew{gap:0 9px}}
+@media (max-width:980px){#host .tg > .mp-era.v19{justify-content:flex-start;gap:10px}#host .tg > .mp-era.v19 .ew{overflow-x:auto;scrollbar-width:none;padding:0 4px 4px}#host .tg > .mp-era.v19 .ew::-webkit-scrollbar{display:none}}
+@media (max-width:700px){#host .tg > .mp-era.v19{-webkit-mask-image:none;mask-image:none;margin-top:14px}#host .tg > .mp-era.v19 .ea{display:none}#host .tg > .mp-era.v19 .ew{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);padding-right:40px}#host .tg > .mp-erp.on{font-size:15.5px;margin-top:12px}}
+
+/* ===== la ligne du temps : 310 · l'échelle gravée, 264 · l'époque en écho, 272 · le voyage dans le temps ===== */
+#host .tg > .mp-rule.v19{margin:34px 0 8px;padding:40px 0 0}
+#host .tg > .mp-rule.v19 .mp-voy{position:absolute;right:0;top:0;appearance:none;background:none;border:0;cursor:pointer;display:flex;align-items:center;gap:9px;font:500 9.5px/1 Outfit,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#26221E;padding:6px 0}
+#host .tg > .mp-rule.v19 .mp-voy i{width:0;height:0;border-left:7px solid #A8843F;border-top:4.5px solid transparent;border-bottom:4.5px solid transparent}
+#host .tg > .mp-rule.v19 .mp-voy.on i{width:7px;height:8px;border:0;border-left:2px solid #A12C1C;border-right:2px solid #A12C1C;box-sizing:border-box}
+#host .tg > .mp-rule.v19 .mp-voy:hover{color:#A12C1C}
+#host .tg > .mp-rule.v19 .mp-rl{height:62px}
+#host .tg > .mp-rule.v19 .base{display:none}
+#host .tg > .mp-rule.v19 .er{top:20px;height:6px;border:1px solid #26221E;border-right:0;box-sizing:border-box;transition:opacity .35s}
+#host .tg > .mp-rule.v19 .er:last-of-type{border-right:1px solid #26221E}
+#host .tg > .mp-rule.v19 .er.k{background:#26221E}
+#host .tg > .mp-rule.v19 .er.w{background:#F6F1E6}
+#host .tg > .mp-rule.v19 .er.sel.k{background:#A8843F;border-color:#86652A}
+#host .tg > .mp-rule.v19 .er.sel.w{background:#E3C98E;border-color:#86652A}
+#host .tg > .mp-rule.v19 .er.dim{opacity:.3}
+#host .tg > .mp-rule.v19 .er b{top:16px;left:0;width:100%;text-align:center;font:italic 400 15px/1 'EB Garamond',serif;letter-spacing:0;text-transform:none;color:#5E554C}
+#host .tg > .mp-rule.v19 .er.sel b{color:#26221E}
+#host .tg > .mp-rule.v19 .er b sup{text-transform:none}
+#host .tg > .mp-rule.v19 .yb{position:absolute;top:31px;transform:translateX(-50%);font:400 13px/1 'EB Garamond',serif;font-style:normal;font-variant-numeric:oldstyle-nums;color:#26221E;pointer-events:none;display:none}
+#host .tg > .mp-rule.v19 .yb{display:block;top:-1px}
+#host .tg > .mp-rule.v19 .yb.end{transform:translateX(-100%);font-style:italic}
+#host .tg > .mp-rule.v19 .tk{top:12px;height:6px;background:rgba(134,102,40,.55)}
+#host .tg > .mp-rule.v19 .tk.on{background:#A12C1C;height:6px;top:12px}
+#host .tg > .mp-rule.v19 .cur{top:-18px;width:10px;height:16px;margin-left:-5px;border:0;transform:none;color:#A12C1C}
+#host .tg > .mp-rule.v19 .cur svg{display:block}
+#host .tg > .mp-rule.v19 .hov{top:4px;height:22px}
+#host .tg > .mp-rule.v19 .tip{bottom:calc(100% + 20px)}
+@media (max-width:700px){#host .tg > .mp-rule.v19 .er b{font-size:11.5px}#host .tg > .mp-rule.v19 .yb{font-size:11px}#host .tg > .mp-rule.v19 .yb:nth-of-type(odd):not(.end){top:30px}}
+#host .tg > .mp-era.v19{gap:12px}
+#host .tg > .mp-era.v19 .ew{gap:0 11px}
+#host .tg > .mp-era.v19 .yr{font-size:28px;margin-top:-6px}
+#host .tg > .mp-era.v19 .en{font-size:17px}
+#host .tg > .mp-era.v19 .ea svg{width:24px}
+@media (max-width:1180px){#host .tg > .mp-era.v19 .yr{font-size:23px;margin-top:-3px}#host .tg > .mp-era.v19 .en{font-size:15.5px}#host .tg > .mp-era.v19 .ew{gap:0 8px}}
+@media (max-width:700px){#host .tg > .mp-rule.v19 .yb:nth-of-type(odd):not(.end){top:-1px}#host .tg > .mp-rule.v19 .er b{font-size:10.5px;top:15px;white-space:normal;line-height:1.05}#host .tg > .mp-rule.v19 .yb{font-size:10.5px}#host .tg > .mp-rule.v19 .yb.end{display:none}}
+/* 311 · l'objet au survol de la ligne du temps */
+#host .tg > .mp-rule.v19 .tip{text-align:center}
+#host .tg > .mp-rule.v19 .tip img.ob{display:block;margin:0 auto 6px;max-width:96px;max-height:84px;width:auto;height:auto;filter:drop-shadow(0 5px 7px rgba(38,34,30,.2))}
+#host .tg > .mp-rule.v19 .tip img.ob.cad{filter:none;outline:1px solid rgba(38,34,30,.4);outline-offset:2px;max-height:64px}

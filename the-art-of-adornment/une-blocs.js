@@ -133,8 +133,9 @@
     root.classList.add('nv-on', 'nv-une');
     var o = bloc(opinion()); apres(gr, o); if (sel.length) apres(o, bloc(selection(sel)));
     ORD.forEach(function (r) { var p = q1('#pv-s-' + r, ctn); p = p && p.closest('.pv-rs'); if (p) p.appendChild(bloc(rubrique(r))); });
-    var ph = bloc(phrase()), ma = q1('#pv-s-maisons', ctn); ma = ma.closest('.pv-rs'); ma.parentNode.insertBefore(ph, ma);
-    ft.parentNode.insertBefore(bloc(vitrine()), ft); var pi = pied(); if (pi) ft.parentNode.insertBefore(bloc(pi, 'nv-pied'), ft);
+    /* 21 décembre 2026 : « À quoi sert un bijou ? » se tient entre Homo adornatus et la Vitrine (il précédait Maisons) */
+    var ph = bloc(phrase()), vb = bloc(vitrine()); ft.parentNode.insertBefore(vb, ft); ft.parentNode.insertBefore(ph, vb);
+    var pi = pied(); if (pi) ft.parentNode.insertBefore(bloc(pi, 'nv-pied'), ft);
     var se = q1('.n-sel', ctn); if (se) selire(se.parentNode); op = q1('.op0', o); OP = q1('[data-foc]', o); vit = q1('.vit', ctn); vt = q1('.vt', vit); vw = q1('.n-vw', vit); RK = $('.n-rk', ctn); phr = q1('.phr', ph); tire = null;
     mesurer(); brancher(o); defile();
     if (!calme && window.IntersectionObserver) { var io = new IntersectionObserver(function (z) { if (z[0].isIntersecting) { o.classList.add('go'); io.disconnect(); } }, { rootMargin: '0px 0px -22% 0px' }); io.observe(op); } else o.classList.add('go');

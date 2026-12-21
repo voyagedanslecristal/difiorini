@@ -403,3 +403,17 @@ button{font:inherit;color:inherit}
 #atlas.zh .kick,#atlas.zh .hl,#atlas.zh .pin span,#atlas.zh #nc .nes .k{letter-spacing:.12em}
 #atlas.zh .pin span{font-size:11px}#atlas.zh .pin.on span{font-size:12.5px}
 #atlas.zh #nc .nco .cot{font-style:normal;font-size:15px}
+
+/* 259 · l'almanach */
+.hl.alm{max-width:none;justify-content:start;display:grid;grid-template-columns:auto auto 1px auto;grid-template-rows:auto auto;column-gap:22px;row-gap:9px;align-items:start}
+.hl.alm .al-h{grid-column:1/-1;display:flex;gap:9px;align-items:flex-start}
+.hl.alm .al-c{display:flex;flex-direction:column;gap:4px;grid-row:2}
+.hl.alm .al-s{grid-column:1/3}
+.hl.alm .al-c em{font:italic 400 17px/1 'EB Garamond',serif;letter-spacing:0;text-transform:none;color:#26221E;margin-bottom:3px}
+.hl.alm .al-c b{font-weight:500;color:#26221E}
+.hl.alm .al-f{grid-row:2;grid-column:3;align-self:stretch;width:1px;background:linear-gradient(#C9A45E,#A8843F);opacity:.8}
+.hl.alm .al-m{grid-column:4;display:grid;grid-template-columns:auto auto;column-gap:10px;row-gap:4px;align-items:center}
+.hl.alm .al-m em{grid-column:1/-1}
+.hl.alm .al-m svg{display:block}
+#atlas.zh .hl.alm .al-c em{font-family:'Noto Serif SC','Songti SC',serif;font-style:normal}
+@media (max-width:700px){.hl.alm .al-h{display:none}.hl.alm{column-gap:12px;font-size:7.5px}.hl.alm .al-c em{font-size:14.5px}.hl.alm .al-m svg{width:18px;height:18px}.hl.alm .al-p{max-width:92px}}

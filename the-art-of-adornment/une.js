@@ -32,6 +32,8 @@
     A + '.hd-2{justify-content:flex-start;padding-left:52px;border-color:transparent;transition:--f0 ' + FONDU + 'ms ease,--f1 ' + FONDU + 'ms ease;background:linear-gradient(90deg,rgba(255,255,255,.4) 0 var(--f0),transparent var(--f0) var(--f1),rgba(255,255,255,.4) var(--f1)) 0 0/100% 1px no-repeat,linear-gradient(90deg,rgba(255,255,255,.72) 0 var(--f0),transparent var(--f0) var(--f1),rgba(255,255,255,.72) var(--f1)) 0 100%/100% 1px no-repeat;background-origin:border-box}',
     A + '.hd-2 a,' + A + '.hd-1 .tb-l button{text-shadow:0 0 14px rgba(16,12,9,.6),0 0 3px rgba(16,12,9,.4)}' + A + '.hd-1 .tb-l button{color:rgba(255,255,255,.86)!important}' + A + '.hd-1 .tb-l button.on{color:#fff!important}',
     'html.une-s1.ovh nav.tb.ov .hd-2 a{letter-spacing:1.3px;padding-left:9px;padding-right:9px}html.une-s2.ovh nav.tb.ov .hd-2 a{font-size:10px;letter-spacing:.8px;padding-left:6px;padding-right:6px}',
+    /* 19 déc. 2026 : les deux filets passent derrière la figure détourée, au tracé près ; ils sont dessinés sous elle, dans son calque, et le texte reste devant */
+    'html.une-n.ovh.une-fl nav.tb.ov .hd-2{background:none!important;position:relative;z-index:3}html.une-n.ovh.une-fl nav.tb.ov .hd-1{z-index:4}',
     '@media (prefers-reduced-motion:reduce){.une-in,.une-out{animation:none}}'
   ].join('\n'), st = el('style'); st.textContent = css; document.head.appendChild(st);
   var fig = nav.querySelector('.tt-fig'); if (!fig) { fig = el('span', 'tt-fig'); nav.appendChild(fig); } fig.textContent = '';
@@ -47,9 +49,22 @@
     var h = host.querySelector('.hr-f'); if (!h || !h.offsetParent) { root.classList.remove('une-n'); return; }
     var r = h.getBoundingClientRect(), z = h.offsetWidth ? r.width / h.offsetWidth : 1, W = r.width, H = r.height, hw = parseFloat(nav.style.getPropertyValue('--hw')) || Math.min(W - 64, 1284), grand = mq.matches;
     [].forEach.call(h.querySelectorAll('.hr-sl img'), function (im) { var g = poser(O[+im.dataset.i], W, H, hw, grand); im.style.cssText = 'left:' + g.x / z + 'px;top:' + g.y / z + 'px;width:' + g.w / z + 'px;height:' + g.h / z + 'px'; });
-    root.classList.toggle('une-n', grand); if (!grand) return;
-    fig.style.height = (hw * .1853).toFixed(1) + 'px';
-    [].forEach.call(fig.children, function (e) {
+    root.classList.toggle('une-n', grand); if (!grand) { root.classList.remove('une-fl'); return; }
+    var fr = fig.getBoundingClientRect(), b2 = nav.querySelector('.hd-2'), r2 = b2 && nav.classList.contains('ov') ? b2.getBoundingClientRect() : null, hx0 = (W - hw) / 2;
+    if (r2 && r2.height) {
+      var y0 = r2.top - fr.top, y1 = r2.bottom - fr.top - 1, ln = function (a, y) { return 'linear-gradient(rgba(255,255,255,' + a + '),rgba(255,255,255,' + a + ')) ' + hx0.toFixed(1) + 'px ' + y.toFixed(1) + 'px/' + hw.toFixed(1) + 'px 1px no-repeat'; };
+      fig.style.height = Math.ceil(y1 + 2) + 'px'; var fils = ln(.4, y0) + ',' + ln(.72, y1); root.classList.add('une-fl');
+    } else { fig.style.height = (hw * .1853).toFixed(1) + 'px'; fils = ''; root.classList.remove('une-fl'); }
+    /* les filets, sous les figures : chacun porte le détourage de son tableau, élargi de quelques points (une-*-fil.webp), et s'efface exactement là où la figure passe */
+    var fl = fig.querySelector(':scope > .une-fil'); if (!fl) { fl = el('span', 'une-fil'); fig.insertBefore(fl, fig.firstChild); }
+    var vi = [].slice.call(fig.querySelectorAll(':scope > i')); [].forEach.call(fl.children, function (b) { if (vi.indexOf(b._i) < 0) b.remove(); });
+    vi.forEach(function (e) {
+      var b = e._fil; if (!b || !b.isConnected) { b = e._fil = el('b', e.className); b._i = e; fl.appendChild(b); } else if (/une-out/.test(e.className) && b.className !== e.className) b.className = e.className;
+      if (!fils) { b.style.display = 'none'; return; }
+      var o = O[+e.dataset.i], g = poser(o, W, H, hw, true), m = 'url(une-' + o.k + '-fil.webp) ' + g.x + 'px ' + g.y + 'px/' + g.w + 'px ' + g.h + 'px no-repeat';
+      b.style.cssText = 'position:absolute;display:block;left:0;top:0;width:' + W + 'px;height:' + H + 'px;background:' + fils + ';-webkit-mask:' + m + ';mask:' + m;
+    });
+    [].forEach.call(fig.querySelectorAll(':scope > i'), function (e) {
       var o = O[+e.dataset.i], g = poser(o, W, H, hw, true), m = 'url(une-' + o.k + '-tete.webp) ' + (g.x + o.f[0] * g.w) + 'px ' + (g.y + o.f[1] * g.h) + 'px/' + o.f[2] * g.w + 'px ' + o.f[3] * g.h + 'px no-repeat';
       e.style.cssText = 'position:absolute;display:block;left:0;top:0;width:' + W + 'px;height:' + H + 'px;background:' + V2 + ' 0 0/100% 100% no-repeat,' + V1 + ' 0 0/100% ' + 300 * z + 'px no-repeat,url(' + fichier(o) + ') ' + g.x + 'px ' + g.y + 'px/' + g.w + 'px ' + g.h + 'px no-repeat;-webkit-mask:' + m + ';mask:' + m;
     });
@@ -72,11 +87,11 @@
   /* au téléphone, une phrase suffit sous le titre */
   function court(h) { var s = h.querySelector('.hr-s'), n = host.querySelector('.pv-lw .pv-sd .pv-n'); if (!s || !n || s.querySelector('.hr-cx')) return; var a = el('span', 'hr-lx'), b = el('span', 'hr-cx'); while (s.firstChild) a.appendChild(s.firstChild); b.textContent = n.textContent; s.appendChild(a); s.appendChild(b); }
   function aller(i) {
-    var h = host.querySelector('.hr-f'), sl = h && h.querySelector('.hr-sl'); if (!sl) return; var j = ++jeton, im = image(i, 'une-in'), mk = new Image(); mk.src = 'une-' + O[i].k + '-tete.webp';
-    Promise.all([im.decode ? im.decode() : 0, mq.matches && mk.decode ? mk.decode() : 0]).then(function () {
+    var h = host.querySelector('.hr-f'), sl = h && h.querySelector('.hr-sl'); if (!sl) return; var j = ++jeton, im = image(i, 'une-in'), mk = new Image(), mf = new Image(); mk.src = 'une-' + O[i].k + '-tete.webp'; mf.src = 'une-' + O[i].k + '-fil.webp';
+    Promise.all([im.decode ? im.decode() : 0, mq.matches && mk.decode ? mk.decode() : 0, mq.matches && mf.decode ? mf.decode().catch(function () {}) : 0]).then(function () {
       if (j !== jeton || !sl.isConnected) return; if (i === cur) { prevoir(); return; } cur = i;
-      [].forEach.call(fig.children, function (e) { e.className = 'une-out'; }); fig.appendChild(figure(i, 'une-in')); sl.appendChild(im); legende(h, i); ranger(); prevoir();
-      clearTimeout(attente); attente = setTimeout(function () { while (sl.children.length > 1) sl.removeChild(sl.firstChild); while (fig.children.length > 1) fig.removeChild(fig.firstChild); }, FONDU + 150);
+      [].forEach.call(fig.querySelectorAll(':scope > i'), function (e) { e.className = 'une-out'; }); fig.appendChild(figure(i, 'une-in')); sl.appendChild(im); legende(h, i); ranger(); prevoir();
+      clearTimeout(attente); attente = setTimeout(function () { while (sl.children.length > 1) sl.removeChild(sl.firstChild); var vx = fig.querySelectorAll(':scope > i'); for (var q = 0; q < vx.length - 1; q++) { if (vx[q]._fil) vx[q]._fil.remove(); fig.removeChild(vx[q]); } }, FONDU + 150);
     }, function () { if (j === jeton) prevoir(); });
   }
   function prevoir() {
