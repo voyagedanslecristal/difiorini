@@ -23,6 +23,8 @@
   'use strict';
   var BZ = (location.search.match(/[?&]bz=([1-8a-km-t])/) || [])[1]; if (!BZ) return;
   var B = window.TAOA; if (!B || !B.host || !window.MutationObserver) return;
+  /* ?ti=1 à 4 : l'écriture du titre et de la phrase pour la scène t (voir deMain) ; HB : hauteur de la bande de paroi dans paroi.webp, large de 3840 */
+  var TI = (location.search.match(/[?&]ti=([1-4])/) || [])[1] || '1', HB = 2000;
   var host = B.host, calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var TX = {
     fr: { lieu: 'Grotte de Bizmoune, Essaouira', age: 'il y a cent quarante-deux mille ans', cr: 'Les coquillages de Bizmoune · photographies A. Bouzouggar, INSAP · Sehasseh et al., Science Advances, 2021 · CC BY-NC', esp: 'Tritia gibbosula, percés et portés', coq: 'Les coquillages', an: 'il y a 142 000 ans', mur: 'La paroi · mains soufflées à l’ocre, Cueva de las Manos, Patagonie, dès 7300 av. J.-C.', crc: 'photographies A. Bouzouggar, INSAP · Sehasseh et al., Science Advances, 2021 · CC BY-NC', crm: 'photographie Wikimedia Commons, licence Creative Commons', auj: 'aujourd’hui', ans: 'ans', cm: '1 cm' },
@@ -88,7 +90,10 @@
     if (BZ === 'q') { var m3 = d.q.match(COUPE[l] || /^$/), l3 = m3 ? m3.slice(1) : lignes(d.q, 3); w.innerHTML = '<div class="bz-st"><div class="bz-h">' + ti + '<p class="bz-q">' + l3.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join(' ') + '</p>' + ey + '</div>' + sc0; }
     if (BZ === 'o') w.innerHTML = '<div class="bz-st"><h2 class="bz-t"><span class="bz-l1">' + esc(d.t[0] || '') + '</span> <span class="bz-l2">' + esc(d.t[1] || '') + '</span></h2><div class="bz-pd">' + qu + ey + '</div>' + sc0;
     if (BZ === 'p') w.innerHTML = '<div class="bz-st"><div class="bz-h"><h2 class="bz-t">' + esc(d.t[0] || '') + '<br>' + esc(d.t[1] || '') + '</h2>' + qu + ey + '</div>' + sc0;
-    if ('rst'.indexOf(BZ) >= 0) w.innerHTML = '<div class="bz-st"><h2 class="bz-t"><span>' + esc(d.t[0] || '') + '</span> <span>' + esc(d.t[1] || '') + '</span></h2><div class="bz-mur"><canvas class="bz-pm"></canvas>' + (BZ === 's' ? '' : qu) + '</div>' + per + (BZ === 's' ? '<div class="bz-bas">' + qu + '</div>' : '') + '</div><div class="bz-ca"><p><b>' + esc(u.coq) + '</b> · ' + esc(u.lieu) + ', ' + esc(u.an) + '<small>' + esc(u.crc) + '</small></p><p><b>' + esc(u.mur.split(' · ')[0]) + '</b> · ' + esc(u.mur.split(' · ').slice(1).join(' · ')) + '<small>' + esc(u.crm) + '</small></p></div>';
+    if (BZ === 't') { w.className += ' bzT' + TI;
+      w.innerHTML = '<div class="bz-st"><div class="bz-tt"><h2 class="bz-t">' + (TI === '2' ? '<span class="bz-sur">' + esc(d.t[0] || '') + '</span> <span class="bz-gd">' + esc(d.t[1] || '') + '</span>' : '<span>' + esc(d.t[0] || '') + '</span> <span>' + esc(d.t[1] || '') + '</span>') + '</h2>' + (TI === '3' ? qu : '') + '</div><div class="bz-mur"><canvas class="bz-pm"></canvas></div>' + per + (TI === '3' ? '' : '<div class="bz-bas">' + qu + '</div>') + '</div>'; }
+    if (BZ === 'r' || BZ === 's') w.innerHTML = '<div class="bz-st"><h2 class="bz-t"><span>' + esc(d.t[0] || '') + '</span> <span>' + esc(d.t[1] || '') + '</span></h2><div class="bz-mur"><canvas class="bz-pm"></canvas>' + (BZ === 's' ? '' : qu) + '</div>' + per + (BZ === 's' ? '<div class="bz-bas">' + qu + '</div>' : '') + '</div>';
+    if ('rst'.indexOf(BZ) >= 0) w.insertAdjacentHTML('beforeend', '<div class="bz-ca"><p><b>' + esc(u.coq) + '</b> · ' + esc(u.lieu) + ', ' + esc(u.an) + '<small>' + esc(u.crc) + '</small></p><p><b>' + esc(u.mur.split(' · ')[0]) + '</b> · ' + esc(u.mur.split(' · ').slice(1).join(' · ')) + '<small>' + esc(u.crm) + '</small></p></div>');
     if ('rst'.indexOf(BZ) < 0) w.insertAdjacentHTML('beforeend', '<p class="bz-cr">' + esc(u.cr) + '</p>');
     phr.appendChild(w); phr.classList.add('bz-on');
     w.addEventListener('click', function () { if (d.b) d.b.click(); });
@@ -98,7 +103,7 @@
     var E = PP.map(function (p, i) { var im = document.createElement('img'); im.src = base + 'p' + (i < 10 ? '0' : '') + i + '.webp'; im.alt = ''; im.draggable = false; im.decoding = 'async'; pp.appendChild(im); return im; });
     var r = alea(23), J = PP.map(function () { return [r(), r(), r()]; });
     cur = { w: w, st: st, pp: pp, E: E, J: J, u: u, d: d, base: base, th: q1('.bz-fl path', w), fd: q1('.bz-fd', w), z: 1, W: 0, V: 0 };
-    ({ a: paroi, b: souffle, c: voute, d: paroi, e: ocre2, f: ocre2, g: voute, h: ocre2, i: scene, j: scene, k: scene, m: scene, n: soufflee, o: entre, p: sousVoute, q: soufflee, r: mains, s: mains, t: mains }[BZ] || [bouche, rang, descente, enfilee, lettres, ocre, ocre, ocre][BZ - 1])(cur);
+    ({ a: paroi, b: souffle, c: voute, d: paroi, e: ocre2, f: ocre2, g: voute, h: ocre2, i: scene, j: scene, k: scene, m: scene, n: soufflee, o: entre, p: sousVoute, q: soufflee, r: mains, s: mains, t: deMain }[BZ] || [bouche, rang, descente, enfilee, lettres, ocre, ocre, ocre][BZ - 1])(cur);
     if (!raf) boucle();
   }
 
@@ -714,6 +719,8 @@
      Elle n'est jamais une boîte : ses bords se défont en gouttelettes, comme le pigment soufflé, et c'est le défilement qui la souffle sur la page, main après main.
      Le masque est calculé par points (un point pour un pixel et demi d'écran) : chaque point naît à son heure, à partir de la main la plus proche, puis on tire au sort, contre un grain fixe, s'il porte du pigment. */
   var SEMIS = [[880,640],[1480,560],[2480,640],[1830,800],[3100,640],[1420,1130],[400,180],[2980,1130],[3340,860],[640,960],[1900,1380],[3500,1100],[2300,400],[960,1300],[2540,1180],[3300,220],[1200,260],[3700,520],[2060,880],[2800,300],[160,700],[3760,1300],[300,1350]];
+  /* les mains du bas de la bande, pour la scène t (paroi.webp descend jusqu'à 2000) */
+  var SEMIS2 = [[2500,1660],[1400,1700],[3500,1640],[1800,1880],[700,1650],[3000,1850]];
   function semis(Wi, Hm, Hi, z, tel, deux, fin) {
     var mw = Math.round(Wi * z / 1.5), mh = Math.round(Hm * z / 1.5), n = mw * mh, A = new Float32Array(n), Bn = new Float32Array(n), Z = new Float32Array(n), B1 = deux ? new Float32Array(n) : null, C1 = deux ? new Float32Array(n) : null, r = alea(911), k = Wi / mw, x, y, j, i = 0, n5 = bruitN(59, Math.max(3, Math.round(mw / 34)), Math.max(2, Math.round(mh / 34)));
     var bh = tel ? 40 : 60, bb = tel ? 40 : 58, n1 = bruitN(41, 12, 1), n2 = bruitN(43, 14, 1), n3 = bruitN(47, Math.max(3, Math.round(mw / 22)), Math.max(3, Math.round(mh / 22))), n4 = bruitN(53, Math.max(3, Math.round(mw / 110)), Math.max(2, Math.round(mh / 110)));
@@ -827,6 +834,193 @@
         var hh = G.h * PP[i][1] / 480, a = pendu(i, s[0], s[1], hh, (calme ? 0 : Math.sin(t / 1700 + i * .9) * 2) + el * Math.sin(i * 1.7 + 1)); pose(c.E[i], a[0], a[1], hh, a[2], 1, i % 2 ? 5 : 4); c.E[i].style.opacity = 1; pts.push(percee(i, a[0], a[1], hh, a[2]));
       }
       var ga = surFil(G.P, G.L, Lc - W * .62), dr = surFil(G.P, G.L, Lc + W * .62); fil(c, 'M' + ga[0].toFixed(1) + ' ' + ga[1].toFixed(1), pts, 'L' + dr[0].toFixed(1) + ' ' + dr[1].toFixed(1)); c.th.style.opacity = ease((p - .3) / .1).toFixed(3);
+    };
+  }
+
+  /* ───────── t : d'une main à l'autre, reprise du 21 décembre après-midi ─────────
+     Elle adore la paroi et demande : des bords qui ne coupent plus net sur les côtés et qui se dispersent longuement en haut et en bas, jusqu'aux seuls grains de poudre d'ocre,
+     « plus réparti, plus élégant » ; un fil plus élégant et des coquillages qui tombent mieux ; d'autres écritures du titre et de la phrase (?ti=1 à 4).
+     La paroi n'est plus coupée par l'écran : la roche tient le milieu, puis s'effrite en plaques, en poussière, et il ne reste que des grains d'ocre, de plus en plus rares (poudre()).
+     Le collier tombe « en chute » : les plus grands coquillages au milieu, les plus petits vers les mains ; chacun pend par le bord de sa perforation, là où porte le fil,
+     et s'ouvre en éventail avec la courbe. Le fil part léger, presque droit ; les coquillages glissent un à un depuis la première main, le fil se creuse sous leur poids,
+     chacun traîne derrière son attache, se balance, puis se pose.
+     Écritures : 1 à la main (le titre manuscrit, qui s'écrit), 2 deux voix (un romain discret puis un très grand italique), 3 la réponse en grand (la phrase devient le titre),
+     4 l'inscription (capitales espacées, la phrase écrite à la main au pied de la paroi). */
+  /* le bord de la perforation où porte le fil quand le coquillage pend (fractions de l'image) ; 0 : perforation non détourée */
+  var RB = [[.279,.733],[.207,.672],[.284,.724],0,[.388,.723],0,[.278,.725],[.504,.802],[.33,.718],[.309,.739],[.273,.679],[.413,.678],0,[.365,.765],[.322,.791],0,0,[.305,.746],[.296,.742],0,[.296,.684],[.302,.719],[.378,.707],[.257,.766],[.284,.726],[.447,.694],[.353,.783],[.373,.819],[.394,.707],[.312,.776],[.359,.803],[.313,.723]];
+  /* le collier, de gauche à droite */
+  var CH = [27, 23, 28, 30, 4, 8, 9, 2, 1, 18, 6, 17, 25, 20, 26, 13, 31];
+  function pendre(i, X, Y, h, bal) {
+    var p = PP[i], w = h * p[0] / p[1], rb = RB[i] || [p[2], p[3]], vx = (.5 - rb[0]) * w, vy = (.5 - rb[1]) * h, d = Math.sqrt(vx * vx + vy * vy), r = 90 - Math.atan2(vy, vx) * 180 / Math.PI + bal, a = (90 + bal) * Math.PI / 180;
+    return [X + d * Math.cos(a), Y + d * Math.sin(a), r];
+  }
+  function poudre(Wi, Hm, z, tel, fin, D) {
+    var mw = Math.round(Wi * z / 1.5), mh = Math.round(Hm * z / 1.5), n = mw * mh, A = new Float32Array(n), Bn = new Float32Array(n), Z = new Float32Array(n), B1 = new Float32Array(n), C1 = new Float32Array(n), Gd = new Uint8Array(n), r = alea(911), k = Wi / mw, x, y, j, i = 0;
+    var tc = document.createElement('canvas'); tc.width = mw; tc.height = mh; var tg = tc.getContext('2d'), tid = tg.createImageData(mw, mh), TD = tid.data;
+    function gr(g, pas) { return bruitN(g, Math.max(3, Math.round(mw / pas)), Math.max(3, Math.round(mh / pas))); }
+    var nG = bruitN(41, tel ? 3 : 7, tel ? 5 : 3), nM = gr(43, 60), n3 = gr(47, 22), n4 = gr(53, 110), n5 = gr(59, 34), n6 = gr(61, 7), nT = gr(67, 26), nV = bruitN(71, Math.max(8, Math.round(mw / 26)), 2), nH = bruitN(73, 2, Math.max(6, Math.round(mh / 26)));
+    var rg = 0, tot = SEMIS.length + SEMIS2.length, S = SEMIS.concat(SEMIS2).map(function (s, q) { var T, R = 0; if (q === 0 || q === D.q) { T = q ? .08 : 0; R = Wi * (tel ? .15 : .14); } else T = .42 + .26 * (rg++) / (tot - 3); return [s[0] / 3840 * Wi, s[1] / 3840 * Wi, T, R]; }), vit = 1 / (Wi * (tel ? .5 : .62));
+    /* de la profondeur (1 : la roche pleine, 0 : plus rien) à la part de matière : une longue traîne, où la poudre se fait rare, et des amas, comme le pigment se dépose */
+    function couv(s, m) { if (s <= 0) return 0; if (s >= 1) return 1; var a = Math.pow(s, D.e) * m, q = (s - D.k) / (1 - D.k); if (a > 1) a = 1; if (q > 0) { q = q * q * (3 - 2 * q); a += (1 - a) * q; } return a > .985 ? .985 : a; }
+    for (y = 0; y < mh; y++) for (x = 0; x < mw; x++, i++) {
+      var X = (x + .5) * k, Y = (y + .5) * k, u = x / mw, v = y / mh, s;
+      var sv = Math.min(Y / D.t, (D.b0 + D.b - Y) / D.b), sh = Math.min((X - D.l) / D.s, (D.r - X) / D.s), cv = sv > 1 ? 1 : sv, ch = sh > 1 ? 1 : sh, ex = Math.min(sv, sh) - 1;
+      s = cv <= 0 || ch <= 0 ? Math.min(cv, ch) : 1 - Math.sqrt((1 - cv) * (1 - cv) + (1 - ch) * (1 - ch)); if (ex > 0) s += ex;
+      /* le contour n'est pas un cadre : de grandes langues et des golfes le déplacent */
+      s += (nG(u, v) - .5) * D.g + (nM(u, v) - .5) * .22 + D.st * ((nV(u, v) - .5) * (1 - (cv < 0 ? 0 : cv)) + (nH(u, v) - .5) * (1 - (ch < 0 ? 0 : ch)));
+      var b = 9, tw = .8 + .4 * n4(u, v), sB = 0, bB = 9;
+      for (j = 0; j < S.length; j++) {
+        var dx = X - S[j][0], dy = Y - S[j][1], ds = Math.sqrt(dx * dx + dy * dy) * tw, d = S[j][2] + ds * vit;
+        /* les deux mains du collier gardent leur halo de pigment, même là où la paroi se défait */
+        if (S[j][3]) { var qq = ds / (S[j][3] * (.62 + .76 * n5(u, v))); if (qq < 1) { var e1 = 1.45 * (1 - Math.pow(qq, 1.15)); if (e1 > sB) { sB = e1; bB = d; } } continue; }
+        if (d < b) b = d;
+      }
+      if (sB > s) s = sB;
+      var m = (1 - .7 * D.m + 1.4 * D.m * n3(u, v)) * (1 - .5 * D.m + D.m * n6(u, v));
+      A[i] = couv(s, m); Z[i] = r();
+      C1[i] = sB > 0 ? couv(sB, m) : 0; B1[i] = C1[i] ? bB : 9;
+      b += .1 * (1 - (s > 1 ? 1 : s < 0 ? 0 : s)); Bn[i] = b > .83 ? .83 : b;
+      /* loin de la roche, la matière prend la teinte de l'ocre : il ne reste que des grains de pigment */
+      var ta = (.86 - s) / .5, tv = nT(u, v); ta = ta < 0 ? 0 : ta > 1 ? 1 : ta;
+      TD[i * 4] = 148 + 46 * tv; TD[i * 4 + 1] = 58 + 38 * tv; TD[i * 4 + 2] = 30 + 20 * tv; TD[i * 4 + 3] = ta * .86 * 255;
+    }
+    tg.putImageData(tid, 0, 0);
+    /* quelques grains plus gros, ronds, qui passent le seuil d'un seul tenant ; on ne les voit que là où la poudre est rare */
+    var nd = Math.round(n / 52);
+    for (j = 0; j < nd; j++) {
+      var cx = r() * mw, cy = r() * mh, rd = .6 + 1.5 * Math.pow(r(), 2.4), zd = r() * .9, x0 = Math.max(0, Math.floor(cx - rd)), x1 = Math.min(mw - 1, Math.ceil(cx + rd)), y0 = Math.max(0, Math.floor(cy - rd)), y1 = Math.min(mh - 1, Math.ceil(cy + rd));
+      for (y = y0; y <= y1; y++) for (x = x0; x <= x1; x++) { var d2 = ((x + .5 - cx) * (x + .5 - cx) + (y + .5 - cy) * (y + .5 - cy)) / (rd * rd); if (d2 < 1) { i = y * mw + x; var zz = zd + .22 * d2; if (zz < Z[i]) { Z[i] = zz; Gd[i] = 1; } } }
+    }
+    var Z4 = null; if (fin) { Z4 = new Float32Array(n * 4); for (i = 0; i < n * 4; i++) Z4[i] = r(); }
+    var mc = document.createElement('canvas'); mc.width = mw * (fin ? 2 : 1); mc.height = mh * (fin ? 2 : 1); var mg = mc.getContext('2d');
+    return { A: A, B: Bn, Z: Z, Z4: Z4, Gd: Gd, mw: mw, mh: mh, B1: B1, C1: C1, mc: mc, mg: mg, id: mg.createImageData(mc.width, mc.height), tc: tc };
+  }
+  function deMain(c) {
+    var G = null, cn = q1('.bz-pm', c.w), mur = q1('.bz-mur', c.w), tt = q1('.bz-tt', c.w), ti = q1('.bz-t', c.w), qu = q1('.bz-q', c.w), bas = q1('.bz-bas', c.w), ca = q1('.bz-ca', c.w), der = -1, im = new Image(), pret = 0, DUR = 7.2;
+    var NS = 'http://www.w3.org/2000/svg', om = document.createElementNS(NS, 'path'), nd = document.createElementNS(NS, 'path'); om.setAttribute('class', 'bz-om'); nd.setAttribute('class', 'bz-nd'); c.th.parentNode.insertBefore(om, c.th); c.th.parentNode.appendChild(nd);
+    if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('400 80px "Libre Caslon Display"'), document.fonts.load('italic 400 80px "EB Garamond"'), document.fonts.load('400 80px "La Belle Aurore"')]).then(function () { c.W = 0; }, function () {});
+    im.decoding = 'async'; im.onload = function () { pret = 1; der = -1; };
+    im.src = c.base + (document.documentElement.clientWidth * (window.devicePixelRatio || 1) > 1500 ? 'paroi.webp' : 'paroi-m.webp');
+    var g0 = document.createElement('canvas').getContext('2d');
+    function large(txt, font) { g0.font = font; return g0.measureText(txt).width || 100; }
+    /* l'en-tête, selon l'écriture : pose le titre et rend la hauteur où finissent ses lettres */
+    function entete(W, V, tel) {
+      var t0 = c.d.t[0] || '', t1 = c.d.t[1] || '', tout = (t0 + ' ' + t1).trim(), fz, h, y0 = V * .03, mw;
+      ti.style.top = ''; ti.style.fontSize = '';
+      if (TI === '1') {
+        mw = tel ? Math.max(large(t0, '400 100px "La Belle Aurore"'), large(t1, '400 100px "La Belle Aurore"')) : large(tout, '400 100px "La Belle Aurore"');
+        fz = tel ? Math.min(W * .2, W * .86 / mw * 100) : Math.min(V * .2, W * .78 / mw * 100); ti.style.fontSize = fz.toFixed(1) + 'px'; ti.style.top = (y0 - fz * .06).toFixed(0) + 'px';
+        h = y0 + fz * (tel ? 2.25 : 1.12);
+      } else if (TI === '2') {
+        mw = large(t1, 'italic 400 100px "EB Garamond"'); fz = tel ? Math.min(W * .3, W * .86 / mw * 100) : Math.min(V * .225, W * .56 / mw * 100); ti.style.fontSize = fz.toFixed(1) + 'px'; ti.style.top = y0.toFixed(0) + 'px';
+        h = y0 + fz * 1.13;
+      } else if (TI === '3') {
+        fz = tel ? W * .068 : Math.min(V * .072, W * .045); ti.style.top = y0.toFixed(0) + 'px'; qu.style.fontSize = fz.toFixed(1) + 'px'; qu.style.maxWidth = (tel ? W * .9 : Math.min(W * .86, fz * 21)).toFixed(0) + 'px'; qu.style.top = (y0 + (tel ? 30 : 38)).toFixed(0) + 'px';
+        h = y0 + (tel ? 30 : 38) + qu.offsetHeight + fz * .1;
+      } else {
+        var es = .2, ca0 = t0.toUpperCase(), ca1 = t1.toUpperCase(), f4 = '400 100px "Libre Caslon Display"';
+        mw = tel ? Math.max(large(ca0, f4) + ca0.length * es * 100, large(ca1, f4) + ca1.length * es * 100) : large(ca0 + ' ' + ca1, f4) + (ca0.length + ca1.length + 1) * es * 100;
+        fz = tel ? Math.min(W * .1, W * .88 / mw * 100) : Math.min(V * .074, W * .8 / mw * 100); ti.style.fontSize = fz.toFixed(1) + 'px'; ti.style.top = (y0 + fz * .1).toFixed(0) + 'px';
+        h = y0 + fz * (tel ? 2.5 : 1.3);
+      }
+      return h;
+    }
+    function chemin(A1, A2, sag) { var P = [], n = 90, i, u; for (i = 0; i <= n; i++) { u = i / n; P.push([A1[0] + (A2[0] - A1[0]) * u, A1[1] + (A2[1] - A1[1]) * u + sag * 4 * u * (1 - u)]); } return P; }
+    /* nt coquillages, pris au milieu de la liste : leur taille vraie, un peu amenuisée vers les mains, et leur place le long du fil (ils se touchent à peine) */
+    function chute(nt, h) {
+      var d0 = (CH.length - nt) >> 1, K = [], len = 0, k;
+      for (k = 0; k < nt; k++) { var id = CH[d0 + k], pos = nt > 1 ? 2 * k / (nt - 1) - 1 : 0, hh = h * PP[id][1] / 480 * (1 - .2 * Math.pow(Math.abs(pos), 1.5)); K.push({ i: id, hh: hh, w: hh * PP[id][0] / PP[id][1] }); }
+      for (k = 0; k < nt; k++) { K[k].d = len; if (k < nt - 1) len += (K[k].w + K[k + 1].w) * .5 * .9; }
+      K.len = len; return K;
+    }
+    function plan() {
+      var W = c.W, V = c.V, tel = W < 700, i; chargees(c);
+      var hd = entete(W, V, tel), Wi, Hi;
+      /* la paroi : plus large que l'écran, pour que les mains restent grandes ; elle rapetisse si l'écran est bas */
+      if (tel) { Hi = V * .56 * HB / 1560; Wi = Hi * 3840 / HB; } else { Wi = W * 1.15; Hi = Wi * HB / 3840; var lim = (V * .97 - hd) / .8; if (Hi > lim) { Hi = Math.max(lim, V * .5); Wi = Hi * 3840 / HB; } }
+      /* la roche pleine tient entre Dt et b0 ; au-dessus, au-dessous et sur les côtés, elle se disperse longuement */
+      var Dt = Hi * (tel ? .18 : .3), b0 = Hi * (tel ? .585 : .6), Db = Hi * (tel ? .2 : TI === '3' ? .26 : .32), Hm = Math.round(b0 + Db), Ds = W * (tel ? .12 : .2);
+      var yM = Math.max(0, Math.round(hd - Dt * (TI === '3' ? .6 : TI === '2' ? .74 : .83)));
+      var pa = [925, 660], pb = tel ? [1850, 860] : [3170, 612], ax = pa[0] / 3840 * Wi, bx = pb[0] / 3840 * Wi, oc = (ax + bx) / 2 - W / 2;
+      oc = Wi >= W ? Math.max(0, Math.min(Wi - W, oc)) : (Wi - W) / 2;
+      /* e : la traîne (plus grand, plus rare) ; g : l'ampleur des langues du contour ; m : le contraste des amas ; k : la profondeur où la roche redevient pleine ; st : les traînées qui tombent */
+      var D = { t: Dt, b0: b0, b: Db, l: oc - W * .02, r: oc + W * 1.02, s: Ds, q: tel ? 3 : 4, e: 2.6, g: .5, m: .5, k: .6, st: .3 };
+      mur.style.top = yM + 'px'; mur.style.width = Wi.toFixed(1) + 'px'; mur.style.height = Hm + 'px';
+      var e = Math.min(Math.min(2, window.devicePixelRatio || 1) * c.z, 3840 / Wi); cn.width = Math.round(Wi * e); cn.height = Math.round(Hm * e); cn.style.width = Wi.toFixed(1) + 'px'; cn.style.height = Hm + 'px';
+      /* la phrase au pied de la paroi, parmi les derniers grains (sauf quand elle est devenue le titre) */
+      var H = yM + Hm;
+      if (bas) { var fq = TI === '4' ? (tel ? 27 : Math.max(30, Math.min(40, W * .031))) : (tel ? Math.max(16, W * .045) : Math.max(19, Math.min(26, W * .02))); qu.style.fontSize = fq.toFixed(1) + 'px'; qu.style.maxWidth = (tel ? W * .88 : TI === '4' ? W * .8 : fq * 23).toFixed(0) + 'px';
+        var yq = yM + b0 + Db * (TI === '4' ? .5 : .6); bas.style.top = yq.toFixed(0) + 'px'; H = Math.round(Math.max(H, yq + bas.offsetHeight + 6)); }
+      c.st.style.height = H + 'px';
+      var h = tel ? W * .105 : Math.min(V * .096, W * .06), A1 = [ax, yM + pa[1] / 3840 * Wi], A2 = [bx, yM + pb[1] / 3840 * Wi], fl = Hi * (tel ? .09 : .19);
+      q1('.bz-fl', c.w).setAttribute('viewBox', '0 0 ' + W.toFixed(0) + ' ' + H);
+      var Lf = longueurs(chemin(A1, A2, fl)), Lt = Lf[Lf.length - 1], nt = CH.length + 2, K;
+      do { nt -= 2; K = chute(nt, h); } while (K.len > Lt * .8 && nt > 5);
+      K.forEach(function (s) { s.af = Lt / 2 - K.len / 2 + s.d; });
+      for (i = 0; i < N; i++) c.E[i].style.display = 'none'; K.forEach(function (s) { c.E[s.i].style.display = ''; });
+      var cle = [Math.round(Wi), Hm, c.z.toFixed(3), Math.round(oc), Math.round(W), Math.round(Dt)].join('/'), Sm = G && G.cle === cle ? G.S : poudre(Wi, Hm, c.z, tel, (window.devicePixelRatio || 1) >= 1.5, D);
+      G = { H: H, yM: yM, Hm: Hm, Hi: Hi, Wi: Wi, h: h, K: K, A1: A1, A2: A2, fl: fl, oc: oc, amp: W * (tel ? .02 : .012), S: Sm, cle: cle, D: D, e: e, g: cn.getContext('2d'), dl: .2 / Math.max(1, K.length - 1) }; der = -1;
+    }
+    function peindre(p) {
+      var S = G.S, D = S.id.data, A = S.A, Bn = S.B, Z = S.Z, Z4 = S.Z4, Gd = S.Gd, B1 = S.B1, C1 = S.C1, n = A.length, mw = S.mw, inv = 1 / .17, i, v, a, a1, o, k, zc;
+      for (i = 0; i < n; i++) {
+        a = 0; v = (p - Bn[i]) * inv; if (v > 0) { a = A[i]; if (v < 1) a *= v * v * (3 - 2 * v); }
+        v = (p - B1[i]) * inv; if (v > 0) { a1 = C1[i]; if (v < 1) a1 *= v * v * (3 - 2 * v); if (a1 > a) a = a1; }
+        if (!Z4) { if (a <= 0) D[i * 4 + 3] = 0; else if (a >= .999) D[i * 4 + 3] = 255; else { a = (a - Z[i]) * 5; D[i * 4 + 3] = a <= 0 ? 0 : a >= 1 ? 255 : a * 255; } continue; }
+        o = (((i / mw) | 0) * 4 * mw + (i % mw) * 2) * 4 + 3;
+        if (a <= 0) D[o] = D[o + 4] = D[o + mw * 8] = D[o + mw * 8 + 4] = 0; else if (a >= .999) D[o] = D[o + 4] = D[o + mw * 8] = D[o + mw * 8 + 4] = 255;
+        else if (Gd[i]) { v = (a - Z[i]) * 5; D[o] = D[o + 4] = D[o + mw * 8] = D[o + mw * 8 + 4] = v <= 0 ? 0 : v >= 1 ? 255 : v * 255; }
+        else { zc = Z[i] * .4; for (k = 0; k < 4; k++) { v = (a - zc - Z4[i * 4 + k] * .6) * 5; D[o + (k & 1) * 4 + (k >> 1) * mw * 8] = v <= 0 ? 0 : v >= 1 ? 255 : v * 255; } }
+      }
+      S.mg.putImageData(S.id, 0, 0);
+      var g = G.g, cw = cn.width, ch = cn.height;
+      g.globalCompositeOperation = 'copy'; g.imageSmoothingEnabled = true; g.drawImage(S.mc, 0, 0, cw, ch);
+      g.globalCompositeOperation = 'source-in'; g.drawImage(im, 0, 0, im.naturalWidth, im.naturalHeight * Math.min(1, G.Hm / G.Hi), 0, 0, cw, ch);
+      g.globalCompositeOperation = 'source-atop'; g.drawImage(S.tc, 0, 0, cw, ch);
+      g.globalCompositeOperation = 'source-over';
+    }
+    function tendu(t, p, ox, el) {
+      var K = G.K, nt = K.length, av = [], rr = [], w = 0, k;
+      for (k = 0; k < nt; k++) { rr[k] = (p - .23 - (nt - 1 - k) * G.dl) / .26; av[k] = rr[k] <= 0 ? 0 : rr[k] >= 1 ? 1 : 1 - Math.pow(1 - rr[k], 2.6); w += av[k]; }
+      w /= nt;
+      var jet = ease((p - .15) / .16), P = chemin(G.A1, G.A2, G.fl * (.08 + .92 * ease(w))), Lg = longueurs(P), n = P.length - 1, Lt = Lg[n], bout = Lt * jet, omb = .16 + .4 * ease((p - .5) / .25), h = G.h;
+      for (k = 0; k < nt; k++) {
+        var S = K[k], i = S.i, arc = Math.min(S.af * av[k], Math.max(0, bout - h * .3)), s = surFil(P, Lg, Math.max(.5, arc)) || P[0], s2 = surFil(P, Lg, Math.min(Lt - .2, Math.max(.5, arc) + 6)) || P[n], pente = Math.atan2(s2[1] - s[1], s2[0] - s[0]) * 57.3;
+        /* le balancier : le coquillage traîne derrière son attache tant qu'il glisse, puis oscille en se posant ; au repos, il s'ouvre en éventail avec la courbe du fil */
+        var vi = rr[k] > 0 && rr[k] < 1 ? S.af * 2.6 * Math.pow(1 - rr[k], 1.6) / .26 / DUR : 0, tau = rr[k] >= 1 ? (rr[k] - 1) * .26 * DUR : 0;
+        var bal = pente * .55 + Math.min(24, vi * .034) - (rr[k] >= 1 ? 7 * Math.exp(-1.7 * tau) * Math.sin(6.2 * tau) : 0) + (c.J[i][0] - .5) * 7 + (calme ? 0 : Math.sin(t / 1900 + i * 1.3) * 1.4) + el * Math.sin(i * 1.7 + 1);
+        var a = pendre(i, s[0] - ox, s[1], S.hh, bal);
+        pose(c.E[i], a[0], a[1], S.hh, a[2], 1, 4 + (k % 2)); c.E[i].style.opacity = ease(arc / (h * .8)).toFixed(3);
+        c.E[i].style.filter = 'drop-shadow(0 ' + (S.hh * .11).toFixed(1) + 'px ' + (S.hh * .1).toFixed(1) + 'px rgba(40,14,5,' + omb.toFixed(2) + ')) drop-shadow(0 ' + (S.hh * .025).toFixed(1) + 'px ' + (S.hh * .025).toFixed(1) + 'px rgba(30,10,4,' + (omb + .04).toFixed(2) + '))';
+      }
+      /* le fil : la courbe même, de la première paume jusqu'où il est arrivé */
+      var x1 = P[0][0] - ox, y1 = P[0][1], x2 = P[n][0] - ox, y2 = P[n][1], d = 'M' + x1.toFixed(1) + ' ' + y1.toFixed(1), kn = '';
+      for (k = 1; k <= n && Lg[k] < bout; k++) d += 'L' + (P[k][0] - ox).toFixed(1) + ' ' + P[k][1].toFixed(1);
+      if (jet < 1) { var q = surFil(P, Lg, Math.max(.5, Math.min(Lt - .5, bout))); if (q) d += 'L' + (q[0] - ox).toFixed(1) + ' ' + q[1].toFixed(1); } else d += 'L' + x2.toFixed(1) + ' ' + y2.toFixed(1);
+      /* aux deux paumes, un nœud, et le bout du fil qui retombe, court */
+      var f1 = ease((p - .11) / .08), f2 = ease((p - .31) / .1), lb = h * .42;
+      if (f1 > 0) { kn += 'M' + x1.toFixed(1) + ' ' + y1.toFixed(1) + 'l0 .01'; if (lb) d += 'M' + x1.toFixed(1) + ' ' + y1.toFixed(1) + 'c' + (-lb * .3 * f1).toFixed(1) + ' ' + (lb * .22 * f1).toFixed(1) + ' ' + (-lb * .1 * f1).toFixed(1) + ' ' + (lb * .66 * f1).toFixed(1) + ' ' + (-lb * .38 * f1).toFixed(1) + ' ' + (lb * .96 * f1).toFixed(1); }
+      if (f2 > 0) { kn += 'M' + x2.toFixed(1) + ' ' + y2.toFixed(1) + 'l0 .01'; if (lb) d += 'M' + x2.toFixed(1) + ' ' + y2.toFixed(1) + 'c' + (lb * .28 * f2).toFixed(1) + ' ' + (lb * .2 * f2).toFixed(1) + ' ' + (lb * .08 * f2).toFixed(1) + ' ' + (lb * .62 * f2).toFixed(1) + ' ' + (lb * .34 * f2).toFixed(1) + ' ' + (lb * .9 * f2).toFixed(1); }
+      c.th.setAttribute('d', d); om.setAttribute('d', d); nd.setAttribute('d', kn || 'M0 0'); c.th.style.opacity = om.style.opacity = nd.style.opacity = f1.toFixed(3);
+    }
+    /* les écritures qui s'écrivent : le titre manuscrit à l'arrivée, la phrase manuscrite à la fin */
+    function ecrire(p, top, V, kk, W) {
+      var arr = Math.max(p / .16, cl((V * .96 - top) / (V * .42)));
+      if (TI === '1') { var e1 = calme ? 1 : ease(arr); ti.style.clipPath = ti.style.webkitClipPath = e1 >= 1 ? '' : 'inset(-40% ' + ((1 - e1) * 104).toFixed(1) + '% -40% -4%)'; }
+      if (bas) { if (TI === '4') { var e2 = calme ? 1 : ease((p - .7) / .28); qu.style.clipPath = qu.style.webkitClipPath = e2 >= 1 ? '' : 'inset(-30% ' + ((1 - e2) * 104).toFixed(1) + '% -40% -4%)'; } else bas.style.opacity = calme ? 1 : ease((p - .66) / .22).toFixed(3); }
+      tt.style.transform = 'translateX(' + (calme ? 0 : (kk - .5) * W * .02).toFixed(1) + 'px)';
+    }
+    c.f = function (t) {
+      if (cadre(c) || !G) plan();
+      var W = c.W, V = c.V, top = c.st.getBoundingClientRect().top / c.z, kk = cl((V - top) / (V + G.H)), cible = calme ? 1 : cl((V * .64 - top) / (V * .5)), el = elan(c, top), p;
+      /* le souffle suit le défilement, mais à son pas : même si l'on arrive vite, tout vient à son tour */
+      if (c.av == null) { c.av = cible >= 1 && top < -G.H * .5 ? 1 : 0; c.avT = t; }
+      var dt = Math.max(0, Math.min(.25, (t - c.avT) / 1000)), pas = dt / DUR; c.avT = t; c.av += Math.max(-pas * 3, Math.min(pas, cible - c.av)); p = calme ? 1 : c.av;
+      if (window.BZ_P != null) p = window.BZ_P;
+      if (pret && (Math.abs(p - der) > .0015 || (p >= 1 && der < 1))) { der = p; peindre(p); }
+      if (ca) ca.style.opacity = ease((p - .45) / .3).toFixed(3);
+      var ox = G.oc + (calme ? 0 : (kk - .5) * 2 * G.amp); mur.style.transform = 'translate3d(' + (-ox).toFixed(1) + 'px,0,0)';
+      ecrire(p, top, V, kk, W); tendu(t, p, ox, el);
     };
   }
 
