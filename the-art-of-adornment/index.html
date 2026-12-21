@@ -85,6 +85,12 @@ window.TAOA_BASE = document.querySelector('base').getAttribute('href').replace(/
 <link rel="stylesheet" href="parties.css?v=2250">
 <!-- motjour.css / motjour.js : le mot du jour dans la ligne de tête de la une, avec un filet fin (choisi le 21 décembre 2026) -->
 <link rel="stylesheet" href="motjour.css?v=2260">
+<!-- pierres.css / pierres.js : le lexique des pierres après Gemmes en pierres 3D, du brut au poli (scènes ?lp=s la scène, ?lp=r la rivière ; moteur lexique/pierre3d.js), inactif sans le paramètre -->
+<link rel="stylesheet" href="pierres.css?v=2350">
+<!-- bizmoune.css / bizmoune.js : « À quoi sert un bijou ? », la paroi des mains et les coquillages de Bizmoune, titre sur deux lignes (choisi et mis en ligne le 21 décembre 2026) -->
+<link rel="stylesheet" href="bizmoune.css?v=2360">
+<!-- opinion-fond.css / opinion-fond.js : le plafond de Tiepolo paraît peu à peu derrière le calque d'Opinion quand on descend (choisi le 21 décembre 2026) -->
+<link rel="stylesheet" href="opinion-fond.css?v=2350">
 </head>
 <body>
 <nav class="glass-nav tb" aria-label="The Art of Adornment">
@@ -171,7 +177,8 @@ window.TAOA_BASE = document.querySelector('base').getAttribute('href').replace(/
 <script src="essai.js?v=1240"></script>
 <script src="atlas-une.js?v=2100"></script>
 <!-- frise.js : la frise validée, le voyage dans la profondeur du temps, posée après la première rubrique de la une. -->
-<script src="frise.js?v=2000"></script>
+<script src="frise.js?v=2020"></script>
+<script src="frise-titre.js?v=1"></script>
 <!-- titres.js : LE TITRE VALIDÉ par Laura-Rachel le 17 décembre 2026. Grand écran : ADORNMENT sur toute la largeur, « THE ART of » au-dessus, A penchés. Petit écran et en-tête replié : une seule ligne. À conserver. -->
 <script src="titres.js?v=1930"></script>
 <!-- une.js : la une, quatre œuvres en fondu ; une figure passe toujours devant les lettres d’ADORNMENT. À conserver. -->
@@ -181,8 +188,12 @@ window.TAOA_BASE = document.querySelector('base').getAttribute('href').replace(/
 <!-- une-plus.js : la Sélection, la Vitrine et le bandeau des pierres (lexique/). Styles : une-plus.css. -->
 <script src="lexique/gemme.js?v=1900"></script>
 <script src="une-plus.js?v=2052"></script>
+<script src="bizmoune.js?v=2360"></script>
 <script src="parties.js?v=2250"></script>
 <script src="motjour.js?v=2260"></script>
+<script src="lexique/pierre3d.js?v=2350"></script>
+<script src="pierres.js?v=2350"></script>
+<script src="opinion-fond.js?v=2350"></script>
 <!-- lecture.js : LA LECTURE VALIDÉE par Laura-Rachel le 18 décembre 2026 (51 à 66) : ouverture des essais, marges, lecture du soir, essai suivant, carte, menu, recherche, toute la revue. Styles : lecture.css. À conserver. -->
 <script src="lecture.js?v=1250"></script>
 </body>
