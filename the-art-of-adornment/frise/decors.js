@@ -18,6 +18,7 @@
   // Un décor : n (nom), pl (ses plans, qui se suivent en profondeur et recommencent).
   var DEC = window.__DECORS || {};
   function cla(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+  var BANDE = .3;
   var HAUT = { 'p-358941': 1, 'p-387324': 1 };
   function sm2(x) { return x * x * (3 - 2 * x); }                // une entrée lente, qui s'adoucit au début et à la fin
   var OMB = '';                                          // 22 décembre : plus d'ombre portée, la pièce n'est plus un carton posé devant le ciel
@@ -147,10 +148,11 @@
     if (!(tick % 3)) RT = titre(S, W, H);
     var vu = 0, tg = 0, td = 0, tt = 0, zg = -1e9, zd = -1e9, zt = -1e9;
     L.forEach(function (q) {
-      var d = q.z - z, s = d > -8 ? 1 / (1 + KAP * d) : 9, c = q.c, o = IM[c[0]], gr = c[1] === 0 && c[5] && c[2] >= 1.9, far = gr ? .45 : o.ok ? loin(q) : 1, mx = c[7] || 3.2, show = s >= far && s < mx && o.ok && z > q.g, t3 = c[6] ? 1 : 0;
+      var d = q.z - z, s = d > -8 ? 1 / (1 + KAP * d) : 9, c = q.c, o = IM[c[0]], gr = c[1] === 0 && c[5] && c[2] >= 1.9, far = gr ? .45 : o.ok ? (c[10] === 'h' ? Math.max(.8, loin(q)) : loin(q)) : 1, mx = c[7] || 3.2, show = s >= far && s < mx && o.ok && z > q.g, t3 = c[6] ? 1 : 0;
       if (show) {
         if (!q.el) make(q, H);
         q.k = s;
+        if (c[10] === 'h') q.k = Math.max(s, (H + 30) / q.bh);
         if (gr) q.k = Math.max(s, (W + 12 + .03 * q.bw * s) / q.bw, HAUT[c[0]] ? (H + 24) / q.bh : 0);   // HAUT : le haut de la feuille est droit, il reste hors de l'écran   // un portique n'est jamais plus étroit que l'écran : il vient de loin, entier, sans jamais surgir
         q.Wp = q.bw * q.k; q.Hp = q.bh * q.k;
         q.X = W / 2 + c[1] * H * s - q.Wp / 2; q.Y = (VY + (c[3] - VY) * s) * H - q.Hp;
@@ -158,6 +160,11 @@
         if (c[1] <= -.12 && q.X > -ov) q.X = -ov;                            // son côté découpé toujours dehors : on ne le voit jamais
         if (c[1] >= .12 && q.X + q.Wp < W + ov) q.X = W + ov - q.Wp;
         if (c[3] >= .7 && q.Y + q.Hp < H + ov) q.Y = H + ov - q.Hp;          // et son pied sous le bord du bas : la découpe du bas ne se voit pas non plus
+        /* 22 décembre, 10 h 41 : « les éléments doivent être sur le côté ». Une pièce de côté ne dépasse jamais sa coulisse :
+           un tiers de l'écran à gauche, un tiers à droite ; si elle grandit, c'est vers l'extérieur, le milieu reste libre */
+        if (c[1] <= -.12 && q.X + q.Wp > BANDE * W) q.X = BANDE * W - q.Wp;
+        if (c[1] >= .12 && q.X < (1 - BANDE) * W) q.X = (1 - BANDE) * W;
+        if (c[10] === 'h' && q.Y > -ov) q.Y = -ov;                            // une coulisse haute : le haut de sa feuille au-dessus de l'écran
         if (s > 1 && Math.abs(c[1]) >= .12 && c[3] >= .7 && !c[6]) {       // une pièce posée de côté sort par son côté, comme un châssis qu'on tire en coulisse :
           q.X += (c[1] < 0 ? -1 : 1) * 1.1 * H * (s - 1);                 // lentement, sans à-coup       // elle glisse, son pied reste au bord de la scène, on ne la voit jamais coupée par le bas
           if (q.Y > H - .88 * q.Hp) q.Y = H - .88 * q.Hp;
