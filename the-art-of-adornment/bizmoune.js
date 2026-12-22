@@ -19,6 +19,8 @@
   /* HB : hauteur de la bande de paroi dans paroi.webp, large de 3840 */
   var HB = 2000;
   var host = B.host, calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* à l'essai (sa demande du 22 décembre 2026), ?fl=1 à 3 : le bloc est un calque posé, comme l'atlas, et la paroi n'est éclairée que par une flamme qui la longe quand on défile (voir « la lueur ») */
+  var FL = (location.search.match(/[?&]fl=([1-9])/) || [])[1] || '', souris = matchMedia('(hover: hover) and (pointer: fine)').matches;
   /* les deux légendes : les coquillages (lieu, âge, crédit) et la paroi (lieu, âge, crédit) */
   var TX = {
     fr: { coq: 'Les coquillages', lieu: 'Grotte de Bizmoune, Essaouira', an: 'il y a 142 000 ans', crc: 'photographies A. Bouzouggar, INSAP · Sehasseh et al., Science Advances, 2021 · CC BY-NC', mur: 'La paroi · mains soufflées à l’ocre, Cueva de las Manos, Patagonie, dès 7300 av. J.-C.', crm: 'photographie Pablo A. Gimenez, 2012 (détail retravaillé) · Wikimedia Commons · CC BY-SA 2.0' },
@@ -58,10 +60,10 @@
   function monte(phr) {
     var d = lire(phr); if (!d || !d.src) return; var l = L(), u = TX[l], mu = u.mur.split(' · ');
     var old = q1('.bz', phr); if (old) old.remove();
-    var w = document.createElement('div'); w.className = 'bz'; w.setAttribute('lang', l === 'zh' ? 'zh-Hans' : l);
+    var w = document.createElement('div'); w.className = FL ? 'bz bz-lu' : 'bz'; w.setAttribute('lang', l === 'zh' ? 'zh-Hans' : l);
     /* de l'arrière vers l'avant : les grandes lettres (deMain les écrit), la paroi, le collier et son fil, la phrase ; dessous, les deux légendes, qui nomment les photographes et les licences */
     w.innerHTML = '<div class="bz-st"><div class="bz-tt"><h2 class="bz-t" aria-label="' + esc(((d.t[0] || '') + ' ' + (d.t[1] || '')).trim()) + '"></h2></div><div class="bz-mur"><canvas class="bz-pm"></canvas></div>'
-      + '<div class="bz-pp"><svg class="bz-fl" aria-hidden="true"><path/></svg></div><div class="bz-bas"><p class="bz-q">' + esc(d.q) + '</p></div></div>'
+      + '<div class="bz-pp"><svg class="bz-fl" aria-hidden="true">' + (FL ? '<defs><radialGradient id="bz-gf" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="100"><stop offset="0" stop-color="#F8EBCD"/><stop offset=".45" stop-color="#EDDFC1"/><stop offset="1" stop-color="#B7A27D"/></radialGradient></defs>' : '') + '<path/></svg></div><div class="bz-bas"><p class="bz-q">' + esc(d.q) + '</p></div></div>'
       + '<div class="bz-ca"><p><b>' + esc(u.coq) + '</b> · ' + esc(u.lieu) + ', ' + esc(u.an) + '<small>' + esc(u.crc) + '</small></p><p><b>' + esc(mu[0]) + '</b> · ' + esc(mu.slice(1).join(' · ')) + '<small>' + esc(u.crm) + '</small></p></div>';
     phr.appendChild(w); phr.classList.add('bz-on');
     w.addEventListener('click', function () { if (d.b) d.b.click(); });
@@ -71,15 +73,20 @@
     /* seuls les coquillages du rang sont chargés (CH) ; les autres détourages restent dans une/bizmoune/ */
     var E = PP.map(function (p, i) { if (CH.indexOf(i) < 0) return null; var im = document.createElement('img'); im.src = base + 'p' + (i < 10 ? '0' : '') + i + '.webp'; im.alt = ''; im.draggable = false; im.decoding = 'async'; pp.appendChild(im); return im; });
     var r = alea(23), J = PP.map(function () { return [r(), r(), r()]; });
-    cur = { w: w, st: st, pp: pp, E: E, J: J, d: d, base: base, th: q1('.bz-fl path', w), z: 1, W: 0, V: 0 };
+    cur = { w: w, st: st, pp: pp, E: E, J: J, d: d, base: base, th: q1('.bz-fl path', w), nv: phr.closest('.nv'), z: 1, W: 0, V: 0 };
     deMain(cur);
     if (!raf) boucle();
   }
 
-  /* la une est agrandie (zoom) : on mesure en unités de la page, et le bloc prend toute la largeur de la fenêtre */
+  /* la une est agrandie (zoom) : on mesure en unités de la page, et le bloc prend toute la largeur de la fenêtre.
+     À l'essai (?fl=), il prend celle de sa feuille de calque : la colonne de la page et 48 px de marge de chaque côté, comme parties.js la pose pour les ajouts (l'atlas, la frise).
+     Tant que la feuille se dépose, parties.js agrandit un peu le bloc autour du milieu de son bord haut : on mesure comme s'il était déjà posé. */
   function cadre(c) {
-    var p = c.w.parentNode, r = p.getBoundingClientRect(), z = r.width / (p.offsetWidth || 1) || 1, W = document.documentElement.clientWidth / z, V = innerHeight / z;
-    c.w.style.width = W.toFixed(1) + 'px'; c.w.style.marginLeft = (-r.left / z).toFixed(1) + 'px';
+    var p = c.w.parentNode, r = p.getBoundingClientRect(), cw = document.documentElement.clientWidth, x0 = 0, x1 = cw, g = r.left, s = 1, m, q, col;
+    if (FL && c.nv) { m = /scale\(([\d.]+)\)/.exec(c.nv.style.transform || ''); s = m && +m[1] || 1; if (s !== 1) { q = c.nv.getBoundingClientRect(); q = q.left + q.width / 2; g = q + (r.left - q) / s; } }
+    if (FL && document.documentElement.classList.contains('gpl') && (col = q1('.pv-ct'))) { col = col.getBoundingClientRect(); x0 = Math.max(0, col.left - 48); x1 = Math.min(cw, col.right + 48); }
+    var z = r.width / s / (p.offsetWidth || 1) || 1, W = (x1 - x0) / z, V = innerHeight / z;
+    c.w.style.width = W.toFixed(1) + 'px'; c.w.style.marginLeft = ((x0 - g) / z).toFixed(1) + 'px';
     var ch = Math.abs(W - c.W) > 1 || Math.abs(V - c.V) > 60; c.z = z; if (ch) { c.W = W; c.V = V; } return ch;
   }
   function pose(im, x, y, h, rot, o, zi) { im.style.height = h.toFixed(1) + 'px'; im.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) translate(-50%,-50%) rotate(' + rot.toFixed(2) + 'deg)'; im.style.filter = o > .995 ? '' : 'brightness(' + o.toFixed(3) + ')'; if (zi != null) im.style.zIndex = zi; }
@@ -104,7 +111,7 @@
   var SEMIS2 = [[2500,1660],[1400,1700],[3500,1640],[1800,1880],[700,1650],[3000,1850]];
   /* le masque de poudre pour une paroi large de Wi et haute de Hm : où il y a de la matière (A), quand elle naît (B), le grain contre lequel on tire (Z), et la teinte d'ocre des grains lointains (tc).
      D : les marges de dispersion (t en haut, b en bas à partir de b0, s sur les côtés entre l et r) et les réglages du contour ; q : le rang de la seconde main du collier */
-  function poudre(Wi, Hm, z, tel, fin, D) {
+  function poudre(Wi, Hm, z, tel, fin, D, gl) {
     var mw = Math.round(Wi * z / 1.5), mh = Math.round(Hm * z / 1.5), n = mw * mh, A = new Float32Array(n), Bn = new Float32Array(n), Z = new Float32Array(n), B1 = new Float32Array(n), C1 = new Float32Array(n), Gd = new Uint8Array(n), r = alea(911), k = Wi / mw, x, y, j, i = 0;
     var tc = document.createElement('canvas'); tc.width = mw; tc.height = mh; var tg = tc.getContext('2d'), tid = tg.createImageData(mw, mh), TD = tid.data;
     function gr(g, pas) { return bruitN(g, Math.max(3, Math.round(mw / pas)), Math.max(3, Math.round(mh / pas))); }
@@ -142,8 +149,88 @@
       for (y = y0; y <= y1; y++) for (x = x0; x <= x1; x++) { var d2 = ((x + .5 - cx) * (x + .5 - cx) + (y + .5 - cy) * (y + .5 - cy)) / (rd * rd); if (d2 < 1) { i = y * mw + x; var zz = zd + .22 * d2; if (zz < Z[i]) { Z[i] = zz; Gd[i] = 1; } } }
     }
     var Z4 = null; if (fin) { Z4 = new Float32Array(n * 4); for (i = 0; i < n * 4; i++) Z4[i] = r(); }
-    var mc = document.createElement('canvas'); mc.width = mw * (fin ? 2 : 1); mc.height = mh * (fin ? 2 : 1); var mg = mc.getContext('2d');
-    return { A: A, B: Bn, Z: Z, Z4: Z4, Gd: Gd, mw: mw, mh: mh, B1: B1, C1: C1, mc: mc, mg: mg, id: mg.createImageData(mc.width, mc.height), tc: tc };
+    var lw = mw * (fin ? 2 : 1), lh = mh * (fin ? 2 : 1), o = { A: A, B: Bn, Z: Z, Z4: Z4, Gd: Gd, mw: mw, mh: mh, B1: B1, C1: C1, tc: tc, td: TD, lw: lw, lh: lh };
+    /* le masque lui-même (D) : une image à quatre canaux pour la toile 2D, où seule l'opacité compte ; un seul canal pour le nuanceur de la lueur */
+    if (gl) { o.D = new Uint8Array(lw * lh); o.st = 1; o.of = 0; }
+    else { o.mc = document.createElement('canvas'); o.mc.width = lw; o.mc.height = lh; o.mg = o.mc.getContext('2d'); o.id = o.mg.createImageData(lw, lh); o.D = o.id.data; o.st = 4; o.of = 3; }
+    return o;
+  }
+
+  /* ───────── la lueur (à l'essai, ?fl=) ─────────
+     Sa demande du 22 décembre 2026 : « quand on défile sur cette image, on doit avoir l'impression d'un faisceau lumineux d'une flamme qui illumine une partie seulement des mains.
+     Derrière, il faut sentir comme un relief de paroi de caverne. » Et le bloc est un calque posé, comme l'atlas.
+     La paroi est alors peinte par un nuanceur WebGL2, avec les mêmes pièces que la toile 2D (la photographie, le masque de poudre, la teinte des grains lointains) et une lumière :
+     dans le faisceau, la matière a ses couleurs, un peu réchauffées, et la lumière rasante accroche le relief de la roche ; hors du faisceau, les mains restent en filigrane dans le calque.
+     Rien ne s'assombrit : ce qui n'est pas éclairé pâlit. Autour de la matière, la roche se devine à travers la feuille, ton sur ton, là où passe la lumière.
+     Le relief vient de la photographie elle-même (le sombre est creux), à trois échelles : le grain, les éclats, les bosses ; il est calculé une fois, à l'arrivée de l'image.
+     Sans WebGL2, la paroi est peinte comme avant, tout éclairée. */
+  var VS = '#version 300 es\nin vec2 a;out vec2 v;void main(){v=a*.5+.5;gl_Position=vec4(a,0.,1.);}';
+  var FN = '#version 300 es\nprecision highp float;uniform sampler2D tP;uniform vec3 uA,uW;in vec2 v;out vec4 o;\n'
+    + 'float Y(vec2 u,float l){return dot(textureLod(tP,u,l).rgb,vec3(.3,.59,.11));}\n'
+    + 'vec2 G(vec2 u,float s){vec2 e=vec2(s/3840.,s/3840.*uA.x);float l=max(0.,log2(s)+uA.y);return vec2(Y(u+vec2(e.x,0.),l)-Y(u-vec2(e.x,0.),l),Y(u+vec2(0.,e.y),l)-Y(u-vec2(0.,e.y),l))/(2.*s);}\n'
+    + 'void main(){vec2 g=G(v,2.5)*uW.x+G(v,8.)*uW.y+G(v,26.)*uW.z;o=vec4(.5+.5*clamp(g*5.,-1.,1.),0.,1.);}';
+  var FS = '#version 300 es\nprecision highp float;uniform sampler2D tP,tN,tM,tT;uniform vec2 uS,uR;uniform vec3 uF;uniform vec4 uQ,uC;in vec2 v;out vec4 o;\n'
+    + 'float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}\n'
+    + 'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}\n'
+    + 'void main(){vec2 q=vec2(v.x,1.-v.y),p=q*uS,u=vec2(q.x,q.y*uQ.x);\n'
+    /* la matière : la photographie, et la teinte d'ocre des grains lointains */
+    + 'vec3 c=texture(tP,u,-.6).rgb;vec4 t=texture(tT,q);c=mix(c,t.rgb,t.a);float M=texture(tM,q).r;\n'
+    /* le faisceau : une nappe de lumière au bord irrégulier, qui respire lentement */
+    + 'vec2 d=p-uF.xy;float w=n(p/190.+vec2(uQ.z*.06,-uQ.z*.045))-.5+.5*(n(p/67.-vec2(uQ.z*.1,uQ.z*.035))-.5);\n'
+    + 'float e=length(d/uR)*(1.+.2*w),I=uQ.y/(1.+e*e*e);\n'
+    /* le relief sous la lumière rasante : r vaut 1 sur une roche plate, plus du côté tourné vers la flamme, moins de l'autre */
+    + 'vec2 g=(texture(tN,u).rg*2.-1.)*uC.y,l=-d/uF.z;l*=min(1.,2.4/max(length(l),1e-4));\n'
+    + 'float r=clamp((1.-dot(g,l))/sqrt(1.+dot(g,g)),0.,2.2);\n'
+    + 'float vis=smoothstep(.05,.6,I*(.6+.4*min(r,1.4)));\n'
+    + 'vec3 lit=sqrt(c*c*mix(1.,r,.8)*mix(vec3(1.24,.92,.64),vec3(1.16,1.03,.86),smoothstep(.25,.9,I)));\n'
+    + 'float y=dot(c,vec3(.3,.59,.11));vec3 gh=mix(mix(vec3(.62,.51,.38),vec3(1.,.97,.9),smoothstep(.08,.85,y)),c,.25);\n'
+    + 'vec3 col=mix(gh,min(lit+vec3(.1,.06,.02)*min(I*I,1.),1.),vis);float a=M*mix(uC.x,1.,vis);\n'
+    /* autour de la matière : la roche devinée à travers la feuille, et la lueur chaude de la flamme sur le papier */
+    + 'float win=smoothstep(0.,uQ.w,p.y)*smoothstep(0.,uQ.w,uS.y-p.y),s=(r-1.)*uC.z*smoothstep(.06,.55,I)*win;\n'
+    + 'vec4 B=s<0.?vec4(vec3(.42,.34,.24),1.)*min(-s,.5):vec4(vec3(1.,.98,.93),1.)*min(s*.7,.5);\n'
+    + 'float ga=uC.w*min(I*I,1.)*win;vec4 bs=B+vec4(vec3(1.,.78,.48),1.)*ga*(1.-B.a);\n'
+    + 'o=vec4(col*a,a)+bs*(1.-a);}';
+  function lueur() {
+    /* le nuanceur peint dans une toile à part, hors de la page, et chaque image est copiée dans la toile 2D de la paroi : celle que la page affiche reste la même avec ou sans WebGL2
+       (posée telle quelle dans la page, une toile WebGL plus large que l'écran se coupait en défilant sur un écran étroit, dans le navigateur d'essai) */
+    var gc = document.createElement('canvas'), g = gc.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false }); if (!g) return null;
+    function nu(type, src) { var x = g.createShader(type); g.shaderSource(x, src); g.compileShader(x); return g.getShaderParameter(x, g.COMPILE_STATUS) ? x : null; }
+    function prog(fs) { var a = nu(g.VERTEX_SHADER, VS), b = nu(g.FRAGMENT_SHADER, fs), x; if (!a || !b) return null; x = g.createProgram(); g.attachShader(x, a); g.attachShader(x, b); g.bindAttribLocation(x, 0, 'a'); g.linkProgram(x); return g.getProgramParameter(x, g.LINK_STATUS) ? x : null; }
+    var P = prog(FS), PN = prog(FN), U = {}, ok = { p: 0, m: 0, t: 0 }, mk = '', perdu = 0; if (!P || !PN) return null;
+    gc.addEventListener('webglcontextlost', function () { perdu = 1; });
+    g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), g.STATIC_DRAW); g.enableVertexAttribArray(0); g.vertexAttribPointer(0, 2, g.FLOAT, false, 0, 0);
+    function tex(i) { var t = g.createTexture(); g.activeTexture(g.TEXTURE0 + i); g.bindTexture(g.TEXTURE_2D, t); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MAG_FILTER, g.LINEAR); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE); return t; }
+    var tP = tex(0), tN = tex(1), tM = tex(2), tT = tex(3);
+    'tP tN tM tT uS uR uF uQ uC'.split(' ').forEach(function (k) { U[k] = g.getUniformLocation(P, k); });
+    g.useProgram(P); g.uniform1i(U.tP, 0); g.uniform1i(U.tN, 1); g.uniform1i(U.tM, 2); g.uniform1i(U.tT, 3);
+    return {
+      perdu: function () { return perdu; },
+      /* la photographie, avec ses réductions (pour le relief), puis la pente de la roche dans une texture à mi-taille */
+      photo: function (im, rl) {
+        var w = im.naturalWidth, h = im.naturalHeight, mx = g.getParameter(g.MAX_TEXTURE_SIZE), src = im;
+        if (w > mx) { src = document.createElement('canvas'); src.width = mx; src.height = Math.round(h * mx / w); src.getContext('2d').drawImage(im, 0, 0, src.width, src.height); w = src.width; h = src.height; }
+        g.activeTexture(g.TEXTURE0); g.bindTexture(g.TEXTURE_2D, tP); g.pixelStorei(g.UNPACK_ALIGNMENT, 4);
+        g.texImage2D(g.TEXTURE_2D, 0, g.RGB8, g.RGB, g.UNSIGNED_BYTE, src); g.generateMipmap(g.TEXTURE_2D); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR_MIPMAP_LINEAR);
+        var nw = Math.min(1920, w), nh = Math.round(nw * h / w), fb = g.createFramebuffer();
+        g.activeTexture(g.TEXTURE1); g.bindTexture(g.TEXTURE_2D, tN); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA8, nw, nh, 0, g.RGBA, g.UNSIGNED_BYTE, null);
+        g.bindFramebuffer(g.FRAMEBUFFER, fb); g.framebufferTexture2D(g.FRAMEBUFFER, g.COLOR_ATTACHMENT0, g.TEXTURE_2D, tN, 0);
+        g.viewport(0, 0, nw, nh); g.useProgram(PN); g.uniform1i(g.getUniformLocation(PN, 'tP'), 0); g.uniform3f(g.getUniformLocation(PN, 'uA'), w / h, Math.log2(w / 3840), 0); g.uniform3f(g.getUniformLocation(PN, 'uW'), rl[0], rl[1], rl[2]);
+        g.drawArrays(g.TRIANGLE_STRIP, 0, 4); g.bindFramebuffer(g.FRAMEBUFFER, null); g.deleteFramebuffer(fb); g.useProgram(P); ok.p = 1;
+      },
+      teinte: function (S) { g.activeTexture(g.TEXTURE3); g.bindTexture(g.TEXTURE_2D, tT); g.pixelStorei(g.UNPACK_ALIGNMENT, 4); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, S.mw, S.mh, 0, g.RGBA, g.UNSIGNED_BYTE, new Uint8Array(S.td.buffer)); ok.t = 1; },
+      masque: function (S) {
+        var k = S.lw + 'x' + S.lh; g.activeTexture(g.TEXTURE2); g.bindTexture(g.TEXTURE_2D, tM); g.pixelStorei(g.UNPACK_ALIGNMENT, 1);
+        if (k !== mk) { g.texImage2D(g.TEXTURE_2D, 0, g.R8, S.lw, S.lh, 0, g.RED, g.UNSIGNED_BYTE, S.D); mk = k; } else g.texSubImage2D(g.TEXTURE_2D, 0, 0, 0, S.lw, S.lh, g.RED, g.UNSIGNED_BYTE, S.D); ok.m = 1;
+      },
+      pret: function () { return ok.p && ok.m && ok.t; },
+      dessine: function (u, cn, g2) {
+        if (gc.width !== cn.width || gc.height !== cn.height) { gc.width = cn.width; gc.height = cn.height; }
+        g.viewport(0, 0, gc.width, gc.height);
+        g.uniform2f(U.uS, u.Wi, u.Hm); g.uniform2f(U.uR, u.rx, u.ry); g.uniform3f(U.uF, u.fx, u.fy, u.fz); g.uniform4f(U.uQ, u.hy, u.I, u.t, u.win); g.uniform4f(U.uC, u.gh, u.kr, u.kp, u.gl);
+        g.drawArrays(g.TRIANGLE_STRIP, 0, 4);
+        g2.globalCompositeOperation = 'copy'; g2.drawImage(gc, 0, 0); g2.globalCompositeOperation = 'source-over';
+      }
+    };
   }
 
   /* ───────── le collier ─────────
@@ -166,9 +253,14 @@
   function deMain(c) {
     var G = null, cn = q1('.bz-pm', c.w), mur = q1('.bz-mur', c.w), h2 = q1('.bz-t', c.w), qu = q1('.bz-q', c.w), bas = q1('.bz-bas', c.w), ca = q1('.bz-ca', c.w), der = -1, mi = null, im = new Image(), pret = 0, DUR = 7.2;
     var g1 = null, g2 = null, L1 = [], L2 = [], vu1 = -9, vu2 = -9;
+    /* la lueur : le nuanceur, s'il y a WebGL2 ; sinon la paroi est peinte en 2D comme avant. RG : ses réglages (BZ_L les remplace, pour les essais) ; lv : l'image déjà peinte */
+    var RG = { rl: [1, 1.6, 2.4], gh: .3, kr: 1, kp: .5, gl: .16, R: .19, ry: .82, fz: .5 }, LU = FL && !window.BZ_2D ? lueur() : null, gf = q1('#bz-gf', c.w), sale = 1, lv = null, k0;
+    /* ?fl=2 : le faisceau serré, qui n'éclaire que deux ou trois mains à la fois */
+    if (FL === '2') RG.R = .135;
+    if (window.BZ_L) for (k0 in window.BZ_L) RG[k0] = window.BZ_L[k0];
     var NS = 'http://www.w3.org/2000/svg', om = document.createElementNS(NS, 'path'), nd = document.createElementNS(NS, 'path'); om.setAttribute('class', 'bz-om'); nd.setAttribute('class', 'bz-nd'); c.th.parentNode.insertBefore(om, c.th); c.th.parentNode.appendChild(nd);
     if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('400 80px "Libre Caslon Display"'), document.fonts.load('italic 400 80px "EB Garamond"'), document.fonts.load('500 12px Outfit')]).then(function () { c.W = 0; }, function () {});
-    im.decoding = 'async'; im.onload = function () { pret = 1; der = -1; };
+    im.decoding = 'async'; im.onload = function () { pret = 1; der = -1; if (LU) { LU.photo(im, RG.rl); sale = 1; } };
     im.src = c.base + (document.documentElement.clientWidth * (window.devicePixelRatio || 1) > 1500 ? 'paroi.webp' : 'paroi-m.webp');
     var g0 = document.createElement('canvas').getContext('2d');
     /* les capitales de Caslon : leur hauteur, et où tombe leur ligne de pied dans une ligne haute d'un cadratin */
@@ -206,7 +298,7 @@
       K.len = len; return K;
     }
     function plan() {
-      var W = c.W, V = c.V, tel = W < 700, i, Wi, Hi, P; chargees(c); tete();
+      var W = c.W, V = c.V, tel = W < 700, i, Wi, Hi, P; chargees(c); tete(); c.np = (c.np || 0) + 1;
       /* la colonne des grands titres de la page : celle des titres de rubrique */
       var ref = q1('.n-rk .mj', host), cw = tel ? W * .88 : ref && ref.offsetWidth > 300 ? Math.min(ref.offsetWidth, W * .9) : Math.min(1166, W * .84), M = metr();
       /* la paroi : plus large que l'écran, pour que les mains restent grandes ; elle rapetisse si la scène dépasse l'écran */
@@ -218,7 +310,7 @@
       var pa = [925, 660], pb = tel ? [1850, 860] : [3170, 612], ax = pa[0] / 3840 * Wi, bx = pb[0] / 3840 * Wi, oc = (ax + bx) / 2 - W / 2;
       oc = Wi >= W ? Math.max(0, Math.min(Wi - W, oc)) : (Wi - W) / 2;
       /* e : la traîne (plus grand, plus rare) ; g : l'ampleur des langues du contour ; m : le contraste des amas ; k : la profondeur où la roche redevient pleine ; st : les traînées qui tombent */
-      var D = { t: Dt, b0: b0, b: Db, l: oc - W * .02, r: oc + W * 1.02, s: Ds, q: tel ? 3 : 4, e: 2.6, g: .5, m: .5, k: .6, st: .3 };
+      var D = { t: Dt, b0: b0, b: Db, l: oc + W * (FL ? .025 : -.02), r: oc + W * (FL ? .975 : 1.02), s: Ds, q: tel ? 3 : 4, e: 2.6, g: .5, m: .5, k: .6, st: .3 };
       mur.style.top = yM + 'px'; mur.style.width = Wi.toFixed(1) + 'px'; mur.style.height = Hm + 'px';
       var e = Math.min(Math.min(2, window.devicePixelRatio || 1) * c.z, 3840 / Wi); cn.width = Math.round(Wi * e); cn.height = Math.round(Hm * e); cn.style.width = Wi.toFixed(1) + 'px'; cn.style.height = Hm + 'px';
       c.st.style.height = H + 'px'; if (ca) ca.style.width = tel ? '' : cw.toFixed(0) + 'px';
@@ -228,25 +320,27 @@
       do { nt -= 2; K = chute(nt, h); } while (K.len > Lt * .8 && nt > 5);
       K.forEach(function (s) { s.af = Lt / 2 - K.len / 2 + s.d; });
       for (i = 0; i < N; i++) if (c.E[i]) c.E[i].style.display = 'none'; K.forEach(function (s) { c.E[s.i].style.display = ''; });
-      var cle = [Math.round(Wi), Hm, c.z.toFixed(3), Math.round(oc), Math.round(W), Math.round(Dt)].join('/'), Sm = G && G.cle === cle ? G.S : poudre(Wi, Hm, c.z, tel, (window.devicePixelRatio || 1) >= 1.5, D);
-      G = { H: H, yM: yM, Hm: Hm, Hi: Hi, Wi: Wi, h: h, K: K, A1: A1, A2: A2, fl: fl, oc: oc, amp: W * (tel ? .02 : .012), pv: Math.min(22, V * .024), S: Sm, cle: cle, D: D, e: e, g: cn.getContext('2d'), dl: .2 / Math.max(1, K.length - 1) }; der = -1; mi = null;
+      var cle = [Math.round(Wi), Hm, c.z.toFixed(3), Math.round(oc), Math.round(W), Math.round(Dt)].join('/'), Sm = G && G.cle === cle ? G.S : poudre(Wi, Hm, c.z, tel, (window.devicePixelRatio || 1) >= 1.5, D, !!LU);
+      G = { H: H, yM: yM, Hm: Hm, Hi: Hi, Wi: Wi, h: h, K: K, A1: A1, A2: A2, fl: fl, oc: oc, amp: W * (tel ? .02 : .012), pv: Math.min(22, V * .024), S: Sm, cle: cle, D: D, e: e, g: cn.getContext('2d'), tel: tel, dl: .2 / Math.max(1, K.length - 1) }; der = -1; mi = null;
+      if (LU) { LU.teinte(Sm); sale = 1; }
     }
     /* le masque à l'heure p, pour les points de ia à ib : la part de matière de chacun, tirée contre son grain */
     function masque(p, ia, ib) {
-      var S = G.S, D = S.id.data, A = S.A, Bn = S.B, Z = S.Z, Z4 = S.Z4, Gd = S.Gd, B1 = S.B1, C1 = S.C1, mw = S.mw, inv = 1 / .17, i, v, a, a1, o, k, zc;
+      var S = G.S, D = S.D, st = S.st, of = S.of, A = S.A, Bn = S.B, Z = S.Z, Z4 = S.Z4, Gd = S.Gd, B1 = S.B1, C1 = S.C1, mw = S.mw, lg = mw * 2 * st, inv = 1 / .17, i, v, a, a1, o, k, zc;
       for (i = ia; i < ib; i++) {
         a = 0; v = (p - Bn[i]) * inv; if (v > 0) { a = A[i]; if (v < 1) a *= v * v * (3 - 2 * v); }
         v = (p - B1[i]) * inv; if (v > 0) { a1 = C1[i]; if (v < 1) a1 *= v * v * (3 - 2 * v); if (a1 > a) a = a1; }
-        if (!Z4) { if (a <= 0) D[i * 4 + 3] = 0; else if (a >= .999) D[i * 4 + 3] = 255; else { a = (a - Z[i]) * 5; D[i * 4 + 3] = a <= 0 ? 0 : a >= 1 ? 255 : a * 255; } continue; }
-        o = (((i / mw) | 0) * 4 * mw + (i % mw) * 2) * 4 + 3;
-        if (a <= 0) D[o] = D[o + 4] = D[o + mw * 8] = D[o + mw * 8 + 4] = 0; else if (a >= .999) D[o] = D[o + 4] = D[o + mw * 8] = D[o + mw * 8 + 4] = 255;
-        else if (Gd[i]) { v = (a - Z[i]) * 5; D[o] = D[o + 4] = D[o + mw * 8] = D[o + mw * 8 + 4] = v <= 0 ? 0 : v >= 1 ? 255 : v * 255; }
-        else { zc = Z[i] * .4; for (k = 0; k < 4; k++) { v = (a - zc - Z4[i * 4 + k] * .6) * 5; D[o + (k & 1) * 4 + (k >> 1) * mw * 8] = v <= 0 ? 0 : v >= 1 ? 255 : v * 255; } }
+        if (!Z4) { o = i * st + of; if (a <= 0) D[o] = 0; else if (a >= .999) D[o] = 255; else { a = (a - Z[i]) * 5; D[o] = a <= 0 ? 0 : a >= 1 ? 255 : a * 255; } continue; }
+        o = (((i / mw) | 0) * 4 * mw + (i % mw) * 2) * st + of;
+        if (a <= 0) D[o] = D[o + st] = D[o + lg] = D[o + lg + st] = 0; else if (a >= .999) D[o] = D[o + st] = D[o + lg] = D[o + lg + st] = 255;
+        else if (Gd[i]) { v = (a - Z[i]) * 5; D[o] = D[o + st] = D[o + lg] = D[o + lg + st] = v <= 0 ? 0 : v >= 1 ? 255 : v * 255; }
+        else { zc = Z[i] * .4; for (k = 0; k < 4; k++) { v = (a - zc - Z4[i * 4 + k] * .6) * 5; D[o + (k & 1) * st + (k >> 1) * lg] = v <= 0 ? 0 : v >= 1 ? 255 : v * 255; } }
       }
     }
     /* le masque posé dans la toile : la roche ne paraît que là où il y a de la matière, et les grains lointains prennent la teinte de l'ocre */
     function poser() {
       var S = G.S, g = G.g, cw = cn.width, ch = cn.height;
+      if (LU) { LU.masque(S); sale = 1; return; }
       S.mg.putImageData(S.id, 0, 0);
       g.globalCompositeOperation = 'copy'; g.imageSmoothingEnabled = true; g.drawImage(S.mc, 0, 0, cw, ch);
       g.globalCompositeOperation = 'source-in'; g.drawImage(im, 0, 0, im.naturalWidth, im.naturalHeight * Math.min(1, G.Hm / G.Hi), 0, 0, cw, ch);
@@ -273,6 +367,7 @@
         var bal = pente * .55 + Math.min(24, vi * .034) - (rr[k] >= 1 ? 7 * Math.exp(-1.7 * tau) * Math.sin(6.2 * tau) : 0) + (c.J[i][0] - .5) * 7 + (calme ? 0 : Math.sin(t / 1900 + i * 1.3) * 1.4) + el * Math.sin(i * 1.7 + 1);
         var a = pendre(i, s[0] - ox, s[1], S.hh, bal);
         pose(c.E[i], a[0], a[1], S.hh, a[2], 1, 4 + (k % 2)); c.E[i].style.opacity = ease(arc / (h * .8)).toFixed(3);
+        if (FL) { c.E[i].style.filter = eclaire(a[0], a[1], S.hh, omb); continue; }
         c.E[i].style.filter = 'drop-shadow(0 ' + (S.hh * .11).toFixed(1) + 'px ' + (S.hh * .1).toFixed(1) + 'px rgba(40,14,5,' + omb.toFixed(2) + ')) drop-shadow(0 ' + (S.hh * .025).toFixed(1) + 'px ' + (S.hh * .025).toFixed(1) + 'px rgba(30,10,4,' + (omb + .04).toFixed(2) + '))';
       }
       /* le fil : la courbe même, de la première paume jusqu'où il est arrivé */
@@ -285,6 +380,19 @@
       if (f2 > 0) { kn += 'M' + x2.toFixed(1) + ' ' + y2.toFixed(1) + 'l0 .01'; if (lb) d += 'M' + x2.toFixed(1) + ' ' + y2.toFixed(1) + 'c' + (lb * .28 * f2).toFixed(1) + ' ' + (lb * .2 * f2).toFixed(1) + ' ' + (lb * .08 * f2).toFixed(1) + ' ' + (lb * .62 * f2).toFixed(1) + ' ' + (lb * .34 * f2).toFixed(1) + ' ' + (lb * .9 * f2).toFixed(1); }
       c.th.setAttribute('d', d); om.setAttribute('d', d); nd.setAttribute('d', kn || 'M0 0'); c.th.style.opacity = om.style.opacity = nd.style.opacity = f1.toFixed(3);
     }
+    /* la flamme longe le collier quand on défile : devant la première main quand le bloc arrive, au milieu quand il est tout entier à l'écran, devant la seconde quand il s'en va.
+       Elle suit avec un peu de retard et s'allume avec la première main. (fx, fy) : sa place dans la scène ; fr : le rayon de sa nappe ; fi : sa force */
+    function flamme(dt, kk, ox, p) {
+      var s = cl((kk - .2) / .6), u = .4 * s + .6 * ease(s), X = G.A1[0] + (G.A2[0] - G.A1[0]) * u - ox, Y = G.A1[1] + (G.A2[1] - G.A1[1]) * u + G.fl * 2 * u * (1 - u) - G.h * .1, k;
+      if (c.fx == null || calme || window.BZ_T != null) { c.fx = X; c.fy = Y; } else { k = 1 - Math.exp(-dt * 5.5); c.fx += (X - c.fx) * k; c.fy += (Y - c.fy) * k; }
+      c.fr = c.W * (G.tel ? RG.R * 1.55 : RG.R); c.fi = calme ? 1 : ease(p / .07);
+      if (gf) { gf.setAttribute('cx', c.fx.toFixed(1)); gf.setAttribute('cy', c.fy.toFixed(1)); gf.setAttribute('r', (c.fr * 1.7).toFixed(1)); }
+    }
+    /* un coquillage sous la flamme : plus vif et plus chaud dans le faisceau, et son ombre part à l'opposé de la lumière, plus longue et plus douce quand la flamme est loin */
+    function eclaire(x, y, hh, omb) {
+      var dx = x - c.fx, dy = y - c.fy, dd = Math.sqrt(dx * dx + dy * dy) || 1, e = Math.sqrt(dx * dx + dy * dy / (RG.ry * RG.ry)) / c.fr, I = c.fi / (1 + e * e * e), lo = Math.min(1, dd / (c.fr * 1.1)), ux = dx / dd * lo, uy = dy / dd * lo;
+      return 'brightness(' + (.95 + .17 * I).toFixed(3) + ') saturate(' + (.8 + .5 * I).toFixed(2) + ') drop-shadow(' + (ux * hh * .14).toFixed(1) + 'px ' + (uy * hh * .14 + hh * .045).toFixed(1) + 'px ' + (hh * (.06 + .07 * lo)).toFixed(1) + 'px rgba(40,14,5,' + (omb * (.5 + .5 * I)).toFixed(2) + ')) drop-shadow(' + (ux * hh * .03).toFixed(1) + 'px ' + (uy * hh * .03 + hh * .015).toFixed(1) + 'px ' + (hh * .025).toFixed(1) + 'px rgba(30,10,4,' + (omb * (.6 + .4 * I) + .04).toFixed(2) + '))';
+    }
     /* comme les titres de rubrique : les lettres montent une à une à l'arrivée ; la seconde ligne attend que la paroi soit venue, et la phrase vient à la fin */
     function monter(Ls, k0) { var n = Ls.length, j, k; for (j = 0; j < n; j++) { k = ease(cl(k0 * 1.7 - j / n * .7)); Ls[j].style.transform = k >= 1 ? '' : 'translateY(' + ((1 - k) * .28).toFixed(3) + 'em)'; Ls[j].style.opacity = k >= 1 ? '' : k.toFixed(3); } }
     function ecrire(p, top, V) {
@@ -294,6 +402,8 @@
       bas.style.opacity = calme ? 1 : ease((p - .8) / .2).toFixed(3);
     }
     c.f = function (t) {
+      /* le contexte graphique est perdu (rare) : on reprend en 2D */
+      if (LU && LU.perdu()) { LU = null; G = null; }
       if (cadre(c) || !G) plan();
       var W = c.W, V = c.V, top = c.st.getBoundingClientRect().top / c.z, kk = cl((V - top) / (V + G.H)), cible = calme ? 1 : cl((V * .64 - top) / (V * .5)), el = elan(c, top), p;
       /* le souffle suit le défilement, mais à son pas : même si l'on arrive vite, tout vient à son tour */
@@ -306,15 +416,29 @@
       /* la profondeur : au défilement, la paroi et son collier montent un peu plus vite que la page, les grandes lettres un peu moins vite ; la roche glisse ainsi devant elles */
       var py = calme ? 0 : (kk - .5) * 2, oy = -py * G.pv, ox = G.oc + py * G.amp; mur.style.transform = 'translate3d(' + (-ox).toFixed(1) + 'px,' + oy.toFixed(1) + 'px,0)'; c.pp.style.transform = 'translate3d(0,' + oy.toFixed(1) + 'px,0)';
       if (g1) g1.style.transform = 'translate3d(0,' + (py * G.pv * .6).toFixed(1) + 'px,0)'; if (g2) g2.style.transform = 'translate3d(0,' + (py * G.pv * .6).toFixed(1) + 'px,0)';
+      if (FL) flamme(dt, kk, ox, p);
       ecrire(p, top, V); tendu(t, p, ox, el);
+      if (LU && LU.pret()) {
+        /* la flamme tremble à peine : sa force, sa place et son rayon bougent d'un rien, à des rythmes qui ne tombent jamais ensemble.
+           La paroi est repeinte quand la flamme s'est déplacée ou que la poudre a changé ; pour le seul tremblement, une image sur deux suffit */
+        var fk = calme ? 0 : 1, R = c.fr, fx = c.fx + ox, fy = c.fy - G.yM;
+        if (sale || !lv || Math.abs(fx - lv[0]) > .4 || Math.abs(fy - lv[1]) > .4 || Math.abs(c.fi - lv[2]) > .004 || (fk && Math.abs(t - lv[3]) > 30)) {
+          LU.dessine({ Wi: G.Wi, Hm: G.Hm, hy: Math.min(1, G.Hm / G.Hi), I: c.fi * (1 + fk * (.05 * Math.sin(t / 97) + .035 * Math.sin(t / 41 + 1.3) + .03 * Math.sin(t / 233 + .7))), t: fk * t / 1000, win: G.Hm * .13,
+            fx: fx + fk * R * (.035 * Math.sin(t / 1310) + .012 * Math.sin(t / 487 + 1)), fy: fy + fk * R * (.03 * Math.cos(t / 1730 + 2) + .01 * Math.sin(t / 391)), fz: R * RG.fz,
+            rx: R * (1 + fk * .02 * Math.sin(t / 131 + 2)), ry: R * RG.ry, gh: RG.gh, kr: RG.kr, kp: RG.kp, gl: RG.gl }, cn, G.g);
+          sale = 0; lv = [fx, fy, c.fi, t];
+        }
+      }
+      /* sans souris, pas de survol : le texte passe à l'encre quand le bloc tient le milieu de l'écran, comme les titres de rubrique */
+      if (FL && !souris) { var mi2 = top + G.H * .5; c.w.classList.toggle('mid', mi2 > V * .2 && mi2 < V * .78); }
     };
   }
 
   function boucle() { raf = requestAnimationFrame(function (now) { raf = 0; if (cur && cur.f && document.contains(cur.w)) { var r = cur.w.getBoundingClientRect(); if (r.bottom > -300 && r.top < innerHeight + 300 || !cur.vu) { cur.vu = 1; cur.f(window.BZ_T != null ? window.BZ_T : now - t0); } } boucle(); }); }
-  window.TAOABiz = { pas: function (ms) { if (cur && cur.f) cur.f(ms); } };   /* pour les captures : avancer l'horloge à la main */
+  window.TAOABiz = { pas: function (ms) { if (cur && cur.f) cur.f(ms); }, np: function () { return cur && cur.np; } };   /* pour les captures : avancer l'horloge à la main */
 
   /* la paroi n'a pas de feuille de vélin derrière elle : le calque qui la porte est marqué pour bizmoune.css */
-  function voir() { var p = q1('.nv .phr', host); if (!p) return; p.closest('.nv').classList.add('bz-nv'); if (!q1('.bz', p) && q1('svg', p)) monte(p); }
+  function voir() { var p = q1('.nv .phr', host); if (!p) return; var nv = p.closest('.nv'); nv.classList.add('bz-nv'); if (FL) nv.classList.add('bz-cq'); if (!q1('.bz', p) && q1('svg', p)) monte(p); }
   new MutationObserver(function () { clearTimeout(tick); tick = setTimeout(voir, 60); }).observe(host, { childList: true, subtree: true });
   voir();
 })();
