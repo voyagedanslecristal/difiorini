@@ -135,6 +135,7 @@
     /* le brut enveloppe la pierre taillée : chaque face du cristal est poussée juste au-delà */
     var B = brut(D.b, rnd, D.x, D.ng); D.st = B.st; D.rd = B.rd;
     var H = B.N.map(function (o) { var m = 0; T.V.forEach(function (v) { m = Math.max(m, dot(o.n, v)); }); return { n: o.n, d: m + .03 + rnd() * (B.rd ? .1 : .05) + o.x }; });
+    D.bx = 99; if (/^(prisme|tri|pointe|ortho)$/.test(D.b)) H.forEach(function (h) { if (h.n[0] < -.8) D.bx = -h.d; });
     var HV = sommets(H);
     /* chaque facette taillée part de l'extérieur du brut (inactive) et descend à sa place, l'une après l'autre */
     var C = T.pl.map(function (p) { var m = 0; HV.forEach(function (v) { m = Math.max(m, dot(p.n, v)); }); return { n: p.n, d: p.d, d0: Math.max(m, p.d) + .02, o: 0 }; });
@@ -162,7 +163,7 @@
   var VS = '#version 300 es\nin vec2 p;out vec2 uv;void main(){uv=p;gl_Position=vec4(p,0.,1.);}';
   var FS = ['#version 300 es', 'precision highp float;', 'in vec2 uv;out vec4 o;',
     'uniform vec4 PL[' + MAXP + '];uniform float FR[' + MAXP + '];uniform int N;uniform mat3 M;uniform vec3 EL;uniform float ES,EF;',
-    'uniform vec3 COL,COL2;uniform float IOR,DISP,AB,PX,ZO,RND,LU;uniform vec4 ST,CR;uniform int MAT,AA;',
+    'uniform vec3 COL,COL2;uniform float IOR,DISP,AB,PX,ZO,RND,LU,BX;uniform vec4 ST,CR;uniform int MAT,AA;',
     'float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}',
     'float ns(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}',
     'float fbm(vec3 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*ns(p);p=p*2.03+7.1;a*=.5;}return s;}',
@@ -184,8 +185,8 @@
     'vec4 px(vec2 q){vec3 ro=M*vec3(q*ZO,4.),rd=M*vec3(0.,0.,-1.);float tn,tf,fn,ff;vec3 nn,nf;if(!hit(ro,rd,tn,tf,nn,nf,fn,ff))return vec4(0);',
     ' vec3 p=ro+rd*tn,n=nn,V=-rd;vec3 nw=n*M,vw=vec3(0,0,1);',   /* n*M = transposée(M)·n : vers le repère de l\'atelier */
     /* nat : 1 sur une face naturelle du brut, 0 sur une facette taillée. Les nodules ont leurs arêtes fondues (RND). */
-    ' float nat=smoothstep(.7,.95,fn);vec3 n0=n;',
-    ' if(RND>0.&&nat>0.){vec3 s=n*.25;for(int i=0;i<N;i++){if(FR[i]>.9){vec4 q=PL[i];s+=q.xyz*exp(-RND*max(q.w-dot(q.xyz,p),0.));}}n0=normalize(mix(n,normalize(s),nat));}',
+    ' float nat=smoothstep(.7,.95,fn);vec3 n0=n;float ar=1.;',
+    ' if(nat>0.){vec3 s=n*.25;for(int i=0;i<N;i++){if(FR[i]>.9){vec4 q=PL[i];float e=max(q.w-dot(q.xyz,p),0.);s+=q.xyz*exp(-RND*e);if(dot(q.xyz,n)<.999)ar=min(ar,e);}}if(RND>0.)n0=normalize(mix(n,normalize(s),nat));}',
     ' float gr=fbm(p*9.)-.5;float st=sin(dot(p,vec3(.3,.2,46.))+fbm(p*3.)*7.)*.09;',
     /* stries de croissance : le long de l\'axe du cristal (ST.x) ou en travers (ST.y) */
     ' vec3 pa=ST.w>.5?p.zxy:p.xyz;float sv=ST.z*(smoothstep(-.55,.55,sin(atan(pa.z,pa.y)*ST.x+pa.x*ST.y+fbm(p*1.3)*5.))-.5)*smoothstep(.3,.6,ns(p*2.2+4.));vec3 sb=ST.x>0.?normalize(vec3(0.,-pa.z,pa.y)+1e-4):vec3(1.,0.,0.);if(ST.w>.5)sb=sb.yzx;',
@@ -206,15 +207,21 @@
     '  float ep=tf-tn;vec3 tr=exp(-(1.-COL)*(AB*1.6+.12)*ep*1.5)*(.3+.75*smoothstep(2.6,.1,ep));vec3 peau=mix(vec3(.8,.78,.75),COL,.7)*(dif*.75+.06);vec3 pm=p+refract(rd,n,.66)*ep*.4;float giv=smoothstep(.55,.72,fbm(pm*2.6+1.7));vec3 mat=mix(tr*(.5+.6*dif)*(1.+.9*giv),peau,.26+.6*smoothstep(.9,0.,ep))*(.8+.45*fbm(p*13.))+acc*.26;mat+=.22*pow(max(dot(rw,L1),0.),22.)+.1*pow(max(dot(rw,L2),0.),10.);',
     '  col=mix(clair,mat,fn*.74);',
     /* la face naturelle d\'un cristal : un éclat de verre, et dessous la couleur profonde, traversée de givres */
-    '  if(nat>0.){vec3 dens=(1.-COL)*(AB*1.25+.2)+.03;float veil=smoothstep(.6,.82,fbm(pm*vec3(2.2,5.,3.)+1.7));vec3 base=exp(-dens*(.75+ep*1.25));',
-    '   float gal=RND>0.?1.:0.;vec3 sc=base*(.2+.75*dif)*(1.+.25*veil)+exp(-dens*(1.3+ep*1.9))*.46+vec3(.5,.48,.45)*veil*.04*dif;',
-    '   float op=1.-exp(-(dens.r+dens.g+dens.b)*.9);sc+=(1.-op)*vec3(.2,.215,.23);vec3 inner=mix(acc,sc,(.3+.4*op)*(1.-.5*gal)+.6*gal);',
-    '   float Fn=fres(dot(V,nb),IOR)*(1.-.75*gal);vec3 lus=min(env(rw),vec3(1.7))*(.65+.35*ns(p*31.));',
-    '   vec3 cr=lus*(Fn*1.5+.02*(1.-gal))+inner*(1.-Fn)+(1.-.8*gal)*(.5*pow(max(dot(rw,L1),0.),120.)+.16*pow(max(dot(rw,L2),0.),40.));col=mix(col,cr,nat);}',
+    '  if(nat>0.){float gal=RND>0.?1.:0.;float zo=mix(1.,mix(.5,1.6,smoothstep(-.9,.9,pa.x+(fbm(p*1.4+2.)-.5)*.8)),1.-gal);vec3 dens=((1.-COL)*(AB*1.25+.2)+.03)*zo;vec3 base=exp(-dens*(.75+ep*1.25));',
+    '   float veil=smoothstep(.6,.82,fbm(pm*vec3(2.2,5.,3.)+1.7));float fe=smoothstep(.6,.85,fbm(pm*vec3(1.2,3.4,2.)+3.))*smoothstep(.4,.7,ns(pm*.9+6.));',
+    '   vec3 sc=base*(.2+.75*dif)*(1.+.25*veil)+exp(-dens*(1.3+ep*1.9))*.46+vec3(.5,.48,.45)*veil*.04*dif+mix(vec3(1.),COL,.5)*fe*.09*(.4+dif);',
+    '   float op=1.-exp(-(dens.r+dens.g+dens.b)*.9);sc+=(1.-op)*vec3(.2,.215,.23);vec3 inner=mix(acc*mix(vec3(1.),exp(-dens*.5),.6),sc,(.3+.4*op)*(1.-.5*gal)+.6*gal);',
+    '   float Fn=fres(dot(V,nb),IOR)*(1.-.75*gal);vec3 lus=min(env(rw),vec3(1.9))*(.86+.14*ns(p*9.));',
+    '   vec3 cr=lus*(Fn*1.6+.02*(1.-gal))+inner*(1.-Fn)+(1.-.8*gal)*(.5*pow(max(dot(rw,L1),0.),120.)+.16*pow(max(dot(rw,L2),0.),40.));',
+    /* les arêtes accrochent la lumière ; juste derrière, un liseré plus sombre donne l\'épaisseur */
+    '   float ed=(1.-gal)*smoothstep(.011,.002,ar);cr+=ed*mix(vec3(1.),COL,.4)*(.06+.3*dif*dif);',
+    /* la roche mère, au pied du cristal */
+    '   if(BX<50.){float g=smoothstep(BX+.3,BX+.12,p.x+(fbm(p*3.)-.5)*.4);float gn=fbm(p*6.+7.);vec3 rk=mix(vec3(.6,.6,.58),vec3(.3,.3,.3),smoothstep(.42,.66,gn))*(.35+.75*dif)*(.75+.5*fbm(p*17.));cr=mix(cr,rk,g);}',
+    '   col=mix(col,cr,nat);}',
     ' }else{vec3 al;float spec=.05,gl=40.;vec3 po=p;float fm=fn*(1.-LU*nat);',
     '  if(MAT==1){float v=fbm(po*2.3+3.);float w=abs(fbm(po*3.1+11.)-.5);float ve=smoothstep(.035,.0,w)*.85+smoothstep(.02,0.,abs(fbm(po*5.+2.)-.5))*.5;al=mix(vec3(.05,.5,.52),vec3(.16,.66,.6),v);al=mix(al,vec3(.25,.17,.1),clamp(ve,0.,1.)*.9);}',
     '  else if(MAT==3){float v=fbm(po*2.6+5.);al=mix(vec3(.012,.03,.22),vec3(.04,.1,.46),v);al=mix(al,vec3(.6,.64,.72),smoothstep(.7,.84,fbm(po*1.9+20.))*.5);float py=step(.985,h3(floor(po*60.)))*smoothstep(.45,.6,ns(po*3.+4.));al=mix(al,vec3(1.,.78,.3)*1.6,py);}',
-    '  else if(MAT==2){float c1=ns(po*5.5+2.),c2=ns(po*9.+7.);float ang=dot(nbw,vw)*2.2+c1*2.+po.x;vec3 feu=hue(ang+c2)*smoothstep(.4,.62,ns(po*4.+c2*2.));al=vec3(.7,.76,.8)*(.8+.2*fbm(po*3.))+feu*.9*(1.-fn*.8);spec=.07;}',
+    '  else if(MAT==2){float c1=ns(po*5.5+2.),c2=ns(po*9.+7.);float ang=dot(nbw,vw)*2.2+c1*2.+po.x;vec3 feu=hue(ang+c2)*smoothstep(.4,.62,ns(po*4.+c2*2.));al=vec3(.7,.76,.8)*(.8+.2*fbm(po*3.))+feu*.9*(1.-fn*.35);spec=.07;}',
     '  else if(MAT==5){float v=fbm(po*2.4+3.),k;if(AB<.5)k=smoothstep(.3,.72,v);else if(AB<1.5){float b=dot(po,vec3(9.,13.,3.))+fbm(po*1.3)*5.;k=smoothstep(.15,.85,.5+.5*sin(b*2.6))*smoothstep(.2,.7,ns(vec3(b*.5,1.,2.)))*(.55+.45*ns(vec3(b*1.7,4.,1.)));}else if(AB<2.5){float r=length(po.xy-vec2(.42,-.25))*12.+fbm(po*1.7)*3.2;k=.5+.5*sin(r*2.4);k*=k;}else{k=.85*pow(max(dot(nbw,normalize(vec3(-.3,.75,.6))),0.),4.)*(1.-fn);}al=mix(COL,COL2,k)*(.9+.2*fbm(po*6.));spec=.06;gl=AB>2.5?14.:40.;}',
     '  else{float v=fbm(po*2.);float fr=1.-max(dot(nbw,vw),0.);al=vec3(.9,.85,.8)+vec3(.05,-.02,-.01)*(v-.5)+(hue(fr*1.3+.9)-.5)*.22*fr;spec=.06;gl=18.;}',
     '  al=mix(al,mix(al,vec3(.6,.56,.5),.16)+gr*.1,fm*(1.-nat));al=mix(al,(mix(al,vec3(.5,.45,.38),.07)+gr*.07)*(.58+.66*smoothstep(.25,.75,fbm(po*5.+2.))),fm*nat);',
@@ -235,7 +242,7 @@
     var pr = gl.createProgram(); gl.attachShader(pr, v); gl.attachShader(pr, f); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { console.warn(gl.getProgramInfoLog(pr)); return null; }
     gl.useProgram(pr); var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
     var lp = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(lp); gl.vertexAttribPointer(lp, 2, gl.FLOAT, false, 0, 0);
-    var U = {}; ['PL', 'FR', 'N', 'M', 'EL', 'ES', 'EF', 'COL', 'COL2', 'IOR', 'DISP', 'AB', 'PX', 'MAT', 'AA', 'ZO', 'RND', 'LU', 'ST', 'CR'].forEach(function (k) { U[k] = gl.getUniformLocation(pr, k); });
+    var U = {}; ['PL', 'FR', 'N', 'M', 'EL', 'ES', 'EF', 'COL', 'COL2', 'IOR', 'DISP', 'AB', 'PX', 'MAT', 'AA', 'ZO', 'RND', 'LU', 'ST', 'CR', 'BX'].forEach(function (k) { U[k] = gl.getUniformLocation(pr, k); });
     return {
       noms: Object.keys(DEF),
       /* cible : un canvas 2D ; t de 0 (brut) à 1 (poli) ; angle : rotation sur elle-même (radians) ; aa : 1 à 3 */
@@ -252,7 +259,7 @@
         gl.uniform4fv(U.PL, D.buf); gl.uniform1fv(U.FR, D.fr); gl.uniform1i(U.N, D.n); gl.uniformMatrix3fv(U.M, false, m);
         var el = D.t.ell || [1, 1, 1]; gl.uniform3f(U.EL, el[0], el[1], el[2]); gl.uniform1f(U.ES, e.e); gl.uniform1f(U.EF, e.fe);
         var c = D.c || [1, 1, 1]; gl.uniform3f(U.COL, c[0], c[1], c[2]); var c2 = D.c2 || c; gl.uniform3f(U.COL2, c2[0], c2[1], c2[2]); gl.uniform1f(U.IOR, D.ior || 1.5); gl.uniform1f(U.DISP, D.disp || 0); gl.uniform1f(U.AB, D.ab || 0);
-        gl.uniform1f(U.RND, D.rd || 0); gl.uniform1f(U.LU, D.lu || 0); gl.uniform4fv(U.ST, D.st || [0, 0, 0, 0]); gl.uniform4fv(U.CR, D.cr || [0, 0, 0, 0]);
+        gl.uniform1f(U.BX, D.bx); gl.uniform1f(U.RND, D.rd || 0); gl.uniform1f(U.LU, D.lu || 0); gl.uniform4fv(U.ST, D.st || [0, 0, 0, 0]); gl.uniform4fv(U.CR, D.cr || [0, 0, 0, 0]);
         gl.uniform1f(U.PX, 2 / w); gl.uniform1f(U.ZO, D.z0 + (1.22 - D.z0) * ease(t / .7)); gl.uniform1i(U.MAT, D.m); gl.uniform1i(U.AA, aa || 2);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
         var x = cible.getContext('2d'); x.clearRect(0, 0, w, h); x.drawImage(cv, 0, 0);
