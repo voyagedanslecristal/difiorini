@@ -365,7 +365,7 @@
   function grande(e) { return e.classList.contains('pv-rs') || !!e.querySelector(OP_CQ ? ':scope > .op0, :scope > .n-sel' : ':scope > .n-sel'); }
   function estFeuille(e) {
     return grande(e) || e.classList.contains('tf') || e.classList.contains('up-pi') || e.classList.contains('gp-mot') ||
-      !!e.querySelector(':scope .phr');   /* 22 décembre (Laura-Rachel) : pas de feuille derrière l'atlas, « il ne faut pas ce changement de couleur » */
+      e.classList.contains('tg-at') || !!e.querySelector(':scope .phr');
   }
   function calques() {
     var ct = document.querySelector('.pv-ct'); if (!ct || !Z.length) return;
@@ -390,13 +390,18 @@
       var r = e.getBoundingClientRect(), z = r.width / (e.offsetWidth || r.width) || 1, b = { bottom: r.bottom };
       c.els.forEach(function (x) { var q = x.getBoundingClientRect(); if (q.height > 0 && q.bottom > b.bottom) b = q; });
       /* la mesure se fait sans les décalages en cours */
-      c.z = z; c.h = b.bottom - r.top;
+      c.z = z; c.h = b.bottom - r.top; c.t0 = r.top; c.b0 = b.bottom;
       if (!c.sec) { c.f.style.height = (c.h / z + 70) + 'px'; return; }
       /* les ajouts : une feuille plus petite, dans les marges de la page */
       var col = document.querySelector('.pv-ct').getBoundingClientRect(), m = CQM[CQ_V] || 48, L = col.left - m, W = col.width + 2 * m;
       if (CQ_V === '3') { if (c.f.dataset.s === '1') { W = innerWidth - L; } else { W = col.right + m; L = 0; } }
       c.f.style.left = ((L - r.left) / z) + 'px'; c.f.style.width = (W / z) + 'px'; c.f.style.marginLeft = '0';
       c.f.style.top = (-36 / z) + 'px'; c.f.style.height = ((c.h + 72) / z) + 'px'; });
+    /* 22 décembre (Laura-Rachel) : « derrière atlas il ne faut pas ce changement de couleur ». Le grand calque d'une rubrique se prolonge
+       derrière les encarts qui la suivent (atlas, frise, lexique…), jusqu'au grand calque suivant : plus de marche de couleur derrière un encart. */
+    CQ.forEach(function (c, i) { if (!c.f || c.sec || c.t0 == null) return; var bas = null;
+      for (var j = i + 1; j < CQ.length && CQ[j].sec; j++) if (CQ[j].f && CQ[j].b0 != null) bas = CQ[j].b0;
+      if (bas != null && bas > c.b0) c.f.style.height = ((bas - c.t0 + 80) / c.z + 70) + 'px'; });
   }
   function pasCalques() {
     var H = innerHeight;
