@@ -212,8 +212,8 @@
     '   float veil=smoothstep(.6,.82,fbm(pm*vec3(2.2,5.,3.)+1.7));float fe=smoothstep(.6,.85,fbm(pm*vec3(1.2,3.4,2.)+3.))*smoothstep(.4,.7,ns(pm*.9+6.));',
     '   vec3 sc=base*(.2+.75*dif)*(1.+.25*veil)+exp(-dens*(1.3+ep*1.9))*.46+vec3(.5,.48,.45)*veil*.04*dif+mix(vec3(1.),COL,.5)*fe*.09*(.4+dif);',
     '   float op=1.-exp(-(dens.r+dens.g+dens.b)*.9);sc+=(1.-op)*vec3(.2,.215,.23);vec3 inner=mix(acc*mix(vec3(1.),exp(-dens*.5),.6),sc,(.3+.4*op)*(1.-.5*gal)+.6*gal);',
-    '   float Fn=min(fres(max(dot(V,nb),.22),IOR),.5)*(1.-.75*gal)*(RND<0.?.7:1.);vec3 lus=min(env(rw),vec3(1.9))*(.86+.14*ns(p*9.));',
-    '   vec3 cr=lus*(Fn*1.6+.02*(1.-gal))+inner*(1.-Fn)+(1.-.8*gal)*(.5*pow(max(dot(rw,L1),0.),120.)+.16*pow(max(dot(rw,L2),0.),40.));',
+    '   float Fn=min(fres(max(dot(V,nb),.22),IOR),.5)*(1.-.75*gal)*(RND<0.?.7:1.);vec3 rl=RND<0.?reflect(-vw,normalize(n0+.06*vec3(ns(p*1.7)-.5,ns(p*1.7+5.)-.5,ns(p*1.7+11.)-.5))*M):rw;vec3 lus=min(env(rl),vec3(RND<0.?1.25:1.9));',
+    '   vec3 cr=lus*(Fn*1.6+.02*(1.-gal))+inner*(1.-Fn)+(1.-.8*gal)*(.5*pow(max(dot(rl,L1),0.),120.)+.16*pow(max(dot(rl,L2),0.),40.));',
     /* les arêtes accrochent la lumière ; juste derrière, un liseré plus sombre donne l\'épaisseur */
     '   float ed=(RND==0.?1.:0.)*smoothstep(.011,.002,ar);cr+=ed*mix(vec3(1.),COL,.4)*(.06+.3*dif*dif);',
     /* la roche mère, au pied du cristal */
