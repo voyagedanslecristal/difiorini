@@ -48,7 +48,7 @@
   function ranger() {
     var h = host.querySelector('.hr-f'); if (!h || !h.offsetParent) { root.classList.remove('une-n'); return; }
     var r = h.getBoundingClientRect(), z = h.offsetWidth ? r.width / h.offsetWidth : 1, W = r.width, H = r.height, hw = parseFloat(nav.style.getPropertyValue('--hw')) || Math.min(W - 64, 1284), grand = mq.matches;
-    [].forEach.call(h.querySelectorAll('.hr-sl img'), function (im) { var g = poser(O[+im.dataset.i], W, H, hw, grand); im.style.cssText = 'left:' + g.x / z + 'px;top:' + g.y / z + 'px;width:' + g.w / z + 'px;height:' + g.h / z + 'px'; });
+    [].forEach.call(h.querySelectorAll('.hr-sl img'), function (im) { var g = poser(O[+im.dataset.i], W, H, hw, grand); im.style.cssText = 'left:' + g.x / z + 'px;top:' + g.y / z + 'px;width:' + g.w / z + 'px;height:' + g.h / z + 'px;--ux:' + -g.x / z + 'px;--uw:' + W / z + 'px'; });
     root.classList.toggle('une-n', grand); if (!grand) { root.classList.remove('une-fl'); return; }
     var fr = fig.getBoundingClientRect(), b2 = nav.querySelector('.hd-2'), r2 = b2 && nav.classList.contains('ov') ? b2.getBoundingClientRect() : null, hx0 = (W - hw) / 2;
     if (r2 && r2.height) {
@@ -86,18 +86,19 @@
   }
   /* au téléphone, une phrase suffit sous le titre */
   function court(h) { var s = h.querySelector('.hr-s'), n = host.querySelector('.pv-lw .pv-sd .pv-n'); if (!s || !n || s.querySelector('.hr-cx')) return; var a = el('span', 'hr-lx'), b = el('span', 'hr-cx'); while (s.firstChild) a.appendChild(s.firstChild); b.textContent = n.textContent; s.appendChild(a); s.appendChild(b); }
-  function aller(i) {
+  function aller(i, seul) {
     var h = host.querySelector('.hr-f'), sl = h && h.querySelector('.hr-sl'); if (!sl) return; var j = ++jeton, im = image(i, 'une-in'), mk = new Image(), mf = new Image(); mk.src = 'une-' + O[i].k + '-tete.webp'; mf.src = 'une-' + O[i].k + '-fil.webp';
     Promise.all([im.decode ? im.decode() : 0, mq.matches && mk.decode ? mk.decode() : 0, mq.matches && mf.decode ? mf.decode().catch(function () {}) : 0]).then(function () {
-      if (j !== jeton || !sl.isConnected) return; if (i === cur) { prevoir(); return; } cur = i;
+      if (j !== jeton || !sl.isConnected) return; if (i === cur) { prevoir(); return; } cur = i; dispatchEvent(new CustomEvent('une-tableau', { detail: { seul: seul } }));
       [].forEach.call(fig.querySelectorAll(':scope > i'), function (e) { e.className = 'une-out'; }); fig.appendChild(figure(i, 'une-in')); sl.appendChild(im); legende(h, i); ranger(); prevoir();
       clearTimeout(attente); attente = setTimeout(function () { while (sl.children.length > 1) sl.removeChild(sl.firstChild); var vx = fig.querySelectorAll(':scope > i'); for (var q = 0; q < vx.length - 1; q++) { if (vx[q]._fil) vx[q]._fil.remove(); fig.removeChild(vx[q]); } }, FONDU + 150);
     }, function () { if (j === jeton) prevoir(); });
   }
   function prevoir() {
     clearTimeout(minuteur); if (tenu) return;
-    minuteur = setTimeout(function () { var h = host.querySelector('.hr-f'); if (!h || document.hidden || !h.offsetParent || window.scrollY > h.offsetHeight) { prevoir(); return; } aller((cur + 1) % O.length); }, PAS);
+    minuteur = setTimeout(function () { var h = host.querySelector('.hr-f'); if (!h || document.hidden || !h.offsetParent || window.scrollY > h.offsetHeight || (window.TAOA_UNE_TENUE && TAOA_UNE_TENUE())) { prevoir(); return; } aller((cur + 1) % O.length, true); }, PAS);
   }
+  window.TAOA_UNE = { suivant: function () { aller((cur + 1) % O.length); } };   /* pour bande.js */
   window.addEventListener('resize', bientot);
   if (mq.addEventListener) mq.addEventListener('change', function () { var h = host.querySelector('.hr-f'), im = h && h.querySelector('.hr-sl img:last-child'); if (im) im.src = fichier(O[cur]); bientot(); });
   new MutationObserver(bientot).observe(host, { childList: true, subtree: true });

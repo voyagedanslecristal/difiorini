@@ -1,12 +1,30 @@
-/* La une à tour de rôle (22 décembre 2026). Grand écran seulement. Voir bande.js. */
+/* La une à tour de rôle (22 décembre 2026). Grand écran seulement. Voir bande.js.
+   Les tableaux de la une se succèdent comme toujours ; à chaque tableau, un autre essai prend le titre. L'apparition du tableau dans l'ombre reste au menu seul. */
 @media (min-width:901px){
-/* la bande reste au pied de la une, en retrait ; le filet s'éclaire au-dessus de l'essai qui tient la une */
-html.bd #host .hr-f .hr-l{display:grid!important}
+html.bd #host .hr-f .hr-b{bottom:54px!important}
+html.bd #host .hr-f .hr-c{bottom:19px!important}
 html.bd #host .hr-f .hr-n{display:none}
-html.bd #host .hr-f .hr-t>.up-et .hr-h{font-size:clamp(46px,4.2vw,62px)!important}   /* les titres d'essai laissent le visage dégagé */
-html.bd #host .hr-f .hr-l::before{right:0;background:rgba(255,255,255,.34)}
-html.bd #host .hr-f .hr-l a,html.bd #host .hr-f.up-es .hr-l a:not(.on){position:relative;opacity:.62;transition:opacity .7s ease}
+/* la bande, au pied, en retrait ; le filet s'éclaire au-dessus de l'essai affiché */
+html.bd #host .hr-f .hr-l{display:grid;position:relative;border-top:0;grid-template-columns:repeat(4,minmax(0,auto));justify-content:space-between;column-gap:34px}
+html.bd #host .hr-f .hr-l::before{content:'';position:absolute;left:0;right:0;top:0;height:1px;background:rgba(255,255,255,.34)}
+html.bd #host .hr-f .hr-lt{text-wrap:balance}
+html.bd #host .hr-f .hr-l a{position:relative;opacity:.62;transition:opacity .9s ease}
 html.bd #host .hr-f .hr-l a.on,html.bd #host .hr-f .hr-l a:hover,html.bd #host .hr-f .hr-l a:focus-visible{opacity:1}
-html.bd #host .hr-f .hr-l a::before{content:'';position:absolute;left:0;right:0;top:-15px;height:2px;background:#fff;transform:scaleX(0);transform-origin:0 50%;transition:transform .5s ease}
-html.bd #host .hr-f .hr-l a.on::before{transform:scaleX(1);transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+html.bd #host .hr-f .hr-l a::before{content:'';position:absolute;left:0;right:0;top:-15px;height:2px;background:#fff;opacity:0;transition:opacity .9s ease}
+html.bd #host .hr-f .hr-l a.on::before{opacity:1}
+/* le titre de l'essai prend la place de celui de la une, en simple fondu */
+html.bd #host .hr-f .hr-t{position:relative}
+html.bd #host .hr-f .hr-t>*{transition:opacity .9s ease .55s}
+html.bd #host .hr-f.bd-es .hr-t>:not(.bd-et){opacity:0;transition:opacity .5s ease}
+html.bd #host .hr-f .hr-t>.bd-et{position:absolute;left:0;right:0;bottom:0;opacity:0;pointer-events:none;transition:opacity .5s ease}
+html.bd #host .hr-f .hr-t>.bd-et.on{opacity:1;transition:opacity .9s ease .55s}
 }
+@media (max-width:900px){#host .hr-f .bd-et{display:none}}
+/* le rideau (?ps=b) : le tableau suivant glisse par-dessus, de droite à gauche */
+html.bd-b .hr-sl img.une-in{animation:bd-rideau 1.7s cubic-bezier(.65,0,.2,1) both}
+html.bd-b .tt-fig .une-in{animation:bd-entre 1.7s cubic-bezier(.65,0,.2,1) both}
+html.bd-b .tt-fig .une-out{animation:bd-sort 1.7s cubic-bezier(.65,0,.2,1) both}
+@keyframes bd-rideau{from{clip-path:inset(0 0 0 calc(var(--uw) + var(--ux)))}to{clip-path:inset(0 0 0 var(--ux))}}
+@keyframes bd-entre{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+@keyframes bd-sort{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 100% 0 0)}}
+@media (prefers-reduced-motion:reduce){html.bd-b .une-in,html.bd-b .une-out{animation:none!important}}

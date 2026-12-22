@@ -364,8 +364,8 @@
   var OP_CQ = /[?&]op=1/.test(location.search);
   function grande(e) { return e.classList.contains('pv-rs') || !!e.querySelector(OP_CQ ? ':scope > .op0, :scope > .n-sel' : ':scope > .n-sel'); }
   function estFeuille(e) {
-    return grande(e) || e.classList.contains('tf') || e.classList.contains('up-pi') || e.classList.contains('gp-mot') ||
-      !!e.querySelector(':scope .phr');   /* 22 décembre (Laura-Rachel) : pas de feuille derrière l'atlas, « il ne faut pas ce changement de couleur » */
+    return grande(e) || e.classList.contains('tf') || e.classList.contains('gp-mot') ||
+      !!e.querySelector(':scope .phr');   /* 22 décembre (Laura-Rachel) : pas de feuille à part derrière l'atlas ni derrière le lexique des pierres : ils sont posés sur celle de la partie, « il ne faut pas ce changement de couleur » */
   }
   function calques() {
     var ct = document.querySelector('.pv-ct'); if (!ct || !Z.length) return;
@@ -381,8 +381,10 @@
       if (!cur) return; cur.els.push(e); e.classList.add('gp-cq'); e.style.zIndex = String(CQ.length + 1);
     });
     CQ.forEach(function (c, i) { var e = c.els[0];
+      c.sel = !!e.querySelector(':scope > .n-sel'); /* la Sélection est basse : la feuille suivante la recouvre à peine, on a le temps de la voir */
+      c.pi = c.els.filter(function (x) { return x.classList.contains('up-pi'); })[0];
       var f = e.querySelector(':scope > .gp-fe'); if (!f) { f = document.createElement('div'); f.className = 'gp-fe'; f.setAttribute('aria-hidden', 'true'); f.innerHTML = '<i class="gp-om"></i>'; e.insertBefore(f, e.firstChild); }
-      c.f = f; f.classList.toggle('gp-sec', !!c.sec); f.classList.toggle('gp-cl', !!c.sec && e.matches('.tf,.tg-at')); if (c.sec) f.dataset.s = String(CQ.filter(function (x, j) { return x.sec && j <= i; }).length % 2); });
+      c.f = f; f.classList.toggle('gp-sec', !!c.sec); f.classList.toggle('gp-fond', !c.sec && !!CQ[i + 1] && CQ[i + 1].sec); f.classList.toggle('gp-avant', !c.sec && !!CQ[i + 1] && !CQ[i + 1].sec && !!CQ[i + 2] && !!CQ[i + 2].sec); f.classList.toggle('gp-apres', !c.sec && !!CQ[i - 1] && !!CQ[i - 1].sel); /* sous une feuille posée, le bas du grand calque se fond dans la page : pas de changement de couleur */ f.classList.toggle('gp-cl', !!c.sec && e.matches('.tf,.tg-at')); if (c.sec) f.dataset.s = String(CQ.filter(function (x, j) { return x.sec && j <= i; }).length % 2); });
     poseCalques();
   }
   function poseCalques() {
@@ -409,8 +411,9 @@
       if (c.sec && CQ_P) { c.els.forEach(function (e) { e.style.transformOrigin = '50% 0'; e.style.transform = a < 1 ? 'translateY(' + ((1 - a) * 30).toFixed(2) + 'px) scale(' + (1 + (1 - a) * 0.04).toFixed(4) + ')' : ''; }); }
       else c.els.forEach(function (e) { e.style.transform = a < 1 ? (sx ? 'translateX(' + ((1 - a) * 90 * sx).toFixed(2) + 'px)' : 'translateY(' + ((1 - a) * (c.sec ? 20 : 34)).toFixed(2) + 'px)') : ''; });
       if (sous && !c.sec) {
-        var d = top >= H ? 0 : a, K = c.sec ? 0 : Math.min(H * 0.42, (c.h || H) * 0.8, sous.sec ? (sous.h || H) * 0.25 : H);
+        var d = top >= H ? 0 : a, K = c.sec ? 0 : Math.min(H * 0.42, (c.h || H) * 0.8, sous.sec ? (sous.h || H) * 0.25 : sous.pi ? sous.pi.offsetHeight * (sous.z || 1) * 0.25 : sous.sel ? 0 : H);
         /* celle de dessous ralentit et garde ses couleurs : seule la nouvelle feuille l'éclaircit, là où elle la recouvre */
+        if (sous.f) sous.f.style.setProperty('--gp-q', (d * K / (sous.z || 1)).toFixed(1) + 'px');
         sous.els.forEach(function (e) {
           e.style.translate = d > 0 ? '0 ' + (d * K).toFixed(1) + 'px' : '';
           e.style.opacity = ''; /* 22 décembre : « la partie derrière ne doit pas s'estomper, elle devient plus claire seulement lorsque le calque passe par dessus » */

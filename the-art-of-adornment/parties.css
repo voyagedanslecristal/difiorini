@@ -203,3 +203,10 @@ html.gp-cq7 .gp-fe.gp-sec::after{background-image:linear-gradient(112deg,rgba(25
 html.gp-cq7 .gp-fe.gp-sec.gp-cl{background:linear-gradient(178deg,rgba(244,237,223,.9),rgba(241,233,217,.9))}
 html.gp-cq7 .gp-fe.gp-sec.gp-cl::before{opacity:.28}
 
+
+/* 22 décembre : là où un grand calque finit sur la page nue, son bord bas se fond au lieu de couper la couleur */
+html.gp-cq7 .gp-fe.gp-fond{-webkit-mask-image:linear-gradient(to top,transparent,#000 260px);mask-image:linear-gradient(to top,transparent,#000 260px)}
+/* le calque d'avant, ralenti, descend plus bas que la feuille qui le recouvre : ce qui dépasserait s'efface */
+html.gp-cq7 .gp-fe.gp-avant{-webkit-mask-image:linear-gradient(to top,transparent calc(var(--gp-q,0px)*.4),#000 var(--gp-q,0px));mask-image:linear-gradient(to top,transparent calc(var(--gp-q,0px)*.4),#000 var(--gp-q,0px))}
+/* la feuille qui suit la Sélection commence juste sous ses légendes, sans les voiler */
+html.gpl .gp-fe.gp-apres{top:-12px}

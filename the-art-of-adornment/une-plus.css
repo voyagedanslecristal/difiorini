@@ -273,14 +273,32 @@
 .nv .sx .sx-a .sj{height:calc(300*var(--u));width:calc(380*var(--u))}
 .nv .sx .sk{margin-top:calc(14*var(--u))}
 .nv .sx .sx-n{font:italic 400 calc(20*var(--u))/1.2 var(--g);margin-top:6px;white-space:nowrap}
-/* d, sur ordinateur : la scène a de l'air autour d'elle et défile avec la page (hauteur : une-plus.js) */
+/* d, sur ordinateur : une bande fine et basse (22 décembre) */
 @media (min-width:901px){
-  .nv .n-sel.sx-plein{box-sizing:border-box;height:var(--sx-h,90vh);padding-top:0!important;padding-bottom:0!important}
-  .nv .sx-plein .up-sel.sx{height:100%;box-sizing:border-box;padding-top:44px;display:flex;flex-direction:column}
-  .nv .sx-plein .sx-s{flex:1 1 auto;height:auto;--u0:var(--u)}
-  .nv .sx-plein .sx-T,.nv .sx-plein .sx-J{--u:calc(var(--u0)*.82);top:calc(50% - 215*var(--u))}
-  .nv .sx-plein .sx-T{margin-top:calc(70*var(--u))}
-  .nv .sx-plein .sx-J{height:calc(400*var(--u))}
+  .nv .n-sel.sx-fin{padding-top:calc(26*var(--u))!important;padding-bottom:calc(10*var(--u))!important}
+  .nv .sx-fin .up-hd{margin-bottom:calc(10*var(--u))}
+  .nv .sx-fin .sx-s{height:calc(196*var(--u) + 60px)}
+  .nv .sx-fin .sx-T{font-size:calc(112*var(--u));gap:calc(170*var(--u));top:calc(40*var(--u))}
+  .nv .sx-fin .sx-J{gap:calc(230*var(--u));align-items:flex-start;padding-top:calc(6*var(--u))}
+  .nv .sx-fin .sx-a .sj{height:calc(184*var(--u));width:calc(236*var(--u))}
+  .nv .sx-fin .sk{margin-top:10px}
+  .nv .sx-fin .sx-n{font-size:17px;margin-top:5px}
+  /* 1 · centré, dans la voix du Lexique des pierres */
+  .nv .se1 .up-hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;gap:0}
+  .nv .se1 .up-nm{grid-column:2;grid-row:1;font:400 calc(34*var(--u))/1.1 'Libre Caslon Display','Noto Serif SC',serif;letter-spacing:.1em;margin-right:-.1em}
+  .nv .se1 .up-ss{grid-column:1;grid-row:1}
+  /* 2 · en italique, posé sur le filet */
+  .nv .se2 .up-hd{border-top:0;border-bottom:1px solid rgba(38,34,30,.34);padding:0 0 calc(7*var(--u));justify-content:space-between}
+  .nv .se2 .up-nm{font:italic 400 calc(44*var(--u))/1 'EB Garamond','Noto Serif SC',serif;letter-spacing:-.01em;text-transform:none}
+  /* 3 · en très grand, ton sur ton, derrière tout */
+  .nv .se3 .up-hd{padding-top:10px;margin-bottom:0;justify-content:flex-end}
+  .nv .se3 .sx-s>.up-nm{position:absolute;z-index:0;left:calc((var(--vw,100vw) - 1284*var(--u))/2);width:calc(1284*var(--u));top:calc(-22*var(--u));display:flex;justify-content:space-between;font:400 calc(214*var(--u))/1 var(--cd);letter-spacing:0;color:#DDCDAE}
+  .nv .se3 .sx-s>.up-nm i{font-style:normal}
+  /* 4 · en petites capitales, réparties sur toute la largeur entre deux filets */
+  .nv .se4 .up-hd{display:flex;flex-direction:column;align-items:stretch;gap:9px;padding-top:0;border-top:0}
+  .nv .se4 .up-nm{display:flex;justify-content:space-between;border-top:1px solid rgba(38,34,30,.34);border-bottom:1px solid rgba(38,34,30,.34);padding:9px 0 8px;font:400 15px/1 'Libre Caslon Display','Noto Serif SC',serif;letter-spacing:0}
+  .nv .se4 .up-nm i{font-style:normal}
+  .nv .se4 .up-ss{text-align:center}
 }
 /* e : la loupe */
 .nv .sl .sl-s{position:relative;padding:calc(34*var(--u)) 0 calc(20*var(--u));cursor:none}
@@ -449,60 +467,3 @@ html.up-mnj nav.tb:not(.tj-une) .tj-bg::after{background:linear-gradient(90deg,r
 html.up-mnj nav.tb:not(.tj-une) .tj-bg img{--mt:linear-gradient(180deg,transparent 0,#000 110px);object-position:var(--px,50%) var(--pb,34%)}
 
 }/* fin du tableau de la rubrique */
-
-/* ===== La bande des quatre essais « comme le menu » (21 décembre 2026) ; la classe up-hbm est posée par une-plus.js dès que la bande existe =====
-   Au repos, la bande garde son filet et ses quatre titres ; les repères du tableau montent au bout du filet, et le bas de la une respire.
-   Au survol d'un titre, le tableau de l'essai sort de l'ombre comme dans le menu des rubriques. */
-@media (min-width:901px){
-  html.up-hbm #host .hr-f .hr-b{bottom:54px!important}
-  html.up-hbm #host .hr-f .hr-c{bottom:19px!important}
-  html.up-hbm #host .hr-f .hr-l{position:relative;border-top:0;grid-template-columns:repeat(4,minmax(0,auto));justify-content:space-between;column-gap:34px}
-  html.up-hbm #host .hr-f .hr-l::before{content:'';position:absolute;left:0;right:176px;top:0;height:1px;background:rgba(255,255,255,.42);transition:right .6s cubic-bezier(.2,.7,.2,1)}
-  html.up-hbm #host .hr-f .hr-n{left:auto!important;right:var(--hrx,36px);bottom:calc(var(--ly,120px) - 13px)!important;transition:opacity .4s ease}
-  html.up-hbm #host .hr-f .hr-l a{transition:opacity .4s ease}
-  html.up-hbm #host .hr-f .hr-lt{text-wrap:balance}
-  /* le tableau de l'essai : même lumière que dans le menu (la figure sort de l'ombre, la lumière part du bijou) */
-  html.up-hbm #host .hr-f .up-eb{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;background:#120D0A;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s .6s}
-  html.up-hbm #host .hr-f.up-es .up-eb{opacity:1;visibility:visible;transition:opacity .42s ease}
-  html.up-hbm #host .hr-f .up-eb img{position:absolute;left:auto;right:0;top:calc(var(--en,244px) - 133px);width:var(--bw,76%);height:calc(100% - var(--en,244px) + 133px);max-width:none;object-fit:cover;object-position:var(--px,50%) var(--py,30%);opacity:0;transition:opacity 1s ease;transform-origin:60% 45%;--mt:linear-gradient(180deg,transparent 0,rgba(0,0,0,.45) 100px,#000 192px);--ml:linear-gradient(90deg,transparent 0,#000 var(--fl,42%));--mr:radial-gradient(circle at var(--jx,60%) var(--jy,45%),#000 var(--tjr),transparent calc(var(--tjr) + 26%));-webkit-mask-image:var(--mr),var(--mt),var(--ml);mask-image:var(--mr),var(--mt),var(--ml);-webkit-mask-composite:source-in;mask-composite:intersect}
-  html.up-hbm #host .hr-f .up-eb img.on{opacity:1;transition:opacity .3s ease}
-  html.up-hbm #host .hr-f.up-es .up-eb img.on{animation:tj-pose 7s cubic-bezier(.16,.6,.2,1) both,tj-jour 2.7s cubic-bezier(.4,.05,.3,1) both}
-  html.up-hbm #host .hr-f .up-eb::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,12,9,0) 52%,rgba(16,12,9,.42) 74%,rgba(16,12,9,.86) 100%)}
-  html.up-hbm #host .hr-f .up-eb img[data-r=diamonds]{--bw:76%;--fl:40%;--px:50%;--py:30%;--jx:47%;--jy:43%}
-  html.up-hbm #host .hr-f .up-eb img[data-r=clients]{--bw:62%;--fl:36%;--px:50%;--py:30%;--jx:53%;--jy:75%}
-  html.up-hbm #host .hr-f .up-eb img[data-r=heritage]{--bw:100%;--fl:0%;--px:70%;--py:30%;--jx:63%;--jy:49%}
-  html.up-hbm #host .hr-f .up-eb img[data-r=maisons]{--bw:80%;--fl:36%;--px:50%;--py:30%;--jx:44%;--jy:76%}
-  html.up-hbm #host .hr-f .up-eb img[data-r=markets]{--bw:45%;--fl:34%;--px:50%;--py:30%;--jx:76%;--jy:62%}
-  html.up-hbm #host .hr-f .up-eb img[data-r=markets],html.up-hbm #host .hr-f .up-eb img[data-r=clients]{--mt:linear-gradient(180deg,transparent 0,rgba(0,0,0,.1) 108px,rgba(0,0,0,.55) 167px,#000 225px)}
-  html.up-hbm #host .hr-f .up-eb[data-r=diamonds]{background:#110C08}
-  html.up-hbm #host .hr-f .up-eb[data-r=clients]{background:#131310}
-  html.up-hbm #host .hr-f .up-eb[data-r=maisons]{background:#14110D}
-  html.up-hbm #host .hr-f .up-eb[data-r=markets]{background:#120C08}
-  /* le texte : la rubrique, le titre et le chapô de l'essai à la place de ceux de la une, sur la même ligne de pied */
-  html.up-hbm #host .hr-f .hr-t{position:relative}
-  html.up-hbm #host .hr-f .hr-t>*{transition:opacity .5s ease .1s}
-  html.up-hbm #host .hr-f.up-es .hr-t>:not(.up-et){opacity:0;transition:opacity .2s ease}
-  html.up-hbm #host .hr-f .hr-t>.up-et{position:absolute;left:0;right:0;bottom:0;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s .25s}
-  html.up-hbm #host .hr-f.up-es .hr-t>.up-et.on{opacity:1;visibility:visible;transition:opacity .2s ease}
-  html.up-hbm #host .hr-f.up-es .up-et.on>*{animation:tj-leve .8s cubic-bezier(.2,.7,.2,1) backwards}
-  html.up-hbm #host .hr-f.up-es .up-et.on>.hr-k{animation-delay:.1s}
-  html.up-hbm #host .hr-f.up-es .up-et.on>.hr-h{animation-delay:.18s}
-  html.up-hbm #host .hr-f.up-es .up-et.on>.hr-s{animation-delay:.28s}
-  /* la bande, les repères et le crédit pendant que l'essai tient la une */
-  html.up-hbm #host .hr-f.up-es .hr-l a:not(.on){opacity:.46}
-  html.up-hbm #host .hr-f.up-es .hr-l::before{right:0}
-  html.up-hbm #host .hr-f.up-es .hr-n{opacity:0;pointer-events:none}
-  html.up-hbm #host .hr-f .hr-c{transition:opacity .4s ease}
-  html.up-hbm #host .hr-f .hr-c.up-ec{opacity:0}
-  html.up-hbm #host .hr-f.up-es .hr-c:not(.up-ec){opacity:0}
-  html.up-hbm #host .hr-f.up-es .hr-c.up-ec{opacity:1;transition:opacity .8s ease .5s}
-  /* l'en-tête : la figure du tableau de la une se retire devant les lettres, les filets se referment */
-  html.up-hbm.ovh nav.tb.ov .tt-fig>i{transition:opacity .6s ease}
-  html.up-hbm.ovh nav.tb.ov.up-es .tt-fig>i{opacity:0!important}
-  html.up-hbm.ovh nav.tb.ov.up-es .tt-fig>.une-fil>b{-webkit-mask:none!important;mask:none!important}
-  html.up-hbm.ovh nav.tb.ov.up-es .tt-fig>.une-fil>b:not(:last-child){display:none!important}
-  html.up-hbm.ovh nav.tb.ov.up-es .tt-fig>.une-fil>b:last-child{animation:none!important;opacity:1!important}
-  html.up-hbm.ovh nav.tb.ov.up-es .hd-2{--f0:0px!important;--f1:0px!important}
-  @media (prefers-reduced-motion:reduce){html.up-hbm #host .hr-f.up-es .up-eb img.on,html.up-hbm #host .hr-f.up-es .up-et.on>*{animation:none}}
-}
-@media (max-width:900px){#host .hr-f .up-eb,#host .hr-f .up-et,#host .hr-f .up-ec{display:none}}
