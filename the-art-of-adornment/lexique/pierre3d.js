@@ -81,7 +81,7 @@
     else if (genre === 'ortho') { [.96, -.96, Math.PI - .96, Math.PI + .96].forEach(function (a) { ax(0, a); ax(.75, a, e); }); ax(0, T2); ax(0, -T2); ax(.95, T2, e * .9); ax(.95, -T2, e * .9); bout(-1, e * .6); st = [30, 0, .07, 0]; }
     else if (genre === 'tetra') { for (i = 0; i < 4; i++) { ax(0, i * T2 + .5); ax(.85, i * T2 + .5, e); ax(-.85, i * T2 + .5, e); } }
     else { ng = ng || 30; for (i = 0; i < ng; i++) { var zz = 1 - (i + .5) / (ng / 2), rr = Math.sqrt(1 - zz * zz), th = i * 2.39996; pz([rr * Math.cos(th) + (rnd() - .5) * .4, rr * Math.sin(th) + (rnd() - .5) * .4, zz + (rnd() - .5) * .4]); } j = .1; rd = 11; }
-    if (!rd) { j *= 2.2; N.forEach(function (o) { o.x += rnd() * rnd() * .16; }); var nc = 4 + Math.floor(rnd() * 3); for (i = 0; i < nc; i++) { var u = rnd() * 2 - 1, w = rnd() * 6.283, q = Math.sqrt(1 - u * u); N.push({ n: [u * .8, q * Math.cos(w), q * Math.sin(w)], x: -.02 + rnd() * .1 }); } rd = -(26 + rnd() * 10); }
+    if (!rd) { j *= 3; N.forEach(function (o) { o.x += rnd() * rnd() * .16; }); var nc = 9 + Math.floor(rnd() * 5); for (i = 0; i < nc; i++) { var u = rnd() * 2 - 1, w = rnd() * 6.283, q = Math.sqrt(1 - u * u); N.push({ n: [u * .8, q * Math.cos(w), q * Math.sin(w)], x: -.03 + rnd() * .09 }); } rd = -(13 + rnd() * 6); }
     return { N: N.map(function (o) { return { n: nrm([o.n[0] + (rnd() - .5) * j * 2, o.n[1] + (rnd() - .5) * j * 2, o.n[2] + (rnd() - .5) * j * 2]), x: o.x }; }), st: st, rd: rd };
   }
   function sommets(pl) {
@@ -187,11 +187,11 @@
     ' vec3 p=ro+rd*tn,n=nn,V=-rd;vec3 nw=n*M,vw=vec3(0,0,1);',   /* n*M = transposée(M)·n : vers le repère de l\'atelier */
     /* nat : 1 sur une face naturelle du brut, 0 sur une facette taillée. Les nodules ont leurs arêtes fondues (RND). */
     ' float nat=smoothstep(.7,.95,fn);vec3 n0=n;float ar=1.;',
-    ' if(nat>0.){vec3 s=n*.25;for(int i=0;i<N;i++){if(FR[i]>.9){vec4 q=PL[i];float e=max(q.w-dot(q.xyz,p),0.);s+=q.xyz*exp(-abs(RND)*e);if(dot(q.xyz,n)<.999)ar=min(ar,e);}}if(RND!=0.)n0=normalize(mix(n,normalize(s),nat*(RND>0.?1.:.6)));}',
+    ' if(nat>0.){vec3 s=n*.25;for(int i=0;i<N;i++){if(FR[i]>.9){vec4 q=PL[i];float e=max(q.w-dot(q.xyz,p),0.);s+=q.xyz*exp(-abs(RND)*e);if(dot(q.xyz,n)<.999)ar=min(ar,e);}}if(RND!=0.)n0=normalize(mix(n,normalize(s),nat*(RND>0.?1.:.8)));}',
     ' float gr=fbm(p*9.)-.5;float st=sin(dot(p,vec3(.3,.2,46.))+fbm(p*3.)*7.)*.09;',
     /* stries de croissance : le long de l\'axe du cristal (ST.x) ou en travers (ST.y) */
     ' vec3 pa=ST.w>.5?p.zxy:p.xyz;float sv=ST.z*(smoothstep(-.55,.55,sin(atan(pa.z,pa.y)*ST.x+pa.x*ST.y+fbm(p*1.3)*5.))-.5)*smoothstep(.3,.6,ns(p*2.2+4.));vec3 sb=ST.x>0.?normalize(vec3(0.,-pa.z,pa.y)+1e-4):vec3(1.,0.,0.);if(ST.w>.5)sb=sb.yzx;',
-    ' float lo=mix(.62,RND>0.?.46:.13,nat),fi=mix(.2,RND>0.?.3:.06,nat);',
+    ' float lo=mix(.62,RND>0.?.46:(RND<0.?.17:.13),nat),fi=mix(.2,RND>0.?.3:.06,nat);',
     ' vec3 nb=normalize(n0+fn*(1.-LU*nat)*(fi*vec3(ns(p*23.)-.5,ns(p*23.+9.)-.5,ns(p*23.+19.)-.5)+lo*vec3(ns(p*3.6)-.5,ns(p*3.6+5.)-.5,ns(p*3.6+11.)-.5)+(1.-nat)*vec3(st,st*.5,st)+nat*sv*sb));vec3 nbw=nb*M;',
     ' vec3 L1=normalize(vec3(.5,.9,.45)),L2=normalize(vec3(-.85,.45,.35));float dif=.62*max(dot(nbw,L1),0.)+.26*max(dot(nbw,L2),0.)+.2+.12*nbw.y;',
     ' vec3 rw=reflect(-vw,nbw);vec3 col;',
@@ -212,7 +212,7 @@
     '   float veil=smoothstep(.6,.82,fbm(pm*vec3(2.2,5.,3.)+1.7));float fe=smoothstep(.6,.85,fbm(pm*vec3(1.2,3.4,2.)+3.))*smoothstep(.4,.7,ns(pm*.9+6.));',
     '   vec3 sc=base*(.2+.75*dif)*(1.+.25*veil)+exp(-dens*(1.3+ep*1.9))*.46+vec3(.5,.48,.45)*veil*.04*dif+mix(vec3(1.),COL,.5)*fe*.09*(.4+dif);',
     '   float op=1.-exp(-(dens.r+dens.g+dens.b)*.9);sc+=(1.-op)*vec3(.2,.215,.23);vec3 inner=mix(acc*mix(vec3(1.),exp(-dens*.5),.6),sc,(.3+.4*op)*(1.-.5*gal)+.6*gal);',
-    '   float Fn=fres(dot(V,nb),IOR)*(1.-.75*gal);vec3 lus=min(env(rw),vec3(1.9))*(.86+.14*ns(p*9.));',
+    '   float Fn=min(fres(max(dot(V,nb),.22),IOR),.5)*(1.-.75*gal)*(RND<0.?.7:1.);vec3 lus=min(env(rw),vec3(1.9))*(.86+.14*ns(p*9.));',
     '   vec3 cr=lus*(Fn*1.6+.02*(1.-gal))+inner*(1.-Fn)+(1.-.8*gal)*(.5*pow(max(dot(rw,L1),0.),120.)+.16*pow(max(dot(rw,L2),0.),40.));',
     /* les arêtes accrochent la lumière ; juste derrière, un liseré plus sombre donne l\'épaisseur */
     '   float ed=(RND==0.?1.:0.)*smoothstep(.011,.002,ar);cr+=ed*mix(vec3(1.),COL,.4)*(.06+.3*dif*dif);',
