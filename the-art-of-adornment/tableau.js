@@ -43,7 +43,7 @@
     /* une photographie de détail prend le relais là où elle couvre, avec un bord fondu */
     'vec3 det(vec3 c,sampler2D t,vec2 p,vec4 m,vec2 z,float al){vec2 r=p-m.zw;float k=m.x*m.x+m.y*m.y;vec2 u=vec2(m.x*r.x+m.y*r.y,-m.y*r.x+m.x*r.y)/k/z;vec3 s=texture(t,clamp(u,0.,1.)).rgb;vec2 b=smoothstep(vec2(0.),vec2(.05),u)*smoothstep(vec2(0.),vec2(.05),1.-u);return mix(c,s,b.x*b.y*al);}\n' +
     'float ti(sampler2D t,vec2 p,vec4 r){vec2 u=(p-r.xy)/r.zw;float a=texture(t,clamp(u,0.,1.)).a;return (u.x<0.||u.y<0.||u.x>1.||u.y>1.)?0.:a;}\n' +
-    'void main(){vec2 f=vec2(gl_FragCoord.x,uV.y-gl_FragCoord.y);vec2 q=uC+(f-uV*.5)*uS;\n' +
+    'void main(){vec2 f=vec2(gl_FragCoord.x,uV.y-gl_FragCoord.y);vec2 q=uC+(f-uV*.5)*uS;q.y=min(q.y,P.y*1.99-q.y);\n' +
     'float d=1.,s=1./30.,h=0.;for(int i=0;i<31;i++){h=pf(pt(q,d));if(h>=d)break;d-=s;}float lo=d,hi=min(d+s,1.);for(int i=0;i<5;i++){float g=(lo+hi)*.5;if(pf(pt(q,g))>=g)lo=g;else hi=g;}d=max(lo,0.);\n' +
     'vec2 p=pt(q,d);vec3 c=texture(tP,clamp(p/P,.0005,.9995)).rgb;\n' +
     'c=det(c,tE,p,vec4(.442545,.002997,1916.028,588.253),vec2(2861.,3722.),uE);c=det(c,tF,p,vec4(.410165,.00101,1327.187,929.797),vec2(2444.,2761.),uG);\n' +
@@ -105,7 +105,9 @@
     var W = 0, Hh = 0, k = 1, dpr = 1, unite = 1, tel = false, sale = true, raf = 0, vu = false, t0 = 0, la = false, temps = 0, cur = -1, souris = { x: 0, y: 0 }, pen = { x: 0, y: 0 }, visible = -2;
     var RA = [0, 0, 1, 1], RB = [0, 0, 1, 1], cam = null, vol = null;
     /* un point de vue : centre (pixels du tableau), pixels du tableau par pixel d'écran, distance du sujet, titre, cadre */
-    function borne(c) { var w = W * c.s / 2, h = Hh * c.s / 2; c.x = w * 2 > PW ? PW / 2 : Math.max(w + 24, Math.min(PW - w - 24, c.x)); c.y = h * 2 > PH ? PH / 2 : Math.max(h + 6, Math.min(PH - h - 24, c.y)); return c; }
+    function borne(c) { var w = W * c.s / 2, h = Hh * c.s / 2; c.x = w * 2 > PW ? PW / 2 : Math.max(w + 24, Math.min(PW - w - 24, c.x)); c.y = h * 2 > PH ? PH / 2 : Math.max(h + 6, Math.min(PH - h - 24 + bas(c), c.y)); return c; }
+    /* au téléphone le calque couvre le bas de l'écran : le regard peut descendre d'autant sous le bord du tableau (la peinture s'y reflète, dans le shader) pour que l'objet reste visible au-dessus */
+    function bas(c) { return tel ? Hh * c.s * .36 * (1 - (c.t || 0)) : 0; }
     function plein() { var s = Math.min(PW / W, PH / Hh) * .985; return borne({ x: PW / 2 + X.x0, y: X.y0 + Hh * s / 2, s: s, f: .5, t: 1, l: 0 }); }
     function pageLin() { var w = Math.min(W * .86, 740 * unite), s = PW / w; return { x: PW / 2, y: (Hh / 2 - (tel ? 150 : 372 * unite)) * s, s: s, f: .5, t: 0, l: 1 }; }
     function depart() { var c = lin ? pageLin() : plein(); c.r = 1; return c; }
