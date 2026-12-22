@@ -41,11 +41,11 @@
     'vec3 cr=vec3(.969,.937,.867);if(uTa>0.){float dt=.42;float a=ti(tA,pt(q,dt),uRa)*uTa;a*=1.-smoothstep(dt-.02,dt+.03,d);c=mix(c,cr,a);}\n' +
     'if(uTb>0.){float a=ti(tB,pt(q,1.5),uRb)*uTb;c=mix(c,cr,a);}\n' +
     /* le feuillet : posé à sa distance, il reçoit l'ombre de ce qui passe devant lui et porte la sienne sur la peinture */
-    'if(uTs>0.){vec2 z=pt(q,uDs),u=(z-uRs.xy)/uRs.zw,mp=clamp(p/P,.001,.999);float dv=dot(textureLod(tM,mp,0.).rgb,uM);vec2 g=max(uRs.xy-z,z-uRs.xy-uRs.zw)/uS;float so=max(g.x,g.y-10.);' +
+    'if(uTs>0.){vec2 z=pt(q,uDs),u=(z-uRs.xy)/uRs.zw,mp=clamp(p/P,.001,.999);float dv=dot(textureLod(tM,mp,0.).rgb,uM)*(1.-smoothstep(0.,.5,w));vec2 g=max(uRs.xy-z,z-uRs.xy-uRs.zw)/uS;float so=max(g.x,g.y-10.);' +
     'float om=(1.-smoothstep(-6.,34.,so))*.42;c*=1.-om*uTs*(1.-dv);float dd=max(max(g.x,g.y),0.);vec4 f=texture(tS,clamp(u,0.,1.));' +
     'float b=clamp(.5-max(g.x,g.y),0.,1.);float ob=dot(textureLod(tM,clamp((p+vec2(-16.,-22.)*uS)/P,.001,.999),3.6).rgb,uM);c=mix(c,f.rgb*(1.-.5*ob),b*uTs*(1.-smoothstep(.35,.65,dv)));}\n' +
     /* la moitié du titre écrite sur la peinture (ec=2) : à l'écran, elle ne bouge pas, mais ce qui passe devant la cache */
-    'if(uTt>0.){vec2 u=(f-uRs.xy)/uRs.zw;float a=(u.x<0.||u.y<0.||u.x>1.||u.y>1.)?0.:texture(tS,u).a;c=mix(c,uCt,a*uTt*(1.-smoothstep(.35,.65,dot(textureLod(tM,clamp(p/P,.001,.999),0.).rgb,uM))));}\n' +
+    'if(uTt>0.){vec2 u=(f-uRs.xy)/uRs.zw;float a=(u.x<0.||u.y<0.||u.x>1.||u.y>1.)?0.:texture(tS,u).a;c=mix(c,uCt,a*uTt*(1.-smoothstep(.35,.65,dot(textureLod(tM,clamp(p/P,.001,.999),0.).rgb,uM)*(1.-smoothstep(0.,.5,w)))));}\n' +
     /* encadré sur la page, le tableau garde son bord net ; plein écran, il n'en a plus */
     'float al=1.;if(uLib>0.){vec2 b=min(q,P-q)/uS;al=clamp(min(b.x,b.y)+.5,0.,1.);}o=vec4(c*al,al);}';
 
@@ -146,7 +146,7 @@
     function haut() { return innerWidth < 760 ? 52 : 48; }
     function scene(p) { var pas = ALLER + ARRET, i = Math.min(N - 1, Math.floor(p / pas)), q = Math.min(1, (p - i * pas) / ALLER), a = i ? but(i - 1) : depart(), b = but(i), c = entre(a, b, q);
       /* à l'arrêt, on continue d'avancer, à peine ; devant le miroir, on y entre */
-      var ar = Math.max(0, Math.min(1, (p - i * pas - ALLER) / ARRET)), gl = i === N - 1 ? .2 : .05; function pousse(c, a) { if (!a) return c; c.s *= 1 - gl * a; return borne(c); }
+      var ar = Math.max(0, Math.min(1, (p - i * pas - ALLER) / ARRET)), gl = i === N - 1 && EC !== 1 ? .2 : .05; function pousse(c, a) { if (!a) return c; c.s *= 1 - gl * a; return borne(c); }
       if (i && q < 1) { a = pousse(a, 1); a = a || but(i - 1); c = entre(a, b, q); } if (q >= 1) c = pousse(c, ar);
       return { c: c, i: q > .86 ? i : (i && q < .1 ? i - 1 : -1) }; }
 
