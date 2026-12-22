@@ -124,3 +124,12 @@ html.cb-pc .cb-pl,html.cb-pc .cb-ca{display:flex}html.cb-pc .cb-vw{padding:44px 
 html.cb-pb .sl-hd h2{white-space:nowrap}html.cb-pb .sl-st dd{white-space:nowrap}html.cb-pb .cb-in{max-width:38ch;font-size:16.5px}
 html.cb-pc .cb-so{margin-top:26px}
 @media (max-width:1300px){html.cb-pb .cb-in{display:none}}
+/* téléphone : le titre sur une ligne, les chiffres deux à deux, la navigation sans retour à la ligne */
+@media (max-width:760px){
+  header.tt.w{padding-left:12px;padding-right:12px}nav.sv{gap:16px}nav.sv a{font-size:9.5px;letter-spacing:.12em;white-space:nowrap}
+  html.cb-pa .sl-hd h2{font-size:min(7vw,40px);letter-spacing:.08em;padding-left:.08em;white-space:nowrap}
+  .cb-so{font-size:17px;text-wrap:balance}
+  html.cb-pa .sl-st{display:grid;grid-template-columns:auto auto;justify-content:center;gap:9px 0;margin-top:18px}
+  html.cb-pa .sl-st div:nth-child(odd){border-left:0;justify-content:flex-end}html.cb-pa .sl-st dd{white-space:nowrap;font-size:8.5px;letter-spacing:.14em}
+  .cb-fm dl{grid-template-columns:134px minmax(0,1fr)}.cb-fm dt{letter-spacing:.12em}
+}
