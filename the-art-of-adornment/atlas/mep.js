@@ -1305,7 +1305,7 @@
     if (!on) { [eraEl, eraPh].forEach(function (x) { if (x && x.parentNode) x.parentNode.removeChild(x); }); eraEl = eraPh = null; if (eraSel >= 0) { eraSel = -1; } if (r) each(r.querySelectorAll('.pin[data-eo]'), function (p) { delete p.dataset.eo; }); return; }
     if (!tg) return; var lg = L4(), sig = lg + '|' + eraSel;
     if (!eraEl) {
-      eraEl = el('nav', 'mp-era v19');
+      eraEl = el('div', 'mp-era v19'); eraEl.setAttribute('role', 'navigation');   /* pas de <nav> : la revue y teint de force les textes en gris pâle */
       eraEl.addEventListener('click', function (e) {
         var b = e.target.closest('button'); if (!b) return;
         if (b.dataset.n) { var d = +b.dataset.n, k = eraSel < 0 ? (d > 0 ? 0 : 5) : (eraSel + d + 6) % 6; eraSet(k, true); return; }
@@ -1364,7 +1364,9 @@
       rulEl = el('div', 'mp-rule v19');
       rulEl.addEventListener('pointermove', function (e) { if (e.target.closest('.mp-voy')) return; ruleHover(e, false); });
       rulEl.addEventListener('pointerleave', function () { ruleHover(null); });
-      rulEl.addEventListener('click', function (e) { if (e.target.closest('.mp-voy')) { if (voyT) voyStop(); else voyStart(); return; } ruleHover(e, true); });
+      rulEl.addEventListener('click', function (e) { if (e.target.closest('.mp-voy')) { if (voyT) voyStop(); else voyStart(); return; }
+        var eb = e.target.closest('.er b'); if (eb && document.documentElement.classList.contains('v21-ep3')) { var en = [].indexOf.call(rulEl.querySelectorAll('.er'), eb.parentNode); eraSet(eraSel === en ? -1 : en, eraSel !== en); return; }   /* une seule frise : le nom d'une époque la choisit */
+        ruleHover(e, true); });
     }
     if (rulEl.parentNode !== tg) tg.appendChild(rulEl);
     if (rulK !== k) {

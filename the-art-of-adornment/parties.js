@@ -365,7 +365,7 @@
   function grande(e) { return e.classList.contains('pv-rs') || !!e.querySelector(OP_CQ ? ':scope > .op0, :scope > .n-sel' : ':scope > .n-sel'); }
   function estFeuille(e) {
     return grande(e) || e.classList.contains('tf') || e.classList.contains('up-pi') || e.classList.contains('gp-mot') ||
-      e.classList.contains('tg-at') || !!e.querySelector(':scope .phr');
+      !!e.querySelector(':scope .phr');   /* 22 décembre (Laura-Rachel) : pas de feuille derrière l'atlas, « il ne faut pas ce changement de couleur » */
   }
   function calques() {
     var ct = document.querySelector('.pv-ct'); if (!ct || !Z.length) return;
