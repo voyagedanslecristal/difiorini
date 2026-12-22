@@ -16,7 +16,7 @@ window.TB_SERIE = [
       ['vase', 2175, 1403, 170, 330, 1350, 0.7, [0.66, 0.4], [-640, 690, 540, 420, 0.85, [0, 0, 0]], {
         fr: ['Le vase en forme de tour', 'Une église d’or que l’on tient dans la main.', 'Arcs, pinacles et pierre sombre au centre : ce présent est construit comme un petit édifice. Les orfèvres du temps travaillaient avec les formes des architectes.'],
         en: ['The tower-shaped vessel', 'A golden church held in one hand.', 'Arches, pinnacles and a dark stone at the centre: this gift is built like a small building. Goldsmiths of the time worked with the forms of architects.'] }],
-      ['roi', 2620, 1950, 220, 560, 1700, 0.7, [0.66, 0.52], [-640, 360, 560, 440, 0.85, [0, 0, 0]], {
+      ['roi', 2620, 1800, 220, 560, 1700, 0.7, [0.66, 0.4], [-640, 360, 560, 440, 0.85, [0, 0, 0]], {
         fr: ['Le roi africain', 'Une perle à l’oreille, une coupe d’or à la main.', 'Metsys lui donne un visage très personnel, peut-être celui d’un homme croisé dans la rue. Anvers commerce avec le Portugal, et des Africains, libres ou esclaves, y vivent. Tout son costume est brodé d’or.'],
         en: ['The African king', 'A pearl at his ear, a golden cup in his hand.', 'Massys gives him a highly individual face, perhaps that of a man he had passed in the street. Antwerp traded with Portugal, and Africans, free and enslaved, lived there. His whole costume is embroidered with gold.'] }],
       ['sceptre', 1010, 3311, 900, 260, 1700, 0.8, [0.6, 0.62], [-640, 150, 560, 430, 0.85, [0, 0, 0]], {

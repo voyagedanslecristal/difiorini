@@ -1,7 +1,8 @@
 /* Le paysage de chaque époque : sa toile de fond, son sol, ses pièces plantées de chaque côté (voir decors.js).
    Toiles de fond et pièces : aquarelles et maquettes découpées d'Eugène Cicéri, peintre décorateur de l'Opéra de Paris (1813-1890) ;
    le château de Versailles vu des jardins, par Louis Nicolas de Lespinasse (1779) ; le château en ruine du Moyen Âge, par John Sell Cotman
-   (aquarelle, 1823-1842). Metropolitan Museum of Art, domaine public ;
+   (aquarelle, 1823-1842) ; le ciel et les toits de Paris au-dessus du jardin des Tuileries, par Camille Pissarro (huile, 1899).
+   Metropolitan Museum of Art, domaine public ;
    le numéro est celui de l'objet au musée. Les pièces sont celles que Laura-Rachel a retenues le 21 décembre.
    Règles du 22 décembre : chaque pièce ne passe qu'une fois (aucun doublon, aucun miroir d'une même pièce) ; un bord coupé de feuille
    ne se voit jamais ; les pièces restent sur les côtés, le milieu est libre ; tout appartient à son époque. */
@@ -17,10 +18,14 @@
     1: [{ n: 'Palmiers, olivier et temple', pl: [
       p('387300a', -1, .3, .52, { an: 0, u: 0 }), p(358706, 1, .3, .36, { an: 0, u: .22 }), p('387300b', -1, .3, .52, { an: 0, r: 1, k: 1, u: .45 }),
       p(359052, 1, .3, .55, { an: 0, k: 1, u: .68 }), p(358697, -1, .3, .4, { an: 0, u: .92 })] }],
-    2: [{ n: 'La fontaine, l\u2019arbre et l\u2019arche au lierre', pl: [p(359108, -1, .3, .36, { an: 0, u: .08 }), p(387301, 1, .3, .5, { an: 0, k: 1, u: .42 }), p('358941D', -1, .3, 1.25, { an: .45, h: .3, r: 1, k: 1, u: .8 })] }],
+    2: [{ n: 'La fontaine, l\u2019arbre et l\u2019arche au lierre', pl: [p(359108, -1, .3, .36, { an: 0, u: .08 }), p(387301, 1, .3, .5, { an: 0, k: 1, u: .42 }), p('358941R', -1, .3, .55, { an: 0, r: 1, k: 1, u: .8 })] }],
     3: [{ n: 'La villa et les pins', pl: [p(357991, 1, .3, .34, { an: 0, u: .05 }), p('387352G', -1, .3, .55, { an: 0, k: 1, u: .5 }), p('387352D', 1, .3, .52, { an: 0, k: 1, u: 1 })] }],
-    4: [{ n: 'Le rideau', pl: [p('387324G', -1, .36, 1.6, { an: .55, h: .3, zc: 101.2, X: 6, g: 26, e: 0, bi: 0 }), p('387324D', 1, .36, 1.6, { an: .55, h: .3, zc: 101.2, X: 6, g: 26, e: 0, bi: 0 })] }],
-    5: [{ n: 'Le bosquet', pl: [p('387312G', -1, .3, .52, { an: 0, u: .1 }), p('387312D', 1, .3, .52, { an: 0, k: 1, u: .85 })] }]
+    4: [{ n: 'Le rideau', pl: [p('387324G', -1, .36, 1.75, { an: .55, h: .3, zc: 101.2, X: 6, g: 30.5, e: 0, bi: 0 }), p('387324D', 1, .36, 1.75, { an: .55, h: .3, zc: 101.2, X: 6, g: 30.5, e: 0, bi: 0 })] }],
+    5: [{ n: 'Le bosquet', pl: [p('387312G', -1, .3, .52, { an: 0, u: .1 }), p('387312D', 1, .3, .52, { an: 0, u: .85 })] }],
+    /* le XIXe siècle : une promenade sous les platanes, le long d'une balustrade à vases, puis un bosquet qui abrite une statue de jardin.
+       L'allée est très grande : son haut (bord de feuille) reste au-dessus de l'écran, son côté extérieur en dehors ; on voit les troncs, la balustrade, le vase.
+       Le bosquet est une petite maquette entière (découpe de Cicéri à gauche, contour repris à la main à droite) : il se voit tout entier */
+    6: [{ n: 'L\u2019allée de platanes et le bosquet à la statue', pl: [p('359274a', -1, .26, .78, { an: 0, k: 1, h: .03, e: .09, u: .15 }), p(359273, 1, .3, .6, { an: 0, e: .012, u: .62 })] }]
   };
   /* Les toiles de fond : f (fichier), a (largeur / hauteur), vh (ligne d'horizon, part de la hauteur de la toile), w (largeur à l'écran, en largeurs de scène),
      cx (décalage, idem), fl, ft (fondus des côtés et du haut, parts de la toile, pour une toile plus étroite que la scène), fb (bande de sol lointain sous l'horizon, part de la hauteur de scène),
@@ -28,9 +33,10 @@
   window.__FONDS = [
     { f: 'f-387372', a: 1.8619, vh: .8327, w: .8, cx: 0, fl: .17, ft: .38, fb: .07, v: .1, vb: .55, ciel: [224, 222, 212], brume: [237, 236, 226], sol: [[224, 221, 206], [190, 177, 150]] },   // la Préhistoire : les glaces (Cicéri, 387372)
     { f: 'f-357876', a: 1.5915, vh: .7322, w: 1.1, cx: 0, fl: 0, ft: 0, fb: .1, v: .12, vb: .5, ciel: [214, 218, 216], brume: [237, 235, 224], sol: [[220, 211, 182], [205, 181, 138]] },   // l'Antiquité : la plaine aux palmiers et les monts (Cicéri, 357876)
-    { f: 'f-341084', a: 2.5723, vh: .9604, w: .6, cx: 0, fl: .2, ft: 0, fb: .03, v: .2, vb: .45, ciel: [208, 213, 211], brume: [234, 233, 223], sol: [[208, 208, 178], [164, 160, 120]] },   // le Moyen Âge : le château sur sa colline (Cotman, 341084), sans son ciel d'orage
+    { f: 'f-341084', a: 4.4598, vh: .9604, w: 1.04, cx: 0, fl: 0, ft: 0, fb: .03, v: .2, vb: .45, ciel: [208, 213, 211], brume: [234, 233, 223], sol: [[208, 208, 178], [164, 160, 120]] },   // le Moyen Âge : le château sur sa colline (Cotman, 341084), sans son ciel d'orage ; ses collines prolongées sur toute la largeur
     { f: 'f-387327', a: 1.9769, vh: .75, w: 1.1, cx: 0, fl: 0, ft: 0, fb: .05, v: .1, vb: .5, ciel: [234, 228, 218], brume: [242, 238, 227], sol: [[228, 216, 192], [208, 187, 150]] },      // la Renaissance : la côte italienne (Cicéri, 387327)
     { f: 'f-337694', a: 2.2409, vh: .9627, w: 1.1, cx: 0, fl: 0, ft: 0, fb: .02, v: .22, vb: .4, ciel: [206, 214, 208], brume: [234, 230, 218], sol: [[228, 220, 202], [206, 193, 166]] },        // le Grand Siècle : Versailles vu des jardins (Lespinasse, 337694)
-    { f: 'f-387326', a: 2.0117, vh: .7405, w: 1.1, cx: 0, fl: 0, ft: 0, fb: .07, v: .06, vb: .5, ciel: [226, 221, 208], brume: [234, 233, 221], sol: [[216, 215, 188], [174, 174, 132]] }    // les Lumières : le lac du parc (Cicéri, 387326)
+    { f: 'f-387326', a: 2.0117, vh: .7405, w: 1.1, cx: 0, fl: 0, ft: 0, fb: .07, v: .06, vb: .5, ciel: [226, 221, 208], brume: [234, 233, 221], sol: [[216, 215, 188], [174, 174, 132]] },   // les Lumières : le lac du parc (Cicéri, 387326)
+    { f: 'f-437314', a: 2.5267, vh: .9085, w: 1.2, cx: -.09, fl: 0, ft: .3, fb: .04, v: .18, vb: .45, ciel: [214, 216, 211], brume: [232, 229, 220], sol: [[222, 214, 198], [200, 187, 162]] }     // le XIXe siècle : le ciel et les toits de Paris au-dessus des Tuileries (Pissarro, 437314)
   ];
 })();
