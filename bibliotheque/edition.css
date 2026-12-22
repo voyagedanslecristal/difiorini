@@ -1,5 +1,4 @@
 /* Bibliothèque de recherche · l'édition : page de lecture sur fond uni, dans la famille de l'Encyclopédie (lin, encre, rouge) */
-@import url('https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&display=swap');
 #rp[data-d=ed]{--lin:#EFE5D3;--enc:#26221E;--gri:#6A5F50;--fil:rgba(38,34,30,.2);--rou:#A12C1C;--cas:'Libre Caslon Display','EB Garamond',Georgia,serif;--gar:'EB Garamond',Georgia,serif;--out:'Outfit',system-ui,sans-serif;background:var(--lin);color:var(--enc);font:400 20px/1.58 var(--gar);letter-spacing:0}
 #rp .ed{scrollbar-width:thin;scrollbar-color:#B79B6E transparent}
 #rp .ed::-webkit-scrollbar{display:block;width:9px} #rp .ed::-webkit-scrollbar-thumb{background:rgba(120,95,60,.38);border:2px solid var(--lin);border-radius:9px}
