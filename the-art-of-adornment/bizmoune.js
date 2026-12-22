@@ -15,17 +15,20 @@
    le grand italique noir, la phrase en grand titre noir. Ces mises en scène (?bz=…, ?ti=…) ont été retirées du code le 21 décembre 2026 ; l'histoire du dépôt les garde.
 
    22 décembre 2026 : le bloc est un ajout de la page, il a donc son calque volant (la feuille claire que pose parties.js, comme pour l'atlas).
-   À l'essai, tant qu'elle n'a pas dit oui (?fl=1, faisceau large ; ?fl=2, faisceau serré) : ses demandes du même jour. La scène tient dans sa feuille ; la paroi n'est éclairée
+   En ligne depuis le 22 décembre 2026 à 15 h 40 (son oui par carte : le faisceau large), ses demandes du même jour. La scène tient dans sa feuille ; la paroi n'est éclairée
    que par une flamme, qui longe le collier quand on défile et n'atteint qu'une partie des mains (ce qu'elle n'éclaire pas pâlit en filigrane, rien ne fonce) ; la roche prend
-   son relief sous cette lumière rasante, et on le devine dans le papier autour ; le texte est beige et passe à l'encre au survol. Sans le paramètre, rien ne change. */
+   son relief sous cette lumière rasante, et on le devine dans le papier autour ; le texte est beige et passe à l'encre au survol.
+   ?fl=2 : le faisceau serré, qu'elle n'a pas retenu ; ?fl=0 : la paroi d'avant, éclairée en entier, d'un bord à l'autre de la fenêtre. */
 (function () {
   'use strict';
   var B = window.TAOA; if (!B || !B.host || !window.MutationObserver) return;
   /* HB : hauteur de la bande de paroi dans paroi.webp, large de 3840 */
   var HB = 2000;
   var host = B.host, calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  /* FL : l'essai de la flamme (?fl=1 ou 2, voir « la lueur ») ; souris : un pointeur qui survole (sinon la phrase et les légendes passent à l'encre quand le bloc tient le milieu de l'écran) */
-  var FL = (location.search.match(/[?&]fl=([12])/) || [])[1] || '', souris = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  /* FL : la flamme (voir « la lueur »), 1 d'office, le faisceau large ; ?fl=2, le faisceau serré ; ?fl=0, sans elle (FL vide).
+     souris : un pointeur qui survole (sinon la phrase et les légendes passent à l'encre quand le bloc tient le milieu de l'écran) */
+  var FL = (location.search.match(/[?&]fl=([012])/) || [])[1], souris = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  FL = FL == null ? '1' : FL === '0' ? '' : FL;
   /* les deux légendes : les coquillages (lieu, âge, crédit) et la paroi (lieu, âge, crédit) */
   var TX = {
     fr: { coq: 'Les coquillages', lieu: 'Grotte de Bizmoune, Essaouira', an: 'il y a 142 000 ans', crc: 'photographies A. Bouzouggar, INSAP · Sehasseh et al., Science Advances, 2021 · CC BY-NC', mur: 'La paroi · mains soufflées à l’ocre, Cueva de las Manos, Patagonie, dès 7300 av. J.-C.', crm: 'photographie Pablo A. Gimenez, 2012 (détail retravaillé) · Wikimedia Commons · CC BY-SA 2.0' },
@@ -84,7 +87,7 @@
   }
 
   /* la une est agrandie (zoom) : on mesure en unités de la page, et le bloc prend toute la largeur de la fenêtre.
-     À l'essai (?fl=), il prend celle de sa feuille de calque, comme parties.js la pose pour les ajouts : la colonne de la page et 48 px de marge de chaque côté (l'atlas, la frise).
+     Avec la flamme, il prend celle de sa feuille de calque, comme parties.js la pose pour les ajouts : la colonne de la page et 48 px de marge de chaque côté (l'atlas, la frise).
      On la calcule, on ne mesure pas la feuille elle-même : pendant qu'elle se dépose, sa place bouge, et la paroi se recalculerait à chaque pas.
      Sur téléphone, la feuille s'arrête à 8 px des bords de l'écran : la paroi, plus large que l'écran, y serait coupée net ; elle garde donc tout l'écran et déborde à peine sa feuille.
      Tant que la feuille se dépose, parties.js agrandit un peu le bloc autour du milieu de son bord haut : on mesure comme s'il était déjà posé. */
@@ -163,7 +166,7 @@
     return o;
   }
 
-  /* ───────── la lueur (à l'essai, ?fl=) ─────────
+  /* ───────── la lueur ─────────
      Sa demande du 22 décembre 2026 : « quand on défile sur cette image, on doit avoir l'impression d'un faisceau lumineux d'une flamme qui illumine une partie seulement des mains.
      Derrière, il faut sentir comme un relief de paroi de caverne. » Et le bloc est un calque posé, comme l'atlas.
      La paroi est alors peinte par un nuanceur WebGL2, avec les mêmes pièces que la toile 2D (la photographie, le masque de poudre, la teinte des grains lointains) et une lumière :
@@ -445,7 +448,7 @@
   function boucle() { raf = requestAnimationFrame(function (now) { raf = 0; if (cur && cur.f && document.contains(cur.w)) { var r = cur.w.getBoundingClientRect(); if (r.bottom > -300 && r.top < innerHeight + 300 || !cur.vu) { cur.vu = 1; cur.f(window.BZ_T != null ? window.BZ_T : now - t0); } } boucle(); }); }
   window.TAOABiz = { pas: function (ms) { if (cur && cur.f) cur.f(ms); } };   /* pour les captures : avancer l'horloge à la main */
 
-  /* le calque qui porte la paroi est marqué pour bizmoune.css (bz-nv) ; à l'essai, bz-cq : la scène tient dans sa feuille et se dépose avec elle */
+  /* le calque qui porte la paroi est marqué pour bizmoune.css (bz-nv) ; avec la flamme, bz-cq : la scène tient dans sa feuille et se dépose avec elle */
   function voir() { var p = q1('.nv .phr', host); if (!p) return; var nv = p.closest('.nv'); nv.classList.add('bz-nv'); if (FL) nv.classList.add('bz-cq'); if (!q1('.bz', p) && q1('svg', p)) monte(p); }
   new MutationObserver(function () { clearTimeout(tick); tick = setTimeout(voir, 60); }).observe(host, { childList: true, subtree: true });
   voir();

@@ -48,7 +48,7 @@
 html.gpl .nv.bz-nv{margin-bottom:76px!important}
 html.gpl .nv.bz-nv:not(.bz-cq){transform:none!important;translate:none!important;opacity:1!important}
 
-/* ───────── à l'essai (?fl=) : le calque posé et la lueur de la flamme (ses demandes du 22 décembre 2026) ─────────
+/* ───────── le calque posé et la lueur de la flamme (ses demandes du 22 décembre 2026, en ligne le même jour ; .bz-cq et .bz-lu manquent avec ?fl=0) ─────────
    Le bloc tient dans sa feuille de calque posée, la feuille claire de l'atlas et de la frise (parties.js lui donne gp-cl), et il se dépose avec elle.
    Le texte est beige et passe à l'encre au survol. Sans souris, le grand titre reste beige (comme les titres de rubrique sur téléphone depuis le 22 décembre),
    et la phrase et les légendes, trop petites pour se lire en beige, passent à l'encre quand le bloc tient le milieu de l'écran (.mid). */
