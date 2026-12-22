@@ -4,6 +4,7 @@
          hors de la scène et amène l'étagère à porcelaines dessinée par Thomas Chippendale (1753, Met), où les dix-sept curiosités
          viennent se poser, chacune de son côté ; « Revenir au cabinet » fait le chemin inverse.
    ?cb=a, b, c l'armoire, la devinette et l'étagère dessinée réunies, et le tableau dans sa propre partie (22 décembre 2026) : voir cabinet-essais.js.
+   ?cb=u tout en un : l'armoire seule, un tiroir au hasard, une devinette, et « Tout voir » avec les définitions (22 décembre 2026, au soir).
    ?cb=1 l'étagère seule, ?cb=2 le cabinet seul : les deux propositions d'origine.
    Les trois minéraux (pierre-paysage, pyrite, pallasite) viennent de Wikimedia Commons, sous licence CC BY-SA 3.0 : leur auteur est nommé dans la fiche.
    ?cb=4 et suivants : d'autres orientations, montées par cabinet-essais.js avec les objets, les textes et la fiche d'ici.
@@ -12,9 +13,9 @@
 (function () {
   var m = location.search.match(/[?&]cb=([0-9a-z])/); if (m && m[1] === '0') return;   /* sans paramètre : la version choisie, v */
   var V = m ? m[1] : 'v', H = document.documentElement, D = 'cabinet/';
-  var REU = /[abcv]/.test(V);                                                              /* les trois réunis : voir cabinet-essais.js */
+  var REU = /[abcvu]/.test(V);                                                              /* les trois réunis : voir cabinet-essais.js */
   H.classList.add('cb', 'cb' + V); if (REU) H.classList.add('cb6', 'cbr'); if (REU || V === '4') H.classList.add('cbt4');
-  var VUES = { '1': ['1'], '2': ['2'], '3': ['2', '1'], b: ['2', '1'], c: ['2', '1'], v: ['2', '1'] }[V];                             /* les vues montées ; la première est celle qu'on voit d'abord */
+  var VUES = { '1': ['1'], '2': ['2'], '3': ['2', '1'], b: ['2', '1'], c: ['2', '1'], v: ['2', '1'], u: ['2', '1'] }[V];                             /* les vues montées ; la première est celle qu'on voit d'abord */
   function q1(s, r) { return (r || document).querySelector(s); }
   function $(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -194,7 +195,7 @@
     }
     function suivant() { montrer(SEQ[pos % SEQ.length]); pos++; [0, 1].forEach(function (d) { new Image().src = D + SEQ[(pos + d) % SEQ.length] + '-l.webp'; }); }
     function tic() { clearTimeout(tm); tm = setTimeout(function () { var r = sc.getBoundingClientRect(); if (actif && !pause && B.cur() < 0 && r.top < innerHeight * .8 && r.bottom > innerHeight * .2) suivant(); tic(); }, 3400); }
-    if (muet) return { el: el, sc: sc, tiroir: tiroir };                                      /* l'armoire seule : ses tiroirs sont menés par cabinet-essais.js */
+    if (muet) return { el: el, sc: sc, tiroir: tiroir, source: function () { return null; }, entrer: function () { el.classList.remove('cb-loin'); setTimeout(function () { el.classList.remove('cb-vide'); }, 950); }, sortir: function () { el.classList.add('cb-loin', 'cb-vide'); } };                                      /* l'armoire seule : ses tiroirs sont menés par cabinet-essais.js */
     $('.cb-ti', sc).forEach(function (b) { var k = b.dataset.k;
       var ti = 0; /* on ouvre seulement si la souris s'arrête sur le tiroir, pas quand elle ne fait que passer */
       b.addEventListener('mouseenter', function () { clearTimeout(ti); ti = setTimeout(function () { if (actif) montrer(k); }, 140); }); b.addEventListener('mouseleave', function () { clearTimeout(ti); }); b.addEventListener('focus', function () { if (actif) montrer(k); });
@@ -220,7 +221,7 @@
     var B = { V: V, v: v, wr: wr, mj: mj, L: L, u: u, tx: tx, O: O, IX: IX, D: D, MET: MET, q1: q1, $: $, esc: esc, nb: nb, ty: ty, ex: ex, source: function () { return null; }, TI: TI, SEQ: SEQ, vueCabinet: vueCabinet, vueEtagere: vueEtagere };
     fiche(B);
     if (!VUES) { window.CB_ESSAIS(B); dispatchEvent(new Event('resize')); return true; }
-    var vues = VUES.map(function (n) { return n === '1' ? vueEtagere(B, VUES.length > 1) : vueCabinet(B, VUES.length > 1); }), vue = vues[0], chg = false;
+    var vues = VUES.map(function (n) { return n === '1' ? vueEtagere(B, VUES.length > 1) : vueCabinet(B, VUES.length > 1, V === 'u'); }), vue = vues[0], chg = false;
     B.source = function (k) { return vue.source(k); };
 
     /* ───── ?cb=3 : « Tout voir » et « Revenir au cabinet » ; une vue quitte la scène, l'autre y entre, le bloc prend la hauteur de la nouvelle ───── */
