@@ -122,7 +122,7 @@
   }
   var dernN = 0, att = 0;
   function plusTard() { if (att) return; att = requestAnimationFrame(function () { att = 0; cadrer(); }); }
-  window.addEventListener('resize', plusTard); if (mq.addEventListener) mq.addEventListener('change', plusTard); window.addEventListener('scroll', function () { fig.style.transform = 'translateY(' + -Math.max(0, window.scrollY) + 'px)'; }, { passive: true });
+  window.addEventListener('resize', plusTard); if (mq.addEventListener) mq.addEventListener('change', plusTard); window.addEventListener('scroll', function () { fig.style.transform = getComputedStyle(nav).position === 'absolute' ? '' : 'translateY(' + -Math.max(0, window.scrollY) + 'px)'; }, { passive: true });
   if (window.MutationObserver) {
     new MutationObserver(plusTard).observe(host, { childList: true, subtree: true }); new MutationObserver(plusTard).observe(nav, { attributes: true, attributeFilter: ['class'] });
     new MutationObserver(function () { if (actif === root.classList.contains('mp-cmp2')) poser(); }).observe(root, { attributes: true, attributeFilter: ['class'] });

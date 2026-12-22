@@ -8,10 +8,12 @@
   var q = location.search, H = document.documentElement, V = {};
   /* validé par Laura-Rachel le 22 décembre (« je valide ») : sa frise des époques en grand, seule chronologie, l'époque survolée s'ouvre (ep=b) ;
      le ciel emplit toute la section (ci=1) ; trois légendes sous le globe (al=4). Sur écran large seulement : le téléphone garde l'atlas d'avant. */
-  var DEF = window.innerWidth >= 760 ? { ep: 'b', al: '4', ci: '1' } : {};
-  ['ep', 'rg', 'al', 'ci'].forEach(function (k) { var m = q.match(new RegExp('[?&]' + k + '=([0-9a-z]+)')), v = m ? m[1] : DEF[k]; if (v && v !== '0') { V[k] = v; H.classList.add('v21-' + k + v); } });
+  var DEF = window.innerWidth >= 760 ? { ep: 'b', al: '4', tl: '2', fz: '5' }   /* 22 décembre, 12 h 05 (Laura-Rachel) : « les étoiles autour du globe ne doivent pas dépasser partout ailleurs, finalement, car ça gêne la lecture » : le ciel reste autour du globe (?ci=1 le fait déborder) · fz 5 : « la poussière d'étoiles », choisie par Laura-Rachel le 22 décembre */ : {};
+  ['ep', 'rg', 'al', 'ci', 'tl', 'fz'].forEach(function (k) { var m = q.match(new RegExp('[?&]' + k + '=([0-9a-z]+)')), v = m ? m[1] : DEF[k]; if (v && v !== '0') { V[k] = v; H.classList.add('v21-' + k + v); } });
   if (V.ep === '6' || V.ep === '7') H.classList.add('v21-ep4');                /* quatrième tour : mêmes bases que le 4, bijoux beaucoup plus grands */
   function root() { var h = document.querySelector('#host .tg-h'); return h && h.shadowRoot; }
+  /* 22 décembre : en-tête léger (?tl=) ; le nom du lieu, dans la fiche, descend de 73 à 54 px */
+  if (V.tl) { var itl = setInterval(function () { var r = root(); if (!r) return; clearInterval(itl); var st = document.createElement('style'); st.textContent = '#nc .nn{font-size:54px!important;margin-top:12px!important}'; r.appendChild(st); }, 300); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   /* ——— la frise du temps ——— */
@@ -108,6 +110,17 @@
       [].forEach.call(tks, function (t) {
         var L = parseFloat(t.style.left), k = seg.length - 1; for (var j = 0; j < seg.length; j++) if (L <= seg[j][0] + seg[j][1] + .001) { k = j; break; }
         var u = document.createElement('u'); u.className = 'v21-t'; u.dataset.i = t.dataset.i; u.style.left = Math.max(0, Math.min(100, (L - seg[k][0]) / seg[k][1] * 100)).toFixed(2) + '%'; box[k].appendChild(u);
+      });
+    }
+    /* 22 décembre, 12 h : « propose mieux ». ?fz=5 la constellation (les lieux, étoiles d'or reliées d'un pointillé, comme le ciel du globe) · ?fz=6 le collier (les lieux, perles sur un fil qui pend d'un bout à l'autre) */
+    if ((V.fz === '5' || V.fz === '6') && !era.__fz) {
+      era.__fz = 1; var NS = 'http://www.w3.org/2000/svg', n = ens.length;
+      [].forEach.call(era.querySelectorAll('.v21-tks'), function (bx, k) {
+        var pts = [], yf = function (l, i) { if (V.fz === '6') { var x = (k + l / 100) / n; return 2 + 34 * 4 * x * (1 - x); } var h = ((+i + 7) * 2654435761 >>> 0) % 1000 / 1000; return 4 + h * 26; };
+        [].slice.call(bx.querySelectorAll('.v21-t')).forEach(function (u) { var l = parseFloat(u.style.left), y = yf(l, u.dataset.i); u.style.top = y.toFixed(1) + 'px'; if (V.fz === '5') { var z = 3 + (((+u.dataset.i + 3) * 40503 >>> 0) % 7) * .55; u.style.width = u.style.height = z.toFixed(1) + 'px'; u.style.marginLeft = (-z / 2).toFixed(1) + 'px'; } pts.push([l, y]); });
+        if (V.fz === '6') { pts = []; for (var q = 0; q <= 24; q++) pts.push([q / 24 * 100, yf(q / 24 * 100)]); } else pts.sort(function (a, b) { return a[0] - b[0]; });
+        var sv = document.createElementNS(NS, 'svg'); sv.setAttribute('viewBox', '0 0 100 40'); sv.setAttribute('preserveAspectRatio', 'none'); sv.setAttribute('class', 'v21-fl');
+        var pl = document.createElementNS(NS, 'polyline'); pl.setAttribute('points', pts.map(function (p) { return p[0].toFixed(2) + ',' + p[1].toFixed(1); }).join(' ')); pl.setAttribute('vector-effect', 'non-scaling-stroke'); sv.appendChild(pl); bx.insertBefore(sv, bx.firstChild);
       });
     }
     if (!era.querySelector('.v21-lb')) { var lb = document.createElement('p'); lb.className = 'v21-lb'; lb.innerHTML = '<em></em><b></b>'; era.appendChild(lb); }

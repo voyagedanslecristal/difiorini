@@ -364,7 +364,8 @@
   var OP_CQ = /[?&]op=1/.test(location.search);
   function grande(e) { return e.classList.contains('pv-rs') || !!e.querySelector(OP_CQ ? ':scope > .op0, :scope > .n-sel' : ':scope > .n-sel'); }
   function estFeuille(e) {
-    return grande(e) || e.classList.contains('tf') || e.classList.contains('gp-mot') ||
+    /* règle de Laura-Rachel (22 décembre) : les rubriques sont les sections majeures ; tout ajout (frise, atlas, lexique des pierres, « À quoi sert ») est posé sur un calque volant */
+    return grande(e) || e.classList.contains('tf') || e.classList.contains('up-pi') || e.classList.contains('gp-mot') ||
       e.classList.contains('tg-at') || !!e.querySelector(':scope .phr');
   }
   function calques() {
@@ -381,10 +382,9 @@
       if (!cur) return; cur.els.push(e); e.classList.add('gp-cq'); e.style.zIndex = String(CQ.length + 1);
     });
     CQ.forEach(function (c, i) { var e = c.els[0];
-      c.sel = !!e.querySelector(':scope > .n-sel'); /* la Sélection est basse : la feuille suivante la recouvre à peine, on a le temps de la voir */
-      c.pi = c.els.filter(function (x) { return x.classList.contains('up-pi'); })[0];
+      c.sel = !!e.querySelector(':scope > .n-sel');
       var f = e.querySelector(':scope > .gp-fe'); if (!f) { f = document.createElement('div'); f.className = 'gp-fe'; f.setAttribute('aria-hidden', 'true'); f.innerHTML = '<i class="gp-om"></i>'; e.insertBefore(f, e.firstChild); }
-      c.f = f; f.classList.toggle('gp-sec', !!c.sec); f.classList.toggle('gp-fond', !c.sec && !!CQ[i + 1] && CQ[i + 1].sec); f.classList.toggle('gp-apres', !c.sec && !!CQ[i - 1] && !!CQ[i - 1].sel); /* sous une feuille posée, le bas du grand calque se fond dans la page : pas de changement de couleur */ f.classList.toggle('gp-cl', !!c.sec && e.matches('.tf,.tg-at')); if (c.sec) f.dataset.s = String(CQ.filter(function (x, j) { return x.sec && j <= i; }).length % 2); });
+      c.f = f; f.classList.toggle('gp-sec', !!c.sec); f.classList.toggle('gp-fond', !c.sec && !!CQ[i + 1] && CQ[i + 1].sec); f.classList.toggle('gp-apres', !c.sec && !!CQ[i - 1] && !!CQ[i - 1].sel); /* sous une feuille posée, le bas du grand calque se fond dans la page : pas de changement de couleur */ f.classList.toggle('gp-cl', !!c.sec && (e.matches('.tf,.tg-at,.up-pi') || !!e.querySelector(':scope > .phr'))); if (c.sec) f.dataset.s = String(CQ.filter(function (x, j) { return x.sec && j <= i; }).length % 2); });
     poseCalques();
   }
   function poseCalques() {
@@ -422,7 +422,8 @@
         /* 22 décembre (Laura-Rachel) : « les parties doivent exister sur l'écran avant d'être dévorées par le calque suivant ». La partie de dessous défile
            d'abord avec la page, entière ; elle ne ralentit qu'une fois son titre arrivé en haut de l'écran, et la feuille suivante ne monte sur elle qu'à ce moment. */
         var S = Math.max(H * 0.3, Math.min(H * 0.62, (sous.sec ? H * 0.5 : (sous.h || H) - H * 0.06))), d = ease(cl((S - top) / S)),
-          K = Math.min(S * 0.55, (c.h || H) * 0.8, sous.sec ? (sous.h || H) * 0.25 : sous.pi ? sous.pi.offsetHeight * (sous.z || 1) * 0.25 : sous.sel ? 0 : H);
+          K = Math.min(S * 0.55, (c.h || H) * 0.8, sous.sec ? (sous.h || H) * 0.25 : H);
+        c.f.style.setProperty('--gp-a', d.toFixed(4)); /* la feuille reste translucide tant qu'elle monte : on voit la partie d'avant au travers */
         /* celle de dessous ralentit et garde ses couleurs : seule la nouvelle feuille l'éclaircit, là où elle la recouvre */
         sous.els.forEach(function (e) {
           e.style.translate = d > 0 ? '0 ' + (d * K).toFixed(1) + 'px' : '';
