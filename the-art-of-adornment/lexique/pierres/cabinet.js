@@ -19,7 +19,7 @@
   const MOTEUR = window.TAOAPierre3D ? window.TAOAPierre3D.creer() : null;
   const CLASSES = ['Pierres précieuses', 'Pierres fines', 'Gemmes organiques', 'Nom ancien'];
 
-  Promise.all(['../lexique.json', 'donnees.json'].map(u => fetch(u).then(r => r.json()))).then(([D, X]) => {
+  Promise.all(['../lexique.json', 'donnees.json'].map(u => fetch(u + '?v=2430').then(r => r.json()))).then(([D, X]) => {
     const mots = {}; D.mots.forEach(m => { mots[m.n] = slug(m.n); });
     /* ---------- les notices ---------- */
     const P = D.pierres.map((p, i) => {
