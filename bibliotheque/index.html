@@ -1801,7 +1801,12 @@ body[data-xe=satin] .col[aria-pressed] .bk .rs li{padding-top:7px!important;padd
 <script>(function(){var q=location.search,H=document.documentElement;if(window.top===window&&!/[?&]seule=1/.test(q)){location.replace('/research'+(/[?&]essais=1/.test(q)?'?essais=1':''));return}
 if(/[?&]essais=1/.test(q))H.classList.add('essais');if(!/[?&]objets=4/.test(q))H.classList.add('sept7');H.classList.add('emb');var m=q.match(/[?&]ac=([1-7])/);if(m){H.setAttribute('data-ac',m[1]);if(m[1]>2){H.setAttribute('data-td','2');H.setAttribute('data-tc',m[1]==='7'?'ocre':'bistre')}}m=q.match(/[?&]tc=([a-z]+)/);if(m)H.setAttribute('data-tc',m[1]);m=q.match(/[?&]td=([1-3])/);if(m)H.setAttribute('data-td',m[1]);})();</script>
 <style>
-html:not(.essais) #vb,html:not(.essais) #vr,html:not(.essais) #ex{display:none!important}
+html:not(.essais) #vb,html:not(.essais) #vr,html:not(.essais) #ex,html:not(.essais) #zs{display:none!important}
+/* recherches dont le texte n'est pas encore écrit : annoncées « À paraître », elles ne s'ouvrent pas (?essais=1 les ouvre) */
+html:not(.essais) .rs li.apa{cursor:default}
+html:not(.essais) .rs li.apa b::after{content:'À paraître';margin-left:1em;font:500 8.5px/1 'Outfit',system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;opacity:.62;vertical-align:.18em}
+html:not(.essais) .pn.sansTx .bk .go{visibility:hidden}
+html:not(.essais) .ix p.apa{opacity:.5;cursor:default}
 html.sept7 .hero .tw8,html.sept7 .hero .cg8,html.sept7 .hero .fig,html.sept7 .hero .xo,html.sept7 .hero .rf,html.sept7 .hero .rfo,html.sept7 .hero .au8,html.sept7 .hero .dc8:not(.s7d),html.sept7 .hero .lzw,html.sept7 .hero .dlb,html.sept7 .hero .hd{display:none!important}
 html.emb .sb{display:none!important}
 html.emb body{padding-top:0!important}
@@ -2213,10 +2218,10 @@ vr.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  C.forEach((c,i)=>{if(!c.bi)return;const im=new Image();im.onload=()=>{if(im.naturalWidth){IMN[i+1]=[im.naturalWidth,im.naturalHeight];gxLay();if(rpOn&&rpI===i+1)rpLay()}};im.src='img/'+c.bi});
  fitHook=()=>{exDock();gxLay();if(rpOn){if(RP.dataset.d!==rpD()||(RP.dataset.a||'')!==rpA())rpDraw();rpLay()}};
  /* vue du visiteur (la suite floutée, à demander) ou la vôtre (tout en clair) */
- const rpView=()=>{const v=(B.dataset.zw||'moi')==='vis';RP.dataset.w=v?'vis':'moi';RP.querySelectorAll('.rpbk.g .rpp,.rpbk.g .rpsrc').forEach(g=>{if(v)g.setAttribute('aria-hidden','true');else g.removeAttribute('aria-hidden')})};
+ const rpView=()=>{const v=!document.documentElement.classList.contains('essais')||(B.dataset.zw||'moi')==='vis';RP.dataset.w=v?'vis':'moi';RP.querySelectorAll('.rpbk.g .rpp,.rpbk.g .rpsrc').forEach(g=>{if(v)g.setAttribute('aria-hidden','true');else g.removeAttribute('aria-hidden')})};
  const rpDraw=()=>{const i=rpI,k=rpK,c=C[i-1],r=c.r[k],own=TX[i+'-'+k],t=own||TX['1-1'],D=DET[i],L=t.s.length,A=rpA(),gx=gxHTML(i)+'<span class="lz" aria-hidden="true"></span>';
   RP.dataset.d=rpD();if(A)RP.dataset.a=A;else delete RP.dataset.a;RP.setAttribute('role','dialog');RP.setAttribute('aria-label','Recherche : '+r[0]);RP.style.setProperty('--bi','url(img/'+c.bi+')');RP.style.setProperty('--amb',c.am||'#0A0D18');RP.style.setProperty('--vc',VO[i]||.46);
-  const all=[];C.forEach((cc,a)=>cc.r.forEach((rr,b)=>all.push([a+1,b])));const at=all.findIndex(x=>x[0]===i&&x[1]===k),nx=all[(at+1)%all.length],nc=C[nx[0]-1];
+  const all=[];C.forEach((cc,a)=>cc.r.forEach((rr,b)=>{if(document.documentElement.classList.contains('essais')||TX[(a+1)+'-'+b])all.push([a+1,b])}));const at=all.findIndex(x=>x[0]===i&&x[1]===k),nx=all[(at+1)%all.length],nc=C[nx[0]-1];
   const mail='mailto:'+MAIL+'?subject='+encodeURIComponent('Bibliothèque de recherche · '+r[0]);
   const sec=s=>'<div class="rpgr"><div class="rpmg"><h2>'+s.h+'</h2><p class="rpn">'+s.n+'</p></div><div class="rpp">'+s.p.map(x=>'<p>'+x+'</p>').join('')+'</div></div>';
   const gate='<div class="rpgt"><p class="rpgk">La suite se lit sur demande</p><p class="rpgp">'+(NB[L-1]||'La suite')+' et les sources complètent cette recherche.</p><a class="rpgb" href="'+mail+'">Demander à lire la suite <span aria-hidden="true">→</span></a></div>';
@@ -2227,13 +2232,16 @@ vr.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
     +(n===L-1?'<div class="rpgr"><div class="rpmg"><h2>Sources</h2></div><ul class="rpsrc">'+t.src.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>'+(n?'<p class="rpg2"><a href="'+mail+'">Demander à lire la suite →</a></p>':''):'')+'</div>'+(n===1?gate:'')+'</section>'});
   RP.innerHTML='<div class="rpim" aria-hidden="true"><i class="s">'+gx+'</i><i>'+gx+'</i></div><span class="rpve"></span>'
    +'<div class="rpsh" tabindex="-1">'+(T?'<header class="rphd">'+h1+'</header>':'')+'<div class="rpcw"><header class="rpcv"><div class="rpcm">'+(T?'':h1)+'<p class="rpc2">'+t.c+'</p><ol class="rpsm" aria-label="Chapitres">'+chs+'</ol><button type="button" class="rplr">Lire la recherche <span aria-hidden="true">↓</span></button></div><span class="rpcu" aria-hidden="true">Lire</span></header>'+h
-   +'<div class="rpn3"><p>À lire ensuite</p><div>'+[nx,[(i+(nx[0]!==i?1:0))%C.length+1,0],[(i+(nx[0]!==i?2:1))%C.length+1,0]].map(q=>{const cc=C[q[0]-1];return '<button type="button" class="rpn3c" data-r="'+q[0]+'-'+q[1]+'"><span class="v" style="--b:url(img/'+cc.bi+')"></span><span class="k">'+cc.s+'</span><b>'+ital(cc.r[q[1]][0])+'</b></button>'}).join('')+'</div></div>'
+   +'<div class="rpn3"><p>À lire ensuite</p><div>'+(document.documentElement.classList.contains('essais')?[nx,[(i+(nx[0]!==i?1:0))%C.length+1,0],[(i+(nx[0]!==i?2:1))%C.length+1,0]]:all.filter(q=>q[0]!==i||q[1]!==k).slice(0,3)).map(q=>{const cc=C[q[0]-1];return '<button type="button" class="rpn3c" data-r="'+q[0]+'-'+q[1]+'"><span class="v" style="--b:url(img/'+cc.bi+')"></span><span class="k">'+cc.s+'</span><b>'+ital(cc.r[q[1]][0])+'</b></button>'}).join('')+'</div></div>'
    +'<button type="button" class="rpnw" data-r="'+nx[0]+'-'+nx[1]+'"><span>Recherche suivante'+(nx[0]!==i?' · '+nc.s:'')+'</span><b>'+ital(nc.r[nx[1]][0])+'</b><i aria-hidden="true">→</i></button></div></div>'
    +'<button type="button" class="rpvb">Voir l’œuvre seule</button><button type="button" class="rpx" aria-label="Fermer la recherche et revenir à la collection '+c.s+'">← '+c.s+'</button>'+(c.ca?'<span class="rpca">'+c.ca+'</span>':'')+'<div class="rpfl" aria-hidden="true"><i></i></div><ol class="rprl" aria-label="Chapitres">'+chs+'</ol>';
   clearTimeout(rpPlTm);rpPlTm=0;rpPl=rpPlW=-1;RP.style.setProperty('--rd',0);RP.classList.remove('rpsc','rpv');rpView();
   RP.querySelector('.rpsh').addEventListener('scroll',rpProg,{passive:true})};
  const rpFocus=()=>{const sh=RP.querySelector('.rpsh');if(sh)try{sh.focus({preventScroll:true})}catch(_){}};
- const rpOpen=(i,k,li)=>{if(!C[i-1]||!C[i-1].r[k])return;clearTimeout(rpT);clearTimeout(rpSw);if(tour)tourEnd();mtClose();ixClose();krClear();rpI=i;rpK=k;rpLi=li||null;const was=rpOn;rpOn=true;RP.hidden=false;RP.classList.remove('rsw','clo');rpDraw();rpLay();
+ const PUB=!document.documentElement.classList.contains('essais'),lue=(i,k)=>!PUB||!!TX[i+'-'+k];
+ C.forEach((c,i)=>c.r.forEach((r,k)=>{if(TX[(i+1)+'-'+k])return;const l=lisOf(i+1)[k];if(l){l.classList.add('apa');if(PUB){l.removeAttribute('role');l.setAttribute('aria-disabled','true')}}const x=stage.querySelector('.ix [data-r="'+(i+1)+'-'+k+'"]');if(x)x.classList.add('apa')}));
+ P.slice(1).forEach((p,i)=>{if(!C[i].r.some((r,k)=>TX[(i+1)+'-'+k]))p.classList.add('sansTx')});
+ const rpOpen=(i,k,li)=>{if(!C[i-1]||!C[i-1].r[k]||!lue(i,k))return;clearTimeout(rpT);clearTimeout(rpSw);if(tour)tourEnd();mtClose();ixClose();krClear();rpI=i;rpK=k;rpLi=li||null;const was=rpOn;rpOn=true;RP.hidden=false;RP.classList.remove('rsw','clo');rpDraw();rpLay();
   if(!was){void RP.offsetWidth;B.classList.add('rpo');RP.classList.add('on')}
   requestAnimationFrame(()=>{rpLay();rpFocus()});tm=performance.now()};
  const rpClose=quiet=>{if(!rpOn)return;rpLay();rpOn=false;RP.classList.add('clo');RP.classList.remove('on');B.classList.remove('rpo');clearTimeout(rpT);clearTimeout(rpSw);clearTimeout(rpPlTm);rpPlTm=0;rpT=setTimeout(()=>{if(!rpOn){RP.hidden=true;RP.classList.remove('clo');RP.innerHTML=''}},640);tm=performance.now();if(exAuto){exAuto=false;exSet(false);exDock()}const li=rpLi;rpLi=null;if(!quiet&&li&&P[act]&&P[act].contains(li))try{li.focus({preventScroll:true})}catch(_){}};
@@ -2270,7 +2278,7 @@ vr.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  stage.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
   if(performance.now()-trEndT<400){e.stopPropagation();e.preventDefault();return}
   const li=t.closest('.rs li');if(li&&act>0&&P[act].contains(li)){e.stopPropagation();exHide();rpOpen(act,[...li.parentNode.children].indexOf(li),li);return}
-  if(t.closest('.bk .go')&&act>0&&P[act].contains(t)){e.stopPropagation();exHide();rpOpen(act,0,lisOf(act)[0]);return}
+  if(t.closest('.bk .go')&&act>0&&P[act].contains(t)){e.stopPropagation();exHide();const k0=C[act-1].r.findIndex((r,k)=>lue(act,k));rpOpen(act,k0,lisOf(act)[k0]);return}
   if(MM)return;
   if(t.closest('.ix')){const r=t.closest('[data-r]');if(r){e.stopPropagation();const q=r.dataset.r.split('-').map(Number);ixClose();exHide();jumpOpen(q[0],q[1])}else if(t.closest('[data-go]'))ixClose();else{e.stopPropagation();if(t.closest('.mx'))ixClose()}return}
   if(t.closest('.mt')){e.stopPropagation();if(t.closest('.mx'))mtClose();return}
