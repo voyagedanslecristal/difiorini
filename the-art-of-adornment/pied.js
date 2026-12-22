@@ -86,7 +86,7 @@
     var svg = function (e, c, a) { return '<svg class="' + c + '" viewBox="' + e.getAttribute('viewBox') + '" ' + a + '>' + e.innerHTML + '</svg>'; };
     if (!P) {
       P = document.createElement('footer'); P.className = 'pp'; P.innerHTML = '<div class="pp-sc" aria-hidden="true"><canvas class="pp-gl"></canvas><div class="pp-no"></div></div><div class="pp-in"></div>';
-      host.parentNode.insertBefore(P, host.nextSibling); cv = q('.pp-gl', P); NO = q('.pp-no', P); moteur();
+      host.parentNode.insertBefore(P, host.nextSibling); cv = q('.pp-gl', P); NO = q('.pp-no', P);
       P.addEventListener('click', function (e) {
         var a = e.target.closest('a[data-i]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
         var L = { English: 'en', 'Français': 'fr', Italiano: 'it', '中文': 'zh' }[a.textContent], lb = L && q('nav.tb .tb-l button[data-l="' + L + '"]');
@@ -113,7 +113,7 @@
   var W = 0, H = 0, F = 1, HZ = 0, TX = new Float32Array(112), NT = 0, ZC = [0, 0, 0, 0], ZB = [0, 0, 0, 0], VIDES = [], TK = '';
   function vec(raDeg, de) { var a = raDeg * RAD, d = de * RAD; return [Math.cos(d) * Math.cos(a), Math.cos(d) * Math.sin(a), Math.sin(d)]; }
   function charger() {
-    if (charge) return; charge = 1;
+    if (charge) return; charge = 1; moteur(); /* le ciel ne s'allume qu'à l'approche du pied : rien n'est créé pour qui ne descend pas jusque-là */
     /* le catalogue et le moteur d'éphémérides sont ceux de l'atlas : mêmes adresses, donc déjà en mémoire si l'atlas a été vu */
     var u = { 'globe-etoiles': 'atlas/globe-etoiles.js', 'globe-astro': 'atlas/globe-astro.js' };
     try { $('script', q('iframe[title="Atlas"]').contentDocument).forEach(function (s) { var m = (s.src || '').match(/(globe-etoiles|globe-astro)\.js/); if (m) u[m[1]] = s.src; }); } catch (e) {}
@@ -286,7 +286,11 @@
     PG.be = gl.createBuffer(); PG.bl = gl.createBuffer(); PG.bv = gl.createBuffer();
     /* le fond est gardé dans une texture ; en demi-flottants si possible, pour un dégradé sans marches */
     PG.fl = !!gl.getExtension('EXT_color_buffer_float'); PG.tx = gl.createTexture(); PG.fb = gl.createFramebuffer();
-    cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); gl = null; P.classList.add('pp-sans'); });
+    /* si le navigateur reprend le contexte (trop de dessins ouverts dans la page), le dégradé seul prend le relais ; s'il le rend, le ciel se rallume */
+    if (!cv.pp) { cv.pp = 1;
+      cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); gl = null; NB = NL = 0; P.classList.add('pp-sans'); });
+      cv.addEventListener('webglcontextrestored', function () { PG = {}; fw = fh = 0; moteur(); if (!gl) return; P.classList.remove('pp-sans'); if (CI) { semer(); heure(); } TK = ''; sale = true; plus(); });
+    }
   }
   var vis = [0, 0], cur = [0, 0], tk = 0, sale = true, fw = 0, fh = 0, pv = -1, ov = [9, 9], t0 = performance.now(), dern = 0, fil0 = -1;
   function meme(a, b) { return a === b || Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]) < 1e-6; }

@@ -49,4 +49,4 @@ html.pp-on.nv-une #host .nv-pied,html.pp-on.nv-une #host .pv-ft,html.pp-on.nv-un
 /* sans WebGL : le dégradé seul */
 .pp.pp-sans .pp-sc{background:linear-gradient(#03050F,#070C24 42%,#101A45 70%,#2C2360 84%,#6B3A5C 92%,#C9714B 97%,#F6CE95)}
 .pp.pp-sans .pp-gl{display:none}
-.pp.pp-sans .pp-ci{display:none}
+.pp.pp-sans .pp-ci,.pp.pp-sans .pp-no{display:none}
