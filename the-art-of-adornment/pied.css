@@ -1,43 +1,52 @@
-/* Le pied de page détaché (pied.js), propositions ?pp=n, t. Rien sans le paramètre. */
+/* Le pied de page de la une : la nuit sur Paris (pied.js). Rien tant que ?pp=n n'est pas dans l'adresse. */
 html.pp-on.nv-une #host .nv-pied,html.pp-on.nv-une #host .pv-ft,html.pp-on.nv-une #host .cr,html.pp-on.nv-une #host .pv-bl{display:none!important}
 .pp[hidden],html:not(.nv-une) .pp{display:none!important}
-.pp{--p:1;--c:#F4EBDA;--c2:rgba(244,235,218,.72);position:relative;z-index:2;color:var(--c);font-family:'EB Garamond','Noto Serif SC',serif;isolation:isolate;text-align:center}
-.pp-sc,.pp-sc canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.pp-sc{z-index:-1}
-.pp-in{position:relative;display:flex;flex-direction:column;align-items:center;min-height:inherit;padding:0 40px}
-.pp svg{display:block;fill:currentColor;overflow:visible;margin:0 auto}
-.pp-lo{width:min(700px,100%)}
+.pp{--p:1;--c:#F6EEDD;--c2:rgba(246,238,221,.76);position:relative;z-index:2;color:var(--c);font-family:'EB Garamond','Noto Serif SC',serif;isolation:isolate;text-align:center;overflow:hidden;background:#070B20;min-height:max(720px,calc(100vh - 48px));min-height:max(720px,calc(100svh - 48px));display:flex}
+/* la page, au-dessus, est une feuille : elle porte une ombre très douce sur le ciel, sans aucun trait */
+.pp::before{content:'';position:absolute;inset:0 0 auto;height:54px;background:linear-gradient(rgba(3,5,16,.42),rgba(3,5,16,0));pointer-events:none;z-index:0}
+.pp-sc{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.pp-gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* les noms du ciel : ils viennent quand la nuit est tombée */
+.pp-no{position:absolute;inset:0;pointer-events:none;opacity:clamp(0,calc((var(--p) - .66)*3.4),1)}
+.pp-no span{position:absolute;left:0;top:0;white-space:nowrap;line-height:1}
+.pp-no .c{font:400 9px/1 Outfit,'Noto Serif SC',sans-serif;letter-spacing:.34em;text-indent:.34em;text-transform:uppercase;color:rgba(226,198,144,.66)}
+.pp-no .a{font:400 9px/1 Outfit,'Noto Serif SC',sans-serif;letter-spacing:.26em;text-transform:uppercase;color:rgba(246,238,221,.8)}
+.pp-no .e{font:italic 400 13px/1 'EB Garamond','Noto Serif SC',serif;color:rgba(246,238,221,.56)}
+.pp-no .l{font:italic 400 14.5px/1 'EB Garamond','Noto Serif SC',serif;color:rgba(246,238,221,.82)}
+.pp:lang(zh-Hans) .pp-no span{font-style:normal;font-size:11px;letter-spacing:.16em}
+
+.pp-in{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;padding:0 40px 104px;text-shadow:0 0 16px rgba(5,8,26,.85),0 0 4px rgba(5,8,26,.5)}
+.pp-in::before{content:'';flex:1.1 0 84px}
+.pp-li{margin-bottom:auto}
+.pp svg{display:block;fill:currentColor;overflow:visible;margin:0 auto;filter:drop-shadow(0 0 12px rgba(5,8,26,.6))}
+.pp-lo{width:min(700px,100%,74vh)}
 .pp-ms{width:27%}.pp-w{width:100%;margin-top:14px!important}
-.pp-tag{font:italic 400 19px/1.3 'EB Garamond','Noto Serif SC',serif;margin-top:20px;color:var(--c2)}
+.pp-tag{font:italic 400 clamp(16.5px,2vh,19px)/1.3 'EB Garamond','Noto Serif SC',serif;margin-top:clamp(13px,2.1vh,20px);color:var(--c2)}
 .pp a{color:inherit;text-decoration:none;white-space:nowrap;background:linear-gradient(currentColor,currentColor) 50% 100%/0 1px no-repeat;transition:background-size .5s cubic-bezier(.2,.7,.2,1)}
 .pp a:hover,.pp a:focus-visible{background-size:100% 1px}.pp a:focus-visible{outline:1px solid currentColor;outline-offset:5px}
-.pp-r{font:400 28px/1.3 'Libre Caslon Display','EB Garamond','Noto Serif SC',serif;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 46px}
-.pp-s{font-size:18px;line-height:1.4;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 30px;margin-top:22px;color:var(--c2)}
+.pp-li{margin-top:clamp(36px,5.8vh,56px);padding-bottom:clamp(34px,5.4vh,52px)}
+.pp-r{font:400 clamp(23px,2.95vh,28px)/1.3 'Libre Caslon Display','EB Garamond','Noto Serif SC',serif;display:flex;flex-wrap:wrap;justify-content:center;gap:6px clamp(30px,2.9vw,46px)}
+.pp-s{font-size:clamp(16.5px,1.9vh,18px);line-height:1.4;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 30px;margin-top:clamp(14px,2.3vh,22px);color:var(--c2)}
 .pp-la{margin-top:12px}
-.pp-b{width:min(1480px,100%);margin-top:auto;display:grid;grid-template-columns:1fr minmax(0,760px) 1fr;gap:30px;align-items:end;font:400 10.5px/1.4 Outfit,'Noto Serif SC',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--c2)}
-.pp-b p{font:italic 400 14px/1.45 'EB Garamond','Noto Serif SC',serif;letter-spacing:0;text-transform:none}
-.pp-b span:first-child{text-align:left}.pp-b span:last-child{text-align:right}
+.pp-b{width:min(1480px,100%);display:grid;grid-template-columns:1fr minmax(0,780px) 1fr;gap:30px;align-items:end;font:400 10.5px/1.4 Outfit,'Noto Serif SC',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--c2)}
+.pp-b p{font:italic 400 13px/1.45 'EB Garamond','Noto Serif SC',serif;letter-spacing:0;text-transform:none;color:rgba(246,238,221,.6)}
+.pp-b p>*{display:block}
+.pp-ci{font-size:15.5px;color:var(--c);margin-bottom:7px}
+.pp-b>span:first-child{text-align:left}.pp-b>span:last-child{text-align:right}
 
-/* n. la nuit */
-.pp-n{min-height:max(680px,82vh);background:#080D22}
-.pp-n .pp-in{padding-top:clamp(120px,19vh,200px);padding-bottom:104px}
-.pp-n .pp-li{margin-top:64px;margin-bottom:56px}
-
-/* t. la taille émeraude : une pierre posée sur le papier de la page */
-.pp-t{min-height:690px;margin:0 28px 30px;filter:drop-shadow(0 22px 26px rgba(24,40,34,.34)) drop-shadow(0 3px 5px rgba(24,40,34,.28))}
-.pp-t .pp-in{padding-top:136px;padding-bottom:96px}
-.pp-t .pp-li{margin-top:54px;margin-bottom:46px}
-.pp-t .pp-b{width:calc(100% - 300px)}
-
-@media (min-width:761px) and (max-width:1400px){.pp-t .pp-b{width:calc(100% - 270px);grid-template-columns:auto minmax(0,1fr) auto}.pp-t .pp-b span{white-space:nowrap}}
 @media (max-width:760px){
-  .pp-in{padding-left:24px;padding-right:24px}
-  .pp-tag{font-size:17px;margin-top:14px}.pp-w{margin-top:9px!important}.pp-ms{width:32%}
-  .pp-r{font-size:25px;gap:7px 26px}.pp-s{font-size:18px;gap:7px 22px}.pp-la{margin-top:16px}
+  .pp{min-height:max(820px,100svh)}
+  /* sur téléphone : le titre et les liens d'abord, puis une fenêtre de ciel libre, et la légende posée dessous */
+  .pp-in{padding:0 22px 100px}.pp-in::before{flex:0 0 92px}
+  .pp-lo{width:100%}.pp-tag{font-size:17px;margin-top:14px}.pp-w{margin-top:9px!important}.pp-ms{width:32%}
+  .pp-li{margin-top:44px;padding-bottom:340px}
+  .pp-r{font-size:25px;gap:7px 26px}.pp-s{font-size:18px;gap:7px 22px;margin-top:22px}.pp-la{margin-top:16px}
   .pp-b{grid-template-columns:1fr 1fr;gap:14px;font-size:9.5px;letter-spacing:.12em}.pp-b p{grid-column:1/3;grid-row:1}
-  .pp-n .pp-in{padding-top:130px;padding-bottom:84px}.pp-n .pp-li{margin-top:48px;margin-bottom:44px}
-  .pp-t{margin:0 10px 14px;min-height:760px}.pp-t .pp-in{padding:172px 50px 150px}.pp-t .pp-li{margin-top:42px}.pp-t .pp-tag{font-size:16px}.pp-t .pp-b{width:100%;grid-template-columns:1fr;gap:9px}.pp-t .pp-b p{grid-column:1}.pp-t .pp-b span:nth-child(n){text-align:center}.pp-t .pp-s{gap:5px 20px}.pp-t .pp-la{gap:5px 17px}.pp-t .pp-r{flex-direction:column;gap:3px}
+  .pp-ci{font-size:15px}
+  .pp-no .e{font-size:12.5px}.pp-no .l{font-size:13.5px}
+  .pp.pp-sans .pp-li{padding-bottom:96px}
 }
-/* sans WebGL */
-.pp-t.pp-sans .pp-sc{background:#0A2C27}
-.pp-n.pp-sans .pp-sc{background:linear-gradient(#030512,#0A1130 45%,#1A1F4C 72%,#6B3D55 88%,#DB9058 97%,#FAD69E)}
+/* sans WebGL : le dégradé seul */
+.pp.pp-sans .pp-sc{background:linear-gradient(#03050F,#070C24 42%,#101A45 70%,#2C2360 84%,#6B3A5C 92%,#C9714B 97%,#F6CE95)}
+.pp.pp-sans .pp-gl{display:none}
+.pp.pp-sans .pp-ci{display:none}
