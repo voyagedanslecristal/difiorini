@@ -268,3 +268,68 @@ html.v21-ci1 #host{display:block;padding-left:var(--v21-pl,0px)!important;paddin
 .v21-rg{position:absolute;left:0;right:0;top:-12px;font:500 8.5px/1 Outfit,'Noto Serif SC',sans-serif;font-style:normal;letter-spacing:.22em;text-transform:uppercase;color:#A12C1C;opacity:0;transition:opacity .5s}
 html:is(.v21-epa,.v21-epb) #host .tg > .mp-era.v19 .en:hover .v21-rg,html:is(.v21-epa,.v21-epb) #host .tg > .mp-era.v19 .en[aria-pressed="true"] .v21-rg,html.v21-epb #host .tg > .mp-era.v19[data-ouv="0"] .en:nth-of-type(1) .v21-rg,html.v21-epb #host .tg > .mp-era.v19[data-ouv="1"] .en:nth-of-type(2) .v21-rg,html.v21-epb #host .tg > .mp-era.v19[data-ouv="2"] .en:nth-of-type(3) .v21-rg,html.v21-epb #host .tg > .mp-era.v19[data-ouv="3"] .en:nth-of-type(4) .v21-rg,html.v21-epb #host .tg > .mp-era.v19[data-ouv="4"] .en:nth-of-type(5) .v21-rg,html.v21-epb #host .tg > .mp-era.v19[data-ouv="5"] .en:nth-of-type(6) .v21-rg{opacity:1}
 .v21-lb::before{content:'';position:absolute;left:50%;top:-66px;width:1px;height:56px;background:linear-gradient(#A12C1C,rgba(161,44,28,0));translate:calc(var(--lx,0px) - 50%) 0;display:none}
+
+/* ═══ 22 décembre (Laura-Rachel) : « cette partie est un peu GIGANTESQUE, et donc pas très bien lisible ». En-tête léger (?tl=1…6) : même frise (son principe), à l'échelle du texte :
+   années 23 px au lieu de 40, noms d'époque 17 px, moins de hauteur, le nom du lieu choisi 19 px. ═══ */
+html[class*=v21-tl] #host .tg > .mp-era.v19{margin:22px 0 14px!important}
+html[class*=v21-tl] #host .tg > .mp-era.v19 .ew{height:112px}
+html[class*=v21-tl] #host .tg > .mp-era.v19 .ew::before{top:34px}
+html[class*=v21-tl] #host .tg > .mp-era.v19 .en{height:84px;font-size:17px!important}
+html[class*=v21-tl] #host .tg > .mp-era.v19 .en .nm{top:4px}
+html[class*=v21-tl] #host .tg > .mp-era.v19 .en::before{top:28px;height:13px}
+html[class*=v21-tl] #host .tg > .mp-era.v19 .en::after{top:33px;height:2px}
+html[class*=v21-tl] #host .tg > .mp-era.v19 .yr{margin-top:50px!important;font-size:23px!important;color:#3A342E!important}
+html[class*=v21-tl] .v21-tks{top:35px;height:13px}
+html[class*=v21-tl] .v21-t{height:6px}
+html[class*=v21-tl] .v21-t.hv,html[class*=v21-tl] .v21-t.on{height:13px}
+html[class*=v21-tl] .v21-lb{top:82px;gap:6px}
+html[class*=v21-tl] .v21-lb em{font-size:8.5px}
+html[class*=v21-tl] .v21-lb b{font-size:19px}
+html[class*=v21-tl] .v21-rg{top:-11px;font-size:8px}
+html[class*=v21-tl] #host .tg > .pv-cap .mp-ats{visibility:hidden}   /* le sous-titre est écrit par la page, juste sous le titre */
+html[class*=v21-tl] #host .tg > .pv-cap .mp-ats{font-size:19px!important}
+
+/* ═══ 22 décembre, 11 h 52 (Laura-Rachel, sur la frise) : « il faut améliorer le design de ça ». Même principe (époques en italique, années, filet), trois dessins à l'essai :
+   ?fz=1 les perles d'or (chaque lieu = un grain d'or sur le filet, comme sur le globe ; le lieu choisi = un grain rouge) · ?fz=2 une seule ligne (les années entre les noms d'époque, sur la même ligne, le filet dessous)
+   · ?fz=3 les deux ensemble. ═══ */
+html:is(.v21-fz1,.v21-fz3) #host .tg > .mp-era.v19 .ew::before{background:rgba(38,34,30,.42)}
+html:is(.v21-fz1,.v21-fz3) #host .tg > .mp-era.v19 .en::before{border-color:rgba(38,34,30,.42)}
+html:is(.v21-fz1,.v21-fz3) .v21-t{width:5px;height:5px;border-radius:50%;top:-3px;margin-left:-2.5px;background:#B48E45;transition:width .25s,height .25s,top .25s,margin .25s,background .25s}
+html:is(.v21-fz1,.v21-fz3) .v21-t.hv,html:is(.v21-fz1,.v21-fz3) .v21-t.on{width:11px;height:11px;top:-6px;margin-left:-5.5px;background:#A12C1C;box-shadow:0 0 0 4px rgba(161,44,28,.15);z-index:2}
+html:is(.v21-fz2,.v21-fz3) #host .tg > .mp-era.v19 .ew{height:88px}
+html:is(.v21-fz2,.v21-fz3) #host .tg > .mp-era.v19 .en .nm{top:7px}
+html:is(.v21-fz2,.v21-fz3) #host .tg > .mp-era.v19 .yr{margin-top:3px!important;font-size:21px!important;color:#26221E!important}
+html:is(.v21-fz2,.v21-fz3) .v21-lb{top:56px}
+@media (max-width:1180px){html:is(.v21-fz2,.v21-fz3) #host .tg > .mp-era.v19 .en{font-size:15px!important}html:is(.v21-fz2,.v21-fz3) #host .tg > .mp-era.v19 .yr{font-size:18px!important;margin-top:5px!important}}
+html:is(.v21-fz2,.v21-fz3) #host .tg > .mp-era.v19 .en{flex-grow:1!important;font-size:15.5px!important}
+html:is(.v21-fz2,.v21-fz3) #host .tg > .mp-era.v19 .en .nm{top:8px}
+html:is(.v21-fz2,.v21-fz3) #host .tg > .mp-era.v19 .yr{font-size:19px!important;margin-top:5px!important}
+
+/* ═══ 22 décembre, 12 h (« propose mieux ») : ?fz=4 l'échelle de la carte (la frise dessinée comme l'échelle graphique d'une carte : cases pleines et vides alternées, années aux jointures)
+   · ?fz=5 la constellation · ?fz=6 le collier (v21.js place les lieux et trace le fil). ═══ */
+html.v21-fz4 #host .tg > .mp-era.v19 .ew::before{display:none!important}
+html.v21-fz4 #host .tg > .mp-era.v19 .en::before{top:29px;height:7px;border:1px solid #6B5E48!important;border-right-width:0!important;box-sizing:border-box}
+html.v21-fz4 #host .tg > .mp-era.v19 .en:last-of-type::before{border-right-width:1px!important}
+html.v21-fz4 #host .tg > .mp-era.v19 .en:nth-of-type(odd)::before{background:#BEA476!important}
+html.v21-fz4 #host .tg > .mp-era.v19 .en::after{top:39px;height:1px}
+html.v21-fz4 .v21-tks{top:38px}
+html.v21-fz4 .v21-t{background:rgba(38,34,30,.42)}
+html.v21-fz4 #host .tg > .mp-era.v19 .yr{margin-top:54px!important}
+html.v21-fz4 .v21-lb{top:86px}
+html.v21-fz4 #host .tg > .mp-era.v19 .ew{height:116px}
+html:is(.v21-fz5,.v21-fz6) #host .tg > .mp-era.v19 .ew::before,html:is(.v21-fz5,.v21-fz6) #host .tg > .mp-era.v19 .en::after{display:none!important}
+html:is(.v21-fz5,.v21-fz6) #host .tg > .mp-era.v19 .en::before{top:24px;height:44px;border-color:rgba(38,34,30,.16)!important}
+html:is(.v21-fz5,.v21-fz6) #host .tg > .mp-era.v19 .en:first-of-type::before{border-left-color:transparent!important}
+html:is(.v21-fz5,.v21-fz6) #host .tg > .mp-era.v19 .en:last-of-type::before{border-right-color:transparent!important}
+html:is(.v21-fz5,.v21-fz6) .v21-tks{top:26px;left:0;right:0;height:40px}
+html:is(.v21-fz5,.v21-fz6) .v21-fl{position:absolute;left:0;top:0;width:100%;height:40px;overflow:visible;pointer-events:none}
+html:is(.v21-fz5,.v21-fz6) .v21-fl polyline{fill:none;stroke:#B48E45;stroke-width:1}
+html.v21-fz5 .v21-fl polyline{stroke-dasharray:1 4;stroke-linecap:round;stroke-opacity:.75}
+html:is(.v21-fz5,.v21-fz6) .v21-t{width:5px;height:5px;border-radius:50%;margin-left:-2.5px;translate:0 -50%;background:#B48E45;transition:scale .25s,background .25s}
+html:is(.v21-fz5,.v21-fz6) .v21-t.hv,html:is(.v21-fz5,.v21-fz6) .v21-t.on{width:5px;height:5px;margin-left:-2.5px;scale:2.3;background:#A12C1C;box-shadow:0 0 0 2px rgba(161,44,28,.16);z-index:2}
+html:is(.v21-fz5,.v21-fz6) #host .tg > .mp-era.v19 .en .nm{top:0}
+html:is(.v21-fz5,.v21-fz6) #host .tg > .mp-era.v19 .yr{margin-top:76px!important}
+html:is(.v21-fz5,.v21-fz6) .v21-lb{top:108px}
+html:is(.v21-fz5,.v21-fz6) #host .tg > .mp-era.v19 .ew{height:138px}
+html.v21-fz5 .v21-fl{display:none}
+html.v21-fz5 #host .tg > .mp-era.v19 .ew::before{display:block!important;top:45px;background:linear-gradient(90deg,rgba(180,142,69,0),rgba(180,142,69,.5) 8%,rgba(180,142,69,.5) 92%,rgba(180,142,69,0))}

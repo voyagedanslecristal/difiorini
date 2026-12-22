@@ -35,7 +35,9 @@
     window.TAOA_PLI = mq.matches && pli ? pli : 0;
     var n = trouve(); if (!n) return;
     var ov = n.classList.contains('ov') && mq.matches && H.classList.contains('nv-une');
-    n.style.transform = ov && scrollY > 0 ? 'translate3d(0,' + (-Math.min(scrollY, pli || 28)) + 'px,0)' : '';
+    /* 22 décembre : le grand en-tête est vraiment posé sur la page (position absolue). Déplacé par un script, il prenait une image de retard :
+       le titre semblait descendre, puis sursautait. */
+    n.style.transform = ''; n.style.position = ov ? 'absolute' : '';
   }
   function tour() { f = 0; regle(); }
   function demande() { if (!f) f = requestAnimationFrame(tour); }

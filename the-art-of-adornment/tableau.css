@@ -110,3 +110,12 @@ html:is(.ec7,.ec8) .tbv .tb-fi .cb-tx{position:absolute}
 html:is(.ec7,.ec8) .tbv .tb-fi .cb-no{color:var(--ink)}
 html.ec7 .tbv .tb-fi h3{font-size:calc(56*var(--u))}
 }
+/* ───── en ligne (ec=8) : on entre au clic ; la croix devient « Ressortir du tableau », au pied ───── */
+html.ec8 .tbv .tb-pa::before{content:"←\00a0\00a0"}
+html.ec8 .tbv .tb-pa::after{content:none}
+html.ec8 .tbv .tb-en{font-size:calc(14*var(--tu));transition:letter-spacing .4s}
+html.ec8 .tbv .tb-en:hover{letter-spacing:.24em}
+@media (min-width:761px){html.ec8 .tbv .cb-x{display:none}}
+@media (max-width:760px){html.tb.ec5 .tbv .tb-pa{display:none}html.tb.ec5 .tbv .tb-en{font-size:11px}}
+@media (max-width:760px){html.tb .nv.nv.nv .vtb.tbv{padding:0!important}}
+@media (max-width:760px){html.tb.ec5 .tbv .tb-en{white-space:nowrap}html.tb.ec5 .tbv .tb-e1{display:none}html.tb.ec5 .tbv .tb-bas{justify-content:flex-end}}
