@@ -223,3 +223,56 @@ html.sl-f3 .sl-r .sl-g text{fill:var(--ink)}html.sl-f3 .sl-r .sl-g .n2 text{fill
   .sl-app{display:block;height:auto;position:static;border:0}.sl-c{overflow:visible;padding:0}
 }
 @media (prefers-reduced-motion:reduce){.sl *{animation:none!important;transition:none!important}}
+
+/* ----- l’en-tête de catalogue (essais ?et=1 à 3, 22 décembre 2026) ----- */
+html.sl-et header.tt,html.sl-et .sl-hd{display:none}
+:where(.sl-eh) button{all:unset;cursor:pointer}html.sl-et .sl-c .sl-br{display:none}html.sl-et .sl-c .sl-id{margin-top:0}
+.sl-ub{display:flex;align-items:center;gap:28px;height:38px;padding:0 24px;background:var(--ink);color:var(--pa);font:400 9.5px/1 var(--o);letter-spacing:.2em;text-transform:uppercase}
+.sl-ub a{text-decoration:none;color:inherit}
+.sl-ub nav{display:flex;gap:24px;flex:1}
+.sl-ub nav a{opacity:.7;padding:14px 0 12px;border-bottom:2px solid transparent;transition:opacity .2s}.sl-ub nav a:hover{opacity:1}
+.sl-ub nav a.on{opacity:1;border-color:var(--tan)}
+.sl-wm{font:400 15px/1 var(--cd);letter-spacing:.22em;white-space:nowrap}
+.sl-ut{display:flex;gap:22px;white-space:nowrap}.sl-ut button{opacity:.8;transition:opacity .2s}.sl-ut button:hover{opacity:1;color:var(--tan)}
+.sl-ut b{font-weight:400;letter-spacing:0;border:.5px solid currentColor;border-radius:9px;padding:1px 6px;margin-left:4px}
+.sl-ul{background:transparent;color:var(--dk);border-bottom:.5px solid var(--ln)}.sl-ul nav a.on{color:var(--ink);border-color:var(--red)}.sl-ul .sl-ut button:hover{color:var(--red)}
+.sl-mh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:0 48px;padding:26px 24px 24px;border-bottom:1px solid var(--ink)}
+.sl-mt h2{font:400 44px/1 var(--cd);margin-top:8px;white-space:nowrap}.sl-mt h2 i{font-family:var(--g);font-style:italic;color:var(--or)}
+.sl-mc{font:400 9.5px/1.9 var(--o);letter-spacing:.16em;text-transform:uppercase;color:var(--dk);text-align:right;white-space:nowrap}.sl-mc b{font-weight:400;color:var(--ink)}
+/* le champ */
+.sl-hq{display:flex;align-items:stretch;border:1px solid var(--ink);background:var(--pp);height:52px;max-width:760px;margin:0 auto;transition:box-shadow .25s}
+.sl-hq:focus-within{box-shadow:0 0 0 3px var(--mk)}
+.sl-hb{flex:1;display:flex;align-items:center;min-width:0}
+.sl-hb .sl-q{flex:1;margin:0;padding:0 14px 0 16px;border:0;height:100%}
+.sl-hb .sl-q input{font-size:19px}.sl-hb .sl-q kbd{display:none}
+.sl-hb .sl-sc{padding:0 16px;gap:14px;border-left:.5px solid var(--ln);height:60%;align-items:center}
+.sl-go{padding:0 24px;background:var(--ink);color:var(--pa);font:400 10px/50px var(--o);letter-spacing:.22em;text-transform:uppercase;transition:background .2s}.sl-go:hover{background:var(--red)}
+.sl-ml{display:flex;justify-content:center;gap:26px;margin-top:11px;font:400 9.5px/1 var(--o);letter-spacing:.18em;text-transform:uppercase;color:var(--dk)}
+.sl-ml button{padding-bottom:3px;border-bottom:.5px solid var(--h)}.sl-ml button:hover{color:var(--red);border-color:var(--red)}
+/* la barre de consultation */
+html.sl-et .sl-tb{background:var(--pp);color:var(--dk);border-bottom:1px solid var(--ink);gap:18px}
+html.sl-et .sl-az button:hover{color:var(--red);border-color:var(--red)}html.sl-et .sl-az button{color:var(--ink)}
+.sl-fa{display:flex;white-space:nowrap;min-width:0;flex:0 1 auto}
+.sl-fa>*{text-decoration:none;color:inherit}.sl-fa>*+*::before{content:'›';margin:0 9px;color:var(--or)}
+.sl-fa a:hover{color:var(--red)}.sl-fa b{font-weight:400;color:var(--ink)}
+.sl-pg{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.sl-pg button{width:26px;height:26px;text-align:center;border:.5px solid var(--h);font:400 17px/24px var(--g);letter-spacing:0;color:var(--ink);transition:background .2s,color .2s}.sl-pg button:hover{background:var(--ink);color:var(--pa)}
+/* 2, le portail : monogramme, titre institutionnel, onglets des domaines */
+html.sl-et2 .sl-mh{grid-template-columns:auto auto minmax(0,1fr);gap:0 26px;padding:30px 24px 26px;border-bottom:0}
+.sl-mg{width:86px;height:86px;background:var(--ink);color:var(--tan);display:flex;align-items:center;justify-content:center;text-decoration:none;position:relative}
+.sl-mg::after{content:'';position:absolute;inset:5px;border:.5px solid var(--tan);opacity:.7}.sl-mg span{font:italic 400 58px/1 var(--g);margin-top:-6px}
+html.sl-et2 .sl-mt h2{font:400 25px/1.22 var(--o);letter-spacing:.2em;text-transform:uppercase;margin:0}
+.sl-mi{font:italic 400 16.5px/1.3 var(--g);color:var(--dk);margin-top:9px;max-width:38ch}
+html.sl-et2 .sl-ms{justify-self:end;width:min(100%,760px)}html.sl-et2 .sl-hq{margin:0;max-width:none}html.sl-et2 .sl-mc{margin-top:10px}
+.sl-dt{display:flex;gap:0;padding:0 24px;border-top:.5px solid var(--ln);border-bottom:1px solid var(--ink);overflow-x:auto;scrollbar-width:none}
+.sl-dt button{padding:15px 22px 13px;font:400 10px/1 var(--o);letter-spacing:.2em;text-transform:uppercase;color:var(--dk);border-bottom:3px solid transparent;border-right:.5px solid var(--ln);white-space:nowrap;transition:color .2s,background .2s}
+.sl-dt button:first-child{border-left:.5px solid var(--ln)}
+.sl-dt button span{letter-spacing:.04em;margin-left:9px;opacity:.7}
+.sl-dt button:hover{color:var(--ink);background:var(--hv)}.sl-dt button.on{color:var(--ink);border-bottom-color:var(--red);background:var(--pp)}
+/* 3, le bandeau : tout sur une ligne sombre */
+.sl-ug{height:76px;gap:36px}
+.sl-ug .sl-wm{font:400 25px/1 var(--cd);letter-spacing:.01em;text-transform:none}.sl-ug .sl-wm small{display:block;font:400 9px/1 var(--o);letter-spacing:.26em;text-transform:uppercase;color:var(--tan);margin-bottom:8px}
+.sl-ug .sl-hq{flex:1;height:46px;border-color:var(--tan);background:var(--pa);color:var(--ink);margin:0;max-width:none}.sl-ug .sl-go{background:var(--tan);color:var(--ink);line-height:44px}.sl-ug .sl-go:hover{background:var(--pa)}
+.sl-ug .sl-hb .sl-q,.sl-ug .sl-sc button{letter-spacing:.16em}.sl-ug .sl-hb .sl-q input{letter-spacing:0;text-transform:none}
+@media (max-width:1100px){.sl-ub nav,.sl-mc,.sl-ml,.sl-fa{display:none}.sl-mh{grid-template-columns:1fr!important;gap:16px}.sl-hb .sl-sc{display:none}.sl-pg{margin-left:auto}.sl-mt h2{white-space:normal}html.sl-et2 .sl-ms{justify-self:stretch;width:auto}.sl-ug{height:auto;flex-wrap:wrap;padding:14px 20px;gap:14px}.sl-ug .sl-hq{flex-basis:100%;order:3}.sl-ut button[data-a=citer]{display:none}}
+@media print{.sl-eh{display:none!important}}
