@@ -1,0 +1,100 @@
+/* Le pied de page détaché (pied.js), propositions ?pp=1 à 4. Rien sans le paramètre. */
+html.pp-on.nv-une #host .nv-pied,html.pp-on.nv-une #host .pv-ft,html.pp-on.nv-une #host .cr,html.pp-on.nv-une #host .pv-bl{display:none!important}
+.pp[hidden],html:not(.nv-une) .pp{display:none!important}
+.pp{--p:1;--w:min(1480px,100vw - 150px);--c:#F1E7D3;--c2:rgba(241,231,211,.78);position:relative;z-index:2;overflow:hidden;color:var(--c);font-family:'EB Garamond','Noto Serif SC',serif;isolation:isolate}
+/* la page est une feuille posée au-dessus : une ombre douce, sans trait */
+.pp::before{content:"";position:absolute;inset:0 0 auto;height:46px;z-index:5;pointer-events:none;background:linear-gradient(rgba(20,12,4,.34),rgba(20,12,4,.13) 34%,rgba(20,12,4,.03) 72%,transparent)}
+.pp-t,.pp-n,.pp-b{width:var(--w);margin:0 auto;position:relative}
+.pp svg{display:block;fill:currentColor;overflow:visible}
+.pp-h{display:flex;justify-content:space-between;align-items:flex-end}
+.pp-ms{width:15.3%}
+.pp-tag{font:italic 400 clamp(17px,1.36vw,23px)/1.1 'EB Garamond','Noto Serif SC',serif}
+.pp-w{width:100%}
+.pp-n{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:0 48px}
+.pp h2{font:400 11.5px/1.2 Outfit,'Noto Serif SC',sans-serif;letter-spacing:.2em;text-transform:uppercase;margin:0 0 15px;color:var(--c)}
+.pp ul{list-style:none}
+.pp li{font-size:20px;line-height:1.5}
+.pp a{color:var(--c);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .45s cubic-bezier(.2,.7,.2,1)}
+.pp a:hover,.pp a:focus-visible{background-size:100% 1px}
+.pp a:focus-visible{outline:1px solid currentColor;outline-offset:4px}
+.pp-ru ul{columns:2;column-gap:32px}
+.pp-b{display:grid;grid-template-columns:1fr minmax(0,820px) 1fr;gap:32px;align-items:end;padding:34px 0 30px;color:var(--c2)}
+.pp-b>span{font:400 11px/1.3 Outfit,'Noto Serif SC',sans-serif;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.pp-b p{font:italic 400 15px/1.4 'EB Garamond','Noto Serif SC',serif;text-align:center}
+.pp-b p i{font-style:normal}.pp-pa{text-align:right}
+
+/* 1. le couchant */
+.pp-1{background:#5B5A45}
+.pp-mer{position:absolute;max-width:none;z-index:-1}
+.pp-1 .pp-t{color:#1D1712;padding-top:min(39vh,430px)}
+.pp-1 .pp-h{padding-bottom:26px}
+.pp-1 .pp-m{overflow:hidden}
+.pp-1 .pp-mi{transform:translateY(calc((1 - var(--p))*102%))}
+.pp-1 .pp-n{padding-top:44px}
+.pp-1::after{content:"";position:absolute;inset:auto 0 0;height:150px;z-index:-1;background:linear-gradient(transparent,rgba(48,46,32,.62))}
+.pp-1 a,.pp-1 h2,.pp-1 .pp-b{color:#FBF3E2}
+
+/* 2. Madame X */
+.pp-2{background:#8C2216}
+.pp-2 .pp-t{--f:min(800px,max(600px,82vh),56vw);height:var(--f);margin-top:46px}
+.pp-2 .pp-x{position:absolute;height:100%;width:auto;left:50%;top:0;margin-left:calc(var(--f)*-.2417);z-index:2}
+.pp-2 .pp-h{position:absolute;left:0;right:0;bottom:calc(48% + 24px)}
+.pp-2 .pp-m{position:absolute;left:0;right:0;top:52%;transform:translateX(calc((1 - var(--p))*16%))}
+.pp-2 .pp-n{position:absolute;left:0;right:0;bottom:92px;z-index:3;grid-template-columns:1.25fr .95fr 330px 1fr .7fr;gap:0 24px}
+.pp-2 .pp-re{grid-column:4}.pp-2 .pp-ru ul{columns:1}.pp-2 .pp-ed{grid-column:5}
+.pp-2 .pp-ru li{line-height:1.36}
+.pp-2 .pp-b{position:relative;z-index:3;padding-top:22px}
+
+.pp-2 .pp-t::after{content:"";position:absolute;left:50%;bottom:-1.5%;width:calc(var(--f)*.52);height:calc(var(--f)*.07);margin-left:calc(var(--f)*-.2);background:radial-gradient(closest-side,rgba(38,4,0,.55),transparent);z-index:1}
+/* le N repasse devant la robe : le mot reste entier, la figure est prise entre les lettres */
+.pp-2 .pp-av{z-index:3;clip-path:inset(-2% 43.4% -2% 44.6%)}
+
+@media (min-width:761px) and (max-height:820px){.pp-2 .pp-n{bottom:78px}.pp-2 .pp-ru li{font-size:18px;line-height:1.3}.pp-2 h2{margin-bottom:10px}.pp-2 .pp-b{padding-bottom:22px}}
+@media (min-width:761px) and (max-width:1100px){.pp-2 .pp-n{position:relative;bottom:auto;padding-top:30px;grid-template-columns:repeat(4,1fr)}.pp-2 .pp-re,.pp-2 .pp-ed{grid-column:auto}.pp-n{gap:0 24px}.pp-ru ul{columns:1}}
+
+/* 3. le lapis */
+.pp-3{background:#14265A}
+.pp-3 .pp-t{padding-top:96px;height:calc(var(--w)*.46 + 40px)}
+.pp-3 .pp-h{padding-bottom:26px}
+.pp-3 .pp-col{position:absolute;width:46%;height:auto;left:27%;top:calc(96px + var(--w)*.035);transform:translateY(calc((1 - var(--p))*-26%));filter:drop-shadow(0 16px 16px rgba(4,8,28,.5));z-index:2}
+.pp-3 .pp-n{padding-top:0}
+
+/* 4. la plume */
+.pp-4{background:#0B4034}
+.pp-4 .pp-t{display:flex;flex-direction:column;padding-top:84px}
+.pp-4 .pp-h{padding-bottom:26px}
+.pp-4 .pp-n{padding-top:64px;grid-template-columns:2.5fr 1fr .8fr .72fr;min-height:470px}
+.pp-4 .pp-ru h2{display:none}.pp-4 .pp-ru ul{columns:1}
+.pp-4 .pp-ru li{font:400 clamp(40px,4.3vw,72px)/1.12 'Libre Caslon Display','EB Garamond','Noto Serif SC',serif}
+.pp-4 .pp-ru li:last-child{font:400 20px/1.5 'EB Garamond','Noto Serif SC',serif;margin-top:14px}
+.pp-4 .pp-pa{position:relative}
+.pp-4 .pp-pl{position:absolute;width:auto;height:400px;right:112px;bottom:2px;transform-origin:88% 100%;transform:rotate(calc(-34deg - (1 - var(--p))*30deg));filter:drop-shadow(0 14px 14px rgba(0,18,12,.5))}
+
+@media (max-width:760px){
+  .pp{--w:calc(100vw - 48px)}
+  .pp-ms{width:27%}
+  .pp-h{flex-direction:column;align-items:flex-start;gap:0}
+  .pp-tag{order:3;font-size:17px;display:none}
+  .pp-n,.pp-4 .pp-n{grid-template-columns:1fr 1fr;gap:26px 24px;min-height:0}
+  .pp li{font-size:19px;line-height:1.55}.pp h2{margin-bottom:9px}
+  .pp-ru{grid-column:1/3}.pp-ru ul{columns:2;column-gap:24px}
+  .pp-ed{grid-column:1/3}.pp-ed ul{display:flex;gap:20px}.pp-4 .pp-ed{grid-column:auto}.pp-4 .pp-ed ul{display:block}
+  .pp-b{grid-template-columns:1fr 1fr;gap:18px;padding:30px 0 26px}
+  .pp-b p{grid-column:1/3;grid-row:1;text-align:left}
+  .pp-b>span{font-size:10px;letter-spacing:.12em}
+  .pp-1 .pp-t{padding-top:330px}.pp-1 .pp-h{padding-bottom:14px}.pp-1 .pp-n{padding-top:34px}
+  .pp-2 .pp-t{--f:580px;margin-top:34px}
+  .pp-2 .pp-x{left:66%}.pp-2 .pp-t::after{left:66%}.pp-2 .pp-av{clip-path:none}
+  .pp-2 .pp-h{bottom:calc(48% + 14px)}
+  .pp-2 .pp-n{position:relative;bottom:auto;grid-template-columns:1fr 1fr;gap:26px 24px;padding-top:34px}
+  .pp-2 .pp-re{grid-column:auto}.pp-2 .pp-ed{grid-column:1/3}.pp-2 .pp-ru ul{columns:2}.pp-2 .pp-ru li{line-height:1.55}
+  .pp-3 .pp-t{padding-top:52px;height:auto;padding-bottom:calc(var(--w)*.64)}
+  .pp-3 .pp-h{padding-bottom:12px}
+  .pp-3 .pp-col{width:88%;left:6%;top:calc(52px + var(--w)*.09)}
+  .pp-4 .pp-t{padding-top:52px}.pp-4 .pp-h{padding-bottom:12px}.pp-4 .pp-n{padding-top:38px}
+  .pp-4 .pp-ru{grid-column:1/3}
+  .pp-4 .pp-ru li{font-size:43px}
+  .pp-4 .pp-ed{padding-bottom:0}
+  .pp-4 .pp-pl{height:250px;right:92px;transform:rotate(calc(14deg + (1 - var(--p))*24deg))}
+  .pp-4 .pp-b p{padding-right:150px}
+}
