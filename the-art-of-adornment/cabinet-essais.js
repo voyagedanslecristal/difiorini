@@ -78,12 +78,14 @@
   };
   function partieTableau(B) {
     var v = document.createElement('div'), p = UI4P[B.L], U = {}, b = {}; v.className = 'bk vtb';
+    if (window.TB_MONTE) { B.v.before(v); if (window.TB_MONTE(v, B)) return; v.className = 'bk vtb'; }                       /* ?tb=1, 2, 3 : le tableau en relief (tableau.js) */
     v.innerHTML = '<div class="st"><h2 class="mj" aria-label="' + B.esc(p.l) + '">' + p.w.toUpperCase().split('').map(function (c) { return '<i>' + c + '</i>'; }).join('') + '</h2></div><div class="cb-wr"></div>';
     B.v.before(v); Object.keys(B).forEach(function (k) { b[k] = B[k]; }); b.v = v; b.wr = B.q1('.cb-wr', v);
     b.kz = function () { return v.getBoundingClientRect().width / v.offsetWidth || 1; };
     Object.keys(UI4[B.L]).forEach(function (k) { U[k] = p[k] || UI4[B.L][k]; }); tableau(b, U);
   }
 
+  window.CT_DATA = { T: T, POSE: POSE };
   function tableau(B, U) {
     var v = B.v, q1 = B.q1, $ = B.$, esc = B.esc, nb = B.nb, ty = B.ty, L = B.L, u = {}, N = T.length;
     U = U || UI4[L]; Object.keys(U).forEach(function (k) { u[k] = ty(U[k]); if (L === 'fr') u[k] = nb(u[k]); });
