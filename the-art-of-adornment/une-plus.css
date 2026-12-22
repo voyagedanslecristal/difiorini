@@ -479,3 +479,14 @@ html.up-mnj nav.tb:not(.tj-une) .tj-bg img{--mt:linear-gradient(180deg,transpare
 .nv.nv .sx-fin .sx-a .sj{height:36vw;width:46vw}
 .nv.nv .sx-fin .sx-J{gap:22vw}
 }
+
+/* ───────── Sélection : le mot au centre de sa phrase, comme la devise autour de l'esperluette du logo (choix de Laura-Rachel, 22 décembre au soir) ───────── */
+.nv.nv.nv .sx-fin .up-hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:calc(30*var(--u));position:relative;border:0;padding:0;margin:calc(-14*var(--u)) 0 calc(8*var(--u))}
+.nv.nv.nv .sx-fin .up-nm{font:400 calc(64*var(--u))/1 var(--cd);text-transform:uppercase;letter-spacing:.05em;margin-right:-.05em;white-space:nowrap;color:var(--mo)}
+.nv.nv.nv .sx-fin .up-ss{font:400 11px/1.5 var(--o);letter-spacing:.24em;text-transform:uppercase;white-space:nowrap;color:var(--dk)}
+.nv.nv.nv .sx-fin .up-ss:first-child{text-align:right}
+@media (max-width:760px){
+.nv.nv.nv .sx-fin .up-hd{gap:17px;margin:-8px 0 5px}
+.nv.nv.nv .sx-fin .up-nm{font-size:31px}
+.nv.nv.nv .sx-fin .up-ss{font-size:9px;letter-spacing:.14em;white-space:normal;text-wrap:balance}
+}

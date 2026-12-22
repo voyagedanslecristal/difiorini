@@ -15,8 +15,8 @@
   var DEC = window.__DECORS || {}, FONDS = window.__FONDS || [];
   var CAM = [.5, .37], K = 1.05;                           // l'horizon et la hauteur de l'œil (parts de la hauteur de scène) ; K : la distance d'une œuvre arrivée devant nous
   var LARG = 2.8;                                          // l'écart des pièces à l'axe, en largeurs de scène : plus il est grand, plus elles sont lointaines, immenses et lentes
-  var DV = 10;                                              // version des images des pièces
-  window.ZPAY = { cam: CAM, on: 0 };                       // temps.js : même caméra, œuvres posées au sol, ni poussière ni voile de pierre
+  var DV = 13;                                              // version des images des pièces
+  window.ZPAY = { cam: CAM, on: 0, sol: /[?&]plaques=1/.test(Q) ? 0 : 1 };                       // temps.js : même caméra, œuvres posées au sol, ni poussière ni voile de pierre
   window.ZLAT = .5;
   function cla(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
   function sm2(x) { x = cla(x); return x * x * (3 - 2 * x); }
@@ -35,6 +35,11 @@
     /* sans WebGL : un ciel et une terre en dégradé, à la même ligne d'horizon */
     '.zst.zdc6::before{background:linear-gradient(180deg,#D3D9DE 0,#DEE1E0 22%,#E8E6DF 40%,#EFEADF 50%,var(--sol1,#E2D6BE) 56%,var(--sol2,#CDBD9C) 100%)!important}' +
     '.zst.zdc6 .zel{opacity:.45}' +
+    /* l'invitation du bas : encre et halo de lin sur le sol peint ; sur un téléphone, une petite plaque de verre de lin, lisible même devant la roche */
+    'html .zst.zdc6 .zhi{color:#3A322A;text-shadow:0 0 10px rgba(247,243,235,.9),0 0 26px rgba(247,243,235,.7)}' +
+    '@media (max-width:760px){html .zst.zdc6 .zhi{left:28px;right:28px;transform:none;width:fit-content;max-width:330px;margin:0 auto;box-sizing:border-box;padding:11px 20px 12px;border-radius:18px;color:#2A241E;text-shadow:none;text-wrap:balance;line-height:1.34;' +
+    'background:linear-gradient(160deg,rgba(251,248,242,.9),rgba(246,242,234,.8) 50%,rgba(251,248,242,.86));-webkit-backdrop-filter:blur(14px) saturate(1.05);backdrop-filter:blur(14px) saturate(1.05);box-shadow:0 0 0 .5px rgba(60,48,36,.14),0 12px 30px -18px rgba(70,54,36,.45)}}' +
+    '@media (max-width:760px) and (hover:none){html .zst.zdc6 .zhi{max-width:252px}}' +
     /* la plaque de verre du bas reste claire quel que soit le paysage derrière elle */
     '.zst.zdc6 .zdock{background:linear-gradient(160deg,rgba(251,248,242,.86),rgba(246,242,234,.74) 50%,rgba(251,248,242,.82))!important;-webkit-backdrop-filter:blur(16px) saturate(1.05)!important;backdrop-filter:blur(16px) saturate(1.05)!important}' +
     /* les textes du haut, à gauche et à droite, gardent leur encre et un halo de lin : lisibles sur n'importe quelle pièce */
@@ -128,7 +133,7 @@
     glok = 1; S.classList.add('zpay'); window.ZPAY.on = 1;
   }
   var NUL = { f: null, a: 2, vh: .8, w: 1, cx: 0, fl: 0, ft: 0, fb: .05, v: .2, vb: .5, ciel: [214, 219, 222], brume: [240, 236, 226], sol: [[226, 216, 196], [205, 190, 160]] };
-  function fd(k) { var f = FONDS[k] || NUL; if (f.f && !TX[f.f] && gl) TX[f.f] = tex('d/' + f.f + '.webp?v=4', 0); return f; }
+  function fd(k) { var f = FONDS[k] || NUL; if (f.f && !TX[f.f] && gl) TX[f.f] = tex('d/' + f.f + '.webp?v=5', 0); return f; }
   function v3(u, c) { gl.uniform3f(u, c[0] / 255, c[1] / 255, c[2] / 255); }
   function pose(f, sfx, W, H, D, zoom) {                    // une toile : sa taille à l'écran, sa ligne d'horizon, ses fondus
     var wb = f.w * Math.max(W, H * 1.25) * zoom, hb = wb / f.a;
@@ -255,18 +260,19 @@
         q.Hp = q.hw * H * s; q.Wp = q.Hp * o.w / o.h;
         var xa = VX + c.c * u * W; q.X0 = c.c < 0 ? xa + q.an * q.Wp - q.Wp : xa - q.an * q.Wp;
         q.Y0 = VY + CH * (c.g || 1) * s + (c.e || 0) * q.Hp - q.Hp;   // g : une pièce de premier plan a son pied plus bas que l'écran
+        if (c.g && c.h) q.Y0 = Math.min(q.Y0, -c.h * q.Hp);   // un premier plan garde toujours son haut au-dessus de l'écran : il n'a pas à paraître en transparence
         a = sm2((u / q.ua - .3) / .25);                    // elle sort de l'air du lointain
         var bi = c.c < 0 ? VX - (q.X0 + q.Wp * (1 - (o.m || 0))) : q.X0 + q.Wp * (o.m || 0) - VX;   // son bord intérieur (celui de ce qu'on en voit), compté depuis l'axe
         if (c.bi !== 0) a *= sm2((bi / W - .15) / .07);     // le milieu reste libre : une pièce ne paraît qu'une fois rangée sur son côté (bi : 0 pour un premier plan déjà en place)
         a *= sm2((z - (q.z0 - 2.3)) / 1.5) * (1 - sm2((z - (q.z1 - 3.2)) / 1.6));   // rien d'une époque avant son seuil, rien après : le passage se fait dans la brume
         if (c.k) a *= sm2(((c.c < 0 ? -q.X0 : q.X0 + q.Wp - W) - .01 * q.Wp) / (.05 * q.Wp));    // un côté de feuille fondu reste hors de l'écran : la pièce ne paraît qu'une fois ce côté sorti
-        if (c.h) a *= sm2((-(q.Y0 + c.h * q.Hp)) / (.04 * H));                       // une voûte, un haut coupé restent au-dessus de l'écran
+        if (c.h && !c.g) a *= sm2((-(q.Y0 + c.h * q.Hp)) / (.04 * H));               // une voûte, un haut coupé restent au-dessus de l'écran
         show = a > .004 && q.X0 < W && q.X0 + q.Wp > 0 && q.Y0 < H;
       }
       if (!show) { if (q.on) { q.el.style.visibility = 'hidden'; q.on = 0; } return; }
       if (!q.el) make(q);
       vu = 1;
-      q.hz = c.g ? 0 : .7 * (1 - sm2((u / q.ua - .62) / .6));   // elle sort de l'air : pâle et sans contraste quand elle paraît, elle prend ses couleurs en venant ; son contour reste net
+      q.hz = c.g ? .6 * (1 - sm2((z - (q.z0 - 2.3)) / 3.4)) : .7 * (1 - sm2((u / q.ua - .62) / .6));   // elle sort de l'air : pâle et sans contraste quand elle paraît, elle prend ses couleurs en venant ; son contour reste net (un premier plan sort de la brume du seuil de son époque)
       q.el.style.transform = 'translate3d(' + q.X0.toFixed(2) + 'px,' + q.Y0.toFixed(2) + 'px,0) scale(' + (q.Hp / q.lh).toFixed(5) + ')';
       q.el.style.zIndex = c.g ? 860 : Math.max(1, Math.min(860, 500 - Math.round((q.zp - z) * 30)));   // la même échelle que les œuvres : ce qui est plus près passe devant ; un premier plan (g) passe devant tout
       if (Math.abs(q.hz - q.hh) > .006) {
