@@ -43,19 +43,17 @@
   .nv .bz-ca{display:block;width:86%;text-align:center;font-size:8.5px;white-space:normal}.nv .bz-ca p{max-width:none}.nv .bz-ca p+p{text-align:center;margin-top:4px}
 }
 
-/* parmi les calques de la page (parties.css) : la paroi est sa propre matière, d'un bord à l'autre. Pas de feuille de vélin derrière elle, et elle ne se « dépose » pas (la scène se mesure à chaque image). */
+/* parmi les calques de la page (parties.css) : la paroi est sa propre matière, d'un bord à l'autre, et elle ne se « dépose » pas (la scène se mesure à chaque image). */
 /* 22 décembre (Laura-Rachel) : « à quoi sert la parure doit être sur un calque volant » : la feuille de parties.js se voit de nouveau */
 html.gpl .nv.bz-nv{margin-bottom:76px!important}
 html.gpl .nv.bz-nv:not(.bz-cq){transform:none!important;translate:none!important;opacity:1!important}
 
 /* ───────── à l'essai (?fl=) : le calque posé et la lueur de la flamme (ses demandes du 22 décembre 2026) ─────────
-   Le bloc est un ajout de la page : il a donc sa feuille de calque posée, dans les marges, la feuille claire de l'atlas et de la frise (parties.css), et il se dépose avec elle.
+   Le bloc tient dans sa feuille de calque posée, la feuille claire de l'atlas et de la frise (parties.js lui donne gp-cl), et il se dépose avec elle.
    Le texte est beige et passe à l'encre au survol ; sans souris, quand le bloc tient le milieu de l'écran (.mid), comme les titres de rubrique. */
-html.gp-cq7 .nv.bz-cq > .gp-fe.gp-sec{background:linear-gradient(178deg,rgba(244,237,223,.9),rgba(241,233,217,.9))}
 /* la feuille dépasse le bloc de 36 px en haut et en bas : un peu de page sous son bord, avant la partie suivante, et moins de vide sous les légendes */
 html.gpl .nv.bz-nv.bz-cq{margin-bottom:64px!important}
 html.gpl .nv.nv.bz-cq .phr.bz-on{padding-bottom:calc(12*var(--u))!important}
-html.gp-cq7 .nv.bz-cq > .gp-fe.gp-sec::before{opacity:.28}
 .nv .bz-lu .bz-g{color:rgb(208,187,150)}
 .nv .bz-lu .bz-q{color:#B39B72;transition:color .7s}
 .nv .bz-lu .bz-ca,.nv .bz-lu .bz-ca b{color:#A8946F;transition:color .7s}

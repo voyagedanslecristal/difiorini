@@ -12,15 +12,20 @@
 
    Ce qu'elle a refusé en chemin, à ne pas reproposer : la grotte noire et les très gros plans de coquillages ; les coquillages sur le lin avec un pigment dessiné par le programme
    (halos, nuages, voûtes d'ocre), à toutes les tailles ; le texte en réserve dans l'ocre (« kitsch ») ; toute écriture à la main ; les petites capitales espacées à l'encre,
-   le grand italique noir, la phrase en grand titre noir. Ces mises en scène (?bz=…, ?ti=…) ont été retirées du code le 21 décembre 2026 ; l'histoire du dépôt les garde. */
+   le grand italique noir, la phrase en grand titre noir. Ces mises en scène (?bz=…, ?ti=…) ont été retirées du code le 21 décembre 2026 ; l'histoire du dépôt les garde.
+
+   22 décembre 2026 : le bloc est un ajout de la page, il a donc son calque volant (la feuille claire que pose parties.js, comme pour l'atlas).
+   À l'essai, tant qu'elle n'a pas dit oui (?fl=1, faisceau large ; ?fl=2, faisceau serré) : ses demandes du même jour. La scène tient dans sa feuille ; la paroi n'est éclairée
+   que par une flamme, qui longe le collier quand on défile et n'atteint qu'une partie des mains (ce qu'elle n'éclaire pas pâlit en filigrane, rien ne fonce) ; la roche prend
+   son relief sous cette lumière rasante, et on le devine dans le papier autour ; le texte est beige et passe à l'encre au survol. Sans le paramètre, rien ne change. */
 (function () {
   'use strict';
   var B = window.TAOA; if (!B || !B.host || !window.MutationObserver) return;
   /* HB : hauteur de la bande de paroi dans paroi.webp, large de 3840 */
   var HB = 2000;
   var host = B.host, calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  /* à l'essai (sa demande du 22 décembre 2026), ?fl=1 à 3 : le bloc est un calque posé, comme l'atlas, et la paroi n'est éclairée que par une flamme qui la longe quand on défile (voir « la lueur ») */
-  var FL = (location.search.match(/[?&]fl=([1-9])/) || [])[1] || '', souris = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  /* FL : l'essai de la flamme (?fl=1 ou 2, voir « la lueur ») ; souris : un pointeur qui survole (sinon le texte passe à l'encre quand le bloc tient le milieu de l'écran) */
+  var FL = (location.search.match(/[?&]fl=([12])/) || [])[1] || '', souris = matchMedia('(hover: hover) and (pointer: fine)').matches;
   /* les deux légendes : les coquillages (lieu, âge, crédit) et la paroi (lieu, âge, crédit) */
   var TX = {
     fr: { coq: 'Les coquillages', lieu: 'Grotte de Bizmoune, Essaouira', an: 'il y a 142 000 ans', crc: 'photographies A. Bouzouggar, INSAP · Sehasseh et al., Science Advances, 2021 · CC BY-NC', mur: 'La paroi · mains soufflées à l’ocre, Cueva de las Manos, Patagonie, dès 7300 av. J.-C.', crm: 'photographie Pablo A. Gimenez, 2012 (détail retravaillé) · Wikimedia Commons · CC BY-SA 2.0' },
@@ -253,11 +258,10 @@
   function deMain(c) {
     var G = null, cn = q1('.bz-pm', c.w), mur = q1('.bz-mur', c.w), h2 = q1('.bz-t', c.w), qu = q1('.bz-q', c.w), bas = q1('.bz-bas', c.w), ca = q1('.bz-ca', c.w), der = -1, mi = null, im = new Image(), pret = 0, DUR = 7.2;
     var g1 = null, g2 = null, L1 = [], L2 = [], vu1 = -9, vu2 = -9;
-    /* la lueur : le nuanceur, s'il y a WebGL2 ; sinon la paroi est peinte en 2D comme avant. RG : ses réglages (BZ_L les remplace, pour les essais) ; lv : l'image déjà peinte */
-    var RG = { rl: [1, 1.6, 2.4], gh: .3, kr: 1, kp: .5, gl: .16, R: .19, ry: .82, fz: .5 }, LU = FL && !window.BZ_2D ? lueur() : null, gf = q1('#bz-gf', c.w), sale = 1, lv = null, k0;
-    /* ?fl=2 : le faisceau serré, qui n'éclaire que deux ou trois mains à la fois */
-    if (FL === '2') RG.R = .135;
-    if (window.BZ_L) for (k0 in window.BZ_L) RG[k0] = window.BZ_L[k0];
+    /* la lueur : le nuanceur, s'il y a WebGL2 ; sinon la paroi est peinte en 2D, tout entière éclairée. lv : la dernière image peinte.
+       RG, ses réglages : rl, le poids des trois échelles du relief ; gh, ce qu'il reste des mains hors du faisceau ; kr, le relief sur la roche ; kp, le relief deviné dans le papier ;
+       gl, la lueur chaude sur le papier ; R, le rayon du faisceau en part de la largeur (?fl=2 : serré, deux ou trois mains à la fois) ; ry, son aplatissement ; fz, la hauteur de la flamme devant la paroi */
+    var RG = { rl: [1, 1.6, 2.4], gh: .3, kr: 1, kp: .5, gl: .16, R: FL === '2' ? .135 : .19, ry: .82, fz: .5 }, LU = FL ? lueur() : null, gf = q1('#bz-gf', c.w), sale = 1, lv = null;
     var NS = 'http://www.w3.org/2000/svg', om = document.createElementNS(NS, 'path'), nd = document.createElementNS(NS, 'path'); om.setAttribute('class', 'bz-om'); nd.setAttribute('class', 'bz-nd'); c.th.parentNode.insertBefore(om, c.th); c.th.parentNode.appendChild(nd);
     if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('400 80px "Libre Caslon Display"'), document.fonts.load('italic 400 80px "EB Garamond"'), document.fonts.load('500 12px Outfit')]).then(function () { c.W = 0; }, function () {});
     im.decoding = 'async'; im.onload = function () { pret = 1; der = -1; if (LU) { LU.photo(im, RG.rl); sale = 1; } };
@@ -298,7 +302,7 @@
       K.len = len; return K;
     }
     function plan() {
-      var W = c.W, V = c.V, tel = W < 700, i, Wi, Hi, P; chargees(c); tete(); c.np = (c.np || 0) + 1;
+      var W = c.W, V = c.V, tel = W < 700, i, Wi, Hi, P; chargees(c); tete();
       /* la colonne des grands titres de la page : celle des titres de rubrique */
       var ref = q1('.n-rk .mj', host), cw = tel ? W * .88 : ref && ref.offsetWidth > 300 ? Math.min(ref.offsetWidth, W * .9) : Math.min(1166, W * .84), M = metr();
       /* la paroi : plus large que l'écran, pour que les mains restent grandes ; elle rapetisse si la scène dépasse l'écran */
@@ -435,9 +439,9 @@
   }
 
   function boucle() { raf = requestAnimationFrame(function (now) { raf = 0; if (cur && cur.f && document.contains(cur.w)) { var r = cur.w.getBoundingClientRect(); if (r.bottom > -300 && r.top < innerHeight + 300 || !cur.vu) { cur.vu = 1; cur.f(window.BZ_T != null ? window.BZ_T : now - t0); } } boucle(); }); }
-  window.TAOABiz = { pas: function (ms) { if (cur && cur.f) cur.f(ms); }, np: function () { return cur && cur.np; } };   /* pour les captures : avancer l'horloge à la main */
+  window.TAOABiz = { pas: function (ms) { if (cur && cur.f) cur.f(ms); } };   /* pour les captures : avancer l'horloge à la main */
 
-  /* la paroi n'a pas de feuille de vélin derrière elle : le calque qui la porte est marqué pour bizmoune.css */
+  /* le calque qui porte la paroi est marqué pour bizmoune.css (bz-nv) ; à l'essai, bz-cq : la scène tient dans sa feuille et se dépose avec elle */
   function voir() { var p = q1('.nv .phr', host); if (!p) return; var nv = p.closest('.nv'); nv.classList.add('bz-nv'); if (FL) nv.classList.add('bz-cq'); if (!q1('.bz', p) && q1('svg', p)) monte(p); }
   new MutationObserver(function () { clearTimeout(tick); tick = setTimeout(voir, 60); }).observe(host, { childList: true, subtree: true });
   voir();
