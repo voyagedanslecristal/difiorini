@@ -50,13 +50,14 @@ html.gpl .nv.bz-nv:not(.bz-cq){transform:none!important;translate:none!important
 
 /* ───────── à l'essai (?fl=) : le calque posé et la lueur de la flamme (ses demandes du 22 décembre 2026) ─────────
    Le bloc tient dans sa feuille de calque posée, la feuille claire de l'atlas et de la frise (parties.js lui donne gp-cl), et il se dépose avec elle.
-   Le texte est beige et passe à l'encre au survol ; sans souris, quand le bloc tient le milieu de l'écran (.mid), comme les titres de rubrique. */
+   Le texte est beige et passe à l'encre au survol. Sans souris, le grand titre reste beige (comme les titres de rubrique sur téléphone depuis le 22 décembre),
+   et la phrase et les légendes, trop petites pour se lire en beige, passent à l'encre quand le bloc tient le milieu de l'écran (.mid). */
 /* la feuille dépasse le bloc de 36 px en haut et en bas : un peu de page sous son bord, avant la partie suivante, et moins de vide sous les légendes */
 html.gpl .nv.bz-nv.bz-cq{margin-bottom:64px!important}
 html.gpl .nv.nv.bz-cq .phr.bz-on{padding-bottom:calc(12*var(--u))!important}
 .nv .bz-lu .bz-g{color:rgb(208,187,150)}
 .nv .bz-lu .bz-q{color:#B39B72;transition:color .7s}
 .nv .bz-lu .bz-ca,.nv .bz-lu .bz-ca b{color:#A8946F;transition:color .7s}
-.nv .bz-lu.mid .bz-g,.nv .bz-lu:hover .bz-q,.nv .bz-lu:focus-visible .bz-q,.nv .bz-lu.mid .bz-q,.nv .bz-lu:hover .bz-ca,.nv .bz-lu:focus-visible .bz-ca,.nv .bz-lu.mid .bz-ca,.nv .bz-lu:hover .bz-ca b,.nv .bz-lu:focus-visible .bz-ca b,.nv .bz-lu.mid .bz-ca b{color:var(--ink)}
+.nv .bz-lu:hover .bz-q,.nv .bz-lu:focus-visible .bz-q,.nv .bz-lu.mid .bz-q,.nv .bz-lu:hover .bz-ca,.nv .bz-lu:focus-visible .bz-ca,.nv .bz-lu.mid .bz-ca,.nv .bz-lu:hover .bz-ca b,.nv .bz-lu:focus-visible .bz-ca b,.nv .bz-lu.mid .bz-ca b{color:var(--ink)}
 /* le fil : clair là où la flamme l'éclaire sur la roche, plus soutenu sur le papier, pour qu'on le suive jusqu'aux mains */
 .nv .bz-lu .bz-fl path:not(.bz-om){stroke:url(#bz-gf)}

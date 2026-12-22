@@ -24,7 +24,7 @@
   /* HB : hauteur de la bande de paroi dans paroi.webp, large de 3840 */
   var HB = 2000;
   var host = B.host, calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  /* FL : l'essai de la flamme (?fl=1 ou 2, voir « la lueur ») ; souris : un pointeur qui survole (sinon le texte passe à l'encre quand le bloc tient le milieu de l'écran) */
+  /* FL : l'essai de la flamme (?fl=1 ou 2, voir « la lueur ») ; souris : un pointeur qui survole (sinon la phrase et les légendes passent à l'encre quand le bloc tient le milieu de l'écran) */
   var FL = (location.search.match(/[?&]fl=([12])/) || [])[1] || '', souris = matchMedia('(hover: hover) and (pointer: fine)').matches;
   /* les deux légendes : les coquillages (lieu, âge, crédit) et la paroi (lieu, âge, crédit) */
   var TX = {
@@ -84,12 +84,14 @@
   }
 
   /* la une est agrandie (zoom) : on mesure en unités de la page, et le bloc prend toute la largeur de la fenêtre.
-     À l'essai (?fl=), il prend celle de sa feuille de calque : la colonne de la page et 48 px de marge de chaque côté, comme parties.js la pose pour les ajouts (l'atlas, la frise).
+     À l'essai (?fl=), il prend celle de sa feuille de calque, comme parties.js la pose pour les ajouts : la colonne de la page et 48 px de marge de chaque côté (l'atlas, la frise).
+     On la calcule, on ne mesure pas la feuille elle-même : pendant qu'elle se dépose, sa place bouge, et la paroi se recalculerait à chaque pas.
+     Sur téléphone, la feuille s'arrête à 8 px des bords de l'écran : la paroi, plus large que l'écran, y serait coupée net ; elle garde donc tout l'écran et déborde à peine sa feuille.
      Tant que la feuille se dépose, parties.js agrandit un peu le bloc autour du milieu de son bord haut : on mesure comme s'il était déjà posé. */
   function cadre(c) {
     var p = c.w.parentNode, r = p.getBoundingClientRect(), cw = document.documentElement.clientWidth, x0 = 0, x1 = cw, g = r.left, s = 1, m, q, col;
     if (FL && c.nv) { m = /scale\(([\d.]+)\)/.exec(c.nv.style.transform || ''); s = m && +m[1] || 1; if (s !== 1) { q = c.nv.getBoundingClientRect(); q = q.left + q.width / 2; g = q + (r.left - q) / s; } }
-    if (FL && document.documentElement.classList.contains('gpl') && (col = q1('.pv-ct'))) { col = col.getBoundingClientRect(); x0 = Math.max(0, col.left - 48); x1 = Math.min(cw, col.right + 48); }
+    if (FL && innerWidth > 760 && document.documentElement.classList.contains('gpl') && (col = q1('.pv-ct'))) { col = col.getBoundingClientRect(); x0 = Math.max(0, col.left - 48); x1 = Math.min(cw, col.right + 48); }
     var z = r.width / s / (p.offsetWidth || 1) || 1, W = (x1 - x0) / z, V = innerHeight / z;
     c.w.style.width = W.toFixed(1) + 'px'; c.w.style.marginLeft = ((x0 - g) / z).toFixed(1) + 'px';
     var ch = Math.abs(W - c.W) > 1 || Math.abs(V - c.V) > 60; c.z = z; if (ch) { c.W = W; c.V = V; } return ch;
@@ -435,7 +437,7 @@
           sale = 0; lv = [fx, fy, c.fi, t];
         }
       }
-      /* sans souris, pas de survol : le texte passe à l'encre quand le bloc tient le milieu de l'écran, comme les titres de rubrique */
+      /* sans souris, pas de survol : la phrase et les légendes passent à l'encre quand le bloc tient le milieu de l'écran (le grand titre reste beige) */
       if (FL && !souris) { var mi2 = top + G.H * .5; c.w.classList.toggle('mid', mi2 > V * .2 && mi2 < V * .78); }
     };
   }
