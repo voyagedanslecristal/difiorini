@@ -1,0 +1,60 @@
+/* Le logo reste en haut quand on descend sur la une (demande de Laura-Rachel, 21 décembre 2026).
+   Jusqu'ici l'en-tête replié de la une n'avait qu'une ligne, sans logo (mobile.css, 18 déc.).
+   Trois façons de le garder, au choix par ?lg= :
+   c est la forme choisie le 22 décembre 2026 (par défaut) ; a « comme les autres pages » : la ligne THE ART of ADORNMENT au milieu, les rubriques dessous ;
+   b « le logo empilé » : THE ART of au-dessus d'ADORNMENT, petit, au milieu, les rubriques dessous ;
+   c « sur la ligne » (par défaut) : le logo en une ligne à gauche, dans la même barre que les rubriques (pas plus haute). */
+
+/* ——— grand écran ——— */
+@media (min-width:901px){
+/* a et b : deux étages, logo au-dessus des rubriques */
+html.nv-une.lg-a nav.tb.tb.tb:not(.ov) .hd-1,
+html.nv-une.lg-b nav.tb.tb.tb:not(.ov) .hd-1{position:relative;left:auto;right:auto;top:auto;height:auto;display:flex;justify-content:center;align-items:center;padding:12px 0 9px!important;pointer-events:auto}
+html.nv-une.lg-a nav.tb.tb.tb:not(.ov) .hd-t,
+html.nv-une.lg-b nav.tb.tb.tb:not(.ov) .hd-t{display:block!important;line-height:0}
+html.nv-une.lg-a nav.tb.tb.tb:not(.ov) .tt-g,html.nv-une.lg-a nav.tb.tb.tb:not(.ov) .tt-m,html.nv-une.lg-a nav.tb.tb.tb:not(.ov) .tt-ms,html.nv-une.lg-a nav.tb.tb.tb:not(.ov) .tt-a{display:none!important}
+html.nv-une.lg-a nav.tb.tb.tb:not(.ov) .tt-c{display:block!important;width:300px;margin:0 auto}
+html.nv-une.lg-b nav.tb.tb.tb:not(.ov) .tt-c,html.nv-une.lg-b nav.tb.tb.tb:not(.ov) .tt-m,html.nv-une.lg-b nav.tb.tb.tb:not(.ov) .tt-ms,html.nv-une.lg-b nav.tb.tb.tb:not(.ov) .tt-a{display:none!important}
+html.nv-une.lg-b nav.tb.tb.tb:not(.ov) .tt-g{display:block!important;width:236px;margin:0 auto}
+html.nv-une.lg-b nav.tb.tb.tb:not(.ov) .hd-1{padding:11px 0 8px!important}
+/* la recherche et les langues restent sur la ligne des rubriques */
+html.nv-une.lg-a nav.tb.tb.tb:not(.ov) .hd-s,html.nv-une.lg-b nav.tb.tb.tb:not(.ov) .hd-s{position:absolute;left:-8px;top:calc(100% + 24px);bottom:auto;margin:0;transform:translateY(-50%);z-index:3}
+html.nv-une.lg-a nav.tb.tb.tb:not(.ov) .tb-l,html.nv-une.lg-b nav.tb.tb.tb:not(.ov) .tb-l{position:absolute;right:0;top:calc(100% + 24px);bottom:auto;margin:0;transform:translateY(-50%);z-index:3}
+html.nv-une.lg-a nav.tb.tb.tb:not(.ov) .hd-2,html.nv-une.lg-b nav.tb.tb.tb:not(.ov) .hd-2{border-top:.5px solid rgba(38,34,30,.22)}
+
+/* c : une seule ligne, le logo à gauche, la recherche passe à droite près des langues */
+html.nv-une.lg-c nav.tb.tb.tb:not(.ov) .hd-t{display:block!important;position:absolute;left:0;top:50%;transform:translateY(-50%);line-height:0}
+html.nv-une.lg-c nav.tb.tb.tb:not(.ov) .tt-g,html.nv-une.lg-c nav.tb.tb.tb:not(.ov) .tt-m,html.nv-une.lg-c nav.tb.tb.tb:not(.ov) .tt-ms,html.nv-une.lg-c nav.tb.tb.tb:not(.ov) .tt-a{display:none!important}
+html.nv-une.lg-c nav.tb.tb.tb:not(.ov) .tt-c{display:block!important;width:clamp(150px,14vw,210px);margin:0}
+html.nv-une.lg-c nav.tb.tb.tb:not(.ov) .hd-s{position:absolute;right:calc(var(--lgl,150px) + 14px);margin:0}
+html.nv-une.lg-c nav.tb.tb.tb:not(.ov) .tb-l{margin-left:auto}
+html.nv-une.lg-c nav.tb.tb.tb:not(.ov) .hd-2{justify-content:center;padding-left:calc(clamp(150px,14vw,210px) + 20px)!important;padding-right:calc(var(--lgl,150px) + 50px)!important}
+html.nv-une.lg-c nav.tb.tb.tb:not(.ov) .hd-2 a{padding-left:clamp(6px,1vw,16px)!important;padding-right:clamp(6px,1vw,16px)!important}
+}
+
+/* ——— téléphone : la barre d'avant, sans logo, opaque (préférée par Laura-Rachel le 22 décembre 2026) ——— */
+
+@media (min-width:901px){
+/* ——— la barre repliée de la une en semi-transparence (demande du 22 décembre 2026) : le lin laisse voir, flouté, ce qui passe dessous ——— */
+html.lg-on.nv-une body nav.glass-nav.tb.tb.tb.tb.tb.tb:not(.ov),
+html.lg-on.nv-une.fx body.pv-on:not(.mm-open) nav.glass-nav.tb.tb.tb.tb.tb.tb:not(.ov){background-color:rgba(239,229,211,.72)!important;-webkit-backdrop-filter:blur(16px) saturate(1.15);backdrop-filter:blur(16px) saturate(1.15)}
+
+/* ——— barre repliée de la une : sans ligne noire dessous, sans soulignement rouge de la rubrique (22 décembre 2026) ——— */
+html.lg-on.nv-une body nav.glass-nav.tb.tb.tb.tb:not(.ov) .hd-2{border-bottom-color:transparent!important;border-top-color:transparent!important}
+html.lg-on.nv-une body nav.glass-nav.tb.tb.tb.tb:not(.ov) .hd-2 a{border-bottom-color:transparent!important;background-image:none!important}
+html.lg-on.nv-une body nav.glass-nav.tb.tb.tb.tb:not(.ov) .hd-2 a::before,html.lg-on.nv-une body nav.glass-nav.tb.tb.tb.tb:not(.ov) .hd-2 a::after{display:none!important}
+html.lg-on.nv-une body nav.glass-nav.tb.tb.tb.tb:not(.ov)::after{display:none!important}
+}
+
+/* ——— le pli en douceur (22 décembre 2026) : la barre repliée arrive en fondu, le logo et les rubriques un rien après ——— */
+@media (min-width:901px) and (prefers-reduced-motion:no-preference){
+@keyframes lg-voile{from{opacity:.55}to{opacity:1}}
+@keyframes lg-glisse{from{opacity:.3}to{opacity:1}}
+html.lg-entre.nv-une body nav.glass-nav.tb:not(.ov){animation:lg-voile .25s ease-out both}
+html.lg-entre.nv-une body nav.glass-nav.tb:not(.ov) .hd-1>*,html.lg-entre.nv-une body nav.glass-nav.tb:not(.ov) .hd-2{animation:lg-glisse .3s ease-out both}
+}
+/* la barre prend son lin tout de suite (la transition de couleur de lecture.css la laissait sombre une demi-seconde), et les rubriques ne glissent pas de côté */
+@media (min-width:901px){
+html.lg-on.nv-une body nav.glass-nav.tb.tb:not(.ov){transition:none!important}
+html.lg-on.nv-une body nav.glass-nav.tb.tb:not(.ov) .hd-2 a,html.lg-on.nv-une body nav.glass-nav.tb.tb:not(.ov) .hd-1>*{transition:none!important}
+}

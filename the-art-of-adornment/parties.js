@@ -25,10 +25,12 @@
    ?pt=i le filet d'or (la même, dorée, dans la largeur de la page)
    ?pt=j le double filet (deux lignes fines rapprochées, comme en typographie)
    ?pt=k le trait (la ligne se trace depuis le centre quand on arrive)
+   ?pt=l les calques (les feuillets de ?pt=6, approfondis à sa demande du 21 décembre : chaque partie est une feuille opaque
+         qui glisse par-dessus la précédente ; celle de dessous ralentit, s'enfonce et s'assombrit sous l'ombre de la nouvelle)
    Styles : parties.css. */
 (function () {
   /* le filet d'encre (?pt=h) est le réglage de la une, choisi par Laura-Rachel le 20 décembre 2026 ; ?pt=0 l'enlève, les autres lettres restent à essayer */
-  var M = (location.search.match(/[?&]pt=([0-9a-k])/) || [])[1] || 'h'; if (M === '0') return;
+  var M = (location.search.match(/[?&]pt=([0-9a-l])/) || [])[1] || 'l'; if (M === '0') return;
   var H = document.documentElement; H.classList.add('gp', 'gp' + M);
   var NS = 'http://www.w3.org/2000/svg', PI = Math.PI;
   function $(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
@@ -343,10 +345,103 @@
 
   function pasTrait() { bandes.forEach(function (b) { var t = b.getBoundingClientRect().top; b.style.setProperty('--gp-t', ease((innerHeight * 0.95 - t) / (innerHeight * 0.45)).toFixed(3)); }); }
 
+  /* ───────── les calques ───────── */
+  /* chaque bloc est une feuille de Lin translucide : les grandes parties, et aussi la frise, le lexique, le mot du jour, l'atlas
+     et le collier de Bizmoune. La nouvelle feuille glisse par-dessus ; celle de dessous ralentit et se lit à travers, en semi-opacité. */
+  /* ?cq=7, 8, 9 (ou plusieurs chiffres ensemble, ?cq=789) : des raffinements posés sur le vélin (5) */
+  var CQ_S = (location.search.match(/[?&]cq=([1-9]+)/) || [])[1] || '7', CQ_X = /[789]/.test(CQ_S); /* par défaut : le vélin et le calque dépoli, choisis par Laura-Rachel le 21 décembre 2026 */
+  var CQ_N = 0, CQ = [], CQ_V = CQ_X ? '5' : CQ_S.charAt(0), CQM = { '1': 48, '2': 0, '3': 48, '4': 48, '5': 48, '6': 48 }, CQ_P = CQ_V === '5' || CQ_V === '6';
+  if (M === 'l') { H.classList.add('gp-cq' + CQ_V); if (CQ_X) CQ_S.split('').forEach(function (k) { if (k > '6') H.classList.add('gp-cq' + k); }); }
+  /* 8 · le bord frangé : le filtre qui déchire doucement le bord de la feuille, comme un papier à la cuve */
+  if (M === 'l' && CQ_S.indexOf('8') >= 0) document.addEventListener('DOMContentLoaded', function () { var d = document.createElement('div'); d.setAttribute('aria-hidden', 'true'); d.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
+    d.innerHTML = '<svg width="0" height="0"><filter id="gp-frange" x="-2%" y="-2%" width="104%" height="104%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".022 .03" numOctaves="4" seed="11" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter></svg>'; document.body.appendChild(d); });
+  if (M === 'l' && CQ_V === '6') { (function () { var r = alea(23), w = 520, h = 520, o = '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '">', i;
+    for (i = 0; i < 90; i++) { var x = r() * w, y = r() * h, l = 30 + r() * 110, an = r() * PI * 2, dx = Math.cos(an) * l, dy = Math.sin(an) * l, k = (r() - 0.5) * 40, cl2 = r() < 0.55 ? '255,250,236' : '120,88,44';
+      [[0, 0], [-w, 0], [w, 0], [0, -h], [0, h]].forEach(function (q) { o += '<path d="M' + f(x + q[0]) + ' ' + f(y + q[1]) + 'q' + f(dx / 2 + k) + ' ' + f(dy / 2 - k) + ' ' + f(dx) + ' ' + f(dy) + '" fill="none" stroke="rgba(' + cl2 + ',' + (0.1 + r() * 0.16).toFixed(2) + ')" stroke-width="' + (0.5 + r() * 0.7).toFixed(2) + '"/>'; }); }
+    H.style.setProperty('--gp-fib', uri(o + '</svg>')); })(); }
+  /* les grands calques, d'un bord à l'autre : les rubriques, et aussi Opinion et Sélection (demande du 21 décembre) */
+  /* 22 décembre : Opinion n'a plus de calque et ne bouge plus (« il faut qu'Opinion ne se détache pas ») ; ?op=1 le lui rend */
+  var OP_CQ = /[?&]op=1/.test(location.search);
+  function grande(e) { return e.classList.contains('pv-rs') || !!e.querySelector(OP_CQ ? ':scope > .op0, :scope > .n-sel' : ':scope > .n-sel'); }
+  function estFeuille(e) {
+    return grande(e) || e.classList.contains('tf') || e.classList.contains('up-pi') || e.classList.contains('gp-mot') ||
+      !!e.querySelector(':scope .phr');   /* 22 décembre (Laura-Rachel) : pas de feuille derrière l'atlas, « il ne faut pas ce changement de couleur » */
+  }
+  function calques() {
+    var ct = document.querySelector('.pv-ct'); if (!ct || !Z.length) return;
+    /* le mot du jour devient une feuille à lui : il sort du bandeau du lexique, avec la même mise en page */
+    var mj = ct.querySelector('.up-pi .up-mj');
+    if (mj && !ct.querySelector('.gp-mot')) { var w = document.createElement('div'); w.className = 'gp-mot'; w.innerHTML = '<div class="up-st"></div>'; w.firstChild.appendChild(mj); var pi = ct.querySelector('.up-pi'); pi.parentNode.insertBefore(w, pi.nextSibling); }
+    CQ_N = ct.children.length; CQ.forEach(function (c) { c.els.forEach(function (e) { e.style.transform = e.style.translate = e.style.opacity = ''; }); });
+    var cur = null; CQ = [];
+    Array.prototype.forEach.call(ct.children, function (e) {
+      if (e.querySelector('.vit') || e.classList.contains('pv-ft')) cur = false;
+      if (cur === false) return;
+      if (estFeuille(e)) { cur = { els: [], f: null, sec: !grande(e) }; CQ.push(cur); }
+      if (!cur) return; cur.els.push(e); e.classList.add('gp-cq'); e.style.zIndex = String(CQ.length + 1);
+    });
+    CQ.forEach(function (c, i) { var e = c.els[0];
+      var f = e.querySelector(':scope > .gp-fe'); if (!f) { f = document.createElement('div'); f.className = 'gp-fe'; f.setAttribute('aria-hidden', 'true'); f.innerHTML = '<i class="gp-om"></i>'; e.insertBefore(f, e.firstChild); }
+      c.f = f; f.classList.toggle('gp-sec', !!c.sec); f.classList.toggle('gp-cl', !!c.sec && e.matches('.tf,.tg-at')); if (c.sec) f.dataset.s = String(CQ.filter(function (x, j) { return x.sec && j <= i; }).length % 2); });
+    poseCalques();
+  }
+  function poseCalques() {
+    CQ.forEach(function (c) { if (!c.f) return; var e = c.els[0];
+      var r = e.getBoundingClientRect(), z = r.width / (e.offsetWidth || r.width) || 1, b = { bottom: r.bottom };
+      c.els.forEach(function (x) { var q = x.getBoundingClientRect(); if (q.height > 0 && q.bottom > b.bottom) b = q; });
+      /* la mesure se fait sans les décalages en cours */
+      c.z = z; c.h = b.bottom - r.top;
+      if (!c.sec) { c.f.style.height = (c.h / z + 70) + 'px'; return; }
+      /* les ajouts : une feuille plus petite, dans les marges de la page */
+      var col = document.querySelector('.pv-ct').getBoundingClientRect(), m = CQM[CQ_V] || 48, L = col.left - m, W = col.width + 2 * m;
+      if (CQ_V === '3') { if (c.f.dataset.s === '1') { W = innerWidth - L; } else { W = col.right + m; L = 0; } }
+      c.f.style.left = ((L - r.left) / z) + 'px'; c.f.style.width = (W / z) + 'px'; c.f.style.marginLeft = '0';
+      c.f.style.top = (-36 / z) + 'px'; c.f.style.height = ((c.h + 72) / z) + 'px'; });
+  }
+  function pasCalques() {
+    var H = innerHeight;
+    CQ.forEach(function (c, i) { if (!c.f) return;
+      var top = c.els[0].getBoundingClientRect().top - (c.sec ? 36 : 70);
+      var t = cl((H - top) / H), a = ease(t), sous = CQ[i - 1];
+      c.f.style.setProperty('--gp-a', a.toFixed(4));
+      var sx = c.sec && CQ_V === '4' ? (c.f.dataset.s === '1' ? 1 : -1) : 0;
+      /* 5, 6 · la feuille se dépose : elle arrive un peu plus près de l'œil, puis descend sur la page */
+      if (c.sec && CQ_P) { c.els.forEach(function (e) { e.style.transformOrigin = '50% 0'; e.style.transform = a < 1 ? 'translateY(' + ((1 - a) * 30).toFixed(2) + 'px) scale(' + (1 + (1 - a) * 0.04).toFixed(4) + ')' : ''; }); }
+      else c.els.forEach(function (e) { e.style.transform = a < 1 ? (sx ? 'translateX(' + ((1 - a) * 90 * sx).toFixed(2) + 'px)' : 'translateY(' + ((1 - a) * (c.sec ? 20 : 34)).toFixed(2) + 'px)') : ''; });
+      if (sous && !c.sec) {
+        var d = top >= H ? 0 : a, K = c.sec ? 0 : Math.min(H * 0.42, (c.h || H) * 0.8, sous.sec ? (sous.h || H) * 0.25 : H);
+        /* celle de dessous ralentit : on la lit à travers la nouvelle feuille, puis elle s'efface doucement */
+        sous.els.forEach(function (e) {
+          e.style.translate = d > 0 ? '0 ' + (d * K).toFixed(1) + 'px' : '';
+          e.style.opacity = d > 0 ? (1 - 0.74 * Math.pow(d, 1.5)).toFixed(3) : ''; /* 22 décembre : « que l'élément à l'arrière s'estompe progressivement un peu plus » */
+        });
+      }
+    });
+  }
+
+  /* ───────── le titre de l'Atlas (?ta=1 à 3), à combiner avec ?pt= ───────── */
+  var TA = (location.search.match(/[?&]ta=([1-3])/) || [])[1] || '';
+  var ATT = { fr: ['Atlas', 'Les lieux où la parure a fait l’histoire'], en: ['Atlas', 'The places where adornment made history'], it: ['Atlante', 'I luoghi in cui l’ornamento ha fatto la storia'], zh: ['地图集', '饰物书写历史的地方'] };
+  function titreAtlas() {
+    if (!TA) return; H.classList.add('gp-ta' + TA);
+    var box = document.querySelector('.pv-ct > .tg-at'), fr = box && box.querySelector('iframe'); if (!box || !fr) return;
+    var lg = (window.TAOA && TAOA.lang ? TAOA.lang() : 'en'), t = ATT[lg] || ATT.en;
+    var hd = box.querySelector(':scope > .gp-at');
+    if (!hd) { hd = document.createElement('div'); hd.className = 'gp-at'; box.insertBefore(hd, fr); }
+    var key = lg + TA; if (hd.dataset.k !== key) { hd.dataset.k = key;
+      if (TA === '1') hd.innerHTML = '<h2 aria-label="' + t[0] + '">' + t[0].toUpperCase().split('').map(function (c) { return '<i>' + c + '</i>'; }).join('') + '</h2>';
+      if (TA === '2') hd.innerHTML = '<h2>' + t[0] + '</h2><p>' + t[1] + '</p>';
+      if (TA === '3') hd.innerHTML = '<p class="gp-at-l">' + t[1] + '</p><h2>' + t[0] + '</h2><p class="gp-at-n">148 · ' + (lg === 'fr' ? 'de la Préhistoire à nos jours' : 'from prehistory to the present day') + '</p>'; }
+    var m = document.querySelector('.n-rk .mj.n1') || document.querySelector('.n-rk .mj'); if (m) hd.style.setProperty('--gp-fs', getComputedStyle(m).fontSize);
+    try { var d = fr.contentDocument; if (d && d.head && !d.getElementById('gp-ta')) { var st = d.createElement('style'); st.id = 'gp-ta';
+      st.textContent = '#host .tg > .pv-cap .pv-sl' + (TA !== '1' ? ',#host .tg > .pv-cap .mp-ats,#host .tg > .pv-cap .mp-atn' : '') + '{visibility:hidden!important}'; d.head.appendChild(st); } } catch (e) {}
+  }
+  if (TA) setInterval(titreAtlas, 700);
+
   /* ───────── boucle ───────── */
   var pret = false;
   function pas() {
-    if (pret) { if (M === '1') pasFenetres(); else if (M === '2') pasMetiers(); else if (M === '3') pasDessin(); else if (M === '4') pasHorizon(); else if (M === '5' || M === '7') pasRubriques(); else if (M === 'a') pasLinteau(); else if (M === 'b') pasCroisement(); else if (M === 'k') pasTrait(); }
+    if (pret) { if (M === '1') pasFenetres(); else if (M === '2') pasMetiers(); else if (M === '3') pasDessin(); else if (M === '4') pasHorizon(); else if (M === '5' || M === '7') pasRubriques(); else if (M === 'a') pasLinteau(); else if (M === 'b') pasCroisement(); else if (M === 'k') pasTrait(); else if (M === 'l') pasCalques(); }
     if (!window.GP_STOP) requestAnimationFrame(pas);
   }
   function depart() {
@@ -359,6 +454,7 @@
     if (M === 'a') linteau();
     if (M === '6' || M === '8' || M === '9' || M === 'd' || M === 'f' || M === 'g') { couche(); poseBandes(); setInterval(poseBandes, 1600); }
     if ('hijk'.indexOf(M) >= 0) { couche(); poseBandes(); setInterval(poseBandes, 1600); }
+    if (M === 'l') { calques(); setInterval(function () { var ct = document.querySelector('.pv-ct'); if (ct && ct.children.length !== CQ_N) calques(); else poseCalques(); }, 1000); }
     if (M === 'e') { couche(); journee(); setInterval(journee, 1600); }
     if (M === 'f') { nuit(); setInterval(nuit, 1600); }
     pret = true; window.GP_PAS = pas; pas();

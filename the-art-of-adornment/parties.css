@@ -111,3 +111,95 @@ html.gph .gp-b{border-top:1px solid rgba(38,34,30,.55)}
 html.gpi .gp-b:not(:first-child)::before{content:"";position:absolute;left:96px;right:96px;top:0;height:1px;background:#B79C6C}
 html.gpj .gp-b:not(:first-child)::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;border-top:1px solid rgba(38,34,30,.5);border-bottom:1px solid rgba(38,34,30,.5)}
 html.gpk .gp-b:not(:first-child)::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:rgba(38,34,30,.6);transform:scaleX(var(--gp-t,0));transform-origin:50% 50%}
+
+/* ───────── les calques (?pt=l) ───────── */
+html.gpl,html.gpl body{overflow-x:clip}
+html.gpl .gp-cq{position:relative}
+/* la feuille : un Lin translucide, comme un papier calque, d'un bord à l'autre ; on lit à travers ce qui passe dessous */
+html.gpl .gp-fe{position:absolute;left:50%;top:-70px;width:400vw;margin-left:-200vw;z-index:-1;pointer-events:none;
+  background:rgba(240,231,214,.6);box-shadow:inset 0 1px 0 rgba(255,253,247,.95),inset 0 2px 0 rgba(255,253,247,.4)}
+/* l'ombre portée sur la feuille de dessous : large quand la feuille arrive, serrée quand elle se pose */
+html.gpl .gp-om{position:absolute;left:0;right:0;bottom:100%;height:calc(10px + (1 - var(--gp-a,0))*90px);
+  background:linear-gradient(to bottom,rgba(70,46,16,0),rgba(70,46,16,calc(.03 + var(--gp-a,0)*.04)) 60%,rgba(70,46,16,calc(.07 + var(--gp-a,0)*.08)))}
+html.gpl .gp-cq:first-child .gp-om{display:none}
+/* le mot du jour, sorti du bandeau du lexique */
+html.gpl .gp-mot{margin:0 0 40px}
+html.gpl .gp-mot .up-st{padding-top:22px}
+
+/* ───────── le titre de l'Atlas (?ta=) ───────── */
+.gp-at{position:relative;z-index:2;pointer-events:none}
+.gp-at h2{margin:0;font-weight:400}
+.gp-at i{font-style:normal}
+/* 1 · comme les rubriques : grandes capitales sur toute la largeur, couleur des titres, le globe passe devant */
+html.gp-ta1 .gp-at{height:calc(var(--gp-fs,238px)*.62);margin-bottom:calc(var(--gp-fs,238px)*-.18)}
+html.gp-ta1 .gp-at h2{display:flex;justify-content:space-between;font:400 calc(var(--gp-fs,238px)*.83)/1 'Libre Caslon Display',serif;color:var(--mo,#D0BB96);color:rgb(208,187,150)}
+/* 2 · l'italique : un grand « Atlas » en Garamond italique, la phrase sur sa ligne de base */
+html.gp-ta2 .gp-at{display:flex;align-items:baseline;justify-content:space-between;gap:40px;border-bottom:1px solid rgba(38,34,30,.4);padding-bottom:14px;margin-bottom:-64px}
+html.gp-ta2 .gp-at h2{font:italic 400 calc(var(--gp-fs,238px)*.62)/.9 'EB Garamond',serif;color:#26221E;letter-spacing:-.01em}
+html.gp-ta2 .gp-at p{margin:0;font:italic 400 26px/1.2 'EB Garamond',serif;color:#6a5c45;max-width:16em;text-align:right}
+/* 3 · le cartouche : comme sur une carte ancienne, entre deux filets, la phrase au-dessus, le nombre de lieux en dessous */
+html.gp-ta3 .gp-at{text-align:center;padding:26px 0 22px;border-top:1px solid rgba(38,34,30,.5);border-bottom:1px solid rgba(38,34,30,.5);margin-bottom:-64px}
+html.gp-ta3 .gp-at h2{font:400 calc(var(--gp-fs,238px)*.4)/1 'Libre Caslon Display',serif;letter-spacing:.32em;text-indent:.32em;text-transform:uppercase;color:#26221E;margin:10px 0 12px}
+html.gp-ta3 .gp-at p{margin:0;font:italic 400 22px/1.2 'EB Garamond',serif;color:#6a5c45}
+html.gp-ta3 .gp-at .gp-at-n{font:500 11px/1 'EB Garamond',serif;font-style:normal;letter-spacing:.2em;text-transform:uppercase;color:#8a7a5e}
+@media (max-width:760px){html.gp-ta2 .gp-at{display:block}html.gp-ta2 .gp-at p{text-align:left;font-size:19px;margin-top:8px}html.gp-ta3 .gp-at h2{font-size:15vw}}
+
+/* ───────── les ajouts (frise, lexique, mot du jour, atlas, « What Is a Jewel For? ») : des calques à part (?cq=1 à 4) ───────── */
+html.gpl .gp-fe.gp-sec .gp-om{display:none}
+/* 1 · la feuille posée : dans les marges, plus foncée, une ombre douce tout autour */
+html.gp-cq1 .gp-fe.gp-sec{background:rgba(226,211,184,.9);box-shadow:inset 0 1px 0 rgba(255,253,247,.85),0 1px 2px rgba(70,46,16,.08),0 14px 34px -10px rgba(70,46,16,.22)}
+/* 2 · la fiche : à la largeur du texte, plus foncée encore, bord net et ombre décalée comme un papier posé sur un autre */
+html.gp-cq2 .gp-fe.gp-sec{background:rgba(221,204,174,.92);box-shadow:inset 0 0 0 1px rgba(38,34,30,.14),5px 6px 0 rgba(70,46,16,.07)}
+/* 3 · le rabat : la feuille part d'un bord de l'écran et s'arrête dans la marge de l'autre, un côté puis l'autre */
+html.gp-cq3 .gp-fe.gp-sec{background:rgba(226,211,184,.9);box-shadow:inset 0 1px 0 rgba(255,253,247,.85),0 12px 30px -12px rgba(70,46,16,.22)}
+html.gp-cq3 .gp-fe.gp-sec[data-s="0"]{box-shadow:inset 0 1px 0 rgba(255,253,247,.85),8px 12px 30px -12px rgba(70,46,16,.25)}
+html.gp-cq3 .gp-fe.gp-sec[data-s="1"]{box-shadow:inset 0 1px 0 rgba(255,253,247,.85),-8px 12px 30px -12px rgba(70,46,16,.25)}
+/* 4 · glissée de côté : comme la feuille posée, mais elle arrive par le côté, une fois de gauche, une fois de droite */
+html.gp-cq4 .gp-fe.gp-sec{background:rgba(226,211,184,.9);box-shadow:inset 0 1px 0 rgba(255,253,247,.85),0 14px 34px -10px rgba(70,46,16,.22)}
+
+/* ───────── la feuille posée, version papier (?cq=5 le vélin, ?cq=6 le papier à fibres) ───────── */
+html.gp-cq5 .gp-fe.gp-sec,html.gp-cq6 .gp-fe.gp-sec{border-radius:2px;
+  background:linear-gradient(178deg,rgba(232,219,193,.93),rgba(224,208,178,.93));
+  /* l'épaisseur du papier : un liseré clair en haut, sombre en bas ; l'ombre est large quand la feuille arrive, serrée quand elle est posée */
+  box-shadow:inset 0 1px 0 rgba(255,252,243,.9),inset 0 -1px 0 rgba(120,88,44,.22),inset 1px 0 0 rgba(255,252,243,.35),inset -1px 0 0 rgba(120,88,44,.1),
+    0 1px 1px rgba(70,46,16,.14),
+    0 calc(6px + (1 - var(--gp-a,1))*38px) calc(16px + (1 - var(--gp-a,1))*70px) calc(-8px + (1 - var(--gp-a,1))*6px) rgba(70,46,16,calc(.3 - (1 - var(--gp-a,1))*.12))}
+/* le grain : fin (fibres de la pâte) et large (les nuages d'une feuille faite à la main) */
+html.gp-cq5 .gp-fe.gp-sec::before,html.gp-cq6 .gp-fe.gp-sec::before{content:"";position:absolute;inset:0;border-radius:2px;mix-blend-mode:multiply;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .31 0 0 0 0 .16 0 0 0 .5 -.12'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='c' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006' numOctaves='3' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .33 0 0 0 0 .18 0 0 0 .3 -.13'/%3E%3C/filter%3E%3Crect width='900' height='900' filter='url(%23c)'/%3E%3C/svg%3E")}
+html.gp-cq6 .gp-fe.gp-sec::before{mix-blend-mode:normal;background:var(--gp-fib),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .31 0 0 0 0 .16 0 0 0 .4 -.12'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* le reflet : une lumière rasante traverse la feuille pendant qu'elle se pose */
+html.gp-cq5 .gp-fe.gp-sec::after,html.gp-cq6 .gp-fe.gp-sec::after{content:"";position:absolute;inset:0;border-radius:2px;
+  background:linear-gradient(112deg,rgba(255,250,236,0) 42%,rgba(255,250,236,.42) 50%,rgba(255,250,236,0) 58%) no-repeat;background-size:320% 100%;
+  background-position:calc(var(--gp-a,1)*115% - 8%) 0;opacity:calc(1 - var(--gp-a,1)*var(--gp-a,1)*var(--gp-a,1))}
+
+/* ───────── raffinements du vélin (?cq=7, 8, 9, ou ensemble ?cq=789) ───────── */
+/* 7 · le calque dépoli : les grandes feuilles deviennent un vrai papier calque, ce qui passe dessous se lit adouci, avec un grain très fin */
+html.gp-cq7 .gp-fe:not(.gp-sec){background:rgba(241,233,217,.5);-webkit-backdrop-filter:blur(2.2px) saturate(.92);backdrop-filter:blur(2.2px) saturate(.92);
+  box-shadow:inset 0 1px 0 rgba(255,253,247,1),inset 0 3px 0 rgba(255,253,247,.35)}
+html.gp-cq7 .gp-fe:not(.gp-sec)::before{content:"";position:absolute;inset:0;mix-blend-mode:multiply;opacity:.55;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .4 0 0 0 0 .26 0 0 0 .42 -.12'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* 8 · le bord frangé : le bord de la feuille posée n'est plus coupé à la règle */
+html.gp-cq8 .gp-fe.gp-sec{filter:url(#gp-frange);border-radius:0}
+/* 9 · posée à la main : la feuille arrive très légèrement de biais, une fois d'un côté, une fois de l'autre, et se redresse en se posant */
+html.gp-cq9 .gp-fe.gp-sec{transform-origin:50% 0;rotate:calc((1 - var(--gp-a,1))*1.1deg*var(--gp-s,1))}
+html.gp-cq9 .gp-fe.gp-sec[data-s="1"]{--gp-s:-1}
+
+/* ───────── 21 décembre, après la mise en ligne : des calques plus fins, sans bord blanc ; la frise et le globe gardent une teinte claire ───────── */
+/* les grandes parties : plus de liseré blanc, un simple filet très fin et une ombre courte */
+html.gp-cq7 .gp-fe:not(.gp-sec){background:rgba(240,232,216,calc(.46 + .28*var(--gp-a,0)));box-shadow:inset 0 1px 0 rgba(96,72,38,.13)}
+html.gp-cq7 .gp-fe:not(.gp-sec)::before{opacity:.32}
+html.gp-cq7 .gp-om{height:calc(6px + (1 - var(--gp-a,0))*46px);
+  background:linear-gradient(to bottom,rgba(70,46,16,0),rgba(70,46,16,calc(.02 + var(--gp-a,0)*.025)) 60%,rgba(70,46,16,calc(.04 + var(--gp-a,0)*.05)))}
+/* les feuilles posées : plus de liseré clair, un bord fin, une ombre plus légère */
+html.gp-cq7 .gp-fe.gp-sec{border-radius:1px;
+  box-shadow:inset 0 0 0 1px rgba(96,72,38,.1),
+    0 calc(4px + (1 - var(--gp-a,1))*30px) calc(14px + (1 - var(--gp-a,1))*60px) calc(-8px + (1 - var(--gp-a,1))*6px) rgba(70,46,16,calc(.22 - (1 - var(--gp-a,1))*.1))}
+html.gp-cq7 .gp-fe.gp-sec::before{opacity:.7}
+html.gp-cq7 .gp-fe.gp-sec::after{background-image:linear-gradient(112deg,rgba(255,250,236,0) 42%,rgba(255,250,236,.22) 50%,rgba(255,250,236,0) 58%)}
+/* la frise et le globe : une feuille claire, à peine plus lumineuse que le Lin, pour ne rien ôter à ce qu'on y regarde */
+html.gp-cq7 .gp-fe.gp-sec.gp-cl{background:linear-gradient(178deg,rgba(244,237,223,.9),rgba(241,233,217,.9))}
+html.gp-cq7 .gp-fe.gp-sec.gp-cl::before{opacity:.28}
+

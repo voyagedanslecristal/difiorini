@@ -1799,27 +1799,106 @@ body[data-xe=satin] .col[aria-pressed] .bk .rs li{padding-top:7px!important;padd
 <!-- Publication (21 décembre 2026) : cette page est affichée dans difiorini.com/research, sous la vraie barre de menu du site
      (la même que sur Writing). Ouverte seule, elle renvoie vers /research. Les panneaux d'essais restent cachés (?essais=1 pour les revoir). -->
 <script>(function(){var q=location.search,H=document.documentElement;if(window.top===window&&!/[?&]seule=1/.test(q)){location.replace('/research'+(/[?&]essais=1/.test(q)?'?essais=1':''));return}
-if(/[?&]essais=1/.test(q))H.classList.add('essais');if(!/[?&]objets=4/.test(q))H.classList.add('sept7');H.classList.add('emb');var m=q.match(/[?&]dp=([1-3])/);if(m)H.setAttribute('data-dp',m[1]);m=q.match(/[?&]tc=([a-z]+)/);if(m)H.setAttribute('data-tc',m[1]);})();</script>
+if(/[?&]essais=1/.test(q))H.classList.add('essais');if(!/[?&]objets=4/.test(q))H.classList.add('sept7');H.classList.add('emb');var m=q.match(/[?&]ac=([1-7])/);if(m){H.setAttribute('data-ac',m[1]);if(m[1]>2){H.setAttribute('data-td','2');H.setAttribute('data-tc',m[1]==='7'?'ocre':'bistre')}}m=q.match(/[?&]tc=([a-z]+)/);if(m)H.setAttribute('data-tc',m[1]);m=q.match(/[?&]td=([1-3])/);if(m)H.setAttribute('data-td',m[1]);})();</script>
 <style>
-html:not(.essais) #vb,html:not(.essais) #vr,html:not(.essais) #ex{display:none!important}
+html:not(.essais) #vb,html:not(.essais) #vr,html:not(.essais) #ex,html:not(.essais) #zs{display:none!important}
+/* recherches dont le texte n'est pas encore écrit : annoncées « À paraître », elles ne s'ouvrent pas (?essais=1 les ouvre) */
+html:not(.essais) .rs li.apa{cursor:default}
+html:not(.essais) .rs li.apa b::after{content:'À paraître';margin-left:1em;font:500 8.5px/1 'Outfit',system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;opacity:.62;vertical-align:.18em}
+html:not(.essais) .pn.sansTx .bk .go{visibility:hidden}
+html:not(.essais) .ix p.apa{opacity:.5;cursor:default}
 html.sept7 .hero .tw8,html.sept7 .hero .cg8,html.sept7 .hero .fig,html.sept7 .hero .xo,html.sept7 .hero .rf,html.sept7 .hero .rfo,html.sept7 .hero .au8,html.sept7 .hero .dc8:not(.s7d),html.sept7 .hero .lzw,html.sept7 .hero .dlb,html.sept7 .hero .hd{display:none!important}
 html.emb .sb{display:none!important}
 html.emb body{padding-top:0!important}
 html.emb .stage{height:100vh!important}
 html.emb #ld,html.emb #gr,html.emb #rp,html.emb #se{top:0!important}
 /*DP*/
-/* retouches fines (?dp=) : 1 quatre bijoux glissent un peu ; 2 seuls le triton, les palmettes et la bulla bougent ; 3 rien ne bouge, les lettres claires sont renforcées */
-html[data-dp="3"] body .hero .hl.hk{filter:drop-shadow(0 0 1px rgba(30,22,12,.9)) drop-shadow(0 1px 5px rgba(30,22,12,.55))}
-/* couleurs du titre (?tc=) */
+/* Accueil, essais du 21 décembre 2026. Rien n'est actif sans paramètre dans l'adresse.
+   ?ac= le placement du titre. Les lignes sont posées par leur ligne de base, dans les unités des bijoux (--x0, --y0, --u) :
+        le texte garde la même place par rapport à eux sur tous les écrans. Plus aucune lettre n'est coupée ni frôlée par
+        le bord d'un bijou ; seul « de la » traverse encore le camée, en clair sur le lapis.
+        1 : le triton prend place dans la ligne, entre « sur l’ » et « art » ; 2 : « sur l’art » d'un seul tenant, à gauche du triton.
+   ?tc= l'encre du titre (noir, bistre, nuit, lapis, grenat, beige).
+   ?td= le dessin du texte : 1 les mots de liaison en italique ; 2 grands mots et petits mots ; 3 Cormorant, plus fin. */
+@media (min-width:761px){
+/* --fu : corps du titre en unités des bijoux ; --fc : son plafond sur une page étroite (les mots gardent leur place entre les bijoux) ;
+   --kb : hauteur de la ligne de base dans la boîte du mot ; --awe : largeur du mot « art » (en corps) ;
+   --xs : bord droit de « sur l’ » (unités des bijoux) ; --dy : décalage des lignes pour une autre police */
+html[data-ac]{--fu:87.84;--fc:11.65cqw;--kb:.8545;--awe:1.0112;--xs:516;--dy:0}
+html[data-ac][data-td="1"]{--xs:513}
+html[data-ac][data-td="2"]{--xs:511}
+html[data-ac][data-td="3"]{--fu:86.1;--fc:11.2cqw;--kb:.8185;--awe:1.0906;--xs:519;--dy:.9}
+html[data-ac] body[data-hy=aff] .hero .hl{--fs:min(calc(var(--fu)*var(--u)),var(--fc));--aw:calc(var(--fs)*var(--awe));font-size:var(--fs)!important}
+html[data-ac] body[data-hy=aff] .hero .hl .a{top:calc(var(--y0) + (206.26 + var(--dy))*var(--u) - var(--fs)*var(--kb))!important}
+html[data-ac] body[data-hy=aff] .hero .hl .b{top:calc(var(--y0) + (286.06 + var(--dy))*var(--u) - var(--fs)*var(--kb))!important}
+html[data-ac] body[data-hy=aff] .hero .hl :is(.c,.d){top:calc(var(--y0) + (424.2 + var(--dy))*var(--u) - var(--fs)*var(--kb))!important}
+html[data-ac] body[data-hy=aff] .hero .hl .e{top:calc(var(--y0) + (558.3 + var(--dy))*var(--u) - var(--fs)*var(--kb))!important}
+html[data-ac] body[data-hy=aff] .hero .hl .f{top:calc(var(--y0) + (670.37 + var(--dy))*var(--u) - var(--fs)*var(--kb)*1.06)!important}
+html[data-ac] body[data-hy=aff] .hero .hl :is(.d,.f){right:calc(24.8*var(--u))!important}
+/* 1 : « art » reste au bord droit, à distance de l'anse du triton ; quand la page s'élargit et que le triton s'éloigne du bord,
+       « art » l'accompagne. « sur l’ » se tient à gauche du triton. --rc : marge de la colonne de droite, --rb : celle de « art ». */
+html[data-ac="1"] body[data-hy=aff] .hero .hl{--rc:max(calc(12*var(--u)),min(calc(24.8*var(--u)),calc(100cqw - var(--x0) - 643.3*var(--u) - var(--aw))));--rb:max(var(--rc),calc(100cqw - var(--x0) - 661.3*var(--u) - var(--aw)))}
+html[data-ac="1"] body[data-hy=aff] .hero .hl :is(.d,.f){right:var(--rc)!important}
+html[data-ac="1"] body[data-hy=aff] .hero .hl .b{right:var(--rb)!important}
+html[data-ac="1"] body[data-hy=aff] .hero .hl .b .s7q{margin-right:calc(100cqw - var(--rb) - var(--aw) - var(--x0) - var(--xs)*var(--u))}
+/* en italique, « sur l’ » descend plus près de la bélière de la bulla : la ligne remonte d'un rien */
+html[data-ac="1"][data-td="1"] body[data-hy=aff] .hero .hl .b{top:calc(var(--y0) + 284*var(--u) - var(--fs)*var(--kb))!important}
+/* 2 : la ligne entière s'arrête juste avant le triton, au-dessus de la bulla */
+html[data-ac="2"] body[data-hy=aff] .hero .hl .b{right:calc(100cqw - var(--x0) - 505*var(--u))!important;top:calc(var(--y0) + (283.6 + var(--dy))*var(--u) - var(--fs)*var(--kb))!important}
+/* dessins du texte */
+html[data-td="1"] .hero .hl .lw,html[data-td="2"] .hero .hl .lw{font-style:italic}
+html[data-td="2"] .hero .hl .lw{font-size:.64em}
+html[data-ac][data-td="2"] body[data-hy=aff] .hero .hl .c{left:calc(var(--x0) + 88*var(--u))!important;top:calc(var(--y0) + 409.06*var(--u) - var(--fs)*var(--kb))!important}
+html[data-td="3"] body[data-hy=aff] .hero .hl{font-family:'Cormorant Garamond','EB Garamond',Georgia,serif!important;font-weight:500}
+/* 3, 4 : le texte traverse les bijoux, comme sur la référence d'origine (dessin « grands mots, petits mots », encre bistre).
+   Chaque mot est posé dans les unités des bijoux, en largeur comme en hauteur : les croisements sont les mêmes sur tous les écrans
+   et aucun n'est un simple frôlement (une lettre est franchement traversée, ou elle garde ses distances).
+   --ql, --qr : bords des colonnes de gauche et de droite (ils ne sortent jamais de la page quand elle est plus étroite).
+   3 : « Recherches » passe sous l'oudjat, « sur l’ » est posé sur la bélière de la bulla, « de la » sur le camée,
+       l'anneau du serpent traverse « parure, » et la bulla recouvre le haut de « gemmes ».
+   4 : au plus près des lignes actuelles. « sur l’art » reste une ligne, le triton entre ses deux mots ; sa perle tombe devant « parure, ». */
+html[data-ac="3"],html[data-ac="4"]{--fu:86.4;--fc:11.834cqw;--qyb:348.8;--qyd:474.33;--qxd:1.6}
+html[data-ac="4"]{--qyb:286.1;--qyd:404.25;--qxd:0}
+html[data-td]:is([data-ac="3"],[data-ac="4"]) body[data-hy=aff] .hero .hl{--ql:max(calc(24.8*var(--u)),calc(var(--x0) + 47.2*var(--u)));--qr:max(calc(10*var(--u)),calc(100cqw - var(--x0) - 729.3*var(--u)))}
+html[data-td]:is([data-ac="3"],[data-ac="4"]) body[data-hy=aff] .hero .hl .a{left:var(--ql)!important;top:calc(var(--y0) + 175.3*var(--u) - var(--fs)*var(--kb))!important}
+html[data-td]:is([data-ac="3"],[data-ac="4"]) body[data-hy=aff] .hero .hl .b{right:var(--qr)!important;top:calc(var(--y0) + var(--qyb)*var(--u) - var(--fs)*var(--kb))!important}
+html[data-td]:is([data-ac="3"],[data-ac="4"]) body[data-hy=aff] .hero .hl .c{left:calc(var(--x0) + 88*var(--u))!important;top:calc(var(--y0) + 409.06*var(--u) - var(--fs)*var(--kb))!important}
+html[data-td]:is([data-ac="3"],[data-ac="4"]) body[data-hy=aff] .hero .hl .d{right:calc(var(--qr) + var(--qxd)*var(--u))!important;top:calc(var(--y0) + var(--qyd)*var(--u) - var(--fs)*var(--kb))!important}
+html[data-td]:is([data-ac="3"],[data-ac="4"]) body[data-hy=aff] .hero .hl .e{left:var(--ql)!important;top:calc(var(--y0) + 531.37*var(--u) - var(--fs)*var(--kb))!important}
+html[data-td]:is([data-ac="3"],[data-ac="4"]) body[data-hy=aff] .hero .hl .f{right:var(--qr)!important;top:calc(var(--y0) + 670.37*var(--u) - var(--fs)*var(--kb)*1.06)!important}
+/* 3 : « sur l’ » quitte la ligne pour la bélière (350.9 : son bord gauche, en unités des bijoux ; 2.1233 : largeur de « sur l’art », en corps) */
+html[data-ac="3"][data-td] body[data-hy=aff] .hero .hl .b .lw{position:relative;left:calc(var(--x0) + 350.9*var(--u) - (100cqw - var(--qr) - 2.1233*var(--fs)))}
+/* 4 : « sur l’ » s'arrête avant le triton (511 : son bord droit, en unités des bijoux) */
+html[data-ac="4"][data-td] body[data-hy=aff] .hero .hl .b .s7q{margin-right:calc(100cqw - var(--qr) - var(--aw) - var(--x0) - 511*var(--u))}
+/* 5, 6, 7 : la version 4 poussée vers l'affiche de référence : lettres plus grandes et serrées, qui entrent franchement
+   dans les bijoux (oudjat sur trois lettres, bulla sur « p » et « mes »). 5 : EB Garamond ; 6 : Playfair Display, plus contrasté ;
+   7 : le même en ocre. --q1 … --q6 : lignes de base ; --qls : serrage ; --qcx : « de la » sur le camée. */
+html[data-ac="5"]{--fu:106;--fc:14.52cqw;--awe:.9062;--qls:-.035em;--q1:180;--q2:262;--q3:409.06;--q4:434;--qbr:0;--q5:538;--q6:674;--qcx:84}
+html:is([data-ac="6"],[data-ac="7"]){--fu:92;--fc:12.61cqw;--kb:.9155;--awe:1.162;--qls:-.045em;--q1:180;--q2:257;--q3:409.06;--q4:438;--qbr:3.5;--q5:538;--q6:674;--qcx:86}
+html[data-td]:is([data-ac="5"],[data-ac="6"],[data-ac="7"]) body[data-hy=aff] .hero .hl{--ql:max(calc(24.8*var(--u)),calc(var(--x0) + 47.2*var(--u)));--qr:max(calc(10*var(--u)),calc(100cqw - var(--x0) - 729.3*var(--u)));letter-spacing:var(--qls)}
+html[data-td]:is([data-ac="6"],[data-ac="7"]) body[data-hy=aff] .hero .hl{font-family:'Playfair Display','EB Garamond',Georgia,serif!important}
+html[data-td]:is([data-ac="5"],[data-ac="6"],[data-ac="7"]) body[data-hy=aff] .hero .hl .a{left:var(--ql)!important;top:calc(var(--y0) + var(--q1)*var(--u) - var(--fs)*var(--kb))!important}
+html[data-td]:is([data-ac="5"],[data-ac="6"],[data-ac="7"]) body[data-hy=aff] .hero .hl .b{right:calc(var(--qr) - var(--qbr)*var(--u))!important;top:calc(var(--y0) + var(--q2)*var(--u) - var(--fs)*var(--kb))!important}
+html[data-td]:is([data-ac="5"],[data-ac="6"],[data-ac="7"]) body[data-hy=aff] .hero .hl .b .s7q{margin-right:calc(100cqw - var(--qr) + var(--qbr)*var(--u) - var(--aw) - var(--x0) - var(--xs)*var(--u))}
+html[data-td]:is([data-ac="5"],[data-ac="6"],[data-ac="7"]) body[data-hy=aff] .hero .hl .c{left:calc(var(--x0) + var(--qcx)*var(--u))!important;top:calc(var(--y0) + var(--q3)*var(--u) - var(--fs)*var(--kb))!important}
+html[data-td]:is([data-ac="5"],[data-ac="6"],[data-ac="7"]) body[data-hy=aff] .hero .hl .d{right:var(--qr)!important;top:calc(var(--y0) + var(--q4)*var(--u) - var(--fs)*var(--kb))!important}
+html[data-td]:is([data-ac="5"],[data-ac="6"],[data-ac="7"]) body[data-hy=aff] .hero .hl .e{left:var(--ql)!important;top:calc(var(--y0) + var(--q5)*var(--u) - var(--fs)*var(--kb))!important}
+html[data-td]:is([data-ac="5"],[data-ac="6"],[data-ac="7"]) body[data-hy=aff] .hero .hl .f{right:var(--qr)!important;top:calc(var(--y0) + var(--q6)*var(--u) - var(--fs)*var(--kb)*1.06)!important}
+}
+/* encres du titre */
 html[data-tc] body:not(#_) .hero .hl:not(.hk):not(.hg):not(.hgo) :is(span,span *){color:var(--tc)!important}
 html[data-tc="noir"]{--tc:#1C1916}
-html[data-tc="sepia"]{--tc:#4A3324}
+html[data-tc="bistre"]{--tc:#3A2A1F}
+html[data-tc="ocre"]{--tc:#86713F}
 html[data-tc="nuit"]{--tc:#14213F}
 html[data-tc="lapis"]{--tc:#233F8C}
 html[data-tc="grenat"]{--tc:#5C1D24}
-html[data-tc="bronze"]{--tc:#39402C}
+/* beige : la teinte du titre aux premiers réglages de la page (--ha du réglage « olive »), avant le gris graphite */
+html[data-tc="beige"]{--tc:#968768}
 /*/DP*/
 </style>
+<link rel="stylesheet" href="edition.css?v=2">
+<script src="edition.js?v=2"></script>
 </head>
 <body data-xpz="fivm" data-xau="oui" data-xac="oui" data-xaq="oui" data-xeb="oui" data-xcn="oui" data-xe="satin" data-mb="deb" data-mh="mo" data-mk="bas" data-ul="plu" data-ca="band" data-se="mont" data-vt="oui" data-bg="cha" data-in="mar" data-hi="non" data-pl="chaude" data-tx="haut" data-tt="my" data-fi="cl" data-tr="no" data-om="no" data-so="glissee" data-bt="non" data-on="non" data-pa="carton" data-hr="lt" data-ht="affiche" data-ls="epure" data-im="nu" data-it="pc" data-fl="fins" data-cb="nuit" data-cy="pc" data-ce="non" data-ck="non" data-ch="fin" data-tc="encre" data-tp="pied" data-ti="lia" data-sw="my" data-sv="di" data-ic="tj" data-ig="doux" data-ot="pap" data-oc="une" data-ol="sans" data-os="oui" data-og="bouton" data-ok="haut" data-nv="non" data-dv="lig" data-hk="olive" data-ho="oui" data-kc="musee" data-kh="gauche" data-kf="creme" data-kb="fin" data-kw="et" data-kd="out" data-rv="gli" data-bs="contour" data-co="ouv" data-io="id" data-iz="fixe" data-vz="gr" data-uc="or" data-bc="gauche" data-hy="aff" data-hz="my" data-gl="non" data-hq="oui" data-hs="oui" data-hw="pc" data-ft="gar" data-km="aplat" data-kv="plat" data-ki="filet" data-kq="or" data-tk="rom" data-te="brun" data-sl="non" data-sj="just" data-ss="gar" data-sp="aere" data-kx="non" data-ef="lig" data-ry="vif" data-cu="non" data-pt="oui" data-bf="oui" data-px="non" data-at="fondu" data-ar="pose" data-ac="encre" data-ao="fondu" data-al="toujours" data-am="fixe" data-ak="creme" data-af="papier" data-ag="fin" data-ae="sans" data-ad="sans" data-wf="filet" data-wa="fondu" data-wp="gauche" data-nf="index" data-np="large" data-na="ens" data-nh="couleur" data-qf="ital" data-as="ens" data-mr="non" data-mm="papier" data-mo="non" data-mv="img" data-md="breve" data-mz="moy" data-mw="oui" data-gv="pap" data-gr="passe" data-gi="vis" data-lm="velin" data-lf="carre" data-la="sans" data-lo="plat" data-mi="casa" data-ms="aff" data-hl="lettre" data-ld="sans" data-qap="oui" data-qbn="oui" data-qbm="oui" data-qfp="oui" data-qca="oui" data-qts="oui" data-qam="oui" data-qtc="oui" data-yt="deu" data-eh="oui" data-ea="oui" data-eb="oui" data-ee="oui" data-ra="col" data-yc="cla" data-ys="oui" data-dg="par" data-ds="oui" data-ja="oui" data-jc="oui" data-sn="oui" data-gn="oui" data-dm="oui" data-xla="lam" data-xor="oui" data-xba="oui" data-xjo="oui" data-xpo="oui" data-xtr="fil" data-xfg="cri">
 <nav class="sb" aria-label="Menu du site, aperçu"><div class="st"><span><b>English</b> · Français · Italiano · 中文</span><span>LinkedIn · Contact</span></div><div class="nv"><span>About</span><span>The Art of Adornment</span></div><div class="lg">Di Fiorini<small>Creative &amp; Strategic Director<br>Art &amp; Jewellery Historian</small></div><div class="nv r"><span>Creative Direction</span><b>Research</b><span>Writing</span></div></nav>
@@ -2118,7 +2197,8 @@ vr.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  /* l'encadré d'essais se range du côté opposé au carton ouvert, pour ne pas couvrir sa liste (sauf s'il a été déplacé à la main) */
  let exUser=false,exDT=0;const exDock=()=>{if(!ex||exUser||MM||innerWidth<=760)return;const w=ex.offsetWidth||372,left=act>0&&!rpOn&&(N-1-act)*S<w+8&&act*S>=w+8,r=left?Math.max(8,innerWidth-w-12):12;if(Math.abs(parseFloat(ex.style.right||'12')-r)<1)return;ex.style.transition='right .5s cubic-bezier(.2,.7,.2,1)';ex.style.right=r+'px';if(!ex.style.bottom)ex.style.bottom='12px';clearTimeout(exDT);exDT=setTimeout(()=>{ex.style.transition=''},560)};
  /* la page se lit sur verre ; son arrivée se choisit dans l'encadré (le frontispice demande de la largeur) */
- const rpD=()=>'ver',rpA=()=>'col',rpTi=()=>{if(mob())return '';const v=B.dataset.rt;return v==='res'||v==='neg'?v:''},rpAW=()=>RP.dataset.a==='fro'?RP.clientWidth/2:(RP.clientWidth||innerWidth);
+ const ED=!!window.EDITION;if(ED)Object.assign(TX,EDITION.TX);
+ const rpD=()=>ED?'ed':'ver',rpA=()=>ED?'ed':'col',rpTi=()=>{if(mob())return '';const v=B.dataset.rt;return v==='res'||v==='neg'?v:''},rpAW=()=>RP.dataset.a==='fro'?RP.clientWidth/2:(RP.clientWidth||innerWidth);
  const rpTop=el=>{const sh=RP.querySelector('.rpsh');return el.getBoundingClientRect().top-sh.getBoundingClientRect().top+sh.scrollTop};
  /* cadrage de l'œuvre dans la page : vue entière (n = -1), calée comme dans le carton, ou détail n. Les images de petite définition ne sont presque pas agrandies. */
  const rpBox=n=>{const q=IMN[rpI]||[1000,1420],iw=q[0],ih=q[1],RW=rpAW(),RH=RP.clientHeight||1,cy=(C[rpI-1].cy||50)/100,s=Math.max(RW/iw,RH/ih);
@@ -2141,11 +2221,12 @@ vr.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  C.forEach((c,i)=>{if(!c.bi)return;const im=new Image();im.onload=()=>{if(im.naturalWidth){IMN[i+1]=[im.naturalWidth,im.naturalHeight];gxLay();if(rpOn&&rpI===i+1)rpLay()}};im.src='img/'+c.bi});
  fitHook=()=>{exDock();gxLay();if(rpOn){if(RP.dataset.d!==rpD()||(RP.dataset.a||'')!==rpA())rpDraw();rpLay()}};
  /* vue du visiteur (la suite floutée, à demander) ou la vôtre (tout en clair) */
- const rpView=()=>{const v=(B.dataset.zw||'moi')==='vis';RP.dataset.w=v?'vis':'moi';RP.querySelectorAll('.rpbk.g .rpp,.rpbk.g .rpsrc').forEach(g=>{if(v)g.setAttribute('aria-hidden','true');else g.removeAttribute('aria-hidden')})};
+ const rpView=()=>{const v=!document.documentElement.classList.contains('essais')||(B.dataset.zw||'moi')==='vis';RP.dataset.w=v?'vis':'moi';RP.querySelectorAll('.rpbk.g .rpp,.rpbk.g .rpsrc').forEach(g=>{if(v)g.setAttribute('aria-hidden','true');else g.removeAttribute('aria-hidden')})};
  const rpDraw=()=>{const i=rpI,k=rpK,c=C[i-1],r=c.r[k],own=TX[i+'-'+k],t=own||TX['1-1'],D=DET[i],L=t.s.length,A=rpA(),gx=gxHTML(i)+'<span class="lz" aria-hidden="true"></span>';
   RP.dataset.d=rpD();if(A)RP.dataset.a=A;else delete RP.dataset.a;RP.setAttribute('role','dialog');RP.setAttribute('aria-label','Recherche : '+r[0]);RP.style.setProperty('--bi','url(img/'+c.bi+')');RP.style.setProperty('--amb',c.am||'#0A0D18');RP.style.setProperty('--vc',VO[i]||.46);
-  const all=[];C.forEach((cc,a)=>cc.r.forEach((rr,b)=>all.push([a+1,b])));const at=all.findIndex(x=>x[0]===i&&x[1]===k),nx=all[(at+1)%all.length],nc=C[nx[0]-1];
+  const all=[];C.forEach((cc,a)=>cc.r.forEach((rr,b)=>{if(document.documentElement.classList.contains('essais')||TX[(a+1)+'-'+b])all.push([a+1,b])}));const at=all.findIndex(x=>x[0]===i&&x[1]===k),nx=all[(at+1)%all.length],nc=C[nx[0]-1];
   const mail='mailto:'+MAIL+'?subject='+encodeURIComponent('Bibliothèque de recherche · '+r[0]);
+  if(ED){delete RP.dataset.t;RP.innerHTML=EDITION.html({i,k,c,r,t,C,TX,all,nx,mail,ital,integral:!PUB||/[?&]integral=1/.test(location.search)});clearTimeout(rpPlTm);rpPlTm=0;rpPl=rpPlW=-1;RP.classList.remove('rpsc','rpv');EDITION.vie(RP);RP.querySelector('.rpsh').addEventListener('scroll',rpProg,{passive:true});return}
   const sec=s=>'<div class="rpgr"><div class="rpmg"><h2>'+s.h+'</h2><p class="rpn">'+s.n+'</p></div><div class="rpp">'+s.p.map(x=>'<p>'+x+'</p>').join('')+'</div></div>';
   const gate='<div class="rpgt"><p class="rpgk">La suite se lit sur demande</p><p class="rpgp">'+(NB[L-1]||'La suite')+' et les sources complètent cette recherche.</p><a class="rpgb" href="'+mail+'">Demander à lire la suite <span aria-hidden="true">→</span></a></div>';
   const chs=t.s.map((s,n)=>'<li data-s="'+n+'">'+s.h+'</li>').join(''),T=rpTi(),mots=t.s.reduce((a,s)=>a+s.p.join(' ').replace(/<[^>]+>/g,'').split(/\s+/).length,0),h1='<p class="rpk">'+c.s+'<i>·</i>Recherche</p><h1 class="rpt">'+ital(r[0])+'</h1><p class="rps">'+r[1]+'</p><p class="rpmt">'+(NB[L]||L+' chapitres')+' · '+Math.max(1,Math.round(mots/220))+' min de lecture</p>';
@@ -2155,22 +2236,27 @@ vr.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
     +(n===L-1?'<div class="rpgr"><div class="rpmg"><h2>Sources</h2></div><ul class="rpsrc">'+t.src.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>'+(n?'<p class="rpg2"><a href="'+mail+'">Demander à lire la suite →</a></p>':''):'')+'</div>'+(n===1?gate:'')+'</section>'});
   RP.innerHTML='<div class="rpim" aria-hidden="true"><i class="s">'+gx+'</i><i>'+gx+'</i></div><span class="rpve"></span>'
    +'<div class="rpsh" tabindex="-1">'+(T?'<header class="rphd">'+h1+'</header>':'')+'<div class="rpcw"><header class="rpcv"><div class="rpcm">'+(T?'':h1)+'<p class="rpc2">'+t.c+'</p><ol class="rpsm" aria-label="Chapitres">'+chs+'</ol><button type="button" class="rplr">Lire la recherche <span aria-hidden="true">↓</span></button></div><span class="rpcu" aria-hidden="true">Lire</span></header>'+h
-   +'<div class="rpn3"><p>À lire ensuite</p><div>'+[nx,[(i+(nx[0]!==i?1:0))%C.length+1,0],[(i+(nx[0]!==i?2:1))%C.length+1,0]].map(q=>{const cc=C[q[0]-1];return '<button type="button" class="rpn3c" data-r="'+q[0]+'-'+q[1]+'"><span class="v" style="--b:url(img/'+cc.bi+')"></span><span class="k">'+cc.s+'</span><b>'+ital(cc.r[q[1]][0])+'</b></button>'}).join('')+'</div></div>'
+   +'<div class="rpn3"><p>À lire ensuite</p><div>'+(document.documentElement.classList.contains('essais')?[nx,[(i+(nx[0]!==i?1:0))%C.length+1,0],[(i+(nx[0]!==i?2:1))%C.length+1,0]]:all.filter(q=>q[0]!==i||q[1]!==k).slice(0,3)).map(q=>{const cc=C[q[0]-1];return '<button type="button" class="rpn3c" data-r="'+q[0]+'-'+q[1]+'"><span class="v" style="--b:url(img/'+cc.bi+')"></span><span class="k">'+cc.s+'</span><b>'+ital(cc.r[q[1]][0])+'</b></button>'}).join('')+'</div></div>'
    +'<button type="button" class="rpnw" data-r="'+nx[0]+'-'+nx[1]+'"><span>Recherche suivante'+(nx[0]!==i?' · '+nc.s:'')+'</span><b>'+ital(nc.r[nx[1]][0])+'</b><i aria-hidden="true">→</i></button></div></div>'
    +'<button type="button" class="rpvb">Voir l’œuvre seule</button><button type="button" class="rpx" aria-label="Fermer la recherche et revenir à la collection '+c.s+'">← '+c.s+'</button>'+(c.ca?'<span class="rpca">'+c.ca+'</span>':'')+'<div class="rpfl" aria-hidden="true"><i></i></div><ol class="rprl" aria-label="Chapitres">'+chs+'</ol>';
   clearTimeout(rpPlTm);rpPlTm=0;rpPl=rpPlW=-1;RP.style.setProperty('--rd',0);RP.classList.remove('rpsc','rpv');rpView();
   RP.querySelector('.rpsh').addEventListener('scroll',rpProg,{passive:true})};
  const rpFocus=()=>{const sh=RP.querySelector('.rpsh');if(sh)try{sh.focus({preventScroll:true})}catch(_){}};
- const rpOpen=(i,k,li)=>{if(!C[i-1]||!C[i-1].r[k])return;clearTimeout(rpT);clearTimeout(rpSw);if(tour)tourEnd();mtClose();ixClose();krClear();rpI=i;rpK=k;rpLi=li||null;const was=rpOn;rpOn=true;RP.hidden=false;RP.classList.remove('rsw','clo');rpDraw();rpLay();
+ const PUB=!document.documentElement.classList.contains('essais'),lue=(i,k)=>!PUB||!!TX[i+'-'+k];
+ C.forEach((c,i)=>c.r.forEach((r,k)=>{if(TX[(i+1)+'-'+k])return;const l=lisOf(i+1)[k];if(l){l.classList.add('apa');if(PUB){l.removeAttribute('role');l.setAttribute('aria-disabled','true')}}const x=stage.querySelector('.ix [data-r="'+(i+1)+'-'+k+'"]');if(x)x.classList.add('apa')}));
+ P.slice(1).forEach((p,i)=>{if(!C[i].r.some((r,k)=>TX[(i+1)+'-'+k]))p.classList.add('sansTx')});
+ const rpOpen=(i,k,li)=>{if(!C[i-1]||!C[i-1].r[k]||!lue(i,k))return;clearTimeout(rpT);clearTimeout(rpSw);if(tour)tourEnd();mtClose();ixClose();krClear();rpI=i;rpK=k;rpLi=li||null;const was=rpOn;rpOn=true;RP.hidden=false;RP.classList.remove('rsw','clo');rpDraw();rpLay();
   if(!was){void RP.offsetWidth;B.classList.add('rpo');RP.classList.add('on')}
   requestAnimationFrame(()=>{rpLay();rpFocus()});tm=performance.now()};
  const rpClose=quiet=>{if(!rpOn)return;rpLay();rpOn=false;RP.classList.add('clo');RP.classList.remove('on');B.classList.remove('rpo');clearTimeout(rpT);clearTimeout(rpSw);clearTimeout(rpPlTm);rpPlTm=0;rpT=setTimeout(()=>{if(!rpOn){RP.hidden=true;RP.classList.remove('clo');RP.innerHTML=''}},640);tm=performance.now();if(exAuto){exAuto=false;exSet(false);exDock()}const li=rpLi;rpLi=null;if(!quiet&&li&&P[act]&&P[act].contains(li))try{li.focus({preventScroll:true})}catch(_){}};
+ /* lien direct vers une recherche : ?lire=3-0 */
+ const lk=location.search.match(/[?&]lire=(\d)-(\d)/);if(lk)setTimeout(()=>{if(SE)seEnter();if(lue(+lk[1],+lk[2]))jumpOpen(+lk[1],+lk[2])},700);
  const jumpOpen=(i,k)=>{clearTimeout(jumpT);if(tour)tourEnd();const mv=i!==act;if(mv)go(i);jumpT=setTimeout(()=>rpOpen(i,k,lisOf(i)[k]),mv?1450:30)};
  const rpGo=(i,k)=>{if(!rpOn)return;clearTimeout(rpSw);RP.classList.add('rsw');rpSw=setTimeout(()=>{rpI=i;rpK=k;rpLi=lisOf(i)[k]||null;if(i!==act){rpNav=true;go(i)}rpDraw();rpLay();void RP.offsetWidth;RP.classList.remove('rsw');rpFocus()},230)};
  const rpVoir=v=>{RP.classList.toggle('rpv',v);const b=RP.querySelector('.rpvb');if(b)b.textContent=v?'Revenir au texte':'Voir l’œuvre seule';if(v)rpPlate(-2);else rpProg()};
  const rpRefresh=()=>{if(!rpOn)return;rpDraw();rpLay();requestAnimationFrame(rpLay)};
  const rpTo=(el,off)=>{const sh=RP.querySelector('.rpsh');if(sh&&el)try{sh.scrollTo({top:Math.max(0,rpTop(el)-(off||0)),behavior:'smooth'})}catch(_){}};
- RP.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;if(t.closest('.rpx')){rpClose();return}if(t.closest('.rpvb')||RP.classList.contains('rpv')){rpVoir(!RP.classList.contains('rpv'));return}const r=t.closest('[data-r]');if(r){const q=r.dataset.r.split('-').map(Number);rpGo(q[0],q[1]);return}
+ RP.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;if(t.closest('.rpx,.edx')){rpClose();return}if(t.closest('.rpvb')||RP.classList.contains('rpv')){rpVoir(!RP.classList.contains('rpv'));return}const r=t.closest('[data-r]');if(r){const q=r.dataset.r.split('-').map(Number);rpGo(q[0],q[1]);return}
   const sh=RP.querySelector('.rpsh'),a=RP.dataset.a,one=a==='col'||a==='fro',ch=t.closest('[data-s]');
   if(ch&&sh){const b=RP.querySelectorAll('.rpbk')[+ch.dataset.s];rpTo(b,sh.clientHeight*(one?.1:.14));return}
   if(sh&&!one&&RP.dataset.d!=='mob'&&(t.closest('.rplr')||(t.closest('.rpcv')&&sh.scrollTop<40)))rpTo(RP.querySelector('.rpbk'),sh.clientHeight*.14);
@@ -2198,7 +2284,7 @@ vr.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  stage.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
   if(performance.now()-trEndT<400){e.stopPropagation();e.preventDefault();return}
   const li=t.closest('.rs li');if(li&&act>0&&P[act].contains(li)){e.stopPropagation();exHide();rpOpen(act,[...li.parentNode.children].indexOf(li),li);return}
-  if(t.closest('.bk .go')&&act>0&&P[act].contains(t)){e.stopPropagation();exHide();rpOpen(act,0,lisOf(act)[0]);return}
+  if(t.closest('.bk .go')&&act>0&&P[act].contains(t)){e.stopPropagation();exHide();const k0=C[act-1].r.findIndex((r,k)=>lue(act,k));rpOpen(act,k0,lisOf(act)[k0]);return}
   if(MM)return;
   if(t.closest('.ix')){const r=t.closest('[data-r]');if(r){e.stopPropagation();const q=r.dataset.r.split('-').map(Number);ixClose();exHide();jumpOpen(q[0],q[1])}else if(t.closest('[data-go]'))ixClose();else{e.stopPropagation();if(t.closest('.mx'))ixClose()}return}
   if(t.closest('.mt')){e.stopPropagation();if(t.closest('.mx'))mtClose();return}
@@ -2805,14 +2891,15 @@ body.sept.s7on .hero .hl .m{opacity:0!important}
   {ch:'Ailleurs',t:'Ornement nasal moche',f:'AIL02_ornement_nasal_moche.png',x:286,y:566,w:180,h:107.4,ton:'or',rgb:'184,132,59',s:2.4},
   {ch:'Figures',t:'Cosme de Médicis en lapis-lazuli',f:'FIG02_cosme_de_medicis.png',x:62,y:262,w:150,h:200,ton:'ard',rgb:'65,111,179',s:3},
   {ch:'Mythes',t:'Triton sur une créature marine',f:'MYT02_triton.png',x:478,y:128,w:196,h:262.36,ton:'or',rgb:'167,155,90',s:1.4}];
- /* 21 décembre 2026 : retouches fines de la disposition actuelle (?dp=1 à 3), inactives par défaut */
- var DP={"1":[[300,42,184,138],[298,236,212,285],[548,428,168,168],[694,30,74,68],[286,566,180,107],[118,236,150,200],[506,36,166,222]],"2":[[300,42,184,138],[298,236,212,285],[548,428,168,168],[694,30,74,68],[286,566,180,107],[62,262,150,200],[506,36,166,222]],"3":[[300,42,184,138],[290,258,222,298],[548,428,168,168],[636,58,100,91],[286,566,180,107],[62,262,150,200],[478,128,196,262]]},dp=DP[document.documentElement.getAttribute('data-dp')];
- if(dp)O.forEach(function(o,i){o.x=dp[i][0];o.y=dp[i][1];o.w=dp[i][2];o.h=dp[i][3]});
+  var TD=document.documentElement.getAttribute('data-td');
  var B=document.body,tries=0;
  function go(){
   var pg=document.querySelector('.hero .pg'),hk=pg&&pg.querySelector('.hl.hk'),hl=pg&&pg.querySelector('.hl:not(.hk):not(.hg):not(.hgo)');
   if(!pg||!hk||!hl){if(++tries<200)return setTimeout(go,50);return}
   B.classList.add('sept');B.dataset.xpo='non';B.dataset.xlo='non';B.dataset.xau='non';B.dataset.xac='non';
+  [].forEach.call(pg.querySelectorAll('.hl .b .ch'),function(c){if(c.textContent==='\u2019')c.classList.add('s7q')});
+  if(TD==='1'||TD==='2'){var LW={b:6,c:9,e:3,f:2};[].forEach.call(pg.querySelectorAll('.hl'),function(h){Object.keys(LW).forEach(function(k){var sp=h.querySelector('.'+k+' .li'),n=LW[k];if(!sp)return;
+    (function w(nd){[].slice.call(nd.childNodes).forEach(function(c){if(n<=0)return;if(c.nodeType===3){var t=c.nodeValue,e=document.createElement('span');e.className='lw';e.textContent=t.slice(0,n);var r=t.slice(n);n-=t.length;nd.insertBefore(e,c);if(r)c.nodeValue=r;else nd.removeChild(c)}else if(c.children.length)w(c);else{c.classList.add('lw');n-=c.textContent.length}})})(sp)})})}
   var first=pg.querySelector('.fig')||hl,dc=document.createElement('p');dc.className='dc8 s7d';dc.setAttribute('aria-live','polite');pg.appendChild(dc);
   var act=-1,hov=-1,nxt=5,tm=0,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var hs=[].slice.call(pg.querySelectorAll('.hs [data-go]'));
@@ -2834,6 +2921,7 @@ body.sept.s7on .hero .hl .m{opacity:0!important}
    var r=hk.getBoundingClientRect(),im=[],ps=[],sz=[];
    O.forEach(function(o){var n=o.b.firstChild;if(!n.naturalWidth)return;var q=o.b.getBoundingClientRect(),k=Math.min(q.width/n.naturalWidth,q.height/n.naturalHeight),w=n.naturalWidth*k,h=n.naturalHeight*k;
     im.push('url("img/'+o.f+'")');ps.push((q.left-r.left+(q.width-w)/2).toFixed(2)+'px '+(q.top-r.top+(q.height-h)/2).toFixed(2)+'px');sz.push(w.toFixed(2)+'px '+h.toFixed(2)+'px')});
+   hk.style.setProperty('visibility',im.length?'visible':'hidden','important');if(!im.length){im=['none'];ps=['0 0'];sz=['0 0']}
    var key=ps.join(',')+sz.join(',');if(key===mask.k)return;mask.k=key;
    ['','-webkit-'].forEach(function(p){hk.style.setProperty(p+'mask-image',im.join(','),'important');hk.style.setProperty(p+'mask-position',ps.join(','),'important');hk.style.setProperty(p+'mask-size',sz.join(','),'important');hk.style.setProperty(p+'mask-repeat','no-repeat','important')});
   }

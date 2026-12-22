@@ -1122,7 +1122,7 @@ html .zst[data-zfond],html .zst[data-zbords]{-webkit-mask-image:none!important;m
 <div class="sec"><em>Repères</em><div class="ar"><button id="pv" aria-label="Date précédente">←</button><button id="nx" aria-label="Date suivante">→</button></div></div>
 <div class="cl" id="cl" data-dis="nature" data-per="titres" data-lay="fit" data-img="ink" data-bg="none" data-dt="fin" data-fl="pt" data-pa="lin" data-mv="viv" data-fd="calme" data-ia="fondu" data-da="filet">
 <div class="cl-pap"></div><canvas class="cl-fd" id="fdc" aria-hidden="true"></canvas>
-<span class="cl-side a">The Art of Adornment</span><span class="cl-side b">Repères · 13 dates</span>
+<span class="cl-side a">The Art of Adornment</span><span class="cl-side b">Repères · 70 dates</span>
 <div class="cl-vit" aria-hidden="true"></div><div class="cl-vp" id="vp"><div class="cl-bg" id="bgl"></div><div class="cl-tr" id="tr"></div></div>
 </div>
 <p class="how"><b>Base retenue</b>Tout d’un regard · encre, couleur au survol · sans formes de fond · années taillées dans l’œuvre · filet pointillé · lin · mouvement vivant.</p>
@@ -1135,19 +1135,76 @@ html .zst[data-zfond],html .zst[data-zbords]{-webkit-mask-image:none!important;m
 <script>
 (function(){
 var D=[
- {y:'−142 000',f:'À Bizmoune, trente-trois coquillages percés, les plus anciennes parures connues.',r:'Homo adornatus',e:'c-coquilles.webp',k:'cut',w:236,a:.515,t:'purpose',tp:'50% 55%',dc:[168,-46,-128]},
- {y:'1530',f:'François Ier déclare inaliénables huit joyaux de la Couronne.',r:'Héritage vivant',e:'c-collier.webp',k:'cut',w:190,a:.716,t:'gold',tp:'50% 45%'},
- {y:'1772',f:'Lavoisier soumet des diamants au feu et les regarde disparaître.',r:'Gemmes',e:'c-cristal.webp',k:'cut',w:124,a:1.150,t:'inclusion',tp:'50% 50%',dc:[150,34,-166]},
- {y:'1887',f:'La République disperse aux enchères les diamants de la Couronne.',r:'Héritage vivant',e:'r-ingres.jpg',k:'arch',w:118,h:162,t:'self-purchase',tp:'30% 40%'},
- {y:'1919',f:'Cartier met en vente la Tank, fabriquée à six exemplaires.',r:'Maisons',e:'c-montre.webp',k:'cut',w:118,a:1.242,t:'time',tp:'50% 55%',dc:[138,-30,-150]},
- {y:'1924',f:'La justice française juge que les perles de culture sont bien des perles.',r:'Marchés',e:'g-perles.webp',k:'grav',w:196,a:.792,t:'lab-grown',tp:'50% 40%'},
- {y:'1928',f:'Le grand collier de Patiala est achevé : 2 930 diamants, près de mille carats.',r:'Héritage vivant',e:'r-inde.jpg',k:'rect',w:118,h:166,t:'art-deco-india',tp:'40% 42%'},
- {y:'1933',f:'Van Cleef & Arpels dépose le brevet du serti mystérieux.',r:'Maisons',e:'r-main.jpg',k:'rect',w:150,h:118,t:'hand',tp:'45% 32%'},
- {y:'1947',f:'Frances Gerety écrit pour De Beers « A Diamond Is Forever ».',r:'Gemmes',e:'c-bague.webp',k:'cut',w:152,a:.580,t:'virtues',tp:'45% 50%',dc:[128,26,-120]},
- {y:'1968',f:'L’Alhambra naît chez Van Cleef & Arpels.',r:'Homo adornatus',e:'c-or.webp',k:'cut',w:262,a:.454,t:'gold',tp:'50% 45%'},
- {y:'1983',f:'Cartier décide de constituer la collection de ses propres créations.',r:'Héritage vivant',e:'g-archive.webp',k:'grav',w:172,a:.877,t:'hero',tp:'50% 40%',dc:[166,-26,-150]},
- {y:'2003',f:'Le processus de Kimberley certifie l’origine des diamants bruts.',r:'Gemmes',e:'r-trust.jpg',k:'rect',w:120,h:146,t:'trust',tp:'58% 32%'},
- {y:'2025',f:'Huit joyaux de la Couronne quittent la galerie d’Apollon par une fenêtre.',r:'Héritage vivant',e:'r-eugenie.jpg',k:'arch',w:124,h:170,t:'public-luxury',tp:'52% 22%',dc:[150,38,-160]}];
+ {"y":"−142 000","f":"À Bizmoune, au Maroc, trente-trois coquillages percés, les plus anciennes parures connues.","r":"Homo adornatus","e":"c-bizmoune.webp","k":"cut","t":"purpose","tp":"50% 50%","w":150,"a":0.897},
+ {"y":"−2600","f":"À Ur, dans la tombe d’un roi, les suivantes partent pour l’au-delà parées d’or : ces feuilles ornent le front de l’une d’elles.","r":"Homo adornatus","e":"c-ur.webp","k":"cut","t":"purpose","tp":"50% 55%","w":220,"a":0.611},
+ {"y":"−1880","f":"Pour la princesse Sithathoryunet, fille de Sésostris II, l’orfèvre incruste dans l’or la cornaline et le lapis-lazuli.","r":"Héritage vivant","e":"c-collier.webp","k":"cut","t":"gold","tp":"50% 45%","w":220,"a":0.716},
+ {"y":"−1370","f":"Au palais de Malqata, sous Amenhotep III, le collier menat, mille perles de faïence et son contrepoids, s’agite en l’honneur d’Hathor.","r":"Héritage vivant","e":"c-menat.webp","k":"cut","t":"gold","tp":"50% 45%","w":220,"a":0.735},
+ {"y":"−1325","f":"Aux funérailles de Toutânkhamon, on porte des colliers de feuilles et de fleurs, enfouis ensuite avec les restes de la cérémonie.","r":"Héritage vivant","e":"c-tout.webp","k":"cut","t":"gold","tp":"50% 45%","w":175,"a":1.005},
+ {"y":"−700","f":"Les rois de Koush, maîtres de l’Égypte, portent au cou la tête de bélier d’Amon, le dieu vénéré en Nubie.","r":"Héritage vivant","e":"c-belier.webp","k":"cut","t":"gold","tp":"50% 45%","w":140,"a":1.31},
+ {"y":"−500","f":"Chez les Celtes, le torque d’or ferme le cou de ceux qui commandent : la parure dit le rang.","r":"Homo adornatus","e":"c-torque.webp","k":"cut","t":"purpose","tp":"50% 55%","w":175,"a":0.994},
+ {"y":"−350","f":"Les Étrusques tressent dans l’or des couronnes de feuillage, qu’ils confient aux morts.","r":"Héritage vivant","e":"c-or.webp","k":"cut","t":"gold","tp":"50% 45%","w":250,"a":0.453},
+ {"y":"−320","f":"En Grèce, au temps d’Alexandre, un diadème d’or en forme de fronton couronne le front comme un temple.","r":"Homo adornatus","e":"c-diademe.webp","k":"cut","t":"purpose","tp":"50% 55%","w":250,"a":0.168},
+ {"y":"−250","f":"Noué au bras, le nœud d’Héraclès protège celui qui le porte, et les grenats l’allument.","r":"Gemmes","e":"c-heracles.webp","k":"cut","t":"inclusion","tp":"50% 50%","w":250,"a":0.432},
+ {"y":"−175","f":"Dans l’Égypte des Ptolémées, une résille d’or retient la chevelure ; en son centre, la tête d’une ménade, suivante de Dionysos.","r":"Homo adornatus","e":"c-resille.webp","k":"cut","t":"purpose","tp":"50% 55%","w":175,"a":1.063},
+ {"y":"−20","f":"Sous Auguste, la sardoine taillée en camée fait de deux capricornes, son signe, l’emblème de l’empereur.","r":"Gemmes","e":"c-auguste.webp","k":"cut","t":"inclusion","tp":"50% 50%","w":175,"a":0.99},
+ {"y":"150","f":"Dans l’Empire romain, la fibule qui ferme le manteau marie l’argent à l’or, rehaussé de cornalines.","r":"Homo adornatus","e":"c-fibule-ailee.webp","k":"cut","t":"purpose","tp":"50% 55%","w":105,"a":3.716},
+ {"y":"250","f":"À Rome, on porte au cou les monnaies d’or de l’Empire : la fortune se montre.","r":"Marchés","e":"c-monnaies.webp","k":"cut","t":"lab-grown","tp":"50% 40%","w":140,"a":1.215},
+ {"y":"400","f":"Suspendue au cou, une sphère de cristal de roche passe pour protéger celle qui la porte.","r":"Gemmes","e":"c-cristal.webp","k":"cut","t":"inclusion","tp":"50% 50%","w":175,"a":1.15},
+ {"y":"425","f":"Les peuples germaniques de l’Est portent de grandes fibules d’argent plaquées d’or et serties de grenats.","r":"Gemmes","e":"c-fibule-ansee.webp","k":"cut","t":"inclusion","tp":"50% 50%","w":105,"a":2.683},
+ {"y":"545","f":"À Byzance, les monnaies d’or de l’Empire, montées en pectoral, font de la parure un portrait du pouvoir.","r":"Marchés","e":"c-byzance.webp","k":"cut","t":"lab-grown","tp":"50% 40%","w":175,"a":1.095},
+ {"y":"600","f":"À Byzance, perles, saphirs et améthystes se pressent sur l’or d’un bracelet de cour.","r":"Gemmes","e":"c-bracelet-byzance.webp","k":"cut","t":"inclusion","tp":"50% 50%","w":220,"a":0.514},
+ {"y":"700","f":"Sur la côte du Panama, à Venado Beach, les défunts reposent parés de colliers de coquillages.","r":"Homo adornatus","e":"c-coquilles.webp","k":"cut","t":"purpose","tp":"50% 55%","w":220,"a":0.515},
+ {"y":"950","f":"Les femmes vikings ferment leur robe par une paire de broches ovales en bronze doré.","r":"Homo adornatus","e":"c-viking.webp","k":"cut","t":"purpose","tp":"50% 55%","w":220,"a":0.655},
+ {"y":"1050","f":"Dans l’Égypte du XIe siècle, le filigrane d’or et l’émail cloisonné font se répondre deux oiseaux dans un croissant.","r":"Maisons","e":"c-fatimide.webp","k":"cut","t":"hand","tp":"45% 32%","w":140,"a":1.156},
+ {"y":"1100","f":"À Kiev, des pendentifs d’émail cloisonné encadrent le visage, suspendus à la coiffe : deux oiseaux y veillent sur l’arbre de vie.","r":"Maisons","e":"c-kiev.webp","k":"cut","t":"hand","tp":"45% 32%","w":140,"a":1.159},
+ {"y":"1175","f":"Peu après le meurtre de Thomas Becket, la reine Marguerite de Sicile reçoit un pendentif d’or qui garde une relique du martyr.","r":"Héritage vivant","e":"c-marguerite.webp","k":"cut","t":"gold","tp":"50% 45%","w":140,"a":1.794},
+ {"y":"1345","f":"Dans l’Allemagne du XIVe siècle, la broche annulaire, qui ferme le col, porte ses spinelles et ses saphirs comme une couronne.","r":"Gemmes","e":"c-broche-anneau.webp","k":"cut","t":"inclusion","tp":"50% 50%","w":175,"a":1.0},
+ {"y":"1350","f":"Dans l’Angleterre gothique, la pierre de la bague, polie en cabochon, ignore encore la taille à facettes.","r":"Gemmes","e":"c-bague.webp","k":"cut","t":"inclusion","tp":"50% 50%","w":220,"a":0.58},
+ {"y":"1440","f":"À Florence, Filippo Lippi peint une jeune femme de profil, deux broches et des perles sur sa parure, le mot lealtà brodé sur la manche.","r":"Homo adornatus","e":"r-lippi.jpg","k":"rect","t":"purpose","tp":"50% 55%","w":122,"h":184},
+ {"y":"1449","f":"À Bruges, Petrus Christus peint un orfèvre à son établi, la balance à la main, entouré de bagues et de pierres.","r":"Maisons","e":"r-trust.jpg","k":"rect","t":"hand","tp":"45% 32%","w":122,"h":145},
+ {"y":"1450","f":"En France, une broche de perles et d’or laisse pendre les lettres du mot amor.","r":"Homo adornatus","e":"c-amor.webp","k":"cut","t":"purpose","tp":"50% 55%","w":140,"a":1.332},
+ {"y":"1465","f":"Une bague massive de laiton doré, sertie d’un verre bleu, porte le nom du pape Paul II.","r":"Héritage vivant","e":"c-paul2.webp","k":"cut","t":"gold","tp":"50% 45%","w":140,"a":1.235},
+ {"y":"1525","f":"Couronne, voile et perle à l’oreille : Lorenzo Lotto pare Vénus comme une mariée vénitienne.","r":"Homo adornatus","e":"r-lotto.jpg","k":"rect","t":"purpose","tp":"50% 55%","w":150,"h":125},
+ {"y":"1530","f":"François Ier déclare inaliénables huit joyaux de la Couronne.","r":"Héritage vivant","e":"p-1530.webp","k":"cut","t":"gold","tp":"50% 45%","w":128,"a":1.286,"pl":1},
+ {"y":"1535","f":"Giovanni Jacopo Caraglio grave dans la sardoine le profil de Bona Sforza, reine de Pologne.","r":"Homo adornatus","e":"c-bona.webp","k":"cut","t":"purpose","tp":"50% 55%","w":140,"a":1.667},
+ {"y":"1540","f":"Hans Holbein peint Margaret Wyatt, Lady Lee, vêtue selon la mode de la cour d’Henri VIII.","r":"Homo adornatus","e":"r-holbein.jpg","k":"rect","t":"purpose","tp":"50% 55%","w":122,"h":159},
+ {"y":"1550","f":"Au royaume de Bénin, l’oba porte à la hanche le visage d’ivoire de sa mère, la reine Idia.","r":"Héritage vivant","e":"c-idia.webp","k":"cut","t":"gold","tp":"50% 45%","w":105,"a":1.93},
+ {"y":"1561","f":"Pierre Woeiriot publie un livre de bagues d’orfèvrerie : l’une d’elles cache une montre.","r":"Maisons","e":"r-woeiriot.jpg","k":"rect","t":"hand","tp":"45% 32%","w":122,"h":171},
+ {"y":"1600","f":"Une perle baroque devient le corps d’un monstre marin, que chevauche Neptune.","r":"Gemmes","e":"c-neptune.webp","k":"cut","t":"inclusion","tp":"50% 50%","w":105,"a":2.056},
+ {"y":"1609","f":"Le Maître P.R.K. grave pour les orfèvres un modèle de pendentif au monogramme du Christ.","r":"Maisons","e":"r-prk.jpg","k":"rect","t":"hand","tp":"45% 32%","w":122,"h":171},
+ {"y":"1619","f":"Jean Toutin, orfèvre à Châteaudun, grave un pendentif en forme de scarabée.","r":"Maisons","e":"r-toutin.jpg","k":"rect","t":"hand","tp":"45% 32%","w":122,"h":169},
+ {"y":"1620","f":"Shah Jahan, prince connaisseur de pierres, pose avec son fils Dara Shikoh, paré de perles et de joyaux.","r":"Gemmes","e":"r-inde.jpg","k":"rect","t":"inclusion","tp":"50% 50%","w":122,"h":177},
+ {"y":"1628","f":"À l’heure de son avènement, Shah Jahan tient un pendentif serti de son propre portrait.","r":"Gemmes","e":"r-shahjahan.jpg","k":"rect","t":"inclusion","tp":"50% 50%","w":122,"h":183},
+ {"y":"1666","f":"Vermeer peint une jeune femme qui se retourne vers nous, une perle à l’oreille.","r":"Homo adornatus","e":"r-vermeer.jpg","k":"rect","t":"purpose","tp":"50% 55%","w":122,"h":137},
+ {"y":"1770","f":"Un album de joaillerie fixe à l’encre brune les modèles du temps, nœuds et pendeloques.","r":"Maisons","e":"r-album.jpg","k":"rect","t":"hand","tp":"45% 32%","w":150,"h":100},
+ {"y":"1771","f":"Wright of Derby dessine au pastel une jeune femme, une boucle à l’oreille.","r":"Homo adornatus","e":"r-wright.jpg","k":"rect","t":"purpose","tp":"50% 55%","w":122,"h":171},
+ {"y":"1772","f":"Lavoisier soumet des diamants au feu et les regarde disparaître.","r":"Gemmes","e":"p-1772.webp","k":"cut","t":"inclusion","tp":"50% 50%","w":128,"a":1.286,"pl":1},
+ {"y":"1780","f":"À Rome, Giovanni Pichler taille dans la sardoine une jeune femme à la torche, à la manière des camées antiques.","r":"Gemmes","e":"c-pichler.webp","k":"cut","t":"inclusion","tp":"50% 50%","w":140,"a":1.555},
+ {"y":"1785","f":"Le collier de Boehmer et Bassange, jamais payé, déclenche l’affaire du Collier, qui atteint Marie-Antoinette.","r":"Marchés","e":"g-perles.webp","k":"grav","t":"lab-grown","tp":"50% 40%","w":175,"a":0.792},
+ {"y":"1788","f":"David peint Lavoisier et son épouse, dessinatrice de ses traités, seize ans après l’expérience du diamant.","r":"Gemmes","e":"r-lavoisier.jpg","k":"rect","t":"inclusion","tp":"50% 50%","w":122,"h":161},
+ {"y":"1790","f":"À Londres, la montre se porte comme un bijou, son boîtier travaillé comme une parure.","r":"Maisons","e":"c-montre.webp","k":"cut","t":"hand","tp":"45% 32%","w":140,"a":1.242},
+ {"y":"1791","f":"À Londres, James Tassie moule dans le verre les profils du tsarévitch Paul et de Maria Feodorovna.","r":"Maisons","e":"c-tassie.webp","k":"cut","t":"hand","tp":"45% 32%","w":140,"a":1.233},
+ {"y":"1841","f":"Thomas Seir Cummings peint ses enfants en miniatures sur ivoire, rangées comme les perles d’un collier.","r":"Homo adornatus","e":"c-cummings.webp","k":"cut","t":"purpose","tp":"50% 55%","w":250,"a":0.407},
+ {"y":"1850","f":"À Rome, Luigi Saulini grave dans l’onyx une parure entière, diadème, collier et broche, que rapportent les voyageurs du Grand Tour.","r":"Maisons","e":"c-saulini.webp","k":"cut","t":"hand","tp":"45% 32%","w":140,"a":1.387},
+ {"y":"1853","f":"Ingres peint la princesse de Broglie, des perles au cou et aux poignets, dans le satin bleu.","r":"Homo adornatus","e":"r-ingres.jpg","k":"arch","t":"purpose","tp":"50% 55%","w":122,"h":162},
+ {"y":"1854","f":"Un an après ses noces avec Napoléon III, l’impératrice Eugénie pose pour Winterhalter.","r":"Héritage vivant","e":"r-eugenie.jpg","k":"arch","t":"gold","tp":"50% 45%","w":122,"h":156},
+ {"y":"1868","f":"Chez Tiffany, une broche de deuil garde, cerclée de perles, une mèche de cheveux tressée.","r":"Héritage vivant","e":"c-deuil.webp","k":"cut","t":"gold","tp":"50% 45%","w":175,"a":0.945},
+ {"y":"1870","f":"À Paris, Eugène Fontenay renoue avec l’or antique : un collier de pointes et de médaillons émaillés.","r":"Maisons","e":"c-fontenay.webp","k":"cut","t":"hand","tp":"45% 32%","w":140,"a":1.377},
+ {"y":"1880","f":"À Rome, les Castellani ressuscitent la granulation et le filigrane des orfèvres étrusques.","r":"Maisons","e":"c-castellani.webp","k":"cut","t":"hand","tp":"45% 32%","w":175,"a":0.955},
+ {"y":"1882","f":"Charles Sprague Pearce peint un joaillier arabe, ses perles et ses pierres étalées devant lui.","r":"Marchés","e":"r-main.jpg","k":"rect","t":"lab-grown","tp":"50% 40%","w":122,"h":127},
+ {"y":"1887","f":"La République disperse aux enchères les diamants de la Couronne.","r":"Héritage vivant","e":"p-1887.webp","k":"cut","t":"gold","tp":"50% 45%","w":128,"a":1.286,"pl":1},
+ {"y":"1890","f":"Une branche de fleurs en diamants, montée sur argent, court sur le corsage.","r":"Gemmes","e":"c-corsage.webp","k":"cut","t":"inclusion","tp":"50% 50%","w":105,"a":2.282},
+ {"y":"1900","f":"À New York, Marcus & Co. fait éclore en émail plique-à-jour une fleur d’où pendent des perles de conque.","r":"Maisons","e":"c-marcus.webp","k":"cut","t":"hand","tp":"45% 32%","w":175,"a":1.114},
+ {"y":"1912","f":"Ferdinand Hauser fait pleuvoir des pierres de lune sous un disque d’émail bleu.","r":"Maisons","e":"c-hauser.webp","k":"cut","t":"hand","tp":"45% 32%","w":140,"a":1.534},
+ {"y":"1919","f":"Cartier met en vente la Tank, fabriquée à six exemplaires.","r":"Maisons","e":"p-1919.webp","k":"cut","t":"hand","tp":"45% 32%","w":128,"a":1.286,"pl":1},
+ {"y":"1924","f":"La justice française juge que les perles de culture sont bien des perles.","r":"Marchés","e":"p-1924.webp","k":"cut","t":"lab-grown","tp":"50% 40%","w":128,"a":1.286,"pl":1},
+ {"y":"1928","f":"Le grand collier de Patiala est achevé : 2 930 diamants, près de mille carats.","r":"Héritage vivant","e":"p-1928.webp","k":"cut","t":"gold","tp":"50% 45%","w":128,"a":1.286,"pl":1},
+ {"y":"1933","f":"Van Cleef & Arpels dépose le brevet du serti mystérieux.","r":"Maisons","e":"p-1933.webp","k":"cut","t":"hand","tp":"45% 32%","w":128,"a":1.286,"pl":1},
+ {"y":"1947","f":"Frances Gerety écrit pour De Beers « A Diamond Is Forever ».","r":"Gemmes","e":"p-1947.webp","k":"cut","t":"inclusion","tp":"50% 50%","w":128,"a":1.286,"pl":1},
+ {"y":"1968","f":"L’Alhambra naît chez Van Cleef & Arpels.","r":"Homo adornatus","e":"p-1968.webp","k":"cut","t":"purpose","tp":"50% 55%","w":128,"a":1.286,"pl":1},
+ {"y":"1983","f":"Cartier décide de constituer la collection de ses propres créations.","r":"Héritage vivant","e":"p-1983.webp","k":"cut","t":"gold","tp":"50% 45%","w":128,"a":1.286,"pl":1},
+ {"y":"2003","f":"Le processus de Kimberley certifie l’origine des diamants bruts.","r":"Gemmes","e":"p-2003.webp","k":"cut","t":"inclusion","tp":"50% 50%","w":128,"a":1.286,"pl":1},
+ {"y":"2025","f":"Huit joyaux de la Couronne quittent la galerie d’Apollon par une fenêtre.","r":"Héritage vivant","e":"p-2025.webp","k":"cut","t":"gold","tp":"50% 45%","w":128,"a":1.286,"pl":1}];
 var base=document.createElement('i');base.className='cl-base';document.getElementById('tr').appendChild(base);
 var N=D.length,cl=document.getElementById('cl'),vp=document.getElementById('vp'),tr=document.getElementById('tr'),bgl=document.getElementById('bgl');
 var UP=[148,126,154,120,144,132,146],DN=[34,62,40,70,46,58];
@@ -1158,7 +1215,7 @@ D.forEach(function(d,i){
  var n=document.createElement('i');n.className='cn '+(i%2?'dn':'up');tr.appendChild(n);cns.push(n);
  var b=document.createElement('div');b.className='dt '+(i%2?'dn':'up');b.dataset.i=i;b.style.setProperty('--t','url(a/t-'+d.t+'.jpg)');b.style.setProperty('--tp',d.tp);b.innerHTML='<b class="y">'+d.y+'</b><span class="rl"></span><p>'+d.f+'</p><span class="rb">'+d.r+'</span>';tr.appendChild(b);dts.push(b)});
 /* dessus et dessous : les œuvres alternent de part et d'autre de la ligne (une sur deux, ou une époque sur deux) ; « dessus » garde la disposition validée */
-var EI=[0,1,2,3,4,4,4,4,5,5,6,6,6];
+var EI=[0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,4,4,4,4,4,4,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,6,6,6,7,7,7,7,7,8,8,9,9,9];
 var TRV=false;
 function lay(){TRV=cl.dataset.lay==='trav'&&cl.clientWidth>900;var fit=cl.dataset.lay==='fit'&&cl.clientWidth>900;VW=cl.clientWidth;
  var S,m,yb,hs,bw,fs,up=UP,dn=DN,dis=cl.dataset.dis||'dessus',alt=dis!=='dessus',GB,PK=null,LV=null,rv=dis==='nature'&&(cl.dataset.riv||'sans')!=='sans'?20:0;sc=fit?(dis==='alterne'?.86:alt?.66:.6):1;
@@ -1306,7 +1363,15 @@ html.fr5 .zdbp{transform:translate3d(34px,calc(46vh - 22px),0)!important}
 html.fr5 .zdbn{transform:translate3d(calc(100vw - 118px),calc(46vh - 22px),0)!important}
 
 </style>
-<script src="temps.js?v=1300"></script>
+<style>
+/* 21 décembre : la scène commence tout en haut du cadre. Une marge héritée de l'ancienne page la décalait de 51 px au début du voyage,
+   et la ligne du bas était coupée tant qu'on n'avait pas avancé */
+html.zon .pg>.cl.zoff{margin-top:0!important;margin-bottom:0!important}
+html.zon .pg>.zw{margin-top:0!important}
+</style>
+<script src="temps.js?v=1330"></script>
+<script src="titre.js?v=1"></script>
+<script src="decors-liste.js?v=6"></script><script src="decors.js?v=11"></script>
 <script>
 /* la frise vit dans la page de la revue : celle-ci mène le défilement, la frise lui renvoie ses propres déplacements */
 (function(){if(window.parent===window)return;var oTo=window.scrollTo.bind(window),P=window.parent;
