@@ -129,8 +129,7 @@ html.et .cb-vt{padding-right:20px;gap:6px}.cb-vt button{padding-left:9px;padding
   .cb-to li{position:relative;display:flex}.cb-to li[data-l]::before{content:attr(data-l);position:absolute;left:-26px;width:16px;text-align:right;top:50%;transform:translateY(-50%);font:400 10px/1 var(--o);color:var(--dk)}
   .cb-to li a{flex:1;display:flex;align-items:center;font:400 19.5px/1.15 var(--g);text-decoration:none;color:var(--ink);transition:opacity .3s}.cb-to li a.on{color:var(--red)}
   .cb-to.et-fi li a:not(.ok){opacity:.2}
-  .cb-to.tx ol{display:block;flex:0 0 auto}.cb-to.tx li:not(:has(.ok)),.cb-to.tx li::before,.cb-to.tx>p{display:none}.cb-to.tx li a{padding:9px 0}
-  .cb-to>p{flex:0 0 auto;font:italic 400 15px/1.3 var(--g);color:var(--dk);padding:6px 0 0}
+  .cb-to.tx ol{display:block;flex:0 0 auto}.cb-to.tx li:not(:has(.ok)),.cb-to.tx li::before{display:none}.cb-to.tx li a{padding:9px 0}
   /* la planche, comme sur l'ordinateur */
   .cb-bl{position:relative;gap:14px;border:.5px solid var(--h);padding:0 16px 18px}
   .cb-bl .cb-pl{display:flex!important;position:static;align-self:stretch;margin:0 -4px;border:0;padding:12px 0 0}

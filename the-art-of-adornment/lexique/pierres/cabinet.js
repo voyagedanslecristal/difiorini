@@ -16,8 +16,6 @@
   const MAJ = '22 décembre 2026', MAJISO = '2026-12-22', BASE = 'https://adornment.art/lexique/pierres/', TI = 'The Art of Adornment. Lexique des pierres';
   const root = document.getElementById('cb'); if (!root) return;
   const MOTEUR = window.TAOAPierre3D ? window.TAOAPierre3D.creer() : null;
-  /* au téléphone, l’index tient sur un seul écran, à l’essai (22 décembre 2026) : ?m=a de A à Z, b par dureté */
-  const M = ((location.search.match(/[?&]m=([ab])/) || [])[1]) || 'a'; document.documentElement.classList.add('cb-m' + M);
   const CLASSES = ['Pierres précieuses', 'Pierres fines', 'Gemmes organiques', 'Nom ancien'];
 
   Promise.all(['../lexique.json', 'donnees.json'].map(u => fetch(u + '?v=2430').then(r => r.json()))).then(([D, X]) => {
@@ -42,8 +40,8 @@
     const GIS = (() => { const c = {}; P.forEach(p => p.gis.forEach(g => { c[g] = (c[g] || 0) + 1; })); return Object.keys(c).filter(k => c[k] > 1).sort((a, b) => c[b] - c[a] || a.localeCompare(b, 'fr')); })();
 
     /* ---------- le bâti ---------- */
-    const IX = M === 'b' ? P : P.slice().sort((a, b) => a.n.localeCompare(b.n, 'fr'));   /* l’index du téléphone et son repère en marge */
-    const rep = p => M === 'b' ? palier(p) : plain(p.n)[0].toUpperCase();
+    const IX = P.slice().sort((a, b) => a.n.localeCompare(b.n, 'fr'));   /* l’index du téléphone et son repère en marge */
+    const rep = p => plain(p.n)[0].toUpperCase();
     /* v/ : la vignette de chaque pierre polie, tirée du moteur (pierre3d.js), angle .6, inclinaison .8 */
     const lp = q => `<a href="#pierre-${q.s}" data-s="${q.s}">${esc(q.n)}</a>`;
     const palier = p => p.h0 == null ? '–' : String(Math.floor(p.hm + .001));   /* le degré de dureté, qui tient lieu d’initiale */
@@ -69,7 +67,6 @@
       <div class="cb-to">
         <nav class="et-dm" aria-label="Classes"><button data-f="" class="on">Toutes <span>${P.length}</span></button>${CLASSES.map(c => `<button data-f="${esc(c)}">${esc(cap(c.replace('Pierres ', '').replace('Gemmes ', '')))} <span>${P.filter(p => p.cl === c).length}</span></button>`).join('')}</nav>
         <ol>${IX.map((p, i) => `<li${!i || rep(IX[i - 1]) !== rep(p) ? ` data-l="${rep(p)}"` : ''}>${lp(p)}</li>`).join('')}</ol>
-        ${M === 'b' ? '<p>En marge, la dureté sur l’échelle de Mohs</p>' : ''}
       </div>
       <nav class="cb-pb" aria-label="Parcourir"></nav>
       <div class="sl-app">
