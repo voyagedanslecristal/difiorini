@@ -16,7 +16,7 @@
   const MAJ = '22 décembre 2026', MAJISO = '2026-12-22', BASE = 'https://adornment.art/lexique/pierres/', TI = 'The Art of Adornment. Lexique des pierres';
   const root = document.getElementById('cb'); if (!root) return;
   const MOTEUR = window.TAOAPierre3D ? window.TAOAPierre3D.creer() : null;
-  /* au téléphone, toutes les pierres sur un seul écran, à l’essai (22 décembre 2026) : ?m=a en images, b par leurs noms */
+  /* au téléphone, l’index tient sur un seul écran, à l’essai (22 décembre 2026) : ?m=a de A à Z, b par dureté */
   const M = ((location.search.match(/[?&]m=([ab])/) || [])[1]) || 'a'; document.documentElement.classList.add('cb-m' + M);
   const CLASSES = ['Pierres précieuses', 'Pierres fines', 'Gemmes organiques', 'Nom ancien'];
 
@@ -42,7 +42,8 @@
     const GIS = (() => { const c = {}; P.forEach(p => p.gis.forEach(g => { c[g] = (c[g] || 0) + 1; })); return Object.keys(c).filter(k => c[k] > 1).sort((a, b) => c[b] - c[a] || a.localeCompare(b, 'fr')); })();
 
     /* ---------- le bâti ---------- */
-    const AZ = P.slice().sort((a, b) => a.n.localeCompare(b.n, 'fr'));
+    const IX = M === 'b' ? P : P.slice().sort((a, b) => a.n.localeCompare(b.n, 'fr'));   /* l’index du téléphone et son repère en marge */
+    const rep = p => M === 'b' ? palier(p) : plain(p.n)[0].toUpperCase();
     /* v/ : la vignette de chaque pierre polie, tirée du moteur (pierre3d.js), angle .6, inclinaison .8 */
     const lp = q => `<a href="#pierre-${q.s}" data-s="${q.s}">${esc(q.n)}</a>`;
     const palier = p => p.h0 == null ? '–' : String(Math.floor(p.hm + .001));   /* le degré de dureté, qui tient lieu d’initiale */
@@ -62,10 +63,14 @@
       </header>
       <div class="et-rg">
         <div class="et-g1"><span class="et-lb">Rechercher</span><a class="et-rt" href="#" tabindex="-1">Lexique des pierres</a></div>
-        <div class="et-g2"><label class="sl-q"><input type="search" placeholder="Une pierre, une espèce, un gisement" aria-label="Chercher dans le lexique des pierres" autocomplete="off"></label><p class="et-nb" aria-live="polite"></p><button class="cb-fe" data-a="fermer">Fermer</button></div>
+        <div class="et-g2"><label class="sl-q"><input type="search" placeholder="Une pierre, une espèce, un gisement" aria-label="Chercher dans le lexique des pierres" autocomplete="off"></label><p class="et-nb" aria-live="polite"></p></div>
         <div class="et-g3"></div>
       </div>
-      <nav class="cb-to" aria-label="Toutes les pierres, de A à Z">${AZ.map((p, i) => { const l = plain(p.n)[0].toUpperCase(); return `<a href="#pierre-${p.s}" data-s="${p.s}"${!i || plain(AZ[i - 1].n)[0].toUpperCase() !== l ? ` data-l="${l}"` : ''}><img src="v/${p.s}.webp" alt="" width="46" height="46"><span>${esc(p.n)}</span></a>`; }).join('')}<p hidden>Aucune pierre ne répond à cette recherche.</p></nav>
+      <div class="cb-to">
+        <nav class="et-dm" aria-label="Classes"><button data-f="" class="on">Toutes <span>${P.length}</span></button>${CLASSES.map(c => `<button data-f="${esc(c)}">${esc(cap(c.replace('Pierres ', '').replace('Gemmes ', '')))} <span>${P.filter(p => p.cl === c).length}</span></button>`).join('')}</nav>
+        <ol>${IX.map((p, i) => `<li${!i || rep(IX[i - 1]) !== rep(p) ? ` data-l="${rep(p)}"` : ''}>${lp(p)}</li>`).join('')}</ol>
+        ${M === 'b' ? '<p>En marge, la dureté sur l’échelle de Mohs</p>' : ''}
+      </div>
       <nav class="cb-pb" aria-label="Parcourir"></nav>
       <div class="sl-app">
         <aside class="sl-l">
@@ -106,7 +111,7 @@
       $$('.sl-ch').forEach(g => { const k = g.dataset.k; g.querySelectorAll('button').forEach(b => { const v = b.dataset.v, n = P.filter(p => ok(p, k) && (k === 'gi' ? p.gis.includes(v) : p[k] === v)).length; b.querySelector('span').textContent = n; b.setAttribute('aria-pressed', F[k].has(v)); b.classList.toggle('z', !n); }); });
       const filtre = !!(inp.value.trim() || F.cl.size || F.sy.size || F.gi.size), bons = new Set(list.map(p => p.s));
       $('.et-nb').innerHTML = `${list.length} notice${list.length > 1 ? 's' : ''}${filtre ? ` sur ${P.length}<button class="et-ef" data-a="raz">Effacer</button>` : ''}`;
-      $('.et-hd').classList.toggle('et-fi', filtre); $$('.cb-to a').forEach(a => { a.hidden = !bons.has(a.dataset.s); }); $('.cb-to p').hidden = !!list.length; $('.cb-to').classList.toggle('fi', filtre); $$('.et-ix a').forEach(a => a.classList.toggle('ok', bons.has(a.dataset.s)));
+      $('.et-hd').classList.toggle('et-fi', filtre); $$('.cb-to a').forEach(a => a.classList.toggle('ok', bons.has(a.dataset.s))); $('.cb-to').classList.toggle('et-fi', filtre); $('.cb-to').classList.toggle('tx', !!inp.value.trim()); $$('.et-ix a').forEach(a => a.classList.toggle('ok', bons.has(a.dataset.s)));
       $$('.et-dm button').forEach(b => b.classList.toggle('on', b.dataset.f ? F.cl.has(b.dataset.f) : !F.cl.size));
       let h = '', g = null;
       list.forEach(p => {
@@ -205,8 +210,8 @@
     /* sous 1100 px la colonne de droite disparaît : la pierre passe dans la notice */
     const etroit = window.matchMedia('(max-width:1100px)');
     function loger() { const mf = cc.querySelector('.cb-mf'), ob = $('.sl-vw .sl-ob') || null, bloc = root.querySelector('.cb-bl');
-      if (etroit.matches && mf && !mf.firstChild) { const d = bloc || Object.assign(document.createElement('div'), { className: 'cb-bl' }); if (!bloc) { d.append($('.cb-vt'), st, $('.cb-rg'), $('.sl-cp')); } mf.append(d); }
-      else if (!etroit.matches && bloc) { $('.sl-r').prepend($('.cb-vt')); ob.append(st, $('.cb-rg'), $('.sl-cp')); bloc.remove(); }
+      if (etroit.matches && mf && !mf.firstChild) { const d = bloc || Object.assign(document.createElement('div'), { className: 'cb-bl' }); if (!bloc) { d.append($('.cb-pl'), $('.cb-vt'), st, $('.cb-rg'), $('.sl-cp')); } mf.append(d); }
+      else if (!etroit.matches && bloc) { $('.sl-r').prepend($('.cb-vt')); $('.cb-vw').prepend($('.cb-pl')); ob.append(st, $('.cb-rg'), $('.sl-cp')); bloc.remove(); }
       taille(); V.sale = true; }
     etroit.addEventListener('change', loger);
 
@@ -222,7 +227,7 @@
     function registre(p) {
       const a = P[(p.i + P.length - 1) % P.length], b = P[(p.i + 1) % P.length];
       $('.et-g3').innerHTML = `<p class="et-pg">Notice ${p.i + 1} sur ${P.length}<span>${lp(a)}${lp(b)}</span></p>`;
-      $('.cb-pb').innerHTML = `<a href="#pierre-${a.s}" data-s="${a.s}" aria-label="Pierre précédente, ${esc(a.n)}">←</a><button data-a="liste">Choisir une pierre</button><a href="#pierre-${b.s}" data-s="${b.s}" aria-label="Pierre suivante, ${esc(b.n)}">→</a>`;
+      $('.cb-pb').innerHTML = `<button data-a="liste"><b>Index</b><b>Fermer</b></button><p>Notice ${p.i + 1} sur ${P.length}</p><a href="#pierre-${a.s}" data-s="${a.s}" aria-label="Notice précédente, ${esc(a.n)}">←</a><a href="#pierre-${b.s}" data-s="${b.s}" aria-label="Notice suivante, ${esc(b.n)}">→</a>`;
       $$('.cb-to a').forEach(x => x.classList.toggle('on', x.dataset.s === p.s));
       $$('.et-ix a').forEach(x => { if (x.dataset.s === p.s) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current'); });
     }
@@ -247,10 +252,10 @@
       document.title = p.n + ' · Lexique des pierres · The Art of Adornment';
       if (!quiet) history.replaceState(null, '', '#pierre-' + p.s);
     }
-    /* ---------- le téléphone : la pierre d’abord ; une touche ouvre les trente et une pierres, toutes sur le même écran ---------- */
+    /* ---------- le téléphone : la notice d’abord ; le registre ouvre l’index, tout entier sur un écran ---------- */
     const petit = window.matchMedia('(max-width:760px)');
-    const feuille = oui => { document.documentElement.classList.toggle('cb-lo', oui); if (!oui && inp.value && petit.matches) { inp.value = ''; run(); } };
-    function choisir(p) { open(p); if (petit.matches) { feuille(false); scrollTo(0, 0); } }
+    const feuille = oui => { document.documentElement.classList.toggle('cb-lo', oui); if (!oui && petit.matches && $('.cb-to').classList.contains('et-fi')) { inp.value = ''; Object.values(F).forEach(s => s.clear()); run(); } };
+    function choisir(p) { open(p); if (petit.matches) { feuille(false); const h = $('.et-hd'); scrollTo(0, h.offsetTop + h.offsetHeight); } }
     petit.addEventListener('change', () => feuille(false));
     const voisin = d => { const L = list.length ? list : P, k = L.indexOf(cur); open(L[((k < 0 ? 0 : k + d) + L.length) % L.length]); };
 
@@ -272,8 +277,7 @@
       if (b.closest('.sl-tr')) { tri = b.dataset.v; $$('.sl-tr button').forEach(x => x.classList.toggle('on', x === b)); run(); return; }
       const a = b.dataset.a;
       if (a === 'jouer') jouer();
-      else if (a === 'liste') feuille(true);
-      else if (a === 'fermer') feuille(false);
+      else if (a === 'liste') feuille(!document.documentElement.classList.contains('cb-lo'));
       else if (a === 'citer') { tab = 'citer'; open(cur, 1); $('.et-rg').scrollIntoView({ behavior: 'smooth' }); }
       else if (a === 'raz') { inp.value = ''; Object.values(F).forEach(s => s.clear()); run(); if (!petit.matches) inp.focus(); }
       else if (a === 'aide') $('.sl-ai').hidden = false;

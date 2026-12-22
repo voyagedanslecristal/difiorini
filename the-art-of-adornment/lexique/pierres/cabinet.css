@@ -105,41 +105,38 @@ html.et .cb-vt{padding-right:20px;gap:6px}.cb-vt button{padding-left:9px;padding
 .cb-le{font:italic 400 16px/1.3 var(--g);color:var(--dk);margin-top:14px}
 @media (max-width:1320px){.et-b .et-ix{grid-template-rows:repeat(8,26px)}}
 
-/* ---------- le téléphone : l'index ne barre plus la route ; la pierre vient tout de suite ---------- */
-.cb-to,.cb-pb,.et-rg .cb-fe{display:none}
+/* ---------- le téléphone : le même catalogue. Le registre, collé en haut, ouvre l'index, qui tient sur un écran ---------- */
+.cb-to,.cb-pb{display:none}
 @media (max-width:760px){
   .cb-fm dl{grid-template-columns:134px minmax(0,1fr)}.cb-fm dt{letter-spacing:.12em}
-  /* le titre sur une ligne, sans l'index ni la définition répétée */
-  html.et .et-hd{padding:20px 0 16px}.et-hd .et-t{font-size:min(9.2vw,40px);white-space:nowrap}.et-hd .et-t br{display:none}.et-ap,.et-b2{display:none!important}
-  .cb :is(.cb-to,.cb-pb) :is(a,button){all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}
-  /* la notice : le nom, la pierre, puis le texte */
-  html.et .sl-c{display:flex;flex-direction:column;padding-top:20px}.sl-c .sl-br{display:none}
-  .sl-c .sl-v{order:1;margin-top:0}.sl-c .sl-gr{order:2}.sl-c .sl-mf{order:3;padding:6px 0 10px}.sl-c .sl-tabs{order:4}.sl-c .sl-bd{order:5}.sl-c .sl-id{order:6;margin-top:22px}.sl-c .sl-pn{order:7}
-  .cb-bl{gap:12px}.cb-bl .cb-st{order:-1;width:min(76vw,300px)}.cb-bl .sl-cp small{display:none}
-  .cb-bl .cb-vt{flex-wrap:nowrap}.cb-bl .cb-vt button{padding:11px 10px;letter-spacing:.1em;white-space:nowrap}
+  html.et .et-hd{padding:20px 0 17px}.et-hd .et-t{font-size:min(9.2vw,40px);white-space:nowrap}.et-hd .et-t br{display:none}.et-ap,.et-b2{display:none!important}
+  html.cb .sl-l{display:none}
+  /* le registre */
+  .cb .cb-pb{display:grid;grid-template-columns:1fr auto 46px 42px;align-items:stretch;position:sticky;top:0;z-index:42;height:56px;padding-left:var(--m);background:var(--pa);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+  .cb .cb-pb :is(a,button){all:unset;box-sizing:border-box;display:flex;align-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .cb-pb b{font:400 11px/1 var(--o);letter-spacing:.17em;text-transform:uppercase;color:var(--ink)}
+  .cb-pb b::after{content:'+';margin-left:9px;font-size:14px;letter-spacing:0;color:var(--red)}.cb-pb b+b,html.cb-lo .cb-pb b:first-child{display:none}html.cb-lo .cb-pb b+b{display:block}.cb-pb b+b::after{content:'\2013'}
+  .cb-pb p{align-self:center;font:400 17px/1 var(--g);color:var(--dk);padding-right:8px}.cb .cb-pb a{justify-content:center;font:400 20px/1 var(--g)}
+  :is(.cb-pb,.cb-to) :focus-visible{outline:1.5px solid var(--red)!important;outline-offset:-4px}
+  /* l'index ouvert : la recherche, les classes, les trente et une pierres */
+  html:not(.cb-lo) .et-rg{display:none}
+  html.cb-lo{overflow:hidden}html.cb-lo .cb-pb{position:fixed;left:0;right:0}
+  html.cb-lo .et-rg{position:fixed;left:0;right:0;top:56px;height:50px;z-index:41;border-top:0;border-bottom:.5px solid var(--h)}
+  html.cb-lo .cb-to{display:flex;flex-direction:column;position:fixed;inset:106px 0 0;z-index:40;background:var(--pa);overflow-y:auto;overscroll-behavior:contain;padding:0 var(--m) calc(8px + env(safe-area-inset-bottom))}
+  .cb-to .et-dm{flex:0 0 auto;display:flex;flex-wrap:nowrap;justify-content:space-between;gap:8px;margin:0;padding:8px 0 4px;font:400 9.5px/1.4 var(--o);letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;color:var(--dk)}
+  .cb-to .et-dm button{all:unset;cursor:pointer;padding:6px 0}.cb-to .et-dm button.on{color:var(--red)}.cb-to .et-dm span{margin-left:1px}
+  .cb-to ol{flex:1 0 auto;list-style:none;display:grid;grid-template-rows:repeat(16,minmax(25px,1fr));grid-auto-flow:column;grid-template-columns:1fr 1fr;padding-left:18px;column-gap:26px;max-height:640px}
+  .cb-to li{position:relative;display:flex}.cb-to li[data-l]::before{content:attr(data-l);position:absolute;left:-26px;width:16px;text-align:right;top:50%;transform:translateY(-50%);font:400 10px/1 var(--o);color:var(--dk)}
+  .cb-to li a{flex:1;display:flex;align-items:center;font:400 19.5px/1.15 var(--g);text-decoration:none;color:var(--ink);transition:opacity .3s}.cb-to li a.on{color:var(--red)}
+  .cb-to.et-fi li a:not(.ok){opacity:.2}
+  .cb-to.tx ol{display:block;flex:0 0 auto}.cb-to.tx li:not(:has(.ok)),.cb-to.tx li::before,.cb-to.tx>p{display:none}.cb-to.tx li a{padding:9px 0}
+  .cb-to>p{flex:0 0 auto;font:italic 400 15px/1.3 var(--g);color:var(--dk);padding:6px 0 0}
+  /* la planche, comme sur l'ordinateur */
+  .cb-bl{position:relative;gap:14px;border:.5px solid var(--h);padding:0 16px 18px}
+  .cb-bl .cb-pl{display:flex!important;position:static;align-self:stretch;margin:0 -4px;border:0;padding:12px 0 0}
+  .cb-bl .cb-st{order:0;width:min(70vw,280px)}.cb-bl .cb-vt{order:1;flex-wrap:nowrap;gap:5px}.cb-bl .cb-rg{order:2}.cb-bl .sl-cp{order:3}
+  .cb-bl .cb-vt button{padding:10px 8px;letter-spacing:.09em;white-space:nowrap}
   .cb-st{touch-action:pan-y}   /* le doigt posé sur la pierre fait toujours défiler la page */
-  /* la barre sous le pouce */
-  html.et .et-hd{border-bottom:1px solid var(--ink)}html.cb body{padding-bottom:60px}.sl-c .sl-pn{display:none}
-  .cb-pb{display:grid;grid-template-columns:64px 1fr 64px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding-bottom:env(safe-area-inset-bottom);background:var(--pa);border-top:1px solid var(--ink)}
-  .cb .cb-pb :is(a,button){padding:19px 0;text-align:center;font:400 19px/1.1 var(--g)}.cb .cb-pb a{font-size:21px}.cb .cb-pb button{border:solid var(--h);border-width:0 .5px}
-  /* toutes les pierres, de A à Z, sur un seul écran */
-  html:not(.cb-lo) .et-rg,html .sl-l{display:none}
-  html.cb-lo{overflow:hidden}
-  html.cb-lo .et-rg{position:fixed;left:0;right:0;top:0;z-index:41;border-top:0}
-  html.cb-lo .et-rg .cb-fe{display:block;color:var(--red);font:400 17px/1 var(--g);padding:14px 0}html.cb-lo .et-nb{display:none}
-  html.cb-lo .cb-to{display:grid;position:fixed;inset:var(--rh) 0 0;z-index:40;background:var(--pa);overflow-y:auto;overscroll-behavior:contain;animation:cb-fe .28s cubic-bezier(.2,.7,.2,1)}
-  @keyframes cb-fe{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-  .cb .cb-to a[hidden],.cb-to p[hidden]{display:none!important}.cb .cb-to a.on{color:var(--red)}
-  .cb-to p{grid-column:1/-1;padding:20px 0;font:italic 400 18px/1.4 var(--g);color:var(--dk)}
-  .cb-to.fi{align-content:start}
-  /* a · en images */
-  .cb-ma .cb-to{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(66px,1fr);padding:8px 10px calc(8px + env(safe-area-inset-bottom))}.cb-ma .cb-to.fi{grid-auto-rows:88px}
-  .cb.cb-ma .cb-to a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:400 14px/1.05 var(--g);text-align:center;white-space:nowrap;letter-spacing:-.005em}
-  .cb-ma .cb-to img{width:42px;height:42px;filter:drop-shadow(0 3px 3px var(--omb))}
-  /* b · par leurs noms */
-  .cb-mb .cb-to{grid-template-rows:repeat(16,minmax(34px,1fr));grid-auto-flow:column;grid-template-columns:1fr 1fr;padding:10px var(--m) calc(10px + env(safe-area-inset-bottom)) 42px}
-  html.cb-lo.cb-mb .cb-to.fi{display:block}.cb.cb-mb .cb-to.fi a{padding:9px 0}
-  .cb-mb .cb-to img{display:none}.cb.cb-mb .cb-to a{position:relative;display:flex;align-items:center;font:400 21px/1.2 var(--g)}
-  .cb-mb .cb-to a[data-l]::before{content:attr(data-l);position:absolute;left:-20px;font:400 10.5px/1 var(--o);color:var(--dk)}
 }
+@media (max-width:385px){.cb-to .et-dm{font-size:9px;letter-spacing:.03em;gap:6px}}
 @media print{.cb-to,.cb-pb{display:none!important}}
