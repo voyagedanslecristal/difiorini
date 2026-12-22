@@ -81,6 +81,7 @@
     else if (genre === 'ortho') { [.96, -.96, Math.PI - .96, Math.PI + .96].forEach(function (a) { ax(0, a); ax(.75, a, e); }); ax(0, T2); ax(0, -T2); ax(.95, T2, e * .9); ax(.95, -T2, e * .9); bout(-1, e * .6); st = [30, 0, .07, 0]; }
     else if (genre === 'tetra') { for (i = 0; i < 4; i++) { ax(0, i * T2 + .5); ax(.85, i * T2 + .5, e); ax(-.85, i * T2 + .5, e); } }
     else { ng = ng || 30; for (i = 0; i < ng; i++) { var zz = 1 - (i + .5) / (ng / 2), rr = Math.sqrt(1 - zz * zz), th = i * 2.39996; pz([rr * Math.cos(th) + (rnd() - .5) * .4, rr * Math.sin(th) + (rnd() - .5) * .4, zz + (rnd() - .5) * .4]); } j = .1; rd = 11; }
+    if (!rd) { j *= 2.2; N.forEach(function (o) { o.x += rnd() * rnd() * .16; }); var nc = 4 + Math.floor(rnd() * 3); for (i = 0; i < nc; i++) { var u = rnd() * 2 - 1, w = rnd() * 6.283, q = Math.sqrt(1 - u * u); N.push({ n: [u * .8, q * Math.cos(w), q * Math.sin(w)], x: -.02 + rnd() * .1 }); } rd = -(26 + rnd() * 10); }
     return { N: N.map(function (o) { return { n: nrm([o.n[0] + (rnd() - .5) * j * 2, o.n[1] + (rnd() - .5) * j * 2, o.n[2] + (rnd() - .5) * j * 2]), x: o.x }; }), st: st, rd: rd };
   }
   function sommets(pl) {
@@ -134,7 +135,7 @@
     var D = DEF[nom], rnd = alea(seed += 31), T = D.t, i;
     /* le brut enveloppe la pierre taillée : chaque face du cristal est poussée juste au-delà */
     var B = brut(D.b, rnd, D.x, D.ng); D.st = B.st; D.rd = B.rd;
-    var H = B.N.map(function (o) { var m = 0; T.V.forEach(function (v) { m = Math.max(m, dot(o.n, v)); }); return { n: o.n, d: m + .03 + rnd() * (B.rd ? .1 : .05) + o.x }; });
+    var H = B.N.map(function (o) { var m = 0; T.V.forEach(function (v) { m = Math.max(m, dot(o.n, v)); }); return { n: o.n, d: m + .03 + rnd() * (B.rd > 0 ? .1 : .05) + o.x }; });
     D.bx = 99; if (/^(prisme|tri|pointe|ortho)$/.test(D.b)) H.forEach(function (h) { if (h.n[0] < -.8) D.bx = -h.d; });
     var HV = sommets(H);
     /* chaque facette taillée part de l'extérieur du brut (inactive) et descend à sa place, l'une après l'autre */
@@ -142,7 +143,7 @@
     var ordre = C.map(function (p, k) { return [k, -p.n[2] * .6 + rnd() * .5]; }).sort(function (a, b) { return a[1] - b[1]; });
     ordre.forEach(function (x, r) { C[x[0]].o = C.length > 1 ? r / (C.length - 1) : 0; });
     D.C = C; D.H = H; D.n = C.length + H.length; if (D.n > MAXP) throw new Error('trop de plans : ' + nom);
-    var r = 0; if (T.ell) { HV.forEach(function (v) { r = Math.max(r, Math.hypot(v[0] / T.ell[0], v[1] / T.ell[1], v[2] / T.ell[2])); }); } D.e0 = B.rd ? Math.max(1.02, r * .87) : r * 1.02;   /* nodules : l'ellipsoïde rogne les angles, le galet est arrondi */
+    var r = 0; if (T.ell) { HV.forEach(function (v) { r = Math.max(r, Math.hypot(v[0] / T.ell[0], v[1] / T.ell[1], v[2] / T.ell[2])); }); } D.e0 = B.rd > 0 ? Math.max(1.02, r * .87) : r * 1.02;   /* nodules : l'ellipsoïde rogne les angles, le galet est arrondi */
     var rm = 0; HV.forEach(function (v) { rm = Math.max(rm, Math.hypot(v[0], v[1], v[2])); }); D.z0 = Math.max(1.22, rm * 1.04);
     D.buf = new Float32Array(MAXP * 4); D.fr = new Float32Array(MAXP);
     for (i = 0; i < H.length; i++) { var j = (C.length + i) * 4; D.buf[j] = H[i].n[0]; D.buf[j + 1] = H[i].n[1]; D.buf[j + 2] = H[i].n[2]; D.buf[j + 3] = H[i].d; D.fr[C.length + i] = 1; }
@@ -186,7 +187,7 @@
     ' vec3 p=ro+rd*tn,n=nn,V=-rd;vec3 nw=n*M,vw=vec3(0,0,1);',   /* n*M = transposée(M)·n : vers le repère de l\'atelier */
     /* nat : 1 sur une face naturelle du brut, 0 sur une facette taillée. Les nodules ont leurs arêtes fondues (RND). */
     ' float nat=smoothstep(.7,.95,fn);vec3 n0=n;float ar=1.;',
-    ' if(nat>0.){vec3 s=n*.25;for(int i=0;i<N;i++){if(FR[i]>.9){vec4 q=PL[i];float e=max(q.w-dot(q.xyz,p),0.);s+=q.xyz*exp(-RND*e);if(dot(q.xyz,n)<.999)ar=min(ar,e);}}if(RND>0.)n0=normalize(mix(n,normalize(s),nat));}',
+    ' if(nat>0.){vec3 s=n*.25;for(int i=0;i<N;i++){if(FR[i]>.9){vec4 q=PL[i];float e=max(q.w-dot(q.xyz,p),0.);s+=q.xyz*exp(-abs(RND)*e);if(dot(q.xyz,n)<.999)ar=min(ar,e);}}if(RND!=0.)n0=normalize(mix(n,normalize(s),nat*(RND>0.?1.:.6)));}',
     ' float gr=fbm(p*9.)-.5;float st=sin(dot(p,vec3(.3,.2,46.))+fbm(p*3.)*7.)*.09;',
     /* stries de croissance : le long de l\'axe du cristal (ST.x) ou en travers (ST.y) */
     ' vec3 pa=ST.w>.5?p.zxy:p.xyz;float sv=ST.z*(smoothstep(-.55,.55,sin(atan(pa.z,pa.y)*ST.x+pa.x*ST.y+fbm(p*1.3)*5.))-.5)*smoothstep(.3,.6,ns(p*2.2+4.));vec3 sb=ST.x>0.?normalize(vec3(0.,-pa.z,pa.y)+1e-4):vec3(1.,0.,0.);if(ST.w>.5)sb=sb.yzx;',
@@ -214,7 +215,7 @@
     '   float Fn=fres(dot(V,nb),IOR)*(1.-.75*gal);vec3 lus=min(env(rw),vec3(1.9))*(.86+.14*ns(p*9.));',
     '   vec3 cr=lus*(Fn*1.6+.02*(1.-gal))+inner*(1.-Fn)+(1.-.8*gal)*(.5*pow(max(dot(rw,L1),0.),120.)+.16*pow(max(dot(rw,L2),0.),40.));',
     /* les arêtes accrochent la lumière ; juste derrière, un liseré plus sombre donne l\'épaisseur */
-    '   float ed=(1.-gal)*smoothstep(.011,.002,ar);cr+=ed*mix(vec3(1.),COL,.4)*(.06+.3*dif*dif);',
+    '   float ed=(RND==0.?1.:0.)*smoothstep(.011,.002,ar);cr+=ed*mix(vec3(1.),COL,.4)*(.06+.3*dif*dif);',
     /* la roche mère, au pied du cristal */
     '   if(BX<50.){float g=smoothstep(BX+.3,BX+.12,p.x+(fbm(p*3.)-.5)*.4);float gn=fbm(p*6.+7.);vec3 rk=mix(vec3(.6,.6,.58),vec3(.3,.3,.3),smoothstep(.42,.66,gn))*(.35+.75*dif)*(.75+.5*fbm(p*17.));cr=mix(cr,rk,g);}',
     '   col=mix(col,cr,nat);}',
