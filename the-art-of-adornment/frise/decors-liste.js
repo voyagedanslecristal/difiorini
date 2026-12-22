@@ -21,7 +21,7 @@
     2: [{ n: 'La fontaine, l\u2019arbre et l\u2019arche au lierre', pl: [p(359108, -1, .3, .36, { an: 0, u: .08 }), p(387301, 1, .3, .5, { an: 0, k: 1, u: .42 }), p('358941R', -1, .3, .55, { an: 0, r: 1, k: 1, u: .8 })] }],
     3: [{ n: 'La villa et les pins', pl: [p(357991, 1, .3, .34, { an: 0, u: .05 }), p('387352G', -1, .3, .55, { an: 0, k: 1, u: .5 }), p('387352D', 1, .3, .52, { an: 0, k: 1, u: 1 })] }],
     4: [{ n: 'Le rideau', pl: [p('387324G', -1, .36, 1.75, { an: .55, h: .3, zc: 101.2, X: 6, g: 30.5, e: 0, bi: 0 }), p('387324D', 1, .36, 1.75, { an: .55, h: .3, zc: 101.2, X: 6, g: 30.5, e: 0, bi: 0 })] }],
-    5: [{ n: 'Le bosquet', pl: [p('387312G', -1, .3, .52, { an: 0, u: .1 }), p('387312D', 1, .3, .52, { an: 0, k: 1, u: .85 })] }],
+    5: [{ n: 'Le bosquet', pl: [p('387312G', -1, .3, .52, { an: 0, u: .1 }), p('387312D', 1, .3, .52, { an: 0, u: .85 })] }],
     /* le XIXe siècle : une promenade sous les platanes, le long d'une balustrade à vases, puis un bosquet qui abrite une statue de jardin.
        L'allée est très grande : son haut (bord de feuille) reste au-dessus de l'écran, son côté extérieur en dehors ; on voit les troncs, la balustrade, le vase.
        Le bosquet est une petite maquette entière (découpe de Cicéri à gauche, contour repris à la main à droite) : il se voit tout entier */
