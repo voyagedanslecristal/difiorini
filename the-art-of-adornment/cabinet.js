@@ -11,8 +11,8 @@
    Au clic sur un objet, sa fiche : une feuille de calque se pose sur le cabinet, l'objet y vole en grand, avec son explication.
    Styles : cabinet.css. Images : cabinet/ (détourages, <clef>-s.webp pour le cabinet, <clef>-l.webp pour la fiche). */
 (function () {
-  var m = location.search.match(/[?&]cb=([0-9a-z])/); if (m && m[1] === '0') return;   /* sans paramètre : la version choisie, v */
-  var V = m ? m[1] : 'v', H = document.documentElement, D = 'cabinet/';
+  var m = location.search.match(/[?&]cb=([0-9a-z])/); if (m && m[1] === '0') return;   /* sans paramètre : la version choisie, u */
+  var V = m ? m[1] : 'u', H = document.documentElement, D = 'cabinet/';
   var REU = /[abcvu]/.test(V);                                                              /* les trois réunis : voir cabinet-essais.js */
   H.classList.add('cb', 'cb' + V); if (REU) H.classList.add('cb6', 'cbr'); if (REU || V === '4') H.classList.add('cbt4');
   var VUES = { '1': ['1'], '2': ['2'], '3': ['2', '1'], b: ['2', '1'], c: ['2', '1'], v: ['2', '1'], u: ['2', '1'] }[V];                             /* les vues montées ; la première est celle qu'on voit d'abord */
