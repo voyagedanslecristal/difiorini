@@ -1,9 +1,9 @@
 /* Le logo reste en haut quand on descend sur la une (demande de Laura-Rachel, 21 décembre 2026).
    Jusqu'ici l'en-tête replié de la une n'avait qu'une ligne, sans logo (mobile.css, 18 déc.).
    Trois façons de le garder, au choix par ?lg= :
-   a (par défaut) « comme les autres pages » : la ligne THE ART of ADORNMENT au milieu, les rubriques dessous ;
+   c est la forme choisie le 22 décembre 2026 (par défaut) ; a « comme les autres pages » : la ligne THE ART of ADORNMENT au milieu, les rubriques dessous ;
    b « le logo empilé » : THE ART of au-dessus d'ADORNMENT, petit, au milieu, les rubriques dessous ;
-   c « sur la ligne » : le logo en une ligne à gauche, dans la même barre que les rubriques (pas plus haute). */
+   c « sur la ligne » (par défaut) : le logo en une ligne à gauche, dans la même barre que les rubriques (pas plus haute). */
 
 /* ——— grand écran ——— */
 @media (min-width:901px){
@@ -42,3 +42,7 @@ html.nv-une.lg-on nav.tb.tb.sc:not(.ov) .hd-b{position:absolute;left:0}
 html.nv-une.lg-on nav.tb.tb.sc:not(.ov) .hd-1 .hd-s2{position:absolute!important;right:0!important;left:auto!important;margin:0!important}
 html.nv-une.lg-on nav.tb.tb.sc:not(.ov) .hd-2{height:42px;border-top:.5px solid rgba(38,34,30,.22)}
 }
+
+/* ——— la barre repliée de la une en semi-transparence (demande du 22 décembre 2026) : le lin laisse voir, flouté, ce qui passe dessous ——— */
+html.lg-on.nv-une body nav.glass-nav.tb.tb.tb.tb.tb.tb:not(.ov),
+html.lg-on.nv-une.fx body.pv-on:not(.mm-open) nav.glass-nav.tb.tb.tb.tb.tb.tb:not(.ov){background-color:rgba(239,229,211,.6)!important;-webkit-backdrop-filter:blur(18px) saturate(1.15);backdrop-filter:blur(18px) saturate(1.15)}
