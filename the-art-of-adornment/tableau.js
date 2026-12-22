@@ -4,11 +4,12 @@
    ?tb=3 la même ouverture, mais c'est le défilement qui fait avancer : on passe à travers le titre et l'on finit dans le miroir.
    ?ec= les encarts du voyage (22 décembre 2026) : 1 un feuillet glissé dans le tableau, derrière l'orfèvre, les bijoux ou le miroir (devant.webp dit ce qui passe devant) ;
    4, 5, 6 l’encart de départ en calque semi-transparent, du plus léger au plus laiteux (sa demande du 22 décembre) ;
+   7 le calque à décalquer : sous la feuille, la peinture devient un dessin au trait (trait.webp) ; 8 le même calque que 5, glissé dans la scène, derrière ce qui est devant ;
    2 une page de papier sur toute la hauteur, le titre à cheval sur la page et la peinture ; 3 une bande de papier au pied du tableau.
    Le relief : cabinet/orfevre/profondeur.webp donne à chaque point sa distance (clair = proche) ; fond.webp et fond-profondeur.webp : ce qu'il y a derrière les figures ; un nuanceur WebGL2 cherche, pour chaque point de l'écran,
    ce que l'on voit depuis l'endroit où l'on se tient. Textes et points de vue : ceux de cabinet-essais.js (window.CT_DATA). Styles : tableau.css. */
 (function () {
-  var m = location.search.match(/[?&]tb=([123])/); if (!m) return; var V = m[1], EC = +((location.search.match(/[?&]ec=([1-6])/) || [])[1] || 0), H = document.documentElement; H.classList.add('tb', 'tb' + V); if (EC) H.classList.add('ec', 'ec' + EC);
+  var m = location.search.match(/[?&]tb=([123])/); if (!m) return; var V = m[1], EC = +((location.search.match(/[?&]ec=([1-8])/) || [])[1] || 0), H = document.documentElement; H.classList.add('tb', 'tb' + V); if (EC) H.classList.add('ec', 'ec' + (EC > 6 && innerWidth <= 760 ? 5 : EC)); /* sur téléphone, le calque simple */
   var PW = 3159, PH = 3671, D = 'cabinet/orfevre/', CREME = '#F7EFDD';
   var ETAPES = ['aureole', 'patenotre', 'corail', 'bagues', 'balance', 'miroir'];                                        /* le voyage au défilement ; au clic, les treize */
   /* distance de chaque détail (0 le mur, 1 le bord du comptoir) : c'est lui qui reste immobile quand on se penche */
@@ -23,9 +24,18 @@
     aureole: [-753, 150, 900, 850, .6, [0, 1, 0], 236, [56, 494, 540]], patenotre: [-753, 60, 930, 900, .5, [1, 1, 0], 184, [56, 436, 450]],
     corail: [-753, 672, 1010, 462, .7, [1, 0, 0], 204, [56, 252, 850]], bagues: [-753, 596, 1040, 536, .7, [1, 0, 0], 136, [56, 340, 850]],
     balance: [-753, 34, 1016, 526, .7, [1, 0, 0], 144, [56, 332, 850]], miroir: [-753, 230, 1290, 680, .7, [0, 0, 1], 310, [56, 350, 700]] };
+  /* ec=7, 8 : le feuillet de calque [x, y, largeur, hauteur], sa distance, ce qui passe devant, rien, la colonne de texte, la part de la feuille réservée au texte */
+  var CAL = EC === 7 ? {
+    aureole: [-642, 214, 900, 780, .75, [0, 0, 0], 0, [48, 196, 384], .5], patenotre: [-642, 56, 812, 800, .6, [0, 0, 0], 0, [48, 48, 372], .46],
+    corail: [-388, 96, 756, 1016, .75, [0, 0, 0], 0, [48, 664, 400], .6, .62], bagues: [-642, 340, 1046, 772, .75, [0, 0, 0], 0, [48, 430, 400], .42, .52],
+    balance: [-642, 170, 992, 800, .8, [0, 0, 0], 0, [48, 236, 400], .44], miroir: [-642, 236, 1236, 700, .8, [0, 0, 0], 0, [48, 170, 400], .36] } : {
+    aureole: [-532, 380, 580, 430, .6, [0, 1, 0], 0, [48, 46, 400], 0], patenotre: [-642, 330, 610, 420, .5, [1, 1, 0], 0, [48, 46, 372], 0],
+    corail: [-642, 690, 640, 420, .7, [1, 0, 0], 0, [48, 84, 400], 0], bagues: [-642, 640, 800, 440, .7, [1, 0, 0], 0, [48, 104, 440], 0],
+    balance: [-330, 90, 600, 416, .7, [1, 0, 0], 0, [48, 46, 420], 0], miroir: [-110, 392, 600, 420, .7, [0, 0, 1], 0, [48, 46, 400], 0] };
+  var CQ = EC > 6;
   var VS = '#version 300 es\nin vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
   var FS = '#version 300 es\nprecision highp float;precision highp int;out vec4 o;\n' +
-    'uniform sampler2D tP,tD,tE,tF,tA,tB,tG,tH,tM,tS;uniform vec4 uRs;uniform vec3 uM,uCt;uniform float uDs,uTs,uTt;uniform vec2 uV,uC,uA;uniform float uS,uB,uF,uK,uTa,uTb,uE,uG,uLib;uniform vec4 uRa,uRb;\n' +
+    'uniform sampler2D tP,tD,tE,tF,tA,tB,tG,tH,tM,tS;uniform vec4 uRs;uniform vec3 uM,uCt;uniform float uDs,uTs,uTt,uCq,uTz,uOu,uBa;uniform sampler2D tT;uniform vec2 uV,uC,uA;uniform float uS,uB,uF,uK,uTa,uTb,uE,uG,uLib;uniform vec4 uRa,uRb;\n' +
     'const vec2 P=vec2(3159.,3671.);\n' +
     'vec2 pt(vec2 q,float d){float e=d-uF;return uC+(q-uC-uA*e)/(1.+uB*e);}\n' +
     'float pf(vec2 p){return textureLod(tD,clamp(p/P,.001,.999),0.).r;}\n' +
@@ -42,9 +52,12 @@
     'vec3 cr=vec3(.969,.937,.867);if(uTa>0.){float dt=.42;float a=ti(tA,pt(q,dt),uRa)*uTa;a*=1.-smoothstep(dt-.02,dt+.03,d);c=mix(c,cr,a);}\n' +
     'if(uTb>0.){float a=ti(tB,pt(q,1.5),uRb)*uTb;c=mix(c,cr,a);}\n' +
     /* le feuillet : posé à sa distance, il reçoit l'ombre de ce qui passe devant lui et porte la sienne sur la peinture */
-    'if(uTs>0.){vec2 z=pt(q,uDs),u=(z-uRs.xy)/uRs.zw,mp=clamp(p/P,.001,.999);float dv=dot(textureLod(tM,mp,0.).rgb,uM)*(1.-smoothstep(0.,.5,w));vec2 g=max(uRs.xy-z,z-uRs.xy-uRs.zw)/uS;float so=max(g.x,g.y-10.);' +
-    'float om=(1.-smoothstep(-6.,34.,so))*.42;c*=1.-om*uTs*(1.-dv);float dd=max(max(g.x,g.y),0.);vec4 f=texture(tS,clamp(u,0.,1.));' +
-    'float b=clamp(.5-max(g.x,g.y),0.,1.);float ob=dot(textureLod(tM,clamp((p+vec2(-16.,-22.)*uS)/P,.001,.999),3.6).rgb,uM);c=mix(c,f.rgb*(1.-.5*ob),b*uTs*(1.-smoothstep(.35,.65,dv)));}\n' +
+    'if(uTs>0.){vec2 z=pt(q,uDs),u=(z-uRs.xy)/uRs.zw,mp=clamp(p/P,.001,.999);float dv=dot(textureLod(tM,mp,0.).rgb,uM)*(1.-smoothstep(0.,.5,w));vec2 g=max(uRs.xy-z,z-uRs.xy-uRs.zw)/uS;vec2 g2=g,f0=f;float so=max(g.x,g.y-10.);' +
+    'float om=(1.-smoothstep(-6.,34.,so))*(uCq>0.?.26:.42);c*=1.-om*uTs*(1.-dv);float dd=max(max(g.x,g.y),0.);vec4 fe=texture(tS,clamp(u,0.,1.));' +
+    /* le calque : la peinture au travers, adoucie, éclaircie, et le trait relevé qui se dessine de gauche à droite */
+    'if(uCq>0.){vec3 s=textureLod(tP,mp,uCq>1.5?1.6:2.3).rgb;float y=dot(s,vec3(.3,.59,.11));s=mix(vec3(y),s,uCq>1.5?.74:1.02);s=(s-.5)*.7+.5;s=clamp(s*1.42*vec3(1.03,1.,.93),0.,1.);float g=fract(sin(dot(floor(f0/1.5),vec2(12.9898,78.233)))*43758.5453);' +
+    'float mi=uCq>1.5?.655:.55;vec3 k=mix(s,vec3(.973,.93,.835),mi+.05*(1.-u.y)+(g-.5)*.035);if(uCq>1.5){float t=texture(tT,mp).r;float ap=smoothstep(0.,.3,uOu*1.5-.2-u.x);float zt=smoothstep(uTz-.04,uTz+.14,u.x+(uBa>0.?max(0.,uBa-u.y)*2.4:0.));k=mix(k,vec3(.17,.115,.075),t*ap*mix(.07,.94,zt)*(1.-w));}float bo=smoothstep(-2.2,-.6,max(g2.x,g2.y));fe=vec4(mix(k,vec3(1.,.985,.94),bo*.55),1.);}' +
+    'float b=clamp(.5-max(g.x,g.y),0.,1.);float ob=dot(textureLod(tM,clamp((p+vec2(-16.,-22.)*uS)/P,.001,.999),3.6).rgb,uM);c=mix(c,fe.rgb*(1.-(uCq>0.?.34:.5)*ob),b*uTs*(1.-smoothstep(.35,.65,dv)));}\n' +
     /* la moitié du titre écrite sur la peinture (ec=2) : à l'écran, elle ne bouge pas, mais ce qui passe devant la cache */
     'if(uTt>0.){vec2 u=(f-uRs.xy)/uRs.zw;float a=(u.x<0.||u.y<0.||u.x>1.||u.y>1.)?0.:texture(tS,u).a;c=mix(c,uCt,a*uTt*(1.-smoothstep(.35,.65,dot(textureLod(tM,clamp(p/P,.001,.999),0.).rgb,uM)*(1.-smoothstep(0.,.5,w)))));}\n' +
     /* encadré sur la page, le tableau garde son bord net ; plein écran, il n'en a plus */
@@ -71,8 +84,8 @@
     function sh(t, s) { var x = g.createShader(t); g.shaderSource(x, s); g.compileShader(x); if (!g.getShaderParameter(x, g.COMPILE_STATUS)) console.error(g.getShaderInfoLog(x)); return x; }
     var pr = g.createProgram(); g.attachShader(pr, sh(g.VERTEX_SHADER, VS)); g.attachShader(pr, sh(g.FRAGMENT_SHADER, FS)); g.linkProgram(pr); g.useProgram(pr);
     g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW); g.enableVertexAttribArray(0); g.bindAttribLocation(pr, 0, 'a'); g.vertexAttribPointer(g.getAttribLocation(pr, 'a'), 2, g.FLOAT, false, 0, 0);
-    var U = {}; 'tM tS uRs uM uDs uTs uTt uCt tP tD tE tF tA tB tG tH uV uC uA uS uB uF uTa uTb uE uG uLib uRa uRb'.split(' ').forEach(function (n) { U[n] = g.getUniformLocation(pr, n); });
-    var tex = {}; 'P D E F A B G H M S'.split(' ').forEach(function (n, i) { tex[n] = { i: i, t: g.createTexture(), ok: 0 }; g.activeTexture(g.TEXTURE0 + i); g.bindTexture(g.TEXTURE_2D, tex[n].t); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, 1, 1, 0, g.RGBA, g.UNSIGNED_BYTE, new Uint8Array(4)); g.uniform1i(U['t' + n], i); });
+    var U = {}; 'tM tS tT uCq uTz uOu uBa uRs uM uDs uTs uTt uCt tP tD tE tF tA tB tG tH uV uC uA uS uB uF uTa uTb uE uG uLib uRa uRb'.split(' ').forEach(function (n) { U[n] = g.getUniformLocation(pr, n); });
+    var tex = {}; 'P D E F A B G H M S T'.split(' ').forEach(function (n, i) { tex[n] = { i: i, t: g.createTexture(), ok: 0 }; g.activeTexture(g.TEXTURE0 + i); g.bindTexture(g.TEXTURE_2D, tex[n].t); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, 1, 1, 0, g.RGBA, g.UNSIGNED_BYTE, new Uint8Array(4)); g.uniform1i(U['t' + n], i); });
     function pose(n, im) { var t = tex[n]; g.activeTexture(g.TEXTURE0 + t.i); g.bindTexture(g.TEXTURE_2D, t.t); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, im); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE);
       if (n === 'D' || n === 'H') g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR); else { g.generateMipmap(g.TEXTURE_2D); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR_MIPMAP_LINEAR); } t.ok = 1; sale = true; marche(); }
     function charge(n, f, puis) { var i = new Image(); i.onload = function () { (i.decode ? i.decode() : Promise.resolve()).then(function () { pose(n, i); if (puis) puis(); }, function () {}); }; i.src = D + f + '.webp'; }
@@ -111,23 +124,23 @@
       function pose3(c, px, py) { var z = Math.max(0, Math.log(s0 / c.s) / Math.log(3)); return { a: px * am * c.s - (c.l ? 0 : (c.x - PW / 2) * .07 * Math.min(1, z * 2)), b: py * am * .6 * c.s - (c.l ? 0 : (c.y - PH / 2) * .035 * Math.min(1, z * 2)), B: Math.min(.24, z * .2) }; }
       var A = pose3(c, pen.x, pen.y); g.uniform2f(U.uA, A.a, A.b); g.uniform1f(U.uB, A.B);
       if (PA) { g.uniform1f(U.uTt, Math.max(0, fe.o - .5) * 2); if (fe.i >= 0) { var j = fe.i, kd = cv.width / W, b2 = PA[j]; g.uniform4f(U.uRs, b2.x * kd, b2.y * kd, b2.w * kd, b2.h * kd); g.uniform3fv(U.uM, b2.m); g.uniform3fv(U.uCt, b2.k); } }
-      if (FE) { g.uniform1f(U.uTs, fe.o > 0 ? 1 : 0); if (fe.o > 0 && fe.i >= 0) { var i = fe.i, k0 = FE[i], r = but(i), R = pose3(r, 0, 0), e = k0.d - r.f, ps = function (x, y) { return [r.x + ((x - W / 2) * r.s - R.a * e) / (1 + R.B * e), r.y + ((y - Hh / 2) * r.s - R.b * e) / (1 + R.B * e)]; };
-        var gl = -Math.pow(1 - Math.min(1, fe.o), fe.v === fe.i ? 3 : 1.4) * (k0.x + k0.w + 60 * unite), p0 = ps(k0.x + gl, k0.y), p1 = ps(k0.x + gl + k0.w, k0.y + k0.h); g.uniform4f(U.uRs, p0[0], p0[1], p1[0] - p0[0], p1[1] - p0[1]); g.uniform1f(U.uDs, k0.d); g.uniform3fv(U.uM, k0.m);
+      if (FE) { g.uniform1f(U.uTs, CQ ? Math.min(1, fe.o * 2.5) : fe.o > 0 ? 1 : 0); if (fe.o > 0 && fe.i >= 0) { var i = fe.i, k0 = FE[i], r = but(i), R = pose3(r, 0, 0), e = k0.d - r.f, ps = function (x, y) { return [r.x + ((x - W / 2) * r.s - R.a * e) / (1 + R.B * e), r.y + ((y - Hh / 2) * r.s - R.b * e) / (1 + R.B * e)]; };
+        var gl = CQ ? -Math.pow(1 - Math.min(1, fe.o), 3) * 70 * unite : -Math.pow(1 - Math.min(1, fe.o), fe.v === fe.i ? 3 : 1.4) * (k0.x + k0.w + 60 * unite), p0 = ps(k0.x + gl, k0.y), p1 = ps(k0.x + gl + k0.w, k0.y + k0.h); g.uniform4f(U.uRs, p0[0], p0[1], p1[0] - p0[0], p1[1] - p0[1]); g.uniform1f(U.uDs, k0.d); g.uniform1f(U.uCq, CQ ? EC === 7 ? 2 : 1 : 0); g.uniform1f(U.uTz, k0.z || 0); g.uniform1f(U.uBa, k0.b || 0); g.uniform1f(U.uOu, fe.v === fe.i ? fe.o : 1); g.uniform3fv(U.uM, k0.m);
         /* le texte, dans la page, suit le feuillet au pixel près */
         var e2 = k0.d - c.f, sx = function (p) { return [(A.a * e2 + (p[0] - c.x) * (1 + A.B * e2)) / c.s + W / 2, (A.b * e2 + (p[1] - c.y) * (1 + A.B * e2)) / c.s + Hh / 2]; }, a0 = sx(p0), a1 = sx(p1);
-        fis[i].style.transform = 'translate(' + a0[0] + 'px,' + a0[1] + 'px) scale(' + (a1[0] - a0[0]) / k0.w + ')'; fis[i].style.opacity = 1; } }
+        fis[i].style.transform = 'translate(' + a0[0] + 'px,' + a0[1] + 'px) scale(' + (a1[0] - a0[0]) / k0.w + ')'; fis[i].style.opacity = CQ ? Math.max(0, Math.min(1, fe.o * 3 - .8)) : 1; } }
       g.uniform1f(U.uTa, lin ? 0 : c.t * la2); g.uniform1f(U.uTb, lin ? 0 : c.t * la2); g.uniform4fv(U.uRa, RA); g.uniform4fv(U.uRb, RB);
       g.uniform1f(U.uE, tex.E.ok ? Math.min(1, z * 2.4) : 0); g.uniform1f(U.uG, tex.F.ok ? Math.min(1, z * 2.4) : 0); g.uniform1f(U.uLib, c.l);
       g.drawArrays(g.TRIANGLES, 0, 3); v.classList.toggle('tb-ded', !c.l); }
     var la2 = calme ? 1 : 0;
     /* ───── les feuillets glissés dans le tableau ───── */
     var FE = null, fe = { i: -1, v: -1, o: 0 };
-    function feuillets() { FE = null; if (EC !== 1 || tel) return; FE = LI.map(function (t, i) { var f = FEU[t[0]], n = unite, w = f[2] * n, h = f[3] * n, d = Math.min(2, dpr * 1.15), c = document.createElement('canvas'), x = c.getContext('2d'); c.width = Math.round(w * d); c.height = Math.round(h * d);
-        x.fillStyle = '#EADFC8'; x.fillRect(0, 0, c.width, c.height); x.fillStyle = papier(x); x.fillRect(0, 0, c.width, c.height);
+    function feuillets() { FE = null; if ((EC !== 1 && !CQ) || tel) return; FE = LI.map(function (t, i) { var f = (CQ ? CAL : FEU)[t[0]], n = unite, w = f[2] * n, h = f[3] * n, d = Math.min(2, dpr * 1.15), c = document.createElement('canvas'), x = c.getContext('2d'); if (CQ) d = 2 / w; c.width = Math.round(w * d); c.height = Math.round(h * d);
+        if (!CQ) { x.fillStyle = '#EADFC8'; x.fillRect(0, 0, c.width, c.height); x.fillStyle = papier(x); x.fillRect(0, 0, c.width, c.height);
         x.fillStyle = '#B99A62'; x.scale(d * n, d * n); x.font = '400 ' + f[6] + 'px "Libre Caslon Display"'; x.textBaseline = 'alphabetic'; if ('letterSpacing' in x) x.letterSpacing = '-' + f[6] * .012 + 'px';
-        deux(tx(t)[0]).forEach(function (l, j) { x.fillText(l, 50, 62 + f[6] * (.74 + j * .86)); });
+        deux(tx(t)[0]).forEach(function (l, j) { x.fillText(l, 50, 62 + f[6] * (.74 + j * .86)); }); }
         var b = fis[i]; b.style.width = w + 'px'; b.style.height = h + 'px'; var y = q1('.cb-tx', b); y.style.left = f[7][0] * n + 'px'; y.style.top = f[7][1] * n + 'px'; y.style.width = f[7][2] * n + 'px';
-        return { x: W / 2 + f[0] * n, y: f[1] * n * Math.min(1, Hh / (1186 * n)), w: w, h: h, d: f[4], m: f[5], c: c }; }); if (fe.i >= 0) pose('S', FE[fe.i].c); }
+        return { x: W / 2 + f[0] * n, y: f[1] * n * Math.min(1, Hh / (1186 * n)), w: w, h: h, d: f[4], m: f[5], z: f[8], b: f[9], c: c }; }); if (fe.i >= 0) pose('S', FE[fe.i].c); }
     /* ec=2 : le titre court de la page à la peinture ; la part peinte est dans la scène. Pour chaque étape : hauteur, largeur du titre, corps le plus grand, deux lignes ou une, ce qui passe devant, couleur sur la peinture */
     var PA = null, CR = [.969, .937, .867], PAG = { aureole: [150, 1290, 236, 1, [0, 1, 0], CR], patenotre: [150, 1290, 236, 1, [0, 0, 0], CR], corail: [486, 800, 236, 1, [0, 0, 0], CR], bagues: [330, 800, 236, 2, [0, 0, 0], CR], balance: [150, 1290, 236, 1, [1, 0, 0], CR], miroir: [230, 1170, 420, 1, [0, 0, 1], CR] };
     function pages() { PA = null; if (EC !== 2 || tel) return; var n = unite, x0 = W / 2 - 642 * n, bord = x0 + 500 * n, F = '"Libre Caslon Display"'; v.style.setProperty('--bord', 508 * n + 'px'); PA = LI.map(function (t, i) { var c = document.createElement('canvas'), x = c.getContext('2d'), g = PAG[t[0]], l = g[3] > 1 ? deux(tx(t)[0]) : [tx(t)[0]]; x.font = '400 200px ' + F; if ('letterSpacing' in x) x.letterSpacing = '-2.4px';
@@ -136,7 +149,7 @@
         var m = x.measureText('L'), bl = c0 * n * il * .5 + (m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2; l.forEach(function (s, j) { x.fillText(s, x0 - 8 * n - bord, bl + j * c0 * n * il); }); return { x: bord, y: y, w: W - bord, h: c0 * (l.length * il + .3) * n, m: g[4], k: g[5], c: c }; }); if (fe.i >= 0) pose('S', PA[fe.i].c); }
     function papier(x) { var n = 220, c = document.createElement('canvas'), y = c.getContext('2d'), m = y.createImageData(n, n), g = 7; c.width = c.height = n; for (var i = 0; i < n * n; i++) { g = (g * 16807) % 2147483647; var v = g / 2147483647; m.data[4 * i] = 96; m.data[4 * i + 1] = 72; m.data[4 * i + 2] = 40; m.data[4 * i + 3] = v * v * 20; } y.putImageData(m, 0, 0); return x.createPattern(c, 'repeat'); }
     function glisse(dt) { if (!FE && !PA) return false; if (fe.v !== fe.i) { if (fe.o > 0) { fe.o = Math.max(0, fe.o - dt / .6); return true; } if (fe.i >= 0 && FE) fis[fe.i].style.opacity = 0; fe.i = fe.v; if (fe.i >= 0) pose('S', (FE || PA)[fe.i].c); return true; }
-      if (fe.i >= 0 && fe.o < 1) { fe.o = Math.min(1, fe.o + dt / (calme ? .01 : 1.15)); return true; } return false; }
+      if (fe.i >= 0 && fe.o < 1) { fe.o = Math.min(1, fe.o + dt / (calme ? .01 : EC === 7 ? 1.9 : 1.15)); return true; } return false; }
     function feuille(i) { fe.v = i; if (i === visible) return; visible = i; fis.forEach(function (f, j) { f.classList.toggle('on', j === i); }); }
 
     /* ───── au défilement : la page donne la position, l'image la rejoint en douceur ───── */
@@ -147,7 +160,7 @@
     function haut() { return innerWidth < 760 ? 52 : 48; }
     function scene(p) { var pas = ALLER + ARRET, i = Math.min(N - 1, Math.floor(p / pas)), q = Math.min(1, (p - i * pas) / ALLER), a = i ? but(i - 1) : depart(), b = but(i), c = entre(a, b, q);
       /* à l'arrêt, on continue d'avancer, à peine ; devant le miroir, on y entre */
-      var ar = Math.max(0, Math.min(1, (p - i * pas - ALLER) / ARRET)), gl = i === N - 1 && EC !== 1 ? .2 : .05; function pousse(c, a) { if (!a) return c; c.s *= 1 - gl * a; return borne(c); }
+      var ar = Math.max(0, Math.min(1, (p - i * pas - ALLER) / ARRET)), gl = i === N - 1 && EC !== 1 && !CQ ? .2 : .05; function pousse(c, a) { if (!a) return c; c.s *= 1 - gl * a; return borne(c); }
       if (i && q < 1) { a = pousse(a, 1); a = a || but(i - 1); c = entre(a, b, q); } if (q >= 1) c = pousse(c, ar);
       return { c: c, i: q > .86 ? i : (i && q < .1 ? i - 1 : -1) }; }
 
@@ -183,7 +196,7 @@
       dpr = Math.min(tel ? 1.6 : 1.5, (devicePixelRatio || 1) * k); if (window.TB_DPR) dpr = window.TB_DPR; cv.width = Math.round(W * dpr); cv.height = Math.round(Hh * dpr);
       if (defile) v.style.height = Hh + total() * hautDe() + 'px'; if (cur < 0) { cam = depart(); vol = null; } else { cam = but(cur); vol = null; } titres(); feuillets(); pages(); lis = -1; sale = true; voir(); }
     function voir() { var r = v.getBoundingClientRect(), vh = innerHeight; vu = r.bottom > -40 && r.top < vh + 40;
-      if (!p0 && r.top < vh * 2.6) { p0 = true; charge('D', 'profondeur'); charge('G', 'fond'); charge('H', 'fond-profondeur'); if ((EC === 1 || EC === 2) && !tel) charge('M', 'devant'); charge('P', 'tableau-m', function () { charge('P', 'tableau-g'); }); }
+      if (!p0 && r.top < vh * 2.6) { p0 = true; charge('D', 'profondeur'); charge('G', 'fond'); charge('H', 'fond-profondeur'); if ((EC === 1 || EC === 2 || EC === 8) && !tel) charge('M', 'devant'); if (EC === 7 && !tel) charge('T', 'trait'); charge('P', 'tableau-m', function () { charge('P', 'tableau-g'); }); }
       if (r.top < vh * .55 && r.bottom > 0) { if (!la) { la = true; v.classList.add('tb-la'); } if (defile) charge2(); }
       if (defile) lireDefil(); marche(); }
     var p0 = false, tm = 0; addEventListener('scroll', voir, { passive: true }); addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(geo, 80); });

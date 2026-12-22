@@ -102,3 +102,11 @@ html:is(.ec4,.ec5,.ec6) .tbv .tb-fi.on .cb-tx{transition-delay:.15s}
 html.ec4 .tbv{--ca:.4;--cf:2.4px}
 html.ec5 .tbv{--ca:.55;--cf:3px}
 html.ec6 .tbv{--ca:.68;--cf:3px}
+/* ───── ?ec=7, 8 : le calque est peint dans la scène (tableau.js) ; ici, seulement ses lettres, celles de l'encart de départ ───── */
+@media (min-width:761px){
+html:is(.ec7,.ec8) .tbv .tb-fi.tb-fi.tb-fi{left:0;top:0;right:auto;bottom:auto;margin:0;padding:0;transform-origin:0 0;transition:none;opacity:0}
+html:is(.ec7,.ec8) .tbv .tb-fi .cb-fe{display:none}
+html:is(.ec7,.ec8) .tbv .tb-fi .cb-tx{position:absolute}
+html:is(.ec7,.ec8) .tbv .tb-fi .cb-no{color:var(--ink)}
+html.ec7 .tbv .tb-fi h3{font-size:calc(56*var(--u))}
+}
