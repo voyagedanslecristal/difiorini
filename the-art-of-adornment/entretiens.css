@@ -1,0 +1,75 @@
+/* La carte des entretiens filmés (entretiens.js), posée sur son calque volant entre Maisons et Homo adornatus. --q : un centième de la largeur de la colonne, mesuré par entretiens.js (la une est agrandie par « zoom », et cqw y est compté deux fois). */
+.iv{margin:10px 0 92px!important;font-size:16px}   /* la feuille reste entière avant que le calque d'Homo adornatus ne monte */
+/* la sonde : 100 px, pour connaître l'agrandissement réel */
+.iv-z{position:absolute!important;width:100px;height:0;visibility:hidden}
+.iv>.iv-in{--q:11px;position:relative;display:block;color:#26221E;text-decoration:none}
+.iv-in>*{box-sizing:border-box}
+.iv img{display:block;max-width:none}
+.iv-m{display:flex;justify-content:space-between;font:400 calc(15.2*var(--q))/1 'Libre Caslon Display','EB Garamond',serif;color:rgb(208,187,150);transition:color .7s}
+.iv-m i{font-style:normal}
+.iv-in:hover .iv-m,.iv-in:focus-visible .iv-m{color:#26221E}
+.iv-in:focus-visible{outline:1.5px solid #A12C1C;outline-offset:8px}
+.iv-tx{display:block;text-align:center}
+.iv-k,.iv-b{display:block;font:400 10px/1.3 Outfit,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#62584E}
+.iv-b{color:#A12C1C}
+.iv-p{display:block;margin:10px 0 14px;font:italic 400 22px/1.28 'EB Garamond',serif;color:#26221E;text-wrap:balance}
+.iv-c{display:block;text-wrap:balance;font:400 10.5px/1.35 Outfit,sans-serif;color:#62584E}
+.iv-c b{display:block;font-weight:500;color:#26221E}
+
+/* 1 · le face-à-face : les deux bustes posés sur le bord bas de la feuille, le mot derrière eux ; ils se rapprochent quand on descend */
+.iv1>.iv-in{height:calc(41*var(--q))}
+.iv1 .iv-m{position:absolute;left:0;right:0;top:calc(-1.6*var(--q))}
+.iv1 .iv-h,.iv1 .iv-f{position:absolute;bottom:calc(-36px/var(--ivz,1));width:auto;height:calc(37.5*var(--q));z-index:1}
+.iv1 .iv-h{left:calc(-1*var(--q));translate:calc((1 - var(--iv,1))*calc(-9*var(--q))) 0}
+.iv1 .iv-f{right:calc(-1*var(--q));translate:calc((1 - var(--iv,1))*calc(9*var(--q))) 0}
+.iv1 .iv-tx{position:absolute;z-index:2;left:calc(32*var(--q));right:calc(29*var(--q));top:calc(16.5*var(--q))}
+.iv1 .iv-c{position:absolute;z-index:2;bottom:0;width:calc(15*var(--q))}
+.iv1 .iv-c1{left:calc(31*var(--q))}.iv1 .iv-c2{right:calc(25*var(--q));text-align:right}
+
+/* 2 · la fenêtre : le tableau entier, au milieu du mot */
+.iv2>.iv-in{height:calc(44*var(--q))}
+.iv2 .iv-t{position:absolute;left:50%;top:0;height:calc(44*var(--q));width:auto;translate:-50% 0;box-shadow:0 18px 34px -14px rgba(70,46,16,.4)}
+.iv2 .iv-m{position:absolute;top:calc(9*var(--q));width:calc(33*var(--q));font-size:calc(10.4*var(--q))}
+.iv2 .iv-g{left:0;translate:calc((1 - var(--iv,1))*calc(-7*var(--q))) 0}.iv2 .iv-d{right:0;translate:calc((1 - var(--iv,1))*calc(7*var(--q))) 0}
+.iv2 .iv-tx{position:absolute;right:0;top:calc(25*var(--q));width:calc(33*var(--q));text-align:left}
+.iv2 .iv-c{position:absolute;left:0;bottom:0;width:calc(26*var(--q))}
+
+/* 3 · le grand écran : un plan de cinéma, d'un bord à l'autre de la feuille ; la caméra va d'un regard à l'autre */
+.iv3 .iv-ec{display:block;position:relative;overflow:hidden;margin:0 calc(-48px/var(--ivz,1));aspect-ratio:2.39;background:#2A1C12}
+.iv3 .iv-t{position:absolute;left:0;top:0;width:100%;height:auto;transform-origin:0 0;animation:iv-cam 30s cubic-bezier(.45,0,.4,1) infinite}
+@keyframes iv-cam{0%,7%{transform:translate(0,-46%) scale(2.05)}30%,40%{transform:translate(-51%,-34%) scale(2.05)}62%,90%{transform:translate(0,-15.5%) scale(1)}100%{transform:translate(0,-46%) scale(2.05)}}
+.iv3 .iv-ec::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(to bottom,rgba(30,16,8,0),rgba(30,16,8,.6))}
+.iv3 .iv-m,.iv3 .iv-in:hover .iv-m{position:absolute;z-index:1;left:calc(6*var(--q));right:calc(6*var(--q));bottom:calc(2.4*var(--q));font-size:calc(8.4*var(--q));color:#F4ECDD}
+.iv3 .iv-tx{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;gap:0 calc(3*var(--q));padding-top:24px}
+.iv3 .iv-p{margin:0;font-size:20px}.iv3 .iv-k{text-align:left}.iv3 .iv-b{text-align:right}
+.iv3 .iv-c{margin-top:18px;text-align:center}.iv3 .iv-c b{display:inline}
+@media (prefers-reduced-motion:reduce){.iv3 .iv-t{animation:none;transform:translate(0,-15.5%)}}
+
+.iv:lang(zh) .iv-m,.iv[data-l=zh] .iv-m{justify-content:space-around}
+
+@media (max-width:760px){
+  .iv-p{font-size:20px}
+  .iv1>.iv-in{height:auto;padding-bottom:calc(74*var(--q))}
+  .iv1 .iv-m{position:static;margin:0 0 16px}
+  .iv1 .iv-tx{position:static;padding:0 calc(4*var(--q))}
+  .iv1 .iv-h,.iv1 .iv-f{height:calc(68*var(--q))}
+  .iv1 .iv-h{left:calc(-2*var(--q))}.iv1 .iv-f{right:calc(-3*var(--q))}
+  .iv1 .iv-c{display:none}
+  .iv2>.iv-in{height:auto}
+  .iv2 .iv-m,.iv2 .iv-t,.iv2 .iv-tx,.iv2 .iv-c{position:static;width:auto}
+  .iv2 .iv-m{font-size:calc(21*var(--q));width:calc(68*var(--q))}
+  .iv2 .iv-t{width:calc(76*var(--q));height:auto;margin:calc(-3*var(--q)) auto;translate:0 0;position:relative}
+  .iv2 .iv-d{margin-left:auto;position:relative;z-index:1}
+  .iv2 .iv-tx{margin-top:12px;text-align:center}.iv2 .iv-c{margin-top:16px;text-align:center}
+  .iv3 .iv-ec{margin:0;aspect-ratio:1.2}
+  .iv3 .iv-m,.iv3 .iv-in:hover .iv-m{font-size:calc(12.4*var(--q));left:calc(4*var(--q));right:calc(4*var(--q));bottom:calc(3*var(--q))}
+  .iv3 .iv-tx{display:block;padding-top:20px}.iv3 .iv-p{margin:10px 0 14px}.iv3 .iv-k,.iv3 .iv-b{text-align:center}
+  .iv3 .iv-t{animation-name:iv-camt}
+}
+@keyframes iv-camt{0%,7%{transform:translate(0,-32%) scale(2)}30%,40%{transform:translate(-54%,-20%) scale(2)}62%,90%{transform:translate(0,-10%) scale(1)}100%{transform:translate(0,-32%) scale(2)}}
+@media (max-width:760px){
+  /* mobile.css retire toutes les marges de la une : la carte garde les siennes, pour ne pas être recouverte */
+  html.nv-une #host .pv-ct>.iv:not(.hr){margin-top:30px!important;margin-bottom:112px!important}
+  .iv2 .iv-t{left:0}.iv2 .iv-m{top:0}
+  .iv1>.iv-in{padding-bottom:calc(62*var(--q))}
+}
