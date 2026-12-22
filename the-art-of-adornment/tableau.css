@@ -119,3 +119,24 @@ html.ec8 .tbv .tb-en:hover{letter-spacing:.24em}
 @media (max-width:760px){html.tb.ec5 .tbv .tb-pa{display:none}html.tb.ec5 .tbv .tb-en{font-size:11px}}
 @media (max-width:760px){html.tb .nv.nv.nv .vtb.tbv{padding:0!important}}
 @media (max-width:760px){html.tb.ec5 .tbv .tb-en{white-space:nowrap}html.tb.ec5 .tbv .tb-e1{display:none}html.tb.ec5 .tbv .tb-bas{justify-content:flex-end}}
+/* ───── la série : les sept tableaux, par lieu et par date, au pied de la partie ───── */
+html.tb .tbv .tb-sr{position:absolute;z-index:6;left:50%;bottom:calc(20*var(--tu));width:calc(1284*var(--tu));transform:translateX(-50%);display:flex;justify-content:space-between;opacity:0;transition:opacity .9s}
+html.tb .tbv.tb-la .tb-sr{opacity:1;transition:opacity 1s 1.1s}
+html.tb .tbv.tb-dep .tb-sr{opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+html.tb .tbv .tb-sr button{margin:0;padding:calc(9*var(--tu)) 0;background:none;border:0;font:400 calc(21*var(--tu))/1.1 var(--cd);color:#F7EFDD;opacity:.86;cursor:pointer;transition:opacity .3s}
+html.tb .tbv .tb-sr button:hover,html.tb .tbv .tb-sr button[aria-current]{opacity:1}
+html.tb .tbv .tb-sr button[aria-current]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:calc(7*var(--tu))}
+html.tb .tbv:has(.tb-sr) .tb-bas{bottom:calc(76*var(--tu))}
+/* un tableau clair : les lettres passent à l'encre ; un tableau sombre s'éteint un peu au pied, sous les lieux */
+html.tb .tbv.tb-clair :is(.tb-bas,.tb-sr button,.tb-pa,.tb-cr){color:var(--ink)}
+html.tb .tbv:has(.tb-sr) .tb-pin::after{content:"";position:absolute;z-index:3;left:0;right:0;bottom:0;height:calc(132*var(--tu));pointer-events:none;background:linear-gradient(rgba(16,12,8,0),rgba(16,12,8,.4) 45%,rgba(16,12,8,.68));transition:opacity .6s}
+html.tb .tbv.tb-clair .tb-pin::after{background:linear-gradient(rgba(233,222,200,0),rgba(233,222,200,.8) 45%,rgba(233,222,200,.94))!important}
+html.tb .tbv:has(.tb-sr).tb-dep .tb-pin::after{opacity:0}
+html.tb .tbv:has(.tb-sr) .tb-bas{z-index:4}
+html.tb .tbv .tb-anc{position:absolute;left:0;top:0;width:100%;z-index:5;pointer-events:none;transition:opacity 1.4s}
+html.tb .tbv .tb-anc.fin{opacity:0}
+@media (max-width:760px){
+  html.tb .tbv .tb-sr{left:0;right:0;width:auto;transform:none;bottom:10px;padding:0 20px;gap:22px;overflow-x:auto;scrollbar-width:none;justify-content:flex-start}
+  html.tb .tbv .tb-sr button{flex:none;font-size:17px;padding:10px 0}
+  html.tb .tbv:has(.tb-sr) .tb-bas{bottom:62px}
+}

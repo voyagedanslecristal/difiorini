@@ -241,3 +241,20 @@ html.cbt4 .vtb .cbt-co h3{font-size:calc(58*var(--u));margin-top:calc(16*var(--u
 /* l'armoire est plus petite dans ?cb=a : son tiroir sort davantage, pour qu'on le voie */
 html.cba .vit .cb-v2 .cb-ti:not(.cb-po).cb-op .cb-fa{transform:translateY(26%) scale(1.18)}
 html.cba .vit .cb-v2 .cb-ti.cb-op::before{height:34%}
+
+/* ═════════ ?cb=v · la devinette, puis le cabinet en armoire et, par « Tout voir », le dessin ═════════ */
+html.cbv .vit .cb-pres{position:relative;height:min(calc(900*var(--u)),100vh);min-height:calc(780*var(--u));margin:calc(-40*var(--u)) 0 calc(64*var(--u));overflow:hidden}
+html.cbv .vit .cb-pres .cb-x{display:none}
+/* « Tout voir » se lit de loin : c'est la porte vers le dessin */
+html.cbv.cb .vit .cb-tv .cb-bt{font:400 calc(38*var(--u))/1.1 var(--cd);letter-spacing:-.004em;text-transform:none;padding:0 0 calc(7*var(--u))}
+html.cbv .vit .cb-v2 .cb-tv{margin-top:calc(26*var(--u))}
+@media (max-width:760px){
+  html.cbv .vit .cb-pres{height:auto;min-height:0;margin:-30px 0 34px}
+  html.cbv .vit .cb-pres .cbd.cbd-su{display:block}
+  /* le dessin se voit d'un seul regard, l'étagère entière dans la largeur */
+  html.cbv.cb .vit .cb-tv .cb-bt{font-size:27px;padding:0 0 6px}
+  html.cbv .vit .cb-v2 .cb-tv{margin:20px 0 6px}
+  html.cbv.cb .vit .cb-v1{overflow:visible;align-items:center;margin-top:26px}
+  html.cbv.cb .vit .cb-v1 .cb-sc{--cbw:calc(100vw - 14px);--u:.32px;margin:0 auto}
+  html.cbv.cb .vit .cb-v1 :is(.cb-eq,.cb-lg,.cb-cr){display:none}
+}
