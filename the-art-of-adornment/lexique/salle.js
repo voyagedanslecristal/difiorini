@@ -99,50 +99,6 @@
     const inp = $('.sl-q input'), rs = $('.sl-rs'), nb = $('.sl-nb p'), cc = $('.sl-c'), ob = $('.sl-ob'), lp = $('.sl-lp'), vw = $('.sl-vw'), g = $('.sl-g'), fc = $('.sl-fc'), az = $('.sl-az'), ex = $('.sl-ex'), ai = $('.sl-ai');
     fond(fd0);
 
-    /* ---------- l’en-tête de catalogue (essais du 22 décembre 2026 : ?et=1 le catalogue, 2 le portail, 3 le bandeau) ---------- */
-    /* 22 décembre, second tour : ni monogramme ni fond sombre. ?et=4 le portail clair, 5 le catalogue clair, 6 la ligne (mêmes charpentes que 2, 1, 3) */
-    const ET0 = QS.get('et'), CL = ['4', '5', '6'].includes(ET0), ET = CL ? { 4: '2', 5: '1', 6: '3' }[ET0] : ET0;
-    let barre = () => {};
-    if (['1', '2', '3'].includes(ET)) {
-      H.classList.add('sl-et', 'sl-et' + ET); if (CL) H.classList.add('sl-cl');
-      const nren = mots.reduce((a, m) => a + m.ta.length, 0) / 2 | 0;
-      const liens = `<a href="../">La revue</a><a href="#encyclopedie" class="on">Encyclopédie</a><a href="#pierres">Lexique des pierres</a><a href="../#atlas">Atlas</a>`;
-      const outils = `<button data-a="carnet">Mon carnet <b class="sl-cnb">${carnet.length}</b></button><button data-a="aide">Aide</button><button data-a="citer">Citer l’encyclopédie</button>`;
-      const chiffres = `<b>${mots.length}</b> notices · <b>${ill.length}</b> objets reproduits · <b>${nren}</b> renvois · mise à jour le ${MAJ}`;
-      const champ = `<div class="sl-hq"><div class="sl-hb"></div><button class="sl-go" data-a="go">Chercher</button></div>`;
-      const hd = el('header', 'sl-eh');
-      hd.innerHTML = ET === '1' ? `
-        <div class="sl-ub"><a class="sl-wm" href="../">The Art of Adornment</a><nav>${liens}</nav><div class="sl-ut">${outils}</div></div>
-        <div class="sl-mh"><div class="sl-mt"><p class="sl-k">Catalogue général des notices</p><h2>${CL ? 'Encyclopédie de la parure' : 'Encyclopédie <i>de la parure</i>'}</h2></div>
-          <div class="sl-ms">${champ}<p class="sl-ml"><button data-a="az">Index A–Z</button><button data-a="dom">Parcourir par domaine</button><button data-a="chr">Parcourir par époque</button><button data-a="aide">Aide à la recherche</button></p></div>
-          <p class="sl-mc">${chiffres.replace(/ · /g, '<br>')}</p></div>`
-        : ET === '2' ? `
-        <div class="sl-ub sl-ul"><nav>${liens}</nav><div class="sl-ut">${outils}</div></div>
-        <div class="sl-mh">${CL ? '' : '<a class="sl-mg" href="../" aria-label="The Art of Adornment"><span>A</span></a>'}
-          <div class="sl-mt"><h2>Encyclopédie<br>de la parure</h2><p class="sl-mi">The Art of Adornment · dictionnaire raisonné des mots, des formes et des techniques du bijou</p></div>
-          <div class="sl-ms">${champ}<p class="sl-mc">${chiffres}</p></div></div>
-        <nav class="sl-dt" aria-label="Domaines"><button data-f="" class="on">Toutes les notices<span>${mots.length}</span></button>${FAM.map(f => `<button data-f="${esc(f)}">${esc(f)}<span>${mots.filter(m => m.f === f).length}</span></button>`).join('')}</nav>`
-        : `
-        <div class="sl-ub sl-ug"><a class="sl-wm" href="../"><small>The Art of Adornment</small>Encyclopédie de la parure</a>${champ}<div class="sl-ut">${outils}</div></div>`;
-      root.insertBefore(hd, root.firstChild);
-      /* le vrai champ de recherche monte dans l’en-tête, avec le choix du champ */
-      hd.querySelector('.sl-hb').append($('.sl-q'), $('.sl-sc'));
-      inp.placeholder = 'Un mot, une pierre, un matériau, un lieu…';
-      /* la barre de consultation : fil d’Ariane, index, notice précédente et suivante */
-      const tb = $('.sl-tb');
-      $('.sl-tn').outerHTML = `<nav class="sl-fa" aria-label="Fil d’Ariane"></nav>`;
-      $('.sl-tk').outerHTML = `<div class="sl-pg"><button data-d="-1" aria-label="Notice précédente">‹</button><span></span><button data-d="1" aria-label="Notice suivante">›</button></div>`;
-      barre = m => { $('.sl-fa').innerHTML = `<a href="../">Accueil</a><a href="#encyclopedie">Encyclopédie</a><span>${esc(m.f)}</span><b>${esc(m.n)}</b>`; $('.sl-pg span').textContent = `Notice ${m.i + 1} sur ${mots.length}`; const n = hd.querySelector('.sl-cnb'); if (n) n.textContent = carnet.length; };
-      tb.addEventListener('click', e => { const b = e.target.closest('.sl-pg button'); if (b && cur) open(mots[(cur.i + +b.dataset.d + mots.length) % mots.length]); });
-      const tri2 = v => $(`.sl-tr [data-v=${v}]`).click();
-      hd.addEventListener('click', e => {
-        const d = e.target.closest('.sl-dt button'); if (d) { F.f.clear(); if (d.dataset.f) F.f.add(d.dataset.f); hd.querySelectorAll('.sl-dt button').forEach(x => x.classList.toggle('on', x === d)); run(); if (hits[0]) open(hits[0]); return; }
-        const b = e.target.closest('button[data-a]'); if (!b) return; const A = b.dataset.a;
-        if (A === 'aide') ai.hidden = false; else if (A === 'carnet') { seul = !seul; run(); } else if (A === 'citer') setTab('citer');
-        else if (A === 'go') { if (hits[0]) open(hits[sel] || hits[0]); else inp.focus(); } else if (A === 'az' || A === 'dom' || A === 'chr') { tri2(A); rs.scrollTop = 0; }
-      });
-    }
-
     /* ---------- la recherche ---------- */
     const F = { f: new Set(), ep: new Set(), pi: new Set(), li: new Set() };
     let cur = null, hits = [], sel = 0, scope = 'tout', tri = 'az', seul = false, tab = 'notice', terms = [];
@@ -179,6 +135,7 @@
       rs.innerHTML = h || `<li class="sl-no">${seul && !carnet.length ? 'Le carnet est vide.<br>Gardez une notice avec le signet, ou la touche S.' : 'Aucune notice ne répond à cette recherche.<br>Essayez un mot anglais, une pierre, un matériau ou un lieu.'}</li>`;
       sel = Math.max(0, hits.indexOf(cur));
       const have = new Set(hits.map(m => plain(m.n)[0].toUpperCase()));
+      root.dispatchEvent(new CustomEvent('sl-liste', { detail: { hits, terms, F, seul, carnet: carnet.length } }));
       az.innerHTML = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(l => `<button${have.has(l) ? '' : ' disabled'}>${l}</button>`).join('');
       facets();
     }
@@ -262,7 +219,7 @@
         <nav class="sl-pn"><a href="#mot-${p.s}" data-s="${p.s}"><small>Notice précédente</small>← ${esc(p.n)}</a><a href="#mot-${n.s}" data-s="${n.s}"><small>Notice suivante</small>${esc(n.n)} →</a></nav>`;
     }
     function setTab(t) { tab = t; cc.querySelectorAll('.sl-tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === t)); const bd = cc.querySelector('.sl-bd'); bd.innerHTML = corps(cur); bd.classList.remove('in'); void bd.offsetWidth; bd.classList.add('in'); }
-    function garde() { if (!cur) return; carnet.includes(cur.s) ? carnet = carnet.filter(k => k !== cur.s) : carnet.push(cur.s); LS.set('taoa-carnet', carnet.join(',')); if (cur) barre(cur); const b = cc.querySelector('[data-a=garde]'), on = carnet.includes(cur.s); b.setAttribute('aria-pressed', on); b.lastChild.textContent = on ? 'Dans le carnet' : 'Garder'; run(); }
+    function garde() { if (!cur) return; carnet.includes(cur.s) ? carnet = carnet.filter(k => k !== cur.s) : carnet.push(cur.s); LS.set('taoa-carnet', carnet.join(',')); const b = cc.querySelector('[data-a=garde]'), on = carnet.includes(cur.s); b.setAttribute('aria-pressed', on); b.lastChild.textContent = on ? 'Dans le carnet' : 'Garder'; run(); }
     cc.addEventListener('click', e => {
       const a = e.target.closest('a[data-s]'); if (a) { e.preventDefault(); open(by[a.dataset.s]); return; }
       const t = e.target.closest('.sl-tabs button'); if (t) return setTab(t.dataset.t);
@@ -302,7 +259,7 @@
     let EX = null;
     const nice = cm => { const c = [.1, .2, .5, 1, 2, 5, 10, 20]; return c.reduce((a, b) => Math.abs(b - cm) < Math.abs(a - cm) ? b : a); };
     function exam(list, pick) {
-      EX = { P: list.map(m => ({ m, z: 1, x: 0, y: 0 })), pick: !!pick, clair: EX ? EX.clair : H.classList.contains('sl-cl'), act: 0 };
+      EX = { P: list.map(m => ({ m, z: 1, x: 0, y: 0 })), pick: !!pick, clair: EX ? EX.clair : H.classList.contains('et'), act: 0 };
       ex.hidden = false; H.classList.add('sl-exo'); draw();
     }
     function draw() {
@@ -369,14 +326,15 @@
     function open(m, quiet, keepFocus) {
       if (!m) return; cur = m;
       cc.classList.remove('in'); void cc.offsetWidth; cc.innerHTML = notice(m); cc.classList.add('in'); cc.scrollTop = 0;
-      viewer(m); graph(m); barre(m);
+      viewer(m); graph(m);
       rs.querySelectorAll('li[data-s]').forEach(li => { const on = li.dataset.s === m.s; li.classList.toggle('on', on); if (on && !quiet) li.scrollIntoView({ block: 'nearest' }); });
       sel = Math.max(0, hits.indexOf(m));
       if (!quiet) history.replaceState(null, '', '#mot-' + m.s);
       if (!keepFocus && document.activeElement === inp) inp.blur();
+      root.dispatchEvent(new CustomEvent('sl-notice', { detail: m }));
     }
     window.addEventListener('hashchange', () => { const k = location.hash.replace('#mot-', ''); if (by[k] && by[k] !== cur) open(by[k], 1); });
-    { const tk = root.querySelector('.sl-tk'); if (tk) tk.addEventListener('click', () => ai.hidden = false); }
+    root.querySelector('.sl-tk').addEventListener('click', () => ai.hidden = false);
     ai.addEventListener('click', () => ai.hidden = true);
     document.addEventListener('keydown', e => {
       const typing = document.activeElement === inp;
@@ -395,6 +353,11 @@
       else if (e.key === '?') ai.hidden = false;
       else if (k === 'e' && cur.im) exam([cur]);
       else if (k === 'c') setTab('citer'); else if (k === 'd') setTab('donnees'); else if (k === 'n') setTab('notice'); else if (k === 's') garde();
+    });
+    /* l’en-tête de catalogue (entete.js) : il écoute la liste et la notice, et agit par ces fonctions */
+    if (window.TAOAEntete) window.TAOAEntete(root, {
+      mots, by, FAM, ill, esc, vis, maj: MAJ, cur: () => cur, ouvrir: open, apercu: m => viewer(m || cur), onglet: setTab, aide: () => { ai.hidden = false; }, carnet: () => { seul = !seul; run(); },
+      domaine: f => { F.f.clear(); if (f) F.f.add(f); run(); }, effacer: () => { inp.value = ''; seul = false; Object.values(F).forEach(S => S.clear()); run(); }
     });
     run();
     const h0 = location.hash.replace('#mot-', ''), d = new Date();
