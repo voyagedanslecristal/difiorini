@@ -43,13 +43,13 @@
     /* ---------- le bâti ---------- */
     const durs = [10, 9, 8, 7, 6, 5, 4, 3, 2];
     root.innerHTML = `
-      <header class="sl-hd cb-hd">${PR === 'a' ? `<div class="sl-ti"><p class="sl-k">The Art of Adornment</p><h2><span>Lexique</span> <i>des</i> <span>pierres</span></h2><p class="cb-so">Les pierres de la parure, de la plus dure à la plus tendre</p></div>`
+      <header class="sl-hd cb-hd">${PR === 'a' ? `<div class="sl-ti"><h2><span>Lexique</span> <i>des</i> <span>pierres</span></h2><p class="cb-so">Les pierres de la parure, de la plus dure à la plus tendre</p></div>`
         : PR === 'b' ? `<div class="sl-ti"><p class="sl-k">The Art of Adornment · Ouvrages de référence</p><h2>Lexique des pierres</h2></div><p class="cb-in">Trente et une pierres de la parure, classées de la plus dure à la plus tendre. Chaque notice donne l’espèce, la composition, le système cristallin, la dureté, les gisements, et montre la pierre du brut au poli.</p>`
         : `<div class="sl-ti"><p class="sl-k">The Art of Adornment · Lexique</p><h2>Les <i>pierres</i></h2><p class="cb-so">de la plus dure à la plus tendre</p></div>`}
         <dl class="sl-st"><div><dt>${P.length}</dt><dd>notices</dd></div><div><dt>${new Set(P.map(p => p.esp)).size}</dt><dd>espèces</dd></div><div><dt>${SYS.length}</dt><dd>systèmes cristallins</dd></div><div><dt>10 – 2</dt><dd>dureté de Mohs</dd></div></dl></header>
       <div class="sl-tb"><span class="sl-tn">Cabinet des pierres</span>
         <nav class="sl-az cb-du" aria-label="Dureté de Mohs"><span>Dureté</span>${durs.map(d => `<button data-d="${d}"${P.some(p => Math.floor(p.h1) === d || Math.floor(p.h0) === d) ? '' : ' disabled'}>${d}</button>`).join('')}</nav>
-        <button class="sl-tk" data-a="aide" title="Raccourcis du clavier">Raccourcis <kbd>?</kbd></button></div>
+        </div>
       <div class="sl-app">
         <aside class="sl-l">
           <label class="sl-q"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5" fill="none" stroke="currentColor"/><path d="M10.2 10.2 15 15" stroke="currentColor"/></svg><input type="search" placeholder="Une pierre, un gisement…" aria-label="Chercher dans le lexique des pierres" autocomplete="off"><kbd>/</kbd></label>
@@ -257,6 +257,7 @@
     });
     window.addEventListener('hashchange', () => { const k = location.hash.replace('#pierre-', ''); if (by[k] && by[k] !== cur) open(by[k], 1); });
 
+    { const b = document.querySelector('[data-aide]'); if (b) b.addEventListener('click', () => { $('.sl-ai').hidden = false; }); }
     mohs(); run();
     const h0 = location.hash.replace('#pierre-', '');
     open(by[h0] || P[1] || P[0], !by[h0]);
