@@ -480,35 +480,13 @@ html.up-mnj nav.tb:not(.tj-une) .tj-bg img{--mt:linear-gradient(180deg,transpare
 .nv.nv .sx-fin .sx-J{gap:22vw}
 }
 
-/* ───────── 22 décembre au soir : propositions pour le mot « Sélection » et sa place (?ti=1 à 4). --k : l'unité, sur ordinateur puis sur téléphone ───────── */
-.nv .up-ti{--k:var(--u)}
-.nv.nv .up-ti .up-hd{position:relative;border:0;padding:0;margin:0}
-.nv.nv .up-ti .up-nm{white-space:nowrap;line-height:1;color:var(--mo)}
-.nv.nv .up-ti .up-ss{white-space:nowrap}
-/* 1 : au centre, en capitales des rubriques ; les bijoux passent devant le pied des lettres */
-.nv.nv .up-ti-1 .up-hd{display:block;text-align:center;margin:calc(-34*var(--k)) 0 calc(-42*var(--k))}
-.nv.nv .up-ti-1 .up-nm{display:block;font-size:calc(112*var(--k));letter-spacing:.05em;margin-right:-.05em}
-.nv.nv .up-ti-1 .up-ss{display:none}
-/* 2 : au centre, dans le filet qui s'ouvre pour lui */
-.nv.nv .up-ti-2 .up-hd{display:flex;align-items:center;gap:calc(34*var(--k));margin-bottom:calc(16*var(--k))}
-.nv.nv .up-ti-2 .up-hd::before,.nv.nv .up-ti-2 .up-hd::after{content:"";flex:1;height:1px;background:rgba(38,34,30,.42)}
-.nv.nv .up-ti-2 .up-nm{font-size:calc(44*var(--k));letter-spacing:.1em;margin-right:-.1em}
-.nv.nv .up-ti-2 .up-ss{display:none}
-/* 3 : à gauche, dans la lettre même des grands titres, en beige ; les bijoux passent devant */
-.nv.nv .up-ti-3 .up-hd{display:flex;justify-content:flex-start;align-items:baseline;gap:calc(26*var(--k));margin:calc(-44*var(--k)) 0 calc(-34*var(--k))}
-.nv.nv .up-ti-3 .up-nm{font-size:calc(112*var(--k));letter-spacing:-.03em;text-transform:none;margin-left:-.04em}
-/* 4 : au centre, la phrase de part et d'autre, comme la devise autour de l'esperluette du logo */
-.nv.nv .up-ti-4 .up-hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:calc(30*var(--k));margin:calc(-14*var(--k)) 0 calc(8*var(--k))}
-.nv.nv .up-ti-4 .up-nm{font-size:calc(64*var(--k));letter-spacing:.05em;margin-right:-.05em}
-.nv.nv .up-ti-4 .up-ss{font:400 11px/1.5 var(--o);letter-spacing:.24em;text-transform:uppercase;color:var(--dk)}
-.nv.nv .up-ti-4 .up-ss:first-child{text-align:right}
+/* ───────── Sélection : le mot au centre de sa phrase, comme la devise autour de l'esperluette du logo (choix de Laura-Rachel, 22 décembre au soir) ───────── */
+.nv.nv.nv .sx-fin .up-hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:calc(30*var(--u));position:relative;border:0;padding:0;margin:calc(-14*var(--u)) 0 calc(8*var(--u))}
+.nv.nv.nv .sx-fin .up-nm{font:400 calc(64*var(--u))/1 var(--cd);text-transform:uppercase;letter-spacing:.05em;margin-right:-.05em;white-space:nowrap;color:var(--mo)}
+.nv.nv.nv .sx-fin .up-ss{font:400 11px/1.5 var(--o);letter-spacing:.24em;text-transform:uppercase;white-space:nowrap;color:var(--dk)}
+.nv.nv.nv .sx-fin .up-ss:first-child{text-align:right}
 @media (max-width:760px){
-.nv .up-ti{--k:.56px}
-.nv.nv .up-ti-1 .up-nm,.nv.nv .up-ti-3 .up-nm{font-size:58px}
-.nv.nv .up-ti-1 .up-hd{margin:-24px 0 -19px}
-.nv.nv .up-ti-3 .up-hd{margin:-28px 0 -17px;gap:14px}
-.nv.nv .up-ti-3 .up-hd{flex-wrap:nowrap}.nv.nv .up-ti-3 .up-ss{white-space:normal;text-wrap:balance}
-.nv.nv .up-ti-2 .up-nm{font-size:27px}
-.nv.nv .up-ti-4 .up-nm{font-size:31px}
-.nv.nv .up-ti-4 .up-ss{font-size:9px;letter-spacing:.14em;white-space:normal;text-wrap:balance}
+.nv.nv.nv .sx-fin .up-hd{gap:17px;margin:-8px 0 5px}
+.nv.nv.nv .sx-fin .up-nm{font-size:31px}
+.nv.nv.nv .sx-fin .up-ss{font-size:9px;letter-spacing:.14em;white-space:normal;text-wrap:balance}
 }
