@@ -6,7 +6,10 @@
 (function () {
   'use strict';
   var q = location.search, H = document.documentElement, V = {};
-  ['ep', 'rg', 'al', 'ci'].forEach(function (k) { var m = q.match(new RegExp('[?&]' + k + '=([0-9a-z]+)')); if (m) { V[k] = m[1]; H.classList.add('v21-' + k + m[1]); } });
+  /* validé par Laura-Rachel le 22 décembre (« je valide ») : sa frise des époques en grand, seule chronologie, l'époque survolée s'ouvre (ep=b) ;
+     le ciel emplit toute la section (ci=1) ; trois légendes sous le globe (al=4). Sur écran large seulement : le téléphone garde l'atlas d'avant. */
+  var DEF = window.innerWidth >= 760 ? { ep: 'b', al: '4', ci: '1' } : {};
+  ['ep', 'rg', 'al', 'ci'].forEach(function (k) { var m = q.match(new RegExp('[?&]' + k + '=([0-9a-z]+)')), v = m ? m[1] : DEF[k]; if (v && v !== '0') { V[k] = v; H.classList.add('v21-' + k + v); } });
   if (V.ep === '6' || V.ep === '7') H.classList.add('v21-ep4');                /* quatrième tour : mêmes bases que le 4, bijoux beaucoup plus grands */
   function root() { var h = document.querySelector('#host .tg-h'); return h && h.shadowRoot; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -125,7 +128,7 @@
 
   /* ——— ?ci=1 · le ciel déborde (demande du 21 décembre) : étoiles, planètes et comètes ne tiennent plus dans un carré autour du globe ;
      le ciel va jusqu'aux bords du cadre, que la une étend d'un bord de l'écran à l'autre (atlas-une.js) ——— */
-  if (/[?&]ci=1/.test(q)) setInterval(function () {
+  if (V.ci === '1') setInterval(function () {
     var r = root(), st = r && r.getElementById('stage'); if (!st) return; var b = st.getBoundingClientRect(); if (!b.width) return;
     var mx = Math.max(70, Math.round(b.left)), my = Math.max(64, Math.round(b.top)); if (!window.V21SKY || window.V21SKY[0] !== mx || window.V21SKY[1] !== my) window.V21SKY = [mx, my];
   }, 400);
