@@ -273,6 +273,15 @@
 .nv .sx .sx-a .sj{height:calc(300*var(--u));width:calc(380*var(--u))}
 .nv .sx .sk{margin-top:calc(14*var(--u))}
 .nv .sx .sx-n{font:italic 400 calc(20*var(--u))/1.2 var(--g);margin-top:6px;white-space:nowrap}
+/* d, sur ordinateur : la scène tient l'écran le temps du croisement (hauteurs et échelle : une-plus.js) */
+@media (min-width:901px){
+  .nv .n-sel.sx-tient{box-sizing:border-box;height:calc(var(--sx-h,90vh) + var(--sx-d,150vh));padding-top:0!important;padding-bottom:0!important}
+  .nv .sx-tient .up-sel.sx{position:sticky;top:var(--sx-n,48px);height:var(--sx-h,90vh);box-sizing:border-box;padding-top:44px;display:flex;flex-direction:column}
+  .nv .sx-tient .sx-s{flex:1 1 auto;height:auto;--u0:var(--u)}
+  .nv .sx-tient .sx-T,.nv .sx-tient .sx-J{--u:calc(var(--u0)*var(--sx-k,1));top:calc(50% - 215*var(--u))}
+  .nv .sx-tient .sx-T{margin-top:calc(70*var(--u))}
+  .nv .sx-tient .sx-J{height:calc(400*var(--u))}
+}
 /* e : la loupe */
 .nv .sl .sl-s{position:relative;padding:calc(34*var(--u)) 0 calc(20*var(--u));cursor:none}
 .nv .sl .sl-r{display:grid;grid-template-columns:repeat(5,1fr);gap:calc(30*var(--u))}
