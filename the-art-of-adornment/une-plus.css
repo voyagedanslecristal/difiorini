@@ -458,3 +458,24 @@ html.up-mnj nav.tb:not(.tj-une) .tj-bg::after{background:linear-gradient(90deg,r
 html.up-mnj nav.tb:not(.tj-une) .tj-bg img{--mt:linear-gradient(180deg,transparent 0,#000 110px);object-position:var(--px,50%) var(--pb,34%)}
 
 }/* fin du tableau de la rubrique */
+
+/* ───────── téléphone, 22 décembre : la même une que sur ordinateur (grands titres beiges, œuvres devant, Sélection en bande basse, plus de bandes de couleur) ───────── */
+@media (max-width:760px){
+.nv.nv.nv .n-rk.n-rk{background-color:transparent!important}
+.nv.nv.nv .n-rk .n-hd{border-bottom:0;padding-bottom:0;margin:0 20px}
+.nv.nv.nv .n-rk .m-ph{display:none}
+.nv.nv.nv .n-rk .mj.mj.mj.mj.mj{display:flex;justify-content:space-between;font-size:18.6vw!important;line-height:1!important;letter-spacing:0;color:var(--mo)!important}
+.nv.nv.nv .n-rk .mj.mj.mj.mj.mj.n2{font-size:9.1vw!important}
+.nv.nv.nv[lang=it] .n-rk .mj.mj.mj.mj.mj.n2{font-size:7.9vw!important}
+.nv.nv.nv[lang^=zh] .n-rk .mj.mj.mj.mj.mj{font-size:12.5vw!important}
+.nv.nv.nv .n-rk .ca.ca{position:relative;z-index:3;margin-top:-6vw!important;padding-top:0!important}
+.nv.nv.nv .n-rk .es .im:not(.jo){margin-top:9vw}
+.nv.nv.nv .n-sel.sx-fin{padding:20px 24px 14px!important}
+.nv.nv .sx-fin .up-hd{align-items:baseline;justify-content:space-between;margin-bottom:2px;padding-top:11px}
+.nv.nv .sx-fin .up-nm{font:400 23px/1.1 var(--cd);letter-spacing:.04em;text-transform:uppercase;color:var(--mo)}
+.nv.nv .sx-fin .up-ss{font-size:15px}
+.nv.nv .sx-fin .sx-s{height:52vw}
+.nv.nv .sx-fin .sx-T{font-size:62px;top:11vw}
+.nv.nv .sx-fin .sx-a .sj{height:36vw;width:46vw}
+.nv.nv .sx-fin .sx-J{gap:22vw}
+}
