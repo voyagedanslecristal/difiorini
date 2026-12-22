@@ -29,9 +29,9 @@
     aureole: [-642, 214, 900, 780, .75, [0, 0, 0], 0, [48, 196, 384], .5], patenotre: [-642, 56, 812, 800, .6, [0, 0, 0], 0, [48, 48, 372], .46],
     corail: [-388, 96, 756, 1016, .75, [0, 0, 0], 0, [48, 664, 400], .6, .62], bagues: [-642, 340, 1046, 772, .75, [0, 0, 0], 0, [48, 430, 400], .42, .52],
     balance: [-642, 170, 992, 800, .8, [0, 0, 0], 0, [48, 236, 400], .44], miroir: [-642, 236, 1236, 700, .8, [0, 0, 0], 0, [48, 170, 400], .36] } : {
-    aureole: [-532, 380, 580, 430, .6, [0, 1, 0], 0, [48, 46, 400], 0], patenotre: [-642, 330, 610, 420, .5, [1, 1, 0], 0, [48, 46, 372], 0],
-    corail: [-642, 690, 640, 420, .7, [1, 0, 0], 0, [48, 84, 400], 0], bagues: [-642, 640, 800, 440, .7, [1, 0, 0], 0, [48, 104, 440], 0],
-    balance: [-330, 90, 600, 416, .7, [1, 0, 0], 0, [48, 46, 420], 0], miroir: [-110, 392, 600, 420, .7, [0, 0, 1], 0, [48, 46, 400], 0] };
+    aureole: [-560, 296, 760, 474, .56, [0, 1, 0], 0, [48, 50, 400], 0], patenotre: [-600, 262, 622, 463, .24, [1, 0, 0], 0, [48, 46, 360], 0],
+    corail: [-190, 70, 558, 420, .25, [1, 0, 0], 0, [48, 46, 392], 0], bagues: [-352, 690, 760, 392, .37, [1, 0, 1], 0, [48, 50, 420], 0],
+    balance: [-300, 62, 629, 416, .66, [1, 0, 0], 0, [48, 46, 400], 0], miroir: [-110, 372, 650, 440, .7, [0, 0, 1], 0, [48, 50, 390], 0] };
   var CQ = EC > 6;
   var VS = '#version 300 es\nin vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
   var FS = '#version 300 es\nprecision highp float;precision highp int;out vec4 o;\n' +
@@ -52,12 +52,12 @@
     'vec3 cr=vec3(.969,.937,.867);if(uTa>0.){float dt=.42;float a=ti(tA,pt(q,dt),uRa)*uTa;a*=1.-smoothstep(dt-.02,dt+.03,d);c=mix(c,cr,a);}\n' +
     'if(uTb>0.){float a=ti(tB,pt(q,1.5),uRb)*uTb;c=mix(c,cr,a);}\n' +
     /* le feuillet : posé à sa distance, il reçoit l'ombre de ce qui passe devant lui et porte la sienne sur la peinture */
-    'if(uTs>0.){vec2 z=pt(q,uDs),u=(z-uRs.xy)/uRs.zw,mp=clamp(p/P,.001,.999);float dv=dot(textureLod(tM,mp,0.).rgb,uM)*(1.-smoothstep(0.,.5,w));vec2 g=max(uRs.xy-z,z-uRs.xy-uRs.zw)/uS;vec2 g2=g,f0=f;float so=max(g.x,g.y-10.);' +
+    'if(uTs>0.){vec2 z=pt(q,uDs),u=(z-uRs.xy)/uRs.zw,mp=clamp(p/P,.001,.999);vec3 dm=textureLod(tM,mp,0.).rgb*uM;float da=.018*uS+.002,dv=smoothstep(.5-da,.5+da,max(dm.r,max(dm.g,dm.b)))*(1.-smoothstep(0.,.5,w));vec2 g=max(uRs.xy-z,z-uRs.xy-uRs.zw)/uS;vec2 g2=g,f0=f;float so=max(g.x,g.y-10.);' +
     'float om=(1.-smoothstep(-6.,34.,so))*(uCq>0.?.26:.42);c*=1.-om*uTs*(1.-dv);float dd=max(max(g.x,g.y),0.);vec4 fe=texture(tS,clamp(u,0.,1.));' +
     /* le calque : la peinture au travers, adoucie, éclaircie, et le trait relevé qui se dessine de gauche à droite */
     'if(uCq>0.){vec3 s=textureLod(tP,mp,uCq>1.5?1.6:2.3).rgb;float y=dot(s,vec3(.3,.59,.11));s=mix(vec3(y),s,uCq>1.5?.74:1.02);s=(s-.5)*.7+.5;s=clamp(s*1.42*vec3(1.03,1.,.93),0.,1.);float g=fract(sin(dot(floor(f0/1.5),vec2(12.9898,78.233)))*43758.5453);' +
     'float mi=uCq>1.5?.655:.55;vec3 k=mix(s,vec3(.973,.93,.835),mi+.05*(1.-u.y)+(g-.5)*.035);if(uCq>1.5){float t=texture(tT,mp).r;float ap=smoothstep(0.,.3,uOu*1.5-.2-u.x);float zt=smoothstep(uTz-.04,uTz+.14,u.x+(uBa>0.?max(0.,uBa-u.y)*2.4:0.));k=mix(k,vec3(.17,.115,.075),t*ap*mix(.07,.94,zt)*(1.-w));}float bo=smoothstep(-2.2,-.6,max(g2.x,g2.y));fe=vec4(mix(k,vec3(1.,.985,.94),bo*.55),1.);}' +
-    'float b=clamp(.5-max(g.x,g.y),0.,1.);float ob=dot(textureLod(tM,clamp((p+vec2(-16.,-22.)*uS)/P,.001,.999),3.6).rgb,uM);c=mix(c,fe.rgb*(1.-(uCq>0.?.34:.5)*ob),b*uTs*(1.-smoothstep(.35,.65,dv)));}\n' +
+    'float b=clamp(.5-max(g.x,g.y),0.,1.);vec3 ov=textureLod(tM,clamp((p+vec2(-9.,-15.)*uS)/P,.001,.999),3.2).rgb*uM;float ob=smoothstep(.12,.85,max(ov.r,max(ov.g,ov.b)));c=mix(c,fe.rgb*(1.-(uCq>0.?.34:.5)*ob),b*uTs*(1.-dv));}\n' +
     /* la moitié du titre écrite sur la peinture (ec=2) : à l'écran, elle ne bouge pas, mais ce qui passe devant la cache */
     'if(uTt>0.){vec2 u=(f-uRs.xy)/uRs.zw;float a=(u.x<0.||u.y<0.||u.x>1.||u.y>1.)?0.:texture(tS,u).a;c=mix(c,uCt,a*uTt*(1.-smoothstep(.35,.65,dot(textureLod(tM,clamp(p/P,.001,.999),0.).rgb,uM)*(1.-smoothstep(0.,.5,w)))));}\n' +
     /* encadré sur la page, le tableau garde son bord net ; plein écran, il n'en a plus */
@@ -121,7 +121,7 @@
       g.viewport(0, 0, cv.width, cv.height); g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT);
       var s0 = Math.min(PW / W, PH / Hh), z = Math.max(0, Math.log(s0 / c.s) / Math.log(3)), am = tel ? 26 : c.l ? 60 : 84;                          /* z : à quel point on est entré */
       g.uniform2f(U.uV, cv.width, cv.height); g.uniform2f(U.uC, c.x, c.y); g.uniform1f(U.uS, px); g.uniform1f(U.uF, c.f);
-      function pose3(c, px, py) { var z = Math.max(0, Math.log(s0 / c.s) / Math.log(3)); return { a: px * am * c.s - (c.l ? 0 : (c.x - PW / 2) * .07 * Math.min(1, z * 2)), b: py * am * .6 * c.s - (c.l ? 0 : (c.y - PH / 2) * .035 * Math.min(1, z * 2)), B: Math.min(.24, z * .2) }; }
+      function pose3(c, px, py) { var z = Math.max(0, Math.log(s0 / c.s) / Math.log(3)); var r = EC !== 8 || tel ? 1 : c.r == null ? .1 : c.r, m = Math.max(.42, r); return { a: px * am * c.s * m - (c.l ? 0 : (c.x - PW / 2) * .07 * Math.min(1, z * 2)) * r, b: py * am * .6 * c.s * m - (c.l ? 0 : (c.y - PH / 2) * .035 * Math.min(1, z * 2)) * r, B: Math.min(.24, z * .2) * r }; }
       var A = pose3(c, pen.x, pen.y); g.uniform2f(U.uA, A.a, A.b); g.uniform1f(U.uB, A.B);
       if (PA) { g.uniform1f(U.uTt, Math.max(0, fe.o - .5) * 2); if (fe.i >= 0) { var j = fe.i, kd = cv.width / W, b2 = PA[j]; g.uniform4f(U.uRs, b2.x * kd, b2.y * kd, b2.w * kd, b2.h * kd); g.uniform3fv(U.uM, b2.m); g.uniform3fv(U.uCt, b2.k); } }
       if (FE) { g.uniform1f(U.uTs, CQ ? Math.min(1, fe.o * 2.5) : fe.o > 0 ? 1 : 0); if (fe.o > 0 && fe.i >= 0) { var i = fe.i, k0 = FE[i], r = but(i), R = pose3(r, 0, 0), e = k0.d - r.f, ps = function (x, y) { return [r.x + ((x - W / 2) * r.s - R.a * e) / (1 + R.B * e), r.y + ((y - Hh / 2) * r.s - R.b * e) / (1 + R.B * e)]; };
@@ -135,12 +135,14 @@
     var la2 = calme ? 1 : 0;
     /* ───── les feuillets glissés dans le tableau ───── */
     var FE = null, fe = { i: -1, v: -1, o: 0 };
-    function feuillets() { FE = null; if ((EC !== 1 && !CQ) || tel) return; FE = LI.map(function (t, i) { var f = (CQ ? CAL : FEU)[t[0]], n = unite, w = f[2] * n, h = f[3] * n, d = Math.min(2, dpr * 1.15), c = document.createElement('canvas'), x = c.getContext('2d'); if (CQ) d = 2 / w; c.width = Math.round(w * d); c.height = Math.round(h * d);
+    /* les places de CAL sont mesurées dans une fenêtre de 1626 × 1186 : la feuille reste accrochée au même endroit du tableau à toutes les tailles */
+    function refe(i) { var a = W, b = Hh; W = 1626; Hh = 1186; var r = but(i); W = a; Hh = b; return r; }
+    function feuillets() { FE = null; if ((EC !== 1 && !CQ) || tel) return; FE = LI.map(function (t, i) { var f = (CQ ? CAL : FEU)[t[0]], r0 = CQ && refe(i), r1 = r0 && but(i), n = r0 ? r0.s / r1.s : unite, w = f[2] * n, h = f[3] * n, d = Math.min(2, dpr * 1.15), c = document.createElement('canvas'), x = c.getContext('2d'); if (CQ) d = 2 / w; c.width = Math.round(w * d); c.height = Math.round(h * d);
         if (!CQ) { x.fillStyle = '#EADFC8'; x.fillRect(0, 0, c.width, c.height); x.fillStyle = papier(x); x.fillRect(0, 0, c.width, c.height);
         x.fillStyle = '#B99A62'; x.scale(d * n, d * n); x.font = '400 ' + f[6] + 'px "Libre Caslon Display"'; x.textBaseline = 'alphabetic'; if ('letterSpacing' in x) x.letterSpacing = '-' + f[6] * .012 + 'px';
         deux(tx(t)[0]).forEach(function (l, j) { x.fillText(l, 50, 62 + f[6] * (.74 + j * .86)); }); }
         var b = fis[i]; b.style.width = w + 'px'; b.style.height = h + 'px'; var y = q1('.cb-tx', b); y.style.left = f[7][0] * n + 'px'; y.style.top = f[7][1] * n + 'px'; y.style.width = f[7][2] * n + 'px';
-        return { x: W / 2 + f[0] * n, y: f[1] * n * Math.min(1, Hh / (1186 * n)), w: w, h: h, d: f[4], m: f[5], z: f[8], b: f[9], c: c }; }); if (fe.i >= 0) pose('S', FE[fe.i].c); }
+        return { x: r0 ? W / 2 + (r0.x + f[0] * r0.s - r1.x) / r1.s : W / 2 + f[0] * n, y: r0 ? Math.max(14, Math.min(Hh - h - 14, Hh / 2 + (r0.y + (f[1] - 593) * r0.s - r1.y) / r1.s)) : f[1] * n * Math.min(1, Hh / (1186 * n)), w: w, h: h, d: f[4], m: f[5], z: f[8], b: f[9], c: c }; }); if (fe.i >= 0) pose('S', FE[fe.i].c); }
     /* ec=2 : le titre court de la page à la peinture ; la part peinte est dans la scène. Pour chaque étape : hauteur, largeur du titre, corps le plus grand, deux lignes ou une, ce qui passe devant, couleur sur la peinture */
     var PA = null, CR = [.969, .937, .867], PAG = { aureole: [150, 1290, 236, 1, [0, 1, 0], CR], patenotre: [150, 1290, 236, 1, [0, 0, 0], CR], corail: [486, 800, 236, 1, [0, 0, 0], CR], bagues: [330, 800, 236, 2, [0, 0, 0], CR], balance: [150, 1290, 236, 1, [1, 0, 0], CR], miroir: [230, 1170, 420, 1, [0, 0, 1], CR] };
     function pages() { PA = null; if (EC !== 2 || tel) return; var n = unite, x0 = W / 2 - 642 * n, bord = x0 + 500 * n, F = '"Libre Caslon Display"'; v.style.setProperty('--bord', 508 * n + 'px'); PA = LI.map(function (t, i) { var c = document.createElement('canvas'), x = c.getContext('2d'), g = PAG[t[0]], l = g[3] > 1 ? deux(tx(t)[0]) : [tx(t)[0]]; x.font = '400 200px ' + F; if ('letterSpacing' in x) x.letterSpacing = '-2.4px';
@@ -162,6 +164,8 @@
       /* à l'arrêt, on continue d'avancer, à peine ; devant le miroir, on y entre */
       var ar = Math.max(0, Math.min(1, (p - i * pas - ALLER) / ARRET)), gl = i === N - 1 && EC !== 1 && !CQ ? .2 : .05; function pousse(c, a) { if (!a) return c; c.s *= 1 - gl * a; return borne(c); }
       if (i && q < 1) { a = pousse(a, 1); a = a || but(i - 1); c = entre(a, b, q); } if (q >= 1) c = pousse(c, ar);
+      /* le relief vit pendant le trajet ; à l'arrêt, presque plus : le tableau retrouve son dessin exact, sans raccord autour des figures */
+      function li(a, b, x) { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); } c.r = Math.max(.1, (1 - li(.5, 1, q)) * (i ? li(0, .35, q) : 1));
       return { c: c, i: q > .86 ? i : (i && q < .1 ? i - 1 : -1) }; }
 
     function pas(now) { raf = 0; if (window.TB_T != null) { if (window.TB_T === t0 && !sale) { raf = requestAnimationFrame(pas); return; } now = window.TB_T; } var dt = Math.min(window.TB_T != null ? .2 : .05, Math.max(.0001, (now - t0) / 1000)); t0 = now; temps += dt; var bouge = false;
@@ -191,7 +195,7 @@
     pin.addEventListener('pointermove', function (e) { if (e.pointerType === 'touch') return; var r = pin.getBoundingClientRect(); sur = true; souris.x = (e.clientX - r.left) / r.width * 2 - 1; souris.y = (e.clientY - r.top) / r.height * 2 - 1; });
     pin.addEventListener('pointerleave', function () { sur = false; });
 
-    var c2 = false; function charge2() { if (c2) return; c2 = true; charge('E', 'etageres'); charge('F', 'tete'); }
+    var c2 = false; function charge2() { if (c2) return; c2 = true; charge('E', 'etageres-r'); charge('F', 'tete-r'); }
     function geo() { k = v.getBoundingClientRect().width / v.offsetWidth || 1; tel = innerWidth < 760; var h = (innerHeight - haut()) / k; pin.style.height = h + 'px'; pin.style.top = haut() / k + 'px'; W = pin.clientWidth; Hh = h; unite = tel ? W / 700 : W / 1626 * (W / Hh > 1.55 ? .86 : 1); v.style.setProperty('--tu', unite + 'px');
       dpr = Math.min(tel ? 1.6 : 1.5, (devicePixelRatio || 1) * k); if (window.TB_DPR) dpr = window.TB_DPR; cv.width = Math.round(W * dpr); cv.height = Math.round(Hh * dpr);
       if (defile) v.style.height = Hh + total() * hautDe() + 'px'; if (cur < 0) { cam = depart(); vol = null; } else { cam = but(cur); vol = null; } titres(); feuillets(); pages(); lis = -1; sale = true; voir(); }
