@@ -68,9 +68,11 @@
       k = +k; if (!K[k] || !DEC[k].length) return;
       var i = PICK.charCodeAt(k) - 97; if (!(i >= 0 && i < DEC[k].length)) i = 0;
       var D = DEC[k][i], z0 = K[k].z, z1 = k < K.length - 1 ? K[k + 1].z : z0 + 24,
-        dz = Math.min(2.75, (z1 - z0 - .8) / 4.2), n, zp;
-      for (n = 0; (zp = z0 + .8 + n * dz) < z1 - .25 * dz; n++)
-        D.pl[n % D.pl.length].forEach(function (c) { info(c[0]); L.push({ z: zp, c: c, el: null, on: 0 }); });
+        n = D.pl.length, dz = n > 1 ? Math.min(9, (z1 - z0 - 3.3) / (n - 1)) : 0;
+      D.pl.forEach(function (st, j) {                     // chaque pièce une seule fois, réparties sur toute l'époque : aucun doublon
+        var zp = z0 + .8 + j * dz;
+        st.forEach(function (c) { info(c[0]); L.push({ z: zp, c: c, el: null, on: 0, g: k ? z0 - 4 : -1e9 }); });   // g : on ne voit rien d'une époque avant d'en approcher le seuil
+      });
     });
   }
   function make(q, H) {                                    // la pièce est posée une fois à sa taille d'arrivée, puis seulement déplacée et agrandie
@@ -125,7 +127,7 @@
     if (!(tick % 3)) RT = titre(S, W, H);
     var vu = 0, tg = 0, td = 0, tt = 0, zg = -1e9, zd = -1e9, zt = -1e9;
     L.forEach(function (q) {
-      var d = q.z - z, s = d > -8 ? 1 / (1 + KAP * d) : 9, c = q.c, o = IM[c[0]], far = o.ok ? loin(q) : 1, mx = c[7] || 3.2, show = s >= far && s < mx && o.ok, t3 = c[6] ? 1 : 0;
+      var d = q.z - z, s = d > -8 ? 1 / (1 + KAP * d) : 9, c = q.c, o = IM[c[0]], far = o.ok ? loin(q) : 1, mx = c[7] || 3.2, show = s >= far && s < mx && o.ok && z > q.g, t3 = c[6] ? 1 : 0;
       if (show) {
         if (!q.el) make(q, H);
         q.Wp = q.bw * s; q.Hp = q.bh * s;
@@ -147,7 +149,7 @@
         q.hh = q.h;
         q.el.style.filter = (q.h > .004 ? 'contrast(' + ((1 - q.h) / (1 + .78 * q.h)).toFixed(3) + ') brightness(' + (1 + .78 * q.h).toFixed(3) + ') saturate(' + (1 - .4 * q.h).toFixed(3) + ') sepia(' + (.06 * q.h).toFixed(3) + ') ' : '') + OMB;
       }
-      q.el.style.opacity = cla((s - far) / .04).toFixed(3);   // elle sort de l'air d'une pièce, contour net
+      q.el.style.opacity = (cla((s - far) / .04) * cla((z - q.g) / 1.5)).toFixed(3);   // elle sort de l'air d'une pièce, contour net
       if (!q.on) { q.el.style.visibility = 'visible'; q.on = 1; }
       var a;                                               // la pièce la plus proche derrière chaque titre décide de sa couleur
       if (-d > zg && (a = couvre(q, RG, W, H))) { zg = -d; tg = a; }
