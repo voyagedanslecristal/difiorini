@@ -133,3 +133,17 @@ html.cb-pc .cb-so{margin-top:26px}
   html.cb-pa .sl-st div:nth-child(odd){border-left:0;justify-content:flex-end}html.cb-pa .sl-st dd{white-space:nowrap;font-size:8.5px;letter-spacing:.14em}
   .cb-fm dl{grid-template-columns:134px minmax(0,1fr)}.cb-fm dt{letter-spacing:.12em}
 }
+
+/* 22 décembre, règle de Laura-Rachel : aucun fond brun ni sombre. Le lin, des filets, l'encre et le rouge seulement. */
+html.cb{--or:var(--ink);--tan:var(--red);--omb:rgba(38,34,30,.2);--mk:rgba(161,44,28,.16)}
+html.cb .sl-tb{background:var(--pa);color:var(--dk);border-bottom:1px solid var(--ink)}
+html.cb .sl-hd{border-bottom-color:var(--ink)}
+html.cb .sl-tn{color:var(--ink)}html.cb .cb-du span{color:var(--dk)}
+html.cb .sl-az button{color:var(--ink)}html.cb .sl-az button:hover{color:var(--red);border-color:var(--red)}html.cb .sl-tk{opacity:1}
+html.cb .sl-ch button[aria-pressed=true]{background:transparent;color:var(--red);border-color:var(--red)}html.cb .sl-ch button[aria-pressed=true] span{color:var(--red)}
+html.cb .sl-bt button:hover,html.cb .sl-bt button[data-ok]{background:transparent;color:var(--red);border-color:var(--red)}
+html.cb .sl-lt,html.cb .sl-dm{color:var(--dk)}
+html.cb .sl-cf,html.cb .sl-js{border-left:1px solid var(--h);background:transparent}
+html.cb .sl-ai{background:rgba(239,229,211,.86)}html.cb .sl-ai>div{box-shadow:none}
+.cb-st::before{background:radial-gradient(closest-side,rgba(38,34,30,.3),rgba(38,34,30,.1) 55%,transparent)}
+.cb-ms .pt:hover circle{fill:var(--red)}
