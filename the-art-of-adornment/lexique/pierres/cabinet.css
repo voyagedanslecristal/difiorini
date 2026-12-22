@@ -133,3 +133,38 @@ html.cb-pc .cb-so{margin-top:26px}
   html.cb-pa .sl-st div:nth-child(odd){border-left:0;justify-content:flex-end}html.cb-pa .sl-st dd{white-space:nowrap;font-size:8.5px;letter-spacing:.14em}
   .cb-fm dl{grid-template-columns:134px minmax(0,1fr)}.cb-fm dt{letter-spacing:.12em}
 }
+
+/* 22 décembre, règle de Laura-Rachel : aucun fond brun ni sombre. Le lin, des filets, l'encre et le rouge seulement. */
+html.cb{--or:var(--ink);--tan:var(--red);--omb:rgba(38,34,30,.2);--mk:rgba(161,44,28,.16)}
+html.cb .sl-tb{background:var(--pa);color:var(--dk);border-bottom:1px solid var(--ink)}
+html.cb .sl-hd{border-bottom-color:var(--ink)}
+html.cb .sl-tn{color:var(--ink)}html.cb .cb-du span{color:var(--dk)}
+html.cb .sl-az button{color:var(--ink)}html.cb .sl-az button:hover{color:var(--red);border-color:var(--red)}html.cb .sl-tk{opacity:1}
+html.cb .sl-ch button[aria-pressed=true]{background:transparent;color:var(--red);border-color:var(--red)}html.cb .sl-ch button[aria-pressed=true] span{color:var(--red)}
+html.cb .sl-bt button:hover,html.cb .sl-bt button[data-ok]{background:transparent;color:var(--red);border-color:var(--red)}
+html.cb .sl-lt,html.cb .sl-dm{color:var(--dk)}
+html.cb .sl-cf,html.cb .sl-js{border-left:1px solid var(--h);background:transparent}
+html.cb .sl-ai{background:rgba(239,229,211,.86)}html.cb .sl-ai>div{box-shadow:none}
+.cb-st::before{background:radial-gradient(closest-side,rgba(38,34,30,.3),rgba(38,34,30,.1) 55%,transparent)}
+.cb-ms .pt:hover circle{fill:var(--red)}
+
+/* le menu du haut : une seule ligne ; les deux ouvrages à gauche, le nom de la revue au centre (il ramène à la une), l'aide à droite */
+.cb-bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;height:58px;padding:0 40px;border-bottom:1px solid var(--ink)}
+.cb-bar nav{display:flex;gap:30px;height:100%}
+.cb-bar nav a{position:relative;display:flex;align-items:center;font:400 17px/1 var(--g);text-decoration:none;color:var(--dk);white-space:nowrap;transition:color .2s}
+.cb-bar nav a::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--red);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s}
+.cb-bar nav a:hover,.cb-bar nav a.on{color:var(--ink)}.cb-bar nav a.on::after,.cb-bar nav a:hover::after{transform:none}
+.cb-wm{font:400 22px/1 var(--cd);letter-spacing:.13em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.cb-wm i{font:italic 400 .95em/1 var(--g);letter-spacing:0;text-transform:none;margin:0 .1em 0 .02em}
+.cb-bar button{all:unset;justify-self:end;cursor:pointer;font:400 17px/1 var(--g);color:var(--dk);transition:color .2s}.cb-bar button:hover{color:var(--red)}
+.cb-bar :focus-visible{outline:1px solid var(--red);outline-offset:4px}
+html.cb .sl-tb{display:grid;grid-template-columns:1fr auto 1fr}
+html.cb-pa .sl-hd h2{margin-top:0}
+@media (max-width:760px){
+  .cb-bar{grid-template-columns:1fr;height:auto;gap:0;padding:0}.cb-wm{order:-1;justify-self:center;font-size:18px;padding:17px 0 15px}
+  .cb-bar nav{justify-content:center;gap:28px;height:42px;border-top:.5px solid var(--h)}.cb-bar nav a{font-size:16px}.cb-bar button{display:none}
+  html.cb .sl-tb{display:none}
+}
+@media print{.cb-bar{display:none}}
+/* pas de filet rouge sous la page en cours (elle l'a refusé à la une le 22 décembre) : l'encre, un peu plus grasse */
+.cb-bar nav a::after{display:none}.cb-bar nav a.on{-webkit-text-stroke:.35px currentColor}

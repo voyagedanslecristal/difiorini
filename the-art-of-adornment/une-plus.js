@@ -123,10 +123,10 @@
         E.map(function (x, i) { return '<a class="sx-a" href="' + esc(x.h) + '" data-up="' + x.e + '">' + im(x) + cap(x, i) + '<span class="sx-n">' + esc(x.t) + '</span></a>'; }).join('') + '</div></div>');
       s.appendChild(n);
       var sT = q1('.sx-T', n), sJ = q1('.sx-J', n), sS = q1('.sx-s', n);
-      /* sur ordinateur, la scène remplit l'écran et défile librement avec la page, sans jamais s'y arrêter (« on ne doit pas être bloqué par la section », 22 décembre) ; la partie suivante n'arrive qu'après elle */
+      /* sur ordinateur, la scène garde sa taille délicate, avec de l'air autour, et défile librement avec la page, sans jamais s'y arrêter (« on ne doit pas être bloqué par la section », 22 décembre) ; la partie suivante n'arrive qu'après elle */
       s.classList.add('sx-plein');
       var tr = function () { var vh = innerHeight, w = sS.clientWidth, g = innerWidth > 900;
-        if (g) { var h = vh - 48, cle = String(vh); if (s.dataset.sx !== cle) { s.dataset.sx = cle; s.style.setProperty('--sx-h', h + 'px'); s.style.setProperty('--sx-k', Math.max(1, Math.min(1.6, (h - 110) / 430)).toFixed(3)); } }
+        if (g) { var h = Math.max(546, Math.round(vh * .74)), cle = String(vh); if (s.dataset.sx !== cle) { s.dataset.sx = cle; s.style.setProperty('--sx-h', h + 'px'); } }
         var r = (g ? s : sS).getBoundingClientRect(), p = Math.max(0, Math.min(1, (vh - r.top) / (vh + r.height)));
         sT.style.transform = 'translateX(' + (w * .55 - p * (sT.scrollWidth - w * .1)).toFixed(1) + 'px)'; sJ.style.transform = 'translateX(' + (-(sJ.scrollWidth - w * .78) + p * (sJ.scrollWidth - w * .56)).toFixed(1) + 'px)'; };
       addEventListener('scroll', tr, { passive: true }); addEventListener('resize', tr); tr();
