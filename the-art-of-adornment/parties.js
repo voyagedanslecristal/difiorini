@@ -360,7 +360,9 @@
       [[0, 0], [-w, 0], [w, 0], [0, -h], [0, h]].forEach(function (q) { o += '<path d="M' + f(x + q[0]) + ' ' + f(y + q[1]) + 'q' + f(dx / 2 + k) + ' ' + f(dy / 2 - k) + ' ' + f(dx) + ' ' + f(dy) + '" fill="none" stroke="rgba(' + cl2 + ',' + (0.1 + r() * 0.16).toFixed(2) + ')" stroke-width="' + (0.5 + r() * 0.7).toFixed(2) + '"/>'; }); }
     H.style.setProperty('--gp-fib', uri(o + '</svg>')); })(); }
   /* les grands calques, d'un bord à l'autre : les rubriques, et aussi Opinion et Sélection (demande du 21 décembre) */
-  function grande(e) { return e.classList.contains('pv-rs') || !!e.querySelector(':scope > .op0, :scope > .n-sel'); }
+  /* 22 décembre : Opinion n'a plus de calque et ne bouge plus (« il faut qu'Opinion ne se détache pas ») ; ?op=1 le lui rend */
+  var OP_CQ = /[?&]op=1/.test(location.search);
+  function grande(e) { return e.classList.contains('pv-rs') || !!e.querySelector(OP_CQ ? ':scope > .op0, :scope > .n-sel' : ':scope > .n-sel'); }
   function estFeuille(e) {
     return grande(e) || e.classList.contains('tf') || e.classList.contains('up-pi') || e.classList.contains('gp-mot') ||
       e.classList.contains('tg-at') || !!e.querySelector(':scope .phr');

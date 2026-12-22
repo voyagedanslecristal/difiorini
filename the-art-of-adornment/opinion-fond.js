@@ -6,8 +6,8 @@
    Quatrième série (« propose-moi des choses », 19 h 07) : a le plafond de Tiepolo, b le couchant, c le clair de lune de Dahl,
    d le soir de Friedrich, e le ciel de Turner, f la voûte de Saint-Pierre (Panini), g la galerie de Panini, h la pietra dura, i les nuages de Loubon. */
 (function () {
-  /* le plafond de Tiepolo (?of=a) est le fond choisi par Laura-Rachel le 21 décembre 2026, en ligne ; ?of=0 l'enlève, les autres restent à l'essai */
-  var m = /[?&]of=([0-9a-i])/.exec(location.search), V = m ? m[1] : 'a'; if (V === '0') return;
+  /* 22 décembre 2026 : retiré à sa demande (« laisse OPINION sans calque et sans fond ») ; les fonds ne restent qu'à l'essai, avec ?of= */
+  var m = /[?&]of=([1-9a-i])/.exec(location.search); if (!m) return; var V = m[1];
   var de = document.documentElement; de.classList.add('of', 'of-' + V);
   var fd, op, cq, raf = 0, img = '';
   function couv() {
