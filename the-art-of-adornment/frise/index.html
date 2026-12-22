@@ -1339,7 +1339,7 @@ window.__go=go;window.__D=D;window.__sx=function(v){tsx=v;clamp();apply(true)};w
 <script>
 /* 21 décembre : façons d'avancer dans la frise posée dans la revue (?fr= transmis par la page) ; sans ?fr=, rien ne change */
 (function(){var m=location.search.match(/[?&]fr=([1-5])/),v=m?m[1]:'';window.FRMODE=v;if(!v)return;document.documentElement.classList.add('fr'+v);
-window.FRHINT={'1':'La frise avance d’elle-même. Les flèches, ou la ligne du bas, vous mènent où vous voulez.','2':'Continuez de descendre : le temps défile en un écran, puis la revue reprend.','3':'Descendez la page : le temps passe à mesure que la frise traverse l’écran.','4':'Les flèches de chaque côté, ou la ligne du bas : de Bizmoune à aujourd’hui.','5':'Faites défiler sur la frise : vous voyagez de Bizmoune à aujourd’hui. Juste en dessous, la revue continue.'}[v];})();
+window.FRHINT={'1':'La frise avance d’elle-même. Les flèches, ou la ligne du bas, vous mènent où vous voulez.','2':'Continuez de descendre : le temps défile en un écran, puis la revue reprend.','3':'Descendez la page : le temps passe à mesure que la frise traverse l’écran.','4':'Les flèches de chaque côté, ou la ligne du bas : de Bizmoune à aujourd’hui.','5':'Un clic sur la frise, et la molette vous fait voyager de Bizmoune à aujourd’hui. La revue, elle, défile toujours librement.'}[v];})();
 </script>
 <style>
 /* les flèches au milieu de la scène, de chaque côté, grandes et visibles (propositions 1, 3 et 4) */
@@ -1388,16 +1388,26 @@ addEventListener('message',function(e){var d=e.data;if(d&&d.frise==='step'&&e.so
    le temps avance, puis la page passe à la suite. Les glissés de côté restent à la frise. */
 /* 21 décembre, ?fr=5 : quand la revue la montre presque entière, la molette fait voyager dans la frise ; une fois au bout (ou au début),
    la molette repasse à la page, qui continue. Le voyage entier tient en une dizaine d'écrans de molette */
-var CAP=false,RL=0;addEventListener('message',function(e){var d=e.data;if(d&&d.frise==='cap'&&e.source===P)CAP=!!d.on});
+/* 22 décembre, 11 h 16 : « je suis bloquée, je dois tout traverser pour monter ou descendre ». La molette ne retient plus jamais la page :
+   elle la fait défiler, toujours. On entre dans le voyage d'un clic sur la frise (ou sur son bouton) : alors seulement la molette fait
+   voyager dans le temps ; Échap, le bouton, ou le bout du voyage rendent la molette à la page */
+var CAP=false,RL=0,ACT=false,TOUCH=!!(window.matchMedia&&matchMedia('(hover:none)').matches);
+function voy(on){on=!!on;if(on===ACT)return;ACT=on;document.documentElement.classList.toggle('zvoy',ACT);if(ACT)P.postMessage({frise:'align'},'*');if(window.__voyMaj)window.__voyMaj(ACT)}
+window.__voy=voy;window.__voyOn=function(){return ACT};
+addEventListener('message',function(e){var d=e.data;if(d&&d.frise==='cap'&&e.source===P){if(CAP&&!d.on)voy(false);CAP=!!d.on}});
+/* la scène arrête ses clics avant qu'ils ne remontent : on les écoute à la descente. Un glissé de côté n'est pas un clic */
+addEventListener('click',function(e){if(window.FRMODE!=='5'||ACT||TOUCH||dgm||document.fullscreenElement)return;var t=e.target;if(!t.closest||!t.closest('.zst')||t.closest('button,a,input,.zi,.zk,.zlnv,.zdock,.zsl,canvas.zln,.zca'))return;voy(true)},true);
+/* la souris quitte la frise (vers le menu, vers la fenêtre) : la molette revient à la page */
+document.documentElement.addEventListener('mouseleave',function(){if(!document.fullscreenElement)voy(false)});
 function KY(){return Math.max(1,(document.documentElement.scrollHeight-innerHeight)/(innerHeight*10))}
 addEventListener('wheel',function(e){var dx=e.deltaX,dy=e.deltaY;if(e.ctrlKey||!dy||Math.abs(dx)>Math.abs(dy))return;
  var FS=!!document.fullscreenElement;
- if((window.FRMODE==='5'&&CAP)||FS){var k0=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1,mx=document.documentElement.scrollHeight-innerHeight,yy=scrollY;
-  if((dy>0&&yy<mx-2)||(dy<0&&yy>2)){e.preventDefault();var t=Date.now();if(t-RL>600)P.postMessage({frise:'align'},'*');RL=t;oTo(0,Math.max(0,Math.min(mx,yy+dy*k0*KY())));return}if(FS){e.preventDefault();return}}
- var k=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;e.preventDefault();P.postMessage({frise:'wheel',dy:dy*k},'*')},{passive:false,capture:true});
+ if((window.FRMODE==='5'&&CAP&&ACT)||FS){var k0=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1,mx=document.documentElement.scrollHeight-innerHeight,yy=scrollY;
+  if((dy>0&&yy<mx-2)||(dy<0&&yy>2)){e.preventDefault();var t=Date.now();if(t-RL>600)P.postMessage({frise:'align'},'*');RL=t;oTo(0,Math.max(0,Math.min(mx,yy+dy*k0*KY())));return}if(FS){e.preventDefault();return}voy(false)}
+ var k=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;e.preventDefault();P.postMessage({frise:'wheel',dy:dy*k},'*');if(window.FRMODE==='5'&&!ACT&&window.__voyHint)window.__voyHint()},{passive:false,capture:true});
 /* le clavier aussi : espace, pages, flèches haut et bas, si la frise ne s'en est pas servie */
-addEventListener('keydown',function(e){if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey)return;var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT|BUTTON/.test(a.tagName)&&e.key===' ')return;
- var h=innerHeight*.85,m={' ':e.shiftKey?-h:h,PageDown:h,PageUp:-h,ArrowDown:60,ArrowUp:-60}[e.key];if(m==null)return;e.preventDefault();if(document.fullscreenElement){go(scrollY+m*KY()*(/Page| /.test(e.key)?.12:.6),/Page| /.test(e.key));return}P.postMessage({frise:'wheel',dy:m,smooth:/Page| /.test(e.key)},'*')});
+addEventListener('keydown',function(e){if(e.key==='Escape'&&ACT&&!document.fullscreenElement){voy(false);return}if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey)return;var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT|BUTTON/.test(a.tagName)&&e.key===' ')return;
+ var h=innerHeight*.85,m={' ':e.shiftKey?-h:h,PageDown:h,PageUp:-h,ArrowDown:60,ArrowUp:-60}[e.key];if(m==null)return;e.preventDefault();if(document.fullscreenElement||(ACT&&CAP)){go(scrollY+m*KY()*(/Page| /.test(e.key)?.12:.6),/Page| /.test(e.key));return}P.postMessage({frise:'wheel',dy:m,smooth:/Page| /.test(e.key)},'*')});
 /* à la souris, on attrape la scène et on la fait glisser de côté : vers la gauche on avance, vers la droite on remonte le temps */
 /* toute main posée sur la frise est signalée à la revue, qui suspend alors l'avance d'elle-même */
 addEventListener('pointerdown',function(){P.postMessage({frise:'main'},'*')},true);
@@ -1408,6 +1418,34 @@ addEventListener('click',function(e){if(dgm){e.stopPropagation();e.preventDefaul
 var last='';function size(){var zs=document.querySelector('.zst'),z=document.documentElement.classList.contains('zon')&&zs&&zs.offsetHeight>0,h=z?document.documentElement.scrollHeight:document.body.scrollHeight,k=h+'|'+(zs?zs.offsetHeight:0)+'|'+z;if(k===last)return;last=k;P.postMessage({frise:'size',h:h,s:z?zs.offsetHeight:0,z:z},'*')}
 setInterval(size,500);addEventListener('resize',size);addEventListener('load',size);size();
 })();
+</script>
+<style>
+/* les deux boutons du haut : voyager dans la frise, plein écran */
+.zpil{position:fixed;z-index:960;top:18px;left:50%;transform:translateX(-50%);display:none;align-items:center;gap:8px;white-space:nowrap}
+html.zon .zpil{display:flex}
+.zvyb{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 12px;border:0;border-radius:20px;background:rgba(251,248,242,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 0 0 .5px rgba(60,48,36,.22);color:#2A241E;font:500 8.5px/1 Outfit,sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;opacity:.9;transition:opacity .3s,background .35s,color .35s,box-shadow .35s,transform .35s}
+.zvyb:hover{opacity:1;background:rgba(251,248,242,.94)}
+.zvyb svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.zvyb kbd{font:500 7.5px/1 Outfit,sans-serif;letter-spacing:.16em;padding:3px 6px;border-radius:9px;box-shadow:0 0 0 .5px currentColor;opacity:.6;margin-left:2px}
+.zvyb.zap{opacity:1;background:rgba(251,248,242,.97);box-shadow:0 0 0 1px rgba(164,130,63,.9),0 6px 22px rgba(60,48,36,.16);transform:scale(1.07)}
+html.zvoy .zvyb{background:#2A241E;color:#F3EEE4;opacity:1;box-shadow:none}
+html.zvoy .zvyb:hover{background:#3A322A}
+html:fullscreen .zvyb{display:none}
+/* entrée dans le voyage : la scène le dit d'un curseur */
+html.fr5:not(.zvoy):not(:fullscreen) .zst{cursor:pointer}
+</style>
+<script>
+/* 22 décembre : la page défile toujours ; le voyage à la molette s'ouvre d'un clic. Un bouton, en haut au milieu, le dit et le referme.
+   Quand la molette passe sur la frise sans y être entrée, il se rappelle un instant au regard */
+(function(){var d=document,de=d.documentElement;var bx=d.createElement('div');bx.className='zpil';d.body.appendChild(bx);window.__zpil=bx;
+if(window.parent===window||window.FRMODE!=='5'||!window.__voy||(window.matchMedia&&matchMedia('(hover:none)').matches))return;
+var b=d.createElement('button');b.type='button';b.className='zvyb';
+var L={fr:['Voyager dans la frise','Reprendre la revue','Un clic : la molette vous fait voyager dans le temps','Échap'],en:['Travel through the frieze','Back to the review','One click: the wheel takes you through time','Esc'],it:['Viaggiare nel fregio','Tornare alla rivista','Un clic: la rotella vi fa viaggiare nel tempo','Esc'],zh:['进入时间长廊','回到杂志','点击一下：滚轮带您穿越时间','Esc']};
+function lg(){var l=(de.lang||'fr').slice(0,2);return L[l]||L.fr}
+function maj(){var on=window.__voyOn(),l=lg();b.innerHTML=on?'<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 12V2M3 6l4-4 4 4"/></svg><span>'+l[1]+'</span><kbd>'+l[3]+'</kbd>':'<svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.2"/><path d="M7 4.2v3l2 1.4"/></svg><span>'+l[0]+'</span>';b.setAttribute('aria-pressed',on);b.title=on?'':l[2]}
+b.addEventListener('click',function(e){e.stopPropagation();window.__voy(!window.__voyOn())});
+window.__voyMaj=maj;var th=0;window.__voyHint=function(){if(th)return;b.classList.add('zap');th=setTimeout(function(){b.classList.remove('zap');th=0},1500)};
+maj();bx.appendChild(b);new MutationObserver(maj).observe(de,{attributes:true,attributeFilter:['lang']})})();
 </script>
 <script>
 /* 22 décembre : « une option où l'on peut l'ouvrir en plein écran ». Un bouton discret en haut, au milieu ; Échap ou le même bouton
@@ -1420,8 +1458,8 @@ function maj(){var on=!!d.fullscreenElement;b.innerHTML='<svg viewBox="0 0 14 14
 var fr0=-1;function frac(){var m=de.scrollHeight-innerHeight;return m>0?scrollY/m:0}
 b.addEventListener('click',function(e){e.stopPropagation();fr0=frac();if(d.fullscreenElement)d.exitFullscreen();else de.requestFullscreen().catch(function(){})});
 d.addEventListener('fullscreenchange',function(){maj();var f=fr0;if(f<0)return;var n=0;(function k(){var m=de.scrollHeight-innerHeight;window.scrollTo(0,Math.round(f*m));if(++n<12)setTimeout(k,60)})()});
-var st=d.createElement('style');st.textContent='.zfsb{position:fixed;z-index:960;top:18px;left:50%;transform:translateX(-50%);display:none;align-items:center;gap:8px;padding:7px 14px 7px 12px;border:0;border-radius:20px;background:rgba(251,248,242,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 0 0 .5px rgba(60,48,36,.18);color:#2A241E;font:500 8.5px/1 Outfit,sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;opacity:.78;transition:opacity .3s,background .3s}.zfsb:hover{opacity:1;background:rgba(251,248,242,.88)}.zfsb svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.3}html.zon .zfsb{display:inline-flex}html:fullscreen,html:fullscreen body{background:#EEE8DC}html::backdrop{background:#EEE8DC}@media (hover:none){.zfsb{display:none!important}}';
-d.head.appendChild(st);maj();d.body.appendChild(b);new MutationObserver(maj).observe(de,{attributes:true,attributeFilter:['lang']})})();
+var st=d.createElement('style');st.textContent='.zfsb{display:none;align-items:center;gap:8px;padding:7px 14px 7px 12px;border:0;border-radius:20px;background:rgba(251,248,242,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 0 0 .5px rgba(60,48,36,.18);color:#2A241E;font:500 8.5px/1 Outfit,sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;opacity:.78;transition:opacity .3s,background .3s}.zfsb:hover{opacity:1;background:rgba(251,248,242,.88)}.zfsb svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.3}html.zon .zfsb{display:inline-flex}html:fullscreen,html:fullscreen body{background:#EEE8DC}html::backdrop{background:#EEE8DC}@media (hover:none){.zfsb{display:none!important}}';
+d.head.appendChild(st);maj();(window.__zpil||d.body).appendChild(b);new MutationObserver(maj).observe(de,{attributes:true,attributeFilter:['lang']})})();
 </script>
 </body>
 </html>
