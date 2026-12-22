@@ -100,6 +100,9 @@
     s.appendChild(n); $('.st,.fl-a', n).forEach(ouvre);
   }
 
+  /* la phrase de la Sélection en deux moitiés, de part et d'autre du mot */
+  var DEUX = { fr: ['cinq essais', 'à lire d’abord'], en: ['five essays', 'to read first'], it: ['cinque saggi', 'da leggere per primi'], zh: ['先读', '这五篇'] };
+
   /* Effets : c l'orbite, d le croisement, e la loupe */
   function scene(s, E, nom, u, R) {
     s.classList.add('up', 'up-8'); var hd = '<div class="up-hd"><span class="up-nm">' + esc(nom) + '</span><span class="up-ss">' + esc(u.selp) + '</span></div>', n, N = E.length;
@@ -125,6 +128,8 @@
       var sT = q1('.sx-T', n), sJ = q1('.sx-J', n), sS = q1('.sx-s', n);
       /* sur ordinateur, la scène est fine et basse, et défile librement avec la page (« gigantesque, on perd énormément de place » ; « on ne doit pas être bloqué par la section », 22 décembre) */
       s.classList.add('sx-fin');
+      /* le mot au centre de sa phrase, comme la devise du logo autour de l'esperluette (choix de Laura-Rachel, 22 décembre au soir) */
+      var dx = DEUX[L()]; q1('.up-hd', n).innerHTML = '<span class="up-ss">' + esc(dx[0]) + '</span><span class="up-nm">' + esc(nom) + '</span><span class="up-ss">' + esc(dx[1]) + '</span>';
       var tr = function () { var w = sS.clientWidth, vh = innerHeight, r = sS.getBoundingClientRect(), p = Math.max(0, Math.min(1, (vh - r.top) / (vh + r.height)));
         sT.style.transform = 'translateX(' + (w * .55 - p * (sT.scrollWidth - w * .1)).toFixed(1) + 'px)'; sJ.style.left = (-(sJ.scrollWidth - w * .78) + p * (sJ.scrollWidth - w * .56)).toFixed(1) + 'px'; }; /* par « left », pour que la gravure se fonde dans les lettres */
       addEventListener('scroll', tr, { passive: true }); addEventListener('resize', tr); tr();
