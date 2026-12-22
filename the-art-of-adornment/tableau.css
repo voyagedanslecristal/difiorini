@@ -87,3 +87,18 @@ html.ec3 .tbv .tb-fi .cb-ex{top:calc(124*var(--u));font-size:calc(19.5*var(--u))
 html.ec3 .tbv.tb-dep .tb-pa{color:var(--ink);z-index:6}
 html:is(.ec2,.ec3) .tbv .tb-cr{display:none}
 }
+/* ───── ?ec=4, 5, 6 : l'encart de départ, en calque : la peinture se devine au travers, adoucie, sous une feuille laiteuse ───── */
+html:is(.ec4,.ec5,.ec6) .tbv .tb-fi .cb-fe{background:linear-gradient(158deg,rgba(253,244,224,calc(var(--ca) + .07)),rgba(248,236,209,var(--ca)) 42%,rgba(245,231,202,calc(var(--ca) + .03)));
+  -webkit-backdrop-filter:blur(var(--cf)) sepia(.2) contrast(.7) brightness(1.5) saturate(1.1);backdrop-filter:blur(var(--cf)) sepia(.2) contrast(.7) brightness(1.5) saturate(1.1);
+  box-shadow:inset 0 0 0 1px rgba(255,252,244,.34),inset 0 1px 0 rgba(255,253,247,.6),0 calc(3*var(--u)) calc(9*var(--u)) rgba(20,12,4,.16),0 calc(26*var(--u)) calc(48*var(--u)) calc(-22*var(--u)) rgba(20,12,4,.5)}
+html:is(.ec4,.ec5,.ec6) .tbv .tb-fi .cb-fe::before{opacity:.42}
+html:is(.ec4,.ec5,.ec6) .tbv .tb-fi .cb-no{color:var(--ink)}
+/* l'opacité d'un parent éteint le flou du calque : la feuille arrive d'un seul tenant */
+html:is(.ec4,.ec5,.ec6) .tbv .tb-fi.tb-fi.tb-fi{opacity:1;transition:transform .5s,visibility 0s .5s}
+html:is(.ec4,.ec5,.ec6) .tbv .tb-fi.tb-fi.tb-fi.on{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+html:is(.ec4,.ec5,.ec6) .tbv .tb-fi :is(.cb-fe,.cb-tx){opacity:0;transition:opacity .38s}
+html:is(.ec4,.ec5,.ec6) .tbv .tb-fi.on :is(.cb-fe,.cb-tx){opacity:1;transition:opacity .7s}
+html:is(.ec4,.ec5,.ec6) .tbv .tb-fi.on .cb-tx{transition-delay:.15s}
+html.ec4 .tbv{--ca:.4;--cf:2.4px}
+html.ec5 .tbv{--ca:.55;--cf:3px}
+html.ec6 .tbv{--ca:.68;--cf:3px}

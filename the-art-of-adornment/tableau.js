@@ -3,11 +3,12 @@
    ?tb=2 le titre est dans le tableau, VOYAGE derrière les personnages et DANS UN TABLEAU devant eux ; on entre et l'on se déplace au clic (treize étapes).
    ?tb=3 la même ouverture, mais c'est le défilement qui fait avancer : on passe à travers le titre et l'on finit dans le miroir.
    ?ec= les encarts du voyage (22 décembre 2026) : 1 un feuillet glissé dans le tableau, derrière l'orfèvre, les bijoux ou le miroir (devant.webp dit ce qui passe devant) ;
+   4, 5, 6 l’encart de départ en calque semi-transparent, du plus léger au plus laiteux (sa demande du 22 décembre) ;
    2 une page de papier sur toute la hauteur, le titre à cheval sur la page et la peinture ; 3 une bande de papier au pied du tableau.
    Le relief : cabinet/orfevre/profondeur.webp donne à chaque point sa distance (clair = proche) ; fond.webp et fond-profondeur.webp : ce qu'il y a derrière les figures ; un nuanceur WebGL2 cherche, pour chaque point de l'écran,
    ce que l'on voit depuis l'endroit où l'on se tient. Textes et points de vue : ceux de cabinet-essais.js (window.CT_DATA). Styles : tableau.css. */
 (function () {
-  var m = location.search.match(/[?&]tb=([123])/); if (!m) return; var V = m[1], EC = +((location.search.match(/[?&]ec=([123])/) || [])[1] || 0), H = document.documentElement; H.classList.add('tb', 'tb' + V); if (EC) H.classList.add('ec', 'ec' + EC);
+  var m = location.search.match(/[?&]tb=([123])/); if (!m) return; var V = m[1], EC = +((location.search.match(/[?&]ec=([1-6])/) || [])[1] || 0), H = document.documentElement; H.classList.add('tb', 'tb' + V); if (EC) H.classList.add('ec', 'ec' + EC);
   var PW = 3159, PH = 3671, D = 'cabinet/orfevre/', CREME = '#F7EFDD';
   var ETAPES = ['aureole', 'patenotre', 'corail', 'bagues', 'balance', 'miroir'];                                        /* le voyage au défilement ; au clic, les treize */
   /* distance de chaque détail (0 le mur, 1 le bord du comptoir) : c'est lui qui reste immobile quand on se penche */
