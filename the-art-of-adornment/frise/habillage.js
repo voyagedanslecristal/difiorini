@@ -54,8 +54,9 @@
     '.hbk .hbe.sr button{padding:7px 6px 6px;letter-spacing:.1em}.hbk .hbe.sr2 button{padding:7px 3px 6px;letter-spacing:.07em}' +
     '.hbk .hbe .hbq{display:none}' +
     /* quand les dix onglets ne tiennent pas en un corps lisible (tablette debout, demi-écran) : l'époque seule, entre deux flèches, comme au téléphone */
-    '.hbk .hbe.pas{justify-content:center;gap:4px}.hbk .hbe.pas button{display:none;font-size:11.5px;padding:8px 14px 7px;letter-spacing:.15em}.hbk .hbe.pas button.on{display:block}' +
-    '.hbk .hbe.pas .hbq{display:block;font:300 28px/26px ' + COR + ';width:40px;height:32px;padding:0;color:' + ENC + ';background:none;box-shadow:none}' +
+    /* ses deux flèches restent à leur place d'une époque à l'autre (le rang a la largeur du nom le plus long) : on avance sans chercher la flèche */
+    '.hbk .hbe.pas{justify-content:space-between;gap:4px;align-self:center;width:calc(var(--hbn,200px) + 88px);max-width:100%}.hbk .hbe.pas button{display:none;font-size:var(--hbf,11.5px);padding:8px 14px 7px;letter-spacing:.15em}.hbk .hbe.pas button.on,.hbk .hbe.pas.tous button{display:block}' +
+    '.hbk .hbe.pas .hbq{display:block;font:300 28px/26px ' + COR + ';width:40px;height:32px;padding:0 0 7px;color:' + ENC + ';background:none;box-shadow:none}' +
     /* les œuvres de l'époque, en grand, chacune avec son année */
     '.hbk .hbw{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:var(--hbg,14px);height:84px;margin-top:5px;transition:opacity .26s}' +
     '.hbk .hbw.chg{opacity:0}' +
@@ -98,6 +99,8 @@
     '@media (max-width:1460px){html.hb3 .hbk .hbt3{margin-left:30px}html.hb3 .hbk .hba{margin:0 9px}}' +
     /* 3, quand la plaque n'a plus la place des dix onglets : le titre monte au rang de l'époque, à gauche, et les deux flèches encadrent le rang des œuvres */
     'html.hb3 .hbk.etr .hbt3{position:absolute;left:36px;top:17px;margin:0;font-size:24px}html.hb3 .hbk.etr .hba{align-self:flex-end;margin-bottom:24px}' +
+    /* 3, plus étroit encore, ou un titre long : le titre prend sa propre ligne, au milieu, au-dessus de l'époque */
+    'html.hb3 .hbk.tit{height:174px;padding-top:36px}html.hb3 .hbk.tit .hbt3{position:absolute;left:50%;top:16px;transform:translateX(-50%);margin:0;font-size:22px;line-height:24px}' +
     /* au téléphone : l'époque entre deux flèches, ses œuvres dessous, sur deux rangs quand elles sont nombreuses */
     '@media (max-width:760px){' +
     'html.hb .zst .zht{left:18px!important;top:20px!important}html.hb .zst .zht b{font-size:calc(17px*var(--hbs,1))!important;line-height:19px!important;letter-spacing:.16em!important}html.hb .zst .zht small{font-size:9.5px!important;margin-top:7px!important;letter-spacing:.14em!important}' +
@@ -106,12 +109,12 @@
     'html.hb .zst .zhi{bottom:calc(var(--hbb,150px) + 12px)!important}html.hb3 .hbk{width:calc(100% - 20px)}' +
     '.hbk{width:calc(100% - 20px);bottom:12px;height:auto;min-height:118px;border-radius:28px;padding:8px 0 10px}.hbk{--hbc:4px}.hbk .hbv::before{inset:5px;border-radius:23px}.hbk .hba{display:none}.hbk .hbm{padding:0 14px}' +
     '.hbk .hbe{justify-content:center;gap:4px;height:34px}.hbk .hbe button{display:none;font-size:11.5px;padding:8px 14px 7px}.hbk .hbe button.on{display:block}' +
-    '.hbk .hbe .hbq{display:block;font:300 28px/26px ' + COR + ';width:40px;height:32px;padding:0;color:' + ENC + ';background:none;box-shadow:none}' +
+    '.hbk .hbe .hbq{display:block;font:300 28px/26px ' + COR + ';width:40px;height:32px;padding:0 0 7px;color:' + ENC + ';background:none;box-shadow:none}' +
     '.hbk .hbw{height:auto;min-height:62px;margin-top:2px;flex-wrap:wrap;align-items:center;row-gap:4px}.hbk .hbi{height:50px}.hbk .hbi img{height:40px;max-height:40px;bottom:5px}.hbk .hbi .hby{bottom:16px;font-size:17px}.hbk .hbi .hbx{display:none}' +
     '.hbk .hbi.cur::before{top:0;bottom:0;left:-1px;right:-1px;border-radius:12px}' +
     '.hbk .hbw.lg{gap:8px;flex-wrap:nowrap}.hbk .hbw.lg .hbi{flex:1 1 0;min-width:0;height:auto;min-height:58px;flex-direction:column;justify-content:center;gap:3px;padding:6px 4px;text-align:center}' +
     '.hbk .hbw.lg .hbi img{height:34px;max-height:34px}.hbk .hbw.lg .hbi .hbx{display:block;white-space:normal}.hbk .hbw.lg .hbi small{font-size:19px}.hbk .hbw.lg .hbi em{font-size:12.5px;margin-top:3px}' +
-    '.hbk .hbt3{position:absolute;left:22px;top:15px;margin:0;font-size:21px;text-shadow:none}html.hb3 .hbk .hbe{justify-content:flex-end}' +
+    'html.hb3 .hbk.tit{height:auto;padding-top:38px}html.hb3 .hbk.tit .hbt3{top:14px;font-size:21px;text-shadow:none}' +
     '.hbtip{display:none}}';
   document.head.appendChild(css);
 
@@ -153,6 +156,8 @@
      largeur, pour les dix époques d'un coup : rien ne bouge pendant le voyage, sauf le corps d'un nom trop long pour sa place (« Les Trente Glorieuses »),
      un peu réduit. Quand la place manque vraiment, les boutons passent sous les deux coins ; et pour 1, le titre passe en tête, les coins dessous */
   var SC = [], NK = {};
+  /* un titre long (« La linea del tempo ») prend un corps plus petit, pour tenir dans la largeur prévue pour lui */
+  function corpsTitre(e, max) { if (!e) return; e.style.fontSize = ''; var w = e.getBoundingClientRect().width; if (w > max && max > 0) e.style.fontSize = (parseFloat(getComputedStyle(e).fontSize) * Math.max(.45, max / w)).toFixed(1) + 'px'; }
   function echelle() {
     var h = S && S.querySelector('.zht'); if (!h || !h.firstChild) return;
     var k = NK[h.firstChild.textContent], e = k != null && SC[k] ? Math.max(.6, Math.min(1, SC[k])) : 1; e = String(Math.round(e * 1000) / 1000);
@@ -187,7 +192,8 @@
       wY[o.k] = a; wR[o.k] = b; mY = Math.max(mY, a); mR = Math.max(mR, b);
     });
     S.removeChild(c2);
-    var rs = S.getBoundingClientRect(), W = rs.width, wT = T1 ? T1.getBoundingClientRect().width : 0, pz = window.__zpil || document.querySelector('.zpil'), P = pz ? pz.getBoundingClientRect() : null, wP = P && P.width > 4 ? P.width : 0,
+    var rs = S.getBoundingClientRect(), W = rs.width; corpsTitre(T1, tel ? W - 36 : W * .25);
+    var wT = T1 ? T1.getBoundingClientRect().width : 0, pz = window.__zpil || document.querySelector('.zpil'), P = pz ? pz.getBoundingClientRect() : null, wP = P && P.width > 4 ? P.width : 0,
       geo = function () { var a = h.getBoundingClientRect(), n = h.firstChild.getBoundingClientRect(), b = y.getBoundingClientRect(), q = od.getBoundingClientRect(); return { x0: a.left - rs.left, xr: b.right - rs.left, nB: n.bottom - rs.top, lB: a.bottom - rs.top, yB: q.bottom - rs.top, rB: b.bottom - rs.top }; }, G = geo(), pT = null, av,
       cote = function (v) { st.k.forEach(function (o) { SC[o.k] = Math.min(1, v / wN[o.k]); }); },                                     // le nom tient dans la place v
       annee = function () { st.k.forEach(function (o) { SC[o.k] = Math.min(1, (G.xr - wY[o.k] - g - G.x0) / wN[o.k]); }); };           // le nom et l'année sur une même ligne
@@ -197,11 +203,11 @@
         cote(av);
         if (wP) {                                                        // les boutons, sous le titre : plus bas si un coin vient jusque sous eux
           var gL = W / 2 - wP / 2 - 14, gR = W / 2 + wP / 2 + 14, mE = 0; st.k.forEach(function (o) { mE = Math.max(mE, wN[o.k] * SC[o.k]); });
-          pT = P.top - rs.top;
+          pT = T1.getBoundingClientRect().bottom - rs.top + 22;
           if (G.x0 + mE > gL) pT = Math.max(pT, G.nB + 10); if (G.x0 + mS > gL) pT = Math.max(pT, G.lB + 12);
           if (G.xr - mY < gR) pT = Math.max(pT, G.yB + 8); if (G.xr - mR < gR) pT = Math.max(pT, G.rB + 12);
         }
-      } else { de.classList.add('hbet'); G = geo(); annee(); if (wP) pT = Math.max(G.lB, G.rB) + 14; }
+      } else { de.classList.add('hbet'); corpsTitre(T1, W - 120); G = geo(); annee(); if (wP) pT = Math.max(G.lB, G.rB) + 14; }
     } else if (!tel && wP) {
       av = W / 2 - wP / 2 - g - G.x0;                                     // 2 et 3 : les boutons en haut, entre les deux coins, quand ils y tiennent
       if (av >= PL * mN && G.xr - mY >= W / 2 + wP / 2 + g) cote(av); else { annee(); pT = Math.max(G.lB, G.rB) + 14; }
@@ -273,11 +279,23 @@
     var w = K._w, E = K._e, tel = innerWidth <= 760, lg = n <= 3, trop = function () { return E.scrollWidth > E.clientWidth + 1; }, corps = function (v) { E.style.setProperty('--hbf', v + 'px'); };
     /* d'abord les époques : dix onglets s'ils tiennent en un corps lisible ; sinon l'époque seule, entre deux flèches (et pour 3, le titre monte à leur rang :
        les œuvres gardent toute la largeur). L'essai se fait toujours dans la même mise en place, le titre à sa place large : le choix ne dépend que de la largeur */
-    E.classList.remove('sr', 'sr2', 'pas'); K.classList.remove('etr');
-    if (tel) { E.style.removeProperty('--hbf'); E.classList.add('pas'); }
+    E.classList.remove('sr', 'sr2', 'pas'); K.classList.remove('etr', 'tit'); E.style.removeProperty('--hbn'); corpsTitre(W3, K.clientWidth * .17);
+    if (tel) { E.style.removeProperty('--hbf'); E.classList.add('pas'); if (W3) K.classList.add('tit'); }
     else {
       corps(11); if (trop()) corps(10.5); if (trop()) E.classList.add('sr'); if (trop()) corps(10); if (trop()) E.classList.add('sr2'); if (trop()) corps(9.5);
       if (trop()) { E.classList.remove('sr', 'sr2'); E.style.removeProperty('--hbf'); E.classList.add('pas'); K.classList.add('etr'); }
+    }
+    if (E.classList.contains('pas')) {
+      /* le rang de l'époque prend la largeur du nom le plus long : ses deux flèches ne bougent plus (sur un écran très étroit, le corps des noms se serre) */
+      var noms = function () { var m = 0; E.classList.add('tous'); for (var i = 0; i < EB.length; i++) m = Math.max(m, EB[i].getBoundingClientRect().width); E.classList.remove('tous'); return m; };
+      var wn = noms(), dispo = E.parentNode.clientWidth - (tel ? 28 : 0) - 88;
+      if (wn > dispo && dispo > 0) { corps(Math.max(9, 11.5 * dispo / wn).toFixed(1)); wn = noms(); }
+      E.style.setProperty('--hbn', Math.ceil(wn) + 'px');
+      if (W3) {
+        /* 3 : le titre tient-il à gauche de l'époque, en un corps de titre ? sinon il prend sa ligne */
+        if (!tel) { var mxt = K.clientWidth / 2 - (wn + 88) / 2 - 52; W3.style.fontSize = ''; if (W3.getBoundingClientRect().width * 17 / 24 > mxt) K.classList.add('tit'); else corpsTitre(W3, mxt); }
+        if (K.classList.contains('tit')) corpsTitre(W3, K.clientWidth - 64);
+      }
     }
     /* puis les œuvres : la largeur des vignettes, leur écart, et le corps de l'année sous chacune (il suit le pas des vignettes : deux années ne se touchent pas) */
     w.classList.toggle('lg', lg);
