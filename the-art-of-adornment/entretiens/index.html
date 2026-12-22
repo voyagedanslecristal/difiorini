@@ -8,8 +8,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#EFE5D3">
 <style>
-/* The Art of Adornment · la page d'attente des entretiens filmés (22 décembre 2026). Rien d'annoncé tant que rien n'est tourné : ni nom, ni date.
-   Images : The Metropolitan Museum of Art, domaine public (2019.283.15 et .14). */
+/* The Art of Adornment · la page d'attente des entretiens filmés (22 décembre 2026). Rien d'annoncé tant que rien n'est tourné : ni nom, ni date. */
 @font-face{font-family:'Outfit';font-weight:400;font-display:swap;src:url(../outfit-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'EB Garamond';font-style:normal;font-weight:400;font-display:swap;src:url(../eb-garamond-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'EB Garamond';font-style:italic;font-weight:400;font-display:swap;src:url(../eb-garamond-latin-400-italic.woff2) format('woff2')}
@@ -21,19 +20,13 @@ header{display:flex;justify-content:space-between;align-items:center;gap:20px;pa
 .rv{font:400 20px/1 'Libre Caslon Display',serif;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
 .rv i{font-family:'EB Garamond',serif;letter-spacing:0;text-transform:none}
 .un{font:400 11px/1 Outfit,sans-serif;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap}
-main{flex:1;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(40px,11vh,120px) 24px 0;min-height:620px}
+main{flex:1;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;padding:24px 24px 14vh}
 h1{font:400 clamp(44px,8.4vw,124px)/1 'Libre Caslon Display','EB Garamond',serif;letter-spacing:.04em;text-indent:.04em;text-transform:uppercase}
 .p{max-width:24em;margin:20px 0 22px;font-size:clamp(20px,1.9vw,27px);line-height:1.3;font-style:italic;text-wrap:balance}
 .b{font:400 12px/1 Outfit,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#A12C1C}
-main img{position:absolute;bottom:5vh;height:min(50vh,34vw);width:auto}
-.h{left:11vw}.f{right:11vw}
-.c{position:absolute;bottom:22px;left:0;right:0;font:400 11.5px/1.5 Outfit,sans-serif;color:#62584E}
-.c span{display:block}
 @media (max-width:760px){
   header{padding:18px 20px}.rv{font-size:15px}.un{font-size:10px;letter-spacing:.12em}
-  h1{font-size:13.6vw}main{padding-top:7vh;min-height:0}
-  main img{height:56vw;bottom:24px}.h{left:3vw}.f{right:3vw}
-  .c{position:static;margin:22px 0 calc(56vw + 48px)}
+  h1{font-size:13.6vw}
 }
 </style>
 </head>
@@ -43,15 +36,13 @@ main img{position:absolute;bottom:5vh;height:min(50vh,34vw);width:auto}
   <h1 data-t="m">Entretiens</h1>
   <p class="p" data-t="p">Des acteurs et des penseurs du marché du luxe, filmés en conversation.</p>
   <p class="b" data-t="b">Bientôt</p>
-  <img class="h" src="fauteuil-g.webp" width="927" height="1200" alt=""><img class="f" src="fauteuil-d.webp" width="957" height="1200" alt="">
-  <p class="c"><span>Jean-Baptiste I Tilliard</span><span data-t="c1">Paire de fauteuils à la reine, XVIIIe siècle</span><span>The Metropolitan Museum of Art, New York</span></p>
 </main>
 <script>
 (function () {
   var T = {
-    en: { u: 'Back to the front page', m: 'Interviews', p: 'People who shape the luxury market, and people who think about it, filmed in conversation.', b: 'Coming soon', c1: 'Pair of armchairs, 18th century' },
-    it: { u: 'Torna alla prima pagina', m: 'Interviste', p: 'Protagonisti e pensatori del mercato del lusso, filmati in conversazione.', b: 'Prossimamente', c1: 'Coppia di poltrone, XVIII secolo' },
-    zh: { u: '返回首页', m: '对谈', p: '与奢侈品市场的参与者和思考者对谈，以影像记录。', b: '即将推出', c1: '一对扶手椅，18世纪' }
+    en: { u: 'Back to the front page', m: 'Interviews', p: 'People who shape the luxury market, and people who think about it, filmed in conversation.', b: 'Coming soon' },
+    it: { u: 'Torna alla prima pagina', m: 'Interviste', p: 'Protagonisti e pensatori del mercato del lusso, filmati in conversazione.', b: 'Prossimamente' },
+    zh: { u: '返回首页', m: '对谈', p: '与奢侈品市场的参与者和思考者对谈，以影像记录。', b: '即将推出' }
   }, l = '';
   try { l = localStorage.getItem('taoa-lang') || ''; } catch (e) {}
   if (!/^(en|fr|it|zh)$/.test(l)) { l = (navigator.language || 'en').slice(0, 2).toLowerCase(); if (!/^(fr|it|zh)$/.test(l)) l = 'en'; }
