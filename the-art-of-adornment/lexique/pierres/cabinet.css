@@ -166,3 +166,5 @@ html.cb-pa .sl-hd h2{margin-top:0}
   html.cb .sl-tb{display:none}
 }
 @media print{.cb-bar{display:none}}
+/* pas de filet rouge sous la page en cours (elle l'a refusé à la une le 22 décembre) : l'encre, un peu plus grasse */
+.cb-bar nav a::after{display:none}.cb-bar nav a.on{-webkit-text-stroke:.35px currentColor}
