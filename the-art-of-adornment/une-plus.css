@@ -273,14 +273,39 @@
 .nv .sx .sx-a .sj{height:calc(300*var(--u));width:calc(380*var(--u))}
 .nv .sx .sk{margin-top:calc(14*var(--u))}
 .nv .sx .sx-n{font:italic 400 calc(20*var(--u))/1.2 var(--g);margin-top:6px;white-space:nowrap}
-/* d, sur ordinateur : la scène a de l'air autour d'elle et défile avec la page (hauteur : une-plus.js) */
+/* d, sur ordinateur : une bande fine et basse (22 décembre) */
 @media (min-width:901px){
-  .nv .n-sel.sx-plein{box-sizing:border-box;height:var(--sx-h,90vh);padding-top:0!important;padding-bottom:0!important}
-  .nv .sx-plein .up-sel.sx{height:100%;box-sizing:border-box;padding-top:44px;display:flex;flex-direction:column}
-  .nv .sx-plein .sx-s{flex:1 1 auto;height:auto;--u0:var(--u)}
-  .nv .sx-plein .sx-T,.nv .sx-plein .sx-J{--u:calc(var(--u0)*.82);top:calc(50% - 215*var(--u))}
-  .nv .sx-plein .sx-T{margin-top:calc(70*var(--u))}
-  .nv .sx-plein .sx-J{height:calc(400*var(--u))}
+  .nv .n-sel.sx-fin{padding-top:calc(26*var(--u))!important;padding-bottom:calc(10*var(--u))!important}
+  .nv .sx-fin .up-hd{margin-bottom:calc(10*var(--u))}
+  .nv .sx-fin .sx-s{height:calc(196*var(--u) + 60px)}
+  .nv .sx-fin .sx-T{font-size:calc(112*var(--u));gap:calc(170*var(--u));top:calc(40*var(--u))}
+  .nv .sx-fin .sx-J{gap:calc(230*var(--u));align-items:flex-start;padding-top:calc(6*var(--u))}
+  .nv .sx-fin .sx-a .sj{height:calc(184*var(--u));width:calc(236*var(--u))}
+  .nv .sx-fin .sk{margin-top:10px}
+  .nv .sx-fin .sx-n{font-size:17px;margin-top:5px}
+  .nv .sx-fin .sx-J{z-index:auto;will-change:auto}
+  .nv .sx-fin .sx-T{z-index:0}
+  .nv .sx-fin .sx-J .mul{mix-blend-mode:multiply}
+  .nv .sx-fin .sx-J .mul img{filter:brightness(1.06);-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+  /* 5 · la voix du logo : l'initiale penchée, le reste en capitales droites */
+  .nv .se5 .up-hd{align-items:flex-end;justify-content:space-between;padding-top:calc(12*var(--u));margin-bottom:0}
+  .nv .se5 .up-nm{font:400 calc(58*var(--u))/.9 'Libre Caslon Display','Noto Serif SC',serif;letter-spacing:.035em;text-transform:uppercase}
+  .nv .se5 .up-nm em{font:italic 400 calc(104*var(--u))/.6 'EB Garamond','Noto Serif SC',serif;letter-spacing:0;margin-right:-.02em}
+  /* 6 · à la verticale, en marge : le mot ne prend plus aucune hauteur */
+  .nv .se6 .sx-s{border-top:1px solid rgba(38,34,30,.34);height:calc(214*var(--u) + 62px)}
+  .nv .se6 .sx-s .up-hd{position:absolute;z-index:1;left:calc((var(--vw,100vw) - 1284*var(--u))/2);top:calc(14*var(--u));bottom:calc(8*var(--u));display:flex;flex-direction:column;align-items:flex-start;gap:0;border:0;padding:0;margin:0;writing-mode:vertical-rl;rotate:180deg}
+  .nv .se6 .sx-s .up-nm{font:400 calc(60*var(--u))/1 var(--cd);letter-spacing:.012em;text-transform:none;color:#A98C58;height:100%;text-align:center}
+  .nv .se6 .up-ss{display:none}
+  .nv .se6 .sx-T,.nv .se6 .sx-J{margin-top:calc(12*var(--u))}
+  .nv .sx-m{position:absolute;inset:0;z-index:1;--gc:calc((var(--vw,100vw) - 1284*var(--u))/2 + var(--gl)*var(--u));-webkit-mask:linear-gradient(90deg,transparent var(--gc),#000 calc(var(--gc) + 130*var(--u)));mask:linear-gradient(90deg,transparent var(--gc),#000 calc(var(--gc) + 130*var(--u)))}
+  .nv .se6 .sx-m{--gl:70}.nv .se7 .sx-m{--gl:400}
+  /* 7 · dans la phrase : le mot reste à gauche, les titres en sortent */
+  .nv .se7 .up-hd{padding-top:8px;margin-bottom:0;justify-content:flex-end}
+  .nv .se7 .sx-s>.up-nm{position:absolute;z-index:1;left:calc((var(--vw,100vw) - 1284*var(--u))/2);top:calc(40*var(--u));font:italic 400 calc(112*var(--u))/1.1 'EB Garamond','Noto Serif SC',serif;letter-spacing:-.03em;text-transform:none;color:#A98C58}
+  /* 8 · les lettres découpées dans un tableau, les titres et les bijoux en sortent */
+  .nv .se8 .sx-m{--gl:545}
+  .nv .se8 .up-hd{padding-top:8px;margin-bottom:0;justify-content:flex-end}
+  .nv .se8 .sx-s>.up-nm{position:absolute;z-index:1;left:calc((var(--vw,100vw) - 1284*var(--u))/2 - 5*var(--u));top:calc(34*var(--u));font:400 calc(98*var(--u))/1.35 var(--cd);letter-spacing:.01em;text-transform:uppercase;color:transparent;filter:brightness(.82) saturate(1.12);background:url(une-rubens.webp) 74% 56%/300% auto;-webkit-background-clip:text;background-clip:text}
 }
 /* e : la loupe */
 .nv .sl .sl-s{position:relative;padding:calc(34*var(--u)) 0 calc(20*var(--u));cursor:none}
