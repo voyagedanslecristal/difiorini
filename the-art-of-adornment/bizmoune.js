@@ -198,7 +198,9 @@
   function lueur() {
     /* le nuanceur peint dans une toile à part, hors de la page, et chaque image est copiée dans la toile 2D de la paroi : celle que la page affiche reste la même avec ou sans WebGL2
        (posée telle quelle dans la page, une toile WebGL plus large que l'écran se coupait en défilant sur un écran étroit, dans le navigateur d'essai) */
-    var gc = document.createElement('canvas'), g = gc.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false }); if (!g) return null;
+    /* sans carte graphique (rendu logiciel), le nuanceur ferait saccader toute la page : le navigateur refuse alors le contexte, et la paroi reste peinte en 2D.
+       BZ_SW : pour les captures, qui se font sans carte graphique */
+    var gc = document.createElement('canvas'), g = gc.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, failIfMajorPerformanceCaveat: !window.BZ_SW }); if (!g) return null;
     function nu(type, src) { var x = g.createShader(type); g.shaderSource(x, src); g.compileShader(x); return g.getShaderParameter(x, g.COMPILE_STATUS) ? x : null; }
     function prog(fs) { var a = nu(g.VERTEX_SHADER, VS), b = nu(g.FRAGMENT_SHADER, fs), x; if (!a || !b) return null; x = g.createProgram(); g.attachShader(x, a); g.attachShader(x, b); g.bindAttribLocation(x, 0, 'a'); g.linkProgram(x); return g.getProgramParameter(x, g.LINK_STATUS) ? x : null; }
     var P = prog(FS), PN = prog(FN), U = {}, ok = { p: 0, m: 0, t: 0 }, mk = '', perdu = 0; if (!P || !PN) return null;
