@@ -9,7 +9,7 @@
   'use strict';
   var Q = location.search, m = /[?&]decor=(\d)/.exec(Q); if (m && +m[1] !== 6) return;   // 21 décembre, 19 h 09 : publiés par Laura-Rachel, les décors sont ceux de la frise (?decor=0 les retire)
   var PICK = (/[?&]dc=([a-e]+)/.exec(Q) || [0, ''])[1];
-  var KAP = .12, VY = .5, FAR = .2, NET = 1, GR = 1.3;   // GR : les pièces sont posées un peu plus grandes que nature, pour rester nettes en nous dépassant              // perspective, ligne d'horizon, taille où une pièce apparaît, taille où elle a toutes ses couleurs
+  var KAP = .12, VY = .36, FAR = .2, NET = 1, GR = 1.3;   // GR : les pièces sont posées un peu plus grandes que nature, pour rester nettes en nous dépassant              // perspective, ligne d'horizon, taille où une pièce apparaît, taille où elle a toutes ses couleurs
   // Une pièce : [fichier, x, l, b, r] · x : écart à l'axe (en hauteurs de scène, pièce arrivée devant nous) · l : largeur (idem)
   // b : bas de la pièce (part de la hauteur) · r : 1 = retournée · f : taille où elle sort de l'air (-1 : quand les bords
   // de sa feuille ont quitté l'écran, pour les voûtes et les rideaux) · t : 1 = en frise, prolongée de chaque côté par son reflet
@@ -33,7 +33,7 @@
     '.zst .zi img,.zst .zi.k-grav img,.zst .zi:not(.nrf) img{-webkit-box-reflect:below 0 linear-gradient(transparent,transparent)!important}' +   // plus de reflet sous les œuvres : elles sont posées dans le décor
     /* le ciel est la toile de fond du théâtre : un lavis continu, du bleu gris du haut jusqu'au sol, derrière toutes les pièces */
     /* le sol : sous l'horizon, une terre de la couleur de l'époque, où les pièces sont posées */
-    '.zst.zdc6::before{background:linear-gradient(180deg,#CFD8E3 0,#D9DFE6 16%,#E4E5E5 32%,#EDE9E2 44%,#F1ECE3 50%,var(--sol1,#ECE4D4) 60%,var(--sol2,#D8CCB4) 100%)!important}' +
+    '.zst.zdc6::before{background:linear-gradient(180deg,#CBD5E1 0,#D7DEE5 13%,#E3E5E4 25%,#ECE9E2 33%,#EEE8DC 36.5%,var(--sol1,#E6DCC6) 44%,var(--sol2,#CDBD9C) 100%)!important}' +
     '.zst.zdc6 .zel{opacity:.45}' +
     '.zdec6 div{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;visibility:hidden;' +
     '}' +
@@ -120,7 +120,7 @@
     }
     return null;
   }
-  var SOL = [['E4D8C4', 'C4AF92'], ['EBDEC4', 'D3BD95'], ['E0DDCB', 'B7B496'], ['E7DFC7', 'C8BB94'], ['E9E2D1', 'CEC3AA'], ['E8E1CC', 'CBC1A0'], ['EDE6D8', 'D6CCB8']], solK = '';
+  var SOL = [['DED0B8', 'B9A182'], ['E6D6B6', 'CBB085'], ['DAD6BF', 'ABA684'], ['E2D8BA', 'BEAF84'], ['E4DCC6', 'C5B898'], ['E3DAC0', 'C2B690'], ['E9E1D0', 'CFC3AA']], solK = '';
   function hx(c) { return [parseInt(c.slice(0, 2), 16), parseInt(c.slice(2, 4), 16), parseInt(c.slice(4, 6), 16)]; }
   function sol(S, K, z) {                                  // le sol change de terre d'une époque à l'autre, en douceur, au passage du seuil
     var i = 0; while (i < K.length - 1 && i < SOL.length - 1 && z >= K[i + 1].z) i++;
@@ -144,6 +144,10 @@
         if (!q.el) make(q, H);
         q.Wp = q.bw * s; q.Hp = q.bh * s;
         q.X = W / 2 + c[1] * H * s - q.Wp / 2; q.Y = (VY + (c[3] - VY) * s) * H - q.Hp;
+        var ov = 6 + .015 * q.Wp;                                            // 22 décembre : une pièce de côté reste calée contre le bord de l'écran,
+        if (c[1] <= -.12 && q.X > -ov) q.X = -ov;                            // son côté découpé toujours dehors : on ne le voit jamais
+        if (c[1] >= .12 && q.X + q.Wp < W + ov) q.X = W + ov - q.Wp;
+        if (c[3] >= .7 && q.Y + q.Hp < H + ov) q.Y = H + ov - q.Hp;          // et son pied sous le bord du bas : la découpe du bas ne se voit pas non plus
         if (s > 1 && Math.abs(c[1]) >= .12 && c[3] >= .7 && !c[6]) {       // une pièce posée de côté sort par son côté, comme un châssis qu'on tire en coulisse :
           q.X += (c[1] < 0 ? -1 : 1) * 2.2 * H * (s - 1) * (s - 1);       // elle glisse, son pied reste au bord de la scène, on ne la voit jamais coupée par le bas
           if (q.Y > H - .88 * q.Hp) q.Y = H - .88 * q.Hp;
@@ -161,7 +165,7 @@
         q.hh = q.h;
         q.el.style.filter = (q.h > .004 ? 'contrast(' + ((1 - q.h) / (1 + .78 * q.h)).toFixed(3) + ') brightness(' + (1 + .78 * q.h).toFixed(3) + ') saturate(' + (1 - .4 * q.h).toFixed(3) + ') sepia(' + (.06 * q.h).toFixed(3) + ') ' : '') + OMB;
       }
-      q.el.style.opacity = (cla((s - far) / .04) * cla((z - q.g) / 1.5)).toFixed(3);   // elle sort de l'air d'une pièce, contour net
+      q.el.style.opacity = (cla((s - far) / (c[5] < 0 ? .1 : .04)) * cla((z - q.g) / 1.5)).toFixed(3);   // elle sort de l'air d'une pièce, contour net
       if (!q.on) { q.el.style.visibility = 'visible'; q.on = 1; }
       var a;                                               // la pièce la plus proche derrière chaque titre décide de sa couleur
       if (-d > zg && (a = couvre(q, RG, W, H))) { zg = -d; tg = a; }
