@@ -74,3 +74,13 @@ html.lp-r .lp-tr a:hover b{color:#A12C1C}
   html.lp-r .lp-tr,html.lp-r .lp-nb{gap:60px}
   html.lp-r .up-rg.lp-rg .lp-tr a,html.lp-r .up-rg.lp-rg .lp-tr .lp-p{width:190px}
 }
+
+/* 22 décembre, retour de Laura-Rachel : pas de fond granulé sous le lexique, la pierre moins grande, plus délicate */
+html.lp .up-pi .gp-fe::before,html.lp .up-pi.gp-fe::before,html.lp .up-pi>.gp-fe::before{display:none!important}
+@media (min-width:761px){html.lp-s .lp-sn{height:350px}html.lp-s .up-rg.lp-rg .lp-sn>.lp-p{width:330px}html.lp-s .lp-gn{max-height:1em}}
+/* 22 décembre : plus de feuille brune sous le lexique ; la même feuille claire que la frise et l'atlas, un nom à peine teinté, plus d'or */
+html.gp-cq7.lp .up-pi>.gp-fe.gp-sec{background:linear-gradient(178deg,rgba(244,237,223,.96),rgba(241,233,217,.96))}
+html.gp-cq7.lp .up-pi>.gp-fe.gp-sec::after{display:none}
+html.lp-s .lp-gn{color:color-mix(in srgb,var(--lp-c) 14%,#E0D5C0)}
+html.lp .lp-h em{color:#26221E!important}
+html.lp .lp-p::before{background:radial-gradient(closest-side,rgba(38,34,30,.32),rgba(38,34,30,.1) 55%,transparent)}

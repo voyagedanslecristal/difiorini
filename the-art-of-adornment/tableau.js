@@ -1,4 +1,4 @@
-/* « Voyage dans un tableau » : Un orfèvre dans sa boutique (Petrus Christus, 1449, Met, domaine public), avec du relief. Propositions du 22 décembre 2026, inactives sans ?tb=.
+/* « Voyage dans un tableau » : Un orfèvre dans sa boutique (Petrus Christus, 1449, Met, domaine public), avec du relief. Propositions du 22 décembre 2026, dont la 3 avec ?ec=8 est en ligne ; les autres restent à l'essai.
    ?tb=1 le tableau entre dans la page : le titre sur le lin, le tableau grandit quand on descend jusqu'à remplir l'écran, puis le défilement mène d'un détail à l'autre.
    ?tb=2 le titre est dans le tableau, VOYAGE derrière les personnages et DANS UN TABLEAU devant eux ; on entre et l'on se déplace au clic (treize étapes).
    ?tb=3 la même ouverture, mais c'est le défilement qui fait avancer : on passe à travers le titre et l'on finit dans le miroir.
@@ -9,7 +9,8 @@
    Le relief : cabinet/orfevre/profondeur.webp donne à chaque point sa distance (clair = proche) ; fond.webp et fond-profondeur.webp : ce qu'il y a derrière les figures ; un nuanceur WebGL2 cherche, pour chaque point de l'écran,
    ce que l'on voit depuis l'endroit où l'on se tient. Textes et points de vue : ceux de cabinet-essais.js (window.CT_DATA). Styles : tableau.css. */
 (function () {
-  var m = location.search.match(/[?&]tb=([123])/); if (!m) return; var V = m[1], EC = +((location.search.match(/[?&]ec=([1-8])/) || [])[1] || 0), H = document.documentElement; H.classList.add('tb', 'tb' + V); if (EC) H.classList.add('ec', 'ec' + (EC > 6 && innerWidth <= 760 ? 5 : EC)); /* sur téléphone, le calque simple */
+  var m = location.search.match(/[?&]tb=([123])/), V = m ? m[1] : '3', EC = +((location.search.match(/[?&]ec=([0-8])/) || [])[1] || (m ? 0 : 8)),   /* sans paramètre : la version choisie, tb=3 et ec=8 */
+       H = document.documentElement; H.classList.add('tb', 'tb' + V); if (EC) H.classList.add('ec', 'ec' + (EC > 6 && innerWidth <= 760 ? 5 : EC)); /* sur téléphone, le calque simple */
   var PW = 3159, PH = 3671, D = 'cabinet/orfevre/', CREME = '#F7EFDD';
   var ETAPES = ['aureole', 'patenotre', 'corail', 'bagues', 'balance', 'miroir'];                                        /* le voyage au défilement ; au clic, les treize */
   /* distance de chaque détail (0 le mur, 1 le bord du comptoir) : c'est lui qui reste immobile quand on se penche */
