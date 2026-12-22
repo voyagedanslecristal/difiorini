@@ -32,17 +32,9 @@ html.nv-une.lg-c nav.tb.tb.tb:not(.ov) .hd-2{justify-content:center;padding-left
 html.nv-une.lg-c nav.tb.tb.tb:not(.ov) .hd-2 a{padding-left:clamp(6px,1vw,16px)!important;padding-right:clamp(6px,1vw,16px)!important}
 }
 
-/* ——— téléphone : la ligne du logo au-dessus des rubriques (a, b et c) ——— */
-@media (max-width:900px){
-html.nv-une.lg-on nav.tb.tb.sc:not(.ov) .hd-1{position:relative;left:auto;right:auto;height:40px;display:flex;align-items:center;justify-content:center;padding:0!important}
-html.nv-une.lg-on nav.tb.tb.sc:not(.ov) .hd-t{visibility:visible;height:auto;overflow:visible;line-height:0}
-html.nv-une.lg-on nav.tb.tb.sc:not(.ov) .tt-p,html.nv-une.lg-on nav.tb.tb.sc:not(.ov) .tt-c,html.nv-une.lg-on nav.tb.tb.sc:not(.ov) .tt-g,html.nv-une.lg-on nav.tb.tb.sc:not(.ov) .tt-m,html.nv-une.lg-on nav.tb.tb.sc:not(.ov) .tt-ms,html.nv-une.lg-on nav.tb.tb.sc:not(.ov) .tt-a,html.nv-une.lg-on nav.tb.tb.sc:not(.ov) .tt-s{display:none!important}
-html.nv-une.lg-on nav.tb.tb.sc:not(.ov) .tt-e{display:block!important;width:min(50vw,200px);margin:0 auto}
-html.nv-une.lg-on nav.tb.tb.sc:not(.ov) .hd-b{position:absolute;left:0}
-html.nv-une.lg-on nav.tb.tb.sc:not(.ov) .hd-1 .hd-s2{position:absolute!important;right:0!important;left:auto!important;margin:0!important}
-html.nv-une.lg-on nav.tb.tb.sc:not(.ov) .hd-2{height:42px;border-top:.5px solid rgba(38,34,30,.22)}
-}
+/* ——— téléphone : la barre d'avant, sans logo, opaque (préférée par Laura-Rachel le 22 décembre 2026) ——— */
 
+@media (min-width:901px){
 /* ——— la barre repliée de la une en semi-transparence (demande du 22 décembre 2026) : le lin laisse voir, flouté, ce qui passe dessous ——— */
 html.lg-on.nv-une body nav.glass-nav.tb.tb.tb.tb.tb.tb:not(.ov),
 html.lg-on.nv-une.fx body.pv-on:not(.mm-open) nav.glass-nav.tb.tb.tb.tb.tb.tb:not(.ov){background-color:rgba(239,229,211,.72)!important;-webkit-backdrop-filter:blur(16px) saturate(1.15);backdrop-filter:blur(16px) saturate(1.15)}
@@ -52,3 +44,4 @@ html.lg-on.nv-une body nav.glass-nav.tb.tb.tb.tb:not(.ov) .hd-2{border-bottom-co
 html.lg-on.nv-une body nav.glass-nav.tb.tb.tb.tb:not(.ov) .hd-2 a{border-bottom-color:transparent!important;background-image:none!important}
 html.lg-on.nv-une body nav.glass-nav.tb.tb.tb.tb:not(.ov) .hd-2 a::before,html.lg-on.nv-une body nav.glass-nav.tb.tb.tb.tb:not(.ov) .hd-2 a::after{display:none!important}
 html.lg-on.nv-une body nav.glass-nav.tb.tb.tb.tb:not(.ov)::after{display:none!important}
+}
