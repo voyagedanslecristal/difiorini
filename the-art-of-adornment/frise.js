@@ -132,7 +132,14 @@
     if (FR === '1') setInterval(auto, 5000);
     if (window.IntersectionObserver) { var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { go(); io.disconnect(); } }, { rootMargin: '1200px 0px' }); io.observe(box); } else go();
   }
-  function label() { var u = UI[lang]; sl.textContent = u[0]; cr.textContent = u[1]; sk.textContent = SK[lang] + ' ↓'; if (HB && fr && fr.contentWindow && fr.src) fr.contentWindow.postMessage({ frise: 'lang', l: lang }, '*'); }
+  function label() {
+    var u = UI[lang]; sl.textContent = u[0]; cr.textContent = u[1]; sk.textContent = SK[lang] + ' ↓';
+    /* habillage à l'essai : le titre vit dans la frise. Quand la une se recompose, le cadre reprend sa place et se recharge : il repart dans la langue du moment */
+    if (HB && fr && fr.getAttribute('src')) {
+      var a = fr.getAttribute('src'), n = a.replace(/([?&]l=)[a-z]{2}/, '$1' + lang);
+      if (n !== a) fr.src = n; else if (fr.contentWindow) fr.contentWindow.postMessage({ frise: 'lang', l: lang }, '*');
+    }
+  }
   /* la une se recompose à chaque changement de langue et à chaque retour d'un essai : le bloc, gardé entier, y reprend sa place */
   function ensure() {
     var ct = host.querySelector('.pv-ct'); if (!ct || ct.querySelector('.pv-ar')) return; var rs = ct.querySelectorAll('.pv-rs'); if (rs.length < 2) return;
