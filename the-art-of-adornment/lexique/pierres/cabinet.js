@@ -143,6 +143,7 @@
           <section class="sl-s sl-ci"><h4>Zotero, EndNote</h4><div><p class="sl-tx sl-t0">Le fichier RIS s’ouvre dans tous les logiciels de bibliographie.</p><div class="sl-bt"><button data-a="ris">Télécharger (.ris)</button><button data-a="lien">Copier le permalien</button><button data-a="print">Imprimer la notice</button></div></div></section>`;
       return `
         <section class="sl-s"><h4>Définition</h4><div><p class="sl-df">${esc(p.t[0])}</p>${p.t.slice(1).map(t => `<p class="sl-tx">${esc(t)}</p>`).join('')}</div></section>
+        ${window.TAOAFormation && TAOAFormation.a(p.s) ? `<section class="sl-s cb-fo"><h4>Formation</h4><div class="fo" data-s="${p.s}" data-c="${p.d3 ? 'rgb(' + MOTEUR.couleur(p.n).map(v => Math.round(255 * Math.pow(Math.min(1, v), 1 / 2.2))).join(',') + ')' : '#888'}"></div></section>` : ''}
         ${p.h0 != null || p.f ? `<section class="sl-s sl-ic cb-fm"><h4>Fiche minéralogique</h4><dl>
           ${row('Espèce', esc(p.esp))}${row('Classe', esc(p.cl))}${row('Composition', esc(p.f))}${row('Système cristallin', esc(cap(p.sy)))}
           ${row('Dureté de Mohs', p.h0 == null ? '' : `<span class="cb-dv">${esc(p.dur)}</span>${regle(p)}`)}${row('Indice de réfraction', esc(p.ir))}${row('Densité', esc(p.d))}
