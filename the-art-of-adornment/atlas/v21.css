@@ -288,3 +288,19 @@ html[class*=v21-tl] .v21-lb b{font-size:19px}
 html[class*=v21-tl] .v21-rg{top:-11px;font-size:8px}
 html[class*=v21-tl] #host .tg > .pv-cap .mp-ats{visibility:hidden}   /* le sous-titre est écrit par la page, juste sous le titre */
 html[class*=v21-tl] #host .tg > .pv-cap .mp-ats{font-size:19px!important}
+
+/* ═══ 22 décembre, 11 h 52 (Laura-Rachel, sur la frise) : « il faut améliorer le design de ça ». Même principe (époques en italique, années, filet), trois dessins à l'essai :
+   ?fz=1 les perles d'or (chaque lieu = un grain d'or sur le filet, comme sur le globe ; le lieu choisi = un grain rouge) · ?fz=2 une seule ligne (les années entre les noms d'époque, sur la même ligne, le filet dessous)
+   · ?fz=3 les deux ensemble. ═══ */
+html:is(.v21-fz1,.v21-fz3) #host .tg > .mp-era.v19 .ew::before{background:rgba(38,34,30,.42)}
+html:is(.v21-fz1,.v21-fz3) #host .tg > .mp-era.v19 .en::before{border-color:rgba(38,34,30,.42)}
+html:is(.v21-fz1,.v21-fz3) .v21-t{width:5px;height:5px;border-radius:50%;top:-3px;margin-left:-2.5px;background:#B48E45;transition:width .25s,height .25s,top .25s,margin .25s,background .25s}
+html:is(.v21-fz1,.v21-fz3) .v21-t.hv,html:is(.v21-fz1,.v21-fz3) .v21-t.on{width:11px;height:11px;top:-6px;margin-left:-5.5px;background:#A12C1C;box-shadow:0 0 0 4px rgba(161,44,28,.15);z-index:2}
+html:is(.v21-fz2,.v21-fz3) #host .tg > .mp-era.v19 .ew{height:88px}
+html:is(.v21-fz2,.v21-fz3) #host .tg > .mp-era.v19 .en .nm{top:7px}
+html:is(.v21-fz2,.v21-fz3) #host .tg > .mp-era.v19 .yr{margin-top:3px!important;font-size:21px!important;color:#26221E!important}
+html:is(.v21-fz2,.v21-fz3) .v21-lb{top:56px}
+@media (max-width:1180px){html:is(.v21-fz2,.v21-fz3) #host .tg > .mp-era.v19 .en{font-size:15px!important}html:is(.v21-fz2,.v21-fz3) #host .tg > .mp-era.v19 .yr{font-size:18px!important;margin-top:5px!important}}
+html:is(.v21-fz2,.v21-fz3) #host .tg > .mp-era.v19 .en{flex-grow:1!important;font-size:15.5px!important}
+html:is(.v21-fz2,.v21-fz3) #host .tg > .mp-era.v19 .en .nm{top:8px}
+html:is(.v21-fz2,.v21-fz3) #host .tg > .mp-era.v19 .yr{font-size:19px!important;margin-top:5px!important}
