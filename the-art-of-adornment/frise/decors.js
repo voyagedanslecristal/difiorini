@@ -18,7 +18,7 @@
   // Un décor : n (nom), pl (ses plans, qui se suivent en profondeur et recommencent).
   var DEC = window.__DECORS || {};
   function cla(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
-  var OMB = 'drop-shadow(1px 3px 3px rgba(46,34,22,.28))';
+  var OMB = '';                                          // 22 décembre : plus d'ombre portée, la pièce n'est plus un carton posé devant le ciel
   window.ZLAT = .5;                                      // 21 décembre, 19 h 09 : les œuvres arrivent plus près de l'axe, au milieu du décor
   var BAR = null;                                          // la ligne du bas, sur sa propre toile au-dessus du décor (temps.js l'y dessine)
   window.ZBARC = function (cM) {
@@ -32,10 +32,12 @@
     '.zst .zbar{position:absolute;inset:0;width:100%;height:100%;z-index:904;pointer-events:none}.zst[data-zlumi=ivoire] .zbar{filter:sepia(.07) saturate(1.03) brightness(1.02)}' +
     '.zst .zi img,.zst .zi.k-grav img,.zst .zi:not(.nrf) img{-webkit-box-reflect:below 0 linear-gradient(transparent,transparent)!important}' +   // plus de reflet sous les œuvres : elles sont posées dans le décor
     /* le ciel est la toile de fond du théâtre : un lavis continu, du bleu gris du haut jusqu'au sol, derrière toutes les pièces */
-    '.zst.zdc6::before{background:linear-gradient(180deg,#CFD8E3 0,#D9DFE6 16%,#E4E5E5 32%,#EDE9E2 46%,#F2EDE4 58%,#F3EEE6 100%)!important}' +
+    /* le sol : sous l'horizon, une terre de la couleur de l'époque, où les pièces sont posées */
+    '.zst.zdc6::before{background:linear-gradient(180deg,#CFD8E3 0,#D9DFE6 16%,#E4E5E5 32%,#EDE9E2 44%,#F1ECE3 50%,var(--sol1,#ECE4D4) 60%,var(--sol2,#D8CCB4) 100%)!important}' +
     '.zst.zdc6 .zel{opacity:.45}' +
     '.zdec6 div{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;visibility:hidden;' +
-    'filter:' + OMB + '}' +
+    '}' +
+    '.zdec6 i.o{position:absolute;left:4%;right:4%;bottom:-2.5%;height:7%;background:radial-gradient(closest-side,rgba(64,48,32,.42),rgba(64,48,32,.16) 55%,rgba(64,48,32,0))}' +
     '.zdec6 img{position:absolute;left:0;top:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}' +
     '.zdec6 .r img,.zdec6 img.m{transform:scaleX(-1)}.zdec6 .r img.m{transform:none}' +
     '.zdec6 img.m{left:-99.9%}.zdec6 img.m+img.m{left:99.9%}' +
@@ -84,6 +86,7 @@
       im = new Image(); im.alt = ''; im.decoding = 'async'; im.src = u; if (i) im.className = 'm';   // la forêt, la roche, la mer continuent, on ne voit jamais le bord de la feuille
       d.insertBefore(im, d.firstChild);
     }
+    if (c[3] >= .7 && !(c[5] < 0)) { var o = document.createElement('i'); o.className = 'o'; d.insertBefore(o, d.firstChild); }   // posée au sol : son ombre de contact, sous elle
     if (c[9]) { var cp = c[9] === 'g' ? 'inset(-6% 50% -6% -106%)' : 'inset(-6% -106% -6% 50%)'; d.style.webkitClipPath = cp; d.style.clipPath = cp; }   // un demi-portique : on n'en garde qu'un côté
     box.appendChild(d); q.el = d; q.hh = -1;
   }
@@ -117,11 +120,20 @@
     }
     return null;
   }
+  var SOL = [['E4D8C4', 'C4AF92'], ['EBDEC4', 'D3BD95'], ['E0DDCB', 'B7B496'], ['E7DFC7', 'C8BB94'], ['E9E2D1', 'CEC3AA'], ['E8E1CC', 'CBC1A0'], ['EDE6D8', 'D6CCB8']], solK = '';
+  function hx(c) { return [parseInt(c.slice(0, 2), 16), parseInt(c.slice(2, 4), 16), parseInt(c.slice(4, 6), 16)]; }
+  function sol(S, K, z) {                                  // le sol change de terre d'une époque à l'autre, en douceur, au passage du seuil
+    var i = 0; while (i < K.length - 1 && i < SOL.length - 1 && z >= K[i + 1].z) i++;
+    var j = Math.min(i + 1, SOL.length - 1), t = K[i + 1] ? cla((z - (K[i + 1].z - 3)) / 3) : 0, o = [];
+    for (var n = 0; n < 2; n++) { var a = hx(SOL[i][n]), b = hx(SOL[j][n]); o.push('rgb(' + a.map(function (v, m) { return Math.round(v + (b[m] - v) * t); }).join(',') + ')'); }
+    var k = o.join(); if (k !== solK) { solK = k; S.style.setProperty('--sol1', o[0]); S.style.setProperty('--sol2', o[1]); }
+  }
   function frame() {
     requestAnimationFrame(frame);
     var st = window.__zst && window.__zst(); if (!st || !st.on || !st.s || !st.k || !st.k.length) return;
     var S = st.s, W = S.clientWidth, H = S.clientHeight, z = st.z;
     if (!box) build(S, st.k);
+    sol(S, st.k, z);
     if (H !== H0) { L.forEach(function (q) { if (q.el) { box.removeChild(q.el); q.el = null; q.on = 0; } }); H0 = H; }
     if (!(tick++ % 20)) { RG = rect(S, '.zht'); RD = rect(S, '.zhy'); }
     if (!(tick % 3)) RT = titre(S, W, H);
@@ -142,7 +154,7 @@
       }
       if (!show) { if (q.on) { q.el.style.visibility = 'hidden'; q.on = 0; } return; }
       vu = 1;
-      q.h = Math.pow(cla((NET - s) / (NET - far)), .55);
+      q.h = .72 * Math.pow(cla((NET - s) / (NET - far)), 1.25);   // le lointain se fond dans l'air sans devenir un fantôme de papier
       q.el.style.transform = 'translate3d(' + q.X.toFixed(2) + 'px,' + q.Y.toFixed(2) + 'px,0) scale(' + (s / GR).toFixed(5) + ')';
       q.el.style.zIndex = 500 - Math.round(d * 30);         // la même échelle que les œuvres : une arche plus proche passe devant un bijou plus lointain
       if (Math.abs(q.h - q.hh) > .008) {                    // le lointain est plus pâle : toute la pièce s'éclaircit, son contour reste net
