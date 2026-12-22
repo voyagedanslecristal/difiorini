@@ -18,6 +18,8 @@
   // Un décor : n (nom), pl (ses plans, qui se suivent en profondeur et recommencent).
   var DEC = window.__DECORS || {};
   function cla(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+  var HAUT = { 'p-358941': 1, 'p-387324': 1 };
+  function sm2(x) { return x * x * (3 - 2 * x); }                // une entrée lente, qui s'adoucit au début et à la fin
   var OMB = '';                                          // 22 décembre : plus d'ombre portée, la pièce n'est plus un carton posé devant le ciel
   window.ZLAT = .5;                                      // 21 décembre, 19 h 09 : les œuvres arrivent plus près de l'axe, au milieu du décor
   var BAR = null;                                          // la ligne du bas, sur sa propre toile au-dessus du décor (temps.js l'y dessine)
@@ -35,6 +37,12 @@
     /* le sol : sous l'horizon, une terre de la couleur de l'époque, où les pièces sont posées */
     '.zst.zdc6::before{background:linear-gradient(180deg,#CBD5E1 0,#D7DEE5 13%,#E3E5E4 25%,#ECE9E2 33%,#EEE8DC 36.5%,var(--sol1,#E6DCC6) 44%,var(--sol2,#CDBD9C) 100%)!important}' +
     '.zst.zdc6 .zel{opacity:.45}' +
+    /* 22 décembre : la plaque de verre du bas reste claire quel que soit le décor derrière elle */
+    '.zst.zdc6 .zdock{background:linear-gradient(160deg,rgba(251,248,242,.86),rgba(246,242,234,.74) 50%,rgba(251,248,242,.82))!important;-webkit-backdrop-filter:blur(16px) saturate(1.05)!important;backdrop-filter:blur(16px) saturate(1.05)!important}' +
+    /* les textes du haut, à gauche et à droite, gardent leur encre et un halo de lin : lisibles sur n'importe quelle pièce */
+    'html .zst.zdc6 .zht b,html .zst.zdc6 .zht small,html .zst.zdc6 .zhy .odo,html .zst.zdc6 .zhy .odo *,html .zst.zdc6 .zhy small,html .zst.zdc6 .zhy b{color:#2A241E!important;text-shadow:0 0 3px rgba(247,243,235,.95),0 0 10px rgba(247,243,235,.92),0 0 22px rgba(247,243,235,.85),0 0 40px rgba(247,243,235,.6)!important}' +
+    'html .zst.zdc6 .zht::before,html .zst.zdc6 .zhy::before{content:"";position:absolute;inset:-34px -56px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(242,237,226,.88),rgba(242,237,226,.62) 55%,rgba(242,237,226,0))}' +
+    'html .zst.zdc6 .zk b,html .zst.zdc6 .zk p{color:#2A241E!important;text-shadow:0 0 10px rgba(247,243,235,.9),0 0 26px rgba(247,243,235,.7)!important}' +
     '.zdec6 div{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;visibility:hidden;' +
     '}' +
     '.zdec6 i.o{position:absolute;left:4%;right:4%;bottom:-2.5%;height:7%;background:radial-gradient(closest-side,rgba(64,48,32,.42),rgba(64,48,32,.16) 55%,rgba(64,48,32,0))}' +
@@ -139,17 +147,19 @@
     if (!(tick % 3)) RT = titre(S, W, H);
     var vu = 0, tg = 0, td = 0, tt = 0, zg = -1e9, zd = -1e9, zt = -1e9;
     L.forEach(function (q) {
-      var d = q.z - z, s = d > -8 ? 1 / (1 + KAP * d) : 9, c = q.c, o = IM[c[0]], far = o.ok ? loin(q) : 1, mx = c[7] || 3.2, show = s >= far && s < mx && o.ok && z > q.g, t3 = c[6] ? 1 : 0;
+      var d = q.z - z, s = d > -8 ? 1 / (1 + KAP * d) : 9, c = q.c, o = IM[c[0]], gr = c[1] === 0 && c[5] && c[2] >= 1.9, far = gr ? .45 : o.ok ? loin(q) : 1, mx = c[7] || 3.2, show = s >= far && s < mx && o.ok && z > q.g, t3 = c[6] ? 1 : 0;
       if (show) {
         if (!q.el) make(q, H);
-        q.Wp = q.bw * s; q.Hp = q.bh * s;
+        q.k = s;
+        if (gr) q.k = Math.max(s, (W + 12 + .03 * q.bw * s) / q.bw, HAUT[c[0]] ? (H + 24) / q.bh : 0);   // HAUT : le haut de la feuille est droit, il reste hors de l'écran   // un portique n'est jamais plus étroit que l'écran : il vient de loin, entier, sans jamais surgir
+        q.Wp = q.bw * q.k; q.Hp = q.bh * q.k;
         q.X = W / 2 + c[1] * H * s - q.Wp / 2; q.Y = (VY + (c[3] - VY) * s) * H - q.Hp;
         var ov = 6 + .015 * q.Wp;                                            // 22 décembre : une pièce de côté reste calée contre le bord de l'écran,
         if (c[1] <= -.12 && q.X > -ov) q.X = -ov;                            // son côté découpé toujours dehors : on ne le voit jamais
         if (c[1] >= .12 && q.X + q.Wp < W + ov) q.X = W + ov - q.Wp;
         if (c[3] >= .7 && q.Y + q.Hp < H + ov) q.Y = H + ov - q.Hp;          // et son pied sous le bord du bas : la découpe du bas ne se voit pas non plus
         if (s > 1 && Math.abs(c[1]) >= .12 && c[3] >= .7 && !c[6]) {       // une pièce posée de côté sort par son côté, comme un châssis qu'on tire en coulisse :
-          q.X += (c[1] < 0 ? -1 : 1) * 2.2 * H * (s - 1) * (s - 1);       // elle glisse, son pied reste au bord de la scène, on ne la voit jamais coupée par le bas
+          q.X += (c[1] < 0 ? -1 : 1) * 1.1 * H * (s - 1);                 // lentement, sans à-coup       // elle glisse, son pied reste au bord de la scène, on ne la voit jamais coupée par le bas
           if (q.Y > H - .88 * q.Hp) q.Y = H - .88 * q.Hp;
         } else if (s > 1.12 && !(c[1] === 0 && c[2] >= 1.9 && c[3] >= .93))     // une fois dépassés, les terrains du milieu (mer, balustrade) descendent dans les dessous,
           q.Y += (c[3] < .7 ? -1.2 : 1.2) * H * (s - 1.12) * (s - 1.12);  // les pièces suspendues montent dans les cintres ; les portiques, on les traverse
@@ -159,13 +169,13 @@
       if (!show) { if (q.on) { q.el.style.visibility = 'hidden'; q.on = 0; } return; }
       vu = 1;
       q.h = .72 * Math.pow(cla((NET - s) / (NET - far)), 1.25);   // le lointain se fond dans l'air sans devenir un fantôme de papier
-      q.el.style.transform = 'translate3d(' + q.X.toFixed(2) + 'px,' + q.Y.toFixed(2) + 'px,0) scale(' + (s / GR).toFixed(5) + ')';
-      q.el.style.zIndex = 500 - Math.round(d * 30);         // la même échelle que les œuvres : une arche plus proche passe devant un bijou plus lointain
+      q.el.style.transform = 'translate3d(' + q.X.toFixed(2) + 'px,' + q.Y.toFixed(2) + 'px,0) scale(' + (q.k / GR).toFixed(5) + ')';
+      q.el.style.zIndex = Math.min(860, 500 - Math.round(d * 30));   // jamais au-dessus des textes, de la plaque de verre ni de la barre         // la même échelle que les œuvres : une arche plus proche passe devant un bijou plus lointain
       if (Math.abs(q.h - q.hh) > .008) {                    // le lointain est plus pâle : toute la pièce s'éclaircit, son contour reste net
         q.hh = q.h;
         q.el.style.filter = (q.h > .004 ? 'contrast(' + ((1 - q.h) / (1 + .78 * q.h)).toFixed(3) + ') brightness(' + (1 + .78 * q.h).toFixed(3) + ') saturate(' + (1 - .4 * q.h).toFixed(3) + ') sepia(' + (.06 * q.h).toFixed(3) + ') ' : '') + OMB;
       }
-      q.el.style.opacity = (cla((s - far) / (c[5] < 0 ? .1 : .04)) * cla((z - q.g) / 1.5)).toFixed(3);   // elle sort de l'air d'une pièce, contour net
+      q.el.style.opacity = (sm2(cla((s - far) / (gr ? .2 : .14))) * cla((z - q.g) / 1.5)).toFixed(3);   // elle sort de l'air d'une pièce, contour net
       if (!q.on) { q.el.style.visibility = 'visible'; q.on = 1; }
       var a;                                               // la pièce la plus proche derrière chaque titre décide de sa couleur
       if (-d > zg && (a = couvre(q, RG, W, H))) { zg = -d; tg = a; }

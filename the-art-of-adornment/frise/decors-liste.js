@@ -18,7 +18,7 @@
     ],
     1: [   // l'Antiquité : les palmiers, le temple, la pirogue (la bande de mer, terrain seul au milieu, est retirée)
       { n: 'Palmiers, temple et pirogue', pl: [[E(358706, -.6, .7, .9, 1)], [E('387300a', -.72, .63, .93), E('387300b', .66, .97, .93)], [E(359052, .66, .8, .93)],
-        [G(358700, 0, 2.4, .94)], [E(358697, -.5, .6, .92)], [E('387314a', -.5, 1.07, .93), E('387314b', .66, .77, .93)]] }
+        [E(358697, -.5, .6, .92)], [E('387314a', -.5, 1.07, .93), E('387314b', .66, .77, .93)]] }
     ],
     2: [   // le Moyen Âge : la fontaine gothique, le grand arbre, l'arche au lierre, la galerie peinte
       { n: 'L\u2019arche au lierre', pl: [[E(359108, -.46, .42)], [E(387301, .4, 1.085, .93)], [G(358941)]] }

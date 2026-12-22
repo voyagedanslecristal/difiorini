@@ -1369,9 +1369,9 @@ html.fr5 .zdbn{transform:translate3d(calc(100vw - 118px),calc(46vh - 22px),0)!im
 html.zon .pg>.cl.zoff{margin-top:0!important;margin-bottom:0!important}
 html.zon .pg>.zw{margin-top:0!important}
 </style>
-<script src="temps.js?v=1342"></script>
+<script src="temps.js?v=1345"></script>
 <script src="titre.js?v=1"></script>
-<script src="decors-liste.js?v=8"></script><script src="decors.js?v=17"></script>
+<script src="decors-liste.js?v=10"></script><script src="decors.js?v=21"></script>
 <script>
 /* la frise vit dans la page de la revue : celle-ci mène le défilement, la frise lui renvoie ses propres déplacements */
 (function(){if(window.parent===window)return;var oTo=window.scrollTo.bind(window),P=window.parent;
@@ -1391,12 +1391,13 @@ addEventListener('message',function(e){var d=e.data;if(d&&d.frise==='step'&&e.so
 var CAP=false,RL=0;addEventListener('message',function(e){var d=e.data;if(d&&d.frise==='cap'&&e.source===P)CAP=!!d.on});
 function KY(){return Math.max(1,(document.documentElement.scrollHeight-innerHeight)/(innerHeight*10))}
 addEventListener('wheel',function(e){var dx=e.deltaX,dy=e.deltaY;if(e.ctrlKey||!dy||Math.abs(dx)>Math.abs(dy))return;
- if(window.FRMODE==='5'&&CAP){var k0=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1,mx=document.documentElement.scrollHeight-innerHeight,yy=scrollY;
-  if((dy>0&&yy<mx-2)||(dy<0&&yy>2)){e.preventDefault();var t=Date.now();if(t-RL>600)P.postMessage({frise:'align'},'*');RL=t;oTo(0,Math.max(0,Math.min(mx,yy+dy*k0*KY())));return}}
+ var FS=!!document.fullscreenElement;
+ if((window.FRMODE==='5'&&CAP)||FS){var k0=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1,mx=document.documentElement.scrollHeight-innerHeight,yy=scrollY;
+  if((dy>0&&yy<mx-2)||(dy<0&&yy>2)){e.preventDefault();var t=Date.now();if(t-RL>600)P.postMessage({frise:'align'},'*');RL=t;oTo(0,Math.max(0,Math.min(mx,yy+dy*k0*KY())));return}if(FS){e.preventDefault();return}}
  var k=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;e.preventDefault();P.postMessage({frise:'wheel',dy:dy*k},'*')},{passive:false,capture:true});
 /* le clavier aussi : espace, pages, flèches haut et bas, si la frise ne s'en est pas servie */
 addEventListener('keydown',function(e){if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey)return;var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT|BUTTON/.test(a.tagName)&&e.key===' ')return;
- var h=innerHeight*.85,m={' ':e.shiftKey?-h:h,PageDown:h,PageUp:-h,ArrowDown:60,ArrowUp:-60}[e.key];if(m==null)return;e.preventDefault();P.postMessage({frise:'wheel',dy:m,smooth:/Page| /.test(e.key)},'*')});
+ var h=innerHeight*.85,m={' ':e.shiftKey?-h:h,PageDown:h,PageUp:-h,ArrowDown:60,ArrowUp:-60}[e.key];if(m==null)return;e.preventDefault();if(document.fullscreenElement){go(scrollY+m*KY()*(/Page| /.test(e.key)?.12:.6),/Page| /.test(e.key));return}P.postMessage({frise:'wheel',dy:m,smooth:/Page| /.test(e.key)},'*')});
 /* à la souris, on attrape la scène et on la fait glisser de côté : vers la gauche on avance, vers la droite on remonte le temps */
 /* toute main posée sur la frise est signalée à la revue, qui suspend alors l'avance d'elle-même */
 addEventListener('pointerdown',function(){P.postMessage({frise:'main'},'*')},true);
@@ -1407,6 +1408,20 @@ addEventListener('click',function(e){if(dgm){e.stopPropagation();e.preventDefaul
 var last='';function size(){var zs=document.querySelector('.zst'),z=document.documentElement.classList.contains('zon')&&zs&&zs.offsetHeight>0,h=z?document.documentElement.scrollHeight:document.body.scrollHeight,k=h+'|'+(zs?zs.offsetHeight:0)+'|'+z;if(k===last)return;last=k;P.postMessage({frise:'size',h:h,s:z?zs.offsetHeight:0,z:z},'*')}
 setInterval(size,500);addEventListener('resize',size);addEventListener('load',size);size();
 })();
+</script>
+<script>
+/* 22 décembre : « une option où l'on peut l'ouvrir en plein écran ». Un bouton discret en haut, au milieu ; Échap ou le même bouton
+   referme. En plein écran, la molette et le clavier font voyager dans la frise seule, jusqu'au bout, sans rendre la main à la page */
+(function(){var d=document,de=d.documentElement;if(!de.requestFullscreen||(window.parent!==window&&!d.fullscreenEnabled))return;
+var b=d.createElement('button');b.type='button';b.className='zfsb';
+var L={fr:['Plein écran','Quitter le plein écran'],en:['Full screen','Exit full screen'],it:['Schermo intero','Esci dallo schermo intero'],zh:['全屏','退出全屏']};
+function lg(){var l=(de.lang||'fr').slice(0,2);return L[l]||L.fr}
+function maj(){var on=!!d.fullscreenElement;b.innerHTML='<svg viewBox="0 0 14 14" aria-hidden="true">'+(on?'<path d="M5 1v4H1M9 1v4h4M5 13V9H1M9 13V9h4"/>':'<path d="M1 5V1h4M13 5V1H9M1 9v4h4M13 9v4H9"/>')+'</svg><span>'+lg()[on?1:0]+'</span>';b.setAttribute('aria-pressed',on)}
+var fr0=-1;function frac(){var m=de.scrollHeight-innerHeight;return m>0?scrollY/m:0}
+b.addEventListener('click',function(e){e.stopPropagation();fr0=frac();if(d.fullscreenElement)d.exitFullscreen();else de.requestFullscreen().catch(function(){})});
+d.addEventListener('fullscreenchange',function(){maj();var f=fr0;if(f<0)return;var n=0;(function k(){var m=de.scrollHeight-innerHeight;window.scrollTo(0,Math.round(f*m));if(++n<12)setTimeout(k,60)})()});
+var st=d.createElement('style');st.textContent='.zfsb{position:fixed;z-index:960;top:18px;left:50%;transform:translateX(-50%);display:none;align-items:center;gap:8px;padding:7px 14px 7px 12px;border:0;border-radius:20px;background:rgba(251,248,242,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 0 0 .5px rgba(60,48,36,.18);color:#2A241E;font:500 8.5px/1 Outfit,sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;opacity:.78;transition:opacity .3s,background .3s}.zfsb:hover{opacity:1;background:rgba(251,248,242,.88)}.zfsb svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.3}html.zon .zfsb{display:inline-flex}html:fullscreen,html:fullscreen body{background:#EEE8DC}html::backdrop{background:#EEE8DC}@media (hover:none){.zfsb{display:none!important}}';
+d.head.appendChild(st);maj();d.body.appendChild(b);new MutationObserver(maj).observe(de,{attributes:true,attributeFilter:['lang']})})();
 </script>
 </body>
 </html>
