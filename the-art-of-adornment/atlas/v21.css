@@ -304,3 +304,32 @@ html:is(.v21-fz2,.v21-fz3) .v21-lb{top:56px}
 html:is(.v21-fz2,.v21-fz3) #host .tg > .mp-era.v19 .en{flex-grow:1!important;font-size:15.5px!important}
 html:is(.v21-fz2,.v21-fz3) #host .tg > .mp-era.v19 .en .nm{top:8px}
 html:is(.v21-fz2,.v21-fz3) #host .tg > .mp-era.v19 .yr{font-size:19px!important;margin-top:5px!important}
+
+/* ═══ 22 décembre, 12 h (« propose mieux ») : ?fz=4 l'échelle de la carte (la frise dessinée comme l'échelle graphique d'une carte : cases pleines et vides alternées, années aux jointures)
+   · ?fz=5 la constellation · ?fz=6 le collier (v21.js place les lieux et trace le fil). ═══ */
+html.v21-fz4 #host .tg > .mp-era.v19 .ew::before{display:none!important}
+html.v21-fz4 #host .tg > .mp-era.v19 .en::before{top:29px;height:7px;border:1px solid #6B5E48!important;border-right-width:0!important;box-sizing:border-box}
+html.v21-fz4 #host .tg > .mp-era.v19 .en:last-of-type::before{border-right-width:1px!important}
+html.v21-fz4 #host .tg > .mp-era.v19 .en:nth-of-type(odd)::before{background:#BEA476!important}
+html.v21-fz4 #host .tg > .mp-era.v19 .en::after{top:39px;height:1px}
+html.v21-fz4 .v21-tks{top:38px}
+html.v21-fz4 .v21-t{background:rgba(38,34,30,.42)}
+html.v21-fz4 #host .tg > .mp-era.v19 .yr{margin-top:54px!important}
+html.v21-fz4 .v21-lb{top:86px}
+html.v21-fz4 #host .tg > .mp-era.v19 .ew{height:116px}
+html:is(.v21-fz5,.v21-fz6) #host .tg > .mp-era.v19 .ew::before,html:is(.v21-fz5,.v21-fz6) #host .tg > .mp-era.v19 .en::after{display:none!important}
+html:is(.v21-fz5,.v21-fz6) #host .tg > .mp-era.v19 .en::before{top:24px;height:44px;border-color:rgba(38,34,30,.16)!important}
+html:is(.v21-fz5,.v21-fz6) #host .tg > .mp-era.v19 .en:first-of-type::before{border-left-color:transparent!important}
+html:is(.v21-fz5,.v21-fz6) #host .tg > .mp-era.v19 .en:last-of-type::before{border-right-color:transparent!important}
+html:is(.v21-fz5,.v21-fz6) .v21-tks{top:26px;left:0;right:0;height:40px}
+html:is(.v21-fz5,.v21-fz6) .v21-fl{position:absolute;left:0;top:0;width:100%;height:40px;overflow:visible;pointer-events:none}
+html:is(.v21-fz5,.v21-fz6) .v21-fl polyline{fill:none;stroke:#B48E45;stroke-width:1}
+html.v21-fz5 .v21-fl polyline{stroke-dasharray:1 4;stroke-linecap:round;stroke-opacity:.75}
+html:is(.v21-fz5,.v21-fz6) .v21-t{width:5px;height:5px;border-radius:50%;margin-left:-2.5px;translate:0 -50%;background:#B48E45;transition:scale .25s,background .25s}
+html:is(.v21-fz5,.v21-fz6) .v21-t.hv,html:is(.v21-fz5,.v21-fz6) .v21-t.on{width:5px;height:5px;margin-left:-2.5px;scale:2.3;background:#A12C1C;box-shadow:0 0 0 2px rgba(161,44,28,.16);z-index:2}
+html:is(.v21-fz5,.v21-fz6) #host .tg > .mp-era.v19 .en .nm{top:0}
+html:is(.v21-fz5,.v21-fz6) #host .tg > .mp-era.v19 .yr{margin-top:76px!important}
+html:is(.v21-fz5,.v21-fz6) .v21-lb{top:108px}
+html:is(.v21-fz5,.v21-fz6) #host .tg > .mp-era.v19 .ew{height:138px}
+html.v21-fz5 .v21-fl{display:none}
+html.v21-fz5 #host .tg > .mp-era.v19 .ew::before{display:block!important;top:45px;background:linear-gradient(90deg,rgba(180,142,69,0),rgba(180,142,69,.5) 8%,rgba(180,142,69,.5) 92%,rgba(180,142,69,0))}

@@ -112,6 +112,17 @@
         var u = document.createElement('u'); u.className = 'v21-t'; u.dataset.i = t.dataset.i; u.style.left = Math.max(0, Math.min(100, (L - seg[k][0]) / seg[k][1] * 100)).toFixed(2) + '%'; box[k].appendChild(u);
       });
     }
+    /* 22 décembre, 12 h : « propose mieux ». ?fz=5 la constellation (les lieux, étoiles d'or reliées d'un pointillé, comme le ciel du globe) · ?fz=6 le collier (les lieux, perles sur un fil qui pend d'un bout à l'autre) */
+    if ((V.fz === '5' || V.fz === '6') && !era.__fz) {
+      era.__fz = 1; var NS = 'http://www.w3.org/2000/svg', n = ens.length;
+      [].forEach.call(era.querySelectorAll('.v21-tks'), function (bx, k) {
+        var pts = [], yf = function (l, i) { if (V.fz === '6') { var x = (k + l / 100) / n; return 2 + 34 * 4 * x * (1 - x); } var h = ((+i + 7) * 2654435761 >>> 0) % 1000 / 1000; return 4 + h * 26; };
+        [].slice.call(bx.querySelectorAll('.v21-t')).forEach(function (u) { var l = parseFloat(u.style.left), y = yf(l, u.dataset.i); u.style.top = y.toFixed(1) + 'px'; if (V.fz === '5') { var z = 3 + (((+u.dataset.i + 3) * 40503 >>> 0) % 7) * .55; u.style.width = u.style.height = z.toFixed(1) + 'px'; u.style.marginLeft = (-z / 2).toFixed(1) + 'px'; } pts.push([l, y]); });
+        if (V.fz === '6') { pts = []; for (var q = 0; q <= 24; q++) pts.push([q / 24 * 100, yf(q / 24 * 100)]); } else pts.sort(function (a, b) { return a[0] - b[0]; });
+        var sv = document.createElementNS(NS, 'svg'); sv.setAttribute('viewBox', '0 0 100 40'); sv.setAttribute('preserveAspectRatio', 'none'); sv.setAttribute('class', 'v21-fl');
+        var pl = document.createElementNS(NS, 'polyline'); pl.setAttribute('points', pts.map(function (p) { return p[0].toFixed(2) + ',' + p[1].toFixed(1); }).join(' ')); pl.setAttribute('vector-effect', 'non-scaling-stroke'); sv.appendChild(pl); bx.insertBefore(sv, bx.firstChild);
+      });
+    }
     if (!era.querySelector('.v21-lb')) { var lb = document.createElement('p'); lb.className = 'v21-lb'; lb.innerHTML = '<em></em><b></b>'; era.appendChild(lb); }
     if (!era.__v21f) {
       era.__v21f = 1;
