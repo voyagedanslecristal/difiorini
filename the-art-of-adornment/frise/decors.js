@@ -35,6 +35,11 @@
     /* sans WebGL : un ciel et une terre en dégradé, à la même ligne d'horizon */
     '.zst.zdc6::before{background:linear-gradient(180deg,#D3D9DE 0,#DEE1E0 22%,#E8E6DF 40%,#EFEADF 50%,var(--sol1,#E2D6BE) 56%,var(--sol2,#CDBD9C) 100%)!important}' +
     '.zst.zdc6 .zel{opacity:.45}' +
+    /* l'invitation du bas : encre et halo de lin sur le sol peint ; sur un téléphone, une petite plaque de verre de lin, lisible même devant la roche */
+    'html .zst.zdc6 .zhi{color:#3A322A;text-shadow:0 0 10px rgba(247,243,235,.9),0 0 26px rgba(247,243,235,.7)}' +
+    '@media (max-width:760px){html .zst.zdc6 .zhi{left:28px;right:28px;transform:none;width:fit-content;max-width:330px;margin:0 auto;box-sizing:border-box;padding:11px 20px 12px;border-radius:18px;color:#2A241E;text-shadow:none;text-wrap:balance;line-height:1.34;' +
+    'background:linear-gradient(160deg,rgba(251,248,242,.9),rgba(246,242,234,.8) 50%,rgba(251,248,242,.86));-webkit-backdrop-filter:blur(14px) saturate(1.05);backdrop-filter:blur(14px) saturate(1.05);box-shadow:0 0 0 .5px rgba(60,48,36,.14),0 12px 30px -18px rgba(70,54,36,.45)}}' +
+    '@media (max-width:760px) and (hover:none){html .zst.zdc6 .zhi{max-width:252px}}' +
     /* la plaque de verre du bas reste claire quel que soit le paysage derrière elle */
     '.zst.zdc6 .zdock{background:linear-gradient(160deg,rgba(251,248,242,.86),rgba(246,242,234,.74) 50%,rgba(251,248,242,.82))!important;-webkit-backdrop-filter:blur(16px) saturate(1.05)!important;backdrop-filter:blur(16px) saturate(1.05)!important}' +
     /* les textes du haut, à gauche et à droite, gardent leur encre et un halo de lin : lisibles sur n'importe quelle pièce */
