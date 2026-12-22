@@ -241,3 +241,19 @@ html.cbt4 .vtb .cbt-co h3{font-size:calc(58*var(--u));margin-top:calc(16*var(--u
 /* l'armoire est plus petite dans ?cb=a : son tiroir sort davantage, pour qu'on le voie */
 html.cba .vit .cb-v2 .cb-ti:not(.cb-po).cb-op .cb-fa{transform:translateY(26%) scale(1.18)}
 html.cba .vit .cb-v2 .cb-ti.cb-op::before{height:34%}
+
+/* ═════════ ?cb=p, s · tout se suit : la devinette, puis l'armoire et la vue d'ensemble ═════════ */
+html.cbf .vit .cb-pres{position:relative;height:min(calc(900*var(--u)),100vh);min-height:calc(780*var(--u));margin:calc(-40*var(--u)) 0 calc(64*var(--u));overflow:hidden}
+html.cbf .vit .cb-pres .cb-x{display:none}
+html.cbs .vit .cb-v1{margin-top:calc(70*var(--u))}
+html.cbf.cba .vit .cb-v1 .cb-eq{display:none}
+html.cbf.cba .vit .cb-vd{min-height:calc(74*var(--u))}
+@media (max-width:760px){
+  html.cbf .vit .cb-pres{height:auto;min-height:0;margin:-30px 0 34px}
+  html.cbf .vit .cb-pres .cbd.cbd-su{display:block}
+  html.cbs .vit .cb-v1{margin-top:20px}
+  /* la vue d'ensemble se voit d'un seul regard, l'étagère entière dans la largeur */
+  html.cbf.cbf .vit .cb-v1{overflow:visible;margin-top:26px}
+  html.cbf.cbf .vit .cb-v1 .cb-sc{--cbw:calc(100vw - 14px);--u:.32px;margin:0 auto}
+  html.cbf.cbf .vit .cb-v1 :is(.cb-eq,.cb-lg,.cb-cr){display:none}
+}

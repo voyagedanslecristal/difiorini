@@ -12,8 +12,8 @@
 (function () {
   var m = location.search.match(/[?&]cb=([0-9a-z])/); if (m && m[1] === '0') return;   /* sans paramètre : la version choisie, c */
   var V = m ? m[1] : 'c', H = document.documentElement, D = 'cabinet/';
-  var REU = /[abc]/.test(V);                                                              /* les trois réunis : voir cabinet-essais.js */
-  H.classList.add('cb', 'cb' + V); if (REU) H.classList.add('cb6', 'cbr'); if (REU || V === '4') H.classList.add('cbt4');
+  var REU = /[abcps]/.test(V);                                                              /* les trois réunis : voir cabinet-essais.js */
+  H.classList.add('cb', 'cb' + V); if (REU) H.classList.add('cb6', 'cbr'); if (REU || V === '4') H.classList.add('cbt4'); if (V === 'p') H.classList.add('cba'); if (/[ps]/.test(V)) H.classList.add('cbf');
   var VUES = { '1': ['1'], '2': ['2'], '3': ['2', '1'], b: ['2', '1'], c: ['2', '1'] }[V];                             /* les vues montées ; la première est celle qu'on voit d'abord */
   function q1(s, r) { return (r || document).querySelector(s); }
   function $(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
@@ -163,7 +163,7 @@
     function arrive() { if (!la || el.hidden) return; var r = sc.getBoundingClientRect(), vh = innerHeight; if (r.top < vh * .72 && r.bottom > 0) sc.classList.add('cb-la'); else if (r.top > vh * 1.05) sc.classList.remove('cb-la'); }
     addEventListener('scroll', arrive, { passive: true }); addEventListener('resize', arrive); centre();
     window.CB_SUR = sur; window.CB_LA = function (b) { sc.classList.toggle('cb-la', !!b); };
-    return { el: el, sc: sc, source: function (k) { return q1('.cb-o[data-k="' + k + '"] img', sc); },
+    return { el: el, sc: sc, sur: sur, source: function (k) { return q1('.cb-o[data-k="' + k + '"] img', sc); },
       entrer: function () { la = true; sc.classList.remove('cb-part'); centre(); arrive(); },
       sortir: function () { la = false; sur(''); sc.classList.add('cb-part'); sc.classList.remove('cb-la'); } };
   }
@@ -201,7 +201,7 @@
     sc.addEventListener('mouseenter', function () { pause = true; }); sc.addEventListener('mouseleave', function () { pause = false; });
     suivant(); suivant(); tic();
     window.CB_MONTRER = montrer; window.CB_PAUSE = function (b) { pause = !!b; };
-    return { el: el, sc: sc, tiroir: tiroir, tenir: function (b) { actif = !b; if (!b) tic(); }, source: function (k) { return q1('.cb-co .cb-cu[data-k="' + k + '"] img', sc); },
+    return { el: el, sc: sc, tiroir: tiroir, montrer: montrer, tenir: function (b) { actif = !b; if (!b) tic(); }, source: function (k) { return q1('.cb-co .cb-cu[data-k="' + k + '"] img', sc); },
       /* le cabinet revient de la coulisse, puis les deux curiosités et le cartel reparaissent */
       entrer: function () { actif = true; pause = false; el.classList.remove('cb-loin'); clearTimeout(tv); tv = setTimeout(function () { el.classList.remove('cb-vide'); }, 950); tic(); },
       sortir: function () { actif = false; clearTimeout(tv); el.classList.add('cb-loin', 'cb-vide'); } };
