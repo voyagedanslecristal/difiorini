@@ -1,0 +1,135 @@
+/* The Art of Adornment · Lexique des pierres, « le cabinet des pierres » (22 décembre 2026).
+   La page reprend la salle de lecture de l'encyclopédie (../salle.css) ; ici, le socle de la page et ce qui est propre aux pierres. */
+@font-face{font-family:'Outfit';font-weight:400;font-display:swap;src:url(../../outfit-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'EB Garamond';font-style:normal;font-weight:400;font-display:swap;src:url(../../eb-garamond-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'EB Garamond';font-style:italic;font-weight:400;font-display:swap;src:url(../../eb-garamond-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Libre Caslon Display';font-weight:400;font-display:swap;src:url(../../libre-caslon-display-latin-400-normal.woff2) format('woff2')}
+:root{--pa:#EFE5D3;--ink:#26221E;--dk:#62584E;--h:rgba(38,34,30,.3);--red:#A12C1C;--or:#9C7C46;--cd:'Libre Caslon Display','EB Garamond',serif;--g:'EB Garamond',Georgia,serif;--o:Outfit,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{background:var(--pa);color:var(--ink);font:18px/1.5 var(--g);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.w{max-width:1200px;margin:0 auto;padding:0 28px}
+header.tt{text-align:center;padding:30px 0 0}
+header.tt a.rv{display:inline-block;font:400 clamp(16px,3vw,30px)/1 var(--cd);letter-spacing:.2em;padding-left:.2em;text-transform:uppercase;text-decoration:none}
+nav.sv{display:flex;justify-content:center;gap:28px;margin-top:18px;padding:12px 0 10px;border-top:.5px solid var(--h);border-bottom:1px solid var(--ink)}
+nav.sv a{font:400 11px/1 var(--o);letter-spacing:.22em;text-transform:uppercase;text-decoration:none;color:var(--dk)}
+nav.sv a:hover,nav.sv a.on{color:var(--ink)}
+footer{border-top:0;padding:22px 28px 40px;font:italic 15px/1.4 var(--g);color:var(--dk)}
+
+.sl [hidden]{display:none!important}
+/* la barre : la dureté tient lieu d'alphabet */
+.cb-du{gap:6px;align-items:center}
+.cb-du span{color:var(--tan);margin-right:14px}
+.cb-du button{width:30px}
+/* les facettes */
+.sl-ch button.z{opacity:.35}
+.sl-ch button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--pa)}.sl-ch button[aria-pressed=true] span{color:var(--tan)}
+.sl-th img{width:40px;height:40px;max-width:none;max-height:none;filter:drop-shadow(0 3px 3px var(--omb))}
+.sl-rt i{font-style:normal!important;font-family:var(--cd)!important;font-size:14px!important;margin-left:auto}
+.sl-c{animation:none}.sl-c.in>*{animation:cb-in .5s both}
+@keyframes cb-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* la fiche minéralogique */
+.cb-fm dl{grid-template-columns:164px minmax(0,1fr);gap:0;font-size:17px}
+.cb-fm dt,.cb-fm dd{padding:8px 0 7px;border-top:.5px solid var(--ln)}.cb-fm dt:first-of-type,.cb-fm dd:first-of-type{border-top:0}
+.cb-fm dt{line-height:1.9}
+.cb-dv{font:400 22px/1 var(--cd);margin-right:18px;vertical-align:middle}
+.cb-rl{position:relative;display:inline-block;vertical-align:middle;width:min(100%,250px);height:26px}
+.cb-rl i{position:absolute;top:8px;left:0;right:0;border-top:1px solid var(--ink)}
+.cb-rl s{position:absolute;top:4px;height:9px;border-left:.5px solid var(--ink);text-decoration:none}
+.cb-rl s span{position:absolute;top:11px;left:-8px;width:16px;text-align:center;font:400 8.5px/1 var(--o);color:var(--dk)}
+.cb-rl b{position:absolute;top:3.5px;height:10px;border-radius:6px;background:var(--red);min-width:10px;margin-left:-5px}
+
+/* la visionneuse : la pierre en trois dimensions */
+.cb-vt{flex-wrap:wrap}
+.cb-jo{margin-left:auto}.cb-jo svg{width:8px;height:8px;fill:currentColor}
+.cb-j .cb-jo{color:var(--red)!important;border-color:var(--red)!important}
+.cb-vw{padding:10px 28px 12px}
+.cb-vw .sl-ob{gap:10px}
+.cb-st{position:relative;flex:1 1 0;height:0;min-height:150px;width:100%;max-height:300px;display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.cb-st.tire{cursor:grabbing}
+.cb-st::before{content:"";position:absolute;left:50%;top:50%;width:min(64%,300px);aspect-ratio:1;transform:translate(-50%,-12%) scaleY(.36);border-radius:50%;background:radial-gradient(closest-side,rgba(60,40,14,.42),rgba(60,40,14,.14) 55%,transparent);filter:blur(10px)}
+.cb-st::after{content:"";position:absolute;left:50%;top:50%;width:min(86%,400px);aspect-ratio:1;transform:translate(-46%,-8%) scaleY(.5);border-radius:50%;background:radial-gradient(closest-side,var(--cb-c,transparent),transparent 72%);opacity:.3;mix-blend-mode:multiply;filter:blur(16px);transition:background .6s}
+.cb-cv{position:absolute;inset:0;margin:auto;z-index:1;display:block;height:100%;max-width:100%;aspect-ratio:1;width:auto}
+.cb-n3 .cb-st,.cb-n3 .cb-rg,.cb-n3 .cb-vt,.cb-sans .cb-st,.cb-sans .cb-rg,.cb-sans .cb-vt{visibility:hidden}
+.cb-rg{width:min(100%,330px);flex:0 0 auto}
+.cb-rg input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:18px;background:linear-gradient(var(--red),var(--red)) 0 50%/var(--v,100%) 1.5px no-repeat,linear-gradient(var(--h),var(--h)) 0 50%/100% 1px no-repeat;cursor:pointer;outline:0}
+.cb-rg input::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;border-radius:50%;background:var(--pa);border:1.5px solid var(--red)}
+.cb-rg input::-moz-range-thumb{width:8px;height:8px;border-radius:50%;background:var(--pa);border:1.5px solid var(--red)}
+.cb-rg input:focus-visible::-webkit-slider-thumb{background:var(--red)}
+.cb-rg div{display:flex;justify-content:space-between;font:400 8.5px/1 var(--o);letter-spacing:.2em;text-transform:uppercase;color:var(--dk);margin-top:3px}
+.cb-rg div span:nth-child(2){transform:translateX(18%)}
+.cb-vw .sl-cp{flex:0 0 auto;margin-top:4px}.cb-vw .sl-cp i{font-size:16px}
+/* l'échelle de Mohs */
+.cb-mo{padding-bottom:10px}
+.cb-ms svg{display:block;width:100%;height:auto;overflow:visible}
+.cb-ms .ax{stroke:var(--ink);stroke-width:.8;fill:none}
+.cb-ms .nu{font:400 11px/1 var(--cd);fill:var(--ink);text-anchor:middle}
+.cb-ms .rf{stroke:var(--dk);stroke-width:.5}.cb-ms .rt{font:italic 400 10px/1 var(--g);fill:var(--dk);text-anchor:middle}
+.cb-ms .pt{cursor:pointer}
+.cb-ms .pt circle{fill:var(--pa);stroke:var(--dk);stroke-width:.8;transition:fill .25s,stroke .25s,r .25s}
+.cb-ms .pt .et{stroke:transparent;stroke-width:3.4;stroke-linecap:round;fill:none}
+.cb-ms .pt:hover circle{stroke:var(--ink);fill:var(--tan)}
+.cb-ms .pt.on circle{fill:var(--red);stroke:var(--red);r:4.4px}.cb-ms .pt.on .et{stroke:var(--red)}
+.cb-ms .nm{font:400 13px/1 var(--cd);fill:var(--red);text-anchor:middle}
+
+/* sous 1100 px : la pierre vient dans la notice */
+.cb-mf{display:none!important}
+@media (max-width:1100px){
+  .cb-mf{display:block!important;padding:18px 0 4px}
+  .cb-bl{display:flex;flex-direction:column;align-items:center;gap:10px}
+  .cb-bl .cb-vt{padding:0;justify-content:center}.cb-bl .cb-jo{margin-left:0}
+  .cb-bl .cb-st{flex:0 0 auto;width:min(100%,340px);height:auto;aspect-ratio:1}
+  .cb-bl .cb-cv{position:relative;width:100%;height:auto}
+  .cb-n3 .cb-bl{display:none}
+}
+@media (max-width:760px){
+  .sl-hd{flex-direction:column;align-items:flex-start;padding:30px 20px 18px}.sl-st{gap:20px;flex-wrap:wrap}.sl-st div{text-align:left}.sl-st dt{font-size:26px}
+  .sl-tb{display:none}.cb-fm dl{grid-template-columns:120px minmax(0,1fr)}
+}
+@media print{.cb-mf{display:none!important}}
+@media (prefers-reduced-motion:reduce){.sl-c.in>*{animation:none}}
+
+/* 22 décembre, retour de Laura-Rachel : fond uni, pierres plus délicates, titre et présentation plus soignés */
+.cb .sl-r{background:none}
+.cb-st::before{opacity:.8}.cb-st::after{opacity:.2}
+.cb-vw .sl-ob{justify-content:center}
+.cb-so{font:italic 400 21px/1.3 var(--g);color:var(--dk);margin-top:12px}
+.cb-in{max-width:44ch;font:italic 400 17.5px/1.45 var(--g);color:var(--dk);margin:0 auto 4px 40px;padding-left:22px;border-left:.5px solid var(--h)}
+.cb-pl,.cb-ca{display:none}
+.cb-pl{position:absolute;inset:16px 20px 10px;border:.5px solid var(--h);pointer-events:none;justify-content:space-between;align-items:flex-start;padding:9px 12px;font:400 8.5px/1 var(--o);letter-spacing:.2em;text-transform:uppercase;color:var(--dk)}
+.cb-ca{gap:0;justify-content:center;margin-top:8px;flex:0 0 auto}
+.cb-ca div{padding:0 22px;text-align:center;border-left:.5px solid var(--h)}.cb-ca div:first-child{border-left:0}
+.cb-ca dt{font:400 8.5px/1 var(--o);letter-spacing:.2em;text-transform:uppercase;color:var(--dk)}
+.cb-ca dd{font:400 21px/1 var(--cd);margin-top:7px;white-space:nowrap}
+/* a · la page de titre : le titre centré, en capitales, comme le logo de la revue ; la pierre sur une planche filetée */
+html.cb-pa .sl-hd{display:block;text-align:center;padding:44px 40px 24px}
+html.cb-pa .sl-hd h2{font:400 clamp(34px,4.6vw,66px)/1 var(--cd);letter-spacing:.14em;text-transform:uppercase;margin-top:16px;padding-left:.14em}
+html.cb-pa .sl-hd h2 i{font:italic 400 .62em/1 var(--g);letter-spacing:0;text-transform:none;color:var(--or);margin:0 .12em;position:relative;top:-.06em}
+html.cb-pa .sl-st{justify-content:center;gap:0;margin-top:22px}
+html.cb-pa .sl-st div{display:flex;align-items:baseline;gap:8px;text-align:left;padding:0 20px;border-left:.5px solid var(--h)}html.cb-pa .sl-st div:first-child{border-left:0}
+html.cb-pa .sl-st dt{font-size:19px}html.cb-pa .sl-st dd{margin:0}
+html.cb-pa .cb-pl{display:flex}html.cb-pa .cb-vw{padding:44px 44px 22px}
+/* b · le registre : le titre à gauche, une phrase de présentation, les chiffres de la pierre sous la visionneuse */
+html.cb-pb .sl-hd{align-items:center}
+html.cb-pb .sl-hd h2{font-size:clamp(40px,4.6vw,70px);letter-spacing:-.005em}
+html.cb-pb .sl-st{gap:26px}html.cb-pb .sl-st dt{font-size:26px}
+html.cb-pb .cb-ca{display:flex}html.cb-pb .cb-vw .sl-cp small{display:none}
+/* c · le frontispice : le mot seul, en très grand ; planche filetée et chiffres */
+html.cb-pc .sl-hd h2{font-size:clamp(60px,8vw,124px);line-height:.86}
+html.cb-pc .sl-hd h2 i{font-family:var(--g)}
+html.cb-pc .cb-so{font-size:24px;margin-top:6px}
+html.cb-pc .cb-pl,html.cb-pc .cb-ca{display:flex}html.cb-pc .cb-vw{padding:44px 44px 20px}html.cb-pc .cb-vw .sl-cp small{display:none}
+@media (max-width:1100px){.cb-pl{display:none!important}.cb-in{display:none}.cb-bl .cb-ca{margin-bottom:6px}}
+@media (max-width:760px){html.cb-pa .sl-st div{padding:0 10px}html.cb-pa .sl-hd{padding:30px 16px 18px}}
+html.cb-pb .sl-hd h2{white-space:nowrap}html.cb-pb .sl-st dd{white-space:nowrap}html.cb-pb .cb-in{max-width:38ch;font-size:16.5px}
+html.cb-pc .cb-so{margin-top:26px}
+@media (max-width:1300px){html.cb-pb .cb-in{display:none}}
+/* téléphone : le titre sur une ligne, les chiffres deux à deux, la navigation sans retour à la ligne */
+@media (max-width:760px){
+  header.tt.w{padding-left:12px;padding-right:12px}nav.sv{gap:16px}nav.sv a{font-size:9.5px;letter-spacing:.12em;white-space:nowrap}
+  html.cb-pa .sl-hd h2{font-size:min(7vw,40px);letter-spacing:.08em;padding-left:.08em;white-space:nowrap}
+  .cb-so{font-size:17px;text-wrap:balance}
+  html.cb-pa .sl-st{display:grid;grid-template-columns:auto auto;justify-content:center;gap:9px 0;margin-top:18px}
+  html.cb-pa .sl-st div:nth-child(odd){border-left:0;justify-content:flex-end}html.cb-pa .sl-st dd{white-space:nowrap;font-size:8.5px;letter-spacing:.14em}
+  .cb-fm dl{grid-template-columns:134px minmax(0,1fr)}.cb-fm dt{letter-spacing:.12em}
+}

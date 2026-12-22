@@ -365,7 +365,7 @@
   function grande(e) { return e.classList.contains('pv-rs') || !!e.querySelector(OP_CQ ? ':scope > .op0, :scope > .n-sel' : ':scope > .n-sel'); }
   function estFeuille(e) {
     return grande(e) || e.classList.contains('tf') || e.classList.contains('up-pi') || e.classList.contains('gp-mot') ||
-      e.classList.contains('tg-at') || !!e.querySelector(':scope .phr');
+      !!e.querySelector(':scope .phr');   /* 22 décembre (Laura-Rachel) : pas de feuille derrière l'atlas, « il ne faut pas ce changement de couleur » */
   }
   function calques() {
     var ct = document.querySelector('.pv-ct'); if (!ct || !Z.length) return;
@@ -410,10 +410,10 @@
       else c.els.forEach(function (e) { e.style.transform = a < 1 ? (sx ? 'translateX(' + ((1 - a) * 90 * sx).toFixed(2) + 'px)' : 'translateY(' + ((1 - a) * (c.sec ? 20 : 34)).toFixed(2) + 'px)') : ''; });
       if (sous && !c.sec) {
         var d = top >= H ? 0 : a, K = c.sec ? 0 : Math.min(H * 0.42, (c.h || H) * 0.8, sous.sec ? (sous.h || H) * 0.25 : H);
-        /* celle de dessous ralentit : on la lit à travers la nouvelle feuille, puis elle s'efface doucement */
+        /* celle de dessous ralentit et garde ses couleurs : seule la nouvelle feuille l'éclaircit, là où elle la recouvre */
         sous.els.forEach(function (e) {
           e.style.translate = d > 0 ? '0 ' + (d * K).toFixed(1) + 'px' : '';
-          e.style.opacity = d > 0 ? (1 - 0.74 * Math.pow(d, 1.5)).toFixed(3) : ''; /* 22 décembre : « que l'élément à l'arrière s'estompe progressivement un peu plus » */
+          e.style.opacity = ''; /* 22 décembre : « la partie derrière ne doit pas s'estomper, elle devient plus claire seulement lorsque le calque passe par dessus » */
         });
       }
     });
