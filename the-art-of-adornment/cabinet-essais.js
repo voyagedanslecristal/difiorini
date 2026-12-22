@@ -408,7 +408,7 @@
     function entrer(k) { D6.forEach(function (d, j) { if (d[0] === k) n = j; }); old = null; cv.classList.remove('cbd-pose'); cur = charge(n); cur.t0 = performance.now(); t = tT = 0; lv = lvT = 0; en = 0; pan.x = pan.y = 0; ph = 1; geo(); remplirA(); hauteur(); geo(); el.classList.add('cbd-la'); sale = true; marche(); }
     function sortir() { if (ph < 1) return; var m = cur, k = D6[n][0], r = null; if (ph === 2) { if (t < .98) return; var s = Math.min(RW / m.iw, RH / m.ih); r = { x: RX - m.iw * s / 2, y: RY - m.ih * s / 2, w: m.iw * s, h: m.ih * s }; }
       tenu = true; ph = 0; el.classList.remove('cbd-la'); cv.classList.remove('cbd-pose'); if (r) en = 0; else { old = { m: m, c: cam(m), q: 0 }; en = 0; } sale = true; marche(); R.quitte(k, r); }
-    if (R) { q1('.cb-x', fi).addEventListener('click', function (e) { e.stopPropagation(); sortir(); }); q1('.cbd-rg', cb).addEventListener('click', function (e) { e.stopPropagation(); sortir(); });
+    if (R) { q1('.cb-x', fi).addEventListener('click', function (e) { e.stopPropagation(); sortir(); }); q1('.cbd-rg', cb).addEventListener('click', function (e) { e.stopPropagation(); if (R.montre) R.montre(D6[n][0]); else sortir(); });
       v.addEventListener('keydown', function (e) { if (e.key === 'Escape' && ph > 0) sortir(); }); }
     var tm = 0; function refaire() { clearTimeout(tm); tm = setTimeout(function () { geo(); hauteur(); geo(); arrive(); }, 60); }
     addEventListener('scroll', arrive, { passive: true }); addEventListener('resize', refaire); addEventListener('load', refaire); if (document.fonts && document.fonts.ready) document.fonts.ready.then(refaire);
@@ -423,12 +423,12 @@
   /* ═════════ ?cb=a, b, c · les trois réunis ═════════ */
   var UIR = {
     fr: { a: 'Que croyez-vous|voir ?', b: 'Sauriez-vous|la nommer ?', c: 'De si près,|que voyez-vous ?', ai: 'Promenez la souris pour regarder autour, puis choisissez.', at: 'À vous de choisir.', ch: 'Dites-le-moi', sv: 'Suivante',
-      rga: 'La poser sur l\'étagère', rgb: 'La ranger dans l\'armoire', jo: 'Les reconnaître de tout près',
+      rga: 'La poser sur l\'étagère', rgb: 'La ranger dans l\'armoire', rgf: 'La voir dans l\'armoire',
       g: 'Ouvrez un tiroir', g2: 'Une curiosité vous y attend, vue de si près qu\'il faut la deviner.', d1: 'Une curiosité sur l\'étagère', d: '{n} curiosités sur l\'étagère', d2: 'Chacune vient s\'y poser dès que vous savez ce que c\'est.', d3: 'Cliquez sur l\'une d\'elles pour relire son histoire.', to: 'Tout dévoiler', ra: 'Tout ranger dans l\'armoire',
       nb: ['', 'Une', 'Deux', 'Trois', 'Quatre', 'Cinq', 'Six', 'Sept', 'Huit', 'Neuf', 'Dix', 'Onze', 'Douze', 'Treize', 'Quatorze', 'Quinze', 'Seize', 'Dix-sept'],
       cr: 'Cabinet de Melchior Baumgartner, Augsbourg, vers 1655–1659. Étagère dessinée par Thomas Chippendale, 1753. The Metropolitan Museum of Art, New York.' },
     en: { a: 'What do you think|you see?', b: 'Could you|name it?', c: 'So close,|what do you see?', ai: 'Move the mouse to look around, then choose.', at: 'It is for you to choose.', ch: 'Tell me', sv: 'Next',
-      rga: 'Set it on the shelf', rgb: 'Put it back in the cabinet', jo: 'Recognise them up close',
+      rga: 'Set it on the shelf', rgb: 'Put it back in the cabinet', rgf: 'See it in the cabinet',
       g: 'Open a drawer', g2: 'A curiosity awaits, seen so close that you have to guess.', d1: 'One curiosity on the shelf', d: '{n} curiosities on the shelf', d2: 'Each one settles there once you know what it is.', d3: 'Click one of them to read its story again.', to: 'Reveal them all', ra: 'Put them all away',
       nb: ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen'],
       cr: 'Cabinet by Melchior Baumgartner, Augsburg, ca. 1655–59. Shelf drawn by Thomas Chippendale, 1753. The Metropolitan Museum of Art, New York.' }
@@ -512,6 +512,19 @@
     dire(); window.CR_OUVRIR = function (k) { cab.tiroir(k).click(); }; window.CR_SORTIR = G.sortir; window.CR_TOUT = function () { bt.click(); };
   }
 
+  /* ───── ?cb=v : d'abord la devinette, en grand ; dessous, le cabinet en armoire, avec « Tout voir » qui passe au dessin
+     (« la partie voir de près doit être suivie par l'armoire », « on doit avoir une option "tout voir" qui passe au dessin », 22 décembre 2026) ───── */
+  function alaSuite(B) {
+    var u = uir(B), v = B.v, cab = B.cab, b = {}; partieTableau(B);
+    var pr = document.createElement('div'); pr.className = 'cb-pres'; v.insertBefore(pr, v.firstChild); B.tete = B.mj; Object.keys(B).forEach(function (k) { b[k] = B[k]; }); b.v = b.wr = pr;
+    if (v.parentElement.classList.contains('nv')) v.parentElement.style.zIndex = '20';
+    /* « La voir dans l'armoire » : la page descend, et la curiosité sort de son tiroir (ou s'éclaire sur l'étagère, si c'est le dessin qu'on regarde) */
+    function montre(k) { var d = B.dessin(), e = d ? B.eta.sc : cab.sc, r = e.getBoundingClientRect(); if (B.cur() >= 0) B.fermer();
+      scrollBy({ top: r.height > innerHeight - 80 ? r.top - 60 : r.top + r.height / 2 - innerHeight / 2 - 20, behavior: LENT ? 'auto' : 'smooth' });
+      setTimeout(function () { if (d) { window.CB_SUR(k); setTimeout(function () { window.CB_SUR(''); }, 3600); } else cab.montrer(k); }, LENT ? 0 : 900); }
+    devinez(b, { q: u.c, ai: u.ai, at: u.at, ch: u.ch, sv: u.sv, rg: u.rgf, debut: true, suite: function (n) { return (n + 1) % D6.length; }, trouve: function () {}, montre: montre });
+    window.CR_MONTRE = montre;
+  }
 
-  window.CB_ESSAIS = function (B) { var f = { '4': tableau, '5': suspendus, '6': devinez, a: collection, b: moyeu, c: moyeu }[B.V]; if (f) f(B); };
+  window.CB_ESSAIS = function (B) { var f = { '4': tableau, '5': suspendus, '6': devinez, a: collection, b: moyeu, c: moyeu, v: alaSuite }[B.V]; if (f) f(B); };
 })();
