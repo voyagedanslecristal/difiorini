@@ -333,3 +333,18 @@ html:is(.v21-fz5,.v21-fz6) .v21-lb{top:108px}
 html:is(.v21-fz5,.v21-fz6) #host .tg > .mp-era.v19 .ew{height:138px}
 html.v21-fz5 .v21-fl{display:none}
 html.v21-fz5 #host .tg > .mp-era.v19 .ew::before{display:block!important;top:45px;background:linear-gradient(90deg,rgba(180,142,69,0),rgba(180,142,69,.5) 8%,rgba(180,142,69,.5) 92%,rgba(180,142,69,0))}
+
+/* ═══ 22 décembre, 12 h 47 (Laura-Rachel, depuis son téléphone) : « sur la version mobile tu n'as pas encore mis en ligne les changements ». Téléphone : même titre (écrit par la page), même frise en poussière d'étoiles ;
+   seul le nom de l'époque ouverte s'écrit (les six ne tiennent pas sur 390 px), années plus petites, l'index et les flèches au-dessus du globe et non dessus. ═══ */
+@media (max-width:759px){
+html[class*=v21-tl] #host .tg > .pv-cap{display:none!important}
+html[class*=v21-tl] #host .tg > .mp-era.v19{margin:6px 0 4px!important}
+html[class*=v21-tl] #host .tg > .mp-era.v19 .en .nm{opacity:0;transition:opacity .3s;font-size:18px}
+html[class*=v21-tl] #host .tg > .mp-era.v19 .en[aria-pressed="true"] .nm,html[class*=v21-tl] #host .tg > .mp-era.v19:not(:has(.en[aria-pressed="true"])) .en:has(.v21-t.on) .nm{opacity:1;color:#26221E}
+html[class*=v21-tl] #host .tg > .mp-era.v19:not(:has(.en[aria-pressed="true"])) .en:has(.v21-t.on){flex-grow:2.3}
+html[class*=v21-tl] #host .tg > .mp-era.v19 .en .v21-rg{display:none}
+html[class*=v21-tl] #host .tg > .mp-era.v19 .yr{font-size:15px!important;margin-top:80px!important}
+html[class*=v21-tl] .v21-lb{top:104px}
+html[class*=v21-tl] #host .tg > .mp-era.v19 .ew{height:150px}
+html[class*=v21-tl] #host .tg > .tg-h{margin-top:34px!important}
+}
