@@ -94,12 +94,13 @@ function comets(c,g,T){var dt=Math.min(.05,Math.max(0,T-lastT));lastT=T;
   c.fillStyle='rgba('+GOLD2+','+env.toFixed(3)+')';c.beginPath();c.arc(P[0][0],P[0][1],2.2,0,TAU);c.fill();c.fillStyle='rgba('+GOLD+','+(env*.17).toFixed(3)+')';c.beginPath();c.arc(P[0][0],P[0][1],7.5,0,TAU);c.fill()}}
 
 /* ——— voie lactée : poussière fine ——— */
+/* 22 décembre (Laura-Rachel) : « la galaxie bleue ne doit pas dépasser » : elle reste autour du globe ; étoiles et comètes, elles, sortent du cadre */
 var MWF={n:150000,r0:.22,r1:.6,a0:.2,a1:.62,sig:[5,26],gold:.025,big:.0011,rift:.72};
-function axis(g){var an=-.44,ca=Math.cos(an),sa=Math.sin(an);return {ca:ca,sa:sa,Lr:Math.min((g.W-g.cx+g.ex)*.98/ca,(g.cy+g.ey)*.98/Math.abs(sa)),Ll:Math.min((g.cx+g.ex)*.98/ca,(g.H-g.cy+g.ey)*.98/Math.abs(sa))}}
+function axis(g){var an=-.44,ca=Math.cos(an),sa=Math.sin(an);return {ca:ca,sa:sa,Lr:Math.min((g.W-g.cx)*.98/ca,g.cy*.98/Math.abs(sa)),Ll:Math.min(g.cx*.98/ca,(g.H-g.cy)*.98/Math.abs(sa))}}
 function band(c,g,P){seed=7;var A=axis(g),k=g.sm?.62:1;
  function pos(t,o){var L=t>0?A.Lr:A.Ll,s=t*L;return [g.cx+A.ca*s-A.sa*o,g.cy+A.sa*s+A.ca*o]}
  function len(t){return t*(t>0?A.Lr:A.Ll)}
- for(var i=0,N=P.n*(g.ex?1.35:1);i<N;i++){var t=rnd()*2-1,at_=Math.abs(t),env=1-Math.pow(at_,2.3),u1=rnd(),o=gs4()*3.4,u2=rnd(),u3=rnd(),u4=rnd(),u5=rnd(),u6=rnd();if(u1>env)continue;
+ for(var i=0;i<P.n;i++){var t=rnd()*2-1,at_=Math.abs(t),env=1-Math.pow(at_,2.3),u1=rnd(),o=gs4()*3.4,u2=rnd(),u3=rnd(),u4=rnd(),u5=rnd(),u6=rnd();if(u1>env)continue;
   var sg=(P.sig[0]+(P.sig[1]-P.sig[0])*(1-Math.pow(at_,1.5)))*k;o*=sg;var s=len(t),cl=fbm(s/85+11.3,o/34+4.1),dens=sm(.26,.6,cl);
   if(P.rift){var lane=o-(8*Math.sin(s/64)+4*Math.sin(s/23+1.7))*k,lw=.2*sg+2;dens*=1-P.rift*Math.exp(-lane*lane/(2*lw*lw))}
   if(u2>dens)continue;var p=pos(t,o),gold=u3<P.gold,big=u4<P.big,al=(big?.9:P.a0+u5*(P.a1-P.a0))*(.55+.45*cl)*(.55+.45*env),col=gold?GOLD2:BLUES[Math.floor(Math.pow(u6,1.5)*4)],r=big?.85+u5*.5:P.r0+u6*(P.r1-P.r0);if(gold&&!big){al=Math.min(.95,al*1.35);r*=1.2}
