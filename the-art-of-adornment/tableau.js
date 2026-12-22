@@ -66,7 +66,8 @@
 
   function monte(v, B) {
     var T = window.CT_DATA.T, POSE = window.CT_DATA.POSE, L = B.L, u = UI[L], calme = matchMedia('(prefers-reduced-motion: reduce)').matches, $ = B.$, q1 = B.q1, esc = B.esc;
-    var defile = V !== '2', lin = V === '1', LI = defile ? ETAPES.map(function (k) { return T.filter(function (t) { return t[0] === k; })[0]; }) : T, N = LI.length;
+    /* en ligne (ec=8), le défilement reste libre : la partie tient dans un écran et l'on n'entre dans le tableau qu'en cliquant */
+    var defile = V !== '2' && EC !== 8, lin = V === '1', LI = defile || EC === 8 ? ETAPES.map(function (k) { return T.filter(function (t) { return t[0] === k; })[0]; }) : T, N = LI.length;
     function tx(t) { return t[7][L].map(function (s) { s = B.ty(s); return L === 'fr' ? B.nb(s) : s; }); }
     v.className = 'bk vtb tbv'; v.setAttribute('aria-label', u.l);
     /* un long titre se coupe en deux lignes, près du milieu */
@@ -78,7 +79,7 @@
       '<div class="tb-an" aria-hidden="true"><span></span></div>' +
       LI.map(function (t, i) { var x = tx(t), po = POSE[t[0]] || ['gm', .668, .5]; return '<div class="cb-fi tb-fi tb-' + po[0].charAt(0) + ' tb-' + po[0].charAt(1) + '" data-i="' + i + '"' + (defile ? '' : ' role="dialog" aria-label="' + esc(x[0]) + '"') + '><div class="cb-fe"></div>' + (defile ? '' : '<button type="button" class="cb-x" aria-label="' + esc(u.x) + '"></button>') +
         '<div class="cb-tx"><p class="cb-no">' + esc(u.n.replace('{i}', i + 1).replace('{n}', N)) + '</p><h3>' + (EC === 3 ? deux(x[0]).map(esc).join('<br>') : esc(x[0])) + '</h3><p class="cb-ac">' + esc(x[1]) + '</p><p class="cb-ex">' + esc(x[2]) + '</p>' + (defile ? '' : '<p class="cb-nv"><button type="button" class="cb-pr">' + esc(u.p) + '</button><button type="button" class="cb-su">' + esc(u.s) + '</button></p>') + '</div></div>'; }).join('') +
-      (defile ? '<button type="button" class="tb-pa">' + esc(u.z) + '</button>' : '') + '<p class="tb-cr">' + esc(u.c) + '</p></div>';
+      '<button type="button" class="tb-pa">' + esc(defile ? u.z : u.x) + '</button>' + '<p class="tb-cr">' + esc(u.c) + '</p></div>';
     if (v.parentElement.classList.contains('nv')) v.parentElement.style.zIndex = '20';
     var pin = q1('.tb-pin', v), cv = q1('.tb-cv', v), fis = $('.tb-fi', v), an = q1('.tb-an', v);
     var g = cv.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false }); if (!g) return false;
@@ -97,7 +98,7 @@
     function borne(c) { var w = W * c.s / 2, h = Hh * c.s / 2; c.x = w * 2 > PW ? PW / 2 : Math.max(w + 24, Math.min(PW - w - 24, c.x)); c.y = h * 2 > PH ? PH / 2 : Math.max(h + 6, Math.min(PH - h - 24, c.y)); return c; }
     function plein() { var s = Math.min(PW / W, PH / Hh) * .985; return borne({ x: PW / 2, y: 0, s: s, f: .5, t: 1, l: 0 }); }
     function pageLin() { var w = Math.min(W * .86, 740 * unite), s = PW / w; return { x: PW / 2, y: (Hh / 2 - (tel ? 150 : 372 * unite)) * s, s: s, f: .5, t: 0, l: 1 }; }
-    function depart() { return lin ? pageLin() : plein(); }
+    function depart() { var c = lin ? pageLin() : plein(); c.r = 1; return c; }
     function but(i) { var t = LI[i], po = POSE[t[0]] || ['gm', .668, .5], s = (tel ? t[5] * .62 : t[5]) / W, fx = tel ? .5 : po[1], fy = tel ? .27 : po[2];
       if (!tel && W / Hh > 1.55) s = Math.min(PW / W, s * 1.12);
       if (EC === 3 && !tel) fy -= .13; if (EC === 2 && !tel) fx = Math.max(fx, .7); if (EC === 1 && !tel && t[0] === 'corail') fy = .3; var c = borne({ x: t[1] + (.5 - fx) * W * s, y: t[2] + (.5 - fy) * Hh * s, s: s, f: LOIN[t[0]], t: 0, l: 0 }); return c; }
@@ -172,7 +173,7 @@
     function pas(now) { raf = 0; if (window.TB_T != null) { if (window.TB_T === t0 && !sale) { raf = requestAnimationFrame(pas); return; } now = window.TB_T; } var dt = Math.min(window.TB_T != null ? .2 : .05, Math.max(.0001, (now - t0) / 1000)); t0 = now; temps += dt; var bouge = false;
       if (la && la2 < 1) { la2 = Math.min(1, la2 + dt / 1.4); bouge = true; }
       if (defile) { var d = prog - lis; if (lis < 0) lis = prog; else if (Math.abs(d) > .0004) { lis += d * (calme ? 1 : 1 - Math.exp(-dt * 6.5)); bouge = true; } var s = scene(lis); cam = s.c; feuille(s.i); v.classList.toggle('tb-dep', lis > .1); }
-      else if (vol) { vol.q = Math.min(1, vol.q + dt / vol.d); cam = entre(vol.a, vol.b, vol.q); bouge = true; if (vol.q > .74) feuille(cur); if (vol.q >= 1) vol = null; }
+      else if (vol) { vol.q = Math.min(1, vol.q + dt / vol.d); cam = entre(vol.a, vol.b, vol.q); var e3 = ee(vol.q), ra = vol.a.r == null ? .1 : vol.a.r, rb = vol.b.r == null ? .1 : vol.b.r; cam.r = Math.max(ra + (rb - ra) * e3, .75 * Math.sin(Math.PI * vol.q)); bouge = true; if (vol.q > .74) feuille(cur); if (vol.q >= 1) vol = null; }
       if (glisse(dt)) bouge = true;
       /* on se penche avec la souris ; sans elle, le regard flotte */
       var cx = calme ? 0 : -souris.x, cy = calme ? 0 : -souris.y; if (!sur && !calme) { cx = Math.sin(temps / 2.6) * .42; cy = Math.cos(temps / 3.4) * .3; }
@@ -181,10 +182,10 @@
     var sur = false; function marche() { if (!raf && (vu || calme)) { if (window.TB_T == null) t0 = performance.now(); raf = requestAnimationFrame(pas); } }
 
     /* ───── au clic : treize étapes ───── */
-    function aller(i) { var a = cam, b = i < 0 ? depart() : but(i), d = Math.hypot(a.x - b.x, a.y - b.y) / (W * a.s) + Math.abs(Math.log(a.s / b.s)); cur = i; feuille(-1); an.classList.remove('on'); v.classList.toggle('tb-dep', i >= 0); vol = { a: { x: a.x, y: a.y, s: a.s, f: a.f, t: a.t, l: a.l }, b: b, q: 0, d: calme ? .01 : Math.min(3, 1.5 + d * .75) };
+    function aller(i) { var a = cam, b = i < 0 ? depart() : but(i), d = Math.hypot(a.x - b.x, a.y - b.y) / (W * a.s) + Math.abs(Math.log(a.s / b.s)); cur = i; feuille(-1); an.classList.remove('on'); v.classList.toggle('tb-dep', i >= 0); vol = { a: { x: a.x, y: a.y, s: a.s, f: a.f, t: a.t, l: a.l, r: a.r }, b: b, q: 0, d: calme ? .01 : Math.min(3, 1.5 + d * .75) };
       charge2(); var r = v.getBoundingClientRect(); if (i >= 0 && Math.abs(r.top - haut()) > 3) scrollBy({ top: r.top - haut(), behavior: calme ? 'auto' : 'smooth' }); marche(); }
     function sous(e) { var r = cv.getBoundingClientRect(), x = cam.x + ((e.clientX - r.left) / k - W / 2) * cam.s, y = cam.y + ((e.clientY - r.top) / k - Hh / 2) * cam.s, m = -1, dm = 1.5; LI.forEach(function (t, i) { var a = (x - t[1]) / t[3], b = (y - t[2]) / t[4], d = a * a + b * b; if (d < dm) { dm = d; m = i; } }); return m; }
-    if (defile) q1('.tb-pa', v).addEventListener('click', function () { scrollBy({ top: v.getBoundingClientRect().bottom - haut(), behavior: 'auto' }); });
+    q1('.tb-pa', v).addEventListener('click', function () { if (defile) scrollBy({ top: v.getBoundingClientRect().bottom - haut(), behavior: 'auto' }); else aller(-1); });
     if (!defile) {
       q1('.tb-en', v).addEventListener('click', function (e) { e.stopPropagation(); aller(0); });
       cv.addEventListener('click', function (e) { var i = sous(e); if (i >= 0 && i !== cur) aller(i); else if (cur >= 0) aller(-1); });
@@ -200,9 +201,9 @@
     function geo() { k = v.getBoundingClientRect().width / v.offsetWidth || 1; tel = innerWidth < 760; var h = (innerHeight - haut()) / k; pin.style.height = h + 'px'; pin.style.top = haut() / k + 'px'; W = pin.clientWidth; Hh = h; unite = tel ? W / 700 : W / 1626 * (W / Hh > 1.55 ? .86 : 1); v.style.setProperty('--tu', unite + 'px');
       dpr = Math.min(tel ? 1.6 : 1.5, (devicePixelRatio || 1) * k); if (window.TB_DPR) dpr = window.TB_DPR; cv.width = Math.round(W * dpr); cv.height = Math.round(Hh * dpr);
       if (defile) v.style.height = Hh + total() * hautDe() + 'px'; if (cur < 0) { cam = depart(); vol = null; } else { cam = but(cur); vol = null; } titres(); feuillets(); pages(); lis = -1; sale = true; voir(); }
-    function voir() { var r = v.getBoundingClientRect(), vh = innerHeight; vu = r.bottom > -40 && r.top < vh + 40;
+    function voir() { var r = v.getBoundingClientRect(), vh = innerHeight; vu = r.bottom > -40 && r.top < vh + 40; if (!defile && !vu && cur >= 0) { cur = -1; vol = null; feuille(-1); cam = depart(); v.classList.remove('tb-dep'); sale = true; }   /* quand on est passé à la suite, le tableau se referme */
       if (!p0 && r.top < vh * 2.6) { p0 = true; charge('D', 'profondeur'); charge('G', 'fond'); charge('H', 'fond-profondeur'); if ((EC === 1 || EC === 2 || EC === 8) && !tel) charge('M', 'devant'); if (EC === 7 && !tel) charge('T', 'trait'); charge('P', 'tableau-m', function () { charge('P', 'tableau-g'); }); }
-      if (r.top < vh * .55 && r.bottom > 0) { if (!la) { la = true; v.classList.add('tb-la'); } if (defile) charge2(); }
+      if (r.top < vh * .55 && r.bottom > 0) { if (!la) { la = true; v.classList.add('tb-la'); } if (defile || EC === 8) charge2(); }
       if (defile) lireDefil(); marche(); }
     var p0 = false, tm = 0; addEventListener('scroll', voir, { passive: true }); addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(geo, 80); });
     geo(); (document.fonts && document.fonts.load ? document.fonts.load('400 100px "Libre Caslon Display"') : Promise.resolve()).then(geo);
