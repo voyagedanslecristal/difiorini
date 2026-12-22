@@ -4,9 +4,16 @@
    3 l'onde : une ondulation très douce, qui se calme sous Rembrandt
    4 les berceaux : la ligne se creuse sous la couronne et sous la montre, droite sous le tableau
    5 le trait d'or : un fil d'or effilé qui se trace depuis le centre quand on arrive
-   6 l'horizon : plus de trait net ; une lueur fine, fondue aux bouts, et l'ombre des œuvres posées dessus */
+   6 l'horizon : plus de trait net ; une lueur fine, fondue aux bouts, et l'ombre des œuvres posées dessus
+   Deuxième série (« bof », 22 décembre) :
+   7 derrière les œuvres : la couronne et la montre descendent un peu sur la ligne, qui passe derrière elles
+   8 la micro-écriture : de loin un filet, de près une ligne de capitales minuscules, comme sur un billet ou un poinçon
+   9 le guilloché : une bande très fine de courbes entrelacées, le décor des cadrans de montre
+   a le reflet : la ligne devient le bord d'une vitrine de verre, les œuvres s'y reflètent
+   b les trois filets : un filet par article, chacun à la longueur de son titre
+   c au survol : la ligne répond à l'article qu'on survole, son tronçon passe à l'or et s'épaissit */
 (function () {
-  var m = /[?&]ol=([1-6])/.exec(location.search); if (!m) return;
+  var m = /[?&]ol=([1-9a-c])/.exec(location.search); if (!m) return;
   var V = m[1], NS = 'http://www.w3.org/2000/svg', de = document.documentElement; de.classList.add('ol', 'ol-' + V);
   var sc, svg, H = 80, Y = 40, raf = 0, p5 = 0;
   function f(n) { return Math.round(n * 10) / 10; }
@@ -51,8 +58,33 @@
         [C, R, M].map(function (b) { return '<ellipse cx="' + f(b[2]) + '" cy="' + (Y + 1) + '" rx="' + f(b[3] * .62) + '" ry="7" fill="url(#ol-o)"/>'; }).join('') +
         '<rect x="0" y="' + (Y - .5) + '" width="' + W + '" height="1" fill="url(#ol-h)"/>';
     }
+
+    if (V === '7') { o = '<path d="M0 ' + Y + 'L' + W + ' ' + Y + '" stroke="#26221E" stroke-width="1"/>'; }
+    if (V === '8') {
+      var lg = (document.documentElement.lang || 'en').slice(0, 2), mot = { fr: 'OPINION · L’OR NE MEURT JAMAIS · S’OFFRIR UN BIJOU · LA NAISSANCE D’UNE ICÔNE · ', it: 'OPINIONE · ', zh: 'OPINION · ' }[lg] || 'OPINION · GOLD NEVER DIES · BUYING A JEWEL FOR ONESELF · THE BIRTH OF AN ICON · ', t8 = '';
+      for (var r8 = 0; r8 < 14; r8++) t8 += mot;
+      o = '<defs><clipPath id="ol-c"><rect x="0" y="0" width="' + W + '" height="' + H + '"/></clipPath></defs><text clip-path="url(#ol-c)" x="0" y="' + (Y + 2.2) + '" font-family="Outfit,sans-serif" font-size="6.2" letter-spacing="1.6" fill="#26221E" textLength="' + (W * 3) + '">' + t8 + '</text>';
+    }
+    if (V === '9') {
+      var g9 = '', n9 = 400;
+      for (var k9 = 0; k9 < 5; k9++) { var d9 = ''; for (var i9 = 0; i9 <= n9; i9++) { var x9 = W * i9 / n9; d9 += (i9 ? 'L' : 'M') + f(x9) + ' ' + f(Y + Math.sin(x9 / 9 + k9 * 1.26) * 3.2); } g9 += '<path d="' + d9 + '" fill="none" stroke="#A9864C" stroke-width=".55" opacity=".9"/>'; }
+      o = '<path d="M0 ' + (Y - 4.5) + 'L' + W + ' ' + (Y - 4.5) + 'M0 ' + (Y + 4.5) + 'L' + W + ' ' + (Y + 4.5) + '" stroke="#26221E" stroke-width=".6"/>' + g9;
+    }
+    if (V === 'a') { o = '<defs><linearGradient id="ol-v" gradientUnits="userSpaceOnUse" x1="0" x2="' + W + '" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M0 ' + Y + 'L' + W + ' ' + Y + '" stroke="#26221E" stroke-width=".8" opacity=".7"/><path d="M0 ' + (Y + 1.2) + 'L' + W + ' ' + (Y + 1.2) + '" stroke="url(#ol-v)" stroke-width="1"/>'; reflets(); }
+    if (V === 'b' || V === 'c') {
+      var tx = [].slice.call(document.querySelectorAll('.op0 .n-tx')), r0 = sc.getBoundingClientRect(), sg = '';
+      tx.forEach(function (b, i) { var t = b.querySelector('.t') || b, q = t.getBoundingClientRect(), c = (q.left + q.right) / 2 - r0.left, w = V === 'b' ? q.width + 40 : b.getBoundingClientRect().width - 30;
+        sg += '<path class="ol-s" data-k="' + b.dataset.k + '" d="M' + f(c - w / 2) + ' ' + Y + 'L' + f(c + w / 2) + ' ' + Y + '"/>'; });
+      o = '<g class="ol-g">' + sg + '</g>';
+      if (V === 'c' && !svg.dataset.ev) { svg.dataset.ev = 1; tx.forEach(function (b) { var on = function (v) { return function () { svg.querySelectorAll('.ol-s').forEach(function (p) { p.classList.toggle('on', v && p.dataset.k === b.dataset.k); }); svg.classList.toggle('sv', v); }; }; b.addEventListener('mouseenter', on(true)); b.addEventListener('mouseleave', on(false)); b.addEventListener('focus', on(true)); b.addEventListener('blur', on(false)); }); }
+    }
     if (svg.dataset.k !== o) { svg.dataset.k = o; svg.innerHTML = o; }
     return true;
+  }
+  /* a · les reflets : une copie retournée de chaque œuvre ronde sous le bord de la vitrine, qui s'efface vite */
+  function reflets() {
+    ['.o-couronne', '.o-montre'].forEach(function (q) { var im = sc.querySelector(q); if (!im) return; var rf = sc.querySelector('.ol-rf' + q.slice(2)); if (!rf) { rf = im.cloneNode(); rf.className = 'ol-rf ol-rf' + q.slice(2); rf.removeAttribute('alt'); rf.setAttribute('aria-hidden', 'true'); sc.appendChild(rf); }
+      var a = im.getBoundingClientRect(), r = sc.getBoundingClientRect(); rf.style.left = (a.left - r.left) + 'px'; rf.style.width = a.width + 'px'; rf.style.top = (r.height + (r.bottom - a.bottom) + 1) + 'px'; rf.style.height = a.height + 'px'; });
   }
   function trait() { raf = 0; if (V !== '5' || !sc) return; var t = svg && svg.querySelector('.ol-t'); if (!t) return;
     var r = sc.getBoundingClientRect(), p = Math.max(0, Math.min(1, (innerHeight * .95 - r.bottom) / (innerHeight * .4))); p = p * p * (3 - 2 * p);

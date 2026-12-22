@@ -3,3 +3,13 @@ html.ol .nv .op0 .sc.sc{border-bottom-color:transparent!important}
 .nv .op0 .sc .ol-svg{position:absolute;left:0;bottom:-41px;z-index:4;pointer-events:none;overflow:visible}
 /* 5 · le trait d'or part du centre ; sans défilement il est entier */
 html.ol-5 .ol-t{stroke-dasharray:.5 .5;stroke-dashoffset:0}
+/* 7 · derrière les œuvres : la couronne et la montre descendent sur la ligne, qui passe derrière */
+html.ol-7 .nv .op0 .sc .ol-svg{z-index:1}
+html.ol-7 .nv.nv .op0 .sc .o-couronne,html.ol-7 .nv.nv .op0 .sc .o-montre{bottom:-14px!important;top:auto!important;z-index:5}
+/* a · le reflet : la copie retournée, voilée, qui s'efface en quelques millimètres */
+html .nv.nv.nv .op0 .sc img.ol-rf.ol-rf{position:absolute;margin:0!important;transform:scaleY(-1)!important;opacity:.32!important;visibility:visible!important;translate:none!important;scale:1!important;animation:none!important;pointer-events:none;z-index:1;filter:blur(.6px);
+  -webkit-mask-image:linear-gradient(to top,#000 0,rgba(0,0,0,.5) 20%,transparent 50%);mask-image:linear-gradient(to top,#000 0,rgba(0,0,0,.5) 20%,transparent 50%)}
+/* b, c · les filets de chaque article */
+.ol-s{stroke:#26221E;stroke-width:1;fill:none;transition:stroke .5s,stroke-width .5s,opacity .5s}
+html.ol-c .ol-svg.sv .ol-s{opacity:.3}
+html.ol-c .ol-svg .ol-s.on{stroke:#A9864C;stroke-width:2.2;opacity:1}
