@@ -1799,7 +1799,7 @@ body[data-xe=satin] .col[aria-pressed] .bk .rs li{padding-top:7px!important;padd
 <!-- Publication (21 décembre 2026) : cette page est affichée dans difiorini.com/research, sous la vraie barre de menu du site
      (la même que sur Writing). Ouverte seule, elle renvoie vers /research. Les panneaux d'essais restent cachés (?essais=1 pour les revoir). -->
 <script>(function(){var q=location.search,H=document.documentElement;if(window.top===window&&!/[?&]seule=1/.test(q)){location.replace('/research'+(/[?&]essais=1/.test(q)?'?essais=1':''));return}
-if(/[?&]essais=1/.test(q))H.classList.add('essais');if(!/[?&]objets=4/.test(q))H.classList.add('sept7');H.classList.add('emb');var m=q.match(/[?&]ac=([1-4])/);if(m){H.setAttribute('data-ac',m[1]);if(m[1]>2){H.setAttribute('data-td','2');H.setAttribute('data-tc','bistre')}}m=q.match(/[?&]tc=([a-z]+)/);if(m)H.setAttribute('data-tc',m[1]);m=q.match(/[?&]td=([1-3])/);if(m)H.setAttribute('data-td',m[1]);})();</script>
+if(/[?&]essais=1/.test(q))H.classList.add('essais');if(!/[?&]objets=4/.test(q))H.classList.add('sept7');H.classList.add('emb');var m=q.match(/[?&]ac=([1-7])/);if(m){H.setAttribute('data-ac',m[1]);if(m[1]>2){H.setAttribute('data-td','2');H.setAttribute('data-tc',m[1]==='7'?'ocre':'bistre')}}m=q.match(/[?&]tc=([a-z]+)/);if(m)H.setAttribute('data-tc',m[1]);m=q.match(/[?&]td=([1-3])/);if(m)H.setAttribute('data-td',m[1]);})();</script>
 <style>
 html:not(.essais) #vb,html:not(.essais) #vr,html:not(.essais) #ex{display:none!important}
 html.sept7 .hero .tw8,html.sept7 .hero .cg8,html.sept7 .hero .fig,html.sept7 .hero .xo,html.sept7 .hero .rf,html.sept7 .hero .rfo,html.sept7 .hero .au8,html.sept7 .hero .dc8:not(.s7d),html.sept7 .hero .lzw,html.sept7 .hero .dlb,html.sept7 .hero .hd{display:none!important}
@@ -1865,11 +1865,26 @@ html[data-td]:is([data-ac="3"],[data-ac="4"]) body[data-hy=aff] .hero .hl .f{rig
 html[data-ac="3"][data-td] body[data-hy=aff] .hero .hl .b .lw{position:relative;left:calc(var(--x0) + 350.9*var(--u) - (100cqw - var(--qr) - 2.1233*var(--fs)))}
 /* 4 : « sur l’ » s'arrête avant le triton (511 : son bord droit, en unités des bijoux) */
 html[data-ac="4"][data-td] body[data-hy=aff] .hero .hl .b .s7q{margin-right:calc(100cqw - var(--qr) - var(--aw) - var(--x0) - 511*var(--u))}
+/* 5, 6, 7 : la version 4 poussée vers l'affiche de référence : lettres plus grandes et serrées, qui entrent franchement
+   dans les bijoux (oudjat sur trois lettres, bulla sur « p » et « mes »). 5 : EB Garamond ; 6 : Playfair Display, plus contrasté ;
+   7 : le même en ocre. --q1 … --q6 : lignes de base ; --qls : serrage ; --qcx : « de la » sur le camée. */
+html[data-ac="5"]{--fu:106;--fc:14.52cqw;--awe:.9062;--qls:-.035em;--q1:180;--q2:262;--q3:409.06;--q4:434;--qbr:0;--q5:538;--q6:674;--qcx:84}
+html:is([data-ac="6"],[data-ac="7"]){--fu:92;--fc:12.61cqw;--kb:.9155;--awe:1.162;--qls:-.045em;--q1:180;--q2:257;--q3:409.06;--q4:438;--qbr:3.5;--q5:538;--q6:674;--qcx:86}
+html[data-td]:is([data-ac="5"],[data-ac="6"],[data-ac="7"]) body[data-hy=aff] .hero .hl{--ql:max(calc(24.8*var(--u)),calc(var(--x0) + 47.2*var(--u)));--qr:max(calc(10*var(--u)),calc(100cqw - var(--x0) - 729.3*var(--u)));letter-spacing:var(--qls)}
+html[data-td]:is([data-ac="6"],[data-ac="7"]) body[data-hy=aff] .hero .hl{font-family:'Playfair Display','EB Garamond',Georgia,serif!important}
+html[data-td]:is([data-ac="5"],[data-ac="6"],[data-ac="7"]) body[data-hy=aff] .hero .hl .a{left:var(--ql)!important;top:calc(var(--y0) + var(--q1)*var(--u) - var(--fs)*var(--kb))!important}
+html[data-td]:is([data-ac="5"],[data-ac="6"],[data-ac="7"]) body[data-hy=aff] .hero .hl .b{right:calc(var(--qr) - var(--qbr)*var(--u))!important;top:calc(var(--y0) + var(--q2)*var(--u) - var(--fs)*var(--kb))!important}
+html[data-td]:is([data-ac="5"],[data-ac="6"],[data-ac="7"]) body[data-hy=aff] .hero .hl .b .s7q{margin-right:calc(100cqw - var(--qr) + var(--qbr)*var(--u) - var(--aw) - var(--x0) - var(--xs)*var(--u))}
+html[data-td]:is([data-ac="5"],[data-ac="6"],[data-ac="7"]) body[data-hy=aff] .hero .hl .c{left:calc(var(--x0) + var(--qcx)*var(--u))!important;top:calc(var(--y0) + var(--q3)*var(--u) - var(--fs)*var(--kb))!important}
+html[data-td]:is([data-ac="5"],[data-ac="6"],[data-ac="7"]) body[data-hy=aff] .hero .hl .d{right:var(--qr)!important;top:calc(var(--y0) + var(--q4)*var(--u) - var(--fs)*var(--kb))!important}
+html[data-td]:is([data-ac="5"],[data-ac="6"],[data-ac="7"]) body[data-hy=aff] .hero .hl .e{left:var(--ql)!important;top:calc(var(--y0) + var(--q5)*var(--u) - var(--fs)*var(--kb))!important}
+html[data-td]:is([data-ac="5"],[data-ac="6"],[data-ac="7"]) body[data-hy=aff] .hero .hl .f{right:var(--qr)!important;top:calc(var(--y0) + var(--q6)*var(--u) - var(--fs)*var(--kb)*1.06)!important}
 }
 /* encres du titre */
 html[data-tc] body:not(#_) .hero .hl:not(.hk):not(.hg):not(.hgo) :is(span,span *){color:var(--tc)!important}
 html[data-tc="noir"]{--tc:#1C1916}
 html[data-tc="bistre"]{--tc:#3A2A1F}
+html[data-tc="ocre"]{--tc:#86713F}
 html[data-tc="nuit"]{--tc:#14213F}
 html[data-tc="lapis"]{--tc:#233F8C}
 html[data-tc="grenat"]{--tc:#5C1D24}
