@@ -1,0 +1,545 @@
+{
+"agalma": {
+"t": "Fer de hache votif",
+"c": "",
+"d": "XVIIᵉ–XVIᵉ siècle av. J.-C.",
+"m": "Or",
+"x": "3,2 × 0,3 × 4,5 cm ; 2,3 × 0,2 × 1,8 cm",
+"cr": "Fonds Rogers, 1944",
+"dp": "Art grec et romain",
+"y": [
+-1700,
+-1500
+],
+"L": null
+},
+"amulette": {
+"t": "Amulette en forme de faucon",
+"c": "",
+"d": "400–30 av. J.-C.",
+"m": "Verre",
+"x": "H. 3,1 ; l. 3,1 cm",
+"cr": "Don de J. Pierpont Morgan, 1917",
+"dp": "Art égyptien",
+"y": [
+-400,
+-30
+],
+"L": 3.1
+},
+"art-nouveau": {
+"t": "Broche",
+"c": "Ferdinand Hauser",
+"d": "vers 1912–1913",
+"m": "Or, émail, pierres de lune",
+"x": "7 × 4,3 × 1,5 cm ; 27,2 g",
+"cr": "Achat, legs Dorothy Merksamer, en l’honneur de Cynthia Hazen Polsky, 1998",
+"dp": "Art moderne et contemporain",
+"y": [
+1912,
+1913
+],
+"L": 7
+},
+"bijou-archeologique": {
+"t": "Collier de style archéologique",
+"c": "Castellani",
+"d": "vers 1880",
+"m": "Or, verre",
+"x": "39,4 × 2,2 cm (hors fermoir)",
+"cr": "Don de Jacqueline Loewe Fowler, en l’honneur de Stephanie Fowler Levin et Clay Fowler, 2016",
+"dp": "Sculpture et arts décoratifs européens",
+"y": [
+1880,
+1880
+],
+"L": null
+},
+"bijou-de-deuil": {
+"t": "Bague de deuil",
+"c": "Amérique",
+"d": "1762",
+"m": "Or, émail, verre",
+"x": "Diam. 1,9 cm",
+"cr": "Don de Mme J. Amory Haskell, 1941",
+"dp": "Aile américaine",
+"y": [
+1762,
+1762
+],
+"L": 1.9
+},
+"broche": {
+"t": "Broche",
+"c": "Art ottonien",
+"d": "vers 970–1030",
+"m": "Or, perles, verre, émail cloisonné",
+"x": "3,8 × 1,2 cm",
+"cr": "Don de J. Pierpont Morgan, 1917",
+"dp": "Art médiéval",
+"y": [
+970,
+1030
+],
+"L": 3.8
+},
+"cabochon": {
+"t": "Bague",
+"c": "",
+"d": "XIIᵉ–XIIIᵉ siècle",
+"m": "Or et turquoise",
+"x": "H. 2 ; l. 1,5 ; prof. 1 cm",
+"cr": "Fonds Rogers, 1952",
+"dp": "Art islamique",
+"y": [
+1100,
+1300
+],
+"L": null
+},
+"camee": {
+"t": "Camée en sardonyx",
+"c": "Art romain",
+"d": "vers le Iᵉʳ siècle apr. J.-C.",
+"m": "Sardonyx",
+"x": "2,2 × 2,2 cm",
+"cr": "Legs de Nanette B. Kelekian, 2020",
+"dp": "Art grec et romain",
+"y": [
+1,
+100
+],
+"L": 2.2
+},
+"carat": {
+"t": "Bague",
+"c": "Europe",
+"d": "vers 1760",
+"m": "Or, diamants",
+"x": "Chaton : l. 1,4 cm ; anneau : diam. 1,9 cm",
+"cr": "Don de Mme Bayard Verplanck, 1955",
+"dp": "Aile américaine",
+"y": [
+1760,
+1760
+],
+"L": null
+},
+"champleve": {
+"t": "Plaque",
+"c": "France",
+"d": "deuxième quart du XIIIᵉ siècle",
+"m": "Cuivre, émail champlevé",
+"x": "13,4 × 13,4 × 0,2 cm",
+"cr": "Don de J. Pierpont Morgan, 1917",
+"dp": "Art médiéval",
+"y": [
+1225,
+1250
+],
+"L": 13.4
+},
+"chatelaine": {
+"t": "Châtelaine",
+"c": "",
+"d": "XVIIIᵉ siècle",
+"m": "Or, émail, diamants",
+"x": "20,6 × 5,6 × 2 cm",
+"cr": "Collection Friedsam, legs de Michael Friedsam, 1931",
+"dp": "Sculpture et arts décoratifs européens",
+"y": [
+1700,
+1800
+],
+"L": null
+},
+"cloisonne": {
+"t": "Applique de courroie cloisonnée",
+"c": "Art franc",
+"d": "première moitié du VIᵉ siècle",
+"m": "Or et grenats (médaillon) ; alliage de cuivre doré (monture)",
+"x": "6,2 × 6,2 × 1 cm",
+"cr": "Don d’Alastair Bradley Martin, 1951",
+"dp": "Art médiéval",
+"y": [
+500,
+550
+],
+"L": 6.2
+},
+"devant-de-corsage": {
+"t": "Ornement de robe (heftel)",
+"c": "",
+"d": "XVIIIᵉ siècle, avec remaniements postérieurs",
+"m": "Or, émail, saphir, pierres fines",
+"x": "Diam. 12,7 cm",
+"cr": "Don de J. Pierpont Morgan, 1917",
+"dp": "Sculpture et arts décoratifs européens",
+"y": [
+1700,
+1800
+],
+"L": 12.7
+},
+"diademe": {
+"t": "Diadème en or",
+"c": "Chypre",
+"d": "IVᵉ siècle av. J.-C.",
+"m": "Or",
+"x": "L. 15,7 cm",
+"cr": "Collection Cesnola, acquise par souscription, 1874–1876",
+"dp": "Art grec et romain",
+"y": [
+-400,
+-300
+],
+"L": 15.7
+},
+"email": {
+"t": "Pendentif",
+"c": "",
+"d": "XIXᵉ siècle",
+"m": "Or, émail, perles",
+"x": "4,8 × 5,6 cm",
+"cr": "Fonds du musée",
+"dp": "Sculpture et arts décoratifs européens",
+"y": [
+1800,
+1900
+],
+"L": 5.6
+},
+"feux": {
+"t": "Broche",
+"c": "États-Unis",
+"d": "vers 1900",
+"m": "Or, opale et émail",
+"x": "7,9 × 7 cm",
+"cr": "Don de Jacqueline Loewe Fowler, 2014",
+"dp": "Aile américaine",
+"y": [
+1900,
+1900
+],
+"L": 7.9
+},
+"fibule": {
+"t": "Fibule en argent",
+"c": "Grèce",
+"d": "Vᵉ–IVᵉ siècle av. J.-C.",
+"m": "Argent",
+"x": "4 cm",
+"cr": "Don de James J. Rorimer, 1952",
+"dp": "Art grec et romain",
+"y": [
+-500,
+-300
+],
+"L": 4
+},
+"granulation": {
+"t": "Ornement en forme de boîte, à granulation",
+"c": "",
+"d": "VIᵉ–IVᵉ siècle av. J.-C.",
+"m": "Or",
+"x": "Diam. 1,7 ; H. 0,7 cm",
+"cr": "Fonds Rogers, 1918",
+"dp": "Art égyptien",
+"y": [
+-600,
+-300
+],
+"L": 1.7
+},
+"homo-adornatus": {
+"t": "Collier de perles de pierre et de coquillage",
+"c": "Pérou, côte nord (?)",
+"d": "Iᵉʳ–milieu du XVIᵉ siècle",
+"m": "Perles de coquillage",
+"x": "Diam. 6,4 cm",
+"cr": "Don de M. et Mme Nathan Cummings, 1964",
+"dp": "Aile Michael C. Rockefeller",
+"y": [
+1,
+1550
+],
+"L": null
+},
+"inclusion": {
+"t": "Ambre d’un arc de fibule",
+"c": "Étrurie",
+"d": "VIIᵉ–VIᵉ siècle av. J.-C.",
+"m": "Ambre",
+"x": "5,6 × 8,3 cm",
+"cr": "Achat, 1896",
+"dp": "Art grec et romain",
+"y": [
+-700,
+-500
+],
+"L": 8.3
+},
+"intaille": {
+"t": "Intaille",
+"c": "Époque postclassique",
+"d": "",
+"m": "Sardoine",
+"x": "1,6 × 1,3 × 0,3 cm",
+"cr": "Don de John Taylor Johnston, 1881",
+"dp": "Art grec et romain",
+"y": null,
+"L": 1.6
+},
+"kosmos": {
+"t": "Diadème en or",
+"c": "Chypre",
+"d": "IVᵉ siècle av. J.-C.",
+"m": "Or",
+"x": "L. 17,1 cm",
+"cr": "Collection Cesnola, acquise par souscription, 1874–1876",
+"dp": "Art grec et romain",
+"y": [
+-400,
+-300
+],
+"L": 17.1
+},
+"nielle": {
+"t": "Bracelet en or niellé",
+"c": "Art byzantin",
+"d": "Vᵉ–VIᵉ siècle",
+"m": "Or, nielle",
+"x": "6,1 × 6,1 × 2,3 cm ; chaton : 2,3 × 2,5 × 1,5 cm",
+"cr": "Don de J. Pierpont Morgan, 1917",
+"dp": "Art médiéval",
+"y": [
+400,
+600
+],
+"L": null
+},
+"or": {
+"t": "Pectoral",
+"c": "Culture Chavín",
+"d": "800–500 av. J.-C.",
+"m": "Or",
+"x": "H. 22,9 ; l. 23,5 ; prof. 0,3 cm",
+"cr": "Collection Jan Mitchell and Sons, don de Jan Mitchell, 1999",
+"dp": "Aile Michael C. Rockefeller",
+"y": [
+-800,
+-500
+],
+"L": 23.5
+},
+"parure": {
+"t": "Parure",
+"c": "",
+"d": "vers 1840–1850",
+"m": "Or, émail et pâte de verre",
+"x": "Collier : L. 41,9 cm ; broche : 7 × 5,4 cm ; boucles d’oreilles : H. 7 cm",
+"cr": "Don de la Robert and Hermine Popper Foundation Inc., 1969",
+"dp": "Sculpture et arts décoratifs européens",
+"y": [
+1840,
+1850
+],
+"L": null
+},
+"pavage": {
+"t": "Devant de corsage",
+"c": "États-Unis",
+"d": "1880–1895",
+"m": "Argent, or, diamants",
+"x": "3 × 15,9 cm",
+"cr": "Don de Susan Dwight Bliss, 1941",
+"dp": "Aile américaine",
+"y": [
+1880,
+1895
+],
+"L": 15.9
+},
+"pendeloque": {
+"t": "Boucles d’oreilles et pendentif",
+"c": "",
+"d": "XIᵉ–XIIᵉ siècle",
+"m": "Or ; filigrane et granulation",
+"x": "Diam. max. 5,9 cm",
+"cr": "Achat, don Shamina Talyarkhan, 2007",
+"dp": "Art islamique",
+"y": [
+1000,
+1200
+],
+"L": null
+},
+"plique-a-jour": {
+"t": "Broche libellule",
+"c": "Edgar Bense",
+"d": "vers 1890",
+"m": "Or, diamant, émail",
+"x": "1,6 × 11,7 × 6,5 cm",
+"cr": "Don d’Albion Art Co. Ltd., 2018",
+"dp": "Sculpture et arts décoratifs européens",
+"y": [
+1890,
+1890
+],
+"L": null
+},
+"repousse": {
+"t": "Montre à double boîtier et à répétition",
+"c": "Charles Cabrier II",
+"d": "1741–1742",
+"m": "Boîtier extérieur : or ; boîtier intérieur : or ajouré et gravé ; cadran : émail blanc",
+"x": "Montre avec bélière : 6 × 4 × 2,8 cm ; boîtier extérieur : 4,8 × 4,8 × 2,2 cm",
+"cr": "Collection Giovanni P. Morosini, offerte par sa fille Giulia, 1932",
+"dp": "Sculpture et arts décoratifs européens",
+"y": [
+1741,
+1742
+],
+"L": null
+},
+"riviere": {
+"t": "Collier",
+"c": "Europe",
+"d": "années 1840",
+"m": "Or, émeraudes, diamants",
+"x": "",
+"cr": "Don de Polaire Weissman, 1986",
+"dp": "Institut du costume",
+"y": [
+1840,
+1849
+],
+"L": null
+},
+"serti-a-griffes": {
+"t": "Bague",
+"c": "",
+"d": "XIXᵉ siècle",
+"m": "Or, diamants",
+"x": "1,1 × 1,9 cm",
+"cr": "Don de Susan Dwight Bliss, 1941",
+"dp": "Sculpture et arts décoratifs européens",
+"y": [
+1800,
+1900
+],
+"L": 1.9
+},
+"serti-clos": {
+"t": "Scarabée monté en chaton de bague",
+"c": "",
+"d": "vers 1491–1473 av. J.-C.",
+"m": "Or, stéatite glaçurée",
+"x": "L. 2,5 ; l. 1,5 ; H. 0,6 cm",
+"cr": "Fonds Rogers, 1936",
+"dp": "Art égyptien",
+"y": [
+-1491,
+-1473
+],
+"L": null
+},
+"taille-en-rose": {
+"t": "Broche",
+"c": "",
+"d": "XVIIIᵉ siècle",
+"m": "Argent, diamants",
+"x": "6,7 × 6,7 cm",
+"cr": "Don de Marguerite McBey, 1980",
+"dp": "Sculpture et arts décoratifs européens",
+"y": [
+1700,
+1800
+],
+"L": 6.7
+},
+"torque": {
+"t": "Torque",
+"c": "",
+"d": "XIXᵉ siècle",
+"m": "Métal commun plaqué",
+"x": "Diam. 20,3 ; l. 0,6 cm",
+"cr": "Don de Henry G. Marquand, 1883",
+"dp": "Art islamique",
+"y": [
+1800,
+1900
+],
+"L": null
+},
+"aigrette": {
+"t": "Ornement de coiffure",
+"c": "Japon",
+"d": "XIXᵉ siècle",
+"m": "Argent et vermeil",
+"x": "L. 22,9 ; l. 6,4 cm",
+"cr": "Don de Mme Laurent Oppenheim, 1930",
+"dp": "Art asiatique",
+"y": [
+1800,
+1900
+],
+"L": null
+},
+"electrum": {
+"t": "Boucle d’oreille en électrum, à lobes et rosettes",
+"c": "Chypre",
+"d": "VIᵉ siècle av. J.-C.",
+"m": "Électrum",
+"x": "1,5 × 0,8 × 1,8 cm",
+"cr": "Collection Cesnola, acquise par souscription, 1874–1876",
+"dp": "Art grec et romain",
+"y": [
+-600,
+-500
+],
+"L": 1.8
+},
+"sautoir": {
+"t": "Collier à chaîne",
+"c": "Étrurie",
+"d": "VIIᵉ–Vᵉ siècle av. J.-C.",
+"m": "Or",
+"x": "L. 47 cm ; lions : 1,3 × 0,9 × 2,3 cm",
+"cr": "Achat par souscription, 1895",
+"dp": "Art grec et romain",
+"y": [
+-700,
+-400
+],
+"L": null
+},
+"talisman": {
+"t": "Pendentif au lion et au scorpion",
+"c": "",
+"d": "Xᵉ siècle",
+"m": "Bronze coulé",
+"x": "Diam. 2,4 ; ép. 0,5 cm",
+"cr": "Fonds Rogers, 1940",
+"dp": "Art islamique",
+"y": [
+900,
+1000
+],
+"L": null
+},
+"filigrane": {
+"t": "Collier à filigrane et perles",
+"c": "",
+"d": "fin du XVIIIᵉ–début du XIXᵉ siècle",
+"m": "Or",
+"x": "H. 22 ; l. 20 ; ép. 1 cm",
+"cr": "Fonds John Stewart Kennedy, 1915",
+"dp": "Art islamique",
+"y": [
+1775,
+1825
+],
+"L": 22
+}
+}
