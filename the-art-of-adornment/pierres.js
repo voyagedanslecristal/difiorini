@@ -61,7 +61,7 @@
     function teinte(n) { var c = MOTEUR.couleur(n); pi.style.setProperty('--lp-c', rgb(c, 1.1)); }
     function sel(i, t) {
       S.cur = i; S.dep = t; [].forEach.call(pi.querySelectorAll('[data-i]'), function (e) { e.classList.toggle('on', +e.dataset.i === i); });
-      if (gn) { gn.textContent = L[i]; gn.style.fontSize = '100px'; var w = gn.offsetWidth, W = sn.clientWidth; gn.style.fontSize = Math.min(330, 100 * W * .985 / w) + 'px'; }
+      if (gn) { gn.textContent = L[i]; gn.style.fontSize = '100px'; var w = gn.offsetWidth, W = sn.clientWidth; gn.style.fontSize = Math.min(250, 100 * W * .985 / w) + 'px'; }
       teinte(L[i]);
     }
     pi.addEventListener('mousemove', function (e) { var r = pi.getBoundingClientRect(); S.mx = (e.clientX - r.left) / r.width * 2 - 1; S.my = (e.clientY - r.top) / r.height * 2 - 1; });

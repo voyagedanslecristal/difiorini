@@ -14,6 +14,8 @@
   const num = s => parseFloat(String(s).replace(',', '.'));
   const MAJ = '22 décembre 2026', MAJISO = '2026-12-22', BASE = 'https://adornment.art/lexique/pierres/', TI = 'The Art of Adornment. Lexique des pierres';
   const root = document.getElementById('cb'); if (!root) return;
+  /* trois présentations à l’essai (22 décembre 2026) : ?pr=a la page de titre, b le registre, c le frontispice */
+  const PR = ((location.search.match(/[?&]pr=([abc])/) || [])[1]) || 'a'; document.documentElement.classList.add('cb-p' + PR);
   const MOTEUR = window.TAOAPierre3D ? window.TAOAPierre3D.creer() : null;
   const CLASSES = ['Pierres précieuses', 'Pierres fines', 'Gemmes organiques', 'Nom ancien'];
 
@@ -41,7 +43,9 @@
     /* ---------- le bâti ---------- */
     const durs = [10, 9, 8, 7, 6, 5, 4, 3, 2];
     root.innerHTML = `
-      <header class="sl-hd"><div class="sl-ti"><p class="sl-k">The Art of Adornment · Lexique des pierres</p><h2>Les pierres de la <i>parure</i></h2></div>
+      <header class="sl-hd cb-hd">${PR === 'a' ? `<div class="sl-ti"><p class="sl-k">The Art of Adornment</p><h2><span>Lexique</span> <i>des</i> <span>pierres</span></h2><p class="cb-so">Les pierres de la parure, de la plus dure à la plus tendre</p></div>`
+        : PR === 'b' ? `<div class="sl-ti"><p class="sl-k">The Art of Adornment · Ouvrages de référence</p><h2>Lexique des pierres</h2></div><p class="cb-in">Trente et une pierres de la parure, classées de la plus dure à la plus tendre. Chaque notice donne l’espèce, la composition, le système cristallin, la dureté, les gisements, et montre la pierre du brut au poli.</p>`
+        : `<div class="sl-ti"><p class="sl-k">The Art of Adornment · Lexique</p><h2>Les <i>pierres</i></h2><p class="cb-so">de la plus dure à la plus tendre</p></div>`}
         <dl class="sl-st"><div><dt>${P.length}</dt><dd>notices</dd></div><div><dt>${new Set(P.map(p => p.esp)).size}</dt><dd>espèces</dd></div><div><dt>${SYS.length}</dt><dd>systèmes cristallins</dd></div><div><dt>10 – 2</dt><dd>dureté de Mohs</dd></div></dl></header>
       <div class="sl-tb"><span class="sl-tn">Cabinet des pierres</span>
         <nav class="sl-az cb-du" aria-label="Dureté de Mohs"><span>Dureté</span>${durs.map(d => `<button data-d="${d}"${P.some(p => Math.floor(p.h1) === d || Math.floor(p.h0) === d) ? '' : ' disabled'}>${d}</button>`).join('')}</nav>
@@ -60,9 +64,9 @@
         <article class="sl-c" aria-live="polite"></article>
         <aside class="sl-r">
           <div class="sl-vt cb-vt"><button data-e="0">Le brut</button><button data-e=".6">La taille</button><button data-e="1">Le poli</button><button data-a="jouer" class="cb-jo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg>Du brut au poli</button></div>
-          <div class="sl-vw cb-vw"><div class="sl-ob"><div class="cb-st"><canvas class="cb-cv" aria-label="La pierre en trois dimensions"></canvas></div>
+          <div class="sl-vw cb-vw"><div class="cb-pl" aria-hidden="true"><span></span><span></span></div><div class="sl-ob"><div class="cb-st"><canvas class="cb-cv" aria-label="La pierre en trois dimensions"></canvas></div>
             <div class="cb-rg"><input type="range" min="0" max="1000" value="1000" aria-label="Du brut au poli"><div><span>brut</span><span>taille</span><span>poli</span></div></div>
-            <p class="sl-cp"></p></div></div>
+            <p class="sl-cp"></p><dl class="cb-ca"></dl></div></div>
           <div class="sl-nw cb-mo"><p class="sl-fh">L’échelle de Mohs</p><div class="cb-ms"></div></div>
         </aside>
       </div>
@@ -189,8 +193,8 @@
     /* sous 1100 px la colonne de droite disparaît : la pierre passe dans la notice */
     const etroit = window.matchMedia('(max-width:1100px)');
     function loger() { const mf = cc.querySelector('.cb-mf'), ob = $('.sl-vw .sl-ob') || null, bloc = root.querySelector('.cb-bl');
-      if (etroit.matches && mf && !mf.firstChild) { const d = bloc || Object.assign(document.createElement('div'), { className: 'cb-bl' }); if (!bloc) { d.append($('.cb-vt'), st, $('.cb-rg'), $('.sl-cp')); } mf.append(d); }
-      else if (!etroit.matches && bloc) { $('.sl-r').prepend($('.cb-vt')); ob.append(st, $('.cb-rg'), $('.sl-cp')); bloc.remove(); }
+      if (etroit.matches && mf && !mf.firstChild) { const d = bloc || Object.assign(document.createElement('div'), { className: 'cb-bl' }); if (!bloc) { d.append($('.cb-vt'), st, $('.cb-rg'), $('.sl-cp'), $('.cb-ca')); } mf.append(d); }
+      else if (!etroit.matches && bloc) { $('.sl-r').prepend($('.cb-vt')); ob.append(st, $('.cb-rg'), $('.sl-cp'), $('.cb-ca')); bloc.remove(); }
       taille(); V.sale = true; }
     etroit.addEventListener('change', loger);
 
@@ -205,6 +209,8 @@
       $('.sl-cp').innerHTML = p.d3 ? `<i>${esc(p.n)}</i>, ${esc(p.taille)}<small>Brut : ${esc(p.brut)} · tirez pour la faire tourner</small>` : `<i>${esc(p.n)}</i><small>Un nom ancien, sans pierre qui lui réponde seule</small>`;
       V.t = V.but = 1; V.jeu = 0; root.classList.remove('cb-j'); V.inc = .72; etape(); V.sale = true; if (!p.d3) cv.getContext('2d').clearRect(0, 0, cv.width, cv.height);
       root.style.setProperty('--cb-c', p.d3 ? 'rgb(' + MOTEUR.couleur(p.n).map(v => Math.round(255 * Math.pow(Math.min(1, v), 1 / 2.2))).join(',') + ')' : 'transparent');
+      $('.cb-pl').innerHTML = `<span>${p.id}</span><span>${esc(p.esp)}</span>`;
+      $('.cb-ca').innerHTML = [['Dureté', p.dur], ['Indice', p.ir], ['Densité', p.d]].filter(v => v[1]).map(v => `<div><dt>${v[0]}</dt><dd>${esc(v[1].replace(/ à /, ' – '))}</dd></div>`).join('');
       mohsSel(p); document.title = p.n + ' · Lexique des pierres · The Art of Adornment';
       if (!quiet) history.replaceState(null, '', '#pierre-' + p.s);
     }

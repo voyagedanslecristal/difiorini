@@ -74,3 +74,7 @@ html.lp-r .lp-tr a:hover b{color:#A12C1C}
   html.lp-r .lp-tr,html.lp-r .lp-nb{gap:60px}
   html.lp-r .up-rg.lp-rg .lp-tr a,html.lp-r .up-rg.lp-rg .lp-tr .lp-p{width:190px}
 }
+
+/* 22 décembre, retour de Laura-Rachel : pas de fond granulé sous le lexique, la pierre moins grande, plus délicate */
+html.lp .up-pi .gp-fe::before,html.lp .up-pi.gp-fe::before,html.lp .up-pi>.gp-fe::before{display:none!important}
+@media (min-width:761px){html.lp-s .lp-sn{height:350px}html.lp-s .up-rg.lp-rg .lp-sn>.lp-p{width:330px}html.lp-s .lp-gn{max-height:1em}}
