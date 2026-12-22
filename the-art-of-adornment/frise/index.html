@@ -1339,7 +1339,9 @@ window.__go=go;window.__D=D;window.__sx=function(v){tsx=v;clamp();apply(true)};w
 <script>
 /* 21 décembre : façons d'avancer dans la frise posée dans la revue (?fr= transmis par la page) ; sans ?fr=, rien ne change */
 (function(){var m=location.search.match(/[?&]fr=([1-5])/),v=m?m[1]:'';window.FRMODE=v;if(!v)return;document.documentElement.classList.add('fr'+v);
-window.FRHINT={'1':'La frise avance d’elle-même. Les flèches, ou la ligne du bas, vous mènent où vous voulez.','2':'Continuez de descendre : le temps défile en un écran, puis la revue reprend.','3':'Descendez la page : le temps passe à mesure que la frise traverse l’écran.','4':'Les flèches de chaque côté, ou la ligne du bas : de Bizmoune à aujourd’hui.','5':'Un clic sur la frise, et la molette vous fait voyager de Bizmoune à aujourd’hui. La revue, elle, défile toujours librement.'}[v];})();
+window.FRHINT={'1':'La frise avance d’elle-même. Les flèches, ou la ligne du bas, vous mènent où vous voulez.','2':'Continuez de descendre : le temps défile en un écran, puis la revue reprend.','3':'Descendez la page : le temps passe à mesure que la frise traverse l’écran.','4':'Les flèches de chaque côté, ou la ligne du bas : de Bizmoune à aujourd’hui.','5':'Un clic sur la frise, et la molette vous fait voyager de Bizmoune à aujourd’hui. La revue, elle, défile toujours librement.'}[v];
+/* 22 décembre : au doigt, ni clic ni molette. Un glissé de côté fait voyager, la page défile d'elle-même sous le pouce */
+if(v==='5'&&window.matchMedia&&matchMedia('(hover:none)').matches)window.FRHINT='Glissez de côté, et vous voyagez de Bizmoune à aujourd’hui.';})();
 </script>
 <style>
 /* les flèches au milieu de la scène, de chaque côté, grandes et visibles (propositions 1, 3 et 4) */
@@ -1369,9 +1371,9 @@ html.fr5 .zdbn{transform:translate3d(calc(100vw - 118px),calc(46vh - 22px),0)!im
 html.zon .pg>.cl.zoff{margin-top:0!important;margin-bottom:0!important}
 html.zon .pg>.zw{margin-top:0!important}
 </style>
-<script src="temps.js?v=1351"></script>
+<script src="temps.js?v=1352"></script>
 <script src="titre.js?v=1"></script>
-<script src="decors-liste.js?v=20"></script><script src="decors.js?v=34"></script>
+<script src="decors-liste.js?v=23"></script><script src="decors.js?v=39"></script>
 <script>
 /* la frise vit dans la page de la revue : celle-ci mène le défilement, la frise lui renvoie ses propres déplacements */
 (function(){if(window.parent===window)return;var oTo=window.scrollTo.bind(window),P=window.parent;
