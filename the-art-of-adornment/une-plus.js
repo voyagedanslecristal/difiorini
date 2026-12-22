@@ -202,9 +202,9 @@
     var bg = el('div', 'tj-bg'); bg.setAttribute('aria-hidden', 'true'); nav.appendChild(bg);
     /* où se pose le tableau : sur la une, il prend la place de l'image jusqu'au bas du tableau de la une ; ailleurs, c'est une bande sous le menu */
     function geo() {
-      var hr = q1('.hr.hr-f', host), sur = !!hr && root.classList.contains('ovh') && nav.classList.contains('ov'), h2 = q1('.hd-2', nav), nb = h2 ? h2.getBoundingClientRect().bottom : 60;
+      var hr = q1('.hr.hr-f', host), sur = !!hr && root.classList.contains('ovh') && nav.classList.contains('ov'), h2 = q1('.hd-2', nav), n0 = sur ? nav.getBoundingClientRect().top : 0, nb = h2 ? h2.getBoundingClientRect().bottom - n0 : 60;   /* n0 : la une a pu défiler un peu, l'en-tête avec elle */
       nav.classList.toggle('tj-une', sur); nav.style.setProperty('--tjn', Math.round(nb) + 'px');
-      nav.style.setProperty('--tjh', Math.round(sur ? Math.max(nb + 380, hr.getBoundingClientRect().bottom) : nb + Math.max(340, Math.min(440, innerHeight * .52))) + 'px');
+      nav.style.setProperty('--tjh', Math.round(sur ? Math.max(nb + 380, hr.getBoundingClientRect().bottom - n0) : nb + Math.max(340, Math.min(440, innerHeight * .52))) + 'px');
     }
     function tableau(r) {
       var im = q1('img[data-r="' + r + '"]', bg); if (!im) { im = el('img'); im.alt = ''; im.dataset.r = r; im.src = 'menu-' + r + '.jpg'; bg.appendChild(im); }
