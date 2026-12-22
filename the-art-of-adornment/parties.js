@@ -384,7 +384,9 @@
     CQ.forEach(function (c, i) { var e = c.els[0];
       c.sel = !!e.querySelector(':scope > .n-sel');
       var f = e.querySelector(':scope > .gp-fe'); if (!f) { f = document.createElement('div'); f.className = 'gp-fe'; f.setAttribute('aria-hidden', 'true'); f.innerHTML = '<i class="gp-om"></i>'; e.insertBefore(f, e.firstChild); }
-      c.f = f; f.classList.toggle('gp-sec', !!c.sec); f.classList.toggle('gp-fond', !c.sec && !!CQ[i + 1] && CQ[i + 1].sec); f.classList.toggle('gp-apres', !c.sec && !!CQ[i - 1] && !!CQ[i - 1].sel); /* sous une feuille posée, le bas du grand calque se fond dans la page : pas de changement de couleur */ f.classList.toggle('gp-cl', !!c.sec && (e.matches('.tf,.tg-at,.up-pi') || !!e.querySelector(':scope > .phr'))); if (c.sec) f.dataset.s = String(CQ.filter(function (x, j) { return x.sec && j <= i; }).length % 2); });
+      /* l'ombre douce au-dessus de la feuille vit à côté d'elle : dedans, le fondu du bas de la feuille l'effaçait et il ne restait qu'un trait sombre */
+      c.om = e.querySelector(':scope > .gp-om') || f.querySelector('.gp-om'); if (c.om && c.om.parentNode === f) e.insertBefore(c.om, f); if (c.om) c.om.style.display = c.sec ? 'none' : '';
+      c.f = f; f.classList.toggle('gp-sec', !!c.sec); f.classList.toggle('gp-fond', !c.sec && !!CQ[i + 1] && CQ[i + 1].sec); f.classList.toggle('gp-apres', !c.sec && !!CQ[i - 1] && !!CQ[i - 1].sel); if (c.om) c.om.classList.toggle('gp-apres', f.classList.contains('gp-apres')); /* sous une feuille posée, le bas du grand calque se fond dans la page : pas de changement de couleur */ f.classList.toggle('gp-cl', !!c.sec && (e.matches('.tf,.tg-at,.up-pi') || !!e.querySelector(':scope > .phr'))); if (c.sec) f.dataset.s = String(CQ.filter(function (x, j) { return x.sec && j <= i; }).length % 2); });
     poseCalques();
   }
   function poseCalques() {
@@ -413,7 +415,7 @@
     CQ.forEach(function (c, i) { if (!c.f) return;
       var top = c.els[0].getBoundingClientRect().top - (c.sec ? 36 : 70);
       var t = cl((H - top) / H), a = ease(t), sous = CQ[i - 1];
-      c.f.style.setProperty('--gp-a', a.toFixed(4));
+      c.f.style.setProperty('--gp-a', a.toFixed(4)); if (c.om) c.om.style.setProperty('--gp-a', a.toFixed(4));
       var sx = c.sec && CQ_V === '4' ? (c.f.dataset.s === '1' ? 1 : -1) : 0;
       /* 5, 6 · la feuille se dépose : elle arrive un peu plus près de l'œil, puis descend sur la page */
       if (c.sec && CQ_P) { c.els.forEach(function (e) { e.style.transformOrigin = '50% 0'; e.style.transform = a < 1 ? 'translateY(' + ((1 - a) * 30).toFixed(2) + 'px) scale(' + (1 + (1 - a) * 0.04).toFixed(4) + ')' : ''; }); }
@@ -423,7 +425,7 @@
            d'abord avec la page, entière ; elle ne ralentit qu'une fois son titre arrivé en haut de l'écran, et la feuille suivante ne monte sur elle qu'à ce moment. */
         var S = Math.max(H * 0.3, Math.min(H * 0.62, (sous.sec ? H * 0.5 : (sous.h || H) - H * 0.06))), d = ease(cl((S - top) / S)),
           K = Math.min(S * 0.55, (c.h || H) * 0.8, sous.sec ? (sous.h || H) * 0.25 : H);
-        c.f.style.setProperty('--gp-a', d.toFixed(4)); /* la feuille reste translucide tant qu'elle monte : on voit la partie d'avant au travers */
+        c.f.style.setProperty('--gp-a', d.toFixed(4)); if (c.om) c.om.style.setProperty('--gp-a', d.toFixed(4)); /* la feuille reste translucide tant qu'elle monte : on voit la partie d'avant au travers */
         /* celle de dessous ralentit et garde ses couleurs : seule la nouvelle feuille l'éclaircit, là où elle la recouvre */
         sous.els.forEach(function (e) {
           e.style.translate = d > 0 ? '0 ' + (d * K).toFixed(1) + 'px' : '';
