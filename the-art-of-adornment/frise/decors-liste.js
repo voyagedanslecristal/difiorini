@@ -1,6 +1,7 @@
 /* Le paysage de chaque époque : sa toile de fond, son sol, ses pièces plantées de chaque côté (voir decors.js).
    Toiles de fond et pièces : aquarelles et maquettes découpées d'Eugène Cicéri, peintre décorateur de l'Opéra de Paris (1813-1890) ;
-   le château de Versailles vu des jardins, par Louis Nicolas de Lespinasse (1779). Metropolitan Museum of Art, domaine public ;
+   le château de Versailles vu des jardins, par Louis Nicolas de Lespinasse (1779) ; le château en ruine du Moyen Âge, par John Sell Cotman
+   (aquarelle, 1823-1842). Metropolitan Museum of Art, domaine public ;
    le numéro est celui de l'objet au musée. Les pièces sont celles que Laura-Rachel a retenues le 21 décembre.
    Règles du 22 décembre : chaque pièce ne passe qu'une fois (aucun doublon, aucun miroir d'une même pièce) ; un bord coupé de feuille
    ne se voit jamais ; les pièces restent sur les côtés, le milieu est libre ; tout appartient à son époque. */
@@ -14,12 +15,12 @@
   window.__DECORS = {
     0: [{ n: 'La caverne', pl: [p('387341G', -1, .27, 1.6, { an: .36, h: .27, zc: -.3, X: 6, g: 34, e: 0, bi: 0 }), p('387341D', 1, .27, 1.6, { an: .4, h: .27, zc: -.3, X: 6, g: 34, e: 0, bi: 0 })] }],
     1: [{ n: 'Palmiers, olivier et temple', pl: [
-      p('387300a', -1, .3, .52, { an: 0, u: 0 }), p(358706, 1, .3, .36, { an: 0, u: .22 }), p('387300b', -1, .3, .52, { an: 0, r: 1, u: .45 }),
-      p(359052, 1, .3, .55, { an: 0, u: .68 }), p(358697, -1, .3, .4, { an: 0, u: .92 })] }],
-    2: [{ n: 'La fontaine, l\u2019arbre et l\u2019arche au lierre', pl: [p(359108, -1, .3, .36, { an: 0, u: .08 }), p(387301, 1, .3, .5, { an: 0, u: .42 }), p('358941D', -1, .3, 1.25, { an: .45, h: .3, r: 1, u: .8 })] }],
-    3: [{ n: 'La villa et les pins', pl: [p(357991, 1, .3, .34, { an: 0, u: .05 }), p('387352G', -1, .3, .55, { an: 0, u: .5 }), p('387352D', 1, .3, .52, { an: 0, u: 1 })] }],
+      p('387300a', -1, .3, .52, { an: 0, u: 0 }), p(358706, 1, .3, .36, { an: 0, u: .22 }), p('387300b', -1, .3, .52, { an: 0, r: 1, k: 1, u: .45 }),
+      p(359052, 1, .3, .55, { an: 0, k: 1, u: .68 }), p(358697, -1, .3, .4, { an: 0, u: .92 })] }],
+    2: [{ n: 'La fontaine, l\u2019arbre et l\u2019arche au lierre', pl: [p(359108, -1, .3, .36, { an: 0, u: .08 }), p(387301, 1, .3, .5, { an: 0, k: 1, u: .42 }), p('358941D', -1, .3, 1.25, { an: .45, h: .3, r: 1, k: 1, u: .8 })] }],
+    3: [{ n: 'La villa et les pins', pl: [p(357991, 1, .3, .34, { an: 0, u: .05 }), p('387352G', -1, .3, .55, { an: 0, k: 1, u: .5 }), p('387352D', 1, .3, .52, { an: 0, k: 1, u: 1 })] }],
     4: [{ n: 'Le rideau', pl: [p('387324G', -1, .36, 1.6, { an: .55, h: .3, zc: 101.2, X: 6, g: 26, e: 0, bi: 0 }), p('387324D', 1, .36, 1.6, { an: .55, h: .3, zc: 101.2, X: 6, g: 26, e: 0, bi: 0 })] }],
-    5: [{ n: 'Le bosquet', pl: [p('387312G', -1, .3, .52, { an: 0, u: .1 }), p('387312D', 1, .3, .52, { an: 0, u: .85 })] }]
+    5: [{ n: 'Le bosquet', pl: [p('387312G', -1, .3, .52, { an: 0, u: .1 }), p('387312D', 1, .3, .52, { an: 0, k: 1, u: .85 })] }]
   };
   /* Les toiles de fond : f (fichier), a (largeur / hauteur), vh (ligne d'horizon, part de la hauteur de la toile), w (largeur à l'écran, en largeurs de scène),
      cx (décalage, idem), fl, ft (fondus des côtés et du haut, parts de la toile, pour une toile plus étroite que la scène), fb (bande de sol lointain sous l'horizon, part de la hauteur de scène),
