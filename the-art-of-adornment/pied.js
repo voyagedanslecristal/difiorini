@@ -3,9 +3,13 @@
    ?pp=2 Madame X : fond cornaline, la figure de Sargent s'appuie sur le mot ADORNMENT
    ?pp=3 le lapis : fond lapis, le collier de Sithathoryounet descend sur le mot
    ?pp=4 la plume : fond émeraude, les rubriques en grand, la plume de diamants signe « Écrit à Paris »
+   Sans aucune image (sa demande du 22 décembre, 20 h 21 : « pas d'extrait d'image ») :
+   ?pp=5 le grand mot : fond lapis, ADORNMENT d'un bord à l'autre de l'écran, posé tout en bas de la page
+   ?pp=6 le croisement : fond émeraude, les noms des rubriques, immenses, se croisent quand on descend
+   ?pp=8 l'achevé : fond améthyste, tout est centré et se resserre, comme la dernière page d'un livre
    Les liens reprennent ceux du pied d'origine (.pv-ft) : un clic ici déclenche le clic là-bas. Styles : pied.css. */
 (function () {
-  var M = (location.search.match(/[?&]pp=([1-4])/) || [])[1]; if (!M) return;
+  var M = (location.search.match(/[?&]pp=([1-68])/) || [])[1]; if (!M) return;
   var root = document.documentElement, host = document.getElementById('host'), D = 'une/', P = null, sig = '';
   root.classList.add('pp-on');
   function q(s, r) { return (r || document).querySelector(s); }
@@ -34,11 +38,21 @@
     var savoirs = '<div class="pp-c pp-sv"><h2>' + sv[0] + '</h2><ul><li><a href="' + base + '#encyclopedie">' + sv[1] + '</a></li><li><a href="' + base + 'pierres/">' + sv[2] + '</a></li></ul></div>';
     var tag = (q('.pv-ft .pv-dim', host) || { textContent: '' }).textContent.replace(/[{}]/g, '').trim();
     var bl = $('.pv-bl span', host).map(function (x) { return x.textContent; }), cr = (q('.cr', host) || { textContent: '' }).textContent;
-    var o = (l !== 'fr' && OEUVRE_EN[M]) || OEUVRE[M], oe = o[0] || o[1] ? '<span class="pp-oe">' + o[0] + (o[1] ? '<i>' + o[1] + '</i>' : '') + o[2] + '.</span> ' : '';
+    var o = (l !== 'fr' && OEUVRE_EN[M]) || OEUVRE[M] || ['', '', ''], oe = o[0] || o[1] ? '<span class="pp-oe">' + o[0] + (o[1] ? '<i>' + o[1] + '</i>' : '') + o[2] + '.</span> ' : '';
     var svg = function (e, c, a) { return '<svg class="' + c + '" viewBox="' + e.getAttribute('viewBox') + '" ' + a + '>' + e.innerHTML + '</svg>'; };
     var img = { 1: '<img class="pp-mer" src="' + D + 'pied-couchant.webp" width="3719" height="2501" alt="">', 2: '<img class="pp-x" src="' + D + 'pied-gautreau.webp" width="1160" height="2400" alt="">', 3: '<img class="pp-col" src="' + D + 'pectoral.webp" width="2000" height="1429" alt="">', 4: '<img class="pp-pl" src="' + D + 'v-plume.webp" width="319" height="830" alt="">' }[M];
+    function sansImage() {
+      var tete = '<div class="pp-h">' + svg(s, 'pp-ms', 'aria-hidden="true"') + '<p class="pp-tag">' + esc(tag) + '</p></div>', mot = '<div class="pp-m"><div class="pp-mi">' + svg(m, 'pp-w', 'role="img" aria-label="The Art of Adornment"') + '</div></div>';
+      var n = function (r) { return '<div class="pp-n">' + (r ? col(cols[0], 'pp-ru') : '') + savoirs + col(cols[1], 'pp-re') + col(cols[2], 'pp-ed') + '</div>'; };
+      var b = '<div class="pp-b"><span>' + esc(bl[0] || '') + '</span><p>' + esc(cr) + '</p><span class="pp-pa">' + esc(bl[1] || '') + '</span></div>';
+      var un = function (a) { return lien(a).replace(/^<li>|<\/li>$/g, ''); }, R = cols[0].a.slice(0, 5);
+      if (M === '5') return n(1) + b + tete + mot;
+      if (M === '6') return '<div class="pp-t">' + tete + mot + '</div><div class="pp-x5">' + [R.slice(0, 3), R.slice(3)].map(function (g, i) { return '<div class="pp-l" style="--s:' + (i ? 1 : -1) + '">' + g.map(un).join(' ') + '</div>'; }).join('') + '</div>' + n(0) + b;
+      var pt = '<span class="pp-pt"> · </span>', J = function (A) { return A.join(pt); };
+      return '<div class="pp-ach">' + svg(s, 'pp-ms', 'aria-hidden="true"') + mot + '<p class="pp-tag">' + esc(tag) + '</p><p class="pp-g1">' + J(R.slice(0, 3).map(un)) + '</p><p class="pp-g1 pp-g2">' + J(R.slice(3).map(un)) + '</p><p class="pp-g3">' + J(['<a href="' + base + '#encyclopedie">' + sv[1] + '</a>', '<a href="' + base + 'pierres/">' + sv[2] + '</a>', un(cols[1].a[1])]) + '</p><p class="pp-g3">' + J([un(cols[1].a[0]), un(cols[1].a[2]), un(cols[0].a[5])]) + '</p><p class="pp-g3">' + J(cols[2].a.map(un)) + '</p><p class="pp-fin">' + esc(cr) + '</p><p class="pp-pa">' + esc(bl[0] || '') + pt + esc(bl[1] || '') + '</p></div>';
+    }
     P = document.createElement('footer'); P.className = 'pp pp-' + M; P.lang = l === 'zh' ? 'zh-Hans' : l;
-    P.innerHTML = (M === '1' ? img : '') +
+    if (+M > 4) P.innerHTML = sansImage(); else P.innerHTML = (M === '1' ? img : '') +
       '<div class="pp-t"><div class="pp-h">' + svg(s, 'pp-ms', 'aria-hidden="true"') + '<p class="pp-tag">' + esc(tag) + '</p></div><div class="pp-m"><div class="pp-mi">' + svg(m, 'pp-w', 'role="img" aria-label="The Art of Adornment"') + '</div></div>' + (M === '2' || M === '3' ? img : '') + (M === '2' ? '<div class="pp-m pp-av" aria-hidden="true"><div class="pp-mi">' + svg(m, 'pp-w', '') + '</div></div>' : '') + '</div>' +
       '<div class="pp-n">' + col(cols[0], 'pp-ru') + savoirs + col(cols[1], 'pp-re') + col(cols[2], 'pp-ed') + '</div>' +
       '<div class="pp-b"><span>' + esc(bl[0] || '') + '</span><p>' + oe + esc(cr) + '</p><span class="pp-pa">' + (M === '4' ? img : '') + esc(bl[1] || '') + '</span></div>';
