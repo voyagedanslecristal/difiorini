@@ -15,7 +15,7 @@
   var DEC = window.__DECORS || {}, FONDS = window.__FONDS || [];
   var CAM = [.5, .37], K = 1.05;                           // l'horizon et la hauteur de l'œil (parts de la hauteur de scène) ; K : la distance d'une œuvre arrivée devant nous
   var LARG = 2.8;                                          // l'écart des pièces à l'axe, en largeurs de scène : plus il est grand, plus elles sont lointaines, immenses et lentes
-  var DV = 11;                                              // version des images des pièces
+  var DV = 12;                                              // version des images des pièces
   window.ZPAY = { cam: CAM, on: 0 };                       // temps.js : même caméra, œuvres posées au sol, ni poussière ni voile de pierre
   window.ZLAT = .5;
   function cla(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
