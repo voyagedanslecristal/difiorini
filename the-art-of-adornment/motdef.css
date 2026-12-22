@@ -1,237 +1,8 @@
-/* La définition du mot du jour dans un encadré flottant (propositions du 21 décembre 2026), voir motdef.js */
-.md{position:absolute;z-index:2147483000;box-sizing:border-box;color:#26221E;font:400 17px/1.5 'EB Garamond',Georgia,serif;-webkit-font-smoothing:antialiased;text-align:left;opacity:0;pointer-events:none;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1),clip-path .55s cubic-bezier(.2,.7,.2,1)}
-.md.on{opacity:1;pointer-events:auto}
-.md h3{font:400 38px/1.05 'Libre Caslon Display','EB Garamond',serif;margin:6px 0 4px;letter-spacing:.01em}
-.md p{margin:0 0 10px}
-.md a{color:inherit}
-.md-k,.md-fa,.md-lab,.md-to,.md-no,.md-run{font:400 9.5px/1.3 'Outfit',system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase}
-.md-et{font-style:italic;color:#62584E;font-size:16px}
-.md-fa{color:#62584E;margin:8px 0 12px}
-.md-va{font-size:15px;color:#62584E;line-height:1.45}
-.md-va a{text-decoration:none;border-bottom:.5px solid rgba(38,34,30,.35)}.md-va a:hover{color:#A12C1C}
-.md-lab{font-size:8.5px;margin-right:4px}
-.md-to{display:inline-block;margin-top:6px;text-decoration:none;color:#26221E;border-bottom:.5px solid currentColor;padding-bottom:3px}
-.md-to:hover{color:#A12C1C}
-.md-x{position:absolute;top:10px;right:12px;width:28px;height:28px;border:0!important;background:none!important;box-shadow:none!important;padding:0;color:inherit;font:300 24px/1 'EB Garamond',serif;cursor:pointer;opacity:.55}
-.md-x:hover{opacity:1}.md-x:focus{outline:0}
-.md-gm{display:flex;flex-wrap:wrap;gap:14px;margin:4px 0 12px}
-.md-gm a{display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;font:400 8.5px/1 'Outfit',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#62584E}
-.md-gm a:hover{color:#A12C1C}.md-gm svg{display:block;filter:drop-shadow(0 3px 4px rgba(38,34,30,.25))}
-
-/* 1 · La fiche : un feuillet de lin qui se déplie sous le filet de tête, double filet en haut, une pointe vers le mot */
-.md1{width:400px;padding:26px 30px 24px;background:#EFE5D3;box-shadow:0 24px 50px -18px rgba(20,12,6,.55),0 2px 6px rgba(20,12,6,.2);clip-path:inset(0 0 100% 0);transform:translateY(-6px)}
-.md1.on{clip-path:inset(-20px -60px -60px -60px);transform:none}
-.md1::before{content:"";position:absolute;top:-9px;left:calc(var(--ax) - 9px);border:9px solid transparent;border-bottom-color:#EFE5D3;border-top:0}
-.md1::after{content:"";position:absolute;left:12px;right:12px;top:12px;bottom:12px;border-top:3px double #9C7C46;border-bottom:.5px solid rgba(156,124,70,.6);pointer-events:none}
-.md1 .md-k{color:#9C7C46}
-
-/* 2 · L'étiquette de joaillier : pendue au mot par un fil d'or, œillet cerclé, elle se balance avant de se poser */
-.md-fil{position:absolute;z-index:2147482999;pointer-events:none;fill:none;stroke:#C9A86A;stroke-width:1;overflow:visible;opacity:0;transition:opacity .3s}
-.md-fil circle{fill:#C9A86A}.md-fil.on{opacity:1}
-.md2{width:340px;transform-origin:60px 22px;filter:drop-shadow(0 18px 22px rgba(20,12,6,.45)) drop-shadow(0 1px 1px rgba(20,12,6,.3))}
-.md2.on{animation:md-bal 1.6s cubic-bezier(.3,.6,.3,1) both}
-@keyframes md-bal{0%{transform:rotate(-14deg) translateY(-14px)}30%{transform:rotate(7deg)}55%{transform:rotate(-3.5deg)}75%{transform:rotate(1.5deg)}100%{transform:none}}
-.md-tag{position:relative;padding:58px 28px 24px;background:#EFE5D3 linear-gradient(180deg,rgba(255,250,240,.5),transparent 40%);clip-path:polygon(34px 0,calc(100% - 34px) 0,100% 34px,100% 100%,0 100%,0 34px)}
-.md-tag::after{content:"";position:absolute;inset:6px;border:.5px solid rgba(156,124,70,.6);clip-path:polygon(30px 0,calc(100% - 30px) 0,100% 30px,100% 100%,0 100%,0 30px);pointer-events:none}
-.md-oe{position:absolute;left:51px;top:13px;width:18px;height:18px;border-radius:50%;background:#2a1d12;box-shadow:0 0 0 3px #C9A86A,0 0 0 4px rgba(38,34,30,.35)}
-.md2 .md-k{color:#9C7C46}.md2 .md-x{top:40px}
-.md2 h3{font-size:34px}
-
-/* 3 · Le verre fumé (et la base des propositions 6 à 9) */
-/* 3 · Le verre fumé : le même verre que la barre, cadre d'or très fin, le tableau visible au travers */
-.mdv{width:410px;padding:28px 32px 26px;color:#F4ECDD;background:rgba(32,24,17,.52);-webkit-backdrop-filter:blur(22px) saturate(1.2);backdrop-filter:blur(22px) saturate(1.2);border:.5px solid rgba(201,168,106,.55);outline:.5px solid rgba(201,168,106,.25);outline-offset:4px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);transform:translateY(-8px);filter:blur(4px)}
-.mdv.on{transform:none;filter:none}
-.mdv h3{font:italic 400 44px/1 'EB Garamond',serif;color:#F4ECDD}
-.mdv .md-k{color:#C9A86A}.mdv .md-et,.mdv .md-fa,.mdv .md-va,.mdv .md-gm a{color:rgba(239,229,211,.72)}
-.mdv .md-to{color:#F4ECDD}.mdv .md-va a{border-color:rgba(239,229,211,.4)}.mdv a:hover{color:#E7C98E!important}
-.mdv .md-gm svg{filter:drop-shadow(0 0 8px rgba(255,240,210,.25))}
-
-/* le reflet qui traverse le verre à l'ouverture (6, 7, 8) */
-.md6::after,.md7::after,.md8::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,246,226,.16) 47%,rgba(255,246,226,.05) 53%,transparent 62%) no-repeat;background-size:250% 100%;background-position:130% 0}
-.md6.on::after,.md7.on::after,.md8.on::after{animation:md-reflet 1.5s .25s cubic-bezier(.3,.6,.3,1) both}
-@keyframes md-reflet{to{background-position:-60% 0}}
-
-/* 6 · La taille émeraude : le verre est taillé à pans coupés, ses gradins dessinés d'un trait d'or, comme une pierre vue de face */
-.md6{width:430px;padding:40px 46px 38px;border:0;outline:0;box-shadow:none;background:linear-gradient(160deg,rgba(60,44,30,.5),rgba(24,18,12,.62))}
-.md-fc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:#D8B878;stroke-width:.6;overflow:visible}
-.md-fc line{stroke-opacity:.5}
-.md6 .md-x{top:22px;right:26px}
-.md6 h3{text-align:center}.md6 .md-k,.md6 .md-et,.md6 .md-fa{text-align:center}.md6 .md-gm{justify-content:center}
-
-/* 7 · Le verre gravé : le mot, immense, est gravé dans l'épaisseur du verre, la notice se lit par-dessus */
-.md7{width:440px;padding:30px 34px 28px;overflow:hidden}
-.md-gh{position:absolute;left:-14px;top:-30px;font:italic 400 190px/1 'EB Garamond',serif;white-space:nowrap;color:transparent;-webkit-text-stroke:.7px rgba(216,184,120,.38);pointer-events:none;letter-spacing:-.02em;transform:rotate(-4deg);transform-origin:0 0}
-.md7.on .md-gh{animation:md-grave 1.4s cubic-bezier(.2,.7,.2,1) both}
-@keyframes md-grave{from{opacity:0;transform:rotate(-4deg) translateX(30px)}}
-.md7 > :not(.md-gh):not(.md-x){position:relative}
-.md7 h3{font-size:50px}
-
-/* 8 · La lame de verre : une bande du même verre que la barre, d'un bord à l'autre, qui descend sous le filet de tête */
-.md8{width:900px;display:grid;grid-template-columns:250px 1fr 260px;gap:0 34px;padding:26px 34px 26px;outline:0;border-width:.5px 0;clip-path:inset(0 0 100% 0);transform:none;filter:none;transition:opacity .2s,clip-path .7s cubic-bezier(.2,.7,.2,1)}
-.md8.on{clip-path:inset(0 -40px -80px -40px)}
-.md8 .md-c2{border-left:.5px solid rgba(201,168,106,.4);border-right:.5px solid rgba(201,168,106,.4);padding:4px 30px 0;font-size:18px;line-height:1.55}
-.md8 .md-c3{padding-top:8px}.md8 h3{font-size:48px}
-.md8 .md-x{top:8px;right:8px}
-
-/* 9 · La lumière du joaillier : une lumière suit la main sur le verre, le cadre d'or s'allume là où elle passe */
-.md9{--mx:30%;--my:20%;overflow:hidden}
-.md9::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle 240px at var(--mx) var(--my),rgba(255,236,200,.30),rgba(255,236,200,.06) 45%,transparent 75%)}
-.md9::after{content:"";position:absolute;inset:0;pointer-events:none;border:1.5px solid #F2D9A4;-webkit-mask:radial-gradient(circle 260px at var(--mx) var(--my),#000,transparent 75%);mask:radial-gradient(circle 260px at var(--mx) var(--my),#000,transparent 75%)}
-.md9 > :not(.md-x){position:relative}
-
-/* « élégant et simple » : le mot, la notice, un lien ; rien d'autre */
-.mda,.mdb,.mdc{outline:0;font-size:16.5px;line-height:1.55}
-.mda .md-et,.mdb .md-et,.mdc .md-et{margin-bottom:12px;font-size:15.5px}
-.mda .md-to,.mdb .md-to,.mdc .md-to{margin-top:4px;font-size:8.5px;opacity:.85}
-.mda .md-x,.mdb .md-x,.mdc .md-x{font-size:20px;opacity:.4}
-/* a · Le verre nu : sans cadre, un seul filet d'or sous le mot */
-.mda{width:380px;padding:30px 36px 28px;border:0;background:rgba(30,22,15,.5)}
-.mda h3{font-size:40px;margin:0 0 16px;padding-bottom:14px;position:relative}
-.mda h3::after{content:"";position:absolute;left:0;bottom:0;width:42px;height:1px;background:#C9A86A}
-.mda .md-et{margin-top:10px}
-/* b · Suspendu au filet : le verre pend du filet de tête, un fil d'or le long de son bord gauche, il descend comme un store */
-.mdb{width:360px;padding:24px 30px 24px 28px;border:0;border-left:.5px solid #C9A86A;background:rgba(30,22,15,.46);box-shadow:none;transform:none;filter:none;clip-path:inset(0 0 100% 0);transition:opacity .2s,clip-path .65s cubic-bezier(.2,.7,.2,1)}
-.mdb.on{clip-path:inset(0 -10px -60px -10px)}
-.mdb h3{font-size:36px;margin:0 0 2px}
-/* c · Le verre clair : plus léger, plus flou, tout au centre */
-.mdc{width:400px;padding:34px 44px 30px;text-align:center;border:.5px solid rgba(239,229,211,.22);background:rgba(60,46,34,.28);-webkit-backdrop-filter:blur(30px) saturate(1.3) brightness(.82);backdrop-filter:blur(30px) saturate(1.3) brightness(.82);box-shadow:0 30px 60px -24px rgba(0,0,0,.5)}
-.mdc h3{font-size:44px;margin:0}
-.md-tr{display:block;width:5px;height:5px;margin:12px auto 10px;background:#C9A86A;border-radius:50%}
-.mdc p{text-align:left;text-align-last:center}
-
-/* « encore plus élégant, avec tous les éléments » : d la notice, e la marge des pierres, f le verre clair complet */
-.mdd,.mde,.mdf{outline:0;border:0;font-size:16.5px;line-height:1.58;background:rgba(30,22,15,.5)}
-.md-hd{padding-right:30px;display:flex;justify-content:space-between;gap:16px;font:400 8.5px/1 'Outfit',sans-serif;letter-spacing:.26em;text-transform:uppercase;color:#C9A86A;margin-bottom:18px}
-.md-hd span+span{color:rgba(239,229,211,.5)}
-.mdd h3,.mde h3,.mdf h3{font:italic 400 46px/1 'EB Garamond',serif;margin:0;letter-spacing:-.005em}
-.mdd .md-et,.mde .md-et,.mdf .md-et{margin-top:6px;font-size:15px}
-.mdd .md-tr,.mde .md-tr{display:block;width:34px;height:.5px;margin:16px 0 16px;background:#C9A86A;border-radius:0}
-.mdd .md-gm,.mdf .md-gm{gap:22px;margin:8px 0 2px}
-.mdd .md-gm a,.mde .md-gm a,.mdf .md-gm a{font-size:7.5px;letter-spacing:.2em;gap:6px}
-.md-pv{margin:16px 0 0;padding-top:14px;border-top:.5px solid rgba(239,229,211,.16);font:italic 400 14.5px/1.6 'EB Garamond',serif}
-.md-pv .md-lab{font:inherit;letter-spacing:0;text-transform:none;color:rgba(239,229,211,.5);margin-right:2px}
-.md-pv .md-lab::after{content:" —"}
-.md-pv a{border-bottom:0!important;color:#EFE5D3!important;font-style:italic}
-.md-pv a:hover{color:#E7C98E!important}
-.md-bas{margin-top:14px;text-align:right}
-.md-bas .md-to{font-size:8px;letter-spacing:.26em;border:0;color:#C9A86A!important;padding:0}
-/* d · La notice : un seul bloc, en-tête d'or, le mot, un filet court, le texte, les pierres, les renvois en italique */
-.mdd{width:420px;padding:28px 40px 26px}
-/* e · La marge des pierres : les pierres se rangent dans une marge à droite, séparée d'un fil */
-.mde{width:520px;display:grid;grid-template-columns:1fr 70px;gap:0 30px;padding:28px 34px 26px 40px}
-.mde .md-c2{border-left:.5px solid rgba(201,168,106,.35);padding:52px 0 0 22px}
-.mde .md-c2 .md-gm{flex-direction:column;gap:20px;margin:0}
-.mde .md-c3{grid-column:1/-1}
-/* f · Le verre clair complet : plus léger, centré */
-.mdf{width:430px;padding:32px 44px 26px;text-align:center;border:.5px solid rgba(239,229,211,.2);background:rgba(60,46,34,.28);-webkit-backdrop-filter:blur(30px) saturate(1.3) brightness(.8);backdrop-filter:blur(30px) saturate(1.3) brightness(.8)}
-.mdf .md-hd{justify-content:center;gap:10px;padding:0 24px}.mdf .md-hd span+span::before{content:"·";margin-right:10px;color:#C9A86A}
-.mdf .md-tr{display:block;width:4px;height:4px;margin:14px auto 12px;background:#C9A86A;border-radius:50%}
-.mdf p{text-align:left;text-align-last:center}.mdf .md-gm{justify-content:center}
-.mdf .md-pv{text-align:center}.mdf .md-bas{text-align:center}
-
-/* « propose mieux » : un verre plus précieux (arête de lumière, grain, flou profond), une entrée en cascade */
-.mdp{outline:0;border:0;font-size:16.5px;line-height:1.6;background:linear-gradient(170deg,rgba(58,44,31,.5),rgba(20,15,10,.66));-webkit-backdrop-filter:blur(34px) saturate(1.35);backdrop-filter:blur(34px) saturate(1.35);
-  box-shadow:inset 0 1px 0 rgba(255,240,214,.26),inset 0 0 0 .5px rgba(255,240,214,.10),inset 0 -40px 60px -40px rgba(0,0,0,.35),0 50px 90px -30px rgba(0,0,0,.75),0 2px 8px rgba(0,0,0,.25);transform:translateY(-4px);filter:none}
-.mdp::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:screen;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.mdp::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,244,222,.07),transparent 38%)}
-.mdp > *,.mdp .md-c1 > *,.mdp .md-c2 > *{position:relative}
-.mdp.on > :not(.md-c1):not(.md-c2):not(.md-x),.mdp.on .md-c1 > *,.mdp.on .md-c2 > *{animation:md-casc .9s calc(.08s + var(--i,0) * .06s) cubic-bezier(.2,.7,.2,1) both}
-@keyframes md-casc{from{opacity:0;transform:translateY(8px);filter:blur(3px)}}
-.mdp .md-x{position:absolute}
-.mdp .md-hd{padding-right:30px;display:flex;justify-content:space-between;gap:16px;font:400 8.5px/1 'Outfit',sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#C9A86A;margin-bottom:20px}
-.mdp .md-hd span+span{color:rgba(239,229,211,.5)}
-.mdp h3{font:italic 400 54px/.95 'EB Garamond',serif;margin:0;letter-spacing:-.01em;color:#FBF3E4;text-shadow:0 1px 18px rgba(0,0,0,.25)}
-.mdp .md-et{margin-top:8px;font-size:15.5px}
-.mdp .md-tr{display:block;width:40px;height:.5px;margin:18px 0;background:linear-gradient(90deg,#E7C98E,rgba(201,168,106,0))}
-.mdp.on .md-tr{animation:md-trait 1s .35s cubic-bezier(.2,.7,.2,1) both}
-@keyframes md-trait{from{width:0}}
-.mdp p{color:rgba(246,238,224,.92)}
-.mdp .md-gm{gap:26px;margin:14px 0 4px}
-.mdp .md-gm a{font-size:7.5px;letter-spacing:.22em;gap:8px}
-.mdp .md-gm svg{filter:drop-shadow(0 6px 10px rgba(0,0,0,.45)) drop-shadow(0 0 14px rgba(255,236,200,.14))}
-.mdp .md-gm a:hover svg{transform:translateY(-2px) scale(1.04);transition:transform .3s}
-/* g · La double page : à gauche le mot et ses pierres, à droite la notice, séparées par une gouttière d'or */
-.mdg{width:720px;display:grid;grid-template-columns:250px 1fr;padding:34px 40px 30px}
-.mdg .md-c1{padding-right:34px;border-right:.5px solid rgba(201,168,106,.35)}
-.mdg .md-c2{padding:34px 0 0 34px;text-align:justify;hyphens:auto}
-.mdg .md-c2 > p:first-child::first-letter{float:left;font:italic 400 52px/.8 'EB Garamond',serif;color:#E7C98E;margin:6px 8px 0 0}
-.mdg .md-gm{flex-direction:column;align-items:flex-start;gap:16px}.mdg .md-gm a{flex-direction:row;gap:14px}
-/* h · La pierre posée sur le verre : les pierres, grandes, sont serties sur l'arête du verre, à moitié dehors */
-.mdh{width:440px;padding:62px 44px 30px;text-align:center;margin-top:36px}
-.mdh .md-pose{position:absolute!important;left:0;right:0;top:-38px;justify-content:center;gap:30px;margin:0}
-.mdh .md-pose a span{display:none}
-.mdh .md-pose svg{filter:drop-shadow(0 10px 14px rgba(0,0,0,.55)) drop-shadow(0 0 22px rgba(255,236,200,.18))}
-.mdh .md-hc{justify-content:center;gap:10px;padding:0}.mdh .md-hc span+span::before{content:"·";margin-right:10px;color:#C9A86A}
-.mdh .md-tr{margin:18px auto;background:linear-gradient(90deg,rgba(201,168,106,0),#E7C98E,rgba(201,168,106,0));width:70px}
-.mdh p{text-align:left;text-align-last:center}.mdh .md-pv,.mdh .md-bas{text-align:center}
-/* i · Le verre poli : une seule colonne, le verre et la typographie seuls font le luxe */
-.mdi{width:440px;padding:34px 44px 28px}
-
-/* À partir du verre nu (« nu, propose plus beau ») : pas de cadre, un verre très flou et uniforme, tout le contenu, une entrée en cascade */
-.mdn{width:430px;padding:36px 44px 30px;border:0;outline:0;font-size:16.5px;line-height:1.62;background:rgba(22,16,11,.4);-webkit-backdrop-filter:blur(44px) saturate(1.25) brightness(.78);backdrop-filter:blur(44px) saturate(1.25) brightness(.78);box-shadow:0 40px 80px -36px rgba(0,0,0,.6);transform:translateY(-4px);filter:none}
-.mdn > *{position:relative}.mdn .md-x{position:absolute}
-.mdn.on > :not(.md-x){animation:md-casc .9s calc(.08s + var(--i,0) * .06s) cubic-bezier(.2,.7,.2,1) both}
-.mdn .md-hd{padding-right:30px;display:flex;justify-content:space-between;gap:16px;font:400 8.5px/1 'Outfit',sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#C9A86A;margin-bottom:22px}
-.mdn .md-hd span+span{color:rgba(239,229,211,.48)}
-.mdn h3{font:italic 400 50px/.95 'EB Garamond',serif;margin:0;color:#FBF3E4;letter-spacing:-.01em}
-.mdn .md-et{margin-top:8px;font-size:15.5px}
-.mdn .md-tr{display:block;width:42px;height:1px;margin:20px 0 18px;background:#C9A86A}
-.mdn.on .md-tr{animation:md-trait 1s .3s cubic-bezier(.2,.7,.2,1) both}
-.mdn p{color:rgba(246,238,224,.93)}
-.mdn .md-gm{gap:26px;margin:16px 0 4px}.mdn .md-gm a{font-size:7.5px;letter-spacing:.22em;gap:8px}
-.mdn .md-pv{border-top:0;padding-top:0;margin-top:18px}
-/* j · La brume : le verre n'a plus de bords, il se fond dans le tableau comme une haleine sur une vitre */
-.mdj{width:500px;padding:56px 76px 52px;background:rgba(22,16,11,.46);box-shadow:none;-webkit-mask:radial-gradient(farthest-side,#000 74%,transparent);mask:radial-gradient(farthest-side,#000 74%,transparent);-webkit-mask-size:100% 100%;mask-size:100% 100%}
-.mdj{-webkit-mask:linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent),linear-gradient(transparent,#000 12%,#000 88%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent),linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-composite:intersect}
-.mdj .md-x{top:40px;right:58px}
-/* k · Le grand mot qui déborde : le mot, immense, sort du verre par le haut, le reste se tient tranquille dessous */
-.mdk{padding-top:70px}
-.mdk h3{position:absolute!important;top:-28px;left:36px;font-size:84px;line-height:1;white-space:nowrap;text-shadow:0 6px 30px rgba(0,0,0,.35)}
-.mdk .md-hd{margin-bottom:6px}
-.mdk .md-et{margin-top:0}
-/* l · Les pierres éclairées : les pierres reposent sur une lueur chaude, comme sous la lampe d'une vitrine */
-.mdl .md-gm{gap:34px;margin:22px 0 8px}
-.mdl .md-gm a{position:relative}
-.mdl .md-gm a::before{content:"";position:absolute;left:50%;top:22px;width:110px;height:70px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,226,170,.30),transparent);pointer-events:none}
-.mdl .md-gm svg{position:relative;filter:drop-shadow(0 8px 10px rgba(0,0,0,.5))}
-
-/* 4 · Le cartel : une étiquette de musée à l'horizontale, numérotée dans le lexique, gros filet noir en tête */
-.md4{width:660px;display:grid;grid-template-columns:220px 1fr;gap:0 30px;padding:24px 30px 22px;background:#EFE5D3;border-top:6px solid #26221E;box-shadow:0 22px 44px -16px rgba(20,12,6,.55);transform:translateY(12px)}
-.md4.on{transform:none}
-.md4 .md-c1{border-right:.5px solid rgba(38,34,30,.3);padding-right:24px}
-.md4 .md-no{color:#A12C1C}.md4 .md-no span{color:#62584E}
-.md4 h3{font-size:40px;margin-top:14px}
-.md4 .md-c2{padding-top:30px;text-align:justify;hyphens:auto}
-
-/* 5 · La page du dictionnaire : la une s'assombrit, une page s'ouvre au centre, titre courant, lettrine rouge */
-.md-voile{position:fixed;inset:0;z-index:2147482998;background:rgba(18,12,8,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;transition:opacity .4s}
-.md-voile.on{opacity:1}
-.md5{position:fixed;left:50%;top:50%;width:min(560px,92vw);max-height:86vh;overflow:auto;padding:30px 54px 38px;background:#EFE5D3;box-shadow:0 40px 90px -20px rgba(0,0,0,.7);transform:translate(-50%,-46%) rotateX(8deg);transform-origin:50% 0}
-.md5.on{transform:translate(-50%,-50%)}
-.md5::after{content:"";position:absolute;inset:12px;border:.5px solid rgba(38,34,30,.28);pointer-events:none}
-.md-run{display:flex;justify-content:space-between;color:#62584E;border-bottom:.5px solid #26221E;padding:0 0 10px;margin-bottom:26px}
-.md5 .md-x{top:38px;right:44px;display:none}
-.md5 h3{font-size:64px;text-align:center;color:#9C7C46;margin:8px 0 6px}
-.md5 .md-et,.md5 .md-fa{text-align:center}
-.md5 .md-fa{margin-bottom:22px}
-.md5 .md-tx{text-align:justify;hyphens:auto;font-size:18.5px;line-height:1.55}
-.md5 .md-tx p:first-child::first-letter{float:left;font:400 64px/.8 'Libre Caslon Display',serif;color:#A12C1C;margin:6px 8px 0 0}
-.md5 .md-gm{justify-content:center;margin:18px 0}
-.md5 .md-va{text-align:center}
-.md5 .md-to{display:table;margin:12px auto 0}
-
-@media (max-width:760px){
-  .md1,.md2,.mdv{width:calc(100vw - 24px)}
-  .md8{display:block;width:calc(100vw - 24px)!important}.md8 .md-c2{border:0;padding:0}
-  .md-gh{font-size:120px}
-  .md4{width:calc(100vw - 24px);grid-template-columns:1fr}.md4 .md-c1{border:0;padding:0}.md4 .md-c2{padding-top:8px}
-  .md5{padding:24px 26px 30px}.md5 h3{font-size:48px}
-}
-.mdg .md-hd{flex-direction:column;gap:8px;white-space:nowrap;padding:0}
-
-/* ——— m, q, t : la notice par la seule typographie, sur le verre fumé du 3 (aucun filet ajouté, aucun pictogramme) ———
+/* La définition du mot du jour, dans une plaque de verre fumé sans cadre (choisie le 22 décembre 2026), voir motdef.js.
    Trois voix seulement : petites capitales Outfit (repères), Garamond italique (le mot, l'étymologie, les renvois), Garamond romain (la notice).
    Les mesures sont en em : motdef.js règle le corps du verre sur l'échelle de la une (18 px à 1440 px de large). */
+.md{position:absolute;z-index:2147483000;box-sizing:border-box;color:#26221E;font:400 17px/1.5 'EB Garamond',Georgia,serif;-webkit-font-smoothing:antialiased;text-align:left;opacity:0;pointer-events:none;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1),clip-path .55s cubic-bezier(.2,.7,.2,1)}
+.md.on{opacity:1;pointer-events:auto}
 .mty{color:#F4ECDD;font:400 18px/1.58 'EB Garamond',Georgia,serif;background:rgba(32,24,17,.52);-webkit-backdrop-filter:blur(22px) saturate(1.2);backdrop-filter:blur(22px) saturate(1.2);border:0;box-shadow:0 2.2em 4.4em -1.8em rgba(0,0,0,.6);transform:translateY(-.45em);filter:blur(4px);transition:opacity .45s ease,transform .6s cubic-bezier(.2,.7,.2,1),filter .5s ease}
 .mty.on{transform:none;filter:none}
 .mty:focus{outline:0}
@@ -249,7 +20,7 @@
 .mty .mt-r{display:grid;grid-template-columns:max-content 1fr;gap:.3em 1.1em;align-items:baseline;margin:1.45em 0 0;padding:0}
 .mty .mt-r dt{font:500 .472em/1 'Outfit',system-ui,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:rgba(244,236,221,.55);white-space:nowrap;margin:0;padding:0}
 .mty .mt-r dd{margin:0;padding:0;font:italic 400 .93em/1.4 'EB Garamond',Georgia,serif;color:rgba(244,236,221,.9)}
-.mty .mt-r a{color:inherit;text-decoration:none;transition:color .25s}
+.mty .mt-r a{color:inherit;text-decoration:none;white-space:nowrap;transition:color .25s}
 .mty .mt-r a:hover{color:#EBCF98}
 .mty .mt-p{display:flex;justify-content:space-between;align-items:baseline;gap:1.6em;margin-top:1.75em}
 .mty .mt-l{font:500 .528em/1 'Outfit',system-ui,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:#D9BD86;text-decoration:none;transition:color .25s}
@@ -261,26 +32,17 @@ html.mdq-ouv .mjx b,.mjx.mjx-h b{color:#EBCF98}
 .mjx.mjx-h .mjx-k{color:#fff}
 .mjx:hover b{text-decoration:none}
 
-/* m · La notice : sans cadre, suspendue au filet de tête ; son texte tombe sur l'axe de la page (la date, le logo, le titre de la une) */
-.mdm,.mdq{width:26.4em;padding:1.85em 2.45em 2em 2.3em}
-/* tant que ce verre est ouvert, le texte de la une qu'il recouvre en partie (rubrique, titre, chapô) se retire : il ne reste que le tableau */
-html.mdq-m .pv-ct > .hr .hr-t,html.mdq-q .pv-ct > .hr .hr-t{transition:opacity .5s ease}
-html.mdq-pan.mdq-ouv .pv-ct > .hr .hr-t{opacity:0!important}
-/* q · La même dans le cadre d'or du verre fumé (3) */
-.mdq{border:.5px solid rgba(214,184,124,.62)}
-
-/* t · À la place du titre : le logo s'efface, une bande du même verre prend sa place, d'un bord à l'autre de la fenêtre,
-   entre le filet de tête et la barre des rubriques ; le mot en grand à gauche, la notice au milieu, les renvois à droite */
-html.mdq-t nav.glass-nav.ov .hd-t .tt,html.mdq-q nav.glass-nav.ov .hd-t .tt{transition:opacity .6s ease .14s}
+/* le logo s'efface, la plaque se pose à sa place : le mot en grand à gauche, la notice au milieu, les renvois à droite */
+html.mj-on nav.glass-nav.ov .hd-t .tt{transition:opacity .6s ease .14s}
 html.mdq-bande.mdq-ouv nav.glass-nav.ov .hd-t .tt{opacity:0!important;transition:opacity .36s ease}
-.mdt{display:grid;grid-template-columns:minmax(0,34fr) minmax(0,44fr) minmax(0,22fr);column-gap:3.4em;padding:0 var(--cd,8vw) 0 var(--cx,8vw);box-shadow:none;background:rgba(26,19,13,.44);-webkit-backdrop-filter:blur(30px) saturate(1.35) brightness(.86);backdrop-filter:blur(30px) saturate(1.35) brightness(.86);transform:none;filter:none;clip-path:inset(0 0 100% 0);transition:opacity .26s ease,clip-path .26s step-end}
-.mdt.on{clip-path:inset(0);transition:opacity .3s ease,clip-path .75s cubic-bezier(.2,.7,.2,1)}
+.mdt{display:grid;grid-template-columns:minmax(0,34fr) minmax(0,44fr) minmax(0,22fr);column-gap:2.9em;padding:0 1.75em;box-shadow:0 1.6em 3.2em -1.5em rgba(0,0,0,.62);background:rgba(26,19,13,.44);-webkit-backdrop-filter:blur(30px) saturate(1.35) brightness(.86);backdrop-filter:blur(30px) saturate(1.35) brightness(.86);transform:none;filter:none;clip-path:inset(-1em -4em 100% -4em);transition:opacity .26s ease,clip-path .26s step-end}
+.mdt.on{clip-path:inset(-1em -4em -5em -4em);transition:opacity .3s ease,clip-path .75s cubic-bezier(.2,.7,.2,1)}
 /* les notices les plus longues : la colonne du milieu s'élargit */
-.mdt.mt-lg{grid-template-columns:minmax(0,30fr) minmax(0,49fr) minmax(0,21fr);column-gap:3em}
-.mdt .mt-a{display:flex;flex-direction:column;min-width:0;padding:2.09em 0 1.1em}
+.mdt.mt-lg{grid-template-columns:minmax(0,30fr) minmax(0,49fr) minmax(0,21fr)}
+.mdt .mt-a{display:flex;flex-direction:column;min-width:0;padding:1.62em 0 .78em}
 .mdt .mt-k{display:none}
 .mdt .mt-f{order:2;margin-top:0;color:#D9BD86}
-.mdt .mt-w{order:3;margin:auto 0 0 -.03em;font-size:6.6em;line-height:.92}
+.mdt .mt-w{order:3;margin:auto 0 0 -.03em;font-size:6.1em;line-height:.92}
 .mty .mt-w.mt-2l{line-height:1.02}
 .mdt .mt-w.mt-2l{line-height:.98}
 .mdt .mt-t{align-self:start;margin:0;padding-top:1.65em;font-size:.96em;line-height:1.52}
@@ -291,9 +53,3 @@ html.mdq-bande.mdq-ouv nav.glass-nav.ov .hd-t .tt{opacity:0!important;transition
 /* téléphone : le verre prend la largeur de l'écran, sous le mot */
 .mty.mt-tel{width:calc(100vw - 24px);padding:1.6em 1.5em 1.7em}
 .mty.mt-tel .mt-w{font-size:3.1em}
-/* q, la plaque de verre : la même composition dans un verre fumé au fin cadre d'or, qui flotte dans la place du titre */
-.mdq.mdt{outline:0;border:.5px solid rgba(214,184,124,.62);box-shadow:0 1.6em 3.2em -1.5em rgba(0,0,0,.62);clip-path:inset(-1em -4em 100% -4em)}
-.mdq.mdt.on{clip-path:inset(-1em -4em -5em -4em)}
-.mdq.mdt .mt-a{padding:1.62em 0 .78em}
-.mdq.mdt .mt-w{font-size:6.1em}
-.mdq.mdt{column-gap:2.9em}
