@@ -1,46 +1,35 @@
-/* Les décors de chaque époque. Préhistoire, Antiquité, Moyen Âge, Renaissance : un décor composé avec les pièces retenues par
-   Laura-Rachel le 21 décembre ; Grand Siècle et Lumières : cinq au choix, a à e (?dc=…). Pièces d'Eugène Cicéri (Met, domaine public),
-   le numéro est celui de l'objet au musée. Une pièce : [fichier, x, largeur, bas, retournée, taille d'apparition] (voir decors.js).
-   22 décembre : chaque pièce ne passe qu'une fois (aucun doublon, aucune copie en miroir) ; un bord droit de feuille ne se voit
-   jamais (découpé aux ciseaux, ou la pièce n'apparaît qu'une fois ce bord sorti de l'écran) ; aucun terrain seul au milieu. */
+/* Le paysage de chaque époque : sa toile de fond, son sol, ses pièces plantées de chaque côté (voir decors.js).
+   Toiles de fond et pièces : aquarelles et maquettes découpées d'Eugène Cicéri, peintre décorateur de l'Opéra de Paris (1813-1890) ;
+   le château de Versailles vu des jardins, par Louis Nicolas de Lespinasse (1779). Metropolitan Museum of Art, domaine public ;
+   le numéro est celui de l'objet au musée. Les pièces sont celles que Laura-Rachel a retenues le 21 décembre.
+   Règles du 22 décembre : chaque pièce ne passe qu'une fois (aucun doublon, aucun miroir d'une même pièce) ; un bord coupé de feuille
+   ne se voit jamais ; les pièces restent sur les côtés, le milieu est libre ; tout appartient à son époque. */
 (function () {
-  function P(f, r, w, b) { return ['p-' + f, 0, w || 1.95, b || .93, r ? 1 : 0, 0, 0]; }      // un portique d'arbres, qu'on voit venir de loin
-  function G(f, r, w, b) { return ['p-' + f, 0, w || 2.4, b || .95, r ? 1 : 0, -1, 0]; }      // une voûte, un rideau : sort de l'air quand les bords de sa feuille ont quitté l'écran
-  function F(f, r, w, b) { w = w || 2.3; return ['p-' + f, 0, w, b || .95, r ? 1 : 0, 1.8 / w, 0, 1.65, 1]; }  // un rideau d'arbres : sort de l'air quand il déborde l'écran, puis descend dans les dessous
-  function E(f, x, w, b, r) { return ['p-' + f, x, w, b || .9, r ? 1 : 0]; }                  // une pièce posée (châssis de côté, fabrique)
-  function T(f, x, w, b, r) { return ['p-' + f, x, w, b || .9, r ? 1 : 0]; }                  // un terrain (balustrade, bassin)
-  function V(f, x, w, b, a) { return ['p-' + f, x, w, b || .95, 0, a]; }                      // une galerie haute : n'apparaît qu'une fois le haut de sa feuille sorti de l'écran
-  function H(f, x) { return ['p-' + f, x, .6, 1, 0, 0, 0, 0, 0, 0, 'h']; }                   // 22 décembre : une coulisse haute (moitié de rideau, d'arche) : le haut de sa feuille reste au-dessus de l'écran
-  function C(f, w) { return [E(f + 'G', -.6, w || .6, .95), E(f + 'D', .6, w || .6, .95)]; }   // les deux moitiés d'un portique, en coulisses à gauche et à droite
-  function D(c, h) { c[9] = h; return c; }                                                    // un demi-portique : 'g' la moitié gauche, 'd' la droite
-  var LAM = [['p-387289', 0, 1.9, .4, 0, 0, 0], E(358943, -.72, .5, .95), E(358943, .72, .5, .95, 1)];
+  /* Une pièce plantée : f (fichier), c (côté : -1 à gauche, 1 à droite) et son « portrait » : quand son ancre est à ua (part de la largeur) de l'axe,
+     elle a la hauteur t (part de la hauteur de scène). an : place de l'ancre dans sa largeur depuis son bord intérieur ; e : part enfoncée sous le sol ;
+     k : côté extérieur coupé (jamais à l'écran) ; h : part haute de l'image gardée au-dessus de l'écran (voûte, haut coupé) ; u : place dans l'époque (0 à 1) ; r : retournée */
+  function p(f, c, ua, t, o) { o = o || {}; o.f = 'p-' + f; o.c = c; o.ua = ua; o.t = t; if (o.e == null) o.e = .035; return o; }
+  function deux(f, ua, t, o) { o = o || {}; var a = {}, b = {}, n; for (n in o) { a[n] = o[n]; b[n] = o[n]; } return [p(f + 'G', -1, ua, t, a), p(f + 'D', 1, ua, t, b)]; }   // les deux moitiés d'un portique, de part et d'autre
+  function plat(l) { return [].concat.apply([], l); }
   window.__DECORS = {
-    0: [   // la Préhistoire : la caverne, puis le grand pilier de la grotte et sa voûte rompue ; rien de bâti, aucune pierre seule
-      { n: 'La caverne', pl: [C(387341)] }
-    ],
-    1: [   // l'Antiquité : les palmiers, le temple, la pirogue (la bande de mer, terrain seul au milieu, est retirée)
-      { n: 'Palmiers, temple et pirogue', pl: [[E(358706, -.6, .62, .9, 1)], [E('387300a', -.72, .55, .93), E('387300b', .66, .62, .93)], [E(359052, .66, .62, .93)],
-        [E(358697, -.5, .6, .92)], [E('387314a', -.5, .66, .93), E('387314b', .66, .6, .93)]] }
-    ],
-    2: [   // le Moyen Âge : la fontaine gothique, le grand arbre, l'arche au lierre, la galerie peinte
-      { n: 'L\u2019arche au lierre', pl: [[E(359108, -.46, .42)], [E(387301, .4, .62, .93)], [H('358941G', -.6), H('358941D', .6)]] }
-    ],
-    3: [   // la Renaissance : la villa, les pins, les fleurs, le treillage
-      { n: 'Villa, pins et treillage', pl: [[E(357991, -.34, .62)], C(387352), [E(387356, .5, .36)], C(359276)] }
-    ],
-    4: [
-      { n: 'Le rideau', pl: [[H('387324G', -.6), H('387324D', .6)], [E(359278, .5, .6)]] },
-      { n: 'Le lambrequin', pl: [[T(359294, 0, 1.2)], LAM, [E(359091, .3, .42)], LAM] },
-      { n: 'Le dais', pl: [[T(359294, 0, 1.2)], [['p-358954', 0, 2.4, .42, 0, -1, 1]], [E(359091, -.3, .42)], [G(387324)]] },
-      { n: 'La terrasse', pl: [[T(359280, 0, 1.4)], [P(387312)], [E(359278, 0, .6)], [P(387312, 1)]] },
-      { n: 'Le bassin', pl: [[E(359278, 0, .7)], [['p-387289', 0, 1.9, .4, 0, 0, 0]], [T(359294, 0, 1.2)], [['p-387289', 0, 1.9, .4, 1, 0, 0]]] }
-    ],
-    5: [
-      { n: 'Le bosquet', pl: [C(387312), C(387288)] },
-      { n: 'La rocaille', pl: [[E(359091, -.28, .42)], [['p-387288', 0, 1.95, .95, 0, 0, 0]], [E(359278, .5, .6)], [['p-387288', 0, 1.95, .95, 1, 0, 0]]] },
-      { n: 'La treille', pl: [[E(359278, 0, .6)], [['p-387320', 0, 2.4, .62, 0, -1, 1]], [T(359294, 0, 1.2)], [['p-387320', 0, 2.4, .62, 1, -1, 1]]] },
-      { n: 'Le naufrage', pl: [[E(359049, .1, 1.0)], [P(387314)], [E(387356, -.3, .42)], [P(387314, 1)]] },
-      { n: 'Le parc', pl: [[E(359091, -.3, .42)], [E(387301, .22, 1.6, .93)], [T(359294, 0, 1.2)], [E(387301, -.22, 1.6, .93, 1)]] }
-    ]
+    0: [{ n: 'La caverne', pl: [p('387341G', -1, .27, 1.6, { an: .36, h: .27, zc: -.3, X: 6, g: 34, e: 0, bi: 0 }), p('387341D', 1, .27, 1.6, { an: .4, h: .27, zc: -.3, X: 6, g: 34, e: 0, bi: 0 })] }],
+    1: [{ n: 'Palmiers, olivier et temple', pl: [
+      p('387300a', -1, .3, .52, { an: 0, u: 0 }), p(358706, 1, .3, .36, { an: 0, u: .22 }), p('387300b', -1, .3, .52, { an: 0, r: 1, u: .45 }),
+      p(359052, 1, .3, .55, { an: 0, u: .68 }), p(358697, -1, .3, .4, { an: 0, u: .92 })] }],
+    2: [{ n: 'La fontaine, l\u2019arbre et l\u2019arche au lierre', pl: [p(359108, -1, .3, .36, { an: 0, u: .08 }), p(387301, 1, .3, .5, { an: 0, u: .42 }), p('358941D', -1, .3, 1.25, { an: .45, h: .3, r: 1, u: .8 })] }],
+    3: [{ n: 'La villa et les pins', pl: [p(357991, 1, .3, .34, { an: 0, u: .05 }), p('387352G', -1, .3, .55, { an: 0, u: .5 }), p('387352D', 1, .3, .52, { an: 0, u: 1 })] }],
+    4: [{ n: 'Le rideau', pl: [p('387324G', -1, .36, 1.6, { an: .55, h: .3, zc: 101.2, X: 6, g: 26, e: 0, bi: 0 }), p('387324D', 1, .36, 1.6, { an: .55, h: .3, zc: 101.2, X: 6, g: 26, e: 0, bi: 0 })] }],
+    5: [{ n: 'Le bosquet', pl: [p('387312G', -1, .3, .52, { an: 0, u: .1 }), p('387312D', 1, .3, .52, { an: 0, u: .85 })] }]
   };
+  /* Les toiles de fond : f (fichier), a (largeur / hauteur), vh (ligne d'horizon, part de la hauteur de la toile), w (largeur à l'écran, en largeurs de scène),
+     cx (décalage, idem), fl, ft (fondus des côtés et du haut, parts de la toile, pour une toile plus étroite que la scène), fb (bande de sol lointain sous l'horizon, part de la hauteur de scène),
+     v (voile d'air), vb (voile de plus vers le bas), ciel (haut du ciel), brume (l'air de l'horizon), sol (au loin, devant nous) */
+  window.__FONDS = [
+    { f: 'f-387372', a: 1.8619, vh: .8327, w: .8, cx: 0, fl: .17, ft: .38, fb: .07, v: .1, vb: .55, ciel: [224, 222, 212], brume: [237, 236, 226], sol: [[224, 221, 206], [190, 177, 150]] },   // la Préhistoire : les glaces (Cicéri, 387372)
+    { f: 'f-357876', a: 1.5915, vh: .7322, w: 1.1, cx: 0, fl: 0, ft: 0, fb: .1, v: .12, vb: .5, ciel: [214, 218, 216], brume: [237, 235, 224], sol: [[220, 211, 182], [205, 181, 138]] },   // l'Antiquité : la plaine aux palmiers et les monts (Cicéri, 357876)
+    { f: 'f-341084', a: 2.5723, vh: .9604, w: .6, cx: 0, fl: .2, ft: 0, fb: .03, v: .2, vb: .45, ciel: [208, 213, 211], brume: [234, 233, 223], sol: [[208, 208, 178], [164, 160, 120]] },   // le Moyen Âge : le château sur sa colline (Cotman, 341084), sans son ciel d'orage
+    { f: 'f-387327', a: 1.9769, vh: .75, w: 1.1, cx: 0, fl: 0, ft: 0, fb: .05, v: .1, vb: .5, ciel: [234, 228, 218], brume: [242, 238, 227], sol: [[228, 216, 192], [208, 187, 150]] },      // la Renaissance : la côte italienne (Cicéri, 387327)
+    { f: 'f-337694', a: 2.2409, vh: .9627, w: 1.1, cx: 0, fl: 0, ft: 0, fb: .02, v: .22, vb: .4, ciel: [206, 214, 208], brume: [234, 230, 218], sol: [[228, 220, 202], [206, 193, 166]] },        // le Grand Siècle : Versailles vu des jardins (Lespinasse, 337694)
+    { f: 'f-387326', a: 2.0117, vh: .7405, w: 1.1, cx: 0, fl: 0, ft: 0, fb: .07, v: .06, vb: .5, ciel: [226, 221, 208], brume: [234, 233, 221], sol: [[216, 215, 188], [174, 174, 132]] }    // les Lumières : le lac du parc (Cicéri, 387326)
+  ];
 })();
