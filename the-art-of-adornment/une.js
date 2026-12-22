@@ -61,7 +61,7 @@
     vi.forEach(function (e) {
       var b = e._fil; if (!b || !b.isConnected) { b = e._fil = el('b', e.className); b._i = e; fl.appendChild(b); } else if (/une-out/.test(e.className) && b.className !== e.className) b.className = e.className;
       if (!fils) { b.style.display = 'none'; return; }
-      var o = O[+e.dataset.i], g = poser(o, W, H, hw, true), m = 'url(une-' + o.k + '-fil.webp) ' + g.x + 'px ' + g.y + 'px/' + g.w + 'px ' + g.h + 'px no-repeat';
+      var o = O[+e.dataset.i], g = poser(o, W, H, hw, true), m = 'url(une-' + o.k + '-fil.webp?v=2210) ' + g.x + 'px ' + g.y + 'px/' + g.w + 'px ' + g.h + 'px no-repeat';
       b.style.cssText = 'position:absolute;display:block;left:0;top:0;width:' + W + 'px;height:' + H + 'px;background:' + fils + ';-webkit-mask:' + m + ';mask:' + m;
     });
     [].forEach.call(fig.querySelectorAll(':scope > i'), function (e) {

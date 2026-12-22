@@ -286,5 +286,5 @@ html[class*=v21-tl] .v21-lb{top:82px;gap:6px}
 html[class*=v21-tl] .v21-lb em{font-size:8.5px}
 html[class*=v21-tl] .v21-lb b{font-size:19px}
 html[class*=v21-tl] .v21-rg{top:-11px;font-size:8px}
-html:is(.v21-tl3,.v21-tl4) #host .tg > .pv-cap .mp-ats{visibility:hidden}
+html[class*=v21-tl] #host .tg > .pv-cap .mp-ats{visibility:hidden}   /* le sous-titre est écrit par la page, juste sous le titre */
 html[class*=v21-tl] #host .tg > .pv-cap .mp-ats{font-size:19px!important}
