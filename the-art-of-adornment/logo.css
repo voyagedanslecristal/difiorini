@@ -45,3 +45,11 @@ html.lg-on.nv-une body nav.glass-nav.tb.tb.tb.tb:not(.ov) .hd-2 a{border-bottom-
 html.lg-on.nv-une body nav.glass-nav.tb.tb.tb.tb:not(.ov) .hd-2 a::before,html.lg-on.nv-une body nav.glass-nav.tb.tb.tb.tb:not(.ov) .hd-2 a::after{display:none!important}
 html.lg-on.nv-une body nav.glass-nav.tb.tb.tb.tb:not(.ov)::after{display:none!important}
 }
+
+/* ——— le pli en douceur (22 décembre 2026) : la barre repliée arrive en fondu, le logo et les rubriques un rien après ——— */
+@media (min-width:901px) and (prefers-reduced-motion:no-preference){
+@keyframes lg-voile{from{opacity:0}to{opacity:1}}
+@keyframes lg-glisse{from{opacity:0;translate:0 -6px}to{opacity:1;translate:none}}
+html.lg-entre.nv-une body nav.glass-nav.tb:not(.ov){animation:lg-voile .45s ease-out both}
+html.lg-entre.nv-une body nav.glass-nav.tb:not(.ov) .hd-1>*,html.lg-entre.nv-une body nav.glass-nav.tb:not(.ov) .hd-2{animation:lg-glisse .55s cubic-bezier(.2,.7,.2,1) .05s both}
+}
