@@ -199,7 +199,6 @@
       maisons: { fr: 'Charles Sprague Pearce, Le Joaillier arabe, vers 1882' + MET, en: 'Charles Sprague Pearce, The Arab Jeweler, ca. 1882' + MET, it: 'Charles Sprague Pearce, Il gioielliere arabo, 1882 circa' + MET, zh: '查尔斯·斯普拉格·皮尔斯，《阿拉伯珠宝匠》，约1882年' + MZ },
       clients: { fr: 'Jean-Auguste-Dominique Ingres, La Princesse de Broglie, 1851-1853' + MET, en: 'Jean Auguste Dominique Ingres, The Princesse de Broglie, 1851–53' + MET, it: 'Jean-Auguste-Dominique Ingres, La principessa di Broglie, 1851-1853' + MET, zh: '让-奥古斯特-多米尼克·安格尔，《布罗伊公主》，1851–1853年' + MZ }
     }, TK = { fr: 'Trois essais', en: 'Three essays', it: 'Tre saggi', zh: '三篇文章' };
-    CRM = CR;
     var bg = el('div', 'tj-bg'); bg.setAttribute('aria-hidden', 'true'); nav.appendChild(bg);
     /* où se pose le tableau : sur la une, il prend la place de l'image jusqu'au bas du tableau de la une ; ailleurs, c'est une bande sous le menu */
     function geo() {
@@ -251,49 +250,7 @@
     if (x && x.dataset.l !== L()) { x.dataset.l = L(); x.innerHTML = '<a href="' + LEX + '#encyclopedie">' + esc(u.en) + '</a><a href="' + LEX + 'pierres/">' + esc(u.pi) + '</a>'; }
     if (mm) { $('a.tb-xm', mm).forEach(function (a) { a.remove(); }); var ml = q1('.tb-l', mm); [[u.en, '#encyclopedie'], [u.pi, 'pierres/']].forEach(function (v) { var a = el('a', 'tb-xm'); a.href = LEX + v[1]; a.textContent = v[0]; mm.insertBefore(a, ml); }); }
   }
-  /* La bande des quatre essais « comme le menu » (21 décembre 2026 ; styles : une-plus.css). Grand écran seulement.
-     Au repos : les quatre essais sous leur filet, et plus d'air en bas, car les repères du tableau montent au bout du filet.
-     Au survol d'un titre, la une change de tableau comme dans le menu : celui de l'essai sort de l'ombre,
-     sa rubrique, son titre et son chapô prennent la place du titre de la une. Quitter la bande rend la une. */
-  var CRM, hmt = 0, hmr = 0, hme = 0, hmq = 0, hm1 = 0;
-  function bandeM() {
-    var hr = q1('.hr.hr-f', host), l = hr && q1('.hr-l', hr), tx = hr && q1('.hr-t', hr), nav = q1('nav.tb');
-    /* si la une a été quittée pendant qu'un essai la tenait (essai ouvert d'un clic), l'en-tête retrouve sa figure */
-    if (nav && nav.classList.contains('up-es') && !(hr && hr.classList.contains('up-es'))) nav.classList.remove('up-es');
-    if (!l || !tx) return; var as = $('a[data-slug]', l); if (!as.length) return;
-    var root = document.documentElement; root.classList.add('up-hbm'); hm1 = 1;
-    var eb = q1('.up-eb', hr); if (!eb) { eb = el('div', 'up-eb'); eb.setAttribute('aria-hidden', 'true'); hr.insertBefore(eb, q1('.hr-go', hr) || q1('.hr-b', hr)); }
-    var et = q1('.up-et', tx); if (!et) { et = el('div', 'up-et', '<div class="hr-k"></div><div class="hr-h"></div><div class="hr-s"></div>'); et.setAttribute('aria-hidden', 'true'); tx.appendChild(et); }
-    var ec = q1('.up-ec', hr); if (!ec) { ec = el('div', 'hr-c up-ec'); ec.setAttribute('aria-hidden', 'true'); hr.appendChild(ec); }
-    /* où commence le tableau (sous le menu) et où passe le filet de la bande, en points de la page agrandie.
-       Le haut du tableau ne se mesure que lorsque l'en-tête est posé sur la une, en haut de page : dès que la page défile,
-       l'en-tête se replie et le tableau garde sa place dans la une. */
-    var hb = hr.getBoundingClientRect(), z = hr.offsetWidth ? hb.width / hr.offsetWidth : 1, ly = ((hb.bottom - l.getBoundingClientRect().top) / z).toFixed(1) + 'px';
-    var h2 = nav && nav.classList.contains('ov') && Math.abs(hb.top + (window.scrollY || 0)) < 3 && q1('.hd-2', nav); hme = !h2;
-    if (h2) { var en = Math.round((h2.getBoundingClientRect().bottom - hb.top) / z) + 'px'; if (hr.style.getPropertyValue('--en') !== en) hr.style.setProperty('--en', en); }
-    if (hr.style.getPropertyValue('--ly') !== ly) hr.style.setProperty('--ly', ly);
-    function montrer(a) {
-      clearTimeout(hmt); var r = a.dataset.rb || '', im = q1('img[data-r="' + r + '"]', eb); if (!im) { im = el('img'); im.alt = ''; im.dataset.r = r; im.src = 'menu-' + r + '.jpg'; eb.appendChild(im); }
-      eb.dataset.r = r; void im.offsetWidth; $('img', eb).forEach(function (x) { x.classList.toggle('on', x === im); });
-      if (et.dataset.s !== a.dataset.slug) {
-        var cd = q1('.pv-cds a.pv-cd[data-slug="' + a.dataset.slug + '"] .pv-sf', host), k = q1('.hr-lk', a), tt = q1('.hr-lt', a);
-        et.dataset.s = a.dataset.slug; et.classList.remove('on'); et.children[0].textContent = k ? k.textContent : ''; et.children[1].textContent = tt ? tt.textContent : ''; et.children[2].textContent = cd ? cd.textContent : ''; void et.offsetWidth;
-      }
-      var c = (CRM && CRM[r]) || {}; ec.textContent = c[L()] || c.en || '';
-      et.classList.add('on'); as.forEach(function (x) { x.classList.toggle('on', x === a); }); hr.classList.add('up-es'); if (nav) nav.classList.add('up-es');
-    }
-    function cacher() { clearTimeout(hmt); hmt = setTimeout(function () { hr.classList.remove('up-es'); if (nav) nav.classList.remove('up-es'); et.classList.remove('on'); et.dataset.s = ''; as.forEach(function (x) { x.classList.remove('on'); }); }, 160); }
-    if (!l.dataset.hm) {
-      l.dataset.hm = '1';
-      as.forEach(function (a) { a.addEventListener('mouseenter', function () { montrer(a); }); a.addEventListener('focus', function () { montrer(a); }); });
-      l.addEventListener('mouseleave', cacher); l.addEventListener('focusout', function (ev) { if (!l.contains(ev.relatedTarget)) cacher(); });
-    }
-    if (!hmr) { hmr = 1; addEventListener('resize', function () { requestAnimationFrame(bandeM); }); if (document.fonts && document.fonts.ready) document.fonts.ready.then(bandeM); setTimeout(bandeM, 900); setTimeout(bandeM, 2400);
-      /* une mesure restée en attente (page chargée ou redimensionnée alors qu'elle avait défilé) se fait au retour en haut de page */
-      addEventListener('scroll', function () { if (hme && (window.scrollY || 0) < 28) { clearTimeout(hmq); hmq = setTimeout(bandeM, 420); } }, { passive: true }); }
-  }
-  function tout() { t = 0; savoirs(); if (q1('.pv-ar', host)) return; selection(); vitrine(); bandeau(); separe(); rubriques(); bandeM(); }
-  new MutationObserver(function () { if (!hm1) bandeM();   /* dès que la une existe, sans attendre l'image suivante : la bande ne paraît jamais dans son ancien dessin */
-    if (!t) t = requestAnimationFrame(tout); }).observe(host, { childList: true, subtree: true });
+  function tout() { t = 0; savoirs(); if (q1('.pv-ar', host)) return; selection(); vitrine(); bandeau(); separe(); rubriques(); }
+  new MutationObserver(function () { if (!t) t = requestAnimationFrame(tout); }).observe(host, { childList: true, subtree: true });
   tout();
 })();
