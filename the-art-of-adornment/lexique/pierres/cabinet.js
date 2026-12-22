@@ -16,6 +16,8 @@
   const MAJ = '22 décembre 2026', MAJISO = '2026-12-22', BASE = 'https://adornment.art/lexique/pierres/', TI = 'The Art of Adornment. Lexique des pierres';
   const root = document.getElementById('cb'); if (!root) return;
   const MOTEUR = window.TAOAPierre3D ? window.TAOAPierre3D.creer() : null;
+  /* au téléphone, trois parcours à l’essai (22 décembre 2026) : ?m=a la pierre d’abord, b le rang de pierres, c la liste puis la pierre */
+  const M = ((location.search.match(/[?&]m=([abc])/) || [])[1]) || 'b'; document.documentElement.classList.add('cb-m' + M);
   const CLASSES = ['Pierres précieuses', 'Pierres fines', 'Gemmes organiques', 'Nom ancien'];
 
   Promise.all(['../lexique.json', 'donnees.json'].map(u => fetch(u + '?v=2430').then(r => r.json()))).then(([D, X]) => {
@@ -40,6 +42,7 @@
     const GIS = (() => { const c = {}; P.forEach(p => p.gis.forEach(g => { c[g] = (c[g] || 0) + 1; })); return Object.keys(c).filter(k => c[k] > 1).sort((a, b) => c[b] - c[a] || a.localeCompare(b, 'fr')); })();
 
     /* ---------- le bâti ---------- */
+    const VIDE = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
     const lp = q => `<a href="#pierre-${q.s}" data-s="${q.s}">${esc(q.n)}</a>`;
     const palier = p => p.h0 == null ? '–' : String(Math.floor(p.hm + .001));   /* le degré de dureté, qui tient lieu d’initiale */
     root.innerHTML = `
@@ -49,7 +52,7 @@
         <div class="et-ou"><button data-a="citer">Citer</button><button data-a="aide">Aide</button></div>
       </div>
       <header class="et-hd">
-        <div class="et-b1"><h1 class="et-t">Lexique<br>des pierres</h1><p class="et-ap"></p></div>
+        <div class="et-b1"><h1 class="et-t">Lexique <br>des pierres</h1><p class="et-ap"></p></div>
         <div class="et-b2">
           <nav class="et-dm" aria-label="Classes"><button data-f="" class="on">Toutes les pierres <span>${P.length}</span></button>${CLASSES.map(c => `<button data-f="${esc(c)}">${esc(cap(c.replace('Pierres ', '').replace('Gemmes ', '')))} <span>${P.filter(p => p.cl === c).length}</span></button>`).join('')}</nav>
           <ol class="et-ix">${P.map((p, i) => { const k = palier(p); return `<li${!i || palier(P[i - 1]) !== k ? ` data-l="${k}"` : ''}>${lp(p)}</li>`; }).join('')}</ol>
@@ -58,9 +61,11 @@
       </header>
       <div class="et-rg">
         <div class="et-g1"><span class="et-lb">Rechercher</span><a class="et-rt" href="#" tabindex="-1">Lexique des pierres</a></div>
-        <div class="et-g2"><label class="sl-q"><input type="search" placeholder="Une pierre, une espèce, un gisement" aria-label="Chercher dans le lexique des pierres" autocomplete="off"></label><p class="et-nb" aria-live="polite"></p></div>
+        <div class="et-g2"><label class="sl-q"><input type="search" placeholder="Une pierre, une espèce, un gisement" aria-label="Chercher dans le lexique des pierres" autocomplete="off"></label><p class="et-nb" aria-live="polite"></p><button class="cb-fe" data-a="fermer">Fermer</button></div>
         <div class="et-g3"></div>
       </div>
+      <nav class="cb-ra" aria-label="Les pierres"><button data-a="liste"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" /><path d="M13 13l5 5"/></svg><span>Chercher</span></button><div>${P.map(p => `<a href="#pierre-${p.s}" data-s="${p.s}"><img data-h="${p.s}" src="${VIDE}" alt="" width="46" height="46"><span>${esc(p.n)}</span></a>`).join('')}</div></nav>
+      <nav class="cb-pb" aria-label="Parcourir"></nav>
       <div class="sl-app">
         <aside class="sl-l">
           <div class="sl-fc">
@@ -91,7 +96,7 @@
     /* ---------- les vignettes : la pierre polie, rendue une fois ---------- */
     const TH = {};
     if (MOTEUR) { const c = document.createElement('canvas'); c.width = c.height = 96; let k = 0;
-      const pas = () => { const p = P[k++]; if (!p) return; if (p.d3) { MOTEUR.dessiner(c, p.n, 1, .6, 2, .8); TH[p.s] = c.toDataURL('image/png'); const im = rs.querySelector(`li[data-s="${p.s}"] img`); if (im) im.src = TH[p.s]; } setTimeout(pas, 30); };
+      const pas = () => { const p = P[k++]; if (!p) return; if (p.d3) { MOTEUR.dessiner(c, p.n, 1, .6, 2, .8); TH[p.s] = c.toDataURL('image/png'); root.querySelectorAll(`li[data-s="${p.s}"] img,img[data-h="${p.s}"]`).forEach(im => { im.src = TH[p.s]; }); } setTimeout(pas, 30); };
       setTimeout(pas, 400); }
 
     /* ---------- la recherche, les facettes, les tris ---------- */
@@ -111,7 +116,7 @@
       list.forEach(p => {
         const k = tri === 'az' ? plain(p.n)[0].toUpperCase() : tri === 'esp' ? p.esp : (p.h0 == null ? 'Hors échelle' : 'Dureté ' + palier(p));
         if (k !== g) { g = k; h += `<li class="sl-lt${tri === 'az' ? '' : ' sl-lw'}" aria-hidden="true">${esc(k)}</li>`; }
-        h += `<li role="option" data-s="${p.s}"${p === cur ? ' class="on"' : ''}><span class="sl-th">${p.d3 ? `<img src="${TH[p.s] || 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='}" alt="" width="40" height="40">` : ''}</span><span class="sl-ri"><span class="sl-rt"><b>${hl(p.n)}</b><i>${esc(p.dur)}</i></span><span class="sl-rf">${hl(p.esp)}</span></span></li>`;
+        h += `<li role="option" data-s="${p.s}"${p === cur ? ' class="on"' : ''}><span class="sl-th">${p.d3 ? `<img src="${TH[p.s] || VIDE}" alt="" width="40" height="40">` : ''}</span><span class="sl-ri"><span class="sl-rt"><b>${hl(p.n)}</b><i>${esc(p.dur)}</i></span><span class="sl-rf">${hl(p.esp)}</span></span></li>`;
       });
       rs.innerHTML = h || '<li class="sl-lt sl-lw">Aucune pierre ne répond à cette recherche.</li>';
     }
@@ -221,6 +226,8 @@
     function registre(p) {
       const a = P[(p.i + P.length - 1) % P.length], b = P[(p.i + 1) % P.length];
       $('.et-g3').innerHTML = `<p class="et-pg">Notice ${p.i + 1} sur ${P.length}<span>${lp(a)}${lp(b)}</span></p>`;
+      $('.cb-pb').innerHTML = M === 'c' ? `<button data-a="retour">← Toutes les pierres</button><span>${lp(a)}${lp(b)}</span>` : `${lp(a)}<button data-a="liste">Toutes les pierres</button>${lp(b)}`;
+      { const d = $('.cb-ra div'); d.querySelectorAll('a').forEach(x => { const y = x.dataset.s === p.s; x.classList.toggle('on', y); if (y) d.scrollTo({ left: x.offsetLeft - (d.clientWidth - x.offsetWidth) / 2, behavior: 'smooth' }); }); }
       $$('.et-ix a').forEach(x => { if (x.dataset.s === p.s) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current'); });
     }
     if (window.matchMedia('(hover:hover)').matches) { const ix = $('.et-ix'); let t;   /* au doigt, pas de survol : la définition bougerait sous le doigt */
@@ -244,9 +251,19 @@
       document.title = p.n + ' · Lexique des pierres · The Art of Adornment';
       if (!quiet) history.replaceState(null, '', '#pierre-' + p.s);
     }
-    /* au téléphone, la notice est sous la liste : choisir une pierre y conduit */
-    const petit = window.matchMedia('(max-width:760px)');
-    function choisir(p) { open(p); if (petit.matches) scrollTo({ top: cc.getBoundingClientRect().top + scrollY - $('.et-rg').offsetHeight, behavior: 'smooth' }); }
+    /* ---------- le téléphone : la pierre d’abord ; la liste est une feuille que l’on ouvre, ou (c) la page d’où l’on part ---------- */
+    const petit = window.matchMedia('(max-width:760px)'), H = document.documentElement; let retour = 0;
+    const feuille = oui => { H.classList.toggle('cb-lo', oui); if (oui) { const li = rs.querySelector('li.on'), l = $('.sl-l'); l.scrollTop = li ? li.offsetTop - l.clientHeight / 2 : 0; } };
+    const page = p => { if (!H.classList.contains('cb-no')) { retour = scrollY; H.classList.add('cb-no'); } scrollTo(0, 0); };
+    const sommaire = () => { H.classList.remove('cb-no'); scrollTo(0, retour); };
+    function choisir(p) {
+      if (petit.matches && M === 'c' && !H.classList.contains('cb-no')) history.pushState({ cb: 1 }, '', '#pierre-' + p.s);
+      open(p); if (!petit.matches) return;
+      if (M === 'c') return page(p);
+      feuille(false); scrollTo({ top: M === 'b' ? $('.cb-ra').offsetTop : 0, behavior: 'auto' });
+    }
+    if (M === 'c') window.addEventListener('popstate', () => { const p = by[location.hash.replace('#pierre-', '')]; if (p) { open(p, 1); page(p); } else sommaire(); });
+    { const dm = $('.et-dm'), chez = dm.parentNode, range = () => petit.matches ? $('.sl-l').prepend(dm) : chez.prepend(dm); petit.addEventListener('change', () => { range(); feuille(false); }); range(); }
     const voisin = d => { const L = list.length ? list : P, k = L.indexOf(cur); open(L[((k < 0 ? 0 : k + d) + L.length) % L.length]); };
 
     /* ---------- les gestes ---------- */
@@ -267,8 +284,11 @@
       if (b.closest('.sl-tr')) { tri = b.dataset.v; $$('.sl-tr button').forEach(x => x.classList.toggle('on', x === b)); run(); return; }
       const a = b.dataset.a;
       if (a === 'jouer') jouer();
+      else if (a === 'liste') feuille(true);
+      else if (a === 'fermer') feuille(false);
+      else if (a === 'retour') { if (history.state && history.state.cb) history.back(); else { history.replaceState(null, '', location.pathname + location.search); sommaire(); } }
       else if (a === 'citer') { tab = 'citer'; open(cur, 1); $('.et-rg').scrollIntoView({ behavior: 'smooth' }); }
-      else if (a === 'raz') { inp.value = ''; Object.values(F).forEach(s => s.clear()); run(); inp.focus(); }
+      else if (a === 'raz') { inp.value = ''; Object.values(F).forEach(s => s.clear()); run(); if (!petit.matches) inp.focus(); }
       else if (a === 'aide') $('.sl-ai').hidden = false;
       else if (a === 'lien') copy(url(cur), b);
       else if (a === 'print') window.print();
@@ -293,7 +313,7 @@
 
     mohs(); run();
     const h0 = location.hash.replace('#pierre-', '');
-    open(by[h0] || P[1] || P[0], !by[h0]);
+    open(by[h0] || P[1] || P[0], !by[h0]); if (M === 'c' && by[h0]) H.classList.add('cb-no');
     window.CB = { open: s => open(by[s]), t: v => { V.jeu = 0; V.t = V.but = v; etape(); V.sale = true; }, ang: a => { V.ang = a; V.vit = 0; V.sale = true; }, tab: t => { tab = t; open(cur, 1); }, q: v => { inp.value = v; run(); }, jouer };
   });
 })();
