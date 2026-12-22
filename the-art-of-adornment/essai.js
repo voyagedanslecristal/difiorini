@@ -1324,6 +1324,7 @@
   function isArt() { return !!host.querySelector('.pv-ar'); }
   /* couverture : l'en-tête se pose sur l'image de une */
   function overActive() { return !isArt() && !!on[28]; }
+  var navOv = 0;   /* hauteur de l'en-tête déployé sur la couverture : elle fixe la hauteur de la une, que l'en-tête soit replié ou non */
   /* image en pleine largeur d'écran, tenue dans la hauteur de l'écran : le titre se lit sans faire défiler.
      Elle se cale sous l'en-tête, ou monte jusqu'en haut de l'écran quand l'en-tête se pose dessus (couverture). */
   function bleed(h, ct, tall) {
@@ -1331,7 +1332,8 @@
     h.style.width = (document.documentElement.clientWidth / z) + 'px'; h.style.marginLeft = (-left / z) + 'px'; h.style.setProperty('--hrx', (left / z) + 'px');
     var over = overActive(), top = over ? 0 : parseFloat(getComputedStyle(ct).getPropertyValue('--pv-top')) || nav.getBoundingClientRect().height;
     var small = window.innerWidth <= 900, free = window.innerHeight - top - bar.offsetHeight;   /* ce qui reste visible au-dessus du panneau d'essai */
-    var tb = h.querySelector('.hr-b'), need = (tb ? tb.offsetHeight : 260) * z + 40 * z + (over ? nav.getBoundingClientRect().height + 30 : 70);   /* la place que demande le texte posé sur l'image */
+    var nh = nav.getBoundingClientRect().height; if (over && nav.classList.contains('ov')) navOv = nh;
+    var tb = h.querySelector('.hr-b'), need = (tb ? tb.offsetHeight : 260) * z + 40 * z + (over ? Math.max(nh, navOv) + 30 : 70);   /* la place que demande le texte posé sur l'image, comptée avec l'en-tête déployé : la une ne change pas de hauteur quand il se replie */
     var vis = Math.max(small ? 320 : 400, need, Math.min(860, small && !tall && !over ? Math.min(free, window.innerHeight * .72) : free));
     h.style.height = (vis / z) + 'px'; h.style.marginTop = '';
     var gap = h.getBoundingClientRect().top + window.scrollY - top;
@@ -1791,6 +1793,11 @@
     setTimeout(function () { B.align(); window.dispatchEvent(new Event('resize')); hero(); wides(); fitWm(); size(); scrolled(); }, 70);
   }
   new MutationObserver(dress).observe(host, { childList: true, subtree: true });
+  /* la marge haute de la page (--pv-top, posée par perspectives.js) suit la hauteur de l'en-tête. Quand l'en-tête se replie au début du défilement,
+     ou se redéploie au retour en haut de page, la couverture se recale dans la même image. Sans cela la une restait décalée
+     de la hauteur de l'en-tête jusqu'au prochain habillage, puis la page sursautait. */
+  var pvT = host.style.getPropertyValue('--pv-top');
+  new MutationObserver(function () { var v = host.style.getPropertyValue('--pv-top'); if (v !== pvT) { pvT = v; hero(); } }).observe(host, { attributes: true, attributeFilter: ['style'] });
   window.addEventListener('scroll', scrolled, { passive: true });
   window.addEventListener('resize', function () { setTimeout(function () { hero(); wides(); relay(); fitWm(); size(); scrolled(); rpPlace(); }, 90); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitWm(); hero(); wides(); odM = {}; relay(); });

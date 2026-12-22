@@ -19,8 +19,21 @@
   var DEC = window.__DECORS || {};
   function cla(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
   var OMB = 'drop-shadow(1px 3px 3px rgba(46,34,22,.28))';
+  window.ZLAT = .5;                                      // 21 décembre, 19 h 09 : les œuvres arrivent plus près de l'axe, au milieu du décor
+  var BAR = null;                                          // la ligne du bas, sur sa propre toile au-dessus du décor (temps.js l'y dessine)
+  window.ZBARC = function (cM) {
+    var cv = cM.canvas, S = cv.parentNode; if (!S) return null;
+    if (!BAR || BAR.canvas.parentNode !== S) { var b = document.createElement('canvas'); b.className = 'zbar'; S.insertBefore(b, cv.nextSibling); BAR = b.getContext('2d'); }
+    var k = BAR.canvas; if (k.width !== cv.width || k.height !== cv.height) { k.width = cv.width; k.height = cv.height; }
+    BAR.setTransform(1, 0, 0, 1, 0, 0); BAR.clearRect(0, 0, k.width, k.height); BAR.setTransform(cM.getTransform()); return BAR;
+  };
   var css = document.createElement('style');
-  css.textContent = '.zdec6{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}' +
+  css.textContent = '.zdec6{position:absolute;inset:0;pointer-events:none;overflow:hidden}' +   // sans plan propre : pièces et œuvres se rangent ensemble selon leur profondeur
+    '.zst .zbar{position:absolute;inset:0;width:100%;height:100%;z-index:904;pointer-events:none}.zst[data-zlumi=ivoire] .zbar{filter:sepia(.07) saturate(1.03) brightness(1.02)}' +
+    '.zst .zi img,.zst .zi.k-grav img,.zst .zi:not(.nrf) img{-webkit-box-reflect:below 0 linear-gradient(transparent,transparent)!important}' +   // plus de reflet sous les œuvres : elles sont posées dans le décor
+    /* le ciel est la toile de fond du théâtre : un lavis continu, du bleu gris du haut jusqu'au sol, derrière toutes les pièces */
+    '.zst.zdc6::before{background:linear-gradient(180deg,#CFD8E3 0,#D9DFE6 16%,#E4E5E5 32%,#EDE9E2 46%,#F2EDE4 58%,#F3EEE6 100%)!important}' +
+    '.zst.zdc6 .zel{opacity:.45}' +
     '.zdec6 div{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;visibility:hidden;' +
     'filter:' + OMB + '}' +
     '.zdec6 img{position:absolute;left:0;top:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}' +
@@ -49,15 +62,17 @@
     im.src = 'd/' + f + '.webp'; return o;
   }
   function build(S, K) {
-    box = document.createElement('div'); box.className = 'zdec6';
+    box = document.createElement('div'); box.className = 'zdec6'; S.classList.add('zdc6');
     S.insertBefore(box, S.querySelector('.zcv') || S.querySelector('.zly') || null);   // sous le dessin de la frise : la barre des vignettes reste devant
     Object.keys(DEC).forEach(function (k) {
       k = +k; if (!K[k] || !DEC[k].length) return;
       var i = PICK.charCodeAt(k) - 97; if (!(i >= 0 && i < DEC[k].length)) i = 0;
       var D = DEC[k][i], z0 = K[k].z, z1 = k < K.length - 1 ? K[k + 1].z : z0 + 24,
-        dz = Math.min(2.75, (z1 - z0 - .8) / 4.2), n, zp;
-      for (n = 0; (zp = z0 + .8 + n * dz) < z1 - .25 * dz; n++)
-        D.pl[n % D.pl.length].forEach(function (c) { info(c[0]); L.push({ z: zp, c: c, el: null, on: 0 }); });
+        n = D.pl.length, dz = n > 1 ? Math.min(9, (z1 - z0 - 3.3) / (n - 1)) : 0;
+      D.pl.forEach(function (st, j) {                     // chaque pièce une seule fois, réparties sur toute l'époque : aucun doublon
+        var zp = z0 + .8 + j * dz;
+        st.forEach(function (c) { info(c[0]); L.push({ z: zp, c: c, el: null, on: 0, g: k ? z0 - 4 : -1e9 }); });   // g : on ne voit rien d'une époque avant d'en approcher le seuil
+      });
     });
   }
   function make(q, H) {                                    // la pièce est posée une fois à sa taille d'arrivée, puis seulement déplacée et agrandie
@@ -112,7 +127,7 @@
     if (!(tick % 3)) RT = titre(S, W, H);
     var vu = 0, tg = 0, td = 0, tt = 0, zg = -1e9, zd = -1e9, zt = -1e9;
     L.forEach(function (q) {
-      var d = q.z - z, s = d > -8 ? 1 / (1 + KAP * d) : 9, c = q.c, o = IM[c[0]], far = o.ok ? loin(q) : 1, mx = c[7] || 3.2, show = s >= far && s < mx && o.ok, t3 = c[6] ? 1 : 0;
+      var d = q.z - z, s = d > -8 ? 1 / (1 + KAP * d) : 9, c = q.c, o = IM[c[0]], far = o.ok ? loin(q) : 1, mx = c[7] || 3.2, show = s >= far && s < mx && o.ok && z > q.g, t3 = c[6] ? 1 : 0;
       if (show) {
         if (!q.el) make(q, H);
         q.Wp = q.bw * s; q.Hp = q.bh * s;
@@ -129,12 +144,12 @@
       vu = 1;
       q.h = Math.pow(cla((NET - s) / (NET - far)), .55);
       q.el.style.transform = 'translate3d(' + q.X.toFixed(2) + 'px,' + q.Y.toFixed(2) + 'px,0) scale(' + (s / GR).toFixed(5) + ')';
-      q.el.style.zIndex = 4000 - Math.round(d * 40);
+      q.el.style.zIndex = 500 - Math.round(d * 30);         // la même échelle que les œuvres : une arche plus proche passe devant un bijou plus lointain
       if (Math.abs(q.h - q.hh) > .008) {                    // le lointain est plus pâle : toute la pièce s'éclaircit, son contour reste net
         q.hh = q.h;
-        q.el.style.filter = (q.h > .004 ? 'contrast(' + ((1 - q.h) / (1 + .78 * q.h)).toFixed(3) + ') brightness(' + (1 + .78 * q.h).toFixed(3) + ') sepia(' + (.2 * q.h).toFixed(3) + ') ' : '') + OMB;
+        q.el.style.filter = (q.h > .004 ? 'contrast(' + ((1 - q.h) / (1 + .78 * q.h)).toFixed(3) + ') brightness(' + (1 + .78 * q.h).toFixed(3) + ') saturate(' + (1 - .4 * q.h).toFixed(3) + ') sepia(' + (.06 * q.h).toFixed(3) + ') ' : '') + OMB;
       }
-      q.el.style.opacity = cla((s - far) / .04).toFixed(3);   // elle sort de l'air d'une pièce, contour net
+      q.el.style.opacity = (cla((s - far) / .04) * cla((z - q.g) / 1.5)).toFixed(3);   // elle sort de l'air d'une pièce, contour net
       if (!q.on) { q.el.style.visibility = 'visible'; q.on = 1; }
       var a;                                               // la pièce la plus proche derrière chaque titre décide de sa couleur
       if (-d > zg && (a = couvre(q, RG, W, H))) { zg = -d; tg = a; }
