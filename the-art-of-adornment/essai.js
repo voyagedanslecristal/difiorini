@@ -1708,12 +1708,12 @@
   }
   function scrolled() {
     /* en-tête replié : la classe nav-scrolled prévient la page, qui garde alors sa marge haute au lieu de sauter */
-    var sc = window.scrollY > 140; nav.classList.toggle('sc', sc); nav.classList.toggle('nav-scrolled', sc);
+    var sc = window.scrollY > Math.max(140, window.TAOA_PLI || 0); nav.classList.toggle('sc', sc); nav.classList.toggle('nav-scrolled', sc);
     if (sc !== wasSc) { wasSc = sc; if (on[36] && isArt()) { setTimeout(hero, 20); setTimeout(hero, 300); } }   /* l'œuvre en regard suit la hauteur de l'en-tête */
     if (on[22] && root.classList.contains('art')) { var m = document.documentElement.scrollHeight - window.innerHeight; pg.style.width = (m > 0 ? Math.min(100, 100 * window.scrollY / m) : 0) + '%'; }
     /* couverture : l'en-tête se pose sur l'image en haut de page et reprend le papier dès que la page défile */
     var ov = overActive() && !rp.classList.contains('open'), h = ov && host.querySelector('.hr-f'); root.classList.toggle('ovh', !!h);
-    nav.classList.toggle('ov', !!h && window.scrollY < 28 && !menu.classList.contains('open') && !mg.classList.contains('open'));
+    nav.classList.toggle('ov', !!h && window.scrollY < (window.TAOA_PLI || 28) && !menu.classList.contains('open') && !mg.classList.contains('open'));
   }
   /* les étoiles du fond : un point d'or s'allume puis s'éteint, à intervalle régulier, hors du module pour ne rien recomposer */
   var sky = el('div', 'sky'), skyN = 0, skyC = [];
