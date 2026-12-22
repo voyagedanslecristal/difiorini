@@ -16,7 +16,6 @@
   /* en ligne depuis le 21 décembre 2026 : la salle de lecture est l’encyclopédie ; ?en=a à d rouvrent les essais d’encyclo.js, ?en=0 l’ancienne page */
   if (!['', 'e'].includes((QS.get('en') || '').toLowerCase())) return;
   const H = document.documentElement; H.classList.add('en', 'en-e', 'et', 'et-m');
-  if (QS.get('ix') === '2') H.classList.add('ix2');   /* essai, à retirer après le choix */
   const LS = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
 
   const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -68,7 +67,7 @@
     const sec = document.getElementById('encyclopedie');
     const root = el('div', 'sl');
     root.innerHTML = `
-      <header class="et-hd" style="${[7, 6, 5, 4, 3, 2].map(c => { const r = Math.ceil(mots.length / c); return `--r${c}:${r};--l${c}:${Math.floor((r * 26 - 79) / 23.8)}`; }).join(';')}">
+      <header class="et-hd" style="${[7, 6, 5, 4, 3].map(c => { const r = Math.ceil(mots.length / c); return `--r${c}:${r};--l${c}:${Math.floor((r * 26 - 79) / 23.8)}`; }).join(';')}">
         <div class="et-b1"><h1 class="et-t">Encyclopédie <br>de la parure</h1><p class="et-ap"></p></div>
         <div class="et-b2">
           <nav class="et-dm" aria-label="Domaines"><button data-f="">Tous les domaines <span>${mots.length}</span></button>${FAM.map(f => `<button data-f="${esc(f)}">${esc(court(f))} <span>${mots.filter(m => m.f === f).length}</span></button>`).join('')}</nav>

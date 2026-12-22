@@ -118,7 +118,6 @@ html.et footer{max-width:none;border:0;margin:0;padding:22px var(--m) 40px}
   .et-m .et-xp{display:flex;gap:20px;order:-1;font:italic 400 16px/1.3 var(--g);color:var(--dk);padding-top:12px}.et-m .et-xp:empty{display:none}.et-xp button{color:var(--red)}
 }
 @keyframes et-o{from{opacity:0}}
-@media (max-width:760px){.ix2 .et-ix{grid-template-rows:repeat(var(--r2),minmax(28px,1fr))!important;grid-template-columns:1fr 1fr;column-gap:26px;padding-left:18px;max-height:none!important}.ix2 .et-ix a{font-size:19.5px!important}.ix2 .et-ix li[data-l]::before{left:-18px!important;font-size:10px!important}}
 @media (prefers-reduced-motion:reduce){:is(.et-hd,.et-rg,.et-bar) *{animation:none!important;transition:none!important}}
 @media print{
   @page{margin:16mm}
