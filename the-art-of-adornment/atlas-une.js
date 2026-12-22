@@ -18,7 +18,7 @@
     fr = document.createElement('iframe'); fr.title = 'Atlas'; fr.setAttribute('loading', 'lazy'); fr.setAttribute('allowtransparency', 'true'); box.appendChild(fr);
     if (window.IntersectionObserver) { io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) load(); }, { rootMargin: '1200px 0px' }); io.observe(box); } else load();
   }
-  function load() { if (on) return; on = true; if (io) { io.disconnect(); io = null; } var xp = (location.search.match(/[?&](ep|rg|al|tt|ci|tl)=[0-9a-z]+/g) || []).map(function (x) { return x.slice(1); }).join('&'); fr.src = DIR + 'atlas/?une=1&v=2190' + (xp ? '&' + xp : ''); fr.addEventListener('load', langue); }
+  function load() { if (on) return; on = true; if (io) { io.disconnect(); io = null; } var xp = (location.search.match(/[?&](ep|rg|al|tt|ci|tl)=[0-9a-z]+/g) || []).map(function (x) { return x.slice(1); }).join('&'); if (TV !== 'L' && !/[?&]tl=/.test(location.search)) xp += (xp ? '&' : '') + 'tl=0'; fr.src = DIR + 'atlas/?une=1&v=2191' + (xp ? '&' + xp : ''); fr.addEventListener('load', langue); }
   function langue() { if (fr && fr.contentWindow) fr.contentWindow.postMessage({ taoaAtlas: 'l', l: L() }, location.origin); }
   window.addEventListener('message', function (ev) {
     if (ev.origin !== location.origin || !fr || ev.source !== fr.contentWindow || !ev.data) return;
@@ -38,7 +38,8 @@
   }
   /* le titre. Sans ?tt= : grandes capitales comme les rubriques. ?tt=1 le méridien (le mot sur un arc gradué en longitudes) ·
      ?tt=2 la planche (une échelle gravée ouvre et ferme l'atlas, comme le bord d'une carte) · ?tt=3 le globe passe devant (grand italique derrière le globe) */
-  var TT = { fr: 'Atlas', en: 'Atlas', it: 'Atlante', zh: '地图集' }, TL = (location.search.match(/[?&]tl=([1-6])/) || [])[1] || '', TV = TL ? 'L' : /[?&]ep=[4-9]/.test(location.search) ? '0' : (location.search.match(/[?&]tt=([1-3])/) || [])[1] || '';   /* ep=4, 5 : le mot ATLAS est dans le cadre, derrière les époques */
+  var TT = { fr: 'Atlas', en: 'Atlas', it: 'Atlante', zh: '地图集' }, TL = (location.search.match(/[?&]tl=([0-6])/) || [])[1] || (window.innerWidth >= 760 && !/[?&](tt=[1-3]|ep=[4-9])/.test(location.search) ? '2' : ''), TV = TL && TL !== '0' ? 'L' :   /* « Atlas de la parure » : choisi par Laura-Rachel le 22 décembre (?tl=2, par défaut) */
+     /[?&]ep=[4-9]/.test(location.search) ? '0' : (location.search.match(/[?&]tt=([1-3])/) || [])[1] || '';   /* ep=4, 5 : le mot ATLAS est dans le cadre, derrière les époques */
   var CI = !/[?&]ci=0/.test(location.search) && window.innerWidth >= 760;   /* validé le 22 décembre : le ciel sort du cadre */ if (CI) setInterval(function () { if (box) titre(); }, 500);
   function meridien(up) {
     var cx = 600, R = 1500, cy = 200 + Math.sqrt(R * R - 540 * 540), A = Math.asin(540 / R), P = function (r, f) { return (cx + r * Math.sin(f)).toFixed(1) + ' ' + (cy - r * Math.cos(f)).toFixed(1); };
@@ -58,7 +59,7 @@
       else if (TV === 'L') { var f = lg === 'fr';                                     /* 22 décembre : « ATLAS trop grand… d'autres mots ou phrases » ; en-têtes légers ?tl=1…6 */
         box.classList.add('at-l' + TL);
         hd.innerHTML = TL === '1' ? '<h2 class="at-lt at-lc">' + up + '</h2>'
-          : TL === '2' ? '<h2 class="at-lt">' + (f ? 'Atlas <em>de la</em> parure' : 'Atlas <em>of</em> Adornment') + '</h2>'
+          : TL === '2' ? '<h2 class="at-lt">' + ({ fr: 'Atlas <em>de la</em> parure', it: 'Atlante <em>dell’</em>ornamento', zh: '装饰地图集' }[lg] || 'Atlas <em>of</em> Adornment') + '</h2>'
           : TL === '3' ? '<p class="at-lo">' + w + '</p><h2 class="at-lt">' + (f ? 'Les lieux où la parure a fait l’histoire' : 'The places where adornment made history') + '</h2>'
           : TL === '4' ? '<p class="at-lo">' + w + '</p><h2 class="at-lt"><em>' + (f ? 'Le tour du monde de la parure' : 'Around the world of adornment') + '</em></h2>'
           : TL === '5' ? '<h2 class="at-lt">' + (f ? 'La parure, <em>lieu par lieu</em>' : 'Adornment, <em>place by place</em>') + '</h2>'
