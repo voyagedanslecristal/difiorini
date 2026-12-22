@@ -3,6 +3,7 @@
          dont les tiroirs s'ouvrent l'un après l'autre, une curiosité sortant de chaque côté ; « Tout voir » fait glisser le cabinet
          hors de la scène et amène l'étagère à porcelaines dessinée par Thomas Chippendale (1753, Met), où les dix-sept curiosités
          viennent se poser, chacune de son côté ; « Revenir au cabinet » fait le chemin inverse.
+   ?cb=a, b, c l'armoire, la devinette et l'étagère dessinée réunies, et le tableau dans sa propre partie (22 décembre 2026) : voir cabinet-essais.js.
    ?cb=1 l'étagère seule, ?cb=2 le cabinet seul : les deux propositions d'origine.
    Les trois minéraux (pierre-paysage, pyrite, pallasite) viennent de Wikimedia Commons, sous licence CC BY-SA 3.0 : leur auteur est nommé dans la fiche.
    ?cb=4 et suivants : d'autres orientations, montées par cabinet-essais.js avec les objets, les textes et la fiche d'ici.
@@ -11,8 +12,9 @@
 (function () {
   var m = location.search.match(/[?&]cb=([1-9a-z])/); if (!m) return;
   var V = m[1], H = document.documentElement, D = 'cabinet/';
-  H.classList.add('cb', 'cb' + V);
-  var VUES = { '1': ['1'], '2': ['2'], '3': ['2', '1'] }[V];                             /* les vues montées ; la première est celle qu'on voit d'abord */
+  var REU = /[abc]/.test(V);                                                              /* les trois réunis : voir cabinet-essais.js */
+  H.classList.add('cb', 'cb' + V); if (REU) H.classList.add('cb6', 'cbr'); if (REU || V === '4') H.classList.add('cbt4');
+  var VUES = { '1': ['1'], '2': ['2'], '3': ['2', '1'], b: ['2', '1'], c: ['2', '1'] }[V];                             /* les vues montées ; la première est celle qu'on voit d'abord */
   function q1(s, r) { return (r || document).querySelector(s); }
   function $(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -134,7 +136,7 @@
       var b = porte(k); cur = -1;
       tf = setTimeout(function () { vol.hidden = true; vol.style.opacity = ''; vol.style.transform = ''; if (b) b.classList.remove('cb-pris'); fi.hidden = true; if (b && b.focus) b.focus({ preventScroll: true }); }, 620);
     }
-    function pas(d) { if (cur < 0) return; var n = O.length; ouvrir(O[(cur + d + n) % n][0]); }
+    function pas(d) { if (cur < 0) return; var n = O.length, i = cur; do { i = (i + d + n) % n; } while (i !== cur && B.absent && B.absent(O[i][0])); if (i !== cur) ouvrir(O[i][0]); }
     q1('.cb-x', fi).addEventListener('click', fermer); q1('.cb-pr', fi).addEventListener('click', function () { pas(-1); }); q1('.cb-su', fi).addEventListener('click', function () { pas(1); });
     v.addEventListener('keydown', function (e) { if (cur < 0) return; if (e.key === 'Escape') { fermer(); e.stopPropagation(); } if (e.key === 'ArrowRight') pas(1); if (e.key === 'ArrowLeft') pas(-1); });
     v.addEventListener('click', function (e) { if (cur >= 0 && !e.target.closest('.cb-fi') && !e.target.closest('.cb-o,.cb-ti,.cb-cu,.cb-bt,[data-cb]')) fermer(); });
@@ -167,7 +169,7 @@
   }
 
   /* ───── le cabinet d'Augsbourg : les tiroirs s'ouvrent l'un après l'autre, une curiosité de chaque côté ───── */
-  function vueCabinet(B, tout) {
+  function vueCabinet(B, tout, muet) {
     var u = B.u, tx = B.tx, el = document.createElement('div'); el.className = 'cb-vue cb-v2';
     var h = '<div class="cb-sc cb-ks" style="--kr:' + (KH / KW) + '"><div class="cb-co cb-g" data-c="-1"></div><div class="cb-mb"><img class="cb-kp" src="' + D + 'kunstschrank.webp" width="' + KW + '" height="' + KH + '" alt="" loading="lazy" decoding="async">';
     SEQ.forEach(function (k) { var t = TI[k][0], f = 2285 / 1500, x = t[0] * f / KW, y = t[1] * f / KH, w = t[2] * f / KW, hh = t[3] * f / KH, o = O[IX[k]];
@@ -191,6 +193,7 @@
     }
     function suivant() { montrer(SEQ[pos % SEQ.length]); pos++; [0, 1].forEach(function (d) { new Image().src = D + SEQ[(pos + d) % SEQ.length] + '-l.webp'; }); }
     function tic() { clearTimeout(tm); tm = setTimeout(function () { var r = sc.getBoundingClientRect(); if (actif && !pause && B.cur() < 0 && r.top < innerHeight * .8 && r.bottom > innerHeight * .2) suivant(); tic(); }, 3400); }
+    if (muet) return { el: el, sc: sc, tiroir: tiroir };                                      /* l'armoire seule : ses tiroirs sont menés par cabinet-essais.js */
     $('.cb-ti', sc).forEach(function (b) { var k = b.dataset.k;
       var ti = 0; /* on ouvre seulement si la souris s'arrête sur le tiroir, pas quand elle ne fait que passer */
       b.addEventListener('mouseenter', function () { clearTimeout(ti); ti = setTimeout(function () { if (actif) montrer(k); }, 140); }); b.addEventListener('mouseleave', function () { clearTimeout(ti); }); b.addEventListener('focus', function () { if (actif) montrer(k); });
@@ -198,7 +201,7 @@
     sc.addEventListener('mouseenter', function () { pause = true; }); sc.addEventListener('mouseleave', function () { pause = false; });
     suivant(); suivant(); tic();
     window.CB_MONTRER = montrer; window.CB_PAUSE = function (b) { pause = !!b; };
-    return { el: el, sc: sc, source: function (k) { return q1('.cb-co .cb-cu[data-k="' + k + '"] img', sc); },
+    return { el: el, sc: sc, tiroir: tiroir, tenir: function (b) { actif = !b; if (!b) tic(); }, source: function (k) { return q1('.cb-co .cb-cu[data-k="' + k + '"] img', sc); },
       /* le cabinet revient de la coulisse, puis les deux curiosités et le cartel reparaissent */
       entrer: function () { actif = true; pause = false; el.classList.remove('cb-loin'); clearTimeout(tv); tv = setTimeout(function () { el.classList.remove('cb-vide'); }, 950); tic(); },
       sortir: function () { actif = false; clearTimeout(tv); el.classList.add('cb-loin', 'cb-vide'); } };
@@ -206,14 +209,14 @@
 
   function monte() {
     var v = q1('.vit'); if (!v || !v.classList.contains('up')) return false; if (v.classList.contains('cb-ok')) return true;
-    var st = q1('.st', v), mj = q1('h2.mj', v); if (!st || !mj) return false; if (!VUES && !window.CB_ESSAIS) return false;
+    var st = q1('.st', v), mj = q1('h2.mj', v); if (!st || !mj) return false; if ((!VUES || REU) && !window.CB_ESSAIS) return false;
     v.classList.add('cb-ok');
     var hl = v.closest('[lang]'), lg = ((hl && hl.lang) || H.lang || 'en').slice(0, 2), L = UI[lg] ? lg : 'en', u = UI[L];
     function tx(o) { var t = o[4][L].map(ty); return L === 'fr' ? t.map(nb) : t; }
     u = (function (a) { var b = {}; Object.keys(a).forEach(function (k) { b[k] = ty(a[k]); }); return b; })(u);
     mj.setAttribute('aria-label', u.l); mj.innerHTML = u.t.toUpperCase().split('').map(function (c) { return '<i>' + c + '</i>'; }).join('');
     var wr = document.createElement('div'); wr.className = 'cb-wr'; st.after(wr);
-    var B = { V: V, v: v, wr: wr, mj: mj, L: L, u: u, tx: tx, O: O, IX: IX, D: D, MET: MET, q1: q1, $: $, esc: esc, nb: nb, ty: ty, ex: ex, source: function () { return null; } };
+    var B = { V: V, v: v, wr: wr, mj: mj, L: L, u: u, tx: tx, O: O, IX: IX, D: D, MET: MET, q1: q1, $: $, esc: esc, nb: nb, ty: ty, ex: ex, source: function () { return null; }, TI: TI, SEQ: SEQ, vueCabinet: vueCabinet, vueEtagere: vueEtagere };
     fiche(B);
     if (!VUES) { window.CB_ESSAIS(B); dispatchEvent(new Event('resize')); return true; }
     var vues = VUES.map(function (n) { return n === '1' ? vueEtagere(B, VUES.length > 1) : vueCabinet(B, VUES.length > 1); }), vue = vues[0], chg = false;
@@ -242,8 +245,9 @@
       /* les images de l'étagère sont prêtes avant qu'on les demande */
       function avance() { if (pre) return; var r = cab.sc.getBoundingClientRect(); if (r.top < innerHeight * 1.2 && r.bottom > 0) { pre = true; removeEventListener('scroll', avance); [D + 'etagere.webp'].concat(O.map(function (o) { return D + o[0] + '-s.webp'; })).forEach(function (s) { new Image().src = s; }); } }
       addEventListener('scroll', avance, { passive: true }); avance();
-      window.CB_TOUT = function (b) { basculer(b ? eta : cab); };
+      window.CB_TOUT = function (b) { basculer(b ? eta : cab); }; B.cab = cab; B.eta = eta;
     }
+    if (REU) window.CB_ESSAIS(B);
     dispatchEvent(new Event('resize'));
     return true;
   }

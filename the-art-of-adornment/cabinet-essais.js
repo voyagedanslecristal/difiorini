@@ -1,5 +1,8 @@
 /* Le cabinet de curiosités : d'autres orientations (propositions du 21 décembre 2026). Montées par cabinet.js quand ?cb= vaut 4, 5 ou 6 ;
    rien ne s'exécute sans cela. Styles : cabinet-essais.css.
+   ?cb=a, b, c : l'armoire, la devinette et l'étagère dessinée réunies (demande du 22 décembre 2026), le tableau ayant sa propre partie juste avant.
+         a la collection : l'armoire et l'étagère côte à côte ; un tiroir s'ouvre sur une curiosité vue de très près, reconnue elle va se poser sur l'étagère.
+         b l'armoire au centre : elle mène à la devinette ou à l'étagère. c la devinette ouvre la partie, puis l'objet se range dans l'armoire.
    ?cb=6 devinez : on arrive le nez sur une curiosité, en très gros plan. « Qu'est-ce que c'est ? » : trois réponses, on peut reculer d'un pas
          ou donner sa langue au chat ; puis la caméra recule jusqu'à l'objet entier et la feuille de calque dit ce que c'est.
          Images : cabinet/<clef>-x.webp (détourages en pleine résolution).
@@ -68,9 +71,22 @@
       a: 'A Goldsmith in his Shop, painting by Petrus Christus, 1449', c: 'Petrus Christus, A Goldsmith in his Shop, 1449. The Metropolitan Museum of Art, New York.' }
   };
 
-  function tableau(B) {
+  /* le tableau quand il a sa propre partie (?cb=a, b, c) */
+  var UI4P = {
+    fr: { w: 'Voyage', l: 'Voyage dans un tableau', e: 'Histoire de l\'art et joaillerie', h: 'dans un tableau', i: 'Bruges, 1449, chez un orfèvre. Promenez la loupe, puis entrez dans le tableau par le détail qui vous attire.', it: 'Bruges, 1449, chez un orfèvre. Entrez dans le tableau par le détail qui vous attire.', n: 'Étape {i} sur {n}' },
+    en: { w: 'Voyage', l: 'Voyage into a painting', e: 'Art history and jewellery', h: 'into a painting', i: 'Bruges, 1449, at a goldsmith\'s. Move the lens around, then enter the painting through the detail that draws you.', it: 'Bruges, 1449, at a goldsmith\'s. Enter the painting through the detail that draws you.', n: 'Stop {i} of {n}' }
+  };
+  function partieTableau(B) {
+    var v = document.createElement('div'), p = UI4P[B.L], U = {}, b = {}; v.className = 'bk vtb';
+    v.innerHTML = '<div class="st"><h2 class="mj" aria-label="' + B.esc(p.l) + '">' + p.w.toUpperCase().split('').map(function (c) { return '<i>' + c + '</i>'; }).join('') + '</h2></div><div class="cb-wr"></div>';
+    B.v.before(v); Object.keys(B).forEach(function (k) { b[k] = B[k]; }); b.v = v; b.wr = B.q1('.cb-wr', v);
+    b.kz = function () { return v.getBoundingClientRect().width / v.offsetWidth || 1; };
+    Object.keys(UI4[B.L]).forEach(function (k) { U[k] = p[k] || UI4[B.L][k]; }); tableau(b, U);
+  }
+
+  function tableau(B, U) {
     var v = B.v, q1 = B.q1, $ = B.$, esc = B.esc, nb = B.nb, ty = B.ty, L = B.L, u = {}, N = T.length;
-    Object.keys(UI4[L]).forEach(function (k) { u[k] = ty(UI4[L][k]); if (L === 'fr') u[k] = nb(u[k]); });
+    U = U || UI4[L]; Object.keys(U).forEach(function (k) { u[k] = ty(U[k]); if (L === 'fr') u[k] = nb(u[k]); });
     function tx(i) { var t = T[i][7][L].map(ty); return L === 'fr' ? t.map(nb) : t; }
     var el = document.createElement('div'); el.className = 'cbt';
     var h = '<div class="cbt-sc"><div class="cbt-tb"><div class="cbt-pl" role="img" aria-label="' + esc(u.a) + '" style="width:' + PW + 'px;height:' + PH + 'px"><img class="cbt-im" src="' + D4 + 'tableau-m.webp" width="' + PW + '" height="' + PH + '" alt="" decoding="async" draggable="false">';
@@ -287,23 +303,26 @@
       sv: 'Next curiosity', re: 'Start again', sc: 'Recognised: {a} of {b}', fin: 'That was the last one.' }
   };
 
-  function devinez(B) {
+  /* R (facultatif) : la devinette est une couche posée sur l'armoire. { q, ai, at : ses mots ; rg : le bouton qui la quitte ; debut : elle ouvre la partie ;
+     suite(n) : la suivante ; trouve(k) : une réponse est donnée ; quitte(k, rect) : on s'en va, rect = la place de l'objet à l'écran, ou null } */
+  function devinez(B, R) {
     var v = B.v, q1 = B.q1, $ = B.$, esc = B.esc, nb = B.nb, ty = B.ty, ex = B.ex, L = B.L, O = B.O, IX = B.IX, D = B.D, N = D6.length, u = {};
     Object.keys(UI6[L]).forEach(function (k) { u[k] = ty(UI6[L][k]); if (L === 'fr') u[k] = nb(u[k]); });
+    if (R) ['q', 'ai', 'at', 'ch', 'sv', 'rg'].forEach(function (k) { u[k] = ty(R[k]); if (L === 'fr') u[k] = nb(u[k]); });
     function mots(d) { return d[4][L].map(function (s) { s = ty(s); return L === 'fr' ? nb(s) : s; }); }
     var mm = window.matchMedia, calme = !!(mm && mm('(prefers-reduced-motion: reduce)').matches), doigt = !!(mm && mm('(hover: none)').matches);
     /* le gros plan est dessiné sur une toile qui couvre tout le bloc, devant le grand mot */
-    var cv = document.createElement('canvas'); cv.className = 'cbd-cv'; cv.setAttribute('aria-hidden', 'true'); v.insertBefore(cv, B.wr); var g = cv.getContext('2d');
-    var el = document.createElement('div'); el.className = 'cbd';
-    el.innerHTML = '<div class="cbd-zo"></div><div class="cbd-fi" role="group" aria-label="' + esc(u.l) + '"><div class="cb-fe"></div><div class="cbd-in">' +
-      '<div class="cbd-a"><p class="cb-no"></p><h3 class="cbd-q">' + esc(u.q) + '</h3><p class="cbd-ai">' + esc(doigt ? u.at : u.ai) + '</p><div class="cbd-re"></div><p class="cbd-ou"><button type="button" class="cbd-rc">' + esc(u.rc) + '</button><button type="button" class="cbd-ch">' + esc(u.ch) + '</button></p></div>' +
-      '<div class="cbd-b" aria-live="polite"><p class="cb-no"></p><p class="cbd-ve"></p><h3></h3><p class="cb-ac"></p><p class="cb-ex"></p><p class="cb-me"></p><p class="cb-ph"></p><p class="cbd-nx"><button type="button" class="cbd-sv"></button><span class="cbd-sc"></span></p></div>' +
+    var cv = document.createElement('canvas'); cv.className = 'cbd-cv'; cv.setAttribute('aria-hidden', 'true'); if (R) v.appendChild(cv); else v.insertBefore(cv, B.wr); var g = cv.getContext('2d');
+    var el = document.createElement('div'); el.className = R ? 'cbd cbd-su' : 'cbd';
+    el.innerHTML = '<div class="cbd-zo"></div><div class="cbd-fi" role="group" aria-label="' + esc(u.l) + '"><div class="cb-fe"></div>' + (R ? '<button type="button" class="cb-x" aria-label="' + esc(L === 'fr' ? 'Fermer' : 'Close') + '"></button>' : '') + '<div class="cbd-in">' +
+      '<div class="cbd-a"><p class="cb-no"></p><h3 class="cbd-q">' + u.q.split('|').map(function (l) { return '<span>' + esc(l) + '</span>'; }).join(' ') + '</h3><p class="cbd-ai">' + esc(doigt ? u.at : u.ai) + '</p><div class="cbd-re"></div><p class="cbd-ou"><button type="button" class="cbd-rc">' + esc(u.rc) + '</button><button type="button" class="cbd-ch">' + esc(u.ch) + '</button></p></div>' +
+      '<div class="cbd-b" aria-live="polite"><p class="cb-no"></p><p class="cbd-ve"></p><h3></h3><p class="cb-ac"></p><p class="cb-ex"></p><p class="cb-me"></p><p class="cb-ph"></p><p class="cbd-nx">' + (R ? '<button type="button" class="cbd-rg">' + esc(u.rg) + '</button>' : '') + '<button type="button" class="cbd-sv"></button><span class="cbd-sc"></span></p></div>' +
       '</div></div>';
-    B.wr.appendChild(el);
+    (R ? v : B.wr).appendChild(el);
     if (v.parentElement && v.parentElement.classList.contains('nv')) v.parentElement.style.zIndex = '20';      /* la feuille de la partie précédente ne passe pas sur le gros plan */
     var fi = q1('.cbd-fi', el), ca = q1('.cbd-a', el), cb = q1('.cbd-b', el), zo = q1('.cbd-zo', el), re = q1('.cbd-re', el);
     var W = 0, Hb = 0, K = 1, Uw = 1, tel = false, AX = 0, AY = 0, RX = 0, RY = 0, RW = 1, RH = 1;
-    var n = 0, ph = 0, t = 0, tT = 0, lv = 0, lvT = 0, en = 0, pan = { x: 0, y: 0 }, vise = { x: 0, y: 0 }, sur = false, cur = null, old = null, IM = {}, sale = true, vu = false, raf = 0, t0 = 0, tenu = false, pre = false, joue = 0, trouve = 0;
+    var n = 0, ph = 0, t = 0, tT = 0, lv = 0, lvT = 0, en = 0, pan = { x: 0, y: 0 }, vise = { x: 0, y: 0 }, sur = false, cur = null, old = null, IM = {}, sale = true, vu = false, raf = 0, t0 = 0, tenu = !!(R && !R.debut), pre = false, joue = 0, trouve = 0;
     var T_REC = calme ? .01 : 2.3, T_ENT = calme ? .01 : 1.5, T_OLD = calme ? .01 : .6;
 
     /* les images : <clef>-l (1400) arrive vite, <clef>-x (pleine résolution) sert de près */
@@ -356,17 +375,17 @@
     function remplirB(i) { var d = D6[n], o = O[IX[d[0]]], tx = B.tx(o), fin = n === N - 1; numero(cb);
       q1('.cbd-ve', cb).textContent = i < 0 ? u.ab : i === d[5] ? (lvT > 0 ? u.ok2 : u.ok) : u.ko;
       q1('h3', cb).textContent = tx[0]; q1('.cb-ac', cb).textContent = tx[1]; q1('.cb-ex', cb).innerHTML = ex(tx[2]); q1('.cb-me', cb).innerHTML = ex(tx[3]).replace(/(\d) (cm|mm)\b/g, '$1\u00a0$2').replace(/ × /g, '\u00a0×\u00a0'); q1('.cb-ph', cb).textContent = (o[3] !== B.MET ? B.u.ph : '') + o[3] + '.';
-      q1('.cbd-sv', cb).textContent = fin ? u.re : u.sv; q1('.cbd-sc', cb).textContent = (fin ? u.fin + ' ' : '') + u.sc.replace('{a}', trouve).replace('{b}', joue); }
+      q1('.cbd-sv', cb).textContent = fin && !R ? u.re : u.sv; q1('.cbd-sc', cb).textContent = R ? '' : (fin ? u.fin + ' ' : '') + u.sc.replace('{a}', trouve).replace('{b}', joue); }
     function repondre(i) {
-      if (ph !== 1 || en < .6) return; ph = 2; var d = D6[n], rb = $('.cbd-r', re); joue++; if (i === d[5]) trouve++;
+      if (ph !== 1 || en < .6) return; ph = 2; var d = D6[n], rb = $('.cbd-r', re); joue++; if (i === d[5]) trouve++; if (R) R.trouve(d[0]);
       if (i >= 0 && i !== d[5]) rb[i].classList.add('cbd-ko'); rb[d[5]].classList.add('cbd-ok'); fi.classList.add('cbd-dit'); remplirB(i);
       setTimeout(function () { tT = 1; lvT = lv; marche(); }, calme ? 0 : 560);                                    /* on voit sa réponse jugée, puis la caméra recule */
       setTimeout(function () { var dedans = fi.contains(document.activeElement); fi.classList.add('cbd-rv'); hauteur(); if (dedans) q1('.cbd-sv', cb).focus({ preventScroll: true }); }, calme ? 0 : 1250);
-      if (n + 1 < N) charge(n + 1);
+      if (R) { var ns = R.suite(n); q1('.cbd-sv', cb).hidden = ns < 0; if (ns >= 0) charge(ns); } else if (n + 1 < N) charge(n + 1);
     }
     function suivant() {
       if (ph !== 2 || t < 1) return; old = { m: cur, c: cam(cur), q: 0 }; cv.classList.remove('cbd-pose');
-      if (n === N - 1) { n = 0; joue = 0; trouve = 0; } else n++;
+      if (R) n = Math.max(0, R.suite(n)); else if (n === N - 1) { n = 0; joue = 0; trouve = 0; } else n++;
       cur = charge(n); cur.t0 = performance.now(); t = tT = 0; lv = lvT = 0; en = 0; pan.x = pan.y = 0; ph = 1; remplirA(); hauteur(); marche();
     }
     re.addEventListener('click', function (e) { var b = e.target.closest('.cbd-r'); if (b) { e.stopPropagation(); repondre(+b.dataset.i); } });
@@ -383,6 +402,12 @@
       if (!pre && r.top < vh * 2.4) { pre = true; charge(0); }                                                    /* la première image se charge avant qu'on arrive */
       if (ph === 0 && !tenu && r.top < vh * .66 && r.bottom > 0) { cur = charge(0); cur.t0 = performance.now(); ph = 1; remplirA(); hauteur(); el.classList.add('cbd-la'); }
       marche(); }
+    /* la couche s'ouvre sur une curiosité donnée, et se quitte en rendant l'objet là où il se trouve */
+    function entrer(k) { D6.forEach(function (d, j) { if (d[0] === k) n = j; }); old = null; cv.classList.remove('cbd-pose'); cur = charge(n); cur.t0 = performance.now(); t = tT = 0; lv = lvT = 0; en = 0; pan.x = pan.y = 0; ph = 1; geo(); remplirA(); hauteur(); geo(); el.classList.add('cbd-la'); sale = true; marche(); }
+    function sortir() { if (ph < 1) return; var m = cur, k = D6[n][0], r = null; if (ph === 2) { if (t < .98) return; var s = Math.min(RW / m.iw, RH / m.ih); r = { x: RX - m.iw * s / 2, y: RY - m.ih * s / 2, w: m.iw * s, h: m.ih * s }; }
+      tenu = true; ph = 0; el.classList.remove('cbd-la'); cv.classList.remove('cbd-pose'); if (r) en = 0; else { old = { m: m, c: cam(m), q: 0 }; en = 0; } sale = true; marche(); R.quitte(k, r); }
+    if (R) { q1('.cb-x', fi).addEventListener('click', function (e) { e.stopPropagation(); sortir(); }); q1('.cbd-rg', cb).addEventListener('click', function (e) { e.stopPropagation(); sortir(); });
+      v.addEventListener('keydown', function (e) { if (e.key === 'Escape' && ph > 0) sortir(); }); }
     var tm = 0; function refaire() { clearTimeout(tm); tm = setTimeout(function () { geo(); hauteur(); geo(); arrive(); }, 60); }
     addEventListener('scroll', arrive, { passive: true }); addEventListener('resize', refaire); addEventListener('load', refaire); if (document.fonts && document.fonts.ready) document.fonts.ready.then(refaire);
     remplirA(); geo(); hauteur(); geo(); arrive();
@@ -390,7 +415,101 @@
     window.CD_ALLER = function (k) { D6.forEach(function (d, j) { if (d[0] === k) n = j; }); old = null; cv.classList.remove('cbd-pose'); cur = charge(n); cur.t0 = performance.now(); t = tT = 0; lv = lvT = 0; en = 0; ph = 1; remplirA(); hauteur(); el.classList.add('cbd-la'); sale = true; marche(); };
     window.CD_LA = function (b) { tenu = !b; if (!b) { ph = 0; en = 0; el.classList.remove('cbd-la'); sale = true; marche(); } else arrive(); };
     window.CD_ETAT = function () { return { n: n, k: D6[n][0], ph: ph, t: +t.toFixed(3), en: +en.toFixed(2), lv: +lv.toFixed(2), x: !!(cur && cur.xok), l: !!(cur && cur.lok), W: W, Hb: Hb, A: [AX, AY], R: [RX, RY, RW, RH], bon: D6[n][5], score: [trouve, joue] }; };
+    return { entrer: entrer, sortir: sortir, el: el };
   }
 
-  window.CB_ESSAIS = function (B) { var f = { '4': tableau, '5': suspendus, '6': devinez }[B.V]; if (f) f(B); };
+  /* ═════════ ?cb=a, b, c · les trois réunis ═════════ */
+  var UIR = {
+    fr: { a: 'Que croyez-vous|voir ?', b: 'Sauriez-vous|la nommer ?', c: 'De si près,|que voyez-vous ?', ai: 'Promenez la souris pour regarder autour, puis choisissez.', at: 'À vous de choisir.', ch: 'Dites-le-moi', sv: 'Suivante',
+      rga: 'La poser sur l\'étagère', rgb: 'La ranger dans l\'armoire', jo: 'Les reconnaître de tout près',
+      g: 'Ouvrez un tiroir', g2: 'Une curiosité vous y attend, vue de si près qu\'il faut la deviner.', d1: 'Une curiosité sur l\'étagère', d: '{n} curiosités sur l\'étagère', d2: 'Chacune vient s\'y poser dès que vous savez ce que c\'est.', d3: 'Cliquez sur l\'une d\'elles pour relire son histoire.', to: 'Tout dévoiler', ra: 'Tout ranger dans l\'armoire',
+      nb: ['', 'Une', 'Deux', 'Trois', 'Quatre', 'Cinq', 'Six', 'Sept', 'Huit', 'Neuf', 'Dix', 'Onze', 'Douze', 'Treize', 'Quatorze', 'Quinze', 'Seize', 'Dix-sept'],
+      cr: 'Cabinet de Melchior Baumgartner, Augsbourg, vers 1655–1659. Étagère dessinée par Thomas Chippendale, 1753. The Metropolitan Museum of Art, New York.' },
+    en: { a: 'What do you think|you see?', b: 'Could you|name it?', c: 'So close,|what do you see?', ai: 'Move the mouse to look around, then choose.', at: 'It is for you to choose.', ch: 'Tell me', sv: 'Next',
+      rga: 'Set it on the shelf', rgb: 'Put it back in the cabinet', jo: 'Recognise them up close',
+      g: 'Open a drawer', g2: 'A curiosity awaits, seen so close that you have to guess.', d1: 'One curiosity on the shelf', d: '{n} curiosities on the shelf', d2: 'Each one settles there once you know what it is.', d3: 'Click one of them to read its story again.', to: 'Reveal them all', ra: 'Put them all away',
+      nb: ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen'],
+      cr: 'Cabinet by Melchior Baumgartner, Augsburg, ca. 1655–59. Shelf drawn by Thomas Chippendale, 1753. The Metropolitan Museum of Art, New York.' }
+  };
+  function uir(B) { var u = {}, a = UIR[B.L]; Object.keys(a).forEach(function (k) { u[k] = typeof a[k] === 'string' ? B.ty(a[k]) : a[k]; if (B.L === 'fr' && typeof a[k] === 'string') u[k] = B.nb(u[k]); }); return u; }
+  var LENT = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  /* un mouvement qui part d'une transformation et finit à une autre, puis ne laisse rien derrière lui */
+  function vole(e, de, a, ms, fin) { var an = e.animate([{ transform: de }, { transform: a }], { duration: LENT ? 1 : ms, easing: 'cubic-bezier(.45,.05,.15,1)', fill: 'both' }); an.onfinish = function () { if (fin) fin(); an.cancel(); }; }
+  /* le milieu d'un tiroir dans le bloc, mesuré sans la plongée (offset ne voit pas les transformations) */
+  function milieu(B, k) { var mb = B.q1('.cb-v2 .cb-mb', B.v), b = B.q1('.cb-ti[data-k="' + k + '"]', mb), r = B.rel(mb.parentElement);
+    return { x: r.x + mb.offsetLeft + b.offsetLeft + b.offsetWidth / 2, y: r.y + mb.offsetTop + b.offsetTop + b.offsetHeight / 2, w: b.offsetWidth, ox: b.offsetLeft + b.offsetWidth / 2, oy: b.offsetTop + b.offsetHeight / 2, mb: mb }; }
+  /* on plonge dans le tiroir : l'armoire grandit autour de lui et s'efface, le gros plan prend sa place */
+  function plonger(B, G, k) { var m = milieu(B, k); B.q1('.cb-ti[data-k="' + k + '"]', m.mb).classList.add('cb-op'); m.mb.style.transformOrigin = m.ox + 'px ' + m.oy + 'px'; B.v.classList.add('cb-jeu');
+    var r = B.v.getBoundingClientRect(); if (r.top < 20 || r.top > 110) scrollBy({ top: r.top - 56, behavior: 'smooth' });
+    setTimeout(function () { G.entrer(k); }, LENT ? 0 : 520); }
+  function revenir(v) { v.classList.add('cb-ret'); v.classList.remove('cb-jeu'); setTimeout(function () { v.classList.remove('cb-ret'); }, 1700); }
+  function ordre(k) { for (var i = 0; i < D6.length; i++) if (D6[i][0] === k) return i; return -1; }
+
+  /* ───── ?cb=b et ?cb=c : l'armoire au centre ; c commence par la devinette ───── */
+  function moyeu(B) {
+    var u = uir(B), v = B.v, cab = B.cab, faits = {}, der = B.V === 'c' ? 0 : -1; partieTableau(B);
+    function suite(n) { for (var i = 1; i <= D6.length; i++) { var j = (n + i) % D6.length; if (!faits[D6[j][0]]) return j; } return -1; }
+    var G = devinez(B, { q: u[B.V], ai: u.ai, at: u.at, ch: u.ch, sv: u.sv, rg: u.rgb, debut: B.V === 'c', suite: suite, trouve: function (k) { faits[k] = 1; der = ordre(k); },
+      quitte: function (k, r) {
+        var m = milieu(B, k), b = B.q1('.cb-ti[data-k="' + k + '"]', m.mb); m.mb.style.transformOrigin = m.ox + 'px ' + m.oy + 'px'; void m.mb.offsetWidth; revenir(v); b.classList.add('cb-op');
+        function fini() { b.classList.remove('cb-op'); cab.tenir(false); }
+        if (!r) { setTimeout(fini, 900); return; }
+        /* l'objet retourne dans son tiroir, qui se referme */
+        var im = document.createElement('img'), s = m.w * .5 / r.w; im.className = 'cb-rv'; im.alt = ''; im.src = B.D + k + '-l.webp'; im.style.cssText = 'left:' + r.x + 'px;top:' + r.y + 'px;width:' + r.w + 'px;height:' + r.h + 'px'; v.appendChild(im);
+        im.animate([{ opacity: 1 }, { opacity: 1, offset: .86 }, { opacity: 0 }], { duration: LENT ? 1 : 1500, fill: 'both' });
+        vole(im, 'none', 'translate(' + (m.x - r.x - r.w * s / 2) + 'px,' + (m.y - r.y - r.h * s / 2) + 'px) scale(' + s + ')', 1500, function () { im.remove(); setTimeout(fini, 260); });
+      } });
+    if (B.V === 'c') { v.classList.add('cb-jeu'); cab.tenir(true); }
+    var tv = B.q1('.cb-tv', cab.el), jo = document.createElement('button'); jo.type = 'button'; jo.className = 'cb-bt cb-to cb-jo'; jo.textContent = u.jo; tv.insertBefore(jo, tv.firstChild);
+    jo.addEventListener('click', function (e) { e.stopPropagation(); if (v.classList.contains('cb-chg') || v.classList.contains('cb-jeu')) return; var j = suite(der); if (j < 0) { faits = {}; j = 0; } if (B.cur() >= 0) B.fermer(); cab.tenir(true); plonger(B, G, D6[j][0]); });
+    window.CR_JEU = function () { jo.click(); }; window.CR_SORTIR = G.sortir;
+  }
+
+  /* ───── ?cb=a : l'armoire et l'étagère côte à côte ; ce qu'on reconnaît passe de l'une à l'autre ───── */
+  function collection(B) {
+    var u = uir(B), v = B.v, q1 = B.q1, $ = B.$, la = { grenouille: 1, pyrite: 1 }, n0 = B.O.length; partieTableau(B);   /* ces deux-là n'ont pas de gros plan : elles attendent déjà sur l'étagère */
+    var va = document.createElement('div'); va.className = 'cb-va'; B.wr.appendChild(va);
+    var cab = B.vueCabinet(B, false, true), eta = B.vueEtagere(B, false); va.appendChild(cab.el); va.appendChild(eta.el);
+    var ba = document.createElement('div'); ba.className = 'cb-vb';
+    ba.innerHTML = '<div class="cb-vg"><b>' + B.esc(u.g) + '</b><span>' + B.esc(u.g2) + '</span></div><div class="cb-vd" aria-live="polite"><b></b><span></span></div><p class="cb-tv"><button type="button" class="cb-bt"></button></p><p class="cb-cr">' + B.esc(u.cr) + '</p>';
+    B.wr.appendChild(ba);
+    var bt = q1('.cb-bt', ba), dd = q1('.cb-vd', ba), sur = '', jeu = false, occupe = false;
+    function obj(k) { return q1('.cb-o[data-k="' + k + '"]', eta.sc); }
+    function nombre() { return Object.keys(la).length; }
+    function dire() { var n = nombre(), t = sur && B.tx(B.O[B.IX[sur]]); q1('b', dd).textContent = t ? t[0] : n === 1 ? u.d1 : u.d.replace('{n}', u.nb[n]); q1('span', dd).textContent = t ? t[1] : n > 2 ? u.d3 : u.d2; bt.textContent = n === n0 ? u.ra : u.to; }
+    B.O.forEach(function (o) { if (!la[o[0]]) obj(o[0]).classList.add('cb-abs'); });
+    B.source = function (k) { return q1('img', obj(k)); }; B.absent = function (k) { return !la[k]; };
+    function poser(k, de, ms, fin) { la[k] = 1; dire(); var o = obj(k); o.classList.remove('cb-abs'); if (innerWidth < 760 || !de) { if (fin) fin(); return; }
+      var r = B.rel(o), s = de.w / r.w; o.classList.add('cb-vole'); o.style.transformOrigin = '0 0'; q1('img', o).src = B.D + k + '-l.webp';
+      vole(o, 'translate(' + (de.x - r.x) + 'px,' + (de.y - r.y) + 'px) scale(' + s + ')', 'none', ms, function () { o.classList.remove('cb-vole'); o.style.transformOrigin = ''; if (fin) fin(); }); }
+    function depuis(k) { var m = milieu(B, k), r = B.rel(obj(k)), w = Math.min(m.w * .5, 40); return { x: m.x - w / 2, y: m.y - w * r.h / r.w / 2, w: w }; }
+    function suite(n) { for (var i = 1; i <= D6.length; i++) { var j = (n + i) % D6.length; if (!la[D6[j][0]]) return j; } return -1; }
+    var att = '';                                                                                                       /* reconnue, pas encore posée */
+    function rattrape() { if (att) { poser(att); att = ''; } }
+    var G = devinez(B, { q: u.a, ai: u.ai, at: u.at, ch: u.ch, sv: u.sv, rg: u.rga, suite: function (n) { var a = att; if (a) la[a] = 1; var j = suite(n); if (a) delete la[a]; return j; }, trouve: function (k) { rattrape(); att = k; },
+      quitte: function (k, r) { var m = milieu(B, k); m.mb.style.transformOrigin = m.ox + 'px ' + m.oy + 'px'; void m.mb.offsetWidth; revenir(v); jeu = false; $('.cb-op', cab.sc).forEach(function (b) { b.classList.remove('cb-op'); });
+        if (r && att) { att = ''; eta.sc.classList.add('cb-la'); poser(k, r, 1500); } else rattrape(); } });
+    $('.cb-ti', cab.sc).forEach(function (b) { var k = b.dataset.k;
+      function ouv(oui) { if (!jeu && !occupe) { fermeInvite(); b.classList.toggle('cb-op', oui); } }
+      b.addEventListener('mouseenter', function () { survol = true; ouv(true); }); b.addEventListener('mouseleave', function () { survol = false; ouv(false); }); b.addEventListener('focus', function () { if (b.matches(':focus-visible')) ouv(true); }); b.addEventListener('blur', function () { ouv(false); });
+      b.addEventListener('click', function (e) { e.stopPropagation(); if (jeu || occupe) return; if (la[k]) { B.ouvrir(k); return; } if (B.cur() >= 0) B.fermer(); jeu = true; plonger(B, G, k); }); });
+    /* sans qu'on y touche, un tiroir s'entrouvre de temps en temps : c'est l'invitation */
+    var survol = false, inv = null, pi = 0;
+    function fermeInvite() { if (inv) { inv.classList.remove('cb-op'); inv = null; } }
+    setInterval(function () { if (jeu || occupe || survol || B.cur() >= 0) { return; } fermeInvite(); for (var i = 0; i < B.SEQ.length; i++) { var k = B.SEQ[pi++ % B.SEQ.length]; if (!la[k]) { inv = cab.tiroir(k); inv.classList.add('cb-op'); break; } } }, 2300);
+    B.O.forEach(function (o) { var b = obj(o[0]); if (q1('.cb-eq', b)) return; b.addEventListener('mouseenter', function () { sur = o[0]; dire(); }); b.addEventListener('mouseleave', function () { sur = ''; dire(); }); });
+    /* « Tout dévoiler » : les tiroirs s'ouvrent à la file et tout vole vers l'étagère ; le chemin inverse remet tout en place */
+    bt.addEventListener('click', function (e) { e.stopPropagation(); if (jeu || occupe) return; if (B.cur() >= 0) B.fermer(); fermeInvite(); occupe = true; var tout = nombre() === n0, l = B.SEQ.filter(function (k) { return tout ? !/^(grenouille|pyrite)$/.test(k) : !la[k]; }), reste = l.length;
+      l.forEach(function (k, i) { setTimeout(function () { var ti = cab.tiroir(k); ti.classList.add('cb-op');
+        function fin() { ti.classList.remove('cb-op'); if (!--reste) { occupe = false; dire(); } }
+        setTimeout(function () {
+          if (!tout) { poser(k, depuis(k), 1250); setTimeout(fin, 900); return; }
+          var o = obj(k), r = B.rel(o), d = depuis(k); o.classList.add('cb-vole'); o.style.transformOrigin = '0 0';
+          vole(o, 'none', 'translate(' + (d.x - r.x) + 'px,' + (d.y - r.y) + 'px) scale(' + (d.w / r.w) + ')', 1100, function () { delete la[k]; o.classList.add('cb-abs'); o.classList.remove('cb-vole'); o.style.transformOrigin = ''; dire(); fin(); });
+        }, 220); }, i * 130); }); });
+    dire(); window.CR_OUVRIR = function (k) { cab.tiroir(k).click(); }; window.CR_SORTIR = G.sortir; window.CR_TOUT = function () { bt.click(); };
+  }
+
+
+  window.CB_ESSAIS = function (B) { var f = { '4': tableau, '5': suspendus, '6': devinez, a: collection, b: moyeu, c: moyeu }[B.V]; if (f) f(B); };
 })();
