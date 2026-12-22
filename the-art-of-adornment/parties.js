@@ -399,6 +399,8 @@
       /* les ajouts : une feuille plus petite, dans les marges de la page */
       var col = document.querySelector('.pv-ct').getBoundingClientRect(), m = CQM[CQ_V] || 48, L = col.left - m, W = col.width + 2 * m;
       if (CQ_V === '3') { if (c.f.dataset.s === '1') { W = innerWidth - L; } else { W = col.right + m; L = 0; } }
+      /* sur téléphone, la feuille des ajouts se voit aussi : elle s'arrête un peu avant les bords de l'écran */
+      if (innerWidth <= 760 && !e.classList.contains('tf')) { L = 8; W = innerWidth - 16; }
       c.f.style.left = ((L - r.left) / z) + 'px'; c.f.style.width = (W / z) + 'px'; c.f.style.marginLeft = '0';
       c.f.style.top = (-36 / z) + 'px'; c.f.style.height = ((c.h + 72) / z) + 'px'; });
     /* 22 décembre (Laura-Rachel) : « derrière atlas il ne faut pas ce changement de couleur ». Le grand calque d'une rubrique se prolonge

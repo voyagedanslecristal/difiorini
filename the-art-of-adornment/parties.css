@@ -212,3 +212,5 @@ html.gpl .gp-fe.gp-apres{top:-12px}
 /* 22 décembre (Laura-Rachel) : aucune bordure au bord des calques ; seule une ombre douce, posée juste au-dessus de la feuille */
 html.gpl .gp-cq > .gp-om{left:50%;right:auto;width:400vw;margin-left:-200vw;top:-70px;bottom:auto;translate:0 -100%;z-index:-1;pointer-events:none}
 html.gpl .gp-cq > .gp-om.gp-apres{top:-12px}
+/* sur téléphone, le grand calque voile un peu plus : le titre qui passe sur un texte reste facile à lire */
+@media (max-width:760px){html.gp-cq7 .gp-fe:not(.gp-sec){background:rgba(240,232,216,calc(.66 + .3*var(--gp-a,0)))}}
