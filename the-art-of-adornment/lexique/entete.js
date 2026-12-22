@@ -130,7 +130,10 @@
 
     /* ---------- la page descend : le titre courant prend place dans le registre ---------- */
     const t = hd.querySelector('.et-t'); let prevu = false;
-    const mesure = () => hd.style.setProperty('--k', (parseFloat(getComputedStyle(rt).fontSize) / parseFloat(getComputedStyle(t).fontSize)).toFixed(4));
+    const mesure = () => {   /* --k : le rapport du grand titre au titre courant ; --dx : garde la première lettre sur la marge une fois réduite */
+      const k = parseFloat(getComputedStyle(rt).fontSize) / parseFloat(getComputedStyle(t).fontSize);
+      hd.style.setProperty('--k', k.toFixed(4)); hd.style.setProperty('--dx', (-(parseFloat(t.style.marginLeft) || 0) * (1 - k)).toFixed(2) + 'px');
+    };
     const suit = () => { prevu = false; H.classList.toggle('et-bas', hd.getBoundingClientRect().bottom <= 1); };
     const demande = () => { if (!prevu) { prevu = true; requestAnimationFrame(suit); } }, refait = () => { if (V !== 'c') cale(t); mesure(); suit(); };
     addEventListener('scroll', demande, { passive: true }); addEventListener('resize', refait);

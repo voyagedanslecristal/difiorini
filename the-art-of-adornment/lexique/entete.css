@@ -68,7 +68,7 @@ html.et .sl-cn,html.et:not(.et-cn) .sl-nb p{display:none}   /* le carnet est dan
 .et-a .et-hd{position:relative;display:grid;grid-template-columns:var(--c1) minmax(0,1fr) var(--c3);height:272px}
 .et-a .et-t{position:absolute;z-index:2;left:var(--m);top:58px;font:400 calc((100vw - var(--c3) - var(--m)*2)/9.25)/1 var(--cd);letter-spacing:-.016em;white-space:nowrap;transform-origin:0 0;transition:transform .8s cubic-bezier(.6,.02,.12,1)}
 .et-a .et-st{position:absolute;left:var(--m);top:calc(58px + (100vw - var(--c3) - var(--m)*2)/9.25 + 10px);transition:opacity .5s .35s}
-.et-a.et-no .et-t{transform:translateY(-28px) scale(var(--k,.22))}.et-a.et-no .et-st{opacity:0;pointer-events:none;transition:opacity .2s}
+.et-a.et-no .et-t{transform:translate(var(--dx,0),-28px) scale(var(--k,.22))}.et-a.et-no .et-st{opacity:0;pointer-events:none;transition:opacity .2s}
 .et-c1{grid-column:1;padding:0 20px 26px var(--m);display:flex;align-items:flex-end;position:relative}
 .et-c1::after{content:'';position:absolute;right:0;top:0;bottom:0;width:0;border-right:.5px solid var(--ln);transform:scaleY(0);transform-origin:0 0;transition:transform .8s .1s cubic-bezier(.62,.02,.12,1)}.et-no .et-c1::after{transform:none}
 .et-vo{font:400 17.5px/27px var(--g);color:var(--dk);opacity:0;visibility:hidden;transition:opacity .5s}.et-no .et-vo{opacity:1;visibility:visible;transition-delay:.45s}
