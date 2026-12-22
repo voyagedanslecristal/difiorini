@@ -40,7 +40,24 @@
     { f: 'f-387326', a: 2.0117, vh: .7405, w: 1.1, cx: 0, fl: 0, ft: 0, fb: .07, v: .06, vb: .5, ciel: [226, 221, 208], brume: [234, 233, 221], sol: [[216, 215, 188], [174, 174, 132]] },   // les Lumières : le lac du parc (Cicéri, 387326)
     { f: 'f-437314', a: 2.5267, vh: .9085, w: 1.2, cx: -.09, fl: 0, ft: .3, fb: .04, v: .18, vb: .45, ciel: [214, 216, 211], brume: [232, 229, 220], sol: [[222, 214, 198], [200, 187, 162]] }     // le XIXe siècle : le ciel et les toits de Paris au-dessus des Tuileries (Pissarro, 437314)
   ];
-  // l'Art déco : la place de la Concorde dans la brume, la rue Royale dans l'axe, vers 1920 (Frank Edwin Scott, Smithsonian American Art Museum 1952.13.124)
-  // essai pas encore montré : la toile n'entre en scène qu'avec ?ad=1 dans l'adresse
-  if (/[?&]ad=1/.test(location.search)) window.__FONDS[7] = { f: 'f-s1952-13-124', a: 2.0072, vh: .8641, w: 1.0521, cx: 0, fl: 0, ft: .5, fb: .07, v: .08, vb: .45, ciel: [224, 224, 214], brume: [236, 232, 221], sol: [[226, 216, 198], [204, 189, 164]] };
+  /* Les trois dernières époques : décors à l'essai, pas encore choisis. Rien n'entre en scène sans ?fx= dans l'adresse de la frise,
+     une lettre par époque : ?fx=7a,8b,9a. (?ad=1, le premier essai, vaut 7a.) */
+  var ESS = {
+    // l'Art déco : la place de la Concorde dans la brume, la rue Royale dans l'axe, vers 1920 (Frank Edwin Scott, Smithsonian American Art Museum 1952.13.124)
+    '7a': { fond: { f: 'f-s1952-13-124', a: 2.0072, vh: .8641, w: 1.0521, cx: 0, fl: 0, ft: .5, fb: .07, v: .08, vb: .45, ciel: [224, 224, 214], brume: [236, 232, 221], sol: [[226, 216, 198], [204, 189, 164]] } },
+    // la Seine au pont de la Concorde, l'obélisque au loin (Frank Edwin Scott, Smithsonian American Art Museum 1952.13.142) : les arbres du quai à gauche, le pont à droite
+    '7b': { fond: { f: 'f-s1952-13-142', a: 1.6071, vh: .6214, w: 1.05, cx: 0, fl: 0, ft: .34, fb: .2, v: .06, vb: .3, ciel: [224, 224, 214], brume: [236, 232, 221], sol: [[222, 214, 198], [200, 188, 166]] } },
+    // New York, 1922 : les gratte-ciel à gradins de Hugh Ferriss (études au fusain pour la loi de zonage de 1916, Cooper Hewitt 1969-137-3 et 1969-137-4), de part et d'autre de l'axe, le pied dans la brume
+    '7c': { fond: { f: 'f-ferriss', a: 3.5088, vh: .9474, w: 1, cx: 0, fl: 0, ft: 0, fb: .05, v: .1, vb: .5, ciel: [222, 222, 212], brume: [236, 232, 221], sol: [[224, 216, 200], [202, 190, 168]] } },
+    // le paquebot et la ville : la frise entière de Griffith Baily Coale (étude de décor mural « Shipping », 1929, Smithsonian American Art Museum 1964.21.5), ses deux colonnes sur les côtés
+    '7d': { fond: { f: 'f-s1964-21-5', a: 2.9848, vh: .9124, w: 1.12, cx: 0, fl: 0, ft: .14, fb: .05, v: .08, vb: .4, ciel: [207, 202, 179], brume: [234, 229, 212], sol: [[226, 218, 198], [202, 190, 164]] } },
+    // l'Inde des maharajas : le palais de Ramnagar sur le Gange (Thomas Daniell, aquatinte des Oriental Scenery, 1795-1803, Cooper Hewitt 1953-78-45)
+    '7e': { fond: { f: 'f-c1953-78-45', a: 1.9649, vh: .8962, w: 1.2, cx: 0, fl: 0, ft: .3, fb: .07, v: .06, vb: .45, ciel: [222, 226, 216], brume: [236, 232, 221], sol: [[228, 218, 198], [206, 190, 162]] } }
+  };
+  var fx = (/[?&]fx=([0-9a-z,]+)/.exec(location.search) || [])[1] || (/[?&]ad=1/.test(location.search) ? '7a' : '');
+  if (fx) fx.split(',').forEach(function (k) {
+    var e = ESS[k], n = +k.charAt(0); if (!e) return;
+    if (e.fond) window.__FONDS[n] = e.fond;
+    if (e.pl) window.__DECORS[n] = [{ n: e.n || '', pl: e.pl }];
+  });
 })();
