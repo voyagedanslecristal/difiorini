@@ -17,9 +17,9 @@
     1: [{ n: 'Palmiers, olivier et temple', pl: [
       p('387300a', -1, .3, .52, { an: 0, u: 0 }), p(358706, 1, .3, .36, { an: 0, u: .22 }), p('387300b', -1, .3, .52, { an: 0, r: 1, k: 1, u: .45 }),
       p(359052, 1, .3, .55, { an: 0, k: 1, u: .68 }), p(358697, -1, .3, .4, { an: 0, u: .92 })] }],
-    2: [{ n: 'La fontaine, l\u2019arbre et l\u2019arche au lierre', pl: [p(359108, -1, .3, .36, { an: 0, u: .08 }), p(387301, 1, .3, .5, { an: 0, k: 1, u: .42 }), p('358941D', -1, .3, 1.25, { an: .45, h: .3, r: 1, k: 1, u: .8 })] }],
+    2: [{ n: 'La fontaine, l\u2019arbre et l\u2019arche au lierre', pl: [p(359108, -1, .3, .36, { an: 0, u: .08 }), p(387301, 1, .3, .5, { an: 0, k: 1, u: .42 }), p('358941R', -1, .3, .55, { an: 0, r: 1, k: 1, u: .8 })] }],
     3: [{ n: 'La villa et les pins', pl: [p(357991, 1, .3, .34, { an: 0, u: .05 }), p('387352G', -1, .3, .55, { an: 0, k: 1, u: .5 }), p('387352D', 1, .3, .52, { an: 0, k: 1, u: 1 })] }],
-    4: [{ n: 'Le rideau', pl: [p('387324G', -1, .36, 1.6, { an: .55, h: .3, zc: 101.2, X: 6, g: 26, e: 0, bi: 0 }), p('387324D', 1, .36, 1.6, { an: .55, h: .3, zc: 101.2, X: 6, g: 26, e: 0, bi: 0 })] }],
+    4: [{ n: 'Le rideau', pl: [p('387324G', -1, .36, 1.75, { an: .55, h: .3, zc: 101.2, X: 6, g: 30.5, e: 0, bi: 0 }), p('387324D', 1, .36, 1.75, { an: .55, h: .3, zc: 101.2, X: 6, g: 30.5, e: 0, bi: 0 })] }],
     5: [{ n: 'Le bosquet', pl: [p('387312G', -1, .3, .52, { an: 0, u: .1 }), p('387312D', 1, .3, .52, { an: 0, k: 1, u: .85 })] }]
   };
   /* Les toiles de fond : f (fichier), a (largeur / hauteur), vh (ligne d'horizon, part de la hauteur de la toile), w (largeur à l'écran, en largeurs de scène),
@@ -28,7 +28,7 @@
   window.__FONDS = [
     { f: 'f-387372', a: 1.8619, vh: .8327, w: .8, cx: 0, fl: .17, ft: .38, fb: .07, v: .1, vb: .55, ciel: [224, 222, 212], brume: [237, 236, 226], sol: [[224, 221, 206], [190, 177, 150]] },   // la Préhistoire : les glaces (Cicéri, 387372)
     { f: 'f-357876', a: 1.5915, vh: .7322, w: 1.1, cx: 0, fl: 0, ft: 0, fb: .1, v: .12, vb: .5, ciel: [214, 218, 216], brume: [237, 235, 224], sol: [[220, 211, 182], [205, 181, 138]] },   // l'Antiquité : la plaine aux palmiers et les monts (Cicéri, 357876)
-    { f: 'f-341084', a: 2.5723, vh: .9604, w: .6, cx: 0, fl: .2, ft: 0, fb: .03, v: .2, vb: .45, ciel: [208, 213, 211], brume: [234, 233, 223], sol: [[208, 208, 178], [164, 160, 120]] },   // le Moyen Âge : le château sur sa colline (Cotman, 341084), sans son ciel d'orage
+    { f: 'f-341084', a: 4.4598, vh: .9604, w: 1.04, cx: 0, fl: 0, ft: 0, fb: .03, v: .2, vb: .45, ciel: [208, 213, 211], brume: [234, 233, 223], sol: [[208, 208, 178], [164, 160, 120]] },   // le Moyen Âge : le château sur sa colline (Cotman, 341084), sans son ciel d'orage ; ses collines prolongées sur toute la largeur
     { f: 'f-387327', a: 1.9769, vh: .75, w: 1.1, cx: 0, fl: 0, ft: 0, fb: .05, v: .1, vb: .5, ciel: [234, 228, 218], brume: [242, 238, 227], sol: [[228, 216, 192], [208, 187, 150]] },      // la Renaissance : la côte italienne (Cicéri, 387327)
     { f: 'f-337694', a: 2.2409, vh: .9627, w: 1.1, cx: 0, fl: 0, ft: 0, fb: .02, v: .22, vb: .4, ciel: [206, 214, 208], brume: [234, 230, 218], sol: [[228, 220, 202], [206, 193, 166]] },        // le Grand Siècle : Versailles vu des jardins (Lespinasse, 337694)
     { f: 'f-387326', a: 2.0117, vh: .7405, w: 1.1, cx: 0, fl: 0, ft: 0, fb: .07, v: .06, vb: .5, ciel: [226, 221, 208], brume: [234, 233, 221], sol: [[216, 215, 188], [174, 174, 132]] }    // les Lumières : le lac du parc (Cicéri, 387326)
