@@ -40,7 +40,7 @@
      ?tt=2 la planche (une échelle gravée ouvre et ferme l'atlas, comme le bord d'une carte) · ?tt=3 le globe passe devant (grand italique derrière le globe) */
   var TT = { fr: 'Atlas', en: 'Atlas', it: 'Atlante', zh: '地图集' }, TL = (location.search.match(/[?&]tl=([0-9a])/) || [])[1] || (window.innerWidth >= 760 && !/[?&](tt=[1-3]|ep=[4-9])/.test(location.search) ? '2' : ''), TV = TL && TL !== '0' ? 'L' :   /* 22 décembre, Laura-Rachel : « garde le titre actuel, mais passe-le en beige » (« Atlas de la parure », ?tl=2, par défaut) ; « les lieux où… » en sous-titre, juste en dessous */
      /[?&]ep=[4-9]/.test(location.search) ? '0' : (location.search.match(/[?&]tt=([1-3])/) || [])[1] || '';   /* ep=4, 5 : le mot ATLAS est dans le cadre, derrière les époques */
-  var CI = !/[?&]ci=0/.test(location.search) && window.innerWidth >= 760;   /* validé le 22 décembre : le ciel sort du cadre */ if (CI) setInterval(function () { if (box) titre(); }, 500);
+  var CI = /[?&]ci=1/.test(location.search) && window.innerWidth >= 760;   /* 22 décembre : le ciel ne déborde plus (il gênait la lecture) */   /* validé le 22 décembre : le ciel sort du cadre */ if (CI) setInterval(function () { if (box) titre(); }, 500);
   function meridien(up) {
     var cx = 600, R = 1500, cy = 200 + Math.sqrt(R * R - 540 * 540), A = Math.asin(540 / R), P = function (r, f) { return (cx + r * Math.sin(f)).toFixed(1) + ' ' + (cy - r * Math.cos(f)).toFixed(1); };
     var arc = function (r) { return 'M' + P(r, -A) + 'A' + r + ' ' + r + ' 0 0 1 ' + P(r, A); }, s = '<svg viewBox="0 0 1200 236" aria-hidden="true"><defs><path id="at-arc" d="' + arc(R) + '"/></defs>';

@@ -8,7 +8,7 @@
   var q = location.search, H = document.documentElement, V = {};
   /* validé par Laura-Rachel le 22 décembre (« je valide ») : sa frise des époques en grand, seule chronologie, l'époque survolée s'ouvre (ep=b) ;
      le ciel emplit toute la section (ci=1) ; trois légendes sous le globe (al=4). Sur écran large seulement : le téléphone garde l'atlas d'avant. */
-  var DEF = window.innerWidth >= 760 ? { ep: 'b', al: '4', ci: '1', tl: '2', fz: '5' }   /* fz 5 : « la poussière d'étoiles », choisie par Laura-Rachel le 22 décembre */ : {};
+  var DEF = window.innerWidth >= 760 ? { ep: 'b', al: '4', tl: '2', fz: '5' }   /* 22 décembre, 12 h 05 (Laura-Rachel) : « les étoiles autour du globe ne doivent pas dépasser partout ailleurs, finalement, car ça gêne la lecture » : le ciel reste autour du globe (?ci=1 le fait déborder) · fz 5 : « la poussière d'étoiles », choisie par Laura-Rachel le 22 décembre */ : {};
   ['ep', 'rg', 'al', 'ci', 'tl', 'fz'].forEach(function (k) { var m = q.match(new RegExp('[?&]' + k + '=([0-9a-z]+)')), v = m ? m[1] : DEF[k]; if (v && v !== '0') { V[k] = v; H.classList.add('v21-' + k + v); } });
   if (V.ep === '6' || V.ep === '7') H.classList.add('v21-ep4');                /* quatrième tour : mêmes bases que le 4, bijoux beaucoup plus grands */
   function root() { var h = document.querySelector('#host .tg-h'); return h && h.shadowRoot; }
