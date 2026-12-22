@@ -268,3 +268,23 @@ html.v21-ci1 #host{display:block;padding-left:var(--v21-pl,0px)!important;paddin
 .v21-rg{position:absolute;left:0;right:0;top:-12px;font:500 8.5px/1 Outfit,'Noto Serif SC',sans-serif;font-style:normal;letter-spacing:.22em;text-transform:uppercase;color:#A12C1C;opacity:0;transition:opacity .5s}
 html:is(.v21-epa,.v21-epb) #host .tg > .mp-era.v19 .en:hover .v21-rg,html:is(.v21-epa,.v21-epb) #host .tg > .mp-era.v19 .en[aria-pressed="true"] .v21-rg,html.v21-epb #host .tg > .mp-era.v19[data-ouv="0"] .en:nth-of-type(1) .v21-rg,html.v21-epb #host .tg > .mp-era.v19[data-ouv="1"] .en:nth-of-type(2) .v21-rg,html.v21-epb #host .tg > .mp-era.v19[data-ouv="2"] .en:nth-of-type(3) .v21-rg,html.v21-epb #host .tg > .mp-era.v19[data-ouv="3"] .en:nth-of-type(4) .v21-rg,html.v21-epb #host .tg > .mp-era.v19[data-ouv="4"] .en:nth-of-type(5) .v21-rg,html.v21-epb #host .tg > .mp-era.v19[data-ouv="5"] .en:nth-of-type(6) .v21-rg{opacity:1}
 .v21-lb::before{content:'';position:absolute;left:50%;top:-66px;width:1px;height:56px;background:linear-gradient(#A12C1C,rgba(161,44,28,0));translate:calc(var(--lx,0px) - 50%) 0;display:none}
+
+/* ═══ 22 décembre (Laura-Rachel) : « cette partie est un peu GIGANTESQUE, et donc pas très bien lisible ». En-tête léger (?tl=1…6) : même frise (son principe), à l'échelle du texte :
+   années 23 px au lieu de 40, noms d'époque 17 px, moins de hauteur, le nom du lieu choisi 19 px. ═══ */
+html[class*=v21-tl] #host .tg > .mp-era.v19{margin:22px 0 14px!important}
+html[class*=v21-tl] #host .tg > .mp-era.v19 .ew{height:112px}
+html[class*=v21-tl] #host .tg > .mp-era.v19 .ew::before{top:34px}
+html[class*=v21-tl] #host .tg > .mp-era.v19 .en{height:84px;font-size:17px!important}
+html[class*=v21-tl] #host .tg > .mp-era.v19 .en .nm{top:4px}
+html[class*=v21-tl] #host .tg > .mp-era.v19 .en::before{top:28px;height:13px}
+html[class*=v21-tl] #host .tg > .mp-era.v19 .en::after{top:33px;height:2px}
+html[class*=v21-tl] #host .tg > .mp-era.v19 .yr{margin-top:50px!important;font-size:23px!important;color:#3A342E!important}
+html[class*=v21-tl] .v21-tks{top:35px;height:13px}
+html[class*=v21-tl] .v21-t{height:6px}
+html[class*=v21-tl] .v21-t.hv,html[class*=v21-tl] .v21-t.on{height:13px}
+html[class*=v21-tl] .v21-lb{top:82px;gap:6px}
+html[class*=v21-tl] .v21-lb em{font-size:8.5px}
+html[class*=v21-tl] .v21-lb b{font-size:19px}
+html[class*=v21-tl] .v21-rg{top:-11px;font-size:8px}
+html:is(.v21-tl3,.v21-tl4) #host .tg > .pv-cap .mp-ats{visibility:hidden}
+html[class*=v21-tl] #host .tg > .pv-cap .mp-ats{font-size:19px!important}
