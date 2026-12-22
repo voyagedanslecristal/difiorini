@@ -84,3 +84,37 @@ html.gp-cq7.lp .up-pi>.gp-fe.gp-sec::after{display:none}
 html.lp-s .lp-gn{color:color-mix(in srgb,var(--lp-c) 14%,#E0D5C0)}
 html.lp .lp-h em{color:#26221E!important}
 html.lp .lp-p::before{background:radial-gradient(closest-side,rgba(38,34,30,.32),rgba(38,34,30,.1) 55%,transparent)}
+
+/* 22 décembre, retour de Laura-Rachel : « le trait noir est inutile » ; essais de titre ?lt=1 à 3 */
+html.lp .up-hd.lp-hd{border-top:0;padding-top:8px}
+/* 1 · à gauche, comme le titre de la page du lexique */
+html.lt-1 .up-hd.lp-hd{grid-template-columns:auto 1fr auto;align-items:baseline;gap:0 30px}
+html.lt-1 .lp-h{grid-column:1;text-align:left;font-size:52px;letter-spacing:0;text-transform:none}
+html.lt-1 .lp-h em{font:inherit;margin:0;top:0}
+html.lt-1 .lp-ss{grid-column:2;grid-row:1;max-width:none;margin:0;font-size:17px}
+html.lt-1 .lp-hd .up-to{margin:0}
+/* 2 · centré, en colonne */
+html.lt-2 .up-hd.lp-hd{grid-template-columns:1fr;justify-items:center;text-align:center;gap:12px}
+html.lt-2 .lp-h,html.lt-2 .lp-ss,html.lt-2 .lp-hd .up-to{grid-column:1;grid-row:auto;justify-self:center}
+html.lt-2 .lp-h{font-size:38px;letter-spacing:.2em}
+html.lt-2 .lp-h em{font-size:26px}
+html.lt-2 .lp-ss{max-width:none;margin:0;font-size:17px}
+html.lt-2 .lp-hd .up-to{margin:4px 0 0}
+/* 3 · dans la scène, à gauche de la pierre, sur deux lignes */
+@media (min-width:761px){
+  html.lt-3 .up-hd.lp-hd{display:block;position:relative;z-index:4;height:0;padding:0}
+  html.lt-3 .lp-h{position:absolute;left:0;top:34px;text-align:left;font-size:60px;line-height:1.02;letter-spacing:0;text-transform:none;white-space:normal;width:5.2em}
+  html.lt-3 .lp-h em{font:inherit;margin:0;top:0}
+  html.lt-3 .lp-ss{position:absolute;left:0;top:172px;max-width:22ch;margin:0;font-size:17px}
+  html.lt-3 .lp-hd .up-to{position:absolute;right:0;top:44px;margin:0}
+  html.lt-3.lp-s .lp-gn{left:auto;right:0;translate:0 -50%;font-size:104px;text-align:right}
+  html.lt-3.lp-s .up-rg.lp-rg .lp-sn>.lp-p{left:58%}
+  html.lt-3.lp-s .lp-sn{margin-top:26px}
+}
+@media (max-width:760px){
+  html.lt-1 .up-hd.lp-hd,html.lt-3 .up-hd.lp-hd{grid-template-columns:1fr;justify-items:start;text-align:left;gap:6px}
+  html.lt-1 .lp-h,html.lt-3 .lp-h{font-size:34px;letter-spacing:0;text-transform:none;justify-self:start}
+  html.lt-1 .lp-h em,html.lt-3 .lp-h em{font:inherit;margin:0;top:0}
+  html.lt-1 .lp-ss,html.lt-1 .lp-hd .up-to,html.lt-3 .lp-ss,html.lt-3 .lp-hd .up-to{justify-self:start;grid-column:1;grid-row:auto}
+  html.lt-2 .lp-h{font-size:24px}html.lt-2 .lp-h em{font-size:18px}
+}
