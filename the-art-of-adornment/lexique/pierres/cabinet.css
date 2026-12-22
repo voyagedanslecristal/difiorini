@@ -1,0 +1,141 @@
+/* The Art of Adornment · Lexique des pierres, « le cabinet des pierres » (22 décembre 2026).
+   La page reprend la salle de lecture de l'encyclopédie (../salle.css) ; ici, le socle de la page et ce qui est propre aux pierres. */
+@font-face{font-family:'Outfit';font-weight:400;font-display:swap;src:url(../../outfit-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'EB Garamond';font-style:normal;font-weight:400;font-display:swap;src:url(../../eb-garamond-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'EB Garamond';font-style:italic;font-weight:400;font-display:swap;src:url(../../eb-garamond-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Libre Caslon Display';font-weight:400;font-display:swap;src:url(../../libre-caslon-display-latin-400-normal.woff2) format('woff2')}
+:root{--pa:#EFE5D3;--ink:#26221E;--dk:#62584E;--h:rgba(38,34,30,.3);--red:#A12C1C;--or:#9C7C46;--cd:'Libre Caslon Display','EB Garamond',serif;--g:'EB Garamond',Georgia,serif;--o:Outfit,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{background:var(--pa);color:var(--ink);font:18px/1.5 var(--g);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.w{max-width:1200px;margin:0 auto;padding:0 28px}
+footer{border-top:0;padding:22px 28px 40px;font:italic 15px/1.4 var(--g);color:var(--dk)}
+
+.sl [hidden]{display:none!important}
+/* les facettes */
+.sl-ch button.z{opacity:.35}
+.sl-ch button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--pa)}.sl-ch button[aria-pressed=true] span{color:var(--tan)}
+.sl-th img{width:40px;height:40px;max-width:none;max-height:none;filter:drop-shadow(0 3px 3px var(--omb))}
+.sl-rt i{font-style:normal!important;font-family:var(--cd)!important;font-size:14px!important;margin-left:auto}
+.sl-c{animation:none}.sl-c.in>*{animation:cb-in .5s both}
+@keyframes cb-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* la fiche minéralogique */
+.cb-fm dl{grid-template-columns:164px minmax(0,1fr);gap:0;font-size:17px}
+.cb-fm dt,.cb-fm dd{padding:8px 0 7px;border-top:.5px solid var(--ln)}.cb-fm dt:first-of-type,.cb-fm dd:first-of-type{border-top:0}
+.cb-fm dt{line-height:1.9}
+.cb-dv{font:400 22px/1 var(--cd);margin-right:18px;vertical-align:middle}
+.cb-rl{position:relative;display:inline-block;vertical-align:middle;width:min(100%,250px);height:26px}
+.cb-rl i{position:absolute;top:8px;left:0;right:0;border-top:1px solid var(--ink)}
+.cb-rl s{position:absolute;top:4px;height:9px;border-left:.5px solid var(--ink);text-decoration:none}
+.cb-rl s span{position:absolute;top:11px;left:-8px;width:16px;text-align:center;font:400 8.5px/1 var(--o);color:var(--dk)}
+.cb-rl b{position:absolute;top:3.5px;height:10px;border-radius:6px;background:var(--red);min-width:10px;margin-left:-5px}
+
+/* la visionneuse : la pierre en trois dimensions */
+.cb-vt{flex-wrap:wrap}
+.cb-jo{margin-left:auto}.cb-jo svg{width:8px;height:8px;fill:currentColor}
+.cb-j .cb-jo{color:var(--red)!important;border-color:var(--red)!important}
+.cb-vw{padding:10px 28px 12px}
+.cb-vw .sl-ob{gap:10px}
+.cb-st{position:relative;flex:1 1 0;height:0;min-height:150px;width:100%;max-height:300px;display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.cb-st.tire{cursor:grabbing}
+.cb-st::before{content:"";position:absolute;left:50%;top:50%;width:min(64%,300px);aspect-ratio:1;transform:translate(-50%,-12%) scaleY(.36);border-radius:50%;background:radial-gradient(closest-side,rgba(60,40,14,.42),rgba(60,40,14,.14) 55%,transparent);filter:blur(10px)}
+.cb-st::after{content:"";position:absolute;left:50%;top:50%;width:min(86%,400px);aspect-ratio:1;transform:translate(-46%,-8%) scaleY(.5);border-radius:50%;background:radial-gradient(closest-side,var(--cb-c,transparent),transparent 72%);opacity:.3;mix-blend-mode:multiply;filter:blur(16px);transition:background .6s}
+.cb-cv{position:absolute;inset:0;margin:auto;z-index:1;display:block;height:100%;max-width:100%;aspect-ratio:1;width:auto}
+.cb-n3 .cb-st,.cb-n3 .cb-rg,.cb-n3 .cb-vt,.cb-sans .cb-st,.cb-sans .cb-rg,.cb-sans .cb-vt{visibility:hidden}
+.cb-rg{width:min(100%,330px);flex:0 0 auto}
+.cb-rg input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:18px;background:linear-gradient(var(--red),var(--red)) 0 50%/var(--v,100%) 1.5px no-repeat,linear-gradient(var(--h),var(--h)) 0 50%/100% 1px no-repeat;cursor:pointer;outline:0}
+.cb-rg input::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;border-radius:50%;background:var(--pa);border:1.5px solid var(--red)}
+.cb-rg input::-moz-range-thumb{width:8px;height:8px;border-radius:50%;background:var(--pa);border:1.5px solid var(--red)}
+.cb-rg input:focus-visible::-webkit-slider-thumb{background:var(--red)}
+.cb-rg div{display:flex;justify-content:space-between;font:400 8.5px/1 var(--o);letter-spacing:.2em;text-transform:uppercase;color:var(--dk);margin-top:3px}
+.cb-rg div span:nth-child(2){transform:translateX(18%)}
+.cb-vw .sl-cp{flex:0 0 auto;margin-top:4px}.cb-vw .sl-cp i{font-size:16px}
+/* l'échelle de Mohs */
+.cb-mo{padding-bottom:10px}
+.cb-ms svg{display:block;width:100%;height:auto;overflow:visible}
+.cb-ms .ax{stroke:var(--ink);stroke-width:.8;fill:none}
+.cb-ms .nu{font:400 11px/1 var(--cd);fill:var(--ink);text-anchor:middle}
+.cb-ms .rf{stroke:var(--dk);stroke-width:.5}.cb-ms .rt{font:italic 400 10px/1 var(--g);fill:var(--dk);text-anchor:middle}
+.cb-ms .pt{cursor:pointer}
+.cb-ms .pt circle{fill:var(--pa);stroke:var(--dk);stroke-width:.8;transition:fill .25s,stroke .25s,r .25s}
+.cb-ms .pt .et{stroke:transparent;stroke-width:3.4;stroke-linecap:round;fill:none}
+.cb-ms .pt:hover circle{stroke:var(--ink);fill:var(--tan)}
+.cb-ms .pt.on circle{fill:var(--red);stroke:var(--red);r:4.4px}.cb-ms .pt.on .et{stroke:var(--red)}
+.cb-ms .nm{font:400 13px/1 var(--cd);fill:var(--red);text-anchor:middle}
+
+/* sous 1100 px : la pierre vient dans la notice */
+.cb-mf{display:none!important}
+@media (max-width:1100px){
+  .cb-mf{display:block!important;padding:18px 0 4px}
+  .cb-bl{display:flex;flex-direction:column;align-items:center;gap:10px}
+  .cb-bl .cb-vt{padding:0;justify-content:center}.cb-bl .cb-jo{margin-left:0}
+  .cb-bl .cb-st{flex:0 0 auto;width:min(100%,340px);height:auto;aspect-ratio:1}
+  .cb-bl .cb-cv{position:relative;width:100%;height:auto}
+  .cb-n3 .cb-bl{display:none}
+}
+@media (max-width:760px){
+  .cb-fm dl{grid-template-columns:120px minmax(0,1fr)}
+}
+@media print{.cb-mf{display:none!important}}
+@media (prefers-reduced-motion:reduce){.sl-c.in>*{animation:none}}
+
+/* 22 décembre, retour de Laura-Rachel : fond uni, pierres plus délicates, titre et présentation plus soignés */
+.cb .sl-r{background:none}
+.cb-st::before{opacity:.8}.cb-st::after{opacity:.2}
+.cb-vw .sl-ob{justify-content:center}
+.cb-pl{display:flex;position:absolute;inset:16px 20px 10px;border:.5px solid var(--h);pointer-events:none;justify-content:space-between;align-items:flex-start;padding:9px 12px;font:400 8.5px/1 var(--o);letter-spacing:.2em;text-transform:uppercase;color:var(--dk)}
+@media (max-width:1100px){.cb-pl{display:none!important}}
+/* 22 décembre, règle de Laura-Rachel : aucun fond brun ni sombre. Le lin, des filets, l'encre et le rouge seulement. */
+html.cb{--or:var(--ink);--tan:var(--red);--omb:rgba(38,34,30,.2);--mk:rgba(161,44,28,.16)}
+html.cb .sl-ch button[aria-pressed=true]{background:transparent;color:var(--red);border-color:var(--red)}html.cb .sl-ch button[aria-pressed=true] span{color:var(--red)}
+html.cb .sl-bt button:hover,html.cb .sl-bt button[data-ok]{background:transparent;color:var(--red);border-color:var(--red)}
+html.cb .sl-lt,html.cb .sl-dm{color:var(--dk)}
+html.cb .sl-cf,html.cb .sl-js{border-left:1px solid var(--h);background:transparent}
+html.cb .sl-ai{background:rgba(239,229,211,.86)}html.cb .sl-ai>div{box-shadow:none}
+.cb-st::before{background:radial-gradient(closest-side,rgba(38,34,30,.3),rgba(38,34,30,.1) 55%,transparent)}
+.cb-ms .pt:hover circle{fill:var(--red)}
+
+/* l'en-tête et le registre viennent de l'encyclopédie (../entete.css) ; ici, l'index se lit par dureté */
+/* la planche s'arrête sous la légende ; l'échelle de Mohs reste au pied de la colonne */
+html.et .cb-vw{flex:0 1 auto;padding:44px calc(var(--m) + 26px) 32px}.cb-vw .cb-st{flex:0 1 300px}.cb-mo{margin-top:auto}
+.cb-pl{inset:14px var(--m) 10px}
+html.et .cb-vt{padding-right:20px;gap:6px}.cb-vt button{padding-left:9px;padding-right:9px}
+.et-b .et-ix{grid-template-rows:repeat(7,27px)}
+.et-ix li[data-l]::before{left:-26px;width:16px;text-align:right}
+.cb-le{font:italic 400 16px/1.3 var(--g);color:var(--dk);margin-top:14px}
+@media (max-width:1320px){.et-b .et-ix{grid-template-rows:repeat(8,26px)}}
+
+/* ---------- le téléphone : le même catalogue. Le registre, collé en haut, ouvre l'index, qui tient sur un écran ---------- */
+.cb-to,.cb-pb{display:none}
+@media (max-width:760px){
+  .cb-fm dl{grid-template-columns:134px minmax(0,1fr)}.cb-fm dt{letter-spacing:.12em}
+  html.et .et-hd{padding:20px 0 17px}.et-hd .et-t{font-size:min(9.2vw,40px);white-space:nowrap}.et-hd .et-t br{display:none}.et-ap,.et-b2{display:none!important}
+  html.cb .sl-l{display:none}
+  /* le registre */
+  .cb .cb-pb{display:grid;grid-template-columns:1fr auto 46px 42px;align-items:stretch;position:sticky;top:0;z-index:42;height:56px;padding-left:var(--m);background:var(--pa);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+  .cb .cb-pb :is(a,button){all:unset;box-sizing:border-box;display:flex;align-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .cb-pb b{font:400 11px/1 var(--o);letter-spacing:.17em;text-transform:uppercase;color:var(--ink)}
+  .cb-pb b::after{content:'+';margin-left:9px;font-size:14px;letter-spacing:0;color:var(--red)}.cb-pb b+b,html.cb-lo .cb-pb b:first-child{display:none}html.cb-lo .cb-pb b+b{display:block}.cb-pb b+b::after{content:'\2013'}
+  .cb-pb p{align-self:center;font:400 17px/1 var(--g);color:var(--dk);padding-right:8px}.cb .cb-pb a{justify-content:center;font:400 20px/1 var(--g)}
+  :is(.cb-pb,.cb-to) :focus-visible{outline:1.5px solid var(--red)!important;outline-offset:-4px}
+  /* l'index ouvert : la recherche, les classes, les trente et une pierres */
+  html:not(.cb-lo) .et-rg{display:none}
+  html.cb-lo{overflow:hidden}html.cb-lo .cb-pb{position:fixed;left:0;right:0}
+  html.cb-lo .et-rg{position:fixed;left:0;right:0;top:56px;height:50px;z-index:41;border-top:0;border-bottom:.5px solid var(--h)}
+  html.cb-lo .cb-to{display:flex;flex-direction:column;position:fixed;inset:106px 0 0;z-index:40;background:var(--pa);overflow-y:auto;overscroll-behavior:contain;padding:0 var(--m) calc(8px + env(safe-area-inset-bottom))}
+  .cb-to .et-dm{flex:0 0 auto;display:flex;flex-wrap:nowrap;justify-content:space-between;gap:8px;margin:0;padding:8px 0 4px;font:400 9.5px/1.4 var(--o);letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;color:var(--dk)}
+  .cb-to .et-dm button{all:unset;cursor:pointer;padding:6px 0}.cb-to .et-dm button.on{color:var(--red)}.cb-to .et-dm span{margin-left:1px}
+  .cb-to ol{flex:1 0 auto;list-style:none;display:grid;grid-template-rows:repeat(16,minmax(25px,1fr));grid-auto-flow:column;grid-template-columns:1fr 1fr;padding-left:18px;column-gap:26px;max-height:640px}
+  .cb-to li{position:relative;display:flex}.cb-to li[data-l]::before{content:attr(data-l);position:absolute;left:-26px;width:16px;text-align:right;top:50%;transform:translateY(-50%);font:400 10px/1 var(--o);color:var(--dk)}
+  .cb-to li a{flex:1;display:flex;align-items:center;font:400 19.5px/1.15 var(--g);text-decoration:none;color:var(--ink);transition:opacity .3s}.cb-to li a.on{color:var(--red)}
+  .cb-to.et-fi li a:not(.ok){opacity:.2}
+  .cb-to.tx ol{display:block;flex:0 0 auto}.cb-to.tx li:not(:has(.ok)),.cb-to.tx li::before{display:none}.cb-to.tx li a{padding:9px 0}
+  /* la planche, comme sur l'ordinateur */
+  .cb-bl{position:relative;gap:14px;border:.5px solid var(--h);padding:0 16px 18px}
+  .cb-bl .cb-pl{display:flex!important;position:static;align-self:stretch;margin:0 -4px;border:0;padding:12px 0 0}
+  .cb-bl .cb-st{order:0;width:min(70vw,280px)}.cb-bl .cb-vt{order:1;flex-wrap:nowrap;gap:5px}.cb-bl .cb-rg{order:2}.cb-bl .sl-cp{order:3}
+  .cb-bl .cb-vt button{padding:10px 8px;letter-spacing:.09em;white-space:nowrap}
+  .cb-st{touch-action:pan-y}   /* le doigt posé sur la pierre fait toujours défiler la page */
+}
+@media (max-width:385px){.cb-to .et-dm{font-size:9px;letter-spacing:.03em;gap:6px}}
+@media print{.cb-to,.cb-pb{display:none!important}}

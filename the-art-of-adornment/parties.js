@@ -360,7 +360,9 @@
       [[0, 0], [-w, 0], [w, 0], [0, -h], [0, h]].forEach(function (q) { o += '<path d="M' + f(x + q[0]) + ' ' + f(y + q[1]) + 'q' + f(dx / 2 + k) + ' ' + f(dy / 2 - k) + ' ' + f(dx) + ' ' + f(dy) + '" fill="none" stroke="rgba(' + cl2 + ',' + (0.1 + r() * 0.16).toFixed(2) + ')" stroke-width="' + (0.5 + r() * 0.7).toFixed(2) + '"/>'; }); }
     H.style.setProperty('--gp-fib', uri(o + '</svg>')); })(); }
   /* les grands calques, d'un bord à l'autre : les rubriques, et aussi Opinion et Sélection (demande du 21 décembre) */
-  function grande(e) { return e.classList.contains('pv-rs') || !!e.querySelector(':scope > .op0, :scope > .n-sel'); }
+  /* 22 décembre : Opinion n'a plus de calque et ne bouge plus (« il faut qu'Opinion ne se détache pas ») ; ?op=1 le lui rend */
+  var OP_CQ = /[?&]op=1/.test(location.search);
+  function grande(e) { return e.classList.contains('pv-rs') || !!e.querySelector(OP_CQ ? ':scope > .op0, :scope > .n-sel' : ':scope > .n-sel'); }
   function estFeuille(e) {
     return grande(e) || e.classList.contains('tf') || e.classList.contains('up-pi') || e.classList.contains('gp-mot') ||
       e.classList.contains('tg-at') || !!e.querySelector(':scope .phr');
@@ -388,13 +390,18 @@
       var r = e.getBoundingClientRect(), z = r.width / (e.offsetWidth || r.width) || 1, b = { bottom: r.bottom };
       c.els.forEach(function (x) { var q = x.getBoundingClientRect(); if (q.height > 0 && q.bottom > b.bottom) b = q; });
       /* la mesure se fait sans les décalages en cours */
-      c.z = z; c.h = b.bottom - r.top;
+      c.z = z; c.h = b.bottom - r.top; c.t0 = r.top; c.b0 = b.bottom;
       if (!c.sec) { c.f.style.height = (c.h / z + 70) + 'px'; return; }
       /* les ajouts : une feuille plus petite, dans les marges de la page */
       var col = document.querySelector('.pv-ct').getBoundingClientRect(), m = CQM[CQ_V] || 48, L = col.left - m, W = col.width + 2 * m;
       if (CQ_V === '3') { if (c.f.dataset.s === '1') { W = innerWidth - L; } else { W = col.right + m; L = 0; } }
       c.f.style.left = ((L - r.left) / z) + 'px'; c.f.style.width = (W / z) + 'px'; c.f.style.marginLeft = '0';
       c.f.style.top = (-36 / z) + 'px'; c.f.style.height = ((c.h + 72) / z) + 'px'; });
+    /* 22 décembre (Laura-Rachel) : « derrière atlas il ne faut pas ce changement de couleur ». Le grand calque d'une rubrique se prolonge
+       derrière les encarts qui la suivent (atlas, frise, lexique…), jusqu'au grand calque suivant : plus de marche de couleur derrière un encart. */
+    CQ.forEach(function (c, i) { if (!c.f || c.sec || c.t0 == null) return; var bas = null;
+      for (var j = i + 1; j < CQ.length && CQ[j].sec; j++) if (CQ[j].f && CQ[j].b0 != null) bas = CQ[j].b0;
+      if (bas != null && bas > c.b0) c.f.style.height = ((bas - c.t0 + 80) / c.z + 70) + 'px'; });
   }
   function pasCalques() {
     var H = innerHeight;
@@ -408,10 +415,10 @@
       else c.els.forEach(function (e) { e.style.transform = a < 1 ? (sx ? 'translateX(' + ((1 - a) * 90 * sx).toFixed(2) + 'px)' : 'translateY(' + ((1 - a) * (c.sec ? 20 : 34)).toFixed(2) + 'px)') : ''; });
       if (sous && !c.sec) {
         var d = top >= H ? 0 : a, K = c.sec ? 0 : Math.min(H * 0.42, (c.h || H) * 0.8, sous.sec ? (sous.h || H) * 0.25 : H);
-        /* celle de dessous ralentit : on la lit à travers la nouvelle feuille, puis elle s'efface doucement */
+        /* celle de dessous ralentit et garde ses couleurs : seule la nouvelle feuille l'éclaircit, là où elle la recouvre */
         sous.els.forEach(function (e) {
           e.style.translate = d > 0 ? '0 ' + (d * K).toFixed(1) + 'px' : '';
-          e.style.opacity = d > 0 ? (1 - 0.5 * d * d).toFixed(3) : '';
+          e.style.opacity = ''; /* 22 décembre : « la partie derrière ne doit pas s'estomper, elle devient plus claire seulement lorsque le calque passe par dessus » */
         });
       }
     });

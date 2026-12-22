@@ -273,6 +273,15 @@
 .nv .sx .sx-a .sj{height:calc(300*var(--u));width:calc(380*var(--u))}
 .nv .sx .sk{margin-top:calc(14*var(--u))}
 .nv .sx .sx-n{font:italic 400 calc(20*var(--u))/1.2 var(--g);margin-top:6px;white-space:nowrap}
+/* d, sur ordinateur : la scène a de l'air autour d'elle et défile avec la page (hauteur : une-plus.js) */
+@media (min-width:901px){
+  .nv .n-sel.sx-plein{box-sizing:border-box;height:var(--sx-h,90vh);padding-top:0!important;padding-bottom:0!important}
+  .nv .sx-plein .up-sel.sx{height:100%;box-sizing:border-box;padding-top:44px;display:flex;flex-direction:column}
+  .nv .sx-plein .sx-s{flex:1 1 auto;height:auto;--u0:var(--u)}
+  .nv .sx-plein .sx-T,.nv .sx-plein .sx-J{--u:calc(var(--u0)*.82);top:calc(50% - 215*var(--u))}
+  .nv .sx-plein .sx-T{margin-top:calc(70*var(--u))}
+  .nv .sx-plein .sx-J{height:calc(400*var(--u))}
+}
 /* e : la loupe */
 .nv .sl .sl-s{position:relative;padding:calc(34*var(--u)) 0 calc(20*var(--u));cursor:none}
 .nv .sl .sl-r{display:grid;grid-template-columns:repeat(5,1fr);gap:calc(30*var(--u))}
@@ -334,27 +343,6 @@ nav.tb .tb-x{display:none}
   .nv.nv .n-rk.up-h .es:nth-child(3) .im{translate:calc(var(--mx,0)*calc(-14*var(--u))) calc(var(--sy,0)*calc(-30*var(--u)) + var(--my,0)*calc(-5*var(--u)))}
   .nv.nv .n-rk.up-h[data-foc="0"] .es:nth-child(1) .im,.nv.nv .n-rk.up-h[data-foc="1"] .es:nth-child(2) .im,.nv.nv .n-rk.up-h[data-foc="2"] .es:nth-child(3) .im{scale:1.07}
 }
-/* La une : deux autres bandes à essayer (?hb=2, ?hb=3) */
-@media (min-width:761px){
-  html.up-hb2 #host .hr-f .hr-l{border-top:0;margin-top:calc(30*var(--ub,1px))}
-  html.up-hb2 #host .hr-f .hr-l a{border-left:0;padding:0 26px 4px 0}
-  html.up-hb2 #host .hr-f .hr-lk{font:400 34px/1 'Libre Caslon Display',serif;letter-spacing:0;text-transform:none;color:#EBD3A6;padding-bottom:12px;border-bottom:1px solid rgba(235,211,166,.55)}
-  html.up-hb2 #host .hr-f .hr-lt{font:italic 400 19px/1.25 'EB Garamond',serif;margin-top:12px;color:rgba(255,255,255,.94)}
-  html.up-hb3 #host .hr-f .hr-l{display:none}
-  html.up-hb3 #host .hr-f .hr-b{bottom:calc(64*var(--ub,1px))!important}
-  html.up-hb3 #host .hr-f .hr-c{bottom:calc(22*var(--ub,1px))!important}
-  html.up-hb3 #host .hr-f .hr-n{bottom:calc(26*var(--ub,1px))!important}
-  #host .up-b4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;padding:26px 0 28px;border-bottom:.5px solid rgba(38,34,30,.4)}
-  #host .up-b4 a{display:flex;align-items:center;gap:16px;padding:0 20px;border-left:.5px solid rgba(38,34,30,.22);color:#26221E;text-decoration:none}
-  #host .up-b4 a:first-child{padding-left:0;border-left:0}
-  #host .up-b4 .b4-i{flex:0 0 74px;height:82px}
-  #host .up-b4 .b4-i img{display:block;width:100%;height:100%;object-fit:contain;transition:scale .7s cubic-bezier(.2,.7,.2,1)}
-  #host .up-b4 a:hover .b4-i img{scale:1.1}
-  #host .up-b4 .b4-x{min-width:0}
-  #host .up-b4 .b4-k{display:block;font:500 8.5px/1 Outfit,sans-serif;letter-spacing:2.2px;text-transform:uppercase;color:#9C7C46}
-  #host .up-b4 .b4-t{display:block;font:400 17.5px/1.2 "Libre Caslon Display",serif;margin-top:8px}
-}
-@media (max-width:760px){#host .up-b4{display:none}}
 /* Rubriques : trois titres plus fins à essayer (?rub=1 gravé, ?rub=2 la ligne, ?rub=3 en marge) */
 @media (min-width:761px){
   .nv.nv .n-rk.up-r1 .mj.mj,.nv.nv .n-rk.up-r1:hover .mj.mj{color:transparent!important;-webkit-text-stroke:.8px var(--mo)}
@@ -370,32 +358,6 @@ nav.tb .tb-x{display:none}
   .nv.nv .n-rk.up-r3 .mj.mj{writing-mode:vertical-rl;rotate:180deg;font:400 calc(40*var(--u))/1 var(--cd);font-size:calc(40*var(--u))!important;top:calc(14*var(--u));bottom:auto;height:auto;width:auto;left:calc((100% - 1284*var(--u))/2 - 62*var(--u));right:auto;justify-content:flex-start;gap:calc(5*var(--u));translate:none}
   .nv.nv .n-rk.up-r3 .n-rb.st .mj.mj{left:calc(-62*var(--u))}
   .nv.nv .n-rk.up-r3 .mj .sp{width:auto;height:calc(8*var(--u))}
-}
-/* La une : trois autres bandes (?hb=4 le sommaire, ?hb=5 la ligne tournante, ?hb=6 le fil sous le tableau) */
-@media (min-width:761px){
-  html.up-hb4 #host .hr-f .hr-b,html.up-hb5 #host .hr-f .hr-b,html.up-hb6 #host .hr-f .hr-b{bottom:calc(74*var(--ub,1px))!important}
-  html.up-hb4 #host .hr-f .hr-c,html.up-hb5 #host .hr-f .hr-c,html.up-hb6 #host .hr-f .hr-c{bottom:calc(26*var(--ub,1px))!important}
-  html.up-hb4 #host .hr-f .hr-n,html.up-hb5 #host .hr-f .hr-n,html.up-hb6 #host .hr-f .hr-n{bottom:calc(30*var(--ub,1px))!important}
-  html.up-hb4 #host .hr-f .hr-l{display:block;position:absolute;right:0;bottom:0;width:300px;margin:0;padding:0;border-top:0}
-  html.up-hb4 #host .hr-f .hr-l a{display:block;padding:11px 0 11px;border-left:0;border-top:1px solid rgba(255,255,255,.34);text-align:right}
-  html.up-hb4 #host .hr-f .hr-l a:last-child{border-bottom:1px solid rgba(255,255,255,.34)}
-  html.up-hb4 #host .hr-f .hr-l a:hover{background:none}
-  html.up-hb4 #host .hr-f .hr-lk{font-size:8.5px}
-  html.up-hb4 #host .hr-f .hr-lt{font:italic 400 17px/1.2 'EB Garamond',serif;margin-top:5px}
-  html.up-hb5 #host .hr-f .hr-l{display:block;position:relative;height:26px;margin-top:22px;padding:0;border-top:0}
-  html.up-hb5 #host .hr-f .hr-l a{position:absolute;left:0;top:0;display:flex;align-items:baseline;gap:16px;padding:0;border:0;white-space:nowrap;opacity:0;translate:0 8px;pointer-events:none;transition:opacity .8s,translate .8s cubic-bezier(.2,.7,.2,1)}
-  html.up-hb5 #host .hr-f .hr-l a.on{opacity:1;translate:none;pointer-events:auto}
-  html.up-hb5 #host .hr-f .hr-l a:hover{background:none}
-  html.up-hb5 #host .hr-f .hr-lk{padding-right:16px;border-right:1px solid rgba(255,255,255,.5)}
-  html.up-hb5 #host .hr-f .hr-lt{font:italic 400 19px/1.2 'EB Garamond',serif;margin:0}
-  html.up-hb5 #host .hr-f .hr-lt::after{content:'  →';font-style:normal;white-space:pre}
-  html.up-hb6 #host .hr-f .hr-l{display:none}
-  #host .up-b4.fin{padding:20px 0 22px}
-  #host .up-b4.fin a{display:block;padding:0 18px}
-  #host .up-b4.fin a:first-child{padding-left:0}
-  #host .up-b4.fin .b4-i{display:none}
-  #host .up-b4.fin .b4-k{font-size:8.5px}
-  #host .up-b4.fin .b4-t{font:italic 400 18px/1.22 'EB Garamond',serif;margin-top:7px}
 }
 /* Le logo (20 décembre 2026, d'après l'image de Laura-Rachel) : « THE ART of » plus grand et détaché au-dessus d'ADORNMENT ;
    le sous-titre en petites capitales, sur deux lignes de part et d'autre d'une grande esperluette. Sur toutes les pages. */

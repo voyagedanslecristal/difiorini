@@ -1,0 +1,5 @@
+/* Opinion : la ligne sous les trois œuvres (?ol=1 à 6, voir opinion-ligne.js) ; la ligne droite d'origine s'efface, le dessin la remplace */
+html.ol .nv .op0 .sc.sc{border-bottom-color:transparent!important}
+.nv .op0 .sc .ol-svg{position:absolute;left:0;bottom:-41px;z-index:4;pointer-events:none;overflow:visible}
+/* 5 · le trait d'or part du centre ; sans défilement il est entier */
+html.ol-5 .ol-t{stroke-dasharray:.5 .5;stroke-dashoffset:0}

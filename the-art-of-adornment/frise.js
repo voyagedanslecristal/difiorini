@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var B = window.TAOA; if (!B || !B.host || !window.MutationObserver || !window.postMessage) return;
-  var host = B.host, DIR = (window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment') + '/', Q = '?v=1320';
+  var host = B.host, DIR = (window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment') + '/', Q = '?v=1345';
   var SK = { en: 'Skip the timeline', fr: 'Passer la frise', it: 'Salta la linea del tempo', zh: '跳过年表' };
   var UI = { en: ['Timeline', 'Stars: XHIP compilation (extended Hipparcos). Works: The Metropolitan Museum of Art, public domain.'],
     fr: ['La frise', 'Étoiles : compilation XHIP (Hipparcos étendu). Œuvres : The Metropolitan Museum of Art, domaine public.'],
@@ -17,7 +17,8 @@
   /* le cadre occupe tout l'écran sous l'en-tête, d'un bord à l'autre de la fenêtre */
   /* au téléphone, la barre du navigateur se replie et se déploie : on garde la plus petite hauteur vue, pour que rien ne saute */
   var doigt = !!(window.matchMedia && matchMedia('(hover:none)').matches), vw0 = 0, vh0 = 0, nv0 = 0;
-  function frameH() { var k = rawH(); return FR === '5' ? Math.max(320, k - Math.round(innerHeight * .12)) : k; }
+  /* 22 décembre : « la frise doit prendre plus de place » : elle occupe tout l'écran sous l'en-tête, d'un bord à l'autre */
+  function frameH() { return rawH(); }
   function rawH() {
     if (!doigt) return Math.max(360, innerHeight - navH());
     if (vw0 !== innerWidth) { vw0 = innerWidth; vh0 = innerHeight; nv0 = 0; } vh0 = Math.min(vh0, innerHeight); if (scrollY > 200) nv0 = navH();
@@ -35,7 +36,8 @@
   var fe = '';
   function feuille() {
     if (!box || !fr) return; var f = box.querySelector(':scope > .gp-fe.gp-sec'), l = 0, w = 0;
-    if (f && f.offsetWidth > 240 && f.offsetWidth < box.offsetWidth - 8) { l = f.offsetLeft; w = f.offsetWidth; }
+    /* 22 décembre : la frise ne se règle plus sur la largeur de la feuille, elle va d'un bord à l'autre de la fenêtre; la feuille, qui ne se voyait plus qu'en transparence sous elle, s'efface */
+    if (f) f.style.visibility = 'hidden';
     if (f && !f._tf && window.ResizeObserver) { f._tf = 1; new ResizeObserver(function () { feuille(); }).observe(f); }
     var k = l + '|' + w; if (k === fe) return; fe = k;
     fr.style.marginLeft = w ? l + 'px' : ''; fr.style.width = w ? w + 'px' : '';
@@ -106,7 +108,7 @@
       document.head.appendChild(s);
     }
     box = el('div', 'tf'); var hd = el('div', 'pv-sec pv-cap'); sl = el('span', 'pv-sl'); hd.appendChild(sl); box.appendChild(hd);
-    sp = el('div', 'tf-sp'); fr = el('iframe', 'tf-fr'); fr.title = 'The Art of Adornment'; fr.setAttribute('loading', 'lazy'); fr.setAttribute('scrolling', 'no');
+    sp = el('div', 'tf-sp'); fr = el('iframe', 'tf-fr'); fr.title = 'The Art of Adornment'; fr.setAttribute('loading', 'lazy'); fr.setAttribute('scrolling', 'no'); fr.setAttribute('allow', 'fullscreen'); fr.setAttribute('allowfullscreen', '');
     fr.style.height = (innerHeight - navH()) + 'px'; sp.appendChild(fr); box.appendChild(sp);
     /* au doigt : la page défile sans que le cadre la retienne, et chaque toucher est transmis à la frise */
     /* au doigt, un glissé de côté sur la frise la fait voyager ; un glissé vers le haut ou le bas reste à la page */

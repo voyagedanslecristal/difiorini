@@ -1,0 +1,22 @@
+/* La une à tour de rôle (22 décembre 2026). Grand écran seulement. Voir bande.js.
+   Les tableaux de la une se succèdent comme toujours ; à chaque tableau, un autre essai prend le titre. L'apparition du tableau dans l'ombre reste au menu seul. */
+@media (min-width:901px){
+html.bd #host .hr-f .hr-b{bottom:54px!important}
+html.bd #host .hr-f .hr-c{bottom:19px!important}
+html.bd #host .hr-f .hr-n{display:none}
+/* la bande, au pied, en retrait ; le filet s'éclaire au-dessus de l'essai affiché */
+html.bd #host .hr-f .hr-l{display:grid;position:relative;border-top:0;grid-template-columns:repeat(4,minmax(0,auto));justify-content:space-between;column-gap:34px}
+html.bd #host .hr-f .hr-l::before{content:'';position:absolute;left:0;right:0;top:0;height:1px;background:rgba(255,255,255,.34)}
+html.bd #host .hr-f .hr-lt{text-wrap:balance}
+html.bd #host .hr-f .hr-l a{position:relative;opacity:.62;transition:opacity .9s ease}
+html.bd #host .hr-f .hr-l a.on,html.bd #host .hr-f .hr-l a:hover,html.bd #host .hr-f .hr-l a:focus-visible{opacity:1}
+html.bd #host .hr-f .hr-l a::before{content:'';position:absolute;left:0;right:0;top:-15px;height:2px;background:#fff;opacity:0;transition:opacity .9s ease}
+html.bd #host .hr-f .hr-l a.on::before{opacity:1}
+/* le titre de l'essai prend la place de celui de la une, en simple fondu */
+html.bd #host .hr-f .hr-t{position:relative}
+html.bd #host .hr-f .hr-t>*{transition:opacity .9s ease .55s}
+html.bd #host .hr-f.bd-es .hr-t>:not(.bd-et){opacity:0;transition:opacity .5s ease}
+html.bd #host .hr-f .hr-t>.bd-et{position:absolute;left:0;right:0;bottom:0;opacity:0;pointer-events:none;transition:opacity .5s ease}
+html.bd #host .hr-f .hr-t>.bd-et.on{opacity:1;transition:opacity .9s ease .55s}
+}
+@media (max-width:900px){#host .hr-f .bd-et{display:none}}
