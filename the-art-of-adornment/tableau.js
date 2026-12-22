@@ -73,6 +73,7 @@
     function ee(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
     /* d'un point de vue à l'autre : l'échelle varie en proportion, et l'on prend un peu de recul en chemin quand on va loin */
     function entre(a, b, q) { var e = ee(q), d = Math.hypot(a.x - b.x, a.y - b.y) / (W * Math.max(a.s, b.s)), r = Math.sin(Math.PI * e) * Math.min(.34, d * .5) * (a.l || b.l || a.t ? 0 : 1), s = Math.exp(Math.log(a.s) * (1 - e) + Math.log(b.s) * e + r);
+      if (!a.l && !b.l) s = Math.min(s, Math.min(PW / W, PH / Hh) * .985);                                               /* jamais plus large que le tableau */
       /* le centre avance avec l'échelle, pour que le point visé grandisse sur place */
       var w = Math.abs(a.s - b.s) < 1e-4 ? e : (a.s - Math.exp(Math.log(a.s) * (1 - e) + Math.log(b.s) * e)) / (a.s - b.s); if (a.s / b.s < 1.6 && b.s / a.s < 1.6) w = e;
       var c = { x: a.x + (b.x - a.x) * w, y: a.y + (b.y - a.y) * w, s: s, f: a.f + (b.f - a.f) * e, t: a.t * (1 - Math.max(0, Math.min(1, (q - .3) / .28))) + b.t * Math.max(0, q * 2 - 1), l: a.l + (b.l - a.l) * (q >= 1 ? 1 : q > 0 ? 0 : 0) };
