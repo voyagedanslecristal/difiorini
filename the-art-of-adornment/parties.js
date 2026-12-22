@@ -413,7 +413,7 @@
         /* celle de dessous ralentit : on la lit à travers la nouvelle feuille, puis elle s'efface doucement */
         sous.els.forEach(function (e) {
           e.style.translate = d > 0 ? '0 ' + (d * K).toFixed(1) + 'px' : '';
-          e.style.opacity = d > 0 ? (1 - 0.5 * d * d).toFixed(3) : '';
+          e.style.opacity = d > 0 ? (1 - 0.74 * Math.pow(d, 1.5)).toFixed(3) : ''; /* 22 décembre : « que l'élément à l'arrière s'estompe progressivement un peu plus » */
         });
       }
     });

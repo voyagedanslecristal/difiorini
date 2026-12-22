@@ -123,8 +123,17 @@
         E.map(function (x, i) { return '<a class="sx-a" href="' + esc(x.h) + '" data-up="' + x.e + '">' + im(x) + cap(x, i) + '<span class="sx-n">' + esc(x.t) + '</span></a>'; }).join('') + '</div></div>');
       s.appendChild(n);
       var sT = q1('.sx-T', n), sJ = q1('.sx-J', n), sS = q1('.sx-s', n);
-      var tr = function () { var r = sS.getBoundingClientRect(), vh = innerHeight, p = Math.max(0, Math.min(1, (vh - r.top) / (vh + r.height))), w = sS.clientWidth;
-        sT.style.transform = 'translateX(' + (w * .55 - p * (sT.scrollWidth - w * .1)).toFixed(1) + 'px)'; sJ.style.transform = 'translateX(' + (-(sJ.scrollWidth - w * .78) + p * (sJ.scrollWidth - w * .56)).toFixed(1) + 'px)'; };
+      /* sur ordinateur, la scène remplit l'écran et s'y tient le temps que les cinq titres passent ; la partie suivante n'arrive qu'ensuite (demande du 22 décembre) */
+      s.classList.add('sx-tient'); var nb = 48;
+      var tr = function () { var vh = innerHeight, w = sS.clientWidth, X = function (e, x) { e.style.transform = 'translateX(' + x.toFixed(1) + 'px)'; };
+        if (innerWidth > 900) {
+          var nv = document.querySelector('nav.tb'), nh = nv && scrollY > 300 ? Math.round(nv.getBoundingClientRect().height) : nb; if (nh > 30 && nh < 130 && nh !== nb) nb = nh;
+          var h = vh - nb, D = Math.round(vh * 1.6), sk = Math.max(1, Math.min(1.6, (h - 110) / 430)).toFixed(3), cle = nb + '|' + vh + '|' + sk;
+          if (s.dataset.sx !== cle) { s.dataset.sx = cle; s.style.setProperty('--sx-n', nb + 'px'); s.style.setProperty('--sx-h', h + 'px'); s.style.setProperty('--sx-d', D + 'px'); s.style.setProperty('--sx-k', sk); }
+          var q = nb - s.getBoundingClientRect().top, a = Math.max(-1, Math.min(0, q / h)), m = Math.max(0, Math.min(1, q / D)), z = Math.max(0, Math.min(1, (q - D) / h)), tw = sT.scrollWidth, jw = sJ.scrollWidth;
+          X(sT, w * .06 - a * w * .7 - m * (tw - w * .88) - z * w * .7); X(sJ, w * .94 - jw + a * w * .4 + m * (jw - w * .88) + z * w * .4); return; }
+        var r = sS.getBoundingClientRect(), p = Math.max(0, Math.min(1, (vh - r.top) / (vh + r.height)));
+        X(sT, w * .55 - p * (sT.scrollWidth - w * .1)); X(sJ, -(sJ.scrollWidth - w * .78) + p * (sJ.scrollWidth - w * .56)); };
       addEventListener('scroll', tr, { passive: true }); addEventListener('resize', tr); tr();
     } else {
       var row = '<div class="sl-r">' + E.map(function (x, i) { return '<a class="sl-a" href="' + esc(x.h) + '" data-up="' + x.e + '">' + im(x) + cap(x, i) + '<span class="sl-n">' + esc(x.t) + '</span></a>'; }).join('') + '</div>';
