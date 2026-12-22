@@ -9,7 +9,7 @@
 <!-- le lexique des pierres a sa page (22 décembre 2026) : les anciens liens #pierres et #pierre-… y mènent -->
 <script>(function(){function v(){var h=location.hash;if(h==="#pierres"||h.indexOf("#pierre-")===0)location.replace("pierres/"+(h==="#pierres"?"":h));}v();addEventListener("hashchange",v);})();</script>
 <!-- la salle de lecture prend la page dès le premier affichage (?en=a à d et ?en=0 rouvrent les anciens essais) -->
-<script>if(!/[?&]en=[^&e]/i.test(location.search))document.documentElement.classList.add("en","en-e","et");</script>
+<script>if(!/[?&]en=[^&e]/i.test(location.search))document.documentElement.classList.add("en","en-e","et","et-m");</script>
 <style>html.en-e #pierres{display:none!important}html.et:not(.en-ok) footer{visibility:hidden}</style>
 <style>
   /* The Art of Adornment · Encyclopédie et Lexique des pierres (choix 219 à 243 du 19 décembre 2026).
@@ -87,7 +87,7 @@
 </style>
 <link rel="stylesheet" href="encyclo.css?v=2101">
 <link rel="stylesheet" href="salle.css?v=2103">
-<link rel="stylesheet" href="entete.css?v=2470">
+<link rel="stylesheet" href="entete.css?v=2520">
 </head>
 <body>
 <header class="et-bar">
@@ -163,6 +163,6 @@
 }
 </script>
 <script src="encyclo.js?v=2102"></script>
-<script src="salle.js?v=2470"></script>
+<script src="salle.js?v=2520"></script>
 </body>
 </html>

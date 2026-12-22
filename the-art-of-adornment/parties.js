@@ -364,7 +364,7 @@
   var OP_CQ = /[?&]op=1/.test(location.search);
   function grande(e) { return e.classList.contains('pv-rs') || !!e.querySelector(OP_CQ ? ':scope > .op0, :scope > .n-sel' : ':scope > .n-sel'); }
   function estFeuille(e) {
-    return grande(e) || e.classList.contains('tf') || e.classList.contains('up-pi') || e.classList.contains('gp-mot') ||
+    return grande(e) || e.classList.contains('tf') || e.classList.contains('gp-mot') ||
       e.classList.contains('tg-at') || !!e.querySelector(':scope .phr');
   }
   function calques() {
@@ -381,8 +381,10 @@
       if (!cur) return; cur.els.push(e); e.classList.add('gp-cq'); e.style.zIndex = String(CQ.length + 1);
     });
     CQ.forEach(function (c, i) { var e = c.els[0];
+      c.sel = !!e.querySelector(':scope > .n-sel'); /* la Sélection est basse : la feuille suivante la recouvre à peine, on a le temps de la voir */
+      c.pi = c.els.filter(function (x) { return x.classList.contains('up-pi'); })[0];
       var f = e.querySelector(':scope > .gp-fe'); if (!f) { f = document.createElement('div'); f.className = 'gp-fe'; f.setAttribute('aria-hidden', 'true'); f.innerHTML = '<i class="gp-om"></i>'; e.insertBefore(f, e.firstChild); }
-      c.f = f; f.classList.toggle('gp-sec', !!c.sec); f.classList.toggle('gp-cl', !!c.sec && e.matches('.tf,.tg-at')); if (c.sec) f.dataset.s = String(CQ.filter(function (x, j) { return x.sec && j <= i; }).length % 2); });
+      c.f = f; f.classList.toggle('gp-sec', !!c.sec); f.classList.toggle('gp-fond', !c.sec && !!CQ[i + 1] && CQ[i + 1].sec); f.classList.toggle('gp-apres', !c.sec && !!CQ[i - 1] && !!CQ[i - 1].sel); /* sous une feuille posée, le bas du grand calque se fond dans la page : pas de changement de couleur */ f.classList.toggle('gp-cl', !!c.sec && e.matches('.tf,.tg-at')); if (c.sec) f.dataset.s = String(CQ.filter(function (x, j) { return x.sec && j <= i; }).length % 2); });
     poseCalques();
   }
   function poseCalques() {
@@ -401,6 +403,9 @@
        derrière les encarts qui la suivent (atlas, frise, lexique…), jusqu'au grand calque suivant : plus de marche de couleur derrière un encart. */
     CQ.forEach(function (c, i) { if (!c.f || c.sec || c.t0 == null) return; var bas = null;
       for (var j = i + 1; j < CQ.length && CQ[j].sec; j++) if (CQ[j].f && CQ[j].b0 != null) bas = CQ[j].b0;
+      /* devant un autre grand calque, il se prolonge dessous et s'y fond : rien ne change de couleur sous la feuille encore transparente */
+      var sv = CQ[i + 1], gr = !!sv && !!sv.f && !sv.sec && sv.b0 != null; c.f.classList.toggle('gp-avant', gr);
+      if (gr) { c.f.style.height = ((c.h + Math.max(200, sv.h - 330)) / c.z + 70) + 'px'; return; }
       if (bas != null && bas > c.b0) c.f.style.height = ((bas - c.t0 + 80) / c.z + 70) + 'px'; });
   }
   function pasCalques() {
@@ -414,7 +419,10 @@
       if (c.sec && CQ_P) { c.els.forEach(function (e) { e.style.transformOrigin = '50% 0'; e.style.transform = a < 1 ? 'translateY(' + ((1 - a) * 30).toFixed(2) + 'px) scale(' + (1 + (1 - a) * 0.04).toFixed(4) + ')' : ''; }); }
       else c.els.forEach(function (e) { e.style.transform = a < 1 ? (sx ? 'translateX(' + ((1 - a) * 90 * sx).toFixed(2) + 'px)' : 'translateY(' + ((1 - a) * (c.sec ? 20 : 34)).toFixed(2) + 'px)') : ''; });
       if (sous && !c.sec) {
-        var d = top >= H ? 0 : a, K = c.sec ? 0 : Math.min(H * 0.42, (c.h || H) * 0.8, sous.sec ? (sous.h || H) * 0.25 : H);
+        /* 22 décembre (Laura-Rachel) : « les parties doivent exister sur l'écran avant d'être dévorées par le calque suivant ». La partie de dessous défile
+           d'abord avec la page, entière ; elle ne ralentit qu'une fois son titre arrivé en haut de l'écran, et la feuille suivante ne monte sur elle qu'à ce moment. */
+        var S = Math.max(H * 0.3, Math.min(H * 0.62, (sous.sec ? H * 0.5 : (sous.h || H) - H * 0.06))), d = ease(cl((S - top) / S)),
+          K = Math.min(S * 0.55, (c.h || H) * 0.8, sous.sec ? (sous.h || H) * 0.25 : sous.pi ? sous.pi.offsetHeight * (sous.z || 1) * 0.25 : sous.sel ? 0 : H);
         /* celle de dessous ralentit et garde ses couleurs : seule la nouvelle feuille l'éclaircit, là où elle la recouvre */
         sous.els.forEach(function (e) {
           e.style.translate = d > 0 ? '0 ' + (d * K).toFixed(1) + 'px' : '';

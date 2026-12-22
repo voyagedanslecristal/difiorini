@@ -15,7 +15,7 @@
   const QS = new URLSearchParams(location.search);
   /* en ligne depuis le 21 décembre 2026 : la salle de lecture est l’encyclopédie ; ?en=a à d rouvrent les essais d’encyclo.js, ?en=0 l’ancienne page */
   if (!['', 'e'].includes((QS.get('en') || '').toLowerCase())) return;
-  const H = document.documentElement; H.classList.add('en', 'en-e', 'et');
+  const H = document.documentElement; H.classList.add('en', 'en-e', 'et', 'et-m');
   const LS = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
 
   const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -67,11 +67,12 @@
     const sec = document.getElementById('encyclopedie');
     const root = el('div', 'sl');
     root.innerHTML = `
-      <header class="et-hd" style="${[7, 6, 5, 4].map(c => { const r = Math.ceil(mots.length / c); return `--r${c}:${r};--l${c}:${Math.floor((r * 26 - 79) / 23.8)}`; }).join(';')}">
-        <div class="et-b1"><h1 class="et-t">Encyclopédie<br>de la parure</h1><p class="et-ap"></p></div>
+      <header class="et-hd" style="${[7, 6, 5, 4, 3].map(c => { const r = Math.ceil(mots.length / c); return `--r${c}:${r};--l${c}:${Math.floor((r * 26 - 79) / 23.8)}`; }).join(';')}">
+        <div class="et-b1"><h1 class="et-t">Encyclopédie <br>de la parure</h1><p class="et-ap"></p></div>
         <div class="et-b2">
           <nav class="et-dm" aria-label="Domaines"><button data-f="">Tous les domaines <span>${mots.length}</span></button>${FAM.map(f => `<button data-f="${esc(f)}">${esc(court(f))} <span>${mots.filter(m => m.f === f).length}</span></button>`).join('')}</nav>
           <ol class="et-ix" aria-label="Index des mots">${mots.map((m, i) => { const l = lettre(m); return `<li${i && l === lettre(mots[i - 1]) ? '' : ` data-l="${l}"`}>${lien(m)}</li>`; }).join('')}</ol>
+          <p class="et-xp"></p>
         </div>
       </header>
       <div class="et-rg">
@@ -79,6 +80,7 @@
         <div class="et-g2"><label class="sl-q"><input type="search" placeholder="${innerWidth > 760 ? 'Un mot, une pierre, une matière, un lieu' : 'Un mot, une pierre, un lieu'}" aria-label="Chercher dans l’encyclopédie" autocomplete="off"></label><p class="et-nb" aria-live="polite"></p></div>
         <div class="et-g3"><p class="et-pg"></p></div>
       </div>
+      <nav class="et-pb" aria-label="Parcourir"><button aria-expanded="false">Index</button><p></p><a>←</a><a>→</a></nav>
       <div class="sl-app">
         <aside class="sl-l">
           <p class="sl-fh et-ch">Chercher dans</p>
@@ -102,7 +104,7 @@
         <p class="sl-an">Dans la recherche, plusieurs mots se cumulent ; les guillemets cherchent une «&nbsp;expression exacte&nbsp;».</p></div></div>`;
     sec.appendChild(root);
     const $ = s => root.querySelector(s);
-    const inp = $('.sl-q input'), rs = $('.sl-rs'), nb = $('.sl-nb p'), cc = $('.sl-c'), ob = $('.sl-ob'), lp = $('.sl-lp'), vw = $('.sl-vw'), g = $('.sl-g'), fc = $('.sl-fc'), hd = $('.et-hd'), rg = $('.et-rg'), ix = $('.et-ix'), bar = document.querySelector('.et-bar'), ex = $('.sl-ex'), ai = $('.sl-ai');
+    const inp = $('.sl-q input'), rs = $('.sl-rs'), cc = $('.sl-c'), ob = $('.sl-ob'), lp = $('.sl-lp'), vw = $('.sl-vw'), g = $('.sl-g'), fc = $('.sl-fc'), hd = $('.et-hd'), rg = $('.et-rg'), ix = $('.et-ix'), bar = document.querySelector('.et-bar'), pb = $('.et-pb'), petit = matchMedia('(max-width:760px)'), ex = $('.sl-ex'), ai = $('.sl-ai');
     fond(fd0);
 
     /* ---------- la recherche ---------- */
@@ -134,7 +136,8 @@
       hits.sort(cmp[tri]);
       if (terms.length && tri === 'az') { const q = terms[0].slice(1); hits.sort((a, b) => (plain(b.n).startsWith(q) - plain(a.n).startsWith(q)) || (plain(b.n).includes(q) - plain(a.n).includes(q)) || a.i - b.i); }
       const filt = terms.length || seul || Object.values(F).some(S => S.size);
-      nb.innerHTML = seul && carnet.length ? '<button class="sl-xp" data-f="txt">Copier la bibliographie</button><button class="sl-xp" data-f="ris">Exporter (.ris)</button>' : '';
+      const sortie = seul && carnet.length ? '<button class="sl-xp" data-f="txt">Copier la bibliographie</button><button class="sl-xp" data-f="ris">Exporter (.ris)</button>' : '';
+      $('.sl-nb p').innerHTML = sortie; $('.et-xp').innerHTML = seul && !carnet.length ? 'Le carnet est vide : « Garder » y ajoute une notice.' : sortie;
       entete(filt);
       let L = '', h = '';
       hits.forEach(m => { const l = head[tri](m); if (!(terms.length && tri === 'az') && l !== L) { L = l; h += `<li class="sl-lt${tri === 'az' ? '' : ' sl-lw'}" data-l="${esc(l)}" aria-hidden="true">${esc(l)}</li>`; }
@@ -143,7 +146,7 @@
       sel = Math.max(0, hits.indexOf(cur));
       facets();
     }
-    inp.addEventListener('input', () => { run(); if (hits[0] && terms.length) open(hits[0], 0, 1); });
+    inp.addEventListener('input', () => { run(); if (hits[0] && terms.length && !petit.matches) open(hits[0], 0, 1); });
     $('.sl-sc').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; scope = b.dataset.v; $('.sl-sc').querySelectorAll('button').forEach(x => x.setAttribute('aria-checked', x === b)); run(); });
     $('.sl-tr').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; tri = b.dataset.v; $('.sl-tr').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); run(); rs.scrollTop = 0; });
     fc.addEventListener('click', e => {
@@ -151,7 +154,7 @@
     });
     const dl = (name, type, txt) => { const a = el('a'); a.href = URL.createObjectURL(new Blob([txt], { type })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
     const copy = (t, b) => (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { const o = b.textContent; b.dataset.ok = '1'; b.textContent = 'Copié'; setTimeout(() => { b.textContent = o; delete b.dataset.ok; }, 1400); }, () => {});
-    nb.addEventListener('click', e => {
+    root.addEventListener('click', e => {
       const x = e.target.closest('.sl-xp'); if (!x) return; const L = mots.filter(m => carnet.includes(m.s));
       x.dataset.f === 'ris' ? dl('carnet-encyclopedie-de-la-parure.ris', 'application/x-research-info-systems', L.map(m => CIT.ris(m)).join('\n')) : copy(L.map(m => CIT.iso(m).replace(/<[^>]+>/g, '')).join('\n'), x);
     });
@@ -340,19 +343,24 @@
       if (!quiet) history.replaceState(null, '', '#mot-' + m.s);
       if (!keepFocus && document.activeElement === inp) inp.blur();
       ix.querySelectorAll('a').forEach(a => a.dataset.s === m.s ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
-      dire(m); $('.et-pg').innerHTML = `Notice ${m.i + 1} sur ${mots.length}<span>${voisins(m).map(lien).join('')}</span>`;
+      const V = voisins(m), rang = `Notice ${m.i + 1} sur ${mots.length}`;
+      dire(m); $('.et-pg').innerHTML = `${rang}<span>${V.map(lien).join('')}</span>`;
+      pb.querySelector('p').textContent = rang; pb.querySelectorAll('a').forEach((a, i) => { a.href = '#mot-' + V[i].s; a.dataset.s = V[i].s; a.setAttribute('aria-label', `Notice ${i ? 'suivante' : 'précédente'}, ${V[i].n}`); });
+      if (petit.matches && !quiet && !keepFocus) {   /* téléphone : l’index se referme sur la notice, qui se lit depuis son début */
+        const lo = H.classList.contains('et-lo'); feuille(false); const y = Math.round(hd.getBoundingClientRect().bottom + scrollY); if (lo || scrollY > y) scrollTo({ top: y, behavior: 'instant' });
+      }
     }
     window.addEventListener('hashchange', () => { const k = location.hash.replace('#mot-', ''); if (by[k] && by[k] !== cur) open(by[k], 1); });
     ai.addEventListener('click', () => ai.hidden = true);
     document.addEventListener('keydown', e => {
       const typing = document.activeElement === inp;
-      if (e.key === 'Escape') { if (!ai.hidden) ai.hidden = true; else if (!ex.hidden) exDo('close'); else if (typing) inp.blur(); return; }
+      if (e.key === 'Escape') { if (H.classList.contains('et-lo')) feuille(false); else if (!ai.hidden) ai.hidden = true; else if (!ex.hidden) exDo('close'); else if (typing) inp.blur(); return; }
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       if (!ex.hidden) { if (e.key === '+' || e.key === '=') exDo('zi'); if (e.key === '-') exDo('zo'); if (e.key === '0') exDo('z0'); return; }
       if (e.key === '/' && !typing) { e.preventDefault(); inp.focus(); inp.select(); return; }
       if (typing) {
         if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sel = Math.max(0, Math.min(hits.length - 1, sel + (e.key === 'ArrowDown' ? 1 : -1))); if (hits[sel]) open(hits[sel], 0, 1); }
-        if (e.key === 'Enter' && hits[sel]) { inp.blur(); open(hits[sel]); }
+        if (e.key === 'Enter' && hits[0]) { inp.blur(); open(petit.matches ? hits[0] : hits[sel]); }
         return;
       }
       if (!cur) return; const k = e.key.toLowerCase();
@@ -368,25 +376,34 @@
     function entete(filt) {   /* la liste a changé : le compte, le carnet, les mots qui répondent */
       $('.et-nb').innerHTML = `${hits.length} notice${hits.length > 1 ? 's' : ''}${filt ? `<span> sur ${mots.length}</span><button class="et-ef">Effacer</button>` : ''}`;
       const c = bar.querySelector('[data-a=carnet]'), ok = new Set(hits.map(m => m.s)); c.lastElementChild.textContent = carnet.length; c.setAttribute('aria-pressed', seul);
-      hd.classList.toggle('et-fi', !!filt); ix.querySelectorAll('a').forEach(a => a.classList.toggle('ok', ok.has(a.dataset.s)));
+      hd.classList.toggle('et-fi', !!filt); hd.classList.toggle('et-tx', !!terms.length); ix.querySelectorAll('a').forEach(a => a.classList.toggle('ok', ok.has(a.dataset.s)));
       hd.querySelectorAll('.et-dm button').forEach(b => { const on = b.dataset.f ? F.f.has(b.dataset.f) : !F.f.size; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
     }
     function dire(m) { $('.et-ap').innerHTML = `<b>${esc(m.n)}</b> <i>${esc(m.te.g || '')}</i> ${esc(m.t.join(' ')).replace(/(av|apr)\. J\.-C\./g, '<span class="et-in">$&</span>')}`; }
     bar.addEventListener('click', e => {
       const b = e.target.closest('button');
-      if (b) { if (b.dataset.a === 'aide') ai.hidden = false; else if (b.dataset.a === 'citer') setTab('citer'); else { seul = !seul; run(); } }
+      if (b) { if (b.dataset.a === 'aide') ai.hidden = false; else if (b.dataset.a === 'citer') setTab('citer'); else { seul = !seul; run(); if (petit.matches) feuille(seul); } }
       else if (e.target.closest('[aria-current]')) { e.preventDefault(); haut(); }
     });
     rg.addEventListener('click', e => {
-      if (e.target.closest('.et-ef')) { inp.value = ''; seul = false; Object.values(F).forEach(S => S.clear()); run(); inp.focus({ preventScroll: true }); }
+      if (e.target.closest('.et-ef')) { efface(); if (!petit.matches) inp.focus({ preventScroll: true }); }
       else if (e.target.closest('.et-rt')) { e.preventDefault(); haut(); }
       else { const a = e.target.closest('a[data-s]'); if (a) { e.preventDefault(); open(by[a.dataset.s]); } }
     });
     hd.addEventListener('click', e => {
       const d = e.target.closest('.et-dm button'), a = e.target.closest('a[data-s]');
       if (d) { const f = d.dataset.f, on = F.f.has(f); F.f.clear(); if (f && !on) F.f.add(f); run(); }   /* un second clic relâche le domaine */
-      if (a) { e.preventDefault(); clearTimeout(tm); vu = null; open(by[a.dataset.s]); if (innerWidth <= 760) cc.scrollIntoView({ behavior: calme ? 'auto' : 'smooth' }); }
+      if (a) { e.preventDefault(); clearTimeout(tm); vu = null; open(by[a.dataset.s]); }
     });
+    /* téléphone : le registre « Index, Notice n sur 53, ←, → » reste en haut ; l’index s’ouvre par-dessus la notice et se referme sur le mot choisi */
+    const efface = () => { inp.value = ''; seul = false; Object.values(F).forEach(S => S.clear()); run(); };
+    function feuille(oui) {
+      if (oui === H.classList.contains('et-lo')) return;
+      H.classList.toggle('et-lo', oui); $('.sl-app').inert = oui; const b = pb.querySelector('button'); b.textContent = oui ? 'Fermer' : 'Index'; b.setAttribute('aria-expanded', oui);
+      if (!oui && hd.classList.contains('et-fi')) efface();
+    }
+    pb.addEventListener('click', e => { const a = e.target.closest('a'); if (a) { e.preventDefault(); open(by[a.dataset.s]); } else if (e.target.closest('button')) feuille(!H.classList.contains('et-lo')); });
+    petit.addEventListener('change', () => feuille(false));
     /* au survol d’un mot, son objet et sa définition se montrent, le temps du survol ; à la souris seulement, un doigt ouvre le mot */
     let vu = null, tm;
     const survol = e => { const a = e.target.closest('a'); if (!a || a.dataset.s === vu) return; vu = a.dataset.s; const m = by[vu]; dire(m); clearTimeout(tm); tm = setTimeout(() => viewer(m), 90); };
