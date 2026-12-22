@@ -107,7 +107,7 @@ html.lt-2 .lp-hd .up-to{margin:4px 0 0}
   html.lt-3 .lp-h em{font:inherit;margin:0;top:0}
   html.lt-3 .lp-ss{position:absolute;left:0;top:172px;max-width:22ch;margin:0;font-size:17px}
   html.lt-3 .lp-hd .up-to{position:absolute;right:0;top:44px;margin:0}
-  html.lt-3.lp-s .lp-gn{left:auto;right:0;translate:0 -50%;font-size:104px;text-align:right}
+  html.lt-3.lp-s .lp-gn{display:none}
   html.lt-3.lp-s .up-rg.lp-rg .lp-sn>.lp-p{left:58%}
   html.lt-3.lp-s .lp-sn{margin-top:26px}
 }
