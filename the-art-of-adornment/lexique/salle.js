@@ -197,7 +197,7 @@
         <section class="sl-s"><h4>Définition</h4><div><p class="sl-df">${liens(m.t[0], m)}</p>${m.t.slice(1).map(p => `<p class="sl-tx">${liens(p, m)}</p>`).join('')}</div></section>
         ${m.ta.length || m.pi.length || m.li.length ? `<section class="sl-s sl-rv"><h4>Renvois</h4><table>
           ${m.ta.length ? `<tr><th>Termes associés</th><td class="sl-tas">${m.ta.map(chip).join('')}</td></tr>` : ''}
-          ${m.pi.length ? `<tr><th>Pierres</th><td>${m.pi.map(p => pid.has(slug(p)) ? `<a href="#pierre-${slug(p)}">${esc(p)}</a>` : esc(p)).join(' · ')}</td></tr>` : ''}
+          ${m.pi.length ? `<tr><th>Pierres</th><td>${m.pi.map(p => pid.has(slug(p)) ? `<a href="pierres/#pierre-${slug(p)}">${esc(p)}</a>` : esc(p)).join(' · ')}</td></tr>` : ''}
           ${m.li.length ? `<tr><th>Atlas</th><td>${m.li.map(p => `<a href="../#atlas" class="sl-at">${esc(p)}</a>`).join(' · ')}</td></tr>` : ''}</table></section>` : ''}
         ${im ? `<section class="sl-s sl-ic"><h4>Objet reproduit</h4><dl>
           ${row('Désignation', `<i>${esc(im.t)}</i>`)}${row('Origine, auteur', esc(im.c))}${row('Date', esc(im.d))}${row('Matériaux', esc(im.m))}${row('Dimensions', esc(im.x))}
