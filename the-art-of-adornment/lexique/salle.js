@@ -100,10 +100,11 @@
     fond(fd0);
 
     /* ---------- l’en-tête de catalogue (essais du 22 décembre 2026 : ?et=1 le catalogue, 2 le portail, 3 le bandeau) ---------- */
-    const ET = QS.get('et');
+    /* 22 décembre, second tour : ni monogramme ni fond sombre. ?et=4 le portail clair, 5 le catalogue clair, 6 la ligne (mêmes charpentes que 2, 1, 3) */
+    const ET0 = QS.get('et'), CL = ['4', '5', '6'].includes(ET0), ET = CL ? { 4: '2', 5: '1', 6: '3' }[ET0] : ET0;
     let barre = () => {};
     if (['1', '2', '3'].includes(ET)) {
-      H.classList.add('sl-et', 'sl-et' + ET);
+      H.classList.add('sl-et', 'sl-et' + ET); if (CL) H.classList.add('sl-cl');
       const nren = mots.reduce((a, m) => a + m.ta.length, 0) / 2 | 0;
       const liens = `<a href="../">La revue</a><a href="#encyclopedie" class="on">Encyclopédie</a><a href="#pierres">Lexique des pierres</a><a href="../#atlas">Atlas</a>`;
       const outils = `<button data-a="carnet">Mon carnet <b class="sl-cnb">${carnet.length}</b></button><button data-a="aide">Aide</button><button data-a="citer">Citer l’encyclopédie</button>`;
@@ -112,12 +113,12 @@
       const hd = el('header', 'sl-eh');
       hd.innerHTML = ET === '1' ? `
         <div class="sl-ub"><a class="sl-wm" href="../">The Art of Adornment</a><nav>${liens}</nav><div class="sl-ut">${outils}</div></div>
-        <div class="sl-mh"><div class="sl-mt"><p class="sl-k">Catalogue général des notices</p><h2>Encyclopédie <i>de la parure</i></h2></div>
+        <div class="sl-mh"><div class="sl-mt"><p class="sl-k">Catalogue général des notices</p><h2>${CL ? 'Encyclopédie de la parure' : 'Encyclopédie <i>de la parure</i>'}</h2></div>
           <div class="sl-ms">${champ}<p class="sl-ml"><button data-a="az">Index A–Z</button><button data-a="dom">Parcourir par domaine</button><button data-a="chr">Parcourir par époque</button><button data-a="aide">Aide à la recherche</button></p></div>
           <p class="sl-mc">${chiffres.replace(/ · /g, '<br>')}</p></div>`
         : ET === '2' ? `
         <div class="sl-ub sl-ul"><nav>${liens}</nav><div class="sl-ut">${outils}</div></div>
-        <div class="sl-mh"><a class="sl-mg" href="../" aria-label="The Art of Adornment"><span>A</span></a>
+        <div class="sl-mh">${CL ? '' : '<a class="sl-mg" href="../" aria-label="The Art of Adornment"><span>A</span></a>'}
           <div class="sl-mt"><h2>Encyclopédie<br>de la parure</h2><p class="sl-mi">The Art of Adornment · dictionnaire raisonné des mots, des formes et des techniques du bijou</p></div>
           <div class="sl-ms">${champ}<p class="sl-mc">${chiffres}</p></div></div>
         <nav class="sl-dt" aria-label="Domaines"><button data-f="" class="on">Toutes les notices<span>${mots.length}</span></button>${FAM.map(f => `<button data-f="${esc(f)}">${esc(f)}<span>${mots.filter(m => m.f === f).length}</span></button>`).join('')}</nav>`
@@ -301,7 +302,7 @@
     let EX = null;
     const nice = cm => { const c = [.1, .2, .5, 1, 2, 5, 10, 20]; return c.reduce((a, b) => Math.abs(b - cm) < Math.abs(a - cm) ? b : a); };
     function exam(list, pick) {
-      EX = { P: list.map(m => ({ m, z: 1, x: 0, y: 0 })), pick: !!pick, clair: EX ? EX.clair : false, act: 0 };
+      EX = { P: list.map(m => ({ m, z: 1, x: 0, y: 0 })), pick: !!pick, clair: EX ? EX.clair : H.classList.contains('sl-cl'), act: 0 };
       ex.hidden = false; H.classList.add('sl-exo'); draw();
     }
     function draw() {

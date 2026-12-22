@@ -276,3 +276,18 @@ html.sl-et2 .sl-ms{justify-self:end;width:min(100%,760px)}html.sl-et2 .sl-hq{mar
 .sl-ug .sl-hb .sl-q,.sl-ug .sl-sc button{letter-spacing:.16em}.sl-ug .sl-hb .sl-q input{letter-spacing:0;text-transform:none}
 @media (max-width:1100px){.sl-ub nav,.sl-mc,.sl-ml,.sl-fa{display:none}.sl-mh{grid-template-columns:1fr!important;gap:16px}.sl-hb .sl-sc{display:none}.sl-pg{margin-left:auto}.sl-mt h2{white-space:normal}html.sl-et2 .sl-ms{justify-self:stretch;width:auto}.sl-ug{height:auto;flex-wrap:wrap;padding:14px 20px;gap:14px}.sl-ug .sl-hq{flex-basis:100%;order:3}.sl-ut button[data-a=citer]{display:none}}
 @media print{.sl-eh{display:none!important}}
+
+/* ----- second tour (?et=4 à 6) : tout sur le lin, des filets, aucun aplat sombre ----- */
+html.sl-cl .sl-ub{background:transparent;color:var(--dk);border-bottom:.5px solid var(--ln)}
+html.sl-cl .sl-ub nav a.on{color:var(--ink);border-color:var(--red)}html.sl-cl .sl-ut button:hover{color:var(--red)}
+html.sl-cl .sl-wm{color:var(--ink)}
+html.sl-cl .sl-hq{background:transparent;border-color:var(--ink)}
+html.sl-cl .sl-go{background:transparent;color:var(--ink);border-left:1px solid var(--ink)}html.sl-cl .sl-go:hover{background:var(--pp);color:var(--red)}
+html.sl-cl .sl-tb{background:transparent}
+html.sl-cl .sl-pg button:hover{background:var(--pp);color:var(--red)}
+html.sl-cl.sl-et2 .sl-mh{grid-template-columns:auto minmax(0,1fr);padding:34px 24px 30px}
+html.sl-cl.sl-et2 .sl-mt h2{font-size:27px}
+html.sl-cl .sl-dt button.on{background:transparent}
+html.sl-cl .sl-ug{height:84px;border-bottom:1px solid var(--ink)}
+html.sl-cl .sl-ug .sl-wm small{color:var(--dk)}
+html.sl-cl .sl-ch button.on{background:transparent;color:var(--red);border-color:var(--red)}html.sl-cl .sl-ch button.on span{color:var(--red)}
