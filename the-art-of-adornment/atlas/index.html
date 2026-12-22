@@ -75,6 +75,7 @@
 </style>
 <link rel="stylesheet" href="essai.css">
 <link rel="stylesheet" href="mep.css">
+<link rel="stylesheet" href="v21.css?v=2194">
 <style id="atlas-seul">
   /* l'atlas seul : la revue, l'en-tête, le pied de page et le panneau des propositions s'effacent */
   nav.glass-nav,.mp,.mp-som,.mp-ouv,#mp-ouv{display:none!important}
@@ -172,7 +173,8 @@
   /* l'atlas seul : pas d'ouverture de nuit, pas de panneau, la une sans page ouverte */
   try { sessionStorage.setItem('taoa-mep-ouv', '1'); sessionStorage.removeItem('taoa-mep-pg'); localStorage.setItem('taoa-mep-pan', '0'); localStorage.removeItem('taoa-mep6'); localStorage.removeItem('taoa-img'); } catch (e) {}
 </script>
-<script src="mep.js?v=2105"></script>
+<script src="mep.js?v=2194"></script>
+<script src="v21.js?v=2194"></script>
 <script>
   (function () {
     /* les outils de choix des images, propres à l'aperçu, restent cachés dans l'atlas */
@@ -208,6 +210,19 @@
     window.addEventListener('message', function (ev) {
       if (ev.origin !== location.origin || !ev.data || ev.data.taoaAtlas !== 'l') return;
       var b = document.querySelector('nav.tb .hd-1 .tb-l button[data-l="' + ev.data.l + '"]'); if (b && b.className !== 'on') b.click();
+    });
+    /* 22 décembre (Laura-Rachel) : « quand je suis sur atlas et que je scrolle, je suis bloquée ». La molette et les touches de défilement sont rendues à la page
+       (le cadre ne défile jamais lui-même) ; ctrl / cmd + molette reste le zoom du globe ; une liste qui défile dans le cadre garde sa molette. */
+    function defile(pa, dy) { for (var i = 0; i < pa.length; i++) { var n = pa[i]; if (!n || n.nodeType !== 1 || n === document.body || n === document.documentElement) continue; if (n.scrollHeight > n.clientHeight + 1) { var o = getComputedStyle(n).overflowY; if ((o === 'auto' || o === 'scroll') && (dy > 0 ? n.scrollTop + n.clientHeight < n.scrollHeight - 1 : n.scrollTop > 0)) return true; } } return false; }
+    window.addEventListener('wheel', function (ev) {
+      if (ev.ctrlKey || ev.metaKey) return; var dy = ev.deltaY * (ev.deltaMode === 1 ? 32 : ev.deltaMode === 2 ? innerHeight : 1); if (!dy && !ev.deltaX) return;
+      if (dy && defile(ev.composedPath ? ev.composedPath() : [ev.target], dy)) return;
+      ev.preventDefault(); parent.postMessage({ taoaAtlas: 'w', dy: dy, dx: ev.deltaX }, location.origin);
+    }, { passive: false, capture: true });
+    window.addEventListener('keydown', function (ev) {
+      if (ev.ctrlKey || ev.metaKey || ev.altKey) return; var t = ev.target, k = ev.key; if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return;
+      var h = parent.innerHeight || innerHeight, dy = k === 'PageDown' || (k === ' ' && !ev.shiftKey) ? h * .88 : k === 'PageUp' || (k === ' ' && ev.shiftKey) ? -h * .88 : k === 'ArrowDown' ? 80 : k === 'ArrowUp' ? -80 : 0;
+      if (!dy || (k === ' ' && t && /^(BUTTON|A)$/.test(t.tagName))) return; ev.preventDefault(); parent.postMessage({ taoaAtlas: 'w', dy: dy, doux: 1 }, location.origin);
     });
     /* « Lire l'essai » : la revue ouvre l'essai */
     window.addEventListener('click', function (ev) {

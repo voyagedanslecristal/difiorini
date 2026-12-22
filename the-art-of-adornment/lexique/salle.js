@@ -1,5 +1,7 @@
 /* The Art of Adornment · Encyclopédie, « la salle de lecture » (21 décembre 2026, deuxième état, en ligne).
    Un outil de recherche de référence :
+   - l’en-tête (choisi par Laura-Rachel le 22 décembre 2026) est l’index : tous les mots restent sous les yeux, la recherche, les domaines
+     et les facettes y laissent en noir ceux qui répondent, et le survol d’un mot montre son objet et sa définition ; dessin dans entete.css ;
    - recherche plein texte (plusieurs termes, "expression exacte", champ au choix), extraits surlignés ;
    - facettes à compteurs vivants : domaine, époque de l’objet, pierres citées, lieux de l’atlas ; tris ; carnet personnel ;
    - notice normalisée en trois onglets : Notice (vedette, étymologie, définition aux renvois actifs, renvois, cartel en français),
@@ -13,7 +15,7 @@
   const QS = new URLSearchParams(location.search);
   /* en ligne depuis le 21 décembre 2026 : la salle de lecture est l’encyclopédie ; ?en=a à d rouvrent les essais d’encyclo.js, ?en=0 l’ancienne page */
   if (!['', 'e'].includes((QS.get('en') || '').toLowerCase())) return;
-  const H = document.documentElement; H.classList.add('en', 'en-e');
+  const H = document.documentElement; H.classList.add('en', 'en-e', 'et', 'et-m');
   const LS = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
 
   const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -53,7 +55,7 @@
     mots.forEach(m => m.ta.forEach(k => { const o = by[k]; if (!o.ta.includes(m.s)) o.ta.push(m.s); }));
     const pid = new Set(D.pierres.map(p => slug(p.n)));
     const top = arr => { const c = {}; arr.forEach(x => c[x] = (c[x] || 0) + 1); return Object.entries(c).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'fr')).slice(0, 14).map(x => x[0]); };
-    const GR = [['f', 'Domaine', FAM, m => [m.f], f => cap(f.replace(/^(Les|La) /, ''))], ['ep', 'Époque de l’objet', EPO.map(e => e[0]), m => m.ep ? [m.ep] : []], ['pi', 'Pierres citées', top(mots.flatMap(m => m.pi)), m => m.pi], ['li', 'Lieux de l’atlas', top(mots.flatMap(m => m.li)), m => m.li]];
+    const GR = [['f', 'Domaine', FAM, m => [m.f], null], ['ep', 'Époque de l’objet', EPO.map(e => e[0]), m => m.ep ? [m.ep] : []], ['pi', 'Pierres citées', top(mots.flatMap(m => m.pi)), m => m.pi], ['li', 'Lieux de l’atlas', top(mots.flatMap(m => m.li)), m => m.li]];
     const vis = (m, cls) => m.im ? `<img class="${cls || ''}" src="mots/${m.s}.webp" width="${m.im.w}" height="${m.im.h}" alt="${esc(m.im.t)}" decoding="async" draggable="false">`
       : PL && PL.has(m.s) ? `<span class="sl-gv ${cls || ''}">${PL.planche(m.s)}</span>` : `<span class="sl-md ${cls || ''}"><span>${esc(m.n[0])}</span></span>`;
     const ill = mots.filter(m => m.im);
@@ -61,21 +63,27 @@
     let carnet = (LS.get('taoa-carnet') || '').split(',').filter(k => by[k]);
 
     /* ---------- la charpente ---------- */
+    const lettre = m => plain(m.n)[0].toUpperCase(), court = f => cap(f.replace(/^(Les|La) /, '')), lien = m => `<a href="#mot-${m.s}" data-s="${m.s}">${esc(m.n)}</a>`;
     const sec = document.getElementById('encyclopedie');
     const root = el('div', 'sl');
     root.innerHTML = `
-      <header class="sl-hd">
-        <div class="sl-ti"><p class="sl-k">The Art of Adornment · Encyclopédie de la parure</p><h2>Les mots de la <i>parure</i></h2></div>
-        <dl class="sl-st"><div><dt>${mots.length}</dt><dd>notices</dd></div><div><dt>${ill.length}</dt><dd>objets reproduits</dd></div><div><dt>${mots.reduce((a, m) => a + m.ta.length, 0) / 2 | 0}</dt><dd>renvois</dd></div><div><dt>${FAM.length}</dt><dd>domaines</dd></div></dl>
+      <header class="et-hd" style="${[7, 6, 5, 4, 3].map(c => { const r = Math.ceil(mots.length / c); return `--r${c}:${r};--l${c}:${Math.floor((r * 26 - 79) / 23.8)}`; }).join(';')}">
+        <div class="et-b1"><h1 class="et-t">Encyclopédie <br>de la parure</h1><p class="et-ap"></p></div>
+        <div class="et-b2">
+          <nav class="et-dm" aria-label="Domaines"><button data-f="">Tous les domaines <span>${mots.length}</span></button>${FAM.map(f => `<button data-f="${esc(f)}">${esc(court(f))} <span>${mots.filter(m => m.f === f).length}</span></button>`).join('')}</nav>
+          <ol class="et-ix" aria-label="Index des mots">${mots.map((m, i) => { const l = lettre(m); return `<li${i && l === lettre(mots[i - 1]) ? '' : ` data-l="${l}"`}>${lien(m)}</li>`; }).join('')}</ol>
+          <p class="et-xp"></p>
+        </div>
       </header>
-      <div class="sl-tb">
-        <span class="sl-tn">Salle de lecture</span>
-        <nav class="sl-az" aria-label="Index alphabétique"></nav>
-        <button class="sl-tk" data-a="aide" title="Raccourcis du clavier">Raccourcis <kbd>?</kbd></button>
+      <div class="et-rg">
+        <div class="et-g1"><span class="et-lb">Rechercher</span><a class="et-rt" href="#encyclopedie" tabindex="-1">Encyclopédie de la parure</a></div>
+        <div class="et-g2"><label class="sl-q"><input type="search" placeholder="${innerWidth > 760 ? 'Un mot, une pierre, une matière, un lieu' : 'Un mot, une pierre, un lieu'}" aria-label="Chercher dans l’encyclopédie" autocomplete="off"></label><p class="et-nb" aria-live="polite"></p></div>
+        <div class="et-g3"><p class="et-pg"></p></div>
       </div>
+      <nav class="et-pb" aria-label="Parcourir"><button aria-expanded="false">Index</button><p></p><a>←</a><a>→</a></nav>
       <div class="sl-app">
         <aside class="sl-l">
-          <label class="sl-q"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="1.2"/><line x1="13" y1="13" x2="18" y2="18" stroke="currentColor" stroke-width="1.2"/></svg><input type="search" placeholder="Un mot, une pierre, un lieu…" aria-label="Chercher dans l’encyclopédie" autocomplete="off"><kbd>/</kbd></label>
+          <p class="sl-fh et-ch">Chercher dans</p>
           <div class="sl-sc" role="radiogroup" aria-label="Champ de la recherche">${[['tout', 'Partout'], ['ved', 'Vedettes'], ['def', 'Définitions'], ['obj', 'Objets']].map(([k, n], i) => `<button role="radio" data-v="${k}" aria-checked="${!i}">${n}</button>`).join('')}</div>
           <div class="sl-fc"></div>
           <div class="sl-nb"><p></p><div class="sl-tr">Tri <button data-v="az" class="on">A–Z</button><button data-v="dom">Domaine</button><button data-v="chr">Chronologie</button></div></div>
@@ -96,7 +104,7 @@
         <p class="sl-an">Dans la recherche, plusieurs mots se cumulent ; les guillemets cherchent une «&nbsp;expression exacte&nbsp;».</p></div></div>`;
     sec.appendChild(root);
     const $ = s => root.querySelector(s);
-    const inp = $('.sl-q input'), rs = $('.sl-rs'), nb = $('.sl-nb p'), cc = $('.sl-c'), ob = $('.sl-ob'), lp = $('.sl-lp'), vw = $('.sl-vw'), g = $('.sl-g'), fc = $('.sl-fc'), az = $('.sl-az'), ex = $('.sl-ex'), ai = $('.sl-ai');
+    const inp = $('.sl-q input'), rs = $('.sl-rs'), cc = $('.sl-c'), ob = $('.sl-ob'), lp = $('.sl-lp'), vw = $('.sl-vw'), g = $('.sl-g'), fc = $('.sl-fc'), hd = $('.et-hd'), rg = $('.et-rg'), ix = $('.et-ix'), bar = document.querySelector('.et-bar'), pb = $('.et-pb'), petit = matchMedia('(max-width:760px)'), ex = $('.sl-ex'), ai = $('.sl-ai');
     fond(fd0);
 
     /* ---------- la recherche ---------- */
@@ -114,42 +122,39 @@
     const pass = (m, skip) => terms.every(t => m.Q[scope].includes(t)) && (!seul || carnet.includes(m.s)) && GR.every(([k, , , get]) => k === skip || !F[k].size || (k === 'f' || k === 'ep' ? get(m).some(v => F[k].has(v)) : [...F[k]].every(v => get(m).includes(v))));
     function facets() {
       const open = {}; fc.querySelectorAll('details').forEach(d => open[d.dataset.k] = d.open);
-      fc.innerHTML = GR.map(([k, lab, vals, get, fmt], gi) => {
+      fc.innerHTML = GR.slice(1).map(([k, lab, vals, get], gi) => {   /* le domaine se choisit dans l’en-tête */
         const pool = mots.filter(m => pass(m, k));
-        const chips = vals.map(v => { const n = pool.filter(m => get(m).includes(v)).length, on = F[k].has(v); return `<button data-v="${esc(v)}" class="${on ? 'on' : ''}"${!n && !on ? ' disabled' : ''}>${esc(fmt ? fmt(v) : v)}<span>${n}</span></button>`; }).join('');
-        return `<details data-k="${k}"${(k in open ? open[k] : gi < 2) || F[k].size ? ' open' : ''}><summary class="sl-fh">${lab}${F[k].size ? `<b>${F[k].size}</b>` : ''}</summary><div class="sl-ch" data-k="${k}">${chips}</div></details>`;
-      }).join('') + `<button class="sl-cn${seul ? ' on' : ''}" data-a="carnet"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.5h9v13l-4.5-3.2-4.5 3.2z" fill="${seul ? 'currentColor' : 'none'}" stroke="currentColor"/></svg>Mon carnet<span>${carnet.length}</span></button>`;
+        const chips = vals.map(v => { const n = pool.filter(m => get(m).includes(v)).length, on = F[k].has(v); return `<button data-v="${esc(v)}" class="${on ? 'on' : ''}"${!n && !on ? ' disabled' : ''}>${esc(v)}<span>${n}</span></button>`; }).join('');
+        return `<details data-k="${k}"${(k in open ? open[k] : !gi) || F[k].size ? ' open' : ''}><summary class="sl-fh">${lab}${F[k].size ? `<b>${F[k].size}</b>` : ''}</summary><div class="sl-ch" data-k="${k}">${chips}</div></details>`;
+      }).join('');
     }
     const cmp = { az: (a, b) => a.i - b.i, dom: (a, b) => FAM.indexOf(a.f) - FAM.indexOf(b.f) || a.i - b.i, chr: (a, b) => (a.yr == null) - (b.yr == null) || (a.yr || 0) - (b.yr || 0) || a.i - b.i };
-    const head = { az: m => plain(m.n)[0].toUpperCase(), dom: m => m.f, chr: m => m.ep || 'Sans objet daté' };
+    const head = { az: lettre, dom: m => m.f, chr: m => m.ep || 'Sans objet daté' };
     function run() {
       terms = parse(inp.value);
       hits = mots.filter(m => pass(m));
       hits.sort(cmp[tri]);
       if (terms.length && tri === 'az') { const q = terms[0].slice(1); hits.sort((a, b) => (plain(b.n).startsWith(q) - plain(a.n).startsWith(q)) || (plain(b.n).includes(q) - plain(a.n).includes(q)) || a.i - b.i); }
       const filt = terms.length || seul || Object.values(F).some(S => S.size);
-      nb.innerHTML = `<b>${hits.length}</b> notice${hits.length > 1 ? 's' : ''}${filt ? ` sur ${mots.length} · <button class="sl-rz">tout effacer</button>` : ''}${seul && carnet.length ? ` · <button class="sl-xp" data-f="txt">copier la bibliographie</button> · <button class="sl-xp" data-f="ris">exporter (.ris)</button>` : ''}`;
+      const sortie = seul && carnet.length ? '<button class="sl-xp" data-f="txt">Copier la bibliographie</button><button class="sl-xp" data-f="ris">Exporter (.ris)</button>' : '';
+      $('.sl-nb p').innerHTML = sortie; $('.et-xp').innerHTML = seul && !carnet.length ? 'Le carnet est vide : « Garder » y ajoute une notice.' : sortie;
+      entete(filt);
       let L = '', h = '';
       hits.forEach(m => { const l = head[tri](m); if (!(terms.length && tri === 'az') && l !== L) { L = l; h += `<li class="sl-lt${tri === 'az' ? '' : ' sl-lw'}" data-l="${esc(l)}" aria-hidden="true">${esc(l)}</li>`; }
         h += `<li role="option" data-s="${m.s}" class="${m === cur ? 'on' : ''}"><span class="sl-th">${pt(m)}</span><span class="sl-ri"><span class="sl-rt"><b>${mark(m.n, terms)}</b><i>${esc(m.te.g || '')}</i>${carnet.includes(m.s) ? '<u title="Dans le carnet"></u>' : ''}</span><span class="sl-rf">${esc(tri === 'chr' && m.im ? [m.im.c, m.im.d].filter(Boolean).join(', ') || m.f : m.f)}</span>${terms.length ? `<span class="sl-rx">${snip(m, terms)}</span>` : ''}</span></li>`; });
       rs.innerHTML = h || `<li class="sl-no">${seul && !carnet.length ? 'Le carnet est vide.<br>Gardez une notice avec le signet, ou la touche S.' : 'Aucune notice ne répond à cette recherche.<br>Essayez un mot anglais, une pierre, un matériau ou un lieu.'}</li>`;
       sel = Math.max(0, hits.indexOf(cur));
-      const have = new Set(hits.map(m => plain(m.n)[0].toUpperCase()));
-      az.innerHTML = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(l => `<button${have.has(l) ? '' : ' disabled'}>${l}</button>`).join('');
       facets();
     }
-    inp.addEventListener('input', () => { run(); if (hits[0] && terms.length) open(hits[0], 0, 1); });
+    inp.addEventListener('input', () => { run(); if (hits[0] && terms.length && !petit.matches) open(hits[0], 0, 1); });
     $('.sl-sc').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; scope = b.dataset.v; $('.sl-sc').querySelectorAll('button').forEach(x => x.setAttribute('aria-checked', x === b)); run(); });
     $('.sl-tr').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; tri = b.dataset.v; $('.sl-tr').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); run(); rs.scrollTop = 0; });
     fc.addEventListener('click', e => {
-      if (e.target.closest('[data-a=carnet]')) { seul = !seul; run(); return; }
       const b = e.target.closest('.sl-ch button'); if (!b) return; const S = F[b.parentNode.dataset.k], v = b.dataset.v; S.has(v) ? S.delete(v) : S.add(v); run();
     });
-    az.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (tri !== 'az' || terms.length) { const m = hits.find(m => plain(m.n)[0].toUpperCase() === b.textContent); if (m) open(m); return; } const t = rs.querySelector(`.sl-lt[data-l="${b.textContent}"]`); if (t) rs.scrollTo({ top: t.offsetTop - rs.offsetTop, behavior: 'smooth' }); });
     const dl = (name, type, txt) => { const a = el('a'); a.href = URL.createObjectURL(new Blob([txt], { type })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
     const copy = (t, b) => (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { const o = b.textContent; b.dataset.ok = '1'; b.textContent = 'Copié'; setTimeout(() => { b.textContent = o; delete b.dataset.ok; }, 1400); }, () => {});
-    nb.addEventListener('click', e => {
-      if (e.target.closest('.sl-rz')) { inp.value = ''; seul = false; Object.values(F).forEach(S => S.clear()); run(); return; }
+    root.addEventListener('click', e => {
       const x = e.target.closest('.sl-xp'); if (!x) return; const L = mots.filter(m => carnet.includes(m.s));
       x.dataset.f === 'ris' ? dl('carnet-encyclopedie-de-la-parure.ris', 'application/x-research-info-systems', L.map(m => CIT.ris(m)).join('\n')) : copy(L.map(m => CIT.iso(m).replace(/<[^>]+>/g, '')).join('\n'), x);
     });
@@ -197,7 +202,7 @@
         <section class="sl-s"><h4>Définition</h4><div><p class="sl-df">${liens(m.t[0], m)}</p>${m.t.slice(1).map(p => `<p class="sl-tx">${liens(p, m)}</p>`).join('')}</div></section>
         ${m.ta.length || m.pi.length || m.li.length ? `<section class="sl-s sl-rv"><h4>Renvois</h4><table>
           ${m.ta.length ? `<tr><th>Termes associés</th><td class="sl-tas">${m.ta.map(chip).join('')}</td></tr>` : ''}
-          ${m.pi.length ? `<tr><th>Pierres</th><td>${m.pi.map(p => pid.has(slug(p)) ? `<a href="#pierre-${slug(p)}">${esc(p)}</a>` : esc(p)).join(' · ')}</td></tr>` : ''}
+          ${m.pi.length ? `<tr><th>Pierres</th><td>${m.pi.map(p => pid.has(slug(p)) ? `<a href="pierres/#pierre-${slug(p)}">${esc(p)}</a>` : esc(p)).join(' · ')}</td></tr>` : ''}
           ${m.li.length ? `<tr><th>Atlas</th><td>${m.li.map(p => `<a href="../#atlas" class="sl-at">${esc(p)}</a>`).join(' · ')}</td></tr>` : ''}</table></section>` : ''}
         ${im ? `<section class="sl-s sl-ic"><h4>Objet reproduit</h4><dl>
           ${row('Désignation', `<i>${esc(im.t)}</i>`)}${row('Origine, auteur', esc(im.c))}${row('Date', esc(im.d))}${row('Matériaux', esc(im.m))}${row('Dimensions', esc(im.x))}
@@ -205,11 +210,12 @@
           ${row('Droits', `Domaine public (Open Access) · <a href="${esc(im.u)}" target="_blank" rel="noopener">notice du musée ↗</a>`)}</dl></section>`
           : PL && PL.has(m.s) ? `<section class="sl-s sl-ic"><h4>Figure</h4><p class="sl-tx sl-t0">Planche gravée pour la revue : coupe d’une pierre taillée en brillant, la partie décrite en or.</p></section>` : ''}`;
     }
+    const voisins = m => [mots[(m.i + mots.length - 1) % mots.length], mots[(m.i + 1) % mots.length]];
     function notice(m) {
-      const p = mots[(m.i + mots.length - 1) % mots.length], n = mots[(m.i + 1) % mots.length], on = carnet.includes(m.s);
+      const [p, n] = voisins(m), on = carnet.includes(m.s);
       return `
         <nav class="sl-br"><span>Encyclopédie</span><span>${esc(m.f)}</span><span>${esc(m.n)}</span></nav>
-        <div class="sl-id"><span>Notice ${m.id}</span><span>${m.i + 1} / ${mots.length}</span><span>Mise à jour le ${MAJ}</span><div class="sl-ac"><button data-a="garde" aria-pressed="${on}" title="Garder dans le carnet (S)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.5h9v13l-4.5-3.2-4.5 3.2z"/></svg>${on ? 'Dans le carnet' : 'Garder'}</button><button data-a="lien" title="Copier le permalien">Permalien</button><button data-a="print" title="Imprimer la notice">Imprimer</button></div></div>
+        <div class="sl-id"><span>Notice ${m.id}</span><span>Mise à jour le ${MAJ}</span><div class="sl-ac"><button data-a="garde" aria-pressed="${on}" title="Garder dans le carnet (S)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.5h9v13l-4.5-3.2-4.5 3.2z"/></svg>${on ? 'Dans le carnet' : 'Garder'}</button><button data-a="lien" title="Copier le permalien">Permalien</button><button data-a="print" title="Imprimer la notice">Imprimer</button></div></div>
         <h3 class="sl-v">${esc(m.n)}</h3>
         <p class="sl-gr"><i>${esc(m.te.g || '')}</i>${m.te.en ? `<span><abbr title="anglais">angl.</abbr> <b lang="en">${esc(m.te.en)}</b></span>` : ''}<span class="sl-dm">${esc(m.f)}</span></p>
         <div class="sl-tabs" role="tablist">${[['notice', 'Notice'], ['donnees', 'Données'], ['citer', 'Citer']].map(([k, t]) => `<button role="tab" data-t="${k}" aria-selected="${tab === k}">${t}</button>`).join('')}</div>
@@ -258,7 +264,7 @@
     let EX = null;
     const nice = cm => { const c = [.1, .2, .5, 1, 2, 5, 10, 20]; return c.reduce((a, b) => Math.abs(b - cm) < Math.abs(a - cm) ? b : a); };
     function exam(list, pick) {
-      EX = { P: list.map(m => ({ m, z: 1, x: 0, y: 0 })), pick: !!pick, clair: EX ? EX.clair : false, act: 0 };
+      EX = { P: list.map(m => ({ m, z: 1, x: 0, y: 0 })), pick: !!pick, clair: EX ? EX.clair : true, act: 0 };
       ex.hidden = false; H.classList.add('sl-exo'); draw();
     }
     function draw() {
@@ -322,27 +328,39 @@
     g.addEventListener('click', e => { const t = e.target.closest('g[data-s]'); if (t) open(by[t.dataset.s]); });
 
     /* ---------- ouvrir une notice ---------- */
+    /* le mot choisi entre dans la partie visible de la liste ; la page, elle, ne bouge pas */
+    function montre(li) {
+      const R = rs.getBoundingClientRect(), L = li.getBoundingClientRect(), bas = Math.min(R.bottom, innerHeight);
+      if (bas - R.top < L.height) return;
+      if (L.top < R.top) rs.scrollTop += L.top - R.top - 8; else if (L.bottom > bas) rs.scrollTop += L.bottom - bas + 8;
+    }
     function open(m, quiet, keepFocus) {
       if (!m) return; cur = m;
       cc.classList.remove('in'); void cc.offsetWidth; cc.innerHTML = notice(m); cc.classList.add('in'); cc.scrollTop = 0;
       viewer(m); graph(m);
-      rs.querySelectorAll('li[data-s]').forEach(li => { const on = li.dataset.s === m.s; li.classList.toggle('on', on); if (on && !quiet) li.scrollIntoView({ block: 'nearest' }); });
+      rs.querySelectorAll('li[data-s]').forEach(li => { const on = li.dataset.s === m.s; li.classList.toggle('on', on); if (on && !quiet) montre(li); });
       sel = Math.max(0, hits.indexOf(m));
       if (!quiet) history.replaceState(null, '', '#mot-' + m.s);
       if (!keepFocus && document.activeElement === inp) inp.blur();
+      ix.querySelectorAll('a').forEach(a => a.dataset.s === m.s ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+      const V = voisins(m), rang = `Notice ${m.i + 1} sur ${mots.length}`;
+      dire(m); $('.et-pg').innerHTML = `${rang}<span>${V.map(lien).join('')}</span>`;
+      pb.querySelector('p').textContent = rang; pb.querySelectorAll('a').forEach((a, i) => { a.href = '#mot-' + V[i].s; a.dataset.s = V[i].s; a.setAttribute('aria-label', `Notice ${i ? 'suivante' : 'précédente'}, ${V[i].n}`); });
+      if (petit.matches && !quiet && !keepFocus) {   /* téléphone : l’index se referme sur la notice, qui se lit depuis son début */
+        const lo = H.classList.contains('et-lo'); feuille(false); const y = Math.round(hd.getBoundingClientRect().bottom + scrollY); if (lo || scrollY > y) scrollTo({ top: y, behavior: 'instant' });
+      }
     }
     window.addEventListener('hashchange', () => { const k = location.hash.replace('#mot-', ''); if (by[k] && by[k] !== cur) open(by[k], 1); });
-    root.querySelector('.sl-tk').addEventListener('click', () => ai.hidden = false);
     ai.addEventListener('click', () => ai.hidden = true);
     document.addEventListener('keydown', e => {
       const typing = document.activeElement === inp;
-      if (e.key === 'Escape') { if (!ai.hidden) ai.hidden = true; else if (!ex.hidden) exDo('close'); else if (typing) inp.blur(); return; }
+      if (e.key === 'Escape') { if (H.classList.contains('et-lo')) feuille(false); else if (!ai.hidden) ai.hidden = true; else if (!ex.hidden) exDo('close'); else if (typing) inp.blur(); return; }
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       if (!ex.hidden) { if (e.key === '+' || e.key === '=') exDo('zi'); if (e.key === '-') exDo('zo'); if (e.key === '0') exDo('z0'); return; }
       if (e.key === '/' && !typing) { e.preventDefault(); inp.focus(); inp.select(); return; }
       if (typing) {
         if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sel = Math.max(0, Math.min(hits.length - 1, sel + (e.key === 'ArrowDown' ? 1 : -1))); if (hits[sel]) open(hits[sel], 0, 1); }
-        if (e.key === 'Enter' && hits[sel]) { inp.blur(); open(hits[sel]); }
+        if (e.key === 'Enter' && hits[0]) { inp.blur(); open(petit.matches ? hits[0] : hits[sel]); }
         return;
       }
       if (!cur) return; const k = e.key.toLowerCase();
@@ -352,6 +370,52 @@
       else if (k === 'e' && cur.im) exam([cur]);
       else if (k === 'c') setTab('citer'); else if (k === 'd') setTab('donnees'); else if (k === 'n') setTab('notice'); else if (k === 's') garde();
     });
+
+    /* ---------- l’en-tête : l’index des mots, puis le registre de recherche, collé en haut quand la page descend ---------- */
+    const calme = matchMedia('(prefers-reduced-motion:reduce)').matches, haut = () => scrollTo({ top: 0, behavior: calme ? 'auto' : 'smooth' });
+    function entete(filt) {   /* la liste a changé : le compte, le carnet, les mots qui répondent */
+      $('.et-nb').innerHTML = `${hits.length} notice${hits.length > 1 ? 's' : ''}${filt ? `<span> sur ${mots.length}</span><button class="et-ef">Effacer</button>` : ''}`;
+      const c = bar.querySelector('[data-a=carnet]'), ok = new Set(hits.map(m => m.s)); c.lastElementChild.textContent = carnet.length; c.setAttribute('aria-pressed', seul);
+      hd.classList.toggle('et-fi', !!filt); hd.classList.toggle('et-tx', !!terms.length); ix.querySelectorAll('a').forEach(a => a.classList.toggle('ok', ok.has(a.dataset.s)));
+      hd.querySelectorAll('.et-dm button').forEach(b => { const on = b.dataset.f ? F.f.has(b.dataset.f) : !F.f.size; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    }
+    function dire(m) { $('.et-ap').innerHTML = `<b>${esc(m.n)}</b> <i>${esc(m.te.g || '')}</i> ${esc(m.t.join(' ')).replace(/(av|apr)\. J\.-C\./g, '<span class="et-in">$&</span>')}`; }
+    bar.addEventListener('click', e => {
+      const b = e.target.closest('button');
+      if (b) { if (b.dataset.a === 'aide') ai.hidden = false; else if (b.dataset.a === 'citer') setTab('citer'); else { seul = !seul; run(); if (petit.matches) feuille(seul); } }
+      else if (e.target.closest('[aria-current]')) { e.preventDefault(); haut(); }
+    });
+    rg.addEventListener('click', e => {
+      if (e.target.closest('.et-ef')) { efface(); if (!petit.matches) inp.focus({ preventScroll: true }); }
+      else if (e.target.closest('.et-rt')) { e.preventDefault(); haut(); }
+      else { const a = e.target.closest('a[data-s]'); if (a) { e.preventDefault(); open(by[a.dataset.s]); } }
+    });
+    hd.addEventListener('click', e => {
+      const d = e.target.closest('.et-dm button'), a = e.target.closest('a[data-s]');
+      if (d) { const f = d.dataset.f, on = F.f.has(f); F.f.clear(); if (f && !on) F.f.add(f); run(); }   /* un second clic relâche le domaine */
+      if (a) { e.preventDefault(); clearTimeout(tm); vu = null; open(by[a.dataset.s]); }
+    });
+    /* téléphone : le registre « Index, Notice n sur 53, ←, → » reste en haut ; l’index s’ouvre par-dessus la notice et se referme sur le mot choisi */
+    const efface = () => { inp.value = ''; seul = false; Object.values(F).forEach(S => S.clear()); run(); };
+    function feuille(oui) {
+      if (oui === H.classList.contains('et-lo')) return;
+      H.classList.toggle('et-lo', oui); $('.sl-app').inert = oui; const b = pb.querySelector('button'); b.textContent = oui ? 'Fermer' : 'Index'; b.setAttribute('aria-expanded', oui);
+      if (!oui && hd.classList.contains('et-fi')) efface();
+    }
+    pb.addEventListener('click', e => { const a = e.target.closest('a'); if (a) { e.preventDefault(); open(by[a.dataset.s]); } else if (e.target.closest('button')) feuille(!H.classList.contains('et-lo')); });
+    petit.addEventListener('change', () => feuille(false));
+    /* au survol d’un mot, son objet et sa définition se montrent, le temps du survol ; à la souris seulement, un doigt ouvre le mot */
+    let vu = null, tm;
+    const survol = e => { const a = e.target.closest('a'); if (!a || a.dataset.s === vu) return; vu = a.dataset.s; const m = by[vu]; dire(m); clearTimeout(tm); tm = setTimeout(() => viewer(m), 90); };
+    const quitte = () => { clearTimeout(tm); if (vu && vu !== cur.s) { dire(cur); viewer(cur); } vu = null; };
+    if (matchMedia('(hover:hover)').matches) { ix.addEventListener('mouseover', survol); ix.addEventListener('mouseleave', quitte); ix.addEventListener('focusin', survol); ix.addEventListener('focusout', quitte); }
+    /* le titre s’aligne au trait près sur la marge ; quand l’en-tête sort par le haut, il prend place dans le registre */
+    const ti = $('.et-t'), cx = document.createElement('canvas').getContext('2d'); let prevu = false;
+    const cale = () => { const cs = getComputedStyle(ti); cx.font = `100px ${cs.fontFamily}`; ti.style.marginLeft = (cx.measureText('E').actualBoundingBoxLeft / 100 * parseFloat(cs.fontSize)).toFixed(2) + 'px'; };
+    const suit = () => { prevu = false; H.classList.toggle('et-bas', hd.getBoundingClientRect().bottom <= 1); };
+    addEventListener('scroll', () => { if (!prevu) { prevu = true; requestAnimationFrame(suit); } }, { passive: true });
+    addEventListener('resize', () => { cale(); suit(); }); if (document.fonts) document.fonts.ready.then(cale); cale(); suit();
+
     run();
     const h0 = location.hash.replace('#mot-', ''), d = new Date();
     open(by[h0] || by[QS.get('jour')] || ill[(d.getFullYear() * 372 + d.getMonth() * 31 + d.getDate()) % ill.length], 1);

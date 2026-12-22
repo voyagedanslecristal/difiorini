@@ -15,3 +15,50 @@
   }
   regle(); addEventListener('load', regle); addEventListener('resize', regle); setTimeout(regle, 1500);
 })();
+
+/* Le pli de l'en-tête, en douceur (demande du 22 décembre 2026 : « le menu ne doit pas sauter et disparaître d'un coup »).
+   Sur ordinateur, le grand en-tête de la une ne disparaît plus au premier tour de molette : il monte avec la page, comme imprimé sur le tableau,
+   jusqu'à ce que sa ligne des rubriques touche le haut de l'écran (window.TAOA_PLI, lu par essai.js) ; là, la barre repliée prend sa place
+   en fondu. En remontant, le grand en-tête redescend de même. Au téléphone, rien ne change. */
+(function () {
+  var H = document.documentElement, mq = window.matchMedia('(min-width:901px)'), nav = null, pli = 0, f = 0;
+  function trouve() { return nav || (nav = document.querySelector('nav.glass-nav.tb')); }
+  function mesure() {
+    var n = trouve(); if (!n || !n.classList.contains('ov')) return;
+    var r = n.querySelector('.hd-2'); if (!r) return;
+    var t = n.style.transform; n.style.transform = 'none';
+    var v = Math.round(r.getBoundingClientRect().top - n.getBoundingClientRect().top);
+    n.style.transform = t;
+    if (v > 60) pli = v;
+  }
+  function regle() {
+    window.TAOA_PLI = mq.matches && pli ? pli : 0;
+    var n = trouve(); if (!n) return;
+    var ov = n.classList.contains('ov') && mq.matches && H.classList.contains('nv-une');
+    /* 22 décembre : le grand en-tête est vraiment posé sur la page (position absolue). Déplacé par un script, il prenait une image de retard :
+       le titre semblait descendre, puis sursautait. */
+    n.style.transform = ''; n.style.position = ov ? 'absolute' : '';
+  }
+  function tour() { f = 0; regle(); }
+  function demande() { if (!f) f = requestAnimationFrame(tour); }
+  var avant = null;
+  function surveille() {
+    var n = trouve(); if (!n || !window.MutationObserver) return;
+    avant = n.classList.contains('ov');
+    new MutationObserver(function () {
+      var ov = n.classList.contains('ov');
+      if (ov === avant) return;
+      if (avant && !ov && mq.matches && H.classList.contains('nv-une') && scrollY > 0) {   /* la barre repliée arrive : en fondu */
+        H.classList.remove('lg-entre'); void n.offsetWidth; H.classList.add('lg-entre');
+        clearTimeout(surveille.t); surveille.t = setTimeout(function () { H.classList.remove('lg-entre'); }, 700);
+      }
+      avant = ov; if (ov) mesure(); regle();
+    }).observe(n, { attributes: true, attributeFilter: ['class'] });
+  }
+  function depart() { mesure(); regle(); surveille(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', depart); else depart();
+  addEventListener('load', function () { mesure(); regle(); });
+  addEventListener('resize', function () { setTimeout(function () { mesure(); regle(); }, 120); });
+  addEventListener('scroll', demande, { passive: true });
+  regle();
+})();

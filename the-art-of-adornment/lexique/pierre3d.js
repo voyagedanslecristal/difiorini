@@ -98,7 +98,27 @@
     'Opale': { t: ellipsoide(1, .78, .46), b: 'galet', m: 2 },
     'Turquoise': { t: ellipsoide(1, .8, .4), b: 'galet', m: 1 },
     'Lapis-lazuli': { t: ellipsoide(1, .8, .38), b: 'galet', m: 3 },
-    'Perle': { t: ellipsoide(.74, .74, .74, true), b: 'galet', m: 4 }
+    'Perle': { t: ellipsoide(.74, .74, .74, true), b: 'galet', m: 4 },
+    /* les dix-huit autres pierres du lexique (22 décembre 2026) */
+    'Alexandrite': { t: brillant(.96, .86, { table: .58 }), b: 'hex', ior: 1.75, disp: .015, c: [.14, .62, .46], ab: .7, m: 0 },
+    'Topaze': { t: brillant(1, .72, { table: .56 }), b: 'hex', ior: 1.62, disp: .014, c: [.96, .58, .16], ab: .8, m: 0 },
+    'Zircon': { t: brillant(1, 1, { table: .55 }), b: 'bipy', ior: 1.95, disp: .039, c: [.3, .74, .92], ab: .7, m: 0 },
+    'Citrine': { t: brillant(.96, .86, { table: .58 }), b: 'quartz', ior: 1.55, disp: .013, c: [.97, .66, .12], ab: .8, m: 0 },
+    'Cristal de roche': { t: degres(1, .74, .2), b: 'quartz', ior: 1.55, disp: .013, c: [1, 1, 1], ab: 0, m: 0 },
+    'Péridot': { t: brillant(1, .78, { table: .56 }), b: 'hex', ior: 1.67, disp: .02, c: [.6, .84, .14], ab: .7, m: 0 },
+    'Démantoïde': { t: brillant(1, 1, { table: .56 }), b: 'dodeca', ior: 1.89, disp: .057, c: [.2, .74, .22], ab: .62, m: 0 },
+    'Tanzanite': { t: brillant(.96, .86, { table: .6 }), b: 'hex', ior: 1.69, disp: .021, c: [.36, .26, .92], ab: .72, m: 0 },
+    'Ambre': { t: ellipsoide(1, .8, .5), b: 'galet', ior: 1.54, disp: 0, c: [.95, .5, .05], ab: 1.25, m: 0 },
+    'Escarboucle': { t: ellipsoide(1, .82, .5), b: 'galet', ior: 1.79, disp: 0, c: [.78, .03, .1], ab: 1.15, m: 0 },
+    /* matières opaques : deux tons (c, c2) et un dessin (ab : 0 nuages, 1 rubans, 2 anneaux, 3 lueur de surface) */
+    'Agate': { t: ellipsoide(1, .82, .3), b: 'galet', c: [.46, .33, .25], c2: [.93, .88, .8], ab: 1, m: 5 },
+    'Onyx': { t: ellipsoide(1, .8, .28), b: 'galet', c: [.025, .022, .02], c2: [.93, .9, .84], ab: 1, m: 5 },
+    'Cornaline': { t: ellipsoide(1, .8, .42), b: 'galet', c: [.72, .19, .05], c2: [.93, .42, .12], ab: 0, m: 5 },
+    'Jade': { t: ellipsoide(1, .78, .42), b: 'galet', c: [.12, .46, .27], c2: [.42, .72, .47], ab: 0, m: 5 },
+    'Pierre de lune': { t: ellipsoide(1, .78, .5), b: 'galet', c: [.8, .84, .88], c2: [.5, .68, 1], ab: 3, m: 5 },
+    'Malachite': { t: ellipsoide(1, .82, .3), b: 'galet', c: [.015, .27, .16], c2: [.2, .7, .46], ab: 2, m: 5 },
+    'Corail': { t: ellipsoide(1, .78, .44), b: 'galet', c: [.84, .26, .19], c2: [.95, .47, .37], ab: 0, m: 5 },
+    'Jais': { t: brillant(1, .86, { table: .34, couronne: 30 }), b: 'galet', c: [.018, .018, .022], c2: [.07, .07, .08], ab: 0, m: 5 }
   };
   var seed = 7;
   Object.keys(DEF).forEach(function (nom) {
@@ -132,7 +152,7 @@
   var VS = '#version 300 es\nin vec2 p;out vec2 uv;void main(){uv=p;gl_Position=vec4(p,0.,1.);}';
   var FS = ['#version 300 es', 'precision highp float;', 'in vec2 uv;out vec4 o;',
     'uniform vec4 PL[' + MAXP + '];uniform float FR[' + MAXP + '];uniform int N;uniform mat3 M;uniform vec3 EL;uniform float ES,EF;',
-    'uniform vec3 COL;uniform float IOR,DISP,AB,PX,ZO;uniform int MAT,AA;',
+    'uniform vec3 COL,COL2;uniform float IOR,DISP,AB,PX,ZO;uniform int MAT,AA;',
     'float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}',
     'float ns(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}',
     'float fbm(vec3 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*ns(p);p=p*2.03+7.1;a*=.5;}return s;}',
@@ -172,6 +192,7 @@
     '  if(MAT==1){float v=fbm(po*2.3+3.);float w=abs(fbm(po*3.1+11.)-.5);float ve=smoothstep(.035,.0,w)*.85+smoothstep(.02,0.,abs(fbm(po*5.+2.)-.5))*.5;al=mix(vec3(.05,.5,.52),vec3(.16,.66,.6),v);al=mix(al,vec3(.25,.17,.1),clamp(ve,0.,1.)*.9);}',
     '  else if(MAT==3){float v=fbm(po*2.6+5.);al=mix(vec3(.012,.03,.22),vec3(.04,.1,.46),v);al=mix(al,vec3(.6,.64,.72),smoothstep(.7,.84,fbm(po*1.9+20.))*.5);float py=step(.985,h3(floor(po*60.)))*smoothstep(.45,.6,ns(po*3.+4.));al=mix(al,vec3(1.,.78,.3)*1.6,py);}',
     '  else if(MAT==2){float c1=ns(po*5.5+2.),c2=ns(po*9.+7.);float ang=dot(nbw,vw)*2.2+c1*2.+po.x;vec3 feu=hue(ang+c2)*smoothstep(.4,.62,ns(po*4.+c2*2.));al=vec3(.7,.76,.8)*(.8+.2*fbm(po*3.))+feu*.9*(1.-fn*.8);spec=.07;}',
+    '  else if(MAT==5){float v=fbm(po*2.4+3.),k;if(AB<.5)k=smoothstep(.3,.72,v);else if(AB<1.5){float b=dot(po,vec3(9.,13.,3.))+fbm(po*1.3)*5.;k=smoothstep(.15,.85,.5+.5*sin(b*2.6))*smoothstep(.2,.7,ns(vec3(b*.5,1.,2.)))*(.55+.45*ns(vec3(b*1.7,4.,1.)));}else if(AB<2.5){float r=length(po.xy-vec2(.42,-.25))*12.+fbm(po*1.7)*3.2;k=.5+.5*sin(r*2.4);k*=k;}else{k=.85*pow(max(dot(nbw,normalize(vec3(-.3,.75,.6))),0.),4.)*(1.-fn);}al=mix(COL,COL2,k)*(.9+.2*fbm(po*6.));spec=.06;gl=AB>2.5?14.:40.;}',
     '  else{float v=fbm(po*2.);float fr=1.-max(dot(nbw,vw),0.);al=vec3(.9,.85,.8)+vec3(.05,-.02,-.01)*(v-.5)+(hue(fr*1.3+.9)-.5)*.22*fr;spec=.06;gl=18.;}',
     '  al=mix(al,mix(al,vec3(.6,.56,.5),.16)+gr*.1,fn);',
     '  float F=fres(dot(nbw,vw),1.5)*(1.-fn);',
@@ -189,7 +210,7 @@
     var pr = gl.createProgram(); gl.attachShader(pr, v); gl.attachShader(pr, f); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { console.warn(gl.getProgramInfoLog(pr)); return null; }
     gl.useProgram(pr); var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
     var lp = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(lp); gl.vertexAttribPointer(lp, 2, gl.FLOAT, false, 0, 0);
-    var U = {}; ['PL', 'FR', 'N', 'M', 'EL', 'ES', 'EF', 'COL', 'IOR', 'DISP', 'AB', 'PX', 'MAT', 'AA', 'ZO'].forEach(function (k) { U[k] = gl.getUniformLocation(pr, k); });
+    var U = {}; ['PL', 'FR', 'N', 'M', 'EL', 'ES', 'EF', 'COL', 'COL2', 'IOR', 'DISP', 'AB', 'PX', 'MAT', 'AA', 'ZO'].forEach(function (k) { U[k] = gl.getUniformLocation(pr, k); });
     return {
       noms: Object.keys(DEF),
       /* cible : un canvas 2D ; t de 0 (brut) à 1 (poli) ; angle : rotation sur elle-même (radians) ; aa : 1 à 3 */
@@ -205,7 +226,7 @@
         gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
         gl.uniform4fv(U.PL, D.buf); gl.uniform1fv(U.FR, D.fr); gl.uniform1i(U.N, D.n); gl.uniformMatrix3fv(U.M, false, m);
         var el = D.t.ell || [1, 1, 1]; gl.uniform3f(U.EL, el[0], el[1], el[2]); gl.uniform1f(U.ES, e.e); gl.uniform1f(U.EF, e.fe);
-        var c = D.c || [1, 1, 1]; gl.uniform3f(U.COL, c[0], c[1], c[2]); gl.uniform1f(U.IOR, D.ior || 1.5); gl.uniform1f(U.DISP, D.disp || 0); gl.uniform1f(U.AB, D.ab || 0);
+        var c = D.c || [1, 1, 1]; gl.uniform3f(U.COL, c[0], c[1], c[2]); var c2 = D.c2 || c; gl.uniform3f(U.COL2, c2[0], c2[1], c2[2]); gl.uniform1f(U.IOR, D.ior || 1.5); gl.uniform1f(U.DISP, D.disp || 0); gl.uniform1f(U.AB, D.ab || 0);
         gl.uniform1f(U.PX, 2 / w); gl.uniform1f(U.ZO, D.z0 + (1.22 - D.z0) * ease(t / .7)); gl.uniform1i(U.MAT, D.m); gl.uniform1i(U.AA, aa || 2);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
         var x = cible.getContext('2d'); x.clearRect(0, 0, w, h); x.drawImage(cv, 0, 0);

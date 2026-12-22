@@ -1,0 +1,142 @@
+/* « Voyage dans un tableau » (voir tableau.js). Rien ne s'applique sans ?tb=. */
+html.tb .nv.nv.nv .vtb.tbv{position:relative;overflow:visible;padding:0;background:none}
+html.tb .tbv .tb-pin{position:sticky;top:48px;overflow:hidden;width:100%}
+html.tb .tbv .tb-cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;z-index:2}
+/* le tableau encore posé sur la page */
+html.tb1 .tbv:not(.tb-ded) .tb-cv{filter:drop-shadow(0 calc(14*var(--tu)) calc(22*var(--tu)) rgba(50,32,10,.42))}
+html.tb .tbv .tb-ti{position:absolute;left:50%;top:0;width:calc(1284*var(--tu));margin:0;transform:translateX(-50%);z-index:1;font:400 calc(250*var(--tu))/1 var(--cd);color:var(--mo)}
+html.tb .tbv .tb-ti span{display:flex;justify-content:space-between}
+html.tb .tbv .tb-ti i{font-style:normal}
+html.tb .tbv .tb-l1{margin-top:calc(8*var(--tu))}
+html.tb .tbv .tb-l2{font-size:calc(134*var(--tu));margin-top:calc(-14*var(--tu))}
+html.tb .tbv .tb-l2 .sp{flex:none;width:calc(30*var(--tu))}
+html.tb .tbv .tb-ey{position:absolute;z-index:1;left:0;right:0;top:calc(20*var(--tu));margin:0;text-align:center;font:500 calc(12.5*var(--tu))/1 var(--o);letter-spacing:.2em;text-transform:uppercase;color:var(--dk)}
+html.tb .tbv .tb-bas{position:absolute;z-index:3;left:50%;bottom:calc(30*var(--tu));width:calc(1284*var(--tu));transform:translateX(-50%);display:flex;justify-content:space-between;align-items:baseline;font:500 calc(12.5*var(--tu))/1.2 var(--o);letter-spacing:.2em;text-transform:uppercase;color:#F7EFDD;opacity:0;transition:opacity .9s;pointer-events:none}
+html.tb .tbv.tb-la .tb-bas{opacity:1;transition:opacity 1s 1s}
+html.tb .tbv.tb-dep .tb-bas{opacity:0;transition:opacity .35s}
+html.tb1 .tbv .tb-bas{color:var(--dk)}
+html.tb1 .tbv.tb-ded .tb-bas,html.tb1 .tbv.tb-dep .tb-bas{opacity:0}
+html.tb1 .tbv .tb-bas span{max-width:calc(230*var(--tu));line-height:1.6}
+html.tb1 .tbv .tb-de{text-align:right}
+html.tb1 .tbv .tb-bas{align-items:flex-end}
+html.tb .tbv .tb-de::after{content:"\00a0\00a0↓"}
+html.tb .tbv .tb-en{pointer-events:auto;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;background:none;border:0;border-bottom:1px solid currentColor;margin:0;padding:calc(8*var(--tu)) 0;cursor:pointer}
+html.tb .tbv .tb-en::after{content:"\00a0\00a0→"}
+html.tb .tbv.tb-dep .tb-en{pointer-events:none;visibility:hidden}
+/* le nom du détail, sous la souris */
+html.tb .tbv .tb-an{position:absolute;left:0;top:0;z-index:4;pointer-events:none;opacity:0;transition:opacity .25s}
+html.tb .tbv .tb-an.on{opacity:1}
+html.tb .tbv .tb-an span{position:absolute;left:0;top:calc(26*var(--tu));transform:translateX(-50%);white-space:nowrap;padding:calc(9*var(--tu)) calc(15*var(--tu)) calc(10*var(--tu));font:400 calc(20*var(--tu))/1.1 var(--cd);color:var(--ink);background:rgba(246,239,225,.96);box-shadow:0 calc(8*var(--tu)) calc(16*var(--tu)) calc(-8*var(--tu)) rgba(20,12,4,.6)}
+/* la feuille de calque de chaque étape */
+html.tb .tbv .tb-fi{--u:var(--tu);--ty:-50%;z-index:5;display:block;width:calc(476*var(--u));left:calc((100% - 1284*var(--u))/2);right:auto;top:50%;bottom:auto;margin:0;padding:calc(50*var(--u)) calc(48*var(--u)) calc(40*var(--u));opacity:0;visibility:hidden;pointer-events:none;transform:translate(0,calc(var(--ty) + 28px));transition:opacity .35s,transform .5s,visibility 0s .5s}
+html.tb .tbv .tb-fi.tb-d{left:auto;right:calc((100% - 1284*var(--u))/2)}
+html.tb .tbv .tb-fi.tb-h{top:calc(56*var(--u));--ty:0px}
+html.tb .tbv .tb-fi.tb-b{top:auto;bottom:calc(56*var(--u));--ty:0px}
+html.tb .tbv .tb-fi.on{opacity:1;visibility:visible;pointer-events:auto;transform:translate(0,var(--ty));transition:opacity .6s,transform .9s cubic-bezier(.2,.7,.2,1)}
+html.tb .tbv .tb-fi h3{font-size:calc(47*var(--u))}
+html.tb .tbv .tb-fi .cb-ex{max-width:none}
+html.tb .tbv .tb-fi .cb-fe{background:linear-gradient(90deg,rgba(246,239,225,.93),rgba(244,237,222,.95))}
+html.tb .tbv .tb-cr{position:absolute;z-index:3;right:calc(20*var(--tu));bottom:calc(10*var(--tu));margin:0;font:italic 400 calc(12.5*var(--tu))/1.2 var(--g);color:rgba(247,239,221,.82);opacity:0;transition:opacity .5s}
+html.tb .tbv.tb-dep .tb-cr{opacity:1}
+html.tb .tbv .tb-pa{position:absolute;z-index:6;left:calc((100% - 1284*var(--tu))/2);bottom:calc(8*var(--tu));margin:0;padding:calc(8*var(--tu)) 0;background:none;border:0;font:500 calc(11.5*var(--tu))/1.2 var(--o);letter-spacing:.18em;text-transform:uppercase;color:#F7EFDD;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+html.tb .tbv .tb-pa::after{content:"\00a0\00a0↓"}
+html.tb .tbv.tb-dep .tb-pa{opacity:.85;visibility:visible;transition:opacity .5s .4s}
+html.tb .tbv.tb-dep .tb-pa:hover{opacity:1}
+@media (max-width:760px){
+  html.tb .tbv .tb-pa{left:auto;right:14px;top:10px;bottom:auto;font-size:9.5px}
+  html.tb .tbv .tb-pin{top:52px}
+  html.tb .tbv .tb-ti{width:auto;left:20px;right:20px;transform:none;color:var(--ink);font-size:20vw}
+  html.tb .tbv .tb-l1{margin-top:22px}
+  html.tb .tbv .tb-l2{font-size:11.4vw;margin-top:-2px}
+  html.tb .tbv .tb-ey{top:12px;font-size:9.5px}
+  html.tb .tbv .tb-bas{left:20px;right:20px;width:auto;transform:none;bottom:22px;font-size:9.5px;letter-spacing:.14em}
+  html.tb .tbv .tb-cr,html.tb .tbv .tb-an{display:none}
+  html.tb .tbv .tb-fi,html.tb .tbv .tb-fi.tb-d,html.tb .tbv .tb-fi.tb-h,html.tb .tbv .tb-fi.tb-b{--u:.8px;--ty:0px;left:12px;right:12px;width:auto;top:auto;bottom:14px;padding:30px 24px 24px}
+  html.tb .tbv .tb-fi h3{font-size:31px}
+}
+
+/* ───── ?ec=1 : le feuillet glissé dans le tableau (le papier et le titre sont peints dans la scène, voir tableau.js) ───── */
+@media (min-width:761px){
+html.ec1 .tbv .tb-fi.tb-fi.tb-fi{left:0;top:0;right:auto;bottom:auto;margin:0;padding:0;transform-origin:0 0;transition:none;opacity:0}
+html.ec1 .tbv .tb-fi .cb-fe{display:none}
+html.ec1 .tbv .tb-fi .cb-tx{position:absolute}
+html.ec1 .tbv .tb-fi h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+html.ec1 .tbv .tb-fi .cb-no{margin:0}
+html.ec1 .tbv .tb-fi .cb-ac{margin-top:calc(16*var(--u));font-size:calc(33*var(--u));line-height:1.15}
+html.ec1 .tbv .tb-fi .cb-ex{margin-top:calc(14*var(--u));font-size:calc(21.5*var(--u));line-height:1.48}
+/* ───── ?ec=2 : la page ───── */
+html.ec2 .tbv .tb-fi.tb-fi.tb-fi{left:0;top:0;bottom:0;right:auto;width:calc((100% - 1284*var(--u))/2 + 500*var(--u));height:auto;margin:0;padding:0;opacity:1;transform:translateX(-104%);transition:transform .7s cubic-bezier(.5,0,.8,.4),visibility 0s .7s}
+html.ec2 .tbv .tb-fi.tb-fi.tb-fi.on{transform:none;transition:transform 1.15s cubic-bezier(.16,.75,.2,1)}
+html.ec2 .tbv .tb-fi .cb-fe{background:#E7D9BD;box-shadow:0 0 calc(46*var(--u)) rgba(20,12,4,.55)}
+html.ec2 .tbv .tb-fi .cb-tx{position:absolute;left:calc(100% - 500*var(--u));right:calc(56*var(--u));top:0;bottom:calc(84*var(--u));display:flex;flex-direction:column;justify-content:flex-end}
+html.ec2 .tbv .tb-fi .cb-no{position:absolute;top:calc(64*var(--u));left:0;margin:0}
+html.ec2 .tbv .tb-fi h3{position:absolute;left:calc(-8*var(--u));margin:0;width:max-content;white-space:nowrap;font-family:var(--cd);font-weight:400;letter-spacing:-.012em;color:#BC9E66;clip-path:polygon(-20% -20%,var(--bord) -20%,var(--bord) 130%,-20% 130%)}
+html.ec2 .tbv .tb-fi .cb-ac{font-size:calc(33*var(--u));line-height:1.14;margin:0}
+html.ec2 .tbv .tb-fi .cb-ex{font-size:calc(20.5*var(--u));line-height:1.5;margin-top:calc(20*var(--u))}
+html.ec2 .tbv.tb-dep .tb-pa{color:var(--ink)}
+/* ───── ?ec=3 : la bande ───── */
+html.ec3 .tbv .tb-fi.tb-fi.tb-fi{left:0;right:0;top:auto;bottom:0;width:auto;margin:0;padding:0;height:calc(352*var(--u));opacity:1;transform:translateY(106%);transition:transform .6s cubic-bezier(.5,0,.8,.4),visibility 0s .6s}
+html.ec3 .tbv .tb-fi.tb-fi.tb-fi.on{transform:none;transition:transform 1.05s cubic-bezier(.16,.75,.2,1)}
+html.ec3 .tbv .tb-fi .cb-fe{background:#E7D9BD;box-shadow:0 0 calc(40*var(--u)) rgba(20,12,4,.5)}
+html.ec3 .tbv .tb-fi .cb-tx{position:absolute;left:calc((100% - 1284*var(--u))/2);width:calc(1284*var(--u));top:0;bottom:0}
+html.ec3 .tbv .tb-fi h3{position:absolute;left:calc(-6*var(--u));top:calc(30*var(--u));margin:0;white-space:pre-line;font:400 calc(144*var(--u))/.86 var(--cd);letter-spacing:-.012em;color:#BC9E66}
+html.ec3 .tbv .tb-fi :is(.cb-no,.cb-ac,.cb-ex){position:absolute;left:calc(752*var(--u));right:0;margin:0}
+html.ec3 .tbv .tb-fi .cb-no{top:calc(46*var(--u))}
+html.ec3 .tbv .tb-fi .cb-ac{top:calc(72*var(--u));font-size:calc(31*var(--u));line-height:1.15;text-wrap:nowrap;white-space:nowrap}
+html.ec3 .tbv .tb-fi .cb-ex{top:calc(124*var(--u));font-size:calc(19.5*var(--u));line-height:1.46}
+html.ec3 .tbv.tb-dep .tb-pa{color:var(--ink);z-index:6}
+html:is(.ec2,.ec3) .tbv .tb-cr{display:none}
+}
+/* ───── ?ec=4, 5, 6 : l'encart de départ, en calque : la peinture se devine au travers, adoucie, sous une feuille laiteuse ───── */
+html:is(.ec4,.ec5,.ec6) .tbv .tb-fi .cb-fe{background:linear-gradient(158deg,rgba(253,244,224,calc(var(--ca) + .07)),rgba(248,236,209,var(--ca)) 42%,rgba(245,231,202,calc(var(--ca) + .03)));
+  -webkit-backdrop-filter:blur(var(--cf)) sepia(.2) contrast(.7) brightness(1.5) saturate(1.1);backdrop-filter:blur(var(--cf)) sepia(.2) contrast(.7) brightness(1.5) saturate(1.1);
+  box-shadow:inset 0 0 0 1px rgba(255,252,244,.34),inset 0 1px 0 rgba(255,253,247,.6),0 calc(3*var(--u)) calc(9*var(--u)) rgba(20,12,4,.16),0 calc(26*var(--u)) calc(48*var(--u)) calc(-22*var(--u)) rgba(20,12,4,.5)}
+html:is(.ec4,.ec5,.ec6) .tbv .tb-fi .cb-fe::before{opacity:.42}
+html:is(.ec4,.ec5,.ec6) .tbv .tb-fi .cb-no{color:var(--ink)}
+/* l'opacité d'un parent éteint le flou du calque : la feuille arrive d'un seul tenant */
+html:is(.ec4,.ec5,.ec6) .tbv .tb-fi.tb-fi.tb-fi{opacity:1;transition:transform .5s,visibility 0s .5s}
+html:is(.ec4,.ec5,.ec6) .tbv .tb-fi.tb-fi.tb-fi.on{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+html:is(.ec4,.ec5,.ec6) .tbv .tb-fi :is(.cb-fe,.cb-tx){opacity:0;transition:opacity .38s}
+html:is(.ec4,.ec5,.ec6) .tbv .tb-fi.on :is(.cb-fe,.cb-tx){opacity:1;transition:opacity .7s}
+html:is(.ec4,.ec5,.ec6) .tbv .tb-fi.on .cb-tx{transition-delay:.15s}
+html.ec4 .tbv{--ca:.4;--cf:2.4px}
+html.ec5 .tbv{--ca:.55;--cf:3px}
+html.ec6 .tbv{--ca:.68;--cf:3px}
+/* ───── ?ec=7, 8 : le calque est peint dans la scène (tableau.js) ; ici, seulement ses lettres, celles de l'encart de départ ───── */
+@media (min-width:761px){
+html:is(.ec7,.ec8) .tbv .tb-fi.tb-fi.tb-fi{left:0;top:0;right:auto;bottom:auto;margin:0;padding:0;transform-origin:0 0;transition:none;opacity:0}
+html:is(.ec7,.ec8) .tbv .tb-fi .cb-fe{display:none}
+html:is(.ec7,.ec8) .tbv .tb-fi .cb-tx{position:absolute}
+html:is(.ec7,.ec8) .tbv .tb-fi .cb-no{color:var(--ink)}
+html.ec7 .tbv .tb-fi h3{font-size:calc(56*var(--u))}
+}
+/* ───── en ligne (ec=8) : on entre au clic ; la croix devient « Ressortir du tableau », au pied ───── */
+html.ec8 .tbv .tb-pa::before{content:"←\00a0\00a0"}
+html.ec8 .tbv .tb-pa::after{content:none}
+html.ec8 .tbv .tb-en{font-size:calc(14*var(--tu));transition:letter-spacing .4s}
+html.ec8 .tbv .tb-en:hover{letter-spacing:.24em}
+@media (min-width:761px){html.ec8 .tbv .cb-x{display:none}}
+@media (max-width:760px){html.tb.ec5 .tbv .tb-pa{display:none}html.tb.ec5 .tbv .tb-en{font-size:11px}}
+@media (max-width:760px){html.tb .nv.nv.nv .vtb.tbv{padding:0!important}}
+@media (max-width:760px){html.tb.ec5 .tbv .tb-en{white-space:nowrap}html.tb.ec5 .tbv .tb-e1{display:none}html.tb.ec5 .tbv .tb-bas{justify-content:flex-end}}
+/* ───── la série : les sept tableaux, par lieu et par date, au pied de la partie ───── */
+html.tb .tbv .tb-sr{position:absolute;z-index:6;left:50%;bottom:calc(20*var(--tu));width:calc(1284*var(--tu));transform:translateX(-50%);display:flex;justify-content:space-between;opacity:0;transition:opacity .9s}
+html.tb .tbv.tb-la .tb-sr{opacity:1;transition:opacity 1s 1.1s}
+html.tb .tbv.tb-dep .tb-sr{opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+html.tb .tbv .tb-sr button{margin:0;padding:calc(9*var(--tu)) 0;background:none;border:0;font:400 calc(21*var(--tu))/1.1 var(--cd);color:#F7EFDD;opacity:.86;cursor:pointer;transition:opacity .3s}
+html.tb .tbv .tb-sr button:hover,html.tb .tbv .tb-sr button[aria-current]{opacity:1}
+html.tb .tbv .tb-sr button[aria-current]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:calc(7*var(--tu))}
+html.tb .tbv:has(.tb-sr) .tb-bas{bottom:calc(76*var(--tu))}
+/* un tableau clair : les lettres passent à l'encre ; un tableau sombre s'éteint un peu au pied, sous les lieux */
+html.tb .tbv.tb-clair :is(.tb-bas,.tb-sr button,.tb-pa,.tb-cr){color:var(--ink)}
+html.tb .tbv:has(.tb-sr) .tb-pin::after{content:"";position:absolute;z-index:3;left:0;right:0;bottom:0;height:calc(132*var(--tu));pointer-events:none;background:linear-gradient(rgba(16,12,8,0),rgba(16,12,8,.4) 45%,rgba(16,12,8,.68));transition:opacity .6s}
+html.tb .tbv.tb-clair .tb-pin::after{background:linear-gradient(rgba(233,222,200,0),rgba(233,222,200,.8) 45%,rgba(233,222,200,.94))!important}
+html.tb .tbv:has(.tb-sr).tb-dep .tb-pin::after{opacity:0}
+html.tb .tbv:has(.tb-sr) .tb-bas{z-index:4}
+html.tb .tbv .tb-anc{position:absolute;left:0;top:0;width:100%;z-index:5;pointer-events:none;transition:opacity 1.4s}
+html.tb .tbv .tb-anc.fin{opacity:0}
+@media (max-width:760px){
+  html.tb .tbv .tb-sr{left:0;right:0;width:auto;transform:none;bottom:10px;padding:0 20px;gap:22px;overflow-x:auto;scrollbar-width:none;justify-content:flex-start}
+  html.tb .tbv .tb-sr button{flex:none;font-size:17px;padding:10px 0}
+  html.tb .tbv:has(.tb-sr) .tb-bas{bottom:62px}
+}

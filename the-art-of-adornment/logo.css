@@ -39,9 +39,20 @@ html.nv-une.lg-c nav.tb.tb.tb:not(.ov) .hd-2 a{padding-left:clamp(6px,1vw,16px)!
 html.lg-on.nv-une body nav.glass-nav.tb.tb.tb.tb.tb.tb:not(.ov),
 html.lg-on.nv-une.fx body.pv-on:not(.mm-open) nav.glass-nav.tb.tb.tb.tb.tb.tb:not(.ov){background-color:rgba(239,229,211,.72)!important;-webkit-backdrop-filter:blur(16px) saturate(1.15);backdrop-filter:blur(16px) saturate(1.15)}
 
-/* ——— barre repliée de la une : sans ligne noire dessous, sans soulignement rouge de la rubrique (22 décembre 2026) ——— */
+/* ——— barre repliée de la une : sans ligne noire dessous (22 décembre 2026) ; le soulignement rouge de la rubrique est gardé (elle l’a redemandé le 22 décembre) ——— */
 html.lg-on.nv-une body nav.glass-nav.tb.tb.tb.tb:not(.ov) .hd-2{border-bottom-color:transparent!important;border-top-color:transparent!important}
-html.lg-on.nv-une body nav.glass-nav.tb.tb.tb.tb:not(.ov) .hd-2 a{border-bottom-color:transparent!important;background-image:none!important}
-html.lg-on.nv-une body nav.glass-nav.tb.tb.tb.tb:not(.ov) .hd-2 a::before,html.lg-on.nv-une body nav.glass-nav.tb.tb.tb.tb:not(.ov) .hd-2 a::after{display:none!important}
 html.lg-on.nv-une body nav.glass-nav.tb.tb.tb.tb:not(.ov)::after{display:none!important}
+}
+
+/* ——— le pli en douceur (22 décembre 2026) : la barre repliée arrive en fondu, le logo et les rubriques un rien après ——— */
+@media (min-width:901px) and (prefers-reduced-motion:no-preference){
+@keyframes lg-voile{from{opacity:.55}to{opacity:1}}
+@keyframes lg-glisse{from{opacity:.3}to{opacity:1}}
+html.lg-entre.nv-une body nav.glass-nav.tb:not(.ov){animation:lg-voile .25s ease-out both}
+html.lg-entre.nv-une body nav.glass-nav.tb:not(.ov) .hd-1>*,html.lg-entre.nv-une body nav.glass-nav.tb:not(.ov) .hd-2{animation:lg-glisse .3s ease-out both}
+}
+/* la barre prend son lin tout de suite (la transition de couleur de lecture.css la laissait sombre une demi-seconde), et les rubriques ne glissent pas de côté */
+@media (min-width:901px){
+html.lg-on.nv-une body nav.glass-nav.tb.tb:not(.ov){transition:none!important}
+html.lg-on.nv-une body nav.glass-nav.tb.tb:not(.ov) .hd-2 a,html.lg-on.nv-une body nav.glass-nav.tb.tb:not(.ov) .hd-1>*{transition:none!important}
 }
