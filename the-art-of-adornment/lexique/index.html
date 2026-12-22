@@ -3,12 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Encyclopédie et lexique des pierres · The Art of Adornment</title>
-<meta name="description" content="Les mots de la parure et les pierres de la parure, de la plus dure à la plus tendre.">
+<title>Encyclopédie de la parure · The Art of Adornment</title>
+<meta name="description" content="Encyclopédie de la parure : les mots du bijou, ses formes, ses matières et ses techniques.">
 <meta name="theme-color" content="#EFE5D3">
 <!-- le lexique des pierres a sa page (22 décembre 2026) : les anciens liens #pierres et #pierre-… y mènent -->
 <script>(function(){function v(){var h=location.hash;if(h==="#pierres"||h.indexOf("#pierre-")===0)location.replace("pierres/"+(h==="#pierres"?"":h));}v();addEventListener("hashchange",v);})();</script>
-<style>html.en-e #pierres{display:none!important}</style>
+<!-- la salle de lecture prend la page dès le premier affichage (?en=a à d et ?en=0 rouvrent les anciens essais) -->
+<script>if(!/[?&]en=[^&e]/i.test(location.search))document.documentElement.classList.add("en","en-e","et");</script>
+<style>html.en-e #pierres{display:none!important}html.et:not(.en-ok) footer{visibility:hidden}</style>
 <style>
   /* The Art of Adornment · Encyclopédie et Lexique des pierres (choix 219 à 243 du 19 décembre 2026).
      Les textes viennent de lexique.json ; ils attendent encore la relecture de Laura-Rachel. */
@@ -85,11 +87,13 @@
 </style>
 <link rel="stylesheet" href="encyclo.css?v=2101">
 <link rel="stylesheet" href="salle.css?v=2103">
+<link rel="stylesheet" href="entete.css?v=2470">
 </head>
 <body>
-<header class="tt w">
-  <a class="rv" href="../">The Art of Adornment</a>
-  <nav class="sv"><a href="#encyclopedie">Encyclopédie</a><a href="pierres/">Lexique des pierres</a><a href="../">La revue</a></nav>
+<header class="et-bar">
+  <nav aria-label="Ouvrages"><a href="#encyclopedie" aria-current="page">Encyclopédie</a><a href="pierres/">Lexique des pierres</a></nav>
+  <a class="et-wm" href="../" aria-label="The Art of Adornment, retour à l’accueil">The Art <i>of</i> Adornment</a>
+  <div class="et-ou"><button type="button" data-a="carnet">Mon carnet <span></span></button><button type="button" data-a="citer">Citer</button><button type="button" data-a="aide">Aide</button></div>
 </header>
 <main class="w">
   <section id="encyclopedie">
@@ -106,7 +110,7 @@
     <div class="sc"><table class="reg" id="reg"></table></div>
     <div id="fiches"></div>
   </section>
-  <footer>The Art of Adornment · Encyclopédie et lexique des pierres. Textes en cours de relecture.</footer>
+  <footer>The Art of Adornment · Encyclopédie de la parure. Textes en cours de relecture.</footer>
 </main>
 <script src="gemme.js?v=1219"></script>
 <script>
@@ -159,6 +163,6 @@
 }
 </script>
 <script src="encyclo.js?v=2102"></script>
-<script src="salle.js?v=2105"></script>
+<script src="salle.js?v=2470"></script>
 </body>
 </html>

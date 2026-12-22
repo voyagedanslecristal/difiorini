@@ -223,7 +223,7 @@
       $('.et-g3').innerHTML = `<p class="et-pg">Notice ${p.i + 1} sur ${P.length}<span>${lp(a)}${lp(b)}</span></p>`;
       $$('.et-ix a').forEach(x => { if (x.dataset.s === p.s) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current'); });
     }
-    { const ix = $('.et-ix'); let t;
+    if (window.matchMedia('(hover:hover)').matches) { const ix = $('.et-ix'); let t;   /* au doigt, pas de survol : la définition bougerait sous le doigt */
       ix.addEventListener('mouseover', e => { const a = e.target.closest('a'); if (!a || !cur) return; clearTimeout(t); const p = by[a.dataset.s]; if (p !== (vu || cur)) t = setTimeout(() => { vu = p === cur ? null : p; montrer(p); }, 90); });
       ix.addEventListener('mouseleave', () => { clearTimeout(t); if (vu) { vu = null; montrer(cur); } }); }
 
