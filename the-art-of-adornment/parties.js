@@ -384,7 +384,7 @@
     CQ.forEach(function (c, i) { var e = c.els[0];
       c.sel = !!e.querySelector(':scope > .n-sel');
       var f = e.querySelector(':scope > .gp-fe'); if (!f) { f = document.createElement('div'); f.className = 'gp-fe'; f.setAttribute('aria-hidden', 'true'); f.innerHTML = '<i class="gp-om"></i>'; e.insertBefore(f, e.firstChild); }
-      c.f = f; f.classList.toggle('gp-sec', !!c.sec); f.classList.toggle('gp-fond', !c.sec && !!CQ[i + 1] && CQ[i + 1].sec); f.classList.toggle('gp-apres', !c.sec && !!CQ[i - 1] && !!CQ[i - 1].sel); /* sous une feuille posée, le bas du grand calque se fond dans la page : pas de changement de couleur */ f.classList.toggle('gp-cl', !!c.sec && e.matches('.tf,.tg-at,.up-pi')); if (c.sec) f.dataset.s = String(CQ.filter(function (x, j) { return x.sec && j <= i; }).length % 2); });
+      c.f = f; f.classList.toggle('gp-sec', !!c.sec); f.classList.toggle('gp-fond', !c.sec && !!CQ[i + 1] && CQ[i + 1].sec); f.classList.toggle('gp-apres', !c.sec && !!CQ[i - 1] && !!CQ[i - 1].sel); /* sous une feuille posée, le bas du grand calque se fond dans la page : pas de changement de couleur */ f.classList.toggle('gp-cl', !!c.sec && (e.matches('.tf,.tg-at,.up-pi') || !!e.querySelector(':scope > .phr'))); if (c.sec) f.dataset.s = String(CQ.filter(function (x, j) { return x.sec && j <= i; }).length % 2); });
     poseCalques();
   }
   function poseCalques() {

@@ -273,14 +273,23 @@
 .nv .sx .sx-a .sj{height:calc(300*var(--u));width:calc(380*var(--u))}
 .nv .sx .sk{margin-top:calc(14*var(--u))}
 .nv .sx .sx-n{font:italic 400 calc(20*var(--u))/1.2 var(--g);margin-top:6px;white-space:nowrap}
-/* d, sur ordinateur : la scène a de l'air autour d'elle et défile avec la page (hauteur : une-plus.js) */
+/* d, sur ordinateur : une bande fine et basse (22 décembre) */
 @media (min-width:901px){
-  .nv .n-sel.sx-plein{box-sizing:border-box;height:var(--sx-h,90vh);padding-top:0!important;padding-bottom:0!important}
-  .nv .sx-plein .up-sel.sx{height:100%;box-sizing:border-box;padding-top:44px;display:flex;flex-direction:column}
-  .nv .sx-plein .sx-s{flex:1 1 auto;height:auto;--u0:var(--u)}
-  .nv .sx-plein .sx-T,.nv .sx-plein .sx-J{--u:calc(var(--u0)*.82);top:calc(50% - 215*var(--u))}
-  .nv .sx-plein .sx-T{margin-top:calc(70*var(--u))}
-  .nv .sx-plein .sx-J{height:calc(400*var(--u))}
+  .nv .n-sel.sx-fin{padding-top:calc(26*var(--u))!important;padding-bottom:calc(10*var(--u))!important}
+  .nv .sx-fin .up-hd{margin-bottom:calc(10*var(--u))}
+  .nv .sx-fin .sx-s{height:calc(196*var(--u) + 60px)}
+  .nv .sx-fin .sx-T{font-size:calc(112*var(--u));gap:calc(170*var(--u));top:calc(40*var(--u))}
+  .nv .sx-fin .sx-J{gap:calc(230*var(--u));align-items:flex-start;padding-top:calc(6*var(--u))}
+  .nv .sx-fin .sx-a .sj{height:calc(184*var(--u));width:calc(236*var(--u))}
+  .nv .sx-fin .sk{margin-top:10px}
+  .nv .sx-fin .sx-n{font-size:17px;margin-top:5px}
+  .nv .sx-fin .sx-J{z-index:auto;will-change:auto}
+  .nv .sx-fin .sx-T{z-index:0}
+  .nv .sx-fin .sx-J .mul{mix-blend-mode:multiply}
+  .nv .sx-fin .sx-J .mul img{filter:brightness(1.06);-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+  /* le mot : discret, en haut à gauche, dans les majuscules beiges des rubriques (Laura-Rachel, 22 décembre) */
+  .nv .sx-fin .up-hd{align-items:baseline;justify-content:space-between;padding-top:calc(11*var(--u));margin-bottom:calc(4*var(--u))}
+  .nv .sx-fin .up-nm{font:400 calc(31*var(--u))/1.1 var(--cd);letter-spacing:.04em;text-transform:uppercase;color:var(--mo)}
 }
 /* e : la loupe */
 .nv .sl .sl-s{position:relative;padding:calc(34*var(--u)) 0 calc(20*var(--u));cursor:none}
