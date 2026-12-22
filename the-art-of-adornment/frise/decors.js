@@ -70,7 +70,7 @@
         for (i = 0; i < N * N; i++) { o.a[i] = d[i * 4 + 3]; o.l[i] = (d[i * 4] * 3 + d[i * 4 + 1] * 6 + d[i * 4 + 2]) / 10; }
       } catch (e) { }
     };
-    im.src = 'd/' + f + '.webp'; return o;
+    im.src = 'd/' + f + '.webp?v=2'; return o;
   }
   function build(S, K) {
     box = document.createElement('div'); box.className = 'zdec6'; S.classList.add('zdc6');
@@ -87,7 +87,7 @@
     });
   }
   function make(q, H) {                                    // la pièce est posée une fois à sa taille d'arrivée, puis seulement déplacée et agrandie
-    var c = q.c, o = IM[c[0]], d = document.createElement('div'), u = 'd/' + c[0] + '.webp', i, im;
+    var c = q.c, o = IM[c[0]], d = document.createElement('div'), u = 'd/' + c[0] + '.webp?v=2', i, im;
     if (c[4]) d.className = 'r';
     q.bw = c[2] * H; q.bh = q.bw * o.h / o.w;
     d.style.width = (q.bw * GR).toFixed(1) + 'px'; d.style.height = (q.bh * GR).toFixed(1) + 'px';
