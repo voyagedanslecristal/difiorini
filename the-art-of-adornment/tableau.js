@@ -2,10 +2,12 @@
    ?tb=1 le tableau entre dans la page : le titre sur le lin, le tableau grandit quand on descend jusqu'à remplir l'écran, puis le défilement mène d'un détail à l'autre.
    ?tb=2 le titre est dans le tableau, VOYAGE derrière les personnages et DANS UN TABLEAU devant eux ; on entre et l'on se déplace au clic (treize étapes).
    ?tb=3 la même ouverture, mais c'est le défilement qui fait avancer : on passe à travers le titre et l'on finit dans le miroir.
+   ?ec= les encarts du voyage (22 décembre 2026) : 1 un feuillet glissé dans le tableau, derrière l'orfèvre, les bijoux ou le miroir (devant.webp dit ce qui passe devant) ;
+   2 une page de papier sur toute la hauteur, le titre à cheval sur la page et la peinture ; 3 une bande de papier au pied du tableau.
    Le relief : cabinet/orfevre/profondeur.webp donne à chaque point sa distance (clair = proche) ; fond.webp et fond-profondeur.webp : ce qu'il y a derrière les figures ; un nuanceur WebGL2 cherche, pour chaque point de l'écran,
    ce que l'on voit depuis l'endroit où l'on se tient. Textes et points de vue : ceux de cabinet-essais.js (window.CT_DATA). Styles : tableau.css. */
 (function () {
-  var m = location.search.match(/[?&]tb=([123])/); if (!m) return; var V = m[1], H = document.documentElement; H.classList.add('tb', 'tb' + V);
+  var m = location.search.match(/[?&]tb=([123])/); if (!m) return; var V = m[1], EC = +((location.search.match(/[?&]ec=([123])/) || [])[1] || 0), H = document.documentElement; H.classList.add('tb', 'tb' + V); if (EC) H.classList.add('ec', 'ec' + EC);
   var PW = 3159, PH = 3671, D = 'cabinet/orfevre/', CREME = '#F7EFDD';
   var ETAPES = ['aureole', 'patenotre', 'corail', 'bagues', 'balance', 'miroir'];                                        /* le voyage au défilement ; au clic, les treize */
   /* distance de chaque détail (0 le mur, 1 le bord du comptoir) : c'est lui qui reste immobile quand on se penche */
@@ -14,9 +16,15 @@
     fr: { a: 'VOYAGE', b: 'DANS UN TABLEAU', l: 'Voyage dans un tableau', e: 'Histoire de l’art et joaillerie', d: 'Bruges, 1449, chez un orfèvre', en: 'Entrer dans le tableau', de: 'Descendez pour entrer', p: 'Précédente', s: 'Suivante', x: 'Ressortir du tableau', z: 'Passer le voyage', n: 'Étape {i} sur {n}', c: 'Petrus Christus, Un orfèvre dans sa boutique, 1449. The Metropolitan Museum of Art, New York.' },
     en: { a: 'VOYAGE', b: 'INTO A PAINTING', l: 'Voyage into a painting', e: 'Art history and jewellery', d: 'Bruges, 1449, at a goldsmith’s', en: 'Enter the painting', de: 'Scroll down to enter', p: 'Previous', s: 'Next', x: 'Leave the painting', z: 'Skip the voyage', n: 'Stop {i} of {n}', c: 'Petrus Christus, A Goldsmith in his Shop, 1449. The Metropolitan Museum of Art, New York.' }
   };
+  /* ec=1 : pour chaque étape, le feuillet [x, y, largeur, hauteur] (unités de la une, depuis le centre en largeur et le haut), sa distance, ce qui passe devant (planche et main, orfèvre, miroir),
+     le corps du titre, ses lignes, la colonne de texte [x, y, largeur] dans le feuillet */
+  var FEU = {
+    aureole: [-753, 150, 900, 850, .6, [0, 1, 0], 236, [56, 494, 540]], patenotre: [-753, 60, 930, 900, .5, [1, 1, 0], 184, [56, 436, 450]],
+    corail: [-753, 672, 1010, 462, .7, [1, 0, 0], 204, [56, 252, 850]], bagues: [-753, 596, 1040, 536, .7, [1, 0, 0], 136, [56, 340, 850]],
+    balance: [-753, 34, 1016, 526, .7, [1, 0, 0], 144, [56, 332, 850]], miroir: [-753, 230, 1290, 680, .7, [0, 0, 1], 310, [56, 350, 700]] };
   var VS = '#version 300 es\nin vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
   var FS = '#version 300 es\nprecision highp float;precision highp int;out vec4 o;\n' +
-    'uniform sampler2D tP,tD,tE,tF,tA,tB,tG,tH;uniform vec2 uV,uC,uA;uniform float uS,uB,uF,uK,uTa,uTb,uE,uG,uLib;uniform vec4 uRa,uRb;\n' +
+    'uniform sampler2D tP,tD,tE,tF,tA,tB,tG,tH,tM,tS;uniform vec4 uRs;uniform vec3 uM,uCt;uniform float uDs,uTs,uTt;uniform vec2 uV,uC,uA;uniform float uS,uB,uF,uK,uTa,uTb,uE,uG,uLib;uniform vec4 uRa,uRb;\n' +
     'const vec2 P=vec2(3159.,3671.);\n' +
     'vec2 pt(vec2 q,float d){float e=d-uF;return uC+(q-uC-uA*e)/(1.+uB*e);}\n' +
     'float pf(vec2 p){return textureLod(tD,clamp(p/P,.001,.999),0.).r;}\n' +
@@ -32,6 +40,12 @@
     'if(w>0.){float e=d;for(int i=0;i<6;i++)e=mix(e,textureLod(tH,clamp(pt(q,e)/P,.001,.999),0.).r,.75);c=mix(c,texture(tG,clamp(pt(q,e)/P,.001,.999)).rgb,w);d=mix(d,e,w);}\n' +
     'vec3 cr=vec3(.969,.937,.867);if(uTa>0.){float dt=.42;float a=ti(tA,pt(q,dt),uRa)*uTa;a*=1.-smoothstep(dt-.02,dt+.03,d);c=mix(c,cr,a);}\n' +
     'if(uTb>0.){float a=ti(tB,pt(q,1.5),uRb)*uTb;c=mix(c,cr,a);}\n' +
+    /* le feuillet : posé à sa distance, il reçoit l'ombre de ce qui passe devant lui et porte la sienne sur la peinture */
+    'if(uTs>0.){vec2 z=pt(q,uDs),u=(z-uRs.xy)/uRs.zw,mp=clamp(p/P,.001,.999);float dv=dot(textureLod(tM,mp,0.).rgb,uM);vec2 g=max(uRs.xy-z,z-uRs.xy-uRs.zw)/uS;float so=max(g.x,g.y-10.);' +
+    'float om=(1.-smoothstep(-6.,34.,so))*.42;c*=1.-om*uTs*(1.-dv);float dd=max(max(g.x,g.y),0.);vec4 f=texture(tS,clamp(u,0.,1.));' +
+    'float b=clamp(.5-max(g.x,g.y),0.,1.);float ob=dot(textureLod(tM,clamp((p+vec2(-16.,-22.)*uS)/P,.001,.999),3.6).rgb,uM);c=mix(c,f.rgb*(1.-.5*ob),b*uTs*(1.-smoothstep(.35,.65,dv)));}\n' +
+    /* la moitié du titre écrite sur la peinture (ec=2) : à l'écran, elle ne bouge pas, mais ce qui passe devant la cache */
+    'if(uTt>0.){vec2 u=(f-uRs.xy)/uRs.zw;float a=(u.x<0.||u.y<0.||u.x>1.||u.y>1.)?0.:texture(tS,u).a;c=mix(c,uCt,a*uTt*(1.-smoothstep(.35,.65,dot(textureLod(tM,clamp(p/P,.001,.999),0.).rgb,uM))));}\n' +
     /* encadré sur la page, le tableau garde son bord net ; plein écran, il n'en a plus */
     'float al=1.;if(uLib>0.){vec2 b=min(q,P-q)/uS;al=clamp(min(b.x,b.y)+.5,0.,1.);}o=vec4(c*al,al);}';
 
@@ -40,13 +54,15 @@
     var defile = V !== '2', lin = V === '1', LI = defile ? ETAPES.map(function (k) { return T.filter(function (t) { return t[0] === k; })[0]; }) : T, N = LI.length;
     function tx(t) { return t[7][L].map(function (s) { s = B.ty(s); return L === 'fr' ? B.nb(s) : s; }); }
     v.className = 'bk vtb tbv'; v.setAttribute('aria-label', u.l);
+    /* un long titre se coupe en deux lignes, près du milieu */
+    function deux(s) { if (s.length < 12) return [s]; var m = s.length / 2, b = -1; for (var i = 0; i < s.length; i++) if (/\s/.test(s[i]) && (b < 0 || Math.abs(i - m) < Math.abs(b - m))) b = i; return b < 0 ? [s] : [s.slice(0, b), s.slice(b + 1)]; }
     function mot(s) { return s.split('').map(function (c) { return c === ' ' ? '<i class="sp"></i>' : '<i>' + c + '</i>'; }).join(''); }
     v.innerHTML = '<div class="tb-pin">' + '<h2 class="tb-ti" aria-label="' + esc(u.l) + '">' + (lin ? '<span class="tb-l1">' + mot(u.a) + '</span><span class="tb-l2">' + mot(u.b) + '</span>' : '') + '</h2>' +
       '<canvas class="tb-cv" role="img" aria-label="' + esc(u.c) + '"></canvas>' +
       (lin ? '<p class="tb-ey">' + esc(u.e) + '</p>' : '') + '<div class="tb-bas"><span class="tb-e1">' + esc(lin ? u.d : u.e) + '</span>' + (defile ? '<span class="tb-de">' + esc(u.de) + '</span>' : '<button type="button" class="tb-en">' + esc(u.en) + '</button>') + '</div>' +
       '<div class="tb-an" aria-hidden="true"><span></span></div>' +
       LI.map(function (t, i) { var x = tx(t), po = POSE[t[0]] || ['gm', .668, .5]; return '<div class="cb-fi tb-fi tb-' + po[0].charAt(0) + ' tb-' + po[0].charAt(1) + '" data-i="' + i + '"' + (defile ? '' : ' role="dialog" aria-label="' + esc(x[0]) + '"') + '><div class="cb-fe"></div>' + (defile ? '' : '<button type="button" class="cb-x" aria-label="' + esc(u.x) + '"></button>') +
-        '<div class="cb-tx"><p class="cb-no">' + esc(u.n.replace('{i}', i + 1).replace('{n}', N)) + '</p><h3>' + esc(x[0]) + '</h3><p class="cb-ac">' + esc(x[1]) + '</p><p class="cb-ex">' + esc(x[2]) + '</p>' + (defile ? '' : '<p class="cb-nv"><button type="button" class="cb-pr">' + esc(u.p) + '</button><button type="button" class="cb-su">' + esc(u.s) + '</button></p>') + '</div></div>'; }).join('') +
+        '<div class="cb-tx"><p class="cb-no">' + esc(u.n.replace('{i}', i + 1).replace('{n}', N)) + '</p><h3>' + (EC === 3 ? deux(x[0]).map(esc).join('<br>') : esc(x[0])) + '</h3><p class="cb-ac">' + esc(x[1]) + '</p><p class="cb-ex">' + esc(x[2]) + '</p>' + (defile ? '' : '<p class="cb-nv"><button type="button" class="cb-pr">' + esc(u.p) + '</button><button type="button" class="cb-su">' + esc(u.s) + '</button></p>') + '</div></div>'; }).join('') +
       (defile ? '<button type="button" class="tb-pa">' + esc(u.z) + '</button>' : '') + '<p class="tb-cr">' + esc(u.c) + '</p></div>';
     if (v.parentElement.classList.contains('nv')) v.parentElement.style.zIndex = '20';
     var pin = q1('.tb-pin', v), cv = q1('.tb-cv', v), fis = $('.tb-fi', v), an = q1('.tb-an', v);
@@ -54,8 +70,8 @@
     function sh(t, s) { var x = g.createShader(t); g.shaderSource(x, s); g.compileShader(x); if (!g.getShaderParameter(x, g.COMPILE_STATUS)) console.error(g.getShaderInfoLog(x)); return x; }
     var pr = g.createProgram(); g.attachShader(pr, sh(g.VERTEX_SHADER, VS)); g.attachShader(pr, sh(g.FRAGMENT_SHADER, FS)); g.linkProgram(pr); g.useProgram(pr);
     g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW); g.enableVertexAttribArray(0); g.bindAttribLocation(pr, 0, 'a'); g.vertexAttribPointer(g.getAttribLocation(pr, 'a'), 2, g.FLOAT, false, 0, 0);
-    var U = {}; 'tP tD tE tF tA tB tG tH uV uC uA uS uB uF uTa uTb uE uG uLib uRa uRb'.split(' ').forEach(function (n) { U[n] = g.getUniformLocation(pr, n); });
-    var tex = {}; 'P D E F A B G H'.split(' ').forEach(function (n, i) { tex[n] = { i: i, t: g.createTexture(), ok: 0 }; g.activeTexture(g.TEXTURE0 + i); g.bindTexture(g.TEXTURE_2D, tex[n].t); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, 1, 1, 0, g.RGBA, g.UNSIGNED_BYTE, new Uint8Array(4)); g.uniform1i(U['t' + n], i); });
+    var U = {}; 'tM tS uRs uM uDs uTs uTt uCt tP tD tE tF tA tB tG tH uV uC uA uS uB uF uTa uTb uE uG uLib uRa uRb'.split(' ').forEach(function (n) { U[n] = g.getUniformLocation(pr, n); });
+    var tex = {}; 'P D E F A B G H M S'.split(' ').forEach(function (n, i) { tex[n] = { i: i, t: g.createTexture(), ok: 0 }; g.activeTexture(g.TEXTURE0 + i); g.bindTexture(g.TEXTURE_2D, tex[n].t); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, 1, 1, 0, g.RGBA, g.UNSIGNED_BYTE, new Uint8Array(4)); g.uniform1i(U['t' + n], i); });
     function pose(n, im) { var t = tex[n]; g.activeTexture(g.TEXTURE0 + t.i); g.bindTexture(g.TEXTURE_2D, t.t); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, im); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE);
       if (n === 'D' || n === 'H') g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR); else { g.generateMipmap(g.TEXTURE_2D); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR_MIPMAP_LINEAR); } t.ok = 1; sale = true; marche(); }
     function charge(n, f, puis) { var i = new Image(); i.onload = function () { (i.decode ? i.decode() : Promise.resolve()).then(function () { pose(n, i); if (puis) puis(); }, function () {}); }; i.src = D + f + '.webp'; }
@@ -69,7 +85,7 @@
     function depart() { return lin ? pageLin() : plein(); }
     function but(i) { var t = LI[i], po = POSE[t[0]] || ['gm', .668, .5], s = (tel ? t[5] * .62 : t[5]) / W, fx = tel ? .5 : po[1], fy = tel ? .27 : po[2];
       if (!tel && W / Hh > 1.55) s = Math.min(PW / W, s * 1.12);
-      var c = borne({ x: t[1] + (.5 - fx) * W * s, y: t[2] + (.5 - fy) * Hh * s, s: s, f: LOIN[t[0]], t: 0, l: 0 }); return c; }
+      if (EC === 3 && !tel) fy -= .13; if (EC === 2 && !tel) fx = Math.max(fx, .7); if (EC === 1 && !tel && t[0] === 'corail') fy = .3; var c = borne({ x: t[1] + (.5 - fx) * W * s, y: t[2] + (.5 - fy) * Hh * s, s: s, f: LOIN[t[0]], t: 0, l: 0 }); return c; }
     function ee(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
     /* d'un point de vue à l'autre : l'échelle varie en proportion, et l'on prend un peu de recul en chemin quand on va loin */
     function entre(a, b, q) { var e = ee(q), d = Math.hypot(a.x - b.x, a.y - b.y) / (W * Math.max(a.s, b.s)), r = Math.sin(Math.PI * e) * Math.min(.34, d * .5) * (a.l || b.l || a.t ? 0 : 1), s = Math.exp(Math.log(a.s) * (1 - e) + Math.log(b.s) * e + r);
@@ -91,12 +107,36 @@
       g.viewport(0, 0, cv.width, cv.height); g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT);
       var s0 = Math.min(PW / W, PH / Hh), z = Math.max(0, Math.log(s0 / c.s) / Math.log(3)), am = tel ? 26 : c.l ? 60 : 84;                          /* z : à quel point on est entré */
       g.uniform2f(U.uV, cv.width, cv.height); g.uniform2f(U.uC, c.x, c.y); g.uniform1f(U.uS, px); g.uniform1f(U.uF, c.f);
-      g.uniform2f(U.uA, pen.x * am * c.s - (c.l ? 0 : (c.x - PW / 2) * .07 * Math.min(1, z * 2)), pen.y * am * .6 * c.s - (c.l ? 0 : (c.y - PH / 2) * .035 * Math.min(1, z * 2))); g.uniform1f(U.uB, Math.min(.24, z * .2));
+      function pose3(c, px, py) { var z = Math.max(0, Math.log(s0 / c.s) / Math.log(3)); return { a: px * am * c.s - (c.l ? 0 : (c.x - PW / 2) * .07 * Math.min(1, z * 2)), b: py * am * .6 * c.s - (c.l ? 0 : (c.y - PH / 2) * .035 * Math.min(1, z * 2)), B: Math.min(.24, z * .2) }; }
+      var A = pose3(c, pen.x, pen.y); g.uniform2f(U.uA, A.a, A.b); g.uniform1f(U.uB, A.B);
+      if (PA) { g.uniform1f(U.uTt, Math.max(0, fe.o - .5) * 2); if (fe.i >= 0) { var j = fe.i, kd = cv.width / W, b2 = PA[j]; g.uniform4f(U.uRs, b2.x * kd, b2.y * kd, b2.w * kd, b2.h * kd); g.uniform3fv(U.uM, b2.m); g.uniform3fv(U.uCt, b2.k); } }
+      if (FE) { g.uniform1f(U.uTs, fe.o > 0 ? 1 : 0); if (fe.o > 0 && fe.i >= 0) { var i = fe.i, k0 = FE[i], r = but(i), R = pose3(r, 0, 0), e = k0.d - r.f, ps = function (x, y) { return [r.x + ((x - W / 2) * r.s - R.a * e) / (1 + R.B * e), r.y + ((y - Hh / 2) * r.s - R.b * e) / (1 + R.B * e)]; };
+        var gl = -Math.pow(1 - Math.min(1, fe.o), fe.v === fe.i ? 3 : 1.4) * (k0.x + k0.w + 60 * unite), p0 = ps(k0.x + gl, k0.y), p1 = ps(k0.x + gl + k0.w, k0.y + k0.h); g.uniform4f(U.uRs, p0[0], p0[1], p1[0] - p0[0], p1[1] - p0[1]); g.uniform1f(U.uDs, k0.d); g.uniform3fv(U.uM, k0.m);
+        /* le texte, dans la page, suit le feuillet au pixel près */
+        var e2 = k0.d - c.f, sx = function (p) { return [(A.a * e2 + (p[0] - c.x) * (1 + A.B * e2)) / c.s + W / 2, (A.b * e2 + (p[1] - c.y) * (1 + A.B * e2)) / c.s + Hh / 2]; }, a0 = sx(p0), a1 = sx(p1);
+        fis[i].style.transform = 'translate(' + a0[0] + 'px,' + a0[1] + 'px) scale(' + (a1[0] - a0[0]) / k0.w + ')'; fis[i].style.opacity = 1; } }
       g.uniform1f(U.uTa, lin ? 0 : c.t * la2); g.uniform1f(U.uTb, lin ? 0 : c.t * la2); g.uniform4fv(U.uRa, RA); g.uniform4fv(U.uRb, RB);
       g.uniform1f(U.uE, tex.E.ok ? Math.min(1, z * 2.4) : 0); g.uniform1f(U.uG, tex.F.ok ? Math.min(1, z * 2.4) : 0); g.uniform1f(U.uLib, c.l);
       g.drawArrays(g.TRIANGLES, 0, 3); v.classList.toggle('tb-ded', !c.l); }
     var la2 = calme ? 1 : 0;
-    function feuille(i) { if (i === visible) return; visible = i; fis.forEach(function (f, j) { f.classList.toggle('on', j === i); }); }
+    /* ───── les feuillets glissés dans le tableau ───── */
+    var FE = null, fe = { i: -1, v: -1, o: 0 };
+    function feuillets() { FE = null; if (EC !== 1 || tel) return; FE = LI.map(function (t, i) { var f = FEU[t[0]], n = unite, w = f[2] * n, h = f[3] * n, d = Math.min(2, dpr * 1.15), c = document.createElement('canvas'), x = c.getContext('2d'); c.width = Math.round(w * d); c.height = Math.round(h * d);
+        x.fillStyle = '#EADFC8'; x.fillRect(0, 0, c.width, c.height); x.fillStyle = papier(x); x.fillRect(0, 0, c.width, c.height);
+        x.fillStyle = '#B99A62'; x.scale(d * n, d * n); x.font = '400 ' + f[6] + 'px "Libre Caslon Display"'; x.textBaseline = 'alphabetic'; if ('letterSpacing' in x) x.letterSpacing = '-' + f[6] * .012 + 'px';
+        deux(tx(t)[0]).forEach(function (l, j) { x.fillText(l, 50, 62 + f[6] * (.74 + j * .86)); });
+        var b = fis[i]; b.style.width = w + 'px'; b.style.height = h + 'px'; var y = q1('.cb-tx', b); y.style.left = f[7][0] * n + 'px'; y.style.top = f[7][1] * n + 'px'; y.style.width = f[7][2] * n + 'px';
+        return { x: W / 2 + f[0] * n, y: f[1] * n * Math.min(1, Hh / (1186 * n)), w: w, h: h, d: f[4], m: f[5], c: c }; }); if (fe.i >= 0) pose('S', FE[fe.i].c); }
+    /* ec=2 : le titre court de la page à la peinture ; la part peinte est dans la scène. Pour chaque étape : hauteur, largeur du titre, corps le plus grand, deux lignes ou une, ce qui passe devant, couleur sur la peinture */
+    var PA = null, CR = [.969, .937, .867], PAG = { aureole: [150, 1290, 236, 1, [0, 1, 0], CR], patenotre: [150, 1290, 236, 1, [0, 0, 0], CR], corail: [486, 800, 236, 1, [0, 0, 0], CR], bagues: [330, 800, 236, 2, [0, 0, 0], CR], balance: [150, 1290, 236, 1, [1, 0, 0], CR], miroir: [230, 1170, 420, 1, [0, 0, 1], CR] };
+    function pages() { PA = null; if (EC !== 2 || tel) return; var n = unite, x0 = W / 2 - 642 * n, bord = x0 + 500 * n, F = '"Libre Caslon Display"'; v.style.setProperty('--bord', 508 * n + 'px'); PA = LI.map(function (t, i) { var c = document.createElement('canvas'), x = c.getContext('2d'), g = PAG[t[0]], l = g[3] > 1 ? deux(tx(t)[0]) : [tx(t)[0]]; x.font = '400 200px ' + F; if ('letterSpacing' in x) x.letterSpacing = '-2.4px';
+        var c0 = Math.min(g[2], g[1] / Math.max.apply(0, l.map(function (s) { return x.measureText(s).width; })) * 200), h = q1('h3', fis[i]), y = g[0] * n, il = l.length > 1 ? .86 : 1; h.innerHTML = l.map(esc).join('<br>'); h.style.fontSize = c0 * n + 'px'; h.style.lineHeight = il; h.style.top = y + 'px';
+        c.width = Math.round((W - bord) * dpr); c.height = Math.round(c0 * (l.length * il + .3) * n * dpr); x = c.getContext('2d'); x.scale(dpr, dpr); x.font = '400 ' + c0 * n + 'px ' + F; if ('letterSpacing' in x) x.letterSpacing = -c0 * n * .012 + 'px'; x.fillStyle = '#fff';
+        var m = x.measureText('L'), bl = c0 * n * il * .5 + (m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2; l.forEach(function (s, j) { x.fillText(s, x0 - 8 * n - bord, bl + j * c0 * n * il); }); return { x: bord, y: y, w: W - bord, h: c0 * (l.length * il + .3) * n, m: g[4], k: g[5], c: c }; }); if (fe.i >= 0) pose('S', PA[fe.i].c); }
+    function papier(x) { var n = 220, c = document.createElement('canvas'), y = c.getContext('2d'), m = y.createImageData(n, n), g = 7; c.width = c.height = n; for (var i = 0; i < n * n; i++) { g = (g * 16807) % 2147483647; var v = g / 2147483647; m.data[4 * i] = 96; m.data[4 * i + 1] = 72; m.data[4 * i + 2] = 40; m.data[4 * i + 3] = v * v * 20; } y.putImageData(m, 0, 0); return x.createPattern(c, 'repeat'); }
+    function glisse(dt) { if (!FE && !PA) return false; if (fe.v !== fe.i) { if (fe.o > 0) { fe.o = Math.max(0, fe.o - dt / .6); return true; } if (fe.i >= 0 && FE) fis[fe.i].style.opacity = 0; fe.i = fe.v; if (fe.i >= 0) pose('S', (FE || PA)[fe.i].c); return true; }
+      if (fe.i >= 0 && fe.o < 1) { fe.o = Math.min(1, fe.o + dt / (calme ? .01 : 1.15)); return true; } return false; }
+    function feuille(i) { fe.v = i; if (i === visible) return; visible = i; fis.forEach(function (f, j) { f.classList.toggle('on', j === i); }); }
 
     /* ───── au défilement : la page donne la position, l'image la rejoint en douceur ───── */
     var ALLER = 1, ARRET = .72, prog = 0, lis = -1;
@@ -114,6 +154,7 @@
       if (la && la2 < 1) { la2 = Math.min(1, la2 + dt / 1.4); bouge = true; }
       if (defile) { var d = prog - lis; if (lis < 0) lis = prog; else if (Math.abs(d) > .0004) { lis += d * (calme ? 1 : 1 - Math.exp(-dt * 6.5)); bouge = true; } var s = scene(lis); cam = s.c; feuille(s.i); v.classList.toggle('tb-dep', lis > .1); }
       else if (vol) { vol.q = Math.min(1, vol.q + dt / vol.d); cam = entre(vol.a, vol.b, vol.q); bouge = true; if (vol.q > .74) feuille(cur); if (vol.q >= 1) vol = null; }
+      if (glisse(dt)) bouge = true;
       /* on se penche avec la souris ; sans elle, le regard flotte */
       var cx = calme ? 0 : -souris.x, cy = calme ? 0 : -souris.y; if (!sur && !calme) { cx = Math.sin(temps / 2.6) * .42; cy = Math.cos(temps / 3.4) * .3; }
       if (Math.abs(cx - pen.x) + Math.abs(cy - pen.y) > .001) { var f = 1 - Math.exp(-dt * 3.2); pen.x += (cx - pen.x) * f; pen.y += (cy - pen.y) * f; bouge = true; }
@@ -139,14 +180,14 @@
     var c2 = false; function charge2() { if (c2) return; c2 = true; charge('E', 'etageres'); charge('F', 'tete'); }
     function geo() { k = v.getBoundingClientRect().width / v.offsetWidth || 1; tel = innerWidth < 760; var h = (innerHeight - haut()) / k; pin.style.height = h + 'px'; pin.style.top = haut() / k + 'px'; W = pin.clientWidth; Hh = h; unite = tel ? W / 700 : W / 1626 * (W / Hh > 1.55 ? .86 : 1); v.style.setProperty('--tu', unite + 'px');
       dpr = Math.min(tel ? 1.6 : 1.5, (devicePixelRatio || 1) * k); if (window.TB_DPR) dpr = window.TB_DPR; cv.width = Math.round(W * dpr); cv.height = Math.round(Hh * dpr);
-      if (defile) v.style.height = Hh + total() * hautDe() + 'px'; if (cur < 0) { cam = depart(); vol = null; } else { cam = but(cur); vol = null; } titres(); lis = -1; sale = true; voir(); }
+      if (defile) v.style.height = Hh + total() * hautDe() + 'px'; if (cur < 0) { cam = depart(); vol = null; } else { cam = but(cur); vol = null; } titres(); feuillets(); pages(); lis = -1; sale = true; voir(); }
     function voir() { var r = v.getBoundingClientRect(), vh = innerHeight; vu = r.bottom > -40 && r.top < vh + 40;
-      if (!p0 && r.top < vh * 2.6) { p0 = true; charge('D', 'profondeur'); charge('G', 'fond'); charge('H', 'fond-profondeur'); charge('P', 'tableau-m', function () { charge('P', 'tableau-g'); }); }
+      if (!p0 && r.top < vh * 2.6) { p0 = true; charge('D', 'profondeur'); charge('G', 'fond'); charge('H', 'fond-profondeur'); if ((EC === 1 || EC === 2) && !tel) charge('M', 'devant'); charge('P', 'tableau-m', function () { charge('P', 'tableau-g'); }); }
       if (r.top < vh * .55 && r.bottom > 0) { if (!la) { la = true; v.classList.add('tb-la'); } if (defile) charge2(); }
       if (defile) lireDefil(); marche(); }
     var p0 = false, tm = 0; addEventListener('scroll', voir, { passive: true }); addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(geo, 80); });
     geo(); (document.fonts && document.fonts.load ? document.fonts.load('400 100px "Libre Caslon Display"') : Promise.resolve()).then(geo);
-    window.TB_ALLER = aller; window.TB_ETAT = function () { return { prog: prog, lis: lis, cam: cam, W: W, Hh: Hh, k: k, vis: visible, total: total() * hautDe() * k, tex: Object.keys(tex).map(function (n) { return tex[n].ok; }).join('') }; };
+    window.TB_ALLER = aller; window.TB_ETAT = function () { return { prog: prog, lis: lis, cam: cam, W: W, Hh: Hh, k: k, vis: visible, o: fe.o, total: total() * hautDe() * k, tex: Object.keys(tex).map(function (n) { return tex[n].ok; }).join('') }; };
     return true;
   }
   window.TB_MONTE = monte;
