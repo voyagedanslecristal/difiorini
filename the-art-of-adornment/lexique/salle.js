@@ -323,11 +323,17 @@
     g.addEventListener('click', e => { const t = e.target.closest('g[data-s]'); if (t) open(by[t.dataset.s]); });
 
     /* ---------- ouvrir une notice ---------- */
+    /* le mot choisi entre dans la partie visible de la liste ; la page, elle, ne bouge pas */
+    function montre(li) {
+      const R = rs.getBoundingClientRect(), L = li.getBoundingClientRect(), bas = Math.min(R.bottom, innerHeight);
+      if (bas - R.top < L.height) return;
+      if (L.top < R.top) rs.scrollTop += L.top - R.top - 8; else if (L.bottom > bas) rs.scrollTop += L.bottom - bas + 8;
+    }
     function open(m, quiet, keepFocus) {
       if (!m) return; cur = m;
       cc.classList.remove('in'); void cc.offsetWidth; cc.innerHTML = notice(m); cc.classList.add('in'); cc.scrollTop = 0;
       viewer(m); graph(m);
-      rs.querySelectorAll('li[data-s]').forEach(li => { const on = li.dataset.s === m.s; li.classList.toggle('on', on); if (on && !quiet) li.scrollIntoView({ block: 'nearest' }); });
+      rs.querySelectorAll('li[data-s]').forEach(li => { const on = li.dataset.s === m.s; li.classList.toggle('on', on); if (on && !quiet) montre(li); });
       sel = Math.max(0, hits.indexOf(m));
       if (!quiet) history.replaceState(null, '', '#mot-' + m.s);
       if (!keepFocus && document.activeElement === inp) inp.blur();

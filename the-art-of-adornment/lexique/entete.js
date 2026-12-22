@@ -23,8 +23,8 @@
 
     /* ---------- la barre de la maison ---------- */
     const bar = el('div', 'et-bar', `
-      <nav aria-label="The Art of Adornment"><a href="../">La revue</a><a href="#encyclopedie" aria-current="page">Encyclopédie</a><a href="pierres/">Lexique des pierres</a><a href="../#atlas">Atlas</a></nav>
-      <a class="et-wm" href="../">The Art of Adornment</a>
+      <nav aria-label="Ouvrages"><a href="#encyclopedie" aria-current="page">Encyclopédie</a><a href="pierres/">Lexique des pierres</a></nav>
+      <a class="et-wm" href="../" aria-label="The Art of Adornment, retour à l’accueil">The Art <i>of</i> Adornment</a>
       <div class="et-ou"><button data-a="carnet">Mon carnet <span></span></button><button data-a="citer">Citer</button><button data-a="aide">Aide</button></div>`);
 
     /* ---------- l’en-tête ---------- */
@@ -86,6 +86,9 @@
     });
 
     /* ---------- la notice change ---------- */
+    /* la première lettre s’aligne au trait près sur la colonne, quel que soit son dessin */
+    const cx = document.createElement('canvas').getContext('2d');
+    const cale = h => { const cs = getComputedStyle(h); cx.font = `100px ${cs.fontFamily}`; h.style.marginLeft = (cx.measureText(h.textContent.trim()[0]).actualBoundingBoxLeft / 100 * parseFloat(cs.fontSize)).toFixed(2) + 'px'; };
     const texte = m => m.t.join(' ').replace(/<[^>]+>/g, '');
     const lig = m => m.im ? [m.im.t, m.im.c, m.im.d].filter(Boolean).join(', ').replace(/, Art /, ', art ') : '';
     const insec = s => esc(s).replace(/(av|apr)\. J\.-C\./g, '<span class="et-in">$&</span>');
@@ -96,7 +99,7 @@
       const max = Math.min(152, innerWidth * .0935); h.classList.remove('deux'); h.style.whiteSpace = 'nowrap'; h.style.width = 'max-content'; h.style.fontSize = '100px';
       let fs = Math.min(max, 99 * W / h.offsetWidth);
       if (/[ -]/.test(m.n) && fs < max * .66) { h.classList.add('deux'); h.style.whiteSpace = 'normal'; h.style.width = ''; fs = max * .66; h.style.fontSize = fs + 'px'; while (h.scrollWidth > h.clientWidth + 1 && fs > 30) h.style.fontSize = (fs -= 2) + 'px'; }
-      h.style.fontSize = fs + 'px'; h.style.width = '';
+      h.style.fontSize = fs + 'px'; h.style.width = ''; cale(h);
     };
     const autorite = m => {
       const [p, n] = vois(m); vedette(m);
@@ -105,7 +108,7 @@
       hd.querySelector('.et-c3').innerHTML = champ('Cote', m.id) + champ('Domaine', esc(m.f)) + champ('Objet', insec(lig(m)))
         + champ('Voir aussi', m.ta.slice(0, 5).map(k => lien(by[k])).join(', ')) + champ('Pierres', esc(m.pi.join(', ')))
         + (m.te.bnf ? champ('BnF, Rameau', `<a class="et-x" href="https://catalogue.bnf.fr/ark:/12148/${m.te.bnf[1]}" target="_blank" rel="noopener">${esc(m.te.bnf[0])}</a>`) : '');
-      rt.textContent = m.n; H.classList.add('et-no'); anime();
+      hd.classList.toggle('pr', !H.classList.contains('et-no')); rt.textContent = m.n; H.classList.add('et-no'); anime();
     };
     let premier = true;
     root.addEventListener('sl-notice', e => {
@@ -129,7 +132,7 @@
     const t = hd.querySelector('.et-t'); let prevu = false;
     const mesure = () => hd.style.setProperty('--k', (parseFloat(getComputedStyle(rt).fontSize) / parseFloat(getComputedStyle(t).fontSize)).toFixed(4));
     const suit = () => { prevu = false; H.classList.toggle('et-bas', hd.getBoundingClientRect().bottom <= 1); };
-    const demande = () => { if (!prevu) { prevu = true; requestAnimationFrame(suit); } }, refait = () => { mesure(); suit(); };
+    const demande = () => { if (!prevu) { prevu = true; requestAnimationFrame(suit); } }, refait = () => { if (V !== 'c') cale(t); mesure(); suit(); };
     addEventListener('scroll', demande, { passive: true }); addEventListener('resize', refait);
     if (document.fonts) document.fonts.ready.then(refait);
     requestAnimationFrame(() => { refait(); H.classList.add('et-la'); });
