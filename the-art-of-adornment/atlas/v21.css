@@ -348,6 +348,8 @@ html[class*=v21-tl] .v21-lb{top:104px}
 html[class*=v21-tl] #host .tg > .mp-era.v19 .ew{height:150px}
 html[class*=v21-tl] #host .tg > .tg-h{margin-top:44px!important}
 html[class*=v21-tl] #host .tg > .mp-ixb{margin-top:34px!important}
+html[class*=v21-tl] #host .tg > .gl-n{transform:translateY(-24px)}
+html[class*=v21-tl] #host .tg > .tg-h{margin-top:10px!important;border-top:1px solid rgba(38,34,30,.16)}
 html[class*=v21-tl] .v21-t{scale:.72}
 html[class*=v21-tl] .v21-t.on,html[class*=v21-tl] .v21-t.hv{scale:2.1}
 }
