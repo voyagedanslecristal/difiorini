@@ -343,27 +343,6 @@ nav.tb .tb-x{display:none}
   .nv.nv .n-rk.up-h .es:nth-child(3) .im{translate:calc(var(--mx,0)*calc(-14*var(--u))) calc(var(--sy,0)*calc(-30*var(--u)) + var(--my,0)*calc(-5*var(--u)))}
   .nv.nv .n-rk.up-h[data-foc="0"] .es:nth-child(1) .im,.nv.nv .n-rk.up-h[data-foc="1"] .es:nth-child(2) .im,.nv.nv .n-rk.up-h[data-foc="2"] .es:nth-child(3) .im{scale:1.07}
 }
-/* La une : deux autres bandes à essayer (?hb=2, ?hb=3) */
-@media (min-width:761px){
-  html.up-hb2 #host .hr-f .hr-l{border-top:0;margin-top:calc(30*var(--ub,1px))}
-  html.up-hb2 #host .hr-f .hr-l a{border-left:0;padding:0 26px 4px 0}
-  html.up-hb2 #host .hr-f .hr-lk{font:400 34px/1 'Libre Caslon Display',serif;letter-spacing:0;text-transform:none;color:#EBD3A6;padding-bottom:12px;border-bottom:1px solid rgba(235,211,166,.55)}
-  html.up-hb2 #host .hr-f .hr-lt{font:italic 400 19px/1.25 'EB Garamond',serif;margin-top:12px;color:rgba(255,255,255,.94)}
-  html.up-hb3 #host .hr-f .hr-l{display:none}
-  html.up-hb3 #host .hr-f .hr-b{bottom:calc(64*var(--ub,1px))!important}
-  html.up-hb3 #host .hr-f .hr-c{bottom:calc(22*var(--ub,1px))!important}
-  html.up-hb3 #host .hr-f .hr-n{bottom:calc(26*var(--ub,1px))!important}
-  #host .up-b4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;padding:26px 0 28px;border-bottom:.5px solid rgba(38,34,30,.4)}
-  #host .up-b4 a{display:flex;align-items:center;gap:16px;padding:0 20px;border-left:.5px solid rgba(38,34,30,.22);color:#26221E;text-decoration:none}
-  #host .up-b4 a:first-child{padding-left:0;border-left:0}
-  #host .up-b4 .b4-i{flex:0 0 74px;height:82px}
-  #host .up-b4 .b4-i img{display:block;width:100%;height:100%;object-fit:contain;transition:scale .7s cubic-bezier(.2,.7,.2,1)}
-  #host .up-b4 a:hover .b4-i img{scale:1.1}
-  #host .up-b4 .b4-x{min-width:0}
-  #host .up-b4 .b4-k{display:block;font:500 8.5px/1 Outfit,sans-serif;letter-spacing:2.2px;text-transform:uppercase;color:#9C7C46}
-  #host .up-b4 .b4-t{display:block;font:400 17.5px/1.2 "Libre Caslon Display",serif;margin-top:8px}
-}
-@media (max-width:760px){#host .up-b4{display:none}}
 /* Rubriques : trois titres plus fins à essayer (?rub=1 gravé, ?rub=2 la ligne, ?rub=3 en marge) */
 @media (min-width:761px){
   .nv.nv .n-rk.up-r1 .mj.mj,.nv.nv .n-rk.up-r1:hover .mj.mj{color:transparent!important;-webkit-text-stroke:.8px var(--mo)}
@@ -379,32 +358,6 @@ nav.tb .tb-x{display:none}
   .nv.nv .n-rk.up-r3 .mj.mj{writing-mode:vertical-rl;rotate:180deg;font:400 calc(40*var(--u))/1 var(--cd);font-size:calc(40*var(--u))!important;top:calc(14*var(--u));bottom:auto;height:auto;width:auto;left:calc((100% - 1284*var(--u))/2 - 62*var(--u));right:auto;justify-content:flex-start;gap:calc(5*var(--u));translate:none}
   .nv.nv .n-rk.up-r3 .n-rb.st .mj.mj{left:calc(-62*var(--u))}
   .nv.nv .n-rk.up-r3 .mj .sp{width:auto;height:calc(8*var(--u))}
-}
-/* La une : trois autres bandes (?hb=4 le sommaire, ?hb=5 la ligne tournante, ?hb=6 le fil sous le tableau) */
-@media (min-width:761px){
-  html.up-hb4 #host .hr-f .hr-b,html.up-hb5 #host .hr-f .hr-b,html.up-hb6 #host .hr-f .hr-b{bottom:calc(74*var(--ub,1px))!important}
-  html.up-hb4 #host .hr-f .hr-c,html.up-hb5 #host .hr-f .hr-c,html.up-hb6 #host .hr-f .hr-c{bottom:calc(26*var(--ub,1px))!important}
-  html.up-hb4 #host .hr-f .hr-n,html.up-hb5 #host .hr-f .hr-n,html.up-hb6 #host .hr-f .hr-n{bottom:calc(30*var(--ub,1px))!important}
-  html.up-hb4 #host .hr-f .hr-l{display:block;position:absolute;right:0;bottom:0;width:300px;margin:0;padding:0;border-top:0}
-  html.up-hb4 #host .hr-f .hr-l a{display:block;padding:11px 0 11px;border-left:0;border-top:1px solid rgba(255,255,255,.34);text-align:right}
-  html.up-hb4 #host .hr-f .hr-l a:last-child{border-bottom:1px solid rgba(255,255,255,.34)}
-  html.up-hb4 #host .hr-f .hr-l a:hover{background:none}
-  html.up-hb4 #host .hr-f .hr-lk{font-size:8.5px}
-  html.up-hb4 #host .hr-f .hr-lt{font:italic 400 17px/1.2 'EB Garamond',serif;margin-top:5px}
-  html.up-hb5 #host .hr-f .hr-l{display:block;position:relative;height:26px;margin-top:22px;padding:0;border-top:0}
-  html.up-hb5 #host .hr-f .hr-l a{position:absolute;left:0;top:0;display:flex;align-items:baseline;gap:16px;padding:0;border:0;white-space:nowrap;opacity:0;translate:0 8px;pointer-events:none;transition:opacity .8s,translate .8s cubic-bezier(.2,.7,.2,1)}
-  html.up-hb5 #host .hr-f .hr-l a.on{opacity:1;translate:none;pointer-events:auto}
-  html.up-hb5 #host .hr-f .hr-l a:hover{background:none}
-  html.up-hb5 #host .hr-f .hr-lk{padding-right:16px;border-right:1px solid rgba(255,255,255,.5)}
-  html.up-hb5 #host .hr-f .hr-lt{font:italic 400 19px/1.2 'EB Garamond',serif;margin:0}
-  html.up-hb5 #host .hr-f .hr-lt::after{content:'  →';font-style:normal;white-space:pre}
-  html.up-hb6 #host .hr-f .hr-l{display:none}
-  #host .up-b4.fin{padding:20px 0 22px}
-  #host .up-b4.fin a{display:block;padding:0 18px}
-  #host .up-b4.fin a:first-child{padding-left:0}
-  #host .up-b4.fin .b4-i{display:none}
-  #host .up-b4.fin .b4-k{font-size:8.5px}
-  #host .up-b4.fin .b4-t{font:italic 400 18px/1.22 'EB Garamond',serif;margin-top:7px}
 }
 /* Le logo (20 décembre 2026, d'après l'image de Laura-Rachel) : « THE ART of » plus grand et détaché au-dessus d'ADORNMENT ;
    le sous-titre en petites capitales, sur deux lignes de part et d'autre d'une grande esperluette. Sur toutes les pages. */
@@ -496,3 +449,60 @@ html.up-mnj nav.tb:not(.tj-une) .tj-bg::after{background:linear-gradient(90deg,r
 html.up-mnj nav.tb:not(.tj-une) .tj-bg img{--mt:linear-gradient(180deg,transparent 0,#000 110px);object-position:var(--px,50%) var(--pb,34%)}
 
 }/* fin du tableau de la rubrique */
+
+/* ===== La bande des quatre essais « comme le menu » (21 décembre 2026) ; la classe up-hbm est posée par une-plus.js dès que la bande existe =====
+   Au repos, la bande garde son filet et ses quatre titres ; les repères du tableau montent au bout du filet, et le bas de la une respire.
+   Au survol d'un titre, le tableau de l'essai sort de l'ombre comme dans le menu des rubriques. */
+@media (min-width:901px){
+  html.up-hbm #host .hr-f .hr-b{bottom:54px!important}
+  html.up-hbm #host .hr-f .hr-c{bottom:19px!important}
+  html.up-hbm #host .hr-f .hr-l{position:relative;border-top:0;grid-template-columns:repeat(4,minmax(0,auto));justify-content:space-between;column-gap:34px}
+  html.up-hbm #host .hr-f .hr-l::before{content:'';position:absolute;left:0;right:176px;top:0;height:1px;background:rgba(255,255,255,.42);transition:right .6s cubic-bezier(.2,.7,.2,1)}
+  html.up-hbm #host .hr-f .hr-n{left:auto!important;right:var(--hrx,36px);bottom:calc(var(--ly,120px) - 13px)!important;transition:opacity .4s ease}
+  html.up-hbm #host .hr-f .hr-l a{transition:opacity .4s ease}
+  html.up-hbm #host .hr-f .hr-lt{text-wrap:balance}
+  /* le tableau de l'essai : même lumière que dans le menu (la figure sort de l'ombre, la lumière part du bijou) */
+  html.up-hbm #host .hr-f .up-eb{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;background:#120D0A;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s .6s}
+  html.up-hbm #host .hr-f.up-es .up-eb{opacity:1;visibility:visible;transition:opacity .42s ease}
+  html.up-hbm #host .hr-f .up-eb img{position:absolute;left:auto;right:0;top:calc(var(--en,244px) - 133px);width:var(--bw,76%);height:calc(100% - var(--en,244px) + 133px);max-width:none;object-fit:cover;object-position:var(--px,50%) var(--py,30%);opacity:0;transition:opacity 1s ease;transform-origin:60% 45%;--mt:linear-gradient(180deg,transparent 0,rgba(0,0,0,.45) 100px,#000 192px);--ml:linear-gradient(90deg,transparent 0,#000 var(--fl,42%));--mr:radial-gradient(circle at var(--jx,60%) var(--jy,45%),#000 var(--tjr),transparent calc(var(--tjr) + 26%));-webkit-mask-image:var(--mr),var(--mt),var(--ml);mask-image:var(--mr),var(--mt),var(--ml);-webkit-mask-composite:source-in;mask-composite:intersect}
+  html.up-hbm #host .hr-f .up-eb img.on{opacity:1;transition:opacity .3s ease}
+  html.up-hbm #host .hr-f.up-es .up-eb img.on{animation:tj-pose 7s cubic-bezier(.16,.6,.2,1) both,tj-jour 2.7s cubic-bezier(.4,.05,.3,1) both}
+  html.up-hbm #host .hr-f .up-eb::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,12,9,0) 52%,rgba(16,12,9,.42) 74%,rgba(16,12,9,.86) 100%)}
+  html.up-hbm #host .hr-f .up-eb img[data-r=diamonds]{--bw:76%;--fl:40%;--px:50%;--py:30%;--jx:47%;--jy:43%}
+  html.up-hbm #host .hr-f .up-eb img[data-r=clients]{--bw:62%;--fl:36%;--px:50%;--py:30%;--jx:53%;--jy:75%}
+  html.up-hbm #host .hr-f .up-eb img[data-r=heritage]{--bw:100%;--fl:0%;--px:70%;--py:30%;--jx:63%;--jy:49%}
+  html.up-hbm #host .hr-f .up-eb img[data-r=maisons]{--bw:80%;--fl:36%;--px:50%;--py:30%;--jx:44%;--jy:76%}
+  html.up-hbm #host .hr-f .up-eb img[data-r=markets]{--bw:45%;--fl:34%;--px:50%;--py:30%;--jx:76%;--jy:62%}
+  html.up-hbm #host .hr-f .up-eb img[data-r=markets],html.up-hbm #host .hr-f .up-eb img[data-r=clients]{--mt:linear-gradient(180deg,transparent 0,rgba(0,0,0,.1) 108px,rgba(0,0,0,.55) 167px,#000 225px)}
+  html.up-hbm #host .hr-f .up-eb[data-r=diamonds]{background:#110C08}
+  html.up-hbm #host .hr-f .up-eb[data-r=clients]{background:#131310}
+  html.up-hbm #host .hr-f .up-eb[data-r=maisons]{background:#14110D}
+  html.up-hbm #host .hr-f .up-eb[data-r=markets]{background:#120C08}
+  /* le texte : la rubrique, le titre et le chapô de l'essai à la place de ceux de la une, sur la même ligne de pied */
+  html.up-hbm #host .hr-f .hr-t{position:relative}
+  html.up-hbm #host .hr-f .hr-t>*{transition:opacity .5s ease .1s}
+  html.up-hbm #host .hr-f.up-es .hr-t>:not(.up-et){opacity:0;transition:opacity .2s ease}
+  html.up-hbm #host .hr-f .hr-t>.up-et{position:absolute;left:0;right:0;bottom:0;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s .25s}
+  html.up-hbm #host .hr-f.up-es .hr-t>.up-et.on{opacity:1;visibility:visible;transition:opacity .2s ease}
+  html.up-hbm #host .hr-f.up-es .up-et.on>*{animation:tj-leve .8s cubic-bezier(.2,.7,.2,1) backwards}
+  html.up-hbm #host .hr-f.up-es .up-et.on>.hr-k{animation-delay:.1s}
+  html.up-hbm #host .hr-f.up-es .up-et.on>.hr-h{animation-delay:.18s}
+  html.up-hbm #host .hr-f.up-es .up-et.on>.hr-s{animation-delay:.28s}
+  /* la bande, les repères et le crédit pendant que l'essai tient la une */
+  html.up-hbm #host .hr-f.up-es .hr-l a:not(.on){opacity:.46}
+  html.up-hbm #host .hr-f.up-es .hr-l::before{right:0}
+  html.up-hbm #host .hr-f.up-es .hr-n{opacity:0;pointer-events:none}
+  html.up-hbm #host .hr-f .hr-c{transition:opacity .4s ease}
+  html.up-hbm #host .hr-f .hr-c.up-ec{opacity:0}
+  html.up-hbm #host .hr-f.up-es .hr-c:not(.up-ec){opacity:0}
+  html.up-hbm #host .hr-f.up-es .hr-c.up-ec{opacity:1;transition:opacity .8s ease .5s}
+  /* l'en-tête : la figure du tableau de la une se retire devant les lettres, les filets se referment */
+  html.up-hbm.ovh nav.tb.ov .tt-fig>i{transition:opacity .6s ease}
+  html.up-hbm.ovh nav.tb.ov.up-es .tt-fig>i{opacity:0!important}
+  html.up-hbm.ovh nav.tb.ov.up-es .tt-fig>.une-fil>b{-webkit-mask:none!important;mask:none!important}
+  html.up-hbm.ovh nav.tb.ov.up-es .tt-fig>.une-fil>b:not(:last-child){display:none!important}
+  html.up-hbm.ovh nav.tb.ov.up-es .tt-fig>.une-fil>b:last-child{animation:none!important;opacity:1!important}
+  html.up-hbm.ovh nav.tb.ov.up-es .hd-2{--f0:0px!important;--f1:0px!important}
+  @media (prefers-reduced-motion:reduce){html.up-hbm #host .hr-f.up-es .up-eb img.on,html.up-hbm #host .hr-f.up-es .up-et.on>*{animation:none}}
+}
+@media (max-width:900px){#host .hr-f .up-eb,#host .hr-f .up-et,#host .hr-f .up-ec{display:none}}
