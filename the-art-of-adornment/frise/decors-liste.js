@@ -2,7 +2,8 @@
    Toiles de fond et pièces : aquarelles et maquettes découpées d'Eugène Cicéri, peintre décorateur de l'Opéra de Paris (1813-1890) ;
    le château de Versailles vu des jardins, par Louis Nicolas de Lespinasse (1779) ; le château en ruine du Moyen Âge, par John Sell Cotman
    (aquarelle, 1823-1842) ; le ciel et les toits de Paris au-dessus du jardin des Tuileries, par Camille Pissarro (huile, 1899).
-   Metropolitan Museum of Art, domaine public ;
+   Metropolitan Museum of Art, domaine public ; la place de la Concorde dans la brume, par Frank Edwin Scott (huile, vers 1920),
+   Smithsonian American Art Museum, domaine public (CC0) ;
    le numéro est celui de l'objet au musée. Les pièces sont celles que Laura-Rachel a retenues le 21 décembre.
    Règles du 22 décembre : chaque pièce ne passe qu'une fois (aucun doublon, aucun miroir d'une même pièce) ; un bord coupé de feuille
    ne se voit jamais ; les pièces restent sur les côtés, le milieu est libre ; tout appartient à son époque. */
@@ -39,4 +40,7 @@
     { f: 'f-387326', a: 2.0117, vh: .7405, w: 1.1, cx: 0, fl: 0, ft: 0, fb: .07, v: .06, vb: .5, ciel: [226, 221, 208], brume: [234, 233, 221], sol: [[216, 215, 188], [174, 174, 132]] },   // les Lumières : le lac du parc (Cicéri, 387326)
     { f: 'f-437314', a: 2.5267, vh: .9085, w: 1.2, cx: -.09, fl: 0, ft: .3, fb: .04, v: .18, vb: .45, ciel: [214, 216, 211], brume: [232, 229, 220], sol: [[222, 214, 198], [200, 187, 162]] }     // le XIXe siècle : le ciel et les toits de Paris au-dessus des Tuileries (Pissarro, 437314)
   ];
+  // l'Art déco : la place de la Concorde dans la brume, la rue Royale dans l'axe, vers 1920 (Frank Edwin Scott, Smithsonian American Art Museum 1952.13.124)
+  // essai pas encore montré : la toile n'entre en scène qu'avec ?ad=1 dans l'adresse
+  if (/[?&]ad=1/.test(location.search)) window.__FONDS[7] = { f: 'f-s1952-13-124', a: 2.0072, vh: .8641, w: 1.0521, cx: 0, fl: 0, ft: .5, fb: .07, v: .08, vb: .45, ciel: [224, 224, 214], brume: [236, 232, 221], sol: [[226, 216, 198], [204, 189, 164]] };
 })();
