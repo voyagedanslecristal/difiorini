@@ -13,7 +13,7 @@
   if (V.ep === '6' || V.ep === '7') H.classList.add('v21-ep4');                /* quatrième tour : mêmes bases que le 4, bijoux beaucoup plus grands */
   function root() { var h = document.querySelector('#host .tg-h'); return h && h.shadowRoot; }
   /* 22 décembre : en-tête léger (?tl=) ; le nom du lieu, dans la fiche, descend de 73 à 54 px */
-  if (V.tl) { var itl = setInterval(function () { var r = root(); if (!r) return; clearInterval(itl); var st = document.createElement('style'); st.textContent = '#nc .nn{font-size:54px!important;margin-top:12px!important}'; r.appendChild(st); }, 300); }
+  if (V.tl) { var itl = setInterval(function () { var r = root(); if (!r) return; clearInterval(itl); var st = document.createElement('style'); st.textContent = '#nc .nn{font-size:54px!important;margin-top:12px!important}' + (window.innerWidth < 760 ? '#stage{height:' + (window.V21PH || 580) + 'px!important}#nc .nn{font-size:44px!important}#card{margin-top:26px!important}' : '');   /* téléphone, 22 décembre : « plus aéré, c'est fouillis » : de l'air autour du globe */ r.appendChild(st); }, 300); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   /* ——— la frise du temps ——— */
