@@ -10,11 +10,11 @@
    Au clic sur un objet, sa fiche : une feuille de calque se pose sur le cabinet, l'objet y vole en grand, avec son explication.
    Styles : cabinet.css. Images : cabinet/ (détourages, <clef>-s.webp pour le cabinet, <clef>-l.webp pour la fiche). */
 (function () {
-  var m = location.search.match(/[?&]cb=([0-9a-z])/); if (m && m[1] === '0') return;   /* sans paramètre : la version choisie, c */
-  var V = m ? m[1] : 'c', H = document.documentElement, D = 'cabinet/';
-  var REU = /[abc]/.test(V);                                                              /* les trois réunis : voir cabinet-essais.js */
+  var m = location.search.match(/[?&]cb=([0-9a-z])/); if (m && m[1] === '0') return;   /* sans paramètre : la version choisie, v */
+  var V = m ? m[1] : 'v', H = document.documentElement, D = 'cabinet/';
+  var REU = /[abcv]/.test(V);                                                              /* les trois réunis : voir cabinet-essais.js */
   H.classList.add('cb', 'cb' + V); if (REU) H.classList.add('cb6', 'cbr'); if (REU || V === '4') H.classList.add('cbt4');
-  var VUES = { '1': ['1'], '2': ['2'], '3': ['2', '1'], b: ['2', '1'], c: ['2', '1'] }[V];                             /* les vues montées ; la première est celle qu'on voit d'abord */
+  var VUES = { '1': ['1'], '2': ['2'], '3': ['2', '1'], b: ['2', '1'], c: ['2', '1'], v: ['2', '1'] }[V];                             /* les vues montées ; la première est celle qu'on voit d'abord */
   function q1(s, r) { return (r || document).querySelector(s); }
   function $(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -78,9 +78,9 @@
       en: ['The tiger claws', 'The tiger\'s courage, set in gold.', 'In India, tiger claws mounted in gold were believed to give the wearer the animal\'s strength and to keep danger away. Here they alternate with rubies, emeralds and diamonds. Trade in such claws is now banned.', 'India, ca. 19th century · Gold, rubies, emeralds, diamonds, spinels, tiger claws · L. 39.1 cm'] }]
   ];
   var UI = {
-    fr: { t: 'Cabinet', l: 'Cabinet de curiosités', i0: 'Dix-sept curiosités', i1: 'Cliquez sur l\'une d\'elles pour savoir ce que c\'est.', n: 'Curiosité {i} sur {n}', p: 'Précédente', s: 'Suivante', x: 'Fermer', ph: 'Photographie (détourée) : ', b1: 'Tout voir les dix-sept curiosités', b2: 'Revenir au cabinet',
+    fr: { t: 'Cabinet', l: 'Cabinet de curiosités', i0: 'Dix-sept curiosités', i1: 'Cliquez sur l\'une d\'elles pour savoir ce que c\'est.', n: 'Curiosité {i} sur {n}', p: 'Précédente', s: 'Suivante', x: 'Fermer', ph: 'Photographie (détourée) : ', b1: 'Tout voir', b2: 'Revenir à l\'armoire',
       c1: 'Étagère à porcelaines dessinée par Thomas Chippendale en 1753. ' + MET + '.', c2: 'Cabinet de Melchior Baumgartner, Augsbourg, vers 1655–1659. ' + MET + '.' },
-    en: { t: 'Cabinet', l: 'Cabinet of curiosities', i0: 'Seventeen curiosities', i1: 'Click one of them to learn what it is.', n: 'Curiosity {i} of {n}', p: 'Previous', s: 'Next', x: 'Close', ph: 'Photograph (cut out): ', b1: 'See all seventeen curiosities', b2: 'Back to the cabinet',
+    en: { t: 'Cabinet', l: 'Cabinet of curiosities', i0: 'Seventeen curiosities', i1: 'Click one of them to learn what it is.', n: 'Curiosity {i} of {n}', p: 'Previous', s: 'Next', x: 'Close', ph: 'Photograph (cut out): ', b1: 'See everything', b2: 'Back to the cabinet',
       c1: 'China shelf drawn by Thomas Chippendale in 1753. ' + MET + '.', c2: 'Cabinet by Melchior Baumgartner, Augsburg, ca. 1655–59. ' + MET + '.' }
   };
   var IX = {}; O.forEach(function (o, i) { IX[o[0]] = i; });
@@ -124,6 +124,7 @@
       /* la feuille se place au milieu de ce qu'on voit du bloc */
       var a = v.getBoundingClientRect(), k2 = kz(), vh = innerHeight, hF = fi.offsetHeight, mid = ((Math.max(a.top, 0) + Math.min(a.bottom, vh)) / 2 - a.top) / k2, top = Math.max(8, Math.min(v.offsetHeight - hF - 8, mid - hF / 2 + 18));
       fi.style.top = top + 'px';
+      var haut = a.top + top * k2 - 60; if (haut < 0) scrollBy({ top: haut, behavior: 'smooth' });   /* petit écran : le haut de la feuille ne reste pas sous la barre */
       var src = B.source(k), c = cible(i); vol.hidden = false; vol.src = D + O[i][0] + '-s.webp'; poser(c); vol.classList.add('cb-sans');
       if (src) { var s = rel(src); vol.style.transform = 'translate(' + (s.x - c.x) + 'px,' + (s.y - c.y) + 'px) scale(' + (s.w / c.w) + ')'; } else vol.style.transform = 'scale(.9)';
       cacher(k, true); void vol.offsetWidth; vol.classList.remove('cb-sans');
@@ -201,7 +202,7 @@
     sc.addEventListener('mouseenter', function () { pause = true; }); sc.addEventListener('mouseleave', function () { pause = false; });
     suivant(); suivant(); tic();
     window.CB_MONTRER = montrer; window.CB_PAUSE = function (b) { pause = !!b; };
-    return { el: el, sc: sc, tiroir: tiroir, tenir: function (b) { actif = !b; if (!b) tic(); }, source: function (k) { return q1('.cb-co .cb-cu[data-k="' + k + '"] img', sc); },
+    return { el: el, sc: sc, tiroir: tiroir, montrer: montrer, tenir: function (b) { actif = !b; if (!b) tic(); }, source: function (k) { return q1('.cb-co .cb-cu[data-k="' + k + '"] img', sc); },
       /* le cabinet revient de la coulisse, puis les deux curiosités et le cartel reparaissent */
       entrer: function () { actif = true; pause = false; el.classList.remove('cb-loin'); clearTimeout(tv); tv = setTimeout(function () { el.classList.remove('cb-vide'); }, 950); tic(); },
       sortir: function () { actif = false; clearTimeout(tv); el.classList.add('cb-loin', 'cb-vide'); } };
@@ -233,7 +234,7 @@
         /* le bloc prend sa nouvelle hauteur (pour revenir au cabinet, une fois les objets partis) et reste entier à l'écran quand il grandit */
         setTimeout(function () {
           wr.classList.add('cb-h'); wr.style.height = h1 + 'px';
-          var r = v.getBoundingClientRect(), k = B.kz(), bas = r.bottom + (h1 - h0) * k, lim = innerHeight - 8, d = 0;
+          var r = (B.tete || v).getBoundingClientRect(), k = B.kz(), bas = v.getBoundingClientRect().bottom + (h1 - h0) * k, lim = innerHeight - 8, d = 0;
           if (bas > lim) d = Math.min(bas - lim, r.top - 56); else if (r.top < 56 && bas < lim) d = Math.max(r.top - 56, bas - lim);
           if (Math.abs(d) > 4) scrollBy({ top: d, behavior: 'smooth' });
         }, n === cab ? 560 : 0);
@@ -245,7 +246,7 @@
       /* les images de l'étagère sont prêtes avant qu'on les demande */
       function avance() { if (pre) return; var r = cab.sc.getBoundingClientRect(); if (r.top < innerHeight * 1.2 && r.bottom > 0) { pre = true; removeEventListener('scroll', avance); [D + 'etagere.webp'].concat(O.map(function (o) { return D + o[0] + '-s.webp'; })).forEach(function (s) { new Image().src = s; }); } }
       addEventListener('scroll', avance, { passive: true }); avance();
-      window.CB_TOUT = function (b) { basculer(b ? eta : cab); }; B.cab = cab; B.eta = eta;
+      window.CB_TOUT = function (b) { basculer(b ? eta : cab); }; B.cab = cab; B.eta = eta; B.dessin = function () { return vue === eta; };
     }
     if (REU) window.CB_ESSAIS(B);
     dispatchEvent(new Event('resize'));

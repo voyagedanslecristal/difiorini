@@ -7,7 +7,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Di Fiorini — Laura-Rachel Dubos di Fiorini</title>
   <meta name="description" content="Creative & Strategic Director · Art & Jewellery Historian · Writer & Art Critic. Selected works for De Beers, Cartier, and Chopard." />
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Playfair+Display:wght@400&family=Outfit:wght@200;300;400;500&family=Cormorant+Garamond:ital,wght@1,300&display=swap" rel="stylesheet" />
+  <!-- polices et bibliothèques servies par le site lui-même : la page ne dépend plus de serveurs tiers pour s'afficher -->
+  <link rel="preload" href="/lib/fonts/eb-garamond-r-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link id="app-pre" rel="preload" as="script" href="/app/12f33235.js">
+  <style>
+@font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'EB Garamond'; font-style: italic; font-weight: 400; font-display: swap; src: url(/lib/fonts/eb-garamond-i-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'EB Garamond'; font-style: italic; font-weight: 400; font-display: swap; src: url(/lib/fonts/eb-garamond-i-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'EB Garamond'; font-style: italic; font-weight: 500; font-display: swap; src: url(/lib/fonts/eb-garamond-i-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'EB Garamond'; font-style: italic; font-weight: 500; font-display: swap; src: url(/lib/fonts/eb-garamond-i-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'EB Garamond'; font-style: normal; font-weight: 400; font-display: swap; src: url(/lib/fonts/eb-garamond-r-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'EB Garamond'; font-style: normal; font-weight: 400; font-display: swap; src: url(/lib/fonts/eb-garamond-r-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'EB Garamond'; font-style: normal; font-weight: 500; font-display: swap; src: url(/lib/fonts/eb-garamond-r-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'EB Garamond'; font-style: normal; font-weight: 500; font-display: swap; src: url(/lib/fonts/eb-garamond-r-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Outfit'; font-style: normal; font-weight: 200; font-display: swap; src: url(/lib/fonts/outfit-r-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Outfit'; font-style: normal; font-weight: 200; font-display: swap; src: url(/lib/fonts/outfit-r-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Outfit'; font-style: normal; font-weight: 300; font-display: swap; src: url(/lib/fonts/outfit-r-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Outfit'; font-style: normal; font-weight: 300; font-display: swap; src: url(/lib/fonts/outfit-r-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Outfit'; font-style: normal; font-weight: 400; font-display: swap; src: url(/lib/fonts/outfit-r-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Outfit'; font-style: normal; font-weight: 400; font-display: swap; src: url(/lib/fonts/outfit-r-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Outfit'; font-style: normal; font-weight: 500; font-display: swap; src: url(/lib/fonts/outfit-r-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Outfit'; font-style: normal; font-weight: 500; font-display: swap; src: url(/lib/fonts/outfit-r-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 400; font-display: swap; src: url(/lib/fonts/playfair-display-r-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 400; font-display: swap; src: url(/lib/fonts/playfair-display-r-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  </style>
   <style>
   </style>
   <style>
@@ -653,12 +677,16 @@ body.paper .nav-stars i{background:#e2cc9c}
 </head>
 <body>
   <div id="cur"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14"><polygon id="cp" points="7,1.5 12.5,7 7,12.5 1.5,7" fill="none" stroke="#0d1f44" stroke-width="1.2" stroke-linejoin="miter" stroke-miterlimit="50"/></svg></div>
-  <div id="root"></div>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <div id="root"><div style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#EEE8DC;font:italic 400 44px/1 'EB Garamond',Georgia,serif">Di Fiorini</div></div>
+  <script src="/lib/react.production.min.js"></script>
+  <script src="/lib/react-dom.production.min.js"></script>
+  <script>
+  /* three.js (livres en 3D) et pdf.js ne se chargent qu'au moment où une page en a besoin */
+  window.needLib=function(g,cb){if(window[g])return cb();var Q=needLib.q=needLib.q||{};if(Q[g]){Q[g].push(cb);return}Q[g]=[cb];var s=document.createElement('script');s.src=g==='THREE'?'/lib/three.min.js':'/lib/pdf.min.js';var f=function(){var q=Q[g];delete Q[g];q.forEach(function(c){c()})};s.onload=f;s.onerror=f;document.head.appendChild(s)};
+  /* le code du site, déjà traduit (app/<empreinte>.js, voir lib/compiler.js) ; à défaut, traduit ici par Babel */
+  document.addEventListener('DOMContentLoaded',function(){var t=document.querySelector('script[type="text/babel"]').textContent,h=2166136261,i;for(i=0;i<t.length;i++)h=Math.imul(h^t.charCodeAt(i),16777619)>>>0;h=('0000000'+h.toString(16)).slice(-8);
+    var s=document.createElement('script');s.src='/app/'+h+'.js';s.onerror=function(){var b=document.createElement('script');b.src='/lib/babel.min.js';b.onload=function(){Babel.transformScriptTags()};document.head.appendChild(b)};document.head.appendChild(s)});
+  </script>
   <script>
 /* Livre relié en vraie 3D (three.js r128). makeBook(container, {cover, pages:[...]}) */
 function makeBook(el, opt) {
@@ -706,7 +734,7 @@ function makeBook(el, opt) {
   function load(src, onImg) {
     let e = cache[src];
     if (!e) { e = cache[src] = { img: null, cbs: [] };
-      e.tex = tl.load(src, tx => { e.img = tx.image;
+      e.tex = tl.load(/^(\w+:|\/)/.test(src) ? src : '/' + src, tx => { e.img = tx.image;
         if (TS < 1 && e.img.width > 700) { const c = document.createElement('canvas'); c.width = Math.round(e.img.width * TS); c.height = Math.round(e.img.height * TS); c.getContext('2d').drawImage(e.img, 0, 0, c.width, c.height); tx.image = c; tx.needsUpdate = true; }
         dirty = true; e.cbs.forEach(f => f(e)); e.cbs.length = 0; });
       e.tex.encoding = T.sRGBEncoding; e.tex.minFilter = T.LinearMipmapLinearFilter; e.tex.anisotropy = aniso; }
@@ -2708,7 +2736,7 @@ function Profile() {
 function Book3D({ cover, coverRelief, coverFoil, coverBump, pages, ratio, cloth, edge, gildOnly, foilMasks, group, inside, insideBack, foil }) {
   const tr = useT();
   const ref = React.useRef(null);
-  useEffect(() => { if (!window.THREE || !ref.current) return; const b = makeBook(ref.current, { cover, coverRelief, coverFoil, coverBump, pages, ratio, cloth, edge, gildOnly, foilMasks, group, inside, insideBack, foil, labels: { close: tr("Close"), prev: tr("Previous page"), next: tr("Next page") } }); return () => b.dispose(); }, []);
+  useEffect(() => { let b = null, off = false; needLib('THREE', () => { if (off || !window.THREE || !ref.current) return; b = makeBook(ref.current, { cover, coverRelief, coverFoil, coverBump, pages, ratio, cloth, edge, gildOnly, foilMasks, group, inside, insideBack, foil, labels: { close: tr("Close"), prev: tr("Previous page"), next: tr("Next page") } }); }); return () => { off = true; if (b) b.dispose(); }; }, []);
   return <div className="b3d" ref={ref} role="button" aria-label={tr("Open the book")} />;
 }
 
@@ -2723,10 +2751,12 @@ function PdfViewer({ url }) {
   const docRef = React.useRef(null);
   useEffect(() => {
     let cancelled = false;
+    needLib('pdfjsLib', () => {
+    if (cancelled) return;
     const lib = window.pdfjsLib;
     if (!lib) { setFailed(true); return; }
-    lib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-    lib.getDocument(url).promise.then(async doc => {
+    lib.GlobalWorkerOptions.workerSrc = '/lib/pdf.worker.min.js';
+    lib.getDocument(new URL(url, location.origin + '/').href).promise.then(async doc => {
       if (cancelled) return;
       docRef.current = doc;
       const first = await doc.getPage(1);
@@ -2745,6 +2775,7 @@ function PdfViewer({ url }) {
       const w = Math.min((box ? box.clientWidth : 900) - 96, KEEP_SPREADS.indexOf(url) >= 0 ? 1180 : 760);
       setPages({ views, w });
     }).catch(() => setFailed(true));
+    });
     return () => { cancelled = true; if (docRef.current) docRef.current.destroy(); };
   }, [url]);
   useEffect(() => {
@@ -2786,12 +2817,15 @@ function BookReader({ dir, n, ar }) {
   const ref = React.useRef(null), api = React.useRef(null);
   const [st, setSt] = useState({ hc: 0, hn: 0, n: 1 });
   useEffect(() => {
-    if (!window.THREE || !ref.current) return;
+    let b = null, id = 0, off = false;
+    needLib('THREE', () => {
+    if (off || !window.THREE || !ref.current) return;
     const src = i => dir + String(i).padStart(2, '0') + '.jpg';
-    const b = makeBook(ref.current, { reader: true, foil: false, ratio: 1 / ar, cover: src(0), inside: src(1), insideBack: src(n - 2), pages: Array.from({ length: n - 4 }, (_, i) => src(i + 2)) });
+    b = makeBook(ref.current, { reader: true, foil: false, ratio: 1 / ar, cover: src(0), inside: src(1), insideBack: src(n - 2), pages: Array.from({ length: n - 4 }, (_, i) => src(i + 2)) });
     api.current = b;
-    const id = setInterval(() => { const i = b.info(); setSt(s => s.hc === i.hc && s.hn === i.hn ? s : { hc: i.hc, hn: i.hn, n: i.n }); }, 200);
-    return () => { clearInterval(id); b.dispose(); };
+    id = setInterval(() => { const i = b.info(); setSt(s => s.hc === i.hc && s.hn === i.hn ? s : { hc: i.hc, hn: i.hn, n: i.n }); }, 200);
+    });
+    return () => { off = true; clearInterval(id); if (b) b.dispose(); };
   }, []);
   const turn = d => { if (api.current) api.current.turn(d); };
   const bt = on => ({ background: 'none', border: 'none', cursor: on ? 'pointer' : 'default', opacity: on ? 1 : .3, color: 'inherit', font: 'inherit', letterSpacing: 'inherit' });
@@ -3210,7 +3244,10 @@ function ResearchLibrary() {
     const els = Array.from(document.querySelectorAll("nav button, nav span, nav a")); els.forEach(el => { el.style.color = "rgb(210,200,180)"; });
     return () => { ro.disconnect(); window.removeEventListener("resize", f); document.body.style.overflow = ov; document.body.classList.remove("paper"); st.remove(); els.forEach(el => { el.style.color = ""; }); };
   }, []);
-  return <iframe title="Research" src={"/bibliotheque/" + location.search} style={{ position: "fixed", left: 0, right: 0, bottom: 0, top, width: "100%", height: "calc(100% - " + top + "px)", border: 0, background: "#EBE4D7", zIndex: 5 }} />;
+  const box = { position: "fixed", left: 0, right: 0, bottom: 0, top, width: "100%", height: "calc(100% - " + top + "px)", border: 0, zIndex: 5 };
+  /* le titre se lit tout de suite, sous le cadre transparent, pendant que la bibliothèque se charge */
+  return <><div aria-hidden="true" style={{ ...box, background: "#EBE4D7", display: "flex", alignItems: "center", justifyContent: "center", textAlign: "center", padding: "0 24px", boxSizing: "border-box", font: "400 clamp(30px,5vw,54px)/1.1 'EB Garamond',Georgia,serif", color: "#2C2622" }}><span>Bibliothèque <i>de</i> recherche</span></div>
+    <iframe title="Research" src={"/bibliotheque/" + location.search} style={{ ...box, background: "transparent" }} /></>;
 }
 
 function WritingResearch({ onPdf }) {

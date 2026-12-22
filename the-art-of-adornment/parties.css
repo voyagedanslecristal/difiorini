@@ -189,17 +189,28 @@ html.gp-cq9 .gp-fe.gp-sec[data-s="1"]{--gp-s:-1}
 
 /* ───────── 21 décembre, après la mise en ligne : des calques plus fins, sans bord blanc ; la frise et le globe gardent une teinte claire ───────── */
 /* les grandes parties : plus de liseré blanc, un simple filet très fin et une ombre courte */
-html.gp-cq7 .gp-fe:not(.gp-sec){background:rgba(240,232,216,calc(.5 + .42*var(--gp-a,0)));box-shadow:inset 0 1px 0 rgba(96,72,38,.13)}
+html.gp-cq7 .gp-fe:not(.gp-sec){background:rgba(240,232,216,calc(.5 + .42*var(--gp-a,0)));box-shadow:none}
 html.gp-cq7 .gp-fe:not(.gp-sec)::before{opacity:.32}
 html.gp-cq7 .gp-om{height:calc(6px + (1 - var(--gp-a,0))*46px);
-  background:linear-gradient(to bottom,rgba(70,46,16,0),rgba(70,46,16,calc(.02 + var(--gp-a,0)*.025)) 60%,rgba(70,46,16,calc(.04 + var(--gp-a,0)*.05)))}
+  background:linear-gradient(to bottom,rgba(70,46,16,0),rgba(70,46,16,calc(.008 + var(--gp-a,0)*.01)) 60%,rgba(70,46,16,calc(.02 + var(--gp-a,0)*.022)))}
 /* les feuilles posées : plus de liseré clair, un bord fin, une ombre plus légère */
 html.gp-cq7 .gp-fe.gp-sec{border-radius:1px;
-  box-shadow:inset 0 0 0 1px rgba(96,72,38,.1),
-    0 calc(4px + (1 - var(--gp-a,1))*30px) calc(14px + (1 - var(--gp-a,1))*60px) calc(-8px + (1 - var(--gp-a,1))*6px) rgba(70,46,16,calc(.22 - (1 - var(--gp-a,1))*.1))}
+  box-shadow:0 calc(4px + (1 - var(--gp-a,1))*30px) calc(14px + (1 - var(--gp-a,1))*60px) calc(-8px + (1 - var(--gp-a,1))*6px) rgba(70,46,16,calc(.22 - (1 - var(--gp-a,1))*.1))}
 html.gp-cq7 .gp-fe.gp-sec::before{opacity:.7}
 html.gp-cq7 .gp-fe.gp-sec::after{background-image:linear-gradient(112deg,rgba(255,250,236,0) 42%,rgba(255,250,236,.22) 50%,rgba(255,250,236,0) 58%)}
 /* la frise et le globe : une feuille claire, à peine plus lumineuse que le Lin, pour ne rien ôter à ce qu'on y regarde */
 html.gp-cq7 .gp-fe.gp-sec.gp-cl{background:linear-gradient(178deg,rgba(244,237,223,.9),rgba(241,233,217,.9))}
 html.gp-cq7 .gp-fe.gp-sec.gp-cl::before{opacity:.28}
 
+
+/* 22 décembre : là où un grand calque finit sur la page nue, son bord bas se fond au lieu de couper la couleur */
+html.gp-cq7 .gp-fe.gp-fond{-webkit-mask-image:linear-gradient(to top,transparent,#000 260px);mask-image:linear-gradient(to top,transparent,#000 260px)}
+/* un grand calque suivi d'un autre se prolonge sous lui et s'y fond */
+html.gp-cq7 .gp-fe.gp-avant{-webkit-mask-image:linear-gradient(to top,transparent,#000 260px);mask-image:linear-gradient(to top,transparent,#000 260px)}
+/* la feuille qui suit la Sélection commence juste sous ses légendes, sans les voiler */
+html.gpl .gp-fe.gp-apres{top:-12px}
+/* 22 décembre (Laura-Rachel) : aucune bordure au bord des calques ; seule une ombre douce, posée juste au-dessus de la feuille */
+html.gpl .gp-cq > .gp-om{left:50%;right:auto;width:400vw;margin-left:-200vw;top:-70px;bottom:auto;translate:0 -100%;z-index:-1;pointer-events:none}
+html.gpl .gp-cq > .gp-om.gp-apres{top:-12px}
+/* sur téléphone, le grand calque voile un peu plus : le titre qui passe sur un texte reste facile à lire */
+@media (max-width:760px){html.gp-cq7 .gp-fe:not(.gp-sec){background:rgba(240,232,216,calc(.66 + .3*var(--gp-a,0)))}}
