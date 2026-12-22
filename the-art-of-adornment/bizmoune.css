@@ -196,7 +196,8 @@
 }
 
 /* parmi les calques de la page (parties.css) : la paroi est sa propre matière, d'un bord à l'autre. Pas de feuille de vélin derrière elle, et elle ne se « dépose » pas (la scène se mesure à chaque image). */
-html.gpl .nv.bz-nv > .gp-fe{display:none}
+/* 22 décembre (Laura-Rachel) : « à quoi sert la parure doit être sur un calque volant » : la feuille de parties.js se voit de nouveau */
+html.gpl .nv.bz-nv{margin-bottom:76px!important}
 html.gpl .nv.bz-nv{transform:none!important;translate:none!important;opacity:1!important}
 
 /* t, reprise du 21 décembre : la paroi se défait en poudre tout autour, le fil est un trait fin avec son ombre.
