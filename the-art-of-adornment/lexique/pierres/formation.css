@@ -1,7 +1,8 @@
 /* Lexique des pierres : « Formation », la coupe animée (formation.js). Traits d'encre fins sur lin, la pierre dans sa couleur. */
 .fo{min-width:0}
 .fo-t{font:400 10px/1.3 var(--o);letter-spacing:.22em;text-transform:uppercase;color:var(--dk);margin:2px 0 12px}
-.fo-v{border:1px solid var(--h,rgba(38,34,30,.28));position:relative}
+.fo{--fo-pa:#F5EEE0}
+.fo-v{border:1px solid var(--h,rgba(38,34,30,.28));position:relative;background:var(--fo-pa)}
 .fo-v svg{display:block;width:100%;height:auto;overflow:hidden}
 .fo-v path{fill:none;stroke:var(--ink);stroke-width:.9;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .fo-v .sf{stroke-width:1.3}
@@ -12,14 +13,14 @@
 .fo-v .fl.pl{stroke-dasharray:6 10;stroke-width:.7}
 .fo-v .fl.va{stroke-dasharray:1 6}
 .fo-v .mg{fill:var(--ink);fill-opacity:.05;stroke:none}
-.fo-v .ca{fill:var(--pa,#EFE5D3);stroke-width:.9}
+.fo-v .ca{fill:var(--fo-pa);stroke-width:.9}
 .fo-v .vn{stroke:var(--fo-c);stroke-width:3.4}
 .fo-v .vn.v1{stroke-width:5.5}.fo-v .vn.v0{stroke-width:7}.fo-v .vn.v2{stroke-width:4.2}.fo-v .vn.v3{stroke-width:3}.fo-v .vn.v4{stroke-width:2.2}
 .fo-v .bo{fill:var(--fo-c);stroke:var(--ink);stroke-width:.8}
 .fo-v .ec{stroke:#fff;stroke-width:1.6;opacity:.8}
 .fo-v circle{fill:none;stroke:var(--ink);stroke-width:.8;vector-effect:non-scaling-stroke}
 .fo-v circle.pt{fill:var(--ink);stroke:none}
-.fo-v circle.bu{fill:var(--pa,#EFE5D3)}
+.fo-v circle.bu{fill:var(--fo-pa)}
 .fo-v circle.an{stroke-width:2.6}
 .fo-v circle.an.c1{stroke:var(--fo-c)}
 .fo-v circle.an.c2{stroke:color-mix(in srgb,var(--fo-c) 45%,#f4efe4)}
@@ -45,3 +46,8 @@
 .fo-fin .fo-r{visibility:visible}
 .fo-r:hover{color:var(--ink);border-color:var(--red)}
 @media print{.fo-r{display:none}.fo-ol button{opacity:1;color:#000}}
+.fo-v path.bd{stroke:none}
+.fo-v path.pa{fill:var(--fo-pa);stroke:none}
+.fo-v circle.ha{stroke:none}
+.fo-v .cr .om{fill:#000;fill-opacity:.2;stroke:none}
+.fo-v text{paint-order:stroke;stroke:var(--fo-pa);stroke-width:3.5px;stroke-linejoin:round}

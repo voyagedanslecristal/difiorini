@@ -62,49 +62,68 @@
     var Wv = function (fn, a, b, c, o) { E.push({ k: 'w', fn: fn, a: a, b: b, c: c || '', o: o }); };
     var FL = function (d, a, b, o, c) { E.push({ k: 'fl', d: d, a: a, b: b, o: o, c: c || '' }); };
     var pts = function (cx, cy, rx, ry, n, a, b, o, g) { for (var j = 0; j < n; j++) { var u = j * 2.399, q = Math.sqrt((j + .5) / n); R(cx + rx * q * Math.cos(u), cy + ry * q * Math.sin(u), 1.7, a + (b - a) * .5 * j / n, b, 'pt', o); } };
-    var sol = function (a) { L('M20 52Q150 45 280 52T540 50', a == null ? -1 : a, 0, 'sf'); X(26, 44, 'surface', -1, 0); };
-    var vallee = function (y1, a, b, x) { x = x || 280; Wv(function (t) { var e = ease((t - a) / (b - a)), y = 52 + (y1 - 52) * e; return 'M20 52C' + (x - 120) + ' 50 ' + (x - 60) + ' ' + y + ' ' + x + ' ' + y + 'C' + (x + 60) + ' ' + y + ' ' + (x + 120) + ' 50 540 50'; }, -1, 0, 'sf'); X(26, 44, 'surface', -1, 0); };
+    var S = function () { return 52; }, top = function (x, t) { return S(x, t); }, K = function (y) { return function () { return y; }; }, ond = function (x) { return 52 - 3 * Math.sin((x - 20) / 520 * Math.PI * 2); };
+    var wv = function (y0, amp, k, ph) { return function (x, t) { return y0 + (typeof amp === 'function' ? amp(t) : amp) * Math.sin((x - 20) / 520 * Math.PI * k + (ph || 0)); }; };
+    var samp = function (f, t, rev, lo) { var d = '', x; if (!rev) for (x = 20; x <= 540; x += 13) d += (d ? 'L' : 'M') + x + ' ' + f(x, t).toFixed(1); else for (x = 540; x >= 20; x -= 13) d += 'L' + x + ' ' + Math.max(f(x, t), lo(x, t)).toFixed(1); return d; };
+    var Lf = function (f, c, a, b, o) { Wv(function (t) { return samp(f, t); }, a == null ? -1 : a, b || 0, c, o); };
+    /* une bande de roche entre deux courbes, remplie d'un motif gravé ; « couvre » pose d'abord le papier */
+    var Bd = function (f1, f2, pat, a, b, o, couvre) { var fn = function (t) { return samp(f1, t) + samp(f2, t, true, f1) + 'Z'; }; if (couvre) E.push({ k: 'w', fn: fn, a: a == null ? -1 : a, b: b || 0, c: 'pa', o: o }); E.push({ k: 'w', fn: fn, a: a == null ? -1 : a, b: b || 0, c: 'bd', pat: pat, o: o }); };
+    var Fp = function (d, pat, a, b, o, couvre) { if (couvre) E.push({ k: 'f', d: d, a: a, b: b, c: 'pa', o: o }); if (pat) E.push({ k: 'f', d: d, a: a, b: b, c: 'bd', pat: pat, o: o }); };
+    var halo = function (x, y, r, a, b, o, mv) { E.push({ k: 'f', r: [x, y, r], a: a, b: b, c: 'ha', pat: 'G', o: o, mv: mv }); };
+    var coupe = function () { X(534, 44, 'coupe · échelle non respectée', -1, 0, null, 'e'); };
+    var sol = function () { S = ond; Lf(S, 'sf'); X(26, 44, 'surface', -1, 0); };
+    var vallee = function (y1, a, b, x0) { x0 = x0 || 280; S = function (x, t) { var u = (x - x0) / 95; return ond(x) + (y1 - 52) * ease((t - a) / (b - a)) * Math.exp(-u * u); }; Lf(S, 'sf'); X(26, 44, 'surface', -1, 0); };
 
     if (ty === 'A') {
-      sol(); F(onde(92, 3, 3), -1, 0, 'ti'); F(onde(124, 4, 2, 1), -1, 0, 'ti'); F('M20 158H540', -1, 0, 'ti da'); X(26, 150, 'croûte', -1, 0); X(26, 288, prof || 'manteau', -1, 0);
+      Bd(top, wv(92, 3, 3), 'p1'); Bd(wv(92, 3, 3), wv(124, 4, 2, 1), 'p2'); Bd(wv(124, 4, 2, 1), K(158), 'p1b'); Bd(K(158), K(300), 'p3'); Fp('M20 158H540V300H20Z', 'gch', -1, 0); coupe();
+      sol(); F(onde(92, 3, 3), -1, 0, 'ti'); F(onde(124, 4, 2, 1), -1, 0, 'ti'); F('M20 158H540', -1, 0, 'ti da'); halo(290, 246, 70, 1.1, 1.9, 2.7); X(26, 150, 'croûte', -1, 0); X(26, 288, prof || 'manteau', -1, 0);
       pts(290, 246, 64, 26, 16, .1, .9, 1.5);
       [[196, 246, 236, 246], [384, 246, 344, 246], [290, 190, 290, 216], [240, 206, 258, 222], [340, 206, 322, 222]].forEach(function (f) { L(fleche.apply(0, f), 1.05, 1.6, '', 2.1); });
+      Fp('M268 268C276 210 284 140 262 52H318C296 140 304 210 312 268Z', 'p4', 2.1, 2.7, null, true);
       L('M268 268C276 210 284 140 262 52', 2.05, 2.6); L('M312 268C304 210 296 140 318 52', 2.05, 2.6); FL('M290 262V70', 2.2, 2.7, 3.2);
       [[266, 246, 276, 150], [292, 256, 290, 40], [314, 244, 300, 118], [284, 234, 284, 84], [302, 232, 296, 190]].forEach(function (c, j) { C(c[0], c[1], j === 1 ? 9 : 7, 1.3 + j * .1, 2, j * 40, [c[2] - c[0], c[3] - c[1], 2.3, 3.1]); });
-      F('M262 52L276 40M318 52L304 40', 3.1, 3.5); FL('M318 50Q420 44 520 50', 3.3, 3.8); C(420, 44, 5, 3.4, 3.9, 30); C(476, 45, 4, 3.5, 4, 80);
+      Fp('M262 52L276 40H304L318 52Z', 'p4', 3.1, 3.5, null, true); F('M262 52L276 40M318 52L304 40M276 40H304', 3.1, 3.5); FL('M290 38V8', 2.7, 3.1, 3.6, 'va'); FL('M282 38Q276 22 268 10', 2.8, 3.2, 3.6, 'va'); FL('M298 38Q304 22 312 10', 2.8, 3.2, 3.6, 'va'); FL('M318 50Q420 44 520 50', 3.3, 3.8); C(420, 44, 5, 3.4, 3.9, 30); C(476, 45, 4, 3.5, 4, 80);
     } else if (ty === 'B') {
       var amp = function (t) { return 30 * ease(t - 1); };
-      Wv(function (t) { var h = 34 * (ease(t - 1) - .8 * ease(t - 3)); return 'M20 60C160 60 220 ' + (60 - h * .9) + ' 280 ' + (60 - h) + 'C340 ' + (60 - h * .9) + ' 400 60 540 60'; }, -1, 0, 'sf'); X(26, 50, 'surface', -1, 0);
-      [112, 140, 168, 196, 224].forEach(function (y, j) { Wv(function (t) { return onde(y, amp(t), 3, 0); }, -1, 0, j === 2 ? '' : 'ti'); });
+      S = function (x, t) { var h = 34 * (ease(t - 1) - .8 * ease(t - 3)), u = (x - 280) / 120; return 60 - h * Math.exp(-u * u); };
+      var ws = [112, 140, 168, 196, 224].map(function (y) { return wv(y, amp, 3, 0); }), mo = ['p2', 'p1', 'p5', 'p1b', 'p2', 'p3'];
+      [top].concat(ws).forEach(function (f, j) { Bd(f, ws[j] || K(300), mo[j]); }); coupe();
+      Lf(S, 'sf'); X(26, 50, 'surface', -1, 0); ws.forEach(function (f, j) { Lf(f, j === 2 ? '' : 'ti'); });
       pts(280, 168, 200, 10, 22, .1, .9, 1.9);
       L(fleche(24, 168, 84, 168), 1, 1.5, 'gr', 2.2); L(fleche(536, 168, 476, 168), 1, 1.5, 'gr', 2.2); X(26, 288, 'profondeur · 10 à 30 km', -1, 0);
       [[108, 142, 0], [196, 190, 0], [282, 146, 348, 54], [368, 192, 0], [452, 144, 392, 56]].forEach(function (c, j) { C(c[0], c[1], 7.5, 2.05 + j * .12, 2.9, j * 50, c[2] ? [c[2] - c[0], c[3] - c[1], 3.15, 3.8] : null); });
       FL('M300 44Q380 52 520 58', 3.2, 3.7);
     } else if (ty === 'C') {
+      Bd(top, wv(96, 3, 3), 'p1'); Bd(wv(96, 3, 3), wv(140, 4, 2, 1), 'p5'); Bd(wv(140, 4, 2, 1), wv(190, 3, 3, 2), 'p2'); Bd(wv(190, 3, 3, 2), K(300), 'p1b'); coupe();
+      Fp('M150 300Q284 226 418 300Z', 'p6', .1, .7, null, true); Fp('M150 300Q284 226 418 300Z', 'gch', .3, .9);
       vallee(104, 3.05, 3.8, 284); F(onde(96, 3, 3), -1, 0, 'ti', 3.1); F(onde(140, 4, 2, 1), -1, 0, 'ti'); F(onde(190, 3, 3, 2), -1, 0, 'ti');
       L('M150 300Q284 226 418 300', .1, .7); F('M190 300Q284 250 378 300M230 300Q284 272 338 300', .4, .9, 'ti'); X(26, 288, 'roche chaude', .5, 1);
       pts(150, 170, 60, 50, 9, .3, .9, 2.2); pts(420, 160, 60, 50, 9, .4, 1, 2.2);
       var fis = 'M284 252L276 226L290 204L278 176L290 148L280 122L286 98';
       L(fis, 1.05, 1.6); FL(fis, 1.3, 1.9, 3); FL('M178 176Q230 190 276 180', 1.5, 2, 2.6); FL('M392 162Q340 150 290 150', 1.5, 2, 2.6);
-      F('M284 206C262 190 262 150 284 118C306 150 306 190 284 206Z', 2, 2.5, 'ca');
+      F('M284 206C262 190 262 150 284 118C306 150 306 190 284 206Z', 2, 2.5, 'ca'); halo(284, 162, 50, 2.2, 3);
       [[270, 150, -70], [298, 160, 70], [270, 176, -80], [297, 182, 75], [283, 130, 0]].forEach(function (c, j) { C(c[0], c[1], 7, 2.2 + j * .12, 3, c[2]); });
     } else if (ty === 'D') {
+      Bd(top, wv(100, 3, 3), 'p1'); Bd(wv(100, 3, 3), K(300), 'p2'); coupe();
       vallee(132, 3.05, 3.8); F(onde(100, 3, 3), -1, 0, 'ti', 3.1);
       var ch = function (k) { return 'M' + (280 - 150 * k) + ' 300C' + (280 - 176 * k) + ' ' + (300 - 78 * k) + ' ' + (280 - 100 * k) + ' ' + (300 - 150 * k) + ' 280 ' + (300 - 150 * k) + 'C' + (280 + 100 * k) + ' ' + (300 - 150 * k) + ' ' + (280 + 176 * k) + ' ' + (300 - 78 * k) + ' ' + (280 + 150 * k) + ' 300'; };
-      L(ch(1), .1, .8); F(ch(1) + 'Z', .3, .9, 'mg', 2.2); X(280, 276, 'magma', .5, 1, 1.6, 'm'); pts(280, 240, 90, 40, 14, .4, 1, 2);
+      Fp(ch(1) + 'Z', null, .1, .8, null, true); L(ch(1), .1, .8); Fp(ch(1) + 'Z', 'gch', .3, .9, 2.2); Fp(ch(1) + 'Z', 'p6', 1.2, 2.2); X(280, 276, 'magma', .5, 1, 1.6, 'm'); pts(280, 240, 90, 40, 14, .4, 1, 2);
       [.86, .72, .58, .44].forEach(function (k, j) { L(ch(k), 1.05 + j * .2, 1.5 + j * .2, 'ti'); }); X(280, 276, 'granite', 1.7, 2.2, null, 'm');
-      F('M236 186C250 166 310 166 324 186C310 204 250 204 236 186Z', 2, 2.4, 'ca');
+      F('M236 186C250 166 310 166 324 186C310 204 250 204 236 186Z', 2, 2.4, 'ca'); halo(280, 184, 54, 2.2, 3);
       [[254, 184, 90], [270, 178, 20], [288, 190, 160], [304, 182, 100], [280, 176, 0]].forEach(function (c, j) { C(c[0], c[1], 8, 2.2 + j * .12, 3, c[2]); });
     } else if (ty === 'E') {
       var ame = s === 'amethyste', cx = 392, cy = 170;
-      sol(); L(onde(116, 3, 2, 1, 20, 250), .05, .5); X(26, 108, 'lave', .2, .7);
+      Bd(top, wv(116, 3, 2, 1), 'p3d'); Bd(wv(116, 3, 2, 1), K(300), 'p1'); coupe();
+      sol(); L(onde(116, 3, 2, 1), .05, .5); X(26, 108, 'lave', .2, .7);
       [[70, 84, 6], [112, 96, 4], [150, 82, 11], [206, 92, 5], [232, 74, 4]].forEach(function (b, j) { R(b[0], b[1], b[2], .3 + j * .08, .8, 'bu'); });
       F('M150 71L' + (cx - 20) + ' ' + (cy - 94) + 'M150 93L' + (cx - 62) + ' ' + (cy + 73), .6, 1, 'ti da'); R(cx, cy, 96, .6, 1, 'bu'); X(cx + 104, cy + 92, 'la bulle,', .7, 1); X(cx + 104, cy + 103, 'grossie', .7, 1);
       FL('M150 52V70', 1.05, 1.5, 2.2); FL('M' + cx + ' 52V' + (cy - 96), 1.05, 1.5, 3); FL('M' + (cx - 40) + ' 52V' + (cy - 87), 1.2, 1.7, 3); FL('M' + (cx + 40) + ' 52V' + (cy - 87), 1.3, 1.8, 3);
       var n = ame ? 3 : 11; for (i = 0; i < n; i++) R(cx, cy, 91 - i * (ame ? 6 : 7.6), 2 + i * (ame ? .12 : .16), 2.3 + i * (ame ? .12 : .16), i % 2 ? 'an c1' : 'an c2');
+      if (ame) halo(cx, cy, 80, 2.5, 3.4);
       if (ame) for (i = 0; i < 12; i++) { var u = i / 12 * 6.283; C(cx + 60 * Math.cos(u), cy + 60 * Math.sin(u), 8.5, 2.5 + i * .04, 3.4, u * 57.3 + 90); }
       else R(cx, cy, 8, 3.6, 3.9, 'an c1 pl');
     } else if (ty === 'F') {
+      Bd(top, wv(110, 3, 3), 'p1'); Bd(wv(110, 3, 3), wv(160, 4, 2, 1), 'p5'); Bd(wv(160, 4, 2, 1), K(300), 'p2'); coupe();
       sol(); for (i = 0; i < 9; i++) FL('M' + (70 + i * 52) + ' 8l-8 30', .1, .5, 1.6, 'pl');
       var fs = ['M150 52L158 92L144 130L160 170L150 214', 'M284 52L276 96L292 138L280 178L296 226', 'M410 52L420 90L404 136L418 176L408 210'];
       fs.forEach(function (d) { F(d, -1, 0, 'ti'); }); F(onde(110, 3, 3), -1, 0, 'ti'); F(onde(160, 4, 2, 1), -1, 0, 'ti');
@@ -113,28 +132,32 @@
       ['M144 130L160 170L150 214', 'M292 138L280 178L296 226', 'M404 136L418 176L408 210'].forEach(function (d, j) { L(d, 2.2 + j * .1, 2.9, 'vn'); });
       [[154, 190, 10], [284, 200, 12], [412, 186, 9], [296, 228, 7]].forEach(function (c, j) { R(c[0], c[1], c[2], 3 + j * .1, 3.6, 'no'); });
     } else if (ty === 'G') {
-      F(onde(26, 3, 5), -1, 0, 'ti'); X(26, 18, 'la mer', -1, 0);
+      Bd(wv(26, 3, 5), K(300), 'pw'); F(onde(26, 3, 5), -1, 0, 'ti'); X(26, 18, 'la mer', -1, 0);
+      Fp('M110 186C160 76 400 76 450 186C410 282 150 282 110 186Z', null, .05, .7, null, true); Fp('M110 186C160 76 400 76 450 186C400 102 160 102 110 186Z', 'p1', .3, .9); Fp('M110 186C150 282 410 282 450 186C410 256 150 256 110 186Z', 'p2', .3, .9);
+      halo(280, 190, 46, 2.2, 3.2);
       L('M110 186C150 282 410 282 450 186', .05, .7); L('M110 186C160 76 400 76 450 186', .15, .8); F('M110 186C100 180 96 192 110 190', .5, .9); F('M132 190C190 150 370 150 428 190', .6, 1, 'ti'); F('M132 196C190 244 370 244 428 196', .6, 1, 'ti'); X(280, 280, 'la coquille', .6, 1, null, 'm'); X(280, 136, 'le manteau', .7, 1, 1.8, 'm');
       R(70, 120, 2.6, 1.05, 1.3, 'pt', null, [210, 70, 1.2, 1.9]);
       for (i = 0; i < 7; i++) R(280, 190, 5 + i * 3.4, 2 + i * .17, 2.3 + i * .17, 'ng');
       R(280, 190, 26, 3.1, 3.7, 'no'); F('M266 180q6-8 14-8', 3.4, 3.9, 'ec');
     } else if (ty === 'H') {
-      F(onde(26, 3, 5), -1, 0, 'ti'); X(26, 18, 'la mer', -1, 0); L('M20 268Q140 256 280 262T540 264', -1, 0, 'sf'); F('M200 264q30-26 80-22 60 0 86 24', -1, 0); X(26, 286, 'rocher · 30 à 200 m', -1, 0);
+      var fb = wv(264, 4, 2, 0); Bd(wv(26, 3, 5), fb, 'pw'); Bd(fb, K(300), 'p3d'); F(onde(26, 3, 5), -1, 0, 'ti'); X(26, 18, 'la mer', -1, 0); Lf(fb, 'sf'); Fp('M200 266q30-28 80-24 60 0 86 26Z', 'p6', -1, 0, null, true); F('M200 266q30-28 80-24 60 0 86 26', -1, 0); X(26, 286, 'rocher · 30 à 200 m', -1, 0);
       R(120, 70, 2.6, .1, .4, 'pt', 1.2, [160, 170, .3, .95]);
       var tips = [], br = function (x, y, a, l, n, t0) { var x1 = x + l * Math.cos(a), y1 = y + l * Math.sin(a); L('M' + x.toFixed(1) + ' ' + y.toFixed(1) + 'L' + x1.toFixed(1) + ' ' + y1.toFixed(1), t0, t0 + .5, 'vn v' + n);
         if (n < 4) { br(x1, y1, a - .5 + .1 * n, l * .74, n + 1, t0 + .45); br(x1, y1, a + .42 - .06 * n, l * .7, n + 1, t0 + .5); } else tips.push([x1, y1]); };
       br(280, 242, -1.57, 46, 0, 1.05);
       tips.forEach(function (p, j) { R(p[0], p[1], 2.4, 3.1 + j * .03, 3.6, 'po'); });
     } else if (ty === 'I') {
-      L('M20 250Q280 244 540 250', -1, 0, 'sf'); L('M84 250V20M132 250V20', .05, .6, '', 1.6); F('M84 60q12 6 0 14M132 110q-12 6 0 14M84 170q12 6 0 14M108 20v40M100 120v50M116 180v60', .3, .8, 'ti', 1.6); X(150, 34, 'un conifère', .4, .9, 1.4);
+      var fg = function (x) { return 250 - 3 * Math.sin((x - 20) / 520 * Math.PI); }; Bd(fg, K(300), 'p2'); Lf(fg, 'sf'); Fp('M84 250V20H132V250Z', 'p7', .05, .6, 1.6, true); L('M84 250V20M132 250V20', .05, .6, '', 1.6); F('M84 60q12 6 0 14M132 110q-12 6 0 14M84 170q12 6 0 14M108 20v40M100 120v50M116 180v60', .3, .8, 'ti', 1.6); X(150, 34, 'un conifère', .4, .9, 1.4);
+      var wi = [226, 200, 172, 142].map(function (y, j) { return wv(y, 3, 2 + j, j); }); wi.forEach(function (f, j) { Bd(f, j ? wi[j - 1] : fg, ['p3', 'p1', 'p5', 'p2'][j], 1.3 + j * .16, 1.8 + j * .16, null, true); });
       R(136, 74, 5, .3, .6, 'no', 2.4, [18, 170, .5, 1.3]);
       [226, 200, 172, 142].forEach(function (y, j) { L(onde(y, 3, 2 + j, j), 1.3 + j * .16, 1.8 + j * .16, j === 3 ? 'sf' : 'ti'); }); X(26, 134, 'surface', 1.9, 2.3);
       X(300, 216, '40 millions d’années', 2.1, 2.6, null, 'm'); R(154, 244, 9, 2.2, 2.9, 'no', null, [296, -106, 3.2, 3.9]);
       F(onde(126, 3, 6, 0, 330, 540), 3.05, 3.5, 'ti'); F('M330 142q40 10 60-14', 3.05, 3.5); X(470, 116, 'la Baltique', 3.2, 3.7);
     } else if (ty === 'J') {
-      F(onde(40, 3, 5), -1, 0, 'ti'); X(26, 30, 'la mer', -1, 0); L('M20 256Q280 250 540 256', -1, 0, 'sf'); X(26, 280, 'vase', -1, 0);
-      Wv(function (t) { var y = 30 + 208 * ease((t - 1) / .9), h = 22 - 13 * ease((t - 2.1) / .8), w = 96 + 20 * ease((t - 2.1) / .8), x = 190 + 90 * ease(t / 1) - (w - 96) / 2; y += (22 - h); return 'M' + x + ' ' + y + 'h' + w + 'a' + h / 2 + ' ' + h / 2 + ' 0 0 1 0 ' + h + 'h' + (-w) + 'a' + h / 2 + ' ' + h / 2 + ' 0 0 1 0 ' + (-h) + 'Z'; }, .05, .4, 'bo');
+      var fj = function (x) { return 256 - 3 * Math.sin((x - 20) / 520 * Math.PI); }; Bd(wv(40, 3, 5), fj, 'pw'); Bd(fj, K(300), 'p3d'); F(onde(40, 3, 5), -1, 0, 'ti'); X(26, 30, 'la mer', -1, 0); Lf(fj, 'sf'); X(26, 284, 'vase', -1, 0);
+      var wj = [226, 200, 172, 142].map(function (y, j) { return wv(y, 3, 2 + j, j); }); wj.forEach(function (f, j) { Bd(f, j ? wj[j - 1] : fj, ['p3', 'p1', 'p3d', 'p1b'][j], 1.5 + j * .12, 2 + j * .12, null, true); });
       [226, 200, 172, 142].forEach(function (y, j) { L(onde(y, 3, 2 + j, j), 1.5 + j * .12, 2 + j * .12, 'ti'); });
+      Wv(function (t) { var y = 30 + 208 * ease((t - 1) / .9), h = 22 - 13 * ease((t - 2.1) / .8), w = 96 + 20 * ease((t - 2.1) / .8), x = 190 + 90 * ease(t / 1) - (w - 96) / 2; y += (22 - h); return 'M' + x + ' ' + y + 'h' + w + 'a' + h / 2 + ' ' + h / 2 + ' 0 0 1 0 ' + h + 'h' + (-w) + 'a' + h / 2 + ' ' + h / 2 + ' 0 0 1 0 ' + (-h) + 'Z'; }, .05, .4, 'bo');
       [240, 290, 340].forEach(function (x) { L(fleche(x, 150, x, 190), 2.1, 2.5, 'gr', 3); }); X(400, 244, '180 millions d’années', 2.4, 2.9, null);
       F('M236 262h108', 3.2, 3.7, 'ti');
     }
@@ -143,17 +166,36 @@
 
   /* ——— le montage ——— */
   function el(tag, at, par) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (par) par.appendChild(e); return e; }
+  var UID = 0;
+  function motifs() {
+    if (document.getElementById('fo-defs')) return;
+    var h = function (id, w, hh, c) { return '<pattern id="fo-' + id + '" width="' + w + '" height="' + hh + '" patternUnits="userSpaceOnUse">' + c + '</pattern>'; }, st = 'fill="none" stroke="#26221E" stroke-width=".5" stroke-opacity=".3"', pt = 'fill="#26221E" fill-opacity=".34"';
+    var d = document.createElement('div'); d.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
+    d.innerHTML = '<svg id="fo-defs" width="0" height="0" aria-hidden="true"><defs>' +
+      h('p1', 6, 6, '<path d="M-1 7L7 -1" ' + st + '/>') + h('p1b', 10, 10, '<path d="M-1 11L11 -1" ' + st + '/>') + h('p2', 7, 7, '<path d="M-1 -1L8 8" ' + st + '/>') +
+      h('p3', 14, 14, '<g ' + pt + '><circle cx="2" cy="3" r=".55"/><circle cx="9" cy="1.5" r=".5"/><circle cx="6" cy="8" r=".55"/><circle cx="12" cy="10.5" r=".5"/><circle cx="2.5" cy="12" r=".5"/></g>') +
+      h('p3d', 9, 9, '<g ' + pt + '><circle cx="1.5" cy="2" r=".6"/><circle cx="6" cy="1" r=".5"/><circle cx="4" cy="5.5" r=".6"/><circle cx="8" cy="7" r=".5"/><circle cx="1.5" cy="7.5" r=".5"/></g>') +
+      h('p4', 5, 5, '<path d="M-1 6L6 -1M-1 -1L6 6" ' + st + '/>') +
+      h('p5', 18, 10, '<path d="M0 .5H18M0 5.5H18M5 .5V5.5M14 5.5V10.5" ' + st + '/>') +
+      h('p6', 16, 16, '<path d="M2 3l3 1M10 2l-1 3M13 9l2-2M5 10l2 2M9 13h3M1 14l1-3M7 6l2 1" ' + st + '/>') +
+      h('p7', 5, 40, '<path d="M1.5 0V40M4 6V30" ' + st + '/>') +
+      h('pw', 26, 9, '<path d="M2 2.5h9M15 7h8" ' + st + '/>') +
+      '<linearGradient id="fo-gch" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#26221E" stop-opacity="0"/><stop offset="1" stop-color="#26221E" stop-opacity=".2"/></linearGradient></defs></svg>';
+    document.body.appendChild(d);
+  }
   function monter(box) {
     var s = box.dataset.s, rc = RECITS[s]; box.classList.add('fo-ok'); if (!rc) { var sec = box.closest('section'); if (sec) sec.hidden = true; return; }
     var E = scene(rc[0], s, rc[2]), svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Coupe animée : ' + T[rc[0]].toLowerCase() });
     box.style.setProperty('--fo-c', box.dataset.c || '#888');
     box.innerHTML = '<p class="fo-t">' + T[rc[0]] + '</p><div class="fo-v"></div><ol class="fo-ol">' + rc[1].map(function (t, i) { return '<li><button type="button" data-k="' + i + '"><span>' + (i + 1) + '</span>' + t + '</button></li>'; }).join('') + '</ol><button type="button" class="fo-r">Rejouer</button>';
-    box.querySelector('.fo-v').appendChild(svg);
+    box.querySelector('.fo-v').appendChild(svg); motifs(); var uid = 'fo-g' + (++UID);
+    el('defs', {}, svg).innerHTML = '<radialGradient id="' + uid + '"><stop offset="0" style="stop-color:var(--fo-c);stop-opacity:.42"/><stop offset="1" style="stop-color:var(--fo-c);stop-opacity:0"/></radialGradient>';
     E.forEach(function (e) {
-      if (e.k === 'c') { e.n = el('g', { 'class': 'cr' }, svg); var r = e.r; el('path', { d: 'M0 ' + (-r) + 'L' + .55 * r + ' ' + (-.45 * r) + 'V' + .45 * r + 'L0 ' + r + 'L' + (-.55 * r) + ' ' + .45 * r + 'V' + (-.45 * r) + 'Z' }, e.n); el('path', { d: 'M0 ' + (-r) + 'V' + r, 'class': 'ar' }, e.n); }
-      else if (e.t) { e.n = el('text', { x: e.t[0], y: e.t[1], 'class': e.c, 'text-anchor': e.t[3] === 'm' ? 'middle' : 'start' }, svg); e.n.textContent = e.t[2]; }
+      if (e.k === 'c') { e.n = el('g', { 'class': 'cr' }, svg); var r = e.r; el('path', { d: 'M0 ' + (-r) + 'L' + .55 * r + ' ' + (-.45 * r) + 'V' + .45 * r + 'L0 ' + r + 'L' + (-.55 * r) + ' ' + .45 * r + 'V' + (-.45 * r) + 'Z' }, e.n); el('path', { d: 'M0 ' + (-r) + 'L' + .55 * r + ' ' + (-.45 * r) + 'V' + .45 * r + 'L0 ' + r + 'Z', 'class': 'om' }, e.n); el('path', { d: 'M0 ' + (-r) + 'V' + r, 'class': 'ar' }, e.n); }
+      else if (e.t) { e.n = el('text', { x: e.t[0], y: e.t[1], 'class': e.c, 'text-anchor': e.t[3] === 'm' ? 'middle' : e.t[3] === 'e' ? 'end' : 'start' }, svg); e.n.textContent = e.t[2]; }
       else if (e.r) e.n = el('circle', { cx: e.r[0], cy: e.r[1], r: e.r[2], 'class': e.c }, svg);
       else { e.n = el('path', { 'class': (e.k === 'fl' ? 'fl ' : '') + e.c }, svg); if (e.d) e.n.setAttribute('d', e.d); if (e.k === 'l') { e.n.setAttribute('pathLength', 1); e.n.setAttribute('stroke-dasharray', 1); } }
+      if (e.pat) e.n.style.fill = 'url(#' + (e.pat === 'G' ? uid : 'fo-' + e.pat) + ')';
     });
     var lis = [].slice.call(box.querySelectorAll('.fo-ol li')), st = { T: 0, on: false, pk: -1 };
     function rendu(t) {
