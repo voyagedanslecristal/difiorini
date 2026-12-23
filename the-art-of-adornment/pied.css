@@ -25,36 +25,55 @@ html.pp-on.nv-une #host .nv-pied,html.pp-on.nv-une #host .pv-ft,html.pp-on.nv-un
 .pp-no span{transition:color .8s}
 .pp.pp-jr .pp-no .c{color:rgba(244,220,168,.9)}.pp.pp-jr .pp-no .e{color:rgba(246,238,221,.78)}.pp.pp-jr .pp-no .a,.pp.pp-jr .pp-no .l{color:rgba(250,244,230,.95)}
 
-.pp-in{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;padding:0 40px 62px;text-shadow:0 0 16px rgba(5,8,26,.85),0 0 4px rgba(5,8,26,.5);text-shadow:0 0 16px color-mix(in srgb,rgba(var(--pp-oj,12,18,38),.62) calc(var(--j)*100%),rgba(5,8,26,.85)),0 0 4px color-mix(in srgb,rgba(var(--pp-oj,12,18,38),.4) calc(var(--j)*100%),rgba(5,8,26,.5))}
+.pp-in{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;padding:0 40px 62px;text-shadow:0 0 16px rgba(5,8,26,.85),0 0 4px rgba(5,8,26,.5);text-shadow:0 0 16px color-mix(in srgb,rgba(var(--pp-oj,12,18,38),.62) calc(var(--j)*100%),rgba(5,8,26,.85)),0 0 4px color-mix(in srgb,rgba(var(--pp-oj,12,18,38),.4) calc(var(--j)*100%),rgba(5,8,26,.5))}
 /* tout le texte en haut : le bas du ciel reste libre jusqu'à l'horizon */
 .pp-in::before{content:'';flex:0 0 clamp(92px,11.5vh,124px)}
-.pp svg{display:block;fill:currentColor;overflow:visible;margin:0 auto;filter:drop-shadow(0 0 12px rgba(5,8,26,.6));filter:drop-shadow(0 0 12px color-mix(in srgb,rgba(var(--pp-oj,12,18,38),.5) calc(var(--j)*100%),rgba(5,8,26,.6)))}
-.pp-lo{width:min(700px,100%,74vh)}
-.pp-ms{width:27%}.pp-w{width:100%;margin-top:14px!important}
-.pp-tag{font:italic 400 clamp(16.5px,2vh,19px)/1.3 'EB Garamond','Noto Serif SC',serif;margin-top:clamp(13px,2.1vh,20px);color:var(--c2)}
 .pp a{color:inherit;text-decoration:none;white-space:nowrap;background:linear-gradient(currentColor,currentColor) 50% 100%/0 1px no-repeat;transition:background-size .5s cubic-bezier(.2,.7,.2,1)}
 .pp a:hover,.pp a:focus-visible{background-size:100% 1px}.pp a:focus-visible{outline:1px solid currentColor;outline-offset:5px}
-.pp-li{margin-top:clamp(32px,5vh,50px)}
-.pp-r{font:400 clamp(23px,2.95vh,28px)/1.3 'Libre Caslon Display','EB Garamond','Noto Serif SC',serif;display:flex;flex-wrap:wrap;justify-content:center;gap:6px clamp(30px,2.9vw,46px)}
-.pp-s{font-size:clamp(16.5px,1.9vh,18px);line-height:1.4;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 30px;margin-top:clamp(14px,2.3vh,22px);color:var(--c2)}
-.pp-la{margin-top:12px}
+/* les grands noms (choix de Laura-Rachel, 23 décembre 2026) : les cinq rubriques en grandes capitales, comme dans le menu du téléphone. Chaque ligne tient la colonne de la couverture (pied.js règle le corps) ;
+   les étoiles et les fils d'or passent dans les lettres. Le nom pointé reste allumé, les autres s'effacent. */
+.pp-in{--cl:min(1284px,100%,max(130vh,900px))}
+.pp-gn{width:var(--cl);display:flex;flex-direction:column;gap:clamp(20px,3vh,34px)}
+.pp-gn p{margin:0;display:flex;justify-content:space-between;align-items:flex-end}
+.pp .pp-g{background:none;color:rgba(246,238,221,.94);transition:color .6s ease}
+.pp-g>span{display:block;font-family:'Libre Caslon Display','EB Garamond','Noto Serif SC',serif;line-height:.72;padding:.1em 0 .02em;letter-spacing:.005em;white-space:nowrap}
+.pp:lang(zh-Hans) .pp-g>span{line-height:1.04}
+@media (hover:hover){.pp .pp-gn:hover .pp-g{color:rgba(246,238,221,.3)}.pp .pp-gn .pp-g:hover{color:#FFF8E8}}
+.pp .pp-gn .pp-g:focus-visible{color:#FFF8E8}
+/* à l'arrivée, chaque nom se lève de sa ligne, l'un après l'autre */
+@media (prefers-reduced-motion:no-preference){.pp .pp-g{clip-path:inset(-45% -3% 0)}.pp-g>span{transition:transform 1.15s calc(var(--i)*.1s) cubic-bezier(.2,.75,.15,1)}.pp:not(.pp-lu) .pp-g>span{transform:translateY(112%)}}
+/* dessous : l'Encyclopédie et le Lexique à gauche, les pages au milieu, les langues à droite */
+.pp-li{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;gap:12px 40px;width:var(--cl);margin-top:clamp(28px,4.2vh,46px)}
+.pp-sa{display:flex;gap:10px 38px;margin:0;font:italic 400 21px/1.2 'EB Garamond','Noto Serif SC',serif;color:var(--c)}
+.pp-pg,.pp-la{display:flex;flex-wrap:wrap;gap:10px 30px;margin:0;font:400 11px/1.5 Outfit,'Noto Serif SC',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:rgba(246,238,221,.86)}
+.pp-pg>span{display:contents}
+.pp-la{flex-wrap:nowrap;justify-content:flex-end;gap:10px 20px;letter-spacing:.14em}
+.pp .pp-la a{opacity:.66;transition:opacity .4s,background-size .5s cubic-bezier(.2,.7,.2,1)}
+.pp .pp-la a.on,.pp .pp-la a:hover{opacity:1}
+.pp-la a.on{font-weight:500}
+/* écran d'ordinateur peu haut : la colonne est plus étroite, les intervalles se resserrent ; tablette : les pages passent sur une seconde ligne, au milieu */
+@media (max-height:770px){.pp-li{column-gap:24px}.pp-sa{column-gap:26px}.pp-pg{column-gap:22px}.pp-la{column-gap:16px}}
+@media (max-width:1080px){.pp-li{grid-template-columns:1fr auto;row-gap:20px}.pp-pg{grid-area:2/1/auto/-1;justify-content:center;column-gap:30px}}
 /* la ligne de tête : les deux mentions aux coins, la légende au milieu (l'heure y court pendant le défilé de l'arrivée) */
 .pp-t{position:absolute;top:31px;left:40px;right:40px;display:flex;justify-content:space-between;font:400 10.5px/1.4 Outfit,'Noto Serif SC',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--c2)}
 .pp-ci{position:absolute;top:26px;left:250px;right:250px;text-wrap:balance;font:italic 400 15.5px/1.4 'EB Garamond','Noto Serif SC',serif;font-variant-numeric:lining-nums tabular-nums;color:var(--c);opacity:0}
-.pp-cr{font:italic 400 13px/1.45 'EB Garamond','Noto Serif SC',serif;color:rgba(246,238,221,.6);margin-top:clamp(16px,2.6vh,26px)}
+.pp-cr{font:italic 400 13px/1.45 'EB Garamond','Noto Serif SC',serif;color:rgba(246,238,221,.6);margin-top:22px}
 @media (max-width:1180px){.pp-ci{top:58px;left:40px;right:40px}.pp-in::before{flex-basis:124px}}
 
 @media (max-width:760px){
   /* la dernière partie de la une respire avant le ciel (demande du 23 décembre 2026 : « trop collé ») : sur téléphone, mobile.css lui retire toute marge basse */
   html.pp-on.nv-une #host .pv{padding-bottom:76px!important}
   .pp{min-height:max(820px,100svh)}
-  /* sur téléphone : le titre, les liens et la légende d'abord, puis une grande fenêtre de ciel libre jusqu'à l'horizon */
-  .pp-in{padding:0 22px 372px}.pp-in::before{flex:0 0 96px}
+  /* sur téléphone : un nom par ligne, les liens et la légende, puis une grande fenêtre de ciel libre jusqu'à l'horizon */
+  .pp-in{padding:0 22px 372px}.pp-in::before{flex:0 0 84px}
   .pp-t{top:28px;left:22px;right:22px;font-size:9.5px;letter-spacing:.12em}
-  .pp-lo{width:100%}.pp-tag{font-size:17px;margin-top:14px}.pp-w{margin-top:9px!important}.pp-ms{width:32%}
-  .pp-li{margin-top:44px}
-  .pp-r{font-size:25px;gap:7px 26px}.pp-s{font-size:18px;gap:7px 22px;margin-top:22px}.pp-la{margin-top:16px}
-  .pp-cr{margin-top:24px}
+  .pp-gn{width:100%;gap:26px}.pp-gn p{flex-direction:column;align-items:center;gap:26px}
+  .pp-li{display:flex;flex-direction:column;align-items:center;gap:22px;margin-top:34px}
+  .pp-sa{justify-content:space-between;width:100%;gap:16px}
+  /* les pages vont deux par deux : aucune ne reste seule sur sa ligne */
+  .pp-pg{justify-content:center;gap:16px 28px;font-size:11.5px;letter-spacing:.16em}
+  .pp-pg>span{display:flex;flex-basis:100%;justify-content:center;gap:28px}
+  .pp-la{gap:10px 26px;font-size:12px}
   .pp-ci{position:static;margin:30px 0 0;font-size:15px;max-width:330px}
   .pp-no .e{font-size:12.5px}.pp-no .l{font-size:13.5px}
   .pp.pp-sans .pp-in{padding-bottom:110px}
@@ -62,75 +81,3 @@ html.pp-on.nv-une #host .nv-pied,html.pp-on.nv-une #host .pv-ft,html.pp-on.nv-un
 /* sans WebGL : le dégradé seul */
 .pp.pp-sans .pp-gl{display:none}
 .pp.pp-sans .pp-ci,.pp.pp-sans .pp-no{display:none}
-
-/* ESSAIS du 23 décembre 2026, pas en ligne (« améliore cette partie », second tour) : ?pt=n les cinq grands noms, p la phrase, c la couverture reprise sur le ciel. */
-/* les mesures de la couverture : la colonne de 1284 px */
-.pp-vn .pp-in,.pp-vp .pp-in,.pp-vc .pp-in{--cl:min(1284px,100%)}
-.pp-vn .pp-li,.pp-vp .pp-li,.pp-vc .pp-li{display:flex;align-items:baseline;justify-content:space-between;gap:12px 40px;width:var(--cl)}
-.pp-vn .pp-pg,.pp-vp .pp-pg,.pp-vc .pp-pg,.pp-vn .pp-la,.pp-vp .pp-la,.pp-vc .pp-la{display:flex;flex-wrap:wrap;gap:10px 30px;margin:0;font:400 11px/1.5 Outfit,'Noto Serif SC',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:rgba(246,238,221,.86)}
-.pp-vn .pp-la,.pp-vp .pp-la,.pp-vc .pp-la{gap:10px 20px;letter-spacing:.14em}
-.pp-vn .pp-la a,.pp-vp .pp-la a,.pp-vc .pp-la a{opacity:.66;transition:opacity .4s,background-size .5s cubic-bezier(.2,.7,.2,1)}
-.pp-vn .pp-la a.on,.pp-vp .pp-la a.on,.pp-vc .pp-la a.on,.pp-vn .pp-la a:hover,.pp-vp .pp-la a:hover,.pp-vc .pp-la a:hover{opacity:1}
-.pp-vn .pp-la a.on,.pp-vp .pp-la a.on,.pp-vc .pp-la a.on{font-weight:500}
-
-/* au téléphone, les pages vont deux par deux */
-.pp-pg>span{display:contents}
-
-/* n : les cinq noms en grandes capitales, comme dans le menu du téléphone ; les étoiles et les fils d'or passent dans les lettres */
-.pp-vn .pp-in{--cl:min(1284px,100%,max(130vh,900px))}
-.pp-gn{width:var(--cl);display:flex;flex-direction:column;gap:clamp(20px,3vh,34px)}
-.pp-gn p{margin:0;display:flex;justify-content:space-between;align-items:flex-end}
-.pp-vn .pp-g{background:none;color:rgba(246,238,221,.94);transition:color .6s ease}
-.pp-g>span{display:block;font-family:'Libre Caslon Display','EB Garamond','Noto Serif SC',serif;line-height:.72;padding:.1em 0 .02em;letter-spacing:.005em;white-space:nowrap}
-.pp:lang(zh-Hans) .pp-g>span{line-height:1.04}
-.pp-vn .pp-gn:hover .pp-g{color:rgba(246,238,221,.3)}.pp-vn .pp-gn .pp-g:hover,.pp-vn .pp-gn .pp-g:focus-visible{color:#FFF8E8}
-.pp-vn .pp-li{display:grid;grid-template-columns:1fr auto 1fr;margin-top:clamp(28px,4.2vh,46px)}.pp-vn .pp-la{justify-content:flex-end}
-@media (prefers-reduced-motion:no-preference){.pp-vn .pp-g{clip-path:inset(-45% -3% 0)}.pp-vn .pp-g>span{transition:transform 1.15s calc(var(--i)*.1s) cubic-bezier(.2,.75,.15,1)}.pp-vn:not(.pp-lu) .pp-g>span{transform:translateY(112%)}}
-.pp-vn .pp-sa{display:flex;gap:10px 38px;margin:0;font:italic 400 21px/1.2 'EB Garamond','Noto Serif SC',serif;color:var(--c)}
-.pp-vn .pp-cr,.pp-vp .pp-cr{margin-top:22px}
-
-/* p : une phrase ; les mots qui mènent quelque part brillent */
-.pp-un{width:min(400px,72%)}
-.pp-vp .pp-ph{width:min(1284px,100%);margin:clamp(24px,3.8vh,42px) auto 0;font:400 clamp(30px,min(3.05vw,5.6vh),50px)/1.3 'Libre Caslon Display','EB Garamond','Noto Serif SC',serif;text-wrap:balance;color:rgba(246,238,221,.5)}
-.pp-vp .pp-ph a{color:#FBF4E4;white-space:normal}
-@media (prefers-reduced-motion:no-preference){.pp-vp .pp-ph a{transition:color 1.3s calc(.35s + var(--i)*.24s),background-size .5s cubic-bezier(.2,.7,.2,1)}.pp-vp:not(.pp-lu) .pp-ph a{color:rgba(246,238,221,.5)}}
-.pp-vp .pp-li{justify-content:center;gap:12px 60px;margin-top:clamp(28px,4.4vh,48px)}
-
-/* c : la couverture, avec le ciel à la place du tableau */
-.pp-vc .pp-in::before{flex-basis:clamp(84px,9vh,100px)}
-.pp-vc .pp-lo{position:relative;width:var(--cl);--cq:calc(min(1284px,100vw - 80px)/1284)}
-.pp-vc .pp-ms{width:24.2%;margin:0}
-.pp-vc .pp-w{margin-top:calc(var(--cq)*35)!important}
-.pp-vc .pp-ta{position:absolute;right:2px;top:calc(var(--cq)*-1);margin:0;display:flex;align-items:center;gap:.9em;font:400 calc(var(--cq)*13.87)/2 'Libre Caslon Text','EB Garamond',serif;letter-spacing:.26em;text-transform:uppercase;white-space:nowrap}
-.pp-ta span{display:block}.pp-ta .a1{text-align:right}.pp-ta .a2{text-align:left}
-.pp-ta i{font:italic 400 3.5em/1 'EB Garamond',serif;letter-spacing:0;text-transform:none;translate:0 -.04em}
-.pp-vc .pp-tag{position:absolute;right:2px;top:0;margin:0}
-.pp-ba{width:var(--cl);display:flex;justify-content:space-between;gap:12px 26px;margin-top:clamp(24px,3.6vh,40px);text-align:left}
-.pp-ba>div{flex:0 1 auto}.pp-ba p{margin:0}
-.pp-ba .k{font:500 10px/1.5 Outfit,'Noto Serif SC',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#F0DDB4}
-.pp-ba .t{margin-top:7px;font:italic 400 clamp(17px,1.95vh,19.5px)/1.25 'EB Garamond','Noto Serif SC',serif;color:var(--c)}
-.pp-ba .t a{white-space:normal}
-.pp-vc .pp-li{margin-top:clamp(28px,4.2vh,46px)}
-.pp-vc .pp-cr{width:var(--cl);margin-top:18px;text-align:left}
-
-@media (max-width:760px){
-  .pp-vn .pp-li,.pp-vp .pp-li,.pp-vc .pp-li{display:flex;flex-direction:column;align-items:center;gap:22px;margin-top:34px}
-  .pp-vn .pp-pg,.pp-vp .pp-pg,.pp-vc .pp-pg{justify-content:center;gap:16px 28px;font-size:11.5px;letter-spacing:.16em}
-  .pp-pg>span{display:flex;flex-basis:100%;justify-content:center;gap:28px}
-  .pp-vn .pp-la,.pp-vp .pp-la,.pp-vc .pp-la{gap:10px 26px;font-size:12px}
-  .pp-vn .pp-ci,.pp-vp .pp-ci,.pp-vc .pp-ci{order:9}
-  /* n */
-  .pp-vn .pp-in::before{flex-basis:84px}
-  .pp-gn{width:100%;gap:26px}.pp-gn p{display:flex;flex-direction:column;align-items:center;gap:26px}
-  .pp-vn .pp-sa{justify-content:space-between;width:100%;gap:16px}
-  /* p */
-  .pp-un{width:min(300px,80%)}
-  .pp-vp .pp-ph{font-size:31px;line-height:1.3;margin-top:26px}
-  /* c */
-  .pp-vc .pp-lo{display:flex;flex-direction:column;align-items:center}
-  .pp-vc .pp-ms{width:32%;margin:0 auto}.pp-vc .pp-w{margin-top:9px!important}
-  .pp-vc .pp-ta,.pp-vc .pp-tag{position:static;order:3;margin-top:16px}.pp-vc .pp-ta{font-size:8.4px}
-  .pp-ba{flex-direction:column;align-items:center;gap:20px;text-align:center;margin-top:38px}
-  .pp-ba .t{font-size:20px;margin-top:4px;text-wrap:balance}
-  .pp-vc .pp-cr{width:auto;text-align:center;margin-top:24px}
-}
