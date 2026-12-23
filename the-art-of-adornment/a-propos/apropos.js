@@ -1,5 +1,6 @@
 /* La page « À propos » et « Contact ». Les textes sont sa présentation de difiorini.com, dans les quatre langues ; la langue est celle choisie sur la revue.
-   Le portrait est sa photographie, en couleur, telle qu'elle l'a donnée (23 décembre 2026) ; à sa demande, un peu de mur en moins au-dessus de la tête. La page garde la forme du 22 décembre, qu'elle préfère :
+   Le portrait est sa photographie, en couleur (23 décembre 2026). À sa demande : moins de mur au-dessus de la tête, et un bouton doré peint à la pointe du V de sa robe.
+   Trois cadrages sont à l'essai tant qu'elle n'a pas choisi : ?cd=a le buste (par défaut), ?cd=b plus serré, ?cd=c en hauteur. La page garde la forme du 22 décembre, qu'elle préfère :
    pas de rubriques de CV (méthode, formation, langues, clients), pour qu'elle ne devienne pas une copie de difiorini.com. */
 (function () {
   'use strict';
@@ -17,6 +18,7 @@
     zh: ["关于本刊", "百科", "宝石词汇", "男子肖像，紫水晶凹雕。罗马，约公元前50–40年。纽约大都会艺术博物馆。公有领域。", "字体：Libre Caslon Display、EB Garamond、Outfit。", "Laura-Rachel Dubos di Fiorini 肖像"]
   };
   var MEL = ['laurarachel.dubos', 'gmail.com'], LI = 'https://www.linkedin.com/in/difiorini', PF = 'https://difiorini.com/', H = document.documentElement, M = document.querySelector('main'), F = document.querySelector('footer.f'), l = '';
+  var CD = (/[?&]cd=([abc])/.exec(location.search) || [0, 'a'])[1], CAD = { a: [520, 1875], b: [450, 2250], c: [490, 2000] }[CD];   /* largeur du volet (en unités de la page), hauteur du fichier */
   var CALME = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches, vu = null;
   try { l = localStorage.getItem('taoa-lang') || ''; } catch (e) {}
   if (!TX[l]) { l = (navigator.language || 'en').slice(0, 2).toLowerCase(); if (!TX[l]) l = 'en'; }
@@ -26,7 +28,7 @@
     H.lang = l === 'zh' ? 'zh-Hans' : l; document.title = u[0] + ' · The Art of Adornment';
     document.querySelector('.b nav').innerHTML = '<a href="#a-propos">' + u[0] + '</a><a href="#contact">' + u[1] + '</a>';
     M.innerHTML = '<section class="p">' + grand(u[0], 'a-propos', 'h1') +
-      '<figure><img src="../une/ap-portrait.webp" srcset="../une/ap-portrait-m.webp 900w, ../une/ap-portrait.webp 1500w" sizes="(max-width:760px) 92vw, 38vw" width="1500" height="2010" alt="' + x[5] + '"></figure>' +
+      '<figure><img src="../une/ap-portrait-' + CD + '.webp" srcset="../une/ap-portrait-' + CD + '-m.webp 900w, ../une/ap-portrait-' + CD + '.webp 1500w" sizes="(max-width:760px) 92vw, 40vw" width="1500" height="' + CAD[1] + '" alt="' + x[5] + '"></figure>' +
       '<div class="q"><p class="n"><span>Laura-Rachel</span> <span>Dubos di Fiorini</span></p><p class="in">' + t.intro + '</p><p class="rv">' + u[5] + '</p></div></section>' +
       '<section class="s">' + t.suite.map(function (s) { return '<div><h3>' + s[0] + '</h3><div>' + s[1].map(function (p) { return '<p>' + p + '</p>'; }).join('') + '</div></div>'; }).join('') + '</section>' +
       '<section class="c">' + grand(u[1], 'contact', 'h2') + '<img class="sc" src="../une/v-intaille.webp" width="571" height="790" alt="">' +
@@ -51,6 +53,7 @@
   }
   function vise() { var e = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (e) e.scrollIntoView({ block: 'start' }); }
   document.querySelector('.lg').addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (!b) return; l = b.dataset.l; try { localStorage.setItem('taoa-lang', l); } catch (e) {} H.classList.remove('deb'); page(); });
+  H.style.setProperty('--pw', CAD[0]);
   addEventListener('resize', ajuste); if (!CALME) H.classList.add('deb'); page(); vise();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ajuste(); if (scrollY < 40 || location.hash.length > 1) vise(); });
 })();
