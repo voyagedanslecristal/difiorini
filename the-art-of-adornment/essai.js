@@ -55,7 +55,7 @@
       fzd: [['−142\u202f000', 'À Bizmoune, trente-trois coquillages percés, les plus anciennes parures connues.', 'purpose'], ['1530', 'François Ier déclare inaliénables huit joyaux de la Couronne.', 'public-luxury'], ['1772', 'Lavoisier soumet des diamants au feu et les regarde disparaître.', 'forever'], ['1887', 'La République disperse aux enchères les diamants de la Couronne.', 'public-luxury'], ['1919', 'Cartier met en vente la Tank, fabriquée à six exemplaires.', 'icon'], ['1924', 'La justice française juge que les perles de culture sont bien des perles.', 'trust'], ['1928', 'Le grand collier de Patiala est achevé : 2\u202f930 diamants, près de mille carats.', 'art-deco-india'], ['1933', 'Van Cleef & Arpels dépose le brevet du serti mystérieux.', 'hand'], ['1947', 'Frances Gerety écrit pour De Beers « A\u00a0Diamond Is\u00a0Forever ».', 'forever'], ['1968', 'L’Alhambra naît chez Van Cleef & Arpels.', 'virtues'], ['1983', 'Cartier décide de constituer la collection de ses propres créations.', 'archive'], ['2003', 'Le processus de Kimberley certifie l’origine des diamants bruts.', 'inclusion'], ['2025', 'Huit joyaux de la Couronne quittent la galerie d’Apollon par une fenêtre.', 'public-luxury']],
       nl: ['La lettre de The Art of Adornment', 'Les nouveaux essais de la revue, dans votre boîte aux lettres.', 'Votre adresse électronique', 'S’inscrire', 'Exemple', 'Formulaire d’exemple : aucune adresse n’est enregistrée pour l’instant.'],
       cr: 'Images : ' + MET + ', et collections citées en légende. Œuvres du domaine public, sauf licence indiquée.',
-      foot: ['La revue', 'À propos', 'Tous les essais', 'Contact', 'Éditions'],
+      foot: ['À propos', 'Tous les essais', 'Contact', 'Éditions'],
       fg: [['142 000', 'ans', 'l’âge des plus anciennes parures connues', 'purpose'], ['88', 'M€', 'l’estimation des huit joyaux dérobés au Louvre', 'public-luxury'], ['22', 'm', 'le côté du cube que formerait tout l’or jamais extrait', 'gold'], ['1', 'milliard d’années', 'l’âge d’un diamant naturel', 'lab-grown']] },
     en: { figs: 'In figures', next: 'Read next', share: 'Share', copy: 'Copy link', copied: 'Link copied', mail: 'Email',
       gal: 'Gallery', prev: 'Previous', nxt: 'Next', som: 'Contents', find: 'Search the review', close: 'Close', none: 'No essay matches.',
@@ -67,7 +67,7 @@
       fzd: [['−142,000', 'At Bizmoune, thirty-three pierced shells, the oldest known adornments.', 'purpose'], ['1530', 'Francis I declares eight Crown jewels inalienable.', 'public-luxury'], ['1772', 'Lavoisier subjects diamonds to fire and watches them disappear.', 'forever'], ['1887', 'The Republic disperses the Crown diamonds at auction.', 'public-luxury'], ['1919', 'Cartier puts the Tank on sale, made in six examples.', 'icon'], ['1924', 'French justice rules that cultured pearls are indeed pearls.', 'trust'], ['1928', 'The great Patiala necklace is completed: 2,930 diamonds, nearly a thousand carats.', 'art-deco-india'], ['1933', 'Van Cleef & Arpels files the patent for the Mystery Set.', 'hand'], ['1947', 'Frances Gerety writes “A\u00a0Diamond Is\u00a0Forever” for De Beers.', 'forever'], ['1968', 'The Alhambra is born at Van Cleef & Arpels.', 'virtues'], ['1983', 'Cartier decides to assemble a collection of its own creations.', 'archive'], ['2003', 'The Kimberley Process certifies the origin of rough diamonds.', 'inclusion'], ['2025', 'Eight Crown jewels leave the Galerie d’Apollon through a window.', 'public-luxury']],
       nl: ['The Art of Adornment letter', 'New essays from the review, in your inbox.', 'Your email address', 'Subscribe', 'Sample', 'Sample form: no address is recorded yet.'],
       cr: 'Images: ' + MET + ', and collections named in the captions. Public-domain works, unless a licence is given.',
-      foot: ['The review', 'About', 'All essays', 'Contact', 'Editions'],
+      foot: ['About', 'All essays', 'Contact', 'Editions'],
       fg: [['142,000', 'years', 'the age of the oldest known adornments', 'purpose'], ['€88', 'm', 'the estimated value of the eight jewels stolen from the Louvre', 'public-luxury'], ['22', 'm', 'the side of the cube all the gold ever mined would form', 'gold'], ['1', 'billion years', 'the age of a natural diamond', 'lab-grown']] },
     it: { figs: 'In cifre', next: 'Da leggere poi', share: 'Condividi', copy: 'Copia il link', copied: 'Link copiato', mail: 'E-mail',
       gal: 'Galleria', prev: 'Precedente', nxt: 'Successivo', som: 'Sommario', find: 'Cerca nella rivista', close: 'Chiudi', none: 'Nessun saggio corrisponde.',
@@ -79,7 +79,7 @@
       fzd: [['−142.000', 'A Bizmoune, trentatré conchiglie forate, i più antichi ornamenti conosciuti.', 'purpose'], ['1530', 'Francesco I dichiara inalienabili otto gioielli della Corona.', 'public-luxury'], ['1772', 'Lavoisier sottopone dei diamanti al fuoco e li guarda scomparire.', 'forever'], ['1887', 'La Repubblica disperde all’asta i diamanti della Corona.', 'public-luxury'], ['1919', 'Cartier mette in vendita il Tank, prodotto in sei esemplari.', 'icon'], ['1924', 'La giustizia francese stabilisce che le perle coltivate sono vere perle.', 'trust'], ['1928', 'La grande collana di Patiala è terminata: 2.930 diamanti, quasi mille carati.', 'art-deco-india'], ['1933', 'Van Cleef & Arpels deposita il brevetto del Serti Mystérieux.', 'hand'], ['1947', 'Frances Gerety scrive per De Beers «A\u00a0Diamond Is\u00a0Forever».', 'forever'], ['1968', 'L’Alhambra nasce da Van Cleef & Arpels.', 'virtues'], ['1983', 'Cartier decide di costituire una collezione delle proprie creazioni.', 'archive'], ['2003', 'Il Processo di Kimberley certifica l’origine dei diamanti grezzi.', 'inclusion'], ['2025', 'Otto gioielli della Corona lasciano la Galleria di Apollo da una finestra.', 'public-luxury']],
       nl: ['La lettera di The Art of Adornment', 'I nuovi saggi della rivista, nella vostra casella.', 'Il vostro indirizzo e-mail', 'Iscriviti', 'Esempio', 'Modulo di esempio: per ora nessun indirizzo viene registrato.'],
       cr: 'Immagini: ' + MET + ', e collezioni citate nelle didascalie. Opere di pubblico dominio, salvo licenza indicata.',
-      foot: ['La rivista', 'Chi siamo', 'Tutti i saggi', 'Contatti', 'Edizioni'],
+      foot: ['Chi siamo', 'Tutti i saggi', 'Contatti', 'Edizioni'],
       fg: [['142.000', 'anni', 'l’età dei più antichi ornamenti conosciuti', 'purpose'], ['88', 'mln €', 'la stima degli otto gioielli rubati al Louvre', 'public-luxury'], ['22', 'm', 'il lato del cubo che formerebbe tutto l’oro mai estratto', 'gold'], ['1', 'miliardo di anni', 'l’età di un diamante naturale', 'lab-grown']] },
     zh: { figs: '数字', next: '延伸阅读', share: '分享', copy: '复制链接', copied: '已复制', mail: '邮件',
       gal: '图集', prev: '上一页', nxt: '下一页', som: '目录', find: '搜索本刊', close: '关闭', none: '没有相符的文章。',
@@ -91,7 +91,7 @@
       fzd: [['14.2万年前', '比兹穆纳洞穴出土三十三枚穿孔贝壳，为已知最古老的饰物。', 'purpose'], ['1530', '弗朗索瓦一世宣布八件王冠珠宝不可转让。', 'public-luxury'], ['1772', '拉瓦锡将钻石置于火中，看着它们消失。', 'forever'], ['1887', '共和国将王冠钻石拍卖散尽。', 'public-luxury'], ['1919', '卡地亚发售Tank腕表，仅制作六枚。', 'icon'], ['1924', '法国法院裁定养殖珍珠确为珍珠。', 'trust'], ['1928', '帕蒂亚拉大项链完成：2930颗钻石，近千克拉。', 'art-deco-india'], ['1933', '梵克雅宝为隐秘式镶嵌申请专利。', 'hand'], ['1947', '弗朗西丝·格瑞蒂为戴比尔斯写下“A\u00a0Diamond Is\u00a0Forever”。', 'forever'], ['1968', 'Alhambra四叶草在梵克雅宝诞生。', 'virtues'], ['1983', '卡地亚决定建立自家作品的典藏。', 'archive'], ['2003', '金伯利进程开始认证毛坯钻石的来源。', 'inclusion'], ['2025', '八件王冠珠宝从阿波罗长廊的窗口离开。', 'public-luxury']],
       nl: ['The Art of Adornment 通讯', '本刊新文章，直达您的邮箱。', '您的电子邮箱', '订阅', '示例', '示例表单：目前不会保存任何地址。'],
       cr: '图片：纽约大都会艺术博物馆及图注所列藏品机构。除注明许可者外，均为公有领域作品。',
-      foot: ['关于本刊', '简介', '全部文章', '联系', '语言版本'],
+      foot: ['简介', '全部文章', '联系', '语言版本'],
       fg: [['14.2', '万年', '已知最古老饰物的年代', 'purpose'], ['8800', '万欧元', '卢浮宫失窃的八件珠宝的估值', 'public-luxury'], ['22', '米', '迄今开采的全部黄金所能铸成的立方体边长', 'gold'], ['10', '亿年', '一颗天然钻石的年龄', 'lab-grown']] }
   };
   function tx() { return TX[L()] || TX.en; }
@@ -300,13 +300,15 @@
 
   /* ---------- habillages ; tous peuvent être rejoués sans dommage ---------- */
   function foot() {
-    var f = host.querySelector('.pv-ft'); if (!f || f.children.length < 4) return;
+    var f = host.querySelector('.pv-ft'); if (!f || (!f.dataset.tr && f.children.length < 4)) return;
     if (!f.dataset.tr) {
       f.dataset.tr = '1'; var c = f.children, t = tx().foot, bl = f.nextElementSibling; while (bl && !bl.classList.contains('pv-bl')) bl = bl.nextElementSibling;
-      c[2].innerHTML = '<div class="pv-cap"></div><div class="pv-fl"><a></a><br><a></a><br><a></a></div>';
-      c[2].querySelector('.pv-cap').textContent = t[0]; [].forEach.call(c[2].querySelectorAll('a'), function (a, i) { a.textContent = t[i + 1]; });
+      /* « Sans titre, le nom suffit » (choix de Laura-Rachel, 23 décembre 2026, à la place de l'intitulé « La revue ») :
+         À propos, Tous les essais et Contact passent sous le nom de la publication ; la troisième colonne disparaît. Mise en page : essai.css, .pv-st */
+      var rv = el('div', 'pv-fl pv-suite'); rv.innerHTML = '<a></a> · <a></a> · <a></a>'; [].forEach.call(rv.children, function (a, i) { a.textContent = t[i]; });
       c[3].innerHTML = '<div class="pv-cap"></div><div class="pv-fl"><a>English</a> · <a>Français</a><br><a>Italiano</a> · <a>中文</a></div>';
-      c[3].querySelector('.pv-cap').textContent = t[4];
+      c[3].querySelector('.pv-cap').textContent = t[3];
+      c[0].appendChild(rv); f.removeChild(c[2]); f.classList.add('pv-st');
       if (bl && bl.firstElementChild) bl.firstElementChild.textContent = '© The Art of Adornment';
     }
     if (!f.parentNode.querySelector('.cr')) f.parentNode.insertBefore(el('div', 'cr', tx().cr), f.nextSibling);
