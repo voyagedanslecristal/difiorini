@@ -8,8 +8,8 @@
   var q = location.search, H = document.documentElement, V = {};
   /* validé par Laura-Rachel le 22 décembre (« je valide ») : sa frise des époques en grand, seule chronologie, l'époque survolée s'ouvre (ep=b) ;
      le ciel emplit toute la section (ci=1) ; trois légendes sous le globe (al=4). Sur écran large seulement : le téléphone garde l'atlas d'avant. */
-  var DEF = { ep: 'b', /* al : le 22 décembre au soir, Laura-Rachel revient à l'almanach compact (?al=4 remet les trois légendes) */ tl: '2', fz: '5', bg: '1' };   /* bg 1 : « une seule ligne », choisie par Laura-Rachel le 23 décembre (?bg=0 : l'almanach d'avant) */   /* 22 décembre, 12 h 05 (Laura-Rachel) : « les étoiles autour du globe ne doivent pas dépasser partout ailleurs, finalement, car ça gêne la lecture » : le ciel reste autour du globe (?ci=1 le fait déborder) · fz 5 : « la poussière d'étoiles », choisie par Laura-Rachel le 22 décembre */
-  ['ep', 'rg', 'al', 'ci', 'tl', 'fz', 'bg'].forEach(function (k) { var m = q.match(new RegExp('[?&]' + k + '=([0-9a-z]+)')), v = m ? m[1] : DEF[k]; if (v && v !== '0') { V[k] = v; H.classList.add('v21-' + k + v); } });
+  var DEF = { ep: 'b', /* al : le 22 décembre au soir, Laura-Rachel revient à l'almanach compact (?al=4 remet les trois légendes) */ tl: '2', fz: '5', bg: '1', vp: '2', fy: '1' };   /* fy 1 : « l'étoile », finition de la frise choisie par Laura-Rachel le 23 décembre */   /* bg 1 : « une seule ligne », choisie par Laura-Rachel le 23 décembre (?bg=0 : l'almanach d'avant) */   /* 22 décembre, 12 h 05 (Laura-Rachel) : « les étoiles autour du globe ne doivent pas dépasser partout ailleurs, finalement, car ça gêne la lecture » : le ciel reste autour du globe (?ci=1 le fait déborder) · fz 5 : « la poussière d'étoiles », choisie par Laura-Rachel le 22 décembre */
+  ['ep', 'rg', 'al', 'ci', 'tl', 'fz', 'bg', 'vp', 'fy'].forEach(function (k) { var m = q.match(new RegExp('[?&]' + k + '=([0-9a-z]+)')), v = m ? m[1] : DEF[k]; if (v && v !== '0') { V[k] = v; H.classList.add('v21-' + k + v); } });
   if (V.ep === '6' || V.ep === '7') H.classList.add('v21-ep4');                /* quatrième tour : mêmes bases que le 4, bijoux beaucoup plus grands */
   function root() { var h = document.querySelector('#host .tg-h'); return h && h.shadowRoot; }
   /* 22 décembre : en-tête léger (?tl=) ; le nom du lieu, dans la fiche, descend de 73 à 54 px */
@@ -18,7 +18,7 @@
          et « Voir … de près » ne recouvre plus la légende de la Lune : il monte au-dessus de la ligne lieu / Soleil / Lune, sur un fond plein */
       (window.innerWidth >= 760 ? '#nc .nn{font-size:46px!important;line-height:1.3!important}#mp-ad{font-size:20px!important}#nc .nt{font-size:18.5px!important;line-height:1.45!important}#nc .cot{font-size:15px!important}' + (V.al === '4' ? '#mp-czb{bottom:118px!important;background:rgba(246,243,236,.95)!important}' : '') : '') + (window.innerWidth < 760 ? '#stage{height:' + (window.V21PH || 600) + 'px!important}#nc .nn{font-size:44px!important}#card{margin-top:30px!important}' +
       /* « trop disparate » : sous le globe, deux lignes rangées sur la marge du texte : « Voir de près » et le zoom, puis le Soleil et la Lune */
-      '#stage .tools{top:auto!important;bottom:0!important;right:0!important}#mp-czb{top:auto!important;left:0!important;right:auto!important;bottom:1px!important}#stage .hlw{top:auto!important;left:0!important;right:0!important;bottom:54px!important;border-top:1px solid rgba(38,34,30,.16);border-bottom:1px solid rgba(38,34,30,.16);padding:12px 0 12px}'   /* 13 h 02 : « le Voir Paris de près doit être en dessous » */ : '');   /* téléphone, 22 décembre : « plus aéré, c'est fouillis » : de l'air autour du globe */ r.appendChild(st); }, 300); }
+      '#stage .tools{top:auto!important;bottom:0!important;right:0!important}#mp-czb{top:auto!important;left:0!important;right:auto!important;bottom:1px!important}#stage .hlw{top:auto!important;left:0!important;right:0!important;bottom:54px!important;border-top:1px solid rgba(38,34,30,.16);border-bottom:1px solid rgba(38,34,30,.16);padding:12px 0 12px}'   /* 13 h 02 : « le Voir Paris de près doit être en dessous » */ : '');   /* téléphone, 22 décembre : « plus aéré, c'est fouillis » : de l'air autour du globe */ r.appendChild(st); setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 60); }, 300); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   /* ——— la frise du temps ——— */
@@ -138,9 +138,12 @@
     var on = rl.querySelector('.tk.on'), oi = on ? on.dataset.i : '', hv = era.__hv != null ? era.__hv : (window.V21HV != null ? String(window.V21HV) : null), cur = hv != null ? hv : oi, tg = null;
     [].forEach.call(era.querySelectorAll('.v21-t'), function (u) { var o = u.dataset.i === oi, h = u.dataset.i === hv; if (u.classList.contains('on') !== o) u.classList.toggle('on', o); if (u.classList.contains('hv') !== h) u.classList.toggle('hv', h); if (u.dataset.i === cur) tg = u; });
     var lb2 = era.querySelector('.v21-lb'); if (!tg) { lb2.style.opacity = 0; return; }
-    var p = PL[+cur], ad = root() && root().getElementById('mp-ad'), r1 = tg.getBoundingClientRect(), r0 = era.getBoundingClientRect(), x = r1.left - r0.left, dt = cur === oi && ad ? ad.textContent : '';
-    if (lb2.dataset.s !== cur + '|' + dt + '|' + p.n) { lb2.dataset.s = cur + '|' + dt + '|' + p.n; lb2.querySelector('b').textContent = p.n; lb2.querySelector('em').textContent = dt; }
-    var hw = lb2.offsetWidth / 2; lb2.style.left = Math.max(hw, Math.min(r0.width - hw, x)).toFixed(1) + 'px'; lb2.style.setProperty('--lx', x.toFixed(1) + 'px'); lb2.style.opacity = 1;
+    var p = PL[+cur], ad = root() && root().getElementById('mp-ad'), r1 = tg.getBoundingClientRect(), r0 = era.getBoundingClientRect(), x = r1.left + r1.width / 2 - r0.left,   /* l'axe de l'étoile */ dt = window.__atDate ? (window.__atDate(+cur) || '') : (cur === oi && ad ? ad.textContent : '');   /* 23 décembre : pendant « Voyager dans le temps », l'étiquette prenait le nom du lieu suivant avec la date du précédent */
+    if (lb2.dataset.s !== cur + '|' + dt + '|' + p.n) { lb2.dataset.s = cur + '|' + dt + '|' + p.n; lb2.classList.remove('v21-in'); void lb2.offsetWidth; lb2.classList.add('v21-in'); lb2.querySelector('b').textContent = p.n; lb2.querySelector('em').textContent = dt; }
+    /* 23 décembre : l'étiquette se place sur l'axe de l'étoile par mesure directe (elle tombait une soixantaine de pixels à côté) : on pose, on mesure, on corrige l'écart */
+    var rl0 = lb2.getBoundingClientRect(), w = rl0.width, cible = Math.max(r0.left + w / 2, Math.min(r0.right - w / 2, r1.left + r1.width / 2)), ec = cible - (rl0.left + w / 2);
+    if (Math.abs(ec) > .4) { lb2.style.left = ((parseFloat(lb2.style.left) || 0) + ec).toFixed(1) + 'px'; }
+    lb2.style.setProperty('--dx', (r1.left + r1.width / 2 - cible).toFixed(1) + 'px'); lb2.style.setProperty('--sy', (parseFloat(tg.style.top) || 0).toFixed(1) + 'px'); lb2.style.opacity = 1;
   }
   if (V.ep === 'a' || V.ep === 'b') setInterval(frise, 150);
 
@@ -227,7 +230,7 @@
       '@media (prefers-reduced-motion:reduce){.v21l>*,.v21p>*,.v21v{animation:none}}' +
       (B === '1' ?
         '#stage .hlw{left:0!important;right:0!important;bottom:0!important}.hl.alm{border-top:1px solid rgba(168,132,63,.45);padding:0;height:46px;align-items:center}.v21l{display:flex;gap:34px;align-items:center;font:400 17px/1 "EB Garamond","Noto Serif SC",serif;font-variant-numeric:lining-nums}.v21l>span{display:flex;gap:10px;align-items:center;white-space:nowrap}.v21l svg{width:19px;height:19px}' +
-        '#stage .tools{bottom:5px!important;right:-10px!important}#nc .v21v{display:flex;width:max-content;margin:8px auto 0}#nc #mp-ai{cursor:zoom-in}' : '') +
+        '#stage .tools{bottom:5px!important;right:-10px!important}#nc .v21v{display:flex;width:max-content;margin:8px auto 0}#nc #mp-ai{cursor:zoom-in;pointer-events:auto}' : '') +
       (B === '2' ?
         '#stage .hlw{left:0!important;right:0!important;bottom:4px!important}.hl.alm{justify-content:center;padding-left:8%}.v21p{display:block;text-align:center;font:italic 400 18.5px/1.45 "EB Garamond","Noto Serif SC",serif;font-variant-numeric:lining-nums}.v21p>span{display:block;white-space:nowrap}' +
         '#stage .tools{bottom:auto!important;top:50%!important;right:-12px!important;flex-direction:column}#atlas #stage .tools #zo{order:1}#nc .nco{position:relative}#nc .v21v{position:absolute;right:0;top:0;translate:0 -3px;font-size:17.5px}' : '') +
@@ -246,6 +249,29 @@
     st0.textContent = '#host .tg > .mp-rule.v19{position:absolute!important;left:0;top:var(--v21-voy,88px);width:auto!important;min-height:0!important;margin:0!important;height:auto!important;z-index:4}#host .tg > .mp-rule.v19 .mp-voy{position:static!important;padding:0!important;white-space:nowrap}#host .tg > .mp-rule.v19 .mp-rl{position:absolute!important;width:var(--v21-w,972px)}#host .tg{position:relative}' +
       '@media (min-width:760px){#host .tg > .mp-ixb{translate:0 4px}}@media (max-width:759px){html[class*=v21-tl] #host .tg > .mp-era.v19{margin-top:66px!important}#host .tg > .mp-rule.v19 .mp-voy{padding:10px 0!important}}';
     document.head.appendChild(st0);
+    /* 23 décembre, 9 h 04 (Laura-Rachel, sur « Voir Kimberley de près ») : « plus élégant, pas animé ». Compositions immobiles, sans loupe ni soulignement (rien sans ?vp=) :
+       ?vp=1 en petites capitales au-dessus du nom, comme « Septembre 1792 / Paris » sur la frise · ?vp=2 le nom en grand, « voir » et « de près » en italique d'or autour · ?vp=3 une ligne de capitales espacées, comme la légende d'une planche gravée */
+    if (V.vp) {
+      var T1 = V.vp === '1' ? '{display:block;text-align:center;white-space:nowrap}§ .p{display:block;font:500 9.5px/1 Outfit,"Noto Serif SC",sans-serif;letter-spacing:.24em;margin-right:-.24em;text-transform:uppercase;color:#8A682C}§ .n{display:block;margin-top:9px;font:400 28px/1.05 "Libre Caslon Display","EB Garamond","Noto Serif SC",serif;color:#26221E}'
+        : V.vp === '2' ? '{display:block;white-space:nowrap;font:italic 400 18.5px/1.1 "EB Garamond","Noto Serif SC",serif;color:#8A682C}§ .n{font:400 29px/1.1 "Libre Caslon Display","EB Garamond","Noto Serif SC",serif;color:#26221E;margin:0 .1em}'
+        : '{display:block;white-space:nowrap;font:400 14.5px/1.2 "Libre Caslon Display","EB Garamond","Noto Serif SC",serif;letter-spacing:.2em;margin-right:-.2em;text-transform:uppercase;color:#6B5630}';
+      CSS += '#nc .v21v{display:block;margin:' + (V.vp === '1' ? 16 : 14) + 'px auto 0;animation:none}#nc .v21v .t0' + T1.replace(/§/g, '#nc .v21v') + '#nc .v21v span{border:0;padding:0;transition:color .2s}#nc .v21v:hover span{color:#A12C1C}' +
+        '@media (max-width:759px){#mp-czb .i{display:none!important}#mp-czb .t{border:0!important;padding:' + (V.vp === '1' ? '6px 0 0' : '0') + '!important}#mp-czb .t0' + T1.replace(/§/g, '#mp-czb').replace('text-align:center', 'text-align:left').replace(/29px|28px/, '24px').replace('18.5px', '17px').replace('14.5px', '13px').replace('letter-spacing:.2em', 'letter-spacing:.13em').replace('margin-top:9px', 'margin-top:6px') + '}';
+    }
+    /* le texte composé : le bouton de mep.js donne la phrase dans la langue du moment ; le nom du lieu y est mis à part */
+    function compose(tout, lg) {
+      var on = document.querySelector('#host .mp-rl .tk.on'), pl = on && window.PL && window.PL[+on.dataset.i], nom = pl ? pl.n : '', k = nom ? tout.indexOf(nom) : -1; if (k < 0) return '';
+      var n = '<span class="n">' + esc(nom) + '</span>';
+      return '<span class="t0">' + (V.vp === '1' ? '<span class="p">' + esc(PRES[lg] || PRES.en) + '</span>' + n : esc(tout.slice(0, k)) + (V.vp === '2' ? n : esc(nom)) + esc(tout.slice(k + nom.length))) + '</span>';
+    }
+    function approche(v, z, lg) {
+      var tout = z.dataset.t || ''; if (v.dataset.t === tout + lg) return; var h = compose(tout, lg); if (!h) return;
+      v.dataset.t = tout + lg; v.setAttribute('aria-label', tout); v.innerHTML = h;
+    }
+    if (V.vp) setInterval(function () {                                       /* téléphone : même écriture pour le bouton sous le globe */
+      if (!TEL()) return; var r = root(), z = r && r.getElementById('mp-czb'), t = z && z.lastChild; if (!z || !z.dataset.t || t.querySelector('.t0') || (r.getElementById('atlas') || {}).dataset.cz) return;
+      var h = compose(z.dataset.t, (H.lang || 'fr').slice(0, 2)); if (h) t.innerHTML = h;
+    }, 150);
     window.V21AL = function (hl, d) {
       var lg = (H.lang || 'fr').slice(0, 2), sig = [B, d.n, d.rs.join(), d.ph, lg, TEL()].join('|'); if (hl.dataset.v21 === sig && (hl.firstChild || B === '3')) return; hl.dataset.v21 = sig;
       var a = esc(d.rs[0]), b = esc(d.rs[1]), ok = a && b, ph = esc(d.ph.toLowerCase());
@@ -280,7 +306,8 @@
       if (B === '1' ? v.parentNode !== ai.parentNode || v.previousElementSibling !== apres : v.parentNode !== co) { if (B === '1') apres.parentNode.insertBefore(v, apres.nextSibling); else co.appendChild(v); }
       var ic = z.querySelector('.i svg'), pres = !!(at && at.dataset.cz), tx = B === '1' ? z.textContent.trim() : (PRES[lg] || PRES.en), off = pres || !z.classList.contains('v');
       if (v.hidden !== off) v.hidden = off;
-      if (!pres && ic && v.dataset.t !== tx) { v.dataset.t = tx; v.innerHTML = ic.outerHTML + '<span></span>'; v.lastChild.textContent = tx; v.setAttribute('aria-label', z.textContent.trim()); }
+      if (V.vp && B === '1') { if (!pres) approche(v, z, lg); }
+      else if (!pres && ic && v.dataset.t !== tx) { v.dataset.t = tx; v.innerHTML = ic.outerHTML + '<span></span>'; v.lastChild.textContent = tx; v.setAttribute('aria-label', z.textContent.trim()); }
       if (B === '1' && !ai.__v21) { ai.__v21 = 1; ai.addEventListener('click', function () { if (!TEL() && !v.hidden) v.click(); }); }
     }, 200);
   })();

@@ -80,6 +80,7 @@
     else if (genre === 'pointe') { for (i = 0; i < 6; i++) { ax(0, i * T3 + .1); ax(.78, i * T3 + .1, e * (i % 2 ? 1 : .8)); } N.push({ n: [-1, .12, .2], x: e * .35 }); st = [0, 30, .05, 0]; }      /* pointe de quartz */
     else if (genre === 'ortho') { [.96, -.96, Math.PI - .96, Math.PI + .96].forEach(function (a) { ax(0, a); ax(.75, a, e); }); ax(0, T2); ax(0, -T2); ax(.95, T2, e * .9); ax(.95, -T2, e * .9); bout(-1, e * .6); st = [30, 0, .07, 0]; }
     else if (genre === 'tetra') { for (i = 0; i < 4; i++) { ax(0, i * T2 + .5); ax(.85, i * T2 + .5, e); ax(-.85, i * T2 + .5, e); } }
+    else if (genre === 'cube') { [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]].forEach(pz); j = .02; st = [0, 40, .05, 0]; }                                       /* cube strié de la pyrite */
     else { ng = ng || 30; for (i = 0; i < ng; i++) { var zz = 1 - (i + .5) / (ng / 2), rr = Math.sqrt(1 - zz * zz), th = i * 2.39996; pz([rr * Math.cos(th) + (rnd() - .5) * .4, rr * Math.sin(th) + (rnd() - .5) * .4, zz + (rnd() - .5) * .4]); } j = .1; rd = 11; }
     if (!rd) { j *= 3; N.forEach(function (o) { o.x += rnd() * rnd() * .16; }); var nc = 9 + Math.floor(rnd() * 5); for (i = 0; i < nc; i++) { var u = rnd() * 2 - 1, w = rnd() * 6.283, q = Math.sqrt(1 - u * u); N.push({ n: [u * .8, q * Math.cos(w), q * Math.sin(w)], x: -.03 + rnd() * .09 }); } rd = -(13 + rnd() * 6); }
     return { N: N.map(function (o) { return { n: nrm([o.n[0] + (rnd() - .5) * j * 2, o.n[1] + (rnd() - .5) * j * 2, o.n[2] + (rnd() - .5) * j * 2]), x: o.x }; }), st: st, rd: rd };
@@ -94,7 +95,7 @@
     return V;
   }
 
-  /* ——— les treize pierres ——— */
+  /* ——— les pierres ——— */
   var DEF = {
     'Diamant': { t: brillant(1, 1), b: 'octa', ior: 2.42, disp: .075, c: [1, 1, 1], ab: 0, m: 0, x: 0 },
     'Rubis': { t: brillant(1, .86, { table: .6 }), b: 'bipy', ior: 1.77, disp: .018, c: [.9, .02, .1], ab: 1.1, m: 0 },
@@ -128,7 +129,34 @@
     'Pierre de lune': { t: ellipsoide(1, .78, .5), b: 'galet', c: [.8, .84, .88], c2: [.5, .68, 1], ab: 3, m: 5 },
     'Malachite': { t: ellipsoide(1, .82, .3), b: 'galet', c: [.015, .27, .16], c2: [.2, .7, .46], ab: 2, m: 5, lu: .2 },
     'Corail': { t: ellipsoide(1, .78, .44), b: 'galet', c: [.84, .26, .19], c2: [.95, .47, .37], ab: 0, m: 5, cr: [.9, .86, .8, .25] },
-    'Jais': { t: brillant(1, .86, { table: .34, couronne: 30, lu: .5, ng: 24 }), b: 'galet', c: [.018, .018, .022], c2: [.07, .07, .08], ab: 0, m: 5 }
+    'Jais': { t: brillant(1, .86, { table: .34, couronne: 30, lu: .5, ng: 24 }), b: 'galet', c: [.018, .018, .022], c2: [.07, .07, .08], ab: 0, m: 5 },
+    /* les vingt-six pierres ajoutées le 23 décembre 2026 (toujours à la suite : le hasard de chaque brut dépend de son rang) */
+    'Saphir padparadscha': { t: brillant(.98, .84, { table: .58 }), b: 'baril', ior: 1.77, disp: .018, c: [1, .52, .32], ab: .72, m: 0 },
+    'Morganite': { t: degres(1, .76, .24), b: 'hex', ior: 1.58, disp: .014, c: [1, .7, .62], ab: .55, m: 0 },
+    'Héliodore': { t: degres(1, .78, .24), b: 'prisme', ior: 1.58, disp: .014, c: [.97, .82, .16], ab: .62, m: 0 },
+    'Tsavorite': { t: brillant(1, .78, { table: .56 }), b: 'dodeca', ior: 1.74, disp: .028, c: [.06, .68, .22], ab: .9, m: 0 },
+    'Spessartite': { t: brillant(.96, .86, { table: .56 }), b: 'dodeca', ior: 1.8, disp: .027, c: [.98, .38, .03], ab: .9, m: 0 },
+    'Rhodolite': { t: brillant(1, .8, { table: .55 }), b: 'dodeca', ior: 1.76, disp: .024, c: [.82, .1, .42], ab: .9, m: 0 },
+    'Tourmaline Paraíba': { t: brillant(1, .76, { table: .56 }), b: 'tri', x: .16, ior: 1.63, disp: .017, c: [.04, .8, .86], ab: .72, m: 0 },
+    'Rubellite': { t: degres(1, .7, .24), b: 'tri', x: .16, ior: 1.63, disp: .017, c: [.9, .05, .3], ab: .95, m: 0 },
+    'Iolite': { t: degres(1, .8, .26), b: 'ortho', ior: 1.54, disp: .017, c: [.34, .34, .86], ab: .66, m: 0 },
+    'Sphène': { t: brillant(1, 1, { table: .55 }), b: 'ortho', x: .12, ior: 1.95, disp: .052, c: [.74, .8, .12], ab: .62, m: 0 },
+    'Kunzite': { t: degres(1, .7, .2), b: 'ortho', ior: 1.67, disp: .017, c: [.93, .64, .9], ab: .55, m: 0 },
+    'Œil-de-chat': { t: ellipsoide(1, .8, .56), b: 'galet', c: [.5, .4, .1], c2: [1, .97, .72], ab: 4, m: 5, cr: [.45, .38, .26, .45] },
+    'Œil-de-tigre': { t: ellipsoide(1, .8, .46), b: 'galet', c: [.16, .065, .02], c2: [.9, .58, .16], ab: 5, m: 5, cr: [.3, .2, .12, .5] },
+    'Calcédoine': { t: ellipsoide(1, .8, .44), b: 'galet', c: [.52, .6, .72], c2: [.72, .78, .86], ab: 0, m: 5, cr: [.6, .55, .48, .6] },
+    'Chrysoprase': { t: ellipsoide(1, .78, .44), b: 'galet', c: [.2, .62, .32], c2: [.45, .8, .46], ab: 0, m: 5, cr: [.5, .4, .26, .6] },
+    'Sardoine': { t: ellipsoide(1, .82, .3), b: 'galet', c: [.25, .07, .025], c2: [.74, .46, .28], ab: 1, m: 5, cr: [.42, .32, .24, .6] },
+    'Héliotrope': { t: ellipsoide(1, .82, .36), b: 'galet', c: [.03, .13, .08], c2: [.62, .05, .03], ab: 7, m: 5, cr: [.32, .3, .22, .5] },
+    'Jaspe': { t: ellipsoide(1, .8, .32), b: 'galet', c: [.42, .07, .035], c2: [.72, .36, .15], ab: 1, m: 5, cr: [.45, .3, .2, .6] },
+    'Labradorite': { t: ellipsoide(1, .78, .42), b: 'galet', c: [.13, .15, .17], c2: [.1, .4, .8], ab: 6, m: 5, cr: [.36, .36, .35, .4] },
+    'Hématite': { t: ellipsoide(1, .8, .42), b: 'galet', c: [.2, .2, .22], c2: [.2, .2, .22], ab: 9, m: 5, cr: [.35, .1, .06, .5] },
+    'Marcassite': { t: brillant(.94, .94, { table: .3, couronne: 34 }), b: 'cube', c: [.44, .37, .23], c2: [.44, .37, .23], ab: 9, m: 5, lu: .6 },
+    'Obsidienne': { t: ellipsoide(1, .82, .36), b: 'galet', c: [.012, .012, .016], c2: [.035, .033, .04], ab: 0, m: 5, lu: .7, ng: 22 },
+    'Rhodochrosite': { t: ellipsoide(1, .82, .3), b: 'galet', c: [.84, .3, .38], c2: [.95, .62, .62], ab: 2, m: 5, cr: [.35, .28, .25, .5] },
+    'Nacre': { t: ellipsoide(1, .84, .24), b: 'galet', c: [.86, .82, .76], c2: [.86, .82, .76], ab: 10, m: 5, lu: .5, cr: [.5, .45, .36, .5] },
+    'Ivoire': { t: ellipsoide(1, .7, .4), b: 'galet', c: [.86, .68, .4], c2: [.93, .8, .54], ab: 1, m: 5, cr: [.5, .38, .24, .4] },
+    'Écaille': { t: ellipsoide(1, .8, .26), b: 'galet', c: [.09, .03, .01], c2: [.72, .36, .08], ab: 8, m: 5, cr: [.3, .22, .14, .4] }
   };
   var seed = 7;
   Object.keys(DEF).forEach(function (nom) {
@@ -223,11 +251,15 @@
     '  if(MAT==1){float v=fbm(po*2.3+3.);float w=abs(fbm(po*3.1+11.)-.5);float ve=smoothstep(.035,.0,w)*.85+smoothstep(.02,0.,abs(fbm(po*5.+2.)-.5))*.5;al=mix(vec3(.05,.5,.52),vec3(.16,.66,.6),v);al=mix(al,vec3(.25,.17,.1),clamp(ve,0.,1.)*.9);}',
     '  else if(MAT==3){float v=fbm(po*2.6+5.);al=mix(vec3(.012,.03,.22),vec3(.04,.1,.46),v);al=mix(al,vec3(.6,.64,.72),smoothstep(.7,.84,fbm(po*1.9+20.))*.5);float py=step(.985,h3(floor(po*60.)))*smoothstep(.45,.6,ns(po*3.+4.));al=mix(al,vec3(1.,.78,.3)*1.6,py);}',
     '  else if(MAT==2){float c1=ns(po*5.5+2.),c2=ns(po*9.+7.);float ang=dot(nbw,vw)*2.2+c1*2.+po.x;vec3 feu=hue(ang+c2)*smoothstep(.4,.62,ns(po*4.+c2*2.));al=vec3(.7,.76,.8)*(.8+.2*fbm(po*3.))+feu*.9*(1.-fn*.35);spec=.07;}',
-    '  else if(MAT==5){float v=fbm(po*2.4+3.),k;if(AB<.5)k=smoothstep(.3,.72,v);else if(AB<1.5){float b=dot(po,vec3(9.,13.,3.))+fbm(po*1.3)*5.;k=smoothstep(.15,.85,.5+.5*sin(b*2.6))*smoothstep(.2,.7,ns(vec3(b*.5,1.,2.)))*(.55+.45*ns(vec3(b*1.7,4.,1.)));}else if(AB<2.5){float r=length(po.xy-vec2(.42,-.25))*12.+fbm(po*1.7)*3.2;k=.5+.5*sin(r*2.4);k*=k;}else{k=.85*pow(max(dot(nbw,normalize(vec3(-.3,.75,.6))),0.),4.)*(1.-fn);}al=mix(COL,COL2,k)*(.9+.2*fbm(po*6.));spec=.06;gl=AB>2.5?14.:40.;}',
+    '  else if(MAT==5){float v=fbm(po*2.4+3.),k;if(AB<.5)k=smoothstep(.3,.72,v);else if(AB<1.5){float b=dot(po,vec3(9.,13.,3.))+fbm(po*1.3)*5.;k=smoothstep(.15,.85,.5+.5*sin(b*2.6))*smoothstep(.2,.7,ns(vec3(b*.5,1.,2.)))*(.55+.45*ns(vec3(b*1.7,4.,1.)));}else if(AB<2.5){float r=length(po.xy-vec2(.42,-.25))*12.+fbm(po*1.7)*3.2;k=.5+.5*sin(r*2.4);k*=k;}else if(AB<3.5)k=.85*pow(max(dot(nbw,normalize(vec3(-.3,.75,.6))),0.),4.)*(1.-fn);',
+    /* 4 œil-de-chat, 5 œil-de-tigre : la ligne de lumière, en travers des fibres (axe y), glisse quand la pierre tourne ; 6 labradorescence ; 7 points rouges ; 8 écaille ; 9 métal ; 10 nacre */
+    '   else{vec3 hh=M*normalize(L1+vw);float e=dot(nb,vec3(0.,1.,0.))-hh.y;if(AB<4.5)k=(.9*exp(-e*e*160.)+.3*exp(-e*e*9.))*(1.-fn);else if(AB<5.5){float s=fbm(vec3(po.x*1.6,po.y*11.+fbm(po*1.6)*3.,po.z*11.));k=clamp(smoothstep(.3,.68,s)*(.25+1.1*exp(-e*e*5.)*(1.-.7*fn)),0.,1.);}else if(AB<6.5)k=pow(max(dot(nb,hh),0.),2.2)*smoothstep(.3,.6,fbm(po*1.7+4.))*(1.-.85*fn);else if(AB<7.5)k=smoothstep(.77,.84,ns(po*8.+3.));else if(AB<8.5)k=smoothstep(.4,.58,fbm(po*1.7+2.));else k=0.;}',
+    '   vec3 cb=COL2;if(AB>5.5&&AB<6.5)cb=mix(mix(vec3(.04,.2,.85),vec3(.05,.62,.62),smoothstep(.35,.6,ns(po*2.1+8.))),vec3(.95,.66,.16),smoothstep(.62,.8,ns(po*1.9+15.)));al=mix(COL,cb,k)*(.9+.2*fbm(po*6.));if(AB>9.5)al+=(hue(1.4*dot(nbw,vw)+fbm(po*vec3(2.,5.,2.))*2.2)-.5)*.3*(1.-.5*fn);spec=.06;gl=AB>2.5&&AB<3.5?14.:40.;}',
     '  else{float v=fbm(po*2.);float fr=1.-max(dot(nbw,vw),0.);al=vec3(.9,.85,.8)+vec3(.05,-.02,-.01)*(v-.5)+(hue(fr*1.3+.9)-.5)*.22*fr;spec=.06;gl=18.;}',
     '  al=mix(al,mix(al,vec3(.6,.56,.5),.16)+gr*.1,fm*(1.-nat));al=mix(al,(mix(al,vec3(.5,.45,.38),.07)+gr*.07)*(.58+.66*smoothstep(.25,.75,fbm(po*5.+2.))),fm*nat);',
     '  float F=fres(dot(nbw,vw),1.5)*(1.-fm);',
     '  col=al*(dif*.95+.04)+env(rw)*F*.9+(1.-fm)*(.6*pow(max(dot(rw,L1),0.),gl*4.)+.3*pow(max(dot(rw,L2),0.),gl*2.))+fm*.05*pow(max(dot(rw,L1),0.),8.);',
+    '  if(MAT==5&&AB>8.5&&AB<9.5)col=mix(col,COL*(dif*.35+env(rw)*1.5+.8*pow(max(dot(rw,L1),0.),60.)),1.-.75*fm);',
     '  if(MAT==4)col+=(1.-fm)*.16*smoothstep(.2,1.,dot(nbw,L1))*vec3(1.,.96,.92);',
     ' }',
     /* la gangue : une croûte mate, par plaques, sur la peau du nodule */
