@@ -1,96 +1,73 @@
 /* The Art of Adornment · la une : la carte des entretiens filmés, entre Maisons et Homo adornatus (demande de Laura-Rachel, 22 décembre 2026).
    Un calque volant, comme tous les ajouts (parties.js, estFeuille). Rien ne s'affiche sans ?iv= tant qu'elle n'a pas choisi.
-   Refusés : les portraits, les fauteuils, la loupe, la pièce vide, quatre cartes de lettres seules, les pierres et le bracelet, les silhouettes dessinées et les tableaux
-   sous un voile sombre (« affreux »). Retenu le 23 décembre : le sable d'or sur la laque noire, filmé de très près (« super joli »), à relier aux entretiens et à nommer
-   (« on peut appeler cette partie "les regardeurs" ou propose moi d'autres titres. qu'on comprenne bien »).
-   Septième série : le même plan, le nom de la rubrique debout à l'horizon, et le sable d'or qui dit de quoi il s'agit.
-   ?iv=a « Les regardeurs » : le sable écrit « acteurs » et « penseurs », un mot par plaque ; le mot de celui qui parle tremble avec sa voix
-   ?iv=b « De vive voix » : le sable trace la voix de chacun, un fuseau par syllabe ; celui qui écoute n'a qu'un trait
-   ?iv=c « Face caméra » : le sable écrit « entretiens » et « filmés »
-   ?iv=d « Les grands entretiens » : les figures de sable de la sixième série (figures de Chladni, 1787), une par voix
-   Tout est dessiné en direct par entretiens/voix.js (WebGL2), sans image ni vidéo. La carte mène à entretiens/ (page « bientôt »). Aucun nom d'invité tant que rien n'est tourné.
-   Styles : entretiens.css. Pour filmer : window.IV_T (secondes) fixe l'horloge, window.IV_MX et IV_MY la souris, window.IV_IMAGE() redessine. */
+   Refusés, à ne pas reprendre : les portraits, les fauteuils, la loupe, la pièce vide, les cartes de lettres seules, les pierres et le bracelet, les silhouettes
+   dessinées, les tableaux sous un voile sombre (« affreux »), le sable d'or sur fond noir (« super moche », 23 décembre : « propose autre chose de bien mieux,
+   et adapté au site, et pro »).
+   Huitième série : la grammaire du site, celle des pages de rubrique qu'elle a validées le même jour (« l'œuvre en majesté », rubrique-page.js) : le nom en très
+   grandes capitales couleur sable sur toute la largeur de la feuille, une œuvre de musée en très grand qui passe devant les lettres, le texte à côté, le cartel.
+   ?iv=a « Les regardeurs » (son titre) : une broche à l'œil cerclée de perles, début du XIXe siècle : un bijou qui regarde
+   ?iv=b « De vive voix » : les lèvres de jaspe jaune d'une reine d'Égypte : la parole
+   ?iv=c « Conversations » : la Galerie du Palais gravée par Abraham Bosse vers 1638 : on y converse entre les livres, les éventails et les dentelles
+   Les trois œuvres sont au Metropolitan Museum of Art, dans le domaine public (accès libre). La carte mène à entretiens/ (page « bientôt »).
+   Aucun nom d'invité, aucune citation tant que rien n'est tourné. Styles : entretiens.css. */
 (function () {
   'use strict';
-  var V = (location.search.match(/[?&]iv=([abcd])/) || [])[1] || '', B = window.TAOA; if (!V || !B || !B.host) return;
-  var host = B.host, D = 'entretiens/', VER = '2870', calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  /* le nom de la rubrique reste en français dans toutes les langues, comme « Maisons » : ['i', …] un petit mot en italique, ['c', …] des capitales ; nom2 : ses deux lignes sur téléphone.
-     sur : la petite ligne du dessus ; sable : les deux mots que le sable écrit ; trace : le sable trace la voix (les clés renvoient aux textes de UI) */
+  var V = (location.search.match(/[?&]iv=([abc])/) || [])[1] || '', B = window.TAOA; if (!V || !B || !B.host) return;
+  var host = B.host, D = 'entretiens/', VER = '2980', calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  /* mot : le mot en très grand ; nom : le titre entier (il reste en français dans toutes les langues, comme « Maisons ») ;
+     œuvre : fichier, largeur, hauteur, puis la boîte de l'objet seul dans l'image (sans son ombre) ; ct : le cartel, en français puis en anglais */
   var MODE = {
-    a: { nom: [['i', 'Les'], ['c', 'regardeurs']], nom2: [[['i', 'Les']], [['c', 'regardeurs']]], sur: 'k', sable: 'q' },
-    b: { nom: [['i', 'De'], ['c', 'vive voix']], nom2: [[['i', 'De']], [['c', 'vive voix']]], sur: 'k', trace: 1 },
-    c: { nom: [['c', 'Face caméra']], nom2: [[['c', 'Face']], [['c', 'caméra']]], sur: 'q2', sable: 'e' },
-    d: { nom: [['i', 'Les'], ['c', 'grands entretiens']], nom2: [[['i', 'Les'], ['c', 'grands']], [['c', 'entretiens']]], sur: 'q2' }
+    a: { mot: 'Regardeurs', nom: 'Les regardeurs', o: ['oeil.webp', 1459, 941], ct: [['Broche à l’œil', 'miniature, perles, cristal de roche et or, début du XIXe siècle'], ['“Eye” brooch', 'miniature, pearls, rock crystal and gold, early 19th century']] },
+    b: { mot: 'Vive voix', nom: 'De vive voix', o: ['levres.webp', 1421, 1379], ct: [['Fragment du visage d’une reine', 'jaspe jaune, Égypte, vers 1386-1330 av. J.-C.'], ['Fragment of a Queen’s Face', 'yellow jasper, Egypt, ca. 1386–1330 BCE']] },
+    c: { mot: 'Conversations', nom: 'Conversations', o: ['galerie.webp', 1600, 1217], ct: [['Abraham Bosse', 'La Galerie du Palais, eau-forte, vers 1638'], ['Abraham Bosse', 'The Gallery of the Palace of Justice, etching, ca. 1638']] }
   }[V];
+  /* k : la petite ligne au-dessus du titre ; s : la phrase en italique ; b : bientôt */
   var UI = {
-    fr: { k: 'Entretiens filmés', q: ['Acteurs', 'Penseurs'], q2: 'Acteurs et penseurs du luxe', e: ['Entretiens', 'filmés'], p: 'Les acteurs et les penseurs du marché du luxe prennent la parole, devant la caméra.', b: 'Bientôt' },
-    en: { k: 'Filmed interviews', q: ['Makers', 'Thinkers'], q2: 'Makers and thinkers of luxury', e: ['Filmed', 'interviews'], p: 'The makers and the thinkers of the luxury market speak, on camera.', b: 'Coming soon' },
-    it: { k: 'Interviste filmate', q: ['Protagonisti', 'Pensatori'], q2: 'Protagonisti e pensatori del lusso', e: ['Interviste', 'filmate'], p: 'I protagonisti e i pensatori del mercato del lusso prendono la parola, davanti alla telecamera.', b: 'Prossimamente' },
-    zh: { k: '影像访谈', q: ['从业者', '思想者'], q2: '奢侈品界的从业者与思想者', e: ['影像', '访谈'], p: '奢侈品市场的从业者与思想者，在镜头前开口。', b: '即将推出' }
+    fr: { s: 'Les acteurs et les penseurs du marché du luxe prennent la parole, devant la caméra.', k: 'Entretiens filmés', b: 'Bientôt' },
+    en: { s: 'The makers and the thinkers of the luxury market speak, on camera.', k: 'Filmed interviews', b: 'Coming soon' },
+    it: { s: 'I protagonisti e i pensatori del mercato del lusso prendono la parola, davanti alla telecamera.', k: 'Interviste filmate', b: 'Prossimamente' },
+    zh: { s: '奢侈品市场的从业者与思想者，在镜头前开口。', k: '影像访谈', b: '即将推出' }
   };
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+  function sup(s) { return esc(s).replace(/\b([IVX]+)e\b/g, '$1<sup>e</sup>'); }
   function carte(l) {
-    var u = UI[l] || UI.en, nom = MODE.nom.map(function (s) { return s[1]; }).join(' ');
-    return '<a class="iv-in" href="' + D + '" aria-label="' + nom + ' : ' + u.k + '. ' + u.p + ' ' + u.b + '"><i class="iv-z"></i>' +
-      '<span class="iv-fd" aria-hidden="true"><canvas></canvas><span class="iv-h"><i>' + u[MODE.sur] + '</i>' + MODE.nom.map(function (s) { return s[0] === 'i' ? '<em>' + s[1] + '</em>' : '<b>' + s[1] + '</b>'; }).join(' ') + '</span></span>' +
-      '<span class="iv-tx"><span class="iv-p">' + u.p + '</span><span class="iv-b">' + u.b + '</span></span></a>';
+    var u = UI[l] || UI.en, c = MODE.ct[l === 'fr' ? 0 : 1], i = 0, o = MODE.o;
+    return '<a class="iv-in" href="' + D + '" aria-label="' + esc(MODE.nom + ' : ' + u.k + '. ' + u.s + ' ' + u.b) + '"><i class="iv-z"></i>' +
+      '<span class="iv-n" aria-hidden="true"><span class="iv-m"><span>' + MODE.mot.toLocaleUpperCase('fr').split('').map(function (x) { return '<i style="--i:' + i++ + '">' + (x === ' ' ? '&nbsp;' : esc(x)) + '</i>'; }).join('') + '</span></span></span>' +
+      '<span class="iv-p"><span class="iv-pi"><span class="iv-o"><img src="' + D + o[0] + '?v=' + VER + '" width="' + o[1] + '" height="' + o[2] + '" decoding="async" loading="lazy" alt="' + esc(c.join(', ')) + '"></span></span>' +
+      '<span class="iv-px"><span class="iv-l">' + esc(u.k) + '</span><span class="iv-t">' + esc(MODE.nom) + '</span><span class="iv-ph">' + esc(u.s) + '</span>' +
+      '<span class="iv-k">' + esc(u.b) + '</span><span class="iv-c"><b>' + sup(c[0]) + '</b><br>' + sup(c[1]) + '</span></span></span></a>';
   }
+  var io = null;
   function pose() {
     var hr = host.querySelector('.pv-ct > .pv-rs[data-rb="clients"]'); if (!hr) return;
     var l = B.lang(), e = host.querySelector('.pv-ct > .iv');
     if (e && e.dataset.l === l) return;
-    if (!e) { e = document.createElement('div'); e.className = 'iv iv' + V + ' iv-nuit'; hr.parentNode.insertBefore(e, hr); if (window.IntersectionObserver) new IntersectionObserver(function (x) { vu = x[0].isIntersecting; boucle(); }, { rootMargin: '160px' }).observe(e); else vu = true; }
-    var f = e.querySelector('.iv-in'), t = document.createElement('div'); t.innerHTML = carte(l); e.dataset.l = l;
-    if (f) e.replaceChild(t.firstChild, f); else e.appendChild(t.firstChild);
-    F = null; suit(); boucle();
-  }
-  /* le mouvement suit le défilement, sans jamais le retenir : IVA va de 0 (la carte arrive) à 1 (elle est bien entrée dans l'écran).
-     Le plan (.iv-fd) va d'un bord à l'autre de la feuille posée par parties.js : --fx, --fy, --fw, en pixels de la colonne (la une est agrandie par « zoom ») */
-  var IVA = 1, Z = 1, MX = 0, MY = 0, MXc = 0, MYc = 0, PT = null, PF = 0;
-  function suit() {
-    var e = host.querySelector('.iv > .iv-in'); if (!e) return; var r = e.getBoundingClientRect(), H = innerHeight;
-    var z = e.querySelector('.iv-z').getBoundingClientRect().width / 100 || 1; Z = z; e.style.setProperty('--q', (r.width / z / 100).toFixed(4) + 'px');
-    var f = e.parentNode.querySelector(':scope > .gp-fe'), a = f && f.getBoundingClientRect(); if (!a || !a.width) a = { left: r.left - 48, top: r.top - 36, width: r.width + 96, height: r.height + 72 };
-    e.style.setProperty('--fx', ((a.left - r.left) / z).toFixed(1) + 'px'); e.style.setProperty('--fy', ((a.top - r.top) / z).toFixed(1) + 'px'); e.style.setProperty('--fw', (a.width / z).toFixed(1) + 'px');
-    if (r.bottom < -200 || r.top > H + 200) return;
-    var p = calme ? 1 : Math.max(0, Math.min(1, (H - r.top) / (H * .62)));
-    IVA = 1 - Math.pow(1 - p, 2);
-    if (calme || window.IV_T != null) image();
-  }
-  /* ——— le plan, dessiné en direct ——— */
-  var vu = false, raf = 0, charge = 0, F = null, QUAL = 1, der = 0, lent = 0, nb = 0;
-  function temps() { return window.IV_T != null ? window.IV_T : performance.now() / 1000; }
-  function image() {
-    raf = 0; var e = host.querySelector('.iv > .iv-in'), cv = e && e.querySelector('.iv-fd canvas'); if (!cv) return;
-    if (!window.TAOAVoix) { if (!charge) { charge = 1; var sc = document.createElement('script'); sc.src = D + 'voix.js?v=' + VER; sc.onload = function () { image(); }; document.head.appendChild(sc); } return; }
-    var film = window.IV_T != null, tel = innerWidth <= 760, w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return;
-    /* la toile suit l'écran jusqu'à deux pixels par point ; si l'image tarde sur cette machine, elle rapetisse d'elle-même (QUAL), jusqu'à la moitié */
-    var k = Math.min(2200 / w, Z * Math.min(2, window.devicePixelRatio || 1)) * QUAL, pw = Math.round(w * k), ph = Math.round(h * k);
-    if (Math.abs(cv.width - pw) > 2 || Math.abs(cv.height - ph) > 2) { cv.width = pw; cv.height = ph; }
-    if (!F) {
-      if (F === 0) return;
-      F = window.TAOAVoix.film(cv, { matiere: 's', jour: 0, n: tel ? 15000 : 24000, ecrit: !!MODE.sable, trace: !!MODE.trace });
-      if (!F) { F = 0; e.parentNode.classList.add('iv-sans'); return; }
-      var u = UI[e.parentNode.dataset.l] || UI.en, ecrit = function () { if (F) { F.titre({ nom: MODE.nom, nom2: MODE.nom2, sur: u[MODE.sur], sable: MODE.sable ? u[MODE.sable] : null }); if (calme || film) image(); } };
-      if (document.fonts && document.fonts.load) Promise.all([document.fonts.load("400 40px Outfit"), document.fonts.load("400 100px 'Libre Caslon Display'"), document.fonts.load("italic 400 100px 'EB Garamond'")]).then(ecrit, ecrit); else ecrit();
+    if (!e) {
+      e = document.createElement('div'); e.className = 'iv iv-v' + V + (calme || !window.IntersectionObserver ? ' fixe' : ''); hr.parentNode.insertBefore(e, hr);
+      /* les lettres montent une à une et l'œuvre se pose quand la carte entre dans l'écran, une seule fois */
+      if (!calme && window.IntersectionObserver) { io = new IntersectionObserver(function (x) { if (x[0].isIntersecting) { e.classList.add('vu'); io.disconnect(); } }, { rootMargin: '0px 0px -14% 0px' }); io.observe(e); }
     }
-    if (film) { MX = window.IV_MX || 0; MY = window.IV_MY || 0; } else { MX += (MXc - MX) * .06; MY += (MYc - MY) * .06; PF *= .94; }
-    var ok = F.image(calme ? 3 : temps(), { a: IVA, mx: MX, my: MY, ptr: PT && [PT[0], PT[1], Math.min(1, PF)], tout: film || calme });
-    if (ok === false && F.perdu()) { F = null; cv.replaceWith(cv.cloneNode(false)); }
-    /* la cadence : au-delà de 26 ms par image en moyenne, la toile rapetisse */
-    if (!film && !calme) { var n = performance.now(); if (der && n - der < 200) { lent = lent ? lent * .92 + (n - der) * .08 : n - der; if (++nb % 60 === 0) { if (lent > 26 && QUAL > .5) QUAL = Math.max(.5, QUAL * .82); else if (lent < 18 && QUAL < 1) QUAL = Math.min(1, QUAL * 1.1); } } der = n; }
-    boucle();
+    var f = e.querySelector('.iv-in'), t = document.createElement('div'); t.innerHTML = carte(l); e.dataset.l = l; e.lang = l === 'zh' ? 'zh-Hans' : l;
+    if (f) e.replaceChild(t.firstChild, f); else e.appendChild(t.firstChild);
+    suit(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(suit);
   }
-  function boucle() { if (!raf && vu && !calme && !document.hidden && window.IV_T == null) raf = requestAnimationFrame(image); }
-  window.IV_IMAGE = image;
-  /* la souris déplace la caméra */
-  host.addEventListener('pointermove', function (ev) {
-    var e = host.querySelector('.iv > .iv-in .iv-fd'); if (!e || ev.pointerType === 'touch') return; var r = e.getBoundingClientRect();
-    if (ev.clientY < r.top - 60 || ev.clientY > r.bottom + 60) { MXc = 0; MYc = 0; PT = null; return; }
-    var x = ((ev.clientX - r.left) / r.width - .5) * 2, y = -((ev.clientY - r.top) / r.height - .5) * 2;
-    if (PT) PF = Math.min(1.4, PF + (Math.abs(x - PT[0]) + Math.abs(y - PT[1])) * 2.2); PT = [x, y];
-    MXc = Math.max(-1, Math.min(1, x)); MYc = Math.max(-1, Math.min(1, y));
-  }, { passive: true });
-  addEventListener('scroll', suit, { passive: true }); addEventListener('resize', suit); document.addEventListener('visibilitychange', function () { der = 0; boucle(); });
-  var a = 0; new MutationObserver(function () { if (!a) a = requestAnimationFrame(function () { a = 0; pose(); }); }).observe(host, { childList: true, subtree: true });
+  /* --q : un centième de la largeur de la colonne (la une est agrandie par « zoom ») ; le mot tient exactement cette largeur ;
+     au défilement l'œuvre avance un peu moins vite que son texte, comme sur les pages de rubrique. Rien ne retient jamais le défilement. */
+  var larg = 0;
+  function suit() {
+    var e = host.querySelector('.iv > .iv-in'); if (!e) return; var r = e.getBoundingClientRect(), H = innerHeight; if (!r.width) return;
+    var z = e.querySelector('.iv-z').getBoundingClientRect().width / 100 || 1, W = r.width / z;
+    if (Math.abs(W - larg) > .5) {
+      larg = W; e.style.setProperty('--q', (W / 100).toFixed(4) + 'px');
+      var s = e.querySelector('.iv-m > span'); s.style.fontSize = '100px'; var w = s.getBoundingClientRect().width / z; if (w) s.style.fontSize = (100 * W / w * .996).toFixed(2) + 'px'; else larg = 0;
+    }
+    if (calme || r.bottom < -200 || r.top > H + 200 || innerWidth <= 760) return;
+    var c = Math.max(-1, Math.min(1, (r.top + r.height / 2 - H / 2) / H));
+    e.querySelector('.iv-pi').style.transform = 'translateY(' + (c * 30).toFixed(1) + 'px)';
+  }
+  var f = 0; function plus() { if (!f) f = requestAnimationFrame(function () { f = 0; suit(); }); }
+  addEventListener('scroll', plus, { passive: true }); addEventListener('resize', function () { larg = 0; plus(); });
+  var a = 0; new MutationObserver(function () { if (!a) a = requestAnimationFrame(function () { a = 0; pose(); plus(); }); }).observe(host, { childList: true, subtree: true });
   pose();
 })();

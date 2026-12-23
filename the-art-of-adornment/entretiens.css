@@ -1,36 +1,48 @@
 /* La carte des entretiens filmés (entretiens.js), posée sur son calque volant entre Maisons et Homo adornatus.
-   --q : un centième de la largeur de la colonne, mesuré par entretiens.js (la une est agrandie par « zoom », et cqw y est compté deux fois).
-   --fx, --fy, --fw : la feuille posée par parties.js, pour que le plan la couvre d'un bord à l'autre. Aucun filtre CSS ici (ils effacent d'autres parties de la page). */
+   La grammaire des pages de rubrique (« l'œuvre en majesté », rubrique-page.css) : le mot en très grand, couleur sable, sur toute la largeur ;
+   l'œuvre de musée en très grand, qui passe devant les lettres ; le texte à côté ; le cartel.
+   --q : un centième de la largeur de la colonne, mesuré par entretiens.js (la une est agrandie par « zoom », et cqw y est compté deux fois). */
 .iv{margin:10px 0 92px!important;font-size:16px}   /* la feuille reste entière avant que le calque d'Homo adornatus ne monte */
 /* la sonde : 100 px, pour connaître l'agrandissement réel */
 .iv-z{position:absolute!important;width:100px;height:0;visibility:hidden}
-.iv>.iv-in{--q:11px;position:relative;display:flex;flex-direction:column;color:#26221E;text-decoration:none}
-.iv-in>*{box-sizing:border-box}
+.iv>.iv-in{--q:11px;--cd:'Libre Caslon Display','EB Garamond','Noto Serif SC','Songti SC',serif;--g:'EB Garamond','Noto Serif SC','Songti SC',serif;--ink:#26221E;position:relative;display:block;color:var(--ink);text-decoration:none}
+.iv-in *{box-sizing:border-box}
 .iv-in:focus-visible{outline:1.5px solid #A12C1C;outline-offset:8px}
-/* le plan de cinéma : il occupe le haut de la feuille, d'un bord à l'autre ; le titre y est écrit dans l'image même (entretiens/voix.js) */
-.iv-fd{position:relative;display:block;flex:none;width:var(--fw,calc(100% + 80px));height:calc(45*var(--q));margin:var(--fy,-30px) 0 0 var(--fx,-40px);overflow:hidden;border-radius:1px 1px 0 0;background:#0A0909}
-.iv-jour .iv-fd{background:#ECE3D2}
-.iv-fd canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
-/* la ligne de texte sous le plan, sur la feuille */
-.iv-tx{display:flex;align-items:baseline;justify-content:space-between;gap:calc(4*var(--q));margin-top:calc(1.9*var(--q))}
-.iv-p{display:block;margin:0;font:italic 400 19px/1.3 'EB Garamond',serif;color:#26221E;text-wrap:balance}
-.iv-b{display:block;font:400 10.5px/1.3 Outfit,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#A12C1C;white-space:nowrap}
-/* sans WebGL2 : le titre s'écrit en lettres ordinaires au milieu du plan */
-.iv-h{display:none}
-.iv-sans .iv-fd canvas{display:none}
-.iv-sans .iv-h{position:absolute;inset:0;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:0 .3em;font:400 calc(5.6*var(--q))/1.1 'Libre Caslon Display','EB Garamond',serif;letter-spacing:.04em;text-transform:uppercase;color:#F3ECDF}
-.iv-sans .iv-h i{flex:0 0 100%;margin-bottom:calc(1.6*var(--q));text-align:center;font:400 10.5px/1.3 Outfit,sans-serif;letter-spacing:.3em;color:#A9A398}
-.iv-sans .iv-h b{font-weight:400}
-.iv-sans .iv-h em{font:italic 400 .86em/1 'EB Garamond',serif;color:#E2694E;text-transform:none}
-.iv-sans.iv-jour .iv-h{color:#26221E}.iv-sans.iv-jour .iv-h i{color:#62584E}.iv-sans.iv-jour .iv-h em{color:#A12C1C}
+/* le mot, en lettres qui tiennent exactement la largeur */
+.iv-n{display:block;padding-top:calc(1.2*var(--q));color:var(--mo,#D0BB96)}
+.iv-m{display:block;white-space:nowrap}.iv-m>span{display:inline-block;font:400 100px/.74 var(--cd);letter-spacing:-.005em}.iv-m i{display:inline-block;font-style:normal;line-height:1;margin:-.13em 0}
+/* la planche : l'œuvre à gauche, qui remonte devant les lettres, le texte à droite */
+.iv-p{position:relative;display:grid;grid-template-columns:1fr 1fr;column-gap:calc(6*var(--q));align-items:center;margin-top:calc(-1*var(--re,5)*var(--q))}
+.iv-pi{display:flex;justify-content:center;will-change:transform}
+.iv-o{display:block;position:relative;width:calc(var(--lo,50)*var(--q))}.iv-o img{display:block;width:100%;height:auto}
+.iv-px{display:block;max-width:calc(41*var(--q));padding-top:calc(var(--re,5)*var(--q))}
+.iv-l{display:block;font:400 max(9.5px,calc(1*var(--q)))/1.4 Outfit,'Noto Sans SC',sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.iv-t{display:block;margin-top:calc(1.5*var(--q));font:400 max(30px,calc(4.4*var(--q)))/1.06 var(--cd);letter-spacing:-.012em;text-wrap:balance;transition:color .3s}
+.iv-ph{display:block;margin-top:calc(1.9*var(--q));font:italic 400 max(17px,calc(2*var(--q)))/1.34 var(--g);text-wrap:balance}
+.iv-k{display:block;margin-top:calc(2.2*var(--q));font:400 max(9.5px,calc(1*var(--q)))/1.4 Outfit,'Noto Sans SC',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#A12C1C}
+.iv-c{display:block;margin-top:calc(2.6*var(--q));padding-top:calc(1*var(--q));border-top:1px solid rgba(38,34,30,.3);font:400 max(11.5px,calc(1.18*var(--q)))/1.4 var(--g);color:#4A443C}.iv-c b{font-weight:500;color:var(--ink)}.iv-c sup{font-size:.7em;line-height:0}
+.iv-o img{transition:scale 1s cubic-bezier(.2,.7,.2,1)}
+.iv-in:hover .iv-t{color:#A12C1C}.iv-in:hover .iv-o img{scale:1.025}
+[lang^="zh"]>.iv-in :is(.iv-ph){font-style:normal}
+/* chaque œuvre à sa taille : --lo sa largeur, --re ce dont elle remonte devant les lettres (en centièmes de la colonne) */
+.iv-va{--lo:52;--re:4.2}
+.iv-vb{--lo:42;--re:6.2}
+.iv-vc{--lo:56;--re:.9}
+.iv-vc .iv-p{grid-template-columns:1.22fr 1fr;column-gap:calc(5*var(--q))}
+/* les lettres montent une à une, l'œuvre se pose */
+.iv:not(.fixe) .iv-m i{transform:translateY(.32em);opacity:0;transition:transform 1.1s cubic-bezier(.2,.7,.2,1),opacity .8s;transition-delay:calc(var(--i)*45ms)}
+.iv.vu .iv-m i{transform:none;opacity:1}
+.iv:not(.fixe) .iv-o{transform:translateY(46px);opacity:0;transition:transform 1.3s cubic-bezier(.2,.7,.2,1) .15s,opacity 1s .15s}
+.iv.vu .iv-o{transform:none;opacity:1}
 
 @media (max-width:760px){
   /* mobile.css retire toutes les marges de la une : la carte garde les siennes, pour ne pas être recouverte */
   html.nv-une #host .pv-ct>.iv:not(.hr){margin-top:30px!important;margin-bottom:112px!important}
-  /* le plan en hauteur : les deux plaques l'une derrière l'autre, le titre sur deux lignes */
-  .iv-fd{height:calc(122*var(--q))}
-  .iv-tx{display:block;text-align:center;margin-top:calc(5*var(--q))}
-  .iv-p{font-size:18px}
-  .iv-b{margin:14px 0 2px}
-  .iv-sans .iv-h{font-size:calc(11*var(--q))}
+  .iv-n{padding-top:calc(3*var(--q))}
+  .iv-p,.iv-vc .iv-p{grid-template-columns:1fr;margin-top:calc(-1*var(--rt,4)*var(--q))}
+  .iv-pi{will-change:auto}
+  .iv-o{width:calc(var(--lt,88)*var(--q))}
+  .iv-px{max-width:none;padding-top:calc(7*var(--q))}
+  .iv-l{font-size:11px}.iv-t{margin-top:12px;font-size:38px}.iv-ph{margin-top:14px;font-size:20px}.iv-k{margin-top:18px;font-size:11px}.iv-c{margin-top:22px;padding-top:11px;font-size:14px}
+  .iv-va{--lt:92;--rt:2.4}.iv-vb{--lt:74;--rt:8}.iv-vc{--lt:100;--rt:.5}}
 }
