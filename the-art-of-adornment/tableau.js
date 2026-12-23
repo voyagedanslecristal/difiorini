@@ -224,11 +224,14 @@
       var pe = g.getExtension('WEBGL_lose_context'); if (pe) pe.loseContext(); v.classList.remove('tb-dep', 'tb-ded', 'tb-la'); B.pret = function () { o.classList.add('fin'); setTimeout(function () { o.remove(); }, 1500); };
       monte(v, B, n); q1('.tb-pin', v).appendChild(o); var bt = $('.tb-sr button', v)[n]; if (bt) bt.focus({ preventScroll: true }); if (Math.abs(y0 - haut()) < innerHeight) scrollBy({ top: v.getBoundingClientRect().top - haut(), behavior: calme ? 'auto' : 'smooth' }); }
     if (SERIE) { var sr = q1('.tb-sr', v), la1 = q1('[aria-current]', sr); sr.scrollLeft = la1.offsetLeft - (sr.clientWidth - la1.offsetWidth) / 2; $('.tb-sr button', v).forEach(function (b, i) { b.addEventListener('click', function () { change(i); }); }); window.TB_CHANGE = change; }
-    pin.addEventListener('pointermove', function (e) { if (e.pointerType === 'touch') return; var r = pin.getBoundingClientRect(); sur = true; souris.x = (e.clientX - r.left) / r.width * 2 - 1; souris.y = (e.clientY - r.top) / r.height * 2 - 1; });
-    pin.addEventListener('pointerleave', function () { sur = false; });
+    pin.addEventListener('pointermove', function (e) { if (e.pointerType === 'touch' && (calme || e.target !== cv)) return; var r = pin.getBoundingClientRect(); sur = true; souris.x = (e.clientX - r.left) / r.width * 2 - 1; souris.y = (e.clientY - r.top) / r.height * 2 - 1; });
+    pin.addEventListener('pointerleave', function () { sur = false; }); pin.addEventListener('pointercancel', function () { sur = false; });      /* au doigt : on se penche en faisant glisser, le regard flotte de nouveau quand on lâche */
 
     var c2 = false; function charge2() { if (c2 || !X.det) return; c2 = true; charge('E', 'etageres-r'); charge('F', 'tete-r'); }
-    function geo() { if (mort) return; k = v.getBoundingClientRect().width / v.offsetWidth || 1; tel = innerWidth < 760; var h = (innerHeight - haut()) / k; pin.style.height = h + 'px'; pin.style.top = haut() / k + 'px'; W = pin.clientWidth; Hh = h; unite = tel ? W / 700 : W / 1626 * (W / Hh > 1.55 ? .86 : 1); v.style.setProperty('--tu', unite + 'px');
+    /* au téléphone, la hauteur de la fenêtre quand la barre du navigateur est dépliée : elle ne change pas pendant qu'on défile */
+    function petite() { var s = document.createElement('div'); s.style.cssText = 'position:fixed;left:0;top:0;width:0;height:100vh;height:100svh;visibility:hidden'; document.body.appendChild(s); var h = Math.min(s.offsetHeight || innerHeight, innerHeight); s.remove(); return h; }
+    var larg = 0;
+    function geo() { if (mort) return; k = v.getBoundingClientRect().width / v.offsetWidth || 1; tel = innerWidth < 760; var h = ((tel ? petite() : innerHeight) - haut()) / k; larg = innerWidth; pin.style.height = h + 'px'; pin.style.top = haut() / k + 'px'; W = pin.clientWidth; Hh = h; unite = tel ? W / 700 : W / 1626 * (W / Hh > 1.55 ? .86 : 1); v.style.setProperty('--tu', unite + 'px');
       dpr = Math.min(tel ? 1.6 : 1.5, (devicePixelRatio || 1) * k); if (window.TB_DPR) dpr = window.TB_DPR; cv.width = Math.round(W * dpr); cv.height = Math.round(Hh * dpr);
       if (defile) v.style.height = Hh + total() * hautDe() + 'px'; if (cur < 0) { cam = depart(); vol = null; } else { cam = but(cur); vol = null; } titres(); feuillets(); pages(); lis = -1; sale = true; voir(); }
     function voir() { if (mort) return; var r = v.getBoundingClientRect(), vh = innerHeight; vu = r.bottom > -40 && r.top < vh + 40; if (!defile && !vu && cur >= 0) { cur = -1; vol = null; feuille(-1); cam = depart(); v.classList.remove('tb-dep'); sale = true; }   /* quand on est passé à la suite, le tableau se referme */
@@ -237,7 +240,9 @@
       /* la partie passe devant la feuille précédente (20) seulement tant que son haut est à l'écran : sur téléphone et tablette, une fois ce haut sorti, la garder devant fait disparaître la toile dans Chrome */
       if (nv && (tel || innerHeight > innerWidth)) { var zn = r.top > 8 ? '20' : ''; if (nv.style.zIndex !== zn) nv.style.zIndex = zn; }
       if (defile) lireDefil(); marche(); }
-    var p0 = false, tm = 0; addEventListener('scroll', voir, { passive: true }); addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(geo, 80); });
+    var p0 = false, tm = 0; addEventListener('scroll', voir, { passive: true }); addEventListener('resize', function () { clearTimeout(tm);
+      if (tel && innerWidth === larg) { voir(); return; }                                                        /* la barre du navigateur se replie ou se déplie : refaire la scène couperait le vol en cours et ferait sauter la page */
+      tm = setTimeout(geo, 80); });
     geo(); (document.fonts && document.fonts.load ? document.fonts.load('400 100px "Libre Caslon Display"') : Promise.resolve()).then(geo);
     window.TB_ALLER = aller; window.TB_ETAT = function () { return { prog: prog, lis: lis, cam: cam, W: W, Hh: Hh, k: k, vis: visible, o: fe.o, total: total() * hautDe() * k, tex: Object.keys(tex).map(function (n) { return tex[n].ok; }).join('') }; };
     return true;

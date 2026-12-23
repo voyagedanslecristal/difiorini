@@ -160,6 +160,7 @@ html.cb :is(.vit,.vtb) .cb-vol.cb-ch{opacity:0}
   html.cb .vit .cb-v1 .cb-o{transform:none}
   html.cb .vit .cb-v1 .cb-sol{left:0;width:100%;margin-left:0}
   html.cb .vit .cb-v2 .cb-cr{font-size:11px;padding:0 18px}
+  html.cb .vit .cb-v2 .cb-fa{background-image:url(cabinet/kunstschrank-m.webp)}
   html.cb .vit .cb-v2{margin-top:-20px}
   html.cb .vit .cb-v2 .cb-sc{grid-template-columns:1fr 1fr;--u:.6px}
   html.cb .vit .cb-v2 .cb-mb{grid-column:1/3;grid-row:1;width:100%}

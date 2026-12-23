@@ -306,7 +306,9 @@
       /* « Sans titre, le nom suffit » (choix de Laura-Rachel, 23 décembre 2026, à la place de l'intitulé « La revue ») :
          À propos, Tous les essais et Contact passent sous le nom de la publication ; la troisième colonne disparaît. Mise en page : essai.css, .pv-st */
       var rv = el('div', 'pv-fl pv-suite'); rv.innerHTML = '<a></a> · <a></a> · <a></a>'; [].forEach.call(rv.children, function (a, i) { a.textContent = t[i]; });
-      c[3].innerHTML = '<div class="pv-cap"></div><div class="pv-fl"><a>English</a> · <a>Français</a><br><a>Italiano</a> · <a>中文</a></div>';
+      c[3].innerHTML = '<div class="pv-cap"></div><div class="pv-fl"><a href="#" data-l="en" lang="en">English</a> · <a href="#" data-l="fr" lang="fr">Français</a><br><a href="#" data-l="it" lang="it">Italiano</a> · <a href="#" data-l="zh" lang="zh-Hans">中文</a></div>';
+      /* chaque langue fait le même geste que son bouton, dans l'en-tête */
+      c[3].addEventListener('click', function (e) { var a = e.target.closest('a[data-l]'), b = a && document.querySelector('nav.tb .tb-l button[data-l="' + a.dataset.l + '"]'); if (a) { e.preventDefault(); if (b) b.click(); } });
       c[3].querySelector('.pv-cap').textContent = t[3];
       c[0].appendChild(rv); f.removeChild(c[2]); f.classList.add('pv-st');
       if (bl && bl.firstElementChild) bl.firstElementChild.textContent = '© The Art of Adornment';
