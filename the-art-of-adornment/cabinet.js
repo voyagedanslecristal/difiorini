@@ -175,7 +175,7 @@
   /* ───── le cabinet d'Augsbourg : les tiroirs s'ouvrent l'un après l'autre, une curiosité de chaque côté ───── */
   function vueCabinet(B, tout, muet) {
     var u = B.u, tx = B.tx, el = document.createElement('div'); el.className = 'cb-vue cb-v2';
-    var h = '<div class="cb-sc cb-ks" style="--kr:' + (KH / KW) + '"><div class="cb-co cb-g" data-c="-1"></div><div class="cb-mb"><img class="cb-kp" src="' + D + 'kunstschrank.webp" width="' + KW + '" height="' + KH + '" alt="" loading="lazy" decoding="async">';
+    var h = '<div class="cb-sc cb-ks" style="--kr:' + (KH / KW) + '"><div class="cb-co cb-g" data-c="-1"></div><div class="cb-mb"><img class="cb-kp" src="' + D + (innerWidth < 760 ? 'kunstschrank-m' : 'kunstschrank') + '.webp" width="' + KW + '" height="' + KH + '" alt="" loading="lazy" decoding="async">';
     function place(t) { var f = 2285 / 1500, x = t[0] * f / KW, y = t[1] * f / KH, w = t[2] * f / KW, hh = t[3] * f / KH;
       return ['left:' + (x * 100).toFixed(3) + '%;top:' + (y * 100).toFixed(3) + '%;width:' + (w * 100).toFixed(3) + '%;height:' + (hh * 100).toFixed(3) + '%', 'background-size:' + (100 / w).toFixed(2) + '% ' + (100 / hh).toFixed(2) + '%;background-position:' + (x / (1 - w) * 100).toFixed(3) + '% ' + (y / (1 - hh) * 100).toFixed(3) + '%']; }
     SEQ.forEach(function (k) { var p = place(TI[k][0]), o = O[IX[k]];
