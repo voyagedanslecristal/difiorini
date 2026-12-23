@@ -9,7 +9,7 @@
   /* validé par Laura-Rachel le 22 décembre (« je valide ») : sa frise des époques en grand, seule chronologie, l'époque survolée s'ouvre (ep=b) ;
      le ciel emplit toute la section (ci=1) ; trois légendes sous le globe (al=4). Sur écran large seulement : le téléphone garde l'atlas d'avant. */
   var DEF = { ep: 'b', /* al : le 22 décembre au soir, Laura-Rachel revient à l'almanach compact (?al=4 remet les trois légendes) */ tl: '2', fz: '5', bg: '1' };   /* bg 1 : « une seule ligne », choisie par Laura-Rachel le 23 décembre (?bg=0 : l'almanach d'avant) */   /* 22 décembre, 12 h 05 (Laura-Rachel) : « les étoiles autour du globe ne doivent pas dépasser partout ailleurs, finalement, car ça gêne la lecture » : le ciel reste autour du globe (?ci=1 le fait déborder) · fz 5 : « la poussière d'étoiles », choisie par Laura-Rachel le 22 décembre */
-  ['ep', 'rg', 'al', 'ci', 'tl', 'fz', 'bg'].forEach(function (k) { var m = q.match(new RegExp('[?&]' + k + '=([0-9a-z]+)')), v = m ? m[1] : DEF[k]; if (v && v !== '0') { V[k] = v; H.classList.add('v21-' + k + v); } });
+  ['ep', 'rg', 'al', 'ci', 'tl', 'fz', 'bg', 'fy'].forEach(function (k) { var m = q.match(new RegExp('[?&]' + k + '=([0-9a-z]+)')), v = m ? m[1] : DEF[k]; if (v && v !== '0') { V[k] = v; H.classList.add('v21-' + k + v); } });
   if (V.ep === '6' || V.ep === '7') H.classList.add('v21-ep4');                /* quatrième tour : mêmes bases que le 4, bijoux beaucoup plus grands */
   function root() { var h = document.querySelector('#host .tg-h'); return h && h.shadowRoot; }
   /* 22 décembre : en-tête léger (?tl=) ; le nom du lieu, dans la fiche, descend de 73 à 54 px */
