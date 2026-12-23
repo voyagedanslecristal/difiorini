@@ -15,7 +15,7 @@
   var DEC = window.__DECORS || {}, FONDS = window.__FONDS || [];
   var CAM = [.5, .37], K = 1.05;                           // l'horizon et la hauteur de l'œil (parts de la hauteur de scène) ; K : la distance d'une œuvre arrivée devant nous
   var LARG = 2.8;                                          // l'écart des pièces à l'axe, en largeurs de scène : plus il est grand, plus elles sont lointaines, immenses et lentes
-  var DV = 15;                                              // version des images des pièces
+  var DV = 16;                                              // version des images des pièces
   window.ZPAY = { cam: CAM, on: 0, sol: /[?&]plaques=1/.test(Q) ? 0 : 1 };                       // temps.js : même caméra, œuvres posées au sol, ni poussière ni voile de pierre
   window.ZLAT = .5;
   function cla(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
@@ -280,7 +280,7 @@
         s = K / di; u = q.X * s;                           // u : écart de son ancre à l'axe, en largeurs de scène
         q.Hp = q.hw * H * s;
         if (PET) {                                         // un téléphone est étroit : une pièce trop large n'y montrait que des bouts de branches en l'air. Elle y est plus petite : on la voit entière, du pied à la cime
-          if (c.g) u -= c.du || 0; else q.Hp = Math.min(q.Hp, (c.lp || .5) * W * o.h / o.w * s * q.X / q.ua);
+          if (c.g) { u -= c.du || 0; if (c.du) q.Hp *= 1.05; } else q.Hp = Math.min(q.Hp, (c.lp || .5) * W * o.h / o.w * s * q.X / q.ua);
         }
         q.Wp = q.Hp * o.w / o.h;
         var xa = VX + c.c * u * W; q.X0 = c.c < 0 ? xa + q.an * q.Wp - q.Wp : xa - q.an * q.Wp;
@@ -291,7 +291,7 @@
         var bi = c.c < 0 ? VX - (q.X0 + q.Wp * (1 - (o.m || 0))) : q.X0 + q.Wp * (o.m || 0) - VX;   // son bord intérieur (celui de ce qu'on en voit), compté depuis l'axe
         if (c.bi !== 0) a *= sm2((bi / W - (PET ? .13 : .15)) / .07);     // le milieu reste libre : une pièce ne paraît qu'une fois rangée sur son côté (bi : 0 pour un premier plan déjà en place)
         a *= sm2((z - (q.z0 - 2.3)) / 1.5) * (1 - sm2((z - (q.z1 - 3.2)) / 1.6));   // rien d'une époque avant son seuil, rien après : le passage se fait dans la brume
-        if (c.k) a *= sm2(((c.c < 0 ? -q.X0 : q.X0 + q.Wp - W) - .01 * q.Wp) / (.05 * q.Wp));    // un côté de feuille fondu reste hors de l'écran : la pièce ne paraît qu'une fois ce côté sorti
+        if (c.k) a *= sm2(((c.c < 0 ? -q.X0 : q.X0 + q.Wp - W) - .01 * q.Wp) / (.2 * q.Wp));    // un côté de feuille fondu reste hors de l'écran : la pièce ne paraît qu'une fois ce côté sorti
         if (c.tr) a *= 1 - sm2((u * W + c.tr * q.Wp - .49 * W) / (.11 * W));         // une ramure, une voûte ne restent pas en l'air quand leur pied est sorti de l'écran : la pièce s'en va avec lui
         if (c.h && !c.g) a *= sm2((-(q.Y0 + c.h * q.Hp)) / (.04 * H));               // une voûte, un haut coupé restent au-dessus de l'écran
         show = a > .004 && q.X0 < W && q.X0 + q.Wp > 0 && q.Y0 < H;
