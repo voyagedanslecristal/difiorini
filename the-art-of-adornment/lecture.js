@@ -34,7 +34,7 @@
   /* le titre en deux ou trois lignes quand la coupe naturelle ne suffit pas */
   var LG = { 'lab-grown': { fr: ['Le diamant', 'de synthèse,', 'nouvelle querelle du luxe'], en: ['The Synthetic', 'Diamond', 'and the New Quarrel over Luxury'], it: ['Il diamante', 'sintetico,', 'nuova disputa sul lusso'] }, time: { fr: ['Le temps', 'des pierres,', 'le temps des Maisons'], en: ['The Time', 'of Stones,', 'the Time of Maisons'], it: ['Il tempo', 'delle pietre,', 'il tempo delle Maison'] }, trust: { fr: ['La confiance,', 'monnaie des pierres'], en: ['Trust,', 'the Currency of Stones'], it: ['La fiducia,', 'moneta delle pietre'] }, inclusion: { fr: ['L’inclusion,', 'éloge du défaut'], en: ['The Inclusion,', 'in Praise of the Flaw'], it: ['L’inclusione,', 'elogio del difetto'] }, 'art-deco-india': { zh: ['装饰艺术', '欠印度的一笔债'], fr: ['Ce que l’Art déco', 'doit à l’Inde'], en: ['What Art Deco', 'Owes to India'], it: ['Ciò che l’Art déco', 'deve all’India'] }, forever: { zh: ['当真', '永恒吗？'], fr: ['Éternel,', 'vraiment\u00a0?'], en: ['Forever,', 'Really?'], it: ['Eterno,', 'davvero?'] }, rarity: { zh: ['稀有', '之后的稀有'], fr: ['La rareté', 'après la rareté'], en: ['Rarity', 'after Rarity'], it: ['La rarità', 'dopo la rarità'] }, archive: { fr: ['L’archive,', 'matière première'], en: ['The Archive', 'as Raw Material'], it: ['L’archivio,', 'materia prima'] }, 'public-luxury': { fr: ['Le joyau,', 'luxe public'], en: ['The Jewel', 'as Public Luxury'], it: ['Il gioiello,', 'lusso pubblico'] }, gold: { zh: ['黄金', '永不消亡'], fr: ['L’or ne', 'meurt jamais'], en: ['Gold', 'Never Dies'], it: ['L’oro non', 'muore mai'] }, purpose: { zh: ['珠宝', '有什么用？'], fr: ['À quoi sert', 'un bijou\u00a0?'], en: ['What Is', 'a Jewel For?'], it: ['A che cosa', 'serve un gioiello?'] }, hand: { zh: ['手的', '知识'], fr: ['La main', 'qui sait'], en: ['The Hand', 'That Knows'], it: ['La mano', 'che sa'] }, virtues: { zh: ['宝石', '之“德”'], fr: ['Les vertus', 'des pierres'], en: ['The Virtues', 'of Stones'], it: ['Le virtù', 'delle pietre'] }, 'self-purchase': { zh: ['送自己', '一件珠宝'], fr: ['S’offrir', 'un bijou'], en: ['Buying', 'a Jewel', 'for Oneself'], it: ['Regalarsi', 'un gioiello'] }, icon: { zh: ['一件经典', '的诞生'], fr: ['Naissance', 'd’une icône'], en: ['The Birth', 'of an Icon'], it: ['Nascita', 'di un’icona'] } };
 
-  var DATA = {}, WAIT = {}, lang = 'en', cur = null, vole = null, nuit = false;
+  var DATA = {}, WAIT = {}, lang = 'en', cur = null, vole = null, nuit = false, y0 = 0;
   function $(q, r) { return [].slice.call((r || document).querySelectorAll(q)); }
   function q1(q, r) { return (r || document).querySelector(q); }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
@@ -80,7 +80,7 @@
   function haut() { var sc = nav.classList.contains('sc'), ns = nav.classList.contains('nav-scrolled'), ov = nav.classList.contains('ov'), oh = root.classList.contains('ovh'), h; root.classList.add('lc-fixe'); root.classList.remove('ovh'); nav.classList.remove('sc', 'nav-scrolled', 'ov'); h = nav.offsetHeight; if (sc) nav.classList.add('sc'); if (ns) nav.classList.add('nav-scrolled'); if (ov) nav.classList.add('ov'); if (oh) root.classList.add('ovh'); void nav.offsetHeight; root.classList.remove('lc-fixe'); return h; }
   function mesurer() {
     if (!cur || !document.contains(cur.o)) return; var ctn = q1('.pv-ct', host), r = ctn.getBoundingClientRect(), W = root.clientWidth, H = innerHeight, o = cur.o, ou = o.firstChild; Z = ctn.offsetWidth ? r.width / ctn.offsetWidth : 1; var cs = getComputedStyle(ctn), pl = parseFloat(cs.paddingLeft) * Z, cw = r.width - pl - parseFloat(cs.paddingRight) * Z, fl = W <= 760 || W <= 1020 && H > W; root.classList.toggle('lc-fl', fl);
-    navH = haut();
+    navH = haut(); root.style.setProperty('--lc-z', Z);
     var u = fl ? W / 1440 : Math.min(cw / 1284, Math.max(.7, (H - navH) / 650)); [cur.o, cur.s, cur.p].forEach(function (n) { if (!n) return; n.style.setProperty('--u', u.toFixed(4) + 'px'); n.style.zoom = Math.abs(Z - 1) > .002 ? (1 / Z).toFixed(5) : ''; n.style.setProperty('--ml', -(n === cur.p ? n.parentNode.getBoundingClientRect().left + parseFloat(getComputedStyle(n.parentNode).paddingLeft) * Z : r.left + pl).toFixed(2) + 'px'); n.style.setProperty('--vw', W + 'px'); });
     body.style.setProperty('--lcu', u.toFixed(4) + 'px');
     o.style.marginTop = '0px'; var y = o.getBoundingClientRect().top + scrollY; o.style.marginTop = (navH - y) + 'px';
@@ -154,18 +154,48 @@
 
   /* ---------- la page ---------- */
   var doe = document.createElement('div'); doe.className = 'lc lc-do'; doe.innerHTML = '<img class="g0" alt=""><img class="g1" alt="">'; doe.setAttribute('aria-hidden', 'true'); body.appendChild(doe);
-  var bd = document.createElement('div'); bd.className = 'lc lc-bd'; bd.innerHTML = '<div><button type="button"></button><b></b><span></span></div>'; bd.setAttribute('inert', ''); body.appendChild(bd); q1('button', bd).addEventListener('click', function () { var a = q1('.pv-ar .pv-bk', host) || q1('.hd-t', nav); if (a) a.click(); });
-  function quitter() { if (!cur) return; cur = null; root.classList.remove('lc-on', 'lc-bas', 'lc-lit', 'lc-note', 'lc-nuit', 'lc-large'); bd.setAttribute('inert', ''); root.style.removeProperty('--lc-l'); bc.classList.remove('on'); carteFin(); if (!root.classList.contains('nv-une')) teinte(0); }
-  function teinte(t) { var x = function (a, c) { return 'rgb(' + a.map(function (v, i) { return Math.round(v + (c[i] - v) * t); }).join(',') + ')'; }; root.style.setProperty('--pp', nuit && cur ? '#211A15' : x([239, 229, 211], [231, 218, 194])); root.style.setProperty('--lc-mo', nuit && cur ? '#4D4034' : x([220, 204, 176], [205, 184, 148])); }
+  var bd = document.createElement('div'); bd.className = 'lc lc-bd'; bd.innerHTML = '<div><b></b><span></span></div>'; body.appendChild(bd); if (window.ResizeObserver) new ResizeObserver(function () { root.style.setProperty('--lc-nh', nav.offsetHeight + 'px'); }).observe(nav);
+  function quitter() { if (!cur) return; cur = null; nuit = false; root.classList.remove('lc-on', 'lc-bas', 'lc-lit', 'lc-note', 'lc-nuit', 'lc-soir', 'lc-voile', 'lc-large'); root.style.removeProperty('--lc-l'); bc.classList.remove('on'); carteFin(); if (!root.classList.contains('nv-une')) teinte(0); }
+  /* le soir : derrière chaque essai, une œuvre liée à son sujet (une/so-<essai>.webp, .lc-ciel dans lecture.css), chargée quand on demande le soir. Originaux de musée en grande définition : la première série, tirée des illustrations de 1280 px, était floue sur un écran Retina. Un nouvel essai a besoin de la sienne, et d'une ligne ici : son crédit, ou la figure de l'essai qui le donne déjà */
+  var SOIRS = {
+    'public-luxury': { fr: "Giovanni Paolo Panini, La Rome antique, 1757, détail. The Metropolitan Museum of Art, New York.", en: "Giovanni Paolo Panini, Ancient Rome, 1757, detail. The Metropolitan Museum of Art, New York.", it: "Giovanni Paolo Panini, Roma antica, 1757, particolare. The Metropolitan Museum of Art, New York.", zh: "乔瓦尼·保罗·帕尼尼，《古罗马》，1757年，局部。大都会艺术博物馆，纽约。" },
+    'art-deco-india': { fr: "Le durbar de l’empereur Akbar Shah II, Inde, 1820-1830, détail. The Metropolitan Museum of Art, New York.", en: "Durbar of Emperor Akbar Shah II, India, 1820–30, detail. The Metropolitan Museum of Art, New York.", it: "Il durbar dell’imperatore Akbar Shah II, India, 1820-1830, particolare. The Metropolitan Museum of Art, New York.", zh: "《阿克巴·沙二世皇帝的杜尔巴》，印度，1820至1830年，局部。大都会艺术博物馆，纽约。" },
+    'archive': { fr: "Le sanctuaire d’Itsukushima, à Miyajima, paravent japonais, première moitié du XVIIe siècle, détail. The Metropolitan Museum of Art, New York.", en: "The shrine of Itsukushima, at Miyajima, Japanese screen, first half of the 17th century, detail. The Metropolitan Museum of Art, New York.", it: "Il santuario di Itsukushima, a Miyajima, paravento giapponese, prima metà del XVII secolo, particolare. The Metropolitan Museum of Art, New York.", zh: "宫岛严岛神社，日本屏风，17世纪上半叶，局部。大都会艺术博物馆，纽约。" },
+    'lab-grown': { fr: "Peter van der Doort, Le Laboratoire de l’alchimiste, gravure pour l’Amphitheatrum de Heinrich Khunrath, détail. The Metropolitan Museum of Art, New York.", en: "Peter van der Doort, The Alchemist’s Laboratory, engraving for Heinrich Khunrath’s Amphitheatrum, detail. The Metropolitan Museum of Art, New York.", it: "Peter van der Doort, Il laboratorio dell’alchimista, incisione per l’Amphitheatrum di Heinrich Khunrath, particolare. The Metropolitan Museum of Art, New York.", zh: "彼得·范德多尔特，《炼金术士的实验室》，海因里希·昆拉特著作插图版画，局部。大都会艺术博物馆，纽约。" },
+    'forever': 'forever-d1',
+    'inclusion': { fr: "Atelier des Castrucci, paysage en pierres dures, XVIIe siècle, détail. The Metropolitan Museum of Art, New York.", en: "Castrucci workshop, landscape in hardstones, 17th century, detail. The Metropolitan Museum of Art, New York.", it: "Bottega dei Castrucci, paesaggio in pietre dure, XVII secolo, particolare. The Metropolitan Museum of Art, New York.", zh: "卡斯特鲁奇工坊，硬石镶嵌风景，17世纪，局部。大都会艺术博物馆，纽约。" },
+    'trust': 'trust-f5',
+    'rarity': { fr: "Samuel Bourne, Le col de Manirung, Himalaya, années 1860, détail. The Metropolitan Museum of Art, New York.", en: "Samuel Bourne, The Manirung Pass, Himalayas, 1860s, detail. The Metropolitan Museum of Art, New York.", it: "Samuel Bourne, Il passo di Manirung, Himalaya, anni 1860, particolare. The Metropolitan Museum of Art, New York.", zh: "塞缪尔·伯恩，《马尼朗山口》，喜马拉雅，19世纪60年代，局部。大都会艺术博物馆，纽约。" },
+    'gold': { fr: "Nicolas Poussin, Midas se lavant à la source du Pactole, vers 1627, détail. The Metropolitan Museum of Art, New York.", en: "Nicolas Poussin, Midas Washing at the Source of the Pactolus, c. 1627, detail. The Metropolitan Museum of Art, New York.", it: "Nicolas Poussin, Mida si lava alla sorgente del Pattolo, 1627 circa, particolare. The Metropolitan Museum of Art, New York.", zh: "尼古拉·普桑，《迈达斯在帕克托洛斯河源头洗浴》，约1627年，局部。大都会艺术博物馆，纽约。" },
+    'icon': 'icon-i2',
+    'hand': { fr: "J. R. Lucotte, L’atelier du fourbisseur, planche de l’Encyclopédie de Diderot et d’Alembert, 1765, détail. The Metropolitan Museum of Art, New York.", en: "J. R. Lucotte, The swordmaker’s workshop, plate from Diderot and d’Alembert’s Encyclopédie, 1765, detail. The Metropolitan Museum of Art, New York.", it: "J. R. Lucotte, La bottega dello spadaio, tavola dell’Encyclopédie di Diderot e d’Alembert, 1765, particolare. The Metropolitan Museum of Art, New York.", zh: "J. R. 吕科特，《制剑工坊》，狄德罗与达朗贝尔《百科全书》图版，1765年，局部。大都会艺术博物馆，纽约。" },
+    'time': 'time-k3',
+    'virtues': { fr: "Piero di Cosimo, Portrait de femme, dit de Simonetta Vespucci, vers 1490. Musée Condé, Chantilly.", en: "Piero di Cosimo, Portrait of a Woman, said to be Simonetta Vespucci, c. 1490. Musée Condé, Chantilly.", it: "Piero di Cosimo, Ritratto di donna, detto di Simonetta Vespucci, 1490 circa. Musée Condé, Chantilly.", zh: "皮耶罗·迪·科西莫，《女子肖像》，约1490年。孔代博物馆，尚蒂伊。" },
+    'self-purchase': { fr: "Alfred Stevens, La Robe japonaise, vers 1872, détail. The Metropolitan Museum of Art, New York.", en: "Alfred Stevens, The Japanese Robe, c. 1872, detail. The Metropolitan Museum of Art, New York.", it: "Alfred Stevens, La veste giapponese, 1872 circa, particolare. The Metropolitan Museum of Art, New York.", zh: "阿尔弗雷德·史蒂文斯，《日本长袍》，约1872年，局部。大都会艺术博物馆，纽约。" },
+    'purpose': { fr: "Théodore Caruelle d’Aligny, Paysage avec une grotte, détail. The Metropolitan Museum of Art, New York.", en: "Théodore Caruelle d’Aligny, Landscape with a Cave, detail. The Metropolitan Museum of Art, New York.", it: "Théodore Caruelle d’Aligny, Paesaggio con una grotta, particolare. The Metropolitan Museum of Art, New York.", zh: "泰奥多尔·卡吕埃尔·达利尼，《有洞穴的风景》，局部。大都会艺术博物馆，纽约。" }
+  };
+  var mtc = q1('meta[name="theme-color"]', document), tcj = mtc ? mtc.content : '';
+  var ciel = document.createElement('div'); ciel.className = 'lc-ciel'; ciel.setAttribute('aria-hidden', 'true'); body.insertBefore(ciel, body.firstChild);
+  function peindre() {
+    if (!cur || !(cur.e in SOIRS) || ciel.dataset.e === cur.e) return; var e = cur.e, u = D + 'so-' + e + (matchMedia('(max-width:760px)').matches ? '-m' : '') + '.webp?v=2970', i = new Image(); ciel.dataset.e = e; ciel.classList.remove('la'); ciel.style.backgroundImage = '';
+    ciel._i = i; i.onload = function () { if (ciel.dataset.e !== e) return; ciel.style.backgroundImage = 'url(' + u + ')'; ciel.classList.add('la'); }; i.src = u;
+  }
+  function creditSoir(ar, e, l) {
+    var x = SOIRS[e], f = typeof x === 'string' && q1('img[src*="art-' + x + '.jpg"]', ar), c = f && f.closest('figure') && q1('figcaption', f.closest('figure')), t = x && typeof x === 'object' ? x[l] || x.en : c ? c.textContent.trim() : '';
+    return t ? '<span class="lc-cn">' + ({ fr: 'Au fond, teinté de bleu : ', it: 'Sullo sfondo, virato in blu: ', zh: '背景（蓝色调）：' }[l] || 'Background, tinted blue: ') + esc(t) + '</span>' : '';
+  }
+  /* la peinture de nuit se voit à l'ouverture, et là où l'on a demandé le soir (y0) ; elle se voile, sans disparaître, pendant la lecture */
+  function voile(y, H) { var v = function (d, m) { return m + cl((d - H * .12) / (H * .7)) * (.8 - m); }; root.style.setProperty('--lc-vo', Math.min(v(y, .1), v(Math.abs(y - y0), .42)).toFixed(3)); root.classList.toggle('lc-voile', y > 40); }
+  function teinte(t) { var x = function (a, c) { return 'rgb(' + a.map(function (v, i) { return Math.round(v + (c[i] - v) * t); }).join(',') + ')'; }; var s = root.classList.contains('lc-nuit') && cur, p = s ? 'rgb(12,25,36)' : x([239, 229, 211], [231, 218, 194]); root.style.setProperty('--pp', p); root.style.setProperty('--lc-mo', s ? 'rgb(92,120,136)' : x([220, 204, 176], [205, 184, 148])); if (mtc) mtc.content = s ? p : tcj; }
   function monter() {
     var ar = q1('.pv-ar', host); if (!ar) return quitter(); var l = langue(); if (!DATA[l]) return load(l, monter);
     if (cur && cur.ar === ar && document.contains(cur.o)) { if (cur.t) exergue(cur.t); if (!cur.s) { cur.s = suite(cur.e, ar); if (cur.s) { ar.parentNode.insertBefore(cur.s, ar.nextSibling); mesurer(); } } soir(ar); return; }
-    lang = l; var e = slugDe(ar); if (!e) return quitter(); var E = DATA[l][e], t = q1('.pv-tx', ar), c = B.cartel && B.cartel(e, l); if (!t || !c) return;
-    cur = { ar: ar, e: e, t: t }; var cap = sup(c[0]) + '<br>' + sup(c[1]) + (c[2] ? '<br>' + c[2] : '');
-    var o = document.createElement('div'); o.className = 'lc lc-op'; o.lang = l === 'zh' ? 'zh-Hans' : l; o.innerHTML = ouverture(e, E, cap); cur.o = o; ar.parentNode.insertBefore(o, ar); root.classList.add('lc-on'); root.classList.toggle('lc-nuit', nuit); bd.removeAttribute('inert');
+    lang = l; var e = slugDe(ar); if (!e) return quitter(); if (cur && cur.e !== e) nuit = false; var E = DATA[l][e], t = q1('.pv-tx', ar), c = B.cartel && B.cartel(e, l); if (!t || !c) return;
+    cur = { ar: ar, e: e, t: t }; var cap = sup(c[0]) + '<br>' + sup(c[1]) + (c[2] ? '<br>' + c[2] : '') + creditSoir(ar, e, l);
+    var o = document.createElement('div'); o.className = 'lc lc-op'; o.lang = l === 'zh' ? 'zh-Hans' : l; o.innerHTML = ouverture(e, E, cap); cur.o = o; ar.parentNode.insertBefore(o, ar); root.classList.add('lc-on'); root.classList.toggle('lc-nuit', nuit); root.classList.toggle('lc-soir', nuit); if (nuit) peindre();
     texte(E, e, t); cur.m = parseInt((q1('.pv-dim', ar) || {}).textContent, 10) || 4; cur.s = suite(e, ar); if (cur.s) ar.parentNode.insertBefore(cur.s, ar.nextSibling); soir(ar);
-    q1('b', bd).textContent = ty(E.title); q1('button', bd).textContent = UI[l].une; bd.lang = o.lang; $('img', doe).forEach(function (i) { i.src = src(e); i.className = i.className.slice(0, 2) + (OE[e][8] ? ' mul' : ''); });
-    yP = scrollY; mesurer(); entree(o.firstChild); lire(); [60, 300, 700, 1400].forEach(function (d) { setTimeout(function () { if (cur && cur.o === o && (Math.abs(o.getBoundingClientRect().top + scrollY - navH) > 1 || Math.abs(haut() - navH) > 1)) { mesurer(); if (o.vise) o.vise(); } }, d); });
+    q1('b', bd).textContent = ty(E.title); bd.lang = o.lang; $('img', doe).forEach(function (i) { i.src = src(e); i.className = i.className.slice(0, 2) + (OE[e][8] ? ' mul' : ''); });
+    mesurer(); entree(o.firstChild); lire(); [60, 300, 700, 1400].forEach(function (d) { setTimeout(function () { if (cur && cur.o === o && (Math.abs(o.getBoundingClientRect().top + scrollY - navH) > 1 || Math.abs(haut() - navH) > 1)) { mesurer(); if (o.vise) o.vise(); } }, d); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (cur && cur.o === o) mesurer(); });
   }
   function entree(ou) {
@@ -174,12 +204,34 @@
   }
   /* une-blocs.js prévient : l'essai s'ouvre depuis l'œuvre, qui vole jusqu'à sa place */
   B.vole = function (e, r, s) { if (calme || !OE[e]) return; var n = new Image(); n.className = 'lc-vol' + (OE[e][8] ? ' mul' : ''); n.alt = ''; n.src = src(e); ['left', 'top', 'width', 'height'].forEach(function (p) { n.style[p] = r[p] + 'px'; }); body.appendChild(n); vole = { e: e, n: n }; setTimeout(function () { if (vole && vole.n === n) { n.remove(); vole = null; } }, 4000); };
-  function soir(ar) { if (q1('.lc-so', ar)) return; var b = document.createElement('button'); b.type = 'button'; b.className = 'lc-so'; b.textContent = nuit ? UI[lang].jour : UI[lang].soir; b.addEventListener('click', function () { nuit = !nuit; root.classList.toggle('lc-nuit', nuit); b.textContent = nuit ? UI[lang].jour : UI[lang].soir; lire(); }); ar.insertBefore(b, ar.firstChild); }
-  var tq = 0, yP = 0; function dem() { if (!tq) tq = requestAnimationFrame(lire); }
+  /* les pages de rubrique (.rp) et la recherche (.so) s'ouvrent par-dessus l'essai : elles ne sont jamais de nuit (demande du 23 décembre) */
+  function hors() { return !!document.querySelector('.rp.open,.so.open'); }
+  var gu = 0; function guetter() {
+    if (gu) return; gu = new MutationObserver(function () { if (!nuit || root.classList.contains('lc-nuit') !== hors()) return; net(); lire(); });
+    [].forEach.call(document.querySelectorAll('.rp,.so'), function (x) { gu.observe(x, { attributes: true, attributeFilter: ['class'] }); });
+  }
+  var tn = 0; function net() { root.classList.add('lc-net'); clearTimeout(tn); tn = setTimeout(function () { root.classList.remove('lc-net'); }, 900); }
+  /* du jour au soir d'un seul geste : on attend que l'image soit prête, puis toute la page passe ensemble (fondu du navigateur, ou d'un coup s'il ne sait pas). Jamais couche par couche : la planche claire restait visible derrière le texte */
+  function passer(b) {
+    var va = !nuit, fait = false;
+    function pose() {
+      if (!document.contains(b)) return; nuit = va; y0 = scrollY; guetter(); net(); root.classList.toggle('lc-nuit', nuit); root.classList.toggle('lc-soir', nuit); b.textContent = nuit ? UI[lang].jour : UI[lang].soir; lire();
+    }
+    function go() {
+      if (fait) return; fait = true; b._p = 0; if (!document.contains(b)) return;
+      if (document.startViewTransition && !matchMedia('(prefers-reduced-motion:reduce)').matches) { root.classList.add('lc-fondu'); var f = function () { root.classList.remove('lc-fondu'); }; document.startViewTransition(pose).finished.then(f, f); } else pose();
+    }
+    if (b._p) return; b._p = 1; if (!va) return go();
+    peindre(); var i = ciel._i; if (!i) return go(); setTimeout(go, 2500); (i.decode ? i.decode() : Promise.resolve()).then(go, go);
+  }
+  function soir(ar) { if (q1('.lc-so', ar)) return; var b = document.createElement('button'); b.type = 'button'; b.className = 'lc-so'; b.textContent = nuit ? UI[lang].jour : UI[lang].soir; b.addEventListener('click', function () { passer(b); }); ['pointerenter', 'touchstart', 'focus'].forEach(function (v) { b.addEventListener(v, peindre, { passive: true }); }); ar.insertBefore(b, ar.firstChild); }
+  var tq = 0; function dem() { if (!tq) tq = requestAnimationFrame(lire); }
   function lire() {
     tq = 0; if (!cur || !cur.t || !document.contains(cur.t)) return; var H = innerHeight, c = cur.t.getBoundingClientRect(), l = cl((H * .55 - c.top) / Math.max(1, c.height - H * .1)), y = scrollY, u = UI[lang], n = Math.ceil(cur.m * (1 - l));
+    if (nuit) { root.classList.toggle('lc-nuit', !hors()); voile(y, H); }   /* la suite et le pied de page restent dans la nuit (demande du 23 décembre) ; les rubriques, jamais */
     root.style.setProperty('--lc-l', l.toFixed(4)); root.classList.toggle('lc-lit', c.top < H * .5 && c.bottom > H * .62); teinte(cl(y / Math.max(1, root.scrollHeight - H)));
-    var bas = root.classList.contains('lc-bas'); if (y < H * .7 || nav.contains(document.activeElement) && document.activeElement !== body) bas = false; else if (y > yP + 6) bas = true; else if (y < yP - 14) bas = false; root.classList.toggle('lc-bas', bas); if (Math.abs(y - yP) > 6) yP = y;
+
+    root.classList.toggle('lc-bas', y >= H * .7);   /* le menu reste en haut ; la barre de lecture vient dessous */
     q1('span', bd).textContent = l >= .99 ? u.lu : n <= 1 ? u.en1 : u.enc.replace('{n}', n);
     $('.lc-ay', cur.t).forEach(function (p) { if (p.classList.contains('vu')) return; var r = p.getBoundingClientRect(); if (r.top < H * .8) p.classList.add('vu'); }); if (cur.s && cur.s.getBoundingClientRect().top < H * .8) cur.s.classList.add('vu');
     var A = [[cur.p && $('i', cur.p), cur.p, .9, .42]], x = q1('.xg-t', cur.t); if (x) A.push([$('.lc-m', x), q1('.xg', cur.t), .66, .3]); A.forEach(function (z) { if (!z[0] || !z[0].length) return; var q = calme ? 1 : cl((H * z[2] - z[1].getBoundingClientRect().top) / (H * z[3])); z[0].forEach(function (i, k) { i.classList.toggle('on', q * z[0].length > k + .2); }); });
