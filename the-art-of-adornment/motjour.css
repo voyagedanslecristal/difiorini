@@ -11,6 +11,8 @@ html.mj-on .gp-mot{display:none!important}
 .mjx::after{content:"";position:absolute;left:0;top:calc(50% + 16px);width:var(--mt-w,1166px);height:1px;background:rgba(239,229,211,.32);pointer-events:none}
 /* le logo descend pour laisser de l'air ; la barre des rubriques ne bouge pas */
 html.mj-on .glass-nav.ov .hd-t .tt{transform:translateY(14px)}
+/* un peu d'air au-dessus de la ligne de tête (demande du 23 décembre 2026) : tout l'en-tête descend d'un bloc, ses écarts ne changent pas */
+@media (min-width:761px){html.mj-on body nav.glass-nav.tb.ov .hd-1{margin-top:8px}}
 
 @media (max-width:760px){
   .mjx{left:22px!important;top:146px!important;transform:none;gap:10px;text-shadow:0 0 10px rgba(30,20,10,.6)}
