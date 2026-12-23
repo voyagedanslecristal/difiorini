@@ -249,6 +249,14 @@
     /* en plein écran, le bouton du voyage s'efface : celui du plein écran garde sa place, au bout de la ligne */
     'html.nx:fullscreen .dhpb .zpil{justify-content:flex-end}' +
     'html.dh.nx[data-dh="8"] .hbk{max-width:none;width:100%}' +
+    /* le verre du socle est peint, sans backdrop-filter : dans la une, le cadre est transparent et ce filtre laissait voir les lettres nettes sous leur flou.
+       De bas en haut : une clarté, le pied des lettres flouté (.dhGv, copie du titre posée au même endroit), puis le voile et les arêtes ; le titre net, lui,
+       s'arrête au contour de la dalle (verre()). Le même verre partout, quels que soient le navigateur et le papier dessous */
+    'html.dh.nx.vr1[data-dh="8"] .hbk{isolation:isolate;-webkit-backdrop-filter:none;backdrop-filter:none;background:none;box-shadow:0 1px 0 rgba(96,72,38,.32),0 18px 30px -20px rgba(70,50,24,.55)}' +
+    '.dhv{display:none;position:absolute;inset:0;z-index:-1;overflow:hidden;border-radius:inherit;isolation:isolate;pointer-events:none;background:rgba(255,246,230,.4)}html.nx[data-dh="8"] .dhv{display:block}' +
+    '.dhv::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.3) 0,rgba(255,255,255,.12) 34%,rgba(255,255,255,.08) 100%);' +
+    'box-shadow:inset 0 1.5px 0 rgba(255,255,255,.98),inset 0 -3px 0 rgba(214,228,220,.5),inset 0 -22px 24px -22px rgba(122,94,52,.2)}' +
+    'html.nx[data-dh="8"] .dhG.dhGv{position:absolute;margin:0}' +
     '.dhy{display:none;position:relative;z-index:1;flex:0 0 auto;align-self:center;min-width:138px;padding:0 34px 0 4px;text-align:right;white-space:nowrap}' +
     'html.nx[data-dh="8"] .dhy{display:block}' +
     /* une époque à une seule œuvre : son année est déjà au bout de la plaque, il reste son nom */
@@ -306,7 +314,7 @@
   document.head.appendChild(css);
 
   var S = null, K = null, EB = [], IB = [], TIP = null, W3 = null, T1 = null, ek = -1, pk = -1, cur = -2, lastW = 0, lastH = 0, sh = -1, tq = 0, ti = 0;
-  var BG = null, PB = null, DY = null, FY = null, fq = -1, FL = null, FS = null, FZ = null, FC = null, FI = [], FP = 118, FW = 0, gk = '';
+  var BG = null, GV = null, PB = null, DY = null, FY = null, fq = -1, FL = null, FS = null, FZ = null, FC = null, FI = [], FP = 118, FW = 0, gk = '';
   var BT = null, BB = null, BM = null, BL = null, NB = null, TT = [], PP = [], DHM = '', dk = '', yk = '', enr = 0, tdc = 0, ME = null, NOW = new Date().getFullYear();
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }
   function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
@@ -430,6 +438,7 @@
     PB = el('div', 'dhp dhpb'); BB.appendChild(PB); PP[7] = PP[8] = PP[9] = PB;
     /* 8 : le titre en très grandes lettres, les pieds derrière la plaque ; la date au bout de la plaque */
     BG = el('p', 'dhG', '<span></span><i></i>'); BB.insertBefore(BG, BB.firstChild); TT.push(BG.firstChild);
+    var dv = el('div', 'dhv'); GV = el('p', 'dhG dhGv', '<span></span><i></i>'); dv.setAttribute('aria-hidden', 'true'); dv.appendChild(GV); K.insertBefore(dv, K.firstChild); TT.push(GV.firstChild);
     DY = el('div', 'dhy', '<b></b><small></small>'); K.appendChild(DY);
     if (HB !== '9') return;
     /* 9 : le fil. Toutes les œuvres enfilées dans l'ordre, à pas égal ; il glisse avec le voyage sous une loupe de verre posée au milieu */
@@ -449,12 +458,21 @@
     });
     BB.insertBefore(FL, BB.firstChild);
   }
+  /* 8 : la dalle sur le pied des lettres : la copie floutée se pose exactement sous le titre, et le titre net s'arrête au contour arrondi de la dalle */
+  function verre(F) {
+    var a = BG.getBoundingClientRect(), b = K.getBoundingClientRect(), r = parseFloat(getComputedStyle(K).borderTopLeftRadius) || 0, n = function (v) { return v.toFixed(2); },
+      x = b.left - a.left + .5, y = b.top - a.top + .7, w = b.width - 1, bas = a.height + 900;
+    GV.style.fontSize = F.toFixed(1) + 'px'; GV.style.left = n(a.left - b.left) + 'px'; GV.style.top = n(a.top - b.top) + 'px'; GV.style.width = n(a.width) + 'px';
+    GV.style.filter = GV.style.webkitFilter = 'blur(' + n(Math.max(1.8, Math.min(3.5, F * .028))) + 'px)';
+    BG.style.clipPath = BG.style.webkitClipPath = 'path(evenodd,"M-900 -900H' + n(a.width + 900) + 'V' + n(bas) + 'H-900ZM' + n(x) + ' ' + n(bas) + 'V' + n(y + r) + 'A' + r + ' ' + r + ' 0 0 1 ' + n(x + r) + ' ' + n(y) +
+      'H' + n(x + w - r) + 'A' + r + ' ' + r + ' 0 0 1 ' + n(x + w) + ' ' + n(y + r) + 'V' + n(bas) + 'Z")';
+  }
   /* 8 : le corps du grand titre (il tient dans la largeur, sans dépasser une part de la hauteur) et sa pose : le haut des lettres au ras de la marge, leurs pieds derrière le verre */
   function geant() {
     var t = (TIT[LG] || '').toUpperCase(), cs = getComputedStyle(BB), av = BB.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight),
       k = t + '|' + innerWidth + '|' + innerHeight + '|' + (document.fonts ? document.fonts.status : '');
     if (k === gk || !(av > 0)) return; gk = k;
-    var cj = /[\u2e80-\u9fff\uf900-\ufaff]/.test(t); BG.classList.toggle('cj', cj);
+    var cj = /[\u2e80-\u9fff\uf900-\ufaff]/.test(t); BG.classList.toggle('cj', cj); GV.classList.toggle('cj', cj); BG.style.clipPath = BG.style.webkitClipPath = 'none';
     BG.style.fontSize = '100px'; BG.style.marginTop = BG.style.marginBottom = '0px';
     var w = BG.firstChild.getBoundingClientRect().width || 1, F = Math.max(30, Math.min(100 * av / w, innerHeight * .136, 210));
     BG.style.fontSize = F.toFixed(1) + 'px';
@@ -467,6 +485,7 @@
     BG.style.marginTop = (-((yb - haut) - rg.top)).toFixed(1) + 'px'; BG.style.marginBottom = (-((rg.bottom - yb) + dip)).toFixed(1) + 'px';
     /* dans la plaque, les onglets commencent sous les pieds des lettres */
     K.style.paddingTop = Math.max(0, pied - 6) + 'px'; K.style.height = (112 + Math.max(0, pied - 6)) + 'px';
+    verre(F);
   }
   /* 9 : le pas du fil, puis sa place à chaque image : l'œuvre où l'on est vient sous la loupe, qui la grossit */
   function filPose() {
