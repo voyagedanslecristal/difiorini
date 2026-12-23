@@ -61,14 +61,21 @@ html.cb .vit .cb-v2 .cb-mb{position:relative;aspect-ratio:2285/1608}
 html.cb .vit .cb-v2 .cb-kp{position:absolute;inset:0;width:100%;height:100%;max-width:none;pointer-events:none;-webkit-user-select:none;user-select:none;
   filter:drop-shadow(0 calc(5*var(--u)) calc(7*var(--u)) rgba(50,34,14,.34))}
 html.cb .vit .cb-v2 .cb-ti{position:absolute;margin:0;padding:0;border:0;background:none;cursor:pointer;outline:0;-webkit-tap-highlight-color:transparent}
-/* l'intérieur du tiroir, doublé de soie aigue-marine, se voit au-dessus de la façade quand il s'ouvre */
-html.cb .vit .cb-v2 .cb-ti::before{content:"";position:absolute;left:3%;right:3%;top:0;height:20%;background:linear-gradient(to bottom,#15100a 0,#1f3a36 30%,#4f8f86 68%,#7fbdb0 100%);opacity:0;transition:opacity .3s}
+/* l'intérieur du tiroir, doublé de velours rouge profond, se voit au-dessus de la façade quand il s'ouvre */
+html.cb .vit .cb-v2 .cb-ti::before{content:"";position:absolute;left:3%;right:3%;top:0;height:32%;background:linear-gradient(to bottom,#160206 0,#43050f 26%,#7a0a1a 62%,#960f22 100%);opacity:0;transition:opacity .3s}
 html.cb .vit .cb-v2 .cb-ti.cb-op::before{opacity:1}
-html.cb .vit .cb-v2 .cb-ti.cb-po::before{display:none}
-html.cb .vit .cb-v2 .cb-ti.cb-po.cb-op .cb-fa,html.cb .vit .cb-v2 .cb-ti.cb-po:focus-visible .cb-fa{transform:scale(1.06)}
+/* la porte du milieu tourne sur ses gonds, devant une niche du même rouge */
+html.cb .vit .cb-v2 .cb-ti.cb-po{perspective:calc(520*var(--u))}
+html.cb .vit .cb-v2 .cb-ti.cb-po::before{left:0;right:0;height:100%;background:linear-gradient(100deg,#160206 0,#43050f 30%,#7a0a1a 70%,#8e0e20 100%);box-shadow:inset 0 0 calc(16*var(--u)) rgba(10,0,3,.75)}
+html.cb .vit .cb-v2 .cb-ti.cb-po .cb-fa{transform-origin:0 50%}
 html.cb .vit .cb-v2 .cb-fa{position:absolute;inset:0;background-image:url(cabinet/kunstschrank.webp);background-repeat:no-repeat;transition:transform .8s cubic-bezier(.2,.7,.2,1),box-shadow .8s}
 html.cb .vit .cb-v2 .cb-ti.cb-op{z-index:2}
-html.cb .vit .cb-v2 .cb-ti.cb-op .cb-fa,html.cb .vit .cb-v2 .cb-ti:focus-visible .cb-fa{transform:translateY(15%) scale(1.09);box-shadow:0 calc(10*var(--u)) calc(18*var(--u)) rgba(20,12,4,.55),0 0 0 1px rgba(20,12,4,.22)}
+html.cb .vit .cb-v2 .cb-ti.cb-op .cb-fa,html.cb .vit .cb-v2 .cb-ti:focus-visible .cb-fa{transform:translateY(25%) scale(1.09);box-shadow:0 calc(10*var(--u)) calc(18*var(--u)) rgba(20,12,4,.55),0 0 0 1px rgba(20,12,4,.22)}
+html.cb .vit .cb-v2 .cb-ti.cb-po.cb-op .cb-fa,html.cb .vit .cb-v2 .cb-ti.cb-po:focus-visible .cb-fa{transform:rotateY(-52deg)}
+/* le vantail reste devant les boîtes de gauche, qui sortent derrière lui */
+html.cb .vit .cb-v2 .cb-vtl{position:absolute;z-index:3;pointer-events:none}
+html.cb .vit .cb-v2 .cb-ti.cb-pt.cb-op .cb-fa{transform:translateY(36%) scale(1.1);box-shadow:0 calc(4*var(--u)) calc(8*var(--u)) rgba(20,12,4,.5),0 0 0 .5px rgba(20,12,4,.3)}
+html.cb .vit .cb-v2 .cb-ti.cb-pt::before{left:0;right:0;height:46%}
 html.cb .vit .cb-v2 .cb-co{position:relative;align-self:stretch;transition:opacity .45s}
 html.cb .vit.cb-ouv .cb-v2 .cb-co{opacity:0}
 html.cb .vit .cb-v2 .cb-cu{position:absolute;left:0;right:0;top:52%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 calc(18*var(--u));transition:opacity .45s}

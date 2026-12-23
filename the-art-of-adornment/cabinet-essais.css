@@ -264,8 +264,8 @@ html.cbu .vit .cb-v2 .cb-sc{--cbk:clamp(calc(640*var(--u)),calc((100vh - 56px - 
 html.cbu .vit .cb-v2 .cb-co{visibility:hidden}
 html.cbu .vit .cb-v2 .cb-mb{cursor:pointer}
 /* les tiroirs sortent franchement : la façade avance et descend, on voit la soie du fond et l'ombre qu'elle porte */
-html.cbu .vit .cb-v2 .cb-ti:not(.cb-po).cb-op .cb-fa{transform:translateY(42%) scale(1.24);box-shadow:0 calc(16*var(--u)) calc(22*var(--u)) rgba(20,12,4,.62),0 0 0 1px rgba(20,12,4,.3)}
-html.cbu .vit .cb-v2 .cb-ti.cb-op::before{height:48%;left:-4%;right:-4%}
+html.cbu .vit .cb-v2 .cb-ti:not(.cb-po,.cb-pt).cb-op .cb-fa{transform:translateY(42%) scale(1.24);box-shadow:0 calc(16*var(--u)) calc(22*var(--u)) rgba(20,12,4,.62),0 0 0 1px rgba(20,12,4,.3)}
+html.cbu .vit .cb-v2 .cb-ti:not(.cb-po,.cb-pt).cb-op::before{height:48%;left:-4%;right:-4%}
 html.cbu .vit .cb-v2 .cb-ti.cb-op{z-index:3}
 html.cbu .vit .cb-iv{margin-top:calc(26*var(--u));text-align:center;transition:opacity .45s}
 html.cbu .vit .cb-iv b{display:block;font:400 calc(46*var(--u))/1.05 var(--cd);letter-spacing:-.006em;color:var(--ink)}
@@ -276,17 +276,9 @@ html.cbu .vit .cbd.cbd-la .cbd-fi{transition:height .9s cubic-bezier(.45,0,.2,1)
 html.cbu .vit.cb-ret .cb-iv{transition:opacity .6s .85s}
 html.cbu .vit .cb-tv .cb-bt{font:400 calc(25*var(--u))/1.1 var(--cd);letter-spacing:0;text-transform:none;padding:0 0 calc(6*var(--u))}
 html.cbu .vit .cb-v2 .cb-tv{margin-top:calc(20*var(--u))}
-/* l'étagère, plus petite, entre ses deux colonnes de définitions */
-html.cbu .vit .cb-v1 .cb-sc{--cbw:calc(1010*var(--u))}
-html.cbu .vit .cb-v1 :is(.cb-eq,.cb-lg){display:none}
-html.cbu .vit .cb-df{list-style:none;margin:0;padding:0;position:absolute;top:calc(215*var(--u));height:calc(592*var(--u));width:calc(268*var(--u));display:flex;flex-direction:column;justify-content:space-between;opacity:0;transition:opacity .3s}
-html.cbu .vit .cb-sc.cb-la~.cb-df{opacity:1;transition:opacity .9s 1.3s}
-html.cbu .vit .cb-df0{right:calc(50% + 519*var(--u));text-align:right}
-html.cbu .vit .cb-df1{left:calc(50% + 519*var(--u))}
-html.cbu .vit .cb-bd{display:block;width:100%;margin:0;padding:0;border:0;background:none;text-align:inherit;cursor:pointer;outline:0}
-html.cbu .vit .cb-bd b{display:inline;font:400 calc(21*var(--u))/1.05 var(--cd);color:var(--ink);background:linear-gradient(var(--red),var(--red)) 0 100%/0 1px no-repeat;transition:background-size .4s}
-html.cbu .vit .cb-bd:hover b,html.cbu .vit .cb-bd:focus-visible b{background-size:100% 1px}
-html.cbu .vit .cb-bd span{display:block;margin-top:calc(1*var(--u));font:400 calc(15*var(--u))/1.18 var(--g);color:var(--dk);text-wrap:balance}
+/* l'étagère tient entière dans la fenêtre ; une définition à la fois, au clic */
+html.cbu .vit .cb-v1 .cb-sc{--cbw:clamp(calc(900*var(--u)),calc((100vh - 56px - 130*var(--u))*1.23),calc(1240*var(--u)))}
+html.cbu .vit .cb-tch{display:none}
 @media (max-width:760px){
   html.cbu .vit.cb-jeu .cb-wr{position:absolute;left:0;right:0;height:auto;overflow:visible}
   html.cbu .nv.nv.nv .vit .st{margin:0 20px!important;padding:0!important}
@@ -305,11 +297,34 @@ html.cbu .vit .cb-bd span{display:block;margin-top:calc(1*var(--u));font:400 cal
   html.cbu .vit .cb-v2 .cb-tv{margin:20px 0 10px}
   html.cbu .vit .cb-v1{overflow:visible;align-items:stretch;margin-top:-9vw}
   html.cbu .vit .cb-v1 .cb-sc{--cbw:calc(100vw - 14px);--u:.32px;margin:0 auto 16px}
-  html.cbu .vit .cb-v1 .cb-cr{display:none}
-  html.cbu .vit .cb-df{position:static;display:block;width:auto;height:auto;margin:0 24px;text-align:left}
-  html.cbu .vit .cb-df li{border-top:1px solid rgba(38,34,30,.18)}
-  html.cbu .vit .cb-bd{padding:12px 0 13px}
-  html.cbu .vit .cb-bd b{font-size:22px}
-  html.cbu .vit .cb-bd span{font-size:16px;margin-top:3px}
+  html.cbu .vit .cb-v1 :is(.cb-cr,.cb-eq,.cb-lg){display:none}
+  html.cbu .vit .cb-tch{display:block;margin:0 24px;text-align:center;font:italic 400 16.5px/1.3 var(--g);color:var(--dk)}
   html.cbu .vit .cb-v1 .cb-tv{margin-top:22px}
+}
+
+/* ═════════ ?ds= · l'étagère améliorée : 1 lavis, 2 rehauts de couleur, 3 gravure qui s'éveille ═════════ */
+html.cds .vit .cb-v1 .cb-sc.cb-la .cb-dz{opacity:1}
+/* le meuble est plein : les curiosités portent leur ombre sur le fond de leur case */
+html.cds .vit .cb-v1 .cb-o img{filter:drop-shadow(calc(7*var(--u)) calc(5*var(--u)) calc(6*var(--u)) rgba(34,32,40,.42))}
+html.cds .vit .cb-v1 .cb-om{height:calc(13*var(--u));bottom:calc(-4*var(--u));background:radial-gradient(closest-side,rgba(28,26,32,.62),rgba(28,26,32,0))}
+html.cds3 .vit .cb-v1 .cb-o .cb-gv{position:absolute;left:0;top:0;width:100%;height:100%;transition:opacity .5s .5s,transform .55s cubic-bezier(.2,.7,.2,1)}
+html.cds3 .vit .cb-v1 .cb-o .cb-vr{z-index:1;visibility:hidden;clip-path:circle(0% at var(--mx,50%) var(--my,50%));transition:visibility 0s .8s,clip-path .8s cubic-bezier(.3,.1,.2,1),transform .55s cubic-bezier(.2,.7,.2,1)}
+html.cds3 .vit .cb-v1 .cb-o:is(.cb-on,.cb-vif,:focus-visible) .cb-vr{visibility:visible;transition-delay:0s;clip-path:circle(150% at var(--mx,50%) var(--my,50%))}
+html.cds3 .vit .cb-v1 .cb-o.cb-hors{display:none}
+html.cds3 .vit.cb-case .cb-v1 .cb-o:not(.cb-ici) img{filter:none}
+html.cds3 .vit .cb-v1 .cb-o:is(.cb-on,.cb-vif) .cb-gv{opacity:0}
+html.cds3 .vit .cb-v1 .cb-sc.cb-la.cb-sur .cb-o:not(.cb-on){opacity:1}
+/* on entre dans la case */
+html.cds3 .vit .cb-v1 .cb-sc{transform-origin:0 0;transition:transform 1.35s cubic-bezier(.55,0,.15,1)}
+html.cds3 .vit.cb-case :is(.cb-lg,.cb-cr,.cb-tch,.cb-eq,.cb-tv,.cb-sol){opacity:0!important;pointer-events:none;transition:opacity .3s!important}
+html.cds3 .vit .mj{transition:opacity .6s}
+html.cds3 .vit.cb-case .mj{opacity:0}
+html.cds3 .vit.cb-case .cb-v1 .cb-o:is(.cb-on,.cb-ici) img{transform:none;animation:none}
+html.cb.cds3 .vit .cb-nf{display:block;left:calc((100% - 1284*var(--u))/2);right:auto;top:auto;bottom:calc(64*var(--u));margin:0;width:calc(500*var(--u));box-sizing:border-box;padding:calc(42*var(--u)) calc(46*var(--u)) calc(34*var(--u));opacity:0;transform:translateY(calc(26*var(--u)));transition:opacity .4s,transform .5s;z-index:5}
+html.cb.cds3 .vit .cb-nf[hidden]{display:none}
+html.cb.cds3 .vit.cb-case .cb-nf{opacity:1;pointer-events:auto;transform:none;transition:opacity .6s .6s,transform .8s cubic-bezier(.2,.7,.2,1) .6s}
+html.cb.cds3 .vit .cb-nf .cb-tx{opacity:1;transform:none;transition:opacity .28s}
+html.cb.cds3 .vit .cb-nf.cb-tr .cb-tx{opacity:0}
+@media (max-width:760px){
+  html.cb.cds3 .vit .cb-nf{left:16px;right:16px;top:330px;bottom:auto;width:auto;padding:30px 24px 24px}
 }
