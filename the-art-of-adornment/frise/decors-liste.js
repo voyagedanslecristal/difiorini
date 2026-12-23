@@ -10,23 +10,29 @@
 (function () {
   /* Une pièce plantée : f (fichier), c (côté : -1 à gauche, 1 à droite) et son « portrait » : quand son ancre est à ua (part de la largeur) de l'axe,
      elle a la hauteur t (part de la hauteur de scène). an : place de l'ancre dans sa largeur depuis son bord intérieur ; e : part enfoncée sous le sol ;
-     k : côté extérieur coupé (jamais à l'écran) ; h : part haute de l'image gardée au-dessus de l'écran (voûte, haut coupé) ; u : place dans l'époque (0 à 1) ; r : retournée */
-  function p(f, c, ua, t, o) { o = o || {}; o.f = 'p-' + f; o.c = c; o.ua = ua; o.t = t; if (o.e == null) o.e = .035; return o; }
+     k : côté extérieur coupé (jamais à l'écran) ; tr : place du pied (tronc, pilier) dans la largeur, depuis le bord intérieur, quand la pièce surplombe : une fois ce pied sorti de l'écran, elle s'en va ;
+     lp : sa largeur au portrait sur un téléphone, en largeurs d'écran ; h : part haute de l'image gardée au-dessus de l'écran (voûte, haut coupé) ; u : place dans l'époque (0 à 1) ; r : retournée */
+  /* les pièces qui ont leur ancrage au sol (images s-…, fabriquées par outils/sol.py) : l'ombre de contact et la terre qui tiennent leur pied dans le paysage */
+  var ANCRE = ' 387300a 358706 387300b 359052 358697 359108 387301 358941R 357991 387352G 387352D 387312G 387312D 359274a 359273 ';
+  /* où leur pied touche le sol : du bord gauche au bord droit (parts de la largeur de l'image) et à quelle hauteur ; le sol peint y porte leur ombre */
+  var PIED = { '387300a': [.02, .98, .985], 358706: [0, .46, .965], '387300b': [.05, .98, .962], 359052: [.03, .97, .975], 358697: [.02, .97, .98], 359108: [.02, .98, .965], 387301: [.76, 1, .972], '358941R': [.43, 1, .985],
+    357991: [.05, .97, .963], '387352G': [0, .77, .958], '387352D': [.13, .95, .958], '387312G': [.02, .6, .97], '387312D': [.4, 1, .968], '359274a': [.04, .75, .985], 359273: [.02, .94, .985] };
+  function p(f, c, ua, t, o) { o = o || {}; o.f = 'p-' + f; if (o.s == null && ANCRE.indexOf(' ' + f + ' ') >= 0 && !/[?&]anc=0/.test(location.search)) o.s = 1; if (PIED[f]) o.pi = PIED[f]; o.c = c; o.ua = ua; o.t = t; if (o.e == null) o.e = .115; return o; }
   function deux(f, ua, t, o) { o = o || {}; var a = {}, b = {}, n; for (n in o) { a[n] = o[n]; b[n] = o[n]; } return [p(f + 'G', -1, ua, t, a), p(f + 'D', 1, ua, t, b)]; }   // les deux moitiés d'un portique, de part et d'autre
   function plat(l) { return [].concat.apply([], l); }
   window.__DECORS = {
-    0: [{ n: 'La caverne', pl: [p('387341G', -1, .27, 1.6, { an: .36, h: .27, zc: -.3, X: 6, g: 34, e: 0, bi: 0 }), p('387341D', 1, .27, 1.6, { an: .4, h: .27, zc: -.3, X: 6, g: 34, e: 0, bi: 0 })] }],
+    0: [{ n: 'La caverne', pl: [p('387341G', -1, .27, 1.6, { an: .36, h: .27, zc: -.3, X: 6, g: 34, e: 0, bi: 0, du: .1 }), p('387341D', 1, .27, 1.6, { an: .4, h: .27, zc: -.3, X: 6, g: 34, e: 0, bi: 0, du: .1 })] }],
     1: [{ n: 'Palmiers, olivier et temple', pl: [
-      p('387300a', -1, .3, .52, { an: 0, u: 0 }), p(358706, 1, .3, .36, { an: 0, u: .22 }), p('387300b', -1, .3, .52, { an: 0, r: 1, k: 1, u: .45 }),
+      p('387300a', -1, .3, .52, { an: 0, u: 0 }), p(358706, 1, .3, .36, { an: 0, u: .22 }), p('387300b', -1, .3, .52, { an: 0, u: .45 }),
       p(359052, 1, .3, .55, { an: 0, k: 1, u: .68 }), p(358697, -1, .3, .4, { an: 0, u: .92 })] }],
-    2: [{ n: 'La fontaine, l\u2019arbre et l\u2019arche au lierre', pl: [p(359108, -1, .3, .36, { an: 0, u: .08 }), p(387301, 1, .3, .5, { an: 0, k: 1, u: .42 }), p('358941R', -1, .3, .55, { an: 0, r: 1, k: 1, u: .8 })] }],
-    3: [{ n: 'La villa et les pins', pl: [p(357991, 1, .3, .34, { an: 0, u: .05 }), p('387352G', -1, .3, .55, { an: 0, k: 1, u: .5 }), p('387352D', 1, .3, .52, { an: 0, k: 1, u: 1 })] }],
+    2: [{ n: 'La fontaine, l\u2019arbre et l\u2019arche au lierre', pl: [p(359108, -1, .3, .36, { an: 0, u: .08 }), p(387301, 1, .3, .5, { an: 0, r: 1, u: .42 }), p('358941R', -1, .3, .55, { an: 0, r: 1, u: .8, tr: .43, lp: .3 })] }],
+    3: [{ n: 'La villa et les pins', pl: [p(357991, 1, .3, .34, { an: 0, u: .05 }), p('387352G', -1, .3, .55, { an: 0, k: 1, u: .5 }), p('387352D', 1, .3, .52, { an: 0, k: 1, u: 1, tr: .33 })] }],
     4: [{ n: 'Le rideau', pl: [p('387324G', -1, .36, 1.75, { an: .55, h: .3, zc: 101.2, X: 6, g: 30.5, e: 0, bi: 0 }), p('387324D', 1, .36, 1.75, { an: .55, h: .3, zc: 101.2, X: 6, g: 30.5, e: 0, bi: 0 })] }],
-    5: [{ n: 'Le bosquet', pl: [p('387312G', -1, .3, .52, { an: 0, u: .1 }), p('387312D', 1, .3, .52, { an: 0, u: .85 })] }],
+    5: [{ n: 'Le bosquet', pl: [p('387312G', -1, .3, .52, { an: 0, r: 1, u: .1 }), p('387312D', 1, .3, .52, { an: 0, r: 1, u: .85 })] }],
     /* le XIXe siècle : une promenade sous les platanes, le long d'une balustrade à vases, puis un bosquet qui abrite une statue de jardin.
        L'allée est très grande : son haut (bord de feuille) reste au-dessus de l'écran, son côté extérieur en dehors ; on voit les troncs, la balustrade, le vase.
        Le bosquet est une petite maquette entière (découpe de Cicéri à gauche, contour repris à la main à droite) : il se voit tout entier */
-    6: [{ n: 'L\u2019allée de platanes et le bosquet à la statue', pl: [p('359274a', -1, .26, .78, { an: 0, k: 1, h: .03, e: .09, u: .15 }), p(359273, 1, .3, .6, { an: 0, e: .012, u: .62 })] }]
+    6: [{ n: 'L\u2019allée de platanes et le bosquet à la statue', pl: [p('359274a', -1, .26, .78, { an: 0, k: 1, h: .03, e: .12, u: .15 }), p(359273, 1, .3, .6, { an: 0, e: .07, u: .62 })] }]
   };
   /* Les toiles de fond : f (fichier), a (largeur / hauteur), vh (ligne d'horizon, part de la hauteur de la toile), w (largeur à l'écran, en largeurs de scène),
      cx (décalage, idem), fl, ft (fondus des côtés et du haut, parts de la toile, pour une toile plus étroite que la scène), fb (bande de sol lointain sous l'horizon, part de la hauteur de scène),
@@ -48,8 +54,13 @@
     '7a': { fond: { f: 'f-s1952-13-124', a: 2.0072, vh: .8641, w: 1.0521, cx: 0, fl: 0, ft: .5, fb: .07, v: .08, vb: .45, ciel: [224, 224, 214], brume: [236, 232, 221], sol: [[226, 216, 198], [204, 189, 164]] } },
     // la Seine au pont de la Concorde, l'obélisque au loin (Frank Edwin Scott, Smithsonian American Art Museum 1952.13.142) : les arbres du quai à gauche, le pont à droite
     '7b': { fond: { f: 'f-s1952-13-142', a: 1.6071, vh: .6214, w: 1.05, cx: 0, fl: 0, ft: .34, fb: .2, v: .06, vb: .3, ciel: [224, 224, 214], brume: [236, 232, 221], sol: [[222, 214, 198], [200, 188, 166]] , p: { w: .6, fb: .16 } } },
-    // New York, 1922 : les gratte-ciel à gradins de Hugh Ferriss (études au fusain pour la loi de zonage de 1916, Cooper Hewitt 1969-137-3 et 1969-137-4), de part et d'autre de l'axe, le pied dans la brume
-    '7c': { fond: { f: 'f-ferriss', a: 3.5088, vh: .9474, w: 1, cx: 0, fl: 0, ft: 0, fb: .05, v: .1, vb: .5, ciel: [222, 222, 212], brume: [236, 232, 221], sol: [[224, 216, 200], [202, 190, 168]] , p: { w: .46 } } },
+    // New York vers 1922 : trois gratte-ciel dessinés par Hugh Ferriss (1889-1962), entiers. À gauche, les masses à gradins (troisième étude pour la loi de zonage de 1916, Cooper Hewitt 1969-137-3) ;
+    // à droite, la tour de la Convocation à Madison Square (1921, Cooper Hewitt 1964-5-13) devant la quatrième étude (1969-137-4). Smithsonian, domaine public (CC0).
+    // hs : la toile se règle sur la hauteur du ciel ; mo : ses deux moitiés tiennent chacune à leur bord de l'écran, le milieu reste libre
+    '7c': { fond: { f: 'f-newyork', a: 2, vh: .9297, hs: 1, mo: 1, w: 1, cx: 0, fl: 0, ft: 0, fb: .12, v: .03, vb: .3, ciel: [222, 222, 212], brume: [236, 232, 221], sol: [[224, 216, 200], [202, 190, 168]] } },
+    // la même ville, et l'on passe au pied de la tour de la Convocation : sa place, ses arbres nus, la foule
+    '7f': { fond: { f: 'f-newyork2', a: 2, vh: .9297, hs: 1, mo: 1, w: 1, cx: 0, fl: 0, ft: 0, fb: .12, v: .03, vb: .3, ciel: [222, 222, 212], brume: [236, 232, 221], sol: [[224, 216, 200], [202, 190, 168]] },
+      n: 'New York', pl: [p('convocation', 1, .3, .92, { an: 0, e: .004, u: .5 })] },
     // le paquebot et la ville : la frise entière de Griffith Baily Coale (étude de décor mural « Shipping », 1929, Smithsonian American Art Museum 1964.21.5), ses deux colonnes sur les côtés
     '7d': { fond: { f: 'f-s1964-21-5', a: 2.9848, vh: .9124, w: 1.12, cx: 0, fl: 0, ft: .14, fb: .04, v: .08, vb: .4, ciel: [207, 202, 179], brume: [234, 229, 212], sol: [[226, 218, 198], [202, 190, 164]] , p: { w: .62, fb: .02 } } },
     // l'Inde des maharajas : le palais de Ramnagar sur le Gange (Thomas Daniell, aquatinte des Oriental Scenery, 1795-1803, Cooper Hewitt 1953-78-45)
