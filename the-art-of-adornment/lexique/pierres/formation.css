@@ -173,3 +173,15 @@ html.fo-ou{overflow:hidden}
   .fo-gd .fo-m div{padding:10px 0 9px}.fo-gd .fo-m dd{font-size:28px}.fo-gd .fo-f b{font-size:17px;margin-top:3px}
 }
 .fo-v svg text{display:none}
+
+/* les cinq dernières coupes : verre volcanique, lamelles, fibres, ivoire, écaille */
+.fo-v path.ma{fill:var(--fo-c);stroke:none}.fo-v path.lu{fill:#fff;fill-opacity:.4;stroke:none}
+.fo-v path.lm{fill:color-mix(in srgb,var(--fo-c) 42%,#5E8FB4);stroke-width:.4}.fo-v path.lo{fill:#DDE2E0;stroke-width:.4}
+.fo-v path.ry{stroke:#C89A2A;stroke-width:1.3}.fo-v circle.lp{stroke-width:1.1}
+.fo-v path.or{fill:#D2A24C;fill-opacity:.86;stroke:none}.fo-v path.fi{stroke-width:.45;opacity:.5}
+.fo-v path.ec{stroke:#FFF6DC;stroke-width:4;opacity:.85}
+.fo-v path.sc{stroke-width:.4;opacity:.55}.fo-v path.cn{stroke-width:.9}.fo-v circle.di{fill:#F3ECDA;stroke-width:.5}
+.fo-v path.bl{fill:#D9A95E;stroke-width:.6}.fo-v path.bl.b2{fill:#E2BA78}.fo-v path.bl.pq{stroke-width:1}
+.fo-v path.br{fill:#5A331B;fill-opacity:.82;stroke:none}.fo-v path.pe{fill:#DDB3A4;stroke-width:.6}
+.fo-na .fo-m div:first-child{display:none}.fo-na .fo-m div:nth-child(2){padding-left:0;border-left:0}.fo-vi.fo-na .fo-m{grid-template-columns:1fr 1fr}
+@media (max-width:760px){.fo-na .fo-m .fo-du{border-top:0}}
