@@ -1,0 +1,25 @@
+/* The Art of Adornment · les grandes rubriques de la une sur téléphone, choix du 23 décembre 2026 (voir rubriques-mobile.js) */
+@media (max-width:760px){
+/* commun : le bijou occupe vraiment sa place, sans la marge vide de son image */
+html.rm3 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es .im.im{position:relative!important;display:block!important;margin:0!important;padding:0!important;overflow:visible!important;aspect-ratio:var(--r,1.5)!important;height:auto!important;max-width:none!important;scale:1!important;translate:none!important}
+html.rm3 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es .im.im img{width:100%!important;height:100%!important;object-fit:contain!important;max-width:none!important}
+html.rm3 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es .im.jo img{position:absolute!important;width:var(--iw)!important;height:auto!important;left:var(--ix)!important;top:var(--iy)!important}
+html.rm3 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es h4{margin:0!important;text-wrap:balance!important}
+html.rm3 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .m-su span{display:none!important}
+html.rm3 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .m-su{justify-content:flex-end!important;margin:10px 24px 0!important;padding:0!important}
+/* Maisons est suivie d'une grande partie dont le calque remonte : le lien reste dégagé */
+html.rm3 .nv.nv.nv.nv.nv.nv .n-rk.n-rk[data-r=maisons] .m-su{margin-bottom:26px!important}
+/* une seule scène, les trois titres toujours lisibles */
+html.rm3 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .ca.ca{display:grid!important;grid-template-columns:100%!important;grid-template-rows:72vw auto auto auto!important;overflow:visible!important;padding:0!important;margin-top:-5vw!important}
+html.rm3 .nv.nv.nv.nv.nv.nv .n-rk.n-rk.rm-3ph .ca.ca{grid-template-rows:66.7vw auto auto auto!important;margin-top:3vw!important}
+html.rm3 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es.es.es{display:contents!important}
+html.rm3 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es .im.im{grid-area:1/1!important;align-self:center!important;justify-self:center!important;width:min(100vw,calc(70vw*var(--r)))!important;opacity:0!important;translate:7vw 0!important;transition:opacity .7s,translate .9s cubic-bezier(.2,.7,.2,1)!important;pointer-events:none!important}
+html.rm3 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es .im.jo{width:min(86vw,calc(70vw*var(--r)))!important}
+html.rm3 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es.rm-on .im.im{opacity:1!important;translate:0 0!important;pointer-events:auto!important;z-index:2!important}
+html.rm3 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es.es.es>div{padding:15px 24px 0!important;transition:opacity .5s!important;opacity:.55!important}
+html.rm3 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es.es.es:first-child>div{padding-top:18px!important}
+html.rm3 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es.es.es.rm-on>div{opacity:1!important}
+html.rm3 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es h4{font-size:23px!important;line-height:1.1!important}
+html.rm3 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es p{font-size:16px!important;line-height:1.3!important;margin-top:3px!important}
+html.rm3 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .ct{display:none!important}
+}
