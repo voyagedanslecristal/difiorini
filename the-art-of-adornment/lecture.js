@@ -80,7 +80,7 @@
   function haut() { var sc = nav.classList.contains('sc'), ns = nav.classList.contains('nav-scrolled'), ov = nav.classList.contains('ov'), oh = root.classList.contains('ovh'), h; root.classList.add('lc-fixe'); root.classList.remove('ovh'); nav.classList.remove('sc', 'nav-scrolled', 'ov'); h = nav.offsetHeight; if (sc) nav.classList.add('sc'); if (ns) nav.classList.add('nav-scrolled'); if (ov) nav.classList.add('ov'); if (oh) root.classList.add('ovh'); void nav.offsetHeight; root.classList.remove('lc-fixe'); return h; }
   function mesurer() {
     if (!cur || !document.contains(cur.o)) return; var ctn = q1('.pv-ct', host), r = ctn.getBoundingClientRect(), W = root.clientWidth, H = innerHeight, o = cur.o, ou = o.firstChild; Z = ctn.offsetWidth ? r.width / ctn.offsetWidth : 1; var cs = getComputedStyle(ctn), pl = parseFloat(cs.paddingLeft) * Z, cw = r.width - pl - parseFloat(cs.paddingRight) * Z, fl = W <= 760 || W <= 1020 && H > W; root.classList.toggle('lc-fl', fl);
-    navH = haut();
+    navH = haut(); root.style.setProperty('--lc-z', Z);
     var u = fl ? W / 1440 : Math.min(cw / 1284, Math.max(.7, (H - navH) / 650)); [cur.o, cur.s, cur.p].forEach(function (n) { if (!n) return; n.style.setProperty('--u', u.toFixed(4) + 'px'); n.style.zoom = Math.abs(Z - 1) > .002 ? (1 / Z).toFixed(5) : ''; n.style.setProperty('--ml', -(n === cur.p ? n.parentNode.getBoundingClientRect().left + parseFloat(getComputedStyle(n.parentNode).paddingLeft) * Z : r.left + pl).toFixed(2) + 'px'); n.style.setProperty('--vw', W + 'px'); });
     body.style.setProperty('--lcu', u.toFixed(4) + 'px');
     o.style.marginTop = '0px'; var y = o.getBoundingClientRect().top + scrollY; o.style.marginTop = (navH - y) + 'px';
@@ -155,10 +155,13 @@
   /* ---------- la page ---------- */
   var doe = document.createElement('div'); doe.className = 'lc lc-do'; doe.innerHTML = '<img class="g0" alt=""><img class="g1" alt="">'; doe.setAttribute('aria-hidden', 'true'); body.appendChild(doe);
   var bd = document.createElement('div'); bd.className = 'lc lc-bd'; bd.innerHTML = '<div><b></b><span></span></div>'; body.appendChild(bd); if (window.ResizeObserver) new ResizeObserver(function () { root.style.setProperty('--lc-nh', nav.offsetHeight + 'px'); }).observe(nav);
-  function quitter() { if (!cur) return; cur = null; root.classList.remove('lc-on', 'lc-bas', 'lc-lit', 'lc-note', 'lc-nuit', 'lc-large'); root.style.removeProperty('--lc-l'); bc.classList.remove('on'); carteFin(); if (!root.classList.contains('nv-une')) teinte(0); }
+  function quitter() { if (!cur) return; cur = null; root.classList.remove('lc-on', 'lc-bas', 'lc-lit', 'lc-note', 'lc-nuit', 'lc-voile', 'lc-large'); root.style.removeProperty('--lc-l'); bc.classList.remove('on'); carteFin(); if (!root.classList.contains('nv-une')) teinte(0); }
   /* les fonds du soir : [haut de l'essai, bas de l'essai, grands chiffres en haut, en bas] ; la nuit s'approfondit à mesure qu'on lit */
-  var NUITS = { 0: [[33, 26, 21], [33, 26, 21], [77, 64, 52], [77, 64, 52]], 1: [[20, 29, 54], [9, 13, 28], [50, 65, 104], [37, 48, 80]], 2: [[12, 12, 13], [12, 12, 13], [58, 58, 61], [58, 58, 61]], 3: [[13, 43, 35], [7, 24, 20], [38, 84, 70], [27, 64, 53]] };
-  var SOIR = (location.hash.match(/^#soir=([1-3])$/) || [])[1] || '0', mtc = q1('meta[name="theme-color"]', document), tcj = mtc ? mtc.content : ''; if (SOIR !== '0') { root.dataset.soir = SOIR; nuit = true; }
+  var NUITS = { 0: [[33, 26, 21], [33, 26, 21], [77, 64, 52], [77, 64, 52]], 4: [[17, 23, 25], [17, 23, 25], [104, 116, 116], [104, 116, 116]], 5: [[12, 25, 36], [12, 25, 36], [92, 120, 136], [92, 120, 136]], 7: [[14, 28, 39], [14, 28, 39], [84, 110, 126], [84, 110, 126]] };
+  var SOIR = (location.hash.match(/^#soir=([457])$/) || [])[1] || '0', mtc = q1('meta[name="theme-color"]', document), tcj = mtc ? mtc.content : ''; if (SOIR !== '0') { root.dataset.soir = SOIR; nuit = true; }
+  var ciel = document.createElement('div'); ciel.className = 'lc-ciel'; ciel.setAttribute('aria-hidden', 'true'); body.insertBefore(ciel, body.firstChild);
+  /* la peinture de nuit se voit à l'ouverture, se voile pendant la lecture, se découvre un peu à la fin */
+  function voile(y, H) { var v = cl((y - H * .12) / (H * .7)) * .8 + .1; if (cur.s) v -= cl((H * .9 - cur.s.getBoundingClientRect().top) / (H * .8)) * .34; root.style.setProperty('--lc-vo', v.toFixed(3)); root.classList.toggle('lc-voile', y > 40); }
   function teinte(t) { var x = function (a, c) { return 'rgb(' + a.map(function (v, i) { return Math.round(v + (c[i] - v) * t); }).join(',') + ')'; }; var N = NUITS[SOIR], s = nuit && cur, p = s ? x(N[0], N[1]) : x([239, 229, 211], [231, 218, 194]); root.style.setProperty('--pp', p); root.style.setProperty('--lc-mo', s ? x(N[2], N[3]) : x([220, 204, 176], [205, 184, 148])); if (mtc) mtc.content = s ? p : tcj; }
   function monter() {
     var ar = q1('.pv-ar', host); if (!ar) return quitter(); var l = langue(); if (!DATA[l]) return load(l, monter);
@@ -182,6 +185,7 @@
   function lire() {
     tq = 0; if (!cur || !cur.t || !document.contains(cur.t)) return; var H = innerHeight, c = cur.t.getBoundingClientRect(), l = cl((H * .55 - c.top) / Math.max(1, c.height - H * .1)), y = scrollY, u = UI[lang], n = Math.ceil(cur.m * (1 - l));
     root.style.setProperty('--lc-l', l.toFixed(4)); root.classList.toggle('lc-lit', c.top < H * .5 && c.bottom > H * .62); teinte(cl(y / Math.max(1, root.scrollHeight - H)));
+    if (nuit && SOIR !== '0') voile(y, H);
     root.classList.toggle('lc-bas', y >= H * .7);   /* le menu reste en haut ; la barre de lecture vient dessous */
     q1('span', bd).textContent = l >= .99 ? u.lu : n <= 1 ? u.en1 : u.enc.replace('{n}', n);
     $('.lc-ay', cur.t).forEach(function (p) { if (p.classList.contains('vu')) return; var r = p.getBoundingClientRect(); if (r.top < H * .8) p.classList.add('vu'); }); if (cur.s && cur.s.getBoundingClientRect().top < H * .8) cur.s.classList.add('vu');
