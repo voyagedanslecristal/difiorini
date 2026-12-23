@@ -50,7 +50,8 @@
     }
     var f = e.querySelector('.iv-in'), t = document.createElement('div'); t.innerHTML = carte(l); e.dataset.l = l; e.lang = l === 'zh' ? 'zh-Hans' : l;
     if (f) e.replaceChild(t.firstChild, f); else e.appendChild(t.firstChild);
-    suit(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(suit);
+    /* le mot est remesuré à chaque pose (changement de langue) et quand les caractères sont arrivés */
+    larg = 0; suit(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { larg = 0; suit(); });
   }
   /* --q : un centième de la largeur de la colonne (la une est agrandie par « zoom ») ; le mot tient exactement cette largeur ;
      au défilement l'œuvre avance un peu moins vite que son texte, comme sur les pages de rubrique. Rien ne retient jamais le défilement. */
