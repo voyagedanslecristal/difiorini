@@ -1,5 +1,5 @@
 /* Le mot du jour, dans la ligne de tête de la une (choisi par Laura-Rachel le 21 décembre 2026) :
-   en haut à gauche, en face des langues, la date, « Le mot du jour » et le mot ; un filet très fin dessous, d'un bord à l'autre ;
+   en haut à gauche, en face des langues, la date, l'intitulé (« Extrait de l'Encyclopédie ») et le mot ; un filet très fin dessous, d'un bord à l'autre ;
    le logo descend un peu pour laisser de l'air. Il remplace la feuille du mot du jour (.gp-mot, parties.js), masquée dans motjour.css. */
 (function () {
   var H = document.documentElement; H.classList.add('mj-on');
@@ -18,10 +18,12 @@
     if (l === 'it') return j + ' ' + MOIS.it[m] + ' ' + y;
     return j + (j === 1 ? 'er' : '') + ' ' + MOIS.fr[m] + ' ' + y;
   }
+  /* l'intitulé, choisi par Laura-Rachel le 23 décembre 2026 à la place de « Le mot du jour » (les autres propositions : commit e86d1c1) */
+  var INTITULE = { fr: 'Extrait de l’Encyclopédie', en: 'From the Encyclopaedia', it: 'Dall’Enciclopedia', zh: '百科选条' };
   var cle = '';
   function pose() {
     var src = document.querySelector('.up-mj'), hr = document.querySelector('.pv-ct > .hr'); if (!src || !hr) return;
-    var m = { h: src.getAttribute('href'), k: txt(src, '.up-k'), n: txt(src, 'b') }, k = m.h + '|' + m.k + '|' + langue();
+    var m = { h: src.getAttribute('href'), k: INTITULE[langue()] || txt(src, '.up-k'), n: txt(src, 'b') }, k = m.h + '|' + m.k + '|' + langue();
     var a = hr.querySelector(':scope > .mjx');
     if (a && k === cle) { place(); return; }
     if (!a) { a = document.createElement('a'); a.className = 'mjx'; hr.appendChild(a); }

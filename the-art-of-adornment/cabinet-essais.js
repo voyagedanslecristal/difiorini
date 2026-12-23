@@ -328,7 +328,7 @@
     var fi = q1('.cbd-fi', el), ca = q1('.cbd-a', el), cb = q1('.cbd-b', el), zo = q1('.cbd-zo', el), re = q1('.cbd-re', el);
     var W = 0, Hb = 0, K = 1, Uw = 1, tel = false, AX = 0, AY = 0, RX = 0, RY = 0, RW = 1, RH = 1;
     var n = 0, ph = 0, t = 0, tT = 0, lv = 0, lvT = 0, en = 0, pan = { x: 0, y: 0 }, vise = { x: 0, y: 0 }, sur = false, cur = null, old = null, IM = {}, sale = true, vu = false, raf = 0, t0 = 0, tenu = !!(R && !R.debut), pre = false, joue = 0, trouve = 0, dep = null;
-    var T_REC = calme ? .01 : 2.3, T_ENT = calme ? .01 : 1.5, T_OLD = calme ? .01 : .6;
+    var T_REC = calme ? .01 : 2.3, T_ENT = calme ? .01 : R ? .8 : 1.5, T_OLD = calme ? .01 : .6;
 
     /* les images : <clef>-l (1400) arrive vite, <clef>-x (pleine résolution) sert de près */
     function charge(i) { var d = D6[i], k = d[0], o = O[IX[k]]; if (IM[k]) return IM[k];
@@ -338,10 +338,12 @@
       m.l.src = D + k + '-l.webp'; m.x.src = D + k + '-x.webp'; return m; }
     /* la caméra : t = 0 le nez dessus, t = 1 l'objet entier posé à côté de la feuille ; le point visé glisse de l'un à l'autre pendant que l'échelle décroît */
     function ee(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+    function elan() { return en * en * (3 - 2 * en); }
+    function lucarne() { var z = elan(); g.beginPath(); g.arc(dep.x + (AX - dep.x) * z, dep.y + (AY - dep.y) * z, dep.w * .6 + (Math.hypot(W, Hb) - dep.w * .6) * z * z, 0, 7); g.clip(); }
     function cam(m) { var d = m.d, e = ee(t), sM = Uw / d[3] * Math.pow(.6, lv), sR = Math.min(RW / m.iw, RH / m.ih), q = 1 - Math.pow(1 - en, 3);
       var s = Math.exp(Math.log(sM) * (1 - e) + Math.log(sR) * e) * (1 + .22 * (1 - q)), ax = AX + pan.x * (1 - e), ay = AY + pan.y * (1 - e), bx = RX + (d[1] - .5) * m.iw * sR, by = RY + (d[2] - .5) * m.ih * sR, px = ax + (bx - ax) * e, py = ay + (by - ay) * e;
-      /* sortie d'un tiroir (dep) : l'objet y est minuscule, puis grandit d'un seul élan jusqu'au gros plan */
-      if (dep && en < 1) { var z = en * en * (3 - 2 * en), s0 = dep.w / m.iw, zp = Math.pow(z, 1.5); s = Math.exp(Math.log(s0) * (1 - z) + Math.log(sM) * z); px = dep.x + (ax - dep.x) * zp; py = dep.y + (ay - dep.y) * zp; }
+      /* sortie d'un tiroir (dep) : on est tout de suite de très près. La vue s'ouvre en rond depuis le tiroir (lucarne) ; l'objet entier n'apparaît jamais avant la réponse */
+      if (dep && en < 1) { var z = elan(); s = sM * (1 + .1 * (1 - z)); px = dep.x + (ax - dep.x) * z; py = dep.y + (ay - dep.y) * z; }
       return { s: s, x: px - d[1] * m.iw * s, y: py - d[2] * m.ih * s }; }
     function image(m, c, al) {
       var im = m.xok ? m.x : m.lok ? m.l : null; if (!im || al <= 0) return;
@@ -350,7 +352,7 @@
       g.globalAlpha = al; g.drawImage(im, x0 * fx, y0 * fy, (x1 - x0) * fx, (y1 - y0) * fy, c.x + x0 * c.s, c.y + y0 * c.s, (x1 - x0) * c.s, (y1 - y0) * c.s); g.globalAlpha = 1; }
     function dessine() { sale = false; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.setTransform(K, 0, 0, K, 0, 0); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
       if (old) { var q = Math.min(1, old.q), c = old.c, f = 1 - .12 * q * q; image(old.m, { s: c.s * f, x: RX - (RX - c.x) * f, y: RY - (RY - c.y) * f }, 1 - q); }                  /* celle qu'on quitte s'éloigne et s'efface */
-      if (cur && ph >= 1 && en > 0) image(cur, cam(cur), Math.min(1, en * (dep ? 9 : 1.7))); }
+      if (cur && ph >= 1 && en > 0) { g.save(); if (dep && en < 1) lucarne(); image(cur, cam(cur), Math.min(1, en * (dep ? 12 : 1.7))); g.restore(); } }
     function pas(now) {
       raf = 0; var dt = Math.min(.05, Math.max(.001, (now - t0) / 1000)), bouge = false; t0 = now;
       if (cur && ph >= 1) {
@@ -613,7 +615,7 @@
     function libre() { return !jeu && !survol && !B.dessin() && !v.classList.contains('cb-chg'); }
     function prendre(k) { if (jeu || B.dessin() || v.classList.contains('cb-chg')) return; jeu = true; fermer(); k = vrai(cab.tiroir(k)); G.charge(k); op(k, true);
       var r = v.getBoundingClientRect(); if (r.top < 20 || r.top > 110) scrollBy({ top: r.top - 56, behavior: LENT ? 'auto' : 'smooth' });
-      setTimeout(function () { var m = milieu(B, k); m.mb.style.transformOrigin = m.ox + 'px ' + m.oy + 'px'; v.classList.add('cb-jeu'); G.entrer(k, LENT ? null : { x: m.x, y: m.y, w: m.w * .45 }); }, LENT ? 0 : 520); }
+      setTimeout(function () { var m = milieu(B, k); m.mb.style.transformOrigin = m.ox + 'px ' + m.oy + 'px'; v.classList.add('cb-jeu'); G.entrer(k, LENT ? null : { x: m.x, y: m.y, w: m.w * .45 }); }, LENT ? 0 : 280); }
     $('.cb-ti', cab.sc).forEach(function (b, i) { b.setAttribute('aria-label', u.ti.replace('{i}', i + 1));
       b.addEventListener('mouseenter', function () { if (jeu) return; survol = true; fermer(); var k = vrai(b); op(k, true); G.charge(k); }); b.addEventListener('mouseleave', function () { survol = false; if (!jeu) b.classList.remove('cb-op'); });
       b.addEventListener('click', function (e) { e.stopPropagation(); prendre(b.dataset.k); }); });

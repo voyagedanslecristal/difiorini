@@ -1,7 +1,7 @@
 /* Bibliothèque de recherche · l'édition : la page de lecture d'une recherche, composée comme une publication savante
    (plan suivi, paragraphes numérotés, notes en marge, figures légendées, sources, référence à citer). */
 window.EDITION=(()=>{
- const AUT='Laura-Rachel Dubos di Fiorini',RO=['I','II','III','IV','V','VI','VII','VIII'],COTE=['','MAG','MAT','BES','MOT','AIL','FIG','MYT'];
+ const AUT='Laura-Rachel Dubos di Fiorini',RO=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX'],NBC=['','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize','dix-sept','dix-huit','dix-neuf'],COTE=['','MAG','MAT','BES','MOT','AIL','FIG','MYT'];
  const TX={
  '3-0':{c:'La Maison Cartier façonne, des mains et talents de ses habiles virtuoses, un sanctuaire de beautés soudainement incarnées ; dans l’enceinte duquel nous sommes guidés des pas félins de la panthère, gardienne loyale et empressée qui sur ce chemin nous protège.',
   s:[{h:'Les trônes du néolithique',p:['Sur les trônes du néolithique règnent les déesses originelles, à leurs côtés comme une portée de leur puissance élémentaire siègent sereinement leurs pieuses panthères ; gronde la subtile intensité qui émane de leurs corps râblés.',{q:'« Sur une statuette célèbre de Catal Huyuk : la Déesse, obèse, enfante, assise sur des panthères qui lui servent de trône ; à Hacilar, le même personnage, également assis sur une panthère, tient dans ses bras tantôt un enfant, tantôt un jeune fauve. Ainsi convergent donc, dans des assemblages surréalistes qui relèvent à l’évidence du monde de l’imaginaire, les idées de fécondité, de maternité, de royauté, de maîtrise sur les fauves. »',a:'Jacques Cauvin, La révolution des symboles',n:1}]},
@@ -23,29 +23,32 @@ window.EDITION=(()=>{
  const nu=x=>x.replace(/<[^>]+>/g,''),pl=(n,m)=>n+' '+m+(n>1?'s':'');
  const figH=(f,n,c)=>'<figure class="edf '+(c||'')+'"><img src="img/'+f.im+'" width="'+f.w+'" height="'+f.h+'" alt="'+nu(f.t)+'"><figcaption><b>Fig. '+n+'</b> <i>'+f.t+'</i>. '+f.d+' <span>'+f.m+'</span> <a href="'+f.u+'" target="_blank" rel="noopener">Notice du musée</a></figcaption></figure>';
  const html=({i,k,c,r,t,C,TX:T,all,nx,mail,ital,integral})=>{
-  const L=t.s.length,F=t.fig||[],N=t.notes||[],cote=COTE[i]+'-'+String(k+1).padStart(2,'0'),ouv=n=>integral||n===0;let np=0,h='';
+  /* t.ex : seul l'extrait public est dans la page (etudes.js), il n'y a pas de texte intégral à déplier */
+  if(t.ex)integral=false;
+  const L=t.s.length,F=t.fig||[],N=t.notes||[],NN=t.nn||N.length,cote=COTE[i]+'-'+String(k+1).padStart(2,'0'),ouv=n=>integral||n===0;let np=0,h='';
   const nap=n=>'<sup class="edn"><a href="#edn'+n+'" data-e="edn'+n+'" id="eda'+n+'" aria-label="Note '+n+'">'+n+'</a></sup>';
   const row=(x,mg)=>{np++;const q=typeof x==='object';
-   return '<div class="edr'+(q?' q':'')+'"><span class="edp" aria-hidden="true">'+np+'</span>'+(q?'<blockquote><p>'+x.q+(x.n?nap(x.n):'')+'</p><cite>'+x.a+'</cite></blockquote>':'<p>'+x+'</p>')+(q&&x.n?'<aside class="edm"><sup>'+x.n+'</sup> '+N[x.n-1]+'</aside>':'')+(mg||'')+'</div>'};
+   return '<div class="edr'+(q?' q':'')+'"><span class="edp" aria-hidden="true">'+np+'</span>'+(q?'<blockquote><p>'+x.q+(x.n?nap(x.n):'')+'</p><cite>'+x.a+'</cite></blockquote>':'<p>'+x.replace(/\{\{(\d+)\}\}/g,(m,n)=>nap(+n))+'</p>')+(q&&x.n?'<aside class="edm"><sup>'+x.n+'</sup> '+N[x.n-1]+'</aside>':'')+(mg||'')+'</div>'};
   t.s.forEach((s,n)=>{if(!integral&&n>1)return;const fl=!ouv(n);
    h+='<section class="eds'+(fl?' fl':'')+'" id="eds'+n+'"><h2><span>'+RO[n]+'</span>'+s.h+'</h2>'+(s.n&&!fl?'<p class="edc">'+s.n+'</p>':'')+'<div class="edt"'+(fl?' aria-hidden="true"':'')+'>'
-    +(fl?s.p.slice(0,2):s.p).map((x,m)=>{const j=F.findIndex(f=>f.s===n&&f.p===m);return row(x,j>0&&!fl?figH(F[j],j+1,'mg'):'')}).join('')+'</div></section>'});
-  if(!integral)h+='<div class="edg"><p class="k">Texte intégral sur demande</p><p>'+(L>2?'Cette recherche se poursuit sur '+(['','un chapitre','deux chapitres','trois chapitres','quatre chapitres'][L-1])+', avec '+(N.length?'ses notes et ':'')+'ses sources.':'La suite de cette recherche, avec ses sources, se lit sur demande.')+'</p><a href="'+mail+'">Demander le texte intégral</a></div>';
+    +(fl?s.p.slice(0,2):s.p).map((x,m)=>{const j=F.findIndex(f=>f.s===n&&f.p===m);return row(x,j>0&&!fl?figH(F[j],j+1,'mg'):'')}).join('')+'</div>'+(t.ex&&n===0&&N.length?'<ol class="edno edx1">'+N.map((x,m)=>'<li id="edn'+(m+1)+'"><a href="#eda'+(m+1)+'" data-e="eda'+(m+1)+'" aria-label="Retour au texte">'+(m+1)+'</a><span>'+x+'</span></li>').join('')+'</ol>':'')+'</section>'});
+  if(!integral)h+='<div class="edg"><p class="k">Texte intégral sur demande</p><p>'+(L>2?'Cette recherche se poursuit sur '+(NBC[L-1]||L-1)+' chapitre'+(L>2?'s':'')+', avec '+(NN?'ses notes et ':'')+'ses sources.':'La suite de cette recherche, avec ses sources, se lit sur demande.')+'</p><a href="'+mail+'">Demander le texte intégral</a></div>';
   const url='https://difiorini.com/research',jour=new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}),
    cit=AUT+', «\u00a0'+r[0]+'\u00a0», <i>Bibliothèque de recherche</i>, '+c.s+', '+cote+(t.an?', '+t.an:'')+' [en ligne]. URL : '+url+' (consulté le '+jour+').';
   const bib=t.biblio||[['',t.src||[]]],fin=integral?(N.length?'<section class="ede" id="ednotes"><h2>Notes</h2><ol class="edno">'+N.map((x,n)=>'<li id="edn'+(n+1)+'"><a href="#eda'+(n+1)+'" data-e="eda'+(n+1)+'" aria-label="Retour au texte">'+(n+1)+'</a><span>'+x+'</span></li>').join('')+'</ol></section>':'')
     +'<section class="ede" id="edbib"><h2>'+(t.biblio?'Bibliographie':'Sources')+'</h2><div>'+bib.map(b=>(b[0]?'<h3>'+b[0]+'</h3>':'')+'<ul class="edb">'+b[1].map(x=>'<li>'+x+'</li>').join('')+'</ul>').join('')+'</div></section>':'';
   const plan=t.s.map((s,n)=>'<li><a href="#eds'+n+'" data-e="'+(ouv(n)||n===1?'eds'+n:'edsuite')+'"'+(ouv(n)?'':' class="cl"')+'><span>'+RO[n]+'</span>'+s.h+'</a></li>').join('')
    +(integral?(N.length?'<li class="a"><a href="#ednotes" data-e="ednotes">Notes</a></li>':'')+'<li class="a"><a href="#edbib" data-e="edbib">'+(t.biblio?'Bibliographie':'Sources')+'</a></li>':'')+'<li class="a"><a href="#edcit" data-e="edcit">Pour citer</a></li>';
-  const meta=[['Collection',c.t],t.date&&['Rédaction',t.date+(t.orig?', '+t.orig:'')],['Étendue',[pl(L,'chapitre'),N.length&&pl(N.length,'note'),F.length&&pl(F.length,'figure')].filter(Boolean).join(', ')],['Cote',cote],t.mots&&['Mots-clés',t.mots.join(', ')]].filter(Boolean);
-  const aut=all.filter(q=>q[0]!==i||q[1]!==k).slice(0,3);
+  const meta=[['Collection',c.t],t.date&&[t.ex?'Édition':'Rédaction',t.date+(t.orig?', '+t.orig:'')],['Étendue',[pl(L,'chapitre'),NN&&pl(NN,'note'),t.nt&&pl(t.nt,'tableau').replace('tableaus','tableaux'),F.length&&pl(F.length,'figure')].filter(Boolean).join(', ')],['Cote',cote],t.mots&&['Mots-clés',t.mots.join(', ')]].filter(Boolean);
+  /* à lire aussi : d'abord les autres recherches du même dossier, dans l'ordre à partir de celle-ci */
+  const aut=all.filter(q=>q[0]!==i||q[1]!==k).map((q,n)=>[q,(q[0]===i?0:100)+((all.indexOf(q)-all.findIndex(z=>z[0]===i&&z[1]===k)+all.length)%all.length)]).sort((a,b)=>a[1]-b[1]).slice(0,3).map(q=>q[0]);
   return '<div class="rpsh ed" tabindex="-1"><div class="edbar"><button type="button" class="edx">← '+c.s+'</button><span class="edrt" aria-hidden="true">'+r[0]+'</span><span class="edo"><button type="button" data-e="edcit">Citer</button><button type="button" class="edpr">Imprimer</button></span><i class="edpg" aria-hidden="true"></i></div>'
    +'<div class="edw"><nav class="edl" aria-label="Plan de la recherche"><p class="k">Plan</p><ol>'+plan+'</ol></nav><article>'
-   +'<header class="edh'+(F[0]?' f':'')+'"><div><p class="edfa">Bibliothèque de recherche<i>›</i>'+c.s+'<i>›</i><b>'+cote+'</b></p><h1>'+ital(r[0])+'</h1><p class="edst">'+r[1]+'</p><p class="edau">'+AUT+'</p></div>'+(F[0]?figH(F[0],1):'')+'</header>'
+   +'<header class="edh'+(F[0]?' f':'')+'"><div><p class="edfa">Bibliothèque de recherche<i>›</i>'+c.s+'<i>›</i><b>'+cote+'</b></p><h1>'+ital(r[0])+'</h1><p class="edst">'+(t.st||r[1])+'</p><p class="edau">'+AUT+'</p></div>'+(F[0]?figH(F[0],1):'')+'</header>'
    +'<dl class="edd">'+meta.map(m=>'<div><dt>'+m[0]+'</dt><dd>'+m[1]+'</dd></div>').join('')+'</dl>'
    +'<div class="edi"><p>'+t.c+'</p></div>'+h+fin
    +'<section class="ede" id="edcit"><h2>Pour citer</h2><div><p class="edq">'+cit+'</p><button type="button" class="edcp">Copier la référence</button><p class="eddr">© '+AUT+'. Toute reproduction est soumise à autorisation.</p></div></section>'
-   +(aut.length?'<section class="ede" id="edaut"><h2>À lire aussi</h2><ul class="eda">'+aut.map(q=>'<li><button type="button" data-r="'+q[0]+'-'+q[1]+'"><span>'+C[q[0]-1].s+'</span><b>'+ital(C[q[0]-1].r[q[1]][0])+'</b><i>'+C[q[0]-1].r[q[1]][1]+'</i></button></li>').join('')+'</ul></section>':'')
+   +(aut.length?'<section class="ede" id="edaut"><h2>À lire aussi</h2><ul class="eda">'+aut.map(q=>'<li><button type="button" data-r="'+q[0]+'-'+q[1]+'"><span>'+C[q[0]-1].s+'</span><b>'+ital(C[q[0]-1].r[q[1]][0])+'</b><i>'+((T[q[0]+'-'+q[1]]||{}).st||C[q[0]-1].r[q[1]][1])+'</i></button></li>').join('')+'</ul></section>':'')
    +'</article></div></div>'};
  const vie=RP=>{const sh=RP.querySelector('.rpsh'),bar=sh.querySelector('.edbar'),pg=sh.querySelector('.edpg'),ls=[...sh.querySelectorAll('.edl a')],h1=sh.querySelector('h1');
   const y=el=>el.getBoundingClientRect().top-sh.getBoundingClientRect().top;
