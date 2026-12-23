@@ -18,15 +18,20 @@
       im.style.setProperty('--r', (w / h).toFixed(4));
       if (b) { im.style.setProperty('--iw', (1400 / w * 100).toFixed(2) + '%'); im.style.setProperty('--ix', (-b[0] / w * 100).toFixed(2) + '%'); im.style.setProperty('--iy', (-b[1] / h * 100).toFixed(2) + '%'); }
     });
-    rk.classList.toggle('rm-ph', !es[0].querySelector('.im.jo')); rk.classList.toggle('rm-3ph', !rk.querySelector('.im.jo'));
+    rk.classList.toggle('rm-photo', !!rk.querySelector('.es .im:not(.jo)')); /* un tableau en pleine largeur donne la hauteur de la scène */
     {
-      var vu = 0, der = 0, touche = 0, x0 = null, y0 = 0; choisir(rk, 0);
+      /* le rythme (Laura-Rachel, 23 décembre : « les images doivent changer plus vite ») : la première œuvre cède la place presque aussitôt, puis une toutes les 1,2 s ;
+         après un geste du doigt, l'œuvre choisie reste un peu, puis le défilé reprend */
+      var PREM = 600, PAS = 1200, REPOS = 3500, vu = 0, suite = 0, x0 = null, y0 = 0; choisir(rk, 0);
       /* une seule touche ouvre l'essai, comme partout au téléphone ; son œuvre prend aussitôt la scène */
-      ca.addEventListener('click', function (e) { var k = es.indexOf(e.target.closest('.es')); if (k < 0) return; touche = 1; choisir(rk, k); }, true);
+      ca.addEventListener('click', function (e) { var k = es.indexOf(e.target.closest('.es')); if (k < 0) return; suite = Date.now() + REPOS; choisir(rk, k); }, true);
       ca.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
-      ca.addEventListener('touchend', function (e) { if (x0 == null) return; var t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null; if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return; touche = 1; choisir(rk, (+rk.dataset.act + (dx < 0 ? 1 : es.length - 1)) % es.length); }, { passive: true });
-      if (window.IntersectionObserver) new IntersectionObserver(function (l) { var v = l[l.length - 1].isIntersecting; if (v && !vu) der = Date.now(); vu = v; }, { threshold: .6 }).observe(ca);
-      if (!calme) { var tm = setInterval(function () { if (!document.contains(rk) || touche) return clearInterval(tm); if (vu && petit.matches && !document.hidden && Date.now() - der > 2200) { der = Date.now(); choisir(rk, (+rk.dataset.act + 1) % es.length); } }, 100); }
+      ca.addEventListener('touchend', function (e) { if (x0 == null) return; var t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null; if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return; suite = Date.now() + REPOS; choisir(rk, (+rk.dataset.act + (dx < 0 ? 1 : es.length - 1)) % es.length); }, { passive: true });
+      if (window.IntersectionObserver) new IntersectionObserver(function (l) { var v = l[l.length - 1].intersectionRatio >= .29; if (v && !vu) suite = Math.max(suite, Date.now() + PREM); vu = v; }, { threshold: .3 }).observe(ca);
+      /* les trois images se chargent dès que la rubrique approche ; on ne passe jamais à une image qui n'est pas encore là */
+      var IM = es.map(function (e) { return e.querySelector('.im img'); });
+      if (window.IntersectionObserver) { var ap = new IntersectionObserver(function (l) { if (!l[l.length - 1].isIntersecting || !petit.matches) return; ap.disconnect(); IM.forEach(function (g) { if (g) g.loading = 'eager'; }); }, { rootMargin: '1400px 0px' }); ap.observe(ca); }
+      if (!calme) { var tm = setInterval(function () { if (!document.contains(rk)) return clearInterval(tm); if (!vu || !petit.matches || document.hidden || Date.now() < suite) return; var k = (+rk.dataset.act + 1) % es.length, g = IM[k]; if (g && !(g.complete && g.naturalWidth)) return; suite = Date.now() + PAS; choisir(rk, k); }, 60); }
     }
   }
   var f = 0; function tout() { f = 0; $('.n-rk', host).forEach(poser); }

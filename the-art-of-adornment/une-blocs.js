@@ -10,13 +10,13 @@
   var ORD = ['heritage', 'diamonds', 'markets', 'maisons', 'clients'], FORM = { heritage: 'F23', clients: 'F23', diamonds: 'A31', maisons: 'A31', markets: 'F21' };
   var ES = { heritage: ['public-luxury', 'art-deco-india', 'archive'], diamonds: ['lab-grown', 'forever', 'inclusion'], markets: ['trust', 'rarity', 'gold'], maisons: ['icon', 'hand', 'time'], clients: ['virtues', 'self-purchase', 'purpose'] };
   var KE = [], RB = {}; ORD.forEach(function (r) { ES[r].forEach(function (e) { KE.push(e); RB[e] = r; }); });
-  var IMG = { 'public-luxury': 'r-public-luxury.jpg', 'art-deco-india': 'h-art-deco-india.jpg', archive: 'r-archive.jpg', trust: 'r-trust.jpg', rarity: 'r-rarity.jpg', hand: 'r-hand.jpg', 'self-purchase': 'h-self-purchase.jpg' };
+  var IMG = { 'public-luxury': 'r-saint-denis.jpg', 'art-deco-india': 'h-art-deco-india.jpg', archive: 'r-archive.jpg', trust: 'r-trust.jpg', rarity: 'r-rarity.jpg', hand: 'r-hand.jpg', 'self-purchase': 'h-self-purchase.jpg' };
   /* le bijou qui traverse chaque nom : [image, largeur, x, y, la lettre par langue] */
   var VJ = { heritage: ['couronne', 196, -50, -74, { fr: 7, en: 6, it: 7, zh: 2 }], diamonds: ['v-fermail', 192, -47, -66, { fr: 2, en: 2, it: 2, zh: 1 }, { en: -88, zh: -88 }], markets: ['v-paon', 150, -50, -78, { fr: 4, en: 4, it: 4, zh: 2 }], maisons: ['v-cox', 112, -50, -52, { fr: 5, en: 5, it: 5, zh: 1 }], clients: ['v-plume', 56, -50, -68, { fr: 6, en: 6, it: 6, zh: 2 }] };
   var VIT = [['gold', 'couronne', 300, 1936, 1443], ['inclusion', 'cristal', 262, 1119, 1326], ['time', 'v-urne', 300, 611, 790], ['forever', 'pectoral', 330, 2000, 1429], ['virtues', 'v-intaille', 270, 571, 790], ['icon', 'montre', 310, 1031, 1453], ['purpose', 'coquillages', 196, 1624, 829], ['lab-grown', 'v-plume', 340, 319, 830]];
   /* cartels : [gras, suite] en français, puis d'après le catalogue du musée */
   var CT = {
-    'public-luxury': [['Franz Xaver Winterhalter', 'L’Impératrice Eugénie, 1854'], ['Franz Xaver Winterhalter', 'The Empress Eugénie, 1854']],
+    'public-luxury': [['Pierre Paul Rubens', 'Le Couronnement de Marie de Médicis à Saint-Denis (détail), 1622-1625'], ['Peter Paul Rubens', 'The Coronation of Marie de’ Medici at Saint-Denis (detail), 1622–1625']],
     'art-deco-india': [['Bhupinder Singh, maharajah de Patiala', 'photographie anonyme, 1911'], ['Bhupinder Singh, Maharaja of Patiala', 'anonymous photograph, 1911']],
     archive: [['Maître P.R.K.', 'Projet de pendentif à l’Amour, 1609'], ['Master P.R.K.', 'Design for a Pendant with Cupid, 1609']],
     'lab-grown': [['Broche en plume de paon', 'dernier quart du XIXe siècle'], ['Peacock feather brooch', 'last quarter of the 19th century']],
