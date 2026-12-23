@@ -214,3 +214,25 @@ html.gpl .gp-cq > .gp-om{left:50%;right:auto;width:400vw;margin-left:-200vw;top:
 html.gpl .gp-cq > .gp-om.gp-apres{top:-12px}
 /* sur téléphone, le grand calque voile un peu plus : le titre qui passe sur un texte reste facile à lire */
 @media (max-width:760px){html.gp-cq7 .gp-fe:not(.gp-sec){background:rgba(240,232,216,calc(.66 + .3*var(--gp-a,0)))}}
+
+/* ───────── téléphone, 23 décembre 2026 (Laura-Rachel : sentir davantage le calque, moins d'espace perdu au-dessus des titres) ─────────
+   une seule mesure partout : la fin d'une partie, le bord de la feuille suivante 36 px plus bas, son titre 44 px sous ce bord (la place de la feuille : depasse() dans parties.js) */
+@media (max-width:760px){
+html.gpl.nv-une #host#host .pv-ct>.nv:has(>.op0){margin-top:-12px!important}
+html.gpl.nv-une #host#host .pv-ct>.pv-rs:has(.m-heritage){margin-top:12px!important}
+html.gpl.nv-une #host#host .pv-ct>.tf{padding-top:0!important}
+html.gpl.nv-une #host#host .pv-ct>.tf+.pv-rs,html.gpl.nv-une #host#host .pv-ct>.pv-rs:has(.m-diamonds){margin-top:17px!important}
+html.gpl.nv-une #host#host .pv-ct>.up-pi{margin-top:36px!important;padding-bottom:36px!important}
+html.gpl.nv-une #host#host .pv-ct>.tg-at{margin-top:36px!important;padding-top:3px!important}
+html.gpl.nv-une #host#host .pv-ct>.tg-at>.at-hd{padding-top:0!important}
+html.gpl.nv-une #host#host .pv-ct>.nv:has(>.phr){margin-top:28px!important}
+/* le papier calque : plus transparent tant qu'il monte, on lit à travers ce qu'il recouvre ; il devient clair en se posant */
+html.gp-cq7 .gp-fe:not(.gp-sec){background:rgba(242,235,220,calc(.5 + .44*var(--gp-a,0)));-webkit-backdrop-filter:blur(1.4px);backdrop-filter:blur(1.4px)}
+html.gp-cq7 .gp-fe.gp-sec.gp-cl{background:rgba(244,237,223,calc(.56 + .38*var(--gp-a,0)));-webkit-backdrop-filter:blur(1.4px);backdrop-filter:blur(1.4px)}
+/* pas de flou sous les encarts lourds (frise, globe, paroi) : le défilement reste fluide */
+html.gp-cq7 :is(.tf,.tg-at,.nv:has(>.phr))>.gp-fe.gp-sec.gp-cl{-webkit-backdrop-filter:none;backdrop-filter:none}
+/* son ombre sur la page de dessous : douce, sans trait, ample quand il est haut, plus proche quand il se pose */
+html.gp-cq7 .gp-cq>.gp-om{height:calc(30px + (1 - var(--gp-a,0))*50px);
+  background:linear-gradient(to bottom,rgba(70,46,16,0),rgba(70,46,16,.012) 25%,rgba(70,46,16,.036) 50%,rgba(70,46,16,.075) 75%,rgba(70,46,16,.13))}
+html.gp-cq7 .gp-fe.gp-sec{box-shadow:0 0 calc(26px + (1 - var(--gp-a,1))*30px) rgba(70,46,16,.17),0 calc(4px + (1 - var(--gp-a,1))*22px) 34px -8px rgba(70,46,16,.16)}
+}
