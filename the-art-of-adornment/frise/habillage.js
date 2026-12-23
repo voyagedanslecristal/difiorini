@@ -1,4 +1,5 @@
-/* The Art of Adornment · la frise : habillage à l'essai (?hb=1, 2 ou 3 dans l'adresse ; sans ce paramètre, rien ne change).
+/* The Art of Adornment · la frise : son habillage (?hb=1, 2 ou 3 dans l'adresse du cadre ; sans ce paramètre, rien ne change).
+   23 décembre : Laura-Rachel retient le 1, que la une demande désormais d'elle-même (frise.js) ; ?hb=0 sur la une revient à l'habillage d'avant.
    22 décembre, demande de Laura-Rachel : d'autres emplacements pour le titre LA FRISE ; les infos de gauche (époque) et de droite (date)
    plus visibles ; la plaque de verre du bas détachée, vraiment en verre, et facile à parcourir.
    1 : le titre dans le ciel, au milieu ; 2 : le titre gravé dans le sol, au départ du voyage ; 3 : le titre sur la plaque de verre.
@@ -139,7 +140,7 @@
      sa profondeur sont choisies à l'écran (un peu moins de la moitié de la scène, des lettres qui gardent leur dessin), puis traduites en profondeur */
   function place() {
     var T = window.ZTSOL; if (!T || !S) return;
-    var st = window.__zst(), W = S.clientWidth, H = S.clientHeight, tel = !!window.FRISE_SITE && W <= 760, cam = tel ? [.3, .33] : (window.ZPAY && window.ZPAY.cam) || [.5, .37],
+    var st = window.__zst(), W = S.clientWidth, H = S.clientHeight, tel = !!window.FRISE_SITE && W <= 760, cam = tel ? [.3, .33] : window.__zcam || (window.ZPAY && window.ZPAY.cam) || [.5, .37],
       k = st.o.zfoc === 'grand' ? 1.05 : st.o.zfoc === 'longue' ? 2.8 : 1.7, VY = H * cam[0], CH = H * cam[1], hi = S.querySelector('.zhi'), top = H - (window.ZBAS || 178) - 66;
     if (hi) { var r = hi.getBoundingClientRect(), rs = S.getBoundingClientRect(); if (r.height > 4 && r.top - rs.top > VY) top = r.top - rs.top - 26; }
     var yN = Math.min(VY + CH * .795, top), sN = Math.max(.2, (yN - VY) / CH), wN = Math.min(800, Math.max(W * .477, Math.min(240, W * .7))), sF = Math.max(sN * .56, sN - wN / 7.3 / CH), dN = k / sN - k, dF = k / sF - k;
@@ -312,6 +313,9 @@
   function bas() {
     var r = K.getBoundingClientRect(), rs = S.getBoundingClientRect(), h = Math.round(rs.bottom - r.top); if (!(h > 0)) return;
     if (window.ZBAS !== h + 12) { window.ZBAS = h + 12; S.style.setProperty('--hbb', h + 'px'); dispatchEvent(new Event('scroll')); if (HB === '2') setTimeout(place, 60); }
+    /* le bas du titre du ciel et de ses deux boutons : sur un écran très bas, temps.js y arrête le haut de l'œuvre */
+    var hb = 0; [T1, S.querySelector('.zpil')].forEach(function (e) { if (e && e.offsetParent) hb = Math.max(hb, e.getBoundingClientRect().bottom - rs.top); });
+    hb = Math.round(hb); if (hb > 0 && window.ZHAUT !== hb) { window.ZHAUT = hb; dispatchEvent(new Event('scroll')); }
   }
   function suit() {
     var st = window.__zst(); if (!st.on) return; var z = st.z, ke = 0, c = -1;

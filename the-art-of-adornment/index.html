@@ -70,19 +70,19 @@ window.TAOA_BASE = document.querySelector('base').getAttribute('href').replace(/
   @media (max-width:560px){#host .pv-ct{padding-top:0}}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<link rel="preload" as="image" href="une-alma.webp" media="(min-width:1100px)" fetchpriority="high">
-<link rel="preload" as="image" href="une-alma-m.webp" media="(max-width:1019.98px)" fetchpriority="high">
+<link rel="preload" as="image" href="une-rubens.webp" media="(min-width:1100px)" fetchpriority="high">
+<link rel="preload" as="image" href="une-rubens-m.webp" media="(max-width:1019.98px)" fetchpriority="high">
 <link rel="stylesheet" href="essai.css?v=1225">
 <link rel="stylesheet" href="une.css?v=1231">
 <link rel="stylesheet" href="lecture.css?v=1232">
 <!-- mobile.css : la une au téléphone, un papier par partie ; et l’en-tête replié de la une, sur une ligne. -->
-<link rel="stylesheet" href="mobile.css?v=1250">
+<link rel="stylesheet" href="mobile.css?v=2740">
 <!-- air.css (19 décembre 2026) : titres réduits, aucun aplat blanc, le globe fondu dans la page. À garder en dernier. -->
 <link rel="stylesheet" href="air.css?v=1958">
 <!-- une-plus.css (19 décembre 2026, soir) : Sélection en sommaire illustré, Vitrine en cabinet, bandeau des pierres après Gemmes. Après air.css. -->
 <link rel="stylesheet" href="une-plus.css?v=2660">
 <!-- bande.css / bande.js : « à tour de rôle », la une passe d'un essai à l'autre, la bande reste au pied, en retrait (choisi le 22 décembre 2026) -->
-<link rel="stylesheet" href="bande.css?v=2510">
+<link rel="stylesheet" href="bande.css?v=2710">
 <!-- parties.css : les calques (grandes parties en papier calque dépoli, ajouts en feuilles de vélin posées), choisis le 21 décembre 2026 ; le filet d'encre reste derrière ?pt=h -->
 <link rel="stylesheet" href="parties.css?v=2600">
 <!-- motjour.css / motjour.js : le mot du jour dans la ligne de tête de la une, avec un filet fin (choisi le 21 décembre 2026) -->
@@ -90,12 +90,12 @@ window.TAOA_BASE = document.querySelector('base').getAttribute('href').replace(/
 <!-- motdef.css / motdef.js : un clic sur le mot du jour ouvre sa définition dans une plaque de verre, à la place du titre (choisie le 22 décembre 2026) -->
 <link rel="stylesheet" href="motdef.css?v=2270">
 <!-- pierres.css / pierres.js : le lexique des pierres après Gemmes en pierres 3D, du brut au poli (scènes ?lp=s la scène, ?lp=r la rivière ; moteur lexique/pierre3d.js), inactif sans le paramètre -->
-<link rel="stylesheet" href="pierres.css?v=2440">
+<link rel="stylesheet" href="pierres.css?v=2650">
 <!-- bizmoune.css / bizmoune.js : « À quoi sert un bijou ? », la paroi des mains et les coquillages de Bizmoune, titre sur deux lignes (choisi et mis en ligne le 21 décembre 2026), sur son calque posé et à la lueur d'une flamme (22 décembre 2026) -->
-<link rel="stylesheet" href="bizmoune.css?v=2621">
+<link rel="stylesheet" href="bizmoune.css?v=2720">
 <!-- cabinet.css, cabinet-essais.css et leurs .js : le cabinet de curiosités (la devinette, l'armoire d'Augsbourg, l'étagère), à la place de la Vitrine, en ligne depuis le 22 décembre 2026. ?cb=0 le retire ; ?cb=1 à 6, a, b, c : les propositions écartées. -->
-<link rel="stylesheet" href="cabinet.css?v=2610">
-<link rel="stylesheet" href="cabinet-essais.css?v=2610">
+<link rel="stylesheet" href="cabinet.css?v=2700">
+<link rel="stylesheet" href="cabinet-essais.css?v=2700">
 <!-- tableau.css / tableau.js : « Voyage dans un tableau », juste avant le cabinet, en ligne depuis le 22 décembre 2026 -->
 <link rel="stylesheet" href="tableau.css?v=2640">
 <!-- opinion-fond.css / opinion-fond.js : fonds derrière Opinion, retirés le 22 décembre 2026 à sa demande ; essais seulement avec ?of= -->
@@ -104,6 +104,7 @@ window.TAOA_BASE = document.querySelector('base').getAttribute('href').replace(/
 <link rel="stylesheet" href="opinion-ligne.css?v=2400">
 <!-- logo.css / logo.js : le logo reste en haut quand on descend sur la une, sur la ligne des rubriques, barre semi-transparente (choisi le 22 décembre 2026) -->
 <link rel="stylesheet" href="logo.css?v=2570">
+<link rel="stylesheet" href="rubriques-mobile.css?v=2750">
 </head>
 <body>
 <nav class="glass-nav tb" aria-label="The Art of Adornment">
@@ -188,34 +189,38 @@ window.TAOA_BASE = document.querySelector('base').getAttribute('href').replace(/
   })();
 </script>
 <script src="essai.js?v=1242"></script>
-<script src="atlas-une.js?v=2194"></script>
+<script src="atlas-une.js?v=2196"></script>
 <!-- frise.js : la frise validée, le voyage dans la profondeur du temps, posée après la première rubrique de la une. -->
-<script src="frise.js?v=2045"></script>
+<script src="frise.js?v=2047"></script>
 <script src="frise-titre.js?v=1"></script>
 <!-- titres.js : LE TITRE VALIDÉ par Laura-Rachel le 17 décembre 2026. Grand écran : ADORNMENT sur toute la largeur, « THE ART of » au-dessus, A penchés. Petit écran et en-tête replié : une seule ligne. À conserver. -->
 <script src="titres.js?v=2570"></script>
 <!-- une.js : la une, quatre œuvres en fondu ; une figure passe toujours devant les lettres d’ADORNMENT. À conserver. -->
-<script src="une.js?v=2210"></script>
+<script src="une.js?v=2710"></script>
 <!-- une-blocs.js : LA UNE VALIDÉE par Laura-Rachel le 18 décembre 2026 : Opinion, rubriques, phrase autour du collier, vitrine, pied de page. Styles : une.css, images : une/. À conserver. -->
 <script src="une-blocs.js?v=1251"></script>
 <!-- une-plus.js : la Sélection, la Vitrine et le bandeau des pierres (lexique/). Styles : une-plus.css. -->
 <script src="lexique/gemme.js?v=1900"></script>
-<script src="une-plus.js?v=2660"></script>
-<script src="bande.js?v=2510"></script>
-<script src="bizmoune.js?v=2621"></script>
+<script src="une-plus.js?v=2710"></script>
+<!-- rubriques-mobile.js : les grandes rubriques sur téléphone, une œuvre à la fois et trois titres (choix du 23 décembre) -->
+<script src="rubriques-mobile.js?v=2750"></script>
+<script src="bande.js?v=2710"></script>
+<script src="bizmoune.js?v=2720"></script>
 <script src="parties.js?v=2600"></script>
 <script src="motjour.js?v=2260"></script>
 <script src="motdef.js?v=2270"></script>
 <script src="voyages.js?v=2640"></script>
 <script src="tableau.js?v=2640"></script>
-<script src="cabinet.js?v=2610"></script>
-<script src="cabinet-essais.js?v=2610"></script>
+<script src="cabinet.js?v=2700"></script>
+<script src="cabinet-essais.js?v=2700"></script>
 <script src="lexique/pierre3d.js?v=2630"></script>
-<script src="pierres.js?v=2410"></script>
+<script src="pierres.js?v=2650"></script>
 <script src="opinion-fond.js?v=2400"></script>
 <script src="opinion-ligne.js?v=2400"></script>
 <script src="logo.js?v=2570"></script>
 <!-- lecture.js : LA LECTURE VALIDÉE par Laura-Rachel le 18 décembre 2026 (51 à 66) : ouverture des essais, marges, lecture du soir, essai suivant, carte, menu, recherche, toute la revue. Styles : lecture.css. À conserver. -->
 <script src="lecture.js?v=2550"></script>
+<!-- fraicheur.js : un onglet resté ouvert se met à jour quand on y revient -->
+<script src="fraicheur.js?v=2730"></script>
 </body>
 </html>

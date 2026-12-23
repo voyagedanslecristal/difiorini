@@ -1,0 +1,187 @@
+/* Lexique des pierres : « Formation ». Une coupe animée raconte, en quatre temps, comment chaque pierre est née.
+   Une scène par mode de formation (manteau, plissement, filon, pegmatite, géode, eaux de pluie, et quatre scènes du vivant) ;
+   le récit propre à chaque pierre est dans RECITS. Textes rédigés par Claude le 22 décembre 2026, à relire par Laura-Rachel.
+   cabinet.js pose <div class="fo" data-s="slug" data-c="couleur"> dans la notice ; ce fichier le remplit dès qu'il apparaît. */
+(function () {
+  'use strict';
+  var NS = 'http://www.w3.org/2000/svg', W = 560, H = 300, PAS = 3.6;
+  var cl = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; }, ease = function (v) { v = cl(v); return v * v * (3 - 2 * v); };
+
+  /* ——— le récit de chaque pierre : scène, titre, quatre temps ——— */
+  var T = {
+    A: 'Née dans le manteau de la Terre', B: 'Née de la pression des montagnes', C: 'Née des eaux chaudes', D: 'Née d’un magma qui refroidit',
+    E: 'Née dans une bulle de lave', F: 'Née des eaux de pluie', G: 'Née du vivant', H: 'Né du vivant', I: 'Né du vivant', J: 'Né du vivant'
+  };
+  var PLI = 'Deux continents se rapprochent : la roche est enfouie, comprimée et chauffée.', GRAV = 'La montagne s’use ; les cristaux, plus durs que la roche, descendent jusqu’aux graviers des rivières.';
+  var PEG1 = 'Le granite cristallise lentement ; l’eau et les éléments rares se concentrent dans ce qui reste liquide.', PEG2 = 'Dans les dernières poches, les cristaux ont la place de grandir : c’est la pegmatite.';
+  var GEO0 = 'Une coulée de lave se fige ; les gaz y laissent des bulles vides.', GEO1 = 'Pendant des millénaires, des eaux chargées de silice s’infiltrent dans la cavité.';
+  var RECITS = {
+    'diamant': ['A', ['Du carbone, à plus de cent cinquante kilomètres sous nos pieds.', 'Sous une pression immense, et vers 1 200 °C, le carbone cristallise.', 'Une éruption de kimberlite l’arrache au manteau et le monte à la surface en quelques heures.', 'La cheminée refroidit. L’érosion libère les cristaux, vieux d’un à trois milliards d’années.'], 'manteau · 150 km'],
+    'peridot': ['A', ['De l’olivine, le minéral le plus abondant du manteau supérieur.', 'Elle cristallise dans la roche du manteau, à des dizaines de kilomètres de profondeur.', 'Une lave basaltique en arrache des fragments et les remonte.', 'Le basalte refroidi garde les nodules verts, que l’érosion dégage.'], 'manteau · 60 km'],
+    'rubis': ['B', ['De l’alumine et une trace de chrome, dans un calcaire.', PLI, 'Le calcaire devient marbre ; le corindon rouge y cristallise.', GRAV]],
+    'saphir': ['B', ['De l’alumine, avec un peu de fer et de titane.', PLI, 'Le corindon bleu cristallise dans la roche transformée.', GRAV]],
+    'spinelle': ['B', ['Du magnésium et de l’alumine, dans un calcaire.', PLI, 'Le spinelle cristallise en octaèdres dans le marbre, souvent à côté du rubis.', GRAV]],
+    'grenat': ['B', ['Des argiles riches en fer et en alumine.', PLI, 'L’argile devient schiste ; le grenat y pousse en grains à douze faces.', GRAV]],
+    'escarboucle': ['B', ['Des argiles riches en fer et en alumine.', PLI, 'L’argile devient schiste ; le grenat y pousse en grains à douze faces.', 'La montagne s’use ; les grenats rejoignent les graviers, d’où on les tire pour les polir en cabochon.']],
+    'demantoide': ['B', ['Du calcium, du fer et un peu de chrome, dans une roche verte, la serpentinite.', PLI, 'Le grenat vert cristallise dans les fissures de la roche.', GRAV]],
+    'tanzanite': ['B', ['Du calcium, de l’alumine et une trace de vanadium.', PLI, 'La zoïsite bleue cristallise dans les plis de la roche.', 'L’érosion l’amène près de la surface, en un seul lieu au monde : Merelani, en Tanzanie.']],
+    'jade': ['B', ['Des roches du fond de l’océan, entraînées sous un continent.', 'La roche est enfouie et comprimée, sous une pression très forte.', 'Des fibres minuscules s’enchevêtrent : la pierre devient l’une des plus tenaces qui soient.', 'La montagne s’use ; les blocs descendent les rivières et s’y polissent en galets.']],
+    'lapis-lazuli': ['B', ['Un calcaire mêlé de sels et de soufre.', 'La roche est enfouie, comprimée et chauffée.', 'La lazurite bleue naît dans le marbre, piquetée de pyrite dorée.', 'L’érosion met la veine au jour, en haute montagne, comme à Sar-e-Sang, en Afghanistan.']],
+    'emeraude': ['C', ['Du béryllium d’un côté, du chrome de l’autre : deux éléments qui ne se côtoient presque jamais.', 'Des eaux brûlantes circulent dans les fissures de la roche et les réunissent.', 'Le béryl vert cristallise sur les parois du filon.', 'L’érosion met le filon au jour. Les cristaux sont souvent givrés : c’est le « jardin » de l’émeraude.']],
+    'cristal-de-roche': ['C', ['De la silice, dissoute dans des eaux chaudes et profondes.', 'Les eaux montent par les fissures de la roche.', 'En refroidissant, la silice se dépose : les prismes poussent sur les parois, limpides.', 'L’érosion ouvre la fente, où les cristalliers viennent les cueillir.']],
+    'citrine': ['C', ['De la silice et une trace de fer, dissoutes dans des eaux chaudes.', 'Les eaux montent par les fissures de la roche.', 'En refroidissant, la silice se dépose : le fer teinte le quartz en jaune.', 'L’érosion ouvre le filon. La citrine naturelle est rare.']],
+    'aigue-marine': ['D', ['Un magma granitique, riche en béryllium.', PEG1, PEG2, 'L’érosion ouvre la poche : des prismes bleu clair, parfois longs comme le bras.']],
+    'tourmaline': ['D', ['Un magma granitique, riche en bore.', PEG1, PEG2, 'L’érosion ouvre la poche : des baguettes striées, souvent de deux couleurs.']],
+    'topaze': ['D', ['Un magma granitique, riche en fluor.', PEG1, PEG2, 'L’érosion ouvre la poche, et les rivières emportent les cristaux.']],
+    'alexandrite': ['D', ['Un magma riche en béryllium rencontre une roche qui contient du chrome.', PEG1, 'Le chrysobéryl cristallise au contact des deux roches ; le chrome lui donne ses deux couleurs.', 'L’érosion met les cristaux au jour, comme dans l’Oural, en 1830.']],
+    'pierre-de-lune': ['D', ['Un magma riche en potassium et en sodium.', 'Le feldspath cristallise lentement, en profondeur.', 'En refroidissant, deux feldspaths se séparent en lamelles très fines.', 'La lumière glisse entre les lamelles : c’est la lueur bleutée de la pierre.']],
+    'zircon': ['D', ['Du zirconium et de la silice, dans un magma.', 'Le zircon est l’un des premiers minéraux à cristalliser quand le magma refroidit.', 'Ses petits prismes se figent dans le granite.', 'Presque indestructible, il survit à l’érosion : les plus vieux zircons ont 4,4 milliards d’années.']],
+    'amethyste': ['E', [GEO0, GEO1, 'La paroi se tapisse, couche après couche ; puis les pointes violettes poussent vers le centre.', 'C’est une géode. Le fer et le rayonnement naturel de la roche donnent le violet.']],
+    'agate': ['E', [GEO0, GEO1, 'La silice se dépose en couches très fines, de la paroi vers le centre.', 'Chaque couche a sa teinte : sciée, l’agate montre ses rubans.']],
+    'onyx': ['E', [GEO0, GEO1, 'La silice se dépose en couches très fines, tour à tour sombres et claires.', 'Sciée à plat, la pierre montre des bandes droites, noires et blanches.']],
+    'cornaline': ['E', [GEO0, GEO1, 'La silice se dépose en couches très fines, de la paroi vers le centre.', 'Un oxyde de fer la teinte de rouge orangé.']],
+    'opale': ['F', ['La pluie tombe sur un grès, dans un pays sec.', 'En s’infiltrant, l’eau dissout un peu de silice.', 'L’eau s’évapore ; la silice se dépose dans les fentes, en billes minuscules, rangées comme des oranges.', 'Ces rangs réguliers décomposent la lumière : c’est le jeu de couleurs de l’opale.']],
+    'turquoise': ['F', ['La pluie tombe sur une roche riche en cuivre, dans un pays aride.', 'En s’infiltrant, l’eau dissout du cuivre, de l’aluminium et du phosphore.', 'L’eau s’évapore ; la turquoise se dépose dans les fissures, en veines et en nodules.', 'La roche qui l’entoure y dessine souvent une résille : la matrice.']],
+    'malachite': ['F', ['La pluie tombe au-dessus d’un gisement de cuivre.', 'En s’infiltrant, l’eau chargée de gaz carbonique dissout le cuivre.', 'Le carbonate de cuivre se dépose dans les vides de la roche, couche après couche.', 'Sciée, la masse montre ses bandes vertes concentriques.']],
+    'perle': ['G', ['Une huître perlière, au fond d’une mer chaude.', 'Un intrus se glisse entre la coquille et le manteau de l’animal.', 'Pour s’en défendre, l’huître l’enrobe de nacre, couche après couche.', 'En quelques années, des milliers de couches font une perle.']],
+    'corail': ['H', ['Une larve se fixe sur un rocher, en Méditerranée, à l’abri de la lumière.', 'Elle devient polype et bâtit un squelette de calcaire rouge.', 'La colonie bourgeonne et se ramifie, de quelques millimètres par an.', 'Chaque point blanc est un polype vivant ; le bijoutier travaille le squelette.']],
+    'ambre': ['I', ['Une forêt de conifères, il y a quarante millions d’années. La résine coule le long d’un tronc.', 'Tombée au sol, elle est recouverte par les sédiments.', 'À l’abri de l’air, pendant des millions d’années, la résine durcit et devient ambre.', 'La mer ronge les couches et rejette l’ambre sur les rivages de la Baltique.']],
+    'jais': ['J', ['Un tronc d’araucaria tombe à l’eau et dérive en mer, il y a 180 millions d’années.', 'Gorgé d’eau, il coule et s’enfonce dans la vase.', 'Sous le poids des sédiments, le bois s’aplatit et se change en un charbon dense et noir.', 'C’est le jais, que la mer dégage des falaises, comme à Whitby, en Angleterre.']]
+  };
+
+  /* ——— le dessin ——— */
+  function onde(y0, amp, k, ph, x0, x1) { var d = '', x; x0 = x0 == null ? 20 : x0; x1 = x1 == null ? 540 : x1; for (x = x0; x <= x1; x += 13) d += (d ? 'L' : 'M') + x + ' ' + (y0 + amp * Math.sin((x - 20) / 520 * Math.PI * k + (ph || 0))).toFixed(1); return d; }
+  function fleche(x0, y0, x1, y1) { var a = Math.atan2(y1 - y0, x1 - x0), c = Math.cos, s = Math.sin, r = 6; return 'M' + x0 + ' ' + y0 + 'L' + x1 + ' ' + y1 + 'M' + (x1 - r * c(a - .45)).toFixed(1) + ' ' + (y1 - r * s(a - .45)).toFixed(1) + 'L' + x1 + ' ' + y1 + 'L' + (x1 - r * c(a + .45)).toFixed(1) + ' ' + (y1 - r * s(a + .45)).toFixed(1); }
+  function scene(ty, s, prof) {
+    var E = [], i;
+    var L = function (d, a, b, c, o) { E.push({ k: 'l', d: d, a: a, b: b, c: c || '', o: o }); };
+    var F = function (d, a, b, c, o) { E.push({ k: 'f', d: d, a: a, b: b, c: c || '', o: o }); };
+    var R = function (x, y, r, a, b, c, o, mv) { E.push({ k: 'f', r: [x, y, r], a: a, b: b, c: c || '', o: o, mv: mv }); };
+    var C = function (x, y, r, a, b, rot, mv, o) { E.push({ k: 'c', x: x, y: y, r: r * 1.5, a: a, b: b, rot: rot || 0, mv: mv, o: o }); };
+    var X = function (x, y, t, a, b, o, an) { E.push({ k: 'f', t: [x, y, t, an], a: a, b: b, c: 'tx', o: o }); };
+    var Wv = function (fn, a, b, c, o) { E.push({ k: 'w', fn: fn, a: a, b: b, c: c || '', o: o }); };
+    var FL = function (d, a, b, o, c) { E.push({ k: 'fl', d: d, a: a, b: b, o: o, c: c || '' }); };
+    var pts = function (cx, cy, rx, ry, n, a, b, o, g) { for (var j = 0; j < n; j++) { var u = j * 2.399, q = Math.sqrt((j + .5) / n); R(cx + rx * q * Math.cos(u), cy + ry * q * Math.sin(u), 1.7, a + (b - a) * .5 * j / n, b, 'pt', o); } };
+    var sol = function (a) { L('M20 52Q150 45 280 52T540 50', a == null ? -1 : a, 0, 'sf'); X(26, 44, 'surface', -1, 0); };
+    var vallee = function (y1, a, b, x) { x = x || 280; Wv(function (t) { var e = ease((t - a) / (b - a)), y = 52 + (y1 - 52) * e; return 'M20 52C' + (x - 120) + ' 50 ' + (x - 60) + ' ' + y + ' ' + x + ' ' + y + 'C' + (x + 60) + ' ' + y + ' ' + (x + 120) + ' 50 540 50'; }, -1, 0, 'sf'); X(26, 44, 'surface', -1, 0); };
+
+    if (ty === 'A') {
+      sol(); F(onde(92, 3, 3), -1, 0, 'ti'); F(onde(124, 4, 2, 1), -1, 0, 'ti'); F('M20 158H540', -1, 0, 'ti da'); X(26, 150, 'croûte', -1, 0); X(26, 288, prof || 'manteau', -1, 0);
+      pts(290, 246, 64, 26, 16, .1, .9, 1.5);
+      [[196, 246, 236, 246], [384, 246, 344, 246], [290, 190, 290, 216], [240, 206, 258, 222], [340, 206, 322, 222]].forEach(function (f) { L(fleche.apply(0, f), 1.05, 1.6, '', 2.1); });
+      L('M268 268C276 210 284 140 262 52', 2.05, 2.6); L('M312 268C304 210 296 140 318 52', 2.05, 2.6); FL('M290 262V70', 2.2, 2.7, 3.2);
+      [[266, 246, 276, 150], [292, 256, 290, 40], [314, 244, 300, 118], [284, 234, 284, 84], [302, 232, 296, 190]].forEach(function (c, j) { C(c[0], c[1], j === 1 ? 9 : 7, 1.3 + j * .1, 2, j * 40, [c[2] - c[0], c[3] - c[1], 2.3, 3.1]); });
+      F('M262 52L276 40M318 52L304 40', 3.1, 3.5); FL('M318 50Q420 44 520 50', 3.3, 3.8); C(420, 44, 5, 3.4, 3.9, 30); C(476, 45, 4, 3.5, 4, 80);
+    } else if (ty === 'B') {
+      var amp = function (t) { return 30 * ease(t - 1); };
+      Wv(function (t) { var h = 34 * (ease(t - 1) - .8 * ease(t - 3)); return 'M20 60C160 60 220 ' + (60 - h * .9) + ' 280 ' + (60 - h) + 'C340 ' + (60 - h * .9) + ' 400 60 540 60'; }, -1, 0, 'sf'); X(26, 50, 'surface', -1, 0);
+      [112, 140, 168, 196, 224].forEach(function (y, j) { Wv(function (t) { return onde(y, amp(t), 3, 0); }, -1, 0, j === 2 ? '' : 'ti'); });
+      pts(280, 168, 200, 10, 22, .1, .9, 1.9);
+      L(fleche(24, 168, 84, 168), 1, 1.5, 'gr', 2.2); L(fleche(536, 168, 476, 168), 1, 1.5, 'gr', 2.2); X(26, 288, 'profondeur · 10 à 30 km', -1, 0);
+      [[108, 142, 0], [196, 190, 0], [282, 146, 348, 54], [368, 192, 0], [452, 144, 392, 56]].forEach(function (c, j) { C(c[0], c[1], 7.5, 2.05 + j * .12, 2.9, j * 50, c[2] ? [c[2] - c[0], c[3] - c[1], 3.15, 3.8] : null); });
+      FL('M300 44Q380 52 520 58', 3.2, 3.7);
+    } else if (ty === 'C') {
+      vallee(104, 3.05, 3.8, 284); F(onde(96, 3, 3), -1, 0, 'ti', 3.1); F(onde(140, 4, 2, 1), -1, 0, 'ti'); F(onde(190, 3, 3, 2), -1, 0, 'ti');
+      L('M150 300Q284 226 418 300', .1, .7); F('M190 300Q284 250 378 300M230 300Q284 272 338 300', .4, .9, 'ti'); X(26, 288, 'roche chaude', .5, 1);
+      pts(150, 170, 60, 50, 9, .3, .9, 2.2); pts(420, 160, 60, 50, 9, .4, 1, 2.2);
+      var fis = 'M284 252L276 226L290 204L278 176L290 148L280 122L286 98';
+      L(fis, 1.05, 1.6); FL(fis, 1.3, 1.9, 3); FL('M178 176Q230 190 276 180', 1.5, 2, 2.6); FL('M392 162Q340 150 290 150', 1.5, 2, 2.6);
+      F('M284 206C262 190 262 150 284 118C306 150 306 190 284 206Z', 2, 2.5, 'ca');
+      [[270, 150, -70], [298, 160, 70], [270, 176, -80], [297, 182, 75], [283, 130, 0]].forEach(function (c, j) { C(c[0], c[1], 7, 2.2 + j * .12, 3, c[2]); });
+    } else if (ty === 'D') {
+      vallee(132, 3.05, 3.8); F(onde(100, 3, 3), -1, 0, 'ti', 3.1);
+      var ch = function (k) { return 'M' + (280 - 150 * k) + ' 300C' + (280 - 176 * k) + ' ' + (300 - 78 * k) + ' ' + (280 - 100 * k) + ' ' + (300 - 150 * k) + ' 280 ' + (300 - 150 * k) + 'C' + (280 + 100 * k) + ' ' + (300 - 150 * k) + ' ' + (280 + 176 * k) + ' ' + (300 - 78 * k) + ' ' + (280 + 150 * k) + ' 300'; };
+      L(ch(1), .1, .8); F(ch(1) + 'Z', .3, .9, 'mg', 2.2); X(280, 276, 'magma', .5, 1, 1.6, 'm'); pts(280, 240, 90, 40, 14, .4, 1, 2);
+      [.86, .72, .58, .44].forEach(function (k, j) { L(ch(k), 1.05 + j * .2, 1.5 + j * .2, 'ti'); }); X(280, 276, 'granite', 1.7, 2.2, null, 'm');
+      F('M236 186C250 166 310 166 324 186C310 204 250 204 236 186Z', 2, 2.4, 'ca');
+      [[254, 184, 90], [270, 178, 20], [288, 190, 160], [304, 182, 100], [280, 176, 0]].forEach(function (c, j) { C(c[0], c[1], 8, 2.2 + j * .12, 3, c[2]); });
+    } else if (ty === 'E') {
+      var ame = s === 'amethyste', cx = 392, cy = 170;
+      sol(); L(onde(116, 3, 2, 1, 20, 250), .05, .5); X(26, 108, 'lave', .2, .7);
+      [[70, 84, 6], [112, 96, 4], [150, 82, 11], [206, 92, 5], [232, 74, 4]].forEach(function (b, j) { R(b[0], b[1], b[2], .3 + j * .08, .8, 'bu'); });
+      F('M150 71L' + (cx - 20) + ' ' + (cy - 94) + 'M150 93L' + (cx - 62) + ' ' + (cy + 73), .6, 1, 'ti da'); R(cx, cy, 96, .6, 1, 'bu'); X(cx + 104, cy + 92, 'la bulle,', .7, 1); X(cx + 104, cy + 103, 'grossie', .7, 1);
+      FL('M150 52V70', 1.05, 1.5, 2.2); FL('M' + cx + ' 52V' + (cy - 96), 1.05, 1.5, 3); FL('M' + (cx - 40) + ' 52V' + (cy - 87), 1.2, 1.7, 3); FL('M' + (cx + 40) + ' 52V' + (cy - 87), 1.3, 1.8, 3);
+      var n = ame ? 3 : 11; for (i = 0; i < n; i++) R(cx, cy, 91 - i * (ame ? 6 : 7.6), 2 + i * (ame ? .12 : .16), 2.3 + i * (ame ? .12 : .16), i % 2 ? 'an c1' : 'an c2');
+      if (ame) for (i = 0; i < 12; i++) { var u = i / 12 * 6.283; C(cx + 60 * Math.cos(u), cy + 60 * Math.sin(u), 8.5, 2.5 + i * .04, 3.4, u * 57.3 + 90); }
+      else R(cx, cy, 8, 3.6, 3.9, 'an c1 pl');
+    } else if (ty === 'F') {
+      sol(); for (i = 0; i < 9; i++) FL('M' + (70 + i * 52) + ' 8l-8 30', .1, .5, 1.6, 'pl');
+      var fs = ['M150 52L158 92L144 130L160 170L150 214', 'M284 52L276 96L292 138L280 178L296 226', 'M410 52L420 90L404 136L418 176L408 210'];
+      fs.forEach(function (d) { F(d, -1, 0, 'ti'); }); F(onde(110, 3, 3), -1, 0, 'ti'); F(onde(160, 4, 2, 1), -1, 0, 'ti');
+      pts(280, 96, 220, 14, 20, .2, .9, 2); fs.forEach(function (d, j) { FL(d, 1.05 + j * .1, 1.6, 2.5); });
+      R(486, 26, 9, 2, 2.4, 'so'); F('M486 8v-6M486 44v6M468 26h-6M504 26h6M473 13l-4-4M499 13l4-4M473 39l-4 4M499 39l4 4', 2, 2.4, 'ti'); [0, 1, 2].forEach(function (j) { FL('M' + (150 + j * 130) + ' 48v-26', 2.1, 2.5, 3.2, 'va'); });
+      ['M144 130L160 170L150 214', 'M292 138L280 178L296 226', 'M404 136L418 176L408 210'].forEach(function (d, j) { L(d, 2.2 + j * .1, 2.9, 'vn'); });
+      [[154, 190, 10], [284, 200, 12], [412, 186, 9], [296, 228, 7]].forEach(function (c, j) { R(c[0], c[1], c[2], 3 + j * .1, 3.6, 'no'); });
+    } else if (ty === 'G') {
+      F(onde(26, 3, 5), -1, 0, 'ti'); X(26, 18, 'la mer', -1, 0);
+      L('M110 186C150 282 410 282 450 186', .05, .7); L('M110 186C160 76 400 76 450 186', .15, .8); F('M110 186C100 180 96 192 110 190', .5, .9); F('M132 190C190 150 370 150 428 190', .6, 1, 'ti'); F('M132 196C190 244 370 244 428 196', .6, 1, 'ti'); X(280, 280, 'la coquille', .6, 1, null, 'm'); X(280, 136, 'le manteau', .7, 1, 1.8, 'm');
+      R(70, 120, 2.6, 1.05, 1.3, 'pt', null, [210, 70, 1.2, 1.9]);
+      for (i = 0; i < 7; i++) R(280, 190, 5 + i * 3.4, 2 + i * .17, 2.3 + i * .17, 'ng');
+      R(280, 190, 26, 3.1, 3.7, 'no'); F('M266 180q6-8 14-8', 3.4, 3.9, 'ec');
+    } else if (ty === 'H') {
+      F(onde(26, 3, 5), -1, 0, 'ti'); X(26, 18, 'la mer', -1, 0); L('M20 268Q140 256 280 262T540 264', -1, 0, 'sf'); F('M200 264q30-26 80-22 60 0 86 24', -1, 0); X(26, 286, 'rocher · 30 à 200 m', -1, 0);
+      R(120, 70, 2.6, .1, .4, 'pt', 1.2, [160, 170, .3, .95]);
+      var tips = [], br = function (x, y, a, l, n, t0) { var x1 = x + l * Math.cos(a), y1 = y + l * Math.sin(a); L('M' + x.toFixed(1) + ' ' + y.toFixed(1) + 'L' + x1.toFixed(1) + ' ' + y1.toFixed(1), t0, t0 + .5, 'vn v' + n);
+        if (n < 4) { br(x1, y1, a - .5 + .1 * n, l * .74, n + 1, t0 + .45); br(x1, y1, a + .42 - .06 * n, l * .7, n + 1, t0 + .5); } else tips.push([x1, y1]); };
+      br(280, 242, -1.57, 46, 0, 1.05);
+      tips.forEach(function (p, j) { R(p[0], p[1], 2.4, 3.1 + j * .03, 3.6, 'po'); });
+    } else if (ty === 'I') {
+      L('M20 250Q280 244 540 250', -1, 0, 'sf'); L('M84 250V20M132 250V20', .05, .6, '', 1.6); F('M84 60q12 6 0 14M132 110q-12 6 0 14M84 170q12 6 0 14M108 20v40M100 120v50M116 180v60', .3, .8, 'ti', 1.6); X(150, 34, 'un conifère', .4, .9, 1.4);
+      R(136, 74, 5, .3, .6, 'no', 2.4, [18, 170, .5, 1.3]);
+      [226, 200, 172, 142].forEach(function (y, j) { L(onde(y, 3, 2 + j, j), 1.3 + j * .16, 1.8 + j * .16, j === 3 ? 'sf' : 'ti'); }); X(26, 134, 'surface', 1.9, 2.3);
+      X(300, 216, '40 millions d’années', 2.1, 2.6, null, 'm'); R(154, 244, 9, 2.2, 2.9, 'no', null, [296, -106, 3.2, 3.9]);
+      F(onde(126, 3, 6, 0, 330, 540), 3.05, 3.5, 'ti'); F('M330 142q40 10 60-14', 3.05, 3.5); X(470, 116, 'la Baltique', 3.2, 3.7);
+    } else if (ty === 'J') {
+      F(onde(40, 3, 5), -1, 0, 'ti'); X(26, 30, 'la mer', -1, 0); L('M20 256Q280 250 540 256', -1, 0, 'sf'); X(26, 280, 'vase', -1, 0);
+      Wv(function (t) { var y = 30 + 208 * ease((t - 1) / .9), h = 22 - 13 * ease((t - 2.1) / .8), w = 96 + 20 * ease((t - 2.1) / .8), x = 190 + 90 * ease(t / 1) - (w - 96) / 2; y += (22 - h); return 'M' + x + ' ' + y + 'h' + w + 'a' + h / 2 + ' ' + h / 2 + ' 0 0 1 0 ' + h + 'h' + (-w) + 'a' + h / 2 + ' ' + h / 2 + ' 0 0 1 0 ' + (-h) + 'Z'; }, .05, .4, 'bo');
+      [226, 200, 172, 142].forEach(function (y, j) { L(onde(y, 3, 2 + j, j), 1.5 + j * .12, 2 + j * .12, 'ti'); });
+      [240, 290, 340].forEach(function (x) { L(fleche(x, 150, x, 190), 2.1, 2.5, 'gr', 3); }); X(400, 244, '180 millions d’années', 2.4, 2.9, null);
+      F('M236 262h108', 3.2, 3.7, 'ti');
+    }
+    return E;
+  }
+
+  /* ——— le montage ——— */
+  function el(tag, at, par) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (par) par.appendChild(e); return e; }
+  function monter(box) {
+    var s = box.dataset.s, rc = RECITS[s]; box.classList.add('fo-ok'); if (!rc) { var sec = box.closest('section'); if (sec) sec.hidden = true; return; }
+    var E = scene(rc[0], s, rc[2]), svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Coupe animée : ' + T[rc[0]].toLowerCase() });
+    box.style.setProperty('--fo-c', box.dataset.c || '#888');
+    box.innerHTML = '<p class="fo-t">' + T[rc[0]] + '</p><div class="fo-v"></div><ol class="fo-ol">' + rc[1].map(function (t, i) { return '<li><button type="button" data-k="' + i + '"><span>' + (i + 1) + '</span>' + t + '</button></li>'; }).join('') + '</ol><button type="button" class="fo-r">Rejouer</button>';
+    box.querySelector('.fo-v').appendChild(svg);
+    E.forEach(function (e) {
+      if (e.k === 'c') { e.n = el('g', { 'class': 'cr' }, svg); var r = e.r; el('path', { d: 'M0 ' + (-r) + 'L' + .55 * r + ' ' + (-.45 * r) + 'V' + .45 * r + 'L0 ' + r + 'L' + (-.55 * r) + ' ' + .45 * r + 'V' + (-.45 * r) + 'Z' }, e.n); el('path', { d: 'M0 ' + (-r) + 'V' + r, 'class': 'ar' }, e.n); }
+      else if (e.t) { e.n = el('text', { x: e.t[0], y: e.t[1], 'class': e.c, 'text-anchor': e.t[3] === 'm' ? 'middle' : 'start' }, svg); e.n.textContent = e.t[2]; }
+      else if (e.r) e.n = el('circle', { cx: e.r[0], cy: e.r[1], r: e.r[2], 'class': e.c }, svg);
+      else { e.n = el('path', { 'class': (e.k === 'fl' ? 'fl ' : '') + e.c }, svg); if (e.d) e.n.setAttribute('d', e.d); if (e.k === 'l') { e.n.setAttribute('pathLength', 1); e.n.setAttribute('stroke-dasharray', 1); } }
+    });
+    var lis = [].slice.call(box.querySelectorAll('.fo-ol li')), st = { T: 0, on: false, pk: -1 };
+    function rendu(t) {
+      E.forEach(function (e) {
+        var p = e.a < 0 ? 1 : ease((t - e.a) / Math.max(.01, e.b - e.a)), out = e.o == null ? 1 : 1 - cl((t - e.o) / .45), tr = '';
+        if (e.mv) { var m = ease((t - e.mv[2]) / (e.mv[3] - e.mv[2])); tr = 'translate(' + (e.mv[0] * m).toFixed(1) + ' ' + (e.mv[1] * m).toFixed(1) + ')'; }
+        if (e.k === 'c') { e.n.setAttribute('transform', 'translate(' + (e.x + (e.mv ? e.mv[0] * ease((t - e.mv[2]) / (e.mv[3] - e.mv[2])) : 0)).toFixed(1) + ' ' + (e.y + (e.mv ? e.mv[1] * ease((t - e.mv[2]) / (e.mv[3] - e.mv[2])) : 0)).toFixed(1) + ') rotate(' + e.rot + ') scale(' + Math.max(.001, p).toFixed(3) + ')'); e.n.style.opacity = out; return; }
+        if (tr) e.n.setAttribute('transform', tr);
+        if (e.k === 'l') { e.n.setAttribute('stroke-dashoffset', (1 - p).toFixed(3)); e.n.style.opacity = p > 0 ? out : 0; }
+        else if (e.k === 'w') { e.n.setAttribute('d', e.fn(t)); e.n.style.opacity = p * out; }
+        else if (e.k === 'fl') { e.n.style.opacity = p * out; e.n.setAttribute('stroke-dashoffset', (-t * 26).toFixed(1)); }
+        else e.n.style.opacity = p * out;
+      });
+      var k = Math.min(3, Math.floor(t)); if (k !== st.pk) { st.pk = k; lis.forEach(function (li, i) { li.className = i === k ? 'on' : i < k ? 'vu' : ''; }); }
+      box.classList.toggle('fo-fin', t >= 4);
+    }
+    var t0 = 0, base = 0;
+    function pas(now) { if (!st.on || !box.isConnected) { st.on = false; return; } st.T = Math.min(4, base + (now - t0) / 1000 / PAS); rendu(st.T); if (st.T < 4) requestAnimationFrame(pas); else st.on = false; }
+    function jouer(de) { base = de; t0 = performance.now(); if (!st.on) { st.on = true; requestAnimationFrame(pas); } }
+    var calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    box.addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (!b) return; if (b.classList.contains('fo-r')) { if (calme) rendu(4); else jouer(0); return; } var k = +b.dataset.k; if (calme) { st.on = false; rendu(k + .999); } else jouer(k); });
+    box._fo = { t: function (v) { st.on = false; st.T = v; rendu(v); } };
+    if (calme || window.FO_T != null) { rendu(window.FO_T != null ? window.FO_T : 4); return; }
+    rendu(0);
+    if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (r) { if (r[0].isIntersecting) { io.disconnect(); jouer(0); } }, { threshold: .45 }); io.observe(box.querySelector('.fo-v')); } else jouer(0);
+  }
+  function tout() { [].forEach.call(document.querySelectorAll('.fo:not(.fo-ok)'), monter); }
+  window.TAOAFormation = { a: function (s) { return /[?&]fo=1/.test(location.search) && !!RECITS[s]; }, tout: tout, t: function (v) { [].forEach.call(document.querySelectorAll('.fo.fo-ok'), function (b) { if (b._fo) b._fo.t(v); }); } };
+  new MutationObserver(tout).observe(document.documentElement, { childList: true, subtree: true });
+  if (document.readyState !== 'loading') tout(); else document.addEventListener('DOMContentLoaded', tout);
+})();
