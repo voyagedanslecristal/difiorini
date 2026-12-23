@@ -354,7 +354,7 @@
     if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (r) { if (r[0].isIntersecting) { io.disconnect(); jouer(0); } }, { threshold: .45 }); io.observe(box.querySelector('.fo-v')); } else jouer(0);
   }
   function tout() { [].forEach.call(document.querySelectorAll('.fo:not(.fo-ok)'), monter); }
-  window.TAOAFormation = { a: function (s) { return /[?&]fo=1/.test(location.search) && !!RECITS[s]; }, tout: tout, t: function (v) { [].forEach.call(document.querySelectorAll('.fo.fo-ok'), function (b) { if (b._fo) b._fo.t(v); }); }, grand: function (oui) { var b = document.querySelector('.fo.fo-ok'); if (b && b._fo) b._fo.grand(oui); } };
+  window.TAOAFormation = { a: function (s) { return !/[?&]fo=0/.test(location.search) && !!RECITS[s]; }, tout: tout, t: function (v) { [].forEach.call(document.querySelectorAll('.fo.fo-ok'), function (b) { if (b._fo) b._fo.t(v); }); }, grand: function (oui) { var b = document.querySelector('.fo.fo-ok'); if (b && b._fo) b._fo.grand(oui); } };
   new MutationObserver(tout).observe(document.documentElement, { childList: true, subtree: true });
   if (document.readyState !== 'loading') tout(); else document.addEventListener('DOMContentLoaded', tout);
 })();
