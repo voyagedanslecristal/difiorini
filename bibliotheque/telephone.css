@@ -10,7 +10,8 @@ html.tl body .hero .pg{height:100%!important;bottom:auto!important}
 html.tl body.seu .hero{visibility:hidden}
 html.tl body .hero .dc8{display:none!important}
 html.tl body .hero .s7a,html.tl body .hero .s7l{display:none!important}
-html.tl .hero .lpn{display:none!important}
+/* le calque de lumière (WebGL, fusion « soft-light ») rend le papier gris dans le moteur de Safari : au téléphone, le papier seul */
+html.tl body .hero .pg>canvas.cpc,html.tl .hero .lpn,html.tl .hero .gf{display:none!important}
 html.tl body .hero.pn{overflow:clip}
 html.tl .hero .tla{display:block;position:absolute;opacity:0;pointer-events:none;will-change:opacity}
 /* seuil : la barre du site, encore entière, couvre le haut */
@@ -20,6 +21,8 @@ html.tl body.seu[data-sn=oui] .col .vts{top:calc(var(--barre,0px) + 14px)}
 html.tl body .col.pn{position:fixed!important;top:0!important;bottom:0!important;height:100vh;height:100dvh;z-index:40;--wm:100vw!important;--cov:0px!important}
 html.tl body:not(.seu) .col.pn{transition:transform .8s cubic-bezier(.6,0,.14,1),visibility 0s!important;transition-delay:0s!important}
 html.tl body:not(.seu) .stage.home .col.pn{transform:translate3d(0,102%,0)!important;visibility:hidden;transition:transform .8s cubic-bezier(.6,0,.14,1),visibility 0s .8s!important}
+/* entrée : les volets s'effacent sur place et découvrent la page */
+html.tl.tlent body .stage.home .col.pn{transform:none!important;left:calc((var(--i) - 1)*100vw/7)!important;opacity:0;transition:opacity 1s ease,visibility 0s 1s!important}
 html.tl body .stage:not(.home) .col.pn{transform:none!important}
 html.tl body .stage:not(.home) .col.av[aria-pressed=false],html.tl body .stage:not(.home) .col.ap[aria-pressed=false]{visibility:hidden;transition:transform .8s cubic-bezier(.6,0,.14,1),visibility 0s .8s!important}
 html.tl body .stage:not(.home) .col.av[aria-pressed=false]{transform:translate3d(-30%,0,0)!important}

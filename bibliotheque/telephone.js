@@ -84,7 +84,7 @@
   /* ——— mesures ——— */
   function mesure(){var h=innerHeight,w=innerWidth;H.style.setProperty('--tlh',Math.round(Math.max(Math.min(300,w*.9),Math.min(w*1.0426+20,h-(V==='3'?120:130))))+'px')}
   mesure();addEventListener('resize',mesure);
-  var seuil=true;new MutationObserver(function(){var s=X.etat().seuil;if(s===seuil)return;seuil=s;plier();if(!s){H.classList.add('tlin');if(!et())setTimeout(aqua.reprend,900)}}).observe(B,{attributes:true,attributeFilter:['class']});
+  var seuil=true;new MutationObserver(function(){var s=X.etat().seuil;if(s===seuil)return;seuil=s;plier();if(!s){H.classList.add('tlin','tlent');setTimeout(function(){H.classList.remove('tlent')},1300);if(!et())setTimeout(aqua.reprend,900)}}).observe(B,{attributes:true,attributeFilter:['class']});
   if(et()){poser();if(et().tl==='d'||et().tl==='e')H.classList.add('tlin')}
 
   /* ——— les dossiers suivent l'aquarelle : le bijou qui se teinte éveille son dossier ——— */
