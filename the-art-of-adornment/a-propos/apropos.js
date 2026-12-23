@@ -24,33 +24,20 @@
     zh: ["关于本刊", "百科", "宝石词汇", "男子肖像，紫水晶凹雕。罗马，约公元前50–40年。纽约大都会艺术博物馆。公有领域。", "字体：Libre Caslon Display、EB Garamond、Outfit。", "Laura-Rachel Dubos di Fiorini 肖像"]
   };
   /* Contact : la page de la revue, et non celle de Laura-Rachel (« il ne faut pas que ce soit ma pub », 23 décembre 2026) : ni son adresse personnelle, ni son LinkedIn, ni rien sur elle.
-     À qui écrire, et pour quoi ; chaque intitulé ouvre un courriel dont il est l'objet. Textes proposés par Claude, à valider par elle. */
-  var CT = {
-    fr: [["Rédaction", "Réagir à un essai, signaler une erreur, suggérer une source."], ["Presse et médias", "Citer ou reproduire un essai, demander un entretien."], ["Maisons et musées", "Adresser un communiqué, un dossier de presse, une invitation."]],
-    en: [["Editorial", "Respond to an essay, report an error, suggest a source."], ["Press and media", "Quote or reproduce an essay, request an interview."], ["Maisons and museums", "Send a press release, a press kit, an invitation."]],
-    it: [["Redazione", "Commentare un saggio, segnalare un errore, suggerire una fonte."], ["Stampa e media", "Citare o riprodurre un saggio, chiedere un’intervista."], ["Maison e musei", "Inviare un comunicato, una cartella stampa, un invito."]],
-    zh: [["编辑部", "回应文章、指出错误、提供资料来源。"], ["媒体", "引用或转载文章、预约采访。"], ["世家与博物馆", "寄送新闻稿、媒体资料与邀请函。"]]
+     Deux adresses, comme dans une rédaction : editorial@ et press@, son choix du même jour, les mêmes dans les quatre langues. L'intitulé, l'adresse, à quoi elle sert. */
+  var DOM = 'adornment.art', CT = {
+    fr: [["Rédaction", "editorial", "Réagir à un essai, suggérer une source, adresser un communiqué ou une invitation."], ["Presse et médias", "press", "Citer ou reproduire un essai, demander un entretien."]],
+    en: [["Editorial", "editorial", "Respond to an essay, suggest a source, send a press release or an invitation."], ["Press and media", "press", "Quote or reproduce an essay, request an interview."]],
+    it: [["Redazione", "editorial", "Commentare un saggio, suggerire una fonte, inviare un comunicato o un invito."], ["Stampa e media", "press", "Citare o riprodurre un saggio, chiedere un’intervista."]],
+    zh: [["编辑部", "editorial", "回应文章、提供资料来源、寄送新闻稿或邀请函。"], ["媒体", "press", "引用或转载文章、预约采访。"]]
   };
-  /* deux adresses au lieu d'une : la rédaction reçoit aussi les communiqués */
-  var CD = {
-    fr: "Réagir à un essai, suggérer une source, adresser un communiqué ou une invitation.",
-    en: "Respond to an essay, suggest a source, send a press release or an invitation.",
-    it: "Commentare un saggio, suggerire una fonte, inviare un comunicato o un invito.",
-    zh: "回应文章、提供资料来源、寄送新闻稿或邀请函。"
-  };
-  /* L'adresse, à l'essai tant qu'elle n'a pas choisi : ?ct=1 contact@ (sa proposition), ?ct=2 editorial@ et press@, ?ct=3 theartof@ (l'adresse se lit comme le titre). Aucune n'existe encore : ne rien publier avant qu'elle reçoive. */
-  var ADR = { 1: ['contact'], 2: ['editorial', 'press'], 3: ['theartof'] }[(/[?&]ct=([123])/.exec(location.search) || [0, 1])[1]], DOM = 'adornment.art';
   var VILLE = { fr: ', Paris', en: ', Paris', it: ', Parigi', zh: '，巴黎' };
   var H = document.documentElement, M = document.querySelector('main'), F = document.querySelector('footer.f'), l = '';
   var CALME = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
   try { l = localStorage.getItem('taoa-lang') || ''; } catch (e) {}
   if (!TX[l]) { l = (navigator.language || 'en').slice(0, 2).toLowerCase(); if (!TX[l]) l = 'en'; }
   function grand(s, id, h) { var n = 0; return '<' + h + ' class="g" id="' + id + '" aria-label="' + s + '">' + Array.from(s.toLocaleUpperCase()).map(function (c) { return c === ' ' ? '<i class="sp"></i>' : '<i style="--i:' + (n++) + '">' + c + '</i>'; }).join('') + '</' + h + '>'; }
-  function contact() {
-    var c = CT[l] || CT.en, m = function (n, o, k) { return '<a' + (k ? ' class="m"' : '') + ' href="mailto:' + n + '@' + DOM + (o ? '?subject=' + encodeURIComponent(o + ' · The Art of Adornment') : '') + '">' + (k ? n + '<wbr>@' + DOM : o) + '</a>'; };
-    if (ADR[1]) return '<div class="de">' + ADR.map(function (n, i) { return '<div><p class="et">' + c[i][0] + '</p>' + m(n, '', 1) + '<p>' + (i ? c[i][1] : CD[l]) + '</p></div>'; }).join('') + '</div>';
-    return m(ADR[0], '', 1) + '<div class="ou">' + c.map(function (e) { return '<div><p class="et">' + m(ADR[0], e[0]) + '</p><p>' + e[1] + '</p></div>'; }).join('') + '</div>';
-  }
+  function contact() { return CT[l].map(function (c) { return '<div><p class="et">' + c[0] + '</p><a class="m" href="mailto:' + c[1] + '@' + DOM + '">' + c[1] + '<wbr>@' + DOM + '</a><p>' + c[2] + '</p></div>'; }).join(''); }
   function page() {
     var t = TX[l], u = t.ui, x = FX[l];
     H.lang = l === 'zh' ? 'zh-Hans' : l; document.title = u[PG ? 1 : 0] + ' · The Art of Adornment';
