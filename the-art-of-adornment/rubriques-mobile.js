@@ -26,7 +26,7 @@
       ca.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
       ca.addEventListener('touchend', function (e) { if (x0 == null) return; var t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null; if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return; touche = 1; choisir(rk, (+rk.dataset.act + (dx < 0 ? 1 : es.length - 1)) % es.length); }, { passive: true });
       if (window.IntersectionObserver) new IntersectionObserver(function (l) { var v = l[l.length - 1].isIntersecting; if (v && !vu) der = Date.now(); vu = v; }, { threshold: .6 }).observe(ca);
-      if (!calme) { var tm = setInterval(function () { if (!document.contains(rk) || touche) return clearInterval(tm); if (vu && petit.matches && !document.hidden && Date.now() - der > 4200) { der = Date.now(); choisir(rk, (+rk.dataset.act + 1) % es.length); } }, 300); }
+      if (!calme) { var tm = setInterval(function () { if (!document.contains(rk) || touche) return clearInterval(tm); if (vu && petit.matches && !document.hidden && Date.now() - der > 2200) { der = Date.now(); choisir(rk, (+rk.dataset.act + 1) % es.length); } }, 100); }
     }
   }
   var f = 0; function tout() { f = 0; $('.n-rk', host).forEach(poser); }
