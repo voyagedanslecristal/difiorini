@@ -380,14 +380,14 @@
     'float lettres(vec2 q,float k){vec2 m=(q-LE.xy)/(LE.zw-LE.xy);if(m.x<0.||m.x>1.||m.y<0.||m.y>1.)return 0.;return mix(texture(TM,m).r,texture(TB,m).r,k);}\n' +
     'void main(){vec2 s=vec2(gl_FragCoord.x,CS.y-gl_FragCoord.y)/D;float gr=(hd(gl_FragCoord.xy)+hd(gl_FragCoord.xy+vec2(517.,131.))-1.)/255.;\n' +
     'if(s.y<HS){o=vec4(texelFetch(TS,ivec2(gl_FragCoord.x,gl_FragCoord.y-(CS.y-HS*D)),0).rgb,1.);return;}\n' +
-    'float yb=s.y-HS+.5,xf=(s.x-W*.5)/F,fp=F*.5*(1.+xf*xf),az=2.*atan(xf);vec3 v=normalize(vec3(sin(az),-yb/fp,cos(az)));vec2 P=v.xz/max(-v.y,1e-4),e=vec2(1./yb,fp/(yb*yb));\n' +
+    'float yb=s.y-HS+.5,pf=smoothstep(150.,290.,yb);if(pf>=1.){o=vec4(FO+gr,1.);return;}float xf=(s.x-W*.5)/F,fp=F*.5*(1.+xf*xf),az=2.*atan(xf);vec3 v=normalize(vec3(sin(az),-yb/fp,cos(az)));vec2 P=v.xz/max(-v.y,1e-4),e=vec2(1./yb,fp/(yb*yb));\n' +
     'float ru;vec2 g=pente(P,e,ru);float sg=ru*RG+.002;vec3 c=vec3(0.);float st=0.;for(int i=0;i<5;i++){float z=(float(i)-2.)*.75,w=exp(-z*z*.5);c+=ciel(ec(vers(v,g+vec2(0.,z*sg))))*w;st+=w;}c/=st;\n' +
     'c=mix(c,EN,OP*lettres(ec(vers(v,g)),KF*smoothstep(.15,.95,ru/.0597)));\n' +
     'float ct=clamp(-v.y,0.,1.),fr=.02+.98*pow(1.-ct,3.4);\n' +
     /* le chemin de lumière du Soleil ou de la Lune : la part des facettes qui le renvoient vers nous */
     'vec3 li=vec3(0.);for(int k=0;k<2;k++){vec4 A=k==0?SO:LU;vec3 L=k==0?SD:LD;if(A.z<=0.)continue;vec3 h=normalize(L-v);vec2 n=-h.xz/max(h.y,.05)-g*1.0;float sx=.030+ru*.8,sz=.055+ru*1.1,pr=exp(-n.x*n.x/(2.*sx*sx)-n.y*n.y/(2.*sz*sz));vec3 b=vn(P*vec2(9.,15.)+vec2(T*.4,-T*1.3));vec3 b2=vn(P*vec2(23.,31.)-vec2(T*.5,T*1.9));float sc=smoothstep(.55,.95,b.x*.6+b2.x*.55);sc=mix(sc,.35,smoothstep(1.,6.,P.y*.35));li+=(k==0?SC*vec3(1.,.94,.80):vec3(.86,.90,1.)*.8)*A.w*pr*(.10+1.5*sc);}\n' +
     /* la lumière passe sous la devise sans la troubler */
-    'vec2 dv=max(DV.xy-s,s-DV.zw);li*=mix(.22,1.,smoothstep(0.,30.,length(max(dv,0.))));c=mix(FO,c,clamp(fr*1.25,0.,1.))+li*(.35+.65*fr);o=vec4(c+gr,1.);}';
+    'vec2 dv=max(DV.xy-s,s-DV.zw);li*=mix(.22,1.,smoothstep(0.,30.,length(max(dv,0.))));c=mix(FO,c,clamp(fr*1.25,0.,1.)*(1.-pf))+li*(.35+.65*fr)*(1.-smoothstep(85.,190.,yb));o=vec4(c+gr,1.);}';
   var RUG = +(/[?&]rg=([\d.]+)/.exec(location.search) || [0, .14])[1], LM = [0, 0, 0, 0];
   function toile(w, h) {
     if (!PG.st) { PG.st = gl.createTexture(); PG.sf = gl.createFramebuffer(); PG.tm = gl.createTexture(); PG.tb = gl.createTexture(); PG.w = prog(VQ, FW, ['a']); }
@@ -456,7 +456,7 @@
   function mesurer() {
     var b = P.getBoundingClientRect(), w = Math.round(b.width), h = Math.round(b.height), k = w + 'x' + h + P.lang + tic; if (k === TK) return; TK = k;
     W = w; H = HS = h; EAU = PM === 1 && MB.matches;
-    if (EAU) { var le = q('.pp-w', P).getBoundingClientRect(); HS = Math.round(le.top - b.top + le.height * .981); LET = [le.left - b.left, le.top - b.top, le.right - b.left, le.top - b.top + le.height]; var dv = cadre(q('.pp-ta,.pp-tag', P)); DEV = [dv.left - b.left, dv.top - b.top, dv.right - b.left, dv.bottom - b.top]; }
+    if (EAU) { var le = q('.pp-w', P).getBoundingClientRect(); HS = Math.round(le.top - b.top + le.height * .981); LET = [le.left - b.left, le.top - b.top, le.right - b.left, le.top - b.top + le.height]; var dv = cadre(q('.pp-ta,.pp-tag', P)); DEV = [dv.left - b.left, dv.top - b.top, dv.right - b.left, dv.bottom - b.top]; P.style.setProperty('--hz', HS + 'px'); }
     DM = null; if (PM === 3 && MB.matches) { var ca = q('.pp-cad', P).getBoundingClientRect(); DM = [ca.left - b.left + ca.width / 2, ca.top - b.top + ca.height / 2, ca.width / 2 * .945]; }
     PO = PM === 2 && MB.matches ? [W / 2, H - 262, 640] : null;
     F = Math.min(2 * Math.max(W / 4, HS / 2.3), W * 1.45); /* sur un écran étroit, le champ s'élargit : on voit des figures entières */ HZ = EAU ? HS : H - 9;

@@ -94,6 +94,7 @@ html.pp-on.nv-une #host .nv-pied,html.pp-on.nv-une #host .pv-ft,html.pp-on.nv-un
 @media (max-width:760px){
   /* pm=1, « La ligne d'horizon » : THE ART of dans le ciel, ADORNMENT dressé à contre-jour sur l'horizon, le sommaire dans l'eau */
   .pm1 .pp-in{padding:0 22px 30px}.pm1 .pp-in::before{flex:0 0 38px}
+  .pm1 .pp.pp-sans .pp-in{padding-bottom:30px}.pm1 .pp.pp-sans{min-height:0}
   .pm1 .pp-lo{display:contents}
   .pm1 .pp-ci{order:0;margin:0;font-size:14.5px;max-width:320px}
   .pm1 .pp .pp-ms{order:1;width:60%;margin:26px auto 0}
@@ -101,6 +102,10 @@ html.pp-on.nv-une #host .nv-pied,html.pp-on.nv-une #host .pv-ft,html.pp-on.nv-un
   .pm1 .pp-ta,.pm1 .pp-tag{order:3;margin-top:88px}
   .pm1 .pp-ba{order:4;margin-top:34px;gap:19px}.pm1 .pp-li{order:5;margin-top:32px;gap:20px}.pm1 .pp-cr{order:6;margin-top:20px}
   .pm1 .pp-t{order:9;position:static;width:100%;margin-top:28px}
+  /* le fond peint, le temps que le ciel dessiné se charge ou sans WebGL : le ciel jusqu'à l'horizon (--hz, mesuré par pied.js), puis l'eau */
+  .pm1 .pp .pp-sc{background:linear-gradient(#03050F,#070C24 42%,#101A45 66%,#2C2360 80%,#8A4A62 90%,#E38B58 95%,#FBDDA6) 0 0/100% var(--hz,540px) no-repeat,linear-gradient(#E9A468,#8A4A62 26px,#2C2360 62px,#0B1030 120px,#050812 190px) 0 var(--hz,540px)/100% 100% no-repeat,#050812}
+  .pm1 .pp.pp-crep .pp-sc{background:linear-gradient(#0F1A45,#22306E 46%,#3A3A78 68%,#8A4A62 84%,#E38B58 93%,#FBDDA6) 0 0/100% var(--hz,540px) no-repeat,linear-gradient(#E9A468,#8A4A62 30px,#3A2A60 70px,#0E1438 130px,#070B1C 200px) 0 var(--hz,540px)/100% 100% no-repeat,#070B1C}
+  .pm1 .pp.pp-jour .pp-sc{background:linear-gradient(#162038,#1F2B4A 40%,#35435F 70%,#6C778B 88%,#D9CDB2) 0 0/100% var(--hz,540px) no-repeat,linear-gradient(#C9BFA8,#7F8797 30px,#3A4560 80px,#1A2442 150px,#131C34 220px) 0 var(--hz,540px)/100% 100% no-repeat,#131C34}
   /* pm=3, « Le cadran » : tout le ciel de Paris dans un cadran, comme une montre céleste ; le titre y est posé comme une signature */
   .pm3 .pp-in{padding:0 22px 30px}.pm3 .pp-in::before{flex:0 0 38px}
   .pm3 .pp-cad{order:1;width:calc(100vw - 40px);max-width:440px;aspect-ratio:1;margin:34px -10px 0;position:relative}
