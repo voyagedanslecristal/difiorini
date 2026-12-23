@@ -399,3 +399,21 @@ html.v21-fy3 #host .tg > .mp-era.v19 .ew{height:146px}
 /* 23 décembre : l'étiquette du lieu garde sa largeur au bord de la frise (elle était coupée pendant le voyage) */
 .v21-lb{width:max-content}
 .v21-lb b,.v21-lb em{white-space:nowrap}
+
+/* ═══ 23 décembre, 10 h 35 (Laura-Rachel) : « le nom de la ville et l'année apparaissent bizarrement, comme perdus ». Le nom et la date se tiennent juste sous la poussière d'étoiles, dans l'axe de l'étoile,
+   reliés à elle par un fil ; les années passent dessous ; ils apparaissent d'un fondu au lieu de glisser. Le cadre bleu au clic sur une époque disparaît. ═══ */
+.v21-lb{transition:opacity .3s!important}
+.v21-lb.v21-in b,.v21-lb.v21-in em{animation:v21in .55s cubic-bezier(.2,.7,.2,1) both}
+.v21-lb.v21-in em{animation-delay:.08s}
+@keyframes v21in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+#host .tg > .mp-era.v19 .en{outline:none!important}
+#host .tg > .mp-era.v19 .en:focus-visible .nm{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+@media (min-width:760px){
+html.v21-fy1 .v21-lb{top:80px;gap:7px}
+html.v21-fy1 .v21-lb::before{content:'';display:block!important;position:absolute;left:calc(50% + var(--dx,0px));top:auto;bottom:calc(100% + 5px);width:1px;height:calc(38px - var(--sy,0px));min-height:0;background:linear-gradient(rgba(38,34,30,0),rgba(38,34,30,.45));translate:none}
+html.v21-fy1 #host .tg > .mp-era.v19 .yr{margin-top:134px!important}
+html.v21-fy1 #host .tg > .mp-era.v19 .ew{height:206px}
+html.v21-fy1 #host .tg > .mp-era.v19 .en::before{height:48px}
+}
+
+.v21-lb{translate:none!important}
