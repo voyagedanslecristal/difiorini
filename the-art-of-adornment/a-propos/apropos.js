@@ -18,10 +18,10 @@
   };
   /* la fin de page : la revue et ses ouvrages, le crédit de l'intaille (page Contact), les caractères ; puis le texte de remplacement du portrait */
   var FX = {
-    fr: ["La revue", "Encyclopédie", "Lexique des pierres", "Portrait d’homme, intaille sur améthyste. Rome, vers 50-40 av. J.-C. The Metropolitan Museum of Art, New York. Domaine public.", "Caractères : Libre Caslon Display, EB Garamond, Outfit.", "Portrait de Laura-Rachel Dubos di Fiorini"],
-    en: ["The review", "Encyclopaedia", "Lexicon of stones", "Portrait of a man, amethyst intaglio. Roman, ca. 50–40 BCE. The Metropolitan Museum of Art, New York. Public domain.", "Typefaces: Libre Caslon Display, EB Garamond, Outfit.", "Portrait of Laura-Rachel Dubos di Fiorini"],
-    it: ["La rivista", "Enciclopedia", "Lessico delle pietre", "Ritratto d’uomo, intaglio su ametista. Roma, 50-40 a.C. circa. The Metropolitan Museum of Art, New York. Pubblico dominio.", "Caratteri: Libre Caslon Display, EB Garamond, Outfit.", "Ritratto di Laura-Rachel Dubos di Fiorini"],
-    zh: ["关于本刊", "百科", "宝石词汇", "男子肖像，紫水晶凹雕。罗马，约公元前50–40年。纽约大都会艺术博物馆。公有领域。", "字体：Libre Caslon Display、EB Garamond、Outfit。", "Laura-Rachel Dubos di Fiorini 肖像"]
+    fr: ["À la une", "Encyclopédie", "Lexique des pierres", "Portrait d’homme, intaille sur améthyste. Rome, vers 50-40 av. J.-C. The Metropolitan Museum of Art, New York. Domaine public.", "Caractères : Libre Caslon Display, EB Garamond, Outfit.", "Portrait de Laura-Rachel Dubos di Fiorini"],
+    en: ["Front page", "Encyclopaedia", "Lexicon of stones", "Portrait of a man, amethyst intaglio. Roman, ca. 50–40 BCE. The Metropolitan Museum of Art, New York. Public domain.", "Typefaces: Libre Caslon Display, EB Garamond, Outfit.", "Portrait of Laura-Rachel Dubos di Fiorini"],
+    it: ["Prima pagina", "Enciclopedia", "Lessico delle pietre", "Ritratto d’uomo, intaglio su ametista. Roma, 50-40 a.C. circa. The Metropolitan Museum of Art, New York. Pubblico dominio.", "Caratteri: Libre Caslon Display, EB Garamond, Outfit.", "Ritratto di Laura-Rachel Dubos di Fiorini"],
+    zh: ["头版", "百科", "宝石词汇", "男子肖像，紫水晶凹雕。罗马，约公元前50–40年。纽约大都会艺术博物馆。公有领域。", "字体：Libre Caslon Display、EB Garamond、Outfit。", "Laura-Rachel Dubos di Fiorini 肖像"]
   };
   /* Contact : la page de la revue, et non celle de Laura-Rachel (« il ne faut pas que ce soit ma pub », 23 décembre 2026) : ni son adresse personnelle, ni son LinkedIn, ni rien sur elle.
      Deux adresses, comme dans une rédaction : editorial@ et press@, son choix du même jour, les mêmes dans les quatre langues. L'intitulé, l'adresse, à quoi elle sert. */

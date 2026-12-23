@@ -92,8 +92,11 @@
     var l = lg(), tx = ft.textContent, k = l + tx; if (P && k === sig) { P.hidden = false; marque(true); return; }
     /* la langue vient de changer, mais la page n'a pas encore récrit son propre pied : on l'attend un instant, pour ne jamais mêler deux langues */
     if (P && l !== lv && tx === tv && (ta = ta || Date.now()) > Date.now() - 2500) { setTimeout(veille, 200); return; }
+    /* les liens du pied d'origine : les rubriques, puis À propos, Tous les essais et Contact (sous le nom de la publication), puis les langues.
+       Tant qu'essai.js ne les a pas écrits, on attend : l'observateur du bas rappelle */
+    var cap = $('.pv-cap', ft), cols = [cap[0], null, cap[cap.length - 1]].map(function (c) { return c ? $('a', c.nextElementSibling) : $('.pv-suite a', ft); }); if (cols[1].length < 3) return;
     ta = 0; lv = l; tv = tx; sig = k;
-    var tous = $('a', ft), cols = $('.pv-cap', ft).map(function (c) { return $('a', c.nextElementSibling); }), sv = MOTS[l].s, base = (window.TAOA_BASE || '') + '/lexique/';
+    var tous = $('a', ft), sv = MOTS[l].s, base = (window.TAOA_BASE || '') + '/lexique/';
     /* « À propos » et « Contact » ont chacun leur page, a-propos/ et contact/ : l'adresse est écrite ici même, pour que ces deux liens ne dépendent pas du moment où apropos.js récrit les ancres */
     function un(a, i) { var rv = window.TAOA_BASE || '', n = a === cols[1][0] ? rv + '/a-propos/' : a === cols[1][2] ? rv + '/contact/' : ''; return '<a href="' + (n || esc(a.getAttribute('href') || '#')) + '"' + (n ? '' : ' data-i="' + tous.indexOf(a) + '"') + '>' + esc(a.textContent) + '</a>'; }
     var tag = (q('.pv-ft .pv-dim', host) || { textContent: '' }).textContent.replace(/[{}]/g, '').trim(), bl = $('.pv-bl span', host).map(function (x) { return x.textContent; }), cr = (q('.cr', host) || { textContent: '' }).textContent;
