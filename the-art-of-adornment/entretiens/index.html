@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Orfèvres en la matière · The Art of Adornment</title>
-<meta name="description" content="Entretiens filmés, bientôt : les acteurs et les penseurs du marché du luxe s’expriment devant la caméra.">
+<title>Les regardeurs · The Art of Adornment</title>
+<meta name="description" content="Entretiens filmés, bientôt : les acteurs et les penseurs du marché du luxe prennent la parole, devant la caméra.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#EFE5D3">
 <style>
-/* The Art of Adornment · la page d'attente des entretiens filmés (23 décembre 2026) : la notice de la carte de la une, à la mesure d'une page.
+/* The Art of Adornment · la page d'attente des entretiens filmés (23 décembre 2026) : la carte de la une (entretiens.css), à la mesure d'une page.
    Rien d'annoncé tant que rien n'est tourné : ni nom d'invité, ni date. */
 @font-face{font-family:'Outfit';font-weight:400;font-display:swap;src:url(../outfit-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'EB Garamond';font-style:normal;font-weight:400;font-display:swap;src:url(../eb-garamond-latin-400-normal.woff2) format('woff2')}
@@ -21,52 +21,61 @@ header{display:flex;justify-content:space-between;align-items:center;gap:20px;pa
 .rv{font:400 20px/1 'Libre Caslon Display',serif;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
 .rv i{font-family:'EB Garamond',serif;letter-spacing:0;text-transform:none}
 .un{font:400 11px/1 Outfit,sans-serif;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap}
-main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:24px clamp(20px,9.5vw,136px) 12vh}
-.k{font:400 13px/1.4 Outfit,'Noto Sans SC',sans-serif;letter-spacing:.2em;text-transform:uppercase}
-.e{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-bottom:16px;border-bottom:1px solid #26221E}
-.bx{padding:8px 13px 7px;border:1px solid rgba(38,34,30,.55);border-radius:1px;font-size:12px;letter-spacing:.16em;white-space:nowrap}
-.g{display:grid;grid-template-columns:minmax(0,52fr) minmax(0,48fr)}
-.c1{display:flex;flex-direction:column;justify-content:space-between;gap:44px;padding:44px 48px 26px 0}
-h1{font:400 clamp(56px,6.7vw,112px)/1 'Libre Caslon Display','EB Garamond',serif;letter-spacing:-.012em;margin-left:-.02em}
-.p{max-width:21em;font:italic 400 clamp(20px,1.75vw,26px)/1.3 'EB Garamond','Noto Serif SC',serif;color:#62584E;text-wrap:balance}
-dl{display:grid;grid-auto-rows:minmax(min-content,1fr);border-left:1px solid rgba(38,34,30,.28)}
-dl div{display:grid;grid-template-columns:clamp(110px,11vw,160px) 1fr;align-items:baseline;align-content:center;padding:26px 0 23px 48px;border-bottom:1px solid rgba(38,34,30,.28)}dl div:last-child{border-bottom:0}dl div[hidden]{display:none}
-dt{font-size:12.5px;color:#62584E}dd{font:400 clamp(21px,1.8vw,27px)/1.3 'EB Garamond','Noto Serif SC',serif;text-wrap:balance}.b{color:#A12C1C}
-:lang(zh) .p{font-style:normal}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:24px clamp(20px,9.5vw,136px) 9vh}
+/* 1cqw : un centième de la colonne ; le mot en tient exactement la largeur */
+.f{container-type:inline-size;width:100%;max-width:1500px;margin:0 auto}
+.n{display:flow-root;height:.74em;font:400 calc(100cqw/6.303)/1 'Libre Caslon Display','EB Garamond',serif;letter-spacing:-.005em;white-space:nowrap;color:#D0BB96}.n span{display:block;margin-top:-.13em}
+.p{position:relative;display:grid;grid-template-columns:calc(var(--co)*1cqw) minmax(0,1fr);column-gap:6cqw;align-items:center;margin-top:calc(var(--re)*-1cqw)}
+.o img{display:block;width:calc(var(--lo)*1cqw);height:auto;margin-left:calc(var(--dx)*1cqw)}
+.x{max-width:41cqw;padding-top:calc(var(--re)*1cqw)}
+.k{font:400 max(11px,1cqw)/1.4 Outfit,'Noto Sans SC',sans-serif;letter-spacing:.16em;text-transform:uppercase}
+h1{margin-top:1.5cqw;font:400 max(34px,4.4cqw)/1.06 'Libre Caslon Display','EB Garamond',serif;letter-spacing:-.012em}
+.nom{margin-top:.7cqw;font:400 max(15px,1.35cqw)/1.4 'EB Garamond','Noto Serif SC',serif;color:#62584E}
+.s{margin-top:1.9cqw;font:italic 400 max(19px,2cqw)/1.34 'EB Garamond','Noto Serif SC',serif;text-wrap:balance}
+.b{margin-top:2.2cqw;color:#A12C1C}
+.c{margin-top:2.6cqw;padding-top:1cqw;border-top:1px solid rgba(38,34,30,.3);font:400 max(13px,1.18cqw)/1.4 'EB Garamond',serif;color:#4A443C}.c b{font-weight:400;color:#26221E}
+:lang(zh) .s{font-style:normal}
 @media (max-width:760px){
-  header{gap:14px;padding:18px 20px}.rv{font-size:15px}.un{font-size:10px;letter-spacing:.12em}:lang(it) .un{letter-spacing:.04em}:lang(it) .rv{letter-spacing:.08em}
-  main{justify-content:flex-start;padding:7vh 20px 48px}.k{font-size:11px;letter-spacing:.16em}.bx{padding:6px 10px 5px;font-size:10px}
-  .g{grid-template-columns:1fr}.c1{gap:26px;padding:26px 0 26px}h1{font-size:min(15.4vw,76px)}
-  dl{grid-auto-rows:auto;border-left:0;border-top:1px solid rgba(38,34,30,.28)}dl div{grid-template-columns:100px 1fr;padding:16px 0 14px}dt{font-size:10.5px}dd{font-size:19px}
+  header{gap:14px;padding:18px 20px}.rv{font-size:min(15px,3.75vw);letter-spacing:.1em}.un{font-size:min(10px,2.5vw);letter-spacing:.08em}:lang(it) .un{letter-spacing:.02em}:lang(it) .rv{letter-spacing:.06em}
+  main{justify-content:flex-start;padding:5vh 20px 48px}
+  .p{grid-template-columns:minmax(0,1fr);margin-top:calc(var(--rt)*-1cqw)}.o img{width:calc(var(--lt)*1cqw);margin-left:calc(var(--dt)*1cqw)}
+  .x{max-width:none;padding-top:26px}h1{margin-top:12px;font-size:42px}.nom{margin-top:6px}.s{margin-top:14px;font-size:21px}.b{margin-top:18px}.c{margin-top:24px;padding-top:11px;font-size:14px}
 }
 </style>
 </head>
 <body>
 <header><a class="rv" href="../">The Art <i>of</i> Adornment</a><a class="un" href="../" data-t="u">Retour à la une</a></header>
 <main>
-  <div class="e"><span class="k" data-t="k">Entretiens filmés</span><span class="k bx" data-t="n">Nouvelle série</span></div>
-  <div class="g">
-    <div class="c1"><h1 lang="fr">Orfèvres <br>en la matière</h1><p class="p" data-t="p">Les acteurs et les penseurs du marché du luxe s’expriment devant la caméra.</p></div>
-    <dl>
-      <div hidden id="nom"><dt class="k" data-t="r0"></dt><dd data-t="d0"></dd></div>
-      <div><dt class="k" data-t="r1">Sujet</dt><dd data-t="d1">Le marché du luxe</dd></div>
-      <div><dt class="k" data-t="r2">Invités</dt><dd data-t="d2">Ses acteurs et ses penseurs</dd></div>
-      <div><dt class="k" data-t="r3">Parution</dt><dd class="b" data-t="b">Bientôt</dd></div>
-    </dl>
+  <div class="f">
+    <div class="n" aria-hidden="true"><span>REGARDEURS</span></div>
+    <div class="p" style="--lo:47;--re:9.6;--dx:0;--co:47;--lt:92;--rt:10;--dt:4">
+      <div class="o"><img src="visiteurs.webp?v=3220" width="1400" height="1221" alt="Étienne de Lavallée-Poussin, Spectateurs devant une cascade, détail, eau-forte, Rome, 1764"></div>
+      <div class="x">
+        <p class="k" data-t="k">Entretiens filmés</p>
+        <h1 lang="fr">Les regardeurs</h1>
+        <p class="nom" hidden data-t="n"></p>
+        <p class="s" data-t="s">Les acteurs et les penseurs du marché du luxe prennent la parole, devant la caméra.</p>
+        <p class="k b" data-t="b">Bientôt</p>
+        <p class="c"><b>Étienne de Lavallée-Poussin</b><br><span>Spectateurs devant une cascade, détail, eau-forte, Rome, 1764</span></p>
+      </div>
+    </div>
   </div>
 </main>
 <script>
 (function () {
-  /* le titre reste en français dans toutes les langues : une ligne l'explique à qui ne le lit pas (d0) ; les autres textes sont ceux de la carte (entretiens.js) */
+  /* le titre reste en français dans toutes les langues : une ligne l'explique à qui ne le lit pas (n) ; les autres textes sont ceux de la carte (entretiens.js) */
   var T = {
-    en: { u: 'Back to the front page', k: 'Filmed interviews', n: 'New series', p: 'The players and the thinkers of the luxury market speak on camera.', r0: 'The name', d0: 'French for “masters of the subject”: an orfèvre is a goldsmith', r1: 'Subject', d1: 'The luxury market', r2: 'Guests', d2: 'Its players and its thinkers', r3: 'Release', b: 'Coming soon' },
-    it: { u: 'Torna alla prima pagina', k: 'Interviste filmate', n: 'Nuova serie', p: 'I protagonisti e i pensatori del mercato del lusso si raccontano davanti alla telecamera.', r0: 'Il nome', d0: 'In francese, «maestri della materia»: orfèvre è l’orafo', r1: 'Tema', d1: 'Il mercato del lusso', r2: 'Ospiti', d2: 'I suoi protagonisti e i suoi pensatori', r3: 'Uscita', b: 'Prossimamente' },
-    zh: { u: '返回首页', k: '影像访谈', n: '全新系列', p: '奢侈品市场的从业者与思想者，在镜头前畅谈。', r0: '名称', d0: '法语习语，意为“行家里手”；orfèvre 即金匠', r1: '主题', d1: '奢侈品市场', r2: '嘉宾', d2: '它的从业者与思想者', r3: '上线', b: '即将推出' }
-  }, l = '';
+    en: { u: 'Back to the front page', k: 'Filmed interviews', n: 'French for “those who look”', s: 'The players and the thinkers of the luxury market speak on camera.', b: 'Coming soon' },
+    it: { u: 'Torna alla prima pagina', k: 'Interviste filmate', n: 'In francese, «coloro che guardano»', s: 'I protagonisti e i pensatori del mercato del lusso si raccontano davanti alla telecamera.', b: 'Prossimamente' },
+    zh: { u: '返回首页', k: '影像访谈', n: '法语，意为“观看的人”', s: '奢⁠侈⁠品市场的从⁠业⁠者与思⁠想⁠者，在镜⁠头⁠前畅⁠谈。', b: '即将推出' }
+  }, C = [["Étienne de Lavallée-Poussin", "Spectateurs devant une cascade, détail, eau-forte, Rome, 1764"], ["Étienne de Lavallée-Poussin", "Group of People Looking at a Waterfall, detail, etching, Rome, 1764"]], l = '';
+  /* à l'essai : ?iv= choisit l'œuvre, comme sur la une */
+  var W = {"a": ["idoles.webp", 1554, 918, ["Idoles aux yeux", "albâtre, Tell Brak, Syrie, vers 3700-3500 av. J.-C."], ["Eye idols", "alabaster, Tell Brak, Syria, ca. 3700–3500 BCE"], "--lo:57.6;--re:5.2;--dx:-1.2;--co:54;--lt:105.6;--rt:6.4;--dt:-2.1"], "b": ["coupe.webp", 1595, 972, ["Coupe à yeux", "terre cuite à figures noires, Attique, vers 520 av. J.-C."], ["Eye-cup", "black-figure terracotta, Attica, ca. 520 BCE"], "--lo:56.4;--re:5;--dx:-1.3;--co:53;--lt:104;--rt:5.2;--dt:-2.3"], "c": ["visiteurs.webp", 1400, 1221, ["Étienne de Lavallée-Poussin", "Spectateurs devant une cascade, détail, eau-forte, Rome, 1764"], ["Étienne de Lavallée-Poussin", "Group of People Looking at a Waterfall, detail, etching, Rome, 1764"], "--lo:47;--re:9.6;--dx:0;--co:47;--lt:92;--rt:10;--dt:4"], "d": ["degas.webp", 1100, 1283, ["Edgar Degas", "Mary Cassatt au Louvre, la galerie étrusque, détail, eau-forte et aquatinte, 1879-1880"], ["Edgar Degas", "Mary Cassatt at the Louvre: The Etruscan Gallery, detail, etching and aquatint, 1879–80"], "--lo:39;--re:11.4;--dx:2.5;--co:47;--lt:74;--rt:12;--dt:13"]}, v = (location.search.match(/[?&]iv=([abcd])/) || [])[1], w = W[v]; if (w) { var im = document.querySelector('.o img'); im.width = w[1]; im.height = w[2]; im.src = w[0] + '?v=3220'; document.querySelector('.p').setAttribute('style', w[5]); C = [w[3], w[4]]; var c = document.querySelector('.c'); c.children[0].textContent = w[3][0]; c.children[2].textContent = w[3][1]; }
   try { l = localStorage.getItem('taoa-lang') || ''; } catch (e) {}
   if (!/^(en|fr|it|zh)$/.test(l)) { l = (navigator.language || 'en').slice(0, 2).toLowerCase(); if (!/^(fr|it|zh)$/.test(l)) l = 'en'; }
-  var t = T[l]; if (!t) return; document.documentElement.lang = l === 'zh' ? 'zh-Hans' : l; document.getElementById('nom').hidden = false;
+  var t = T[l]; if (!t) return; document.documentElement.lang = l === 'zh' ? 'zh-Hans' : l; document.querySelector('.nom').hidden = false;
   [].forEach.call(document.querySelectorAll('[data-t]'), function (e) { e.textContent = t[e.getAttribute('data-t')]; });
+  var c = document.querySelector('.c'); c.children[0].textContent = C[1][0]; c.children[2].textContent = C[1][1]; document.querySelector('.o img').alt = C[1].join(', ');
 })();
 </script>
 </body>
