@@ -49,6 +49,33 @@
     'jais': ['J', ['Un tronc d’araucaria tombe à l’eau et dérive en mer, il y a 180 millions d’années.', 'Gorgé d’eau, il coule et s’enfonce dans la vase.', 'Sous le poids des sédiments, le bois s’aplatit et se change en un charbon dense et noir.', 'C’est le jais, que la mer dégage des falaises, comme à Whitby, en Angleterre.']]
   };
 
+  /* ——— les mesures de chaque temps : [profondeur en km, température en °C, pression en kbar]. Ordres de grandeur, à relire. ——— */
+  var MES = {
+    A: [[150, 1200, 50], [170, 1250, 55], [40, 1100, 12], [0, 20, 0]], B: [[1, 40, .3], [20, 500, 6], [25, 650, 7], [0, 20, 0]], C: [[8, 400, 2.5], [5, 350, 1.5], [4, 320, 1.2], [0, 20, 0]],
+    D: [[10, 750, 3], [9, 650, 2.8], [8, 500, 2.5], [0, 20, 0]], E: [[0, 1100, 0], [.3, 60, .1], [.3, 80, .1], [0, 20, 0]], F: [[0, 25, 0], [.02, 25, 0], [.03, 30, 0], [0, 20, 0]],
+    G: [[.02, 26, null], [.02, 26, null], [.02, 26, null], [.02, 26, null]], H: [[.08, 15, null], [.08, 15, null], [.08, 15, null], [.08, 15, null]],
+    I: [[0, 20, null], [0, 20, null], [1, 40, .3], [0, 10, null]], J: [[0, 20, null], [.1, 10, null], [1.5, 60, .4], [0, 10, null]],
+    'peridot': [[60, 1200, 20], [60, 1200, 20], [20, 1150, 6], [0, 20, 0]], 'jade': [[5, 100, 1.5], [40, 350, 12], [45, 400, 14], [0, 20, 0]], 'zircon': [[15, 900, 5], [14, 850, 4.5], [12, 750, 4], [0, 20, 0]]
+  };
+  var Ma = 'des millions d’années', AUJ = 'aujourd’hui';
+  var DUR = {
+    A: ['il y a 1 à 3 milliards d’années', Ma, 'quelques heures', AUJ], B: ['dépôt des sédiments', Ma, Ma, AUJ], C: ['en profondeur', 'des milliers d’années', 'des milliers d’années', AUJ],
+    D: ['le magma monte', 'des milliers d’années', 'des milliers d’années', AUJ], E: ['la lave se fige', 'des millénaires', 'des millénaires', AUJ], F: ['saison des pluies', 'des millénaires', 'des millénaires', AUJ],
+    G: ['—', 'premier jour', '2 à 4 ans', '2 à 4 ans'], H: ['—', 'premières semaines', 'des décennies', 'des décennies'], I: ['il y a 40 millions d’années', 'quelques années', '40 millions d’années', AUJ], J: ['il y a 180 millions d’années', 'quelques mois', '180 millions d’années', AUJ],
+    'peridot': ['dans le manteau', Ma, 'quelques jours', AUJ]
+  };
+  var FORM = { 'diamant': 'C', 'peridot': '(Mg,Fe)₂SiO₄', 'rubis': 'Al₂O₃ · chrome', 'saphir': 'Al₂O₃ · fer, titane', 'spinelle': 'MgAl₂O₄', 'grenat': 'Fe₃Al₂(SiO₄)₃', 'escarboucle': 'Fe₃Al₂(SiO₄)₃', 'demantoide': 'Ca₃Fe₂(SiO₄)₃ · chrome', 'tanzanite': 'Ca₂Al₃(SiO₄)₃(OH) · vanadium', 'jade': 'NaAlSi₂O₆', 'lapis-lazuli': '(Na,Ca)₈(AlSiO₄)₆(S,SO₄,Cl)₂',
+    'emeraude': 'Be₃Al₂Si₆O₁₈ · chrome', 'cristal-de-roche': 'SiO₂', 'citrine': 'SiO₂ · fer', 'aigue-marine': 'Be₃Al₂Si₆O₁₈ · fer', 'tourmaline': 'borosilicate complexe', 'topaze': 'Al₂SiO₄(F,OH)₂', 'alexandrite': 'BeAl₂O₄ · chrome', 'pierre-de-lune': '(K,Na)AlSi₃O₈', 'zircon': 'ZrSiO₄',
+    'amethyste': 'SiO₂ · fer', 'agate': 'SiO₂', 'onyx': 'SiO₂', 'cornaline': 'SiO₂ · fer', 'opale': 'SiO₂ · nH₂O', 'turquoise': 'CuAl₆(PO₄)₄(OH)₈ · 4H₂O', 'malachite': 'Cu₂CO₃(OH)₂', 'perle': 'CaCO₃, aragonite', 'corail': 'CaCO₃, calcite', 'ambre': 'résine fossile', 'jais': 'bois fossile, lignite' };
+  /* la caméra : où regarder à chaque temps [x, y, grossissement] ; elle part de la vue d'ensemble */
+  var CAM = { A: [[290, 236, 2.1], [290, 240, 2.7], [290, 150, 1.45], [350, 84, 1.9]], B: [[280, 168, 1.6], [280, 150, 1], [282, 152, 2.1], [330, 100, 1.6]], C: [[284, 220, 1.5], [284, 180, 1.7], [284, 162, 2.8], [284, 140, 1.4]],
+    D: [[280, 230, 1.4], [280, 220, 1.5], [280, 184, 3], [280, 160, 1.3]], E: [[150, 90, 2.2], [280, 150, 1], [392, 170, 1.5], [392, 170, 1.5]], F: [[280, 70, 1.6], [280, 110, 1.6], [284, 180, 1.9], [284, 190, 2.4]],
+    G: [[280, 150, 1], [240, 170, 1.7], [280, 190, 3.2], [280, 190, 2.2]], H: [[200, 170, 1.5], [280, 230, 2.6], [280, 200, 1.9], [280, 190, 2.3]], I: [[130, 140, 1.6], [150, 220, 2], [220, 200, 1.6], [330, 170, 1.5]], J: [[250, 90, 1.6], [270, 200, 1.6], [290, 220, 2.2], [290, 235, 2.6]] };
+  var fr = function (v, n) { return v.toFixed(n || 0).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, ' '); };
+  var fProf = function (km) { return km == null ? '—' : km >= 10 ? fr(km) + ' km' : km >= 1 ? fr(Math.round(km * 2) / 2, Math.round(km * 2) % 2 ? 1 : 0) + ' km' : km <= .001 ? 'surface' : fr(Math.round(km * 200) * 5) + ' m'; };
+  var fTemp = function (c) { return c == null ? '—' : fr(c >= 100 ? Math.round(c / 10) * 10 : Math.round(c)) + ' °C'; };
+  var fPres = function (k) { return k == null ? '—' : k < .05 ? '1 bar' : k < 10 ? fr(Math.round(k * 10) / 10, Math.round(k * 10) % 10 ? 1 : 0) + ' kbar' : fr(k) + ' kbar'; };
+
   /* ——— le dessin ——— */
   function onde(y0, amp, k, ph, x0, x1) { var d = '', x; x0 = x0 == null ? 20 : x0; x1 = x1 == null ? 540 : x1; for (x = x0; x <= x1; x += 13) d += (d ? 'L' : 'M') + x + ' ' + (y0 + amp * Math.sin((x - 20) / 520 * Math.PI * k + (ph || 0))).toFixed(1); return d; }
   function fleche(x0, y0, x1, y1) { var a = Math.atan2(y1 - y0, x1 - x0), c = Math.cos, s = Math.sin, r = 6; return 'M' + x0 + ' ' + y0 + 'L' + x1 + ' ' + y1 + 'M' + (x1 - r * c(a - .45)).toFixed(1) + ' ' + (y1 - r * s(a - .45)).toFixed(1) + 'L' + x1 + ' ' + y1 + 'L' + (x1 - r * c(a + .45)).toFixed(1) + ' ' + (y1 - r * s(a + .45)).toFixed(1); }
@@ -70,7 +97,7 @@
     var Bd = function (f1, f2, pat, a, b, o, couvre) { var fn = function (t) { return samp(f1, t) + samp(f2, t, true, f1) + 'Z'; }; if (couvre) E.push({ k: 'w', fn: fn, a: a == null ? -1 : a, b: b || 0, c: 'pa', o: o }); E.push({ k: 'w', fn: fn, a: a == null ? -1 : a, b: b || 0, c: 'bd', pat: pat, o: o }); };
     var Fp = function (d, pat, a, b, o, couvre) { if (couvre) E.push({ k: 'f', d: d, a: a, b: b, c: 'pa', o: o }); if (pat) E.push({ k: 'f', d: d, a: a, b: b, c: 'bd', pat: pat, o: o }); };
     var halo = function (x, y, r, a, b, o, mv) { E.push({ k: 'f', r: [x, y, r], a: a, b: b, c: 'ha', pat: 'G', o: o, mv: mv }); };
-    var coupe = function () { X(534, 44, 'coupe · échelle non respectée', -1, 0, null, 'e'); };
+    var coupe = function () {};
     var sol = function () { S = ond; Lf(S, 'sf'); X(26, 44, 'surface', -1, 0); };
     var vallee = function (y1, a, b, x0) { x0 = x0 || 280; S = function (x, t) { var u = (x - x0) / 95; return ond(x) + (y1 - 52) * ease((t - a) / (b - a)) * Math.exp(-u * u); }; Lf(S, 'sf'); X(26, 44, 'surface', -1, 0); };
 
@@ -188,31 +215,53 @@
     var E = scene(rc[0], s, rc[2]), svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Coupe animée : ' + T[rc[0]].toLowerCase() });
     box.style.setProperty('--fo-c', box.dataset.c || '#888');
     var nv = document.querySelector('.sl-v'), nom = nv ? nv.textContent : '';
-    box.innerHTML = '<p class="fo-t"><b class="fo-n"></b><span>' + T[rc[0]] + '</span><button type="button" class="fo-g" aria-expanded="false"><i>Voir en grand</i><i>Fermer</i></button></p><div class="fo-v"></div><ol class="fo-ol">' + rc[1].map(function (t, i) { return '<li><button type="button" data-k="' + i + '"><span>' + (i + 1) + '</span>' + t + '</button></li>'; }).join('') + '</ol><button type="button" class="fo-r">Rejouer</button>';
+    box.innerHTML = '<p class="fo-t"><b class="fo-n"></b><span>' + T[rc[0]] + '</span><button type="button" class="fo-g" aria-expanded="false"><i>Ouvrir la planche</i><i>Fermer</i></button></p><div class="fo-v"></div><aside class="fo-p"><dl class="fo-m"><div><dt>Profondeur</dt><dd></dd></div><div><dt>Température</dt><dd></dd></div><div><dt>Pression</dt><dd></dd></div><div class="fo-du"><dt>Temps</dt><dd></dd></div></dl><figure class="fo-pt"></figure><p class="fo-f"><span>Composition</span><b></b></p><p class="fo-no">Ordres de grandeur · coupe, échelle non respectée</p></aside><ol class="fo-ol">' + rc[1].map(function (t, i) { return '<li><button type="button" data-k="' + i + '"><span>' + (i + 1) + '</span>' + t + '</button></li>'; }).join('') + '</ol><button type="button" class="fo-r">Rejouer</button>';
     box.querySelector('.fo-n').textContent = nom;
     box.querySelector('.fo-v').appendChild(svg); motifs(); var uid = 'fo-g' + (++UID);
     el('defs', {}, svg).innerHTML = '<radialGradient id="' + uid + '"><stop offset="0" style="stop-color:var(--fo-c);stop-opacity:.42"/><stop offset="1" style="stop-color:var(--fo-c);stop-opacity:0"/></radialGradient>';
     E.forEach(function (e) {
-      if (e.k === 'c') { e.n = el('g', { 'class': 'cr' }, svg); var r = e.r; el('path', { d: 'M0 ' + (-r) + 'L' + .55 * r + ' ' + (-.45 * r) + 'V' + .45 * r + 'L0 ' + r + 'L' + (-.55 * r) + ' ' + .45 * r + 'V' + (-.45 * r) + 'Z' }, e.n); el('path', { d: 'M0 ' + (-r) + 'L' + .55 * r + ' ' + (-.45 * r) + 'V' + .45 * r + 'L0 ' + r + 'Z', 'class': 'om' }, e.n); el('path', { d: 'M0 ' + (-r) + 'V' + r, 'class': 'ar' }, e.n); }
+      if (e.k === 'c') { e.n = el('g', { 'class': 'cr' }, svg); var r = e.r; el('path', { d: 'M0 ' + (-r) + 'L' + .55 * r + ' ' + (-.45 * r) + 'V' + .45 * r + 'L0 ' + r + 'L' + (-.55 * r) + ' ' + .45 * r + 'V' + (-.45 * r) + 'Z' }, e.n); el('path', { d: 'M0 ' + (-r) + 'L' + .55 * r + ' ' + (-.45 * r) + 'V' + .45 * r + 'L0 ' + r + 'L' + .2 * r + ' ' + .45 * r + 'V' + (-.45 * r) + 'Z', 'class': 'om' }, e.n); el('path', { d: 'M0 ' + (-r) + 'L' + (-.55 * r) + ' ' + (-.45 * r) + 'V' + .45 * r + 'L0 ' + r + 'L' + (-.2 * r) + ' ' + .45 * r + 'V' + (-.45 * r) + 'Z', 'class': 'lu' }, e.n); el('path', { d: 'M0 ' + (-r) + 'L' + (-.2 * r) + ' ' + (-.45 * r) + 'V' + .45 * r + 'L0 ' + r + 'M0 ' + (-r) + 'L' + .2 * r + ' ' + (-.45 * r) + 'V' + .45 * r + 'L0 ' + r + 'M' + (-.55 * r) + ' ' + (-.45 * r) + 'H' + .55 * r + 'M' + (-.55 * r) + ' ' + .45 * r + 'H' + .55 * r, 'class': 'ar' }, e.n); }
       else if (e.t) { e.n = el('text', { x: e.t[0], y: e.t[1], 'class': e.c, 'text-anchor': e.t[3] === 'm' ? 'middle' : e.t[3] === 'e' ? 'end' : 'start' }, svg); e.n.textContent = e.t[2]; }
       else if (e.r) e.n = el('circle', { cx: e.r[0], cy: e.r[1], r: e.r[2], 'class': e.c }, svg);
       else { e.n = el('path', { 'class': (e.k === 'fl' ? 'fl ' : '') + e.c }, svg); if (e.d) e.n.setAttribute('d', e.d); if (e.k === 'l') { e.n.setAttribute('pathLength', 1); e.n.setAttribute('stroke-dasharray', 1); } }
       if (e.pat) e.n.style.fill = 'url(#' + (e.pat === 'G' ? uid : 'fo-' + e.pat) + ')';
     });
     var lis = [].slice.call(box.querySelectorAll('.fo-ol li')), st = { T: 0, on: false, pk: -1 };
+    /* les instruments : mesures du temps en cours, chemin profondeur–température, composition */
+    var ms = MES[s] || MES[rc[0]], du = DUR[s] || DUR[rc[0]], cam = CAM[rc[0]], dd = box.querySelectorAll('.fo-m dd'), vivant = 'GHIJ'.indexOf(rc[0]) >= 0;
+    box.querySelector('.fo-f b').textContent = FORM[s] || ''; if (vivant) box.classList.add('fo-vi');
+    var tM = 0, dM = 0; ms.forEach(function (m) { tM = Math.max(tM, m[1]); dM = Math.max(dM, m[0]); });
+    var beau = function (v) { var p = Math.pow(10, Math.floor(Math.log10(v))), q = v / p; return (q <= 1 ? 1 : q <= 2 ? 2 : q <= 4 ? 4 : q <= 5 ? 5 : 10) * p; }; tM = beau(tM * 1.08); dM = beau(Math.max(dM, .01) * 1.1);
+    var px = function (c) { return 46 + c / tM * 196; }, py = function (d) { return 16 + d / dM * 128; };
+    var g = el('svg', { viewBox: '0 0 260 178', role: 'img', 'aria-label': 'Chemin de la pierre : profondeur et température à chaque temps' }), pt = box.querySelector('.fo-pt'); pt.appendChild(g); pt.insertAdjacentHTML('beforeend', '<figcaption>Chemin de la pierre · profondeur et température</figcaption>');
+    var tx = function (x, y, t, a) { var e = el('text', { x: x, y: y, 'text-anchor': a || 'middle' }, g); e.textContent = t; return e; };
+    [0, .5, 1].forEach(function (u) { el('path', { d: 'M' + px(tM * u) + ' 16V144', 'class': u ? 'gr' : 'ax' }, g); el('path', { d: 'M46 ' + py(dM * u) + 'H242', 'class': u ? 'gr' : 'ax' }, g); tx(px(tM * u), 158, fr(tM * u)); tx(40, py(dM * u) + 3, u ? fProf(dM * u).replace(' km', '').replace(' m', '') : '0', 'end'); });
+    tx(242, 172, 'température, °C', 'end'); tx(46, 9, 'profondeur, ' + (dM >= 1 ? 'km' : 'm'), 'start');
+    if (s === 'diamant') { var lim = function (c) { return (19.4 + c / 40) * 3.3; }; el('path', { d: 'M' + px(400) + ' ' + py(lim(400)) + 'L' + px(tM) + ' ' + py(lim(tM)), 'class': 'li' }, g); tx(px(430), py(lim(430)) - 5, 'graphite', 'start'); tx(px(430), py(lim(430)) + 13, 'diamant', 'start'); }
+    var trace = el('path', { 'class': 'ch' }, g), nums = ms.map(function (m, i) { var c = el('circle', { cx: px(m[1]), cy: py(m[0]), r: 2.2, 'class': 'et' }, g); return c; }), point = el('circle', { r: 4.2, 'class': 'pc' }, g);
+    var cour = function (t) { var k = Math.min(3, Math.floor(t)), u = ease((t - k) / .6), a = ms[k - 1] || ms[k], b = ms[k]; return [0, 1, 2].map(function (i) { return a[i] == null || b[i] == null ? b[i] : a[i] + (b[i] - a[i]) * u; }); };
+    function instruments(t) {
+      var k = Math.min(3, Math.floor(t)), v = cour(t), d = 'M' + px(ms[0][1]).toFixed(1) + ' ' + py(ms[0][0]).toFixed(1), i;
+      dd[0].textContent = fProf(v[0]); dd[1].textContent = fTemp(v[1]); dd[2].textContent = fPres(v[2]); if (dd[3].textContent !== du[k]) dd[3].textContent = du[k];
+      for (i = 1; i < k; i++) d += 'L' + px(ms[i][1]).toFixed(1) + ' ' + py(ms[i][0]).toFixed(1); if (k > 0) d += 'L' + px(v[1]).toFixed(1) + ' ' + py(v[0]).toFixed(1);
+      trace.setAttribute('d', d); point.setAttribute('cx', px(v[1]).toFixed(1)); point.setAttribute('cy', py(v[0]).toFixed(1)); nums.forEach(function (c, j) { c.style.opacity = j <= k ? 1 : .25; });
+      /* la caméra */
+      var c0 = cam[k - 1] || [280, 150, 1], c1 = cam[k], w = ease((t - k) / .42), cx = c0[0] + (c1[0] - c0[0]) * w, cy = c0[1] + (c1[1] - c0[1]) * w, z = 1 + (c0[2] + (c1[2] - c0[2]) * w - 1) * .62, vw = W / z, vh = H / z;
+      svg.setAttribute('viewBox', Math.max(0, Math.min(W - vw, cx - vw / 2)).toFixed(1) + ' ' + Math.max(0, Math.min(H - vh, cy - vh / 2)).toFixed(1) + ' ' + vw.toFixed(1) + ' ' + vh.toFixed(1));
+    }
     function rendu(t) {
       E.forEach(function (e) {
         var p = e.a < 0 ? 1 : ease((t - e.a) / Math.max(.01, e.b - e.a)), out = e.o == null ? 1 : 1 - cl((t - e.o) / .45), tr = '';
         if (e.mv) { var m = ease((t - e.mv[2]) / (e.mv[3] - e.mv[2])); tr = 'translate(' + (e.mv[0] * m).toFixed(1) + ' ' + (e.mv[1] * m).toFixed(1) + ')'; }
         if (e.k === 'c') { e.n.setAttribute('transform', 'translate(' + (e.x + (e.mv ? e.mv[0] * ease((t - e.mv[2]) / (e.mv[3] - e.mv[2])) : 0)).toFixed(1) + ' ' + (e.y + (e.mv ? e.mv[1] * ease((t - e.mv[2]) / (e.mv[3] - e.mv[2])) : 0)).toFixed(1) + ') rotate(' + e.rot + ') scale(' + Math.max(.001, p).toFixed(3) + ')'); e.n.style.opacity = out; return; }
         if (tr) e.n.setAttribute('transform', tr);
-        if (e.k === 'l') { e.n.setAttribute('stroke-dashoffset', (1 - p).toFixed(3)); e.n.style.opacity = p > 0 ? out : 0; }
+        if (e.k === 'l') { if (p >= 1) e.n.removeAttribute('stroke-dasharray'); else { e.n.setAttribute('stroke-dasharray', 1); e.n.setAttribute('stroke-dashoffset', (1 - p).toFixed(3)); } e.n.style.opacity = p > 0 ? out : 0; }
         else if (e.k === 'w') { e.n.setAttribute('d', e.fn(t)); e.n.style.opacity = p * out; }
         else if (e.k === 'fl') { e.n.style.opacity = p * out; e.n.setAttribute('stroke-dashoffset', (-t * 26).toFixed(1)); }
         else e.n.style.opacity = p * out;
       });
       var k = Math.min(3, Math.floor(t)); if (k !== st.pk) { st.pk = k; lis.forEach(function (li, i) { li.className = i === k ? 'on' : i < k ? 'vu' : ''; }); }
-      box.classList.toggle('fo-fin', t >= 4);
+      box.classList.toggle('fo-fin', t >= 4); instruments(Math.min(t, 3.999));
     }
     var t0 = 0, base = 0;
     function pas(now) { if (!st.on || !box.isConnected) { st.on = false; return; } st.T = Math.min(4, base + (now - t0) / 1000 / PAS); rendu(st.T); if (st.T < 4) requestAnimationFrame(pas); else st.on = false; }
@@ -227,7 +276,7 @@
       gb.setAttribute('aria-expanded', oui ? 'true' : 'false'); if (oui) { gb.focus(); if (calme) rendu(4); else jouer(0); }
     }
     document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && place) grand(false); });
-    box.addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (!b) return; if (b === gb) { grand(!place); return; } if (b.classList.contains('fo-r')) { if (calme) rendu(4); else jouer(0); return; } var k = +b.dataset.k; if (calme) { st.on = false; rendu(k + .999); } else jouer(k); });
+    box.addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (!b) { if (!place && ev.target.closest('.fo-v')) grand(true); return; } if (b === gb) { grand(!place); return; } if (b.classList.contains('fo-r')) { if (calme) rendu(4); else jouer(0); return; } var k = +b.dataset.k; if (calme) { st.on = false; rendu(k + .999); } else jouer(k); });
     box._fo = { t: function (v) { st.on = false; st.T = v; rendu(v); }, grand: grand };
     if (calme || window.FO_T != null) { rendu(window.FO_T != null ? window.FO_T : 4); return; }
     rendu(0);

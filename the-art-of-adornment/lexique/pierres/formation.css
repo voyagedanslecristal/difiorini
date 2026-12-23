@@ -30,7 +30,8 @@
 .fo-v circle.po{fill:#fff;stroke:var(--ink);stroke-width:.6}
 .fo-v circle.so{stroke-width:.9}
 .fo-v .cr path{fill:var(--fo-c);stroke:var(--ink);stroke-width:.7}
-.fo-v .cr .ar{fill:none;stroke:#fff;stroke-width:.6;opacity:.55}
+.fo-v .cr .ar{fill:none;stroke:var(--ink);stroke-width:.4;opacity:.45}
+.fo-v .cr .lu{fill:#fff;fill-opacity:.42;stroke:none}
 .fo-v text{font:400 8px/1 var(--o);letter-spacing:.16em;text-transform:uppercase;fill:var(--dk)}
 .fo-ol{list-style:none;margin:14px 0 0;padding:0;counter-reset:none}
 .fo-ol li{border-top:1px solid var(--h,rgba(38,34,30,.16))}
@@ -80,3 +81,43 @@ html.fo-ou{overflow:hidden}
   .fo-gd .fo-r{position:static;margin-top:12px}
 }
 @media print{.fo-g{display:none}}
+
+/* 23 décembre : la planche technique. Instruments (profondeur, température, pression, temps), chemin profondeur–température, composition. */
+.fo-v{overflow:hidden;cursor:zoom-in}.fo-gd .fo-v{cursor:default}
+.fo-v text{font-size:7px;stroke-width:2.6px}
+.fo-m{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;border-bottom:1px solid var(--h,rgba(38,34,30,.22))}
+.fo-m div{padding:12px 12px 11px 0;margin:0}.fo-m div+div{padding-left:14px;border-left:1px solid var(--h,rgba(38,34,30,.16))}
+.fo-m dt{font:400 8.5px/1.2 var(--o);letter-spacing:.2em;text-transform:uppercase;color:var(--dk);margin:0 0 7px}
+.fo-m dd{margin:0;font:400 23px/1.05 var(--cd,var(--g));color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.fo-m .fo-du dd{font:italic 400 15.5px/1.2 var(--g);white-space:normal}
+.fo-vi .fo-m div:nth-child(3){display:none}.fo-vi .fo-m{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fo-pt,.fo-f,.fo-no{display:none;margin:0}
+.fo-pt svg{display:block;width:100%;height:auto}
+.fo-pt path{fill:none;stroke:var(--ink);stroke-width:.8;vector-effect:non-scaling-stroke}
+.fo-pt .gr{stroke-width:.5;opacity:.22}.fo-pt .li{stroke-dasharray:3 3;opacity:.6}
+.fo-pt .ch{stroke:var(--red);stroke-width:1.3}
+.fo-pt text{font:400 7px/1 var(--o);letter-spacing:.1em;text-transform:uppercase;fill:var(--dk)}
+.fo-pt circle.et{fill:var(--ink)}.fo-pt circle.pc{fill:var(--fo-c);stroke:var(--ink);stroke-width:.8;vector-effect:non-scaling-stroke}
+.fo-pt figcaption,.fo-f span,.fo-no{font:400 8.5px/1.4 var(--o);letter-spacing:.2em;text-transform:uppercase;color:var(--dk)}
+.fo-f b{display:block;margin-top:6px;font:400 19px/1.25 var(--g);color:var(--ink);letter-spacing:.01em}
+/* en grand : la coupe à gauche, les instruments à droite, les quatre temps dessous */
+@media (min-width:761px){
+  .fo.fo-gd{grid-template-columns:minmax(0,1fr) 330px;grid-template-rows:auto minmax(0,1fr) auto;gap:0 40px;justify-items:stretch}
+  .fo-gd .fo-t{grid-column:1/3}
+  .fo-gd .fo-v{grid-column:1;grid-row:2;width:min(100%,calc((100vh - 280px)*1.8667));justify-self:center}
+  .fo-gd .fo-p{grid-column:2;grid-row:2;align-self:center;display:grid;gap:22px}
+  .fo-gd .fo-m{grid-template-columns:1fr 1fr;border-top:1px solid var(--ink);border-bottom:1px solid var(--h,rgba(38,34,30,.22))}
+  .fo-gd .fo-m div{padding:14px 0 13px;border:0}.fo-gd .fo-m div+div{padding-left:0}.fo-gd .fo-m div:nth-child(even){padding-left:18px;border-left:1px solid var(--h,rgba(38,34,30,.16))}
+  .fo-gd .fo-m div:nth-child(n+3){border-top:1px solid var(--h,rgba(38,34,30,.16))}
+  .fo-gd .fo-m dd{font-size:34px}.fo-gd .fo-m .fo-du dd{font-size:17px}
+  .fo-gd.fo-vi .fo-m{grid-template-columns:1fr 1fr}.fo-gd.fo-vi .fo-m .fo-du{grid-column:1/3;padding-left:0;border-left:0}
+  .fo-gd .fo-pt,.fo-gd .fo-f,.fo-gd .fo-no{display:block}
+  .fo-gd.fo-vi .fo-pt{display:none}
+  .fo-gd .fo-pt figcaption{margin-top:8px}
+  .fo-gd .fo-ol{grid-column:1/3;justify-self:center}
+}
+@media (max-width:760px){
+  .fo-m{grid-template-columns:1fr 1fr}.fo-m div:nth-child(3){padding-left:0;border-left:0}.fo-m div:nth-child(n+3){border-top:1px solid var(--h,rgba(38,34,30,.16))}
+  .fo-m dd{font-size:21px}
+  .fo-gd .fo-f,.fo-gd .fo-pt{display:block;margin-top:14px}.fo-gd.fo-vi .fo-pt{display:none}
+}
