@@ -7,13 +7,15 @@
    Le mouvement : à l'arrivée, les trois dernières heures défilent jusqu'au présent (l'heure court dans la légende), puis les fils d'or se tracent ; ensuite le ciel vit
    (scintillement, reflets le long des fils, étoiles filantes, légère dérive) et se remet à l'heure toutes les quinze secondes.
    Aucune image : tout est calculé (WebGL 2). Styles : pied.css. Les liens reprennent ceux du pied d'origine (.pv-ft) : un clic ici déclenche le clic là-bas.
-   Actif seulement avec ?pp=n tant que ce n'est pas publié. Essais : ?tr=0 retire les tracés, ?jour=0 garde la nuit à toute heure, ?roue=0 retire le défilé de l'arrivée.
+   En ligne depuis le 23 décembre 2026 (son choix sur carte : « Oui, le jour et la nuit »). ?pp=0 rend le pied d'origine, qui reste aussi en place si ce script ne peut rien construire.
+   Essais : ?tr=0 retire les tracés, ?jour=0 garde la nuit à toute heure, ?roue=0 retire le défilé de l'arrivée.
    Repères d'essai : window.PP_DATE (instant), window.PP_T (horloge figée, en secondes), window.PP_R0 (début du défilé, en secondes d'horloge). */
 (function () {
-  if (!/[?&]pp=n/.test(location.search)) return;
+  if (/[?&]pp=0/.test(location.search)) return;
   var root = document.documentElement, host = document.getElementById('host'); if (!host) return;
   var TRACES = !/[?&]tr=0/.test(location.search), NUITS = /[?&]jour=0/.test(location.search), ROUE = !/[?&]roue=0/.test(location.search), P = null, sig = '', lv = '', tv = '', ta = 0, calme = matchMedia('(prefers-reduced-motion:reduce)').matches, RAD = Math.PI / 180, LAT = 48.8566 * RAD, LON = 2.3522;
-  root.classList.add('pp-on');
+  /* le pied d'origine n'est masqué (classe pp-on, pied.css) que lorsque celui-ci est construit et montré ; la classe n'est touchée que si elle change, pour ne pas réveiller l'observateur plus bas */
+  function marque(v) { if (root.classList.contains('pp-on') !== v) root.classList.toggle('pp-on', v); }
   function q(s, r) { return (r || document).querySelector(s); }
   function $(s, r) { return [].slice.call((r || document).querySelectorAll(s)); }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
@@ -79,8 +81,8 @@
   /* ───────── le texte du pied ───────── */
   function construire() {
     var ft = q('.pv-ft', host), m = q('nav .tt-m') || q('.tt-m'), s = q('nav .tt-ms') || q('.tt-ms');
-    if (!ft || !m || !s || !root.classList.contains('nv-une')) { if (P) P.hidden = true; return; }
-    var l = lg(), tx = ft.textContent, k = l + tx; if (P && k === sig) { P.hidden = false; return; }
+    if (!ft || !m || !s || !root.classList.contains('nv-une')) { if (P) P.hidden = true; marque(false); return; }
+    var l = lg(), tx = ft.textContent, k = l + tx; if (P && k === sig) { P.hidden = false; marque(true); return; }
     /* la langue vient de changer, mais la page n'a pas encore récrit son propre pied : on l'attend un instant, pour ne jamais mêler deux langues */
     if (P && l !== lv && tx === tv && (ta = ta || Date.now()) > Date.now() - 2500) { setTimeout(veille, 200); return; }
     ta = 0; lv = l; tv = tx; sig = k;
@@ -104,7 +106,7 @@
       /* le ciel se remet à l'heure toutes les quinze secondes : la dérive des étoiles est celle du vrai ciel, sans à-coup visible */
       setInterval(function () { if (vu && !document.hidden && !window.PP_DATE && Math.floor(Date.now() / 15e3) !== tic) heure(); }, 3000);
     }
-    P.hidden = false; P.lang = l === 'zh' ? 'zh-Hans' : l;
+    P.hidden = false; marque(true); P.lang = l === 'zh' ? 'zh-Hans' : l;
     /* tout le texte se tient en haut du ciel : la légende et les deux mentions en ligne de tête, le titre, les liens, le crédit des images.
        Le bas du ciel reste libre jusqu'à l'horizon : c'est là que passent le Soleil, la Lune, les planètes et le zodiaque */
     q('.pp-in', P).innerHTML = '<div class="pp-t"><span>' + esc(bl[0] || '') + '</span><span>' + esc(bl[1] || '') + '</span></div>' +

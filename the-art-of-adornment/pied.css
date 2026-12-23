@@ -1,4 +1,4 @@
-/* Le pied de page de la une : le ciel de Paris en ce moment (pied.js). Rien tant que ?pp=n n'est pas dans l'adresse. */
+/* Le pied de page de la une : le ciel de Paris en ce moment (pied.js), en ligne depuis le 23 décembre 2026. Le pied d'origine n'est masqué que lorsque pied.js a construit celui-ci (classe pp-on) ; avec ?pp=0, rien ne change. */
 /* Sa hauteur : ce qui reste de l'écran sous la barre du haut (--pp-n, mesurée par pied.js), pour que tout le ciel, de la légende à l'horizon, tienne d'un seul regard. */
 html.pp-on.nv-une #host .nv-pied,html.pp-on.nv-une #host .pv-ft,html.pp-on.nv-une #host .cr,html.pp-on.nv-une #host .pv-bl{display:none!important}
 .pp[hidden],html:not(.nv-une) .pp{display:none!important}
