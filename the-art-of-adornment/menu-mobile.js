@@ -12,8 +12,8 @@
   var OR = ['heritage', 'diamonds', 'markets', 'maisons', 'clients'];
   var UI = { fr: ['Menu', 'Fermer le menu', 'Rechercher', 'Langue'], en: ['Menu', 'Close the menu', 'Search', 'Language'], it: ['Menu', 'Chiudi il menu', 'Cerca', 'Lingua'], zh: ['菜单', '关闭菜单', '搜索', '语言'] };
   var LG = [['en', 'EN'], ['fr', 'FR'], ['it', 'IT'], ['zh', '中文']];
-  /* essais du 23 décembre, après-midi : ?mt=a un seul bijou, en majesté ; ?mt=b le sommaire, typographie seule */
-  var ES = (location.search.match(/[?&]mt=([ab])(&|$)/) || [])[1] || '';
+  /* essais du 23 décembre, après-midi : ?mt=a un seul bijou, en majesté ; ?mt=b le sommaire, typographie seule ; ?mt=c le voile : on voit la page derrière, voile d'encre sur le tableau de la une, voile de lin ailleurs */
+  var ES = (location.search.match(/[?&]mt=([abc])(&|$)/) || [])[1] || '';
   var f = null, ouvert = false;
   function $(q, r) { return [].slice.call((r || f).querySelectorAll(q)); }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
@@ -30,7 +30,7 @@
     f.innerHTML = '<div class="mtl-h"><button type="button" class="mtl-x" aria-label="' + u[1] + '"><i></i><i></i></button><a class="mtl-l" href="./" aria-label="The Art of Adornment">' + (logo ? logo.outerHTML : 'The Art of Adornment') + '</a><button type="button" class="mtl-f" aria-label="' + u[2] + '">' + (loupe ? loupe.outerHTML : '') + '</button></div>' +
       '<nav class="mtl-r">' + OR.map(function (k, i) {
         var a = lien('a[data-sec="' + k + '"]'); if (!a) return ''; var n = a.textContent.trim();
-        if (ES) return '<a class="mtl-n" style="--i:' + i + '" data-k="' + k + '" href="' + esc(a.getAttribute('href')) + '"><b>' + esc(n) + '</b>' + (ES === 'b' ? '<em>' + esc(B.ph ? B.ph(k, l) : '') + '</em>' : '') + '</a>';
+        if (ES) return '<a class="mtl-n" style="--i:' + i + '" data-k="' + k + '" href="' + esc(a.getAttribute('href')) + '"><b>' + esc(n) + '</b>' + (ES !== 'a' ? '<em>' + esc(B.ph ? B.ph(k, l) : '') + '</em>' : '') + '</a>';
         return '<a class="mtl-n mtl-' + k + '" style="--i:' + i + '" data-k="' + k + '" href="' + esc(a.getAttribute('href')) + '" aria-label="' + esc(n) + '"><span class="mtl-w" aria-hidden="true">' + n.toLocaleUpperCase(l).split(' ').map(function (w) { return '<span class="mtl-m"><span>' + esc(w) + '</span></span>'; }).join('') + '</span><img src="menu/b-' + BJ[k] + '.webp" alt=""></a>';
       }).join('') + (ES === 'a' ? '<img class="mtl-o" src="une/v-plume.webp" alt="">' : '') + '</nav>' +
       '<div class="mtl-b"><div class="mtl-e">' + refs.map(li).join('') + '</div><div class="mtl-p">' + pages.map(li).join('') + '</div>' +
@@ -61,7 +61,7 @@
   }
 
   function faire() {
-    f = document.createElement('div'); f.className = 'mtl' + (ES ? ' mtl-s ' + (ES === 'a' ? 'mtl-maj' : 'mtl-som') : ''); f.setAttribute('role', 'dialog'); f.setAttribute('aria-modal', 'true'); f.tabIndex = -1; document.body.appendChild(f);
+    f = document.createElement('div'); f.className = 'mtl' + (ES ? ' mtl-s ' + { a: 'mtl-maj', b: 'mtl-som', c: 'mtl-voi' }[ES] : ''); f.setAttribute('role', 'dialog'); f.setAttribute('aria-modal', 'true'); f.tabIndex = -1; document.body.appendChild(f);
     /* pris avant tout le monde, sur window : le mot du jour (motdef.js) réagit à l'endroit touché, même recouvert par le menu */
     addEventListener('click', function (e) {
       if (!ouvert || !f.contains(e.target)) return; e.stopImmediatePropagation();
@@ -83,11 +83,11 @@
     f.addEventListener('touchmove', tient, { passive: false });
   }
   function ouvrir() {
-    if (!f) faire(); clearTimeout(f._t); ouvert = true; f.classList.remove('mtl-fixe'); f.style.display = 'flex'; composer(); f.scrollTop = 0; void f.offsetWidth; f.classList.add('on'); burger.setAttribute('aria-expanded', 'true'); f.focus({ preventScroll: true });
+    if (!f) faire(); clearTimeout(f._t); ouvert = true; f.classList.remove('mtl-fixe'); if (ES === 'c') { var rp = document.querySelector('.rp.open'), pp = document.querySelector('.pp:not([hidden])'), ci = pp && !rp && pp.getBoundingClientRect().top < innerHeight * .5; f.classList.toggle('mtl-enc', root.classList.contains('lc-soir') || ci || !rp && nav.classList.contains('ov') && scrollY < innerHeight * .45); f.classList.toggle('mtl-flou', root.classList.contains('lc-soir')); root.classList.toggle('mtl-net', f.classList.contains('mtl-enc')); } f.style.display = 'flex'; composer(); f.scrollTop = 0; void f.offsetWidth; f.classList.add('on'); root.classList.add('mtl-ouv'); burger.setAttribute('aria-expanded', 'true'); f.focus({ preventScroll: true });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(tenir);
   }
   function fermer(rendre) {
-    if (!ouvert) return; ouvert = false; f.classList.remove('on'); burger.setAttribute('aria-expanded', 'false'); f._t = setTimeout(function () { f.style.display = 'none'; }, calme ? 0 : 420); if (rendre) burger.focus({ preventScroll: true });
+    if (!ouvert) return; ouvert = false; f.classList.remove('on'); root.classList.remove('mtl-ouv'); burger.setAttribute('aria-expanded', 'false'); f._t = setTimeout(function () { f.style.display = 'none'; }, calme ? 0 : 420); if (rendre) burger.focus({ preventScroll: true });
   }
   root.classList.add('mtl-act');
   addEventListener('click', function (e) { if (!petit.matches || !e.target.closest || !e.target.closest('nav.tb .hd-b')) return; e.preventDefault(); e.stopImmediatePropagation(); ouvrir(); }, true);

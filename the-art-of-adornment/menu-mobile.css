@@ -65,3 +65,18 @@ html.mtl-act nav.tb .hd-b:focus,html.mtl-act nav.tb .hd-b:focus-visible{outline:
 .mtl-s.on:not(.mtl-fixe) .mtl-n{animation:mtl-m .8s calc(.08s + var(--i)*.07s) cubic-bezier(.2,.75,.15,1) both}
 .mtl-s.on:not(.mtl-fixe) .mtl-o{animation:mtl-f 1.3s .35s ease both}
 }
+/* ?mt=c, ?mt=d : un voile translucide, les noms au milieu ; l'en-tête de la page s'efface dessous pour ne pas se lire deux fois */
+.mtl-voi{--n:clamp(31px,8.6vw,54px);background:rgba(239,229,211,.77);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.mtl-voi.mtl-enc{--ink:#F3EBDB;background:rgba(17,14,12,.54);-webkit-backdrop-filter:none;backdrop-filter:none}
+/* sur le tableau, les textes de la une se retirent : il ne reste que la peinture */
+#host .hr-f .hr-b,#host .hr-f .hr-c,#host .hr-f .hr-n,#host .hr-f a.mjx{transition:opacity .35s}html.mtl-ouv #host .hr-f .hr-b,html.mtl-ouv #host .hr-f .hr-c,html.mtl-ouv a.mjx,html.mtl-ouv #host .hr-f .hr-n{opacity:0!important}
+html.mtl-ouv nav.tb.tb .hd-1,html.mtl-ouv nav.tb.tb .hd-2,html.mtl-ouv nav.tb.tb>a.mjx{opacity:0!important;transition:opacity .3s!important}
+.mtl-voi .mtl-r{justify-content:center;gap:clamp(6px,2.1vh,24px);align-items:center;margin-top:0;margin-bottom:0}
+.mtl-voi .mtl-n{padding:4px 0!important;text-align:center}.mtl-voi .mtl-n b{display:block}.mtl-voi .mtl-n em{display:block;font:italic 400 clamp(15.5px,4.1vw,21px)/1.25 var(--g);margin-top:5px;opacity:.86}.mtl-voi[lang^=zh] .mtl-n em{font-style:normal;font-size:14.5px}
+.mtl-voi .mtl-b{border:0;display:flex;flex-direction:column;align-items:center;padding-bottom:22px}
+.mtl-voi .mtl-b::before{content:"";width:44px;height:.5px;background:currentColor;margin-bottom:14px}
+.mtl-voi .mtl-e{justify-content:center;gap:28px}.mtl-voi .mtl-e a{font-style:italic;font-size:20px}.mtl-voi[lang^=zh] .mtl-e a{font-style:normal}
+.mtl-voi .mtl-p{gap:22px}.mtl-voi .mtl-p a,.mtl-voi .mtl-g button{color:inherit}.mtl-voi .mtl-g{gap:12px}.mtl-voi .mtl-g button{opacity:.75}.mtl-voi .mtl-g button.on{opacity:1;font-weight:600!important}
+.mtl-voi .mtl-g button:last-child{padding-left:0!important}
+.mtl-voi.mtl-enc.mtl-flou{background:rgba(17,14,12,.68);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+html.mtl-net.mtl-ouv nav.tb.tb,html.mtl-net.mtl-ouv .pp .pp-in{opacity:0!important}.pp .pp-in{transition:opacity .35s}
