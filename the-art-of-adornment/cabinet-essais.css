@@ -264,8 +264,8 @@ html.cbu .vit .cb-v2 .cb-sc{--cbk:clamp(calc(640*var(--u)),calc((100vh - 56px - 
 html.cbu .vit .cb-v2 .cb-co{visibility:hidden}
 html.cbu .vit .cb-v2 .cb-mb{cursor:pointer}
 /* les tiroirs sortent franchement : la façade avance et descend, on voit la soie du fond et l'ombre qu'elle porte */
-html.cbu .vit .cb-v2 .cb-ti:not(.cb-po,.cb-pt).cb-op .cb-fa{transform:translateY(42%) scale(1.24);box-shadow:0 calc(16*var(--u)) calc(22*var(--u)) rgba(20,12,4,.62),0 0 0 1px rgba(20,12,4,.3)}
-html.cbu .vit .cb-v2 .cb-ti:not(.cb-po,.cb-pt).cb-op::before{height:48%;left:-4%;right:-4%}
+html.cbu .vit .cb-v2 .cb-ti:not(.cb-po,.cb-pt).cb-op .cb-fa{transform:translateY(33%) scale(1.18);box-shadow:0 calc(16*var(--u)) calc(22*var(--u)) rgba(20,12,4,.62),0 0 0 1px rgba(20,12,4,.3)}
+html.cbu .vit .cb-v2 .cb-ti:not(.cb-po,.cb-pt).cb-op::before{height:42%;left:0;right:0}
 html.cbu .vit .cb-v2 .cb-ti.cb-op{z-index:3}
 html.cbu .vit .cb-iv{margin-top:calc(26*var(--u));text-align:center;transition:opacity .45s}
 html.cbu .vit .cb-iv b{display:block;font:400 calc(46*var(--u))/1.05 var(--cd);letter-spacing:-.006em;color:var(--ink)}
