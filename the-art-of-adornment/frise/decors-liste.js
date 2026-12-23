@@ -44,7 +44,7 @@
      une lettre par époque : ?fx=7a,8b,9a. (?ad=1, le premier essai, vaut 7a.)
      p : ce qui change sur un téléphone tenu en hauteur, où le ciel libre sous les textes est bien plus bas ; bd : la toile tient au bord droit de l'écran. */
   var ESS = {
-    // l'Art déco : la place de la Concorde dans la brume, la rue Royale dans l'axe, vers 1920 (Frank Edwin Scott, Smithsonian American Art Museum 1952.13.124)
+    // l'Art déco : la place de la Concorde dans la brume, la rue Royale dans l'axe (Frank Edwin Scott, mort en 1929, toile non datée, Smithsonian American Art Museum 1952.13.124)
     '7a': { fond: { f: 'f-s1952-13-124', a: 2.0072, vh: .8641, w: 1.0521, cx: 0, fl: 0, ft: .5, fb: .07, v: .08, vb: .45, ciel: [224, 224, 214], brume: [236, 232, 221], sol: [[226, 216, 198], [204, 189, 164]] } },
     // la Seine au pont de la Concorde, l'obélisque au loin (Frank Edwin Scott, Smithsonian American Art Museum 1952.13.142) : les arbres du quai à gauche, le pont à droite
     '7b': { fond: { f: 'f-s1952-13-142', a: 1.6071, vh: .6214, w: 1.05, cx: 0, fl: 0, ft: .34, fb: .2, v: .06, vb: .3, ciel: [224, 224, 214], brume: [236, 232, 221], sol: [[222, 214, 198], [200, 188, 166]] , p: { w: .6, fb: .16 } } },
@@ -61,8 +61,9 @@
     // lever de Terre, 24 décembre 1968 (Apollo 8, photographie NASA AS08-14-2383) : l'horizon lunaire redressé fait l'horizon de la scène, la Terre est dans son ciel, sur le côté
     '8c': { fond: { f: 'f-terre', a: 2.4506, vh: .7148, w: 1, cx: 0, fl: 0, ft: 0, fb: .1, v: .03, vb: .3, ciel: [226, 226, 221], brume: [236, 233, 224], sol: [[206, 204, 198], [190, 188, 182]] , p: { w: .7, cx: -.15 } } }
     ,
-    // cap Kennedy, 16 juillet 1969 : le départ d'Apollo 11 vu de la lagune (photographie NASA S69-39526), à droite de l'axe, le ciel de la photo retiré
-    '8b': { fond: { f: 'f-cap', a: 1.2949, vh: .8334, w: .48, cx: .26, bd: 1, fl: 0, ft: 0, fb: .08, v: .04, vb: .3, ciel: [224, 224, 216], brume: [236, 232, 221], sol: [[218, 210, 194], [198, 186, 164]] , p: { w: .2, fb: .03 } } }
+    // cap Kennedy, 16 juillet 1969 : le départ d'Apollo 11 (photographie NASA S69-39526), à droite de l'axe, le ciel de la photo retiré.
+    // Le panache de gauche, que la photo coupait, n'y est plus ; la photo s'arrête à la ligne de la rive et son pied se perd dans la brume
+    '8b': { fond: { f: 'f-cap', a: 1.3653, vh: .9534, w: .39, cx: .26, bd: 1, fl: 0, ft: 0, fb: .018, v: .04, vb: .3, ciel: [224, 224, 216], brume: [236, 232, 221], sol: [[218, 210, 194], [198, 186, 164]] , p: { w: .155, fb: .006 } } }
     ,
     // le temps présent. Mars, septembre 2015 : les buttes du mont Sharp vues par le rover Curiosity (image NASA/JPL-Caltech/MSSS PIA19912), le ciel retiré le long de la crête
     '9c': { fond: { f: 'f-mars', a: 2.5751, vh: .8537, w: 1, cx: 0, fl: 0, ft: 0, fb: .07, v: .1, vb: .45, ciel: [226, 224, 216], brume: [236, 231, 219], sol: [[208, 192, 172], [192, 174, 152]] , p: { w: .5, fb: .03 } } }
@@ -70,8 +71,9 @@
     // le Louvre, la cour Napoléon (Édouard Baldus, « Ensemble du nouveau Louvre », années 1850-1860, Metropolitan Museum 262474) : les ailes sur les côtés, le pavillon du fond dans l'axe
     '9b': { fond: { f: 'f-louvre', a: 1.8192, vh: .78, w: 1, cx: 0, fl: 0, ft: 0, fb: .08, v: .06, vb: .4, ciel: [226, 224, 216], brume: [236, 232, 221], sol: [[226, 216, 198], [204, 189, 164]] , p: { w: .5, fb: .065 } } }
     ,
-    // la galerie d'Apollon au Louvre (Jules-Ferdinand Jacquemart, eau-forte, vers 1860, Metropolitan Museum 828525) : le trait seul, les murs sur les côtés, les fenêtres à gauche
-    '9a': { fond: { f: 'f-apollon', a: 1.6719, vh: .6378, w: 1, cx: 0, fl: 0, ft: 0, fb: .12, v: .02, vb: .2, ciel: [228, 226, 218], brume: [236, 232, 221], sol: [[226, 218, 202], [206, 194, 172]] , p: { w: .55 } } }
+    // une salle de gemmes et de joyaux (Jules-Ferdinand Jacquemart, eau-forte, vers 1860, Metropolitan Museum 828525) : le trait seul, les murs sur les côtés, les fenêtres à gauche.
+    // Le musée l'intitule « Room in the Louvre Containing Gems and Jewels » ; le lieu reste à confirmer (le décor ressemble au salon Louis XV du Cabinet des médailles)
+    '9a': { fond: { f: 'f-gemmes', a: 1.6719, vh: .6378, w: 1, cx: 0, fl: 0, ft: 0, fb: .12, v: .02, vb: .2, ciel: [228, 226, 218], brume: [236, 232, 221], sol: [[226, 218, 202], [206, 194, 172]] , p: { w: .55 } } }
     ,
     // la colonne Vendôme (Édouard Baldus, années 1860, Metropolitan Museum 268864), seule, détourée, à droite de l'axe, le pied dans la brume
     '8d': { fond: { f: 'f-vendome', a: .2403, vh: .9771, w: .068, cx: .27, fl: 0, ft: 0, fb: .05, v: .05, vb: .5, ciel: [226, 224, 216], brume: [236, 232, 221], sol: [[226, 216, 198], [204, 189, 164]] , p: { w: .027, cx: .3 } } }
