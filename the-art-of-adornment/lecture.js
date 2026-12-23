@@ -34,7 +34,7 @@
   /* le titre en deux ou trois lignes quand la coupe naturelle ne suffit pas */
   var LG = { 'lab-grown': { fr: ['Le diamant', 'de synthèse,', 'nouvelle querelle du luxe'], en: ['The Synthetic', 'Diamond', 'and the New Quarrel over Luxury'], it: ['Il diamante', 'sintetico,', 'nuova disputa sul lusso'] }, time: { fr: ['Le temps', 'des pierres,', 'le temps des Maisons'], en: ['The Time', 'of Stones,', 'the Time of Maisons'], it: ['Il tempo', 'delle pietre,', 'il tempo delle Maison'] }, trust: { fr: ['La confiance,', 'monnaie des pierres'], en: ['Trust,', 'the Currency of Stones'], it: ['La fiducia,', 'moneta delle pietre'] }, inclusion: { fr: ['L’inclusion,', 'éloge du défaut'], en: ['The Inclusion,', 'in Praise of the Flaw'], it: ['L’inclusione,', 'elogio del difetto'] }, 'art-deco-india': { zh: ['装饰艺术', '欠印度的一笔债'], fr: ['Ce que l’Art déco', 'doit à l’Inde'], en: ['What Art Deco', 'Owes to India'], it: ['Ciò che l’Art déco', 'deve all’India'] }, forever: { zh: ['当真', '永恒吗？'], fr: ['Éternel,', 'vraiment\u00a0?'], en: ['Forever,', 'Really?'], it: ['Eterno,', 'davvero?'] }, rarity: { zh: ['稀有', '之后的稀有'], fr: ['La rareté', 'après la rareté'], en: ['Rarity', 'after Rarity'], it: ['La rarità', 'dopo la rarità'] }, archive: { fr: ['L’archive,', 'matière première'], en: ['The Archive', 'as Raw Material'], it: ['L’archivio,', 'materia prima'] }, 'public-luxury': { fr: ['Le joyau,', 'luxe public'], en: ['The Jewel', 'as Public Luxury'], it: ['Il gioiello,', 'lusso pubblico'] }, gold: { zh: ['黄金', '永不消亡'], fr: ['L’or ne', 'meurt jamais'], en: ['Gold', 'Never Dies'], it: ['L’oro non', 'muore mai'] }, purpose: { zh: ['珠宝', '有什么用？'], fr: ['À quoi sert', 'un bijou\u00a0?'], en: ['What Is', 'a Jewel For?'], it: ['A che cosa', 'serve un gioiello?'] }, hand: { zh: ['手的', '知识'], fr: ['La main', 'qui sait'], en: ['The Hand', 'That Knows'], it: ['La mano', 'che sa'] }, virtues: { zh: ['宝石', '之“德”'], fr: ['Les vertus', 'des pierres'], en: ['The Virtues', 'of Stones'], it: ['Le virtù', 'delle pietre'] }, 'self-purchase': { zh: ['送自己', '一件珠宝'], fr: ['S’offrir', 'un bijou'], en: ['Buying', 'a Jewel', 'for Oneself'], it: ['Regalarsi', 'un gioiello'] }, icon: { zh: ['一件经典', '的诞生'], fr: ['Naissance', 'd’une icône'], en: ['The Birth', 'of an Icon'], it: ['Nascita', 'di un’icona'] } };
 
-  var DATA = {}, WAIT = {}, lang = 'en', cur = null, vole = null, nuit = false;
+  var DATA = {}, WAIT = {}, lang = 'en', cur = null, vole = null, nuit = false, y0 = 0;
   function $(q, r) { return [].slice.call((r || document).querySelectorAll(q)); }
   function q1(q, r) { return (r || document).querySelector(q); }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
@@ -161,15 +161,15 @@
   var mtc = q1('meta[name="theme-color"]', document), tcj = mtc ? mtc.content : '';
   var ciel = document.createElement('div'); ciel.className = 'lc-ciel'; ciel.setAttribute('aria-hidden', 'true'); body.insertBefore(ciel, body.firstChild);
   function peindre() {
-    if (!cur || !(cur.e in SOIRS) || ciel.dataset.e === cur.e) return; var e = cur.e, u = D + 'so-' + e + (matchMedia('(max-width:760px)').matches ? '-m' : '') + '.webp', i = new Image(); ciel.dataset.e = e; ciel.classList.remove('la'); ciel.style.backgroundImage = '';
-    i.onload = function () { if (ciel.dataset.e !== e) return; ciel.style.backgroundImage = 'url(' + u + ')'; ciel.classList.add('la'); }; i.src = u;
+    if (!cur || !(cur.e in SOIRS) || ciel.dataset.e === cur.e) return; var e = cur.e, u = D + 'so-' + e + (matchMedia('(max-width:760px)').matches ? '-m' : '') + '.webp?v=2930', i = new Image(); ciel.dataset.e = e; ciel.classList.remove('la'); ciel.style.backgroundImage = '';
+    ciel._i = i; i.onload = function () { if (ciel.dataset.e !== e) return; ciel.style.backgroundImage = 'url(' + u + ')'; ciel.classList.add('la'); }; i.src = u;
   }
   function creditSoir(ar, e, l) {
     var f = SOIRS[e] && q1('img[src*="art-' + SOIRS[e] + '.jpg"]', ar), t = f && f.closest('figure') && q1('figcaption', f.closest('figure')); t = t ? t.textContent.trim() : e === 'virtues' ? { fr: 'Piero di Cosimo, Portrait de femme, dit de Simonetta Vespucci, vers 1490. Musée Condé, Chantilly.', it: 'Piero di Cosimo, Ritratto di donna, detto di Simonetta Vespucci, 1490 circa. Musée Condé, Chantilly.', zh: '皮耶罗·迪·科西莫，《女子肖像》，约1490年。孔代博物馆，尚蒂伊。' }[l] || 'Piero di Cosimo, Portrait of a Woman, said to be Simonetta Vespucci, c. 1490. Musée Condé, Chantilly.' : '';
     return t ? '<span class="lc-cn">' + ({ fr: 'Au fond, teinté de bleu : ', it: 'Sullo sfondo, virato in blu: ', zh: '背景（蓝色调）：' }[l] || 'Background, tinted blue: ') + esc(t) + '</span>' : '';
   }
-  /* la peinture de nuit se voit à l'ouverture, se voile pendant la lecture */
-  function voile(y, H) { root.style.setProperty('--lc-vo', (cl((y - H * .12) / (H * .7)) * .8 + .1).toFixed(3)); root.classList.toggle('lc-voile', y > 40); }
+  /* la peinture de nuit se voit à l'ouverture, et là où l'on a demandé le soir (y0) ; elle se voile, sans disparaître, pendant la lecture */
+  function voile(y, H) { var v = function (d, m) { return m + cl((d - H * .12) / (H * .7)) * (.8 - m); }; root.style.setProperty('--lc-vo', Math.min(v(y, .1), v(Math.abs(y - y0), .42)).toFixed(3)); root.classList.toggle('lc-voile', y > 40); }
   function teinte(t) { var x = function (a, c) { return 'rgb(' + a.map(function (v, i) { return Math.round(v + (c[i] - v) * t); }).join(',') + ')'; }; var s = root.classList.contains('lc-nuit') && cur, p = s ? 'rgb(12,25,36)' : x([239, 229, 211], [231, 218, 194]); root.style.setProperty('--pp', p); root.style.setProperty('--lc-mo', s ? 'rgb(92,120,136)' : x([220, 204, 176], [205, 184, 148])); if (mtc) mtc.content = s ? p : tcj; }
   function monter() {
     var ar = q1('.pv-ar', host); if (!ar) return quitter(); var l = langue(); if (!DATA[l]) return load(l, monter);
@@ -188,11 +188,31 @@
   }
   /* une-blocs.js prévient : l'essai s'ouvre depuis l'œuvre, qui vole jusqu'à sa place */
   B.vole = function (e, r, s) { if (calme || !OE[e]) return; var n = new Image(); n.className = 'lc-vol' + (OE[e][8] ? ' mul' : ''); n.alt = ''; n.src = src(e); ['left', 'top', 'width', 'height'].forEach(function (p) { n.style[p] = r[p] + 'px'; }); body.appendChild(n); vole = { e: e, n: n }; setTimeout(function () { if (vole && vole.n === n) { n.remove(); vole = null; } }, 4000); };
-  function soir(ar) { if (q1('.lc-so', ar)) return; var b = document.createElement('button'); b.type = 'button'; b.className = 'lc-so'; b.textContent = nuit ? UI[lang].jour : UI[lang].soir; b.addEventListener('click', function () { nuit = !nuit; if (nuit) peindre(); root.classList.add('lc-tombe'); setTimeout(function () { root.classList.remove('lc-tombe'); }, 1200); root.classList.toggle('lc-nuit', nuit); root.classList.toggle('lc-soir', nuit); b.textContent = nuit ? UI[lang].jour : UI[lang].soir; lire(); }); ['pointerenter', 'touchstart', 'focus'].forEach(function (v) { b.addEventListener(v, peindre, { passive: true }); }); ar.insertBefore(b, ar.firstChild); }
+  /* les pages de rubrique (.rp) et la recherche (.so) s'ouvrent par-dessus l'essai : elles ne sont jamais de nuit (demande du 23 décembre) */
+  function hors() { return !!document.querySelector('.rp.open,.so.open'); }
+  var gu = 0; function guetter() {
+    if (gu) return; gu = new MutationObserver(function () { if (!nuit || root.classList.contains('lc-nuit') !== hors()) return; net(); lire(); });
+    [].forEach.call(document.querySelectorAll('.rp,.so'), function (x) { gu.observe(x, { attributes: true, attributeFilter: ['class'] }); });
+  }
+  var tn = 0; function net() { root.classList.add('lc-net'); clearTimeout(tn); tn = setTimeout(function () { root.classList.remove('lc-net'); }, 900); }
+  /* du jour au soir d'un seul geste : on attend que l'image soit prête, puis toute la page passe ensemble (fondu du navigateur, ou d'un coup s'il ne sait pas). Jamais couche par couche : la planche claire restait visible derrière le texte */
+  function passer(b) {
+    var va = !nuit, fait = false;
+    function pose() {
+      if (!document.contains(b)) return; nuit = va; y0 = scrollY; guetter(); net(); root.classList.toggle('lc-nuit', nuit); root.classList.toggle('lc-soir', nuit); b.textContent = nuit ? UI[lang].jour : UI[lang].soir; lire();
+    }
+    function go() {
+      if (fait) return; fait = true; b._p = 0; if (!document.contains(b)) return;
+      if (document.startViewTransition && !matchMedia('(prefers-reduced-motion:reduce)').matches) { root.classList.add('lc-fondu'); var f = function () { root.classList.remove('lc-fondu'); }; document.startViewTransition(pose).finished.then(f, f); } else pose();
+    }
+    if (b._p) return; b._p = 1; if (!va) return go();
+    peindre(); var i = ciel._i; if (!i) return go(); setTimeout(go, 2500); (i.decode ? i.decode() : Promise.resolve()).then(go, go);
+  }
+  function soir(ar) { if (q1('.lc-so', ar)) return; var b = document.createElement('button'); b.type = 'button'; b.className = 'lc-so'; b.textContent = nuit ? UI[lang].jour : UI[lang].soir; b.addEventListener('click', function () { passer(b); }); ['pointerenter', 'touchstart', 'focus'].forEach(function (v) { b.addEventListener(v, peindre, { passive: true }); }); ar.insertBefore(b, ar.firstChild); }
   var tq = 0; function dem() { if (!tq) tq = requestAnimationFrame(lire); }
   function lire() {
     tq = 0; if (!cur || !cur.t || !document.contains(cur.t)) return; var H = innerHeight, c = cur.t.getBoundingClientRect(), l = cl((H * .55 - c.top) / Math.max(1, c.height - H * .1)), y = scrollY, u = UI[lang], n = Math.ceil(cur.m * (1 - l));
-    if (nuit) { var fin = cur.s ? cur.s.getBoundingClientRect().top : 1e6; root.style.setProperty('--lc-fin', Math.round(fin + y) + 'px'); root.classList.toggle('lc-nuit', fin > nav.offsetHeight + 40); voile(y, H); }   /* le soir s'arrête où l'article finit */
+    if (nuit) { root.classList.toggle('lc-nuit', !hors()); voile(y, H); }   /* la suite et le pied de page restent dans la nuit (demande du 23 décembre) ; les rubriques, jamais */
     root.style.setProperty('--lc-l', l.toFixed(4)); root.classList.toggle('lc-lit', c.top < H * .5 && c.bottom > H * .62); teinte(cl(y / Math.max(1, root.scrollHeight - H)));
 
     root.classList.toggle('lc-bas', y >= H * .7);   /* le menu reste en haut ; la barre de lecture vient dessous */

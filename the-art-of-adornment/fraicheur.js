@@ -5,7 +5,8 @@
 (function () {
   if (!window.fetch) return;
   var DIR = (window.TAOA_BASE || '') + '/', dernier = 0;
-  function surLaUne() { return location.pathname.replace(/\/$/, '') === (window.TAOA_BASE || ''); }
+  /* 23 décembre : un essai aussi, tant que la lecture n'est pas commencée (en haut de page, de jour) */
+  function surLaUne() { var c = document.documentElement.classList; return location.pathname.replace(/\/$/, '') === (window.TAOA_BASE || '') || c.contains('lc-on') && !c.contains('lc-soir') && scrollY < 200; }
   function voir() {
     if (document.visibilityState === 'hidden' || !surLaUne() || Date.now() - dernier < 20000) return;
     dernier = Date.now();
@@ -15,10 +16,12 @@
       var neuf = L.filter(function (x) { return !document.querySelector('[' + x + ']'); }).join();
       if (!neuf || !surLaUne()) return;
       try { if (sessionStorage.getItem('taoa-maj') === neuf) return; sessionStorage.setItem('taoa-maj', neuf); } catch (e) { return; }
-      location.reload();
+      /* un essai passe par l'adresse « ?p= » (404.html), que le navigateur garde à part : on la rafraîchit aussi */
+      var ch = location.pathname.slice((window.TAOA_BASE || '').length), va = function () { location.reload(); };
+      if (ch.length > 1) fetch(DIR + '?p=' + encodeURIComponent(ch), { cache: 'reload' }).then(va, va); else va();
     }).catch(function () {});
   }
   document.addEventListener('visibilitychange', voir);
   window.addEventListener('pageshow', function (e) { if (e.persisted) voir(); });
-  voir();
+  voir(); setTimeout(voir, 2500);   /* un essai n'est monté qu'un peu après l'ouverture */
 })();
