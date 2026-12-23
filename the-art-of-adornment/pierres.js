@@ -55,13 +55,14 @@
 
   function lancer(pi, L) {
     if (scene) scene.fin = true;
-    var S = scene = { fin: false, vu: false, cur: 0, dep: 0, mx: 0, my: 0, ax: 0, ay: 0 };
+    var S = scene = { fin: false, vu: false, cur: 0, dep: 0, mx: 0, my: 0, ax: 0, ay: 0, ang: null, inc: .72, va: .5, vi: 0, tire: false, main: false, lache: -99, px: 0, py: 0, der: null };
     var C = [].slice.call(pi.querySelectorAll('canvas')), dpr = Math.min(2, window.devicePixelRatio || 1);
     C.forEach(function (c) { c.width = c.height = Math.min(820, Math.round(+c.dataset.px * dpr)); });
     var horloge = function () { return window.LP_CLOCK != null ? window.LP_CLOCK : performance.now() / 1000; };
     var gn = pi.querySelector('.lp-gn'), et = pi.querySelector('.lp-et'), sn = pi.querySelector('.lp-sn');
     function teinte(n) { var c = MOTEUR.couleur(n); pi.style.setProperty('--lp-c', rgb(c, 1.1)); }
     function sel(i, t) {
+      if (i !== S.cur) { S.inc = .72; S.va = .5; S.vi = 0; S.main = false; }
       S.cur = i; S.dep = t; [].forEach.call(pi.querySelectorAll('[data-i]'), function (e) { e.classList.toggle('on', +e.dataset.i === i); });
       if (gn) { gn.textContent = L[i]; gn.style.fontSize = '100px'; var w = gn.offsetWidth, W = sn.clientWidth; gn.style.fontSize = Math.min(250, 100 * W * .985 / w) + 'px'; }
       teinte(L[i]);
@@ -73,17 +74,41 @@
       pi.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('.lp-ec a[data-i]'); if (a && !e.metaKey && !e.ctrlKey) { e.preventDefault(); sel(+a.dataset.i, horloge()); S.vu = true; } });
       window.addEventListener('resize', function () { if (!S.fin) sel(S.cur, S.dep); });
     }
+    /* la pierre se prend en main (23 décembre) : on la fait tourner dans tous les sens, elle suit un peu le geste, garde son élan, puis reprend sa rotation.
+       La molette et le défilement vertical au doigt restent à la page. */
+    var pr0 = V === 's' && pi.querySelector('.lp-p'), INC = function (v) { return Math.max(.02, Math.min(3.1, v)); };
+    if (pr0) {
+      pr0.classList.add('lp-main');
+      pr0.addEventListener('pointerdown', function (e) {
+        if (e.button) return; if (e.pointerType === 'mouse') e.preventDefault();
+        S.ang += S.ax * .9; S.inc = INC(S.inc - S.ay * .28); S.ax = S.ay = 0; S.tire = S.main = true; S.va = S.vi = 0;
+        S.x = S.x0 = e.clientX; S.y = S.y0 = e.clientY; S.tm = performance.now(); try { pr0.setPointerCapture(e.pointerId); } catch (err) { /* pointeur déjà relâché */ } pr0.classList.add('tire');
+      });
+      pr0.addEventListener('pointermove', function (e) {
+        if (!S.tire) return; var n = performance.now(), dt = Math.max(8, n - S.tm) / 1000, da = (e.clientX - S.x) * .011, di = -(e.clientY - S.y) * .009;
+        S.ang += da; S.inc = INC(S.inc + di); S.va += (da / dt - S.va) * .4; S.vi += (di / dt - S.vi) * .4; S.x = e.clientX; S.y = e.clientY; S.tm = n;
+      });
+      var lacher = function () { if (!S.tire) return; S.tire = false; S.lache = horloge(); pr0.classList.remove('tire'); if (performance.now() - S.tm > 90) S.va = S.vi = 0; S.va = Math.max(-9, Math.min(9, S.va)); S.vi = Math.max(-5, Math.min(5, S.vi)); };
+      pr0.addEventListener('pointerup', lacher); pr0.addEventListener('pointercancel', lacher); pr0.addEventListener('lostpointercapture', lacher);
+    }
     var DUR = 13, tr = pi.querySelector('.lp-tr'), nb = pi.querySelector('.lp-nb'), A = tr ? [].slice.call(tr.children) : [];
     function image() {
       if (S.fin || !document.body.contains(pi)) return; requestAnimationFrame(image);
       var r = pi.getBoundingClientRect(), vis = r.bottom > 0 && r.top < innerHeight; if (!vis && window.LP_CLOCK == null) return;
       var T = horloge(); if (!S.vu) { S.vu = true; S.dep = T; }
-      S.ax += (S.mx - S.ax) * .06; S.ay += (S.my - S.ay) * .06;
+      S.ax += ((S.main ? 0 : S.mx) - S.ax) * .06; S.ay += ((S.main ? 0 : S.my) - S.ay) * .06;
       if (V === 's') {
-        var u = T - S.dep; if (u > DUR) { sel((S.cur + 1) % L.length, T); u = 0; }
+        var dt = S.der == null ? 0 : Math.max(0, Math.min(.1, T - S.der)); S.der = T; if (S.ang == null) S.ang = T * .5;
+        if (S.tire) S.dep += dt;
+        else { S.ang += S.va * dt; S.va += (.5 - S.va) * Math.min(1, dt * 1.5); if (S.vi) { S.inc = INC(S.inc + S.vi * dt); S.vi *= Math.max(0, 1 - dt * 3); if (Math.abs(S.vi) < .01) S.vi = 0; } }
+        /* le déplacement, retenu comme par un ressort */
+        var gx = S.tire ? S.x - S.x0 : 0, gy = S.tire ? S.y - S.y0 : 0, gl = Math.sqrt(gx * gx + gy * gy), gk = gl ? 46 * (1 - Math.exp(-gl / 260)) / gl : 0;
+        S.px += (gx * gk - S.px) * Math.min(1, dt * 9); S.py += (gy * gk - S.py) * Math.min(1, dt * 9);
+        if (pr0) pr0.style.transform = Math.abs(S.px) + Math.abs(S.py) > .1 ? 'translate3d(' + S.px.toFixed(1) + 'px,' + S.py.toFixed(1) + 'px,0)' : '';
+        var u = T - S.dep; if (u > DUR && !S.tire && T - S.lache > 8) { sel((S.cur + 1) % L.length, T); u = 0; }
         var t = ease((u - 1.4) / 6);
         if (et) { et.style.setProperty('--lp-t', t.toFixed(3)); et.dataset.e = t < .04 ? 0 : t < .72 ? 1 : 2; }
-        MOTEUR.dessiner(C[0], L[S.cur], t, T * .5 + S.ax * .9, 2, .72 - S.ay * .28);
+        MOTEUR.dessiner(C[0], L[S.cur], t, S.ang + S.ax * .9, 2, S.inc - S.ay * .28);
       } else {
         /* la rivière : la piste glisse vers la gauche avec le défilement ; la pierre est taillée à mesure qu'elle traverse l'écran */
         var W = innerWidth, pr = window.LP_PROG != null ? window.LP_PROG : Math.max(0, Math.min(1, (innerHeight - r.top) / (innerHeight + r.height)));
@@ -98,7 +123,7 @@
       }
     }
     requestAnimationFrame(image);
-    window.LP_SEL = function (i) { sel(i, horloge()); };
+    window.LP_SEL = function (i) { sel(i, horloge()); }; window.LP_ETAT = function () { return { ang: S.ang, inc: S.inc, va: S.va, x: S.px, y: S.py, cur: L[S.cur] }; };
   }
   new MutationObserver(construire).observe(document.documentElement, { childList: true, subtree: true });
   construire();

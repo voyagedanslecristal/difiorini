@@ -360,3 +360,42 @@ html[class*=v21-tl] .v21-t.on,html[class*=v21-tl] .v21-t.hv{scale:2.1}
   clip-path:polygon(evenodd,50% 5%,95% 50%,50% 95%,5% 50%,50% 5%,50% 19%,19% 50%,50% 81%,81% 50%,50% 19%)}
 .mp-cur svg{opacity:0}
 .mp-cur.lnk{clip-path:polygon(50% 5%,95% 50%,50% 95%,5% 50%)}
+
+/* ═══ 23 décembre, 8 h 54 (Laura-Rachel) : « améliore encore la ligne chronologique… le gros point rouge, la façon dont sont écrites les dates et les siècles, le septembre 1792 Paris… bien plus joli. Et moins collé à INDEX DES LIEUX ».
+   La poussière d'étoiles reste ; trois finitions à l'essai : ?fy=1 l'étoile · ?fy=2 l'anneau · ?fy=3 le grain rouge fin. ═══ */
+html.v21-fy1 .v21-t.on,html.v21-fy1 .v21-t.hv{width:15px!important;height:15px!important;margin-left:-7.5px!important;scale:1;border-radius:0;background:#26221E;box-shadow:none;clip-path:polygon(50% 0,57% 43%,100% 50%,57% 57%,50% 100%,43% 57%,0 50%,43% 43%)}
+html.v21-fy2 .v21-t.on,html.v21-fy2 .v21-t.hv{width:15px!important;height:15px!important;margin-left:-7.5px!important;scale:1;box-sizing:border-box;border:1px solid #26221E;background:radial-gradient(circle,#B48E45 0 2.6px,rgba(180,142,69,0) 3.2px);box-shadow:none}
+html.v21-fy3 .v21-t.on,html.v21-fy3 .v21-t.hv{width:7px!important;height:7px!important;margin-left:-3.5px!important;scale:1;background:#A12C1C;box-shadow:none}
+@media (min-width:760px){
+html[class*=v21-fy] #host .tg > .mp-era.v19{margin-top:58px!important}
+html.v21-fy1 #host .tg > .mp-era.v19 .en{font:500 10px/1 Outfit,'Noto Serif SC',sans-serif!important;letter-spacing:.26em;text-transform:uppercase;color:#8A8076!important}
+html.v21-fy1 #host .tg > .mp-era.v19 .en .nm{top:6px}
+html.v21-fy1 #host .tg > .mp-era.v19 .yr{font-size:27px!important;color:#BEA476!important;margin-top:80px!important}
+html.v21-fy1 .v21-lb{top:120px;gap:7px}
+html.v21-fy1 .v21-lb b{order:1;font:italic 400 22px/1 'EB Garamond','Noto Serif SC',serif}
+html.v21-fy1 .v21-lb em{order:2;color:#A8884E;font-size:8.5px}
+html.v21-fy1 #host .tg > .mp-era.v19 .ew{height:158px}
+html.v21-fy2 #host .tg > .mp-era.v19 .en{font-size:19px!important;color:#6A6058!important}
+html.v21-fy2 #host .tg > .mp-era.v19 .yr{font:500 10.5px/1 Outfit,sans-serif!important;letter-spacing:.2em;color:#6E655C!important;margin-top:76px!important}
+html.v21-fy2 .v21-lb{top:102px;flex-direction:row-reverse;align-items:baseline;gap:7px}
+html.v21-fy2 .v21-lb b{font:italic 400 19px/1 'EB Garamond','Noto Serif SC',serif}
+html.v21-fy2 .v21-lb b::after{content:','}
+html.v21-fy2 .v21-lb em{font:italic 400 17px/1 'EB Garamond','Noto Serif SC',serif;letter-spacing:0;text-transform:lowercase;color:#6A6058}
+html.v21-fy2 #host .tg > .mp-era.v19 .ew{height:128px}
+html.v21-fy3 #host .tg > .mp-era.v19 .yr{font:400 20px/1 'EB Garamond',serif!important;font-variant-numeric:oldstyle-nums!important;color:#4A433C!important;margin-top:78px!important}
+html.v21-fy3 .v21-lb{top:110px;gap:6px}
+html.v21-fy3 .v21-lb b{order:1;font-size:20px}
+html.v21-fy3 .v21-lb em{order:2;font-size:8px;color:#A12C1C}
+html.v21-fy3 #host .tg > .mp-era.v19 .ew{height:146px}
+}
+
+/* 23 décembre, 8 h 56 (Laura-Rachel) : « gros bug sur l'index des lieux » : la frise (années, grains, étiquette) restait par-dessus l'index ouvert. L'index ouvert passe devant et la frise s'efface ;
+   l'index commence sous sa ligne de commandes, « Fermer » a sa place, le cadre de focus du bouton ne colle plus au mot. */
+#host .tg > .mp-ix{z-index:40!important}
+#host .tg:has(> .mp-ix.open) > .mp-era.v19{visibility:hidden!important}
+#host .tg:has(> .mp-ix.open) > .mp-era.v19 *{visibility:hidden!important}
+#host .tg .mp-ixb:focus-visible{outline-offset:7px}
+
+/* 23 décembre : l'étiquette du lieu garde sa largeur au bord de la frise (elle était coupée pendant le voyage) */
+.v21-lb{width:max-content}
+.v21-lb b,.v21-lb em{white-space:nowrap}

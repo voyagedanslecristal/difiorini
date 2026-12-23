@@ -563,6 +563,16 @@
 "pl": "taille ovale, tonnelet, teinte #1D3F96"
 },
 {
+"n": "Saphir padparadscha",
+"m": "Corindon · pierres précieuses · dureté 9 · système trigonal",
+"t": [
+"Un saphir entre le rose et l’orangé, dont le nom, venu du cinghalais, désigne la couleur du lotus. Le Sri Lanka en reste la source de référence, et les gemmologues discutent encore des limites exactes de cette teinte, l’une des plus rares du corindon."
+],
+"j": "",
+"g": "Gisements : Sri Lanka, Madagascar, Tanzanie. Sur l’atlas : Ratnapura.",
+"pl": "taille coussin, tonnelet, teinte #F2A07B"
+},
+{
 "n": "Alexandrite",
 "m": "Chrysobéryl · pierres fines · dureté 8,5 · système orthorhombique",
 "t": [
@@ -571,6 +581,16 @@
 "j": "",
 "g": "Gisements : Oural, Sri Lanka, Brésil. Sur l’atlas : Ekaterinbourg.",
 "pl": "taille coussin, prisme orthorhombique, teintes #2F7A5A, #8C2F5E"
+},
+{
+"n": "Œil-de-chat",
+"m": "Chrysobéryl · pierres fines · dureté 8,5 · système orthorhombique",
+"t": [
+"Un chrysobéryl traversé de fines aiguilles parallèles, qui renvoient la lumière en une seule ligne claire, mobile comme la pupille d’un chat. Seule la taille en cabochon la fait paraître, et la bague de fiançailles offerte en 1879 par le duc de Connaught la met à la mode dans l’Angleterre victorienne."
+],
+"j": "",
+"g": "Gisements : Sri Lanka, Inde, Brésil. Sur l’atlas : Ratnapura. Dans l’encyclopédie : Cabochon, Inclusion.",
+"pl": "cabochon, galet roulé, teinte #B7A24A"
 },
 {
 "n": "Spinelle",
@@ -613,6 +633,26 @@
 "pl": "taille émeraude, prisme hexagonal, teinte #86C5D8"
 },
 {
+"n": "Morganite",
+"m": "Béryl · pierres fines · dureté 7,5 à 8 · système hexagonal",
+"t": [
+"Le béryl rose, entre la pêche et la fleur de cerisier, coloré par le manganèse. Le gemmologue George Kunz lui donne son nom en 1910, d’après des cristaux de Madagascar, en hommage au banquier et collectionneur John Pierpont Morgan."
+],
+"j": "",
+"g": "Gisements : Madagascar, Brésil, Californie, Afghanistan.",
+"pl": "taille émeraude, prisme hexagonal, teinte #F0B7A8"
+},
+{
+"n": "Héliodore",
+"m": "Béryl · pierres fines · dureté 7,5 à 8 · système hexagonal",
+"t": [
+"Le béryl jaune, dont le nom grec signifie le don du soleil. Trouvé en Namibie en 1910, dans une roche qui livre aussi des aigues-marines, il doit au fer sa couleur, du citron à l’or."
+],
+"j": "",
+"g": "Gisements : Namibie, Brésil, Ukraine, Madagascar.",
+"pl": "taille émeraude, prisme hexagonal, teinte #EFCB4A"
+},
+{
 "n": "Zircon",
 "m": "Silicate de zirconium · pierres fines · dureté 7,5 · système quadratique",
 "t": [
@@ -631,6 +671,66 @@
 "j": "",
 "g": "Gisements : Brésil, Afghanistan, Nigeria, Californie.",
 "pl": "plaque, prisme trigonal, teintes #D9507A, #3F9460"
+},
+{
+"n": "Tsavorite",
+"m": "Grenat grossulaire · pierres fines · dureté 7 à 7,5 · système cubique",
+"t": [
+"Un grenat d’un vert franc, coloré par le vanadium et le chrome, que le géologue Campbell Bridges découvre en Tanzanie en 1967, puis au Kenya. Tiffany le lance en 1974 sous un nom emprunté au parc kényan de Tsavo."
+],
+"j": "",
+"g": "Gisements : Kenya, Tanzanie, Madagascar.",
+"pl": "taille ovale, dodécaèdre, teinte #1F9A4C"
+},
+{
+"n": "Spessartite",
+"m": "Grenat spessartine · pierres fines · dureté 7 à 7,5 · système cubique",
+"t": [
+"Le grenat orangé, coloré par le manganèse, qui tient son nom du massif du Spessart, en Bavière. Au début des années 1990, la Namibie en révèle des cristaux d’un orange si vif qu’on les appelle grenats mandarine."
+],
+"j": "",
+"g": "Gisements : Namibie, Nigeria, Madagascar, Tanzanie.",
+"pl": "taille coussin, dodécaèdre, teinte #E8641C"
+},
+{
+"n": "Rhodolite",
+"m": "Grenat pyrope et almandin · pierres fines · dureté 7 à 7,5 · système cubique",
+"t": [
+"Un grenat d’un rose pourpre, à mi-chemin du pyrope et de l’almandin, décrit en 1898 en Caroline du Nord. Son nom grec, la pierre rose, dit sa couleur, plus claire et plus vive que celle des grenats de Bohême."
+],
+"j": "",
+"g": "Gisements : Tanzanie, Sri Lanka, Inde, Mozambique.",
+"pl": "taille ovale, dodécaèdre, teinte #B8325E"
+},
+{
+"n": "Tourmaline Paraíba",
+"m": "Borosilicate · pierres fines · dureté 7 à 7,5 · système trigonal",
+"t": [
+"Une tourmaline d’un bleu vert presque électrique, qu’elle doit au cuivre. Découverte à la fin des années 1980 dans l’État brésilien de la Paraíba, puis retrouvée au Nigeria et au Mozambique, elle compte parmi les gemmes les plus chères au carat."
+],
+"j": "",
+"g": "Gisements : Brésil, Mozambique, Nigeria.",
+"pl": "taille ovale, prisme trigonal, teinte #18C1C9"
+},
+{
+"n": "Rubellite",
+"m": "Borosilicate · pierres fines · dureté 7 à 7,5 · système trigonal",
+"t": [
+"La tourmaline rouge ou d’un rose soutenu, que son nom latin rapproche du rubis, avec lequel on la confond longtemps. Il faut attendre 1922 pour que le minéralogiste Alexandre Fersman reconnaisse une rubellite dans l’un des plus fameux rubis de la couronne de Russie."
+],
+"j": "Le Rubis de César, 255,75 carats, offert en 1777 par Gustave III de Suède à Catherine II et conservé au Kremlin.",
+"g": "Gisements : Brésil, Nigeria, Madagascar, Afghanistan. Sur l’atlas : Moscou.",
+"pl": "taille émeraude, prisme trigonal, teinte #B8184A"
+},
+{
+"n": "Iolite",
+"m": "Cordiérite · pierres fines · dureté 7 à 7,5 · système orthorhombique",
+"t": [
+"Une pierre qui change de couleur avec l’angle du regard, bleu violet d’un côté, jaune pâle ou presque incolore de l’autre, si bien que le lapidaire doit chercher le bon sens avant de tailler. Son nom vient du grec ion, la violette."
+],
+"j": "",
+"g": "Gisements : Inde, Sri Lanka, Madagascar.",
+"pl": "taille émeraude, prisme orthorhombique, teinte #4B4FA3"
 },
 {
 "n": "Améthyste",
@@ -671,6 +771,16 @@
 "j": "Les boucles d’or et de grenats cloisonnés du tumulus de Sutton Hoo.",
 "g": "Gisements : Bohême, Inde, Sri Lanka, Afrique de l’Est. Sur l’atlas : Prague, Sutton Hoo. Dans l’encyclopédie : Cloisonné, Taille en rose.",
 "pl": "taille en rose, dodécaèdre, teinte #7A1C2C"
+},
+{
+"n": "Œil-de-tigre",
+"m": "Quartz · pierres fines · dureté 7 · système trigonal",
+"t": [
+"Un quartz brun et doré, où des fibres de crocidolite, un amiante altéré par l’oxydation, font glisser un reflet de soie d’un bord à l’autre de la pierre. L’Afrique du Sud en fournit l’essentiel, et sa variante bleue, moins altérée, s’appelle œil-de-faucon."
+],
+"j": "",
+"g": "Gisements : Afrique du Sud, Australie, Inde. Dans l’encyclopédie : Cabochon.",
+"pl": "cabochon, galet roulé, teintes #6B3A12, #D9A441"
 },
 {
 "n": "Agate",
@@ -723,6 +833,66 @@
 "pl": "taille brillant, dodécaèdre, teinte #3DA24E"
 },
 {
+"n": "Calcédoine",
+"m": "Calcédoine · pierres fines · dureté 6,5 à 7 · système microcristallin",
+"t": [
+"Un quartz en cristaux si fins que l’œil ne les distingue pas, d’un gris bleuté de brume quand il porte ce seul nom, et dont l’agate, l’onyx et la cornaline sont des variétés. Il rappelle Chalcédoine, cité grecque du Bosphore, et les graveurs de Babylone y taillent des sceaux."
+],
+"j": "",
+"g": "Gisements : Turquie, Namibie, Brésil. Dans l’encyclopédie : Intaille.",
+"pl": "cabochon, galet roulé, teinte #A9B9CC"
+},
+{
+"n": "Chrysoprase",
+"m": "Calcédoine · pierres fines · dureté 6,5 à 7 · système microcristallin",
+"t": [
+"La calcédoine vert pomme, colorée par le nickel, dont le nom grec unit l’or et le poireau. Frédéric II de Prusse, maître de la Silésie d’où on l’extrait, en fait sa pierre favorite et la donne à monter sur ses tabatières d’or."
+],
+"j": "Les tabatières en chrysoprase de Frédéric II, dont une au Victoria and Albert Museum, à Londres.",
+"g": "Gisements : Silésie, Australie, Tanzanie. Dans l’encyclopédie : Cabochon.",
+"pl": "cabochon, galet roulé, teinte #6FBF73"
+},
+{
+"n": "Sardoine",
+"m": "Calcédoine · pierres fines · dureté 6,5 à 7 · système microcristallin",
+"t": [
+"La calcédoine brune, du miel au brun rouge, sœur plus sombre de la cornaline. Quand elle alterne avec des couches blanches, on l’appelle sardonyx, et les graveurs romains en tirent leurs plus grands camées, un personnage par couche de couleur."
+],
+"j": "Le Grand Camée de France, sardonyx à cinq couches, à la Bibliothèque nationale de France.",
+"g": "Gisements : Inde, Brésil, Uruguay. Dans l’encyclopédie : Camée, Intaille.",
+"pl": "plaque, galet roulé, teintes #6A2E16, #D9B48C"
+},
+{
+"n": "Héliotrope",
+"m": "Calcédoine · pierres fines · dureté 6,5 à 7 · système microcristallin",
+"t": [
+"Une calcédoine d’un vert sombre semée de points rouges, dus à l’oxyde de fer. Le Moyen Âge chrétien y voit les gouttes du sang du Christ tombées au pied de la croix, et Pline rapporte que les magiciens lui prêtent le don de rendre invisible."
+],
+"j": "",
+"g": "Gisements : Inde, Brésil, Australie. Dans l’encyclopédie : Talisman, Intaille.",
+"pl": "cabochon, galet roulé, teintes #1F4A35, #A3231C"
+},
+{
+"n": "Jaspe",
+"m": "Calcédoine · pierres fines · dureté 6,5 à 7 · système microcristallin",
+"t": [
+"Une calcédoine rendue opaque par les argiles et les oxydes de fer, rouge, jaune, brune ou verte. L’Égypte taille dans le jaspe rouge l’amulette du nœud d’Isis, et Florence l’assemble en tableaux de pierres dures."
+],
+"j": "",
+"g": "Gisements : Égypte, Oural, Inde, Madagascar. Sur l’atlas : Florence. Dans l’encyclopédie : Amulette, Intaille.",
+"pl": "plaque, galet roulé, teintes #8E2F1E, #C98B4A"
+},
+{
+"n": "Kunzite",
+"m": "Spodumène · pierres fines · dureté 6,5 à 7 · système monoclinique",
+"t": [
+"Le spodumène rose lilas, trouvé en Californie en 1902 et nommé l’année suivante en l’honneur de George Kunz, le gemmologue de Tiffany. Sa couleur pâlit à la lumière du soleil, si bien qu’on la réserve volontiers au soir."
+],
+"j": "",
+"g": "Gisements : Afghanistan, Brésil, Madagascar, Californie.",
+"pl": "taille émeraude, prisme aplati, teinte #DDA6D6"
+},
+{
 "n": "Jade",
 "m": "Jadéite et néphrite · pierres fines · dureté 6 à 7 · système monoclinique",
 "t": [
@@ -753,6 +923,26 @@
 "pl": "cabochon, galet roulé, teinte #E5EBF1"
 },
 {
+"n": "Marcassite",
+"m": "Pyrite · pierres fines · dureté 6 à 6,5 · système cubique",
+"t": [
+"Sous ce nom, les joailliers désignent la pyrite, plus stable que la vraie marcassite, qui s’altère à l’humidité. Taillée en petites roses et sertie sur argent, elle scintille au XVIIIᵉ siècle à la place du diamant, puis revient avec le deuil victorien et l’Art déco."
+],
+"j": "",
+"g": "Gisements : Espagne, Italie, Pérou. Dans l’encyclopédie : Taille en rose, Bijou de deuil.",
+"pl": "taille en rose, cube, teinte #8C7F5E"
+},
+{
+"n": "Labradorite",
+"m": "Feldspath · pierres fines · dureté 6 à 6,5 · système triclinique",
+"t": [
+"Un feldspath gris où s’allument, sous un certain angle, des plages bleues, vertes ou dorées, nées de l’interférence de la lumière entre des lamelles invisibles. Les missionnaires moraves la recueillent au XVIIIᵉ siècle sur la côte du Labrador, et la Finlande en donne une variété plus vive, la spectrolite."
+],
+"j": "",
+"g": "Gisements : Labrador, Finlande, Madagascar. Dans l’encyclopédie : Cabochon.",
+"pl": "cabochon, galet roulé, teintes #39424A, #2F7FB5"
+},
+{
 "n": "Opale",
 "m": "Silice hydratée · pierres fines · dureté 5,5 à 6,5 · système amorphe",
 "t": [
@@ -761,6 +951,16 @@
 "j": "",
 "g": "Gisements : Australie, Éthiopie, Mexique. Sur l’atlas : Coober Pedy. Dans l’encyclopédie : Cabochon, Art nouveau.",
 "pl": "cabochon, galet roulé, teinte #E7EEF0"
+},
+{
+"n": "Hématite",
+"m": "Oxyde de fer · pierres fines · dureté 5,5 à 6,5 · système trigonal",
+"t": [
+"Un oxyde de fer d’un gris d’acier, dont la poudre est rouge, d’où son nom grec, la pierre de sang. La même matière donne l’ocre des premiers ornements, et les graveurs de Babylone, au début du IIᵉ millénaire avant notre ère, la préfèrent pour leurs sceaux."
+],
+"j": "",
+"g": "Gisements : Brésil, Angleterre, Maroc, Italie. Dans l’encyclopédie : Intaille.",
+"pl": "cabochon, galet roulé, teinte #4A4A50"
 },
 {
 "n": "Turquoise",
@@ -783,6 +983,26 @@
 "pl": "cabochon, galet roulé, teinte #1F3D97"
 },
 {
+"n": "Sphène",
+"m": "Titanite · pierres fines · dureté 5 à 5,5 · système monoclinique",
+"t": [
+"Une gemme jaune à verte dont les feux dépassent ceux du diamant, mais trop tendre pour se porter sans précaution. Son nom vient du mot grec qui désigne le coin, d’après la forme de ses cristaux."
+],
+"j": "",
+"g": "Gisements : Madagascar, Pakistan, Brésil, Suisse. Dans l’encyclopédie : Feux.",
+"pl": "taille brillant, cristal en coin, teinte #B9C23A"
+},
+{
+"n": "Obsidienne",
+"m": "Verre volcanique · pierres fines · dureté 5 à 5,5 · système amorphe",
+"t": [
+"Un verre né d’une lave refroidie trop vite pour cristalliser, d’un noir de miroir, et dont les éclats coupent mieux que l’acier. Les Aztèques en polissent des miroirs de divination, attributs du dieu Tezcatlipoca, dont le nom veut dire miroir fumant."
+],
+"j": "Le miroir aztèque de John Dee, astrologue d’Élisabeth Iʳᵉ, au British Museum.",
+"g": "Gisements : Mexique, Turquie, Italie, Islande. Sur l’atlas : Palenque.",
+"pl": "cabochon, galet roulé, teinte #15151A"
+},
+{
 "n": "Malachite",
 "m": "Carbonate de cuivre · pierres fines · dureté 3,5 à 4 · système monoclinique",
 "t": [
@@ -791,6 +1011,16 @@
 "j": "",
 "g": "Gisements : Oural, Congo, Zambie. Sur l’atlas : Saint-Pétersbourg, Ekaterinbourg.",
 "pl": "plaque, grappe, teintes #0F6B45, #3FAE7A"
+},
+{
+"n": "Rhodochrosite",
+"m": "Carbonate de manganèse · pierres fines · dureté 3,5 à 4 · système trigonal",
+"t": [
+"Un carbonate de manganèse aux rubans roses et blancs, que l’on tranche dans des stalactites formées au fond de mines d’argent. L’Argentine, qui l’appelle la rose des Incas, en a fait sa pierre nationale, tandis que le Colorado livre des cristaux rouges et transparents."
+],
+"j": "L’Alma King, le plus grand cristal connu, au musée de la Nature et des Sciences de Denver.",
+"g": "Gisements : Argentine, Colorado, Pérou, Afrique du Sud.",
+"pl": "plaque, stalactite, teintes #D8607A, #F6DAD9"
 },
 {
 "n": "Corail",
@@ -813,6 +1043,16 @@
 "pl": "perle, perles, teinte #F2ECE3"
 },
 {
+"n": "Nacre",
+"m": "Aragonite · gemmes organiques · dureté 3,5 · système organique",
+"t": [
+"La paroi intérieure de certains coquillages, faite de lamelles d’aragonite si minces que la lumière s’y divise en reflets roses et verts. C’est la matière même de la perle, que l’on découpe en plaques pour les boîtes, les cadrans et les incrustations."
+],
+"j": "",
+"g": "Gisements : Polynésie, Australie, golfe Persique. Sur l’atlas : Nara, Toba.",
+"pl": "plaque, coquille, teinte #E9E4DA"
+},
+{
 "n": "Jais",
 "m": "Lignite · gemmes organiques · dureté 2,5 à 4 · système organique",
 "t": [
@@ -821,6 +1061,26 @@
 "j": "",
 "g": "Gisements : Whitby, Espagne, Turquie. Sur l’atlas : Whitby. Dans l’encyclopédie : Bijou de deuil.",
 "pl": "taille en rose, galet roulé, teinte #17171A"
+},
+{
+"n": "Ivoire",
+"m": "Dentine · gemmes organiques · dureté 2,5 · système organique",
+"t": [
+"La matière des défenses d’éléphant ou de mammouth, d’un blanc chaud et d’un grain si serré qu’elle prend le détail le plus fin. L’humanité s’en pare depuis plus de trente mille ans, mais le commerce international en est interdit depuis 1989, pour sauver l’éléphant d’Afrique."
+],
+"j": "La Dame de Brassempouy, en ivoire de mammouth, au musée d’Archéologie nationale.",
+"g": "Gisements : Afrique, Asie, Sibérie. Sur l’atlas : Sungir, Arcy-sur-Cure.",
+"pl": "plaque, défense, teinte #EFE3C8"
+},
+{
+"n": "Écaille",
+"m": "Kératine · gemmes organiques · dureté 2,5 · système organique",
+"t": [
+"Les plaques blondes et brunes de la carapace de la tortue imbriquée, que la chaleur ramollit et permet de mouler ou de souder. Naples et Paris y incrustent aux XVIIᵉ et XVIIIᵉ siècles de minuscules points d’or, le piqué, avant que la protection de l’espèce, dans les années 1970, n’en ferme le commerce."
+],
+"j": "",
+"g": "Gisements : Mers tropicales, Caraïbes, océan Indien.",
+"pl": "plaque, plaque de carapace, teintes #3A1D0E, #C98A3C"
 },
 {
 "n": "Ambre",
@@ -869,12 +1129,28 @@
 "Cachemire, Sri Lanka, Birmanie, Madagascar"
 ],
 [
+"Saphir padparadscha",
+"Corindon",
+"Pierres précieuses",
+"9",
+"trigonal",
+"Sri Lanka, Madagascar, Tanzanie"
+],
+[
 "Alexandrite",
 "Chrysobéryl",
 "Pierres fines",
 "8,5",
 "orthorhombique",
 "Oural, Sri Lanka, Brésil"
+],
+[
+"Œil-de-chat",
+"Chrysobéryl",
+"Pierres fines",
+"8,5",
+"orthorhombique",
+"Sri Lanka, Inde, Brésil"
 ],
 [
 "Spinelle",
@@ -909,6 +1185,22 @@
 "Brésil, Madagascar, Pakistan, Nigeria"
 ],
 [
+"Morganite",
+"Béryl",
+"Pierres fines",
+"7,5 à 8",
+"hexagonal",
+"Madagascar, Brésil, Californie, Afghanistan"
+],
+[
+"Héliodore",
+"Béryl",
+"Pierres fines",
+"7,5 à 8",
+"hexagonal",
+"Namibie, Brésil, Ukraine, Madagascar"
+],
+[
 "Zircon",
 "Silicate de zirconium",
 "Pierres fines",
@@ -923,6 +1215,54 @@
 "7 à 7,5",
 "trigonal",
 "Brésil, Afghanistan, Nigeria, Californie"
+],
+[
+"Tsavorite",
+"Grenat grossulaire",
+"Pierres fines",
+"7 à 7,5",
+"cubique",
+"Kenya, Tanzanie, Madagascar"
+],
+[
+"Spessartite",
+"Grenat spessartine",
+"Pierres fines",
+"7 à 7,5",
+"cubique",
+"Namibie, Nigeria, Madagascar, Tanzanie"
+],
+[
+"Rhodolite",
+"Grenat pyrope et almandin",
+"Pierres fines",
+"7 à 7,5",
+"cubique",
+"Tanzanie, Sri Lanka, Inde, Mozambique"
+],
+[
+"Tourmaline Paraíba",
+"Borosilicate",
+"Pierres fines",
+"7 à 7,5",
+"trigonal",
+"Brésil, Mozambique, Nigeria"
+],
+[
+"Rubellite",
+"Borosilicate",
+"Pierres fines",
+"7 à 7,5",
+"trigonal",
+"Brésil, Nigeria, Madagascar, Afghanistan"
+],
+[
+"Iolite",
+"Cordiérite",
+"Pierres fines",
+"7 à 7,5",
+"orthorhombique",
+"Inde, Sri Lanka, Madagascar"
 ],
 [
 "Améthyste",
@@ -955,6 +1295,14 @@
 "6,5 à 7,5",
 "cubique",
 "Bohême, Inde, Sri Lanka, Afrique de l’Est"
+],
+[
+"Œil-de-tigre",
+"Quartz",
+"Pierres fines",
+"7",
+"trigonal",
+"Afrique du Sud, Australie, Inde"
 ],
 [
 "Agate",
@@ -997,6 +1345,54 @@
 "Oural, Namibie, Madagascar"
 ],
 [
+"Calcédoine",
+"Calcédoine",
+"Pierres fines",
+"6,5 à 7",
+"microcristallin",
+"Turquie, Namibie, Brésil"
+],
+[
+"Chrysoprase",
+"Calcédoine",
+"Pierres fines",
+"6,5 à 7",
+"microcristallin",
+"Silésie, Australie, Tanzanie"
+],
+[
+"Sardoine",
+"Calcédoine",
+"Pierres fines",
+"6,5 à 7",
+"microcristallin",
+"Inde, Brésil, Uruguay"
+],
+[
+"Héliotrope",
+"Calcédoine",
+"Pierres fines",
+"6,5 à 7",
+"microcristallin",
+"Inde, Brésil, Australie"
+],
+[
+"Jaspe",
+"Calcédoine",
+"Pierres fines",
+"6,5 à 7",
+"microcristallin",
+"Égypte, Oural, Inde, Madagascar"
+],
+[
+"Kunzite",
+"Spodumène",
+"Pierres fines",
+"6,5 à 7",
+"monoclinique",
+"Afghanistan, Brésil, Madagascar, Californie"
+],
+[
 "Jade",
 "Jadéite et néphrite",
 "Pierres fines",
@@ -1021,12 +1417,36 @@
 "Sri Lanka, Inde, Birmanie"
 ],
 [
+"Marcassite",
+"Pyrite",
+"Pierres fines",
+"6 à 6,5",
+"cubique",
+"Espagne, Italie, Pérou"
+],
+[
+"Labradorite",
+"Feldspath",
+"Pierres fines",
+"6 à 6,5",
+"triclinique",
+"Labrador, Finlande, Madagascar"
+],
+[
 "Opale",
 "Silice hydratée",
 "Pierres fines",
 "5,5 à 6,5",
 "amorphe",
 "Australie, Éthiopie, Mexique"
+],
+[
+"Hématite",
+"Oxyde de fer",
+"Pierres fines",
+"5,5 à 6,5",
+"trigonal",
+"Brésil, Angleterre, Maroc, Italie"
 ],
 [
 "Turquoise",
@@ -1045,12 +1465,36 @@
 "Afghanistan, Chili, Sibérie"
 ],
 [
+"Sphène",
+"Titanite",
+"Pierres fines",
+"5 à 5,5",
+"monoclinique",
+"Madagascar, Pakistan, Brésil, Suisse"
+],
+[
+"Obsidienne",
+"Verre volcanique",
+"Pierres fines",
+"5 à 5,5",
+"amorphe",
+"Mexique, Turquie, Italie, Islande"
+],
+[
 "Malachite",
 "Carbonate de cuivre",
 "Pierres fines",
 "3,5 à 4",
 "monoclinique",
 "Oural, Congo, Zambie"
+],
+[
+"Rhodochrosite",
+"Carbonate de manganèse",
+"Pierres fines",
+"3,5 à 4",
+"trigonal",
+"Argentine, Colorado, Pérou, Afrique du Sud"
 ],
 [
 "Corail",
@@ -1069,12 +1513,36 @@
 "Golfe Persique, mer des Caraïbes, Japon, Polynésie"
 ],
 [
+"Nacre",
+"Aragonite",
+"Gemmes organiques",
+"3,5",
+"organique",
+"Polynésie, Australie, golfe Persique"
+],
+[
 "Jais",
 "Lignite",
 "Gemmes organiques",
 "2,5 à 4",
 "organique",
 "Whitby, Espagne, Turquie"
+],
+[
+"Ivoire",
+"Dentine",
+"Gemmes organiques",
+"2,5",
+"organique",
+"Afrique, Asie, Sibérie"
+],
+[
+"Écaille",
+"Kératine",
+"Gemmes organiques",
+"2,5",
+"organique",
+"Mers tropicales, Caraïbes, océan Indien"
 ],
 [
 "Ambre",
