@@ -21,7 +21,7 @@
   function deux(f, ua, t, o) { o = o || {}; var a = {}, b = {}, n; for (n in o) { a[n] = o[n]; b[n] = o[n]; } return [p(f + 'G', -1, ua, t, a), p(f + 'D', 1, ua, t, b)]; }   // les deux moitiés d'un portique, de part et d'autre
   function plat(l) { return [].concat.apply([], l); }
   window.__DECORS = {
-    0: [{ n: 'La caverne', pl: [p('387341G', -1, .27, 1.6, { an: .36, h: .27, zc: -.3, X: 6, g: 34, e: 0, bi: 0, du: .1 }), p('387341D', 1, .27, 1.6, { an: .4, h: .27, zc: -.3, X: 6, g: 34, e: 0, bi: 0, du: .1 })] }],
+    0: [{ n: 'La caverne', pl: [p('387341G', -1, .27, 1.6, { an: .36, h: .27, zc: -.3, X: 6, g: 34, e: 0, bi: 0, du: .1, lg: .74 }), p('387341D', 1, .27, 1.6, { an: .4, h: .27, zc: -.3, X: 6, g: 34, e: 0, bi: 0, du: .1, lg: .74 })] }],
     1: [{ n: 'Palmiers, olivier et temple', pl: [
       p('387300a', -1, .3, .52, { an: 0, u: 0 }), p(358706, 1, .3, .36, { an: 0, u: .22 }), p('387300b', -1, .3, .52, { an: 0, u: .45 }),
       p(359052, 1, .3, .55, { an: 0, u: .68 }), p(358697, -1, .3, .4, { an: 0, u: .92 })] }],

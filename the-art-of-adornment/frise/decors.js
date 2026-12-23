@@ -15,7 +15,7 @@
   var DEC = window.__DECORS || {}, FONDS = window.__FONDS || [];
   var CAM = [.5, .37], K = 1.05;                           // l'horizon et la hauteur de l'œil (parts de la hauteur de scène) ; K : la distance d'une œuvre arrivée devant nous
   var LARG = 2.8;                                          // l'écart des pièces à l'axe, en largeurs de scène : plus il est grand, plus elles sont lointaines, immenses et lentes
-  var DV = 16;                                              // version des images des pièces
+  var DV = 18;                                              // version des images des pièces
   window.ZPAY = { cam: CAM, on: 0, sol: /[?&]plaques=1/.test(Q) ? 0 : 1 };                       // temps.js : même caméra, œuvres posées au sol, ni poussière ni voile de pierre
   window.ZLAT = .5;
   function cla(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
@@ -298,6 +298,7 @@
         if (PET) {                                         // un téléphone est étroit : une pièce trop large n'y montrait que des bouts de branches en l'air. Elle y est plus petite : on la voit entière, du pied à la cime
           if (c.g) { u -= c.du || 0; if (c.du) q.Hp *= 1.05; } else q.Hp = Math.min(q.Hp, (c.lp || .5) * W * o.h / o.w * s * q.X / q.ua);
         }
+        else if (c.lg) q.Hp = Math.min(q.Hp, c.lg * W * o.h / o.w * u / q.ua);   // lg : la plus grande largeur d'un premier plan, en largeurs d'écran. Sur un écran haut, la roche de la caverne débordait tant qu'on n'en voyait que des morceaux seuls au bord
         q.Wp = q.Hp * o.w / o.h;
         var xa = VX + c.c * u * W; q.X0 = c.c < 0 ? xa + q.an * q.Wp - q.Wp : xa - q.an * q.Wp;
         q.Y0 = VY + CH * (c.g || 1) * s + (c.e || 0) * q.Hp - q.Hp;   // g : une pièce de premier plan a son pied plus bas que l'écran
