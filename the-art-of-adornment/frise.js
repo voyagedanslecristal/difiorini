@@ -60,7 +60,9 @@
   /* 22 décembre : le titre « La frise » passe dans la frise elle-même (?hb=1 dans le ciel, 2 gravé dans le sol, 3 sur la plaque de verre), avec les infos des coins agrandies et la plaque de verre détachée */
   /* 23 décembre : Laura-Rachel retient le titre dans le ciel, c'est désormais la frise du site ; ?hb=2 ou 3 montrent les deux autres essais, ?hb=0 l'habillage d'avant */
   /* le téléphone garde pour l'instant l'habillage d'avant : à la hauteur réelle de son écran, la plaque et le cartel ne laissent plus de place à l'œuvre (?hb=1 l'y montre quand même) */
-  var HB = (location.search.match(/[?&]hb=([0-3])/) || [])[1] || (innerWidth <= 760 ? '0' : '1'); if (HB === '0') HB = '';
+  var HB = (location.search.match(/[?&]hb=([0-6])/) || [])[1] || (innerWidth <= 760 ? '0' : '1'); if (HB === '0') HB = '';
+  /* 23 décembre, à l'essai : ?hb=4, 5 ou 6 sortent le titre, l'époque, la date et le verre de la scène (habillage.js) ; ?nt= essaie un autre titre, ?vr=1 le verre clair */
+  var HBX = ((location.search.match(/[?&]nt=[^&]*/) || [''])[0] + (location.search.match(/[?&]vr=[12]/) || [''])[0]).replace(/\?/g, '&');
   if (FR === '2') LIBRE = false;
   function course() { if (LIBRE) return 0; var fh = frameH(); return ready && Z ? Math.min(Math.max(0, H - fh), Math.round(fh * (FR === '2' ? 1 : 3.5))) : 0; }
   function y0() { return parseFloat(fr.style.top) || navH(); }
@@ -126,7 +128,7 @@
     cr = el('p', 'tf-cr'); box.appendChild(cr);
     sk = el('button', 'tf-sk'); sk.type = 'button'; box.appendChild(sk);
     sk.addEventListener('click', function () { var n = box.nextElementSibling; if (n) window.scrollTo({ top: Math.round(scrollY + n.getBoundingClientRect().top - navH()), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); });
-    var go = function () { if (!fr.src) fr.src = DIR + 'frise/' + Q + (FR ? '&fr=' + FR : '') + (!HB && /[?&]tfr=3/.test(location.search) ? '&ti=3&l=' + L() : '') + (HB ? '&hb=' + HB + '&l=' + L() : ''); };
+    var go = function () { if (!fr.src) fr.src = DIR + 'frise/' + Q + (FR ? '&fr=' + FR : '') + (!HB && /[?&]tfr=3/.test(location.search) ? '&ti=3&l=' + L() : '') + (HB ? '&hb=' + HB + '&l=' + L() + (+HB >= 4 ? HBX : '') : ''); };
     if (FR === '3' || FR === '5') fr.style.position = 'relative';
     if (FR === '5') { sk.style.display = 'none'; box.style.marginBottom = '0'; }
     /* le bas de la frise se fond dans la page, sans bord : la suite se devine dessous */
