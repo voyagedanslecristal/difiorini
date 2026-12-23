@@ -97,7 +97,7 @@
     part avant que la précédente ait fini. Mêmes pigments et même intensité que sur l'ordinateur. ——— */
  var aqua=(function(){
   var PAS=1250,ECLOT=3600,TIENT=700,SECHE=3600,FORCE=.85,ORDRE=[5,6,1,0,2,4,3],N=84;
-  var pg=null,bl=[],raf=0,t0=0,ret=0,marche=false,vu=true,der=-1,vieux=0;
+  var pg=null,bl=[],raf=0,T=0,avant=0,marche=false,vu=true,der=-1;
   var alea=function(g){return function(){g=(g*16807)%2147483647;return g/2147483647}};
   /* bruit doux : grille aléatoire lissée */
   function bruit(rnd,n){var g=[],i;for(i=0;i<(n+2)*(n+2);i++)g.push(rnd());return function(x,y){x*=n;y*=n;var a=x|0,b=y|0,u=x-a,v=y-b;u=u*u*(3-2*u);v=v*v*(3-2*v);var q=b*(n+2)+a;return (g[q]*(1-u)+g[q+1]*u)*(1-v)+(g[q+n+2]*(1-u)+g[q+n+3]*u)*v}}
@@ -123,11 +123,11 @@
     F=.06+1.6*Math.pow(u,.78),w=.46,tout=lisse(u*1.15),fond=.78+.22*tout,i,m,e;
    for(i=0;i<A.length;i++){m=(F-A[i])/w;m=m<0?0:m>1?1:m;m=m*m*(3-2*m);e=4*m*(1-m);m=m*fond+.16*e*(1-tout);D[i*4+3]=m>=1?255:m*255}
    b.mx.putImageData(d,0,0);var x=b.x,W=b.c.width;x.globalCompositeOperation='copy';x.imageSmoothingQuality='high';x.drawImage(b.im,0,0,W,W);x.globalCompositeOperation='destination-in';x.drawImage(b.m,0,0,W,W)}
-  function image(now){raf=0;if(!marche||document.hidden||!vu){ret=now;return}
-   if(ret){var saut=now-ret;if(saut>120){t0+=saut;bl.forEach(function(b){if(b.t>=0)b.t+=saut})}ret=0}
-   if(now-vieux>=30){vieux=now;
+  /* l'aquarelle a sa propre horloge : si le téléphone peine ou si la page dort, elle attend, elle ne saute jamais */
+  function image(vrai){raf=0;if(!marche||document.hidden||!vu){avant=0;return}
+   if(!avant||vrai-avant>=30){T+=avant?Math.min(vrai-avant,50):0;avant=vrai;var now=T;
     /* une nouvelle teinte part toutes les PAS millisecondes */
-    var n=Math.floor((now-t0)/PAS);if(n>der){der=n;var b=bl[ORDRE[n%7]];b.t=now;b.fini=false;legende(n)}
+    var n=Math.floor(now/PAS);if(n>der){der=n;var b=bl[ORDRE[n%7]];b.t=now;b.fini=false;legende(n)}
     bl.forEach(function(b){if(b.t<0||!b.im.naturalWidth)return;var a=now-b.t,u=a/ECLOT,op;
      if(!b.fini){peindre(b,Math.min(1,u));if(u>=1)b.fini=true}
      op=FORCE*lisse(a/2000);if(a>ECLOT+TIENT)op=FORCE*(1-lisse((a-ECLOT-TIENT)/SECHE));
@@ -136,9 +136,9 @@
    raf=requestAnimationFrame(image)}
   /* le nom du bijou change une fois sur deux, pour rester lisible */
   function legende(n){var i=ORDRE[n%7],o=window.S7[i];if(n%2===0&&window.TLeveil&&document.documentElement.dataset.tl==='2'&&scrollY<innerHeight*.5)window.TLeveil(i+1)}
-  function lance(){if(!marche||raf||document.hidden||!vu)return;if(!ret)ret=performance.now();raf=requestAnimationFrame(image)}
+  function lance(){if(!marche||raf||document.hidden||!vu)return;raf=requestAnimationFrame(image)}
   return {reprend:function(){init();if(RM){bl.forEach(function(b,k){if(k!==5&&k!==6&&k!==0)return;var f=function(){peindre(b,1);b.c.style.opacity=FORCE};if(b.im.complete)f();else b.im.onload=f});return}
-    if(marche)return;marche=true;if(!t0){t0=performance.now();ret=0;raf=requestAnimationFrame(image)}else lance()},
-   pause:function(){if(marche&&!ret)ret=performance.now();marche=false}}
+    if(marche)return;marche=true;lance()},
+   pause:function(){marche=false;avant=0}}
  })();
 })();

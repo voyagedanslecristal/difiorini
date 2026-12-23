@@ -1935,7 +1935,7 @@ html[data-tc="beige"]{--tc:#968768}
 /*/DP*/
 </style>
 <link rel="stylesheet" href="edition.css?v=3">
-<link rel="stylesheet" href="telephone.css?v=1" media="(max-width:760px)">
+<link rel="stylesheet" href="telephone.css?v=2" media="(max-width:760px)">
 <script src="edition.js?v=2"></script>
 </head>
 <body data-xpz="fivm" data-xau="oui" data-xac="oui" data-xaq="oui" data-xeb="oui" data-xcn="oui" data-xe="satin" data-mb="deb" data-mh="mo" data-mk="bas" data-ul="plu" data-ca="band" data-se="mont" data-vt="oui" data-bg="cha" data-in="mar" data-hi="non" data-pl="chaude" data-tx="haut" data-tt="my" data-fi="cl" data-tr="no" data-om="no" data-so="glissee" data-bt="non" data-on="non" data-pa="carton" data-hr="lt" data-ht="affiche" data-ls="epure" data-im="nu" data-it="pc" data-fl="fins" data-cb="nuit" data-cy="pc" data-ce="non" data-ck="non" data-ch="fin" data-tc="encre" data-tp="pied" data-ti="lia" data-sw="my" data-sv="di" data-ic="tj" data-ig="doux" data-ot="pap" data-oc="une" data-ol="sans" data-os="oui" data-og="bouton" data-ok="haut" data-nv="non" data-dv="lig" data-hk="olive" data-ho="oui" data-kc="musee" data-kh="gauche" data-kf="creme" data-kb="fin" data-kw="et" data-kd="out" data-rv="gli" data-bs="contour" data-co="ouv" data-io="id" data-iz="fixe" data-vz="gr" data-uc="or" data-bc="gauche" data-hy="aff" data-hz="my" data-gl="non" data-hq="oui" data-hs="oui" data-hw="pc" data-ft="gar" data-km="aplat" data-kv="plat" data-ki="filet" data-kq="or" data-tk="rom" data-te="brun" data-sl="non" data-sj="just" data-ss="gar" data-sp="aere" data-kx="non" data-ef="lig" data-ry="vif" data-cu="non" data-pt="oui" data-bf="oui" data-px="non" data-at="fondu" data-ar="pose" data-ac="encre" data-ao="fondu" data-al="toujours" data-am="fixe" data-ak="creme" data-af="papier" data-ag="fin" data-ae="sans" data-ad="sans" data-wf="filet" data-wa="fondu" data-wp="gauche" data-nf="index" data-np="large" data-na="ens" data-nh="couleur" data-qf="ital" data-as="ens" data-mr="non" data-mm="papier" data-mo="non" data-mv="img" data-md="breve" data-mz="moy" data-mw="oui" data-gv="pap" data-gr="passe" data-gi="vis" data-lm="velin" data-lf="carre" data-la="sans" data-lo="plat" data-mi="casa" data-ms="aff" data-hl="lettre" data-ld="sans" data-qap="oui" data-qbn="oui" data-qbm="oui" data-qfp="oui" data-qca="oui" data-qts="oui" data-qam="oui" data-qtc="oui" data-yt="deu" data-eh="oui" data-ea="oui" data-eb="oui" data-ee="oui" data-ra="col" data-yc="cla" data-ys="oui" data-dg="par" data-ds="oui" data-ja="oui" data-jc="oui" data-sn="oui" data-gn="oui" data-dm="oui" data-xla="lam" data-xor="oui" data-xba="oui" data-xjo="oui" data-xpo="oui" data-xtr="fil" data-xfg="cri">
@@ -2075,7 +2075,8 @@ const replay=()=>{const run0=()=>{arrHook();if(wh)wh.replay(...heroC());stage.cl
 {SE=true;B.classList.add('seu','sea');setTimeout(()=>B.classList.remove('sea'),900)}
 pal();fit();
 requestAnimationFrame(()=>requestAnimationFrame(()=>{place(1.15,true);setTimeout(()=>{if(SE)return;intro();stage.classList.remove('pre')},900);setTimeout(()=>place(.95),2300)}));
-new ResizeObserver(()=>fit()).observe(stage);
+/* au téléphone (telephone.js) la page défile et sa hauteur change sans cesse : seule la largeur compte */
+let tlW=0;new ResizeObserver(()=>{if(document.documentElement.classList.contains('tl')&&!SE&&tlW===innerWidth)return;tlW=innerWidth;fit()}).observe(stage);
 stage.addEventListener('scroll',()=>{if(stage.scrollLeft||stage.scrollTop){stage.scrollLeft=0;stage.scrollTop=0}});
 try{document.fonts.ready.then(fit)}catch(e){}
 stage.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.stopPropagation();go(+g.dataset.go);return}const p=e.target.closest('.pn');if(p){if(MM&&+p.dataset.i===act&&act&&e.target.closest('.lb'))go(0);else go(+p.dataset.i)}});
@@ -2988,6 +2989,6 @@ body.sept.s7on .hero .hl .m{opacity:0!important}
 })();
 </script>
 
-<script src="telephone.js?v=1"></script>
+<script src="telephone.js?v=2"></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 html.tl,html.tl body{height:auto!important;min-height:100%;overflow:visible!important}
 html.tl{background:#EFEADF;-webkit-text-size-adjust:100%}
 html.tl body{background:#EFEADF!important}
-html.tl.tlo,html.tl:has(body.seu){overflow:hidden!important}
+html.tl.tlo,html.tl:not(.tlin){overflow:hidden!important}
 html.tl body .stage{height:auto!important;min-height:100vh;min-height:100dvh;overflow:visible!important;background:none!important}
 html.tl body .hero.pn{position:relative!important;top:0!important;bottom:auto!important;height:var(--tlh,440px);transform:none!important;box-shadow:none!important}
 html.tl body .hero .pg{height:100%!important;bottom:auto!important}
