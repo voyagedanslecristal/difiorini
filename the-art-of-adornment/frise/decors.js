@@ -154,19 +154,20 @@
   }
   function v3(u, c) { gl.uniform3f(u, c[0] / 255, c[1] / 255, c[2] / 255); }
   function pose(f, sfx, W, H, D, zoom, hy) {                    // une toile : sa taille à l'écran, sa ligne d'horizon, ses fondus
-    var wb = (f.hs ? f.hs * hy / f.vh * f.a : f.w * Math.max(W, H * 1.25)) * zoom, hb = wb / f.a;   // hs : la toile est réglée sur la hauteur du ciel (part qu'elle en occupe), jamais coupée en haut
-    gl.uniform4f(U['uP' + sfx], wb / 2 * D, hb * D, f.vh, (f.bd ? (W - wb) / 2 : f.cx * W) * D);   // bd : le bord droit de la toile reste au bord droit de l'écran
+    var wb = (f.hs ? f.hs * hy / f.vh * f.a : f.w * Math.max(W, H * 1.25)) * zoom, hb = wb / f.a,   // hs : la toile est réglée sur la hauteur du ciel (part qu'elle en occupe), jamais coupée en haut
+      vh = f.vm ? Math.max(f.vm, Math.min(f.vh, hy / hb + .02)) : f.vh;   // vm : sur un écran bas, la toile descend derrière le sol (jusqu'à cette part) plutôt que de perdre son ciel
+    gl.uniform4f(U['uP' + sfx], wb / 2 * D, hb * D, vh, (f.bd ? (W - wb) / 2 : f.cx * W) * D);   // bd : le bord droit de la toile reste au bord droit de l'écran
     gl.uniform4f(U['uQ' + sfx], f.f && TX[f.f] && TX[f.f]._ok ? 1 : 0, f.fl, f.ft, Math.max(1, f.fb * H * D));
     gl.uniform2f(U['uV' + sfx], f.v, f.vb);
     v3(U['uC' + sfx], f.ciel); v3(U['uH' + sfx], f.brume); v3(U['uS' + sfx], f.sol[0]); v3(U['uN' + sfx], f.sol[1]);
-    return [wb, hb];
+    return [wb, hb, vh];
   }
   function pas(f, d, W, hy, k) {                                // pa : là où une toile pose le pied (des tours, une colonne) : du bord gauche au bord droit et hauteur, en parts de la toile
     if (!f.pa || k < .02) return;
     function X(u) { return f.mo ? (u < .5 ? u * d[0] : W - (1 - u) * d[0]) : W / 2 + (f.bd ? (W - d[0]) / 2 : f.cx * W) + (u - .5) * d[0]; }
     f.pa.forEach(function (q) {
       if (FN > 3) return; var a = X(q[0]), b = X(q[1]), j = FN++ * 4;
-      FP[j] = (a + b) / 2; FP[j + 1] = hy + (q[2] - f.vh) * d[1]; FP[j + 2] = (a + b < W ? -1 : 1) * (b - a) / 2; FP[j + 3] = -k;
+      FP[j] = (a + b) / 2; FP[j + 1] = hy + (q[2] - d[2]) * d[1]; FP[j + 2] = (a + b < W ? -1 : 1) * (b - a) / 2; FP[j + 3] = -k;
     });
   }
   var NUIT = false;
