@@ -1,5 +1,5 @@
 /* La page « À propos » et « Contact ». Les textes sont sa présentation de difiorini.com, dans les quatre langues ; la langue est celle choisie sur la revue.
-   Le portrait est sa photographie, entière et en couleur, telle qu'elle l'a donnée (23 décembre 2026). La page garde la forme du 22 décembre, qu'elle préfère :
+   Le portrait est sa photographie, en couleur, telle qu'elle l'a donnée (23 décembre 2026) ; à sa demande, un peu de mur en moins au-dessus de la tête. La page garde la forme du 22 décembre, qu'elle préfère :
    pas de rubriques de CV (méthode, formation, langues, clients), pour qu'elle ne devienne pas une copie de difiorini.com. */
 (function () {
   'use strict';
@@ -26,7 +26,7 @@
     H.lang = l === 'zh' ? 'zh-Hans' : l; document.title = u[0] + ' · The Art of Adornment';
     document.querySelector('.b nav').innerHTML = '<a href="#a-propos">' + u[0] + '</a><a href="#contact">' + u[1] + '</a>';
     M.innerHTML = '<section class="p">' + grand(u[0], 'a-propos', 'h1') +
-      '<figure><img src="../une/ap-portrait.webp" srcset="../une/ap-portrait-m.webp 900w, ../une/ap-portrait.webp 1500w" sizes="(max-width:760px) 92vw, 36vw" width="1500" height="2222" alt="' + x[5] + '"></figure>' +
+      '<figure><img src="../une/ap-portrait.webp" srcset="../une/ap-portrait-m.webp 900w, ../une/ap-portrait.webp 1500w" sizes="(max-width:760px) 92vw, 38vw" width="1500" height="2010" alt="' + x[5] + '"></figure>' +
       '<div class="q"><p class="n"><span>Laura-Rachel</span> <span>Dubos di Fiorini</span></p><p class="in">' + t.intro + '</p><p class="rv">' + u[5] + '</p></div></section>' +
       '<section class="s">' + t.suite.map(function (s) { return '<div><h3>' + s[0] + '</h3><div>' + s[1].map(function (p) { return '<p>' + p + '</p>'; }).join('') + '</div></div>'; }).join('') + '</section>' +
       '<section class="c">' + grand(u[1], 'contact', 'h2') + '<img class="sc" src="../une/v-intaille.webp" width="571" height="790" alt="">' +
