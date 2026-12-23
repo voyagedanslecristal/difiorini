@@ -12,10 +12,10 @@
   };
   /* la fin de page : la revue et ses ouvrages, le crédit de l'intaille, les caractères ; puis le texte de remplacement du portrait */
   var FX = {
-    fr: ["La revue", "Encyclopédie", "Lexique des pierres", "Portrait d’homme, intaille sur améthyste. Rome, vers 50-40 av. J.-C. The Metropolitan Museum of Art, New York. Domaine public.", "Caractères : Libre Caslon Display, EB Garamond, Outfit.", "Portrait de Laura-Rachel Dubos di Fiorini"],
-    en: ["The review", "Encyclopaedia", "Lexicon of stones", "Portrait of a man, amethyst intaglio. Roman, ca. 50–40 BCE. The Metropolitan Museum of Art, New York. Public domain.", "Typefaces: Libre Caslon Display, EB Garamond, Outfit.", "Portrait of Laura-Rachel Dubos di Fiorini"],
-    it: ["La rivista", "Enciclopedia", "Lessico delle pietre", "Ritratto d’uomo, intaglio su ametista. Roma, 50-40 a.C. circa. The Metropolitan Museum of Art, New York. Pubblico dominio.", "Caratteri: Libre Caslon Display, EB Garamond, Outfit.", "Ritratto di Laura-Rachel Dubos di Fiorini"],
-    zh: ["关于本刊", "百科", "宝石词汇", "男子肖像，紫水晶凹雕。罗马，约公元前50–40年。纽约大都会艺术博物馆。公有领域。", "字体：Libre Caslon Display、EB Garamond、Outfit。", "Laura-Rachel Dubos di Fiorini 肖像"]
+    fr: ["À la une", "Encyclopédie", "Lexique des pierres", "Portrait d’homme, intaille sur améthyste. Rome, vers 50-40 av. J.-C. The Metropolitan Museum of Art, New York. Domaine public.", "Caractères : Libre Caslon Display, EB Garamond, Outfit.", "Portrait de Laura-Rachel Dubos di Fiorini"],
+    en: ["Front page", "Encyclopaedia", "Lexicon of stones", "Portrait of a man, amethyst intaglio. Roman, ca. 50–40 BCE. The Metropolitan Museum of Art, New York. Public domain.", "Typefaces: Libre Caslon Display, EB Garamond, Outfit.", "Portrait of Laura-Rachel Dubos di Fiorini"],
+    it: ["Prima pagina", "Enciclopedia", "Lessico delle pietre", "Ritratto d’uomo, intaglio su ametista. Roma, 50-40 a.C. circa. The Metropolitan Museum of Art, New York. Pubblico dominio.", "Caratteri: Libre Caslon Display, EB Garamond, Outfit.", "Ritratto di Laura-Rachel Dubos di Fiorini"],
+    zh: ["头版", "百科", "宝石词汇", "男子肖像，紫水晶凹雕。罗马，约公元前50–40年。纽约大都会艺术博物馆。公有领域。", "字体：Libre Caslon Display、EB Garamond、Outfit。", "Laura-Rachel Dubos di Fiorini 肖像"]
   };
   var MEL = ['laurarachel.dubos', 'gmail.com'], LI = 'https://www.linkedin.com/in/difiorini', PF = 'https://difiorini.com/', H = document.documentElement, M = document.querySelector('main'), F = document.querySelector('footer.f'), l = '';
   var CALME = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches, vu = null;

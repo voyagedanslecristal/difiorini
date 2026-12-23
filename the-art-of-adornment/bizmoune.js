@@ -32,7 +32,7 @@
   var HB = 2000;
   var host = B.host, calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* FL : la flamme (voir « la lueur »), 1 d'office, le faisceau large ; ?fl=2, le faisceau serré ; ?fl=0, sans elle (FL vide).
-     souris : un pointeur qui survole ; c'est lui qui mène la flamme, et le texte passe à l'encre sous elle (sinon la phrase et les légendes passent à l'encre quand le bloc tient le milieu de l'écran) */
+     souris : un pointeur qui survole ; c'est lui qui mène la flamme, et, sur la grande mise en page, le texte passe à l'encre sous elle (sinon la phrase et les légendes passent à l'encre dès qu'elles sont montées dans l'écran) */
   var FL = (location.search.match(/[?&]fl=([012])/) || [])[1], souris = matchMedia('(hover: hover) and (pointer: fine)').matches;
   FL = FL == null ? '1' : FL === '0' ? '' : FL;
   /* les deux légendes : les coquillages (lieu, âge, crédit) et la paroi (lieu, âge, crédit) */
@@ -77,6 +77,19 @@
     for (k = 0; k < T.length; k++) { x = T[k]; if (x === '\u0001' && out.length) { out[out.length - 1] = out[out.length - 1].replace(/<\/i>$/, '<b>' + esc(T[++k] || '') + '</b></i>'); continue; } if (x === '\u0001') continue; out.push(/\s/.test(x) ? '<i class="sp"></i>' : '<i aria-hidden="true">' + esc(x) + '</i>'); }
     return out.join('');
   }
+  /* les membres d'une légende ou d'un crédit, entre deux virgules ou deux points médians, chacun dans sa boîte (.bz-m), avec la virgule ou le point qui le suit. À l'ordinateur ces boîtes ne changent rien ;
+     sur téléphone, où ces lignes se plient, chaque membre tient d'une pièce : la ligne se coupe entre deux membres, jamais au milieu d'un nom (« Cueva de las / Manos », « Sehasseh / et al. ») */
+  function membres(t, deux) {
+    var out = '', cur = '', i, ch;
+    /* deux : un crédit. Son premier point médian sépare l'auteur de la photographie de la publication et de la licence : sur téléphone, il s'efface (.bz-pc) et la ligne se coupe là (.bz-br) */
+    function clos(pm) {
+      var m = /^(\s*)([\s\S]*?)(\s*)$/.exec(cur), x = m[2], q; cur = ''; if (!x) { out += esc(m[1] + m[3]); return; }
+      if (pm && deux) { deux = 0; q = /^([\s\S]*?)(\s*\u00b7)$/.exec(x); out += esc(m[1]) + '<span class="bz-m">' + esc(q[1]) + '<span class="bz-pc">' + esc(q[2]) + '</span></span><br class="bz-br">' + esc(m[3]); return; }
+      out += esc(m[1]) + '<span class="bz-m">' + esc(x) + '</span>' + esc(m[3]);
+    }
+    for (i = 0; i < t.length; i++) { ch = t.charAt(i); cur += ch; if (ch === '\u00b7') clos(1); else if (ch === '\uff0c' || (ch === ',' && /\s/.test(t.charAt(i + 1)))) clos(0); }
+    clos(0); return out;
+  }
   function lire(phr) {
     var s = q1('svg.s1', phr) || q1('svg', phr); if (!s) return null;
     var tt = $('text', s).filter(function (t) { return !t.classList.contains('q'); }).map(function (t) { return t.textContent; }).filter(Boolean);
@@ -88,10 +101,11 @@
     var d = lire(phr); if (!d || !d.src) return; var l = L(), u = TX[l], mu = u.mur.split(' · ');
     var old = q1('.bz', phr); if (old) old.remove();
     var w = document.createElement('div'); w.className = FL ? 'bz bz-lu' : 'bz'; w.setAttribute('lang', l === 'zh' ? 'zh-Hans' : l);
-    /* de l'arrière vers l'avant : les grandes lettres (deMain les écrit), la paroi, le collier et son fil, la phrase ; dessous, les deux légendes, qui nomment les photographes et les licences */
+    /* de l'arrière vers l'avant : les grandes lettres (deMain les écrit), la paroi, le collier et son fil, la phrase ; dessous, les deux légendes, qui nomment les photographes et les licences
+       (chacune : son nom, un point, la légende, le crédit ; sur une ligne à l'ordinateur, en cartel sur téléphone, où le point s'efface : bizmoune.css) */
     w.innerHTML = (FL ? '<div class="bz-lum" aria-hidden="true"><canvas class="bz-lm"></canvas></div>' : '') + '<div class="bz-st"><div class="bz-tt"><h2 class="bz-t" aria-label="' + esc(((d.t[0] || '') + ' ' + (d.t[1] || '')).trim()) + '"></h2></div><div class="bz-mur"><canvas class="bz-pm"></canvas></div>'
       + '<div class="bz-pp"><svg class="bz-fl" aria-hidden="true">' + (FL ? '<defs><radialGradient id="bz-gf" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="100"><stop offset="0" stop-color="#F8EBCD"/><stop offset=".45" stop-color="#EDDFC1"/><stop offset="1" stop-color="#B7A27D"/></radialGradient></defs>' : '') + '<path/></svg></div><div class="bz-bas"><p class="bz-q">' + esc(d.q) + '</p></div></div>'
-      + '<div class="bz-ca"><p><b>' + esc(u.coq) + '</b> · ' + esc(u.lieu) + ', ' + esc(u.an) + '<small>' + esc(u.crc) + '</small></p><p><b>' + esc(mu[0]) + '</b> · ' + esc(mu.slice(1).join(' · ')) + '<small>' + esc(u.crm) + '</small></p></div>';
+      + '<div class="bz-ca"><p><b>' + esc(u.coq) + '</b><span class="bz-pt"> · </span><span class="bz-de">' + membres(u.lieu + ', ' + u.an) + '</span><small>' + membres(u.crc, 1) + '</small></p><p><b>' + esc(mu[0]) + '</b><span class="bz-pt"> · </span><span class="bz-de">' + membres(mu.slice(1).join(' · ')) + '</span><small>' + membres(u.crm, 1) + '</small></p></div>';
     phr.appendChild(w); phr.classList.add('bz-on');
     w.addEventListener('click', function () { if (d.b) d.b.click(); });
     w.setAttribute('role', 'link'); w.tabIndex = 0; w.setAttribute('aria-label', (d.t.join(' ') + ' ' + d.q).trim());
@@ -354,9 +368,10 @@
        avec une souris, chaque lettre du titre, la phrase et les légendes portent une nappe d'encre que le script tient sous la flamme (bizmoune.css, .bz-lf) ; quand la souris mène la flamme,
        le texte est donc noir là où tombe sa lumière, beige ailleurs. Tant que la flamme suit son chemin le long du collier, sans la souris, tout le texte reste beige.
        LT : ces textes et leur place dans la scène ; lt : la dernière nappe posée.
-       Sans souris, rien de cela : le titre reste beige, la phrase et les légendes passent à l'encre quand le bloc tient le milieu de l'écran (.mid). */
+       Sans souris, rien de cela : le titre reste beige, la phrase et les légendes passent à l'encre dès qu'elles sont montées dans l'écran (.mid).
+       Il en va de même sur la mise en page étroite, celle du téléphone (.bz-te), même avec une souris (une fenêtre d'ordinateur resserrée) : le texte y est petit devant le faisceau, la flamme
+       n'en noircissait que des moitiés de phrase (sa capture du 23 décembre : « sur mobile cela apparaît bizarrement »), et ce qu'on voit dans une fenêtre étroite doit être ce que montre un téléphone. */
     var LT = FL && souris && window.CSS && CSS.supports && (CSS.supports('background-clip', 'text') || CSS.supports('-webkit-background-clip', 'text')) && !matchMedia('(forced-colors: active)').matches ? [] : null, lt = null, np = '', nf = -1, so = null, ko = 1;
-    if (LT) c.w.classList.add('bz-lf');
     var NS = 'http://www.w3.org/2000/svg', om = document.createElementNS(NS, 'path'), nd = document.createElementNS(NS, 'path'); om.setAttribute('class', 'bz-om'); nd.setAttribute('class', 'bz-nd'); c.th.parentNode.insertBefore(om, c.th); c.th.parentNode.appendChild(nd);
     if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('400 80px "Libre Caslon Display"'), document.fonts.load('italic 400 80px "EB Garamond"'), document.fonts.load('500 12px Outfit')]).then(function () { c.W = 0; }, function () {});
     im.decoding = 'async'; im.onload = function () { pret = 1; der = -1; if (LU) { LU.photo(im, RG.rl); sale = 1; } };
@@ -386,7 +401,7 @@
       place(g1, fz, yb); place(g2, fz2, yb2);
       qu.style.maxWidth = (tel ? W * .86 : cw).toFixed(0) + 'px';
       bas.style.top = yq.toFixed(0) + 'px';
-      return { Dt: Dt, b0: b0, Db: Db, Hm: Hm, yM: Math.round(yM), H: Math.round(Math.max(yM + Hm, yq + bas.offsetHeight + 8)) };
+      return { Dt: Dt, b0: b0, Db: Db, Hm: Hm, yM: Math.round(yM), yq: yq, H: Math.round(Math.max(yM + Hm, yq + bas.offsetHeight + 8)) };
     }
     function chemin(A1, A2, sag) { var P = [], n = 90, i, u; for (i = 0; i <= n; i++) { u = i / n; P.push([A1[0] + (A2[0] - A1[0]) * u, A1[1] + (A2[1] - A1[1]) * u + sag * 4 * u * (1 - u)]); } return P; }
     /* nt coquillages, pris au milieu de la liste : leur taille vraie, un peu amenuisée vers les mains, et leur place le long du fil (ils se touchent à peine) */
@@ -415,6 +430,8 @@
       if (LU) { mur.style.display = 'none'; cn.width = cn.height = 1; }
       else { mur.style.display = ''; mur.style.top = yM + 'px'; mur.style.width = Wi.toFixed(1) + 'px'; mur.style.height = Hm + 'px'; cn.width = Math.round(Wi * e); cn.height = Math.round(Hm * e); cn.style.width = Wi.toFixed(1) + 'px'; cn.style.height = Hm + 'px'; }
       c.st.style.height = H + 'px'; if (ca) ca.style.width = tel ? '' : cw.toFixed(0) + 'px';
+      /* la mise en page étroite (.bz-te) : le texte ne suit pas la flamme, il se lit dès qu'il est à l'écran, comme sur téléphone */
+      var lf = !!LT && !tel; c.w.classList.toggle('bz-te', tel); c.w.classList.toggle('bz-lf', lf); if (lf) c.w.classList.remove('mid');
       var h = tel ? W * .105 : Math.min(V * .096, W * .06), A1 = [ax, yM + pa[1] / 3840 * Wi], A2 = [bx, yM + pb[1] / 3840 * Wi], fl = Hi * (tel ? .09 : .19);
       q1('.bz-fl', c.w).setAttribute('viewBox', '0 0 ' + W.toFixed(0) + ' ' + H);
       var Lf = longueurs(chemin(A1, A2, fl)), Lt = Lf[Lf.length - 1], nt = CH.length + 2, K;
@@ -423,6 +440,8 @@
       for (i = 0; i < N; i++) if (c.E[i]) c.E[i].style.display = 'none'; K.forEach(function (s) { c.E[s.i].style.display = ''; });
       var cle = [Math.round(Wi), Hm, c.z.toFixed(3), Math.round(oc), Math.round(W), Math.round(Dt)].join('/'), Sm = G && G.cle === cle ? G.S : poudre(Wi, Hm, c.z, tel, (window.devicePixelRatio || 1) >= 1.5, D, !!LU);
       G = { H: H, yM: yM, Hm: Hm, Hi: Hi, Wi: Wi, h: h, K: K, A1: A1, A2: A2, fl: fl, oc: oc, amp: W * (tel ? .02 : .012), pv: Math.min(22, V * .024), S: Sm, cle: cle, D: D, e: e, g: cn.getContext('2d'), tel: tel, dl: .2 / Math.max(1, K.length - 1),
+        /* où commence la phrase et où finissent les légendes, dans la scène (pour .mid) */
+        yq: P.yq, bas: H + (ca ? ca.offsetHeight + 16 : 0),
         /* pour les grains étalés : le milieu de la roche et ses demi-axes, et les deux mains du collier, dans la paroi */
         cx: oc + W / 2, cy: (Dt + b0) / 2, ax: W * .36, ay: (b0 - Dt) / 2 + Hi * .1, h1: [ax, pa[1] / 3840 * Wi], h2: [bx, pb[1] / 3840 * Wi] }; der = -1; mi = null;
       if (LU) { LU.teinte(Sm); sale = 1; gs = 1; }
@@ -438,7 +457,7 @@
        une sonde posée à 1000 px dans la scène donne l'échelle (ko), quelle qu'elle soit. */
     function ou(e) { var x = 0, y = 0; while (e && e !== c.st && e !== c.w) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } if (e === c.w) { x -= c.st.offsetLeft; y -= c.st.offsetTop; } return [x / ko, y / ko]; }
     function mesure() {
-      if (!LT) return; LT.length = 0; lt = null;
+      if (!LT) return; LT.forEach(function (o) { if (o.v) o.e.style.backgroundImage = ''; }); LT.length = 0; lt = null; if (G.tel) return;
       if (!so) { so = document.createElement('b'); so.setAttribute('aria-hidden', 'true'); so.style.cssText = 'position:absolute;left:1000px;top:0;width:0;height:0;visibility:hidden;pointer-events:none'; c.st.appendChild(so); }
       ko = so.offsetLeft / 1000; if (!(ko > .2 && ko < 5)) ko = 1;
       L1.concat(L2).forEach(function (e) { var q = ou(e); LT.push({ e: e, x: q[0], y: q[1], w: e.offsetWidth, h: e.offsetHeight, g: 1 }); });
@@ -571,8 +590,9 @@
           sale = 0; lv = [fx, fy, c.fi, t, wx, wy, p, c.ig, c.id];
         }
       }
-      /* sans souris, pas de survol : la phrase et les légendes passent à l'encre quand le bloc tient le milieu de l'écran (le grand titre reste beige) */
-      if (FL && !souris) { var mi2 = top + G.H * .5; c.w.classList.toggle('mid', mi2 > V * .2 && mi2 < V * .78); }
+      /* sans souris, ou sur la mise en page étroite : pas de survol. La phrase et les légendes passent à l'encre dès que la phrase est montée dans l'écran, et le restent tant que les légendes s'y lisent
+         (le grand titre reste beige). Jusqu'au 23 décembre, c'était « quand le bloc tient le milieu de l'écran » : sur téléphone, les légendes redevenaient beiges au moment où on les lisait */
+      if (FL && (!souris || G.tel)) c.w.classList.toggle('mid', top + G.yq < V * .86 && top + G.bas > V * .14);
     };
   }
 

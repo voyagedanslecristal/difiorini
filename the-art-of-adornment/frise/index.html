@@ -1371,10 +1371,10 @@ html.fr5 .zdbn{transform:translate3d(calc(100vw - 118px),calc(46vh - 22px),0)!im
 html.zon .pg>.cl.zoff{margin-top:0!important;margin-bottom:0!important}
 html.zon .pg>.zw{margin-top:0!important}
 </style>
-<script src="temps.js?v=1354"></script>
+<script src="temps.js?v=1357"></script>
 <script src="titre.js?v=1"></script>
 <script src="decors-liste.js?v=23"></script><script src="decors.js?v=39"></script>
-<script src="habillage.js?v=4"></script>
+<script src="habillage.js?v=11"></script>
 <script>
 /* la frise vit dans la page de la revue : celle-ci mène le défilement, la frise lui renvoie ses propres déplacements */
 (function(){if(window.parent===window)return;var oTo=window.scrollTo.bind(window),P=window.parent;
@@ -1406,7 +1406,7 @@ function KY(){return Math.max(1,(document.documentElement.scrollHeight-innerHeig
 addEventListener('wheel',function(e){var dx=e.deltaX,dy=e.deltaY;if(e.ctrlKey||!dy||Math.abs(dx)>Math.abs(dy))return;
  var FS=!!document.fullscreenElement;
  if((window.FRMODE==='5'&&CAP&&ACT)||FS){var k0=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1,mx=document.documentElement.scrollHeight-innerHeight,yy=scrollY;
-  if((dy>0&&yy<mx-2)||(dy<0&&yy>2)){e.preventDefault();var t=Date.now();if(t-RL>600)P.postMessage({frise:'align'},'*');RL=t;oTo(0,Math.max(0,Math.min(mx,yy+dy*k0*KY())));return}if(FS){e.preventDefault();return}voy(false)}
+  if((dy>0&&yy<mx-2)||(dy<0&&yy>2)){e.preventDefault();var t=Date.now();/* en plein écran, la page derrière ne bouge pas : la recaler la faisait remonter de la hauteur de l'en-tête à chaque reprise de la molette */if(t-RL>600&&!FS)P.postMessage({frise:'align'},'*');RL=t;oTo(0,Math.max(0,Math.min(mx,yy+dy*k0*KY())));return}if(FS){e.preventDefault();return}voy(false)}
  var k=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;e.preventDefault();P.postMessage({frise:'wheel',dy:dy*k},'*');if(window.FRMODE==='5'&&!ACT&&window.__voyHint)window.__voyHint()},{passive:false,capture:true});
 /* le clavier aussi : espace, pages, flèches haut et bas, si la frise ne s'en est pas servie */
 addEventListener('keydown',function(e){if(e.key==='Escape'&&ACT&&!document.fullscreenElement){voy(false);return}if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey)return;var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT|BUTTON/.test(a.tagName)&&e.key===' ')return;
@@ -1445,7 +1445,7 @@ if(window.parent===window||window.FRMODE!=='5'||!window.__voy||(window.matchMedi
 var b=d.createElement('button');b.type='button';b.className='zvyb';
 var L={fr:['Voyager dans la frise','Reprendre la revue','Un clic : la molette vous fait voyager dans le temps','Échap'],en:['Travel through the frieze','Back to the review','One click: the wheel takes you through time','Esc'],it:['Viaggiare nel fregio','Tornare alla rivista','Un clic: la rotella vi fa viaggiare nel tempo','Esc'],zh:['进入时间长廊','回到杂志','点击一下：滚轮带您穿越时间','Esc']};
 function lg(){var l=(de.lang||'fr').slice(0,2);return L[l]||L.fr}
-function maj(){var on=window.__voyOn(),l=lg();b.innerHTML=on?'<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 12V2M3 6l4-4 4 4"/></svg><span>'+l[1]+'</span><kbd>'+l[3]+'</kbd>':'<svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.2"/><path d="M7 4.2v3l2 1.4"/></svg><span>'+l[0]+'</span>';b.setAttribute('aria-pressed',on);b.title=on?'':l[2]}
+function maj(){var on=window.__voyOn(),l=lg();b.innerHTML=on?'<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 12V2M3 6l4-4 4 4"/></svg><span>'+l[1]+'</span><kbd>'+l[3]+'</kbd>':'<svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.2"/><path d="M7 4.2v3l2 1.4"/></svg><span>'+((window.ZVOYL&&window.ZVOYL[(de.lang||'fr').slice(0,2)])||l[0])+'</span>';b.setAttribute('aria-pressed',on);b.title=on?'':l[2]}
 b.addEventListener('click',function(e){e.stopPropagation();window.__voy(!window.__voyOn())});
 window.__voyMaj=maj;var th=0;window.__voyHint=function(){if(th)return;b.classList.add('zap');th=setTimeout(function(){b.classList.remove('zap');th=0},1500)};
 maj();bx.appendChild(b);new MutationObserver(maj).observe(de,{attributes:true,attributeFilter:['lang']})})();

@@ -1,0 +1,46 @@
+/* The Art of Adornment · le menu du téléphone (menu-mobile.js) */
+.mtl{--cd:'Libre Caslon Display','EB Garamond','Noto Serif SC','Songti SC',serif;--g:'EB Garamond','Noto Serif SC','Songti SC',serif;--o:Outfit,'Noto Sans SC','PingFang SC',sans-serif;--ink:#26221E;--fd:#EFE5D3;
+position:fixed;inset:0;height:100dvh;z-index:100000;display:none;flex-direction:column;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;background:var(--fd);color:var(--ink);opacity:0;transition:opacity .4s ease;-webkit-tap-highlight-color:transparent;outline:0;padding-bottom:env(safe-area-inset-bottom)}
+.mtl.on{opacity:1}
+.mtl *{box-sizing:border-box}
+.mtl a,.mtl button{color:inherit;text-decoration:none;background:none;border:0;padding:0;margin:0;cursor:pointer;-webkit-appearance:none;appearance:none}
+.mtl a:focus-visible,.mtl button:focus-visible{outline:1px solid currentColor;outline-offset:3px}
+/* plus de cadre rouge autour du bouton quand on l'a touché */
+html.mtl-act nav.tb .hd-b:focus,html.mtl-act nav.tb .hd-b:focus-visible{outline:0}html.mtl-act nav.tb .hd-b:focus-visible{box-shadow:0 0 0 1px currentColor}
+.mtl-h{position:relative;z-index:3;flex:none;display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 12px}
+.mtl .mtl-x,.mtl .mtl-f{width:44px;height:44px;display:grid;place-items:center;position:relative}
+.mtl-x i{position:absolute;left:11px;top:21.5px;width:22px;height:1.3px;background:currentColor;rotate:45deg}.mtl-x i+i{rotate:-45deg}
+.mtl-l{display:block}.mtl-l svg{display:block!important;width:min(218px,54vw);height:auto;fill:currentColor}.mtl-l svg path{fill:currentColor!important}
+.mtl-r{position:relative;z-index:2}
+.mtl-b{position:relative;z-index:2;flex:none;padding:0 22px 14px}
+.mtl-e{display:flex;justify-content:space-between;gap:16px}
+.mtl-e a{font:italic 400 21px/1.2 var(--g);padding:10px 0!important}
+.mtl-p{display:flex;gap:16px;white-space:nowrap}.mtl-p a,.mtl-g button{font:400 12.5px/1 var(--o)!important;letter-spacing:.4px;padding:14px 0!important}
+.mtl-g{display:flex;gap:4px}.mtl-g button{min-width:31px;opacity:.7}.mtl-g button.on{opacity:1;font-weight:600!important}
+.mtl[lang^=zh] .mtl-e a{font-style:normal;font-size:18px}
+
+/* les noms et leurs bijoux */
+.mtl .mtl-r{flex:1 1 auto;min-height:300px;margin:6px 22px 10px;display:flex;flex-direction:column;justify-content:space-evenly}
+.mtl .mtl-n{position:relative;display:block;padding:7px 0!important}
+.mtl .mtl-m{display:block;overflow:hidden;padding-top:.02em;white-space:nowrap}
+.mtl .mtl-m>span{display:inline-block;font-family:var(--cd);line-height:.8;padding:.14em 0 .03em;margin-top:-.02em;letter-spacing:.005em}
+.mtl .mtl-n img{position:absolute;z-index:2;pointer-events:none;width:auto;height:calc(var(--h)*var(--gr,1));top:var(--y,100%);left:var(--x);translate:-50% -50%;rotate:var(--ro,0deg)}
+.mtl .mtl-heritage{--h:64px;--x:85%;--y:106%}.mtl .mtl-diamonds{--h:146px;--x:33%;--y:106%;--ro:80deg}.mtl .mtl-markets{--h:68px;--x:76%;--y:107%}.mtl .mtl-maisons{--h:72px;--x:25%;--y:101%}.mtl .mtl-clients{--h:62px;--x:80%;--y:114%}
+.mtl .mtl-b{margin:0 22px;padding:8px 0 10px;border-top:1px solid var(--ink)}
+.mtl .mtl-b{display:grid;grid-template-columns:1fr auto;column-gap:12px}.mtl .mtl-e{grid-column:1/-1}
+.mtl .mtl-g{margin-right:-8px}
+
+@media (max-height:600px){.mtl-h{height:52px}.mtl .mtl-n{padding:3px 0!important}}
+@media (min-width:600px){.mtl-b{padding-left:40px;padding-right:40px}.mtl .mtl-r,.mtl .mtl-b{margin-left:40px;margin-right:40px}.mtl .mtl-b{padding-left:0;padding-right:0}.mtl .mtl-clients{--y:96%;--h:54px}}
+
+/* l'arrivée : les noms montent de leur ligne, les bijoux se posent */
+@media (prefers-reduced-motion:no-preference){
+.mtl.on:not(.mtl-fixe) .mtl-b,.mtl.on:not(.mtl-fixe) .mtl-l{animation:mtl-f .7s .35s ease both}
+.mtl.on:not(.mtl-fixe) .mtl-x i{animation:mtl-x .45s ease both}
+.mtl.on:not(.mtl-fixe) .mtl-m>span{animation:mtl-m .85s calc(.08s + var(--i)*.07s) cubic-bezier(.2,.75,.15,1) both}
+.mtl.on:not(.mtl-fixe) .mtl-n img{animation:mtl-j .95s calc(.42s + var(--i)*.09s) cubic-bezier(.2,.75,.15,1) both}
+}
+@keyframes mtl-f{from{opacity:0}}
+@keyframes mtl-x{from{rotate:0deg}}
+@keyframes mtl-m{from{transform:translateY(105%)}}
+@keyframes mtl-j{from{opacity:0;transform:translateY(-26px)}}

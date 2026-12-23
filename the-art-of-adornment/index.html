@@ -72,7 +72,7 @@ window.TAOA_BASE = document.querySelector('base').getAttribute('href').replace(/
 </style>
 <link rel="preload" as="image" href="une-rubens.webp" media="(min-width:1100px)" fetchpriority="high">
 <link rel="preload" as="image" href="une-rubens-m.webp" media="(max-width:1019.98px)" fetchpriority="high">
-<link rel="stylesheet" href="essai.css?v=1225">
+<link rel="stylesheet" href="essai.css?v=3010">
 <link rel="stylesheet" href="une.css?v=1231">
 <link rel="stylesheet" href="lecture.css?v=2940">
 <!-- mobile.css : la une au téléphone, un papier par partie ; et l’en-tête replié de la une, sur une ligne. -->
@@ -92,7 +92,7 @@ window.TAOA_BASE = document.querySelector('base').getAttribute('href').replace(/
 <!-- pierres.css / pierres.js : le lexique des pierres après Gemmes en pierres 3D, du brut au poli (scènes ?lp=s la scène, ?lp=r la rivière ; moteur lexique/pierre3d.js), inactif sans le paramètre -->
 <link rel="stylesheet" href="pierres.css?v=2900">
 <!-- bizmoune.css / bizmoune.js : « À quoi sert un bijou ? », la paroi des mains et les coquillages de Bizmoune, titre sur deux lignes (choisi et mis en ligne le 21 décembre 2026), sur son calque posé et à la lueur d'une flamme (22 décembre 2026) -->
-<link rel="stylesheet" href="bizmoune.css?v=2720">
+<link rel="stylesheet" href="bizmoune.css?v=3010">
 <!-- cabinet.css, cabinet-essais.css et leurs .js : le cabinet de curiosités (la devinette, l'armoire d'Augsbourg, l'étagère), à la place de la Vitrine, en ligne depuis le 22 décembre 2026. ?cb=0 le retire ; ?cb=1 à 6, a, b, c : les propositions écartées. -->
 <link rel="stylesheet" href="cabinet.css?v=2760">
 <link rel="stylesheet" href="cabinet-essais.css?v=2940">
@@ -110,7 +110,9 @@ window.TAOA_BASE = document.querySelector('base').getAttribute('href').replace(/
 <!-- rubrique-page.css / rubrique-page.js : les pages de rubrique, « l'œuvre en majesté », en ligne depuis le 23 décembre 2026 -->
 <link rel="stylesheet" href="rubrique-page.css?v=2960">
 <!-- la carte des entretiens filmés, entre Maisons et Homo adornatus -->
-<link rel="stylesheet" href="entretiens.css?v=3020">
+<link rel="stylesheet" href="entretiens.css?v=3040">
+<!-- menu-mobile.css / menu-mobile.js : le menu du téléphone, une affiche en plein écran, choisi le 23 décembre 2026 ; ?mt=0 rend l'ancienne liste -->
+<link rel="stylesheet" href="menu-mobile.css?v=3000">
 </head>
 <body>
 <nav class="glass-nav tb" aria-label="The Art of Adornment">
@@ -194,10 +196,10 @@ window.TAOA_BASE = document.querySelector('base').getAttribute('href').replace(/
     canon(); if (window.MutationObserver) new MutationObserver(canon).observe(t, { childList: true, characterData: true, subtree: true });
   })();
 </script>
-<script src="essai.js?v=1242"></script>
+<script src="essai.js?v=3010"></script>
 <script src="atlas-une.js?v=2202"></script>
 <!-- frise.js : la frise validée, le voyage dans la profondeur du temps, posée après la première rubrique de la une. -->
-<script src="frise.js?v=2047"></script>
+<script src="frise.js?v=2049"></script>
 <script src="frise-titre.js?v=1"></script>
 <!-- titres.js : LE TITRE VALIDÉ par Laura-Rachel le 17 décembre 2026. Grand écran : ADORNMENT sur toute la largeur, « THE ART of » au-dessus, A penchés. Petit écran et en-tête replié : une seule ligne. À conserver. -->
 <script src="titres.js?v=2570"></script>
@@ -211,9 +213,9 @@ window.TAOA_BASE = document.querySelector('base').getAttribute('href').replace(/
 <!-- rubriques-mobile.js : les grandes rubriques sur téléphone, une œuvre à la fois et trois titres (choix du 23 décembre) -->
 <script src="rubriques-mobile.js?v=3000"></script>
 <script src="bande.js?v=2960"></script>
-<script src="bizmoune.js?v=2720"></script>
-<script src="entretiens.js?v=3020"></script>
-<script src="parties.js?v=3010"></script>
+<script src="bizmoune.js?v=3010"></script>
+<script src="entretiens.js?v=3040"></script>
+<script src="parties.js?v=3040"></script>
 <script src="motjour.js?v=2520"></script>
 <script src="motdef.js?v=2270"></script>
 <script src="voyages.js?v=2940"></script>
@@ -225,12 +227,13 @@ window.TAOA_BASE = document.querySelector('base').getAttribute('href').replace(/
 <script src="opinion-fond.js?v=2400"></script>
 <script src="opinion-ligne.js?v=2400"></script>
 <script src="logo.js?v=2570"></script>
-<script src="pied.js?v=2950"></script>
+<script src="pied.js?v=3010"></script>
 <!-- apropos.js : les liens vers la page « À propos » et « Contact » (a-propos/) -->
 <script src="apropos.js?v=2710"></script>
 <!-- lecture.js : LA LECTURE VALIDÉE par Laura-Rachel le 18 décembre 2026 (51 à 66) : ouverture des essais, marges, lecture du soir, essai suivant, carte, menu, recherche, toute la revue. Styles : lecture.css. À conserver. -->
 <script src="lecture.js?v=2970"></script>
 <script src="rubrique-page.js?v=2960"></script>
+<script src="menu-mobile.js?v=3000"></script>
 <!-- fraicheur.js : un onglet resté ouvert se met à jour quand on y revient -->
 <script src="fraicheur.js?v=2930"></script>
 </body>
