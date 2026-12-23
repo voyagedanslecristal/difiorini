@@ -1,13 +1,19 @@
 /* The Art of Adornment · la carte des entretiens filmés : la voix rendue visible, filmée de très près (entretiens.js charge ce fichier quand la carte approche).
-   Le sable : sur une plaque qui vibre, il quitte les endroits qui bougent et se rassemble sur les lignes immobiles. Ce sont les figures de Chladni (1787), le son rendu visible.
-   Rien n'est enregistré : les figures sont celles de l'équation d'une plaque carrée, cos(nπx)·cos(mπy) ± cos(mπx)·cos(nπy) ; les nombres m et n disent la hauteur du son.
-   L'eau : chaque voix y fait naître des ondes, par bouffées, comme des syllabes.
+   Deux plaques de laque noire, une par voix, du sable d'or dessus, et le nom de la rubrique debout à l'horizon. Rien n'est enregistré ni filmé : tout est calculé.
+   Le sable peut faire trois choses :
+   · écrire deux mots, un par plaque (« acteurs », « penseurs ») : d'abord épars, il se rassemble quand la carte arrive ; le mot de celui qui parle tremble avec sa voix ;
+   · tracer la voix de chacun, un fuseau par syllabe, comme sur l'écran d'un monteur ; celui qui écoute n'a qu'un trait ;
+   · dessiner les figures de Chladni (1787) : sur une plaque qui vibre, le sable quitte les endroits qui bougent et se rassemble sur les lignes immobiles,
+     celles de l'équation d'une plaque carrée, cos(nπx)·cos(mπy) ± cos(mπx)·cos(nπy) ; les nombres m et n disent la hauteur du son.
+   (Le plein jour et le bassin d'eau de la sixième série, écartés le 23 décembre, sont encore dans ce fichier : à retirer quand le titre sera choisi.)
 
-   window.TAOAVoix.film(toile, { matiere: 's' le sable ou 'e' l'eau, jour: 0 ou 1, n: grains par plaque })   le déroulé complet d'une carte (voir plus bas) ; null sans WebGL2
+   window.TAOAVoix.film(toile, { n: grains par plaque, ecrit: le sable écrit, trace: le sable trace la voix })   le déroulé complet d'une carte (voir plus bas) ; null sans WebGL2
    window.TAOAVoix.creer({ n: nombre de grains, A: largeur de la plaque en carrés, g: graine })   le sable d'une plaque :
      .figure(m, n, phi)   la figure visée (phi mêle les deux modes jumeaux : 0 ou π/2, un seul ; ±π/4, les figures classiques)
-     .pas(dt, E)          fait vivre le sable pendant dt secondes ; E (0 à 1) est la force de la voix : sans voix, le sable ne bouge pas
+     .ecrit(x, y)         ou bien les places des grains dans un mot ; .pose() les y met tout de suite
+     .pas(dt, E, choc)    fait vivre le sable pendant dt secondes ; E (0 à 1) est la force de la voix, choc (0 à 1) le début d'un tour de parole
      .X, .Y, .T, .n       les positions (0 à 1), les tailles et le nombre des grains
+   window.TAOAVoix.ruban({ n, g })   le sable qui trace une voix : .trace(env, c), et les mêmes .X, .Y, .T, .n
    window.TAOAVoix.scene(toile)   la prise de vue (caméra, laque, titre, grains, halo) ; window.TAOAVoix.parole(t, d, g)   la force d'une voix au fil d'un tour de parole */
 (function () {
   'use strict';
@@ -18,8 +24,29 @@
     for (i = 0; i < N; i++) { X[i] = r() * A; Y[i] = r(); T[i] = .7 + r() * .6; }
     var m = 1, n = 2, c = Math.SQRT1_2, s = Math.SQRT1_2;
     function figure(mm, nn, phi) { m = mm; n = nn; c = Math.cos(phi); s = Math.sin(phi); }
-    function pas(dt, E) {
-      if (E <= .001) return; if (dt > .05) dt = .05;
+    /* le sable peut aussi écrire : ecrit(x, y) donne à chaque grain sa place dans un mot, la plus proche possible de là où il se trouve. Il y revient quand la plaque se tait,
+       sautille autour quand la voix parle, et s'en écarte d'un coup au début d'un tour de parole (choc, de 0 à 1) ; pose() l'y met tout de suite */
+    var TX = null, TY = null;
+    function ecrit(tx, ty) {
+      var M = tx.length, gi = [], ti = [], K = 40, k, j, a, b;
+      for (i = 0; i < N; i++) gi.push(i); for (i = 0; i < M; i++) ti.push(i);
+      gi.sort(function (p, q) { return X[p] - X[q]; }); ti.sort(function (p, q) { return tx[p] - tx[q]; });
+      TX = new Float32Array(N); TY = new Float32Array(N);
+      for (k = 0; k < K; k++) {
+        a = gi.slice(Math.floor(k * N / K), Math.floor((k + 1) * N / K)).sort(function (p, q) { return Y[p] - Y[q]; }); b = ti.slice(Math.floor(k * M / K), Math.floor((k + 1) * M / K)).sort(function (p, q) { return ty[p] - ty[q]; });
+        for (j = 0; j < a.length; j++) { i = b[Math.min(b.length - 1, Math.floor(j * b.length / a.length))]; TX[a[j]] = tx[i]; TY[a[j]] = ty[i]; }
+      }
+    }
+    function pose() { if (TX) { X.set(TX); Y.set(TY); } }
+    function versMot(dt, E, choc) {
+      var fr = 1 - Math.exp(-dt * (1.3 + 2.2 * E)), vm = .8 * dt, sg = (.0045 * E + .009 * choc) * Math.sqrt(dt * 60), dx, dy, l;
+      for (var i = 0; i < N; i++) {
+        dx = (TX[i] - X[i]) * fr; dy = (TY[i] - Y[i]) * fr; l = Math.sqrt(dx * dx + dy * dy); if (l > vm) { dx *= vm / l; dy *= vm / l; }
+        X[i] += dx + (r() - .5) * sg * T[i]; Y[i] += dy + (r() - .5) * sg * T[i];
+      }
+    }
+    function pas(dt, E, choc) {
+      if (dt > .05) dt = .05; if (TX) return versMot(dt, E, choc || 0); if (E <= .001) return;
       /* chaque grain fait, à chaque instant, une part du chemin qui le sépare de la ligne immobile la plus proche (jamais plus : le sable ne dépasse pas la ligne),
          et sautille d'autant plus que la plaque bouge sous lui ; le tout ne dépend pas de la cadence des images */
       var fr = 1 - Math.exp(-2.4 * dt * E), vm = .5 * dt * (.35 + .65 * E), sq = Math.sqrt(dt * 60), j = .012 * E * sq, j0 = (o.d == null ? .0021 : o.d) * Math.sqrt(E) * sq, jt = .02 * Math.sqrt(E) * sq, g1, tg, a = n * PI, b = m * PI, eps = (a * a + b * b) * .03, x, y, ca, cb, sa, sb, cay, cby, say, sby, f, fu, fv, am, gg, dx, dy, l;
@@ -37,7 +64,19 @@
         X[i] = x; Y[i] = y;
       }
     }
-    return { figure: figure, pas: pas, n: N, A: A, X: X, Y: Y, T: T };
+    return { figure: figure, ecrit: ecrit, pose: pose, pas: pas, n: N, A: A, X: X, Y: Y, T: T };
+  }
+  /* la voix tracée : le sable suit le contour d'une voix qui avance sur la plaque, comme sur l'écran d'un monteur, un fuseau par syllabe ; quand la voix se tait, il ne reste qu'un trait.
+     ruban({ n, g }) rend { X, Y, T, n, trace(env, c) } : env(x) dit la demi-épaisseur du ruban à l'abscisse x (0 à 1), c où passe son axe sur la plaque (0 au fond, 1 devant) */
+  function ruban(o) {
+    var N = o.n | 0, r = alea(o.g || 7), X = new Float32Array(N), Y = new Float32Array(N), T = new Float32Array(N), x0 = new Float32Array(N), u = new Float32Array(N), e1 = new Float32Array(N), e2 = new Float32Array(N), tb = new Float32Array(258), i, v;
+    /* les grains du ruban : ses deux bords, deux fils plus fins à mi-hauteur, son axe ; quelques-uns (u = 9) restent épars sur la plaque */
+    for (i = 0; i < N; i++) { x0[i] = r(); v = r(); u[i] = v < .35 ? 1 : v < .70 ? -1 : v < .77 ? .5 : v < .84 ? -.5 : v < .955 ? 0 : 9; e1[i] = r() + r() + r() - 1.5; e2[i] = r() + r() + r() - 1.5; T[i] = .7 + r() * .6; X[i] = x0[i]; Y[i] = u[i] === 9 ? r() : .5; }
+    function trace(env, c) {
+      var j, f, e; for (j = 0; j <= 256; j++) tb[j] = env(j / 256); tb[257] = tb[256];
+      for (i = 0; i < N; i++) { if (u[i] === 9) continue; f = x0[i] * 256; j = f | 0; e = tb[j] + (tb[j + 1] - tb[j]) * (f - j); X[i] = x0[i] + e1[i] * (.0018 + .006 * e); Y[i] = c + u[i] * e + e2[i] * (.0032 + .016 * e); }
+    }
+    return { trace: trace, n: N, X: X, Y: Y, T: T };
   }
   /* la voix : des paquets de syllabes, des silences ; rend la force (0 à 1) à l'instant t d'un tour de parole commencé à t = 0 et long de d secondes */
   function parole(t, d, g) {
@@ -95,7 +134,7 @@
     ' o=vec4(c,1.);}';
   var VS_G = '#version 300 es\nin vec2 a;in float b;uniform vec3 C,R,U,F,Lu;uniform float f,asp,zf,ap,px,H,t,E,Li,mxp,jour;uniform vec4 P;out float vA;out float vR;out vec3 vC;\n' +
     'float h1(float n){return fract(sin(n*12.9898)*43758.5453);}\n' +
-    'void main(){float id=float(gl_VertexID);float r1=h1(id+.5),r2=h1(id*1.37+11.),r3=h1(id*.73+29.),r4=h1(id*2.11+3.);\n' +
+    'void main(){if(b<=0.){gl_Position=vec4(2.,2.,2.,1.);gl_PointSize=0.;vA=0.;vR=0.;vC=vec3(0.);return;}float id=float(gl_VertexID);float r1=h1(id+.5),r2=h1(id*1.37+11.),r3=h1(id*.73+29.),r4=h1(id*2.11+3.);\n' +
     ' vec2 l=(a-.5)*2.*P.w;float cs=cos(P.z),sn=sin(P.z);\n' +
     /* le sable fait de petits tas : les grains ont un peu de hauteur ; ceux que la voix fait sauter montent davantage */
     ' float saut=E*step(.84,h1(id+floor(t*11.)*7.))*r2;vec3 w=vec3(P.x+cs*l.x-sn*l.y,.004+r1*r1*.014+saut*.06,P.y+sn*l.x+cs*l.y);\n' +
@@ -143,7 +182,7 @@
     function titre(cn, g) {
       if (!tex) tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, cn); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.generateMipmap(gl.TEXTURE_2D);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      var h = g.l * cn.height / cn.width; TI = { w: g.l, h: h, m: h * g.b, x: g.x * g.l, y: g.y == null ? -1 : h * (g.y - g.b) };
+      var h = g.l * cn.height / cn.width; TI = { w: g.l, h: h, m: h * g.b, x: g.x * g.l, y: g.y == null ? -1 : h * (g.y - g.b), uni: !!g.uni };
     }
     function dessiner(PS, o) {
       if (perdu || gl.isContextLost()) return false;
@@ -168,13 +207,14 @@
       var PP_ = PP; PP = PQ;
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(U(PP, 'T'), 0);
       var ph = Math.atan2(K.c[1] - K.v[1], K.c[2] - K.v[2]); gl.uniform3f(U(PP, 'TN'), 0, Math.sin(ph), Math.cos(ph)); gl.uniform3f(U(PP, 'TU'), 0, Math.cos(ph), -Math.sin(ph));
-      if (TI && tex) { gl.uniform4f(U(PP, 'TT'), TI.w, TI.h, TI.m, K.zt); gl.uniform3f(U(PP, 'TG'), .5 + .5 * Li[0], .5 + .5 * Li[1], TI.x); gl.uniform2f(U(PP, 'TS'), TI.y, TI.y < 0 ? 0 : 1); } else gl.uniform4f(U(PP, 'TT'), 0, 1, 0, K.zt);
+      if (TI && tex) { gl.uniform4f(U(PP, 'TT'), TI.w, TI.h, TI.m, K.zt); gl.uniform3f(U(PP, 'TG'), TI.uni ? .97 : .5 + .5 * Li[0], TI.uni ? .97 : .5 + .5 * Li[1], TI.x); gl.uniform2f(U(PP, 'TS'), TI.y, TI.y < 0 ? 0 : 1); } else gl.uniform4f(U(PP, 'TT'), 0, 1, 0, K.zt);
       plein(PP); PP = PP_;
       /* les grains, plaque par plaque */
       gl.useProgram(PG); commun(PG); gl.uniform1f(U(PG, 'px'), (o.g || .0034) * H * f / 2.4); gl.uniform1f(U(PG, 't'), o.t || 0); gl.uniform1f(U(PG, 'mxp'), Math.min(MX, H * .16)); gl.uniform3f(U(PG, 'Lu'), .35, .62, -.7);
       gl.enable(gl.BLEND); if (jour) gl.blendFunc(gl.ZERO, gl.ONE_MINUS_SRC_COLOR); else gl.blendFunc(gl.ONE, gl.ONE);
       for (k = 0; !eau && k < PS.length && k < 2; k++) {
-        var P = PS[k], N = P.n, T = TP[k]; if (!T || T.n !== N) { T = TP[k] = { n: N, t: new Float32Array(N * 2), pos: gl.createBuffer(), tai: gl.createBuffer() }; gl.bindBuffer(gl.ARRAY_BUFFER, T.tai); gl.bufferData(gl.ARRAY_BUFFER, P.T, gl.STATIC_DRAW); gl.bindBuffer(gl.ARRAY_BUFFER, T.pos); gl.bufferData(gl.ARRAY_BUFFER, T.t, gl.DYNAMIC_DRAW); }
+        var P = PS[k], N = P.n, T = TP[k]; if (!T || T.n !== N) { T = TP[k] = { n: N, t: new Float32Array(N * 2), pos: gl.createBuffer(), tai: gl.createBuffer() }; P.neuf = true; gl.bindBuffer(gl.ARRAY_BUFFER, T.pos); gl.bufferData(gl.ARRAY_BUFFER, T.t, gl.DYNAMIC_DRAW); }
+        if (P.neuf) { P.neuf = false; gl.bindBuffer(gl.ARRAY_BUFFER, T.tai); gl.bufferData(gl.ARRAY_BUFFER, P.T, gl.STATIC_DRAW); }
         for (i = 0; i < N; i++) { T.t[2 * i] = P.X[i]; T.t[2 * i + 1] = P.Y[i]; }
         gl.uniform4f(U(PG, 'P'), K.p[k][0], K.p[k][1], K.p[k][2], K.p[k][3]); gl.uniform1f(U(PG, 'E'), o.E ? o.E[k] : 0); gl.uniform1f(U(PG, 'Li'), Li[k]);
         gl.bindBuffer(gl.ARRAY_BUFFER, T.pos); gl.bufferSubData(gl.ARRAY_BUFFER, 0, T.t); var l = gl.getAttribLocation(PG, 'a'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
@@ -198,48 +238,107 @@
     }
     return { dessiner: dessiner, titre: titre, perdu: function () { return perdu; }, cadres: CADRE };
   }
-  /* ——— le titre, écrit sur une toile : rouge, les deux mots en capitales ; vert, l'esperluette ; bleu, la petite ligne du dessus.
-     Sur une ligne (ordinateur) ou sur deux (téléphone : le premier mot, puis « & » et le second). ——— */
+  /* ——— le titre, écrit sur une toile : rouge, les capitales ; vert, les petits mots en italique (« Les », « De », « & ») ; bleu, la petite ligne du dessus.
+     u = { nom: [[style, texte], …] sur une ligne ; nom2: [ligne, ligne] sur deux (téléphone ; sans nom2, une seule ligne) ; sur: la ligne du dessus ;
+           voix: vrai si les deux moitiés du titre sont les deux voix (chacune s'éclaire à son tour) }, style 'c' capitales ou 'i' italique ——— */
   var CD = "'Libre Caslon Display','EB Garamond','Noto Serif SC','Songti SC',serif", IT = "'EB Garamond','Noto Serif SC',serif", SA = "Outfit,'Noto Sans SC',sans-serif";
   function toile(u, deux) {
-    var cn = document.createElement('canvas'), W = cn.width = 2048, H = cn.height = deux ? 760 : 400, x = cn.getContext('2d'), a = u.mots[0].toUpperCase(), b = u.mots[1].toUpperCase(), et = u.et || '&', px = deux ? 280 : 200, i;
+    var L = deux && u.nom2 ? u.nom2 : [u.nom], nl = L.length, cn = document.createElement('canvas'), W = cn.width = 2048, x = cn.getContext('2d'), px = nl > 1 ? 280 : 236, ls = .045, esp = .30, k = 1, xe = 0, i;
+    function pol(s, p) { return s === 'i' ? 'italic 400 ' + p * .86 + 'px ' + IT : '400 ' + p + 'px ' + CD; }
+    function txt(s) { return s[0] === 'i' ? s[1] : s[1].toUpperCase(); }
+    function mesure(t, f, e) { x.font = f; var w = 0; for (var i = 0; i < t.length; i++) w += x.measureText(t[i]).width + e; return w - e; }
+    function ecrit(t, f, e, x0, y, c) { x.font = f; x.fillStyle = c; for (var i = 0; i < t.length; i++) { x.fillText(t[i], x0, y); x0 += x.measureText(t[i]).width + e; } return x0 - e; }
+    function largeur(l, p) { var w = 0; l.forEach(function (s, i) { w += mesure(txt(s), pol(s[0], p), s[0] === 'i' ? 0 : p * ls) + (i ? p * esp : 0); }); return w; }
+    for (i = 0; i < nl; i++) k = Math.min(k, W * .955 / largeur(L[i], px));
+    px *= k; var H = cn.height = Math.round(px * (nl > 1 ? 2.72 : 2)), yb = H - px * .28, y1 = nl > 1 ? yb - px * 1.08 : null;
     x.fillStyle = '#000'; x.fillRect(0, 0, W, H); x.textBaseline = 'alphabetic';
-    function f1(p) { return '400 ' + p + 'px ' + CD; } function f2(p) { return 'italic 400 ' + p * .86 + 'px ' + IT; }
-    function larg(t, f, ls) { x.font = f; var w = 0; for (var i = 0; i < t.length; i++) w += x.measureText(t[i]).width + ls; return w - ls; }
-    function ecrit(t, f, ls, x0, y, c) { x.font = f; x.fillStyle = c; for (var i = 0; i < t.length; i++) { x.fillText(t[i], x0, y); x0 += x.measureText(t[i]).width + ls; } return x0 - ls; }
-    var ls = .045, esp = .30, wa = larg(a, f1(px), px * ls), wb = larg(b, f1(px), px * ls), we = larg(et, f2(px), 0), tot = deux ? Math.max(wa, we + px * esp + wb) : wa + wb + we + 2 * px * esp, k = Math.min(1, W * .955 / tot);
-    px *= k; wa *= k; wb *= k; we *= k; tot *= k; var yb = H - px * .28, x0, xe, y1 = null;
-    if (deux) { y1 = yb - px * 1.08; ecrit(a, f1(px), px * ls, (W - wa) / 2, y1, '#f00'); x0 = (W - (we + px * esp + wb)) / 2; xe = x0 + we / 2; ecrit(et, f2(px), 0, x0, yb, '#0f0'); ecrit(b, f1(px), px * ls, x0 + we + px * esp, yb, '#f00'); }
-    else { x0 = (W - tot) / 2; x0 = ecrit(a, f1(px), px * ls, x0, yb, '#f00') + px * esp; xe = x0 + we / 2; ecrit(et, f2(px), 0, x0, yb, '#0f0'); ecrit(b, f1(px), px * ls, x0 + we + px * esp, yb, '#f00'); }
-    if (u.sur) { var pl = px * (deux ? .175 : .155), t = u.sur.toUpperCase(), wl = larg(t, '400 ' + pl + 'px ' + SA, pl * .34); ecrit(t, '400 ' + pl + 'px ' + SA, pl * .34, (W - wl) / 2, (deux ? y1 : yb) - px * (deux ? 1.0 : 1.02), '#00f'); }
-    return { cn: cn, b: 1 - yb / H, x: xe / W - .5, y: deux ? 1 - (y1 + px * .14) / H : null };
+    L.forEach(function (l, n) {
+      var x0 = (W - largeur(l, px)) / 2, y = nl > 1 && !n ? y1 : yb;
+      l.forEach(function (s, i) { if (i) x0 += px * esp; var d = x0; x0 = ecrit(txt(s), pol(s[0], px), s[0] === 'i' ? 0 : px * ls, x0, y, s[0] === 'i' ? '#0f0' : '#f00'); if (u.voix && s[0] === 'i' && !xe) xe = (d + x0) / 2 / W - .5; });
+    });
+    if (u.sur) { var t = u.sur.toUpperCase(), pl = px * .2, wl = mesure(t, '400 ' + pl + 'px ' + SA, pl * .34); if (wl > W * .955) { pl *= W * .955 / wl; wl = W * .955; } ecrit(t, '400 ' + pl + 'px ' + SA, pl * .34, (W - wl) / 2, (nl > 1 ? y1 : yb) - px * 1.06, '#00f'); }
+    return { cn: cn, b: 1 - yb / H, x: xe, y: nl > 1 ? 1 - (y1 + px * .14) / H : null, uni: !u.voix };
   }
-  /* ——— le film : le déroulé complet d'une carte. film(toile, { matiere: 's' le sable ou 'e' l'eau, jour: 0 ou 1, n: grains par plaque }) rend
-       .titre({ mots: [a, b], et: '&', sur: 'la ligne du dessus' })   écrit le titre (après le chargement des polices)
+  /* les places des grains dans un mot : le mot est écrit sur une toile carrée, grande comme la plaque, et n points y sont tirés au sort ; rend leurs écarts au centre du mot
+     (x vers la droite, y vers le haut des lettres, en largeurs de plaque). l : la largeur du plus long des deux mots de la paire, qui ont ainsi la même taille */
+  function cibles(mot, paire, l, n, graine) {
+    var S = 640, cn = document.createElement('canvas'), x = cn.getContext('2d', { willReadFrequently: true }), r = alea(graine), ls = .07, t = mot.toUpperCase(), i, j;
+    cn.width = cn.height = S;
+    function mesure(t, p) { x.font = '400 ' + p + 'px ' + CD; var w = 0; for (var i = 0; i < t.length; i++) w += x.measureText(t[i]).width + p * ls; return w - p * ls; }
+    var p = 200 * S * l / Math.max(mesure(paire[0].toUpperCase(), 200), mesure(paire[1].toUpperCase(), 200)), x0 = (S - mesure(t, p)) / 2;
+    x.fillStyle = '#fff'; x.textBaseline = 'alphabetic'; x.font = '400 ' + p + 'px ' + CD;
+    for (i = 0; i < t.length; i++) { x.fillText(t[i], x0, S / 2 + p * .35); x0 += x.measureText(t[i]).width + p * ls; }
+    var d = x.getImageData(0, 0, S, S).data, L = []; for (i = 0; i < S * S; i++) if (d[4 * i + 3] > 30) L.push(i);
+    if (!L.length) return null;
+    var tx = new Float32Array(n), ty = new Float32Array(n);
+    for (i = 0; i < n; i++) { do j = L[(r() * L.length) | 0]; while (d[4 * j + 3] < r() * 255); tx[i] = (j % S + r()) / S - .5; ty[i] = .5 - ((j / S | 0) + r()) / S; }
+    return { x: tx, y: ty, aire: L.length };
+  }
+  /* ——— le film : le déroulé complet d'une carte. film(toile, { matiere: 's' le sable ou 'e' l'eau, jour: 0 ou 1, n: grains par plaque, ecrit: le sable écrit deux mots, trace: le sable trace la voix }) rend
+       .titre({ nom, nom2, sur, voix (voir toile), sable: [mot de la première plaque, mot de la seconde] })   écrit le titre et les mots de sable (après le chargement des polices)
        .image(t, { a: arrivée de 0 à 1, mx, my: la souris de −1 à 1, ptr: [x, y, force] le curseur dans l'image, tout: finir la préparation d'un coup, muet: avancer sans dessiner })
-     Chaque voix parle à son tour, six secondes et demie ; à chaque tour, sa plaque change de figure. ——— */
+     Chaque voix parle à son tour, six secondes et demie. Sans ecrit ni trace, sa plaque change de figure à chaque tour (figures de Chladni).
+     ecrit : le sable, d'abord épars, se rassemble en deux mots quand la carte arrive ; le mot de celui qui parle tremble avec sa voix.
+     trace : la voix de chacun avance sur sa plaque, un fuseau par syllabe ; celui qui écoute n'a qu'un trait. ——— */
   var FIGS = [[[3, 5, .785], [1, 4, .785], [2, 5, -.785], [1, 2, .785], [4, 5, .785]], [[3, 4, .785], [2, 3, -.785], [1, 5, -.785], [2, 3, .785], [3, 6, -.785]]];
   function ss(a, b, x) { x = (x - a) / (b - a); x = x < 0 ? 0 : x > 1 ? 1 : x; return x * x * (3 - 2 * x); }
   function film(cv, o) {
     var S = scene(cv); if (!S) return null;
-    var sable = o.matiere !== 'e', P = sable ? [creer({ n: o.n || 24000, A: 1, g: 5 }), creer({ n: o.n || 24000, A: 1, g: 9 })] : [], D = 6.5, rang = [0, 0], vu = [null, null], tp = null, qui = 0, pre = 0, pret = !sable, deux = null, texte = null, i;
+    var sable = o.matiere !== 'e', N = o.n || 24000, figures = sable && !o.ecrit && !o.trace, P = !sable ? [] : o.trace ? [ruban({ n: N, g: 5 }), ruban({ n: N, g: 9 })] : [creer({ n: N, A: 1, g: 5 }), creer({ n: N, A: 1, g: 9 })];
+    var D = 6.5, rang = [0, 0], vu = [null, null], tp = null, qui = 0, pre = 0, pret = !figures, deux = null, texte = null, ecrits = false, leve = false, i;
     function figure(k) { var f = FIGS[k][rang[k] % FIGS[k].length]; P[k].figure(f[0], f[1], f[2]); }
-    if (sable) { figure(0); figure(1); }
+    if (figures) { figure(0); figure(1); }
     function prepare(n) { for (var i = 0; i < n && pre < 90; i++, pre++) { P[0].pas(.04, pre < 70 ? 1 : .5); P[1].pas(.04, pre < 70 ? 1 : .5); } if (pre >= 90) pret = true; return pret; }
     function titre(u) { texte = u; deux = null; }
+    /* où chaque mot de sable se pose, selon le cadre : [x, z dans la scène, largeur du plus long des deux mots]. Le mot est une anamorphose : on l'écrit debout, face à la caméra,
+       et chaque grain est posé là où son rayon touche la laque ; vu de la caméra au repos il est donc droit, et il penche dès qu'elle glisse.
+       Quelques grains restent épars sur la plaque, d'autres autour des lettres. Sur téléphone, la plaque du fond porte le premier mot : on lit de haut en bas */
+    var MOT = { l: [[-.76, .46, 1.26], [.76, .46, 1.26]], h: [[0, 1.12, 1.38], [0, -.97, 1.9]] }, T0 = [];
+    function mots(K, d2) {
+      var r = alea(77), fy = K.v[1] - K.c[1], fz = K.v[2] - K.c[2], fl = Math.sqrt(fy * fy + fz * fz), uy = -fz / fl, uz = fy / fl, C = [], am = 0, k, j, m, pl, c, qy, t, v;
+      /* la place que chaque mot tient à l'écran : sa surface, vue à sa distance */
+      for (k = 0; k < 2; k++) { m = MOT[d2 ? 'h' : 'l'][k]; C[k] = cibles(texte.sable[d2 ? 1 - k : k], texte.sable, m[2] / (2 * K.p[k][3]), N, 31 + k); if (C[k]) { C[k].aire /= Math.pow(K.c[1] * -fy + (K.c[2] - m[1]) * -fz, 2); am = Math.max(am, C[k].aire); } }
+      for (k = 0; k < 2; k++) {
+        m = MOT[d2 ? 'h' : 'l'][k]; pl = K.p[k]; c = C[k];
+        if (!c) continue;
+        /* le mot qui tient le moins de place à l'écran reçoit moins de grains, pour que les deux aient le même éclat : les grains en trop sont retirés (taille nulle) */
+        if (!T0[k]) T0[k] = new Float32Array(P[k].T);
+        for (j = 0; j < N; j++) P[k].T[j] = r() < c.aire / am ? T0[k][j] : 0;
+        P[k].neuf = true;
+        for (j = 0; j < N; j++) {
+          qy = c.y[j] * 2 * pl[3] * uy; t = K.c[1] / (K.c[1] - qy);
+          c.x[j] = .5 + (K.c[0] + (m[0] + c.x[j] * 2 * pl[3] - K.c[0]) * t - pl[0]) / (2 * pl[3]); c.y[j] = .5 + (K.c[2] + (m[1] + c.y[j] * 2 * pl[3] * uz - K.c[2]) * t - pl[1]) / (2 * pl[3]);
+          v = r(); if (v < .04) { c.x[j] = r(); c.y[j] = r(); } else if (v < .13) { c.x[j] += (r() + r() + r() - 1.5) * .03; c.y[j] += (r() + r() + r() - 1.5) * .05; }
+          c.x[j] = Math.max(.004, Math.min(.996, c.x[j])); c.y[j] = Math.max(.004, Math.min(.996, c.y[j]));
+        }
+        P[k].ecrit(c.x, c.y); ecrits = true;
+      }
+    }
+    /* le contour d'une voix : ce qu'elle vient de dire, qui avance sur la plaque (la première voix part du bord gauche, la seconde du bord droit) */
+    function contour(k, tau) {
+      var g = 1.3 + k * 2.1, d = D - .7;
+      return function (x) { var s = tau - (k ? 1 - x : x) / .4; if (s < 0 || s > d) return 0; return .3 * Math.min(1, s / .3) * Math.min(1, (d - s) / .4) * Math.pow(Math.abs(Math.sin(s * 4.9 + g)), 1.15) * (.42 + .58 * (.5 + .5 * Math.sin(s * 1.7 + g * 2.3))); };
+    }
     function image(t, q) {
       q = q || {}; if (!pret) prepare(q.tout ? 999 : 6);
-      var d2 = cv.width / cv.height < 1.15; if (texte && deux !== d2) { deux = d2; var tt = toile(texte, d2); S.titre(tt.cn, { l: S.cadres[d2 ? 'h' : 'l'].tl, b: tt.b, x: tt.x, y: tt.y }); }
+      var d2 = cv.width / cv.height < 1.15, K = S.cadres[d2 ? 'h' : 'l'], M = MOT[d2 ? 'h' : 'l'];
+      if (texte && deux !== d2) {
+        deux = d2; var tt = toile(texte, d2); S.titre(tt.cn, { l: K.tl, b: tt.b, x: tt.x, y: tt.y, uni: tt.uni });
+        if (o.ecrit && texte.sable) { mots(K, d2); if (ecrits && q.tout) { P[0].pose(); P[1].pose(); } }
+      }
+      if (ecrits && !leve && (q.tout || q.a == null || q.a > .5)) leve = true;
       var dt = tp == null ? 0 : t - tp; if (dt < 0 || dt > 1) dt = 0; tp = t;
-      var T2 = 2 * D, act = [0, 0], E = [0, 0], tau, tr, n, j;
-      for (i = 0; i < 2; i++) { tau = ((t - i * D) % T2 + T2) % T2; act[i] = ss(0, .9, tau) * (1 - ss(D - 1.4, D - .5, tau)); E[i] = parole(tau, D - .7, 1.3 + i * 2.1);
-        tr = Math.floor((t - i * D) / T2); if (tr !== vu[i]) { if (vu[i] != null && sable) { rang[i]++; figure(i); } vu[i] = tr; } }
-      if (sable && pret && dt) { n = Math.min(3, Math.ceil(dt / .034)); for (j = 0; j < n; j++) for (i = 0; i < 2; i++) P[i].pas(dt / n, E[i]); }
+      var T2 = 2 * D, act = [0, 0], E = [0, 0], ta = [0, 0], tr, n, j;
+      for (i = 0; i < 2; i++) { ta[i] = ((t - i * D) % T2 + T2) % T2; act[i] = ss(0, .9, ta[i]) * (1 - ss(D - 1.4, D - .5, ta[i])); E[i] = parole(ta[i], D - .7, 1.3 + i * 2.1);
+        tr = Math.floor((t - i * D) / T2); if (tr !== vu[i]) { if (vu[i] != null && figures) { rang[i]++; figure(i); } vu[i] = tr; } }
+      if (o.trace) for (i = 0; i < 2; i++) P[i].trace(contour(i, ta[i]), d2 ? .5 : .62);
+      else if (sable && pret && dt && (figures || leve)) { n = Math.min(3, Math.ceil(dt / .034)); for (j = 0; j < n; j++) for (i = 0; i < 2; i++) P[i].pas(dt / n, E[i], Math.exp(-ta[i] / .22)); }
       qui += (act[1] - act[0] - qui) * (dt ? 1 - Math.exp(-dt / .9) : 1);
       if (q.muet) return true;
-      return S.dessiner(P, { t: t, a: q.a == null ? 1 : q.a, mx: q.mx || 0, my: q.my || 0, qui: qui, L: [.34 + .66 * act[0], .34 + .66 * act[1]], E: E, jour: o.jour, eau: !sable, tour: D, ptr: q.ptr, g: o.g, ap: o.ap });
+      var l0 = figures ? .34 : .5;
+      return S.dessiner(P, { t: t, a: q.a == null ? 1 : q.a, mx: (q.mx || 0) * (o.ecrit ? .45 : 1), my: q.my || 0, qui: figures ? qui : qui * .4, L: [l0 + (1 - l0) * act[0], l0 + (1 - l0) * act[1]], E: E, jour: o.jour, eau: !sable, tour: D, ptr: q.ptr, g: o.g, ap: o.ap, pt: o.ecrit ? (M[0][1] + M[1][1]) / 2 + (M[1][1] - M[0][1]) * qui * .24 : null });
     }
     return { image: image, titre: titre, pret: function () { return pret; }, perdu: S.perdu };
   }
-  window.TAOAVoix = { creer: creer, parole: parole, scene: scene, film: film };
+  window.TAOAVoix = { creer: creer, ruban: ruban, parole: parole, scene: scene, film: film };
 })();

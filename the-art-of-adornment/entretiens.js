@@ -1,36 +1,44 @@
 /* The Art of Adornment · la une : la carte des entretiens filmés, entre Maisons et Homo adornatus (demande de Laura-Rachel, 22 décembre 2026).
    Un calque volant, comme tous les ajouts (parties.js, estFeuille). Rien ne s'affiche sans ?iv= tant qu'elle n'a pas choisi.
-   Sixième série (23 décembre). Refusés avant : les portraits, les fauteuils, la loupe, la pièce vide, quatre cartes de lettres seules, les pierres et le bracelet,
-   puis les silhouettes dessinées et les tableaux sous un voile sombre (« affreux »). Sa demande : « plus professionnel, plus immersif, qui met en avant que ce sont
-   des acteurs et des penseurs qui s'expriment ».
-   L'idée : un plan de cinéma, filmé de très près. La voix rendue visible, une matière par voix, et le titre debout à l'horizon, chaque mot s'éclairant quand sa voix parle.
-   ?iv=a le sable d'or : deux plaques de laque noire ; le sable y dessine la figure de chaque voix (figures de Chladni, 1787)
-   ?iv=b le sable d'encre : le même plan en plein jour, laque ivoire et sable noir
-   ?iv=c les ondes : un bassin clair ; chaque voix y fait naître des ondes, qui se croisent sous l'esperluette
+   Refusés : les portraits, les fauteuils, la loupe, la pièce vide, quatre cartes de lettres seules, les pierres et le bracelet, les silhouettes dessinées et les tableaux
+   sous un voile sombre (« affreux »). Retenu le 23 décembre : le sable d'or sur la laque noire, filmé de très près (« super joli »), à relier aux entretiens et à nommer
+   (« on peut appeler cette partie "les regardeurs" ou propose moi d'autres titres. qu'on comprenne bien »).
+   Septième série : le même plan, le nom de la rubrique debout à l'horizon, et le sable d'or qui dit de quoi il s'agit.
+   ?iv=a « Les regardeurs » : le sable écrit « acteurs » et « penseurs », un mot par plaque ; le mot de celui qui parle tremble avec sa voix
+   ?iv=b « De vive voix » : le sable trace la voix de chacun, un fuseau par syllabe ; celui qui écoute n'a qu'un trait
+   ?iv=c « Face caméra » : le sable écrit « entretiens » et « filmés »
+   ?iv=d « Les grands entretiens » : les figures de sable de la sixième série (figures de Chladni, 1787), une par voix
    Tout est dessiné en direct par entretiens/voix.js (WebGL2), sans image ni vidéo. La carte mène à entretiens/ (page « bientôt »). Aucun nom d'invité tant que rien n'est tourné.
    Styles : entretiens.css. Pour filmer : window.IV_T (secondes) fixe l'horloge, window.IV_MX et IV_MY la souris, window.IV_IMAGE() redessine. */
 (function () {
   'use strict';
-  var V = (location.search.match(/[?&]iv=([abc])/) || [])[1] || '', B = window.TAOA; if (!V || !B || !B.host) return;
-  var host = B.host, D = 'entretiens/', VER = '2860', calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  var MODE = { a: { matiere: 's', jour: 0 }, b: { matiere: 's', jour: 1 }, c: { matiere: 'e', jour: 1 } }[V];
+  var V = (location.search.match(/[?&]iv=([abcd])/) || [])[1] || '', B = window.TAOA; if (!V || !B || !B.host) return;
+  var host = B.host, D = 'entretiens/', VER = '2870', calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  /* le nom de la rubrique reste en français dans toutes les langues, comme « Maisons » : ['i', …] un petit mot en italique, ['c', …] des capitales ; nom2 : ses deux lignes sur téléphone.
+     sur : la petite ligne du dessus ; sable : les deux mots que le sable écrit ; trace : le sable trace la voix (les clés renvoient aux textes de UI) */
+  var MODE = {
+    a: { nom: [['i', 'Les'], ['c', 'regardeurs']], nom2: [[['i', 'Les']], [['c', 'regardeurs']]], sur: 'k', sable: 'q' },
+    b: { nom: [['i', 'De'], ['c', 'vive voix']], nom2: [[['i', 'De']], [['c', 'vive voix']]], sur: 'k', trace: 1 },
+    c: { nom: [['c', 'Face caméra']], nom2: [[['c', 'Face']], [['c', 'caméra']]], sur: 'q2', sable: 'e' },
+    d: { nom: [['i', 'Les'], ['c', 'grands entretiens']], nom2: [[['i', 'Les'], ['c', 'grands']], [['c', 'entretiens']]], sur: 'q2' }
+  }[V];
   var UI = {
-    fr: { k: 'Entretiens filmés', t: ['Acteurs', 'penseurs'], p: 'Ceux qui font le marché du luxe et ceux qui le pensent prennent la parole, devant la caméra.', b: 'Bientôt' },
-    en: { k: 'Filmed interviews', t: ['Makers', 'thinkers'], p: 'Those who make the luxury market and those who think about it speak, on camera.', b: 'Coming soon' },
-    it: { k: 'Interviste filmate', t: ['Protagonisti', 'pensatori'], p: 'Chi fa il mercato del lusso e chi lo pensa prende la parola, davanti alla telecamera.', b: 'Prossimamente' },
-    zh: { k: '影像访谈', t: ['从业者', '思想者'], p: '缔造奢侈品市场的人与思考它的人，在镜头前开口。', b: '即将推出' }
+    fr: { k: 'Entretiens filmés', q: ['Acteurs', 'Penseurs'], q2: 'Acteurs et penseurs du luxe', e: ['Entretiens', 'filmés'], p: 'Les acteurs et les penseurs du marché du luxe prennent la parole, devant la caméra.', b: 'Bientôt' },
+    en: { k: 'Filmed interviews', q: ['Makers', 'Thinkers'], q2: 'Makers and thinkers of luxury', e: ['Filmed', 'interviews'], p: 'The makers and the thinkers of the luxury market speak, on camera.', b: 'Coming soon' },
+    it: { k: 'Interviste filmate', q: ['Protagonisti', 'Pensatori'], q2: 'Protagonisti e pensatori del lusso', e: ['Interviste', 'filmate'], p: 'I protagonisti e i pensatori del mercato del lusso prendono la parola, davanti alla telecamera.', b: 'Prossimamente' },
+    zh: { k: '影像访谈', q: ['从业者', '思想者'], q2: '奢侈品界的从业者与思想者', e: ['影像', '访谈'], p: '奢侈品市场的从业者与思想者，在镜头前开口。', b: '即将推出' }
   };
   function carte(l) {
-    var u = UI[l] || UI.en;
-    return '<a class="iv-in" href="' + D + '" aria-label="' + u.k + ' : ' + u.t[0] + ' &amp; ' + u.t[1] + '. ' + u.p + ' ' + u.b + '"><i class="iv-z"></i>' +
-      '<span class="iv-fd" aria-hidden="true"><canvas></canvas><span class="iv-h"><i>' + u.k + '</i><b>' + u.t[0] + '</b> <em>&amp;</em> <b>' + u.t[1] + '</b></span></span>' +
+    var u = UI[l] || UI.en, nom = MODE.nom.map(function (s) { return s[1]; }).join(' ');
+    return '<a class="iv-in" href="' + D + '" aria-label="' + nom + ' : ' + u.k + '. ' + u.p + ' ' + u.b + '"><i class="iv-z"></i>' +
+      '<span class="iv-fd" aria-hidden="true"><canvas></canvas><span class="iv-h"><i>' + u[MODE.sur] + '</i>' + MODE.nom.map(function (s) { return s[0] === 'i' ? '<em>' + s[1] + '</em>' : '<b>' + s[1] + '</b>'; }).join(' ') + '</span></span>' +
       '<span class="iv-tx"><span class="iv-p">' + u.p + '</span><span class="iv-b">' + u.b + '</span></span></a>';
   }
   function pose() {
     var hr = host.querySelector('.pv-ct > .pv-rs[data-rb="clients"]'); if (!hr) return;
     var l = B.lang(), e = host.querySelector('.pv-ct > .iv');
     if (e && e.dataset.l === l) return;
-    if (!e) { e = document.createElement('div'); e.className = 'iv iv' + V + (MODE.jour ? ' iv-jour' : ' iv-nuit'); hr.parentNode.insertBefore(e, hr); if (window.IntersectionObserver) new IntersectionObserver(function (x) { vu = x[0].isIntersecting; boucle(); }, { rootMargin: '160px' }).observe(e); else vu = true; }
+    if (!e) { e = document.createElement('div'); e.className = 'iv iv' + V + ' iv-nuit'; hr.parentNode.insertBefore(e, hr); if (window.IntersectionObserver) new IntersectionObserver(function (x) { vu = x[0].isIntersecting; boucle(); }, { rootMargin: '160px' }).observe(e); else vu = true; }
     var f = e.querySelector('.iv-in'), t = document.createElement('div'); t.innerHTML = carte(l); e.dataset.l = l;
     if (f) e.replaceChild(t.firstChild, f); else e.appendChild(t.firstChild);
     F = null; suit(); boucle();
@@ -60,9 +68,9 @@
     if (Math.abs(cv.width - pw) > 2 || Math.abs(cv.height - ph) > 2) { cv.width = pw; cv.height = ph; }
     if (!F) {
       if (F === 0) return;
-      F = window.TAOAVoix.film(cv, { matiere: MODE.matiere, jour: MODE.jour, n: tel ? 15000 : 24000 });
+      F = window.TAOAVoix.film(cv, { matiere: 's', jour: 0, n: tel ? 15000 : 24000, ecrit: !!MODE.sable, trace: !!MODE.trace });
       if (!F) { F = 0; e.parentNode.classList.add('iv-sans'); return; }
-      var u = UI[e.parentNode.dataset.l] || UI.en, ecrit = function () { if (F) { F.titre({ mots: u.t, et: '&', sur: u.k }); if (calme || film) image(); } };
+      var u = UI[e.parentNode.dataset.l] || UI.en, ecrit = function () { if (F) { F.titre({ nom: MODE.nom, nom2: MODE.nom2, sur: u[MODE.sur], sable: MODE.sable ? u[MODE.sable] : null }); if (calme || film) image(); } };
       if (document.fonts && document.fonts.load) Promise.all([document.fonts.load("400 40px Outfit"), document.fonts.load("400 100px 'Libre Caslon Display'"), document.fonts.load("italic 400 100px 'EB Garamond'")]).then(ecrit, ecrit); else ecrit();
     }
     if (film) { MX = window.IV_MX || 0; MY = window.IV_MY || 0; } else { MX += (MXc - MX) * .06; MY += (MYc - MY) * .06; PF *= .94; }
@@ -74,7 +82,7 @@
   }
   function boucle() { if (!raf && vu && !calme && !document.hidden && window.IV_T == null) raf = requestAnimationFrame(image); }
   window.IV_IMAGE = image;
-  /* la souris déplace la caméra ; sur l'eau, elle fait naître des ondes */
+  /* la souris déplace la caméra */
   host.addEventListener('pointermove', function (ev) {
     var e = host.querySelector('.iv > .iv-in .iv-fd'); if (!e || ev.pointerType === 'touch') return; var r = e.getBoundingClientRect();
     if (ev.clientY < r.top - 60 || ev.clientY > r.bottom + 60) { MXc = 0; MYc = 0; PT = null; return; }
