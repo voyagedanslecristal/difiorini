@@ -1,4 +1,5 @@
-/* The Art of Adornment · la frise : habillage à l'essai (?hb=1, 2 ou 3 dans l'adresse ; sans ce paramètre, rien ne change).
+/* The Art of Adornment · la frise : son habillage (?hb=1, 2 ou 3 dans l'adresse du cadre ; sans ce paramètre, rien ne change).
+   23 décembre : Laura-Rachel retient le 1, que la une demande désormais d'elle-même (frise.js) ; ?hb=0 sur la une revient à l'habillage d'avant.
    22 décembre, demande de Laura-Rachel : d'autres emplacements pour le titre LA FRISE ; les infos de gauche (époque) et de droite (date)
    plus visibles ; la plaque de verre du bas détachée, vraiment en verre, et facile à parcourir.
    1 : le titre dans le ciel, au milieu ; 2 : le titre gravé dans le sol, au départ du voyage ; 3 : le titre sur la plaque de verre.

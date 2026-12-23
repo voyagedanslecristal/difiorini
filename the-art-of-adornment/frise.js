@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var B = window.TAOA; if (!B || !B.host || !window.MutationObserver || !window.postMessage) return;
-  var host = B.host, DIR = (window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment') + '/', Q = '?v=1351';
+  var host = B.host, DIR = (window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment') + '/', Q = '?v=1353';
   var SK = { en: 'Skip the timeline', fr: 'Passer la frise', it: 'Salta la linea del tempo', zh: '跳过年表' };
   var UI = { en: ['Timeline', 'Stars: XHIP compilation (extended Hipparcos). Works: The Metropolitan Museum of Art, public domain.'],
     fr: ['La frise', 'Étoiles : compilation XHIP (Hipparcos étendu). Œuvres : The Metropolitan Museum of Art, domaine public.'],
@@ -57,8 +57,9 @@
   /* 21 décembre : propositions pour avancer sans glisser de côté (?fr=1 elle avance seule, 2 une halte d'un écran, 3 la traversée, 4 les flèches) */
   /* 21 décembre, 12 h 08 : ?fr=5 retenu par Laura-Rachel, c'est désormais la frise du site */
   var FR = (location.search.match(/[?&]fr=([1-5])/) || [])[1] || '5';
-  /* 22 décembre, à l'essai : ?hb=1, 2 ou 3, le titre « La frise » passe dans la frise elle-même (ciel, sol ou plaque de verre), avec les infos des coins agrandies et la plaque de verre détachée */
-  var HB = (location.search.match(/[?&]hb=([1-3])/) || [])[1] || '';
+  /* 22 décembre : le titre « La frise » passe dans la frise elle-même (?hb=1 dans le ciel, 2 gravé dans le sol, 3 sur la plaque de verre), avec les infos des coins agrandies et la plaque de verre détachée */
+  /* 23 décembre : Laura-Rachel retient le titre dans le ciel, c'est désormais la frise du site ; ?hb=2 ou 3 montrent les deux autres essais, ?hb=0 l'habillage d'avant */
+  var HB = (location.search.match(/[?&]hb=([0-3])/) || [])[1] || '1'; if (HB === '0') HB = '';
   if (FR === '2') LIBRE = false;
   function course() { if (LIBRE) return 0; var fh = frameH(); return ready && Z ? Math.min(Math.max(0, H - fh), Math.round(fh * (FR === '2' ? 1 : 3.5))) : 0; }
   function y0() { return parseFloat(fr.style.top) || navH(); }
@@ -124,7 +125,7 @@
     cr = el('p', 'tf-cr'); box.appendChild(cr);
     sk = el('button', 'tf-sk'); sk.type = 'button'; box.appendChild(sk);
     sk.addEventListener('click', function () { var n = box.nextElementSibling; if (n) window.scrollTo({ top: Math.round(scrollY + n.getBoundingClientRect().top - navH()), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); });
-    var go = function () { if (!fr.src) fr.src = DIR + 'frise/' + Q + (FR ? '&fr=' + FR : '') + (/[?&]tfr=3/.test(location.search) ? '&ti=3&l=' + L() : '') + (HB ? '&hb=' + HB + '&l=' + L() : ''); };
+    var go = function () { if (!fr.src) fr.src = DIR + 'frise/' + Q + (FR ? '&fr=' + FR : '') + (!HB && /[?&]tfr=3/.test(location.search) ? '&ti=3&l=' + L() : '') + (HB ? '&hb=' + HB + '&l=' + L() : ''); };
     if (FR === '3' || FR === '5') fr.style.position = 'relative';
     if (FR === '5') { sk.style.display = 'none'; box.style.marginBottom = '0'; }
     /* le bas de la frise se fond dans la page, sans bord : la suite se devine dessous */
@@ -134,7 +135,7 @@
   }
   function label() {
     var u = UI[lang]; sl.textContent = u[0]; cr.textContent = u[1]; sk.textContent = SK[lang] + ' ↓';
-    /* habillage à l'essai : le titre vit dans la frise. Quand la une se recompose, le cadre reprend sa place et se recharge : il repart dans la langue du moment */
+    /* le titre vit dans la frise. Quand la une se recompose, le cadre reprend sa place et se recharge : il repart dans la langue du moment */
     if (HB && fr && fr.getAttribute('src')) {
       var a = fr.getAttribute('src'), n = a.replace(/([?&]l=)[a-z]{2}/, '$1' + lang);
       if (n !== a) fr.src = n; else if (fr.contentWindow) fr.contentWindow.postMessage({ frise: 'lang', l: lang }, '*');
