@@ -94,8 +94,8 @@
   /* ?cb=2 : les tiroirs et les portes du cabinet, en fractions de la photographie (gauche, haut, largeur, hauteur), côté où sort la curiosité, ordre d'ouverture */
   var KW = 2285, KH = 1608, r5 = [[262, 348], [362, 455], [468, 560], [573, 665], [680, 772]];
   function tg(i) { return [414, r5[i][0], 176, r5[i][1] - r5[i][0]]; } function td(i) { return [900, r5[i][0], 176, r5[i][1] - r5[i][0]]; }
-  var TI = { labret: [tg(2), -1], crane: [[655, 405, 180, 260], 1], oeil: [[660, 685, 175, 87], -1], grenouille: [td(2), 1], neptune: [[378, 897, 145, 43], -1], noix: [[745, 45, 127, 170], 1], pyrite: [tg(3), -1], pallasite: [td(3), 1],
-    tete: [tg(0), -1], agate: [td(0), 1], maison: [tg(1), -1], araignees: [td(1), 1], berlin: [tg(4), -1], tigre: [td(4), 1], paesina: [[600, 262, 290, 88], -1], goa: [[572, 897, 348, 43], 1], amants: [[970, 897, 147, 43], 1] };
+  var TI = { labret: [tg(2), -1], crane: [[655, 405, 180, 260], 1], oeil: [[660, 685, 175, 87], -1], grenouille: [td(2), 1], neptune: [[378, 897, 145, 43], -1], noix: [[791.9, 49.1, 78.2, 47.8], 1], pyrite: [tg(3), -1], pallasite: [td(3), 1],
+    tete: [tg(0), -1], agate: [td(0), 1], maison: [tg(1), -1], araignees: [td(1), 1], berlin: [tg(4), -1], tigre: [td(4), 1], paesina: [[791.6, 106.3, 79.2, 47.1], -1], goa: [[572, 897, 348, 43], 1], amants: [[970, 897, 147, 43], 1] };
   var SEQ = ['labret', 'crane', 'oeil', 'grenouille', 'neptune', 'noix', 'pyrite', 'pallasite', 'tete', 'agate', 'maison', 'araignees', 'berlin', 'tigre', 'paesina', 'goa', 'amants'];
 
   /* ───── la fiche : une feuille de calque posée sur le cabinet. B.source(k) rend l'image d'où l'objet s'envole ───── */
@@ -118,13 +118,15 @@
     function poser(c) { vol.style.left = c.x + 'px'; vol.style.top = c.y + 'px'; vol.style.width = c.w + 'px'; vol.style.height = c.h + 'px'; }
     function grande(i) { var o = O[i], g = new Image(); g.onload = function () { if (cur === i) vol.src = g.src; }; g.src = D + o[0] + '-l.webp'; }
     function cacher(k, oui) { var b = porte(k); if (b) b.classList.toggle('cb-pris', oui); }
+    /* téléphone : le bloc s'allonge s'il est plus court que la feuille */
+    function loger() { v.style.minHeight = innerWidth < 760 ? fi.offsetTop + fi.offsetHeight + 24 + 'px' : ''; }
     function ouvrir(k) {
       var i = IX[k]; if (i == null) return; clearTimeout(tf);
-      if (cur >= 0) { cacher(O[cur][0], false); cur = i; remplir(i); vol.classList.add('cb-ch'); setTimeout(function () { vol.src = D + O[i][0] + '-s.webp'; poser(cible(i)); vol.style.transform = ''; grande(i); cacher(O[i][0], true); requestAnimationFrame(function () { vol.classList.remove('cb-ch'); }); }, 240); fi.classList.add('cb-tr'); setTimeout(function () { fi.classList.remove('cb-tr'); }, 260); return; }
+      if (cur >= 0) { cacher(O[cur][0], false); cur = i; remplir(i); loger(); vol.classList.add('cb-ch'); setTimeout(function () { vol.src = D + O[i][0] + '-s.webp'; poser(cible(i)); vol.style.transform = ''; grande(i); cacher(O[i][0], true); requestAnimationFrame(function () { vol.classList.remove('cb-ch'); }); }, 240); fi.classList.add('cb-tr'); setTimeout(function () { fi.classList.remove('cb-tr'); }, 260); return; }
       cur = i; remplir(i); fi.hidden = false;
       /* la feuille se place au milieu de ce qu'on voit du bloc */
       var a = v.getBoundingClientRect(), k2 = kz(), vh = innerHeight, hF = fi.offsetHeight, mid = ((Math.max(a.top, 0) + Math.min(a.bottom, vh)) / 2 - a.top) / k2, top = Math.max(8, Math.min(v.offsetHeight - hF - 8, mid - hF / 2 + 18));
-      fi.style.top = top + 'px';
+      fi.style.top = top + 'px'; loger();
       var haut = a.top + top * k2 - 60; if (haut < 0) scrollBy({ top: haut, behavior: 'smooth' });   /* petit écran : le haut de la feuille ne reste pas sous la barre */
       var src = B.source(k), c = cible(i); vol.hidden = false; vol.src = D + O[i][0] + '-s.webp'; poser(c); vol.classList.add('cb-sans');
       if (src) { var s = rel(src); vol.style.transform = 'translate(' + (s.x - c.x) + 'px,' + (s.y - c.y) + 'px) scale(' + (s.w / c.w) + ')'; } else vol.style.transform = 'scale(.9)';
@@ -136,7 +138,7 @@
       if (cur < 0) return; var k = O[cur][0], s = B.source(k), c = cible(cur); v.classList.remove('cb-ouv');
       if (s) { var r = rel(s); vol.style.transform = 'translate(' + (r.x - c.x) + 'px,' + (r.y - c.y) + 'px) scale(' + (r.w / c.w) + ')'; } else vol.style.opacity = 0;
       var b = porte(k); cur = -1;
-      tf = setTimeout(function () { vol.hidden = true; vol.style.opacity = ''; vol.style.transform = ''; if (b) b.classList.remove('cb-pris'); fi.hidden = true; if (b && b.focus) b.focus({ preventScroll: true }); }, 620);
+      tf = setTimeout(function () { vol.hidden = true; vol.style.opacity = ''; vol.style.transform = ''; if (b) b.classList.remove('cb-pris'); fi.hidden = true; v.style.minHeight = ''; if (b && b.focus) b.focus({ preventScroll: true }); }, 620);
     }
     function pas(d) { if (cur < 0) return; var n = O.length, i = cur; do { i = (i + d + n) % n; } while (i !== cur && B.absent && B.absent(O[i][0])); if (i !== cur) ouvrir(O[i][0]); }
     q1('.cb-x', fi).addEventListener('click', fermer); q1('.cb-pr', fi).addEventListener('click', function () { pas(-1); }); q1('.cb-su', fi).addEventListener('click', function () { pas(1); });
@@ -174,8 +176,10 @@
   function vueCabinet(B, tout, muet) {
     var u = B.u, tx = B.tx, el = document.createElement('div'); el.className = 'cb-vue cb-v2';
     var h = '<div class="cb-sc cb-ks" style="--kr:' + (KH / KW) + '"><div class="cb-co cb-g" data-c="-1"></div><div class="cb-mb"><img class="cb-kp" src="' + D + 'kunstschrank.webp" width="' + KW + '" height="' + KH + '" alt="" loading="lazy" decoding="async">';
-    SEQ.forEach(function (k) { var t = TI[k][0], f = 2285 / 1500, x = t[0] * f / KW, y = t[1] * f / KH, w = t[2] * f / KW, hh = t[3] * f / KH, o = O[IX[k]];
-      h += '<button type="button" class="cb-ti' + (/^(crane|noix|paesina)$/.test(k) ? ' cb-po' : '') + '" data-k="' + k + '" data-c="' + TI[k][1] + '" aria-label="' + esc(tx(o)[0]) + '" style="left:' + (x * 100).toFixed(3) + '%;top:' + (y * 100).toFixed(3) + '%;width:' + (w * 100).toFixed(3) + '%;height:' + (hh * 100).toFixed(3) + '%"><span class="cb-fa" style="background-size:' + (100 / w).toFixed(2) + '% ' + (100 / hh).toFixed(2) + '%;background-position:' + (x / (1 - w) * 100).toFixed(3) + '% ' + (y / (1 - hh) * 100).toFixed(3) + '%"></span></button>'; });
+    function place(t) { var f = 2285 / 1500, x = t[0] * f / KW, y = t[1] * f / KH, w = t[2] * f / KW, hh = t[3] * f / KH;
+      return ['left:' + (x * 100).toFixed(3) + '%;top:' + (y * 100).toFixed(3) + '%;width:' + (w * 100).toFixed(3) + '%;height:' + (hh * 100).toFixed(3) + '%', 'background-size:' + (100 / w).toFixed(2) + '% ' + (100 / hh).toFixed(2) + '%;background-position:' + (x / (1 - w) * 100).toFixed(3) + '% ' + (y / (1 - hh) * 100).toFixed(3) + '%']; }
+    SEQ.forEach(function (k) { var p = place(TI[k][0]), o = O[IX[k]];
+      h += '<button type="button" class="cb-ti' + (k === 'crane' ? ' cb-po' : /^(noix|paesina)$/.test(k) ? ' cb-pt' : '') + '" data-k="' + k + '" data-c="' + TI[k][1] + '" aria-label="' + esc(tx(o)[0]) + '" style="' + p[0] + '"><span class="cb-fa" style="' + p[1] + '"></span></button>'; });
     h += '</div><div class="cb-co cb-d" data-c="1"></div></div><span class="cb-sol"></span>' + (tout ? '<p class="cb-tv"><button type="button" class="cb-bt cb-to">' + esc(nb(u.b1)) + '</button></p>' : '') + '<p class="cb-cr">' + esc(nb(u.c2)) + '</p>';
     el.innerHTML = h; B.wr.appendChild(el);
     var sc = q1('.cb-sc', el), co = { '-1': q1('.cb-g', sc), '1': q1('.cb-d', sc) }, ouv = { '-1': '', '1': '' }, pos = 0, pause = false, tm = 0, actif = true, tv = 0;
@@ -195,7 +199,7 @@
     }
     function suivant() { montrer(SEQ[pos % SEQ.length]); pos++; [0, 1].forEach(function (d) { new Image().src = D + SEQ[(pos + d) % SEQ.length] + '-l.webp'; }); }
     function tic() { clearTimeout(tm); tm = setTimeout(function () { var r = sc.getBoundingClientRect(); if (actif && !pause && B.cur() < 0 && r.top < innerHeight * .8 && r.bottom > innerHeight * .2) suivant(); tic(); }, 3400); }
-    if (muet) return { el: el, sc: sc, tiroir: tiroir, source: function () { return null; }, entrer: function () { el.classList.remove('cb-loin'); setTimeout(function () { el.classList.remove('cb-vide'); }, 950); }, sortir: function () { el.classList.add('cb-loin', 'cb-vide'); } };                                      /* l'armoire seule : ses tiroirs sont menés par cabinet-essais.js */
+    if (muet) return { el: el, sc: sc, tiroir: tiroir, place: place, source: function () { return null; }, entrer: function () { el.classList.remove('cb-loin'); setTimeout(function () { el.classList.remove('cb-vide'); }, 950); }, sortir: function () { el.classList.add('cb-loin', 'cb-vide'); } };                                      /* l'armoire seule : ses tiroirs sont menés par cabinet-essais.js */
     $('.cb-ti', sc).forEach(function (b) { var k = b.dataset.k;
       var ti = 0; /* on ouvre seulement si la souris s'arrête sur le tiroir, pas quand elle ne fait que passer */
       b.addEventListener('mouseenter', function () { clearTimeout(ti); ti = setTimeout(function () { if (actif) montrer(k); }, 140); }); b.addEventListener('mouseleave', function () { clearTimeout(ti); }); b.addEventListener('focus', function () { if (actif) montrer(k); });
