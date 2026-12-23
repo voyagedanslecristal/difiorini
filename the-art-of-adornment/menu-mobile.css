@@ -1,6 +1,6 @@
 /* The Art of Adornment · le menu du téléphone (menu-mobile.js) */
-.mtl{--cd:'Libre Caslon Display','EB Garamond','Noto Serif SC','Songti SC',serif;--g:'EB Garamond','Noto Serif SC','Songti SC',serif;--o:Outfit,'Noto Sans SC','PingFang SC',sans-serif;--ink:#26221E;--fd:#EFE5D3;
-position:fixed;inset:0;height:100dvh;z-index:100000;display:none;flex-direction:column;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;background:var(--fd);color:var(--ink);opacity:0;transition:opacity .4s ease;-webkit-tap-highlight-color:transparent;outline:0;padding-bottom:env(safe-area-inset-bottom)}
+.mtl{--cd:'Libre Caslon Display','EB Garamond','Noto Serif SC','Songti SC',serif;--g:'EB Garamond','Noto Serif SC','Songti SC',serif;--o:Outfit,'Noto Sans SC','PingFang SC',sans-serif;
+position:fixed;inset:0;height:100dvh;z-index:100000;display:none;flex-direction:column;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;color:var(--ink);opacity:0;transition:opacity .4s ease;-webkit-tap-highlight-color:transparent;outline:0;padding-bottom:env(safe-area-inset-bottom)}
 .mtl.on{opacity:1}
 .mtl *{box-sizing:border-box}
 .mtl a,.mtl button{color:inherit;text-decoration:none;background:none;border:0;padding:0;margin:0;cursor:pointer;-webkit-appearance:none;appearance:none}
@@ -19,12 +19,8 @@ html.mtl-act nav.tb .hd-b:focus,html.mtl-act nav.tb .hd-b:focus-visible{outline:
 .mtl-g{display:flex;gap:4px;white-space:nowrap}.mtl-g button{min-width:29px;opacity:.7}.mtl-g button.on{opacity:1;font-weight:600!important}
 .mtl[lang^=zh] .mtl-e a{font-style:normal;font-size:18px}
 
-/* les noms et leurs bijoux : les tailles et les places viennent de menu-mobile.js (tenir) */
 .mtl .mtl-r{flex:1 1 auto;min-height:300px;margin:14px 22px 20px;display:flex;flex-direction:column;justify-content:space-between}
 .mtl .mtl-n{position:relative;display:block}
-.mtl .mtl-m{display:block;height:calc(var(--fs)*var(--li,.9));white-space:nowrap;font:400 var(--fs)/1 var(--cd)}
-.mtl .mtl-m>span{display:inline-block;line-height:calc(var(--fs)*var(--li,.9))}
-.mtl .mtl-n img{position:absolute;z-index:2;pointer-events:none;width:auto;translate:-50% -50%}
 .mtl .mtl-b{margin:0 22px;padding:8px 0 10px;border-top:1px solid var(--ink)}
 .mtl .mtl-b{display:grid;grid-template-columns:1fr auto;column-gap:8px}.mtl .mtl-e{grid-column:1/-1}
 .mtl .mtl-g button:last-child{min-width:0;padding-left:6px!important}
@@ -32,60 +28,36 @@ html.mtl-act nav.tb .hd-b:focus,html.mtl-act nav.tb .hd-b:focus-visible{outline:
 @media (max-height:600px){.mtl-h{height:52px}.mtl .mtl-r{margin-top:4px;margin-bottom:12px}}
 @media (min-width:600px){.mtl-b{padding-left:40px;padding-right:40px}.mtl .mtl-r,.mtl .mtl-b{margin-left:40px;margin-right:40px}.mtl .mtl-b{padding-left:0;padding-right:0}}
 
-/* l'arrivée : les noms montent en se dévoilant, les bijoux se posent */
+/* l'arrivée : les noms montent en se dévoilant */
 @media (prefers-reduced-motion:no-preference){
 .mtl.on:not(.mtl-fixe) .mtl-b,.mtl.on:not(.mtl-fixe) .mtl-l{animation:mtl-f .7s .35s ease both}
 .mtl.on:not(.mtl-fixe) .mtl-x i{animation:mtl-x .45s ease both}
-.mtl.on:not(.mtl-fixe) .mtl-m>span{animation:mtl-m .8s calc(.08s + var(--i)*.07s) cubic-bezier(.2,.75,.15,1) both}
-.mtl.on:not(.mtl-fixe) .mtl-n img{animation:mtl-j .95s calc(.42s + var(--i)*.09s) cubic-bezier(.2,.75,.15,1) both}
+.mtl.on:not(.mtl-fixe) .mtl-n{animation:mtl-m .8s calc(.08s + var(--i)*.07s) cubic-bezier(.2,.75,.15,1) both}
 }
 @keyframes mtl-f{from{opacity:0}}
 @keyframes mtl-x{from{rotate:0deg}}
 @keyframes mtl-m{from{opacity:0;transform:translateY(14px)}}
-@keyframes mtl-j{from{opacity:0;transform:translateY(-26px)}}
 
-/* essais ?mt=a et ?mt=b : sobres, capitales réservées au logo, filets d'un demi-pixel */
-.mtl-s .mtl-l svg{width:min(196px,50vw)}
-.mtl-s .mtl-n b{font:400 var(--n)/1.1 var(--cd);letter-spacing:-.005em}
-.mtl-s .mtl-b{border-top:.5px solid rgba(38,34,30,.55);padding:12px 0 14px}
-.mtl-s .mtl-e{justify-content:flex-start;gap:26px}.mtl-s .mtl-e a{font:400 19px/1.2 var(--g);padding:9px 0!important}
-.mtl-s .mtl-p a,.mtl-s .mtl-g button{font-size:12px!important;color:#62584E}.mtl-s .mtl-g button.on{color:var(--ink);font-weight:500!important}
-.mtl-maj{--n:clamp(30px,8.9vw,54px)}
-.mtl-maj .mtl-r{justify-content:space-evenly;margin-top:18px;margin-bottom:26px}
-.mtl-maj .mtl-n{align-self:flex-start;padding:10px 0!important}
-.mtl-maj .mtl-o{position:absolute;right:4px;bottom:3%;height:min(76%,90vw,560px);width:auto;pointer-events:none}
-.mtl-som{--n:clamp(29px,8.4vw,48px)}
-.mtl-som .mtl-r{margin-top:10px;margin-bottom:0;justify-content:stretch}
-.mtl-som .mtl-n{flex:1 1 0;min-height:66px;display:flex;flex-direction:column;justify-content:center;border-top:.5px solid rgba(38,34,30,.4)}
-.mtl-som .mtl-n:first-child{border-top:1px solid var(--ink)}
-.mtl-som .mtl-n em{font:italic 400 clamp(15.5px,4.2vw,21px)/1.25 var(--g);color:#62584E;margin-top:5px}
-.mtl-som .mtl-b{border-top:1px solid var(--ink)}
-.mtl-som[lang^=zh] .mtl-n em{font-style:normal;font-size:14.5px}
-@media (prefers-reduced-motion:no-preference){
-.mtl-s.on:not(.mtl-fixe) .mtl-n{animation:mtl-m .8s calc(.08s + var(--i)*.07s) cubic-bezier(.2,.75,.15,1) both}
-.mtl-s.on:not(.mtl-fixe) .mtl-o{animation:mtl-f 1.3s .35s ease both}
-}
-/* ?mt=c, ?mt=d : un voile translucide, les noms au milieu ; l'en-tête de la page s'efface dessous pour ne pas se lire deux fois */
-.mtl-voi{--n:clamp(31px,8.6vw,54px);background:rgba(239,229,211,.77);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
-.mtl-voi.mtl-enc{--ink:#F3EBDB;background:rgba(17,14,12,.54);-webkit-backdrop-filter:none;backdrop-filter:none}
-/* sur le tableau, les textes de la une se retirent : il ne reste que la peinture */
-#host .hr-f .hr-b,#host .hr-f .hr-c,#host .hr-f .hr-n,#host .hr-f a.mjx{transition:opacity .35s}html.mtl-ouv #host .hr-f .hr-b,html.mtl-ouv #host .hr-f .hr-c,html.mtl-ouv a.mjx,html.mtl-ouv #host .hr-f .hr-n{opacity:0!important}
-html.mtl-ouv nav.tb.tb .hd-1,html.mtl-ouv nav.tb.tb .hd-2,html.mtl-ouv nav.tb.tb>a.mjx{opacity:0!important;transition:opacity .3s!important}
-.mtl-voi .mtl-r{justify-content:center;gap:clamp(6px,2.1vh,24px);align-items:center;margin-top:0;margin-bottom:0}
-.mtl-voi .mtl-n{padding:4px 0!important;text-align:center}.mtl-voi .mtl-n b{display:block}.mtl-voi .mtl-n em{display:block;font:italic 400 clamp(15.5px,4.1vw,21px)/1.25 var(--g);margin-top:5px;opacity:.86}.mtl-voi[lang^=zh] .mtl-n em{font-style:normal;font-size:14.5px}
-.mtl-voi .mtl-b{border:0;display:flex;flex-direction:column;align-items:center;padding-bottom:22px}
-.mtl-voi .mtl-b::before{content:"";width:44px;height:.5px;background:currentColor;margin-bottom:14px}
-.mtl-voi .mtl-e{justify-content:center;gap:28px}.mtl-voi .mtl-e a{font-style:italic;font-size:20px}.mtl-voi[lang^=zh] .mtl-e a{font-style:normal}
-.mtl-voi .mtl-p{gap:22px}.mtl-voi .mtl-p a,.mtl-voi .mtl-g button{color:inherit}.mtl-voi .mtl-g{gap:12px}.mtl-voi .mtl-g button{opacity:.75}.mtl-voi .mtl-g button.on{opacity:1;font-weight:600!important}
-.mtl-voi .mtl-g button:last-child{padding-left:0!important}
-.mtl-voi.mtl-enc.mtl-flou{background:rgba(17,14,12,.68);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
-html.mtl-net.mtl-ouv nav.tb.tb,html.mtl-net.mtl-ouv .pp .pp-in{opacity:0!important}.pp .pp-in{transition:opacity .35s}
-
-/* ?mt=d : le ciel de Paris en direct (pied.js) tient lieu de fond ; un léger voile de nuit garde les phrases nettes, de jour comme de nuit */
-.mtl-voi.mtl-cie{--ink:#F6EEDD;background:rgba(7,11,32,.16);-webkit-backdrop-filter:none;backdrop-filter:none;text-shadow:0 0 14px rgba(5,8,26,.7),0 0 3px rgba(5,8,26,.4)}
-.mtl-cie .mtl-ci{position:relative;z-index:2;flex:none;margin:4px 0 0;min-height:1.4em;text-align:center;white-space:nowrap;font:italic 400 min(14.5px,3.7vw)/1.4 var(--g);font-variant-numeric:lining-nums tabular-nums;opacity:0}
-.mtl-cie .mtl-b{padding-bottom:clamp(14px,5vh,46px)}
-.mtl-cie[lang^=zh] .mtl-ci{font-style:normal;font-size:12.5px}
+/* sobre : capitales réservées au logo */
+.mtl .mtl-l svg{width:min(196px,50vw)}
+.mtl .mtl-n b{font:400 var(--n)/1.1 var(--cd);letter-spacing:-.005em}
+.mtl .mtl-b{border-top:.5px solid rgba(38,34,30,.55);padding:12px 0 14px}
+.mtl .mtl-e{justify-content:flex-start;gap:26px}.mtl .mtl-e a{font:400 19px/1.2 var(--g);padding:9px 0!important}
+.mtl .mtl-p a,.mtl .mtl-g button{font-size:12px!important;color:inherit}.mtl .mtl-g button.on{color:var(--ink);font-weight:500!important}
+/* les noms au milieu, leur phrase dessous */
+.mtl .mtl-r{justify-content:center;gap:clamp(6px,2.1vh,24px);align-items:center;margin-top:0;margin-bottom:0}
+.mtl .mtl-n{padding:4px 0!important;text-align:center}.mtl .mtl-n b{display:block}.mtl .mtl-n em{display:block;font:italic 400 clamp(15.5px,4.1vw,21px)/1.25 var(--g);margin-top:5px;opacity:.86}.mtl[lang^=zh] .mtl-n em{font-style:normal;font-size:14.5px}
+.mtl .mtl-b{border:0;display:flex;flex-direction:column;align-items:center;padding-bottom:22px}
+.mtl .mtl-b::before{content:"";width:44px;height:.5px;background:currentColor;margin-bottom:14px}
+.mtl .mtl-e{justify-content:center;gap:28px}.mtl .mtl-e a{font-style:italic;font-size:20px}.mtl[lang^=zh] .mtl-e a{font-style:normal}
+.mtl .mtl-p{gap:22px}.mtl .mtl-p a,.mtl .mtl-g button{color:inherit}.mtl .mtl-g{gap:12px}.mtl .mtl-g button{opacity:.75}.mtl .mtl-g button.on{opacity:1;font-weight:600!important}
+.mtl .mtl-g button:last-child{padding-left:0!important}
+/* le ciel de Paris en direct (pied.js) tient lieu de fond ; un léger voile de nuit garde les phrases nettes, de jour comme de nuit */
+.mtl{--n:clamp(31px,8.6vw,54px);--ink:#F6EEDD;background:linear-gradient(#03050F,#0B1230 60%,#1A2350);text-shadow:0 0 14px rgba(5,8,26,.7),0 0 3px rgba(5,8,26,.4)}
+.mtl.mtl-cie{background:rgba(7,11,32,.16)}
+.mtl .mtl-ci{position:relative;z-index:2;flex:none;margin:4px 0 0;min-height:1.4em;text-align:center;white-space:nowrap;font:italic 400 min(14.5px,3.7vw)/1.4 var(--g);font-variant-numeric:lining-nums tabular-nums;opacity:0}
+.mtl .mtl-b{padding-bottom:clamp(14px,5vh,46px)}
+.mtl[lang^=zh] .mtl-ci{font-style:normal;font-size:12.5px}
 /* petits écrans : tout tient sans se toucher */
-@media (max-height:720px){.mtl-voi.mtl-cie{--n:min(31px,4.7vh)}.mtl-cie .mtl-r{gap:clamp(2px,1.2vh,9px)}.mtl-cie .mtl-n{padding:2px 0!important}.mtl-cie .mtl-n em{font-size:15px;margin-top:2px}.mtl-cie .mtl-b{padding-bottom:12px}.mtl-cie .mtl-b::before{margin:6px 0 6px}.mtl-cie .mtl-e a{font-size:18px;padding:8px 0!important}.mtl-cie .mtl-p a,.mtl-cie .mtl-g button{padding:11px 0!important}}
-@media (max-height:600px){.mtl-cie .mtl-h{height:50px}.mtl-cie .mtl-ci{display:none}.mtl-cie .mtl-b::before{display:none}}
+@media (max-height:720px){.mtl{--n:min(31px,4.7vh)}.mtl .mtl-r{gap:clamp(2px,1.2vh,9px)}.mtl .mtl-n{padding:2px 0!important}.mtl .mtl-n em{font-size:15px;margin-top:2px}.mtl .mtl-b{padding-bottom:12px}.mtl .mtl-b::before{margin:6px 0 6px}.mtl .mtl-e a{font-size:18px;padding:8px 0!important}.mtl .mtl-p a,.mtl .mtl-g button{padding:11px 0!important}}
+@media (max-height:600px){.mtl .mtl-h{height:50px}.mtl .mtl-ci{display:none}.mtl .mtl-b::before{display:none}}
