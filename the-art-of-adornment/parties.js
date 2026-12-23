@@ -389,39 +389,57 @@
       c.f = f; f.classList.toggle('gp-sec', !!c.sec); f.classList.toggle('gp-fond', !c.sec && !!CQ[i + 1] && CQ[i + 1].sec); f.classList.toggle('gp-apres', !c.sec && !!CQ[i - 1] && !!CQ[i - 1].sel); if (c.om) c.om.classList.toggle('gp-apres', f.classList.contains('gp-apres')); /* sous une feuille posée, le bas du grand calque se fond dans la page : pas de changement de couleur */ f.classList.toggle('gp-cl', !!c.sec && (e.matches('.tf,.tg-at,.up-pi,.iv') || !!e.querySelector(':scope > .phr'))); if (c.sec) f.dataset.s = String(CQ.filter(function (x, j) { return x.sec && j <= i; }).length % 2); });
     poseCalques();
   }
+  /* téléphone, 23 décembre (Laura-Rachel : « il y a souvent beaucoup d'espace perdu au dessus des titres, il faut harmoniser ») :
+     le bord de chaque feuille est à la même distance de son titre ; combien la feuille dépasse au-dessus de son bloc, selon le bloc */
+  function petitE() { return innerWidth <= 760; }
+  function depasse(c) { var e = c.els[0]; if (!petitE()) return c.sec ? 36 : 70; return c.sec ? (e.classList.contains('tf') ? 0 : 36) : c.sel ? 29 : e.querySelector('.mj.n2') ? 6 : 2; }
   function poseCalques() {
-    CQ.forEach(function (c) { if (!c.f) return; var e = c.els[0];
+    CQ.forEach(function (c) { if (!c.f) return; var e = c.els[0], D = c.d = depasse(c), pt = petitE();
+      if (!c.sec) { c.f.style.top = pt ? -D + 'px' : ''; if (c.om) c.om.style.top = pt ? -D + 'px' : ''; }
       var r = e.getBoundingClientRect(), z = r.width / (e.offsetWidth || r.width) || 1, b = { bottom: r.bottom };
       c.els.forEach(function (x) { var q = x.getBoundingClientRect(); if (q.height > 0 && q.bottom > b.bottom) b = q; });
       /* la mesure se fait sans les décalages en cours */
       c.z = z; c.h = b.bottom - r.top; c.t0 = r.top; c.b0 = b.bottom;
-      if (!c.sec) { c.f.style.height = (c.h / z + 70) + 'px'; return; }
+      if (!c.sec) { c.f.style.height = (c.h / z + D) + 'px'; return; }
       /* les ajouts : une feuille plus petite, dans les marges de la page */
       var col = document.querySelector('.pv-ct').getBoundingClientRect(), m = CQM[CQ_V] || 48, L = col.left - m, W = col.width + 2 * m;
       if (CQ_V === '3') { if (c.f.dataset.s === '1') { W = innerWidth - L; } else { W = col.right + m; L = 0; } }
       /* sur téléphone, la feuille des ajouts se voit aussi : elle s'arrête un peu avant les bords de l'écran */
       if (innerWidth <= 760 && !e.classList.contains('tf')) { L = 8; W = innerWidth - 16; }
       c.f.style.left = ((L - r.left) / z) + 'px'; c.f.style.width = (W / z) + 'px'; c.f.style.marginLeft = '0';
-      c.f.style.top = (-36 / z) + 'px'; c.f.style.height = ((c.h + 72) / z) + 'px'; });
+      c.f.style.top = (-D / z) + 'px'; c.f.style.height = ((c.h + 36 + D) / z) + 'px'; });
     /* 22 décembre (Laura-Rachel) : « derrière atlas il ne faut pas ce changement de couleur ». Le grand calque d'une rubrique se prolonge
        derrière les encarts qui la suivent (atlas, frise, lexique…), jusqu'au grand calque suivant : plus de marche de couleur derrière un encart. */
     CQ.forEach(function (c, i) { if (!c.f || c.sec || c.t0 == null) return; var bas = null;
       for (var j = i + 1; j < CQ.length && CQ[j].sec; j++) if (CQ[j].f && CQ[j].b0 != null) bas = CQ[j].b0;
       /* devant un autre grand calque, il se prolonge dessous et s'y fond : rien ne change de couleur sous la feuille encore transparente */
       var sv = CQ[i + 1], gr = !!sv && !!sv.f && !sv.sec && sv.b0 != null; c.f.classList.toggle('gp-avant', gr);
-      if (gr) { c.f.style.height = ((c.h + Math.max(200, sv.h - 330)) / c.z + 70) + 'px'; return; }
-      if (bas != null && bas > c.b0) c.f.style.height = ((bas - c.t0 + 80) / c.z + 70) + 'px'; });
+      if (gr) { c.f.style.height = ((c.h + Math.max(200, sv.h - 330)) / c.z + c.d) + 'px'; return; }
+      /* 23 décembre (Laura-Rachel) : « il y a une tranche plus claire bizarre ici » : après ses encarts, le grand calque s'arrêtait en fondu juste au-dessus du calque suivant, la page nue entre les deux faisait une marche. Il se prolonge maintenant sous le calque suivant et s'y fond. */
+      var gs = CQ[j]; if (bas != null && gs && gs.f && !gs.sec && gs.t0 != null && gs.t0 > c.t0) { c.f.style.height = ((gs.t0 - c.t0 + 330) / c.z + c.d) + 'px'; return; }
+      if (bas != null && bas > c.b0) c.f.style.height = ((bas - c.t0 + 80) / c.z + c.d) + 'px'; });
   }
   function pasCalques() {
     var H = innerHeight;
     CQ.forEach(function (c, i) { if (!c.f) return;
-      var top = c.els[0].getBoundingClientRect().top - (c.sec ? 36 : 70);
+      var top = c.els[0].getBoundingClientRect().top - (c.d == null ? depasse(c) : c.d);
       var t = cl((H - top) / H), a = ease(t), sous = CQ[i - 1];
+      if (petitE()) { /* le mot du jour, caché sur la une, ne compte pas : la partie de dessous est la dernière qui se voit */
+        if (!c.els[0].offsetHeight) return;
+        for (var v = i - 1; v >= 0 && !CQ[v].els[0].offsetHeight; v--); sous = CQ[v];
+      }
       c.f.style.setProperty('--gp-a', a.toFixed(4)); if (c.om) c.om.style.setProperty('--gp-a', a.toFixed(4));
       var sx = c.sec && CQ_V === '4' ? (c.f.dataset.s === '1' ? 1 : -1) : 0;
       /* 5, 6 · la feuille se dépose : elle arrive un peu plus près de l'œil, puis descend sur la page */
       if (c.sec && CQ_P) { c.els.forEach(function (e) { e.style.transformOrigin = '50% 0'; e.style.transform = a < 1 ? 'translateY(' + ((1 - a) * 30).toFixed(2) + 'px) scale(' + (1 + (1 - a) * 0.04).toFixed(4) + ')' : ''; }); }
       else c.els.forEach(function (e) { e.style.transform = a < 1 ? (sx ? 'translateX(' + ((1 - a) * 90 * sx).toFixed(2) + 'px)' : 'translateY(' + ((1 - a) * (c.sec ? 20 : 34)).toFixed(2) + 'px)') : ''; });
+      /* téléphone, 23 décembre (« on ne sent pas trop l'effet calque, il faut le ressentir davantage ») : les encarts aussi glissent par-dessus
+         la fin de la partie d'avant, qui ralentit dessous sans jamais s'arrêter ni s'effacer */
+      if (sous && c.sec && petitE()) {
+        var s2 = H * 0.55, d2 = ease(cl((s2 - top) / s2)), k2 = Math.min(120, (sous.h || H) * 0.2);
+        c.f.style.setProperty('--gp-a', d2.toFixed(4));
+        sous.els.forEach(function (e) { e.style.translate = d2 > 0 ? '0 ' + (d2 * k2).toFixed(1) + 'px' : ''; });
+      }
       if (sous && !c.sec) {
         /* 22 décembre (Laura-Rachel) : « les parties doivent exister sur l'écran avant d'être dévorées par le calque suivant ». La partie de dessous défile
            d'abord avec la page, entière ; elle ne ralentit qu'une fois son titre arrivé en haut de l'écran, et la feuille suivante ne monte sur elle qu'à ce moment. */
