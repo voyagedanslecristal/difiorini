@@ -37,6 +37,7 @@
 .nv .bz-ca{display:flex;justify-content:space-between;gap:28px;margin:10px auto 0;width:min(1166px,84%);font:500 9.5px/1.5 var(--o);letter-spacing:.17em;text-transform:uppercase;color:#8E6F3C;white-space:nowrap}
 .nv .bz-ca p{margin:0}.nv .bz-ca p+p{text-align:right}.nv .bz-ca b{font-weight:500;color:var(--ink)}
 .nv .bz-ca small{display:block;font-size:8.5px;letter-spacing:.14em;color:var(--dim);opacity:.85;margin-top:2px}
+.nv .bz-ca .bz-br{display:none}
 @media (max-width:1240px){.nv .bz-ca{white-space:normal}.nv .bz-ca p{flex:1 1 0;max-width:46%}}
 @media (max-width:700px){
   .nv .bz-q{font-size:17px}
@@ -51,14 +52,14 @@ html.gpl .nv.bz-nv:not(.bz-cq){transform:none!important;translate:none!important
 /* ───────── le calque posé et la lueur de la flamme (ses demandes du 22 décembre 2026, en ligne le même jour ; .bz-cq et .bz-lu manquent avec ?fl=0) ─────────
    Le bloc tient dans sa feuille de calque posée, la feuille claire de l'atlas et de la frise (parties.js lui donne gp-cl), et il se dépose avec elle.
    Le texte est beige. Avec une souris, il passe à l'encre sous la flamme qu'elle mène (plus bas, .bz-lf) ; faute de quoi, au survol du bloc. Sans souris, le grand titre reste beige
-   (comme les titres de rubrique sur téléphone depuis le 22 décembre), et la phrase et les légendes, trop petites pour se lire en beige, passent à l'encre quand le bloc tient le milieu de l'écran (.mid). */
+   (comme les titres de rubrique sur téléphone depuis le 22 décembre), et la phrase et les légendes, trop petites pour se lire en beige, passent à l'encre dès qu'elles sont montées dans l'écran (.mid). */
 /* la feuille dépasse le bloc de 36 px en haut et en bas : un peu de page sous son bord, avant la partie suivante, et moins de vide sous les légendes */
 html.gpl .nv.bz-nv.bz-cq{margin-bottom:64px!important}
 html.gpl .nv.nv.bz-cq .phr.bz-on{padding-bottom:calc(12*var(--u))!important}
 .nv .bz-lu .bz-g{color:rgb(208,187,150)}
 .nv .bz-lu .bz-q{color:#B39B72;transition:color .7s}
 .nv .bz-lu .bz-ca,.nv .bz-lu .bz-ca b{color:#A8946F;transition:color .7s}
-.nv .bz-lu:not(.bz-lf):hover .bz-q,.nv .bz-lu:focus-visible .bz-q,.nv .bz-lu.mid .bz-q,.nv .bz-lu:not(.bz-lf):hover .bz-ca,.nv .bz-lu:focus-visible .bz-ca,.nv .bz-lu.mid .bz-ca,.nv .bz-lu:not(.bz-lf):hover .bz-ca b,.nv .bz-lu:focus-visible .bz-ca b,.nv .bz-lu.mid .bz-ca b{color:var(--ink)}
+.nv .bz-lu:not(.bz-lf):not(.bz-te):hover .bz-q,.nv .bz-lu:focus-visible .bz-q,.nv .bz-lu.mid .bz-q,.nv .bz-lu:not(.bz-lf):not(.bz-te):hover .bz-ca,.nv .bz-lu:focus-visible .bz-ca,.nv .bz-lu.mid .bz-ca,.nv .bz-lu:not(.bz-lf):not(.bz-te):hover .bz-ca b,.nv .bz-lu:focus-visible .bz-ca b,.nv .bz-lu.mid .bz-ca b{color:var(--ink)}
 /* le fil : clair là où la flamme l'éclaire sur la roche, plus soutenu sur le papier, pour qu'on le suive jusqu'aux mains */
 .nv .bz-lu .bz-fl path:not(.bz-om){stroke:url(#bz-gf)}
 
@@ -79,3 +80,27 @@ html.gpl .nv.bz-nv.bz-cq{overflow-x:visible}
 .nv .bz-lf .bz-ca p{background:#A8946F none no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent}
 .nv .bz-lf .bz-ca b{color:inherit}
 .nv .bz-lf:focus-visible .bz-g i:not(.sp),.nv .bz-lf:focus-visible .bz-q,.nv .bz-lf:focus-visible .bz-ca p{color:var(--ink)}
+
+/* ───────── sur téléphone (23 décembre 2026, sa capture : « sur mobile cela apparaît bizarrement ») ─────────
+   Trois défauts de la mise en page étroite (moins de 700 px ; le script lui donne .bz-te), sur un vrai téléphone comme dans une fenêtre d'ordinateur resserrée :
+   les légendes et leurs crédits, en capitales espacées, s'empilaient sur six à huit lignes ; la partie suivante se collait sous la dernière et couvrait le bas de la feuille
+   (mobile.css retire les marges entre les parties) ; et le petit texte se lisait mal (à la souris, la flamme n'en noircissait que des moitiés de phrase ; au doigt, il redevenait beige en arrivant au milieu de l'écran).
+   Les légendes se lisent donc en cartel : le nom en petites capitales, la légende en Garamond, le crédit en italique discret (la voix des crédits du cabinet), sur deux lignes : qui a photographié, puis où cela a paru
+   et sous quelle licence. Les points médians qui tenaient ces places à l'ordinateur s'effacent (.bz-pt, .bz-pc), et une ligne ne se coupe jamais au milieu d'un nom (.bz-m). */
+@media (max-width:700px){
+  .nv .bz-ca{margin-top:22px;font:400 14px/1.28 var(--g);letter-spacing:0;text-transform:none}
+  .nv .bz-ca p{text-wrap:balance}
+  .nv .bz-ca p+p{margin-top:13px}
+  .nv .bz-ca b{display:block;font:500 8px/1.6 var(--o);letter-spacing:.22em;text-transform:uppercase;margin-bottom:1px}
+  .nv .bz[lang^=zh] .bz-ca b{font-size:10.5px;letter-spacing:.3em}
+  .nv .bz-ca .bz-pt,.nv .bz-ca .bz-pc{display:none}
+  .nv .bz-ca .bz-br{display:inline}
+  .nv .bz-ca .bz-de{display:block}
+  .nv .bz-ca .bz-m{white-space:nowrap}
+  .nv .bz-ca .bz-de::first-letter,.nv .bz-ca small::first-letter{text-transform:uppercase}
+  .nv .bz-ca small{font:italic 400 11.5px/1.3 var(--g);letter-spacing:.01em;color:rgba(80,70,59,.72);opacity:1;margin-top:3px}
+}
+/* sur la mise en page étroite, pas de survol : le grand titre reste beige, comme sur téléphone ; la phrase et les légendes ne dépendent que de leur place à l'écran (.mid) */
+.nv .bz-lu.bz-te:hover .bz-g{color:rgb(208,187,150)}
+/* la feuille retrouve son bord du bas, et un peu de page dessous, comme sur ses côtés, avant la partie suivante */
+@media (max-width:760px){html.nv-une #host .pv-ct>.nv.bz-nv.bz-cq{margin-bottom:44px!important}}
