@@ -17,8 +17,14 @@
    22 décembre 2026 : le bloc est un ajout de la page, il a donc son calque volant (la feuille claire que pose parties.js, comme pour l'atlas).
    En ligne depuis le 22 décembre 2026 à 15 h 40 (son oui par carte : le faisceau large), ses demandes du même jour. La scène tient dans sa feuille ; la paroi n'est éclairée
    que par une flamme, qui longe le collier quand on défile et n'atteint qu'une partie des mains (ce qu'elle n'éclaire pas pâlit en filigrane, rien ne fonce) ; la roche prend
-   son relief sous cette lumière rasante, et on le devine dans le papier autour ; le texte est beige et passe à l'encre au survol.
-   ?fl=2 : le faisceau serré, qu'elle n'a pas retenu ; ?fl=0 : la paroi d'avant, éclairée en entier, d'un bord à l'autre de la fenêtre. */
+   son relief sous cette lumière rasante, et on le devine dans le papier autour ; le texte est beige.
+   ?fl=2 : le faisceau serré, qu'elle n'a pas retenu ; ?fl=0 : la paroi d'avant, éclairée en entier, d'un bord à l'autre de la fenêtre.
+
+   22 décembre 2026 au soir, ses demandes : « les grains d'ocre doivent aller plus loin, comme s'ils étaient étalés un peu partout. Et la flamme doit passer quand la souris passe.
+   Le texte doit être beige et passer au noir quand la souris (et la flamme) passent. » Une poudre d'ocre fine est donc étalée sur toute la feuille, plus dense près de la roche,
+   clairsemée jusqu'aux bords, et elle garde son ocre hors du faisceau. La souris porte la flamme : dès qu'elle bouge sur la feuille, la flamme vient à elle et la suit, sur la roche
+   comme sur le texte ; sans elle (souris ailleurs, écran tactile), la flamme longe le collier au défilement, comme avant. Le texte reste beige et ne passe à l'encre que là où tombe
+   la lumière de la flamme que mène la souris. La lueur se peint pour cela sur toute la feuille, d'une seule toile (.bz-lum), et non plus sur la seule bande de la paroi. */
 (function () {
   'use strict';
   var B = window.TAOA; if (!B || !B.host || !window.MutationObserver) return;
@@ -26,7 +32,7 @@
   var HB = 2000;
   var host = B.host, calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* FL : la flamme (voir « la lueur »), 1 d'office, le faisceau large ; ?fl=2, le faisceau serré ; ?fl=0, sans elle (FL vide).
-     souris : un pointeur qui survole (sinon la phrase et les légendes passent à l'encre quand le bloc tient le milieu de l'écran) */
+     souris : un pointeur qui survole ; c'est lui qui mène la flamme, et le texte passe à l'encre sous elle (sinon la phrase et les légendes passent à l'encre quand le bloc tient le milieu de l'écran) */
   var FL = (location.search.match(/[?&]fl=([012])/) || [])[1], souris = matchMedia('(hover: hover) and (pointer: fine)').matches;
   FL = FL == null ? '1' : FL === '0' ? '' : FL;
   /* les deux légendes : les coquillages (lieu, âge, crédit) et la paroi (lieu, âge, crédit) */
@@ -51,6 +57,19 @@
 
   var cur = null, raf = 0, tick = null, t0 = performance.now();
 
+  /* la souris (sa demande du 22 décembre au soir : « la flamme doit passer quand la souris passe ») : sa place dans la fenêtre, et si elle a vraiment bougé
+     depuis que la page a défilé (on) ; alors la flamme la suit, voir flamme(). Un pointeur immobile sous lequel la page défile ne compte pas : la flamme garde son chemin le long du collier.
+     Après un défilement, le navigateur renvoie parfois la même position : ce n'est pas un mouvement. */
+  var MS = { x: 0, y: 0, vu: 0, on: 0, sy: 0 };
+  if (FL && souris) {
+    addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'touch') return;
+      if (MS.vu && (e.clientX !== MS.x || e.clientY !== MS.y)) { MS.on = 1; MS.sy = window.pageYOffset; }
+      MS.x = e.clientX; MS.y = e.clientY; MS.vu = 1;
+    }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', function () { MS.on = 0; MS.vu = 0; });
+  }
+
   /* un grand titre comme ceux d'Opinion, des rubriques et de la Vitrine : chaque lettre à part, pour qu'elles se répartissent sur toute la colonne et montent une à une */
   function geant(txt) {
     var l = L(), out = [], T = txt.toLocaleUpperCase(l === 'zh' ? 'zh' : l).replace(/[\s\u00a0\u202f]*([?!:;\uff1f\uff01])/g, '\u0001$1').split(''), k, x;
@@ -70,7 +89,7 @@
     var old = q1('.bz', phr); if (old) old.remove();
     var w = document.createElement('div'); w.className = FL ? 'bz bz-lu' : 'bz'; w.setAttribute('lang', l === 'zh' ? 'zh-Hans' : l);
     /* de l'arrière vers l'avant : les grandes lettres (deMain les écrit), la paroi, le collier et son fil, la phrase ; dessous, les deux légendes, qui nomment les photographes et les licences */
-    w.innerHTML = '<div class="bz-st"><div class="bz-tt"><h2 class="bz-t" aria-label="' + esc(((d.t[0] || '') + ' ' + (d.t[1] || '')).trim()) + '"></h2></div><div class="bz-mur"><canvas class="bz-pm"></canvas></div>'
+    w.innerHTML = (FL ? '<div class="bz-lum" aria-hidden="true"><canvas class="bz-lm"></canvas></div>' : '') + '<div class="bz-st"><div class="bz-tt"><h2 class="bz-t" aria-label="' + esc(((d.t[0] || '') + ' ' + (d.t[1] || '')).trim()) + '"></h2></div><div class="bz-mur"><canvas class="bz-pm"></canvas></div>'
       + '<div class="bz-pp"><svg class="bz-fl" aria-hidden="true">' + (FL ? '<defs><radialGradient id="bz-gf" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="100"><stop offset="0" stop-color="#F8EBCD"/><stop offset=".45" stop-color="#EDDFC1"/><stop offset="1" stop-color="#B7A27D"/></radialGradient></defs>' : '') + '<path/></svg></div><div class="bz-bas"><p class="bz-q">' + esc(d.q) + '</p></div></div>'
       + '<div class="bz-ca"><p><b>' + esc(u.coq) + '</b> · ' + esc(u.lieu) + ', ' + esc(u.an) + '<small>' + esc(u.crc) + '</small></p><p><b>' + esc(mu[0]) + '</b> · ' + esc(mu.slice(1).join(' · ')) + '<small>' + esc(u.crm) + '</small></p></div>';
     phr.appendChild(w); phr.classList.add('bz-on');
@@ -97,7 +116,22 @@
     if (FL && innerWidth > 760 && document.documentElement.classList.contains('gpl') && (col = q1('.pv-ct'))) { col = col.getBoundingClientRect(); x0 = Math.max(0, col.left - 48); x1 = Math.min(cw, col.right + 48); }
     var z = r.width / s / (p.offsetWidth || 1) || 1, W = (x1 - x0) / z, V = innerHeight / z;
     c.w.style.width = W.toFixed(1) + 'px'; c.w.style.marginLeft = ((x0 - g) / z).toFixed(1) + 'px';
-    var ch = Math.abs(W - c.W) > 1 || Math.abs(V - c.V) > 60; c.z = z; if (ch) { c.W = W; c.V = V; } return ch;
+    /* la feuille, en hauteur : elle dépasse le bloc en haut et en bas. T : ce qu'il y a de feuille au-dessus du bloc ; Hs : sa hauteur. La lueur de la flamme s'y peint tout entière (tl : sa toile est à retailler,
+       et les grains étalés à recalculer). Posée, on la mesure, avec le bloc : ce qui les déplace tous deux (le calque suivant qui monte) ne change pas leur écart.
+       Pendant qu'elle se dépose, parties.js la retaille de deux ou trois points à chaque pas : on prend alors d'emblée la taille qu'elle aura une fois posée (36 px de plus que le calque en haut et en bas, comme parties.js la pose),
+       pour ne pas retailler la toile en route.
+       ig, id : ce dont la feuille est en retrait des bords de la toile, à gauche et à droite, à cet instant. Sur téléphone, elle s'arrête à 8 px des bords de l'écran, et la toile non ;
+       et partout, pendant qu'elle se dépose, parties.js ne la replace que de temps en temps, alors que le bloc, lui, est agrandi à chaque image : la toile dépasse alors la feuille
+       de quelques points à quelques dizaines. On mesure donc les deux, à chaque image, et le nuanceur ne peint rien hors de la feuille (sur téléphone : pas de grains hors d'elle). */
+    if (FL) {
+      if (!c.fe || !c.fe.parentNode) c.fe = c.nv && q1(':scope > .gp-fe', c.nv);
+      var rb = c.w.getBoundingClientRect(), fe = c.fe && c.fe.offsetHeight ? c.fe : null, rf = fe && fe.getBoundingClientRect(), rn, T, Hs;
+      if (fe && s === 1) { T = (rb.top - rf.top) / z; Hs = rf.height / z; }
+      else { rn = (c.nv || p).getBoundingClientRect(); T = (rb.top - rn.top) / (z * s) + (fe ? 36 / z : 0); Hs = rn.height / (z * s) + (fe ? 72 / z : 0); }
+      c.ig = fe ? Math.max(0, (rf.left - rb.left) / (z * s)) : 0; c.id = fe ? Math.max(0, (rb.right - rf.right) / (z * s)) : 0; if (c.ig < .5) c.ig = 0; if (c.id < .5) c.id = 0;
+      if (c.Hs == null || Math.abs(T - c.T) > .75 || Math.abs(Hs - c.Hs) > .75 || Math.abs(W - c.W) > 1) { c.T = T; c.Hs = Hs; c.tl = 1; }
+    }
+    var ch = Math.abs(W - c.W) > 1 || Math.abs(V - c.V) > 60; c.z = z; c.s = s; if (ch) { c.W = W; c.V = V; } return ch;
   }
   function pose(im, x, y, h, rot, o, zi) { im.style.height = h.toFixed(1) + 'px'; im.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) translate(-50%,-50%) rotate(' + rot.toFixed(2) + 'deg)'; im.style.filter = o > .995 ? '' : 'brightness(' + o.toFixed(3) + ')'; if (zi != null) im.style.zIndex = zi; }
 
@@ -123,7 +157,8 @@
      D : les marges de dispersion (t en haut, b en bas à partir de b0, s sur les côtés entre l et r) et les réglages du contour ; q : le rang de la seconde main du collier */
   function poudre(Wi, Hm, z, tel, fin, D, gl) {
     var mw = Math.round(Wi * z / 1.5), mh = Math.round(Hm * z / 1.5), n = mw * mh, A = new Float32Array(n), Bn = new Float32Array(n), Z = new Float32Array(n), B1 = new Float32Array(n), C1 = new Float32Array(n), Gd = new Uint8Array(n), r = alea(911), k = Wi / mw, x, y, j, i = 0;
-    var tc = document.createElement('canvas'); tc.width = mw; tc.height = mh; var tg = tc.getContext('2d'), tid = tg.createImageData(mw, mh), TD = tid.data;
+    /* la teinte des grains lointains : une image pour la toile 2D ; pour le nuanceur, quatre mesures par point (la nuance de l'ocre ; la profondeur, de -1, loin de la roche, à 1, la roche pleine ; rien ; la part de teinte) */
+    var tc = null, tg, tid, TD; if (gl) TD = new Uint8Array(n * 4); else { tc = document.createElement('canvas'); tc.width = mw; tc.height = mh; tg = tc.getContext('2d'); tid = tg.createImageData(mw, mh); TD = tid.data; }
     function gr(g, pas) { return bruitN(g, Math.max(3, Math.round(mw / pas)), Math.max(3, Math.round(mh / pas))); }
     var nG = bruitN(41, tel ? 3 : 7, tel ? 5 : 3), nM = gr(43, 60), n3 = gr(47, 22), n4 = gr(53, 110), n5 = gr(59, 34), n6 = gr(61, 7), nT = gr(67, 26), nV = bruitN(71, Math.max(8, Math.round(mw / 26)), 2), nH = bruitN(73, 2, Math.max(6, Math.round(mh / 26)));
     var rg = 0, tot = SEMIS.length + SEMIS2.length, S = SEMIS.concat(SEMIS2).map(function (s, q) { var T, R = 0; if (q === 0 || q === D.q) { T = q ? .08 : 0; R = Wi * (tel ? .15 : .14); } else T = .42 + .26 * (rg++) / (tot - 3); return [s[0] / 3840 * Wi, s[1] / 3840 * Wi, T, R]; }), vit = 1 / (Wi * (tel ? .5 : .62));
@@ -149,9 +184,10 @@
       b += .1 * (1 - (s > 1 ? 1 : s < 0 ? 0 : s)); Bn[i] = b > .83 ? .83 : b;
       /* loin de la roche, la matière prend la teinte de l'ocre : il ne reste que des grains de pigment */
       var ta = (.86 - s) / .5, tv = nT(u, v); ta = ta < 0 ? 0 : ta > 1 ? 1 : ta;
-      TD[i * 4] = 148 + 46 * tv; TD[i * 4 + 1] = 58 + 38 * tv; TD[i * 4 + 2] = 30 + 20 * tv; TD[i * 4 + 3] = ta * .86 * 255;
+      if (gl) { TD[i * 4] = tv * 255; TD[i * 4 + 1] = s <= -1 ? 0 : s >= 1 ? 255 : (s + 1) * 127.5; TD[i * 4 + 3] = ta * .86 * 255; }
+      else { TD[i * 4] = 148 + 46 * tv; TD[i * 4 + 1] = 58 + 38 * tv; TD[i * 4 + 2] = 30 + 20 * tv; TD[i * 4 + 3] = ta * .86 * 255; }
     }
-    tg.putImageData(tid, 0, 0);
+    if (tc) tg.putImageData(tid, 0, 0);
     /* quelques grains plus gros, ronds, qui passent le seuil d'un seul tenant ; on ne les voit que là où la poudre est rare */
     var nd = Math.round(n / 52);
     for (j = 0; j < nd; j++) {
@@ -179,27 +215,56 @@
     + 'float Y(vec2 u,float l){return dot(textureLod(tP,u,l).rgb,vec3(.3,.59,.11));}\n'
     + 'vec2 G(vec2 u,float s){vec2 e=vec2(s/3840.,s/3840.*uA.x);float l=max(0.,log2(s)+uA.y);return vec2(Y(u+vec2(e.x,0.),l)-Y(u-vec2(e.x,0.),l),Y(u+vec2(0.,e.y),l)-Y(u-vec2(0.,e.y),l))/(2.*s);}\n'
     + 'void main(){vec2 g=G(v,2.5)*uW.x+G(v,8.)*uW.y+G(v,26.)*uW.z;o=vec4(.5+.5*clamp(g*5.,-1.,1.),0.,1.);}';
-  var FS = '#version 300 es\nprecision highp float;uniform sampler2D tP,tN,tM,tT;uniform vec2 uS,uR;uniform vec3 uF;uniform vec4 uQ,uC;in vec2 v;out vec4 o;\n'
-    + 'float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}\n'
-    + 'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}\n'
-    + 'void main(){vec2 q=vec2(v.x,1.-v.y),p=q*uS,u=vec2(q.x,q.y*uQ.x);\n'
-    /* la matière : la photographie, et la teinte d'ocre des grains lointains */
-    + 'vec3 c=texture(tP,u,-.6).rgb;vec4 t=texture(tT,q);c=mix(c,t.rgb,t.a);float M=texture(tM,q).r;\n'
+  var FB = 'float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}\n'
+    + 'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}\n';
+  /* les grains étalés (sa demande du 22 décembre au soir : « les grains d'ocre doivent aller plus loin, comme s'ils étaient étalés un peu partout ») :
+     là où la poudre de la roche s'arrête, des grains d'ocre de trois tailles prennent le relais jusqu'aux bords de la feuille, en traînées et en vides (dr), plus rares à mesure qu'on s'éloigne (fo), absents sous la roche.
+     Ils tiennent à la paroi et glissent avec elle. Ils sont calculés une fois, dans une texture (FG) : pour chaque point, sa nuance d'ocre et ce qu'il porte de pigment ; le nuanceur de la lueur n'a plus qu'à les éclairer. */
+  var FG = '#version 300 es\nprecision highp float;precision highp int;uniform sampler2D tT;uniform vec4 uB,uO,uG,uE;in vec2 v;out vec4 o;\n' + FB
+    /* les tirages se font en entiers : les cases sont trop nombreuses pour le tirage en virgule de h. hs : un tirage pour une case ; H : quatre ; vn : un bruit à la maille de la case */
+    + 'float hs(ivec2 q){uint a=uint(q.x)*1597334673u^uint(q.y)*3812015801u;a=(a^(a>>15u))*2246822519u;a^=a>>13u;return float(a)*(1./4294967295.);}\n'
+    + 'vec4 H(vec2 p){uvec2 q=uvec2(ivec2(p));uint a=q.x*1597334673u^q.y*3812015801u;a=(a^(a>>15u))*2246822519u;a^=a>>13u;uvec4 r=a*uvec4(1u,2654435761u,3266489917u,668265263u);r^=r>>16u;r*=2246822519u;r^=r>>13u;return vec4(r)*(1./4294967295.);}\n'
+    + 'float vn(vec2 p){vec2 i=floor(p),f=p-i;ivec2 q=ivec2(i);return mix(mix(hs(q),hs(q+ivec2(1,0)),f.x),mix(hs(q+ivec2(0,1)),hs(q+ivec2(1,1)),f.x),f.y);}\n'
+    /* un grain par case, s'il y en a un (dn : la part des cases qui en portent) : sa place, sa taille (de r0 à r1, en parts de case), sa forme (un ovale tourné au hasard) et sa nuance (k) sont tirées au sort */
+    + 'float gr(vec2 p,float s,float dn,float r0,float r1,out float k){vec2 i=floor(p/s),f=p/s-i;vec4 r=H(i+s*91.);vec2 d=f-.5-(r.yz-.5)*(1.-2.*r1);float an=r.w*6.283,cs=cos(an),sn=sin(an),w=uG.w/s;\n'
+    + 'd=vec2(cs*d.x-sn*d.y,(sn*d.x+cs*d.y)*(1.+.8*fract(r.z*23.1+r.w)));k=fract(r.w*13.3+r.y*7.7);float rd=mix(r0,r1,fract(r.w*31.7+r.z*3.3));return step(r.x,dn)*(1.-smoothstep(rd-w,rd+w,length(d)));}\n'
+    /* p : le point dans la paroi ; sd : sa profondeur, de 1 (la roche pleine) à 0 (son bord) puis au-dessous (de plus en plus loin d'elle, jusqu'aux bords de la feuille) */
+    + 'void main(){vec2 p=uB.xy+v*uB.zw,um=p/uO.zw,uc=clamp(um,0.,1.);float sd=texture(tT,uc).g*2.-1.-length((um-uc)*uO.zw)/uE.w,fo=mix(uG.y,1.,exp(-max(.25-sd,0.)*3.2))*(1.-smoothstep(.3,.5,sd));vec2 kk=(p-uE.xy)/uE.zw;float qd=length(kk);\n'
+    + 'float dr=smoothstep(.32,.78,n(p/uE.z*1.3+vec2(3.7,9.2))*.5+n(p/uE.z*4.1+vec2(7.1,1.3))*.3+n(p/uE.z*13.+vec2(1.9,4.4))*.2)*(.3+.7*n(kk/max(qd,1e-3)*2.6+vec2(5.,2.)+qd*.35));\n'
+    + 'float dn=uG.x*fo*(.1+.9*dr);vec2 pg=p*uG.z;\n'
+    /* trois tailles. La poussière : un bruit à la maille du point d'écran, dont on ne garde que les creux (des amas près de la roche, puis des poussières de plus en plus fines) ; des grains ; de rares miettes */
+    + 'float s1=max(1.1,2.2*uG.w),du=vn(pg/s1)*.6+vn(pg/(s1*2.1)+17.)*.4,T=.13+.87*pow(.1*dn,.45),a1=(1.-smoothstep(T*.6,T,du))*(.55+.45*vn(pg/(s1*1.6)+31.));\n'
+    + 'float k2,k3,a2=gr(pg+7.3,3.4,dn*.2,.14,.3,k2),a3=gr(pg+3.1,9.,dn*.025,.09,.19,k3);\n'
+    + 'o=vec4(a3>.3?k3:a2>.3?k2:vn(pg/(s1*2.7)+9.),max(a1,max(a2*(.6+.4*fract(k2*5.3)),a3*(.75+.25*fract(k3*5.3)))),0.,1.);}';
+  var FS = '#version 300 es\nprecision highp float;uniform sampler2D tP,tN,tM,tT,tG;uniform vec2 uS,uR;uniform vec3 uF;uniform vec4 uO,uQ,uC,uB,uH;uniform vec3 uI;in vec2 v;out vec4 o;\n' + FB
+    /* ps : le point dans la feuille ; p : le même dans la paroi, qui glisse un peu sous la feuille quand on défile ; um : dans le masque de poudre ; u : dans la photographie */
+    + 'void main(){vec2 q=vec2(v.x,1.-v.y),ps=q*uS,p=ps-uO.xy,um=p/uO.zw,u=vec2(um.x,p.y/uQ.x);\n'
+    + 'float ins=step(0.,um.x)*step(um.x,1.)*step(0.,um.y)*step(um.y,1.);\n'
+    /* la matière : la photographie, et la teinte d'ocre des grains lointains (t : la nuance, la profondeur, la part de teinte) */
+    + 'vec4 t=texture(tT,clamp(um,0.,1.));vec3 c=mix(texture(tP,u,-.6).rgb,mix(vec3(.58,.227,.118),vec3(.761,.376,.196),t.r),t.a);float M=texture(tM,um).r*ins;\n'
     /* le faisceau : une nappe de lumière au bord irrégulier, qui respire lentement */
-    + 'vec2 d=p-uF.xy;float w=n(p/190.+vec2(uQ.z*.06,-uQ.z*.045))-.5+.5*(n(p/67.-vec2(uQ.z*.1,uQ.z*.035))-.5);\n'
+    + 'vec2 d=ps-uF.xy;float w=n(p/190.+vec2(uQ.z*.06,-uQ.z*.045))-.5+.5*(n(p/67.-vec2(uQ.z*.1,uQ.z*.035))-.5);\n'
     + 'float e=length(d/uR)*(1.+.2*w),I=uQ.y/(1.+e*e*e);\n'
-    /* le relief sous la lumière rasante : r vaut 1 sur une roche plate, plus du côté tourné vers la flamme, moins de l'autre */
-    + 'vec2 g=(texture(tN,u).rg*2.-1.)*uC.y,l=-d/uF.z;l*=min(1.,2.4/max(length(l),1e-4));\n'
+    /* le relief sous la lumière rasante : r vaut 1 sur une roche plate, plus du côté tourné vers la flamme, moins de l'autre.
+       Au-delà de la photographie, la roche continue (la même, en miroir) : où que passe la flamme, on la devine sous la feuille */
+    + 'vec2 mm=mod(u,2.),g=(texture(tN,1.-abs(mm-1.)).rg*2.-1.)*sign(1.-mm)*uC.y,l=-d/uF.z;l*=min(1.,2.4/max(length(l),1e-4));\n'
     + 'float r=clamp((1.-dot(g,l))/sqrt(1.+dot(g,g)),0.,2.2);\n'
     + 'float vis=smoothstep(.05,.6,I*(.6+.4*min(r,1.4)));\n'
     + 'vec3 lit=sqrt(c*c*mix(1.,r,.8)*mix(vec3(1.24,.92,.64),vec3(1.16,1.03,.86),smoothstep(.25,.9,I)));\n'
-    + 'float y=dot(c,vec3(.3,.59,.11));vec3 gh=mix(mix(vec3(.62,.51,.38),vec3(1.,.97,.9),smoothstep(.08,.85,y)),c,.25);\n'
-    + 'vec3 col=mix(gh,min(lit+vec3(.1,.06,.02)*min(I*I,1.),1.),vis);float a=M*mix(uC.x,1.,vis);\n'
-    /* autour de la matière : la roche devinée à travers la feuille, et la lueur chaude de la flamme sur le papier */
-    + 'float win=smoothstep(0.,uQ.w,p.y)*smoothstep(0.,uQ.w,uS.y-p.y),s=(r-1.)*uC.z*smoothstep(.06,.55,I)*win;\n'
+    /* hors du faisceau, la roche pâlit en filigrane ; la poudre d'ocre, elle, garde sa couleur (fa : ce qu'un point a de poudre) */
+    + 'float y=dot(c,vec3(.3,.59,.11)),fa=t.a/.86;vec3 gh=mix(mix(mix(vec3(.62,.51,.38),vec3(1.,.97,.9),smoothstep(.08,.85,y)),c,.25),mix(c,vec3(.86,.6,.4),uC.x*.6),fa);\n'
+    + 'vec3 col=mix(gh,min(lit+vec3(.1,.06,.02)*min(I*I,1.),1.),vis);float a=M*mix(mix(uC.x,.9,fa),1.,vis);\n'
+    /* les grains étalés, sous la matière (tG : leur nuance et leur pigment, calculés une fois) : ils se déposent en s'éloignant des deux mains du collier ; la flamme les avive, mais ils gardent leur ocre sans elle.
+       Ils ne sortent pas de la feuille (uI : ce dont elle est en retrait des bords de la toile, à gauche et à droite ; et, hors téléphone, rien n'en sort, uI.z) */
+    + 'float de=step(uI.x,ps.x)*step(ps.x,uS.x-uI.y);vec4 U=vec4(0.);if(a<.99&&uB.z>0.){vec2 gq=texture(tG,(p-uB.xy)/uB.zw).rg;float k=gq.r,vg=smoothstep(.04,.55,I);\n'
+    + 'float ga=gq.g*(1.-M)*smoothstep(0.,.07,uQ.w-(.1+1.35*min(length(p-uH.xy),length(p-uH.zw))/uO.z+(k-.5)*.12))*mix(.85,1.,vg)*de;\n'
+    + 'vec3 gc=k<.6?mix(vec3(.66,.3,.14),vec3(.8,.43,.2),k/.6):mix(vec3(.8,.43,.2),vec3(.84,.57,.29),(k-.6)/.4);\n'
+    + 'gc=mix(gc,min(gc*(1.+.25*min(r,1.6)),1.),vg);U=vec4(gc*ga,ga);}\n'
+    /* la feuille : la roche devinée au travers, là où passe la lumière, et la lueur chaude de la flamme sur le papier */
+    + 'float s=(r-1.)*uC.z*smoothstep(.06,.55,I);\n'
     + 'vec4 B=s<0.?vec4(vec3(.42,.34,.24),1.)*min(-s,.5):vec4(vec3(1.,.98,.93),1.)*min(s*.7,.5);\n'
-    + 'float ga=uC.w*min(I*I,1.)*win;vec4 bs=B+vec4(vec3(1.,.78,.48),1.)*ga*(1.-B.a);\n'
-    + 'o=vec4(col*a,a)+bs*(1.-a);}';
+    + 'float gl=uC.w*min(I*I,1.);vec4 bs=B+vec4(vec3(1.,.78,.48),1.)*gl*(1.-B.a);U+=bs*(1.-U.a);\n'
+    + 'o=(vec4(col*a,a)+U*(1.-a))*mix(1.,de,uI.z);}';
   function lueur() {
     /* le nuanceur peint dans une toile à part, hors de la page, et chaque image est copiée dans la toile 2D de la paroi : celle que la page affiche reste la même avec ou sans WebGL2
        (posée telle quelle dans la page, une toile WebGL plus large que l'écran se coupait en défilant sur un écran étroit, dans le navigateur d'essai) */
@@ -208,13 +273,15 @@
     var gc = document.createElement('canvas'), g = gc.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, failIfMajorPerformanceCaveat: !window.BZ_SW }); if (!g) return null;
     function nu(type, src) { var x = g.createShader(type); g.shaderSource(x, src); g.compileShader(x); return g.getShaderParameter(x, g.COMPILE_STATUS) ? x : null; }
     function prog(fs) { var a = nu(g.VERTEX_SHADER, VS), b = nu(g.FRAGMENT_SHADER, fs), x; if (!a || !b) return null; x = g.createProgram(); g.attachShader(x, a); g.attachShader(x, b); g.bindAttribLocation(x, 0, 'a'); g.linkProgram(x); return g.getProgramParameter(x, g.LINK_STATUS) ? x : null; }
-    var P = prog(FS), PN = prog(FN), U = {}, ok = { p: 0, m: 0, t: 0 }, mk = '', perdu = 0; if (!P || !PN) return null;
+    var P = prog(FS), PN = prog(FN), PG = prog(FG), U = {}, UG = {}, ok = { p: 0, m: 0, t: 0, g: 0 }, mk = '', perdu = 0, Bg = [0, 0, 0, 0]; if (!P || !PN || !PG) return null;
     gc.addEventListener('webglcontextlost', function () { perdu = 1; });
     g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), g.STATIC_DRAW); g.enableVertexAttribArray(0); g.vertexAttribPointer(0, 2, g.FLOAT, false, 0, 0);
     function tex(i) { var t = g.createTexture(); g.activeTexture(g.TEXTURE0 + i); g.bindTexture(g.TEXTURE_2D, t); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MAG_FILTER, g.LINEAR); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE); return t; }
-    var tP = tex(0), tN = tex(1), tM = tex(2), tT = tex(3);
-    'tP tN tM tT uS uR uF uQ uC'.split(' ').forEach(function (k) { U[k] = g.getUniformLocation(P, k); });
-    g.useProgram(P); g.uniform1i(U.tP, 0); g.uniform1i(U.tN, 1); g.uniform1i(U.tM, 2); g.uniform1i(U.tT, 3);
+    var tP = tex(0), tN = tex(1), tM = tex(2), tT = tex(3), tG = tex(4);
+    'tP tN tM tT tG uS uR uF uO uQ uC uB uH uI'.split(' ').forEach(function (k) { U[k] = g.getUniformLocation(P, k); });
+    'tT uB uO uG uE'.split(' ').forEach(function (k) { UG[k] = g.getUniformLocation(PG, k); });
+    g.useProgram(PG); g.uniform1i(UG.tT, 3);
+    g.useProgram(P); g.uniform1i(U.tP, 0); g.uniform1i(U.tN, 1); g.uniform1i(U.tM, 2); g.uniform1i(U.tT, 3); g.uniform1i(U.tG, 4);
     return {
       perdu: function () { return perdu; },
       /* la photographie, avec ses réductions (pour le relief), puis la pente de la roche dans une texture à mi-taille */
@@ -229,16 +296,26 @@
         g.viewport(0, 0, nw, nh); g.useProgram(PN); g.uniform1i(g.getUniformLocation(PN, 'tP'), 0); g.uniform3f(g.getUniformLocation(PN, 'uA'), w / h, Math.log2(w / 3840), 0); g.uniform3f(g.getUniformLocation(PN, 'uW'), rl[0], rl[1], rl[2]);
         g.drawArrays(g.TRIANGLE_STRIP, 0, 4); g.bindFramebuffer(g.FRAMEBUFFER, null); g.deleteFramebuffer(fb); g.useProgram(P); ok.p = 1;
       },
-      teinte: function (S) { g.activeTexture(g.TEXTURE3); g.bindTexture(g.TEXTURE_2D, tT); g.pixelStorei(g.UNPACK_ALIGNMENT, 4); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, S.mw, S.mh, 0, g.RGBA, g.UNSIGNED_BYTE, new Uint8Array(S.td.buffer)); ok.t = 1; },
+      teinte: function (S) { g.activeTexture(g.TEXTURE3); g.bindTexture(g.TEXTURE_2D, tT); g.pixelStorei(g.UNPACK_ALIGNMENT, 4); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, S.mw, S.mh, 0, g.RGBA, g.UNSIGNED_BYTE, S.td); ok.t = 1; },
       masque: function (S) {
         var k = S.lw + 'x' + S.lh; g.activeTexture(g.TEXTURE2); g.bindTexture(g.TEXTURE_2D, tM); g.pixelStorei(g.UNPACK_ALIGNMENT, 1);
         if (k !== mk) { g.texImage2D(g.TEXTURE_2D, 0, g.R8, S.lw, S.lh, 0, g.RED, g.UNSIGNED_BYTE, S.D); mk = k; } else g.texSubImage2D(g.TEXTURE_2D, 0, 0, 0, S.lw, S.lh, g.RED, g.UNSIGNED_BYTE, S.D); ok.m = 1;
       },
-      pret: function () { return ok.p && ok.m && ok.t; },
+      /* les grains étalés, calculés une fois pour toute la part de paroi que la feuille peut montrer (x0, y0, w, h, dans la paroi), à la finesse e de la toile.
+         Sans eux (gd nul), une texture d'un point, vide */
+      grains: function (u) {
+        var mx = g.getParameter(g.MAX_TEXTURE_SIZE), w = u.gd > 0 ? Math.min(mx, Math.round(u.w * u.e)) : 1, h = u.gd > 0 ? Math.min(mx, Math.round(u.h * u.e)) : 1, fb = g.createFramebuffer();
+        g.activeTexture(g.TEXTURE4); g.bindTexture(g.TEXTURE_2D, tG); g.texImage2D(g.TEXTURE_2D, 0, g.RG8, w, h, 0, g.RG, g.UNSIGNED_BYTE, null);
+        g.bindFramebuffer(g.FRAMEBUFFER, fb); g.framebufferTexture2D(g.FRAMEBUFFER, g.COLOR_ATTACHMENT0, g.TEXTURE_2D, tG, 0);
+        g.viewport(0, 0, w, h); g.useProgram(PG); g.uniform4f(UG.uB, u.x0, u.y0, u.w, u.h); g.uniform4f(UG.uO, 0, 0, u.Wi, u.Hm); g.uniform4f(UG.uG, u.gd, u.gf, u.z, .6 * u.z * u.w / w); g.uniform4f(UG.uE, u.cx, u.cy, u.ax, u.ay);
+        g.drawArrays(g.TRIANGLE_STRIP, 0, 4); g.bindFramebuffer(g.FRAMEBUFFER, null); g.deleteFramebuffer(fb); g.useProgram(P); Bg = [u.x0, u.y0, u.gd > 0 ? u.w : 0, u.h]; ok.g = 1;
+      },
+      pret: function () { return ok.p && ok.m && ok.t && ok.g; },
       dessine: function (u, cn, g2) {
         if (gc.width !== cn.width || gc.height !== cn.height) { gc.width = cn.width; gc.height = cn.height; }
         g.viewport(0, 0, gc.width, gc.height);
-        g.uniform2f(U.uS, u.Wi, u.Hm); g.uniform2f(U.uR, u.rx, u.ry); g.uniform3f(U.uF, u.fx, u.fy, u.fz); g.uniform4f(U.uQ, u.hy, u.I, u.t, u.win); g.uniform4f(U.uC, u.gh, u.kr, u.kp, u.gl);
+        g.uniform2f(U.uS, u.W, u.Hs); g.uniform2f(U.uR, u.rx, u.ry); g.uniform3f(U.uF, u.fx, u.fy, u.fz); g.uniform4f(U.uO, u.ox, u.oy, u.Wi, u.Hm); g.uniform4f(U.uQ, u.Hi, u.I, u.t, u.p); g.uniform4f(U.uC, u.gh, u.kr, u.kp, u.gl);
+        g.uniform4f(U.uB, Bg[0], Bg[1], Bg[2], Bg[3]); g.uniform4f(U.uH, u.h1[0], u.h1[1], u.h2[0], u.h2[1]); g.uniform3f(U.uI, u.ig, u.id, u.tout);
         g.drawArrays(g.TRIANGLE_STRIP, 0, 4);
         g2.globalCompositeOperation = 'copy'; g2.drawImage(gc, 0, 0); g2.globalCompositeOperation = 'source-over';
       }
@@ -265,10 +342,21 @@
   function deMain(c) {
     var G = null, cn = q1('.bz-pm', c.w), mur = q1('.bz-mur', c.w), h2 = q1('.bz-t', c.w), qu = q1('.bz-q', c.w), bas = q1('.bz-bas', c.w), ca = q1('.bz-ca', c.w), der = -1, mi = null, im = new Image(), pret = 0, DUR = 7.2;
     var g1 = null, g2 = null, L1 = [], L2 = [], vu1 = -9, vu2 = -9;
+    /* la toile de la lueur, sur toute la feuille */
+    var lum = q1('.bz-lum', c.w), lm = q1('.bz-lm', c.w), lg = lm && lm.getContext('2d');
     /* la lueur : le nuanceur, s'il y a WebGL2 ; sinon la paroi est peinte en 2D, tout entière éclairée. lv : la dernière image peinte.
        RG, ses réglages : rl, le poids des trois échelles du relief ; gh, ce qu'il reste des mains hors du faisceau ; kr, le relief sur la roche ; kp, le relief deviné dans le papier ;
-       gl, la lueur chaude sur le papier ; R, le rayon du faisceau en part de la largeur (?fl=2 : serré, deux ou trois mains à la fois) ; ry, son aplatissement ; fz, la hauteur de la flamme devant la paroi */
-    var RG = { rl: [1, 1.6, 2.4], gh: .3, kr: 1, kp: .5, gl: .16, R: FL === '2' ? .135 : .19, ry: .82, fz: .5 }, LU = FL ? lueur() : null, gf = q1('#bz-gf', c.w), sale = 1, lv = null;
+       gl, la lueur chaude sur le papier ; R, le rayon du faisceau en part de la largeur (?fl=2 : serré, deux ou trois mains à la fois) ; ry, son aplatissement ; fz, la hauteur de la flamme devant la paroi ;
+       gd, ce qu'il y a de grains d'ocre étalés sur la feuille ; gf, ce qu'il en reste au plus loin de la roche */
+    var RG = { rl: [1, 1.6, 2.4], gh: .3, kr: 1, kp: .5, gl: .16, R: FL === '2' ? .135 : .19, ry: .82, fz: .5, gd: 1, gf: .08 }, LU = FL ? lueur() : null, gf = q1('#bz-gf', c.w), sale = 1, lv = null, gs = 1;
+    if (!LU && lum) { lum.remove(); lum = null; }
+    /* le texte à la lueur (sa demande du 22 décembre au soir : « le texte doit être beige et passer au noir quand la souris (et la flamme) passent ») :
+       avec une souris, chaque lettre du titre, la phrase et les légendes portent une nappe d'encre que le script tient sous la flamme (bizmoune.css, .bz-lf) ; quand la souris mène la flamme,
+       le texte est donc noir là où tombe sa lumière, beige ailleurs. Tant que la flamme suit son chemin le long du collier, sans la souris, tout le texte reste beige.
+       LT : ces textes et leur place dans la scène ; lt : la dernière nappe posée.
+       Sans souris, rien de cela : le titre reste beige, la phrase et les légendes passent à l'encre quand le bloc tient le milieu de l'écran (.mid). */
+    var LT = FL && souris && window.CSS && CSS.supports && (CSS.supports('background-clip', 'text') || CSS.supports('-webkit-background-clip', 'text')) && !matchMedia('(forced-colors: active)').matches ? [] : null, lt = null, np = '', nf = -1, so = null, ko = 1;
+    if (LT) c.w.classList.add('bz-lf');
     var NS = 'http://www.w3.org/2000/svg', om = document.createElementNS(NS, 'path'), nd = document.createElementNS(NS, 'path'); om.setAttribute('class', 'bz-om'); nd.setAttribute('class', 'bz-nd'); c.th.parentNode.insertBefore(om, c.th); c.th.parentNode.appendChild(nd);
     if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('400 80px "Libre Caslon Display"'), document.fonts.load('italic 400 80px "EB Garamond"'), document.fonts.load('500 12px Outfit')]).then(function () { c.W = 0; }, function () {});
     im.decoding = 'async'; im.onload = function () { pret = 1; der = -1; if (LU) { LU.photo(im, RG.rl); sale = 1; } };
@@ -322,8 +410,10 @@
       oc = Wi >= W ? Math.max(0, Math.min(Wi - W, oc)) : (Wi - W) / 2;
       /* e : la traîne (plus grand, plus rare) ; g : l'ampleur des langues du contour ; m : le contraste des amas ; k : la profondeur où la roche redevient pleine ; st : les traînées qui tombent */
       var D = { t: Dt, b0: b0, b: Db, l: oc + W * (FL ? .025 : -.02), r: oc + W * (FL ? .975 : 1.02), s: Ds, q: tel ? 3 : 4, e: 2.6, g: .5, m: .5, k: .6, st: .3 };
-      mur.style.top = yM + 'px'; mur.style.width = Wi.toFixed(1) + 'px'; mur.style.height = Hm + 'px';
-      var e = Math.min(Math.min(2, window.devicePixelRatio || 1) * c.z, 3840 / Wi); cn.width = Math.round(Wi * e); cn.height = Math.round(Hm * e); cn.style.width = Wi.toFixed(1) + 'px'; cn.style.height = Hm + 'px';
+      /* avec la lueur, la paroi se peint dans la toile de la feuille (toile()) ; sinon dans la sienne, qui glisse avec elle */
+      var e = Math.min(Math.min(2, window.devicePixelRatio || 1) * c.z, 3840 / Wi);
+      if (LU) { mur.style.display = 'none'; cn.width = cn.height = 1; }
+      else { mur.style.display = ''; mur.style.top = yM + 'px'; mur.style.width = Wi.toFixed(1) + 'px'; mur.style.height = Hm + 'px'; cn.width = Math.round(Wi * e); cn.height = Math.round(Hm * e); cn.style.width = Wi.toFixed(1) + 'px'; cn.style.height = Hm + 'px'; }
       c.st.style.height = H + 'px'; if (ca) ca.style.width = tel ? '' : cw.toFixed(0) + 'px';
       var h = tel ? W * .105 : Math.min(V * .096, W * .06), A1 = [ax, yM + pa[1] / 3840 * Wi], A2 = [bx, yM + pb[1] / 3840 * Wi], fl = Hi * (tel ? .09 : .19);
       q1('.bz-fl', c.w).setAttribute('viewBox', '0 0 ' + W.toFixed(0) + ' ' + H);
@@ -332,8 +422,40 @@
       K.forEach(function (s) { s.af = Lt / 2 - K.len / 2 + s.d; });
       for (i = 0; i < N; i++) if (c.E[i]) c.E[i].style.display = 'none'; K.forEach(function (s) { c.E[s.i].style.display = ''; });
       var cle = [Math.round(Wi), Hm, c.z.toFixed(3), Math.round(oc), Math.round(W), Math.round(Dt)].join('/'), Sm = G && G.cle === cle ? G.S : poudre(Wi, Hm, c.z, tel, (window.devicePixelRatio || 1) >= 1.5, D, !!LU);
-      G = { H: H, yM: yM, Hm: Hm, Hi: Hi, Wi: Wi, h: h, K: K, A1: A1, A2: A2, fl: fl, oc: oc, amp: W * (tel ? .02 : .012), pv: Math.min(22, V * .024), S: Sm, cle: cle, D: D, e: e, g: cn.getContext('2d'), tel: tel, dl: .2 / Math.max(1, K.length - 1) }; der = -1; mi = null;
-      if (LU) { LU.teinte(Sm); sale = 1; }
+      G = { H: H, yM: yM, Hm: Hm, Hi: Hi, Wi: Wi, h: h, K: K, A1: A1, A2: A2, fl: fl, oc: oc, amp: W * (tel ? .02 : .012), pv: Math.min(22, V * .024), S: Sm, cle: cle, D: D, e: e, g: cn.getContext('2d'), tel: tel, dl: .2 / Math.max(1, K.length - 1),
+        /* pour les grains étalés : le milieu de la roche et ses demi-axes, et les deux mains du collier, dans la paroi */
+        cx: oc + W / 2, cy: (Dt + b0) / 2, ax: W * .36, ay: (b0 - Dt) / 2 + Hi * .1, h1: [ax, pa[1] / 3840 * Wi], h2: [bx, pb[1] / 3840 * Wi] }; der = -1; mi = null;
+      if (LU) { LU.teinte(Sm); sale = 1; gs = 1; }
+      mesure();
+    }
+    /* la toile de la lueur : toute la feuille, à la finesse de l'écran (huit millions de points au plus) */
+    function toile() {
+      var e = Math.min(2, window.devicePixelRatio || 1) * c.z, m = Math.sqrt(8e6 / (c.W * c.Hs)); if (e > m) e = m;
+      lum.style.top = (-c.T).toFixed(1) + 'px'; lum.style.height = c.Hs.toFixed(1) + 'px'; lm.width = Math.round(c.W * e); lm.height = Math.round(c.Hs * e); c.tl = 0; sale = 1; gs = 1;
+    }
+    /* où se tient chaque texte dans la scène (le coin de sa boîte), pour y poser la nappe d'encre. On remonte de parent en parent (offsetLeft, offsetTop) : ces mesures ne voient
+       ni les lettres qui montent ni le titre qui glisse. Dans Safari, sous les deux zooms de la page, ces places sont comptées 1,32 fois trop loin (les tailles, elles, sont justes) :
+       une sonde posée à 1000 px dans la scène donne l'échelle (ko), quelle qu'elle soit. */
+    function ou(e) { var x = 0, y = 0; while (e && e !== c.st && e !== c.w) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } if (e === c.w) { x -= c.st.offsetLeft; y -= c.st.offsetTop; } return [x / ko, y / ko]; }
+    function mesure() {
+      if (!LT) return; LT.length = 0; lt = null;
+      if (!so) { so = document.createElement('b'); so.setAttribute('aria-hidden', 'true'); so.style.cssText = 'position:absolute;left:1000px;top:0;width:0;height:0;visibility:hidden;pointer-events:none'; c.st.appendChild(so); }
+      ko = so.offsetLeft / 1000; if (!(ko > .2 && ko < 5)) ko = 1;
+      L1.concat(L2).forEach(function (e) { var q = ou(e); LT.push({ e: e, x: q[0], y: q[1], w: e.offsetWidth, h: e.offsetHeight, g: 1 }); });
+      [qu].concat(ca ? $('p', ca) : []).forEach(function (e) { var q = ou(e); LT.push({ e: e, x: q[0], y: q[1], w: e.offsetWidth, h: e.offsetHeight, g: 0 }); });
+    }
+    /* la nappe d'encre : pleine au cœur du faisceau, elle s'efface vers son bord, comme la lumière sur la roche ; dy : ce dont les grandes lettres ont glissé (la profondeur) */
+    function encre(dy) {
+      if (!LT) return;
+      var fx = c.fx, fy = c.fy, fi = c.fi * c.fm, R = c.fr * 1.45, Ry = R * RG.ry, i, o, x, y, ex, ey, v, k, f;
+      if (lt && Math.abs(fx - lt[0]) < .5 && Math.abs(fy - lt[1]) < .5 && Math.abs(fi - lt[2]) < .01 && Math.abs(dy - lt[3]) < .5 && R === lt[4]) return; lt = [fx, fy, fi, dy, R];
+      if (Math.abs(fi - nf) >= .01) { nf = fi; np = []; for (k = 0; k <= 10; k++) { f = k < 2 ? k * .58 : .58 + (k - 1) * .42 / 9; np.push('rgba(38,34,30,' + ((f <= .58 ? 1 : 1 - ease((f - .58) / .42)) * fi).toFixed(3) + ') ' + (f * 100).toFixed(1) + '%'); } np = np.join(','); }
+      for (i = 0; i < LT.length; i++) {
+        o = LT[i]; x = fx - o.x; y = fy - o.y - (o.g ? dy : 0); ex = Math.max(0, -x, x - o.w) / R; ey = Math.max(0, -y, y - o.h) / Ry;
+        /* hors de portée de la flamme : le texte garde son beige, rien à peindre */
+        v = fi > .01 && ex * ex + ey * ey < 1 ? 'radial-gradient(ellipse ' + R.toFixed(0) + 'px ' + Ry.toFixed(0) + 'px at ' + x.toFixed(1) + 'px ' + y.toFixed(1) + 'px,' + np + ')' : 'none';
+        if (v !== o.v) { o.v = v; o.e.style.backgroundImage = v; }
+      }
     }
     /* le masque à l'heure p, pour les points de ia à ib : la part de matière de chacun, tirée contre son grain */
     function masque(p, ia, ib) {
@@ -393,9 +515,14 @@
     }
     /* la flamme longe le collier quand on défile : devant la première main quand le bloc arrive, au milieu quand il est tout entier à l'écran, devant la seconde quand il s'en va.
        Elle suit avec un peu de retard et s'allume avec la première main. (fx, fy) : sa place dans la scène ; fr : le rayon de sa nappe ; fi : sa force */
-    function flamme(dt, kk, ox, p) {
-      var s = cl((kk - .2) / .6), u = .4 * s + .6 * ease(s), X = G.A1[0] + (G.A2[0] - G.A1[0]) * u - ox, Y = G.A1[1] + (G.A2[1] - G.A1[1]) * u + G.fl * 2 * u * (1 - u) - G.h * .1, k;
-      if (c.fx == null || calme || window.BZ_T != null) { c.fx = X; c.fy = Y; } else { k = 1 - Math.exp(-dt * 5.5); c.fx += (X - c.fx) * k; c.fy += (Y - c.fy) * k; }
+    function flamme(dt, kk, ox, p, mx, my) {
+      var s = cl((kk - .2) / .6), u = .4 * s + .6 * ease(s), X = G.A1[0] + (G.A2[0] - G.A1[0]) * u - ox, Y = G.A1[1] + (G.A2[1] - G.A1[1]) * u + G.fl * 2 * u * (1 - u) - G.h * .1, k, v = 5.5;
+      /* la souris a bougé sur la feuille (mx, my : sa place dans la scène) : la flamme vient à elle et la suit de près, où qu'elle aille, sur la roche, le titre, la phrase ou les légendes.
+         Si la page défile ensuite d'un quart d'écran sans que la souris bouge, ou si la souris quitte la feuille, la flamme reprend son chemin */
+      if (MS.on && Math.abs(window.pageYOffset - MS.sy) > innerHeight * .22) MS.on = 0;
+      var ms = MS.on && mx >= 0 && mx <= c.W && my >= -c.T && my <= c.Hs - c.T ? 1 : 0; if (ms) { X = mx; Y = my; v = 11; }
+      /* fm : la flamme est à la souris (de 0 à 1, en un quart de seconde) ; c'est alors seulement que le texte passe à l'encre sous elle (encre()) */
+      if (c.fx == null || calme || (window.BZ_T != null && !window.BZ_F)) { c.fx = X; c.fy = Y; c.fm = ms; } else { k = 1 - Math.exp(-dt * v); c.fx += (X - c.fx) * k; c.fy += (Y - c.fy) * k; c.fm += (ms - c.fm) * (1 - Math.exp(-dt * 6)); if (Math.abs(ms - c.fm) < .004) c.fm = ms; }
       c.fr = c.W * (G.tel ? RG.R * 1.55 : RG.R); c.fi = calme ? 1 : ease(p / .07);
       if (gf) { gf.setAttribute('cx', c.fx.toFixed(1)); gf.setAttribute('cy', c.fy.toFixed(1)); gf.setAttribute('r', (c.fr * 1.7).toFixed(1)); }
     }
@@ -414,9 +541,12 @@
     }
     c.f = function (t) {
       /* le contexte graphique est perdu (rare) : on reprend en 2D */
-      if (LU && LU.perdu()) { LU = null; G = null; }
+      if (LU && LU.perdu()) { LU = null; G = null; if (lum) { lum.remove(); lum = null; } }
       if (cadre(c) || !G) plan();
-      var W = c.W, V = c.V, top = c.st.getBoundingClientRect().top / c.z, kk = cl((V - top) / (V + G.H)), cible = calme ? 1 : cl((V * .64 - top) / (V * .5)), el = elan(c, top), p;
+      if (LU && c.tl) toile();
+      /* les grains étalés se recalculent quand la paroi ou la toile ont changé : toute la part de paroi que la feuille peut montrer, avec ce dont elle glisse au défilement. Moins de grains sur téléphone, où ils pèsent davantage */
+      if (LU && gs) { LU.grains({ x0: G.oc - G.amp - 2, y0: -c.T - G.yM - G.pv - 2, w: c.W + 2 * G.amp + 4, h: c.Hs + 2 * G.pv + 4, e: lm.width / c.W, Wi: G.Wi, Hm: G.Hm, cx: G.cx, cy: G.cy, ax: G.ax, ay: G.ay, gd: RG.gd * (G.tel ? .75 : 1), gf: RG.gf, z: c.z }); gs = 0; sale = 1; }
+      var W = c.W, V = c.V, rs = c.st.getBoundingClientRect(), top = rs.top / c.z, kk = cl((V - top) / (V + G.H)), cible = calme ? 1 : cl((V * .64 - top) / (V * .5)), el = elan(c, top), p;
       /* le souffle suit le défilement, mais à son pas : même si l'on arrive vite, tout vient à son tour */
       if (c.av == null) { c.av = cible >= 1 && top < -G.H * .5 ? 1 : 0; c.avT = t; }
       var dt = Math.max(0, Math.min(.25, (t - c.avT) / 1000)), pas = dt / DUR; c.avT = t; c.av += Math.max(-pas * 3, Math.min(pas, cible - c.av)); p = calme ? 1 : c.av;
@@ -427,17 +557,18 @@
       /* la profondeur : au défilement, la paroi et son collier montent un peu plus vite que la page, les grandes lettres un peu moins vite ; la roche glisse ainsi devant elles */
       var py = calme ? 0 : (kk - .5) * 2, oy = -py * G.pv, ox = G.oc + py * G.amp; mur.style.transform = 'translate3d(' + (-ox).toFixed(1) + 'px,' + oy.toFixed(1) + 'px,0)'; c.pp.style.transform = 'translate3d(0,' + oy.toFixed(1) + 'px,0)';
       if (g1) g1.style.transform = 'translate3d(0,' + (py * G.pv * .6).toFixed(1) + 'px,0)'; if (g2) g2.style.transform = 'translate3d(0,' + (py * G.pv * .6).toFixed(1) + 'px,0)';
-      if (FL) flamme(dt, kk, ox, p);
+      if (FL) { flamme(dt, kk, ox, p, (MS.x - rs.left) / (c.z * c.s), (MS.y - rs.top) / (c.z * c.s)); encre(py * G.pv * .6); }
       ecrire(p, top, V); tendu(t, p, ox, el);
       if (LU && LU.pret()) {
         /* la flamme tremble à peine : sa force, sa place et son rayon bougent d'un rien, à des rythmes qui ne tombent jamais ensemble.
            La paroi est repeinte quand la flamme s'est déplacée ou que la poudre a changé ; pour le seul tremblement, une image sur deux suffit */
-        var fk = calme ? 0 : 1, R = c.fr, fx = c.fx + ox, fy = c.fy - G.yM;
-        if (sale || !lv || Math.abs(fx - lv[0]) > .4 || Math.abs(fy - lv[1]) > .4 || Math.abs(c.fi - lv[2]) > .004 || (fk && Math.abs(t - lv[3]) > 30)) {
-          LU.dessine({ Wi: G.Wi, Hm: G.Hm, hy: Math.min(1, G.Hm / G.Hi), I: c.fi * (1 + fk * (.05 * Math.sin(t / 97) + .035 * Math.sin(t / 41 + 1.3) + .03 * Math.sin(t / 233 + .7))), t: fk * t / 1000, win: G.Hm * .13,
+        var fk = calme ? 0 : 1, R = c.fr, fx = c.fx, fy = c.fy + c.T, wx = -ox, wy = c.T + G.yM + oy;
+        if (sale || !lv || Math.abs(fx - lv[0]) > .4 || Math.abs(fy - lv[1]) > .4 || Math.abs(c.fi - lv[2]) > .004 || (fk && Math.abs(t - lv[3]) > 30) || Math.abs(wx - lv[4]) > .2 || Math.abs(wy - lv[5]) > .2 || p !== lv[6] || Math.abs(c.ig - lv[7]) > .3 || Math.abs(c.id - lv[8]) > .3) {
+          /* dans la toile de la feuille : (wx, wy), le coin de la paroi, qui glisse un peu quand on défile ; la flamme ; les deux mains d'où partent les grains étalés */
+          LU.dessine({ W: W, Hs: c.Hs, ox: wx, oy: wy, Wi: G.Wi, Hm: G.Hm, Hi: G.Hi, p: p, I: c.fi * (1 + fk * (.05 * Math.sin(t / 97) + .035 * Math.sin(t / 41 + 1.3) + .03 * Math.sin(t / 233 + .7))), t: fk * t / 1000,
             fx: fx + fk * R * (.035 * Math.sin(t / 1310) + .012 * Math.sin(t / 487 + 1)), fy: fy + fk * R * (.03 * Math.cos(t / 1730 + 2) + .01 * Math.sin(t / 391)), fz: R * RG.fz,
-            rx: R * (1 + fk * .02 * Math.sin(t / 131 + 2)), ry: R * RG.ry, gh: RG.gh, kr: RG.kr, kp: RG.kp, gl: RG.gl }, cn, G.g);
-          sale = 0; lv = [fx, fy, c.fi, t];
+            rx: R * (1 + fk * .02 * Math.sin(t / 131 + 2)), ry: R * RG.ry, gh: RG.gh, kr: RG.kr, kp: RG.kp, gl: RG.gl, h1: G.h1, h2: G.h2, ig: c.ig, id: c.id, tout: G.tel ? 0 : 1 }, lm, lg);
+          sale = 0; lv = [fx, fy, c.fi, t, wx, wy, p, c.ig, c.id];
         }
       }
       /* sans souris, pas de survol : la phrase et les légendes passent à l'encre quand le bloc tient le milieu de l'écran (le grand titre reste beige) */

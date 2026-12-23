@@ -50,14 +50,32 @@ html.gpl .nv.bz-nv:not(.bz-cq){transform:none!important;translate:none!important
 
 /* ───────── le calque posé et la lueur de la flamme (ses demandes du 22 décembre 2026, en ligne le même jour ; .bz-cq et .bz-lu manquent avec ?fl=0) ─────────
    Le bloc tient dans sa feuille de calque posée, la feuille claire de l'atlas et de la frise (parties.js lui donne gp-cl), et il se dépose avec elle.
-   Le texte est beige et passe à l'encre au survol. Sans souris, le grand titre reste beige (comme les titres de rubrique sur téléphone depuis le 22 décembre),
-   et la phrase et les légendes, trop petites pour se lire en beige, passent à l'encre quand le bloc tient le milieu de l'écran (.mid). */
+   Le texte est beige. Avec une souris, il passe à l'encre sous la flamme qu'elle mène (plus bas, .bz-lf) ; faute de quoi, au survol du bloc. Sans souris, le grand titre reste beige
+   (comme les titres de rubrique sur téléphone depuis le 22 décembre), et la phrase et les légendes, trop petites pour se lire en beige, passent à l'encre quand le bloc tient le milieu de l'écran (.mid). */
 /* la feuille dépasse le bloc de 36 px en haut et en bas : un peu de page sous son bord, avant la partie suivante, et moins de vide sous les légendes */
 html.gpl .nv.bz-nv.bz-cq{margin-bottom:64px!important}
 html.gpl .nv.nv.bz-cq .phr.bz-on{padding-bottom:calc(12*var(--u))!important}
 .nv .bz-lu .bz-g{color:rgb(208,187,150)}
 .nv .bz-lu .bz-q{color:#B39B72;transition:color .7s}
 .nv .bz-lu .bz-ca,.nv .bz-lu .bz-ca b{color:#A8946F;transition:color .7s}
-.nv .bz-lu:hover .bz-q,.nv .bz-lu:focus-visible .bz-q,.nv .bz-lu.mid .bz-q,.nv .bz-lu:hover .bz-ca,.nv .bz-lu:focus-visible .bz-ca,.nv .bz-lu.mid .bz-ca,.nv .bz-lu:hover .bz-ca b,.nv .bz-lu:focus-visible .bz-ca b,.nv .bz-lu.mid .bz-ca b{color:var(--ink)}
+.nv .bz-lu:not(.bz-lf):hover .bz-q,.nv .bz-lu:focus-visible .bz-q,.nv .bz-lu.mid .bz-q,.nv .bz-lu:not(.bz-lf):hover .bz-ca,.nv .bz-lu:focus-visible .bz-ca,.nv .bz-lu.mid .bz-ca,.nv .bz-lu:not(.bz-lf):hover .bz-ca b,.nv .bz-lu:focus-visible .bz-ca b,.nv .bz-lu.mid .bz-ca b{color:var(--ink)}
 /* le fil : clair là où la flamme l'éclaire sur la roche, plus soutenu sur le papier, pour qu'on le suive jusqu'aux mains */
 .nv .bz-lu .bz-fl path:not(.bz-om){stroke:url(#bz-gf)}
+
+/* ───────── la flamme sous la souris, l'ocre étalé, le texte à la lueur (ses demandes du 22 décembre 2026 au soir) ─────────
+   La lueur se peint sur toute la feuille (.bz-lum, que le script taille et place) : la roche et sa poudre, les grains d'ocre étalés jusqu'aux bords, la lumière de la flamme sur le papier.
+   Elle passe devant les grandes lettres, sous la phrase, le collier et les légendes. */
+/* Safari rogne la feuille en haut et en bas (les 36 px dont elle dépasse le bloc) dès que son parent coupe ce qui déborde de côté (.nv, overflow-x:clip dans une.css) ;
+   la lueur, elle, ne serait pas rognée, et ses grains flotteraient hors de la feuille. Ici rien ne déborde de côté (la scène coupe la paroi, la page coupe le reste) : on lève cette coupe. */
+html.gpl .nv.bz-nv.bz-cq{overflow-x:visible}
+.nv .bz-lum{position:absolute;left:0;width:100%;z-index:2;pointer-events:none}
+.nv .bz-lm{display:block;width:100%;height:100%}
+.nv .bz-lu .bz-ca{position:relative;z-index:3}
+/* le texte à la lueur (.bz-lf : avec une souris) : beige, il passe à l'encre là où tombe la lumière. Chaque lettre du titre, la phrase et chaque légende portent leur beige en fond,
+   rogné à la forme des lettres, et le script y tient une nappe d'encre sous la flamme. La boîte de chaque lettre déborde un peu (sans rien déplacer) : le pied du J et l'accent du À y tiennent.
+   Au clavier, tout passe à l'encre. Les crédits gardent leur gris. */
+.nv .bz-lf .bz-g i:not(.sp){padding:.3em .18em;margin:-.3em -.18em;background:rgb(208,187,150) none no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent}
+.nv .bz-lf .bz-q{box-sizing:content-box;padding:.15em .3em;margin:-.15em -.3em;background:#B39B72 none no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;transition:none}
+.nv .bz-lf .bz-ca p{background:#A8946F none no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent}
+.nv .bz-lf .bz-ca b{color:inherit}
+.nv .bz-lf:focus-visible .bz-g i:not(.sp),.nv .bz-lf:focus-visible .bz-q,.nv .bz-lf:focus-visible .bz-ca p{color:var(--ink)}

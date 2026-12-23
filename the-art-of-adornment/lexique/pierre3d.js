@@ -62,27 +62,6 @@
     var V = [], i, j; for (i = 0; i <= 8; i++) for (j = 0; j < 16; j++) { var ph = (sphere ? i / 8 - .5 : i / 16) * Math.PI, th = j / 16 * 2 * Math.PI; V.push([a * Math.cos(ph) * Math.cos(th), b * Math.cos(ph) * Math.sin(th), c * Math.sin(ph)]); }
     return { V: V, pl: sphere ? [] : [{ n: [0, 0, -1], d: .04 }], ell: [a, b, c] };
   }
-  /* la taille en triangle (trillion), pour la carte des entretiens de la une : un triangle aux côtés bombés, pointe vers +x,
-     donné directement par ses plans (rondiste, table, couronne, étoiles, culasse) ; ses sommets sont déduits des plans. */
-  function trillion() {
-    var pl = [], g = .022, dm = .59, rho = ((dm - .5) * (dm - .5) + .75) / (2 * (dm - .5)), c = dm - rho, de = Math.asin(.866 / rho) * .66, T3 = 2 * Math.PI / 3, AZ = [], k, i;
-    var tc = 35 * Math.PI / 180, tg = 43 * Math.PI / 180, ts = 22 * Math.PI / 180, hc = g + .45 * dm * Math.tan(tc), D = g + dm * Math.tan(41.5 * Math.PI / 180), D2 = D * 1.3;
-    for (k = 0; k < 3; k++) { [-de, 0, de].forEach(function (x) { AZ.push({ a: Math.PI / 3 + k * T3 + x, d: c * Math.cos(x) + rho }); }); AZ.push({ a: (k + 1) * T3, d: .975 }); }
-    var rg = function (a) { var m = 9; AZ.forEach(function (z) { var q = Math.cos(a - z.a); if (q > .05) m = Math.min(m, z.d / q); }); return m; };
-    var rt = function (a) { var m = 9; AZ.forEach(function (z) { var q = Math.cos(a - z.a); if (q > .05) m = Math.min(m, (z.d - (hc - g) / Math.tan(tc)) / q); }); return m; };
-    var pz = function (n, d) { var l = Math.hypot(n[0], n[1], n[2]); pl.push({ n: [n[0] / l, n[1] / l, n[2] / l], d: d / l }); };
-    pz([0, 0, 1], hc);
-    AZ.forEach(function (z, j) {
-      var ca = Math.cos(z.a), sa = Math.sin(z.a), z2 = AZ[(j + 1) % AZ.length], am = z.a + ((z2.a - z.a + 4 * Math.PI) % (2 * Math.PI)) / 2, cm = Math.cos(am), sm = Math.sin(am), r = rg(am);
-      pz([ca, sa, 0], z.d);                                                                                  /* rondiste */
-      pz([Math.sin(tc) * ca, Math.sin(tc) * sa, Math.cos(tc)], Math.sin(tc) * z.d + Math.cos(tc) * g);       /* couronne */
-      pz([Math.sin(tg) * cm, Math.sin(tg) * sm, Math.cos(tg)], Math.sin(tg) * r + Math.cos(tg) * g);         /* haléfis de couronne */
-      if (j % 2 === 0) pz([Math.sin(ts) * cm, Math.sin(ts) * sm, Math.cos(ts)], Math.sin(ts) * .84 * rt(am) + Math.cos(ts) * hc);   /* étoiles */
-      pz([(D - g) * ca, (D - g) * sa, -z.d], z.d * D);                                                       /* culasse */
-      pz([(D2 - g) * cm, (D2 - g) * sm, -r], r * D2);                                                        /* haléfis de culasse */
-    });
-    return { V: sommets(pl), pl: pl };
-  }
   /* ——— les cristaux bruts (22 décembre 2026) : chaque espèce a son habitus. Les prismes sont couchés (axe x), comme on les pose
      sur une table ; les nodules et les galets ont beaucoup de faces, que le rendu arrondit.
      Rend les faces { n, x : ce dont la face est repoussée au-delà de la pierre taillée }, les stries de croissance st
@@ -130,8 +109,6 @@
     'Turquoise': { t: ellipsoide(1, .8, .4), b: 'galet', m: 1, cr: [.36, .25, .15, .7] },
     'Lapis-lazuli': { t: ellipsoide(1, .8, .38), b: 'galet', m: 3, cr: [.8, .78, .72, .4] },
     'Perle': { t: ellipsoide(.74, .74, .74, true), b: 'galet', m: 4, lu: .9, ng: 40 },
-    /* le diamant taillé en triangle de la carte des entretiens (la une) : il n'est pas dans le lexique */
-    'Trillion': { t: trillion(), b: 'octa', ior: 2.42, disp: .075, c: [1, 1, 1], ab: 0, m: 0, x: 0 },
     /* les dix-huit autres pierres du lexique (22 décembre 2026) */
     'Alexandrite': { t: brillant(.96, .86, { table: .58 }), b: 'hex', ior: 1.75, disp: .015, c: [.14, .62, .46], ab: .7, m: 0 },
     'Topaze': { t: brillant(1, .72, { table: .56 }), b: 'ortho', ior: 1.62, disp: .014, c: [.96, .58, .16], ab: .8, m: 0 },
