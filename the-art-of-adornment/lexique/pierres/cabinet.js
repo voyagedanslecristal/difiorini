@@ -1,6 +1,6 @@
 /* The Art of Adornment · Lexique des pierres, « le cabinet des pierres » (22 décembre 2026).
    Une page à part, dans la langue de la salle de lecture de l’encyclopédie (mêmes classes .sl-, styles ../salle.css) :
-   - l’en-tête choisi pour l’encyclopédie (../entete.css) : l’index des trente et une pierres, par dureté, qui s’éclaire avec la recherche ;
+   - l’en-tête choisi pour l’encyclopédie (../entete.css) : l’index des pierres, par dureté, qui s’éclaire avec la recherche ;
    - recherche plein texte, facettes à compteurs (système cristallin, gisements), tris (dureté, A–Z, espèce) ;
    - notice normalisée en trois onglets : Notice (définition, fiche minéralogique, joyau, gisements, renvois), Données (export JSON), Citer ;
    - visionneuse : la pierre en trois dimensions (../pierre3d.js), du brut au poli, que l’on fait tourner à la main ;
@@ -10,7 +10,7 @@
   'use strict';
   const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const plain = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  const slug = s => plain(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const slug = s => plain(s).replace(/œ/g, 'oe').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
   const num = s => parseFloat(String(s).replace(',', '.'));
   const MAJ = '22 décembre 2026', MAJISO = '2026-12-22', BASE = 'https://adornment.art/lexique/pierres/', TI = 'The Art of Adornment. Lexique des pierres';
@@ -18,7 +18,7 @@
   const MOTEUR = window.TAOAPierre3D ? window.TAOAPierre3D.creer() : null;
   const CLASSES = ['Pierres précieuses', 'Pierres fines', 'Gemmes organiques', 'Nom ancien'];
 
-  Promise.all(['../lexique.json', 'donnees.json'].map(u => fetch(u + '?v=2430').then(r => r.json()))).then(([D, X]) => {
+  Promise.all(['../lexique.json', 'donnees.json'].map(u => fetch(u + '?v=2800').then(r => r.json()))).then(([D, X]) => {
     const mots = {}; D.mots.forEach(m => { mots[m.n] = slug(m.n); });
     /* ---------- les notices ---------- */
     const P = D.pierres.map((p, i) => {
@@ -30,7 +30,7 @@
         h0: du[1] ? num(du[1]) : null, h1: du[2] ? num(du[2]) : (du[1] ? num(du[1]) : null), dur: du[1] ? (du[2] ? du[1] + ' à ' + du[2] : du[1]) : '',
         taille: pl[0] || '', brut: pl[1] || '', gis: part('Gisements'), atl: part('Sur l’atlas'), enc: part('Dans l’encyclopédie').filter(k => mots[k]), d3: !!(MOTEUR && MOTEUR.noms.includes(p.n)) };
       o.hm = o.h0 == null ? -1 : (o.h0 + o.h1) / 2;
-      o.txt = plain([o.n, o.en, o.esp, o.cl, o.sy, o.t.join(' '), o.j, o.gis.join(' '), o.atl.join(' '), o.taille, o.brut, o.f].join(' '));
+      o.txt = plain([o.n, o.n.replace(/œ/gi, 'oe'), o.en, o.esp, o.cl, o.sy, o.t.join(' '), o.j, o.gis.join(' '), o.atl.join(' '), o.taille, o.brut, o.f].join(' '));
       return o;
     });
     const by = {}; P.forEach(p => { by[p.s] = p; });
@@ -41,7 +41,7 @@
 
     /* ---------- le bâti ---------- */
     const IX = P.slice().sort((a, b) => a.n.localeCompare(b.n, 'fr'));   /* l’index du téléphone et son repère en marge */
-    const rep = p => plain(p.n)[0].toUpperCase();
+    const rep = p => plain(p.n).replace('œ', 'o')[0].toUpperCase();
     /* v/ : la vignette de chaque pierre polie, tirée du moteur (pierre3d.js), angle .6, inclinaison .8 */
     const lp = q => `<a href="#pierre-${q.s}" data-s="${q.s}">${esc(q.n)}</a>`;
     const palier = p => p.h0 == null ? '–' : String(Math.floor(p.hm + .001));   /* le degré de dureté, qui tient lieu d’initiale */
@@ -55,7 +55,7 @@
         <div class="et-b1"><h1 class="et-t">Lexique <br>des pierres</h1><p class="et-ap"></p></div>
         <div class="et-b2">
           <nav class="et-dm" aria-label="Classes"><button data-f="" class="on">Toutes les pierres <span>${P.length}</span></button>${CLASSES.map(c => `<button data-f="${esc(c)}">${esc(cap(c.replace('Pierres ', '').replace('Gemmes ', '')))} <span>${P.filter(p => p.cl === c).length}</span></button>`).join('')}</nav>
-          <ol class="et-ix">${P.map((p, i) => { const k = palier(p); return `<li${!i || palier(P[i - 1]) !== k ? ` data-l="${k}"` : ''}>${lp(p)}</li>`; }).join('')}</ol>
+          <ol class="et-ix" style="--r7:${Math.ceil(P.length / 6)};--r5:${Math.ceil(P.length / 5)}">${P.map((p, i) => { const k = palier(p); return `<li${!i || palier(P[i - 1]) !== k ? ` data-l="${k}"` : ''}>${lp(p)}</li>`; }).join('')}</ol>
           <p class="cb-le">En marge, la dureté sur l’échelle de Mohs, de la plus dure à la plus tendre</p>
         </div>
       </header>
@@ -175,8 +175,9 @@
       let h = `<svg viewBox="0 0 ${W} 118" role="img" aria-label="Les pierres sur l’échelle de Mohs"><path d="M${x(1)} 78H${x(10)}" class="ax"/>`;
       for (let v = 1; v <= 10; v++) h += `<path d="M${x(v)} 74v8" class="ax"/><text x="${x(v)}" y="95" class="nu">${v}</text>`;
       [['ongle', 2.5], ['verre', 5.5], ['acier', 6.5]].forEach(([t, v]) => { h += `<path d="M${x(v)} 99v6" class="rf"/><text x="${x(v)}" y="114" class="rt">${t}</text>`; });
-      Q.forEach(p => { let r = 0; while (rangs[r] && rangs[r].length && x(p.hm) - rangs[r][rangs[r].length - 1] < 9) r++; if (!rangs[r]) rangs[r] = []; rangs[r].push(x(p.hm)); p._r = r;
-        h += `<g class="pt" data-s="${p.s}"><title>${esc(p.n)}, dureté ${esc(p.dur)}</title><path d="M${x(p.h0)} 78H${x(p.h1)}" class="et"/><circle cx="${x(p.hm)}" cy="${66 - r * 10}" r="3.4"/></g>`; });
+      Q.forEach(p => { let r = 0; while (rangs[r] && rangs[r].length && x(p.hm) - rangs[r][rangs[r].length - 1] < 9) r++; if (!rangs[r]) rangs[r] = []; rangs[r].push(x(p.hm)); p._r = r; });
+      const pas = Math.min(10, 46 / Math.max(1, rangs.filter(r => r.length).length - 1));   /* les pierres de même dureté s’empilent sans sortir du cadre */
+      Q.forEach(p => { const r = p._r; h += `<g class="pt" data-s="${p.s}"><title>${esc(p.n)}, dureté ${esc(p.dur)}</title><path d="M${x(p.h0)} 78H${x(p.h1)}" class="et"/><circle cx="${x(p.hm)}" cy="${66 - r * pas}" r="3.4"/></g>`; });
       h += `<text class="nm" y="14"></text></svg>`; $('.cb-ms').innerHTML = h;
     }
     function mohsSel(p) { $$('.cb-ms .pt').forEach(g => g.classList.toggle('on', g.dataset.s === p.s)); const t = $('.cb-ms .nm'); if (!t) return;
