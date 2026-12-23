@@ -249,6 +249,7 @@
       V.t = V.but = 1; V.jeu = 0; root.classList.remove('cb-j'); V.inc = .72; etape(); V.sale = true; if (!p.d3) cv.getContext('2d').clearRect(0, 0, cv.width, cv.height);
       document.title = p.n + ' · Lexique des pierres · The Art of Adornment';
       if (!quiet) history.replaceState(null, '', '#pierre-' + p.s);
+      root.dispatchEvent(new Event('cb:notice'));   /* telephone.js */
     }
     /* ---------- le téléphone : la notice d’abord ; le registre ouvre l’index, tout entier sur un écran ---------- */
     const petit = window.matchMedia('(max-width:760px)');
@@ -303,6 +304,7 @@
     mohs(); run();
     const h0 = location.hash.replace('#pierre-', '');
     open(by[h0] || P[1] || P[0], !by[h0]);
-    window.CB = { open: s => open(by[s]), t: v => { V.jeu = 0; V.t = V.but = v; etape(); V.sale = true; }, ang: a => { V.ang = a; V.vit = 0; V.sale = true; }, tab: t => { tab = t; open(cur, 1); }, q: v => { inp.value = v; run(); }, jouer };
+    window.CB = { P, cur: () => cur, ouvrir: s => open(by[s], 1), open: s => open(by[s]), t: v => { V.jeu = 0; V.t = V.but = v; etape(); V.sale = true; }, ang: a => { V.ang = a; V.vit = 0; V.sale = true; }, tab: t => { tab = t; open(cur, 1); }, q: v => { inp.value = v; run(); }, jouer };
+    root.dispatchEvent(new Event('cb:pret'));
   });
 })();
