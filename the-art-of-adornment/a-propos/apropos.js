@@ -17,11 +17,25 @@
     it: ["La rivista", "Enciclopedia", "Lessico delle pietre", "Ritratto d’uomo, intaglio su ametista. Roma, 50-40 a.C. circa. The Metropolitan Museum of Art, New York. Pubblico dominio.", "Caratteri: Libre Caslon Display, EB Garamond, Outfit.", "Ritratto di Laura-Rachel Dubos di Fiorini"],
     zh: ["关于本刊", "百科", "宝石词汇", "男子肖像，紫水晶凹雕。罗马，约公元前50–40年。纽约大都会艺术博物馆。公有领域。", "字体：Libre Caslon Display、EB Garamond、Outfit。", "Laura-Rachel Dubos di Fiorini 肖像"]
   };
+  /* Contact, registre d'une revue et non d'une offre de services (sa demande du 23 décembre 2026 : « trop CV… plus axé pro média… on dirait que je me vends »).
+     Deux formes à l'essai tant qu'elle n'a pas choisi : ?ct=1 une phrase, ?ct=2 l'ours (rédaction, presse et médias). Sans ?ct, la page en ligne. Textes proposés par Claude, à valider par elle. */
+  var CT = {
+    fr: { ph: "Pour écrire à la rédaction : réactions aux essais, précisions, demandes de presse et d’interview.", ou: [["Rédaction", "Réagir à un essai, signaler une erreur, suggérer une source."], ["Presse et médias", "Interviews, éclairages, citations et reproductions."]] },
+    en: { ph: "To write to the editor: responses to essays, corrections, press and interview requests.", ou: [["Editorial", "Respond to an essay, report an error, suggest a source."], ["Press and media", "Interviews, expert comment, quotations and reproductions."]] },
+    it: { ph: "Per scrivere alla redazione: reazioni ai saggi, precisazioni, richieste di stampa e di intervista.", ou: [["Redazione", "Rispondere a un saggio, segnalare un errore, suggerire una fonte."], ["Stampa e media", "Interviste, approfondimenti, citazioni e riproduzioni."]] },
+    zh: { ph: "致信编辑部：对文章的回应与更正，以及媒体与采访邀约。", ou: [["编辑部", "回应文章、指出错误、提供资料来源。"], ["媒体", "采访、专业解读、引用与转载。"]] }
+  };
+  var ESSAI = (/[?&]ct=([12])/.exec(location.search) || [0, ''])[1];
   var MEL = ['laurarachel.dubos', 'gmail.com'], LI = 'https://www.linkedin.com/in/difiorini', PF = 'https://difiorini.com/', H = document.documentElement, M = document.querySelector('main'), F = document.querySelector('footer.f'), l = '';
   var CALME = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches, vu = null;
   try { l = localStorage.getItem('taoa-lang') || ''; } catch (e) {}
   if (!TX[l]) { l = (navigator.language || 'en').slice(0, 2).toLowerCase(); if (!TX[l]) l = 'en'; }
   function grand(s, id, h) { var n = 0; return '<' + h + ' class="g" id="' + id + '" aria-label="' + s + '">' + Array.from(s.toLocaleUpperCase()).map(function (c) { return c === ' ' ? '<i class="sp"></i>' : '<i style="--i:' + (n++) + '">' + c + '</i>'; }).join('') + '</' + h + '>'; }
+  function contact(a, u) {
+    var c = CT[l] || CT.en, li = '<p class="li"><a href="' + LI + '" target="_blank" rel="noopener">' + u[7] + '</a></p>';
+    if (ESSAI === '1') return '<div><p class="ph">' + c.ph + '</p>' + li + '</div>';
+    return '<div><div class="ou">' + c.ou.map(function (e) { return '<div><p class="et"><a href="mailto:' + a + '?subject=' + encodeURIComponent(e[0] + ' · The Art of Adornment') + '">' + e[0] + '</a></p><p>' + e[1] + '</p></div>'; }).join('') + '</div>' + li + '</div>';
+  }
   function page() {
     var t = TX[l], u = t.ui, x = FX[l], a = MEL.join('@');
     H.lang = l === 'zh' ? 'zh-Hans' : l; document.title = u[0] + ' · The Art of Adornment';
@@ -31,11 +45,11 @@
       '<div class="q"><p class="n"><span>Laura-Rachel</span> <span>Dubos di Fiorini</span></p><p class="in">' + t.intro + '</p><p class="rv">' + u[5] + '</p></div></section>' +
       '<section class="s">' + t.suite.map(function (s) { return '<div><h3>' + s[0] + '</h3><div>' + s[1].map(function (p) { return '<p>' + p + '</p>'; }).join('') + '</div></div>'; }).join('') + '</section>' +
       '<section class="c">' + grand(u[1], 'contact', 'h2') + '<img class="sc" src="../une/v-intaille.webp" width="571" height="790" alt="">' +
-      '<div class="cq"><a class="m" href="mailto:' + a + '">' + MEL[0] + '<wbr>@' + MEL[1] + '</a><div><p>' + t.dispo + '</p><p>' + t.paris + '</p>' +
-      '<p class="li"><a href="' + LI + '" target="_blank" rel="noopener">' + u[7] + '</a><a href="' + PF + '" target="_blank" rel="noopener">' + u[8] + '</a></p></div></div></section>';
+      '<div class="cq"><a class="m" href="mailto:' + a + '">' + MEL[0] + '<wbr>@' + MEL[1] + '</a>' + (ESSAI ? contact(a, u) : '<div><p>' + t.dispo + '</p><p>' + t.paris + '</p>' +
+      '<p class="li"><a href="' + LI + '" target="_blank" rel="noopener">' + u[7] + '</a><a href="' + PF + '" target="_blank" rel="noopener">' + u[8] + '</a></p></div>') + '</div></section>';
     F.innerHTML = '<a class="wm" href="../" aria-label="The Art of Adornment">The Art <i>of</i> Adornment</a>' +
       '<p class="li"><a href="../">' + x[0] + '</a><a href="../lexique/#encyclopedie">' + x[1] + '</a><a href="../lexique/pierres/">' + x[2] + '</a></p>' +
-      '<div class="fc"><p>' + x[3] + '</p><p>' + x[4] + '</p><p>© The Art of Adornment</p></div>';
+      '<div class="fc"><p>' + x[3] + '</p><p>' + x[4] + '</p><p>© The Art of Adornment' + (ESSAI ? { fr: ', Paris', en: ', Paris', it: ', Parigi', zh: '，巴黎' }[l] : '') + '</p></div>';
     document.querySelectorAll('.lg button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.l === l ? 'true' : 'false'); });
     ajuste(); leve();
   }
