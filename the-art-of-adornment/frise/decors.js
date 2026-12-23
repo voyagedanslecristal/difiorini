@@ -50,6 +50,9 @@
     /* une scène de nuit (nuit : 1 sur sa toile) : les textes posés sur le paysage passent à l'encre claire */
     'html .zst.zdc6 .zk b,html .zst.zdc6 .zk p,html .zst.zdc6 .zk small{transition:color .7s,text-shadow .7s}' +
     'html .zst.zdc6.znuit .zk b,html .zst.zdc6.znuit .zk p,html .zst.zdc6.znuit .zk small{color:#F8F1E3!important;text-shadow:0 0 3px rgba(28,20,18,.6),0 0 14px rgba(28,20,18,.75),0 0 36px rgba(28,20,18,.55)!important}' +
+    /* la nuit tout à fait tombée (grand.js) : le cartel de verre d'un ordinateur prend l'encre du ciel, et ses mots deviennent clairs ; celui du téléphone reste de papier */
+    '@media(min-width:761px){html .zst.zdc6 .zca,html .zst.zdc6 .zca .zp,html .zst.zdc6 .zca .zc2,html .zst.zdc6 .zca .zr{transition:opacity .45s ease,color .6s ease,background-color .6s ease,border-color .6s ease}' +
+    'html .zst.zdc6.znoir .zca{background:rgba(22,30,60,.42)!important;border-color:rgba(248,226,190,.34)!important}html .zst.zdc6.znoir .zca .zp{color:#F8F1E3!important}html .zst.zdc6.znoir .zca .zc2,html .zst.zdc6.znoir .zca .zy{color:rgba(248,241,227,.8)!important}html .zst.zdc6.znoir .zca .zr{color:#EBC48E!important}}' +
     '.zdec6 div{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;visibility:hidden}' +
     /* l'ombre de contact : la pièce pèse sur le sol */
     '.zdec6 i.o{position:absolute;height:8%;background:radial-gradient(closest-side,rgba(58,46,34,.3),rgba(58,46,34,.12) 55%,rgba(58,46,34,0))}' +
@@ -171,7 +174,7 @@
       FP[j] = (a + b) / 2; FP[j + 1] = hy + (q[2] - d[2]) * d[1]; FP[j + 2] = (a + b < W ? -1 : 1) * (b - a) / 2; FP[j + 3] = -k;
     });
   }
-  var NUIT = false;
+  var NUIT = false, NOIR = false;
   var FP = new Float32Array(16), FN = 0;                     // les pieds des pièces plantées à cet instant (frame les relève) : le sol se peint avec eux
   /* Le grand ciel vit : il se redessine à chaque image. Sur un ordinateur trop lent, on allège le dessin d'un cran, puis d'un autre ; et si cela ne
      change rien (un téléphone en économie d'énergie n'affiche que trente images par seconde), on rend toute la finesse et on n'y touche plus */
@@ -197,6 +200,7 @@
     var key = [w, h, cm[0], cm[1], z.toFixed(4), i, T.toFixed(4), A.f && TX[A.f] ? TX[A.f]._ok : 0, B.f && TX[B.f] ? TX[B.f]._ok : 0, TG._ok, FN].concat(FN ? Array.prototype.map.call(FP, function (v) { return v.toFixed(3); }) : []).join();
     if (key === last && !dirty) return; last = key; dirty = 0;
     var nu = GL ? GL[11] > .5 : ((A.nuit ? 1 - T : 0) + (B.nuit ? T : 0)) * (1 - M) > .45; if (nu !== NUIT) { NUIT = nu; S.classList.toggle('znuit', nu); }
+    var no = !!GL && GL[11] > .84; if (no !== NOIR) { NOIR = no; S.classList.toggle('znoir', no); }
     window.ZPAY.br = [0, 1, 2].map(function (q) { return Math.round(GL ? GL[4][q] : A.brume[q] + (B.brume[q] - A.brume[q]) * T); }).join();   // temps.js : la brume des seuils, au sol, est celle du paysage
     gl.viewport(0, 0, w, h); gl.useProgram(prg);
     var gp = null; if (gr) { gp = new Float32Array(16); for (var gi = 0; gi < 16; gi++) gp[gi] = FP[gi] * (gi % 4 === 3 ? 1 : D); }
