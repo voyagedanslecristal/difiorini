@@ -211,6 +211,30 @@
     I: [['p7', 'Tronc du conifère', '#C8BA9F'], ['p2', 'Sol de la forêt', '#A9AF9F'], ['p3', 'Sable', SAB], ['p1', 'Argile', ARG], ['p5', 'Craie', CAL]],
     J: [['pw', 'Eau de mer', MER], ['p3d', 'Vase', '#9EA39E'], ['p3', 'Sable', SAB], ['p1', 'Argile', ARG], ['p1b', 'Schiste bitumineux', '#8B8F8E']]
   };
+  /* les cristaux dessinés à l'encre : la forme réelle de chaque espèce, en faces [ombre 0 à 3, points] */
+  var HAB = { 'diamant': 'octa', 'spinelle': 'octa', 'peridot': 'ortho', 'rubis': 'baril', 'saphir': 'baril', 'grenat': 'dodeca', 'escarboucle': 'dodeca', 'demantoide': 'dodeca', 'tanzanite': 'ortho', 'emeraude': 'prisme', 'aigue-marine': 'prisme', 'cristal-de-roche': 'pointe', 'citrine': 'pointe', 'amethyste': 'pointe', 'tourmaline': 'tri', 'topaze': 'ortho', 'alexandrite': 'ortho', 'pierre-de-lune': 'ortho', 'zircon': 'tetra' };
+  var NHAB = { octa: 'octaèdre', baril: 'tonnelet hexagonal', dodeca: 'dodécaèdre rhomboïdal', prisme: 'prisme hexagonal', pointe: 'prisme et pyramide', tri: 'prisme strié', ortho: 'prisme orthorhombique', tetra: 'prisme quadratique', galet: 'masse compacte' };
+  function forme(h) {
+    var dn = function (p, dy) { return [p[0], p[1] + dy]; }, f = [], st = '';
+    if (h === 'octa') { var T = [0, -1], B = [0, 1], L = [-.84, -.04], Rr = [.84, .1], Fv = [-.14, .22]; f = [[0, [T, L, Fv]], [1, [T, Fv, Rr]], [2, [B, L, Fv]], [3, [B, Fv, Rr]]]; }
+    else if (h === 'dodeca') { var v = [0, 1, 2, 3, 4, 5].map(function (i) { var a = i * Math.PI / 3 - Math.PI / 2; return [.9 * Math.cos(a), .9 * Math.sin(a)]; }), C = [-.04, .06]; f = [[0, [v[5], v[0], v[1], C]], [3, [v[1], v[2], v[3], C]], [1, [v[3], v[4], v[5], C]]]; }
+    else if (h === 'baril') { var ws = [[-1, .24], [-.36, .52], [.36, .52], [1, .24]], cs = [-1, -.42, .5, 1], sh = [[1, 0, 2], [1, 0, 3], [2, 1, 3]]; for (var r = 0; r < 3; r++) for (var c = 0; c < 3; c++) f.push([sh[r][c], [[cs[c] * ws[r][1], ws[r][0]], [cs[c + 1] * ws[r][1], ws[r][0]], [cs[c + 1] * ws[r + 1][1], ws[r + 1][0]], [cs[c] * ws[r + 1][1], ws[r + 1][0]]]]); }
+    else if (h === 'tetra') { var P = [0, -1], l = [-.5, -.46], m = [-.06, -.3], rr = [.5, -.46], Bp = [0, 1], d = .84; f = [[0, [P, l, m]], [2, [P, m, rr]], [1, [l, m, dn(m, d), dn(l, d)]], [3, [m, rr, dn(rr, d), dn(m, d)]], [2, [dn(l, d), dn(m, d), Bp]], [3, [dn(m, d), dn(rr, d), Bp]]]; }
+    else if (h === 'ortho') { var a = [-.5, -.7], ff = [-.3, -.56], e = [.26, -.56], dd = [.5, -.7], r1 = [-.36, -.98], r2 = [.2, -.98], q = 1.42; f = [[0, [r1, r2, e, ff]], [1, [r1, a, ff]], [2, [r2, dd, e]], [2, [a, ff, dn(ff, q), dn(a, q)]], [1, [ff, e, dn(e, q), dn(ff, q)]], [3, [e, dd, dn(dd, q), dn(e, q)]]]; }
+    else if (h === 'pointe' || h === 'tri') { var w = h === 'tri' ? .34 : .5, ap = [0, h === 'tri' ? -.98 : -1], y0 = h === 'tri' ? -.74 : -.42, a2 = [-w, y0], f2 = [-w * .56, y0 + .13], e2 = [w * .46, y0 + .13], d2 = [w, y0], q2 = (h === 'tri' ? .92 : .86) - y0 - .13; f = [[1, [ap, a2, f2]], [0, [ap, f2, e2]], [2, [ap, e2, d2]], [2, [a2, f2, dn(f2, q2), dn(a2, q2 - .1)]], [1, [f2, e2, dn(e2, q2), dn(f2, q2)]], [3, [e2, d2, dn(d2, q2 - .1), dn(e2, q2)]]];
+      if (h === 'tri') [-.12, .02, .1].forEach(function (x) { st += 'M' + x + ' ' + (y0 + .2) + 'V' + (y0 + .1 + q2); }); }
+    else if (h === 'prisme') { var a3 = [-.5, -.78], b3 = [-.22, -.92], c3 = [.28, -.92], d3 = [.5, -.78], e3 = [.22, -.64], f3 = [-.28, -.64], q3 = 1.5; f = [[0, [a3, b3, c3, d3, e3, f3]], [2, [a3, f3, dn(f3, q3), dn(a3, q3)]], [1, [f3, e3, dn(e3, q3), dn(f3, q3)]], [3, [e3, d3, dn(d3, q3), dn(e3, q3)]]]; }
+    else return null;
+    return { f: f, st: st };
+  }
+  /* les repères : noms fléchés [x, y, texte, de, à, côté] et horizons de profondeur [y, texte, de, à], suivis par la caméra */
+  var NOT = {
+    A: [[150, 158, 'Moho : limite croûte–manteau', -1, 2.1], [290, 246, 'Domaine de stabilité du diamant', 1.2, 2.1], [300, 170, 'Cheminée de kimberlite', 2.5, 4], [420, 44, 'Diamants libérés par l’érosion', 3.5, 4]],
+    B: [[84, 168, 'Compression', 1.1, 2.1], [280, 118, 'Charnière du pli', 1.7, 3.1], [368, 192, 'Cristaux dans la roche transformée', 2.4, 3.1], [470, 56, 'Alluvions', 3.4, 4, 1]],
+    C: [[330, 276, 'Intrusion granitique : source de chaleur', .5, 1.1], [286, 216, 'Fracture', 1.2, 2], [230, 187, 'Fluides hydrothermaux', 1.6, 2.6, 1], [300, 150, 'Filon minéralisé', 2.3, 4]],
+    D: [[330, 270, 'Magma granitique', .5, 1.6], [330, 270, 'Granite', 1.8, 4]]
+  };
+  var HOR = { A: [[52, '0 km', -1, 4], [92, '10 km', -1, 4], [158, '35 km', -1, 4], [246, '170 km', -1, 4]], B: [[168, '25 km', 1.6, 3.1]], C: [[52, '0 km', -1, 3], [162, '4 km', -1, 3], [270, '8 km', -1, 3]], D: [[52, '0 km', -1, 3], [276, '10 km', -1, 3]] };
   /* la vraie pierre brute, rendue en volume une fois par pierre et par angle */
   var M3 = null, VUES = {};
   function vues(nom) {
@@ -227,7 +251,7 @@
       h('p1', 6, 6, '<path d="M-1 7L7 -1" ' + st + '/>') + h('p1b', 10, 10, '<path d="M-1 11L11 -1" ' + st + '/>') + h('p2', 7, 7, '<path d="M-1 -1L8 8" ' + st + '/>') +
       h('p3', 14, 14, '<g ' + pt + '><circle cx="2" cy="3" r=".55"/><circle cx="9" cy="1.5" r=".5"/><circle cx="6" cy="8" r=".55"/><circle cx="12" cy="10.5" r=".5"/><circle cx="2.5" cy="12" r=".5"/></g>') +
       h('p3d', 9, 9, '<g ' + pt + '><circle cx="1.5" cy="2" r=".6"/><circle cx="6" cy="1" r=".5"/><circle cx="4" cy="5.5" r=".6"/><circle cx="8" cy="7" r=".5"/><circle cx="1.5" cy="7.5" r=".5"/></g>') +
-      h('p4', 5, 5, '<path d="M-1 6L6 -1M-1 -1L6 6" ' + st + '/>') +
+      h('ph', 1.6, 1.6, '<path d="M-1 2.6L2.6 -1" fill="none" stroke="#26221E" stroke-width=".22" stroke-opacity=".6"/>') + h('p4', 5, 5, '<path d="M-1 6L6 -1M-1 -1L6 6" ' + st + '/>') +
       h('p5', 22, 9, '<path d="M0 .5H22M0 5H22" ' + st + '/><path d="M6 .5V5M17 5V9.5" ' + st + ' opacity=".55"/>') +
       h('p6', 16, 16, '<path d="M2 3l3 1M10 2l-1 3M13 9l2-2M5 10l2 2M9 13h3M1 14l1-3M7 6l2 1" ' + st + '/>') +
       h('p7', 5, 40, '<path d="M1.5 0V40M4 6V30" ' + st + '/>') +
@@ -245,12 +269,17 @@
     box.querySelector('.fo-n').textContent = nom;
     box.querySelector('.fo-v').appendChild(svg); motifs(); var uid = 'fo-g' + (++UID);
     el('defs', {}, svg).innerHTML = '<radialGradient id="' + uid + '"><stop offset="0" style="stop-color:var(--fo-c);stop-opacity:.42"/><stop offset="1" style="stop-color:var(--fo-c);stop-opacity:0"/></radialGradient>';
-    var im = vues(box.dataset.n), nc = 0, tn = {}, lg = box.querySelector('.fo-lg ul'), zo = box.querySelector('.fo-z');
+    var im = null, nc = 0, hab = HAB[s], fm = forme(hab), tn = {}, lg = box.querySelector('.fo-lg ul'), zo = box.querySelector('.fo-z');
     (LEG[rc[0]] || []).forEach(function (l) { tn[l[0]] = l[2]; var li = document.createElement('li'); li.innerHTML = '<svg viewBox="0 0 30 16" aria-hidden="true"><rect width="30" height="16" fill="' + l[2] + '"/><rect width="30" height="16" fill="url(#fo-' + l[0] + ')"/><rect x=".25" y=".25" width="29.5" height="15.5" fill="none" stroke="#26221E" stroke-width=".5"/></svg>'; li.appendChild(document.createTextNode(l[1])); lg.appendChild(li); });
-    if (nom) { var lp = document.createElement('li'); lp.innerHTML = '<i></i>'; lp.appendChild(document.createTextNode(nom)); lg.appendChild(lp); }
+    if (nom) { var lp = document.createElement('li'); lp.innerHTML = '<i></i>'; lp.appendChild(document.createTextNode(nom + (hab ? ' · ' + NHAB[hab] : ''))); lg.appendChild(lp); }
+    var fv = box.querySelector('.fo-v'), reps = (NOT[rc[0]] || []).map(function (n) { var b = document.createElement('span'); b.className = 'fo-nt' + (n[5] ? ' g' : ''); b.textContent = n[2]; fv.appendChild(b); return { n: b, x: n[0], y: n[1], a: n[3], b: n[4] }; })
+      .concat((HOR[rc[0]] || []).map(function (n) { var b = document.createElement('span'); b.className = 'fo-ax'; b.textContent = n[1]; fv.appendChild(b); return { n: b, x: null, y: n[0], a: n[2], b: n[3] }; }));
     E.forEach(function (e) {
       if (e.c === 'bd' && LAV[e.pat]) { e.n2 = el('path', { 'class': 'lv' }, svg); e.n2.style.fill = e.n2.style.stroke = tn[e.pat] || LAV[e.pat]; if (e.d) e.n2.setAttribute('d', e.d); }
       if (e.k === 'c' && im) { e.n = el('g', { 'class': 'cr c3' }, svg); var q = e.r * 1.55; el('ellipse', { cx: 0, cy: q * .62, rx: q * .62, ry: q * .16 }, e.n); el('image', { href: im[nc++ % im.length], x: -q, y: -q, width: 2 * q, height: 2 * q }, e.n); e.rot = (e.rot % 50) - 25; }
+      else if (e.k === 'c' && fm) { e.n = el('g', { 'class': 'cr cd' }, svg); var rq = e.r * 1.25, P2 = function (p) { return (p[0] * rq).toFixed(2) + ' ' + (p[1] * rq).toFixed(2); };
+        fm.f.forEach(function (fa) { var dq = 'M' + fa[1].map(P2).join('L') + 'Z'; el('path', { d: dq, 'class': 'f' + fa[0] }, e.n); if (fa[0] === 3) el('path', { d: dq, 'class': 'fh' }, e.n).style.fill = 'url(#fo-ph)'; });
+        if (fm.st) el('path', { d: fm.st, 'class': 'fs', transform: 'scale(' + rq + ')' }, e.n); e.rot = hab === 'octa' || hab === 'dodeca' ? (e.rot % 30) - 15 : (e.rot % 60) - 30; }
       else if (e.k === 'c') { e.n = el('g', { 'class': 'cr' }, svg); var r = e.r; el('path', { d: 'M0 ' + (-r) + 'L' + .55 * r + ' ' + (-.45 * r) + 'V' + .45 * r + 'L0 ' + r + 'L' + (-.55 * r) + ' ' + .45 * r + 'V' + (-.45 * r) + 'Z' }, e.n); el('path', { d: 'M0 ' + (-r) + 'L' + .55 * r + ' ' + (-.45 * r) + 'V' + .45 * r + 'L0 ' + r + 'L' + .2 * r + ' ' + .45 * r + 'V' + (-.45 * r) + 'Z', 'class': 'om' }, e.n); el('path', { d: 'M0 ' + (-r) + 'L' + (-.55 * r) + ' ' + (-.45 * r) + 'V' + .45 * r + 'L0 ' + r + 'L' + (-.2 * r) + ' ' + .45 * r + 'V' + (-.45 * r) + 'Z', 'class': 'lu' }, e.n); el('path', { d: 'M0 ' + (-r) + 'L' + (-.2 * r) + ' ' + (-.45 * r) + 'V' + .45 * r + 'L0 ' + r + 'M0 ' + (-r) + 'L' + .2 * r + ' ' + (-.45 * r) + 'V' + .45 * r + 'L0 ' + r + 'M' + (-.55 * r) + ' ' + (-.45 * r) + 'H' + .55 * r + 'M' + (-.55 * r) + ' ' + .45 * r + 'H' + .55 * r, 'class': 'ar' }, e.n); }
       else if (e.t) { e.n = el('text', { x: e.t[0], y: e.t[1], 'class': e.c, 'text-anchor': e.t[3] === 'm' ? 'middle' : e.t[3] === 'e' ? 'end' : 'start' }, svg); e.n.textContent = e.t[2]; }
       else if (e.r) e.n = el('circle', { cx: e.r[0], cy: e.r[1], r: e.r[2], 'class': e.c }, svg);
@@ -280,6 +309,8 @@
       /* la caméra */
       var c0 = cam[k - 1] || [280, 150, 1], c1 = cam[k], w = ease((t - k) / .42), cx = c0[0] + (c1[0] - c0[0]) * w, cy = c0[1] + (c1[1] - c0[1]) * w, z = 1 + (c0[2] + (c1[2] - c0[2]) * w - 1) * .62, vw = W / z, vh = H / z;
       var zt = '× ' + fr(z, 1); if (zo.textContent !== zt) zo.textContent = zt;
+      var vx = Math.max(0, Math.min(W - vw, cx - vw / 2)), vy = Math.max(0, Math.min(H - vh, cy - vh / 2));
+      reps.forEach(function (q) { var sx = q.x == null ? 0 : (q.x - vx) / vw, sy = (q.y - vy) / vh, ok = t >= q.a && t < q.b && sy > .05 && sy < .95 && (q.x == null || (sx > .04 && sx < .96)); q.n.style.opacity = ok ? 1 : 0; if (ok) { q.n.style.left = (sx * 100).toFixed(2) + '%'; q.n.style.top = (sy * 100).toFixed(2) + '%'; } });
       svg.setAttribute('viewBox', Math.max(0, Math.min(W - vw, cx - vw / 2)).toFixed(1) + ' ' + Math.max(0, Math.min(H - vh, cy - vh / 2)).toFixed(1) + ' ' + vw.toFixed(1) + ' ' + vh.toFixed(1));
     }
     function rendu(t) {
