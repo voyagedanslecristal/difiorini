@@ -212,7 +212,7 @@
   var tq = 0; function dem() { if (!tq) tq = requestAnimationFrame(lire); }
   function lire() {
     tq = 0; if (!cur || !cur.t || !document.contains(cur.t)) return; var H = innerHeight, c = cur.t.getBoundingClientRect(), l = cl((H * .55 - c.top) / Math.max(1, c.height - H * .1)), y = scrollY, u = UI[lang], n = Math.ceil(cur.m * (1 - l));
-    if (nuit) { var fin = cur.s ? cur.s.getBoundingClientRect().top : 1e6; root.style.setProperty('--lc-fin', Math.round(fin + y) + 'px'); root.classList.toggle('lc-nuit', fin > nav.offsetHeight + 40 && !hors()); voile(y, H); }   /* le soir s'arrête où l'article finit */
+    if (nuit) { root.classList.toggle('lc-nuit', !hors()); voile(y, H); }   /* la suite et le pied de page restent dans la nuit (demande du 23 décembre) ; les rubriques, jamais */
     root.style.setProperty('--lc-l', l.toFixed(4)); root.classList.toggle('lc-lit', c.top < H * .5 && c.bottom > H * .62); teinte(cl(y / Math.max(1, root.scrollHeight - H)));
 
     root.classList.toggle('lc-bas', y >= H * .7);   /* le menu reste en haut ; la barre de lecture vient dessous */
