@@ -231,7 +231,7 @@
     /* les deux boutons, aux deux bouts de la dernière ligne ; entre eux, l'invitation puis le nom de l'œuvre survolée */
     '.dhpb{position:absolute;left:56px;right:56px;bottom:11px;margin:0;display:block;min-height:0;pointer-events:none}' +
     'html.nx .dhpb .zpil{justify-content:space-between;width:100%}html.nx .dhpb .zpil>*{pointer-events:auto}' +
-    'html.nx .dhn{bottom:16px}' +
+    'html.nx .dhn{bottom:12px;padding:4px 3px;overflow:hidden;text-overflow:ellipsis}' +
     'html.nx .dht{padding:19px 56px 17px;align-items:center}' +
     'html.nx .dhT{font-size:clamp(28px,3.05vw,50px);letter-spacing:.035em}' +
     /* la plaque : un verre clair et épais, aux angles à peine arrondis ; une seule arête de lumière en haut, son épaisseur au bas */
@@ -291,7 +291,7 @@
     /* un écran bas (portable) : les bandeaux se serrent, la scène garde la place */
     '@media (max-height:800px) and (min-width:761px){' +
     'html.nx .dht{padding:13px 44px 11px}html.nx .dhT{font-size:clamp(26px,2.7vw,36px)}' +
-    '.dhpb{bottom:7px}html.nx .dhn{bottom:11px}' +
+    '.dhpb{bottom:7px}html.nx .dhn{bottom:7px}' +
     'html.dh.nx[data-dh="7"] .dhb{padding:14px 44px 38px}html.dh.nx .hbk{height:104px}' +
     'html.nx[data-dh="8"] .dhb{padding:12px 44px 38px}' +
     '.dhf{--ty:62px;--lz:118px;margin-top:5px}.dhfy{font-size:21px}html.nx[data-dh="9"] .dhb{padding:0 0 38px}' +
@@ -304,6 +304,8 @@
     'html.dh.nx .hbk{height:auto;border-radius:16px}html.dh.nx[data-dh="7"] .dhb{padding:8px 10px 12px}' +
     /* la rangée glisse sous le doigt et se coupe à sa propre boîte : douze points de plus en bas, repris par la marge, pour que l'ombre des œuvres y tienne entière */
     'html.dh.nx .hbk .hbw:not(.lg){box-sizing:border-box;height:66px;min-height:66px;padding-bottom:12px;margin-bottom:-12px}' +
+    /* le cadre finit douze points sous la dalle : une ombre plus courte, qui s'éteint avant ce bord au lieu d'y être coupée */
+    'html.dh.nx.vr1[data-dh="8"] .hbk{box-shadow:0 1px 0 rgba(96,72,38,.32),0 6px 9px -7px rgba(70,50,24,.5)}' +
     'html.nx[data-dh="8"] .dhb{padding:10px 12px 12px}' +
     'html.nx[data-dh="8"] .dhy{display:none}' +
     'html.nx[data-dh="9"] .dht{padding:10px 14px 7px}' +
@@ -514,7 +516,26 @@
   function dehorsNom(b, y, t) {
     if (!b) { NB.classList.remove('on'); return; }
     NB.innerHTML = ''; var a = el('b', ''); a.textContent = y; NB.appendChild(a); NB.appendChild(document.createTextNode(t || ''));
-    var r = b.getBoundingClientRect(), rb = BB.getBoundingClientRect(), hw = NB.offsetWidth / 2 + 14, x = r.left + r.width / 2 - rb.left; NB.style.left = Math.round(Math.max(hw, Math.min(rb.width - hw, x))) + 'px'; NB.classList.add('on');
+    var l = libre(); NB.style.maxWidth = Math.floor(l[1] - l[0]) + 'px';
+    var r = b.getBoundingClientRect(), rb = BB.getBoundingClientRect(), hw = NB.offsetWidth / 2, x = r.left + r.width / 2 - rb.left; NB.style.left = Math.round(Math.max(l[0] + hw, Math.min(l[1] - hw, x))) + 'px'; NB.classList.add('on');
+  }
+  /* la ligne sous la plaque a ses deux boutons aux deux bouts : ce qui s'y écrit reste entre eux. La place libre, en pixels depuis le bord du bandeau */
+  function libre() {
+    var b = BB.getBoundingClientRect(), g = 14, d = b.width - 14;
+    if (PB) [].forEach.call(PB.querySelectorAll('.zpil>*'), function (e) {
+      var r = e.getBoundingClientRect(); if (!r.width) return;
+      if (r.left + r.right < b.left + b.right) g = Math.max(g, r.right - b.left + 20); else d = Math.min(d, r.left - b.left - 20);
+    });
+    return [g, d];
+  }
+  /* l'invitation de départ : la phrase la plus complète qui tienne entre les deux boutons */
+  var IVk = '';
+  function invite() {
+    if (innerWidth <= 760 || !NB._h || NB.textContent !== NB._h) return;
+    var k = innerWidth + '|' + de.lang + '|' + (document.fonts ? document.fonts.status : ''); if (k === IVk) return; IVk = k;
+    var l = libre(), m = BB.clientWidth / 2, w = 2 * Math.min(m - l[0], l[1] - m), c = [NB._f || (NB._f = NB._h)], i;
+    if (/^Un clic sur le paysage/.test(c[0])) c.push('Un clic sur le paysage, et la molette vous fait voyager.', 'Un clic, et la molette fait voyager.');
+    for (i = 0; i < c.length; i++) { NB._h = NB.textContent = c[i]; if (NB.offsetWidth <= w) break; }
   }
   /* 2 : le titre, préparé une fois comme les dates gravées (creux sombre, lèvre claire dessous) ; temps.js le couche sur le sol au départ */
   function grave(t) {
@@ -723,7 +744,7 @@
     if (ke !== ek) { ek = ke; EB.forEach(function (b, q) { b.classList.toggle('on', q === ke); }); montre(); if (DH) dehorsEp(); }
     if (c !== cur) { cur = c; IB.forEach(function (b, q) { b.classList.toggle('cur', q === c); }); if (DH && innerWidth <= 760) centre(); }
     if (FS) fil();
-    if (DH) { dehorsDate(); if (NB._i && NB._h && NB.textContent === NB._h && NB._i.classList.contains('off')) { NB._h = ''; NB.classList.remove('on'); } if (NX) invTel(); }
+    if (DH) { dehorsDate(); if (NB._i && NB._h && NB.textContent === NB._h && NB._i.classList.contains('off')) { NB._h = ''; NB.classList.remove('on'); } if (NX) { invTel(); invite(); } }
     if (innerWidth !== lastW || (DH && innerHeight !== lastH)) { lastW = innerWidth; lastH = innerHeight; if (DH) dk = ''; else haut(); var n = 0; IB.forEach(function (b) { if (b._k === sh) n++; }); if (sh >= 0) mesure(n); else if (DH) dehors(); }
   }
   var n0 = 0; (function att() { var st = window.__zst(); if (st && st.on && st.s && st.it && st.it.length && st.s.querySelector('button.zsl')) build(); else if (n0++ < 200) setTimeout(att, 100); })();
