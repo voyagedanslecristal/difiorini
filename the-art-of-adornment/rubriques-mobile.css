@@ -6,7 +6,9 @@ html.rm3 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es .im.im img{width:100%!important;heigh
 html.rm3 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es .im.jo img{position:absolute!important;width:var(--iw)!important;height:auto!important;left:var(--ix)!important;top:var(--iy)!important}
 html.rm3 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es h4{margin:0!important;text-wrap:balance!important}
 html.rm3 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .m-su span{display:none!important}
-html.rm3 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .m-su{justify-content:flex-end!important;margin:3px 24px 0!important;padding:0!important}
+html.rm3 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .m-su{justify-content:flex-end!important;margin:16px 24px -18px!important;padding:0!important}
+html.rm3 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .m-su button{display:flex!important;align-items:center!important;gap:11px!important;font:italic 400 20px/1.2 'EB Garamond','Noto Serif SC',serif!important;letter-spacing:.1px!important;color:#26221E!important;padding:10px 0 10px 20px!important;margin:-10px 0!important}
+html.rm3 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .m-su button svg{flex:none!important;color:#B08D4F!important;margin-top:3px!important}
 /* une seule scène, les trois titres toujours lisibles */
 html.rm3 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .ca.ca{display:grid!important;grid-template-columns:100%!important;grid-template-rows:66.7vw auto auto auto!important;overflow:visible!important;padding:0!important;margin-top:-4vw!important}
 html.rm3 .nv.nv.nv.nv.nv.nv .n-rk.n-rk.rm-photo .ca.ca{margin-top:0!important}

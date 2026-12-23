@@ -18,6 +18,8 @@
       im.style.setProperty('--r', (w / h).toFixed(4));
       if (b) { im.style.setProperty('--iw', (1400 / w * 100).toFixed(2) + '%'); im.style.setProperty('--ix', (-b[0] / w * 100).toFixed(2) + '%'); im.style.setProperty('--iy', (-b[1] / h * 100).toFixed(2) + '%'); }
     });
+    /* le lien vers la rubrique : italique et longue flèche fine, au bas de la feuille à droite (Laura-Rachel, 23 décembre) */
+    var tt = rk.querySelector('.m-su [data-tout]'); if (tt) { tt.textContent = tt.textContent.replace(/\s*→\s*$/, ''); tt.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 38 10" width="38" height="10" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M.5 5H37M32.6 1.2C33.6 3.2 35 4.4 37 5c-2 .6-3.4 1.8-4.4 3.8"/></svg>'); }
     rk.classList.toggle('rm-photo', !!rk.querySelector('.es .im:not(.jo)')); /* un tableau en pleine largeur donne la hauteur de la scène */
     {
       /* le rythme (Laura-Rachel, 23 décembre : « les images doivent changer plus vite ») : la première œuvre cède la place presque aussitôt, puis une toutes les 1,2 s ;
