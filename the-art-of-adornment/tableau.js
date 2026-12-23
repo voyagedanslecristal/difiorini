@@ -36,12 +36,15 @@
   var CQ = EC > 6;
   var VS = '#version 300 es\nin vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
   var FS = '#version 300 es\nprecision highp float;precision highp int;out vec4 o;\n' +
-    'uniform sampler2D tP,tD,tE,tF,tA,tB,tG,tH,tM,tS;uniform vec4 uRs;uniform vec3 uM,uCt;uniform vec4 uMr;uniform vec2 uMe;uniform float uDs,uTs,uTt,uCq,uTz,uOu,uBa;uniform sampler2D tT;uniform vec2 uV,uC,uA;uniform float uS,uB,uF,uK,uTa,uTb,uE,uG,uLib;uniform vec4 uRa,uRb;\n' +
+    'uniform sampler2D tP,tD,tE,tF,tA,tB,tG,tH,tM,tS;uniform vec4 uRs;uniform vec3 uM,uCt;uniform vec4 uMr;uniform vec2 uMe;uniform float uMp,uDs,uTs,uTt,uCq,uTz,uOu,uBa;uniform sampler2D tT;uniform vec2 uV,uC,uA;uniform float uS,uB,uF,uK,uTa,uTb,uE,uG,uLib;uniform vec4 uRa,uRb;\n' +
     'const vec2 P=vec2(3159.,3671.);\n' +
     'vec2 pt(vec2 q,float d){float e=d-uF;return uC+(q-uC-uA*e)/(1.+uB*e);}\n' +
     'float pf(vec2 p){return textureLod(tD,clamp(p/P,.001,.999),0.).r;}\n' +
     /* une photographie de détail prend le relais là où elle couvre, avec un bord fondu */
     'vec3 det(vec3 c,sampler2D t,vec2 p,vec4 m,vec2 z,float al){vec2 r=p-m.zw;float k=m.x*m.x+m.y*m.y;vec2 u=vec2(m.x*r.x+m.y*r.y,-m.y*r.x+m.x*r.y)/k/z;vec3 s=texture(t,clamp(u,0.,1.)).rgb;vec2 b=smoothstep(vec2(0.),vec2(.05),u)*smoothstep(vec2(0.),vec2(.05),1.-u);return mix(c,s,b.x*b.y*al);}\n' +
+    /* la découpe d'une étape (devant-<étape>.webp) : en haut, le contour ; dans le cinquième du bas, la distance de ce qui passe devant, lissée et prolongée au-delà du contour */
+    'vec2 md(vec2 p){vec2 u=clamp((p-uMr.xy)/uMr.zw,.001,.999);return uMp>0.?vec2(u.x,min(u.y,.985)*.8):u;}\n' +
+    'float mp5(vec2 p){vec2 u=clamp((p-uMr.xy)/uMr.zw,.01,.99);return textureLod(tM,vec2(u.x,.8+.2*clamp(u.y,.05,.95)),1.).r;}\n' +
     'float ti(sampler2D t,vec2 p,vec4 r){vec2 u=(p-r.xy)/r.zw;float a=texture(t,clamp(u,0.,1.)).a;return (u.x<0.||u.y<0.||u.x>1.||u.y>1.)?0.:a;}\n' +
     'void main(){vec2 f=vec2(gl_FragCoord.x,uV.y-gl_FragCoord.y);vec2 q=uC+(f-uV*.5)*uS;q.y=min(q.y,P.y*1.99-q.y);\n' +
     'float d=1.,s=1./30.,h=0.;for(int i=0;i<31;i++){h=pf(pt(q,d));if(h>=d)break;d-=s;}float lo=d,hi=min(d+s,1.);for(int i=0;i<5;i++){float g=(lo+hi)*.5;if(pf(pt(q,g))>=g)lo=g;else hi=g;}d=max(lo,0.);\n' +
@@ -53,12 +56,15 @@
     'vec3 cr=vec3(.969,.937,.867),cr2=vec3(.969,.937,.867);if(uTa>0.){float dt=.42;float a=ti(tA,pt(q,dt),uRa)*uTa;a*=1.-smoothstep(dt-.02,dt+.03,d);c=mix(c,cr,a);}\n' +
     'if(uTb>0.){float a=ti(tB,pt(q,1.5),uRb)*uTb;c=mix(c,cr2,a);}\n' +
     /* le feuillet : posé à sa distance, il reçoit l'ombre de ce qui passe devant lui et porte la sienne sur la peinture */
-    'if(uTs>0.){vec2 z=pt(q,uDs),u=(z-uRs.xy)/uRs.zw,mp=clamp(p/P,.001,.999);vec3 dm=textureLod(tM,clamp((p-uMr.xy)/uMr.zw,.001,.999),0.).rgb*uM;float da=uMe.x*uS+.002,dv=smoothstep(.5-da,.5+da,max(dm.r,max(dm.g,dm.b)))*(1.-smoothstep(0.,.5,w));vec2 g=max(uRs.xy-z,z-uRs.xy-uRs.zw)/uS;vec2 g2=g,f0=f;float so=max(g.x,g.y-10.);' +
+    'if(uTs>0.){vec2 z=pt(q,uDs),u=(z-uRs.xy)/uRs.zw,mp=clamp(p/P,.001,.999),g=max(uRs.xy-z,z-uRs.xy-uRs.zw)/uS,pm=p;float wm=w,da=uMe.x*uS+.002;' +
+    /* sous une découpe d'étape, ce qui passe devant est peint d'un seul tenant, à sa distance lissée : le relief ne dentelle plus le contour ; l'effet se fond au-delà de la feuille */
+    'if(uMp>0.){for(int i=0;i<6;i++)pm=pt(q,mp5(pm));float lo2=length(max(g,0.))*uS*uMe.x/.036,k=uTs*(1.-smoothstep(4.,58.,lo2));vec3 mm=textureLod(tM,md(pm),0.).rgb*uM;float on=smoothstep(.5-da,.5+da,max(mm.r,max(mm.g,mm.b)));wm=0.;c=mix(c,texture(tP,clamp(mix(p,pm,smoothstep(0.,.8,k))/P,.0005,.9995)).rgb,on*smoothstep(0.,.25,k));}' +
+    'vec3 dm=textureLod(tM,md(pm),0.).rgb*uM;float dv=smoothstep(.5-da,.5+da,max(dm.r,max(dm.g,dm.b)))*(1.-smoothstep(0.,.5,wm));vec2 g2=g,f0=f;float so=max(g.x,g.y-10.);' +
     'float om=(1.-smoothstep(-6.,34.,so))*(uCq>0.?.26:.42);c*=1.-om*uTs*(1.-dv);float dd=max(max(g.x,g.y),0.);vec4 fe=texture(tS,clamp(u,0.,1.));' +
     /* le calque : la peinture au travers, adoucie, éclaircie, et le trait relevé qui se dessine de gauche à droite */
     'if(uCq>0.){vec3 s=textureLod(tP,mp,uCq>1.5?1.6:2.3).rgb;float y=dot(s,vec3(.3,.59,.11));s=mix(vec3(y),s,uCq>1.5?.74:1.02);s=(s-.5)*.7+.5;s=clamp(s*1.42*vec3(1.03,1.,.93),0.,1.);float g=fract(sin(dot(floor(f0/1.5),vec2(12.9898,78.233)))*43758.5453);' +
     'float mi=uCq>1.5?.655:.55;vec3 k=mix(s,vec3(.973,.93,.835),mi+.05*(1.-u.y)+(g-.5)*.035);if(uCq>1.5){float t=texture(tT,mp).r;float ap=smoothstep(0.,.3,uOu*1.5-.2-u.x);float zt=smoothstep(uTz-.04,uTz+.14,u.x+(uBa>0.?max(0.,uBa-u.y)*2.4:0.));k=mix(k,vec3(.17,.115,.075),t*ap*mix(.07,.94,zt)*(1.-w));}float bo=smoothstep(-2.2,-.6,max(g2.x,g2.y));fe=vec4(mix(k,vec3(1.,.985,.94),bo*.55),1.);}' +
-    'float b=clamp(.5-max(g.x,g.y),0.,1.);vec3 ov=textureLod(tM,clamp((p+vec2(-9.,-15.)*uS-uMr.xy)/uMr.zw,.001,.999),uMe.y).rgb*uM;float ob=smoothstep(.12,.85,max(ov.r,max(ov.g,ov.b)));c=mix(c,fe.rgb*(1.-(uCq>0.?.34:.5)*ob),b*uTs*(1.-dv));}\n' +
+    'float b=clamp(.5-max(g.x,g.y),0.,1.);vec3 ov=textureLod(tM,md(pm+vec2(-9.,-15.)*uS),uMe.y).rgb*uM;float ob=smoothstep(.12,.85,max(ov.r,max(ov.g,ov.b)));c=mix(c,fe.rgb*(1.-(uCq>0.?.34:.5)*ob),b*uTs*(1.-dv));}\n' +
     /* la moitié du titre écrite sur la peinture (ec=2) : à l'écran, elle ne bouge pas, mais ce qui passe devant la cache */
     'if(uTt>0.){vec2 u=(f-uRs.xy)/uRs.zw;float a=(u.x<0.||u.y<0.||u.x>1.||u.y>1.)?0.:texture(tS,u).a;c=mix(c,uCt,a*uTt*(1.-smoothstep(.35,.65,dot(textureLod(tM,clamp((p-uMr.xy)/uMr.zw,.001,.999),0.).rgb,uM)*(1.-smoothstep(0.,.5,w)))));}\n' +
     /* encadré sur la page, le tableau garde son bord net ; plein écran, il n'en a plus */
@@ -71,7 +77,7 @@
     PW = t.PW; PH = t.PH; D = 'cabinet/' + t.k + '/'; var o = { T: [], POSE: {}, LOIN: {}, CAL: {}, DEV: {}, ET: [], y0: t.y0 || 0, x0: t.x0 || 0, c: t.c, clair: t.clair, fs: FS.replace('vec2(3159.,3671.)', 'vec2(' + PW + '.,' + PH + '.)').replace('cr=vec3(.969,.937,.867),cr2=vec3(.969,.937,.867)', 'cr=vec3(' + (t.titre || '.969,.937,.867') + '),cr2=vec3(' + (t.titre2 || '.969,.937,.867') + ')') };
     var Q = (window.TB_CALQUES || {})[t.k] || {}; t.T.forEach(function (e) { var k = e[0], c = e[8], f = Q[k]; o.T.push([k, e[1], e[2], e[3], e[4], e[5], '', e[9]]); o.POSE[k] = [e[7][0] < .5 ? 'dm' : 'gm', e[7][0], e[7][1]]; o.LOIN[k] = e[6]; o.CAL[k] = [c[0], c[1], c[2], c[3], c[4], c[5], 0, [c[7] || 48, 48, c[6] || c[2] - 100], 0];
       /* une feuille qui a sa découpe (TB_CALQUES) passe derrière les personnages et les bijoux de l'étape */
-      if (f) { o.CAL[k] = f[0].concat(e[6] * .6, [[1, 0, 0]], 0, [[f[1][1], f[1][2], f[1][0]]], 0); o.DEV[k] = { f: 'devant-' + k, r: f[2], e: [.036 / f[3], 4.1] }; } o.ET.push(k); });
+      if (f) { o.CAL[k] = f[0].concat(e[6] * .6, [[1, 0, 0]], 0, [[f[1][1], f[1][2], f[1][0]]], 0); o.DEV[k] = { f: 'devant-' + k, r: f[2], e: [.036 / f[3], 4.6], p: 1 }; } o.ET.push(k); });
     return o;
   }
 
@@ -98,7 +104,7 @@
     function sh(t, s) { var x = g.createShader(t); g.shaderSource(x, s); g.compileShader(x); if (!g.getShaderParameter(x, g.COMPILE_STATUS)) console.error(g.getShaderInfoLog(x)); return x; }
     var pr = g.createProgram(); g.attachShader(pr, sh(g.VERTEX_SHADER, VS)); g.attachShader(pr, sh(g.FRAGMENT_SHADER, FS)); g.linkProgram(pr); g.useProgram(pr);
     g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW); g.enableVertexAttribArray(0); g.bindAttribLocation(pr, 0, 'a'); g.vertexAttribPointer(g.getAttribLocation(pr, 'a'), 2, g.FLOAT, false, 0, 0);
-    var U = {}; 'tM tS tT uCq uTz uOu uBa uRs uM uMr uMe uDs uTs uTt uCt tP tD tE tF tA tB tG tH uV uC uA uS uB uF uTa uTb uE uG uLib uRa uRb'.split(' ').forEach(function (n) { U[n] = g.getUniformLocation(pr, n); });
+    var U = {}; 'tM tS tT uMp uCq uTz uOu uBa uRs uM uMr uMe uDs uTs uTt uCt tP tD tE tF tA tB tG tH uV uC uA uS uB uF uTa uTb uE uG uLib uRa uRb'.split(' ').forEach(function (n) { U[n] = g.getUniformLocation(pr, n); });
     var tex = {}; 'P D E F A B G H M S T'.split(' ').forEach(function (n, i) { tex[n] = { i: i, t: g.createTexture(), ok: 0 }; g.activeTexture(g.TEXTURE0 + i); g.bindTexture(g.TEXTURE_2D, tex[n].t); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, 1, 1, 0, g.RGBA, g.UNSIGNED_BYTE, new Uint8Array(4)); g.uniform1i(U['t' + n], i); });
     function pose(n, im) { var t = tex[n]; g.activeTexture(g.TEXTURE0 + t.i); g.bindTexture(g.TEXTURE_2D, t.t); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, im); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE);
       if (n === 'D' || n === 'H') g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR); else { g.generateMipmap(g.TEXTURE_2D); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR_MIPMAP_LINEAR); } t.ok = 1; sale = true; marche(); }
@@ -141,7 +147,7 @@
       var A = pose3(c, pen.x, pen.y); g.uniform2f(U.uA, A.a, A.b); g.uniform1f(U.uB, A.B);
       if (PA) { g.uniform1f(U.uTt, Math.max(0, fe.o - .5) * 2); if (fe.i >= 0) { var j = fe.i, kd = cv.width / W, b2 = PA[j]; g.uniform4f(U.uRs, b2.x * kd, b2.y * kd, b2.w * kd, b2.h * kd); g.uniform3fv(U.uM, b2.m); g.uniform4f(U.uMr, 0, 0, PW, PH); g.uniform3fv(U.uCt, b2.k); } }
       if (FE) { g.uniform1f(U.uTs, CQ ? Math.min(1, fe.o * 2.5) : fe.o > 0 ? 1 : 0); if (fe.o > 0 && fe.i >= 0) { var i = fe.i, k0 = FE[i], r = but(i), R = pose3(r, 0, 0), e = k0.d - r.f, ps = function (x, y) { return [r.x + ((x - W / 2) * r.s - R.a * e) / (1 + R.B * e), r.y + ((y - Hh / 2) * r.s - R.b * e) / (1 + R.B * e)]; };
-        var gl = CQ ? -Math.pow(1 - Math.min(1, fe.o), 3) * 70 * unite : -Math.pow(1 - Math.min(1, fe.o), fe.v === fe.i ? 3 : 1.4) * (k0.x + k0.w + 60 * unite), p0 = ps(k0.x + gl, k0.y), p1 = ps(k0.x + gl + k0.w, k0.y + k0.h); g.uniform4f(U.uRs, p0[0], p0[1], p1[0] - p0[0], p1[1] - p0[1]); g.uniform1f(U.uDs, k0.d); g.uniform1f(U.uCq, CQ ? EC === 7 ? 2 : 1 : 0); g.uniform1f(U.uTz, k0.z || 0); g.uniform1f(U.uBa, k0.b || 0); g.uniform1f(U.uOu, fe.v === fe.i ? fe.o : 1); g.uniform3fv(U.uM, k0.q && mPose !== k0.q.f ? [0, 0, 0] : k0.m); g.uniform4fv(U.uMr, k0.q ? k0.q.r : [0, 0, PW, PH]); g.uniform2fv(U.uMe, k0.q ? k0.q.e : [.018, 3.2]);
+        var gl = CQ ? -Math.pow(1 - Math.min(1, fe.o), 3) * 70 * unite : -Math.pow(1 - Math.min(1, fe.o), fe.v === fe.i ? 3 : 1.4) * (k0.x + k0.w + 60 * unite), p0 = ps(k0.x + gl, k0.y), p1 = ps(k0.x + gl + k0.w, k0.y + k0.h); g.uniform4f(U.uRs, p0[0], p0[1], p1[0] - p0[0], p1[1] - p0[1]); g.uniform1f(U.uDs, k0.d); g.uniform1f(U.uCq, CQ ? EC === 7 ? 2 : 1 : 0); g.uniform1f(U.uTz, k0.z || 0); g.uniform1f(U.uBa, k0.b || 0); g.uniform1f(U.uOu, fe.v === fe.i ? fe.o : 1); g.uniform3fv(U.uM, k0.q && mPose !== k0.q.f ? [0, 0, 0] : k0.m); g.uniform4fv(U.uMr, k0.q ? k0.q.r : [0, 0, PW, PH]); g.uniform1f(U.uMp, k0.q && k0.q.p && mPose === k0.q.f ? 1 : 0); g.uniform2fv(U.uMe, k0.q ? k0.q.e : [.018, 3.2]);
         /* le texte, dans la page, suit le feuillet au pixel près */
         var e2 = k0.d - c.f, sx = function (p) { return [(A.a * e2 + (p[0] - c.x) * (1 + A.B * e2)) / c.s + W / 2, (A.b * e2 + (p[1] - c.y) * (1 + A.B * e2)) / c.s + Hh / 2]; }, a0 = sx(p0), a1 = sx(p1);
         fis[i].style.transform = 'translate(' + a0[0] + 'px,' + a0[1] + 'px) scale(' + (a1[0] - a0[0]) / k0.w + ')'; fis[i].style.opacity = CQ ? Math.max(0, Math.min(1, fe.o * 3 - .8)) : 1; } }
