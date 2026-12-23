@@ -1,11 +1,18 @@
 /* Le pied de page de la une : le ciel de Paris en ce moment (pied.js). Rien tant que ?pp=n n'est pas dans l'adresse. */
+/* Sa hauteur : ce qui reste de l'écran sous la barre du haut (--pp-n, mesurée par pied.js), pour que tout le ciel, de la légende à l'horizon, tienne d'un seul regard. */
 html.pp-on.nv-une #host .nv-pied,html.pp-on.nv-une #host .pv-ft,html.pp-on.nv-une #host .cr,html.pp-on.nv-une #host .pv-bl{display:none!important}
 .pp[hidden],html:not(.nv-une) .pp{display:none!important}
-.pp{--p:1;--j:0;--c:#F6EEDD;--c2:rgba(246,238,221,.76);position:relative;z-index:2;color:var(--c);font-family:'EB Garamond','Noto Serif SC',serif;isolation:isolate;text-align:center;overflow:hidden;background:#070B20;min-height:max(720px,calc(100vh - 48px));min-height:max(720px,calc(100svh - 48px));display:flex}
+.pp{--p:1;--j:0;--c:#F6EEDD;--c2:rgba(246,238,221,.76);position:relative;z-index:2;color:var(--c);font-family:'EB Garamond','Noto Serif SC',serif;isolation:isolate;text-align:center;overflow:hidden;background:#070B20;min-height:max(560px,calc(100vh - var(--pp-n,48px)));min-height:max(560px,calc(100svh - var(--pp-n,48px)));display:flex}
 /* la page, au-dessus, est une feuille : elle porte une ombre très douce sur le ciel, sans aucun trait */
 .pp::before{content:'';position:absolute;inset:0 0 auto;height:54px;background:linear-gradient(rgba(3,5,16,.42),rgba(3,5,16,0));pointer-events:none;z-index:0}
-.pp-sc{position:absolute;inset:0;z-index:-1;overflow:hidden}
-.pp-gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* le fond peint : la couleur du ciel à cette heure (nuit, crépuscule ou jour ; pied.js pose pp-crep et pp-jour). On le voit le temps que le ciel dessiné se charge, et seul quand WebGL manque. */
+.pp-sc{position:absolute;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(#03050F,#070C24 42%,#101A45 70%,#2C2360 84%,#6B3A5C 92%,#C9714B 97%,#F6CE95)}
+.pp.pp-jour .pp-sc{background:linear-gradient(#0B2770,#17418F 40%,#2E63AE 72%,#5F93CE 92%,#A9C6E2)}
+.pp.pp-crep .pp-sc{background:linear-gradient(#0F1A45,#22306E 46%,#3A3A78 70%,#8A4A62 86%,#E38B58 95%,#FBDDA6)}
+/* le ciel dessiné vient s'y fondre dès qu'il est complet (pp-vif) */
+.pp-gl{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .8s ease}
+.pp.pp-vif .pp-gl{opacity:1}
+@media (prefers-reduced-motion:reduce){.pp-gl{transition:none}}
 /* les noms du ciel : ils se posent une fois les figures tracées (pied.js règle leur opacité) */
 .pp-no{position:absolute;inset:0;pointer-events:none;opacity:0}
 .pp-no span{position:absolute;left:0;top:0;white-space:nowrap;line-height:1}
@@ -33,7 +40,7 @@ html.pp-on.nv-une #host .nv-pied,html.pp-on.nv-une #host .pv-ft,html.pp-on.nv-un
 .pp-la{margin-top:12px}
 /* la ligne de tête : les deux mentions aux coins, la légende au milieu (l'heure y court pendant le défilé de l'arrivée) */
 .pp-t{position:absolute;top:31px;left:40px;right:40px;display:flex;justify-content:space-between;font:400 10.5px/1.4 Outfit,'Noto Serif SC',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--c2)}
-.pp-ci{position:absolute;top:26px;left:290px;right:290px;font:italic 400 15.5px/1.4 'EB Garamond','Noto Serif SC',serif;font-variant-numeric:lining-nums tabular-nums;color:var(--c);opacity:0}
+.pp-ci{position:absolute;top:26px;left:250px;right:250px;text-wrap:balance;font:italic 400 15.5px/1.4 'EB Garamond','Noto Serif SC',serif;font-variant-numeric:lining-nums tabular-nums;color:var(--c);opacity:0}
 .pp-cr{font:italic 400 13px/1.45 'EB Garamond','Noto Serif SC',serif;color:rgba(246,238,221,.6);margin-top:clamp(16px,2.6vh,26px)}
 @media (max-width:1180px){.pp-ci{top:58px;left:40px;right:40px}.pp-in::before{flex-basis:124px}}
 
@@ -51,9 +58,5 @@ html.pp-on.nv-une #host .nv-pied,html.pp-on.nv-une #host .pv-ft,html.pp-on.nv-un
   .pp.pp-sans .pp-in{padding-bottom:110px}
 }
 /* sans WebGL : le dégradé seul */
-.pp.pp-sans .pp-sc{background:linear-gradient(#03050F,#070C24 42%,#101A45 70%,#2C2360 84%,#6B3A5C 92%,#C9714B 97%,#F6CE95)}
 .pp.pp-sans .pp-gl{display:none}
 .pp.pp-sans .pp-ci,.pp.pp-sans .pp-no{display:none}
-/* … à la couleur de l'heure : le jour, l'aube ou le crépuscule */
-.pp.pp-sans.pp-jour .pp-sc{background:linear-gradient(#0B2770,#17418F 40%,#2E63AE 72%,#5F93CE 92%,#A9C6E2)}
-.pp.pp-sans.pp-crep .pp-sc{background:linear-gradient(#0F1A45,#22306E 46%,#3A3A78 70%,#8A4A62 86%,#E38B58 95%,#FBDDA6)}

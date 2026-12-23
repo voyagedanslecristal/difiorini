@@ -116,7 +116,7 @@
   }
 
   /* ───────── le ciel : astres et géométrie ───────── */
-  var cv, NO, gl, PG = {}, vu = false, charge = 0, CI = null, AST = null, tic = -1, INST = 0;
+  var cv, NO, gl, PG = {}, vu = false, charge = 0, pret = 0, vif = 0, CI = null, AST = null, tic = -1, INST = 0;
   var MV = [0, 1, 0, 0, 0, 1, 1, 0, 0], MA = MV, SOL = [0, 0, -1], GA = .9, JOUR = false, LUNE = null, CORPS = [], NB = 0, NL = 0, IP = 0, ETO = [], CON = [];
   var W = 0, H = 0, F = 1, HZ = 0, TX = new Float32Array(112), NT = 0, ZC = [0, 0, 0, 0], ZB = [0, 0, 0, 0], VIDES = [], TK = '';
   function vec(raDeg, de) { var a = raDeg * RAD, d = de * RAD; return [Math.cos(d) * Math.cos(a), Math.cos(d) * Math.sin(a), Math.sin(d)]; }
@@ -128,7 +128,15 @@
     function js(a, f) { var e = document.createElement('script'); e.src = a; e.onload = e.onerror = f; document.head.appendChild(e); }
     function suite() { AST = window.Astronomy || null; heure(); }
     if (!gl) return; /* sans WebGL, le dégradé seul : rien à charger */
-    (window.CIEL ? function (f) { f(); } : function (f) { js(u['globe-etoiles'], f); })(function () { if (CI = window.CIEL, CI && gl) { semer(); heure(); } window.Astronomy ? suite() : js(u['globe-astro'], suite); });
+    (window.CIEL ? function (f) { f(); } : function (f) { js(u['globe-etoiles'], f); })(function () { if (CI = window.CIEL, CI && gl) { semer(); heure(); } pret = 1; plus(); window.Astronomy ? suite() : js(u['globe-astro'], suite); });
+  }
+  /* le fond peint, sous le ciel dessiné : on le voit le temps que le ciel se charge, et seul quand WebGL manque. Il a la couleur de l'heure :
+     celle du début du défilé tant que le défilé n'a pas eu lieu, pour que le ciel dessiné vienne s'y fondre sans à-coup */
+  function teinte() {
+    if (!P) return; var th = !calme && DR && !fini && !P.classList.contains('pp-sans') ? HRW * 15.041 * RAD : 0, co = Math.cos(th), si = Math.sin(th), hs = NUITS ? -1 : cam(SOL, th ? mul(MV, [co, -si, 0, si, co, 0, 0, 0, 1]) : MV)[1];
+    P.classList.toggle('pp-jour', hs > .03); P.classList.toggle('pp-crep', hs <= .03 && hs > -.14);
+    /* sans le ciel dessiné, l'ombre des lettres prend aussi la teinte de l'heure */
+    if (P.classList.contains('pp-sans')) { jv = -1; P.style.setProperty('--j', hs > .03 ? '1' : hs > -.14 ? '.45' : '0'); }
   }
   /* l'instant : matrice du ciel (J2000 → horizon de Paris), Soleil, Lune, planètes */
   function heure() {
@@ -144,7 +152,7 @@
     function corps(n) { var e = A.Equator(n, t, ob, false, true).vec, d = Math.hypot(e.x, e.y, e.z); return [e.x / d, e.y / d, e.z / d]; }
     if (A) SOL = corps('Sun'); else { var g = (357.528 + .9856003 * ut) * RAD, lo = (280.46 + .9856474 * ut) * RAD + (1.915 * Math.sin(g) + .02 * Math.sin(2 * g)) * RAD, ob2 = 23.439 * RAD; SOL = [Math.cos(lo), Math.cos(ob2) * Math.sin(lo), Math.sin(ob2) * Math.sin(lo)]; }
     JOUR = !NUITS && cam(SOL)[1] > Math.sin(-6 * RAD);
-    if (P) { var hs = NUITS ? -1 : cam(SOL)[1]; P.classList.toggle('pp-jour', hs > .03); P.classList.toggle('pp-crep', hs <= .03 && hs > -.14); } /* pour le repli sans WebGL */
+    teinte();
     LUNE = null; CORPS = [];
     if (A) {
       var lv = corps('Moon'), il = A.Illumination('Moon', t), ph = A.MoonPhase(t), vers = function (w) { var d = w[0] * lv[0] + w[1] * lv[1] + w[2] * lv[2], g = [w[0] - d * lv[0], w[1] - d * lv[1], w[2] - d * lv[2]], n = Math.hypot(g[0], g[1], g[2]) || 1; return [lv[0] + .03 * g[0] / n, lv[1] + .03 * g[1] / n, lv[2] + .03 * g[2] / n]; };
@@ -223,7 +231,7 @@
     ETO.forEach(function (e) { var p = proj(e.v); if (dans(p, 10)) L.push({ t: M.et[e.k], k: 'e', x: p[0], y: p[1], dx: 9 + Math.max(0, 1.6 - e.m) * 2, pr: 1 }); });
     if (PLE) { var pp = proj(PLE); if (dans(pp, 10)) L.push({ t: M.pm, k: 'e', x: pp[0], y: pp[1], dx: 13, pr: 1 }); }
     if (!JOUR) [M31, M42].forEach(function (v, i) { var p = proj(v); if (dans(p, 10)) L.push({ t: M.ne[i], k: 'e', x: p[0], y: p[1], dx: i ? 12 : 24, pr: 1.5 }); });
-    CORPS.forEach(function (c) { var p = proj(c.v); if (dans(p, 10) && c.m < 2.5) L.push({ t: M.pl[c.i], k: 'a', x: p[0], y: p[1], dx: 10, pr: 0 }); });
+    if (NB) CORPS.forEach(function (c) { var p = proj(c.v); if (dans(p, 10) && c.m < 2.5) L.push({ t: M.pl[c.i], k: 'a', x: p[0], y: p[1], dx: 10, pr: 0 }); });
     var ps = !NUITS && proj(SOL); if (ps && ps[0] > 10 && ps[0] < W - 10 && ps[1] > 10 && ps[2] > .02 && libreLune(ps[0], ps[1]) > .6) L.push({ t: M.so, k: 'l', x: ps[0], y: ps[1], dx: RL() + 13, pr: 0 });
     if (LUNE) { var pl = proj(LUNE.v); if (dans(pl, 10) && libreLune(pl[0], pl[1]) > .6) L.push({ t: M.ph[LUNE.nom], k: 'l', x: pl[0], y: pl[1], dx: RL() + 12, pr: 0 }); }
     L.sort(function (a, b) { return a.pr - b.pr; });
@@ -241,7 +249,8 @@
       if (ok) s.style.transform = 'translate(' + ok[0].toFixed(1) + 'px,' + ok[1].toFixed(1) + 'px)'; else s.style.display = 'none';
     });
   }
-  function libreLune(x, y) { var m = 1e9, r = RL(); for (var i = 0; i < NT; i++) { var dx = Math.max(TX[i * 4] - x, x - TX[i * 4 + 2], 0), dy = Math.max(TX[i * 4 + 1] - y, y - TX[i * 4 + 3], 0); m = Math.min(m, Math.hypot(dx, dy)); } return Math.max(0, Math.min(1, (m - r - 2) / 16)); }
+  /* la Lune et le Soleil passent derrière les mots comme derrière un nuage : entiers tant qu'ils ne les touchent pas, puis éclipsés d'un coup, jamais à demi */
+  function libreLune(x, y) { var m = 1e9, r = RL(); for (var i = 0; i < NT; i++) { var dx = Math.max(TX[i * 4] - x, x - TX[i * 4 + 2], 0), dy = Math.max(TX[i * 4 + 1] - y, y - TX[i * 4 + 3], 0); m = Math.min(m, Math.hypot(dx, dy)); } return Math.max(0, Math.min(1, (m - r + 1) / 7)); }
   function RL() { return W < 700 ? 13 : 16; } /* rayon de la Lune, grossie pour que sa phase se lise */
 
   /* ───────── le dessin ───────── */
@@ -325,7 +334,7 @@
 
   function moteur() {
     var opt = { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: !(window.PP_SW || window.BZ_SW) };
-    gl = cv.getContext('webgl2', opt); if (!gl) { P.classList.add('pp-sans'); return; }
+    gl = cv.getContext('webgl2', opt); if (!gl) { P.classList.add('pp-sans'); teinte(); return; }
     function sh(t, s) { var x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) console.error('pied.js', gl.getShaderInfoLog(x)); return x; }
     function prog(v, f, at) { var p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, v)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, f)); at.forEach(function (n, i) { gl.bindAttribLocation(p, i, n); }); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) console.error('pied.js', gl.getProgramInfoLog(p)); var u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); for (var i = 0; i < n; i++) { var k = gl.getActiveUniform(p, i).name.replace('[0]', ''); u[k] = gl.getUniformLocation(p, k); } return { p: p, u: u }; }
     PG.a = prog(VQ, FA, ['a']); PG.b = prog(VQ, FB, ['a']); PG.e = prog(VE, FE, ['a', 'b', 'e']); PG.l = prog(VL, FL, ['a', 'b', 'e', 'f']);
@@ -335,13 +344,20 @@
     PG.fl = !!gl.getExtension('EXT_color_buffer_float'); PG.tx = gl.createTexture(); PG.fb = gl.createFramebuffer();
     /* si le navigateur reprend le contexte (trop de dessins ouverts dans la page), le dégradé seul prend le relais ; s'il le rend, le ciel se rallume */
     if (!cv.pp) { cv.pp = 1;
-      cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); gl = null; NB = NL = 0; P.classList.add('pp-sans'); });
+      cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); gl = null; NB = NL = 0; vif = 0; P.classList.remove('pp-vif'); P.classList.add('pp-sans'); teinte(); });
       cv.addEventListener('webglcontextrestored', function () { PG = {}; fw = fh = 0; moteur(); if (!gl) return; P.classList.remove('pp-sans'); if (CI) { semer(); heure(); } TK = ''; sale = true; plus(); });
     }
   }
   var vis = [0, 0], cur = [0, 0], tk = 0, sale = true, fw = 0, fh = 0, ov = [9, 9], t0 = performance.now(), dern = 0, fil0 = -1;
   function cadre(e) { if (e.tagName === 'P') { var g = document.createRange(); g.selectNodeContents(e); var r = g.getBoundingClientRect(); if (r.width) return r; } return e.getBoundingClientRect(); }
   function meme(a, b) { return a === b || Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]) < 1e-6; }
+  /* la barre du haut reste posée sur la page : le pied prend la hauteur qui reste sous elle, pour que la légende ne passe jamais dessous */
+  var nbt = -1e9, nbv = -1;
+  function barre(ts) {
+    if (ts - nbt < 400 && nbv >= 0) return; nbt = ts;
+    var n = q('nav.tb'), r = n && n.getBoundingClientRect(), cs = r && r.top < 1 && r.bottom > 0 && r.bottom < innerHeight * .3 && getComputedStyle(n), h = cs && cs.position === 'fixed' && cs.visibility !== 'hidden' && cs.display !== 'none' ? Math.round(r.bottom) : 0;
+    if (h !== nbv) { nbv = h; P.style.setProperty('--pp-n', h + 'px'); return true; }
+  }
   function mesurer() {
     var b = P.getBoundingClientRect(), w = Math.round(b.width), h = Math.round(b.height), k = w + 'x' + h + P.lang + tic; if (k === TK) return; TK = k;
     W = w; H = h; F = 2 * Math.max(W / 4, H / 2.3); HZ = H - 9;
@@ -371,18 +387,19 @@
     noms(); sale = true;
   }
   /* le défilé de l'arrivée : HRW heures en DR secondes ; R0 : son début, à l'horloge du pied (null tant qu'il n'a pas commencé) */
-  var HRW = 3, DR = ROUE ? 4.6 : 0, R0 = null, cle = '', civ = -1, nv = -1, jv = -1;
+  var HRW = 3, DR = ROUE ? 4.6 : 0, R0 = null, fini = 0, cle = '', civ = -1, nv = -1, jv = -1;
   function mul(A, B) { var r = []; for (var i = 0; i < 3; i++) for (var j = 0; j < 3; j++) r.push(A[i * 3] * B[j] + A[i * 3 + 1] * B[3 + j] + A[i * 3 + 2] * B[6 + j]); return r; }
   function borne(x) { return Math.max(0, Math.min(1, x)); }
   function placer(ts) {
-    tk = 0; if (!P || P.hidden) return; var r = P.getBoundingClientRect(), HV = innerHeight; if (r.top > HV + 80 || r.bottom < -80) return;
-    var p = calme ? 1 : borne((HV - r.top) / r.height * 1.03); P.style.setProperty('--p', p.toFixed(4));
+    tk = 0; if (!P || P.hidden) return; var r = P.getBoundingClientRect(), HV = innerHeight; if (r.top > HV + (vif ? 80 : 700) || r.bottom < -80) return; /* la première image se dessine avant que le pied n'entre, pour qu'il arrive déjà fondu sur son fond peint */
+    if (barre(ts || 0)) r = P.getBoundingClientRect(); var p = calme ? 1 : borne((HV - r.top) / r.height * 1.03); P.style.setProperty('--p', p.toFixed(4));
     mesurer(); if (!gl) return;
     var fixe = window.PP_T != null, T = fixe ? +window.PP_T : (ts - t0) / 1000, anime = !calme && !fixe && vu && !document.hidden;
     /* le défilé se joue à la cadence de l'écran ; ensuite, une image sur deux suffit au scintillement */
     if (anime && ts - dern < (R0 !== null && T - R0 < DR + .2 ? 8 : 30)) { plus(); return; } dern = ts;
-    /* le ciel part de trois heures plus tôt et tourne autour du pôle jusqu'au présent, dès que le pied est à moitié entré */
-    if (window.PP_R0 != null) R0 = +window.PP_R0; else if (R0 === null && NB && (calme || p > .5)) R0 = calme ? T - 99 : T + .12;
+    /* le ciel part de trois heures plus tôt et tourne autour du pôle jusqu'au présent, dès que le ciel libre (sous les mots) est à moitié entré dans l'écran */
+    var yl = Math.max(ZC[3], ZB[3]), entre = yl > 0 && yl < H ? r.top + (yl + H) / 2 < HV : p > .5;
+    if (window.PP_R0 != null) R0 = +window.PP_R0; else if (R0 === null && pret && (calme || entre)) R0 = calme ? T - 99 : T + .12;
     var w = !DR ? 1 : R0 === null ? 0 : borne((T - R0) / DR), e = w * w * w * (w * (6 * w - 15) + 10), th = (1 - e) * HRW * 15.041 * RAD, co = Math.cos(th), si = Math.sin(th);
     MA = th ? mul(MV, [co, -si, 0, si, co, 0, 0, 0, 1]) : MV;
     /* le Soleil de cet instant donne la couleur du ciel : qn la nuit (de −4° à −15° sous l'horizon), dj le jour (de −5° à +3°) */
@@ -394,6 +411,7 @@
     if (Math.abs(nm - nv) > .003) { nv = nm; NO.style.opacity = nm.toFixed(3); }
     if (ci && Math.abs(cio - civ) > .003) { civ = cio; ci.style.opacity = cio.toFixed(3); }
     if (R0 !== null) legende(w < 1 ? INST - (1 - e) * HRW * 36e5 : INST);
+    if (w === 1 && !fini) { fini = 1; teinte(); } /* le défilé a eu lieu : le fond peint passe à l'heure présente */
     if (Math.abs(dj - jv) > .01) { jv = dj; P.style.setProperty('--j', dj.toFixed(2)); P.classList.toggle('pp-jr', dj > .5); }
     cur[0] += (vis[0] - cur[0]) * (fixe ? 1 : .07); cur[1] += (vis[1] - cur[1]) * (fixe ? 1 : .07);
     /* le ciel flotte très lentement derrière les mots, et suit un peu la souris */
@@ -436,6 +454,8 @@
       gl.bindBuffer(gl.ARRAY_BUFFER, PG.be); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 32, 0); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 32, 12); gl.vertexAttribPointer(2, 2, gl.FLOAT, false, 32, 24); gl.drawArrays(gl.POINTS, 0, NB);
       gl.disableVertexAttribArray(1); gl.disableVertexAttribArray(2);
     }
+    /* le ciel dessiné se fond sur le fond peint dès qu'il est complet */
+    if (pret && !vif) { vif = 1; P.classList.add('pp-vif'); }
     if (anime || Math.abs(vis[0] - cur[0]) + Math.abs(vis[1] - cur[1]) > .003) plus();
   }
   function quad() { gl.bindBuffer(gl.ARRAY_BUFFER, PG.bq); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); gl.drawArrays(gl.TRIANGLES, 0, 3); }
