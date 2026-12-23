@@ -15,13 +15,10 @@
   var root = document.documentElement, host = document.getElementById('host'); if (!host) return;
   var TRACES = !/[?&]tr=0/.test(location.search), NUITS = /[?&]jour=0/.test(location.search), ROUE = !/[?&]roue=0/.test(location.search), P = null, sig = '', lv = '', tv = '', ta = 0, calme = matchMedia('(prefers-reduced-motion:reduce)').matches, RAD = Math.PI / 180, LAT = 48.8566 * RAD, LON = 2.3522;
   /* Le ciel de jour. Demande de Laura-Rachel du 23 décembre 2026 : « le bleu est criard et semble trop différent du reste du site », il ne doit pas tomber « comme un cheveu sur la soupe ».
-     Le jour reste donc dans la famille du ciel de nuit, en bleu peu saturé, et finit à l'horizon dans l'ivoire du papier du site.
-     c : zénith, bas du ciel, brume de l'horizon ; f : vitesse du dégradé, finesse de la brume, sa force ; o : l'ombre sous les mots. Essais : ?cj=a, b ou c. */
-  var JOURS = {
-    a: { c: [.080, .118, .225, .285, .350, .480, .960, .895, .760], f: [2.4, 11, .66], o: '12,18,38' },
-    b: { c: [.165, .255, .365, .450, .560, .630, .965, .915, .790], f: [2.3, 11, .70], o: '26,42,62' },
-    c: { c: [.070, .170, .210, .270, .430, .470, .900, .860, .750], f: [2.4, 13, .5], o: '10,30,38' }
-  }, JR = JOURS[(/[?&]cj=([a-z])/.exec(location.search) || [])[1]] || JOURS.a;
+     Le jour reste donc dans la famille du ciel de nuit : un bleu d'encre peu saturé, celui des dessins de l'atlas, qui finit à l'horizon dans l'ivoire du papier du site.
+     Elle l'a choisi le 23 décembre, devant un bleu-gris plus clair et devant la nuit à toute heure.
+     c : zénith, bas du ciel, brume de l'horizon ; f : vitesse du dégradé, finesse de la brume, sa force ; o : l'ombre sous les mots. */
+  var JR = { c: [.080, .118, .225, .285, .350, .480, .960, .895, .760], f: [2.4, 11, .66], o: '12,18,38' };
   /* le même dégradé, peint en CSS le temps que le ciel dessiné se charge */
   function degrade() { var c = JR.c, f = JR.f, s = []; [[0, 1.12], [.4, .68], [.72, .30], [.9, .10], [1, 0]].forEach(function (k) { var e = Math.exp(-k[1] * f[0]), b = Math.exp(-k[1] * f[1]) * f[2], v = [0, 1, 2].map(function (i) { var j = c[i] + (c[3 + i] - c[i]) * e; return Math.round(255 * (j + (c[6 + i] - j) * b)); }); s.push('rgb(' + v + ') ' + k[0] * 100 + '%'); }); return 'linear-gradient(' + s + ')'; }
   /* le pied d'origine n'est masqué (classe pp-on, pied.css) que lorsque celui-ci est construit et montré ; la classe n'est touchée que si elle change, pour ne pas réveiller l'observateur plus bas */
@@ -293,7 +290,7 @@
     /* la lueur de l'horizon : le couchant ou l'aube du côté du Soleil, puis les lumières de la ville quand la nuit est close */
     'vec3 r=vec3(1.,.89,.66);r=mix(r,vec3(.99,.73,.43),smoothstep(.02,.11,t));r=mix(r,vec3(.90,.50,.36),smoothstep(.07,.23,t));r=mix(r,vec3(.62,.30,.38),smoothstep(.15,.39,t));r=mix(r,vec3(.33,.20,.40),smoothstep(.30,.60,t));r=mix(r,vec3(.14,.13,.33),smoothstep(.48,.82,t));\n' +
     'c=mix(r,c,smoothstep(.58,1.,t));\n' +
-    /* le jour : un bleu d'encre (JC, voir JOURS), plus clair vers l'horizon, la brume ivoire, le halo du Soleil ; les teintes se réchauffent quand le Soleil est bas */
+    /* le jour : un bleu d'encre (JC, voir JR), plus clair vers l'horizon, la brume ivoire, le halo du Soleil ; les teintes se réchauffent quand le Soleil est bas */
     'if(DJ>0.){float an=acos(clamp(dot(d,SD),-1.,1.)),sb=exp(-max(SD.y,0.)*7.);\n' +
     'vec3 jo=mix(JC[0],JC[1],exp(-a*JF.x));jo=mix(jo,JC[2],exp(-a*JF.y)*JF.z);float pr=exp(-an*1.1);jo=mix(jo,r,(1.-smoothstep(.04,.42,t))*sb*.8*pr);\n' +
     'jo=mix(jo,vec3(1.,.86,.60),sb*.7*exp(-a*7.)*pr);\n' +
