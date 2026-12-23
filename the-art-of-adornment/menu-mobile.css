@@ -41,5 +41,27 @@ html.mtl-act nav.tb .hd-b:focus,html.mtl-act nav.tb .hd-b:focus-visible{outline:
 }
 @keyframes mtl-f{from{opacity:0}}
 @keyframes mtl-x{from{rotate:0deg}}
-@keyframes mtl-m{from{opacity:0;transform:translateY(34%)}}
+@keyframes mtl-m{from{opacity:0;transform:translateY(14px)}}
 @keyframes mtl-j{from{opacity:0;transform:translateY(-26px)}}
+
+/* essais ?mt=a et ?mt=b : sobres, capitales réservées au logo, filets d'un demi-pixel */
+.mtl-s .mtl-l svg{width:min(196px,50vw)}
+.mtl-s .mtl-n b{font:400 var(--n)/1.1 var(--cd);letter-spacing:-.005em}
+.mtl-s .mtl-b{border-top:.5px solid rgba(38,34,30,.55);padding:12px 0 14px}
+.mtl-s .mtl-e{justify-content:flex-start;gap:26px}.mtl-s .mtl-e a{font:400 19px/1.2 var(--g);padding:9px 0!important}
+.mtl-s .mtl-p a,.mtl-s .mtl-g button{font-size:12px!important;color:#62584E}.mtl-s .mtl-g button.on{color:var(--ink);font-weight:500!important}
+.mtl-maj{--n:clamp(30px,8.9vw,54px)}
+.mtl-maj .mtl-r{justify-content:space-evenly;margin-top:18px;margin-bottom:26px}
+.mtl-maj .mtl-n{align-self:flex-start;padding:10px 0!important}
+.mtl-maj .mtl-o{position:absolute;right:4px;bottom:3%;height:min(76%,90vw,560px);width:auto;pointer-events:none}
+.mtl-som{--n:clamp(29px,8.4vw,48px)}
+.mtl-som .mtl-r{margin-top:10px;margin-bottom:0;justify-content:stretch}
+.mtl-som .mtl-n{flex:1 1 0;min-height:66px;display:flex;flex-direction:column;justify-content:center;border-top:.5px solid rgba(38,34,30,.4)}
+.mtl-som .mtl-n:first-child{border-top:1px solid var(--ink)}
+.mtl-som .mtl-n em{font:italic 400 clamp(15.5px,4.2vw,21px)/1.25 var(--g);color:#62584E;margin-top:5px}
+.mtl-som .mtl-b{border-top:1px solid var(--ink)}
+.mtl-som[lang^=zh] .mtl-n em{font-style:normal;font-size:14.5px}
+@media (prefers-reduced-motion:no-preference){
+.mtl-s.on:not(.mtl-fixe) .mtl-n{animation:mtl-m .8s calc(.08s + var(--i)*.07s) cubic-bezier(.2,.75,.15,1) both}
+.mtl-s.on:not(.mtl-fixe) .mtl-o{animation:mtl-f 1.3s .35s ease both}
+}

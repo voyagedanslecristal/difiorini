@@ -12,6 +12,8 @@
   var OR = ['heritage', 'diamonds', 'markets', 'maisons', 'clients'];
   var UI = { fr: ['Menu', 'Fermer le menu', 'Rechercher', 'Langue'], en: ['Menu', 'Close the menu', 'Search', 'Language'], it: ['Menu', 'Chiudi il menu', 'Cerca', 'Lingua'], zh: ['菜单', '关闭菜单', '搜索', '语言'] };
   var LG = [['en', 'EN'], ['fr', 'FR'], ['it', 'IT'], ['zh', '中文']];
+  /* essais du 23 décembre, après-midi : ?mt=a un seul bijou, en majesté ; ?mt=b le sommaire, typographie seule */
+  var ES = (location.search.match(/[?&]mt=([ab])(&|$)/) || [])[1] || '';
   var f = null, ouvert = false;
   function $(q, r) { return [].slice.call((r || f).querySelectorAll(q)); }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
@@ -28,8 +30,9 @@
     f.innerHTML = '<div class="mtl-h"><button type="button" class="mtl-x" aria-label="' + u[1] + '"><i></i><i></i></button><a class="mtl-l" href="./" aria-label="The Art of Adornment">' + (logo ? logo.outerHTML : 'The Art of Adornment') + '</a><button type="button" class="mtl-f" aria-label="' + u[2] + '">' + (loupe ? loupe.outerHTML : '') + '</button></div>' +
       '<nav class="mtl-r">' + OR.map(function (k, i) {
         var a = lien('a[data-sec="' + k + '"]'); if (!a) return ''; var n = a.textContent.trim();
+        if (ES) return '<a class="mtl-n" style="--i:' + i + '" data-k="' + k + '" href="' + esc(a.getAttribute('href')) + '"><b>' + esc(n) + '</b>' + (ES === 'b' ? '<em>' + esc(B.ph ? B.ph(k, l) : '') + '</em>' : '') + '</a>';
         return '<a class="mtl-n mtl-' + k + '" style="--i:' + i + '" data-k="' + k + '" href="' + esc(a.getAttribute('href')) + '" aria-label="' + esc(n) + '"><span class="mtl-w" aria-hidden="true">' + n.toLocaleUpperCase(l).split(' ').map(function (w) { return '<span class="mtl-m"><span>' + esc(w) + '</span></span>'; }).join('') + '</span><img src="menu/b-' + BJ[k] + '.webp" alt=""></a>';
-      }).join('') + '</nav>' +
+      }).join('') + (ES === 'a' ? '<img class="mtl-o" src="une/v-plume.webp" alt="">' : '') + '</nav>' +
       '<div class="mtl-b"><div class="mtl-e">' + refs.map(li).join('') + '</div><div class="mtl-p">' + pages.map(li).join('') + '</div>' +
       '<div class="mtl-g" role="group" aria-label="' + u[3] + '">' + LG.map(function (x) { return '<button type="button" data-l="' + x[0] + '"' + (x[0] === l ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + '>' + x[1] + '</button>'; }).join('') + '</div>' + '</div>';
     f._p = petits; tenir();
@@ -38,7 +41,7 @@
      Le bijou se met au milieu de l'espace libre, au bout de la ligne la plus courte du nom, aussi grand que la place le permet. PEN : son inclinaison, en degrés. */
   var PEN = { diamonds: 52 };
   function tenir() {
-    if (!f) return; var r = f.querySelector('.mtl-r'), N = $('.mtl-n'), S = $('.mtl-m>span'); if (!r || !r.clientWidth || !S.length) return;
+    if (!f || ES) return; var r = f.querySelector('.mtl-r'), N = $('.mtl-n'), S = $('.mtl-m>span'); if (!r || !r.clientWidth || !S.length) return;
     var W = r.clientWidth, H = r.clientHeight, zh = lg() === 'zh', LI = zh ? 1.06 : .9, EC = zh ? .3 : .5;
     f.style.setProperty('--fs', '100px'); f.style.setProperty('--li', LI);
     var T = S.map(function (x) { return x.getBoundingClientRect().width / 100; }), mx = Math.max.apply(null, T);
@@ -58,7 +61,7 @@
   }
 
   function faire() {
-    f = document.createElement('div'); f.className = 'mtl'; f.setAttribute('role', 'dialog'); f.setAttribute('aria-modal', 'true'); f.tabIndex = -1; document.body.appendChild(f);
+    f = document.createElement('div'); f.className = 'mtl' + (ES ? ' mtl-s ' + (ES === 'a' ? 'mtl-maj' : 'mtl-som') : ''); f.setAttribute('role', 'dialog'); f.setAttribute('aria-modal', 'true'); f.tabIndex = -1; document.body.appendChild(f);
     /* pris avant tout le monde, sur window : le mot du jour (motdef.js) réagit à l'endroit touché, même recouvert par le menu */
     addEventListener('click', function (e) {
       if (!ouvert || !f.contains(e.target)) return; e.stopImmediatePropagation();
