@@ -4,7 +4,8 @@
          a la collection : l'armoire et l'étagère côte à côte ; un tiroir s'ouvre sur une curiosité vue de très près, reconnue elle va se poser sur l'étagère.
          b l'armoire au centre : elle mène à la devinette ou à l'étagère. c la devinette ouvre la partie, puis l'objet se range dans l'armoire.
    ?cb=u tout en un (demande du 22 décembre au soir) : l'armoire seule, ses tiroirs s'ouvrent un à un ; on en choisit un au hasard, la curiosité en jaillit
-         jusqu'au très gros plan, avec sa question ; « Tout voir » montre l'étagère dessinée, les dix-sept curiosités et leurs définitions. Voir enUn().
+         jusqu'au très gros plan, avec sa question ; « Tout voir » montre l'étagère dessinée ; un clic sur un objet donne sa définition, une seule à la fois. Voir enUn().
+         ?ds=1, 2, 3 : l'étagère améliorée (propositions du 23 décembre 2026), voir etagere().
    ?cb=6 devinez : on arrive le nez sur une curiosité, en très gros plan. « Qu'est-ce que c'est ? » : trois réponses, on peut reculer d'un pas
          ou donner sa langue au chat ; puis la caméra recule jusqu'à l'objet entier et la feuille de calque dit ce que c'est.
          Images : cabinet/<clef>-x.webp (détourages en pleine résolution).
@@ -327,7 +328,7 @@
     var fi = q1('.cbd-fi', el), ca = q1('.cbd-a', el), cb = q1('.cbd-b', el), zo = q1('.cbd-zo', el), re = q1('.cbd-re', el);
     var W = 0, Hb = 0, K = 1, Uw = 1, tel = false, AX = 0, AY = 0, RX = 0, RY = 0, RW = 1, RH = 1;
     var n = 0, ph = 0, t = 0, tT = 0, lv = 0, lvT = 0, en = 0, pan = { x: 0, y: 0 }, vise = { x: 0, y: 0 }, sur = false, cur = null, old = null, IM = {}, sale = true, vu = false, raf = 0, t0 = 0, tenu = !!(R && !R.debut), pre = false, joue = 0, trouve = 0, dep = null;
-    var T_REC = calme ? .01 : 2.3, T_ENT = calme ? .01 : 1.5, T_OLD = calme ? .01 : .6;
+    var T_REC = calme ? .01 : 2.3, T_ENT = calme ? .01 : R ? .8 : 1.5, T_OLD = calme ? .01 : .6;
 
     /* les images : <clef>-l (1400) arrive vite, <clef>-x (pleine résolution) sert de près */
     function charge(i) { var d = D6[i], k = d[0], o = O[IX[k]]; if (IM[k]) return IM[k];
@@ -337,10 +338,12 @@
       m.l.src = D + k + '-l.webp'; m.x.src = D + k + '-x.webp'; return m; }
     /* la caméra : t = 0 le nez dessus, t = 1 l'objet entier posé à côté de la feuille ; le point visé glisse de l'un à l'autre pendant que l'échelle décroît */
     function ee(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+    function elan() { return en * en * (3 - 2 * en); }
+    function lucarne() { var z = elan(); g.beginPath(); g.arc(dep.x + (AX - dep.x) * z, dep.y + (AY - dep.y) * z, dep.w * .6 + (Math.hypot(W, Hb) - dep.w * .6) * z * z, 0, 7); g.clip(); }
     function cam(m) { var d = m.d, e = ee(t), sM = Uw / d[3] * Math.pow(.6, lv), sR = Math.min(RW / m.iw, RH / m.ih), q = 1 - Math.pow(1 - en, 3);
       var s = Math.exp(Math.log(sM) * (1 - e) + Math.log(sR) * e) * (1 + .22 * (1 - q)), ax = AX + pan.x * (1 - e), ay = AY + pan.y * (1 - e), bx = RX + (d[1] - .5) * m.iw * sR, by = RY + (d[2] - .5) * m.ih * sR, px = ax + (bx - ax) * e, py = ay + (by - ay) * e;
-      /* sortie d'un tiroir (dep) : l'objet y est minuscule, puis grandit d'un seul élan jusqu'au gros plan */
-      if (dep && en < 1) { var z = en * en * (3 - 2 * en), s0 = dep.w / m.iw, zp = Math.pow(z, 1.5); s = Math.exp(Math.log(s0) * (1 - z) + Math.log(sM) * z); px = dep.x + (ax - dep.x) * zp; py = dep.y + (ay - dep.y) * zp; }
+      /* sortie d'un tiroir (dep) : on est tout de suite de très près. La vue s'ouvre en rond depuis le tiroir (lucarne) ; l'objet entier n'apparaît jamais avant la réponse */
+      if (dep && en < 1) { var z = elan(); s = sM * (1 + .1 * (1 - z)); px = dep.x + (ax - dep.x) * z; py = dep.y + (ay - dep.y) * z; }
       return { s: s, x: px - d[1] * m.iw * s, y: py - d[2] * m.ih * s }; }
     function image(m, c, al) {
       var im = m.xok ? m.x : m.lok ? m.l : null; if (!im || al <= 0) return;
@@ -349,7 +352,7 @@
       g.globalAlpha = al; g.drawImage(im, x0 * fx, y0 * fy, (x1 - x0) * fx, (y1 - y0) * fy, c.x + x0 * c.s, c.y + y0 * c.s, (x1 - x0) * c.s, (y1 - y0) * c.s); g.globalAlpha = 1; }
     function dessine() { sale = false; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.setTransform(K, 0, 0, K, 0, 0); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
       if (old) { var q = Math.min(1, old.q), c = old.c, f = 1 - .12 * q * q; image(old.m, { s: c.s * f, x: RX - (RX - c.x) * f, y: RY - (RY - c.y) * f }, 1 - q); }                  /* celle qu'on quitte s'éloigne et s'efface */
-      if (cur && ph >= 1 && en > 0) image(cur, cam(cur), Math.min(1, en * (dep ? 9 : 1.7))); }
+      if (cur && ph >= 1 && en > 0) { g.save(); if (dep && en < 1) lucarne(); image(cur, cam(cur), Math.min(1, en * (dep ? 12 : 1.7))); g.restore(); } }
     function pas(now) {
       raf = 0; var dt = Math.min(.05, Math.max(.001, (now - t0) / 1000)), bouge = false; t0 = now;
       if (cur && ph >= 1) {
@@ -540,32 +543,54 @@
   ];
   var UIU = {
     fr: { q: 'De si près,|que voyez-vous ?', ai: 'Promenez la souris pour regarder autour, puis choisissez.', at: 'À vous de choisir.', ch: 'Dites-le-moi', sv: 'Suivante', rg: 'Ouvrir un autre tiroir',
-      p: 'Ouvrez un tiroir, au hasard.', s: 'Une curiosité en sortira, vue de si près qu\'il faudra la deviner.', s1: 'Une curiosité découverte. Il reste seize tiroirs.', sn: '{a} curiosités découvertes sur dix-sept.', p1: 'Tous les tiroirs sont ouverts.', s2: 'Les dix-sept curiosités vous attendent sur leur étagère.', ti: 'Ouvrir le tiroir {i}',
+      p: 'Ouvrez un tiroir, au hasard.', s: 'Une curiosité en sortira, vue de si près qu\'il faudra la deviner.', s1: 'Une curiosité découverte. Il en reste seize à trouver.', sn: '{a} curiosités découvertes sur dix-sept.', p1: 'Tous les tiroirs sont ouverts.', s2: 'Les dix-sept curiosités vous attendent sur leur étagère.', ti: 'Ouvrir le tiroir {i}',
       nb: ['', 'Une', 'Deux', 'Trois', 'Quatre', 'Cinq', 'Six', 'Sept', 'Huit', 'Neuf', 'Dix', 'Onze', 'Douze', 'Treize', 'Quatorze', 'Quinze', 'Seize', 'Dix-sept'] },
     en: { q: 'So close,|what do you see?', ai: 'Move the mouse to look around, then choose.', at: 'It is for you to choose.', ch: 'Tell me', sv: 'Next', rg: 'Open another drawer',
-      p: 'Open a drawer, any drawer.', s: 'A curiosity will come out, seen so close that you will have to guess.', s1: 'One curiosity found. Sixteen drawers to go.', sn: '{a} curiosities found out of seventeen.', p1: 'Every drawer has been opened.', s2: 'The seventeen curiosities await you on their shelf.', ti: 'Open drawer {i}',
+      p: 'Open a drawer, any drawer.', s: 'A curiosity will come out, seen so close that you will have to guess.', s1: 'One curiosity found. Sixteen to go.', sn: '{a} curiosities found out of seventeen.', p1: 'Every drawer has been opened.', s2: 'The seventeen curiosities await you on their shelf.', ti: 'Open drawer {i}',
       nb: ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen'] }
   };
-  /* la définition de chaque curiosité, en une phrase ; de part et d'autre de l'étagère, du côté où l'objet se trouve, de haut en bas */
-  var DEF = [
-    { tete: ['Pendentif de verre phénicien ou carthaginois, porté contre le mauvais sort.', 'Phoenician or Carthaginian glass pendant, worn against bad luck.'],
-      paesina: ['Calcaire de Toscane où des oxydes ont dessiné un paysage.', 'Tuscan limestone in which oxides have drawn a landscape.'],
-      noix: ['Boule de buis sculptée, que l\'on ouvrait pour prier.', 'Carved boxwood ball, opened for prayer.'],
-      maison: ['Bague juive passée au doigt de la mariée pendant la cérémonie.', 'Jewish ring placed on the bride\'s finger during the ceremony.'],
-      labret: ['Bijou d\'or aztèque, porté à travers la lèvre inférieure.', 'Aztec gold jewel, worn through the lower lip.'],
-      neptune: ['Pendentif dont la perle irrégulière forme un monstre marin.', 'Pendant whose irregular pearl forms a sea monster.'],
-      pyrite: ['Sulfure de fer, qui pousse de lui-même en cubes.', 'Iron sulphide, which grows into cubes on its own.'],
-      berlin: ['Parure de fonte noire, reçue en échange de bijoux d\'or.', 'Black cast-iron jewellery, received in exchange for gold.'] },
-    { agate: ['Agate gravée, dont les veines dessinent un ciel de nuit.', 'Carved agate whose veins form a night sky.'],
-      goa: ['Remède doré que l\'on râpait dans sa boisson, et son écrin.', 'Gilded remedy that was scraped into a drink, and its case.'],
-      araignees: ['Bijou de nez du Pérou ancien, qui cachait la bouche.', 'Nose ornament from ancient Peru that hid the mouth.'],
-      crane: ['Montre d\'argent : le cadran se lit en ouvrant la mâchoire.', 'Silver watch: the dial is read by opening the jaw.'],
-      grenouille: ['Automate d\'or émaillé, qui s\'animait une fois remonté.', 'Enamelled gold automaton that came to life once wound.'],
-      amants: ['Grain de chapelet en ivoire : deux amants, et la Mort au dos.', 'Ivory rosary bead: two lovers, with Death on the back.'],
-      oeil: ['Miniature de l\'œil d\'un être aimé, portée sur soi.', 'Miniature of a loved one\'s eye, worn on the body.'],
-      pallasite: ['Tranche de météorite, sertie de cristaux d\'olivine.', 'Slice of meteorite, set with olivine crystals.'],
-      tigre: ['Collier indien de griffes montées sur or, pour la force.', 'Indian necklace of claws set in gold, worn for strength.'] }
-  ];
+  /* ───── l'étagère dessinée de « Tout voir ». ?ds=1 mise en volume au lavis d'encre ; 2 la même, rehaussée de couleurs ;
+     3 les curiosités sont gravées comme le meuble : la souris leur rend matière et couleur, et un clic fait entrer dans leur case, avec leur définition ───── */
+  var DS = (location.search.match(/[?&]ds=([123])/) || [])[1] || '';
+  function etagere(B) {
+    var L = B.L, v = B.v, q1 = B.q1, $ = B.$, sc = B.eta.sc, dz = q1('.cb-dz', sc), H = document.documentElement;
+    var p = document.createElement('p'); p.className = 'cb-tch'; p.textContent = L === 'fr' ? B.ty('Touchez une curiosité pour savoir ce que c\'est.') : 'Touch a curiosity to learn what it is.'; sc.after(p);   /* téléphone */
+    if (!DS) return;
+    H.classList.add('cds', 'cds' + DS); dz.src = B.D + 'meuble-' + (DS === '2' ? 2 : 1) + '.webp';
+    if (DS !== '3') return;
+    var but = {}; $('.cb-o', sc).forEach(function (b) { var k = b.dataset.k, g = document.createElement('img'), im = q1('img', b); but[k] = b;
+      g.className = 'cb-gv'; g.alt = ''; g.src = B.D + k + '-g.webp'; g.draggable = false; im.classList.add('cb-vr'); im.after(g);
+      b.addEventListener('mouseenter', function (e) { var r = b.getBoundingClientRect(); im.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%'); im.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%'); }); });
+    /* la feuille de la définition */
+    var fi = document.createElement('div'); fi.className = 'cb-fi cb-nf'; fi.setAttribute('role', 'dialog'); fi.setAttribute('aria-label', B.u.l); fi.hidden = true;
+    fi.innerHTML = '<div class="cb-fe"></div><button type="button" class="cb-x" aria-label="' + B.esc(B.u.x) + '"></button><div class="cb-tx"><p class="cb-no"></p><h3></h3><p class="cb-ac"></p><p class="cb-ex"></p><p class="cb-me"></p><p class="cb-ph"></p><p class="cb-nv"><button type="button" class="cb-pr">' + B.esc(B.u.p) + '</button><button type="button" class="cb-su">' + B.esc(B.u.s) + '</button></p></div>'; v.appendChild(fi);
+    var cur = -1, S0 = null, tf = 0;
+    function remplir(i) { var o = B.O[i], t = B.tx(o); q1('.cb-no', fi).textContent = B.u.n.replace('{i}', ordreE.indexOf(o[0]) + 1).replace('{n}', B.O.length); q1('h3', fi).textContent = t[0]; q1('.cb-ac', fi).textContent = t[1]; q1('.cb-ex', fi).innerHTML = B.ex(t[2]); q1('.cb-me', fi).innerHTML = B.ex(t[3]); q1('.cb-ph', fi).textContent = (o[3] !== B.MET ? B.u.ph : '') + o[3] + '.'; }
+    /* la caméra : l'étagère grandit jusqu'à ce que la case remplisse la partie libre de l'écran */
+    function cadre(k) { var b = but[k], tel = innerWidth < 760, W = v.offsetWidth, Hb = tel ? 330 : Math.min(v.offsetHeight, innerHeight / B.kz()), w = b.offsetWidth, h = b.offsetHeight, l0 = tel ? 0 : fi.offsetLeft + fi.offsetWidth, z = Math.min(Hb * (tel ? .66 : .6) / h, (W - l0) * .62 / w, tel ? 6 : 4.6);
+      var cx = tel ? W / 2 : l0 + (W - l0) / 2, cy = Hb * (tel ? .54 : .52); Z = [cx - S0.x - (b.offsetLeft + w / 2) * z, cy - S0.y - (b.offsetTop + h / 2) * z, z]; sc.style.transform = 'translate(' + Z[0] + 'px,' + Z[1] + 'px) scale(' + z + ')'; }
+    /* le meuble en double définition, chargé à la première case ouverte (ordinateur) */
+    function net() { if (dz.dataset.net || innerWidth < 760) return; dz.dataset.net = 1; var g = new Image(); g.src = B.D + 'meuble-1g.webp'; (g.decode ? g.decode() : Promise.resolve()).then(function () { dz.src = g.src; dz.style.clipPath = 'inset(0 0 1.5% 0)'; }).catch(function () {}); }
+    /* une fois dans la case, les objets hors de l'écran ne sont plus dessinés */
+    var th = 0, Z = [0, 0, 1];
+    function alleger() { clearTimeout(th); Object.keys(but).forEach(function (k) { but[k].classList.remove('cb-hors'); }); if (cur < 0) return;
+      th = setTimeout(function () { var W = v.offsetWidth, Hb = v.offsetHeight; Object.keys(but).forEach(function (k) { var b = but[k], x = S0.x + Z[0] + b.offsetLeft * Z[2], y = S0.y + Z[1] + b.offsetTop * Z[2]; b.classList.toggle('cb-hors', x + b.offsetWidth * Z[2] < -40 || x > W + 40 || y + b.offsetHeight * Z[2] < -40 || y > Hb + 40); }); }, 850); }
+    function eveil(k) { var b = but[k], im = q1('.cb-vr', b); b.classList.add('cb-vif'); if (!im.dataset.l) { im.dataset.l = 1; var g = new Image(); g.onload = function () { im.src = g.src; }; g.src = B.D + k + '-l.webp'; } }
+    function aller(k) { var i = B.IX[k], neuf = cur < 0, tel = innerWidth < 760; clearTimeout(tf); if (cur >= 0) but[B.O[cur][0]].classList.remove('cb-ici'); cur = i; but[k].classList.add('cb-ici');
+      if (neuf) { S0 = B.rel(sc); fi.hidden = false; remplir(i); void fi.offsetWidth; v.classList.add('cb-case'); var r = v.getBoundingClientRect(); if (r.top < 20 || r.top > 110) scrollBy({ top: r.top - 56, behavior: LENT ? 'auto' : 'smooth' }); }
+      else { fi.classList.add('cb-tr'); setTimeout(function () { remplir(i); fi.classList.remove('cb-tr'); if (tel) v.style.minHeight = fi.offsetTop + fi.offsetHeight + 24 + 'px'; }, 300); }
+      if (tel) v.style.minHeight = fi.offsetTop + fi.offsetHeight + 24 + 'px';
+      net(); alleger(); cadre(k); setTimeout(function () { eveil(k); }, neuf ? 420 : 520); setTimeout(function () { q1('.cb-x', fi).focus({ preventScroll: true }); }, 60); }
+    function sortir() { if (cur < 0) return; var b = but[B.O[cur][0]]; cur = -1; v.classList.remove('cb-case'); b.classList.remove('cb-ici'); sc.style.transform = ''; alleger(); v.style.minHeight = ''; tf = setTimeout(function () { fi.hidden = true; }, 700); b.focus({ preventScroll: true }); window.CB_SUR(''); }
+    /* de case en case, sans grand saut */
+    var ordreE = ['tete', 'maison', 'neptune', 'pyrite', 'berlin', 'labret', 'paesina', 'noix', 'crane', 'oeil', 'pallasite', 'tigre', 'grenouille', 'goa', 'agate', 'araignees', 'amants'];
+    function pas(d) { if (cur < 0) return; var j = ordreE.indexOf(B.O[cur][0]); aller(ordreE[(j + d + ordreE.length) % ordreE.length]); }
+    q1('.cb-x', fi).addEventListener('click', function (e) { e.stopPropagation(); sortir(); }); q1('.cb-pr', fi).addEventListener('click', function (e) { e.stopPropagation(); pas(-1); }); q1('.cb-su', fi).addEventListener('click', function (e) { e.stopPropagation(); pas(1); });
+    v.addEventListener('keydown', function (e) { if (cur < 0) return; if (e.key === 'Escape') { e.stopPropagation(); sortir(); } if (e.key === 'ArrowRight') pas(1); if (e.key === 'ArrowLeft') pas(-1); });
+    v.addEventListener('click', function (e) { if (cur >= 0 && !e.target.closest('.cb-nf')) sortir(); }); addEventListener('resize', function () { if (cur >= 0) sortir(); });
+    B.ouvrir = function (k) { if (cur >= 0 && B.O[cur][0] === k) sortir(); else aller(k); };
+    window.CB_CASE = aller; window.CB_CASE_X = sortir;
+  }
   function enUn(B) {
     var L = B.L, u = {}, a = UIU[L], v = B.v, q1 = B.q1, $ = B.$, cab = B.cab, eta = B.eta, vus = {}, jeu = false, survol = false, debut = false, ouverts = [];
     function t(s) { s = B.ty(s); return L === 'fr' ? B.nb(s) : s; }
@@ -575,24 +600,25 @@
     var iv = document.createElement('div'); iv.className = 'cb-iv'; iv.setAttribute('aria-live', 'polite'); iv.innerHTML = '<b></b><span></span>'; q1('.cb-sol', cab.el).after(iv);
     function dire() { var n = Object.keys(vus).length, tout = n === D6.length; q1('b', iv).textContent = tout ? u.p1 : u.p; q1('span', iv).textContent = tout ? u.s2 : !n ? u.s : n === 1 ? u.s1 : u.sn.replace('{a}', u.nb[n]); }
     dire();
-    /* les définitions, autour de l'étagère */
-    DEF.forEach(function (d, c) { var ol = document.createElement('ol'); ol.className = 'cb-df cb-df' + c;
-      ol.innerHTML = Object.keys(d).map(function (k) { return '<li><button type="button" class="cb-bd" data-k="' + k + '" data-cb="1"><b>' + B.esc(B.tx(B.O[B.IX[k]])[0]) + '</b><span>' + B.esc(t(d[k][L === 'fr' ? 0 : 1])) + '</span></button></li>'; }).join(''); eta.el.insertBefore(ol, q1('.cb-tv', eta.el)); });
-    $('.cb-bd', eta.el).forEach(function (b) { var k = b.dataset.k; b.addEventListener('mouseenter', function () { window.CB_SUR(k); }); b.addEventListener('mouseleave', function () { window.CB_SUR(''); }); b.addEventListener('focus', function () { window.CB_SUR(k); }); b.addEventListener('blur', function () { window.CB_SUR(''); });
-      b.addEventListener('click', function (e) { e.stopPropagation(); B.ouvrir(k); }); });
+    etagere(B);
     var G = devinez(B, { q: u.q, ai: u.ai, at: u.at, ch: u.ch, sv: u.sv, rg: u.rg, suite: function () { return -1; }, trouve: function (k) { vus[k] = 1; dire(); }, quitte: function (k, r) { ranger(B, k, r, function () { jeu = false; });
       var h = v.getBoundingClientRect().top; if (h < 20) scrollBy({ top: h - 56, behavior: LENT ? 'auto' : 'smooth' }); } });          /* au téléphone, on a pu descendre pour lire : l'armoire revient sous les yeux */
+    /* les petites boîtes du haut : chacune est un tiroir. Quatre n'ont pas de curiosité à elles (x1 à x4) ; celle qu'on ouvre prend au hasard une curiosité pas encore vue */
+    var mb = q1('.cb-mb', cab.sc);
+    [[791.9, 164, 78.6, 47.8], [744.7, 46.6, 39, 48.6], [744.7, 104.8, 39, 47.3], [744.7, 162.6, 39, 48.8]].forEach(function (r, i) { var p = cab.place(r), b = document.createElement('button'); b.type = 'button'; b.className = 'cb-ti cb-pt' + (i ? ' cb-pg' : ''); b.dataset.k = 'x' + (i + 1); b.style.cssText = p[0]; b.innerHTML = '<span class="cb-fa" style="' + p[1] + '"></span>'; mb.appendChild(b); });
+    var pg = cab.place([593, 42, 151.7, 175]), po = document.createElement('span'); po.className = 'cb-vtl'; po.style.cssText = pg[0]; po.innerHTML = '<span class="cb-fa" style="' + pg[1] + '"></span>'; mb.appendChild(po);   /* le vantail ouvert, devant les boîtes de gauche */
+    function vrai(b) { var k = b.dataset.k; if (B.IX[k] != null) return k; var l = B.SEQ.filter(function (c) { return !vus[c]; }); if (!l.length) l = B.SEQ; var n = l[Math.floor(Math.random() * l.length)]; cab.tiroir(n).dataset.k = k; b.dataset.k = n; return n; }
     function op(k, oui) { cab.tiroir(k).classList.toggle('cb-op', oui); }
     function fermer() { ouverts.forEach(function (o) { clearTimeout(o.t); op(o.k, false); }); ouverts = []; }
     /* un tiroir s'ouvre, reste un instant, se referme */
     function entrouvre(k, ms) { var o = { k: k }; op(k, true); o.t = setTimeout(function () { op(k, false); ouverts.splice(ouverts.indexOf(o), 1); }, ms); ouverts.push(o); }
     function libre() { return !jeu && !survol && !B.dessin() && !v.classList.contains('cb-chg'); }
-    function prendre(k) { if (jeu || B.dessin() || v.classList.contains('cb-chg')) return; jeu = true; fermer(); G.charge(k); op(k, true);
+    function prendre(k) { if (jeu || B.dessin() || v.classList.contains('cb-chg')) return; jeu = true; fermer(); k = vrai(cab.tiroir(k)); G.charge(k); op(k, true);
       var r = v.getBoundingClientRect(); if (r.top < 20 || r.top > 110) scrollBy({ top: r.top - 56, behavior: LENT ? 'auto' : 'smooth' });
-      setTimeout(function () { var m = milieu(B, k); m.mb.style.transformOrigin = m.ox + 'px ' + m.oy + 'px'; v.classList.add('cb-jeu'); G.entrer(k, LENT ? null : { x: m.x, y: m.y, w: m.w * .45 }); }, LENT ? 0 : 520); }
-    $('.cb-ti', cab.sc).forEach(function (b, i) { var k = b.dataset.k; b.setAttribute('aria-label', u.ti.replace('{i}', i + 1));
-      b.addEventListener('mouseenter', function () { if (jeu) return; survol = true; fermer(); op(k, true); G.charge(k); }); b.addEventListener('mouseleave', function () { survol = false; if (!jeu) op(k, false); });
-      b.addEventListener('click', function (e) { e.stopPropagation(); prendre(k); }); });
+      setTimeout(function () { var m = milieu(B, k); m.mb.style.transformOrigin = m.ox + 'px ' + m.oy + 'px'; v.classList.add('cb-jeu'); G.entrer(k, LENT ? null : { x: m.x, y: m.y, w: m.w * .45 }); }, LENT ? 0 : 280); }
+    $('.cb-ti', cab.sc).forEach(function (b, i) { b.setAttribute('aria-label', u.ti.replace('{i}', i + 1));
+      b.addEventListener('mouseenter', function () { if (jeu) return; survol = true; fermer(); var k = vrai(b); op(k, true); G.charge(k); }); b.addEventListener('mouseleave', function () { survol = false; if (!jeu) b.classList.remove('cb-op'); });
+      b.addEventListener('click', function (e) { e.stopPropagation(); prendre(b.dataset.k); }); });
     /* un clic à côté, sur le meuble, ouvre le tiroir le plus proche : au doigt, les tiroirs sont petits */
     q1('.cb-mb', cab.sc).addEventListener('click', function (e) { var d0 = 1e9, k0 = ''; e.stopPropagation(); $('.cb-ti', cab.sc).forEach(function (b) { var r = b.getBoundingClientRect(), d = Math.hypot(Math.max(r.left - e.clientX, 0, e.clientX - r.right), Math.max(r.top - e.clientY, 0, e.clientY - r.bottom)); if (d < d0) { d0 = d; k0 = b.dataset.k; } }); prendre(k0); });
     /* à l'arrivée, les tiroirs s'ouvrent un à un, comme une vague ; ensuite, un de temps en temps, parmi ceux qu'on n'a pas vus */
@@ -603,7 +629,7 @@
     window.CU_PRENDRE = prendre; window.CR_SORTIR = G.sortir;
   }
   /* l'ordre de la vague : de haut en bas, une fois à gauche, une fois à droite */
-  var ORD = ['noix', 'tete', 'agate', 'paesina', 'maison', 'araignees', 'labret', 'crane', 'grenouille', 'pyrite', 'pallasite', 'berlin', 'oeil', 'tigre', 'neptune', 'goa', 'amants'];
+  var ORD = ['x2', 'noix', 'x3', 'paesina', 'x4', 'x1', 'tete', 'agate', 'maison', 'araignees', 'labret', 'crane', 'grenouille', 'pyrite', 'pallasite', 'berlin', 'oeil', 'tigre', 'neptune', 'goa', 'amants'];
 
   window.CB_ESSAIS = function (B) { var f = { '4': tableau, '5': suspendus, '6': devinez, a: collection, b: moyeu, c: moyeu, v: alaSuite, u: enUn }[B.V]; if (f) f(B); };
 })();

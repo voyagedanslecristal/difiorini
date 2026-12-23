@@ -7,7 +7,8 @@ html.bd #host .hr-f .hr-t>.bd-et{position:absolute;left:0;right:0;bottom:0;opaci
 html.bd #host .hr-f .hr-t>.bd-et.on{opacity:1;transition:opacity .9s ease .55s}
 @media (min-width:901px){
 html.bd #host .hr-f .hr-b{bottom:54px!important}
-html.bd #host .hr-f .hr-c{bottom:19px!important}
+/* le crédit de l'œuvre : petit, en minuscules, dans le coin de l'image (23 déc.) ; même dessin que .tj-c dans le menu */
+html.bd #host .hr-f .hr-c{right:14px!important;bottom:10px!important;max-width:60%;font-size:8px!important;letter-spacing:.03em!important;text-transform:none!important;color:rgba(255,255,255,.55)!important}
 html.bd #host .hr-f .hr-n{display:none}
 html.bd #host .hr-f .hr-l{position:relative;border-top:0;padding-top:0}
 html.bd #host .hr-f .hr-l a{position:relative;opacity:.66;transition:opacity .9s ease}

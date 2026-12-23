@@ -1109,6 +1109,7 @@
   function yearOf(i) { var p = window.PL && window.PL[i]; return p && ATD[p.k] ? ATD[p.k][0] : 0; }
   function eraOf(y) { for (var e = 0; e < ERAS.length; e++) if (y >= ERAS[e].a && y <= ERAS[e].b) return e; return 5; }
   function dateOf(i) { var p = window.PL && window.PL[i]; return p && ATD[p.k] ? ATD[p.k][{ fr: 1, en: 2, it: 3, zh: 4 }[L4()]] : ''; }
+  window.__atDate = dateOf;   /* la frise (v21.js) écrit la date du lieu sans attendre la fiche */
   function pinXY(p) { var m = /translate\(([-\d.]+)px,\s*([-\d.]+)px\)/.exec(p.style.transform || ''); return m ? [+m[1], +m[2]] : null; }
   function vis(p) { return parseFloat(p.style.opacity) > .05; }
 
@@ -1335,7 +1336,7 @@
   var rulEl = null, rulK = '';
   var VOY = { fr: ['Voyager dans le temps', 'Arrêter le voyage'], en: ['Travel through time', 'Stop the journey'], it: ['Viaggio nel tempo', 'Ferma il viaggio'], zh: ['穿越时间', '停止'] };
   var voyT = 0;
-  function voyStop() { if (!voyT) return; clearInterval(voyT); voyT = 0; rulK = ''; rule7(); }
+  function voyStop() { if (!voyT) return; clearInterval(voyT); voyT = 0; window.__VOY = 0; rulK = ''; rule7(); }
   function voyStep() {
     var r = atR(); if (!r || !window.__go) { voyStop(); return; }
     var ord = chrono().filter(function (i) { return eraSel < 0 || eraOf(yearOf(i)) === eraSel; }); if (!ord.length) { voyStop(); return; }
@@ -1345,7 +1346,7 @@
     if (voyT) return; var r = atR(); if (!r) return;
     var ord = chrono().filter(function (i) { return eraSel < 0 || eraOf(yearOf(i)) === eraSel; });
     if (ord.length && window.__go) window.__go(ord[0]);                       /* du plus ancien au plus récent */
-    voyT = setInterval(voyStep, 4200); rulK = ''; rule7();
+    window.__VOY = 1; voyT = setInterval(voyStep, 1600);   /* 23 décembre (Laura-Rachel) : « en accéléré, tout en laissant voir les lieux et infos » : un lieu toutes les 1,6 s (4,2 s avant), la fiche change sans s'effacer */ rulK = ''; rule7();
   }
   /* un clic ailleurs arrête le voyage */
   document.addEventListener('pointerdown', function (e) { if (!voyT) return; var pa = e.composedPath ? e.composedPath() : [e.target]; for (var i = 0; i < pa.length; i++) if (pa[i].classList && pa[i].classList.contains('mp-voy')) return; voyStop(); }, true);

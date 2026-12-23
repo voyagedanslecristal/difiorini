@@ -8,8 +8,8 @@
   var q = location.search, H = document.documentElement, V = {};
   /* validé par Laura-Rachel le 22 décembre (« je valide ») : sa frise des époques en grand, seule chronologie, l'époque survolée s'ouvre (ep=b) ;
      le ciel emplit toute la section (ci=1) ; trois légendes sous le globe (al=4). Sur écran large seulement : le téléphone garde l'atlas d'avant. */
-  var DEF = { ep: 'b', /* al : le 22 décembre au soir, Laura-Rachel revient à l'almanach compact (?al=4 remet les trois légendes) */ tl: '2', fz: '5' };   /* 22 décembre, 12 h 05 (Laura-Rachel) : « les étoiles autour du globe ne doivent pas dépasser partout ailleurs, finalement, car ça gêne la lecture » : le ciel reste autour du globe (?ci=1 le fait déborder) · fz 5 : « la poussière d'étoiles », choisie par Laura-Rachel le 22 décembre */
-  ['ep', 'rg', 'al', 'ci', 'tl', 'fz'].forEach(function (k) { var m = q.match(new RegExp('[?&]' + k + '=([0-9a-z]+)')), v = m ? m[1] : DEF[k]; if (v && v !== '0') { V[k] = v; H.classList.add('v21-' + k + v); } });
+  var DEF = { ep: 'b', /* al : le 22 décembre au soir, Laura-Rachel revient à l'almanach compact (?al=4 remet les trois légendes) */ tl: '2', fz: '5', bg: '1', vp: '2', fy: '1' };   /* fy 1 : « l'étoile », finition de la frise choisie par Laura-Rachel le 23 décembre */   /* bg 1 : « une seule ligne », choisie par Laura-Rachel le 23 décembre (?bg=0 : l'almanach d'avant) */   /* 22 décembre, 12 h 05 (Laura-Rachel) : « les étoiles autour du globe ne doivent pas dépasser partout ailleurs, finalement, car ça gêne la lecture » : le ciel reste autour du globe (?ci=1 le fait déborder) · fz 5 : « la poussière d'étoiles », choisie par Laura-Rachel le 22 décembre */
+  ['ep', 'rg', 'al', 'ci', 'tl', 'fz', 'bg', 'vp', 'fy'].forEach(function (k) { var m = q.match(new RegExp('[?&]' + k + '=([0-9a-z]+)')), v = m ? m[1] : DEF[k]; if (v && v !== '0') { V[k] = v; H.classList.add('v21-' + k + v); } });
   if (V.ep === '6' || V.ep === '7') H.classList.add('v21-ep4');                /* quatrième tour : mêmes bases que le 4, bijoux beaucoup plus grands */
   function root() { var h = document.querySelector('#host .tg-h'); return h && h.shadowRoot; }
   /* 22 décembre : en-tête léger (?tl=) ; le nom du lieu, dans la fiche, descend de 73 à 54 px */
@@ -18,7 +18,7 @@
          et « Voir … de près » ne recouvre plus la légende de la Lune : il monte au-dessus de la ligne lieu / Soleil / Lune, sur un fond plein */
       (window.innerWidth >= 760 ? '#nc .nn{font-size:46px!important;line-height:1.3!important}#mp-ad{font-size:20px!important}#nc .nt{font-size:18.5px!important;line-height:1.45!important}#nc .cot{font-size:15px!important}' + (V.al === '4' ? '#mp-czb{bottom:118px!important;background:rgba(246,243,236,.95)!important}' : '') : '') + (window.innerWidth < 760 ? '#stage{height:' + (window.V21PH || 600) + 'px!important}#nc .nn{font-size:44px!important}#card{margin-top:30px!important}' +
       /* « trop disparate » : sous le globe, deux lignes rangées sur la marge du texte : « Voir de près » et le zoom, puis le Soleil et la Lune */
-      '#stage .tools{top:auto!important;bottom:0!important;right:0!important}#mp-czb{top:auto!important;left:0!important;right:auto!important;bottom:1px!important}#stage .hlw{top:auto!important;left:0!important;right:0!important;bottom:54px!important;border-top:1px solid rgba(38,34,30,.16);border-bottom:1px solid rgba(38,34,30,.16);padding:12px 0 12px}'   /* 13 h 02 : « le Voir Paris de près doit être en dessous » */ : '');   /* téléphone, 22 décembre : « plus aéré, c'est fouillis » : de l'air autour du globe */ r.appendChild(st); }, 300); }
+      '#stage .tools{top:auto!important;bottom:0!important;right:0!important}#mp-czb{top:auto!important;left:0!important;right:auto!important;bottom:1px!important}#stage .hlw{top:auto!important;left:0!important;right:0!important;bottom:54px!important;border-top:1px solid rgba(38,34,30,.16);border-bottom:1px solid rgba(38,34,30,.16);padding:12px 0 12px}'   /* 13 h 02 : « le Voir Paris de près doit être en dessous » */ : '');   /* téléphone, 22 décembre : « plus aéré, c'est fouillis » : de l'air autour du globe */ r.appendChild(st); setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 60); }, 300); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   /* ——— la frise du temps ——— */
@@ -138,9 +138,12 @@
     var on = rl.querySelector('.tk.on'), oi = on ? on.dataset.i : '', hv = era.__hv != null ? era.__hv : (window.V21HV != null ? String(window.V21HV) : null), cur = hv != null ? hv : oi, tg = null;
     [].forEach.call(era.querySelectorAll('.v21-t'), function (u) { var o = u.dataset.i === oi, h = u.dataset.i === hv; if (u.classList.contains('on') !== o) u.classList.toggle('on', o); if (u.classList.contains('hv') !== h) u.classList.toggle('hv', h); if (u.dataset.i === cur) tg = u; });
     var lb2 = era.querySelector('.v21-lb'); if (!tg) { lb2.style.opacity = 0; return; }
-    var p = PL[+cur], ad = root() && root().getElementById('mp-ad'), r1 = tg.getBoundingClientRect(), r0 = era.getBoundingClientRect(), x = r1.left - r0.left, dt = cur === oi && ad ? ad.textContent : '';
-    if (lb2.dataset.s !== cur + '|' + dt + '|' + p.n) { lb2.dataset.s = cur + '|' + dt + '|' + p.n; lb2.querySelector('b').textContent = p.n; lb2.querySelector('em').textContent = dt; }
-    var hw = lb2.offsetWidth / 2; lb2.style.left = Math.max(hw, Math.min(r0.width - hw, x)).toFixed(1) + 'px'; lb2.style.setProperty('--lx', x.toFixed(1) + 'px'); lb2.style.opacity = 1;
+    var p = PL[+cur], ad = root() && root().getElementById('mp-ad'), r1 = tg.getBoundingClientRect(), r0 = era.getBoundingClientRect(), x = r1.left + r1.width / 2 - r0.left,   /* l'axe de l'étoile */ dt = window.__atDate ? (window.__atDate(+cur) || '') : (cur === oi && ad ? ad.textContent : '');   /* 23 décembre : pendant « Voyager dans le temps », l'étiquette prenait le nom du lieu suivant avec la date du précédent */
+    if (lb2.dataset.s !== cur + '|' + dt + '|' + p.n) { lb2.dataset.s = cur + '|' + dt + '|' + p.n; lb2.classList.remove('v21-in'); void lb2.offsetWidth; lb2.classList.add('v21-in'); lb2.querySelector('b').textContent = p.n; lb2.querySelector('em').textContent = dt; }
+    /* 23 décembre : l'étiquette se place sur l'axe de l'étoile par mesure directe (elle tombait une soixantaine de pixels à côté) : on pose, on mesure, on corrige l'écart */
+    var rl0 = lb2.getBoundingClientRect(), w = rl0.width, cible = Math.max(r0.left + w / 2, Math.min(r0.right - w / 2, r1.left + r1.width / 2)), ec = cible - (rl0.left + w / 2);
+    if (Math.abs(ec) > .4) { lb2.style.left = ((parseFloat(lb2.style.left) || 0) + ec).toFixed(1) + 'px'; }
+    lb2.style.setProperty('--dx', (r1.left + r1.width / 2 - cible).toFixed(1) + 'px'); lb2.style.setProperty('--sy', (parseFloat(tg.style.top) || 0).toFixed(1) + 'px'); lb2.style.opacity = 1;
   }
   if (V.ep === 'a' || V.ep === 'b') setInterval(frise, 150);
 
@@ -204,4 +207,108 @@
     if (V.al === '4') { hl.innerHTML = '<span class="v21o"><span><small>' + esc(d.n) + '</small><b>' + esc(d.h) + '</b><cite>' + esc(d.sl) + '</cite></span><span><small>' + esc(d.a[0]) + '</small><b>' + esc(d.rs[0]) + ' – ' + esc(d.rs[1]) + '</b><cite>' + esc(d.a[1].toLowerCase()) + ' · ' + esc(d.a[2].toLowerCase()) + '</cite></span><span><small>' + esc(d.a[3]) + '</small><b class="m">' + d.moon + '</b><cite>' + esc(d.ph.toLowerCase()) + '</cite></span></span>'; return; }
     hl.innerHTML = '<span class="v21a' + (V.al === '2' ? ' hz' : '') + '">' + (V.al === '1' ? cadran(d) : horizon(d)) + '<span class="tx"><b>' + esc(d.h) + '</b><cite>' + esc(d.n) + ', ' + esc(d.sl) + '</cite>' + (V.al === '2' ? '<small>' + d.moon + esc(d.ph) + '</small>' : '<small>' + esc(d.ph) + '</small>') + '</span></span>';
   };
+  /* ——— 23 décembre, 8 h 24 (Laura-Rachel) : « il faut améliorer l'apparition de ces éléments, c'est encore très fouillis ; Voir de près devrait être ailleurs ». Trois compositions à l'essai (rien sans ?bg=) :
+     ?bg=1 la ligne : un filet, le soleil, la lune, le zoom ; « Voir … de près » sous la carte gravée de la fiche
+     ?bg=2 la phrase : l'almanach s'écrit en une phrase centrée sous le globe ; « voir de près » au bout des coordonnées
+     ?bg=3 le ciel : les heures sous le Soleil dessiné, la phase sous la Lune dessinée ; sous le globe, un seul objet : − Voir … de près +
+     Dans les trois : l'heure n'est plus répétée (elle est dans la fiche), les étoiles s'écartent du texte, « Voyager dans le temps » rejoint la frise du temps.
+     Téléphone : « Voir … de près » reste sous le globe, tout en bas (sa règle du 22 décembre). ——— */
+  if (V.bg) (function () {
+    var B = V.bg, TEL = function () { return window.innerWidth < 760; };
+    window.V21BG = B;                                                         /* globe-ciel.js : étoiles écartées des textes ; bg=3 écrit les heures et la phase dans le ciel */
+    var PRES = { fr: 'voir de près', en: 'see it up close', it: 'da vicino', zh: '近看' };
+    var SOL = '<svg class="so" viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="#C09A3E" stroke-width=".7"/><circle cx="10" cy="10" r="5" fill="#D2A94B"/></svg>';
+    var CSS = '#stage .hlw{pointer-events:none}.hl.alm{display:flex!important;text-transform:none;letter-spacing:0;color:#4E463E}.hl.alm svg{flex:none;display:block}' +
+      '@keyframes v21in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}' +
+      '.v21l>*,.v21p>*{animation:v21in .9s cubic-bezier(.2,.7,.2,1) both}.v21l>*:nth-child(2),.v21p>*:nth-child(2){animation-delay:.16s}' +
+      /* le zoom : deux signes nus, sans cases */
+      '#stage .tools{gap:0;align-items:center}#stage .tools button{border:0!important;background:none!important;width:36px;height:36px;padding:0;font:300 21px/1 Outfit,sans-serif;color:#26221E;transition:color .25s}#stage .tools #zo{order:-1}#stage .tools button:hover{color:#A12C1C}' +
+      /* « voir de près », dans la fiche */
+      '.v21v{appearance:none;background:none;border:0;padding:0;margin:0;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font:italic 400 18.5px/1.2 "EB Garamond","Noto Serif SC",serif;color:#26221E;animation:v21in .9s .1s both;transition:color .25s}.v21v svg{width:16px;height:16px;color:#A8843F;flex:none}.v21v span{border-bottom:1px solid rgba(168,132,63,.6);padding-bottom:2px;transition:border-color .25s}.v21v:hover,.v21v:hover svg{color:#A12C1C}.v21v:hover span{border-color:#A12C1C}.v21v:focus-visible,#mp-czb:focus-visible,#stage .tools button:focus-visible{outline:1px solid #A12C1C;outline-offset:4px}' +
+      '.v21v[hidden]{display:none!important}#mp-czb{white-space:nowrap}#atlas.zh .v21v,#atlas.zh .v21p,#atlas.zh #mp-czb{font-style:normal!important}' +
+      '#atlas[data-cz="1"] .hlw .hl{color:#26221E;text-shadow:0 0 5px #F1EADC,0 0 5px #F1EADC,0 0 9px #F1EADC,0 0 14px #F1EADC,0 0 20px #F1EADC!important}#atlas[data-cz="1"] .hlw .hl svg{filter:drop-shadow(0 0 5px #F1EADC)}' +
+      '@media (prefers-reduced-motion:reduce){.v21l>*,.v21p>*,.v21v{animation:none}}' +
+      (B === '1' ?
+        '#stage .hlw{left:0!important;right:0!important;bottom:0!important}.hl.alm{border-top:1px solid rgba(168,132,63,.45);padding:0;height:46px;align-items:center}.v21l{display:flex;gap:34px;align-items:center;font:400 17px/1 "EB Garamond","Noto Serif SC",serif;font-variant-numeric:lining-nums}.v21l>span{display:flex;gap:10px;align-items:center;white-space:nowrap}.v21l svg{width:19px;height:19px}' +
+        '#stage .tools{bottom:5px!important;right:-10px!important}#nc .v21v{display:flex;width:max-content;margin:8px auto 0}#nc #mp-ai{cursor:zoom-in;pointer-events:auto}' : '') +
+      (B === '2' ?
+        '#stage .hlw{left:0!important;right:0!important;bottom:4px!important}.hl.alm{justify-content:center;padding-left:8%}.v21p{display:block;text-align:center;font:italic 400 18.5px/1.45 "EB Garamond","Noto Serif SC",serif;font-variant-numeric:lining-nums}.v21p>span{display:block;white-space:nowrap}' +
+        '#stage .tools{bottom:auto!important;top:50%!important;right:-12px!important;flex-direction:column}#atlas #stage .tools #zo{order:1}#nc .nco{position:relative}#nc .v21v{position:absolute;right:0;top:0;translate:0 -3px;font-size:17.5px}' : '') +
+      (B === '3' ? '@media (min-width:760px){.hl.alm{display:none!important}}' : '') +
+      /* en vue de près, le bouton du globe : un mot, sans pastille */
+      '@media (min-width:760px){' + (B === '3' ?
+        '#mp-czb{left:54%!important;right:auto!important;bottom:6px!important;translate:-50% 0;height:40px;padding:0 58px;gap:10px;border:1px solid rgba(168,132,63,.5);background:rgba(246,243,236,.55);box-shadow:none;border-radius:20px;font:italic 400 18px/1 "EB Garamond","Noto Serif SC",serif;letter-spacing:0;text-transform:none;white-space:nowrap}#mp-czb .i{color:#A8843F}#mp-czb:hover{color:#A12C1C;background:rgba(246,243,236,.95)}' +
+        '#stage .tools{left:54%!important;right:auto!important;bottom:6px!important;height:40px;width:var(--bw,250px);translate:-50% 0;justify-content:space-between;z-index:7;pointer-events:none!important;padding:0 8px;box-sizing:border-box}#stage .tools button{pointer-events:auto}#atlas[data-cz] .tools button{pointer-events:none}#atlas[data-cz] #mp-czb{padding:0 26px;background:rgba(246,243,236,.92)}' :
+        '#atlas:not([data-cz]) #mp-czb{opacity:0!important;visibility:hidden!important;pointer-events:none}#mp-czb{bottom:' + (B === '1' ? 62 : 72) + 'px!important;box-shadow:none;border-color:rgba(168,132,63,.5);background:rgba(246,243,236,.92)!important;font:italic 400 17.5px/1 "EB Garamond","Noto Serif SC",serif;letter-spacing:0;text-transform:none}') + '}' +
+      '@media (max-width:759px){.v21v{display:none!important}#stage .tools{top:auto!important;bottom:0!important;right:-10px!important;flex-direction:row}#atlas #stage .tools #zo{order:-1}#stage .tools button{width:44px;height:44px}' +
+        '#mp-czb{left:0!important;bottom:0!important;height:44px!important;padding:0!important;border:0;background:none!important;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;font:italic 400 19px/1 "EB Garamond","Noto Serif SC",serif;letter-spacing:0;text-transform:none}#mp-czb .i{color:#A8843F}#mp-czb .t{border-bottom:1px solid rgba(168,132,63,.6);padding-bottom:3px}' +
+        (B === '1' ? '#stage .hlw{border:0!important;padding:0!important;bottom:48px!important}.hl.alm{border-bottom:1px solid rgba(168,132,63,.45);height:50px}.v21l{font-size:15.5px;gap:10px;justify-content:space-between;width:100%}.v21l>span{gap:7px}.v21l .mo{display:none}.v21l svg{width:17px;height:17px}' : '') +
+        (B === '2' ? '#stage .hlw{border:0!important;padding:0!important;bottom:62px!important}.hl.alm{padding:0}.v21p{font-size:17.5px}.v21p>span{white-space:normal}' : '') +
+        (B === '3' ? '#stage .hlw{border:0!important;padding:0!important;bottom:62px!important}.hl.alm{padding:0;justify-content:center}.v21p{display:block;text-align:center;font:italic 400 17.5px/1.45 "EB Garamond","Noto Serif SC",serif;font-variant-numeric:lining-nums}.v21p>span{display:block}#mp-czb{left:50%!important;translate:-50% 0}#stage .tools{left:0!important;right:0!important;justify-content:space-between;pointer-events:none!important;border-top:1px solid rgba(168,132,63,.45);padding-top:4px}#stage .tools button{pointer-events:auto}#atlas[data-cz] .tools button{pointer-events:none}' : '') + '}';
+    var st0 = document.createElement('style');                                /* « Voyager dans le temps » : sur la ligne de l'index, au départ de la frise */
+    st0.textContent = '#host .tg > .mp-rule.v19{position:absolute!important;left:0;top:var(--v21-voy,88px);width:auto!important;min-height:0!important;margin:0!important;height:auto!important;z-index:4}#host .tg > .mp-rule.v19 .mp-voy{position:static!important;padding:0!important;white-space:nowrap}#host .tg > .mp-rule.v19 .mp-rl{position:absolute!important;width:var(--v21-w,972px)}#host .tg{position:relative}' +
+      '@media (min-width:760px){#host .tg > .mp-ixb{translate:0 4px}}@media (max-width:759px){html[class*=v21-tl] #host .tg > .mp-era.v19{margin-top:66px!important}#host .tg > .mp-rule.v19 .mp-voy{padding:10px 0!important}}';
+    document.head.appendChild(st0);
+    /* 23 décembre, 9 h 04 (Laura-Rachel, sur « Voir Kimberley de près ») : « plus élégant, pas animé ». Compositions immobiles, sans loupe ni soulignement (rien sans ?vp=) :
+       ?vp=1 en petites capitales au-dessus du nom, comme « Septembre 1792 / Paris » sur la frise · ?vp=2 le nom en grand, « voir » et « de près » en italique d'or autour · ?vp=3 une ligne de capitales espacées, comme la légende d'une planche gravée */
+    if (V.vp) {
+      var T1 = V.vp === '1' ? '{display:block;text-align:center;white-space:nowrap}§ .p{display:block;font:500 9.5px/1 Outfit,"Noto Serif SC",sans-serif;letter-spacing:.24em;margin-right:-.24em;text-transform:uppercase;color:#8A682C}§ .n{display:block;margin-top:9px;font:400 28px/1.05 "Libre Caslon Display","EB Garamond","Noto Serif SC",serif;color:#26221E}'
+        : V.vp === '2' ? '{display:block;white-space:nowrap;font:italic 400 18.5px/1.1 "EB Garamond","Noto Serif SC",serif;color:#8A682C}§ .n{font:400 29px/1.1 "Libre Caslon Display","EB Garamond","Noto Serif SC",serif;color:#26221E;margin:0 .1em}'
+        : '{display:block;white-space:nowrap;font:400 14.5px/1.2 "Libre Caslon Display","EB Garamond","Noto Serif SC",serif;letter-spacing:.2em;margin-right:-.2em;text-transform:uppercase;color:#6B5630}';
+      CSS += '#nc .v21v{display:block;margin:' + (V.vp === '1' ? 16 : 14) + 'px auto 0;animation:none}#nc .v21v .t0' + T1.replace(/§/g, '#nc .v21v') + '#nc .v21v span{border:0;padding:0;transition:color .2s}#nc .v21v:hover span{color:#A12C1C}' +
+        '@media (max-width:759px){#mp-czb .i{display:none!important}#mp-czb .t{border:0!important;padding:' + (V.vp === '1' ? '6px 0 0' : '0') + '!important}#mp-czb .t0' + T1.replace(/§/g, '#mp-czb').replace('text-align:center', 'text-align:left').replace(/29px|28px/, '24px').replace('18.5px', '17px').replace('14.5px', '13px').replace('letter-spacing:.2em', 'letter-spacing:.13em').replace('margin-top:9px', 'margin-top:6px') + '}';
+    }
+    /* le texte composé : le bouton de mep.js donne la phrase dans la langue du moment ; le nom du lieu y est mis à part */
+    function compose(tout, lg) {
+      var on = document.querySelector('#host .mp-rl .tk.on'), pl = on && window.PL && window.PL[+on.dataset.i], nom = pl ? pl.n : '', k = nom ? tout.indexOf(nom) : -1; if (k < 0) return '';
+      var n = '<span class="n">' + esc(nom) + '</span>';
+      return '<span class="t0">' + (V.vp === '1' ? '<span class="p">' + esc(PRES[lg] || PRES.en) + '</span>' + n : esc(tout.slice(0, k)) + (V.vp === '2' ? n : esc(nom)) + esc(tout.slice(k + nom.length))) + '</span>';
+    }
+    function approche(v, z, lg) {
+      var tout = z.dataset.t || ''; if (v.dataset.t === tout + lg) return; var h = compose(tout, lg); if (!h) return;
+      v.dataset.t = tout + lg; v.setAttribute('aria-label', tout); v.innerHTML = h;
+    }
+    if (V.vp) setInterval(function () {                                       /* téléphone : même écriture pour le bouton sous le globe */
+      if (!TEL()) return; var r = root(), z = r && r.getElementById('mp-czb'), t = z && z.lastChild; if (!z || !z.dataset.t || t.querySelector('.t0') || (r.getElementById('atlas') || {}).dataset.cz) return;
+      var h = compose(z.dataset.t, (H.lang || 'fr').slice(0, 2)); if (h) t.innerHTML = h;
+    }, 150);
+    window.V21AL = function (hl, d) {
+      var lg = (H.lang || 'fr').slice(0, 2), sig = [B, d.n, d.rs.join(), d.ph, lg, TEL()].join('|'); if (hl.dataset.v21 === sig && (hl.firstChild || B === '3')) return; hl.dataset.v21 = sig;
+      var a = esc(d.rs[0]), b = esc(d.rs[1]), ok = a && b, ph = esc(d.ph.toLowerCase());
+      window.V21SK = { sun: ok ? d.rs[0] + ' – ' + d.rs[1] : '', moon: d.ph.toLowerCase().replace(/^lune /, '').replace(/^luna /, '') };
+      if (B === '1') hl.innerHTML = '<span class="v21l">' + (ok ? '<span>' + SOL + '<span class="mo">' + esc(d.a[0]) + '</span><span>' + a + ' – ' + b + '</span></span>' : '') + '<span>' + d.moon + ph + '</span></span>';
+      else if (B === '2' || TEL()) {                                         /* sur téléphone, le ciel est trop serré pour porter les heures : la phrase y remplace */
+        var P1 = { fr: ['Ici, le soleil se lève à ' + a + ' et se couche à ' + b + '.', 'Cette nuit, ' + ph + '.'], en: ['Here the sun rises at ' + a + ' and sets at ' + b + '.', 'Tonight, ' + ph + '.'], it: ['Qui il sole sorge alle ' + a + ' e tramonta alle ' + b + '.', 'Stanotte, ' + ph + '.'], zh: ['此地日出 ' + a + '，日落 ' + b + '。', '今夜，' + ph + '。'] }[lg] || [];
+        hl.innerHTML = '<span class="v21p">' + (ok ? '<span>' + P1[0] + '</span>' : '') + '<span>' + P1[1] + '</span></span>';
+      } else hl.innerHTML = '';
+    };
+    setInterval(function () {
+      var r = root(); if (!r) return; var at = r.getElementById('atlas'), z = r.getElementById('mp-czb'), lg = (H.lang || 'fr').slice(0, 2);
+      if (!r.getElementById('v21-bg')) { var s = document.createElement('style'); s.id = 'v21-bg'; s.textContent = CSS.replace(/(^|[},{])(#stage|#mp-czb)/g, '$1#atlas $2'); r.appendChild(s); }
+      var tg = document.querySelector('#host .tg'), era = tg && tg.querySelector('.mp-era');
+      var voy = tg && tg.querySelector('.mp-voy'), fl = tg && tg.querySelector('.gl-n');
+      if (voy && era && fl) {                                                 /* le bouton se cale sur la ligne des flèches (ordinateur) ou juste au-dessus de la frise (téléphone) */
+        var mid = function (e) { var q = e.getBoundingClientRect(); return q.top + q.height / 2; }, cible = TEL() ? era.getBoundingClientRect().top - 34 : mid(fl), ec = cible - mid(voy);
+        if (Math.abs(ec) > .6) tg.style.setProperty('--v21-voy', ((parseFloat(tg.style.getPropertyValue('--v21-voy')) || 88) + ec).toFixed(1) + 'px');
+        var tw = tg.clientWidth + 'px'; if (tg.style.getPropertyValue('--v21-w') !== tw) tg.style.setProperty('--v21-w', tw);
+      }
+      if (!z) return;
+      if (B === '3') { var tl = r.querySelector('#stage .tools'), w = z.offsetWidth + 'px'; if (tl && at && !at.dataset.cz && tl.style.getPropertyValue('--bw') !== w) tl.style.setProperty('--bw', w); return; }
+      var v = r.querySelector('.v21v'), ai = r.getElementById('mp-ai'), co = r.querySelector('#nc .nco'), hote = B === '1' ? ai : co; if (!hote) return;
+      if (!v) { v = document.createElement('button'); v.type = 'button'; v.className = 'v21v'; v.innerHTML = '<i hidden></i><span></span>'; v.addEventListener('click', function (e) {
+        e.stopPropagation(); var q = r.getElementById('mp-czb'); if (!q) return; q.click();
+        try {                                                                 /* écran étroit : la fiche est sous le globe ; la page remonte jusqu'à lui */
+          var y = window.frameElement.getBoundingClientRect(), k = y.width / window.innerWidth, h = r.getElementById('stage').getBoundingClientRect().top * k + y.top, vh = window.parent.innerHeight;
+          if (h < -.25 * vh || h > .6 * vh) window.parent.postMessage({ taoaAtlas: 'w', dy: h - 90, dx: 0, doux: true }, location.origin);
+        } catch (x) {}
+      }); }
+      var ich = B === '1' && r.getElementById('mp-ich'), apres = ich && ich.parentNode === ai.parentNode ? ich : ai;   /* après les vignettes : mep.js les recolle sans cesse à l'image */
+      if (B === '1' ? v.parentNode !== ai.parentNode || v.previousElementSibling !== apres : v.parentNode !== co) { if (B === '1') apres.parentNode.insertBefore(v, apres.nextSibling); else co.appendChild(v); }
+      var ic = z.querySelector('.i svg'), pres = !!(at && at.dataset.cz), tx = B === '1' ? z.textContent.trim() : (PRES[lg] || PRES.en), off = pres || !z.classList.contains('v');
+      if (v.hidden !== off) v.hidden = off;
+      if (V.vp && B === '1') { if (!pres) approche(v, z, lg); }
+      else if (!pres && ic && v.dataset.t !== tx) { v.dataset.t = tx; v.innerHTML = ic.outerHTML + '<span></span>'; v.lastChild.textContent = tx; v.setAttribute('aria-label', z.textContent.trim()); }
+      if (B === '1' && !ai.__v21) { ai.__v21 = 1; ai.addEventListener('click', function () { if (!TEL() && !v.hidden) v.click(); }); }
+    }, 200);
+  })();
 })();
