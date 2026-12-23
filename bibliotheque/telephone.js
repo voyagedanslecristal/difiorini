@@ -1,78 +1,103 @@
-/* Bibliothèque de recherche au téléphone (23 décembre 2026).
-   html.tl : posé dans <head> sous 760 px. data-tl : la mise en page des sept dossiers
-     1 les chemises à onglet ; 2 les volets couchés ; 3 le sommaire qui se déplie sur place.
-   Trois choses : l'aquarelle qui se diffuse d'un bijou à l'autre, les dossiers sous l'accueil,
-   et le retour (bouton, geste ou touche retour du téléphone, mot Research du menu). */
+/* Bibliothèque de recherche au téléphone (23 décembre 2026) : html.tl, posé dans <head> sous 760 px.
+   Sous l'accueil, sept dossiers cartonnés à onglet (choix de Laura-Rachel). Un dossier s'ouvre depuis sa place,
+   à sa couleur : l'œuvre en planche, les recherches sur une feuille, les dossiers voisins en onglets au pied.
+   L'aquarelle se diffuse d'un bijou à l'autre. Retour : bouton, geste ou touche du téléphone, mot Research du menu. */
 (function(){
  var H=document.documentElement;if(!H.classList.contains('tl'))return;
- var V=H.getAttribute('data-tl'),B=document.body,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,
+ var B=document.body,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,
   IM=['','magie','matieres','bestiaire','motifs','ailleurs','figures','mythes'],
-  NB=['','une','deux','trois','quatre','cinq','six','sept'];
+  NB=['','Une','Deux','Trois','Quatre','Cinq','Six','Sept'],
+  /* carton (c), dos du dossier (d), encre (e), couleur des liens sur la feuille (a), cadrage de l'œuvre (p, g) */
+  CO=[null,
+   {c:'#D9C6A0',d:'#BAA988',e:'#2C2112',a:'#80591F',p:'50% 46%'},
+   {c:'#9FB0B8',d:'#8A979C',e:'#17222A',a:'#3F6076',p:'50% 30%'},
+   {c:'#B4522B',d:'#9B4826',e:'#FFF6E8',a:'#A84720',p:'50% 26%',g:'150%'},
+   {c:'#5A7150',d:'#506244',e:'#F8F4E6',a:'#466238',p:'50% 27%'},
+   {c:'#27458E',d:'#253D79',e:'#F2EFE6',a:'#27458E',p:'50% 40%',g:'150%'},
+   {c:'#7C3527',d:'#6C2F22',e:'#F8EEE0',a:'#7C3527',p:'60% 20%'},
+   {c:'#3E2C1A',d:'#382817',e:'#F1E4C6',a:'#6B4E1C',p:'40% 62%'}];
  var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
- var essais=0;
- (function pret(){if(!window.BIB||!window.S7){if(++essais<300)setTimeout(pret,40);return}init()})();
+ var teinte=function(i){var k=CO[i];return '--fc:'+k.c+';--fd:'+k.d+';--fe:'+k.e+';--fa:'+k.a+';--fp:'+k.p+';--fg:'+(k.g||'cover')};
+ var image=function(i){return '<span class="tim" style="background-image:url(img/t_'+IM[i]+'.webp)"></span>'};
+ /* sans cela, iOS n'applique pas :active au toucher */
+ document.addEventListener('touchstart',function(){},{passive:true});
 
  function init(){
-  var X=window.BIB,C=X.C,stage=$('#stage'),hero=$('.pn.hero'),cols=$$('.pn.col');
+  var X=window.BIB,C=X.C,stage=$('#stage'),hero=$('.pn.hero');
 
-  /* ——— les dossiers ——— */
+  /* ——— la pile des sept dossiers ——— */
   var sec=document.createElement('section');sec.id='tld';sec.setAttribute('aria-label','Les sept dossiers de recherche');
-  var li=function(i,r,k){var ok=X.lue(i,k);return '<li>'+(ok?'<button type="button" data-e="'+i+'-'+k+'">':'<div>')+'<b>'+X.ital(r[0])+'</b><em>'+r[1]+'</em>'+(ok?'<u>Lire</u></button>':'<u>À paraître</u></div>')+'</li>'};
-  sec.innerHTML='<header><h2>Sept dossiers <i>à ouvrir</i></h2><p>Trente et une recherches</p></header><div class="tll">'+C.map(function(c,j){
-   var i=j+1,n=NB[c.r.length]+' recherches',im='<span class="tim" style="background-image:url(img/t_'+IM[i]+'.webp)"></span>';
-   if(V==='1')return '<button type="button" class="tch" data-d="'+i+'" style="--j:'+j+'"><span class="tfe">'+im+'</span><span class="ton">'+c.s+'</span><span class="tco"><b>'+c.r.map(function(r){return X.ital(r[0])}).join(', ')+'</b></span></button>';
-   if(V==='2')return '<button type="button" class="tvo" data-d="'+i+'" style="--j:'+j+'">'+im+'<span class="tno"><b>'+c.s+'</b><em>'+n+'</em></span></button>';
-   return '<article class="tso" data-i="'+i+'"><button type="button" class="tsb" data-p="'+i+'" aria-expanded="false" aria-controls="tl'+i+'">'+im+'<span class="tst"><b>'+X.ital(c.t)+'</b><em>'+c.d+'</em><u>'+n+'</u></span></button><div class="tsl" id="tl'+i+'"><div><ol>'+c.r.map(function(r,k){return li(i,r,k)}).join('')+'</ol></div></div></article>'}).join('')+'</div>';
+  sec.innerHTML='<header><h2>Sept dossiers <i>à ouvrir</i></h2><p>Trente et une recherches</p></header><div class="tll">'+C.map(function(c,j){var i=j+1;
+   return '<button type="button" class="tch" data-d="'+i+'" style="--j:'+j+';'+teinte(i)+'" aria-label="Ouvrir le dossier '+c.t+', '+NB[c.r.length].toLowerCase()+' recherches"><span class="tdo"></span><span class="ton"><span>'+c.s+'</span></span><span class="tf2"></span><span class="tfe">'+image(i)+'</span><span class="tco"><b>'+c.r.map(function(r){return '<span>'+X.ital(r[0])+'</span>'}).join(' · ')+'</b></span></button>'}).join('')+'</div>';
   hero.after(sec);
-  /* le clic ne remonte pas jusqu'aux volets de l'ordinateur */
-  sec.addEventListener('click',function(e){e.stopPropagation();
-   var b=e.target.closest('button');if(!b)return;
-   if(b.dataset.d)ouvrirDossier(+b.dataset.d);
-   else if(b.dataset.e){var q=b.dataset.e.split('-').map(Number);ouvrirEtude(q[0],q[1])}
-   else if(b.dataset.p)deplier(+b.dataset.p)});
-  function deplier(i,force){$$('.tso',sec).forEach(function(a){var on=+a.dataset.i===i&&(force||!a.classList.contains('on'));a.classList.toggle('on',on);$('.tsb',a).setAttribute('aria-expanded',on)});
-   var a=$('.tso[data-i="'+i+'"]',sec);if(a.classList.contains('on'))setTimeout(function(){var r=a.getBoundingClientRect();if(r.bottom>innerHeight||r.top<0)a.scrollIntoView({block:r.height>innerHeight?'start':'nearest',behavior:RM?'auto':'smooth'})},RM?0:460)}
+  sec.addEventListener('click',function(e){e.stopPropagation();var b=e.target.closest('[data-d]');if(b)ouvrirDossier(+b.dataset.d)});
+  /* les feuilles sortent du dossier quand il arrive à l'écran */
+  var fs=$$('.tch',sec);
+  if(window.IntersectionObserver&&!RM){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}})},{rootMargin:'0px 0px -12% 0px',threshold:.3});fs.forEach(function(b){io.observe(b)})}
+  else fs.forEach(function(b){b.classList.add('vu')});
 
-  /* ——— dossier ouvert : barre du haut, dossiers voisins en bas ——— */
-  var bar=document.createElement('div');bar.id='tlb';bar.innerHTML='<button type="button" class="tlr"><span aria-hidden="true">←</span> Tous les dossiers</button><span class="tln"></span>';B.appendChild(bar);
-  $('.tlr',bar).addEventListener('click',function(){retour(1)});
-  cols.forEach(function(p,j){var i=j+1,a=(j+6)%7+1,z=(j+1)%7+1,f=document.createElement('div');f.className='tlv';
-   f.innerHTML='<button type="button" data-v="'+a+'"><i aria-hidden="true">←</i>'+C[a-1].s+'</button><button type="button" data-v="'+z+'">'+C[z-1].s+'<i aria-hidden="true">→</i></button>';$('.bk',p).appendChild(f)});
+  /* ——— le dossier ouvert ——— */
+  var pan=document.createElement('div');pan.id='tlo';pan.setAttribute('role','dialog');pan.setAttribute('aria-modal','true');pan.setAttribute('aria-hidden','true');
+  pan.innerHTML='<div class="tob"><button type="button" class="tlr"><span aria-hidden="true">←</span> Tous les dossiers</button><span class="tln"></span></div><div class="tos"><div class="toc"></div></div><div class="tov"></div>';
+  B.appendChild(pan);
+  var toc=$('.toc',pan),tov=$('.tov',pan),tos=$('.tos',pan),ouvert=0,tf=0;
+  function remplir(i){var c=C[i-1],a=(i+5)%7+1,z=i%7+1;
+   pan.style.cssText=teinte(i);pan.setAttribute('aria-label','Dossier '+c.t);$('.tln',pan).textContent='Dossier '+i+' sur 7';
+   toc.innerHTML='<figure class="top">'+image(i)+(c.ca?'<figcaption>'+c.ca+'</figcaption>':'')+'</figure><h2>'+X.ital(c.t)+'</h2><p class="tod">'+c.d+'</p>'
+    +'<div class="tof"><p class="tok">'+NB[c.r.length]+' recherches</p><ol>'+c.r.map(function(r,k){var ok=X.lue(i,k);
+      return '<li>'+(ok?'<button type="button" data-e="'+i+'-'+k+'">':'<div>')+'<b>'+X.ital(r[0])+'</b><em>'+r[1]+'</em>'+(ok?'<u>Lire</u></button>':'<u>À paraître</u></div>')+'</li>'}).join('')+'</ol></div>';
+   tov.innerHTML='<button type="button" data-v="'+a+'" style="'+teinte(a)+'"><i aria-hidden="true">←</i><span>'+C[a-1].s+'</span></button><button type="button" data-v="'+z+'" style="'+teinte(z)+'"><span>'+C[z-1].s+'</span><i aria-hidden="true">→</i></button>';
+   tos.scrollTop=0}
+  /* la place du dossier dans la pile, s'il est à l'écran : le dossier ouvert en part et y retourne */
+  function place(i){var b=fs[i-1],r=b.getBoundingClientRect(),h=innerHeight;if(r.bottom<70||r.top>h-70)return 'inset(100% 0 0 0)';
+   return 'inset('+Math.max(0,Math.round(r.top+54))+'px 0 '+Math.max(0,Math.round(h-r.bottom))+'px 0)'}
+  function coupe(v){pan.style.clipPath=v;pan.style.webkitClipPath=v}
+  function montrer(d){if(d===ouvert)return;clearTimeout(tf);pan.classList.remove('arr','dep','sw');
+   if(d&&ouvert){ouvert=d;if(RM){remplir(d);return}pan.classList.add('sw');tf=setTimeout(function(){remplir(d);void pan.offsetWidth;pan.classList.remove('sw')},230);return}
+   if(d){remplir(d);ouvert=d;pan.setAttribute('aria-hidden','false');
+    if(RM){pan.classList.add('on');coupe('')}
+    else{pan.style.transition='none';coupe(place(d));pan.classList.add('on','arr');void pan.offsetWidth;pan.style.transition='';coupe('inset(0 0 0 0)');tf=setTimeout(function(){pan.classList.remove('arr');coupe('')},900)}
+    try{$('.tlr',pan).focus({preventScroll:true})}catch(_){}}
+   else{var o=ouvert;ouvert=0;pan.setAttribute('aria-hidden','true');
+    if(RM){pan.classList.remove('on');return}
+    coupe('inset(0 0 0 0)');void pan.offsetWidth;pan.classList.add('dep');coupe(place(o));tf=setTimeout(function(){pan.classList.remove('on','dep');coupe('')},640);
+    try{fs[o-1].focus({preventScroll:true})}catch(_){}}}
+  pan.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;
+   if(t.closest('.tlr')){retour(1);return}
+   var v=t.closest('[data-v]');if(v){history.replaceState({tl:'d',i:+v.dataset.v},'');poser();return}
+   var b=t.closest('[data-e]');if(b){var q=b.dataset.e.split('-').map(Number);ouvrirEtude(q[0],q[1])}});
+
   /* posé sur le document : il passe avant les écoutes de la version ordinateur, posées sur la scène */
   document.addEventListener('click',function(e){var t=e.target;if(!t.closest||!stage.contains(t)||t.closest('#tld'))return;
-   var v=t.closest('[data-v]');if(v){e.stopPropagation();history.replaceState({tl:'d',i:+v.dataset.v},'');poser();return}
-   var l=t.closest('.rs li');if(l&&t.closest('.col')){e.stopPropagation();var p=t.closest('.col'),k=[].indexOf.call(l.parentNode.children,l);if(X.lue(+p.dataset.i,k))ouvrirEtude(+p.dataset.i,k);return}
-   var g=t.closest('.hero .s7o');if(g){e.stopPropagation();var o=window.S7.filter(function(o){return o.b===g})[0],i=C.findIndex(function(c){return c.s===o.ch})+1;ouvrirDossier(i);return}
+   var g=t.closest('.hero .s7o');if(g){e.stopPropagation();var o=window.S7.filter(function(o){return o.b===g})[0];ouvrirDossier(C.findIndex(function(c){return c.s===o.ch})+1);return}
+   /* au seuil, toucher une œuvre entre dans son dossier */
+   var p=t.closest('.col');if(p&&X.etat().seuil){e.stopPropagation();history.pushState({tl:'d',i:+p.dataset.i},'');poser();return}
    if(t.closest('.pn'))e.stopPropagation()},true);
 
-  /* ——— l'historique : accueil, dossier, étude. Le retour du téléphone referme ce qui est ouvert. ——— */
+  /* ——— l'historique : accueil, dossier, recherche. Le retour du téléphone referme ce qui est ouvert. ——— */
   var et=function(){return history.state&&history.state.tl?history.state:null};
-  function ouvrirDossier(i){if(V==='3'){deplier(i,true);return}history.pushState({tl:'d',i:i},'');poser()}
+  function ouvrirDossier(i){history.pushState({tl:'d',i:i},'');poser()}
   function ouvrirEtude(i,k){var s=et(),e={tl:'e',i:i,k:k,d:s&&s.tl==='d'?1:0};if(s&&s.tl==='e'){e.d=s.d;history.replaceState(e,'')}else history.pushState(e,'');poser()}
   function prof(){var s=et();return !s?0:s.tl==='d'?1:1+(s.d||0)}
   function retour(n){if(prof())history.go(-Math.min(n,prof()));else poser()}
   /* met la page dans l'état que dit l'historique */
   function poser(){var s=et(),a=X.etat();
    if(s&&a.seuil)X.entrer();
-   if(s&&s.tl==='e'){if(s.d&&a.act!==s.i)X.go(s.i);if(!a.lu||a.lu[0]!==s.i||a.lu[1]!==s.k)X.ouvrir(s.i,s.k)}
-   else{if(a.lu)X.fermer();var w=s?s.i:0;if(a.act!==w)X.go(w)}
-   var n=X.etat().act;
-   cols.forEach(function(p,j){p.classList.toggle('av',j+1<n);p.classList.toggle('ap',j+1>n)});
-   H.classList.toggle('tlo',!!s&&!X.etat().seuil);H.classList.toggle('tldo',n>0);
-   $('.tln',bar).textContent=n?C[n-1].s:'';
-   plier();if(n===0&&!s)aqua.reprend();else aqua.pause()}
+   if(s&&s.tl==='e'){if(!a.lu||a.lu[0]!==s.i||a.lu[1]!==s.k)X.ouvrir(s.i,s.k)}else if(a.lu)X.fermer();
+   montrer(s?(s.tl==='d'||s.d?s.i:0):0);
+   H.classList.toggle('tlo',!!s);plier();if(s)aqua.pause();else if(!X.etat().seuil)aqua.reprend()}
   addEventListener('popstate',poser);
-  /* étude : la flèche, le fil d'Ariane et « à lire aussi » passent par l'historique */
+  /* recherche : la flèche, le fil d'Ariane et « à lire aussi » passent par l'historique */
   var RP=$('#rp');
   RP.addEventListener('click',function(e){var t=e.target;
    if(t.closest('.edx')){e.stopPropagation();e.preventDefault();retour(1);return}
-   var h=t.closest('[data-h]');if(h){e.stopPropagation();retour(h.dataset.h==='0'?9:1);return}
+   var h=t.closest('[data-h]');if(h){e.stopPropagation();retour(9);return}
    var r=t.closest('[data-r]');if(r){e.stopPropagation();var q=r.dataset.r.split('-').map(Number),s=et();history.replaceState({tl:'e',i:q[0],k:q[1],d:s?s.d:0},'');poser();var sh=$('.rpsh',RP);if(sh)sh.scrollTop=0}},true);
   new MutationObserver(function(){var x=$('.edx',RP),f=$('.edfa',RP),s=et();if(!x||x.dataset.tl)return;x.dataset.tl=1;
-   var d=s&&s.d;x.innerHTML='<span aria-hidden="true">←</span> '+(d?C[s.i-1].s:'Tous les dossiers');
+   x.innerHTML='<span aria-hidden="true">←</span> '+(s&&s.d?C[s.i-1].s:'Tous les dossiers');
    if(f&&f.firstChild&&f.firstChild.nodeType===3){var b=document.createElement('button');b.type='button';b.dataset.h='0';b.textContent=f.firstChild.nodeValue;f.replaceChild(b,f.firstChild)}
   }).observe(RP,{childList:true,subtree:true});
-  /* lien direct ?lire= : il pose lui-même l'étude ; on lui donne son retour */
+  /* lien direct ?lire= : il pose lui-même la recherche ; on lui donne son retour */
   if(/[?&]lire=\d-\d/.test(location.search)&&!et()){var n=0,at=setInterval(function(){var l=X.etat().lu;if(l){clearInterval(at);history.pushState({tl:'e',i:l[0],k:l[1],d:0},'');X.go(0);poser()}else if(++n>60)clearInterval(at)},100)}
   /* le mot Research du menu, déjà sur la page : retour aux dossiers */
   addEventListener('message',function(e){if(e.origin!==location.origin||e.data!=='bib:accueil')return;if(prof())retour(9);else if(!X.etat().seuil)scrollTo({top:0,behavior:RM?'auto':'smooth'})});
@@ -82,15 +107,10 @@
   dire('bib:tel');plier();
 
   /* ——— mesures ——— */
-  function mesure(){var h=innerHeight,w=innerWidth;H.style.setProperty('--tlh',Math.round(Math.max(Math.min(300,w*.9),Math.min(w*1.0426+20,h-(V==='3'?120:130))))+'px')}
+  function mesure(){var h=innerHeight,w=innerWidth;H.style.setProperty('--tlh',Math.round(Math.max(Math.min(300,w*.9),Math.min(w*1.0426+20,h-130)))+'px')}
   mesure();addEventListener('resize',mesure);
-  var seuil=true;new MutationObserver(function(){var s=X.etat().seuil;if(s===seuil)return;seuil=s;plier();if(!s){H.classList.add('tlin','tlent');setTimeout(function(){H.classList.remove('tlent')},1300);if(!et())setTimeout(aqua.reprend,900)}}).observe(B,{attributes:true,attributeFilter:['class']});
-  if(et()){poser();if(et().tl==='d'||et().tl==='e')H.classList.add('tlin')}
-
-  /* ——— les dossiers suivent l'aquarelle : le bijou qui se teinte éveille son dossier ——— */
-  function eveil(i){$$('.tll>*',sec).forEach(function(b,j){b.classList.toggle('ev',j===i-1)})}
-  if(V==='2')eveil(3);
-  window.TLeveil=eveil;
+  var seuil=true;new MutationObserver(function(){var s=X.etat().seuil;if(s===seuil)return;seuil=s;plier();if(!s){H.classList.add('tlin','tlent');setTimeout(function(){H.classList.remove('tlent')},1300);if(!et())setTimeout(function(){if(!et())aqua.reprend()},900)}}).observe(B,{attributes:true,attributeFilter:['class']});
+  if(et()){H.classList.add('tlin');poser()}
  }
 
  /* ——— l'aquarelle : chaque teinte gagne le papier par diffusion, avec un front irrégulier, et la suivante
@@ -127,7 +147,7 @@
   function image(vrai){raf=0;if(!marche||document.hidden||!vu){avant=0;return}
    if(!avant||vrai-avant>=30){T+=avant?Math.min(vrai-avant,50):0;avant=vrai;var now=T;
     /* une nouvelle teinte part toutes les PAS millisecondes */
-    var n=Math.floor(now/PAS);if(n>der){der=n;var b=bl[ORDRE[n%7]];b.t=now;b.fini=false;legende(n)}
+    var n=Math.floor(now/PAS);if(n>der){der=n;var b=bl[ORDRE[n%7]];b.t=now;b.fini=false}
     bl.forEach(function(b){if(b.t<0||!b.im.naturalWidth)return;var a=now-b.t,u=a/ECLOT,op;
      if(!b.fini){peindre(b,Math.min(1,u));if(u>=1)b.fini=true}
      op=FORCE*lisse(a/2000);if(a>ECLOT+TIENT)op=FORCE*(1-lisse((a-ECLOT-TIENT)/SECHE));
@@ -135,10 +155,12 @@
      b.c.style.opacity=op.toFixed(3)})}
    raf=requestAnimationFrame(image)}
   /* le nom du bijou change une fois sur deux, pour rester lisible */
-  function legende(n){var i=ORDRE[n%7],o=window.S7[i];if(n%2===0&&window.TLeveil&&document.documentElement.dataset.tl==='2'&&scrollY<innerHeight*.5)window.TLeveil(i+1)}
   function lance(){if(!marche||raf||document.hidden||!vu)return;raf=requestAnimationFrame(image)}
   return {reprend:function(){init();if(RM){bl.forEach(function(b,k){if(k!==5&&k!==6&&k!==0)return;var f=function(){peindre(b,1);b.c.style.opacity=FORCE};if(b.im.complete)f();else b.im.onload=f});return}
     if(marche)return;marche=true;lance()},
    pause:function(){marche=false;avant=0}}
  })();
+ /* tout est défini : on attend la page de l'ordinateur (BIB) et ses sept bijoux (S7) */
+ var essais=0;
+ (function pret(){if(!window.BIB||!window.S7){if(++essais<300)setTimeout(pret,40);return}init()})();
 })();

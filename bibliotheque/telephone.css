@@ -1,137 +1,112 @@
 /* Bibliothèque de recherche au téléphone : voir telephone.js. Tout est sous html.tl (moins de 760 px). */
-#tld,#tlb,.tlv,.tla{display:none}
 html.tl,html.tl body{height:auto!important;min-height:100%;overflow:visible!important}
-html.tl{background:#EFEADF;-webkit-text-size-adjust:100%}
-html.tl body{background:#EFEADF!important}
+html.tl{background:#EBE4D7;-webkit-text-size-adjust:100%}
+html.tl body{background:#EBE4D7!important}
 html.tl.tlo,html.tl:not(.tlin){overflow:hidden!important}
 html.tl body .stage{height:auto!important;min-height:100vh;min-height:100dvh;overflow:visible!important;background:none!important}
-html.tl body .hero.pn{position:relative!important;top:0!important;bottom:auto!important;height:var(--tlh,440px);transform:none!important;box-shadow:none!important}
+
+/* ——— l'accueil : la feuille aux sept bijoux, en tête de page ——— */
+html.tl body .hero.pn{position:relative!important;top:0!important;bottom:auto!important;height:var(--tlh,440px);transform:none!important;box-shadow:none!important;overflow:clip}
 html.tl body .hero .pg{height:100%!important;bottom:auto!important}
 html.tl body.seu .hero{visibility:hidden}
-html.tl body .hero .dc8{display:none!important}
-html.tl body .hero .s7a,html.tl body .hero .s7l{display:none!important}
+html.tl body .hero .dc8,html.tl body .hero .s7a,html.tl body .hero .s7l{display:none!important}
 /* le calque de lumière (WebGL, fusion « soft-light ») rend le papier gris dans le moteur de Safari : au téléphone, le papier seul */
 html.tl body .hero .pg>canvas.cpc,html.tl .hero .lpn,html.tl .hero .gf{display:none!important}
-html.tl body .hero.pn{overflow:clip}
 html.tl .hero .tla{display:block;position:absolute;opacity:0;pointer-events:none;will-change:opacity}
-/* seuil : la barre du site, encore entière, couvre le haut */
+
+/* ——— le seuil : les sept œuvres debout, puis elles s'effacent sur place et découvrent la page ——— */
 html.tl body #se{padding-top:var(--barre,0px)}
 html.tl body.seu[data-sn=oui] .col .vts{top:calc(var(--barre,0px) + 14px)}
-/* les sept volets de l'ordinateur ne servent plus qu'au seuil et au dossier ouvert */
 html.tl body .col.pn{position:fixed!important;top:0!important;bottom:0!important;height:100vh;height:100dvh;z-index:40;--wm:100vw!important;--cov:0px!important}
-html.tl body:not(.seu) .col.pn{transition:transform .8s cubic-bezier(.6,0,.14,1),visibility 0s!important;transition-delay:0s!important}
-html.tl body:not(.seu) .stage.home .col.pn{transform:translate3d(0,102%,0)!important;visibility:hidden;transition:transform .8s cubic-bezier(.6,0,.14,1),visibility 0s .8s!important}
-/* entrée : les volets s'effacent sur place et découvrent la page */
-html.tl.tlent body .stage.home .col.pn{transform:none!important;left:calc((var(--i) - 1)*100vw/7)!important;opacity:0;transition:opacity 1s ease,visibility 0s 1s!important}
-html.tl body .stage:not(.home) .col.pn{transform:none!important}
-html.tl body .stage:not(.home) .col.av[aria-pressed=false],html.tl body .stage:not(.home) .col.ap[aria-pressed=false]{visibility:hidden;transition:transform .8s cubic-bezier(.6,0,.14,1),visibility 0s .8s!important}
-html.tl body .stage:not(.home) .col.av[aria-pressed=false]{transform:translate3d(-30%,0,0)!important}
-html.tl body .stage:not(.home) .col.ap[aria-pressed=false]{transform:translate3d(102%,0,0)!important}
-html.tl body .stage:not(.home) .col[aria-pressed=true]{z-index:60!important;visibility:visible}
-html.tl body:not(.seu) .col :is(.lb,.vtt,.vts,.ct,.vt,.kx,.pe,.go){display:none!important}
-html.tl body:not(.seu) .col .im{filter:none!important;opacity:1!important;translate:none!important}
-/* dossier ouvert : l'œuvre au-dessus, la chemise en dessous */
-html.tl body[data-xe=satin] .col .gt{display:none!important}
-html.tl body .col .tx{left:0!important;width:100%!important;bottom:0!important;top:auto!important;max-height:calc(100% - 52px);padding:0!important;overflow-y:auto;-webkit-overflow-scrolling:touch}
-html.tl body[data-xe=satin] .col[aria-pressed] .bk{margin:0!important;padding:26px 20px calc(10px + env(safe-area-inset-bottom))!important;left:0!important;top:0!important;transform:none!important}
-html.tl body[data-xe=satin] .col[aria-pressed] .bk{background:linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,0) 48%),color-mix(in srgb,var(--amb,#0A0D18) 93%,transparent)!important}
-html.tl body[data-xe=satin] .col[aria-pressed] .bk .rs li.apa :is(b,em){opacity:.62}
-html.tl body[data-xe=satin] .col[aria-pressed] .bk .rs li{min-height:44px;box-sizing:border-box}
-html.tl .tlv{display:flex;justify-content:space-between;margin-top:14px;border-top:1px solid rgba(238,232,216,.34)}
-html.tl .tlv button,html.tl #tlb button{all:unset;box-sizing:border-box;min-height:48px;display:flex;align-items:center;gap:10px;font:400 18px/1 'EB Garamond',Georgia,serif;color:#F3EEE2;cursor:pointer;-webkit-tap-highlight-color:transparent}
-html.tl .tlv i{font-style:normal}
-html.tl #tlb{display:flex;position:fixed;left:0;right:0;top:0;height:48px;z-index:75;align-items:center;justify-content:space-between;padding:0 20px;background:#14110F;color:#F3EEE2;translate:0 -100%;visibility:hidden;transition:translate .5s cubic-bezier(.2,.7,.2,1),visibility 0s .5s}
-html.tl.tldo #tlb{translate:0 0;visibility:visible;transition-delay:.25s,0s}
-html.tl #tlb .tln{font:italic 400 17px/1 'EB Garamond',Georgia,serif;color:#C9B78F}
-html.tl :is(#tlb,.tlv,#tld) button:focus-visible{outline:1.5px solid currentColor;outline-offset:-3px}
-/* étude */
+html.tl body:not(.seu) .col.pn{transform:translate3d(0,102%,0)!important;visibility:hidden;transition:none!important}
+html.tl.tlent body:not(.seu) .col.pn{transform:none!important;left:calc((var(--i) - 1)*100vw/7)!important;opacity:0;visibility:hidden;transition:opacity 1s ease,visibility 0s 1s!important}
+
+/* ——— recherche ouverte ——— */
 html.tl #rp{z-index:90}
 html.tl .edbar .edx{min-height:48px;display:flex;align-items:center;gap:9px;font:400 18px/1 'EB Garamond',Georgia,serif;letter-spacing:0;text-transform:none}
-html.tl .edfa button{padding:8px 0;border-bottom:.5px solid currentColor;padding-bottom:1px}
+html.tl .edfa button{padding:8px 0 1px;border-bottom:.5px solid currentColor}
 
-/* ——— les dossiers ——— */
-html.tl #tld{display:block;position:relative;z-index:2;color:#2C2622;opacity:0;translate:0 60px;transition:opacity .9s ease .35s,translate 1.1s cubic-bezier(.2,.7,.2,1) .35s}
-html.tl.tlin #tld,html.tl body:not(.seu) #tld{opacity:1;translate:0 0}
+/* ——— les sept dossiers ——— */
+html.tl #tld{display:block;position:relative;z-index:2;margin-top:-58px;overflow:hidden;color:#2C2622;opacity:0;translate:0 60px;transition:opacity .9s ease .35s,translate 1.1s cubic-bezier(.2,.7,.2,1) .35s}
+html.tl.tlin #tld{opacity:1;translate:0 0}
 /* le titre des dossiers se pose sur le bas de la feuille de l'accueil, laissé vide sous les bijoux ; le même papier continue dessous */
-html.tl #tld{margin-top:-58px}
 html.tl #tld::before{content:'';position:absolute;inset:0;z-index:-1;background:#EBE4D7 url(img/ph_ivm_m.webp) 50% 0/100% auto;-webkit-mask-image:linear-gradient(transparent,#000 58px);mask-image:linear-gradient(transparent,#000 58px)}
-html.tl #tld>header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:6px 20px 12px}
+html.tl #tld>header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:6px 20px 14px}
 html.tl #tld :is(h2,p){margin:0}
 html.tl #tld h2{font:400 25px/1.1 'EB Garamond',Georgia,serif;letter-spacing:-.012em}
 html.tl #tld header p{font:italic 400 15px/1.2 'EB Garamond',Georgia,serif;color:#6A5F50;white-space:nowrap}
-html.tl #tld button{all:unset;box-sizing:border-box;display:block;position:relative;width:100%;cursor:pointer;-webkit-tap-highlight-color:transparent}
-html.tl #tld .tim{display:block;background-size:cover;background-repeat:no-repeat}
-html.tl #tld :is(b,em,u){display:block;font-weight:400;font-style:normal;text-decoration:none}
-html.tl #tld b i{font-style:italic}
+html.tl :is(#tld,#tlo) button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html.tl :is(#tld,#tlo) button:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
+html.tl :is(#tld,#tlo) .tim{display:block;background-size:var(--fg,cover);background-position:var(--fp,50% 30%);background-repeat:no-repeat}
+html.tl :is(#tld,#tlo) :is(b,em,u){display:block;font-weight:400;font-style:normal;text-decoration:none}
+html.tl :is(#tld,#tlo) b i{font-style:italic}
+/* le carton : la couleur du dossier sous le grain d'un vrai papier (fusion en produit) */
+html.tl :is(.tco,.tdo,.ton,#tlo,.tob),html.tl #tld .ton::after,html.tl #tlo .tov button,html.tl #tlo .tov button::after{background-color:var(--fc);background-image:linear-gradient(rgba(255,255,255,.05),rgba(0,0,0,.07)),url(img/t_carton.webp);background-size:auto,420px 420px;background-blend-mode:normal,multiply}
 
-/* 1. les chemises à onglet : chaque dossier dépasse de celui de devant, avec une feuille qui en sort */
-html.tl[data-tl="1"] #tld{padding-bottom:0;overflow:hidden}
-html.tl .tll{position:relative}
-html.tl #tld .tch{height:142px;margin-top:-18px;z-index:var(--j);filter:drop-shadow(0 -2px 5px rgba(30,20,10,.22));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+/* un dossier : le dos et son onglet, deux feuilles qui dépassent (l'œuvre en planche, une page), puis le devant, plus bas */
+html.tl #tld .tch{display:block;position:relative;width:100%;height:164px;margin-top:-24px;z-index:var(--j);color:var(--fe);filter:drop-shadow(0 -2px 5px rgba(30,20,10,.24));--ty:30px}
 html.tl #tld .tch:first-child{margin-top:0}
-html.tl #tld .tch:last-child{height:176px}
-html.tl #tld .tfe{position:absolute;right:18px;left:auto;top:0;width:56%;height:70px;overflow:hidden;background:#fff;box-shadow:0 0 0 .5px rgba(40,30,20,.25);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
-html.tl #tld .tch:nth-child(even) .tfe{right:auto;left:18px}
-html.tl #tld .tfe .tim{position:absolute;inset:0;background-position:var(--fp,50% 30%)}
-html.tl #tld .ton{position:absolute;top:10px;left:0;width:39%;height:40px;box-sizing:border-box;padding:10px 0 0 20px;background:var(--fc);color:var(--fe);border-radius:0 9px 0 0;font:400 25px/1 'EB Garamond',Georgia,serif;letter-spacing:-.012em}
-html.tl #tld .tch:nth-child(even) .ton{left:auto;right:0;padding-left:16px;border-radius:9px 0 0 0}
-html.tl #tld .tco{position:absolute;left:0;right:0;top:48px;bottom:-34px;padding:13px 20px 0;background:linear-gradient(rgba(255,255,255,.16),rgba(255,255,255,0) 1.5px),linear-gradient(rgba(255,255,255,.05),rgba(0,0,0,.09)),var(--fc);color:var(--fe);display:block}
-html.tl #tld .tco::after{content:'';position:absolute;inset:0;background:var(--tkD),var(--tkL);opacity:.5;pointer-events:none}
-html.tl #tld .tco b{font:400 16px/1.2 'EB Garamond',Georgia,serif;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-wrap:pretty}
-html.tl #tld .tch:active .tfe{transform:translateY(-8px)}
-html.tl #tld .tch:nth-child(1){--fc:#D9C6A0;--fe:#2C2112;--fp:50% 46%}
-html.tl #tld .tch:nth-child(2){--fc:#9FB0B8;--fe:#17222A;--fp:50% 30%}
-html.tl #tld .tch:nth-child(3){--fc:#C4643C;--fe:#FBF1E2;--fp:50% 26%}
-html.tl #tld .tch:nth-child(4){--fc:#5E7550;--fe:#F6F2E4;--fp:50% 27%}
-html.tl #tld .tch:nth-child(5){--fc:#27458E;--fe:#F2EFE6;--fp:50% 40%}
-html.tl #tld .tch:nth-child(6){--fc:#7C3527;--fe:#F8EEE0;--fp:60% 20%}
-html.tl #tld .tch:nth-child(7){--fc:#3E2C1A;--fe:#F1E4C6;--fp:40% 62%}
+html.tl #tld .tch:last-child{height:214px}
+html.tl #tld .tch.vu{--ty:0px}
+html.tl #tld .tch:active{--ty:-9px}
+html.tl #tld .tdo{position:absolute;left:0;right:0;top:36px;bottom:0;background-color:var(--fd);background-position:0 0,60px calc(var(--j)*-53px)}
+html.tl #tld .ton{position:absolute;top:6px;left:0;height:44px;min-width:35%;box-sizing:border-box;padding:12px 22px 0 20px;background-color:var(--fd);background-position:0 0,60px calc(var(--j)*-53px + 30px);border-radius:0 9px 0 0;font:400 26px/1 'EB Garamond',Georgia,serif;letter-spacing:-.014em;white-space:nowrap}
+html.tl #tld .ton>span{position:relative;z-index:1}
+html.tl #tld .ton::after{content:'';position:absolute;top:0;bottom:0;right:-13px;width:30px;background-color:var(--fd);background-position:0 0,40px calc(var(--j)*-53px + 30px);border-radius:0 9px 0 0;transform:skewX(20deg);transform-origin:0 100%}
+html.tl #tld .tch:nth-child(even) .ton{left:auto;right:0;padding:12px 20px 0 22px;border-radius:9px 0 0 0;text-align:right}
+html.tl #tld .tch:nth-child(even) .ton::after{right:auto;left:-13px;border-radius:9px 0 0 0;transform:skewX(-20deg);transform-origin:100% 100%}
+html.tl #tld :is(.tfe,.tf2){position:absolute;right:20px;width:51%;box-sizing:border-box;transition:transform 1.1s cubic-bezier(.2,.7,.2,1) .12s}
+html.tl #tld .tch:active :is(.tfe,.tf2){transition-duration:.35s;transition-delay:0s}
+html.tl #tld .tf2{top:9px;height:100px;right:12px;background:#F6F0E3 url(img/ph_ivm_m.webp) 30% 40%/300% auto;box-shadow:0 1px 2px rgba(30,20,10,.32);transform:translateY(var(--ty)) rotate(2.2deg)}
+html.tl #tld .tfe{top:0;height:104px;padding:4px 4px 0;background:#FDFBF6;box-shadow:0 1px 3px rgba(30,20,10,.38);transform:translateY(var(--ty)) rotate(-1.3deg)}
+html.tl #tld .tfe .tim{width:100%;height:100%}
+html.tl #tld .tch:nth-child(even) .tfe{right:auto;left:20px;transform:translateY(var(--ty)) rotate(1.3deg)}
+html.tl #tld .tch:nth-child(even) .tf2{right:auto;left:12px;transform:translateY(var(--ty)) rotate(-2.2deg)}
+html.tl #tld .tco{position:absolute;left:0;right:0;top:60px;bottom:-36px;padding:15px 20px 0;background-position:0 0,0 calc(var(--j)*-97px);box-shadow:0 -1px 3px rgba(20,12,4,.34),inset 0 1.5px 0 rgba(255,255,255,.2)}
+html.tl #tld .tco b{font:400 16px/1.22 'EB Garamond',Georgia,serif;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+html.tl #tld .tco b span{white-space:normal}
+@media (max-width:379px){html.tl #tld>header{gap:8px}html.tl #tld header h2{font-size:21px;white-space:nowrap}html.tl #tld header p{font-size:13px}}
+@media (max-width:349px){html.tl #tld header h2{font-size:19px}html.tl #tld header p{font-size:12px}html.tl #tld .tco b{font-size:14.5px}html.tl #tld .ton{font-size:23px}}
 
-/* 2. les volets couchés : les sept œuvres en couleur ; celle du bijou teinté s'ouvre davantage */
-html.tl[data-tl="2"] #tld{padding-bottom:0}
-html.tl #tld .tvo{height:74px;overflow:hidden;border-top:1.5px solid #EFEADF;transition:height 1.1s cubic-bezier(.4,0,.15,1)}
-html.tl #tld .tvo.ev{height:150px}
-html.tl #tld .tvo .tim{position:absolute;left:0;right:0;top:50%;height:210px;margin-top:-105px;background-position:var(--fp,50% 30%)}
-html.tl #tld .tvo::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(var(--vo),.9),rgba(var(--vo),.5) 42%,rgba(var(--vo),0) 74%)}
-html.tl #tld .tvo .tno{position:absolute;z-index:2;left:20px;right:20px;bottom:15px;color:#F8F1E2}
-html.tl #tld .tvo b{font:400 32px/1 'EB Garamond',Georgia,serif;letter-spacing:-.02em}
-html.tl #tld .tvo em{font:italic 400 15px/1.1 'EB Garamond',Georgia,serif;margin-top:3px;opacity:.9}
-html.tl #tld .tvo:nth-child(1){--vo:62,42,20;--fp:50% 46%}
-html.tl #tld .tvo:nth-child(2){--vo:44,66,84;--fp:50% 33%}
-html.tl #tld .tvo:nth-child(3){--vo:120,46,22;--fp:50% 24%}
-html.tl #tld .tvo:nth-child(4){--vo:36,62,30;--fp:50% 27%}
-html.tl #tld .tvo:nth-child(5){--vo:14,34,92;--fp:50% 40%}
-html.tl #tld .tvo:nth-child(6){--vo:58,20,14;--fp:50% 19%}
-html.tl #tld .tvo:nth-child(7){--vo:44,28,12;--fp:50% 62%}
-
-/* 3. le sommaire : ce que contient chaque dossier se lit d'emblée, et se déplie sur place */
-html.tl[data-tl="3"] #tld{padding:0 20px 48px}
-html.tl[data-tl="3"] #tld>header{padding:6px 0 14px}
-html.tl #tld .tso{border-top:1px solid rgba(44,38,34,.32)}
-html.tl #tld .tso:last-child{border-bottom:1px solid rgba(44,38,34,.32)}
-html.tl #tld .tsb{display:grid;grid-template-columns:86px 1fr;gap:16px;padding:14px 0;align-items:start}
-html.tl #tld .tsb .tim{width:86px;height:108px;background-position:var(--fp,50% 30%)}
-html.tl #tld .tst b{font:400 25px/1.04 'EB Garamond',Georgia,serif;letter-spacing:-.014em;text-wrap:balance}
-html.tl #tld .tst em{font:italic 400 15.5px/1.28 'EB Garamond',Georgia,serif;color:#5F5546;margin-top:5px}
-html.tl #tld .tst u{font:400 15.5px/1.2 'EB Garamond',Georgia,serif;color:var(--fc);margin-top:8px}
-html.tl #tld .tsl{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .55s cubic-bezier(.3,.7,.2,1),visibility 0s .55s}
-html.tl #tld .tsl>div{overflow:hidden;min-height:0}
-html.tl #tld .on .tsl{grid-template-rows:1fr;visibility:visible;transition-delay:0s}
-html.tl #tld ol{list-style:none;margin:0;padding:0 0 18px 102px}
-html.tl #tld li>:is(button,div){box-sizing:border-box;display:grid;grid-template-columns:1fr auto;gap:0 12px;padding:9px 0 10px;min-height:48px}
-html.tl #tld li b{font:400 19px/1.15 'EB Garamond',Georgia,serif}
-html.tl #tld li em{grid-column:1;font:italic 400 14.5px/1.3 'EB Garamond',Georgia,serif;color:#6A5F50}
-html.tl #tld li u{grid-column:2;grid-row:1;font:italic 400 15px/1.5 'EB Garamond',Georgia,serif;color:#7A6E5C}
-html.tl #tld li button u{color:var(--fc);font-style:normal;border-bottom:1px solid currentColor;line-height:1.2;align-self:start}
-html.tl #tld li div b{color:#5F5546}
-html.tl #tld .tso:nth-child(1){--fc:#80591F;--fp:50% 46%}
-html.tl #tld .tso:nth-child(2){--fc:#3F6076;--fp:50% 60%}
-html.tl #tld .tso:nth-child(3){--fc:#A84720;--fp:50% 22%}
-html.tl #tld .tso:nth-child(4){--fc:#466238;--fp:50% 24%}
-html.tl #tld .tso:nth-child(5){--fc:#27458E;--fp:50% 40%}
-html.tl #tld .tso:nth-child(6){--fc:#7C3527;--fp:60% 22%}
-html.tl #tld .tso:nth-child(7){--fc:#6B4E1C;--fp:30% 72%}
-@media (prefers-reduced-motion:reduce){html.tl #tld,html.tl #tld *,html.tl #tlb,html.tl body .col.pn{transition-duration:.01s!important}}
-/* Barbier et la miniature persane ont des marges de papier : on entre dans l'image */
-html.tl #tld :is(.tch,.tvo):is(:nth-child(3),:nth-child(5)) .tim{background-size:150%}
-html.tl #tld .tso:is(:nth-child(3),:nth-child(5)) .tim{background-size:auto 150%}
+/* ——— le dossier ouvert : il part de sa place dans la pile et y retourne ——— */
+html.tl #tlo{display:block;position:fixed;inset:0;z-index:70;visibility:hidden;color:var(--fe);transition:clip-path .62s cubic-bezier(.3,.75,.2,1),-webkit-clip-path .62s cubic-bezier(.3,.75,.2,1)}
+html.tl #tlo.on{visibility:visible}
+html.tl #tlo .tob{position:absolute;left:0;right:0;top:0;height:52px;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:0 20px;box-shadow:0 1px 0 rgba(0,0,0,.14),0 2px 6px rgba(20,12,4,.16)}
+html.tl #tlo .tlr{min-height:48px;display:flex;align-items:center;gap:10px;font:400 19px/1 'EB Garamond',Georgia,serif}
+html.tl #tlo .tln{font:italic 400 16px/1 'EB Garamond',Georgia,serif;opacity:.88}
+html.tl #tlo .tos{position:absolute;inset:52px 0 0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+html.tl #tlo .toc{padding:22px 20px calc(86px + env(safe-area-inset-bottom));transition:opacity .22s ease}
+html.tl #tlo.arr .toc{animation:tlArr .75s cubic-bezier(.2,.7,.2,1) .16s backwards}
+html.tl #tlo.arr .tov{animation:tlPied .6s cubic-bezier(.2,.7,.2,1) .4s backwards}
+html.tl #tlo:is(.dep,.sw) .toc{opacity:0}
+html.tl #tlo.dep .tov{translate:0 100%;transition:translate .3s ease}
+@keyframes tlArr{from{opacity:0;transform:translateY(26px)}}
+@keyframes tlPied{from{transform:translateY(100%)}}
+html.tl #tlo :is(h2,p,ol,figure){margin:0;padding:0}
+/* l'œuvre, en planche légendée */
+html.tl #tlo .top{padding:6px 6px 0;background:#FDFBF6;box-shadow:0 1px 2px rgba(20,12,4,.3),0 8px 22px rgba(20,12,4,.24);transform:rotate(-.9deg);color:#4A4238}
+html.tl #tlo .top .tim{height:min(36vh,236px)}
+html.tl #tlo .top figcaption{padding:7px 2px 8px;font:italic 400 13.5px/1.25 'EB Garamond',Georgia,serif}
+html.tl #tlo .top:not(:has(figcaption)){padding-bottom:6px}
+html.tl #tlo h2{margin-top:26px;font:400 36px/1 'EB Garamond',Georgia,serif;letter-spacing:-.022em;text-wrap:balance}
+html.tl #tlo h2 i{font-style:italic}
+html.tl #tlo .tod{margin-top:9px;font:italic 400 17.5px/1.32 'EB Garamond',Georgia,serif;text-wrap:pretty}
+/* les recherches, sur une feuille posée dans le dossier */
+html.tl #tlo .tof{margin-top:22px;padding:4px 18px 6px;background:#F6F0E3 url(img/ph_ivm_m.webp) 50% 30%/160% auto;color:#2C2622;box-shadow:0 1px 2px rgba(20,12,4,.3),0 8px 22px rgba(20,12,4,.2)}
+html.tl #tlo .tok{padding:13px 0 11px;font:italic 400 16px/1 'EB Garamond',Georgia,serif;color:var(--fa)}
+html.tl #tlo ol{list-style:none}
+html.tl #tlo li{border-top:1px solid rgba(44,38,34,.22)}
+html.tl #tlo li>:is(button,div){display:grid;grid-template-columns:1fr auto;gap:1px 14px;align-items:start;width:100%;box-sizing:border-box;min-height:58px;padding:11px 0 12px}
+html.tl #tlo li b{font:400 20.5px/1.14 'EB Garamond',Georgia,serif;letter-spacing:-.006em}
+html.tl #tlo li em{grid-column:1;font:italic 400 15.5px/1.28 'EB Garamond',Georgia,serif;color:#665B4C}
+html.tl #tlo li u{grid-column:2;grid-row:1;font:italic 400 15.5px/1.5 'EB Garamond',Georgia,serif;color:#6F6454;white-space:nowrap}
+html.tl #tlo li button u{font:400 17px/1.3 'EB Garamond',Georgia,serif;color:var(--fa);border-bottom:1px solid currentColor}
+html.tl #tlo li div b{color:#5A5042}
+/* les dossiers voisins : leurs onglets dépassent au pied de l'écran */
+html.tl #tlo .tov{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;justify-content:space-between;pointer-events:none}
+html.tl #tlo .tov button{position:relative;pointer-events:auto;display:flex;align-items:center;gap:10px;height:calc(48px + env(safe-area-inset-bottom));padding:0 26px env(safe-area-inset-bottom) 18px;min-width:34%;color:var(--fe);font:400 20px/1 'EB Garamond',Georgia,serif;white-space:nowrap;border-radius:0 9px 0 0;filter:drop-shadow(0 -2px 5px rgba(20,12,4,.34))}
+html.tl #tlo .tov button:last-child{justify-content:flex-end;padding:0 18px env(safe-area-inset-bottom) 26px;border-radius:9px 0 0 0}
+html.tl #tlo .tov button::after{content:'';position:absolute;top:0;bottom:0;right:-30px;width:30px;background-color:var(--fc);border-radius:0 9px 0 0;transform:skewX(20deg);transform-origin:0 100%}
+html.tl #tlo .tov button:last-child::after{right:auto;left:-30px;border-radius:9px 0 0 0;transform:skewX(-20deg);transform-origin:100% 100%}
+html.tl #tlo .tov :is(i,span){position:relative;z-index:1;font-style:normal}
+@media (prefers-reduced-motion:reduce){html.tl #tld,html.tl #tld *,html.tl #tlo,html.tl #tlo *{transition-duration:.01s!important;animation:none!important}}
