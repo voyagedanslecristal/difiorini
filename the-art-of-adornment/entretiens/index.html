@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agora · The Art of Adornment</title>
+<meta name="description" content="Agora, entretiens filmés, bientôt : les acteurs et les penseurs du marché du luxe prennent la parole, devant la caméra.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#EFE5D3">
+<style>
+/* The Art of Adornment · la page d'attente des entretiens filmés (23 décembre 2026) : la carte de la une (entretiens.css), à la mesure d'une page.
+   Rien d'annoncé tant que rien n'est tourné : ni nom d'invité, ni date. */
+@font-face{font-family:'Outfit';font-weight:400;font-display:swap;src:url(../outfit-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'EB Garamond';font-style:normal;font-weight:400;font-display:swap;src:url(../eb-garamond-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'EB Garamond';font-style:italic;font-weight:400;font-display:swap;src:url(../eb-garamond-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Libre Caslon Display';font-weight:400;font-display:swap;src:url(../libre-caslon-display-latin-400-normal.woff2) format('woff2')}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow-x:hidden;background:#EFE5D3;color:#26221E;font:400 18px/1.45 'EB Garamond',Georgia,serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}a:hover{color:#A12C1C}a:focus-visible{outline:1.5px solid #A12C1C;outline-offset:5px}
+header{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px clamp(20px,9.5vw,136px)}
+.rv{font:400 20px/1 'Libre Caslon Display',serif;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.rv i{font-family:'EB Garamond',serif;letter-spacing:0;text-transform:none}
+.un{font:400 11px/1 Outfit,sans-serif;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:24px clamp(20px,9.5vw,136px) 9vh}
+/* 1cqw : un centième de la colonne ; le mot en tient exactement la largeur */
+.f{container-type:inline-size;width:100%;max-width:1500px;margin:0 auto}
+.n{display:flow-root;height:.74em;text-transform:uppercase;font:400 calc(100cqw/3.322)/1 'Libre Caslon Display','EB Garamond',serif;letter-spacing:-.005em;white-space:nowrap;color:#D0BB96}.n span{display:block;margin-top:-.13em}
+.p{position:relative;display:grid;grid-template-columns:calc(var(--co)*1cqw) minmax(0,1fr);column-gap:6cqw;align-items:center;margin-top:calc(var(--re)*-1cqw)}
+.o img{display:block;width:calc(var(--lo)*1cqw);height:auto;margin-left:calc(var(--dx)*1cqw)}
+.x{max-width:39cqw;padding-top:calc((var(--re) + 1.8)*1cqw)}
+.k{font:400 max(11px,1cqw)/1.4 Outfit,'Noto Sans SC',sans-serif;letter-spacing:.16em;text-transform:uppercase}
+h2{margin-top:1.7cqw;font:400 max(34px,4.4cqw)/1.06 'Libre Caslon Display','EB Garamond',serif;letter-spacing:-.012em}
+.nom{font:400 max(16px,1.42cqw)/1.4 'EB Garamond','Noto Serif SC',serif;color:#4A443C;text-wrap:balance}
+.s{margin-top:1.9cqw;font:italic 400 max(19px,2cqw)/1.34 'EB Garamond','Noto Serif SC',serif;text-wrap:balance}
+.b{margin-top:2.2cqw;color:#A12C1C}
+.c{margin-top:2.6cqw;padding-top:1cqw;border-top:1px solid rgba(38,34,30,.3);font:400 max(13px,1.18cqw)/1.4 'EB Garamond',serif;color:#4A443C}.c b{font-weight:400;color:#26221E}.c sup{font-size:.7em;line-height:0}
+:lang(zh) .s{font-style:normal}
+@media (max-width:760px){
+  header{gap:14px;padding:18px 20px}.rv{font-size:min(15px,3.75vw);letter-spacing:.1em}.un{font-size:min(10px,2.5vw);letter-spacing:.08em}:lang(it) .un{letter-spacing:.02em}:lang(it) .rv{letter-spacing:.06em}
+  main{justify-content:flex-start;padding:5vh 20px 48px}
+  .p{grid-template-columns:minmax(0,1fr);margin-top:calc(var(--rt)*-1cqw)}.o img{width:calc(var(--lt)*1cqw);margin-left:calc(var(--dt)*1cqw)}
+  .x{max-width:none;padding-top:26px}h2{margin-top:18px;font-size:38px}.nom{font-size:17px}.s{margin-top:14px;font-size:21px}.b{margin-top:18px}.c{margin-top:24px;padding-top:11px;font-size:14px}
+}
+</style>
+</head>
+<body>
+<header><a class="rv" href="../">The Art <i>of</i> Adornment</a><a class="un" href="../" data-t="u">Retour à la une</a></header>
+<main>
+  <div class="f">
+    <h1 class="n" lang="el-Latn"><span>Agora</span></h1>
+    <div class="p" style="--lo:61;--re:17;--dx:-2.7;--co:54.5;--lt:108;--rt:15;--dt:-4.5">
+      <div class="o"><img src="assemblee.webp?v=3270" width="1562" height="1030" alt="Femmes drapées, terres cuites grecques, IVe-IIe siècle av. J.-C."></div>
+      <div class="x">
+        <p class="nom" data-t="n">En grec ancien, un seul mot pour l’assemblée, la parole publique et le marché.</p>
+        <h2 data-t="k">Entretiens filmés</h2>
+        <p class="s" data-t="s">Les acteurs et les penseurs du marché du luxe prennent la parole, devant la caméra.</p>
+        <p class="k b" data-t="b">Bientôt</p>
+        <p class="c"><b>Femmes drapées</b><br><span>terres cuites grecques, IV<sup>e</sup>-II<sup>e</sup> siècle av. J.-C.</span></p>
+      </div>
+    </div>
+  </div>
+</main>
+<script>
+(function () {
+  /* n : ce que le mot grec veut dire (assemblée, parole publique, marché : dictionnaire grec Liddell-Scott) ; les autres textes sont ceux de la carte (entretiens.js) */
+  function X(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\b([IVX]+)(er|e)\b/g, '$1<sup>$2</sup>'); }
+  var T = {
+    en: { u: 'Back to the front page', k: 'Filmed interviews', n: 'In ancient Greek, a single word for the assembly, public speech and the market.', s: 'The players and the thinkers of the luxury market speak on camera.', b: 'Coming soon' },
+    it: { u: 'Torna alla prima pagina', k: 'Interviste filmate', n: 'In greco antico, una sola parola per l’assemblea, il discorso pubblico e il mercato.', s: 'I protagonisti e i pensatori del mercato del lusso si raccontano davanti alla telecamera.', b: 'Prossimamente' },
+    zh: { u: '返回首页', k: '影像访谈', n: '在古希腊语中，同一个词既指集会，也指公开演说和市场。', s: '奢⁠侈⁠品市场的从⁠业⁠者与思⁠想⁠者，在镜⁠头⁠前畅⁠谈。', b: '即将推出' }
+  }, C = [["Femmes drapées", "terres cuites grecques, IVe-IIe siècle av. J.-C."], ["Draped women", "Greek terracottas, 4th–2nd century BCE"]], l = '';
+  try { l = localStorage.getItem('taoa-lang') || ''; } catch (e) {}
+  if (!/^(en|fr|it|zh)$/.test(l)) { l = (navigator.language || 'en').slice(0, 2).toLowerCase(); if (!/^(fr|it|zh)$/.test(l)) l = 'en'; }
+  var t = T[l]; if (!t) return; document.documentElement.lang = l === 'zh' ? 'zh-Hans' : l;
+  [].forEach.call(document.querySelectorAll('[data-t]'), function (e) { e.textContent = t[e.getAttribute('data-t')]; });
+  var c = document.querySelector('.c'); c.children[0].textContent = C[1][0]; c.children[2].innerHTML = X(C[1][1]); document.querySelector('.o img').alt = C[1].join(', ');
+})();
+</script>
+</body>
+</html>

@@ -85,6 +85,25 @@
     [22.9608, -29.62, .92, .95, 1], [20.6905, 45.28, .93, .96, 1], [10.1395, 11.97, .82, .89, 1], [7.5767, 31.89, .93, .96, 1]];
   var PLT = [[1, .9, .8], [1, .98, .9], [1, .62, .42], [1, .93, .8], [1, .9, .68]], GAL = [[-.0548755604, -.8734370902, -.4838350155], [.4941094279, -.44482963, .7469822445], [-.867666149, -.1980763734, .4559837762]];
 
+  /* le pied vide : son ciel et la place de son texte */
+  function coque() {
+    P = document.createElement('footer'); P.className = 'pp'; P.innerHTML = '<div class="pp-sc" aria-hidden="true"><canvas class="pp-gl"></canvas><div class="pp-no"></div></div><div class="pp-in"></div>';
+    host.parentNode.insertBefore(P, host.nextSibling); cv = q('.pp-gl', P); NO = q('.pp-no', P); P.style.setProperty('--pp-oj', JR.o); P.style.setProperty('--pp-dj', degrade());
+    P.addEventListener('click', function (e) {
+      var a = e.target.closest('a[data-i],a[data-s]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      /* un essai : le clic sur le même essai, dans la bande de la une ; une langue : le bouton de l'en-tête ; le reste : le lien du pied d'origine */
+      if (a.dataset.s) { var b = q('.hr-f .hr-l a[data-slug="' + a.dataset.s + '"]', host); if (b) { e.preventDefault(); b.click(); } return; }
+      var L = a.dataset.l, lb = L && q('nav.tb .tb-l button[data-l="' + L + '"]');
+      if (lb) { e.preventDefault(); lb.click(); return; }
+      var v = $('.pv-ft a', host)[+a.dataset.i]; if (v) { e.preventDefault(); v.click(); }
+    });
+    P.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' && !calme) { var r = P.getBoundingClientRect(); vis = [(e.clientX - r.left) / r.width * 2 - 1, (e.clientY - r.top) / r.height * 2 - 1]; plus(); } });
+    P.addEventListener('pointerleave', function () { vis = [0, 0]; plus(); });
+    if (window.IntersectionObserver) { new IntersectionObserver(function (e) { vu = e[0].isIntersecting; if (vu) { charger(); plus(); } }, { rootMargin: '1600px 0px' }).observe(P); } else charger();
+    /* le ciel se remet à l'heure toutes les quinze secondes : la dérive des étoiles est celle du vrai ciel, sans à-coup visible */
+    setInterval(function () { if ((vu || men) && !document.hidden && !window.PP_DATE && Math.floor(Date.now() / 15e3) !== tic) heure(); }, 3000);
+  }
+
   /* ───────── le texte du pied ───────── */
   function construire() {
     var ft = q('.pv-ft', host), m = q('nav .tt-m') || q('.tt-m'), s = q('nav .tt-ms') || q('.tt-ms');
@@ -101,23 +120,7 @@
     function un(a, i) { var ap = (window.TAOA_BASE || '') + '/a-propos/', n = a === cols[1][0] ? ap : a === cols[1][2] ? ap + '#contact' : ''; return '<a href="' + (n || esc(a.getAttribute('href') || '#')) + '"' + (n ? '' : ' data-i="' + tous.indexOf(a) + '"') + '>' + esc(a.textContent) + '</a>'; }
     var tag = (q('.pv-ft .pv-dim', host) || { textContent: '' }).textContent.replace(/[{}]/g, '').trim(), bl = $('.pv-bl span', host).map(function (x) { return x.textContent; }), cr = (q('.cr', host) || { textContent: '' }).textContent;
     var svg = function (e, c, a) { return '<svg class="' + c + '" viewBox="' + e.getAttribute('viewBox') + '" ' + a + '>' + e.innerHTML + '</svg>'; };
-    if (!P) {
-      P = document.createElement('footer'); P.className = 'pp'; P.innerHTML = '<div class="pp-sc" aria-hidden="true"><canvas class="pp-gl"></canvas><div class="pp-no"></div></div><div class="pp-in"></div>';
-      host.parentNode.insertBefore(P, host.nextSibling); cv = q('.pp-gl', P); NO = q('.pp-no', P); P.style.setProperty('--pp-oj', JR.o); P.style.setProperty('--pp-dj', degrade());
-      P.addEventListener('click', function (e) {
-        var a = e.target.closest('a[data-i],a[data-s]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
-        /* un essai : le clic sur le même essai, dans la bande de la une ; une langue : le bouton de l'en-tête ; le reste : le lien du pied d'origine */
-        if (a.dataset.s) { var b = q('.hr-f .hr-l a[data-slug="' + a.dataset.s + '"]', host); if (b) { e.preventDefault(); b.click(); } return; }
-        var L = a.dataset.l, lb = L && q('nav.tb .tb-l button[data-l="' + L + '"]');
-        if (lb) { e.preventDefault(); lb.click(); return; }
-        var v = $('.pv-ft a', host)[+a.dataset.i]; if (v) { e.preventDefault(); v.click(); }
-      });
-      P.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' && !calme) { var r = P.getBoundingClientRect(); vis = [(e.clientX - r.left) / r.width * 2 - 1, (e.clientY - r.top) / r.height * 2 - 1]; plus(); } });
-      P.addEventListener('pointerleave', function () { vis = [0, 0]; plus(); });
-      if (window.IntersectionObserver) { new IntersectionObserver(function (e) { vu = e[0].isIntersecting; if (vu) { charger(); plus(); } }, { rootMargin: '1600px 0px' }).observe(P); } else charger();
-      /* le ciel se remet à l'heure toutes les quinze secondes : la dérive des étoiles est celle du vrai ciel, sans à-coup visible */
-      setInterval(function () { if (vu && !document.hidden && !window.PP_DATE && Math.floor(Date.now() / 15e3) !== tic) heure(); }, 3000);
-    }
+    if (!P) coque();
     P.hidden = false; marque(true); P.lang = l === 'zh' ? 'zh-Hans' : l;
     /* tout le texte se tient en haut du ciel. « Le sommaire » : choix de Laura-Rachel, 23 décembre 2026 (« améliore cette partie »).
        La légende et les deux mentions en ligne de tête ; le titre tel que la couverture le compose, avec sa devise ; un essai sous chaque rubrique, celui de la bande de la une ; les pages, les langues, le crédit des images.
@@ -188,7 +191,7 @@
   /* la légende, à l'heure de Paris. Pendant le défilé de l'arrivée, l'heure y court jusqu'au présent. */
   var FMT = {}, lgv = '';
   function legende(inst, mesure) {
-    var ci = P && q('.pp-ci', P), l = lv || lg(), M = MOTS[l]; if (!ci) return;
+    var ci = P && (men ? q('.mtl-ci', men) : q('.pp-ci', P)), l = men ? lg() : lv || lg(), M = MOTS[l]; if (!ci) return;
     function texte(d) {
       var f = FMT[l] || (FMT[l] = [new Intl.DateTimeFormat({ fr: 'fr-FR', en: 'en-GB', it: 'it-IT', zh: 'zh-CN' }[l], { timeZone: 'Europe/Paris', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }), new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', hour: '2-digit', minute: '2-digit', hour12: false })]),
         jour = f[0].format(d).replace(',', ''), hm = f[1].format(d).split(/[:h ]+/), hh = +hm[0], mm = hm[1];
@@ -196,6 +199,7 @@
     }
     try {
       var tx = texte(new Date(inst));
+      if (men) { tx = tx.split(/\. |\.$|，面/)[0].replace(/ 20\d\d|20\d\d年/, ''); mesure = 0; } /* sous le menu, la première phrase seulement */
       if (mesure) { /* la hauteur de la légende est réservée d'avance : l'heure qui court ne déplace jamais la page */
         var k = l + tx + P.offsetWidth; if (k !== lgv) { lgv = k; ci.style.minHeight = ''; ci.textContent = texte(new Date(inst - HRW * 36e5)); var h1 = ci.offsetHeight; ci.textContent = tx; ci.style.minHeight = Math.max(h1, ci.offsetHeight) + 'px'; }
       }
@@ -380,9 +384,12 @@
     if (h !== nbv) { nbv = h; P.style.setProperty('--pp-n', h + 'px'); return true; }
   }
   function mesurer() {
-    var b = P.getBoundingClientRect(), w = Math.round(b.width), h = Math.round(b.height), k = w + 'x' + h + P.lang + tic; if (k === TK) return; TK = k;
-    W = w; H = h; F = Math.min(2 * Math.max(W / 4, H / 2.3), W * 1.45); /* sur un écran étroit, le champ s'élargit : on voit des figures entières */ HZ = H - 9;
+    var b = P.getBoundingClientRect(), w = Math.round(b.width), h = Math.round(b.height), k = w + 'x' + h + P.lang + tic + (men ? 'm' + men.lang : ''); if (k === TK) return; TK = k;
+    W = w; H = h; F = Math.min(2 * Math.max(W / 4, H / 2.3), W * 1.45); /* sur un écran étroit, le champ s'élargit : on voit des figures entières */ HZ = men ? H + Math.round(H * .03) : H - 9; /* sous le menu, la lueur de l'horizon passe plus bas que les derniers liens */
     var R = $('.pp-lo svg,.pp-tag,.pp-ta,.pp-in a,.pp-cr,.pp-ci,.pp-t>span', P).slice(0, 28); NT = R.length; R.forEach(function (e, i) { var r = cadre(e); TX.set([r.left - b.left - 9, r.top - b.top - 3, r.right - b.left + 9, r.bottom - b.top + 3], i * 4); });
+    if (men) { /* sous le menu du téléphone : les mots sont les siens, et les figures passent librement entre eux */
+      R = $('.mtl-n b,.mtl-n em,.mtl-l svg,.mtl-x,.mtl-f,.mtl-ci,.mtl-b a,.mtl-g', men).slice(0, 28); NT = R.length; R.forEach(function (e, i) { var g = document.createRange(); g.selectNodeContents(e); var r = e.tagName === 'B' || e.tagName === 'EM' || e.tagName === 'P' ? g.getBoundingClientRect() : e.getBoundingClientRect(); TX.set([r.left - 7, r.top - 1, r.right + 7, r.bottom + 1], i * 4); });
+    }
     /* entre la légende, le titre et les liens : aucun nom du ciel ne s'y glisse */
     var bo = function (s) { var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; $(s, P).forEach(function (e) { var r = cadre(e); x0 = Math.min(x0, r.left - b.left); y0 = Math.min(y0, r.top - b.top); x1 = Math.max(x1, r.right - b.left); y1 = Math.max(y1, r.bottom - b.top); }); return [x0, y0, x1, y1]; }, b1 = bo('.pp-lo svg,.pp-tag,.pp-ta'), b2 = bo('.pp-li a,.pp-cr'), b3 = bo('.pp-ci'), b4 = bo('.pp-t>span');
     var x0 = Math.min(b1[0], b2[0]), x1 = Math.max(b1[2], b2[2]); VIDES = [[x0, b1[3] - 4, x1, b2[1] + 4]];
@@ -390,19 +397,21 @@
     var z = ZC = [x0, b1[1], x1, b2[3]], zb = ZB = b3;
     if (b3[3] < b1[1] + 2 && b1[1] - b3[3] < 130) { VIDES.push([Math.min(x0, b3[0]), Math.min(b3[1], b4[1]) - 4, Math.max(x1, b3[2]), b1[1] + 4]); z = ZC = [Math.min(x0, b3[0]), b3[1], Math.max(x1, b3[2]), z[3]]; zb = ZB = [-9999, -9999, -9990, -9990]; }
     else if (b3[1] > b2[3] - 2 && b3[1] - b2[3] < 130) { VIDES.push([Math.min(x0, b3[0]), b2[3] - 4, Math.max(x1, b3[2]), b3[1] + 4]); z = ZC = [Math.min(x0, b3[0]), z[1], Math.max(x1, b3[2]), b3[3]]; zb = ZB = [-9999, -9999, -9990, -9990]; }
+    if (men) { VIDES = []; z = ZC = [-9999, -9999, -9990, -9990]; zb = ZB = z; }
     /* une figure dont trop de fils seraient coupés par le texte ou noyés dans la lueur ne se montre pas */
     var bas = HZ - F * .135, dr = [], pres = function (x, y) { return y > bas || (x > z[0] - 30 && x < z[2] + 30 && y > z[1] - 30 && y < z[3] + 30) || (x > zb[0] - 22 && x < zb[2] + 22 && y > zb[1] - 22 && y < zb[3] + 22); };
+    if (men) pres = function (x, y) { for (var i = 0; i < NT; i++) if (x > TX[i * 4] - 6 && x < TX[i * 4 + 2] + 6 && y > TX[i * 4 + 1] - 6 && y < TX[i * 4 + 3] + 6) return true; return y > bas; }; /* derrière le menu, une figure ne se montre que presque entière : pas de bouts de fil entre les mots */
     CON.forEach(function (c) {
       var n = 0, g = 0, ct = 0; c.sg.forEach(function (s) {
         var p = proj(s[0]), q2 = proj(s[1]); s.ok = false; if (!p || !q2 || p[2] < .02 || q2[2] < .02) return; var x = (p[0] + q2[0]) / 2, y = (p[1] + q2[1]) / 2; if (x < 0 || x > W || y < 0) return;
         /* un fil qui plongerait presque entier vers le texte ou la lueur est retiré : pas de bouts perdus ; les autres s'y fondent doucement */
-        var k = 0; for (var i = 0; i < 7; i++) if (pres(p[0] + (q2[0] - p[0]) * i / 6, p[1] + (q2[1] - p[1]) * i / 6)) k++; s.ok = k < 4; n++; if (!s.ok) g++; if (Math.hypot(q2[0] - p[0], q2[1] - p[1]) < 10) ct++;
+        var k = 0; for (var i = 0; i < 7; i++) if (pres(p[0] + (q2[0] - p[0]) * i / 6, p[1] + (q2[1] - p[1]) * i / 6)) k++; s.ok = k < (men ? 3 : 4); n++; if (!s.ok) g++; if (Math.hypot(q2[0] - p[0], q2[1] - p[1]) < 10) ct++;
       });
       /* les fils gardés doivent se tenir : un ou deux fils détachés du corps de la figure s'en vont aussi */
       var K = c.sg.filter(function (s) { return s.ok; }), gr = K.map(function (s, i) { return i; }), tete = function (i) { while (gr[i] !== i) i = gr[i]; return i; };
       K.forEach(function (s, i) { for (var j = 0; j < i; j++) { var t = K[j]; if (meme(t[0], s[0]) || meme(t[0], s[1]) || meme(t[1], s[0]) || meme(t[1], s[1])) gr[tete(i)] = tete(j); } });
       var cp = {}, mx = 0; K.forEach(function (s, i) { var k = tete(i); cp[k] = (cp[k] || 0) + 1; mx = Math.max(mx, cp[k]); }); K.forEach(function (s, i) { if (cp[tete(i)] < Math.min(3, mx)) { s.ok = false; g++; } });
-      c.vis = n >= Math.ceil(c.sg.length * .5) && g <= n * .45 && ct <= n * .34; c.sg.forEach(function (s) { var v = c.vis && s.ok && TRACES ? 1 + c.ph : 0; dr.push(v, v, v, v, v, v); });
+      c.vis = n >= Math.ceil(c.sg.length * .5) && g <= n * (men ? .34 : .45) && ct <= n * .34; c.sg.forEach(function (s) { var v = c.vis && s.ok && TRACES ? 1 + c.ph : 0; dr.push(v, v, v, v, v, v); });
     });
     if (gl && NL) { gl.bindBuffer(gl.ARRAY_BUFFER, PG.bv); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(dr), gl.DYNAMIC_DRAW); }
     noms(); sale = true;
@@ -412,10 +421,10 @@
   function mul(A, B) { var r = []; for (var i = 0; i < 3; i++) for (var j = 0; j < 3; j++) r.push(A[i * 3] * B[j] + A[i * 3 + 1] * B[3 + j] + A[i * 3 + 2] * B[6 + j]); return r; }
   function borne(x) { return Math.max(0, Math.min(1, x)); }
   function placer(ts) {
-    tk = 0; if (!P || P.hidden) return; var r = P.getBoundingClientRect(), HV = innerHeight; if (r.top > HV + (vif ? 80 : 700) || r.bottom < -80) return; /* la première image se dessine avant que le pied n'entre, pour qu'il arrive déjà fondu sur son fond peint */
-    if (barre(ts || 0)) r = P.getBoundingClientRect(); var p = calme ? 1 : borne((HV - r.top) / r.height * 1.03); P.style.setProperty('--p', p.toFixed(4));
+    tk = 0; if (!P || P.hidden && !men) return; var r = P.getBoundingClientRect(), HV = innerHeight; if (r.top > HV + (vif ? 80 : 700) || r.bottom < -80) return; /* la première image se dessine avant que le pied n'entre, pour qu'il arrive déjà fondu sur son fond peint */
+    if (!men && barre(ts || 0)) r = P.getBoundingClientRect(); var p = calme ? 1 : borne((HV - r.top) / r.height * 1.03); P.style.setProperty('--p', p.toFixed(4));
     mesurer(); if (!gl) return;
-    var fixe = window.PP_T != null, T = fixe ? +window.PP_T : (ts - t0) / 1000, anime = !calme && !fixe && vu && !document.hidden;
+    var fixe = window.PP_T != null, T = fixe ? +window.PP_T : (ts - t0) / 1000, anime = !calme && !fixe && (vu || men) && !document.hidden;
     /* le défilé se joue à la cadence de l'écran ; ensuite, une image sur deux suffit au scintillement */
     if (anime && ts - dern < (R0 !== null && T - R0 < DR + .2 ? 8 : 30)) { plus(); return; } dern = ts;
     /* le ciel part de trois heures plus tôt et tourne autour du pôle jusqu'au présent, dès que le ciel libre (sous les mots) est à moitié entré dans l'écran */
@@ -428,7 +437,7 @@
     /* la lueur penche du côté où se trouve le Soleil : à droite le soir, à gauche avant l'aube, au milieu en pleine nuit */
     GA = .8 * sd[0] / (Math.hypot(sd[0], sd[2]) || 1);
     /* la suite : la légende vient avec le défilé, l'heure y court ; puis les fils se tracent et les noms se posent */
-    var tt = R0 === null ? -9 : T - R0 - DR - .15, nm = borne((tt - 1.9) / 1.2) * borne((p - .66) * 3.4), cio = R0 === null ? 0 : borne((T - R0) / .7), ci = q('.pp-ci', P);
+    var tt = R0 === null ? -9 : T - R0 - DR - .15, nm = borne((tt - 1.9) / 1.2) * borne((p - .66) * 3.4), cio = R0 === null ? 0 : borne((T - R0) / .7), ci = men ? q('.mtl-ci', men) : q('.pp-ci', P);
     if (Math.abs(nm - nv) > .003) { nv = nm; NO.style.opacity = nm.toFixed(3); }
     if (ci && Math.abs(cio - civ) > .003) { civ = cio; ci.style.opacity = cio.toFixed(3); }
     if (R0 !== null) legende(w < 1 ? INST - (1 - e) * HRW * 36e5 : INST);
@@ -479,6 +488,23 @@
     if (pret && !vif) { vif = 1; P.classList.add('pp-vif'); }
     if (anime || Math.abs(vis[0] - cur[0]) + Math.abs(vis[1] - cur[1]) > .003) plus();
   }
+  /* ───────── le même ciel, derrière le menu du téléphone (menu-mobile.js) ─────────
+     Demande de Laura-Rachel du 23 décembre 2026 : « Avec le ciel en live ». Le pied quitte un instant la page (une cale garde sa place) et s'étend à tout l'écran,
+     sous le menu ouvert, où que l'on soit dans la revue ; il reprend sa place à la fermeture. Un seul ciel, un seul moteur. */
+  var men = null, cale = null, mt = 0;
+  window.PP_CIEL = {
+    /* appelé dès que le doigt se pose sur le bouton, pour que le ciel soit prêt plus tôt */
+    pret: function () { if (!P) { coque(); P.hidden = true; } charger(); heure(); },
+    ouvrir: function (f) {
+      clearTimeout(mt); if (!P) { coque(); P.hidden = true; } P.classList.remove('pp-fin');
+      if (!men && !cale) { var h = P.offsetHeight; cale = document.createElement('div'); cale.className = 'pp-cale'; cale.style.height = h + 'px'; P.parentNode.insertBefore(cale, P); }
+      men = f; P.classList.add('pp-men'); charger(); civ = -1; heure();
+    },
+    fermer: function () {
+      if (!men) return; P.classList.add('pp-fin');
+      mt = setTimeout(function () { men = null; P.classList.remove('pp-men', 'pp-fin'); if (cale) cale.remove(); cale = null; civ = nv = -1; lgv = ''; heure(); }, calme ? 0 : 420);
+    }
+  };
   function quad() { gl.bindBuffer(gl.ARRAY_BUFFER, PG.bq); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); gl.drawArrays(gl.TRIANGLES, 0, 3); }
   function plus() { if (!tk) tk = requestAnimationFrame(placer); }
   addEventListener('scroll', plus, { passive: true }); addEventListener('resize', plus); addEventListener('load', plus); document.addEventListener('visibilitychange', plus);
