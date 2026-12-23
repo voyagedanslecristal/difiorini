@@ -24,7 +24,8 @@
     if (!window.TAOAPierre3D) return;
     if (!DATA) { if (DATA === null) { DATA = 0; fetch(BASE + 'lexique.json').then(function (r) { return r.json(); }).then(function (d) { DATA = d; construire(); }); } return; }
     if (!MOTEUR) MOTEUR = window.TAOAPierre3D.creer(); if (!MOTEUR) return;
-    document.documentElement.classList.add('lp', 'lp-' + V);
+    /* téléphone, trois compositions à choisir (23 décembre) : ?tp=a le registre (défaut), ?tp=b la règle graduée, ?tp=c la planche */
+    document.documentElement.classList.add('lp', 'lp-' + V, 'tp-' + ((location.search.match(/[?&]tp=([abc])/) || [])[1] || 'a'));
     var P = {}; DATA.pierres.forEach(function (p) { P[p.n] = p; });
     var L = RANG.filter(function (n) { return P[n]; });
     /* les mots de l'interface suivent la langue du bandeau (les noms et les notices du lexique restent en français, comme sa page) */
@@ -57,14 +58,14 @@
     if (scene) scene.fin = true;
     var S = scene = { fin: false, vu: false, cur: 0, dep: 0, mx: 0, my: 0, ax: 0, ay: 0, ang: null, inc: .72, va: .5, vi: 0, tire: false, main: false, lache: -99, px: 0, py: 0, der: null };
     var C = [].slice.call(pi.querySelectorAll('canvas')), dpr = Math.min(2, window.devicePixelRatio || 1);
-    C.forEach(function (c) { c.width = c.height = Math.min(820, Math.round(+c.dataset.px * dpr)); });
+    C.forEach(function (c) { c.width = c.height = Math.min(820, Math.round((innerWidth < 761 ? Math.min(280, +c.dataset.px) : +c.dataset.px) * dpr)); });
     var horloge = function () { return window.LP_CLOCK != null ? window.LP_CLOCK : performance.now() / 1000; };
     var gn = pi.querySelector('.lp-gn'), et = pi.querySelector('.lp-et'), sn = pi.querySelector('.lp-sn');
     function teinte(n) { var c = MOTEUR.couleur(n); pi.style.setProperty('--lp-c', rgb(c, 1.1)); }
     function sel(i, t) {
       if (i !== S.cur) { S.inc = .72; S.va = .5; S.vi = 0; S.main = false; }
       S.cur = i; S.dep = t; [].forEach.call(pi.querySelectorAll('[data-i]'), function (e) { e.classList.toggle('on', +e.dataset.i === i); });
-      if (gn) { gn.textContent = L[i]; gn.style.fontSize = '100px'; var w = gn.offsetWidth, W = sn.clientWidth; gn.style.fontSize = Math.min(250, 100 * W * .985 / w) + 'px'; }
+      if (gn) { gn.textContent = L[i]; gn.style.fontSize = '100px'; var w = gn.offsetWidth, W = sn.clientWidth || sn.parentNode.clientWidth; gn.style.fontSize = Math.min(250, 100 * W * .985 / w) + 'px'; }
       teinte(L[i]);
     }
     pi.addEventListener('mousemove', function (e) { var r = pi.getBoundingClientRect(); S.mx = (e.clientX - r.left) / r.width * 2 - 1; S.my = (e.clientY - r.top) / r.height * 2 - 1; });
@@ -90,6 +91,14 @@
       });
       var lacher = function () { if (!S.tire) return; S.tire = false; S.lache = horloge(); pr0.classList.remove('tire'); if (performance.now() - S.tm > 90) S.va = S.vi = 0; S.va = Math.max(-9, Math.min(9, S.va)); S.vi = Math.max(-5, Math.min(5, S.vi)); };
       pr0.addEventListener('pointerup', lacher); pr0.addEventListener('pointercancel', lacher); pr0.addEventListener('lostpointercapture', lacher);
+    }
+    /* la règle graduée (?tp=b) : le doigt glisse sur l'échelle et les pierres passent l'une après l'autre */
+    var ec = pi.querySelector('.lp-ec');
+    if (ec && document.documentElement.classList.contains('tp-b')) {
+      var glisse = false, viser = function (x) { var q = ec.getBoundingClientRect(), i = Math.max(0, Math.min(L.length - 1, Math.floor((x - q.left) / q.width * L.length))); if (i !== S.cur) sel(i, horloge()); };
+      ec.addEventListener('pointerdown', function (e) { if (innerWidth > 760 || e.button) return; glisse = true; viser(e.clientX); });
+      ec.addEventListener('pointermove', function (e) { if (glisse) viser(e.clientX); });
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (n) { ec.addEventListener(n, function () { glisse = false; }); });
     }
     var DUR = 13, tr = pi.querySelector('.lp-tr'), nb = pi.querySelector('.lp-nb'), A = tr ? [].slice.call(tr.children) : [];
     function image() {
