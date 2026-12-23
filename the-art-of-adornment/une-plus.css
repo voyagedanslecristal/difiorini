@@ -490,3 +490,12 @@ html.up-mnj nav.tb:not(.tj-une) .tj-bg img{--mt:linear-gradient(180deg,transpare
 .nv.nv.nv .sx-fin .up-nm{font-size:31px}
 .nv.nv.nv .sx-fin .up-ss{font-size:9px;letter-spacing:.14em;white-space:normal;text-wrap:balance}
 }
+/* 23 décembre 2026 : « Encyclopédie et lexique doivent être présentés séparément, soit en italique ou autre, sur mobile, pour distinguer ». Dans la barre qui glisse, les deux ouvrages
+   se lisent en italique, dans la lettre des textes, au-delà d'un filet qui prend toute la hauteur de la barre : ce ne sont pas des rubriques. */
+@media (max-width:900px){
+html body nav.tb.tb.tb.tb .hd-2 a.tb-xb{position:relative;font:italic 400 18px/1 'EB Garamond','Noto Serif SC',serif!important;letter-spacing:.01em!important;text-transform:none!important;border-bottom-color:transparent!important;padding-bottom:4px!important}
+html body nav.tb.tb.tb.tb .hd-2 a.tb-xb:not(.tb-xb+.tb-xb){margin-left:14px!important;padding-left:26px!important}
+html body nav.tb.tb.tb.tb .hd-2 a.tb-xb:not(.tb-xb+.tb-xb)::before{content:'';position:absolute;left:0;top:0;bottom:-4px;width:1px;background:currentColor;opacity:.38}
+html body nav.tb.tb.tb.sc:not(.ov) .hd-2 a.tb-xb+.tb-xb{padding-right:24px!important}
+html:lang(zh) body nav.tb.tb.tb.tb .hd-2 a.tb-xb{font-style:normal!important;font-size:15px!important}
+}
