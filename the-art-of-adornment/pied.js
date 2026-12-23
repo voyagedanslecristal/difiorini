@@ -19,6 +19,10 @@
      Elle l'a choisi le 23 décembre, devant un bleu-gris plus clair et devant la nuit à toute heure.
      c : zénith, bas du ciel, brume de l'horizon ; f : vitesse du dégradé, finesse de la brume, sa force ; o : l'ombre sous les mots. */
   var JR = { c: [.080, .118, .225, .285, .350, .480, .960, .895, .760], f: [2.4, 11, .66], o: '12,18,38' };
+  /* ESSAIS du 23 décembre 2026, pas en ligne. Demandes de Laura-Rachel : « améliore cette partie » (le titre, les rubriques, les liens, les langues, le crédit)
+     et « je n'aime pas le titre "la revue" ». ?pt=a tout en petites capitales, b colonnes titrées, c alignée sur le titre ; ?ti=1, 2 ou 3 : l'intitulé qui remplace « La revue ». */
+  var PT = (/[?&]pt=([abc])/.exec(location.search) || [])[1] || '', TI = +((/[?&]ti=([123])/.exec(location.search) || [])[1] || 1) - 1;
+  var INT = { fr: ['Lectures', ['Colophon', 'L\u2019atelier', 'En marge']], en: ['Reading', ['Colophon', 'The atelier', 'In the margins']], it: ['Letture', ['Colophon', 'L\u2019atelier', 'A margine']], zh: ['\u9605\u8bfb', ['\u7248\u6743\u9875', '\u5de5\u574a', '\u9875\u8fb9']] };
   /* le même dégradé, peint en CSS le temps que le ciel dessiné se charge */
   function degrade() { var c = JR.c, f = JR.f, s = []; [[0, 1.12], [.4, .68], [.72, .30], [.9, .10], [1, 0]].forEach(function (k) { var e = Math.exp(-k[1] * f[0]), b = Math.exp(-k[1] * f[1]) * f[2], v = [0, 1, 2].map(function (i) { var j = c[i] + (c[3 + i] - c[i]) * e; return Math.round(255 * (j + (c[6 + i] - j) * b)); }); s.push('rgb(' + v + ') ' + k[0] * 100 + '%'); }); return 'linear-gradient(' + s + ')'; }
   /* le pied d'origine n'est masqué (classe pp-on, pied.css) que lorsque celui-ci est construit et montré ; la classe n'est touchée que si elle change, pour ne pas réveiller l'observateur plus bas */
@@ -93,13 +97,13 @@
     /* la langue vient de changer, mais la page n'a pas encore récrit son propre pied : on l'attend un instant, pour ne jamais mêler deux langues */
     if (P && l !== lv && tx === tv && (ta = ta || Date.now()) > Date.now() - 2500) { setTimeout(veille, 200); return; }
     ta = 0; lv = l; tv = tx; sig = k;
-    var tous = $('a', ft), cols = $('.pv-cap', ft).map(function (c) { return $('a', c.nextElementSibling); }), sv = MOTS[l].s, base = (window.TAOA_BASE || '') + '/lexique/';
+    var tous = $('a', ft), caps = $('.pv-cap', ft).map(function (c) { return c.textContent; }), cols = $('.pv-cap', ft).map(function (c) { return $('a', c.nextElementSibling); }), sv = MOTS[l].s, base = (window.TAOA_BASE || '') + '/lexique/';
     /* « À propos » et « Contact » ont leur page, a-propos/ : l'adresse est écrite ici même, pour que ces deux liens ne dépendent pas du moment où apropos.js récrit les ancres */
     function un(a, i) { var ap = (window.TAOA_BASE || '') + '/a-propos/', n = a === cols[1][0] ? ap : a === cols[1][2] ? ap + '#contact' : ''; return '<a href="' + (n || esc(a.getAttribute('href') || '#')) + '"' + (n ? '' : ' data-i="' + tous.indexOf(a) + '"') + '>' + esc(a.textContent) + '</a>'; }
     var tag = (q('.pv-ft .pv-dim', host) || { textContent: '' }).textContent.replace(/[{}]/g, '').trim(), bl = $('.pv-bl span', host).map(function (x) { return x.textContent; }), cr = (q('.cr', host) || { textContent: '' }).textContent;
     var svg = function (e, c, a) { return '<svg class="' + c + '" viewBox="' + e.getAttribute('viewBox') + '" ' + a + '>' + e.innerHTML + '</svg>'; };
     if (!P) {
-      P = document.createElement('footer'); P.className = 'pp'; P.innerHTML = '<div class="pp-sc" aria-hidden="true"><canvas class="pp-gl"></canvas><div class="pp-no"></div></div><div class="pp-in"></div>';
+      P = document.createElement('footer'); P.className = 'pp' + (PT ? ' pp-v' + PT : ''); P.innerHTML = '<div class="pp-sc" aria-hidden="true"><canvas class="pp-gl"></canvas><div class="pp-no"></div></div><div class="pp-in"></div>';
       host.parentNode.insertBefore(P, host.nextSibling); cv = q('.pp-gl', P); NO = q('.pp-no', P); P.style.setProperty('--pp-oj', JR.o); P.style.setProperty('--pp-dj', degrade());
       P.addEventListener('click', function (e) {
         var a = e.target.closest('a[data-i]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
@@ -118,9 +122,14 @@
        Le bas du ciel reste libre jusqu'à l'horizon : c'est là que passent le Soleil, la Lune, les planètes et le zodiaque */
     q('.pp-in', P).innerHTML = '<div class="pp-t"><span>' + esc(bl[0] || '') + '</span><span>' + esc(bl[1] || '') + '</span></div>' +
       '<div class="pp-lo">' + svg(s, 'pp-ms', 'aria-hidden="true"') + svg(m, 'pp-w', 'role="img" aria-label="The Art of Adornment"') + '<p class="pp-tag">' + esc(tag) + '</p></div>' +
+      (PT === 'b' ? '<div class="pp-li"><div class="pp-co">' +
+        '<div><h3>' + esc(caps[0] || '') + '</h3><p>' + cols[0].slice(0, 5).map(un).join('') + '</p></div>' +
+        '<div><h3>' + INT[l][0] + '</h3><p>' + un(cols[1][1]) + un(cols[0][5]) + '<a href="' + base + '#encyclopedie">' + sv[0] + '</a><a href="' + base + 'pierres/">' + sv[1] + '</a></p></div>' +
+        '<div><h3>' + INT[l][1][TI] + '</h3><p>' + un(cols[1][0]) + un(cols[1][2]) + '</p></div>' +
+        '<div><h3>' + esc(caps[2] || '') + '</h3><p>' + cols[2].map(un).join('') + '</p></div></div>' :
       '<div class="pp-li"><p class="pp-r">' + cols[0].slice(0, 5).map(un).join(' ') + '</p>' +
       '<p class="pp-s"><a href="' + base + '#encyclopedie">' + sv[0] + '</a> <a href="' + base + 'pierres/">' + sv[1] + '</a> ' + un(cols[1][1]) + ' ' + un(cols[0][5]) + ' ' + un(cols[1][0]) + ' ' + un(cols[1][2]) + '</p>' +
-      '<p class="pp-s pp-la">' + cols[2].map(un).join(' ') + '</p><p class="pp-cr">' + esc(cr) + '</p></div><p class="pp-ci"></p>';
+      '<p class="pp-s pp-la">' + cols[2].map(un).join(' ') + '</p>') + '<p class="pp-cr">' + esc(cr) + '</p></div><p class="pp-ci"></p>';
     TK = ''; civ = nv = -1; lgv = ''; heure();
   }
 
@@ -371,7 +380,7 @@
   function mesurer() {
     var b = P.getBoundingClientRect(), w = Math.round(b.width), h = Math.round(b.height), k = w + 'x' + h + P.lang + tic; if (k === TK) return; TK = k;
     W = w; H = h; F = Math.min(2 * Math.max(W / 4, H / 2.3), W * 1.45); /* sur un écran étroit, le champ s'élargit : on voit des figures entières */ HZ = H - 9;
-    var R = $('.pp-lo svg,.pp-tag,.pp-in a,.pp-cr,.pp-ci,.pp-t>span', P).slice(0, 28); NT = R.length; R.forEach(function (e, i) { var r = cadre(e); TX.set([r.left - b.left - 9, r.top - b.top - 3, r.right - b.left + 9, r.bottom - b.top + 3], i * 4); });
+    var R = $('.pp-lo svg,.pp-tag,.pp-in a,.pp-in h3,.pp-cr,.pp-ci,.pp-t>span', P).slice(0, 28); NT = R.length; R.forEach(function (e, i) { var r = cadre(e); TX.set([r.left - b.left - 9, r.top - b.top - 3, r.right - b.left + 9, r.bottom - b.top + 3], i * 4); });
     /* entre la légende, le titre et les liens : aucun nom du ciel ne s'y glisse */
     var bo = function (s) { var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; $(s, P).forEach(function (e) { var r = cadre(e); x0 = Math.min(x0, r.left - b.left); y0 = Math.min(y0, r.top - b.top); x1 = Math.max(x1, r.right - b.left); y1 = Math.max(y1, r.bottom - b.top); }); return [x0, y0, x1, y1]; }, b1 = bo('.pp-lo svg,.pp-tag'), b2 = bo('.pp-li a,.pp-cr'), b3 = bo('.pp-ci'), b4 = bo('.pp-t>span');
     var x0 = Math.min(b1[0], b2[0]), x1 = Math.max(b1[2], b2[2]); VIDES = [[x0, b1[3] - 4, x1, b2[1] + 4]];
