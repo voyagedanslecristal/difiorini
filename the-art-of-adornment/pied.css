@@ -56,7 +56,7 @@ html.pp-on.nv-une #host .nv-pied,html.pp-on.nv-une #host .pv-ft,html.pp-on.nv-un
 /* la ligne de tête : les deux mentions aux coins, la légende au milieu (l'heure y court pendant le défilé de l'arrivée) */
 .pp-t{position:absolute;top:31px;left:40px;right:40px;display:flex;justify-content:space-between;font:400 10.5px/1.4 Outfit,'Noto Serif SC',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--c2)}
 .pp-ci{position:absolute;top:26px;left:250px;right:250px;text-wrap:balance;font:italic 400 15.5px/1.4 'EB Garamond','Noto Serif SC',serif;font-variant-numeric:lining-nums tabular-nums;color:var(--c);opacity:0}
-.pp-cr{width:var(--cl);margin-top:18px;text-align:left;font:italic 400 13px/1.45 'EB Garamond','Noto Serif SC',serif;color:rgba(246,238,221,.6)}
+.pp-cr{width:var(--cl);margin-top:18px;text-align:left;text-wrap:balance;font:italic 400 13px/1.45 'EB Garamond','Noto Serif SC',serif;color:rgba(246,238,221,.6)}
 @media (max-width:1180px){.pp-ci{top:58px;left:40px;right:40px}.pp-in::before{flex-basis:124px}
   /* cinq colonnes égales : les titres des essais y passent sur deux lignes */
   .pp-ba{display:grid;grid-template-columns:repeat(5,minmax(min-content,1fr));gap:12px 22px}.pp-ba .t{font-size:17px}}
