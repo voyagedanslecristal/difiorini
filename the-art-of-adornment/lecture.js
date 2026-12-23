@@ -156,18 +156,18 @@
   var doe = document.createElement('div'); doe.className = 'lc lc-do'; doe.innerHTML = '<img class="g0" alt=""><img class="g1" alt="">'; doe.setAttribute('aria-hidden', 'true'); body.appendChild(doe);
   var bd = document.createElement('div'); bd.className = 'lc lc-bd'; bd.innerHTML = '<div><b></b><span></span></div>'; body.appendChild(bd); if (window.ResizeObserver) new ResizeObserver(function () { root.style.setProperty('--lc-nh', nav.offsetHeight + 'px'); }).observe(nav);
   function quitter() { if (!cur) return; cur = null; root.classList.remove('lc-on', 'lc-bas', 'lc-lit', 'lc-note', 'lc-nuit', 'lc-voile', 'lc-large'); root.style.removeProperty('--lc-l'); bc.classList.remove('on'); carteFin(); if (!root.classList.contains('nv-une')) teinte(0); }
-  /* les fonds du soir : [haut de l'essai, bas de l'essai, grands chiffres en haut, en bas] ; la nuit s'approfondit à mesure qu'on lit */
-  var NUITS = { 0: [[33, 26, 21], [33, 26, 21], [77, 64, 52], [77, 64, 52]], 4: [[17, 23, 25], [17, 23, 25], [104, 116, 116], [104, 116, 116]], 5: [[12, 25, 36], [12, 25, 36], [92, 120, 136], [92, 120, 136]], 7: [[14, 28, 39], [14, 28, 39], [84, 110, 126], [84, 110, 126]] };
-  var SOIR = (location.hash.match(/^#soir=([457])$/) || [])[1] || '0', mtc = q1('meta[name="theme-color"]', document), tcj = mtc ? mtc.content : ''; if (SOIR !== '0') { root.dataset.soir = SOIR; nuit = true; }
+  /* le soir : une peinture de nuit derrière l'essai (.lc-ciel, lecture.css), chargée au premier « Lire le soir » */
+  var mtc = q1('meta[name="theme-color"]', document), tcj = mtc ? mtc.content : '';
   var ciel = document.createElement('div'); ciel.className = 'lc-ciel'; ciel.setAttribute('aria-hidden', 'true'); body.insertBefore(ciel, body.firstChild);
+  function peindre() { if (ciel.dataset.c) return; ciel.dataset.c = 1; var i = new Image(); i.onload = function () { ciel.classList.add('la'); }; i.src = D + 'so-aivazovsky' + (matchMedia('(max-width:760px)').matches ? '-m' : '') + '.webp'; }
   /* la peinture de nuit se voit à l'ouverture, se voile pendant la lecture, se découvre un peu à la fin */
   function voile(y, H) { var v = cl((y - H * .12) / (H * .7)) * .8 + .1; if (cur.s) v -= cl((H * .9 - cur.s.getBoundingClientRect().top) / (H * .8)) * .34; root.style.setProperty('--lc-vo', v.toFixed(3)); root.classList.toggle('lc-voile', y > 40); }
-  function teinte(t) { var x = function (a, c) { return 'rgb(' + a.map(function (v, i) { return Math.round(v + (c[i] - v) * t); }).join(',') + ')'; }; var N = NUITS[SOIR], s = nuit && cur, p = s ? x(N[0], N[1]) : x([239, 229, 211], [231, 218, 194]); root.style.setProperty('--pp', p); root.style.setProperty('--lc-mo', s ? x(N[2], N[3]) : x([220, 204, 176], [205, 184, 148])); if (mtc) mtc.content = s ? p : tcj; }
+  function teinte(t) { var x = function (a, c) { return 'rgb(' + a.map(function (v, i) { return Math.round(v + (c[i] - v) * t); }).join(',') + ')'; }; var s = nuit && cur, p = s ? 'rgb(12,25,36)' : x([239, 229, 211], [231, 218, 194]); root.style.setProperty('--pp', p); root.style.setProperty('--lc-mo', s ? 'rgb(92,120,136)' : x([220, 204, 176], [205, 184, 148])); if (mtc) mtc.content = s ? p : tcj; }
   function monter() {
     var ar = q1('.pv-ar', host); if (!ar) return quitter(); var l = langue(); if (!DATA[l]) return load(l, monter);
     if (cur && cur.ar === ar && document.contains(cur.o)) { if (cur.t) exergue(cur.t); if (!cur.s) { cur.s = suite(cur.e, ar); if (cur.s) { ar.parentNode.insertBefore(cur.s, ar.nextSibling); mesurer(); } } soir(ar); return; }
     lang = l; var e = slugDe(ar); if (!e) return quitter(); var E = DATA[l][e], t = q1('.pv-tx', ar), c = B.cartel && B.cartel(e, l); if (!t || !c) return;
-    cur = { ar: ar, e: e, t: t }; var cap = sup(c[0]) + '<br>' + sup(c[1]) + (c[2] ? '<br>' + c[2] : '');
+    cur = { ar: ar, e: e, t: t }; var cap = sup(c[0]) + '<br>' + sup(c[1]) + (c[2] ? '<br>' + c[2] : '') + '<span class="lc-cn">' + ({ fr: 'Au fond : Ivan Aïvazovski, Navire au clair de lune, The Metropolitan Museum of Art', it: 'Sullo sfondo: Ivan Ajvazovskij, Nave al chiaro di luna, The Metropolitan Museum of Art', zh: '背景：伊万·艾瓦佐夫斯基《月光下的船》，大都会艺术博物馆' }[l] || 'Background: Ivan Aivazovsky, Ship by Moonlight, The Metropolitan Museum of Art') + '</span>';
     var o = document.createElement('div'); o.className = 'lc lc-op'; o.lang = l === 'zh' ? 'zh-Hans' : l; o.innerHTML = ouverture(e, E, cap); cur.o = o; ar.parentNode.insertBefore(o, ar); root.classList.add('lc-on'); root.classList.toggle('lc-nuit', nuit);
     texte(E, e, t); cur.m = parseInt((q1('.pv-dim', ar) || {}).textContent, 10) || 4; cur.s = suite(e, ar); if (cur.s) ar.parentNode.insertBefore(cur.s, ar.nextSibling); soir(ar);
     q1('b', bd).textContent = ty(E.title); bd.lang = o.lang; $('img', doe).forEach(function (i) { i.src = src(e); i.className = i.className.slice(0, 2) + (OE[e][8] ? ' mul' : ''); });
@@ -180,12 +180,12 @@
   }
   /* une-blocs.js prévient : l'essai s'ouvre depuis l'œuvre, qui vole jusqu'à sa place */
   B.vole = function (e, r, s) { if (calme || !OE[e]) return; var n = new Image(); n.className = 'lc-vol' + (OE[e][8] ? ' mul' : ''); n.alt = ''; n.src = src(e); ['left', 'top', 'width', 'height'].forEach(function (p) { n.style[p] = r[p] + 'px'; }); body.appendChild(n); vole = { e: e, n: n }; setTimeout(function () { if (vole && vole.n === n) { n.remove(); vole = null; } }, 4000); };
-  function soir(ar) { if (q1('.lc-so', ar)) return; var b = document.createElement('button'); b.type = 'button'; b.className = 'lc-so'; b.textContent = nuit ? UI[lang].jour : UI[lang].soir; b.addEventListener('click', function () { nuit = !nuit; root.classList.add('lc-tombe'); setTimeout(function () { root.classList.remove('lc-tombe'); }, 1200); root.classList.toggle('lc-nuit', nuit); b.textContent = nuit ? UI[lang].jour : UI[lang].soir; lire(); }); ar.insertBefore(b, ar.firstChild); }
+  function soir(ar) { if (q1('.lc-so', ar)) return; var b = document.createElement('button'); b.type = 'button'; b.className = 'lc-so'; b.textContent = nuit ? UI[lang].jour : UI[lang].soir; b.addEventListener('click', function () { nuit = !nuit; if (nuit) peindre(); root.classList.add('lc-tombe'); setTimeout(function () { root.classList.remove('lc-tombe'); }, 1200); root.classList.toggle('lc-nuit', nuit); b.textContent = nuit ? UI[lang].jour : UI[lang].soir; lire(); }); ['pointerenter', 'touchstart', 'focus'].forEach(function (v) { b.addEventListener(v, peindre, { passive: true }); }); ar.insertBefore(b, ar.firstChild); }
   var tq = 0; function dem() { if (!tq) tq = requestAnimationFrame(lire); }
   function lire() {
     tq = 0; if (!cur || !cur.t || !document.contains(cur.t)) return; var H = innerHeight, c = cur.t.getBoundingClientRect(), l = cl((H * .55 - c.top) / Math.max(1, c.height - H * .1)), y = scrollY, u = UI[lang], n = Math.ceil(cur.m * (1 - l));
     root.style.setProperty('--lc-l', l.toFixed(4)); root.classList.toggle('lc-lit', c.top < H * .5 && c.bottom > H * .62); teinte(cl(y / Math.max(1, root.scrollHeight - H)));
-    if (nuit && SOIR !== '0') voile(y, H);
+    if (nuit) voile(y, H);
     root.classList.toggle('lc-bas', y >= H * .7);   /* le menu reste en haut ; la barre de lecture vient dessous */
     q1('span', bd).textContent = l >= .99 ? u.lu : n <= 1 ? u.en1 : u.enc.replace('{n}', n);
     $('.lc-ay', cur.t).forEach(function (p) { if (p.classList.contains('vu')) return; var r = p.getBoundingClientRect(); if (r.top < H * .8) p.classList.add('vu'); }); if (cur.s && cur.s.getBoundingClientRect().top < H * .8) cur.s.classList.add('vu');
