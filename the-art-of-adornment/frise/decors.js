@@ -173,14 +173,24 @@
   }
   var NUIT = false;
   var FP = new Float32Array(16), FN = 0;                     // les pieds des pièces plantées à cet instant (frame les relève) : le sol se peint avec eux
+  /* Le grand ciel vit : il se redessine à chaque image. Sur un ordinateur trop lent, on allège le dessin d'un cran, puis d'un autre ; et si cela ne
+     change rien (un téléphone en économie d'énergie n'affiche que trente images par seconde), on rend toute la finesse et on n'y touche plus */
+  var ECH = 1, EC = { n: 0, t: 0, d: 0, m: 0, a: 1, fin: 0 };
+  function allure() {
+    if (EC.fin || window.__TPS != null) return; var t = performance.now(), d = t - EC.d; EC.d = t; if (d > 180) { EC.n = EC.t = 0; return; }
+    EC.n++; EC.t += d; if (EC.n < 45) return; var m = EC.t / EC.n; EC.n = EC.t = 0;
+    if (EC.m) { if (m > EC.m * .9) { ECH = EC.a; EC.fin = 1; return; } EC.m = 0; }
+    if (m > 25) { if (ECH < .6) { EC.fin = 1; return; } EC.m = m; EC.a = ECH; ECH *= .75; }
+  }
   function fond(S, Kk, z, W, H, cm) {
     if (!glok) return;
-    var D = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(5.2e6 / (W * H))), w = Math.round(W * D), h = Math.round(H * D);
+    var D = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(5.2e6 / (W * H))) * ECH, w = Math.round(W * D), h = Math.round(H * D);
     if (cvs.width !== w || cvs.height !== h) { cvs.width = w; cvs.height = h; dirty = 1; }
     /* l'époque où l'on est, celle qui vient, et le passage de l'une à l'autre : dans la brume, juste avant le seuil */
     var i = 0; while (i < Kk.length - 1 && z >= Kk[i + 1].z - .6) i++;
     var zn = Kk[i + 1] ? Kk[i + 1].z : 1e9, T = sm2((z - (zn - 3.4)) / 2.8), M = Math.pow(Math.sin(Math.PI * T), 1.3) * .9;
-    var GR = window.ZGRAND, gr = GR ? (i >= GR.de ? 1 : i + 1 === GR.de ? T : 0) : 0, GL = gr > 0 ? GR.lum(z) : null; if (gr) dirty = 1;   // gr : la part du grand ciel ; il vit, il se redessine donc sans cesse
+    var GR = window.ZGRAND; if (GR && i >= GR.de - 2) GR.prepare(gl);
+    var gr = GR && GR.pret() ? (i >= GR.de ? 1 : i + 1 === GR.de ? T : 0) : 0, GL = gr > 0 ? GR.lum(z) : null; if (gr) { dirty = 1; allure(); }   // gr : la part du grand ciel ; il vit, il se redessine donc sans cesse
     if (gr >= 1) M = 0;
     PORT = W < H * .6;
     var z0 = i ? Kk[i].z : -1, z1 = Kk[i + 1] ? Kk[i + 1].z : z0 + 30, pa = cla((z - z0 + .6) / (z1 - z0)), A = fd(i), B = fd(i + 1);

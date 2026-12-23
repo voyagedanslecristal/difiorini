@@ -49,6 +49,7 @@
     ' if(dy>0.){s=max(dy/uC.z,.0015);vec2 w=vec2((p.x-uC.x)/(s*uC.w),(1.05/s+uZ)*1.02);' +
     '  float g=texture2D(uG,w*vec2(.1,.21)).r;vec2 w2=vec2(w.x*.966-w.y*.259,w.x*.259+w.y*.966)*.79+vec2(.31,.17);' +          // deux poses de la même dalle, tournées : on ne la voit jamais se répéter
     '  vec3 a=mix(texture2D(uS,w*.6).rgb,texture2D(uS,w2*.6).rgb,smoothstep(.42,.58,texture2D(uG,w*.043+.2).r))*2.09;' +
+    '  a*=1.+(texture2D(uG,w*3.1).g-.5)*.34*smoothstep(.2,.95,s);' +                                                              // le grain du sable, tout près de nous
     '  float o1=texture2D(uV,w*vec2(.05,.085),2.5).r,o2=texture2D(uV,w*vec2(.05,.085)+vec2(.022,.012),2.5).r;' +               // de longues ondulations, éclairées de côté
     '  float om=smoothstep(.07,.30,texture2D(uV,w*vec2(.021,.034)+vec2(uT*.0012,-uZ*.004+.4),4.).r);' +                        // l'ombre des nuages, qui passe
     '  vec3 sol=mix(cF,cP,smoothstep(0.,1.15,s));sol*=mix(vec3(1.),a,uK.z*smoothstep(.02,.2,s)*(1.-.72*exp(-w.x*w.x*6.)));sol*=1.+clamp(o1-o2,-.12,.12)*.8+(g-.5)*.16;' +
@@ -69,7 +70,7 @@
       var an = rep && gl.getExtension('EXT_texture_filter_anisotropic'); if (an) gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(an.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
       if (cb) cb();
     };
-    im.src = 'd/' + src + '.webp?v=4'; return t;
+    im.src = 'd/' + src + '.webp?v=5'; return t;
   }
   function init(gl, VS, loc) {
     function sh(t, s) { var o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) { if (window.console) console.warn('frise, grand ciel :', gl.getShaderInfoLog(o)); return null; } return o; }
@@ -77,9 +78,13 @@
     P = gl.createProgram(); gl.attachShader(P, v); gl.attachShader(P, f); gl.bindAttribLocation(P, loc, 'p'); gl.linkProgram(P); if (!gl.getProgramParameter(P, gl.LINK_STATUS)) { if (window.console) console.warn(gl.getProgramInfoLog(P)); P = null; return; }
     ['uR', 'uC', 'uQ', 'uK', 'uF[0]', 'uB[0]', 'uO[0]', 'uZ', 'uT', 'uA', 'uM', 'uD', 'uG', 'uS', 'uV', 'uN', 'uL', 'cZ', 'cM', 'cH', 'cB', 'cS', 'cO', 'cF', 'cP'].forEach(function (n) { U[n] = gl.getUniformLocation(P, n); });
   }
+  function prepare(gl) {                                    // decors.js l'appelle deux époques à l'avance : tout est là quand on arrive
+    if (!P || TX.s) return; function un() { ok++; }
+    var p = PET ? '-p' : '';                               // au téléphone, des images de moitié : un demi-mégaoctet en tout
+    TX.s = charge(gl, 'g-sable' + p, 1, 0, un); TX.v = charge(gl, 'g-voile', 1, 0, un); TX.n = charge(gl, 'g-nuages' + p, 0, 1, un); TX.l = charge(gl, 'g-lointains' + p, 0, 1, un);
+  }
   function dessine(gl, o) {                                 // o : w, h, W, H, D, cm, z, a (opacité), m (brume), fp (pieds), TG (la matière du lavis)
-    if (!P) return false;
-    if (!TX.s) { TX.s = charge(gl, 'g-sable', 1, 0, function () { ok++; }); TX.v = charge(gl, 'g-voile', 1, 0, function () { ok++; }); TX.n = charge(gl, 'g-nuages', 0, 1, function () { ok++; }); TX.l = charge(gl, 'g-lointains', 0, 1, function () { ok++; }); }
+    if (!P || ok < 4) return false;                         // tant que ses matières ne sont pas là, le paysage d'avant reste en place
     var L = lum(o.z), D = o.D, now = window.__TPS != null ? window.__TPS : (window.performance ? performance.now() / 1000 : 0), t = CALME ? 0 : now, i;
     function c3(n, c) { gl.uniform3f(U[n], c[0] / 255, c[1] / 255, c[2] / 255); }
     gl.useProgram(P); gl.uniform2f(U.uR, o.w, o.h); gl.uniform4f(U.uC, o.W * .5 * D, o.H * o.cm[0] * D, o.H * o.cm[1] * D, o.H * D);
@@ -98,5 +103,5 @@
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); if (o.a < 1) gl.disable(gl.BLEND);
     return true;
   }
-  window.ZGRAND = { de: 7, init: init, dessine: dessine, lum: lum, pret: function () { return ok; } };
+  window.ZGRAND = { de: 7, init: init, prepare: prepare, dessine: dessine, lum: lum, pret: function () { return P && ok > 3; } };
 })();
