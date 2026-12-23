@@ -51,3 +51,32 @@
 .fo-v circle.ha{stroke:none}
 .fo-v .cr .om{fill:#000;fill-opacity:.2;stroke:none}
 .fo-v text{paint-order:stroke;stroke:var(--fo-pa);stroke-width:3.5px;stroke-linejoin:round}
+
+/* 23 décembre : plus grande. La planche prend toute la largeur de la notice ; « Voir en grand » l'ouvre sur tout l'écran. */
+.sl-s.cb-fo{grid-template-columns:minmax(0,1fr)}
+.sl-s.cb-fo>h4{grid-row:auto;margin-bottom:8px}
+.fo-t{display:flex;align-items:baseline;gap:14px}
+.fo-n{display:none;font-weight:400}
+.fo-g{all:unset;cursor:pointer;margin-left:auto;color:var(--ink);border-bottom:1px solid var(--red);padding-bottom:2px;white-space:nowrap}
+.fo-g i{font-style:normal}.fo-g i+i,.fo-gd .fo-g i{display:none}.fo-gd .fo-g i+i{display:inline}
+html.fo-ou{overflow:hidden}
+.fo.fo-gd{position:fixed;inset:0;z-index:2147483000;background:#EFE5D3;box-sizing:border-box;padding:26px 44px 30px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;justify-items:center;gap:0;overflow:auto;
+  --o:Outfit,sans-serif;--g:'EB Garamond',serif;--cd:'Libre Caslon Display',serif}
+.fo-gd .fo-t{width:100%;margin:0 0 18px;font-size:10.5px}
+.fo-gd .fo-n{display:inline;font:400 30px/1 var(--cd,var(--g));letter-spacing:0;text-transform:none;color:var(--ink)}
+.fo-gd .fo-v{align-self:center;width:min(100%,calc((100vh - 270px)*1.8667))}
+.fo-gd .fo-ol{width:100%;max-width:1320px;margin-top:22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 34px}
+.fo-gd .fo-ol li,.fo-gd .fo-ol li:last-child{border:0;border-top:1px solid var(--h,rgba(38,34,30,.22))}
+.fo-gd .fo-ol li.on{border-top-color:var(--red)}
+.fo-gd .fo-ol button{grid-template-columns:1fr;gap:6px;align-content:start;padding:12px 0 0;font-size:17.5px;line-height:1.4}
+.fo-gd .fo-ol button span{font-size:22px}
+.fo-gd .fo-r{justify-self:start;position:absolute;left:44px;bottom:12px}
+@media (max-width:760px){
+  .fo.fo-gd{padding:16px 18px 24px;grid-template-rows:auto auto auto;align-content:start}
+  .fo-gd .fo-t{flex-wrap:wrap;gap:6px 12px}.fo-gd .fo-n{font-size:24px;flex-basis:100%}
+  .fo-gd .fo-v{width:100%}
+  .fo-gd .fo-ol{grid-template-columns:1fr;margin-top:14px}
+  .fo-gd .fo-ol button{grid-template-columns:26px 1fr;padding:9px 0 10px;font-size:16.5px}.fo-gd .fo-ol button span{font-size:15px}
+  .fo-gd .fo-r{position:static;margin-top:12px}
+}
+@media print{.fo-g{display:none}}
