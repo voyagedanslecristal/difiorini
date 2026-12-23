@@ -353,3 +353,10 @@ html[class*=v21-tl] #host .tg > .tg-h{margin-top:10px!important;border-top:1px s
 html[class*=v21-tl] .v21-t{scale:.72}
 html[class*=v21-tl] .v21-t.on,html[class*=v21-tl] .v21-t.hv{scale:2.1}
 }
+
+/* ═══ 22 décembre, 19 h 41 (Laura-Rachel) : « la souris ne doit pas passer au vert mais argenté négatif ». Le tracé d'or en différence virait au vert sur le grain rouge de la frise :
+   la souris devient le négatif en gris d'argent de ce qu'elle survole (sans teinte), toujours un fin losange, plein sur les liens. ═══ */
+.mp-cur{mix-blend-mode:normal!important;-webkit-backdrop-filter:grayscale(1) invert(1) contrast(.5) brightness(1.3);backdrop-filter:grayscale(1) invert(1) contrast(.5) brightness(1.3);
+  clip-path:polygon(evenodd,50% 5%,95% 50%,50% 95%,5% 50%,50% 5%,50% 19%,19% 50%,50% 81%,81% 50%,50% 19%)}
+.mp-cur svg{opacity:0}
+.mp-cur.lnk{clip-path:polygon(50% 5%,95% 50%,50% 95%,5% 50%)}

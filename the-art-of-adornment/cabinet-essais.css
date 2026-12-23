@@ -258,3 +258,58 @@ html.cbv .vit .cb-v2 .cb-tv{margin-top:calc(26*var(--u))}
   html.cbv.cb .vit .cb-v1 .cb-sc{--cbw:calc(100vw - 14px);--u:.32px;margin:0 auto}
   html.cbv.cb .vit .cb-v1 :is(.cb-eq,.cb-lg,.cb-cr){display:none}
 }
+
+/* ═════════ ?cb=u · tout en un : l'armoire seule, un tiroir au hasard, et « Tout voir » avec les définitions ═════════ */
+html.cbu .vit .cb-v2 .cb-sc{--cbk:clamp(calc(640*var(--u)),calc((100vh - 56px - 400*var(--u))*1.421),calc(980*var(--u)))}
+html.cbu .vit .cb-v2 .cb-co{visibility:hidden}
+html.cbu .vit .cb-v2 .cb-mb{cursor:pointer}
+/* les tiroirs sortent franchement : la façade avance et descend, on voit la soie du fond et l'ombre qu'elle porte */
+html.cbu .vit .cb-v2 .cb-ti:not(.cb-po).cb-op .cb-fa{transform:translateY(42%) scale(1.24);box-shadow:0 calc(16*var(--u)) calc(22*var(--u)) rgba(20,12,4,.62),0 0 0 1px rgba(20,12,4,.3)}
+html.cbu .vit .cb-v2 .cb-ti.cb-op::before{height:48%;left:-4%;right:-4%}
+html.cbu .vit .cb-v2 .cb-ti.cb-op{z-index:3}
+html.cbu .vit .cb-iv{margin-top:calc(26*var(--u));text-align:center;transition:opacity .45s}
+html.cbu .vit .cb-iv b{display:block;font:400 calc(46*var(--u))/1.05 var(--cd);letter-spacing:-.006em;color:var(--ink)}
+html.cbu .vit .cb-iv span{display:block;margin-top:calc(9*var(--u));font:italic 400 calc(19*var(--u))/1.3 var(--g);color:var(--dk)}
+html.cbu .vit .cb-v2.cb-vide .cb-iv,html.cbu .vit.cb-jeu .cb-iv{opacity:0!important}
+html.cbu .vit.cb-jeu .cb-v2 .cb-mb{transition:transform 1.3s cubic-bezier(.5,0,.6,1),opacity .6s .5s}
+html.cbu .vit .cbd.cbd-la .cbd-fi{transition:height .9s cubic-bezier(.45,0,.2,1),opacity .7s 1.15s,transform .9s cubic-bezier(.2,.7,.2,1) 1.15s}
+html.cbu .vit.cb-ret .cb-iv{transition:opacity .6s .85s}
+html.cbu .vit .cb-tv .cb-bt{font:400 calc(25*var(--u))/1.1 var(--cd);letter-spacing:0;text-transform:none;padding:0 0 calc(6*var(--u))}
+html.cbu .vit .cb-v2 .cb-tv{margin-top:calc(20*var(--u))}
+/* l'étagère, plus petite, entre ses deux colonnes de définitions */
+html.cbu .vit .cb-v1 .cb-sc{--cbw:calc(1010*var(--u))}
+html.cbu .vit .cb-v1 :is(.cb-eq,.cb-lg){display:none}
+html.cbu .vit .cb-df{list-style:none;margin:0;padding:0;position:absolute;top:calc(215*var(--u));height:calc(592*var(--u));width:calc(268*var(--u));display:flex;flex-direction:column;justify-content:space-between;opacity:0;transition:opacity .3s}
+html.cbu .vit .cb-sc.cb-la~.cb-df{opacity:1;transition:opacity .9s 1.3s}
+html.cbu .vit .cb-df0{right:calc(50% + 519*var(--u));text-align:right}
+html.cbu .vit .cb-df1{left:calc(50% + 519*var(--u))}
+html.cbu .vit .cb-bd{display:block;width:100%;margin:0;padding:0;border:0;background:none;text-align:inherit;cursor:pointer;outline:0}
+html.cbu .vit .cb-bd b{display:inline;font:400 calc(21*var(--u))/1.05 var(--cd);color:var(--ink);background:linear-gradient(var(--red),var(--red)) 0 100%/0 1px no-repeat;transition:background-size .4s}
+html.cbu .vit .cb-bd:hover b,html.cbu .vit .cb-bd:focus-visible b{background-size:100% 1px}
+html.cbu .vit .cb-bd span{display:block;margin-top:calc(1*var(--u));font:400 calc(15*var(--u))/1.18 var(--g);color:var(--dk);text-wrap:balance}
+@media (max-width:760px){
+  html.cbu .vit.cb-jeu .cb-wr{position:absolute;left:0;right:0;height:auto;overflow:visible}
+  html.cbu .nv.nv.nv .vit .st{margin:0 20px!important;padding:0!important}
+  html.cbu .nv.nv.nv.nv .vit .mj.mj{display:flex;justify-content:space-between;font-size:19.6vw!important;line-height:1!important;letter-spacing:0;color:var(--mo)!important;margin:12px 0 0!important}
+  html.cbu .vit .cb-v2{margin-top:-8.5vw}
+  html.cbu .vit .cb-v2 .cb-sc{display:block}
+  html.cbu .vit .cb-v2 .cb-co{display:none}
+  html.cbu .vit .cb-v2 .cb-mb{width:100%}
+  html.cbu .vit .cbd-zo{height:39vh;min-height:270px}
+  html.cbu .vit .cbd-q{font-size:39px}
+  html.cbu .vit .cbd-a{padding-top:26px}
+  html.cbu .vit .cb-iv{margin:26px 24px 0}
+  html.cbu .vit .cb-iv b{font-size:31px}
+  html.cbu .vit .cb-iv span{font-size:16.5px;margin-top:8px;text-wrap:balance}
+  html.cbu.cb .vit .cb-tv .cb-bt{font-size:23px;padding:0 0 5px}
+  html.cbu .vit .cb-v2 .cb-tv{margin:20px 0 10px}
+  html.cbu .vit .cb-v1{overflow:visible;align-items:stretch;margin-top:-9vw}
+  html.cbu .vit .cb-v1 .cb-sc{--cbw:calc(100vw - 14px);--u:.32px;margin:0 auto 16px}
+  html.cbu .vit .cb-v1 .cb-cr{display:none}
+  html.cbu .vit .cb-df{position:static;display:block;width:auto;height:auto;margin:0 24px;text-align:left}
+  html.cbu .vit .cb-df li{border-top:1px solid rgba(38,34,30,.18)}
+  html.cbu .vit .cb-bd{padding:12px 0 13px}
+  html.cbu .vit .cb-bd b{font-size:22px}
+  html.cbu .vit .cb-bd span{font-size:16px;margin-top:3px}
+  html.cbu .vit .cb-v1 .cb-tv{margin-top:22px}
+}
