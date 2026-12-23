@@ -154,18 +154,21 @@
 
   /* ---------- la page ---------- */
   var doe = document.createElement('div'); doe.className = 'lc lc-do'; doe.innerHTML = '<img class="g0" alt=""><img class="g1" alt="">'; doe.setAttribute('aria-hidden', 'true'); body.appendChild(doe);
-  var bd = document.createElement('div'); bd.className = 'lc lc-bd'; bd.innerHTML = '<div><button type="button"></button><b></b><span></span></div>'; bd.setAttribute('inert', ''); body.appendChild(bd); q1('button', bd).addEventListener('click', function () { var a = q1('.pv-ar .pv-bk', host) || q1('.hd-t', nav); if (a) a.click(); });
-  function quitter() { if (!cur) return; cur = null; root.classList.remove('lc-on', 'lc-bas', 'lc-lit', 'lc-note', 'lc-nuit', 'lc-large'); bd.setAttribute('inert', ''); root.style.removeProperty('--lc-l'); bc.classList.remove('on'); carteFin(); if (!root.classList.contains('nv-une')) teinte(0); }
-  function teinte(t) { var x = function (a, c) { return 'rgb(' + a.map(function (v, i) { return Math.round(v + (c[i] - v) * t); }).join(',') + ')'; }; root.style.setProperty('--pp', nuit && cur ? '#211A15' : x([239, 229, 211], [231, 218, 194])); root.style.setProperty('--lc-mo', nuit && cur ? '#4D4034' : x([220, 204, 176], [205, 184, 148])); }
+  var bd = document.createElement('div'); bd.className = 'lc lc-bd'; bd.innerHTML = '<div><b></b><span></span></div>'; body.appendChild(bd); if (window.ResizeObserver) new ResizeObserver(function () { root.style.setProperty('--lc-nh', nav.offsetHeight + 'px'); }).observe(nav);
+  function quitter() { if (!cur) return; cur = null; root.classList.remove('lc-on', 'lc-bas', 'lc-lit', 'lc-note', 'lc-nuit', 'lc-large'); root.style.removeProperty('--lc-l'); bc.classList.remove('on'); carteFin(); if (!root.classList.contains('nv-une')) teinte(0); }
+  /* les fonds du soir : [haut de l'essai, bas de l'essai, grands chiffres en haut, en bas] ; la nuit s'approfondit à mesure qu'on lit */
+  var NUITS = { 0: [[33, 26, 21], [33, 26, 21], [77, 64, 52], [77, 64, 52]], 1: [[20, 29, 54], [9, 13, 28], [50, 65, 104], [37, 48, 80]], 2: [[12, 12, 13], [12, 12, 13], [58, 58, 61], [58, 58, 61]], 3: [[13, 43, 35], [7, 24, 20], [38, 84, 70], [27, 64, 53]] };
+  var SOIR = (location.hash.match(/^#soir=([1-3])$/) || [])[1] || '0', mtc = q1('meta[name="theme-color"]', document), tcj = mtc ? mtc.content : ''; if (SOIR !== '0') { root.dataset.soir = SOIR; nuit = true; }
+  function teinte(t) { var x = function (a, c) { return 'rgb(' + a.map(function (v, i) { return Math.round(v + (c[i] - v) * t); }).join(',') + ')'; }; var N = NUITS[SOIR], s = nuit && cur, p = s ? x(N[0], N[1]) : x([239, 229, 211], [231, 218, 194]); root.style.setProperty('--pp', p); root.style.setProperty('--lc-mo', s ? x(N[2], N[3]) : x([220, 204, 176], [205, 184, 148])); if (mtc) mtc.content = s ? p : tcj; }
   function monter() {
     var ar = q1('.pv-ar', host); if (!ar) return quitter(); var l = langue(); if (!DATA[l]) return load(l, monter);
     if (cur && cur.ar === ar && document.contains(cur.o)) { if (cur.t) exergue(cur.t); if (!cur.s) { cur.s = suite(cur.e, ar); if (cur.s) { ar.parentNode.insertBefore(cur.s, ar.nextSibling); mesurer(); } } soir(ar); return; }
     lang = l; var e = slugDe(ar); if (!e) return quitter(); var E = DATA[l][e], t = q1('.pv-tx', ar), c = B.cartel && B.cartel(e, l); if (!t || !c) return;
     cur = { ar: ar, e: e, t: t }; var cap = sup(c[0]) + '<br>' + sup(c[1]) + (c[2] ? '<br>' + c[2] : '');
-    var o = document.createElement('div'); o.className = 'lc lc-op'; o.lang = l === 'zh' ? 'zh-Hans' : l; o.innerHTML = ouverture(e, E, cap); cur.o = o; ar.parentNode.insertBefore(o, ar); root.classList.add('lc-on'); root.classList.toggle('lc-nuit', nuit); bd.removeAttribute('inert');
+    var o = document.createElement('div'); o.className = 'lc lc-op'; o.lang = l === 'zh' ? 'zh-Hans' : l; o.innerHTML = ouverture(e, E, cap); cur.o = o; ar.parentNode.insertBefore(o, ar); root.classList.add('lc-on'); root.classList.toggle('lc-nuit', nuit);
     texte(E, e, t); cur.m = parseInt((q1('.pv-dim', ar) || {}).textContent, 10) || 4; cur.s = suite(e, ar); if (cur.s) ar.parentNode.insertBefore(cur.s, ar.nextSibling); soir(ar);
-    q1('b', bd).textContent = ty(E.title); q1('button', bd).textContent = UI[l].une; bd.lang = o.lang; $('img', doe).forEach(function (i) { i.src = src(e); i.className = i.className.slice(0, 2) + (OE[e][8] ? ' mul' : ''); });
-    yP = scrollY; mesurer(); entree(o.firstChild); lire(); [60, 300, 700, 1400].forEach(function (d) { setTimeout(function () { if (cur && cur.o === o && (Math.abs(o.getBoundingClientRect().top + scrollY - navH) > 1 || Math.abs(haut() - navH) > 1)) { mesurer(); if (o.vise) o.vise(); } }, d); });
+    q1('b', bd).textContent = ty(E.title); bd.lang = o.lang; $('img', doe).forEach(function (i) { i.src = src(e); i.className = i.className.slice(0, 2) + (OE[e][8] ? ' mul' : ''); });
+    mesurer(); entree(o.firstChild); lire(); [60, 300, 700, 1400].forEach(function (d) { setTimeout(function () { if (cur && cur.o === o && (Math.abs(o.getBoundingClientRect().top + scrollY - navH) > 1 || Math.abs(haut() - navH) > 1)) { mesurer(); if (o.vise) o.vise(); } }, d); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (cur && cur.o === o) mesurer(); });
   }
   function entree(ou) {
@@ -174,12 +177,12 @@
   }
   /* une-blocs.js prévient : l'essai s'ouvre depuis l'œuvre, qui vole jusqu'à sa place */
   B.vole = function (e, r, s) { if (calme || !OE[e]) return; var n = new Image(); n.className = 'lc-vol' + (OE[e][8] ? ' mul' : ''); n.alt = ''; n.src = src(e); ['left', 'top', 'width', 'height'].forEach(function (p) { n.style[p] = r[p] + 'px'; }); body.appendChild(n); vole = { e: e, n: n }; setTimeout(function () { if (vole && vole.n === n) { n.remove(); vole = null; } }, 4000); };
-  function soir(ar) { if (q1('.lc-so', ar)) return; var b = document.createElement('button'); b.type = 'button'; b.className = 'lc-so'; b.textContent = nuit ? UI[lang].jour : UI[lang].soir; b.addEventListener('click', function () { nuit = !nuit; root.classList.toggle('lc-nuit', nuit); b.textContent = nuit ? UI[lang].jour : UI[lang].soir; lire(); }); ar.insertBefore(b, ar.firstChild); }
-  var tq = 0, yP = 0; function dem() { if (!tq) tq = requestAnimationFrame(lire); }
+  function soir(ar) { if (q1('.lc-so', ar)) return; var b = document.createElement('button'); b.type = 'button'; b.className = 'lc-so'; b.textContent = nuit ? UI[lang].jour : UI[lang].soir; b.addEventListener('click', function () { nuit = !nuit; root.classList.add('lc-tombe'); setTimeout(function () { root.classList.remove('lc-tombe'); }, 1200); root.classList.toggle('lc-nuit', nuit); b.textContent = nuit ? UI[lang].jour : UI[lang].soir; lire(); }); ar.insertBefore(b, ar.firstChild); }
+  var tq = 0; function dem() { if (!tq) tq = requestAnimationFrame(lire); }
   function lire() {
     tq = 0; if (!cur || !cur.t || !document.contains(cur.t)) return; var H = innerHeight, c = cur.t.getBoundingClientRect(), l = cl((H * .55 - c.top) / Math.max(1, c.height - H * .1)), y = scrollY, u = UI[lang], n = Math.ceil(cur.m * (1 - l));
     root.style.setProperty('--lc-l', l.toFixed(4)); root.classList.toggle('lc-lit', c.top < H * .5 && c.bottom > H * .62); teinte(cl(y / Math.max(1, root.scrollHeight - H)));
-    var bas = root.classList.contains('lc-bas'); if (y < H * .7 || nav.contains(document.activeElement) && document.activeElement !== body) bas = false; else if (y > yP + 6) bas = true; else if (y < yP - 14) bas = false; root.classList.toggle('lc-bas', bas); if (Math.abs(y - yP) > 6) yP = y;
+    root.classList.toggle('lc-bas', y >= H * .7);   /* le menu reste en haut ; la barre de lecture vient dessous */
     q1('span', bd).textContent = l >= .99 ? u.lu : n <= 1 ? u.en1 : u.enc.replace('{n}', n);
     $('.lc-ay', cur.t).forEach(function (p) { if (p.classList.contains('vu')) return; var r = p.getBoundingClientRect(); if (r.top < H * .8) p.classList.add('vu'); }); if (cur.s && cur.s.getBoundingClientRect().top < H * .8) cur.s.classList.add('vu');
     var A = [[cur.p && $('i', cur.p), cur.p, .9, .42]], x = q1('.xg-t', cur.t); if (x) A.push([$('.lc-m', x), q1('.xg', cur.t), .66, .3]); A.forEach(function (z) { if (!z[0] || !z[0].length) return; var q = calme ? 1 : cl((H * z[2] - z[1].getBoundingClientRect().top) / (H * z[3])); z[0].forEach(function (i, k) { i.classList.toggle('on', q * z[0].length > k + .2); }); });

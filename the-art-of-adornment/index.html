@@ -19,7 +19,7 @@ window.TAOA_BASE = document.querySelector('base').getAttribute('href').replace(/
     var R = window.TAOA_BASE, m = location.search.match(/[?&]p=([^&]*)/);
     if (!m) return;
     var p = ''; try { p = decodeURIComponent(m[1]); } catch (e) {}
-    history.replaceState(null, '', /^\/[a-z0-9-]{1,80}$/.test(p) ? R + p : R + '/');
+    history.replaceState(null, '', /^\/[a-z0-9-]{1,80}$/.test(p) ? R + p + (/^\#soir=[1-3]$/.test(location.hash) ? location.hash : '') : R + '/');
   })();
 </script>
 <style>
@@ -74,13 +74,13 @@ window.TAOA_BASE = document.querySelector('base').getAttribute('href').replace(/
 <link rel="preload" as="image" href="une-rubens-m.webp" media="(max-width:1019.98px)" fetchpriority="high">
 <link rel="stylesheet" href="essai.css?v=1225">
 <link rel="stylesheet" href="une.css?v=1231">
-<link rel="stylesheet" href="lecture.css?v=1232">
+<link rel="stylesheet" href="lecture.css?v=2860">
 <!-- mobile.css : la une au téléphone, un papier par partie ; et l’en-tête replié de la une, sur une ligne. -->
 <link rel="stylesheet" href="mobile.css?v=2740">
 <!-- air.css (19 décembre 2026) : titres réduits, aucun aplat blanc, le globe fondu dans la page. À garder en dernier. -->
 <link rel="stylesheet" href="air.css?v=1958">
 <!-- une-plus.css (19 décembre 2026, soir) : Sélection en sommaire illustré, Vitrine en cabinet, bandeau des pierres après Gemmes. Après air.css. -->
-<link rel="stylesheet" href="une-plus.css?v=2730">
+<link rel="stylesheet" href="une-plus.css?v=2860">
 <!-- bande.css / bande.js : « à tour de rôle », la une passe d'un essai à l'autre, la bande reste au pied, en retrait (choisi le 22 décembre 2026) -->
 <link rel="stylesheet" href="bande.css?v=2730">
 <!-- parties.css : les calques (grandes parties en papier calque dépoli, ajouts en feuilles de vélin posées), choisis le 21 décembre 2026 ; le filet d'encre reste derrière ?pt=h -->
@@ -224,7 +224,7 @@ window.TAOA_BASE = document.querySelector('base').getAttribute('href').replace(/
 <!-- apropos.js : les liens vers la page « À propos » et « Contact » (a-propos/) -->
 <script src="apropos.js?v=2710"></script>
 <!-- lecture.js : LA LECTURE VALIDÉE par Laura-Rachel le 18 décembre 2026 (51 à 66) : ouverture des essais, marges, lecture du soir, essai suivant, carte, menu, recherche, toute la revue. Styles : lecture.css. À conserver. -->
-<script src="lecture.js?v=2550"></script>
+<script src="lecture.js?v=2860"></script>
 <!-- fraicheur.js : un onglet resté ouvert se met à jour quand on y revient -->
 <script src="fraicheur.js?v=2730"></script>
 </body>
