@@ -143,6 +143,7 @@
     TG = tex('d/lavis.webp?v=1', 1);
     cvs.addEventListener('webglcontextlost', function (e) { e.preventDefault(); glok = 0; });
     cvs.addEventListener('webglcontextrestored', function () { location.reload(); });
+    if (window.ZGRAND) ZGRAND.init(gl, VS, l);               // grand.js : le grand ciel et le sol de sable d'après 1910
     glok = 1; S.classList.add('zpay'); window.ZPAY.on = 1;
   }
   var NUL = { f: null, a: 2, vh: .8, w: 1, cx: 0, fl: 0, ft: 0, fb: .05, v: .2, vb: .5, ciel: [214, 219, 222], brume: [240, 236, 226], sol: [[226, 216, 196], [205, 190, 160]] };
@@ -179,13 +180,18 @@
     /* l'époque où l'on est, celle qui vient, et le passage de l'une à l'autre : dans la brume, juste avant le seuil */
     var i = 0; while (i < Kk.length - 1 && z >= Kk[i + 1].z - .6) i++;
     var zn = Kk[i + 1] ? Kk[i + 1].z : 1e9, T = sm2((z - (zn - 3.4)) / 2.8), M = Math.pow(Math.sin(Math.PI * T), 1.3) * .9;
+    var GR = window.ZGRAND, gr = GR ? (i >= GR.de ? 1 : i + 1 === GR.de ? T : 0) : 0, GL = gr > 0 ? GR.lum(z) : null; if (gr) dirty = 1;   // gr : la part du grand ciel ; il vit, il se redessine donc sans cesse
+    if (gr >= 1) M = 0;
     PORT = W < H * .6;
     var z0 = i ? Kk[i].z : -1, z1 = Kk[i + 1] ? Kk[i + 1].z : z0 + 30, pa = cla((z - z0 + .6) / (z1 - z0)), A = fd(i), B = fd(i + 1);
     var key = [w, h, cm[0], cm[1], z.toFixed(4), i, T.toFixed(4), A.f && TX[A.f] ? TX[A.f]._ok : 0, B.f && TX[B.f] ? TX[B.f]._ok : 0, TG._ok, FN].concat(FN ? Array.prototype.map.call(FP, function (v) { return v.toFixed(3); }) : []).join();
     if (key === last && !dirty) return; last = key; dirty = 0;
-    var nu = ((A.nuit ? 1 - T : 0) + (B.nuit ? T : 0)) * (1 - M) > .45; if (nu !== NUIT) { NUIT = nu; S.classList.toggle('znuit', nu); }
-    window.ZPAY.br = [0, 1, 2].map(function (q) { return Math.round(A.brume[q] + (B.brume[q] - A.brume[q]) * T); }).join();   // temps.js : la brume des seuils, au sol, est celle du paysage
+    var nu = GL ? GL[11] > .5 : ((A.nuit ? 1 - T : 0) + (B.nuit ? T : 0)) * (1 - M) > .45; if (nu !== NUIT) { NUIT = nu; S.classList.toggle('znuit', nu); }
+    window.ZPAY.br = [0, 1, 2].map(function (q) { return Math.round(GL ? GL[4][q] : A.brume[q] + (B.brume[q] - A.brume[q]) * T); }).join();   // temps.js : la brume des seuils, au sol, est celle du paysage
     gl.viewport(0, 0, w, h); gl.useProgram(prg);
+    var gp = null; if (gr) { gp = new Float32Array(16); for (var gi = 0; gi < 16; gi++) gp[gi] = FP[gi] * (gi % 4 === 3 ? 1 : D); }
+    if (gr >= 1 && GR.dessine(gl, { w: w, h: h, W: W, H: H, D: D, cm: cm, z: z, a: 1, m: 0, fp: gp, TG: TG })) return;
+    if (gr) { T = 0; B = A; }
     gl.uniform2f(U.uR, w, h); gl.uniform4f(U.uC, W * .5 * D, H * cm[0] * D, H * cm[1] * D, H * D);
     gl.uniform1f(U.uZ, z); gl.uniform1f(U.uT, T); gl.uniform1f(U.uM, M); gl.uniform1f(U.uD, D);
     var hy = H * cm[0], da = pose(A, 'A', W, H, D, A.hs ? 1 : 1 + .1 * pa, hy), db = pose(B, 'B', W, H, D, 1, hy); pas(A, da, W, hy, 1 - T); pas(B, db, W, hy, T); gl.uniform2f(U.uE, A.mo ? 1 : 0, B.mo ? 1 : 0);
@@ -194,6 +200,7 @@
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, B.f && TX[B.f] ? TX[B.f] : TG); gl.uniform1i(U.uB, 1);
     gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, TG); gl.uniform1i(U.uG, 2);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    if (gr) GR.dessine(gl, { w: w, h: h, W: W, H: H, D: D, cm: cm, z: z, a: gr, m: M, fp: gp, TG: TG });   // le passage : le grand ciel se lève par-dessus la dernière toile
   }
 
   /* ───────── les pièces plantées ───────── */
