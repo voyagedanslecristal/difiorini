@@ -63,30 +63,65 @@ html.pp-on.nv-une #host .nv-pied,html.pp-on.nv-une #host .pv-ft,html.pp-on.nv-un
 .pp.pp-sans .pp-gl{display:none}
 .pp.pp-sans .pp-ci,.pp.pp-sans .pp-no{display:none}
 
-/* ESSAIS du 23 décembre 2026, pas en ligne (« améliore cette partie ») : ?pt=a, b ou c. Les lignes prennent la mesure du titre ADORNMENT. */
-.pp-va .pp-li,.pp-vb .pp-li,.pp-vc .pp-li{width:100%;margin-top:clamp(36px,5.6vh,60px)}
-.pp-va .pp-r,.pp-vc .pp-r,.pp-va .pp-s,.pp-vc .pp-s{width:max-content;min-width:min(700px,100%,74vh);max-width:100%;margin-left:auto;margin-right:auto;justify-content:space-between;flex-wrap:nowrap}
-/* c : les rubriques en Caslon, puis les petites capitales de la barre du haut */
-.pp-vc .pp-r{font-size:clamp(22px,2.75vh,26.5px);gap:0 30px}
-.pp-va .pp-r,.pp-va .pp-s,.pp-vc .pp-s{font-family:Outfit,'Noto Serif SC',sans-serif;font-weight:400;text-transform:uppercase;line-height:1.5}
-.pp-va .pp-r{font-size:13px;letter-spacing:.24em;gap:0 30px;color:var(--c)}
-.pp-va .pp-r a{margin-right:-.24em}
-.pp-va .pp-s,.pp-vc .pp-s{font-size:11px;letter-spacing:.15em;gap:0 22px;margin-top:clamp(18px,2.7vh,27px);color:rgba(246,238,221,.86)}
-.pp-va .pp-s{font-size:10.5px;color:rgba(246,238,221,.74)}
-.pp-va .pp-s a,.pp-vc .pp-s a{margin-right:-.15em}
-.pp-va .pp-la,.pp-vc .pp-la{min-width:0;justify-content:center;gap:0 38px;margin-top:15px;font-size:10.5px;color:rgba(246,238,221,.6)}
-.pp-va .pp-cr,.pp-vb .pp-cr,.pp-vc .pp-cr{margin-top:clamp(22px,3.3vh,36px)}
-/* b : quatre colonnes titrées, centrées sous le titre */
-.pp-co{display:grid;grid-template-columns:repeat(4,1fr);width:min(760px,100%);margin:0 auto;gap:30px 0}
-.pp-co h3{font:400 10px/1.4 Outfit,'Noto Serif SC',sans-serif;letter-spacing:.24em;text-indent:.24em;text-transform:uppercase;color:rgba(226,198,144,.86);margin:0 0 12px}
-.pp-co p{margin:0;display:flex;flex-direction:column;align-items:center;font-size:clamp(16.5px,1.9vh,18px);line-height:1.62}
+/* ESSAIS du 23 décembre 2026, pas en ligne (« améliore cette partie », second tour) : ?pt=n les cinq grands noms, p la phrase, c la couverture reprise sur le ciel. */
+/* les mesures de la couverture : la colonne de 1284 px */
+.pp-vn .pp-in,.pp-vp .pp-in,.pp-vc .pp-in{--cl:min(1284px,100%)}
+.pp-vn .pp-li,.pp-vp .pp-li,.pp-vc .pp-li{display:flex;align-items:baseline;justify-content:space-between;gap:12px 40px;width:var(--cl)}
+.pp-vn .pp-pg,.pp-vp .pp-pg,.pp-vc .pp-pg,.pp-vn .pp-la,.pp-vp .pp-la,.pp-vc .pp-la{display:flex;flex-wrap:wrap;gap:10px 30px;margin:0;font:400 11px/1.5 Outfit,'Noto Serif SC',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:rgba(246,238,221,.86)}
+.pp-vn .pp-la,.pp-vp .pp-la,.pp-vc .pp-la{gap:10px 20px;letter-spacing:.14em}
+.pp-vn .pp-la a,.pp-vp .pp-la a,.pp-vc .pp-la a{opacity:.66;transition:opacity .4s,background-size .5s cubic-bezier(.2,.7,.2,1)}
+.pp-vn .pp-la a.on,.pp-vp .pp-la a.on,.pp-vc .pp-la a.on,.pp-vn .pp-la a:hover,.pp-vp .pp-la a:hover,.pp-vc .pp-la a:hover{opacity:1}
+.pp-vn .pp-la a.on,.pp-vp .pp-la a.on,.pp-vc .pp-la a.on{font-weight:500}
+
+/* n : les cinq noms en grandes capitales, comme dans le menu du téléphone ; les étoiles et les fils d'or passent dans les lettres */
+.pp-gn{width:var(--cl);display:flex;flex-direction:column;gap:clamp(20px,3vh,34px)}
+.pp-gn p{margin:0;display:flex;justify-content:space-between;align-items:flex-end}
+.pp-vn .pp-g{background:none;color:rgba(246,238,221,.94);transition:color .6s ease}
+.pp-g>span{display:block;font-family:'Libre Caslon Display','EB Garamond','Noto Serif SC',serif;line-height:.72;padding:.1em 0 .02em;letter-spacing:.005em;white-space:nowrap}
+.pp-vn .pp-gn:hover .pp-g{color:rgba(246,238,221,.3)}.pp-vn .pp-gn .pp-g:hover,.pp-vn .pp-gn .pp-g:focus-visible{color:#FFF8E8}
+.pp-vn .pp-li{margin-top:clamp(28px,4.2vh,46px)}
+.pp-vn .pp-sa{display:flex;gap:10px 38px;margin:0;font:italic 400 21px/1.2 'EB Garamond','Noto Serif SC',serif;color:var(--c)}
+.pp-vn .pp-cr,.pp-vp .pp-cr{margin-top:22px}
+
+/* p : une phrase ; les mots qui mènent quelque part brillent */
+.pp-un{width:min(400px,72%)}
+.pp-vp .pp-ph{width:min(1130px,100%);margin:clamp(24px,3.8vh,42px) auto 0;font:400 clamp(30px,3.25vw,54px)/1.27 'Libre Caslon Display','EB Garamond','Noto Serif SC',serif;text-wrap:balance;color:rgba(246,238,221,.5)}
+.pp-vp .pp-ph a{color:#FBF4E4;white-space:normal}
+.pp-vp .pp-li{justify-content:center;gap:12px 60px;margin-top:clamp(28px,4.4vh,48px)}
+
+/* c : la couverture, avec le ciel à la place du tableau */
+.pp-vc .pp-in::before{flex-basis:clamp(84px,9vh,100px)}
+.pp-vc .pp-lo{position:relative;width:var(--cl);--cq:calc(min(1284px,100vw - 80px)/1284)}
+.pp-vc .pp-ms{width:24.2%;margin:0}
+.pp-vc .pp-w{margin-top:calc(var(--cq)*35)!important}
+.pp-vc .pp-ta{position:absolute;right:2px;top:calc(var(--cq)*-1);margin:0;display:flex;align-items:center;gap:.9em;font:400 calc(var(--cq)*13.87)/2 'Libre Caslon Text','EB Garamond',serif;letter-spacing:.26em;text-transform:uppercase;white-space:nowrap}
+.pp-ta span{display:block}.pp-ta .a1{text-align:right}.pp-ta .a2{text-align:left}
+.pp-ta i{font:italic 400 3.5em/1 'EB Garamond',serif;letter-spacing:0;text-transform:none;translate:0 -.04em}
+.pp-vc .pp-tag{position:absolute;right:2px;top:0;margin:0}
+.pp-vc .pp-li{margin-top:clamp(20px,2.9vh,32px)}
+.pp-ba{position:absolute;left:50%;translate:-50% 0;bottom:clamp(120px,14.4vh,160px);width:min(1284px,100% - 80px);display:flex;justify-content:space-between;gap:16px;text-align:left}
+.pp-ba p{margin:0}
+.pp-ba .k{font:500 10px/1.5 Outfit,'Noto Serif SC',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#F0DDB4}
+.pp-ba .t{margin-top:6px;font:italic 400 18px/1.25 'EB Garamond','Noto Serif SC',serif;color:var(--c)}
+.pp-vc .pp-cr{position:absolute;left:50%;translate:-50% 0;bottom:clamp(84px,10vh,112px);width:min(1284px,100% - 80px);margin:0;text-align:left;font-size:12.5px}
+
 @media (max-width:760px){
-  .pp-va .pp-r,.pp-vc .pp-r,.pp-va .pp-s,.pp-vc .pp-s{width:auto;min-width:0;justify-content:center;flex-wrap:wrap}
-  .pp-va .pp-li,.pp-vb .pp-li,.pp-vc .pp-li{margin-top:44px}
-  .pp-vc .pp-r{font-size:25px;gap:7px 26px}
-  .pp-va .pp-r{font-size:13px;gap:14px 26px}
-  .pp-va .pp-s,.pp-vc .pp-s{font-size:11.5px;gap:14px 24px;margin-top:24px}
-  .pp-va .pp-la,.pp-vc .pp-la{margin-top:18px;gap:14px 26px}
-  .pp-co{grid-template-columns:repeat(2,1fr);gap:34px 0}
-  .pp-co p{font-size:18.5px;line-height:1.7}
+  .pp-vn .pp-li,.pp-vp .pp-li,.pp-vc .pp-li{flex-direction:column;align-items:center;gap:22px;margin-top:34px}
+  .pp-vn .pp-pg,.pp-vp .pp-pg,.pp-vc .pp-pg{justify-content:center;gap:16px 26px;font-size:11.5px;letter-spacing:.16em}
+  .pp-vn .pp-la,.pp-vp .pp-la,.pp-vc .pp-la{gap:10px 26px;font-size:12px}
+  .pp-vn .pp-ci,.pp-vp .pp-ci,.pp-vc .pp-ci{order:9}
+  /* n */
+  .pp-vn .pp-in::before{flex-basis:84px}
+  .pp-gn{gap:26px}.pp-gn p{display:flex;flex-direction:column;align-items:center;gap:26px}
+  .pp-vn .pp-sa{justify-content:space-between;width:100%;gap:16px}
+  /* p */
+  .pp-un{width:min(300px,80%)}
+  .pp-vp .pp-ph{font-size:31px;line-height:1.3;margin-top:26px}
+  /* c */
+  .pp-vc .pp-lo{display:flex;flex-direction:column;align-items:center}
+  .pp-vc .pp-ms{width:32%;margin:0 auto}.pp-vc .pp-w{margin-top:9px!important}
+  .pp-vc .pp-ta,.pp-vc .pp-tag{position:static;order:3;margin-top:16px;font-size:8.4px}
+  .pp-ba{position:static;translate:none;width:100%;flex-direction:column;align-items:center;gap:20px;text-align:center;margin-top:36px;order:1}
+  .pp-ba .t{font-size:20px;margin-top:5px}
+  .pp-vc .pp-li{order:2}.pp-vc .pp-cr{position:static;translate:none;width:auto;text-align:center;order:3;margin-top:24px}
 }
