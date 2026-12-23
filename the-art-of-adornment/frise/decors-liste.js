@@ -79,11 +79,11 @@
     // le temps présent. Mars, septembre 2015 : les buttes du mont Sharp vues par le rover Curiosity (image NASA/JPL-Caltech/MSSS PIA19912), le ciel retiré le long de la crête
     '9c': { fond: { f: 'f-mars', nuit: 1, a: 2.5751, vh: .8537, vm: .62, w: 1, cx: 0, fl: 0, ft: 0, fb: .07, v: .1, vb: .45, ciel: [226, 224, 216], brume: [236, 231, 219], sol: [[208, 192, 172], [192, 174, 152]] , p: { w: .5, fb: .03 } } }
     ,
-    // le Louvre, la cour Napoléon (Édouard Baldus, « Ensemble du nouveau Louvre », années 1850-1860, Metropolitan Museum 262474) : les ailes sur les côtés, le pavillon du fond dans l'axe
     // les « falaises cosmiques » de la nébuleuse de la Carène, le bord d'une région où naissent des étoiles, vues le 12 juillet 2022 par le télescope Webb
     // (image NASA, ESA, CSA, STScI ; NASA Image and Video Library, carina_nebula, droits : « Public »). La seule scène de nuit de la frise : nuit passe les textes à l'encre claire
     '9d': { fond: { f: 'f-etoiles', a: 1.7268, vh: .62, vm: .5, w: 1.02, cx: 0, fl: 0, ft: .02, fb: .07, v: 0, vb: .3, nuit: 1, ciel: [30, 38, 60], brume: [222, 198, 166], sol: [[212, 186, 154], [176, 146, 114]] } }
     ,
+    // le Louvre, la cour Napoléon (Édouard Baldus, « Ensemble du nouveau Louvre », années 1850-1860, Metropolitan Museum 262474) : les ailes sur les côtés, le pavillon du fond dans l'axe
     '9b': { fond: { f: 'f-louvre', a: 1.8192, vh: .78, w: 1, cx: 0, fl: 0, ft: 0, fb: .08, v: .34, vb: .45, ciel: [226, 224, 216], brume: [236, 232, 221], sol: [[226, 216, 198], [204, 189, 164]] , p: { w: .5, fb: .065 } } }
     ,
     // une salle de gemmes et de joyaux (Jules-Ferdinand Jacquemart, eau-forte, vers 1860, Metropolitan Museum 828525) : le trait seul, les murs sur les côtés, les fenêtres à gauche.
