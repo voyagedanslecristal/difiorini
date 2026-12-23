@@ -22,13 +22,13 @@
   /* ESSAIS du 23 décembre 2026, pas en ligne. Demande de Laura-Rachel : « améliore cette partie » (le titre, les rubriques, les liens, les langues, le crédit).
      Trois façons de ranger les mêmes lignes ont été écartées. Trois autres idées :
      ?pt=n les cinq grands noms, comme dans le menu du téléphone qu'elle a choisi ; p une phrase, dont les liens brillent ;
-     c la couverture de la une reprise sur le ciel, avec ses cinq essais au-dessus de l'horizon. */
+     c la couverture de la une reprise sur le ciel, avec un essai sous chaque rubrique. */
   var PT = (/[?&]pt=([npc])/.exec(location.search) || [])[1] || '';
   /* la phrase : entre crochets, un lien (0 à 4 : les rubriques ; e, x : l'Encyclopédie, le Lexique) */
   var PHR = {
-    fr: 'Réflexions sur le premier des arts et le marché du luxe\u00a0: l’[0|héritage vivant], les [1|gemmes], les [2|marchés], les [3|Maisons] et l’[4|Homo adornatus], avec une [e|encyclopédie] et un [x|lexique des pierres].',
-    en: 'Thoughts on the first of the arts and the luxury market: [0|living heritage], [1|gems], [2|markets], [3|maisons] and [4|Homo adornatus], with an [e|encyclopaedia] and a [x|lexicon of stones].',
-    it: 'Riflessioni sulla prima delle arti e sul mercato del lusso: il [0|patrimonio vivente], le [1|gemme], i [2|mercati], le [3|Maison] e l’[4|Homo adornatus], con un’[e|enciclopedia] e un [x|lessico delle pietre].',
+    fr: 'Réflexions sur le premier des arts et le marché du luxe\u00a0: l’[0|héritage\u00a0vivant], les\u00a0[1|gemmes], les\u00a0[2|marchés], les\u00a0[3|Maisons] et\u00a0l’[4|Homo\u00a0adornatus], avec une\u00a0[e|encyclopédie] et un\u00a0[x|lexique\u00a0des\u00a0pierres].',
+    en: 'Thoughts on the first of the arts and the luxury market: [0|living\u00a0heritage], [1|gems], [2|markets], [3|maisons] and\u00a0[4|Homo\u00a0adornatus], with an\u00a0[e|encyclopaedia] and a\u00a0[x|lexicon\u00a0of\u00a0stones].',
+    it: 'Riflessioni sulla prima delle arti e sul mercato del lusso: il\u00a0[0|patrimonio\u00a0vivente], le\u00a0[1|gemme], i\u00a0[2|mercati], le\u00a0[3|Maison] e\u00a0l’[4|Homo\u00a0adornatus], con un’[e|enciclopedia] e un\u00a0[x|lessico\u00a0delle\u00a0pietre].',
     zh: '关于最初的艺术与奢侈品市场的随想：[0|活态传承]、[1|宝石]、[2|市场]、[3|世家]与[4|人与饰]，另有[e|百科]与[x|宝石词汇]。'
   };
   /* le même dégradé, peint en CSS le temps que le ciel dessiné se charge */
@@ -101,7 +101,7 @@
   function construire() {
     var ft = q('.pv-ft', host), m = q('nav .tt-m') || q('.tt-m'), s = q('nav .tt-ms') || q('.tt-ms');
     if (!ft || !m || !s || !root.classList.contains('nv-une')) { if (P) P.hidden = true; marque(false); return; }
-    var l = lg(), tx = ft.textContent, k = l + tx; if (P && k === sig) { P.hidden = false; marque(true); return; }
+    var l = lg(), tx = ft.textContent, k = l + tx + (PT === 'c' ? $('.hr-f .hr-l a[data-k]', host).map(function (a) { return a.dataset.k + a.dataset.t; }).join('|') : ''); if (P && k === sig) { P.hidden = false; marque(true); return; }
     /* la langue vient de changer, mais la page n'a pas encore récrit son propre pied : on l'attend un instant, pour ne jamais mêler deux langues */
     if (P && l !== lv && tx === tv && (ta = ta || Date.now()) > Date.now() - 2500) { setTimeout(veille, 200); return; }
     /* les liens du pied d'origine : les rubriques, puis À propos, Tous les essais et Contact (sous le nom de la publication), puis les langues.
@@ -125,6 +125,7 @@
       });
       P.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' && !calme) { var r = P.getBoundingClientRect(); vis = [(e.clientX - r.left) / r.width * 2 - 1, (e.clientY - r.top) / r.height * 2 - 1]; plus(); } });
       P.addEventListener('pointerleave', function () { vis = [0, 0]; plus(); });
+      if (PT) { if (calme || window.PP_T != null || !window.IntersectionObserver) P.classList.add('pp-lu'); else { var ob = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { P.classList.add('pp-lu'); ob.disconnect(); } }, { rootMargin: '0px 0px -34% 0px' }); ob.observe(q('.pp-in', P)); } }
       if (window.IntersectionObserver) { new IntersectionObserver(function (e) { vu = e[0].isIntersecting; if (vu) { charger(); plus(); } }, { rootMargin: '1600px 0px' }).observe(P); } else charger();
       /* le ciel se remet à l'heure toutes les quinze secondes : la dérive des étoiles est celle du vrai ciel, sans à-coup visible */
       setInterval(function () { if (vu && !document.hidden && !window.PP_DATE && Math.floor(Date.now() / 15e3) !== tic) heure(); }, 3000);
@@ -136,24 +137,24 @@
       ency = '<a href="' + base + '#encyclopedie">' + sv[0] + '</a>', lexi = '<a href="' + base + 'pierres/">' + sv[1] + '</a>', rub = cols[0].slice(0, 5),
       titre = svg(s, 'pp-ms', 'aria-hidden="true"') + svg(m, 'pp-w', 'role="img" aria-label="The Art of Adornment"'), ligne = q('nav .tt-c') || q('.tt-c');
     var langues = '<p class="pp-la">' + cols[2].map(function (a, i) { var c = ['en', 'fr', 'it', 'zh'][i]; return '<a href="#" data-i="' + tous.indexOf(a) + '" data-l="' + c + '" lang="' + c + '" aria-label="' + esc(a.textContent) + '"' + (c === l ? ' class="on"' : '') + '>' + ['EN', 'FR', 'IT', '中文'][i] + '</a>'; }).join('') + '</p>';
-    var pages = '<p class="pp-pg">' + un(cols[1][1]) + un(cols[0][5]) + un(cols[1][0]) + un(cols[1][2]) + '</p>';
+    var deux = '<span>' + un(cols[1][1]) + un(cols[0][5]) + '</span><span>' + un(cols[1][0]) + un(cols[1][2]) + '</span>', pages = '<p class="pp-pg">' + deux + '</p>';
     q('.pp-in', P).innerHTML = PT === 'n' ? tete + ci +
         /* les noms tiennent la largeur ; en chinois, plus courts, ils tiennent sur une ligne */
         '<div class="pp-gn">' + (l === 'zh' ? [[0, 1, 2, 3, 4]] : [[0], [1, 2, 3], [4]]).map(function (g) { return '<p>' + g.map(function (i) { var a = rub[i], n = a.textContent.trim(); return '<a class="pp-g" style="--i:' + i + '" href="' + esc(a.getAttribute('href') || '#') + '" data-i="' + tous.indexOf(a) + '" aria-label="' + esc(n) + '"><span aria-hidden="true">' + esc(n.toLocaleUpperCase(l)) + '</span></a>'; }).join('') + '</p>'; }).join('') + '</div>' +
         '<div class="pp-li"><p class="pp-sa">' + ency + lexi + '</p>' + pages + langues + '</div>' + cre :
       PT === 'p' ? tete + ci +
         '<div class="pp-lo">' + (ligne ? svg(ligne, 'pp-un', 'role="img" aria-label="The Art of Adornment"') : titre) + '</div>' +
-        '<p class="pp-ph">' + esc(PHR[l]).replace(/\[(\w)\|([^\]]+)\]/g, function (_, c, t) { var a = rub[+c]; return '<a href="' + (c === 'e' ? base + '#encyclopedie' : c === 'x' ? base + 'pierres/' : esc(a.getAttribute('href') || '#')) + '"' + (a ? ' data-i="' + tous.indexOf(a) + '"' : '') + '>' + t + '</a>'; }) + '</p>' +
+        '<p class="pp-ph">' + esc(PHR[l]).replace(/\[(\w)\|([^\]]+)\]/g, function (_, c, t) { var a = rub[+c]; return '<a style="--i:' + (c === 'e' ? 5 : c === 'x' ? 6 : c) + '" href="' + (c === 'e' ? base + '#encyclopedie' : c === 'x' ? base + 'pierres/' : esc(a.getAttribute('href') || '#')) + '"' + (a ? ' data-i="' + tous.indexOf(a) + '"' : '') + '>' + t + '</a>'; }) + '</p>' +
         '<div class="pp-li">' + pages + langues + '</div>' + cre :
       PT === 'c' ? tete + ci +
         '<div class="pp-lo">' + svg(s, 'pp-ms', 'aria-hidden="true"') + (function () { var a = q('nav .tt-a'), h = a && a.innerHTML.replace(/ style="[^"]*"/g, ''); return h ? '<p class="pp-ta" aria-label="' + esc(tag) + '">' + h + '</p>' : '<p class="pp-tag">' + esc(tag) + '</p>'; })() + svg(m, 'pp-w', 'role="img" aria-label="The Art of Adornment"') + '</div>' +
-        '<div class="pp-li">' + '<p class="pp-pg">' + ency + lexi + un(cols[1][1]) + un(cols[0][5]) + un(cols[1][0]) + un(cols[1][2]) + '</p>' + langues + '</div>' +
-        '<div class="pp-ba">' + rub.map(function (a) { var n = a.textContent.trim(), e = $('.hr-f .hr-l a[data-slug]', host).filter(function (x) { return x.dataset.k === n; })[0]; return '<div><p class="k">' + un(a) + '</p>' + (e ? '<p class="t"><a href="#" data-s="' + e.dataset.slug + '" data-i="' + tous.indexOf(a) + '">' + esc(e.dataset.t) + '</a></p>' : '') + '</div>'; }).join('') + '</div>' + cre :
+        '<div class="pp-ba">' + rub.map(function (a) { var n = a.textContent.trim(), e = $('.hr-f .hr-l a[data-slug]', host).filter(function (x) { return x.dataset.k === n; })[0]; return '<div><p class="k">' + un(a) + '</p>' + (e ? '<p class="t"><a href="#" data-s="' + e.dataset.slug + '" data-i="' + tous.indexOf(a) + '">' + esc(e.dataset.t) + '</a></p>' : '') + '</div>'; }).join('') + '</div>' +
+        '<div class="pp-li">' + '<p class="pp-pg"><span>' + ency + lexi + '</span>' + deux + '</p>' + langues + '</div>' + cre :
       tete + '<div class="pp-lo">' + titre + '<p class="pp-tag">' + esc(tag) + '</p></div>' +
       '<div class="pp-li"><p class="pp-r">' + rub.map(un).join(' ') + '</p>' +
       '<p class="pp-s">' + ency + ' ' + lexi + ' ' + un(cols[1][1]) + ' ' + un(cols[0][5]) + ' ' + un(cols[1][0]) + ' ' + un(cols[1][2]) + '</p>' +
       '<p class="pp-s pp-la">' + cols[2].map(un).join(' ') + '</p>' + cre + '</div>' + ci;
-    TK = ''; civ = nv = -1; lgv = ''; heure();
+    if (PT === 'n') tenir(); TK = ''; civ = nv = -1; lgv = ''; heure();
   }
 
   /* ───────── le ciel : astres et géométrie ───────── */
@@ -414,14 +415,13 @@
     W = w; H = h; F = Math.min(2 * Math.max(W / 4, H / 2.3), W * 1.45); /* sur un écran étroit, le champ s'élargit : on voit des figures entières */ HZ = H - 9;
     var R = $('.pp-lo svg,.pp-tag,.pp-ta,.pp-ph,.pp-in a:not(.pp-g),.pp-cr,.pp-ci,.pp-t>span', P).filter(function (e) { return !(e.tagName === 'A' && e.closest('.pp-ph')); }).slice(0, 28); NT = R.length; R.forEach(function (e, i) { var r = cadre(e); TX.set([r.left - b.left - 9, r.top - b.top - 3, r.right - b.left + 9, r.bottom - b.top + 3], i * 4); });
     /* entre la légende, le titre et les liens : aucun nom du ciel ne s'y glisse */
-    var bo = function (s) { var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; $(s, P).forEach(function (e) { var r = cadre(e); x0 = Math.min(x0, r.left - b.left); y0 = Math.min(y0, r.top - b.top); x1 = Math.max(x1, r.right - b.left); y1 = Math.max(y1, r.bottom - b.top); }); return [x0, y0, x1, y1]; }, b1 = bo('.pp-lo svg,.pp-tag,.pp-ta,.pp-ph'), b2 = bo(PT === 'c' ? '.pp-li a' : '.pp-li a,.pp-cr'), b3 = bo('.pp-ci'), b4 = bo('.pp-t>span');
+    var bo = function (s) { var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; $(s, P).forEach(function (e) { var r = cadre(e); x0 = Math.min(x0, r.left - b.left); y0 = Math.min(y0, r.top - b.top); x1 = Math.max(x1, r.right - b.left); y1 = Math.max(y1, r.bottom - b.top); }); return [x0, y0, x1, y1]; }, b1 = bo('.pp-lo svg,.pp-tag,.pp-ta,.pp-ph'), b2 = bo('.pp-li a,.pp-cr'), b3 = bo('.pp-ci'), b4 = bo('.pp-t>span');
     if (b1[0] > 1e8) b1 = [b2[0], b2[1], b2[2], b2[1]]; GR = $('.pp-g', P).map(function (e) { var r = cadre(e); return [r.left - b.left - 8, r.top - b.top - 8, r.right - b.left + 8, r.bottom - b.top + 8]; });
     var x0 = Math.min(b1[0], b2[0]), x1 = Math.max(b1[2], b2[2]); VIDES = [[x0, b1[3] - 4, x1, b2[1] + 4]];
     /* le bloc central (titre et liens) : aucun tracé ne passe derrière ; la légende a sa propre zone, sauf si elle le touche presque : elle s'y joint alors */
     var z = ZC = [x0, b1[1], x1, b2[3]], zb = ZB = b3;
     if (b3[3] < b1[1] + 2 && b1[1] - b3[3] < 130) { VIDES.push([Math.min(x0, b3[0]), Math.min(b3[1], b4[1]) - 4, Math.max(x1, b3[2]), b1[1] + 4]); z = ZC = [Math.min(x0, b3[0]), b3[1], Math.max(x1, b3[2]), z[3]]; zb = ZB = [-9999, -9999, -9990, -9990]; }
     else if (b3[1] > b2[3] - 2 && b3[1] - b2[3] < 130) { VIDES.push([Math.min(x0, b3[0]), b2[3] - 4, Math.max(x1, b3[2]), b3[1] + 4]); z = ZC = [Math.min(x0, b3[0]), z[1], Math.max(x1, b3[2]), b3[3]]; zb = ZB = [-9999, -9999, -9990, -9990]; }
-    if (PT === 'c') zb = ZB = bo('.pp-ba a');
     /* une figure dont trop de fils seraient coupés par le texte ou noyés dans la lueur ne se montre pas */
     var bas = HZ - F * .135, dr = [], pres = function (x, y) { return y > bas || (x > z[0] - 30 && x < z[2] + 30 && y > z[1] - 30 && y < z[3] + 30) || (x > zb[0] - 22 && x < zb[2] + 22 && y > zb[1] - 22 && y < zb[3] + 22); };
     CON.forEach(function (c) {
@@ -451,7 +451,7 @@
     /* le défilé se joue à la cadence de l'écran ; ensuite, une image sur deux suffit au scintillement */
     if (anime && ts - dern < (R0 !== null && T - R0 < DR + .2 ? 8 : 30)) { plus(); return; } dern = ts;
     /* le ciel part de trois heures plus tôt et tourne autour du pôle jusqu'au présent, dès que le ciel libre (sous les mots) est à moitié entré dans l'écran */
-    var yl = PT === 'c' ? ZC[3] : Math.max(ZC[3], ZB[3]), entre = yl > 0 && yl < H ? r.top + (yl + H) / 2 < HV : p > .5;
+    var yl = Math.max(ZC[3], ZB[3]), entre = yl > 0 && yl < H ? r.top + (yl + H) / 2 < HV : p > .5;
     if (window.PP_R0 != null) R0 = +window.PP_R0; else if (R0 === null && pret && (calme || entre)) R0 = calme ? T - 99 : T + .12;
     var w = !DR ? 1 : R0 === null ? 0 : borne((T - R0) / DR), e = w * w * w * (w * (6 * w - 15) + 10), th = (1 - e) * HRW * 15.041 * RAD, co = Math.cos(th), si = Math.sin(th);
     MA = th ? mul(MV, [co, -si, 0, si, co, 0, 0, 0, 1]) : MV;
