@@ -91,16 +91,20 @@ html.gpl .nv.bz-nv.bz-cq{overflow-x:visible}
   .nv .bz-ca{margin-top:22px;font:400 14px/1.28 var(--g);letter-spacing:0;text-transform:none}
   .nv .bz-ca p{text-wrap:balance}
   .nv .bz-ca p+p{margin-top:13px}
-  .nv .bz-ca b{display:block;font:500 8px/1.6 var(--o);letter-spacing:.22em;text-transform:uppercase;margin-bottom:1px}
+  .nv .bz-ca b{display:block;font:500 9px/1.55 var(--o);letter-spacing:.2em;text-transform:uppercase;margin-bottom:1px}
   .nv .bz[lang^=zh] .bz-ca b{font-size:10.5px;letter-spacing:.3em}
   .nv .bz-ca .bz-pt,.nv .bz-ca .bz-pc{display:none}
   .nv .bz-ca .bz-br{display:inline}
   .nv .bz-ca .bz-de{display:block}
   .nv .bz-ca .bz-m{white-space:nowrap}
   .nv .bz-ca .bz-de::first-letter,.nv .bz-ca small::first-letter{text-transform:uppercase}
-  .nv .bz-ca small{font:italic 400 11.5px/1.3 var(--g);letter-spacing:.01em;color:rgba(80,70,59,.72);opacity:1;margin-top:3px}
+  .nv .bz-ca small{font:italic 400 11.5px/1.3 var(--g);letter-spacing:.01em;color:rgba(80,70,59,.82);opacity:1;margin-top:3px}
 }
 /* sur la mise en page étroite, pas de survol : le grand titre reste beige, comme sur téléphone ; la phrase et les légendes ne dépendent que de leur place à l'écran (.mid) */
 .nv .bz-lu.bz-te:hover .bz-g{color:rgb(208,187,150)}
-/* la feuille retrouve son bord du bas, et un peu de page dessous, comme sur ses côtés, avant la partie suivante */
-@media (max-width:760px){html.nv-une #host .pv-ct>.nv.bz-nv.bz-cq{margin-bottom:44px!important}}
+/* la feuille retrouve son bord du bas, et un peu de page dessous, comme sur ses côtés, avant la partie suivante.
+   Tant qu'elle monte, elle laisse voir ce qu'elle recouvre (parties.css) ; une fois posée, elle devient pleine : la fin de la rubrique, où ce titre figure déjà, ne transparaît plus derrière les grandes lettres beiges */
+@media (max-width:760px){
+  html.nv-une #host .pv-ct>.nv.bz-nv.bz-cq{margin-bottom:44px!important}
+  html.gp-cq7 .nv.bz-nv.bz-cq>.gp-fe.gp-sec.gp-cl{background:rgba(244,237,223,calc(.56 + .44*var(--gp-a,0)))}
+}
