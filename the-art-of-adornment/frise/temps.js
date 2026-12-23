@@ -806,7 +806,7 @@ function zBuild(){if(ZW)return;zLqDefs();var D0=window.__D||[];
  /* le chemin : avant chaque époque, son nom ; puis ses œuvres, une à une */
  ZIT=[];ZK=[];
  EPN.forEach(function(e,k){var c=el('div','zk e'+k,'<b>'+e[0]+'</b><small>'+e[1]+'</small><p>'+nbsp(e[3]||'')+'</p>');lay.appendChild(c);ZK.push({n:c,z:0,k:k});
-  e[2].forEach(function(i,m){var d=D0[i]||{},f=el('figure','zi k-'+(d.k||'rect'),'<img alt="" draggable="false" src="a/'+d.e+'">');lay.appendChild(f);
+  e[2].forEach(function(i,m){var d=D0[i]||{},f=el('figure','zi k-'+(d.k||'rect'),'<img alt="" draggable="false" src="'+FRISE_IMG(d.e)+'" data-g="a/'+d.e+'">');lay.appendChild(f);
    ZIT.push({n:f,i:i,z:0,k:k,side:(ZIT.length%2?1:-1),cut:d.k==='cut'||d.k==='grav',pl:!!d.pl,w:d.w||140,r:d.h?d.h/d.w:(d.a||1)})})});
  /* le départ et l'arrivée */
  ZP0=el('div','zk zpr','<small>Grotte de Bizmoune, Maroc</small><b>Il y a cent quarante-quatre mille ans</b><p>Des coquillages percés, portés au cou : la plus ancienne parure connue. Le voyage commence là.</p>');lay.appendChild(ZP0);

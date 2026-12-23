@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var B = window.TAOA; if (!B || !B.host || !window.MutationObserver || !window.postMessage) return;
-  var host = B.host, DIR = (window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment') + '/', Q = '?v=1361';
+  var host = B.host, DIR = (window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment') + '/', Q = '?v=1370';
   var SK = { en: 'Skip The Thread of Ages', fr: 'Passer Le Fil des âges', it: 'Salta Il filo dei secoli', zh: '跳过岁月之线' };
   var UI = { en: ['The Thread of Ages', 'Works: The Metropolitan Museum of Art, public domain.'],
     fr: ['Le Fil des âges', 'Œuvres : The Metropolitan Museum of Art, domaine public.'],
@@ -140,7 +140,8 @@
        ce fondu n'a plus lieu d'être, il coupait le bas des deux boutons et isolait le cadre, où le verre ne trouvait plus rien à flouter */
     if (FR === '5' && !(+HB >= 4)) { var mk = 'linear-gradient(180deg,#000 calc(100% - 14px),transparent)'; fr.style.webkitMaskImage = mk; fr.style.maskImage = mk; }
     if (FR === '1') setInterval(auto, 5000);
-    if (window.IntersectionObserver) { var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { go(); io.disconnect(); } }, { rootMargin: '1200px 0px' }); io.observe(box); } else go();
+    var arme = function () { if (window.IntersectionObserver) { var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { go(); io.disconnect(); } }, { rootMargin: '1200px 0px' }); io.observe(box); } else go(); };
+    if (window.TAOA_PRES && matchMedia('(max-width:760px)').matches) TAOA_PRES(box, 1500, go); else arme();
   }
   function label() {
     var u = UI[lang]; sl.textContent = u[0]; cr.textContent = u[1]; sk.textContent = SK[lang] + ' ↓';

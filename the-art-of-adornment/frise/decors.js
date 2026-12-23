@@ -127,6 +127,7 @@
   }
   function fond0(S) {
     cvs = document.createElement('canvas'); cvs.className = 'zfd'; S.insertBefore(cvs, S.firstChild);
+    cvs.style.opacity = 0; S.style.backgroundColor = '#E8E2D6';   // une toile encore jamais peinte est noire (WebKit) : elle attend, sur la couleur du papier, sa première vraie image
     try { gl = cvs.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'default' }); } catch (e) { gl = null; }
     if (!gl) { cvs.style.display = 'none'; return; }
     function sh(t, s) { var o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) { if (window.console) console.warn('frise, paysage :', gl.getShaderInfoLog(o)); return null; } return o; }
@@ -178,11 +179,12 @@
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, B.f && TX[B.f] ? TX[B.f] : TG); gl.uniform1i(U.uB, 1);
     gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, TG); gl.uniform1i(U.uG, 2);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    if (cvs.style.opacity !== '' && TG._ok && (!A.f || TX[A.f]._ok)) { cvs.style.transition = 'opacity .5s'; cvs.style.opacity = ''; }
   }
 
   /* ───────── les pièces plantées ───────── */
   var box = null, L = [], IM = {}, H0 = 0, tone = '', mist = -1, tick = 0, RG = null, RD = null, RT = null;
-  function info(f) {                                       // une image : sa taille et une petite carte de ses pleins et de ses tons (pour les titres)
+  function info(f, z) {                                       // une image : sa taille et une petite carte de ses pleins et de ses tons (pour les titres)
     if (IM[f]) return IM[f];
     var o = IM[f] = { ok: 0, w: 0, h: 0, a: null, l: null }, im = new Image();
     im.onload = function () {
@@ -195,7 +197,7 @@
         if (o.cb) o.cb(o);
       } catch (e) { }
     };
-    im.src = 'd/' + f + '.webp?v=' + DV; return o;
+    FRISE_TOUR(im, 'd/' + f + '.webp?v=' + DV, function () { return z; }); return o;
   }
   /* Une pièce : { f, c, ua, t, an, e, u, r, k, h, X }. Son « portrait » : quand son ancre est à ua (part de la largeur) de l'axe, elle a
      la hauteur t (part de la hauteur de scène). Avant, elle est plus petite et plus près de l'axe ; après, plus grande et plus loin : c'est la perspective.
@@ -213,7 +215,7 @@
       var D = DEC[k][i], z0 = Kk[k].z, z1 = k < Kk.length - 1 ? Kk[k + 1].z : z0 + 24, n = D.pl.length;
       D.pl.forEach(function (c, j) {                       // chaque pièce une seule fois : aucun doublon
         var X = c.X || LARG, ua = c.ua || .36, zc = c.zc != null ? c.zc : z0 + 2.4 + (c.u != null ? c.u : (n > 1 ? j / (n - 1) : .5)) * Math.max(0, z1 - z0 - 6.6);
-        var o = info(c.f);
+        var o = info(c.f, z0 - 3);
         if (c.h) {                                         // quand le haut de l'image reste hors de l'écran, son bord intérieur est celui de ce qui reste visible
           var fn = function (o) {
             var N = 32, r0 = Math.min(N - 2, Math.floor(c.h * N)), dr = (c.c < 0) !== !!c.r, e = dr ? -1 : N, y, x;
