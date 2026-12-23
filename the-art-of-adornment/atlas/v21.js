@@ -138,9 +138,12 @@
     var on = rl.querySelector('.tk.on'), oi = on ? on.dataset.i : '', hv = era.__hv != null ? era.__hv : (window.V21HV != null ? String(window.V21HV) : null), cur = hv != null ? hv : oi, tg = null;
     [].forEach.call(era.querySelectorAll('.v21-t'), function (u) { var o = u.dataset.i === oi, h = u.dataset.i === hv; if (u.classList.contains('on') !== o) u.classList.toggle('on', o); if (u.classList.contains('hv') !== h) u.classList.toggle('hv', h); if (u.dataset.i === cur) tg = u; });
     var lb2 = era.querySelector('.v21-lb'); if (!tg) { lb2.style.opacity = 0; return; }
-    var p = PL[+cur], ad = root() && root().getElementById('mp-ad'), r1 = tg.getBoundingClientRect(), r0 = era.getBoundingClientRect(), x = r1.left - r0.left, dt = window.__atDate ? (window.__atDate(+cur) || '') : (cur === oi && ad ? ad.textContent : '');   /* 23 décembre : pendant « Voyager dans le temps », l'étiquette prenait le nom du lieu suivant avec la date du précédent */
-    if (lb2.dataset.s !== cur + '|' + dt + '|' + p.n) { lb2.dataset.s = cur + '|' + dt + '|' + p.n; lb2.querySelector('b').textContent = p.n; lb2.querySelector('em').textContent = dt; }
-    var hw = Math.max(lb2.offsetWidth, lb2.querySelector('b').offsetWidth, lb2.querySelector('em').offsetWidth) / 2; lb2.style.left = Math.max(hw, Math.min(r0.width - hw, x)).toFixed(1) + 'px'; lb2.style.setProperty('--lx', x.toFixed(1) + 'px'); lb2.style.opacity = 1;
+    var p = PL[+cur], ad = root() && root().getElementById('mp-ad'), r1 = tg.getBoundingClientRect(), r0 = era.getBoundingClientRect(), x = r1.left + r1.width / 2 - r0.left,   /* l'axe de l'étoile */ dt = window.__atDate ? (window.__atDate(+cur) || '') : (cur === oi && ad ? ad.textContent : '');   /* 23 décembre : pendant « Voyager dans le temps », l'étiquette prenait le nom du lieu suivant avec la date du précédent */
+    if (lb2.dataset.s !== cur + '|' + dt + '|' + p.n) { lb2.dataset.s = cur + '|' + dt + '|' + p.n; lb2.classList.remove('v21-in'); void lb2.offsetWidth; lb2.classList.add('v21-in'); lb2.querySelector('b').textContent = p.n; lb2.querySelector('em').textContent = dt; }
+    /* 23 décembre : l'étiquette se place sur l'axe de l'étoile par mesure directe (elle tombait une soixantaine de pixels à côté) : on pose, on mesure, on corrige l'écart */
+    var rl0 = lb2.getBoundingClientRect(), w = rl0.width, cible = Math.max(r0.left + w / 2, Math.min(r0.right - w / 2, r1.left + r1.width / 2)), ec = cible - (rl0.left + w / 2);
+    if (Math.abs(ec) > .4) { lb2.style.left = ((parseFloat(lb2.style.left) || 0) + ec).toFixed(1) + 'px'; }
+    lb2.style.setProperty('--dx', (r1.left + r1.width / 2 - cible).toFixed(1) + 'px'); lb2.style.setProperty('--sy', (parseFloat(tg.style.top) || 0).toFixed(1) + 'px'); lb2.style.opacity = 1;
   }
   if (V.ep === 'a' || V.ep === 'b') setInterval(frise, 150);
 
