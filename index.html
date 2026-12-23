@@ -9,7 +9,7 @@
   <meta name="description" content="Creative & Strategic Director · Art & Jewellery Historian · Writer & Art Critic. Selected works for De Beers, Cartier, and Chopard." />
   <!-- polices et bibliothèques servies par le site lui-même : la page ne dépend plus de serveurs tiers pour s'afficher -->
   <link rel="preload" href="/lib/fonts/eb-garamond-r-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link id="app-pre" rel="preload" as="script" href="/app/8fa256d2.js">
+  <link id="app-pre" rel="preload" as="script" href="/app/bfefc814.js">
   <style>
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -2529,7 +2529,7 @@ function Nav({ current, onChange, lang, setLang }) {
   useEffect(() => { if (!scrolled) setMOpen(false); }, [scrolled]);
   useEffect(() => { document.body.classList.toggle('mm-open', mOpen && scrolled); }, [mOpen, scrolled]);
   useEffect(() => {
-    const f = () => { setScrolled(window.scrollY > 40); };
+    const f = () => { setScrolled(window.scrollY > 40 || !!window.__bibPlie); };
     f(); window.addEventListener("scroll", f, { passive: true });
     return () => window.removeEventListener("scroll", f);
   }, []);
@@ -3233,21 +3233,34 @@ function CreativeDirection({ onPdf }) {
 /* 21 décembre 2026 : Research = la Bibliothèque de recherche (bibliotheque/), affichée sous la vraie barre de menu du site. */
 function ResearchLibrary() {
   const [top, setTop] = useState(132);
+  /* téléphone : la bibliothèque annonce sa version mobile ; le cadre part alors de la barre repliée et la barre se replie dès l'entrée */
+  const [tel, setTel] = useState(false);
+  const cadre = React.useRef(null), barre = React.useRef(0), pli = React.useRef(96);
+  useEffect(() => {
+    const dire = () => { try { cadre.current.contentDocument.documentElement.style.setProperty("--barre", Math.max(0, barre.current - pli.current) + "px"); } catch (e) {} };
+    const m = e => {
+      if (e.origin !== location.origin || !cadre.current || e.source !== cadre.current.contentWindow) return;
+      if (e.data === "bib:tel") { setTel(true); dire(); }
+      if (e.data === "bib:plie" || e.data === "bib:deplie") { window.__bibPlie = e.data === "bib:plie"; window.dispatchEvent(new Event("scroll")); }
+    };
+    window.addEventListener("message", m); window.addEventListener("resize", dire);
+    return () => { window.removeEventListener("message", m); window.removeEventListener("resize", dire); window.__bibPlie = false; window.dispatchEvent(new Event("scroll")); };
+  }, []);
   useEffect(() => {
     const nav = document.querySelector("nav.glass-nav"); if (!nav) return;
-    const f = () => setTop(Math.round(nav.getBoundingClientRect().height));
+    const f = () => { const h = Math.round(nav.getBoundingClientRect().height); if (nav.classList.contains("nav-scrolled")) pli.current = h; else barre.current = h; setTop(h); };
     f(); const ro = new ResizeObserver(f); ro.observe(nav); window.addEventListener("resize", f);
     const ov = document.body.style.overflow; document.body.style.overflow = "hidden"; window.scrollTo(0, 0);
     /* même barre noire que sur Writing (body.paper) */
     document.body.classList.add("paper");
-    const st = document.createElement("style"); st.id = "paper-bg"; st.textContent = ".glass-nav { background: rgba(0,0,0,0.72) !important; }"; document.head.appendChild(st);
+    const st = document.createElement("style"); st.id = "paper-bg"; st.textContent = ".float-top { display: none !important; } .glass-nav { background: rgba(0,0,0,0.72) !important; }"; document.head.appendChild(st);
     const els = Array.from(document.querySelectorAll("nav button, nav span, nav a")); els.forEach(el => { el.style.color = "rgb(210,200,180)"; });
     return () => { ro.disconnect(); window.removeEventListener("resize", f); document.body.style.overflow = ov; document.body.classList.remove("paper"); st.remove(); els.forEach(el => { el.style.color = ""; }); };
   }, []);
-  const box = { position: "fixed", left: 0, right: 0, bottom: 0, top, width: "100%", height: "calc(100% - " + top + "px)", border: 0, zIndex: 5 };
+  const box = { position: "fixed", left: 0, right: 0, bottom: 0, top, width: "100%", height: "calc(100% - " + top + "px)", border: 0, zIndex: 5 }, haut = tel ? pli.current : top;
   /* le titre se lit tout de suite, sous le cadre transparent, pendant que la bibliothèque se charge */
   return <><div aria-hidden="true" style={{ ...box, background: "#EBE4D7", display: "flex", alignItems: "center", justifyContent: "center", textAlign: "center", padding: "0 24px", boxSizing: "border-box", font: "400 clamp(30px,5vw,54px)/1.1 'EB Garamond',Georgia,serif", color: "#2C2622" }}><span>Bibliothèque <i>de</i> recherche</span></div>
-    <iframe title="Research" src={"/bibliotheque/" + location.search} style={{ ...box, background: "transparent" }} /></>;
+    <iframe ref={cadre} title="Research" src={"/bibliotheque/" + location.search} style={{ ...box, top: haut, height: "calc(100% - " + haut + "px)", background: "transparent" }} /></>;
 }
 
 function WritingResearch({ onPdf }) {
@@ -3909,7 +3922,7 @@ function App() {
   const TITLES = { Profile: "Di Fiorini", Direction: "Creative Direction · Di Fiorini", Research: "Research · Di Fiorini", Writing: "Writing · Di Fiorini", Perspectives: "The Art of Adornment · Di Fiorini", "cat:Film": "Film · Di Fiorini", "cat:Editorial": "Editorial · Di Fiorini", "cat:Brand Identity": "Brand Identity · Di Fiorini", "cat:Installation": "Installation · Di Fiorini", "cat:Digital Worlds": "Digital Worlds · Di Fiorini" };
   const fromPath = () => { const p = location.pathname.replace(/\/+$/, "") || "/"; if (/^\/writing\/[a-z0-9-]+$/.test(p)) return "Writing"; if (/^\/(?:the-art-of-adornment|kaleidoscope|perspectives)(?:\/[a-z0-9-]+)?$/.test(p)) return "Perspectives"; return Object.keys(ROUTES).find(k => ROUTES[k] === p) || "Profile"; };
   const [page, setPageRaw] = useState(fromPath);
-  const setPage = p => { if (p === "Perspectives") { location.assign("/the-art-of-adornment/"); return; } setPageRaw(p); if (ROUTES[p] && location.pathname !== ROUTES[p]) history.pushState({ page: p }, "", ROUTES[p]); };
+  const setPage = p => { if (p === "Perspectives") { location.assign("/the-art-of-adornment/"); return; } if (p === "Research" && page === "Research") { const f = document.querySelector('iframe[title="Research"]'); if (f) f.contentWindow.postMessage("bib:accueil", location.origin); return; } setPageRaw(p); if (ROUTES[p] && location.pathname !== ROUTES[p]) history.pushState({ page: p }, "", ROUTES[p]); };
   useEffect(() => { const f = () => setPageRaw(fromPath()); window.addEventListener("popstate", f); return () => window.removeEventListener("popstate", f); }, []);
   useEffect(() => { document.title = TITLES[page] || "Di Fiorini"; }, [page]);
   const [pdfUrl, setPdfUrl] = useState(null);

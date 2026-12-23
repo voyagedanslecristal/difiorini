@@ -1833,7 +1833,10 @@ body[data-xe=satin] .col[aria-pressed] .bk .rs li{padding-top:7px!important;padd
 <!-- Publication (21 décembre 2026) : cette page est affichée dans difiorini.com/research, sous la vraie barre de menu du site
      (la même que sur Writing). Ouverte seule, elle renvoie vers /research. Les panneaux d'essais restent cachés (?essais=1 pour les revoir). -->
 <script>(function(){var q=location.search,H=document.documentElement;if(window.top===window&&!/[?&]seule=1/.test(q)){location.replace('/research'+(/[?&]essais=1/.test(q)?'?essais=1':''));return}
-if(/[?&]essais=1/.test(q))H.classList.add('essais');if(!/[?&]objets=4/.test(q))H.classList.add('sept7');H.classList.add('emb');var m=q.match(/[?&]ac=([1-7])/);if(m){H.setAttribute('data-ac',m[1]);if(m[1]>2){H.setAttribute('data-td','2');H.setAttribute('data-tc',m[1]==='7'?'ocre':'bistre')}}m=q.match(/[?&]tc=([a-z]+)/);if(m)H.setAttribute('data-tc',m[1]);m=q.match(/[?&]td=([1-3])/);if(m)H.setAttribute('data-td',m[1]);})();</script>
+if(/[?&]essais=1/.test(q))H.classList.add('essais');if(!/[?&]objets=4/.test(q))H.classList.add('sept7');H.classList.add('emb');
+/* téléphone : la version à dossiers (telephone.js, telephone.css) ; ?tel=0 montre l'ancienne. Si la fenêtre passe le seuil de 760 px (téléphone tourné), la page se recharge dans l'autre version, sauf pendant la lecture d'une recherche : elle attend alors qu'on la referme. */
+var tm=matchMedia('(max-width:760px)');if(tm.matches&&!/[?&]tel=0/.test(q))H.classList.add('tl');var tl0=tm.matches;(tm.addEventListener?tm.addEventListener.bind(tm,'change'):tm.addListener.bind(tm))(function(){setTimeout(function k(){if(tm.matches===tl0)return;if(window.BIB&&BIB.etat().lu){setTimeout(k,700);return}location.reload()},300)});
+var m=q.match(/[?&]ac=([1-7])/);if(m){H.setAttribute('data-ac',m[1]);if(m[1]>2){H.setAttribute('data-td','2');H.setAttribute('data-tc',m[1]==='7'?'ocre':'bistre')}}m=q.match(/[?&]tc=([a-z]+)/);if(m)H.setAttribute('data-tc',m[1]);m=q.match(/[?&]td=([1-3])/);if(m)H.setAttribute('data-td',m[1]);})();</script>
 <style>
 html:not(.essais) #vb,html:not(.essais) #vr,html:not(.essais) #ex,html:not(.essais) #zs{display:none!important}
 /* recherches dont le texte n'est pas encore écrit : annoncées « À paraître », elles ne s'ouvrent pas (?essais=1 les ouvre) */
@@ -1842,6 +1845,7 @@ html:not(.essais) .rs li.apa b::after{content:'À paraître';margin-left:1em;fon
 html:not(.essais) .pn.sansTx .bk .go{visibility:hidden}
 html:not(.essais) .ix p.apa{opacity:.5;cursor:default}
 html.sept7 .hero .tw8,html.sept7 .hero .cg8,html.sept7 .hero .fig,html.sept7 .hero .xo,html.sept7 .hero .rf,html.sept7 .hero .rfo,html.sept7 .hero .au8,html.sept7 .hero .dc8:not(.s7d),html.sept7 .hero .lzw,html.sept7 .hero .dlb,html.sept7 .hero .hd{display:none!important}
+#tld,#tlo,.tla{display:none}
 html.emb .sb{display:none!important}
 html.emb body{padding-top:0!important}
 html.emb .stage{height:100vh!important}
@@ -1931,8 +1935,10 @@ html[data-tc="grenat"]{--tc:#5C1D24}
 html[data-tc="beige"]{--tc:#968768}
 /*/DP*/
 </style>
-<link rel="stylesheet" href="edition.css?v=3">
-<script src="edition.js?v=2"></script>
+<link rel="stylesheet" href="edition.css?v=4">
+<link rel="stylesheet" href="telephone.css?v=8" media="(max-width:760px)">
+<script src="edition.js?v=3"></script>
+<script src="etudes.js?v=1"></script>
 </head>
 <body data-xpz="fivm" data-xau="oui" data-xac="oui" data-xaq="oui" data-xeb="oui" data-xcn="oui" data-xe="satin" data-mb="deb" data-mh="mo" data-mk="bas" data-ul="plu" data-ca="band" data-se="mont" data-vt="oui" data-bg="cha" data-in="mar" data-hi="non" data-pl="chaude" data-tx="haut" data-tt="my" data-fi="cl" data-tr="no" data-om="no" data-so="glissee" data-bt="non" data-on="non" data-pa="carton" data-hr="lt" data-ht="affiche" data-ls="epure" data-im="nu" data-it="pc" data-fl="fins" data-cb="nuit" data-cy="pc" data-ce="non" data-ck="non" data-ch="fin" data-tc="encre" data-tp="pied" data-ti="lia" data-sw="my" data-sv="di" data-ic="tj" data-ig="doux" data-ot="pap" data-oc="une" data-ol="sans" data-os="oui" data-og="bouton" data-ok="haut" data-nv="non" data-dv="lig" data-hk="olive" data-ho="oui" data-kc="musee" data-kh="gauche" data-kf="creme" data-kb="fin" data-kw="et" data-kd="out" data-rv="gli" data-bs="contour" data-co="ouv" data-io="id" data-iz="fixe" data-vz="gr" data-uc="or" data-bc="gauche" data-hy="aff" data-hz="my" data-gl="non" data-hq="oui" data-hs="oui" data-hw="pc" data-ft="gar" data-km="aplat" data-kv="plat" data-ki="filet" data-kq="or" data-tk="rom" data-te="brun" data-sl="non" data-sj="just" data-ss="gar" data-sp="aere" data-kx="non" data-ef="lig" data-ry="vif" data-cu="non" data-pt="oui" data-bf="oui" data-px="non" data-at="fondu" data-ar="pose" data-ac="encre" data-ao="fondu" data-al="toujours" data-am="fixe" data-ak="creme" data-af="papier" data-ag="fin" data-ae="sans" data-ad="sans" data-wf="filet" data-wa="fondu" data-wp="gauche" data-nf="index" data-np="large" data-na="ens" data-nh="couleur" data-qf="ital" data-as="ens" data-mr="non" data-mm="papier" data-mo="non" data-mv="img" data-md="breve" data-mz="moy" data-mw="oui" data-gv="pap" data-gr="passe" data-gi="vis" data-lm="velin" data-lf="carre" data-la="sans" data-lo="plat" data-mi="casa" data-ms="aff" data-hl="lettre" data-ld="sans" data-qap="oui" data-qbn="oui" data-qbm="oui" data-qfp="oui" data-qca="oui" data-qts="oui" data-qam="oui" data-qtc="oui" data-yt="deu" data-eh="oui" data-ea="oui" data-eb="oui" data-ee="oui" data-ra="col" data-yc="cla" data-ys="oui" data-dg="par" data-ds="oui" data-ja="oui" data-jc="oui" data-sn="oui" data-gn="oui" data-dm="oui" data-xla="lam" data-xor="oui" data-xba="oui" data-xjo="oui" data-xpo="oui" data-xtr="fil" data-xfg="cri">
 <nav class="sb" aria-label="Menu du site, aperçu"><div class="st"><span><b>English</b> · Français · Italiano · 中文</span><span>LinkedIn · Contact</span></div><div class="nv"><span>About</span><span>The Art of Adornment</span></div><div class="lg">Di Fiorini<small>Creative &amp; Strategic Director<br>Art &amp; Jewellery Historian</small></div><div class="nv r"><span>Creative Direction</span><b>Research</b><span>Writing</span></div></nav>
@@ -2071,7 +2077,8 @@ const replay=()=>{const run0=()=>{arrHook();if(wh)wh.replay(...heroC());stage.cl
 {SE=true;B.classList.add('seu','sea');setTimeout(()=>B.classList.remove('sea'),900)}
 pal();fit();
 requestAnimationFrame(()=>requestAnimationFrame(()=>{place(1.15,true);setTimeout(()=>{if(SE)return;intro();stage.classList.remove('pre')},900);setTimeout(()=>place(.95),2300)}));
-new ResizeObserver(()=>fit()).observe(stage);
+/* au téléphone (telephone.js) la page défile et sa hauteur change sans cesse : seule la largeur compte */
+let tlW=0;new ResizeObserver(()=>{if(document.documentElement.classList.contains('tl')&&!SE&&tlW===innerWidth)return;tlW=innerWidth;fit()}).observe(stage);
 stage.addEventListener('scroll',()=>{if(stage.scrollLeft||stage.scrollTop){stage.scrollLeft=0;stage.scrollTop=0}});
 try{document.fonts.ready.then(fit)}catch(e){}
 stage.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.stopPropagation();go(+g.dataset.go);return}const p=e.target.closest('.pn');if(p){if(MM&&+p.dataset.i===act&&act&&e.target.closest('.lb'))go(0);else go(+p.dataset.i)}});
@@ -2288,6 +2295,8 @@ vr.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  const jumpOpen=(i,k)=>{clearTimeout(jumpT);if(tour)tourEnd();const mv=i!==act;if(mv)go(i);jumpT=setTimeout(()=>rpOpen(i,k,lisOf(i)[k]),mv?1450:30)};
  const rpGo=(i,k)=>{if(!rpOn)return;clearTimeout(rpSw);RP.classList.add('rsw');rpSw=setTimeout(()=>{rpI=i;rpK=k;rpLi=lisOf(i)[k]||null;if(i!==act){rpNav=true;go(i)}rpDraw();rpLay();void RP.offsetWidth;RP.classList.remove('rsw');rpFocus()},230)};
  const rpVoir=v=>{RP.classList.toggle('rpv',v);const b=RP.querySelector('.rpvb');if(b)b.textContent=v?'Revenir au texte':'Voir l’œuvre seule';if(v)rpPlate(-2);else rpProg()};
+ /* prises pour la version téléphone (telephone.js) */
+ window.BIB={C,TX,go,lue,ital,ouvrir:(i,k)=>rpOpen(i,k,null),fermer:()=>rpClose(true),entrer:()=>seEnter(),etat:()=>({act,seuil:SE,lu:rpOn?[rpI,rpK]:null})};
  const rpRefresh=()=>{if(!rpOn)return;rpDraw();rpLay();requestAnimationFrame(rpLay)};
  const rpTo=(el,off)=>{const sh=RP.querySelector('.rpsh');if(sh&&el)try{sh.scrollTo({top:Math.max(0,rpTop(el)-(off||0)),behavior:'smooth'})}catch(_){}};
  RP.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;if(t.closest('.rpx,.edx')){rpClose();return}if(t.closest('.rpvb')||RP.classList.contains('rpv')){rpVoir(!RP.classList.contains('rpv'));return}const r=t.closest('[data-r]');if(r){const q=r.dataset.r.split('-').map(Number);rpGo(q[0],q[1]);return}
@@ -2944,7 +2953,7 @@ body.sept.s7on .hero .hl .m{opacity:0!important}
    var b=document.createElement('button');b.type='button';b.className='s7o';b.setAttribute('aria-label',o.ch+' — '+o.t);
    b.style.cssText='--ox:'+o.x+';--oy:'+o.y+';--ow:'+o.w+';--oh:'+o.h;b.innerHTML='<img src="img/'+o.f+'" alt="'+o.t+'" draggable="false">';
    pg.insertBefore(b,first);o.b=b;
-   var enter=function(e){if(e&&e.pointerType==='touch')return;hov=i;clearTimeout(tm);show(i)},leave=function(){hov=-1;wait(2600)};
+   var enter=function(e){if(e&&e.pointerType==='touch'||document.documentElement.classList.contains('tl'))return;hov=i;clearTimeout(tm);show(i)},leave=function(){if(document.documentElement.classList.contains('tl'))return;hov=-1;wait(2600)};
    b.addEventListener('pointerenter',enter);b.addEventListener('pointerleave',leave);b.addEventListener('focus',enter);b.addEventListener('blur',leave);
    /* l'objet ouvre sa collection, comme le nom du chapitre sous l'affiche */
    b.addEventListener('click',function(e){e.stopPropagation();var s=hs.filter(function(x){return x.textContent.trim()===o.ch})[0];if(s)s.click();});
@@ -2974,11 +2983,14 @@ body.sept.s7on .hero .hl .m{opacity:0!important}
   new ResizeObserver(fit).observe(pg);addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);
   (function loop(){if(pg.offsetParent!==null)mask();requestAnimationFrame(loop)})();
   document.addEventListener('visibilitychange',function(){if(!document.hidden)wait(1000)});
+  /* au téléphone, telephone.js conduit l'aquarelle */
+  if(document.documentElement.classList.contains('tl')){window.S7=O;fit();return}
   fit();setTimeout(function(){show(rm?6:5);nxt=6;wait(8000)},400);
  }
  go();
 })();
 </script>
 
+<script src="telephone.js?v=8"></script>
 </body>
 </html>
