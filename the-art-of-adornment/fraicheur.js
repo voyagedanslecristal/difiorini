@@ -1,6 +1,7 @@
 /* The Art of Adornment · LA PAGE TOUJOURS À JOUR, 22 décembre 2026.
    Un téléphone garde longtemps un onglet ouvert et le remontre tel quel. Quand on revient sur la une, on relit l'adresse du site :
-   si un fichier y porte un numéro de version (?v=) que cette page n'a pas, elle se recharge, une seule fois par version. */
+   si un fichier y porte un numéro de version (?v=) que cette page n'a pas, elle se recharge, une seule fois par version.
+   23 décembre : on relit aussi à chaque ouverture, car le téléphone peut rouvrir la page gardée en mémoire sans rien demander au site. */
 (function () {
   if (!window.fetch) return;
   var DIR = (window.TAOA_BASE || '') + '/', dernier = 0;
@@ -19,4 +20,5 @@
   }
   document.addEventListener('visibilitychange', voir);
   window.addEventListener('pageshow', function (e) { if (e.persisted) voir(); });
+  voir();
 })();
