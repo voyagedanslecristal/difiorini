@@ -231,6 +231,8 @@
     /* les deux boutons, aux deux bouts de la dernière ligne ; entre eux, l'invitation puis le nom de l'œuvre survolée */
     '.dhpb{position:absolute;left:56px;right:56px;bottom:11px;margin:0;display:block;min-height:0;pointer-events:none}' +
     'html.nx .dhpb .zpil{justify-content:space-between;width:100%}html.nx .dhpb .zpil>*{pointer-events:auto}' +
+    /* quand il se rappelle au regard, le bouton du voyage garde son ombre dans le cadre, qui finit onze points sous lui */
+    'html.nx .dhpb .zvyb.zap{transform:none;box-shadow:0 0 0 1px rgba(164,130,63,.9),0 2px 6px -2px rgba(60,48,36,.22)}' +
     'html.nx .dhn{bottom:12px;padding:4px 3px;overflow:hidden;text-overflow:ellipsis}' +
     'html.nx .dht{padding:19px 56px 17px;align-items:center}' +
     'html.nx .dhT{font-size:clamp(28px,3.05vw,50px);letter-spacing:.035em}' +

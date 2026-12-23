@@ -89,7 +89,7 @@
   function construire() {
     var ft = q('.pv-ft', host), m = q('nav .tt-m') || q('.tt-m'), s = q('nav .tt-ms') || q('.tt-ms');
     if (!ft || !m || !s || !root.classList.contains('nv-une')) { if (P) P.hidden = true; marque(false); return; }
-    var l = lg(), tx = ft.textContent, k = l + tx; if (P && k === sig) { P.hidden = false; marque(true); return; }
+    var l = lg(), tx = ft.textContent, es = $('.hr-f .hr-l a[data-slug]', host), k = l + tx + es.map(function (a) { return a.dataset.k + a.dataset.t; }).join('|'); if (P && k === sig) { P.hidden = false; marque(true); return; }
     /* la langue vient de changer, mais la page n'a pas encore récrit son propre pied : on l'attend un instant, pour ne jamais mêler deux langues */
     if (P && l !== lv && tx === tv && (ta = ta || Date.now()) > Date.now() - 2500) { setTimeout(veille, 200); return; }
     /* les liens du pied d'origine : les rubriques, puis À propos, Tous les essais et Contact (sous le nom de la publication), puis les langues.
@@ -105,8 +105,10 @@
       P = document.createElement('footer'); P.className = 'pp'; P.innerHTML = '<div class="pp-sc" aria-hidden="true"><canvas class="pp-gl"></canvas><div class="pp-no"></div></div><div class="pp-in"></div>';
       host.parentNode.insertBefore(P, host.nextSibling); cv = q('.pp-gl', P); NO = q('.pp-no', P); P.style.setProperty('--pp-oj', JR.o); P.style.setProperty('--pp-dj', degrade());
       P.addEventListener('click', function (e) {
-        var a = e.target.closest('a[data-i]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
-        var L = { English: 'en', 'Français': 'fr', Italiano: 'it', '中文': 'zh' }[a.textContent], lb = L && q('nav.tb .tb-l button[data-l="' + L + '"]');
+        var a = e.target.closest('a[data-i],a[data-s]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+        /* un essai : le clic sur le même essai, dans la bande de la une ; une langue : le bouton de l'en-tête ; le reste : le lien du pied d'origine */
+        if (a.dataset.s) { var b = q('.hr-f .hr-l a[data-slug="' + a.dataset.s + '"]', host); if (b) { e.preventDefault(); b.click(); } return; }
+        var L = a.dataset.l, lb = L && q('nav.tb .tb-l button[data-l="' + L + '"]');
         if (lb) { e.preventDefault(); lb.click(); return; }
         var v = $('.pv-ft a', host)[+a.dataset.i]; if (v) { e.preventDefault(); v.click(); }
       });
@@ -117,13 +119,19 @@
       setInterval(function () { if (vu && !document.hidden && !window.PP_DATE && Math.floor(Date.now() / 15e3) !== tic) heure(); }, 3000);
     }
     P.hidden = false; marque(true); P.lang = l === 'zh' ? 'zh-Hans' : l;
-    /* tout le texte se tient en haut du ciel : la légende et les deux mentions en ligne de tête, le titre, les liens, le crédit des images.
+    /* tout le texte se tient en haut du ciel. « Le sommaire » : choix de Laura-Rachel, 23 décembre 2026 (« améliore cette partie »).
+       La légende et les deux mentions en ligne de tête ; le titre tel que la couverture le compose, avec sa devise ; un essai sous chaque rubrique, celui de la bande de la une ; les pages, les langues, le crédit des images.
        Le bas du ciel reste libre jusqu'à l'horizon : c'est là que passent le Soleil, la Lune, les planètes et le zodiaque */
-    q('.pp-in', P).innerHTML = '<div class="pp-t"><span>' + esc(bl[0] || '') + '</span><span>' + esc(bl[1] || '') + '</span></div>' +
-      '<div class="pp-lo">' + svg(s, 'pp-ms', 'aria-hidden="true"') + svg(m, 'pp-w', 'role="img" aria-label="The Art of Adornment"') + '<p class="pp-tag">' + esc(tag) + '</p></div>' +
-      '<div class="pp-li"><p class="pp-r">' + cols[0].slice(0, 5).map(un).join(' ') + '</p>' +
-      '<p class="pp-s"><a href="' + base + '#encyclopedie">' + sv[0] + '</a> <a href="' + base + 'pierres/">' + sv[1] + '</a> ' + un(cols[1][1]) + ' ' + un(cols[0][5]) + ' ' + un(cols[1][0]) + ' ' + un(cols[1][2]) + '</p>' +
-      '<p class="pp-s pp-la">' + cols[2].map(un).join(' ') + '</p><p class="pp-cr">' + esc(cr) + '</p></div><p class="pp-ci"></p>';
+    var devise = (q('nav .tt-a') || { innerHTML: '' }).innerHTML.replace(/ style="[^"]*"/g, ''), adr = (window.TAOA_BASE || '') + '/';
+    q('.pp-in', P).innerHTML = '<div class="pp-t"><span>' + esc(bl[0] || '') + '</span><span>' + esc(bl[1] || '') + '</span></div><p class="pp-ci"></p>' +
+      '<div class="pp-lo">' + svg(s, 'pp-ms', 'aria-hidden="true"') + (devise ? '<p class="pp-ta" aria-label="' + esc(tag) + '">' + devise + '</p>' : '<p class="pp-tag">' + esc(tag) + '</p>') + svg(m, 'pp-w', 'role="img" aria-label="The Art of Adornment"') + '</div>' +
+      '<div class="pp-ba">' + cols[0].slice(0, 5).map(function (a) {
+        var n = a.textContent.trim(), e = es.filter(function (x) { return x.dataset.k === n; })[0];
+        return '<div><p class="k">' + un(a) + '</p>' + (e ? '<p class="t"><a href="' + adr + e.dataset.slug + '" data-s="' + e.dataset.slug + '">' + esc(e.dataset.t) + '</a></p>' : '') + '</div>';
+      }).join('') + '</div>' +
+      '<div class="pp-li"><p class="pp-pg"><span><a href="' + base + '#encyclopedie">' + sv[0] + '</a><a href="' + base + 'pierres/">' + sv[1] + '</a></span><span>' + un(cols[1][1]) + un(cols[0][5]) + '</span><span>' + un(cols[1][0]) + un(cols[1][2]) + '</span></p>' +
+      '<p class="pp-la">' + cols[2].map(function (a, i) { var c = ['en', 'fr', 'it', 'zh'][i]; return '<a href="#" data-i="' + tous.indexOf(a) + '" data-l="' + c + '" lang="' + c + '" aria-label="' + esc(a.textContent) + '"' + (c === l ? ' class="on"' : '') + '>' + ['EN', 'FR', 'IT', '中文'][i] + '</a>'; }).join('') + '</p></div>' +
+      '<p class="pp-cr">' + esc(cr) + '</p>';
     TK = ''; civ = nv = -1; lgv = ''; heure();
   }
 
@@ -374,9 +382,9 @@
   function mesurer() {
     var b = P.getBoundingClientRect(), w = Math.round(b.width), h = Math.round(b.height), k = w + 'x' + h + P.lang + tic; if (k === TK) return; TK = k;
     W = w; H = h; F = Math.min(2 * Math.max(W / 4, H / 2.3), W * 1.45); /* sur un écran étroit, le champ s'élargit : on voit des figures entières */ HZ = H - 9;
-    var R = $('.pp-lo svg,.pp-tag,.pp-in a,.pp-cr,.pp-ci,.pp-t>span', P).slice(0, 28); NT = R.length; R.forEach(function (e, i) { var r = cadre(e); TX.set([r.left - b.left - 9, r.top - b.top - 3, r.right - b.left + 9, r.bottom - b.top + 3], i * 4); });
+    var R = $('.pp-lo svg,.pp-tag,.pp-ta,.pp-in a,.pp-cr,.pp-ci,.pp-t>span', P).slice(0, 28); NT = R.length; R.forEach(function (e, i) { var r = cadre(e); TX.set([r.left - b.left - 9, r.top - b.top - 3, r.right - b.left + 9, r.bottom - b.top + 3], i * 4); });
     /* entre la légende, le titre et les liens : aucun nom du ciel ne s'y glisse */
-    var bo = function (s) { var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; $(s, P).forEach(function (e) { var r = cadre(e); x0 = Math.min(x0, r.left - b.left); y0 = Math.min(y0, r.top - b.top); x1 = Math.max(x1, r.right - b.left); y1 = Math.max(y1, r.bottom - b.top); }); return [x0, y0, x1, y1]; }, b1 = bo('.pp-lo svg,.pp-tag'), b2 = bo('.pp-li a,.pp-cr'), b3 = bo('.pp-ci'), b4 = bo('.pp-t>span');
+    var bo = function (s) { var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; $(s, P).forEach(function (e) { var r = cadre(e); x0 = Math.min(x0, r.left - b.left); y0 = Math.min(y0, r.top - b.top); x1 = Math.max(x1, r.right - b.left); y1 = Math.max(y1, r.bottom - b.top); }); return [x0, y0, x1, y1]; }, b1 = bo('.pp-lo svg,.pp-tag,.pp-ta'), b2 = bo('.pp-li a,.pp-cr'), b3 = bo('.pp-ci'), b4 = bo('.pp-t>span');
     var x0 = Math.min(b1[0], b2[0]), x1 = Math.max(b1[2], b2[2]); VIDES = [[x0, b1[3] - 4, x1, b2[1] + 4]];
     /* le bloc central (titre et liens) : aucun tracé ne passe derrière ; la légende a sa propre zone, sauf si elle le touche presque : elle s'y joint alors */
     var z = ZC = [x0, b1[1], x1, b2[3]], zb = ZB = b3;
