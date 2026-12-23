@@ -43,49 +43,68 @@ html.tl :is(#tld,#tlo) .tim{display:block;background-size:var(--fg,cover);backgr
 html.tl :is(#tld,#tlo) :is(b,em,u,i){display:block;font-weight:400;font-style:normal;text-decoration:none}
 html.tl #tld .tno i{display:inline;font-style:italic}
 
-/* un dossier : l'onglet porte le numéro et l'étendue ; la face, le titre, le contenu et la vignette. Le dossier suivant recouvre le pied du précédent. */
-html.tl #tld .tch{display:block;position:relative;width:100%;margin-top:-31px;z-index:var(--j);color:var(--enc)}
+/* un dossier : son œuvre en grand, sous un onglet du papier de la page qui porte le numéro et l'étendue ; le titre se lit sur l'œuvre.
+   Les onglets se décalent de gauche à droite, comme dans un tiroir de classement ; le dossier suivant recouvre le pied du précédent. */
+html.tl #tld .tch{display:block;position:relative;width:100%;margin-top:-34px;z-index:var(--j);color:#FBF6EC}
 html.tl #tld .tch:first-child{margin-top:0}
-/* le repère de couleur, sur la tranche */
-html.tl #tld .tch::before{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;z-index:3;background:var(--fk)}
-html.tl #tld .ton{position:relative;z-index:2;display:flex;align-items:center;width:max-content;height:31px;margin-bottom:-1px;box-sizing:border-box;padding:1px 18px 0 24px;background:var(--car);border:1px solid var(--enc);border-left:0;border-bottom:0;border-radius:0 3px 0 0;white-space:nowrap}
+html.tl #tld .ton{position:relative;z-index:2;display:flex;align-items:center;width:max-content;height:34px;box-sizing:border-box;margin-left:calc(var(--po)*50%);transform:translateX(calc(var(--po)*-50%));padding:2px 20px 0 24px;background:#F2ECDF url(img/ph_ivm_m.webp) calc(var(--j)*37%) 30%/420px auto;color:var(--enc);border-radius:4px 4px 0 0;box-shadow:0 -1px 3px rgba(12,10,8,.3);white-space:nowrap}
 html.tl #tld .ton i{display:inline;margin:0 .7em;color:var(--gri)}
-html.tl #tld .tco{display:grid;grid-template-columns:minmax(0,1fr) 84px;column-gap:18px;align-content:start;position:relative;z-index:1;padding:17px 20px 52px 24px;background:var(--car);border-top:1px solid var(--enc)}
-html.tl #tld .tch:last-child .tco{padding-bottom:calc(40px + env(safe-area-inset-bottom));border-bottom:1px solid var(--enc)}
-html.tl #tld .tch:active :is(.ton,.tco){background:#EEE6D5}
-html.tl #tld .tfe{grid-column:2;grid-row:1/span 2;align-self:start;height:106px;box-shadow:0 0 0 .5px rgba(38,34,30,.45)}
+html.tl #tld .tco{display:block;position:relative;z-index:1;height:244px;overflow:hidden;background:#14161C}
+html.tl #tld .tfe{position:absolute;inset:0;transition:transform 1.4s cubic-bezier(.2,.7,.2,1);transform:scale(1.06)}
+html.tl #tld .tch.vu .tfe{transform:none}
 html.tl #tld .tfe .tim{width:100%;height:100%}
-html.tl #tld .tti{grid-column:1;font:400 27px/1.05 var(--cas);letter-spacing:-.006em;text-wrap:balance}
-html.tl #tld .tno{grid-column:1;display:block;margin-top:10px;font:400 15.5px/1.34 var(--gar);color:#4A4238;text-wrap:pretty}
-/* ?ton=c : les mêmes notices sur des dossiers teintés */
-html.tlc #tld .tch{color:var(--fe);filter:drop-shadow(0 -1px 2.5px rgba(30,22,12,.22))}
-html.tlc #tld .tch::before{display:none}
-html.tlc #tld :is(.ton,.tco){background:var(--fc);border-color:transparent}
-html.tlc #tld .tch:active :is(.ton,.tco){background:var(--fc)}
-html.tlc #tld .ton i,html.tlc #tld .tno{color:inherit;opacity:.86}
-@media (max-width:379px){html.tl #tld h2{font-size:27px}html.tl #tld header p{font-size:9px;letter-spacing:.13em}html.tl #tld .tco{grid-template-columns:minmax(0,1fr) 72px;column-gap:14px}html.tl #tld .tfe{height:92px}html.tl #tld .tti{font-size:25px}html.tl #tld .tno{font-size:15px}}
-@media (max-width:349px){html.tl #tld>header{display:block}html.tl #tld header p{margin-top:8px}html.tl #tld h2{font-size:26px}html.tl #tld .ton{letter-spacing:.12em}html.tl #tld .tti{font-size:23px}}
+html.tl #tld .tco::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(9,10,14,.9) 0,rgba(9,10,14,.8) 30%,rgba(9,10,14,.5) 56%,rgba(9,10,14,.14) 76%,rgba(9,10,14,0) 90%)}
+html.tl #tld .ttx{position:absolute;z-index:1;left:24px;right:24px;bottom:52px}
+html.tl #tld .tch:last-child .ttx{bottom:calc(26px + env(safe-area-inset-bottom))}
+html.tl #tld .tch:last-child .tco{height:calc(232px + env(safe-area-inset-bottom))}
+html.tl #tld .tti{font:400 36px/1 var(--cas);letter-spacing:-.008em;text-wrap:balance;text-shadow:0 1px 22px rgba(9,10,14,.5)}
+html.tl #tld .tde{display:block;margin-top:10px;max-width:310px;font:italic 400 16.5px/1.3 var(--gar);color:rgba(251,246,236,.93);text-wrap:pretty}
+html.tl #tld .tno{display:none}
+html.tl #tld .tch:active .tfe{transform:scale(1.03);transition-duration:.3s}
+/* ?ton=k : le titre et le contenu en cartel, sous l'œuvre */
+html.tlk #tld .tch{color:var(--enc)}
+html.tlk #tld .tco{height:auto;background:var(--car)}
+html.tlk #tld .tfe{position:relative;inset:auto;display:block;height:178px;overflow:hidden;transform:none}
+html.tlk #tld .tco::after{display:none}
+html.tlk #tld .ttx{position:static;display:block;padding:17px 20px 52px 24px}
+html.tlk #tld .tch:last-child .ttx{padding-bottom:calc(34px + env(safe-area-inset-bottom))}
+html.tlk #tld .tch:last-child .tco{height:auto}
+html.tlk #tld .tti{font-size:30px;text-shadow:none}
+html.tlk #tld .tde{display:none}
+html.tlk #tld .tno{display:block;margin-top:9px;font:400 15.5px/1.34 var(--gar);color:#4A4238;text-wrap:pretty}
+/* ?ton=s : le tiroir, sept dossiers sur un écran. L'onglet porte le nom du dossier, l'œuvre se lit en bande. */
+html.tl #tld .tn2{display:none}
+html.tls #tld .tn1{display:none}
+html.tls #tld .tn2{display:flex;align-items:baseline}
+html.tls #tld .tn2 b{margin-left:.75em;font:400 22px/1 var(--cas);letter-spacing:0;text-transform:none}
+html.tls #tld .ton{height:38px;padding-top:0}
+html.tls #tld .tch{margin-top:-38px}
+html.tls #tld .tch:first-child{margin-top:0}
+html.tls #tld .tco{height:90px}
+html.tls #tld .tch:last-child .tco{height:calc(96px + env(safe-area-inset-bottom))}
+html.tls #tld .tco::after,html.tls #tld .ttx{display:none}
+html.tls #tld .tfe .tim{background-position:var(--fq)}
+@media (max-width:379px){html.tl #tld h2{font-size:27px}html.tl #tld header p{font-size:9px;letter-spacing:.13em}html.tl #tld .tti{font-size:32px}html.tlk #tld .tti{font-size:27px}html.tl #tld .tde{font-size:15.5px}}
+@media (max-width:349px){html.tl #tld>header{display:block}html.tl #tld header p{margin-top:8px}html.tl #tld h2{font-size:26px}html.tl #tld .ton{letter-spacing:.12em;padding-left:18px;padding-right:14px}html.tl #tld .tti{font-size:29px}}
 
 /* ——— le dossier ouvert : sa notice, dans la mise en page de la page de lecture. Il part de sa place dans la pile et y retourne. ——— */
 html.tl #tlo{display:block;position:fixed;inset:0;z-index:70;visibility:hidden;background:var(--lin);color:var(--enc);transition:clip-path .6s cubic-bezier(.3,.75,.2,1),-webkit-clip-path .6s cubic-bezier(.3,.75,.2,1)}
 html.tl #tlo.on{visibility:visible}
-html.tl #tlo::before{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;z-index:5;background:var(--fk)}
-/* le temps du trajet, le dossier garde son carton ; il se retire quand la notice a pris toute la page */
-html.tl #tlo::after{content:'';position:absolute;inset:0;z-index:6;background:var(--car);opacity:0;pointer-events:none}
-html.tlc #tlo::after{background:var(--fc)}
-html.tl #tlo.arr::after{animation:tlVoile .6s ease .1s backwards}
-html.tl #tlo.dep::after{opacity:1;transition:opacity .3s ease}
-@keyframes tlVoile{from{opacity:1}}
+/* l'œuvre du dossier voyage : elle part de sa place dans la pile et vient se poser en tête de la notice (--vt, --vh : sa place de départ, posée par place()) */
+html.tl #tlo::after{content:'';position:absolute;left:0;right:0;top:0;height:calc(49px + min(40vh,262px));z-index:2;background:#14161C var(--im) var(--fp,50% 30%)/var(--fg,cover) no-repeat;opacity:0;pointer-events:none}
+html.tl #tlo.arr::after{animation:tlVoile .78s cubic-bezier(.3,.75,.2,1) backwards}
+html.tl #tlo.dep::after{opacity:1;top:var(--vt,49px);height:var(--vh,244px);transition:opacity .12s ease,top .6s cubic-bezier(.3,.75,.2,1),height .6s cubic-bezier(.3,.75,.2,1)}
+@keyframes tlVoile{0%{opacity:1;top:var(--vt,49px);height:var(--vh,244px)}78%{opacity:1;top:49px;height:min(40vh,262px)}100%{opacity:0;top:49px;height:min(40vh,262px)}}
 html.tl #tlo .tob{position:absolute;left:0;right:0;top:0;height:48px;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:0 20px 0 24px;background:var(--lin);border-bottom:1px solid var(--enc)}
 html.tl #tlo .tlr{min-height:48px;display:flex;align-items:center;gap:9px;font:400 18px/1 var(--gar)}
 html.tl #tlo .tln{color:var(--gri)}
 html.tl #tlo .tos{position:absolute;inset:49px 0 0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 html.tl #tlo .toc{padding:0 20px calc(56px + env(safe-area-inset-bottom)) 24px;transition:opacity .22s ease}
-html.tl #tlo.arr .toc{animation:tlArr .7s cubic-bezier(.2,.7,.2,1) .2s backwards}
+html.tl #tlo.arr .toc>:not(.top){animation:tlArr .7s cubic-bezier(.2,.7,.2,1) .25s backwards}
 html.tl #tlo:is(.dep,.sw) .toc{opacity:0}
 @keyframes tlArr{from{opacity:0;transform:translateY(18px)}}
 html.tl #tlo :is(h2,p,ol,figure,dl,dd){margin:0;padding:0}
-html.tl #tlo .toh{padding-top:26px}
+html.tl #tlo .toh{padding-top:24px}
 html.tl #tlo .tok{color:var(--gri)}
 html.tl #tlo .tok i{display:inline;margin:0 .8em;color:#9C7C46}
 html.tl #tlo .toh .tok{font-size:9.5px;letter-spacing:.12em}
@@ -97,9 +116,10 @@ html.tl #tlo .tdl{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;margin-t
 html.tl #tlo .tdl div{padding:10px 0}
 html.tl #tlo .tdl dt{color:var(--gri);margin-bottom:4px}
 html.tl #tlo .tdl dd{font:400 17px/1.35 var(--gar)}
-html.tl #tlo .top{margin-top:30px}
-html.tl #tlo .top .tim{height:min(34vh,232px)}
-html.tl #tlo .top figcaption{margin-top:11px;font:400 14.5px/1.4 var(--gar);color:var(--gri)}
+/* l'œuvre du dossier en tête, d'un bord à l'autre */
+html.tl #tlo .top{margin:0 -20px 0 -24px}
+html.tl #tlo .top .tim{height:min(40vh,262px)}
+html.tl #tlo .top figcaption{padding:10px 20px 0 24px;font:400 14.5px/1.4 var(--gar);color:var(--gri)}
 html.tl #tlo .tol{margin-top:28px;font:400 21px/1.42 var(--gar);text-wrap:pretty}
 /* le sommaire */
 html.tl #tlo .tof{margin-top:38px}
