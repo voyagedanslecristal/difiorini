@@ -1,6 +1,6 @@
 /* The Art of Adornment · Lexique des pierres, la navigation au téléphone (23 décembre 2026, choix de Laura-Rachel).
    - le registre collé en haut nomme la pierre consultée (son nom ouvre l’index), avec la recherche et les flèches ;
-   - la page s’ouvre sur le lexique entier, les trente et une pierres sous les yeux ; toucher une pierre ouvre sa notice ;
+   - la page s’ouvre sur le lexique entier, toutes les pierres sous les yeux ; toucher une pierre ouvre sa notice ;
    - l’index se lit de quatre façons (A–Z, couleur, dureté, famille) et les pierres se suivent ensuite dans l’ordre choisi ;
    - la touche « retour » du téléphone ramène à l’écran précédent, lexique ou notice, à l’endroit où on l’avait laissé ;
    - pierres/ et pierres/#index ouvrent le lexique, pierres/#pierre-… la notice.
@@ -8,12 +8,12 @@
 (function () {
   'use strict';
   const petit = window.matchMedia('(max-width:760px)'), H = document.documentElement, root = document.getElementById('cb');
-  const plain = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const plain = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/œ/g, 'oe');
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   const COULEURS = [
-    ['Rouges', 'rubis spinelle grenat escarboucle corail tourmaline'], ['Jaunes, orangées', 'ambre citrine topaze cornaline'],
-    ['Vertes', 'emeraude peridot demantoide jade malachite alexandrite'], ['Bleues', 'saphir aigue-marine lapis-lazuli tanzanite turquoise zircon'],
-    ['Violette', 'amethyste'], ['Blanches', 'cristal-de-roche diamant pierre-de-lune opale perle'], ['Noires, rubanées', 'jais onyx agate']];
+    ['Rouges', 'rubis spinelle grenat rubellite rhodolite escarboucle corail jaspe'], ['Roses', 'tourmaline morganite rhodochrosite kunzite'], ['Jaunes, orangées', 'ambre citrine topaze heliodore spessartite cornaline saphir-padparadscha oeil-de-chat'],
+    ['Vertes', 'emeraude peridot demantoide tsavorite sphene alexandrite jade malachite chrysoprase heliotrope'], ['Bleues', 'saphir aigue-marine lapis-lazuli tanzanite turquoise zircon tourmaline-paraiba iolite calcedoine labradorite'],
+    ['Violette', 'amethyste'], ['Blanches', 'cristal-de-roche diamant pierre-de-lune opale perle nacre ivoire'], ['Brunes', 'agate sardoine oeil-de-tigre ecaille'], ['Noires, grises', 'jais onyx obsidienne hematite marcassite']];
   const FAMILLES = [['Pierres précieuses', 'Précieuses'], ['Pierres fines', 'Fines'], ['Gemmes organiques', 'Organiques'], ['Nom ancien', 'Nom ancien']];
   const MODES = [['az', 'A–Z'], ['co', 'Couleur'], ['du', 'Dureté'], ['fa', 'Famille']];
   const LOUPE = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.6 12.6 17 17"/></svg>';
@@ -41,7 +41,7 @@
       <div class="tl-m" role="group" aria-label="Ranger les pierres par">${MODES.map(([k, t]) => `<button data-m="${k}">${t}</button>`).join('')}</div><div class="tl-l"></div>`;
     root.querySelector('.cb-pb').after(barre, ix);
     const champ = ix.querySelector('input'), liste = ix.querySelector('.tl-l');
-    const lien = (p, h) => `<a href="#pierre-${p.s}" data-s="${p.s}"${lue && p === CB.cur() ? ' aria-current="true"' : ''}>${h || esc(p.n)}</a>`;
+    const lien = (p, h) => `<a href="#pierre-${p.s}" data-s="${p.s}"${p.n.length > 15 ? ' class="lg"' : ''}${lue && p === CB.cur() ? ' aria-current="true"' : ''}>${h || esc(p.n)}</a>`;
     const vign = p => p.d3 ? `<img src="v/${p.s}.webp" alt="" width="40" height="40">` : '<span class="tl-v"></span>';
 
     function registre() {
