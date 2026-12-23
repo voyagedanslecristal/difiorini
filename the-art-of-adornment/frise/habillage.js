@@ -13,8 +13,9 @@
    Au téléphone, les trois se rangent de la même façon : le titre, l'époque et la date au-dessus, la plaque dessous, ses œuvres en un rang qui glisse. */
 (function () {
   'use strict';
-  var HB = (location.search.match(/[?&]hb=([1-6])/) || [])[1]; if (!HB || !window.__zst) return;
-  var DH = +HB >= 4, VR = (location.search.match(/[?&]vr=([12])/) || [])[1] || '2';
+  var HB = (location.search.match(/[?&]hb=([1-9])/) || [])[1]; if (!HB || !window.__zst) return;
+  /* 7 à 9 : les essais aux bords nets (plus aucun fondu) ; 7 garde le sol du paysage au travers du verre, 8 et 9 posent le verre sur le papier */
+  var DH = +HB >= 4, NX = +HB >= 7, VR = NX ? (HB === '7' ? '2' : '1') : (location.search.match(/[?&]vr=([12])/) || [])[1] || '2';
   var de = document.documentElement, TIT = { fr: 'La frise', en: 'Timeline', it: 'La linea del tempo', zh: '年表' };
   /* les essais à l'extérieur portent un autre titre ; ?nt= en essaie un autre encore, le temps de choisir */
   if (DH) {
@@ -24,7 +25,7 @@
     window.ZVOYL = { fr: 'Voyager dans le temps', en: 'Travel through time', it: 'Viaggiare nel tempo', zh: '穿越时间' };
   }
   var LG = (location.search.match(/[?&]l=([a-z]{2})/) || [])[1] || (de.lang || 'fr').slice(0, 2); if (!TIT[LG]) LG = 'fr';
-  de.classList.add('hb', 'hb' + HB); if (DH) de.classList.add('dh', 'vr' + VR);
+  de.classList.add('hb', 'hb' + HB); if (DH) de.classList.add('dh', 'vr' + VR); if (NX) de.classList.add('nx');
   var OR = '#9C7C46', ORV = '#7C5E2C', ENC = '#2A241E', GAR = '"EB Garamond",serif', COR = '"Cormorant Garamond",serif', OUT = 'Outfit,sans-serif', CAS = '"Libre Caslon Display","Noto Serif SC",serif';
   var css = document.createElement('style');
   css.textContent =
@@ -216,14 +217,91 @@
     'html.dh .hbk .hbw.lg{padding:0 10px;overflow:visible}html.dh .hbk .hbw.lg .hbi{flex:1 1 0;width:auto;height:auto;min-height:50px;padding:2px 4px}html.dh .hbk .hbw.lg .hbi img{height:28px;max-height:28px}html.dh .hbk .hbw.lg .hbi small{font-size:17px}html.dh .hbk .hbw.lg .hbi em{font-size:12px;margin-top:2px}' +
     '}' +
     /* le cartel de l'œuvre, dans la scène : son année et « il y a » se lisent déjà à l'extérieur */
-    'html.dh .zst .zca .zy,html.dh .zst .zca .zag{display:none!important}' +
+    'html.dh:not(.cy) .zst .zca .zy,html.dh:not(.cy) .zst .zca .zag{display:none!important}' +
     /* dans la marge, l'époque traversée déplie sa période */
     '.hbk .hbe button small{display:none}' +
     '.dhm .hbe button small{display:block;max-height:0;opacity:0;overflow:hidden;text-align:left;white-space:normal;max-width:calc(var(--dhl,280px) - 76px);font:500 clamp(9px,.66vw,10px)/1.5 ' + OUT + ';letter-spacing:.17em;color:rgba(42,36,30,.74);transition:max-height .5s,opacity .5s,margin .5s}' +
     '.dhm .hbe button.on small{max-height:32px;opacity:1;margin-top:6px}';
+  /* 7 à 9 : les bords nets. La scène s'arrête d'un trait, plus aucun fondu ; le papier de la page reprend aussitôt */
+  if (NX) css.textContent +=
+    'html.dh.nx .zst .zair{display:none!important}' +
+    'html.dh.nx.vr1 .zst{-webkit-mask-image:none!important;mask-image:none!important}' +
+    'html.dh.nx.vr2 .zst{-webkit-mask-image:var(--dhv,linear-gradient(transparent,transparent)),linear-gradient(to bottom,#000 0,#000 calc(100% - var(--dhf,0px)),transparent calc(100% - var(--dhf,0px)))!important;mask-image:var(--dhv,linear-gradient(transparent,transparent)),linear-gradient(to bottom,#000 0,#000 calc(100% - var(--dhf,0px)),transparent calc(100% - var(--dhf,0px)))!important}' +
+    /* les deux boutons, aux deux bouts de la dernière ligne ; entre eux, l'invitation puis le nom de l'œuvre survolée */
+    '.dhpb{position:absolute;left:56px;right:56px;bottom:11px;margin:0;display:block;min-height:0;pointer-events:none}' +
+    'html.nx .dhpb .zpil{justify-content:space-between;width:100%}html.nx .dhpb .zpil>*{pointer-events:auto}' +
+    'html.nx .dhn{bottom:16px}' +
+    'html.nx .dht{padding:19px 56px 17px;align-items:center}' +
+    'html.nx .dhT{font-size:clamp(28px,3.05vw,50px);letter-spacing:.035em}' +
+    /* la plaque : un verre clair et épais, aux angles à peine arrondis ; une seule arête de lumière en haut, son épaisseur au bas */
+    'html.dh.nx .hbk{height:112px;max-width:1340px;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.5) 0,rgba(255,255,255,.16) 26%,rgba(255,255,255,.1) 72%,rgba(255,255,255,.26) 100%);' +
+    'box-shadow:inset 0 1.5px 0 rgba(255,255,255,.98),inset 0 -3px 0 rgba(214,228,220,.5),inset 0 -22px 24px -22px rgba(122,94,52,.2),0 1px 0 rgba(96,72,38,.32),0 18px 30px -20px rgba(70,50,24,.55)}' +
+    'html.dh.nx.vr2 .hbk{-webkit-backdrop-filter:blur(7px) saturate(1.14) brightness(1.07);backdrop-filter:blur(7px) saturate(1.14) brightness(1.07)}' +
+    'html.dh.nx.vr1 .hbk{-webkit-backdrop-filter:blur(3.5px) brightness(1.04);backdrop-filter:blur(3.5px) brightness(1.03);background:linear-gradient(180deg,rgba(255,255,255,.3) 0,rgba(255,255,255,.12) 34%,rgba(255,255,255,.08) 100%)}' +
+    'html.dh.nx[data-dh="7"] .dhb{padding:20px 64px 46px}' +
+    /* 8, le socle : rien au-dessus ; sous le paysage, le titre en très grandes lettres, les pieds derrière la plaque ; la date au bout de la plaque */
+    'html.nx[data-dh="8"] .dht{display:none}' +
+    'html.nx[data-dh="8"] .dhb{display:block;padding:18px 56px 48px}' +
+    '.dhG{display:none;margin:0;text-align:center;white-space:nowrap;font:400 100px/1 ' + CAS + ';letter-spacing:.018em;text-transform:uppercase;color:#C9B286;pointer-events:none;-webkit-user-select:none;user-select:none}' +
+    'html.nx[data-dh="8"] .dhG{display:block}.dhG i{display:inline-block;width:0;height:0;vertical-align:baseline}' +
+    'html.dh.nx[data-dh="8"] .hbk{max-width:none;width:100%}' +
+    '.dhy{display:none;position:relative;z-index:1;flex:0 0 auto;align-self:center;min-width:138px;padding:0 34px 0 4px;text-align:right;white-space:nowrap}' +
+    'html.nx[data-dh="8"] .dhy{display:block}' +
+    /* une époque à une seule œuvre : son année est déjà au bout de la plaque, il reste son nom */
+    'html.nx[data-dh="8"] .hbk .hbw.lg .hbi small{display:none}html.nx[data-dh="8"] .hbk .hbw.lg .hbi em{margin-top:0;font-size:19px}' +
+    '.dhy b{display:block;font:400 clamp(30px,2.85vw,46px)/1 ' + CAS + ';font-variant-numeric:lining-nums;color:' + ENC + '}' +
+    '.dhy small{display:block;margin-top:8px;font:500 clamp(9px,.66vw,10.5px)/1 ' + OUT + ';letter-spacing:.2em;text-transform:uppercase;color:rgba(42,36,30,.72)}' +
+    /* 9, le fil : le titre et les dix époques au-dessus ; dessous, toutes les œuvres enfilées sur un fil d'or, qui glisse sous une loupe de verre */
+    'html.nx[data-dh="9"] .dhe,html.nx[data-dh="9"] .dhd,html.nx[data-dh="9"] .hbk{display:none}' +
+    'html.nx[data-dh="9"] .dht{display:block;text-align:center;padding:17px 40px 16px}' +
+    '.dht .hbe{display:flex;justify-content:center;align-items:baseline;gap:clamp(12px,2.25vw,40px);margin-top:15px}' +
+    '.dht .hbe button{font:500 clamp(11px,.98vw,15.5px)/1 ' + COR + ';letter-spacing:.22em;text-transform:uppercase;white-space:nowrap;border:0;background:none;margin:0;padding:4px 0;cursor:pointer;color:rgba(42,36,30,.48);transition:color .35s}' +
+    '.dht .hbe button:hover{color:' + ENC + '}.dht .hbe button.on{color:' + ENC + ';font-weight:600}.dht .hbe .hbq,.dht .hbe button small{display:none}' +
+    'html.nx[data-dh="9"] .dhb{display:block;padding:0 0 46px}' +
+    '.dhf{--ty:80px;--lz:156px;--fx:64px;display:none;position:relative;height:calc(var(--ty) + var(--lz)/2 + 38px);margin-top:8px}html.nx[data-dh="9"] .dhf{display:block}' +
+    '.dhfc{position:absolute;left:var(--fx);right:var(--fx);top:0;bottom:0;overflow:hidden}' +
+    '.dhft{position:absolute;left:0;top:var(--ty);height:1px;background:rgba(150,118,62,.7);pointer-events:none}' +
+    '.dhfs{position:absolute;left:0;top:0;height:100%;will-change:transform}.dhf.va .dhfs{transition:transform .8s cubic-bezier(.3,.7,.2,1)}' +
+    '.dhfi{position:absolute;top:0;height:100%;width:var(--fp,132px);margin:0 0 0 calc(var(--fp,132px)/-2);border:0;background:none;padding:0;cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent}' +
+    '.dhfi img{position:absolute;left:50%;top:var(--ty);width:auto;height:auto;max-width:var(--fi,60px);max-height:calc(var(--fi,60px)*.9);transform:translate(-50%,-50%);transition:transform .35s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 3px 3px rgba(58,42,20,.22))}' +
+    '.dhfi:hover img{transform:translate(-50%,-50%) scale(1.14)}' +
+    '.dhfi .dhfb{position:absolute;left:50%;top:var(--ty);width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:' + OR + '}' +
+    '.dhfi small{position:absolute;left:0;right:0;top:calc(var(--ty) + var(--fi,60px)*.45 + 10px);text-align:center;white-space:nowrap;font:400 14px/1 ' + GAR + ';font-variant-numeric:lining-nums;color:rgba(42,36,30,.8)}' +
+    '.dhfz{position:absolute;left:50%;top:calc(var(--ty) - var(--lz)/2);width:var(--lz);height:var(--lz);margin-left:calc(var(--lz)/-2);border-radius:50%;overflow:hidden;pointer-events:none;background:radial-gradient(circle at 50% 44%,#F2EADA 0,#EFE6D3 60%,#E8DCC5 100%);' +
+    'box-shadow:0 0 0 1px rgba(124,94,44,.2),0 1px 2px rgba(92,68,34,.24),0 20px 26px -14px rgba(70,50,24,.55),0 8px 12px -8px rgba(70,50,24,.22)}' +
+    '.dhfz::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(60% 40% at 31% 13%,rgba(255,255,255,.8) 0,rgba(255,255,255,0) 100%),radial-gradient(48% 30% at 70% 94%,rgba(255,255,255,.42) 0,rgba(255,255,255,0) 100%);' +
+    'box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.95),inset 0 0 16px rgba(122,94,52,.2),inset 0 -5px 8px -4px rgba(190,208,198,.6)}' +
+    '.dhfz .dhfs{transform-origin:0 0}.dhfz .dhfi small{display:none}' +
+    '.dhfy{position:absolute;left:50%;top:calc(var(--ty) + var(--lz)/2 + 9px);transform:translateX(-50%);white-space:nowrap;font:400 26px/1 ' + CAS + ';font-variant-numeric:lining-nums;color:' + ENC + '}' +
+    '.dhfa{position:absolute;top:calc(var(--ty) - 17px);width:34px;height:34px;border:0;background:none;padding:0;cursor:pointer;font:300 30px/30px ' + COR + ';color:rgba(42,36,30,.62);transition:color .3s,transform .3s}.dhfa:hover{color:' + ENC + ';transform:scale(1.16)}' +
+    '.dhfa.p{left:12px}.dhfa.n{right:12px}' +
+    /* un écran bas (portable) : les bandeaux se serrent, la scène garde la place */
+    '@media (max-height:800px) and (min-width:761px){' +
+    'html.nx .dht{padding:13px 44px 11px}html.nx .dhT{font-size:clamp(26px,2.7vw,36px)}' +
+    '.dhpb{bottom:7px}html.nx .dhn{bottom:11px}' +
+    'html.dh.nx[data-dh="7"] .dhb{padding:14px 44px 38px}html.dh.nx .hbk{height:104px}' +
+    'html.nx[data-dh="8"] .dhb{padding:12px 44px 38px}' +
+    '.dhf{--ty:62px;--lz:118px;margin-top:5px}.dhfy{font-size:21px}html.nx[data-dh="9"] .dhb{padding:0 0 38px}' +
+    'html.nx[data-dh="9"] .dht{padding:11px 30px 9px}.dht .hbe{margin-top:9px;gap:clamp(10px,1.9vw,30px)}.dht .hbe button{font-size:clamp(10.5px,.95vw,13px);letter-spacing:.2em}' +
+    '}' +
+    /* au téléphone */
+    '@media (max-width:760px){' +
+    'html.nx .dht{padding:10px 18px 8px}html.nx .dhT{font-size:19px;letter-spacing:.07em}' +
+    '.dhpb{display:none}' +
+    'html.dh.nx .hbk{height:auto;border-radius:16px}html.dh.nx[data-dh="7"] .dhb{padding:8px 10px 12px}' +
+    'html.nx[data-dh="8"] .dhb{padding:10px 12px 12px}' +
+    'html.nx[data-dh="8"] .dhy{display:none}' +
+    'html.nx[data-dh="9"] .dht{padding:10px 14px 7px}' +
+    '.dht .hbe{margin-top:8px;gap:6px;align-items:center}.dht .hbe button{display:none;font-size:14px;letter-spacing:.18em;padding:3px 10px}.dht .hbe button.on{display:block}' +
+    '.dht .hbe .hbq{display:block;font:300 26px/22px ' + COR + ';color:rgba(42,36,30,.6);padding:0 8px}' +
+    '.dhf{--ty:56px;--lz:104px;--fx:34px;--fi:46px;margin-top:4px}.dhfi small{font-size:12.5px}.dhfy{font-size:20px}.dhfa{font-size:26px}.dhfa.p{left:0}.dhfa.n{right:0}' +
+    'html.nx[data-dh="9"] .dhb{padding:0 0 10px}' +
+    '}';
+
   document.head.appendChild(css);
 
   var S = null, K = null, EB = [], IB = [], TIP = null, W3 = null, T1 = null, ek = -1, pk = -1, cur = -2, lastW = 0, lastH = 0, sh = -1, tq = 0, ti = 0;
+  var BG = null, PB = null, DY = null, FY = null, fq = -1, FL = null, FS = null, FZ = null, FC = null, FI = [], FP = 118, FW = 0, gk = '';
   var BT = null, BB = null, BM = null, BL = null, NB = null, TT = [], PP = [], DHM = '', dk = '', yk = '', enr = 0, tdc = 0, ME = null, NOW = new Date().getFullYear();
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }
   function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
@@ -244,6 +322,7 @@
     d.body.appendChild(BT); d.body.appendChild(BB); d.body.appendChild(BM);
     TT = [].slice.call(d.querySelectorAll('.dhT')); PP = { 4: BT.querySelector('.dhp'), 5: BL.querySelector('.dhp'), 6: BM.querySelector('.dhp') };
     ME = BM.querySelector('.dhd');
+    if (NX) nxBuild();
     /* l'invitation de départ, hors de la scène : sous la plaque, jusqu'au premier geste */
     var hi = S.querySelector('.zhi'); NB._h = (hi ? hi.textContent : '').replace(/Un clic sur la frise, et/, 'Un clic sur le paysage, et'); NB.textContent = NB._h; NB._i = hi;
     if (NB._h && !(hi && hi.classList.contains('off'))) NB.classList.add('on');
@@ -253,14 +332,16 @@
   }
   /* la mise en place : 4 au téléphone et sur une fenêtre étroite, quel que soit l'essai ; les bandeaux mesurés, la scène prend le reste */
   function dehors() {
-    var tel = innerWidth <= 760, m = tel || (HB === '6' && innerWidth < 1040) || (HB === '5' && innerWidth < 980) ? '4' : HB, E = K._e, M = K.querySelector('.hbm'), pz = window.__zpil || document.querySelector('.zpil');
+    var tel = innerWidth <= 760, m = NX ? HB : tel || (HB === '6' && innerWidth < 1040) || (HB === '5' && innerWidth < 980) ? '4' : HB, E = K._e, M = K.querySelector('.hbm'), pz = window.__zpil || document.querySelector('.zpil');
     if (m !== DHM) {
       DHM = m; de.setAttribute('data-dh', m);
       if (pz && PP[m] && pz.parentNode !== PP[m]) PP[m].appendChild(pz);
-      if (m === '6') BM.insertBefore(E, ME); else if (E.parentNode !== M) M.insertBefore(E, M.firstChild);
+      if (m === '6') BM.insertBefore(E, ME); else if (m === '9') BT.appendChild(E); else if (E.parentNode !== M) M.insertBefore(E, M.firstChild);
     }
+    de.classList.toggle('cy', m === '8' && tel);
     var L = m === '6' ? Math.round(Math.max(236, Math.min(304, innerWidth * .18))) : 0; de.style.setProperty('--dhl', L + 'px');
-    var T = m === '4' ? BT.offsetHeight : m === '6' ? 12 : 0, B = BB.offsetHeight, r = K.getBoundingClientRect(), V2 = VR === '2',
+    if (m === '8') geant(); if (m === '9') filPose();
+    var T = m === '4' || m === '7' || m === '9' ? BT.offsetHeight : m === '6' ? 12 : 0, B = BB.offsetHeight, r = K.getBoundingClientRect(), V2 = VR === '2',
       k = m + '|' + T + '|' + B + '|' + L + '|' + innerWidth + '|' + innerHeight + '|' + Math.round(r.left) + '|' + Math.round(r.top) + '|' + Math.round(r.width) + '|' + Math.round(r.height);
     if (k === dk) return; dk = k;
     de.style.setProperty('--dht', T + 'px'); de.style.setProperty('--dhb', (V2 ? 0 : B) + 'px'); S.style.setProperty('--hbb', '0px');
@@ -275,7 +356,9 @@
     var H = Math.max(220, innerHeight - T - B), e = V2 ? H / (H + B) : 1, pc = (window.ZPAY && window.ZPAY.cam) || [.5, .37];
     window.ZCAMT = tel ? [.3 * e, Math.max(.17, Math.min(.33, (H - 152) / H - .3)) * e] : null;
     /* verre 2, sur ordinateur : l'horizon et la ligne d'arrêt gardent leur place dans la partie visible de la scène */
-    window.ZCAMD = V2 && !tel ? [pc[0] * e, pc[1] * e] : null;
+    /* 8 et 9 : la scène s'arrête au bandeau ; l'horizon et la ligne d'arrêt remontent un peu, pour que le nom et la date gravés dans le sol tiennent sous l'œuvre */
+    var rr = +((location.search.match(/[?&]rr=(\d+)/) || [])[1] || 0), R = NX && !V2 && !tel ? (rr || Math.round(Math.min(120, innerWidth * .066))) : 0, e2 = H / (H + R);
+    window.ZCAMD = V2 && !tel ? [pc[0] * e, pc[1] * e] : R ? [pc[0] * e2, pc[1] * e2] : null;
     enr = 1; dispatchEvent(new Event('resize')); enr = 0;
   }
   /* l'époque et la date, écrites dans les bandeaux */
@@ -289,7 +372,9 @@
     var vh = v; if (cur >= 0 && st.it[cur]) vh = an(st.it[cur]); else if (st.it[0]) vh = an(st.it[0]);
     var k = v + '|' + vh + '|' + ek + '|' + DHM; if (k === yk) return; yk = k;
     var a = Math.abs(v), anc = v < -20000;
-    if (DHM === '4') {
+    if (DHM === '9') return;
+    if (DHM === '8') { DY.firstChild.textContent = mil(a); DY.lastChild.textContent = v < 0 ? 'avant notre ère' : ilya(v); return; }
+    if (DHM === '4' || DHM === '7') {
       BT.querySelector('.dhd b').innerHTML = mil(a) + (v < 0 ? '<i>av. J.-C.</i>' : v < 1000 ? '<i>apr. J.-C.</i>' : '');
       BT.querySelector('.dhd small').textContent = ilya(v);
     } else if (DHM === '5') {
@@ -303,6 +388,68 @@
         else { B1.classList.add('chg'); E1.classList.add('chg'); tdc = setTimeout(function () { B1.textContent = tb; E1.textContent = te; S1.textContent = ilya(vh); B1.classList.remove('chg'); E1.classList.remove('chg'); }, 240); }
       }
     }
+  }
+  /* 7 à 9 : ce que les essais aux bords nets ajoutent aux bandeaux */
+  function nxBuild() {
+    var st = window.__zst(), D = window.__D || [], va = function (z) { var t = window.__zst(); if (t.go) t.go(z); };
+    PB = el('div', 'dhp dhpb'); BB.appendChild(PB); PP[7] = PP[8] = PP[9] = PB;
+    /* 8 : le titre en très grandes lettres, les pieds derrière la plaque ; la date au bout de la plaque */
+    BG = el('p', 'dhG', '<span></span><i></i>'); BB.insertBefore(BG, BB.firstChild); TT.push(BG.firstChild);
+    DY = el('div', 'dhy', '<b></b><small></small>'); K.appendChild(DY);
+    if (HB !== '9') return;
+    /* 9 : le fil. Toutes les œuvres enfilées dans l'ordre, à pas égal ; il glisse avec le voyage sous une loupe de verre posée au milieu */
+    FL = el('div', 'dhf'); var cl = el('div', 'dhfc'); FS = el('div', 'dhfs'); FS.appendChild(el('i', 'dhft')); cl.appendChild(FS); FL.appendChild(cl);
+    st.it.forEach(function (it) {
+      var d = D[it.i] || {}, im = it.n.querySelector('img'), cp = st.cap && st.cap[it.i], tl = cp ? cp[1] : '', b = el('button', 'dhfi'); b.type = 'button';
+      b.setAttribute('aria-label', (d.y || '') + (tl ? ' · ' + tl : ''));
+      if (it.pl || !im) b.appendChild(el('i', 'dhfb')); else { var i2 = el('img', ''); i2.alt = ''; i2.draggable = false; i2.decoding = 'async'; i2.src = im.getAttribute('src'); b.appendChild(i2); }
+      var y = el('small', ''); y.textContent = d.y || ''; b.appendChild(y);
+      b.onclick = function (e) { e.stopPropagation(); va(it.z); };
+      b.onmouseenter = function () { dehorsNom(b, d.y || '', tl); }; b.onmouseleave = function () { dehorsNom(null); };
+      FS.appendChild(b); FI.push(b);
+    });
+    FZ = el('div', 'dhfz'); FC = FS.cloneNode(true); FZ.appendChild(FC); FL.appendChild(FZ); FY = el('b', 'dhfy'); FL.appendChild(FY);
+    [['p', '&#8249;', -1, 'Œuvre précédente'], ['n', '&#8250;', 1, 'Œuvre suivante']].forEach(function (a) {
+      var b = el('button', 'dhfa ' + a[0], a[1]); b.type = 'button'; b.setAttribute('aria-label', a[3]); b.onclick = function (e) { e.stopPropagation(); if (window.__fstep) window.__fstep(a[2]); }; FL.appendChild(b);
+    });
+    BB.insertBefore(FL, BB.firstChild);
+  }
+  /* 8 : le corps du grand titre (il tient dans la largeur, sans dépasser une part de la hauteur) et sa pose : le haut des lettres au ras de la marge, leurs pieds derrière le verre */
+  function geant() {
+    var t = (TIT[LG] || '').toUpperCase(), cs = getComputedStyle(BB), av = BB.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight),
+      k = t + '|' + innerWidth + '|' + innerHeight + '|' + (document.fonts ? document.fonts.status : '');
+    if (k === gk || !(av > 0)) return; gk = k;
+    BG.style.fontSize = '100px'; BG.style.marginTop = BG.style.marginBottom = '0px';
+    var w = BG.firstChild.getBoundingClientRect().width || 1, F = Math.max(30, Math.min(100 * av / w, innerHeight * .136, 210));
+    BG.style.fontSize = F.toFixed(1) + 'px';
+    var c = geant.c || (geant.c = document.createElement('canvas').getContext('2d')); c.font = '400 ' + F.toFixed(1) + 'px ' + CAS;
+    var cap = c.measureText('E').actualBoundingBoxAscent || F * .68, haut = Math.max(cap, c.measureText(t).actualBoundingBoxAscent || 0),
+      rg = BG.getBoundingClientRect(), yb = BG.lastChild.getBoundingClientRect().top;
+    var dip = Math.round(cap * .25);
+    BG.style.marginTop = (-((yb - haut) - rg.top)).toFixed(1) + 'px'; BG.style.marginBottom = (-((rg.bottom - yb) + dip)).toFixed(1) + 'px';
+    /* dans la plaque, les onglets commencent sous les pieds des lettres */
+    K.style.paddingTop = Math.max(0, dip - 6) + 'px'; K.style.height = (112 + Math.max(0, dip - 6)) + 'px';
+  }
+  /* 9 : le pas du fil, puis sa place à chaque image : l'œuvre où l'on est vient sous la loupe, qui la grossit */
+  function filPose() {
+    var cs = getComputedStyle(FL), fx = parseFloat(cs.getPropertyValue('--fx')) || 64, W = FL.clientWidth - 2 * fx, pc = innerWidth <= 760 ? 88 : 132, p = W > 0 ? W / (2 * Math.max(1, Math.round((W / pc - 1) / 2)) + 1) : pc;
+    TY = parseFloat(cs.getPropertyValue('--ty')) || 80; LZ = parseFloat(cs.getPropertyValue('--lz')) || 156;
+    if (W === FW && p === FP && FI[0] && FI[0].style.left) { fk = ''; return; } FW = W; FP = p;
+    FL.style.setProperty('--fp', p + 'px');
+    for (var i = 0; i < FI.length; i++) FI[i].style.left = FC.children[i + 1].style.left = (i * p).toFixed(1) + 'px';
+    FS.firstChild.style.width = FC.firstChild.style.width = ((FI.length - 1) * p).toFixed(1) + 'px';
+    fk = '';
+  }
+  var fk = '', MG = 1.7, TY = 80, LZ = 156;
+  function fil() {
+    var st = window.__zst(), it = st.it, n = it.length, z = st.z, f = 0, i; if (!n || !(FW > 0)) return;
+    if (z <= it[0].z) f = 0;
+    else if (z >= it[n - 1].z) f = n - 1;
+    else for (i = 0; i < n - 1; i++) if (z < it[i + 1].z) { f = i + (z - it[i].z) / Math.max(.01, it[i + 1].z - it[i].z); break; }
+    var q = Math.max(0, Math.min(n - 1, Math.round(f))); if (st.nr != null && st.nr >= 0) q = st.nr; if (q !== fq) { fq = q; FY.textContent = ((window.__D || [])[it[q].i] || {}).y || ''; }
+    var k = q + '|' + FW + '|' + FP + '|' + LZ; if (k === fk) return; f = q; if (fk) FL.classList.add('va'); fk = k;
+    FS.style.transform = 'translate3d(' + (FW / 2 - f * FP).toFixed(1) + 'px,0,0)';
+    FC.style.transform = 'translate3d(' + (LZ / 2 - f * FP * MG).toFixed(1) + 'px,' + (LZ / 2 - TY * MG).toFixed(1) + 'px,0) scale(' + MG + ')';
   }
   /* le nom de l'œuvre survolée, écrit sous la plaque, à l'aplomb de sa vignette */
   function dehorsNom(b, y, t) {
@@ -516,6 +663,7 @@
     if (st.nr != null && st.nr >= 0) c = st.nr;
     if (ke !== ek) { ek = ke; EB.forEach(function (b, q) { b.classList.toggle('on', q === ke); }); montre(); if (DH) dehorsEp(); }
     if (c !== cur) { cur = c; IB.forEach(function (b, q) { b.classList.toggle('cur', q === c); }); if (DH && innerWidth <= 760) centre(); }
+    if (FS) fil();
     if (DH) { dehorsDate(); if (NB._i && NB._h && NB.textContent === NB._h && NB._i.classList.contains('off')) { NB._h = ''; NB.classList.remove('on'); } }
     if (innerWidth !== lastW || (DH && innerHeight !== lastH)) { lastW = innerWidth; lastH = innerHeight; if (DH) dk = ''; else haut(); var n = 0; IB.forEach(function (b) { if (b._k === sh) n++; }); if (sh >= 0) mesure(n); else if (DH) dehors(); }
   }

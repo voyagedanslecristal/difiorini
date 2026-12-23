@@ -60,7 +60,7 @@
   /* 22 décembre : le titre « La frise » passe dans la frise elle-même (?hb=1 dans le ciel, 2 gravé dans le sol, 3 sur la plaque de verre), avec les infos des coins agrandies et la plaque de verre détachée */
   /* 23 décembre : Laura-Rachel retient le titre dans le ciel, c'est désormais la frise du site ; ?hb=2 ou 3 montrent les deux autres essais, ?hb=0 l'habillage d'avant */
   /* le téléphone garde pour l'instant l'habillage d'avant : à la hauteur réelle de son écran, la plaque et le cartel ne laissent plus de place à l'œuvre (?hb=1 l'y montre quand même) */
-  var HB = (location.search.match(/[?&]hb=([0-6])/) || [])[1] || (innerWidth <= 760 ? '0' : '1'); if (HB === '0') HB = '';
+  var HB = (location.search.match(/[?&]hb=([0-9])/) || [])[1] || (innerWidth <= 760 ? '0' : '1'); if (HB === '0') HB = '';
   /* 23 décembre, à l'essai : ?hb=4, 5 ou 6 sortent le titre, l'époque, la date et le verre de la scène (habillage.js) ; ?nt= essaie un autre titre, ?vr=1 le verre clair */
   var HBX = ((location.search.match(/[?&]nt=[^&]*/) || [''])[0] + (location.search.match(/[?&]vr=[12]/) || [''])[0]).replace(/\?/g, '&');
   if (FR === '2') LIBRE = false;
