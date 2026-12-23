@@ -302,6 +302,8 @@
     'html.nx .dht{padding:10px 18px 8px}html.nx .dhT{font-size:19px;letter-spacing:.07em}' +
     '.dhpb{display:none}' +
     'html.dh.nx .hbk{height:auto;border-radius:16px}html.dh.nx[data-dh="7"] .dhb{padding:8px 10px 12px}' +
+    /* la rangée glisse sous le doigt et se coupe à sa propre boîte : douze points de plus en bas, repris par la marge, pour que l'ombre des œuvres y tienne entière */
+    'html.dh.nx .hbk .hbw:not(.lg){box-sizing:border-box;height:66px;min-height:66px;padding-bottom:12px;margin-bottom:-12px}' +
     'html.nx[data-dh="8"] .dhb{padding:10px 12px 12px}' +
     'html.nx[data-dh="8"] .dhy{display:none}' +
     'html.nx[data-dh="9"] .dht{padding:10px 14px 7px}' +
