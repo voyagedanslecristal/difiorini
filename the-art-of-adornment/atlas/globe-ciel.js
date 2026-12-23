@@ -77,7 +77,7 @@ function mask(g){var WW=g.W+2*g.mx,HH=g.H+2*g.my,k=WW+'x'+HH;if(k===mkK)return M
 var TT=0;
 function trueStars(c,g){if(!AS)return;var r=rot(g),o=[0,0,0],kr=KS*g.R,tw=O.tw==='oui';
  var FX=g.ex?Math.max(0,Math.hypot(g.W+g.ex,g.H+g.ey)/kr-1):0;
- for(var i=0;i<VST.length;i+=4){tv(g,r,VST[i],VST[i+1],VST[i+2],o);if(o[2]>-.02){if(!FX)continue;var hh=Math.hypot(o[0],o[1])||1e-6,rd=(1+(1-hh)*FX)/hh;o[0]*=rd;o[1]*=rd}var mg=VST[i+3],rr=Math.max(.5,2.5-.4*mg),al=Math.max(.34,1.05-.13*mg);
+ for(var i=0;i<VST.length;i+=4){tv(g,r,VST[i],VST[i+1],VST[i+2],o);if(o[2]>-.02){if(!FX)continue;var hh=Math.hypot(o[0],o[1])||1e-6,rd=(1+(1-hh)*FX)/hh;o[0]*=rd;o[1]*=rd}if(window.V21BG&&KEEP.length){var kx=g.cx+kr*o[0],ky=g.cy-kr*o[1],kz=false;for(var kn=0;kn<KEEP.length;kn++){var kk=KEEP[kn];if(kx>kk[0]-6&&kx<kk[2]+6&&ky>kk[1]&&ky<kk[3]+60)kz=true}if(kz)continue}var mg=VST[i+3],rr=Math.max(.5,2.5-.4*mg),al=Math.max(.34,1.05-.13*mg);
   if(tw&&(i>>2)%3===0)al*=.62+.38*(.5+.5*Math.sin(TT*(.7+((i*7919)%997)/997*1.6)+i));
   c.fillStyle='rgba('+GOLD2+','+Math.min(1,al).toFixed(2)+')';c.beginPath();c.arc(g.cx+kr*o[0],g.cy-kr*o[1],rr,0,TAU);c.fill()}}
 
@@ -278,7 +278,7 @@ DES.arm={R:function(i,k){return i===0?9*k:i===1?8.5*k:(3+1.4*PSZ[i])*k},
 
 /* où se pose un astre : autour du globe, dans la direction du lieu où il passe au zénith (retenu) ; ou à sa place dans le ciel */
 var KEEP=[];
-function keep(){var o=[],t=stage.querySelector('.tools');if(hl.offsetWidth)o.push([foot.offsetLeft-6,foot.offsetTop+hl.offsetTop-12,foot.offsetLeft+hl.offsetWidth+14,stage.clientHeight]);if(t&&t.offsetWidth)o.push([t.offsetLeft-12,t.offsetTop-12,stage.clientWidth,stage.clientHeight]);KEEP=o}
+function keep(){var o=[],t=stage.querySelector('.tools');if(hl.offsetWidth)o.push([foot.offsetLeft-6,foot.offsetTop+hl.offsetTop-12,foot.offsetLeft+hl.offsetWidth+14,stage.clientHeight]);if(t&&t.offsetWidth)o.push([t.offsetLeft-12,t.offsetTop-12,stage.clientWidth,stage.clientHeight]);var zb=window.V21BG==='3'&&stage.querySelector('#mp-czb');if(zb&&zb.offsetWidth){var zr=zb.getBoundingClientRect(),sr=stage.getBoundingClientRect(),zz=stage.offsetWidth?sr.width/stage.offsetWidth:1;o.push([(zr.left-sr.left)/zz-8,(zr.top-sr.top)/zz-10,(zr.right-sr.left)/zz+8,stage.clientHeight])}KEEP=o}
 /* un astre ne se pose ni sur la ligne de l'heure ni sur les boutons : il remonte le long de sa direction */
 function clear(g,ux,uy,rho,r){for(var n=0;n<KEEP.length;n++){var k=KEEP[n],x=g.cx+ux*rho,y=g.cy+uy*rho;if(x+r>k[0]&&x-r<k[2]&&y+r>k[1]&&uy>.05)rho=Math.max(g.R+12,Math.min(rho,(k[1]-r-g.cy)/uy))}return rho}
 function lim(g,ux,uy,rho,pad){if(uy<-.01)rho=Math.min(rho,(g.cy+g.ey-pad)/-uy);if(uy>.01)rho=Math.min(rho,(g.H+g.ey-g.cy-pad)/uy);if(ux>.01)rho=Math.min(rho,(g.W+g.ex-g.cx-pad)/ux);if(ux<-.01)rho=Math.min(rho,(g.cx+g.ex-pad)/-ux);return rho}
@@ -304,13 +304,14 @@ var KFR={Ari:'dans le Bélier',Tau:'dans le Taureau',Gem:'dans les Gémeaux',Cnc
 function inCons(q){return LG==='fr'&&KFR[q.k]||''}
 function subW(c,t){c.font='italic 400 12.5px "EB Garamond",serif';return c.measureText(t).width+2}
 function names(c,g,L,k){if(O.nm==='non')return;var D=DES[O.as]||DES.val,occ=ZR.concat(KEEP);L.forEach(function(q){var r=Math.min(D.R(q.i,k),14*k)+2;occ.push([q.x-r,q.y-r,q.x+r,q.y+r])});
- L.forEach(function(q){var t=bname(q),sub=O.nm==='cons'?inCons(q):'',w=capsW(c,t,7),w2=sub?subW(c,sub):0,W=Math.max(w,w2),hh=sub?23:9,r=D.R(q.i,k),vy=q.y>g.cy?1:-1,vx=q.x>g.cx?1:-1;
+ L.forEach(function(q){var t=bname(q),sub=window.V21BG==='3'&&window.innerWidth>=760&&q.i<2&&window.V21SK?(q.i?V21SK.moon:V21SK.sun):O.nm==='cons'?inCons(q):'',w=capsW(c,t,7),w2=sub?subW(c,sub):0,W=Math.max(w,w2),hh=sub?23:9,r=D.R(q.i,k),vy=q.y>g.cy?1:-1,vx=q.x>g.cx?1:-1;
   var dv=r+11+(hh-9)/2,dh=r+9,dd=r*.72+6,de=r*.72+5+hh/2,cand=[[q.x,q.y+vy*dv,'center'],[q.x+vx*dh,q.y,vx>0?'left':'right'],[q.x,q.y-vy*dv,'center'],[q.x-vx*dh,q.y,vx>0?'right':'left'],[q.x+vx*dd,q.y+vy*de,vx>0?'left':'right'],[q.x+vx*dd,q.y-vy*de,vx>0?'left':'right'],[q.x-vx*dd,q.y+vy*de,vx>0?'right':'left'],[q.x-vx*dd,q.y-vy*de,vx>0?'right':'left']];
+  if(sub&&window.V21BG==='3'){[0,7,14,22,31,42].forEach(function(e){[vy,-vy].forEach(function(s2){[q.x,Math.max(W/2+6,Math.min(g.W-W/2-6,q.x)),q.x+vx*W*.35].forEach(function(x2){cand.push([x2,q.y+s2*(dv+e),'center'])})})})}
   for(var i=0;i<cand.length;i++){var p=cand[i],x0=p[2]==='center'?p[0]-W/2:p[2]==='left'?p[0]:p[0]-W,x1=x0+W,y0=p[1]-hh/2,y1=p[1]+hh/2;if(x0<5||x1>g.W-5||y0<5||y1>g.H-5)continue;
    var mx=Math.max(x0,Math.min(g.cx,x1)),my=Math.max(y0,Math.min(g.cy,y1));if(Math.hypot(mx-g.cx,my-g.cy)<g.R+3)continue;var ok=true;
    for(var j=0;j<occ.length;j++){var o=occ[j];if(o._q===q)continue;if(x0<o[2]&&x1>o[0]&&y0<o[3]&&y1>o[1]){var own=Math.abs((o[0]+o[2])/2-q.x)<.01&&Math.abs((o[1]+o[3])/2-q.y)<.01;if(!own){ok=false;break}}}
    if(!ok)continue;var al=q.i<2?.74:.7*Math.max(.7,q.a);caps(c,t,p[0],sub?p[1]-6.5:p[1],p[2],7,al);
-   if(sub){c.font='italic 400 12.5px "EB Garamond",serif';c.textAlign=p[2];c.textBaseline='middle';c.fillStyle='rgba(86,76,66,'+Math.max(.75,q.a).toFixed(2)+')';c.fillText(sub,p[0],p[1]+6)}
+   if(sub){c.font='italic 400 12.5px "EB Garamond",serif';c.textAlign=p[2];c.textBaseline='middle';c.fillStyle='rgba(86,76,66,'+Math.max(.75,q.a).toFixed(2)+')';if(window.V21BG){c.save();c.strokeStyle='rgba(245,240,230,.92)';c.lineWidth=5;c.lineJoin='round';c.strokeText(sub,p[0],p[1]+6);c.restore()}c.fillText(sub,p[0],p[1]+6)}
    occ.push([x0-2,y0-1,x1+2,y1+1]);break}})}
 var PAP={ray:[10,11.5,1],sig:[0,0,0],pt:[0,0,0],halo:[6.6,9.6,0],ins:[10.5,10,1],apl:[12.5,11.5,1],perle:[8.6,8,1],fil:[7.6,8.2,1],vrai:[8.8,10.4,1],arm:[0,0,0]};
 function lights(c,g,L){var k=g.sm?.82:1,D=DES[O.as]||DES.val,nw=O.as!=='val',pp=PAP[O.as];NOW=L;if(D.pre)D.pre(c,g,L,k);
