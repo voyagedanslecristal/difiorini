@@ -177,7 +177,7 @@
   var mtc = q1('meta[name="theme-color"]', document), tcj = mtc ? mtc.content : '';
   var ciel = document.createElement('div'); ciel.className = 'lc-ciel'; ciel.setAttribute('aria-hidden', 'true'); body.insertBefore(ciel, body.firstChild);
   function peindre() {
-    if (!cur || !(cur.e in SOIRS) || ciel.dataset.e === cur.e) return; var e = cur.e, u = D + 'so-' + e + (matchMedia('(max-width:760px)').matches ? '-m' : '') + '.webp?v=2950', i = new Image(); ciel.dataset.e = e; ciel.classList.remove('la'); ciel.style.backgroundImage = '';
+    if (!cur || !(cur.e in SOIRS) || ciel.dataset.e === cur.e) return; var e = cur.e, u = D + 'so-' + e + (matchMedia('(max-width:760px)').matches ? '-m' : '') + '.webp?v=2970', i = new Image(); ciel.dataset.e = e; ciel.classList.remove('la'); ciel.style.backgroundImage = '';
     ciel._i = i; i.onload = function () { if (ciel.dataset.e !== e) return; ciel.style.backgroundImage = 'url(' + u + ')'; ciel.classList.add('la'); }; i.src = u;
   }
   function creditSoir(ar, e, l) {
