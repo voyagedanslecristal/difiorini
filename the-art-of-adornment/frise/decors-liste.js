@@ -57,9 +57,9 @@
     // New York vers 1922 : trois gratte-ciel dessinés par Hugh Ferriss (1889-1962), entiers. À gauche, les masses à gradins (troisième étude pour la loi de zonage de 1916, Cooper Hewitt 1969-137-3) ;
     // à droite, la tour de la Convocation à Madison Square (1921, Cooper Hewitt 1964-5-13) devant la quatrième étude (1969-137-4). Smithsonian, domaine public (CC0).
     // hs : la toile se règle sur la hauteur du ciel ; mo : ses deux moitiés tiennent chacune à leur bord de l'écran, le milieu reste libre
-    '7c': { fond: { f: 'f-newyork', a: 2, vh: .9297, hs: 1, mo: 1, w: 1, cx: 0, fl: 0, ft: 0, fb: .12, v: .03, vb: .3, ciel: [222, 222, 212], brume: [236, 232, 221], sol: [[224, 216, 200], [202, 190, 168]] } },
+    '7c': { fond: { f: 'f-newyork', a: 2, vh: .9297, hs: 1, mo: 1, pa: [[.035, .305, .9521], [.541, .975, .9521]], w: 1, cx: 0, fl: 0, ft: 0, fb: .12, v: .03, vb: .3, ciel: [222, 222, 212], brume: [236, 232, 221], sol: [[224, 216, 200], [202, 190, 168]] } },
     // la même ville, et l'on passe au pied de la tour de la Convocation : sa place, ses arbres nus, la foule
-    '7f': { fond: { f: 'f-newyork2', a: 2, vh: .9297, hs: 1, mo: 1, w: 1, cx: 0, fl: 0, ft: 0, fb: .12, v: .03, vb: .3, ciel: [222, 222, 212], brume: [236, 232, 221], sol: [[224, 216, 200], [202, 190, 168]] },
+    '7f': { fond: { f: 'f-newyork2', a: 2, vh: .9297, hs: 1, mo: 1, pa: [[.035, .305, .9521], [.688, .957, .9385]], w: 1, cx: 0, fl: 0, ft: 0, fb: .12, v: .03, vb: .3, ciel: [222, 222, 212], brume: [236, 232, 221], sol: [[224, 216, 200], [202, 190, 168]] },
       n: 'New York', pl: [p('convocation', 1, .3, .92, { an: 0, e: .004, u: .5 })] },
     // le paquebot et la ville : la frise entière de Griffith Baily Coale (étude de décor mural « Shipping », 1929, Smithsonian American Art Museum 1964.21.5), ses deux colonnes sur les côtés
     '7d': { fond: { f: 'f-s1964-21-5', a: 2.9848, vh: .9124, w: 1.12, cx: 0, fl: 0, ft: .14, fb: .04, v: .08, vb: .4, ciel: [207, 202, 179], brume: [234, 229, 212], sol: [[226, 218, 198], [202, 190, 164]] , p: { w: .62, fb: .02 } } },
@@ -77,17 +77,21 @@
     '8b': { fond: { f: 'f-cap', a: 1.3653, vh: .9534, w: .39, cx: .26, bd: 1, fl: 0, ft: 0, fb: .018, v: .04, vb: .3, ciel: [224, 224, 216], brume: [236, 232, 221], sol: [[218, 210, 194], [198, 186, 164]] , p: { w: .155, fb: .006 } } }
     ,
     // le temps présent. Mars, septembre 2015 : les buttes du mont Sharp vues par le rover Curiosity (image NASA/JPL-Caltech/MSSS PIA19912), le ciel retiré le long de la crête
-    '9c': { fond: { f: 'f-mars', a: 2.5751, vh: .8537, w: 1, cx: 0, fl: 0, ft: 0, fb: .07, v: .1, vb: .45, ciel: [226, 224, 216], brume: [236, 231, 219], sol: [[208, 192, 172], [192, 174, 152]] , p: { w: .5, fb: .03 } } }
+    '9c': { fond: { f: 'f-mars', nuit: 1, a: 2.5751, vh: .8537, w: 1, cx: 0, fl: 0, ft: 0, fb: .07, v: .1, vb: .45, ciel: [226, 224, 216], brume: [236, 231, 219], sol: [[208, 192, 172], [192, 174, 152]] , p: { w: .5, fb: .03 } } }
     ,
     // le Louvre, la cour Napoléon (Édouard Baldus, « Ensemble du nouveau Louvre », années 1850-1860, Metropolitan Museum 262474) : les ailes sur les côtés, le pavillon du fond dans l'axe
-    '9b': { fond: { f: 'f-louvre', a: 1.8192, vh: .78, w: 1, cx: 0, fl: 0, ft: 0, fb: .08, v: .06, vb: .4, ciel: [226, 224, 216], brume: [236, 232, 221], sol: [[226, 216, 198], [204, 189, 164]] , p: { w: .5, fb: .065 } } }
+    // les « falaises cosmiques » de la nébuleuse de la Carène, le bord d'une région où naissent des étoiles, vues le 12 juillet 2022 par le télescope Webb
+    // (image NASA, ESA, CSA, STScI ; NASA Image and Video Library, carina_nebula, droits : « Public »). La seule scène de nuit de la frise : nuit passe les textes à l'encre claire
+    '9d': { fond: { f: 'f-etoiles', a: 1.7268, vh: .62, w: 1.02, cx: 0, fl: 0, ft: .02, fb: .07, v: 0, vb: .3, nuit: 1, ciel: [30, 38, 60], brume: [222, 198, 166], sol: [[212, 186, 154], [176, 146, 114]] } }
+    ,
+    '9b': { fond: { f: 'f-louvre', a: 1.8192, vh: .78, w: 1, cx: 0, fl: 0, ft: 0, fb: .08, v: .34, vb: .45, ciel: [226, 224, 216], brume: [236, 232, 221], sol: [[226, 216, 198], [204, 189, 164]] , p: { w: .5, fb: .065 } } }
     ,
     // une salle de gemmes et de joyaux (Jules-Ferdinand Jacquemart, eau-forte, vers 1860, Metropolitan Museum 828525) : le trait seul, les murs sur les côtés, les fenêtres à gauche.
     // Le musée l'intitule « Room in the Louvre Containing Gems and Jewels » ; le lieu reste à confirmer (le décor ressemble au salon Louis XV du Cabinet des médailles)
     '9a': { fond: { f: 'f-gemmes', a: 1.6719, vh: .6378, w: 1, cx: 0, fl: 0, ft: 0, fb: .12, v: .02, vb: .2, ciel: [228, 226, 218], brume: [236, 232, 221], sol: [[226, 218, 202], [206, 194, 172]] , p: { w: .55 } } }
     ,
     // la colonne Vendôme (Édouard Baldus, années 1860, Metropolitan Museum 268864), seule, détourée, à droite de l'axe, le pied dans la brume
-    '8d': { fond: { f: 'f-vendome', a: .2403, vh: .9771, w: .068, cx: .27, fl: 0, ft: 0, fb: .05, v: .05, vb: .5, ciel: [226, 224, 216], brume: [236, 232, 221], sol: [[226, 216, 198], [204, 189, 164]] , p: { w: .027, cx: .3 } } }
+    '8d': { fond: { f: 'f-vendome', a: .2403, vh: .9771, pa: [[.108, .888, .9622]], w: .068, cx: .27, fl: 0, ft: 0, fb: .05, v: .05, vb: .5, ciel: [226, 224, 216], brume: [236, 232, 221], sol: [[226, 216, 198], [204, 189, 164]] , p: { w: .027, cx: .3 } } }
   };
   var fx = (/[?&]fx=([0-9a-z,]+)/.exec(location.search) || [])[1] || (/[?&]ad=1/.test(location.search) ? '7a' : '');
   if (fx) fx.split(',').forEach(function (k) {
