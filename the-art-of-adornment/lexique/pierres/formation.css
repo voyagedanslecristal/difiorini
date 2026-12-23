@@ -1,7 +1,8 @@
 /* Lexique des pierres : « Formation », la coupe animée (formation.js). Traits d'encre fins sur lin, la pierre dans sa couleur. */
 .fo{min-width:0}
 .fo-t{font:400 10px/1.3 var(--o);letter-spacing:.22em;text-transform:uppercase;color:var(--dk);margin:2px 0 12px}
-.fo-v{border:1px solid var(--h,rgba(38,34,30,.28));position:relative}
+.fo{--fo-pa:#F5EEE0}
+.fo-v{border:1px solid var(--h,rgba(38,34,30,.28));position:relative;background:var(--fo-pa)}
 .fo-v svg{display:block;width:100%;height:auto;overflow:hidden}
 .fo-v path{fill:none;stroke:var(--ink);stroke-width:.9;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .fo-v .sf{stroke-width:1.3}
@@ -12,14 +13,14 @@
 .fo-v .fl.pl{stroke-dasharray:6 10;stroke-width:.7}
 .fo-v .fl.va{stroke-dasharray:1 6}
 .fo-v .mg{fill:var(--ink);fill-opacity:.05;stroke:none}
-.fo-v .ca{fill:var(--pa,#EFE5D3);stroke-width:.9}
+.fo-v .ca{fill:var(--fo-pa);stroke-width:.9}
 .fo-v .vn{stroke:var(--fo-c);stroke-width:3.4}
 .fo-v .vn.v1{stroke-width:5.5}.fo-v .vn.v0{stroke-width:7}.fo-v .vn.v2{stroke-width:4.2}.fo-v .vn.v3{stroke-width:3}.fo-v .vn.v4{stroke-width:2.2}
 .fo-v .bo{fill:var(--fo-c);stroke:var(--ink);stroke-width:.8}
 .fo-v .ec{stroke:#fff;stroke-width:1.6;opacity:.8}
 .fo-v circle{fill:none;stroke:var(--ink);stroke-width:.8;vector-effect:non-scaling-stroke}
 .fo-v circle.pt{fill:var(--ink);stroke:none}
-.fo-v circle.bu{fill:var(--pa,#EFE5D3)}
+.fo-v circle.bu{fill:var(--fo-pa)}
 .fo-v circle.an{stroke-width:2.6}
 .fo-v circle.an.c1{stroke:var(--fo-c)}
 .fo-v circle.an.c2{stroke:color-mix(in srgb,var(--fo-c) 45%,#f4efe4)}
@@ -29,7 +30,8 @@
 .fo-v circle.po{fill:#fff;stroke:var(--ink);stroke-width:.6}
 .fo-v circle.so{stroke-width:.9}
 .fo-v .cr path{fill:var(--fo-c);stroke:var(--ink);stroke-width:.7}
-.fo-v .cr .ar{fill:none;stroke:#fff;stroke-width:.6;opacity:.55}
+.fo-v .cr .ar{fill:none;stroke:var(--ink);stroke-width:.4;opacity:.45}
+.fo-v .cr .lu{fill:#fff;fill-opacity:.42;stroke:none}
 .fo-v text{font:400 8px/1 var(--o);letter-spacing:.16em;text-transform:uppercase;fill:var(--dk)}
 .fo-ol{list-style:none;margin:14px 0 0;padding:0;counter-reset:none}
 .fo-ol li{border-top:1px solid var(--h,rgba(38,34,30,.16))}
@@ -45,3 +47,129 @@
 .fo-fin .fo-r{visibility:visible}
 .fo-r:hover{color:var(--ink);border-color:var(--red)}
 @media print{.fo-r{display:none}.fo-ol button{opacity:1;color:#000}}
+.fo-v path.bd{stroke:none}
+.fo-v path.pa{fill:var(--fo-pa);stroke:none}
+.fo-v circle.ha{stroke:none}
+.fo-v .cr .om{fill:#000;fill-opacity:.2;stroke:none}
+.fo-v text{paint-order:stroke;stroke:var(--fo-pa);stroke-width:3.5px;stroke-linejoin:round}
+
+/* 23 décembre : plus grande. La planche prend toute la largeur de la notice ; « Voir en grand » l'ouvre sur tout l'écran. */
+.sl-s.cb-fo{grid-template-columns:minmax(0,1fr)}
+.sl-s.cb-fo>h4{grid-row:auto;margin-bottom:8px}
+.fo-t{display:flex;align-items:baseline;gap:14px}
+.fo-n{display:none;font-weight:400}
+.fo-g{all:unset;cursor:pointer;margin-left:auto;color:var(--ink);border-bottom:1px solid var(--red);padding-bottom:2px;white-space:nowrap}
+.fo-g i{font-style:normal}.fo-g i+i,.fo-gd .fo-g i{display:none}.fo-gd .fo-g i+i{display:inline}
+html.fo-ou{overflow:hidden}
+.fo.fo-gd{position:fixed;inset:0;z-index:2147483000;background:#EFE5D3;box-sizing:border-box;padding:26px 44px 30px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;justify-items:center;gap:0;overflow:auto;
+  --o:Outfit,sans-serif;--g:'EB Garamond',serif;--cd:'Libre Caslon Display',serif}
+.fo-gd .fo-t{width:100%;margin:0 0 18px;font-size:10.5px}
+.fo-gd .fo-n{display:inline;font:400 30px/1 var(--cd,var(--g));letter-spacing:0;text-transform:none;color:var(--ink)}
+.fo-gd .fo-v{align-self:center;width:min(100%,calc((100vh - 270px)*1.8667))}
+.fo-gd .fo-ol{width:100%;max-width:1320px;margin-top:22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 34px}
+.fo-gd .fo-ol li,.fo-gd .fo-ol li:last-child{border:0;border-top:1px solid var(--h,rgba(38,34,30,.22))}
+.fo-gd .fo-ol li.on{border-top-color:var(--red)}
+.fo-gd .fo-ol button{grid-template-columns:1fr;gap:6px;align-content:start;padding:12px 0 0;font-size:17.5px;line-height:1.4}
+.fo-gd .fo-ol button span{font-size:22px}
+.fo-gd .fo-r{justify-self:start;position:absolute;left:44px;bottom:12px}
+@media (max-width:760px){
+  .fo.fo-gd{padding:16px 18px 24px;grid-template-rows:auto auto auto;align-content:start}
+  .fo-gd .fo-t{flex-wrap:wrap;gap:6px 12px}.fo-gd .fo-n{font-size:24px;flex-basis:100%}
+  .fo-gd .fo-v{width:100%}
+  .fo-gd .fo-ol{grid-template-columns:1fr;margin-top:14px}
+  .fo-gd .fo-ol button{grid-template-columns:26px 1fr;padding:9px 0 10px;font-size:16.5px}.fo-gd .fo-ol button span{font-size:15px}
+  .fo-gd .fo-r{position:static;margin-top:12px}
+}
+@media print{.fo-g{display:none}}
+
+/* 23 décembre : la planche technique. Instruments (profondeur, température, pression, temps), chemin profondeur–température, composition. */
+.fo-v{overflow:hidden;cursor:zoom-in}.fo-gd .fo-v{cursor:default}
+.fo-v text{font-size:7px;stroke-width:2.6px}
+.fo-m{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;border-bottom:1px solid var(--h,rgba(38,34,30,.22))}
+.fo-m div{padding:12px 12px 11px 0;margin:0}.fo-m div+div{padding-left:14px;border-left:1px solid var(--h,rgba(38,34,30,.16))}
+.fo-m dt{font:400 8.5px/1.2 var(--o);letter-spacing:.2em;text-transform:uppercase;color:var(--dk);margin:0 0 7px}
+.fo-m dd{margin:0;font:400 23px/1.05 var(--cd,var(--g));color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.fo-m .fo-du dd{font:italic 400 15.5px/1.2 var(--g);white-space:normal}
+.fo-vi .fo-m div:nth-child(3){display:none}.fo-vi .fo-m{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fo-pt,.fo-f,.fo-no{display:none;margin:0}
+.fo-pt svg{display:block;width:100%;height:auto}
+.fo-pt path{fill:none;stroke:var(--ink);stroke-width:.8;vector-effect:non-scaling-stroke}
+.fo-pt .gr{stroke-width:.5;opacity:.22}.fo-pt .li{stroke-dasharray:3 3;opacity:.6}
+.fo-pt .ch{stroke:var(--red);stroke-width:1.3}
+.fo-pt text{font:400 7px/1 var(--o);letter-spacing:.1em;text-transform:uppercase;fill:var(--dk)}
+.fo-pt circle.et{fill:var(--ink)}.fo-pt circle.pc{fill:var(--fo-c);stroke:var(--ink);stroke-width:.8;vector-effect:non-scaling-stroke}
+.fo-pt figcaption,.fo-f span,.fo-no{font:400 8.5px/1.4 var(--o);letter-spacing:.2em;text-transform:uppercase;color:var(--dk)}
+.fo-f b{display:block;margin-top:6px;font:400 19px/1.25 var(--g);color:var(--ink);letter-spacing:.01em}
+/* en grand : la coupe à gauche, les instruments à droite, les quatre temps dessous */
+@media (min-width:761px){
+  .fo.fo-gd{grid-template-columns:minmax(0,1fr) 330px;grid-template-rows:auto minmax(0,1fr) auto;gap:0 40px;justify-items:stretch}
+  .fo-gd .fo-t{grid-column:1/3}
+  .fo-gd .fo-v{grid-column:1;grid-row:2;width:min(100%,calc((100vh - 280px)*1.8667));justify-self:center}
+  .fo-gd .fo-p{grid-column:2;grid-row:2;align-self:center;display:grid;gap:22px}
+  .fo-gd .fo-m{grid-template-columns:1fr 1fr;border-top:1px solid var(--ink);border-bottom:1px solid var(--h,rgba(38,34,30,.22))}
+  .fo-gd .fo-m div{padding:14px 0 13px;border:0}.fo-gd .fo-m div+div{padding-left:0}.fo-gd .fo-m div:nth-child(even){padding-left:18px;border-left:1px solid var(--h,rgba(38,34,30,.16))}
+  .fo-gd .fo-m div:nth-child(n+3){border-top:1px solid var(--h,rgba(38,34,30,.16))}
+  .fo-gd .fo-m dd{font-size:34px}.fo-gd .fo-m .fo-du dd{font-size:17px}
+  .fo-gd.fo-vi .fo-m{grid-template-columns:1fr 1fr}.fo-gd.fo-vi .fo-m .fo-du{grid-column:1/3;padding-left:0;border-left:0}
+  .fo-gd .fo-pt,.fo-gd .fo-f,.fo-gd .fo-no{display:block}
+  .fo-gd.fo-vi .fo-pt{display:none}
+  .fo-gd .fo-pt figcaption{margin-top:8px}
+  .fo-gd .fo-ol{grid-column:1/3;justify-self:center}
+}
+@media (max-width:760px){
+  .fo-m{grid-template-columns:1fr 1fr}.fo-m div:nth-child(3){padding-left:0;border-left:0}.fo-m div:nth-child(n+3){border-top:1px solid var(--h,rgba(38,34,30,.16))}
+  .fo-m dd{font-size:21px}
+  .fo-gd .fo-f,.fo-gd .fo-pt{display:block;margin-top:14px}.fo-gd.fo-vi .fo-pt{display:none}
+}
+
+/* l'aquarelle : lavis de couleur sous la gravure, grain du pigment, pierre brute en volume */
+.fo{--fo-pa:#FBF7EC}
+.fo-v path.lv{fill-opacity:.62;stroke-opacity:.7;stroke-width:1.2}
+.fo-v rect.gn{mix-blend-mode:multiply;pointer-events:none}
+.fo-v path{stroke-width:.75}.fo-v .sf{stroke-width:1.05}.fo-v .ti{stroke-width:.5;opacity:.38}
+.fo-v .cr.c3 ellipse{fill:#26221E;fill-opacity:.16;filter:blur(1.2px)}
+.fo-v .cr.c3 image{filter:drop-shadow(0 .6px .8px rgba(38,34,30,.28))}
+.fo-v text{font:italic 400 9px/1 var(--g);letter-spacing:.02em;text-transform:none;fill:var(--ink);fill-opacity:.72}
+.fo-v{box-shadow:0 0 0 5px var(--fo-pa),0 0 0 6px rgba(38,34,30,.16);margin:6px}
+
+/* la figure de géologie : teintes naturelles, légende des roches, cadre gradué, grossissement */
+.fo-v path.lv{fill-opacity:.82;stroke-opacity:.9;stroke-width:.8}
+.fo-v rect.gn{opacity:.55}
+.fo-v::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(38,34,30,.55) 0 1px,transparent 1px 10%) top/100% 5px no-repeat,repeating-linear-gradient(0deg,rgba(38,34,30,.55) 0 1px,transparent 1px 12.5%) left/5px 100% no-repeat}
+.fo-z{position:absolute;right:8px;bottom:7px;z-index:1;font:400 8.5px/1 var(--o);letter-spacing:.14em;color:var(--ink);background:var(--fo-pa);padding:4px 6px 3px;border:1px solid rgba(38,34,30,.3);font-variant-numeric:tabular-nums}
+.fo-lg{margin:12px 0 0}.fo-lg>span{display:none;font:400 8.5px/1.4 var(--o);letter-spacing:.2em;text-transform:uppercase;color:var(--dk)}
+.fo-lg ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:7px 20px}
+.fo-lg li{display:flex;align-items:center;gap:8px;font:400 14px/1.2 var(--g);color:var(--ink)}
+.fo-lg svg{width:26px;height:14px;flex:none}
+.fo-lg li i{width:12px;height:12px;margin:0 7px;border-radius:50%;background:var(--fo-c);border:1px solid var(--ink);flex:none}
+@media (min-width:761px){
+  .fo-gd .fo-lg{margin:0}.fo-gd .fo-lg>span{display:block;margin-bottom:9px}
+  .fo-gd .fo-lg ul{display:grid;gap:6px}
+  .fo-gd .fo-p{gap:18px}
+}
+
+/* cristaux dessinés à l'encre, comme la coupe : faces en aplats de la teinte de la pierre, ombre hachurée */
+.fo-v .cr.cd path{stroke:var(--ink);stroke-width:.7;stroke-linejoin:round}
+.fo-v .cr.cd .f0{fill:color-mix(in srgb,var(--fo-c) 50%,#fff)}
+.fo-v .cr.cd .f1{fill:color-mix(in srgb,var(--fo-c) 78%,#fff)}
+.fo-v .cr.cd .f2{fill:color-mix(in srgb,var(--fo-c) 90%,#26221E)}
+.fo-v .cr.cd .f3{fill:color-mix(in srgb,var(--fo-c) 70%,#26221E)}
+.fo-v .cr.cd .fh{stroke:none}.fo-v .cr.cd .fs{fill:none;stroke-width:.4;opacity:.6}
+/* repères suivis par la caméra : noms fléchés, horizons de profondeur */
+.fo-nt,.fo-ax{position:absolute;z-index:1;pointer-events:none;white-space:nowrap;font:400 8.5px/1 var(--o);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);opacity:0;transition:opacity .35s}
+.fo-nt{transform:translateY(-50%);margin-left:-2.5px;padding:4px 6px 3px 34px}
+.fo-nt::before{content:"";position:absolute;left:0;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:var(--ink)}
+.fo-nt::after{content:"";position:absolute;left:5px;top:50%;width:24px;border-top:1px solid var(--ink)}
+.fo-nt{background:linear-gradient(90deg,transparent 31px,color-mix(in srgb,var(--fo-pa) 88%,transparent) 31px)}
+.fo-nt.g{transform:translate(-100%,-50%);margin-left:2.5px;padding:4px 34px 3px 6px;background:linear-gradient(270deg,transparent 31px,color-mix(in srgb,var(--fo-pa) 88%,transparent) 31px)}
+.fo-nt.g::before{left:auto;right:0}.fo-nt.g::after{left:auto;right:5px}
+.fo-ax{left:0!important;transform:translateY(-50%);padding:3px 5px 2px 16px;background:linear-gradient(90deg,transparent 13px,color-mix(in srgb,var(--fo-pa) 88%,transparent) 13px);font-variant-numeric:tabular-nums}
+.fo-ax::before{content:"";position:absolute;left:0;top:50%;width:11px;border-top:1px solid var(--ink)}
+.fo-gd .fo-nt,.fo-gd .fo-ax{font-size:10px}
+@media (max-width:760px){.fo:not(.fo-gd) .fo-nt{display:none}.fo-nt,.fo-ax{font-size:7.5px}}
+@media (min-width:761px) and (max-height:980px){
+  .fo-gd .fo-pt figcaption{display:none}.fo-gd .fo-p{gap:12px}
+  .fo-gd .fo-lg ul{grid-template-columns:1fr 1fr;gap:5px 12px}.fo-gd .fo-lg li{font-size:12.5px;gap:6px}.fo-gd .fo-lg li:last-child{grid-column:1/3}
+  .fo-gd .fo-m div{padding:10px 0 9px}.fo-gd .fo-m dd{font-size:28px}.fo-gd .fo-f b{font-size:17px;margin-top:3px}
+}
+.fo-v svg text{display:none}
