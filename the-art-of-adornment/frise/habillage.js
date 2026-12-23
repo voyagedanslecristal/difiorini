@@ -28,8 +28,8 @@
   de.classList.add('hb', 'hb' + HB); if (DH) de.classList.add('dh', 'vr' + VR); if (NX) de.classList.add('nx');
   var OR = '#9C7C46', ORV = '#7C5E2C', ENC = '#2A241E', GAR = '"EB Garamond",serif', COR = '"Cormorant Garamond",serif', OUT = 'Outfit,sans-serif', CAS = '"Libre Caslon Display","Noto Serif SC",serif';
   var CJK = '"Noto Serif SC","Songti SC","STSong","Source Han Serif SC","SimSun",serif';   // le titre en chinois : un caractère à empattements, comme ailleurs dans la revue
-  /* la part de la hauteur des lettres du grand titre qui passe derrière la vitre ; ?vt=2 essaie une vitre plus haute, qui en couvre presque les deux tiers */
-  var VQ = /[?&]vt=2/.test(location.search) ? .62 : .33;
+  /* la part de la hauteur des lettres du grand titre qui passe derrière la vitre (choisie par Laura-Rachel le 23 décembre) */
+  var VQ = .33;
   var css = document.createElement('style');
   css.textContent =
     /* les infos des coins : plus grandes, plus encrées (le halo de lin de decors.js reste) */
