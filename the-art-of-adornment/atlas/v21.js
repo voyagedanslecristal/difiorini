@@ -240,7 +240,8 @@
         '#mp-czb{left:54%!important;right:auto!important;bottom:6px!important;translate:-50% 0;height:40px;padding:0 58px;gap:10px;border:1px solid rgba(168,132,63,.5);background:rgba(246,243,236,.55);box-shadow:none;border-radius:20px;font:italic 400 18px/1 "EB Garamond","Noto Serif SC",serif;letter-spacing:0;text-transform:none;white-space:nowrap}#mp-czb .i{color:#A8843F}#mp-czb:hover{color:#A12C1C;background:rgba(246,243,236,.95)}' +
         '#stage .tools{left:54%!important;right:auto!important;bottom:6px!important;height:40px;width:var(--bw,250px);translate:-50% 0;justify-content:space-between;z-index:7;pointer-events:none!important;padding:0 8px;box-sizing:border-box}#stage .tools button{pointer-events:auto}#atlas[data-cz] .tools button{pointer-events:none}#atlas[data-cz] #mp-czb{padding:0 26px;background:rgba(246,243,236,.92)}' :
         '#atlas:not([data-cz]) #mp-czb{opacity:0!important;visibility:hidden!important;pointer-events:none}#mp-czb{bottom:' + (B === '1' ? 62 : 72) + 'px!important;box-shadow:none;border-color:rgba(168,132,63,.5);background:rgba(246,243,236,.92)!important;font:italic 400 17.5px/1 "EB Garamond","Noto Serif SC",serif;letter-spacing:0;text-transform:none}') + '}' +
-      '@media (max-width:759px){.v21v{display:none!important}#stage .tools{top:auto!important;bottom:0!important;right:-10px!important;flex-direction:row}#atlas #stage .tools #zo{order:-1}#stage .tools button{width:44px;height:44px}' +
+      /* 23 décembre (Laura-Rachel) : « dans l'application, Voir Paris de près doit aussi être vers la carte gravée » : sur téléphone le lien reste sous le globe et se répète sous la carte gravée, elle-même cliquable */
+      '@media (max-width:759px){' + (B === '1' ? '#nc .v21v{margin:10px auto 6px!important}' : '.v21v{display:none!important}') + '#stage .tools{top:auto!important;bottom:0!important;right:-10px!important;flex-direction:row}#atlas #stage .tools #zo{order:-1}#stage .tools button{width:44px;height:44px}' +
         '#mp-czb{left:0!important;bottom:0!important;height:44px!important;padding:0!important;border:0;background:none!important;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;font:italic 400 19px/1 "EB Garamond","Noto Serif SC",serif;letter-spacing:0;text-transform:none}#mp-czb .i{color:#A8843F}#mp-czb .t{border-bottom:1px solid rgba(168,132,63,.6);padding-bottom:3px}' +
         (B === '1' ? '#stage .hlw{border:0!important;padding:0!important;bottom:48px!important}.hl.alm{border-bottom:1px solid rgba(168,132,63,.45);height:50px}.v21l{font-size:15.5px;gap:10px;justify-content:space-between;width:100%}.v21l>span{gap:7px}.v21l .mo{display:none}.v21l svg{width:17px;height:17px}' : '') +
         (B === '2' ? '#stage .hlw{border:0!important;padding:0!important;bottom:62px!important}.hl.alm{padding:0}.v21p{font-size:17.5px}.v21p>span{white-space:normal}' : '') +
@@ -308,7 +309,7 @@
       if (v.hidden !== off) v.hidden = off;
       if (V.vp && B === '1') { if (!pres) approche(v, z, lg); }
       else if (!pres && ic && v.dataset.t !== tx) { v.dataset.t = tx; v.innerHTML = ic.outerHTML + '<span></span>'; v.lastChild.textContent = tx; v.setAttribute('aria-label', z.textContent.trim()); }
-      if (B === '1' && !ai.__v21) { ai.__v21 = 1; ai.addEventListener('click', function () { if (!TEL() && !v.hidden) v.click(); }); }
+      if (B === '1' && !ai.__v21) { ai.__v21 = 1; ai.addEventListener('click', function () { if (!v.hidden) v.click(); }); }
     }, 200);
   })();
 })();
