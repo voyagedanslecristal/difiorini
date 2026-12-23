@@ -4,12 +4,12 @@
 (function () {
   'use strict';
   var B = window.TAOA; if (!B || !B.host || !window.MutationObserver || !window.postMessage) return;
-  var host = B.host, DIR = (window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment') + '/', Q = '?v=1356';
+  var host = B.host, DIR = (window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment') + '/', Q = '?v=1357';
   var SK = { en: 'Skip The Thread of Ages', fr: 'Passer Le Fil des âges', it: 'Salta Il filo dei secoli', zh: '跳过岁月之线' };
-  var UI = { en: ['The Thread of Ages', 'Stars: XHIP compilation (extended Hipparcos). Works: The Metropolitan Museum of Art, public domain.'],
-    fr: ['Le Fil des âges', 'Étoiles : compilation XHIP (Hipparcos étendu). Œuvres : The Metropolitan Museum of Art, domaine public.'],
-    it: ['Il filo dei secoli', 'Stelle: compilazione XHIP (Hipparcos esteso). Opere: The Metropolitan Museum of Art, pubblico dominio.'],
-    zh: ['岁月之线', '星表：XHIP（扩展依巴谷星表）。作品：大都会艺术博物馆，公有领域。'] };
+  var UI = { en: ['The Thread of Ages', 'Works: The Metropolitan Museum of Art, public domain.'],
+    fr: ['Le Fil des âges', 'Œuvres : The Metropolitan Museum of Art, domaine public.'],
+    it: ['Il filo dei secoli', 'Opere: The Metropolitan Museum of Art, pubblico dominio.'],
+    zh: ['岁月之线', '作品：大都会艺术博物馆，公有领域。'] };
   var box, sp, fr, sl, cr, sk, lang = '', H = 0, S = 0, Z = true, ready = false, raf = 0, lastY = -1;
   function L() { var l = B.lang ? B.lang() : 'en'; return UI[l] ? l : 'en'; }
   function el(t, c) { var e = document.createElement(t); if (c) e.className = c; return e; }
@@ -113,7 +113,9 @@
       var s = el('style'); s.id = 'tf-css';
       s.textContent = '.tf{position:relative;margin:0 0 34px;max-width:none}.tf>.pv-sec,.tf-cr{margin-left:var(--tfx,0)!important;margin-right:var(--tfx,0)!important}.tf-sp{position:relative}.tf-fr{position:sticky;display:block;width:100%;border:0;background:transparent}' +
         '.tf-sk{display:block;margin:10px var(--tfx,24px) 0 auto;background:none;border:0;border-bottom:1px solid currentColor;padding:6px 0 3px;font:500 10.5px/1 Outfit,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#26221E;cursor:pointer}.tf-sk:hover{color:#A12C1C}' +
-        '.tf-cr{margin-top:14px;margin-bottom:0;font:italic 13px/1.4 "EB Garamond",serif;color:#7A6F64}@media (max-width:560px){.tf{margin-bottom:26px}}';
+        '.tf-cr{margin-top:14px;margin-bottom:0;font:italic 13px/1.4 "EB Garamond",serif;color:#7A6F64}@media (max-width:560px){.tf{margin-bottom:26px}}' +
+        /* le socle : la feuille de la rubrique suivante, qui monte sur la fin de chaque partie, se pose sous la ligne des boutons et le crédit, au lieu de les couper */
+        '.tf.tf-so{padding-bottom:72px}.tf.tf-so>.tf-cr{margin-left:auto!important;margin-right:auto!important;text-align:center}@media (max-width:760px){.tf.tf-so{padding-bottom:0}}';
       document.head.appendChild(s);
     }
     box = el('div', 'tf'); var hd = el('div', 'pv-sec pv-cap'); sl = el('span', 'pv-sl'); hd.appendChild(sl); box.appendChild(hd); if (HB) hd.style.display = 'none';
@@ -133,7 +135,7 @@
     sk.addEventListener('click', function () { var n = box.nextElementSibling; if (n) window.scrollTo({ top: Math.round(scrollY + n.getBoundingClientRect().top - navH()), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); });
     var go = function () { if (!fr.src) fr.src = DIR + 'frise/' + Q + (FR ? '&fr=' + FR : '') + (!HB && /[?&]tfr=3/.test(location.search) ? '&ti=3&l=' + L() : '') + (HB ? '&hb=' + HB + '&l=' + L() + (+HB >= 4 ? HBX : '') : ''); };
     if (FR === '3' || FR === '5') fr.style.position = 'relative';
-    if (FR === '5') { sk.style.display = 'none'; box.style.marginBottom = '0'; }
+    if (FR === '5') { sk.style.display = 'none'; if (+HB >= 4) box.classList.add('tf-so'); else box.style.marginBottom = '0'; }
     /* le bas de la frise se fond dans la page, sans bord : la suite se devine dessous. Avec le socle, le bas du cadre est déjà le papier de la page :
        ce fondu n'a plus lieu d'être, il coupait le bas des deux boutons et isolait le cadre, où le verre ne trouvait plus rien à flouter */
     if (FR === '5' && !(+HB >= 4)) { var mk = 'linear-gradient(180deg,#000 calc(100% - 14px),transparent)'; fr.style.webkitMaskImage = mk; fr.style.maskImage = mk; }
