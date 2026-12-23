@@ -48,14 +48,14 @@ h2{margin-top:1.7cqw;font:400 max(34px,4.4cqw)/1.06 'Libre Caslon Display','EB G
 <main>
   <div class="f">
     <h1 class="n" lang="el-Latn"><span>Agora</span></h1>
-    <div class="p" style="--lo:60.8;--re:17;--dx:-2.75;--co:54.5;--lt:106;--rt:15;--dt:-4.6">
-      <div class="o"><img src="philosophe.webp?v=3260" width="1523" height="1021" alt="Femmes drapées et philosophe, terres cuites grecques, IVe-IIe siècle av. J.-C., et bronze romain, Ier siècle av. J.-C."></div>
+    <div class="p" style="--lo:61;--re:17;--dx:-2.7;--co:54.5;--lt:108;--rt:15;--dt:-4.5">
+      <div class="o"><img src="assemblee.webp?v=3270" width="1562" height="1030" alt="Femmes drapées, terres cuites grecques, IVe-IIe siècle av. J.-C."></div>
       <div class="x">
         <p class="nom" data-t="n">En grec ancien, un seul mot pour l’assemblée, la parole publique et le marché.</p>
         <h2 data-t="k">Entretiens filmés</h2>
         <p class="s" data-t="s">Les acteurs et les penseurs du marché du luxe prennent la parole, devant la caméra.</p>
         <p class="k b" data-t="b">Bientôt</p>
-        <p class="c"><b>Femmes drapées et philosophe</b><br><span>terres cuites grecques, IV<sup>e</sup>-II<sup>e</sup> siècle av. J.-C., et bronze romain, I<sup>er</sup> siècle av. J.-C.</span></p>
+        <p class="c"><b>Femmes drapées</b><br><span>terres cuites grecques, IV<sup>e</sup>-II<sup>e</sup> siècle av. J.-C.</span></p>
       </div>
     </div>
   </div>
@@ -68,9 +68,7 @@ h2{margin-top:1.7cqw;font:400 max(34px,4.4cqw)/1.06 'Libre Caslon Display','EB G
     en: { u: 'Back to the front page', k: 'Filmed interviews', n: 'In ancient Greek, a single word for the assembly, public speech and the market.', s: 'The players and the thinkers of the luxury market speak on camera.', b: 'Coming soon' },
     it: { u: 'Torna alla prima pagina', k: 'Interviste filmate', n: 'In greco antico, una sola parola per l’assemblea, il discorso pubblico e il mercato.', s: 'I protagonisti e i pensatori del mercato del lusso si raccontano davanti alla telecamera.', b: 'Prossimamente' },
     zh: { u: '返回首页', k: '影像访谈', n: '在古希腊语中，同一个词既指集会，也指公开演说和市场。', s: '奢⁠侈⁠品市场的从⁠业⁠者与思⁠想⁠者，在镜⁠头⁠前畅⁠谈。', b: '即将推出' }
-  }, C = [["Femmes drapées et philosophe", "terres cuites grecques, IVe-IIe siècle av. J.-C., et bronze romain, Ier siècle av. J.-C."], ["Draped women and a philosopher", "Greek terracottas, 4th–2nd century BCE, and Roman bronze, 1st century BCE"]], l = '';
-  /* à l'essai : ?iv= choisit l'œuvre, comme sur la une */
-  var W = {"a": ["philosophe.webp", 1523, 1021, ["Femmes drapées et philosophe", "terres cuites grecques, IVe-IIe siècle av. J.-C., et bronze romain, Ier siècle av. J.-C."], ["Draped women and a philosopher", "Greek terracottas, 4th–2nd century BCE, and Roman bronze, 1st century BCE"], "--lo:60.8;--re:17;--dx:-2.75;--co:54.5;--lt:106;--rt:15;--dt:-4.6"], "b": ["assemblee.webp", 1562, 1030, ["Femmes drapées", "terres cuites grecques, IVe-IIe siècle av. J.-C."], ["Draped women", "Greek terracottas, 4th–2nd century BCE"], "--lo:61;--re:17;--dx:-2.7;--co:54.5;--lt:108;--rt:15;--dt:-4.5"], "c": ["visiteurs.webp", 1400, 1221, ["Étienne de Lavallée-Poussin", "Spectateurs devant une cascade, détail, eau-forte, Rome, 1764"], ["Étienne de Lavallée-Poussin", "Group of People Looking at a Waterfall, detail, etching, Rome, 1764"], "--lo:48;--re:13.4;--dx:0;--co:48;--lt:88;--rt:13;--dt:3"], "e": ["philosophe-seul.webp", 480, 1023, ["Philosophe", "statuette de bronze, art romain, fin du Ier siècle av. J.-C."], ["Philosopher", "bronze statuette, Roman, late 1st century BCE"], "--lo:21.6;--re:18;--dx:14;--co:46;--lt:31;--rt:16;--dt:33"], "d": ["coupe.webp", 1595, 972, ["Coupe à yeux", "terre cuite à figures noires, Attique, vers 520 av. J.-C."], ["Eye-cup", "black-figure terracotta, Attica, ca. 520 BCE"], "--lo:55;--re:8.6;--dx:-1.2;--co:53;--lt:104;--rt:8;--dt:-2.2"]}, v = (location.search.match(/[?&]iv=([abcde])/) || [])[1], w = W[v]; if (w) { var im = document.querySelector('.o img'); im.width = w[1]; im.height = w[2]; im.src = w[0] + '?v=3260'; document.querySelector('.p').setAttribute('style', w[5]); C = [w[3], w[4]]; var c = document.querySelector('.c'); c.children[0].textContent = w[3][0]; c.children[2].innerHTML = X(w[3][1]); }
+  }, C = [["Femmes drapées", "terres cuites grecques, IVe-IIe siècle av. J.-C."], ["Draped women", "Greek terracottas, 4th–2nd century BCE"]], l = '';
   try { l = localStorage.getItem('taoa-lang') || ''; } catch (e) {}
   if (!/^(en|fr|it|zh)$/.test(l)) { l = (navigator.language || 'en').slice(0, 2).toLowerCase(); if (!/^(fr|it|zh)$/.test(l)) l = 'en'; }
   var t = T[l]; if (!t) return; document.documentElement.lang = l === 'zh' ? 'zh-Hans' : l;

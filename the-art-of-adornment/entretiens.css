@@ -23,12 +23,8 @@
 .iv-o img{transition:scale 1s cubic-bezier(.2,.7,.2,1)}
 .iv-in:hover .iv-t{color:#A12C1C}.iv-in:hover .iv-o img{scale:1.025}
 [lang^="zh"]>.iv-in :is(.iv-ph){font-style:normal}
-/* chaque œuvre à sa taille : --lo sa largeur, --re ce dont elle remonte devant les lettres, --dx son décalage, --co la place qu'elle prend (en centièmes de la colonne) ; au téléphone --lt, --rt, --dt */
-.iv-va{--lo:60.8;--re:17;--dx:-2.75;--co:54.5}
-.iv-vb{--lo:61;--re:17;--dx:-2.7;--co:54.5}
-.iv-vc{--lo:48;--re:13.4;--dx:0;--co:48}
-.iv-ve{--lo:21.6;--re:18;--dx:14;--co:46}
-.iv-vd{--lo:55;--re:8.6;--dx:-1.2;--co:53}
+/* la place de l'œuvre, en centièmes de la colonne : --lo sa largeur, --re ce dont elle remonte devant les lettres, --dx son décalage, --co la place qu'elle prend ; au téléphone --lt, --rt, --dt */
+.iv{--lo:61;--re:17;--dx:-2.7;--co:54.5}
 /* les lettres montent une à une, l'œuvre se pose */
 .iv:not(.fixe) .iv-m i{transform:translateY(.32em);opacity:0;transition:transform 1.1s cubic-bezier(.2,.7,.2,1),opacity .8s;transition-delay:calc(var(--i)*45ms)}
 .iv.vu .iv-m i{transform:none;opacity:1}
@@ -47,5 +43,5 @@
   .iv-o{width:calc(var(--lt,88)*var(--q));margin-left:calc(var(--dt,0)*var(--q))}
   .iv-px{max-width:none;padding-top:calc(7*var(--q))}
   .iv-t{font-size:36px}.iv-ph{margin-top:14px;font-size:20px}.iv-k{margin-top:18px;font-size:11px}.iv-c{margin-top:22px;padding-top:11px;font-size:14px}
-  .iv-va{--lt:106;--rt:15;--dt:-4.6}.iv-vb{--lt:108;--rt:15;--dt:-4.5}.iv-vc{--lt:88;--rt:13;--dt:3}.iv-ve{--lt:31;--rt:16;--dt:33}.iv-vd{--lt:104;--rt:8;--dt:-2.2}
+  .iv{--lt:108;--rt:15;--dt:-4.5}
 }
