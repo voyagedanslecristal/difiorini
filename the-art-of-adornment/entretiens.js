@@ -22,9 +22,11 @@
     ['Les Entretiens de la parure', 'Les Entretiens <br><em>de la</em> parure'], ['Orfèvres en la matière', 'Orfèvres <br>en la matière'], ['Questions de luxe', 'Questions <br>de luxe'],
     ['Les Connaisseurs', 'Les <br>Connaisseurs'], ['Paroles d’orfèvres', 'Paroles <br>d’orfèvres'], ['La parole est au luxe', 'La parole <br>est au luxe'],
     ['Les Voix du luxe', 'Les Voix <br>du luxe'], ['Le Luxe en personne', 'Le Luxe <br>en personne'], ['Les Initiés', 'Les Initiés'], ['Les Éclaireurs', 'Les <br>Éclaireurs'],
-    ['Mise au point', 'Mise <br>au point'], ['In extenso', 'In extenso']];
+    ['Mise au point', 'Mise <br>au point'], ['In extenso', 'In extenso'],
+    /* 13 et suivants : un seul mot, court, le même dans toutes les langues (Laura-Rachel, 23 décembre, 12 h 22 : « un mot qu'on peut utiliser dans toutes les langues, comme vivavoce ») */
+    ['Viva voce'], ['Dixit'], ['Agora'], ['Iris']];
   var NT = +(location.search.match(/[?&]nt=(\d+)/) || [])[1] || { a: 1, b: 2, c: 3, d: 4 }[V], NOM = T[NT] || T[1];
-  if (V !== 'b') NOM = [NOM[0], NOM[1].replace('<br>', '')];
+  var court = !NOM[1]; if (court) NOM = [NOM[0], NOM[0]]; if (V !== 'b') NOM = [NOM[0], NOM[1].replace('<br>', '')];
   /* k : la petite ligne ; s : la phrase ; g : la même, par groupes de sens qui ne se coupent pas (c) ; q : celle qui répond au titre « Questions de luxe » ; b : bientôt ; u : la série ; p : l'étiquette de la notice ; r : les rubriques de la notice (b) ; v : les deux voix (d) ; f : la phrase à côté de leur titre */
   var UI = {
     fr: { k: 'Entretiens filmés', s: 'Les acteurs et les penseurs du marché du luxe s’expriment devant la caméra.', b: 'Bientôt', u: 'Une série de The Art of Adornment', p: 'Nouvelle série',
@@ -62,7 +64,7 @@
     var hr = host.querySelector('.pv-ct > .pv-rs[data-rb="clients"]'); if (!hr) return;
     var l = B.lang(), e = host.querySelector('.pv-ct > .iv');
     if (e && e.dataset.l === l) return;
-    if (!e) { e = document.createElement('div'); e.className = 'iv iv-v' + V; hr.parentNode.insertBefore(e, hr); }
+    if (!e) { e = document.createElement('div'); e.className = 'iv iv-v' + V + (court ? ' iv-court' : ''); hr.parentNode.insertBefore(e, hr); }
     var f = e.querySelector('.iv-in'), t = document.createElement('div'); t.innerHTML = carte(l); e.dataset.l = l; e.lang = l === 'zh' ? 'zh-Hans' : l;
     if (f) e.replaceChild(t.firstChild, f); else e.appendChild(t.firstChild);
     if (!vu && dyn) { e.classList.add('iv-at'); guet.observe(e); }
@@ -75,10 +77,11 @@
   function suit() {
     var e = host.querySelector('.iv > .iv-in'); if (!e) return; var r = e.getBoundingClientRect(); if (!r.width) return;
     var z = e.querySelector('.iv-z').getBoundingClientRect().width / 100 || 1, W = r.width / z;
-    if (Math.abs(W - larg) > .5) { larg = W; e.style.setProperty('--q', (W / 100).toFixed(4) + 'px'); }
+    if (Math.abs(W - larg) > .5) { larg = W; e.style.setProperty('--q', (W / 100).toFixed(4) + 'px');
+      if (court && V === 'b') { var t = e.querySelector('.iv-t'), c = t.parentNode, st = getComputedStyle(c); t.style.cssText = 'display:inline-block;font-size:100px'; var w = t.getBoundingClientRect().width / z, d = c.clientWidth - parseFloat(st.paddingRight); t.style.cssText = ''; e.style.setProperty('--ft', Math.min(innerWidth <= 760 ? 74 : 94, 100 * d / w).toFixed(2) + 'px'); } }
   }
   var f = 0; function plus() { if (!f) f = requestAnimationFrame(function () { f = 0; suit(); }); }
-  addEventListener('resize', plus);
+  addEventListener('resize', plus); if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { larg = 0; suit(); });
   var a = 0; new MutationObserver(function () { if (!a) a = requestAnimationFrame(function () { a = 0; pose(); plus(); }); }).observe(host, { childList: true, subtree: true });
   pose();
 })();

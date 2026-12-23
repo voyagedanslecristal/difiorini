@@ -57,6 +57,11 @@
 .iv-vd .iv-rk{display:block}
 .iv-vv{display:block;margin-top:11px;font:400 31px/1.15 var(--cd);letter-spacing:-.008em;text-wrap:balance}
 
+/* un titre d'un seul mot, court : il se dit plus fort (dans la notice, il remplit sa colonne : --ft, entretiens.js) */
+.iv-court.iv-va .iv-t,.iv-court.iv-vd .iv-t{font-size:88px;line-height:.92}
+.iv-court.iv-vb .iv-t{font-size:var(--ft,72px);line-height:.92;margin-left:-.02em}
+.iv-court.iv-vc .iv-t{font-size:min(68px,calc(7.4*var(--q)))}
+
 @media (min-width:761px) and (max-width:1000px){
   .iv-h{display:block}.iv-h .iv-ph{max-width:none;margin-top:18px;text-align:left}
   .iv-vc .iv-e{grid-template-columns:1fr;gap:12px;justify-items:center}.iv-vc .iv-l,.iv-vc .iv-k{text-align:center}
@@ -77,6 +82,7 @@
   .iv-vb .iv-c2{border-left:0;border-top:1px solid var(--ln)}.iv-r{grid-template-columns:96px 1fr;padding:14px 0 12px}.iv-r:last-child{padding-bottom:0}.iv-rv{font-size:18px}
   .iv-vc .iv-e{grid-template-columns:1fr;gap:10px;justify-items:center}.iv-vc .iv-l,.iv-vc .iv-k{text-align:center;letter-spacing:.16em}
   .iv-vc .iv-t{font-size:min(34px,calc(9*var(--q)));margin-right:-.05em}.iv-gd{margin-top:20px;font-size:27px;line-height:1.16}
+  .iv-court.iv-va .iv-t,.iv-court.iv-vd .iv-t{font-size:66px}.iv-court.iv-vc .iv-t{font-size:min(50px,calc(13*var(--q)))}
   .iv-vd .iv-g{grid-template-columns:1fr;margin-top:20px}
   .iv-v{padding:16px 0 16px}.iv-v+.iv-v{padding:16px 0 0;border-left:0;border-top:1px solid var(--ln)}.iv-vv{margin-top:8px;font-size:25px}
 }
