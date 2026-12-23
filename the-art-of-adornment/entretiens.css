@@ -1,68 +1,32 @@
-/* La carte des entretiens filmés (entretiens.js), posée sur son calque volant entre Maisons et Homo adornatus.
-   Aucune image : la typographie du site seule (Libre Caslon Display, EB Garamond, Outfit ; encre, beige des titres, rouge).
-   --q : un centième de la largeur de la colonne, mesuré par entretiens.js (la une est agrandie par « zoom », et cqw y est compté deux fois). */
+/* « Orfèvres en la matière », la carte des entretiens filmés (entretiens.js), posée sur son calque volant entre Maisons et Homo adornatus.
+   Aucune image : la typographie du site seule (Libre Caslon Display, EB Garamond, Outfit ; encre, beige des titres, rouge). */
 .iv{margin:10px 0 92px!important;font-size:16px}   /* la feuille reste entière avant que le calque d'Homo adornatus ne monte */
 /* la sonde : 100 px, pour connaître l'agrandissement réel */
 .iv-z{position:absolute!important;width:100px;height:0;visibility:hidden}
-.iv>.iv-in{--q:11px;--cd:'Libre Caslon Display','EB Garamond','Noto Serif SC','Songti SC',serif;--g:'EB Garamond','Noto Serif SC','Songti SC',serif;--o:Outfit,'Noto Sans SC',sans-serif;--ink:#26221E;--gr:#62584E;--ln:rgba(38,34,30,.28);position:relative;display:block;color:var(--ink);text-decoration:none}
+.iv>.iv-in{--cd:'Libre Caslon Display','EB Garamond','Noto Serif SC','Songti SC',serif;--g:'EB Garamond','Noto Serif SC','Songti SC',serif;--o:Outfit,'Noto Sans SC',sans-serif;--ink:#26221E;--gr:#62584E;--ln:rgba(38,34,30,.28);position:relative;display:block;color:var(--ink);text-decoration:none}
 .iv-in *{box-sizing:border-box}
 .iv-in:focus-visible{outline:1.5px solid #A12C1C;outline-offset:8px}
 /* les petites capitales : la ligne « Entretiens filmés », « Bientôt », les rubriques */
-.iv-l,.iv-k,.iv-rk,.iv-bx{font:400 11px/1.4 var(--o);letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
-.iv-l{color:var(--ink)}.iv-k{color:#A12C1C}.iv-rk{color:var(--gr)}
+.iv-l,.iv-rk,.iv-bx{font:400 11px/1.4 var(--o);letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
+.iv-l{color:var(--ink)}.iv-rk{color:var(--gr)}
 .iv-e{display:flex;justify-content:space-between;align-items:baseline;gap:24px}
 .iv-t{display:block;transition:color .3s}
 .iv-in:hover .iv-t{color:#A12C1C}
-[lang^="zh"]>.iv-in :is(.iv-ph,.iv-u){font-style:normal}
+[lang^="zh"]>.iv-in .iv-u{font-style:normal}
 
-/* a et d : le titre, et la phrase à droite sur sa ligne */
-.iv-h{display:flex;justify-content:space-between;align-items:last baseline;gap:40px}
-.iv-h .iv-t{flex:none}
-.iv-h .iv-ph{display:block;max-width:17.2em;font:italic 400 20px/1.32 var(--g);color:var(--gr);text-align:right;text-wrap:balance}
-
-/* a · le bandeau : le jumeau du titre « Atlas de la parure » (même beige) */
-.iv-va .iv-in{padding:2px 0 8px}
-.iv-va .iv-h{margin-top:26px}
-.iv-va .iv-t{font:400 88px/.92 var(--cd);letter-spacing:-.005em;color:#BEA476}
-
-/* b · la notice de catalogue : la ligne d'en-tête sur un filet, le titre, puis les rubriques en regard, comme une notice de l'Encyclopédie */
+/* la notice de catalogue : la ligne d'en-tête sur un filet, le titre, puis les rubriques en regard, comme une notice de l'Encyclopédie */
 .iv-vb .iv-e{align-items:center;padding-bottom:13px;border-bottom:1px solid var(--ink)}
 .iv-bx{padding:6px 11px 5px;border:1px solid rgba(38,34,30,.55);border-radius:1px;font-size:10px;letter-spacing:.16em}
-.iv-vb .iv-g{display:grid;grid-template-columns:41fr 59fr}
-.iv-vb .iv-c1{display:flex;flex-direction:column;justify-content:space-between;padding:30px 36px 20.5px 0}
-.iv-vb .iv-t{font:400 var(--ft,72px)/.92 var(--cd);letter-spacing:-.012em;margin-left:-.02em}   /* --ft : le titre remplit sa colonne (entretiens.js) */
+.iv-vb .iv-g{display:grid;grid-template-columns:minmax(0,41fr) minmax(0,59fr)}
+.iv-vb .iv-c1{display:flex;flex-direction:column;justify-content:space-between;padding:30px 36px 21.4px 0}
+.iv-vb .iv-t{font:400 var(--ft,56px)/1 var(--cd);letter-spacing:-.012em;margin-left:-.02em}   /* --ft : le titre tient dans sa colonne (entretiens.js) */
 .iv-u{display:block;margin-top:20px;font:italic 400 17px/1.3 var(--g);color:var(--gr)}
-.iv-vb .iv-c2{display:block;border-left:1px solid var(--ln)}
-.iv-r{display:grid;grid-template-columns:132px 1fr;align-items:baseline;padding:19px 0 17px 36px;border-bottom:1px solid var(--ln)}
+.iv-vb .iv-c2{display:grid;grid-auto-rows:1fr;border-left:1px solid var(--ln)}   /* les trois rubriques se partagent la hauteur du titre */
+.iv-r{display:grid;grid-template-columns:132px 1fr;align-items:baseline;align-content:center;padding:19px 0 17px 36px;border-bottom:1px solid var(--ln)}
 .iv-r:last-child{border-bottom:0}
 .iv-rv{font:400 21px/1.3 var(--g);text-wrap:balance}
 .iv-rg{color:#A12C1C}
 
-/* c · la ligne de Sélection (deux petites lignes de part et d'autre du nom en capitales beiges), puis la phrase en grand */
-.iv-vc .iv-in{padding:6px 0 10px}
-.iv-vc .iv-e{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:30px}
-.iv-vc .iv-l{text-align:right;letter-spacing:.24em;color:var(--gr)}.iv-vc .iv-k{letter-spacing:.24em}
-.iv-vc .iv-t{font:400 min(68px,calc(7.4*var(--q)))/1 var(--cd);text-transform:uppercase;letter-spacing:.05em;margin-right:-.05em;white-space:nowrap;color:#BEA476}
-.iv-gd{display:block;max-width:calc(90*var(--q));margin:26px auto 0;text-align:center;font:400 min(42px,calc(4.5*var(--q)))/1.14 var(--cd);letter-spacing:-.012em;text-wrap:balance}
-.iv-gd>span{white-space:nowrap}
-/* les mots de la phrase s'encrent l'un après l'autre, comme on parle */
-.iv-w{transition:color .55s ease calc(var(--n)*95ms)}
-.iv-at .iv-w{color:#DCCDB0;transition:none}
-
-/* d · les deux voix : le titre, puis les acteurs et les penseurs en deux colonnes sous un filet */
-.iv-vd .iv-h{margin-top:24px}
-.iv-vd .iv-t{font:400 88px/.92 var(--cd);letter-spacing:-.012em}
-.iv-vd .iv-g{display:grid;grid-template-columns:1fr 1fr;margin-top:28px;border-top:1px solid var(--ink)}
-.iv-v{display:block;padding:22px 36px 8px 0}.iv-v+.iv-v{padding-left:36px;border-left:1px solid var(--ln)}
-.iv-vd .iv-rk{display:block}
-.iv-vv{display:block;margin-top:11px;font:400 31px/1.15 var(--cd);letter-spacing:-.008em;text-wrap:balance}
-
-@media (min-width:761px) and (max-width:1000px){
-  .iv-h{display:block}.iv-h .iv-ph{max-width:none;margin-top:18px;text-align:left}
-  .iv-vc .iv-e{grid-template-columns:1fr;gap:12px;justify-items:center}.iv-vc .iv-l,.iv-vc .iv-k{text-align:center}
-  .iv-gd{font-size:36px}
-  .iv-vd .iv-vv{font-size:27px}
-}
 @media (max-width:760px){
   /* la mesure commune des feuilles au téléphone (parties.css) : le bord à 38 px de la fin de Maisons, le texte 46 px sous le bord ;
      la carte reste visible en entier, le calque d'Homo adornatus commence 8 px sous elle (mobile.css retire toutes les marges de la une, d'où les !important) */
@@ -70,13 +34,7 @@
   .iv>.iv-in{padding:8px 0 0!important}
   /* translucide tant qu'elle monte, pleine dès qu'on la lit : aucun texte de dessous ne se mêle au sien */
   html.gp-cq7 .iv>.gp-fe.gp-sec.gp-cl{background:rgba(244,237,223,calc(.56 + .95*var(--gp-a,0)))}
-  .iv-l,.iv-k,.iv-rk{font-size:10.5px;letter-spacing:.16em}
-  .iv-h{display:block}.iv-h .iv-t{font-size:66px}.iv-h .iv-ph{max-width:none;margin-top:21px;font-size:19px;text-align:left}
-  .iv-va .iv-h,.iv-vd .iv-h{margin-top:20px}
-  .iv-vb .iv-in{padding-top:3px!important}.iv-vb .iv-g{grid-template-columns:1fr}.iv-vb .iv-c1{padding:22px 0 20px}.iv-u{margin-top:22px;font-size:16px}
+  .iv-l,.iv-rk{font-size:10.5px;letter-spacing:.16em}
+  .iv-vb .iv-in{padding-top:3px!important}.iv-vb .iv-g{grid-template-columns:1fr}.iv-vb .iv-c1{padding:22px 0 20px}.iv-u{margin-top:15px;font-size:16px}
   .iv-vb .iv-c2{border-left:0;border-top:1px solid var(--ln)}.iv-r{grid-template-columns:96px 1fr;padding:14px 0 12px}.iv-r:last-child{padding-bottom:0}.iv-rv{font-size:18px}
-  .iv-vc .iv-e{grid-template-columns:1fr;gap:10px;justify-items:center}.iv-vc .iv-l,.iv-vc .iv-k{text-align:center;letter-spacing:.16em}
-  .iv-vc .iv-t{font-size:min(50px,calc(13*var(--q)))}.iv-gd{margin-top:20px;font-size:27px;line-height:1.16}
-  .iv-vd .iv-g{grid-template-columns:1fr;margin-top:20px}
-  .iv-v{padding:16px 0 16px}.iv-v+.iv-v{padding:16px 0 0;border-left:0;border-top:1px solid var(--ln)}.iv-vv{margin-top:8px;font-size:25px}
 }
