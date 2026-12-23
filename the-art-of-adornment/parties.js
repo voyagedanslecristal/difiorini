@@ -410,6 +410,8 @@
       /* devant un autre grand calque, il se prolonge dessous et s'y fond : rien ne change de couleur sous la feuille encore transparente */
       var sv = CQ[i + 1], gr = !!sv && !!sv.f && !sv.sec && sv.b0 != null; c.f.classList.toggle('gp-avant', gr);
       if (gr) { c.f.style.height = ((c.h + Math.max(200, sv.h - 330)) / c.z + 70) + 'px'; return; }
+      /* 23 décembre (Laura-Rachel) : « il y a une tranche plus claire bizarre ici » : après ses encarts, le grand calque s'arrêtait en fondu juste au-dessus du calque suivant, la page nue entre les deux faisait une marche. Il se prolonge maintenant sous le calque suivant et s'y fond. */
+      var gs = CQ[j]; if (bas != null && gs && gs.f && !gs.sec && gs.t0 != null && gs.t0 > c.t0) { c.f.style.height = ((gs.t0 - c.t0 + 330) / c.z + 70) + 'px'; return; }
       if (bas != null && bas > c.b0) c.f.style.height = ((bas - c.t0 + 80) / c.z + 70) + 'px'; });
   }
   function pasCalques() {
