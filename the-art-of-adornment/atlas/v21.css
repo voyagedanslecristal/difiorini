@@ -395,3 +395,7 @@ html.v21-fy3 #host .tg > .mp-era.v19 .ew{height:146px}
 #host .tg:has(> .mp-ix.open) > .mp-era.v19{visibility:hidden!important}
 #host .tg:has(> .mp-ix.open) > .mp-era.v19 *{visibility:hidden!important}
 #host .tg .mp-ixb:focus-visible{outline-offset:7px}
+
+/* 23 décembre : l'étiquette du lieu garde sa largeur au bord de la frise (elle était coupée pendant le voyage) */
+.v21-lb{width:max-content}
+.v21-lb b,.v21-lb em{white-space:nowrap}
