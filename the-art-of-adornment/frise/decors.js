@@ -52,7 +52,9 @@
     'html .zst.zdc6.znuit .zk b,html .zst.zdc6.znuit .zk p,html .zst.zdc6.znuit .zk small{color:#F8F1E3!important;text-shadow:0 0 3px rgba(28,20,18,.6),0 0 14px rgba(28,20,18,.75),0 0 36px rgba(28,20,18,.55)!important}' +
     /* la nuit tout à fait tombée (grand.js) : le cartel de verre d'un ordinateur prend l'encre du ciel, et ses mots deviennent clairs ; celui du téléphone reste de papier */
     '@media(min-width:761px){html .zst.zdc6 .zca,html .zst.zdc6 .zca .zp,html .zst.zdc6 .zca .zc2,html .zst.zdc6 .zca .zr{transition:opacity .45s ease,color .6s ease,background-color .6s ease,border-color .6s ease}' +
-    'html .zst.zdc6.znoir .zca{background:rgba(22,30,60,.42)!important;border-color:rgba(248,226,190,.34)!important}html .zst.zdc6.znoir .zca .zp{color:#F8F1E3!important}html .zst.zdc6.znoir .zca .zc2,html .zst.zdc6.znoir .zca .zy{color:rgba(248,241,227,.8)!important}html .zst.zdc6.znoir .zca .zr{color:#EBC48E!important}}' +
+    'html .zst.zdc6.znoir .zca{background:rgba(22,30,60,.42)!important;border-color:rgba(248,226,190,.34)!important}html .zst.zdc6.znoir .zca .zp{color:#F8F1E3!important}html .zst.zdc6.znoir .zca .zc2,html .zst.zdc6.znoir .zca .zy{color:rgba(248,241,227,.8)!important}html .zst.zdc6.znoir .zca .zr{color:#EBC48E!important}' +
+    /* devant une façade (lieux.js), le verre du cartel est plus laiteux : ses mots restent lisibles */
+    'html .zst.zdc6.zlieu .zca{background:rgba(246,240,228,.76)!important}html .zst.zdc6.zlieu.znoir .zca{background:rgba(18,25,50,.70)!important}}' +
     '.zdec6 div{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;visibility:hidden}' +
     /* l'ombre de contact : la pièce pèse sur le sol */
     '.zdec6 i.o{position:absolute;height:8%;background:radial-gradient(closest-side,rgba(58,46,34,.3),rgba(58,46,34,.12) 55%,rgba(58,46,34,0))}' +
@@ -133,7 +135,7 @@
   }
   function fond0(S) {
     cvs = document.createElement('canvas'); cvs.className = 'zfd'; S.insertBefore(cvs, S.firstChild);
-    try { gl = cvs.getContext('webgl', { alpha: false, antialias: false, depth: true, stencil: false, powerPreference: 'default' }); } catch (e) { gl = null; }
+    try { gl = cvs.getContext('webgl', { alpha: false, antialias: true, depth: true, stencil: false, powerPreference: 'default' }); } catch (e) { gl = null; }
     if (!gl) { cvs.style.display = 'none'; return; }
     function sh(t, s) { var o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) { if (window.console) console.warn('frise, paysage :', gl.getShaderInfoLog(o)); return null; } return o; }
     var v = sh(gl.VERTEX_SHADER, VS), f = sh(gl.FRAGMENT_SHADER, FS); if (!v || !f) { gl = null; cvs.style.display = 'none'; return; }
@@ -174,7 +176,7 @@
       FP[j] = (a + b) / 2; FP[j + 1] = hy + (q[2] - d[2]) * d[1]; FP[j + 2] = (a + b < W ? -1 : 1) * (b - a) / 2; FP[j + 3] = -k;
     });
   }
-  var NUIT = false, NOIR = false;
+  var NUIT = false, NOIR = false, LIEU = false;
   var FP = new Float32Array(16), FN = 0;                     // les pieds des pièces plantées à cet instant (frame les relève) : le sol se peint avec eux
   /* Le grand ciel vit : il se redessine à chaque image. Sur un ordinateur trop lent, on allège le dessin d'un cran, puis d'un autre ; et si cela ne
      change rien (un téléphone en économie d'énergie n'affiche que trente images par seconde), on rend toute la finesse et on n'y touche plus */
@@ -209,6 +211,7 @@
     if (key === last && !dirty) return; last = key; dirty = 0;
     var nu = GL ? GL[11] > .5 : ((A.nuit ? 1 - T : 0) + (B.nuit ? T : 0)) * (1 - M) > .45; if (nu !== NUIT) { NUIT = nu; S.classList.toggle('znuit', nu); }
     var no = !!GL && GL[11] > .84; if (no !== NOIR) { NOIR = no; S.classList.toggle('znoir', no); }
+    var li = !!GL && !!window.ZLIEUX && ZLIEUX.ici(z); if (li !== LIEU) { LIEU = li; S.classList.toggle('zlieu', li); }
     window.ZPAY.br = [0, 1, 2].map(function (q) { return Math.round(GL ? GL[4][q] : A.brume[q] + (B.brume[q] - A.brume[q]) * T); }).join();   // temps.js : la brume des seuils, au sol, est celle du paysage
     gl.viewport(0, 0, w, h); gl.clear(gl.DEPTH_BUFFER_BIT); gl.useProgram(prg);
     var gp = null; if (gr) { gp = new Float32Array(16); for (var gi = 0; gi < 16; gi++) gp[gi] = FP[gi] * (gi % 4 === 3 ? 1 : D); }
