@@ -1,6 +1,5 @@
-/* The Art of Adornment · Lexique des pierres, la navigation au téléphone (23 décembre 2026, à l’approbation de Laura-Rachel).
-   - le registre collé en haut nomme les pierres : ?nav=1 les deux voisines de part et d’autre de l’index, comme les titres courants
-     d’un dictionnaire ; ?nav=2 la pierre consultée, la recherche et les flèches ;
+/* The Art of Adornment · Lexique des pierres, la navigation au téléphone (23 décembre 2026, choix de Laura-Rachel).
+   - le registre collé en haut nomme la pierre consultée (son nom ouvre l’index), avec la recherche et les flèches ;
    - l’index se lit de quatre façons (A–Z, couleur, dureté, famille) et les pierres se suivent ensuite dans l’ordre choisi ;
    - la touche « retour » du téléphone ferme l’index, puis ramène à la notice précédente, à l’endroit où on l’avait laissée ;
    - pierres/#index ouvre directement l’index.
@@ -8,7 +7,6 @@
 (function () {
   'use strict';
   const petit = window.matchMedia('(max-width:760px)'), H = document.documentElement, root = document.getElementById('cb');
-  const essai = (location.search.match(/[?&]nav=([12])/) || [])[1] || '1';
   const plain = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   const COULEURS = [
@@ -48,9 +46,7 @@
 
     function registre() {
       const p = CB.cur(), [a, b] = voisines(p);
-      barre.innerHTML = essai === '1'
-        ? `<a href="#pierre-${a.s}" data-s="${a.s}" aria-label="Pierre précédente, ${esc(a.n)}"><i>←</i><span>${esc(a.n)}</span></a><button data-tl="index" aria-haspopup="dialog">Index</button><a href="#pierre-${b.s}" data-s="${b.s}" aria-label="Pierre suivante, ${esc(b.n)}"><span>${esc(b.n)}</span><i>→</i></a>`
-        : `<button data-tl="index" aria-haspopup="dialog" aria-label="${esc(p.n)}, choisir une autre pierre"><span>${esc(p.n)}</span></button><button data-tl="chercher" aria-label="Chercher">${LOUPE}</button><a href="#pierre-${a.s}" data-s="${a.s}" aria-label="Pierre précédente, ${esc(a.n)}">←</a><a href="#pierre-${b.s}" data-s="${b.s}" aria-label="Pierre suivante, ${esc(b.n)}">→</a>`;
+      barre.innerHTML = `<button data-tl="index" aria-haspopup="dialog" aria-label="${esc(p.n)}, choisir une autre pierre"><span>${esc(p.n)}</span></button><button data-tl="chercher" aria-label="Chercher">${LOUPE}</button><a href="#pierre-${a.s}" data-s="${a.s}" aria-label="Pierre précédente, ${esc(a.n)}">←</a><a href="#pierre-${b.s}" data-s="${b.s}" aria-label="Pierre suivante, ${esc(b.n)}">→</a>`;
       const pn = root.querySelector('.sl-pn');   /* au pied de la notice : les deux mêmes voisines, et l’index */
       if (pn) { pn.classList.add('tl-p'); pn.innerHTML = [a, b].map((q, i) => `<a href="#pierre-${q.s}" data-s="${q.s}">${vign(q)}<small>${i ? 'Suivante' : 'Précédente'}</small>${esc(q.n)}</a>`).join('') + `<button data-tl="index">Toutes les pierres</button>`; }
     }
@@ -115,7 +111,7 @@
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && ouvert) { e.stopPropagation(); history.back(); } }, true);
 
     function adapter() {
-      H.classList.toggle('tl', petit.matches); H.classList.toggle('tl-2', essai === '2');
+      H.classList.toggle('tl', petit.matches);
       history.scrollRestoration = petit.matches ? 'manual' : 'auto';
       if (petit.matches) registre(); else { if (ouvert) montrer(false); CB.ouvrir(CB.cur().s); }
     }
