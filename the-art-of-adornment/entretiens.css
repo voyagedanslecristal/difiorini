@@ -11,7 +11,7 @@
 .iv-l,.iv-k,.iv-rk,.iv-bx{font:400 11px/1.4 var(--o);letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
 .iv-l{color:var(--ink)}.iv-k{color:#A12C1C}.iv-rk{color:var(--gr)}
 .iv-e{display:flex;justify-content:space-between;align-items:baseline;gap:24px}
-.iv-t{display:block;transition:color .3s}.iv-t em{font:italic 400 1.02em/1 var(--g)}
+.iv-t{display:block;transition:color .3s}
 .iv-in:hover .iv-t{color:#A12C1C}
 [lang^="zh"]>.iv-in :is(.iv-ph,.iv-u){font-style:normal}
 
@@ -56,7 +56,6 @@
 .iv-v{display:block;padding:22px 36px 8px 0}.iv-v+.iv-v{padding-left:36px;border-left:1px solid var(--ln)}
 .iv-vd .iv-rk{display:block}
 .iv-vv{display:block;margin-top:11px;font:400 31px/1.15 var(--cd);letter-spacing:-.008em;text-wrap:balance}
-
 
 @media (min-width:761px) and (max-width:1000px){
   .iv-h{display:block}.iv-h .iv-ph{max-width:none;margin-top:18px;text-align:left}
