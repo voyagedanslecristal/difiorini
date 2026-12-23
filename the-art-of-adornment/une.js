@@ -103,7 +103,7 @@
     clearTimeout(minuteur); if (tenu) return;
     minuteur = setTimeout(function () { var h = host.querySelector('.hr-f'); if (!h || document.hidden || !h.offsetParent || window.scrollY > h.offsetHeight || (window.TAOA_UNE_TENUE && TAOA_UNE_TENUE())) { prevoir(); return; } aller((cur + 1) % O.length, true); }, PAS);
   }
-  window.TAOA_UNE = { oeuvre: function (e, grand) { var o = O.filter(function (x) { return x.e === e; })[0]; return grand ? o.k : o.km || o.k; }, essais: O.map(function (o) { return o.e; }), essai: function () { return O[cur].e; }, pas: PAS, montrer: function (e) { O.forEach(function (o, i) { if (o.e === e) aller(i); }); } };   /* pour bande.js */
+  window.TAOA_UNE = { essais: O.map(function (o) { return o.e; }), essai: function () { return O[cur].e; }, pas: PAS, montrer: function (e) { O.forEach(function (o, i) { if (o.e === e) aller(i); }); } };   /* pour bande.js */
   window.addEventListener('resize', bientot);
   if (mq.addEventListener) mq.addEventListener('change', function () { var h = host.querySelector('.hr-f'), im = h && h.querySelector('.hr-sl img:last-child'); if (im) { im.src = fichier(O[cur]); im.alt = credit(O[cur]); legende(h, cur); } bientot(); });
   new MutationObserver(bientot).observe(host, { childList: true, subtree: true });
