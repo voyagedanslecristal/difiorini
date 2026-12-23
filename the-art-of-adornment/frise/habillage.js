@@ -27,6 +27,7 @@
   var LG = (location.search.match(/[?&]l=([a-z]{2})/) || [])[1] || (de.lang || 'fr').slice(0, 2); if (!TIT[LG]) LG = 'fr';
   de.classList.add('hb', 'hb' + HB); if (DH) de.classList.add('dh', 'vr' + VR); if (NX) de.classList.add('nx');
   var OR = '#9C7C46', ORV = '#7C5E2C', ENC = '#2A241E', GAR = '"EB Garamond",serif', COR = '"Cormorant Garamond",serif', OUT = 'Outfit,sans-serif', CAS = '"Libre Caslon Display","Noto Serif SC",serif';
+  var CJK = '"Noto Serif SC","Songti SC","STSong","Source Han Serif SC","SimSun",serif';   // le titre en chinois : un caractère à empattements, comme ailleurs dans la revue
   var css = document.createElement('style');
   css.textContent =
     /* les infos des coins : plus grandes, plus encrées (le halo de lin de decors.js reste) */
@@ -244,11 +245,15 @@
     'html.nx[data-dh="8"] .dhb{display:block;padding:18px 56px 48px}' +
     '.dhG{display:none;margin:0;text-align:center;white-space:nowrap;font:400 100px/1 ' + CAS + ';letter-spacing:.018em;text-transform:uppercase;color:#C9B286;pointer-events:none;-webkit-user-select:none;user-select:none}' +
     'html.nx[data-dh="8"] .dhG{display:block}.dhG i{display:inline-block;width:0;height:0;vertical-align:baseline}' +
+    '.dhG.cj{font-family:' + CJK + ';letter-spacing:.1em}' +
+    /* en plein écran, le bouton du voyage s'efface : celui du plein écran garde sa place, au bout de la ligne */
+    'html.nx:fullscreen .dhpb .zpil{justify-content:flex-end}' +
     'html.dh.nx[data-dh="8"] .hbk{max-width:none;width:100%}' +
     '.dhy{display:none;position:relative;z-index:1;flex:0 0 auto;align-self:center;min-width:138px;padding:0 34px 0 4px;text-align:right;white-space:nowrap}' +
     'html.nx[data-dh="8"] .dhy{display:block}' +
     /* une époque à une seule œuvre : son année est déjà au bout de la plaque, il reste son nom */
     'html.nx[data-dh="8"] .hbk .hbw.lg .hbi small{display:none}html.nx[data-dh="8"] .hbk .hbw.lg .hbi em{margin-top:0;font-size:19px}' +
+    'html.nx .hbk .hbw.lg .hbi em.inv{font-size:15px;color:#5E5347}' +
     '.dhy b{display:block;font:400 clamp(30px,2.85vw,46px)/1 ' + CAS + ';font-variant-numeric:lining-nums;color:' + ENC + '}' +
     '.dhy small{display:block;margin-top:8px;font:500 clamp(9px,.66vw,10.5px)/1 ' + OUT + ';letter-spacing:.2em;text-transform:uppercase;color:rgba(42,36,30,.72)}' +
     /* 9, le fil : le titre et les dix époques au-dessus ; dessous, toutes les œuvres enfilées sur un fil d'or, qui glisse sous une loupe de verre */
@@ -331,6 +336,33 @@
     requestAnimationFrame(function () { [BT, BB, BM].forEach(function (b) { b.classList.add('pret'); }); });
   }
   /* la mise en place : 4 au téléphone et sur une fenêtre étroite, quel que soit l'essai ; les bandeaux mesurés, la scène prend le reste */
+  /* au téléphone, il n'y a pas de ligne sous la plaque : jusqu'au premier geste, l'invitation prend dans le verre la place du nom de la première œuvre
+     (les coquillages de Bizmoune, que le texte d'ouverture nomme déjà dans le paysage) */
+  var TOU = !!(window.matchMedia && matchMedia('(hover:none)').matches);
+  function invTel() {
+    var em = IB[0] && IB[0].querySelector('em'); if (!em) return; if (em._t == null) em._t = em.textContent;
+    var on = TOU && innerWidth <= 760 && !!NB._h && NB.classList.contains('on'), t = on ? 'Glissez de côté pour voyager dans le temps' : em._t;
+    if (em.textContent !== t) { em.textContent = t; em.classList.toggle('inv', on); }
+  }
+  /* au téléphone : la hauteur du plus haut cartel, prise une fois par largeur sur une copie cachée où passent tous les textes */
+  var CMk = '', CMv = 152;
+  function carteMax() {
+    var ca = S.querySelector('.zca'), fo = document.fonts, k = innerWidth + '|' + de.classList.contains('cy') + '|' + (fo ? fo.status : ''); if (!ca) return 152; if (k === CMk) return CMv;
+    var st = window.__zst(), D = window.__D || [], c = ca.cloneNode(true), m = 0, nb = function (t) { return String(t || '').replace(/ ([:;!?»])/g, '\u202f$1').replace(/« /g, '«\u202f').replace(/(\d) (\d)/g, '$1\u202f$2'); };
+    c.className = 'zca on'; c.setAttribute('aria-hidden', 'true'); c.style.cssText = 'visibility:hidden!important;transform:none!important;transition:none!important;pointer-events:none';
+    S.appendChild(c);
+    var y = c.querySelector('.zy'), g = c.querySelector('.zag'), p = c.querySelector('.zp'), c2 = c.querySelector('.zc2'), r = c.querySelector('.zr');
+    st.it.forEach(function (o) {
+      var d = D[o.i] || {}, cp = (st.cap && st.cap[o.i]) || ['', '', ''];
+      if (y) y.textContent = d.y || ''; if (g) g.textContent = 'il y a\u00a0144\u202f000\u00a0ans'; if (p) p.textContent = nb(d.f);
+      if (c2) c2.textContent = nb((cp[0] ? cp[0] + ', ' : '') + (cp[1] || '') + (cp[2] ? ' · ' + cp[2] : '')); if (r) r.textContent = d.r || '';
+      m = Math.max(m, c.offsetHeight);
+    });
+    S.removeChild(c); CMk = k; CMv = m || 152;
+    /* les polices du cartel arrivent parfois après : la mesure est reprise quand elles sont là */
+    if (fo && fo.status === 'loading' && fo.ready) fo.ready.then(function () { dk = ''; lastW = 0; });
+    return CMv;
+  }
   function dehors() {
     var tel = innerWidth <= 760, m = NX ? HB : tel || (HB === '6' && innerWidth < 1040) || (HB === '5' && innerWidth < 980) ? '4' : HB, E = K._e, M = K.querySelector('.hbm'), pz = window.__zpil || document.querySelector('.zpil');
     if (m !== DHM) {
@@ -355,9 +387,12 @@
     /* au téléphone, l'œuvre s'arrête assez haut pour que son cartel tienne sous elle */
     var H = Math.max(220, innerHeight - T - B), e = V2 ? H / (H + B) : 1, pc = (window.ZPAY && window.ZPAY.cam) || [.5, .37];
     window.ZCAMT = tel ? [.3 * e, Math.max(.17, Math.min(.33, (H - 152) / H - .3)) * e] : null;
+    /* 7 à 9 : la place gardée sous l'œuvre est celle du plus haut des cartels, mesurée ; sur un écran très bas (petit téléphone), l'horizon remonte avec la ligne d'arrêt */
+    if (tel && NX) { var sl = Math.max(.36, (H - carteMax() - window.ZBAS - 8) / H), hz = Math.min(.3, sl - .17); window.ZCAMT = [hz, Math.min(.33, sl - hz)]; }
     /* verre 2, sur ordinateur : l'horizon et la ligne d'arrêt gardent leur place dans la partie visible de la scène */
     /* 8 et 9 : la scène s'arrête au bandeau ; l'horizon et la ligne d'arrêt remontent un peu, pour que le nom et la date gravés dans le sol tiennent sous l'œuvre */
-    var rr = +((location.search.match(/[?&]rr=(\d+)/) || [])[1] || 0), R = NX && !V2 && !tel ? (rr || Math.round(Math.min(120, innerWidth * .066))) : 0, e2 = H / (H + R);
+    /* sur un écran bas (ordinateur portable), ils remontent d'autant qu'il faut pour garder sous la ligne d'arrêt la hauteur G de ce texte gravé */
+    var rr = +((location.search.match(/[?&]rr=(\d+)/) || [])[1] || 0), G = 128, R = NX && !V2 && !tel ? (rr || Math.round(Math.max(Math.min(120, innerWidth * .066), Math.min(H * .34, (pc[0] + pc[1]) * H * H / Math.max(1, H - G) - H)))) : 0, e2 = H / (H + R);
     window.ZCAMD = V2 && !tel ? [pc[0] * e, pc[1] * e] : R ? [pc[0] * e2, pc[1] * e2] : null;
     enr = 1; dispatchEvent(new Event('resize')); enr = 0;
   }
@@ -419,16 +454,19 @@
     var t = (TIT[LG] || '').toUpperCase(), cs = getComputedStyle(BB), av = BB.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight),
       k = t + '|' + innerWidth + '|' + innerHeight + '|' + (document.fonts ? document.fonts.status : '');
     if (k === gk || !(av > 0)) return; gk = k;
+    var cj = /[\u2e80-\u9fff\uf900-\ufaff]/.test(t); BG.classList.toggle('cj', cj);
     BG.style.fontSize = '100px'; BG.style.marginTop = BG.style.marginBottom = '0px';
     var w = BG.firstChild.getBoundingClientRect().width || 1, F = Math.max(30, Math.min(100 * av / w, innerHeight * .136, 210));
     BG.style.fontSize = F.toFixed(1) + 'px';
-    var c = geant.c || (geant.c = document.createElement('canvas').getContext('2d')); c.font = '400 ' + F.toFixed(1) + 'px ' + CAS;
-    var cap = c.measureText('E').actualBoundingBoxAscent || F * .68, haut = Math.max(cap, c.measureText(t).actualBoundingBoxAscent || 0),
+    var c = geant.c || (geant.c = document.createElement('canvas').getContext('2d')); c.font = '400 ' + F.toFixed(1) + 'px ' + (cj ? CJK : CAS);
+    var mt = c.measureText(t), cap = c.measureText('E').actualBoundingBoxAscent || F * .68, haut = Math.max(cap, mt.actualBoundingBoxAscent || 0),
       rg = BG.getBoundingClientRect(), yb = BG.lastChild.getBoundingClientRect().top;
-    var dip = Math.round(cap * .25);
+    var dip = Math.round(cap * .25), pied = dip;
+    /* les caractères chinois descendent sous la ligne de base : c'est le quart de leur hauteur vraie qui passe derrière le verre, comme pour les capitales */
+    if (cj) { var A = mt.actualBoundingBoxAscent || F * .84, D = mt.actualBoundingBoxDescent || F * .08; haut = A; dip = Math.round(.25 * (A + D) - D); pied = Math.round(.25 * (A + D)); }
     BG.style.marginTop = (-((yb - haut) - rg.top)).toFixed(1) + 'px'; BG.style.marginBottom = (-((rg.bottom - yb) + dip)).toFixed(1) + 'px';
     /* dans la plaque, les onglets commencent sous les pieds des lettres */
-    K.style.paddingTop = Math.max(0, dip - 6) + 'px'; K.style.height = (112 + Math.max(0, dip - 6)) + 'px';
+    K.style.paddingTop = Math.max(0, pied - 6) + 'px'; K.style.height = (112 + Math.max(0, pied - 6)) + 'px';
   }
   /* 9 : le pas du fil, puis sa place à chaque image : l'œuvre où l'on est vient sous la loupe, qui la grossit */
   function filPose() {
@@ -664,7 +702,7 @@
     if (ke !== ek) { ek = ke; EB.forEach(function (b, q) { b.classList.toggle('on', q === ke); }); montre(); if (DH) dehorsEp(); }
     if (c !== cur) { cur = c; IB.forEach(function (b, q) { b.classList.toggle('cur', q === c); }); if (DH && innerWidth <= 760) centre(); }
     if (FS) fil();
-    if (DH) { dehorsDate(); if (NB._i && NB._h && NB.textContent === NB._h && NB._i.classList.contains('off')) { NB._h = ''; NB.classList.remove('on'); } }
+    if (DH) { dehorsDate(); if (NB._i && NB._h && NB.textContent === NB._h && NB._i.classList.contains('off')) { NB._h = ''; NB.classList.remove('on'); } if (NX) invTel(); }
     if (innerWidth !== lastW || (DH && innerHeight !== lastH)) { lastW = innerWidth; lastH = innerHeight; if (DH) dk = ''; else haut(); var n = 0; IB.forEach(function (b) { if (b._k === sh) n++; }); if (sh >= 0) mesure(n); else if (DH) dehors(); }
   }
   var n0 = 0; (function att() { var st = window.__zst(); if (st && st.on && st.s && st.it && st.it.length && st.s.querySelector('button.zsl')) build(); else if (n0++ < 200) setTimeout(att, 100); })();

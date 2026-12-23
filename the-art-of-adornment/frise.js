@@ -4,12 +4,12 @@
 (function () {
   'use strict';
   var B = window.TAOA; if (!B || !B.host || !window.MutationObserver || !window.postMessage) return;
-  var host = B.host, DIR = (window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment') + '/', Q = '?v=1354';
-  var SK = { en: 'Skip the timeline', fr: 'Passer la frise', it: 'Salta la linea del tempo', zh: '跳过年表' };
-  var UI = { en: ['Timeline', 'Stars: XHIP compilation (extended Hipparcos). Works: The Metropolitan Museum of Art, public domain.'],
-    fr: ['La frise', 'Étoiles : compilation XHIP (Hipparcos étendu). Œuvres : The Metropolitan Museum of Art, domaine public.'],
-    it: ['La linea del tempo', 'Stelle: compilazione XHIP (Hipparcos esteso). Opere: The Metropolitan Museum of Art, pubblico dominio.'],
-    zh: ['年表', '星表：XHIP（扩展依巴谷星表）。作品：大都会艺术博物馆，公有领域。'] };
+  var host = B.host, DIR = (window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment') + '/', Q = '?v=1356';
+  var SK = { en: 'Skip The Thread of Ages', fr: 'Passer Le Fil des âges', it: 'Salta Il filo dei secoli', zh: '跳过岁月之线' };
+  var UI = { en: ['The Thread of Ages', 'Stars: XHIP compilation (extended Hipparcos). Works: The Metropolitan Museum of Art, public domain.'],
+    fr: ['Le Fil des âges', 'Étoiles : compilation XHIP (Hipparcos étendu). Œuvres : The Metropolitan Museum of Art, domaine public.'],
+    it: ['Il filo dei secoli', 'Stelle: compilazione XHIP (Hipparcos esteso). Opere: The Metropolitan Museum of Art, pubblico dominio.'],
+    zh: ['岁月之线', '星表：XHIP（扩展依巴谷星表）。作品：大都会艺术博物馆，公有领域。'] };
   var box, sp, fr, sl, cr, sk, lang = '', H = 0, S = 0, Z = true, ready = false, raf = 0, lastY = -1;
   function L() { var l = B.lang ? B.lang() : 'en'; return UI[l] ? l : 'en'; }
   function el(t, c) { var e = document.createElement(t); if (c) e.className = c; return e; }
@@ -60,8 +60,11 @@
   /* 22 décembre : le titre « La frise » passe dans la frise elle-même (?hb=1 dans le ciel, 2 gravé dans le sol, 3 sur la plaque de verre), avec les infos des coins agrandies et la plaque de verre détachée */
   /* 23 décembre : Laura-Rachel retient le titre dans le ciel, c'est désormais la frise du site ; ?hb=2 ou 3 montrent les deux autres essais, ?hb=0 l'habillage d'avant */
   /* le téléphone garde pour l'instant l'habillage d'avant : à la hauteur réelle de son écran, la plaque et le cartel ne laissent plus de place à l'œuvre (?hb=1 l'y montre quand même) */
-  var HB = (location.search.match(/[?&]hb=([0-9])/) || [])[1] || (innerWidth <= 760 ? '0' : '1'); if (HB === '0') HB = '';
-  /* 23 décembre, à l'essai : ?hb=4, 5 ou 6 sortent le titre, l'époque, la date et le verre de la scène (habillage.js) ; ?nt= essaie un autre titre, ?vr=1 le verre clair */
+  /* 23 décembre, 11 h 14 : Laura-Rachel retient « le socle » et le titre « Le Fil des âges ». Plus rien n'est posé sur le paysage, qui s'arrête d'un trait net :
+     le titre, en très grand, les époques, les œuvres et la date se tiennent dessous, sur la page, autour d'une seule dalle de verre (habillage.js, ?hb=8).
+     C'est désormais la frise du site, à l'ordinateur comme au téléphone ; ?hb=1 montre l'habillage d'avant (le titre dans le ciel), ?hb=0 celui d'avant encore,
+     ?hb=4 à 7 et 9 les essais écartés ; ?nt= essaie un autre titre */
+  var HB = (location.search.match(/[?&]hb=([0-9])/) || [])[1] || '8'; if (HB === '0') HB = '';
   var HBX = ((location.search.match(/[?&]nt=[^&]*/) || [''])[0] + (location.search.match(/[?&]vr=[12]/) || [''])[0]).replace(/\?/g, '&');
   if (FR === '2') LIBRE = false;
   function course() { if (LIBRE) return 0; var fh = frameH(); return ready && Z ? Math.min(Math.max(0, H - fh), Math.round(fh * (FR === '2' ? 1 : 3.5))) : 0; }
