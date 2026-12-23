@@ -1,23 +1,25 @@
 /* Bibliothèque de recherche au téléphone (23 décembre 2026) : html.tl, posé dans <head> sous 760 px.
-   Sous l'accueil, sept dossiers cartonnés à onglet (choix de Laura-Rachel). Un dossier s'ouvre depuis sa place,
-   à sa couleur : l'œuvre en planche, les recherches sur une feuille, les dossiers voisins en onglets au pied.
+   Sous l'accueil, sept dossiers à onglet (choix de Laura-Rachel), dessinés comme un fonds d'archives : aplats nets,
+   tout est droit, chaque dossier porte la liste numérotée de ses recherches. Un dossier s'ouvre depuis sa place sur
+   sa notice, composée comme la page de lecture (edition.css) : titre, œuvre, présentation du volume, sommaire.
    L'aquarelle se diffuse d'un bijou à l'autre. Retour : bouton, geste ou touche du téléphone, mot Research du menu. */
 (function(){
  var H=document.documentElement;if(!H.classList.contains('tl'))return;
  var B=document.body,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,
   IM=['','magie','matieres','bestiaire','motifs','ailleurs','figures','mythes'],
   NB=['','Une','Deux','Trois','Quatre','Cinq','Six','Sept'],
-  /* carton (c), dos du dossier (d), encre (e), couleur des liens sur la feuille (a), cadrage de l'œuvre (p, g) */
+  /* couleur du dossier (c), encre posée dessus (e), cadrage de l'œuvre (p, g). Pas de brun : bordeaux et bleu nuit pour les deux derniers. */
   CO=[null,
-   {c:'#D9C6A0',d:'#BAA988',e:'#2C2112',a:'#80591F',p:'50% 46%'},
-   {c:'#9FB0B8',d:'#8A979C',e:'#17222A',a:'#3F6076',p:'50% 30%'},
-   {c:'#B4522B',d:'#9B4826',e:'#FFF6E8',a:'#A84720',p:'50% 26%',g:'150%'},
-   {c:'#5A7150',d:'#506244',e:'#F8F4E6',a:'#466238',p:'50% 27%'},
-   {c:'#27458E',d:'#253D79',e:'#F2EFE6',a:'#27458E',p:'50% 40%',g:'150%'},
-   {c:'#7C3527',d:'#6C2F22',e:'#F8EEE0',a:'#7C3527',p:'60% 20%'},
-   {c:'#3E2C1A',d:'#382817',e:'#F1E4C6',a:'#6B4E1C',p:'40% 62%'}];
+   {c:'#D9C8A3',e:'#2A2218',p:'50% 46%'},
+   {c:'#A3B4BC',e:'#17222A',p:'50% 30%'},
+   {c:'#B5502A',e:'#FFF7EA',p:'50% 26%',g:'150%'},
+   {c:'#5A7150',e:'#F8F4E6',p:'50% 27%'},
+   {c:'#27458E',e:'#F2EFE6',p:'50% 40%',g:'150%'},
+   {c:'#7B2233',e:'#F8EEE6',p:'60% 20%'},
+   {c:'#161C2E',e:'#EDE6D2',p:'40% 62%'}];
  var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
- var teinte=function(i){var k=CO[i];return '--fc:'+k.c+';--fd:'+k.d+';--fe:'+k.e+';--fa:'+k.a+';--fp:'+k.p+';--fg:'+(k.g||'cover')};
+ var teinte=function(i){var k=CO[i];return '--fc:'+k.c+';--fe:'+k.e+';--fp:'+k.p+';--fg:'+(k.g||'cover')};
+ var deux=function(n){return(n<10?'0':'')+n};
  var image=function(i){return '<span class="tim" style="background-image:url(img/t_'+IM[i]+'.webp)"></span>'};
  /* sans cela, iOS n'applique pas :active au toucher */
  document.addEventListener('touchstart',function(){},{passive:true});
@@ -27,8 +29,10 @@
 
   /* ——— la pile des sept dossiers ——— */
   var sec=document.createElement('section');sec.id='tld';sec.setAttribute('aria-label','Les sept dossiers de recherche');
+  /* les recherches gardent leur numéro d'ordre dans la bibliothèque, de 01 à 31, comme dans les volumes */
+  var deb=[0];C.forEach(function(c,j){deb.push(deb[j]+c.r.length)});
   sec.innerHTML='<header><h2>Sept dossiers <i>à ouvrir</i></h2><p>Trente et une recherches</p></header><div class="tll">'+C.map(function(c,j){var i=j+1;
-   return '<button type="button" class="tch" data-d="'+i+'" style="--j:'+j+';'+teinte(i)+'" aria-label="Ouvrir le dossier '+c.t+', '+NB[c.r.length].toLowerCase()+' recherches"><span class="tdo"></span><span class="ton"><span>'+c.s+'</span></span><span class="tf2"></span><span class="tfe">'+image(i)+'</span><span class="tco"><b>'+c.r.map(function(r){return '<span>'+X.ital(r[0])+'</span>'}).join(' · ')+'</b></span></button>'}).join('')+'</div>';
+   return '<button type="button" class="tch" data-d="'+i+'" style="--j:'+j+';'+teinte(i)+'" aria-label="Ouvrir le dossier '+c.t+', '+NB[c.r.length].toLowerCase()+' recherches"><span class="tfe">'+image(i)+'</span><span class="ton">'+c.s+'</span><span class="tco">'+c.r.map(function(r,k){return '<span class="tli"><i>'+deux(deb[j]+k+1)+'</i><b>'+X.ital(r[0])+'</b></span>'}).join('')+'</span></button>'}).join('')+'</div>';
   hero.after(sec);
   sec.addEventListener('click',function(e){e.stopPropagation();var b=e.target.closest('[data-d]');if(b)ouvrirDossier(+b.dataset.d)});
   /* les feuilles sortent du dossier quand il arrive à l'écran */
@@ -38,19 +42,22 @@
 
   /* ——— le dossier ouvert ——— */
   var pan=document.createElement('div');pan.id='tlo';pan.setAttribute('role','dialog');pan.setAttribute('aria-modal','true');pan.setAttribute('aria-hidden','true');
-  pan.innerHTML='<div class="tob"><button type="button" class="tlr"><span aria-hidden="true">←</span> Tous les dossiers</button><span class="tln"></span></div><div class="tos"><div class="toc"></div></div><div class="tov"></div>';
+  pan.innerHTML='<div class="tob"><button type="button" class="tlr"><span aria-hidden="true">←</span> Tous les dossiers</button><span class="tln"></span></div><div class="tos"><div class="toc"></div></div>';
   B.appendChild(pan);
-  var toc=$('.toc',pan),tov=$('.tov',pan),tos=$('.tos',pan),ouvert=0,tf=0;
-  function remplir(i){var c=C[i-1],a=(i+5)%7+1,z=i%7+1;
+  var toc=$('.toc',pan),tos=$('.tos',pan),ouvert=0,tf=0;
+  function remplir(i){var c=C[i-1],a=(i+5)%7+1,z=i%7+1,E=window.EDITION||{},V=(E.VOL||[])[i],T=E.TX||{};
+   var voisin=function(v,mot){return '<button type="button" data-v="'+v+'" style="'+teinte(v)+'"><i>'+mot+'</i><b>'+C[v-1].t+'</b></button>'};
    pan.style.cssText=teinte(i);pan.setAttribute('aria-label','Dossier '+c.t);$('.tln',pan).textContent='Dossier '+i+' sur 7';
-   toc.innerHTML='<figure class="top">'+image(i)+(c.ca?'<figcaption>'+c.ca+'</figcaption>':'')+'</figure><h2>'+X.ital(c.t)+'</h2><p class="tod">'+c.d+'</p>'
-    +'<div class="tof"><p class="tok">'+NB[c.r.length]+' recherches</p><ol>'+c.r.map(function(r,k){var ok=X.lue(i,k);
-      return '<li>'+(ok?'<button type="button" data-e="'+i+'-'+k+'">':'<div>')+'<b>'+X.ital(r[0])+'</b><em>'+r[1]+'</em>'+(ok?'<u>Lire</u></button>':'<u>À paraître</u></div>')+'</li>'}).join('')+'</ol></div>';
-   tov.innerHTML='<button type="button" data-v="'+a+'" style="'+teinte(a)+'"><i aria-hidden="true">←</i><span>'+C[a-1].s+'</span></button><button type="button" data-v="'+z+'" style="'+teinte(z)+'"><span>'+C[z-1].s+'</span><i aria-hidden="true">→</i></button>';
+   toc.innerHTML='<header class="toh"><p class="tok">Bibliothèque de recherche<i aria-hidden="true">›</i>Dossier '+deux(i)+'</p><h2>'+c.t+'</h2><p class="tod">'+c.d+'</p></header>'
+    +'<figure class="top">'+image(i)+(c.ca?'<figcaption>'+c.ca+'</figcaption>':'')+'</figure>'
+    +'<div class="tog">'+(V?'<p class="tol">'+V.p+'</p>':'')
+    +'<div class="tof"><p class="tok">Sommaire<i aria-hidden="true">·</i>'+NB[c.r.length].toLowerCase()+' recherches</p><ol>'+c.r.map(function(r,k){var ok=X.lue(i,k),t=T[i+'-'+k];
+      return '<li>'+(ok?'<button type="button" data-e="'+i+'-'+k+'">':'<div>')+'<i>'+deux(deb[i-1]+k+1)+'</i><b>'+r[0]+'</b><em>'+(t&&t.st||r[1])+'</em>'+(ok?'<u>Lire</u></button>':'<u>À paraître</u></div>')+'</li>'}).join('')+'</ol></div>'
+    +'<nav class="tov" aria-label="Dossiers voisins">'+voisin(a,'Dossier précédent')+voisin(z,'Dossier suivant')+'</nav></div>';
    tos.scrollTop=0}
   /* la place du dossier dans la pile, s'il est à l'écran : le dossier ouvert en part et y retourne */
   function place(i){var b=fs[i-1],r=b.getBoundingClientRect(),h=innerHeight;if(r.bottom<70||r.top>h-70)return 'inset(100% 0 0 0)';
-   return 'inset('+Math.max(0,Math.round(r.top+54))+'px 0 '+Math.max(0,Math.round(h-r.bottom))+'px 0)'}
+   return 'inset('+Math.max(0,Math.round(r.top+66))+'px 0 '+Math.max(0,Math.round(h-r.bottom))+'px 0)'}
   function coupe(v){pan.style.clipPath=v;pan.style.webkitClipPath=v}
   function montrer(d){if(d===ouvert)return;clearTimeout(tf);pan.classList.remove('arr','dep','sw');
    if(d&&ouvert){ouvert=d;if(RM){remplir(d);return}pan.classList.add('sw');tf=setTimeout(function(){remplir(d);void pan.offsetWidth;pan.classList.remove('sw')},230);return}
