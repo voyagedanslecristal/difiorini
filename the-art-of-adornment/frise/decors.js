@@ -133,11 +133,16 @@
     glok = 1; S.classList.add('zpay'); window.ZPAY.on = 1;
   }
   var NUL = { f: null, a: 2, vh: .8, w: 1, cx: 0, fl: 0, ft: 0, fb: .05, v: .2, vb: .5, ciel: [214, 219, 222], brume: [240, 236, 226], sol: [[226, 216, 196], [205, 190, 160]] };
-  function fd(k) { var f = FONDS[k] || NUL; if (f.f && !TX[f.f] && gl) TX[f.f] = tex('d/' + f.f + '.webp?v=5', 0); return f; }
+  var PORT = 0;                                             // écran de téléphone tenu en hauteur : une toile peut y prendre d'autres réglages, donnés dans f.p
+  function fd(k) {
+    var f = FONDS[k] || NUL, q;
+    if (f.p && PORT) { if (!f._p) { f._p = {}; for (q in f) if (q !== 'p' && q !== '_p') f._p[q] = f[q]; for (q in f.p) f._p[q] = f.p[q]; } f = f._p; }
+    if (f.f && !TX[f.f] && gl) TX[f.f] = tex('d/' + f.f + '.webp?v=5', 0); return f;
+  }
   function v3(u, c) { gl.uniform3f(u, c[0] / 255, c[1] / 255, c[2] / 255); }
   function pose(f, sfx, W, H, D, zoom) {                    // une toile : sa taille à l'écran, sa ligne d'horizon, ses fondus
     var wb = f.w * Math.max(W, H * 1.25) * zoom, hb = wb / f.a;
-    gl.uniform4f(U['uP' + sfx], wb / 2 * D, hb * D, f.vh, f.cx * W * D);
+    gl.uniform4f(U['uP' + sfx], wb / 2 * D, hb * D, f.vh, (f.bd ? (W - wb) / 2 : f.cx * W) * D);   // bd : le bord droit de la toile reste au bord droit de l'écran
     gl.uniform4f(U['uQ' + sfx], f.f && TX[f.f] && TX[f.f]._ok ? 1 : 0, f.fl, f.ft, Math.max(1, f.fb * H * D));
     gl.uniform2f(U['uV' + sfx], f.v, f.vb);
     v3(U['uC' + sfx], f.ciel); v3(U['uH' + sfx], f.brume); v3(U['uS' + sfx], f.sol[0]); v3(U['uN' + sfx], f.sol[1]);
@@ -149,6 +154,7 @@
     /* l'époque où l'on est, celle qui vient, et le passage de l'une à l'autre : dans la brume, juste avant le seuil */
     var i = 0; while (i < Kk.length - 1 && z >= Kk[i + 1].z - .6) i++;
     var zn = Kk[i + 1] ? Kk[i + 1].z : 1e9, T = sm2((z - (zn - 3.4)) / 2.8), M = Math.pow(Math.sin(Math.PI * T), 1.3) * .9;
+    PORT = W < H * .6;
     var z0 = i ? Kk[i].z : -1, z1 = Kk[i + 1] ? Kk[i + 1].z : z0 + 30, pa = cla((z - z0 + .6) / (z1 - z0)), A = fd(i), B = fd(i + 1);
     var key = [w, h, cm[0], cm[1], z.toFixed(4), i, T.toFixed(4), A.f && TX[A.f] ? TX[A.f]._ok : 0, B.f && TX[B.f] ? TX[B.f]._ok : 0, TG._ok].join();
     if (key === last && !dirty) return; last = key; dirty = 0;

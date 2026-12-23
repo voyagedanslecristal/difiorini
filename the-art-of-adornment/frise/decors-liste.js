@@ -41,18 +41,40 @@
     { f: 'f-437314', a: 2.5267, vh: .9085, w: 1.2, cx: -.09, fl: 0, ft: .3, fb: .04, v: .18, vb: .45, ciel: [214, 216, 211], brume: [232, 229, 220], sol: [[222, 214, 198], [200, 187, 162]] }     // le XIXe siècle : le ciel et les toits de Paris au-dessus des Tuileries (Pissarro, 437314)
   ];
   /* Les trois dernières époques : décors à l'essai, pas encore choisis. Rien n'entre en scène sans ?fx= dans l'adresse de la frise,
-     une lettre par époque : ?fx=7a,8b,9a. (?ad=1, le premier essai, vaut 7a.) */
+     une lettre par époque : ?fx=7a,8b,9a. (?ad=1, le premier essai, vaut 7a.)
+     p : ce qui change sur un téléphone tenu en hauteur, où le ciel libre sous les textes est bien plus bas ; bd : la toile tient au bord droit de l'écran. */
   var ESS = {
     // l'Art déco : la place de la Concorde dans la brume, la rue Royale dans l'axe, vers 1920 (Frank Edwin Scott, Smithsonian American Art Museum 1952.13.124)
     '7a': { fond: { f: 'f-s1952-13-124', a: 2.0072, vh: .8641, w: 1.0521, cx: 0, fl: 0, ft: .5, fb: .07, v: .08, vb: .45, ciel: [224, 224, 214], brume: [236, 232, 221], sol: [[226, 216, 198], [204, 189, 164]] } },
     // la Seine au pont de la Concorde, l'obélisque au loin (Frank Edwin Scott, Smithsonian American Art Museum 1952.13.142) : les arbres du quai à gauche, le pont à droite
-    '7b': { fond: { f: 'f-s1952-13-142', a: 1.6071, vh: .6214, w: 1.05, cx: 0, fl: 0, ft: .34, fb: .2, v: .06, vb: .3, ciel: [224, 224, 214], brume: [236, 232, 221], sol: [[222, 214, 198], [200, 188, 166]] } },
+    '7b': { fond: { f: 'f-s1952-13-142', a: 1.6071, vh: .6214, w: 1.05, cx: 0, fl: 0, ft: .34, fb: .2, v: .06, vb: .3, ciel: [224, 224, 214], brume: [236, 232, 221], sol: [[222, 214, 198], [200, 188, 166]] , p: { w: .6, fb: .16 } } },
     // New York, 1922 : les gratte-ciel à gradins de Hugh Ferriss (études au fusain pour la loi de zonage de 1916, Cooper Hewitt 1969-137-3 et 1969-137-4), de part et d'autre de l'axe, le pied dans la brume
-    '7c': { fond: { f: 'f-ferriss', a: 3.5088, vh: .9474, w: 1, cx: 0, fl: 0, ft: 0, fb: .05, v: .1, vb: .5, ciel: [222, 222, 212], brume: [236, 232, 221], sol: [[224, 216, 200], [202, 190, 168]] } },
+    '7c': { fond: { f: 'f-ferriss', a: 3.5088, vh: .9474, w: 1, cx: 0, fl: 0, ft: 0, fb: .05, v: .1, vb: .5, ciel: [222, 222, 212], brume: [236, 232, 221], sol: [[224, 216, 200], [202, 190, 168]] , p: { w: .46 } } },
     // le paquebot et la ville : la frise entière de Griffith Baily Coale (étude de décor mural « Shipping », 1929, Smithsonian American Art Museum 1964.21.5), ses deux colonnes sur les côtés
-    '7d': { fond: { f: 'f-s1964-21-5', a: 2.9848, vh: .9124, w: 1.12, cx: 0, fl: 0, ft: .14, fb: .05, v: .08, vb: .4, ciel: [207, 202, 179], brume: [234, 229, 212], sol: [[226, 218, 198], [202, 190, 164]] } },
+    '7d': { fond: { f: 'f-s1964-21-5', a: 2.9848, vh: .9124, w: 1.12, cx: 0, fl: 0, ft: .14, fb: .04, v: .08, vb: .4, ciel: [207, 202, 179], brume: [234, 229, 212], sol: [[226, 218, 198], [202, 190, 164]] , p: { w: .62, fb: .02 } } },
     // l'Inde des maharajas : le palais de Ramnagar sur le Gange (Thomas Daniell, aquatinte des Oriental Scenery, 1795-1803, Cooper Hewitt 1953-78-45)
-    '7e': { fond: { f: 'f-c1953-78-45', a: 1.9649, vh: .8962, w: 1.2, cx: 0, fl: 0, ft: .3, fb: .07, v: .06, vb: .45, ciel: [222, 226, 216], brume: [236, 232, 221], sol: [[228, 218, 198], [206, 190, 162]] } }
+    '7e': { fond: { f: 'f-c1953-78-45', a: 1.9649, vh: .8962, w: 1.2, cx: 0, fl: 0, ft: .3, fb: .07, v: .06, vb: .45, ciel: [222, 226, 216], brume: [236, 232, 221], sol: [[228, 218, 198], [206, 190, 162]] , p: { w: .85, cx: -.35, fb: .05 } } }
+    ,
+    // les Trente Glorieuses. La Lune, 1971 : la plaine de Hadley et le module lunaire Falcon (Apollo 15, photographie NASA AS15-82-11057), le ciel noir retiré le long de la crête
+    '8a': { fond: { f: 'f-lune', a: 2.7756, vh: .7923, w: 1, cx: 0, fl: 0, ft: 0, fb: .09, v: .03, vb: .3, ciel: [226, 226, 221], brume: [236, 233, 224], sol: [[214, 212, 206], [192, 190, 184]] , p: { w: .62, cx: .07, fb: .05 } } }
+    ,
+    // lever de Terre, 24 décembre 1968 (Apollo 8, photographie NASA AS08-14-2383) : l'horizon lunaire redressé fait l'horizon de la scène, la Terre est dans son ciel, sur le côté
+    '8c': { fond: { f: 'f-terre', a: 2.4506, vh: .7148, w: 1, cx: 0, fl: 0, ft: 0, fb: .1, v: .03, vb: .3, ciel: [226, 226, 221], brume: [236, 233, 224], sol: [[206, 204, 198], [190, 188, 182]] , p: { w: .7, cx: -.15 } } }
+    ,
+    // cap Kennedy, 16 juillet 1969 : le départ d'Apollo 11 vu de la lagune (photographie NASA S69-39526), à droite de l'axe, le ciel de la photo retiré
+    '8b': { fond: { f: 'f-cap', a: 1.2949, vh: .8334, w: .48, cx: .26, bd: 1, fl: 0, ft: 0, fb: .08, v: .04, vb: .3, ciel: [224, 224, 216], brume: [236, 232, 221], sol: [[218, 210, 194], [198, 186, 164]] , p: { w: .2, fb: .03 } } }
+    ,
+    // le temps présent. Mars, septembre 2015 : les buttes du mont Sharp vues par le rover Curiosity (image NASA/JPL-Caltech/MSSS PIA19912), le ciel retiré le long de la crête
+    '9c': { fond: { f: 'f-mars', a: 2.5751, vh: .8537, w: 1, cx: 0, fl: 0, ft: 0, fb: .07, v: .1, vb: .45, ciel: [226, 224, 216], brume: [236, 231, 219], sol: [[208, 192, 172], [192, 174, 152]] , p: { w: .5, fb: .03 } } }
+    ,
+    // le Louvre, la cour Napoléon (Édouard Baldus, « Ensemble du nouveau Louvre », années 1850-1860, Metropolitan Museum 262474) : les ailes sur les côtés, le pavillon du fond dans l'axe
+    '9b': { fond: { f: 'f-louvre', a: 1.8192, vh: .78, w: 1, cx: 0, fl: 0, ft: 0, fb: .08, v: .06, vb: .4, ciel: [226, 224, 216], brume: [236, 232, 221], sol: [[226, 216, 198], [204, 189, 164]] , p: { w: .5, fb: .065 } } }
+    ,
+    // la galerie d'Apollon au Louvre (Jules-Ferdinand Jacquemart, eau-forte, vers 1860, Metropolitan Museum 828525) : le trait seul, les murs sur les côtés, les fenêtres à gauche
+    '9a': { fond: { f: 'f-apollon', a: 1.6719, vh: .6378, w: 1, cx: 0, fl: 0, ft: 0, fb: .12, v: .02, vb: .2, ciel: [228, 226, 218], brume: [236, 232, 221], sol: [[226, 218, 202], [206, 194, 172]] , p: { w: .55 } } }
+    ,
+    // la colonne Vendôme (Édouard Baldus, années 1860, Metropolitan Museum 268864), seule, détourée, à droite de l'axe, le pied dans la brume
+    '8d': { fond: { f: 'f-vendome', a: .2403, vh: .9771, w: .068, cx: .27, fl: 0, ft: 0, fb: .05, v: .05, vb: .5, ciel: [226, 224, 216], brume: [236, 232, 221], sol: [[226, 216, 198], [204, 189, 164]] , p: { w: .027, cx: .3 } } }
   };
   var fx = (/[?&]fx=([0-9a-z,]+)/.exec(location.search) || [])[1] || (/[?&]ad=1/.test(location.search) ? '7a' : '');
   if (fx) fx.split(',').forEach(function (k) {
