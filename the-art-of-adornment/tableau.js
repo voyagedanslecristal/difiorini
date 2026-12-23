@@ -16,8 +16,8 @@
   /* distance de chaque détail (0 le mur, 1 le bord du comptoir) : c'est lui qui reste immobile quand on se penche */
   var LOIN = { aureole: .62, coco: .34, cristal: .27, corail: .27, langues: .24, broches: .24, patenotre: .26, bagues: .38, perles: .38, miroir: .74, pieces: .76, balance: .7, ceinture: .92 };
   var UI = {
-    fr: { a: 'VOYAGE', b: 'DANS UN TABLEAU', l: 'Voyage dans un tableau', e: 'Histoire de l’art et joaillerie', d: 'Bruges, 1449, chez un orfèvre', en: 'Entrer dans le tableau', de: 'Descendez pour entrer', p: 'Précédente', s: 'Suivante', x: 'Ressortir du tableau', z: 'Passer le voyage', sr: 'Les tableaux', ts: 'Tableau suivant', n: 'Étape {i} sur {n}', c: 'Petrus Christus, Un orfèvre dans sa boutique, 1449. The Metropolitan Museum of Art, New York.' },
-    en: { a: 'VOYAGE', b: 'INTO A PAINTING', l: 'Voyage into a painting', e: 'Art history and jewellery', d: 'Bruges, 1449, at a goldsmith’s', en: 'Enter the painting', de: 'Scroll down to enter', p: 'Previous', s: 'Next', x: 'Leave the painting', z: 'Skip the voyage', sr: 'The paintings', ts: 'Next painting', n: 'Stop {i} of {n}', c: 'Petrus Christus, A Goldsmith in his Shop, 1449. The Metropolitan Museum of Art, New York.' }
+    fr: { a: 'VOYAGE', b: 'DANS UN TABLEAU', l: 'Voyage dans un tableau', e: 'Histoire de l’art joaillier', d: 'Bruges, 1449, chez un orfèvre', en: 'Entrer dans le tableau', de: 'Descendez pour entrer', p: 'Précédente', s: 'Suivante', x: 'Ressortir du tableau', z: 'Passer le voyage', sr: 'Les tableaux', ts: 'Tableau suivant', n: 'Étape {i} sur {n}', c: 'Petrus Christus, Un orfèvre dans sa boutique, 1449. The Metropolitan Museum of Art, New York.' },
+    en: { a: 'VOYAGE', b: 'INTO A PAINTING', l: 'Voyage into a painting', e: 'A history of the jeweller’s art', d: 'Bruges, 1449, at a goldsmith’s', en: 'Enter the painting', de: 'Scroll down to enter', p: 'Previous', s: 'Next', x: 'Leave the painting', z: 'Skip the voyage', sr: 'The paintings', ts: 'Next painting', n: 'Stop {i} of {n}', c: 'Petrus Christus, A Goldsmith in his Shop, 1449. The Metropolitan Museum of Art, New York.' }
   };
   /* ec=1 : pour chaque étape, le feuillet [x, y, largeur, hauteur] (unités de la une, depuis le centre en largeur et le haut), sa distance, ce qui passe devant (planche et main, orfèvre, miroir),
      le corps du titre, ses lignes, la colonne de texte [x, y, largeur] dans le feuillet */
@@ -36,7 +36,7 @@
   var CQ = EC > 6;
   var VS = '#version 300 es\nin vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
   var FS = '#version 300 es\nprecision highp float;precision highp int;out vec4 o;\n' +
-    'uniform sampler2D tP,tD,tE,tF,tA,tB,tG,tH,tM,tS;uniform vec4 uRs;uniform vec3 uM,uCt;uniform float uDs,uTs,uTt,uCq,uTz,uOu,uBa;uniform sampler2D tT;uniform vec2 uV,uC,uA;uniform float uS,uB,uF,uK,uTa,uTb,uE,uG,uLib;uniform vec4 uRa,uRb;\n' +
+    'uniform sampler2D tP,tD,tE,tF,tA,tB,tG,tH,tM,tS;uniform vec4 uRs;uniform vec3 uM,uCt;uniform vec4 uMr;uniform vec2 uMe;uniform float uDs,uTs,uTt,uCq,uTz,uOu,uBa;uniform sampler2D tT;uniform vec2 uV,uC,uA;uniform float uS,uB,uF,uK,uTa,uTb,uE,uG,uLib;uniform vec4 uRa,uRb;\n' +
     'const vec2 P=vec2(3159.,3671.);\n' +
     'vec2 pt(vec2 q,float d){float e=d-uF;return uC+(q-uC-uA*e)/(1.+uB*e);}\n' +
     'float pf(vec2 p){return textureLod(tD,clamp(p/P,.001,.999),0.).r;}\n' +
@@ -53,14 +53,14 @@
     'vec3 cr=vec3(.969,.937,.867),cr2=vec3(.969,.937,.867);if(uTa>0.){float dt=.42;float a=ti(tA,pt(q,dt),uRa)*uTa;a*=1.-smoothstep(dt-.02,dt+.03,d);c=mix(c,cr,a);}\n' +
     'if(uTb>0.){float a=ti(tB,pt(q,1.5),uRb)*uTb;c=mix(c,cr2,a);}\n' +
     /* le feuillet : posé à sa distance, il reçoit l'ombre de ce qui passe devant lui et porte la sienne sur la peinture */
-    'if(uTs>0.){vec2 z=pt(q,uDs),u=(z-uRs.xy)/uRs.zw,mp=clamp(p/P,.001,.999);vec3 dm=textureLod(tM,mp,0.).rgb*uM;float da=.018*uS+.002,dv=smoothstep(.5-da,.5+da,max(dm.r,max(dm.g,dm.b)))*(1.-smoothstep(0.,.5,w));vec2 g=max(uRs.xy-z,z-uRs.xy-uRs.zw)/uS;vec2 g2=g,f0=f;float so=max(g.x,g.y-10.);' +
+    'if(uTs>0.){vec2 z=pt(q,uDs),u=(z-uRs.xy)/uRs.zw,mp=clamp(p/P,.001,.999);vec3 dm=textureLod(tM,clamp((p-uMr.xy)/uMr.zw,.001,.999),0.).rgb*uM;float da=uMe.x*uS+.002,dv=smoothstep(.5-da,.5+da,max(dm.r,max(dm.g,dm.b)))*(1.-smoothstep(0.,.5,w));vec2 g=max(uRs.xy-z,z-uRs.xy-uRs.zw)/uS;vec2 g2=g,f0=f;float so=max(g.x,g.y-10.);' +
     'float om=(1.-smoothstep(-6.,34.,so))*(uCq>0.?.26:.42);c*=1.-om*uTs*(1.-dv);float dd=max(max(g.x,g.y),0.);vec4 fe=texture(tS,clamp(u,0.,1.));' +
     /* le calque : la peinture au travers, adoucie, éclaircie, et le trait relevé qui se dessine de gauche à droite */
     'if(uCq>0.){vec3 s=textureLod(tP,mp,uCq>1.5?1.6:2.3).rgb;float y=dot(s,vec3(.3,.59,.11));s=mix(vec3(y),s,uCq>1.5?.74:1.02);s=(s-.5)*.7+.5;s=clamp(s*1.42*vec3(1.03,1.,.93),0.,1.);float g=fract(sin(dot(floor(f0/1.5),vec2(12.9898,78.233)))*43758.5453);' +
     'float mi=uCq>1.5?.655:.55;vec3 k=mix(s,vec3(.973,.93,.835),mi+.05*(1.-u.y)+(g-.5)*.035);if(uCq>1.5){float t=texture(tT,mp).r;float ap=smoothstep(0.,.3,uOu*1.5-.2-u.x);float zt=smoothstep(uTz-.04,uTz+.14,u.x+(uBa>0.?max(0.,uBa-u.y)*2.4:0.));k=mix(k,vec3(.17,.115,.075),t*ap*mix(.07,.94,zt)*(1.-w));}float bo=smoothstep(-2.2,-.6,max(g2.x,g2.y));fe=vec4(mix(k,vec3(1.,.985,.94),bo*.55),1.);}' +
-    'float b=clamp(.5-max(g.x,g.y),0.,1.);vec3 ov=textureLod(tM,clamp((p+vec2(-9.,-15.)*uS)/P,.001,.999),3.2).rgb*uM;float ob=smoothstep(.12,.85,max(ov.r,max(ov.g,ov.b)));c=mix(c,fe.rgb*(1.-(uCq>0.?.34:.5)*ob),b*uTs*(1.-dv));}\n' +
+    'float b=clamp(.5-max(g.x,g.y),0.,1.);vec3 ov=textureLod(tM,clamp((p+vec2(-9.,-15.)*uS-uMr.xy)/uMr.zw,.001,.999),uMe.y).rgb*uM;float ob=smoothstep(.12,.85,max(ov.r,max(ov.g,ov.b)));c=mix(c,fe.rgb*(1.-(uCq>0.?.34:.5)*ob),b*uTs*(1.-dv));}\n' +
     /* la moitié du titre écrite sur la peinture (ec=2) : à l'écran, elle ne bouge pas, mais ce qui passe devant la cache */
-    'if(uTt>0.){vec2 u=(f-uRs.xy)/uRs.zw;float a=(u.x<0.||u.y<0.||u.x>1.||u.y>1.)?0.:texture(tS,u).a;c=mix(c,uCt,a*uTt*(1.-smoothstep(.35,.65,dot(textureLod(tM,clamp(p/P,.001,.999),0.).rgb,uM)*(1.-smoothstep(0.,.5,w)))));}\n' +
+    'if(uTt>0.){vec2 u=(f-uRs.xy)/uRs.zw;float a=(u.x<0.||u.y<0.||u.x>1.||u.y>1.)?0.:texture(tS,u).a;c=mix(c,uCt,a*uTt*(1.-smoothstep(.35,.65,dot(textureLod(tM,clamp((p-uMr.xy)/uMr.zw,.001,.999),0.).rgb,uM)*(1.-smoothstep(0.,.5,w)))));}\n' +
     /* encadré sur la page, le tableau garde son bord net ; plein écran, il n'en a plus */
     'float al=1.;if(uLib>0.){vec2 b=min(q,P-q)/uS;al=clamp(min(b.x,b.y)+.5,0.,1.);}o=vec4(c*al,al);}';
 
@@ -68,14 +68,16 @@
   var SERIE = V === '3' && EC === 8 && window.TB_SERIE || null;
   function choisis(t) {
     if (!t || !t.T) { PW = 3159; PH = 3671; D = 'cabinet/orfevre/'; return { T: window.CT_DATA.T, POSE: window.CT_DATA.POSE, LOIN: LOIN, CAL: CAL, ET: ETAPES, det: true, y0: 0, x0: 0, fs: FS }; }
-    PW = t.PW; PH = t.PH; D = 'cabinet/' + t.k + '/'; var o = { T: [], POSE: {}, LOIN: {}, CAL: {}, ET: [], y0: t.y0 || 0, x0: t.x0 || 0, c: t.c, clair: t.clair, fs: FS.replace('vec2(3159.,3671.)', 'vec2(' + PW + '.,' + PH + '.)').replace('cr=vec3(.969,.937,.867),cr2=vec3(.969,.937,.867)', 'cr=vec3(' + (t.titre || '.969,.937,.867') + '),cr2=vec3(' + (t.titre2 || '.969,.937,.867') + ')') };
-    t.T.forEach(function (e) { var k = e[0], c = e[8]; o.T.push([k, e[1], e[2], e[3], e[4], e[5], '', e[9]]); o.POSE[k] = [e[7][0] < .5 ? 'dm' : 'gm', e[7][0], e[7][1]]; o.LOIN[k] = e[6]; o.CAL[k] = [c[0], c[1], c[2], c[3], c[4], c[5], 0, [c[7] || 48, 48, c[6] || c[2] - 100], 0]; o.ET.push(k); });
+    PW = t.PW; PH = t.PH; D = 'cabinet/' + t.k + '/'; var o = { T: [], POSE: {}, LOIN: {}, CAL: {}, DEV: {}, ET: [], y0: t.y0 || 0, x0: t.x0 || 0, c: t.c, clair: t.clair, fs: FS.replace('vec2(3159.,3671.)', 'vec2(' + PW + '.,' + PH + '.)').replace('cr=vec3(.969,.937,.867),cr2=vec3(.969,.937,.867)', 'cr=vec3(' + (t.titre || '.969,.937,.867') + '),cr2=vec3(' + (t.titre2 || '.969,.937,.867') + ')') };
+    var Q = (window.TB_CALQUES || {})[t.k] || {}; t.T.forEach(function (e) { var k = e[0], c = e[8], f = Q[k]; o.T.push([k, e[1], e[2], e[3], e[4], e[5], '', e[9]]); o.POSE[k] = [e[7][0] < .5 ? 'dm' : 'gm', e[7][0], e[7][1]]; o.LOIN[k] = e[6]; o.CAL[k] = [c[0], c[1], c[2], c[3], c[4], c[5], 0, [c[7] || 48, 48, c[6] || c[2] - 100], 0];
+      /* une feuille qui a sa découpe (TB_CALQUES) passe derrière les personnages et les bijoux de l'étape */
+      if (f) { o.CAL[k] = f[0].concat(e[6] * .6, [[1, 0, 0]], 0, [[f[1][1], f[1][2], f[1][0]]], 0); o.DEV[k] = { f: 'devant-' + k, r: f[2], e: [.036 / f[3], 4.1] }; } o.ET.push(k); });
     return o;
   }
 
   function monte(v, B, no) {
     if (SERIE && no == null) no = Math.max(0, SERIE.map(function (t) { return t.k; }).indexOf((location.search.match(/[?&]ta=(\w+)/) || [])[1] || 'orfevre'));
-    var X = choisis(SERIE && SERIE[no]), mort = false, LOIN = X.LOIN, CAL = X.CAL, ETAPES = X.ET, FS = X.fs, T = X.T, POSE = X.POSE, L = B.L, u = Object.assign({}, UI[L], X.c ? { c: X.c[L] } : 0), calme = matchMedia('(prefers-reduced-motion: reduce)').matches, $ = B.$, q1 = B.q1, esc = B.esc;
+    var X = choisis(SERIE && SERIE[no]), mort = false, LOIN = X.LOIN, CAL = X.CAL, ETAPES = X.ET, FS = X.fs, T = X.T, POSE = X.POSE, DEV = X.DEV || {}, L = B.L, u = Object.assign({}, UI[L], X.c ? { c: X.c[L] } : 0), calme = matchMedia('(prefers-reduced-motion: reduce)').matches, $ = B.$, q1 = B.q1, esc = B.esc;
     /* en ligne (ec=8), le défilement reste libre : la partie tient dans un écran et l'on n'entre dans le tableau qu'en cliquant */
     var defile = V !== '2' && EC !== 8, lin = V === '1', LI = defile || EC === 8 ? ETAPES.map(function (k) { return T.filter(function (t) { return t[0] === k; })[0]; }) : T, N = LI.length;
     function tx(t) { return (t[7][L] || t[7].fr).map(function (s) { s = B.ty(s); return L === 'fr' ? B.nb(s) : s; }); }
@@ -96,7 +98,7 @@
     function sh(t, s) { var x = g.createShader(t); g.shaderSource(x, s); g.compileShader(x); if (!g.getShaderParameter(x, g.COMPILE_STATUS)) console.error(g.getShaderInfoLog(x)); return x; }
     var pr = g.createProgram(); g.attachShader(pr, sh(g.VERTEX_SHADER, VS)); g.attachShader(pr, sh(g.FRAGMENT_SHADER, FS)); g.linkProgram(pr); g.useProgram(pr);
     g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW); g.enableVertexAttribArray(0); g.bindAttribLocation(pr, 0, 'a'); g.vertexAttribPointer(g.getAttribLocation(pr, 'a'), 2, g.FLOAT, false, 0, 0);
-    var U = {}; 'tM tS tT uCq uTz uOu uBa uRs uM uDs uTs uTt uCt tP tD tE tF tA tB tG tH uV uC uA uS uB uF uTa uTb uE uG uLib uRa uRb'.split(' ').forEach(function (n) { U[n] = g.getUniformLocation(pr, n); });
+    var U = {}; 'tM tS tT uCq uTz uOu uBa uRs uM uMr uMe uDs uTs uTt uCt tP tD tE tF tA tB tG tH uV uC uA uS uB uF uTa uTb uE uG uLib uRa uRb'.split(' ').forEach(function (n) { U[n] = g.getUniformLocation(pr, n); });
     var tex = {}; 'P D E F A B G H M S T'.split(' ').forEach(function (n, i) { tex[n] = { i: i, t: g.createTexture(), ok: 0 }; g.activeTexture(g.TEXTURE0 + i); g.bindTexture(g.TEXTURE_2D, tex[n].t); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, 1, 1, 0, g.RGBA, g.UNSIGNED_BYTE, new Uint8Array(4)); g.uniform1i(U['t' + n], i); });
     function pose(n, im) { var t = tex[n]; g.activeTexture(g.TEXTURE0 + t.i); g.bindTexture(g.TEXTURE_2D, t.t); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, im); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE);
       if (n === 'D' || n === 'H') g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR); else { g.generateMipmap(g.TEXTURE_2D); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR_MIPMAP_LINEAR); } t.ok = 1; sale = true; marche(); }
@@ -137,9 +139,9 @@
       g.uniform2f(U.uV, cv.width, cv.height); g.uniform2f(U.uC, c.x, c.y); g.uniform1f(U.uS, px); g.uniform1f(U.uF, c.f);
       function pose3(c, px, py) { var z = Math.max(0, Math.log(s0 / c.s) / Math.log(3)); var r = EC !== 8 ? 1 : c.r == null ? .1 : c.r, m = Math.max(.42, r); return { a: px * am * c.s * m - (c.l ? 0 : (c.x - PW / 2) * .07 * Math.min(1, z * 2)) * r, b: py * am * .6 * c.s * m - (c.l ? 0 : (c.y - PH / 2) * .035 * Math.min(1, z * 2)) * r, B: Math.min(.24, z * .2) * r }; }
       var A = pose3(c, pen.x, pen.y); g.uniform2f(U.uA, A.a, A.b); g.uniform1f(U.uB, A.B);
-      if (PA) { g.uniform1f(U.uTt, Math.max(0, fe.o - .5) * 2); if (fe.i >= 0) { var j = fe.i, kd = cv.width / W, b2 = PA[j]; g.uniform4f(U.uRs, b2.x * kd, b2.y * kd, b2.w * kd, b2.h * kd); g.uniform3fv(U.uM, b2.m); g.uniform3fv(U.uCt, b2.k); } }
+      if (PA) { g.uniform1f(U.uTt, Math.max(0, fe.o - .5) * 2); if (fe.i >= 0) { var j = fe.i, kd = cv.width / W, b2 = PA[j]; g.uniform4f(U.uRs, b2.x * kd, b2.y * kd, b2.w * kd, b2.h * kd); g.uniform3fv(U.uM, b2.m); g.uniform4f(U.uMr, 0, 0, PW, PH); g.uniform3fv(U.uCt, b2.k); } }
       if (FE) { g.uniform1f(U.uTs, CQ ? Math.min(1, fe.o * 2.5) : fe.o > 0 ? 1 : 0); if (fe.o > 0 && fe.i >= 0) { var i = fe.i, k0 = FE[i], r = but(i), R = pose3(r, 0, 0), e = k0.d - r.f, ps = function (x, y) { return [r.x + ((x - W / 2) * r.s - R.a * e) / (1 + R.B * e), r.y + ((y - Hh / 2) * r.s - R.b * e) / (1 + R.B * e)]; };
-        var gl = CQ ? -Math.pow(1 - Math.min(1, fe.o), 3) * 70 * unite : -Math.pow(1 - Math.min(1, fe.o), fe.v === fe.i ? 3 : 1.4) * (k0.x + k0.w + 60 * unite), p0 = ps(k0.x + gl, k0.y), p1 = ps(k0.x + gl + k0.w, k0.y + k0.h); g.uniform4f(U.uRs, p0[0], p0[1], p1[0] - p0[0], p1[1] - p0[1]); g.uniform1f(U.uDs, k0.d); g.uniform1f(U.uCq, CQ ? EC === 7 ? 2 : 1 : 0); g.uniform1f(U.uTz, k0.z || 0); g.uniform1f(U.uBa, k0.b || 0); g.uniform1f(U.uOu, fe.v === fe.i ? fe.o : 1); g.uniform3fv(U.uM, k0.m);
+        var gl = CQ ? -Math.pow(1 - Math.min(1, fe.o), 3) * 70 * unite : -Math.pow(1 - Math.min(1, fe.o), fe.v === fe.i ? 3 : 1.4) * (k0.x + k0.w + 60 * unite), p0 = ps(k0.x + gl, k0.y), p1 = ps(k0.x + gl + k0.w, k0.y + k0.h); g.uniform4f(U.uRs, p0[0], p0[1], p1[0] - p0[0], p1[1] - p0[1]); g.uniform1f(U.uDs, k0.d); g.uniform1f(U.uCq, CQ ? EC === 7 ? 2 : 1 : 0); g.uniform1f(U.uTz, k0.z || 0); g.uniform1f(U.uBa, k0.b || 0); g.uniform1f(U.uOu, fe.v === fe.i ? fe.o : 1); g.uniform3fv(U.uM, k0.q && mPose !== k0.q.f ? [0, 0, 0] : k0.m); g.uniform4fv(U.uMr, k0.q ? k0.q.r : [0, 0, PW, PH]); g.uniform2fv(U.uMe, k0.q ? k0.q.e : [.018, 3.2]);
         /* le texte, dans la page, suit le feuillet au pixel près */
         var e2 = k0.d - c.f, sx = function (p) { return [(A.a * e2 + (p[0] - c.x) * (1 + A.B * e2)) / c.s + W / 2, (A.b * e2 + (p[1] - c.y) * (1 + A.B * e2)) / c.s + Hh / 2]; }, a0 = sx(p0), a1 = sx(p1);
         fis[i].style.transform = 'translate(' + a0[0] + 'px,' + a0[1] + 'px) scale(' + (a1[0] - a0[0]) / k0.w + ')'; fis[i].style.opacity = CQ ? Math.max(0, Math.min(1, fe.o * 3 - .8)) : 1; } }
@@ -151,12 +153,13 @@
     var FE = null, fe = { i: -1, v: -1, o: 0 };
     /* les places de CAL sont mesurées dans une fenêtre de 1626 × 1186 : la feuille reste accrochée au même endroit du tableau à toutes les tailles */
     function refe(i) { var a = W, b = Hh; W = 1626; Hh = 1186; var r = but(i); W = a; Hh = b; return r; }
-    function feuillets() { FE = null; if ((EC !== 1 && !CQ) || tel) return; FE = LI.map(function (t, i) { var f = (CQ ? CAL : FEU)[t[0]], r0 = CQ && refe(i), r1 = r0 && but(i), n = r0 ? r0.s / r1.s : unite, w = f[2] * n, h = f[3] * n, d = Math.min(2, dpr * 1.15), c = document.createElement('canvas'), x = c.getContext('2d'); if (CQ) d = 2 / w; c.width = Math.round(w * d); c.height = Math.round(h * d);
+    /* dans une fenêtre basse, une feuille à découpe se raccourcit par le haut plutôt que de descendre sur les personnages, et laisse libre le bouton de sortie */
+    function feuillets() { FE = null; if ((EC !== 1 && !CQ) || tel) return; FE = LI.map(function (t, i) { var f = (CQ ? CAL : FEU)[t[0]], r0 = CQ && refe(i), r1 = r0 && but(i), n = r0 ? r0.s / r1.s : unite, w = f[2] * n, q = DEV[t[0]], bas0 = q ? 36 : 14, y0 = r0 && Hh / 2 + (r0.y + (f[1] - 593) * r0.s - r1.y) / r1.s, h = f[3] * n - (q ? Math.max(0, 14 - y0) : 0), d = Math.min(2, dpr * 1.15), c = document.createElement('canvas'), x = c.getContext('2d'); if (CQ) d = 2 / w; c.width = Math.round(w * d); c.height = Math.round(h * d);
         if (!CQ) { x.fillStyle = '#EADFC8'; x.fillRect(0, 0, c.width, c.height); x.fillStyle = papier(x); x.fillRect(0, 0, c.width, c.height);
         x.fillStyle = '#B99A62'; x.scale(d * n, d * n); x.font = '400 ' + f[6] + 'px "Libre Caslon Display"'; x.textBaseline = 'alphabetic'; if ('letterSpacing' in x) x.letterSpacing = '-' + f[6] * .012 + 'px';
         deux(tx(t)[0]).forEach(function (l, j) { x.fillText(l, 50, 62 + f[6] * (.74 + j * .86)); }); }
         var b = fis[i]; b.style.width = w + 'px'; b.style.height = h + 'px'; var y = q1('.cb-tx', b); y.style.left = f[7][0] * n + 'px'; y.style.top = f[7][1] * n + 'px'; y.style.width = f[7][2] * n + 'px';
-        return { x: r0 ? W / 2 + (r0.x + f[0] * r0.s - r1.x) / r1.s : W / 2 + f[0] * n, y: r0 ? Math.max(14, Math.min(Hh - h - 14, Hh / 2 + (r0.y + (f[1] - 593) * r0.s - r1.y) / r1.s)) : f[1] * n * Math.min(1, Hh / (1186 * n)), w: w, h: h, d: f[4], m: f[5], z: f[8], b: f[9], c: c }; }); if (fe.i >= 0) pose('S', FE[fe.i].c); }
+        return { x: r0 ? W / 2 + (r0.x + f[0] * r0.s - r1.x) / r1.s : W / 2 + f[0] * n, y: r0 ? Math.max(14, Math.min(Hh - h - bas0, y0)) : f[1] * n * Math.min(1, Hh / (1186 * n)), w: w, h: h, d: f[4], m: f[5], q: q, z: f[8], b: f[9], c: c }; }); if (fe.i >= 0) pose('S', FE[fe.i].c); }
     /* ec=2 : le titre court de la page à la peinture ; la part peinte est dans la scène. Pour chaque étape : hauteur, largeur du titre, corps le plus grand, deux lignes ou une, ce qui passe devant, couleur sur la peinture */
     var PA = null, CR = [.969, .937, .867], PAG = { aureole: [150, 1290, 236, 1, [0, 1, 0], CR], patenotre: [150, 1290, 236, 1, [0, 0, 0], CR], corail: [486, 800, 236, 1, [0, 0, 0], CR], bagues: [330, 800, 236, 2, [0, 0, 0], CR], balance: [150, 1290, 236, 1, [1, 0, 0], CR], miroir: [230, 1170, 420, 1, [0, 0, 1], CR] };
     function pages() { PA = null; if (EC !== 2 || tel) return; var n = unite, x0 = W / 2 - 642 * n, bord = x0 + 500 * n, F = '"Libre Caslon Display"'; v.style.setProperty('--bord', 508 * n + 'px'); PA = LI.map(function (t, i) { var c = document.createElement('canvas'), x = c.getContext('2d'), g = PAG[t[0]], l = g[3] > 1 ? deux(tx(t)[0]) : [tx(t)[0]]; x.font = '400 200px ' + F; if ('letterSpacing' in x) x.letterSpacing = '-2.4px';
@@ -164,7 +167,11 @@
         c.width = Math.round((W - bord) * dpr); c.height = Math.round(c0 * (l.length * il + .3) * n * dpr); x = c.getContext('2d'); x.scale(dpr, dpr); x.font = '400 ' + c0 * n + 'px ' + F; if ('letterSpacing' in x) x.letterSpacing = -c0 * n * .012 + 'px'; x.fillStyle = '#fff';
         var m = x.measureText('L'), bl = c0 * n * il * .5 + (m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2; l.forEach(function (s, j) { x.fillText(s, x0 - 8 * n - bord, bl + j * c0 * n * il); }); return { x: bord, y: y, w: W - bord, h: c0 * (l.length * il + .3) * n, m: g[4], k: g[5], c: c }; }); if (fe.i >= 0) pose('S', PA[fe.i].c); }
     function papier(x) { var n = 220, c = document.createElement('canvas'), y = c.getContext('2d'), m = y.createImageData(n, n), g = 7; c.width = c.height = n; for (var i = 0; i < n * n; i++) { g = (g * 16807) % 2147483647; var v = g / 2147483647; m.data[4 * i] = 96; m.data[4 * i + 1] = 72; m.data[4 * i + 2] = 40; m.data[4 * i + 3] = v * v * 20; } y.putImageData(m, 0, 0); return x.createPattern(c, 'repeat'); }
-    function glisse(dt) { if (!FE && !PA) return false; if (fe.v !== fe.i) { if (fe.o > 0) { fe.o = Math.max(0, fe.o - dt / .6); return true; } if (fe.i >= 0 && FE) fis[fe.i].style.opacity = 0; fe.i = fe.v; if (fe.i >= 0) pose('S', (FE || PA)[fe.i].c); return true; }
+    /* ce qui passe devant la feuille : une découpe pour tout le tableau (devant.webp, l'orfèvre), ou une par étape, chargée un pas à l'avance et posée quand la feuille est cachée */
+    var DE = {}, mPose = '';
+    function decoupe(i) { var q = LI[i] && DEV[LI[i][0]], im; if (!q || tel || DE[q.f]) return; im = DE[q.f] = new Image(); im.onload = function () { im.pret = 1; if (!mort && fe.i >= 0) devant(fe.i); }; im.src = D + q.f + '.webp?v=1'; }
+    function devant(i) { var q = DEV[LI[i][0]]; decoupe(i); if (q && DE[q.f] && DE[q.f].pret && mPose !== q.f) { mPose = q.f; pose('M', DE[q.f]); } }
+    function glisse(dt) { if (!FE && !PA) return false; if (fe.v !== fe.i) { if (fe.o > 0) { fe.o = Math.max(0, fe.o - dt / .6); return true; } if (fe.i >= 0 && FE) fis[fe.i].style.opacity = 0; fe.i = fe.v; if (fe.i >= 0) { pose('S', (FE || PA)[fe.i].c); if (FE) devant(fe.i); } return true; }
       if (fe.i >= 0 && fe.o < 1) { fe.o = Math.min(1, fe.o + dt / (calme ? .01 : EC === 7 ? 1.9 : 1.15)); return true; } return false; }
     function feuille(i) { fe.v = i; if (i === visible) return; visible = i; fis.forEach(function (f, j) { f.classList.toggle('on', j === i); }); }
 
@@ -194,7 +201,7 @@
     var sur = false; function marche() { if (!raf && (vu || calme)) { if (window.TB_T == null) t0 = performance.now(); raf = requestAnimationFrame(pas); } }
 
     /* ───── au clic : treize étapes ───── */
-    function aller(i) { var a = cam, b = i < 0 ? depart() : but(i), d = Math.hypot(a.x - b.x, a.y - b.y) / (W * a.s) + Math.abs(Math.log(a.s / b.s)); cur = i; feuille(-1); an.classList.remove('on'); v.classList.toggle('tb-dep', i >= 0); vol = { a: { x: a.x, y: a.y, s: a.s, f: a.f, t: a.t, l: a.l, r: a.r }, b: b, q: 0, d: calme ? .01 : Math.min(3, 1.5 + d * .75) };
+    function aller(i) { var a = cam, b = i < 0 ? depart() : but(i), d = Math.hypot(a.x - b.x, a.y - b.y) / (W * a.s) + Math.abs(Math.log(a.s / b.s)); cur = i; decoupe(i); decoupe(i + 1); feuille(-1); an.classList.remove('on'); v.classList.toggle('tb-dep', i >= 0); vol = { a: { x: a.x, y: a.y, s: a.s, f: a.f, t: a.t, l: a.l, r: a.r }, b: b, q: 0, d: calme ? .01 : Math.min(3, 1.5 + d * .75) };
       charge2(); var r = v.getBoundingClientRect(); if (i >= 0 && Math.abs(r.top - haut()) > 3) scrollBy({ top: r.top - haut(), behavior: calme ? 'auto' : 'smooth' }); marche(); }
     function sous(e) { var r = cv.getBoundingClientRect(), x = cam.x + ((e.clientX - r.left) / k - W / 2) * cam.s, y = cam.y + ((e.clientY - r.top) / k - Hh / 2) * cam.s, m = -1, dm = 1.5; LI.forEach(function (t, i) { var a = (x - t[1]) / t[3], b = (y - t[2]) / t[4], d = a * a + b * b; if (d < dm) { dm = d; m = i; } }); return m; }
     q1('.tb-pa', v).addEventListener('click', function () { if (defile) scrollBy({ top: v.getBoundingClientRect().bottom - haut(), behavior: 'auto' }); else aller(-1); });
@@ -219,7 +226,7 @@
       dpr = Math.min(tel ? 1.6 : 1.5, (devicePixelRatio || 1) * k); if (window.TB_DPR) dpr = window.TB_DPR; cv.width = Math.round(W * dpr); cv.height = Math.round(Hh * dpr);
       if (defile) v.style.height = Hh + total() * hautDe() + 'px'; if (cur < 0) { cam = depart(); vol = null; } else { cam = but(cur); vol = null; } titres(); feuillets(); pages(); lis = -1; sale = true; voir(); }
     function voir() { if (mort) return; var r = v.getBoundingClientRect(), vh = innerHeight; vu = r.bottom > -40 && r.top < vh + 40; if (!defile && !vu && cur >= 0) { cur = -1; vol = null; feuille(-1); cam = depart(); v.classList.remove('tb-dep'); sale = true; }   /* quand on est passé à la suite, le tableau se referme */
-      if (!p0 && r.top < vh * 2.6) { p0 = true; charge('D', 'profondeur'); charge('G', 'fond'); charge('H', 'fond-profondeur'); if ((EC === 1 || EC === 2 || EC === 8) && !tel) charge('M', 'devant'); if (EC === 7 && !tel) charge('T', 'trait'); charge('P', 'tableau-m', function () { charge('P', 'tableau-g'); }); }
+      if (!p0 && r.top < vh * 2.6) { p0 = true; charge('D', 'profondeur'); charge('G', 'fond'); charge('H', 'fond-profondeur'); if ((EC === 1 || EC === 2 || EC === 8) && !tel && !Object.keys(DEV).length) charge('M', 'devant'); if (EC === 7 && !tel) charge('T', 'trait'); charge('P', 'tableau-m', function () { charge('P', 'tableau-g'); }); }
       if (r.top < vh * .55 && r.bottom > 0) { if (!la) { la = true; v.classList.add('tb-la'); } if (defile || EC === 8) charge2(); }
       /* la partie passe devant la feuille précédente (20) seulement tant que son haut est à l'écran : sur téléphone et tablette, une fois ce haut sorti, la garder devant fait disparaître la toile dans Chrome */
       if (nv && (tel || innerHeight > innerWidth)) { var zn = r.top > 8 ? '20' : ''; if (nv.style.zIndex !== zn) nv.style.zIndex = zn; }

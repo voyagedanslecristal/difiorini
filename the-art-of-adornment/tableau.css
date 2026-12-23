@@ -118,7 +118,7 @@ html.ec8 .tbv .tb-en:hover{letter-spacing:.24em}
 @media (min-width:761px){html.ec8 .tbv .cb-x{display:none}}
 @media (max-width:760px){html.tb.ec5 .tbv .tb-pa{display:none}html.tb.ec5 .tbv .tb-en{font-size:11px}}
 @media (max-width:760px){html.tb .nv.nv.nv .vtb.tbv{padding:0!important}}
-@media (max-width:760px){html.tb.ec5 .tbv .tb-en{white-space:nowrap}html.tb.ec5 .tbv .tb-e1{display:none}html.tb.ec5 .tbv .tb-bas{justify-content:flex-end}}
+@media (max-width:760px){html.tb.ec5 .tbv .tb-en{white-space:nowrap}html.tb.ec5 .tbv .tb-e1{width:min-content;min-width:12.5em;line-height:1.55}html.tb.ec5 .tbv .tb-bas{align-items:flex-end}}
 /* ───── la série : les sept tableaux, par lieu et par date, au pied de la partie ───── */
 html.tb .tbv .tb-sr{position:absolute;z-index:6;left:50%;bottom:calc(20*var(--tu));width:calc(1284*var(--tu));transform:translateX(-50%);display:flex;justify-content:space-between;opacity:0;transition:opacity .9s}
 html.tb .tbv.tb-la .tb-sr{opacity:1;transition:opacity 1s 1.1s}
