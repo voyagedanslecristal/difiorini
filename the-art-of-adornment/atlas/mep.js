@@ -1109,6 +1109,7 @@
   function yearOf(i) { var p = window.PL && window.PL[i]; return p && ATD[p.k] ? ATD[p.k][0] : 0; }
   function eraOf(y) { for (var e = 0; e < ERAS.length; e++) if (y >= ERAS[e].a && y <= ERAS[e].b) return e; return 5; }
   function dateOf(i) { var p = window.PL && window.PL[i]; return p && ATD[p.k] ? ATD[p.k][{ fr: 1, en: 2, it: 3, zh: 4 }[L4()]] : ''; }
+  window.__atDate = dateOf;   /* la frise (v21.js) écrit la date du lieu sans attendre la fiche */
   function pinXY(p) { var m = /translate\(([-\d.]+)px,\s*([-\d.]+)px\)/.exec(p.style.transform || ''); return m ? [+m[1], +m[2]] : null; }
   function vis(p) { return parseFloat(p.style.opacity) > .05; }
 
