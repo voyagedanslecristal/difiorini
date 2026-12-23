@@ -88,7 +88,7 @@
     var X = function (x, y, t, a, b, o, an) { E.push({ k: 'f', t: [x, y, t, an], a: a, b: b, c: 'tx', o: o }); };
     var Wv = function (fn, a, b, c, o) { E.push({ k: 'w', fn: fn, a: a, b: b, c: c || '', o: o }); };
     var FL = function (d, a, b, o, c) { E.push({ k: 'fl', d: d, a: a, b: b, o: o, c: c || '' }); };
-    var pts = function (cx, cy, rx, ry, n, a, b, o, g) { for (var j = 0; j < n; j++) { var u = j * 2.399, q = Math.sqrt((j + .5) / n); R(cx + rx * q * Math.cos(u), cy + ry * q * Math.sin(u), 1.7, a + (b - a) * .5 * j / n, b, 'pt', o); } };
+    var pts = function (cx, cy, rx, ry, n, a, b, o, g) { for (var j = 0; j < n; j++) { var u = j * 2.399, q = Math.sqrt((j + .5) / n); R(cx + rx * q * Math.cos(u), cy + ry * q * Math.sin(u), 1.1, a + (b - a) * .5 * j / n, b, 'pt', o); } };
     var S = function () { return 52; }, top = function (x, t) { return S(x, t); }, K = function (y) { return function () { return y; }; }, ond = function (x) { return 52 - 3 * Math.sin((x - 20) / 520 * Math.PI * 2); };
     var wv = function (y0, amp, k, ph) { return function (x, t) { return y0 + (typeof amp === 'function' ? amp(t) : amp) * Math.sin((x - 20) / 520 * Math.PI * k + (ph || 0)); }; };
     var samp = function (f, t, rev, lo) { var d = '', x; if (!rev) for (x = 20; x <= 540; x += 13) d += (d ? 'L' : 'M') + x + ' ' + f(x, t).toFixed(1); else for (x = 540; x >= 20; x -= 13) d += 'L' + x + ' ' + Math.max(f(x, t), lo(x, t)).toFixed(1); return d; };
@@ -101,6 +101,7 @@
     var sol = function () { S = ond; Lf(S, 'sf'); X(26, 44, 'surface', -1, 0); };
     var vallee = function (y1, a, b, x0) { x0 = x0 || 280; S = function (x, t) { var u = (x - x0) / 95; return ond(x) + (y1 - 52) * ease((t - a) / (b - a)) * Math.exp(-u * u); }; Lf(S, 'sf'); X(26, 44, 'surface', -1, 0); };
 
+    Bd(K(0), top, 'ci');
     if (ty === 'A') {
       Bd(top, wv(92, 3, 3), 'p1'); Bd(wv(92, 3, 3), wv(124, 4, 2, 1), 'p2'); Bd(wv(124, 4, 2, 1), K(158), 'p1b'); Bd(K(158), K(300), 'p3'); Fp('M20 158H540V300H20Z', 'gch', -1, 0); coupe();
       sol(); F(onde(92, 3, 3), -1, 0, 'ti'); F(onde(124, 4, 2, 1), -1, 0, 'ti'); F('M20 158H540', -1, 0, 'ti da'); halo(290, 246, 70, 1.1, 1.9, 2.7); X(26, 150, 'croûte', -1, 0); X(26, 288, prof || 'manteau', -1, 0);
@@ -193,21 +194,32 @@
 
   /* ——— le montage ——— */
   function el(tag, at, par) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (par) par.appendChild(e); return e; }
-  var UID = 0;
+  var UID = 0, ICI = (document.currentScript && document.currentScript.src || '').replace(/[^\/]*$/, '');
+  /* les lavis : une teinte d'aquarelle par roche */
+  var LAV = { p1: '#F0DC9C', p1b: '#F2C4B4', p2: '#B7D0E2', p3: '#F6C8B0', p3d: '#D6C6E8', p4: '#AFD3B8', p5: '#D2E6D6', p6: '#F4CCD0', p7: '#E8D096', pw: '#B0DDE6', ci: '#D6EAF0' };
+  /* la vraie pierre brute, rendue en volume une fois par pierre et par angle */
+  var M3 = null, VUES = {};
+  function vues(nom) {
+    if (!nom || !window.TAOAPierre3D) return null; if (VUES[nom]) return VUES[nom];
+    try { M3 = M3 || window.TAOAPierre3D.creer(); if (!M3 || M3.noms.indexOf(nom) < 0) return null; var c = document.createElement('canvas'); c.width = c.height = 380;
+      VUES[nom] = [.5, 2.3, 4.1].map(function (a) { M3.dessiner(c, nom, 0, a, 2, .78); return c.toDataURL('image/png'); }); } catch (err) { return null; }
+    return VUES[nom];
+  }
   function motifs() {
     if (document.getElementById('fo-defs')) return;
-    var h = function (id, w, hh, c) { return '<pattern id="fo-' + id + '" width="' + w + '" height="' + hh + '" patternUnits="userSpaceOnUse">' + c + '</pattern>'; }, st = 'fill="none" stroke="#26221E" stroke-width=".5" stroke-opacity=".3"', pt = 'fill="#26221E" fill-opacity=".34"';
+    var h = function (id, w, hh, c) { return '<pattern id="fo-' + id + '" width="' + w + '" height="' + hh + '" patternUnits="userSpaceOnUse">' + c + '</pattern>'; }, st = 'fill="none" stroke="#26221E" stroke-width=".42" stroke-opacity=".26"', pt = 'fill="#26221E" fill-opacity=".34"';
     var d = document.createElement('div'); d.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
     d.innerHTML = '<svg id="fo-defs" width="0" height="0" aria-hidden="true"><defs>' +
       h('p1', 6, 6, '<path d="M-1 7L7 -1" ' + st + '/>') + h('p1b', 10, 10, '<path d="M-1 11L11 -1" ' + st + '/>') + h('p2', 7, 7, '<path d="M-1 -1L8 8" ' + st + '/>') +
       h('p3', 14, 14, '<g ' + pt + '><circle cx="2" cy="3" r=".55"/><circle cx="9" cy="1.5" r=".5"/><circle cx="6" cy="8" r=".55"/><circle cx="12" cy="10.5" r=".5"/><circle cx="2.5" cy="12" r=".5"/></g>') +
       h('p3d', 9, 9, '<g ' + pt + '><circle cx="1.5" cy="2" r=".6"/><circle cx="6" cy="1" r=".5"/><circle cx="4" cy="5.5" r=".6"/><circle cx="8" cy="7" r=".5"/><circle cx="1.5" cy="7.5" r=".5"/></g>') +
       h('p4', 5, 5, '<path d="M-1 6L6 -1M-1 -1L6 6" ' + st + '/>') +
-      h('p5', 18, 10, '<path d="M0 .5H18M0 5.5H18M5 .5V5.5M14 5.5V10.5" ' + st + '/>') +
+      h('p5', 22, 9, '<path d="M0 .5H22M0 5H22" ' + st + '/><path d="M6 .5V5M17 5V9.5" ' + st + ' opacity=".55"/>') +
       h('p6', 16, 16, '<path d="M2 3l3 1M10 2l-1 3M13 9l2-2M5 10l2 2M9 13h3M1 14l1-3M7 6l2 1" ' + st + '/>') +
       h('p7', 5, 40, '<path d="M1.5 0V40M4 6V30" ' + st + '/>') +
       h('pw', 26, 9, '<path d="M2 2.5h9M15 7h8" ' + st + '/>') +
-      '<linearGradient id="fo-gch" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#26221E" stop-opacity="0"/><stop offset="1" stop-color="#26221E" stop-opacity=".2"/></linearGradient></defs></svg>';
+      '<pattern id="fo-gn" width="300" height="300" patternUnits="userSpaceOnUse"><image href="' + ICI + 'lavis.webp" width="300" height="300" preserveAspectRatio="none"/></pattern>' +
+      '<linearGradient id="fo-gch" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#D2573A" stop-opacity="0"/><stop offset="1" stop-color="#D2573A" stop-opacity=".24"/></linearGradient></defs></svg>';
     document.body.appendChild(d);
   }
   function monter(box) {
@@ -219,13 +231,17 @@
     box.querySelector('.fo-n').textContent = nom;
     box.querySelector('.fo-v').appendChild(svg); motifs(); var uid = 'fo-g' + (++UID);
     el('defs', {}, svg).innerHTML = '<radialGradient id="' + uid + '"><stop offset="0" style="stop-color:var(--fo-c);stop-opacity:.42"/><stop offset="1" style="stop-color:var(--fo-c);stop-opacity:0"/></radialGradient>';
+    var im = vues(box.dataset.n), nc = 0;
     E.forEach(function (e) {
-      if (e.k === 'c') { e.n = el('g', { 'class': 'cr' }, svg); var r = e.r; el('path', { d: 'M0 ' + (-r) + 'L' + .55 * r + ' ' + (-.45 * r) + 'V' + .45 * r + 'L0 ' + r + 'L' + (-.55 * r) + ' ' + .45 * r + 'V' + (-.45 * r) + 'Z' }, e.n); el('path', { d: 'M0 ' + (-r) + 'L' + .55 * r + ' ' + (-.45 * r) + 'V' + .45 * r + 'L0 ' + r + 'L' + .2 * r + ' ' + .45 * r + 'V' + (-.45 * r) + 'Z', 'class': 'om' }, e.n); el('path', { d: 'M0 ' + (-r) + 'L' + (-.55 * r) + ' ' + (-.45 * r) + 'V' + .45 * r + 'L0 ' + r + 'L' + (-.2 * r) + ' ' + .45 * r + 'V' + (-.45 * r) + 'Z', 'class': 'lu' }, e.n); el('path', { d: 'M0 ' + (-r) + 'L' + (-.2 * r) + ' ' + (-.45 * r) + 'V' + .45 * r + 'L0 ' + r + 'M0 ' + (-r) + 'L' + .2 * r + ' ' + (-.45 * r) + 'V' + .45 * r + 'L0 ' + r + 'M' + (-.55 * r) + ' ' + (-.45 * r) + 'H' + .55 * r + 'M' + (-.55 * r) + ' ' + .45 * r + 'H' + .55 * r, 'class': 'ar' }, e.n); }
+      if (e.c === 'bd' && LAV[e.pat]) { e.n2 = el('path', { 'class': 'lv' }, svg); e.n2.style.fill = e.n2.style.stroke = LAV[e.pat]; if (e.d) e.n2.setAttribute('d', e.d); }
+      if (e.k === 'c' && im) { e.n = el('g', { 'class': 'cr c3' }, svg); var q = e.r * 1.8; el('ellipse', { cx: 0, cy: q * .62, rx: q * .62, ry: q * .16 }, e.n); el('image', { href: im[nc++ % im.length], x: -q, y: -q, width: 2 * q, height: 2 * q }, e.n); e.rot = (e.rot % 50) - 25; }
+      else if (e.k === 'c') { e.n = el('g', { 'class': 'cr' }, svg); var r = e.r; el('path', { d: 'M0 ' + (-r) + 'L' + .55 * r + ' ' + (-.45 * r) + 'V' + .45 * r + 'L0 ' + r + 'L' + (-.55 * r) + ' ' + .45 * r + 'V' + (-.45 * r) + 'Z' }, e.n); el('path', { d: 'M0 ' + (-r) + 'L' + .55 * r + ' ' + (-.45 * r) + 'V' + .45 * r + 'L0 ' + r + 'L' + .2 * r + ' ' + .45 * r + 'V' + (-.45 * r) + 'Z', 'class': 'om' }, e.n); el('path', { d: 'M0 ' + (-r) + 'L' + (-.55 * r) + ' ' + (-.45 * r) + 'V' + .45 * r + 'L0 ' + r + 'L' + (-.2 * r) + ' ' + .45 * r + 'V' + (-.45 * r) + 'Z', 'class': 'lu' }, e.n); el('path', { d: 'M0 ' + (-r) + 'L' + (-.2 * r) + ' ' + (-.45 * r) + 'V' + .45 * r + 'L0 ' + r + 'M0 ' + (-r) + 'L' + .2 * r + ' ' + (-.45 * r) + 'V' + .45 * r + 'L0 ' + r + 'M' + (-.55 * r) + ' ' + (-.45 * r) + 'H' + .55 * r + 'M' + (-.55 * r) + ' ' + .45 * r + 'H' + .55 * r, 'class': 'ar' }, e.n); }
       else if (e.t) { e.n = el('text', { x: e.t[0], y: e.t[1], 'class': e.c, 'text-anchor': e.t[3] === 'm' ? 'middle' : e.t[3] === 'e' ? 'end' : 'start' }, svg); e.n.textContent = e.t[2]; }
       else if (e.r) e.n = el('circle', { cx: e.r[0], cy: e.r[1], r: e.r[2], 'class': e.c }, svg);
       else { e.n = el('path', { 'class': (e.k === 'fl' ? 'fl ' : '') + e.c }, svg); if (e.d) e.n.setAttribute('d', e.d); if (e.k === 'l') { e.n.setAttribute('pathLength', 1); e.n.setAttribute('stroke-dasharray', 1); } }
-      if (e.pat) e.n.style.fill = 'url(#' + (e.pat === 'G' ? uid : 'fo-' + e.pat) + ')';
+      if (e.pat) e.n.style.fill = e.pat === 'ci' ? 'none' : 'url(#' + (e.pat === 'G' ? uid : 'fo-' + e.pat) + ')';
     });
+    el('rect', { x: 0, y: 0, width: W, height: H, 'class': 'gn' }, svg).style.fill = 'url(#fo-gn)';
     var lis = [].slice.call(box.querySelectorAll('.fo-ol li')), st = { T: 0, on: false, pk: -1 };
     /* les instruments : mesures du temps en cours, chemin profondeur–température, composition */
     var ms = MES[s] || MES[rc[0]], du = DUR[s] || DUR[rc[0]], cam = CAM[rc[0]], dd = box.querySelectorAll('.fo-m dd'), vivant = 'GHIJ'.indexOf(rc[0]) >= 0;
@@ -256,9 +272,9 @@
         if (e.k === 'c') { e.n.setAttribute('transform', 'translate(' + (e.x + (e.mv ? e.mv[0] * ease((t - e.mv[2]) / (e.mv[3] - e.mv[2])) : 0)).toFixed(1) + ' ' + (e.y + (e.mv ? e.mv[1] * ease((t - e.mv[2]) / (e.mv[3] - e.mv[2])) : 0)).toFixed(1) + ') rotate(' + e.rot + ') scale(' + Math.max(.001, p).toFixed(3) + ')'); e.n.style.opacity = out; return; }
         if (tr) e.n.setAttribute('transform', tr);
         if (e.k === 'l') { if (p >= 1) e.n.removeAttribute('stroke-dasharray'); else { e.n.setAttribute('stroke-dasharray', 1); e.n.setAttribute('stroke-dashoffset', (1 - p).toFixed(3)); } e.n.style.opacity = p > 0 ? out : 0; }
-        else if (e.k === 'w') { e.n.setAttribute('d', e.fn(t)); e.n.style.opacity = p * out; }
+        else if (e.k === 'w') { var dd2 = e.fn(t); e.n.setAttribute('d', dd2); e.n.style.opacity = p * out; if (e.n2) { e.n2.setAttribute('d', dd2); e.n2.style.opacity = p * out; } }
         else if (e.k === 'fl') { e.n.style.opacity = p * out; e.n.setAttribute('stroke-dashoffset', (-t * 26).toFixed(1)); }
-        else e.n.style.opacity = p * out;
+        else { e.n.style.opacity = p * out; if (e.n2) e.n2.style.opacity = p * out; }
       });
       var k = Math.min(3, Math.floor(t)); if (k !== st.pk) { st.pk = k; lis.forEach(function (li, i) { li.className = i === k ? 'on' : i < k ? 'vu' : ''; }); }
       box.classList.toggle('fo-fin', t >= 4); instruments(Math.min(t, 3.999));

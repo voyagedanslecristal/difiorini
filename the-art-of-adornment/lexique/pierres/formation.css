@@ -121,3 +121,13 @@ html.fo-ou{overflow:hidden}
   .fo-m dd{font-size:21px}
   .fo-gd .fo-f,.fo-gd .fo-pt{display:block;margin-top:14px}.fo-gd.fo-vi .fo-pt{display:none}
 }
+
+/* l'aquarelle : lavis de couleur sous la gravure, grain du pigment, pierre brute en volume */
+.fo{--fo-pa:#FBF7EC}
+.fo-v path.lv{fill-opacity:.62;stroke-opacity:.7;stroke-width:1.2}
+.fo-v rect.gn{mix-blend-mode:multiply;pointer-events:none}
+.fo-v path{stroke-width:.75}.fo-v .sf{stroke-width:1.05}.fo-v .ti{stroke-width:.5;opacity:.38}
+.fo-v .cr.c3 ellipse{fill:#26221E;fill-opacity:.16;filter:blur(1.2px)}
+.fo-v .cr.c3 image{filter:drop-shadow(0 .6px .8px rgba(38,34,30,.28))}
+.fo-v text{font:italic 400 9px/1 var(--g);letter-spacing:.02em;text-transform:none;fill:var(--ink);fill-opacity:.72}
+.fo-v{box-shadow:0 0 0 5px var(--fo-pa),0 0 0 6px rgba(38,34,30,.16);margin:6px}
