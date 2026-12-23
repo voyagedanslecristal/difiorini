@@ -49,6 +49,8 @@
     'html .zst.zdc6 .zk b,html .zst.zdc6 .zk p{color:#2A241E!important;text-shadow:0 0 10px rgba(247,243,235,.9),0 0 26px rgba(247,243,235,.7)!important}' +
     /* une scène de nuit (nuit : 1 sur sa toile) : les textes posés sur le paysage passent à l'encre claire */
     'html .zst.zdc6 .zk b,html .zst.zdc6 .zk p,html .zst.zdc6 .zk small{transition:color .7s,text-shadow .7s}' +
+    /* devant de vraies façades : la même encre, dans une brume un peu plus dense, pour que la phrase se lise sur les fenêtres */
+    'html .zst.zdc6.zlieu .zk b,html .zst.zdc6.zlieu .zk p,html .zst.zdc6.zlieu .zk small{text-shadow:0 0 2px rgba(240,234,222,.9),0 0 9px rgba(240,234,222,.95),0 0 22px rgba(240,234,222,.9),0 0 46px rgba(240,234,222,.75)!important}html .zst.zdc6.zlieu .zk small{color:#2A241E!important}' +
     'html .zst.zdc6.znuit .zk b,html .zst.zdc6.znuit .zk p,html .zst.zdc6.znuit .zk small{color:#F8F1E3!important;text-shadow:0 0 3px rgba(28,20,18,.6),0 0 14px rgba(28,20,18,.75),0 0 36px rgba(28,20,18,.55)!important}' +
     /* la nuit tout à fait tombée (grand.js) : le cartel de verre d'un ordinateur prend l'encre du ciel, et ses mots deviennent clairs ; celui du téléphone reste de papier */
     '@media(min-width:761px){html .zst.zdc6 .zca,html .zst.zdc6 .zca .zp,html .zst.zdc6 .zca .zc2,html .zst.zdc6 .zca .zr{transition:opacity .45s ease,color .6s ease,background-color .6s ease,border-color .6s ease}' +

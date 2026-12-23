@@ -46,7 +46,7 @@
     'float pil(float x,float e,float g,float f){float a=min(0.,min(-e,-e-g)),b=max(0.,max(-e,-e-g)),h=.5*pA.z/pA.x,H=.5*pA.w/(pA.x*pB.w),K=pB.w;return max(cr(x,a-h,b+h,f),cr(x/K,a/K-H,b/K+H,f/K));}' +
     'float alg(float y,float e,float g,float h,float f){return cr(y,min(0.,min(-e,-e-g)),h+max(0.,max(-e,-e-g)),f);}' +
     'vec3 ciel(float e){e=max(e,0.);vec3 c=mix(mix(cM,cH,exp(-e*9.5)),cZ,pow(1.-exp(-e*5.),1.7));return mix(c,cB,exp(-e*26.));}' +
-    'void main(){float o=floor(vV.w+.5),st=floor(cT.w+.5),id=cW.w;vec3 V=vV.xyz;float D=max(V.z,.01),px=D/uL.z,nu=uL.y;vec3 li=texture2D(uI,vU.xy).rgb;li*=li;' +
+    'void main(){float o=floor(vV.w+.5),st=floor(cT.w+.5),id=cW.w;vec3 V=vV.xyz;float D=max(V.z,.01),px=D/uL.z,nu=uL.y;vec3 li=texture2D(uI,vU.xy).rgb;li*=li;li.r=max(li.r,.13);' +
     ' vec3 am=cA*(li.r+li.b*vec3(.72,.60,.46)),so=cS*li.g*uL.w,W=cW.rgb,c;' +
     ' float s1=texture2D(uG,vec2(vU.z*.017+id*.37,vU.w*.0031+id*.11)).r,s2=texture2D(uG,vU.zw*vec2(.031,.027)+id*.21).r;' +
     ' vec3 te=(1.+(s1-.5)*.6+(s2-.5)*.35)*mix(vec3(.94,.98,1.04),vec3(1.06,1.,.92),h1(vec2(id,3.)))*(.86+.24*h1(vec2(id,7.)));W*=te;' +
