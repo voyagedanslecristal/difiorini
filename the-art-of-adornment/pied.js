@@ -85,8 +85,8 @@
     if (P && l !== lv && tx === tv && (ta = ta || Date.now()) > Date.now() - 2500) { setTimeout(veille, 200); return; }
     ta = 0; lv = l; tv = tx; sig = k;
     var tous = $('a', ft), cols = $('.pv-cap', ft).map(function (c) { return $('a', c.nextElementSibling); }), sv = MOTS[l].s, base = (window.TAOA_BASE || '') + '/lexique/';
-    /* « À propos » et « Contact » sont pris en charge par apropos.js */
-    function un(a, i) { var n = a === cols[1][0] ? '#a-propos' : a === cols[1][2] ? '#contact' : ''; return '<a href="' + (n || esc(a.getAttribute('href') || '#')) + '"' + (n ? '' : ' data-i="' + tous.indexOf(a) + '"') + '>' + esc(a.textContent) + '</a>'; }
+    /* « À propos » et « Contact » ont leur page, a-propos/ : l'adresse est écrite ici même, pour que ces deux liens ne dépendent pas du moment où apropos.js récrit les ancres */
+    function un(a, i) { var ap = (window.TAOA_BASE || '') + '/a-propos/', n = a === cols[1][0] ? ap : a === cols[1][2] ? ap + '#contact' : ''; return '<a href="' + (n || esc(a.getAttribute('href') || '#')) + '"' + (n ? '' : ' data-i="' + tous.indexOf(a) + '"') + '>' + esc(a.textContent) + '</a>'; }
     var tag = (q('.pv-ft .pv-dim', host) || { textContent: '' }).textContent.replace(/[{}]/g, '').trim(), bl = $('.pv-bl span', host).map(function (x) { return x.textContent; }), cr = (q('.cr', host) || { textContent: '' }).textContent;
     var svg = function (e, c, a) { return '<svg class="' + c + '" viewBox="' + e.getAttribute('viewBox') + '" ' + a + '>' + e.innerHTML + '</svg>'; };
     if (!P) {
