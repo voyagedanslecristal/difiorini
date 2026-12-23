@@ -143,6 +143,7 @@
           <section class="sl-s sl-ci"><h4>Zotero, EndNote</h4><div><p class="sl-tx sl-t0">Le fichier RIS s’ouvre dans tous les logiciels de bibliographie.</p><div class="sl-bt"><button data-a="ris">Télécharger (.ris)</button><button data-a="lien">Copier le permalien</button><button data-a="print">Imprimer la notice</button></div></div></section>`;
       return `
         <section class="sl-s"><h4>Définition</h4><div><p class="sl-df">${esc(p.t[0])}</p>${p.t.slice(1).map(t => `<p class="sl-tx">${esc(t)}</p>`).join('')}</div></section>
+        ${window.TAOAFormation && TAOAFormation.a(p.s) ? `<section class="sl-s cb-fo"><h4>Formation</h4><div class="fo" data-s="${p.s}" data-c="${p.d3 ? 'rgb(' + MOTEUR.couleur(p.n).map(v => Math.round(255 * Math.pow(Math.min(1, v), 1 / 2.2))).join(',') + ')' : '#888'}"></div></section>` : ''}
         ${p.h0 != null || p.f ? `<section class="sl-s sl-ic cb-fm"><h4>Fiche minéralogique</h4><dl>
           ${row('Espèce', esc(p.esp))}${row('Classe', esc(p.cl))}${row('Composition', esc(p.f))}${row('Système cristallin', esc(cap(p.sy)))}
           ${row('Dureté de Mohs', p.h0 == null ? '' : `<span class="cb-dv">${esc(p.dur)}</span>${regle(p)}`)}${row('Indice de réfraction', esc(p.ir))}${row('Densité', esc(p.d))}
@@ -248,6 +249,7 @@
       V.t = V.but = 1; V.jeu = 0; root.classList.remove('cb-j'); V.inc = .72; etape(); V.sale = true; if (!p.d3) cv.getContext('2d').clearRect(0, 0, cv.width, cv.height);
       document.title = p.n + ' · Lexique des pierres · The Art of Adornment';
       if (!quiet) history.replaceState(null, '', '#pierre-' + p.s);
+      root.dispatchEvent(new Event('cb:notice'));   /* telephone.js */
     }
     /* ---------- le téléphone : la notice d’abord ; le registre ouvre l’index, tout entier sur un écran ---------- */
     const petit = window.matchMedia('(max-width:760px)');
@@ -302,6 +304,7 @@
     mohs(); run();
     const h0 = location.hash.replace('#pierre-', '');
     open(by[h0] || P[1] || P[0], !by[h0]);
-    window.CB = { open: s => open(by[s]), t: v => { V.jeu = 0; V.t = V.but = v; etape(); V.sale = true; }, ang: a => { V.ang = a; V.vit = 0; V.sale = true; }, tab: t => { tab = t; open(cur, 1); }, q: v => { inp.value = v; run(); }, jouer };
+    window.CB = { P, cur: () => cur, ouvrir: s => open(by[s], 1), open: s => open(by[s]), t: v => { V.jeu = 0; V.t = V.but = v; etape(); V.sale = true; }, ang: a => { V.ang = a; V.vit = 0; V.sale = true; }, tab: t => { tab = t; open(cur, 1); }, q: v => { inp.value = v; run(); }, jouer };
+    root.dispatchEvent(new Event('cb:pret'));
   });
 })();

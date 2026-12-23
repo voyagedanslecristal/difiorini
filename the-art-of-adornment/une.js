@@ -1,22 +1,27 @@
 /* LA UNE DE LA REVUE, validée les 17 et 18 décembre 2026.
-   Quatre œuvres se succèdent en fondu sous le titre d'un seul essai, des traits fins pour repère.
+   Cinq œuvres se succèdent en fondu, une par essai de la une : chaque tableau parle du sujet de son essai (22 décembre 2026).
    Sur grand écran, une figure de chaque œuvre passe toujours devant les lettres d'ADORNMENT, et les filets des rubriques s'ouvrent autour d'elle.
-   Pour ajouter une œuvre : une-<clé>.webp (2 800 px de large), une-<clé>-m.webp (1 700 px, petits écrans), une-<clé>-tete.webp (la figure détourée, qui sert de masque), puis une ligne ci-dessous. */
+   Pour ajouter une œuvre : une-<clé>.webp (2 800 px de large), une-<clé>-m.webp (1 700 px, petits écrans), une-<clé>-tete.webp (la figure détourée, qui sert de masque), puis une ligne ci-dessous. Si un essai de la une change, lui choisir son tableau ici. */
 (function () {
   var nav = document.querySelector('nav.tb'), host = document.getElementById('host'), root = document.documentElement; if (!nav || !host) return;
-  /* r : hauteur/largeur de l'image ; f : cadre de la figure détourée ; x et y : où tombent son milieu et son sommet, en part de la largeur du titre ;
+  /* e : l'essai dont parle le tableau ; m : hauteur/largeur de l'image pour petits écrans, si elle est plus haute ; km et cm : l'œuvre et sa légende, si le petit écran en montre une autre ;
+     r : hauteur/largeur de l'image ; f : cadre de la figure détourée ; x et y : où tombent son milieu et son sommet, en part de la largeur du titre ;
      g : l'ouverture des filets ; p : petit écran [point de l'image x, y, place x, y dans la fenêtre, grossissement] */
   var O = [
-    { k: 'alma', r: 1880 / 2800, f: [.76582, .31748, .10493, .18841], x: .836, y: .146, g: [.765, .88], p: [.79, .40, .60, .36, 1.12], c: ['Lawrence Alma-Tadema, La Rencontre d’Antoine et Cléopâtre, 1885 · Collection particulière', 'Lawrence Alma-Tadema, The Meeting of Antony and Cleopatra, 1885 · Private collection', 'Lawrence Alma-Tadema, L’incontro di Antonio e Cleopatra, 1885 · Collezione privata', '劳伦斯·阿尔玛-塔德玛，《安东尼与克莱奥帕特拉的会面》，1885年 · 私人收藏'] },
-    { k: 'rubens', r: 1526 / 2800, f: [.74209, .18304, .18735, .2394], x: .904, y: .150, g: [.785, .935], p: [.63, .38, .52, .42, 1.05], c: ['Pierre Paul Rubens, Le Couronnement de Marie de Médicis à Saint-Denis, 1622-1625 · Musée du Louvre, Paris', 'Peter Paul Rubens, The Coronation of Marie de’ Medici at Saint-Denis, 1622–1625 · Musée du Louvre, Paris', 'Pieter Paul Rubens, L’incoronazione di Maria de’ Medici a Saint-Denis, 1622-1625 · Museo del Louvre, Parigi', '彼得·保罗·鲁本斯，《玛丽·德·美第奇在圣但尼加冕》，1622–1625年 · 卢浮宫博物馆，巴黎'] },
-    { k: 'cosimo', r: 1873 / 2800, f: [.32026, .10909, .46502, .40045], x: .567, y: .103, g: [.33, .785], p: [.50, .40, .55, .34, 1], c: ['Piero di Cosimo, Portrait de femme, dit de Simonetta Vespucci, vers 1490 · Musée Condé, Chantilly', 'Piero di Cosimo, Portrait of a Woman, said to be Simonetta Vespucci, c. 1490 · Musée Condé, Chantilly', 'Piero di Cosimo, Ritratto di donna, detto di Simonetta Vespucci, 1490 circa · Musée Condé, Chantilly', '皮耶罗·迪·科西莫，《女子肖像》（传为西莫内塔·韦斯普奇），约1490年 · 孔代博物馆，尚蒂伊'] },
-    { k: 'tiepolo', r: 1880 / 2800, f: [.72993, .28442, .19678, .19429], x: .899, y: .142, g: [.755, .925], p: [.36, .52, .48, .38, 1.15], c: ['Giambattista Tiepolo, Le Banquet de Cléopâtre, 1743-1744 · National Gallery of Victoria, Melbourne', 'Giambattista Tiepolo, The Banquet of Cleopatra, 1743–1744 · National Gallery of Victoria, Melbourne', 'Giambattista Tiepolo, Il banchetto di Cleopatra, 1743-1744 · National Gallery of Victoria, Melbourne', '詹巴蒂斯塔·提埃波罗，《克莱奥帕特拉的宴会》，1743–1744年 · 维多利亚国立美术馆，墨尔本'] }
+    { k: 'rubens', e: 'public-luxury', r: 1526 / 2800, f: [.74209, .18304, .18735, .2394], x: .904, y: .150, g: [.785, .935], p: [.63, .38, .52, .42, 1.05], c: ['Pierre Paul Rubens, Le Couronnement de Marie de Médicis à Saint-Denis, 1622-1625 · Musée du Louvre, Paris', 'Peter Paul Rubens, The Coronation of Marie de’ Medici at Saint-Denis, 1622–1625 · Musée du Louvre, Paris', 'Pieter Paul Rubens, L’incoronazione di Maria de’ Medici a Saint-Denis, 1622-1625 · Museo del Louvre, Parigi', '彼得·保罗·鲁本斯，《玛丽·德·美第奇在圣但尼加冕》，1622–1625年 · 卢浮宫博物馆，巴黎'] },
+    { k: 'lavoisier', e: 'lab-grown', r: 1880 / 2800, f: [0.38464, 0.15532, 0.1525, 0.21702], x: .56, y: 0.125, g: [0.385, 0.538], m: 2258 / 1700, p: [.52, .33, .5, .33, 1], c: ['Jacques Louis David, Antoine Laurent Lavoisier et son épouse, 1788 · The Metropolitan Museum of Art, New York', 'Jacques Louis David, Antoine Laurent Lavoisier and His Wife, 1788 · The Metropolitan Museum of Art, New York', 'Jacques-Louis David, Antoine-Laurent Lavoisier e sua moglie, 1788 · The Metropolitan Museum of Art, New York', '雅克-路易·大卫，《拉瓦锡夫妇像》，1788年 · 大都会艺术博物馆，纽约'] },
+    { k: 'vermeer', e: 'trust', r: 1880 / 2800, f: [0.69071, 0.15213, 0.17214, 0.22021], x: 0.84, y: 0.125, g: [0.69, 0.865], m: 1922 / 1700, p: [.70, .33, .62, .33, 1], c: ['Johannes Vermeer, La Femme à la balance, vers 1664 · National Gallery of Art, Washington', 'Johannes Vermeer, Woman Holding a Balance, c. 1664 · National Gallery of Art, Washington', 'Johannes Vermeer, Donna con bilancia, 1664 circa · National Gallery of Art, Washington', '约翰内斯·维米尔，《持天平的女子》，约1664年 · 美国国家美术馆，华盛顿'] },
+    { k: 'pearce', e: 'hand', r: 1880 / 2800, f: [0.375, 0.15266, 0.21286, 0.21968], x: 0.477, y: 0.125, g: [0.375, 0.59], m: 2213 / 1700, p: [.45, .33, .5, .33, 1], c: ['Charles Sprague Pearce, Le Joaillier arabe, vers 1882 · The Metropolitan Museum of Art, New York', 'Charles Sprague Pearce, The Arab Jeweler, c. 1882 · The Metropolitan Museum of Art, New York', 'Charles Sprague Pearce, Il gioielliere arabo, 1882 circa · The Metropolitan Museum of Art, New York', '查尔斯·斯普拉格·皮尔斯，《阿拉伯珠宝匠》，约1882年 · 大都会艺术博物馆，纽约'] },
+    /* au téléphone, la Médée de Sandys, en hauteur : la main sur ses colliers de corail ; sur grand écran elle serait coupée au visage */
+    { k: 'cosimo', e: 'virtues', r: 1873 / 2800, f: [.32026, .10909, .46502, .40045], x: .567, y: .103, g: [.33, .785], km: 'medee', m: 2283 / 1700, p: [.47, .33, .66, .33, 1], c: ['Piero di Cosimo, Portrait de femme, dit de Simonetta Vespucci, vers 1490 · Musée Condé, Chantilly', 'Piero di Cosimo, Portrait of a Woman, said to be Simonetta Vespucci, c. 1490 · Musée Condé, Chantilly', 'Piero di Cosimo, Ritratto di donna, detto di Simonetta Vespucci, 1490 circa · Musée Condé, Chantilly', '皮耶罗·迪·科西莫，《女子肖像》（传为西莫内塔·韦斯普奇），约1490年 · 孔代博物馆，尚蒂伊'],
+      cm: ['Frederick Sandys, Médée, 1866-1868 · Birmingham Museum and Art Gallery', 'Frederick Sandys, Medea, 1866–1868 · Birmingham Museum and Art Gallery', 'Frederick Sandys, Medea, 1866-1868 · Birmingham Museum and Art Gallery', '弗雷德里克·桑迪斯，《美狄亚》，1866–1868年 · 伯明翰博物馆与美术馆'] }
   ], PAS = 6500, FONDU = 1900;
   var mq = window.matchMedia('(min-width:1100px),(min-width:1020px) and (orientation:landscape)'), calme = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
-  var cur = 0, jeton = 0, minuteur = 0, tenu = calme, cadre = 0, attente = 0;
+  var cur = +(new URLSearchParams(location.search).get('hbi') || 0) % O.length, jeton = 0, minuteur = 0, tenu = calme || /[?&]hbi=/.test(location.search), cadre = 0, attente = 0;
   function el(t, c) { var e = document.createElement(t); if (c) e.className = c; return e; }
   function lg() { return Math.max(0, ['fr', 'en', 'it', 'zh'].indexOf(window.TAOA ? TAOA.lang() : 'fr')); }
-  function fichier(o) { return 'une-' + o.k + (mq.matches ? '' : '-m') + '.webp'; }
+  function credit(o) { return (!mq.matches && o.cm || o.c)[lg()]; }
+  function fichier(o) { return mq.matches ? 'une-' + o.k + '.webp' : 'une-' + (o.km || o.k) + '-m.webp'; }
   var V1 = 'linear-gradient(180deg,rgba(16,12,9,.66),rgba(16,12,9,.42) 55%,rgba(16,12,9,0))', V2 = 'linear-gradient(180deg,rgba(16,12,9,0) 26%,rgba(16,12,9,.56) 58%,rgba(16,12,9,.92) 100%)';
   try { ['--f0', '--f1'].forEach(function (n) { CSS.registerProperty({ name: n, syntax: '<length>', inherits: true, initialValue: '0px' }); }); } catch (e) {}
   var A = 'html.une-n.ovh nav.tb.ov ', css = [
@@ -40,7 +45,7 @@
 
   /* place l'image : le point (ax, ay) tombe en (tx, ty), sans jamais découvrir un bord */
   function poser(o, W, H, hw, grand) {
-    var h1 = W * o.r, ax, ay, tx, ty, s = 1;
+    var h1 = W * (!mq.matches && o.m || o.r), ax, ay, tx, ty, s = 1;
     if (grand) { ax = o.f[0] + o.f[2] / 2; ay = o.f[1]; tx = Math.max((W - hw) / 2 + o.x * hw, W - (1 - ax) * W * 1.3); ty = o.y * hw; } else { ax = o.p[0]; ay = o.p[1]; tx = o.p[2] * W; ty = o.p[3] * H; s = o.p[4]; }
     s = Math.max(s, H / h1, tx / (ax * W), (W - tx) / ((1 - ax) * W), ty / (ay * h1), (H - ty) / ((1 - ay) * h1));
     return { x: tx - ax * W * s, y: ty - ay * h1 * s, w: W * s, h: h1 * s };
@@ -75,13 +80,13 @@
     }
   }
   function bientot() { if (!cadre) cadre = requestAnimationFrame(function () { cadre = 0; monter(); ranger(); }); }
-  function legende(h, i) { h.querySelector('.hr-c').textContent = O[i].c[lg()]; [].forEach.call(h.querySelectorAll('.hr-n button'), function (b, k) { b.setAttribute('aria-current', k === i ? 'true' : 'false'); }); }
-  function image(i, cls) { var im = new Image(); im.alt = O[i].c[lg()]; im.decoding = 'async'; im.dataset.i = i; im.className = cls || ''; im.src = fichier(O[i]); return im; }
+  function legende(h, i) { h.querySelector('.hr-c').textContent = credit(O[i]); [].forEach.call(h.querySelectorAll('.hr-n button'), function (b, k) { b.setAttribute('aria-current', k === i ? 'true' : 'false'); }); }
+  function image(i, cls) { var im = new Image(); im.alt = credit(O[i]); im.decoding = 'async'; im.dataset.i = i; im.className = cls || ''; im.src = fichier(O[i]); return im; }
   function figure(i, cls) { var e = el('i', cls); e.dataset.i = i; return e; }
   function monter() {
     var h = host.querySelector('.hr-f'), sl = h && h.querySelector('.hr-sl'); if (!sl || sl.firstChild) return;
     sl.appendChild(image(cur)); fig.textContent = ''; fig.appendChild(figure(cur));
-    var n = el('div', 'hr-n'); O.forEach(function (o, i) { var b = el('button'); b.type = 'button'; b.setAttribute('aria-label', o.c[lg()]); b.addEventListener('click', function (e) { e.stopPropagation(); tenu = true; aller(i); }); n.appendChild(b); }); h.appendChild(n);
+    var n = el('div', 'hr-n'); O.forEach(function (o, i) { var b = el('button'); b.type = 'button'; b.setAttribute('aria-label', credit(o)); b.addEventListener('click', function (e) { e.stopPropagation(); tenu = true; aller(i); }); n.appendChild(b); }); h.appendChild(n);
     legende(h, cur); prevoir(); court(h);
   }
   /* au téléphone, une phrase suffit sous le titre */
@@ -89,7 +94,7 @@
   function aller(i, seul) {
     var h = host.querySelector('.hr-f'), sl = h && h.querySelector('.hr-sl'); if (!sl) return; var j = ++jeton, im = image(i, 'une-in'), mk = new Image(), mf = new Image(); mk.src = 'une-' + O[i].k + '-tete.webp'; mf.src = 'une-' + O[i].k + '-fil.webp?v=2210';
     Promise.all([im.decode ? im.decode() : 0, mq.matches && mk.decode ? mk.decode() : 0, mq.matches && mf.decode ? mf.decode().catch(function () {}) : 0]).then(function () {
-      if (j !== jeton || !sl.isConnected) return; if (i === cur) { prevoir(); return; } cur = i; dispatchEvent(new CustomEvent('une-tableau', { detail: { seul: seul } }));
+      if (j !== jeton || !sl.isConnected) return; if (i === cur) { prevoir(); return; } cur = i; dispatchEvent(new CustomEvent('une-tableau', { detail: { seul: seul, essai: O[i].e } }));
       [].forEach.call(fig.querySelectorAll(':scope > i'), function (e) { e.className = 'une-out'; }); fig.appendChild(figure(i, 'une-in')); sl.appendChild(im); legende(h, i); ranger(); prevoir();
       clearTimeout(attente); attente = setTimeout(function () { while (sl.children.length > 1) sl.removeChild(sl.firstChild); var vx = fig.querySelectorAll(':scope > i'); for (var q = 0; q < vx.length - 1; q++) { if (vx[q]._fil) vx[q]._fil.remove(); fig.removeChild(vx[q]); } }, FONDU + 150);
     }, function () { if (j === jeton) prevoir(); });
@@ -98,9 +103,9 @@
     clearTimeout(minuteur); if (tenu) return;
     minuteur = setTimeout(function () { var h = host.querySelector('.hr-f'); if (!h || document.hidden || !h.offsetParent || window.scrollY > h.offsetHeight || (window.TAOA_UNE_TENUE && TAOA_UNE_TENUE())) { prevoir(); return; } aller((cur + 1) % O.length, true); }, PAS);
   }
-  window.TAOA_UNE = { suivant: function () { aller((cur + 1) % O.length); } };   /* pour bande.js */
+  window.TAOA_UNE = { essais: O.map(function (o) { return o.e; }), essai: function () { return O[cur].e; }, pas: PAS, montrer: function (e) { O.forEach(function (o, i) { if (o.e === e) aller(i); }); } };   /* pour bande.js */
   window.addEventListener('resize', bientot);
-  if (mq.addEventListener) mq.addEventListener('change', function () { var h = host.querySelector('.hr-f'), im = h && h.querySelector('.hr-sl img:last-child'); if (im) im.src = fichier(O[cur]); bientot(); });
+  if (mq.addEventListener) mq.addEventListener('change', function () { var h = host.querySelector('.hr-f'), im = h && h.querySelector('.hr-sl img:last-child'); if (im) { im.src = fichier(O[cur]); im.alt = credit(O[cur]); legende(h, cur); } bientot(); });
   new MutationObserver(bientot).observe(host, { childList: true, subtree: true });
   new MutationObserver(bientot).observe(nav, { attributes: true, attributeFilter: ['class'] });
   var hd = nav.querySelector('.hd-2'); if (hd) new MutationObserver(bientot).observe(hd, { childList: true });

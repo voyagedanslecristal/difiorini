@@ -157,7 +157,7 @@
     var mots = DATA.mots.slice().sort(function (a, b) { return a.n.localeCompare(b.n, 'fr'); }), d = new Date(), j = mots[(d.getFullYear() * 372 + d.getMonth() * 31 + d.getDate()) % mots.length];
     var rang = RANG.filter(function (n) { return P[n]; }).map(function (n) { var p = P[n], c = (p.pl.match(/#[0-9A-Fa-f]{6}/) || [])[0], f = (p.pl.split(',')[0] || '').trim();
       return '<a href="' + LEX + 'pierres/#pierre-' + slug(n) + '" title="' + esc(n) + '">' + G.gemme(c, f, 64) + '<span>' + esc(n) + '</span></a>'; }).join('');
-    var n = el('div', 'up-pi', '<div class="up-st"><div class="up-hd"><span class="up-nm">' + esc(u.pi) + '</span><span class="up-ss">' + esc(u.pis) + '</span><a class="up-to" href="' + LEX + 'pierres/">' + esc(u.tl) + ' →</a></div>' +
+    var n = el('div', 'up-pi', '<div class="up-st"><div class="up-hd"><span class="up-nm">' + esc(u.pi) + '</span><span class="up-ss">' + esc(u.pis) + '</span><a class="up-to" href="' + LEX + 'pierres/' + (matchMedia('(max-width:760px)').matches ? '#index' : '') + '">' + esc(u.tl) + ' →</a></div>' +
       '<div class="up-rg">' + rang + '</div>' +
       '<a class="up-mj" href="' + LEX + '#mot-' + slug(j.n) + '"><span class="up-k">' + esc(u.mj) + '</span><b>' + esc(j.n) + '</b>' + (j.e ? '<i>' + esc(j.e) + '</i>' : '') + '<span class="up-mt">' + esc(j.t[0]) + '</span><span class="up-to">' + esc(u.ln) + ' →</span></a></div>');
     n.lang = 'fr'; rs.parentNode.insertBefore(n, rs.nextSibling);
