@@ -246,39 +246,29 @@
     st0.textContent = '#host .tg > .mp-rule.v19{position:absolute!important;left:0;top:var(--v21-voy,88px);width:auto!important;min-height:0!important;margin:0!important;height:auto!important;z-index:4}#host .tg > .mp-rule.v19 .mp-voy{position:static!important;padding:0!important;white-space:nowrap}#host .tg > .mp-rule.v19 .mp-rl{position:absolute!important;width:var(--v21-w,972px)}#host .tg{position:relative}' +
       '@media (min-width:760px){#host .tg > .mp-ixb{translate:0 4px}}@media (max-width:759px){html[class*=v21-tl] #host .tg > .mp-era.v19{margin-top:66px!important}#host .tg > .mp-rule.v19 .mp-voy{padding:10px 0!important}}';
     document.head.appendChild(st0);
-    /* 23 décembre, 8 h 57 (Laura-Rachel, sur « Voir Kimberley de près ») : « il faut améliorer encore l'apparition de ce texte ». Deux pistes à l'essai (rien sans ?vp=), toutes sans loupe ni soulignement ;
-       le texte vient après la carte, à chaque lieu, et la carte s'approche quand on le survole :
-       ?vp=2 un fil d'or descend du point jusqu'au nom · ?vp=3 une seule ligne, à la manière du titre, qui s'encre du centre vers les bords */
-    if (V.vp) CSS += '@keyframes v21enc{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}@keyframes v21ctr{from{-webkit-mask-size:0% 100%;mask-size:0% 100%}to{-webkit-mask-size:260% 100%;mask-size:260% 100%}}@keyframes v21fil{from{transform:scaleY(0)}to{transform:none}}' +
-      '#nc #mp-ai.mp-vgon{pointer-events:auto}#mp-ai .vg.c .in{transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}#mp-ai.v21h .vg.c .in{transform:scale(1.07)}' +
-      '#nc .v21v{animation:none;gap:0;white-space:nowrap;text-align:center}#nc .v21v span{border:0;padding:0;display:block}.v21v b{font-weight:400}' +
-      '.v21v.att>*,.v21v.att::before{animation:none!important;opacity:0}' +
-      '@media (prefers-reduced-motion:reduce){.v21v *,.v21v::before{animation:none!important}}' +
-      (V.vp === '2' ? '#nc .v21v{position:relative;display:block;margin:12px auto 0}.v21v::before{content:"";position:absolute;left:50%;bottom:100%;margin-bottom:1px;width:1px;height:var(--f,90px);background:linear-gradient(rgba(168,132,63,.95),rgba(168,132,63,.55));transform-origin:50% 0}.v21v.ap::before{animation:v21fil 1.3s cubic-bezier(.5,0,.2,1) .7s both}.v21v .n{font:400 27px/1 "Libre Caslon Display","EB Garamond","Noto Serif SC",serif}.v21v .p{font:italic 400 17px/1 "EB Garamond","Noto Serif SC",serif;color:#8A682C}.v21v .c{-webkit-mask:linear-gradient(90deg,transparent,#000 22% 78%,transparent) 50% 0/260% 100% no-repeat;mask:linear-gradient(90deg,transparent,#000 22% 78%,transparent) 50% 0/260% 100% no-repeat;padding:.08em .1em .16em!important}.v21v.ap .c{animation:v21ctr 1.5s cubic-bezier(.3,.1,.25,1) both}.v21v.ap .n{animation-delay:1.75s}.v21v.ap .p{animation-delay:2.1s}' : '') +
-      (V.vp === '3' ? '#nc .v21v{position:relative;display:block;margin:14px auto 0}.v21v .c{font:400 29px/1.1 "Libre Caslon Display","EB Garamond","Noto Serif SC",serif;color:#A8843F;-webkit-mask:linear-gradient(90deg,transparent,#000 22% 78%,transparent) 50% 0/260% 100% no-repeat;mask:linear-gradient(90deg,transparent,#000 22% 78%,transparent) 50% 0/260% 100% no-repeat;padding:.05em .1em .2em!important;transition:color .5s}.v21v .c em{font:italic 400 1em/1 "EB Garamond","Noto Serif SC",serif}.v21v:hover .c{color:#26221E}.v21v.ap .c{animation:v21ctr 1.9s cubic-bezier(.3,.1,.25,1) .8s both}' : '') +
-      /* téléphone : le bouton reste sous le globe, même écriture, sans loupe ni soulignement ; il s'encre à chaque lieu */
-      '@media (max-width:759px){#mp-czb .i{display:none!important}#mp-czb .t{border:0!important;padding:.1em .1em .2em!important;' + (V.vp === '3' ? 'color:#A8843F;font:400 23px/1 "Libre Caslon Display","EB Garamond","Noto Serif SC",serif;' : V.vp === '2' ? 'font:400 22px/1 "Libre Caslon Display","EB Garamond","Noto Serif SC",serif;' : 'font-size:21px;letter-spacing:.02em;') + '-webkit-mask:linear-gradient(90deg,#000 0 42%,transparent 58%) 0 0/250% 100% no-repeat;mask:linear-gradient(90deg,#000 0 42%,transparent 58%) 0 0/250% 100% no-repeat}#mp-czb.ap .t{animation:v21enc 1.5s cubic-bezier(.35,.1,.25,1) .3s both}}';
-    var vu = false, io2 = null;
-    function relance(e) { e.classList.remove('ap', 'att'); void e.offsetWidth; e.classList.add('ap'); }
-    function approche(r, v, ai, z, lg) {
-      var nn = r.querySelector('#nc .nn'), tout = z.textContent.trim(), nom = nn ? nn.textContent.trim() : '', k = tout.indexOf(nom), im = ai.querySelector('.vg.c img'); if (k < 0) {                                         /* le bouton change avant le titre : on attend le bon nom */
-        var on = document.querySelector('#host .mp-rl .tk.on'), pl = on && window.PL && window.PL[+on.dataset.i]; nom = pl ? pl.n : ''; k = nom ? tout.indexOf(nom) : -1;
-      }
-      if (k < 0 || !nom || !im) return;
-      if (!v.__s) {
-        v.__s = 1; ['pointerenter', 'focus'].forEach(function (t) { v.addEventListener(t, function () { ai.classList.add('v21h'); }); }); ['pointerleave', 'blur', 'click'].forEach(function (t) { v.addEventListener(t, function () { ai.classList.remove('v21h'); }); });
-        ai.addEventListener('pointerenter', function () { ai.classList.add('v21h'); }); ai.addEventListener('pointerleave', function () { ai.classList.remove('v21h'); });
-        v.classList.add('att');
-      }
-      if (V.vp === '2') { var f = Math.round(ai.offsetHeight / 2 + 12 - 8) + 'px'; if (v.style.getPropertyValue('--f') !== f) v.style.setProperty('--f', f); }
-      if (v.dataset.t !== tout + lg) {
-        v.dataset.t = tout + lg; v.setAttribute('aria-label', tout); var pr = esc(PRES[lg] || PRES.en);
-        v.innerHTML = V.vp === '3' ? '<span class="c">' + esc(tout.slice(0, k)) + '<b>' + esc(nom) + '</b><em>' + esc(tout.slice(k + nom.length)) + '</em>' + '</span>' : '<span class="n c">' + esc(nom) + '</span><span class="p c">' + pr + '</span>';
-        if (vu) relance(v);
-        else if (!io2) { io2 = new IntersectionObserver(function (en) { if (!en[en.length - 1].isIntersecting) return; io2.disconnect(); vu = true; relance(v); }, { threshold: .6 }); io2.observe(v); }   /* la première fois, il attend d'être sous les yeux */
-      }
+    /* 23 décembre, 9 h 04 (Laura-Rachel, sur « Voir Kimberley de près ») : « plus élégant, pas animé ». Compositions immobiles, sans loupe ni soulignement (rien sans ?vp=) :
+       ?vp=1 en petites capitales au-dessus du nom, comme « Septembre 1792 / Paris » sur la frise · ?vp=2 le nom en grand, « voir » et « de près » en italique d'or autour · ?vp=3 une ligne de capitales espacées, comme la légende d'une planche gravée */
+    if (V.vp) {
+      var T1 = V.vp === '1' ? '{display:block;text-align:center;white-space:nowrap}§ .p{display:block;font:500 9.5px/1 Outfit,"Noto Serif SC",sans-serif;letter-spacing:.24em;margin-right:-.24em;text-transform:uppercase;color:#8A682C}§ .n{display:block;margin-top:9px;font:400 28px/1.05 "Libre Caslon Display","EB Garamond","Noto Serif SC",serif;color:#26221E}'
+        : V.vp === '2' ? '{display:block;white-space:nowrap;font:italic 400 18.5px/1.1 "EB Garamond","Noto Serif SC",serif;color:#8A682C}§ .n{font:400 29px/1.1 "Libre Caslon Display","EB Garamond","Noto Serif SC",serif;color:#26221E;margin:0 .1em}'
+        : '{display:block;white-space:nowrap;font:400 14.5px/1.2 "Libre Caslon Display","EB Garamond","Noto Serif SC",serif;letter-spacing:.2em;margin-right:-.2em;text-transform:uppercase;color:#6B5630}';
+      CSS += '#nc .v21v{display:block;margin:' + (V.vp === '1' ? 16 : 14) + 'px auto 0;animation:none}#nc .v21v .t0' + T1.replace(/§/g, '#nc .v21v') + '#nc .v21v span{border:0;padding:0;transition:color .2s}#nc .v21v:hover span{color:#A12C1C}' +
+        '@media (max-width:759px){#mp-czb .i{display:none!important}#mp-czb .t{border:0!important;padding:' + (V.vp === '1' ? '6px 0 0' : '0') + '!important}#mp-czb .t0' + T1.replace(/§/g, '#mp-czb').replace('text-align:center', 'text-align:left').replace(/29px|28px/, '24px').replace('18.5px', '17px').replace('14.5px', '13px').replace('letter-spacing:.2em', 'letter-spacing:.13em').replace('margin-top:9px', 'margin-top:6px') + '}';
     }
-    if (V.vp) setInterval(function () { if (!TEL()) return; var r = root(), z = r && r.getElementById('mp-czb'); if (!z || z.dataset.v === z.dataset.t) return; z.dataset.v = z.dataset.t; relance(z); }, 150);
+    /* le texte composé : le bouton de mep.js donne la phrase dans la langue du moment ; le nom du lieu y est mis à part */
+    function compose(tout, lg) {
+      var on = document.querySelector('#host .mp-rl .tk.on'), pl = on && window.PL && window.PL[+on.dataset.i], nom = pl ? pl.n : '', k = nom ? tout.indexOf(nom) : -1; if (k < 0) return '';
+      var n = '<span class="n">' + esc(nom) + '</span>';
+      return '<span class="t0">' + (V.vp === '1' ? '<span class="p">' + esc(PRES[lg] || PRES.en) + '</span>' + n : esc(tout.slice(0, k)) + (V.vp === '2' ? n : esc(nom)) + esc(tout.slice(k + nom.length))) + '</span>';
+    }
+    function approche(v, z, lg) {
+      var tout = z.dataset.t || ''; if (v.dataset.t === tout + lg) return; var h = compose(tout, lg); if (!h) return;
+      v.dataset.t = tout + lg; v.setAttribute('aria-label', tout); v.innerHTML = h;
+    }
+    if (V.vp) setInterval(function () {                                       /* téléphone : même écriture pour le bouton sous le globe */
+      if (!TEL()) return; var r = root(), z = r && r.getElementById('mp-czb'), t = z && z.lastChild; if (!z || !z.dataset.t || t.querySelector('.t0') || (r.getElementById('atlas') || {}).dataset.cz) return;
+      var h = compose(z.dataset.t, (H.lang || 'fr').slice(0, 2)); if (h) t.innerHTML = h;
+    }, 150);
     window.V21AL = function (hl, d) {
       var lg = (H.lang || 'fr').slice(0, 2), sig = [B, d.n, d.rs.join(), d.ph, lg, TEL()].join('|'); if (hl.dataset.v21 === sig && (hl.firstChild || B === '3')) return; hl.dataset.v21 = sig;
       var a = esc(d.rs[0]), b = esc(d.rs[1]), ok = a && b, ph = esc(d.ph.toLowerCase());
@@ -313,7 +303,7 @@
       if (B === '1' ? v.parentNode !== ai.parentNode || v.previousElementSibling !== apres : v.parentNode !== co) { if (B === '1') apres.parentNode.insertBefore(v, apres.nextSibling); else co.appendChild(v); }
       var ic = z.querySelector('.i svg'), pres = !!(at && at.dataset.cz), tx = B === '1' ? z.textContent.trim() : (PRES[lg] || PRES.en), off = pres || !z.classList.contains('v');
       if (v.hidden !== off) v.hidden = off;
-      if (V.vp && B === '1') { if (!pres) approche(r, v, ai, z, lg); }
+      if (V.vp && B === '1') { if (!pres) approche(v, z, lg); }
       else if (!pres && ic && v.dataset.t !== tx) { v.dataset.t = tx; v.innerHTML = ic.outerHTML + '<span></span>'; v.lastChild.textContent = tx; v.setAttribute('aria-label', z.textContent.trim()); }
       if (B === '1' && !ai.__v21) { ai.__v21 = 1; ai.addEventListener('click', function () { if (!TEL() && !v.hidden) v.click(); }); }
     }, 200);
