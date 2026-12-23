@@ -122,3 +122,19 @@ html.lt-2 .lp-hd .up-to{margin:4px 0 0}
 /* la pierre se prend en main, à la souris et au doigt */
 html.lp-s .up-rg.lp-rg .lp-main{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;border-radius:50%}
 html.lp-s .up-rg.lp-rg .lp-main.tire{cursor:grabbing}
+
+/* l'invitation à tourner la pierre : seulement au doigt, elle s'efface dès le premier geste */
+html.lp .lp-gs,html.lp .lp-ec img{display:none}
+@media (hover:none){
+  html.lp-s .up-rg.lp-rg .lp-gs{display:block;position:absolute;left:0;right:0;top:249px;text-align:center;font:italic 400 15px/1 'EB Garamond',serif;letter-spacing:0;text-transform:none;color:#62584E;pointer-events:none;transition:opacity .8s}
+  html.lp-s .lp-vu .lp-gs{opacity:0}
+}
+/* téléphone : les treize pierres tiennent toutes sur l'échelle, sans défilement ; chaque nom se lit de bas en haut sous sa pierre */
+@media (max-width:760px){
+  html.lp-s .lp-ec{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));overflow:visible;margin-top:20px}
+  html.lp-s .up-rg.lp-rg .lp-ec a{display:flex;flex-direction:column;align-items:center;gap:0;min-width:0;padding:13px 0 0}
+  html.lp-s .up-rg.lp-rg .lp-ec span{height:42px;writing-mode:vertical-rl;rotate:180deg;text-align:right;font-size:12px;line-height:1;letter-spacing:0;white-space:nowrap}
+  html.lp .lp-ec img{display:block;width:min(100%,30px);height:auto;aspect-ratio:1;margin:7px 0 6px;transition:scale .4s}
+  html.lp-s .lp-ec a.on img{scale:1.22}
+  html.lp-s .up-rg.lp-rg .lp-ec b{margin:0;height:92px;writing-mode:vertical-rl;rotate:180deg;text-align:right;font-size:10px;line-height:1;letter-spacing:.12em}
+}

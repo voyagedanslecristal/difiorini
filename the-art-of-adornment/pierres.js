@@ -29,7 +29,7 @@
     var L = RANG.filter(function (n) { return P[n]; });
     /* les mots de l'interface suivent la langue du bandeau (les noms et les notices du lexique restent en français, comme sa page) */
     var nmEl = hd && hd.querySelector('.up-nm'), titre = nmEl ? nmEl.textContent.trim() : 'Lexique des pierres', mots = titre.split(/\s+/);
-    var T = ({ Lexicon: ['Rough', 'Cut', 'Polished', 'Read the entry'], Lessico: ['Il grezzo', 'Il taglio', 'La politura', 'Leggi la voce'], Lexique: ['Le brut', 'La taille', 'Le poli', 'Lire la notice'] })[mots[0]] || ['原石', '切割', '抛光', '阅读词条'];
+    var T = ({ Lexicon: ['Rough', 'Cut', 'Polished', 'Read the entry', 'Turn it with your finger'], Lessico: ['Il grezzo', 'Il taglio', 'La politura', 'Leggi la voce', 'Falla girare con il dito'], Lexique: ['Le brut', 'La taille', 'Le poli', 'Lire la notice', 'Tournez-la du doigt'] })[mots[0]] || ['原石', '切割', '抛光', '阅读词条', '用手指转动'];
     /* le titre : LEXIQUE des PIERRES, capitales Caslon et « des » en italique, comme THE ART of ADORNMENT */
     /* essais de titre du bandeau (22 décembre) : ?lt=1 à gauche comme la page du lexique, ?lt=2 centré en colonne, ?lt=3 dans la scène */
     var LT = (location.search.match(/[?&]lt=([0-3])/) || [])[1] || '2'; if (LT !== '0') document.documentElement.classList.add('lt-' + LT);
@@ -40,10 +40,10 @@
     }
     var h = '';
     if (V === 's') {
-      h = '<div class="lp-sn"><b class="lp-gn" aria-hidden="true"></b><span class="lp-p"><canvas data-px="460"></canvas></span>' +
+      h = '<div class="lp-sn"><b class="lp-gn" aria-hidden="true"></b><span class="lp-p"><canvas data-px="460"></canvas></span><small class="lp-gs">' + T[4] + '</small>' +
         '<div class="lp-et"><span>' + T[0] + '</span><span>' + T[1] + '</span><span>' + T[2] + '</span><i></i></div>' +
         '<div class="lp-tx">' + L.map(function (n, i) { var f = formes(P[n]); return '<div data-i="' + i + '"><em>' + esc(f.brut) + ', puis ' + esc(f.taille) + '</em><p>' + esc(phrase(P[n])) + '</p><a href="' + lien(n) + '">' + T[3] + ' →</a></div>'; }).join('') + '</div></div>' +
-        '<ol class="lp-ec">' + L.map(function (n, i) { return '<li><a href="' + lien(n) + '" data-i="' + i + '"><span>' + esc(dur(P[n])) + '</span><b>' + esc(n) + '</b></a></li>'; }).join('') + '</ol>';
+        '<ol class="lp-ec">' + L.map(function (n, i) { return '<li><a href="' + lien(n) + '" data-i="' + i + '"><span>' + esc(dur(P[n])) + '</span><img src="' + BASE + 'pierres/v/' + slug(n) + '.webp" alt="" width="40" height="40" loading="lazy"><b>' + esc(n) + '</b></a></li>'; }).join('') + '</ol>';
     } else {
       h = '<div class="lp-rv"><div class="lp-nb" aria-hidden="true">' + L.map(function (n) { return '<b>' + esc(n) + '</b>'; }).join('') + '</div>' +
         '<div class="lp-tr">' + L.map(function (n, i) { return '<a href="' + lien(n) + '" data-i="' + i + '"><span class="lp-p"><canvas data-n="' + esc(n) + '" data-px="270"></canvas></span><b>' + esc(n) + '</b><small>dureté ' + esc(dur(P[n])) + '</small></a>'; }).join('') + '</div></div>';
@@ -82,11 +82,11 @@
       pr0.addEventListener('pointerdown', function (e) {
         if (e.button) return; if (e.pointerType === 'mouse') e.preventDefault();
         S.ang += S.ax * .9; S.inc = INC(S.inc - S.ay * .28); S.ax = S.ay = 0; S.tire = S.main = true; S.va = S.vi = 0;
-        S.x = S.x0 = e.clientX; S.y = S.y0 = e.clientY; S.tm = performance.now(); try { pr0.setPointerCapture(e.pointerId); } catch (err) { /* pointeur déjà relâché */ } pr0.classList.add('tire');
+        S.k = e.pointerType === 'touch' ? 1.35 : 1; S.x = S.x0 = e.clientX; S.y = S.y0 = e.clientY; S.tm = performance.now(); try { pr0.setPointerCapture(e.pointerId); } catch (err) { /* pointeur déjà relâché */ } pr0.classList.add('tire');
       });
       pr0.addEventListener('pointermove', function (e) {
-        if (!S.tire) return; var n = performance.now(), dt = Math.max(8, n - S.tm) / 1000, da = (e.clientX - S.x) * .011, di = -(e.clientY - S.y) * .009;
-        S.ang += da; S.inc = INC(S.inc + di); S.va += (da / dt - S.va) * .4; S.vi += (di / dt - S.vi) * .4; S.x = e.clientX; S.y = e.clientY; S.tm = n;
+        if (!S.tire) return; var n = performance.now(), dt = Math.max(8, n - S.tm) / 1000, da = (e.clientX - S.x) * .011 * S.k, di = -(e.clientY - S.y) * .009 * S.k;
+        if (Math.abs(e.clientX - S.x0) > 24) pi.classList.add('lp-vu'); S.ang += da; S.inc = INC(S.inc + di); S.va += (da / dt - S.va) * .4; S.vi += (di / dt - S.vi) * .4; S.x = e.clientX; S.y = e.clientY; S.tm = n;
       });
       var lacher = function () { if (!S.tire) return; S.tire = false; S.lache = horloge(); pr0.classList.remove('tire'); if (performance.now() - S.tm > 90) S.va = S.vi = 0; S.va = Math.max(-9, Math.min(9, S.va)); S.vi = Math.max(-5, Math.min(5, S.vi)); };
       pr0.addEventListener('pointerup', lacher); pr0.addEventListener('pointercancel', lacher); pr0.addEventListener('lostpointercapture', lacher);
