@@ -196,7 +196,21 @@
   function el(tag, at, par) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (par) par.appendChild(e); return e; }
   var UID = 0, ICI = (document.currentScript && document.currentScript.src || '').replace(/[^\/]*$/, '');
   /* les lavis : une teinte d'aquarelle par roche */
-  var LAV = { p1: '#F0DC9C', p1b: '#F2C4B4', p2: '#B7D0E2', p3: '#F6C8B0', p3d: '#D6C6E8', p4: '#AFD3B8', p5: '#D2E6D6', p6: '#F4CCD0', p7: '#E8D096', pw: '#B0DDE6', ci: '#D6EAF0' };
+  var LAV = { p1: '#F0DC9C', p1b: '#F2C4B4', p2: '#B7D0E2', p3: '#F6C8B0', p3d: '#D6C6E8', p4: '#AFD3B8', p5: '#D2E6D6', p6: '#F4CCD0', p7: '#E8D096', pw: '#B0DDE6', ci: '#E3EDEF' };
+  /* la légende : pour chaque type de coupe, les roches dans l'ordre, avec leur teinte naturelle */
+  var SED = '#DAD5C1', GNE = '#C7BCB8', SCH = '#A8B2AB', CAL = '#E4E2D8', GRA = '#DCC3BA', MER = '#A9CBD2', SAB = '#DED5BB', ARG = '#BFC2B8';
+  var LEG = {
+    A: [['p1', 'Sédiments', SED], ['p2', 'Croûte : granite et gneiss', GRA], ['p1b', 'Croûte profonde', GNE], ['p3', 'Manteau : péridotite', '#A9B588'], ['p4', 'Kimberlite', '#8C9AA1']],
+    B: [['p2', 'Schiste', SCH], ['p1', 'Quartzite', SED], ['p5', 'Calcaire, puis marbre', CAL], ['p1b', 'Gneiss', GNE], ['p3', 'Roche en fusion partielle', '#D6B9AF']],
+    C: [['p1', 'Sédiments', SED], ['p5', 'Calcaire', CAL], ['p2', 'Schiste noir', '#9AA19F'], ['p1b', 'Gneiss', GNE], ['p6', 'Granite', GRA]],
+    D: [['p1', 'Roches de couverture', SED], ['p2', 'Schiste', SCH], ['p6', 'Granite et pegmatite', GRA]],
+    E: [['p3d', 'Basalte', '#8F9498'], ['p1', 'Sédiments', SED]],
+    F: [['p1', 'Grès', SAB], ['p5', 'Calcaire', CAL], ['p2', 'Argile', ARG]],
+    G: [['pw', 'Eau de mer', MER], ['p1', 'Manteau de l’huître', '#E3D4CC'], ['p2', 'Coquille', '#C9CCC6']],
+    H: [['pw', 'Eau de mer', MER], ['p3d', 'Fond marin', '#B9BDB8'], ['p6', 'Rocher', '#B3B1AD']],
+    I: [['p7', 'Tronc du conifère', '#C8BA9F'], ['p2', 'Sol de la forêt', '#A9AF9F'], ['p3', 'Sable', SAB], ['p1', 'Argile', ARG], ['p5', 'Craie', CAL]],
+    J: [['pw', 'Eau de mer', MER], ['p3d', 'Vase', '#9EA39E'], ['p3', 'Sable', SAB], ['p1', 'Argile', ARG], ['p1b', 'Schiste bitumineux', '#8B8F8E']]
+  };
   /* la vraie pierre brute, rendue en volume une fois par pierre et par angle */
   var M3 = null, VUES = {};
   function vues(nom) {
@@ -219,7 +233,7 @@
       h('p7', 5, 40, '<path d="M1.5 0V40M4 6V30" ' + st + '/>') +
       h('pw', 26, 9, '<path d="M2 2.5h9M15 7h8" ' + st + '/>') +
       '<pattern id="fo-gn" width="300" height="300" patternUnits="userSpaceOnUse"><image href="' + ICI + 'lavis.webp" width="300" height="300" preserveAspectRatio="none"/></pattern>' +
-      '<linearGradient id="fo-gch" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#D2573A" stop-opacity="0"/><stop offset="1" stop-color="#D2573A" stop-opacity=".24"/></linearGradient></defs></svg>';
+      '<linearGradient id="fo-gch" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#F0C46E" stop-opacity="0"/><stop offset="1" stop-color="#F0C46E" stop-opacity=".24"/></linearGradient></defs></svg>';
     document.body.appendChild(d);
   }
   function monter(box) {
@@ -227,14 +241,16 @@
     var E = scene(rc[0], s, rc[2]), svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Coupe animée : ' + T[rc[0]].toLowerCase() });
     box.style.setProperty('--fo-c', box.dataset.c || '#888');
     var nv = document.querySelector('.sl-v'), nom = nv ? nv.textContent : '';
-    box.innerHTML = '<p class="fo-t"><b class="fo-n"></b><span>' + T[rc[0]] + '</span><button type="button" class="fo-g" aria-expanded="false"><i>Ouvrir la planche</i><i>Fermer</i></button></p><div class="fo-v"></div><aside class="fo-p"><dl class="fo-m"><div><dt>Profondeur</dt><dd></dd></div><div><dt>Température</dt><dd></dd></div><div><dt>Pression</dt><dd></dd></div><div class="fo-du"><dt>Temps</dt><dd></dd></div></dl><figure class="fo-pt"></figure><p class="fo-f"><span>Composition</span><b></b></p><p class="fo-no">Ordres de grandeur · coupe, échelle non respectée</p></aside><ol class="fo-ol">' + rc[1].map(function (t, i) { return '<li><button type="button" data-k="' + i + '"><span>' + (i + 1) + '</span>' + t + '</button></li>'; }).join('') + '</ol><button type="button" class="fo-r">Rejouer</button>';
+    box.innerHTML = '<p class="fo-t"><b class="fo-n"></b><span>' + T[rc[0]] + '</span><button type="button" class="fo-g" aria-expanded="false"><i>Ouvrir la planche</i><i>Fermer</i></button></p><div class="fo-v"><b class="fo-z"></b></div><aside class="fo-p"><dl class="fo-m"><div><dt>Profondeur</dt><dd></dd></div><div><dt>Température</dt><dd></dd></div><div><dt>Pression</dt><dd></dd></div><div class="fo-du"><dt>Temps</dt><dd></dd></div></dl><figure class="fo-pt"></figure><div class="fo-lg"><span>Légende</span><ul></ul></div><p class="fo-f"><span>Composition</span><b></b></p><p class="fo-no">Coupe schématique, échelle non respectée · ordres de grandeur</p></aside><ol class="fo-ol">' + rc[1].map(function (t, i) { return '<li><button type="button" data-k="' + i + '"><span>' + (i + 1) + '</span>' + t + '</button></li>'; }).join('') + '</ol><button type="button" class="fo-r">Rejouer</button>';
     box.querySelector('.fo-n').textContent = nom;
     box.querySelector('.fo-v').appendChild(svg); motifs(); var uid = 'fo-g' + (++UID);
     el('defs', {}, svg).innerHTML = '<radialGradient id="' + uid + '"><stop offset="0" style="stop-color:var(--fo-c);stop-opacity:.42"/><stop offset="1" style="stop-color:var(--fo-c);stop-opacity:0"/></radialGradient>';
-    var im = vues(box.dataset.n), nc = 0;
+    var im = vues(box.dataset.n), nc = 0, tn = {}, lg = box.querySelector('.fo-lg ul'), zo = box.querySelector('.fo-z');
+    (LEG[rc[0]] || []).forEach(function (l) { tn[l[0]] = l[2]; var li = document.createElement('li'); li.innerHTML = '<svg viewBox="0 0 30 16" aria-hidden="true"><rect width="30" height="16" fill="' + l[2] + '"/><rect width="30" height="16" fill="url(#fo-' + l[0] + ')"/><rect x=".25" y=".25" width="29.5" height="15.5" fill="none" stroke="#26221E" stroke-width=".5"/></svg>'; li.appendChild(document.createTextNode(l[1])); lg.appendChild(li); });
+    if (nom) { var lp = document.createElement('li'); lp.innerHTML = '<i></i>'; lp.appendChild(document.createTextNode(nom)); lg.appendChild(lp); }
     E.forEach(function (e) {
-      if (e.c === 'bd' && LAV[e.pat]) { e.n2 = el('path', { 'class': 'lv' }, svg); e.n2.style.fill = e.n2.style.stroke = LAV[e.pat]; if (e.d) e.n2.setAttribute('d', e.d); }
-      if (e.k === 'c' && im) { e.n = el('g', { 'class': 'cr c3' }, svg); var q = e.r * 1.8; el('ellipse', { cx: 0, cy: q * .62, rx: q * .62, ry: q * .16 }, e.n); el('image', { href: im[nc++ % im.length], x: -q, y: -q, width: 2 * q, height: 2 * q }, e.n); e.rot = (e.rot % 50) - 25; }
+      if (e.c === 'bd' && LAV[e.pat]) { e.n2 = el('path', { 'class': 'lv' }, svg); e.n2.style.fill = e.n2.style.stroke = tn[e.pat] || LAV[e.pat]; if (e.d) e.n2.setAttribute('d', e.d); }
+      if (e.k === 'c' && im) { e.n = el('g', { 'class': 'cr c3' }, svg); var q = e.r * 1.55; el('ellipse', { cx: 0, cy: q * .62, rx: q * .62, ry: q * .16 }, e.n); el('image', { href: im[nc++ % im.length], x: -q, y: -q, width: 2 * q, height: 2 * q }, e.n); e.rot = (e.rot % 50) - 25; }
       else if (e.k === 'c') { e.n = el('g', { 'class': 'cr' }, svg); var r = e.r; el('path', { d: 'M0 ' + (-r) + 'L' + .55 * r + ' ' + (-.45 * r) + 'V' + .45 * r + 'L0 ' + r + 'L' + (-.55 * r) + ' ' + .45 * r + 'V' + (-.45 * r) + 'Z' }, e.n); el('path', { d: 'M0 ' + (-r) + 'L' + .55 * r + ' ' + (-.45 * r) + 'V' + .45 * r + 'L0 ' + r + 'L' + .2 * r + ' ' + .45 * r + 'V' + (-.45 * r) + 'Z', 'class': 'om' }, e.n); el('path', { d: 'M0 ' + (-r) + 'L' + (-.55 * r) + ' ' + (-.45 * r) + 'V' + .45 * r + 'L0 ' + r + 'L' + (-.2 * r) + ' ' + .45 * r + 'V' + (-.45 * r) + 'Z', 'class': 'lu' }, e.n); el('path', { d: 'M0 ' + (-r) + 'L' + (-.2 * r) + ' ' + (-.45 * r) + 'V' + .45 * r + 'L0 ' + r + 'M0 ' + (-r) + 'L' + .2 * r + ' ' + (-.45 * r) + 'V' + .45 * r + 'L0 ' + r + 'M' + (-.55 * r) + ' ' + (-.45 * r) + 'H' + .55 * r + 'M' + (-.55 * r) + ' ' + .45 * r + 'H' + .55 * r, 'class': 'ar' }, e.n); }
       else if (e.t) { e.n = el('text', { x: e.t[0], y: e.t[1], 'class': e.c, 'text-anchor': e.t[3] === 'm' ? 'middle' : e.t[3] === 'e' ? 'end' : 'start' }, svg); e.n.textContent = e.t[2]; }
       else if (e.r) e.n = el('circle', { cx: e.r[0], cy: e.r[1], r: e.r[2], 'class': e.c }, svg);
@@ -263,6 +279,7 @@
       trace.setAttribute('d', d); point.setAttribute('cx', px(v[1]).toFixed(1)); point.setAttribute('cy', py(v[0]).toFixed(1)); nums.forEach(function (c, j) { c.style.opacity = j <= k ? 1 : .25; });
       /* la caméra */
       var c0 = cam[k - 1] || [280, 150, 1], c1 = cam[k], w = ease((t - k) / .42), cx = c0[0] + (c1[0] - c0[0]) * w, cy = c0[1] + (c1[1] - c0[1]) * w, z = 1 + (c0[2] + (c1[2] - c0[2]) * w - 1) * .62, vw = W / z, vh = H / z;
+      var zt = '× ' + fr(z, 1); if (zo.textContent !== zt) zo.textContent = zt;
       svg.setAttribute('viewBox', Math.max(0, Math.min(W - vw, cx - vw / 2)).toFixed(1) + ' ' + Math.max(0, Math.min(H - vh, cy - vh / 2)).toFixed(1) + ' ' + vw.toFixed(1) + ' ' + vh.toFixed(1));
     }
     function rendu(t) {

@@ -131,3 +131,19 @@ html.fo-ou{overflow:hidden}
 .fo-v .cr.c3 image{filter:drop-shadow(0 .6px .8px rgba(38,34,30,.28))}
 .fo-v text{font:italic 400 9px/1 var(--g);letter-spacing:.02em;text-transform:none;fill:var(--ink);fill-opacity:.72}
 .fo-v{box-shadow:0 0 0 5px var(--fo-pa),0 0 0 6px rgba(38,34,30,.16);margin:6px}
+
+/* la figure de géologie : teintes naturelles, légende des roches, cadre gradué, grossissement */
+.fo-v path.lv{fill-opacity:.82;stroke-opacity:.9;stroke-width:.8}
+.fo-v rect.gn{opacity:.55}
+.fo-v::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(38,34,30,.55) 0 1px,transparent 1px 10%) top/100% 5px no-repeat,repeating-linear-gradient(0deg,rgba(38,34,30,.55) 0 1px,transparent 1px 12.5%) left/5px 100% no-repeat}
+.fo-z{position:absolute;right:8px;bottom:7px;z-index:1;font:400 8.5px/1 var(--o);letter-spacing:.14em;color:var(--ink);background:var(--fo-pa);padding:4px 6px 3px;border:1px solid rgba(38,34,30,.3);font-variant-numeric:tabular-nums}
+.fo-lg{margin:12px 0 0}.fo-lg>span{display:none;font:400 8.5px/1.4 var(--o);letter-spacing:.2em;text-transform:uppercase;color:var(--dk)}
+.fo-lg ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:7px 20px}
+.fo-lg li{display:flex;align-items:center;gap:8px;font:400 14px/1.2 var(--g);color:var(--ink)}
+.fo-lg svg{width:26px;height:14px;flex:none}
+.fo-lg li i{width:12px;height:12px;margin:0 7px;border-radius:50%;background:var(--fo-c);border:1px solid var(--ink);flex:none}
+@media (min-width:761px){
+  .fo-gd .fo-lg{margin:0}.fo-gd .fo-lg>span{display:block;margin-bottom:9px}
+  .fo-gd .fo-lg ul{display:grid;gap:6px}
+  .fo-gd .fo-p{gap:18px}
+}
