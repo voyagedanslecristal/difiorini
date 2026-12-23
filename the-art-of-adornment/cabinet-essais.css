@@ -287,7 +287,8 @@ html.cbu .vit .cb-tch{display:none}
   html.cbu .vit .cb-v2 .cb-sc{display:block}
   html.cbu .vit .cb-v2 .cb-co{display:none}
   html.cbu .vit .cb-v2 .cb-mb{width:100%}
-  html.cbu .vit .cbd-zo{height:39vh;min-height:270px}
+  html.cbu .vit .cbd-zo{height:36vh;height:36svh;min-height:250px;touch-action:pan-y}
+  html.cbu .vit .cbd-la .cbd-zo{pointer-events:auto}
   html.cbu .vit .cbd-q{font-size:39px}
   html.cbu .vit .cbd-a{padding-top:26px}
   html.cbu .vit .cb-iv{margin:26px 24px 0}
