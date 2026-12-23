@@ -80,3 +80,12 @@ html.mtl-ouv nav.tb.tb .hd-1,html.mtl-ouv nav.tb.tb .hd-2,html.mtl-ouv nav.tb.tb
 .mtl-voi .mtl-g button:last-child{padding-left:0!important}
 .mtl-voi.mtl-enc.mtl-flou{background:rgba(17,14,12,.68);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 html.mtl-net.mtl-ouv nav.tb.tb,html.mtl-net.mtl-ouv .pp .pp-in{opacity:0!important}.pp .pp-in{transition:opacity .35s}
+
+/* ?mt=d : le ciel de Paris en direct (pied.js) tient lieu de fond ; un léger voile de nuit garde les phrases nettes, de jour comme de nuit */
+.mtl-voi.mtl-cie{--ink:#F6EEDD;background:rgba(7,11,32,.16);-webkit-backdrop-filter:none;backdrop-filter:none;text-shadow:0 0 14px rgba(5,8,26,.7),0 0 3px rgba(5,8,26,.4)}
+.mtl-cie .mtl-ci{position:relative;z-index:2;flex:none;margin:4px 0 0;min-height:1.4em;text-align:center;white-space:nowrap;font:italic 400 min(14.5px,3.7vw)/1.4 var(--g);font-variant-numeric:lining-nums tabular-nums;opacity:0}
+.mtl-cie .mtl-b{padding-bottom:clamp(14px,5vh,46px)}
+.mtl-cie[lang^=zh] .mtl-ci{font-style:normal;font-size:12.5px}
+/* petits écrans : tout tient sans se toucher */
+@media (max-height:720px){.mtl-voi.mtl-cie{--n:min(31px,4.7vh)}.mtl-cie .mtl-r{gap:clamp(2px,1.2vh,9px)}.mtl-cie .mtl-n{padding:2px 0!important}.mtl-cie .mtl-n em{font-size:15px;margin-top:2px}.mtl-cie .mtl-b{padding-bottom:12px}.mtl-cie .mtl-b::before{margin:6px 0 6px}.mtl-cie .mtl-e a{font-size:18px;padding:8px 0!important}.mtl-cie .mtl-p a,.mtl-cie .mtl-g button{padding:11px 0!important}}
+@media (max-height:600px){.mtl-cie .mtl-h{height:50px}.mtl-cie .mtl-ci{display:none}.mtl-cie .mtl-b::before{display:none}}

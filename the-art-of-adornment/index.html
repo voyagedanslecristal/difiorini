@@ -106,11 +106,11 @@ window.TAOA_BASE = document.querySelector('base').getAttribute('href').replace(/
 <link rel="stylesheet" href="logo.css?v=2570">
 <link rel="stylesheet" href="rubriques-mobile.css?v=3200">
 <!-- pied.css / pied.js : pied de page détaché, le ciel de Paris à l'heure réelle, de jour et de nuit (demandes des 22 et 23 décembre 2026, en ligne le 23) ; ?pp=0 rend le pied d'origine -->
-<link rel="stylesheet" href="pied.css?v=3030">
+<link rel="stylesheet" href="pied.css?v=3230">
 <!-- rubrique-page.css / rubrique-page.js : les pages de rubrique, « l'œuvre en majesté », en ligne depuis le 23 décembre 2026 -->
 <link rel="stylesheet" href="rubrique-page.css?v=2960">
 <!-- menu-mobile.css / menu-mobile.js : le menu du téléphone, une affiche en plein écran, choisi le 23 décembre 2026 ; ?mt=0 rend l'ancienne liste -->
-<link rel="stylesheet" href="menu-mobile.css?v=3130">
+<link rel="stylesheet" href="menu-mobile.css?v=3230">
 </head>
 <body>
 <nav class="glass-nav tb" aria-label="The Art of Adornment">
@@ -155,7 +155,7 @@ window.TAOA_BASE = document.querySelector('base').getAttribute('href').replace(/
       var cur = '', art = host.querySelector('.pv-ar');
       if (art) { var k = art.querySelector('.pv-cap.pv-r'), t = k ? k.textContent : ''; [].forEach.call(bar.children, function (a) { if (a.dataset.sec && a.textContent === t) cur = a.dataset.sec; }); }
       else { cur = 'front'; var lim = nav.getBoundingClientRect().height + 110; [].forEach.call(host.querySelectorAll('[id^="pv-s-"]'), function (x) { if (x.getBoundingClientRect().top < lim) cur = x.id.slice(5); }); }
-      [].forEach.call(bar.children, function (a) { var on = (a.dataset.sec || 'front') === cur; if (on !== a.classList.contains('on')) { a.classList.toggle('on', on); if (on && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = a.offsetLeft - Math.max(16, (parseFloat(getComputedStyle(bar).paddingLeft) || 0) + 14); } });
+      [].forEach.call(bar.children, function (a) { var on = (a.dataset.sec || (a.dataset.front ? 'front' : '-')) === cur; if (on !== a.classList.contains('on')) { a.classList.toggle('on', on); if (on && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = a.offsetLeft - Math.max(16, (parseFloat(getComputedStyle(bar).paddingLeft) || 0) + 14); } });
     }
     function align() {
       var ct = host.querySelector('.pv-ct'); if (!ct || window.innerWidth <= 900) { nav.style.removeProperty('--hx'); nav.style.removeProperty('--hw'); return; }
@@ -207,7 +207,7 @@ window.TAOA_BASE = document.querySelector('base').getAttribute('href').replace(/
 <script src="une-blocs.js?v=3200"></script>
 <!-- une-plus.js : la Sélection, la Vitrine et le bandeau des pierres (lexique/). Styles : une-plus.css. -->
 <script src="lexique/gemme.js?v=1900"></script>
-<script src="une-plus.js?v=2710"></script>
+<script src="une-plus.js?v=3230"></script>
 <!-- rubriques-mobile.js : les grandes rubriques sur téléphone, une œuvre à la fois et trois titres (choix du 23 décembre) -->
 <script src="rubriques-mobile.js?v=3200"></script>
 <script src="bande.js?v=2960"></script>
@@ -224,13 +224,13 @@ window.TAOA_BASE = document.querySelector('base').getAttribute('href').replace(/
 <script src="opinion-fond.js?v=2400"></script>
 <script src="opinion-ligne.js?v=2400"></script>
 <script src="logo.js?v=2570"></script>
-<script src="pied.js?v=3030"></script>
+<script src="pied.js?v=3230"></script>
 <!-- apropos.js : les liens vers la page « À propos » et « Contact » (a-propos/) -->
 <script src="apropos.js?v=2710"></script>
 <!-- lecture.js : LA LECTURE VALIDÉE par Laura-Rachel le 18 décembre 2026 (51 à 66) : ouverture des essais, marges, lecture du soir, essai suivant, carte, menu, recherche, toute la revue. Styles : lecture.css. À conserver. -->
 <script src="lecture.js?v=2970"></script>
 <script src="rubrique-page.js?v=2960"></script>
-<script src="menu-mobile.js?v=3130"></script>
+<script src="menu-mobile.js?v=3230"></script>
 <!-- fraicheur.js : un onglet resté ouvert se met à jour quand on y revient -->
 <script src="fraicheur.js?v=2930"></script>
 </body>
