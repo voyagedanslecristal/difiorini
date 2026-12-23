@@ -1,8 +1,9 @@
 /* Bibliothèque de recherche au téléphone (23 décembre 2026) : html.tl, posé dans <head> sous 760 px.
-   Sous l'accueil, sept dossiers (choix de Laura-Rachel). Chaque dossier est son œuvre, montrée en grand sous un onglet
-   de papier qui porte son numéro et son étendue ; le titre se lit sur l'œuvre. ?ton=k essaie le titre et le contenu
-   en cartel sous l'œuvre, ?ton=s le tiroir serré où les sept dossiers tiennent sur un écran. Un dossier s'ouvre depuis sa place sur sa notice, composée comme la page de lecture
-   (edition.css) : œuvre en tête, titre, tableau d'informations, présentation du volume, sommaire.
+   Sous l'accueil, sept dossiers (choix de Laura-Rachel). Chaque dossier est une feuille du papier de la page, sous son
+   onglet : le titre à l'encre, le bijou de l'accueil posé sur son aquarelle, puis l'œuvre du dossier en grand, sans voile,
+   qui glisse un peu moins vite que la page. ?ton=t essaie le titre posé sur l'œuvre. Un dossier s'ouvre depuis sa place
+   sur sa notice, composée comme la page de lecture (edition.css) : l'œuvre monte se poser en tête, puis titre, tableau
+   d'informations, présentation du volume, sommaire.
    L'aquarelle se diffuse d'un bijou à l'autre. Retour : bouton, geste ou touche du téléphone, mot Research du menu. */
 (function(){
  var H=document.documentElement;if(!H.classList.contains('tl'))return;
@@ -14,18 +15,20 @@
   PG=[0,27,21,23,18,16,25,25],
   /* couleur du dossier (c), repère sur la tranche s'il doit être plus soutenu (k), encre posée sur la couleur (e), cadrage de l'œuvre (p, g). Pas de brun : bordeaux et bleu nuit pour les deux derniers. */
   CO=[null,
-   {c:'#D9C8A3',k:'#5C3B5F',e:'#2A2218',p:'50% 46%'},
-   {c:'#A3B4BC',k:'#7C97A6',e:'#17222A',p:'30% 30%'},
-   {c:'#B5502A',e:'#FFF7EA',p:'50% 26%',g:'150%',q:'50% 31%'},
-   {c:'#5A7150',e:'#F8F4E6',p:'50% 27%'},
-   {c:'#27458E',e:'#F2EFE6',p:'50% 40%',g:'150%'},
-   {c:'#7B2233',e:'#F8EEE6',p:'60% 20%'},
-   {c:'#161C2E',e:'#EDE6D2',p:'40% 62%'}];
+  {c:'#D9C8A3',k:'#5C3B5F',e:'#2A2218',p:'50% 40%'},
+  {c:'#A3B4BC',k:'#7C97A6',e:'#17222A',p:'50% 35%'},
+  {c:'#B5502A',e:'#FFF7EA',p:'50% 8%'},
+  {c:'#5A7150',e:'#F8F4E6',p:'50% 55%'},
+  {c:'#27458E',e:'#F2EFE6',p:'50% 25%'},
+  {c:'#7B2233',e:'#F8EEE6',p:'50% 40%'},
+  {c:'#161C2E',e:'#EDE6D2',p:'50% 35%'}],
+  /* le bijou de chaque dossier (ceux de l'accueil) et son pigment */
+  BJ=[null,['MAG01_oeil_oudjat','or'],['MAT03_bulla_etrusque','or'],['BES01_serpent','or'],['MOT01_palmettes','or'],['AIL02_ornement_nasal_moche','or'],['FIG02_cosme_de_medicis','ard'],['MYT02_triton','or']];
  var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
- var teinte=function(i){var k=CO[i];return '--fc:'+k.c+';--fk:'+(k.k||k.c)+';--fe:'+k.e+';--fp:'+k.p+';--fq:'+(k.q||k.p)+';--fg:'+(k.g||'cover')};
+ var teinte=function(i){var k=CO[i];return '--fc:'+k.c+';--fk:'+(k.k||k.c)+';--fe:'+k.e+';--fp:'+k.p};
  var deux=function(n){return(n<10?'0':'')+n};
- var TON=(/[?&]ton=([ks])/.exec(location.search)||[])[1];if(TON)H.classList.add('tl'+TON);
- var image=function(i){return '<span class="tim" style="background-image:url(img/t_'+IM[i]+'.webp)"></span>'};
+ if(/[?&]ton=t/.test(location.search))H.classList.add('tlt');
+ var image=function(i,tard){return '<span class="tim" '+(tard?'data-im="':'style="background-image:url(')+'img/p_'+IM[i]+'.webp'+(tard?'"':')"')+'></span>'};
  /* sans cela, iOS n'applique pas :active au toucher */
  document.addEventListener('touchstart',function(){},{passive:true});
 
@@ -37,13 +40,22 @@
   /* les recherches gardent leur numéro d'ordre dans la bibliothèque, de 01 à 31, comme dans les volumes */
   var deb=[0];C.forEach(function(c,j){deb.push(deb[j]+c.r.length)});
   sec.innerHTML='<header><h2>Sept dossiers</h2><p>Trente et une recherches</p></header><div class="tll">'+C.map(function(c,j){var i=j+1,n=c.r.length;
-   return '<button type="button" class="tch" data-d="'+i+'" style="--j:'+j+';--po:'+(j%3)+';'+teinte(i)+'" aria-label="Ouvrir le dossier '+c.t+', '+NB[n].toLowerCase()+' recherches"><span class="ton"><span class="tn1">Dossier '+deux(i)+'<i aria-hidden="true">·</i>'+n+' recherches</span><span class="tn2">'+deux(i)+'<b>'+c.s+'</b></span></span><span class="tco"><span class="tfe">'+image(i)+'</span><span class="ttx"><b class="tti">'+c.t+'</b><span class="tde">'+c.d+'</span><span class="tno">'+c.r.map(function(r){return X.ital(r[0])}).join('\u00a0; ')+'</span></span></span></button>'}).join('')+'</div>';
+   return '<button type="button" class="tch" data-d="'+i+'" style="--j:'+j+';--po:'+(j%3)+';'+teinte(i)+'" aria-label="Ouvrir le dossier '+c.t+', '+NB[n].toLowerCase()+' recherches"><span class="ton">Dossier '+deux(i)+'<i aria-hidden="true">·</i>'+n+' recherches</span><span class="tco"><span class="tpa"><span class="ttx"><b class="tti">'+c.t+'</b><span class="tde">'+c.d+'</span></span><span class="tbj" aria-hidden="true"><span class="taq" style="background-image:url(img/au_'+BJ[i][1]+'.webp)"></span><img alt="" decoding="async" src="img/'+BJ[i][0]+'.webp"></span></span><span class="tfe">'+image(i,1)+'</span></span></button>'}).join('')+'</div>';
   hero.after(sec);
   sec.addEventListener('click',function(e){e.stopPropagation();var b=e.target.closest('[data-d]');if(b)ouvrirDossier(+b.dataset.d)});
-  /* les feuilles sortent du dossier quand il arrive à l'écran */
+  /* l'aquarelle et le bijou arrivent quand le dossier entre à l'écran */
   var fs=$$('.tch',sec);
   if(window.IntersectionObserver&&!RM){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}})},{rootMargin:'0px 0px -12% 0px',threshold:.3});fs.forEach(function(b){io.observe(b)})}
   else fs.forEach(function(b){b.classList.add('vu')});
+  /* les œuvres se chargent à l'approche, pas toutes d'un coup */
+  var charge=function(t){if(t.dataset.im){t.style.backgroundImage='url('+t.dataset.im+')';t.removeAttribute('data-im')}};
+  if(window.IntersectionObserver){var il=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){charge(e.target);il.unobserve(e.target)}})},{rootMargin:'900px 0px'});$$('.tim[data-im]',sec).forEach(function(t){il.observe(t)})}
+  else $$('.tim[data-im]',sec).forEach(charge);
+  /* l'œuvre glisse un peu moins vite que la page */
+  if(!RM){var tims=fs.map(function(b){return $('.tfe .tim',b)}),att=0,glisse=function(){att=0;var h=innerHeight;
+    tims.forEach(function(t){var q=t.parentNode.getBoundingClientRect();if(q.bottom<-60||q.top>h+60)return;
+     t.style.transform='translate3d(0,'+(((q.top+q.height/2-h/2)/(h/2+q.height/2))*-30).toFixed(1)+'px,0)'})};
+   addEventListener('scroll',function(){if(!att)att=requestAnimationFrame(glisse)},{passive:true});addEventListener('resize',glisse);glisse()}
 
   /* ——— le dossier ouvert ——— */
   var pan=document.createElement('div');pan.id='tlo';pan.setAttribute('role','dialog');pan.setAttribute('aria-modal','true');pan.setAttribute('aria-hidden','true');
@@ -52,7 +64,7 @@
   var toc=$('.toc',pan),tos=$('.tos',pan),ouvert=0,tf=0;
   function remplir(i){var c=C[i-1],a=(i+5)%7+1,z=i%7+1,E=window.EDITION||{},V=(E.VOL||[])[i],T=E.TX||{};
    var voisin=function(v,mot){return '<button type="button" data-v="'+v+'" style="'+teinte(v)+'"><i>'+mot+'</i><b>'+C[v-1].t+'</b></button>'};
-   pan.style.cssText=teinte(i)+';--im:url(img/t_'+IM[i]+'.webp)';pan.setAttribute('aria-label','Dossier '+c.t);$('.tln',pan).textContent='Dossier '+i+' sur 7';
+   pan.style.cssText=teinte(i)+';--im:url(img/p_'+IM[i]+'.webp)';pan.setAttribute('aria-label','Dossier '+c.t);$('.tln',pan).textContent='Dossier '+i+' sur 7';
    toc.innerHTML='<figure class="top">'+image(i)+(c.ca?'<figcaption>'+c.ca+'</figcaption>':'')+'</figure><header class="toh"><p class="tok">Bibliothèque de recherche<i aria-hidden="true">›</i>Dossier '+deux(i)+'</p><h2>'+c.t+'</h2><p class="tod">'+c.d+'</p><p class="tau">Laura-Rachel Dubos di Fiorini</p></header>'
     +'<dl class="tdl"><div><dt>Étendue</dt><dd>'+NB[c.r.length]+' recherches'+(V?', '+PG[i]+' pages':'')+'</dd></div><div><dt>Cote</dt><dd>'+COTE[i]+'-01 à '+COTE[i]+'-'+deux(c.r.length)+'</dd></div><div><dt>Recherches</dt><dd>'+deux(deb[i-1]+1)+' à '+deux(deb[i])+', sur 31</dd></div>'+(V?'<div><dt>Édition</dt><dd>Décembre 2026</dd></div>':'')+'</dl>'
     +(V?'<p class="tol">'+V.p+'</p>':'')
@@ -62,7 +74,7 @@
    tos.scrollTop=0}
   /* la place du dossier dans la pile, s'il est à l'écran : le dossier ouvert en part et y retourne */
   function place(i){var b=fs[i-1],r=b.getBoundingClientRect(),f=$('.tco',b).getBoundingClientRect(),g=$('.tfe',b),h=innerHeight,hors=r.bottom<70||r.top>h-70;
-   pan.style.setProperty('--vt',Math.round(hors?h:f.top)+'px');pan.style.setProperty('--vh',g.offsetHeight+'px');
+   pan.style.setProperty('--vt',Math.round(hors?h:g.getBoundingClientRect().top)+'px');pan.style.setProperty('--vh',g.offsetHeight+'px');
    return hors?'inset(100% 0 0 0)':'inset('+Math.max(0,Math.round(f.top))+'px 0 '+Math.max(0,Math.round(h-r.bottom))+'px 0)'}
   function coupe(v){pan.style.clipPath=v;pan.style.webkitClipPath=v}
   function montrer(d){if(d===ouvert)return;clearTimeout(tf);pan.classList.remove('arr','dep','sw');

@@ -39,59 +39,45 @@ html.tl #tld header p,html.tl #tld .ton,html.tl #tlo :is(.tln,.tok,.tdl dt),html
 html.tl #tld header p{color:var(--gri);white-space:nowrap}
 html.tl :is(#tld,#tlo) button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}
 html.tl :is(#tld,#tlo) button:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
-html.tl :is(#tld,#tlo) .tim{display:block;background-size:var(--fg,cover);background-position:var(--fp,50% 30%);background-repeat:no-repeat}
+html.tl :is(#tld,#tlo) .tim{display:block;background-size:cover;background-position:var(--fp,50% 30%);background-repeat:no-repeat}
 html.tl :is(#tld,#tlo) :is(b,em,u,i){display:block;font-weight:400;font-style:normal;text-decoration:none}
-html.tl #tld .tno i{display:inline;font-style:italic}
 
-/* un dossier : son œuvre en grand, sous un onglet du papier de la page qui porte le numéro et l'étendue ; le titre se lit sur l'œuvre.
-   Les onglets se décalent de gauche à droite, comme dans un tiroir de classement ; le dossier suivant recouvre le pied du précédent. */
-html.tl #tld .tch{display:block;position:relative;width:100%;margin-top:-34px;z-index:var(--j);color:#FBF6EC}
+/* un dossier : une feuille du papier de la page sous son onglet (numéro, étendue). Sur la feuille, le titre à l'encre et le bijou
+   de l'accueil posé sur son aquarelle ; dessous, l'œuvre du dossier en grand, sans voile. Les onglets se décalent de gauche à droite,
+   comme dans un tiroir de classement ; le dossier suivant recouvre le pied de l'œuvre précédente. */
+html.tl #tld .tch{display:block;position:relative;width:100%;margin-top:-34px;z-index:var(--j);color:var(--enc);text-align:left}
 html.tl #tld .tch:first-child{margin-top:0}
 html.tl #tld .ton{position:relative;z-index:2;display:flex;align-items:center;width:max-content;height:34px;box-sizing:border-box;margin-left:calc(var(--po)*50%);transform:translateX(calc(var(--po)*-50%));padding:2px 20px 0 24px;background:#F2ECDF url(img/ph_ivm_m.webp) calc(var(--j)*37%) 30%/420px auto;color:var(--enc);border-radius:4px 4px 0 0;box-shadow:0 -1px 3px rgba(12,10,8,.3);white-space:nowrap}
 html.tl #tld .ton i{display:inline;margin:0 .7em;color:var(--gri)}
-html.tl #tld .tco{display:block;position:relative;z-index:1;height:244px;overflow:hidden;background:#14161C}
-html.tl #tld .tfe{position:absolute;inset:0;transition:transform 1.4s cubic-bezier(.2,.7,.2,1);transform:scale(1.06)}
-html.tl #tld .tch.vu .tfe{transform:none}
-html.tl #tld .tfe .tim{width:100%;height:100%}
-html.tl #tld .tco::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(9,10,14,.9) 0,rgba(9,10,14,.8) 30%,rgba(9,10,14,.5) 56%,rgba(9,10,14,.14) 76%,rgba(9,10,14,0) 90%)}
-html.tl #tld .ttx{position:absolute;z-index:1;left:24px;right:24px;bottom:52px}
-html.tl #tld .tch:last-child .ttx{bottom:calc(26px + env(safe-area-inset-bottom))}
-html.tl #tld .tch:last-child .tco{height:calc(232px + env(safe-area-inset-bottom))}
-html.tl #tld .tti{font:400 36px/1 var(--cas);letter-spacing:-.008em;text-wrap:balance;text-shadow:0 1px 22px rgba(9,10,14,.5)}
-html.tl #tld .tde{display:block;margin-top:10px;max-width:310px;font:italic 400 16.5px/1.3 var(--gar);color:rgba(251,246,236,.93);text-wrap:pretty}
-html.tl #tld .tno{display:none}
-html.tl #tld .tch:active .tfe{transform:scale(1.03);transition-duration:.3s}
-/* ?ton=k : le titre et le contenu en cartel, sous l'œuvre */
-html.tlk #tld .tch{color:var(--enc)}
-html.tlk #tld .tco{height:auto;background:var(--car)}
-html.tlk #tld .tfe{position:relative;inset:auto;display:block;height:178px;overflow:hidden;transform:none}
-html.tlk #tld .tco::after{display:none}
-html.tlk #tld .ttx{position:static;display:block;padding:17px 20px 52px 24px}
-html.tlk #tld .tch:last-child .ttx{padding-bottom:calc(34px + env(safe-area-inset-bottom))}
-html.tlk #tld .tch:last-child .tco{height:auto}
-html.tlk #tld .tti{font-size:30px;text-shadow:none}
-html.tlk #tld .tde{display:none}
-html.tlk #tld .tno{display:block;margin-top:9px;font:400 15.5px/1.34 var(--gar);color:#4A4238;text-wrap:pretty}
-/* ?ton=s : le tiroir, sept dossiers sur un écran. L'onglet porte le nom du dossier, l'œuvre se lit en bande. */
-html.tl #tld .tn2{display:none}
-html.tls #tld .tn1{display:none}
-html.tls #tld .tn2{display:flex;align-items:baseline}
-html.tls #tld .tn2 b{margin-left:.75em;font:400 22px/1 var(--cas);letter-spacing:0;text-transform:none}
-html.tls #tld .ton{height:38px;padding-top:0}
-html.tls #tld .tch{margin-top:-38px}
-html.tls #tld .tch:first-child{margin-top:0}
-html.tls #tld .tco{height:90px}
-html.tls #tld .tch:last-child .tco{height:calc(96px + env(safe-area-inset-bottom))}
-html.tls #tld .tco::after,html.tls #tld .ttx{display:none}
-html.tls #tld .tfe .tim{background-position:var(--fq)}
-@media (max-width:379px){html.tl #tld h2{font-size:27px}html.tl #tld header p{font-size:9px;letter-spacing:.13em}html.tl #tld .tti{font-size:32px}html.tlk #tld .tti{font-size:27px}html.tl #tld .tde{font-size:15.5px}}
-@media (max-width:349px){html.tl #tld>header{display:block}html.tl #tld header p{margin-top:8px}html.tl #tld h2{font-size:26px}html.tl #tld .ton{letter-spacing:.12em;padding-left:18px;padding-right:14px}html.tl #tld .tti{font-size:29px}}
+html.tl #tld .tco{display:block;position:relative;z-index:1}
+html.tl #tld .tpa{display:grid;grid-template-columns:minmax(0,1fr) 116px;align-items:center;column-gap:8px;position:relative;z-index:1;overflow:hidden;padding:26px 16px 28px 24px;background:#F2ECDF url(img/ph_ivm_m.webp) calc(var(--j)*37%) calc(30% + 34px)/420px auto;box-shadow:0 -1px 4px rgba(12,10,8,.22),0 3px 7px -2px rgba(12,10,8,.34)}
+html.tl #tld .ttx{display:block;position:relative;z-index:1}
+html.tl #tld .tti{display:block;font:400 33px/1.03 var(--cas);letter-spacing:-.008em;text-wrap:balance}
+html.tl #tld .tde{display:block;margin-top:11px;font:italic 400 16.5px/1.3 var(--gar);color:#4A4238;text-wrap:pretty}
+html.tl #tld .tbj{display:block;position:relative;width:116px;height:116px}
+html.tl #tld .taq{position:absolute;left:50%;top:50%;width:270px;height:270px;margin:-135px 0 0 -135px;background:center/contain no-repeat;mix-blend-mode:multiply;opacity:0;transform:scale(.5);transition:opacity 1.7s ease .1s,transform 2.8s cubic-bezier(.16,.7,.2,1) .1s}
+html.tl #tld .tch.vu .taq{opacity:.92;transform:none}
+html.tl #tld .tbj img{position:relative;display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(2px 6px 3px rgb(35 30 18 / .16));opacity:0;transform:translateY(10px);transition:opacity .9s ease .25s,transform 1.3s cubic-bezier(.2,.7,.2,1) .25s}
+html.tl #tld .tch.vu .tbj img{opacity:1;transform:none}
+html.tl #tld .tfe{display:block;position:relative;height:300px;overflow:hidden;background:#14161C}
+html.tl #tld .tch:last-child .tfe{height:calc(280px + env(safe-area-inset-bottom))}
+html.tl #tld .tfe .tim{position:absolute;left:0;right:0;top:-36px;height:calc(100% + 72px);background-position:50% 50%;will-change:transform}
+html.tl #tld .tch:active .tpa{background-color:#EDE6D6}
+/* ?ton=t : le titre posé sur l'œuvre, sans la feuille ni le bijou */
+html.tlt #tld .tch{color:#FBF6EC}
+html.tlt #tld .tpa{display:block;position:absolute;left:0;right:0;bottom:0;padding:96px 24px 54px;background:linear-gradient(to top,rgba(9,10,14,.9) 0,rgba(9,10,14,.78) 34%,rgba(9,10,14,.4) 64%,rgba(9,10,14,0) 100%);box-shadow:none}
+html.tlt #tld .tch:last-child .tpa{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+html.tlt #tld .tbj{display:none}
+html.tlt #tld .tti{font-size:36px;text-shadow:0 1px 22px rgba(9,10,14,.5)}
+html.tlt #tld .tde{max-width:310px;color:rgba(251,246,236,.93)}
+@media (max-width:379px){html.tl #tld h2{font-size:27px}html.tl #tld header p{font-size:9px;letter-spacing:.13em}html.tl #tld .tti{font-size:30px}html.tlt #tld .tti{font-size:32px}html.tl #tld .tde{font-size:15.5px}html.tl #tld .tpa{grid-template-columns:minmax(0,1fr) 100px}html.tl #tld .tbj{width:100px;height:100px}html.tl #tld .tfe{height:280px}}
+@media (max-width:349px){html.tl #tld>header{display:block}html.tl #tld header p{margin-top:8px}html.tl #tld h2{font-size:26px}html.tl #tld .ton{letter-spacing:.12em;padding-left:18px;padding-right:14px}html.tl #tld .tti{font-size:27px}html.tl #tld .tpa{grid-template-columns:minmax(0,1fr) 84px;padding-left:18px}html.tl #tld .tbj{width:84px;height:84px}html.tl #tld .tfe{height:250px}}
 
 /* ——— le dossier ouvert : sa notice, dans la mise en page de la page de lecture. Il part de sa place dans la pile et y retourne. ——— */
 html.tl #tlo{display:block;position:fixed;inset:0;z-index:70;visibility:hidden;background:var(--lin);color:var(--enc);transition:clip-path .6s cubic-bezier(.3,.75,.2,1),-webkit-clip-path .6s cubic-bezier(.3,.75,.2,1)}
 html.tl #tlo.on{visibility:visible}
 /* l'œuvre du dossier voyage : elle part de sa place dans la pile et vient se poser en tête de la notice (--vt, --vh : sa place de départ, posée par place()) */
-html.tl #tlo::after{content:'';position:absolute;left:0;right:0;top:0;height:calc(49px + min(40vh,262px));z-index:2;background:#14161C var(--im) var(--fp,50% 30%)/var(--fg,cover) no-repeat;opacity:0;pointer-events:none}
+html.tl #tlo::after{content:'';position:absolute;left:0;right:0;top:0;height:calc(49px + min(40vh,262px));z-index:2;background:#14161C var(--im) var(--fp,50% 30%)/cover no-repeat;opacity:0;pointer-events:none}
 html.tl #tlo.arr::after{animation:tlVoile .78s cubic-bezier(.3,.75,.2,1) backwards}
 html.tl #tlo.dep::after{opacity:1;top:var(--vt,49px);height:var(--vh,244px);transition:opacity .12s ease,top .6s cubic-bezier(.3,.75,.2,1),height .6s cubic-bezier(.3,.75,.2,1)}
 @keyframes tlVoile{0%{opacity:1;top:var(--vt,49px);height:var(--vh,244px)}78%{opacity:1;top:49px;height:min(40vh,262px)}100%{opacity:0;top:49px;height:min(40vh,262px)}}
