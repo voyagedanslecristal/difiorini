@@ -118,3 +118,7 @@ html.lt-2 .lp-hd .up-to{margin:4px 0 0}
   html.lt-1 .lp-ss,html.lt-1 .lp-hd .up-to,html.lt-3 .lp-ss,html.lt-3 .lp-hd .up-to{justify-self:start;grid-column:1;grid-row:auto}
   html.lt-2 .lp-h{font-size:24px}html.lt-2 .lp-h em{font-size:18px}
 }
+
+/* la pierre se prend en main, à la souris et au doigt */
+html.lp-s .up-rg.lp-rg .lp-main{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;border-radius:50%}
+html.lp-s .up-rg.lp-rg .lp-main.tire{cursor:grabbing}
