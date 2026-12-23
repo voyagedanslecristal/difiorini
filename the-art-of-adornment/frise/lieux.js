@@ -95,21 +95,21 @@
       var an = gl.getExtension('EXT_texture_filter_anisotropic'); if (an) gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(4, gl.getParameter(an.MAX_TEXTURE_MAX_ANISOTROPY_EXT))); cb();
     }; im.src = src; return t;
   }
-  function charge(gl, n) {
-    if (MOD[n]) return MOD[n]; var q = MOD[n] = { ok: 0 }, p = PET ? '-p' : '', x = new XMLHttpRequest(); x.open('GET', 'd/l-' + n + '.bin?v=1'); x.responseType = 'arraybuffer';
-    x.onload = function () {
-      var b = x.response; if (!b || b.byteLength < 40) return; var e = new Uint32Array(b, 0, 4), f = new Float32Array(b, 16, 6), nv = e[1], ni = e[2]; q.n0 = e[3]; q.b = [f[0], f[1], f[2]]; q.t = [(f[3] - f[0]) / 32767, (f[4] - f[1]) / 32767, (f[5] - f[2]) / 32767]; q.ni = ni;
-      q.vb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, q.vb); gl.bufferData(gl.ARRAY_BUFFER, new Uint8Array(b, 40, nv * 12), gl.STATIC_DRAW); q.ou = nv * 8;
-      q.ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, q.ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint8Array(b, 40 + nv * 12, ni * 2), gl.STATIC_DRAW); q.ok++;
-    }; x.send(); q.o = image(gl, 'd/l-' + n + 'o' + p + '.webp?v=1', function () { q.ok++; }); q.s = image(gl, 'd/l-' + n + 's' + p + '.webp?v=1', function () { q.ok++; }); return q;
+  /* les formes : chaque colonne en écarts d'un sommet au suivant, octets faibles puis octets forts, le tout en gzip (outil : allege.py) ; c : nombres par sommet */
+  function formes(gl, q, n, c) {
+    if (!window.DecompressionStream) return;
+    fetch('d/l-' + n + '.bin?v=2').then(function (r) { return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }).then(function (a) {
+      var e = new Uint32Array(a, 0, 4), f = new Float32Array(a, 16, 6), s = new Uint8Array(a), nv = e[1], ni = e[2], w = new Uint16Array(nv * c + ni), o = 40, i;
+      function col(m, d, p) { for (var x = 0, j = 0; j < m; j++) { x = x + s[o + j] + (s[o + m + j] << 8) & 65535; w[d + j * p] = x; } o += 2 * m; }
+      for (i = 0; i < 4; i++) col(nv, i, 4); for (i = 4; i < c; i++) col(nv, nv * (i < 6 ? 4 : 6) + i % 2, 2); col(ni, nv * c, 1);
+      q.ni = ni; q.n0 = e[3]; q.b = [f[0], f[1], f[2]]; q.t = [(f[3] - f[0]) / 32767, (f[4] - f[1]) / 32767, (f[5] - f[2]) / 32767]; q.ou = nv * 8; q.of = nv * 12;
+      q.vb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, q.vb); gl.bufferData(gl.ARRAY_BUFFER, w.subarray(0, nv * c), gl.STATIC_DRAW);
+      q.ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, q.ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, w.subarray(nv * c), gl.STATIC_DRAW); q.ok++;
+    }).catch(function () {});
   }
-  function chargeV(gl, l) {
-    var n = l.n; if (MOD[n]) return MOD[n]; var q = MOD[n] = { ok: 0 }, p = PET ? '-p' : '', x = new XMLHttpRequest(); x.open('GET', 'd/l-' + n + '.bin?v=1'); x.responseType = 'arraybuffer';
-    x.onload = function () {
-      var b = x.response; if (!b || b.byteLength < 40) return; var e = new Uint32Array(b, 0, 4), f = new Float32Array(b, 16, 6), nv = e[1]; q.ni = e[2]; q.b = [f[0], f[1], f[2]]; q.t = [(f[3] - f[0]) / 32767, (f[4] - f[1]) / 32767, (f[5] - f[2]) / 32767];
-      q.vb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, q.vb); gl.bufferData(gl.ARRAY_BUFFER, new Uint8Array(b, 40, nv * 16), gl.STATIC_DRAW); q.ou = nv * 8; q.of = nv * 12;
-      q.ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, q.ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint8Array(b, 40 + nv * 16, q.ni * 2), gl.STATIC_DRAW); q.ok++;
-    }; x.send(); q.o = image(gl, 'd/l-' + n + 'v' + p + '.webp?v=1', function () { q.ok++; }); q.g = image(gl, 'd/l-' + n + 'g' + p + '.webp?v=1', function () { q.ok++; }); return q;
+  function charge(gl, n, c) {                               // c = 8 : une ville (deux images : ses murs, son sol)
+    if (MOD[n]) return MOD[n]; var q = MOD[n] = { ok: 0 }, p = PET ? '-p' : ''; formes(gl, q, n, c || 6);
+    q.o = image(gl, 'd/l-' + n + (c ? 'v' : 'o') + p + '.webp?v=2', function () { q.ok++; }); q.s = q.g = image(gl, 'd/l-' + n + (c ? 'g' : 's') + p + '.webp?v=2', function () { q.ok++; }); return q;
   }
   var LONG = { vendome: 7.8, louvre: 9.8 };
   function dou(a, b, x) { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); }
@@ -159,7 +159,7 @@
   }
   /* une ville : un seul maillage, en place */
   function ville(gl, o, L, l) {
-    var q = chargeV(gl, l); if (q.ok < 3 || !P2) return null; var D = o.D, F = K * o.H * D, de = brume(l, o.z)[0], S = l.S, n = Math.sqrt(S[0] * S[0] + S[1] * S[1] + S[2] * S[2]), ey = o.cm[1] * l.M;
+    var q = charge(gl, l.n, 8); if (q.ok < 3 || !P2) return null; var D = o.D, F = K * o.H * D, de = brume(l, o.z)[0], S = l.S, n = Math.sqrt(S[0] * S[0] + S[1] * S[1] + S[2] * S[2]), ey = o.cm[1] * l.M;
     return function (al, vo) {
       gl.useProgram(P2); gl.uniform2f(U2.uV, al, vo); gl.enableVertexAttribArray(3); gl.bindBuffer(gl.ARRAY_BUFFER, q.vb); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, q.ib); gl.vertexAttribPointer(1, 4, gl.SHORT, false, 8, 0); gl.vertexAttribPointer(2, 2, gl.UNSIGNED_SHORT, true, 4, q.ou); gl.vertexAttribPointer(3, 2, gl.UNSIGNED_SHORT, true, 4, q.of);
       gl.uniform3f(U2.uB, q.b[0], q.b[1], q.b[2]); gl.uniform3f(U2.uT, q.t[0], q.t[1], q.t[2]); gl.uniform2f(U2.uR, o.w, o.h); gl.uniform4f(U2.uC, o.W * .5 * D, o.H * o.cm[0] * D, o.cm[1], F); gl.uniform2f(U2.uO, 0, l.z0 - o.z + K); gl.uniform2f(U2.uN, l.M, 1 / l.M);
@@ -205,5 +205,5 @@
     for (i = SUITE.length - 1; i >= 0; i--) { e = SUITE[i]; voile(gl, e[0], e[1], e[2]); if (N.indexOf(e[3]) >= 0) soir(e[3]); if (i) gl.clear(gl.DEPTH_BUFFER_BIT); }
     fin(gl); gl.disable(gl.DEPTH_TEST);
   }
-  window.ZLIEUX = { init: init, ici: function (z) { return LIEUX.some(function (l) { return la(l, z) && force(l, z) > .3 && MOD[l.n] && MOD[l.n].ok > 2; }); }, dessine: dessine, suite: suite, sol: sol, prepare: function (gl, z) { if (P) LIEUX.forEach(function (l) { if (l.op ? z > l.op[0] - (l.av || 3) && z < l.op[3] : la(l, z)) (l.ty ? chargeV(gl, l) : charge(gl, l.n)); }); } };
+  window.ZLIEUX = { init: init, ici: function (z) { return LIEUX.some(function (l) { return la(l, z) && force(l, z) > .3 && MOD[l.n] && MOD[l.n].ok > 2; }); }, dessine: dessine, suite: suite, sol: sol, prepare: function (gl, z) { if (P) LIEUX.forEach(function (l) { if (l.op ? z > l.op[0] - (l.av || 3) && z < l.op[3] : la(l, z)) (l.ty ? charge(gl, l.n, 8) : charge(gl, l.n)); }); } };
 })();

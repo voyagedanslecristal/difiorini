@@ -1373,7 +1373,7 @@ html.zon .pg>.zw{margin-top:0!important}
 </style>
 <script src="temps.js?v=1367"></script>
 <script src="titre.js?v=1"></script>
-<script src="decors-liste.js?v=46"></script><script src="grand.js?v=15"></script><script src="lieux.js?v=13"></script><script src="decors.js?v=71"></script>
+<script src="decors-liste.js?v=46"></script><script src="grand.js?v=15"></script><script src="lieux.js?v=14"></script><script src="decors.js?v=71"></script>
 <script src="habillage.js?v=13"></script>
 <script>
 /* la frise vit dans la page de la revue : celle-ci mène le défilement, la frise lui renvoie ses propres déplacements */
@@ -1383,9 +1383,11 @@ function go(y,sm){oTo({top:Math.max(0,y),behavior:sm?'smooth':'auto'})}
 window.scrollTo=function(a,b){var o=a&&typeof a==='object',y=o?a.top:b;if(y==null)return;go(y,o&&a.behavior==='smooth')};
 /* un geste de côté porte loin : une largeur de fenêtre parcourt environ un sixième du voyage */
 function KX(){return Math.max(1,(document.documentElement.scrollHeight-innerHeight)/(innerWidth*6))}
+/* après 1910, on entre dans de vrais lieux : le même geste y fait moins de chemin, pour qu'on ait le temps de les traverser */
+function lent(){if(!window.ZLIEUX)return 1;var z=scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)*171.5,t=Math.max(0,Math.min(1,(z-141)/6));return 1-(TOUCH?.8:.65)*t*t*(3-2*t)}
 window.scrollBy=function(a,b){var o=a&&typeof a==='object',dy=o?(a.top||0):b;go(scrollY+dy,o&&a.behavior==='smooth')};window.__KX=KX;
 Element.prototype.scrollIntoView=function(){};
-addEventListener('message',function(e){var d=e.data;if(d&&d.frise==='step'&&e.source===P&&window.__fstep)window.__fstep(+d.dir||1,!!d.loop);if(d&&d.frise==='y'&&e.source===P)oTo(0,d.y);if(d&&d.frise==='dx'&&e.source===P)go(scrollY+(+d.dx||0)*KX());if(d&&d.frise==='tap'&&e.source===P){var t=document.elementFromPoint(d.x,d.y);if(t)t.dispatchEvent(new MouseEvent('click',{bubbles:true,clientX:d.x,clientY:d.y}))}});
+addEventListener('message',function(e){var d=e.data;if(d&&d.frise==='step'&&e.source===P&&window.__fstep)window.__fstep(+d.dir||1,!!d.loop);if(d&&d.frise==='y'&&e.source===P)oTo(0,d.y);if(d&&d.frise==='dx'&&e.source===P)go(scrollY+(+d.dx||0)*KX()*lent());if(d&&d.frise==='tap'&&e.source===P){var t=document.elementFromPoint(d.x,d.y);if(t)t.dispatchEvent(new MouseEvent('click',{bubbles:true,clientX:d.x,clientY:d.y}))}});
 /* 19 décembre : survolée, la frise ne retient jamais la page. Quel que soit le navigateur (Safari ne rend pas toujours la molette
    d'un cadre à la page), chaque tour de molette ou de pavé est rendu tel quel à la revue, qui défile comme partout ailleurs :
    le temps avance, puis la page passe à la suite. Les glissés de côté restent à la frise. */
@@ -1406,16 +1408,16 @@ function KY(){return Math.max(1,(document.documentElement.scrollHeight-innerHeig
 addEventListener('wheel',function(e){var dx=e.deltaX,dy=e.deltaY;if(e.ctrlKey||!dy||Math.abs(dx)>Math.abs(dy))return;
  var FS=!!document.fullscreenElement;
  if((window.FRMODE==='5'&&CAP&&ACT)||FS){var k0=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1,mx=document.documentElement.scrollHeight-innerHeight,yy=scrollY;
-  if((dy>0&&yy<mx-2)||(dy<0&&yy>2)){e.preventDefault();var t=Date.now();/* en plein écran, la page derrière ne bouge pas : la recaler la faisait remonter de la hauteur de l'en-tête à chaque reprise de la molette */if(t-RL>600&&!FS)P.postMessage({frise:'align'},'*');RL=t;oTo(0,Math.max(0,Math.min(mx,yy+dy*k0*KY())));return}if(FS){e.preventDefault();return}voy(false)}
+  if((dy>0&&yy<mx-2)||(dy<0&&yy>2)){e.preventDefault();var t=Date.now();/* en plein écran, la page derrière ne bouge pas : la recaler la faisait remonter de la hauteur de l'en-tête à chaque reprise de la molette */if(t-RL>600&&!FS)P.postMessage({frise:'align'},'*');RL=t;oTo(0,Math.max(0,Math.min(mx,yy+dy*k0*KY()*lent())));return}if(FS){e.preventDefault();return}voy(false)}
  var k=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;e.preventDefault();P.postMessage({frise:'wheel',dy:dy*k},'*');if(window.FRMODE==='5'&&!ACT&&window.__voyHint)window.__voyHint()},{passive:false,capture:true});
 /* le clavier aussi : espace, pages, flèches haut et bas, si la frise ne s'en est pas servie */
 addEventListener('keydown',function(e){if(e.key==='Escape'&&ACT&&!document.fullscreenElement){voy(false);return}if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey)return;var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT|BUTTON/.test(a.tagName)&&e.key===' ')return;
- var h=innerHeight*.85,m={' ':e.shiftKey?-h:h,PageDown:h,PageUp:-h,ArrowDown:60,ArrowUp:-60}[e.key];if(m==null)return;e.preventDefault();if(document.fullscreenElement||(ACT&&CAP)){go(scrollY+m*KY()*(/Page| /.test(e.key)?.12:.6),/Page| /.test(e.key));return}P.postMessage({frise:'wheel',dy:m,smooth:/Page| /.test(e.key)},'*')});
+ var h=innerHeight*.85,m={' ':e.shiftKey?-h:h,PageDown:h,PageUp:-h,ArrowDown:60,ArrowUp:-60}[e.key];if(m==null)return;e.preventDefault();if(document.fullscreenElement||(ACT&&CAP)){go(scrollY+m*KY()*lent()*(/Page| /.test(e.key)?.12:.6),/Page| /.test(e.key));return}P.postMessage({frise:'wheel',dy:m,smooth:/Page| /.test(e.key)},'*')});
 /* à la souris, on attrape la scène et on la fait glisser de côté : vers la gauche on avance, vers la droite on remonte le temps */
 /* toute main posée sur la frise est signalée à la revue, qui suspend alors l'avance d'elle-même */
 addEventListener('pointerdown',function(){P.postMessage({frise:'main'},'*')},true);
-var dg=null,dgm=false;addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button!==0)return;var t=e.target;if(t.closest&&t.closest('button,a,input,.zlnv,.zdock,.zsl,canvas.zln'))return;dg={x:e.clientX,y0:scrollY};dgm=false},true);
-addEventListener('pointermove',function(e){if(!dg)return;if(!(e.buttons&1)){dg=null;return}var dx=e.clientX-dg.x;if(!dgm&&Math.abs(dx)>6){dgm=true;document.documentElement.style.cursor='grabbing'}if(dgm)go(dg.y0-dx*KX())},true);
+var dg=null,dgm=false;addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button!==0)return;var t=e.target;if(t.closest&&t.closest('button,a,input,.zlnv,.zdock,.zsl,canvas.zln'))return;dg={x:e.clientX,l:e.clientX,y:scrollY};dgm=false},true);
+addEventListener('pointermove',function(e){if(!dg)return;if(!(e.buttons&1)){dg=null;return}var dx=e.clientX-dg.x;if(!dgm&&Math.abs(dx)>6){dgm=true;document.documentElement.style.cursor='grabbing'}if(dgm){dg.y=Math.max(0,Math.min(document.documentElement.scrollHeight-innerHeight,dg.y-(e.clientX-dg.l)*KX()*lent()));dg.l=e.clientX;go(dg.y)}},true);
 addEventListener('pointerup',function(){if(dg&&dgm)setTimeout(function(){dgm=false},0);dg=null;document.documentElement.style.cursor=''},true);
 addEventListener('click',function(e){if(dgm){e.stopPropagation();e.preventDefault();dgm=false}},true);
 var last='';function size(){var zs=document.querySelector('.zst'),z=document.documentElement.classList.contains('zon')&&zs&&zs.offsetHeight>0,h=z?document.documentElement.scrollHeight:document.body.scrollHeight,k=h+'|'+(zs?zs.offsetHeight:0)+'|'+z;if(k===last)return;last=k;P.postMessage({frise:'size',h:h,s:z?zs.offsetHeight:0,z:z},'*')}
