@@ -377,7 +377,7 @@ html.up-lg nav.tb .tt-a .a1{text-align:right}
 html.up-lg nav.tb .tt-a .a2{text-align:left}
 html.up-lg nav.tb .tt-a i{font:italic 400 3.5em/1 'EB Garamond',serif;letter-spacing:0;text-transform:none;translate:0 -.04em}
 html.up-lg.ovh nav.tb.ov .tt-a{color:rgba(255,252,244,.96)!important}
-html.up-lg.lc-nuit nav.tb .tt-a{color:#BBAD99!important}
+html.up-lg.lc-nuit nav.tb .tt-a{color:var(--n-s)!important}
 html.up-lg nav.tb.sc .tt-a{display:none}
 @media (min-width:1100px),(min-width:1020px) and (orientation:landscape){
   html.up-lg.ovh body nav.tb:not(.ov) .tt-a{display:none}
