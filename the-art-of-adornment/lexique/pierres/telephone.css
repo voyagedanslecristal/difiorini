@@ -1,0 +1,59 @@
+/* The Art of Adornment · Lexique des pierres, la navigation au téléphone (voir telephone.js). Le lin, l’encre, un filet, le rouge pour la pierre consultée. */
+.tl-b,.tl-ix{display:none}
+@media (max-width:760px){
+  html.tl :is(.cb-pb,.cb-to,.et-rg){display:none!important}
+  html.tl :is(.tl-b,.tl-ix) :is(a,button){all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  html.tl :is(.tl-b,.tl-ix,.tl-p) :is(a,button):focus-visible{outline:1.5px solid var(--red);outline-offset:-4px}
+  :is(.tl-b,.tl-q) svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.2}
+
+  /* le registre */
+  .tl-b{display:grid;grid-template-columns:minmax(0,1fr) 46px 46px 56px;position:sticky;top:0;z-index:42;height:56px;background:var(--pa);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);color:var(--ink)}
+  html.tl .tl-b :is(a,button){display:flex;align-items:center;justify-content:center;height:100%;font:400 21px/1 var(--g)}
+  html.tl .tl-b [data-tl=index]{flex-direction:column;align-items:flex-start;gap:4px;padding-left:var(--m);font:400 22px/1 var(--cd);white-space:nowrap}
+  .tl-b small{font:400 9.5px/1 var(--o);letter-spacing:.17em;text-transform:uppercase;color:var(--red)}.tl-b small::before{content:'\2039';margin-right:6px;font-size:13px;letter-spacing:0}
+
+  /* l’index */
+  html.tl-o :is(.tl-b,.sl-app){display:none!important}
+  html.tl .et-hd{padding:14px 0 12px}
+  html.tl-o .tl-ix{display:flex;flex-direction:column;border-top:1px solid var(--ink);color:var(--ink);padding:0 var(--m) 10px}
+  .tl-q{flex:0 0 48px;display:flex;align-items:center;gap:10px;border-bottom:.5px solid var(--h);color:var(--dk)}
+  .tl-q input{all:unset;flex:1;height:100%;font:400 19px/1 var(--g);color:var(--ink)}.tl-q input::-webkit-search-cancel-button{-webkit-appearance:none;width:44px;height:44px;margin-right:-14px;cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M16 16l12 12M28 16L16 28' stroke='%2362584E' stroke-width='1.2'/%3E%3C/svg%3E")}.tl-q input::placeholder{color:var(--dk);font-style:italic;opacity:1}
+  .tl-m{flex:0 0 44px;display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between}
+  html.tl .tl-m button{height:44px;display:flex;align-items:center;padding:0 4px;margin:0 -4px;font:400 18px/1 var(--g);color:var(--dk)}
+  html.tl .tl-m button[aria-pressed=true]{color:var(--ink);background:linear-gradient(var(--red),var(--red)) 4px 35px/calc(100% - 8px) 1.5px no-repeat}
+  .tx .tl-m{display:none}
+  .tl-l{flex:1 0 auto;--r:minmax(30px,1fr)}
+  html.tl .tl-l a{display:flex;align-items:center;font:400 19.5px/1.1 var(--g)}
+  html.tl .tl-l a[aria-current]{color:var(--red)}
+  .tl-l img,.tl-v{flex:none;width:24px;height:24px;object-fit:contain;margin-right:8px}
+  .tl-az{display:grid;grid-template-rows:repeat(var(--n),var(--r));grid-auto-flow:column;grid-template-columns:1fr 1fr;column-gap:24px;padding-left:16px;max-height:690px}
+  .tl-az>div{position:relative;display:flex}.tl-az a{flex:1}
+  .tl-az>div[data-l]::before{content:attr(data-l);position:absolute;left:-16px;top:50%;transform:translateY(-50%);font:400 10px/1 var(--o);color:var(--dk)}
+  .tl-g{display:flex;flex-direction:column;max-height:700px}
+  .tl-g section{flex:1 0 auto;display:grid;grid-template-columns:76px minmax(0,1fr);border-top:.5px solid var(--h);flex-grow:var(--k,1)}
+  .tl-g h2{font:400 9.5px/1.35 var(--o);letter-spacing:.09em;text-transform:uppercase;color:var(--dk);padding:10px 4px 0 0}
+  .tl-g section>div{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-auto-rows:minmax(var(--mi,29px),1fr);column-gap:6px}
+  html.tl .tl-g a{font-size:18px}html.tl .tl-co a{font-size:17px;white-space:nowrap}html.tl .tl-az a{font-size:18px;white-space:nowrap}
+  .tl-du{--mi:27px}
+  .tl-co img,.tl-co .tl-v{margin-right:6px}
+  html.tl .tl-r a{height:56px;border-bottom:.5px solid var(--h)}.tl-r img,.tl-r .tl-v{width:40px;height:40px;margin-right:14px}
+  .tl-r b{font:400 22px/1 var(--cd)}.tl-r small{margin-left:auto;font:italic 400 16px/1 var(--g);color:var(--dk)}.tl-r p{padding:24px 0;font:italic 400 18px/1.4 var(--g)}
+
+  /* la notice : la pierre et le début de sa définition tiennent sur le premier écran */
+  html.tl :is(.sl-br,.sl-id){display:none}
+  html.tl .cb-bl :is(.cb-rg,.sl-cp small){display:none}
+  html.tl .sl-c .sl-v{margin-top:0;padding-top:0}html.tl .sl-c{padding-top:22px}html.tl .sl-c .sl-tabs{margin-top:6px}html.tl .sl-c .cb-mf{padding-top:12px}
+  html.tl .cb-bl{gap:10px;padding-bottom:14px}html.tl .cb-bl .cb-st{width:min(56vw,218px)}
+  html.tl .cb-bl .cb-vt button{min-height:38px;padding:0 10px}
+  html.tl .sl-tabs button{min-height:44px}
+  /* au pied de la notice */
+  .tl-p{display:grid;grid-template-columns:1fr 1fr;padding-top:0;margin-top:26px;border-top:1px solid var(--ink)}
+  html.tl .tl-p a{display:block;padding:16px 0 18px;color:var(--ink);font:400 22px/1.05 var(--cd);text-align:left}
+  html.tl .tl-p a+a{border-left:.5px solid var(--h);padding-left:18px}
+  .tl-p :is(img,.tl-v){display:block;width:52px;height:52px;object-fit:contain;margin-bottom:10px}
+  .tl-p button{all:unset;box-sizing:border-box;grid-column:1/-1;height:54px;cursor:pointer;border:solid var(--h);border-width:.5px 0;font:400 11px/54px var(--o);letter-spacing:.17em;text-transform:uppercase}
+  .tl-p button::after{content:'+';margin-left:8px;color:var(--red);font-size:14px}
+}
+@media (max-width:374px){html.tl .tl-l a{font-size:17.5px}html.tl .tl-g a,html.tl .tl-co a{font-size:15.5px}.tl-g section{grid-template-columns:66px minmax(0,1fr)}.tl-co img,.tl-co .tl-v{width:20px;height:20px}}
+@media print{.tl-b,.tl-ix{display:none!important}}
+@media (max-width:340px){html.tl .tl-co a{font-size:14px}.tl-co img,.tl-co .tl-v{margin-right:4px}}

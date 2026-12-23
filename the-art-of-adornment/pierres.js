@@ -31,6 +31,8 @@
     var nmEl = hd && hd.querySelector('.up-nm'), titre = nmEl ? nmEl.textContent.trim() : 'Lexique des pierres', mots = titre.split(/\s+/);
     var T = ({ Lexicon: ['Rough', 'Cut', 'Polished', 'Read the entry'], Lessico: ['Il grezzo', 'Il taglio', 'La politura', 'Leggi la voce'], Lexique: ['Le brut', 'La taille', 'Le poli', 'Lire la notice'] })[mots[0]] || ['原石', '切割', '抛光', '阅读词条'];
     /* le titre : LEXIQUE des PIERRES, capitales Caslon et « des » en italique, comme THE ART of ADORNMENT */
+    /* essais de titre du bandeau (22 décembre) : ?lt=1 à gauche comme la page du lexique, ?lt=2 centré en colonne, ?lt=3 dans la scène */
+    var LT = (location.search.match(/[?&]lt=([0-3])/) || [])[1] || '2'; if (LT !== '0') document.documentElement.classList.add('lt-' + LT);
     if (hd && !hd.classList.contains('lp-hd')) {
       var ss = hd.querySelector('.up-ss'), to = hd.querySelector('.up-to');
       hd.classList.add('lp-hd');
