@@ -1841,3 +1841,16 @@ html.st-a .sky i.r::before,html.st-a .sky i.r::after{display:none}
 .zh.i34 #host .pv-tx .xg{font-style:normal;line-height:1.6;font-size:22px;letter-spacing:.04em}
 .zh.i34 #host .pv-tx.xg-m .xg{font-size:calc(var(--xf,26px)*.82)}.zh .xg-m .xg-p{margin-right:-.6em}
 
+/* ---------- le pied de page des essais, sans l'intitulé « La revue » : « Sans titre, le nom suffit » (choix de Laura-Rachel, 23 décembre 2026) ---------- */
+#host .pv-ft.pv-st{grid-template-columns:minmax(0,1.75fr) minmax(0,1.3fr) minmax(0,.75fr)}
+#host .pv-suite{margin-top:14px}
+/* tablette debout et téléphone : le nom et ses liens sur toute la largeur, puis les rubriques et les éditions côte à côte */
+@media (max-width:760px){
+  #host .pv-ft.pv-st{grid-template-columns:1fr 1fr}
+  #host .pv-ft.pv-st>div{padding:18px 0!important;border-left:0!important}
+  #host .pv-ft.pv-st>div:first-child{grid-column:1/-1}
+  #host .pv-ft.pv-st .pv-fn{white-space:nowrap}
+  #host .pv-ft.pv-st>div:nth-child(n+2){border-top:var(--h)}
+  #host .pv-ft.pv-st>div:nth-child(3){padding-left:16px!important}
+  #host .pv-suite{margin-top:12px}
+}
