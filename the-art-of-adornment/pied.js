@@ -13,6 +13,7 @@
 (function () {
   if (/[?&]pp=0/.test(location.search)) return;
   var root = document.documentElement, host = document.getElementById('host'); if (!host) return;
+  var PM = +(/[?&]pm=(\d)/.exec(location.search) || [0, 0])[1], MB = matchMedia('(max-width:760px)'); if (PM) root.classList.add('pm' + PM); /* ESSAI : compositions du téléphone */
   var TRACES = !/[?&]tr=0/.test(location.search), NUITS = /[?&]jour=0/.test(location.search), ROUE = !/[?&]roue=0/.test(location.search), P = null, sig = '', lv = '', tv = '', ta = 0, calme = matchMedia('(prefers-reduced-motion:reduce)').matches, RAD = Math.PI / 180, LAT = 48.8566 * RAD, LON = 2.3522;
   /* Le ciel de jour. Demande de Laura-Rachel du 23 décembre 2026 : « le bleu est criard et semble trop différent du reste du site », il ne doit pas tomber « comme un cheveu sur la soupe ».
      Le jour reste donc dans la famille du ciel de nuit : un bleu d'encre peu saturé, celui des dessins de l'atlas, qui finit à l'horizon dans l'ivoire du papier du site.
@@ -123,7 +124,7 @@
        La légende et les deux mentions en ligne de tête ; le titre tel que la couverture le compose, avec sa devise ; un essai sous chaque rubrique, celui de la bande de la une ; les pages, les langues, le crédit des images.
        Le bas du ciel reste libre jusqu'à l'horizon : c'est là que passent le Soleil, la Lune, les planètes et le zodiaque */
     var devise = (q('nav .tt-a') || { innerHTML: '' }).innerHTML.replace(/ style="[^"]*"/g, ''), adr = (window.TAOA_BASE || '') + '/';
-    q('.pp-in', P).innerHTML = '<div class="pp-t"><span>' + esc(bl[0] || '') + '</span><span>' + esc(bl[1] || '') + '</span></div><p class="pp-ci"></p>' +
+    q('.pp-in', P).innerHTML = (PM === 3 ? cadran(bl) : '') + '<div class="pp-t"><span>' + esc(bl[0] || '') + '</span><span>' + esc(bl[1] || '') + '</span></div><p class="pp-ci"></p>' +
       '<div class="pp-lo">' + svg(s, 'pp-ms', 'aria-hidden="true"') + (devise ? '<p class="pp-ta" aria-label="' + esc(tag) + '">' + devise + '</p>' : '<p class="pp-tag">' + esc(tag) + '</p>') + svg(m, 'pp-w', 'role="img" aria-label="The Art of Adornment"') + '</div>' +
       '<div class="pp-ba">' + cols[0].slice(0, 5).map(function (a) {
         var n = a.textContent.trim(), e = es.filter(function (x) { return x.dataset.k === n; })[0];
@@ -135,10 +136,16 @@
     TK = ''; civ = nv = -1; lgv = ''; heure();
   }
 
+  /* ESSAI pm=3, « Le cadran » : la lunette, sa minuterie de vingt-quatre heures et les points cardinaux ; « Écrit à Paris » au bord, là où une montre porte son origine */
+  function cadran(bl) {
+    var o = '', c = Math.cos, s = Math.sin, i, a; for (i = 0; i < 144; i++) { a = i * 2.5 * RAD; var l = i % 6 ? 2.4 : 5.4; o += 'M' + (200 + 200 * s(a)).toFixed(2) + ' ' + (200 - 200 * c(a)).toFixed(2) + 'L' + (200 + (200 - l) * s(a)).toFixed(2) + ' ' + (200 - (200 - l) * c(a)).toFixed(2); }
+    return '<div class="pp-cad" aria-hidden="true"><svg viewBox="0 0 400 400"><circle cx="200" cy="200" r="200"/><path d="' + o + '"/></svg></div>';
+  }
+
   /* ───────── le ciel : astres et géométrie ───────── */
   var cv, NO, gl, PG = {}, vu = false, charge = 0, pret = 0, vif = 0, CI = null, AST = null, tic = -1, INST = 0;
   var MV = [0, 1, 0, 0, 0, 1, 1, 0, 0], MA = MV, SOL = [0, 0, -1], GA = .9, JOUR = false, LUNE = null, CORPS = [], NB = 0, NL = 0, IP = 0, ETO = [], CON = [];
-  var W = 0, H = 0, F = 1, HZ = 0, TX = new Float32Array(112), NT = 0, ZC = [0, 0, 0, 0], ZB = [0, 0, 0, 0], VIDES = [], TK = '';
+  var W = 0, H = 0, HS = 0, EAU = false, DM = null, PO = null, LET = [0, 0, 0, 0], DEV = [0, 0, 0, 0], F = 1, HZ = 0, TX = new Float32Array(112), NT = 0, ZC = [0, 0, 0, 0], ZB = [0, 0, 0, 0], VIDES = [], TK = '';
   function vec(raDeg, de) { var a = raDeg * RAD, d = de * RAD; return [Math.cos(d) * Math.cos(a), Math.cos(d) * Math.sin(a), Math.sin(d)]; }
   function charger() {
     if (charge) return; charge = 1; moteur(); /* le ciel ne s'allume qu'à l'approche du pied : rien n'est créé pour qui ne descend pas jusque-là */
@@ -192,7 +199,7 @@
     function texte(d) {
       var f = FMT[l] || (FMT[l] = [new Intl.DateTimeFormat({ fr: 'fr-FR', en: 'en-GB', it: 'it-IT', zh: 'zh-CN' }[l], { timeZone: 'Europe/Paris', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }), new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', hour: '2-digit', minute: '2-digit', hour12: false })]),
         jour = f[0].format(d).replace(',', ''), hm = f[1].format(d).split(/[:h ]+/), hh = +hm[0], mm = hm[1];
-      return (JOUR ? M.j : M.n).replace('{d}', jour).replace('{h}', l === 'fr' ? hh + '\u00a0h\u00a0' + mm : l === 'en' ? ((hh + 11) % 12 + 1) + ':' + mm + (hh < 12 ? '\u00a0am' : '\u00a0pm') : hh + ':' + mm);
+      return (PM === 2 && MB.matches ? 'Le ciel de Paris en ce moment\u00a0: {d}, {h}. Regard vers le nord\u00a0: chaque étoile laisse la trace de ses six dernières heures.' : PM === 3 && MB.matches ? 'Tout le ciel de Paris en ce moment, d’un horizon à l’autre\u00a0: {d}, {h}.' : JOUR ? M.j : M.n).replace('{d}', jour).replace('{h}', l === 'fr' ? hh + '\u00a0h\u00a0' + mm : l === 'en' ? ((hh + 11) % 12 + 1) + ':' + mm + (hh < 12 ? '\u00a0am' : '\u00a0pm') : hh + ':' + mm);
     }
     try {
       var tx = texte(new Date(inst));
@@ -204,7 +211,7 @@
   }
   function cam(v, M) { M = M || MV; return [M[0] * v[0] + M[1] * v[1] + M[2] * v[2], M[3] * v[0] + M[4] * v[1] + M[5] * v[2], M[6] * v[0] + M[7] * v[1] + M[8] * v[2]]; }
   /* projection stéréographique centrée sur le sud de l'horizon : l'horizon reste une droite, au bas du pied */
-  function proj(v, M) { var c = cam(v, M); if (c[2] < -.86) return null; var k = F / (1 + c[2]); return [W / 2 + c[0] * k, HZ - c[1] * k, c[1]]; }
+  function proj(v, M) { var c = cam(v, M); if (DM) { if (c[1] < -.3) return null; var kd = DM[2] / (1 + c[1]); return [DM[0] + c[0] * kd, DM[1] + c[2] * kd, c[1]]; } if (PO) { var qx = -c[0], qy = c[1] * .65796 + c[2] * .75305, qz = c[1] * .75305 - c[2] * .65796; if (qz < -.86) return null; var kp = PO[2] / (1 + qz); return [PO[0] + qx * kp, PO[1] - qy * kp, c[1]]; } if (c[2] < -.86) return null; var k = F / (1 + c[2]); return [W / 2 + c[0] * k, HZ - c[1] * k, c[1]]; }
 
   /* les étoiles : celles du catalogue, puis une poussière d'étoiles faibles, plus serrée le long de la Voie lactée ; les tracés */
   function semer() {
@@ -243,7 +250,7 @@
   /* les noms : constellations, étoiles de première grandeur, planètes, Lune. Placés là où ils ne touchent ni le texte ni un autre nom. */
   function noms() {
     if (!NO) return; var M = MOTS[lv || lg()], L = [];
-    function dans(p, m) { return p && p[0] > m && p[0] < W - m && p[1] > m && p[1] < HZ - 40 && p[2] > .05; }
+    function dans(p, m) { if (PO) return false; if (DM) return p && p[2] > .02 && Math.hypot(p[0] - DM[0], p[1] - DM[1]) < DM[2] - 12 - Math.max(0, m); return p && p[0] > m && p[0] < W - m && p[1] > m && p[1] < HZ - 40 && p[2] > .05; }
     CON.forEach(function (c) { /* sous la figure, ou au-dessus si la place est prise */
       var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, n = 0; c.pts.forEach(function (v) { var p = proj(v); if (dans(p, -30)) { n++; x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); } });
       if (!TRACES || !c.vis || n < c.pts.length * .5) return; L.push({ t: c.z != null ? M.zo[c.z] : M.co[c.c], k: 'c', x: (x0 + x1) / 2, y: y1 + 17, y2: y0 - 15, x0: x0, x1: x1, ym: (y0 + y1) / 2, pr: 2 });
@@ -257,12 +264,12 @@
     L.sort(function (a, b) { return a.pr - b.pr; });
     NO.innerHTML = L.map(function (e) { return '<span class="' + e.k + '">' + esc(e.t) + '</span>'; }).join('');
     var pris = [], T = [], OB = L.filter(function (e) { return e.k !== 'c'; }).map(function (e) { var d = e.dx - 2; return { x: e.x, y: e.y, r: [e.x - d, e.y - d, e.x + d, e.y + d] }; }); BRI.forEach(function (v) { var p = proj(v); if (dans(p, 0)) OB.push({ x: p[0], y: p[1], r: [p[0] - 5, p[1] - 5, p[0] + 5, p[1] + 5] }); }); for (var i = 0; i < NT; i++) T.push([TX[i * 4] - 12, TX[i * 4 + 1] - 8, TX[i * 4 + 2] + 12, TX[i * 4 + 3] + 8]);
-    var bas = JOUR ? HZ - 44 : HZ - F * .135; T = T.concat(VIDES); T.push([ZC[0] - 6, ZC[1] - 6, ZC[2] + 6, ZC[3] + 6]);
+    var bas = DM ? 1e9 : JOUR ? HZ - 44 : HZ - F * .135; T = T.concat(VIDES); T.push([ZC[0] - 6, ZC[1] - 6, ZC[2] + 6, ZC[3] + 6]);
     var SG = []; CON.forEach(function (c) { if (c.vis && TRACES) c.sg.forEach(function (g) { var a = proj(g[0]), b = proj(g[1]); if (g.ok && a && b) SG.push([a[0], a[1], b[0], b[1]]); }); });
     function coupe(b) { return SG.some(function (g) { /* le segment traverse-t-il le rectangle ? */
       var t0 = 0, t1 = 1, dx = g[2] - g[0], dy = g[3] - g[1], pq = [[-dx, g[0] - b[0]], [dx, b[2] - g[0]], [-dy, g[1] - b[1]], [dy, b[3] - g[1]]];
       for (var i = 0; i < 4; i++) { var p = pq[i][0], q = pq[i][1]; if (!p) { if (q < 0) return false; } else { var r = q / p; if (p < 0) { if (r > t1) return false; if (r > t0) t0 = r; } else { if (r < t0) return false; if (r < t1) t1 = r; } } } return true; }); }
-    function libre(b, e) { if (b[0] < 14 || b[2] > W - 14 || b[1] < 12 || b[3] > bas) return false; return !T.concat(pris).some(function (r) { return b[0] < r[2] && b[2] > r[0] && b[1] < r[3] && b[3] > r[1]; }) && !OB.some(function (o) { return (e.k === 'c' || Math.abs(o.x - e.x) + Math.abs(o.y - e.y) > 3) && b[0] < o.r[2] && b[2] > o.r[0] && b[1] < o.r[3] && b[3] > o.r[1]; }) && !coupe(b); }
+    function libre(b, e) { if (DM && [[0, 1], [0, 3], [2, 1], [2, 3]].some(function (k) { return Math.hypot(b[k[0]] - DM[0], b[k[1]] - DM[1]) > DM[2] - 13; })) return false; if (b[0] < 14 || b[2] > W - 14 || b[1] < 12 || b[3] > bas) return false; return !T.concat(pris).some(function (r) { return b[0] < r[2] && b[2] > r[0] && b[1] < r[3] && b[3] > r[1]; }) && !OB.some(function (o) { return (e.k === 'c' || Math.abs(o.x - e.x) + Math.abs(o.y - e.y) > 3) && b[0] < o.r[2] && b[2] > o.r[0] && b[1] < o.r[3] && b[3] > o.r[1]; }) && !coupe(b); }
     $('span', NO).forEach(function (s, i) {
       var e = L[i], w = s.offsetWidth, hh = s.offsetHeight, essais = e.k === 'c' ? [[e.x - w / 2, e.y - hh / 2], [e.x - w / 2, e.y2 - hh / 2], [e.x0, e.y - hh / 2], [e.x1 - w, e.y - hh / 2], [e.x0, e.y2 - hh / 2], [e.x1 - w, e.y2 - hh / 2], [e.x1 + 14, e.ym - hh / 2], [e.x0 - 14 - w, e.ym - hh / 2]] : [[e.x + e.dx, e.y - hh / 2], [e.x - e.dx - w, e.y - hh / 2], [e.x - w / 2, e.y - e.dx - hh - 2], [e.x - w / 2, e.y + e.dx + 2], [e.x - e.dx * .7 - w, e.y + e.dx * .7], [e.x - e.dx * .7 - w, e.y - e.dx * .7 - hh], [e.x + e.dx * .7, e.y + e.dx * .7], [e.x + e.dx * .7, e.y - e.dx * .7 - hh]], ok = null;
       essais.some(function (t) { var b = [t[0] - 5, t[1] - 3, t[0] + w + 5, t[1] + hh + 3]; if (libre(b, e)) { ok = t; pris.push([b[0] - 6, b[1] - 7, b[2] + 6, b[3] + 7]); return true; } });
@@ -275,11 +282,14 @@
 
   /* ───────── le dessin ───────── */
   /* p : la nuit (0 = heure bleue, 1 = nuit close), d'après la hauteur réelle du Soleil et l'entrée du pied dans l'écran ; DJ : le jour (0 = Soleil couché, 1 = plein jour) */
-  var COMMUN = '#version 300 es\nprecision highp float;precision highp int;\nuniform vec2 R,O;uniform float F,HZ,p,GA,DJ;uniform vec4 TX[28],ZC,ZB;uniform int NT;\n' +
+  var COMMUN = '#version 300 es\nprecision highp float;precision highp int;\nuniform vec2 R,O;uniform float F,HZ,p,GA,DJ,HA;uniform vec3 DM,PO;uniform vec4 TX[28],ZC,ZB;uniform int NT;\n' +
     /* la lueur de l'horizon, bande posée sur lui : x va de -1 (levant, à gauche) à 1 (couchant, à droite) ; elle est un peu plus haute du côté du Soleil
        et sa hauteur (en focales, soit à peu près des radians) baisse quand la nuit tombe */
     'float cote(float x){float d=x-GA;return exp(-d*d/1.1);}\n' +
-    'float haut(float x){return mix(.78,.43,p)*(.80+.30*cote(x));}\n' +
+    'float haut(float x){return HA*mix(.78,.43,p)*(.80+.30*cote(x));}\n' +
+    /* vers le pôle céleste : l'axe de la caméra passe par lui (latitude de Paris) ; x vers l'est, y vers le zénith */
+    'const float SL=.75305,CL=.65796;\nvec2 pol(vec3 c){vec3 q=vec3(-c.x,c.y*CL+c.z*SL,c.y*SL-c.z*CL);float k=PO.z/(1.+max(q.z,-.9));return PO.xy+vec2(q.x,-q.y)*k;}\n' +
+    'vec3 lop(vec2 s){vec2 u=vec2(s.x-PO.x,PO.y-s.y)/PO.z;float r2=dot(u,u);vec3 q=vec3(2.*u,1.-r2)/(1.+r2);return vec3(-q.x,q.y*CL+q.z*SL,q.y*SL-q.z*CL);}\n' +
     'float boite(vec2 s,vec4 b){vec2 d=max(b.xy-s,s-b.zw);return length(max(d,0.))+min(max(d.x,d.y),0.);}\n' +
     /* 0 sur un mot, 1 loin de tout texte */
     'float voile(vec2 s){float a=1.;for(int i=0;i<28;i++){if(i>=NT)break;a*=smoothstep(1.,20.,boite(s,TX[i]));}return a;}\n';
@@ -289,8 +299,8 @@
     'float h3(vec3 v){return fract(sin(dot(v,vec3(127.1,311.7,74.7)))*43758.5453);}\n' +
     'float n3(vec3 v){vec3 i=floor(v),f=fract(v);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+1.),f.x),f.y),f.z);}\n' +
     'float f3(vec3 v){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*n3(v);v=v*2.03+11.3;a*=.5;}return s;}\n' +
-    'void main(){vec2 s=vec2(gl_FragCoord.x,R.y*S-gl_FragCoord.y)/S,u=vec2(s.x-R.x*.5-O.x,HZ+O.y-s.y)/F;float r2=dot(u,u);vec3 d=vec3(2.*u,1.-r2)/(1.+r2);\n' +
-    'float alt=asin(clamp(d.y,-1.,1.)),a=max(alt,0.),x=u.x*F*2./R.x,co=cote(x),t=max(u.y*2.,0.)/haut(x)+.17*(1.-co),nu=smoothstep(.5,1.,p);\n' +
+    'void main(){vec2 s=vec2(gl_FragCoord.x,R.y*S-gl_FragCoord.y)/S,u=vec2(s.x-R.x*.5-O.x,HZ+O.y-s.y)/F;float r2=dot(u,u);vec3 d=vec3(2.*u,1.-r2)/(1.+r2);vec2 qd=vec2(0.);if(DM.z>0.){qd=(s-DM.xy)/DM.z;float ql=length(qd);vec2 qi=ql>1.?qd/(ql*ql):qd;r2=dot(qi,qi);d=vec3(2.*qi.x,1.-r2,2.*qi.y)/(1.+r2);}if(PO.z>0.)d=lop(s-O);\n' +
+    'float alt=asin(clamp(d.y,-1.,1.)),a=max(alt,0.),x=u.x*F*2./R.x;if(DM.z>0.||PO.z>0.){u.y=d.y/(1.+length(d.xz));x=GA+(1.-dot(normalize(d.xz+1e-5),normalize(SD.xz+1e-5)))*1.05;}float co=cote(x),t=max(u.y*2.,0.)/haut(x)+.17*(1.-co),nu=smoothstep(.5,1.,p),su=PO.z>0.?smoothstep(-.45,.10,d.z):0.;alt=mix(alt,1.57,su);a=max(alt,0.);t+=2.*su;\n' +
     'vec3 nuit=mix(vec3(.011,.019,.066),vec3(.046,.072,.215),exp(-a*2.3)),bleu=mix(vec3(.060,.100,.270),vec3(.135,.200,.420),exp(-a*2.));vec3 c=mix(bleu,nuit,smoothstep(0.,.85,p));\n' +
     /* Voie lactée, en coordonnées galactiques : plus chaude vers le centre de la Galaxie */
     'vec3 g=GI*d;float b=asin(clamp(g.z,-1.,1.)),cen=.5+.5*g.x/max(length(g.xy),1e-4),wd=mix(.13,.22,cen),mw=exp(-b*b/(wd*wd))*(.45+.55*cen)*(.35+1.3*f3(g*5.));\n' +
@@ -302,12 +312,14 @@
     'vec3 r=vec3(1.,.89,.66);r=mix(r,vec3(.99,.73,.43),smoothstep(.02,.11,t));r=mix(r,vec3(.90,.50,.36),smoothstep(.07,.23,t));r=mix(r,vec3(.62,.30,.38),smoothstep(.15,.39,t));r=mix(r,vec3(.33,.20,.40),smoothstep(.30,.60,t));r=mix(r,vec3(.14,.13,.33),smoothstep(.48,.82,t));\n' +
     'c=mix(r,c,smoothstep(.58,1.,t));\n' +
     /* le jour : un bleu d'encre (JC, voir JR), plus clair vers l'horizon, la brume ivoire, le halo du Soleil ; les teintes se réchauffent quand le Soleil est bas */
-    'if(DJ>0.){float an=acos(clamp(dot(d,SD),-1.,1.)),sb=exp(-max(SD.y,0.)*7.);\n' +
+    'if(DJ>0.){float an=acos(clamp(dot(d,SD),-1.,1.))+4.*su,sb=exp(-max(SD.y,0.)*7.);\n' +
     'vec3 jo=mix(JC[0],JC[1],exp(-a*JF.x));jo=mix(jo,JC[2],exp(-a*JF.y)*JF.z);float pr=exp(-an*1.1);jo=mix(jo,r,(1.-smoothstep(.04,.42,t))*sb*.8*pr);\n' +
     'jo=mix(jo,vec3(1.,.86,.60),sb*.7*exp(-a*7.)*pr);\n' +
     'jo=mix(jo,mix(vec3(1.,.97,.87),vec3(1.,.84,.56),sb),clamp(.66*exp(-an/.05)+.30*exp(-an/.20)+.12*exp(-an/.7),0.,1.)*smoothstep(-.08,.02,SD.y));\n' +
     'c=mix(c,jo,DJ);}\n' +
     'if(LU.z>0.){float dm=length(s-LU.xy-O)/LU.z;c+=vec3(.72,.80,1.)*(.2+.8*LU.w)*mix(.3,1.,LV)*(1.-.85*DJ)*(.20*exp(-dm/2.2)+.05*exp(-dm/9.));}\n' +
+    /* hors du cadran : la nuit, où sa lueur déborde un peu */
+    'if(DM.z>0.){float ql=length(qd),de=(ql-1.)*DM.z;vec3 h=mix(vec3(.010,.016,.050),vec3(.052,.076,.150),DJ);h=mix(h,h*.55,smoothstep(0.,1.,s.y/R.y));if(de>-1.)c=mix(c,h+c*(.34*exp(-max(de,0.)/16.)+.16*exp(-max(de,0.)/64.)),smoothstep(-.6,.6,de));}\n' +
     'o=vec4(c,1.);}';
   /* l'assemblage : le fond, le Soleil, la Lune et son visage, une étoile filante de loin en loin */
   var FB = COMMUN + 'out vec4 o;uniform sampler2D TF;uniform vec2 CS;uniform float D,FT,FM,LV;uniform vec4 LU,FI,SO;uniform vec2 LD,LN;uniform vec3 SC;\n' +
@@ -320,7 +332,7 @@
     'float mers(vec2 q){return me(q,vec2(-.25,.52),vec2(.30,.24))+me(q,vec2(.26,.45),vec2(.17,.17))+me(q,vec2(.50,.16),vec2(.20,.17))+me(q,vec2(.80,.29),vec2(.075,.11))+me(q,vec2(.74,-.12),vec2(.10,.15))+me(q,vec2(.54,-.27),vec2(.08,.08))+me(q,vec2(-.25,-.36),vec2(.20,.16))+me(q,vec2(-.56,-.41),vec2(.09,.10))+me(q,vec2(-.62,.18),vec2(.22,.36))+me(q,vec2(-.38,-.05),vec2(.16,.14))+me(q,vec2(.06,.22),vec2(.08,.07))+.8*me(q,vec2(-.05,.80),vec2(.42,.05));}\n' +
     'void main(){vec3 c=texture(TF,gl_FragCoord.xy/CS).rgb;vec2 s=vec2(gl_FragCoord.x,CS.y-gl_FragCoord.y)/D;\n' +
     /* le Soleil : un disque clair et sa couronne, coupé par l'horizon */
-    'if(SO.z>0.){vec2 w=(s-SO.xy-O)/SO.z;float r=length(w),h=smoothstep(HZ+O.y+1.,HZ+O.y-2.,s.y);if(r<7.){c=mix(c,SC,.7*exp(-max(r-1.,0.)*1.5)*SO.w*h);c=mix(c,mix(SC,vec3(1.),.55),smoothstep(1.+.8/SO.z,1.-.8/SO.z,r)*SO.w*h);}}\n' +
+    'if(SO.z>0.){vec2 w=(s-SO.xy-O)/SO.z;float r=length(w),h=smoothstep(HZ+O.y+1.,HZ+O.y-2.,s.y);if(DM.z>0.)h=smoothstep(DM.z+.5,DM.z-.5,length(s-DM.xy));if(PO.z>0.)h=smoothstep(-.004,.004,lop(s-O).y);if(r<7.){c=mix(c,SC,.7*exp(-max(r-1.,0.)*1.5)*SO.w*h);c=mix(c,mix(SC,vec3(1.),.55),smoothstep(1.+.8/SO.z,1.-.8/SO.z,r)*SO.w*h);}}\n' +
     /* la Lune : sa phase tournée vers le Soleil, ses mers ; de jour, seule sa part éclairée se voit, pâle sur l'azur */
     'if(LU.z>0.){vec2 w=(s-LU.xy-O)/LU.z;float r=length(w);if(r<1.15){vec2 n=vec2(-LD.y,LD.x);vec2 k=vec2(dot(w,LD),dot(w,n));float xt=-(2.*LU.w-1.)*sqrt(max(0.,1.-k.y*k.y)),lit=smoothstep(-.05,.05,k.x-xt),mu=sqrt(max(0.,1.-r*r));\n' +
     'vec2 q=vec2(dot(w,vec2(-LN.y,LN.x)),dot(w,LN));float mer=smoothstep(.34,.72,mers(q)+.22*(vn(q*7.+3.)-.5)),ty=me(q,vec2(-.14,-.68),vec2(.06,.06));\n' +
@@ -332,11 +344,11 @@
      et s'effacent dans la lueur et sous les mots. De jour, seules celles du catalogue restent, dorées, comme sur une carte ; elles brillent légèrement
      (demande du 23 décembre 2026) : un cœur clair, une auréole qui s'ajoute au ciel sans le masquer, un scintillement lent et, de loin en loin, un éclat bref en croix (ec). */
   var VE = COMMUN + 'in vec3 a;in vec3 b;in vec2 e;uniform mat3 MV;uniform float D,T,LIM;out vec4 vc;out vec3 vk;\n' +
-    'void main(){vec3 c=MV*a;float k=F/(1.+c.z);vec2 s=vec2(R.x*.5+c.x*k,HZ-c.y*k)+O;float m=e.x,alt=asin(clamp(c.y,-1.,1.)),x=c.x*k*2./R.x;\n' +
-    'if(c.z<-.86||m>90.||s.x<-40.||s.x>R.x+40.||s.y<-40.||c.y<0.){gl_Position=vec4(2.,2.,2.,1.);return;}\n' +
+    'void main(){vec3 c=MV*a;float k=F/(1.+c.z);vec2 s=vec2(R.x*.5+c.x*k,HZ-c.y*k)+O;float m=e.x,alt=asin(clamp(c.y,-1.,1.)),x=c.x*k*2./R.x,uy=2.*c.y/(1.+c.z);if(DM.z>0.){k=DM.z/(1.+max(c.y,-.5));s=DM.xy+vec2(c.x,c.z)*k;x=GA;uy=2.*c.y/(1.+length(c.xz));}if(PO.z>0.){s=pol(c)+O;x=GA;uy=2.*c.y/(1.+length(c.xz));}\n' +
+    'if((DM.z<=0.&&PO.z<=0.&&c.z<-.86)||m>90.||s.x<-40.||s.x>R.x+40.||s.y<-40.||c.y<0.){gl_Position=vec4(2.,2.,2.,1.);return;}\n' +
     'float pla=step(e.y,-.5),rc=max(.5,2.3-.36*m),I=m<5.2?min(1.,1.32-.13*m):.62*pow(10.,-.2*(m-5.2)),ho=m<2.4?rc*(2.8+(2.4-m)*2.2):rc*2.1,ec=pow(max(0.,sin(T*(.55+e.y*.35)+e.y*57.)),28.)*step(m,3.7)*(1.-pla)*DJ,ai=clamp((1.25-m)*.7,0.,1.)*(1.-.45*DJ)+.7*ec;ho=min(mix(ho,max(ho,rc*3.8),DJ)*(1.+.9*ai),26.);\n' +
     'float am=mix(.06+.40*exp(-alt/.30),.34,DJ)*(1.-pla)*step(m,5.2),ph=T*(5.3+e.y*4.9)+e.y*91.,tw=1.+am*(.6*sin(T*(2.1+e.y*3.7)+e.y*40.)+.4*sin(ph))+.45*ec;\n' +
-    'float t=2.*c.y/(1.+c.z)/haut(x)+.17*(1.-cote(x)),vis=mix(smoothstep(LIM+.9,LIM-.9,m),1.,pla)*mix(smoothstep(.34,1.05,t),1.,DJ)*smoothstep(.0,mix(.07,.16,DJ),alt)*voile(s);\n' +
+    'float t=uy/haut(x)+.17*(1.-cote(x)),vis=mix(smoothstep(LIM+.9,LIM-.9,m),1.,pla)*mix(smoothstep(.34,1.05,t),1.,DJ)*smoothstep(.0,mix(.07,.16,DJ),alt)*voile(s);\n' +
     'vec3 col=mix(b,b*vec3(1.,.84,.66),exp(-alt/.13));col*=1.+am*step(m,2.6)*.6*vec3(sin(ph*1.3),sin(ph*1.3+2.1),sin(ph*1.3+4.2));col=mix(col,vec3(1.,.86,.56),DJ*.9);\n' +
     'float px=max(1.,2.*ho*D);vk=vec3(rc/ho,max(m<2.4?.20+.10*(2.4-m):0.,.34*DJ),ai);vc=vec4(col*I*tw*vis*min(1.,2.*ho*D)*mix(1.,.9,DJ),DJ*min(1.,I*vis*1.2));\n' +
     'gl_PointSize=px;gl_Position=vec4(s.x/R.x*2.-1.,1.-s.y/R.y*2.,0.,1.);}';
@@ -344,20 +356,82 @@
   /* les tracés : un fil d'or d'étoile en étoile, qui s'arrête avant de les toucher. Chaque figure se trace à son tour après le défilé de l'arrivée (f porte 1 + son rang, entre 0 et 1) ;
      une pointe claire mène le trait, puis, de loin en loin, un éclat court le long de la figure */
   var VL = COMMUN + 'in vec3 a;in vec3 b;in vec3 e;in float f;uniform mat3 MV;out vec3 vl;out vec2 vs;flat out float vf;\n' +
-    'vec3 pr(vec3 v){vec3 c=MV*v;float k=F/(1.+max(c.z,-.8));return vec3(vec2(R.x*.5+c.x*k,HZ-c.y*k)+O,c.y);}\n' +
-    'void main(){float ga=(length(a)-1.)*16.,gb=(length(b)-1.)*16.;vec3 ua=normalize(a),ub=normalize(b),A=pr(ua),B=pr(ub);vec2 d=B.xy-A.xy;float L=max(length(d),1e-3);d/=L;float k=min(1.,L*.5/(ga+gb));vec2 s=mix(A.xy+d*ga*k,B.xy-d*gb*k,e.x)+vec2(-d.y,d.x)*e.y*3.;\n' +
-    'vec3 ca=MV*ua,cb=MV*ub;if(min(ca.z,cb.z)<-.7||max(A.z,B.z)<.02||L<10.||f<.5){gl_Position=vec4(2.,2.,2.,1.);return;}\n' +
+    'vec3 pr(vec3 v){vec3 c=MV*v;if(DM.z>0.){float q=DM.z/(1.+max(c.y,-.5));return vec3(DM.xy+vec2(c.x,c.z)*q,c.y);}if(PO.z>0.)return vec3(pol(c)+O,c.y);float k=F/(1.+max(c.z,-.8));return vec3(vec2(R.x*.5+c.x*k,HZ-c.y*k)+O,c.y);}\n' +
+    'void main(){float ga=(length(a)-1.)*16.,gb=(length(b)-1.)*16.;vec3 ua=normalize(a),ub=normalize(b),A=pr(ua),B=pr(ub);vec2 d=B.xy-A.xy;float L=max(length(d),1e-3);d/=L;float k=min(1.,L*.5/(ga+gb));if(DM.z>0.){ga*=.5;gb*=.5;}vec2 s=mix(A.xy+d*ga*k,B.xy-d*gb*k,e.x)+vec2(-d.y,d.x)*e.y*3.;\n' +
+    'vec3 ca=MV*ua,cb=MV*ub;if((DM.z<=0.&&PO.z<=0.&&min(ca.z,cb.z)<-.7)||max(A.z,B.z)<.02||L<10.||f<.5){gl_Position=vec4(2.,2.,2.,1.);return;}\n' +
     'vl=vec3(e.y,e.z,mix(A.z,B.z,e.x));vs=s;vf=f-1.;gl_Position=vec4(s.x/R.x*2.-1.,1.-s.y/R.y*2.,0.,1.);}';
   var FL = COMMUN + 'in vec3 vl;in vec2 vs;flat in float vf;out vec4 o;uniform float TR,T,VI;void main(){float fz=mix(34.,64.,smoothstep(500.,1100.,R.x)),al=asin(clamp(vl.z,-1.,1.)),tr=clamp((TR-vf*1.1)/1.7,0.,1.),x=abs(vl.x)*3.;\n' +
     'float lieu=smoothstep(mix(.05,.03,DJ),mix(.24,.13,DJ),al)*voile(vs)*smoothstep(6.,fz,boite(vs,ZC))*smoothstep(4.,fz*.6,boite(vs,ZB)),trace=smoothstep(vl.y-.03,vl.y+.03,tr*1.06)*min(1.,tr*1.6);\n' +
     'float cy=17.+vf*9.,tg=mod(T+vf*53.,cy),ec=(exp(-pow((vl.y-tg/2.6)/.03,2.))*step(1.,tr)+exp(-pow((vl.y-tr*1.06)/.03,2.))*step(tr,.999)*step(.001,tr))*VI;\n' +
     'float fil=(1.-smoothstep(.19,.95,x))*mix(.62,.74,DJ),aura=exp(-x*x/2.6),A=min(1.,(fil*(1.+.6*ec)+aura*(.09+.22*ec))*lieu*trace);o=vec4(mix(mix(vec3(.96,.80,.52),vec3(1.,.82,.46),DJ),vec3(1.,.95,.80),min(1.,ec))*A,A);}';
 
+  /* ESSAI pm=1, « La ligne d'horizon » : sous l'horizon, l'eau reflète le ciel et le titre dressé à contre-jour */
+  var FW = '#version 300 es\nprecision highp float;precision highp int;out vec4 o;uniform sampler2D TS,TM,TB;uniform vec2 CS;uniform float D,T,HS,F,W,DJ,NU,OX,RG,KF,OP;uniform vec4 LE,SO,LU,DV;uniform vec3 SD,LD,SC,FO,EN;\n' +
+    'float h2(vec2 v){return fract(sin(dot(v,vec2(127.1,311.7)))*43758.5453);}\n' +
+    'float hd(vec2 q){uvec2 v=uvec2(q);v=v*1664525u+1013904223u;v.x+=v.y*1664525u;v.y+=v.x*1664525u;v=v^(v>>16u);v.x+=v.y*1664525u;v.y+=v.x*1664525u;v=v^(v>>16u);return float((v.x^v.y)>>8u)*5.9604645e-8;}\n' +
+    /* bruit de valeur et sa pente */
+    'vec3 vn(vec2 v){vec2 i=floor(v),f=fract(v),u=f*f*f*(f*(f*6.-15.)+10.),du=30.*f*f*(f*(f-2.)+1.);float a=h2(i),b=h2(i+vec2(1,0)),c=h2(i+vec2(0,1)),d=h2(i+1.);return vec3(mix(mix(a,b,u.x),mix(c,d,u.x),u.y),du*vec2(mix(b-a,d-c,u.y),mix(c-a,d-b,u.x)));}\n' +
+    /* la pente de l'eau : quatre trains de rides ; chacun s'efface quand un point de l'écran en couvre plusieurs, et passe alors dans la rugosité */
+    'vec2 pente(vec2 P,vec2 e,out float ru){vec2 g=vec2(0.);ru=0.;float f=1.1,a=.040;mat2 m=mat2(.8,.6,-.6,.8);vec2 q=P;for(int i=0;i<5;i++){vec2 fr=vec2(f*.62,f);float t=T*sqrt(f)*.55;vec2 k=max(fr*e*1.4,0.);float w=exp(-dot(k,k));vec3 n=vn(q*fr+vec2(t*.35,-t)*(mod(float(i),2.)<1.?1.:-.8)+float(i)*17.3);g+=n.yz*vec2(.62,1.)*a*w;ru+=a*a*.9*(1.-w*w);f*=1.93;a*=.80;q=q+g*.35;}ru=sqrt(ru);return g;}\n' +
+    'vec3 vers(vec3 v,vec2 g){vec3 n=normalize(vec3(-g.x,1.,-g.y));return reflect(v,n);}\n' +
+    'vec2 ec(vec3 c){float k=F/(1.+c.z);return vec2(W*.5+c.x*k,HS-abs(c.y)*k);}\n' +
+    'vec3 ciel(vec2 q){q.x=abs(q.x);q.x=W-abs(W-q.x);return texture(TS,vec2(q.x/W,1.-clamp(q.y,1.,HS-1.)/HS)).rgb;}\n' +
+    /* le titre dans l'eau : net là où les rides se voient, fondu en hauteur là où elles sont trop fines pour l'écran (TB) */
+    'float lettres(vec2 q,float k){vec2 m=(q-LE.xy)/(LE.zw-LE.xy);if(m.x<0.||m.x>1.||m.y<0.||m.y>1.)return 0.;return mix(texture(TM,m).r,texture(TB,m).r,k);}\n' +
+    'void main(){vec2 s=vec2(gl_FragCoord.x,CS.y-gl_FragCoord.y)/D;float gr=(hd(gl_FragCoord.xy)+hd(gl_FragCoord.xy+vec2(517.,131.))-1.)/255.;\n' +
+    'if(s.y<HS){o=vec4(texelFetch(TS,ivec2(gl_FragCoord.x,gl_FragCoord.y-(CS.y-HS*D)),0).rgb,1.);return;}\n' +
+    'float yb=s.y-HS+.5,xf=(s.x-W*.5)/F,fp=F*.5*(1.+xf*xf),az=2.*atan(xf);vec3 v=normalize(vec3(sin(az),-yb/fp,cos(az)));vec2 P=v.xz/max(-v.y,1e-4),e=vec2(1./yb,fp/(yb*yb));\n' +
+    'float ru;vec2 g=pente(P,e,ru);float sg=ru*RG+.002;vec3 c=vec3(0.);float st=0.;for(int i=0;i<5;i++){float z=(float(i)-2.)*.75,w=exp(-z*z*.5);c+=ciel(ec(vers(v,g+vec2(0.,z*sg))))*w;st+=w;}c/=st;\n' +
+    'c=mix(c,EN,OP*lettres(ec(vers(v,g)),KF*smoothstep(.15,.95,ru/.0597)));\n' +
+    'float ct=clamp(-v.y,0.,1.),fr=.02+.98*pow(1.-ct,3.4);\n' +
+    /* le chemin de lumière du Soleil ou de la Lune : la part des facettes qui le renvoient vers nous */
+    'vec3 li=vec3(0.);for(int k=0;k<2;k++){vec4 A=k==0?SO:LU;vec3 L=k==0?SD:LD;if(A.z<=0.)continue;vec3 h=normalize(L-v);vec2 n=-h.xz/max(h.y,.05)-g*1.0;float sx=.030+ru*.8,sz=.055+ru*1.1,pr=exp(-n.x*n.x/(2.*sx*sx)-n.y*n.y/(2.*sz*sz));vec3 b=vn(P*vec2(9.,15.)+vec2(T*.4,-T*1.3));vec3 b2=vn(P*vec2(23.,31.)-vec2(T*.5,T*1.9));float sc=smoothstep(.55,.95,b.x*.6+b2.x*.55);sc=mix(sc,.35,smoothstep(1.,6.,P.y*.35));li+=(k==0?SC*vec3(1.,.94,.80):vec3(.86,.90,1.)*.8)*A.w*pr*(.10+1.5*sc);}\n' +
+    /* la lumière passe sous la devise sans la troubler */
+    'vec2 dv=max(DV.xy-s,s-DV.zw);li*=mix(.22,1.,smoothstep(0.,30.,length(max(dv,0.))));c=mix(FO,c,clamp(fr*1.25,0.,1.))+li*(.35+.65*fr);o=vec4(c+gr,1.);}';
+  var RUG = +(/[?&]rg=([\d.]+)/.exec(location.search) || [0, .14])[1], LM = [0, 0, 0, 0];
+  function toile(w, h) {
+    if (!PG.st) { PG.st = gl.createTexture(); PG.sf = gl.createFramebuffer(); PG.tm = gl.createTexture(); PG.tb = gl.createTexture(); PG.w = prog(VQ, FW, ['a']); }
+    if (PG.sw !== w || PG.sh !== h) {
+      PG.sw = w; PG.sh = h; gl.bindTexture(gl.TEXTURE_2D, PG.st); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(function (x) { gl.texParameteri(gl.TEXTURE_2D, x[0], x[1]); });
+      gl.bindFramebuffer(gl.FRAMEBUFFER, PG.sf); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, PG.st, 0);
+      /* le titre, en ombre : le même dessin que le SVG de la page, avec de la marge au-dessus, et son image renversée sous la ligne ; puis le même, fondu en hauteur */
+      var sv = q('.pp-w', P), vb = sv.getAttribute('viewBox').split(' ').map(Number), mg = 46, lw = LET[2] - LET[0], k = Math.min(2.5, 2000 / lw), hl = HS - LET[1], ht = mg + hl + mg, cn = function () { var c = document.createElement('canvas'); c.width = Math.ceil(lw * k); c.height = Math.ceil(ht * k); return c; }, A = cn(), B = cn(), x = A.getContext('2d'), y = B.getContext('2d'), ch = $('path', sv).map(function (a) { return new Path2D(a.getAttribute('d')); }), e = lw / vb[2];
+      x.fillStyle = '#000'; x.fillRect(0, 0, A.width, A.height); x.fillStyle = '#fff'; [1, -1].forEach(function (g) { x.save(); x.beginPath(); x.rect(0, g > 0 ? 0 : (mg + hl) * k, A.width, g > 0 ? (mg + hl) * k : A.height); x.clip(); x.setTransform(k * e, 0, 0, g * k * e, 0, (mg + hl - g * hl) * k); ch.forEach(function (c) { x.fill(c); }); x.restore(); });
+      y.fillStyle = '#000'; y.fillRect(0, 0, B.width, B.height); y.globalCompositeOperation = 'lighter'; var sp2 = F * (.0597 * RUG + .002), n = 24, tot = 0, w2 = []; for (var i = -n; i <= n; i++) { var z = i / n * 2.6; w2.push(Math.exp(-z * z / 2)); tot += w2[w2.length - 1]; } w2.forEach(function (v, i) { y.globalAlpha = v / tot; y.drawImage(A, 0, (i - n) / n * 2.6 * sp2 * k); });
+      LM = [0, LET[1] - mg, 0, HS + mg];
+      [[PG.tm, A], [PG.tb, B]].forEach(function (a) { gl.bindTexture(gl.TEXTURE_2D, a[0]); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, a[1]); [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(function (x) { gl.texParameteri(gl.TEXTURE_2D, x[0], x[1]); }); });
+    }
+    gl.bindFramebuffer(gl.FRAMEBUFFER, PG.sf);
+  }
+  function eau(w1, h1, d, T, sd, dj, qn, lp, lu, lv, sp, so, ox) {
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, w1, h1); gl.disable(gl.BLEND); var u = PG.w.u; gl.useProgram(PG.w.p);
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, PG.tm); gl.uniform1i(u.TM, 1); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, PG.tb); gl.uniform1i(u.TB, 2); gl.uniform1f(u.RG, RUG); gl.uniform1f(u.OP, +(/[?&]op=([\d.]+)/.exec(location.search) || [0, .74])[1]); gl.uniform1f(u.KF, +(/[?&]kf=([\d.]+)/.exec(location.search) || [0, .5])[1]); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, PG.st); gl.uniform1i(u.TS, 0);
+    gl.uniform2f(u.CS, w1, h1); gl.uniform1f(u.D, d); gl.uniform1f(u.T, calme ? 0 : T); gl.uniform1f(u.HS, HS); gl.uniform1f(u.F, F); gl.uniform1f(u.W, W); gl.uniform1f(u.DJ, dj); gl.uniform1f(u.NU, qn); gl.uniform1f(u.OX, ox); gl.uniform4f(u.LE, LET[0], LM[1], LET[2], LM[3]); gl.uniform4fv(u.DV, DEV);
+    var ml = LUNE ? cam(LUNE.v, MA) : [0, -1, 0], sb = Math.exp(-Math.max(sd[1], 0) * 7);
+    gl.uniform4fv(u.SO, so); gl.uniform4f(u.LU, lu[0], lu[1], lu[2], lv * (.25 + .75 * lu[3]) * (1 - .7 * dj)); gl.uniform3fv(u.SD, sd); gl.uniform3fv(u.LD, ml); gl.uniform3f(u.SC, 1, .97 - .12 * sb, .86 - .30 * sb);
+    var mx = function (a, b, t) { return a.map(function (x, i) { return x + (b[i] - x) * t; }); }; gl.uniform3fv(u.FO, mx([.018, .026, .070], [.074, .108, .205], dj)); gl.uniform3fv(u.EN, mx([.020, .026, .070], [.050, .070, .150], dj));
+    quad();
+  }
+  /* ESSAI pm=2, « Le filé d'étoiles » : chaque étoile laisse la trace de son chemin des dernières heures autour du pôle, comme sur une photographie posée */
+  var VP = COMMUN + 'in vec2 a;in vec3 b;in vec3 c;in vec2 e;uniform mat3 MV;uniform float D,AN,T,CA;out vec4 vc;out float vx;\n' +
+    'vec3 tour(vec3 v,float t){float k=cos(t),z=sin(t);return vec3(v.x*k-v.y*z,v.x*z+v.y*k,v.z);}\n' +
+    'void main(){float an=AN*a.x;vec3 c0=MV*tour(b,an),c1=MV*tour(b,an+.004);vec2 s=pol(c0)+O,d=s-(pol(c1)+O);d/=max(length(d),1e-4);float m=e.x,l=m<2.2?1.5:m<3.4?1.1:m<4.6?.85:.65;s+=vec2(-d.y,d.x)*a.y*(l+.8);\n' +
+    'float alt=asin(clamp(c0.y,-1.,1.)),t=2.*c0.y/(1.+length(c0.xz))/haut(GA)+.0,I=m<5.2?min(1.15,1.5-.19*m):.40*pow(10.,-.13*(m-5.2)),q=1.-a.x;\n' +
+    'float vis=mix(smoothstep(.30,1.05,t),1.,DJ*.6)*smoothstep(.0,.10,alt)*voile(s)*mix(CA,1.,smoothstep(-6.,118.,boite(s,ZC)));\n' +
+    'vec3 cs=max(vec3(0.),mix(vec3(dot(c,vec3(.33))),c,2.1));float fr=fract(e.y*7.31);if(m>2.2)cs=mix(cs,fr<.30?vec3(1.,.80,.50):fr<.62?vec3(1.,.95,.86):vec3(.62,.76,1.),.55);vec3 col=mix(cs,cs*vec3(1.,.84,.62),exp(-alt/.25));col=mix(col,vec3(1.,.80,.47),DJ*.92);vc=vec4(col,DJ)*min(1.,I*vis*(.10+.90*q*q)*.92);vx=a.y*(l+.8)/l;if(e.y<-.5||s.x<-20.||s.x>R.x+20.)vc=vec4(0.);gl_Position=vec4(s.x/R.x*2.-1.,1.-s.y/R.y*2.,0.,1.);}';
+  var FP = '#version 300 es\nprecision highp float;in vec4 vc;in float vx;out vec4 o;void main(){float f=1.-smoothstep(.35,1.15,abs(vx));o=vc*f;}';
+  function file(commun, T, an) {
+    if (!PG.p) { PG.p = prog(VP, FP, ['a', 'b', 'c', 'e']); var z = [], n = 40; for (var i = 0; i <= n; i++) z.push(i / n, -1, i / n, 1); PG.bz = gl.createBuffer(); PG.nz = z.length / 2; gl.bindBuffer(gl.ARRAY_BUFFER, PG.bz); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(z), gl.STATIC_DRAW); }
+    var u = commun(PG.p); gl.uniform1f(u.AN, an); gl.uniform1f(u.CA, +(/[?&]ca=([\d.]+)/.exec(location.search) || [0, .2])[1]); gl.uniform1f(u.T, T); gl.bindBuffer(gl.ARRAY_BUFFER, PG.bz); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, PG.be); [[1, 3, 0], [2, 3, 12], [3, 2, 24]].forEach(function (k) { gl.enableVertexAttribArray(k[0]); gl.vertexAttribPointer(k[0], k[1], gl.FLOAT, false, 32, k[2]); gl.vertexAttribDivisor(k[0], 1); });
+    gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, PG.nz, Math.min(NB, CI.ST.length / 3 + FILN)); [1, 2, 3].forEach(function (k) { gl.vertexAttribDivisor(k, 0); }); gl.disableVertexAttribArray(3);
+  }
+  var FILN = +(/[?&]fn=(\d+)/.exec(location.search) || [0, 2200])[1];
   function moteur() {
     var opt = { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: !(window.PP_SW || window.BZ_SW) };
     gl = cv.getContext('webgl2', opt); if (!gl) { P.classList.add('pp-sans'); teinte(); return; }
-    function sh(t, s) { var x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) console.error('pied.js', gl.getShaderInfoLog(x)); return x; }
-    function prog(v, f, at) { var p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, v)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, f)); at.forEach(function (n, i) { gl.bindAttribLocation(p, i, n); }); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) console.error('pied.js', gl.getProgramInfoLog(p)); var u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); for (var i = 0; i < n; i++) { var k = gl.getActiveUniform(p, i).name.replace('[0]', ''); u[k] = gl.getUniformLocation(p, k); } return { p: p, u: u }; }
+    sh = function (t, s) { var x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) console.error('pied.js', gl.getShaderInfoLog(x)); return x; };
+    prog = function (v, f, at) { var p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, v)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, f)); at.forEach(function (n, i) { gl.bindAttribLocation(p, i, n); }); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) console.error('pied.js', gl.getProgramInfoLog(p)); var u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); for (var i = 0; i < n; i++) { var k = gl.getActiveUniform(p, i).name.replace('[0]', ''); u[k] = gl.getUniformLocation(p, k); } return { p: p, u: u }; };
     PG.a = prog(VQ, FA, ['a']); PG.b = prog(VQ, FB, ['a']); PG.e = prog(VE, FE, ['a', 'b', 'e']); PG.l = prog(VL, FL, ['a', 'b', 'e', 'f']);
     PG.bq = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, PG.bq); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     PG.be = gl.createBuffer(); PG.bl = gl.createBuffer(); PG.bv = gl.createBuffer();
@@ -369,7 +443,7 @@
       cv.addEventListener('webglcontextrestored', function () { PG = {}; fw = fh = 0; moteur(); if (!gl) return; P.classList.remove('pp-sans'); if (CI) { semer(); heure(); } TK = ''; sale = true; plus(); });
     }
   }
-  var vis = [0, 0], cur = [0, 0], tk = 0, sale = true, fw = 0, fh = 0, ov = [9, 9], t0 = performance.now(), dern = 0, fil0 = -1;
+  var sh, prog, vis = [0, 0], cur = [0, 0], tk = 0, sale = true, fw = 0, fh = 0, ov = [9, 9], t0 = performance.now(), dern = 0, fil0 = -1;
   function cadre(e) { if (e.tagName === 'P') { var g = document.createRange(); g.selectNodeContents(e); var r = g.getBoundingClientRect(); if (r.width) return r; } return e.getBoundingClientRect(); }
   function meme(a, b) { return a === b || Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]) < 1e-6; }
   /* la barre du haut reste posée sur la page : le pied prend la hauteur qui reste sous elle, pour que la légende ne passe jamais dessous */
@@ -381,17 +455,22 @@
   }
   function mesurer() {
     var b = P.getBoundingClientRect(), w = Math.round(b.width), h = Math.round(b.height), k = w + 'x' + h + P.lang + tic; if (k === TK) return; TK = k;
-    W = w; H = h; F = Math.min(2 * Math.max(W / 4, H / 2.3), W * 1.45); /* sur un écran étroit, le champ s'élargit : on voit des figures entières */ HZ = H - 9;
-    var R = $('.pp-lo svg,.pp-tag,.pp-ta,.pp-in a,.pp-cr,.pp-ci,.pp-t>span', P).slice(0, 28); NT = R.length; R.forEach(function (e, i) { var r = cadre(e); TX.set([r.left - b.left - 9, r.top - b.top - 3, r.right - b.left + 9, r.bottom - b.top + 3], i * 4); });
+    W = w; H = HS = h; EAU = PM === 1 && MB.matches;
+    if (EAU) { var le = q('.pp-w', P).getBoundingClientRect(); HS = Math.round(le.top - b.top + le.height * .981); LET = [le.left - b.left, le.top - b.top, le.right - b.left, le.top - b.top + le.height]; var dv = cadre(q('.pp-ta,.pp-tag', P)); DEV = [dv.left - b.left, dv.top - b.top, dv.right - b.left, dv.bottom - b.top]; }
+    DM = null; if (PM === 3 && MB.matches) { var ca = q('.pp-cad', P).getBoundingClientRect(); DM = [ca.left - b.left + ca.width / 2, ca.top - b.top + ca.height / 2, ca.width / 2 * .945]; }
+    PO = PM === 2 && MB.matches ? [W / 2, H - 262, 640] : null;
+    F = Math.min(2 * Math.max(W / 4, HS / 2.3), W * 1.45); /* sur un écran étroit, le champ s'élargit : on voit des figures entières */ HZ = EAU ? HS : H - 9;
+    var R = $(EAU ? '.pp-ms,.pp-ci' : '.pp-lo svg,.pp-tag,.pp-ta,.pp-in a,.pp-cr,.pp-ci,.pp-t>span', P).slice(0, 28); NT = R.length; R.forEach(function (e, i) { var r = cadre(e); TX.set([r.left - b.left - 9, r.top - b.top - 3, r.right - b.left + 9, r.bottom - b.top + 3], i * 4); });
     /* entre la légende, le titre et les liens : aucun nom du ciel ne s'y glisse */
-    var bo = function (s) { var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; $(s, P).forEach(function (e) { var r = cadre(e); x0 = Math.min(x0, r.left - b.left); y0 = Math.min(y0, r.top - b.top); x1 = Math.max(x1, r.right - b.left); y1 = Math.max(y1, r.bottom - b.top); }); return [x0, y0, x1, y1]; }, b1 = bo('.pp-lo svg,.pp-tag,.pp-ta'), b2 = bo('.pp-li a,.pp-cr'), b3 = bo('.pp-ci'), b4 = bo('.pp-t>span');
+    var bo = function (s) { var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; $(s, P).forEach(function (e) { var r = cadre(e); x0 = Math.min(x0, r.left - b.left); y0 = Math.min(y0, r.top - b.top); x1 = Math.max(x1, r.right - b.left); y1 = Math.max(y1, r.bottom - b.top); }); return [x0, y0, x1, y1]; }, b1 = bo(EAU ? '.pp-ms,.pp-ci' : '.pp-lo svg,.pp-tag,.pp-ta'), b2 = EAU ? b1 : bo('.pp-li a,.pp-cr'), b3 = EAU ? [-9999, -9999, -9990, -9990] : bo('.pp-ci'), b4 = bo('.pp-t>span');
     var x0 = Math.min(b1[0], b2[0]), x1 = Math.max(b1[2], b2[2]); VIDES = [[x0, b1[3] - 4, x1, b2[1] + 4]];
     /* le bloc central (titre et liens) : aucun tracé ne passe derrière ; la légende a sa propre zone, sauf si elle le touche presque : elle s'y joint alors */
     var z = ZC = [x0, b1[1], x1, b2[3]], zb = ZB = b3;
-    if (b3[3] < b1[1] + 2 && b1[1] - b3[3] < 130) { VIDES.push([Math.min(x0, b3[0]), Math.min(b3[1], b4[1]) - 4, Math.max(x1, b3[2]), b1[1] + 4]); z = ZC = [Math.min(x0, b3[0]), b3[1], Math.max(x1, b3[2]), z[3]]; zb = ZB = [-9999, -9999, -9990, -9990]; }
+    if (EAU) VIDES = [[0, 0, W, b1[3] + 10]]; else if (b3[3] < b1[1] + 2 && b1[1] - b3[3] < 130) { VIDES.push([Math.min(x0, b3[0]), Math.min(b3[1], b4[1]) - 4, Math.max(x1, b3[2]), b1[1] + 4]); z = ZC = [Math.min(x0, b3[0]), b3[1], Math.max(x1, b3[2]), z[3]]; zb = ZB = [-9999, -9999, -9990, -9990]; }
     else if (b3[1] > b2[3] - 2 && b3[1] - b2[3] < 130) { VIDES.push([Math.min(x0, b3[0]), b2[3] - 4, Math.max(x1, b3[2]), b3[1] + 4]); z = ZC = [Math.min(x0, b3[0]), z[1], Math.max(x1, b3[2]), b3[3]]; zb = ZB = [-9999, -9999, -9990, -9990]; }
     /* une figure dont trop de fils seraient coupés par le texte ou noyés dans la lueur ne se montre pas */
-    var bas = HZ - F * .135, dr = [], pres = function (x, y) { return y > bas || (x > z[0] - 30 && x < z[2] + 30 && y > z[1] - 30 && y < z[3] + 30) || (x > zb[0] - 22 && x < zb[2] + 22 && y > zb[1] - 22 && y < zb[3] + 22); };
+    if (DM) { ZC = z = b1; ZB = zb = [-9999, -9999, -9990, -9990]; VIDES = []; }
+    var bas = DM ? 1e9 : HZ - F * .135, dr = [], pres = function (x, y) { return y > bas || (DM && Math.hypot(x - DM[0], y - DM[1]) > DM[2] - 10) || (x > z[0] - 30 && x < z[2] + 30 && y > z[1] - 30 && y < z[3] + 30) || (x > zb[0] - 22 && x < zb[2] + 22 && y > zb[1] - 22 && y < zb[3] + 22); };
     CON.forEach(function (c) {
       var n = 0, g = 0, ct = 0; c.sg.forEach(function (s) {
         var p = proj(s[0]), q2 = proj(s[1]); s.ok = false; if (!p || !q2 || p[2] < .02 || q2[2] < .02) return; var x = (p[0] + q2[0]) / 2, y = (p[1] + q2[1]) / 2; if (x < 0 || x > W || y < 0) return;
@@ -402,24 +481,24 @@
       var K = c.sg.filter(function (s) { return s.ok; }), gr = K.map(function (s, i) { return i; }), tete = function (i) { while (gr[i] !== i) i = gr[i]; return i; };
       K.forEach(function (s, i) { for (var j = 0; j < i; j++) { var t = K[j]; if (meme(t[0], s[0]) || meme(t[0], s[1]) || meme(t[1], s[0]) || meme(t[1], s[1])) gr[tete(i)] = tete(j); } });
       var cp = {}, mx = 0; K.forEach(function (s, i) { var k = tete(i); cp[k] = (cp[k] || 0) + 1; mx = Math.max(mx, cp[k]); }); K.forEach(function (s, i) { if (cp[tete(i)] < Math.min(3, mx)) { s.ok = false; g++; } });
-      c.vis = n >= Math.ceil(c.sg.length * .5) && g <= n * .45 && ct <= n * .34; c.sg.forEach(function (s) { var v = c.vis && s.ok && TRACES ? 1 + c.ph : 0; dr.push(v, v, v, v, v, v); });
+      c.vis = n >= Math.ceil(c.sg.length * .5) && g <= n * .45 && ct <= n * .34; c.sg.forEach(function (s) { var v = c.vis && s.ok && TRACES && !PO ? 1 + c.ph : 0; dr.push(v, v, v, v, v, v); });
     });
     if (gl && NL) { gl.bindBuffer(gl.ARRAY_BUFFER, PG.bv); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(dr), gl.DYNAMIC_DRAW); }
     noms(); sale = true;
   }
   /* le défilé de l'arrivée : HRW heures en DR secondes ; R0 : son début, à l'horloge du pied (null tant qu'il n'a pas commencé) */
-  var HRW = 3, DR = ROUE ? 4.6 : 0, R0 = null, fini = 0, cle = '', civ = -1, nv = -1, jv = -1;
+  var HRW = PM === 2 && MB.matches ? 6 : 3, DR = !ROUE ? 0 : HRW > 3 ? 6 : 4.6, R0 = null, fini = 0, cle = '', civ = -1, nv = -1, jv = -1;
   function mul(A, B) { var r = []; for (var i = 0; i < 3; i++) for (var j = 0; j < 3; j++) r.push(A[i * 3] * B[j] + A[i * 3 + 1] * B[3 + j] + A[i * 3 + 2] * B[6 + j]); return r; }
   function borne(x) { return Math.max(0, Math.min(1, x)); }
   function placer(ts) {
     tk = 0; if (!P || P.hidden) return; var r = P.getBoundingClientRect(), HV = innerHeight; if (r.top > HV + (vif ? 80 : 700) || r.bottom < -80) return; /* la première image se dessine avant que le pied n'entre, pour qu'il arrive déjà fondu sur son fond peint */
-    if (barre(ts || 0)) r = P.getBoundingClientRect(); var p = calme ? 1 : borne((HV - r.top) / r.height * 1.03); P.style.setProperty('--p', p.toFixed(4));
+    if (barre(ts || 0)) r = P.getBoundingClientRect(); var p = calme ? 1 : borne((HV - r.top) / (EAU ? HS * 1.12 : DM ? (DM[1] + DM[2]) * 1.12 : r.height) * 1.03); P.style.setProperty('--p', p.toFixed(4));
     mesurer(); if (!gl) return;
     var fixe = window.PP_T != null, T = fixe ? +window.PP_T : (ts - t0) / 1000, anime = !calme && !fixe && vu && !document.hidden;
     /* le défilé se joue à la cadence de l'écran ; ensuite, une image sur deux suffit au scintillement */
     if (anime && ts - dern < (R0 !== null && T - R0 < DR + .2 ? 8 : 30)) { plus(); return; } dern = ts;
     /* le ciel part de trois heures plus tôt et tourne autour du pôle jusqu'au présent, dès que le ciel libre (sous les mots) est à moitié entré dans l'écran */
-    var yl = Math.max(ZC[3], ZB[3]), entre = yl > 0 && yl < H ? r.top + (yl + H) / 2 < HV : p > .5;
+    var yl = Math.max(ZC[3], ZB[3]), entre = EAU ? r.top + HS * .8 < HV : DM ? r.top + DM[1] + DM[2] * .3 < HV : yl > 0 && yl < H ? r.top + (yl + H) / 2 < HV : p > .5;
     if (window.PP_R0 != null) R0 = +window.PP_R0; else if (R0 === null && pret && (calme || entre)) R0 = calme ? T - 99 : T + .12;
     var w = !DR ? 1 : R0 === null ? 0 : borne((T - R0) / DR), e = w * w * w * (w * (6 * w - 15) + 10), th = (1 - e) * HRW * 15.041 * RAD, co = Math.cos(th), si = Math.sin(th);
     MA = th ? mul(MV, [co, -si, 0, si, co, 0, 0, 0, 1]) : MV;
@@ -436,24 +515,25 @@
     if (Math.abs(dj - jv) > .01) { jv = dj; P.style.setProperty('--j', dj.toFixed(2)); P.classList.toggle('pp-jr', dj > .5); }
     cur[0] += (vis[0] - cur[0]) * (fixe ? 1 : .07); cur[1] += (vis[1] - cur[1]) * (fixe ? 1 : .07);
     /* le ciel flotte très lentement derrière les mots, et suit un peu la souris */
-    var ox = -cur[0] * 14 + (calme ? 0 : 8 * Math.sin(T * .19)), oy = -cur[1] * 8 - (1 - p) * 56 + (calme ? 0 : 5 * Math.sin(T * .13 + 1)), d = Math.min(2, devicePixelRatio || 1, Math.sqrt(6.5e6 / (W * H))), w1 = Math.round(W * d), h1 = Math.round(H * d);
+    var ox = DM ? 0 : -cur[0] * 14 + (calme ? 0 : 8 * Math.sin(T * .19)), oy = EAU || DM ? 0 : -cur[1] * 8 - (1 - p) * 56 + (calme ? 0 : 5 * Math.sin(T * .13 + 1)), d = Math.min(2, devicePixelRatio || 1, Math.sqrt(6.5e6 / (W * H))), w1 = Math.round(W * d), h1 = Math.round(H * d), hs = EAU ? Math.round(HS * d) : h1;
     if (cv.width !== w1 || cv.height !== h1) { cv.width = w1; cv.height = h1; sale = true; }
     NO.style.transform = 'translate3d(' + ox.toFixed(2) + 'px,' + oy.toFixed(2) + 'px,0)';
-    function commun(g) { var u = g.u; gl.useProgram(g.p); gl.uniform2f(u.R, W, H); gl.uniform2f(u.O, ox, oy); gl.uniform1f(u.F, F); gl.uniform1f(u.HZ, HZ); gl.uniform1f(u.p, pe); gl.uniform1f(u.GA, GA); gl.uniform1f(u.DJ, dj); if (u.TX) { gl.uniform4fv(u.TX, TX); gl.uniform1i(u.NT, NT); } if (u.ZC) gl.uniform4fv(u.ZC, ZC); if (u.ZB) gl.uniform4fv(u.ZB, ZB); if (u.MV) gl.uniformMatrix3fv(u.MV, false, [MA[0], MA[3], MA[6], MA[1], MA[4], MA[7], MA[2], MA[5], MA[8]]); return u; }
+    function commun(g) { var u = g.u; gl.useProgram(g.p); gl.uniform2f(u.R, W, HS); gl.uniform2f(u.O, ox, oy); gl.uniform1f(u.F, F); gl.uniform1f(u.HZ, HZ); gl.uniform1f(u.p, pe); gl.uniform1f(u.GA, GA); gl.uniform1f(u.DJ, dj); gl.uniform1f(u.HA, EAU ? 1.3 : DM ? .78 : 1); gl.uniform3fv(u.DM, DM || [0, 0, 0]); gl.uniform3fv(u.PO, PO || [0, 0, 0]); if (u.TX) { gl.uniform4fv(u.TX, TX); gl.uniform1i(u.NT, NT); } if (u.ZC) gl.uniform4fv(u.ZC, ZC); if (u.ZB) gl.uniform4fv(u.ZB, ZB); if (u.MV) gl.uniformMatrix3fv(u.MV, false, [MA[0], MA[3], MA[6], MA[1], MA[4], MA[7], MA[2], MA[5], MA[8]]); return u; }
     var lp = LUNE && proj(LUNE.v, MA), lu = lp && lp[2] > -.02 ? [lp[0], lp[1], RL(), LUNE.k] : [0, 0, 0, 0], lv = lp ? libreLune(lp[0] + ox, lp[1] + oy) : 0, u;
     var sp = dj > 0 && proj(SOL, MA), so = sp && sp[2] > -.04 ? [sp[0], sp[1], RL(), dj * (.22 + .78 * libreLune(sp[0] + ox, sp[1] + oy))] : [0, 0, 0, 0];
+    if (PO) { if (lp && lp[1] < ZC[3] + 40) lu = [0, 0, 0, 0]; if (sp && sp[1] < ZC[3] + 40) so = [0, 0, 0, 0]; }
     /* 1. le fond, quand il a changé */
     var k = [pe.toFixed(3), dj.toFixed(3), th.toFixed(5), sd[0].toFixed(3), sd[1].toFixed(3), lv.toFixed(2)].join();
     if (sale || k !== cle || Math.abs(ox - ov[0]) + Math.abs(oy - ov[1]) > .3) {
-      var S = d / 2, a = Math.ceil(W * S), b2 = Math.ceil(H * S); gl.bindTexture(gl.TEXTURE_2D, PG.tx);
+      var S = d / 2, a = Math.ceil(W * S), b2 = Math.ceil(HS * S); gl.bindTexture(gl.TEXTURE_2D, PG.tx);
       if (a !== fw || b2 !== fh) { fw = a; fh = b2; gl.texImage2D(gl.TEXTURE_2D, 0, PG.fl ? gl.RGBA16F : gl.RGBA8, a, b2, 0, gl.RGBA, PG.fl ? gl.HALF_FLOAT : gl.UNSIGNED_BYTE, null); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.bindFramebuffer(gl.FRAMEBUFFER, PG.fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, PG.tx, 0); }
-      gl.bindFramebuffer(gl.FRAMEBUFFER, PG.fb); gl.viewport(0, 0, a, b2); gl.disable(gl.BLEND); u = commun(PG.a); gl.uniform1f(u.S, S); gl.uniform1f(u.LV, lv); gl.uniform4fv(u.LU, lu); gl.uniform3fv(u.SD, sd); gl.uniform3fv(u.JC, JR.c); gl.uniform3fv(u.JF, JR.f);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, PG.fb); gl.viewport(0, 0, a, b2); gl.disable(gl.BLEND); u = commun(PG.a); gl.uniform1f(u.S, S); gl.uniform1f(u.LV, lv); gl.uniform4fv(u.LU, lu); gl.uniform3fv(u.SD, sd); gl.uniform3fv(u.JC, JR.c); gl.uniform3fv(u.JF, EAU ? [2.3, 6.2, .86] : JR.f);
       gl.uniform3fv(u.DS, cam(M31, MA).concat(cam(M31A, MA), cam(M42, MA), cam(PLE || [0, 0, 1], MA)));
       var gi = []; for (var c = 0; c < 3; c++) for (var l = 0; l < 3; l++) gi.push(GAL[l][0] * MA[c * 3] + GAL[l][1] * MA[c * 3 + 1] + GAL[l][2] * MA[c * 3 + 2]); gl.uniformMatrix3fv(u.GI, false, gi);
       quad(); gl.bindFramebuffer(gl.FRAMEBUFFER, null); sale = false; cle = k; ov = [ox, oy];
     }
     /* 2. l'assemblage */
-    gl.viewport(0, 0, w1, h1); gl.disable(gl.BLEND); u = commun(PG.b); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, PG.tx); gl.uniform1i(u.TF, 0); gl.uniform2f(u.CS, w1, h1); gl.uniform1f(u.D, d); gl.uniform4fv(u.LU, lu); gl.uniform1f(u.LV, lv); gl.uniform4fv(u.SO, so); var sb = Math.exp(-Math.max(sd[1], 0) * 7); gl.uniform3f(u.SC, 1, .97 - .12 * sb, .86 - .30 * sb);
+    if (EAU) toile(w1, hs); gl.viewport(0, 0, w1, hs); gl.disable(gl.BLEND); u = commun(PG.b); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, PG.tx); gl.uniform1i(u.TF, 0); gl.uniform2f(u.CS, w1, hs); gl.uniform1f(u.D, d); gl.uniform4fv(u.LU, lu); gl.uniform1f(u.LV, lv); gl.uniform4fv(u.SO, so); var sb = Math.exp(-Math.max(sd[1], 0) * 7); gl.uniform3f(u.SC, 1, .97 - .12 * sb, .86 - .30 * sb);
     var ld = [1, 0], ln = [0, -1], dir = function (v) { var q2 = proj(v, MA), n = q2 && (Math.hypot(q2[0] - lp[0], q2[1] - lp[1]) || 1); return q2 ? [(q2[0] - lp[0]) / n, (q2[1] - lp[1]) / n] : null; };
     if (lp) { ld = dir(LUNE.s) || ld; ln = dir(LUNE.n) || ln; } gl.uniform2fv(u.LD, ld); gl.uniform2fv(u.LN, ln);
     /* les étoiles filantes : la première peu après que les noms se sont posés, puis une toutes les vingt secondes environ, jamais deux pareilles.
@@ -467,14 +547,17 @@
     quad();
     if (NB) {
       gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      var fils = function () {
       /* 3. les tracés */
       u = commun(PG.l); gl.uniform1f(u.TR, calme ? 99 : tt); gl.uniform1f(u.T, T); gl.uniform1f(u.VI, calme ? 0 : 1); gl.bindBuffer(gl.ARRAY_BUFFER, PG.bl); for (var i = 0; i < 3; i++) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 3, gl.FLOAT, false, 36, i * 12); }
-      gl.bindBuffer(gl.ARRAY_BUFFER, PG.bv); gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 1, gl.FLOAT, false, 0, 0); gl.drawArrays(gl.TRIANGLES, 0, NL); gl.disableVertexAttribArray(3);
+      gl.bindBuffer(gl.ARRAY_BUFFER, PG.bv); gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 1, gl.FLOAT, false, 0, 0); gl.drawArrays(gl.TRIANGLES, 0, NL); gl.disableVertexAttribArray(3); }; if (!EAU) fils();
+      if (PO) { gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); file(commun, T, -HRW * 15.041 * RAD * (R0 === null ? 0 : e)); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); }
       /* 4. les étoiles, en lumière ajoutée : elles sortent à mesure que le pied entre, les plus faibles seulement quand la nuit est close */
       gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); u = commun(PG.e); gl.uniform1f(u.D, d); gl.uniform1f(u.T, calme ? 0 : T); gl.uniform1f(u.LIM, Math.min(-.4 + 10.2 * borne((p - .1) / .82), 4.4 + 5.4 * qn));
-      gl.bindBuffer(gl.ARRAY_BUFFER, PG.be); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 32, 0); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 32, 12); gl.vertexAttribPointer(2, 2, gl.FLOAT, false, 32, 24); gl.drawArrays(gl.POINTS, 0, NB);
+      gl.bindBuffer(gl.ARRAY_BUFFER, PG.be); for (var j = 0; j < 3; j++) gl.enableVertexAttribArray(j); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 32, 0); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 32, 12); gl.vertexAttribPointer(2, 2, gl.FLOAT, false, 32, 24); gl.drawArrays(gl.POINTS, 0, NB);
       gl.disableVertexAttribArray(1); gl.disableVertexAttribArray(2);
     }
+    if (EAU) { eau(w1, h1, d, T, sd, dj, qn, lp, lu, lv, sp, so, ox); if (NB) { gl.enable(gl.BLEND); gl.viewport(0, h1 - hs, w1, hs); fils(); gl.disableVertexAttribArray(1); gl.disableVertexAttribArray(2); } }
     /* le ciel dessiné se fond sur le fond peint dès qu'il est complet */
     if (pret && !vif) { vif = 1; P.classList.add('pp-vif'); }
     if (anime || Math.abs(vis[0] - cur[0]) + Math.abs(vis[1] - cur[1]) > .003) plus();
