@@ -1,21 +1,13 @@
 /* La une à tour de rôle (22 décembre 2026) : cinq essais, cinq tableaux. Chaque tableau parle du sujet de son essai (une.js, champ e) ;
    quand le tableau change, le titre change avec lui. Le passage est celui de la une, jamais l'effet du menu
    (« je ne veux pas qu'on ait le même effet que quand on passe sur le menu »).
-   Styles : bande.css. Captures : ?hbi=0 à 4 tient un essai. Dessins de la bande : ?bv=a (sommaire resserré), c (les rubriques seules). */
+   Styles : bande.css. Captures : ?hbi=0 à 4 tient un essai. La bande : la catégorie et le titre de chaque essai, sur une ligne (choisi le 23 décembre). */
 (function () {
-  var q = new URLSearchParams(location.search), host = document.getElementById('host'), root = document.documentElement;
+  var host = document.getElementById('host'), root = document.documentElement;
   if (!host || !window.TAOA_UNE) return;
-  var bv = /^[ac]$/.test(q.get('bv') || '') ? q.get('bv') : 'a';
-  root.classList.add('bd', 'bd-' + bv);
+  root.classList.add('bd');
   var bande = null, survol = false;
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; }
-  /* un titre sur deux lignes : à la virgule s'il y en a une, sinon au plus égal */
-  function deux(t) {
-    var e = el('span', 'hr-lt'), m = /^(.+?[,:]) (.+)$/.exec(t), a, b;
-    if (m) { a = m[1]; b = m[2]; } else { var w = t.split(' '), best = 1e9; for (var i = 1; i < w.length; i++) { var x = w.slice(0, i).join(' '), y = w.slice(i).join(' '), d = Math.max(x.length, y.length); if (d < best) { best = d; a = x; b = y; } } }
-    if (!b) { e.textContent = t; return e; }
-    e.appendChild(el('span', 'bd-l', a)); e.appendChild(document.createTextNode(' ')); e.appendChild(el('span', 'bd-l', b)); return e;
-  }
   function montrer(slug) {
     var hr = host.querySelector('.hr.hr-f'), l = hr && hr.querySelector('.hr-l'), tx = hr && hr.querySelector('.hr-t'), go = hr && hr.querySelector('.hr-go'); if (!l || !tx) return;
     var as = l.querySelectorAll('a[data-slug]'), a = [].filter.call(as, function (x) { return x.dataset.slug === slug; })[0] || as[0], une = a === as[0];
@@ -40,13 +32,20 @@
     /* l'essai de tête d'abord, puis les autres dans l'ordre des tableaux */
     [ls].concat(ordre.filter(function (s) { return s !== ls && de[s]; })).forEach(function (s) {
       if (!de[s]) return; var a = el('a'); a.href = '#'; a.dataset.slug = s; a.dataset.k = de[s][0]; a.dataset.t = de[s][1]; a.setAttribute('aria-label', de[s][0] + ', ' + de[s][1]);
-      a.appendChild(el('span', 'hr-lk', de[s][0])); a.appendChild(deux(de[s][1])); l.appendChild(a);
-      function va() { survol = true; if (TAOA_UNE.essai() !== s) TAOA_UNE.montrer(s); }
+      a.appendChild(el('span', 'hr-lk', de[s][0])); a.appendChild(el('span', 'hr-lt', de[s][1])); l.appendChild(a);
+      function va() { if (matchMedia('(hover:none)').matches) return; survol = true; if (TAOA_UNE.essai() !== s) TAOA_UNE.montrer(s); }
       a.addEventListener('mouseenter', va); a.addEventListener('focus', va);
     });
     l.addEventListener('mouseleave', function () { survol = false; }); l.addEventListener('focusout', function (e) { if (!l.contains(e.relatedTarget)) survol = false; });
-    montrer(TAOA_UNE.essai());
+    montrer(TAOA_UNE.essai()); tenir();
   }
+  /* les titres tiennent toujours sur une ligne, dans toutes les langues ; le corps se règle sur la place disponible */
+  function tenir() {
+    if (!bande) return; bande.style.setProperty('--bde', 1); if (innerWidth <= 1040) return; var t = 0, n = bande.children.length;
+    function large() { t = 0; [].forEach.call(bande.children, function (x) { t += x.offsetWidth; }); return bande.clientWidth - 18 * (n - 1) - t; }
+    for (var k = 1; large() < 0 && k > .6;) { k -= .02; bande.style.setProperty('--bde', k.toFixed(2)); }
+  }
+  addEventListener('resize', tenir); if (document.fonts && document.fonts.ready) document.fonts.ready.then(tenir);
   addEventListener('une-tableau', function (e) { montrer(e.detail.essai); });
   /* tant que la souris tient un titre, le tableau ne change pas */
   window.TAOA_UNE_TENUE = function () { return survol; };

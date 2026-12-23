@@ -14,6 +14,13 @@
   if (/[?&]pp=0/.test(location.search)) return;
   var root = document.documentElement, host = document.getElementById('host'); if (!host) return;
   var TRACES = !/[?&]tr=0/.test(location.search), NUITS = /[?&]jour=0/.test(location.search), ROUE = !/[?&]roue=0/.test(location.search), P = null, sig = '', lv = '', tv = '', ta = 0, calme = matchMedia('(prefers-reduced-motion:reduce)').matches, RAD = Math.PI / 180, LAT = 48.8566 * RAD, LON = 2.3522;
+  /* Le ciel de jour. Demande de Laura-Rachel du 23 décembre 2026 : « le bleu est criard et semble trop différent du reste du site », il ne doit pas tomber « comme un cheveu sur la soupe ».
+     Le jour reste donc dans la famille du ciel de nuit : un bleu d'encre peu saturé, celui des dessins de l'atlas, qui finit à l'horizon dans l'ivoire du papier du site.
+     Elle l'a choisi le 23 décembre, devant un bleu-gris plus clair et devant la nuit à toute heure.
+     c : zénith, bas du ciel, brume de l'horizon ; f : vitesse du dégradé, finesse de la brume, sa force ; o : l'ombre sous les mots. */
+  var JR = { c: [.080, .118, .225, .285, .350, .480, .960, .895, .760], f: [2.4, 11, .66], o: '12,18,38' };
+  /* le même dégradé, peint en CSS le temps que le ciel dessiné se charge */
+  function degrade() { var c = JR.c, f = JR.f, s = []; [[0, 1.12], [.4, .68], [.72, .30], [.9, .10], [1, 0]].forEach(function (k) { var e = Math.exp(-k[1] * f[0]), b = Math.exp(-k[1] * f[1]) * f[2], v = [0, 1, 2].map(function (i) { var j = c[i] + (c[3 + i] - c[i]) * e; return Math.round(255 * (j + (c[6 + i] - j) * b)); }); s.push('rgb(' + v + ') ' + k[0] * 100 + '%'); }); return 'linear-gradient(' + s + ')'; }
   /* le pied d'origine n'est masqué (classe pp-on, pied.css) que lorsque celui-ci est construit et montré ; la classe n'est touchée que si elle change, pour ne pas réveiller l'observateur plus bas */
   function marque(v) { if (root.classList.contains('pp-on') !== v) root.classList.toggle('pp-on', v); }
   function q(s, r) { return (r || document).querySelector(s); }
@@ -85,15 +92,18 @@
     var l = lg(), tx = ft.textContent, k = l + tx; if (P && k === sig) { P.hidden = false; marque(true); return; }
     /* la langue vient de changer, mais la page n'a pas encore récrit son propre pied : on l'attend un instant, pour ne jamais mêler deux langues */
     if (P && l !== lv && tx === tv && (ta = ta || Date.now()) > Date.now() - 2500) { setTimeout(veille, 200); return; }
+    /* les liens du pied d'origine : les rubriques, puis À propos, Tous les essais et Contact (sous le nom de la publication), puis les langues.
+       Tant qu'essai.js ne les a pas écrits, on attend : l'observateur du bas rappelle */
+    var cap = $('.pv-cap', ft), cols = [cap[0], null, cap[cap.length - 1]].map(function (c) { return c ? $('a', c.nextElementSibling) : $('.pv-suite a', ft); }); if (cols[1].length < 3) return;
     ta = 0; lv = l; tv = tx; sig = k;
-    var tous = $('a', ft), cols = $('.pv-cap', ft).map(function (c) { return $('a', c.nextElementSibling); }), sv = MOTS[l].s, base = (window.TAOA_BASE || '') + '/lexique/';
+    var tous = $('a', ft), sv = MOTS[l].s, base = (window.TAOA_BASE || '') + '/lexique/';
     /* « À propos » et « Contact » ont leur page, a-propos/ : l'adresse est écrite ici même, pour que ces deux liens ne dépendent pas du moment où apropos.js récrit les ancres */
     function un(a, i) { var ap = (window.TAOA_BASE || '') + '/a-propos/', n = a === cols[1][0] ? ap : a === cols[1][2] ? ap + '#contact' : ''; return '<a href="' + (n || esc(a.getAttribute('href') || '#')) + '"' + (n ? '' : ' data-i="' + tous.indexOf(a) + '"') + '>' + esc(a.textContent) + '</a>'; }
     var tag = (q('.pv-ft .pv-dim', host) || { textContent: '' }).textContent.replace(/[{}]/g, '').trim(), bl = $('.pv-bl span', host).map(function (x) { return x.textContent; }), cr = (q('.cr', host) || { textContent: '' }).textContent;
     var svg = function (e, c, a) { return '<svg class="' + c + '" viewBox="' + e.getAttribute('viewBox') + '" ' + a + '>' + e.innerHTML + '</svg>'; };
     if (!P) {
       P = document.createElement('footer'); P.className = 'pp'; P.innerHTML = '<div class="pp-sc" aria-hidden="true"><canvas class="pp-gl"></canvas><div class="pp-no"></div></div><div class="pp-in"></div>';
-      host.parentNode.insertBefore(P, host.nextSibling); cv = q('.pp-gl', P); NO = q('.pp-no', P);
+      host.parentNode.insertBefore(P, host.nextSibling); cv = q('.pp-gl', P); NO = q('.pp-no', P); P.style.setProperty('--pp-oj', JR.o); P.style.setProperty('--pp-dj', degrade());
       P.addEventListener('click', function (e) {
         var a = e.target.closest('a[data-i]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
         var L = { English: 'en', 'Français': 'fr', Italiano: 'it', '中文': 'zh' }[a.textContent], lb = L && q('nav.tb .tb-l button[data-l="' + L + '"]');
@@ -267,7 +277,7 @@
     'float voile(vec2 s){float a=1.;for(int i=0;i<28;i++){if(i>=NT)break;a*=smoothstep(1.,20.,boite(s,TX[i]));}return a;}\n';
   var VQ = '#version 300 es\nin vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
   /* le fond : couleur du ciel selon l'heure, lueur de l'horizon, Voie lactée, galaxie et nébuleuse, halos du Soleil et de la Lune ; calculé à demi-taille, seulement quand quelque chose change */
-  var FA = COMMUN + 'out vec4 o;uniform float S,LV;uniform mat3 GI;uniform vec4 LU;uniform vec3 SD,DS[4];\n' +
+  var FA = COMMUN + 'out vec4 o;uniform float S,LV;uniform mat3 GI;uniform vec4 LU;uniform vec3 SD,DS[4],JC[3],JF;\n' +
     'float h3(vec3 v){return fract(sin(dot(v,vec3(127.1,311.7,74.7)))*43758.5453);}\n' +
     'float n3(vec3 v){vec3 i=floor(v),f=fract(v);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+1.),f.x),f.y),f.z);}\n' +
     'float f3(vec3 v){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*n3(v);v=v*2.03+11.3;a*=.5;}return s;}\n' +
@@ -283,9 +293,9 @@
     /* la lueur de l'horizon : le couchant ou l'aube du côté du Soleil, puis les lumières de la ville quand la nuit est close */
     'vec3 r=vec3(1.,.89,.66);r=mix(r,vec3(.99,.73,.43),smoothstep(.02,.11,t));r=mix(r,vec3(.90,.50,.36),smoothstep(.07,.23,t));r=mix(r,vec3(.62,.30,.38),smoothstep(.15,.39,t));r=mix(r,vec3(.33,.20,.40),smoothstep(.30,.60,t));r=mix(r,vec3(.14,.13,.33),smoothstep(.48,.82,t));\n' +
     'c=mix(r,c,smoothstep(.58,1.,t));\n' +
-    /* le jour : un azur profond, plus clair vers l'horizon, la brume, le halo du Soleil ; les teintes se réchauffent quand le Soleil est bas */
+    /* le jour : un bleu d'encre (JC, voir JR), plus clair vers l'horizon, la brume ivoire, le halo du Soleil ; les teintes se réchauffent quand le Soleil est bas */
     'if(DJ>0.){float an=acos(clamp(dot(d,SD),-1.,1.)),sb=exp(-max(SD.y,0.)*7.);\n' +
-    'vec3 jo=mix(vec3(.040,.150,.440),vec3(.230,.450,.760),exp(-a*2.4));jo=mix(jo,vec3(.58,.74,.92),exp(-a*13.)*.46);float pr=exp(-an*1.1);jo=mix(jo,r,(1.-smoothstep(.04,.42,t))*sb*.8*pr);\n' +
+    'vec3 jo=mix(JC[0],JC[1],exp(-a*JF.x));jo=mix(jo,JC[2],exp(-a*JF.y)*JF.z);float pr=exp(-an*1.1);jo=mix(jo,r,(1.-smoothstep(.04,.42,t))*sb*.8*pr);\n' +
     'jo=mix(jo,vec3(1.,.86,.60),sb*.7*exp(-a*7.)*pr);\n' +
     'jo=mix(jo,mix(vec3(1.,.97,.87),vec3(1.,.84,.56),sb),clamp(.66*exp(-an/.05)+.30*exp(-an/.20)+.12*exp(-an/.7),0.,1.)*smoothstep(-.08,.02,SD.y));\n' +
     'c=mix(c,jo,DJ);}\n' +
@@ -311,17 +321,18 @@
     'if(FT>=0.){float L=length(FI.zw);vec2 n=FI.zw/L,w=s-FI.xy-FI.zw*FT;float al=-dot(w,n),pe=dot(w,vec2(-n.y,n.x)),en=sin(3.14159*FT),I=(step(0.,al)*exp(-al/(L*.6*en+8.)*3.)*(exp(-pe*pe/.46)+.16*exp(-pe*pe/5.))+exp(-dot(w,w)/1.5)+.3*exp(-dot(w,w)/11.))*en*FM;if(I>.004)c+=vec3(1.,.97,.9)*I*voile(s);}\n' +
     'o=vec4(c+(hd(gl_FragCoord.xy)+hd(gl_FragCoord.xy+vec2(517.,131.))-1.)/255.,1.);}';
   /* les étoiles : des points, plus gros et auréolés pour les brillantes, avec une fine aigrette pour les toutes premières ; elles scintillent, davantage et en couleurs près de l'horizon,
-     et s'effacent dans la lueur et sous les mots. De jour, seules celles du catalogue restent, dorées, comme sur une carte. */
+     et s'effacent dans la lueur et sous les mots. De jour, seules celles du catalogue restent, dorées, comme sur une carte ; elles brillent légèrement
+     (demande du 23 décembre 2026) : un cœur clair, une auréole qui s'ajoute au ciel sans le masquer, un scintillement lent et, de loin en loin, un éclat bref en croix (ec). */
   var VE = COMMUN + 'in vec3 a;in vec3 b;in vec2 e;uniform mat3 MV;uniform float D,T,LIM;out vec4 vc;out vec3 vk;\n' +
     'void main(){vec3 c=MV*a;float k=F/(1.+c.z);vec2 s=vec2(R.x*.5+c.x*k,HZ-c.y*k)+O;float m=e.x,alt=asin(clamp(c.y,-1.,1.)),x=c.x*k*2./R.x;\n' +
     'if(c.z<-.86||m>90.||s.x<-40.||s.x>R.x+40.||s.y<-40.||c.y<0.){gl_Position=vec4(2.,2.,2.,1.);return;}\n' +
-    'float pla=step(e.y,-.5),rc=max(.5,2.3-.36*m),I=m<5.2?min(1.,1.32-.13*m):.62*pow(10.,-.2*(m-5.2)),ho=m<2.4?rc*(2.8+(2.4-m)*2.2):rc*2.1,ai=clamp((1.25-m)*.7,0.,1.)*(1.-DJ);ho=min(ho*(1.+.9*ai),26.);\n' +
-    'float am=(.06+.40*exp(-alt/.30))*(1.-pla)*step(m,5.2)*(1.-.6*DJ),ph=T*(5.3+e.y*4.9)+e.y*91.,tw=1.+am*(.6*sin(T*(2.1+e.y*3.7)+e.y*40.)+.4*sin(ph));\n' +
+    'float pla=step(e.y,-.5),rc=max(.5,2.3-.36*m),I=m<5.2?min(1.,1.32-.13*m):.62*pow(10.,-.2*(m-5.2)),ho=m<2.4?rc*(2.8+(2.4-m)*2.2):rc*2.1,ec=pow(max(0.,sin(T*(.55+e.y*.35)+e.y*57.)),28.)*step(m,3.7)*(1.-pla)*DJ,ai=clamp((1.25-m)*.7,0.,1.)*(1.-.45*DJ)+.7*ec;ho=min(mix(ho,max(ho,rc*3.8),DJ)*(1.+.9*ai),26.);\n' +
+    'float am=mix(.06+.40*exp(-alt/.30),.34,DJ)*(1.-pla)*step(m,5.2),ph=T*(5.3+e.y*4.9)+e.y*91.,tw=1.+am*(.6*sin(T*(2.1+e.y*3.7)+e.y*40.)+.4*sin(ph))+.45*ec;\n' +
     'float t=2.*c.y/(1.+c.z)/haut(x)+.17*(1.-cote(x)),vis=mix(smoothstep(LIM+.9,LIM-.9,m),1.,pla)*mix(smoothstep(.34,1.05,t),1.,DJ)*smoothstep(.0,mix(.07,.16,DJ),alt)*voile(s);\n' +
     'vec3 col=mix(b,b*vec3(1.,.84,.66),exp(-alt/.13));col*=1.+am*step(m,2.6)*.6*vec3(sin(ph*1.3),sin(ph*1.3+2.1),sin(ph*1.3+4.2));col=mix(col,vec3(1.,.86,.56),DJ*.9);\n' +
-    'float px=max(1.,2.*ho*D);vk=vec3(rc/ho,m<2.4?.20+.10*(2.4-m):0.,ai);vc=vec4(col*I*tw*vis*min(1.,2.*ho*D)*mix(1.,.9,DJ),DJ*min(1.,I*vis*1.2));\n' +
+    'float px=max(1.,2.*ho*D);vk=vec3(rc/ho,max(m<2.4?.20+.10*(2.4-m):0.,.34*DJ),ai);vc=vec4(col*I*tw*vis*min(1.,2.*ho*D)*mix(1.,.9,DJ),DJ*min(1.,I*vis*1.2));\n' +
     'gl_PointSize=px;gl_Position=vec4(s.x/R.x*2.-1.,1.-s.y/R.y*2.,0.,1.);}';
-  var FE = '#version 300 es\nprecision highp float;in vec4 vc;in vec3 vk;out vec4 o;void main(){vec2 q=gl_PointCoord*2.-1.;float r=length(q);if(r>1.)discard;float h=1.-r,ai=vk.z*(exp(-abs(q.x)/(vk.x*.22))*exp(-abs(q.y)*3.2)+exp(-abs(q.y)/(vk.x*.22))*exp(-abs(q.x)*3.2))*.5*h;float f=exp(-r*r/(vk.x*vk.x)*1.3)+vk.y*h*h*h+ai;o=vec4(vc.rgb*f,vc.a*min(1.,f));}';
+  var FE = '#version 300 es\nprecision highp float;in vec4 vc;in vec3 vk;out vec4 o;void main(){vec2 q=gl_PointCoord*2.-1.;float r=length(q);if(r>1.)discard;float h=1.-r,ai=vk.z*(exp(-abs(q.x)/(vk.x*.22))*exp(-abs(q.y)*3.2)+exp(-abs(q.y)/(vk.x*.22))*exp(-abs(q.x)*3.2))*.5*h;float cz=exp(-r*r/(vk.x*vk.x)*1.3),au=vk.y*h*h*h+ai;o=vec4(vc.rgb*(cz+au)+vec3(1.,.96,.86)*cz*cz*.35*min(1.,vc.a*4.),vc.a*min(1.,cz+.25*au));}';
   /* les tracés : un fil d'or d'étoile en étoile, qui s'arrête avant de les toucher. Chaque figure se trace à son tour après le défilé de l'arrivée (f porte 1 + son rang, entre 0 et 1) ;
      une pointe claire mène le trait, puis, de loin en loin, un éclat court le long de la figure */
   var VL = COMMUN + 'in vec3 a;in vec3 b;in vec3 e;in float f;uniform mat3 MV;out vec3 vl;out vec2 vs;flat out float vf;\n' +
@@ -428,7 +439,7 @@
     if (sale || k !== cle || Math.abs(ox - ov[0]) + Math.abs(oy - ov[1]) > .3) {
       var S = d / 2, a = Math.ceil(W * S), b2 = Math.ceil(H * S); gl.bindTexture(gl.TEXTURE_2D, PG.tx);
       if (a !== fw || b2 !== fh) { fw = a; fh = b2; gl.texImage2D(gl.TEXTURE_2D, 0, PG.fl ? gl.RGBA16F : gl.RGBA8, a, b2, 0, gl.RGBA, PG.fl ? gl.HALF_FLOAT : gl.UNSIGNED_BYTE, null); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.bindFramebuffer(gl.FRAMEBUFFER, PG.fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, PG.tx, 0); }
-      gl.bindFramebuffer(gl.FRAMEBUFFER, PG.fb); gl.viewport(0, 0, a, b2); gl.disable(gl.BLEND); u = commun(PG.a); gl.uniform1f(u.S, S); gl.uniform1f(u.LV, lv); gl.uniform4fv(u.LU, lu); gl.uniform3fv(u.SD, sd);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, PG.fb); gl.viewport(0, 0, a, b2); gl.disable(gl.BLEND); u = commun(PG.a); gl.uniform1f(u.S, S); gl.uniform1f(u.LV, lv); gl.uniform4fv(u.LU, lu); gl.uniform3fv(u.SD, sd); gl.uniform3fv(u.JC, JR.c); gl.uniform3fv(u.JF, JR.f);
       gl.uniform3fv(u.DS, cam(M31, MA).concat(cam(M31A, MA), cam(M42, MA), cam(PLE || [0, 0, 1], MA)));
       var gi = []; for (var c = 0; c < 3; c++) for (var l = 0; l < 3; l++) gi.push(GAL[l][0] * MA[c * 3] + GAL[l][1] * MA[c * 3 + 1] + GAL[l][2] * MA[c * 3 + 2]); gl.uniformMatrix3fv(u.GI, false, gi);
       quad(); gl.bindFramebuffer(gl.FRAMEBUFFER, null); sale = false; cle = k; ov = [ox, oy];
