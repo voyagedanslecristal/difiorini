@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Entretiens · The Art of Adornment</title>
-<meta name="description" content="Bientôt : des acteurs et des penseurs du marché du luxe, filmés en conversation.">
+<title>Viva voce · The Art of Adornment</title>
+<meta name="description" content="Entretiens filmés, bientôt : les acteurs et les penseurs du marché du luxe s’expriment devant la caméra.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#EFE5D3">
 <style>
-/* The Art of Adornment · la page d'attente des entretiens filmés (22 décembre 2026). Rien d'annoncé tant que rien n'est tourné : ni nom, ni date. */
+/* The Art of Adornment · la page d'attente des entretiens filmés (23 décembre 2026) : la notice de la carte de la une, à la mesure d'une page.
+   Rien d'annoncé tant que rien n'est tourné : ni nom d'invité, ni date. */
 @font-face{font-family:'Outfit';font-weight:400;font-display:swap;src:url(../outfit-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'EB Garamond';font-style:normal;font-weight:400;font-display:swap;src:url(../eb-garamond-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'EB Garamond';font-style:italic;font-weight:400;font-display:swap;src:url(../eb-garamond-latin-400-italic.woff2) format('woff2')}
@@ -20,33 +21,50 @@ header{display:flex;justify-content:space-between;align-items:center;gap:20px;pa
 .rv{font:400 20px/1 'Libre Caslon Display',serif;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
 .rv i{font-family:'EB Garamond',serif;letter-spacing:0;text-transform:none}
 .un{font:400 11px/1 Outfit,sans-serif;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap}
-main{flex:1;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;padding:24px 24px 14vh}
-h1{font:400 clamp(44px,8.4vw,124px)/1 'Libre Caslon Display','EB Garamond',serif;letter-spacing:.04em;text-indent:.04em;text-transform:uppercase}
-.p{max-width:24em;margin:20px 0 22px;font-size:clamp(20px,1.9vw,27px);line-height:1.3;font-style:italic;text-wrap:balance}
-.b{font:400 12px/1 Outfit,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#A12C1C}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:24px clamp(20px,9.5vw,136px) 12vh}
+.k{font:400 13px/1.4 Outfit,'Noto Sans SC',sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.e{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-bottom:16px;border-bottom:1px solid #26221E}
+.bx{padding:8px 13px 7px;border:1px solid rgba(38,34,30,.55);border-radius:1px;font-size:12px;letter-spacing:.16em;white-space:nowrap}
+.g{display:grid;grid-template-columns:52fr 48fr}
+.c1{display:flex;flex-direction:column;justify-content:space-between;gap:44px;padding:44px 48px 26px 0}
+h1{font:400 clamp(64px,9.4vw,150px)/.94 'Libre Caslon Display','EB Garamond',serif;letter-spacing:-.012em;margin-left:-.02em}
+.p{max-width:21em;font:italic 400 clamp(20px,1.75vw,26px)/1.3 'EB Garamond','Noto Serif SC',serif;color:#62584E;text-wrap:balance}
+dl{border-left:1px solid rgba(38,34,30,.28)}
+dl div{display:grid;grid-template-columns:clamp(110px,11vw,160px) 1fr;align-items:baseline;padding:30px 0 27px 48px;border-bottom:1px solid rgba(38,34,30,.28)}dl div:last-child{border-bottom:0}
+dt{font-size:12.5px;color:#62584E}dd{font:400 clamp(21px,1.8vw,27px)/1.3 'EB Garamond','Noto Serif SC',serif}.b{color:#A12C1C}
+:lang(zh) .p{font-style:normal}
 @media (max-width:760px){
-  header{padding:18px 20px}.rv{font-size:15px}.un{font-size:10px;letter-spacing:.12em}
-  h1{font-size:13.6vw}
+  header{gap:14px;padding:18px 20px}.rv{font-size:15px}.un{font-size:10px;letter-spacing:.12em}:lang(it) .un{letter-spacing:.04em}:lang(it) .rv{letter-spacing:.08em}
+  main{justify-content:flex-start;padding:7vh 20px 48px}.k{font-size:11px;letter-spacing:.16em}.bx{padding:6px 10px 5px;font-size:10px}
+  .g{grid-template-columns:1fr}.c1{gap:16px;padding:26px 0 26px}h1{font-size:19.5vw}
+  dl{border-left:0;border-top:1px solid rgba(38,34,30,.28)}dl div{grid-template-columns:100px 1fr;padding:16px 0 14px}dt{font-size:10.5px}dd{font-size:19px}
 }
 </style>
 </head>
 <body>
 <header><a class="rv" href="../">The Art <i>of</i> Adornment</a><a class="un" href="../" data-t="u">Retour à la une</a></header>
 <main>
-  <h1 data-t="m">Entretiens</h1>
-  <p class="p" data-t="p">Des acteurs et des penseurs du marché du luxe, filmés en conversation.</p>
-  <p class="b" data-t="b">Bientôt</p>
+  <div class="e"><span class="k" data-t="k">Entretiens filmés</span><span class="k bx" data-t="n">Nouvelle série</span></div>
+  <div class="g">
+    <div class="c1"><h1>Viva voce</h1><p class="p" data-t="p">Les acteurs et les penseurs du marché du luxe s’expriment devant la caméra.</p></div>
+    <dl>
+      <div><dt class="k" data-t="r1">Sujet</dt><dd data-t="d1">Le marché du luxe</dd></div>
+      <div><dt class="k" data-t="r2">Invités</dt><dd data-t="d2">Ses acteurs et ses penseurs</dd></div>
+      <div><dt class="k" data-t="r3">Parution</dt><dd class="b" data-t="b">Bientôt</dd></div>
+    </dl>
+  </div>
 </main>
 <script>
 (function () {
+  /* le titre est le même dans toutes les langues ; les textes sont ceux de la carte (entretiens.js) */
   var T = {
-    en: { u: 'Back to the front page', m: 'Interviews', p: 'People who shape the luxury market, and people who think about it, filmed in conversation.', b: 'Coming soon' },
-    it: { u: 'Torna alla prima pagina', m: 'Interviste', p: 'Protagonisti e pensatori del mercato del lusso, filmati in conversazione.', b: 'Prossimamente' },
-    zh: { u: '返回首页', m: '对谈', p: '与奢侈品市场的参与者和思考者对谈，以影像记录。', b: '即将推出' }
+    en: { u: 'Back to the front page', k: 'Filmed interviews', n: 'New series', p: 'The players and the thinkers of the luxury market speak on camera.', r1: 'Subject', d1: 'The luxury market', r2: 'Guests', d2: 'Its players and its thinkers', r3: 'Release', b: 'Coming soon' },
+    it: { u: 'Torna alla prima pagina', k: 'Interviste filmate', n: 'Nuova serie', p: 'I protagonisti e i pensatori del mercato del lusso si raccontano davanti alla telecamera.', r1: 'Tema', d1: 'Il mercato del lusso', r2: 'Ospiti', d2: 'I suoi protagonisti e i suoi pensatori', r3: 'Uscita', b: 'Prossimamente' },
+    zh: { u: '返回首页', k: '影像访谈', n: '全新系列', p: '奢侈品市场的从业者与思想者，在镜头前畅谈。', r1: '主题', d1: '奢侈品市场', r2: '嘉宾', d2: '它的从业者与思想者', r3: '上线', b: '即将推出' }
   }, l = '';
   try { l = localStorage.getItem('taoa-lang') || ''; } catch (e) {}
   if (!/^(en|fr|it|zh)$/.test(l)) { l = (navigator.language || 'en').slice(0, 2).toLowerCase(); if (!/^(fr|it|zh)$/.test(l)) l = 'en'; }
-  var t = T[l]; if (!t) return; document.documentElement.lang = l === 'zh' ? 'zh-Hans' : l; document.title = t.m + ' · The Art of Adornment';
+  var t = T[l]; if (!t) return; document.documentElement.lang = l === 'zh' ? 'zh-Hans' : l;
   [].forEach.call(document.querySelectorAll('[data-t]'), function (e) { e.textContent = t[e.getAttribute('data-t')]; });
 })();
 </script>
