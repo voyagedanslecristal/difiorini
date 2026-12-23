@@ -1,7 +1,7 @@
 /* Bibliothèque de recherche au téléphone (23 décembre 2026) : html.tl, posé dans <head> sous 760 px.
    Sous l'accueil, sept dossiers (choix de Laura-Rachel). Chaque dossier est une feuille du papier de la page, sous son
    onglet : le titre à l'encre, le bijou de l'accueil posé sur son aquarelle, puis l'œuvre du dossier en grand, sans voile,
-   qui glisse un peu moins vite que la page. ?ton=t essaie le titre posé sur l'œuvre. Un dossier s'ouvre depuis sa place
+   qui glisse un peu moins vite que la page. Un dossier s'ouvre depuis sa place
    sur sa notice, composée comme la page de lecture (edition.css) : l'œuvre monte se poser en tête, puis titre, tableau
    d'informations, présentation du volume, sommaire.
    L'aquarelle se diffuse d'un bijou à l'autre. Retour : bouton, geste ou touche du téléphone, mot Research du menu. */
@@ -27,7 +27,6 @@
  var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
  var teinte=function(i){var k=CO[i];return '--fc:'+k.c+';--fk:'+(k.k||k.c)+';--fe:'+k.e+';--fp:'+k.p};
  var deux=function(n){return(n<10?'0':'')+n};
- if(/[?&]ton=t/.test(location.search))H.classList.add('tlt');
  var image=function(i,tard){return '<span class="tim" '+(tard?'data-im="':'style="background-image:url(')+'img/p_'+IM[i]+'.webp'+(tard?'"':')"')+'></span>'};
  /* sans cela, iOS n'applique pas :active au toucher */
  document.addEventListener('touchstart',function(){},{passive:true});
