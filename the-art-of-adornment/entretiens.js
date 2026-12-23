@@ -10,7 +10,7 @@
    (« Grands témoins » écarté : Sup de Luxe nomme ainsi ses conférences d'invités)
    ?iv=b « Orfèvres en la matière » : la notice de catalogue (rubriques et filets)
    ?iv=c « Questions de luxe » : la ligne de Sélection, puis la phrase en grand, dont les mots s'encrent l'un après l'autre
-   ?iv=d « Le Luxe en personne » : les deux voix, acteurs et penseurs, en deux colonnes
+   ?iv=d « Les Connaisseurs » : les deux voix, acteurs et penseurs, en deux colonnes
    La carte mène à entretiens/ (page « bientôt »). Aucun nom d'invité, aucune citation tant que rien n'est tourné. Styles : entretiens.css. */
 (function () {
   'use strict';
@@ -20,28 +20,29 @@
      Le second est le titre tel qu'il s'écrit (em : le petit mot en italique ; br : la coupe sur deux lignes, pour la notice seulement) */
   var T = [0,
     ['Les Entretiens de la parure', 'Les Entretiens <br><em>de la</em> parure'], ['Orfèvres en la matière', 'Orfèvres <br>en la matière'], ['Questions de luxe', 'Questions <br>de luxe'],
-    ['Le Luxe en personne', 'Le Luxe <br>en personne'], ['Paroles d’orfèvres', 'Paroles <br>d’orfèvres'], ['La parole est au luxe', 'La parole <br>est au luxe'],
-    ['Les Voix du luxe', 'Les Voix <br>du luxe'], ['Ceux qui font, ceux qui pensent', 'Ceux qui font, <br>ceux qui pensent'], ['Verbatim', 'Verbatim'], ['Mise au point', 'Mise <br>au point'], ['In extenso', 'In extenso']];
+    ['Les Connaisseurs', 'Les <br>Connaisseurs'], ['Paroles d’orfèvres', 'Paroles <br>d’orfèvres'], ['La parole est au luxe', 'La parole <br>est au luxe'],
+    ['Les Voix du luxe', 'Les Voix <br>du luxe'], ['Le Luxe en personne', 'Le Luxe <br>en personne'], ['Les Initiés', 'Les Initiés'], ['Les Éclaireurs', 'Les <br>Éclaireurs'],
+    ['Mise au point', 'Mise <br>au point'], ['In extenso', 'In extenso']];
   var NT = +(location.search.match(/[?&]nt=(\d+)/) || [])[1] || { a: 1, b: 2, c: 3, d: 4 }[V], NOM = T[NT] || T[1];
   if (V !== 'b') NOM = [NOM[0], NOM[1].replace('<br>', '')];
-  /* k : la petite ligne ; s : la phrase ; g : la même, par groupes de sens qui ne se coupent pas (c) ; q : celle qui répond au titre « Questions de luxe » ; b : bientôt ; u : la série ; p : l'étiquette de la notice ; r : les rubriques de la notice (b) ; v : les deux voix (d) ; f : leur phrase commune */
+  /* k : la petite ligne ; s : la phrase ; g : la même, par groupes de sens qui ne se coupent pas (c) ; q : celle qui répond au titre « Questions de luxe » ; b : bientôt ; u : la série ; p : l'étiquette de la notice ; r : les rubriques de la notice (b) ; v : les deux voix (d) ; f : la phrase à côté de leur titre */
   var UI = {
     fr: { k: 'Entretiens filmés', s: 'Les acteurs et les penseurs du marché du luxe s’expriment devant la caméra.', b: 'Bientôt', u: 'Une série de The Art of Adornment', p: 'Nouvelle série',
-      g: ['Les acteurs et les penseurs', 'du marché du luxe', 's’expriment devant la caméra.'], q: ['Les acteurs et les penseurs', 'du marché', 'y répondent devant la caméra.'],
+      g: ['Les acteurs et les penseurs', 'du marché du luxe', 's’expriment', 'devant la caméra.'], q: ['Les acteurs et les penseurs', 'du marché', 'y répondent', 'devant la caméra.'],
       r: [['Sujet', 'Le marché du luxe'], ['Invités', 'Ses acteurs et ses penseurs'], ['Parution', 'Bientôt']],
-      v: [['Les acteurs', 'Ceux qui font le marché du luxe.'], ['Les penseurs', 'Ceux qui le pensent.']], f: 'Ils s’expriment devant la caméra.' },
+      v: [['Les acteurs', 'Ceux qui font le marché du luxe.'], ['Les penseurs', 'Ceux qui le pensent.']], f: 'Acteurs et penseurs s’expriment devant la caméra.' },
     en: { k: 'Filmed interviews', s: 'The players and the thinkers of the luxury market speak on camera.', b: 'Coming soon', u: 'A series by The Art of Adornment', p: 'New series',
       g: ['The players and the thinkers', 'of the luxury market', 'speak on camera.'], q: ['The players and the thinkers', 'of the luxury market', 'answer on camera.'],
       r: [['Subject', 'The luxury market'], ['Guests', 'Its players and its thinkers'], ['Release', 'Coming soon']],
-      v: [['The players', 'Those who make the luxury market.'], ['The thinkers', 'Those who make sense of it.']], f: 'They speak on camera.' },
+      v: [['The players', 'Those who make the luxury market.'], ['The thinkers', 'Those who make sense of it.']], f: 'Players and thinkers speak on camera.' },
     it: { k: 'Interviste filmate', s: 'I protagonisti e i pensatori del mercato del lusso si raccontano davanti alla telecamera.', b: 'Prossimamente', u: 'Una serie di The Art of Adornment', p: 'Nuova serie',
-      g: ['I protagonisti e i pensatori', 'del mercato del lusso', 'si raccontano davanti alla telecamera.'], q: ['I protagonisti e i pensatori', 'del mercato del lusso', 'rispondono davanti alla telecamera.'],
+      g: ['I protagonisti e i pensatori', 'del mercato del lusso', 'si raccontano', 'davanti alla telecamera.'], q: ['I protagonisti e i pensatori', 'del mercato del lusso', 'rispondono', 'davanti alla telecamera.'],
       r: [['Tema', 'Il mercato del lusso'], ['Ospiti', 'I suoi protagonisti e i suoi pensatori'], ['Uscita', 'Prossimamente']],
-      v: [['I protagonisti', 'Chi fa il mercato del lusso.'], ['I pensatori', 'Chi lo pensa.']], f: 'Si raccontano davanti alla telecamera.' },
+      v: [['I protagonisti', 'Chi fa il mercato del lusso.'], ['I pensatori', 'Chi lo pensa.']], f: 'Protagonisti e pensatori si raccontano davanti alla telecamera.' },
     zh: { k: '影像访谈', s: '奢侈品市场的从业者与思想者，在镜头前畅谈。', b: '即将推出', u: 'The Art of Adornment 系列', p: '全新系列',
-      g: ['奢侈品市场的从业者与思想者，', '在镜头前畅谈。'], q: ['奢侈品市场的从业者与思想者，', '在镜头前作答。'],
+      g: ['奢侈品市场的', '从业者与思想者，', '在镜头前畅谈。'], q: ['奢侈品市场的', '从业者与思想者，', '在镜头前作答。'],
       r: [['主题', '奢侈品市场'], ['嘉宾', '它的从业者与思想者'], ['上线', '即将推出']],
-      v: [['从业者', '造就奢侈品市场的人。'], ['思想者', '思考它的人。']], f: '他们在镜头前畅谈。' }
+      v: [['从业者', '造就奢侈品市场的人。'], ['思想者', '思考它的人。']], f: '从业者与思想者，在镜头前畅谈。' }
   };
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
   /* la phrase est dite : ses mots s'encrent l'un après l'autre quand la carte arrive (iv-at : en attente, retiré par arrive()) */
@@ -50,11 +51,11 @@
   function carte(l) {
     rang = 0;
     var u = UI[l] || UI.en, t = '<span class="iv-t">' + NOM[1] + '</span>', k = '<span class="iv-l">' + esc(u.k) + '</span>', b = '<span class="iv-k">' + esc(u.b) + '</span>', h;
-    if (V === 'a') h = '<span class="iv-e">' + k + b + '</span><span class="iv-g">' + t + '<span class="iv-ph">' + esc(u.s) + '</span></span>';
+    if (V === 'a') h = '<span class="iv-e">' + k + b + '</span><span class="iv-h">' + t + '<span class="iv-ph">' + esc(u.s) + '</span></span>';
     else if (V === 'b') h = '<span class="iv-e">' + k + '<span class="iv-bx">' + esc(u.p) + '</span></span><span class="iv-g"><span class="iv-c1">' + t + '<span class="iv-u">' + esc(u.u) + '</span></span><span class="iv-c2">' +
       u.r.map(function (x, i) { return '<span class="iv-r"><span class="iv-rk">' + esc(x[0]) + '</span><span class="iv-rv' + (i === 2 ? ' iv-rg' : '') + '">' + esc(x[1]) + '</span></span>'; }).join('') + '</span></span>';
     else if (V === 'c') h = '<span class="iv-e">' + k + t + b + '</span><span class="iv-gd">' + (NT === 3 ? u.q : u.g).map(function (x) { return '<span>' + dit(x, l) + '</span>'; }).join(l === 'zh' ? '' : ' ') + '</span>';
-    else h = '<span class="iv-e">' + k + b + '</span>' + t + '<span class="iv-g">' + u.v.map(function (x) { return '<span class="iv-v"><span class="iv-rk">' + esc(x[0]) + '</span><span class="iv-vv">' + dit(x[1], l) + '</span></span>'; }).join('') + '</span><span class="iv-ph">' + esc(u.f) + '</span>';
+    else h = '<span class="iv-e">' + k + b + '</span><span class="iv-h">' + t + '<span class="iv-ph">' + esc(u.f) + '</span></span><span class="iv-g">' + u.v.map(function (x) { return '<span class="iv-v"><span class="iv-rk">' + esc(x[0]) + '</span><span class="iv-vv">' + dit(x[1], l) + '</span></span>'; }).join('') + '</span>';
     return '<a class="iv-in" href="' + D + '" aria-label="' + esc(NOM[0] + ' : ' + u.k + '. ' + u.s + ' ' + u.b) + '"><i class="iv-z"></i>' + h + '</a>';
   }
   function pose() {
