@@ -28,6 +28,8 @@
   de.classList.add('hb', 'hb' + HB); if (DH) de.classList.add('dh', 'vr' + VR); if (NX) de.classList.add('nx');
   var OR = '#9C7C46', ORV = '#7C5E2C', ENC = '#2A241E', GAR = '"EB Garamond",serif', COR = '"Cormorant Garamond",serif', OUT = 'Outfit,sans-serif', CAS = '"Libre Caslon Display","Noto Serif SC",serif';
   var CJK = '"Noto Serif SC","Songti SC","STSong","Source Han Serif SC","SimSun",serif';   // le titre en chinois : un caractère à empattements, comme ailleurs dans la revue
+  /* la part de la hauteur des lettres du grand titre qui passe derrière la vitre ; ?vt=2 essaie une vitre plus haute, qui en couvre presque les deux tiers */
+  var VQ = /[?&]vt=2/.test(location.search) ? .62 : .33;
   var css = document.createElement('style');
   css.textContent =
     /* les infos des coins : plus grandes, plus encrées (le halo de lin de decors.js reste) */
@@ -245,20 +247,24 @@
     /* 8, le socle : rien au-dessus ; sous le paysage, le titre en très grandes lettres, les pieds derrière la plaque ; la date au bout de la plaque */
     'html.nx[data-dh="8"] .dht{display:none}' +
     'html.nx[data-dh="8"] .dhb{display:block;padding:18px 56px 48px}' +
-    '.dhG{display:none;margin:0;text-align:center;white-space:nowrap;font:400 100px/1 ' + CAS + ';letter-spacing:.018em;text-transform:uppercase;color:#C9B286;pointer-events:none;-webkit-user-select:none;user-select:none}' +
+    '.dhG{display:none;margin:0;text-align:center;white-space:nowrap;font:400 100px/1 ' + CAS + ';letter-spacing:.018em;text-transform:uppercase;color:#BCA173;pointer-events:none;-webkit-user-select:none;user-select:none}' +
     'html.nx[data-dh="8"] .dhG{display:block}.dhG i{display:inline-block;width:0;height:0;vertical-align:baseline}' +
     '.dhG.cj{font-family:' + CJK + ';letter-spacing:.1em}' +
     /* en plein écran, le bouton du voyage s'efface : celui du plein écran garde sa place, au bout de la ligne */
     'html.nx:fullscreen .dhpb .zpil{justify-content:flex-end}' +
     'html.dh.nx[data-dh="8"] .hbk{max-width:none;width:100%}' +
     /* le verre du socle est peint, sans backdrop-filter : dans la une, le cadre est transparent et ce filtre laissait voir les lettres nettes sous leur flou.
-       De bas en haut : une clarté, le pied des lettres flouté (.dhGv, copie du titre posée au même endroit), puis le voile et les arêtes ; le titre net, lui,
-       s'arrête au contour de la dalle (verre()). Le même verre partout, quels que soient le navigateur et le papier dessous */
-    'html.dh.nx.vr1[data-dh="8"] .hbk{isolation:isolate;-webkit-backdrop-filter:none;backdrop-filter:none;background:none;box-shadow:0 1px 0 rgba(96,72,38,.32),0 18px 30px -20px rgba(70,50,24,.55)}' +
-    '.dhv{display:none;position:absolute;inset:0;z-index:-1;overflow:hidden;border-radius:inherit;isolation:isolate;pointer-events:none;background:rgba(255,246,230,.4)}html.nx[data-dh="8"] .dhv{display:block}' +
-    '.dhv::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.3) 0,rgba(255,255,255,.12) 34%,rgba(255,255,255,.08) 100%);' +
-    'box-shadow:inset 0 1.5px 0 rgba(255,255,255,.98),inset 0 -3px 0 rgba(214,228,220,.5),inset 0 -22px 24px -22px rgba(122,94,52,.2)}' +
-    'html.nx[data-dh="8"] .dhG.dhGv{position:absolute;margin:0}' +
+       23 décembre, 13 h 47, Laura-Rachel : « juste légèrement plus visible, on doit sentir l'effet vitre ». De bas en haut : le verre et ses reflets ; les lettres vues
+       au travers (.dhGv, copie du titre), adoucies et déviées, un peu plus denses qu'à l'air libre ; puis une lueur, l'arête et l'épaisseur du bord, au bas.
+       Le titre net s'arrête au contour de la dalle (verre()), qui porte son ombre sur lui. Le même verre partout, quels que soient le navigateur et le papier dessous */
+    'html.dh.nx.vr1[data-dh="8"] .hbk{isolation:isolate;-webkit-backdrop-filter:none;backdrop-filter:none;background:none;' +
+    'box-shadow:0 -5px 10px -6px rgba(70,50,24,.42),0 1px 0 rgba(96,72,38,.32),0 18px 30px -20px rgba(70,50,24,.55),0 9px 16px -9px rgba(70,50,24,.4)}' +
+    '.dhv{--rf:9px;display:none;position:absolute;inset:0;z-index:-1;overflow:hidden;border-radius:inherit;isolation:isolate;pointer-events:none;' +
+    'background:linear-gradient(112deg,rgba(255,255,255,0) calc(var(--rf)*13),rgba(255,255,255,.3) calc(var(--rf)*15),rgba(255,255,255,.1) calc(var(--rf)*28),rgba(255,255,255,0) calc(var(--rf)*29.5),rgba(255,255,255,0) calc(var(--rf)*31),rgba(255,255,255,.18) calc(var(--rf)*32.5),rgba(255,255,255,.06) calc(var(--rf)*36),rgba(255,255,255,0) calc(var(--rf)*37.5)),' +
+    'linear-gradient(180deg,rgba(255,255,255,.62) 0,rgba(255,252,246,.36) 14px,rgba(252,250,242,.3) 62%,rgba(255,255,255,.5) 100%)}html.nx[data-dh="8"] .dhv{display:block}' +
+    '.dhv::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(112deg,rgba(255,255,255,0) calc(var(--rf)*13),rgba(255,255,255,.2) calc(var(--rf)*15),rgba(255,255,255,.06) calc(var(--rf)*28),rgba(255,255,255,0) calc(var(--rf)*29.5)),linear-gradient(180deg,rgba(255,255,255,.42) 0,rgba(255,255,255,0) 8px);' +
+    'box-shadow:inset 0 1.5px 0 #fff,inset 1px 0 0 rgba(255,255,255,.65),inset -1px 0 0 rgba(255,255,255,.5),inset 0 -3px 0 rgba(192,212,200,.72),inset 0 -4.5px 0 rgba(255,255,255,.55),inset 0 -20px 22px -20px rgba(122,94,52,.26)}' +
+    'html.nx[data-dh="8"] .dhG.dhGv{position:absolute;margin:0;color:rgba(150,118,66,.4);text-shadow:0 0 var(--fl,1.5px) rgba(150,118,66,.85),0 1px 4px rgba(120,90,44,.3);transform:scale(1.006,1.035);transform-origin:50% 72%}' +
     '.dhy{display:none;position:relative;z-index:1;flex:0 0 auto;align-self:center;min-width:138px;padding:0 34px 0 4px;text-align:right;white-space:nowrap}' +
     'html.nx[data-dh="8"] .dhy{display:block}' +
     /* une époque à une seule œuvre : son année est déjà au bout de la plaque, il reste son nom */
@@ -307,7 +313,7 @@
     /* la rangée glisse sous le doigt et se coupe à sa propre boîte : douze points de plus en bas, repris par la marge, pour que l'ombre des œuvres y tienne entière */
     'html.dh.nx .hbk .hbw:not(.lg){box-sizing:border-box;height:66px;min-height:66px;padding-bottom:12px;margin-bottom:-12px}' +
     /* le cadre finit douze points sous la dalle : une ombre plus courte, qui s'éteint avant ce bord au lieu d'y être coupée */
-    'html.dh.nx.vr1[data-dh="8"] .hbk{box-shadow:0 1px 0 rgba(96,72,38,.32),0 6px 9px -7px rgba(70,50,24,.5)}' +
+    'html.dh.nx.vr1[data-dh="8"] .hbk{box-shadow:0 -5px 10px -6px rgba(70,50,24,.42),0 1px 0 rgba(96,72,38,.32),0 7px 10px -7px rgba(70,50,24,.55)}.dhv{--rf:4.2px}' +
     'html.nx[data-dh="8"] .dhb{padding:10px 12px 12px}' +
     'html.nx[data-dh="8"] .dhy{display:none}' +
     'html.nx[data-dh="9"] .dht{padding:10px 14px 7px}' +
@@ -469,7 +475,7 @@
     var a = BG.getBoundingClientRect(), b = K.getBoundingClientRect(), r = parseFloat(getComputedStyle(K).borderTopLeftRadius) || 0, n = function (v) { return v.toFixed(2); },
       x = b.left - a.left + .5, y = b.top - a.top + .7, w = b.width - 1, bas = a.height + 900;
     GV.style.fontSize = F.toFixed(1) + 'px'; GV.style.left = n(a.left - b.left) + 'px'; GV.style.top = n(a.top - b.top) + 'px'; GV.style.width = n(a.width) + 'px';
-    GV.style.filter = GV.style.webkitFilter = 'blur(' + n(Math.max(1.8, Math.min(3.5, F * .028))) + 'px)';
+    GV.style.setProperty('--fl', n(Math.max(1.4, Math.min(2.6, F * .0165))) + 'px');
     BG.style.clipPath = BG.style.webkitClipPath = 'path(evenodd,"M-900 -900H' + n(a.width + 900) + 'V' + n(bas) + 'H-900ZM' + n(x) + ' ' + n(bas) + 'V' + n(y + r) + 'A' + r + ' ' + r + ' 0 0 1 ' + n(x + r) + ' ' + n(y) +
       'H' + n(x + w - r) + 'A' + r + ' ' + r + ' 0 0 1 ' + n(x + w) + ' ' + n(y + r) + 'V' + n(bas) + 'Z")';
   }
@@ -480,17 +486,19 @@
     if (k === gk || !(av > 0)) return; gk = k;
     var cj = /[\u2e80-\u9fff\uf900-\ufaff]/.test(t); BG.classList.toggle('cj', cj); GV.classList.toggle('cj', cj); BG.style.clipPath = BG.style.webkitClipPath = 'none';
     BG.style.fontSize = '100px'; BG.style.marginTop = BG.style.marginBottom = '0px';
-    var w = BG.firstChild.getBoundingClientRect().width || 1, F = Math.max(30, Math.min(100 * av / w, innerHeight * .136, 210));
+    /* au téléphone, le titre s'arrête un peu avant les bords de la vitre */
+    var tel = innerWidth <= 760, w = BG.firstChild.getBoundingClientRect().width || 1, F = Math.max(30, Math.min(100 * (av - (tel ? 12 : 0)) / w, innerHeight * .136, 210));
     BG.style.fontSize = F.toFixed(1) + 'px';
     var c = geant.c || (geant.c = document.createElement('canvas').getContext('2d')); c.font = '400 ' + F.toFixed(1) + 'px ' + (cj ? CJK : CAS);
     var mt = c.measureText(t), cap = c.measureText('E').actualBoundingBoxAscent || F * .68, haut = Math.max(cap, mt.actualBoundingBoxAscent || 0),
       rg = BG.getBoundingClientRect(), yb = BG.lastChild.getBoundingClientRect().top;
-    var dip = Math.round(cap * .25), pied = dip;
-    /* les caractères chinois descendent sous la ligne de base : c'est le quart de leur hauteur vraie qui passe derrière le verre, comme pour les capitales */
-    if (cj) { var A = mt.actualBoundingBoxAscent || F * .84, D = mt.actualBoundingBoxDescent || F * .08; haut = A; dip = Math.round(.25 * (A + D) - D); pied = Math.round(.25 * (A + D)); }
+    var dip = Math.round(cap * VQ), pied = dip;
+    /* les caractères chinois descendent sous la ligne de base : c'est la même part de leur hauteur vraie qui passe derrière le verre, comme pour les capitales */
+    if (cj) { var A = mt.actualBoundingBoxAscent || F * .84, D = mt.actualBoundingBoxDescent || F * .08; haut = A; dip = Math.round(VQ * (A + D) - D); pied = Math.round(VQ * (A + D)); }
     BG.style.marginTop = (-((yb - haut) - rg.top)).toFixed(1) + 'px'; BG.style.marginBottom = (-((rg.bottom - yb) + dip)).toFixed(1) + 'px';
     /* dans la plaque, les onglets commencent sous les pieds des lettres */
-    K.style.paddingTop = Math.max(0, pied - 6) + 'px'; K.style.height = (112 + Math.max(0, pied - 6)) + 'px';
+    var air = tel ? 0 : 6;
+    K.style.paddingTop = (pied + air) + 'px'; K.style.height = (112 + pied + air) + 'px';
     verre(F);
   }
   /* 9 : le pas du fil, puis sa place à chaque image : l'œuvre où l'on est vient sous la loupe, qui la grossit */

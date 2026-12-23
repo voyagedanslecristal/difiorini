@@ -65,7 +65,7 @@
      C'est désormais la frise du site, à l'ordinateur comme au téléphone ; ?hb=1 montre l'habillage d'avant (le titre dans le ciel), ?hb=0 celui d'avant encore,
      ?hb=4 à 7 et 9 les essais écartés ; ?nt= essaie un autre titre */
   var HB = (location.search.match(/[?&]hb=([0-9])/) || [])[1] || '8'; if (HB === '0') HB = '';
-  var HBX = ((location.search.match(/[?&]nt=[^&]*/) || [''])[0] + (location.search.match(/[?&]vr=[12]/) || [''])[0]).replace(/\?/g, '&');
+  var HBX = ((location.search.match(/[?&]nt=[^&]*/) || [''])[0] + (location.search.match(/[?&]vr=[12]/) || [''])[0] + (location.search.match(/[?&]vt=2/) || [''])[0]).replace(/\?/g, '&');
   if (FR === '2') LIBRE = false;
   function course() { if (LIBRE) return 0; var fh = frameH(); return ready && Z ? Math.min(Math.max(0, H - fh), Math.round(fh * (FR === '2' ? 1 : 3.5))) : 0; }
   function y0() { return parseFloat(fr.style.top) || navH(); }
