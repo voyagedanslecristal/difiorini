@@ -26,6 +26,9 @@ html.nv-une nav.tb.tb.sc:not(.ov) .hd-2 a{display:flex;align-items:center;paddin
 html.nv-une{--lin:#F7F2E8;--sable:#E8DBC3;--creux:24px}
 html.nv-une #host .pv-ct>*:not(.hr){margin-top:0!important;margin-bottom:0!important}
 
+/* les deux essais Gemmes et Marchés entre le tableau et Opinion : retirés (Laura-Rachel, 23 décembre), le tableau les montre déjà à tour de rôle */
+html.nv-une #host .pv-ct>.pv-gr{display:none!important}
+
 /* la une : le tableau, le titre, une phrase */
 #host .hr-f .hr-b{bottom:76px!important}
 #host .hr-f .hr-h{font-size:clamp(36px,10.4vw,46px)!important;line-height:1.04!important}
