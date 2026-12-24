@@ -8,12 +8,12 @@
      r : hauteur/largeur de l'image ; f : cadre de la figure détourée ; x et y : où tombent son milieu et son sommet, en part de la largeur du titre ;
      g : l'ouverture des filets ; p : petit écran [point de l'image x, y, place x, y dans la fenêtre, grossissement] */
   var O = [
-    { k: 'rubens', e: 'public-luxury', r: 1526 / 2800, f: [.74209, .18304, .18735, .2394], x: .904, y: .150, g: [.785, .935], p: [.63, .38, .52, .42, 1.05], c: ['Pierre Paul Rubens, Le Couronnement de Marie de Médicis à Saint-Denis, 1622-1625 · Musée du Louvre, Paris', 'Peter Paul Rubens, The Coronation of Marie de’ Medici at Saint-Denis, 1622–1625 · Musée du Louvre, Paris', 'Pieter Paul Rubens, L’incoronazione di Maria de’ Medici a Saint-Denis, 1622-1625 · Museo del Louvre, Parigi', '彼得·保罗·鲁本斯，《玛丽·德·美第奇在圣但尼加冕》，1622–1625年 · 卢浮宫博物馆，巴黎'] },
-    { k: 'lavoisier', e: 'lab-grown', r: 1880 / 2800, f: [0.38464, 0.15532, 0.1525, 0.21702], x: .56, y: 0.125, g: [0.385, 0.538], m: 2258 / 1700, p: [.52, .33, .5, .33, 1], c: ['Jacques Louis David, Antoine Laurent Lavoisier et son épouse, 1788 · The Metropolitan Museum of Art, New York', 'Jacques Louis David, Antoine Laurent Lavoisier and His Wife, 1788 · The Metropolitan Museum of Art, New York', 'Jacques-Louis David, Antoine-Laurent Lavoisier e sua moglie, 1788 · The Metropolitan Museum of Art, New York', '雅克-路易·大卫，《拉瓦锡夫妇像》，1788年 · 大都会艺术博物馆，纽约'] },
-    { k: 'vermeer', e: 'trust', r: 1880 / 2800, f: [0.69071, 0.15213, 0.17214, 0.22021], x: 0.84, y: 0.125, g: [0.69, 0.865], m: 1922 / 1700, p: [.70, .33, .62, .33, 1], c: ['Johannes Vermeer, La Femme à la balance, vers 1664 · National Gallery of Art, Washington', 'Johannes Vermeer, Woman Holding a Balance, c. 1664 · National Gallery of Art, Washington', 'Johannes Vermeer, Donna con bilancia, 1664 circa · National Gallery of Art, Washington', '约翰内斯·维米尔，《持天平的女子》，约1664年 · 美国国家美术馆，华盛顿'] },
-    { k: 'pearce', e: 'hand', r: 1880 / 2800, f: [0.375, 0.15266, 0.21286, 0.21968], x: 0.477, y: 0.125, g: [0.375, 0.59], m: 2213 / 1700, p: [.45, .33, .5, .33, 1], c: ['Charles Sprague Pearce, Le Joaillier arabe, vers 1882 · The Metropolitan Museum of Art, New York', 'Charles Sprague Pearce, The Arab Jeweler, c. 1882 · The Metropolitan Museum of Art, New York', 'Charles Sprague Pearce, Il gioielliere arabo, 1882 circa · The Metropolitan Museum of Art, New York', '查尔斯·斯普拉格·皮尔斯，《阿拉伯珠宝匠》，约1882年 · 大都会艺术博物馆，纽约'] },
+    { k: 'rubens', s: 'heritage', q: 0.24, e: 'public-luxury', r: 1526 / 2800, f: [.74209, .18304, .18735, .2394], x: .904, y: .150, g: [.785, .935], p: [.63, .38, .52, .42, 1.05], c: ['Pierre Paul Rubens, Le Couronnement de Marie de Médicis à Saint-Denis, 1622-1625 · Musée du Louvre, Paris', 'Peter Paul Rubens, The Coronation of Marie de’ Medici at Saint-Denis, 1622–1625 · Musée du Louvre, Paris', 'Pieter Paul Rubens, L’incoronazione di Maria de’ Medici a Saint-Denis, 1622-1625 · Museo del Louvre, Parigi', '彼得·保罗·鲁本斯，《玛丽·德·美第奇在圣但尼加冕》，1622–1625年 · 卢浮宫博物馆，巴黎'] },
+    { k: 'lavoisier', s: 'diamonds', q: 0.31, e: 'lab-grown', r: 1880 / 2800, f: [0.38464, 0.15532, 0.1525, 0.21702], x: .56, y: 0.125, g: [0.385, 0.538], m: 2258 / 1700, p: [.52, .33, .5, .33, 1], c: ['Jacques Louis David, Antoine Laurent Lavoisier et son épouse, 1788 · The Metropolitan Museum of Art, New York', 'Jacques Louis David, Antoine Laurent Lavoisier and His Wife, 1788 · The Metropolitan Museum of Art, New York', 'Jacques-Louis David, Antoine-Laurent Lavoisier e sua moglie, 1788 · The Metropolitan Museum of Art, New York', '雅克-路易·大卫，《拉瓦锡夫妇像》，1788年 · 大都会艺术博物馆，纽约'] },
+    { k: 'vermeer', s: 'markets', q: 0.285, e: 'trust', r: 1880 / 2800, f: [0.69071, 0.15213, 0.17214, 0.22021], x: 0.84, y: 0.125, g: [0.69, 0.865], m: 1922 / 1700, p: [.70, .33, .62, .33, 1], c: ['Johannes Vermeer, La Femme à la balance, vers 1664 · National Gallery of Art, Washington', 'Johannes Vermeer, Woman Holding a Balance, c. 1664 · National Gallery of Art, Washington', 'Johannes Vermeer, Donna con bilancia, 1664 circa · National Gallery of Art, Washington', '约翰内斯·维米尔，《持天平的女子》，约1664年 · 美国国家美术馆，华盛顿'] },
+    { k: 'pearce', s: 'maisons', q: 0.285, e: 'hand', r: 1880 / 2800, f: [0.375, 0.15266, 0.21286, 0.21968], x: 0.477, y: 0.125, g: [0.375, 0.59], m: 2213 / 1700, p: [.45, .33, .5, .33, 1], c: ['Charles Sprague Pearce, Le Joaillier arabe, vers 1882 · The Metropolitan Museum of Art, New York', 'Charles Sprague Pearce, The Arab Jeweler, c. 1882 · The Metropolitan Museum of Art, New York', 'Charles Sprague Pearce, Il gioielliere arabo, 1882 circa · The Metropolitan Museum of Art, New York', '查尔斯·斯普拉格·皮尔斯，《阿拉伯珠宝匠》，约1882年 · 大都会艺术博物馆，纽约'] },
     /* au téléphone, la Médée de Sandys, en hauteur : la main sur ses colliers de corail ; sur grand écran elle serait coupée au visage */
-    { k: 'cosimo', e: 'virtues', r: 1873 / 2800, f: [.32026, .10909, .46502, .40045], x: .567, y: .103, g: [.33, .785], km: 'medee', m: 2283 / 1700, p: [.47, .33, .66, .33, 1], c: ['Piero di Cosimo, Portrait de femme, dit de Simonetta Vespucci, vers 1490 · Musée Condé, Chantilly', 'Piero di Cosimo, Portrait of a Woman, said to be Simonetta Vespucci, c. 1490 · Musée Condé, Chantilly', 'Piero di Cosimo, Ritratto di donna, detto di Simonetta Vespucci, 1490 circa · Musée Condé, Chantilly', '皮耶罗·迪·科西莫，《女子肖像》（传为西莫内塔·韦斯普奇），约1490年 · 孔代博物馆，尚蒂伊'],
+    { k: 'cosimo', s: 'clients', q: 0.275, e: 'virtues', r: 1873 / 2800, f: [.32026, .10909, .46502, .40045], x: .567, y: .103, g: [.33, .785], km: 'medee', m: 2283 / 1700, p: [.47, .33, .66, .33, 1], c: ['Piero di Cosimo, Portrait de femme, dit de Simonetta Vespucci, vers 1490 · Musée Condé, Chantilly', 'Piero di Cosimo, Portrait of a Woman, said to be Simonetta Vespucci, c. 1490 · Musée Condé, Chantilly', 'Piero di Cosimo, Ritratto di donna, detto di Simonetta Vespucci, 1490 circa · Musée Condé, Chantilly', '皮耶罗·迪·科西莫，《女子肖像》（传为西莫内塔·韦斯普奇），约1490年 · 孔代博物馆，尚蒂伊'],
       cm: ['Frederick Sandys, Médée, 1866-1868 · Birmingham Museum and Art Gallery', 'Frederick Sandys, Medea, 1866–1868 · Birmingham Museum and Art Gallery', 'Frederick Sandys, Medea, 1866-1868 · Birmingham Museum and Art Gallery', '弗雷德里克·桑迪斯，《美狄亚》，1866–1868年 · 伯明翰博物馆与美术馆'] }
   ], PAS = 6500, FONDU = 1900;
   var mq = window.matchMedia('(min-width:1100px),(min-width:1020px) and (orientation:landscape)'), calme = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -29,7 +29,7 @@
     '.hr-sl{position:absolute;inset:0;overflow:hidden}.hr-sl img{position:absolute;display:block;max-width:none;object-fit:fill}',
     '.hr-sl::after{content:"";position:absolute;z-index:1;inset:0 0 auto;height:300px;background:' + V1 + '}.hr-f::before{display:none}',
     '.une-in{animation:une-in ' + FONDU + 'ms ease both}.une-out{animation:une-in ' + FONDU + 'ms ease reverse both}@keyframes une-in{from{opacity:0}}',
-    '.hr-n{position:absolute;z-index:3;left:var(--hrx,36px);bottom:6px;display:flex;gap:8px}',
+    '.hr-dp{position:absolute;inset:0;overflow:hidden;isolation:isolate}.hr-gm,.hr-fg{display:none;position:absolute}.hr-n{position:absolute;z-index:3;left:var(--hrx,36px);bottom:6px;display:flex;gap:8px}',
     '.hr-n button{display:block;width:34px;height:26px;padding:0;border:0;background:none;cursor:pointer;position:relative}',
     '.hr-n button::after{content:"";position:absolute;left:0;right:0;top:12px;height:1px;background:rgba(255,255,255,.5);transition:background .5s}.hr-n button[aria-current=true]::after{height:2px;background:#fff}',
     '.hr-n button:focus-visible{outline:1px solid #fff;outline-offset:1px}.hr-f .hr-c{max-width:calc(100% - 2*var(--hrx,36px) - 200px)}',
@@ -50,12 +50,24 @@
     var h1 = W * (!mq.matches && o.m || o.r), ax, ay, tx, ty, s = 1;
     if (grand) { ax = o.f[0] + o.f[2] / 2; ay = o.f[1]; tx = Math.max((W - hw) / 2 + o.x * hw, W - (1 - ax) * W * 1.3); ty = o.y * hw; } else { ax = o.p[0]; ay = o.p[1]; tx = o.p[2] * W; ty = o.p[3] * H; s = o.p[4]; }
     s = Math.max(s, H / h1, tx / (ax * W), (W - tx) / ((1 - ax) * W), ty / (ay * h1), (H - ty) / ((1 - ay) * h1));
+    /* la rubrique passe derrière la figure : le tableau se cale pour que son nom tombe toujours sous « Extrait de l'Encyclopédie » */
+    if (!grand && root.classList.contains('et6')) { var yc = Math.max(212, H * .29); s = Math.max(s, yc / (o.q * h1)); return { x: tx - ax * W * s, y: Math.max(H - h1 * s, yc - o.q * h1 * s), w: W * s, h: h1 * s }; }
     return { x: tx - ax * W * s, y: ty - ay * h1 * s, w: W * s, h: h1 * s };
+  }
+  /* téléphone : le nom de la rubrique, en grand, passe derrière la figure du tableau. s : la rubrique ; q : sa hauteur dans l'image ; une-<clé>-devant-m.webp : ce qui passe devant */
+  var toile = document.createElement('canvas').getContext('2d');
+  function corps(t, L) { toile.font = '400 100px "Libre Caslon Display","Noto Serif SC",serif'; return Math.min(104, L / toile.measureText(t).width * 100); }
+  function nommer(im, g, W, z) {
+    var d = im.parentNode, o = O[+im.dataset.i], mo = d.querySelector('.hr-gm'), fg = d.querySelector('.hr-fg'), a = nav.querySelector('.hd-2 a[data-sec="' + o.s + '"]'), t = a ? a.textContent.toUpperCase() : ''; if (!mo) return;
+    if (mo.textContent !== t) mo.textContent = t; var f = corps(t, W - 40);
+    mo.style.cssText = 'font-size:' + f / z + 'px;top:' + (g.y + o.q * g.h) / z + 'px';
+    var u = 'url(une-' + (o.km || o.k) + '-devant-m.webp?v=1) 0 0/100% 100% no-repeat';
+    fg.style.cssText = im.style.cssText + ';background:url(' + im.src + ') 0 0/100% 100% no-repeat;-webkit-mask:' + u + ';mask:' + u;
   }
   function ranger() {
     var h = host.querySelector('.hr-f'); if (!h || !h.offsetParent) { root.classList.remove('une-n'); return; }
     var r = h.getBoundingClientRect(), z = h.offsetWidth ? r.width / h.offsetWidth : 1, W = r.width, H = r.height, hw = parseFloat(nav.style.getPropertyValue('--hw')) || Math.min(W - 64, 1284), grand = mq.matches;
-    [].forEach.call(h.querySelectorAll('.hr-sl img'), function (im) { var g = poser(O[+im.dataset.i], W, H, hw, grand); im.style.cssText = 'left:' + g.x / z + 'px;top:' + g.y / z + 'px;width:' + g.w / z + 'px;height:' + g.h / z + 'px' + (grand ? '' : ';clip-path:inset(0 ' + Math.max(0, (g.x + g.w - W) / z) + 'px 0 ' + Math.max(0, -g.x / z) + 'px);translate:' + (im._dx || 0) + 'px'); });
+    [].forEach.call(h.querySelectorAll('.hr-sl img'), function (im) { var g = poser(O[+im.dataset.i], W, H, hw, grand); im.style.cssText = 'left:' + g.x / z + 'px;top:' + g.y / z + 'px;width:' + g.w / z + 'px;height:' + g.h / z + 'px'; if (!grand) nommer(im, g, W, z); });
     root.classList.toggle('une-n', grand); if (!grand) { root.classList.remove('une-fl'); return; }
     var fr = fig.getBoundingClientRect(), b2 = nav.querySelector('.hd-2'), r2 = b2 && nav.classList.contains('ov') ? b2.getBoundingClientRect() : null, hx0 = (W - hw) / 2;
     if (r2 && r2.height) {
@@ -82,12 +94,13 @@
     }
   }
   function bientot() { if (!cadre) cadre = requestAnimationFrame(function () { cadre = 0; monter(); ranger(); }); }
-  function legende(h, i) { h.dataset.t = O[i].k; h.querySelector('.hr-c').textContent = credit(O[i]); [].forEach.call(h.querySelectorAll('.hr-n button'), function (b, k) { b.setAttribute('aria-current', k === i ? 'true' : 'false'); }); }
+  function legende(h, i) { var ru = nav.querySelector('.hd-2 a[data-sec="' + O[i].s + '"]'); if (ru && !mq.matches) { h.dataset.r = ru.textContent; h.style.setProperty('--kfs', corps(ru.textContent.toUpperCase(), h.offsetWidth - 40) + 'px'); } h.querySelector('.hr-c').textContent = credit(O[i]); [].forEach.call(h.querySelectorAll('.hr-n button'), function (b, k) { b.setAttribute('aria-current', k === i ? 'true' : 'false'); }); }
   function image(i, cls) { var im = new Image(); im.alt = credit(O[i]); im.decoding = 'async'; im.dataset.i = i; im.className = cls || ''; im.src = fichier(O[i]); return im; }
+  function diapo(i) { var d = el('div', 'hr-dp'); d.appendChild(el('span', 'hr-gm')); d.appendChild(el('i', 'hr-fg')); d.appendChild(image(i)); d.setAttribute('data-i', i); return d; }
   function figure(i, cls) { var e = el('i', cls); e.dataset.i = i; return e; }
   function monter() {
     var h = host.querySelector('.hr-f'), sl = h && h.querySelector('.hr-sl'); if (!sl || sl.firstChild) return;
-    sl.appendChild(image(cur)); fig.textContent = ''; fig.appendChild(figure(cur));
+    sl.appendChild(mq.matches ? image(cur) : diapo(cur)); fig.textContent = ''; fig.appendChild(figure(cur));
     var n = el('div', 'hr-n'); O.forEach(function (o, i) { var b = el('button'); b.type = 'button'; b.setAttribute('aria-label', credit(o)); b.addEventListener('click', function (e) { e.stopPropagation(); if (mq.matches) tenu = true; else repos = REPOS; aller(i); }); n.appendChild(b); }); h.appendChild(n);
     legende(h, cur); prevoir(); court(h); doigt(h);
   }
@@ -111,11 +124,11 @@
     });
   }
   function anime(e, k, ms, courbe) { return new Promise(function (ok) { if (!e || !e.animate) return ok(); var a = e.animate(k, { duration: ms, easing: courbe, fill: 'both' }); setTimeout(function () { a.cancel(); ok(); }, ms); }); }
-  function decale(im, x) { im._dx = x; im.style.translate = x + 'px'; }
+  function decale(im, x) { im.style.translate = x + 'px'; }
   var DOUX = 'cubic-bezier(.45,.05,.2,1)', VIF = 'cubic-bezier(.2,.7,.2,1)';
   /* mène le tableau im à sa place, depuis la position du doigt x, et change le titre pendant qu'il est effacé */
   function passer(h, i, im, sens, x, ms, seul) {
-    var sl = h.querySelector('.hr-sl'), W = h.offsetWidth, vieux = [].filter.call(sl.querySelectorAll('img'), function (o) { return o !== im; }), tx = h.querySelector('.hr-t'), ct = h.querySelector('.hr-c'), c = ms > 600 ? DOUX : VIF, o0 = Math.max(0, 1 - Math.abs(x) / W * 1.8);
+    var sl = h.querySelector('.hr-sl'), W = h.offsetWidth, vieux = [].filter.call(sl.children, function (o) { return o !== im; }), tx = h.querySelector('.hr-t'), ct = h.querySelector('.hr-c'), c = ms > 600 ? DOUX : VIF, o0 = Math.max(0, 1 - Math.abs(x) / W * 1.8);
     var doux = calme && ms > 600;   /* « Réduire les animations » sur le téléphone : la une avance quand même, en fondu ; sous le doigt, elle glisse */
     passe = true; cur = i; clearTimeout(minuteur);
     if (doux) sens = 0; else vieux.forEach(function (o) { decale(o, -sens * W); anime(o, [{ translate: x + 'px' }, { translate: -sens * W + 'px' }], ms, c); });
@@ -129,13 +142,13 @@
   }
   function glisser(i, seul) {
     var h = host.querySelector('.hr-f'), sl = h && h.querySelector('.hr-sl'); if (!sl || passe || main) return; clearTimeout(minuteur); if (i === cur) { prevoir(); return; }
-    var j = ++jeton, im = image(i), n = O.length, sens = (i - cur + n) % n <= n / 2 ? 1 : -1;
-    prete(im).then(function () { if (j !== jeton || main || passe || !sl.isConnected) { if (!main && !passe) prevoir(); return; } im._dx = sens * h.offsetWidth; sl.appendChild(im); ranger(); passer(h, i, im, sens, 0, 950, seul); }, function () { if (j === jeton) prevoir(); });
+    var j = ++jeton, im = diapo(i), n = O.length, sens = (i - cur + n) % n <= n / 2 ? 1 : -1;
+    prete(im.querySelector('img')).then(function () { if (j !== jeton || main || passe || !sl.isConnected) { if (!main && !passe) prevoir(); return; } decale(im, sens * h.offsetWidth); sl.appendChild(im); ranger(); passer(h, i, im, sens, 0, 950, seul); }, function () { if (j === jeton) prevoir(); });
   }
   function doigt(h) {
     if (h._doigt) return; h._doigt = true; var x0, y0, t0, dx = 0, axe = 0, vo = null, bouge = 0, sl = h.querySelector('.hr-sl'), tx = h.querySelector('.hr-t'), ct = h.querySelector('.hr-c');
-    function voisin(s) { if (vo && vo.s === s) return; if (vo) vo.im.remove(); var i = (cur + s + O.length) % O.length, im = image(i); im._dx = s * h.offsetWidth + dx; vo = { s: s, i: i, im: im }; sl.appendChild(im); ranger(); }
-    function suivre() { var W = h.offsetWidth; [].forEach.call(sl.querySelectorAll('img'), function (o) { decale(o, vo && o === vo.im ? vo.s * W + dx : dx); }); tx.style.opacity = ct.style.opacity = Math.max(0, 1 - Math.abs(dx) / W * 1.8); tx.style.translate = dx * .6 + 'px'; }
+    function voisin(s) { if (vo && vo.s === s) return; if (vo) vo.im.remove(); var i = (cur + s + O.length) % O.length, im = diapo(i); decale(im, s * h.offsetWidth + dx); vo = { s: s, i: i, im: im }; sl.appendChild(im); ranger(); }
+    function suivre() { var W = h.offsetWidth; [].forEach.call(sl.children, function (o) { decale(o, vo && o === vo.im ? vo.s * W + dx : dx); }); tx.style.opacity = ct.style.opacity = Math.max(0, 1 - Math.abs(dx) / W * 1.8); tx.style.translate = dx * .6 + 'px'; }
     h.addEventListener('touchstart', function (e) { bouge = 0; if (mq.matches || passe || main || e.touches.length > 1) return; var t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; t0 = Date.now(); dx = axe = 0; vo = null; main = true; }, { passive: true });
     h.addEventListener('touchmove', function (e) {
       if (!main) return; var t = e.touches[0], ax = t.clientX - x0, ay = t.clientY - y0;
@@ -146,7 +159,7 @@
       if (!main) return; main = false; var v = vo, W = h.offsetWidth, part = v && !annule && (Math.abs(dx) > W * .22 || Math.abs(dx) > 24 && Math.abs(dx) / (Date.now() - t0) > .3); vo = null;
       if (axe !== 1 || !v) { prevoir(); return; } repos = REPOS; ct.style.opacity = '';
       if (part) { jeton++; passer(h, v.i, v.im, v.s, dx, 420, false); return; }
-      passe = true; var x = dx, vx = sl.querySelector('img'), o0 = tx.style.opacity; tx.style.opacity = tx.style.translate = ''; decale(vx, 0); decale(v.im, v.s * W);
+      passe = true; var x = dx, vx = sl.firstChild, o0 = tx.style.opacity; tx.style.opacity = tx.style.translate = ''; decale(vx, 0); decale(v.im, v.s * W);
       anime(tx, [{ opacity: o0, translate: x * .6 + 'px' }, { opacity: 1, translate: '0px' }], 260, VIF); anime(vx, [{ translate: x + 'px' }, { translate: '0px' }], 260, VIF);
       anime(v.im, [{ translate: v.s * W + x + 'px' }, { translate: v.s * W + 'px' }], 260, VIF).then(function () { v.im.remove(); passe = false; prevoir(); });
     }
