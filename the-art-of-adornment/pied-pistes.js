@@ -1,4 +1,4 @@
-/* Pistes pour le pied de page (24 décembre 2026), derrière ?pf=1 à 6 ; rien sans le paramètre. */
+/* Pistes pour le pied de page (24 décembre 2026), derrière ?pf=1 à 9 ; rien sans le paramètre. */
 (function () {
   var MOTS = {
     fr: { s: ['Encyclopédie', 'Lexique des pierres'], n: 'Le ciel de Paris en ce moment\u00a0: {d}, {h}. Regard vers le sud.', j: 'Le ciel de Paris en ce moment\u00a0: {d}, {h}. Regard vers le sud\u00a0; le jour cache les étoiles, les voici à leur place.', so: 'Soleil', ne: ['Galaxie d’Andromède', 'Nébuleuse d’Orion'],
@@ -56,7 +56,7 @@
     [22.9608, -29.62, .92, .95, 1], [20.6905, 45.28, .93, .96, 1], [10.1395, 11.97, .82, .89, 1], [7.5767, 31.89, .93, .96, 1]];
   var PLT = [[1, .9, .8], [1, .98, .9], [1, .62, .42], [1, .93, .8], [1, .9, .68]], GAL = [[-.0548755604, -.8734370902, -.4838350155], [.4941094279, -.44482963, .7469822445], [-.867666149, -.1980763734, .4559837762]];
 
-  var v = (location.search.match(/[?&]pf=([1-6])/) || [])[1]; if (!v) return;
+  var v = (location.search.match(/[?&]pf=([1-9])/) || [])[1]; if (!v) return;
   var RAD = Math.PI / 180, PAPIER = '../bibliotheque/img/ph_ivo.webp', C, A, Z, W, H, tel, L, M, GA2, S = [], FG = [], BO = [];
   function q(s, r) { return (r || document).querySelector(s); }
   function $(s, r) { return [].slice.call((r || document).querySelectorAll(s)); }
@@ -274,10 +274,28 @@
   DES[5] = function (g) { if (tel) { carte(g, { cx: W * .5, cy: W * .10, R: W * .62, k: .6 }); carte(g, { cx: W * .5, cy: H - W * .10, R: W * .62, k: .6, sous: 1, g: 8 }); return; } var R = Math.min(H * .47, W * .285), d = Math.max(0, R * .06); carte(g, { cx: -d + 10, cy: H * .5, R: R, k: .9 }); carte(g, { cx: W + d - 10, cy: H * .5, R: R, k: .9, sous: 1, g: 8 }); };
   DES[6] = function (g) { var R = tel ? W * 1.02 : W * .60, b = tel ? 372 : Math.min(H * .47, W * .30); carte(g, { cx: W / 2, cy: b - R, R: R, k: tel ? .62 : 1.08, rs: tel ? 14 : 25 }); };
 
+  /* ───────── 7 : la sphère armillaire, réglée sur le ciel de Paris ; le titre passe au travers ───────── */
+  HTML[7] = function (o) { return '<div class="pz-ciel"></div><div class="pz-t">' + o.s + o.m + '</div><div class="pz-av"></div><div class="pz-sol">' + o.d + o.i + o.b + '<div class="pz-bas">' + o.p + o.l + '</div><div class="pz-fin">' + o.cr + o.f + '</div></div>'; };
+  function eclip(e) { var c = Math.cos(23.439 * RAD), s = Math.sin(23.439 * RAD); return Math.atan2(e[1] * c + e[2] * s, e[0]) / RAD; }
+  HTML[8] = function (o) { return '<div class="pz-ciel"></div><div class="pz-g"><div class="pz-t">' + o.s + o.m + o.d + '</div>' + o.b + '<div class="pz-bas">' + o.p + o.l + '</div>' + o.cr + o.f + '</div><div class="pz-av"></div>'; };
+  DES[7] = DES[8] = function (g) {
+    var R = +Z.dataset.r, y = +Z.dataset.y, dp = Math.min(3, devicePixelRatio || 1), U = new URLSearchParams(location.search);
+    var zod = FG.slice(0, 12).map(function (f) { var X = 0, Y = 0, z = 0; f.p.forEach(function (l) { l.forEach(function (s) { X += s.e[0]; Y += s.e[1]; z += s.e[2]; }); }); return { n: f.n, l: eclip([X, Y, z]) }; });
+    var car = { fr: ['SUD', 'EST', 'NORD', 'OUEST'], en: ['SOUTH', 'EAST', 'NORTH', 'WEST'], it: ['SUD', 'EST', 'NORD', 'OVEST'], zh: ['南', '东', '北', '西'] }[L];
+    var app = PiedSphere.creer({ w: W, h: H, dpr: dp, R: R, cx: +Z.dataset.x || W / 2, cy: y, hor: hor, zod: zod, car: car, lacet: U.get('la') ? +U.get('la') : null, tang: U.get('ta') ? +U.get('ta') : null, roul: +U.get('ro') || 0, fig: U.get('fi') === '0' ? null : FG.map(function (f) { return f.p; }), st: S.filter(function (s) { return s.m < 3.6; }), sol: equ(BO[0].h), lun: equ(BO[1].h) });
+    var av = q('.pz-av', Z); av.innerHTML = ''; var ga = toile(av, W, H), tout = document.createElement('canvas'); tout.width = W * dp; tout.height = H * dp; var t = tout.getContext('2d');
+    /* l'ombre portée sur le papier, puis l'arrière, puis (devant le titre) l'avant */
+    Z.sph = function (h, l) {
+      app.tourner(h, l); g.clearRect(0, 0, W, H); ga.clearRect(0, 0, W, H); t.globalCompositeOperation = 'copy'; t.drawImage(app.rendre(), 0, 0); t.globalCompositeOperation = 'source-in'; t.fillStyle = '#4a3414'; t.fillRect(0, 0, W * dp, H * dp);
+      [[34, 46, 26, .30], [14, 20, 9, .22]].forEach(function (q0) { g.save(); g.globalAlpha = q0[3]; g.filter = 'blur(' + q0[2] * (R / 400) * dp + 'px)'; g.drawImage(tout, q0[0] * R / 400, q0[1] * R / 400, W, H); g.restore(); });
+      g.drawImage(app.rendre('arriere'), 0, 0, W, H); ga.drawImage(app.rendre('avant'), 0, 0, W, H);
+    }; Z.sph(0, 0);
+  };
+
   function pose() {
     var P = q('.pp'); Z.style.height = ''; W = Z.clientWidth; tel = W <= 760; var min = innerHeight - 50; Z.style.setProperty('--h', min + 'px');
     if (v === '3') { var R = tel ? W * .5 - 24 : Math.min(W * .40, min * .625), y = R + (tel ? 60 : 52); Z.dataset.r = R; Z.dataset.y = y; Z.style.setProperty('--r', R + 'px'); Z.style.setProperty('--y', y + 'px'); }
-    if (v === '4') { var R4 = tel ? W * .5 - 34 : Math.min(W * .36, min * .365), y4 = R4 + (tel ? 54 : 70); Z.dataset.r = R4; Z.dataset.y = y4; Z.style.setProperty('--r', R4 + 'px'); Z.style.setProperty('--y', y4 + 'px'); }
+    if (v === '4' || +v > 6) { var R4 = tel ? W * .5 - 34 : Math.min(W * .36, min * (v === '4' ? .365 : .372)), y4 = R4 + (tel ? 54 : 70); if (v === '7') { R4 = tel ? W * .385 : Math.min(W * .29, min * .345); y4 = tel ? R4 + 92 : R4 * 1.13 + 10; Z.dataset.x = tel ? W * .53 : W / 2 + R4 * .17; } if (v === '8') { R4 = tel ? W * .62 : Math.min(W * .34, min * .56); y4 = tel ? W * .30 : min * .49; Z.dataset.x = tel ? W * .5 : W - R4 * .40; } Z.dataset.r = R4; Z.dataset.y = y4; Z.style.setProperty('--r', R4 + 'px'); Z.style.setProperty('--y', y4 + 'px'); }
     H = Z.clientHeight;
     if (v === '3') { var tt = q('.pz-t.c', Z).getBoundingClientRect(), bb = Z.getBoundingClientRect(); q('.pz-t.c', Z).style.clipPath = 'circle(' + Z.dataset.r + 'px at ' + (W / 2 - tt.left + bb.left) + 'px ' + (Z.dataset.y - (tt.top - bb.top)) + 'px)'; }
     var c = q('.pz-ciel', Z); c.innerHTML = ''; var g = toile(c, W, H);
@@ -287,5 +305,5 @@
   function pret() {
     L = document.documentElement.lang.slice(0, 2); M = MOTS[L] || MOTS.fr; var P = q('.pp'); Z = document.createElement('footer'); Z.className = 'pz pz' + v; Z.lang = document.documentElement.lang; Z.innerHTML = HTML[v](parties()); P.parentNode.insertBefore(Z, P.nextSibling); P.style.setProperty('display', 'none', 'important'); calcul(); pose();
   }
-  var at = setInterval(function () { if (!q('.pp .pp-in a')) return; clearInterval(at); Promise.all([js('atlas/globe-etoiles.js'), js('atlas/globe-astro.js'), document.fonts.load('italic 15px "EB Garamond"'), document.fonts.load('italic 500 15px "EB Garamond"'), document.fonts.load('500 9px Outfit'), document.fonts.load('400 19px "Libre Caslon Text"'), document.fonts.ready]).then(function () { C = window.CIEL; A = window.Astronomy; pret(); }); }, 60);
+  var at = setInterval(function () { if (!q('.pp .pp-in a')) return; clearInterval(at); Promise.all([js('atlas/globe-etoiles.js'), js('atlas/globe-astro.js'), +v > 6 ? js('pied-sphere.js') : 0, document.fonts.load('italic 15px "EB Garamond"'), document.fonts.load('italic 500 15px "EB Garamond"'), document.fonts.load('500 9px Outfit'), document.fonts.load('400 19px "Libre Caslon Text"'), document.fonts.ready]).then(function () { C = window.CIEL; A = window.Astronomy; pret(); }); }, 60);
 })();
