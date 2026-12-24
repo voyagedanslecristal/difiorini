@@ -10,8 +10,8 @@
   var OR = ['heritage', 'diamonds', 'markets', 'maisons', 'clients'];
   var UI = { fr: ['Menu', 'Fermer le menu', 'Rechercher', 'Langue'], en: ['Menu', 'Close the menu', 'Search', 'Language'], it: ['Menu', 'Chiudi il menu', 'Cerca', 'Lingua'], zh: ['菜单', '关闭菜单', '搜索', '语言'] };
   var LG = [['en', 'EN'], ['fr', 'FR'], ['it', 'IT'], ['zh', '中文']];
-  /* propositions du 24 décembre, sans effet sans ?mt=1 à 5 : autre dessin, autre fond, le ciel n'est pas appelé */
-  var V = (/[?&]mt=([1-5])(&|$)/.exec(location.search) || [])[1], FD = { 1: 'iris', 2: 'soleil', 3: 'velours', 4: 'nacre', 5: 'moghol' };
+  /* propositions du 24 décembre, sans effet sans ?mt=1 à 8 : autre dessin, autre fond, le ciel n'est pas appelé */
+  var V = (/[?&]mt=([1-8])(&|$)/.exec(location.search) || [])[1], FD = { 1: 'iris', 2: 'soleil', 3: 'velours', 4: 'nacre', 5: 'moghol', 6: 'marbre', 7: 'satin', 8: 'madame-x' };
   var f = null, ouvert = false;
   function $(q, r) { return [].slice.call((r || f).querySelectorAll(q)); }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }

@@ -106,3 +106,32 @@ html.mtl-act nav.tb .hd-b:focus,html.mtl-act nav.tb .hd-b:focus-visible{outline:
 .mtl-moghol .mtl-n em{font-size:min(3.45vw,15px);margin-top:1px}
 .mtl-moghol .mtl-b{padding:2vh 0 0}.mtl-moghol .mtl-b::before{display:none}
 .mtl-moghol .mtl-e{gap:22px}.mtl-moghol .mtl-e a{padding:3px 0!important;font-size:17px}.mtl-moghol .mtl-p a,.mtl-moghol .mtl-g button{padding:6px 0!important}
+
+/* deuxième série, ?mt=6 à 9 : une seule image calme, la liste rangée sur le côté */
+:is(.mtl-marbre,.mtl-satin,.mtl-madame-x,.mtl-mer) .mtl-n{text-align:left}
+:is(.mtl-marbre,.mtl-satin,.mtl-madame-x,.mtl-mer) .mtl-r{align-items:flex-start!important}
+:is(.mtl-marbre,.mtl-satin,.mtl-madame-x,.mtl-mer) .mtl-b{align-items:flex-start!important}
+:is(.mtl-marbre,.mtl-satin,.mtl-madame-x,.mtl-mer) .mtl-b::before{display:none}
+:is(.mtl-marbre,.mtl-satin,.mtl-madame-x,.mtl-mer) .mtl-b a,:is(.mtl-marbre,.mtl-satin,.mtl-madame-x,.mtl-mer) .mtl-g button{padding:6px 0!important}
+/* 6 : le marbre (Canova) */
+.mtl.mtl-marbre{--ink:#fbf8f2;--n:min(7.7vw,4vh);--fd:#6b6a69}
+.mtl-marbre .mtl-fd{background:linear-gradient(90deg,rgba(38,37,38,.42),rgba(38,37,38,.12) 62%,transparent),url(menu-tel/marbre.webp) 100% 50%/cover}
+.mtl-marbre .mtl-r{flex:none;margin:9vh 0 0 6vw!important;gap:2.6vh!important;width:49vw}
+.mtl-marbre .mtl-n em{text-wrap:balance;font-size:min(3.6vw,16px)!important;margin-top:4px}
+.mtl-marbre .mtl-b{margin:4vh 0 0 6vw!important;padding:0!important}
+.mtl-marbre .mtl-e{flex-direction:column;gap:0!important}.mtl-marbre .mtl-p{gap:14px!important;margin-top:1.4vh}.mtl-marbre .mtl-g{margin-top:.4vh}
+/* 7 : le satin et les perles (Ingres) */
+.mtl.mtl-satin{--ink:#fdf8ee;--n:min(7.9vw,4vh);--fd:#0a3c5c}
+.mtl-satin .mtl-fd{background:linear-gradient(rgba(4,18,34,.5),transparent 14%,transparent 44%,rgba(3,26,48,.66) 62%,rgba(3,20,38,.86)),url(menu-tel/satin.webp) 50% 0/cover}
+.mtl-satin .mtl-r{flex:1 1 auto;justify-content:flex-end!important;margin:0 6vw!important;gap:.5vh!important}
+.mtl-satin .mtl-n em{display:none!important}
+.mtl-satin .mtl-b{margin:1.6vh 6vw 0!important;padding:0 0 2.6vh!important;align-self:stretch}
+.mtl-satin .mtl-p{gap:20px!important}
+/* 8 : Madame X (Sargent) */
+.mtl.mtl-madame-x{--ink:#fbf3e6;--n:min(8.6vw,4.4vh);--fd:#241d19}
+.mtl-madame-x .mtl-fd{background:linear-gradient(transparent 48%,rgba(14,11,10,.6) 66%,rgba(12,9,8,.9)),url(menu-tel/madame-x.webp) 50% 0/cover}
+.mtl-madame-x .mtl-r{flex:1 1 auto;justify-content:flex-end!important;margin:0 6vw!important;gap:.4vh!important}
+.mtl-madame-x .mtl-n em{display:none!important}
+.mtl-madame-x .mtl-b{margin:1.6vh 6vw 0!important;padding:0 0 2.2vh!important}
+.mtl-madame-x .mtl-p{gap:20px!important}
+:is(.mtl-marbre,.mtl-satin,.mtl-madame-x,.mtl-mer) .mtl-g button{min-width:0;margin-right:12px!important}
