@@ -24,8 +24,7 @@
     if (!window.TAOAPierre3D) return;
     if (!DATA) { if (DATA === null) { DATA = 0; fetch(BASE + 'lexique.json').then(function (r) { return r.json(); }).then(function (d) { DATA = d; construire(); }); } return; }
     if (!MOTEUR) MOTEUR = window.TAOAPierre3D.creer(); if (!MOTEUR) return;
-    /* téléphone, trois compositions à choisir (23 décembre) : ?tp=a le registre (défaut), ?tp=b la règle graduée, ?tp=c la planche */
-    document.documentElement.classList.add('lp', 'lp-' + V, 'tp-' + ((location.search.match(/[?&]tp=([abc])/) || [])[1] || 'a'));
+    document.documentElement.classList.add('lp', 'lp-' + V);
     var P = {}; DATA.pierres.forEach(function (p) { P[p.n] = p; });
     var L = RANG.filter(function (n) { return P[n]; });
     /* les mots de l'interface suivent la langue du bandeau (les noms et les notices du lexique restent en français, comme sa page) */
@@ -92,9 +91,9 @@
       var lacher = function () { if (!S.tire) return; S.tire = false; S.lache = horloge(); pr0.classList.remove('tire'); if (performance.now() - S.tm > 90) S.va = S.vi = 0; S.va = Math.max(-9, Math.min(9, S.va)); S.vi = Math.max(-5, Math.min(5, S.vi)); };
       pr0.addEventListener('pointerup', lacher); pr0.addEventListener('pointercancel', lacher); pr0.addEventListener('lostpointercapture', lacher);
     }
-    /* la règle graduée (?tp=b) : le doigt glisse sur l'échelle et les pierres passent l'une après l'autre */
+    /* la règle graduée du téléphone : le doigt glisse sur l'échelle et les pierres passent l'une après l'autre */
     var ec = pi.querySelector('.lp-ec');
-    if (ec && document.documentElement.classList.contains('tp-b')) {
+    if (ec) {
       var glisse = false, viser = function (x) { var q = ec.getBoundingClientRect(), i = Math.max(0, Math.min(L.length - 1, Math.floor((x - q.left) / q.width * L.length))); if (i !== S.cur) sel(i, horloge()); };
       ec.addEventListener('pointerdown', function (e) { if (innerWidth > 760 || e.button) return; glisse = true; viser(e.clientX); });
       ec.addEventListener('pointermove', function (e) { if (glisse) viser(e.clientX); });
