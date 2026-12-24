@@ -310,6 +310,8 @@
 
   /* R (facultatif) : la devinette est une couche posée sur l'armoire. { q, ai, at : ses mots ; rg : le bouton qui la quitte ; debut : elle ouvre la partie ;
      suite(n) : la suivante ; trouve(k) : une réponse est donnée ; quitte(k, rect) : on s'en va, rect = la place de l'objet à l'écran, ou null } */
+  /* la zone de chaque curiosité donnée en plus fin par <clef>-n.webp : gauche, haut, largeur, hauteur, en parts de l'image entière */
+  var NET = {agate:[0.0,0.34897,0.95407,0.58041],amants:[0.0,0.05779,0.98177,0.30464],araignees:[0.18444,0.09568,0.48693,0.43796],berlin:[0.14616,0.73333,0.54601,0.26667],crane:[0.0,0.18085,0.78829,0.5555],goa:[0.51856,0.46145,0.43427,0.53855],grenouille:[0.0,0.08636,0.73546,0.8875],labret:[0.22185,0.0,0.67586,0.53856],maison:[0.0,0.29828,1.0,0.60402],neptune:[0.0,0.47687,0.862,0.32844],noix:[0.02404,0.09055,0.73436,0.37405],oeil:[0.04895,0.37565,0.74989,0.38019],paesina:[0.04433,0.0,0.70314,1.0],pallasite:[0.0629,0.19317,0.92164,0.80683],pyrite:[0.0,0.09524,0.99415,0.56694],tete:[0.0,0.36788,0.85146,0.56189],tigre:[0.09473,0.65696,0.59473,0.34304]};
   function devinez(B, R) {
     var v = B.v, q1 = B.q1, $ = B.$, esc = B.esc, nb = B.nb, ty = B.ty, ex = B.ex, L = B.L, O = B.O, IX = B.IX, D = B.D, N = D6.length, u = {};
     Object.keys(UI6[L]).forEach(function (k) { u[k] = ty(UI6[L][k]); if (L === 'fr') u[k] = nb(u[k]); });
@@ -332,10 +334,18 @@
 
     /* les images : <clef>-l (1400) arrive vite, <clef>-x (pleine résolution) sert de près */
     function charge(i) { var d = D6[i], k = d[0], o = O[IX[k]]; if (IM[k]) return IM[k];
-      var m = IM[k] = { k: k, d: d, o: o, iw: d[6], ih: d[6] * o[2] / o[1], l: new Image(), x: new Image(), lok: false, xok: false, t0: performance.now() };
+      var m = IM[k] = { k: k, d: d, o: o, n: null, nq: 0, iw: d[6], ih: d[6] * o[2] / o[1], l: new Image(), x: new Image(), lok: false, xok: false, t0: performance.now() };
       m.l.onload = function () { m.lok = true; sale = true; marche(); };
-      m.x.onload = function () { function f() { m.xok = true; sale = true; marche(); } if (m.x.decode) m.x.decode().then(f, f); else f(); };
-      m.l.src = D + k + '-l.webp'; m.x.src = D + k + '-x.webp'; return m; }
+      m.x.onload = function () { function f() { m.xok = true; sale = true; marche(); if (!doigt) fine(m); } if (m.x.decode) m.x.decode().then(f, f); else f(); };
+      m.l.src = D + k + '-l.webp'; if (doigt) apporte(m); else nette(m); return m; }
+    /* <clef>-n : la zone qu'on voit de près, en deux fois plus fin (voir outils/hdef.py) ; elle se fond dans l'image dès qu'elle est prête.
+       Sur ordinateur elle arrive après la pleine résolution. Au téléphone elle passe avant : téléchargée dès le toucher, décodée seulement une fois
+       le gros plan en place, car décoder pendant l'ouverture la ferait saccader ; tout est rendu quand on s'en va */
+    function apporte(m) { if (!m.n && NET[m.k]) { m.n = new Image(); m.n.src = D + m.k + '-n.webp'; } }
+    function fine(m, puis) { apporte(m); var i = m.n; if (!i) { if (puis) puis(); return; } function f() { if (m.n === i && i.naturalWidth) { m.nok = true; sale = true; marche(); } if (puis) puis(); }
+      if (i.decode) i.decode().then(f, f); else if (i.complete) f(); else i.onload = f; }
+    function nette(m) { function x() { if (IM[m.k] === m && !m.x.src) m.x.src = D + m.k + '-x.webp'; } if (doigt) { if (!m.nok) fine(m, x); } else x(); }
+    function rend(m) { if (!doigt || !m) return; if (m.n) { m.n.onload = null; m.n.removeAttribute('src'); m.n = null; m.nok = false; } m.x.onload = null; m.x.removeAttribute('src'); delete IM[m.k]; }
     /* la caméra : t = 0 le nez dessus, t = 1 l'objet entier posé à côté de la feuille ; le point visé glisse de l'un à l'autre pendant que l'échelle décroît */
     function ee(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
     function elan() { return en * en * (3 - 2 * en); }
@@ -346,6 +356,12 @@
       if (dep && en < 1) { var z = elan(); s = sM * (1 + .1 * (1 - z)); px = dep.x + (ax - dep.x) * z; py = dep.y + (ay - dep.y) * z; }
       return { s: s, x: px - d[1] * m.iw * s, y: py - d[2] * m.ih * s }; }
     function image(m, c, al) {
+      var q = m.nok && c.s * K > 1.05 ? m.nq : 0; if (q <= 0 || al <= 0) { toute(m, c, al); return; }
+      var z = NET[m.k], x = c.x + z[0] * m.iw * c.s, y = c.y + z[1] * m.ih * c.s, w = z[2] * m.iw * c.s, h = z[3] * m.ih * c.s, b = 1 / K;
+      if (q >= 1) { g.save(); g.beginPath(); g.rect(-9, -9, W + 18, Hb + 18); g.rect(x + b, y + b, w - 2 * b, h - 2 * b); g.clip('evenodd'); toute(m, c, al); g.restore(); } else toute(m, c, al);
+      var fx = m.n.naturalWidth / w, fy = m.n.naturalHeight / h, x0 = Math.max(0, -x), y0 = Math.max(0, -y), x1 = Math.min(w, W - x), y1 = Math.min(h, Hb - y); if (x1 <= x0 || y1 <= y0) return;
+      g.globalAlpha = al * q; g.drawImage(m.n, x0 * fx, y0 * fy, (x1 - x0) * fx, (y1 - y0) * fy, x + x0, y + y0, x1 - x0, y1 - y0); g.globalAlpha = 1; }
+    function toute(m, c, al) {
       var im = m.xok ? m.x : m.lok ? m.l : null; if (!im || al <= 0) return;
       if (m.lok && c.s * m.iw * K <= m.l.naturalWidth * 1.12) im = m.l;                                          /* de loin, la petite image suffit et se réduit mieux */
       var fx = im.naturalWidth / m.iw, fy = im.naturalHeight / m.ih, x0 = Math.max(0, -c.x / c.s), y0 = Math.max(0, -c.y / c.s), x1 = Math.min(m.iw, (W - c.x) / c.s), y1 = Math.min(m.ih, (Hb - c.y) / c.s); if (x1 <= x0 || y1 <= y0) return;
@@ -356,21 +372,23 @@
     function pas(now) {
       raf = 0; var dt = Math.min(.05, Math.max(.001, (now - t0) / 1000)), bouge = false; t0 = now;
       if (cur && ph >= 1) {
-        if (en < 1 && (cur.xok || (cur.lok && (dep || now - cur.t0 > 2600)))) { en = Math.min(1, en + dt / T_ENT); bouge = true; }
-        if (t < tT) { t = Math.min(tT, t + dt / T_REC); bouge = true; if (t >= 1) cv.classList.add('cbd-pose'); }
+        if (en < 1 && (cur.xok || (cur.lok && (doigt || dep || now - cur.t0 > 2600)))) { en = Math.min(1, en + dt / T_ENT); bouge = true; if (en >= 1) nette(cur); }
+        if (cur.nok && cur.nq < 1 && en >= 1) { cur.nq = Math.min(1, cur.nq + dt / .35); bouge = true; }
+        if (t < tT) { t = Math.min(tT, t + dt / T_REC * (presse ? 3 : 1)); bouge = true; if (t >= 1) { cv.classList.add('cbd-pose'); if (presse) setTimeout(sortir, 0); } }
         if (Math.abs(lvT - lv) > .002) { lv += (lvT - lv) * (1 - Math.exp(-dt * 4.2)); bouge = true; }
         /* de près, la vue suit la souris ; sans elle, elle dérive lentement */
         var cx = 0, cy = 0; if (ph === 1 && !calme) { if (sur) { cx = vise.x; cy = vise.y; } else { cx = Math.sin(now / 5200) * 24 * Uw; cy = Math.cos(now / 6900) * 14 * Uw; } }
         if (Math.abs(cx - pan.x) + Math.abs(cy - pan.y) > .06) { var f = 1 - Math.exp(-dt * 4.2); pan.x += (cx - pan.x) * f; pan.y += (cy - pan.y) * f; if (t < 1) bouge = true; }
       }
-      if (old) { old.q += dt / T_OLD; bouge = true; if (old.q >= 1) { if (old.m !== cur) delete IM[old.m.k]; old = null; } }
+      if (old) { old.q += dt / T_OLD; bouge = true; if (old.q >= 1) { if (old.m !== cur) { rend(old.m); delete IM[old.m.k]; } old = null; } }
       if (bouge || sale) dessine();
       if (vu && (bouge || (ph === 1 && !calme))) raf = requestAnimationFrame(pas);
     }
     function marche() { if (!raf && vu) { t0 = performance.now(); raf = requestAnimationFrame(pas); } }
 
     function geo() {
-      var k = B.kz(), a = v.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1); W = a.width / k; Hb = a.height / k; K = k * dpr; Uw = W / 1626; tel = W < 760;
+      var k = B.kz(), a = v.getBoundingClientRect(), dpr = window.devicePixelRatio || 1; W = a.width / k; Hb = a.height / k; Uw = W / 1626; tel = W < 760;
+      dpr = Math.min(dpr, tel ? Math.min(3, Math.max(2, Math.sqrt(46e5 / (a.width * a.height)))) : 2); K = k * dpr;                      /* au téléphone, la densité réelle de l'écran, dans la limite de ce qu'une toile peut porter */
       var w = Math.round(W * K), h = Math.round(Hb * K); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
       var f = fi.getBoundingClientRect(), col = B.mj.getBoundingClientRect();
       if (tel) { var hz = (zo.getBoundingClientRect().bottom - a.top) / k; AX = RX = W / 2; AY = RY = hz * .54; RW = W - 56; RH = hz * .78; Uw = W / 900; }
@@ -405,16 +423,22 @@
       if (e.target.closest('.cbd-fi')) { vise.x = vise.y = 0; return; }                                          /* sur la feuille, la vue revient à son cadrage */
       var k = B.kz(), a = v.getBoundingClientRect(), x = (e.clientX - a.left) / k, y = (e.clientY - a.top) / k;
       vise.x = Math.max(-1, Math.min(1, (AX - x) / (W * .5))) * 250 * Uw; vise.y = Math.max(-1, Math.min(1, (AY - y) / (Hb * .5))) * 150 * Uw; });
-    v.addEventListener('pointerleave', function () { sur = false; });
+    v.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') sur = false; });
+    /* au doigt, on fait glisser l'image pour regarder autour ; un geste vertical continue de faire défiler la page (touch-action: pan-y) */
+    var gl = null;
+    zo.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'touch' || calme || ph !== 1) return; gl = { x: e.clientX, y: e.clientY, a: pan.x, b: pan.y }; });
+    zo.addEventListener('pointermove', function (e) { if (!gl || e.pointerType !== 'touch') return; var k = B.kz(); sur = true; vise.x = Math.max(-1, Math.min(1, (gl.a + (e.clientX - gl.x) / k) / (300 * Uw))) * 300 * Uw; vise.y = Math.max(-1, Math.min(1, (gl.b + (e.clientY - gl.y) / k) / (180 * Uw))) * 180 * Uw; });
+    ['pointerup', 'pointercancel'].forEach(function (n) { zo.addEventListener(n, function () { gl = null; }); });
 
     function arrive() { var r = v.getBoundingClientRect(), vh = innerHeight; vu = r.bottom > -100 && r.top < vh + 100;
       if (!pre && r.top < vh * 2.4) { pre = true; charge(0); }                                                    /* la première image se charge avant qu'on arrive */
       if (ph === 0 && !tenu && r.top < vh * .66 && r.bottom > 0) { cur = charge(0); cur.t0 = performance.now(); ph = 1; remplirA(); hauteur(); el.classList.add('cbd-la'); }
       marche(); }
     /* la couche s'ouvre sur une curiosité donnée, et se quitte en rendant l'objet là où il se trouve */
-    function entrer(k, de) { dep = de || null; D6.forEach(function (d, j) { if (d[0] === k) n = j; }); old = null; cv.classList.remove('cbd-pose'); cur = charge(n); cur.t0 = performance.now(); t = tT = 0; lv = lvT = 0; en = 0; pan.x = pan.y = 0; ph = 1; geo(); remplirA(); hauteur(); geo(); el.classList.add('cbd-la'); sale = true; marche(); }
-    function sortir() { if (ph < 1) return; var m = cur, k = D6[n][0], r = null; if (ph === 2) { if (t < .98) return; var s = Math.min(RW / m.iw, RH / m.ih); r = { x: RX - m.iw * s / 2, y: RY - m.ih * s / 2, w: m.iw * s, h: m.ih * s }; }
-      tenu = true; ph = 0; el.classList.remove('cbd-la'); cv.classList.remove('cbd-pose'); if (r) en = 0; else { old = { m: m, c: cam(m), q: 0 }; en = 0; } sale = true; marche(); R.quitte(k, r); }
+    function entrer(k, de) { dep = de || null; presse = false; sur = false; gl = null; D6.forEach(function (d, j) { if (d[0] === k) n = j; }); old = null; cv.classList.remove('cbd-pose'); cur = charge(n); cur.t0 = performance.now(); t = tT = 0; lv = lvT = 0; en = 0; pan.x = pan.y = 0; ph = 1; geo(); remplirA(); hauteur(); geo(); el.classList.add('cbd-la'); sale = true; marche(); }
+    var presse = false;                                                                                         /* on a demandé à partir pendant que la caméra recule : elle se hâte, puis on part */
+    function sortir() { if (ph < 1) return; var m = cur, k = D6[n][0], r = null; if (ph === 2) { if (t < .98) { presse = true; return; } var s = Math.min(RW / m.iw, RH / m.ih); r = { x: RX - m.iw * s / 2, y: RY - m.ih * s / 2, w: m.iw * s, h: m.ih * s }; }
+      presse = false; tenu = true; ph = 0; el.classList.remove('cbd-la'); cv.classList.remove('cbd-pose'); if (r) en = 0; else { old = { m: m, c: cam(m), q: 0 }; en = 0; } if (r) rend(m); sale = true; marche(); R.quitte(k, r); }
     if (R) { q1('.cb-x', fi).addEventListener('click', function (e) { e.stopPropagation(); sortir(); }); q1('.cbd-rg', cb).addEventListener('click', function (e) { e.stopPropagation(); if (R.montre) R.montre(D6[n][0]); else sortir(); });
       v.addEventListener('keydown', function (e) { if (e.key === 'Escape' && ph > 0) sortir(); }); }
     var tm = 0; function refaire() { clearTimeout(tm); tm = setTimeout(function () { geo(); hauteur(); geo(); arrive(); }, 60); }
@@ -423,8 +447,10 @@
     window.CD_REP = repondre; window.CD_SUIV = suivant; window.CD_RECUL = function () { q1('.cbd-rc', el).click(); };
     window.CD_ALLER = function (k) { D6.forEach(function (d, j) { if (d[0] === k) n = j; }); old = null; cv.classList.remove('cbd-pose'); cur = charge(n); cur.t0 = performance.now(); t = tT = 0; lv = lvT = 0; en = 0; ph = 1; remplirA(); hauteur(); el.classList.add('cbd-la'); sale = true; marche(); };
     window.CD_LA = function (b) { tenu = !b; if (!b) { ph = 0; en = 0; el.classList.remove('cbd-la'); sale = true; marche(); } else arrive(); };
-    window.CD_ETAT = function () { return { n: n, k: D6[n][0], ph: ph, t: +t.toFixed(3), en: +en.toFixed(2), lv: +lv.toFixed(2), x: !!(cur && cur.xok), l: !!(cur && cur.lok), W: W, Hb: Hb, A: [AX, AY], R: [RX, RY, RW, RH], bon: D6[n][5], score: [trouve, joue] }; };
-    return { entrer: entrer, sortir: sortir, el: el, charge: function (k) { var i = ordre(k); if (i >= 0) charge(i); } };
+    window.CD_ETAT = function () { return { n: n, k: D6[n][0], ph: ph, t: +t.toFixed(3), en: +en.toFixed(2), lv: +lv.toFixed(2), n1: cur ? cur.nq : 0, x: !!(cur && cur.xok), l: !!(cur && cur.lok), W: W, Hb: Hb, A: [AX, AY], R: [RX, RY, RW, RH], bon: D6[n][5], score: [trouve, joue] }; };
+    return { entrer: entrer, sortir: sortir, el: el, charge: function (k) { var i = ordre(k); if (i >= 0) charge(i); },
+      /* fait dès que la première image de k peut être montrée, ou au plus tard dans ms */
+      pret: function (k, ms, fait) { var m = charge(ordre(k)), t1 = performance.now() + ms; (function voir() { if (m.lok || performance.now() > t1) fait(); else setTimeout(voir, 40); })(); } };
   }
 
   /* ═════════ ?cb=a, b, c · les trois réunis ═════════ */
@@ -441,6 +467,10 @@
       cr: 'Cabinet by Melchior Baumgartner, Augsburg, ca. 1655–59. Shelf drawn by Thomas Chippendale, 1753. The Metropolitan Museum of Art, New York.' }
   };
   function uir(B) { var u = {}, a = UIR[B.L]; Object.keys(a).forEach(function (k) { u[k] = typeof a[k] === 'string' ? B.ty(a[k]) : a[k]; if (B.L === 'fr' && typeof a[k] === 'string') u[k] = B.nb(u[k]); }); return u; }
+  var DOIGT = !!(window.matchMedia && matchMedia('(hover: none)').matches);
+  /* le bas du menu : une partie s'arrête exactement là, jamais plus bas, pour que la fin de la partie précédente ne dépasse pas en un trait foncé */
+  function sousMenu() { var m = document.querySelector('nav.glass-nav'), b = m ? m.getBoundingClientRect().bottom : 0; return b > 20 && b < 140 ? b : 48; }
+  function poserHaut(v) { var d = Math.ceil(v.getBoundingClientRect().top - sousMenu()) + 1; if (Math.abs(d) > 1) scrollBy({ top: d, behavior: LENT ? 'auto' : 'smooth' }); }
   var LENT = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   /* un mouvement qui part d'une transformation et finit à une autre, puis ne laisse rien derrière lui */
   function vole(e, de, a, ms, fin) { var an = e.animate([{ transform: de }, { transform: a }], { duration: LENT ? 1 : ms, easing: 'cubic-bezier(.45,.05,.15,1)', fill: 'both' }); an.onfinish = function () { if (fin) fin(); an.cancel(); }; }
@@ -449,7 +479,7 @@
     return { x: r.x + mb.offsetLeft + b.offsetLeft + b.offsetWidth / 2, y: r.y + mb.offsetTop + b.offsetTop + b.offsetHeight / 2, w: b.offsetWidth, ox: b.offsetLeft + b.offsetWidth / 2, oy: b.offsetTop + b.offsetHeight / 2, mb: mb }; }
   /* on plonge dans le tiroir : l'armoire grandit autour de lui et s'efface, le gros plan prend sa place */
   function plonger(B, G, k) { var m = milieu(B, k); B.q1('.cb-ti[data-k="' + k + '"]', m.mb).classList.add('cb-op'); m.mb.style.transformOrigin = m.ox + 'px ' + m.oy + 'px'; B.v.classList.add('cb-jeu');
-    var r = B.v.getBoundingClientRect(); if (r.top < 20 || r.top > 110) scrollBy({ top: r.top - 56, behavior: 'smooth' });
+    poserHaut(B.v);
     setTimeout(function () { G.entrer(k); }, LENT ? 0 : 520); }
   function revenir(v) { v.classList.add('cb-ret'); v.classList.remove('cb-jeu'); setTimeout(function () { v.classList.remove('cb-ret'); }, 1700); }
   function ordre(k) { for (var i = 0; i < D6.length; i++) if (D6[i][0] === k) return i; return -1; }
@@ -542,10 +572,10 @@
     ['pyrite', .62, .36, .42, { fr: ['Un presse-papiers d\'acier', 'Une pierre sortie ainsi de terre', 'Le modèle d\'un tailleur de diamants'], en: ['A steel paperweight', 'A stone that came out of the ground this way', 'A diamond cutter\'s model'] }, 1, 855]
   ];
   var UIU = {
-    fr: { q: 'De si près,|que voyez-vous ?', ai: 'Promenez la souris pour regarder autour, puis choisissez.', at: 'À vous de choisir.', ch: 'Dites-le-moi', sv: 'Suivante', rg: 'Ouvrir un autre tiroir',
+    fr: { q: 'De si près,|que voyez-vous ?', ai: 'Promenez la souris pour regarder autour, puis choisissez.', at: 'Glissez le doigt sur l\'image pour regarder autour, puis choisissez.', ch: 'Dites-le-moi', sv: 'Suivante', rg: 'Ouvrir un autre tiroir',
       p: 'Ouvrez un tiroir, au hasard.', s: 'Une curiosité en sortira, vue de si près qu\'il faudra la deviner.', s1: 'Une curiosité découverte. Il en reste seize à trouver.', sn: '{a} curiosités découvertes sur dix-sept.', p1: 'Tous les tiroirs sont ouverts.', s2: 'Les dix-sept curiosités vous attendent sur leur étagère.', ti: 'Ouvrir le tiroir {i}',
       nb: ['', 'Une', 'Deux', 'Trois', 'Quatre', 'Cinq', 'Six', 'Sept', 'Huit', 'Neuf', 'Dix', 'Onze', 'Douze', 'Treize', 'Quatorze', 'Quinze', 'Seize', 'Dix-sept'] },
-    en: { q: 'So close,|what do you see?', ai: 'Move the mouse to look around, then choose.', at: 'It is for you to choose.', ch: 'Tell me', sv: 'Next', rg: 'Open another drawer',
+    en: { q: 'So close,|what do you see?', ai: 'Move the mouse to look around, then choose.', at: 'Slide your finger over the picture to look around, then choose.', ch: 'Tell me', sv: 'Next', rg: 'Open another drawer',
       p: 'Open a drawer, any drawer.', s: 'A curiosity will come out, seen so close that you will have to guess.', s1: 'One curiosity found. Sixteen to go.', sn: '{a} curiosities found out of seventeen.', p1: 'Every drawer has been opened.', s2: 'The seventeen curiosities await you on their shelf.', ti: 'Open drawer {i}',
       nb: ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen'] }
   };
@@ -601,8 +631,11 @@
     function dire() { var n = Object.keys(vus).length, tout = n === D6.length; q1('b', iv).textContent = tout ? u.p1 : u.p; q1('span', iv).textContent = tout ? u.s2 : !n ? u.s : n === 1 ? u.s1 : u.sn.replace('{a}', u.nb[n]); }
     dire();
     etagere(B);
-    var G = devinez(B, { q: u.q, ai: u.ai, at: u.at, ch: u.ch, sv: u.sv, rg: u.rg, suite: function () { return -1; }, trouve: function (k) { vus[k] = 1; dire(); }, quitte: function (k, r) { ranger(B, k, r, function () { jeu = false; });
-      var h = v.getBoundingClientRect().top; if (h < 20) scrollBy({ top: h - 56, behavior: LENT ? 'auto' : 'smooth' }); } });          /* au téléphone, on a pu descendre pour lire : l'armoire revient sous les yeux */
+    var G = devinez(B, { q: u.q, ai: u.ai, at: u.at, ch: u.ch, sv: u.sv, rg: u.rg, suite: function () { return -1; }, trouve: function (k) { vus[k] = 1; dire(); }, quitte: function (k, r) {
+      var tel = innerWidth < 760, h0 = v.offsetHeight;
+      ranger(B, k, r, function () { jeu = false; });
+      if (tel && !LENT) { var h1 = v.offsetHeight; if (h0 > h1 && v.animate) v.animate([{ minHeight: h0 + 'px' }, { minHeight: h0 + 'px', offset: .5 }, { minHeight: h1 + 'px' }], { duration: 1900, easing: 'ease-in-out' }); }      /* au téléphone, la page ne raccourcit qu'une fois remontée : sans cela, elle saute */
+      if (v.getBoundingClientRect().top < sousMenu() - 2) poserHaut(v); } });          /* au téléphone, on a pu descendre pour lire : l'armoire revient sous les yeux */
     /* les petites boîtes du haut : chacune est un tiroir. Quatre n'ont pas de curiosité à elles (x1 à x4) ; celle qu'on ouvre prend au hasard une curiosité pas encore vue */
     var mb = q1('.cb-mb', cab.sc);
     [[791.9, 164, 78.6, 47.8], [744.7, 46.6, 39, 48.6], [744.7, 104.8, 39, 47.3], [744.7, 162.6, 39, 48.8]].forEach(function (r, i) { var p = cab.place(r), b = document.createElement('button'); b.type = 'button'; b.className = 'cb-ti cb-pt' + (i ? ' cb-pg' : ''); b.dataset.k = 'x' + (i + 1); b.style.cssText = p[0]; b.innerHTML = '<span class="cb-fa" style="' + p[1] + '"></span>'; mb.appendChild(b); });
@@ -614,17 +647,27 @@
     function entrouvre(k, ms) { var o = { k: k }; op(k, true); o.t = setTimeout(function () { op(k, false); ouverts.splice(ouverts.indexOf(o), 1); }, ms); ouverts.push(o); }
     function libre() { return !jeu && !survol && !B.dessin() && !v.classList.contains('cb-chg'); }
     function prendre(k) { if (jeu || B.dessin() || v.classList.contains('cb-chg')) return; jeu = true; fermer(); k = vrai(cab.tiroir(k)); G.charge(k); op(k, true);
-      var r = v.getBoundingClientRect(); if (r.top < 20 || r.top > 110) scrollBy({ top: r.top - 56, behavior: LENT ? 'auto' : 'smooth' });
-      setTimeout(function () { var m = milieu(B, k); m.mb.style.transformOrigin = m.ox + 'px ' + m.oy + 'px'; v.classList.add('cb-jeu'); G.entrer(k, LENT ? null : { x: m.x, y: m.y, w: m.w * .45 }); }, LENT ? 0 : 280); }
+      poserHaut(v); setTimeout(function () { var d = v.getBoundingClientRect().top - sousMenu(); if (jeu && d > 0 && d < 90) poserHaut(v); }, 1100);      /* un doigt encore en mouvement a pu arrêter la page trop tôt */
+      /* le tiroir reste ouvert tant que l'image n'est pas arrivée : jamais d'écran vide */
+      setTimeout(function () { G.pret(k, 6000, function () { var m = milieu(B, k); m.mb.style.transformOrigin = m.ox + 'px ' + m.oy + 'px'; v.classList.add('cb-jeu'); G.entrer(k, LENT ? null : { x: m.x, y: m.y, w: m.w * .45 }); }); }, LENT ? 0 : 280); }
     $('.cb-ti', cab.sc).forEach(function (b, i) { b.setAttribute('aria-label', u.ti.replace('{i}', i + 1));
-      b.addEventListener('mouseenter', function () { if (jeu) return; survol = true; fermer(); var k = vrai(b); op(k, true); G.charge(k); }); b.addEventListener('mouseleave', function () { survol = false; if (!jeu) b.classList.remove('cb-op'); });
+      /* au doigt, pas de survol : iOS le simule au premier toucher, et ce toucher ouvrait le tiroir sans rien en sortir, puis arrêtait la vague */
+      if (!DOIGT) b.addEventListener('mouseenter', function () { if (jeu) return; survol = true; fermer(); var k = vrai(b); op(k, true); G.charge(k); }); if (!DOIGT) b.addEventListener('mouseleave', function () { survol = false; if (!jeu) b.classList.remove('cb-op'); });
       b.addEventListener('click', function (e) { e.stopPropagation(); prendre(b.dataset.k); }); });
     /* un clic à côté, sur le meuble, ouvre le tiroir le plus proche : au doigt, les tiroirs sont petits */
     q1('.cb-mb', cab.sc).addEventListener('click', function (e) { var d0 = 1e9, k0 = ''; e.stopPropagation(); $('.cb-ti', cab.sc).forEach(function (b) { var r = b.getBoundingClientRect(), d = Math.hypot(Math.max(r.left - e.clientX, 0, e.clientX - r.right), Math.max(r.top - e.clientY, 0, e.clientY - r.bottom)); if (d < d0) { d0 = d; k0 = b.dataset.k; } }); prendre(k0); });
-    /* à l'arrivée, les tiroirs s'ouvrent un à un, comme une vague ; ensuite, un de temps en temps, parmi ceux qu'on n'a pas vus */
-    function arrive() { var r = cab.sc.getBoundingClientRect(); if (debut || LENT || r.top > innerHeight * .62 || r.bottom < 0) return; debut = true; removeEventListener('scroll', arrive);
-      ORD.forEach(function (k, i) { setTimeout(function () { if (libre()) entrouvre(k, 1150); }, 250 + i * 240); }); setTimeout(function () { setInterval(tic, 1500); }, 250 + ORD.length * 240 + 900); }
-    var pi = 0; function tic() { var r = cab.sc.getBoundingClientRect(); if (!libre() || r.bottom < 0 || r.top > innerHeight) return; for (var i = 0; i < B.SEQ.length; i++) { var k = B.SEQ[pi++ % B.SEQ.length]; if (!vus[k]) { entrouvre(k, 1700); return; } } }
+    /* à l'arrivée, les tiroirs s'ouvrent un à un, comme une vague ; ensuite, un de temps en temps, parmi ceux qu'on n'a pas vus.
+       Au téléphone, la vague attend que l'armoire soit bien à l'écran et son image chargée, et reprend quand on y revient */
+    var pi = 0, rythme = 0, kp = q1('.cb-kp', cab.sc);
+    function arrive() { var r = cab.sc.getBoundingClientRect(), h = innerHeight; if (LENT) return;
+      if (debut) { if (DOIGT && !jeu && (r.bottom < 0 || r.top > h)) { debut = false; clearInterval(rythme); } return; }
+      if (r.top > h * .62 || r.bottom < 0) return; if (DOIGT) { if (r.top + r.height * .6 > h || r.bottom < h * .25) return; if (!kp.complete) { kp.addEventListener('load', arrive, { once: true }); return; } }
+      debut = true; ORD.forEach(function (k, i) { setTimeout(function () { if (debut && libre()) entrouvre(k, 1150); }, 250 + i * 240); });
+      clearInterval(rythme); rythme = setInterval(tic, 1500); saut = performance.now() + 250 + ORD.length * 240 + 900;
+      /* sans souris, rien n'annonce le tiroir qu'on va toucher : les premières images arrivent d'avance, l'une après l'autre */
+      if (DOIGT && !avance) { avance = true; var l = B.SEQ.slice(); (function une() { var k = l.shift(); if (!k) return; var im = new Image(); im.onload = im.onerror = une; im.src = B.D + k + '-l.webp'; })(); } }
+    var saut = 0, avance = false;
+    function tic() { if (performance.now() < saut) return; var r = cab.sc.getBoundingClientRect(); if (!libre() || r.bottom < 0 || r.top > innerHeight) return; for (var i = 0; i < B.SEQ.length; i++) { var k = B.SEQ[pi++ % B.SEQ.length]; if (!vus[k]) { entrouvre(k, 1700); return; } } }
     addEventListener('scroll', arrive, { passive: true }); setTimeout(arrive, 600);
     window.CU_PRENDRE = prendre; window.CR_SORTIR = G.sortir;
   }

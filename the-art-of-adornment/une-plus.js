@@ -252,8 +252,13 @@
     var x = q1('.tb-x', nav); if (!x && lg) { x = el('span', 'tb-x'); x.setAttribute('role', 'group'); lg.parentNode.insertBefore(x, lg.nextSibling); }
     if (x && x.dataset.l !== L()) { x.dataset.l = L(); x.innerHTML = '<a href="' + LEX + '#encyclopedie">' + esc(u.en) + '</a><a href="' + LEX + 'pierres/">' + esc(u.pi) + '</a>'; }
     if (mm) { $('a.tb-xm', mm).forEach(function (a) { a.remove(); }); var ml = q1('.tb-l', mm); [[u.en, '#encyclopedie'], [u.pi, 'pierres/']].forEach(function (v) { var a = el('a', 'tb-xm'); a.href = LEX + v[1]; a.textContent = v[0]; mm.insertBefore(a, ml); }); }
+    /* 23 décembre 2026 : « Il n'y a pas l'encyclopédie ni les pierres dans le menu ». Sur téléphone, les deux ouvrages suivent aussi les cinq rubriques dans la barre qui glisse */
+    var h2 = q1('.hd-2', nav), xb = h2 && $('a.tb-xb', h2);
+    if (h2 && !matchMedia('(max-width:900px)').matches) xb.forEach(function (a) { a.remove(); });
+    else if (h2 && (xb.length !== 2 || xb[0].textContent !== u.en || h2.lastElementChild !== xb[1])) { xb.forEach(function (a) { a.remove(); }); [[u.en, '#encyclopedie'], [u.pi, 'pierres/']].forEach(function (v) { var a = el('a', 'tb-xb'); a.href = LEX + v[1]; a.textContent = v[0]; h2.appendChild(a); }); }
   }
   function tout() { t = 0; savoirs(); if (q1('.pv-ar', host)) return; selection(); vitrine(); bandeau(); separe(); rubriques(); }
   new MutationObserver(function () { if (!t) t = requestAnimationFrame(tout); }).observe(host, { childList: true, subtree: true });
-  tout();
+  tout(); matchMedia('(max-width:900px)').addEventListener('change', savoirs);
+  (function () { var h2 = q1('nav.tb .hd-2'); if (h2) new MutationObserver(function () { if (matchMedia('(max-width:900px)').matches && !q1('a.tb-xb', h2)) savoirs(); }).observe(h2, { childList: true }); })();
 })();

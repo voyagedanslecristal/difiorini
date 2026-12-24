@@ -364,8 +364,8 @@
   var OP_CQ = /[?&]op=1/.test(location.search);
   function grande(e) { return e.classList.contains('pv-rs') || !!e.querySelector(OP_CQ ? ':scope > .op0, :scope > .n-sel' : ':scope > .n-sel'); }
   function estFeuille(e) {
-    /* règle de Laura-Rachel (22 décembre) : les rubriques sont les sections majeures ; tout ajout (frise, atlas, lexique des pierres, « À quoi sert ») est posé sur un calque volant */
-    return grande(e) || e.classList.contains('tf') || e.classList.contains('up-pi') || e.classList.contains('gp-mot') ||
+    /* règle de Laura-Rachel (22 décembre) : les rubriques sont les sections majeures ; tout ajout (frise, atlas, lexique des pierres, « À quoi sert », entretiens filmés) est posé sur un calque volant */
+    return grande(e) || e.classList.contains('tf') || e.classList.contains('up-pi') || e.classList.contains('gp-mot') || e.classList.contains('iv') ||
       e.classList.contains('tg-at') || !!e.querySelector(':scope .phr');
   }
   function calques() {
@@ -386,7 +386,7 @@
       var f = e.querySelector(':scope > .gp-fe'); if (!f) { f = document.createElement('div'); f.className = 'gp-fe'; f.setAttribute('aria-hidden', 'true'); f.innerHTML = '<i class="gp-om"></i>'; e.insertBefore(f, e.firstChild); }
       /* l'ombre douce au-dessus de la feuille vit à côté d'elle : dedans, le fondu du bas de la feuille l'effaçait et il ne restait qu'un trait sombre */
       c.om = e.querySelector(':scope > .gp-om') || f.querySelector('.gp-om'); if (c.om && c.om.parentNode === f) e.insertBefore(c.om, f); if (c.om) c.om.style.display = c.sec ? 'none' : '';
-      c.f = f; f.classList.toggle('gp-sec', !!c.sec); f.classList.toggle('gp-fond', !c.sec && !!CQ[i + 1] && CQ[i + 1].sec); f.classList.toggle('gp-apres', !c.sec && !!CQ[i - 1] && !!CQ[i - 1].sel); if (c.om) c.om.classList.toggle('gp-apres', f.classList.contains('gp-apres')); /* sous une feuille posée, le bas du grand calque se fond dans la page : pas de changement de couleur */ f.classList.toggle('gp-cl', !!c.sec && (e.matches('.tf,.tg-at,.up-pi') || !!e.querySelector(':scope > .phr'))); if (c.sec) f.dataset.s = String(CQ.filter(function (x, j) { return x.sec && j <= i; }).length % 2); });
+      c.f = f; f.classList.toggle('gp-sec', !!c.sec); f.classList.toggle('gp-fond', !c.sec && !!CQ[i + 1] && CQ[i + 1].sec); f.classList.toggle('gp-apres', !c.sec && !!CQ[i - 1] && !!CQ[i - 1].sel); if (c.om) c.om.classList.toggle('gp-apres', f.classList.contains('gp-apres')); /* sous une feuille posée, le bas du grand calque se fond dans la page : pas de changement de couleur */ f.classList.toggle('gp-cl', !!c.sec && (e.matches('.tf,.tg-at,.up-pi,.iv') || !!e.querySelector(':scope > .phr'))); if (c.sec) f.dataset.s = String(CQ.filter(function (x, j) { return x.sec && j <= i; }).length % 2); });
     poseCalques();
   }
   /* téléphone, 23 décembre (Laura-Rachel : « il y a souvent beaucoup d'espace perdu au dessus des titres, il faut harmoniser ») :

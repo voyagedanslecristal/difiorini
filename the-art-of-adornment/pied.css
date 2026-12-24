@@ -89,3 +89,10 @@ html.pp-on.nv-une #host .nv-pied,html.pp-on.nv-une #host .pv-ft,html.pp-on.nv-un
 /* sans WebGL : le dégradé seul */
 .pp.pp-sans .pp-gl{display:none}
 .pp.pp-sans .pp-ci,.pp.pp-sans .pp-no{display:none}
+
+/* le ciel derrière le menu du téléphone (PP_CIEL, pied.js) : tout l'écran, sans les mots du pied ni les noms des astres */
+.pp.pp-men,html:not(.nv-une) .pp.pp-men{display:block!important;position:fixed;inset:0;height:100dvh;min-height:0;z-index:99999;animation:pp-men .5s ease both}
+.pp.pp-men.pp-fin{opacity:0;animation:none;transition:opacity .4s ease}
+.pp.pp-men .pp-in,.pp.pp-men .pp-no,.pp.pp-men::before{display:none}
+.pp-cale{background:#0B1026}
+@keyframes pp-men{from{opacity:0}}
