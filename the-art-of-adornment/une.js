@@ -51,7 +51,7 @@
     if (grand) { ax = o.f[0] + o.f[2] / 2; ay = o.f[1]; tx = Math.max((W - hw) / 2 + o.x * hw, W - (1 - ax) * W * 1.3); ty = o.y * hw; } else { ax = o.p[0]; ay = o.p[1]; tx = o.p[2] * W; ty = o.p[3] * H; s = o.p[4]; }
     s = Math.max(s, H / h1, tx / (ax * W), (W - tx) / ((1 - ax) * W), ty / (ay * h1), (H - ty) / ((1 - ay) * h1));
     /* la rubrique passe derrière la figure : le tableau se cale pour que son nom tombe toujours sous « Extrait de l'Encyclopédie » */
-    if (!grand && root.classList.contains('et6')) { var yc = Math.max(214, H * .29); s = Math.max(s, yc / (o.q * h1)); return { x: tx - ax * W * s, y: Math.max(H - h1 * s, yc - o.q * h1 * s), w: W * s, h: h1 * s }; }
+    if (!grand && innerWidth <= 900) { var yc = Math.max(214, H * .29); s = Math.max(s, yc / (o.q * h1)); return { x: tx - ax * W * s, y: Math.max(H - h1 * s, yc - o.q * h1 * s), w: W * s, h: h1 * s }; }
     return { x: tx - ax * W * s, y: ty - ay * h1 * s, w: W * s, h: h1 * s };
   }
   /* téléphone : le nom de la rubrique, en grand, passe derrière la figure du tableau. s : la rubrique ; q : sa hauteur dans l'image ; une-<clé>-devant-m.webp : ce qui passe devant */
