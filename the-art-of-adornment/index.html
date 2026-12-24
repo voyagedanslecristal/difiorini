@@ -95,7 +95,7 @@ window.TAOA_BASE = document.querySelector('base').getAttribute('href').replace(/
 <link rel="stylesheet" href="bizmoune.css?v=3010">
 <!-- cabinet.css, cabinet-essais.css et leurs .js : le cabinet de curiosités (la devinette, l'armoire d'Augsbourg, l'étagère), à la place de la Vitrine, en ligne depuis le 22 décembre 2026. ?cb=0 le retire ; ?cb=1 à 6, a, b, c : les propositions écartées. -->
 <link rel="stylesheet" href="cabinet.css?v=3100">
-<link rel="stylesheet" href="cabinet-essais.css?v=3210">
+<link rel="stylesheet" href="cabinet-essais.css?v=3400">
 <!-- tableau.css / tableau.js : « Voyage dans un tableau », juste avant le cabinet, en ligne depuis le 22 décembre 2026 -->
 <link rel="stylesheet" href="tableau.css?v=2940">
 <!-- opinion-fond.css / opinion-fond.js : fonds derrière Opinion, retirés le 22 décembre 2026 à sa demande ; essais seulement avec ?of= -->
@@ -107,12 +107,14 @@ window.TAOA_BASE = document.querySelector('base').getAttribute('href').replace(/
 <link rel="stylesheet" href="rubriques-mobile.css?v=3540">
 <!-- pied.css / pied.js : pied de page détaché, le ciel de Paris à l'heure réelle, de jour et de nuit (demandes des 22 et 23 décembre 2026, en ligne le 23) ; ?pp=0 rend le pied d'origine -->
 <link rel="stylesheet" href="pied.css?v=3240">
+<!-- titres-mobile.css / titres-mobile.js : sur téléphone aussi, les lettres des grands titres passent du beige à l'encre avec l'œuvre en scène (24 décembre 2026) -->
+<link rel="stylesheet" href="titres-mobile.css?v=3530">
 <!-- rubrique-page.css / rubrique-page.js : les pages de rubrique, « l'œuvre en majesté », en ligne depuis le 23 décembre 2026 -->
 <link rel="stylesheet" href="rubrique-page.css?v=2960">
 <!-- la carte des entretiens filmés, entre Maisons et Homo adornatus -->
 <link rel="stylesheet" href="entretiens.css?v=3270">
-<!-- menu-mobile.css / menu-mobile.js : le menu du téléphone, les cinq rubriques sur le ciel de Paris en direct (choisi le 23 décembre 2026) ; ?mt=0 rend l'ancienne liste -->
-<link rel="stylesheet" href="menu-mobile.css?v=3240">
+<!-- menu-mobile.css / menu-mobile.js : le menu du téléphone, « la feuille qui glisse » (choisi le 24 décembre 2026) ; ?mt=0 rend l'ancienne liste -->
+<link rel="stylesheet" href="menu-mobile.css?v=3600">
 </head>
 <body>
 <nav class="glass-nav tb" aria-label="The Art of Adornment">
@@ -217,6 +219,7 @@ window.TAOA_BASE = document.querySelector('base').getAttribute('href').replace(/
 <script src="bande.js?v=3540"></script>
 <script src="bizmoune.js?v=3300"></script>
 <script src="entretiens.js?v=3270"></script>
+<script src="titres-mobile.js?v=3530"></script>
 <script src="parties.js?v=3110"></script>
 <script src="motjour.js?v=2520"></script>
 <script src="motdef.js?v=2270"></script>
@@ -235,7 +238,7 @@ window.TAOA_BASE = document.querySelector('base').getAttribute('href').replace(/
 <!-- lecture.js : LA LECTURE VALIDÉE par Laura-Rachel le 18 décembre 2026 (51 à 66) : ouverture des essais, marges, lecture du soir, essai suivant, carte, menu, recherche, toute la revue. Styles : lecture.css. À conserver. -->
 <script src="lecture.js?v=2970"></script>
 <script src="rubrique-page.js?v=2960"></script>
-<script src="menu-mobile.js?v=3240"></script>
+<script src="menu-mobile.js?v=3600"></script>
 <!-- fraicheur.js : un onglet resté ouvert se met à jour quand on y revient -->
 <script src="fraicheur.js?v=2930"></script>
 </body>
