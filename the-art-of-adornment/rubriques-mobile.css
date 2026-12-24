@@ -27,13 +27,10 @@ html.rm3 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es p{font-size:16px!important;line-heigh
 html.rm3 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .ct{display:none!important}
 }
 @media (max-width:760px) and (prefers-reduced-motion:reduce){html.rm3 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es .im.im{translate:0 0!important;transition:opacity .28s!important}}
-/* 24 décembre 2026 : « que ces créations soient moins gigantesques, et qu'on perde moins de place » ; l'œuvre entière, plus petite, et le grand titre qui glisse derrière elle (rubriques-mobile.js, derriere()) */
+/* 24 décembre 2026 : l'essai d'œuvres plus petites, avec le titre qui passait derrière, est retiré (« ne change pas le format des images, qui était mieux avant, plus immersif » ; « il faut toujours voir le haut du titre »).
+   Le grand titre monte à peine avec la page, dans le même sens que sur ordinateur (--sy, posé par une-plus.js) ; il ne descend jamais sous sa place, donc jamais derrière un tableau. */
 @media (max-width:760px){
-html.rm3 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .ca.ca,html.rm3 .nv.nv.nv.nv.nv.nv .n-rk.n-rk:not(.rm-photo) .ca.ca{grid-template-rows:49vw auto auto auto!important}
-html.rm3 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es .im.im{width:73.5vw!important}
-html.rm3 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es .im.jo{width:min(76vw,calc(53vw*var(--r)))!important}
 html.rm3 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es .im.im{transition:opacity .55s,translate .7s cubic-bezier(.2,.7,.2,1)!important}
-html.rm3 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .mj.mj{translate:0 var(--rmt,0px)!important;z-index:0!important}
-html.rm3 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .ca.ca{position:relative!important;z-index:1!important}
+html.rm3 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .mj.mj{translate:0 calc((clamp(-1,var(--sy,0),1) - 1)*min(.12em,11px))!important;transition:translate .8s cubic-bezier(.2,.7,.2,1)!important}
 }
 @media (max-width:760px) and (prefers-reduced-motion:reduce){html.rm3 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es .im.im{transition:opacity .55s!important}}

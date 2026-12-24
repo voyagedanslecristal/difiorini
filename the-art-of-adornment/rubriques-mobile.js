@@ -35,18 +35,6 @@
       var tm = setInterval(function () { if (!document.contains(rk)) return clearInterval(tm); if (!vu || !petit.matches || document.hidden || Date.now() < suite) return; var k = (+rk.dataset.act + 1) % es.length, g = IM[k]; if (g && !(g.complete && g.naturalWidth)) return; suite = Date.now() + PAS; choisir(rk, k); }, 60);
     }
   }
-  /* le grand titre passe derrière l'œuvre dès que la rubrique monte dans l'écran (24 décembre : « les titres doivent plus rapidement passer derrière les images ») :
-     il descend sur la hauteur --rmt pendant que la page défile, et l'œuvre le recouvre. Lié au doigt, il revient quand on remonte. */
-  var vf = 0; function derriere() {
-    vf = 0; if (!petit.matches) return; var H = innerHeight;
-    $('.n-rk', host).forEach(function (rk) {
-      var m = rk.querySelector('.mj'), ca = rk.querySelector('.ca'); if (!m || !ca) return; var r = rk.getBoundingClientRect(); if (r.bottom < -80 || r.top > H + 80) return;
-      var t = +m.dataset.rmt || 0, b = m.getBoundingClientRect(), haut = b.top - t, D = b.height + ca.offsetHeight * .1, S = H * .5, E = S - D * 1.15, p = Math.max(0, Math.min(1, (S - haut) / (S - E))), x = Math.round(D * p * 10) / 10;
-      if (x !== t) { m.dataset.rmt = x; m.style.setProperty('--rmt', x + 'px'); }
-    });
-  }
-  function bientot() { if (!vf) vf = requestAnimationFrame(derriere); }
-  addEventListener('scroll', bientot, { passive: true }); addEventListener('resize', bientot);
-  var f = 0; function tout() { f = 0; $('.n-rk', host).forEach(poser); bientot(); }
+  var f = 0; function tout() { f = 0; $('.n-rk', host).forEach(poser); }
   new MutationObserver(function () { if (!f) f = requestAnimationFrame(tout); }).observe(host, { childList: true, subtree: true }); tout();
 })();
