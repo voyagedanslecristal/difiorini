@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var B = window.TAOA; if (!B || !B.host || !window.MutationObserver || !window.postMessage) return;
-  var host = B.host, DIR = (window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment') + '/', Q = '?v=1375';
+  var host = B.host, DIR = (window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment') + '/', Q = '?v=1376';
   var SK = { en: 'Skip The Thread of Ages', fr: 'Passer Le Fil des âges', it: 'Salta Il filo dei secoli', zh: '跳过岁月之线' };
   var UI = { en: ['The Thread of Ages'], fr: ['Le Fil des âges'], it: ['Il filo dei secoli'], zh: ['岁月之线'] };
   var box, sp, fr, sl, sk, lang = '', H = 0, S = 0, Z = true, ready = false, raf = 0, lastY = -1;
