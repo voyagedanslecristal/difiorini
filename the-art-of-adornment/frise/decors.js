@@ -199,13 +199,14 @@
     if (mv || dirty) TD = t;
   }
   function leve() { if (cvs.style.opacity !== '') { cvs.style.transition = 'opacity .5s'; cvs.style.opacity = ''; } }   // la première vraie image est peinte : la toile paraît
+  function long(a, b) { var l = b - a; return l < 9 ? .34 * l : 3.4; }     // la durée du passage vers l'époque suivante : plus brève au sortir d'une époque courte, qui sans cela ne se verrait jamais tout à fait
   function fond(S, Kk, z, W, H, cm) {
     if (!glok) return;
     var D = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(5.2e6 / (W * H))) * ECH, w = Math.round(W * D), h = Math.round(H * D);
     if (cvs.width !== w || cvs.height !== h) { cvs.width = w; cvs.height = h; dirty = 1; }
     /* l'époque où l'on est, celle qui vient, et le passage de l'une à l'autre : dans la brume, juste avant le seuil */
-    var i = 0; while (i < Kk.length - 1 && z >= Kk[i + 1].z - .6) i++;
-    var zn = Kk[i + 1] ? Kk[i + 1].z : 1e9, T = sm2((z - (zn - 3.4)) / 2.8), M = Math.pow(Math.sin(Math.PI * T), 1.3) * .9;
+    var i = 0; while (i < Kk.length - 1 && z >= Kk[i + 1].z - .18 * long(Kk[i].z, Kk[i + 1].z)) i++;
+    var zn = Kk[i + 1] ? Kk[i + 1].z : 1e9, lg = long(Kk[i].z, zn), T = sm2((z - (zn - lg)) / (.82 * lg)), M = Math.pow(Math.sin(Math.PI * T), 1.3) * .9;
     var GR = window.ZGRAND; if (GR && i >= GR.de - 2) GR.prepare(gl, z);
     var gr = GR && GR.pret() ? (i >= GR.de ? 1 : i + 1 === GR.de ? T : 0) : 0, GL = gr > 0 ? GR.lum(z) : null; if (gr) vit(z);   // gr : la part du grand ciel ; il vit, il se redessine donc même à l'arrêt
     if (gr >= 1) M = 0;
@@ -275,7 +276,7 @@
           };
           if (o.a) fn(o); else o.cb = fn;
         }
-        L.push({ c: c, X: X, ua: ua, an: c.an == null ? .5 : c.an, zp: zc + K * X / ua - K, hw: c.t * X / ua, z0: k ? z0 : -1e9, z1: z1, el: null, on: 0, hh: -1 });   // zc : l'instant de son portrait
+        L.push({ c: c, X: X, ua: ua, an: c.an == null ? .5 : c.an, zp: zc + K * X / ua - K, hw: c.t * X / ua, z0: k ? z0 : -1e9, z1: z1, lg: long(z0, z1), el: null, on: 0, hh: -1 });   // zc : l'instant de son portrait
       });
     });
   }
@@ -284,7 +285,15 @@
     if (c.r) d.className = 'r';
     q.lw = o.w / D; q.lh = o.h / D; d.style.width = q.lw.toFixed(1) + 'px'; d.style.height = q.lh.toFixed(1) + 'px';
     if (c.o) { var sh = document.createElement('i'); sh.className = 'o'; sh.style.left = (c.o[0] * 100) + '%'; sh.style.right = ((1 - c.o[1]) * 100) + '%'; sh.style.bottom = (((c.e || 0) - .04) * 100).toFixed(1) + '%'; d.appendChild(sh); }   // l'ombre de contact, sous le pied seulement
-    im = new Image(); im.alt = ''; im.decoding = 'async'; im.src = 'd/' + c.f + '.webp?v=' + DV; d.appendChild(im);
+    if (c.bat) {                                           // un papillon : la même image deux fois, chacune coupée le long du corps (bat : le haut et le bas de ce corps, en parts de l'image) ; les deux moitiés se replient ensemble, comme un papier plié
+      var bx = c.bat[2] - c.bat[0], by = c.bat[3] - c.bat[1], lig = [[c.bat[0] - 4 * bx, c.bat[1] - 4 * by], [c.bat[0] + 5 * bx, c.bat[1] + 5 * by]]; q.ai = [];
+      q.ax = Math.atan2(by * o.h, bx * o.w) - Math.PI / 2;
+      [-1, 1].forEach(function (k) {
+        var P = [[lig[0][0] - k * .002, lig[0][1]], [lig[1][0] - k * .002, lig[1][1]], [lig[1][0] + k * 9, lig[1][1]], [lig[0][0] + k * 9, lig[0][1]]], a = new Image();
+        a.alt = ''; a.decoding = 'async'; a.src = 'd/' + c.f + '.webp?v=' + DV; a.style.clipPath = a.style.webkitClipPath = 'polygon(' + P.map(function (v) { return (v[0] * 100).toFixed(2) + '% ' + (v[1] * 100).toFixed(2) + '%'; }).join() + ')';
+        a.style.transformOrigin = ((c.bat[0] + c.bat[2]) * 50).toFixed(2) + '% ' + ((c.bat[1] + c.bat[3]) * 50).toFixed(2) + '%'; d.appendChild(a); q.ai.push(a);
+      });
+    } else { im = new Image(); im.alt = ''; im.decoding = 'async'; im.src = 'd/' + c.f + '.webp?v=' + DV; d.appendChild(im); }
     if (c.s) {                                             // son ancrage, posé devant le pied : l'ombre de contact, la terre du talus jusqu'au sol, les touffes d'herbe (image s-…, qui déborde de 10 % de chaque côté et de 9 % en bas)
       var so = new Image(); so.alt = ''; so.decoding = 'async'; so.style.cssText = 'left:-10%;top:80%;width:120%;height:29%'; so.src = 'd/s-' + c.f.slice(2) + '.webp?v=' + DV; d.appendChild(so);
     }
@@ -316,6 +325,17 @@
     }
     return null;
   }
+  /* Ce qui vole : une altitude (y, en hauteurs de scène au-dessus de l'horizon, au moment où l'on passe dessous), un écart à l'axe (X), et sa route de côté (dx : de combien il
+     s'éloigne de l'axe à chaque pas du temps). Il plane et se balance à peine ; un papillon replie ses deux ailes. Rien de tout cela quand l'appareil demande moins de mouvement */
+  function vole(q, z, s, o, W, H, VX, VY) {
+    var c = q.c, t = CALME ? 0 : window.__TPS != null ? window.__TPS : performance.now() / 1000, h = q.hw * H, f = q.ph || (q.ph = 1 + (q.zp * 7.31) % 6), b = c.ba == null ? 1 : c.ba;
+    if (W <= 760) h = Math.min(h, (c.lp || .4) * W * o.h / o.w);
+    q.Hp = h * s; q.Wp = q.Hp * o.w / o.h;
+    q.X0 = VX + c.c * (c.X + (c.dx || 0) * (z - c.zc)) * W * s - q.Wp / 2 + (Math.sin(t * .43 + f) * .12 + Math.sin(t * .91 + 2 * f) * .05) * q.Wp * b;
+    q.Y0 = VY - c.y * H * s - q.Hp / 2 + (Math.sin(t * .67 + 3 * f) * .09 + Math.sin(t * 1.23 + f) * .04) * q.Hp * b;
+    q.ro = (c.ro || 0) + Math.sin(t * .52 + f) * 3.2 * b;
+    if (c.bat) { var g = Math.sin(t * .8 + f) + .5 * Math.sin(t * 1.7 + 2 * f), v = cla(.5 + .7 * g); q.pli = CALME ? 1 : 1 - (.16 + .5 * v) * (.5 - .5 * Math.cos(t * 7.4 + f + 2.2 * Math.sin(t * .8 + f))); }   // tantôt il bat des ailes, tantôt il plane, ailes ouvertes
+  }
   function frame() {
     requestAnimationFrame(frame);
     var st = window.__zst && window.__zst(); if (!st || !st.on || !st.s || !st.k || !st.k.length) return;
@@ -328,23 +348,31 @@
     if (!(tick % 3)) RT = titre(S, W);
     var vu = 0, tg = 0, td = 0, tt = 0, zg = -1e9, zd = -1e9, zt = -1e9, VX = W * .5, VY = H * cm[0], CH = H * cm[1], PET = W <= 760;
     L.forEach(function (q) {
-      var c = q.c, o = IM[c.f], di = K + q.zp - z, show = o.ok && di > .4 && di < 60, s, u, a = 0;
+      var c = q.c, o = IM[c.f], P = c.po, di = K + q.zp - z, show = o.ok && di > (P ? .15 : .4) && di < 60, s, u, a = 0;
       if (show) {
         s = K / di; u = q.X * s;                           // u : écart de son ancre à l'axe, en largeurs de scène
         q.Hp = q.hw * H * s;
-        if (PET) {                                         // un téléphone est étroit : une pièce trop large n'y montrait que des bouts de branches en l'air. Elle y est plus petite : on la voit entière, du pied à la cime
+        if (P) {                                           // un portique entier (voir decors-liste.js) : on passe dessous. Il a la vraie place d'un objet posé là, son pied avance avec le sol
+          var s1 = K / (K + q.zp - (P.z == null ? q.zp : P.z)), h1 = Math.max(q.hw * H, .52 * W / (P.x * s1)), sh = Math.min(P.r, Math.max(0, P.m - (P.o || .44) * W / (h1 * s1)));
+          q.Hp = h1 * s;
+        } else if (PET) {                                         // un téléphone est étroit : une pièce trop large n'y montrait que des bouts de branches en l'air. Elle y est plus petite : on la voit entière, du pied à la cime
           if (c.g) { u -= c.du || 0; if (c.du) q.Hp *= 1.05; } else q.Hp = Math.min(q.Hp, (c.lp || .5) * W * o.h / o.w * s * q.X / q.ua);
         }
         else if (c.lg) q.Hp = Math.min(q.Hp, c.lg * W * o.h / o.w * u / q.ua);   // lg : la plus grande largeur d'un premier plan, en largeurs d'écran. Sur un écran haut, la roche de la caverne débordait tant qu'on n'en voyait que des morceaux seuls au bord
         q.Wp = q.Hp * o.w / o.h;
         var xa = VX + c.c * u * W; q.X0 = c.c < 0 ? xa + q.an * q.Wp - q.Wp : xa - q.an * q.Wp;
-        q.Y0 = VY + CH * (c.g || 1) * s + (c.e || 0) * q.Hp - q.Hp;   // g : une pièce de premier plan a son pied plus bas que l'écran
+        if (P) q.X0 = VX + (P.a - c.c * sh) * q.Hp;   // sur un écran étroit, ses deux moitiés se rapprochent (sh)
+        if (c.vo) vole(q, z, s, o, W, H, VX, VY);
+        else q.Y0 = VY + CH * (c.g || 1) * s + (c.e || 0) * q.Hp - q.Hp;   // g : une pièce de premier plan a son pied plus bas que l'écran
         if (c.g) q.Y0 = Math.max(q.Y0, 1.1 * H - q.Hp);       // et son pied toujours sous le bas de la scène : sur un téléphone, où l'horizon est haut, les rochers de la caverne flottaient au-dessus du sol
         if (c.g && c.h) q.Y0 = Math.min(q.Y0, -c.h * q.Hp);   // un premier plan garde toujours son haut au-dessus de l'écran : il n'a pas à paraître en transparence
         a = sm2((u / q.ua - .3) / .25);                    // elle sort de l'air du lointain
         var bi = c.c < 0 ? VX - (q.X0 + q.Wp * (1 - (o.m || 0))) : q.X0 + q.Wp * (o.m || 0) - VX;   // son bord intérieur (celui de ce qu'on en voit), compté depuis l'axe
-        if (c.bi !== 0) a *= sm2((bi / W - (PET ? .13 : .15)) / .07);     // le milieu reste libre : une pièce ne paraît qu'une fois rangée sur son côté (bi : 0 pour un premier plan déjà en place)
-        a *= sm2((z - (q.z0 - 2.3)) / 1.5) * (1 - sm2((z - (q.z1 - 3.2)) / 1.6));   // rien d'une époque avant son seuil, rien après : le passage se fait dans la brume
+        if (P) a = sm2((s - .2) / .16);
+        else if (c.vo) a = sm2((s - (c.sa || .15)) / .08);
+        else if (c.pr) a = sm2((s - (c.sa || .19)) / .07);                // une pièce proche, à notre échelle : elle paraît au loin, petite, puis on la croise au bord du chemin
+        else if (c.bi !== 0) a *= sm2((bi / W - (PET ? .13 : .15)) / .07);     // le milieu reste libre : une pièce ne paraît qu'une fois rangée sur son côté (bi : 0 pour un premier plan déjà en place)
+        a *= sm2((z - (q.z0 - 2.3)) / 1.5) * (1 - sm2((z - (q.z1 - .94 * q.lg)) / (.47 * q.lg)));   // rien d'une époque avant son seuil, rien après : le passage se fait dans la brume
         if (c.k) a *= sm2(((c.c < 0 ? -q.X0 : q.X0 + q.Wp - W) - .01 * q.Wp) / (.2 * q.Wp));    // un côté de feuille fondu reste hors de l'écran : la pièce ne paraît qu'une fois ce côté sorti
         if (c.tr) a *= 1 - sm2((u * W + c.tr * q.Wp - .49 * W) / (.11 * W));         // une ramure, une voûte ne restent pas en l'air quand leur pied est sorti de l'écran : la pièce s'en va avec lui
         if (c.h && !c.g) a *= sm2((-(q.Y0 + c.h * q.Hp)) / (.04 * H));               // une voûte, un haut coupé restent au-dessus de l'écran
@@ -353,15 +381,17 @@
       if (!show) { if (q.on) { q.el.style.visibility = 'hidden'; q.on = 0; } return; }
       if (!q.el) make(q);
       vu = 1;
-      q.hz = c.g ? .6 * (1 - sm2((z - (q.z0 - 2.3)) / 3.4)) : .7 * (1 - sm2((u / q.ua - (PET ? .5 : .62)) / (PET ? .42 : .6)));   // elle sort de l'air : pâle et sans contraste quand elle paraît, elle prend ses couleurs en venant ; son contour reste net (un premier plan sort de la brume du seuil de son époque)
-      q.el.style.transform = 'translate3d(' + q.X0.toFixed(2) + 'px,' + q.Y0.toFixed(2) + 'px,0) scale(' + (q.Hp / q.lh).toFixed(5) + ')';
+      q.hz = P || c.pr || c.vo ? (c.hz || .46) * (1 - sm2((s - .15) / .4)) : c.g ? .6 * (1 - sm2((z - (q.z0 - 2.3)) / 3.4)) : .7 * (1 - sm2((u / q.ua - (PET ? .5 : .62)) / (PET ? .42 : .6)));   // elle sort de l'air : pâle et sans contraste quand elle paraît, elle prend ses couleurs en venant ; son contour reste net (un premier plan sort de la brume du seuil de son époque)
+      q.el.style.transform = 'translate3d(' + q.X0.toFixed(2) + 'px,' + q.Y0.toFixed(2) + 'px,0) scale(' + (q.Hp / q.lh).toFixed(5) + ')' + (c.vo ? ' translate(' + (q.lw / 2).toFixed(1) + 'px,' + (q.lh / 2).toFixed(1) + 'px) rotate(' + q.ro.toFixed(2) + 'deg) translate(' + (-q.lw / 2).toFixed(1) + 'px,' + (-q.lh / 2).toFixed(1) + 'px)' : '');
+      if (q.ai) { var ra = (q.ax * 180 / Math.PI).toFixed(2), tf = 'rotate(' + ra + 'deg) scaleX(' + q.pli.toFixed(3) + ') rotate(' + (-ra) + 'deg)'; q.ai[0].style.transform = q.ai[1].style.transform = tf; }
       q.el.style.zIndex = c.g ? 860 : Math.max(1, Math.min(860, 500 - Math.round((q.zp - z) * 30)));   // la même échelle que les œuvres : ce qui est plus près passe devant ; un premier plan (g) passe devant tout
       if (Math.abs(q.hz - q.hh) > .006) {
         q.hh = q.hz;
-        q.el.style.filter = q.hz > .004 ? 'contrast(' + ((1 - q.hz) / (1 + .78 * q.hz)).toFixed(3) + ') brightness(' + (1 + .78 * q.hz).toFixed(3) + ') saturate(' + (1 - .35 * q.hz).toFixed(3) + ')' : '';
+        q.el.style.filter = q.hz <= .004 ? '' : c.nu ? 'brightness(' + (1 - .62 * q.hz).toFixed(3) + ') saturate(' + (1 - .3 * q.hz).toFixed(3) + ')'   // la nuit, le lointain est plus sombre, pas plus pâle
+          : 'contrast(' + ((1 - q.hz) / (1 + .78 * q.hz)).toFixed(3) + ') brightness(' + (1 + .78 * q.hz).toFixed(3) + ') saturate(' + (1 - .35 * q.hz).toFixed(3) + ')';
       }
       q.el.style.opacity = a.toFixed(3);
-      if (c.s && c.pi && !c.g && FN < 4) { var p0 = c.r ? 1 - c.pi[1] : c.pi[0], p1 = c.r ? 1 - c.pi[0] : c.pi[1], j4 = FN++ * 4; FP[j4] = q.X0 + (p0 + p1) / 2 * q.Wp; FP[j4 + 1] = q.Y0 + c.pi[2] * q.Hp; FP[j4 + 2] = c.c * (p1 - p0) / 2 * q.Wp; FP[j4 + 3] = a * (1 - .8 * q.hz); }
+      if (c.pi && !c.g && FN < 4) { var p0 = c.r ? 1 - c.pi[1] : c.pi[0], p1 = c.r ? 1 - c.pi[0] : c.pi[1], j4 = FN++ * 4; FP[j4] = q.X0 + (p0 + p1) / 2 * q.Wp; FP[j4 + 1] = q.Y0 + c.pi[2] * q.Hp; FP[j4 + 2] = c.c * (p1 - p0) / 2 * q.Wp; FP[j4 + 3] = a * (1 - .8 * q.hz); }
       if (!q.on) { q.el.style.visibility = 'visible'; q.on = 1; }
       var t;                                               // la pièce la plus proche derrière chaque titre décide de sa couleur
       if (-di > zg && (t = couvre(q, RG))) { zg = -di; tg = t; }

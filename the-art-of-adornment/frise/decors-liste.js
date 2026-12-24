@@ -16,12 +16,24 @@
   var ANCRE = ' 387300a 358706 387300b 359052 358697 359108 387301 358941R 357991 387352G 387352D 387312G 387312D 359274a 359273 ';
   /* où leur pied touche le sol : du bord gauche au bord droit (parts de la largeur de l'image) et à quelle hauteur ; le sol peint y porte leur ombre */
   var PIED = { '387300a': [.02, .98, .985], 358706: [0, .46, .965], '387300b': [.05, .98, .962], 359052: [.03, .97, .975], 358697: [.02, .97, .98], 359108: [.02, .98, .965], 387301: [.76, 1, .972], '358941R': [.43, 1, .985],
-    357991: [.05, .97, .963], '387352G': [.02, .77, .958], '387352D': [.13, .95, .958], '387312G': [.02, .6, .97], '387312D': [.4, 1, .968], '359274a': [.04, .97, .985], 359273: [.02, .94, .985] };
+    357991: [.05, .97, .963], '387352G': [.02, .77, .958], '387352D': [.13, .95, .958], '387312G': [.02, .6, .97], '387312D': [.4, 1, .968], '359274a': [.04, .97, .985], 359273: [.02, .94, .985], 'grotteG': [0, .464, .987], 'grotteD': [.02, 1, .987], '12306D': [.02, 1, .95], '12306G': [0, .97, .94], 11131: [.02, 1, .985], 358987: [.03, 1, .982], '12106G': [.06, .97, .965], '12106D': [.04, 1, .98], 'fluteG': [0, .36, .985], 'fluteD': [.5, 1, .985], '395714T': [.03, .98, .985], '395714R': [.02, .98, .975], 'glaceG': [0, .53, .985], 'glaceD': [.47, 1, .985] };
+  /* un portique entier : la maquette telle que Cicéri l'a découpée, voûte comprise, en deux moitiés qui se recouvrent (la droite passe devant). On passe dessous.
+     po : a (son bord gauche, compté depuis l'axe du passage), m (la demi-ouverture de ce côté), r (de combien cette moitié peut se rapprocher sur un écran étroit),
+     x (ce qu'elle couvre vers l'extérieur) : tout en hauteurs de l'image ; z : l'instant où elle doit couvrir tout l'écran. Un téléphone prend l'image légère (…-p) */
+  var PETIT = Math.min(window.innerWidth, window.innerHeight) <= 520;
+  function porte(f, c, zc, t, po, o) { o = o || {}; o.X = 1; o.zc = zc; o.po = po; o.e = o.e || 0; o.pi = o.pi || PIED[f]; var q = p(f, c, 1, t, o); if (PETIT) q.f += '-p'; return q; }
+  /* une pièce proche, à notre échelle, plantée au bord du chemin : z (le moment où l'on arrive à sa hauteur), t (sa hauteur alors, en hauteurs de scène), X (son écart à l'axe, en largeurs) */
+  function pres(f, c, z, t, o) { o = o || {}; o.X = o.X || .4; o.zc = z; o.pr = 1; o.e = o.e || 0; o.an = o.an || 0; o.lp = o.lp || 3; var q = p(f, c, o.X, t, o); if (PETIT && o.leg) q.f += '-p'; return q; }   // leg : une image allégée existe pour les téléphones (…-p)
+  /* ce qui vole : z (le moment où l'on passe dessous), t (sa hauteur alors, en hauteurs de scène), X (son écart à l'axe), y (son altitude au-dessus de l'horizon), dx (sa route de côté), bat (l'axe du corps d'un papillon : ses ailes se replient) */
+  function vol(f, c, z, t, X, y, o) { o = o || {}; o.X = X; o.y = y; o.zc = z; o.vo = 1; o.e = 0; return p(f, c, X, t, o); }
+  /* une petite chose posée au bord du chemin (un coquillage, une fleur, une pierre) : même place qu'une pièce proche, avec son ombre de contact */
+  function sol(f, c, z, t, X, o) { o = o || {}; o.X = X; o.o = o.o || [.03, .97]; o.lp = o.lp || .34; o.e = o.e || .01; return pres(f, c, z, t, o); }
   function p(f, c, ua, t, o) { o = o || {}; o.f = 'p-' + f; if (o.s == null && ANCRE.indexOf(' ' + f + ' ') >= 0 && !/[?&]anc=0/.test(location.search)) o.s = 1; if (PIED[f]) o.pi = PIED[f]; o.c = c; o.ua = ua; o.t = t; if (o.e == null) o.e = .115; return o; }
   function deux(f, ua, t, o) { o = o || {}; var a = {}, b = {}, n; for (n in o) { a[n] = o[n]; b[n] = o[n]; } return [p(f + 'G', -1, ua, t, a), p(f + 'D', 1, ua, t, b)]; }   // les deux moitiés d'un portique, de part et d'autre
   function plat(l) { return [].concat.apply([], l); }
   window.__DECORS = {
-    0: [{ n: 'La caverne', pl: [p('387341G', -1, .27, 1.6, { an: .36, h: .27, zc: -.3, X: 6, g: 34, e: 0, bi: 0, du: .1, lg: .74 }), p('387341D', 1, .27, 1.6, { an: .4, h: .27, zc: -.3, X: 6, g: 34, e: 0, bi: 0, du: .1, lg: .74 })] }],
+    0: [{ n: 'La grotte', pl: [porte('grotteG', -1, -.3, 1.05, { a: -.766, m: .44, r: .2, x: .74, z: -.3 }), porte('grotteD', 1, -.3, 1.05, { a: .173, m: .5, r: .1, x: .8, z: -.3 })] }],
+    '0z': [{ n: 'La caverne', pl: [p('387341G', -1, .27, 1.6, { an: .36, h: .27, zc: -.3, X: 6, g: 34, e: 0, bi: 0, du: .1, lg: .74 }), p('387341D', 1, .27, 1.6, { an: .4, h: .27, zc: -.3, X: 6, g: 34, e: 0, bi: 0, du: .1, lg: .74 })] }],
     1: [{ n: 'Palmiers, olivier et temple', pl: [
       p('387300a', -1, .3, .52, { an: 0, u: 0 }), p(358706, 1, .3, .36, { an: 0, u: .22 }), p('387300b', -1, .3, .52, { an: 0, u: .45 }),
       p(359052, 1, .3, .55, { an: 0, u: .68 }), p(358697, -1, .3, .4, { an: 0, u: .92 })] }],
@@ -32,7 +44,18 @@
     /* le XIXe siècle : une promenade sous les platanes, le long d'une balustrade à vases, puis un bosquet qui abrite une statue de jardin.
        L'allée est très grande : son haut (bord de feuille) reste au-dessus de l'écran, son côté extérieur en dehors ; on voit les troncs, la balustrade, le vase.
        Le bosquet est une petite maquette entière (découpe de Cicéri à gauche, contour repris à la main à droite) : il se voit tout entier */
-    6: [{ n: 'L\u2019allée de platanes et le bosquet à la statue', pl: [p('359274a', -1, .26, .78, { an: 0, k: 1, h: .03, e: .12, u: .15 }), p(359273, 1, .3, .6, { an: 0, e: .07, u: .62 })] }]
+    6: [{ n: 'L\u2019allée de platanes et le bosquet à la statue', pl: [p('359274a', -1, .26, .78, { an: 0, k: 1, h: .03, e: .12, u: .15 }), p(359273, 1, .3, .6, { an: 0, e: .07, u: .62 })] }],
+    /* l'Art déco : la terrasse de la villa Vizcaya, sur la mer, en Floride (John Singer Sargent, aquarelle, 1917, Met 12306) : l'urne sur son pilier, l'arbre penché, la balustrade, le pot au palmier */
+    7: [{ n: 'La terrasse sur la mer', pl: [pres(11131, 1, 150.7, 1.8, { X: .24, leg: 1 }), pres('12306G', -1, 152.7, 1.25, { X: .27 }), pres('12306D', 1, 155.2, 1.05, { X: .27 }),
+      sol('coq1', -1, 150.5, .2, .3), sol('coq5', 1, 152.3, .13, .36), sol('coq3', -1, 154, .13, .34), sol('coq2', 1, 153.7, .16, .3), sol('coq4', -1, 155.5, .13, .3),
+      vol('aigrette', -1, 151.9, .3, .2, .36, { dx: .02 })] }],
+    /* les Trente Glorieuses : Grenade, pour l'Alhambra de 1968. Les cyprès et les fleurs du jardin (Sargent, aquarelle, 1912, Met 12106), une porte mauresque (Cicéri, Met 358987, teintée d'ocre rose) */
+    8: [{ n: 'Les jardins de Grenade', pl: [pres('12106G', -1, 159.9, 1.6, { X: .25, leg: 1 }), pres(358987, 1, 161.2, 1.75, { X: .27, leg: 1 }), sol('grenade1', 1, 159.7, .19, .34), sol('grenade2', -1, 161.7, .25, .3), vol('hirondelle', 1, 160.7, .22, .2, .4, { dx: -.03 })] }],
+    /* le temps présent : on passe sous le rocher de La Flûte enchantée pour entrer dans la salle des étoiles, deux décors de Karl Friedrich Schinkel pour l'Opéra de Berlin (1815-1816 ; aquatintes coloriées à la main, 1847-1849, Met 395714 et 359883) */
+    9: [{ n: 'Le rocher de La Flûte enchantée', pl: [porte('fluteG', -1, 163.7, 1.05, { a: -.787, m: .44, r: .2, x: .62 }), porte('fluteD', 1, 163.7, 1.05, { a: -.111, m: .5, r: .16, x: .62 }), pres('395714R', -1, 165.7, .6, { X: .2, nu: 1, hz: .7 }), pres('395714T', 1, 167.4, 1.5, { X: .23, nu: 1, hz: .7 }),
+      vol('lichenee', -1, 166.2, .2, .2, .22, { nu: 1, bat: [.27, .93, .46, .55] }), vol('paon', 1, 164.9, .17, .17, .3, { nu: 1, bat: [.52, .1, .555, .95] }),
+      vol('nuee5', 1, 168.9, .42, .34, .5, { nu: 1, ba: .25 }), vol('nuee4', -1, 169.9, .3, .36, .42, { nu: 1, ba: .25 }), sol('nassa', -1, 171.7, .15, .15, { nu: 1, hz: .5 }),
+      porte('glaceG', -1, 171.55, 1.05, { a: -1.0411, m: .41, r: .26, o: .3, x: 1, z: 171.2 }, { nu: 1, hz: .75 }), porte('glaceD', 1, 171.55, 1.05, { a: -.1526, m: .4, r: .26, o: .3, x: 1, z: 171.2 }, { nu: 1, hz: .75 })] }]
   };
   /* Les toiles de fond : f (fichier), a (largeur / hauteur), vh (ligne d'horizon, part de la hauteur de la toile), w (largeur à l'écran, en largeurs de scène),
      cx (décalage, idem), fl, ft (fondus des côtés et du haut, parts de la toile, pour une toile plus étroite que la scène), fb (bande de sol lointain sous l'horizon, part de la hauteur de scène),
@@ -44,7 +67,10 @@
     { f: 'f-387327', a: 1.9769, vh: .75, w: 1.1, cx: 0, fl: 0, ft: 0, fb: .05, v: .1, vb: .5, ciel: [234, 228, 218], brume: [242, 238, 227], sol: [[228, 216, 192], [208, 187, 150]] },      // la Renaissance : la côte italienne (Cicéri, 387327)
     { f: 'f-337694', a: 2.2409, vh: .9627, w: 1.1, cx: 0, fl: 0, ft: 0, fb: .02, v: .22, vb: .4, ciel: [206, 214, 208], brume: [234, 230, 218], sol: [[228, 220, 202], [206, 193, 166]] },        // le Grand Siècle : Versailles vu des jardins (Lespinasse, 337694)
     { f: 'f-387326', a: 2.0117, vh: .7405, w: 1.1, cx: 0, fl: 0, ft: 0, fb: .07, v: .06, vb: .5, ciel: [226, 221, 208], brume: [234, 233, 221], sol: [[216, 215, 188], [174, 174, 132]] },   // les Lumières : le lac du parc (Cicéri, 387326)
-    { f: 'f-437314', a: 2.5267, vh: .9085, w: 1.2, cx: -.09, fl: 0, ft: .3, fb: .04, v: .18, vb: .45, ciel: [214, 216, 211], brume: [232, 229, 220], sol: [[222, 214, 198], [200, 187, 162]] }     // le XIXe siècle : le ciel et les toits de Paris au-dessus des Tuileries (Pissarro, 437314)
+    { f: 'f-437314', a: 2.5267, vh: .9085, w: 1.2, cx: -.09, fl: 0, ft: .3, fb: .04, v: .18, vb: .45, ciel: [214, 216, 211], brume: [232, 229, 220], sol: [[222, 214, 198], [200, 187, 162]] },    // le XIXe siècle : le ciel et les toits de Paris au-dessus des Tuileries (Pissarro, 437314)
+    { f: 'f-12239', a: 1.7279, vh: .7223, w: 1.14, cx: 0, fl: 0, ft: 0, fb: .06, v: .05, vb: .4, ciel: [186, 192, 200], brume: [238, 230, 212], sol: [[232, 222, 200], [212, 196, 164]] },      // l'Art déco : le soir sur la mer (John Singer Sargent, aquarelle, 1905-1906, Met 12239)
+    { f: 'f-10508', a: 1.6484, vh: .8, vm: .62, hc: .1, w: 1.04, cx: 0, fl: 0, ft: 0, fb: .06, v: .2, vb: .5, ciel: [190, 204, 214], brume: [240, 231, 212], sol: [[232, 220, 194], [212, 192, 156]] },      // les Trente Glorieuses : la colline de l'Alhambra, à Grenade (Samuel Colman, huile, 1865, Met 10508)
+    { f: 'f-359883', a: 2.3115, vh: .98, vm: .9, w: 1.05, cx: 0, fl: 0, ft: 0, fb: .035, v: 0, vb: .3, nuit: 1, ciel: [34, 48, 78], brume: [176, 142, 118], sol: [[214, 196, 172], [186, 168, 144]] }       // le temps présent : la salle des étoiles, au palais de la Reine de la Nuit (Karl Friedrich Schinkel, décor de La Flûte enchantée, Met 359883), élargie étoile par étoile
   ];
   /* Les trois dernières époques : décors à l'essai, pas encore choisis. Rien n'entre en scène sans ?fx= dans l'adresse de la frise,
      une lettre par époque : ?fx=7a,8b,9a. (?ad=1, le premier essai, vaut 7a.)
