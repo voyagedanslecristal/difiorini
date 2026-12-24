@@ -19,6 +19,17 @@
 .pz1 .pz-b{flex-direction:column;gap:17px;margin:auto 0}.pz1 .pz-b>div{display:grid;grid-template-columns:150px 1fr;align-items:baseline}.pz1 .pz-b .t{margin:0;font-size:25px}
 .pz1 .pz-bas{flex-direction:column;gap:16px}.pz1 .pz-p{display:grid;grid-template-columns:repeat(3,max-content);gap:12px 34px}.pz1 .pz-r{margin-top:26px;max-width:470px}.pz1 .pz-f{margin-top:10px}
 .pz1 .pz-i{position:absolute;right:auto;left:calc(50% + 0px);bottom:30px;display:none}
+/* 4 : la carte entière, traversée par le titre */
+.pz4 .pz-t{position:absolute;left:clamp(40px,5vw,84px);right:clamp(40px,5vw,84px);top:calc(var(--y) - 6.6vw)}.pz4 .pz-w{width:100%}.pz4 .pz-s{width:22%;margin:0 auto 1.6vw}
+.pz4 .pz-sol{display:flex;flex-direction:column;flex:1;padding:calc(var(--y) + var(--r) + 60px) clamp(40px,5vw,84px) 26px}.pz4 .pz-d{position:absolute;right:clamp(40px,5vw,84px);top:44px;font-size:12px}.pz4 .pz-i{position:absolute;left:clamp(40px,5vw,84px);top:46px}
+.pz4 .pz-b{margin-top:auto}.pz4 .pz-bas{margin-top:22px}.pz4 .pz-fin{margin-top:8px}
+/* 5 : les deux hémisphères aux bords */
+.pz5 .pz-g{flex:1;width:min(40vw,660px);margin:0 auto;padding:clamp(50px,8vh,84px) 0 26px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.pz5 .pz-t{width:100%}.pz5 .pz-s{width:32%;margin:0 auto 14px}.pz5 .pz-w{width:100%}.pz5 .pz-d{margin-top:24px;display:grid;grid-template-columns:1fr auto 1fr}.pz5 .pz-d .a2{text-align:left}
+.pz5 .pz-b{flex-direction:column;gap:16px;margin:auto 0}.pz5 .pz-b .t{margin-top:2px;font-size:24px}.pz5 .pz-bas{flex-direction:column;align-items:center;gap:16px}.pz5 .pz-p{display:grid;grid-template-columns:repeat(3,max-content);gap:12px 30px}.pz5 .pz-i{margin-top:26px}.pz5 .pz-r{margin-top:6px;max-width:470px;text-wrap:balance}.pz5 .pz-f{margin-top:10px}
+/* 6 : la coupole suspendue */
+.pz6{padding:0 clamp(40px,5vw,84px) 26px}.pz6 .pz-t{position:relative;padding-top:calc(min(47vh,30vw) + 78px);margin-top:auto}.pz6 .pz-s{width:22%;margin-bottom:1.6vw}.pz6 .pz-w{width:100%}.pz6 .pz-d{position:absolute;right:0;bottom:calc(9.38% + 7.6vw);font-size:13.5px}
+.pz6 .pz-b{margin-top:40px}.pz6 .pz-bas{margin-top:34px}.pz6 .pz-fin{margin-top:14px}
 /* 2 */
 .pz2{padding:26px clamp(40px,5vw,84px) 30px}.pz2 .pz-i{text-align:center}.pz2 .pz-t{position:relative;margin-top:auto;padding-top:300px}.pz2 .pz-t svg{color:transparent;fill:transparent}.pz2 .pz-s{width:24.2%;margin-bottom:2.3vw}.pz2 .pz-w{width:100%}.pz2 .pz-d{position:absolute;right:0;bottom:calc(9.38% + 9vw);font-size:14px}
 .pz2 .pz-b{margin-top:52px}.pz2 .pz-bas{margin-top:46px}.pz2 .pz-fin{margin-top:22px}
@@ -36,4 +47,7 @@
 .pz1 .pz-g{padding:58px 24px calc(100vw*1.2 + 96px)}.pz1 .pz-s{width:34%;margin-bottom:10px}.pz1 .pz-w{width:100%}.pz1 .pz-d{margin-top:20px}.pz1 .pz-b{margin:42px 0 38px}.pz1 .pz-r{margin-top:30px}.pz1 .pz-f{margin-top:18px}.pz1 .pz-i{display:none}
 .pz2{padding:24px 22px 26px}.pz2 .pz-t{padding-top:340px;display:flex;flex-direction:column}.pz2 .pz-t svg{fill:transparent}.pz2 .pz-s{width:36%;margin-bottom:12px}.pz2 .pz-w{width:100%}.pz2 .pz-d{order:3;margin-top:24px}.pz2 .pz-b{margin:40px 0 36px}.pz2 .pz-fin{margin-top:30px}
 .pz3 .pz-t{position:absolute;left:52px;right:52px;top:calc(var(--y) - var(--r)*.62)}.pz3 .pz-s{width:34%;margin-bottom:8px}.pz3 .pz-t.c{color:#FBF3E2}.pz3 .pz-i{margin:10px 0 40px}.pz3 .pz-sol{padding:calc(var(--y) + 26px) 22px 26px}.pz3 .pz-b{margin-bottom:38px}.pz3 .pz-fin{margin-top:30px}
+.pz4 .pz-t{position:absolute;left:12px;right:12px;top:calc(var(--y) - 40px)}.pz4 .pz-s{width:32%;margin-bottom:8px}.pz4 .pz-sol{padding:calc(var(--y) + var(--r) + 54px) 22px 26px}.pz4 .pz-i{margin:10px 0 0}.pz4 .pz-b{margin:36px 0}.pz4 .pz-fin{margin-top:30px}
+.pz5 .pz-g{padding:calc(72vw + 64px) 22px calc(72vw + 60px)}.pz5 .pz-s{width:34%;margin-bottom:10px}.pz5 .pz-d{margin-top:20px}.pz5 .pz-b{margin:38px 0 34px}.pz5 .pz-i{margin-top:28px}.pz5 .pz-r{margin-top:8px}.pz5 .pz-f{margin-top:18px}
+.pz6{padding:440px 22px 26px}.pz6 .pz-s{width:34%;margin-bottom:10px}.pz6 .pz-t{display:flex;flex-direction:column}.pz6 .pz-d{order:3;margin-top:20px}.pz6 .pz-b{margin:38px 0 34px}.pz6 .pz-fin{margin-top:28px}
 }
