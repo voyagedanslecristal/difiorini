@@ -1722,9 +1722,10 @@
     imsEl.querySelector('.n').textContent = n ? n + (n > 1 ? ' images changées' : ' image changée') : 'Les images retenues partout';
   }
   /* la vignette du lieu sous le texte, quand le relief ou la carte gravée sont validés */
+  var GRAIN = '<svg class="pt" viewBox="0 0 80 80" aria-hidden="true"><defs><radialGradient id="mp-gr"><stop offset="0" stop-color="#F1EADB"/><stop offset=".45" stop-color="#F1EADB" stop-opacity=".94"/><stop offset="1" stop-color="#F1EADB" stop-opacity="0"/></radialGradient></defs><circle cx="40" cy="40" r="17" fill="url(#mp-gr)"/><circle class="o" cx="40" cy="40" r="9.5" fill="none" stroke="#9A7025" stroke-width=".5"/><circle cx="40" cy="40" r="1.9" fill="#26221E"/></svg>';
   function vgShow(fg, k, c) {
     var v = fg.querySelector('.vg'); if (v && v.dataset.k === k + c) return; if (v) v.parentNode.removeChild(v);
-    v = el('span', 'vg ' + c + (c === 'o' && OCAD[k] ? ' cad' : '')); v.dataset.k = k + c; v.innerHTML = '<span class="in"><img alt="" decoding="async" src="' + (c === 'o' ? objSrc(k) : czSrc(k, c === 'r' ? '-v' : '-c')) + '"></span>'; fg.appendChild(v);
+    v = el('span', 'vg ' + c + (c === 'o' && OCAD[k] ? ' cad' : '')); v.dataset.k = k + c; v.innerHTML = '<span class="in"><img alt="" decoding="async" src="' + (c === 'o' ? objSrc(k) : czSrc(k, c === 'r' ? '-v' : '-c')) + '">' + (c === 'c' ? GRAIN : '') + '</span>'; fg.appendChild(v);
     fg.classList.add('mp-vgon');
   }
   function vgHide(fg) { var v = fg && fg.querySelector('.vg'); if (v) v.parentNode.removeChild(v); if (fg) fg.classList.remove('mp-vgon'); }
@@ -1813,8 +1814,8 @@
     '#atlas.mp-t168 #nc .nk{display:none}' +
     '#mp-ai .vg{position:absolute;left:0;top:0;width:100%;height:100%;display:block;animation:mpdf .7s ease both}#mp-ai .vg .in{position:relative;display:block;height:100%;aspect-ratio:800/380;max-width:100%}#mp-ai .vg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 50%}' +
     '#mp-ai .vg.r img{mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 50%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 50%,transparent 100%)}' +
-    /* 24 décembre (Laura-Rachel) : « la bille du lieu doit se voir davantage, et pulser subtilement » ; perle d'or, étoile, point grenat et lueur refusés : le même point cerclé, plus grand, plus foncé, qui bat à peine */
-    '#mp-ai .vg.c .in::after{content:"";position:absolute;left:50%;top:50%;width:17px;height:17px;margin:-8.5px 0 0 -8.5px;border-radius:50%;box-shadow:inset 0 0 0 1.8px #5E4214,0 0 0 4px rgba(244,239,230,.95);background:radial-gradient(circle,#5E4214 0 3.2px,#F4EFE6 3.8px);animation:mpbat 3.2s ease-in-out infinite}@keyframes mpbat{0%,100%{transform:scale(.88)}50%{transform:scale(1.14)}}@keyframes mpbat0{0%,100%{opacity:.7}50%{opacity:1}}' +
+    /* 24 décembre (Laura-Rachel) : le point du lieu « doit se voir davantage, et pulser subtilement », « plus délicat, plus fin » ; choisi : « Le grain », un grain noir, un anneau d'or d'un demi-pixel qui paraît et s'efface */
+    '#mp-ai .vg.c .pt{position:absolute;left:50%;top:50%;width:80px;height:80px;margin:-40px 0 0 -40px;overflow:visible;pointer-events:none}#mp-ai .vg.c .pt .o{transform-origin:40px 40px;animation:mpgrain 4s ease-in-out infinite}@keyframes mpgrain{0%,100%{transform:scale(.62);opacity:.25}50%{transform:none;opacity:1}}@keyframes mpgrain0{0%,100%{opacity:.25}50%{opacity:1}}' +
     '#mp-ai .vg.c img{-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 58%,transparent 100%)}' +
     '#mp-ai .vg.o .in{aspect-ratio:auto;width:100%}#mp-ai .vg.o img{object-position:0 50%;filter:drop-shadow(0 8px 10px rgba(38,34,30,.2))}' +
     '#mp-ai .vg.o.cad img{inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);filter:none}' +
@@ -1828,7 +1829,7 @@
     '#mp-ich button.all{align-self:flex-end;padding:0 0 1px;font:italic 400 14px/1.2 "EB Garamond","Noto Serif SC",serif;letter-spacing:0;text-transform:none;color:#6E655C;border-bottom:1px solid rgba(38,34,30,.3)}#mp-ich button.all:hover{color:#26221E}' +
     '@media (max-width:860px){#nc #mp-ai.mp-vgon{height:auto;aspect-ratio:800/380}}' +
     '@media (max-width:700px){#mp-czm{width:118px;height:118px;bottom:62px}#mp-czb{bottom:46px;height:34px;padding:0 14px 0 11px}#mp-cz .nm{font-size:20px}#mp-ich button .im{width:64px;height:30px}#mp-ich button .n{width:64px}}' +
-    '@media (prefers-reduced-motion:reduce){#mp-ai .vg.c .in::after{animation:mpbat0 3.6s ease-in-out infinite!important}#mp-cz .pn::after,#mp-cz .sk i,#mp-czc i,#mp-cz.lt .rl .tm,#mp-cz.lt .rl .te{animation:none}}';
+    '@media (prefers-reduced-motion:reduce){#mp-ai .vg.c .pt .o{animation:mpgrain0 4s ease-in-out infinite!important}#mp-cz .pn::after,#mp-cz .sk i,#mp-czc i,#mp-cz.lt .rl .tm,#mp-cz.lt .rl .te{animation:none}}';
 
   /* =====================================================================
      SÉRIE 9 : la place de l'atlas (181 à 183), Opinion (185 à 193) et la Sélection (194 à 201).
