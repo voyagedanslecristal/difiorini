@@ -10,6 +10,8 @@
   var OR = ['heritage', 'diamonds', 'markets', 'maisons', 'clients'];
   var UI = { fr: ['Menu', 'Fermer le menu', 'Rechercher', 'Langue'], en: ['Menu', 'Close the menu', 'Search', 'Language'], it: ['Menu', 'Chiudi il menu', 'Cerca', 'Lingua'], zh: ['菜单', '关闭菜单', '搜索', '语言'] };
   var LG = [['en', 'EN'], ['fr', 'FR'], ['it', 'IT'], ['zh', '中文']];
+  /* propositions du 24 décembre, sans effet sans ?mt=1 à 5 : autre dessin, autre fond, le ciel n'est pas appelé */
+  var V = (/[?&]mt=([1-5])(&|$)/.exec(location.search) || [])[1], FD = { 1: 'iris', 2: 'soleil', 3: 'velours', 4: 'nacre', 5: 'moghol' };
   var f = null, ouvert = false;
   function $(q, r) { return [].slice.call((r || f).querySelectorAll(q)); }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
@@ -23,17 +25,17 @@
     var refs = petits.filter(function (a) { return a.classList.contains('tb-xm'); }), pages = petits.filter(function (a) { return !a.classList.contains('tb-xm'); });
     function li(a) { return '<a href="' + esc(a.getAttribute('href')) + '" data-i="' + petits.indexOf(a) + '">' + esc(a.textContent) + '</a>'; }
     f.lang = l === 'zh' ? 'zh-Hans' : l; f.setAttribute('aria-label', u[0]);
-    f.innerHTML = '<div class="mtl-h"><button type="button" class="mtl-x" aria-label="' + u[1] + '"><i></i><i></i></button><a class="mtl-l" href="./" aria-label="The Art of Adornment">' + (logo ? logo.outerHTML : 'The Art of Adornment') + '</a><button type="button" class="mtl-f" aria-label="' + u[2] + '">' + (loupe ? loupe.outerHTML : '') + '</button></div>' + '<p class="mtl-ci"></p>' +
+    f.innerHTML = (V ? '<div class="mtl-fd" aria-hidden="true"><i></i></div>' : '') + '<div class="mtl-h"><button type="button" class="mtl-x" aria-label="' + u[1] + '"><i></i><i></i></button><a class="mtl-l" href="./" aria-label="The Art of Adornment">' + (logo ? logo.outerHTML : 'The Art of Adornment') + '</a><button type="button" class="mtl-f" aria-label="' + u[2] + '">' + (loupe ? loupe.outerHTML : '') + '</button></div>' + '<p class="mtl-ci"></p>' +
       '<nav class="mtl-r">' + OR.map(function (k, i) {
         var a = lien('a[data-sec="' + k + '"]'); if (!a) return ''; var n = a.textContent.trim();
         return '<a class="mtl-n" style="--i:' + i + '" data-k="' + k + '" href="' + esc(a.getAttribute('href')) + '"><b>' + esc(n) + '</b><em>' + esc(B.ph ? B.ph(k, l) : '') + '</em></a>';
       }).join('') + '</nav>' +
       '<div class="mtl-b"><div class="mtl-e">' + refs.map(li).join('') + '</div><div class="mtl-p">' + pages.map(li).join('') + '</div>' +
       '<div class="mtl-g" role="group" aria-label="' + u[3] + '">' + LG.map(function (x) { return '<button type="button" data-l="' + x[0] + '"' + (x[0] === l ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + '>' + x[1] + '</button>'; }).join('') + '</div>' + '</div>';
-    f._p = petits; if (window.PP_CIEL && ouvert) PP_CIEL.ouvrir(f);
+    f._p = petits; if (!V && window.PP_CIEL && ouvert) PP_CIEL.ouvrir(f);
   }
   function faire() {
-    f = document.createElement('div'); f.className = 'mtl' + (window.PP_CIEL ? ' mtl-cie' : ''); f.setAttribute('role', 'dialog'); f.setAttribute('aria-modal', 'true'); f.tabIndex = -1; document.body.appendChild(f);
+    f = document.createElement('div'); f.className = 'mtl' + (V ? ' mtl-v mtl-' + FD[V] : window.PP_CIEL ? ' mtl-cie' : ''); f.setAttribute('role', 'dialog'); f.setAttribute('aria-modal', 'true'); f.tabIndex = -1; document.body.appendChild(f);
     /* pris avant tout le monde, sur window : le mot du jour (motdef.js) réagit à l'endroit touché, même recouvert par le menu */
     addEventListener('click', function (e) {
       if (!ouvert || !f.contains(e.target)) return; e.stopImmediatePropagation();
@@ -58,10 +60,10 @@
     if (!f) faire(); clearTimeout(f._t); ouvert = true; f.classList.remove('mtl-fixe'); f.style.display = 'flex'; composer(); f.scrollTop = 0; void f.offsetWidth; f.classList.add('on'); root.classList.add('mtl-ouv'); burger.setAttribute('aria-expanded', 'true'); f.focus({ preventScroll: true });
   }
   function fermer(rendre) {
-    if (!ouvert) return; if (window.PP_CIEL) PP_CIEL.fermer(); ouvert = false; f.classList.remove('on'); root.classList.remove('mtl-ouv'); burger.setAttribute('aria-expanded', 'false'); f._t = setTimeout(function () { f.style.display = 'none'; }, calme ? 0 : 420); if (rendre) burger.focus({ preventScroll: true });
+    if (!ouvert) return; if (!V && window.PP_CIEL) PP_CIEL.fermer(); ouvert = false; f.classList.remove('on'); root.classList.remove('mtl-ouv'); burger.setAttribute('aria-expanded', 'false'); f._t = setTimeout(function () { f.style.display = 'none'; }, calme ? 0 : 420); if (rendre) burger.focus({ preventScroll: true });
   }
   root.classList.add('mtl-act');
-  burger.addEventListener('pointerdown', function () { if (petit.matches && window.PP_CIEL) PP_CIEL.pret(); });
+  burger.addEventListener('pointerdown', function () { if (!V && petit.matches && window.PP_CIEL) PP_CIEL.pret(); });
   addEventListener('click', function (e) { if (!petit.matches || !e.target.closest || !e.target.closest('nav.tb .hd-b')) return; e.preventDefault(); e.stopImmediatePropagation(); ouvrir(); }, true);
   /* après un changement de langue, apropos.js rend ses deux liens au menu d'origine un peu plus tard : la feuille se relit */
   var rl = 0; new MutationObserver(function () { if (ouvert && f && !rl) rl = setTimeout(function () { rl = 0; if (ouvert && src.querySelectorAll('a').length !== f._p.length + OR.length) { f.classList.add('mtl-fixe'); composer(); } }, 60); }).observe(src, { childList: true, subtree: true });
