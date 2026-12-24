@@ -260,5 +260,19 @@
   function tout() { t = 0; savoirs(); if (q1('.pv-ar', host)) return; selection(); vitrine(); bandeau(); separe(); rubriques(); }
   new MutationObserver(function () { if (!t) t = requestAnimationFrame(tout); }).observe(host, { childList: true, subtree: true });
   tout(); matchMedia('(max-width:900px)').addEventListener('change', savoirs);
+  /* 24 décembre 2026 : l'Encyclopédie et le Lexique, en italique, posés exactement sur la ligne de base des rubriques. Chaque navigateur arrondit la hauteur des lettres à sa façon : on mesure, puis on décale. */
+  (function () {
+    var nav = q1('nav.tb'), fait = '', tm = 0; if (!nav) return;
+    function base(a) { var s = el('span'), y; s.style.cssText = 'display:inline-block;width:0;height:0'; a.appendChild(s); y = s.getBoundingClientRect().bottom; s.remove(); return y; }
+    function caler() {
+      var x = q1('.tb-x', nav), a = x && q1('a', x), r = q1('.hd-2 a', nav), k = innerWidth + L();
+      if (!a || !r || !nav.classList.contains('ov') || !a.offsetWidth || k === fait) return;
+      x.style.translate = 'none'; var d = base(r) - base(a); x.style.translate = Math.abs(d) < 4 ? '0 ' + d.toFixed(2) + 'px' : ''; fait = k;
+    }
+    function plus() { clearTimeout(tm); tm = setTimeout(caler, 400); }
+    new MutationObserver(plus).observe(nav, { attributes: true, attributeFilter: ['class'] }); addEventListener('resize', plus);
+    new MutationObserver(plus).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fait = ''; plus(); }); plus();
+  })();
   (function () { var h2 = q1('nav.tb .hd-2'); if (h2) new MutationObserver(function () { if (matchMedia('(max-width:900px)').matches && !q1('a.tb-xb', h2)) savoirs(); }).observe(h2, { childList: true }); })();
 })();

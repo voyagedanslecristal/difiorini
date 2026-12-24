@@ -309,21 +309,22 @@
 }
 @media (max-width:760px){.nv .sx .sx-n{font-size:16px}}
 
-/* 219 · Encyclopédie et Lexique des pierres au bout de la barre de menu, comme les rubriques (choix du 21 déc., « D sans fil d'or ») ; les langues montent en haut à droite de la une ; sur téléphone, dans le menu */
+/* 219 · Encyclopédie et Lexique des pierres au bout de la barre de menu (choix du 21 déc., « D sans fil d'or »), en capitales italiques Garamond comme sur téléphone, pour les distinguer des rubriques (24 déc.) : même hauteur de lettres, même ligne de base ; les langues montent en haut à droite de la une ; sur téléphone, dans le menu */
 nav.tb .tb-x{display:none}
 @media (min-width:1100px),(min-width:1020px) and (orientation:landscape){
   html.tt-on.ovh nav.tb.ov .hd-1 .tb-l{top:14px!important;right:0!important;bottom:auto!important}
   html.tt-on.ovh nav.tb.ov .hd-1 .tb-x{display:flex;align-items:center;gap:30px;position:absolute;right:0;top:100%;height:44px;z-index:3}
-  html.tt-on.ovh nav.tb.ov .tb-x a{font:400 10.5px/1 Outfit,'Noto Sans SC',sans-serif!important;letter-spacing:2.4px;text-transform:uppercase;color:#fff!important;text-shadow:0 0 10px rgba(16,12,9,.6);text-decoration:none}
+  html.tt-on.ovh nav.tb.ov .tb-x a{font:italic 500 11.4px/1 'EB Garamond','Noto Serif SC',serif!important;letter-spacing:2.1px;text-transform:uppercase;white-space:nowrap;color:#fff!important;text-shadow:0 0 10px rgba(16,12,9,.6);text-decoration:none}
   html.tt-on.ovh nav.tb.ov .tb-x a:hover{color:#E9D3A2!important}
+  html:lang(zh).tt-on.ovh nav.tb.ov .tb-x a{font-style:normal!important;font-size:10.5px!important}
 }
 @media (max-width:1339px) and (min-width:1020px){
   html.tt-on.ovh nav.tb.ov .hd-1 .tb-x{gap:18px}
-  html.tt-on.ovh nav.tb.ov .tb-x a{font-size:9.5px!important;letter-spacing:1.6px}
+  html.tt-on.ovh nav.tb.ov .tb-x a{letter-spacing:1.5px}
 }
 @media (max-width:1179px) and (min-width:1020px){
-  html.tt-on.ovh nav.tb.ov .hd-1 .tb-x{gap:14px}
-  html.tt-on.ovh nav.tb.ov .tb-x a{font-size:9px!important;letter-spacing:1.1px}
+  html.tt-on.ovh nav.tb.ov .hd-1 .tb-x{gap:12px}
+  html.tt-on.ovh nav.tb.ov .tb-x a{font-size:10.6px!important;letter-spacing:.3px}
 }
 /* Séparations entre rubriques */
 .nv .up-sp{width:calc(1284*var(--u));margin:0 auto calc(46*var(--u));text-align:center}
