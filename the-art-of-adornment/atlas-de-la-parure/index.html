@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas de la parure · The Art of Adornment</title>
+<meta name="description" content="Les lieux où la parure a fait l’histoire : un globe, 148 lieux, de la Préhistoire à nos jours.">
+<meta name="theme-color" content="#EDE5D3">
+<link rel="canonical" href="https://adornment.art/atlas-de-la-parure/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Atlas de la parure · The Art of Adornment">
+<meta property="og:description" content="Les lieux où la parure a fait l’histoire.">
+<meta property="og:url" content="https://adornment.art/atlas-de-la-parure/">
+<meta property="og:image" content="https://adornment.art/atlas-de-la-parure/apercu.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!-- L'atlas de la une, seul, à sa propre adresse (demande de Laura-Rachel du 23 décembre 2026 : « exactement comme ça apparaît sur le site, mais juste l'atlas »).
+     La page n'a pas de copie de l'atlas : elle charge atlas-une.js, le script de la une, dans un gabarit aux mêmes mesures (colonne, échelle, feuille de calque).
+     Quand atlas-une.js change, monter ici aussi son ?v=. -->
+<style>
+@font-face{font-family:'EB Garamond';font-style:normal;font-weight:400;font-display:swap;src:url(../eb-garamond-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'EB Garamond';font-style:italic;font-weight:400;font-display:swap;src:url(../eb-garamond-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Libre Caslon Display';font-style:normal;font-weight:400;font-display:swap;src:url(../libre-caslon-display-latin-400-normal.woff2) format('woff2')}
+*{margin:0;padding:0;box-sizing:border-box}
+html{color-scheme:light;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{overflow-x:clip;min-height:100vh;color:#26221E;-webkit-font-smoothing:antialiased;background:#F0E9D9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .34 0 0 0 0 .2 0 0 0 .21 -.04'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E")}
+.pv-rs{display:none}
+/* la colonne et l'échelle de la une (perspectives.js) */
+.pv-sh{position:relative;width:1040px;margin:0 auto;zoom:1}
+.pv-ct{padding:64px 34px 46px}
+#host .tg-at{z-index:1}
+@media (max-width:1099.98px){.pv-sh{width:900px}}
+@media (max-width:999.98px){.pv-sh{width:720px;zoom:1.1}}
+@media (max-width:899.98px){.pv-sh{zoom:var(--zs,1)}}
+@media (min-width:1150px){.pv-sh{zoom:1.1}}
+@media (min-width:1320px){.pv-sh{zoom:1.2}}
+@media (min-width:1560px){.pv-sh{zoom:1.32}}
+/* la feuille de calque (parties.css), posée */
+.fe{position:absolute;z-index:-1;pointer-events:none;border-radius:2px;top:calc(-36px/var(--z,1));bottom:calc(-36px/var(--z,1));left:calc(-34px - 48px/var(--z,1));right:calc(-34px - 48px/var(--z,1));background:linear-gradient(178deg,rgba(244,237,223,.9),rgba(241,233,217,.9));box-shadow:0 14px 34px -4px rgba(70,46,16,.12)}
+.fe::before{content:"";position:absolute;inset:0;mix-blend-mode:multiply;opacity:.28;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .31 0 0 0 0 .16 0 0 0 .5 -.12'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='c' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006' numOctaves='3' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .33 0 0 0 0 .18 0 0 0 .3 -.13'/%3E%3C/filter%3E%3Crect width='900' height='900' filter='url(%23c)'/%3E%3C/svg%3E")}
+@media (max-width:760px){
+.pv-ct{padding:18px 34px 48px}
+#host .tg-at{margin:36px -22px 0!important;padding:3px 22px 30px!important}
+#host .tg-at .at-hd{padding-top:0!important}
+.fe{left:0;right:0;background:rgba(244,237,223,.94);box-shadow:0 0 26px rgba(70,46,16,.17),0 4px 34px -8px rgba(70,46,16,.16)}
+}
+@media (max-width:560px){
+.pv-sh{width:auto;zoom:1}
+.pv-ct{padding:18px 22px 48px}
+.fe{left:8px;right:8px}
+}
+</style>
+</head>
+<body>
+<main id="host"><div class="pv-sh"><div class="pv-ct"><i class="pv-rs"></i><i class="pv-rs"></i><i class="pv-rs"></i></div></div></main>
+<noscript><p style="padding:60px 24px;font:18px Georgia,serif">Atlas de la parure. The Art of Adornment.</p></noscript>
+<script>
+(function () {
+  var D = document.documentElement, host = document.getElementById('host'), sh = host.querySelector('.pv-sh'), lang = '';
+  window.TAOA_BASE = location.pathname.replace(/\/atlas-de-la-parure(\/.*)?$/, '');
+  /* la langue : celle déjà choisie sur la revue, sinon celle du navigateur, comme sur la une */
+  try { var k = localStorage.getItem('taoa-lang'); if (/^(en|fr|it|zh)$/.test(k || '')) lang = k; } catch (e) {}
+  if (!lang) { var n = (navigator.language || 'en').slice(0, 2).toLowerCase(); lang = /^(fr|it|zh)$/.test(n) ? n : 'en'; }
+  D.lang = lang === 'zh' ? 'zh-Hans' : lang;
+  document.title = ({ fr: 'Atlas de la parure', it: 'Atlante dell’ornamento', zh: '装饰地图集' }[lg()] || 'Atlas of Adornment') + ' · The Art of Adornment';
+  function lg() { return lang; }
+  /* entre le téléphone et l'ordinateur, la colonne de 720 px se met à la largeur de l'écran (fit() de perspectives.js) */
+  function mesure() {
+    sh.style.setProperty('--zs', Math.max(.72, Math.min(1.06, (window.innerWidth - 20) / 720)).toFixed(3));
+    sh.style.setProperty('--z', getComputedStyle(sh).zoom || 1);
+  }
+  mesure(); window.addEventListener('resize', mesure);
+  window.TAOA = { host: host, lang: lg };
+})();
+</script>
+<script src="../atlas-une.js?v=2203"></script>
+<script>
+(function () { var b = document.querySelector('.tg-at'); if (b) { var f = document.createElement('div'); f.className = 'fe'; b.insertBefore(f, b.firstChild); } })();
+</script>
+</body>
+</html>
