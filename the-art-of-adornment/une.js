@@ -51,7 +51,7 @@
     if (grand) { ax = o.f[0] + o.f[2] / 2; ay = o.f[1]; tx = Math.max((W - hw) / 2 + o.x * hw, W - (1 - ax) * W * 1.3); ty = o.y * hw; } else { ax = o.p[0]; ay = o.p[1]; tx = o.p[2] * W; ty = o.p[3] * H; s = o.p[4]; }
     s = Math.max(s, H / h1, tx / (ax * W), (W - tx) / ((1 - ax) * W), ty / (ay * h1), (H - ty) / ((1 - ay) * h1));
     /* la rubrique passe derrière la figure : le tableau se cale pour que son nom tombe toujours sous « Extrait de l'Encyclopédie » */
-    if (!grand && root.classList.contains('et6')) { var yc = Math.max(212, H * .29); s = Math.max(s, yc / (o.q * h1)); return { x: tx - ax * W * s, y: Math.max(H - h1 * s, yc - o.q * h1 * s), w: W * s, h: h1 * s }; }
+    if (!grand && root.classList.contains('et6')) { var yc = Math.max(root.classList.contains('ef2') ? 236 : 212, H * .29); s = Math.max(s, yc / (o.q * h1)); return { x: tx - ax * W * s, y: Math.max(H - h1 * s, yc - o.q * h1 * s), w: W * s, h: h1 * s }; }
     return { x: tx - ax * W * s, y: ty - ay * h1 * s, w: W * s, h: h1 * s };
   }
   /* téléphone : le nom de la rubrique, en grand, passe derrière la figure du tableau. s : la rubrique ; q : sa hauteur dans l'image ; une-<clé>-devant-m.webp : ce qui passe devant */
@@ -59,8 +59,10 @@
   function corps(t, L) { toile.font = '400 100px "Libre Caslon Display","Noto Serif SC",serif'; return Math.min(104, L / toile.measureText(t).width * 100); }
   function nommer(im, g, W, z) {
     var d = im.parentNode, o = O[+im.dataset.i], mo = d.querySelector('.hr-gm'), fg = d.querySelector('.hr-fg'), a = nav.querySelector('.hd-2 a[data-sec="' + o.s + '"]'), t = a ? a.textContent.toUpperCase() : ''; if (!mo) return;
-    if (mo.textContent !== t) mo.textContent = t; var f = corps(t, W - 40);
-    mo.style.cssText = 'font-size:' + f / z + 'px;top:' + (g.y + o.q * g.h) / z + 'px';
+    if (mo.textContent !== t) { mo.textContent = t; mo.dataset.m = t; mo.classList.toggle('hr-ac', /[ÉÈÀÊ]/.test(t)); } var f = corps(t, W - 40);
+    /* le négatif doré : le tableau lui-même, inversé et passé à l'or (une-<clé>-or-m.webp, la bande du mot, de q - 0,1 à q + 0,1), ne se voit que dans les lettres */
+    var ht = g.y + o.q * g.h - f * (root.classList.contains('ef2') ? mo.classList.contains('hr-ac') ? .74 : .58 : .82);
+    mo.style.cssText = 'font-size:' + f / z + 'px;top:' + ht / z + 'px;--ox:' + g.x / z + 'px;--oy:' + (g.y + (o.q - .1) * g.h - ht) / z + 'px;--ow:' + g.w / z + 'px;--oh:' + .2 * g.h / z + 'px;--or:url(une-' + (o.km || o.k) + '-or-m.webp?v=1);--im:url(' + im.src + ');--iy:' + (g.y - ht) / z + 'px;--ih:' + g.h / z + 'px';
     var u = 'url(une-' + (o.km || o.k) + '-devant-m.webp?v=1) 0 0/100% 100% no-repeat';
     fg.style.cssText = im.style.cssText + ';background:url(' + im.src + ') 0 0/100% 100% no-repeat;-webkit-mask:' + u + ';mask:' + u;
   }

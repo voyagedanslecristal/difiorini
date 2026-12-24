@@ -5,7 +5,7 @@
 (function () {
   var host = document.getElementById('host'), root = document.documentElement;
   if (!host || !window.TAOA_UNE) return;
-  root.classList.add('bd'); var essaiEt = /[?&]et=([67])/.exec(location.search); if (essaiEt) root.classList.add('et' + essaiEt[1]);
+  root.classList.add('bd'); var essaiEt = /[?&]et=([67])/.exec(location.search); var ef = /[?&]ef=([12])/.exec(location.search); if (ef) root.classList.add('ef' + ef[1]); if (essaiEt) root.classList.add('et' + essaiEt[1]);
   var bande = null, survol = false;
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; }
   function montrer(slug) {
