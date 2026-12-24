@@ -1487,6 +1487,7 @@
   var VIL = null; fetch('lieux/villes.json').then(function (r) { return r.json(); }).then(function (j) { VIL = j; cz.ld = -1; }).catch(function () {});
   var VB = 18, cz = { on: false, i: -1, ld: -1, cx: 0, cy: 0, D: 0, closedI: -1, autoI: -1, tm: 0, at: 0, night: false };
   function czWant() { return cmp !== 2 && !isArt() && (isOn(173) || isOn(174) || isOn(175)); }
+  window.__czSrc = function (k) { return czSrc(k); };
   function czSrc(k, s) { return 'lieux/' + (LF[k] || k) + (s || '') + '.webp'; }
   function czName(r, i) { var ps = i >= 0 ? r.querySelectorAll('#pins .pin') : null, pp = ps && ps[i]; if (pp && pp.lastChild && pp.lastChild.textContent) return pp.lastChild.textContent.trim(); var nn = r.querySelector('#nc .nn'); return nn ? nn.textContent.trim() : ''; }
   var IC_LOUPE = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4l5.1 5.1M10.5 7.8v5.4M7.8 10.5h5.4"/></svg>';
