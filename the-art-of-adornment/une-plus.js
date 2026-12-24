@@ -241,8 +241,8 @@
   (function () {
     var nv = document.querySelector('nav.tb'), bo = nv && nv.querySelector('.tt'), so = bo && bo.querySelector('.tt-s'); if (!so) return;
     var a = document.createElement('span'); a.className = 'tt-a'; a.setAttribute('aria-hidden', 'true'); bo.appendChild(a);
-    function deux(t, k) { var w = t.split(' '), best = 1, d = 1e9, i; if (k && w.length > k) { best = k; d = -1; } for (i = 1; i < w.length; i++) { var x = Math.abs(w.slice(0, i).join(' ').length - w.slice(i).join(' ').length); if (x < d) { d = x; best = i; } } return w.length < 2 ? esc(t) : esc(w.slice(0, best).join(' ')) + '<br>' + esc(w.slice(best).join(' ')); }
-    function ecrire() { var t = so.textContent.trim(), m = t.match(/^(.+?)\s(et|and|e|und|y)\s(.+)$/); document.documentElement.classList.toggle('up-lg', !!m); if (!m) { a.innerHTML = ''; return; } a.innerHTML = '<span class="a1">' + deux(m[1], 2) + '</span><i>&amp;</i><span class="a2">' + deux(m[3]) + '</span>'; }
+    function deux(t, k) { var w = t.split(' '), best = 1, d = 1e9, i; if (k && w.length > k) { best = k; d = -1; } for (i = 1; i < w.length; i++) { var x = Math.abs(w.slice(0, i).join(' ').length - w.slice(i).join(' ').length); if (x < d) { d = x; best = i; } } return w.length < 2 ? esc(t) : esc(w.slice(0, best).join(' ')) + ' <br>' + esc(w.slice(best).join(' ')); }
+    function ecrire() { var t = so.textContent.trim(), m = t.match(/^(.+?)\s(et|and|e|und|y)\s(.+)$/); document.documentElement.classList.toggle('up-lg', !!m); if (!m) { a.innerHTML = ''; return; } a.style.setProperty('--tta-n', t.length); a.innerHTML = '<span class="a1">' + deux(m[1], 2) + '</span><i>&amp;</i><span class="a2">' + deux(m[3]) + '</span>'; }
     new MutationObserver(ecrire).observe(so, { childList: true, characterData: true, subtree: true }); ecrire();
   })();
   var t = 0;

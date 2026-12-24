@@ -1297,6 +1297,7 @@
     var pb = eraEl && eraEl.querySelector('.en[aria-pressed="true"]'), w = eraEl && eraEl.querySelector('.ew');
     if (pb && w && w.scrollWidth > w.clientWidth + 2) { try { w.scrollTo({ left: pb.offsetLeft - (w.clientWidth - pb.offsetWidth) / 2, behavior: 'smooth' }); } catch (e) {} }
   }
+  window.__eraSet = eraSet;                                              /* la frise (v21.js) relâche l'époque choisie quand on prend un lieu d'une autre époque */
   function eraPins() {
     var r = atR(), k = eraHov >= 0 ? eraHov : eraSel; if (!r) return;
     each(r.querySelectorAll('#pins .pin'), function (p, i) { var out = k >= 0 && eraOf(yearOf(i)) !== k; if (out && !p.dataset.eo) p.dataset.eo = '1'; else if (!out && p.dataset.eo) delete p.dataset.eo; });

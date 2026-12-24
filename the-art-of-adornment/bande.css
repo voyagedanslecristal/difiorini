@@ -22,3 +22,19 @@ html.bd #host .hr-f .hr-l a.on::before{transform:none}
 }
 /* fenêtre étroite : les titres longs passent sur deux lignes */
 @media (min-width:901px) and (max-width:1040px){html.bd #host .hr-f .hr-l a{flex:0 1 auto}html.bd #host .hr-f .hr-lt{white-space:normal;line-height:1.2;text-wrap:balance}}
+
+/* téléphone : le titre glisse avec son tableau (une.js, passer()) ; l'échange des deux textes se fait d'un coup, pendant qu'ils sont effacés */
+@media (max-width:1019.98px),(max-width:1099.98px) and (orientation:portrait){
+html.bd #host .hr-f .hr-t>*,html.bd #host .hr-f.bd-es .hr-t>:not(.bd-et),html.bd #host .hr-f .hr-t>.bd-et,html.bd #host .hr-f .hr-t>.bd-et.on{transition:none}
+}
+
+/* téléphone : le nom de la rubrique, ivoire, passe derrière la figure du tableau et en sort lettre après lettre ; il remplace l'étiquette rose (choisi par Laura-Rachel le 24 décembre 2026). Masques : une-<clé>-devant-m.webp ; placement : nommer() dans une.js */
+@media (max-width:900px){
+html.bd #host#host .hr-f .hr-k{display:none}
+html.bd .hr-sl .hr-gm{display:block;z-index:2;left:0;right:0;padding:.32em 0 .1em;text-align:center;white-space:nowrap;font:400 1em/1 'Libre Caslon Display','Noto Serif SC',serif;color:#FFFAEE;text-shadow:0 0 22px rgba(16,12,9,.38)}
+html.bd .hr-gm b{display:inline-block;font-weight:400;animation:hr-sort 1.5s calc(.35s + var(--re,0s)) cubic-bezier(.16,.75,.2,1) both}
+@keyframes hr-sort{from{opacity:0;transform:translateX(var(--dx,0))}35%{opacity:1}to{transform:none}}
+html.bd .hr-sl .hr-fg{inset:0;filter:drop-shadow(-5px 3px 9px rgba(10,7,4,.62)) drop-shadow(5px 2px 12px rgba(10,7,4,.4))}
+html.bd .hr-sl .hr-fg{display:block;z-index:3}
+html.bd .hr-f .hr-sl::after{display:none}html.bd .hr-sl .hr-vo{position:absolute;z-index:1;left:0;right:0;top:0;height:300px}
+}

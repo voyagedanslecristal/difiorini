@@ -417,3 +417,24 @@ html.v21-fy1 #host .tg > .mp-era.v19 .en::before{height:48px}
 }
 
 .v21-lb{translate:none!important}
+
+/* ═══ 24 décembre (Laura-Rachel) : « des bugs dans l'affichage du mois et de la date en rouge et du lieu, quand on survole ». Au téléphone aussi, le nom et sa date se tiennent sous leur étoile, reliés par un fil ;
+   les années passent dessous. ?lb=2 : une seule ligne, toujours à la même place, sous les années. ═══ */
+#host .tg > .mp-era.v19{touch-action:pan-y}
+#host .tg > .mp-era.v19 *{touch-action:pan-y}
+@keyframes v21in{from{opacity:.2}to{opacity:1}}
+.v21-lb.v21-in b,.v21-lb.v21-in em{animation-duration:.35s;animation-delay:0s}
+@media (max-width:759px){
+html.v21-lb1 .v21-lb{top:80px;gap:6px}
+html.v21-lb1 .v21-lb b{order:1;font:italic 400 21px/1 'EB Garamond','Noto Serif SC',serif}
+html.v21-lb1 .v21-lb em{order:2;color:#8A682C;font-size:9px;letter-spacing:.18em}
+html.v21-lb1 .v21-lb::before{content:'';display:block!important;position:absolute;left:calc(50% + var(--dx,0px));top:auto;bottom:calc(100% + 3px);width:1px;height:calc(38px - var(--sy,0px));background:linear-gradient(rgba(38,34,30,0),rgba(38,34,30,.45));translate:none}
+html.v21-lb1 #host .tg > .mp-era.v19 .yr{margin-top:132px!important}
+html.v21-lb1 #host .tg > .mp-era.v19 .ew{height:152px}
+}
+html.v21-lb2 .v21-lb{left:0!important;right:0;width:auto;flex-direction:row;justify-content:center;align-items:baseline;gap:12px}
+html.v21-lb2 .v21-lb::before{display:none!important}
+html.v21-lb2 .v21-lb b{order:1;font:italic 400 24px/1 'EB Garamond','Noto Serif SC',serif}
+html.v21-lb2 .v21-lb em{order:2;color:#8A682C;font-size:9.5px;letter-spacing:.18em}
+@media (max-width:759px){html.v21-lb2 .v21-lb{top:112px}}
+@media (min-width:760px){html.v21-lb2 .v21-lb{top:132px!important}html.v21-lb2 #host .tg > .mp-era.v19 .yr{margin-top:80px!important}html.v21-lb2 #host .tg > .mp-era.v19 .ew{height:168px}}

@@ -8,15 +8,15 @@
   var q = location.search, H = document.documentElement, V = {};
   /* validé par Laura-Rachel le 22 décembre (« je valide ») : sa frise des époques en grand, seule chronologie, l'époque survolée s'ouvre (ep=b) ;
      le ciel emplit toute la section (ci=1) ; trois légendes sous le globe (al=4). Sur écran large seulement : le téléphone garde l'atlas d'avant. */
-  var DEF = { ep: 'b', /* al : le 22 décembre au soir, Laura-Rachel revient à l'almanach compact (?al=4 remet les trois légendes) */ tl: '2', fz: '5', bg: '1', vp: '2', fy: '1' };   /* fy 1 : « l'étoile », finition de la frise choisie par Laura-Rachel le 23 décembre */   /* bg 1 : « une seule ligne », choisie par Laura-Rachel le 23 décembre (?bg=0 : l'almanach d'avant) */   /* 22 décembre, 12 h 05 (Laura-Rachel) : « les étoiles autour du globe ne doivent pas dépasser partout ailleurs, finalement, car ça gêne la lecture » : le ciel reste autour du globe (?ci=1 le fait déborder) · fz 5 : « la poussière d'étoiles », choisie par Laura-Rachel le 22 décembre */
-  ['ep', 'rg', 'al', 'ci', 'tl', 'fz', 'bg', 'vp', 'fy'].forEach(function (k) { var m = q.match(new RegExp('[?&]' + k + '=([0-9a-z]+)')), v = m ? m[1] : DEF[k]; if (v && v !== '0') { V[k] = v; H.classList.add('v21-' + k + v); } });
+  var DEF = { ep: 'b', /* al : le 22 décembre au soir, Laura-Rachel revient à l'almanach compact (?al=4 remet les trois légendes) */ tl: '2', fz: '5', bg: '1', vp: '2', fy: '1', lb: '1' };   /* lb : l'étiquette de la frise · 1 sous l'étoile, reliée par un fil · 2 une ligne fixe sous les années */   /* fy 1 : « l'étoile », finition de la frise choisie par Laura-Rachel le 23 décembre */   /* bg 1 : « une seule ligne », choisie par Laura-Rachel le 23 décembre (?bg=0 : l'almanach d'avant) */   /* 22 décembre, 12 h 05 (Laura-Rachel) : « les étoiles autour du globe ne doivent pas dépasser partout ailleurs, finalement, car ça gêne la lecture » : le ciel reste autour du globe (?ci=1 le fait déborder) · fz 5 : « la poussière d'étoiles », choisie par Laura-Rachel le 22 décembre */
+  ['ep', 'rg', 'al', 'ci', 'tl', 'fz', 'bg', 'vp', 'fy', 'lb'].forEach(function (k) { var m = q.match(new RegExp('[?&]' + k + '=([0-9a-z]+)')), v = m ? m[1] : DEF[k]; if (v && v !== '0') { V[k] = v; H.classList.add('v21-' + k + v); } });
   if (V.ep === '6' || V.ep === '7') H.classList.add('v21-ep4');                /* quatrième tour : mêmes bases que le 4, bijoux beaucoup plus grands */
   function root() { var h = document.querySelector('#host .tg-h'); return h && h.shadowRoot; }
   /* 22 décembre : en-tête léger (?tl=) ; le nom du lieu, dans la fiche, descend de 73 à 54 px */
-  if (V.tl) { var itl = setInterval(function () { var r = root(); if (!r) return; clearInterval(itl); var st = document.createElement('style'); st.textContent = '#nc .nn{font-size:54px!important;margin-top:12px!important}' +
+  if (V.tl) { var itl = setInterval(function () { var r = root(); if (!r) return; clearInterval(itl); var st = document.createElement('style'); st.textContent = '#nc .nk{display:none!important}#nc .nn{font-size:54px!important;margin-top:12px!important}' +   /* 24 décembre (Laura-Rachel) : « supprime ATLAS 148 LIEUX » */
       /* 22 décembre, 19 h 41 (Laura-Rachel) : « la typographie du texte à gauche est un peu grande » : un cran de moins sur ordinateur (lieu 46, date 20, texte 18,5) ;
          et « Voir … de près » ne recouvre plus la légende de la Lune : il monte au-dessus de la ligne lieu / Soleil / Lune, sur un fond plein */
-      (window.innerWidth >= 760 ? '#nc .nn{font-size:46px!important;line-height:1.3!important}#mp-ad{font-size:20px!important}#nc .nt{font-size:18.5px!important;line-height:1.45!important}#nc .cot{font-size:15px!important}' + (V.al === '4' ? '#mp-czb{bottom:118px!important;background:rgba(246,243,236,.95)!important}' : '') : '') + (window.innerWidth < 760 ? '#stage{height:' + (window.V21PH || 600) + 'px!important}#nc .nn{font-size:44px!important}#card{margin-top:30px!important}' +
+      (window.innerWidth >= 760 ? '#nc .nn{font-size:46px!important;line-height:1.3!important}#mp-ad{font-size:20px!important}#nc .nt{font-size:18.5px!important;line-height:1.45!important}#nc .cot{font-size:15px!important}' + (V.al === '4' ? '#mp-czb{bottom:118px!important;background:rgba(246,243,236,.95)!important}' : '') : '') + (window.innerWidth < 760 ? '#stage{height:' + (window.V21PH || 600) + 'px!important}#nc .nn{font-size:44px!important}#card{margin-top:0!important}#nc .nn{margin-top:0!important}' +
       /* « trop disparate » : sous le globe, deux lignes rangées sur la marge du texte : « Voir de près » et le zoom, puis le Soleil et la Lune */
       '#stage .tools{top:auto!important;bottom:0!important;right:0!important}#mp-czb{top:auto!important;left:0!important;right:auto!important;bottom:1px!important}#stage .hlw{top:auto!important;left:0!important;right:0!important;bottom:54px!important;border-top:1px solid rgba(38,34,30,.16);border-bottom:1px solid rgba(38,34,30,.16);padding:12px 0 12px}'   /* 13 h 02 : « le Voir Paris de près doit être en dessous » */ : '');   /* téléphone, 22 décembre : « plus aéré, c'est fouillis » : de l'air autour du globe */ r.appendChild(st); setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 60); }, 300); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -114,15 +114,16 @@
       [].forEach.call(ens, function (b) { var bn = b.querySelector('.bn'); if (bn && !b.querySelector('.v21-rg')) { var e = document.createElement('span'); e.className = 'v21-rg'; e.textContent = bn.textContent; b.appendChild(e); } });
       [].forEach.call(tks, function (t) {
         var L = parseFloat(t.style.left), k = seg.length - 1; for (var j = 0; j < seg.length; j++) if (L <= seg[j][0] + seg[j][1] + .001) { k = j; break; }
-        var u = document.createElement('u'); u.className = 'v21-t'; u.dataset.i = t.dataset.i; u.style.left = Math.max(0, Math.min(100, (L - seg[k][0]) / seg[k][1] * 100)).toFixed(2) + '%'; box[k].appendChild(u);
+        var u = document.createElement('u'); u.className = 'v21-t'; u.dataset.i = t.dataset.i; u.dataset.l = Math.max(0, Math.min(100, (L - seg[k][0]) / seg[k][1] * 100)).toFixed(2); u.style.left = 'clamp(' + (k ? '0px' : '9px') + ',' + u.dataset.l + '%,' + (k < seg.length - 1 ? '100%' : 'calc(100% - 9px)') + ')'; box[k].appendChild(u);   /* au bout de la frise, l'étoile reste entière */
       });
     }
     /* 22 décembre, 12 h : « propose mieux ». ?fz=5 la constellation (les lieux, étoiles d'or reliées d'un pointillé, comme le ciel du globe) · ?fz=6 le collier (les lieux, perles sur un fil qui pend d'un bout à l'autre) */
-    if ((V.fz === '5' || V.fz === '6') && !era.__fz) {
-      era.__fz = 1; var NS = 'http://www.w3.org/2000/svg', n = ens.length;
+    var ew = era.querySelector('.ew') || era;   /* 24 décembre : mep.js récrit la frise à chaque époque choisie ; le repère est donc posé sur la partie récrite, sinon les étoiles retombaient toutes sur une ligne droite */
+    if ((V.fz === '5' || V.fz === '6') && !ew.__fz) {
+      ew.__fz = 1; var NS = 'http://www.w3.org/2000/svg', n = ens.length;
       [].forEach.call(era.querySelectorAll('.v21-tks'), function (bx, k) {
         var pts = [], yf = function (l, i) { if (V.fz === '6') { var x = (k + l / 100) / n; return 2 + 34 * 4 * x * (1 - x); } var h = ((+i + 7) * 2654435761 >>> 0) % 1000 / 1000; return 4 + h * 26; };
-        [].slice.call(bx.querySelectorAll('.v21-t')).forEach(function (u) { var l = parseFloat(u.style.left), y = yf(l, u.dataset.i); u.style.top = y.toFixed(1) + 'px'; if (V.fz === '5') { var z = 3 + (((+u.dataset.i + 3) * 40503 >>> 0) % 7) * .55; u.style.width = u.style.height = z.toFixed(1) + 'px'; u.style.marginLeft = (-z / 2).toFixed(1) + 'px'; } pts.push([l, y]); });
+        [].slice.call(bx.querySelectorAll('.v21-t')).forEach(function (u) { var l = +u.dataset.l, y = yf(l, u.dataset.i); u.style.top = y.toFixed(1) + 'px'; if (V.fz === '5') { var z = 3 + (((+u.dataset.i + 3) * 40503 >>> 0) % 7) * .55; u.style.width = u.style.height = z.toFixed(1) + 'px'; u.style.marginLeft = (-z / 2).toFixed(1) + 'px'; } pts.push([l, y]); });
         if (V.fz === '6') { pts = []; for (var q = 0; q <= 24; q++) pts.push([q / 24 * 100, yf(q / 24 * 100)]); } else pts.sort(function (a, b) { return a[0] - b[0]; });
         var sv = document.createElementNS(NS, 'svg'); sv.setAttribute('viewBox', '0 0 100 40'); sv.setAttribute('preserveAspectRatio', 'none'); sv.setAttribute('class', 'v21-fl');
         var pl = document.createElementNS(NS, 'polyline'); pl.setAttribute('points', pts.map(function (p) { return p[0].toFixed(2) + ',' + p[1].toFixed(1); }).join(' ')); pl.setAttribute('vector-effect', 'non-scaling-stroke'); sv.appendChild(pl); bx.insertBefore(sv, bx.firstChild);
@@ -131,20 +132,41 @@
     if (!era.querySelector('.v21-lb')) { var lb = document.createElement('p'); lb.className = 'v21-lb'; lb.innerHTML = '<em></em><b></b>'; era.appendChild(lb); }
     if (!era.__v21f) {
       era.__v21f = 1;
-      era.addEventListener('pointerover', function (e) { var t = e.target.closest && e.target.closest('.v21-t'); era.__hv = t ? t.dataset.i : null; });
-      era.addEventListener('pointerleave', function () { era.__hv = null; });
-      era.addEventListener('click', function (e) { var t = e.target.closest && e.target.closest('.v21-t'); if (!t) return; e.stopPropagation(); e.preventDefault(); if (window.__go) window.__go(+t.dataset.i); }, true);
+      /* 24 décembre (Laura-Rachel) : « des bugs dans l'affichage du mois, de la date et du lieu quand on survole ». Le lieu survolé était celui dont le dessin touchait la souris : l'étoile, plus fine que son point,
+         perdait la souris aussitôt trouvée et l'étiquette clignotait. C'est maintenant le lieu le plus proche de la souris ou du doigt ; il ne change que si l'on bouge. Au téléphone, le doigt glisse sur la frise et le lieu s'ouvre quand il se lève. */
+      var proche = function (e) {
+        var bx = era.querySelector('.v21-tks'); if (!bx) return null; var b = bx.getBoundingClientRect(); if (e.clientY < b.top - 6 || e.clientY > b.bottom + 12) return null;
+        var best = null, bd = e.pointerType === 'mouse' ? 18 : 30, tenu = null;
+        [].forEach.call(era.querySelectorAll('.v21-t'), function (u) { var r = u.getBoundingClientRect(), d = Math.hypot(r.left + r.width / 2 - e.clientX, (r.top + r.height / 2 - e.clientY) * .6); if (u.dataset.i === era.__hv) tenu = d; if (d < bd) { bd = d; best = u.dataset.i; } });
+        return tenu != null && best != null && tenu < bd + 2 ? era.__hv : best;
+      };
+      var ouvre = function (i) {
+        var pr = era.querySelector('.en[aria-pressed="true"]'); era.__hv = null;
+        if (pr && !pr.querySelector('.v21-t[data-i="' + i + '"]') && window.__eraSet) window.__eraSet(-1, false);   /* l'époque affichée suit le lieu */
+        if (window.__go) window.__go(+i); suivre();
+      };
+      var x0 = 0, glisse = false;
+      era.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse') return; x0 = e.clientX; glisse = false; era.__hv = proche(e); suivre(); });
+      era.addEventListener('pointermove', function (e) { var a = era.__hv; if (e.pointerType !== 'mouse') { if (a == null) return; if (Math.abs(e.clientX - x0) > 8) glisse = true; } var n = proche(e); if (e.pointerType !== 'mouse' && n == null) return; if (n !== a) { era.__hv = n; suivre(); } });
+      era.addEventListener('pointerup', function (e) { if (e.pointerType === 'mouse') return; if (glisse && era.__hv != null) ouvre(era.__hv); });
+      era.addEventListener('pointercancel', function () { era.__hv = null; suivre(); });
+      era.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'mouse') return; era.__hv = null; suivre(); });
+      era.addEventListener('transitionrun', function (e) { if (/flex|width/.test(e.propertyName)) suivre(); });
+      era.addEventListener('click', function (e) { if (!e.detail) return; var i = glisse ? null : era.__hv != null ? era.__hv : proche(e); if (i == null && !glisse) return; e.stopPropagation(); e.preventDefault(); glisse = false; if (i != null) ouvre(i); }, true);
     }
     var on = rl.querySelector('.tk.on'), oi = on ? on.dataset.i : '', hv = era.__hv != null ? era.__hv : (window.V21HV != null ? String(window.V21HV) : null), cur = hv != null ? hv : oi, tg = null;
     [].forEach.call(era.querySelectorAll('.v21-t'), function (u) { var o = u.dataset.i === oi, h = u.dataset.i === hv; if (u.classList.contains('on') !== o) u.classList.toggle('on', o); if (u.classList.contains('hv') !== h) u.classList.toggle('hv', h); if (u.dataset.i === cur) tg = u; });
     var lb2 = era.querySelector('.v21-lb'); if (!tg) { lb2.style.opacity = 0; return; }
     var p = PL[+cur], ad = root() && root().getElementById('mp-ad'), r1 = tg.getBoundingClientRect(), r0 = era.getBoundingClientRect(), x = r1.left + r1.width / 2 - r0.left,   /* l'axe de l'étoile */ dt = window.__atDate ? (window.__atDate(+cur) || '') : (cur === oi && ad ? ad.textContent : '');   /* 23 décembre : pendant « Voyager dans le temps », l'étiquette prenait le nom du lieu suivant avec la date du précédent */
-    if (lb2.dataset.s !== cur + '|' + dt + '|' + p.n) { lb2.dataset.s = cur + '|' + dt + '|' + p.n; lb2.classList.remove('v21-in'); void lb2.offsetWidth; lb2.classList.add('v21-in'); lb2.querySelector('b').textContent = p.n; lb2.querySelector('em').textContent = dt; }
+    if (lb2.dataset.s !== cur + '|' + dt + '|' + p.n) { lb2.dataset.s = cur + '|' + dt + '|' + p.n; lb2.classList.remove('v21-in'); if (hv == null) { void lb2.offsetWidth; lb2.classList.add('v21-in'); }   /* au survol, le nom change sans s'éteindre */ lb2.querySelector('b').textContent = p.n; lb2.querySelector('em').textContent = dt; }
+    if (V.lb === '2') { lb2.style.left = ''; lb2.style.opacity = 1; return; }
     /* 23 décembre : l'étiquette se place sur l'axe de l'étoile par mesure directe (elle tombait une soixantaine de pixels à côté) : on pose, on mesure, on corrige l'écart */
     var rl0 = lb2.getBoundingClientRect(), w = rl0.width, cible = Math.max(r0.left + w / 2, Math.min(r0.right - w / 2, r1.left + r1.width / 2)), ec = cible - (rl0.left + w / 2);
     if (Math.abs(ec) > .4) { lb2.style.left = ((parseFloat(lb2.style.left) || 0) + ec).toFixed(1) + 'px'; }
     lb2.style.setProperty('--dx', (r1.left + r1.width / 2 - cible).toFixed(1) + 'px'); lb2.style.setProperty('--sy', (parseFloat(tg.style.top) || 0).toFixed(1) + 'px'); lb2.style.opacity = 1;
   }
+  /* pendant qu'une époque s'élargit, l'étiquette suit son étoile image par image (elle la rattrapait par à-coups) */
+  var svT = 0, svR = 0; function suivre() { svT = performance.now() + 800; if (!svR) svR = requestAnimationFrame(function f() { frise(); svR = performance.now() < svT ? requestAnimationFrame(f) : 0; }); }
   if (V.ep === 'a' || V.ep === 'b') setInterval(frise, 150);
 
   /* ——— ?ci=1 · le ciel déborde (demande du 21 décembre) : étoiles, planètes et comètes ne tiennent plus dans un carré autour du globe ;
