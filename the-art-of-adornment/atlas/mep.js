@@ -1813,9 +1813,7 @@
     '#atlas.mp-t168 #nc .nk{display:none}' +
     '#mp-ai .vg{position:absolute;left:0;top:0;width:100%;height:100%;display:block;animation:mpdf .7s ease both}#mp-ai .vg .in{position:relative;display:block;height:100%;aspect-ratio:800/380;max-width:100%}#mp-ai .vg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 50%}' +
     '#mp-ai .vg.r img{mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 50%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 50%,transparent 100%)}' +
-    /* 24 décembre (Laura-Rachel) : « la bille du lieu doit se voir davantage, et pulser subtilement » : la perle d'or de la vue de près, et une onde lente */
-    '#mp-ai .vg.c .in::after{content:"";position:absolute;z-index:2;left:50%;top:50%;width:15px;height:15px;margin:-7.5px 0 0 -7.5px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FBEBB4,#D0A246 48%,#8A5E17);box-shadow:0 0 0 1px #7A5518,0 0 0 4px rgba(246,241,230,.96),0 2px 7px 3px rgba(80,52,10,.3)}' +
-    '#mp-ai .vg.c .in::before{content:"";position:absolute;z-index:1;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:radial-gradient(circle,rgba(201,154,60,.5) 30%,rgba(201,154,60,.16) 66%,rgba(201,154,60,0) 72%);box-shadow:inset 0 0 0 1.2px rgba(150,104,28,.8);animation:mpbille 3.4s cubic-bezier(.25,.5,.35,1) infinite}@keyframes mpbille{0%{transform:scale(.42);opacity:0}16%{opacity:1}78%,100%{transform:scale(1);opacity:0}}@keyframes mpbille0{0%,100%{opacity:.2}50%{opacity:.85}}' +
+    '#mp-ai .vg.c .in::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;box-shadow:inset 0 0 0 1px #8A682C,0 0 0 2.5px rgba(244,239,230,.92);background:radial-gradient(circle,#8A682C 0 1.5px,transparent 2px)}' +
     '#mp-ai .vg.c img{-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 58%,transparent 100%)}' +
     '#mp-ai .vg.o .in{aspect-ratio:auto;width:100%}#mp-ai .vg.o img{object-position:0 50%;filter:drop-shadow(0 8px 10px rgba(38,34,30,.2))}' +
     '#mp-ai .vg.o.cad img{inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);filter:none}' +
@@ -1829,7 +1827,7 @@
     '#mp-ich button.all{align-self:flex-end;padding:0 0 1px;font:italic 400 14px/1.2 "EB Garamond","Noto Serif SC",serif;letter-spacing:0;text-transform:none;color:#6E655C;border-bottom:1px solid rgba(38,34,30,.3)}#mp-ich button.all:hover{color:#26221E}' +
     '@media (max-width:860px){#nc #mp-ai.mp-vgon{height:auto;aspect-ratio:800/380}}' +
     '@media (max-width:700px){#mp-czm{width:118px;height:118px;bottom:62px}#mp-czb{bottom:46px;height:34px;padding:0 14px 0 11px}#mp-cz .nm{font-size:20px}#mp-ich button .im{width:64px;height:30px}#mp-ich button .n{width:64px}}' +
-    '@media (prefers-reduced-motion:reduce){#mp-ai .vg.c .in::before{transform:scale(.74);animation:mpbille0 4s ease-in-out infinite!important}#mp-cz .pn::after,#mp-cz .sk i,#mp-czc i,#mp-cz.lt .rl .tm,#mp-cz.lt .rl .te{animation:none}}';
+    '@media (prefers-reduced-motion:reduce){#mp-cz .pn::after,#mp-cz .sk i,#mp-czc i,#mp-cz.lt .rl .tm,#mp-cz.lt .rl .te{animation:none}}';
 
   /* =====================================================================
      SÉRIE 9 : la place de l'atlas (181 à 183), Opinion (185 à 193) et la Sélection (194 à 201).
