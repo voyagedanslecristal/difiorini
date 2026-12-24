@@ -98,7 +98,7 @@
     }
   }
   function bientot() { if (!cadre) cadre = requestAnimationFrame(function () { cadre = 0; monter(); ranger(); }); }
-  function legende(h, i) { var ru = nav.querySelector('.hd-2 a[data-sec="' + O[i].s + '"]'); if (ru && !mq.matches) { h.dataset.r = ru.textContent; h.style.setProperty('--kfs', corps(ru.textContent.toUpperCase(), h.offsetWidth - 40) + 'px'); } h.querySelector('.hr-c').textContent = credit(O[i]); [].forEach.call(h.querySelectorAll('.hr-n button'), function (b, k) { b.setAttribute('aria-current', k === i ? 'true' : 'false'); }); }
+  function legende(h, i) { h.querySelector('.hr-c').textContent = credit(O[i]); [].forEach.call(h.querySelectorAll('.hr-n button'), function (b, k) { b.setAttribute('aria-current', k === i ? 'true' : 'false'); }); }
   function image(i, cls) { var im = new Image(); im.alt = credit(O[i]); im.decoding = 'async'; im.dataset.i = i; im.className = cls || ''; im.src = fichier(O[i]); return im; }
   function diapo(i) { var d = el('div', 'hr-dp'); d.appendChild(el('span', 'hr-gm')); d.appendChild(el('i', 'hr-fg')); d.appendChild(el('i', 'hr-vo')).style.background = V1; d.appendChild(image(i)); d.setAttribute('data-i', i); return d; }
   function figure(i, cls) { var e = el('i', cls); e.dataset.i = i; return e; }
