@@ -62,32 +62,28 @@ html.mtl-act nav.tb .hd-b:focus,html.mtl-act nav.tb .hd-b:focus-visible{outline:
 @media (max-height:720px){.mtl{--n:min(31px,4.7vh)}.mtl .mtl-r{gap:clamp(2px,1.2vh,9px)}.mtl .mtl-n{padding:2px 0!important}.mtl .mtl-n em{font-size:15px;margin-top:2px}.mtl .mtl-b{padding-bottom:12px}.mtl .mtl-b::before{margin:6px 0 6px}.mtl .mtl-e a{font-size:18px;padding:8px 0!important}.mtl .mtl-p a,.mtl .mtl-g button{padding:11px 0!important}}
 @media (max-height:600px){.mtl .mtl-h{height:50px}.mtl .mtl-ci{display:none}.mtl .mtl-b::before{display:none}}
 
-/* propositions du 24 décembre 2026 (?mt=1 à 3) : « une texture ou un fond déjà utilisé, celui qui est clair », aucune image */
-.mtl.mtl-v{--ink:#26221E;text-shadow:none;color:var(--ink);background:linear-gradient(rgba(255,251,243,.38),rgba(255,251,243,.38)),#F0EBDF url(menu-tel/papier-k.webp) 50% 0/max(440px,100%) auto}
+/* propositions du 24 décembre 2026 (?mt=1 et 2) : le papier clair de la Bibliothèque, jamais d'image de fond */
+.mtl.mtl-v{--ink:#2b2a33;text-shadow:none;color:var(--ink);background:linear-gradient(rgba(255,251,243,.38),rgba(255,251,243,.38)),#F0EBDF url(menu-tel/papier-k.webp) 50% 0/max(440px,100%) auto}
 .mtl-v .mtl-ci{display:none}
-.mtl-v .mtl-n em{opacity:1;color:#5d5344}
+.mtl-v .mtl-n em{opacity:1;color:#565058}
 .mtl-v .mtl-b::before{display:none}
 .mtl-v .mtl-g button{min-width:0;opacity:.62}
-/* 1 : d'un côté, puis de l'autre */
-.mtl.mtl-cote{--n:min(12vw,6.1vh)}
-.mtl-cote .mtl-r{align-items:stretch!important;justify-content:space-evenly!important;margin:0 26px!important;gap:0!important}
-.mtl-cote .mtl-n{text-align:left}.mtl-cote .mtl-n:nth-child(even){text-align:right}
-.mtl-cote .mtl-b{margin:0 26px!important;padding:0 0 3.4vh!important;align-items:stretch!important}
-.mtl-cote .mtl-e,.mtl-cote .mtl-p{justify-content:space-between!important}.mtl-cote .mtl-g{justify-content:space-between}
-/* 2 : cinq calques posés l'un sur l'autre, sur le lin de la une */
-.mtl.mtl-calq{--n:min(9.6vw,4.9vh);background:#E9DCC4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .34 0 0 0 0 .2 0 0 0 .21 -.04'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E")}
-.mtl-calq .mtl-r{flex:1 1 auto;align-items:stretch!important;justify-content:flex-start!important;gap:0!important;margin:0!important}
-.mtl-calq .mtl-n{flex:1 1 0;text-align:left;padding:2.1vh 26px 0!important;margin-top:0;background:rgba(250,245,234,.38);box-shadow:0 -10px 26px -8px rgba(70,46,16,.17),0 -1px 1px rgba(70,46,16,.05)}
-.mtl-calq .mtl-n::before{content:"";position:absolute;left:0;right:0;top:0;height:100vh;background:rgba(251,247,238,.3);pointer-events:none;z-index:-1}
-.mtl-calq .mtl-r{overflow:hidden;overflow:clip;overflow-clip-margin:30px}
-.mtl.mtl-calq{overflow:hidden auto}
-.mtl-calq .mtl-b{position:relative;margin:0!important;padding:2vh 26px 3vh!important;align-items:stretch!important;background:#FBF7EE;box-shadow:0 -10px 26px -8px rgba(70,46,16,.17)}
-.mtl-calq .mtl-e{justify-content:space-between!important}.mtl-calq .mtl-p{justify-content:space-between!important}.mtl-calq .mtl-g{justify-content:space-between}
-/* 3 : à l'encre bleue */
-.mtl.mtl-encre{--ink:#1c2a55;--n:min(13.4vw,6.8vh)}
-.mtl-encre .mtl-r{align-items:flex-start!important;justify-content:space-evenly!important;margin:0 26px!important;gap:0!important}
-.mtl-encre .mtl-n{text-align:left}.mtl-encre .mtl-n b{line-height:.98;letter-spacing:-.018em}.mtl-encre .mtl-n em{color:#54597a}
-.mtl-encre .mtl-b{margin:0 26px!important;padding:0 0 3.4vh!important;display:grid!important;grid-template-columns:1fr auto;align-items:end;row-gap:0}
-.mtl-encre .mtl-e{grid-column:1/2;grid-row:1/3;flex-direction:column;gap:0!important}.mtl-encre .mtl-e a{padding:5px 0!important}
-.mtl-encre .mtl-p{grid-column:2;gap:16px!important}.mtl-encre .mtl-g{grid-column:2;justify-content:space-between}
-.mtl-encre .mtl-p a,.mtl-encre .mtl-g button{padding:9px 0!important}
+/* 1 : l'aquarelle seule, les noms répartis comme sur l'accueil de la Bibliothèque */
+.mtl.mtl-aqua{--n:min(11.6vw,5.9vh);background:url(menu-tel/a-ard.webp) -52vw 6vh/132vw 62vh no-repeat,url(menu-tel/a-or.webp) 24vw 43vh/118vw 58vh no-repeat,linear-gradient(rgba(255,251,243,.38),rgba(255,251,243,.38)),#F0EBDF url(menu-tel/papier-k.webp) 50% 0/max(440px,100%) auto}
+.mtl-aqua .mtl-r{align-items:stretch!important;justify-content:space-evenly!important;margin:0 24px!important;gap:0!important}
+.mtl-aqua .mtl-n{text-align:left}.mtl-aqua .mtl-n:nth-child(2){padding-left:15vw!important}.mtl-aqua .mtl-n:nth-child(3){text-align:right}.mtl-aqua .mtl-n:nth-child(4){padding-left:9vw!important}.mtl-aqua .mtl-n:nth-child(5){text-align:right}
+.mtl-aqua .mtl-n:nth-child(5) b{font-family:var(--g);font-style:italic;letter-spacing:-.02em}
+.mtl-aqua .mtl-n em{text-wrap:balance}
+.mtl-aqua .mtl-b{padding:0 0 3.6vh!important}
+/* 2 : un bijou sur sa tache d'aquarelle pour chaque rubrique */
+.mtl.mtl-bijou{--n:min(9.2vw,4.7vh)}
+.mtl-bijou .mtl-r{align-items:stretch!important;justify-content:space-between!important;margin:.4vh 0 1.4vh!important;gap:0!important}
+.mtl-bijou .mtl-n{flex:1;display:flex!important;flex-direction:column;justify-content:center;text-align:left;padding:0 38vw 0 24px!important}
+.mtl-bijou .mtl-n em{text-wrap:balance}
+.mtl-bijou .mtl-n::before,.mtl-bijou .mtl-n::after{content:"";position:absolute;top:50%;translate:50% -50%;right:20vw;pointer-events:none;background:50%/contain no-repeat}
+.mtl-bijou .mtl-n::before{width:23vh;height:20vh;mix-blend-mode:multiply;background-size:100% 100%;background-image:url(menu-tel/a-or.webp)}
+.mtl-bijou .mtl-n:nth-child(even)::before{background-image:url(menu-tel/a-ard.webp)}
+.mtl-bijou .mtl-n::after{width:27vw;height:11.4vh;filter:drop-shadow(0 5px 6px rgba(60,42,16,.28))}
+.mtl-bijou [data-k=heritage]::after{background-image:url(menu-tel/b-heritage.webp)}.mtl-bijou [data-k=diamonds]::after{background-image:url(menu-tel/b-diamonds.webp)}.mtl-bijou [data-k=markets]::after{background-image:url(menu-tel/b-markets.webp)}.mtl-bijou [data-k=maisons]::after{background-image:url(menu-tel/b-maisons.webp);height:13vh}.mtl-bijou [data-k=clients]::after{background-image:url(menu-tel/b-clients.webp)}
+.mtl-bijou .mtl-b{padding:0 24px 2.6vh!important;margin:0!important;align-items:stretch!important}.mtl-bijou .mtl-e,.mtl-bijou .mtl-p,.mtl-bijou .mtl-g{justify-content:space-between!important}
+.mtl-bijou .mtl-b a,.mtl-bijou .mtl-g button{padding:8px 0!important}
