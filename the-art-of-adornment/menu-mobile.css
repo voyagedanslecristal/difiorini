@@ -62,28 +62,21 @@ html.mtl-act nav.tb .hd-b:focus,html.mtl-act nav.tb .hd-b:focus-visible{outline:
 @media (max-height:720px){.mtl{--n:min(31px,4.7vh)}.mtl .mtl-r{gap:clamp(2px,1.2vh,9px)}.mtl .mtl-n{padding:2px 0!important}.mtl .mtl-n em{font-size:15px;margin-top:2px}.mtl .mtl-b{padding-bottom:12px}.mtl .mtl-b::before{margin:6px 0 6px}.mtl .mtl-e a{font-size:18px;padding:8px 0!important}.mtl .mtl-p a,.mtl .mtl-g button{padding:11px 0!important}}
 @media (max-height:600px){.mtl .mtl-h{height:50px}.mtl .mtl-ci{display:none}.mtl .mtl-b::before{display:none}}
 
-/* propositions du 24 décembre 2026 (?mt=1 et 2) : le papier clair de la Bibliothèque, jamais d'image de fond */
-.mtl.mtl-v{--ink:#2b2a33;text-shadow:none;color:var(--ink);background:linear-gradient(rgba(255,251,243,.38),rgba(255,251,243,.38)),#F0EBDF url(menu-tel/papier-k.webp) 50% 0/max(440px,100%) auto}
+/* propositions du 24 décembre 2026 (?mt=1 et 2) : le lin clair de la une, jamais d'image de fond */
+.mtl.mtl-v{--ink:#26221E;text-shadow:none;color:var(--ink);background:#F3EADA url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .34 0 0 0 0 .2 0 0 0 .21 -.04'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E")}
 .mtl-v .mtl-ci{display:none}
-.mtl-v .mtl-n em{opacity:1;color:#565058}
+.mtl-v .mtl-n em{opacity:1;color:#5b503f}
 .mtl-v .mtl-b::before{display:none}
-.mtl-v .mtl-g button{min-width:0;opacity:.62}
-/* 1 : l'aquarelle seule, les noms répartis comme sur l'accueil de la Bibliothèque */
-.mtl.mtl-aqua{--n:min(11.6vw,5.9vh);background:url(menu-tel/a-ard.webp) -52vw 6vh/132vw 62vh no-repeat,url(menu-tel/a-or.webp) 24vw 43vh/118vw 58vh no-repeat,linear-gradient(rgba(255,251,243,.38),rgba(255,251,243,.38)),#F0EBDF url(menu-tel/papier-k.webp) 50% 0/max(440px,100%) auto}
-.mtl-aqua .mtl-r{align-items:stretch!important;justify-content:space-evenly!important;margin:0 24px!important;gap:0!important}
-.mtl-aqua .mtl-n{text-align:left}.mtl-aqua .mtl-n:nth-child(2){padding-left:15vw!important}.mtl-aqua .mtl-n:nth-child(3){text-align:right}.mtl-aqua .mtl-n:nth-child(4){padding-left:9vw!important}.mtl-aqua .mtl-n:nth-child(5){text-align:right}
-.mtl-aqua .mtl-n:nth-child(5) b{font-family:var(--g);font-style:italic;letter-spacing:-.02em}
-.mtl-aqua .mtl-n em{text-wrap:balance}
-.mtl-aqua .mtl-b{padding:0 0 3.6vh!important}
-/* 2 : un bijou sur sa tache d'aquarelle pour chaque rubrique */
-.mtl.mtl-bijou{--n:min(9.2vw,4.7vh)}
-.mtl-bijou .mtl-r{align-items:stretch!important;justify-content:space-between!important;margin:.4vh 0 1.4vh!important;gap:0!important}
-.mtl-bijou .mtl-n{flex:1;display:flex!important;flex-direction:column;justify-content:center;text-align:left;padding:0 38vw 0 24px!important}
-.mtl-bijou .mtl-n em{text-wrap:balance}
-.mtl-bijou .mtl-n::before,.mtl-bijou .mtl-n::after{content:"";position:absolute;top:50%;translate:50% -50%;right:20vw;pointer-events:none;background:50%/contain no-repeat}
-.mtl-bijou .mtl-n::before{width:23vh;height:20vh;mix-blend-mode:multiply;background-size:100% 100%;background-image:url(menu-tel/a-or.webp)}
-.mtl-bijou .mtl-n:nth-child(even)::before{background-image:url(menu-tel/a-ard.webp)}
-.mtl-bijou .mtl-n::after{width:27vw;height:11.4vh;filter:drop-shadow(0 5px 6px rgba(60,42,16,.28))}
-.mtl-bijou [data-k=heritage]::after{background-image:url(menu-tel/b-heritage.webp)}.mtl-bijou [data-k=diamonds]::after{background-image:url(menu-tel/b-diamonds.webp)}.mtl-bijou [data-k=markets]::after{background-image:url(menu-tel/b-markets.webp)}.mtl-bijou [data-k=maisons]::after{background-image:url(menu-tel/b-maisons.webp);height:13vh}.mtl-bijou [data-k=clients]::after{background-image:url(menu-tel/b-clients.webp)}
-.mtl-bijou .mtl-b{padding:0 24px 2.6vh!important;margin:0!important;align-items:stretch!important}.mtl-bijou .mtl-e,.mtl-bijou .mtl-p,.mtl-bijou .mtl-g{justify-content:space-between!important}
-.mtl-bijou .mtl-b a,.mtl-bijou .mtl-g button{padding:8px 0!important}
+.mtl-v .mtl-g button{min-width:0;opacity:.66}
+.mtl-v .mtl-b a,.mtl-v .mtl-g button{padding:8px 0!important}
+/* 1 : la lumière d'une fenêtre sur le papier */
+.mtl.mtl-lum{--n:min(11.8vw,6vh);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .34 0 0 0 0 .2 0 0 0 .21 -.04'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E"),#E6DAC3 url(menu-tel/lumiere.webp) 50% 0/cover}
+.mtl-lum .mtl-r{align-items:flex-start!important;justify-content:space-evenly!important;margin:1vh 28px 0!important;gap:0!important}
+.mtl-lum .mtl-n{text-align:left}
+.mtl-lum .mtl-b{align-items:flex-start!important;margin:0 28px!important;padding:1vh 0 3.4vh!important}
+/* 2 : la page porte un collier */
+.mtl.mtl-coll{--n:min(9.4vw,4.7vh)}
+.mtl-coll .mtl-h::before{content:"";position:absolute;z-index:-1;left:50%;top:-11.5vh;height:44vh;width:61.6vh;translate:-50% 0;background:url(menu-tel/collier.webp) 50% 0/100% 100% no-repeat;filter:drop-shadow(0 7px 7px rgba(80,56,22,.26));pointer-events:none}
+.mtl-coll .mtl-r{margin-top:26.2vh!important;justify-content:space-evenly!important;gap:0!important}
+.mtl-coll .mtl-n{padding:0!important}.mtl-coll .mtl-n em{margin-top:2px}
+.mtl-coll .mtl-b{padding:.6vh 0 2.2vh!important}.mtl-coll .mtl-b a,.mtl-coll .mtl-g button{padding:6px 0!important}
