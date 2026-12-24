@@ -90,7 +90,7 @@
     ' if(E>.5)ux=p.x<uC.x?min(.5,(p.x-P.w)/(2.*P.x)):max(.5,1.-(uR.x-p.x-P.w)/(2.*P.x));' +   // une toile en deux moitiés : chacune tient à son bord de l'écran, le milieu s'ouvre ou se resserre
     ' vec2 uv=vec2(ux,P.z+dy/P.y);' +
     ' vec4 t4=texture2D(t,clamp(uv,vec2(.001),vec2(.999)),-.6);vec3 tx=t4.rgb;' +   // -.6 : une grande toile réduite garde ses étoiles nettes
-    ' if(Qp.y<0.){float tl=step(uR.x,760.*uD);vec2 oh=vec2(uR.x*mix(.3,.42,tl),mix(max(235.*uD,.145*uR.x),.25*uR.x,tl));' +   // la nuit du dernier mot : les étoiles s'éteignent en arche derrière lui
+    ' if(Qp.y<0.){float tl=step(uR.x,760.*uD);vec2 oh=vec2(uR.x*mix(.3,.42,tl),-Qp.z*mix(max(235.*uD,.145*uR.x),.25*uR.x,tl));' +   // la nuit : les étoiles s'éteignent en arche derrière les mots
     '  tx=mix(tx,texture2D(t,clamp(uv,vec2(.001),vec2(.999)),5.).rgb,-Qp.y*(1.-smoothstep(.88,1.34,length(vec2(p.x-uC.x,dy)/oh))));}' +
     ' float a=Qp.x*t4.a*step(0.,uv.x)*step(uv.x,1.)*step(0.,uv.y)*step(uv.y,1.);' +          // une toile détourée (un château sans son ciel) laisse passer le ciel de la scène
     ' a*=mix(1.,smoothstep(0.,max(Qp.y,.0001),uv.x)*smoothstep(0.,max(Qp.y,.0001),1.-uv.x),step(.0001,Qp.y));' +   // une toile plus étroite que la scène se fond dans le ciel par ses côtés
@@ -159,7 +159,7 @@
     glok = 1; S.classList.add('zpay'); window.ZPAY.on = 1;
   }
   var NUL = { f: null, a: 2, vh: .8, w: 1, cx: 0, fl: 0, ft: 0, fb: .05, v: .2, vb: .5, ciel: [214, 219, 222], brume: [240, 236, 226], sol: [[226, 216, 196], [205, 190, 160]] };
-  var OUV = 0;                                              // à l'arrivée du dernier mot, les étoiles s'ouvrent autour de lui
+  var OUV = 0, ARC = 1;                                     // la nuit, les étoiles s'ouvrent autour des mots : le titre de l'époque, puis le dernier mot du voyage ; ARC : la hauteur de l'arche
   var PORT = 0;                                             // écran de téléphone tenu en hauteur : une toile peut y prendre d'autres réglages, donnés dans f.p
   function fd(k) {
     var f = FONDS[k] || NUL, q;
@@ -171,7 +171,7 @@
     var wb = (f.hs ? f.hs * hy / f.vh * f.a : f.w * Math.max(W, H * 1.25)) * zoom, hb = wb / f.a,   // hs : la toile est réglée sur la hauteur du ciel (part qu'elle en occupe), jamais coupée en haut
       vh = f.vm ? Math.max(f.vm, Math.min(f.vh, hy / hb + (f.hc || .02))) : f.vh;   // vm : sur un écran bas, la toile descend derrière le sol (jusqu'à cette part) plutôt que de perdre son ciel ; hc : la part vide en haut de la toile
     gl.uniform4f(U['uP' + sfx], wb / 2 * D, hb * D, vh, (f.bd ? (W - wb) / 2 : f.cx * W) * D);   // bd : le bord droit de la toile reste au bord droit de l'écran
-    gl.uniform4f(U['uQ' + sfx], f.f && TX[f.f] && TX[f.f]._ok ? 1 : 0, f.nuit && !f.fl ? -OUV : f.fl, f.ft, Math.max(1, f.fb * H * D));
+    gl.uniform4f(U['uQ' + sfx], f.f && TX[f.f] && TX[f.f]._ok ? 1 : 0, f.nuit && !f.fl ? -OUV : f.fl, f.nuit && !f.fl ? -ARC : f.ft, Math.max(1, f.fb * H * D));
     gl.uniform3f(U['uV' + sfx], f.v, f.vb, f.lu || 0);
     v3(U['uC' + sfx], f.ciel); v3(U['uH' + sfx], f.brume); v3(U['uS' + sfx], f.sol[0]); v3(U['uN' + sfx], f.sol[1]);
     return [wb, hb, vh];
@@ -204,18 +204,18 @@
     if (mv || dirty) TD = t;
   }
   function leve() { if (cvs.style.opacity !== '') { cvs.style.transition = 'opacity .5s'; cvs.style.opacity = ''; } }   // la première vraie image est peinte : la toile paraît
-  function long(a, b) { var l = b - a; return l < 9 ? .26 * l : l < 10.5 ? 2.4 : 3.4; }     // la durée du passage vers l'époque suivante : plus brève au sortir d'une époque courte, qui sans cela ne se verrait jamais tout à fait
+  var PASSE = 2.7;                                          // le passage vers l'époque suivante : il commence quand sa dernière œuvre s'en va, il s'achève quand le titre de la suivante arrive
   function fond(S, Kk, z, W, H, cm) {
     if (!glok) return;
     var D = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(5.2e6 / (W * H))) * ECH, w = Math.round(W * D), h = Math.round(H * D);
     if (cvs.width !== w || cvs.height !== h) { cvs.width = w; cvs.height = h; dirty = 1; }
     /* l'époque où l'on est, celle qui vient, et le passage de l'une à l'autre : dans la brume, juste avant le seuil */
-    var i = 0; while (i < Kk.length - 1 && z >= Kk[i + 1].z - .18 * long(Kk[i].z, Kk[i + 1].z)) i++;
-    var zn = Kk[i + 1] ? Kk[i + 1].z : 1e9, lg = long(Kk[i].z, zn), T = sm2((z - (zn - lg)) / (.82 * lg)), M = Math.pow(Math.sin(Math.PI * T), 1.3) * .9;
+    var i = 0; while (i < Kk.length - 1 && z >= Kk[i + 1].z - .18 * PASSE) i++;
+    var zn = Kk[i + 1] ? Kk[i + 1].z : 1e9, lg = PASSE, T = sm2((z - (zn - lg)) / (.82 * lg)), M = Math.pow(Math.sin(Math.PI * T), 1.3) * .9;
     var GR = window.ZGRAND; if (GR && i >= GR.de - 2) GR.prepare(gl, z);
     var gr = GR && GR.pret() ? (i >= GR.de ? 1 : i + 1 === GR.de ? T : 0) : 0, GL = gr > 0 ? GR.lum(z) : null; if (gr) vit(z);   // gr : la part du grand ciel ; il vit, il se redessine donc même à l'arrêt
     if (gr >= 1) M = 0;
-    PORT = W < H * .82; OUV = Kk[i + 1] ? 0 : sm2((z - 167.2) / 2.6);
+    PORT = W < H * .82; var zq = z - Kk[Kk.length - 1].z; ARC = zq < 2.5 ? 1.5 : 1; OUV = zq < 2.5 ? sm2((zq + 1.7) / .9) * (1 - sm2((zq - .1) / 1)) : sm2((zq - 4.3) / 2.6);
     var z0 = i ? Kk[i].z : -1, z1 = Kk[i + 1] ? Kk[i + 1].z : z0 + 30, pa = cla((z - z0 + .6) / (z1 - z0)), A = fd(i), B = fd(i + 1);
     var key = [w, h, cm[0], cm[1], z.toFixed(4), i, T.toFixed(4), A.f && TX[A.f] ? TX[A.f]._ok : 0, B.f && TX[B.f] ? TX[B.f]._ok : 0, TG._ok, gr.toFixed(4), FN].concat(FN ? Array.prototype.map.call(FP, function (v) { return v.toFixed(3); }) : []).join();
     if (key === last && !dirty) return; last = key; dirty = 0;
@@ -271,7 +271,7 @@
       var i = PICK.charCodeAt(k) - 97; if (!(i >= 0 && i < DEC[k].length)) i = 0;
       var D = DEC[k][i], z0 = Kk[k].z, z1 = k < Kk.length - 1 ? Kk[k + 1].z : z0 + 24, n = D.pl.length;
       D.pl.forEach(function (c, j) {                       // chaque pièce une seule fois : aucun doublon
-        var X = c.X || LARG, ua = c.ua || .36, zc = c.zc != null ? c.zc : z0 + 2.4 + (c.u != null ? c.u : (n > 1 ? j / (n - 1) : .5)) * Math.max(0, z1 - z0 - 6.6);
+        var X = c.X || LARG, ua = c.ua || .36, zc = c.zc != null ? c.zc : c.zr != null ? z0 + c.zr : z0 + 2.4 + (c.u != null ? c.u : (n > 1 ? j / (n - 1) : .5)) * Math.max(0, z1 - z0 - 6.6);
         var o = info(c.f, z0 - 3);
         if (c.h) {                                         // quand le haut de l'image reste hors de l'écran, son bord intérieur est celui de ce qui reste visible
           var fn = function (o) {
@@ -281,7 +281,7 @@
           };
           if (o.a) fn(o); else o.cb = fn;
         }
-        L.push({ c: c, X: X, ua: ua, an: c.an == null ? .5 : c.an, zp: zc + K * X / ua - K, hw: c.t * X / ua, z0: k ? z0 : -1e9, z1: z1, lg: long(z0, z1), el: null, on: 0, hh: -1 });   // zc : l'instant de son portrait
+        L.push({ c: c, X: X, ua: ua, an: c.an == null ? .5 : c.an, zp: zc + K * X / ua - K, hw: c.t * X / ua, z0: k || c.zr != null ? z0 : -1e9, z1: z1, lg: PASSE, el: null, on: 0, hh: -1 });   // zc : l'instant de son portrait
       });
     });
   }

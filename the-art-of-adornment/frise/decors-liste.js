@@ -30,28 +30,28 @@
   function sol(f, c, z, t, X, o) { o = o || {}; o.X = X; o.o = o.o || [.03, .97]; o.lp = o.lp || .34; o.e = o.e || .01; return pres(f, c, z, t, o); }
   function p(f, c, ua, t, o) { o = o || {}; o.f = 'p-' + f; if (o.s == null && ANCRE.indexOf(' ' + f + ' ') >= 0 && !/[?&]anc=0/.test(location.search)) o.s = 1; if (PIED[f]) o.pi = PIED[f]; o.c = c; o.ua = ua; o.t = t; if (o.e == null) o.e = .115; return o; }
   function deux(f, ua, t, o) { o = o || {}; var a = {}, b = {}, n; for (n in o) { a[n] = o[n]; b[n] = o[n]; } return [p(f + 'G', -1, ua, t, a), p(f + 'D', 1, ua, t, b)]; }   // les deux moitiés d'un portique, de part et d'autre
-  /* ce qui vole au loin : le même chemin, lent et par le côté, qu'une pièce plantée ; zc : l'instant de son portrait, t : sa hauteur alors, y : son altitude au-dessus de l'horizon */
-  function air(f, c, zc, t, y, o) { o = o || {}; o.zc = zc; o.y = y; o.e = 0; o.an = o.an == null ? .5 : o.an; o.lp = o.lp || .4; return p(f, c, .3, t, o); }
+  /* ce qui vole au loin : le même chemin, lent et par le côté, qu'une pièce plantée ; zr : l'instant de son portrait, compté depuis le titre de l'époque, t : sa hauteur alors, y : son altitude au-dessus de l'horizon */
+  function air(f, c, zr, t, y, o) { o = o || {}; o.zr = zr; o.y = y; o.e = 0; o.an = o.an == null ? .5 : o.an; o.lp = o.lp || .4; return p(f, c, .3, t, o); }
   function plat(l) { return [].concat.apply([], l); }
   window.__DECORS = {
-    0: [{ n: 'La grotte', pl: [porte('grotteG', -1, -.3, 1.05, { a: -.766, m: .44, r: .2, x: .74, z: -.3 }), porte('grotteD', 1, -.3, 1.05, { a: .173, m: .5, r: .1, x: .8, z: -.3 }), p('bison', 1, .3, .17, { an: 0, r: 1, e: .03, zc: 5.6 })] }],
+    0: [{ n: 'La grotte', pl: [porte('grotteG', -1, -.3, 1.05, { a: -.766, m: .44, r: .2, x: .74, z: -.3 }), porte('grotteD', 1, -.3, 1.05, { a: .173, m: .5, r: .1, x: .8, z: -.3 }), p('bison', 1, .3, .17, { an: 0, r: 1, e: .03, zr: 2.6 })] }],
     '0z': [{ n: 'La caverne', pl: [p('387341G', -1, .27, 1.6, { an: .36, h: .27, zc: -.3, X: 6, g: 34, e: 0, bi: 0, du: .1, lg: .74 }), p('387341D', 1, .27, 1.6, { an: .4, h: .27, zc: -.3, X: 6, g: 34, e: 0, bi: 0, du: .1, lg: .74 })] }],
     1: [{ n: 'Palmiers, olivier et temple', pl: [
       p('387300a', -1, .3, .52, { an: 0, u: 0 }), p(358706, 1, .3, .36, { an: 0, u: .22 }), p('387300b', -1, .3, .52, { an: 0, u: .45 }),
       p(359052, 1, .3, .55, { an: 0, u: .68 }), p(358697, -1, .3, .4, { an: 0, u: .92 }),
-      p('oieA', 1, .3, .066, { an: 0, e: .03, zc: 14.4 }), p('oieB', 1, .3, .085, { an: 0, e: .03, zc: 12.8 }), air('faucon', 1, 26.4, .17, .26)] }],
-    2: [{ n: 'La licorne, l\u2019arbre et l\u2019arche au lierre', pl: [p('licorne', -1, .3, .35, { an: 0, r: 1, e: .02, zc: 60.4, hz: .42 }), p(387301, 1, .3, .5, { an: 0, r: 1, u: .42 }), p('358941R', -1, .3, .55, { an: 0, r: 1, u: .8, tr: .43, lp: .3 })] }],
-    3: [{ n: 'La villa et les pins', pl: [p(357991, 1, .3, .34, { an: 0, u: .05 }), p('387352G', -1, .3, .55, { an: 0, u: .5, tr: .24 }), p('387352D', 1, .3, .52, { an: 0, u: 1, tr: .33 }), p('levrier', -1, .3, .14, { an: 0, r: 1, e: .02, zc: 94.8, hz: .5 })] }],
-    4: [{ n: 'Le rideau', pl: [p('387324G', -1, .36, 1.75, { an: .55, h: .3, zc: 101.2, X: 6, g: 30.5, e: 0, bi: 0 }), p('387324D', 1, .36, 1.75, { an: .55, h: .3, zc: 101.2, X: 6, g: 30.5, e: 0, bi: 0 }), p('vasque', 1, .3, .36, { an: 0, e: .012, zc: 107.6 })] }],
-    5: [{ n: 'Le bosquet', pl: [p('387312G', -1, .3, .52, { an: 0, r: 1, u: .1 }), p('387312D', 1, .3, .52, { an: 0, r: 1, u: .85 }), air('ballon', -1, 117.4, .3, .2)] }],
+      p('oieA', 1, .3, .066, { an: 0, e: .03, zr: 4.9 }), p('oieB', 1, .3, .085, { an: 0, e: .03, zr: 3.3 }), air('faucon', 1, 16.9, .17, .26)] }],
+    2: [{ n: 'La licorne, l\u2019arbre et l\u2019arche au lierre', pl: [p('licorne', -1, .3, .35, { an: 0, r: 1, e: .02, zr: 6.4, hz: .42 }), p(387301, 1, .3, .5, { an: 0, r: 1, u: .42 }), p('358941R', -1, .3, .55, { an: 0, r: 1, u: .8, tr: .43, lp: .3 })] }],
+    3: [{ n: 'La villa et les pins', pl: [p(357991, 1, .3, .34, { an: 0, u: .05 }), p('387352G', -1, .3, .55, { an: 0, u: .5, tr: .24 }), p('387352D', 1, .3, .52, { an: 0, u: 1, tr: .33 }), p('levrier', -1, .3, .14, { an: 0, r: 1, e: .02, zr: 7.8, hz: .5 })] }],
+    4: [{ n: 'Le rideau', pl: [p('387324G', -1, .36, 1.75, { an: .55, h: .3, zr: 1.5, X: 6, g: 30.5, e: 0, bi: 0 }), p('387324D', 1, .36, 1.75, { an: .55, h: .3, zr: 1.5, X: 6, g: 30.5, e: 0, bi: 0 }), p('vasque', 1, .3, .36, { an: 0, e: .012, zr: 7.9 })] }],
+    5: [{ n: 'Le bosquet', pl: [p('387312G', -1, .3, .52, { an: 0, r: 1, u: .1 }), p('387312D', 1, .3, .52, { an: 0, r: 1, u: .85 }), air('ballon', -1, 4.6, .3, .2)] }],
     /* le XIXe siècle : une promenade sous les platanes, le long d'une balustrade à vases, puis un bosquet qui abrite une statue de jardin.
        L'allée est très grande : son haut (bord de feuille) reste au-dessus de l'écran, son côté extérieur en dehors ; on voit les troncs, la balustrade, le vase.
        Le bosquet est une petite maquette entière (découpe de Cicéri à gauche, contour repris à la main à droite) : il se voit tout entier */
-    6: [{ n: 'L\u2019allée de platanes et le bosquet à la statue', pl: [p('359274a', -1, .26, .78, { an: 0, k: 1, h: .03, e: .12, u: .15 }), p(359273, 1, .3, .6, { an: 0, e: .07, u: .62 }), air('hiro', -1, 139.2, .12, .3), air('hirondelle', -1, 140.8, .1, .24)] }],
+    6: [{ n: 'L\u2019allée de platanes et le bosquet à la statue', pl: [p('359274a', -1, .26, .78, { an: 0, k: 1, h: .03, e: .12, u: .15 }), p(359273, 1, .3, .6, { an: 0, e: .07, u: .62 }), air('hiro', -1, 15.6, .12, .3), air('hirondelle', -1, 17.2, .1, .24)] }],
     /* l'Art déco : les rivages de Floride et des Bahamas : le palmier dans le vent (Winslow Homer, aquarelle, 1898, Met 11131), puis l'urne de la terrasse de la villa Vizcaya (John Singer Sargent, aquarelle, 1917, Met 12306) ; une aigrette passe au-dessus de l'eau (Félix Bracquemond, décor d'assiette, Met 384918) */
-    7: [{ n: 'La terrasse sur la mer', pl: [p(11131, -1, .3, .62, { an: 0, e: .015, zc: 151.2 }), p('12306D', 1, .3, .62, { an: 0, k: 1, e: .06, zc: 155.2 }), air('aigrette', 1, 148.6, .15, .3)] }],
+    7: [{ n: 'La terrasse sur la mer', pl: [p(11131, -1, .3, .62, { an: 0, e: .015, zr: 3.4 }), p('12306D', 1, .3, .62, { an: 0, k: 1, e: .06, zr: 7.4 }), air('aigrette', 1, .8, .15, .3)] }],
     /* les Trente Glorieuses : Grenade, pour l'Alhambra de 1968, et une porte mauresque (Cicéri, Met 358987, teintée d'ocre rose) */
-    8: [{ n: 'La porte de Grenade', pl: [p(358987, 1, .3, .62, { an: 0, e: .03, zc: 161.2 })] }],
+    8: [{ n: 'La porte de Grenade', pl: [p(358987, 1, .3, .62, { an: 0, e: .03, zr: 2.6 })] }],
     /* le temps présent : la voûte étoilée, et rien d'autre */
     9: [{ n: 'La vo\u00fbte \u00e9toil\u00e9e', pl: [] }]
   };
