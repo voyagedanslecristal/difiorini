@@ -1,5 +1,5 @@
 /* The Art of Adornment · Lexique des pierres, la navigation au téléphone (23 décembre 2026, choix de Laura-Rachel).
-   - le registre collé en haut nomme la pierre consultée (son nom ouvre l’index), avec la recherche et les flèches ;
+   - le registre collé en haut ramène à « Toutes les pierres », avec la recherche, et porte la bande de toutes les pierres, la pierre consultée au milieu ;
    - la page s’ouvre sur le lexique entier, toutes les pierres sous les yeux ; toucher une pierre ouvre sa notice ;
    - l’index se lit de quatre façons (A–Z, couleur, dureté, famille) et les pierres se suivent ensuite dans l’ordre choisi ;
    - la touche « retour » du téléphone ramène à l’écran précédent, lexique ou notice, à l’endroit où on l’avait laissé ;
@@ -44,9 +44,19 @@
     const lien = (p, h) => `<a href="#pierre-${p.s}" data-s="${p.s}"${p.n.length > 15 ? ' class="lg"' : ''}${lue && p === CB.cur() ? ' aria-current="true"' : ''}>${h || esc(p.n)}</a>`;
     const vign = p => p.d3 ? `<img src="v/${p.s}.webp" alt="" width="40" height="40">` : '<span class="tl-v"></span>';
 
+    /* la bande (choix de Laura-Rachel, 24 décembre) : le retour « Toutes les pierres », et toutes les pierres qui défilent, la pierre consultée au milieu */
+    let rangee = '';
+    function bande(p) {
+      if (!barre.querySelector('.tl-fr') || rangee !== mode) {
+        barre.innerHTML = `<div class="tl-ht"><button data-tl="index"><i>←</i>Toutes les pierres</button><button data-tl="chercher" aria-label="Chercher">${LOUPE}</button></div><div class="tl-fr">${ordre().map(q => `<a href="#pierre-${q.s}" data-s="${q.s}">${vign(q)}<span>${esc(q.n)}</span></a>`).join('')}</div>`;
+      }
+      const neuve = rangee !== mode; rangee = mode;
+      const fr = barre.querySelector('.tl-fr'); fr.querySelectorAll('a').forEach(a => a.dataset.s === p.s ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+      const ici = fr.querySelector('[aria-current]'); if (ici) fr.scrollTo({ left: ici.offsetLeft + ici.offsetWidth / 2 - fr.clientWidth / 2, behavior: neuve ? 'instant' : 'smooth' });
+    }
     function registre() {
       const p = CB.cur(), [a, b] = voisines(p);
-      barre.innerHTML = `<button data-tl="index" aria-label="${esc(p.n)}, revenir au lexique"><small>Lexique</small><span>${esc(p.n)}</span></button><button data-tl="chercher" aria-label="Chercher">${LOUPE}</button><a href="#pierre-${a.s}" data-s="${a.s}" aria-label="Pierre précédente, ${esc(a.n)}">←</a><a href="#pierre-${b.s}" data-s="${b.s}" aria-label="Pierre suivante, ${esc(b.n)}">→</a>`;
+      bande(p);
       const pn = root.querySelector('.sl-pn');   /* au pied de la notice : les deux mêmes voisines, et l’index */
       if (pn) { pn.classList.add('tl-p'); pn.innerHTML = [a, b].map((q, i) => `<a href="#pierre-${q.s}" data-s="${q.s}">${vign(q)}<small>${i ? 'Suivante' : 'Précédente'}</small>${esc(q.n)}</a>`).join('') + `<button data-tl="index">Toutes les pierres</button>`; }
     }
@@ -111,6 +121,7 @@
       history.scrollRestoration = petit.matches ? 'manual' : 'auto';
       if (petit.matches) registre(); else { if (ouvert) montrer(false); CB.ouvrir(CB.cur().s); }
     }
+    if (document.fonts) document.fonts.ready.then(() => { if (petit.matches) { rangee = ''; registre(); } });   /* les noms changent de largeur avec leur police : la bande se recentre */
     root.addEventListener('cb:notice', () => { if (petit.matches) registre(); });
     petit.addEventListener('change', adapter);
     if (petit.matches) adapter();
