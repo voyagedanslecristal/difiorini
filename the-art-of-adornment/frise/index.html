@@ -938,6 +938,7 @@ html[data-zpage=ivoire] body{background:#F6F1E6}
 /* 18 déc. 9 h 30 : une seule famille pour les titres, le verre, sans bord */
 .zst .zk b,.zst .zht b{font-family:'Cormorant Garamond',serif!important;font-style:normal!important;font-weight:300!important;text-transform:uppercase;letter-spacing:.24em!important;padding-left:.24em}
 .zst .zk b{font-size:46px!important;line-height:1.35!important}
+.zst .zk sup{font-size:.6em;line-height:0;position:relative;top:-.52em;vertical-align:baseline;text-transform:lowercase;letter-spacing:.02em}
 .zst .zht b{font-size:19px!important;line-height:1.5!important}
 .zst .zk p{font-family:'EB Garamond',serif;font-style:italic}
 .zst .zhy .odo{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:58px;letter-spacing:.01em}
@@ -1372,10 +1373,10 @@ html.fr5 .zdbn{transform:translate3d(calc(100vw - 118px),calc(46vh - 22px),0)!im
 html.zon .pg>.cl.zoff{margin-top:0!important;margin-bottom:0!important}
 html.zon .pg>.zw{margin-top:0!important}
 </style>
-<script src="temps.js?v=1360"></script>
+<script src="temps.js?v=1375"></script>
 <script src="titre.js?v=1"></script>
-<script src="decors-liste.js?v=37"></script><script src="decors.js?v=53"></script>
-<script src="habillage.js?v=13"></script>
+<script src="decors-liste.js?v=48"></script><script src="decors.js?v=75"></script>
+<script src="habillage.js?v=18"></script>
 <script>
 /* la frise vit dans la page de la revue : celle-ci mène le défilement, la frise lui renvoie ses propres déplacements */
 (function(){if(window.parent===window)return;var oTo=window.scrollTo.bind(window),P=window.parent;
@@ -1384,9 +1385,11 @@ function go(y,sm){oTo({top:Math.max(0,y),behavior:sm?'smooth':'auto'})}
 window.scrollTo=function(a,b){var o=a&&typeof a==='object',y=o?a.top:b;if(y==null)return;go(y,o&&a.behavior==='smooth')};
 /* un geste de côté porte loin : une largeur de fenêtre parcourt environ un sixième du voyage */
 function KX(){return Math.max(1,(document.documentElement.scrollHeight-innerHeight)/(innerWidth*6))}
+/* après 1910, on entre dans de vrais lieux : le même geste y fait moins de chemin, pour qu'on ait le temps de les traverser */
+function lent(){if(!window.ZLIEUX)return 1;var z=scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)*171.5,t=Math.max(0,Math.min(1,(z-141)/6));return 1-(TOUCH?.8:.65)*t*t*(3-2*t)}
 window.scrollBy=function(a,b){var o=a&&typeof a==='object',dy=o?(a.top||0):b;go(scrollY+dy,o&&a.behavior==='smooth')};window.__KX=KX;
 Element.prototype.scrollIntoView=function(){};
-addEventListener('message',function(e){var d=e.data;if(d&&d.frise==='step'&&e.source===P&&window.__fstep)window.__fstep(+d.dir||1,!!d.loop);if(d&&d.frise==='y'&&e.source===P)oTo(0,d.y);if(d&&d.frise==='dx'&&e.source===P)go(scrollY+(+d.dx||0)*KX());if(d&&d.frise==='tap'&&e.source===P){var t=document.elementFromPoint(d.x,d.y);if(t)t.dispatchEvent(new MouseEvent('click',{bubbles:true,clientX:d.x,clientY:d.y}))}});
+addEventListener('message',function(e){var d=e.data;if(d&&d.frise==='step'&&e.source===P&&window.__fstep)window.__fstep(+d.dir||1,!!d.loop);if(d&&d.frise==='y'&&e.source===P)oTo(0,d.y);if(d&&d.frise==='dx'&&e.source===P)go(scrollY+(+d.dx||0)*KX()*lent());if(d&&d.frise==='tap'&&e.source===P){var t=document.elementFromPoint(d.x,d.y);if(t)t.dispatchEvent(new MouseEvent('click',{bubbles:true,clientX:d.x,clientY:d.y}))}});
 /* 19 décembre : survolée, la frise ne retient jamais la page. Quel que soit le navigateur (Safari ne rend pas toujours la molette
    d'un cadre à la page), chaque tour de molette ou de pavé est rendu tel quel à la revue, qui défile comme partout ailleurs :
    le temps avance, puis la page passe à la suite. Les glissés de côté restent à la frise. */
@@ -1396,27 +1399,29 @@ addEventListener('message',function(e){var d=e.data;if(d&&d.frise==='step'&&e.so
    elle la fait défiler, toujours. On entre dans le voyage d'un clic sur la frise (ou sur son bouton) : alors seulement la molette fait
    voyager dans le temps ; Échap, le bouton, ou le bout du voyage rendent la molette à la page */
 var CAP=false,RL=0,ACT=false,TOUCH=!!(window.matchMedia&&matchMedia('(hover:none)').matches);
+/* la vue immersive (immersion.js) : la frise a tout l'écran, rien n'est rendu à la page */
+function PLEIN(){return !!(window.__IMM||document.fullscreenElement)}
 function voy(on){on=!!on;if(on===ACT)return;ACT=on;document.documentElement.classList.toggle('zvoy',ACT);if(ACT)P.postMessage({frise:'align'},'*');if(window.__voyMaj)window.__voyMaj(ACT)}
 window.__voy=voy;window.__voyOn=function(){return ACT};
 addEventListener('message',function(e){var d=e.data;if(d&&d.frise==='cap'&&e.source===P){if(CAP&&!d.on)voy(false);CAP=!!d.on}});
 /* la scène arrête ses clics avant qu'ils ne remontent : on les écoute à la descente. Un glissé de côté n'est pas un clic */
-addEventListener('click',function(e){if(window.FRMODE!=='5'||ACT||TOUCH||dgm||document.fullscreenElement)return;var t=e.target;if(!t.closest||!t.closest('.zst')||t.closest('button,a,input,.zi,.zk,.zlnv,.zdock,.zsl,canvas.zln,.zca'))return;voy(true)},true);
+addEventListener('click',function(e){if(window.FRMODE!=='5'||ACT||TOUCH||dgm||PLEIN())return;var t=e.target;if(!t.closest||!t.closest('.zst')||t.closest('button,a,input,.zi,.zk,.zlnv,.zdock,.zsl,canvas.zln,.zca'))return;voy(true)},true);
 /* la souris quitte la frise (vers le menu, vers la fenêtre) : la molette revient à la page */
-document.documentElement.addEventListener('mouseleave',function(){if(!document.fullscreenElement)voy(false)});
+document.documentElement.addEventListener('mouseleave',function(){if(!PLEIN())voy(false)});
 function KY(){return Math.max(1,(document.documentElement.scrollHeight-innerHeight)/(innerHeight*10))}
 addEventListener('wheel',function(e){var dx=e.deltaX,dy=e.deltaY;if(e.ctrlKey||!dy||Math.abs(dx)>Math.abs(dy))return;
- var FS=!!document.fullscreenElement;
+ var FS=PLEIN();
  if((window.FRMODE==='5'&&CAP&&ACT)||FS){var k0=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1,mx=document.documentElement.scrollHeight-innerHeight,yy=scrollY;
-  if((dy>0&&yy<mx-2)||(dy<0&&yy>2)){e.preventDefault();var t=Date.now();/* en plein écran, la page derrière ne bouge pas : la recaler la faisait remonter de la hauteur de l'en-tête à chaque reprise de la molette */if(t-RL>600&&!FS)P.postMessage({frise:'align'},'*');RL=t;oTo(0,Math.max(0,Math.min(mx,yy+dy*k0*KY())));return}if(FS){e.preventDefault();return}voy(false)}
+  if((dy>0&&yy<mx-2)||(dy<0&&yy>2)){e.preventDefault();var t=Date.now();/* en plein écran, la page derrière ne bouge pas : la recaler la faisait remonter de la hauteur de l'en-tête à chaque reprise de la molette */if(t-RL>600&&!FS)P.postMessage({frise:'align'},'*');RL=t;oTo(0,Math.max(0,Math.min(mx,yy+dy*k0*KY()*lent())));return}if(FS){e.preventDefault();return}voy(false)}
  var k=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;e.preventDefault();P.postMessage({frise:'wheel',dy:dy*k},'*');if(window.FRMODE==='5'&&!ACT&&window.__voyHint)window.__voyHint()},{passive:false,capture:true});
 /* le clavier aussi : espace, pages, flèches haut et bas, si la frise ne s'en est pas servie */
-addEventListener('keydown',function(e){if(e.key==='Escape'&&ACT&&!document.fullscreenElement){voy(false);return}if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey)return;var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT|BUTTON/.test(a.tagName)&&e.key===' ')return;
- var h=innerHeight*.85,m={' ':e.shiftKey?-h:h,PageDown:h,PageUp:-h,ArrowDown:60,ArrowUp:-60}[e.key];if(m==null)return;e.preventDefault();if(document.fullscreenElement||(ACT&&CAP)){go(scrollY+m*KY()*(/Page| /.test(e.key)?.12:.6),/Page| /.test(e.key));return}P.postMessage({frise:'wheel',dy:m,smooth:/Page| /.test(e.key)},'*')});
+addEventListener('keydown',function(e){if(e.key==='Escape'&&ACT&&!PLEIN()){voy(false);return}if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey)return;var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT|BUTTON/.test(a.tagName)&&e.key===' ')return;
+ var h=innerHeight*.85,m={' ':e.shiftKey?-h:h,PageDown:h,PageUp:-h,ArrowDown:60,ArrowUp:-60}[e.key];if(m==null)return;e.preventDefault();if(PLEIN()||(ACT&&CAP)){go(scrollY+m*KY()*lent()*(/Page| /.test(e.key)?.12:.6),/Page| /.test(e.key));return}P.postMessage({frise:'wheel',dy:m,smooth:/Page| /.test(e.key)},'*')});
 /* à la souris, on attrape la scène et on la fait glisser de côté : vers la gauche on avance, vers la droite on remonte le temps */
 /* toute main posée sur la frise est signalée à la revue, qui suspend alors l'avance d'elle-même */
 addEventListener('pointerdown',function(){P.postMessage({frise:'main'},'*')},true);
-var dg=null,dgm=false;addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button!==0)return;var t=e.target;if(t.closest&&t.closest('button,a,input,.zlnv,.zdock,.zsl,canvas.zln'))return;dg={x:e.clientX,y0:scrollY};dgm=false},true);
-addEventListener('pointermove',function(e){if(!dg)return;if(!(e.buttons&1)){dg=null;return}var dx=e.clientX-dg.x;if(!dgm&&Math.abs(dx)>6){dgm=true;document.documentElement.style.cursor='grabbing'}if(dgm)go(dg.y0-dx*KX())},true);
+var dg=null,dgm=false;addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button!==0)return;var t=e.target;if(t.closest&&t.closest('button,a,input,.zlnv,.zdock,.zsl,canvas.zln'))return;dg={x:e.clientX,l:e.clientX,y:scrollY};dgm=false},true);
+addEventListener('pointermove',function(e){if(!dg)return;if(!(e.buttons&1)){dg=null;return}var dx=e.clientX-dg.x;if(!dgm&&Math.abs(dx)>6){dgm=true;document.documentElement.style.cursor='grabbing'}if(dgm){dg.y=Math.max(0,Math.min(document.documentElement.scrollHeight-innerHeight,dg.y-(e.clientX-dg.l)*KX()*lent()));dg.l=e.clientX;go(dg.y)}},true);
 addEventListener('pointerup',function(){if(dg&&dgm)setTimeout(function(){dgm=false},0);dg=null;document.documentElement.style.cursor=''},true);
 addEventListener('click',function(e){if(dgm){e.stopPropagation();e.preventDefault();dgm=false}},true);
 var last='';function size(){var zs=document.querySelector('.zst'),z=document.documentElement.classList.contains('zon')&&zs&&zs.offsetHeight>0,h=z?document.documentElement.scrollHeight:document.body.scrollHeight,k=h+'|'+(zs?zs.offsetHeight:0)+'|'+z;if(k===last)return;last=k;P.postMessage({frise:'size',h:h,s:z?zs.offsetHeight:0,z:z},'*')}
@@ -1424,7 +1429,7 @@ setInterval(size,500);addEventListener('resize',size);addEventListener('load',si
 })();
 </script>
 <style>
-/* les deux boutons du haut : voyager dans la frise, plein écran */
+/* le bouton du voyage ; celui de la vue immersive (immersion.js) se range à côté */
 .zpil{position:fixed;z-index:960;top:18px;left:50%;transform:translateX(-50%);display:none;align-items:center;gap:8px;white-space:nowrap}
 html.zon .zpil{display:flex}
 .zvyb{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 12px;border:0;border-radius:20px;background:rgba(251,248,242,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 0 0 .5px rgba(60,48,36,.22);color:#2A241E;font:500 8.5px/1 Outfit,sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;opacity:.9;transition:opacity .3s,background .35s,color .35s,box-shadow .35s,transform .35s}
@@ -1434,9 +1439,8 @@ html.zon .zpil{display:flex}
 .zvyb.zap{opacity:1;background:rgba(251,248,242,.97);box-shadow:0 0 0 1px rgba(164,130,63,.9),0 6px 22px rgba(60,48,36,.16);transform:scale(1.07)}
 html.zvoy .zvyb{background:#2A241E;color:#F3EEE4;opacity:1;box-shadow:none}
 html.zvoy .zvyb:hover{background:#3A322A}
-html:fullscreen .zvyb{display:none}
 /* entrée dans le voyage : la scène le dit d'un curseur */
-html.fr5:not(.zvoy):not(:fullscreen) .zst{cursor:pointer}
+html.fr5:not(.zvoy):not(.imm) .zst{cursor:pointer}
 </style>
 <script>
 /* 22 décembre : la page défile toujours ; le voyage à la molette s'ouvre d'un clic. Un bouton, en haut au milieu, le dit et le referme.
@@ -1451,19 +1455,6 @@ b.addEventListener('click',function(e){e.stopPropagation();window.__voy(!window.
 window.__voyMaj=maj;var th=0;window.__voyHint=function(){if(th)return;b.classList.add('zap');th=setTimeout(function(){b.classList.remove('zap');th=0},1500)};
 maj();bx.appendChild(b);new MutationObserver(maj).observe(de,{attributes:true,attributeFilter:['lang']})})();
 </script>
-<script>
-/* 22 décembre : « une option où l'on peut l'ouvrir en plein écran ». Un bouton discret en haut, au milieu ; Échap ou le même bouton
-   referme. En plein écran, la molette et le clavier font voyager dans la frise seule, jusqu'au bout, sans rendre la main à la page */
-(function(){var d=document,de=d.documentElement;if(!de.requestFullscreen||(window.parent!==window&&!d.fullscreenEnabled))return;
-var b=d.createElement('button');b.type='button';b.className='zfsb';
-var L={fr:['Plein écran','Quitter le plein écran'],en:['Full screen','Exit full screen'],it:['Schermo intero','Esci dallo schermo intero'],zh:['全屏','退出全屏']};
-function lg(){var l=(de.lang||'fr').slice(0,2);return L[l]||L.fr}
-function maj(){var on=!!d.fullscreenElement;b.innerHTML='<svg viewBox="0 0 14 14" aria-hidden="true">'+(on?'<path d="M5 1v4H1M9 1v4h4M5 13V9H1M9 13V9h4"/>':'<path d="M1 5V1h4M13 5V1H9M1 9v4h4M13 9v4H9"/>')+'</svg><span>'+lg()[on?1:0]+'</span>';b.setAttribute('aria-pressed',on)}
-var fr0=-1;function frac(){var m=de.scrollHeight-innerHeight;return m>0?scrollY/m:0}
-b.addEventListener('click',function(e){e.stopPropagation();fr0=frac();if(d.fullscreenElement)d.exitFullscreen();else de.requestFullscreen().catch(function(){})});
-d.addEventListener('fullscreenchange',function(){maj();var f=fr0;if(f<0)return;var n=0;(function k(){var m=de.scrollHeight-innerHeight;window.scrollTo(0,Math.round(f*m));if(++n<12)setTimeout(k,60)})()});
-var st=d.createElement('style');st.textContent='.zfsb{display:none;align-items:center;gap:8px;padding:7px 14px 7px 12px;border:0;border-radius:20px;background:rgba(251,248,242,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 0 0 .5px rgba(60,48,36,.18);color:#2A241E;font:500 8.5px/1 Outfit,sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;opacity:.78;transition:opacity .3s,background .3s}.zfsb:hover{opacity:1;background:rgba(251,248,242,.88)}.zfsb svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.3}html.zon .zfsb{display:inline-flex}html:fullscreen,html:fullscreen body{background:#EEE8DC}html::backdrop{background:#EEE8DC}@media (hover:none){.zfsb{display:none!important}}';
-d.head.appendChild(st);maj();(window.__zpil||d.body).appendChild(b);new MutationObserver(maj).observe(de,{attributes:true,attributeFilter:['lang']})})();
-</script>
+<script src="immersion.js?v=2"></script>
 </body>
 </html>
