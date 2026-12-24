@@ -122,3 +122,47 @@ html.lt-2 .lp-hd .up-to{margin:4px 0 0}
 /* la pierre se prend en main, à la souris et au doigt */
 html.lp-s .up-rg.lp-rg .lp-main{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;border-radius:50%}
 html.lp-s .up-rg.lp-rg .lp-main.tire{cursor:grabbing}
+
+/* l'invitation à tourner la pierre : seulement au doigt, elle s'efface dès le premier geste */
+html.lp .lp-gs,html.lp .lp-ec img{display:none}
+
+/* téléphone : tout tient sur un écran, les treize pierres comprises. */
+@media (max-width:760px){
+  html.lp-s .up-rg.lp-rg{display:grid}
+  html.lp-s .up-rg.lp-rg .lp-sn{display:contents}
+  html.lp-s .up-rg.lp-rg .lp-sn>.lp-p{position:relative;left:auto;top:auto;translate:none;justify-self:center}
+  html.lp-s .up-rg.lp-rg .lp-gn{position:static;translate:none;justify-self:center;line-height:1;text-transform:none;color:#26221E}
+  html.lp-s .up-rg.lp-rg .lp-et{position:relative;left:auto;bottom:auto;translate:none;justify-self:center}
+  html.lp-s .up-rg.lp-rg .lp-tx{position:relative;left:auto;right:auto;bottom:auto;height:112px}
+  html.lp-s .up-rg.lp-rg .lp-ec{display:grid;overflow:visible;margin:0}
+  html.lp-s .up-rg.lp-rg .lp-ec img{display:block;aspect-ratio:1;height:auto}
+  html.lp-s .up-rg.lp-rg .lp-ec a{min-width:0}
+  html.lt-2 .lp-ss{font-size:15px;text-wrap:balance}
+  html.lt-2 .up-hd.lp-hd{gap:9px}
+}
+@media (max-width:760px) and (hover:none){
+  html.lp-s .up-rg.lp-rg .lp-gs{display:block;justify-self:center;font:italic 400 14.5px/1 'EB Garamond',serif;color:#62584E;pointer-events:none;transition:opacity .8s}
+  html.lp-s .up-rg.lp-rg.lp-rg .lp-gs{letter-spacing:0;text-transform:none}
+  html.lp-s .lp-vu .up-rg .lp-gs{opacity:0}
+}
+/* la règle graduée, choisie par Laura-Rachel le 24 décembre : une grande pierre, et les treize sur une seule règle que le doigt parcourt */
+@media (max-width:760px){
+  html.lp-s .up-rg.lp-rg{grid-template-columns:minmax(0,1fr);margin-top:4px}
+  html.lp-s .up-rg.lp-rg .lp-sn>.lp-p{order:1;width:250px}
+  html.lp-s .up-rg.lp-rg .lp-gs{order:2;margin:-18px 0 4px}
+  html.lp-s .up-rg.lp-rg .lp-ec{order:3;grid-template-columns:repeat(13,minmax(0,1fr));border-top:0;height:78px;align-items:end;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:repeating-linear-gradient(90deg,rgba(38,34,30,.34) 0 .5px,transparent .5px calc(100%/65)) 0 52px/100% 4px no-repeat,linear-gradient(rgba(38,34,30,.45),rgba(38,34,30,.45)) 0 52px/100% .5px no-repeat}
+  html.lp-s .up-rg.lp-rg .lp-ec li{height:78px}
+  html.lp-s .up-rg.lp-rg .lp-ec li::before{top:52px;height:8px}
+  html.lp-s .up-rg.lp-rg .lp-ec li:has(a.on)::before{top:52px;height:12px}
+  html.lp-s .up-rg.lp-rg .lp-ec a{display:block;height:78px;padding:0}
+  html.lp-s .up-rg.lp-rg .lp-ec img{position:absolute;left:50%;bottom:32px;width:25px;translate:-50% 0;transform-origin:50% 90%;transition:scale .45s cubic-bezier(.2,.7,.2,1);-webkit-user-drag:none;pointer-events:none}
+  html.lp-s .up-rg.lp-rg .lp-ec a.on img{scale:1.75;z-index:2}
+  html.lp-s .up-rg.lp-rg .lp-ec li:has(+li a.on) img{translate:-68% 0}html.lp-s .up-rg.lp-rg .lp-ec li:has(a.on)+li img{translate:-32% 0}
+  html.lp-s .up-rg.lp-rg .lp-ec span{position:absolute;left:50%;bottom:0;translate:-50% 0;font-size:13px;white-space:nowrap;opacity:0;transition:opacity .3s}
+  html.lp-s .up-rg.lp-rg .lp-ec a.on span,html.lp-s .up-rg.lp-rg .lp-ec li:first-child:not(:has(+li a.on)) span,html.lp-s .up-rg.lp-rg .lp-ec li:last-child span{opacity:1}
+  html.lp-s .up-rg.lp-rg .lp-ec li:has(a.on)+li:last-child span,html.lp-s .up-rg.lp-rg .lp-ec li:has(a.on)+li+li:last-child span{opacity:0}
+  html.lp-s .up-rg.lp-rg .lp-ec b{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+  html.lp-s .up-rg.lp-rg .lp-gn{order:4;margin:16px 0 14px;font-size:42px!important}
+  html.lp-s .up-rg.lp-rg .lp-tx{order:5}
+  html.lp-s .up-rg.lp-rg .lp-et{order:6;display:none}
+}

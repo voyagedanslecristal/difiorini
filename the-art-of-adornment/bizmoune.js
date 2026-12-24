@@ -375,7 +375,7 @@
     var NS = 'http://www.w3.org/2000/svg', om = document.createElementNS(NS, 'path'), nd = document.createElementNS(NS, 'path'); om.setAttribute('class', 'bz-om'); nd.setAttribute('class', 'bz-nd'); c.th.parentNode.insertBefore(om, c.th); c.th.parentNode.appendChild(nd);
     if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('400 80px "Libre Caslon Display"'), document.fonts.load('italic 400 80px "EB Garamond"'), document.fonts.load('500 12px Outfit')]).then(function () { c.W = 0; }, function () {});
     im.decoding = 'async'; im.onload = function () { pret = 1; der = -1; if (LU) { LU.photo(im, RG.rl); sale = 1; } };
-    im.src = c.base + (document.documentElement.clientWidth * (window.devicePixelRatio || 1) > 1500 ? 'paroi.webp' : 'paroi-m.webp');
+    var paroi = function () { im.src = c.base + (document.documentElement.clientWidth * (window.devicePixelRatio || 1) > 1500 ? 'paroi.webp' : 'paroi-m.webp'); }; if (window.TAOA_PRES) TAOA_PRES(c.w, 1500, paroi); else paroi();
     var g0 = document.createElement('canvas').getContext('2d');
     /* les capitales de Caslon : leur hauteur, et où tombe leur ligne de pied dans une ligne haute d'un cadratin */
     function metr() { g0.font = '400 100px "Libre Caslon Display"'; var m = g0.measureText('H'), a = m.fontBoundingBoxAscent, d = m.fontBoundingBoxDescent; return { cap: (m.actualBoundingBoxAscent || 70) / 100, bl: a > 0 && d >= 0 ? ((100 - a - d) / 2 + a) / 100 : .83 }; }
@@ -553,10 +553,10 @@
     /* comme les titres de rubrique : les lettres montent une à une à l'arrivée ; la seconde ligne attend que la paroi soit venue, et la phrase vient à la fin */
     function monter(Ls, k0) { var n = Ls.length, j, k; for (j = 0; j < n; j++) { k = ease(cl(k0 * 1.7 - j / n * .7)); Ls[j].style.transform = k >= 1 ? '' : 'translateY(' + ((1 - k) * .28).toFixed(3) + 'em)'; Ls[j].style.opacity = k >= 1 ? '' : k.toFixed(3); } }
     function ecrire(p, top, V) {
-      var arr = calme ? 1 : cl(Math.max(p / .16, (V * .96 - top) / (V * .42))), a2 = calme ? 1 : cl((p - .58) / .26);
+      var arr = calme ? 1 : cl(Math.max(p / .16, (V * .96 - top) / (V * .42))), a2 = calme ? 1 : cl(Math.max((p - .58) / .26, G.tel ? c.lu : 0));
       if (Math.abs(arr - vu1) > .0005) { vu1 = arr; monter(L1, arr); }
       if (L2.length && Math.abs(a2 - vu2) > .0005) { vu2 = a2; monter(L2, a2); }
-      bas.style.opacity = calme ? 1 : ease((p - .8) / .2).toFixed(3);
+      bas.style.opacity = calme ? 1 : ease(Math.max((p - .8) / .2, G.tel ? c.lu : 0)).toFixed(3);
     }
     c.f = function (t) {
       /* le contexte graphique est perdu (rare) : on reprend en 2D */
@@ -568,11 +568,13 @@
       var W = c.W, V = c.V, rs = c.st.getBoundingClientRect(), top = rs.top / c.z, kk = cl((V - top) / (V + G.H)), cible = calme ? 1 : cl((V * .64 - top) / (V * .5)), el = elan(c, top), p;
       /* le souffle suit le défilement, mais à son pas : même si l'on arrive vite, tout vient à son tour */
       if (c.av == null) { c.av = cible >= 1 && top < -G.H * .5 ? 1 : 0; c.avT = t; }
-      var dt = Math.max(0, Math.min(.25, (t - c.avT) / 1000)), pas = dt / DUR; c.avT = t; c.av += Math.max(-pas * 3, Math.min(pas, cible - c.av)); p = calme ? 1 : c.av;
+      /* sur téléphone la page file plus vite que le souffle : la scène va deux fois plus vite, et tout texte arrivé dans l'écran paraît aussitôt, sans attendre que le collier soit posé
+         (lu : depuis combien de temps la phrase est à l'écran ; 23 décembre, « sur mobile plein d'éléments n'apparaissent pas ») */
+      var dt = Math.max(0, Math.min(.25, (t - c.avT) / 1000)), pas = dt / DUR * (G.tel ? 2 : 1); if (G.tel) c.lu = top + G.yq < V * 1.05 ? Math.min(1, (c.lu || 0) + dt / .6) : 0; c.avT = t; c.av += Math.max(-pas * 3, Math.min(pas, cible - c.av)); p = calme ? 1 : c.av;
       if (window.BZ_P != null) p = window.BZ_P;
       /* la poudre se repeint une image sur deux environ (le collier, lui, bouge à chaque image) : la toile est grande, surtout sur un écran dense */
       if (pret && (mi || der < 0 || Math.abs(p - der) > .004 || (p >= 1 && der < 1) || (p <= 0 && der > 0))) peindre(p, der < 0);
-      if (ca) ca.style.opacity = ease((p - .45) / .3).toFixed(3);
+      if (ca) ca.style.opacity = ease(Math.max((p - .45) / .3, G.tel ? c.lu : 0)).toFixed(3);
       /* la profondeur : au défilement, la paroi et son collier montent un peu plus vite que la page, les grandes lettres un peu moins vite ; la roche glisse ainsi devant elles */
       var py = calme ? 0 : (kk - .5) * 2, oy = -py * G.pv, ox = G.oc + py * G.amp; mur.style.transform = 'translate3d(' + (-ox).toFixed(1) + 'px,' + oy.toFixed(1) + 'px,0)'; c.pp.style.transform = 'translate3d(0,' + oy.toFixed(1) + 'px,0)';
       if (g1) g1.style.transform = 'translate3d(0,' + (py * G.pv * .6).toFixed(1) + 'px,0)'; if (g2) g2.style.transform = 'translate3d(0,' + (py * G.pv * .6).toFixed(1) + 'px,0)';

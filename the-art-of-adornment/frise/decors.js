@@ -137,6 +137,7 @@
   }
   function fond0(S) {
     cvs = document.createElement('canvas'); cvs.className = 'zfd'; S.insertBefore(cvs, S.firstChild);
+    cvs.style.opacity = 0; S.style.backgroundColor = '#E8E2D6';   // une toile encore jamais peinte est noire (WebKit) : elle attend, sur la couleur du papier, sa première vraie image
     try { gl = cvs.getContext('webgl', { alpha: false, antialias: true, depth: true, stencil: false, powerPreference: 'default' }); } catch (e) { gl = null; }
     if (!gl) { cvs.style.display = 'none'; return; }
     function sh(t, s) { var o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) { if (window.console) console.warn('frise, paysage :', gl.getShaderInfoLog(o)); return null; } return o; }
@@ -197,6 +198,7 @@
     if (window.__TPS != null || !mv && !CALME && t - TD > 30) dirty = 1;
     if (mv || dirty) TD = t;
   }
+  function leve() { if (cvs.style.opacity !== '') { cvs.style.transition = 'opacity .5s'; cvs.style.opacity = ''; } }   // la première vraie image est peinte : la toile paraît
   function fond(S, Kk, z, W, H, cm) {
     if (!glok) return;
     var D = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(5.2e6 / (W * H))) * ECH, w = Math.round(W * D), h = Math.round(H * D);
@@ -217,7 +219,7 @@
     window.ZPAY.br = [0, 1, 2].map(function (q) { return Math.round(GL ? GL[4][q] : A.brume[q] + (B.brume[q] - A.brume[q]) * T); }).join();   // temps.js : la brume des seuils, au sol, est celle du paysage
     gl.viewport(0, 0, w, h); gl.clear(gl.DEPTH_BUFFER_BIT); gl.useProgram(prg);
     var gp = null; if (gr) { gp = new Float32Array(16); for (var gi = 0; gi < 16; gi++) gp[gi] = FP[gi] * (gi % 4 === 3 ? 1 : D); }
-    if (gr >= 1 && GR.dessine(gl, { w: w, h: h, W: W, H: H, D: D, cm: cm, z: z, a: 1, m: 0, fp: gp, TG: TG })) return;
+    if (gr >= 1 && GR.dessine(gl, { w: w, h: h, W: W, H: H, D: D, cm: cm, z: z, a: 1, m: 0, fp: gp, TG: TG })) { leve(); return; }
     if (gr) { T = 0; B = A; }
     gl.uniform2f(U.uR, w, h); gl.uniform4f(U.uC, W * .5 * D, H * cm[0] * D, H * cm[1] * D, H * D);
     gl.uniform1f(U.uZ, z); gl.uniform1f(U.uT, T); gl.uniform1f(U.uM, M); gl.uniform1f(U.uD, D);
@@ -228,11 +230,12 @@
     gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, TG); gl.uniform1i(U.uG, 2);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     if (gr) GR.dessine(gl, { w: w, h: h, W: W, H: H, D: D, cm: cm, z: z, a: gr, m: M, fp: gp, TG: TG });   // le passage : le grand ciel se lève par-dessus la dernière toile
+    if (TG._ok && (!A.f || TX[A.f]._ok)) leve();
   }
 
   /* ───────── les pièces plantées ───────── */
   var box = null, L = [], IM = {}, H0 = 0, tone = '', mist = -1, tick = 0, RG = null, RD = null, RT = null;
-  function info(f) {                                       // une image : sa taille et une petite carte de ses pleins et de ses tons (pour les titres)
+  function info(f, z) {                                       // une image : sa taille et une petite carte de ses pleins et de ses tons (pour les titres)
     if (IM[f]) return IM[f];
     var o = IM[f] = { ok: 0, w: 0, h: 0, a: null, l: null }, im = new Image();
     im.onload = function () {
@@ -245,7 +248,7 @@
         if (o.cb) o.cb(o);
       } catch (e) { }
     };
-    im.src = 'd/' + f + '.webp?v=' + DV; return o;
+    FRISE_TOUR(im, 'd/' + f + '.webp?v=' + DV, function () { return z; }); return o;
   }
   /* Une pièce : { f, c, ua, t, an, e, u, r, k, h, X }. Son « portrait » : quand son ancre est à ua (part de la largeur) de l'axe, elle a
      la hauteur t (part de la hauteur de scène). Avant, elle est plus petite et plus près de l'axe ; après, plus grande et plus loin : c'est la perspective.
@@ -263,7 +266,7 @@
       var D = DEC[k][i], z0 = Kk[k].z, z1 = k < Kk.length - 1 ? Kk[k + 1].z : z0 + 24, n = D.pl.length;
       D.pl.forEach(function (c, j) {                       // chaque pièce une seule fois : aucun doublon
         var X = c.X || LARG, ua = c.ua || .36, zc = c.zc != null ? c.zc : z0 + 2.4 + (c.u != null ? c.u : (n > 1 ? j / (n - 1) : .5)) * Math.max(0, z1 - z0 - 6.6);
-        var o = info(c.f);
+        var o = info(c.f, z0 - 3);
         if (c.h) {                                         // quand le haut de l'image reste hors de l'écran, son bord intérieur est celui de ce qui reste visible
           var fn = function (o) {
             var N = 32, r0 = Math.min(N - 2, Math.floor(c.h * N)), dr = (c.c < 0) !== !!c.r, e = dr ? -1 : N, y, x;
