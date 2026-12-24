@@ -1,82 +1,59 @@
-/* The Art of Adornment · le menu du téléphone (menu-mobile.js) */
+/* The Art of Adornment · le menu du téléphone, « la feuille qui glisse » (menu-mobile.js), choisi le 24 décembre 2026 */
 .mtl{--cd:'Libre Caslon Display','EB Garamond','Noto Serif SC','Songti SC',serif;--g:'EB Garamond','Noto Serif SC','Songti SC',serif;--o:Outfit,'Noto Sans SC','PingFang SC',sans-serif;
-position:fixed;inset:0;height:100dvh;z-index:100000;display:none;flex-direction:column;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;color:var(--ink);opacity:0;transition:opacity .4s ease;-webkit-tap-highlight-color:transparent;outline:0;padding-bottom:env(safe-area-inset-bottom)}
+--ink:#26221E;--sec:#5b503f;--mg:clamp(22px,6.4vw,40px);--n:min(9.1vw,5vh,52px);
+position:fixed;inset:0;height:100dvh;z-index:100000;display:none;flex-direction:column;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;color:var(--ink);background:#F7F2E8;opacity:0;transition:opacity .35s ease;-webkit-tap-highlight-color:transparent;outline:0;padding-bottom:env(safe-area-inset-bottom)}
 .mtl.on{opacity:1}
 .mtl *{box-sizing:border-box}
 .mtl a,.mtl button{color:inherit;text-decoration:none;background:none;border:0;padding:0;margin:0;cursor:pointer;-webkit-appearance:none;appearance:none}
 .mtl a:focus-visible,.mtl button:focus-visible{outline:1px solid currentColor;outline-offset:3px}
 /* plus de cadre rouge autour du bouton quand on l'a touché */
 html.mtl-act nav.tb .hd-b:focus,html.mtl-act nav.tb .hd-b:focus-visible{outline:0}html.mtl-act nav.tb .hd-b:focus-visible{box-shadow:0 0 0 1px currentColor}
-.mtl-h{position:relative;z-index:3;flex:none;display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 12px}
+
+/* l'en-tête */
+.mtl-h{flex:none;display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 calc(var(--mg) - 13px)}
 .mtl .mtl-x,.mtl .mtl-f{width:44px;height:44px;display:grid;place-items:center;position:relative}
-.mtl-x i{position:absolute;left:11px;top:21.5px;width:22px;height:1.3px;background:currentColor;rotate:45deg}.mtl-x i+i{rotate:-45deg}
-.mtl-l{display:block}.mtl-l svg{display:block!important;width:min(218px,54vw);height:auto;fill:currentColor}.mtl-l svg path{fill:currentColor!important}
-.mtl-r{position:relative;z-index:2}
-.mtl-b{position:relative;z-index:2;flex:none;padding:0 22px 14px}
-.mtl-e{display:flex;justify-content:space-between;gap:16px}
-.mtl-e a{font:italic 400 21px/1.2 var(--g);padding:10px 0!important}
-.mtl-p{display:flex;gap:14px;white-space:nowrap}.mtl-p a,.mtl-g button{font:400 12.5px/1 var(--o)!important;letter-spacing:.4px;padding:14px 0!important}
-.mtl-g{display:flex;gap:4px;white-space:nowrap}.mtl-g button{min-width:29px;opacity:.7}.mtl-g button.on{opacity:1;font-weight:600!important}
-.mtl[lang^=zh] .mtl-e a{font-style:normal;font-size:18px}
+.mtl-x i{position:absolute;left:11px;top:21.5px;width:22px;height:1.2px;background:currentColor;rotate:45deg}.mtl-x i+i{rotate:-45deg}
+.mtl-l{display:block}.mtl-l svg{display:block!important;width:min(196px,50vw);height:auto;fill:currentColor}.mtl-l svg path{fill:currentColor!important}
 
-.mtl .mtl-r{flex:1 1 auto;min-height:300px;margin:14px 22px 20px;display:flex;flex-direction:column;justify-content:space-between}
-.mtl .mtl-n{position:relative;display:block}
-.mtl .mtl-b{margin:0 22px;padding:8px 0 10px;border-top:1px solid var(--ink)}
-.mtl .mtl-b{display:grid;grid-template-columns:1fr auto;column-gap:8px}.mtl .mtl-e{grid-column:1/-1}
-.mtl .mtl-g button:last-child{min-width:0;padding-left:6px!important}
+/* les sept noms */
+.mtl .mtl-r{flex:1 1 auto;display:flex;flex-direction:column;align-items:flex-start;margin:0 var(--mg);padding:min(4.4vh,40px) 0 min(2vh,18px)}
+.mtl .mtl-n{display:flex;align-items:center;width:100%;min-height:44px;height:calc(var(--n)*1.7);font:400 var(--n)/1 var(--cd);letter-spacing:-.012em;white-space:nowrap}
+.mtl .mtl-n1{margin-top:min(4vh,34px)}
+.mtl[lang^=zh] .mtl-n{letter-spacing:.02em;font-size:calc(var(--n)*.86)}
 
-@media (max-height:600px){.mtl-h{height:52px}.mtl .mtl-r{margin-top:4px;margin-bottom:12px}}
-@media (min-width:600px){.mtl-b{padding-left:40px;padding-right:40px}.mtl .mtl-r,.mtl .mtl-b{margin-left:40px;margin-right:40px}.mtl .mtl-b{padding-left:0;padding-right:0}}
+/* le pied : la revue et les langues */
+.mtl .mtl-b{flex:none;display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 var(--mg);padding-bottom:min(2vh,16px);white-space:nowrap}
+.mtl .mtl-p{display:flex;gap:clamp(14px,5vw,30px)}.mtl .mtl-g{display:flex;gap:2px;margin-right:-6px}
+.mtl .mtl-p a,.mtl .mtl-g button{font:400 clamp(12.5px,3.2vw,15px)/1 var(--o);padding:15px 0}
+.mtl .mtl-g button{padding:15px 5px;color:#7A6F5E}.mtl .mtl-g button.on{color:var(--ink);font-weight:500}
 
-/* l'arrivée : les noms montent en se dévoilant */
+/* la feuille : elle laisse voir le bord du menu, qu'on touche pour revenir */
+.mtl .mtl-o{position:fixed;inset:60px 0 0;z-index:5;display:none}.mtl.mtl-s1 .mtl-o{display:block}
+.mtl .mtl-s{outline:0;position:fixed;z-index:6;top:0;right:0;bottom:0;left:min(64px,14.6vw);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;padding:0 clamp(20px,5.9vw,40px) calc(28px + env(safe-area-inset-bottom)) clamp(22px,7.2vw,48px);background:#FBF8F1;box-shadow:-14px 0 34px rgba(80,60,30,.16);transform:translateX(calc(100% + 50px));visibility:hidden;transition:transform .5s cubic-bezier(.22,.8,.2,1),visibility 0s .5s}
+.mtl.mtl-s1 .mtl-s{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.22,.8,.2,1),visibility 0s}
+.mtl .mtl-rt{display:flex;align-items:center;gap:10px;height:60px;padding-right:20px;font:400 14px/1 var(--o);color:var(--sec)}.mtl-rt svg{color:var(--ink)}
+.mtl .mtl-s h2{margin:min(5.4vh,46px) 0 0;font:400 min(14vw,62px)/1 var(--cd);letter-spacing:-.02em;color:inherit;text-transform:none}
+.mtl .mtl-ph{margin:14px 0 min(4.6vh,40px);font:italic 400 clamp(17.5px,4.5vw,21px)/1.3 var(--g);color:var(--sec);text-wrap:balance}
+.mtl .mtl-t{display:block;border-top:1px solid #D9CDB6;padding:19px 0 21px;text-wrap:balance}
+.mtl .mtl-t b{display:block;font:400 clamp(21px,5.7vw,27px)/1.14 var(--cd)}
+.mtl .mtl-t span{display:block;margin-top:6px;font:italic 400 clamp(16px,3.9vw,18px)/1.32 var(--g);color:var(--sec)}
+.mtl .mtl-tt{display:block;border-top:1px solid var(--ink);padding:22px 0;font:500 15px/1 var(--o)}
+.mtl[lang^=zh] .mtl-ph,.mtl[lang^=zh] .mtl-t span{font-style:normal;font-size:15.5px;line-height:1.55}
+.mtl[lang^=zh] .mtl-s h2{letter-spacing:.02em;font-size:min(11.5vw,50px)}
+
+@media (max-height:720px){.mtl .mtl-s h2{margin-top:14px;font-size:min(12vw,48px)}.mtl .mtl-ph{margin:10px 0 22px}.mtl .mtl-t{padding:14px 0 15px}}
+
+.mtl.mtl-fixe .mtl-s{transition:none!important}
+/* l'arrivée : les noms montent, puis le texte de la feuille la suit */
 @media (prefers-reduced-motion:no-preference){
-.mtl.on:not(.mtl-fixe) .mtl-b,.mtl.on:not(.mtl-fixe) .mtl-l{animation:mtl-f .7s .35s ease both}
-.mtl.on:not(.mtl-fixe) .mtl-x i{animation:mtl-x .45s ease both}
-.mtl.on:not(.mtl-fixe) .mtl-n{animation:mtl-m .8s calc(.08s + var(--i)*.07s) cubic-bezier(.2,.75,.15,1) both}
+.mtl.on:not(.mtl-fixe):not(.mtl-vu) .mtl-b,.mtl.on:not(.mtl-fixe):not(.mtl-vu) .mtl-l{animation:mtl-f .6s .3s ease backwards}
+.mtl.on:not(.mtl-fixe):not(.mtl-vu) .mtl-x i{animation:mtl-x .45s ease backwards}
+.mtl.on:not(.mtl-fixe):not(.mtl-vu) .mtl-n{animation:mtl-m .7s calc(.05s + var(--i)*.045s) cubic-bezier(.2,.75,.15,1) backwards}
+.mtl.mtl-s1:not(.mtl-fixe) .mtl-s>*{animation:mtl-g .6s calc(.1s + var(--j)*.04s) cubic-bezier(.2,.75,.15,1) backwards}
 }
 @keyframes mtl-f{from{opacity:0}}
 @keyframes mtl-x{from{rotate:0deg}}
 @keyframes mtl-m{from{opacity:0;transform:translateY(14px)}}
-
-/* sobre : capitales réservées au logo */
-.mtl .mtl-l svg{width:min(196px,50vw)}
-.mtl .mtl-n b{font:400 var(--n)/1.1 var(--cd);letter-spacing:-.005em}
-.mtl .mtl-b{border-top:.5px solid rgba(38,34,30,.55);padding:12px 0 14px}
-.mtl .mtl-e{justify-content:flex-start;gap:26px}.mtl .mtl-e a{font:400 19px/1.2 var(--g);padding:9px 0!important}
-.mtl .mtl-p a,.mtl .mtl-g button{font-size:12px!important;color:inherit}.mtl .mtl-g button.on{color:var(--ink);font-weight:500!important}
-/* les noms au milieu, leur phrase dessous */
-.mtl .mtl-r{justify-content:center;gap:clamp(6px,2.1vh,24px);align-items:center;margin-top:0;margin-bottom:0}
-.mtl .mtl-n{padding:4px 0!important;text-align:center}.mtl .mtl-n b{display:block}.mtl .mtl-n em{display:block;font:italic 400 clamp(15.5px,4.1vw,21px)/1.25 var(--g);margin-top:5px;opacity:.86}.mtl[lang^=zh] .mtl-n em{font-style:normal;font-size:14.5px}
-.mtl .mtl-b{border:0;display:flex;flex-direction:column;align-items:center;padding-bottom:22px}
-.mtl .mtl-b::before{content:"";width:44px;height:.5px;background:currentColor;margin-bottom:14px}
-.mtl .mtl-e{justify-content:center;gap:28px}.mtl .mtl-e a{font-style:italic;font-size:20px}.mtl[lang^=zh] .mtl-e a{font-style:normal}
-.mtl .mtl-p{gap:22px}.mtl .mtl-p a,.mtl .mtl-g button{color:inherit}.mtl .mtl-g{gap:12px}.mtl .mtl-g button{opacity:.75}.mtl .mtl-g button.on{opacity:1;font-weight:600!important}
-.mtl .mtl-g button:last-child{padding-left:0!important}
-/* le ciel de Paris en direct (pied.js) tient lieu de fond ; un léger voile de nuit garde les phrases nettes, de jour comme de nuit */
-.mtl{--n:clamp(31px,8.6vw,54px);--ink:#F6EEDD;background:linear-gradient(#03050F,#0B1230 60%,#1A2350);text-shadow:0 0 14px rgba(5,8,26,.7),0 0 3px rgba(5,8,26,.4)}
-.mtl.mtl-cie{background:rgba(7,11,32,.16)}
-.mtl .mtl-ci{position:relative;z-index:2;flex:none;margin:4px 0 0;min-height:1.4em;text-align:center;white-space:nowrap;font:italic 400 min(14.5px,3.7vw)/1.4 var(--g);font-variant-numeric:lining-nums tabular-nums;opacity:0}
-.mtl .mtl-b{padding-bottom:clamp(14px,5vh,46px)}
-.mtl[lang^=zh] .mtl-ci{font-style:normal;font-size:12.5px}
-/* petits écrans : tout tient sans se toucher */
-@media (max-height:720px){.mtl{--n:min(31px,4.7vh)}.mtl .mtl-r{gap:clamp(2px,1.2vh,9px)}.mtl .mtl-n{padding:2px 0!important}.mtl .mtl-n em{font-size:15px;margin-top:2px}.mtl .mtl-b{padding-bottom:12px}.mtl .mtl-b::before{margin:6px 0 6px}.mtl .mtl-e a{font-size:18px;padding:8px 0!important}.mtl .mtl-p a,.mtl .mtl-g button{padding:11px 0!important}}
-@media (max-height:600px){.mtl .mtl-h{height:50px}.mtl .mtl-ci{display:none}.mtl .mtl-b::before{display:none}}
-
-/* propositions du 24 décembre 2026 (?mt=1 et 2) : le lin clair de la une, jamais d'image de fond */
-.mtl.mtl-v{--ink:#26221E;text-shadow:none;color:var(--ink);background:#F3EADA url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .34 0 0 0 0 .2 0 0 0 .21 -.04'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E")}
-.mtl-v .mtl-ci{display:none}
-.mtl-v .mtl-n em{opacity:1;color:#5b503f}
-.mtl-v .mtl-b::before{display:none}
-.mtl-v .mtl-g button{min-width:0;opacity:.66}
-.mtl-v .mtl-b a,.mtl-v .mtl-g button{padding:8px 0!important}
-/* 1 : la lumière d'une fenêtre sur le papier */
-.mtl.mtl-lum{--n:min(11.8vw,6vh);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .34 0 0 0 0 .2 0 0 0 .21 -.04'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E"),#E6DAC3 url(menu-tel/lumiere.webp) 50% 0/cover}
-.mtl-lum .mtl-r{align-items:flex-start!important;justify-content:space-evenly!important;margin:1vh 28px 0!important;gap:0!important}
-.mtl-lum .mtl-n{text-align:left}
-.mtl-lum .mtl-b{align-items:flex-start!important;margin:0 28px!important;padding:1vh 0 3.4vh!important}
-/* 2 : la page porte un collier */
-.mtl.mtl-coll{--n:min(9.4vw,4.7vh)}
-.mtl-coll .mtl-h::before{content:"";position:absolute;z-index:-1;left:50%;top:-11.5vh;height:44vh;width:61.6vh;translate:-50% 0;background:url(menu-tel/collier.webp) 50% 0/100% 100% no-repeat;filter:drop-shadow(0 7px 7px rgba(80,56,22,.26));pointer-events:none}
-.mtl-coll .mtl-r{margin-top:26.2vh!important;justify-content:space-evenly!important;gap:0!important}
-.mtl-coll .mtl-n{padding:0!important}.mtl-coll .mtl-n em{margin-top:2px}
-.mtl-coll .mtl-b{padding:.6vh 0 2.2vh!important}.mtl-coll .mtl-b a,.mtl-coll .mtl-g button{padding:6px 0!important}
+@keyframes mtl-g{from{opacity:0;transform:translateX(26px)}}
+/* mouvements réduits : la feuille paraît en fondu, sans glisser */
+@media (prefers-reduced-motion:reduce){.mtl .mtl-s,.mtl.mtl-s1 .mtl-s{transform:none;transition:opacity .3s ease,visibility 0s}.mtl .mtl-s{opacity:0;transition:opacity .25s ease,visibility 0s .25s}.mtl.mtl-s1 .mtl-s{opacity:1}}
