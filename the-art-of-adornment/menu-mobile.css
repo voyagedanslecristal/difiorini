@@ -62,76 +62,32 @@ html.mtl-act nav.tb .hd-b:focus,html.mtl-act nav.tb .hd-b:focus-visible{outline:
 @media (max-height:720px){.mtl{--n:min(31px,4.7vh)}.mtl .mtl-r{gap:clamp(2px,1.2vh,9px)}.mtl .mtl-n{padding:2px 0!important}.mtl .mtl-n em{font-size:15px;margin-top:2px}.mtl .mtl-b{padding-bottom:12px}.mtl .mtl-b::before{margin:6px 0 6px}.mtl .mtl-e a{font-size:18px;padding:8px 0!important}.mtl .mtl-p a,.mtl .mtl-g button{padding:11px 0!important}}
 @media (max-height:600px){.mtl .mtl-h{height:50px}.mtl .mtl-ci{display:none}.mtl .mtl-b::before{display:none}}
 
-/* propositions du 24 décembre 2026, ?mt=1 à 5 */
-.mtl.mtl-v{text-shadow:none;background:var(--fd)}
+/* propositions du 24 décembre 2026 (?mt=1 à 3) : « une texture ou un fond déjà utilisé, celui qui est clair », aucune image */
+.mtl.mtl-v{--ink:#26221E;text-shadow:none;color:var(--ink);background:linear-gradient(rgba(255,251,243,.38),rgba(255,251,243,.38)),#F0EBDF url(menu-tel/papier-k.webp) 50% 0/max(440px,100%) auto}
 .mtl-v .mtl-ci{display:none}
-.mtl-v .mtl-fd{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none}
-.mtl-v .mtl-fd i{position:absolute;display:block}
-.mtl-v .mtl-n em{opacity:1}
-.mtl-v .mtl-g button{opacity:.8}
-/* 1 : le paravent d'or (Ogata Kôrin) */
-.mtl.mtl-iris{--ink:#141c4a;--n:min(9.6vw,4.9vh);--fd:#cfae62}
-.mtl-iris .mtl-fd{background:linear-gradient(rgba(10,14,40,.72) 6.6vh,transparent 8.4vh),url(menu-tel/iris.webp) 42% 0/auto 111%}
-.mtl-iris .mtl-h{color:#f3e3b4;height:7.2vh;min-height:48px}
-.mtl-iris .mtl-r{flex:none;margin:2.6vh 0 0;gap:1.15vh}
-.mtl-iris .mtl-b{padding-top:1.8vh;padding-bottom:0}
-.mtl-iris .mtl-b::before{display:none}
-.mtl-iris .mtl-e a{padding:5px 0!important}
-.mtl-iris .mtl-p a,.mtl-iris .mtl-g button{padding:8px 0!important;font-weight:500!important}
-/* 2 : le soleil de Shah Jahan */
-.mtl.mtl-soleil{--ink:#17235c;--n:min(9.4vw,4.8vh);--fd:#bfa987}
-.mtl-soleil .mtl-fd{background:url(menu-tel/papier.webp) 50% 100%/cover}
-.mtl-soleil .mtl-fd i{width:47vh;height:47vh;left:50%;top:-23.5vh;margin-left:-23.5vh;background:url(menu-tel/soleil.webp) 50%/100%}
-.mtl-soleil .mtl-l{position:absolute;left:0;right:0;top:23vh;display:grid!important;justify-items:center}
-.mtl-soleil .mtl-r{flex:none;margin:20.8vh 0 0;gap:.8vh}
-.mtl-soleil .mtl-b{padding-top:1.2vh;padding-bottom:0}.mtl-soleil .mtl-b::before{display:none}
-.mtl-soleil .mtl-e a{padding:4px 0!important}.mtl-soleil .mtl-p a,.mtl-soleil .mtl-g button{padding:7px 0!important;font-weight:500!important}
-/* 3 : le velours */
-.mtl.mtl-velours{--ink:#fbeed6;--n:min(12.4vw,6.4vh);--fd:#7d0b26}
-.mtl-velours .mtl-fd{background:linear-gradient(rgba(60,0,16,.34),rgba(60,0,16,.16) 40%,rgba(50,0,14,.44)),url(menu-tel/velours.webp) 50% 50%/cover}
-.mtl-velours .mtl-r{gap:2.2vh}
-/* 4 : la nacre */
-.mtl.mtl-nacre{--ink:#f4efe6;--n:min(8.4vw,4.3vh);--fd:#0b0c10}
-.mtl-nacre .mtl-fd i{left:50%;top:54px;width:min(92vw,41vh);height:calc(min(92vw,41vh)*.96);translate:-50% 0;background:url(menu-tel/nacre.webp) 50% 0/100% auto;-webkit-mask:linear-gradient(transparent,#000 3%,#000 74%,transparent 98%);mask:linear-gradient(transparent,#000 3%,#000 74%,transparent 98%)}
-.mtl-nacre .mtl-r{flex:none;margin:calc(min(92vw,41vh)*.95) 0 0;gap:.55vh}
-.mtl-nacre .mtl-n em{font-size:min(3.7vw,16px);margin-top:1px;color:#cfc9d6}
-.mtl-nacre .mtl-b{padding-top:.8vh;padding-bottom:0}.mtl-nacre .mtl-b::before{display:none}
-.mtl-nacre .mtl-e a{padding:4px 0!important;font-size:18px}.mtl-nacre .mtl-p a,.mtl-nacre .mtl-g button{padding:6px 0!important}
-/* 5 : la page de l'album moghol */
-.mtl.mtl-moghol{--ink:#3a1f14;--n:min(8.2vw,4.2vh);--fd:#c9a273}
-.mtl-moghol .mtl-fd{background:url(menu-tel/moghol.webp) 84.5% 50%/auto 113%}
-.mtl-moghol .mtl-h{margin:19.5vh 9.5vw 0;height:44px;padding:0 6px}
-.mtl-moghol .mtl-l svg{width:min(176px,42vw)!important}
-.mtl-moghol .mtl-r{flex:none;margin:1.6vh 0 0;gap:1.35vh}
-.mtl-moghol .mtl-n em{font-size:min(3.45vw,15px);margin-top:1px}
-.mtl-moghol .mtl-b{padding:2vh 0 0}.mtl-moghol .mtl-b::before{display:none}
-.mtl-moghol .mtl-e{gap:22px}.mtl-moghol .mtl-e a{padding:3px 0!important;font-size:17px}.mtl-moghol .mtl-p a,.mtl-moghol .mtl-g button{padding:6px 0!important}
-
-/* deuxième série, ?mt=6 à 9 : une seule image calme, la liste rangée sur le côté */
-:is(.mtl-marbre,.mtl-satin,.mtl-madame-x,.mtl-mer) .mtl-n{text-align:left}
-:is(.mtl-marbre,.mtl-satin,.mtl-madame-x,.mtl-mer) .mtl-r{align-items:flex-start!important}
-:is(.mtl-marbre,.mtl-satin,.mtl-madame-x,.mtl-mer) .mtl-b{align-items:flex-start!important}
-:is(.mtl-marbre,.mtl-satin,.mtl-madame-x,.mtl-mer) .mtl-b::before{display:none}
-:is(.mtl-marbre,.mtl-satin,.mtl-madame-x,.mtl-mer) .mtl-b a,:is(.mtl-marbre,.mtl-satin,.mtl-madame-x,.mtl-mer) .mtl-g button{padding:6px 0!important}
-/* 6 : le marbre (Canova) */
-.mtl.mtl-marbre{--ink:#fbf8f2;--n:min(7.7vw,4vh);--fd:#6b6a69}
-.mtl-marbre .mtl-fd{background:linear-gradient(90deg,rgba(38,37,38,.42),rgba(38,37,38,.12) 62%,transparent),url(menu-tel/marbre.webp) 100% 50%/cover}
-.mtl-marbre .mtl-r{flex:none;margin:9vh 0 0 6vw!important;gap:2.6vh!important;width:49vw}
-.mtl-marbre .mtl-n em{text-wrap:balance;font-size:min(3.6vw,16px)!important;margin-top:4px}
-.mtl-marbre .mtl-b{margin:4vh 0 0 6vw!important;padding:0!important}
-.mtl-marbre .mtl-e{flex-direction:column;gap:0!important}.mtl-marbre .mtl-p{gap:14px!important;margin-top:1.4vh}.mtl-marbre .mtl-g{margin-top:.4vh}
-/* 7 : le satin et les perles (Ingres) */
-.mtl.mtl-satin{--ink:#fdf8ee;--n:min(7.9vw,4vh);--fd:#0a3c5c}
-.mtl-satin .mtl-fd{background:linear-gradient(rgba(4,18,34,.5),transparent 14%,transparent 44%,rgba(3,26,48,.66) 62%,rgba(3,20,38,.86)),url(menu-tel/satin.webp) 50% 0/cover}
-.mtl-satin .mtl-r{flex:1 1 auto;justify-content:flex-end!important;margin:0 6vw!important;gap:.5vh!important}
-.mtl-satin .mtl-n em{display:none!important}
-.mtl-satin .mtl-b{margin:1.6vh 6vw 0!important;padding:0 0 2.6vh!important;align-self:stretch}
-.mtl-satin .mtl-p{gap:20px!important}
-/* 8 : Madame X (Sargent) */
-.mtl.mtl-madame-x{--ink:#fbf3e6;--n:min(8.6vw,4.4vh);--fd:#241d19}
-.mtl-madame-x .mtl-fd{background:linear-gradient(transparent 48%,rgba(14,11,10,.6) 66%,rgba(12,9,8,.9)),url(menu-tel/madame-x.webp) 50% 0/cover}
-.mtl-madame-x .mtl-r{flex:1 1 auto;justify-content:flex-end!important;margin:0 6vw!important;gap:.4vh!important}
-.mtl-madame-x .mtl-n em{display:none!important}
-.mtl-madame-x .mtl-b{margin:1.6vh 6vw 0!important;padding:0 0 2.2vh!important}
-.mtl-madame-x .mtl-p{gap:20px!important}
-:is(.mtl-marbre,.mtl-satin,.mtl-madame-x,.mtl-mer) .mtl-g button{min-width:0;margin-right:12px!important}
+.mtl-v .mtl-n em{opacity:1;color:#5d5344}
+.mtl-v .mtl-b::before{display:none}
+.mtl-v .mtl-g button{min-width:0;opacity:.62}
+/* 1 : d'un côté, puis de l'autre */
+.mtl.mtl-cote{--n:min(12vw,6.1vh)}
+.mtl-cote .mtl-r{align-items:stretch!important;justify-content:space-evenly!important;margin:0 26px!important;gap:0!important}
+.mtl-cote .mtl-n{text-align:left}.mtl-cote .mtl-n:nth-child(even){text-align:right}
+.mtl-cote .mtl-b{margin:0 26px!important;padding:0 0 3.4vh!important;align-items:stretch!important}
+.mtl-cote .mtl-e,.mtl-cote .mtl-p{justify-content:space-between!important}.mtl-cote .mtl-g{justify-content:space-between}
+/* 2 : cinq calques posés l'un sur l'autre, sur le lin de la une */
+.mtl.mtl-calq{--n:min(9.6vw,4.9vh);background:#E9DCC4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .34 0 0 0 0 .2 0 0 0 .21 -.04'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E")}
+.mtl-calq .mtl-r{flex:1 1 auto;align-items:stretch!important;justify-content:flex-start!important;gap:0!important;margin:0!important}
+.mtl-calq .mtl-n{flex:1 1 0;text-align:left;padding:2.1vh 26px 0!important;margin-top:0;background:rgba(250,245,234,.38);box-shadow:0 -10px 26px -8px rgba(70,46,16,.17),0 -1px 1px rgba(70,46,16,.05)}
+.mtl-calq .mtl-n::before{content:"";position:absolute;left:0;right:0;top:0;height:100vh;background:rgba(251,247,238,.3);pointer-events:none;z-index:-1}
+.mtl-calq .mtl-r{overflow:hidden;overflow:clip;overflow-clip-margin:30px}
+.mtl.mtl-calq{overflow:hidden auto}
+.mtl-calq .mtl-b{position:relative;margin:0!important;padding:2vh 26px 3vh!important;align-items:stretch!important;background:#FBF7EE;box-shadow:0 -10px 26px -8px rgba(70,46,16,.17)}
+.mtl-calq .mtl-e{justify-content:space-between!important}.mtl-calq .mtl-p{justify-content:space-between!important}.mtl-calq .mtl-g{justify-content:space-between}
+/* 3 : à l'encre bleue */
+.mtl.mtl-encre{--ink:#1c2a55;--n:min(13.4vw,6.8vh)}
+.mtl-encre .mtl-r{align-items:flex-start!important;justify-content:space-evenly!important;margin:0 26px!important;gap:0!important}
+.mtl-encre .mtl-n{text-align:left}.mtl-encre .mtl-n b{line-height:.98;letter-spacing:-.018em}.mtl-encre .mtl-n em{color:#54597a}
+.mtl-encre .mtl-b{margin:0 26px!important;padding:0 0 3.4vh!important;display:grid!important;grid-template-columns:1fr auto;align-items:end;row-gap:0}
+.mtl-encre .mtl-e{grid-column:1/2;grid-row:1/3;flex-direction:column;gap:0!important}.mtl-encre .mtl-e a{padding:5px 0!important}
+.mtl-encre .mtl-p{grid-column:2;gap:16px!important}.mtl-encre .mtl-g{grid-column:2;justify-content:space-between}
+.mtl-encre .mtl-p a,.mtl-encre .mtl-g button{padding:9px 0!important}
