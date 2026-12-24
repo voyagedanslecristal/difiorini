@@ -28,16 +28,13 @@ html.bd #host .hr-f .hr-l a.on::before{transform:none}
 html.bd #host .hr-f .hr-t>*,html.bd #host .hr-f.bd-es .hr-t>:not(.bd-et),html.bd #host .hr-f .hr-t>.bd-et,html.bd #host .hr-f .hr-t>.bd-et.on{transition:none}
 }
 
-/* ESSAIS à choisir (24 décembre 2026) : le nom de la rubrique, à la place de l'étiquette rose. ?et=6 ou 7 ; les étiquettes ont été refusées (« non propose mieux ») */
+/* ESSAIS à choisir (24 décembre 2026) : le nom de la rubrique, à la place de l'étiquette rose. ?et=6 ; les étiquettes ont été refusées (« non propose mieux ») */
 @media (max-width:900px){
 html.et6 #host#host .hr-f .hr-k{display:none}
-html.et6 .hr-sl .hr-gm{display:block;z-index:1;left:0;right:0;padding:.32em 0 .1em;text-align:center;white-space:nowrap;font-family:'Libre Caslon Display','Noto Serif SC',serif;line-height:1;color:transparent;-webkit-background-clip:text!important;background-clip:text!important;filter:brightness(1.05) drop-shadow(0 0 1.5px rgba(16,12,9,.6)) drop-shadow(0 1px 11px rgba(16,12,9,.6));animation:hr-lueur 2.6s .7s cubic-bezier(.4,0,.3,1) both;
-background:linear-gradient(105deg,rgba(255,252,236,0) 44%,rgba(255,252,236,.95) 50%,rgba(255,252,236,0) 56%) var(--lu,130%) 0/300% 100% no-repeat,var(--or) var(--ox) var(--oy)/var(--ow) var(--oh) no-repeat}
-@keyframes hr-lueur{from{background-position:130% 0,var(--ox) var(--oy)}to{background-position:-30% 0,var(--ox) var(--oy)}}
-html.et6.ef2 .hr-sl .hr-gm{-webkit-background-clip:border-box!important;background-clip:border-box!important;padding:.08em 0 .06em;filter:none;animation:hr-vire 1.5s .55s cubic-bezier(.5,0,.2,1) both;background:linear-gradient(rgba(255,240,200,.75),rgba(255,240,200,.75)) 0 0/100% .5px no-repeat,linear-gradient(rgba(255,240,200,.75),rgba(255,240,200,.75)) 0 100%/100% .5px no-repeat,var(--or) var(--ox) var(--oy)/var(--ow) var(--oh) no-repeat}
-html.et6.ef2 .hr-sl .hr-gm::before{content:attr(data-m);position:absolute;inset:0;padding:inherit;color:transparent;background:linear-gradient(rgba(16,10,5,.5),rgba(16,10,5,.5)),var(--im) var(--ox) var(--iy)/var(--ow) var(--ih) no-repeat;-webkit-background-clip:text;background-clip:text}
-html.et6.ef2 .hr-sl .hr-gm.hr-ac{padding-top:.24em}
-@keyframes hr-vire{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
-html.et6 .hr-sl .hr-fg{display:block;z-index:2}
-html.et7 #host#host .hr-f .hr-k{margin:-.3em -2px -.16em;padding-top:.3em;font:400 var(--kfs,40px)/1 'Libre Caslon Display','Noto Serif SC',serif!important;letter-spacing:0;white-space:nowrap;color:#E6D6AE;-webkit-mask-image:linear-gradient(#000 42%,rgba(0,0,0,.1) 92%);mask-image:linear-gradient(#000 42%,rgba(0,0,0,.1) 92%)}
+html.et6 .hr-sl .hr-gm{display:block;z-index:2;left:0;right:0;padding:.32em 0 .1em;text-align:center;white-space:nowrap;font:400 1em/1 'Libre Caslon Display','Noto Serif SC',serif;color:#FFFAEE;text-shadow:0 0 22px rgba(16,12,9,.38)}
+html.et6 .hr-gm b{display:inline-block;font-weight:400;animation:hr-sort 1.5s calc(.35s + var(--re,0s)) cubic-bezier(.16,.75,.2,1) both}
+@keyframes hr-sort{from{opacity:0;transform:translateX(var(--dx,0))}35%{opacity:1}to{transform:none}}
+html.et6 .hr-sl .hr-fg{inset:0;filter:drop-shadow(-5px 3px 9px rgba(10,7,4,.62)) drop-shadow(5px 2px 12px rgba(10,7,4,.4))}
+html.et6 .hr-sl .hr-fg{display:block;z-index:3}
+html.et6 .hr-f .hr-sl::after{display:none}html.et6 .hr-sl .hr-vo{position:absolute;z-index:1;left:0;right:0;top:0;height:300px}
 }
