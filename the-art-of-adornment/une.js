@@ -64,7 +64,7 @@
       mo.dataset.m = t; mo.textContent = ''; var x = (W - toile.measureText(t).width * f / 100) / 2;
       t.split('').forEach(function (c, k) { var b = el('b'), l = toile.measureText(c).width * f / 100; b.textContent = c === ' ' ? '\u00a0' : c; var e = g.x + o.x0 * g.w - (x + l / 2); x += l; b.style.setProperty('--dx', (e * .55 / z).toFixed(1) + 'px'); b.style.setProperty('--re', (Math.abs(e) / W * .55).toFixed(2) + 's'); mo.appendChild(b); });
     }
-    mo.style.cssText = 'font-size:' + f / z + 'px;top:' + ht / z + 'px;--ox:' + g.x / z + 'px;--iy:' + (g.y - ht) / z + 'px;--ow:' + g.w / z + 'px;--ih:' + g.h / z + 'px;--im:url(' + im.src + ')';
+    var tr = mo.style.translate; mo.style.cssText = 'font-size:' + f / z + 'px;top:' + ht / z + 'px;--ox:' + g.x / z + 'px;--iy:' + (g.y - ht) / z + 'px;--ow:' + g.w / z + 'px;--ih:' + g.h / z + 'px;--im:url(' + im.src + ')'; mo.style.translate = tr;
     var u = 'url(une-' + (o.km || o.k) + '-devant-m.webp?v=2) 0 0/100% 100% no-repeat', fi = fg.firstChild || fg.appendChild(el('i'));
     fi.style.cssText = im.style.cssText + ';position:absolute;background:' + V1 + ' ' + -g.x / z + 'px ' + -g.y / z + 'px/' + W / z + 'px 300px no-repeat,url(' + im.src + ') 0 0/100% 100% no-repeat;-webkit-mask:' + u + ';mask:' + u;
   }
@@ -128,14 +128,18 @@
     });
   }
   function anime(e, k, ms, courbe) { return new Promise(function (ok) { if (!e || !e.animate) return ok(); var a = e.animate(k, { duration: ms, easing: courbe, fill: 'both' }); setTimeout(function () { a.cancel(); ok(); }, ms); }); }
-  function decale(im, x) { im.style.translate = x + 'px'; }
+  /* à l'essai, ?dp=1 à 3 : d'autres apparitions du nom de la rubrique (bande.css). 3 : le nom arrive avec son tableau, un peu en retard sur lui, comme un plan plus lointain */
+  var DP = +(/[?&]dp=([1-3])/.exec(location.search) || 0)[1] || 0, LOIN = .3; if (DP) root.classList.add('dp' + DP);
+  function mot(im) { return DP === 3 && im.querySelector('.hr-gm'); }
+  function decale(im, x) { im.style.translate = x + 'px'; var m = mot(im); if (m) m.style.translate = x * LOIN + 'px'; }
   var DOUX = 'cubic-bezier(.45,.05,.2,1)', VIF = 'cubic-bezier(.2,.7,.2,1)';
   /* mène le tableau im à sa place, depuis la position du doigt x, et change le titre pendant qu'il est effacé */
   function passer(h, i, im, sens, x, ms, seul) {
     var sl = h.querySelector('.hr-sl'), W = h.offsetWidth, vieux = [].filter.call(sl.children, function (o) { return o !== im; }), tx = h.querySelector('.hr-t'), ct = h.querySelector('.hr-c'), c = ms > 600 ? DOUX : VIF, o0 = Math.max(0, 1 - Math.abs(x) / W * 1.8);
     var doux = calme && ms > 600;   /* « Réduire les animations » sur le téléphone : la une avance quand même, en fondu ; sous le doigt, elle glisse */
     passe = true; cur = i; clearTimeout(minuteur);
-    if (doux) sens = 0; else vieux.forEach(function (o) { decale(o, -sens * W); anime(o, [{ translate: x + 'px' }, { translate: -sens * W + 'px' }], ms, c); });
+    if (doux) sens = 0; else vieux.forEach(function (o) { decale(o, -sens * W); anime(o, [{ translate: x + 'px' }, { translate: -sens * W + 'px' }], ms, c); anime(mot(o), [{ translate: x * LOIN + 'px' }, { translate: -sens * W * LOIN + 'px' }], ms, c); });
+    if (!doux) anime(mot(im), [{ translate: (x + sens * W) * LOIN + 'px' }, { translate: '0px' }], ms * 1.5, c);
     decale(im, 0); anime(im, doux ? [{ opacity: 0 }, { opacity: 1 }] : [{ translate: x + sens * W + 'px' }, { translate: '0px' }], ms, doux ? 'ease' : c).then(function () { vieux.forEach(function (o) { o.remove(); }); passe = false; prevoir(); });
     anime(ct, [{ opacity: o0 }, { opacity: 0 }], ms * .35, 'linear').then(function () { legende(h, i); anime(ct, [{ opacity: 0 }, { opacity: 1 }], ms * .5, 'ease'); });
     [].forEach.call(h.querySelectorAll('.hr-n button'), function (b, k) { b.setAttribute('aria-current', k === i ? 'true' : 'false'); });
