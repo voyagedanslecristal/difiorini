@@ -6,7 +6,8 @@ html.rm3 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es .im.im img{width:100%!important;heigh
 html.rm3 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es .im.jo img{position:absolute!important;width:var(--iw)!important;height:auto!important;left:var(--ix)!important;top:var(--iy)!important}
 html.rm3 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es h4{margin:0!important;text-wrap:balance!important}
 html.rm3 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .m-su span{display:none!important}
-html.rm3 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .m-su{justify-content:flex-end!important;margin:3px 24px 0!important;padding:0!important}
+html.rm3 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .m-su{justify-content:flex-end!important;margin:16px 24px -18px!important;padding:0!important}
+html.rm3 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .m-su button{font:300 13px/1.2 Outfit,'Noto Sans SC',sans-serif!important;letter-spacing:.5px!important;padding:10px 0 10px 20px!important;margin:-10px 0!important} /* même lettre qu'avant, plus fine ; seule la place change (Laura-Rachel, 23 décembre) */
 /* une seule scène, les trois titres toujours lisibles */
 html.rm3 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .ca.ca{display:grid!important;grid-template-columns:100%!important;grid-template-rows:66.7vw auto auto auto!important;overflow:visible!important;padding:0!important;margin-top:-4vw!important}
 html.rm3 .nv.nv.nv.nv.nv.nv .n-rk.n-rk.rm-photo .ca.ca{margin-top:0!important}
