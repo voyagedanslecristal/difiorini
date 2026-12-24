@@ -22,3 +22,19 @@ html.bd #host .hr-f .hr-l a.on::before{transform:none}
 }
 /* fenêtre étroite : les titres longs passent sur deux lignes */
 @media (min-width:901px) and (max-width:1040px){html.bd #host .hr-f .hr-l a{flex:0 1 auto}html.bd #host .hr-f .hr-lt{white-space:normal;line-height:1.2;text-wrap:balance}}
+
+/* téléphone : le titre glisse avec son tableau (une.js, passer()) ; l'échange des deux textes se fait d'un coup, pendant qu'ils sont effacés */
+@media (max-width:1019.98px),(max-width:1099.98px) and (orientation:portrait){
+html.bd #host .hr-f .hr-t>*,html.bd #host .hr-f.bd-es .hr-t>:not(.bd-et),html.bd #host .hr-f .hr-t>.bd-et,html.bd #host .hr-f .hr-t>.bd-et.on{transition:none}
+}
+
+/* ESSAIS à choisir (24 décembre 2026) : la rubrique au-dessus du titre, à la place du rose. ?et=1 à 5 */
+html.et1 #host#host .hr-f .hr-k{font:italic 400 21px/1.1 'EB Garamond','Noto Serif SC',serif!important;letter-spacing:.01em;text-transform:none;color:#FFFCF4}
+html.et1 #host .hr-f .hr-h{margin-top:7px}
+html.et2 #host#host .hr-f .hr-k{font:400 12px/1.2 'Libre Caslon Text','Noto Serif SC',serif!important;letter-spacing:.2em;color:#DDBE82}
+html.et3 #host#host .hr-f .hr-k{width:fit-content;font:400 10.5px/1 Outfit,'Noto Sans SC',sans-serif!important;letter-spacing:.2em;color:#FFFCF4;padding:9px 10px 9px 13px;background:linear-gradient(120deg,rgba(255,255,255,.24),rgba(255,255,255,.09) 45%,rgba(255,255,255,.16));-webkit-backdrop-filter:blur(9px) saturate(1.25);backdrop-filter:blur(9px) saturate(1.25);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.42),inset 0 1px 0 rgba(255,255,255,.35),0 6px 18px rgba(0,0,0,.22)}
+html.et3 #host .hr-f .hr-h{margin-top:14px}
+html.et4 #host#host .hr-f .hr-k{color:#EDBE5A}
+html.et4 #host#host .hr-f[data-t=lavoisier] .hr-k{color:#A9CBEA}html.et4 #host#host .hr-f[data-t=vermeer] .hr-k{color:#8FB2E6}html.et4 #host#host .hr-f[data-t=pearce] .hr-k{color:#E9A66B}html.et4 #host#host .hr-f[data-t=cosimo] .hr-k{color:#F08A6C}
+html.et5 #host#host .hr-f .hr-k{font:400 19px/1.1 'Libre Caslon Display','Noto Serif SC',serif!important;letter-spacing:.16em;color:#FFFCF4}
+html.et5 #host .hr-f .hr-h{margin-top:9px}

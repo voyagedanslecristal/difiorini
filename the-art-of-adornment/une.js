@@ -17,7 +17,8 @@
       cm: ['Frederick Sandys, Médée, 1866-1868 · Birmingham Museum and Art Gallery', 'Frederick Sandys, Medea, 1866–1868 · Birmingham Museum and Art Gallery', 'Frederick Sandys, Medea, 1866-1868 · Birmingham Museum and Art Gallery', '弗雷德里克·桑迪斯，《美狄亚》，1866–1868年 · 伯明翰博物馆与美术馆'] }
   ], PAS = 6500, FONDU = 1900;
   var mq = window.matchMedia('(min-width:1100px),(min-width:1020px) and (orientation:landscape)'), calme = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
-  var cur = +(new URLSearchParams(location.search).get('hbi') || 0) % O.length, jeton = 0, minuteur = 0, tenu = calme || /[?&]hbi=/.test(location.search), cadre = 0, attente = 0;
+  var cur = +(new URLSearchParams(location.search).get('hbi') || 0) % O.length, jeton = 0, minuteur = 0, tenu = calme || /[?&]hbi=/.test(location.search), cadre = 0, attente = 0,
+    fige = /[?&]hbi=/.test(location.search), PASM = 4500, REPOS = 8000, repos = 0, main = false, passe = false;   /* téléphone : le pas, le temps laissé après un geste, le doigt posé, le passage en cours */
   function el(t, c) { var e = document.createElement(t); if (c) e.className = c; return e; }
   function lg() { return Math.max(0, ['fr', 'en', 'it', 'zh'].indexOf(window.TAOA ? TAOA.lang() : 'fr')); }
   function credit(o) { return (!mq.matches && o.cm || o.c)[lg()]; }
@@ -32,6 +33,7 @@
     '.hr-n button{display:block;width:34px;height:26px;padding:0;border:0;background:none;cursor:pointer;position:relative}',
     '.hr-n button::after{content:"";position:absolute;left:0;right:0;top:12px;height:1px;background:rgba(255,255,255,.5);transition:background .5s}.hr-n button[aria-current=true]::after{height:2px;background:#fff}',
     '.hr-n button:focus-visible{outline:1px solid #fff;outline-offset:1px}.hr-f .hr-c{max-width:calc(100% - 2*var(--hrx,36px) - 200px)}',
+    '@media (max-width:1019.98px),(max-width:1099.98px) and (orientation:portrait){.hr-f{touch-action:pan-y}}',
     '@media (max-width:900px){.hr-f{height:540px}.hr-f .hr-b{bottom:84px}.hr-f .hr-c{display:block;left:var(--hrx,36px);bottom:40px;max-width:none;white-space:normal;text-align:left;line-height:1.5;letter-spacing:.8px;min-height:26px}.hr-n{bottom:8px}}',
     'html.une-n nav.tb.ov .tt-fig{overflow:hidden}html.ovh body nav.glass-nav.tb.ov{transition:none}',
     A + '.hd-2{justify-content:flex-start;padding-left:52px;border-color:transparent;transition:--f0 ' + FONDU + 'ms ease,--f1 ' + FONDU + 'ms ease;background:linear-gradient(90deg,rgba(255,255,255,.4) 0 var(--f0),transparent var(--f0) var(--f1),rgba(255,255,255,.4) var(--f1)) 0 0/100% 1px no-repeat,linear-gradient(90deg,rgba(255,255,255,.72) 0 var(--f0),transparent var(--f0) var(--f1),rgba(255,255,255,.72) var(--f1)) 0 100%/100% 1px no-repeat;background-origin:border-box}',
@@ -53,7 +55,7 @@
   function ranger() {
     var h = host.querySelector('.hr-f'); if (!h || !h.offsetParent) { root.classList.remove('une-n'); return; }
     var r = h.getBoundingClientRect(), z = h.offsetWidth ? r.width / h.offsetWidth : 1, W = r.width, H = r.height, hw = parseFloat(nav.style.getPropertyValue('--hw')) || Math.min(W - 64, 1284), grand = mq.matches;
-    [].forEach.call(h.querySelectorAll('.hr-sl img'), function (im) { var g = poser(O[+im.dataset.i], W, H, hw, grand); im.style.cssText = 'left:' + g.x / z + 'px;top:' + g.y / z + 'px;width:' + g.w / z + 'px;height:' + g.h / z + 'px'; });
+    [].forEach.call(h.querySelectorAll('.hr-sl img'), function (im) { var g = poser(O[+im.dataset.i], W, H, hw, grand); im.style.cssText = 'left:' + g.x / z + 'px;top:' + g.y / z + 'px;width:' + g.w / z + 'px;height:' + g.h / z + 'px' + (grand ? '' : ';clip-path:inset(0 ' + Math.max(0, (g.x + g.w - W) / z) + 'px 0 ' + Math.max(0, -g.x / z) + 'px);translate:' + (im._dx || 0) + 'px'); });
     root.classList.toggle('une-n', grand); if (!grand) { root.classList.remove('une-fl'); return; }
     var fr = fig.getBoundingClientRect(), b2 = nav.querySelector('.hd-2'), r2 = b2 && nav.classList.contains('ov') ? b2.getBoundingClientRect() : null, hx0 = (W - hw) / 2;
     if (r2 && r2.height) {
@@ -80,18 +82,19 @@
     }
   }
   function bientot() { if (!cadre) cadre = requestAnimationFrame(function () { cadre = 0; monter(); ranger(); }); }
-  function legende(h, i) { h.querySelector('.hr-c').textContent = credit(O[i]); [].forEach.call(h.querySelectorAll('.hr-n button'), function (b, k) { b.setAttribute('aria-current', k === i ? 'true' : 'false'); }); }
+  function legende(h, i) { h.dataset.t = O[i].k; h.querySelector('.hr-c').textContent = credit(O[i]); [].forEach.call(h.querySelectorAll('.hr-n button'), function (b, k) { b.setAttribute('aria-current', k === i ? 'true' : 'false'); }); }
   function image(i, cls) { var im = new Image(); im.alt = credit(O[i]); im.decoding = 'async'; im.dataset.i = i; im.className = cls || ''; im.src = fichier(O[i]); return im; }
   function figure(i, cls) { var e = el('i', cls); e.dataset.i = i; return e; }
   function monter() {
     var h = host.querySelector('.hr-f'), sl = h && h.querySelector('.hr-sl'); if (!sl || sl.firstChild) return;
     sl.appendChild(image(cur)); fig.textContent = ''; fig.appendChild(figure(cur));
-    var n = el('div', 'hr-n'); O.forEach(function (o, i) { var b = el('button'); b.type = 'button'; b.setAttribute('aria-label', credit(o)); b.addEventListener('click', function (e) { e.stopPropagation(); tenu = true; aller(i); }); n.appendChild(b); }); h.appendChild(n);
-    legende(h, cur); prevoir(); court(h);
+    var n = el('div', 'hr-n'); O.forEach(function (o, i) { var b = el('button'); b.type = 'button'; b.setAttribute('aria-label', credit(o)); b.addEventListener('click', function (e) { e.stopPropagation(); if (mq.matches) tenu = true; else repos = REPOS; aller(i); }); n.appendChild(b); }); h.appendChild(n);
+    legende(h, cur); prevoir(); court(h); doigt(h);
   }
   /* au téléphone, une phrase suffit sous le titre */
   function court(h) { var s = h.querySelector('.hr-s'), n = host.querySelector('.pv-lw .pv-sd .pv-n'); if (!s || !n || s.querySelector('.hr-cx')) return; var a = el('span', 'hr-lx'), b = el('span', 'hr-cx'); while (s.firstChild) a.appendChild(s.firstChild); b.textContent = n.textContent; s.appendChild(a); s.appendChild(b); }
   function aller(i, seul) {
+    if (!mq.matches) { glisser(i, seul); return; }
     var h = host.querySelector('.hr-f'), sl = h && h.querySelector('.hr-sl'); if (!sl) return; clearTimeout(minuteur); /* un choix de la main n'est jamais doublé par le passage automatique */ var j = ++jeton, im = image(i, 'une-in'), mk = new Image(), mf = new Image(); mk.src = 'une-' + O[i].k + '-tete.webp'; mf.src = 'une-' + O[i].k + '-fil.webp?v=2210';
     Promise.all([im.decode ? im.decode() : 0, mq.matches && mk.decode ? mk.decode() : 0, mq.matches && mf.decode ? mf.decode().catch(function () {}) : 0]).then(function () {
       if (j !== jeton || !sl.isConnected) return; if (i === cur) { prevoir(); return; } cur = i; dispatchEvent(new CustomEvent('une-tableau', { detail: { seul: seul, essai: O[i].e } }));
@@ -99,9 +102,63 @@
       clearTimeout(attente); attente = setTimeout(function () { while (sl.children.length > 1) sl.removeChild(sl.firstChild); var vx = fig.querySelectorAll(':scope > i'); for (var q = 0; q < vx.length - 1; q++) { if (vx[q]._fil) vx[q]._fil.remove(); fig.removeChild(vx[q]); } }, FONDU + 150);
     }, function () { if (j === jeton) prevoir(); });
   }
+  /* TÉLÉPHONE (24 décembre 2026, « il faut que les articles à la une défilent ») : les essais glissent de droite à gauche, seuls ou sous le doigt, le titre avec son tableau.
+     L'image n'attend jamais decode() seul : Safari le refuse parfois, et la une restait alors sur le premier tableau. */
+  function prete(im) {
+    return new Promise(function (ok, non) {
+      function fini() { var t = setTimeout(ok, 1200); (im.decode ? im.decode() : Promise.resolve()).catch(function () {}).then(function () { clearTimeout(t); ok(); }); }
+      if (im.complete && im.naturalWidth) fini(); else { im.addEventListener('load', fini); im.addEventListener('error', non); }
+    });
+  }
+  function anime(e, k, ms, courbe) { return new Promise(function (ok) { if (!e || !e.animate) return ok(); var a = e.animate(k, { duration: ms, easing: courbe, fill: 'both' }); setTimeout(function () { a.cancel(); ok(); }, ms); }); }
+  function decale(im, x) { im._dx = x; im.style.translate = x + 'px'; }
+  var DOUX = 'cubic-bezier(.45,.05,.2,1)', VIF = 'cubic-bezier(.2,.7,.2,1)';
+  /* mène le tableau im à sa place, depuis la position du doigt x, et change le titre pendant qu'il est effacé */
+  function passer(h, i, im, sens, x, ms, seul) {
+    var sl = h.querySelector('.hr-sl'), W = h.offsetWidth, vieux = [].filter.call(sl.querySelectorAll('img'), function (o) { return o !== im; }), tx = h.querySelector('.hr-t'), ct = h.querySelector('.hr-c'), c = ms > 600 ? DOUX : VIF, o0 = Math.max(0, 1 - Math.abs(x) / W * 1.8);
+    var doux = calme && ms > 600;   /* « Réduire les animations » sur le téléphone : la une avance quand même, en fondu ; sous le doigt, elle glisse */
+    passe = true; cur = i; clearTimeout(minuteur);
+    if (doux) sens = 0; else vieux.forEach(function (o) { decale(o, -sens * W); anime(o, [{ translate: x + 'px' }, { translate: -sens * W + 'px' }], ms, c); });
+    decale(im, 0); anime(im, doux ? [{ opacity: 0 }, { opacity: 1 }] : [{ translate: x + sens * W + 'px' }, { translate: '0px' }], ms, doux ? 'ease' : c).then(function () { vieux.forEach(function (o) { o.remove(); }); passe = false; prevoir(); });
+    anime(ct, [{ opacity: o0 }, { opacity: 0 }], ms * .35, 'linear').then(function () { legende(h, i); anime(ct, [{ opacity: 0 }, { opacity: 1 }], ms * .5, 'ease'); });
+    [].forEach.call(h.querySelectorAll('.hr-n button'), function (b, k) { b.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+    anime(tx, [{ opacity: o0, translate: x * .6 + 'px' }, { opacity: 0, translate: -sens * W * .35 + 'px' }], ms * .35, 'ease-in').then(function () {
+      tx.style.opacity = tx.style.translate = ''; dispatchEvent(new CustomEvent('une-tableau', { detail: { seul: seul, essai: O[i].e } }));
+      anime(tx, [{ opacity: 0, translate: sens * W * .3 + 'px' }, { opacity: 1, translate: '0px' }], ms * .65, VIF);
+    });
+  }
+  function glisser(i, seul) {
+    var h = host.querySelector('.hr-f'), sl = h && h.querySelector('.hr-sl'); if (!sl || passe || main) return; clearTimeout(minuteur); if (i === cur) { prevoir(); return; }
+    var j = ++jeton, im = image(i), n = O.length, sens = (i - cur + n) % n <= n / 2 ? 1 : -1;
+    prete(im).then(function () { if (j !== jeton || main || passe || !sl.isConnected) { if (!main && !passe) prevoir(); return; } im._dx = sens * h.offsetWidth; sl.appendChild(im); ranger(); passer(h, i, im, sens, 0, 950, seul); }, function () { if (j === jeton) prevoir(); });
+  }
+  function doigt(h) {
+    if (h._doigt) return; h._doigt = true; var x0, y0, t0, dx = 0, axe = 0, vo = null, bouge = 0, sl = h.querySelector('.hr-sl'), tx = h.querySelector('.hr-t'), ct = h.querySelector('.hr-c');
+    function voisin(s) { if (vo && vo.s === s) return; if (vo) vo.im.remove(); var i = (cur + s + O.length) % O.length, im = image(i); im._dx = s * h.offsetWidth + dx; vo = { s: s, i: i, im: im }; sl.appendChild(im); ranger(); }
+    function suivre() { var W = h.offsetWidth; [].forEach.call(sl.querySelectorAll('img'), function (o) { decale(o, vo && o === vo.im ? vo.s * W + dx : dx); }); tx.style.opacity = ct.style.opacity = Math.max(0, 1 - Math.abs(dx) / W * 1.8); tx.style.translate = dx * .6 + 'px'; }
+    h.addEventListener('touchstart', function (e) { bouge = 0; if (mq.matches || passe || main || e.touches.length > 1) return; var t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; t0 = Date.now(); dx = axe = 0; vo = null; main = true; }, { passive: true });
+    h.addEventListener('touchmove', function (e) {
+      if (!main) return; var t = e.touches[0], ax = t.clientX - x0, ay = t.clientY - y0;
+      if (!axe) { if (Math.abs(ax) < 8 && Math.abs(ay) < 8) return; axe = Math.abs(ax) > Math.abs(ay) ? 1 : 2; if (axe === 2) { main = false; prevoir(); return; } x0 += ax > 0 ? 8 : -8; ax = t.clientX - x0; bouge = 1; }
+      if (e.cancelable) e.preventDefault(); dx = ax; if (dx) voisin(dx < 0 ? 1 : -1); suivre();
+    }, { passive: false });
+    function lache(annule) {
+      if (!main) return; main = false; var v = vo, W = h.offsetWidth, part = v && !annule && (Math.abs(dx) > W * .22 || Math.abs(dx) > 24 && Math.abs(dx) / (Date.now() - t0) > .3); vo = null;
+      if (axe !== 1 || !v) { prevoir(); return; } repos = REPOS; ct.style.opacity = '';
+      if (part) { jeton++; passer(h, v.i, v.im, v.s, dx, 420, false); return; }
+      passe = true; var x = dx, vx = sl.querySelector('img'), o0 = tx.style.opacity; tx.style.opacity = tx.style.translate = ''; decale(vx, 0); decale(v.im, v.s * W);
+      anime(tx, [{ opacity: o0, translate: x * .6 + 'px' }, { opacity: 1, translate: '0px' }], 260, VIF); anime(vx, [{ translate: x + 'px' }, { translate: '0px' }], 260, VIF);
+      anime(v.im, [{ translate: v.s * W + x + 'px' }, { translate: v.s * W + 'px' }], 260, VIF).then(function () { v.im.remove(); passe = false; prevoir(); });
+    }
+    h.addEventListener('touchend', function () { lache(false); }); h.addEventListener('touchcancel', function () { lache(true); });
+    /* un glissement n'ouvre pas l'essai */
+    h.addEventListener('click', function (e) { if (bouge) { bouge = 0; e.preventDefault(); e.stopPropagation(); } }, true);
+    /* les deux voisins se chargent d'avance, une fois la page tranquille */
+    setTimeout(function () { if (!mq.matches) [1, O.length - 1].forEach(function (k) { new Image().src = fichier(O[(cur + k) % O.length]); }); }, 2500);
+  }
   function prevoir() {
-    clearTimeout(minuteur); if (tenu) return;
-    minuteur = setTimeout(function () { var h = host.querySelector('.hr-f'); if (!h || document.hidden || !h.offsetParent || window.scrollY > h.offsetHeight || (window.TAOA_UNE_TENUE && TAOA_UNE_TENUE())) { prevoir(); return; } aller((cur + 1) % O.length, true); }, PAS);
+    clearTimeout(minuteur); if (tenu && (mq.matches || fige)) return;
+    minuteur = setTimeout(function () { var h = host.querySelector('.hr-f'); if (!h || document.hidden || !h.offsetParent || window.scrollY > h.offsetHeight || main || (window.TAOA_UNE_TENUE && TAOA_UNE_TENUE())) { prevoir(); return; } aller((cur + 1) % O.length, true); }, mq.matches ? PAS : repos || PASM); repos = 0;
   }
   window.TAOA_UNE = { essais: O.map(function (o) { return o.e; }), essai: function () { return O[cur].e; }, pas: PAS, montrer: function (e) { O.forEach(function (o, i) { if (o.e === e) aller(i); }); } };   /* pour bande.js */
   window.addEventListener('resize', bientot);
