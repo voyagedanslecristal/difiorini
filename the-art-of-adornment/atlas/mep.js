@@ -974,7 +974,7 @@
   function atlasGeo(h, r) {
     var st = r.getElementById('stage'), W = st ? st.clientWidth : 0, H = st ? st.clientHeight : 0, z = 1; if (!W || !H) return;
     try { z = (window.__state && window.__state().zoom) || 1; } catch (e) {}
-    var cx = W * (W < 600 ? .5 : .54), cy = H * .48, R = Math.min(W * .41, H * .385) * z, rx = Math.min(cx, W - cx), ry = Math.min(cy, H - cy);
+    var cx = W * (W < 600 ? .5 : .54), cy = H * .48, R = (window.V21R ? window.V21R(W, H) : Math.min(W * .41, H * .385)) * z, rx = Math.min(cx, W - cx), ry = Math.min(cy, H - cy);
     var fit = (R + 4) / Math.min(rx, ry), a = fit <= .88 ? fit : Math.max(.54, .88 - (fit - .88) * .9), k = [W, H, z.toFixed(3)].join('|');
     if (k === atK && h.style.getPropertyValue('--mp-rx')) return; atK = k;
     h.style.setProperty('--mp-cx', cx.toFixed(1) + 'px'); h.style.setProperty('--mp-cy', cy.toFixed(1) + 'px');
@@ -1061,7 +1061,7 @@
         var w = Math.max(wA, page ? .2 : 0); if (q.u > w) continue;
         var f = 1;
         if (cb && x > cb.left - 18 && x < cb.right + 14 && y > cb.top - 10 && y < cb.bottom) f *= .1;      /* jamais d'étoiles sous le texte du lieu */
-        if (Math.hypot(x - gx, y - gy) < (sb.width ? Math.min(sb.width * .41, sb.height * .385) : 0)) f *= .5;
+        if (Math.hypot(x - gx, y - gy) < (sb.width ? (window.V21R ? window.V21R(sb.width, sb.height) : Math.min(sb.width * .41, sb.height * .385)) : 0)) f *= .5;
         if (f < .03) continue;
         var tw = .6 + .4 * Math.sin(T * q.w + q.ph), out = dd > 0, a = Math.min(1, (.24 + .62 * q.m) * tw * f * (out ? 1.25 : 1) * (page && wA < .2 ? .85 : 1)), rad = (.42 + q.m * 1.05) * (out ? 1.1 : 1);
         c.fillStyle = 'rgba(184,146,63,' + a.toFixed(3) + ')'; c.beginPath(); c.arc(x, y, rad, 0, 6.2832); c.fill();
@@ -1512,7 +1512,7 @@
   }
   /* la position du lieu à l'écran, telle que le moteur la calcule (globe orthographique, latitude de visée réduite) */
   function czGlobeXY(st, P, z) {
-    var W = st.clientWidth, H = st.clientHeight, R = Math.min(W * .41, H * .385) * z, cx = W * (W < 600 ? .5 : .54), cy = H * .48;
+    var W = st.clientWidth, H = st.clientHeight, R = (window.V21R ? window.V21R(W, H) : Math.min(W * .41, H * .385)) * z, cx = W * (W < 600 ? .5 : .54), cy = H * .48;
     var f0 = Math.max(-55, Math.min(60, P.lat * .85)) * Math.PI / 180, f = P.lat * Math.PI / 180;
     return [cx, cy - R * (Math.cos(f0) * Math.sin(f) - Math.sin(f0) * Math.cos(f)), R];
   }
