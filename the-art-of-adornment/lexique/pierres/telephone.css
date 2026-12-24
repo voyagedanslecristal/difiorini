@@ -1,5 +1,5 @@
 /* The Art of Adornment · Lexique des pierres, la navigation au téléphone (voir telephone.js). Le lin, l’encre, un filet, le rouge pour la pierre consultée. */
-.tl-b,.tl-ix{display:none}
+.tl-b,.tl-ix,.tl-bas{display:none}
 @media (max-width:760px){
   html.tl :is(.cb-pb,.cb-to,.et-rg){display:none!important}
   html.tl :is(.tl-b,.tl-ix) :is(a,button){all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -58,3 +58,35 @@
 @media (max-width:374px){html.tl .tl-l a{font-size:17.5px}html.tl .tl-g a,html.tl .tl-co a{font-size:15.5px}.tl-g section{grid-template-columns:66px minmax(0,1fr)}.tl-co img,.tl-co .tl-v{width:20px;height:20px}}
 @media print{.tl-b,.tl-ix{display:none!important}}
 @media (max-width:340px){html.tl .tl-co a{font-size:14px}.tl-co img,.tl-co .tl-v{margin-right:4px}}
+
+/* essais du 24 décembre : retrouver l’ensemble et les autres pierres depuis une notice */
+@media (max-width:760px){
+  html.tl-o .tl-bas{display:none!important}
+  html.tl:is(.rt-1,.rt-2) .tl-b [data-tl=index]{flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;font:400 11.5px/1 var(--o);letter-spacing:.15em;text-transform:uppercase}
+  .tl-b i,.tl-bas i{font:400 20px/1 var(--g);color:var(--red);letter-spacing:0}
+  /* 1 · la bande : toutes les pierres défilent sous le registre, la pierre consultée au milieu */
+  html.rt-1 .tl-b{display:block;height:auto}
+  .tl-ht{display:grid;grid-template-columns:minmax(0,1fr) 56px;height:46px}
+  .tl-fr{position:relative;display:flex;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:0 4px;border-top:.5px solid var(--h);-webkit-mask:linear-gradient(90deg,transparent,#000 26px calc(100% - 26px),transparent);mask:linear-gradient(90deg,transparent,#000 26px calc(100% - 26px),transparent)}
+  .tl-fr::-webkit-scrollbar{display:none}
+  html.tl .tl-b .tl-fr a{flex:none;flex-direction:column;gap:5px;height:66px;min-width:70px;padding:0 9px;font:400 14.5px/1 var(--g);color:var(--dk);white-space:nowrap}
+  .tl-fr :is(img,.tl-v){width:31px;height:31px;object-fit:contain}
+  html.tl .tl-b .tl-fr a[aria-current]{color:var(--ink);background:linear-gradient(var(--red),var(--red)) 50% 100%/calc(100% - 18px) 2.5px no-repeat}
+  html.rt-1.tl .sl-c{padding-top:22px}html.rt-1.tl .sl-c .sl-tabs{margin-top:-6px}
+  /* 2 · les voisines nommées, toujours au bas de l’écran */
+  html.rt-2 .tl-b{grid-template-columns:minmax(0,1fr) 56px;height:48px}
+  html.rt-2 .tl-bas{position:fixed;left:0;right:0;bottom:0;z-index:42;display:grid;grid-template-columns:1fr 1fr;background:var(--pa);border-top:1px solid var(--ink);padding-bottom:env(safe-area-inset-bottom);color:var(--ink)}
+  html.tl .tl-bas a{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:9px;height:58px;min-width:0;padding:0 var(--m);font:400 18px/1 var(--g);cursor:pointer;-webkit-tap-highlight-color:transparent}
+  html.tl .tl-bas a+a{justify-content:flex-end;border-left:.5px solid var(--h)}
+  .tl-bas :is(img,.tl-v){flex:none;width:30px;height:30px;object-fit:contain}.tl-bas span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tl-bas span.lg{font-size:15px;line-height:1.05;white-space:normal}
+  html.rt-2 .sl-app{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
+  /* 3 · la fiche posée sur le lexique, que l’on referme */
+  html.rt-3 .tl-b{grid-template-columns:minmax(0,1fr) 44px auto;height:66px;border:0;padding-bottom:10px;background:color-mix(in srgb,var(--pa) 95%,var(--ink))}
+  html.rt-3 .tl-b::after{content:"";position:absolute;left:8px;right:8px;bottom:-1px;height:10px;background:var(--pa);border:solid var(--ink);border-width:1px 0 0;box-shadow:0 -5px 12px -6px rgba(38,34,30,.35)}
+  html.rt-3 .tl-b b{font:400 19px/1 var(--cd)}html.rt-3 .tl-b small{color:var(--dk)}html.rt-3 .tl-b small::before{content:none}
+  html.rt-3.tl .tl-b button.tl-x[data-tl]{flex-direction:row;align-items:center;gap:9px;padding:0 var(--m) 0 10px;font:400 11px/1 var(--o);letter-spacing:.14em;text-transform:uppercase}
+  html.rt-3 .tl-x svg{width:17px;height:17px;stroke:var(--red);stroke-width:1.5}
+  html.rt-3 .sl-app{margin:0 8px;background:var(--pa);box-shadow:0 0 12px -4px rgba(38,34,30,.35)}
+  html.rt-3:not(.tl-o) #cb{background:color-mix(in srgb,var(--pa) 95%,var(--ink))}
+}
