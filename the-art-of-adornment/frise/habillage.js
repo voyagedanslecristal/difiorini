@@ -322,34 +322,39 @@
     '}';
 
   /* 24 décembre, Laura-Rachel : « il faut que la partie en verre soit moins grosse, qu'elle prenne moins de place en hauteur, pour que le reste soit plus immersif et
-     prenne plus de place ». La même dalle au pied du même titre, d'un tiers moins haute : les époques et les œuvres y tiennent en deux rangs serrés ; au téléphone,
-     le bouton de la vue immersive (immersion.js) se range au bout du premier. HP : la hauteur des deux rangs, que geant() ajoute aux pieds des lettres */
+     prenne plus de place », puis « la glace du bas et le fil des âges prennent trop de place ». LE PETIT SOCLE : le même titre au même verre, moitié moins hauts, et rien
+     dessous. Au-dessus de la dalle, au bout de la ligne du titre, le bouton de la vue immersive ; à l'autre bout, l'invitation puis le nom de l'œuvre survolée.
+     --hk : la hauteur de la dalle, --tw : la place du titre entre les deux groupes d'époques (geant()) */
   if (HB === '8') css.textContent +=
+    'html.nx[data-dh="8"] .hbe .hbg{display:contents}.hbinv{display:none}' +
     '@media (min-width:761px){' +
-    'html.nx[data-dh="8"] .dhb{padding:15px 56px 44px}html.nx .dhpb{bottom:9px}' +
-    'html.dh.nx[data-dh="8"] .hbk .hbm{justify-content:flex-start;padding:0}' +
-    'html.dh.nx[data-dh="8"] .hbk .hbe{height:22px}html.dh.nx[data-dh="8"] .hbk .hbe button{padding-top:5px;padding-bottom:5px}' +
-    'html.dh.nx[data-dh="8"] .hbk .hbe.pas .hbq{height:22px;line-height:18px;padding-bottom:4px}' +
-    'html.dh.nx[data-dh="8"] .hbk .hbw{height:49px;margin-top:1px}html.dh.nx[data-dh="8"] .hbk .hbi{height:49px}' +
-    'html.dh.nx[data-dh="8"] .hbk .hbi img{height:29px;max-height:29px;bottom:17px;filter:drop-shadow(0 3px 3px rgba(58,42,20,.24))}' +
-    'html.dh.nx[data-dh="8"] .hbk .hbi .hbx{bottom:-1px}html.dh.nx[data-dh="8"] .hbk .hbi small{font-size:min(var(--hbl,12px),12px)}' +
-    'html.dh.nx[data-dh="8"] .hbk .hbi .hby{bottom:14px;font-size:19px}' +
-    'html.dh.nx[data-dh="8"] .hbk .hbi.cur::before{width:66px;height:66px;margin-left:-33px;bottom:-4px}html.dh.nx[data-dh="8"] .hbk .hbi.cur img{transform:translateX(-50%) scale(1.12)}' +
-    'html.dh.nx[data-dh="8"] .hbk .hbw.lg .hbi{height:44px;gap:15px}html.dh.nx[data-dh="8"] .hbk .hbw.lg .hbi img{height:38px;max-height:38px;filter:drop-shadow(0 3px 3px rgba(58,42,20,.24))}html.dh.nx[data-dh="8"] .hbk .hbw.lg .hbi.cur img{transform:none}' +
-    'html.dh.nx[data-dh="8"] .hbk .hba{height:40px;line-height:34px}' +
-    'html.nx[data-dh="8"] .dhy b{font-size:clamp(27px,2.35vw,38px)}html.nx[data-dh="8"] .dhy small{margin-top:5px}' +
+    'html.nx[data-dh="8"] .dhb{padding:9px 56px 16px}' +
+    'html.nx[data-dh="8"] .dhpb{bottom:calc(16px + var(--hk,76px) + 10px)}html.nx[data-dh="8"] .dhpb .zpil{justify-content:flex-end}' +
+    'html.nx[data-dh="8"] .dhn{left:58px;bottom:calc(16px + var(--hk,76px) + 9px);transform:none;max-width:calc(50% - 280px)}' +
+    'html.dh.nx[data-dh="8"] .hbk .hbm{position:static;justify-content:flex-start;padding:0}' +
+    'html.dh.nx[data-dh="8"] .hbk .hbe:not(.pas){position:absolute;z-index:1;left:18px;right:18px;top:4px;height:23px;display:grid;grid-template-columns:minmax(0,1fr) var(--tw,500px) minmax(0,1fr)}' +
+    'html.dh.nx[data-dh="8"] .hbk .hbe:not(.pas) .hbg{display:flex;justify-content:space-between;align-items:center;min-width:0;grid-column:1}html.dh.nx[data-dh="8"] .hbk .hbe:not(.pas) .hbg1{grid-column:3}' +
+    'html.dh.nx[data-dh="8"] .hbk .hbe button{padding:5px 9px 5px;letter-spacing:.14em}html.dh.nx[data-dh="8"] .hbk .hbe.sr button{padding:5px 6px;letter-spacing:.1em}html.dh.nx[data-dh="8"] .hbk .hbe.sr2 button{padding:5px 3px;letter-spacing:.07em}' +
+    'html.dh.nx[data-dh="8"] .hbk .hbe.pas{height:24px;margin-top:-25px}html.dh.nx[data-dh="8"] .hbk .hbe.pas .hbq{height:24px;line-height:18px;padding-bottom:5px}' +
+    'html.dh.nx[data-dh="8"] .hbk .hbw{height:42px;margin-top:0}html.dh.nx[data-dh="8"] .hbk .hbi{height:42px}' +
+    'html.dh.nx[data-dh="8"] .hbk .hbi img{height:25px;max-height:25px;bottom:15px;filter:drop-shadow(0 2px 2px rgba(58,42,20,.24))}' +
+    'html.dh.nx[data-dh="8"] .hbk .hbi .hbx{bottom:-2px}html.dh.nx[data-dh="8"] .hbk .hbi small{font-size:min(var(--hbl,11.5px),11.5px)}' +
+    'html.dh.nx[data-dh="8"] .hbk .hbi .hby{bottom:12px;font-size:18px}' +
+    'html.dh.nx[data-dh="8"] .hbk .hbi.cur::before{left:50%;right:auto;top:auto;width:54px;height:48px;margin-left:-27px;bottom:-4px;border-radius:12px}html.dh.nx[data-dh="8"] .hbk .hbi.cur img{transform:translateX(-50%) scale(1.1)}' +
+    'html.dh.nx[data-dh="8"] .hbk .hbw.lg .hbi{height:42px;gap:14px}html.dh.nx[data-dh="8"] .hbk .hbw.lg .hbi img{height:34px;max-height:34px;bottom:auto;filter:drop-shadow(0 3px 3px rgba(58,42,20,.24))}html.dh.nx[data-dh="8"] .hbk .hbw.lg .hbi.cur img{transform:none}' +
+    'html.dh.nx[data-dh="8"] .hbk .hbw.lg .hbi.cur::before{left:0;right:0;top:0;bottom:0;width:auto;height:auto;margin:0;border-radius:14px}' +
+    'html.dh.nx[data-dh="8"] .hbk .hba{height:36px;line-height:30px}' +
+    'html.dh.nx[data-dh="8"] .hbk{padding-left:clamp(120px,11.4vw,186px);padding-right:clamp(120px,11.4vw,186px)}html.nx[data-dh="8"] .dhy{position:absolute;right:28px;bottom:7px;min-width:0;padding:0}html.nx[data-dh="8"] .dhy b{font-size:clamp(23px,1.75vw,29px)}html.nx[data-dh="8"] .dhy small{margin-top:3px;font-size:8.5px;letter-spacing:.17em}' +
     '}' +
-    '@media (max-height:800px) and (min-width:761px){html.nx[data-dh="8"] .dhb{padding:10px 44px 38px}html.nx .dhpb{bottom:5px}}' +
+    '@media (max-height:800px) and (min-width:761px){html.nx[data-dh="8"] .dhb{padding:7px 44px 13px}html.nx[data-dh="8"] .dhpb{left:44px;right:44px;bottom:calc(13px + var(--hk,72px) + 7px)}html.nx[data-dh="8"] .dhn{left:46px;bottom:calc(13px + var(--hk,72px) + 6px)}html.dh.nx[data-dh="8"] .hbk .hbw,html.dh.nx[data-dh="8"] .hbk .hbi,html.dh.nx[data-dh="8"] .hbk .hbw.lg .hbi{height:38px}html.dh.nx[data-dh="8"] .hbk .hbw.lg .hbi img{height:31px;max-height:31px;bottom:auto}html.dh.nx[data-dh="8"] .hbk .hbw:not(.lg) .hbi img{height:23px;max-height:23px;bottom:14px}}' +
     '@media (max-width:760px){' +
-    'html.nx[data-dh="8"] .dhb{padding:8px 12px 12px}html.dh.nx[data-dh="8"] .hbk{padding-bottom:3px}' +
-    'html.dh.nx[data-dh="8"] .hbk .hbe{height:24px}html.dh.nx[data-dh="8"] .hbk .hbe.pas{align-self:flex-start;margin-left:3px;width:calc(var(--hbn,150px) + 60px)}' +
-    'html.dh.nx[data-dh="8"] .hbk .hbe.pas button{font-size:var(--hbf,10.5px);padding:6px 0 5px;letter-spacing:.14em}' +
-    'html.dh.nx[data-dh="8"] .hbk .hbe.pas .hbq{width:30px;height:24px;font-size:25px;line-height:17px;padding:0 0 7px}' +
-    'html.dh.nx[data-dh="8"] .hbk .hbw,html.dh.nx[data-dh="8"] .hbk .hbw:not(.lg){height:46px;min-height:46px;padding-bottom:8px;margin-bottom:-8px}' +
-    'html.dh.nx[data-dh="8"] .hbk .hbi{height:36px;flex-basis:42px;width:42px}html.dh.nx[data-dh="8"] .hbk .hbi img{height:31px;max-height:31px;bottom:2px;filter:drop-shadow(0 3px 3px rgba(58,42,20,.24))}' +
-    'html.dh.nx[data-dh="8"] .hbk .hbi.cur::before{width:48px;height:48px;margin-left:-24px;bottom:-7px}' +
-    'html.dh.nx[data-dh="8"] .hbk .hbw.lg{height:38px;min-height:38px;padding-bottom:0;margin-bottom:0}html.dh.nx[data-dh="8"] .hbk .hbw.lg .hbi{flex:0 1 auto;width:auto;min-height:36px;height:36px;flex-direction:row;gap:12px;padding:0 6px}html.dh.nx[data-dh="8"] .hbk .hbw.lg .hbi img{height:30px;max-height:30px}' +
-    'html.dh.nx[data-dh="8"] .hbk .hbw.lg .hbi em{font-size:14.5px;margin:0;white-space:nowrap}' +
+    'html.nx[data-dh="8"] .dhb{padding:7px 12px 12px}html.dh.nx[data-dh="8"] .hbk{padding-bottom:0}' +
+    'html.dh.nx[data-dh="8"] .hbk .hbe{height:27px}html.dh.nx[data-dh="8"] .hbk .hbe.pas{align-self:flex-start;margin-left:3px;width:calc(var(--hbn,150px) + 60px)}' +
+    'html.dh.nx[data-dh="8"] .hbk .hbe.pas button{font-size:var(--hbf,10.5px);padding:6px 0 7px;letter-spacing:.14em}' +
+    'html.dh.nx[data-dh="8"] .hbk .hbe.pas .hbq{width:30px;height:27px;font-size:25px;line-height:19px;padding:0 0 8px}' +
+    'html.dh.nx[data-dh="8"] .hbk .hbw,html.dh.nx[data-dh="8"] .hbk .hbw.lg{display:none}' +
+    /* jusqu'au premier geste, l'invitation tient la place de l'époque */
+    'html.nx[data-dh="8"] .hbinv{position:absolute;left:14px;right:14px;bottom:0;height:29px;margin:0;display:none;align-items:center;justify-content:center;font:italic 400 15px/1 ' + GAR + ';color:#5E5347;white-space:nowrap;pointer-events:none}html.nx[data-dh="8"] .hbk.inv .hbinv{display:flex}html.nx[data-dh="8"] .hbk.inv .hbm{visibility:hidden}' +
     '}';
 
   document.head.appendChild(css);
@@ -391,6 +396,10 @@
   function invTel() {
     var em = IB[0] && IB[0].querySelector('em'); if (!em) return; if (em._t == null) em._t = em.textContent;
     var on = TOU && innerWidth <= 760 && !!NB._h && NB.classList.contains('on'), t = on ? 'Glissez de côté pour voyager dans le temps' : em._t;
+    if (HB === '8') {                                      // le petit socle n'a qu'un rang au téléphone : l'invitation y prend un instant la place de l'époque
+      if (on !== !!K._inv) { K._inv = on; if (!K._i2) { K._i2 = el('p', 'hbinv'); K.appendChild(K._i2); } K._i2.textContent = 'Glissez de côté pour voyager dans le temps'; K.classList.toggle('inv', on); }
+      return;
+    }
     if (em.textContent !== t) { em.textContent = t; em.classList.toggle('inv', on); }
   }
   /* au téléphone : la hauteur du plus haut cartel, prise une fois par largeur sur une copie cachée où passent tous les textes */
@@ -516,7 +525,7 @@
     var cj = /[\u2e80-\u9fff\uf900-\ufaff]/.test(t); BG.classList.toggle('cj', cj); GV.classList.toggle('cj', cj); BG.style.clipPath = BG.style.webkitClipPath = 'none';
     BG.style.fontSize = '100px'; BG.style.marginTop = BG.style.marginBottom = '0px';
     /* au téléphone, le titre s'arrête un peu avant les bords de la vitre */
-    var tel = innerWidth <= 760, w = BG.firstChild.getBoundingClientRect().width || 1, F = Math.max(30, Math.min(100 * (av - (tel ? 12 : 0)) / w, innerHeight * .124, 200));
+    var tel = innerWidth <= 760, w = BG.firstChild.getBoundingClientRect().width || 1, bas2 = !tel && innerHeight <= 800, F = Math.max(tel ? 24 : 30, Math.min(100 * (av - (tel ? 12 : 0)) / w, innerHeight * (tel ? .052 : .062), tel ? 40 : 84));   // 24 décembre : « la glace du bas et le fil des âges prennent trop de place » : le titre deux fois plus petit
     BG.style.fontSize = F.toFixed(1) + 'px';
     var c = geant.c || (geant.c = document.createElement('canvas').getContext('2d')); c.font = '400 ' + F.toFixed(1) + 'px ' + (cj ? CJK : CAS);
     var mt = c.measureText(t), cap = c.measureText('E').actualBoundingBoxAscent || F * .68, haut = Math.max(cap, mt.actualBoundingBoxAscent || 0),
@@ -526,8 +535,11 @@
     if (cj) { var A = mt.actualBoundingBoxAscent || F * .84, D = mt.actualBoundingBoxDescent || F * .08; haut = A; dip = Math.round(VQ * (A + D) - D); pied = Math.round(VQ * (A + D)); }
     BG.style.marginTop = (-((yb - haut) - rg.top)).toFixed(1) + 'px'; BG.style.marginBottom = (-((rg.bottom - yb) + dip)).toFixed(1) + 'px';
     /* dans la plaque, les onglets commencent sous les pieds des lettres */
-    var air = tel ? 2 : 3;
-    K.style.paddingTop = (pied + air) + 'px'; K.style.height = (tel ? pied + air + 64 : pied + air + 76) + 'px';
+    /* le petit socle : à l'ordinateur, les époques se rangent à la hauteur des pieds des lettres, cinq de chaque côté du titre ; dessous, un seul rang d'œuvres.
+       Au téléphone, un seul rang : l'époque entre ses deux flèches et le bouton de la vue immersive */
+    var pas = K._e.classList.contains('pas'), hp = tel ? pied + 2 : pas ? pied + 27 : Math.max(pied + 3, 28), hk = tel ? hp + 31 : hp + (bas2 ? 41 : 46);
+    K._e.style.setProperty('--tw', Math.round(BG.firstChild.getBoundingClientRect().width + (innerWidth < 1200 ? 36 : 56)) + 'px');
+    K.style.paddingTop = hp + 'px'; K.style.height = hk + 'px'; BB.style.setProperty('--hk', hk + 'px');
     verre(F);
   }
   /* 9 : le pas du fil, puis sa place à chaque image : l'œuvre où l'on est vient sous la loupe, qui la grossit */
@@ -691,6 +703,7 @@
       E.appendChild(b); EB.push(b);
     });
     E.appendChild(qn);
+    if (HB === '8') [0, 1].forEach(function (g) { var G2 = el('span', 'hbg hbg' + g), m = Math.ceil(EB.length / 2); EB.slice(g * m, (g + 1) * m).forEach(function (b) { G2.appendChild(b); }); E.insertBefore(G2, qn); });   // le petit socle : cinq époques à gauche du titre, cinq à droite
     st.it.forEach(function (it, q) {
       var d = D[it.i] || {}, im = it.n.querySelector('img'), cp = st.cap && st.cap[it.i], tl = cp ? cp[1] : '', b = el('button', 'hbi' + (it.pl ? ' pl' : '')); b.type = 'button'; b._k = it.k;
       b.setAttribute('aria-label', (d.y || '') + (tl ? ' · ' + tl : ''));
@@ -732,10 +745,11 @@
   }
   /* la largeur des vignettes et leur écart, selon le nombre d'œuvres de l'époque et la place ; le corps des onglets, s'ils ne tiennent pas */
   function mesure(n) {
-    var w = K._w, E = K._e, tel = innerWidth <= 760, lg = n <= 3, trop = function () { return E.scrollWidth > E.clientWidth + 1; }, corps = function (v) { E.style.setProperty('--hbf', v + 'px'); }, marge = DH && DHM === '6';
+    var w = K._w, E = K._e, tel = innerWidth <= 760, lg = n <= 3, trop = function () { if (HB === '8' && !tel) { var gg = E.querySelectorAll('.hbg'); return gg[0].scrollWidth > gg[0].clientWidth + 1 || gg[1].scrollWidth > gg[1].clientWidth + 1; } return E.scrollWidth > E.clientWidth + 1; }, corps = function (v) { E.style.setProperty('--hbf', v + 'px'); }, marge = DH && DHM === '6';
     /* d'abord les époques : dix onglets s'ils tiennent en un corps lisible ; sinon l'époque seule, entre deux flèches (et pour 3, le titre monte à leur rang :
        les œuvres gardent toute la largeur). L'essai se fait toujours dans la même mise en place, le titre à sa place large : le choix ne dépend que de la largeur */
     E.classList.remove('sr', 'sr2', 'pas'); K.classList.remove('etr', 'tit'); E.style.removeProperty('--hbn'); corpsTitre(W3, K.clientWidth * .17);
+    if (HB === '8' && !tel) { gk = ''; geant(); }          // la largeur du titre d'abord : elle dit la place des deux groupes
     if (marge) E.style.removeProperty('--hbf');
     else if (tel) { E.style.removeProperty('--hbf'); E.classList.add('pas'); if (W3) K.classList.add('tit'); }
     else {
