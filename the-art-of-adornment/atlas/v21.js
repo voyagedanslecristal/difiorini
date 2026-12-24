@@ -16,7 +16,7 @@
   if (V.tl) { var itl = setInterval(function () { var r = root(); if (!r) return; clearInterval(itl); var st = document.createElement('style'); st.textContent = '#nc .nk{display:none!important}#nc .nn{font-size:54px!important;margin-top:12px!important}' +   /* 24 décembre (Laura-Rachel) : « supprime ATLAS 148 LIEUX » */
       /* 22 décembre, 19 h 41 (Laura-Rachel) : « la typographie du texte à gauche est un peu grande » : un cran de moins sur ordinateur (lieu 46, date 20, texte 18,5) ;
          et « Voir … de près » ne recouvre plus la légende de la Lune : il monte au-dessus de la ligne lieu / Soleil / Lune, sur un fond plein */
-      (window.innerWidth >= 760 ? '#nc .nn{font-size:46px!important;line-height:1.3!important}#mp-ad{font-size:20px!important}#nc .nt{font-size:18.5px!important;line-height:1.45!important}#nc .cot{font-size:15px!important}' + (V.al === '4' ? '#mp-czb{bottom:118px!important;background:rgba(246,243,236,.95)!important}' : '') : '') + (window.innerWidth < 760 ? '#stage{height:' + (window.V21PH || 630) + 'px!important}#nc .nn{font-size:44px!important}#card{margin-top:0!important}#nc .nn{margin-top:0!important}' +
+      (window.innerWidth >= 760 ? '#nc .nn{font-size:46px!important;line-height:1.3!important}#mp-ad{font-size:20px!important}#nc .nt{font-size:18.5px!important;line-height:1.45!important}#nc .cot{font-size:15px!important}' + (V.al === '4' ? '#mp-czb{bottom:118px!important;background:rgba(246,243,236,.95)!important}' : '') : '') + (window.innerWidth < 760 ? '#stage{height:' + (window.V21PH ? window.V21PH + 'px' : 'max(630px,calc(630px + (100vw - 400px)*.64))') + '!important}#nc .nn{font-size:44px!important}#card{margin-top:0!important}#nc .nn{margin-top:0!important}' +
       /* « trop disparate » : sous le globe, deux lignes rangées sur la marge du texte : « Voir de près » et le zoom, puis le Soleil et la Lune */
       '#stage .tools{top:auto!important;bottom:0!important;right:0!important}#mp-czb{top:auto!important;left:0!important;right:auto!important;bottom:1px!important}#stage .hlw{top:auto!important;left:0!important;right:0!important;bottom:54px!important;border-top:1px solid rgba(38,34,30,.16);border-bottom:1px solid rgba(38,34,30,.16);padding:12px 0 12px}'   /* 13 h 02 : « le Voir Paris de près doit être en dessous » */ : '');   /* téléphone, 22 décembre : « plus aéré, c'est fouillis » : de l'air autour du globe */ r.appendChild(st); setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 60); }, 300); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -240,6 +240,17 @@
     window.V21BG = B;                                                         /* globe-ciel.js : étoiles écartées des textes ; bg=3 écrit les heures et la phase dans le ciel */
     var PRES = { fr: 'voir de près', en: 'see it up close', it: 'da vicino', zh: '近看' };
     var SOL = '<svg class="so" viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="#C09A3E" stroke-width=".7"/><circle cx="10" cy="10" r="5" fill="#D2A94B"/></svg>';
+    /* 24 décembre (« corrige le bug ici ») : en fenêtre étroite, le globe et le Soleil descendaient entre les deux filets. Le rayon tient compte de la bande d'infos (lu par le moteur, le ciel et la vue de près),
+       et rien de ce qui est dessiné ne passe sous le premier filet, même globe agrandi */
+    if (B === '1') window.V21R = function (W, H) { return Math.max(90, Math.min(W * .41, H * .385, H * .52 - (TEL() ? 172 : 124))); };
+    function borne(r) {
+      var st = r.getElementById('stage'), hw = st && st.querySelector('.hlw'); if (!hw || !hw.offsetHeight) return; var F = hw.offsetTop;
+      [].forEach.call(st.children, function (e) {
+        if (e.tagName !== 'CANVAS' && e.id !== 'pins') return;
+        var b = Math.max(0, Math.round(e.offsetTop + e.offsetHeight - F)); if (e.__borne === b) return; e.__borne = b;
+        e.style.clipPath = 'inset(-600px -600px ' + b + 'px -600px)';
+      });
+    }
     var CSS = '#stage .hlw{pointer-events:none}.hl.alm{display:flex!important;text-transform:none;letter-spacing:0;color:#4E463E}.hl.alm svg{flex:none;display:block}' +
       '@keyframes v21in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}' +
       '.v21l>*,.v21p>*{animation:v21in .9s cubic-bezier(.2,.7,.2,1) both}.v21l>*:nth-child(2),.v21p>*:nth-child(2){animation-delay:.16s}' +
@@ -265,6 +276,7 @@
         '#atlas:not([data-cz]) #mp-czb{opacity:0!important;visibility:hidden!important;pointer-events:none}#mp-czb{bottom:' + (B === '1' ? 96 : 72) + 'px!important;box-shadow:none;border-color:rgba(168,132,63,.5);background:rgba(246,243,236,.92)!important;font:italic 400 17.5px/1 "EB Garamond","Noto Serif SC",serif;letter-spacing:0;text-transform:none}') + '}' +
       /* 23 décembre (Laura-Rachel) : « dans l'application, Voir Paris de près doit aussi être vers la carte gravée » : sous la carte gravée, elle-même cliquable.
          23 décembre au soir : « pas Voir de près à deux reprises » : un seul lien, sous la carte ; sous le globe, le bouton ne sert plus qu'à « Revenir au globe » */
+      (B === '1' ? '@media (min-width:760px) and (max-width:860px){#stage{height:640px!important}}' : '') +
       '@media (max-width:759px){' + (B === '1' ? '#mp-cz{clip-path:inset(-600px -600px 129px -600px)}#nc .v21v{margin:10px auto 6px!important}#atlas:not([data-cz]) #mp-czb{opacity:0!important;visibility:hidden!important;pointer-events:none}' : '.v21v{display:none!important}') + '#stage .tools{top:auto!important;bottom:0!important;right:-10px!important;flex-direction:row}#atlas #stage .tools #zo{order:-1}#stage .tools button{width:44px;height:44px}' +
         '#mp-czb{left:0!important;bottom:0!important;height:44px!important;padding:0!important;border:0;background:none!important;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;font:italic 400 19px/1 "EB Garamond","Noto Serif SC",serif;letter-spacing:0;text-transform:none}#mp-czb .i{color:#A8843F}#mp-czb .t{border-bottom:1px solid rgba(168,132,63,.6);padding-bottom:3px}' +
         (B === '1' ? '#stage .hlw{border:0!important;padding:0!important;bottom:48px!important}.hl.alm{border-bottom:1px solid rgba(168,132,63,.45);height:80px}.v21l{font-size:15.5px;gap:13px 10px;justify-content:space-between;width:100%}.v21l .co{font-size:10.5px;letter-spacing:.12em}.v21l .co i{width:12px;margin:0 6px 2px}.v21l .he>i{margin:0 1px 0 0}.v21l>span{gap:7px}.v21l .mo{display:none}.v21l svg{width:17px;height:17px}' : '') +
@@ -323,6 +335,7 @@
         if (Math.abs(ec) > .6) tg.style.setProperty('--v21-voy', ((parseFloat(tg.style.getPropertyValue('--v21-voy')) || 88) + ec).toFixed(1) + 'px');
         var tw = tg.clientWidth + 'px'; if (tg.style.getPropertyValue('--v21-w') !== tw) tg.style.setProperty('--v21-w', tw);
       }
+      if (B === '1') borne(r);
       if (!z) return;
       if (B === '3') { var tl = r.querySelector('#stage .tools'), w = z.offsetWidth + 'px'; if (tl && at && !at.dataset.cz && tl.style.getPropertyValue('--bw') !== w) tl.style.setProperty('--bw', w); return; }
       var v = r.querySelector('.v21v'), ai = r.getElementById('mp-ai'), co = r.querySelector('#nc .nco'), hote = B === '1' ? ai : co; if (!hote) return;

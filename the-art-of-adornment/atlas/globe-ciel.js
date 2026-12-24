@@ -44,7 +44,7 @@ function vn(x,y){var i=Math.floor(x),j=Math.floor(y),u=x-i,v=y-j;u=u*u*(3-2*u);v
 function fbm(x,y){return .5*vn(x,y)+.3*vn(x*2.1+5.2,y*2.1+1.3)+.2*vn(x*4.3+9.1,y*4.3+3.7)}
 
 /* ——— géométrie du globe (lue dans le moteur, sans le toucher) ——— */
-function geom(){var s=window.__state?window.__state():{lon0:12,lat0:24,zoom:1},W=stage.clientWidth,H=stage.clientHeight,R0=Math.min(W*.41,H*.385);
+function geom(){var s=window.__state?window.__state():{lon0:12,lat0:24,zoom:1},W=stage.clientWidth,H=stage.clientHeight,R0=window.V21R?window.V21R(W,H):Math.min(W*.41,H*.385);
  return {W:W,H:H,lon0:s.lon0,l0:s.lon0*D2R,c0:Math.cos(s.lat0*D2R),s0:Math.sin(s.lat0*D2R),R0:R0,R:R0*s.zoom,cx:W*(W<600?.5:.54),cy:H*.48,sm:W<600,mx:window.V21SKY?window.V21SKY[0]:W<600?22:70,my:window.V21SKY?window.V21SKY[1]:W<600?36:64,ex:window.V21SKY?window.V21SKY[0]:0,ey:window.V21SKY?window.V21SKY[1]:0,key:[s.lon0.toFixed(2),s.lat0.toFixed(2),s.zoom.toFixed(3),W,H].join('|')}}
 function pj(g,lat,lon){var d=lon*D2R-g.l0,cp=Math.cos(lat*D2R),sp=Math.sin(lat*D2R),cd=Math.cos(d);return [cp*Math.sin(d),g.c0*sp-g.s0*cp*cd,g.s0*sp+g.c0*cp*cd]}
 
