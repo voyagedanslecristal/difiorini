@@ -241,8 +241,8 @@
   (function () {
     var nv = document.querySelector('nav.tb'), bo = nv && nv.querySelector('.tt'), so = bo && bo.querySelector('.tt-s'); if (!so) return;
     var a = document.createElement('span'); a.className = 'tt-a'; a.setAttribute('aria-hidden', 'true'); bo.appendChild(a);
-    function deux(t, k) { var w = t.split(' '), best = 1, d = 1e9, i; if (k && w.length > k) { best = k; d = -1; } for (i = 1; i < w.length; i++) { var x = Math.abs(w.slice(0, i).join(' ').length - w.slice(i).join(' ').length); if (x < d) { d = x; best = i; } } return w.length < 2 ? esc(t) : esc(w.slice(0, best).join(' ')) + '<br>' + esc(w.slice(best).join(' ')); }
-    function ecrire() { var t = so.textContent.trim(), m = t.match(/^(.+?)\s(et|and|e|und|y)\s(.+)$/); document.documentElement.classList.toggle('up-lg', !!m); if (!m) { a.innerHTML = ''; return; } a.innerHTML = '<span class="a1">' + deux(m[1], 2) + '</span><i>&amp;</i><span class="a2">' + deux(m[3]) + '</span>'; }
+    function deux(t, k) { var w = t.split(' '), best = 1, d = 1e9, i; if (k && w.length > k) { best = k; d = -1; } for (i = 1; i < w.length; i++) { var x = Math.abs(w.slice(0, i).join(' ').length - w.slice(i).join(' ').length); if (x < d) { d = x; best = i; } } return w.length < 2 ? esc(t) : esc(w.slice(0, best).join(' ')) + ' <br>' + esc(w.slice(best).join(' ')); }
+    function ecrire() { var t = so.textContent.trim(), m = t.match(/^(.+?)\s(et|and|e|und|y)\s(.+)$/); document.documentElement.classList.toggle('up-lg', !!m); if (!m) { a.innerHTML = ''; return; } a.style.setProperty('--tta-n', t.length); a.innerHTML = '<span class="a1">' + deux(m[1], 2) + '</span><i>&amp;</i><span class="a2">' + deux(m[3]) + '</span>'; }
     new MutationObserver(ecrire).observe(so, { childList: true, characterData: true, subtree: true }); ecrire();
   })();
   var t = 0;
@@ -260,5 +260,19 @@
   function tout() { t = 0; savoirs(); if (q1('.pv-ar', host)) return; selection(); vitrine(); bandeau(); separe(); rubriques(); }
   new MutationObserver(function () { if (!t) t = requestAnimationFrame(tout); }).observe(host, { childList: true, subtree: true });
   tout(); matchMedia('(max-width:900px)').addEventListener('change', savoirs);
+  /* 24 décembre 2026 : l'Encyclopédie et le Lexique, en italique, posés exactement sur la ligne de base des rubriques. Chaque navigateur arrondit la hauteur des lettres à sa façon : on mesure, puis on décale. */
+  (function () {
+    var nav = q1('nav.tb'), fait = '', tm = 0; if (!nav) return;
+    function base(a) { var s = el('span'), y; s.style.cssText = 'display:inline-block;width:0;height:0'; a.appendChild(s); y = s.getBoundingClientRect().bottom; s.remove(); return y; }
+    function caler() {
+      var x = q1('.tb-x', nav), a = x && q1('a', x), r = q1('.hd-2 a', nav), k = innerWidth + L();
+      if (!a || !r || !nav.classList.contains('ov') || !a.offsetWidth || k === fait) return;
+      x.style.translate = 'none'; var d = base(r) - base(a); x.style.translate = Math.abs(d) < 4 ? '0 ' + d.toFixed(2) + 'px' : ''; fait = k;
+    }
+    function plus() { clearTimeout(tm); tm = setTimeout(caler, 400); }
+    new MutationObserver(plus).observe(nav, { attributes: true, attributeFilter: ['class'] }); addEventListener('resize', plus);
+    new MutationObserver(plus).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fait = ''; plus(); }); plus();
+  })();
   (function () { var h2 = q1('nav.tb .hd-2'); if (h2) new MutationObserver(function () { if (matchMedia('(max-width:900px)').matches && !q1('a.tb-xb', h2)) savoirs(); }).observe(h2, { childList: true }); })();
 })();
