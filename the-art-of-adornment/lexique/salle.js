@@ -345,7 +345,7 @@
       ix.querySelectorAll('a').forEach(a => a.dataset.s === m.s ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
       const V = voisins(m), rang = `Notice ${m.i + 1} sur ${mots.length}`;
       dire(m); $('.et-pg').innerHTML = `${rang}<span>${V.map(lien).join('')}</span>`;
-      pb.querySelector('p').textContent = rang; pb.querySelectorAll('a').forEach((a, i) => { a.href = '#mot-' + V[i].s; a.dataset.s = V[i].s; a.setAttribute('aria-label', `Notice ${i ? 'suivante' : 'précédente'}, ${V[i].n}`); });
+      pb.querySelector('p').innerHTML = rang.replace('Notice', '<span>Notice</span>'); pb.querySelectorAll('a:not(.rv-p)').forEach((a, i) => { a.href = '#mot-' + V[i].s; a.dataset.s = V[i].s; a.setAttribute('aria-label', `Notice ${i ? 'suivante' : 'précédente'}, ${V[i].n}`); });
       if (petit.matches && !quiet && !keepFocus) {   /* téléphone : l’index se referme sur la notice, qui se lit depuis son début */
         const lo = H.classList.contains('et-lo'); feuille(false); const y = Math.round(hd.getBoundingClientRect().bottom + scrollY); if (lo || scrollY > y) scrollTo({ top: y, behavior: 'instant' });
       }
@@ -402,7 +402,7 @@
       H.classList.toggle('et-lo', oui); $('.sl-app').inert = oui; const b = pb.querySelector('button'); b.textContent = oui ? 'Fermer' : 'Index'; b.setAttribute('aria-expanded', oui);
       if (!oui && hd.classList.contains('et-fi')) efface();
     }
-    pb.addEventListener('click', e => { const a = e.target.closest('a'); if (a) { e.preventDefault(); open(by[a.dataset.s]); } else if (e.target.closest('button')) feuille(!H.classList.contains('et-lo')); });
+    pb.addEventListener('click', e => { const a = e.target.closest('a'); if (a && a.matches('.rv-p')) return; if (a) { e.preventDefault(); open(by[a.dataset.s]); } else if (e.target.closest('button')) feuille(!H.classList.contains('et-lo')); });
     petit.addEventListener('change', () => feuille(false));
     /* au survol d’un mot, son objet et sa définition se montrent, le temps du survol ; à la souris seulement, un doigt ouvre le mot */
     let vu = null, tm;
