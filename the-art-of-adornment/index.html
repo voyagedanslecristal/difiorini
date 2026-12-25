@@ -115,6 +115,8 @@ window.TAOA_BASE = document.querySelector('base').getAttribute('href').replace(/
 <link rel="stylesheet" href="entretiens.css?v=3270">
 <!-- menu-mobile.css / menu-mobile.js : le menu du téléphone, « la feuille qui glisse » (choisi le 24 décembre 2026) ; ?mt=0 rend l'ancienne liste -->
 <link rel="stylesheet" href="menu-mobile.css?v=3600">
+<!-- la promenade entre les rubriques, propositions du 25 décembre : rien sans ?gu= ou ?te= -->
+<link rel="stylesheet" href="guide.css?v=3800">
 </head>
 <body>
 <nav class="glass-nav tb" aria-label="The Art of Adornment">
@@ -158,7 +160,7 @@ window.TAOA_BASE = document.querySelector('base').getAttribute('href').replace(/
     function active() {
       var cur = '', art = host.querySelector('.pv-ar');
       if (art) { var k = art.querySelector('.pv-cap.pv-r'), t = k ? k.textContent : ''; [].forEach.call(bar.children, function (a) { if (a.dataset.sec && a.textContent === t) cur = a.dataset.sec; }); }
-      else { cur = 'front'; var lim = nav.getBoundingClientRect().height + 110; [].forEach.call(host.querySelectorAll('[id^="pv-s-"]'), function (x) { if (x.getBoundingClientRect().top < lim) cur = x.id.slice(5); }); }
+      else { cur = 'front'; var lim = window.TAOA_SEUIL ? window.TAOA_SEUIL() : nav.getBoundingClientRect().height + 110; [].forEach.call(host.querySelectorAll('[id^="pv-s-"]'), function (x) { if (x.getBoundingClientRect().top < lim) cur = x.id.slice(5); }); }
       [].forEach.call(bar.children, function (a) { var on = (a.dataset.sec || (a.dataset.front ? 'front' : '-')) === cur; if (on !== a.classList.contains('on')) { a.classList.toggle('on', on); if (on && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = a.offsetLeft - Math.max(16, (parseFloat(getComputedStyle(bar).paddingLeft) || 0) + 14); } });
     }
     function align() {
@@ -239,6 +241,7 @@ window.TAOA_BASE = document.querySelector('base').getAttribute('href').replace(/
 <script src="lecture.js?v=2970"></script>
 <script src="rubrique-page.js?v=2960"></script>
 <script src="menu-mobile.js?v=3600"></script>
+<script src="guide.js?v=3800"></script>
 <!-- fraicheur.js : un onglet resté ouvert se met à jour quand on y revient -->
 <script src="fraicheur.js?v=2930"></script>
 </body>
