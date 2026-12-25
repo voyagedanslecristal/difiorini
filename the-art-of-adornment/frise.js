@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var B = window.TAOA; if (!B || !B.host || !window.MutationObserver || !window.postMessage) return;
-  var host = B.host, DIR = (window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment') + '/', Q = '?v=1377';
+  var host = B.host, DIR = (window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment') + '/', Q = '?v=1378';
   var SK = { en: 'Skip The Thread of Ages', fr: 'Passer Le Fil des âges', it: 'Salta Il filo dei secoli', zh: '跳过岁月之线' };
   var UI = { en: ['The Thread of Ages'], fr: ['Le Fil des âges'], it: ['Il filo dei secoli'], zh: ['岁月之线'] };
   var box, sp, fr, sl, sk, lang = '', H = 0, S = 0, Z = true, ready = false, raf = 0, lastY = -1;
@@ -141,7 +141,11 @@
         /* la vue immersive (24 décembre) : le cadre passe devant toute la page. Le reste s'efface, pour qu'on n'en voie rien autour, ni sous les barres du navigateur */
         'html.tf-im{background:#E9DFCB!important}html.tf-im body{visibility:hidden!important}html.tf-im .tf-sp.tf-plein{visibility:visible!important}html.tf-im .tf.tf-porte{transform:none!important;filter:none!important;transition:none!important;opacity:1!important;z-index:2147483000!important}' +
         '.tf-sp.tf-plein{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;overflow:hidden!important;background:#E9DFCB!important;z-index:2147483000;touch-action:none;overscroll-behavior:none}' +
-        '.tf-sp.tf-plein>.tf-fr{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;margin:0!important}';
+        '.tf-sp.tf-plein>.tf-fr{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;margin:0!important;mix-blend-mode:normal!important}' +
+        /* 25 décembre, Laura-Rachel : « j'ai un écran noir ». air.css multiplie le cadre avec ce qu'il a derrière lui. En vrai plein écran, c'est le noir du navigateur, et une image
+           multipliée par du noir est noire : le cadre s'y pose donc tel quel (dans la page, le bloc de la frise fait groupe à part et la multiplication n'y change rien).
+           Deux règles, et non une liste : un navigateur qui ne connaît pas l'un des deux noms jetterait toute la liste */
+        'html.nv-une #host .tf iframe.tf-fr:fullscreen{mix-blend-mode:normal!important}html.nv-une #host .tf iframe.tf-fr:-webkit-full-screen{mix-blend-mode:normal!important}.tf-fr::backdrop{background:#E9DFCB}';
       document.head.appendChild(s);
     }
     box = el('div', 'tf'); var hd = el('div', 'pv-sec pv-cap'); sl = el('span', 'pv-sl'); hd.appendChild(sl); box.appendChild(hd); if (HB) hd.style.display = 'none';

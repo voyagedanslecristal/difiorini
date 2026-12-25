@@ -18,6 +18,8 @@
     /* au téléphone : dans la plaque, au bout du premier rang ; la zone qui répond au doigt est plus haute que le bouton */
     '.hbk .hbm button.zim{position:absolute;right:10px;top:2px;height:22px;padding:1px 12px 0;font-size:8.5px;letter-spacing:.14em}.hbm .zim::after{content:"";position:absolute;left:-8px;right:-10px;top:-11px;bottom:-5px}' +
     /* la vue ouverte : le bandeau s'en va, la scène prend tout */
+    /* sous la scène, la couleur du papier : le cadre est transparent, et ce que le navigateur met derrière un plein écran est noir */
+    'html.imm{background:#E9DFCB!important}' +
     'html.imm .dhb,html.imm .dht{display:none!important}' +
     '.zso{position:fixed;z-index:1200;right:14px;top:14px;display:none;align-items:center;gap:10px;border:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent;font:500 10.5px/1 Outfit,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#2A241E;padding:13px 17px 12px;border-radius:24px;' +
     'background:rgba(250,247,240,.6);-webkit-backdrop-filter:blur(9px) saturate(1.15);backdrop-filter:blur(9px) saturate(1.15);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -2px 0 rgba(200,216,206,.55),0 8px 18px -12px rgba(60,44,22,.6);transition:opacity .6s,background .3s}' +
