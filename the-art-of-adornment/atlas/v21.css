@@ -438,3 +438,20 @@ html.v21-lb2 .v21-lb b{order:1;font:italic 400 24px/1 'EB Garamond','Noto Serif 
 html.v21-lb2 .v21-lb em{order:2;color:#8A682C;font-size:9.5px;letter-spacing:.18em}
 @media (max-width:759px){html.v21-lb2 .v21-lb{top:112px}}
 @media (min-width:760px){html.v21-lb2 .v21-lb{top:132px!important}html.v21-lb2 #host .tg > .mp-era.v19 .yr{margin-top:80px!important}html.v21-lb2 #host .tg > .mp-era.v19 .ew{height:168px}}
+
+/* ═══ 25 décembre (Laura-Rachel) : « les grosses années qui flottent et tombent comme un cheveu sur la soupe j'aime pas ». Chaque époque porte ses dates, en petit italique doré :
+   sous son nom sur ordinateur, à la suite du nom ouvert au téléphone. Les années isolées disparaissent, la frise se resserre et le globe remonte. ═══ */
+html.v21-lb1.v21-fy1 #host .tg > .mp-era.v19 .ew .yr{display:none!important}
+@media (min-width:760px){
+html.v21-lb1.v21-fy1 #host .tg > .mp-era.v19 .ew{height:132px}
+html.v21-lb1.v21-fy1 #host .tg > .mp-era.v19 .en .nm{top:-15px}
+html.v21-lb1.v21-fy1 #host .tg > .mp-era.v19 .en .v21-rg{display:block;opacity:1!important;top:6px;font:italic 400 14px/1 'EB Garamond','Noto Serif SC',serif;letter-spacing:.01em;text-transform:none;text-align:center;white-space:nowrap;color:#8A682C}
+html.v21-lb1.v21-fy1[lang^=zh] #host .tg > .mp-era.v19 .en .v21-rg{font-size:11.5px}
+}
+@media (max-width:759px){
+html.v21-lb1.v21-fy1 #host .tg > .mp-era.v19 .ew{height:122px}
+html.v21-lb1.v21-fy1 #host .tg > .mp-era.v19 .en .nm{left:50%;right:auto;width:max-content;translate:-50% 0;overflow:visible;white-space:nowrap}
+html.v21-lb1.v21-fy1 #host .tg > .mp-era.v19 .en:nth-of-type(-n+2) .nm{left:0;translate:none}
+html.v21-lb1.v21-fy1 #host .tg > .mp-era.v19 .en:nth-last-of-type(-n+2) .nm{left:auto;right:0;translate:none}
+html.v21-lb1.v21-fy1 #host .tg > .mp-era.v19 .en .nm::after{content:', ' attr(data-r);font-size:15px;color:#8A682C}
+}

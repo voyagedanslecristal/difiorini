@@ -111,7 +111,7 @@
     if (!era.querySelector('.v21-tks')) {
       var R = rl.getBoundingClientRect(), W = R.width || 1, seg = [].map.call(ers, function (e) { var r = e.getBoundingClientRect(); return [(r.left - R.left) / W * 100, r.width / W * 100]; });
       var box = [].map.call(ens, function (b) { var s = document.createElement('span'); s.className = 'v21-tks'; b.appendChild(s); return s; });
-      [].forEach.call(ens, function (b) { var bn = b.querySelector('.bn'); if (bn && !b.querySelector('.v21-rg')) { var e = document.createElement('span'); e.className = 'v21-rg'; e.textContent = bn.textContent; b.appendChild(e); } });
+      [].forEach.call(ens, function (b) { var bn = b.querySelector('.bn'); if (bn && !b.querySelector('.v21-rg')) { var e = document.createElement('span'); e.className = 'v21-rg'; e.textContent = bn.textContent; b.appendChild(e); var nm = b.querySelector('.nm'); if (nm) nm.dataset.r = bn.textContent; } });
       [].forEach.call(tks, function (t) {
         var L = parseFloat(t.style.left), k = seg.length - 1; for (var j = 0; j < seg.length; j++) if (L <= seg[j][0] + seg[j][1] + .001) { k = j; break; }
         var u = document.createElement('u'); u.className = 'v21-t'; u.dataset.i = t.dataset.i; u.dataset.l = Math.max(0, Math.min(100, (L - seg[k][0]) / seg[k][1] * 100)).toFixed(2); u.style.left = 'clamp(' + (k ? '0px' : '9px') + ',' + u.dataset.l + '%,' + (k < seg.length - 1 ? '100%' : 'calc(100% - 9px)') + ')'; box[k].appendChild(u);   /* au bout de la frise, l'étoile reste entière */
