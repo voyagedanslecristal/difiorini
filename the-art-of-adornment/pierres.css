@@ -167,32 +167,21 @@ html.lp .lp-gs,html.lp .lp-ec img,html.lp .lp-ec .lp-v{display:none}
   html.lp-s .up-rg.lp-rg .lp-et{order:6;display:none}
 }
 
-/* ordinateur, 25 décembre : les treize pierres se voient sur l'échelle (?ec=1 posées sur la règle, 2 la loupe, 3 du brut au poli) */
+/* ordinateur, 25 décembre : les treize pierres sont posées sur la règle (choix de Laura-Rachel) */
 @media (min-width:761px){
-  html.lp-s:not(.ec-0) .up-rg.lp-rg .lp-ec{--y:78px;border-top:0;margin-top:26px;background:repeating-linear-gradient(90deg,rgba(38,34,30,.34) 0 .5px,transparent .5px calc(100%/130)) 0 var(--y)/100% 5px no-repeat,linear-gradient(rgba(38,34,30,.5),rgba(38,34,30,.5)) 0 var(--y)/100% .5px no-repeat}
-  html.lp-s:not(.ec-0) .up-rg.lp-rg .lp-ec li{container-type:inline-size}
-  html.lp-s:not(.ec-0) .up-rg.lp-rg .lp-ec li::before{top:var(--y);height:10px}
-  html.lp-s:not(.ec-0) .up-rg.lp-rg .lp-ec li:has(a.on)::before{top:var(--y);height:15px;border-left:1.5px solid #A12C1C}
-  html.lp-s:not(.ec-0) .up-rg.lp-rg .lp-ec a{position:relative;padding:calc(var(--y) + 18px) 0 0}
-  html.lp-s:not(.ec-0) .up-rg.lp-rg .lp-ec .lp-v{position:absolute;left:0;right:0;top:0;height:var(--y);display:block;pointer-events:none}
-  html.lp-s:not(.ec-0) .up-rg.lp-rg .lp-ec .lp-v img{display:block;position:absolute;left:50%;bottom:0;width:min(58px,74cqw);height:auto;translate:-50% 0;transform-origin:50% 100%;filter:drop-shadow(0 3px 3px rgba(38,34,30,.2));transition:scale .45s cubic-bezier(.2,.7,.2,1)}
-  html.lp-s:not(.ec-0) .up-rg.lp-rg .lp-ec a:hover .lp-v img{scale:1.14}
-  html.lp-s:not(.ec-0) .up-rg.lp-rg .lp-ec a.on .lp-v img{scale:1.42}
-  /* 2 · la loupe */
-  html.lp-s.ec-2 .up-rg.lp-rg .lp-ec{--y:104px;margin-top:14px}
-  html.lp-s.ec-2 .up-rg.lp-rg .lp-ec .lp-v img{width:calc(100cqw*var(--k,.52));scale:1!important;transition:width .28s cubic-bezier(.2,.7,.2,1)}
-  /* 3 · du brut au poli : le cristal au-dessus de la règle, la pierre taillée au-dessous */
-  html.lp-s.ec-3 .up-rg.lp-rg .lp-ec{--y:70px}
-  html.lp-s.ec-3 .up-rg.lp-rg .lp-ec a{padding-top:calc(var(--y) + 92px)}
-  html.lp-s.ec-3 .up-rg.lp-rg .lp-ec .lp-v{height:calc(var(--y) + 78px)}
-  html.lp-s.ec-3 .up-rg.lp-rg .lp-ec .lp-v img{width:min(54px,70cqw)}
-  html.lp-s.ec-3 .up-rg.lp-rg .lp-ec .lp-v img:first-child{bottom:78px}
-  html.lp-s.ec-3 .up-rg.lp-rg .lp-ec a:hover .lp-v img{scale:1.08}
-  html.lp-s.ec-3 .up-rg.lp-rg .lp-ec a.on .lp-v img{scale:1.25}
+  html.lp-s .up-rg.lp-rg .lp-ec{--y:78px;border-top:0;margin-top:26px;background:repeating-linear-gradient(90deg,rgba(38,34,30,.34) 0 .5px,transparent .5px calc(100%/130)) 0 var(--y)/100% 5px no-repeat,linear-gradient(rgba(38,34,30,.5),rgba(38,34,30,.5)) 0 var(--y)/100% .5px no-repeat}
+  html.lp-s .up-rg.lp-rg .lp-ec li{container-type:inline-size}
+  html.lp-s .up-rg.lp-rg .lp-ec li::before{top:var(--y);height:10px}
+  html.lp-s .up-rg.lp-rg .lp-ec li:has(a.on)::before{top:var(--y);height:15px;border-left:1.5px solid #A12C1C}
+  html.lp-s .up-rg.lp-rg .lp-ec a{position:relative;padding:calc(var(--y) + 18px) 0 0}
+  html.lp-s .up-rg.lp-rg .lp-ec .lp-v{position:absolute;left:0;right:0;top:0;height:var(--y);display:block;pointer-events:none}
+  html.lp-s .up-rg.lp-rg .lp-ec .lp-v img{display:block;position:absolute;left:50%;bottom:0;width:min(58px,74cqw);height:auto;translate:-50% 0;transform-origin:50% 100%;filter:drop-shadow(0 3px 3px rgba(38,34,30,.2));transition:scale .45s cubic-bezier(.2,.7,.2,1)}
+  html.lp-s .up-rg.lp-rg .lp-ec a:hover .lp-v img{scale:1.14}
+  html.lp-s .up-rg.lp-rg .lp-ec a.on .lp-v img{scale:1.42}
 }
 /* fenêtre étroite ou tablette : les noms se toucheraient ; seul celui de la pierre choisie ou survolée s'écrit */
 @media (min-width:761px) and (max-width:1120px){
-  html.lp-s:not(.ec-0) .up-rg.lp-rg .lp-ec b{opacity:0;transition:opacity .3s;width:max-content;margin-left:50%;translate:-50% 0}
-  html.lp-s:not(.ec-0) .up-rg.lp-rg .lp-ec a.on b,html.lp-s:not(.ec-0) .up-rg.lp-rg .lp-ec a:hover b{opacity:1}
-  html.lp-s:not(.ec-0) .up-rg.lp-rg .lp-ec:has(a:hover) a.on:not(:hover) b{opacity:0}
+  html.lp-s .up-rg.lp-rg .lp-ec b{opacity:0;transition:opacity .3s;width:max-content;margin-left:50%;translate:-50% 0}
+  html.lp-s .up-rg.lp-rg .lp-ec a.on b,html.lp-s .up-rg.lp-rg .lp-ec a:hover b{opacity:1}
+  html.lp-s .up-rg.lp-rg .lp-ec:has(a:hover) a.on:not(:hover) b{opacity:0}
 }
