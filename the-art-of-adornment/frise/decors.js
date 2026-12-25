@@ -104,12 +104,13 @@
        uW : où elle commence, où elle finit (instants), de quel côté (1 à droite, -1 à gauche), l'écart de la rive à l'axe (largeurs de scène) ;
        uX : l'autre rive (0 : elle va jusqu'à l'horizon), 1 pour un bassin de pierre aux bords droits, l'ampleur des méandres, la hauteur du talus ; uY : sa couleur profonde, et la phase de ses méandres.
        uI : les caps où se tiennent les pièces plantées de ce côté : bord intérieur, instant, arrondi, demi-profondeur (signe : le côté) ; uN : ceux du chemin, où passe une œuvre : elle ne flotte jamais sur l'eau */
+    'float un(float a,float b,float k){float j=max(k-abs(a-b),0.);return max(a,b)+j*j/(4.*k);}' +                // deux terres qui se rejoignent en courbe : une rive a des anses, jamais un coin
     'float terre(vec2 p,vec4 W,vec4 X,float F){float s=max((p.y-uC.y)/uC.z,.0015),x=(p.x-uC.x)/(s*uR.x)*W.z,z=uZ+1.05/s,o=1.-X.y;' +
     ' float n=.5*sin(z*1.31+x*.7+F)+.32*sin(z*2.27-x*1.3+2.3*F),m=(.6*sin(z*4.1+x*2.1+F)+.4*sin(z*7.3-x*3.+1.7*F))*smoothstep(.05,.2,s),v=X.z<0.?smoothstep(.02,.3,s):1.;' +      // des courbes franches, comme aux ciseaux : jamais un bord effrangé
     ' float l=W.w+o*v*(abs(X.z)*(sin(z*.62+F)+.5*sin(z*1.37+2.*F))+n*.05+m*.016)-x;' +
-    ' for(int i=0;i<3;i++){vec4 f=uN[i];if(f.w*W.z*o>0.)l=max(l,(1.-length(vec2(max(0.,(x-f.x)/f.z),(z-f.y)/f.w)))*f.z*.8+o*(n*.06+m*.016));}' +
-    ' float q=max(W.x-z,z-W.y),r=q*mix(.2,1.,X.y)+3.*max(0.,q-.55)+o*n*(X.z<0.?.07:.3),k=.45*o*step(0.,X.z)+1e-4,j=max(k-abs(l-r),0.);l=max(l,r)+j*j/(4.*k);if(X.x>0.)l=max(l,x-X.x+o*(n*.2+m*.05));' +      // une rive naturelle s'arrondit en anse là où l'eau commence et finit : jamais un coin
-    ' for(int i=0;i<4;i++){vec4 f=uI[i];if(f.w*W.z>0.)l=max(l,(1.-length(vec2(max(0.,(f.x-x)/f.z),(z-f.y)/f.w)))*f.z*.8+o*(n*.2+m*.07));}' +
+    ' for(int i=0;i<3;i++){vec4 f=uN[i];if(f.w*W.z*o>0.)l=un(l,(1.-length(vec2(max(0.,(x-f.x)/f.z),(z-f.y)/f.w)))*f.z*.8+n*.06+m*.016,.24);}' +
+    ' float q=max(W.x-z,z-W.y),r=q*mix(.2,1.,X.y)+3.*max(0.,q-.55)+o*n*(X.z<0.?.07:.3),k=.45*o*step(0.,X.z)+1e-4;l=un(l,r,k);if(X.x>0.)l=max(l,x-X.x+o*(n*.2+m*.05));' +      // une rive naturelle s'arrondit en anse là où l'eau commence et finit : jamais un coin
+    ' for(int i=0;i<4;i++){vec4 f=uI[i];if(f.w*W.z>0.)l=un(l,(1.-length(vec2(max(0.,(f.x-x)/f.z),(z-f.y)/f.w)))*f.z*.8+o*(n*.2+m*.07),.24*o+1e-4);}' +
     ' return l;}' +
     /* une pièce plantée au bord de l'eau s'y reflète : J, sa place à l'écran (gauche, pied, largeur, hauteur) ; K : son pied dans l'image, retournée ou non, présence, voile d'air */
     'vec4 mire(sampler2D t,vec4 J,vec4 K,vec2 p,float r){float d=p.y-J.y,u=(p.x+r*(.25+d/J.w)-J.x)/J.z,v=K.x-d/J.w;if(K.y>.5)u=1.-u;' +
