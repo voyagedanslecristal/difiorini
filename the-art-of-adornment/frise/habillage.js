@@ -360,14 +360,14 @@
   document.head.appendChild(css);
 
   var S = null, K = null, EB = [], IB = [], TIP = null, W3 = null, T1 = null, ek = -1, pk = -1, cur = -2, lastW = 0, lastH = 0, sh = -1, tq = 0, ti = 0;
-  var BG = null, GV = null, PB = null, DY = null, FY = null, fq = -1, FL = null, FS = null, FZ = null, FC = null, FI = [], FP = 118, FW = 0, gk = '';
+  var SOC = null, BG = null, GV = null, PB = null, DY = null, FY = null, fq = -1, FL = null, FS = null, FZ = null, FC = null, FI = [], FP = 118, FW = 0, gk = '';
   var BT = null, BB = null, BM = null, BL = null, NB = null, TT = [], PP = [], DHM = '', dk = '', yk = '', enr = 0, tdc = 0, ME = null, NOW = new Date().getFullYear();
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }
   function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   /* les siècles en chiffres romains gardent leur « e » en exposant, même en capitales */
   function ord(t) { return esc(t).replace(/(^|[^A-Za-zÀ-ÿ])([IVX]{2,}|[VX])e(?![A-Za-zÀ-ÿ])/g, '$1$2<sup>e</sup>').replace(/(^|[^A-Za-zÀ-ÿ])Ier(?![A-Za-zÀ-ÿ])/g, '$1I<sup>er</sup>'); }
   function nom(k) { var b = window.__zst().k[k].n.querySelector('b'); return (b ? b.textContent : '').replace(/^(la |le |les |l[’'])\s*/i, ''); }
-  function titre() { var t = TIT[LG]; if (T1) T1.textContent = t; if (W3) W3.textContent = t; TT.forEach(function (e) { e.textContent = t; }); if (HB === '2') grave(t); }
+  function titre() { var t = TIT[LG]; if (T1) T1.textContent = t; if (W3) W3.textContent = t; TT.forEach(function (e) { e.textContent = t; }); if (SOC) SOC.titre(); if (HB === '2') grave(t); }
   /* ——— les essais à l'extérieur (4, 5, 6) ——— */
   function mil(n) { n = String(n); return n.length > 4 ? n.replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f') : n; }     // une année de quatre chiffres s'écrit d'un trait
   function ilya(v) { var n = NOW - v; if (n > 20000) n = Math.round(n / 1000) * 1000; return 'il y a ' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f') + (n > 1 ? ' ans' : ' an'); }   // au-delà de vingt mille ans, à mille ans près
@@ -382,6 +382,9 @@
     TT = [].slice.call(d.querySelectorAll('.dhT')); PP = { 4: BT.querySelector('.dhp'), 5: BL.querySelector('.dhp'), 6: BM.querySelector('.dhp') };
     ME = BM.querySelector('.dhd');
     if (NX) nxBuild();
+    /* 25 décembre : le bandeau redessiné (socle.js, ?so=1 à 3) ; il prend la place du titre, de la plaque et de la ligne du dessous */
+    if (HB === '8' && window.__socle) SOC = window.__socle({ bb: BB, nom: nom, ord: ord, mil: mil, titre: function () { return TIT[LG]; }, va: function (z) { var t = window.__zst(); if (t.go) t.go(z); }, pp: function (e) { PP[8] = e; },
+      per: function (k) { var s = window.__zst().k[k].n.querySelector('small'); return s ? s.textContent : ''; }, mots: function () { return SOM[LG] || SOM.fr; } });
     /* l'invitation de départ, hors de la scène : sous la plaque, jusqu'au premier geste */
     var hi = S.querySelector('.zhi'); NB._h = (hi ? hi.textContent : '').replace(/Un clic sur la frise, et/, 'Un clic sur le paysage, et'); NB.textContent = NB._h; NB._i = hi;
     if (NB._h && !(hi && hi.classList.contains('off'))) NB.classList.add('on');
@@ -389,6 +392,12 @@
     [BT, BB, BM].forEach(function (b) { b.addEventListener('click', function (e) { e.stopPropagation(); }); });
     requestAnimationFrame(function () { [BT, BB, BM].forEach(function (b) { b.classList.add('pret'); }); });
   }
+  var SOM = {
+    fr: { av: 'avant notre ère', ap: 'de notre ère', inv1: 'Cliquez sur le paysage pour voyager', inv2: 'Faites glisser la perle pour voyager dans le temps', inv3: 'Touchez la vitre pour voyager dans le temps', tel: 'Glissez de côté pour voyager' },
+    en: { av: 'BCE', ap: 'CE', inv1: 'Click the landscape to travel', inv2: 'Slide the pearl to travel through time', inv3: 'Touch the glass to travel through time', tel: 'Swipe sideways to travel' },
+    it: { av: 'avanti Cristo', ap: 'dopo Cristo', inv1: 'Un clic sul paesaggio per viaggiare', inv2: 'Fate scorrere la perla per viaggiare nel tempo', inv3: 'Toccate il vetro per viaggiare nel tempo', tel: 'Scorrete di lato per viaggiare' },
+    zh: { av: '公元前', ap: '公元', inv1: '点击风景，开始旅行', inv2: '滑动珍珠，穿越时间', inv3: '轻触玻璃，穿越时间', tel: '左右滑动，穿越时间' }
+  };
   /* la mise en place : 4 au téléphone et sur une fenêtre étroite, quel que soit l'essai ; les bandeaux mesurés, la scène prend le reste */
   /* au téléphone, il n'y a pas de ligne sous la plaque : jusqu'au premier geste, l'invitation prend dans le verre la place du nom de la première œuvre
      (les coquillages de Bizmoune, que le texte d'ouverture nomme déjà dans le paysage) */
@@ -430,7 +439,7 @@
     }
     de.classList.toggle('cy', m === '8' && tel);
     var L = m === '6' ? Math.round(Math.max(236, Math.min(304, innerWidth * .18))) : 0; de.style.setProperty('--dhl', L + 'px');
-    if (m === '8') geant(); if (m === '9') filPose();
+    if (m === '8') { if (SOC) SOC.pose(); else geant(); } if (m === '9') filPose();
     var T = m === '4' || m === '7' || m === '9' ? BT.offsetHeight : m === '6' ? 12 : 0, B = BB.offsetHeight, r = K.getBoundingClientRect(), V2 = VR === '2',
       k = m + '|' + T + '|' + B + '|' + L + '|' + innerWidth + '|' + innerHeight + '|' + Math.round(r.left) + '|' + Math.round(r.top) + '|' + Math.round(r.width) + '|' + Math.round(r.height);
     if (k === dk) return; dk = k;
@@ -729,7 +738,7 @@
     addEventListener('resize', function () { if (enr) return; lastW = 0; if (HB === '2') setTimeout(place, 120); });
     addEventListener('message', function (e) { var d = e.data; if (d && d.frise === 'lang' && TIT[d.l]) { LG = d.l; titre(); lastW = 0; dk = ''; } });
     window.__hbRe = function () { lastW = 0; dk = ''; };                    // immersion.js : le bandeau s'en va ou revient, tout se remesure
-    (function tick() { suit(); requestAnimationFrame(tick); })();
+    (function tick(t) { suit(t); requestAnimationFrame(tick); })(performance.now());
   }
   function tip(b, y, t) {
     if (!TIP) { TIP = el('div', 'hbtip'); S.appendChild(TIP); }
@@ -745,6 +754,7 @@
   }
   /* la largeur des vignettes et leur écart, selon le nombre d'œuvres de l'époque et la place ; le corps des onglets, s'ils ne tiennent pas */
   function mesure(n) {
+    if (SOC) { dehors(); return; }
     var w = K._w, E = K._e, tel = innerWidth <= 760, lg = n <= 3, trop = function () { if (HB === '8' && !tel) { var gg = E.querySelectorAll('.hbg'); return gg[0].scrollWidth > gg[0].clientWidth + 1 || gg[1].scrollWidth > gg[1].clientWidth + 1; } return E.scrollWidth > E.clientWidth + 1; }, corps = function (v) { E.style.setProperty('--hbf', v + 'px'); }, marge = DH && DHM === '6';
     /* d'abord les époques : dix onglets s'ils tiennent en un corps lisible ; sinon l'époque seule, entre deux flèches (et pour 3, le titre monte à leur rang :
        les œuvres gardent toute la largeur). L'essai se fait toujours dans la même mise en place, le titre à sa place large : le choix ne dépend que de la largeur */
@@ -790,14 +800,14 @@
     var hb = 0; [T1, S.querySelector('.zpil')].forEach(function (e) { if (e && e.offsetParent) hb = Math.max(hb, e.getBoundingClientRect().bottom - rs.top); });
     hb = Math.round(hb); if (hb > 0 && window.ZHAUT !== hb) { window.ZHAUT = hb; dispatchEvent(new Event('scroll')); }
   }
-  function suit() {
+  function suit(t) {
     var st = window.__zst(); if (!st.on) return; var z = st.z, ke = 0, c = -1;
     st.k.forEach(function (o) { if (z >= o.z - .3) ke = o.k; });
     st.it.forEach(function (o, q) { if (o.z <= z + .05) c = q; });
     if (st.nr != null && st.nr >= 0) c = st.nr;
     if (ke !== ek) { ek = ke; EB.forEach(function (b, q) { b.classList.toggle('on', q === ke); }); montre(); if (DH) dehorsEp(); }
     if (c !== cur) { cur = c; IB.forEach(function (b, q) { b.classList.toggle('cur', q === c); }); if (DH && innerWidth <= 760) centre(); }
-    if (FS) fil();
+    if (FS) fil(); if (SOC) SOC.suit(st, t);
     if (DH) { dehorsDate(); if (NB._i && NB._h && NB.textContent === NB._h && NB._i.classList.contains('off')) { NB._h = ''; NB.classList.remove('on'); } if (NX) { invTel(); invite(); } }
     if (innerWidth !== lastW || (DH && innerHeight !== lastH)) { lastW = innerWidth; lastH = innerHeight; if (DH) dk = ''; else haut(); var n = 0; IB.forEach(function (b) { if (b._k === sh) n++; }); if (sh >= 0) mesure(n); else if (DH) dehors(); }
   }

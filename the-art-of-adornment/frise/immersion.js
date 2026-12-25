@@ -38,8 +38,8 @@
   /* sa place : la plaque au téléphone, la ligne sous la plaque ailleurs. Au téléphone, le libellé se raccourcit si les deux ne tiennent pas sur le rang */
   function pose() {
     var tel = innerWidth <= 760, M = d.querySelector('.hbk .hbm'), z = window.__zpil; if (!M || !B._l) return;
-    if (tel) { if (B.parentNode !== M) M.appendChild(B); var E = M.querySelector('.hbe'); B.textContent = B._l[0]; if (E && B.offsetWidth && B.offsetLeft < E.offsetLeft + E.offsetWidth + 6) B.textContent = B._l[1]; }
-    else if (z && B.parentNode !== z) { z.appendChild(B); B.textContent = B._l[0]; }
+    if (tel && !window.__socle) { if (B.parentNode !== M) M.appendChild(B); var E = M.querySelector('.hbe'); B.textContent = B._l[0]; if (E && B.offsetWidth && B.offsetLeft < E.offsetLeft + E.offsetWidth + 6) B.textContent = B._l[1]; }
+    else if (z) { if (B.parentNode !== z) z.appendChild(B); var t = B._l[tel ? 1 : 0]; if (B.textContent !== t) B.textContent = t; }
   }
   /* la brume : la couleur de celle du paysage où l'on est */
   function brume() { var c = window.ZPAY && window.ZPAY.br; V.style.background = c ? 'rgb(' + c + ')' : ''; V.classList.add('on'); clearTimeout(tv); tv = setTimeout(leve, 2600); }
