@@ -63,5 +63,6 @@ html.im1 #host .pv-ct>.tf.im-en>.gp-fe{display:none!important}
 .im1 .tf>.im-pr{color:#26221E;text-shadow:none;top:20px}
 .im1 .im-e,.im1 .im-l{text-shadow:0 0 16px rgba(10,8,6,.65)}
 @media (max-width:900px){html.im1 #host .pv-ct>.tf.im-en{padding-top:40px!important}.im1 .tf>.im-pr{top:12px}}
+@media (max-width:900px){html.im1.im1.im1 body #host#host .pv-ct>.tf.im-en{background:#EDE3D1!important;padding-top:40px!important}html.im1 .im-en:not(.tf)>.im-pr{top:-60px!important}}
 html:is(.im2,.im3) .im-pr{top:-60px}
 @media (max-width:900px){html:is(.im2,.im3) .im-pr{top:-34px}}
