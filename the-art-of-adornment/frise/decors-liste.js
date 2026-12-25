@@ -5,6 +5,9 @@
    Metropolitan Museum of Art, domaine public ; la place de la Concorde dans la brume, par Frank Edwin Scott (huile, vers 1920),
    Smithsonian American Art Museum, domaine public (CC0) ;
    le numéro est celui de l'objet au musée. Les pièces sont celles que Laura-Rachel a retenues le 21 décembre.
+   Au bord de l'eau, trois œuvres du Metropolitan Museum of Art, domaine public : les pierres d'un paysage de rivière d'Eduard Peithner von Lichtenfels (382507),
+   la pierre aux lichens d'un dessinateur anglais du début du XIXe siècle (343295), la touffe de papyrus du palais d'Amenhotep III,
+   relevée par William J. Palmer-Jones (557750).
    Règles du 22 décembre : chaque pièce ne passe qu'une fois (aucun doublon, aucun miroir d'une même pièce) ; un bord coupé de feuille
    ne se voit jamais ; les pièces restent sur les côtés, le milieu est libre ; tout appartient à son époque. */
 (function () {
@@ -13,10 +16,10 @@
      k : côté extérieur coupé (jamais à l'écran) ; tr : place du pied (tronc, pilier) dans la largeur, depuis le bord intérieur, quand la pièce surplombe : une fois ce pied sorti de l'écran, elle s'en va ;
      lp : sa largeur au portrait sur un téléphone, en largeurs d'écran ; h : part haute de l'image gardée au-dessus de l'écran (voûte, haut coupé) ; u : place dans l'époque (0 à 1) ; r : retournée */
   /* les pièces qui ont leur ancrage au sol (images s-…, fabriquées par outils/sol.py) : l'ombre de contact et la terre qui tiennent leur pied dans le paysage */
-  var ANCRE = ' 387300a 358706 387300b 359052 358697 359108 387301 358941R 357991 387352G 387352D 387312G 387312D 359274a 359273 ';
+  var ANCRE = ' 359108 359273 ';
   /* où leur pied touche le sol : du bord gauche au bord droit (parts de la largeur de l'image) et à quelle hauteur ; le sol peint y porte leur ombre */
-  var PIED = { bison: [.04, .97, .975], oieA: [.36, .72, .985], oieB: [.16, .75, .985], licorne: [.16, .82, .985], levrier: [.3, .77, .97], vasque: [.24, .78, .985], '387300a': [.02, .98, .985], 358706: [0, .46, .965], '387300b': [.05, .98, .962], 359052: [.03, .97, .975], 358697: [.02, .97, .98], 359108: [.02, .98, .965], 387301: [.76, 1, .972], '358941R': [.43, 1, .985],
-    357991: [.05, .97, .963], '387352G': [.02, .77, .958], '387352D': [.13, .95, .958], '387312G': [.02, .6, .97], '387312D': [.4, 1, .968], '359274a': [.04, .97, .985], 359273: [.02, .94, .985], 'grotteG': [0, .464, .987], 'grotteD': [.02, 1, .987], '12306D': [.02, 1, .95], '12306G': [0, .67, .94], 11131: [.02, 1, .985], 358987: [.03, 1, .982], '12106G': [.06, .97, .965], '12106D': [.04, 1, .98], 'fluteG': [0, .36, .985], 'fluteD': [.5, 1, .985], '395714T': [.03, .98, .985], '395714R': [.02, .98, .975], 'glaceG': [0, .53, .985], 'glaceD': [.47, 1, .985] };
+  var PIED = { bison: [.04, .97, .975], oieA: [.36, .72, .985], oieB: [.16, .75, .985], licorne: [.16, .82, .985], levrier: [.3, .77, .97], vasque: [.24, .78, .985], '387300a': [.01, .99, .961], 358706: [0, .46, .965], '387300b': [.02, .97, .97], 359052: [0, 1, .968], 358697: [0, 1, .964], 359108: [.02, .98, .965], 387301: [.7, 1, .977], '358941R': [.43, 1, .984],
+    357991: [0, .98, .898], '387352G': [.19, .97, .979], '387352D': [.09, .79, .981], '387312G': [0, .59, .973], '387312D': [.41, 1, .974], '359274a': [.15, .97, .972], 359273: [.02, .94, .985], 'grotteG': [0, .464, .987], 'grotteD': [.02, 1, .987], '12306D': [.05, .99, .944], '12306G': [0, .67, .94], 11131: [.02, 1, .985], 358987: [.03, 1, .982], '12106G': [.06, .97, .965], '12106D': [.04, 1, .98], 'fluteG': [0, .36, .985], 'fluteD': [.5, 1, .985], '395714T': [.03, .98, .985], '395714R': [.02, .98, .975], 'glaceG': [0, .53, .985], 'glaceD': [.47, 1, .985] };
   /* un portique entier : la maquette telle que Cicéri l'a découpée, voûte comprise, en deux moitiés qui se recouvrent (la droite passe devant). On passe dessous.
      po : a (son bord gauche, compté depuis l'axe du passage), m (la demi-ouverture de ce côté), r (de combien cette moitié peut se rapprocher sur un écran étroit),
      x (ce qu'elle couvre vers l'extérieur) : tout en hauteurs de l'image ; z : l'instant où elle doit couvrir tout l'écran. Un téléphone prend l'image légère (…-p) */
@@ -25,28 +28,43 @@
   function p(f, c, ua, t, o) { o = o || {}; o.f = 'p-' + f; if (o.s == null && ANCRE.indexOf(' ' + f + ' ') >= 0 && !/[?&]anc=0/.test(location.search)) o.s = 1; if (PIED[f]) o.pi = PIED[f]; o.c = c; o.ua = ua; o.t = t; if (o.e == null) o.e = .115; return o; }
   /* ce qui vole au loin : le même chemin, lent et par le côté, qu'une pièce plantée ; zr : l'instant de son portrait, compté depuis le titre de l'époque, t : sa hauteur alors, y : son altitude au-dessus de l'horizon */
   function air(f, c, zr, t, y, o) { o = o || {}; o.zr = zr; o.y = y; o.e = 0; o.an = o.an == null ? .5 : o.an; o.lp = o.lp || .4; return p(f, c, .3, t, o); }
+  /* ce qui borde le chemin et l'eau, à notre échelle : pierres, plantes de rive. zr : l'instant de son portrait, compté depuis le titre de l'époque ; t : sa hauteur alors ; X : son écart à l'axe, en largeurs de scène */
+  function rive(f, c, zr, t, X, o) { o = o || {}; o.zr = zr; o.X = X; o.an = 0; o.e = o.e == null ? .02 : o.e; o.pr = 1; o.sa = o.sa || .05; o.hz = .5; o.lp = o.lp || .34; return p(f, c, .3, t, o); }
   function plat(l) { return [].concat.apply([], l); }
   window.__DECORS = {
-    0: [{ n: 'La grotte', pl: [porte('grotteG', -1, -.3, 1.05, { a: -.766, m: .44, r: .2, x: .74, z: -.3 }), porte('grotteD', 1, -.3, 1.05, { a: .173, m: .5, r: .1, x: .8, z: -.3 }), p('bison', 1, .3, .17, { an: 0, r: 1, e: .03, zr: 2.6 })] }],
+    0: [{ n: 'La grotte', pl: [porte('grotteG', -1, -.3, 1.05, { a: -.766, m: .44, r: .2, x: .74, z: -.3 }), porte('grotteD', 1, -.3, 1.05, { a: .173, m: .5, r: .1, x: .8, z: -.3 }), p('bison', 1, .3, .17, { an: 0, r: 1, e: .03, zr: 2.6 }), rive('lichens', 1, 1.5, .1, .64)] }],
     1: [{ n: 'Palmiers, olivier et temple', pl: [
       p('387300a', -1, .3, .52, { an: 0, u: 0 }), p(358706, 1, .3, .36, { an: 0, u: .22 }), p('387300b', -1, .3, .52, { an: 0, u: .45 }),
-      p(359052, 1, .3, .55, { an: 0, u: .68 }), p(358697, -1, .3, .4, { an: 0, u: .92 }),
-      p('oieA', 1, .3, .066, { an: 0, e: .03, zr: 4.9 }), p('oieB', 1, .3, .085, { an: 0, e: .03, zr: 3.3 }), air('faucon', 1, 16.9, .17, .26)] }],
-    2: [{ n: 'La licorne, l\u2019arbre et l\u2019arche au lierre', pl: [p('licorne', -1, .3, .35, { an: 0, r: 1, e: .02, zr: 6.4, hz: .42 }), p(387301, 1, .3, .5, { an: 0, r: 1, u: .42 }), p('358941R', -1, .3, .55, { an: 0, r: 1, u: .8, tr: .43, lp: .3 })] }],
-    3: [{ n: 'La villa et les pins', pl: [p(357991, 1, .3, .34, { an: 0, u: .05 }), p('387352G', -1, .3, .55, { an: 0, u: .5, tr: .24 }), p('387352D', 1, .3, .52, { an: 0, u: 1, tr: .33 }), p('levrier', -1, .3, .14, { an: 0, r: 1, e: .02, zr: 7.8, hz: .5 })] }],
+      p(359052, 1, .3, .561, { an: 0, u: .68 }), p(358697, -1, .3, .421, { an: 0, u: .92 }),
+      p('oieA', 1, .3, .066, { an: 0, e: .03, zr: 4.9 }), p('oieB', 1, .3, .085, { an: 0, e: .03, zr: 3.3 }), rive('papyrus', 1, 9.2, .2, .66), rive('pierresA', 1, 1.2, .085, .6), rive('pierresD', 1, 26.4, .062, .62), air('faucon', 1, 16.9, .17, .26)] }],
+    2: [{ n: 'La licorne, l\u2019arbre et l\u2019arche au lierre', pl: [p('licorne', -1, .3, .35, { an: 0, r: 1, e: .02, zr: 6.4, hz: .42 }), p(387301, 1, .3, .5, { an: 0, r: 1, u: .42 }), p('358941R', -1, .3, .55, { an: 0, r: 1, u: .8, tr: .43, lp: .3 }), rive('pierresB', -1, 10.2, .115, .62)] }],
+    3: [{ n: 'La villa et les pins', pl: [p(357991, 1, .3, .367, { an: 0, u: .05 }), p('387352G', -1, .3, .55, { an: 0, u: .5, tr: .24 }), p('387352D', 1, .3, .56, { an: 0, u: 1, tr: .3 }), p('levrier', -1, .3, .14, { an: 0, r: 1, e: .02, zr: 7.8, hz: .5 }), rive('pierresC', 1, 6.2, .075, .62)] }],
     4: [{ n: 'Le rideau', pl: [p('387324G', -1, .36, 1.75, { an: .55, h: .3, zr: 1.5, X: 6, g: 30.5, e: 0, bi: 0 }), p('387324D', 1, .36, 1.75, { an: .55, h: .3, zr: 1.5, X: 6, g: 30.5, e: 0, bi: 0 }), p('vasque', 1, .3, .36, { an: 0, e: .012, zr: 7.9 })] }],
-    5: [{ n: 'Le bosquet', pl: [p('387312G', -1, .3, .52, { an: 0, r: 1, u: .1 }), p('387312D', 1, .3, .52, { an: 0, r: 1, u: .85 }), air('ballon', -1, 4.6, .3, .2)] }],
+    5: [{ n: 'Le bosquet', pl: [p('387312G', -1, .3, .537, { an: 0, r: 1, u: .1 }), p('387312D', 1, .3, .537, { an: 0, r: 1, u: .85 }), air('ballon', -1, 4.6, .3, .2)] }],
     /* le XIXe siècle : une promenade sous les platanes, le long d'une balustrade à vases, puis un bosquet qui abrite une statue de jardin.
-       L'allée est très grande : son haut (bord de feuille) reste au-dessus de l'écran, son côté extérieur en dehors ; on voit les troncs, la balustrade, le vase.
+       L'allée se voit tout entière : quatre arbres, leur balustrade, leurs ombres au sol (contour repris à la main sur la photographie du musée le 25 décembre).
        Le bosquet est une petite maquette entière (découpe de Cicéri à gauche, contour repris à la main à droite) : il se voit tout entier */
-    6: [{ n: 'L\u2019allée de platanes et le bosquet à la statue', pl: [p('359274a', -1, .26, .78, { an: 0, k: 1, h: .03, e: .12, u: .15 }), p(359273, 1, .3, .6, { an: 0, e: .07, u: .62 }), air('hiro', -1, 15.6, .12, .3), air('hirondelle', -1, 17.2, .1, .24)] }],
+    6: [{ n: 'L\u2019allée de platanes et le bosquet à la statue', pl: [p('359274a', -1, .26, .66, { an: 0, e: .07, u: .15 }), p(359273, 1, .3, .6, { an: 0, e: .07, u: .62 }), air('hiro', -1, 15.6, .12, .3), air('hirondelle', -1, 17.2, .1, .24)] }],
     /* l'Art déco : les rivages de Floride et des Bahamas : le palmier dans le vent (Winslow Homer, aquarelle, 1898, Met 11131), puis l'urne de la terrasse de la villa Vizcaya (John Singer Sargent, aquarelle, 1917, Met 12306) ; une aigrette passe au-dessus de l'eau (Félix Bracquemond, décor d'assiette, Met 384918) */
-    7: [{ n: 'La terrasse sur la mer', pl: [p(11131, -1, .3, .62, { an: 0, e: .015, zr: 3.4 }), p('12306D', 1, .3, .62, { an: 0, k: 1, e: .06, zr: 7.4 }), air('aigrette', 1, .8, .15, .3)] }],
+    7: [{ n: 'La terrasse sur la mer', pl: [p(11131, -1, .3, .62, { an: 0, e: .015, zr: 3.4 }), p('12306D', 1, .3, .62, { an: 0, e: .06, zr: 7.4 }), air('aigrette', 1, .8, .15, .3)] }],
     /* les Trente Glorieuses : Grenade, pour l'Alhambra de 1968, et une porte mauresque (Cicéri, Met 358987, teintée d'ocre rose) */
     8: [{ n: 'La porte de Grenade', pl: [p(358987, 1, .3, .62, { an: 0, e: .03, zr: 2.6 })] }],
     /* le temps présent : la voûte étoilée, et rien d'autre */
     9: [{ n: 'La vo\u00fbte \u00e9toil\u00e9e', pl: [] }]
   };
+  /* L'eau de chaque époque, dans le sol (voir decors.js) : le chemin la longe, d'un âge à l'autre */
+  window.__EAUX = [
+    { k: 0, c: 1, de: .4, a: 5.4, b: .66, m: .08, h: .022, col: [140, 160, 168] },      // la Préhistoire : l'eau de fonte des glaces, où le bison vient boire
+    { k: 1, c: 1, de: -.6, a: 43.6, b: .62, m: .1, h: .03, col: [112, 142, 146] },      // l'Antiquité : le Nil
+    { k: 2, c: -1, de: 1.2, a: 22.4, b: .64, m: .1, h: .03, col: [112, 134, 124] },     // le Moyen Âge : l’étang de la licorne ; l’arche au lierre se dresse sur l’autre rive
+    { k: 3, c: 1, de: .2, a: 11.4, b: .64, m: .09, h: .028, col: [118, 146, 152] },     // la Renaissance : la rivière au pied de la villa
+    { k: 4, c: 1, de: 3.6, a: 11.2, b: .82, x: 2.35, t: 1, h: .03, col: [122, 142, 136] },   // le Grand Siècle : un bassin de Versailles
+    { k: 5, c: 1, de: .2, a: 10, b: .62, m: .1, h: .028, col: [116, 140, 130] },        // les Lumières : le lac du parc
+    { k: 6, c: 1, de: 9.4, a: 20.4, b: .82, x: 2.35, t: 1, h: .03, col: [132, 146, 144] },    // le XIXe siècle : un bassin des Tuileries
+    { k: 7, c: -1, de: -.4, a: 9.2, b: .66, m: .12, h: .012, col: [112, 134, 150] },    // l'Art déco : le bord de mer
+    { k: 8, c: 1, de: .4, a: 4.8, b: .72, x: 2.35, t: 1, h: .03, col: [108, 140, 136] },     // les Trente Glorieuses : le long bassin de l'Alhambra
+    { k: 9, c: 1, de: 4.2, a: 60, b: .66, m: .06, h: .012, col: [26, 38, 66] }, { k: 9, c: -1, de: 4.2, a: 60, b: .66, m: .06, h: .012, col: [26, 38, 66] }   // le temps présent : une eau calme, sous les étoiles
+  ];
   /* Les toiles de fond : f (fichier), a (largeur / hauteur), vh (ligne d'horizon, part de la hauteur de la toile), w (largeur à l'écran, en largeurs de scène),
      cx (décalage, idem), fl, ft (fondus des côtés et du haut, parts de la toile, pour une toile plus étroite que la scène), fb (bande de sol lointain sous l'horizon, part de la hauteur de scène),
      v (voile d'air), vb (voile de plus vers le bas), ciel (haut du ciel), brume (l'air de l'horizon), sol (au loin, devant nous) */

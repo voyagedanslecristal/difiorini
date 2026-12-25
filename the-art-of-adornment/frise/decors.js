@@ -15,7 +15,7 @@
   var DEC = window.__DECORS || {}, FONDS = window.__FONDS || [];
   var CAM = [.5, .37], K = 1.05;                           // l'horizon et la hauteur de l'œil (parts de la hauteur de scène) ; K : la distance d'une œuvre arrivée devant nous
   var LARG = 2.8;                                          // l'écart des pièces à l'axe, en largeurs de scène : plus il est grand, plus elles sont lointaines, immenses et lentes
-  var DV = 18;                                              // version des images des pièces
+  var DV = 20;                                              // version des images des pièces
   window.ZPAY = { cam: CAM, on: 0, sol: /[?&]plaques=1/.test(Q) ? 0 : 1 };                       // temps.js : même caméra, œuvres posées au sol, ni poussière ni voile de pierre
   window.ZLAT = .5;
   function cla(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
@@ -68,9 +68,10 @@
 
   /* ───────── le fond : ciel, toile peinte, sol ───────── */
   var VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
-  var FS = 'precision highp float;' +
+  var FS = '#extension GL_OES_standard_derivatives : enable\nprecision highp float;' +
     'uniform vec2 uR;uniform vec4 uC;uniform float uZ,uT,uM,uD;uniform sampler2D uA,uB,uG;' +
     'uniform vec4 uPA,uPB,uQA,uQB;uniform vec3 uCA,uCB,uHA,uHB,uSA,uSB,uNA,uNB;uniform vec3 uVA,uVB;uniform vec2 uE;uniform vec4 uF[4];float TE=0.,TA=0.,OM=0.;' +
+    'uniform vec4 uW[2],uX[2],uI[4],uN[3],uJ[2],uK[2];uniform vec3 uY[2];uniform float uV;uniform sampler2D uP,uO;' +
     /* le pied des pièces plantées, uF : centre, ligne du sol, demi-largeur (son signe dit le côté de l'écran), présence. TE : la terre s'affirme autour du pied, l'air de l'horizon ne le noie plus (TA : elle y couvre aussi le pied de la toile, derrière une pièce) ; OM : l'ombre couchée sur le sol. Une présence négative : le pied d'une toile, des tours par exemple */
     'void pieds(vec2 p){for(int i=0;i<4;i++){vec4 f=uF[i];if(f.w!=0.){float k=abs(f.w),q=abs(f.z),x=(p.x-f.x)/q,y=(p.y-f.y)/uC.w,l=q/uC.w;if(x*f.z>0.)x*=.5;x=abs(x);float e=y<0.?.026:.12,o=.007+.03*l;' +
     ' float t=k*exp(-pow(x/1.6,3.))*exp(-y*y/(e*e));TE=max(TE,t);if(f.w>0.)TA=max(TA,t);y-=.003;' +
@@ -99,6 +100,40 @@
     ' tx=mix(tx,brume,Vv.x+(1.-Vv.x)*Vv.y*smoothstep(-.05,.5,dy/uC.w+.05));' +             // voilée par l'air ; davantage encore vers le bas, où elle rejoint le sol
     ' tx=mix(tx,brume,Vv.z*exp(min(dy,0.)/(uC.w*.095)));' +                                  // une lueur au ras de l'horizon : la nuit, la première clarté du matin
     ' return mix(col,tx,a);}' +
+    /* L'eau. Elle est dans le sol, à sa vraie place : une rive nette, découpée, suit le chemin et avance avec nous.
+       uW : où elle commence, où elle finit (instants), de quel côté (1 à droite, -1 à gauche), l'écart de la rive à l'axe (largeurs de scène) ;
+       uX : l'autre rive (0 : elle va jusqu'à l'horizon), 1 pour un bassin de pierre aux bords droits, l'ampleur des méandres, la hauteur du talus ; uY : sa couleur profonde.
+       uI : les caps où se tiennent les pièces plantées de ce côté : bord intérieur, instant, arrondi, demi-profondeur (signe : le côté) ; uN : ceux du chemin, où passe une œuvre : elle ne flotte jamais sur l'eau */
+    'float terre(vec2 p,vec4 W,vec4 X){float s=max((p.y-uC.y)/uC.z,.0015),x=(p.x-uC.x)/(s*uR.x)*W.z,z=uZ+1.05/s,o=1.-X.y;' +
+    ' float n=.5*sin(z*1.31+x*.7+W.x)+.32*sin(z*2.27-x*1.3+2.3*W.x),m=(.6*sin(z*4.1+x*2.1+W.x)+.4*sin(z*7.3-x*3.+1.7*W.x))*smoothstep(.05,.2,s);' +      // des courbes franches, comme aux ciseaux : jamais un bord effrangé
+    ' float l=W.w+o*(X.z*(sin(z*.62+W.x)+.5*sin(z*1.37+2.*W.x))+n*.05+m*.016)-x;' +
+    ' for(int i=0;i<3;i++){vec4 f=uN[i];if(f.w*W.z*o>0.)l=max(l,(1.-length(vec2(max(0.,(x-f.x)/f.z),(z-f.y)/f.w)))*f.z*.8+o*(n*.06+m*.016));}' +
+    ' float q=max(W.x-z,z-W.y);l=max(l,q*mix(.2,1.,X.y)+3.*max(0.,q-.55)+o*n*.3);if(X.x>0.)l=max(l,x-X.x+o*(n*.2+m*.05));' +
+    ' for(int i=0;i<4;i++){vec4 f=uI[i];if(f.w*W.z>0.)l=max(l,(1.-length(vec2(max(0.,(f.x-x)/f.z),(z-f.y)/f.w)))*f.z*.8+o*(n*.2+m*.07));}' +
+    ' return l;}' +
+    /* une pièce plantée au bord de l'eau s'y reflète : J, sa place à l'écran (gauche, pied, largeur, hauteur) ; K : son pied dans l'image, retournée ou non, présence, voile d'air */
+    'vec4 mire(sampler2D t,vec4 J,vec4 K,vec2 p,float r){float d=p.y-J.y,u=(p.x+r*(.25+d/J.w)-J.x)/J.z,v=K.x-d/J.w;if(K.y>.5)u=1.-u;' +
+    ' vec4 q=texture2D(t,clamp(vec2(u,v),vec2(.002),vec2(.998)));q.a*=step(0.,d)*step(0.,u)*step(u,1.)*step(0.,v)*K.z;return q;}' +
+    'vec3 eau(vec3 c,vec2 p,float s,vec2 w,vec3 gc,float gr,vec4 W,vec4 X,vec3 Y){float dy=p.y-uC.y,la=1.-smoothstep(10.,16.,W.x-uZ);vec3 c0=c;if(la<.004)return c;' +      // la : une eau encore lointaine sort peu à peu de la brume
+    ' float t=terre(p,W,X),e=clamp(.5-t/max(fwidth(t),1e-5),0.,1.)*smoothstep(.008,.03,s),h=X.w*s*uC.w;' +
+    ' float t2=terre(p-vec2(0.,h),W,X),f=clamp(.5+t2/max(fwidth(t2),1e-5),0.,1.);' +                // la terre juste au-dessus : on voit son talus
+    ' float t3=terre(p-vec2(0.,h*2.3),W,X),f3=clamp(.5+t3/max(fwidth(t3),1e-5),0.,1.);' +
+    ' float a=texture2D(uG,vec2(w.x*.23,w.y*.83-uV*.012)).r,b=texture2D(uG,vec2(w.x*.57+uV*.004,w.y*2.1+uV*.02)).b,r=(b-.5)*uC.w*(.012+.1*s);' +
+    ' vec2 q=vec2(p.x+r,uC.y-dy*1.02-(a-.5)*uC.w*.05*s);' +                                             // l'eau renvoie le ciel et la toile du fond, à l'envers, brisés par les rides
+    ' vec3 R=mix(ep(uA,uPA,uQA,uVA,uCA,uHA,uSA,uNA,q,gc,gr,uE.x),ep(uB,uPB,uQB,uVB,uCB,uHB,uSB,uNB,q,gc,gr,uE.y),uT),B=mix(uHA,uHB,uT);' +
+    ' vec4 m=mire(uP,uJ[0],uK[0],p,r),m2=mire(uO,uJ[1],uK[1],p,r);' +
+    ' m.rgb=mix(m.rgb,B,uK[0].w);m2.rgb=mix(m2.rgb,B,uK[1].w);' +
+    ' R=mix(R,m.rgb*.92,m.a*.8);R=mix(R,m2.rgb*.92,m2.a*.8);' +
+    ' vec3 E=mix(R*vec3(.9,.95,.97),Y,mix(.26,.62,smoothstep(.03,.75,s)));' +
+    ' E*=1.+(gc.r-.5)*.08+(a-.5)*.26;' +
+    ' E=mix(E,B*1.02,.42*smoothstep(.6,.66,b)*smoothstep(.45,.6,a));E*=1.-.13*smoothstep(.36,.31,b);' +      // des traits de pinceau, clairs et foncés
+    ' E*=1.-.3*f3*(1.-f)*smoothstep(.07,.2,s);' +                                                                               // l'ombre du talus sur l'eau
+    ' vec3 T=c*vec3(.7,.63,.55)*(.86+.3*texture2D(uG,vec2(w.x*2.3,w.y*.4)).b);' +
+    ' float air=1.-exp(-s*17.);E=mix(B,E,air);T=mix(c,T,smoothstep(.07,.2,s));' +
+    ' if(X.y>.5){float k0=max(fwidth(t),1e-5),g1=clamp(.5+(.052-t)/k0,0.,1.)*(1.-e),g2=clamp(.5+(.062-t)/k0,0.,1.)*(1.-e),z0=uZ+1.05/s,jt=step(.965,fract(z0*.9))*smoothstep(.06,.2,s);' +        // un bassin : sa margelle de pierre, ses joints
+    '  vec3 P=mix(vec3(.875,.85,.785),B,.25)*(.93+.16*texture2D(uG,vec2(w.x*.9,w.y*.5)).r)*(1.-.2*jt);c=mix(c,c*.7,g2*(1.-exp(-s*20.)));c=mix(c,mix(B,P,air),g1);T=P*vec3(.72,.68,.62);T=mix(B,T,air);}' +
+    ' else c*=1.-(1.-e)*.15*clamp(.5+(.022-t)/max(fwidth(t),1e-5),0.,1.)*smoothstep(.07,.22,s);' +                                 // la terre mouillée au bord
+    ' return mix(c0,mix(c,mix(E,T,f),e),la);}' +
     'void main(){vec2 p=vec2(gl_FragCoord.x,uR.y-gl_FragCoord.y);' +
     ' float dy=p.y-uC.y,s=max(dy/uC.z,.0015);' +
     ' vec2 w=vec2((p.x-uC.x)/(s*uC.w),(1.05/s+uZ)*1.02);' +                                 // le sol, en hauteurs de scène : il avance avec nous
@@ -110,6 +145,7 @@
     ' vec3 a=ep(uA,uPA,uQA,uVA,uCA,uHA,uSA,uNA,p,g,gr,uE.x);' +
     ' vec3 b=ep(uB,uPB,uQB,uVB,uCB,uHB,uSB,uNB,p,g,gr,uE.y);' +
     ' vec3 c=mix(a,b,uT);' +
+    ' if(uW[0].z!=0.){vec3 k=eau(c,p,s,w,gc,gr,uW[0],uX[0],uY[0]);if(dy>0.)c=k;}if(uW[1].z!=0.){vec3 k=eau(c,p,s,w,gc,gr,uW[1],uX[1],uY[1]);if(dy>0.)c=k;}' +
     ' c=mix(c,mix(uHA,uHB,uT)*1.02,uM*(1.-.55*smoothstep(0.,.9,dy/uC.w)));' +               // le passage d'une époque à l'autre se fait dans la brume
     ' c*=1.+(texture2D(uG,gl_FragCoord.xy/(512.*uD)).g-.5)*.07;' +                          // le grain du papier, partout
     ' gl_FragColor=vec4(c,1.);}';
@@ -145,13 +181,14 @@
     try { gl = cvs.getContext('webgl', { alpha: false, antialias: true, depth: true, stencil: false, powerPreference: 'default' }); } catch (e) { gl = null; }
     if (!gl) { cvs.style.display = 'none'; return; }
     function sh(t, s) { var o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) { if (window.console) console.warn('frise, paysage :', gl.getShaderInfoLog(o)); return null; } return o; }
+    gl.getExtension('OES_standard_derivatives');                // une rive nette à toute distance
     var v = sh(gl.VERTEX_SHADER, VS), f = sh(gl.FRAGMENT_SHADER, FS); if (!v || !f) { gl = null; cvs.style.display = 'none'; return; }
     prg = gl.createProgram(); gl.attachShader(prg, v); gl.attachShader(prg, f); gl.linkProgram(prg);
     if (!gl.getProgramParameter(prg, gl.LINK_STATUS)) { gl = null; cvs.style.display = 'none'; return; }
     gl.useProgram(prg);
     var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
     var l = gl.getAttribLocation(prg, 'p'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
-    ['uR', 'uC', 'uZ', 'uT', 'uM', 'uD', 'uA', 'uB', 'uG', 'uPA', 'uPB', 'uQA', 'uQB', 'uCA', 'uCB', 'uHA', 'uHB', 'uSA', 'uSB', 'uNA', 'uNB', 'uVA', 'uVB', 'uE', 'uF[0]'].forEach(function (n) { U[n] = gl.getUniformLocation(prg, n); });
+    ['uR', 'uC', 'uZ', 'uT', 'uM', 'uD', 'uA', 'uB', 'uG', 'uPA', 'uPB', 'uQA', 'uQB', 'uCA', 'uCB', 'uHA', 'uHB', 'uSA', 'uSB', 'uNA', 'uNB', 'uVA', 'uVB', 'uE', 'uF[0]', 'uW[0]', 'uX[0]', 'uY[0]', 'uI[0]', 'uN[0]', 'uJ[0]', 'uK[0]', 'uV', 'uP', 'uO'].forEach(function (n) { U[n] = gl.getUniformLocation(prg, n); });
     TG = tex('d/lavis.webp?v=1', 1);
     cvs.addEventListener('webglcontextlost', function (e) { e.preventDefault(); glok = 0; });
     cvs.addEventListener('webglcontextrestored', function () { location.reload(); });
@@ -171,7 +208,7 @@
     var wb = (f.hs ? f.hs * hy / f.vh * f.a : f.w * Math.max(W, H * 1.25)) * zoom, hb = wb / f.a,   // hs : la toile est réglée sur la hauteur du ciel (part qu'elle en occupe), jamais coupée en haut
       vh = f.vm ? Math.max(f.vm, Math.min(f.vh, hy / hb + (f.hc || .02))) : f.vh;   // vm : sur un écran bas, la toile descend derrière le sol (jusqu'à cette part) plutôt que de perdre son ciel ; hc : la part vide en haut de la toile
     gl.uniform4f(U['uP' + sfx], wb / 2 * D, hb * D, vh, (f.bd ? (W - wb) / 2 : f.cx * W) * D);   // bd : le bord droit de la toile reste au bord droit de l'écran
-    gl.uniform4f(U['uQ' + sfx], f.f && TX[f.f] && TX[f.f]._ok ? 1 : 0, f.nuit && !f.fl ? -OUV : f.fl, f.nuit && !f.fl ? -ARC : f.ft, Math.max(1, f.fb * H * D));
+    gl.uniform4f(U['uQ' + sfx], f.f && TX[f.f] && TX[f.f]._ok ? 1 : 0, f.nuit && !f.fl ? -OUV : f.fl, f.nuit && !f.fl ? -ARC : f.ft, Math.max(1, Math.min(f.fb * H, (1 - vh) * hb * .9 || 1e9) * D));   // et la toile s'est perdue dans le sol avant son bord de papier : sinon ce bord fait un trait au ras de l'horizon
     gl.uniform3f(U['uV' + sfx], f.v, f.vb, f.lu || 0);
     v3(U['uC' + sfx], f.ciel); v3(U['uH' + sfx], f.brume); v3(U['uS' + sfx], f.sol[0]); v3(U['uN' + sfx], f.sol[1]);
     return [wb, hb, vh];
@@ -234,9 +271,54 @@
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, A.f && TX[A.f] ? TX[A.f] : TG); gl.uniform1i(U.uA, 0);
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, B.f && TX[B.f] ? TX[B.f] : TG); gl.uniform1i(U.uB, 1);
     gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, TG); gl.uniform1i(U.uG, 2);
+    pleineau(D);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     if (gr) GR.dessine(gl, { w: w, h: h, W: W, H: H, D: D, cm: cm, z: z, a: gr, m: M, fp: gp, TG: TG });   // le passage : le grand ciel se lève par-dessus la dernière toile
     if (TG._ok && (!A.f || TX[A.f]._ok)) leve();
+  }
+
+  /* ───────── l'eau ───────── */
+  /* Une eau par époque (window.__EAUX, decors-liste.js) : k, l'époque ; c, son côté ; de et a, où elle commence et finit, comptés depuis le titre de l'époque ; b, l'écart de sa rive
+     à l'axe en largeurs de scène (bp sur un téléphone) ; x, l'autre rive (rien : elle va jusqu'à l'horizon) ; t : 1, un bassin aux bords droits ; m, l'ampleur des méandres ;
+     h, la hauteur du talus ; col, sa couleur profonde. Les pièces plantées de son côté s'avancent dessus chacune sur son cap, et s'y reflètent. ?eau=0 la retire */
+  var EAUX = /[?&]eau=0/.test(Q) ? [] : window.__EAUX || [], EN = 0, EW = new Float32Array(8), EX = new Float32Array(8), EY = new Float32Array(6), EI = new Float32Array(16), EG = new Float32Array(12), EJ = new Float32Array(8), EK = new Float32Array(8), EM = [null, null], MIR = {}, REF = [];
+  function eaux(z, Kk, W, H, it) {
+    EN = 0; EW.fill(0); EI.fill(0); EG.fill(0); EK.fill(0); EM[0] = EM[1] = null; var n = 0, cote = [];
+    EAUX.forEach(function (e) {
+      if (EN > 1 || !Kk[e.k]) return; var a = Kk[e.k].z + e.de + K, b = Kk[e.k].z + e.a + K; if (b < z + .2 || a > z + 60) return;
+      var j = EN * 4; EW[j] = a; EW[j + 1] = b; EW[j + 2] = e.c; EW[j + 3] = W <= 760 ? e.bp || e.b * 1.3 : e.b; EX[j] = e.x || 0; EX[j + 1] = e.t || 0; EX[j + 2] = e.m || 0; EX[j + 3] = e.h || .03;
+      for (var i = 0; i < 3; i++) EY[EN * 3 + i] = e.col[i] / 255; cote.push([e.c, a, b, e.k]); EN++;
+    });
+    if (!EN) return;
+    /* les caps vont aux quatre pièces les plus proches devant nous : aucune ne doit marcher sur l'eau */
+    L.filter(function (q) { var Z = q.zp + K, d = Z - z; return q.c.pi && q.X >= 1.5 && q.c.y == null && d > -1 && d < 60 && cote.some(function (e) { return e[3] === q.k && e[0] === q.c.c && Z > e[1] - 3 && Z < e[2] + 3; }); })
+      .sort(function (a, b) { return a.zp - b.zp; }).slice(0, 4).forEach(function (q) {
+      var Z = q.zp + K, j = n++ * 4; EI[j] = q.X + .5; EI[j + 1] = Z + .5; EI[j + 2] = .95; EI[j + 3] = q.c.c * (q.c.cap || 2.2);
+    });
+    n = 0; (it || []).forEach(function (o) {
+      var Z = o.z + K, d = Z - z; if (n > 2 || o.pl || d < 0 || d > 40 || !cote.some(function (e) { return e[0] * o.lx > 0 && Z > e[1] - 2 && Z < e[2] + 2; })) return;
+      var j = n++ * 4; EG[j] = .56; EG[j + 1] = Z; EG[j + 2] = .42; EG[j + 3] = (o.lx < 0 ? -1 : 1) * 1.7;
+    });
+    REF.sort(function (a, b) { return b.s - a.s; }); REF = REF.filter(function (r) { return cote.some(function (e) { return e[0] === r.q.c.c; }); }).slice(0, 2);
+    REF.forEach(function (r, i) {
+      var t = miroir(r.q.c.f), q = r.q, j = i * 4; if (!t) return; EM[i] = t;
+      EJ[j] = q.X0; EJ[j + 1] = q.Y0 + q.c.pi[2] * q.Hp; EJ[j + 2] = q.Wp; EJ[j + 3] = q.Hp; EK[j] = q.c.pi[2]; EK[j + 1] = q.c.r ? 1 : 0; EK[j + 2] = r.a; EK[j + 3] = Math.min(.9, q.hz * .9 + .08);
+    });
+  }
+  function miroir(f) {                                      // la petite image d'une pièce, pour son reflet
+    if (MIR[f]) return MIR[f]; var o = IM[f]; if (!o || !o.ok || !o.im || !gl) return null;
+    var c = document.createElement('canvas'), t = gl.createTexture(); c.width = c.height = 512; c.getContext('2d').drawImage(o.im, 0, 0, 512, 512);
+    gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, t); try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); } catch (e) { return null; }
+    gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    dirty = 1; return MIR[f] = t;
+  }
+  function pleineau(D) {
+    gl.uniform4fv(U['uW[0]'], EW); if (!EN) return;
+    var j = new Float32Array(8), i; for (i = 0; i < 8; i++) j[i] = EJ[i] * D;
+    gl.uniform4fv(U['uX[0]'], EX); gl.uniform3fv(U['uY[0]'], EY); gl.uniform4fv(U['uI[0]'], EI); gl.uniform4fv(U['uN[0]'], EG); gl.uniform4fv(U['uJ[0]'], j); gl.uniform4fv(U['uK[0]'], EK);
+    gl.uniform1f(U.uV, CALME ? 0 : window.__TPS != null ? window.__TPS : performance.now() / 1000);
+    for (i = 0; i < 2; i++) { gl.activeTexture(gl.TEXTURE3 + i); gl.bindTexture(gl.TEXTURE_2D, EM[i] || TG); gl.uniform1i(i ? U.uO : U.uP, 3 + i); }
   }
 
   /* ───────── les pièces plantées ───────── */
@@ -245,7 +327,7 @@
     if (IM[f]) return IM[f];
     var o = IM[f] = { ok: 0, w: 0, h: 0, a: null, l: null }, im = new Image();
     im.onload = function () {
-      o.w = im.naturalWidth; o.h = im.naturalHeight; o.ok = 1;
+      o.w = im.naturalWidth; o.h = im.naturalHeight; o.ok = 1; if (EAUX.length) o.im = im;
       try {
         var c = document.createElement('canvas'), N = 32; c.width = c.height = N;
         var x = c.getContext('2d'); x.drawImage(im, 0, 0, N, N);
@@ -281,7 +363,7 @@
           };
           if (o.a) fn(o); else o.cb = fn;
         }
-        L.push({ c: c, X: X, ua: ua, an: c.an == null ? .5 : c.an, zp: zc + K * X / ua - K, hw: c.t * X / ua, z0: k || c.zr != null ? z0 : -1e9, z1: z1, lg: PASSE, el: null, on: 0, hh: -1 });   // zc : l'instant de son portrait
+        L.push({ c: c, k: k, X: X, ua: ua, an: c.an == null ? .5 : c.an, zp: zc + K * X / ua - K, hw: c.t * X / ua, z0: k || c.zr != null ? z0 : -1e9, z1: z1, lg: PASSE, el: null, on: 0, hh: -1 });   // zc : l'instant de son portrait
       });
     });
   }
@@ -356,7 +438,7 @@
     var S = st.s, W = S.clientWidth, H = S.clientHeight, z = st.z;
     if (!box) { build(S, st.k); fond0(S); if (window.IntersectionObserver) new IntersectionObserver(function (e) { VUE = e[e.length - 1].isIntersecting ? 1 : 0; }).observe(S); }
     var cm = window.__zcam || CAM;
-    FP.fill(0); FN = 0;
+    FP.fill(0); FN = 0; REF = [];
     if (H !== H0) { L.forEach(function (q) { if (q.el) { box.removeChild(q.el); q.el = null; q.on = 0; } }); H0 = H; }
     if (!(tick++ % 20)) { RG = rect(S, '.zht'); RD = rect(S, '.zhy'); }
     if (!(tick % 3)) RT = titre(S, W);
@@ -406,6 +488,7 @@
           : 'contrast(' + ((1 - q.hz) / (1 + .78 * q.hz)).toFixed(3) + ') brightness(' + (1 + .78 * q.hz).toFixed(3) + ') saturate(' + (1 - .35 * q.hz).toFixed(3) + ')';
       }
       q.el.style.opacity = a.toFixed(3);
+      if (EAUX.length && c.pi && c.y == null && q.X > 1.5) REF.push({ q: q, s: s, a: a });
       if (c.pi && !c.g && FN < 4) { var p0 = c.r ? 1 - c.pi[1] : c.pi[0], p1 = c.r ? 1 - c.pi[0] : c.pi[1], j4 = FN++ * 4; FP[j4] = q.X0 + (p0 + p1) / 2 * q.Wp; FP[j4 + 1] = q.Y0 + c.pi[2] * q.Hp; FP[j4 + 2] = c.c * (p1 - p0) / 2 * q.Wp; FP[j4 + 3] = a * (1 - .8 * q.hz); }
       if (!q.on) { q.el.style.visibility = 'visible'; q.on = 1; }
       var t;                                               // la pièce la plus proche derrière chaque titre décide de sa couleur
@@ -413,6 +496,7 @@
       if (-di > zd && (t = couvre(q, RD))) { zd = -di; td = t; }
       if (RT && -di > zt && (t = couvre(q, RT))) { zt = -di; tt = t; }
     });
+    if (glok && EAUX.length) { eaux(z, st.k, W, H, st.it); if (EN) vit(z); }
     fond(S, st.k, z, W, H, cm);                              // le sol se peint après les pièces : il porte leur ombre
     var t = (tg === 2 ? 'g' : '') + (td === 2 ? 'd' : '') + (tt === 2 ? 't' : '');
     if (vu !== mist) { mist = vu; S.classList.toggle('zdk', !!vu); }
