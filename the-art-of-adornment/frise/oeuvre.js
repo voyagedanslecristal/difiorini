@@ -36,10 +36,10 @@
   /* la place de l'œuvre et de son texte ; une pièce très longue (diadème, collier déployé) prend la largeur, son texte dessous */
   function place() {
     var W = innerWidth, H = haut(), tel = W <= 760, nw = I.naturalWidth || 900, nh = I.naturalHeight || 900, r = nw / nh, lg = !tel && r > 2.1, lim = tel ? 9 : .84, s, w, h, x, y, th, f = Math.min(1, W / 1440, H / 700);
-    E.style.height = H + 'px'; X.classList.toggle('mi', lg); t1.style.fontSize = (tel ? 27 : Math.round(24 + 20 * f)) + 'px'; t2.style.fontSize = (tel ? 17 : Math.round(16 + 5 * f)) + 'px'; t3.style.fontSize = (tel ? 18.5 : Math.round(17 + 6 * f)) + 'px';
+    E.style.height = H + 'px'; X.classList.toggle('mi', lg); t1.style.fontSize = (tel ? 26 : Math.round(24 + 20 * f)) + 'px'; t2.style.fontSize = (tel ? 16.5 : Math.round(16 + 5 * f)) + 'px'; t3.style.fontSize = (tel ? 18 : Math.round(17 + 6 * f)) + 'px';
     if (tel || lg) {
-      X.style.width = (tel ? W - 52 : Math.min(620, W - 120)) + 'px'; th = X.offsetHeight; var g = tel ? 22 : 40, t0 = tel ? 72 : 112, b0 = tel ? 20 : 34;
-      s = Math.min((tel ? W - 60 : W * .72) / nw, Math.min(tel ? H * .5 : H * .5, H - t0 - b0 - g - th) / nh, lim); w = nw * s; h = nh * s; x = (W - w) / 2; y = t0 + Math.max(0, (H - t0 - b0 - g - th - h) * (tel ? .42 : .4));
+      X.style.width = (tel ? W - 52 : Math.min(620, W - 120)) + 'px'; th = X.offsetHeight; var g = tel ? 20 : 40, t0 = tel ? 68 : 112, b0 = tel ? 16 : 34;
+      s = Math.min((tel ? W - 56 : W * .72) / nw, Math.min(tel ? H * .66 : H * .5, H - t0 - b0 - g - th) / nh, lim); w = nw * s; h = nh * s; x = (W - w) / 2; y = t0 + Math.max(0, (H - t0 - b0 - g - th - h) * (tel ? .42 : .4));
       X.style.left = Math.round((W - X.offsetWidth) / 2) + 'px'; X.style.top = Math.round(y + h + g) + 'px';
     } else {
       X.style.width = Math.round(Math.min(470, W * .31)) + 'px'; th = X.offsetHeight; s = Math.min(W * .45 / nw, (H - Math.max(84, H * .14)) / nh, lim); w = nw * s; h = nh * s; x = W * .335 - w / 2; y = (H - h) / 2;
