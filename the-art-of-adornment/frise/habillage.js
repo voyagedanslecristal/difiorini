@@ -382,7 +382,7 @@
     TT = [].slice.call(d.querySelectorAll('.dhT')); PP = { 4: BT.querySelector('.dhp'), 5: BL.querySelector('.dhp'), 6: BM.querySelector('.dhp') };
     ME = BM.querySelector('.dhd');
     if (NX) nxBuild();
-    /* 25 décembre : le bandeau redessiné (socle.js, ?so=1 à 3) ; il prend la place du titre, de la plaque et de la ligne du dessous */
+    /* 25 décembre : le bandeau redessiné (bandeau.js, ?so=1 à 3) ; il prend la place du titre, de la plaque et de la ligne du dessous */
     if (HB === '8' && window.__socle) SOC = window.__socle({ bb: BB, nom: nom, ord: ord, mil: mil, titre: function () { return TIT[LG]; }, va: function (z) { var t = window.__zst(); if (t.go) t.go(z); }, pp: function (e) { PP[8] = e; },
       per: function (k) { var s = window.__zst().k[k].n.querySelector('small'); return s ? s.textContent : ''; }, mots: function () { return SOM[LG] || SOM.fr; } });
     /* l'invitation de départ, hors de la scène : sous la plaque, jusqu'au premier geste */
@@ -393,10 +393,10 @@
     requestAnimationFrame(function () { [BT, BB, BM].forEach(function (b) { b.classList.add('pret'); }); });
   }
   var SOM = {
-    fr: { av: 'avant notre ère', ap: 'de notre ère', inv1: 'Cliquez sur le paysage pour voyager', inv2: 'Faites glisser la perle pour voyager dans le temps', inv3: 'Touchez la vitre pour voyager dans le temps', tel: 'Glissez de côté pour voyager' },
-    en: { av: 'BCE', ap: 'CE', inv1: 'Click the landscape to travel', inv2: 'Slide the pearl to travel through time', inv3: 'Touch the glass to travel through time', tel: 'Swipe sideways to travel' },
-    it: { av: 'avanti Cristo', ap: 'dopo Cristo', inv1: 'Un clic sul paesaggio per viaggiare', inv2: 'Fate scorrere la perla per viaggiare nel tempo', inv3: 'Toccate il vetro per viaggiare nel tempo', tel: 'Scorrete di lato per viaggiare' },
-    zh: { av: '公元前', ap: '公元', inv1: '点击风景，开始旅行', inv2: '滑动珍珠，穿越时间', inv3: '轻触玻璃，穿越时间', tel: '左右滑动，穿越时间' }
+    fr: { av: 'avant notre ère', ap: 'de notre ère', inv1: 'Une pierre par œuvre : choisissez-en une', inv2: 'Glissez sur le verre pour voyager', inv3: 'cliquez sur le paysage pour voyager', tel: 'Glissez de côté pour voyager' },
+    en: { av: 'BCE', ap: 'CE', inv1: 'One stone for each work: choose one', inv2: 'Slide along the glass to travel', inv3: 'click the landscape to travel', tel: 'Swipe sideways to travel' },
+    it: { av: 'avanti Cristo', ap: 'dopo Cristo', inv1: 'Una pietra per ogni opera: sceglietene una', inv2: 'Scorrete sul vetro per viaggiare', inv3: 'un clic sul paesaggio per viaggiare', tel: 'Scorrete di lato per viaggiare' },
+    zh: { av: '公元前', ap: '公元', inv1: '每颗宝石对应一件作品', inv2: '在玻璃上滑动，穿越时间', inv3: '点击风景，开始旅行', tel: '左右滑动，穿越时间' }
   };
   /* la mise en place : 4 au téléphone et sur une fenêtre étroite, quel que soit l'essai ; les bandeaux mesurés, la scène prend le reste */
   /* au téléphone, il n'y a pas de ligne sous la plaque : jusqu'au premier geste, l'invitation prend dans le verre la place du nom de la première œuvre

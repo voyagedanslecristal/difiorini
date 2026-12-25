@@ -276,6 +276,7 @@
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     if (gr) GR.dessine(gl, { w: w, h: h, W: W, H: H, D: D, cm: cm, z: z, a: gr, m: M, fp: gp, TG: TG });   // le passage : le grand ciel se lève par-dessus la dernière toile
     if (TG._ok && (!A.f || TX[A.f]._ok)) leve();
+    if (window.ZAPRES) window.ZAPRES(cvs);                   // bandeau.js, ?so=3 : le sol qui passe derrière le titre découpé se prend ici, avant que la toile ne s'efface
   }
 
   /* ───────── l'eau ───────── */
