@@ -18,8 +18,8 @@
   de.classList.add('so', 'so' + SO);
   /* le verre : les biseaux sont ceux d'une vraie plaque (d/verre.webp, calculée) ; le milieu laisse voir ce qu'il y a derrière, un peu adouci */
   var VERRE = function (b, d) { var v = 'border-image:url(d/verre.webp) 96 fill/' + b + 'px/' + d + 'px stretch;'; return 'border-style:solid;border-color:transparent;-webkit-' + v + v; };
-  /* les boutons de verre : « Voir en immersion », « Reprendre la revue », « Sortir » */
-  function BV(q, nuit) { var h = nuit ? 'html.nui' : 'html'; return [h + ' .bd-im button.zim', h + ' .bd-im button.zvyb', h + '.so button.zso'].map(function (b) { return b + q; }).join(','); }
+  /* les boutons de verre : « Voir en immersion », « Reprendre la revue », « Sortir », et « Fermer » quand on regarde une œuvre de près (oeuvre.js) */
+  function BV(q, nuit) { var h = nuit ? 'html.nui' : 'html'; return [h + ' .bd-im button.zim', h + ' .bd-im button.zvyb', h + '.so button.zso', h + '.so button.oex'].map(function (b) { return b + q; }).join(','); }
   var css = el('style'); css.textContent =
     'html.so.nx[data-dh="8"] .dhb{padding:0!important}html.so .dhb>.dhG,html.so .dhb>.hbk,html.so .dhb>.dhn,html.so .dhb>.dhpb,html.so .dhb>.dhl{display:none!important}' +
     '.bd{position:relative;width:100%;color:#2A241E;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}' +
@@ -43,7 +43,7 @@
     BV('', 1) + '{color:#FBF5E9;background:linear-gradient(180deg,rgba(255,255,255,.16) 0,rgba(255,255,255,.07) 50%,rgba(255,255,255,.13) 100%)}' + BV('::after', 1) + '{opacity:.42}' +
     BV(' kbd') + '{font:italic 400 17px/1 ' + GAR + ';letter-spacing:0;text-transform:none;color:inherit;background:none;border:0;box-shadow:none;padding:0;margin:0 0 0 .7em;opacity:.66;-webkit-text-stroke:0}' +
     'html .bd-im button.zvyb,.bd-im .zvyb svg{display:none}html.zvoy .bd-im button.zvyb{display:block}html.zvoy .bd-im button.zim{display:none}' +
-    'html.so button.zso{position:fixed;display:none;right:34px;top:30px}html.so.imm button.zso{display:block}html.so.imm.calme button.zso{opacity:0}' +
+    'html.so button.zso,html.so button.oex{position:fixed;right:34px;top:30px}html.so button.zso{display:none}html.so.imm button.zso{display:block}html.so.imm.calme button.zso{opacity:0}' +
     /* les dix époques, pour le clavier et les lecteurs d'écran */
     '.bd-k{position:absolute;left:50%;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}' +
     /* 1 : la ligne de pierres */
@@ -59,7 +59,7 @@
     /* 3 : le papier découpé */
     '.bd-c{position:absolute;pointer-events:none}.bd-n{position:absolute;left:0;right:0;height:34px}.bd-n button,.bd-n p{position:absolute;left:0;top:0;margin:0;border:0;padding:4px 2px 8px;background:none;white-space:nowrap;font:italic 400 22px/1 ' + GAR + ';color:#2A241E;-webkit-tap-highlight-color:transparent}' +
     '.bd-n button{cursor:pointer;font-family:' + CAS + ';font-style:normal;font-size:22px;letter-spacing:.012em}.bd-n button:hover{opacity:1!important;color:#7A5A22}.bd-n p{color:#665744;pointer-events:none}' +
-    '@media (max-width:760px){.bd-im{right:12px;top:12px}' + BV('') + '{font-size:19px;padding:14px 21px 15px;border-radius:9px}html.so button.zso{right:12px;top:12px}' + BV('::before') + ',.bd-p::before{' + VERRE(24, 9) + '}.bd-n button,.bd-n p{font-size:18px}}';
+    '@media (max-width:760px){.bd-im{right:12px;top:12px}' + BV('') + '{font-size:19px;padding:14px 21px 15px;border-radius:9px}html.so button.zso,html.so button.oex{right:12px;top:12px}' + BV('::before') + ',.bd-p::before{' + VERRE(24, 9) + '}.bd-n button,.bd-n p{font-size:18px}}';
   d.head.appendChild(css);
 
   window.__socle = function (A) {

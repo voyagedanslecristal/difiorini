@@ -835,7 +835,7 @@ function zBuild(){if(ZW)return;zLqDefs();var D0=window.__D||[];
  ZS.addEventListener('pointerleave',function(){ZSWT=0;ZSYT=0;ZOX=ZOY=0;ZHV=null;ZTT.classList.remove('on');zKick()});
  var gr2=el('div','zgrn');ZS.appendChild(gr2);
  ZS.addEventListener('wheel',function(e){if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();scrollBy(0,e.deltaX*1.4*(window.__KX?window.__KX():1))}},{passive:false});
- ZS.addEventListener('click',function(e){var f=e.target.closest&&e.target.closest('.zi,.zk');if(!f)return;var it=ZIT.filter(function(o){return o.n===f})[0]||ZK.filter(function(o){return o.n===f})[0];if(!it)return;if(O.zgr==='grand'&&it.i!=null&&ZIT[ZNR]===it&&typeof openGF==='function'){openGF(it.i);return}zGo(it.z)});
+ ZS.addEventListener('click',function(e){var f=e.target.closest&&e.target.closest('.zi,.zk');if(!f)return;var it=ZIT.filter(function(o){return o.n===f})[0]||ZK.filter(function(o){return o.n===f})[0];if(!it)return;if(O.zgr==='grand'&&it.i!=null&&ZIT[ZNR]===it&&window.__grand&&window.__grand(it))return;/* oeuvre.js : l'œuvre de près */zGo(it.z)});
  cl.parentNode.insertBefore(ZW,cl.nextSibling)}
 /* le chemin : à distance égale, ou à la mesure du temps écoulé (les cent quarante mille ans de la Préhistoire forment un long couloir) */
 function zGap(dy){return O.zdist==='temps'?.75+.6*Math.log(1+Math.max(0,dy))/Math.LN10:1}
