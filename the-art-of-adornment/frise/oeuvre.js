@@ -1,7 +1,7 @@
 /* The Art of Adornment · Le Fil des âges : L'ŒUVRE DE PRÈS (25 décembre 2026).
    Un clic sur l'œuvre que l'on a devant soi la rapproche : le paysage se retire dans sa brume, l'œuvre vient au premier plan, entière, avec son nom et sa phrase.
    Un clic, Échap, la plaque de verre « Fermer » ou un pas de plus dans le voyage la rendent au paysage, à sa place.
-   Remplace ici l'ancienne page « Repères » de temps.js (openGF), dessinée pour treize dates : avec soixante-dix œuvres, elle montrait une image absente, ou celle d'une autre œuvre.
+   Remplace ici l'ancienne page « Repères » de temps.js (openGF), dessinée pour treize dates : elle demandait des images (a/m-*.jpg) qui ne sont pas là, et ses soixante-dix années se chevauchaient.
    temps.js appelle __grand(œuvre) ; la plaque de verre est celle de bandeau.js (.oex). */
 (function () {
   'use strict';
