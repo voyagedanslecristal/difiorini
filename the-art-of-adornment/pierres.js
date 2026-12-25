@@ -24,7 +24,9 @@
     if (!window.TAOAPierre3D) return;
     if (!DATA) { if (DATA === null) { DATA = 0; fetch(BASE + 'lexique.json').then(function (r) { return r.json(); }).then(function (d) { DATA = d; construire(); }); } return; }
     if (!MOTEUR) MOTEUR = window.TAOAPierre3D.creer(); if (!MOTEUR) return;
-    document.documentElement.classList.add('lp', 'lp-' + V);
+    /* ordinateur, essais du 25 décembre, les pierres visibles sur l'échelle : ?ec=1 posées sur la règle (défaut), ?ec=2 la loupe, ?ec=3 du brut au poli, ?ec=0 l'échelle sans pierres */
+    var EC = (location.search.match(/[?&]ec=([0-3])/) || [])[1] || '1';
+    document.documentElement.classList.add('lp', 'lp-' + V, 'ec-' + EC);
     var P = {}; DATA.pierres.forEach(function (p) { P[p.n] = p; });
     var L = RANG.filter(function (n) { return P[n]; });
     /* les mots de l'interface suivent la langue du bandeau (les noms et les notices du lexique restent en français, comme sa page) */
@@ -43,7 +45,7 @@
       h = '<div class="lp-sn"><b class="lp-gn" aria-hidden="true"></b><span class="lp-p"><canvas data-px="460"></canvas></span><small class="lp-gs">' + T[4] + '</small>' +
         '<div class="lp-et"><span>' + T[0] + '</span><span>' + T[1] + '</span><span>' + T[2] + '</span><i></i></div>' +
         '<div class="lp-tx">' + L.map(function (n, i) { var f = formes(P[n]); return '<div data-i="' + i + '"><em>' + esc(f.brut) + ', puis ' + esc(f.taille) + '</em><p>' + esc(phrase(P[n])) + '</p><a href="' + lien(n) + '">' + T[3] + ' →</a></div>'; }).join('') + '</div></div>' +
-        '<ol class="lp-ec">' + L.map(function (n, i) { return '<li><a href="' + lien(n) + '" data-i="' + i + '"><span>' + esc(dur(P[n])) + '</span><img src="' + BASE + 'pierres/v/' + slug(n) + '.webp" alt="" width="40" height="40" loading="lazy"><b>' + esc(n) + '</b></a></li>'; }).join('') + '</ol>';
+        '<ol class="lp-ec">' + L.map(function (n, i) { return '<li><a href="' + lien(n) + '" data-i="' + i + '"><span>' + esc(dur(P[n])) + '</span><img src="' + BASE + 'pierres/v/' + slug(n) + '.webp" alt="" width="40" height="40" loading="lazy"><i class="lp-v">' + (EC === '3' ? '<img src="' + BASE + 'pierres/v/r/' + slug(n) + '-brut.webp" alt="" width="240" height="240" loading="lazy">' : '') + '<img src="' + BASE + 'pierres/v/r/' + slug(n) + '.webp" alt="" width="240" height="240" loading="lazy"></i><b>' + esc(n) + '</b></a></li>'; }).join('') + '</ol>';
     } else {
       h = '<div class="lp-rv"><div class="lp-nb" aria-hidden="true">' + L.map(function (n) { return '<b>' + esc(n) + '</b>'; }).join('') + '</div>' +
         '<div class="lp-tr">' + L.map(function (n, i) { return '<a href="' + lien(n) + '" data-i="' + i + '"><span class="lp-p"><canvas data-n="' + esc(n) + '" data-px="270"></canvas></span><b>' + esc(n) + '</b><small>dureté ' + esc(dur(P[n])) + '</small></a>'; }).join('') + '</div></div>';
@@ -65,7 +67,7 @@
       if (i !== S.cur) { S.inc = .72; S.va = .5; S.vi = 0; S.main = false; }
       S.cur = i; S.dep = t; [].forEach.call(pi.querySelectorAll('[data-i]'), function (e) { e.classList.toggle('on', +e.dataset.i === i); });
       if (gn) { gn.textContent = L[i]; gn.style.fontSize = '100px'; var w = gn.offsetWidth, W = sn.clientWidth || sn.parentNode.clientWidth; gn.style.fontSize = Math.min(250, 100 * W * .985 / w) + 'px'; }
-      teinte(L[i]);
+      teinte(L[i]); if (S.loupe) S.loupe();
     }
     pi.addEventListener('mousemove', function (e) { var r = pi.getBoundingClientRect(); S.mx = (e.clientX - r.left) / r.width * 2 - 1; S.my = (e.clientY - r.top) / r.height * 2 - 1; });
     pi.addEventListener('mouseleave', function () { S.mx = S.my = 0; });
@@ -98,6 +100,13 @@
       ec.addEventListener('pointerdown', function (e) { if (innerWidth > 760 || e.button) return; glisse = true; viser(e.clientX); });
       ec.addEventListener('pointermove', function (e) { if (glisse) viser(e.clientX); });
       ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (n) { ec.addEventListener(n, function () { glisse = false; }); });
+    }
+    /* la loupe (?ec=2, à la souris) : les pierres grossissent à l'approche du curseur, la pierre choisie reste la plus grande au repos */
+    if (ec && document.documentElement.classList.contains('ec-2')) {
+      var li = [].slice.call(ec.children), loupe = function (c) { li.forEach(function (e, i) { var d = i - c; e.style.setProperty('--k', (.52 + .68 * Math.exp(-d * d / 1.3)).toFixed(3)); }); };
+      loupe(S.cur); S.loupe = function () { if (!S.survol) loupe(S.cur); };
+      ec.addEventListener('mousemove', function (e) { var q = ec.getBoundingClientRect(); S.survol = true; loupe((e.clientX - q.left) / q.width * L.length - .5); });
+      ec.addEventListener('mouseleave', function () { S.survol = false; loupe(S.cur); });
     }
     var DUR = 13, tr = pi.querySelector('.lp-tr'), nb = pi.querySelector('.lp-nb'), A = tr ? [].slice.call(tr.children) : [];
     function image() {
