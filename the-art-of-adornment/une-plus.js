@@ -260,11 +260,6 @@
   function tout() { t = 0; savoirs(); if (q1('.pv-ar', host)) return; selection(); vitrine(); bandeau(); separe(); rubriques(); }
   new MutationObserver(function () { if (!t) t = requestAnimationFrame(tout); }).observe(host, { childList: true, subtree: true });
   tout(); matchMedia('(max-width:900px)').addEventListener('change', savoirs);
-  /* 25 décembre 2026 : une adresse en #rubrique-… (menu de la revue, sur les pages de l'Encyclopédie et du Lexique) ouvre la rubrique */
-  (function () {
-    var m = location.hash.match(/^#rubrique-([a-z]+)$/), n = 0; if (!m) return;
-    (function va() { var a = q1('nav.tb .hd-2 a[data-sec="' + m[1] + '"]'); if (a) { history.replaceState(history.state, '', location.pathname + location.search); a.click(); } else if (n++ < 40) setTimeout(va, 100); })();
-  })();
   /* 24 décembre 2026 : l'Encyclopédie et le Lexique, en italique, posés exactement sur la ligne de base des rubriques. Chaque navigateur arrondit la hauteur des lettres à sa façon : on mesure, puis on décale. */
   (function () {
     var nav = q1('nav.tb'), fait = '', tm = 0; if (!nav) return;

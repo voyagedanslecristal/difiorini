@@ -1,48 +1,28 @@
 /* The Art of Adornment · le retour à la revue (retour.js) */
-.rv-h,.rv-m,.rv-p,html:not(.rv) .rv-g{display:none}
-.rv-h,.rv-l,.rv-g,.rv-m a,.rv-p{color:var(--ink);text-decoration:none;white-space:nowrap}
-:is(.rv-h,.rv-l,.rv-g,.rv-a) i{display:inline-block;font:400 1.1em/1 var(--g);color:var(--red);margin-right:.5em;transition:transform .25s}
-@media (hover:hover){
-:is(.rv-h,.rv-l,.rv-g,.rv-a):hover i{transform:translateX(-4px)}
-:is(.rv-h,.rv-l,.rv-g,.rv-p,.rv-m a):hover{color:var(--red)}
-.et-bar nav a.rv-l:hover{color:var(--red)}
-}
-:is(.rv-h,.rv-l,.rv-g,.rv-p,.rv-m a):focus-visible{outline:1.5px solid var(--red);outline-offset:3px}
-.rv-h{align-items:center;padding:0 var(--m);border-bottom:.5px solid var(--h);background:var(--pa);font:400 17px/1 var(--g)}
-.rv-h em{font-style:normal}
+.rv-p{display:none}
+.rv-h,.rv-p{color:var(--ink);text-decoration:none;white-space:nowrap}
+.rv-h{display:flex;align-items:center;box-sizing:border-box;height:38px;padding:0 var(--m);border-bottom:.5px solid var(--h);background:var(--pa);font:400 17px/1 var(--g)}
+.rv-h i{font:400 1.1em/1 var(--g);color:var(--red);margin-right:.5em;transition:transform .25s}
+@media (hover:hover){:is(.rv-h,.rv-p):hover{color:var(--red)}.rv-h:hover i{transform:translateX(-4px)}}
+:is(.rv-h,.rv-p):focus-visible{outline:1.5px solid var(--red);outline-offset:-3px}
 
-/* 1 · en tête de la barre, séparé des deux ouvrages par un filet */
-.et-bar nav a.rv-l{position:relative;color:var(--ink);padding-right:30px;margin-right:0}
-.rv-l::after{content:'';position:absolute;right:0;top:0;bottom:0;width:1px;background:var(--ink);opacity:.35}
-
-/* page défilée, sur ordinateur : le même retour au-dessus du titre, dans le registre qui reste en haut */
-.et-g1 .rv-g{position:absolute;left:var(--m);top:11px;font:400 15.5px/1 var(--g);opacity:0;pointer-events:none;transition:opacity .3s,color .2s}
-html.et-bas .et-g1 .rv-g{opacity:1;pointer-events:auto}
-html.rv:not(.rv-2) .et-rg .et-rt{top:30px;font-size:22px}
-
+/* ordinateur : la ligne reste en haut ; le registre et les volets se posent dessous */
 @media (min-width:761px){
-  /* 2 · une ligne au-dessus de la page, qui ne la quitte jamais */
-  html.rv-2{--rvh:38px}
-  .rv-2 .rv-h{display:flex;height:38px;box-sizing:border-box;position:sticky;top:0;z-index:7}
-  html.rv-2 .et-rg{top:38px}
-  html.rv-2 .sl-app{top:calc(var(--rh) + 38px);height:calc(100vh - var(--rh) - 38px)}
-  /* 3 · les rubriques de la revue */
-  .rv-m{display:flex;align-items:center;gap:clamp(20px,3vw,46px);height:46px;padding:0 var(--m);border-bottom:1px solid var(--ink);font:400 10.5px/1 var(--o);letter-spacing:.2em;text-transform:uppercase}
-  .rv-m a{padding:10px 0;transition:color .2s}.rv-m .rv-a{font-weight:600}.rv-m .rv-a i{font-size:17px;letter-spacing:0;margin-right:9px;vertical-align:-1px}
+  .rv-h{position:sticky;top:0;z-index:7}
+  html.rv .et-rg{top:38px}
+  html.rv .sl-app{top:calc(var(--rh) + 38px);height:calc(100vh - var(--rh) - 38px)}
 }
-@media (max-width:1320px){.et-bar nav a.rv-l{padding-right:22px}}
-@media (min-width:1101px) and (max-width:1320px){.rv-1 .et-bar .et-wm{font-size:19px}.rv-1 .et-bar{font-size:16px;gap:16px}.rv-1 .et-bar nav,.rv-1 .et-ou{gap:18px}}
 
 /* téléphone : une ligne en haut de page ; « Accueil » dans la barre qui reste à l’écran */
 @media (max-width:760px){
-  .rv .rv-h{display:flex;height:44px}.rv .rv-l{display:none}
-  .rv .rv-p{display:flex}
-  .rv .et-pb{grid-template-columns:auto auto 1fr 44px 56px;column-gap:0}
-  .rv .et-pb .rv-p{justify-content:flex-start;margin-left:18px;padding:0 0 0 18px;font:400 11px/1 var(--o);letter-spacing:.17em;text-transform:uppercase;border-left:.5px solid var(--h);height:22px;align-self:center;position:relative}
+  .rv-h{height:44px}.rv .rv-p{display:flex}
+  .rv .et-pb{grid-template-columns:auto auto 1fr 44px 56px}
+  .rv .et-pb .rv-p{justify-content:flex-start;position:relative;align-self:center;height:22px;margin-left:18px;padding-left:18px;border-left:.5px solid var(--h);font:400 11px/1 var(--o);letter-spacing:.17em;text-transform:uppercase}
   .rv .et-pb .rv-p::before{content:'';position:absolute;inset:-17px -8px -17px 0}
   .rv .et-pb p{justify-self:end}.rv .et-pb p span{display:none}
+  html.rv.tl .tl-ix .tl-q .rv-p{display:flex;flex:none;height:48px;align-items:center;font:400 11px/1 var(--o);letter-spacing:.17em;text-transform:uppercase}
+  .rv .tl-q input{min-width:0;font-size:18px;text-overflow:ellipsis}
   .rv .tl-ht{grid-template-columns:minmax(0,1fr) auto 56px}
-  html.rv.tl .tl-ix .tl-q .rv-p{display:flex;flex:none;height:48px;align-items:center;font:400 11px/1 var(--o);letter-spacing:.17em;text-transform:uppercase}.rv .tl-q input{min-width:0;font-size:18px;text-overflow:ellipsis}
   html.rv .tl-ht .rv-p{padding:0 14px;height:46px;align-items:center;font:400 11px/1 var(--o);letter-spacing:.17em;text-transform:uppercase}
 }
-@media print{.rv-h,.rv-m,.rv-l,.rv-g{display:none!important}}
+@media print{.rv-h{display:none}}
