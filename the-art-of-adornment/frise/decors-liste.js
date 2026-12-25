@@ -54,8 +54,7 @@
   };
   /* L'eau de chaque époque, dans le sol (voir decors.js) : le chemin la longe, d'un âge à l'autre */
   window.__EAUX = [
-    { k: 0, c: 1, de: .4, a: 7.4, b: .66, m: .08, h: .022, col: [140, 160, 168] },      // la Préhistoire : l'eau de fonte des glaces, où le bison vient boire ; elle se perd dans le Nil, sans langue de terre
-    { k: 1, c: 1, de: -.6, a: 43.6, b: .62, m: .1, h: .03, col: [112, 142, 146] },      // l'Antiquité : le Nil
+    { k: 0, kk: 1, c: 1, de: .4, a: 50.03, b: .62, m: .1, h: .03, ph: 9.927, col: [140, 160, 168], col2: [112, 142, 146] },      // de la Préhistoire à l'Antiquité, une seule eau : la fonte des glaces, où le bison vient boire, devient le Nil
     { k: 2, c: -1, de: 1.2, a: 22.4, b: .64, m: .1, h: .03, col: [112, 134, 124] },     // le Moyen Âge : l’étang de la licorne ; l’arche au lierre se dresse sur l’autre rive
     { k: 3, c: 1, de: .2, a: 11.4, b: .64, m: .09, h: .028, col: [118, 146, 152] },     // la Renaissance : la rivière au pied de la villa
     { k: 4, c: 1, de: 3.6, a: 11.2, b: .82, x: 2.35, t: 1, h: .03, col: [122, 142, 136] },   // le Grand Siècle : un bassin de Versailles
