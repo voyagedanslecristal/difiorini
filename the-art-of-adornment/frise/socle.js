@@ -54,6 +54,7 @@
     'box-shadow:inset 0 1.5px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.95),inset 0 0 8px 1px rgba(126,150,132,.34),inset 0 -3px 2.5px rgba(160,188,170,.8),inset 0 -6px 7px -2px rgba(255,255,255,.95),inset 13px 0 13px -12px rgba(104,130,112,.7),inset -13px 0 13px -12px rgba(104,130,112,.7)}' +
     /* 2 : la perle */
     '.so-p{position:absolute;z-index:2;left:0;top:0;pointer-events:none;border-radius:50%;background:url(d/perle.webp) center/100% 100% no-repeat;box-shadow:0 5px 5px -2px rgba(62,44,20,.5),0 1px 1.5px rgba(62,44,20,.45);will-change:transform}' +
+    '@media (max-width:1000px){.so-im .zvyb kbd{display:none}}' +
     '@media (max-width:760px){.so-v{--rf:4.2px;box-shadow:0 -5px 10px -6px rgba(70,50,24,.42),0 1px 0 rgba(96,72,38,.32),0 7px 10px -7px rgba(70,50,24,.55)}.so-i{font-size:15px}.so-i b{font-size:20px}.so-im button.zim{font-size:15px;padding:6px 14px 8px}}' +
     '@media (prefers-reduced-motion:reduce){.so-w{transition:none!important}}';
   d.head.appendChild(css);
