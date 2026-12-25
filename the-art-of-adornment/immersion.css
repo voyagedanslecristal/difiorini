@@ -1,0 +1,65 @@
+/* Chaque rubrique s'ouvre sur son tableau : voir immersion.js. */
+.im-s,.im-w{--cd:'Libre Caslon Display','EB Garamond','Noto Serif SC',serif;--g:'EB Garamond','Noto Serif SC',serif;--iv:#FFF8EA}
+.im-s{position:relative;z-index:3;overflow:hidden;color:var(--iv)}
+.im-s *,.im-w *{box-sizing:border-box}
+.im-p{position:absolute;inset:0;overflow:hidden;background:#15110E}
+.im-z{position:absolute;inset:0;transform-origin:50% 40%;will-change:transform}
+.im-i{position:absolute;display:block;max-width:none}
+.im-f{-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.im-t{position:absolute;display:flex;justify-content:space-between;font:400 100px/1 'Libre Caslon Display','EB Garamond','Noto Serif SC',serif;color:var(--iv);white-space:nowrap;opacity:var(--in,1);will-change:transform}
+.im-t i{font-style:normal}.im-t .sp{width:.26em}
+.im-v{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(16,12,9,.42),rgba(16,12,9,0) 34%),linear-gradient(to top,rgba(14,11,9,.86),rgba(14,11,9,.62) 20%,rgba(14,11,9,0) 52%)}
+.im-b{position:absolute;left:10vw;right:10vw;bottom:30px}
+.im-e{display:grid;grid-template-columns:repeat(3,1fr);gap:4vw}
+.im-e a{color:var(--iv)!important;text-decoration:none!important}
+.im-e b{display:block;font:400 clamp(23px,1.95vw,38px)/1.08 var(--cd);text-wrap:balance}
+.im-e span{display:block;margin-top:9px;font:italic 400 clamp(15.5px,1.15vw,21px)/1.3 var(--g);opacity:.88;text-wrap:balance}
+.im-e a:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}
+.im-l{display:flex;gap:2.6vw;margin-top:34px;padding-top:15px;border-top:1px solid rgba(255,248,234,.32)}
+.im-l button{all:unset;cursor:pointer;font:400 clamp(15px,1.05vw,19px)/1.2 var(--cd);color:var(--iv);opacity:.72;padding-bottom:4px;border-bottom:1px solid transparent}
+.im-l button:is(.on,:hover){opacity:1}.im-l button.on{border-color:var(--iv)}.im-l button:focus-visible,.im-e a:focus-visible{outline:1px solid var(--iv);outline-offset:4px}
+.im-c{position:absolute;right:0;bottom:4px;margin:0;font:400 11.5px/1.2 var(--g);opacity:.6}
+/* le nom de la rubrique, au-dessus de l'encart qui la prolonge */
+.im-en{position:relative}
+.im-pr{position:absolute;z-index:6;left:50%;translate:-50% 0;top:-44px;white-space:nowrap;font:italic 400 17px/1.2 'EB Garamond','Noto Serif SC',serif;color:#26221E}
+.im-pr b{font:400 10px/1 Outfit,'Noto Sans SC',sans-serif;letter-spacing:.15em;text-transform:uppercase;margin-left:.3em}
+
+/* 1 · on habite le tableau, 3 · entrer par les lettres : les œuvres et les titres de la rubrique sont dans la scène */
+html:is(.im1,.im3) #host .pv-rs .n-rk{display:none!important}
+html:is(.im1,.im3) #host .pv-ct>.pv-rs{padding:0!important;margin-top:0!important;margin-bottom:0!important}
+.im1 .im-fond{position:absolute;left:0;right:0;top:0;height:0;z-index:0}
+html.im1:not(.nv-une) .im-fond{display:none}
+.im1 .im-w{position:absolute;left:0;right:0}.im1 .im-w{clip-path:inset(0)}.im1 .im-w>.im-p{position:fixed;inset:0 0 auto}
+html.im1 #host .pv-rs>.gp-fe,html.im1 #host .pv-rs>.gp-om{display:none!important}
+html.im1 #host .pv-ct>:is(.pv-rs,.im-en){translate:none!important}
+html.im1 #host .pv-ct>.pv-rs{transform:none!important}
+html.im #host .pv-ct>.nv:has(>.n-sel){translate:none!important}html.im1 #host .gp-fe.gp-avant{display:none!important}
+html.im1 #host .im-en{margin-top:120px!important;margin-bottom:150px!important}
+html.im1 #host .im-en>.gp-fe.gp-sec{background:#F1E9DA!important;box-shadow:0 0 60px rgba(8,6,4,.45)}
+.im1 .im-pr{color:#FFF8EA;text-shadow:0 0 14px rgba(8,6,4,.8);top:-72px}
+html.im1 #host .pv-ct>.tf.im-en{margin-top:0!important}
+.im3 .im-b{opacity:var(--in,1)}
+html.im3 #host .im-en{margin-top:96px!important}
+
+/* 2 · la fenêtre */
+.im2 .im-v{background:linear-gradient(to bottom,rgba(16,12,9,.28),rgba(16,12,9,0) 30%)}
+.im2 .im-b{top:22px;bottom:auto}.im2 .im-l{margin-top:0;padding-top:0;border:0;text-shadow:0 0 12px rgba(10,8,6,.7)}
+.im2 .im-t{text-shadow:0 0 30px rgba(16,12,9,.3)}
+html.im2 #host .pv-rs .n-rk .mj.mj.mj{translate:none!important}
+html.im2 #host .pv-ct>.pv-rs{padding-top:0!important}
+
+@media (max-width:900px){
+  .im-b{left:16px;right:16px;bottom:18px}
+  .im-e{display:block}.im-e a{display:block;padding:7px 0}.im-e b{font-size:24px}.im-e span{display:none}
+  .im-l{gap:20px;overflow-x:auto;scrollbar-width:none;margin-top:14px;padding-top:11px}.im-l button{white-space:nowrap;font-size:15px}.im-c{position:static;margin-top:9px;font-size:11px}
+  .im-pr{font-size:14px;top:-28px}.im1 .im-pr{top:-46px}
+  html.im1 #host .pv-ct>.im-en{margin-top:80px!important;margin-bottom:90px!important}html.im1 #host .pv-ct>.tf.im-en{margin-top:0!important}
+  html.im3 #host .pv-ct>.im-en{margin-top:60px!important}
+  .im2 .im-c{display:none}
+}
+/* 1 · la frise repose sur sa bande de papier, d'un bord à l'autre */
+html.im1 #host .pv-ct>.tf.im-en{margin-top:0!important;margin-bottom:0!important;padding-top:58px!important;background:#EDE3D1;box-shadow:0 0 0 100vmax #EDE3D1;clip-path:inset(0 -100vmax)}
+html.im1 #host .pv-ct>.tf.im-en>.gp-fe{display:none!important}
+.im1 .tf>.im-pr{color:#26221E;text-shadow:none;top:20px}
+.im1 .im-e,.im1 .im-l{text-shadow:0 0 16px rgba(10,8,6,.65)}
+@media (max-width:900px){html.im1 #host .pv-ct>.tf.im-en{padding-top:40px!important}.im1 .tf>.im-pr{top:12px}}
