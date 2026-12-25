@@ -105,17 +105,17 @@
        uX : l'autre rive (0 : elle va jusqu'à l'horizon), 1 pour un bassin de pierre aux bords droits, l'ampleur des méandres, la hauteur du talus ; uY : sa couleur profonde.
        uI : les caps où se tiennent les pièces plantées de ce côté : bord intérieur, instant, arrondi, demi-profondeur (signe : le côté) ; uN : ceux du chemin, où passe une œuvre : elle ne flotte jamais sur l'eau */
     'float terre(vec2 p,vec4 W,vec4 X){float s=max((p.y-uC.y)/uC.z,.0015),x=(p.x-uC.x)/(s*uR.x)*W.z,z=uZ+1.05/s,o=1.-X.y;' +
-    ' float n=.5*sin(z*1.31+x*.7+W.x)+.32*sin(z*2.27-x*1.3+2.3*W.x),m=(.6*sin(z*4.1+x*2.1+W.x)+.4*sin(z*7.3-x*3.+1.7*W.x))*smoothstep(.05,.2,s);' +      // des courbes franches, comme aux ciseaux : jamais un bord effrangé
-    ' float l=W.w+o*(X.z*(sin(z*.62+W.x)+.5*sin(z*1.37+2.*W.x))+n*.05+m*.016)-x;' +
+    ' float n=.5*sin(z*1.31+x*.7+W.x)+.32*sin(z*2.27-x*1.3+2.3*W.x),m=(.6*sin(z*4.1+x*2.1+W.x)+.4*sin(z*7.3-x*3.+1.7*W.x))*smoothstep(.05,.2,s),v=X.z<0.?smoothstep(.02,.3,s):1.;' +      // des courbes franches, comme aux ciseaux : jamais un bord effrangé
+    ' float l=W.w+o*v*(abs(X.z)*(sin(z*.62+W.x)+.5*sin(z*1.37+2.*W.x))+n*.05+m*.016)-x;' +
     ' for(int i=0;i<3;i++){vec4 f=uN[i];if(f.w*W.z*o>0.)l=max(l,(1.-length(vec2(max(0.,(x-f.x)/f.z),(z-f.y)/f.w)))*f.z*.8+o*(n*.06+m*.016));}' +
-    ' float q=max(W.x-z,z-W.y);l=max(l,q*mix(.2,1.,X.y)+3.*max(0.,q-.55)+o*n*.3);if(X.x>0.)l=max(l,x-X.x+o*(n*.2+m*.05));' +
+    ' float q=max(W.x-z,z-W.y);l=max(l,q*mix(.2,1.,X.y)+3.*max(0.,q-.55)+o*n*(X.z<0.?.07:.3));if(X.x>0.)l=max(l,x-X.x+o*(n*.2+m*.05));' +
     ' for(int i=0;i<4;i++){vec4 f=uI[i];if(f.w*W.z>0.)l=max(l,(1.-length(vec2(max(0.,(f.x-x)/f.z),(z-f.y)/f.w)))*f.z*.8+o*(n*.2+m*.07));}' +
     ' return l;}' +
     /* une pièce plantée au bord de l'eau s'y reflète : J, sa place à l'écran (gauche, pied, largeur, hauteur) ; K : son pied dans l'image, retournée ou non, présence, voile d'air */
     'vec4 mire(sampler2D t,vec4 J,vec4 K,vec2 p,float r){float d=p.y-J.y,u=(p.x+r*(.25+d/J.w)-J.x)/J.z,v=K.x-d/J.w;if(K.y>.5)u=1.-u;' +
     ' vec4 q=texture2D(t,clamp(vec2(u,v),vec2(.002),vec2(.998)));q.a*=step(0.,d)*step(0.,u)*step(u,1.)*step(0.,v)*K.z;return q;}' +
-    'vec3 eau(vec3 c,vec2 p,float s,vec2 w,vec3 gc,float gr,vec4 W,vec4 X,vec3 Y){float dy=p.y-uC.y,la=1.-smoothstep(10.,16.,W.x-uZ);vec3 c0=c;if(la<.004)return c;' +      // la : une eau encore lointaine sort peu à peu de la brume
-    ' float t=terre(p,W,X),e=clamp(.5-t/max(fwidth(t),1e-5),0.,1.)*smoothstep(.008,.03,s),h=X.w*s*uC.w;' +
+    'float DE=0.;vec3 eau(vec3 c,vec2 p,float s,vec2 w,vec3 gc,float gr,vec4 W,vec4 X,vec3 Y){float dy=p.y-uC.y,lo=X.y>.5&&X.z>0.?X.z:10.,la=1.-smoothstep(lo,lo*1.6,W.x-uZ);vec3 c0=c;if(la<.004)return c;' +      // la : une eau encore lointaine sort peu à peu de la brume ; lo : à quelle distance (m, pour un bassin)
+    ' float t=terre(p,W,X),e=clamp(.5-t/max(fwidth(t),1e-5),0.,1.)*smoothstep(.008,.03,s),h=X.w*s*uC.w;e*=mix(1.,smoothstep(0.,.12,-t),DE);' +      // DE : là où une autre eau est déjà peinte, celle-ci y entre sans rive, d'une couleur à l'autre
     ' float t2=terre(p-vec2(0.,h),W,X),f=clamp(.5+t2/max(fwidth(t2),1e-5),0.,1.);' +                // la terre juste au-dessus : on voit son talus
     ' float t3=terre(p-vec2(0.,h*2.3),W,X),f3=clamp(.5+t3/max(fwidth(t3),1e-5),0.,1.);' +
     ' float a=texture2D(uG,vec2(w.x*.23,w.y*.83-uV*.012)).r,b=texture2D(uG,vec2(w.x*.57+uV*.004,w.y*2.1+uV*.02)).b,r=(b-.5)*uC.w*(.012+.1*s);' +
@@ -132,8 +132,8 @@
     ' float air=1.-exp(-s*17.);E=mix(B,E,air);T=mix(c,T,smoothstep(.07,.2,s));' +
     ' if(X.y>.5){float k0=max(fwidth(t),1e-5),g1=clamp(.5+(.052-t)/k0,0.,1.)*(1.-e),g2=clamp(.5+(.062-t)/k0,0.,1.)*(1.-e),z0=uZ+1.05/s,jt=step(.965,fract(z0*.9))*smoothstep(.06,.2,s);' +        // un bassin : sa margelle de pierre, ses joints
     '  vec3 P=mix(vec3(.875,.85,.785),B,.25)*(.93+.16*texture2D(uG,vec2(w.x*.9,w.y*.5)).r)*(1.-.2*jt);c=mix(c,c*.7,g2*(1.-exp(-s*20.)));c=mix(c,mix(B,P,air),g1);T=P*vec3(.72,.68,.62);T=mix(B,T,air);}' +
-    ' else c*=1.-(1.-e)*.15*clamp(.5+(.022-t)/max(fwidth(t),1e-5),0.,1.)*smoothstep(.07,.22,s);' +                                 // la terre mouillée au bord
-    ' return mix(c0,mix(c,mix(E,T,f),e),la);}' +
+    ' else c*=1.-(1.-DE)*(1.-e)*.15*clamp(.5+(.022-t)/max(fwidth(t),1e-5),0.,1.)*smoothstep(.07,.22,s);' +                                 // la terre mouillée au bord
+    ' DE=max(DE,e*la);return mix(c0,mix(c,mix(E,T,f),e),la);}' +
     'void main(){vec2 p=vec2(gl_FragCoord.x,uR.y-gl_FragCoord.y);' +
     ' float dy=p.y-uC.y,s=max(dy/uC.z,.0015);' +
     ' vec2 w=vec2((p.x-uC.x)/(s*uC.w),(1.05/s+uZ)*1.02);' +                                 // le sol, en hauteurs de scène : il avance avec nous
@@ -201,7 +201,7 @@
   function fd(k) {
     var f = FONDS[k] || NUL, q;
     if (f.p && PORT) { if (!f._p) { f._p = {}; for (q in f) if (q !== 'p' && q !== '_p') f._p[q] = f[q]; for (q in f.p) f._p[q] = f.p[q]; } f = f._p; }
-    if (f.f && !TX[f.f] && gl) TX[f.f] = tex('d/' + f.f + '.webp?v=9', 0); return f;
+    if (f.f && !TX[f.f] && gl) TX[f.f] = tex('d/' + f.f + '.webp?v=10', 0); return f;
   }
   function v3(u, c) { gl.uniform3f(u, c[0] / 255, c[1] / 255, c[2] / 255); }
   function pose(f, sfx, W, H, D, zoom, hy) {                    // une toile : sa taille à l'écran, sa ligne d'horizon, ses fondus
@@ -279,7 +279,7 @@
 
   /* ───────── l'eau ───────── */
   /* Une eau par époque (window.__EAUX, decors-liste.js) : k, l'époque ; c, son côté ; de et a, où elle commence et finit, comptés depuis le titre de l'époque ; b, l'écart de sa rive
-     à l'axe en largeurs de scène (bp sur un téléphone) ; x, l'autre rive (rien : elle va jusqu'à l'horizon) ; t : 1, un bassin aux bords droits ; m, l'ampleur des méandres ;
+     à l'axe en largeurs de scène (bp sur un téléphone) ; x, l'autre rive (rien : elle va jusqu'à l'horizon) ; t : 1, un bassin aux bords droits ; m, l'ampleur des méandres (moins de zéro : une rive de plus en plus calme au loin ; pour un bassin : à quelle distance il sort de la brume) ;
      h, la hauteur du talus ; col, sa couleur profonde. Les pièces plantées de son côté s'avancent dessus chacune sur son cap, et s'y reflètent. ?eau=0 la retire */
   var EAUX = /[?&]eau=0/.test(Q) ? [] : window.__EAUX || [], EN = 0, EW = new Float32Array(8), EX = new Float32Array(8), EY = new Float32Array(6), EI = new Float32Array(16), EG = new Float32Array(12), EJ = new Float32Array(8), EK = new Float32Array(8), EM = [null, null], MIR = {}, REF = [];
   function eaux(z, Kk, W, H, it) {
@@ -287,11 +287,11 @@
     EAUX.forEach(function (e) {
       if (EN > 1 || !Kk[e.k]) return; var a = Kk[e.k].z + e.de + K, b = Kk[e.k].z + e.a + K; if (b < z + .2 || a > z + 60) return;
       var j = EN * 4; EW[j] = a; EW[j + 1] = b; EW[j + 2] = e.c; EW[j + 3] = W <= 760 ? e.bp || e.b * 1.3 : e.b; EX[j] = e.x || 0; EX[j + 1] = e.t || 0; EX[j + 2] = e.m || 0; EX[j + 3] = e.h || .03;
-      for (var i = 0; i < 3; i++) EY[EN * 3 + i] = e.col[i] / 255; cote.push([e.c, a, b, e.k]); EN++;
+      for (var i = 0; i < 3; i++) EY[EN * 3 + i] = e.col[i] / 255; cote.push([e.c, a, b, e.k, e.t ? 0 : 3]); EN++;
     });
     if (!EN) return;
-    /* les caps vont aux quatre pièces les plus proches devant nous : aucune ne doit marcher sur l'eau */
-    L.filter(function (q) { var Z = q.zp + K, d = Z - z; return q.c.pi && q.X >= 1.5 && q.c.y == null && d > -1 && d < 60 && cote.some(function (e) { return e[3] === q.k && e[0] === q.c.c && Z > e[1] - 3 && Z < e[2] + 3; }); })
+    /* les caps vont aux quatre pièces les plus proches devant nous : aucune ne doit marcher sur l'eau. Au bout d'un bassin, une pièce est déjà sur la terre : la margelle reste droite */
+    L.filter(function (q) { var Z = q.zp + K, d = Z - z; return q.c.pi && q.X >= 1.5 && q.c.y == null && d > -1 && d < 60 && cote.some(function (e) { return e[3] === q.k && e[0] === q.c.c && Z > e[1] - 3 && Z < e[2] + e[4]; }); })
       .sort(function (a, b) { return a.zp - b.zp; }).slice(0, 4).forEach(function (q) {
       var Z = q.zp + K, j = n++ * 4; EI[j] = q.X + .5; EI[j + 1] = Z + .5; EI[j + 2] = .95; EI[j + 3] = q.c.c * (q.c.cap || 2.2);
     });
