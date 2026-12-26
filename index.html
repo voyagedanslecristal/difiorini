@@ -9,7 +9,7 @@
   <meta name="description" content="Creative & Strategic Director · Art & Jewellery Historian · Writer & Art Critic. Selected works for De Beers, Cartier, and Chopard." />
   <!-- polices et bibliothèques servies par le site lui-même : la page ne dépend plus de serveurs tiers pour s'afficher -->
   <link rel="preload" href="/lib/fonts/eb-garamond-r-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link id="app-pre" rel="preload" as="script" href="/app/8e4605e5.js">
+  <link id="app-pre" rel="preload" as="script" href="/app/7dab211c.js">
   <style>
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -619,7 +619,7 @@
     }
   </style>
 
-<link rel="stylesheet" href="/registre.css?v=15">
+<link rel="stylesheet" href="/registre.css?v=16">
 <style id="strip-css">
 /* ===== Bandeau supérieur : manchette en Garamond italique (langues à gauche, LinkedIn et courriel à droite) ===== */
 :root{--sth:36px}
@@ -2610,32 +2610,24 @@ function ScrollCue({ show }) {
 /* ===== À propos : panneaux de verre sur l'architecture, de la nuit au jour ===== */
 const RG = {
   en: {
-    unique: ["What an agency distributes among many hands", "is here the work of one."],
     does: "In practice", write: "Write to me", offers: "What I offer", gains: "What a Maison gains",
     doText: "I conceive the strategy, the narrative and the images of jewellery and watchmaking Maisons, from original research in the history of art and jewellery.",
     offer: [["Research", "Original studies in the history of art, jewellery, myths and symbols, drawn from primary sources."], ["Strategy", "Positioning, brand narrative, identity and communications, for the Maison or for a collection."], ["Creation", "Creative direction, films, texts, art books and installations, through to delivery."]],
-    resultLead: "The insight born of research reaches the final image intact,", resultEnd: "without being rewritten by successive teams.",
   },
   fr: {
-    unique: ["Ce qu’une agence répartit entre de nombreuses mains", "relève ici d’une seule."],
     does: "Concrètement", write: "M’écrire", offers: "Ce que je propose", gains: "Ce qu’une Maison y gagne",
     doText: "Je conçois la stratégie, le récit et les images des Maisons de joaillerie et d’horlogerie, à partir d’une recherche originale en histoire de l’art et du bijou.",
     offer: [["Recherche", "Études originales en histoire de l’art, du bijou, des mythes et des symboles, menées aux sources premières."], ["Stratégie", "Positionnement, récit de marque, identité et communication, pour la Maison ou pour une collection."], ["Création", "Direction créative, films, textes, livres d’art et installations, jusqu’à la livraison."]],
-    resultLead: "L’intuition née de la recherche atteint l’image finale intacte,", resultEnd: "sans être réécrite par des équipes successives.",
   },
   it: {
-    unique: ["Ciò che un’agenzia divide fra molte mani", "è qui opera di una sola."],
     does: "In concreto", write: "Scrivimi", offers: "Che cosa propongo", gains: "Che cosa ci guadagna una Maison",
     doText: "Concepisco la strategia, il racconto e le immagini delle Maison di gioielleria e orologeria, a partire da una ricerca originale in storia dell’arte e del gioiello.",
     offer: [["Ricerca", "Studi originali di storia dell’arte, del gioiello, dei miti e dei simboli, condotti sulle fonti primarie."], ["Strategia", "Posizionamento, racconto di marca, identità e comunicazione, per la Maison o per una collezione."], ["Creazione", "Direzione creativa, film, testi, libri d’arte e installazioni, fino alla consegna."]],
-    resultLead: "L’intuizione nata dalla ricerca arriva intatta all’immagine finale,", resultEnd: "senza essere riscritta da squadre successive.",
   },
   zh: {
-    unique: ["在代理公司，工作分散于众人之手；", "在这里，由一人完成。"],
     does: "具体而言", write: "写信给我", offers: "我提供什么", gains: "品牌从中获得什么",
     doText: "我以艺术史与珠宝史的原创研究为起点，为珠宝与钟表世家构思策略、叙事与影像。",
     offer: [["研究", "基于一手资料，对艺术史、珠宝、神话与象征展开原创研究。"], ["策略", "为品牌或单个系列制定定位、品牌叙事、形象与传播。"], ["创作", "创意指导、影片、文本、艺术书籍与装置，直至交付。"]],
-    resultLead: "源于研究的洞见完整抵达最终影像，", resultEnd: "不被一个又一个团队改写。",
   },
 };
 const RG_MAIL = "mailto:laurarachel.dubos@gmail.com";
@@ -2648,47 +2640,8 @@ function Rv({ as = 'div', className = '', children, ...p }) {
 }
 const useCols = () => { const { L, t } = useRG(); return KW_PATH.map(s => ({ lab: s[0], ti: t(s[1]), a: t(s[2][0]), b: t(s[2][1]), li: s[3] })).concat([{ lab: "Result", ti: t("Integrated authorship,").replace(/[,，]$/, ''), a: '', b: t("a strategic advantage from insight to execution."), li: [] }]); };
 
-/* le tracé : une seule ligne monte de la source au résultat, chaque étape s'éclaire à son passage */
-function ExpertiseStage() {
-  const { t } = useRG(); const cols = useCols();
-  const box = useRef(null), svg = useRef(null), stop = useRef([0, 0, 0, 1]), raf = useRef(0), pos = useRef(0);
-  const [lit, setLit] = useState(rgStill() ? 3 : -1), [done, setDone] = useState(rgStill), [cur, setCur] = useState(3);
-  const phone = () => window.innerWidth < 900;
-  const paint = p => { pos.current = p; const b = box.current; if (!b) return; b.style.setProperty('--p', p); const f = svg.current.querySelector('.f'); const T = f.getTotalLength(); f.style.strokeDasharray = T; f.style.strokeDashoffset = T * (1 - p); };
-  const draw = () => {
-    const b = box.current; if (!b) return; const w = b.clientWidth, c = w / 4, s = Math.max(34, Math.min(60, w * .042)), y = [3 * s, 2 * s, s, 0];
-    b.style.setProperty('--s', s + 'px');
-    const to = n => { let d = 'M6,' + (y[0] + 6); for (let j = 1; j <= n; j++) { const a = (j - 1) * c + 6, z = j * c + 6, last = j === 3; d += ' C' + (a + c * .55) + ',' + (y[j - 1] + 6) + ' ' + (z - c * (last ? .3 : .55)) + ',' + (y[j] + 6 + (last ? s * .55 : 0)) + ' ' + z + ',' + (y[j] + 6); } return d; };
-    const sv = svg.current; sv.setAttribute('width', w); sv.setAttribute('height', 3 * s + 14); const f = sv.querySelector('.f'), g = sv.querySelector('.b');
-    f.setAttribute('d', to(3)); const T = f.getTotalLength(); stop.current = [0, 1, 2, 3].map(n => { if (!n) return 0; g.setAttribute('d', to(n)); return g.getTotalLength() / T; }); g.setAttribute('d', to(3)); paint(pos.current);
-  };
-  useEffect(() => {
-    if (rgStill()) pos.current = 1; draw(); const ro = new ResizeObserver(draw); ro.observe(box.current);
-    if (rgStill()) return () => ro.disconnect();
-    let live = true, t0 = 0;
-    const run = ts => { if (!live) return; if (!t0) t0 = ts; const x = Math.min(1, (ts - t0) / 5200), p = x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; paint(p); setLit(stop.current.filter(v => v <= p + .012).length - 1); if (x < 1) raf.current = requestAnimationFrame(run); else setDone(true); };
-    const io = new IntersectionObserver(es => { if (!phone() && es.some(e => e.isIntersecting)) { io.disconnect(); raf.current = requestAnimationFrame(run); } }, { threshold: .4 }); io.observe(box.current);
-    /* téléphone : la ligne descend avec le doigt */
-    const sc = () => { if (!phone() || !box.current) return; const r = box.current.getBoundingClientRect(), p = Math.max(pos.current, Math.min(1, Math.max(0, (window.innerHeight * .72 - r.top) / r.height))); paint(p); const col = [...box.current.querySelectorAll('.st-c')]; setLit(col.filter(e => e.offsetTop <= p * r.height + 4).length - 1); };
-    window.addEventListener('scroll', sc, { passive: true }); sc();
-    return () => { live = false; cancelAnimationFrame(raf.current); ro.disconnect(); io.disconnect(); window.removeEventListener('scroll', sc); };
-  }, []);
-  /* ensuite, la ligne suit la souris : elle revient à l'étape montrée, puis repart */
-  const go = i => { if (!done || phone()) return; setCur(i); paint(i === 3 ? 1 : Math.max(.004, stop.current[i])); };
-  return (
-    <div className={"st" + (done ? " done" : "")} ref={box} onMouseLeave={() => go(3)}>
-      <svg ref={svg} aria-hidden="true"><defs><linearGradient id="rggr" gradientUnits="objectBoundingBox"><stop offset="0" stopColor="#9c7c44" /><stop offset="1" stopColor="#f6ead0" /></linearGradient></defs><path className="b" /><path className="f" /></svg>
-      {cols.map((c, i) => (
-        <article key={i} className={"st-c c" + i + (i <= lit ? " lit" : "") + (done && i > cur ? " off" : "")} onMouseEnter={() => go(i)}>
-          <i className="kw-dot st-d" /><small>{t(c.lab)}</small><h3>{c.ti}</h3><p className="kw-lead">{c.a && <b>{c.a}</b>}<span>{c.b}</span></p>
-          {c.li.length > 0 && <ul className="kw-sk">{c.li.map(x => <li key={x}>{t(x)}</li>)}</ul>}
-        </article>))}
-    </div>
-  );
-}
-
 /* les étapes l'une après l'autre ; à côté, le fil descend et garde un brin de chacune */
-function ExpertiseFil({ v }) {
+function ExpertiseFil() {
   const { t } = useRG(); const cols = useCols();
   const box = useRef(null), svg = useRef(null);
   const [lit, setLit] = useState(rgStill() ? 3 : -1);
@@ -2696,7 +2649,7 @@ function ExpertiseFil({ v }) {
     const b = box.current, sv = svg.current, still = rgStill(); let G = null, cur = 0, raf = 0, n = -1, live = true;
     const build = () => {
       const w = b.clientWidth, h = b.clientHeight, ph = window.innerWidth < 900, cs = [...b.querySelectorAll('.fl-c')], y = cs.map(c => c.offsetTop + 6);
-      const x = ph ? [8, 8, 8, 8] : v === 'b' ? [w / 2 - 22, w / 2 + 22, w / 2 - 22, w / 2] : [30, 92, 30, 61];
+      const x = ph ? [8, 8, 8, 8] : [w / 2 - 22, w / 2 + 22, w / 2 - 22, w / 2];
       sv.setAttribute('width', w); sv.setAttribute('height', h);
       const seg = (k, o) => { const a = y[k], z = y[k + 1], q = (z - a) * .5; return 'M' + x[k] + ',' + a + ' C' + (x[k] + o) + ',' + (a + q) + ' ' + (x[k + 1] + o) + ',' + (z - q) + ' ' + x[k + 1] + ',' + z; };
       const e = ph ? 9 : 34, off = [[], [e], [e, -e]]; let H = '<defs><linearGradient id="flgr" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="' + y[0] + '" y2="' + y[3] + '"><stop offset="0" stop-color="#8f7140"/><stop offset="1" stop-color="#f6ead0"/></linearGradient></defs>';
@@ -2712,14 +2665,14 @@ function ExpertiseFil({ v }) {
     };
     /* le fil avance avec la lecture et ne revient pas en arrière */
     let last = 0;
-    const step = ts => { raf = 0; if (!live) return; const dt = last ? Math.min(80, ts - last) : 16, T = Math.min(G.y[3] + 2, window.innerHeight * .7 - b.getBoundingClientRect().top), d = T - cur; if (d < .5) { last = 0; return; } last = ts; show(cur + Math.min(d, d * (1 - Math.exp(-dt / 190)) + .3)); raf = requestAnimationFrame(step); };
+    const step = ts => { raf = 0; if (!live) return; const dt = last ? Math.min(400, ts - last) : 16, T = Math.min(G.y[3] + 2, window.innerHeight * .74 - b.getBoundingClientRect().top), d = T - cur; if (d < .5) { last = 0; return; } last = ts; show(cur + Math.min(d, d * (1 - Math.exp(-dt / 190)) + .3)); raf = requestAnimationFrame(step); };
     const sc = () => { if (!raf) raf = requestAnimationFrame(step); };
     build(); if (still) show(G.y[3] + 2); else { window.addEventListener('scroll', sc, { passive: true }); sc(); }
     const ro = new ResizeObserver(build); ro.observe(b);
     return () => { live = false; cancelAnimationFrame(raf); ro.disconnect(); window.removeEventListener('scroll', sc); };
-  }, [v]);
+  }, []);
   return (
-    <div className={"fl v-" + v + (lit === 3 ? " done" : "")} ref={box}>
+    <div className={"fl v-b" + (lit === 3 ? " done" : "")} ref={box}>
       <svg ref={svg} aria-hidden="true" />
       {cols.map((c, i) => <i key={i} className={"kw-dot fl-n" + (i <= lit ? " lit" : "") + (i === 3 ? " z" : "")} />)}
       {cols.map((c, i) => (
@@ -2747,8 +2700,6 @@ function Profile() {
     set(); const ro = new ResizeObserver(set); ro.observe(document.body); window.addEventListener('resize', set);
     return () => { ro.disconnect(); window.removeEventListener('resize', set); window.__jour = null; };
   }, []);
-  const [fil, setFil] = useState((/[?&]fil=([abc])/.exec(window.location.search) || [])[1] || window.__fil || 'a');
-  useEffect(() => { window.__setFil = setFil; }, []);
   return (
     <div className="page-wrap about-wrap ap">
       <section className="ap-row ap-nom">
@@ -2768,7 +2719,7 @@ function Profile() {
       </Panneau>
       <Panneau ti={t("Expertise")} note={<Marge n={2} side="l" />} className="ap-exp">
         <p className="kw-cap">{t("A single author, from the source to the final cut.")}</p>
-        {fil === 'a' ? <ExpertiseStage /> : <ExpertiseFil key={fil} v={fil} />}
+        <ExpertiseFil />
         <Rv className="kw-why"><p>{t("Because the same person reads the archives, writes the strategy and directs the film, nothing is lost between understanding a Maison and expressing it. The insight drawn from research reaches the final image intact, without being rewritten by successive teams.")}</p><p>{t("Decisions are taken in one conversation instead of passing through a chain of approvals, which shortens every timeline and keeps costs legible. The Maison deals with a single interlocutor who answers for the whole, and confidential material never leaves that circle.")}</p></Rv>
         <p className="kw-fn">{t("What an agency distributes among many hands is here the work of one. The historian who reads the archives is also the strategist who positions the Maison and the director who films it, so that an idea crosses every stage without translation. The Maison gains a coherence no relay can offer, and the discretion of a single confidant.")}</p>
       </Panneau>
