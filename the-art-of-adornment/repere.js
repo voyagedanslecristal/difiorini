@@ -1,12 +1,11 @@
-/* The Art of Adornment · LE REPÈRE, dans la marge de gauche (26 décembre 2026).
-   Laura-Rachel : « je veux juste un repère élégant sur la gauche ». Rien d'autre ne change dans la page.
-   Le nom de la rubrique est écrit à la verticale, comme au dos d'un livre ; en descendant, il glisse et laisse la place au suivant.
-   À côté, en italique, l'encart que l'on traverse. Encre sur le papier, ivoire sur les images à fond perdu (frise, voyage).
-   Au téléphone, pas de marge : la barre du haut suffit. ?rp=1 pour l'essayer. */
+/* The Art of Adornment · LE REPÈRE, dans la marge de gauche (26 décembre 2026) : un objet, pas une liste. Rien d'autre ne change dans la page.
+   ?rp=1 le signet : un ruban de soie pend de la barre ; sa couleur et son nom changent là où passe le bord de la rubrique suivante.
+   ?rp=2 le sautoir : un rang de perles descend avec la page, une pierre par rubrique.
+   ?rp=3 la miniature : un ovale peint, le tableau de la rubrique, que la rubrique suivante recouvre en montant. */
 (function () {
   'use strict';
-  var B = window.TAOA; if (!B || !B.host || !/[?&]rp=1/.test(location.search)) return;
-  var H = document.documentElement, host = B.host, large = matchMedia('(min-width:901px)'); H.classList.add('repe');
+  var B = window.TAOA, RP = (location.search.match(/[?&]rp=([123])/) || [])[1]; if (!B || !B.host || !RP) return;
+  var H = document.documentElement, host = B.host, large = matchMedia('(min-width:901px)'); H.classList.add('repe', 'repe' + RP);
   /* la barre du haut et le repère changent de rubrique au même moment */
   window.TAOA_SEUIL = function () { return large.matches ? innerHeight * .45 : B.nav.getBoundingClientRect().height + 110; };
   var R = ['heritage', 'diamonds', 'markets', 'maisons', 'clients'], EN = [
@@ -30,26 +29,35 @@
     var mj = L[0] && q('.mj', L[0].el); if (L.length < 5 || !mj) return; P = L;
     var s = lg + L.map(function (p) { return p.n; }).join(); if (s === sig) return; sig = s; der = '';
     if (box) box.remove(); box = document.createElement('nav'); box.className = 'repe-b'; box.setAttribute('aria-label', { fr: 'Repère de lecture', en: 'Where you are', it: 'Dove siete', zh: '当前位置' }[lg] || '');
-    var ol = '<ol>' + L.map(function (p) { return '<li><button type="button"><span>' + p.n + '</span></button><em></em></li>'; }).join('') + '</ol>';
-    box.innerHTML = '<div>' + ol + '</div><div class="iv" aria-hidden="true">' + ol.replace(/<button/g, '<button tabindex="-1"') + '</div>'; document.body.appendChild(box);
-    [].forEach.call(box.querySelectorAll('button'), function (b, i) { b.onclick = function () { scrollTo({ top: P[i % 5].el.getBoundingClientRect().top + scrollY - 20, behavior: 'smooth' }); }; });
+    var noms = '<div class="rn"><button type="button"><b></b><em></em></button></div>';
+    box.innerHTML = RP === '1' ? '<div class="ru">' + L.map(function (p, k) { return '<button type="button" class="c" data-r="' + R[k] + '"><span><b>' + p.n + '</b><em></em></span></button>'; }).join('') + '</div>'
+      : RP === '2' ? '<i class="fil"></i>' + L.map(function (p, k) { return '<button type="button" class="pi" data-r="' + R[k] + '" aria-label="' + p.n + '"></button>'; }).join('') + noms + noms.replace('rn', 'rn rni')
+      : '<div class="ov">' + L.map(function (p, k) { return '<button type="button" class="c" data-r="' + R[k] + '" aria-label="' + p.n + '"></button>'; }).join('') + '</div>' + noms + noms.replace('rn', 'rn rni');
+    document.body.appendChild(box);
+    [].forEach.call(box.querySelectorAll('[data-r]'), function (b, i) { b.onclick = function () { scrollTo({ top: P[i].el.getBoundingClientRect().top + scrollY - 20, behavior: 'smooth' }); }; });
   }
-  /* le bas du paysage de la frise : dessous, c'est de nouveau du papier, avec son titre et sa vitre */
-  function sol(f, r) { return r.bottom - r.height * .132; }
+  function sol(r) { return r.bottom - r.height * .132; }
   function pas() {
     requestAnimationFrame(pas); if (!box || !P.length || !large.matches) return;
     var h = innerHeight, m = h * .45, T = P.map(function (p) { return p.el.getBoundingClientRect().top; }), v = q('.pv-ct .vit', host), fin = v ? v.getBoundingClientRect().bottom : 1e6;
     var vis = H.classList.contains('nv-une') && T[0] < h * .6 && fin > h * .55; H.classList.toggle('repe-vu', vis); if (!vis) return;
-    var i = 0, y, d = ''; T.forEach(function (t, k) { if (t < m) i = k; });
-    var j = -1; P[i].e.forEach(function (e, k) { var r = e.el.getBoundingClientRect(), t = q('iframe', e.el); if (r.top < h * .5 && !(e.el.matches('.tf') && t && sol(t, t.getBoundingClientRect()) < h * .72)) j = k; });
-    var A = box.children, li = A[0].firstChild.children, s = i + '|' + j;
-    if (s !== der) { der = s; [].forEach.call(A, function (a) { [].forEach.call(a.firstChild.children, function (l, k) { l.classList.toggle('on', k === i); l.classList.toggle('en', k === i && j >= 0); if (k === i && j >= 0) ecrire(l.lastChild, P[i].e[j].n); }); }); }
-    /* le ruban des noms : immobile dans une rubrique, il glisse au moment où la suivante entre dans la page */
-    var c = [].map.call(li, function (l) { return l.offsetTop + l.firstChild.offsetHeight / 2; }), y = c[0];
-    for (var k = 1; k < 5; k++) { var g = cl((h * .8 - T[k]) / (h * .55)); y += (c[k] - c[k - 1]) * g * g * (3 - 2 * g); }
-    box.style.setProperty('--y', y.toFixed(1) + 'px');
-    ['.tf iframe', '.vtb'].forEach(function (x) { var e = q(x, host), r = e && e.getBoundingClientRect(); if (!r || r.left > 4) return; var a = Math.max(0, r.top), b = Math.min(h, x === '.vtb' ? r.bottom : sol(e, r)); if (b > a) d += 'M0 ' + a.toFixed(1) + 'H200V' + b.toFixed(1) + 'H0z'; });
-    A[1].style.clipPath = d ? 'path("' + d + '")' : 'inset(100%)'; A[0].style.clipPath = d ? 'path(evenodd,"M0 0H200V' + h + 'H0z' + d + '")' : 'none';
+    var i = 0, d = ''; P.forEach(function (p, k) { if (RP === '3' ? bord(p.el) < h * .47 : T[k] < m) i = k; });
+    var J = P.map(function (p) { var j = -1; p.e.forEach(function (e, k) { var r = e.el.getBoundingClientRect(); if (r.top < h * .5 && !(RP === '2' && e.el.matches('.tf'))) j = k; }); return j; }), s = i + '|' + J;
+    if (s !== der) { der = s;
+      if (RP === '1') [].forEach.call(box.querySelectorAll('.c'), function (c, k) { var e = q('em', c); if (J[k] >= 0) ecrire(e, P[k].e[J[k]].n); c.classList.toggle('en', J[k] >= 0); });
+      [].forEach.call(box.querySelectorAll('.rn'), function (n) { ecrire(q('b', n), P[i].n); if (J[i] >= 0) ecrire(q('em', n), P[i].e[J[i]].n); n.classList.toggle('en', J[i] >= 0); });
+      [].forEach.call(box.querySelectorAll('[data-r]'), function (c, k) { c.classList.toggle('on', k === i); }); }
+    box.style.setProperty('--nh', Math.round(B.nav.getBoundingClientRect().bottom) + 'px');
+    /* le bord de chaque rubrique traverse l'objet à l'endroit exact où il traverse la page */
+    if (RP !== '2') { var o = box.firstChild, ob = o.getBoundingClientRect(); [].forEach.call(o.children, function (c, k) {
+      var a = k ? bord(P[k].el) - ob.top : 0, z = k < 4 ? bord(P[k + 1].el) - ob.top : ob.height; a = Math.max(0, Math.min(ob.height, a)); z = Math.max(a, Math.min(ob.height, z));
+      c.style.visibility = z > a ? 'visible' : 'hidden'; c.style.clipPath = 'inset(' + a.toFixed(1) + 'px 0 ' + (ob.height - z).toFixed(1) + 'px 0)'; if (RP === '1') c.style.setProperty('--t', Math.max(30, a + 26).toFixed(1) + 'px'); }); }
+    else { var x = 0, g; for (var k = 1; k < 5; k++) { g = cl((h - T[k]) / (h * .75)); x += g * g * (3 - 2 * g); }
+      var f = cl((m - T[i]) / Math.max(1, (i < 4 ? T[i + 1] : fin) - T[i])); box.style.setProperty('--x', (x + (f - .5) * .12).toFixed(4)); box.style.setProperty('--i', i); box.style.setProperty('--v', cl(1.75 - Math.abs(i - x) * 4).toFixed(3)); }
+    if (RP === '1') return;
+    ['.tf iframe', '.vtb'].forEach(function (x) { var e = q(x, host), r = e && e.getBoundingClientRect(); if (!r || r.left > 4) return; var a = Math.max(0, r.top), b = Math.min(h, x === '.vtb' ? r.bottom : sol(r)); if (b > a) d += 'M0 ' + a.toFixed(1) + 'H200V' + b.toFixed(1) + 'H0z'; });
+    var A = box.querySelectorAll('.rn'); A[1].style.clipPath = d ? 'path("' + d + '")' : 'inset(100%)'; A[0].style.clipPath = d ? 'path(evenodd,"M0 0H200V' + h + 'H0z' + d + '")' : 'none';
   }
+  function bord(e) { return (q(':scope > .gp-fe', e) || e).getBoundingClientRect().top; }
   setInterval(lire, 700); lire(); pas();
 })();
