@@ -35,11 +35,11 @@ nav.glass-nav .nav-strip{justify-content:flex-start}.nav-strip .nav-aoa{margin-r
 /* apparitions */
 .rv{opacity:0;filter:blur(4px);transform:translateY(16px);transition:opacity 1.3s ease,filter 1.3s ease,transform 1.5s cubic-bezier(.19,.8,.25,1)}.rv.in{opacity:1;filter:none;transform:none}
 /* les phrases, dans les marges */
-.ap-n{position:absolute;top:44%;width:min(196px,calc((100vw - 100%)/2 - 56px))}.ap-n.r{left:calc(100% + 26px)}.ap-n.l{right:calc(100% + 26px);text-align:right}.ax-nom .ap-n.r{left:calc(50% + 330px + 40px)}
+.ap-n{position:absolute;top:44%;width:min(196px,calc((100vw - 100%)/2 - 92px))}.ap-n.r{left:calc(100% + 26px)}.ap-n.l{right:calc(100% + 26px);text-align:right}.ax-nom .ap-n.r{left:calc(50% + 330px + 40px)}
 .ap-n p{font-style:italic;font-size:19px;line-height:1.5;color:var(--t);text-shadow:0 0 18px rgba(5,9,24,calc(.7*(1 - var(--e,0)))),0 0 14px rgba(251,248,243,calc(.9*var(--e,0)))}.ap-n.rv{transform:translateX(34px);transition-duration:2s}.ap-n.l.rv{transform:translateX(-34px)}.ap-n.rv.in{transform:none}
 body.rga .lune-fiche{transition:opacity .5s}body.rga.rg-bas .lune-fiche{opacity:0}
 html[lang^=zh] .ax :is(em,h2,h3,b,p,a){font-style:normal}
-@media (max-width:1399px){.ax{--w:780px}.pas{width:calc(50% - 72px)}.pas.p1,.pas.p3{margin-left:calc(50% + 72px)}.ax-why{column-gap:144px}}
+@media (max-width:1479px){.ax{--w:780px}.pas{width:calc(50% - 72px)}.pas.p1,.pas.p3{margin-left:calc(50% + 72px)}.ax-why{column-gap:144px}}
 @media (max-width:1199px){.ap-n,.ap-n.l,.ax-nom .ap-n.r{position:static;width:auto;max-width:420px;margin:56px auto 0;text-align:center}.ax-voile i:first-child{background:rgba(5,9,24,.74)}.ax-voile i:last-child{background:rgba(251,248,243,.88)}}
 @media (max-width:899px){.ax-c>.ax-s,.ax-c>div>.ax-s{padding-left:56px;padding-right:6px}.ax-s{padding-top:130px}.ax-h{text-align:left;margin-bottom:52px}.ax-h h2{font-size:38px}.ax-h p.ax-do{font-size:22px;margin:20px 0 0;text-wrap:wrap}.ax .ax-cap{text-align:left;margin:72px 0 34px}
 .ax-l{display:block;padding:12px 0}.ax-l b{display:block;text-align:left}.ax-l span{display:block;margin-top:3px;max-width:none}.ax-l.big b{font-size:27px}
