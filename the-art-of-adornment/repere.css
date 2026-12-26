@@ -1,0 +1,18 @@
+/* Le repère dans la marge de gauche : voir repere.js. */
+.repe-b{display:none}
+@media (min-width:901px){
+  html.repe .repe-b{display:block;position:fixed;left:0;top:0;width:100px;height:100vh;z-index:30;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s;-webkit-mask:linear-gradient(transparent 12%,#000 32%,#000 68%,transparent 88%);mask:linear-gradient(transparent 12%,#000 32%,#000 68%,transparent 88%)}
+  html.repe-vu .repe-b{opacity:1;visibility:visible;transition:opacity .6s}
+}
+.repe-b>div{position:absolute;inset:0;color:#26221E}
+.repe-b>.iv{color:#FFF8EA;text-shadow:0 0 12px rgba(20,14,8,.7),0 0 3px rgba(20,14,8,.45)}
+.repe-b ol{list-style:none;margin:0;padding:0;position:absolute;left:clamp(16px,49.9px - 2.02vw,24px);top:50%;transform:translateY(calc(-1*var(--y,0px)));will-change:transform}
+.repe-b li{position:relative;padding:0 0 54px}
+.repe-b :is(span,em){writing-mode:vertical-rl;white-space:nowrap}
+.repe-b button{all:unset;display:block;box-sizing:border-box;cursor:pointer;pointer-events:auto;color:inherit!important;font:400 clamp(22px,1.9vw,38px)/1.1 'Libre Caslon Display','Noto Serif SC',serif!important;text-transform:uppercase;letter-spacing:.13em!important;opacity:.24;transition:opacity .6s}
+.repe-b span{display:block;color:inherit!important}
+.repe-b li.on button,.repe-b button:hover{opacity:1}
+.repe-b button:focus-visible{outline:1.5px solid #A12C1C;outline-offset:3px;opacity:1}
+.repe-b em{position:absolute;left:calc(clamp(22px,1.9vw,38px)*1.1 + 3px);top:1px;font:italic 400 clamp(14.5px,1.08vw,20px)/1.2 'EB Garamond','Noto Serif SC',serif;opacity:0;transition:opacity .5s}
+.repe-b li.en em{opacity:.85}
+@media (min-width:1800px){.repe-b ol{left:1.5vw}}
