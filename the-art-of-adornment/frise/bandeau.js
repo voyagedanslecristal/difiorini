@@ -192,13 +192,16 @@
     }
 
     function suit(st) {
-      var u = ouv(st.z), f = dr && dr.on ? dr.f : rang(st.z), xm, k, o, q, c = -1; if (fl < 0) fl = f; fl = vers(fl, f, dr ? 40 : 90);
+      var u = ouv(st.z), f = dr && dr.on ? dr.f : rang(st.z), xm, k, o, q, c = -1;
+      /* lâchée, la perle attend le paysage là où on l'a menée ; s'il s'arrête en route, elle le rejoint */
+      if (tn) { if (Math.abs(st.z - tn.z) > .002) { tn.z = st.z; tn.t = t0; } if (dr || Math.abs(f - tn.f) < .04 || t0 - tn.t > 700) tn = null; else { f = tn.f; u = st.it[f].k; } }
+      if (fl < 0) fl = f; fl = vers(fl, f, dr ? 40 : 90);
       /* la souris : au-dessus, elle ouvre l'époque ; près du fil, elle montre l'œuvre */
       hf = Math.max(0, hf - dt); o = dr && dr.on && !tel ? dr.xc : dr ? -1 : sx;
       if (dr && dr.on && tel) { k = st.it[Math.round(dr.f)].k; if (k !== he) { he = k; hf = 700; } } else if (o >= 0 && XC.length) { k = epoDe(o); if (k !== he) { he = k; hf = 700; } hv = !dr && sy > y3 - (REG ? 11 : 17) ? sous(o) : -1; } else if (he >= 0 && !dr) { he = -1; hf = 700; hv = -1; }
       range(u); if (dr && dr.on && !tel) dr.f = cl(fDe(dr.xc - off), 0, NP - 1); xm = xDe(fl);
       off = gl ? cl(wP / 2 - xm, wP - pad - (pad + Wt), 0) : 0; if (gl !== FR._g) { FR._g = gl; FR.classList.toggle('gl', gl); }
-      k = epo(st.z); if (dr && dr.on) k = st.it[Math.round(dr.f)].k;
+      k = epo(st.z); if (dr && dr.on || tn) k = st.it[Math.round(tn ? tn.f : dr.f)].k;
       q = [xm.toFixed(1), off.toFixed(1), u.toFixed(3), hv, k, onx, OW.map(function (v) { return v.toFixed(3); })].join(); if (q !== dk) {
         dk = q; var g = CV.getContext('2d'), a = -off - 2, b = -off + wP + 2; g.setTransform(D, 0, 0, D, 0, 0); g.clearRect(0, 0, wP, hP); g.translate(off, 0);
         /* le fil : d'or jusqu'à l'endroit où l'on est, seulement gravé ensuite */
@@ -217,7 +220,7 @@
       }
       if (tel && !invite(st) && DT[0]._i !== 1 && OW[0] < .4) { DT[0]._i = 1; DT[0].innerHTML = dates(0); WD[0] = DT[0].offsetWidth; }
       /* sur le papier : l'œuvre où l'on est (ou celle que l'on montre du doigt), et l'année qui court */
-      c = hv >= 0 ? hv : dr && dr.on ? Math.round(dr.f) : -1; var j0 = Math.round(fl), nr = c >= 0 ? c : Math.abs(st.it[j0].z - st.z) < 1.15 ? j0 : -1, iv = invite(st), tx = iv && c < 0 ? iv : nr >= 0 ? nomDe(nr) : '', ta = an(c >= 0 ? anDe(c) : st.yr);
+      c = hv >= 0 ? hv : dr && dr.on ? Math.round(dr.f) : tn ? tn.f : -1; var j0 = Math.round(fl), nr = c >= 0 ? c : Math.abs(st.it[j0].z - st.z) < 1.15 ? j0 : -1, iv = invite(st), tx = iv && c < 0 ? iv : nr >= 0 ? nomDe(nr) : '', ta = an(c >= 0 ? anDe(c) : st.yr);
       if (ta !== ae) { ae = ta; AN.innerHTML = ta; if (!PIED) { OE.style.right = (xP + 6 + AN.offsetWidth + 22) + 'px'; OE.style.maxWidth = Math.max(0, W - T.getBoundingClientRect().right - xP - AN.offsetWidth - 70) + 'px'; } }
       if (tx !== oe) { if (oe === null || MO) { ecritOeuvre(tx); of = 1; } else if (of > 0) of = -.001; oe = tx; }
       if (of < 1) { if (of < 0) { of -= dt / 170; if (of <= -1) { ecritOeuvre(oe); of = .001; } } else of = Math.min(1, of + dt / 260); OE.style.opacity = (of < 0 ? 1 + of : of).toFixed(3); }
@@ -232,8 +235,8 @@
     function tire(x) { if (Math.abs(x - dr.x) > 5) dr.on = true; dr.xc = x; if (dr.on) { dr.f = cl(tel ? dr.f0 - (x - dr.x) / 17 : fDe(x - off), 0, NP - 1); hv = -1; } }
     function epoDe(x) { x -= off; for (var k = 0; k < n - 1; k++) if (x < XC[k] + CW[k]) return k; return n - 1; }
     /* lâcher : là où l'on a tiré ; un simple clic : près du fil, l'œuvre ; au-dessus, l'époque */
-    function lache(non) { if (!dr) return; var o = dr; dr = null; if (non) { hv = -1; return; } tL = Date.now(); if (o.on) vaOeuvre(Math.round(o.f)); else if (o.y > y3 - (REG ? 11 : 17)) vaOeuvre(sous(o.x)); else vaEpoque(epoDe(o.x)); if (tel) hv = -1; }
-    var tL = 0;
+    function lache(non) { if (!dr) return; var o = dr; dr = null; if (non) { hv = -1; return; } tL = Date.now(); if (o.on) { var s = window.__zst(); tn = { f: Math.round(o.f), z: s.z, t: t0 }; vaOeuvre(tn.f); } else if (o.y > y3 - (REG ? 11 : 17)) vaOeuvre(sous(o.x)); else vaEpoque(epoDe(o.x)); if (tel) hv = -1; }
+    var tL = 0, tn = null;
     function yZ(e) { return e.clientY - PL.getBoundingClientRect().top; }
     PL.addEventListener('pointerdown', function (e) { if (e.button || bouton(e)) return; prend(xZ(e), yZ(e)); try { PL.setPointerCapture(e.pointerId); } catch (_) { } });
     PL.addEventListener('pointermove', function (e) { var x = xZ(e); if (e.pointerType === 'mouse') { sx = x; sy = yZ(e); } if (dr) tire(x); });
