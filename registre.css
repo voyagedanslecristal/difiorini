@@ -60,7 +60,6 @@
 .rg-note.rv{transform:none;opacity:1}.rg-note p{opacity:0;transition:opacity 1.2s ease .25s,transform 1.5s var(--ez) .2s}.rg-note.l{padding-left:22px}.rg-note.l i{left:0}.rg-note.l p{transform:translateX(-46px)}.rg-note.r{padding-right:22px;text-align:right}.rg-note.r i{right:0}.rg-note.r p{transform:translateX(46px)}.rg-note.in p{opacity:1;transform:none}
 .rg-enc-t{display:flex;justify-content:space-between;align-items:flex-end;gap:48px;padding-bottom:54px}.rg-enc-t .rg-uni{padding-bottom:0!important}.rg-enc-t .rg-note{max-width:230px;margin-bottom:12px}
 .rg-stage>.rg-note{position:absolute;right:var(--pad);bottom:84px;width:21.5%;color:#eadcb8}
-.cite .rg-note{display:none}.rg-cite{padding:130px var(--pad) 150px;color:var(--iv);background:rgba(14,21,38,.5)}.rg-cite p{font-style:italic;font-size:clamp(30px,3.7vw,60px);line-height:1.14;letter-spacing:-.012em;max-width:19em;padding:20px 0}.rg-cite p:nth-child(even){margin-left:auto;color:var(--or);text-align:right}
 .rg-sec .rg-note p{font-size:clamp(22px,1.72vw,27px);color:#7a5d2c}
 /* langues en code : EN FR IT */
 nav.glass-nav .nav-strip .nav-lang .lc{display:inline}nav.glass-nav .nav-strip .nav-lang .ln{display:none}
@@ -103,6 +102,6 @@ nav.glass-nav .nav-strip a.nav-aoa{font-size:15.5px}nav.glass-nav .nav-strip .na
 .rg-enc-t{display:block;padding-bottom:32px}.rg-enc-t .rg-note{margin:26px 0 0 auto}.rg-note p{font-size:23px}
 .rg-exp{display:block;padding-bottom:44px}.rg-exp h2,.rg-sec h2{font-size:60px}.rg-exp p{font-size:25px;padding-top:14px}.rg-stage>.rg-note{position:relative;right:auto;bottom:auto;width:82%;margin:46px 0 0 auto}
 .rg-sec header{display:block}.rg-sec header>p{text-align:left;justify-self:auto;max-width:none}.rg-sec .rg-note p{font-size:23px}.rg-sec .rg-note{position:relative;width:84%;top:auto;margin-top:26px}
-.rg-cite{padding:70px 20px 80px}.rg-cite p{font-size:29px}
 }
 @media (prefers-reduced-motion:reduce){.rg *,.rg *::before,.rg *::after{animation:none!important;transition:none!important}.rg-note p{opacity:1;transform:none!important}.rg-note i{transform:none!important}.up>span,.cx-l i,.rg-rule{transform:none!important}.cx-r span{opacity:1!important}}
+html[lang^=zh] .rg :is(em,h3,h4,p,a,dt){font-style:normal}

@@ -9,7 +9,7 @@
   <meta name="description" content="Creative & Strategic Director · Art & Jewellery Historian · Writer & Art Critic. Selected works for De Beers, Cartier, and Chopard." />
   <!-- polices et bibliothèques servies par le site lui-même : la page ne dépend plus de serveurs tiers pour s'afficher -->
   <link rel="preload" href="/lib/fonts/eb-garamond-r-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link id="app-pre" rel="preload" as="script" href="/app/4d524825.js">
+  <link id="app-pre" rel="preload" as="script" href="/app/055ecfbe.js">
   <style>
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -619,7 +619,7 @@
     }
   </style>
 
-<link rel="stylesheet" href="/registre.css?v=8">
+<link rel="stylesheet" href="/registre.css?v=10">
 <style id="strip-css">
 /* ===== Bandeau supérieur : manchette en Garamond italique (langues à gauche, LinkedIn et courriel à droite) ===== */
 :root{--sth:36px}
@@ -2591,6 +2591,36 @@ const RG = {
     word: "La parure, en sept langues",
     end: ["Parlons de", "votre Maison."],
   },
+  it: {
+    unique: ["Ciò che un’agenzia divide fra molte mani", "è qui opera di una sola."],
+    who: ["La storica che legge gli archivi", "è anche la stratega e la regista."],
+    does: "Che cosa faccio", offers: "Che cosa propongo", gains: "Che cosa ci guadagna una Maison",
+    doText: "Concepisco la strategia, il racconto e le immagini delle Maison di gioielleria e orologeria, a partire da una ricerca originale in storia dell’arte e del gioiello.",
+    offer: [["Ricerca", "Studi originali di storia dell’arte, del gioiello, dei miti e dei simboli, condotti sulle fonti primarie."], ["Strategia", "Posizionamento, racconto di marca, identità e comunicazione, per la Maison o per una collezione."], ["Creazione", "Direzione creativa, film, testi, libri d’arte e installazioni, fino alla consegna."]],
+    gain: [["Un’idea intatta", "dagli archivi all’immagine finale."], ["Un’unica interlocutrice", "responsabile dell’insieme."], ["Tempi più brevi", "le decisioni si prendono in una sola conversazione."], ["Un costo leggibile", "senza livelli di coordinamento."], ["La discrezione", "in un’unica cerchia di fiducia."]],
+    edu: "Formazione", write: "Scrivimi",
+    resultLead: "L’intuizione nata dalla ricerca arriva intatta all’immagine finale,", resultEnd: "senza essere riscritta da squadre successive.",
+    cross: ["Un’idea attraversa ogni tappa", "senza traduzione."],
+    agency: "In agenzia, l’idea passa di mano in mano", here: "Qui, non cambia mai mano",
+    roles: ["Uno storico", "Uno stratega", "Un regista"], me: ["La storica", "è anche la stratega", "e la regista"],
+    word: "L’ornamento, in sette lingue",
+    end: ["Parliamo della", "vostra Maison."],
+  },
+  zh: {
+    unique: ["在代理公司，工作分散于众人之手；", "在这里，由一人完成。"],
+    who: ["研读档案的历史学者，", "同时也是策略师与导演。"],
+    does: "我的工作", offers: "我提供什么", gains: "品牌从中获得什么",
+    doText: "我以艺术史与珠宝史的原创研究为起点，为珠宝与钟表世家构思策略、叙事与影像。",
+    offer: [["研究", "基于一手资料，对艺术史、珠宝、神话与象征展开原创研究。"], ["策略", "为品牌或单个系列制定定位、品牌叙事、形象与传播。"], ["创作", "创意指导、影片、文本、艺术书籍与装置，直至交付。"]],
+    gain: [["完整的理念", "从档案直至最终影像。"], ["唯一的对话者", "对整体负责。"], ["更短的周期", "一次对话即可作出决定。"], ["清晰的成本", "没有层层协调。"], ["保密", "信息只留在同一个信任圈内。"]],
+    edu: "教育背景", write: "写信给我",
+    resultLead: "源于研究的洞见完整抵达最终影像，", resultEnd: "不被一个又一个团队改写。",
+    cross: ["一个理念贯穿每个阶段，", "无需转译。"],
+    agency: "在代理公司，理念几经转手", here: "在这里，始终如一",
+    roles: ["一位历史学者", "一位策略师", "一位导演"], me: ["历史学者", "也是策略师", "也是导演"],
+    word: "“饰物”，七种语言",
+    end: ["谈谈", "您的品牌。"],
+  },
 };
 const RG_WORDS = { French: "parure", English: "adornment", German: "Schmuck", Italian: "ornamento", "Ancient Greek": "κόσμος", Latin: "ornamentum", Japanese: "装身具" };
 function useRG() { const lang = React.useContext(LangContext); const tr = useT(); return { L: RG[lang] || RG.en, lang, t: s => String(tr(s)).replace(/'/g, '’') }; }
@@ -2673,12 +2703,11 @@ const AB_CHAPTERS = [
             ["An Independent Practice", "Alongside this strategic dimension, Laura-Rachel maintains an independent artistic practice as a writer and visual artist.\n\nHer work explores the tangible heritage of objects and the intangible heritage of narratives, engaging with themes of time, metamorphosis, cosmology, and the sublime.\n\nHer interdisciplinary approach draws on ancient myths, symbolic systems, and material history, translating complex cultural structures into visual and textual forms."],
 ];
 function Profile() {
-  const { L, t, lang } = useRG();
+  const { L, t } = useRG();
   const day = useRef(null); useJour(day);
   const why = ["Because the same person reads the archives, writes the strategy and directs the film, nothing is lost between understanding a Maison and expressing it. The insight drawn from research reaches the final image intact, without being rewritten by successive teams.", "Decisions are taken in one conversation instead of passing through a chain of approvals, which shortens every timeline and keeps costs legible. The Maison deals with a single interlocutor who answers for the whole, and confidential material never leaves that circle."];
-  const cite = /[?&]citation\b/.test(window.location.search), facts = useFacts();
   return (
-    <div className={"rg rg-a" + (cite ? " cite" : "")}>
+    <div className={"rg rg-a"}>
       <Rv className="rg-hero">
         <div className="rg-top"><h1><span className="up"><span>Laura-Rachel</span></span><em className="up"><span>Dubos di Fiorini</span></em></h1></div>
         <i className="rg-rule in" /><p className="rg-role"><span>{t("Creative & Strategic Director")}</span><span>{t("Art & Jewellery Historian")}</span></p>
@@ -2691,7 +2720,6 @@ function Profile() {
           <Rv className="e3"><h3>{L.gains}</h3><ul>{L.gain.map(([a, b]) => <li key={a}><b>{a}</b><span>{b}</span></li>)}</ul></Rv>
         </div>
       </section>
-      {cite && <section className="rg-cite">{facts.map(x => <Rv as="p" key={x}>{x}</Rv>)}</section>}
       <section className="rg-stage">
         <Rv className="rg-exp"><h2><span className="up"><span>{t("Expertise")}</span></span></h2><p>{L.unique[0]} <em>{L.unique[1]}</em></p></Rv>
         <ExpertiseStage /><Aside n={2} side="r" />
@@ -2704,7 +2732,7 @@ function Profile() {
           <div className="rg-why">{why.map((x, i) => <Rv as="p" key={i}>{t(x)}</Rv>)}</div>
         </section>
         <RgSec ti={t("Clients")} a="Maisons and groups" b="across the luxury industry." note={<Aside n={1} side="l" />}>{KEY_LOGOS.map(([n, list]) => <Rv className="rg-row rg-lg" key={n}><h4>{t(n)}</h4><div>{list.map(([a, f, h]) => <span key={a}><img src={f} alt={a} style={{ height: Math.round(h * 1.8) + 'px' }} /></span>)}</div></Rv>)}</RgSec>
-        <RgSec ti={RG[lang] ? L.edu : t("Education")} a="From the Bauhaus to Christie's" b="a journey through art, luxury and its markets.">{KW_EDU.map(([n, xs]) => <Rv className="rg-row rg-ed" key={n}><h4>{t(n)}</h4><ul>{xs.map(([u, d]) => <li key={u}><b>{t(u)}</b><span>{t(d)}</span></li>)}</ul></Rv>)}</RgSec>
+        <RgSec ti={L.edu} a="From the Bauhaus to Christie's" b="a journey through art, luxury and its markets.">{KW_EDU.map(([n, xs]) => <Rv className="rg-row rg-ed" key={n}><h4>{t(n)}</h4><ul>{xs.map(([u, d]) => <li key={u}><b>{t(u)}</b><span>{t(d)}</span></li>)}</ul></Rv>)}</RgSec>
         <RgSec ti={t("Languages")} a="Living and ancient" b="from Latin to Japanese." note={<Aside n={3} side="l" />}>{KW_LANG.map(([n, xs]) => <Rv className="rg-row rg-la" key={n}><h4>{t(n)}</h4><ul>{xs.map(([l, v]) => <li key={l}><b>{t(l)}</b><span>{v ? t(v) : ''}</span><em lang={{ French: 'fr', English: 'en', German: 'de', Italian: 'it', "Ancient Greek": 'grc', Latin: 'la', Japanese: 'ja' }[l]}>{RG_WORDS[l]}</em></li>)}</ul></Rv>)}<p className="rg-word">{L.word}</p></RgSec>
         <Rv className="rg-end"><h2>{L.end[0]} <em>{L.end[1]}</em></h2><a href={RG_MAIL}>{L.write}</a></Rv>
       </div>
