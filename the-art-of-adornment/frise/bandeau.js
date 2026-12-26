@@ -97,6 +97,11 @@
     function vaEpoque(k) { var s = window.__zst(); if (!s.k[k]) return; tn = { f: -1, k: k, z: s.k[k].z + .02, y: s.z, t: t0 }; A.va(tn.z); }
     function an(v) { v = Math.round(v || 0); var m = v < 0 ? A.mots().av : v < 1000 ? A.mots().ap : ''; return A.mil(Math.abs(v)) + (m ? ' <small>' + m + '</small>' : ''); }
     function anDe(j) { var s = window.__zst(), y = String((window.__D[s.it[j].i] || {}).y || '').replace(/[\u2212\u2013-]/, '-').replace(/[^\d-]/g, ''); return parseInt(y, 10) || 0; }
+    /* arrêté devant une œuvre ou au seuil d'une époque, l'année est la leur, au chiffre près : le défilement s'arrête au point d'écran le plus proche, et l'année qui court tombait un an ou deux à côté de la date gravée au sol */
+    function annee(st) {
+      var j = Math.round(rang(st.z)), e = Math.abs(st.it[j].z - st.z), k = epo(st.z), f = k ? Math.abs(st.k[k].z - st.z) : 9;
+      return e < .15 ? mi(anDe(j), st.yr, sm(.03, .15, e)) : f < .2 ? mi(BD[k][0], st.yr, sm(.05, .2, f)) : st.yr;
+    }
     function nomDe(j) { var s = window.__zst(), c = s.cap && s.cap[s.it[j].i]; return c ? c[1] : ''; }
     /* la première fois, une phrase dit comment voyager ; elle s'en va au premier pas */
     function invite(st) { var h = invite.h || (invite.h = d.querySelector('.zhi')); if (invite.f || (h && h.classList.contains('off')) || st.z > st.mn + 1.2) { invite.f = 1; return ''; } return A.mots()[tel ? 'tel' : 'fri']; }
@@ -164,7 +169,7 @@
       }
       iv = invite(st); if (tel && !iv && DT[0]._i && PO[0] < .5) { DT[0]._i = false; DT[0].innerHTML = dates(0); WD[0] = DT[0].offsetWidth; dk = ''; }
       /* l'année qui court ; et, pendant que l'on tire la frise, l'œuvre que l'on atteindra */
-      c = dr && dr.on ? Math.round(dr.f) : tn ? tn.f : -1; tx = c >= 0 ? nomDe(c) : iv; ta = an(c >= 0 ? anDe(c) : st.yr); if (GT) { AN.style.opacity = c >= 0 && !tel ? 1 : 0; }
+      c = dr && dr.on ? Math.round(dr.f) : tn ? tn.f : -1; tx = c >= 0 ? nomDe(c) : iv; ta = an(c >= 0 ? anDe(c) : annee(st)); if (GT) { AN.style.opacity = c >= 0 && !tel ? 1 : 0; }
       if (ta !== ae) { ae = ta; AN.innerHTML = ta; ecritOeuvre(tx, c >= 0); }
       if (tx !== oe) { oe = tx; if (tx) ecritOeuvre(tx, c >= 0); OE.style.opacity = tx ? 1 : 0; }
       x = cl((st.z - st.mn) / (181 - st.mn), 0, 1); lu = lu < 0 ? x : vers(lu, x, 260); RE.style.transform = 'translate3d(' + (mi(.16, .86, lu) * W - 115).toFixed(1) + 'px,0,0)';
