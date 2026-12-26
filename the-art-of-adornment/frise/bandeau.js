@@ -94,8 +94,7 @@
     /* l'époque ouverte, en continu : la suivante grandit pendant que la précédente se referme, dans l'intervalle vide entre les deux */
     function ouv(z) { var k = epo(z), b = bornes(k); return k < n - 1 ? k + sm(b[1] - 2.6, b[1], z) : k; }
     function rang(z) { var it = window.__zst().it, m = it.length, j; if (z <= it[0].z) return 0; for (j = 0; j < m - 1; j++) if (z < it[j + 1].z) return j + (z - it[j].z) / Math.max(.01, it[j + 1].z - it[j].z); return m - 1; }
-    function vaEpoque(k) { var s = window.__zst(); if (s.k[k]) A.va(s.k[k].z + .02); }
-    function vaOeuvre(j) { var o = window.__zst().it[j]; if (o) A.va(o.z); }
+    function vaEpoque(k) { var s = window.__zst(); if (!s.k[k]) return; tn = { f: -1, k: k, z: s.k[k].z + .02, y: s.z, t: t0 }; A.va(tn.z); }
     function an(v) { v = Math.round(v || 0); var m = v < 0 ? A.mots().av : v < 1000 ? A.mots().ap : ''; return A.mil(Math.abs(v)) + (m ? ' <small>' + m + '</small>' : ''); }
     function anDe(j) { var s = window.__zst(), y = String((window.__D[s.it[j].i] || {}).y || '').replace(/[\u2212\u2013-]/, '-').replace(/[^\d-]/g, ''); return parseInt(y, 10) || 0; }
     function nomDe(j) { var s = window.__zst(), c = s.cap && s.cap[s.it[j].i]; return c ? c[1] : ''; }
@@ -146,20 +145,20 @@
       var u = ouv(st.z), k, o, q, c, x, iv, tx, ta;
       /* la place de la petite vitre d'en haut, relue de temps en temps : aucune œuvre ne s'arrête derrière elle (temps.js) */
       if (t0 - tP > 400) { tP = t0; q = IM.getBoundingClientRect(); if (q.width) window.ZPLA = [q.left - 12, q.bottom + (tel ? 8 : 14)]; }
-      /* lâchée, la frise attend le paysage là où on l'a menée ; s'il s'arrête en route, elle le rejoint */
-      if (tn) { if (Math.abs(st.z - tn.z) > .002) { tn.z = st.z; tn.t = t0; } if (dr || Math.abs(rang(st.z) - tn.f) < .04 || t0 - tn.t > 700) { tn = null; hf = 700; } else u = st.it[tn.f].k; }
+      /* lâchée ou touchée, la frise attend le paysage là où on l'a menée ; s'il s'arrête en route, elle le rejoint */
+      if (tn) { if (Math.abs(st.z - tn.y) > .002) { tn.y = st.z; tn.t = t0; } if (dr && dr.on || Math.abs(st.z - tn.z) < .1 || t0 - tn.t > 700) { tn = null; hf = 700; } else u = tn.k; }
       hf = Math.max(0, hf - dt); o = dr && dr.on && !tel ? dr.xc : dr ? -1 : sx; k = o >= 0 && SZ.length ? epoDe(o) : fo; if (k !== he) { he = k; hf = 700; }
       if (dr && dr.on && tel) u = uDe(dr.f); else if (he >= 0) u = he;
-      uu = uu < 0 ? u : vers(uu, u, dr && tel ? 45 : he >= 0 || hf > 0 || tn ? 120 : 40); if (Math.abs(uu - u) < .0008) uu = u; range(uu); if (dr && dr.on && !tel) dr.f = oeuvreDe(dr.xc);
+      uu = uu < 0 ? u : vers(uu, u, dr && tel ? 45 : he >= 0 || hf > 0 || tn ? 95 : 40); if (Math.abs(uu - u) < .0008) uu = u; range(uu); if (dr && dr.on && !tel) dr.f = oeuvreDe(dr.xc);
       if (gl !== FR._g) { FR._g = gl; FR.classList.toggle('gl', gl); }
-      k = dr && dr.on ? st.it[Math.round(dr.f)].k : tn ? st.it[tn.f].k : epo(st.z);
+      k = dr && dr.on ? st.it[Math.round(dr.f)].k : tn ? tn.k : epo(st.z);
       x = dr && dr.on && !tel ? dr.xc : he >= 0 ? XL[he] + WW[he] / 2 + off : tn ? XL[k] + WW[k] / 2 + off : xDe(st.z); gx = gx < 0 ? x : vers(gx, x, 130);
       q = [uu.toFixed(4), off.toFixed(1), gx.toFixed(1), k, he].join(); if (q !== dk) {
         dk = q; EC.style.transform = 'translate3d(' + gx.toFixed(1) + 'px,0,0)';
         for (var e = 0; e < n; e++) {
           var s = SZ[e] / G, w = WN[e] * s, xl = XL[e] + (WW[e] - w) / 2 + off, vu = xl + w > -40 && xl < W + 40; NB[e].style.visibility = vu ? 'visible' : 'hidden'; DT[e].style.visibility = vu ? 'visible' : 'hidden'; if (!vu) continue;
           NB[e].style.transform = 'translate(' + xl.toFixed(2) + 'px,' + (y1 - HN * s).toFixed(2) + 'px) scale(' + s.toFixed(5) + ')'; o = on ? sm(0, .5, PO[e]) : e === he || e === k ? 1 : 0; NB[e].style.opacity = mi(NUI ? .84 : .8, 1, o).toFixed(3);
-          if (!on) NB[e].style.webkitTextStroke = e === k ? '.45px' : '0px';
+          if (!on) NB[e].style.webkitTextStroke = e === (he >= 0 ? he : k) ? '.45px' : '0px';
           DT[e].style.transform = 'translate(' + cl(xl + w / 2 - WD[e] * f1 / 2, tel ? -1e4 : xP, 1e4).toFixed(2) + 'px,' + (y2 - HD * f1).toFixed(1) + 'px)' + (f1 < 1 ? ' scale(' + f1.toFixed(4) + ')' : ''); if (f1 < 1) DT[e].style.transformOrigin = '0 0'; DT[e].style.opacity = on ? sm(.5, .94, PO[e]).toFixed(3) : e === he || e === k ? 1 : .86;
         }
       }
@@ -182,7 +181,7 @@
     /* à l'ordinateur, la main parcourt la frise ; au téléphone, le doigt la tire */
     function tire(x) { if (Math.abs(x - dr.x) > 5) dr.on = true; dr.xc = x; if (dr.on && tel) dr.f = cl(dr.f0 - (x - dr.x) / 17, 0, NP - 1); }
     /* lâcher : là où l'on a tiré ; un simple clic : l'époque */
-    function lache(non) { if (!dr) return; var o = dr; dr = null; if (non) return; if (o.on) { tL = Date.now(); tn = { f: Math.round(o.f), z: window.__zst().z, t: t0 }; vaOeuvre(tn.f); } else if (o.c) vaEpoque(epoDe(o.x)); }
+    function lache(non) { if (!dr) return; var o = dr, n, q; dr = null; if (non) return; if (o.on) { tL = Date.now(); n = window.__zst(); q = n.it[Math.round(o.f)]; tn = { f: Math.round(o.f), k: q.k, z: q.z, y: n.z, t: t0 }; A.va(q.z); } else if (o.c) vaEpoque(epoDe(o.x)); }
     R.addEventListener('pointerdown', function (e) { if (e.button) return; prend(xZ(e)); dr.id = e.pointerId; });
     R.addEventListener('pointermove', function (e) { var x = xZ(e); if (e.pointerType === 'mouse') sx = x; if (dr) { tire(x); if (dr.on && !dr.cap) { dr.cap = 1; try { R.setPointerCapture(dr.id); } catch (_) { } } } });
     R.addEventListener('pointerup', function () { lache(); }); R.addEventListener('pointercancel', function () { lache(true); }); R.addEventListener('pointerleave', function () { sx = -1; if (dr && !dr.on) dr = null; });
