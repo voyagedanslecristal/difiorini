@@ -244,9 +244,9 @@
   }
   function leve() { if (cvs.style.opacity !== '') { cvs.style.transition = 'opacity .5s'; cvs.style.opacity = ''; } }   // la première vraie image est peinte : la toile paraît
   var PASSE = 2.7;                                          // le passage vers l'époque suivante : il commence quand sa dernière œuvre s'en va, il s'achève quand le titre de la suivante arrive
-  function fond(S, Kk, z, W, H, cm) {
+  function fond(S, Kk, z, W, H, cm, HT) {                    // H : la hauteur de la scène ; HT : celle de la toile, qui descend jusque sous la vitre du bas
     if (!glok) return;
-    var D = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(5.2e6 / (W * H))) * ECH, w = Math.round(W * D), h = Math.round(H * D);
+    var D = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(5.2e6 / (W * HT))) * ECH, w = Math.round(W * D), h = Math.round(HT * D);
     if (cvs.width !== w || cvs.height !== h) { cvs.width = w; cvs.height = h; dirty = 1; }
     /* l'époque où l'on est, celle qui vient, et le passage de l'une à l'autre : dans la brume, juste avant le seuil */
     var i = 0; while (i < Kk.length - 1 && z >= Kk[i + 1].z - .18 * PASSE) i++;
@@ -445,11 +445,11 @@
   function frame() {
     requestAnimationFrame(frame);
     var st = window.__zst && window.__zst(); if (!st || !st.on || !st.s || !st.k || !st.k.length) return;
-    var S = st.s, W = S.clientWidth, H = S.clientHeight, z = st.z;
+    var S = st.s, W = S.clientWidth, HT = S.clientHeight, VI = window.ZVITRE, vb = VI ? VI.h : 0, H = HT - vb, z = st.z;      // sous la vitre (bandeau.js), le paysage continue jusqu'en bas (HT) ; la scène, elle, se compose au-dessus (H)
     if (!box) { build(S, st.k); fond0(S); if (window.IntersectionObserver) new IntersectionObserver(function (e) { VUE = e[e.length - 1].isIntersecting ? 1 : 0; }).observe(S); }
     var cm = window.__zcam || CAM;
     FP.fill(0); FN = 0; REF = [];
-    var VI = window.ZVITRE, vb = VI ? VI.h : 0; if (vb !== VB) { VB = vb; box.style.bottom = vb ? vb + 'px' : ''; }
+    if (vb !== VB) { VB = vb; box.style.bottom = vb ? vb + 'px' : ''; }
     if (H !== H0) { L.forEach(function (q) { if (q.el) { box.removeChild(q.el); q.el = null; q.on = 0; } if (q.v) { q.v.parentNode.removeChild(q.v); q.v = null; } }); H0 = H; }
     if (!(tick++ % 20)) { RG = rect(S, '.zht'); RD = rect(S, '.zhy'); }
     if (!(tick % 3)) RT = titre(S, W);
@@ -472,7 +472,7 @@
         if (c.vo) vole(q, z, s, o, W, H, VX, VY);
         else if (c.y != null) plane(q, u, W, H, VY);
         else q.Y0 = VY + CH * (c.g || 1) * s + (c.e || 0) * q.Hp - q.Hp;   // g : une pièce de premier plan a son pied plus bas que l'écran
-        if (c.g) q.Y0 = Math.max(q.Y0, 1.1 * H - q.Hp);       // et son pied toujours sous le bas de la scène : sur un téléphone, où l'horizon est haut, les rochers de la caverne flottaient au-dessus du sol
+        if (c.g) q.Y0 = Math.max(q.Y0, Math.max(1.1 * H, HT) - q.Hp);       // et son pied toujours sous le bas de la scène : sur un téléphone, où l'horizon est haut, les rochers de la caverne flottaient au-dessus du sol
         if (c.g && c.h) q.Y0 = Math.min(q.Y0, -c.h * q.Hp);   // un premier plan garde toujours son haut au-dessus de l'écran : il n'a pas à paraître en transparence
         a = sm2((u / q.ua - .3) / .25);                    // elle sort de l'air du lointain
         var bi = c.c < 0 ? VX - (q.X0 + q.Wp * (1 - (o.m || 0))) : q.X0 + q.Wp * (o.m || 0) - VX;   // son bord intérieur (celui de ce qu'on en voit), compté depuis l'axe
@@ -484,7 +484,7 @@
         if (c.k) a *= sm2(((c.c < 0 ? -q.X0 : q.X0 + q.Wp - W) - .01 * q.Wp) / (.2 * q.Wp));    // un côté de feuille fondu reste hors de l'écran : la pièce ne paraît qu'une fois ce côté sorti
         if (c.tr) a *= 1 - sm2((u * W + c.tr * q.Wp - .49 * W) / (.11 * W));         // une ramure, une voûte ne restent pas en l'air quand leur pied est sorti de l'écran : la pièce s'en va avec lui
         if (c.h && !c.g) a *= sm2((-(q.Y0 + c.h * q.Hp)) / (.04 * H));               // une voûte, un haut coupé restent au-dessus de l'écran
-        show = a > .004 && q.X0 < W && q.X0 + q.Wp > 0 && q.Y0 < H;
+        show = a > .004 && q.X0 < W && q.X0 + q.Wp > 0 && q.Y0 < HT;
       }
       if (!show) { if (q.on) { q.el.style.visibility = 'hidden'; q.on = 0; if (q.v) q.v.style.visibility = 'hidden'; } return; }
       if (!q.el) make(q);
@@ -502,14 +502,14 @@
       if (EAUX.length && c.pi && c.y == null && q.X > 1.5) REF.push({ q: q, s: s, a: a });
       if (c.pi && !c.g && FN < 4) { var p0 = c.r ? 1 - c.pi[1] : c.pi[0], p1 = c.r ? 1 - c.pi[0] : c.pi[1], j4 = FN++ * 4; FP[j4] = q.X0 + (p0 + p1) / 2 * q.Wp; FP[j4 + 1] = q.Y0 + c.pi[2] * q.Hp; FP[j4 + 2] = c.c * (p1 - p0) / 2 * q.Wp; FP[j4 + 3] = a * (1 - .8 * q.hz); }
       if (!q.on) { q.el.style.visibility = 'visible'; q.on = 1; }
-      if (vb) derriere(q, VI, q.Y0 + q.Hp > H - vb && !q.ai);
+      if (vb) derriere(q, VI, q.Y0 + q.Hp > H && !q.ai);
       var t;                                               // la pièce la plus proche derrière chaque titre décide de sa couleur
       if (-di > zg && (t = couvre(q, RG))) { zg = -di; tg = t; }
       if (-di > zd && (t = couvre(q, RD))) { zd = -di; td = t; }
       if (RT && -di > zt && (t = couvre(q, RT))) { zt = -di; tt = t; }
     });
     if (glok && EAUX.length) { eaux(z, st.k, W, H, st.it); if (EN) vit(z); }
-    fond(S, st.k, z, W, H, cm);                              // le sol se peint après les pièces : il porte leur ombre
+    fond(S, st.k, z, W, H, cm, HT);                              // le sol se peint après les pièces : il porte leur ombre
     var t = (tg === 2 ? 'g' : '') + (td === 2 ? 'd' : '') + (tt === 2 ? 't' : '');
     if (vu !== mist) { mist = vu; S.classList.toggle('zdk', !!vu); }
     if (t !== tone) { tone = t; S.classList.toggle('zdkg', t.indexOf('g') >= 0); S.classList.toggle('zdkd', t.indexOf('d') >= 0); S.classList.toggle('zdkt', t.indexOf('t') >= 0); }

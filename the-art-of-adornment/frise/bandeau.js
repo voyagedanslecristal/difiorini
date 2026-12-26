@@ -32,9 +32,9 @@
     '.bd-v{position:absolute;inset:0;overflow:hidden;pointer-events:none}.bd-m{position:absolute;left:0;bottom:0;width:100%;transform-origin:50% 100%;transform:scale(' + LOUPE + ')}' +
     '.bd-m div{position:absolute;left:0;top:0;transform-origin:0 0;visibility:hidden}.bd-m img{position:absolute;left:0;top:0;width:100%;height:100%;display:block}.bd-m .r img{transform:scaleX(-1)}.bd-m i{display:none}' +
     '.bd-p{position:absolute;inset:0;-webkit-backdrop-filter:' + FLT + ';backdrop-filter:' + FLT + ';background:' + VOI + '}' +
-    '.bd-r{position:absolute;left:0;top:9px;bottom:0;width:230px;opacity:' + (NUI ? .5 : 1) + ';transform:translate3d(-400px,0,0)}.bd-r::before{content:"";position:absolute;inset:0;transform:skewX(-22deg);background:linear-gradient(90deg,rgba(255,255,255,0) 0,rgba(255,255,255,.24) .5%,rgba(255,255,255,.05) 66%,rgba(255,255,255,0) 66.4%,rgba(255,255,255,0) 75%,rgba(255,255,255,.15) 75.5%,rgba(255,255,255,.03) 99.5%,rgba(255,255,255,0) 100%)}' +
-    '.bd-e{position:absolute;left:0;right:0;top:0;height:14px;background:' + arete(9, AC[0], AC[1], AC[2]) + '}html.so3 .bd-e{background:' + arete(9, AN3[0], AN3[1], AN3[2]) + '}' +
-    '.bd-g{position:absolute;left:-260px;top:0;width:520px;height:9px;background:radial-gradient(50% 130% at 50% 0,rgba(255,255,255,1) 0,rgba(255,255,255,.92) 22%,rgba(255,255,255,0) 100%)}html.so3 .bd-g{background:radial-gradient(50% 130% at 50% 0,rgba(255,250,236,1) 0,rgba(255,240,208,.78) 22%,rgba(200,214,248,0) 100%)}' +
+    '.bd-r{position:absolute;left:0;top:7px;bottom:0;width:230px;opacity:' + (NUI ? .5 : 1) + ';transform:translate3d(-400px,0,0)}.bd-r::before{content:"";position:absolute;inset:0;transform:skewX(-22deg);background:linear-gradient(90deg,rgba(255,255,255,0) 0,rgba(255,255,255,.24) .5%,rgba(255,255,255,.05) 66%,rgba(255,255,255,0) 66.4%,rgba(255,255,255,0) 75%,rgba(255,255,255,.15) 75.5%,rgba(255,255,255,.03) 99.5%,rgba(255,255,255,0) 100%)}' +
+    '.bd-e{position:absolute;left:0;right:0;top:0;height:14px;background:' + arete(7, AC[0], AC[1], AC[2]) + '}html.so3 .bd-e{background:' + arete(7, AN3[0], AN3[1], AN3[2]) + '}' +
+    '.bd-g{position:absolute;left:-260px;top:0;width:520px;height:7px;background:radial-gradient(50% 130% at 50% 0,rgba(255,255,255,1) 0,rgba(255,255,255,.92) 22%,rgba(255,255,255,0) 100%)}html.so3 .bd-g{background:radial-gradient(50% 130% at 50% 0,rgba(255,250,236,1) 0,rgba(255,240,208,.78) 22%,rgba(200,214,248,0) 100%)}' +
     /* le titre, à la manière du logo */
     '.bd-t{position:absolute;left:0;top:0;margin:0;white-space:nowrap;font:400 60px/1 ' + CAS + ';letter-spacing:.03em;color:var(--t);pointer-events:none}' +
     '.bd-t i{font-family:' + BOD + ';font-style:italic;font-size:.9em;letter-spacing:0;margin:0 .05em}.bd-t em{font-family:' + BOD + ';font-style:italic;font-size:.95em;letter-spacing:.02em}.bd-t.cj{font-family:' + CJK + '}' +
@@ -52,12 +52,12 @@
     BV('') + '{position:relative;isolation:isolate;display:block;box-sizing:border-box;margin:0;opacity:1;transform:none;cursor:pointer;overflow:visible;font:400 24px/1 ' + CAS + ';letter-spacing:.02em;text-transform:none;white-space:nowrap;-webkit-text-stroke:.25px;padding:25px 30px 21px;border:0;border-radius:0;-webkit-tap-highlight-color:transparent;transition:color .5s,opacity .6s;' +
     (NUI ? 'color:#FBF5E8;background:linear-gradient(180deg,rgba(17,27,54,.8),rgba(10,17,38,.88));-webkit-backdrop-filter:blur(2.4px) saturate(.7);backdrop-filter:blur(2.4px) saturate(.7);box-shadow:0 16px 26px -14px rgba(10,16,34,.6)}'
       : 'color:#1E1711;background:' + LUI + ',linear-gradient(180deg,rgba(255,252,244,.2),rgba(255,252,244,.1) 60%,rgba(255,252,244,.2));-webkit-backdrop-filter:' + CLA + ';backdrop-filter:' + CLA + ';box-shadow:0 16px 26px -14px rgba(60,42,16,.55)}') +
-    BV('::before') + '{content:"";position:absolute;left:0;right:0;top:0;height:11px;pointer-events:none;background:' + (NUI ? arete(7, AN3[0], AN3[1], AN3[2]) : arete(7, AC[0], AC[1], AC[2])) + '}' +
+    BV('::before') + '{content:"";position:absolute;left:0;right:0;top:0;height:11px;pointer-events:none;background:' + (NUI ? arete(6, AN3[0], AN3[1], AN3[2]) : arete(6, AC[0], AC[1], AC[2])) + '}' +
     /* au survol, l'éclat court sur l'arête, et le verre s'éclaire */
-    BV('::after') + '{content:"";position:absolute;left:0;right:0;top:0;height:7px;pointer-events:none;opacity:0;background:radial-gradient(50% 130% at 50% 0,#fff 0,rgba(255,255,255,.9) 24%,rgba(255,255,255,0) 100%);transition:opacity .4s}' + BV(':hover::after') + '{opacity:1}' +
+    BV('::after') + '{content:"";position:absolute;left:0;right:0;top:0;height:6px;pointer-events:none;opacity:0;background:radial-gradient(50% 130% at 50% 0,#fff 0,rgba(255,255,255,.9) 24%,rgba(255,255,255,0) 100%);transition:opacity .4s}' + BV(':hover::after') + '{opacity:1}' +
     BV(':hover') + (NUI ? '{color:#fff!important;background:linear-gradient(180deg,rgba(30,45,86,.82),rgba(16,26,56,.9))!important}' : '{color:#120C07!important;background:' + LUI + ',linear-gradient(180deg,rgba(255,252,244,.46),rgba(255,252,244,.34) 60%,rgba(255,252,244,.46))!important}') +
     /* la nuit étoilée de la dernière époque : le petit verre s'assombrit avec le ciel */
-    (NUI ? '' : BV('', '.nui') + '{color:#FBF5E9;background:linear-gradient(112deg,rgba(236,242,255,0) 52%,rgba(236,242,255,.2) 52.4%,rgba(236,242,255,.04) 74%,rgba(236,242,255,0) 74.4%),rgba(236,242,255,.14);-webkit-backdrop-filter:blur(2.4px);backdrop-filter:blur(2.4px)}' + BV(':hover', '.nui') + '{color:#fff!important;background:rgba(236,242,255,.28)!important}') +
+    (NUI ? '' : BV('', '.nui') + '{color:#FBF5E9;background:linear-gradient(112deg,rgba(236,242,255,0) 52%,rgba(236,242,255,.16) 52.4%,rgba(236,242,255,.03) 74%,rgba(236,242,255,0) 74.4%),rgba(20,32,68,.5);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}' + BV(':hover', '.nui') + '{color:#fff!important;background:rgba(44,60,108,.6)!important}') +
     BV(' kbd') + '{font:italic 400 17px/1 ' + GAR + ';letter-spacing:0;text-transform:none;color:inherit;background:none;border:0;box-shadow:none;padding:0;margin:0 0 0 .7em;opacity:.7;-webkit-text-stroke:0}' +
     'html.so .bd-im button.zvyb,.bd-im .zvyb svg{display:none}html.so.zvoy .bd-im button.zvyb{display:block}html.so.zvoy .bd-im button.zim{display:none}' +
     'html.so button.zso,html.so button.oex{position:fixed;right:34px;top:30px}html.so button.zso{display:none}html.so.imm button.zso{display:block}html.so.imm.calme button.zso{opacity:0}' +
@@ -107,8 +107,9 @@
     function vers(v, c, tau) { return MO ? c : v + (c - v) * (1 - Math.exp(-dt / tau)); }
 
     /* ——— la mise en place ——— */
+    function cle() { return [A.titre(), innerWidth, innerHeight, d.fonts ? d.fonts.status : ''].join('|'); }
     function pose() {
-      var H = innerHeight, k = [A.titre(), innerWidth, H, d.fonts ? d.fonts.status : ''].join('|'), f, ft, lt, j, m, q; if (k === pk) return; pk = k; W = innerWidth;
+      var H = innerHeight, k = cle(), f, ft, lt, j, m, q; if (k === pk || R.offsetParent === null) return; pk = k; W = innerWidth;      // cachée (en immersion), la frise ne se mesure pas : elle se remettra en place en revenant
       tel = W <= 760; bas = !tel && H <= 800; on = !GT || tel; R.classList.toggle('tel', tel); f = cl(W / 1336, .8, 1.14); xP = tel ? 20 : Math.round(cl(W * .036, 30, 62));
       hP = GT ? (tel ? 126 : bas ? 130 : 154) : tel ? 118 : bas ? 128 : 150; R.style.height = hP + 'px'; BO.style.height = H + 'px'; window.ZVITRE = { h: hP, m: LOUPE, boite: BO };
       /* le titre, et l'année sur la même ligne */
@@ -157,9 +158,9 @@
         dk = q; EC.style.transform = 'translate3d(' + gx.toFixed(1) + 'px,0,0)';
         for (var e = 0; e < n; e++) {
           var s = SZ[e] / G, w = WN[e] * s, xl = XL[e] + (WW[e] - w) / 2 + off, vu = xl + w > -40 && xl < W + 40; NB[e].style.visibility = vu ? 'visible' : 'hidden'; DT[e].style.visibility = vu ? 'visible' : 'hidden'; if (!vu) continue;
-          NB[e].style.transform = 'translate3d(' + xl.toFixed(2) + 'px,' + (y1 - HN * s).toFixed(2) + 'px,0) scale(' + s.toFixed(5) + ')'; o = on ? sm(0, .5, PO[e]) : e === he || e === k ? 1 : 0; NB[e].style.opacity = mi(NUI ? .84 : .8, 1, o).toFixed(3);
+          NB[e].style.transform = 'translate(' + xl.toFixed(2) + 'px,' + (y1 - HN * s).toFixed(2) + 'px) scale(' + s.toFixed(5) + ')'; o = on ? sm(0, .5, PO[e]) : e === he || e === k ? 1 : 0; NB[e].style.opacity = mi(NUI ? .84 : .8, 1, o).toFixed(3);
           if (!on) NB[e].style.webkitTextStroke = e === k ? '.45px' : '0px';
-          DT[e].style.transform = 'translate3d(' + cl(xl + w / 2 - WD[e] * f1 / 2, tel ? -1e4 : xP, 1e4).toFixed(2) + 'px,' + (y2 - HD * f1).toFixed(1) + 'px,0)' + (f1 < 1 ? ' scale(' + f1.toFixed(4) + ')' : ''); if (f1 < 1) DT[e].style.transformOrigin = '0 0'; DT[e].style.opacity = on ? sm(.5, .94, PO[e]).toFixed(3) : e === he || e === k ? 1 : .86;
+          DT[e].style.transform = 'translate(' + cl(xl + w / 2 - WD[e] * f1 / 2, tel ? -1e4 : xP, 1e4).toFixed(2) + 'px,' + (y2 - HD * f1).toFixed(1) + 'px)' + (f1 < 1 ? ' scale(' + f1.toFixed(4) + ')' : ''); if (f1 < 1) DT[e].style.transformOrigin = '0 0'; DT[e].style.opacity = on ? sm(.5, .94, PO[e]).toFixed(3) : e === he || e === k ? 1 : .86;
         }
       }
       iv = invite(st); if (tel && !iv && DT[0]._i && PO[0] < .5) { DT[0]._i = false; DT[0].innerHTML = dates(0); WD[0] = DT[0].offsetWidth; dk = ''; }
@@ -193,6 +194,7 @@
       if (dr) { if (t === 'tire') tire(x - r.left); else if (t === 'leve' && dr.on) lache(); else dr = null; } return true;
     };
 
-    return { fond: true, pose: pose, suit: function (st, t) { dt = MO ? 1e4 : cl(t - t0, 0, 70) || 0; t0 = t; var u = st.z > NUIT; if (u !== nu) { nu = u; de.classList.toggle('nui', u); } if (W && R.offsetParent !== null) suit(st); }, titre: function () { pk = ''; } };
+    return { fond: true, pose: pose, suit: function (st, t) { dt = MO ? 1e4 : cl(t - t0, 0, 70) || 0; t0 = t; var u = st.z > NUIT; if (u !== nu) { nu = u; de.classList.toggle('nui', u); } var v = R.offsetParent !== null, V = window.ZVITRE; if (V && V.h !== (v ? hP : 0)) { V.h = v ? hP : 0; dispatchEvent(new Event('resize')); } if (v) { if (cle() !== pk) pose(); if (W) suit(st); } },      // en immersion, plus de vitre : le paysage reprend ses droits jusqu'en bas
+      titre: function () { pk = ''; } };
   };
 })();

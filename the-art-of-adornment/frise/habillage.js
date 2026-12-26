@@ -450,17 +450,17 @@
       S.style.setProperty('--dhf', B + 'px'); S.style.setProperty('--dhvs', w + 'px ' + h + 'px'); S.style.setProperty('--dhvp', Math.round(r.left - L) + 'px ' + Math.round(r.top - T) + 'px');
       S.style.setProperty('--dhv', 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '"><rect width="' + w + '" height="' + h + '" rx="' + rx + '"/></svg>') + '")');
     }
-    window.ZDEH = [T, V2 || FO ? 0 : B]; window.ZBAS = V2 ? B + (tel ? 12 : 44) : (FO ? B : 0) + (tel ? 12 : 18); window.ZHAUT = 12;
+    window.ZDEH = [T, V2 || FO ? 0 : B]; window.ZBAS = V2 ? B + (tel ? 12 : 44) : tel ? 12 : 18; window.ZHAUT = 12;
     /* au téléphone, l'œuvre s'arrête assez haut pour que son cartel tienne sous elle */
-    var H = Math.max(220, innerHeight - T - B), e = V2 || FO ? H / (H + B) : 1, pc = (window.ZPAY && window.ZPAY.cam) || [.5, .37];
+    var H = Math.max(220, innerHeight - T - B), e = V2 ? H / (H + B) : 1, pc = (window.ZPAY && window.ZPAY.cam) || [.5, .37];
     window.ZCAMT = tel ? [.3 * e, Math.max(.17, Math.min(.33, (H - 152) / H - .3)) * e] : null;
     /* 7 à 9 : la place gardée sous l'œuvre est celle du plus haut des cartels, mesurée ; sur un écran très bas (petit téléphone), l'horizon remonte avec la ligne d'arrêt */
-    if (tel && NX) { var sl = Math.max(.36, (H - carteMax() - (FO ? 12 : window.ZBAS) - 8) / H), hz = Math.min(.3, sl - .17), ef = FO ? e : 1; window.ZCAMT = [hz * ef, Math.min(.33, sl - hz) * ef]; }
+    if (tel && NX) { var sl = Math.max(.36, (H - carteMax() - window.ZBAS - 8) / H), hz = Math.min(.3, sl - .17); window.ZCAMT = [hz, Math.min(.33, sl - hz)]; }
     /* verre 2, sur ordinateur : l'horizon et la ligne d'arrêt gardent leur place dans la partie visible de la scène */
     /* 8 et 9 : la scène s'arrête au bandeau ; l'horizon et la ligne d'arrêt remontent un peu, pour que le nom et la date gravés dans le sol tiennent sous l'œuvre */
     /* sur un écran bas (ordinateur portable), ils remontent d'autant qu'il faut pour garder sous la ligne d'arrêt la hauteur G de ce texte gravé */
     var rr = +((location.search.match(/[?&]rr=(\d+)/) || [])[1] || 0), G = 128, R = NX && !V2 && !tel ? (rr || Math.round(Math.max(Math.min(120, innerWidth * .066), Math.min(H * .34, (pc[0] + pc[1]) * H * H / Math.max(1, H - G) - H)))) : 0, e2 = H / (H + R);
-    window.ZCAMD = V2 && !tel ? [pc[0] * e, pc[1] * e] : FO && !tel ? [pc[0] * e * e2, pc[1] * e * e2] : R ? [pc[0] * e2, pc[1] * e2] : null;
+    window.ZCAMD = V2 && !tel ? [pc[0] * e, pc[1] * e] : R ? [pc[0] * e2, pc[1] * e2] : null;
     enr = 1; dispatchEvent(new Event('resize')); enr = 0;
   }
   /* l'époque et la date, écrites dans les bandeaux */
@@ -611,7 +611,7 @@
      sa profondeur sont choisies à l'écran (un peu moins de la moitié de la scène, des lettres qui gardent leur dessin), puis traduites en profondeur */
   function place() {
     var T = window.ZTSOL; if (!T || !S) return;
-    var st = window.__zst(), W = S.clientWidth, H = S.clientHeight, tel = !!window.FRISE_SITE && W <= 760, cam = tel ? [.3, .33] : window.__zcam || (window.ZPAY && window.ZPAY.cam) || [.5, .37],
+    var st = window.__zst(), W = S.clientWidth, H = S.clientHeight - (window.ZVITRE ? window.ZVITRE.h : 0), tel = !!window.FRISE_SITE && W <= 760, cam = tel ? [.3, .33] : window.__zcam || (window.ZPAY && window.ZPAY.cam) || [.5, .37],
       k = st.o.zfoc === 'grand' ? 1.05 : st.o.zfoc === 'longue' ? 2.8 : 1.7, VY = H * cam[0], CH = H * cam[1], hi = S.querySelector('.zhi'), top = H - (window.ZBAS || 178) - 66;
     if (hi) { var r = hi.getBoundingClientRect(), rs = S.getBoundingClientRect(); if (r.height > 4 && r.top - rs.top > VY) top = r.top - rs.top - 26; }
     var yN = Math.min(VY + CH * .795, top), sN = Math.max(.2, (yN - VY) / CH), wN = Math.min(800, Math.max(W * .477, Math.min(240, W * .7))), sF = Math.max(sN * .56, sN - wN / 7.3 / CH), dN = k / sN - k, dF = k / sF - k;
