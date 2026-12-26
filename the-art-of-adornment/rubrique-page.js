@@ -1,7 +1,7 @@
 /* The Art of Adornment · les pages de rubrique (Héritage vivant, Gemmes, Marchés, Maisons, Homo adornatus) : « l'œuvre en majesté ».
    Le nom de la rubrique tient la largeur, puis l'œuvre de chaque essai en très grand ; la première passe devant les lettres.
    essai.js ouvre et ferme la page (.rp) ; ce fichier en recompose le contenu. Toujours en clair, jamais en mode soir. Styles : rubrique-page.css.
-   Un nouvel essai : l'ajouter à ES, son œuvre à OE, son cartel à CT ; sans œuvre, la page d'origine reste affichée. */
+   Un nouvel essai : l'ajouter à ES, son œuvre à OE, son cartel à CT (français, anglais) et à CX (italien, chinois) ; sans œuvre, la page d'origine reste affichée. */
 (function () {
   'use strict';
   var B = window.TAOA, rp = document.querySelector('.rp'); if (!B || !rp || !window.MutationObserver) return;
@@ -28,6 +28,25 @@
     virtues: [['Portrait d’homme, intaille sur améthyste', 'Rome, vers 50-40 av. J.-C.'], ['Portrait of a man, amethyst intaglio', 'Roman, ca. 50–40 BCE']], 'self-purchase': [['Rembrandt', 'Homme au turban, 1632, détail'], ['Rembrandt', 'Man in Oriental Costume, 1632, detail']],
     purpose: [['Collier de coquillages, Venado Beach', 'Ve-Xe siècle'], ['Shell Necklace, Venado Beach', '5th–10th century']]
   };
+  /* les mêmes légendes en italien, puis en chinois */
+  var CX = {
+    'public-luxury': [['Franz Xaver Winterhalter', 'L’imperatrice Eugenia, 1854, particolare'], ['弗朗茨·克萨韦尔·温特哈尔特', '《欧仁妮皇后》，1854年，局部']],
+    'art-deco-india': [['Bhupinder Singh, maharaja di Patiala', 'fotografia anonima, 1911, particolare'], ['帕蒂亚拉大君布平德尔·辛格', '佚名摄影，1911年，局部']],
+    'archive': [['Maestro P.R.K.', 'Progetto di pendente con Amore, 1609'], ['P.R.K. 大师', '《丘比特吊坠设计图》，1609年']],
+    'lab-grown': [['Spilla a piuma di pavone', 'ultimo quarto del XIX secolo'], ['孔雀羽毛胸针', '十九世纪最后二十五年']],
+    'forever': [['Pettorale e collana di Sithathoryunet', '1887-1878 a.C. circa'], ['西特哈托尔尤内特的胸饰与项链', '约公元前1887至1878年']],
+    'inclusion': [['Pendente-amuleto, sfera di cristallo di rocca', 'IV-V secolo'], ['水晶球护身符吊坠', '四至五世纪']],
+    'trust': [['Petrus Christus', 'Un orafo nella sua bottega, 1449'], ['彼得鲁斯·克里斯蒂', '《店铺中的金匠》，1449年']],
+    'rarity': [['Nicolas Antoine Taunay', 'Grand Collier en Brillants des Srs Boehmer et Bassange, 1785 circa'], ['尼古拉·安托万·陶奈', '《博默与巴桑热的钻石大项链》，约1785年']],
+    'gold': [['Corona d’edera in oro, arte greca', 'IV-III secolo a.C.'], ['金质常春藤冠，希腊', '公元前四至三世纪']],
+    'icon': [['Wetherell & Janaway', 'Orologio, 1790 circa'], ['Wetherell & Janaway', '怀表，约1790年']],
+    'hand': [['Charles Sprague Pearce', 'Il gioielliere arabo, 1882 circa'], ['查尔斯·斯普拉格·皮尔斯', '《阿拉伯珠宝匠》，约1882年']],
+    'time': [['Francis Perigal', 'Orologio a ripetizione, Londra, 1770 circa'], ['Francis Perigal', '报时怀表，伦敦，约1770年']],
+    'virtues': [['Ritratto virile, intaglio su ametista', 'Roma, 50-40 a.C. circa'], ['男子肖像，紫水晶凹雕', '罗马，约公元前50至40年']],
+    'self-purchase': [['Rembrandt', 'Uomo in costume orientale, 1632, particolare'], ['伦勃朗', '《着东方服饰的男子》，1632年，局部']],
+    'purpose': [['Collana di conchiglie, Venado Beach', 'V-X secolo'], ['贝纳多海滩贝壳项链', '五至十世纪']]
+  };
+  function cartel(e) { var x = CX[e]; return lang === 'fr' ? CT[e][0] : x && lang === 'it' ? x[0] : x && lang === 'zh' ? x[1] : CT[e][1]; }
   var UI = { fr: ['Lire l’essai', '% min de lecture', 'Les autres rubriques'], en: ['Read the essay', '% min read', 'The other sections'], it: ['Leggi il saggio', '% min di lettura', 'Le altre rubriche'], zh: ['阅读文章', '阅读 % 分钟', '其他栏目'] };
   var DATA = {}, lang = 'fr', io = null;
   function $(q, r) { return [].slice.call((r || rp).querySelectorAll(q)); }
@@ -44,9 +63,9 @@
       }); DATA[l] = by; cb();
     }).catch(non);
   }
-  function ct(e) { var c = CT[e][lang === 'fr' ? 0 : 1]; return '<b>' + sup(c[0]) + '</b><br>' + sup(c[1]); }
+  function ct(e) { var c = cartel(e); return '<b>' + sup(c[0]) + '</b><br>' + sup(c[1]); }
   function lien(e, c, h) { return '<a class="' + c + '" data-open="' + e + '" href="' + (window.TAOA_BASE || '') + '/' + e + '">' + h + '</a>'; }
-  function oeuvre(e) { var o = OE[e], c = CT[e][lang === 'fr' ? 0 : 1]; return '<span class="rq-o g-' + o[4] + '" style="--r:' + (o[1] / o[2]).toFixed(4) + ';--hh:' + o[3] + '"><img src="' + o[0] + '" width="' + o[1] + '" height="' + o[2] + '" decoding="async"' + ' alt="' + esc(c.join(', ')) + '"></span>'; }
+  function oeuvre(e) { var o = OE[e], c = cartel(e); return '<span class="rq-o g-' + o[4] + '" style="--r:' + (o[1] / o[2]).toFixed(4) + ';--hh:' + o[3] + '"><img src="' + o[0] + '" width="' + o[1] + '" height="' + o[2] + '" decoding="async"' + ' alt="' + esc(c.join(', ')) + '"></span>'; }
   /* le nom de la rubrique, en lettres qui tiennent exactement la largeur ; deux lignes au téléphone s'il a deux mots */
   function nom(n) {
     var i = 0, z = lang === 'zh', L = petit.matches && !z ? n.split(' ') : [n];
