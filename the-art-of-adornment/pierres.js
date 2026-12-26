@@ -43,7 +43,7 @@
       h = '<div class="lp-sn"><b class="lp-gn" aria-hidden="true"></b><span class="lp-p"><canvas data-px="460"></canvas></span><small class="lp-gs">' + T[4] + '</small>' +
         '<div class="lp-et"><span>' + T[0] + '</span><span>' + T[1] + '</span><span>' + T[2] + '</span><i></i></div>' +
         '<div class="lp-tx">' + L.map(function (n, i) { var f = formes(P[n]); return '<div data-i="' + i + '"><em>' + esc(f.brut) + ', puis ' + esc(f.taille) + '</em><p>' + esc(phrase(P[n])) + '</p><a href="' + lien(n) + '">' + T[3] + ' →</a></div>'; }).join('') + '</div></div>' +
-        '<ol class="lp-ec">' + L.map(function (n, i) { return '<li><a href="' + lien(n) + '" data-i="' + i + '"><span>' + esc(dur(P[n])) + '</span><img src="' + BASE + 'pierres/v/' + slug(n) + '.webp" alt="" width="40" height="40" loading="lazy"><b>' + esc(n) + '</b></a></li>'; }).join('') + '</ol>';
+        '<ol class="lp-ec">' + L.map(function (n, i) { return '<li><a href="' + lien(n) + '" data-i="' + i + '"><span>' + esc(dur(P[n])) + '</span><img src="' + BASE + 'pierres/v/' + slug(n) + '.webp" alt="" width="40" height="40" loading="lazy"><i class="lp-v"><img src="' + BASE + 'pierres/v/r/' + slug(n) + '.webp" alt="" width="240" height="240" loading="lazy"></i><b>' + esc(n) + '</b></a></li>'; }).join('') + '</ol>';
     } else {
       h = '<div class="lp-rv"><div class="lp-nb" aria-hidden="true">' + L.map(function (n) { return '<b>' + esc(n) + '</b>'; }).join('') + '</div>' +
         '<div class="lp-tr">' + L.map(function (n, i) { return '<a href="' + lien(n) + '" data-i="' + i + '"><span class="lp-p"><canvas data-n="' + esc(n) + '" data-px="270"></canvas></span><b>' + esc(n) + '</b><small>dureté ' + esc(dur(P[n])) + '</small></a>'; }).join('') + '</div></div>';

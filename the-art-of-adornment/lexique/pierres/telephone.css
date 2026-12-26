@@ -58,3 +58,18 @@
 @media (max-width:374px){html.tl .tl-l a{font-size:17.5px}html.tl .tl-g a,html.tl .tl-co a{font-size:15.5px}.tl-g section{grid-template-columns:66px minmax(0,1fr)}.tl-co img,.tl-co .tl-v{width:20px;height:20px}}
 @media print{.tl-b,.tl-ix{display:none!important}}
 @media (max-width:340px){html.tl .tl-co a{font-size:14px}.tl-co img,.tl-co .tl-v{margin-right:4px}}
+
+/* la bande des pierres (24 décembre) : retrouver l’ensemble et les autres pierres depuis une notice */
+@media (max-width:760px){
+  html.tl .tl-b [data-tl=index]{flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;font:400 11.5px/1 var(--o);letter-spacing:.15em;text-transform:uppercase}
+  .tl-b i{font:400 20px/1 var(--g);color:var(--red);letter-spacing:0}
+  /* toutes les pierres défilent sous le registre, la pierre consultée au milieu */
+  html.tl .tl-b{display:block;height:auto}
+  .tl-ht{display:grid;grid-template-columns:minmax(0,1fr) 56px;height:46px}
+  .tl-fr{position:relative;display:flex;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:0 4px;border-top:.5px solid var(--h);-webkit-mask:linear-gradient(90deg,transparent,#000 26px calc(100% - 26px),transparent);mask:linear-gradient(90deg,transparent,#000 26px calc(100% - 26px),transparent)}
+  .tl-fr::-webkit-scrollbar{display:none}
+  html.tl .tl-b .tl-fr a{flex:none;flex-direction:column;gap:5px;height:66px;min-width:70px;padding:0 9px;font:400 14.5px/1 var(--g);color:var(--dk);white-space:nowrap}
+  .tl-fr :is(img,.tl-v){width:31px;height:31px;object-fit:contain}
+  html.tl .tl-b .tl-fr a[aria-current]{color:var(--ink);background:linear-gradient(var(--red),var(--red)) 50% 100%/calc(100% - 18px) 2.5px no-repeat}
+  html.tl .sl-c{padding-top:22px}html.tl .sl-c .sl-tabs{margin-top:-6px}
+}

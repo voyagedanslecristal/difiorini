@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var B = window.TAOA; if (/[?&]rm=0/.test(location.search) || !B || !B.host || !window.MutationObserver) return;
-  var petit = matchMedia('(max-width:760px)'), calme = matchMedia('(prefers-reduced-motion:reduce)').matches, root = document.documentElement, host = B.host;
+  var petit = matchMedia('(max-width:760px)'), root = document.documentElement, host = B.host;
   root.classList.add('rm3');
   /* la place réelle du bijou dans son image transparente de 1400 × 933 : gauche, haut, droite, bas */
   var BJ = { 'lab-grown': [540, 51, 858, 881], forever: [154, 76, 1246, 856], inclusion: [362, 66, 1037, 866], gold: [170, 71, 1230, 861], icon: [416, 66, 984, 866], time: [395, 71, 1005, 861], virtues: [414, 71, 985, 861], purpose: [151, 186, 1248, 746] };
@@ -20,9 +20,9 @@
     });
     rk.classList.toggle('rm-photo', !!rk.querySelector('.es .im:not(.jo)')); /* un tableau en pleine largeur donne la hauteur de la scène */
     {
-      /* le rythme (Laura-Rachel, 23 décembre : « les images doivent changer plus vite ») : la première œuvre cède la place presque aussitôt, puis une toutes les 1,2 s ;
+      /* le rythme (Laura-Rachel, 24 décembre : « elles doivent défiler moins vite », après 1,2 s la veille) : une œuvre toutes les 2,8 s ;
          après un geste du doigt, l'œuvre choisie reste un peu, puis le défilé reprend */
-      var PREM = 600, PAS = 1200, REPOS = 3500, vu = 0, suite = 0, x0 = null, y0 = 0; choisir(rk, 0);
+      var PREM = 1400, PAS = 2800, REPOS = 5000, vu = 0, suite = 0, x0 = null, y0 = 0; choisir(rk, 0);
       /* une seule touche ouvre l'essai, comme partout au téléphone ; son œuvre prend aussitôt la scène */
       ca.addEventListener('click', function (e) { var k = es.indexOf(e.target.closest('.es')); if (k < 0) return; suite = Date.now() + REPOS; choisir(rk, k); }, true);
       ca.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
@@ -31,7 +31,8 @@
       /* les trois images se chargent dès que la rubrique approche ; on ne passe jamais à une image qui n'est pas encore là */
       var IM = es.map(function (e) { return e.querySelector('.im img'); });
       if (window.IntersectionObserver) { var ap = new IntersectionObserver(function (l) { if (!l[l.length - 1].isIntersecting || !petit.matches) return; ap.disconnect(); IM.forEach(function (g) { if (g) g.loading = 'eager'; }); }, { rootMargin: '1400px 0px' }); ap.observe(ca); }
-      if (!calme) { var tm = setInterval(function () { if (!document.contains(rk)) return clearInterval(tm); if (!vu || !petit.matches || document.hidden || Date.now() < suite) return; var k = (+rk.dataset.act + 1) % es.length, g = IM[k]; if (g && !(g.complete && g.naturalWidth)) return; suite = Date.now() + PAS; choisir(rk, k); }, 60); }
+      /* le défilé a lieu aussi quand le téléphone demande de réduire les animations (24 décembre : « les articles et images ne défilent toujours pas ») : les œuvres se remplacent alors en fondu, sans glisser */
+      var tm = setInterval(function () { if (!document.contains(rk)) return clearInterval(tm); if (!vu || !petit.matches || document.hidden || Date.now() < suite) return; var k = (+rk.dataset.act + 1) % es.length, g = IM[k]; if (g && !(g.complete && g.naturalWidth)) return; suite = Date.now() + PAS; choisir(rk, k); }, 60);
     }
   }
   var f = 0; function tout() { f = 0; $('.n-rk', host).forEach(poser); }

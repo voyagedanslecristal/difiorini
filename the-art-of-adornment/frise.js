@@ -4,13 +4,10 @@
 (function () {
   'use strict';
   var B = window.TAOA; if (!B || !B.host || !window.MutationObserver || !window.postMessage) return;
-  var host = B.host, DIR = (window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment') + '/', Q = '?v=1370';
+  var host = B.host, DIR = (window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment') + '/', Q = '?v=1378';
   var SK = { en: 'Skip The Thread of Ages', fr: 'Passer Le Fil des âges', it: 'Salta Il filo dei secoli', zh: '跳过岁月之线' };
-  var UI = { en: ['The Thread of Ages', 'Works: The Metropolitan Museum of Art, public domain.'],
-    fr: ['Le Fil des âges', 'Œuvres : The Metropolitan Museum of Art, domaine public.'],
-    it: ['Il filo dei secoli', 'Opere: The Metropolitan Museum of Art, pubblico dominio.'],
-    zh: ['岁月之线', '作品：大都会艺术博物馆，公有领域。'] };
-  var box, sp, fr, sl, cr, sk, lang = '', H = 0, S = 0, Z = true, ready = false, raf = 0, lastY = -1;
+  var UI = { en: ['The Thread of Ages'], fr: ['Le Fil des âges'], it: ['Il filo dei secoli'], zh: ['岁月之线'] };
+  var box, sp, fr, sl, sk, lang = '', H = 0, S = 0, Z = true, ready = false, raf = 0, lastY = -1;
   function L() { var l = B.lang ? B.lang() : 'en'; return UI[l] ? l : 'en'; }
   function el(t, c) { var e = document.createElement(t); if (c) e.className = c; return e; }
   function navH() { return B.nav ? Math.round(B.nav.getBoundingClientRect().bottom) : 0; }
@@ -97,6 +94,30 @@
     if (on) { var nx = box.nextElementSibling, rk = nx && nx.querySelector('.n-rk'); if (rk && !rk.classList.contains('vu') && rk.getBoundingClientRect().top < innerHeight) rk.classList.add('vu'); }
     if (on !== capOn) { capOn = on; fr.contentWindow.postMessage({ frise: 'cap', on: on }, '*'); }
   }
+  /* 24 décembre, Laura-Rachel : « il faut une option pour voir la frise de façon immersive, puis pour sortir de la frise immersive ».
+     La frise la demande (frise/immersion.js) quand le navigateur n'ouvre pas le vrai plein écran à une page : l'iPhone ne l'ouvre qu'aux vidéos. Le cadre passe alors devant tout,
+     sans quitter sa place dans la page (le déplacer le rechargerait) : dans la couche du dessus (popover) là où elle existe, sinon en position fixe. Une cale garde sa hauteur dessous,
+     et la sortie rend la page exactement où elle était. Android y ajoute le vrai plein écran */
+  var im = false, imY = 0, cale = null;
+  function immersion(on) {
+    if (on !== im && sp) {
+      im = on; var de = document.documentElement;
+      if (on) {
+        imY = fr.getBoundingClientRect().top; cale = el('div'); cale.style.height = sp.style.height; box.insertBefore(cale, sp);
+        de.classList.add('tf-im'); box.classList.add('tf-porte'); sp.classList.add('tf-plein');
+        if (sp.showPopover) { sp.setAttribute('popover', 'manual'); try { sp.showPopover(); } catch (e) { } }
+        if (doigt && /Android/i.test(navigator.userAgent) && sp.requestFullscreen) sp.requestFullscreen({ navigationUI: 'hide' }).catch(function () { });
+      } else {
+        if (document.fullscreenElement === sp) document.exitFullscreen().catch(function () { });
+        try { if (sp.hidePopover && sp.hasAttribute('popover')) sp.hidePopover(); } catch (e) { } sp.removeAttribute('popover');
+        sp.classList.remove('tf-plein'); box.classList.remove('tf-porte'); de.classList.remove('tf-im'); if (cale) { cale.remove(); cale = null; }
+        vw0 = 0; lay(); var n = 0; (function k() { var d = fr.getBoundingClientRect().top - imY; if (Math.abs(d) > 1) window.scrollBy({ top: d, behavior: 'instant' }); if (++n < 6) requestAnimationFrame(k); })();
+      }
+    }
+    fr.contentWindow.postMessage({ frise: 'im', on: im }, '*');
+  }
+  /* sortie par le système (le geste retour d'Android) : on sort de la vue aussi */
+  document.addEventListener('fullscreenchange', function () { if (im && !document.fullscreenElement && /Android/i.test(navigator.userAgent)) immersion(false); });
   var nh = -1;
   function tick() { if (raf) return; raf = requestAnimationFrame(function () { raf = 0; var n = navH(); feuille(); if (n !== nh) { nh = n; lay(); } else push(); }); }
   window.addEventListener('message', function (e) {
@@ -105,17 +126,26 @@
     /* la molette rendue par la frise : la page défile comme si le cadre n'était pas là */
     else if (d.frise === 'wheel') { var dy = +d.dy || 0; if (dy) window.scrollBy({ top: dy, behavior: d.smooth ? 'smooth' : 'auto' }); }
     else if (d.frise === 'align') { var ra = fr.getBoundingClientRect(); if (Math.abs(ra.top - navH()) > 2) window.scrollTo({ top: Math.round(scrollY + ra.top - navH()), behavior: 'smooth' }); }
+    else if (d.frise === 'im') immersion(!!d.on);
     else if (d.frise === 'main') rep = Date.now() + 15000;
     else if (d.frise === 'go') { var r = sp.getBoundingClientRect(); var mx = Math.max(1, H - frameH()); window.scrollTo({ top: Math.round(scrollY + r.top - y0() + course() * Math.min(1, d.y / mx)), behavior: d.smooth ? 'smooth' : 'auto' }); }
   });
   function make() {
     if (!document.getElementById('tf-css')) {
       var s = el('style'); s.id = 'tf-css';
-      s.textContent = '.tf{position:relative;margin:0 0 34px;max-width:none}.tf>.pv-sec,.tf-cr{margin-left:var(--tfx,0)!important;margin-right:var(--tfx,0)!important}.tf-sp{position:relative}.tf-fr{position:sticky;display:block;width:100%;border:0;background:transparent}' +
+      s.textContent = '.tf{position:relative;margin:0 0 34px;max-width:none}.tf>.pv-sec{margin-left:var(--tfx,0)!important;margin-right:var(--tfx,0)!important}.tf-sp{position:relative}.tf-fr{position:sticky;display:block;width:100%;border:0;background:transparent}' +
         '.tf-sk{display:block;margin:10px var(--tfx,24px) 0 auto;background:none;border:0;border-bottom:1px solid currentColor;padding:6px 0 3px;font:500 10.5px/1 Outfit,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#26221E;cursor:pointer}.tf-sk:hover{color:#A12C1C}' +
-        '.tf-cr{margin-top:14px;margin-bottom:0;font:italic 13px/1.4 "EB Garamond",serif;color:#7A6F64}@media (max-width:560px){.tf{margin-bottom:26px}}' +
-        /* le socle : la feuille de la rubrique suivante, qui monte sur la fin de chaque partie, se pose sous la ligne des boutons et le crédit, au lieu de les couper */
-        '.tf.tf-so{padding-bottom:72px}.tf.tf-so>.tf-cr{margin-left:auto!important;margin-right:auto!important;text-align:center}@media (max-width:760px){.tf.tf-so{padding-bottom:0}}';
+        '@media (max-width:560px){.tf{margin-bottom:26px}}' +
+        /* le socle : la feuille de la rubrique suivante, qui monte sur la fin de chaque partie, se pose sous la ligne des boutons, au lieu de la couper */
+        '.tf.tf-so{padding-bottom:72px}@media (max-width:760px){.tf.tf-so{padding-bottom:20px}}' +
+        /* la vue immersive (24 décembre) : le cadre passe devant toute la page. Le reste s'efface, pour qu'on n'en voie rien autour, ni sous les barres du navigateur */
+        'html.tf-im{background:#E9DFCB!important}html.tf-im body{visibility:hidden!important}html.tf-im .tf-sp.tf-plein{visibility:visible!important}html.tf-im .tf.tf-porte{transform:none!important;filter:none!important;transition:none!important;opacity:1!important;z-index:2147483000!important}' +
+        '.tf-sp.tf-plein{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;overflow:hidden!important;background:#E9DFCB!important;z-index:2147483000;touch-action:none;overscroll-behavior:none}' +
+        '.tf-sp.tf-plein>.tf-fr{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;margin:0!important;mix-blend-mode:normal!important}' +
+        /* 25 décembre, Laura-Rachel : « j'ai un écran noir ». air.css multiplie le cadre avec ce qu'il a derrière lui. En vrai plein écran, c'est le noir du navigateur, et une image
+           multipliée par du noir est noire : le cadre s'y pose donc tel quel (dans la page, le bloc de la frise fait groupe à part et la multiplication n'y change rien).
+           Deux règles, et non une liste : un navigateur qui ne connaît pas l'un des deux noms jetterait toute la liste */
+        'html.nv-une #host .tf iframe.tf-fr:fullscreen{mix-blend-mode:normal!important}html.nv-une #host .tf iframe.tf-fr:-webkit-full-screen{mix-blend-mode:normal!important}.tf-fr::backdrop{background:#E9DFCB}';
       document.head.appendChild(s);
     }
     box = el('div', 'tf'); var hd = el('div', 'pv-sec pv-cap'); sl = el('span', 'pv-sl'); hd.appendChild(sl); box.appendChild(hd); if (HB) hd.style.display = 'none';
@@ -124,13 +154,24 @@
     /* au doigt : la page défile sans que le cadre la retienne, et chaque toucher est transmis à la frise */
     /* au doigt, un glissé de côté sur la frise la fait voyager ; un glissé vers le haut ou le bas reste à la page */
     if (doigt) { var tx0 = null, ty0 = 0, txl = 0, hz = null;
+      /* la vue immersive : la page ne bouge plus dessous, le doigt voyage de côté comme de bas en haut ; lâché en mouvement, il laisse un élan qui s'éteint */
+      var tyl = 0, ve = 0, tv = 0, el0 = 0, dit = function (v) { if (fr.contentWindow) fr.contentWindow.postMessage({ frise: 'dx', dx: v }, '*'); };
+      sp.addEventListener('touchstart', function (e) { if (!im) return; el0++; ve = 0; tv = e.timeStamp; tyl = e.touches[0].clientY; if (e.touches[0].clientX < 18) e.preventDefault(); }, { passive: false });
+      sp.addEventListener('touchmove', function (e) {
+        if (!im || tx0 == null) return; e.preventDefault(); if (e.touches.length > 1) return; var t = e.touches[0], dx = t.clientX - tx0, dy = t.clientY - ty0;
+        if (hz == null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) hz = Math.abs(dx) > Math.abs(dy);
+        if (hz != null) { var v = (hz ? txl - t.clientX : tyl - t.clientY) * .5, dt = Math.max(1, e.timeStamp - tv); ve = ve * .6 + v / dt * .4; tv = e.timeStamp; dit(v); } txl = t.clientX; tyl = t.clientY;
+      }, { passive: false });
+      sp.addEventListener('touchend', function (e) {
+        if (!im || hz == null || e.timeStamp - tv > 90 || Math.abs(ve) < .05) return; var g = ++el0, v = Math.max(-.85, Math.min(.85, ve)), t0 = performance.now();
+        requestAnimationFrame(function k(t) { if (g !== el0 || !im) return; var dt = Math.min(50, Math.max(0, t - t0)); t0 = t; v *= Math.exp(-dt / 260); if (Math.abs(v) < .006) return; dit(v * dt); requestAnimationFrame(k); });
+      }, { passive: true });
       sp.addEventListener('touchstart', function (e) { var t = e.touches[0]; tx0 = txl = t.clientX; ty0 = t.clientY; hz = null; }, { passive: true });
-      sp.addEventListener('touchmove', function (e) { if (tx0 == null) return; var t = e.touches[0], dx = t.clientX - tx0, dy = t.clientY - ty0;
+      sp.addEventListener('touchmove', function (e) { if (tx0 == null || im) return; var t = e.touches[0], dx = t.clientX - tx0, dy = t.clientY - ty0;
         if (hz == null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) hz = Math.abs(dx) > Math.abs(dy) * 1.2;
         if (hz && fr.contentWindow) { fr.contentWindow.postMessage({ frise: 'dx', dx: (txl - t.clientX) * 2.2 }, '*'); txl = t.clientX; } }, { passive: true });
       sp.addEventListener('touchend', function () { tx0 = null; }, { passive: true }); }
     if (doigt) { fr.style.pointerEvents = 'none'; sp.addEventListener('click', function (e) { var r = fr.getBoundingClientRect(); if (fr.contentWindow) fr.contentWindow.postMessage({ frise: 'tap', x: e.clientX - r.left, y: e.clientY - r.top }, '*'); }); }
-    cr = el('p', 'tf-cr'); box.appendChild(cr);
     sk = el('button', 'tf-sk'); sk.type = 'button'; box.appendChild(sk);
     sk.addEventListener('click', function () { var n = box.nextElementSibling; if (n) window.scrollTo({ top: Math.round(scrollY + n.getBoundingClientRect().top - navH()), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); });
     var go = function () { if (!fr.src) fr.src = DIR + 'frise/' + Q + (FR ? '&fr=' + FR : '') + (!HB && /[?&]tfr=3/.test(location.search) ? '&ti=3&l=' + L() : '') + (HB ? '&hb=' + HB + '&l=' + L() + (+HB >= 4 ? HBX : '') : ''); };
@@ -144,7 +185,7 @@
     if (window.TAOA_PRES && matchMedia('(max-width:760px)').matches) TAOA_PRES(box, 1500, go); else arme();
   }
   function label() {
-    var u = UI[lang]; sl.textContent = u[0]; cr.textContent = u[1]; sk.textContent = SK[lang] + ' ↓';
+    var u = UI[lang]; sl.textContent = u[0]; sk.textContent = SK[lang] + ' ↓';
     /* le titre vit dans la frise. Quand la une se recompose, le cadre reprend sa place et se recharge : il repart dans la langue du moment */
     if (HB && fr && fr.getAttribute('src')) {
       var a = fr.getAttribute('src'), n = a.replace(/([?&]l=)[a-z]{2}/, '$1' + lang);
