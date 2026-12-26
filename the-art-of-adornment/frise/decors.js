@@ -70,7 +70,7 @@
   var VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
   var FS = '#extension GL_OES_standard_derivatives : enable\nprecision highp float;' +
     'uniform vec2 uR;uniform vec4 uC;uniform float uZ,uT,uM,uD;uniform sampler2D uA,uB,uG;' +
-    'uniform vec4 uPA,uPB,uQA,uQB;uniform vec3 uCA,uCB,uHA,uHB,uSA,uSB,uNA,uNB;uniform vec3 uVA,uVB;uniform vec2 uE;uniform vec4 uF[4];float TE=0.,TA=0.,OM=0.;' +
+    'uniform vec4 uPA,uPB,uQA,uQB;uniform vec3 uCA,uCB,uHA,uHB,uSA,uSB,uNA,uNB;uniform vec3 uVA,uVB;uniform vec2 uE,uL;uniform vec4 uF[4];float TE=0.,TA=0.,OM=0.;' +
     'uniform vec4 uW[2],uX[2],uY[2],uI[4],uN[3],uJ[2],uK[2];uniform float uV;uniform sampler2D uP,uO;' +
     /* le pied des pièces plantées, uF : centre, ligne du sol, demi-largeur (son signe dit le côté de l'écran), présence. TE : la terre s'affirme autour du pied, l'air de l'horizon ne le noie plus (TA : elle y couvre aussi le pied de la toile, derrière une pièce) ; OM : l'ombre couchée sur le sol. Une présence négative : le pied d'une toile, des tours par exemple */
     'void pieds(vec2 p){for(int i=0;i<4;i++){vec4 f=uF[i];if(f.w!=0.){float k=abs(f.w),q=abs(f.z),x=(p.x-f.x)/q,y=(p.y-f.y)/uC.w,l=q/uC.w;if(x*f.z>0.)x*=.5;x=abs(x);float e=y<0.?.026:.12,o=.007+.03*l;' +
@@ -136,6 +136,7 @@
     ' else c*=1.-(1.-e)*.15*clamp(.5+(.022-t)/max(fwidth(t),1e-5),0.,1.)*smoothstep(.07,.22,s);' +                                 // la terre mouillée au bord
     ' return mix(c0,mix(c,mix(E,T,f),e),la);}' +
     'void main(){vec2 p=vec2(gl_FragCoord.x,uR.y-gl_FragCoord.y);' +
+    ' if(p.y>uR.y-uL.x){vec2 o=vec2(uR.x*.5,uR.y);p=o+(p-o)/uL.y;}' +                     // derrière la vitre du bas (bandeau.js), le sol se voit agrandi : c'est l'épaisseur du verre
     ' float dy=p.y-uC.y,s=max(dy/uC.z,.0015);' +
     ' vec2 w=vec2((p.x-uC.x)/(s*uC.w),(1.05/s+uZ)*1.02);' +                                 // le sol, en hauteurs de scène : il avance avec nous
     ' vec3 g=vec3(texture2D(uG,vec2(w.x*.1,w.y*.21)).r,0.,texture2D(uG,vec2(w.y*.33,w.x*.12)+vec2(.37,.11)).b);' +   // de longues plages couchées, comme un lavis posé à plat
@@ -189,7 +190,7 @@
     gl.useProgram(prg);
     var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
     var l = gl.getAttribLocation(prg, 'p'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
-    ['uR', 'uC', 'uZ', 'uT', 'uM', 'uD', 'uA', 'uB', 'uG', 'uPA', 'uPB', 'uQA', 'uQB', 'uCA', 'uCB', 'uHA', 'uHB', 'uSA', 'uSB', 'uNA', 'uNB', 'uVA', 'uVB', 'uE', 'uF[0]', 'uW[0]', 'uX[0]', 'uY[0]', 'uI[0]', 'uN[0]', 'uJ[0]', 'uK[0]', 'uV', 'uP', 'uO'].forEach(function (n) { U[n] = gl.getUniformLocation(prg, n); });
+    ['uR', 'uC', 'uZ', 'uT', 'uM', 'uD', 'uA', 'uB', 'uG', 'uPA', 'uPB', 'uQA', 'uQB', 'uCA', 'uCB', 'uHA', 'uHB', 'uSA', 'uSB', 'uNA', 'uNB', 'uVA', 'uVB', 'uE', 'uL', 'uF[0]', 'uW[0]', 'uX[0]', 'uY[0]', 'uI[0]', 'uN[0]', 'uJ[0]', 'uK[0]', 'uV', 'uP', 'uO'].forEach(function (n) { U[n] = gl.getUniformLocation(prg, n); });
     TG = tex('d/lavis.webp?v=1', 1);
     cvs.addEventListener('webglcontextlost', function (e) { e.preventDefault(); glok = 0; });
     cvs.addEventListener('webglcontextrestored', function () { location.reload(); });
@@ -255,7 +256,7 @@
     if (gr >= 1) M = 0;
     PORT = W < H * .82; var zq = z - Kk[Kk.length - 1].z; ARC = zq < 2.5 ? 1.5 : 1; OUV = zq < 2.5 ? sm2((zq + 1.7) / .9) * (1 - sm2((zq - .1) / 1)) : sm2((zq - 4.3) / 2.6);
     var z0 = i ? Kk[i].z : -1, z1 = Kk[i + 1] ? Kk[i + 1].z : z0 + 30, pa = cla((z - z0 + .6) / (z1 - z0)), A = fd(i), B = fd(i + 1);
-    var key = [w, h, cm[0], cm[1], z.toFixed(4), i, T.toFixed(4), A.f && TX[A.f] ? TX[A.f]._ok : 0, B.f && TX[B.f] ? TX[B.f]._ok : 0, TG._ok, gr.toFixed(4), FN].concat(FN ? Array.prototype.map.call(FP, function (v) { return v.toFixed(3); }) : []).join();
+    var VI = window.ZVITRE, key = [VI ? VI.h : 0, w, h, cm[0], cm[1], z.toFixed(4), i, T.toFixed(4), A.f && TX[A.f] ? TX[A.f]._ok : 0, B.f && TX[B.f] ? TX[B.f]._ok : 0, TG._ok, gr.toFixed(4), FN].concat(FN ? Array.prototype.map.call(FP, function (v) { return v.toFixed(3); }) : []).join();
     if (key === last && !dirty) return; last = key; dirty = 0;
     var nu = GL ? GL[11] > .5 : ((A.nuit ? 1 - T : 0) + (B.nuit ? T : 0)) * (1 - M) > .45; if (nu !== NUIT) { NUIT = nu; S.classList.toggle('znuit', nu); }
     var no = !!GL && GL[11] > .84; if (no !== NOIR) { NOIR = no; S.classList.toggle('znoir', no); }
@@ -266,7 +267,7 @@
     if (gr >= 1 && GR.dessine(gl, { w: w, h: h, W: W, H: H, D: D, cm: cm, z: z, a: 1, m: 0, fp: gp, TG: TG })) { leve(); return; }
     if (gr) { T = 0; B = A; }
     gl.uniform2f(U.uR, w, h); gl.uniform4f(U.uC, W * .5 * D, H * cm[0] * D, H * cm[1] * D, H * D);
-    gl.uniform1f(U.uZ, z); gl.uniform1f(U.uT, T); gl.uniform1f(U.uM, M); gl.uniform1f(U.uD, D);
+    gl.uniform1f(U.uZ, z); gl.uniform1f(U.uT, T); gl.uniform1f(U.uM, M); gl.uniform1f(U.uD, D); gl.uniform2f(U.uL, VI ? VI.h * D : 0, VI ? VI.m : 1);
     var hy = H * cm[0], da = pose(A, 'A', W, H, D, A.hs ? 1 : 1 + .1 * pa, hy), db = pose(B, 'B', W, H, D, 1, hy); pas(A, da, W, hy, 1 - T); pas(B, db, W, hy, T); gl.uniform2f(U.uE, A.mo ? 1 : 0, B.mo ? 1 : 0);
     var fp = new Float32Array(16); for (var fi = 0; fi < 16; fi++) fp[fi] = FP[fi] * (fi % 4 === 3 ? 1 : D); gl.uniform4fv(U['uF[0]'], fp);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, A.f && TX[A.f] ? TX[A.f] : TG); gl.uniform1i(U.uA, 0);
@@ -324,6 +325,7 @@
   }
 
   /* ───────── les pièces plantées ───────── */
+  var VB = 0;                                                // la hauteur de la vitre du bas, quand il y en a une
   var box = null, L = [], IM = {}, H0 = 0, tone = '', mist = -1, tick = 0, RG = null, RD = null, RT = null;
   function info(f, z) {                                       // une image : sa taille et une petite carte de ses pleins et de ses tons (pour les titres)
     if (IM[f]) return IM[f];
@@ -388,6 +390,12 @@
     }
     box.appendChild(d); q.el = d; q.hh = -1;
   }
+  /* une pièce qui descend jusqu'à la vitre du bas s'y voit au travers, agrandie comme le sol : l'original s'arrête à l'arête du verre, sa copie continue derrière */
+  function derriere(q, V, o) {
+    if (!o) { if (q.v) q.v.style.visibility = 'hidden'; return; }
+    if (!q.v) { q.v = q.el.cloneNode(true); V.boite.appendChild(q.v); }
+    var a = q.v.style, b = q.el.style; a.transform = b.transform; a.opacity = b.opacity; if (a.zIndex !== b.zIndex) a.zIndex = b.zIndex; if (a.filter !== b.filter) a.filter = b.filter; a.visibility = 'visible';
+  }
   function couvre(q, R) {                                  // la pièce passe-t-elle, sombre, derrière ce titre ?
     var o = IM[q.c.f]; if (!o.a || !R) return 0;
     var n = 0, s = 0, lu = 0, i, j, x, y, u, v;
@@ -441,7 +449,8 @@
     if (!box) { build(S, st.k); fond0(S); if (window.IntersectionObserver) new IntersectionObserver(function (e) { VUE = e[e.length - 1].isIntersecting ? 1 : 0; }).observe(S); }
     var cm = window.__zcam || CAM;
     FP.fill(0); FN = 0; REF = [];
-    if (H !== H0) { L.forEach(function (q) { if (q.el) { box.removeChild(q.el); q.el = null; q.on = 0; } }); H0 = H; }
+    var VI = window.ZVITRE, vb = VI ? VI.h : 0; if (vb !== VB) { VB = vb; box.style.bottom = vb ? vb + 'px' : ''; }
+    if (H !== H0) { L.forEach(function (q) { if (q.el) { box.removeChild(q.el); q.el = null; q.on = 0; } if (q.v) { q.v.parentNode.removeChild(q.v); q.v = null; } }); H0 = H; }
     if (!(tick++ % 20)) { RG = rect(S, '.zht'); RD = rect(S, '.zhy'); }
     if (!(tick % 3)) RT = titre(S, W);
     var vu = 0, tg = 0, td = 0, tt = 0, zg = -1e9, zd = -1e9, zt = -1e9, VX = W * .5, VY = H * cm[0], CH = H * cm[1], PET = W <= 760;
@@ -477,7 +486,7 @@
         if (c.h && !c.g) a *= sm2((-(q.Y0 + c.h * q.Hp)) / (.04 * H));               // une voûte, un haut coupé restent au-dessus de l'écran
         show = a > .004 && q.X0 < W && q.X0 + q.Wp > 0 && q.Y0 < H;
       }
-      if (!show) { if (q.on) { q.el.style.visibility = 'hidden'; q.on = 0; } return; }
+      if (!show) { if (q.on) { q.el.style.visibility = 'hidden'; q.on = 0; if (q.v) q.v.style.visibility = 'hidden'; } return; }
       if (!q.el) make(q);
       vu = 1;
       q.hz = P || c.pr || c.vo ? (c.hz || .46) * (1 - sm2((s - .15) / .4)) : c.g ? .6 * (1 - sm2((z - (q.z0 - 2.3)) / 3.4)) : (c.hz || .7) * (1 - sm2((u / q.ua - (PET ? .5 : .62)) / (PET ? .42 : .6)));   // elle sort de l'air : pâle et sans contraste quand elle paraît, elle prend ses couleurs en venant ; son contour reste net (un premier plan sort de la brume du seuil de son époque)
@@ -493,6 +502,7 @@
       if (EAUX.length && c.pi && c.y == null && q.X > 1.5) REF.push({ q: q, s: s, a: a });
       if (c.pi && !c.g && FN < 4) { var p0 = c.r ? 1 - c.pi[1] : c.pi[0], p1 = c.r ? 1 - c.pi[0] : c.pi[1], j4 = FN++ * 4; FP[j4] = q.X0 + (p0 + p1) / 2 * q.Wp; FP[j4 + 1] = q.Y0 + c.pi[2] * q.Hp; FP[j4 + 2] = c.c * (p1 - p0) / 2 * q.Wp; FP[j4 + 3] = a * (1 - .8 * q.hz); }
       if (!q.on) { q.el.style.visibility = 'visible'; q.on = 1; }
+      if (vb) derriere(q, VI, q.Y0 + q.Hp > H - vb && !q.ai);
       var t;                                               // la pièce la plus proche derrière chaque titre décide de sa couleur
       if (-di > zg && (t = couvre(q, RG))) { zg = -di; tg = t; }
       if (-di > zd && (t = couvre(q, RD))) { zd = -di; td = t; }

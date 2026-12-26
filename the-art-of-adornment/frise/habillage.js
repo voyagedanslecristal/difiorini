@@ -440,27 +440,27 @@
     de.classList.toggle('cy', m === '8' && tel);
     var L = m === '6' ? Math.round(Math.max(236, Math.min(304, innerWidth * .18))) : 0; de.style.setProperty('--dhl', L + 'px');
     if (m === '8') { if (SOC) SOC.pose(); else geant(); } if (m === '9') filPose();
-    var T = m === '4' || m === '7' || m === '9' ? BT.offsetHeight : m === '6' ? 12 : 0, B = BB.offsetHeight, r = K.getBoundingClientRect(), V2 = VR === '2',
+    var T = m === '4' || m === '7' || m === '9' ? BT.offsetHeight : m === '6' ? 12 : 0, B = BB.offsetHeight, r = K.getBoundingClientRect(), V2 = VR === '2', FO = m === '8' && !!(SOC && SOC.fond),      // FO : la frise est sur une vitre posée au pied du paysage, qui se prolonge derrière elle (bandeau.js)
       k = m + '|' + T + '|' + B + '|' + L + '|' + innerWidth + '|' + innerHeight + '|' + Math.round(r.left) + '|' + Math.round(r.top) + '|' + Math.round(r.width) + '|' + Math.round(r.height);
     if (k === dk) return; dk = k;
-    de.style.setProperty('--dht', T + 'px'); de.style.setProperty('--dhb', (V2 ? 0 : B) + 'px'); S.style.setProperty('--hbb', '0px');
+    de.style.setProperty('--dht', T + 'px'); de.style.setProperty('--dhb', (V2 || FO ? 0 : B) + 'px'); S.style.setProperty('--hbb', '0px');
     /* verre 2 : la scène descend jusqu'au bas du cadre ; hors de la plaque, le papier la masque. Ses œuvres s'arrêtent au-dessus du bandeau (ZBAS) */
     if (V2) {
       var w = Math.round(r.width), h = Math.round(r.height), rx = parseFloat(getComputedStyle(K).borderTopLeftRadius) || 30;
       S.style.setProperty('--dhf', B + 'px'); S.style.setProperty('--dhvs', w + 'px ' + h + 'px'); S.style.setProperty('--dhvp', Math.round(r.left - L) + 'px ' + Math.round(r.top - T) + 'px');
       S.style.setProperty('--dhv', 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '"><rect width="' + w + '" height="' + h + '" rx="' + rx + '"/></svg>') + '")');
     }
-    window.ZDEH = [T, V2 ? 0 : B]; window.ZBAS = V2 ? B + (tel ? 12 : 44) : tel ? 12 : 18; window.ZHAUT = 12;
+    window.ZDEH = [T, V2 || FO ? 0 : B]; window.ZBAS = V2 ? B + (tel ? 12 : 44) : (FO ? B : 0) + (tel ? 12 : 18); window.ZHAUT = 12;
     /* au téléphone, l'œuvre s'arrête assez haut pour que son cartel tienne sous elle */
-    var H = Math.max(220, innerHeight - T - B), e = V2 ? H / (H + B) : 1, pc = (window.ZPAY && window.ZPAY.cam) || [.5, .37];
+    var H = Math.max(220, innerHeight - T - B), e = V2 || FO ? H / (H + B) : 1, pc = (window.ZPAY && window.ZPAY.cam) || [.5, .37];
     window.ZCAMT = tel ? [.3 * e, Math.max(.17, Math.min(.33, (H - 152) / H - .3)) * e] : null;
     /* 7 à 9 : la place gardée sous l'œuvre est celle du plus haut des cartels, mesurée ; sur un écran très bas (petit téléphone), l'horizon remonte avec la ligne d'arrêt */
-    if (tel && NX) { var sl = Math.max(.36, (H - carteMax() - window.ZBAS - 8) / H), hz = Math.min(.3, sl - .17); window.ZCAMT = [hz, Math.min(.33, sl - hz)]; }
+    if (tel && NX) { var sl = Math.max(.36, (H - carteMax() - (FO ? 12 : window.ZBAS) - 8) / H), hz = Math.min(.3, sl - .17), ef = FO ? e : 1; window.ZCAMT = [hz * ef, Math.min(.33, sl - hz) * ef]; }
     /* verre 2, sur ordinateur : l'horizon et la ligne d'arrêt gardent leur place dans la partie visible de la scène */
     /* 8 et 9 : la scène s'arrête au bandeau ; l'horizon et la ligne d'arrêt remontent un peu, pour que le nom et la date gravés dans le sol tiennent sous l'œuvre */
     /* sur un écran bas (ordinateur portable), ils remontent d'autant qu'il faut pour garder sous la ligne d'arrêt la hauteur G de ce texte gravé */
     var rr = +((location.search.match(/[?&]rr=(\d+)/) || [])[1] || 0), G = 128, R = NX && !V2 && !tel ? (rr || Math.round(Math.max(Math.min(120, innerWidth * .066), Math.min(H * .34, (pc[0] + pc[1]) * H * H / Math.max(1, H - G) - H)))) : 0, e2 = H / (H + R);
-    window.ZCAMD = V2 && !tel ? [pc[0] * e, pc[1] * e] : R ? [pc[0] * e2, pc[1] * e2] : null;
+    window.ZCAMD = V2 && !tel ? [pc[0] * e, pc[1] * e] : FO && !tel ? [pc[0] * e * e2, pc[1] * e * e2] : R ? [pc[0] * e2, pc[1] * e2] : null;
     enr = 1; dispatchEvent(new Event('resize')); enr = 0;
   }
   /* l'époque et la date, écrites dans les bandeaux */
