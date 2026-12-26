@@ -9,7 +9,7 @@
   <meta name="description" content="Creative & Strategic Director · Art & Jewellery Historian · Writer & Art Critic. Selected works for De Beers, Cartier, and Chopard." />
   <!-- polices et bibliothèques servies par le site lui-même : la page ne dépend plus de serveurs tiers pour s'afficher -->
   <link rel="preload" href="/lib/fonts/eb-garamond-r-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link id="app-pre" rel="preload" as="script" href="/app/7dab211c.js">
+  <link id="app-pre" rel="preload" as="script" href="/app/3cd4c61f.js">
   <style>
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -619,7 +619,7 @@
     }
   </style>
 
-<link rel="stylesheet" href="/registre.css?v=16">
+<link rel="stylesheet" href="/registre.css?v=17">
 <style id="strip-css">
 /* ===== Bandeau supérieur : manchette en Garamond italique (langues à gauche, LinkedIn et courriel à droite) ===== */
 :root{--sth:36px}
@@ -2597,7 +2597,7 @@ function EyeButton({ onClick }) {
 function ScrollCue({ show }) {
   const [gone, setGone] = useState(false);
   useEffect(() => { const f = () => setGone(window.scrollY > 24); f(); window.addEventListener('scroll', f, { passive: true }); window.addEventListener('resize', f); return () => { window.removeEventListener('scroll', f); window.removeEventListener('resize', f); }; }, []);
-  const go = () => { const el = document.querySelector('.ap-row, #day-zone'); el && window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 140, behavior: 'smooth' }); };
+  const go = () => { const el = document.querySelector('.ax-off, #day-zone'); el && window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 140, behavior: 'smooth' }); };
   return (
     <div className="scroll-cue-wrap">
       <button className={"scroll-cue" + (show && !gone ? " in" : "")} onClick={go} aria-label="Scroll">
@@ -2640,99 +2640,139 @@ function Rv({ as = 'div', className = '', children, ...p }) {
 }
 const useCols = () => { const { L, t } = useRG(); return KW_PATH.map(s => ({ lab: s[0], ti: t(s[1]), a: t(s[2][0]), b: t(s[2][1]), li: s[3] })).concat([{ lab: "Result", ti: t("Integrated authorship,").replace(/[,，]$/, ''), a: '', b: t("a strategic advantage from insight to execution."), li: [] }]); };
 
-/* les étapes l'une après l'autre ; à côté, le fil descend et garde un brin de chacune */
-function ExpertiseFil() {
-  const { t } = useRG(); const cols = useCols();
-  const box = useRef(null), svg = useRef(null);
-  const [lit, setLit] = useState(rgStill() ? 3 : -1);
+/* le fil : un cordon d'or de filaments torsadés, d'un bout à l'autre de la page. Il s'ouvre en brins
+   entre les étapes d'Expertise, se renoue à chacune, et s'efface derrière les titres. */
+function Fil({ box, onStep }) {
+  const cv = useRef(null);
   useEffect(() => {
-    const b = box.current, sv = svg.current, still = rgStill(); let G = null, cur = 0, raf = 0, n = -1, live = true;
-    const build = () => {
-      const w = b.clientWidth, h = b.clientHeight, ph = window.innerWidth < 900, cs = [...b.querySelectorAll('.fl-c')], y = cs.map(c => c.offsetTop + 6);
-      const x = ph ? [8, 8, 8, 8] : [w / 2 - 22, w / 2 + 22, w / 2 - 22, w / 2];
-      sv.setAttribute('width', w); sv.setAttribute('height', h);
-      const seg = (k, o) => { const a = y[k], z = y[k + 1], q = (z - a) * .5; return 'M' + x[k] + ',' + a + ' C' + (x[k] + o) + ',' + (a + q) + ' ' + (x[k + 1] + o) + ',' + (z - q) + ' ' + x[k + 1] + ',' + z; };
-      const e = ph ? 9 : 34, off = [[], [e], [e, -e]]; let H = '<defs><linearGradient id="flgr" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="' + y[0] + '" y2="' + y[3] + '"><stop offset="0" stop-color="#8f7140"/><stop offset="1" stop-color="#f6ead0"/></linearGradient></defs>';
-      for (let k = 0; k < 3; k++) { H += '<path class="b" d="' + seg(k, 0) + '"/>'; off[k].forEach(o => { H += '<path class="f g" data-k="' + k + '" d="' + seg(k, o) + '"/>'; }); H += '<path class="f" data-k="' + k + '" d="' + seg(k, 0) + '"/>'; }
-      if (!still) H += '<g class="fl-go"><circle r="7" fill="#f6ead0" opacity=".16"/><circle r="2.3" fill="#fff6df"/><animateMotion dur="7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".4 0 .6 1" path="' + [0, 1, 2].map(k => seg(k, 0)).join(' ').replace(/ M[^C]+C/g, ' C') + '"/></g>';
-      sv.innerHTML = H; G = { y, p: [...sv.querySelectorAll('path.f')].map(q => { const T = q.getTotalLength(); q.style.strokeDasharray = T; return [q, T, +q.dataset.k]; }) };
-      b.querySelectorAll('.fl-n').forEach((i, k) => { i.style.left = x[k] + 'px'; i.style.top = y[k] + 'px'; });
-      show(cur);
+    const c = cv.current, g = c.getContext('2d'), B = box.current, still = rgStill();
+    let W, H, D, X, y0, y1, K = [], gaps = [], ph, W2, cur = 0, raf = 0, live = true, last = 0, lit = -1, e = 0;
+    const top = el => el.getBoundingClientRect().top - B.getBoundingClientRect().top;
+    const mes = () => {
+      H = window.innerHeight; ph = window.innerWidth < 900; W2 = ph ? 26 : 150; D = Math.min(2, window.devicePixelRatio || 1);
+      const r = B.getBoundingClientRect(); X = ph ? r.left + 25 : r.left + r.width / 2;
+      W = W2 * 2; c.width = W * D; c.height = H * D; c.style.width = W + 'px'; c.style.height = H + 'px'; c.style.left = (X - W2) + 'px';
+      y0 = top(B.querySelector('[data-fil=a]')); y1 = top(B.querySelector('[data-fil=z]'));
+      K = [...B.querySelectorAll('.pas')].map(p => top(p) + 7);
+      gaps = ph ? [] : [...B.querySelectorAll('[data-gap]')].map(p => { const q = p.getBoundingClientRect(); const o = B.getBoundingClientRect().top; return [q.top - o, q.bottom - o]; });
     };
-    const show = Y => {
-      cur = Y; G.p.forEach(([q, T, k]) => { q.style.strokeDashoffset = T * (1 - Math.min(1, Math.max(0, (Y - G.y[k]) / (G.y[k + 1] - G.y[k])))); });
-      const m = G.y.filter(a => Y >= a).length - 1; if (m > n) { n = m; setLit(m); }
+    const sm = v => { v = Math.min(1, Math.max(0, v)); return v * v * (3 - 2 * v); };
+    const mix = (a, b, k) => a + (b - a) * k;
+    const N = 11;
+    const draw = now => {
+      const t = still ? 0 : now / 1000, S = -B.getBoundingClientRect().top; g.setTransform(D, 0, 0, D, 0, 0); g.clearRect(0, 0, W, H);
+      e = parseFloat(document.documentElement.style.getPropertyValue('--e')) || 0;
+      const a = Math.max(y0, S), b = Math.min(y1, cur, S + H); if (b <= a) return;
+      const vis = y => { let v = sm((y - y0) / 90) * sm((y1 - y) / 40) * sm((cur - y) / 70 + .05); for (const [p, q] of gaps) if (y > p - 70 && y < q + 70) v *= Math.max(sm((p - 14 - y) / 56), sm((y - q - 14) / 56)); return v; };
+      const seg = y => { for (let k = 0; k < K.length - 1; k++) if (y >= K[k] && y < K[k + 1]) return [k, (y - K[k]) / (K[k + 1] - K[k])]; return [-1, 0]; };
+      const sp = still ? -1e4 : ((t * 150) % (H + 900)) - 300 + S, st = 5, A = ph ? 9 : 40;
+      const P = []; for (let y = a; y <= b + st; y += st) { const [k, u] = seg(y); P.push([y, vis(Math.min(y, b)), k, u, (ph ? 1.5 : 5) * Math.sin(y / 430 + t * .12)]); }
+      g.lineCap = 'butt';
+      for (let f = 0; f < N; f++) {
+        const free = f > 7, r = free ? (ph ? 3.2 : 6 + (f - 8) * 3.4) : 1 + (f % 4) * .38, tw = free ? .011 + f * .0009 : .052, p0 = f * 2.39;
+        let ox = null, oy = 0;
+        for (const [y, v, k, u, sw] of P) {
+          const q = y * tw + p0 + t * (free ? .35 : .5); let bx = 0;
+          if (k >= 0) { const n = k + 1, m = f % n, w = Math.sin(Math.PI * u); bx = k === 0 ? 0 : A * w * Math.sin(Math.PI * 2 * u * (k === 1 ? 1 : 1.5) + m * Math.PI * 2 / n + (k === 1 ? Math.PI / 2 : 0)); }
+          const x = W2 + sw + bx + r * Math.sin(q);
+          if (ox !== null && v > .01) {
+            const z = (Math.cos(q) + 1) / 2, sh = Math.exp(-Math.pow((y - sp) / 120, 2)), L = Math.min(1, z * .72 + sh * .6);
+            const n = [mix(132, 255, L), mix(100, 240, L), mix(52, 205, L)], d = [mix(98, 190, L), mix(70, 146, L), mix(30, 78, L)];
+            g.strokeStyle = 'rgba(' + Math.round(mix(n[0], d[0], e)) + ',' + Math.round(mix(n[1], d[1], e)) + ',' + Math.round(mix(n[2], d[2], e)) + ',' + (v * (free ? .22 + .26 * z : .36 + .6 * z)).toFixed(3) + ')';
+            g.lineWidth = free ? .5 : .62; g.beginPath(); g.moveTo(ox, oy); g.lineTo(x, y - S); g.stroke();
+          }
+          ox = x; oy = y - S;
+        }
+      }
+      /* les nœuds et la pointe : un point de lumière */
+      const pt = (y, k, R) => { const x = W2 + (ph ? 1.5 : 5) * Math.sin(y / 430 + t * .12), q = g.createRadialGradient(x, y - S, 0, x, y - S, R); q.addColorStop(0, 'rgba(255,244,214,' + (.95 * k) + ')'); q.addColorStop(.12, 'rgba(246,220,160,' + (.6 * k) + ')'); q.addColorStop(.4, 'rgba(226,190,120,' + (.13 * k) + ')'); q.addColorStop(1, 'rgba(226,190,120,0)'); g.fillStyle = q; g.fillRect(x - R, y - S - R, R * 2, R * 2); };
+      K.forEach((y, i) => { if (cur > y && y > S - 40 && y < S + H + 40) pt(y, sm((cur - y) / 60) * (still ? .9 : .82 + .18 * Math.sin(t * 1.1 + i * 1.7)), i === 3 ? 30 : 22); });
+      if (cur < y1 - 4 && vis(cur - 40) > .3) pt(cur - 34, .5 * (1 - e), 14);
     };
-    /* le fil avance avec la lecture et ne revient pas en arrière */
-    let last = 0;
-    const step = ts => { raf = 0; if (!live) return; const dt = last ? Math.min(400, ts - last) : 16, T = Math.min(G.y[3] + 2, window.innerHeight * .74 - b.getBoundingClientRect().top), d = T - cur; if (d < .5) { last = 0; return; } last = ts; show(cur + Math.min(d, d * (1 - Math.exp(-dt / 190)) + .3)); raf = requestAnimationFrame(step); };
-    const sc = () => { if (!raf) raf = requestAnimationFrame(step); };
-    build(); if (still) show(G.y[3] + 2); else { window.addEventListener('scroll', sc, { passive: true }); sc(); }
-    const ro = new ResizeObserver(build); ro.observe(b);
-    return () => { live = false; cancelAnimationFrame(raf); ro.disconnect(); window.removeEventListener('scroll', sc); };
+    const loop = now => {
+      raf = requestAnimationFrame(loop); if (now - last < 30) return; const dt = last ? Math.min(400, now - last) : 16; last = now;
+      const T = Math.min(y1, H * .74 - B.getBoundingClientRect().top); if (T > cur) cur += (T - cur) * (1 - Math.exp(-dt / 260)) + .2;
+      const m = K.filter(y => cur >= y - 6).length - 1; if (m > lit) { lit = m; onStep(m); }
+      draw(now);
+    };
+    mes(); cur = still ? 1e7 : y0;
+    if (still) { onStep(3); draw(0); } else raf = requestAnimationFrame(loop);
+    const sc = () => { if (live) draw(0); }, re = () => { mes(); if (still) draw(0); };
+    if (still) window.addEventListener('scroll', sc, { passive: true });
+    const ro = new ResizeObserver(re); ro.observe(B); window.addEventListener('resize', re);
+    return () => { live = false; cancelAnimationFrame(raf); ro.disconnect(); window.removeEventListener('resize', re); window.removeEventListener('scroll', sc); };
   }, []);
-  return (
-    <div className={"fl v-b" + (lit === 3 ? " done" : "")} ref={box}>
-      <svg ref={svg} aria-hidden="true" />
-      {cols.map((c, i) => <i key={i} className={"kw-dot fl-n" + (i <= lit ? " lit" : "") + (i === 3 ? " z" : "")} />)}
-      {cols.map((c, i) => (
-        <article key={i} className={"fl-c c" + i + (i <= lit ? " lit" : "")}>
-          <small>{t(c.lab)}</small><h3>{c.ti}</h3>
-          <p className="kw-lead">{c.a && <b>{c.a}</b>}<span>{c.b}</span></p>
-          {c.li.length > 0 && <ul className="kw-sk">{c.li.map(x => <li key={x}>{t(x)}</li>)}</ul>}
-        </article>))}
-    </div>
-  );
+  return <canvas className="ax-fil" ref={cv} aria-hidden="true" />;
 }
 
 const RG_FACTS = "French-Italian, based in Paris ﹒ Fifteen years of experience in luxury creative strategy for high jewellery, gemmology and watchmaking ﹒ Senior expertise in living heritage, history, myths and tales around the art of adornment ﹒ Fluent in French, Italian, English and German — with rudiments of Ancient Greek and Latin.";
 /* une phrase dans la marge, à côté du panneau qu'elle éclaire */
 function Marge({ n, side }) { const { t } = useRG(); return <Rv as="aside" className={"ap-n " + side}><p>{t(RG_FACTS).split('﹒')[n].trim().replace(/[.。]$/, '')}</p></Rv>; }
-function Panneau({ ti, a, b, day, note, className = '', children }) {
-  return <section className={"ap-row " + className}><Rv className={day ? "ap-p light-card" : "ap-p nuit"}><div className="ap-in"><h2>{ti}</h2>{a && <KwLead a={a} b={b} />}{children}</div></Rv>{note}</section>;
-}
+function Tete({ ti, a, b }) { const { lang } = useRG(); return <Rv as="header" className="ax-h" data-gap=""><h2>{ti}</h2>{a && <p>{a}{b && <>{lang === 'zh' ? '，' : /[,，]$/.test(a) ? ' ' : ', '}<em>{b}</em></>}</p>}</Rv>; }
+/* une ligne de générique, de part et d'autre du fil */
+function Ligne({ a, b, big }) { return <Rv className={"ax-l" + (big ? " big" : "")}><b>{a}</b><span>{b}</span></Rv>; }
 function Profile() {
-  const r = useReveal(6, 100); const { L, t, lang } = useRG();
-  const day = useRef(null);
+  const r = useReveal(6, 100); const { L, t, lang } = useRG(); const cols = useCols();
+  const day = useRef(null), box = useRef(null); const [lit, setLit] = useState(rgStill() ? 3 : -1);
   /* le jour se lève entre Expertise et Clients */
   useEffect(() => {
-    const set = () => { if (!day.current) return; const y = day.current.getBoundingClientRect().top + window.scrollY, h = window.innerHeight; window.__jour = { a: y - h * 1.05, b: y - h * .42 }; window.dispatchEvent(new Event('scroll')); };
+    const set = () => { if (!day.current) return; const y = day.current.getBoundingClientRect().top + window.scrollY, h = window.innerHeight; window.__jour = { a: y - h * .95, b: y - h * .3 }; window.dispatchEvent(new Event('scroll')); };
     set(); const ro = new ResizeObserver(set); ro.observe(document.body); window.addEventListener('resize', set);
     return () => { ro.disconnect(); window.removeEventListener('resize', set); window.__jour = null; };
   }, []);
   return (
-    <div className="page-wrap about-wrap ap">
-      <section className="ap-row ap-nom">
-        <div id="night-panel" className="content-card">
-          <div style={fa(r, 0)}><h1>Laura-Rachel</h1><h1><em>Dubos di Fiorini</em></h1></div>
-          <div style={fa(r, 1)}><p>{t("Creative & Strategic Director")}<br />{t("Art & Jewellery Historian")}</p></div>
+    <div className="page-wrap about-wrap ax">
+      <div className="ax-voile" aria-hidden="true"><i /><i /></div>
+      <div className="ax-c" ref={box}>
+        <Fil box={box} onStep={setLit} />
+        <section className="ax-nom">
+          <div id="night-panel" className="content-card">
+            <div style={fa(r, 0)}><h1>Laura-Rachel</h1><h1><em>Dubos di Fiorini</em></h1></div>
+            <div style={fa(r, 1)}><p>{t("Creative & Strategic Director")}<br />{t("Art & Jewellery Historian")}</p></div>
+          </div>
+          <Marge n={0} side="r" />
+        </section>
+        <i data-fil="a" />
+        <ScrollCue show={r.includes(5)} />
+
+        <section className="ax-s ax-off">
+          <Rv as="header" className="ax-h" data-gap=""><h2>{L.offers}</h2><p className="ax-do">{L.doText}</p></Rv>
+          <div className="ax-g">{L.offer.map(([a, b]) => <Ligne key={a} a={a} b={b} big />)}</div>
+          <Marge n={1} side="r" />
+          <Rv as="h3" className="ax-cap" data-gap="">{L.gains}</Rv>
+          <div className="ax-g">{KW_ADV.map(([a, b]) => <Ligne key={a} a={lang === 'fr' && a === 'Time' ? 'Le temps' : t(a)} b={t(b)} />)}</div>
+        </section>
+
+        <section className="ax-s ax-exp">
+          <Tete ti={t("Expertise")} a={<em>{t("A single author, from the source to the final cut.")}</em>} />
+          <div className="ax-pas">{cols.map((c, i) => (
+            <article key={i} className={"pas p" + i + (i <= lit ? " lit" : "")}>
+              <small>{t(c.lab)}</small><h3>{c.ti}</h3><p>{c.a && <>{c.a}<br /></>}<em>{c.b}</em></p>
+              {c.li.length > 0 && <ul>{c.li.map(x => <li key={x}>{t(x)}</li>)}</ul>}
+            </article>))}
+          </div>
+          <Marge n={2} side="l" />
+          <div className="ax-why"><Rv as="p">{t("Because the same person reads the archives, writes the strategy and directs the film, nothing is lost between understanding a Maison and expressing it. The insight drawn from research reaches the final image intact, without being rewritten by successive teams.")}</Rv><Rv as="p">{t("Decisions are taken in one conversation instead of passing through a chain of approvals, which shortens every timeline and keeps costs legible. The Maison deals with a single interlocutor who answers for the whole, and confidential material never leaves that circle.")}</Rv></div>
+          <Rv as="p" className="ax-q" data-gap="">{t("What an agency distributes among many hands is here the work of one. The historian who reads the archives is also the strategist who positions the Maison and the director who films it, so that an idea crosses every stage without translation. The Maison gains a coherence no relay can offer, and the discretion of a single confidant.")}</Rv>
+        </section>
+
+        <div ref={day}>
+          <section className="ax-s ax-cli">
+            <Tete ti={t("Clients")} a={t("Maisons and groups")} b={t("across the luxury industry.")} />
+            {KEY_LOGOS.map(([sec, list]) => <Rv className="ax-lg" key={sec}>{list.map(([n, f, h]) => <span key={n}><img src={f} alt={n} style={{ height: Math.round(h * 1.55) + "px" }} /></span>)}</Rv>)}
+          </section>
+          <section className="ax-s ax-edu">
+            <Tete ti={lang === "fr" ? "Formations" : t("Education")} a={t("From the Bauhaus to Christie's")} b={t("a journey through art, luxury and its markets.")} />
+            {KW_EDU.map(([n, xs]) => <div className="ax-g" key={n}>{xs.map(([u, d]) => <Ligne key={u} a={t(u)} b={t(d)} />)}</div>)}
+          </section>
+          <section className="ax-s ax-lan">
+            <Tete ti={t("Languages")} a={t("Living and ancient")} b={t("from Latin to Japanese.")} />
+            <div className="ax-g">{KW_LANG.flatMap(([n, xs]) => xs.map(([l, lv]) => <Ligne key={l} a={t(l)} b={lv ? t(lv) : t(n)} />))}</div>
+            <Marge n={3} side="l" />
+          </section>
+          <i data-fil="z" />
+          <Rv className="ax-fin"><a href={RG_MAIL}>{L.write}</a></Rv>
         </div>
-        <Marge n={0} side="r" />
-      </section>
-      <ScrollCue show={r.includes(5)} />
-      <Panneau ti={L.offers} note={<Marge n={1} side="r" />} className="ap-off">
-        <p className="ap-do">{L.doText}</p>
-        <div className="ap-2">
-          <div className="kw-fam"><h4>{L.does}</h4><ul className="kw-edu">{L.offer.map(([a, b]) => <li key={a}><b>{a}</b><em>{b}</em></li>)}</ul><a className="ap-w" href={RG_MAIL}>{L.write}</a></div>
-          <div className="kw-fam"><h4>{L.gains}</h4><ul className="kw-edu">{KW_ADV.map(([a, b]) => <li key={a}><b>{lang === 'fr' && a === 'Time' ? 'Le temps' : t(a)}</b><em>{t(b)}</em></li>)}</ul></div>
-        </div>
-      </Panneau>
-      <Panneau ti={t("Expertise")} note={<Marge n={2} side="l" />} className="ap-exp">
-        <p className="kw-cap">{t("A single author, from the source to the final cut.")}</p>
-        <ExpertiseFil />
-        <Rv className="kw-why"><p>{t("Because the same person reads the archives, writes the strategy and directs the film, nothing is lost between understanding a Maison and expressing it. The insight drawn from research reaches the final image intact, without being rewritten by successive teams.")}</p><p>{t("Decisions are taken in one conversation instead of passing through a chain of approvals, which shortens every timeline and keeps costs legible. The Maison deals with a single interlocutor who answers for the whole, and confidential material never leaves that circle.")}</p></Rv>
-        <p className="kw-fn">{t("What an agency distributes among many hands is here the work of one. The historian who reads the archives is also the strategist who positions the Maison and the director who films it, so that an idea crosses every stage without translation. The Maison gains a coherence no relay can offer, and the discretion of a single confidant.")}</p>
-      </Panneau>
-      <div ref={day}>
-        <Panneau day ti={t("Clients")} a={t("Maisons and groups")} b={t("across the luxury industry.")}>
-          <div className="kw-sectors">{KEY_LOGOS.map(([sec, list]) => <div className="kw-sector" key={sec}><p className="kw-sec-t">{t(sec)}</p><div className="kw-logos">{list.map(([n, f, h]) => <span key={n}><img src={f} alt={n} style={{ height: Math.round(h * 1.9) + "px" }} /></span>)}</div></div>)}</div>
-        </Panneau>
-        <Panneau day ti={lang === "fr" ? "Formations" : t("Education")} a={t("From the Bauhaus to Christie's")} b={t("a journey through art, luxury and its markets.")} className="ap-edu">
-          <div className="ap-2">{KW_EDU.map(([n, xs]) => <div key={n} className="kw-fam"><h4>{t(n)}</h4><ul className="kw-edu">{xs.map(([u, d]) => <li key={u}><b>{t(u)}</b><em>{t(d)}</em></li>)}</ul></div>)}</div>
-        </Panneau>
-        <Panneau day ti={t("Languages")} a={t("Living and ancient")} b={t("from Latin to Japanese.")} note={<Marge n={3} side="l" />}>
-          <div className="ap-3">{KW_LANG.map(([n, xs]) => <div key={n} className="kw-fam"><h4>{t(n)}</h4><ul className="kw-lang">{xs.map(([l, lv]) => <li key={l}><b>{t(l)}</b>{lv && <em>{t(lv)}</em>}</li>)}</ul></div>)}</div>
-        </Panneau>
       </div>
     </div>
   );
@@ -4041,7 +4081,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(<App />);
       // ease
       const e = t < 0.5 ? 2*t*t : -1+(4-2*t)*t;
 
-      document.body.style.background = lerpColor(BG_NIGHT, BG_DAY, e);
+      document.body.style.background = lerpColor(BG_NIGHT, BG_DAY, e); document.documentElement.style.setProperty('--e', e.toFixed(3));
       document.body.style.setProperty('--bgop', (0.18 + 0.22*e).toFixed(3));
       { const R = document.documentElement.style, mx = (p, q) => p.map((v, i) => Math.round(v + (q[i] - v) * e)).join(',');
         const dk = e > 0.5; R.setProperty('--tx1', dk ? 'rgb(34,28,24)' : 'rgb(248,243,233)'); R.setProperty('--tx2', dk ? 'rgb(58,50,43)' : 'rgb(232,224,209)');
