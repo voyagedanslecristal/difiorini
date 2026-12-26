@@ -393,10 +393,10 @@
     requestAnimationFrame(function () { [BT, BB, BM].forEach(function (b) { b.classList.add('pret'); }); });
   }
   var SOM = {
-    fr: { av: 'avant notre ère', ap: 'de notre ère', inv1: 'Une pierre par œuvre : choisissez-en une', inv2: 'Glissez sur le verre pour voyager', inv3: 'cliquez sur le paysage pour voyager', tel: 'Glissez de côté pour voyager' },
-    en: { av: 'BCE', ap: 'CE', inv1: 'One stone for each work: choose one', inv2: 'Slide along the glass to travel', inv3: 'click the landscape to travel', tel: 'Swipe sideways to travel' },
-    it: { av: 'avanti Cristo', ap: 'dopo Cristo', inv1: 'Una pietra per ogni opera: sceglietene una', inv2: 'Scorrete sul vetro per viaggiare', inv3: 'un clic sul paesaggio per viaggiare', tel: 'Scorrete di lato per viaggiare' },
-    zh: { av: '公元前', ap: '公元', inv1: '每颗宝石对应一件作品', inv2: '在玻璃上滑动，穿越时间', inv3: '点击风景，开始旅行', tel: '左右滑动，穿越时间' }
+    fr: { av: 'avant notre ère', ap: 'de notre ère', fri: 'Glissez sur le verre pour voyager', avt: 'avant #', dep: 'depuis #', tel: 'Glissez de côté pour voyager' },
+    en: { av: 'BCE', ap: 'CE', fri: 'Slide along the glass to travel', avt: 'before #', dep: 'since #', tel: 'Swipe sideways to travel' },
+    it: { av: 'avanti Cristo', ap: 'dopo Cristo', fri: 'Scorrete sul vetro per viaggiare', avt: 'prima del #', dep: 'dal #', tel: 'Scorrete di lato per viaggiare' },
+    zh: { av: '公元前', ap: '公元', fri: '在玻璃上滑动，穿越时间', avt: '# 以前', dep: '# 至今', tel: '左右滑动，穿越时间' }
   };
   /* la mise en place : 4 au téléphone et sur une fenêtre étroite, quel que soit l'essai ; les bandeaux mesurés, la scène prend le reste */
   /* au téléphone, il n'y a pas de ligne sous la plaque : jusqu'au premier geste, l'invitation prend dans le verre la place du nom de la première œuvre

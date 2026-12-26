@@ -31,8 +31,8 @@
     E.addEventListener('click', function (e) { e.stopPropagation(); ferme(); });
   }
   function mot() { if (E) E._b.textContent = MOTS[LG] || MOTS.fr; }
-  /* la hauteur du paysage : ce qui est au-dessus du bandeau (et de la ligne de pierres, à cheval sur les deux), ou tout l'écran en immersion */
-  function haut() { var H = innerHeight; ['.dhb', '.bd-l'].forEach(function (q) { var b = d.querySelector(q), r = b && b.getBoundingClientRect(); if (r && r.height && r.top > 200) H = Math.min(H, Math.floor(r.top)); }); return H; }
+  /* la hauteur du paysage : ce qui est au-dessus du bandeau, ou tout l'écran en immersion */
+  function haut() { var b = d.querySelector('.dhb'), r = b && b.getBoundingClientRect(); return r && r.height && r.top > 200 ? Math.floor(r.top) : innerHeight; }
   /* la place de l'œuvre et de son texte ; une pièce très longue (diadème, collier déployé) prend la largeur, son texte dessous */
   function place() {
     var W = innerWidth, H = haut(), tel = W <= 760, nw = I.naturalWidth || 900, nh = I.naturalHeight || 900, r = nw / nh, lg = !tel && r > 2.1, lim = tel ? 9 : .84, s, w, h, x, y, th, f = Math.min(1, W / 1440, H / 700);
