@@ -9,7 +9,7 @@
   <meta name="description" content="Creative & Strategic Director · Art & Jewellery Historian · Writer & Art Critic. Selected works for De Beers, Cartier, and Chopard." />
   <!-- polices et bibliothèques servies par le site lui-même : la page ne dépend plus de serveurs tiers pour s'afficher -->
   <link rel="preload" href="/lib/fonts/eb-garamond-r-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link id="app-pre" rel="preload" as="script" href="/app/055ecfbe.js">
+  <link id="app-pre" rel="preload" as="script" href="/app/8e4605e5.js">
   <style>
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -619,7 +619,7 @@
     }
   </style>
 
-<link rel="stylesheet" href="/registre.css?v=10">
+<link rel="stylesheet" href="/registre.css?v=15">
 <style id="strip-css">
 /* ===== Bandeau supérieur : manchette en Garamond italique (langues à gauche, LinkedIn et courriel à droite) ===== */
 :root{--sth:36px}
@@ -2371,6 +2371,7 @@ const KW_LANG = [
   ["Classical languages", [["Ancient Greek", "Foundations"], ["Latin", "Foundations"]], true],
   ["Currently learning", [["Japanese", ""]], true],
 ];
+function KwLead({ a, b }) { return <p className="kw-lead"><b>{a}</b> <span>{b}</span></p>; }
 const KW_ADV = [["The idea", "The insight found in the archives reaches the final image without being rewritten along the way."], ["The Maison", "One interlocutor, accountable for the whole, from the first brief to the delivery."], ["Time", "Decisions are taken in a single conversation, without rounds of handovers."], ["Budget", "No coordination layers and no duplicated meetings, so the cost stays legible."], ["Discretion", "Confidential material stays within one trusted circle."]];
 function NavIcon({ kind }) {
   const P = { fill: 'none', stroke: 'currentColor', strokeWidth: .8, strokeLinecap: 'round', strokeLinejoin: 'round' };
@@ -2517,18 +2518,18 @@ const ABOUT_DECKS = {
   "Narrative Strategy": { imgs: ["deck-c1.jpg","deck-c2.jpg","deck-c3.jpg","deck-c4.jpg","deck-c5.jpg"], words: ["Projection","Desire","Immersive Films","Open Worlds","Long-form Narratives"] },
   "An Independent Practice": { imgs: ["deck-d1.jpg","deck-d2.jpg","deck-d3.jpg","deck-d4.jpg","deck-d5.jpg"], words: ["Time","Metamorphosis","Cosmology","The Sublime"] },
 };
-function DeckFilm({ title, tr, still }) {
+function DeckFilm({ title, tr }) {
   const d = ABOUT_DECKS[title];
   const seq = [];
   for (let i = 0; i < Math.max(d.imgs.length, d.words.length); i++) { if (d.imgs[i]) seq.push({ img: d.imgs[i] }); if (d.words[i]) seq.push({ word: d.words[i] }); }
   const [n, setN] = useState(1);
-  useEffect(() => { if (still) return; const t = setInterval(() => setN(v => v >= seq.length + 2 ? 1 : v + 1), 750); return () => clearInterval(t); }, [title, still]);
-  const shown = seq.slice(0, still ? seq.length - 1 : Math.min(n, seq.length));
-  const clearing = !still && n > seq.length;
+  useEffect(() => { const t = setInterval(() => setN(v => v >= seq.length + 2 ? 1 : v + 1), 750); return () => clearInterval(t); }, [title]);
+  const shown = seq.slice(0, Math.min(n, seq.length));
+  const clearing = n > seq.length;
   const rot = k => [-4, 3, -2, 5, -6, 2, -3, 4, -1, 6, -5][k % 11];
   const off = k => [[0,0],[6,-4],[-5,3],[4,5],[-6,-3],[3,2],[-2,-5],[5,-2],[-4,4],[2,6],[-3,-2]][k % 11];
   return (
-    <div className={"deck" + (clearing ? " clearing" : "") + (still ? " still" : "")}>
+    <div className={"deck" + (clearing ? " clearing" : "")}>
       {shown.map((c, k) => (
         <div key={k} className={"deck-card" + (c.word ? " word" + (k % 4 === 1 ? " dark" : "") : "")} style={{ transform: `translate(calc(-50% + ${off(k)[0]}px), calc(-50% + ${off(k)[1]}px)) rotate(${rot(k)}deg)`, zIndex: k }}>
           {c.img ? <img src={c.img} alt="" /> : <span>{tr(c.word)}</span>}
@@ -2537,6 +2538,54 @@ function DeckFilm({ title, tr, still }) {
     </div>
   );
 }
+function AboutAnimModal({ title, onClose }) {
+  const tr = useT();
+  useEffect(() => { const k = e => { if (e.key === "Escape") onClose(); }; window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, []);
+  return (
+    <div className="key-overlay" onClick={onClose}>
+      <div className="key-pop anim-pop" onClick={e => e.stopPropagation()}>
+        <button className="key-close" onClick={onClose} aria-label="Close">×</button>
+        <h3 className="key-pop-title">{tr(title)}</h3>
+        <DeckFilm title={title} tr={tr} />
+      </div>
+    </div>
+  );
+}
+const AB_SHORT = ["Practice", "Foundation", "Strategy", "Independent"];
+function AboutSections({ sections, setAnim }) {
+  const tr = useT();
+  const [open, setOpen] = useState({ 0: true, 1: true, 2: true, 3: true });
+  const [cur, setCur] = useState(0);
+  const secs = React.useRef([]), tabs = React.useRef([]), ind = React.useRef(null), bar = React.useRef(null);
+  const off = () => { const n = document.querySelector('nav.glass-nav'); return (n ? n.getBoundingClientRect().bottom : 0) + (bar.current ? bar.current.offsetHeight : 0); };
+  const clip = () => { const b = bar.current; if (!b) return; const bb = b.getBoundingClientRect().bottom; [...b.parentElement.children].forEach(x => { if (x === b) return; const h = Math.max(0, bb - x.getBoundingClientRect().top); x.style.clipPath = h > 0 ? 'inset(' + h + 'px -80px 0 -80px)' : ''; }); };
+  useEffect(() => { clip(); const t = setTimeout(clip, 900); return () => clearTimeout(t); }, [open]);
+  useEffect(() => {
+    const on = () => { clip(); const o = off() + 60; let k = 0; secs.current.forEach((x, i) => { if (x && x.getBoundingClientRect().top <= o) k = i; }); setCur(k); };
+    window.addEventListener('scroll', on, { passive: true }); window.addEventListener('resize', on); on();
+    return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); };
+  }, []);
+  useEffect(() => { const b = tabs.current[cur]; if (b && ind.current) { ind.current.style.width = b.offsetWidth + 'px'; ind.current.style.transform = 'translateX(' + b.offsetLeft + 'px)'; } });
+  const go = i => { setOpen(o => ({ ...o, [i]: true })); const x = secs.current[i]; if (x) window.scrollTo({ top: x.getBoundingClientRect().top + window.scrollY - off() - 8, behavior: 'smooth' }); };
+  const kwFix = el => { if (!el) return; const run = () => el.querySelectorAll('i').forEach(d => { const a = d.previousElementSibling, b = d.nextElementSibling; d.style.display = ''; d.style.display = (a && b && a.offsetTop === b.offsetTop) ? '' : 'none'; }); run(); setTimeout(run, 400); if (!el._kw) { el._kw = 1; window.addEventListener('resize', run); if (document.fonts && document.fonts.ready) document.fonts.ready.then(run); } };
+  return (
+    <div className="ab2">
+      <div className="ab2-bar" ref={bar}><div className="ab2-tabs">{AB_SHORT.map((l, i) => <button key={l} ref={e => tabs.current[i] = e} className={cur === i ? "on" : ""} onClick={() => go(i)}>{tr(l)}</button>)}</div><div className="ab2-ind" ref={ind} /></div>
+      {sections.map(([title, text], i) => { const ps = tr(text).split('\n\n'); const w = (ABOUT_DECKS[title] || {}).words || []; return (
+        <React.Fragment key={i}>
+          {i > 0 && <div className="ab2-orn" />}
+          <section className={"ab2-sec" + (open[i] ? " o" : "")} ref={e => secs.current[i] = e}>
+            <h3>{tr(title)}</h3>
+            <p className="ab2-kw" role="button" ref={kwFix} onClick={() => setAnim(title)}>{w.map((x, j) => <React.Fragment key={j}>{j > 0 && <>{" "}<i>·</i>{" "}</>}<span>{tr(x)}</span></React.Fragment>)}</p>
+            <p className="ab2-lead">{ps[0]}</p>
+            {ps.length > 1 && <><div className="ab2-more"><div>{ps.slice(1).map((para, j) => <p key={j} className="ab2-body">{para}</p>)}</div></div>
+</>}
+          </section>
+        </React.Fragment>); })}
+    </div>
+  );
+}
+
 function EyeButton({ onClick }) {
   return (
     <button className="eye-btn" onClick={onClick} aria-label="View">
@@ -2548,7 +2597,7 @@ function EyeButton({ onClick }) {
 function ScrollCue({ show }) {
   const [gone, setGone] = useState(false);
   useEffect(() => { const f = () => setGone(window.scrollY > 24); f(); window.addEventListener('scroll', f, { passive: true }); window.addEventListener('resize', f); return () => { window.removeEventListener('scroll', f); window.removeEventListener('resize', f); }; }, []);
-  const go = () => { const el = document.querySelector('.rg-enc, .rg-chs'); el && window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 96, behavior: 'smooth' }); };
+  const go = () => { const el = document.querySelector('.ap-row, #day-zone'); el && window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 140, behavior: 'smooth' }); };
   return (
     <div className="scroll-cue-wrap">
       <button className={"scroll-cue" + (show && !gone ? " in" : "")} onClick={go} aria-label="Scroll">
@@ -2558,84 +2607,50 @@ function ScrollCue({ show }) {
   );
 }
 
-/* ===== À propos et Philosophy : « le registre » =====
-   Les textes propres à ces deux pages sont ici (RG) ; tout le reste passe par I18N, comme ailleurs. */
+/* ===== À propos : panneaux de verre sur l'architecture, de la nuit au jour ===== */
 const RG = {
   en: {
     unique: ["What an agency distributes among many hands", "is here the work of one."],
-    who: ["The historian who reads the archives", "is also the strategist and the director."],
-    does: "What I do", offers: "What I offer", gains: "What a Maison gains",
+    does: "In practice", write: "Write to me", offers: "What I offer", gains: "What a Maison gains",
     doText: "I conceive the strategy, the narrative and the images of jewellery and watchmaking Maisons, from original research in the history of art and jewellery.",
     offer: [["Research", "Original studies in the history of art, jewellery, myths and symbols, drawn from primary sources."], ["Strategy", "Positioning, brand narrative, identity and communications, for the Maison or for a collection."], ["Creation", "Creative direction, films, texts, art books and installations, through to delivery."]],
-    gain: [["An idea kept intact", "from the archives to the final image."], ["One interlocutor", "accountable for the whole."], ["Shorter timelines", "decisions are taken in a single conversation."], ["A legible cost", "without layers of coordination."], ["Discretion", "within one trusted circle."]],
-    edu: "Education", write: "Write to me",
     resultLead: "The insight born of research reaches the final image intact,", resultEnd: "without being rewritten by successive teams.",
-    cross: ["An idea crosses every stage", "without translation."],
-    agency: "In an agency, the idea changes hands", here: "Here, it never does",
-    roles: ["A historian", "A strategist", "A director"], me: ["The historian", "is also the strategist", "and the director"],
-    word: "Adornment, in seven languages",
-    end: ["Let us talk about", "your Maison."],
   },
   fr: {
     unique: ["Ce qu’une agence répartit entre de nombreuses mains", "relève ici d’une seule."],
-    who: ["L’historienne qui lit les archives", "est aussi la stratège et la réalisatrice."],
-    does: "Ce que je fais", offers: "Ce que je propose", gains: "Ce qu’une Maison y gagne",
+    does: "Concrètement", write: "M’écrire", offers: "Ce que je propose", gains: "Ce qu’une Maison y gagne",
     doText: "Je conçois la stratégie, le récit et les images des Maisons de joaillerie et d’horlogerie, à partir d’une recherche originale en histoire de l’art et du bijou.",
     offer: [["Recherche", "Études originales en histoire de l’art, du bijou, des mythes et des symboles, menées aux sources premières."], ["Stratégie", "Positionnement, récit de marque, identité et communication, pour la Maison ou pour une collection."], ["Création", "Direction créative, films, textes, livres d’art et installations, jusqu’à la livraison."]],
-    gain: [["Une idée intacte", "des archives à l’image finale."], ["Un interlocuteur unique", "responsable de l’ensemble."], ["Des délais plus courts", "les décisions se prennent en une seule conversation."], ["Un coût lisible", "sans strates de coordination."], ["La discrétion", "dans un seul cercle de confiance."]],
-    edu: "Formations", write: "M’écrire",
     resultLead: "L’intuition née de la recherche atteint l’image finale intacte,", resultEnd: "sans être réécrite par des équipes successives.",
-    cross: ["Une idée traverse chaque étape", "sans traduction."],
-    agency: "En agence, l’idée change de mains", here: "Ici, elle n’en change jamais",
-    roles: ["Un historien", "Un stratège", "Un réalisateur"], me: ["L’historienne", "est aussi la stratège", "et la réalisatrice"],
-    word: "La parure, en sept langues",
-    end: ["Parlons de", "votre Maison."],
   },
   it: {
     unique: ["Ciò che un’agenzia divide fra molte mani", "è qui opera di una sola."],
-    who: ["La storica che legge gli archivi", "è anche la stratega e la regista."],
-    does: "Che cosa faccio", offers: "Che cosa propongo", gains: "Che cosa ci guadagna una Maison",
+    does: "In concreto", write: "Scrivimi", offers: "Che cosa propongo", gains: "Che cosa ci guadagna una Maison",
     doText: "Concepisco la strategia, il racconto e le immagini delle Maison di gioielleria e orologeria, a partire da una ricerca originale in storia dell’arte e del gioiello.",
     offer: [["Ricerca", "Studi originali di storia dell’arte, del gioiello, dei miti e dei simboli, condotti sulle fonti primarie."], ["Strategia", "Posizionamento, racconto di marca, identità e comunicazione, per la Maison o per una collezione."], ["Creazione", "Direzione creativa, film, testi, libri d’arte e installazioni, fino alla consegna."]],
-    gain: [["Un’idea intatta", "dagli archivi all’immagine finale."], ["Un’unica interlocutrice", "responsabile dell’insieme."], ["Tempi più brevi", "le decisioni si prendono in una sola conversazione."], ["Un costo leggibile", "senza livelli di coordinamento."], ["La discrezione", "in un’unica cerchia di fiducia."]],
-    edu: "Formazione", write: "Scrivimi",
     resultLead: "L’intuizione nata dalla ricerca arriva intatta all’immagine finale,", resultEnd: "senza essere riscritta da squadre successive.",
-    cross: ["Un’idea attraversa ogni tappa", "senza traduzione."],
-    agency: "In agenzia, l’idea passa di mano in mano", here: "Qui, non cambia mai mano",
-    roles: ["Uno storico", "Uno stratega", "Un regista"], me: ["La storica", "è anche la stratega", "e la regista"],
-    word: "L’ornamento, in sette lingue",
-    end: ["Parliamo della", "vostra Maison."],
   },
   zh: {
     unique: ["在代理公司，工作分散于众人之手；", "在这里，由一人完成。"],
-    who: ["研读档案的历史学者，", "同时也是策略师与导演。"],
-    does: "我的工作", offers: "我提供什么", gains: "品牌从中获得什么",
+    does: "具体而言", write: "写信给我", offers: "我提供什么", gains: "品牌从中获得什么",
     doText: "我以艺术史与珠宝史的原创研究为起点，为珠宝与钟表世家构思策略、叙事与影像。",
     offer: [["研究", "基于一手资料，对艺术史、珠宝、神话与象征展开原创研究。"], ["策略", "为品牌或单个系列制定定位、品牌叙事、形象与传播。"], ["创作", "创意指导、影片、文本、艺术书籍与装置，直至交付。"]],
-    gain: [["完整的理念", "从档案直至最终影像。"], ["唯一的对话者", "对整体负责。"], ["更短的周期", "一次对话即可作出决定。"], ["清晰的成本", "没有层层协调。"], ["保密", "信息只留在同一个信任圈内。"]],
-    edu: "教育背景", write: "写信给我",
     resultLead: "源于研究的洞见完整抵达最终影像，", resultEnd: "不被一个又一个团队改写。",
-    cross: ["一个理念贯穿每个阶段，", "无需转译。"],
-    agency: "在代理公司，理念几经转手", here: "在这里，始终如一",
-    roles: ["一位历史学者", "一位策略师", "一位导演"], me: ["历史学者", "也是策略师", "也是导演"],
-    word: "“饰物”，七种语言",
-    end: ["谈谈", "您的品牌。"],
   },
 };
-const RG_WORDS = { French: "parure", English: "adornment", German: "Schmuck", Italian: "ornamento", "Ancient Greek": "κόσμος", Latin: "ornamentum", Japanese: "装身具" };
+const RG_MAIL = "mailto:laurarachel.dubos@gmail.com";
 function useRG() { const lang = React.useContext(LangContext); const tr = useT(); return { L: RG[lang] || RG.en, lang, t: s => String(tr(s)).replace(/'/g, '’') }; }
 const rgStill = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-/* fait apparaître un bloc quand il entre à l'écran ; tout est visible d'emblée si l'appareil réduit les animations */
 function Rv({ as = 'div', className = '', children, ...p }) {
   const r = useRef(null); const [on, setOn] = useState(rgStill);
-  useEffect(() => { if (on || !r.current) return; const o = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { setOn(true); o.disconnect(); } }, { rootMargin: '0px 0px -12% 0px' }); o.observe(r.current); return () => o.disconnect(); }, []);
+  useEffect(() => { if (on || !r.current) return; const o = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { setOn(true); o.disconnect(); } }, { rootMargin: '0px 0px -14% 0px' }); o.observe(r.current); return () => o.disconnect(); }, []);
   return React.createElement(as, { ref: r, className: 'rv ' + className + (on ? ' in' : ''), ...p }, children);
 }
-const RG_MAIL = "mailto:laurarachel.dubos@gmail.com";
+const useCols = () => { const { L, t } = useRG(); return KW_PATH.map(s => ({ lab: s[0], ti: t(s[1]), a: t(s[2][0]), b: t(s[2][1]), li: s[3] })).concat([{ lab: "Result", ti: t("Integrated authorship,").replace(/[,，]$/, ''), a: '', b: t("a strategic advantage from insight to execution."), li: [] }]); };
 
 /* le tracé : une seule ligne monte de la source au résultat, chaque étape s'éclaire à son passage */
 function ExpertiseStage() {
-  const { L, t } = useRG();
+  const { t } = useRG(); const cols = useCols();
   const box = useRef(null), svg = useRef(null), stop = useRef([0, 0, 0, 1]), raf = useRef(0), pos = useRef(0);
   const [lit, setLit] = useState(rgStill() ? 3 : -1), [done, setDone] = useState(rgStill), [cur, setCur] = useState(3);
   const phone = () => window.innerWidth < 900;
@@ -2660,101 +2675,134 @@ function ExpertiseStage() {
   }, []);
   /* ensuite, la ligne suit la souris : elle revient à l'étape montrée, puis repart */
   const go = i => { if (!done || phone()) return; setCur(i); paint(i === 3 ? 1 : Math.max(.004, stop.current[i])); };
-  const cols = KW_PATH.map(s => ({ lab: s[0], ti: t(s[1]), a: t(s[2][0]), b: t(s[2][1]), li: s[3] })).concat([{ lab: "Result", ti: t("Integrated authorship,").replace(/[,，]$/, ''), a: L.resultLead, b: L.resultEnd, li: [] }]);
   return (
     <div className={"st" + (done ? " done" : "")} ref={box} onMouseLeave={() => go(3)}>
       <svg ref={svg} aria-hidden="true"><defs><linearGradient id="rggr" gradientUnits="objectBoundingBox"><stop offset="0" stopColor="#9c7c44" /><stop offset="1" stopColor="#f6ead0" /></linearGradient></defs><path className="b" /><path className="f" /></svg>
       {cols.map((c, i) => (
         <article key={i} className={"st-c c" + i + (i <= lit ? " lit" : "") + (done && i > cur ? " off" : "")} onMouseEnter={() => go(i)}>
-          <i className="st-d" /><span className="rg-lab">{t(c.lab)}</span><h3>{c.ti}</h3><p>{c.a} <em>{c.b}</em></p>
-          {c.li.length > 0 && <ul>{c.li.map(x => <li key={x}>{t(x)}</li>)}</ul>}
+          <i className="kw-dot st-d" /><small>{t(c.lab)}</small><h3>{c.ti}</h3><p className="kw-lead">{c.a && <b>{c.a}</b>}<span>{c.b}</span></p>
+          {c.li.length > 0 && <ul className="kw-sk">{c.li.map(x => <li key={x}>{t(x)}</li>)}</ul>}
         </article>))}
     </div>
   );
 }
 
-/* une phrase de présentation, posée dans la marge à côté de ce qu'elle éclaire */
-const RG_FACTS = "French-Italian, based in Paris ﹒ Fifteen years of experience in luxury creative strategy for high jewellery, gemmology and watchmaking ﹒ Senior expertise in living heritage, history, myths and tales around the art of adornment ﹒ Fluent in French, Italian, English and German — with rudiments of Ancient Greek and Latin.";
-function useFacts() { const { t } = useRG(); return t(RG_FACTS).split('﹒').map(x => x.trim().replace(/[.。]$/, '')); }
-function Aside({ n, side }) { return <Rv as="aside" className={"rg-note " + side}><i /><p>{useFacts()[n]}</p></Rv>; }
-/* la nuit devient jour pendant que ce bloc entre à l'écran */
-function useJour(ref) {
+/* les étapes l'une après l'autre ; à côté, le fil descend et garde un brin de chacune */
+function ExpertiseFil({ v }) {
+  const { t } = useRG(); const cols = useCols();
+  const box = useRef(null), svg = useRef(null);
+  const [lit, setLit] = useState(rgStill() ? 3 : -1);
   useEffect(() => {
-    const set = () => { if (!ref.current) return; const y = ref.current.getBoundingClientRect().top + window.scrollY, h = window.innerHeight; window.__jour = { a: y - h * 1.02, b: y - h * .5 }; window.dispatchEvent(new Event('scroll')); };
-    set(); const ro = new ResizeObserver(set); ro.observe(document.body); window.addEventListener('resize', set);
-    return () => { ro.disconnect(); window.removeEventListener('resize', set); window.__jour = null; };
-  }, []);
-}
-function RgSec({ ti, a, b, note, children }) {
-  const { t, lang } = useRG();
-  return <section className="rg-sec"><Rv as="i" className="rg-rule" /><header><h2>{ti}</h2><p>{t(a)}{lang === 'zh' ? '，' : ', '}<em>{t(b)}</em></p>{note}</header><div>{children}</div></section>;
-}
-
-/* les cartes de mots et d'images ne se distribuent que lorsque leur chapitre est à l'écran */
-function ChapterDeck({ title }) {
-  const tr = useT(); const r = useRef(null); const [on, setOn] = useState(false);
-  useEffect(() => { const o = new IntersectionObserver(es => setOn(es[es.length - 1].isIntersecting), { rootMargin: '-18% 0px -18% 0px', threshold: .35 }); o.observe(r.current); return () => o.disconnect(); }, []);
-  return <div className="rg-deck" ref={r} aria-hidden="true"><DeckFilm title={title} tr={tr} still={!on || rgStill()} /></div>;
-}
-const AB_CHAPTERS = [
-            ["An Authorial Practice", "Laura-Rachel Dubos di Fiorini is a French-Italian, Paris-based creative and strategic director, art historian, writer, art critic, and visual artist whose work operates at the intersection of art history, jewellery, gemmology, mythology, philosophy, and sociology.\n\nAt the core of her professional activity lies her work for the executive leadership of major luxury Maisons. She operates at the level of strategic direction, developing high-level marketing and communication frameworks grounded in historical depth, cultural legitimacy, and intellectual coherence.\n\nHer practice articulates heritage, material knowledge, and symbolic systems into long-term narratives that shape vision, meaning, and projection, positioning marketing as a central vector of cultural construction within the Maison."],
-            ["A Scholarly Foundation", "Educated in art and design at the historically renowned Bauhaus University, then in communication sciences and intercultural management in Lyon, she further specialised in the history and philosophy of art, as well as the history of jewellery and luxury markets, at Sotheby's Institute of Art and Christie's Education.\n\nShe has published art critiques in the Swiss press, offering reflections on contemporary events through the lens of major artworks, material culture, and philosophical thought, and is the author of an essay entitled The Art Island, sur le rite initiatique et la métamorphose engendrée par toute rencontre avec une œuvre d'art.\n\nHer practice spans high-level creative direction, visual creation, writing, and narrative strategy. Working at the crossroads of art and luxury, Laura-Rachel develops cultural and storytelling frameworks for major Maisons, including Cartier, Chopard, and De Beers. Her work is rooted in research-driven storytelling, where marketing is approached as a cultural discipline — one that transmits heritage, meaning, and imagination at the highest level of the luxury ecosystem."],
-            ["Narrative Strategy", "An expert in storytelling as a tool of projection and desire, she conceives narratives designed to make audiences dream while remaining anchored in intellectual rigour and historical depth.\n\nThrough immersive experiences, films, open-world digital environments, and long-form narratives, she contributes to expanding how luxury articulates itself, extending the language of art into contemporary luxury culture."],
-            ["An Independent Practice", "Alongside this strategic dimension, Laura-Rachel maintains an independent artistic practice as a writer and visual artist.\n\nHer work explores the tangible heritage of objects and the intangible heritage of narratives, engaging with themes of time, metamorphosis, cosmology, and the sublime.\n\nHer interdisciplinary approach draws on ancient myths, symbolic systems, and material history, translating complex cultural structures into visual and textual forms."],
-];
-function Profile() {
-  const { L, t } = useRG();
-  const day = useRef(null); useJour(day);
-  const why = ["Because the same person reads the archives, writes the strategy and directs the film, nothing is lost between understanding a Maison and expressing it. The insight drawn from research reaches the final image intact, without being rewritten by successive teams.", "Decisions are taken in one conversation instead of passing through a chain of approvals, which shortens every timeline and keeps costs legible. The Maison deals with a single interlocutor who answers for the whole, and confidential material never leaves that circle."];
+    const b = box.current, sv = svg.current, still = rgStill(); let G = null, cur = 0, raf = 0, n = -1, live = true;
+    const build = () => {
+      const w = b.clientWidth, h = b.clientHeight, ph = window.innerWidth < 900, cs = [...b.querySelectorAll('.fl-c')], y = cs.map(c => c.offsetTop + 6);
+      const x = ph ? [8, 8, 8, 8] : v === 'b' ? [w / 2 - 22, w / 2 + 22, w / 2 - 22, w / 2] : [30, 92, 30, 61];
+      sv.setAttribute('width', w); sv.setAttribute('height', h);
+      const seg = (k, o) => { const a = y[k], z = y[k + 1], q = (z - a) * .5; return 'M' + x[k] + ',' + a + ' C' + (x[k] + o) + ',' + (a + q) + ' ' + (x[k + 1] + o) + ',' + (z - q) + ' ' + x[k + 1] + ',' + z; };
+      const e = ph ? 9 : 34, off = [[], [e], [e, -e]]; let H = '<defs><linearGradient id="flgr" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="' + y[0] + '" y2="' + y[3] + '"><stop offset="0" stop-color="#8f7140"/><stop offset="1" stop-color="#f6ead0"/></linearGradient></defs>';
+      for (let k = 0; k < 3; k++) { H += '<path class="b" d="' + seg(k, 0) + '"/>'; off[k].forEach(o => { H += '<path class="f g" data-k="' + k + '" d="' + seg(k, o) + '"/>'; }); H += '<path class="f" data-k="' + k + '" d="' + seg(k, 0) + '"/>'; }
+      if (!still) H += '<g class="fl-go"><circle r="7" fill="#f6ead0" opacity=".16"/><circle r="2.3" fill="#fff6df"/><animateMotion dur="7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".4 0 .6 1" path="' + [0, 1, 2].map(k => seg(k, 0)).join(' ').replace(/ M[^C]+C/g, ' C') + '"/></g>';
+      sv.innerHTML = H; G = { y, p: [...sv.querySelectorAll('path.f')].map(q => { const T = q.getTotalLength(); q.style.strokeDasharray = T; return [q, T, +q.dataset.k]; }) };
+      b.querySelectorAll('.fl-n').forEach((i, k) => { i.style.left = x[k] + 'px'; i.style.top = y[k] + 'px'; });
+      show(cur);
+    };
+    const show = Y => {
+      cur = Y; G.p.forEach(([q, T, k]) => { q.style.strokeDashoffset = T * (1 - Math.min(1, Math.max(0, (Y - G.y[k]) / (G.y[k + 1] - G.y[k])))); });
+      const m = G.y.filter(a => Y >= a).length - 1; if (m > n) { n = m; setLit(m); }
+    };
+    /* le fil avance avec la lecture et ne revient pas en arrière */
+    let last = 0;
+    const step = ts => { raf = 0; if (!live) return; const dt = last ? Math.min(80, ts - last) : 16, T = Math.min(G.y[3] + 2, window.innerHeight * .7 - b.getBoundingClientRect().top), d = T - cur; if (d < .5) { last = 0; return; } last = ts; show(cur + Math.min(d, d * (1 - Math.exp(-dt / 190)) + .3)); raf = requestAnimationFrame(step); };
+    const sc = () => { if (!raf) raf = requestAnimationFrame(step); };
+    build(); if (still) show(G.y[3] + 2); else { window.addEventListener('scroll', sc, { passive: true }); sc(); }
+    const ro = new ResizeObserver(build); ro.observe(b);
+    return () => { live = false; cancelAnimationFrame(raf); ro.disconnect(); window.removeEventListener('scroll', sc); };
+  }, [v]);
   return (
-    <div className={"rg rg-a"}>
-      <Rv className="rg-hero">
-        <div className="rg-top"><h1><span className="up"><span>Laura-Rachel</span></span><em className="up"><span>Dubos di Fiorini</span></em></h1></div>
-        <i className="rg-rule in" /><p className="rg-role"><span>{t("Creative & Strategic Director")}</span><span>{t("Art & Jewellery Historian")}</span></p>
-      </Rv>
-      <section className="rg-enc">
-        <div className="rg-enc-t"><Rv as="h2" className="rg-uni"><span className="up"><span>{L.who[0]}</span></span> <em className="up"><span>{L.who[1]}</span></em></Rv><Aside n={0} side="r" /></div>
-        <div className="rg-enc-g">
-          <Rv className="e1"><h3>{L.does}</h3><p>{L.doText}</p><div className="rg-go"><a href={RG_MAIL}>{L.write}</a></div></Rv>
-          <Rv className="e2"><h3>{L.offers}</h3><ul>{L.offer.map(([a, b]) => <li key={a}><b>{a}</b><span>{b}</span></li>)}</ul></Rv>
-          <Rv className="e3"><h3>{L.gains}</h3><ul>{L.gain.map(([a, b]) => <li key={a}><b>{a}</b><span>{b}</span></li>)}</ul></Rv>
-        </div>
-      </section>
-      <section className="rg-stage">
-        <Rv className="rg-exp"><h2><span className="up"><span>{t("Expertise")}</span></span></h2><p>{L.unique[0]} <em>{L.unique[1]}</em></p></Rv>
-        <ExpertiseStage /><Aside n={2} side="r" />
-      </section>
-      <div className="rg-jour" ref={day}>
-        <section className="rg-cross">
-          <Rv as="h2">{L.cross[0]} <em>{L.cross[1]}</em></Rv>
-          <Rv className="cx cx-a"><p className="cx-t">{L.agency}</p><div className="cx-r">{L.roles.map(x => <span key={x}>{x}</span>)}</div><div className="cx-l"><i /><i /><i /></div></Rv>
-          <Rv className="cx cx-m"><p className="cx-t">{L.here}</p><div className="cx-r">{L.me.map(x => <span key={x}>{x}</span>)}</div><div className="cx-l"><i /></div></Rv>
-          <div className="rg-why">{why.map((x, i) => <Rv as="p" key={i}>{t(x)}</Rv>)}</div>
-        </section>
-        <RgSec ti={t("Clients")} a="Maisons and groups" b="across the luxury industry." note={<Aside n={1} side="l" />}>{KEY_LOGOS.map(([n, list]) => <Rv className="rg-row rg-lg" key={n}><h4>{t(n)}</h4><div>{list.map(([a, f, h]) => <span key={a}><img src={f} alt={a} style={{ height: Math.round(h * 1.8) + 'px' }} /></span>)}</div></Rv>)}</RgSec>
-        <RgSec ti={L.edu} a="From the Bauhaus to Christie's" b="a journey through art, luxury and its markets.">{KW_EDU.map(([n, xs]) => <Rv className="rg-row rg-ed" key={n}><h4>{t(n)}</h4><ul>{xs.map(([u, d]) => <li key={u}><b>{t(u)}</b><span>{t(d)}</span></li>)}</ul></Rv>)}</RgSec>
-        <RgSec ti={t("Languages")} a="Living and ancient" b="from Latin to Japanese." note={<Aside n={3} side="l" />}>{KW_LANG.map(([n, xs]) => <Rv className="rg-row rg-la" key={n}><h4>{t(n)}</h4><ul>{xs.map(([l, v]) => <li key={l}><b>{t(l)}</b><span>{v ? t(v) : ''}</span><em lang={{ French: 'fr', English: 'en', German: 'de', Italian: 'it', "Ancient Greek": 'grc', Latin: 'la', Japanese: 'ja' }[l]}>{RG_WORDS[l]}</em></li>)}</ul></Rv>)}<p className="rg-word">{L.word}</p></RgSec>
-        <Rv className="rg-end"><h2>{L.end[0]} <em>{L.end[1]}</em></h2><a href={RG_MAIL}>{L.write}</a></Rv>
-      </div>
-      <ScrollCue show={true} />
+    <div className={"fl v-" + v + (lit === 3 ? " done" : "")} ref={box}>
+      <svg ref={svg} aria-hidden="true" />
+      {cols.map((c, i) => <i key={i} className={"kw-dot fl-n" + (i <= lit ? " lit" : "") + (i === 3 ? " z" : "")} />)}
+      {cols.map((c, i) => (
+        <article key={i} className={"fl-c c" + i + (i <= lit ? " lit" : "")}>
+          <small>{t(c.lab)}</small><h3>{c.ti}</h3>
+          <p className="kw-lead">{c.a && <b>{c.a}</b>}<span>{c.b}</span></p>
+          {c.li.length > 0 && <ul className="kw-sk">{c.li.map(x => <li key={x}>{t(x)}</li>)}</ul>}
+        </article>))}
     </div>
   );
 }
 
-/* Philosophy : la pratique, la formation intellectuelle, le récit, l'œuvre indépendante */
-function Philosophy() {
-  const { t } = useRG();
-  const chs = useRef(null); useJour(chs);
+const RG_FACTS = "French-Italian, based in Paris ﹒ Fifteen years of experience in luxury creative strategy for high jewellery, gemmology and watchmaking ﹒ Senior expertise in living heritage, history, myths and tales around the art of adornment ﹒ Fluent in French, Italian, English and German — with rudiments of Ancient Greek and Latin.";
+/* une phrase dans la marge, à côté du panneau qu'elle éclaire */
+function Marge({ n, side }) { const { t } = useRG(); return <Rv as="aside" className={"ap-n " + side}><p>{t(RG_FACTS).split('﹒')[n].trim().replace(/[.。]$/, '')}</p></Rv>; }
+function Panneau({ ti, a, b, day, note, className = '', children }) {
+  return <section className={"ap-row " + className}><Rv className={day ? "ap-p light-card" : "ap-p nuit"}><div className="ap-in"><h2>{ti}</h2>{a && <KwLead a={a} b={b} />}{children}</div></Rv>{note}</section>;
+}
+function Profile() {
+  const r = useReveal(6, 100); const { L, t, lang } = useRG();
+  const day = useRef(null);
+  /* le jour se lève entre Expertise et Clients */
+  useEffect(() => {
+    const set = () => { if (!day.current) return; const y = day.current.getBoundingClientRect().top + window.scrollY, h = window.innerHeight; window.__jour = { a: y - h * 1.05, b: y - h * .42 }; window.dispatchEvent(new Event('scroll')); };
+    set(); const ro = new ResizeObserver(set); ro.observe(document.body); window.addEventListener('resize', set);
+    return () => { ro.disconnect(); window.removeEventListener('resize', set); window.__jour = null; };
+  }, []);
+  const [fil, setFil] = useState((/[?&]fil=([abc])/.exec(window.location.search) || [])[1] || window.__fil || 'a');
+  useEffect(() => { window.__setFil = setFil; }, []);
   return (
-    <div className="rg rg-a rg-p">
-      <Rv className="rg-hero"><div className="rg-top"><h1><span className="up"><span>{t("Philosophy")}</span></span></h1></div><i className="rg-rule in" />
-        <ul className="rg-som">{AB_CHAPTERS.map(([x]) => <li key={x}>{t(x)}</li>)}</ul></Rv>
-      <div className="rg-chs" ref={chs}>{AB_CHAPTERS.map(([title, text]) => { const ps = t(text).split('\n\n'), w = ABOUT_DECKS[title].words; return (
-        <section className="rg-ch" key={title}><Rv as="i" className="rg-rule" />
-          <div className="rg-ch-l"><h2>{t(title)}</h2><ChapterDeck title={title} /></div>
-          <Rv className="rg-ch-t"><p className="rg-kw">{w.map(x => t(x)).join(' · ')}</p><p className="ld">{ps[0]}</p><div className={"mo n" + (ps.length - 1)}>{ps.slice(1).map((x, j) => <p key={j}>{x}</p>)}</div></Rv>
-        </section>); })}</div>
-      <ScrollCue show={true} />
+    <div className="page-wrap about-wrap ap">
+      <section className="ap-row ap-nom">
+        <div id="night-panel" className="content-card">
+          <div style={fa(r, 0)}><h1>Laura-Rachel</h1><h1><em>Dubos di Fiorini</em></h1></div>
+          <div style={fa(r, 1)}><p>{t("Creative & Strategic Director")}<br />{t("Art & Jewellery Historian")}</p></div>
+        </div>
+        <Marge n={0} side="r" />
+      </section>
+      <ScrollCue show={r.includes(5)} />
+      <Panneau ti={L.offers} note={<Marge n={1} side="r" />} className="ap-off">
+        <p className="ap-do">{L.doText}</p>
+        <div className="ap-2">
+          <div className="kw-fam"><h4>{L.does}</h4><ul className="kw-edu">{L.offer.map(([a, b]) => <li key={a}><b>{a}</b><em>{b}</em></li>)}</ul><a className="ap-w" href={RG_MAIL}>{L.write}</a></div>
+          <div className="kw-fam"><h4>{L.gains}</h4><ul className="kw-edu">{KW_ADV.map(([a, b]) => <li key={a}><b>{lang === 'fr' && a === 'Time' ? 'Le temps' : t(a)}</b><em>{t(b)}</em></li>)}</ul></div>
+        </div>
+      </Panneau>
+      <Panneau ti={t("Expertise")} note={<Marge n={2} side="l" />} className="ap-exp">
+        <p className="kw-cap">{t("A single author, from the source to the final cut.")}</p>
+        {fil === 'a' ? <ExpertiseStage /> : <ExpertiseFil key={fil} v={fil} />}
+        <Rv className="kw-why"><p>{t("Because the same person reads the archives, writes the strategy and directs the film, nothing is lost between understanding a Maison and expressing it. The insight drawn from research reaches the final image intact, without being rewritten by successive teams.")}</p><p>{t("Decisions are taken in one conversation instead of passing through a chain of approvals, which shortens every timeline and keeps costs legible. The Maison deals with a single interlocutor who answers for the whole, and confidential material never leaves that circle.")}</p></Rv>
+        <p className="kw-fn">{t("What an agency distributes among many hands is here the work of one. The historian who reads the archives is also the strategist who positions the Maison and the director who films it, so that an idea crosses every stage without translation. The Maison gains a coherence no relay can offer, and the discretion of a single confidant.")}</p>
+      </Panneau>
+      <div ref={day}>
+        <Panneau day ti={t("Clients")} a={t("Maisons and groups")} b={t("across the luxury industry.")}>
+          <div className="kw-sectors">{KEY_LOGOS.map(([sec, list]) => <div className="kw-sector" key={sec}><p className="kw-sec-t">{t(sec)}</p><div className="kw-logos">{list.map(([n, f, h]) => <span key={n}><img src={f} alt={n} style={{ height: Math.round(h * 1.9) + "px" }} /></span>)}</div></div>)}</div>
+        </Panneau>
+        <Panneau day ti={lang === "fr" ? "Formations" : t("Education")} a={t("From the Bauhaus to Christie's")} b={t("a journey through art, luxury and its markets.")} className="ap-edu">
+          <div className="ap-2">{KW_EDU.map(([n, xs]) => <div key={n} className="kw-fam"><h4>{t(n)}</h4><ul className="kw-edu">{xs.map(([u, d]) => <li key={u}><b>{t(u)}</b><em>{t(d)}</em></li>)}</ul></div>)}</div>
+        </Panneau>
+        <Panneau day ti={t("Languages")} a={t("Living and ancient")} b={t("from Latin to Japanese.")} note={<Marge n={3} side="l" />}>
+          <div className="ap-3">{KW_LANG.map(([n, xs]) => <div key={n} className="kw-fam"><h4>{t(n)}</h4><ul className="kw-lang">{xs.map(([l, lv]) => <li key={l}><b>{t(l)}</b>{lv && <em>{t(lv)}</em>}</li>)}</ul></div>)}</div>
+        </Panneau>
+      </div>
+    </div>
+  );
+}
+
+/* ===== Philosophy : la feuille de texte d'origine, entièrement ouverte ===== */
+function Philosophy() {
+  const r = useReveal(6, 100); const tr = useT(); const [anim, setAnim] = useState(null);
+  return (
+    <div style={{ maxWidth: "660px", margin: "72px auto 0", padding: "80px 0 0" }} className="page-wrap about-wrap ap-phi">
+      <div id="night-panel" className="content-card"><div style={fa(r, 0)}><h1><em>{tr("Philosophy")}</em></h1></div><div style={fa(r, 1)}><p>{["An Authorial Practice", "A Scholarly Foundation", "Narrative Strategy", "An Independent Practice"].map((x, i) => <React.Fragment key={x}>{i > 0 && <br />}{tr(x)}</React.Fragment>)}</p></div></div>
+      <ScrollCue show={r.includes(5)} />
+      {anim && <AboutAnimModal title={anim} onClose={() => setAnim(null)} />}
+      <div id="day-zone" className="content-card light-card" style={{ padding: "36px 56px 120px" }}><div style={fa(r, 3)}>
+        <AboutSections sections={[
+            ["An Authorial Practice", "Laura-Rachel Dubos di Fiorini is a French-Italian, Paris-based creative and strategic director, art historian, writer, art critic, and visual artist whose work operates at the intersection of art history, jewellery, gemmology, mythology, philosophy, and sociology.\n\nAt the core of her professional activity lies her work for the executive leadership of major luxury Maisons. She operates at the level of strategic direction, developing high-level marketing and communication frameworks grounded in historical depth, cultural legitimacy, and intellectual coherence.\n\nHer practice articulates heritage, material knowledge, and symbolic systems into long-term narratives that shape vision, meaning, and projection, positioning marketing as a central vector of cultural construction within the Maison."],
+            ["A Scholarly Foundation", "Educated in art and design at the historically renowned Bauhaus University, then in communication sciences and intercultural management in Lyon, she further specialised in the history and philosophy of art, as well as the history of jewellery and luxury markets, at Sotheby's Institute of Art and Christie's Education.\n\nShe has published art critiques in the Swiss press, offering reflections on contemporary events through the lens of major artworks, material culture, and philosophical thought, and is the author of an essay entitled The Art Island, sur le rite initiatique et la métamorphose engendrée par toute rencontre avec une œuvre d'art.\n\nHer practice spans high-level creative direction, visual creation, writing, and narrative strategy. Working at the crossroads of art and luxury, Laura-Rachel develops cultural and storytelling frameworks for major Maisons, including Cartier, Chopard, and De Beers. Her work is rooted in research-driven storytelling, where marketing is approached as a cultural discipline — one that transmits heritage, meaning, and imagination at the highest level of the luxury ecosystem."],
+            ["Narrative Strategy", "An expert in storytelling as a tool of projection and desire, she conceives narratives designed to make audiences dream while remaining anchored in intellectual rigour and historical depth.\n\nThrough immersive experiences, films, open-world digital environments, and long-form narratives, she contributes to expanding how luxury articulates itself, extending the language of art into contemporary luxury culture."],
+            ["An Independent Practice", "Alongside this strategic dimension, Laura-Rachel maintains an independent artistic practice as a writer and visual artist.\n\nHer work explores the tangible heritage of objects and the intangible heritage of narratives, engaging with themes of time, metamorphosis, cosmology, and the sublime.\n\nHer interdisciplinary approach draws on ancient myths, symbolic systems, and material history, translating complex cultural structures into visual and textual forms."],
+          ].map(x => x)} setAnim={setAnim} />
+      </div></div>
     </div>
   );
 }
@@ -4043,7 +4091,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(<App />);
       const e = t < 0.5 ? 2*t*t : -1+(4-2*t)*t;
 
       document.body.style.background = lerpColor(BG_NIGHT, BG_DAY, e);
-      document.body.style.setProperty('--bgop', (window.__jour ? 0.26 * (1 - e) : 0.18 + 0.22*e).toFixed(3));
+      document.body.style.setProperty('--bgop', (0.18 + 0.22*e).toFixed(3));
       { const R = document.documentElement.style, mx = (p, q) => p.map((v, i) => Math.round(v + (q[i] - v) * e)).join(',');
         const dk = e > 0.5; R.setProperty('--tx1', dk ? 'rgb(34,28,24)' : 'rgb(248,243,233)'); R.setProperty('--tx2', dk ? 'rgb(58,50,43)' : 'rgb(232,224,209)');
         R.setProperty('--lnc', dk ? '44,38,34' : '238,232,220'); R.setProperty('--cdbg', mx([8,10,20],[240,236,229])); R.setProperty('--abbar', mx([190,190,191],[246,243,237])); { const u = Math.min(1, Math.max(0, (e - .3) / .4)), w = u * u * (3 - 2 * u); R.setProperty('--tpc', 'rgb(' + [248,243,233].map((v, i) => Math.round(v + ([34,28,24][i] - v) * w)).join(',') + ')'); R.setProperty('--lfc', 'rgb(' + [185,164,122].map((v, i) => Math.round(v + ([118,104,86][i] - v) * w)).join(',') + ')'); } R.setProperty('--cdtx', 'rgb(' + mx([238,232,220],[44,38,34]) + ')'); }
