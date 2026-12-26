@@ -63,13 +63,13 @@
     BV(' kbd') + '{font:italic 400 17px/1 ' + GAR + ';letter-spacing:0;text-transform:none;color:inherit;background:none;border:0;box-shadow:none;padding:0;margin:0 0 0 .7em;opacity:.66;-webkit-text-stroke:0}' +
     'html .bd-im button.zvyb,.bd-im .zvyb svg{display:none}html.zvoy .bd-im button.zvyb{display:block}html.zvoy .bd-im button.zim{display:none}' +
     'html.so button.zso,html.so button.oex{position:fixed;right:34px;top:30px}html.so button.zso{display:none}html.so.imm button.zso{display:block}html.so.imm.calme button.zso{opacity:0}' +
-    '@media (max-width:760px){.bd-im{right:12px;top:12px}' + BV('') + '{font-size:19px;padding:14px 21px 15px;border-radius:9px}html.so button.zso,html.so button.oex{right:12px;top:12px}' + BV('::before') + '{' + VERRE(.62) + '}html .bd-p::before{' + VERRE(.7) + '}.bd-r i{width:44%}}';
+    '@media (max-width:760px){.bd-im{right:12px;top:12px}' + BV('') + '{font-size:19px;padding:14px 21px 15px;border-radius:9px}html.so button.zso,html.so button.oex{right:12px;top:12px}' + BV('::before') + '{' + VERRE(.62) + '}html .bd-p::before{' + VERRE(.7) + '}.bd-r i{width:44%}.bd-f.gl{-webkit-mask-image:linear-gradient(90deg,transparent 6px,#000 26px,#000 calc(100% - 26px),transparent calc(100% - 6px));mask-image:linear-gradient(90deg,transparent 6px,#000 26px,#000 calc(100% - 26px),transparent calc(100% - 6px))}}';
   d.head.appendChild(css);
 
   window.__socle = function (A) {
     var R = el('div', 'bd zlnv'), T = el('h2', 'bd-t'), IM = el('div', 'bd-im'), OE = el('p', 'bd-o'), AN = el('p', 'bd-a'), PL = el('div', 'bd-p'), FR = el('div', 'bd-f'), CV = el('canvas', 'bd-c'), RE = el('div', 'bd-r', '<i></i>'), TE = null, VT = null, ZG = null, ZD = null, LU = null, ep = EP,
       st0 = window.__zst(), n = st0.k.length, PAR = [], NP = st0.it.length, noms = [], NB = [], DT = [], tel = false, bas = false, W = 0, F = 60, base = 0, em = 7, pk = '', dt = 16, t0 = 0, NUIT = 171.75, nu = false,
-      xP = 34, wP = 0, hP = 0, D = 1, y1 = 0, y2 = 0, y3 = 0, WN = [], WD = [], HN = 11, HD = 13, S0 = 1, XC = [], CW = [], XB = [], off = 0, Li = 0, pad = 0, Wt = 0, gl = false, hv = -1, he = -1, hf = 0, sx = -1, sy = 0, OW = [], dr = null, fl = -1, lu = -1, dk = '', oe = null, ae = null, of = 1, onx = '', PE = {}, k0, sui = REG, bt = 0, fo = 23, i;
+      xP = 34, wP = 0, hP = 0, D = 1, y1 = 0, y2 = 0, y3 = 0, WN = [], WD = [], HN = 11, HD = 13, S0 = 1, XC = [], CW = [], XB = [], off = 0, Li = 0, pad = 0, Wt = 0, gl = false, hv = -1, he = -1, hf = 0, sx = -1, sy = 0, OW = [], EX = [], dr = null, fl = -1, lu = -1, dk = '', oe = null, ae = null, of = 1, onx = '', PE = {}, k0, sui = REG, bt = 0, fo = 23, i;
     for (i = 0; i < n; i++) { k0 = A.nom(i); noms.push(k0.charAt(0).toUpperCase() + k0.slice(1)); PAR.push(0); } st0.it.forEach(function (o) { PAR[o.k]++; });
     if (PIED) { TE = el('div', 'bd-t tan'); TE.setAttribute('aria-hidden', 'true'); T.classList.add('tan'); VT = el('div', 'bd-v'); VT.appendChild(TE); PL.appendChild(VT); }
     if (REG) { LU = el('canvas', 'bd-u'); PL.appendChild(LU); } else { ZG = el('div', 'bd-z'); ZD = el('div', 'bd-z r'); R.appendChild(ZG); R.appendChild(ZD); }
@@ -152,9 +152,10 @@
       var g = tel ? 34 : W < 1240 ? 14 : ACC ? 18 : 24, p = tel ? 13 : ACC ? 5 : 6.6, po = tel ? 17 : 13.5, s = 0, k, o, w, x; CW = []; XC = []; XB = [];
       for (k = 0; k < n; k++) {
         o = he >= 0 ? (k === he ? 1 : 0) : cl(1 - Math.abs(k - u), 0, 1); o = o * o * (3 - 2 * o); OW[k] = OW[k] == null ? o : vers(OW[k], o, he >= 0 || hf > 0 ? 120 : 30); o = ACC || tel ? OW[k] : 0;
-        w = ACC || tel ? mi(Math.max(WN[k] * S0 + g, PAR[k] * p + 14), Math.max(WN[k] + g + 16 + (sui ? WD[k] + 12 : 0), sui ? 0 : WD[k] + g + 16, PAR[k] * po + 26), o) : Math.max(WN[k] + g, WD[k] + g, PAR[k] * p + g); CW.push(w); s += w;
+        EX[k] = tel ? 50 * o : 0;
+        w = ACC || tel ? EX[k] + mi(Math.max(WN[k] * S0 + g, PAR[k] * p + 14), Math.max(WN[k] + g + 16 + (sui ? WD[k] + 12 : 0), sui ? 0 : WD[k] + g + 16, PAR[k] * po + 26), o) : Math.max(WN[k] + g, WD[k] + g, PAR[k] * p + g); CW.push(w); s += w;
       }
-      gl = s > Li + 1; Wt = Math.max(Li, s); var e = (Wt - s) / n; x = pad; for (k = 0; k < n; k++) { CW[k] += e; XC.push(x); for (var j = 0; j < PAR[k]; j++) XB.push(x + 10 + (CW[k] - 20) * (j + .5) / PAR[k]); x += CW[k]; }
+      gl = s > Li + 1; Wt = Math.max(Li, s); var e = (Wt - s) / n; x = pad; for (k = 0; k < n; k++) { CW[k] += e; XC.push(x); for (var j = 0; j < PAR[k]; j++) XB.push(x + 10 + EX[k] + (CW[k] - 20 - EX[k]) * (j + .5) / PAR[k]); x += CW[k]; }
     }
     function xDe(f) { var j = cl(Math.floor(f), 0, NP - 1); return mi(XB[j], XB[Math.min(NP - 1, j + 1)], f - j); }
     function fDe(x) { if (x <= XB[0]) return 0; for (var j = 0; j < NP - 1; j++) if (x < XB[j + 1]) return j + (x - XB[j]) / Math.max(.01, XB[j + 1] - XB[j]); return NP - 1; }
@@ -210,7 +211,7 @@
           /* sur la frise qui glisse, le nom de l'époque où l'on est reste en vue */
           if (gl && o > 0) { var ga = Math.max(XC[e] + 4, Math.min(26 - off, XC[e] + CW[e] - w - 14)), gb = Math.max(ga, Math.min(XC[e] + CW[e] - wt - 4, wP - 30 - wt - off)); xl = mi(xl, cl(xl, ga, gb), o); }
           var yb = y1 - HN * s; NB[e].style.transform = 'translate3d(' + (xl + off).toFixed(2) + 'px,' + yb.toFixed(2) + 'px,0) scale(' + s.toFixed(4) + ')'; NB[e].style.opacity = mi(ACC ? .7 : .66, 1, o).toFixed(3);
-          var li = sui ? cl(1 + (XC[e] + CW[e] - xl - wt) / 9, 0, 1) : 1;
+          var li = sui ? cl(1 + Math.min(XC[e] + CW[e] - xl - wt - (tel ? 0 : 8), gl ? wP - 16 - xl - wt - off : 9) / 9, 0, 1) : 1;
           DT[e].style.transform = 'translate3d(' + ((sui ? xl + w + 12 : cx - WD[e] / 2) + off).toFixed(2) + 'px,' + (y2 - HD).toFixed(1) + 'px,0)'; DT[e].style.opacity = ACC || tel ? (o < .5 ? 0 : (o - .5) * 2 * li).toFixed(3) : mi(.8, 1, o).toFixed(3);
         }
       }
