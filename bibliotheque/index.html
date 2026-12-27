@@ -3002,10 +3002,26 @@ body.sept.s7on .hero .hl .m{opacity:0!important}
 body #gr::before{animation:none!important}
 /* la lueur des œuvres respire au lieu de vaciller */
 @keyframes kfLs{from{opacity:.36}to{opacity:.56}}
-.gy,.lz{animation:kfLs 9s ease-in-out infinite alternate!important}
+.lz{animation:kfLs 9s ease-in-out infinite alternate!important}
+/* sur les volets, elle se lève et se retire en fondu : elle s'allumait et s'éteignait d'un coup à chaque passage */
+.stage .col .gy{display:block!important;animation:none!important;opacity:0;visibility:hidden;transition:opacity 1.2s ease,visibility 0s 1.2s}
+.stage .col[aria-pressed=true] .gy,body.seu .stage .col .gy{opacity:.46;visibility:visible;transition:opacity 1.6s ease}
 /* l'œuvre annoncée s'éclaire et s'éteint en fondu */
 body[data-xe=satin] .pn[aria-pressed=false] .pe{transition:opacity 1.3s ease-in-out,background-color 1.2s ease}
 body[data-xe=satin] .pn.nx[aria-pressed=false] .pe{transition-duration:1.3s,1.2s}
+/* d'un dossier à l'autre : celui qu'on quitte garde son cartel, et sa couleur, le temps d'être recouvert ;
+   avant, le cartel sombre s'effaçait d'abord et la peinture claire restait un instant à nu, comme un éclair */
+body.ouv[data-xe=satin] .pn[aria-pressed=false]:not(.nx) .pe{transition:opacity .5s ease,background-color 1.2s ease}
+body[data-qam=oui][data-qbn=oui][data-xe=satin][data-xe] .stage .col[aria-pressed] .bk{background:linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,0) 48%),color-mix(in srgb,var(--am1,#0A0D18) 80%,transparent)!important}
+body[data-xe=satin][data-xe] .stage .col[aria-pressed=false] .bk{transition:opacity .3s ease .4s!important}
+/* le cartel arrive avec son volet : en fondu, pas en animation, pour qu'un passage interrompu ne le fasse pas surgir */
+body[data-qbm=oui][data-xe=satin][data-xe] .stage .col[aria-pressed=true] .bk{animation:none!important;transition:opacity .55s ease .2s!important}
+/* l'œuvre ne change plus d'échelle d'un coup, le grand titre arrive en fondu */
+body[data-ja=oui][data-xe=satin] .stage .col :is(.im,.gw){animation:kfBr 27s ease-in-out calc(var(--i,1)*-5.3s) infinite alternate paused}
+body[data-ja=oui][data-xe=satin] .stage .col[aria-pressed=true] :is(.im,.gw){animation:kfBr 27s ease-in-out calc(var(--i,1)*-5.3s) infinite alternate}
+body[data-xe=satin] .stage .col[aria-pressed=true]:not(.apk) .gt{transition:opacity .6s ease .3s}
+/* la souris qui traverse les volets les éclaire doucement */
+body[data-qts=oui][data-xe=satin].ouv .col[aria-pressed=false]:hover .pe,body.seu[data-xe=satin] .col[aria-pressed=false]:hover .pe,body[data-xco=oui][data-xe=satin]:not(.seu) .stage.home .col[aria-pressed=false]:hover .pe{transition-duration:.8s}
 /* cartel de verre : l'opacité est portée par le cartel lui-même ; sur son parent, elle coupait net le flou du verre */
 #se,body.seu #se{opacity:1!important;transition:visibility 0s .5s}
 body.seu #se{transition:none}
