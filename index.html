@@ -6,10 +6,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Di Fiorini — Laura-Rachel Dubos di Fiorini</title>
-  <meta name="description" content="Creative & Strategic Director · Art & Jewellery Historian · Writer & Art Critic. Selected works for De Beers, Cartier, and Chopard." />
+  <meta name="description" content="Research, strategy and creation for jewellery and watchmaking Maisons. Laura-Rachel Dubos di Fiorini, Creative & Strategic Director, Art & Jewellery Historian. Selected works for De Beers, Cartier, and Chopard." />
   <!-- polices et bibliothèques servies par le site lui-même : la page ne dépend plus de serveurs tiers pour s'afficher -->
   <link rel="preload" href="/lib/fonts/eb-garamond-r-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link id="app-pre" rel="preload" as="script" href="/app/5d92c45b.js">
+  <link id="app-pre" rel="preload" as="script" href="/app/f7ce8ab1.js">
   <style>
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -619,7 +619,7 @@
     }
   </style>
 
-<link rel="stylesheet" href="/registre.css?v=19">
+<link rel="stylesheet" href="/registre.css?v=20">
 <style id="strip-css">
 /* ===== Bandeau supérieur : manchette en Garamond italique (langues à gauche, LinkedIn et courriel à droite) ===== */
 :root{--sth:36px}
@@ -2475,7 +2475,7 @@ function Nav({ current, onChange, lang, setLang }) {
           <span style={{ position: "absolute", bottom: 0, left: "50%", transform: "translateX(-50%)", width: current === "Philosophy" ? "100%" : "0%", height: "1px", background: "currentColor", transition: "width 0.16s ease" }} />
         </button>
       </div>
-      <button className={"nav-logo" + (icon && !icoOut ? " ico" : "")} onClick={() => { onChange("Profile"); window.scrollTo({top:0,behavior:"smooth"}); }} style={{ background: "none", border: "none", padding: "0 40px", fontFamily: "'EB Garamond',serif", fontSize: "40px", fontWeight: 300, fontStyle: "italic", letterSpacing: "1px", color: "#eee8d8", cursor: "pointer", display: "flex", flexDirection: "column", alignItems: "center", lineHeight: 1 }}><span className="nl-name">Di Fiorini</span><span className="nav-sub"><span>{tr("Creative & Strategic Director")}</span><span>{tr("Art & Jewellery Historian")}</span></span>{icon && <span className="nl-icon" key={icon + icK.current} style={{ animationDelay: "0s, " + ((({ Writing: 3300, Research: 3300, Direction: 3400, About: 3400, Perspectives: 3400 })[icon] || 3400) / 1000 - 1.05) + "s" }}><NavIcon kind={icon} /></span>}</button>
+      <button className={"nav-logo" + (icon && !icoOut ? " ico" : "")} onClick={() => { onChange("Profile"); window.scrollTo({top:0,behavior:"smooth"}); }} style={{ background: "none", border: "none", padding: "0 40px", fontFamily: "'EB Garamond',serif", fontSize: "40px", fontWeight: 300, fontStyle: "italic", letterSpacing: "1px", color: "#eee8d8", cursor: "pointer", display: "flex", flexDirection: "column", alignItems: "center", lineHeight: 1 }}><span className="nl-name">Di Fiorini</span><span className="nav-sub"><span>Research • Strategy • Creation</span></span>{icon && <span className="nl-icon" key={icon + icK.current} style={{ animationDelay: "0s, " + ((({ Writing: 3300, Research: 3300, Direction: 3400, About: 3400, Perspectives: 3400 })[icon] || 3400) / 1000 - 1.05) + "s" }}><NavIcon kind={icon} /></span>}</button>
       <div className="nav-right" style={{ display: "flex", gap: "36px", justifyContent: "flex-end", alignItems: "center" }}>
         {["Direction","Research","Writing"].map(s => { const b = (<button key={s} onMouseEnter={() => showIcon(s)} onClick={() => { onChange(s); window.scrollTo({top:0,behavior:"smooth"}); }} style={{ background: "none", border: "none", fontFamily: "'Outfit',sans-serif", fontSize: "10.5px", fontWeight: isOn(s) ? 500 : 400, letterSpacing: "3px", textTransform: "uppercase", color: "#9e948a", padding: "6px 0", position: "relative", transition: "color 0.4s ease", cursor: "pointer", whiteSpace: "nowrap" }}>
             {tr(s === "Direction" ? "Creative Direction" : s)}
@@ -2610,23 +2610,23 @@ function ScrollCue({ show }) {
 /* ===== À propos : panneaux de verre sur l'architecture, de la nuit au jour ===== */
 const RG = {
   en: {
-    does: "In practice", write: "Write to me", offers: "What I offer", gains: "What a Maison gains",
-    doText: "I conceive the strategy, the narrative and the images of jewellery and watchmaking Maisons, from original research in the history of art and jewellery.",
+    does: "In practice", write: "Write to me", offers: "Services", sole: "One hand", fil: "From the archive to the final image, a single thread.", gains: "What a Maison gains",
+    doText: "Di Fiorini conceives the strategy, the narrative and the images of jewellery and watchmaking Maisons, from original research in the history of art and jewellery.",
     offer: [["Research", "Original studies in the history of art, jewellery, myths and symbols, drawn from primary sources."], ["Strategy", "Positioning, brand narrative, identity and communications, for the Maison or for a collection."], ["Creation", "Creative direction, films, texts, art books and installations, through to delivery."]],
   },
   fr: {
-    does: "Concrètement", write: "M’écrire", offers: "Ce que je propose", gains: "Ce qu’une Maison y gagne",
-    doText: "Je conçois la stratégie, le récit et les images des Maisons de joaillerie et d’horlogerie, à partir d’une recherche originale en histoire de l’art et du bijou.",
+    does: "Concrètement", write: "M’écrire", offers: "Services", sole: "Une seule main", fil: "De l’archive à l’image finale, un seul fil.", gains: "Ce qu’une Maison y gagne",
+    doText: "Di Fiorini conçoit la stratégie, le récit et les images des Maisons de joaillerie et d’horlogerie, à partir d’une recherche originale en histoire de l’art et du bijou.",
     offer: [["Recherche", "Études originales en histoire de l’art, du bijou, des mythes et des symboles, menées aux sources premières."], ["Stratégie", "Positionnement, récit de marque, identité et communication, pour la Maison ou pour une collection."], ["Création", "Direction créative, films, textes, livres d’art et installations, jusqu’à la livraison."]],
   },
   it: {
-    does: "In concreto", write: "Scrivimi", offers: "Che cosa propongo", gains: "Che cosa ci guadagna una Maison",
-    doText: "Concepisco la strategia, il racconto e le immagini delle Maison di gioielleria e orologeria, a partire da una ricerca originale in storia dell’arte e del gioiello.",
+    does: "In concreto", write: "Scrivimi", offers: "Servizi", sole: "Una sola mano", fil: "Dall’archivio all’immagine finale, un solo filo.", gains: "Che cosa ci guadagna una Maison",
+    doText: "Di Fiorini concepisce la strategia, il racconto e le immagini delle Maison di gioielleria e orologeria, a partire da una ricerca originale in storia dell’arte e del gioiello.",
     offer: [["Ricerca", "Studi originali di storia dell’arte, del gioiello, dei miti e dei simboli, condotti sulle fonti primarie."], ["Strategia", "Posizionamento, racconto di marca, identità e comunicazione, per la Maison o per una collezione."], ["Creazione", "Direzione creativa, film, testi, libri d’arte e installazioni, fino alla consegna."]],
   },
   zh: {
-    does: "具体而言", write: "写信给我", offers: "我提供什么", gains: "品牌从中获得什么",
-    doText: "我以艺术史与珠宝史的原创研究为起点，为珠宝与钟表世家构思策略、叙事与影像。",
+    does: "具体而言", write: "写信给我", offers: "服务", sole: "出自一人之手", fil: "从档案到最终影像，一脉相承。", gains: "品牌从中获得什么",
+    doText: "Di Fiorini 以艺术史与珠宝史的原创研究为起点，为珠宝与钟表世家构思策略、叙事与影像。",
     offer: [["研究", "基于一手资料，对艺术史、珠宝、神话与象征展开原创研究。"], ["策略", "为品牌或单个系列制定定位、品牌叙事、形象与传播。"], ["创作", "创意指导、影片、文本、艺术书籍与装置，直至交付。"]],
   },
 };
@@ -2693,10 +2693,10 @@ function Profile() {
     <div className="page-wrap about-wrap nts">
       <div className="nt-v" aria-hidden="true"><i /><i /></div>
       <section className="nt nt-nom">
-        <header><div style={fa(r, 1)}><p className="nt-t">{t("Creative & Strategic Director")}</p><p className="nt-t">{t("Art & Jewellery Historian")}</p><p className="nt-f">{t(RG_FACTS).split('﹒')[0].trim()}</p></div></header>
-        <div className="nt-b" style={fa(r, 0)}><h1>Laura-Rachel <em>Dubos di Fiorini</em></h1></div>
+        <header></header>
+        <div className="nt-b" style={fa(r, 0)}><h1>Di Fiorini</h1><p className="nt-t">Research<i>•</i>Strategy<i>•</i>Creation</p></div>
       </section>
-      <nav className="nt-s" style={fa(r, 2)}><div>{[['offre', L.offers], ['expertise', t("Expertise")], ['clients', t("Clients")], ['formations', ed], ['langues', t("Languages")]].map(([id, x]) => <a key={id} href={"#" + id} onClick={go(id)}>{x}</a>)}</div></nav>
+      <nav className="nt-s" style={fa(r, 2)}><div>{[['offre', L.offers], ['expertise', t("Expertise")], ['clients', t("Clients")], ['auteure', L.sole], ['formations', ed], ['langues', t("Languages")]].map(([id, x]) => <a key={id} href={"#" + id} onClick={go(id)}>{x}</a>)}</div></nav>
       <Notice id="offre" ti={L.offers} n={1}>
         <Rv as="p" className="nt-d">{L.doText}</Rv>
         <div className="nt-2">
@@ -2705,14 +2705,18 @@ function Profile() {
         </div>
       </Notice>
       <Notice id="expertise" ti={t("Expertise")} n={2}>
-        <Rv as="p" className="nt-d">{t("A single author, from the source to the final cut.")}</Rv>
+        <Rv as="p" className="nt-d">{L.fil}</Rv>
         <Courbe k={k} setK={setK} />
         <div className="nt-4">{st.map((p, i) => <div key={i} className={"q" + i + (i <= k ? " vu" : "")}><h5>{t(p[1])}</h5><p>{t(p[2][0])} <em>{t(p[2][1])}</em></p>{p[3].length > 0 && <ul>{p[3].map(x => <li key={x}>{t(x)}</li>)}</ul>}</div>)}</div>
-        <div className="nt-w"><Rv as="p">{t("Because the same person reads the archives, writes the strategy and directs the film, nothing is lost between understanding a Maison and expressing it. The insight drawn from research reaches the final image intact, without being rewritten by successive teams.")}</Rv><Rv as="p">{t("Decisions are taken in one conversation instead of passing through a chain of approvals, which shortens every timeline and keeps costs legible. The Maison deals with a single interlocutor who answers for the whole, and confidential material never leaves that circle.")}</Rv></div>
-        <Rv as="p" className="nt-q">{t("What an agency distributes among many hands is here the work of one. The historian who reads the archives is also the strategist who positions the Maison and the director who films it, so that an idea crosses every stage without translation. The Maison gains a coherence no relay can offer, and the discretion of a single confidant.")}</Rv>
       </Notice>
       <div ref={jour}>
         <Notice id="clients" ti={t("Clients")}>{KEY_LOGOS.map(([sec, list]) => <Rang la={t(sec)} key={sec} className="lo">{list.map(([n, f, h]) => <img key={n} src={f} alt={n} style={{ height: Math.round(h * 1.75) + "px" }} />)}</Rang>)}</Notice>
+        <Notice id="auteure" ti={L.sole} n={0}>
+          <Rv className="nt-lr"><h3>Laura-Rachel <em>Dubos di Fiorini</em></h3><p>{t("Creative & Strategic Director")}<br />{t("Art & Jewellery Historian")}</p></Rv>
+          <Rv as="p" className="nt-d">{t("A single author, from the source to the final cut.")}</Rv>
+          <div className="nt-w"><Rv as="p">{t("Because the same person reads the archives, writes the strategy and directs the film, nothing is lost between understanding a Maison and expressing it. The insight drawn from research reaches the final image intact, without being rewritten by successive teams.")}</Rv><Rv as="p">{t("Decisions are taken in one conversation instead of passing through a chain of approvals, which shortens every timeline and keeps costs legible. The Maison deals with a single interlocutor who answers for the whole, and confidential material never leaves that circle.")}</Rv></div>
+          <Rv as="p" className="nt-q">{t("What an agency distributes among many hands is here the work of one. The historian who reads the archives is also the strategist who positions the Maison and the director who films it, so that an idea crosses every stage without translation. The Maison gains a coherence no relay can offer, and the discretion of a single confidant.")}</Rv>
+        </Notice>
         <Notice id="formations" ti={ed}>{KW_EDU.map(([n, xs]) => <Rang la={t(n)} key={n} className="li">{xs.map(([u, d]) => <p key={u}><b>{u}</b><em>{t(d)}</em></p>)}</Rang>)}</Notice>
         <Notice id="langues" ti={t("Languages")} n={3}>{KW_LANG.map(([n, xs]) => <Rang la={t(n)} key={n} className="li">{xs.map(([l, lv]) => <p key={l}><b>{t(l)}</b>{lv && <em>{t(lv)}</em>}</p>)}</Rang>)}</Notice>
       </div>
