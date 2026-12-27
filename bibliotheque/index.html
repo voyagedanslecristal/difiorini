@@ -3037,6 +3037,17 @@ body.sea #se .sei{opacity:0;transition:none}
 body[data-eh=oui][data-gv=pap] .stage:not(.home) .hero .pg{transition:opacity .3s ease .42s}
 body[data-eh=oui][data-gv=pap] .stage.home .hero .pg{transition:opacity .3s ease}
 }
+/* fenêtre étroite : le cartel passe sur une colonne, la liste des recherches n'est plus coupée */
+@media (min-width:761px) and (max-width:1023px){
+body[data-xe=satin][data-xe] .stage .col[aria-pressed] .bk{grid-template-columns:minmax(0,1fr);padding:22px 26px 26px!important}
+body[data-xe=satin][data-xe] .stage .col[aria-pressed] .bk .d{display:none!important}
+body[data-ee=oui][data-qca=oui] .stage .col .ca{max-width:calc(var(--wm) - 32px);white-space:normal;text-align:right;justify-content:flex-end}
+body[data-xe=satin][data-xe] .stage .col[aria-pressed] .bk h2{font-size:32px!important}
+body[data-xe=satin][data-xe] .stage .col[aria-pressed] .bk .rs{grid-column:1;grid-row:auto;grid-template-columns:minmax(0,1fr)}
+body[data-xe=satin][data-xe] .stage .col[aria-pressed] .bk .rs li{padding-top:5px!important;padding-bottom:6px!important}
+body[data-xe=satin][data-xe] .stage .col[aria-pressed] .bk .rs b{font-size:18px!important}
+body[data-xe=satin][data-xe] .stage .col[aria-pressed] .bk .go{margin-top:12px!important}
+}
 @media (prefers-reduced-motion:reduce){.gy,.lz{animation:none!important}}
 </style>
 <script src="telephone.js?v=8"></script>
