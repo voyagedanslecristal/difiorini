@@ -2321,7 +2321,7 @@ vr.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  seHook=()=>seEnd(true);
  const seEnter=()=>{if(!SE)return;SE=false;seEnd(false);place(1.25)};
  const seOn=()=>{if(MM||innerWidth<=760||pres)return;if(rpOn)rpClose(true);mtClose();ixClose();const f=()=>{if(act)return;SE=true;hov=-1;B.classList.add('seu');place(1.25);clearTimeout(seT);seT=setTimeout(()=>{if(SE){stage.classList.add('rz','pre');P[0].classList.remove('dz','dzm','dq');void stage.offsetWidth;stage.classList.remove('rz')}},1450);tm=performance.now();nx=tm};if(act){go(0);setTimeout(f,1250)}else f()};
- if(seEl){seEl.addEventListener('click',e=>{if(e.target.closest('.sei'))seEnter()});seEl.addEventListener('wheel',e=>{if(SE&&e.deltaY>24){seEnter();wl=performance.now()}},{passive:true})}
+ if(seEl){seEl.addEventListener('click',e=>{if(e.target.closest('.sei'))seEnter()});seEl.addEventListener('wheel',e=>{if(SE&&e.deltaY>24)seEnter()},{passive:true})}
  /* au seuil, l'œuvre survolée se nomme sur le cartel */
  stage.addEventListener('pointerover',e=>{if(!SE||!seEl||e.pointerType==='touch')return;const p=e.target.closest&&e.target.closest('.col'),i=p?+p.dataset.i:0;seHv=i;if(i&&seK){seName(i);seEl.classList.add('hv')}else seEl.classList.remove('hv')},{passive:true});
  stage.addEventListener('pointerleave',()=>{seHv=0;if(seEl)seEl.classList.remove('hv')});
@@ -2832,9 +2832,8 @@ void main(){
  setTimeout(sync,1200);
 })();
  addEventListener('pointermove',wake,{passive:true});addEventListener('pointerdown',wake,{passive:true});addEventListener('keydown',wake);addEventListener('wheel',wake,{passive:true});
- let wl=-1e4,wa=0,wt=0,wb=false,wd=0;
- /* un geste du pavé tactile = un volet : l'élan qui suit (événements serrés, de plus en plus faibles) est ignoré jusqu'à une pause ou une nouvelle impulsion */
- stage.addEventListener('wheel',e=>{if(MM||opt('qwh'))return;const t=performance.now(),d=Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX,v=Math.abs(d),pause=t-wt>160,elan=v>wd*1.6+12;wd=pause?v:Math.max(v,wd*.82);if(t-wt>260)wa=0;wt=t;if(t-wl<1000){wa=0;wb=true;return}if(wb){if(!pause&&!elan)return;wb=false;wa=0}wa+=d;if(Math.abs(wa)>46){const j=act+(wa>0?1:-1),en=wa>0;wa=0;if(SE){if(en){wl=t;seEnter()}}else if(j>=0&&j<N){wl=t;go(j)}}},{passive:true});
+ let wl=0,wa=0,wt=0;
+ stage.addEventListener('wheel',e=>{if(MM||opt('qwh'))return;const t=performance.now(),d=Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX;if(t-wt>260)wa=0;wt=t;if(t-wl<1000){wa=0;return}wa+=d;if(Math.abs(wa)>46){const j=act+(wa>0?1:-1),en=wa>0;wa=0;if(SE){if(en){wl=t;seEnter()}}else if(j>=0&&j<N){wl=t;go(j)}}},{passive:true});
  addEventListener('keydown',e=>{if(MM||e.metaKey||e.ctrlKey||e.altKey)return;const t=e.target,k=e.key,inF=!!(t&&t.closest&&t.closest('input,textarea,select')),onB=t&&t.closest&&t.closest('button');
   if(rpOn&&!inF){if(k==='Escape'){e.preventDefault();if(RP.classList.contains('rpv'))rpVoir(false);else rpClose()}return}
   if(!inF&&k==='Escape'&&ixOn){e.preventDefault();ixClose();return}
@@ -2995,7 +2994,7 @@ body.sept.s7on .hero .hl .m{opacity:0!important}
 </script>
 
 <script src="aquarelle.js?v=2"></script>
-<!-- 27 décembre 2026 : plus d'éclairs ni de sursauts sur ordinateur. Le dessin ne change pas, seuls les mouvements sont adoucis. -->
+<!-- 27 décembre 2026 : plus d'éclairs sur ordinateur. Le dessin ne change pas, seuls les mouvements sont adoucis. -->
 <style>
 @media (min-width:761px){
 /* le grain du papier reste, il ne sautille plus neuf fois par seconde */
