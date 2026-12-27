@@ -33,3 +33,5 @@ nav.glass-nav .nav-strip .lgs .lg-p button{padding:9px 0!important;opacity:0;tra
 @media (max-width:760px){.ag-av li{grid-template-columns:1fr}.ag-x{padding:28px 22px 30px!important}.ag-x .kw-nd span{font-size:16px!important}.nav-left{gap:26px!important}#night-panel .pt{margin:0 .5em}}
 nav.glass-nav .nav-strip .lgs .lg-t{display:flex;align-items:center;gap:8px;margin-right:0}.lg-t svg{flex:none;opacity:.85}
 html body .nav-strip .lgs,html body .nav-strip .lgs *{cursor:pointer!important}body:has(.nav-strip .lgs:hover) #cur{opacity:0!important}
+.ag-x .kw-adv{display:none}.ag-x .kw-why p:last-child{margin-bottom:0}
+@media (min-width:900px){.ag-x .kw-nd.endn small{transform:translateY(12px)}}
