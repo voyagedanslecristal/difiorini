@@ -1,38 +1,13 @@
 /* Le repère, à gauche : voir repere.js. */
 .repe-b{display:none}
 @media (min-width:901px){
-  html.repe .repe-b{--sa:#B99C69;display:block;position:fixed;left:0;top:0;bottom:0;width:var(--mg,120px);z-index:30;pointer-events:none;color:#26221E;opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+  html.repe .repe-b{display:block;position:fixed;left:0;top:0;width:200px;height:100vh;z-index:30;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
   html.repe-vu .repe-b{opacity:1;visibility:visible;transition:opacity .5s}
 }
-.repe-b>div{position:absolute;left:0;right:0;top:var(--nh,60px);bottom:0}
-.repe-b button{all:unset;box-sizing:border-box;cursor:pointer;pointer-events:auto;color:inherit!important}
-.repe-b button:focus-visible{outline:1.5px solid #A12C1C;outline-offset:3px}
-.repe-b :is(span,b,em,strong){color:inherit!important}
-.repe-b :is(b,strong){font:400 1em/1.08 'Libre Caslon Display','Noto Serif SC',serif}
-.repe-b em{font:italic 400 .84em/1.15 'EB Garamond','Noto Serif SC',serif}
-@keyframes repeva{from{opacity:0}}
-
-/* 1 · la colonne */
-.repe1 .repe-b .co button{position:absolute;inset:0 auto 0 0;width:calc(var(--cx,40px)*2);padding:4.5vh 0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;color:#BEA476!important;font-size:min(calc(var(--mg,120px)*.27),4.9vh)}
-.co b{line-height:.9}
-
-/* 2 · la roue */
-.repe2 .repe-b .wh button{position:absolute;left:calc(-460px + var(--mg,120px)*.13);top:calc(50% - 40px);width:460px;height:0;transform-origin:0 0;will-change:transform}
-.wh span{position:absolute;left:460px;top:-.62em;white-space:nowrap;font-size:calc(var(--mg,120px)*.155)}
-.wh button b,.wh button em{display:block}.wh em{margin-top:4px;opacity:0;transition:opacity .4s}.wh .en em{opacity:1}
-.repe2 .repe-b .wh button:not(.on){color:var(--sa)!important}.wh button{transition:color .4s}
-
-/* 3 · la vitre */
-.vi .nm{position:absolute;inset:0;padding:1.5vh 0 3.5vh;box-sizing:border-box;display:flex;flex-direction:column;color:var(--sa)}
-.repe3 .repe-b .nm button{position:relative;flex:1 1 0;width:calc(var(--cx,40px)*2);display:flex;align-items:center;justify-content:center;transition:flex-grow .7s cubic-bezier(.3,.7,.2,1)}
-.repe3 .nm button.en{flex-grow:2.2}
-.nm span{display:flex;align-items:center;gap:12px;writing-mode:vertical-rl;white-space:nowrap;font-size:min(calc(var(--mg,120px)*.165),2.3vh)}
-.nm em{display:none}.nm .en em{display:block}
-.vi .lo{color:#1E1A17;pointer-events:none}.repe3 .repe-b .lo button{pointer-events:none}.lo span{transform:scale(1.07)}
-.ve{position:absolute;left:calc(var(--cx,40px) - var(--mg,120px)*.17);width:calc(var(--mg,120px)*.34);top:0;border-radius:10px;background:linear-gradient(115deg,rgba(255,255,255,.75) 0 16%,rgba(255,255,255,.28) 30% 52%,rgba(255,255,255,.55) 64% 72%,rgba(255,255,255,.3) 86%);box-shadow:inset 0 0 0 1.2px rgba(255,255,255,.9),inset 0 -3px 0 rgba(170,190,178,.5),inset 0 -4px 0 rgba(255,255,255,.8),0 14px 22px -10px rgba(70,50,25,.42),0 2px 5px rgba(70,50,25,.16);will-change:transform}
-
-/* 4 · le chapitre */
-.repe4 .repe-b .nu{top:50%;bottom:auto;left:calc(var(--mg,120px)*.13);right:0;transform:translateY(-58%);font-size:calc(var(--mg,120px)*.15)}
-.nu :is(strong,b,em){display:block}.nu strong{font-size:calc(var(--mg,120px)*1.02);line-height:.86;color:#BEA476!important;margin-left:-.04em}.nu b{margin-top:14px}.nu em{margin-top:4px;font-size:.8em;white-space:normal}.nu em:empty{display:none}
-.nu.va>*{animation:repeva .7s ease both}
-@media (prefers-reduced-motion:reduce){.nu>*{animation:none!important}}
+.repe-b canvas{position:absolute}
+.repe-b svg{position:absolute;left:0;top:0;overflow:visible;-webkit-mask:linear-gradient(transparent 7%,#000 26%,#000 74%,transparent 97%);mask:linear-gradient(transparent 7%,#000 26%,#000 74%,transparent 97%)}
+.repe-b text{font-family:'EB Garamond','Noto Serif SC',serif;font-style:italic;fill:#B4955F}
+.repe-b tspan{fill:#B4955F;transition:fill .6s}
+.repe-b .r{font-family:'Libre Caslon Display','Noto Serif SC',serif;font-style:normal;font-size:1.12em}
+.repe-b tspan.on{fill:#26221E}
+.repe-b :is(.r,.e){pointer-events:auto;cursor:pointer}
