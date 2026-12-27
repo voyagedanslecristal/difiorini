@@ -82,9 +82,9 @@ body:has(.nt-moi) :is(.astres,.lune-fiche){display:none}
 .nav-strip .lgs{order:2;position:relative;display:flex;align-items:center;height:100%}
 nav.glass-nav .nav-strip .lgs button{background:none;border:0;margin:0;cursor:pointer;font:400 11.5px/1 'Outfit',sans-serif!important;letter-spacing:.16em!important;color:#b8ae9f!important;transition:color .3s;white-space:nowrap}
 nav.glass-nav .nav-strip .lgs .lg-t{display:flex;align-items:center;gap:7px;padding:10px 0;color:#eee8d8!important}.lgs svg{transition:transform .35s;opacity:.75}.lgs.o svg{transform:rotate(180deg)}
-nav.glass-nav .nav-strip .lgs button:is(:hover,.on){color:#f0dcae!important}.lgs button:focus-visible{outline:1px solid #cbb791;outline-offset:3px}
+nav.glass-nav .nav-strip .lgs button:is(:hover,.on){color:#f0dcae!important}nav.glass-nav .nav-strip .lgs button:focus-visible{outline:none;color:#f0dcae!important;text-decoration:underline;text-underline-offset:4px}
 .lg-p{visibility:hidden;opacity:0;transition:opacity .3s,visibility .3s,transform .35s cubic-bezier(.22,.61,.36,1)}.lgs.o .lg-p{visibility:visible;opacity:1;transform:none!important}
-.lgs:is(.v1,.v3) .lg-p{position:absolute;z-index:40;top:100%;right:-16px;display:flex;flex-direction:column;background:#0b0f1f;border:1px solid rgba(238,232,216,.2);transform:translateY(-6px)}
+.lgs:is(.v1,.v3) .lg-p{position:absolute;z-index:40;top:100%;right:-16px;display:flex;flex-direction:column;background:#0d111b;border:1px solid rgba(238,232,216,.2);transform:translateY(-6px)}
 nav.glass-nav .nav-strip .lgs:is(.v1,.v3) .lg-p button{padding:13px 20px!important;text-align:left}.lgs:is(.v1,.v3) .lg-p button+button{border-top:1px solid rgba(238,232,216,.12)!important}
 .lgs.v2{flex-direction:row-reverse}.lgs.v2 .lg-p{position:absolute;right:100%;top:0;height:100%;display:flex;align-items:center;padding-right:18px;gap:18px;transform:translateX(10px)}.lgs.v2.o svg{transform:rotate(90deg)}nav.glass-nav .nav-strip .lgs.v2 .lg-p button{padding:10px 0!important}
 nav.glass-nav .nav-strip .lgs.v3 .lg-t{font:italic 400 15.5px/1 'EB Garamond',serif!important;letter-spacing:.1px!important}
