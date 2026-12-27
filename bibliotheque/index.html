@@ -2077,6 +2077,8 @@ const replay=()=>{const run0=()=>{arrHook();if(wh)wh.replay(...heroC());stage.cl
 {SE=true;B.classList.add('seu','sea');setTimeout(()=>B.classList.remove('sea'),900)}
 pal();fit();
 requestAnimationFrame(()=>requestAnimationFrame(()=>{place(1.15,true);setTimeout(()=>{if(SE)return;intro();stage.classList.remove('pre')},900);setTimeout(()=>place(.95),2300)}));
+/* la page du site ne montre la bibliothèque qu'une fois les sept œuvres décodées : elle apparaît d'un seul fondu */
+if(window.top!==window){const pret=()=>{try{parent.postMessage('bib:pret',location.origin)}catch(e){}};Promise.race([Promise.all([document.fonts.ready,...C.filter(c=>c.bi).map(c=>{const m=new Image();m.src='img/'+c.bi;return m.decode().catch(()=>{})})]),new Promise(r=>setTimeout(r,3500))]).then(()=>requestAnimationFrame(()=>requestAnimationFrame(pret)))}
 /* au téléphone (telephone.js) la page défile et sa hauteur change sans cesse : seule la largeur compte */
 let tlW=0;new ResizeObserver(()=>{if(document.documentElement.classList.contains('tl')&&!SE&&tlW===innerWidth)return;tlW=innerWidth;fit()}).observe(stage);
 stage.addEventListener('scroll',()=>{if(stage.scrollLeft||stage.scrollTop){stage.scrollLeft=0;stage.scrollTop=0}});
@@ -2319,7 +2321,7 @@ vr.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  seHook=()=>seEnd(true);
  const seEnter=()=>{if(!SE)return;SE=false;seEnd(false);place(1.25)};
  const seOn=()=>{if(MM||innerWidth<=760||pres)return;if(rpOn)rpClose(true);mtClose();ixClose();const f=()=>{if(act)return;SE=true;hov=-1;B.classList.add('seu');place(1.25);clearTimeout(seT);seT=setTimeout(()=>{if(SE){stage.classList.add('rz','pre');P[0].classList.remove('dz','dzm','dq');void stage.offsetWidth;stage.classList.remove('rz')}},1450);tm=performance.now();nx=tm};if(act){go(0);setTimeout(f,1250)}else f()};
- if(seEl){seEl.addEventListener('click',e=>{if(e.target.closest('.sei'))seEnter()});seEl.addEventListener('wheel',e=>{if(SE&&e.deltaY>24)seEnter()},{passive:true})}
+ if(seEl){seEl.addEventListener('click',e=>{if(e.target.closest('.sei'))seEnter()});seEl.addEventListener('wheel',e=>{if(SE&&e.deltaY>24){seEnter();wl=performance.now()}},{passive:true})}
  /* au seuil, l'œuvre survolée se nomme sur le cartel */
  stage.addEventListener('pointerover',e=>{if(!SE||!seEl||e.pointerType==='touch')return;const p=e.target.closest&&e.target.closest('.col'),i=p?+p.dataset.i:0;seHv=i;if(i&&seK){seName(i);seEl.classList.add('hv')}else seEl.classList.remove('hv')},{passive:true});
  stage.addEventListener('pointerleave',()=>{seHv=0;if(seEl)seEl.classList.remove('hv')});
@@ -2401,7 +2403,7 @@ vr.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   lnDraw(on);
   LP.sk.forEach((el,j)=>{if(!el)return;if(!on){if(el.style.transform)el.style.transform='';return}const o=OBJ[j],vx=o[0]-LX,vy=o[1]-LY,m=o[2]/Math.sqrt(vx*vx+vy*vy+LHS*LHS),s=SH0[j];el.style.transform='translate3d('+((s[0]+(vx*m-s[0])*k)*u).toFixed(2)+'px,'+((s[1]+(vy*m-s[1])*k)*u).toFixed(2)+'px,0)'});
   if(LP.pn){const pen=(B.dataset.xla==='pen'&&(!LP.auto||LP.auto.pen))||(LP.auto&&LP.auto.pen2)?k*(LP.auto&&LP.auto.pen2?.8:1):0;LP.pn.style.opacity=pen.toFixed(3);if(pen>0){const z=LP.pw*3.3;LP.pn.style.transform='translate3d('+(LP.px0+LP.x*u-z/2).toFixed(1)+'px,'+(LP.py0+LP.y*u-z/2).toFixed(1)+'px,0)'}}};
- const lampTick=now=>{LP.raf=0;let run=false;
+ const lampTick=now=>{LP.raf=0;if(LP.auto&&LP.auto.idle&&now-(LP.td||0)<30){LP.raf=requestAnimationFrame(lampTick);return}LP.td=now;let run=false;
   if(LP.auto){const r=LP.auto(now);if(r){LP.x=LP.tx=r[0];LP.y=LP.ty=r[1];LP.k=LP.kt=r[2];run=true}else{LP.auto=null;lampAim()}}
   if(!LP.auto){LP.x+=(LP.tx-LP.x)*.16;LP.y+=(LP.ty-LP.y)*.16;LP.k+=(LP.kt-LP.k)*(LP.kt>LP.k?.1:.07);if(Math.abs(LP.tx-LP.x)+Math.abs(LP.ty-LP.y)>.2||Math.abs(LP.kt-LP.k)>.003)run=true;else{LP.x=LP.tx;LP.y=LP.ty;LP.k=LP.kt}}
   {const tw=LP.wnT=opt('xfe')&&LP.auto?1:0;LP.wn+=(tw-LP.wn)*.06;if(Math.abs(tw-LP.wn)>.004)run=true;else LP.wn=tw}
@@ -2415,7 +2417,7 @@ vr.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(HOV){P[0].addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;if(!LP.ins||e.timeStamp-LP.tf>350){LP.tf=e.timeStamp;lampFit()}LP.ins=true;LP.tx=(e.clientX-LP.rl)/LP.u;LP.ty=(e.clientY-LP.rt)/LP.u;if(LP.auto&&LP.auto.idle&&lampWant())LP.auto=null;if(!LP.auto)lampAim()},{passive:true});
   P[0].addEventListener('pointerleave',()=>{LP.ins=false;if(!LP.auto)lampAim()})}
  /* rai de lumière à l'arrivée ; jour qui tourne lentement quand rien ne bouge */
- const lampSweep=()=>{if(!lampCan())return;lampFit();lampGL();const t0=performance.now()+450,D=3800;const f=now=>{const t=(now-t0)/D;if(t>=1||!lampCan())return null;if(t<0)return[940,110,0];const e=t*t*(3-2*t);return[940-e*1120,110+e*330,Math.max(0,Math.min(1,t*7,(1-t)*3.4))]};f.pen2=true;LP.auto=f;lampKick()};
+ const lampSweep=()=>{if(!lampCan())return;lampFit();lampGL();const t0=performance.now()+450,D=3800;const f=now=>{const t=(now-t0)/D;if(t>=1||!lampCan())return null;if(t<0)return[940,110,0];const e=t*t*(3-2*t);return[940-e*1120,110+e*330,Math.max(0,Math.min(1,t*7,(1-t)*3.4))]};LP.auto=f;lampKick()};
  const lampIdleOK=()=>opt('xjo')&&lampCan()&&!(LP.ins&&lampWant())&&!pau&&!document.hidden;
  const lampIdle=dur=>{if(LP.auto||!(dur?lampCan():lampIdleOK()))return;lampFit();lampGL();const t0=performance.now(),a0=LP.k;const f=now=>{if(dur?(now-t0>dur||!lampCan()):!lampIdleOK())return null;const t=(now-t0)/1000,a=t*.21;const hc=opt('xhe')?hourSun():null,cx=hc?hc[0]:387,cy=hc?hc[1]:250,rx=hc?150:330,ry=hc?95:170;return[cx+Math.cos(a+3.6)*rx,cy+Math.sin(a*1.3+3.6)*ry,Math.min(.9,a0+t*.25)]};f.idle=true;LP.auto=f;lampKick()};
  setInterval(()=>{if(!LP.auto&&opt('xjo'))lampIdle();else if(LP.kt>0&&!lampCan())lampAim()},1400);
@@ -2768,7 +2770,7 @@ void main(){
  let cv=null,gl=null,pr=null,U={},raf=0,t0=performance.now(),tAcc=0,last=0;
  const MD={ani:0,ond:1,eau:2,ray:3,res:4},SP={len:.55,ref:1,viv:1.8};
  const want=()=>Bd.dataset.xcp&&Bd.dataset.xcp!=='non'&&Bd.dataset.xcm&&Bd.dataset.xcm!=='fix';
- const home=()=>{const s=document.getElementById('stage');return !s||s.classList.contains('home')};
+ const home=()=>{const s=document.getElementById('stage');return (!s||s.classList.contains('home'))&&!Bd.classList.contains('seu')};
  const init=()=>{const pg=document.querySelector('.hero .pg');if(!pg)return false;if(cv&&cv.isConnected)return !!gl;
   cv=document.createElement('canvas');cv.className='cpc';cv.setAttribute('aria-hidden','true');pg.insertBefore(cv,pg.firstChild);
   gl=cv.getContext('webgl',{alpha:false,antialias:false,premultipliedAlpha:false,preserveDrawingBuffer:true});if(!gl){cv.remove();cv=null;return false}
@@ -2781,7 +2783,7 @@ void main(){
   new ResizeObserver(()=>{size();draw()}).observe(pg);size();cv.classList.add('on');return true};
  const size=()=>{if(!cv)return;const r=cv.getBoundingClientRect(),q=Math.min(devicePixelRatio||1,1.5);const w=Math.max(2,Math.round(r.width*q)),h=Math.max(2,Math.round(r.height*q));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;gl.viewport(0,0,w,h)}};
  const draw=()=>{if(!gl)return;const T=window.__cpT!=null?window.__cpT:tAcc;gl.uniform2f(U.R,cv.width,cv.height);gl.uniform1f(U.T,T);gl.uniform1f(U.M,MD[Bd.dataset.xcm]??0);gl.uniform1f(U.PP,(Bd.dataset.xpz&&Bd.dataset.xpz!=='non')?1:0);gl.uniform1f(U.FL,(Bd.dataset.xlf==='oui'||Bd.dataset.xft==='oui')?1:0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)};
- const tick=now=>{raf=0;if(!want()||!home()||document.hidden)return;const dt=Math.min(.1,(now-(last||now))/1000);last=now;tAcc+=dt*(SP[Bd.dataset.xcs]||1);draw();if(!RM.matches)raf=requestAnimationFrame(tick)};
+ const tick=now=>{raf=0;if(!want()||!home()||document.hidden)return;if(last&&now-last<30){raf=requestAnimationFrame(tick);return}const dt=Math.min(.1,(now-(last||now))/1000);last=now;tAcc+=dt*(SP[Bd.dataset.xcs]||1);draw();if(!RM.matches)raf=requestAnimationFrame(tick)};
  const kick=()=>{if(!want())return;if(!init())return;size();if(RM.matches){draw();return}if(!raf){last=0;raf=requestAnimationFrame(tick)}};
  new MutationObserver(kick).observe(Bd,{attributes:true,attributeFilter:['data-xcp','data-xcm','data-xcs','data-xpz','class']});
  const st=document.getElementById('stage');if(st)new MutationObserver(kick).observe(st,{attributes:true,attributeFilter:['class']});
@@ -2830,8 +2832,9 @@ void main(){
  setTimeout(sync,1200);
 })();
  addEventListener('pointermove',wake,{passive:true});addEventListener('pointerdown',wake,{passive:true});addEventListener('keydown',wake);addEventListener('wheel',wake,{passive:true});
- let wl=0,wa=0,wt=0;
- stage.addEventListener('wheel',e=>{if(MM||opt('qwh'))return;const t=performance.now(),d=Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX;if(t-wt>260)wa=0;wt=t;if(t-wl<1000){wa=0;return}wa+=d;if(Math.abs(wa)>46){const j=act+(wa>0?1:-1),en=wa>0;wa=0;if(SE){if(en){wl=t;seEnter()}}else if(j>=0&&j<N){wl=t;go(j)}}},{passive:true});
+ let wl=-1e4,wa=0,wt=0,wb=false,wd=0;
+ /* un geste du pavé tactile = un volet : l'élan qui suit (événements serrés, de plus en plus faibles) est ignoré jusqu'à une pause ou une nouvelle impulsion */
+ stage.addEventListener('wheel',e=>{if(MM||opt('qwh'))return;const t=performance.now(),d=Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX,v=Math.abs(d),pause=t-wt>160,elan=v>wd*1.6+12;wd=pause?v:Math.max(v,wd*.82);if(t-wt>260)wa=0;wt=t;if(t-wl<1000){wa=0;wb=true;return}if(wb){if(!pause&&!elan)return;wb=false;wa=0}wa+=d;if(Math.abs(wa)>46){const j=act+(wa>0?1:-1),en=wa>0;wa=0;if(SE){if(en){wl=t;seEnter()}}else if(j>=0&&j<N){wl=t;go(j)}}},{passive:true});
  addEventListener('keydown',e=>{if(MM||e.metaKey||e.ctrlKey||e.altKey)return;const t=e.target,k=e.key,inF=!!(t&&t.closest&&t.closest('input,textarea,select')),onB=t&&t.closest&&t.closest('button');
   if(rpOn&&!inF){if(k==='Escape'){e.preventDefault();if(RP.classList.contains('rpv'))rpVoir(false);else rpClose()}return}
   if(!inF&&k==='Escape'&&ixOn){e.preventDefault();ixClose();return}
@@ -2991,6 +2994,29 @@ body.sept.s7on .hero .hl .m{opacity:0!important}
 })();
 </script>
 
+<!-- 27 décembre 2026 : plus d'éclairs ni de sursauts sur ordinateur. Le dessin ne change pas, seuls les mouvements sont adoucis. -->
+<style>
+@media (min-width:761px){
+/* le grain du papier reste, il ne sautille plus neuf fois par seconde */
+body #gr::before{animation:none!important}
+/* la lueur des œuvres respire au lieu de vaciller */
+@keyframes kfLs{from{opacity:.36}to{opacity:.56}}
+.gy,.lz{animation:kfLs 9s ease-in-out infinite alternate!important}
+/* l'œuvre annoncée s'éclaire et s'éteint en fondu */
+body[data-xe=satin] .pn[aria-pressed=false] .pe{transition:opacity 1.3s ease-in-out,background-color 1.2s ease}
+body[data-xe=satin] .pn.nx[aria-pressed=false] .pe{transition-duration:1.3s,1.2s}
+/* cartel de verre : l'opacité est portée par le cartel lui-même ; sur son parent, elle coupait net le flou du verre */
+#se,body.seu #se{opacity:1!important;transition:visibility 0s .5s}
+body.seu #se{transition:none}
+#se .sei{opacity:0;transition:opacity .45s ease}
+body.seu #se .sei{opacity:1;transition:opacity 1.1s ease .5s}
+body.sea #se .sei{opacity:0;transition:none}
+/* l'accueil reste en place pendant que le volet glisse : plus de vide gris entre les deux */
+body[data-eh=oui][data-gv=pap] .stage:not(.home) .hero .pg{transition:opacity .3s ease .42s}
+body[data-eh=oui][data-gv=pap] .stage.home .hero .pg{transition:opacity .3s ease}
+}
+@media (prefers-reduced-motion:reduce){.gy,.lz{animation:none!important}}
+</style>
 <script src="telephone.js?v=8"></script>
 </body>
 </html>
