@@ -150,6 +150,7 @@
     }
     box = el('div', 'tf'); var hd = el('div', 'pv-sec pv-cap'); sl = el('span', 'pv-sl'); hd.appendChild(sl); box.appendChild(hd); if (HB) hd.style.display = 'none';
     sp = el('div', 'tf-sp'); fr = el('iframe', 'tf-fr'); fr.title = 'The Art of Adornment'; fr.setAttribute('loading', 'lazy'); fr.setAttribute('scrolling', 'no'); fr.setAttribute('allow', 'fullscreen'); fr.setAttribute('allowfullscreen', '');
+    fr.addEventListener('load', function () { if (HB && lang && fr.contentWindow) fr.contentWindow.postMessage({ frise: 'lang', l: lang }, '*'); });      // la langue changée pendant que le cadre se recharge : il la prend en arrivant
     fr.style.height = (innerHeight - navH()) + 'px'; sp.appendChild(fr); box.appendChild(sp);
     /* au doigt : la page défile sans que le cadre la retienne, et chaque toucher est transmis à la frise */
     /* au doigt, un glissé de côté sur la frise la fait voyager ; un glissé vers le haut ou le bas reste à la page */
@@ -192,7 +193,7 @@
     /* le titre vit dans la frise. Quand la une se recompose, le cadre reprend sa place et se recharge : il repart dans la langue du moment */
     if (HB && fr && fr.getAttribute('src')) {
       var a = fr.getAttribute('src'), n = a.replace(/([?&]l=)[a-z]{2}/, '$1' + lang);
-      if (n !== a) fr.src = n; else if (fr.contentWindow) fr.contentWindow.postMessage({ frise: 'lang', l: lang }, '*');
+      if (n !== a) { if (fr.contentWindow) fr.removeAttribute('loading'); fr.src = n; } else if (fr.contentWindow) fr.contentWindow.postMessage({ frise: 'lang', l: lang }, '*');
     }
   }
   /* la une se recompose à chaque changement de langue et à chaque retour d'un essai : le bloc, gardé entier, y reprend sa place */

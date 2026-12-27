@@ -743,7 +743,7 @@
     }
     requestAnimationFrame(function () { K.classList.add('pret'); });
     addEventListener('resize', function () { if (enr) return; lastW = 0; if (HB === '2') setTimeout(place, 120); });
-    addEventListener('message', function (e) { var d = e.data; if (d && d.frise === 'lang' && TIT[d.l]) { window.ZLG = LG = d.l; if (window.__voyMaj) window.__voyMaj(); titre(); lastW = 0; dk = ''; } });
+    addEventListener('message', function (e) { var d = e.data; if (d && d.frise === 'lang' && TIT[d.l] && d.l !== LG) { window.ZLG = LG = d.l; if (window.__voyMaj) window.__voyMaj(); titre(); lastW = 0; dk = ''; } });
     window.__hbRe = function () { lastW = 0; dk = ''; };                    // immersion.js : le bandeau s'en va ou revient, tout se remesure
     (function tick(t) { suit(t); requestAnimationFrame(tick); })(performance.now());
   }
