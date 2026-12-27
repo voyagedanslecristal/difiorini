@@ -35,12 +35,12 @@
       p.e.forEach(function (e) { var x = document.createElement('p'); aller(x, e.n, e.el); q('.repe-e>div', d).appendChild(x); }); box.appendChild(d); p.d = d;
     });
   }
-  /* le but est relu à chaque image : les blocs traversés prennent leur hauteur en route */
+  /* le but est relu à chaque image : les blocs traversés prennent leur hauteur en route, ou juste après l'arrivée ; le moindre geste rend la main */
   function aller(x, t, e) {
     x.textContent = t; x.addEventListener('click', function () {
-      var a = scrollY, t0 = performance.now(), D = matchMedia('(prefers-reduced-motion:reduce)').matches ? 1 : 1100, fini = false, S = ['wheel', 'touchstart', 'keydown'];
+      var a = scrollY, t0 = performance.now(), D = matchMedia('(prefers-reduced-motion:reduce)').matches ? 1 : 1100, fini = false, S = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
       function stop() { fini = true; S.forEach(function (k) { removeEventListener(k, stop); }); } S.forEach(function (k) { addEventListener(k, stop, { passive: true }); });
-      (function f(n) { if (fini) return; var u = Math.min(1, Math.max(0, n - t0) / D), g = u < .5 ? 4 * u * u * u : 1 - Math.pow(2 - 2 * u, 3) / 2, b = e.getBoundingClientRect().top + scrollY - 60; scrollTo({ top: a + (b - a) * g, behavior: 'instant' }); if (n - t0 < D + 500) requestAnimationFrame(f); else stop(); })(t0);
+      (function f(n) { if (fini) return; var u = Math.min(1, Math.max(0, n - t0) / D), g = u < .5 ? 4 * u * u * u : 1 - Math.pow(2 - 2 * u, 3) / 2, b = e.getBoundingClientRect().top + scrollY - 60; scrollTo({ top: a + (b - a) * g, behavior: 'instant' }); if (n - t0 < D + 4000) requestAnimationFrame(f); else stop(); })(t0);
     });
   }
   function pas() {
