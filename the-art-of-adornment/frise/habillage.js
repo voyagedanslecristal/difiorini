@@ -382,8 +382,9 @@
     TT = [].slice.call(d.querySelectorAll('.dhT')); PP = { 4: BT.querySelector('.dhp'), 5: BL.querySelector('.dhp'), 6: BM.querySelector('.dhp') };
     ME = BM.querySelector('.dhd');
     if (NX) nxBuild();
-    /* 25 décembre : le bandeau redessiné (bandeau.js, ?so=1 à 3) ; il prend la place du titre, de la plaque et de la ligne du dessous */
-    if (HB === '8' && window.__socle) SOC = window.__socle({ bb: BB, nom: nom, ord: ord, mil: mil, titre: function () { return TIT[LG]; }, va: function (z) { var t = window.__zst(); if (t.go) t.go(z); }, pp: function (e) { PP[8] = e; },
+    /* 25 décembre : le bandeau redessiné (bandeau.js, ?so=1 à 3) ; il prend la place du titre, de la plaque et de la ligne du dessous.
+       27 décembre : la même vitre, mise au net (vitre.js, ?vt=1 ou 2) : le titre et le verre restent, ce qui est écrit dessus change */
+    if (HB === '8' && window.__socle) SOC = window.__socle({ bb: BB, K: K, titreBoite: function () { return BG.firstChild.getBoundingClientRect(); }, nom: nom, ord: ord, mil: mil, titre: function () { return TIT[LG]; }, va: function (z) { var t = window.__zst(); if (t.go) t.go(z); }, pp: function (e) { PP[8] = e; },
       per: function (k) { var s = window.__zst().k[k].n.querySelector('small'); return s ? s.textContent : ''; }, mots: function () { return SOM[LG] || SOM.fr; } });
     /* l'invitation de départ, hors de la scène : sous la plaque, jusqu'au premier geste */
     var hi = S.querySelector('.zhi'); NB._h = (hi ? hi.textContent : '').replace(/Un clic sur la frise, et/, 'Un clic sur le paysage, et'); NB.textContent = NB._h; NB._i = hi;
@@ -439,7 +440,7 @@
     }
     de.classList.toggle('cy', m === '8' && tel);
     var L = m === '6' ? Math.round(Math.max(236, Math.min(304, innerWidth * .18))) : 0; de.style.setProperty('--dhl', L + 'px');
-    if (m === '8') { if (SOC) SOC.pose(); else geant(); } if (m === '9') filPose();
+    if (m === '8') { if (!SOC || SOC.plaque) geant(); if (SOC) SOC.pose(); } if (m === '9') filPose();
     var T = m === '4' || m === '7' || m === '9' ? BT.offsetHeight : m === '6' ? 12 : 0, B = BB.offsetHeight, r = K.getBoundingClientRect(), V2 = VR === '2', FO = m === '8' && !!(SOC && SOC.fond),      // FO : la frise est sur une vitre posée au pied du paysage, qui se prolonge derrière elle (bandeau.js)
       k = m + '|' + T + '|' + B + '|' + L + '|' + innerWidth + '|' + innerHeight + '|' + Math.round(r.left) + '|' + Math.round(r.top) + '|' + Math.round(r.width) + '|' + Math.round(r.height);
     if (k === dk) return; dk = k;
@@ -534,7 +535,7 @@
     var cj = /[\u2e80-\u9fff\uf900-\ufaff]/.test(t); BG.classList.toggle('cj', cj); GV.classList.toggle('cj', cj); BG.style.clipPath = BG.style.webkitClipPath = 'none';
     BG.style.fontSize = '100px'; BG.style.marginTop = BG.style.marginBottom = '0px';
     /* au téléphone, le titre s'arrête un peu avant les bords de la vitre */
-    var tel = innerWidth <= 760, w = BG.firstChild.getBoundingClientRect().width || 1, bas2 = !tel && innerHeight <= 800, F = Math.max(tel ? 24 : 30, Math.min(100 * (av - (tel ? 12 : 0)) / w, innerHeight * (tel ? .052 : .062), tel ? 40 : 84));   // 24 décembre : « la glace du bas et le fil des âges prennent trop de place » : le titre deux fois plus petit
+    var tel = innerWidth <= 760, w = BG.firstChild.getBoundingClientRect().width || 1, bas2 = !tel && innerHeight <= 800, F = Math.max(tel ? 24 : 30, Math.min(100 * (av - (tel ? 12 : 0)) / w, innerHeight * (tel ? .052 : SOC ? .056 : .062), tel ? 40 : 84));   // 24 décembre : « la glace du bas et le fil des âges prennent trop de place » : le titre deux fois plus petit
     BG.style.fontSize = F.toFixed(1) + 'px';
     var c = geant.c || (geant.c = document.createElement('canvas').getContext('2d')); c.font = '400 ' + F.toFixed(1) + 'px ' + (cj ? CJK : CAS);
     var mt = c.measureText(t), cap = c.measureText('E').actualBoundingBoxAscent || F * .68, haut = Math.max(cap, mt.actualBoundingBoxAscent || 0),
@@ -548,6 +549,7 @@
        Au téléphone, un seul rang : l'époque entre ses deux flèches et le bouton de la vue immersive */
     var pas = K._e.classList.contains('pas'), hp = tel ? pied + 2 : pas ? pied + 27 : Math.max(pied + 3, 28), hk = tel ? hp + 31 : hp + (bas2 ? 41 : 46);
     K._e.style.setProperty('--tw', Math.round(BG.firstChild.getBoundingClientRect().width + (innerWidth < 1200 ? 36 : 56)) + 'px'); BB.style.setProperty('--tl', Math.round(BG.firstChild.getBoundingClientRect().width / 2) + 'px');
+    if (SOC && SOC.plaque) hk = SOC.plaque(pied, tel, bas2);                    // 27 décembre : la vitre mise au net (vitre.js) dit sa hauteur
     K.style.paddingTop = hp + 'px'; K.style.height = hk + 'px'; BB.style.setProperty('--hk', hk + 'px');
     verre(F);
   }
