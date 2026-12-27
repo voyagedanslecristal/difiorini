@@ -1,0 +1,18 @@
+/* Passer d'une rubrique à l'autre : voir passage.js. */
+.pa-l,.pa-o{display:none}
+html.pa .nv.nv .mj.mj.mj.pa-x{visibility:hidden}
+html.pa .pa-l{display:block;position:absolute;z-index:2;font-family:'Libre Caslon Display','Noto Serif SC',serif;line-height:1;white-space:nowrap;pointer-events:none}
+.pa-l>div{display:flex;width:max-content;gap:.62em;will-change:transform}
+.pa-l span{color:#D9C8A6;letter-spacing:.012em;cursor:pointer;pointer-events:auto;transition:color .5s}
+.pa-l span:hover{color:#BEA476}
+.pa-l span.on{color:#26221E}
+
+html.pa .pa-o{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative;z-index:3;padding:40px 0 96px}
+.pa-c{cursor:pointer;text-align:center}
+.pa-j{height:236px;display:flex;align-items:center;justify-content:center}
+.pa-j img{display:block;height:calc(var(--h)*1px);width:auto;max-width:none;flex:none;filter:drop-shadow(0 10px 12px rgba(80,55,20,.2));transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.pa-c:hover img{transform:translateY(-8px)}
+.pa-c p{margin:0}
+.pa-n{margin-top:26px!important;font:400 27px/1.1 'Libre Caslon Display','Noto Serif SC',serif;color:#26221E;white-space:nowrap}
+.pa-e{margin-top:9px!important;font:italic 400 15.5px/1.45 'EB Garamond','Noto Serif SC',serif;color:#8C744B}
+.pa-e span{display:block}
