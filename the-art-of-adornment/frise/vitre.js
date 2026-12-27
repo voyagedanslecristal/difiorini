@@ -128,7 +128,7 @@
       return p + (b ? 60 : 68);
     }
     function pose() {
-      var k = cle(), j, g, x, l, m, q, o, r, w, h, z, a; if (k === ck || K.offsetParent === null) return; ck = k; hk = K.clientHeight; ok = oc = -2; gx = uu = -1;
+      var k = cle(), j, g, x, l, m, q, o, r, w, h, z, a; if (k === ck || K.offsetParent === null) return; ck = k; hk = K.clientHeight; ok = oc = -2; gx = uu = -1; oe = '-';
       E.classList.toggle('un', un); E.classList.toggle('fl', un || SEU); E.classList.toggle('se', SEU && !un); E.classList.toggle('fd', !BIJ && !SEU && !un); yN = pied + (un ? (tel ? 21.5 : 29.5) : bas ? 24 : 27.5); yD = un || BIJ ? yN : yN + (bas ? 18 : 21); 
       NB.forEach(function (e, i) { e.style.fontSize = f + 'px'; DT[i].style.fontSize = fd + 'px'; wn[i] = larg(e); wd[i] = larg(DT[i]); }); HN = ligne(NB[0]); HD = ligne(DT[0]);
       if (SEU && !un) {
