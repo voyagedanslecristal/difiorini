@@ -384,7 +384,7 @@
     if (NX) nxBuild();
     /* 25 décembre : le bandeau redessiné (bandeau.js, ?so=1 à 3) ; il prend la place du titre, de la plaque et de la ligne du dessous.
        27 décembre : la même vitre, mise au net (vitre.js, ?vt=1 ou 2) : le titre et le verre restent, ce qui est écrit dessus change */
-    if (HB === '8' && window.__socle) SOC = window.__socle({ bb: BB, K: K, titreBoite: function () { return BG.firstChild.getBoundingClientRect(); }, nom: nom, ord: ord, mil: mil, titre: function () { return TIT[LG]; }, va: function (z) { var t = window.__zst(); if (t.go) t.go(z); }, pp: function (e) { PP[8] = e; },
+    if (HB === '8' && window.__socle) SOC = window.__socle({ bb: BB, K: K, titreBoite: function () { return BG.firstChild.getBoundingClientRect(); }, nom: nom, ord: ord, mil: mil, ilya: function (v) { var s = ilya(v), n = s.replace(/[^\d\u202f]/g, ''), u = n === '1'; return LG === 'en' ? n + (u ? ' year ago' : ' years ago') : LG === 'it' ? n + (u ? ' anno fa' : ' anni fa') : LG === 'zh' ? n + ' 年前' : s; }, titre: function () { return TIT[LG]; }, va: function (z) { var t = window.__zst(); if (t.go) t.go(z); }, pp: function (e) { PP[8] = e; },
       per: function (k) { var s = window.__zst().k[k].n.querySelector('small'); return s ? s.textContent : ''; }, mots: function () { return SOM[LG] || SOM.fr; } });
     /* l'invitation de départ, hors de la scène : sous la plaque, jusqu'au premier geste */
     var hi = S.querySelector('.zhi'); NB._h = (hi ? hi.textContent : '').replace(/Un clic sur la frise, et/, 'Un clic sur le paysage, et'); NB.textContent = NB._h; NB._i = hi;
