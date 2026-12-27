@@ -86,5 +86,4 @@ nav.glass-nav .nav-strip .lgs button:is(:hover,.on){color:#f0dcae!important}nav.
 .lg-p{visibility:hidden;opacity:0;transition:opacity .3s,visibility .3s,transform .35s cubic-bezier(.22,.61,.36,1)}.lgs.o .lg-p{visibility:visible;opacity:1;transform:none!important}
 .lgs .lg-p{position:absolute;z-index:40;top:100%;right:-16px;display:flex;flex-direction:column;background:#0d111b;border:1px solid rgba(238,232,216,.2);transform:translateY(-6px)}
 nav.glass-nav .nav-strip .lgs .lg-p button{padding:13px 20px!important;text-align:left}.lgs .lg-p button+button{border-top:1px solid rgba(238,232,216,.12)!important}
-nav.glass-nav .nav-strip .lgs .lg-t{font:italic 400 15.5px/1 'EB Garamond',serif!important;letter-spacing:.1px!important}
 @media (max-width:760px){.nav-strip .nav-links a.ns-ab span{display:inline!important;font-size:15px}.nav-strip .nav-links{gap:13px!important}nav.glass-nav .nav-strip .lgs .lg-t{padding:10px 0 10px 8px}}
