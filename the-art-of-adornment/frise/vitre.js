@@ -124,13 +124,13 @@
         if (!un) return p + (b ? 60 : 68);
       }
       for (s = S; s > .7; s -= .01) { if (SEU) { s = .7; break; } f = 19.5 * s; fd = Math.max(12.5, 14.5 * Math.min(s, 1.08)); tot = 0; for (j = 0; j < n; j++) tot += BIJ ? wn[j] * f : Math.max(wn[j] * f, wd[j] * fd); if (BIJ) tot += Math.max.apply(0, wd) * fd + .5 * f; if (tot + (n - 1) * 1.2 * f <= W - 2 * xP) break; }
-      un = t || s <= .7; if (un) { f = t ? 20 : 23; fd = t ? 15.5 : 17; return p + (t ? 34 : 46); }
+      un = t || s <= .7; if (un) { f = t ? 20 : 23; fd = t ? 15.5 : 17; for (tot = 0, j = 0; j < n; j++) tot = Math.max(tot, (wn[j] + .55) * f + wd[j] * fd); tot = Math.min(1, (W - 92) / tot); f *= tot; fd *= tot; return p + (t ? 34 : 46); }
       return p + (b ? 60 : 68);
     }
     function pose() {
       var k = cle(), j, g, x, l, m, q, o, r, w, h, z, a; if (k === ck || K.offsetParent === null) return; ck = k; hk = K.clientHeight; ok = oc = -2; gx = uu = -1; oe = '-';
       E.classList.toggle('un', un); E.classList.toggle('fl', un || SEU); E.classList.toggle('se', SEU && !un); E.classList.toggle('fd', !BIJ && !SEU && !un); yN = pied + (un ? (tel ? 21.5 : 29.5) : bas ? 24 : 27.5); yD = un || BIJ ? yN : yN + (bas ? 18 : 21); 
-      NB.forEach(function (e, i) { e.style.fontSize = f + 'px'; DT[i].style.fontSize = fd + 'px'; wn[i] = larg(e); wd[i] = larg(DT[i]); }); HN = ligne(NB[0]); HD = ligne(DT[0]);
+      NB.forEach(function (e, i) { e.style.fontSize = f + 'px'; DT[i].style.fontSize = fd + 'px'; DT[i]._t = null; wn[i] = larg(e); wd[i] = larg(DT[i]); }); HN = ligne(NB[0]); HD = ligne(DT[0]);
       if (SEU && !un) {
         yN = Math.round(hk * (bas ? .47 : .485)); yD = yN + (bas ? 19 : 21.5);
         NB.forEach(function (e, i) { e.style.top = (yN - HN).toFixed(1) + 'px'; e.style.transform = 'translate3d(46px,0,0)'; DT[i].style.top = (yD - HD).toFixed(1) + 'px'; DT[i].style.transform = 'translate3d(47px,0,0)'; e.style.opacity = DT[i].style.opacity = e.style.visibility = DT[i].style.visibility = ''; e.style.webkitTextStroke = '.3px'; });
@@ -201,7 +201,11 @@
         /* une seule époque : elle suit le doigt, ou le voyage */
         x = dr && dr.on ? uDe(dr.f) : tn ? tn.k : ouv(st.z); uu = uu < 0 ? x : vers(uu, x, dr ? 45 : 95); if (Math.abs(uu - x) < .0008) uu = x;
         q = dr && dr.on ? st.it[Math.round(dr.f)].k : -1; m = invite(st); for (k = 0; k < n; k++) {
-          g = q === k ? an(anDe(Math.round(dr.f))) : !k && m && tel ? m.toLowerCase() : dates(k); if (DT[k]._t !== g) { DT[k]._t = g; DT[k].innerHTML = g; wd[k] = larg(DT[k]); }
+          g = q === k ? an(anDe(Math.round(dr.f))) : !k && m && tel ? m.toLowerCase() : dates(k); if (DT[k]._t !== g) {
+            DT[k]._t = g; DT[k].style.fontSize = fd + 'px'; DT[k].innerHTML = g; wd[k] = larg(DT[k]); w = (W - 92 - wn[k] - .55 * f) / wd[k];
+            /* sur un petit téléphone, la phrase du départ se resserre un peu entre les flèches, ou laisse la place aux dates */
+            if (w < 1) { if (w > .78) DT[k].style.fontSize = (fd * w).toFixed(1) + 'px'; else DT[k].innerHTML = dates(k); wd[k] = larg(DT[k]); }
+          }
           w = wn[k] + .55 * f + wd[k]; a = W / 2 + (k - uu) * W * .62 - w / 2; o = cl(1 - Math.abs(k - uu) * 1.9, 0, 1); NB[k].style.opacity = DT[k].style.opacity = o.toFixed(3); NB[k].style.visibility = DT[k].style.visibility = o > .004 ? 'visible' : 'hidden';
           NB[k].style.transform = 'translate3d(' + a.toFixed(2) + 'px,0,0)'; DT[k].style.transform = 'translate3d(' + (a + wn[k] + .55 * f).toFixed(2) + 'px,0,0)';
         }
@@ -225,7 +229,7 @@
       }
       gx = gx < 0 ? x : vers(gx, x, 210); q = 'translate3d(' + (gx - (tel ? 34 : 74)).toFixed(1) + 'px,0,0)'; if (R1._q !== q) { R1._q = q; R1.style.transform = R2.style.transform = q; }
       /* sur le papier, du côté de la main */
-      if (tel) return; o = dr && dr.on ? Math.round(dr.f) : ov; k = dr && dr.on ? dr.x1 : sx; m = o >= 0 ? [nomDe(o), SEU ? '' : an(anDe(o))] : !SEU && gs >= 0 && pk >= 0 && !(BIJ && pk === c) ? [noms[pk], dates(pk)] : (g = invite(st)) ? [g, ''] : null;
+      if (tel) { if (oe) { oe = ''; OE.classList.remove('on'); } return; } o = dr && dr.on ? Math.round(dr.f) : ov; k = dr && dr.on ? dr.x1 : sx; m = o >= 0 ? [nomDe(o), SEU ? '' : an(anDe(o))] : !SEU && gs >= 0 && pk >= 0 && !(BIJ && pk === c) ? [noms[pk], dates(pk)] : (g = invite(st)) ? [g, ''] : null;
       q = m ? m[0] + '|' + m[1] + '|' + (k > W / 2 ? 1 : 0) : ''; if (q !== oe) { oe = q; OE.classList.toggle('on', !!m); if (m) ecrit(m, k > W / 2); }
     }
     function ecrit(m, droite) {
