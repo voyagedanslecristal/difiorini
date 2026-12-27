@@ -3016,14 +3016,10 @@ body[data-qam=oui][data-qbn=oui][data-xe=satin][data-xe] .stage .col[aria-presse
 body[data-xe=satin][data-xe] .stage .col[aria-pressed=false] .bk{transition:opacity .3s ease .4s!important}
 /* le cartel arrive avec son volet : en fondu, pas en animation, pour qu'un passage interrompu ne le fasse pas surgir */
 body[data-qbm=oui][data-xe=satin][data-xe] .stage .col[aria-pressed=true] .bk{animation:none!important;transition:opacity .2s ease!important}
-/* la souris immobile voit défiler les volets sous elle : une clarté mesurée, pas un coup de lumière */
-body.ouv[data-xe=satin] .stage .col[aria-pressed=false]:is(:hover,.nx,.xn,.lu) .pe{opacity:.4!important;transition-duration:.5s}
 /* couches stables : le navigateur ne les refait pas au milieu du passage */
 .stage .col .pe,.stage .col .bk,.stage .col .gt{will-change:opacity}
 .stage .col .im{will-change:scale,translate}
-/* l'œuvre ne change plus d'échelle d'un coup, le grand titre arrive en fondu */
-body[data-ja=oui][data-xe=satin] .stage .col :is(.im,.gw){animation:kfBr 27s ease-in-out calc(var(--i,1)*-5.3s) infinite alternate paused}
-body[data-ja=oui][data-xe=satin] .stage .col[aria-pressed=true] :is(.im,.gw){animation:kfBr 27s ease-in-out calc(var(--i,1)*-5.3s) infinite alternate}
+/* le grand titre arrive en fondu */
 body[data-xe=satin] .stage .col[aria-pressed=true]:not(.apk) .gt{transition:opacity .6s ease .3s}
 /* la souris qui traverse les volets les éclaire doucement */
 body[data-qts=oui][data-xe=satin].ouv .col[aria-pressed=false]:hover .pe,body.seu[data-xe=satin] .col[aria-pressed=false]:hover .pe,body[data-xco=oui][data-xe=satin]:not(.seu) .stage.home .col[aria-pressed=false]:hover .pe{transition-duration:.8s}
@@ -3036,17 +3032,6 @@ body.sea #se .sei{opacity:0;transition:none}
 /* l'accueil reste en place pendant que le volet glisse : plus de vide gris entre les deux */
 body[data-eh=oui][data-gv=pap] .stage:not(.home) .hero .pg{transition:opacity .3s ease .42s}
 body[data-eh=oui][data-gv=pap] .stage.home .hero .pg{transition:opacity .3s ease}
-}
-/* fenêtre étroite : le cartel passe sur une colonne, la liste des recherches n'est plus coupée */
-@media (min-width:761px) and (max-width:1023px){
-body[data-xe=satin][data-xe] .stage .col[aria-pressed] .bk{grid-template-columns:minmax(0,1fr);padding:22px 26px 26px!important}
-body[data-xe=satin][data-xe] .stage .col[aria-pressed] .bk .d{display:none!important}
-body[data-ee=oui][data-qca=oui] .stage .col .ca{max-width:calc(var(--wm) - 32px);white-space:normal;text-align:right;justify-content:flex-end}
-body[data-xe=satin][data-xe] .stage .col[aria-pressed] .bk h2{font-size:32px!important}
-body[data-xe=satin][data-xe] .stage .col[aria-pressed] .bk .rs{grid-column:1;grid-row:auto;grid-template-columns:minmax(0,1fr)}
-body[data-xe=satin][data-xe] .stage .col[aria-pressed] .bk .rs li{padding-top:5px!important;padding-bottom:6px!important}
-body[data-xe=satin][data-xe] .stage .col[aria-pressed] .bk .rs b{font-size:18px!important}
-body[data-xe=satin][data-xe] .stage .col[aria-pressed] .bk .go{margin-top:12px!important}
 }
 @media (prefers-reduced-motion:reduce){.gy,.lz{animation:none!important}}
 </style>
