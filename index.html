@@ -9,7 +9,7 @@
   <meta name="description" content="Research, strategy and creation for jewellery and watchmaking Maisons. Laura-Rachel Dubos di Fiorini, Creative & Strategic Director, Art & Jewellery Historian. Selected works for De Beers, Cartier, and Chopard." />
   <!-- polices et bibliothèques servies par le site lui-même : la page ne dépend plus de serveurs tiers pour s'afficher -->
   <link rel="preload" href="/lib/fonts/eb-garamond-r-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link id="app-pre" rel="preload" as="script" href="/app/67fa670e.js">
+  <link id="app-pre" rel="preload" as="script" href="/app/f9757098.js">
   <style>
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -619,7 +619,7 @@
     }
   </style>
 
-<link rel="stylesheet" href="/registre.css?v=32">
+<link rel="stylesheet" href="/registre.css?v=33">
 <style id="strip-css">
 /* ===== Bandeau supérieur : manchette en Garamond italique (langues à gauche, LinkedIn et courriel à droite) ===== */
 :root{--sth:36px}
@@ -2411,18 +2411,19 @@ function NavIcon({ kind }) {
 const LG = [['en', 'EN'], ['fr', 'FR'], ['it', 'IT'], ['zh', '中文']];
 const LG_MOT = { en: 'Languages', fr: 'Langues', it: 'Lingue', zh: '语言' };
 function Langues({ lang, setLang }) {
-  const [o, setO] = useState(false); const box = useRef(null); const tm = useRef(null); const v = +(new URLSearchParams(location.search).get('lg') || window.__lg || 1);
+  const [o, setO] = useState(false); const box = useRef(null), pan = useRef(null), tm = useRef(null);
+  const v = +(new URLSearchParams(location.search).get('lg') || 3), ici = (LG.find(x => x[0] === lang) || LG[0])[1];
   useEffect(() => {
-    if (!o) return; const k = e => { if (e.key === 'Escape') setO(false); }, c = e => { if (!box.current.contains(e.target)) setO(false); }, y = window.scrollY, d = () => { if (Math.abs(window.scrollY - y) > 8) setO(false); };
+    if (!o) return; const y = window.scrollY, k = e => { if (e.key === 'Escape') setO(false); }, c = e => { if (![box, pan].some(r => r.current && r.current.contains(e.target))) setO(false); }, d = () => { if (Math.abs(window.scrollY - y) > 8) setO(false); };
     window.addEventListener('keydown', k); document.addEventListener('pointerdown', c); window.addEventListener('scroll', d, { passive: true });
     return () => { window.removeEventListener('keydown', k); document.removeEventListener('pointerdown', c); window.removeEventListener('scroll', d); };
   }, [o]);
-  const souris = f => e => { if (e.pointerType !== 'mouse') return; clearTimeout(tm.current); tm.current = setTimeout(() => setO(f), f ? 60 : 260); };
-  if (v === 2) return <span className="lgs v2" role="group" aria-label={LG_MOT[lang] || 'Languages'}>{LG.map(([c, n]) => <button key={c} lang={c} aria-pressed={c === lang} className={c === lang ? "on" : ""} onClick={() => setLang(c)}>{n}</button>)}</span>;
+  const souris = f => e => { if (e.pointerType !== 'mouse' || v === 2) return; clearTimeout(tm.current); tm.current = setTimeout(() => setO(f), f ? 90 : 320); };
+  const codes = LG.filter(x => v !== 3 || x[0] !== lang).map(([c, n], i) => <button key={c} lang={c} tabIndex={o ? 0 : -1} className={c === lang ? "on" : ""} style={{ '--i': i }} onClick={() => { setLang(c); setO(false); }}>{n}</button>);
   return (
     <span className={"lgs v" + v + (o ? " o" : "")} ref={box} onPointerEnter={souris(true)} onPointerLeave={souris(false)}>
-      <button className="lg-t" aria-expanded={o} aria-label={(LG_MOT[lang] || 'Languages') + ' : ' + (LG.find(x => x[0] === lang) || LG[0])[1]} onClick={() => { clearTimeout(tm.current); setO(true); }}><span>{(LG.find(x => x[0] === lang) || LG[0])[1]}</span><svg width="8" height="5" viewBox="0 0 8 5" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden="true"><path d="M.5.5 4 4 7.5.5" /></svg></button>
-      <span className="lg-p">{LG.filter(x => v === 1 || x[0] !== lang).map(([c, n]) => <button key={c} lang={c} className={c === lang ? "on" : ""} tabIndex={o ? 0 : -1} onClick={() => { setLang(c); setO(false); }}>{n}</button>)}</span>
+      <button className="lg-t" aria-expanded={o} aria-label={(LG_MOT[lang] || 'Languages') + ' : ' + ici} onClick={() => { clearTimeout(tm.current); setO(true); }}>{ici}</button>
+      {v === 2 ? ReactDOM.createPortal(<div className={"lg-v" + (o ? " o" : "")} aria-hidden={!o} onClick={() => setO(false)}><div ref={pan}>{codes}</div></div>, document.body) : <span className="lg-p" ref={pan}>{codes}</span>}
     </span>
   );
 }
