@@ -9,7 +9,7 @@
   <meta name="description" content="Research, strategy and creation for jewellery and watchmaking Maisons. Laura-Rachel Dubos di Fiorini, Creative & Strategic Director, Art & Jewellery Historian. Selected works for De Beers, Cartier, and Chopard." />
   <!-- polices et bibliothèques servies par le site lui-même : la page ne dépend plus de serveurs tiers pour s'afficher -->
   <link rel="preload" href="/lib/fonts/eb-garamond-r-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link id="app-pre" rel="preload" as="script" href="/app/eac50ef6.js">
+  <link id="app-pre" rel="preload" as="script" href="/app/c52a96ff.js">
   <style>
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -619,7 +619,7 @@
     }
   </style>
 
-<link rel="stylesheet" href="/registre.css?v=44">
+<link rel="stylesheet" href="/registre.css?v=47">
 <style id="strip-css">
 /* ===== Bandeau supérieur : manchette en Garamond italique (langues à gauche, LinkedIn et courriel à droite) ===== */
 :root{--sth:41px}
@@ -2768,6 +2768,55 @@ function Calques({ nuit, sous, intro, children, titre }) {
     </div>
   );
 }
+/* recherche, stratégie, création, résultat : quatre fois le même schéma ; en descendant, le fil lumineux gagne le niveau suivant */
+const NV_X = [0, 1 / 3, 2 / 3, 1];
+function Fil4({ k, vers, t, doux }) {
+  const box = useRef(null);
+  const but = useRef(0); but.current = vers;
+  useEffect(() => {
+    const b = box.current, sv = b.querySelector('svg'), pb = sv.querySelector('.b'), pf = sv.querySelector('.f'), lu = sv.querySelector('.l'), nd = [...b.querySelectorAll('.nv-nd')], still = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    let T = 1, L = [0, 1, 1, 1], cur = -1, raf = 0, last = 0;
+    const mes = () => {
+      const w = b.clientWidth - 12, s = window.innerWidth < 900 ? 24 : 38, x = NV_X.map(v => 6 + v * w), y = [3, 2, 1, 0].map(v => 8 + v * s);
+      const to = n => { let d = 'M' + x[0] + ',' + y[0]; for (let a = 1; a <= n; a++) { const g = (x[a] - x[a - 1]) * .55; d += ' C' + [x[a - 1] + g, y[a - 1], x[a] - g, y[a], x[a], y[a]]; } return d; };
+      sv.setAttribute('width', w + 12); sv.setAttribute('height', 3 * s + 16); b.style.height = (3 * s + 76) + 'px';
+      nd.forEach((e, i) => { e.style.left = x[i] + 'px'; e.style.top = y[i] + 'px'; });
+      L = [0, 1, 2, 3].map(n => { if (!n) return 0; pf.setAttribute('d', to(n)); return pf.getTotalLength(); }); T = L[3]; pb.setAttribute('d', to(3)); pf.style.strokeDasharray = T; put();
+    };
+    const put = () => { const c = Math.max(0, cur), i = Math.min(2, Math.floor(c)), l = L[i] + (L[i + 1] - L[i]) * (c - i), q = pf.getPointAtLength(l); pf.style.strokeDashoffset = T - l; lu.setAttribute('transform', 'translate(' + q.x + ',' + q.y + ')'); nd.forEach((e, j) => { e.classList.toggle('vu', j <= c + .04); e.classList.toggle('ici', Math.abs(j - c) < .3); }); };
+    const loop = now => { raf = requestAnimationFrame(loop); const r = b.getBoundingClientRect(), h = window.innerHeight, dt = Math.min(120, now - last); last = now; if (r.bottom < -40 || r.top > h + 40) return;
+      const g = typeof but.current === 'function' ? but.current(r, h) : but.current; if (cur < 0) cur = doux ? g : Math.max(0, k - 1); if (Math.abs(g - cur) < .002) { if (cur !== g) { cur = g; put(); } return; } cur = still ? g : cur + (g - cur) * (1 - Math.exp(-dt / (doux ? 420 : 200))); put(); };
+    mes(); const ro = new ResizeObserver(mes); ro.observe(b); raf = requestAnimationFrame(loop);
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); };
+  }, []);
+  return (
+    <div className="nv-f" ref={box}>
+      <svg aria-hidden="true"><defs><radialGradient id="nvl"><stop offset="0" stopColor="#fff6de" /><stop offset=".22" stopColor="#f3dda8" stopOpacity=".75" /><stop offset="1" stopColor="#e9c987" stopOpacity="0" /></radialGradient></defs><path className="b" /><path className="f" /><circle className="l" r="17" fill="url(#nvl)" /></svg>
+      {NV_NOMS.map((n, i) => <button key={n[1]} className={"nv-nd n" + i + (i === k ? " moi" : "")} aria-current={i === k ? "step" : undefined} onClick={() => nvAller(i)}><i></i><small>{n[0] ? t(n[0]) : "\u00a0"}</small><span>{t(n[1])}</span></button>)}
+    </div>
+  );
+}
+const NV_NOMS = [["Source", "Research"], ["Method", "Strategy"], ["Form", "Creation"], ["", "Result"]];
+const nvAller = i => { const e = document.querySelectorAll('.nv-s')[i]; if (!e) return; const haut = e.closest('.nv2') ? document.querySelector('.nv-bar').offsetHeight : 14; const bas = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--navh')) || 96, fin = window.innerWidth < 760 ? 72 : 96; /* le menu se replie en descendant : la page remonte d'autant */ window.scrollTo({ top: e.getBoundingClientRect().top + window.scrollY - (window.scrollY < 40 ? bas - fin : 0) - fin - haut, behavior: 'smooth' }); };
+function NvTexte({ i, t }) {
+  const g = KW_PATH[i];
+  return i < 3 ? <><KwLead a={t(g[2][0])} b={t(g[2][1])} /><ul className="kw-sk">{g[3].map(x => <li key={x}>{t(x)}</li>)}</ul></>
+    : <><KwLead a={t("Integrated authorship,")} b={t("a strategic advantage from insight to execution.")} /><div className="kw-why"><p>{t("Because the same person reads the archives, writes the strategy and directs the film, nothing is lost between understanding a Maison and expressing it. The insight drawn from research reaches the final image intact, without being rewritten by successive teams.")}</p><p>{t("Decisions are taken in one conversation instead of passing through a chain of approvals, which shortens every timeline and keeps costs legible. The Maison deals with a single interlocutor who answers for the whole, and confidential material never leaves that circle.")}</p></div></>;
+}
+const NvSuite = ({ i, t }) => i > 2 ? null : <button className="nv-su" onClick={() => nvAller(i + 1)}><span>{t(NV_NOMS[i + 1][1])}</span><svg width="22" height="10" viewBox="0 0 22 10" aria-hidden="true"><path d="M.6.6 11 9.2 21.4.6" fill="none" stroke="currentColor" strokeWidth=".8" strokeLinecap="round" strokeLinejoin="round" /></svg></button>;
+function Niveaux({ mode }) {
+  const { t } = useRG(); const [k, setK] = useState(0); const box = useRef(null);
+  useEffect(() => {
+    if (mode !== 2) return; const b = box.current;
+    const on = () => { const bar = b.querySelector('.nv-bar').getBoundingClientRect(), l = bar.bottom + (window.innerHeight - bar.bottom) * .42; let n = 0; b.querySelectorAll('.nv-s').forEach((e, i) => { const y = e.getBoundingClientRect().top; if (y < l) n = i; const c = Math.max(0, bar.bottom - y); e.style.clipPath = c > 0 ? 'inset(' + c + 'px -60px 0 -60px)' : ''; }); setK(n); };
+    on(); const ro = new ResizeObserver(on); ro.observe(document.querySelector('nav.glass-nav')); window.addEventListener('scroll', on, { passive: true }); window.addEventListener('resize', on); return () => { ro.disconnect(); window.removeEventListener('scroll', on); window.removeEventListener('resize', on); };
+  }, []);
+  const tete = <><div className="nv-t">{t("Expertise")}</div><p className="nv-p">{t("A single author, from the source to the final cut.")}</p></>;
+  if (mode === 2) return <div className={"nv nv2 t" + k} ref={box}>{tete}<div className="nv-bar"><Fil4 k={k} vers={k} t={t} doux /></div>{[0, 1, 2, 3].map(i => <section key={i} className="nv-s"><NvTexte i={i} t={t} /><NvSuite i={i} t={t} /></section>)}</div>;
+  /* le fil part du niveau précédent et gagne le sien pendant que le cadre monte dans l'écran */
+  const vers = i => (r, h) => i === 0 ? 0 : i - 1 + Math.min(1, Math.max(0, (h * .74 - r.top) / (h * .4)));
+  return <div className={"nv nv" + mode} ref={box}>{[0, 1, 2, 3].map(i => <section key={i} className={"nv-s t" + i}>{i === 0 && tete}<Fil4 k={i} vers={vers(i)} t={t} /><div className="nv-d"><NvTexte i={i} t={t} /></div><NvSuite i={i} t={t} /></section>)}</div>;
+}
 /* l'agence */
 function Profile() {
   const { L, t } = useRG(); const ag = (RG[React.useContext(LangContext)] || RG.en).ag;
@@ -2779,7 +2828,7 @@ function Profile() {
   ];
   return (
     <Calques nuit={<h1 style={{ fontFamily: "'EB Garamond',serif", fontSize: "clamp(46px, 6vw, 80px)", fontWeight: 400, fontStyle: "italic", lineHeight: 1.1, margin: "0 0 28px", letterSpacing: "0.02em", textAlign: "center" }}>Di Fiorini</h1>} sous={<>Research<i className="pt">•</i>Strategy<i className="pt">•</i>Creation</>} intro={L.doText} titre={ag}>
-      <div className="content-card ag-x"><div className="kw-top"><h3>{t("Expertise")}</h3></div><ExpertisePath tr={t} /></div>
+      <Niveaux mode={+(/[?&]nv=([123])/.exec(window.location.search) || [0, window.__nv || 1])[1]} />
       <AboutSections sections={parts} tabs={[L.offers, L.atout, t("Clients")]} />
     </Calques>
   );
