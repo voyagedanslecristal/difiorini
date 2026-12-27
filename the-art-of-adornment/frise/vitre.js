@@ -134,7 +134,8 @@
       if (!SEU) return null; var L = K.clientWidth, F, z = b ? 19 : 22, g = b ? 7 : 9, v = IM.querySelector('.zvyb'), w = 0, q;
       IM.classList.toggle('ba', !t); if (IM.parentNode !== (t ? d.body : A.bb)) (t ? d.body : A.bb).appendChild(IM); IM.style.right = IM.style.bottom = ''; mt = mots();
       if (t) return { x: 14, corps: Math.min(100 * (L - 28) / w1, innerHeight * .046, 36), haut: 0 };
-      F = Math.min(innerHeight * (b ? .052 : .048), 66); var mes = function () { IM.style.setProperty('--bz', z.toFixed(2) + 'px'); if (v && !de.classList.contains('zvoy')) { v.style.width = ''; v.style.width = Math.ceil(larg(v)) + 'px'; } return larg(IM); };
+      /* un peu plus petit qu'avant (de 13 à 20 %, selon l'écran) */
+      F = Math.min(innerHeight * .054, 36 + innerHeight * .0195, 66); var mes = function () { IM.style.setProperty('--bz', z.toFixed(2) + 'px'); if (v && !de.classList.contains('zvoy')) { v.style.width = ''; v.style.width = Math.ceil(larg(v)) + 'px'; } return larg(IM); };
       /* dans une fenêtre étroite, où une seule époque tient sur le verre, la ligne va d'un bout à l'autre de la vitre */
       plaque(0, t, b); var x = un ? 24 : 47, y = un ? 24 : 50;
       w = mes(); q = (L - x - y - 34) / (F * w1 / 100 + w); if (q < 1) { z = Math.max(15, z * q); w = mes(); F = Math.max(21, Math.min(F, 100 * (L - x - y - 26 - w) / w1)); }
