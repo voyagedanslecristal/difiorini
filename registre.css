@@ -77,16 +77,15 @@ body:has(.nt-moi) :is(.astres,.lune-fiche){display:none}
 /* la lune se tient à droite du nom, jamais sur le texte */
 @media (min-width:900px){body:has(.nts) :is(.astres,.lune-fiche){transform:translate(calc(100vw - 260px),calc(40vw - 100vh))}}
 @media (min-width:900px) and (max-width:1399px){body:has(.nts) :is(.astres,.lune-fiche){display:none}}
-/* les langues en un seul élément */
-.nav-strip{overflow:visible!important}nav.nav-scrolled .nav-strip{overflow:hidden!important}
+/* les langues : le code lu au bout de la barre ; les autres se déplient à sa gauche et poussent doucement les liens */
 .nav-strip .nav-links{border-left:0!important;padding-left:0!important}
-.nav-strip .lgs{order:4;position:relative;display:flex;align-items:center;height:100%;margin-left:23px;padding-left:23px}.nav-strip .lgs::before{content:"";position:absolute;left:0;top:calc(50% - 7px);height:14px;width:1px;background:rgba(238,232,216,.24)}
-nav.glass-nav .nav-strip .lgs button{background:none;border:0;margin:0;padding:9px 0!important;cursor:pointer;font:400 14px/1 'EB Garamond',serif!important;letter-spacing:.08em!important;margin-right:-.08em;color:#d9d1c1!important;transition:color .3s;white-space:nowrap}
-nav.glass-nav .nav-strip .lgs button:hover{color:#fff8e6!important}nav.glass-nav .nav-strip .lgs button:focus-visible{outline:none;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
-/* 1 : une feuille de papier clair, au bord de la page */
-.lg-p{position:absolute;z-index:40;top:100%;right:0;width:104px;padding:8px 20px;box-sizing:border-box;display:flex;flex-direction:column;background:#f4ede0;box-shadow:0 14px 40px rgba(4,6,16,.34);visibility:hidden;opacity:0;transition:opacity .28s,visibility .28s}.lgs.o .lg-p{visibility:visible;opacity:1}
-nav.glass-nav .nav-strip .lgs .lg-p button{padding:0!important;height:42px;font-size:16px!important;text-align:left;color:#3a322a!important}nav.glass-nav .nav-strip .lgs .lg-p button+button{border-top:1px solid rgba(58,50,42,.14)}nav.glass-nav .nav-strip .lgs .lg-p button:is(:hover,.on){color:#9a6f2e!important}
-/* 2 : les quatre codes, dans la ligne */
-.lgs.v2{gap:17px}nav.glass-nav .nav-strip .lgs.v2 button{color:#8f887b!important}nav.glass-nav .nav-strip .lgs.v2 button:is(.on,:hover){color:#f3e7cb!important}
+.nav-strip .lgs{order:4;position:relative;display:flex;flex-direction:row-reverse;align-items:center;height:100%;margin-left:23px;padding-left:23px}.nav-strip .lgs::before{content:"";position:absolute;left:0;top:calc(50% - 7px);height:14px;width:1px;background:rgba(238,232,216,.24)}
+nav.glass-nav .nav-strip .lgs button{background:none;border:0;margin:0;padding:9px 0!important;cursor:pointer;font:400 14.5px/1 'EB Garamond',serif!important;letter-spacing:.08em!important;color:#a39b8d!important;white-space:nowrap}
+nav.glass-nav .nav-strip .lgs .lg-t{color:#f0e8d8!important;margin-right:-.08em;animation:lgt .9s ease both}@keyframes lgt{from{opacity:0}}
+nav.glass-nav .nav-strip .lgs button:hover{color:#f0dcae!important}nav.glass-nav .nav-strip .lgs button:focus-visible{outline:none;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.lg-p{display:grid;grid-template-columns:0fr;visibility:hidden;transition:grid-template-columns .85s cubic-bezier(.45,.05,.15,1),visibility .85s}.lg-p>span{display:flex;justify-content:flex-end;min-width:0;overflow:hidden}.lg-p button{flex:none}.lgs.o .lg-p{grid-template-columns:1fr;visibility:visible}
+nav.glass-nav .nav-strip .lgs .lg-p button{padding-right:22px!important;opacity:0;transform:translateX(16px);transition:opacity .35s ease,transform .6s ease,color .35s}nav.glass-nav .nav-strip .lgs.o .lg-p button{opacity:1;transform:none;transition:opacity .8s ease calc(180ms + var(--i)*110ms),transform .95s cubic-bezier(.2,.65,.25,1) calc(120ms + var(--i)*110ms),color .35s}
+@media (prefers-reduced-motion:reduce){.lg-p,nav.glass-nav .nav-strip .lgs button{transition:opacity .3s!important;transform:none!important;animation:none!important}}
 @media (max-width:760px){.nav-strip .nav-links a.ns-ab span{display:inline!important;font-size:15px}.nav-strip .nav-links{gap:13px!important}}
-@media (max-width:760px){.nav-strip .lgs{margin-left:13px;padding-left:13px}.nav-strip .lgs.v2{gap:10px}nav.glass-nav .nav-strip .lgs.v2 button{font-size:13px!important}body:has(.lgs.v2) .nl-ab{display:block}nav.glass-nav .nav-strip:has(.lgs.v2) a.ns-ab{display:none}}
+@media (max-width:760px){.nav-strip .lgs{margin-left:13px;padding-left:13px}.nav-strip .lgs::before{transition:opacity .4s}.nav-strip .lgs .lg-p{position:absolute;right:100%;margin-right:-13px;width:max-content;grid-template-columns:max-content!important;transition:visibility .6s}nav.glass-nav .nav-strip .lgs .lg-p button{padding-right:20px!important}
+.nav-strip .nav-links a{transition:opacity .45s!important}nav.glass-nav .nav-strip:has(.lgs.o) .nav-links a{opacity:0!important;pointer-events:none}.nav-strip .lgs.o::before{opacity:0}}
