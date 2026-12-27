@@ -24,7 +24,7 @@
     /* le bouton du voyage ne nomme plus « la frise » */
     window.ZVOYL = { fr: 'Voyager dans le temps', en: 'Travel through time', it: 'Viaggiare nel tempo', zh: '穿越时间' };
   }
-  var LG = (location.search.match(/[?&]l=([a-z]{2})/) || [])[1] || (de.lang || 'fr').slice(0, 2); if (!TIT[LG]) LG = 'fr';
+  var LG = (location.search.match(/[?&]l=([a-z]{2})/) || [])[1] || (de.lang || 'fr').slice(0, 2); if (!TIT[LG]) LG = 'fr'; window.ZLG = LG;
   de.classList.add('hb', 'hb' + HB); if (DH) de.classList.add('dh', 'vr' + VR); if (NX) de.classList.add('nx');
   var OR = '#9C7C46', ORV = '#7C5E2C', ENC = '#2A241E', GAR = '"EB Garamond",serif', COR = '"Cormorant Garamond",serif', OUT = 'Outfit,sans-serif', CAS = '"Libre Caslon Display","Noto Serif SC",serif';
   var CJK = '"Noto Serif SC","Songti SC","STSong","Source Han Serif SC","SimSun",serif';   // le titre en chinois : un caractère à empattements, comme ailleurs dans la revue
@@ -743,7 +743,7 @@
     }
     requestAnimationFrame(function () { K.classList.add('pret'); });
     addEventListener('resize', function () { if (enr) return; lastW = 0; if (HB === '2') setTimeout(place, 120); });
-    addEventListener('message', function (e) { var d = e.data; if (d && d.frise === 'lang' && TIT[d.l]) { LG = d.l; titre(); lastW = 0; dk = ''; } });
+    addEventListener('message', function (e) { var d = e.data; if (d && d.frise === 'lang' && TIT[d.l]) { window.ZLG = LG = d.l; if (window.__voyMaj) window.__voyMaj(); titre(); lastW = 0; dk = ''; } });
     window.__hbRe = function () { lastW = 0; dk = ''; };                    // immersion.js : le bandeau s'en va ou revient, tout se remesure
     (function tick(t) { suit(t); requestAnimationFrame(tick); })(performance.now());
   }
