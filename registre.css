@@ -52,7 +52,12 @@ body:has(.nts) :is(.astres,.lune-fiche){display:none}}
 @media (max-height:860px) and (min-width:900px){body:has(.nts) :is(.astres,.lune-fiche){display:none}}
 
 /* la maison d'abord : son nom et ses trois métiers ; l'auteure a sa propre notice */
-.nt-nom h1{font-style:italic;font-size:clamp(84px,14.6vw,264px);line-height:.92;margin-left:-.03em}
-.nt-nom .nt-t{font-family:'Outfit',sans-serif;font-weight:300;font-size:clamp(13px,1.24vw,21px);letter-spacing:.34em;text-transform:uppercase;margin-top:clamp(30px,3vw,50px);white-space:nowrap}.nt-nom .nt-t i{font-style:normal;margin:0 1.1em 0 .76em;color:#c9ab74}
-.nt-lr{display:flex;align-items:baseline;justify-content:space-between;gap:20px 40px;flex-wrap:wrap;padding-bottom:34px;margin-bottom:34px;border-bottom:1px solid var(--f2)}.nt-lr h3{font-size:clamp(34px,3.5vw,60px);line-height:1.05;letter-spacing:-.012em}.nt-lr p{font-size:19px;line-height:1.5}
-@media (max-width:899px){.nt-nom>header{display:none}.nt-nom h1{font-size:clamp(70px,23vw,170px)}.nt-nom .nt-t{font-size:clamp(10px,3vw,17px);letter-spacing:.2em;margin-top:22px}.nt-nom .nt-t i{margin:0 .7em 0 .5em}.nt-nom .nt-b{padding-bottom:50px}.nt-lr{display:block;padding-bottom:24px;margin-bottom:24px}.nt-lr h3 em{display:block}.nt-lr p{margin-top:16px}}
+.nt-ag h1{font-style:italic;font-size:clamp(84px,14.6vw,264px);line-height:.92;margin-left:-.03em}
+.nt-ag .nt-t{font-family:'Outfit',sans-serif;font-weight:300;font-size:clamp(13px,1.24vw,21px);letter-spacing:.34em;text-transform:uppercase;margin-top:clamp(30px,3vw,50px);white-space:nowrap}.nt-ag .nt-t i{font-style:normal;margin:0 1.1em 0 .76em;color:#c9ab74}
+
+@media (max-width:899px){.nt-ag>header{display:none}.nt-ag h1{font-size:clamp(70px,23vw,170px)}.nt-ag .nt-t{font-size:clamp(10px,3vw,17px);letter-spacing:.2em;margin-top:22px}.nt-ag .nt-t i{margin:0 .7em 0 .5em}.nt-ag .nt-b{padding-bottom:50px}}
+.nt-qui{border-top:1px solid var(--f)}.nt-qui a{display:grid;grid-template-columns:var(--c1) 1fr;align-items:baseline;color:inherit;text-decoration:none;transition:background .6s}.nt-qui a>*{padding:46px var(--p)}.nt-qui span{font-style:italic;font-size:clamp(30px,2.45vw,42px)}.nt-qui b{font-size:clamp(30px,2.45vw,42px);text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:1px;text-underline-offset:.22em;transition:text-decoration-color .5s}.nt-qui a:hover b{text-decoration-color:currentColor}
+.nl-ab{display:none}.nav-strip .ns-ab.on{color:#eee8d8!important}
+@media (max-width:899px){.nt-qui a{display:block;padding:36px var(--p)}.nt-qui a>*{display:block;padding:0}.nt-qui b{margin-top:8px}}
+@media (max-width:760px){.nl-ab{display:block}nav.glass-nav .nav-strip .nav-links a.ns-ab{display:none}}
+body:has(.nt-moi) :is(.astres,.lune-fiche){display:none}

@@ -9,7 +9,7 @@
   <meta name="description" content="Research, strategy and creation for jewellery and watchmaking Maisons. Laura-Rachel Dubos di Fiorini, Creative & Strategic Director, Art & Jewellery Historian. Selected works for De Beers, Cartier, and Chopard." />
   <!-- polices et bibliothèques servies par le site lui-même : la page ne dépend plus de serveurs tiers pour s'afficher -->
   <link rel="preload" href="/lib/fonts/eb-garamond-r-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link id="app-pre" rel="preload" as="script" href="/app/f7ce8ab1.js">
+  <link id="app-pre" rel="preload" as="script" href="/app/ad931615.js">
   <style>
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -619,7 +619,7 @@
     }
   </style>
 
-<link rel="stylesheet" href="/registre.css?v=20">
+<link rel="stylesheet" href="/registre.css?v=22">
 <style id="strip-css">
 /* ===== Bandeau supérieur : manchette en Garamond italique (langues à gauche, LinkedIn et courriel à droite) ===== */
 :root{--sth:36px}
@@ -2419,7 +2419,7 @@ function Nav({ current, onChange, lang, setLang }) {
   useEffect(() => {
     if (navFirst.current) { navFirst.current = false; return; }
     if (window.matchMedia && !window.matchMedia('(hover: hover)').matches) {
-      const k = current === "Profile" ? "About" : (String(current).indexOf("cat:") === 0 ? "Direction" : current);
+      const k = (String(current).indexOf("cat:") === 0 ? "Direction" : current);
       if (["About","Philosophy","Direction","Research","Writing","Perspectives"].indexOf(k) >= 0) showIcon(k);
     }
   }, [current]);
@@ -2461,14 +2461,15 @@ function Nav({ current, onChange, lang, setLang }) {
         <span className="nav-lang">{['en','fr','it','zh'].map(l => <button key={l} className={(lang === l ? 'on' : '') + (l === 'zh' ? ' zh' : '')} onClick={() => setLang(l)}><span className="lc">{l === "zh" ? "中文" : l}</span><span className="ln">{({ en: "English", fr: "Français", it: "Italiano", zh: "中文" })[l]}</span></button>)}</span>
         <a className="nav-aoa" href="/the-art-of-adornment/" lang="en">The Art of Adornment</a>
         <span className="nav-links">
+          <a className={"ns-ab" + (current === "About" ? " on" : "")} href="/about" onClick={e => { e.preventDefault(); onChange("About"); window.scrollTo({ top: 0, behavior: "smooth" }); }}><span>{tr("About")}</span></a>
           <a href="https://www.linkedin.com/in/difiorini" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg><span className="nl-w">LinkedIn</span></a>
           <a href="mailto:laurarachel.dubos@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg><span className="nl-w">{tr("Contact")}</span></a>
         </span>
       </div>
       <div className="nav-left" style={{ display: "flex", gap: "32px", alignItems: "center" }}>
-        <button onMouseEnter={() => showIcon("About")} onClick={() => { onChange("Profile"); window.scrollTo({top:0,behavior:"smooth"}); }} style={{ background: "none", border: "none", fontFamily: "'Outfit',sans-serif", fontSize: "10.5px", fontWeight: current === "Profile" ? 500 : 400, letterSpacing: "3px", textTransform: "uppercase", color: "#9e948a", padding: "6px 0", position: "relative", transition: "color 0.4s ease", cursor: "pointer" }}>
+        <button className="nl-ab" onMouseEnter={() => showIcon("About")} onClick={() => { onChange("About"); window.scrollTo({top:0,behavior:"smooth"}); }} style={{ background: "none", border: "none", fontFamily: "'Outfit',sans-serif", fontSize: "10.5px", fontWeight: current === "About" ? 500 : 400, letterSpacing: "3px", textTransform: "uppercase", color: "#9e948a", padding: "6px 0", position: "relative", transition: "color 0.4s ease", cursor: "pointer" }}>
           {tr("About")}
-          <span style={{ position: "absolute", bottom: 0, left: "50%", transform: "translateX(-50%)", width: current === "Profile" ? "100%" : "0%", height: "1px", background: "currentColor", transition: "width 0.16s ease" }} />
+          <span style={{ position: "absolute", bottom: 0, left: "50%", transform: "translateX(-50%)", width: current === "About" ? "100%" : "0%", height: "1px", background: "currentColor", transition: "width 0.16s ease" }} />
         </button>
         <button onMouseEnter={() => showIcon("Philosophy")} onClick={() => { onChange("Philosophy"); window.scrollTo({top:0,behavior:"smooth"}); }} style={{ background: "none", border: "none", fontFamily: "'Outfit',sans-serif", fontSize: "10.5px", fontWeight: current === "Philosophy" ? 500 : 400, letterSpacing: "3px", textTransform: "uppercase", color: "#9e948a", padding: "6px 0", position: "relative", transition: "color 0.4s ease", cursor: "pointer" }}>
           {tr("Philosophy")}
@@ -2494,7 +2495,7 @@ function Nav({ current, onChange, lang, setLang }) {
       </React.Fragment>)}
     </div>
     <div className={"mmenu" + (mOpen && scrolled ? " open" : "")}>
-      {[["Profile","About"],["Philosophy","Philosophy"],["Perspectives","The Art of Adornment"],["Direction","Creative Direction"],["Research","Research"],["Writing","Writing"]].map(([k, l]) => (
+      {[["Profile","Di Fiorini"],["About","About"],["Philosophy","Philosophy"],["Perspectives","The Art of Adornment"],["Direction","Creative Direction"],["Research","Research"],["Writing","Writing"]].map(([k, l]) => (
         <button key={k} className={current === k ? "on" : ""} onClick={() => { setMOpen(false); onChange(k); window.scrollTo({top:0,behavior:"smooth"}); }}><span>{tr(l)}</span><span className="arr">→</span></button>
       ))}
       <div className="mlang">{['en','fr','it','zh'].map(l => <button key={l} className={lang === l ? 'on' : ''} onClick={() => setLang(l)}>{l === "zh" ? "中文" : l}</button>)}</div>
@@ -2678,25 +2679,30 @@ function Notice({ id, ti, n, children }) {
   return <section className={"nt nt-" + id} id={id}><header><Rv as="h2">{ti}</Rv>{n !== undefined && <Rv as="p" className="nt-f">{t(RG_FACTS).split('﹒')[n].trim().replace(/[.。]$/, '')}</Rv>}</header><div className="nt-b">{children}</div></section>;
 }
 function Rang({ la, children, className = '' }) { return <Rv className={"nt-r " + className}><h4>{la}</h4><div>{children}</div></Rv>; }
-function Profile() {
-  const r = useReveal(6, 100); const { L, t, lang } = useRG(); const [k, setK] = useState(rgStill() ? 3 : 0); const jour = useRef(null);
-  /* le jour se lève entre Expertise et Clients */
+/* le jour se lève quand la partie désignée entre dans l'écran */
+function useJour() {
+  const jour = useRef(null);
   useEffect(() => {
     const set = () => { if (!jour.current) return; const y = jour.current.getBoundingClientRect().top + window.scrollY, h = window.innerHeight; window.__jour = { a: y - h * .78, b: y - h * .34 }; window.dispatchEvent(new Event('scroll')); };
     set(); const ro = new ResizeObserver(set); ro.observe(document.body); window.addEventListener('resize', set);
     return () => { ro.disconnect(); window.removeEventListener('resize', set); window.__jour = null; };
   }, []);
-  const adv = a => lang === 'fr' && a === 'Time' ? 'Le temps' : t(a), ed = lang === "fr" ? "Formations" : t("Education");
-  const go = id => e => { e.preventDefault(); const el = document.getElementById(id); el && window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - (window.innerWidth < 900 ? 190 : 130), behavior: rgStill() ? 'auto' : 'smooth' }); };
+  return jour;
+}
+const allerA = id => e => { e.preventDefault(); const el = document.getElementById(id); el && window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - (window.innerWidth < 900 ? 190 : 130), behavior: rgStill() ? 'auto' : 'smooth' }); };
+function Sommaire({ items, style }) { return <nav className="nt-s" style={style}><div>{items.map(([id, x]) => <a key={id} href={"#" + id} onClick={allerA(id)}>{x}</a>)}</div></nav>; }
+function Profile({ onNav }) {
+  const r = useReveal(6, 100); const { L, t, lang } = useRG(); const [k, setK] = useState(rgStill() ? 3 : 0); const jour = useJour();
+  const adv = a => lang === 'fr' && a === 'Time' ? 'Le temps' : t(a);
   const st = KW_PATH.concat([["Result", "Result", ["Integrated authorship,", "a strategic advantage from insight to execution."], []]]);
   return (
     <div className="page-wrap about-wrap nts">
       <div className="nt-v" aria-hidden="true"><i /><i /></div>
-      <section className="nt nt-nom">
+      <section className="nt nt-nom nt-ag">
         <header></header>
         <div className="nt-b" style={fa(r, 0)}><h1>Di Fiorini</h1><p className="nt-t">Research<i>•</i>Strategy<i>•</i>Creation</p></div>
       </section>
-      <nav className="nt-s" style={fa(r, 2)}><div>{[['offre', L.offers], ['expertise', t("Expertise")], ['clients', t("Clients")], ['auteure', L.sole], ['formations', ed], ['langues', t("Languages")]].map(([id, x]) => <a key={id} href={"#" + id} onClick={go(id)}>{x}</a>)}</div></nav>
+      <Sommaire style={fa(r, 2)} items={[['offre', L.offers], ['expertise', t("Expertise")], ['clients', t("Clients")]]} />
       <Notice id="offre" ti={L.offers} n={1}>
         <Rv as="p" className="nt-d">{L.doText}</Rv>
         <div className="nt-2">
@@ -2711,12 +2717,29 @@ function Profile() {
       </Notice>
       <div ref={jour}>
         <Notice id="clients" ti={t("Clients")}>{KEY_LOGOS.map(([sec, list]) => <Rang la={t(sec)} key={sec} className="lo">{list.map(([n, f, h]) => <img key={n} src={f} alt={n} style={{ height: Math.round(h * 1.75) + "px" }} />)}</Rang>)}</Notice>
-        <Notice id="auteure" ti={L.sole} n={0}>
-          <Rv className="nt-lr"><h3>Laura-Rachel <em>Dubos di Fiorini</em></h3><p>{t("Creative & Strategic Director")}<br />{t("Art & Jewellery Historian")}</p></Rv>
-          <Rv as="p" className="nt-d">{t("A single author, from the source to the final cut.")}</Rv>
-          <div className="nt-w"><Rv as="p">{t("Because the same person reads the archives, writes the strategy and directs the film, nothing is lost between understanding a Maison and expressing it. The insight drawn from research reaches the final image intact, without being rewritten by successive teams.")}</Rv><Rv as="p">{t("Decisions are taken in one conversation instead of passing through a chain of approvals, which shortens every timeline and keeps costs legible. The Maison deals with a single interlocutor who answers for the whole, and confidential material never leaves that circle.")}</Rv></div>
-          <Rv as="p" className="nt-q">{t("What an agency distributes among many hands is here the work of one. The historian who reads the archives is also the strategist who positions the Maison and the director who films it, so that an idea crosses every stage without translation. The Maison gains a coherence no relay can offer, and the discretion of a single confidant.")}</Rv>
-        </Notice>
+        <Rv className="nt-qui"><a href="/about" onClick={e => { e.preventDefault(); onNav("About"); window.scrollTo(0, 0); }}><span>{t("About")}</span><b>Laura-Rachel <em>Dubos di Fiorini</em></b></a></Rv>
+      </div>
+    </div>
+  );
+}
+
+/* ===== À propos : qui elle est ===== */
+function About() {
+  const r = useReveal(6, 100); const { L, t, lang } = useRG(); const jour = useJour(); const ed = lang === "fr" ? "Formations" : t("Education");
+  return (
+    <div className="page-wrap about-wrap nts">
+      <div className="nt-v" aria-hidden="true"><i /><i /></div>
+      <section className="nt nt-nom nt-moi">
+        <header><div style={fa(r, 1)}><p className="nt-t">{t("Creative & Strategic Director")}</p><p className="nt-t">{t("Art & Jewellery Historian")}</p><p className="nt-f">{t(RG_FACTS).split('﹒')[0].trim()}</p></div></header>
+        <div className="nt-b" style={fa(r, 0)}><h1>Laura-Rachel <em>Dubos di Fiorini</em></h1></div>
+      </section>
+      <Sommaire style={fa(r, 2)} items={[['auteure', L.sole], ['formations', ed], ['langues', t("Languages")]]} />
+      <Notice id="auteure" ti={L.sole}>
+        <Rv as="p" className="nt-d">{t("A single author, from the source to the final cut.")}</Rv>
+        <div className="nt-w"><Rv as="p">{t("Because the same person reads the archives, writes the strategy and directs the film, nothing is lost between understanding a Maison and expressing it. The insight drawn from research reaches the final image intact, without being rewritten by successive teams.")}</Rv><Rv as="p">{t("Decisions are taken in one conversation instead of passing through a chain of approvals, which shortens every timeline and keeps costs legible. The Maison deals with a single interlocutor who answers for the whole, and confidential material never leaves that circle.")}</Rv></div>
+        <Rv as="p" className="nt-q">{t("What an agency distributes among many hands is here the work of one. The historian who reads the archives is also the strategist who positions the Maison and the director who films it, so that an idea crosses every stage without translation. The Maison gains a coherence no relay can offer, and the discretion of a single confidant.")}</Rv>
+      </Notice>
+      <div ref={jour}>
         <Notice id="formations" ti={ed}>{KW_EDU.map(([n, xs]) => <Rang la={t(n)} key={n} className="li">{xs.map(([u, d]) => <p key={u}><b>{u}</b><em>{t(d)}</em></p>)}</Rang>)}</Notice>
         <Notice id="langues" ti={t("Languages")} n={3}>{KW_LANG.map(([n, xs]) => <Rang la={t(n)} key={n} className="li">{xs.map(([l, lv]) => <p key={l}><b>{t(l)}</b>{lv && <em>{t(lv)}</em>}</p>)}</Rang>)}</Notice>
       </div>
@@ -3929,13 +3952,13 @@ function Astres({ page }) {
 }
 
 function App() {
-  const ROUTES = { Profile: "/", Philosophy: "/philosophy", Direction: "/creative-direction", Research: "/research", Writing: "/writing", Perspectives: "/the-art-of-adornment", "cat:Film": "/film", "cat:Editorial": "/editorial", "cat:Brand Identity": "/brand-identity", "cat:Installation": "/installation", "cat:Digital Worlds": "/digital-worlds" };
-  const TITLES = { Profile: "Di Fiorini", Philosophy: "Philosophy · Di Fiorini", Direction: "Creative Direction · Di Fiorini", Research: "Research · Di Fiorini", Writing: "Writing · Di Fiorini", Perspectives: "The Art of Adornment · Di Fiorini", "cat:Film": "Film · Di Fiorini", "cat:Editorial": "Editorial · Di Fiorini", "cat:Brand Identity": "Brand Identity · Di Fiorini", "cat:Installation": "Installation · Di Fiorini", "cat:Digital Worlds": "Digital Worlds · Di Fiorini" };
+  const ROUTES = { Profile: "/", About: "/about", Philosophy: "/philosophy", Direction: "/creative-direction", Research: "/research", Writing: "/writing", Perspectives: "/the-art-of-adornment", "cat:Film": "/film", "cat:Editorial": "/editorial", "cat:Brand Identity": "/brand-identity", "cat:Installation": "/installation", "cat:Digital Worlds": "/digital-worlds" };
+  const TITLES = { Profile: "Di Fiorini", About: "Laura-Rachel Dubos di Fiorini · Di Fiorini", Philosophy: "Philosophy · Di Fiorini", Direction: "Creative Direction · Di Fiorini", Research: "Research · Di Fiorini", Writing: "Writing · Di Fiorini", Perspectives: "The Art of Adornment · Di Fiorini", "cat:Film": "Film · Di Fiorini", "cat:Editorial": "Editorial · Di Fiorini", "cat:Brand Identity": "Brand Identity · Di Fiorini", "cat:Installation": "Installation · Di Fiorini", "cat:Digital Worlds": "Digital Worlds · Di Fiorini" };
   const fromPath = () => { const p = location.pathname.replace(/\/+$/, "") || "/"; if (/^\/writing\/[a-z0-9-]+$/.test(p)) return "Writing"; if (/^\/(?:the-art-of-adornment|kaleidoscope|perspectives)(?:\/[a-z0-9-]+)?$/.test(p)) return "Perspectives"; return Object.keys(ROUTES).find(k => ROUTES[k] === p) || "Profile"; };
   const [page, setPageRaw] = useState(fromPath);
   const setPage = p => { if (p === "Perspectives") { location.assign("/the-art-of-adornment/"); return; } if (p === "Research" && page === "Research") { const f = document.querySelector('iframe[title="Research"]'); if (f) f.contentWindow.postMessage("bib:accueil", location.origin); return; } setPageRaw(p); if (ROUTES[p] && location.pathname !== ROUTES[p]) history.pushState({ page: p }, "", ROUTES[p]); };
   useEffect(() => { const f = () => setPageRaw(fromPath()); window.addEventListener("popstate", f); return () => window.removeEventListener("popstate", f); }, []);
-  useEffect(() => { const b = document.body.classList; b.toggle('rga', page === "Profile" || page === "Philosophy"); const f = () => b.toggle('rg-bas', window.scrollY > 60); f(); window.addEventListener('scroll', f, { passive: true }); window.dispatchEvent(new Event('scroll')); return () => { window.removeEventListener('scroll', f); }; }, [page]);
+  useEffect(() => { const b = document.body.classList; b.toggle('rga', page === "Profile" || page === "About" || page === "Philosophy"); const f = () => b.toggle('rg-bas', window.scrollY > 60); f(); window.addEventListener('scroll', f, { passive: true }); window.dispatchEvent(new Event('scroll')); return () => { window.removeEventListener('scroll', f); }; }, [page]);
   useEffect(() => { document.title = TITLES[page] || "Di Fiorini"; }, [page]);
   const [pdfUrl, setPdfUrl] = useState(null);
   const [pdfLabel, setPdfLabel] = useState('');
@@ -3946,9 +3969,10 @@ function App() {
     <div style={{ minHeight: "100vh" }}>
       {pdfUrl && <PdfModal url={pdfUrl} label={pdfLabel} onClose={() => setPdfUrl(null)} />}
       <Nav current={page} onChange={setPage} lang={lang} setLang={setLang} />
-      {(page === "Profile" || page === "Philosophy" || page === "Direction" || String(page).startsWith("cat:")) && <><Astres page={page} /><LuneFiche /></>}
+      {(page === "Profile" || page === "About" || page === "Philosophy" || page === "Direction" || String(page).startsWith("cat:")) && <><Astres page={page} /><LuneFiche /></>}
       <div className="site-main"><Transition page={page}>
-        {page === "Profile" && <Profile />}
+        {page === "Profile" && <Profile onNav={setPage} />}
+        {page === "About" && <About />}
         {page === "Philosophy" && <Philosophy />}
         {page === "Direction" && <CreativeDirection onPdf={(url, label) => { setPdfUrl(url); setPdfLabel(label); }} />}
         {page === "Research" && <ResearchLibrary />}
