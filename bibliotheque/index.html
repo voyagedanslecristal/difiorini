@@ -3015,7 +3015,12 @@ body.ouv[data-xe=satin] .pn[aria-pressed=false]:not(.nx) .pe{transition:opacity 
 body[data-qam=oui][data-qbn=oui][data-xe=satin][data-xe] .stage .col[aria-pressed] .bk{background:linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,0) 48%),color-mix(in srgb,var(--am1,#0A0D18) 80%,transparent)!important}
 body[data-xe=satin][data-xe] .stage .col[aria-pressed=false] .bk{transition:opacity .3s ease .4s!important}
 /* le cartel arrive avec son volet : en fondu, pas en animation, pour qu'un passage interrompu ne le fasse pas surgir */
-body[data-qbm=oui][data-xe=satin][data-xe] .stage .col[aria-pressed=true] .bk{animation:none!important;transition:opacity .55s ease .2s!important}
+body[data-qbm=oui][data-xe=satin][data-xe] .stage .col[aria-pressed=true] .bk{animation:none!important;transition:opacity .2s ease!important}
+/* la souris immobile voit défiler les volets sous elle : une clarté mesurée, pas un coup de lumière */
+body.ouv[data-xe=satin] .stage .col[aria-pressed=false]:is(:hover,.nx,.xn,.lu) .pe{opacity:.4!important;transition-duration:.5s}
+/* couches stables : le navigateur ne les refait pas au milieu du passage */
+.stage .col .pe,.stage .col .bk,.stage .col .gt{will-change:opacity}
+.stage .col .im{will-change:scale,translate}
 /* l'œuvre ne change plus d'échelle d'un coup, le grand titre arrive en fondu */
 body[data-ja=oui][data-xe=satin] .stage .col :is(.im,.gw){animation:kfBr 27s ease-in-out calc(var(--i,1)*-5.3s) infinite alternate paused}
 body[data-ja=oui][data-xe=satin] .stage .col[aria-pressed=true] :is(.im,.gw){animation:kfBr 27s ease-in-out calc(var(--i,1)*-5.3s) infinite alternate}
