@@ -2,7 +2,7 @@
 /* langues en code : EN FR IT */
 nav.glass-nav .nav-strip .nav-lang .lc{display:inline}nav.glass-nav .nav-strip .nav-lang .ln{display:none}
 @media (min-width:721px){html body nav.glass-nav .nav-strip .nav-lang{gap:18px}html body nav.glass-nav .nav-strip .nav-lang button::before{content:none}html body nav.glass-nav .nav-strip .nav-lang button{font:400 11.5px/1 'Outfit',sans-serif!important;font-size:11.5px!important;letter-spacing:.16em!important;text-transform:uppercase}}
-nav.glass-nav .nav-strip a.nav-aoa{font:italic 400 17px/1 'EB Garamond',serif;letter-spacing:.01em;color:#e6d2a0!important;text-decoration:none;white-space:nowrap;transition:color .4s}nav.glass-nav .nav-strip a.nav-aoa:hover{color:#fff4d6!important}
+nav.glass-nav .nav-strip a.nav-aoa{font:italic 400 18.5px/1 'EB Garamond',serif;letter-spacing:.01em;color:#e6d2a0!important;text-decoration:none;white-space:nowrap;transition:color .4s}nav.glass-nav .nav-strip a.nav-aoa:hover{color:#fff4d6!important}
 nav.glass-nav .nav-strip{justify-content:flex-start}.nav-strip .nav-aoa{margin-right:auto!important}.nav-strip .nav-lang{order:2}.nav-strip .nav-links{order:3;margin-left:22px;padding-left:22px;border-left:1px solid rgba(238,232,216,.22)}.nav-strip .nav-aoa{order:1}
 @media (max-width:760px){nav.glass-nav .nav-strip a.nav-aoa{font-size:15.5px}nav.glass-nav .nav-strip .nav-lang{gap:11px!important}nav.glass-nav .nav-strip .nav-lang button{letter-spacing:1.6px!important}.nav-strip .nav-links{margin-left:13px;padding-left:13px;gap:14px!important}}
 /* ===== Philosophy : carte de titre et feuille d'origine ===== */
@@ -80,12 +80,15 @@ body:has(.nt-moi) :is(.astres,.lune-fiche){display:none}
 /* les langues : le code lu au bout de la barre ; les autres se déplient à sa gauche et poussent doucement les liens */
 .nav-strip .nav-links{border-left:0!important;padding-left:0!important}
 .nav-strip .lgs{order:4;position:relative;display:flex;flex-direction:row-reverse;align-items:center;height:100%;margin-left:23px;padding-left:23px}.nav-strip .lgs::before{content:"";position:absolute;left:0;top:calc(50% - 7px);height:14px;width:1px;background:rgba(238,232,216,.24)}
-nav.glass-nav .nav-strip .lgs button{background:none;border:0;margin:0;padding:9px 0!important;cursor:pointer;font:400 14.5px/1 'EB Garamond',serif!important;letter-spacing:.08em!important;color:#a39b8d!important;white-space:nowrap}
+nav.glass-nav .nav-strip .lgs button{background:none;border:0;margin:0;padding:9px 0!important;cursor:pointer;font:400 15.5px/1 'EB Garamond',serif!important;letter-spacing:.08em!important;color:#a39b8d!important;white-space:nowrap}
 nav.glass-nav .nav-strip .lgs .lg-t{color:#f0e8d8!important;margin-right:-.08em;animation:lgt .9s ease both}@keyframes lgt{from{opacity:0}}
 nav.glass-nav .nav-strip .lgs button:hover{color:#f0dcae!important}nav.glass-nav .nav-strip .lgs button:focus-visible{outline:none;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+nav.glass-nav .nav-strip .lgs .lg-t{display:flex;align-items:center;gap:7px;margin-right:0}.lg-t svg{flex:none;transition:transform .7s cubic-bezier(.45,.05,.15,1);opacity:.85}.lgs.o .lg-t svg{transform:rotate(90deg)}
 .lg-p{display:grid;grid-template-columns:0fr;visibility:hidden;transition:grid-template-columns .85s cubic-bezier(.45,.05,.15,1),visibility .85s}.lg-p>span{display:flex;justify-content:flex-end;min-width:0;overflow:hidden}.lg-p button{flex:none}.lgs.o .lg-p{grid-template-columns:1fr;visibility:visible}
 nav.glass-nav .nav-strip .lgs .lg-p button{padding-right:22px!important;opacity:0;transform:translateX(16px);transition:opacity .35s ease,transform .6s ease,color .35s}nav.glass-nav .nav-strip .lgs.o .lg-p button{opacity:1;transform:none;transition:opacity .8s ease calc(180ms + var(--i)*110ms),transform .95s cubic-bezier(.2,.65,.25,1) calc(120ms + var(--i)*110ms),color .35s}
 @media (prefers-reduced-motion:reduce){.lg-p,nav.glass-nav .nav-strip .lgs button{transition:opacity .3s!important;transform:none!important;animation:none!important}}
 @media (max-width:760px){.nav-strip .nav-links a.ns-ab span{display:inline!important;font-size:15px}.nav-strip .nav-links{gap:13px!important}}
 @media (max-width:760px){.nav-strip .lgs{margin-left:13px;padding-left:13px}.nav-strip .lgs::before{transition:opacity .4s}.nav-strip .lgs .lg-p{position:absolute;right:100%;margin-right:-13px;width:max-content;grid-template-columns:max-content!important;transition:visibility .6s}nav.glass-nav .nav-strip .lgs .lg-p button{padding-right:20px!important}
 .nav-strip .nav-links a{transition:opacity .45s!important}nav.glass-nav .nav-strip:has(.lgs.o) .nav-links a{opacity:0!important;pointer-events:none}.nav-strip .lgs.o::before{opacity:0}}
+@media (min-width:761px){nav.glass-nav .nav-strip .nav-links a{font-size:17px!important}}
+@media (max-width:760px){nav.glass-nav .nav-strip .nav-links a.ns-ab span{font-size:15.5px}}
