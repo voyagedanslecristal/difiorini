@@ -1,30 +1,27 @@
-/* Le trait à gauche : voir fil.js. --fv-x : où il passe. */
+/* Le trait à gauche : voir fil.js. --fv-x : son axe. Ni or, ni lueur : une arête d'ombre, une arête de clarté. */
 .fv-b{display:none}
 @media (min-width:1100px){
   html.fv .fv-b{display:block;position:fixed;left:0;top:0;width:400px;height:100vh;z-index:30;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s}
   html.fv-vu .fv-b{opacity:1;visibility:visible;transition:opacity .6s}
 }
-/* b : un cheveu de verre, une arête d'ombre et une arête de clarté, qui naît et s'éteint sans bout ; i : le passage où l'on est, un peu plus dense (son centre est à zéro). Ni or, ni lueur. */
-.fv-l{position:absolute;left:var(--fv-x);width:0}
-.fv-l b,.fv-l i,.fv-l i::before{position:absolute;display:block;content:""}
-.fv-l b{top:0;bottom:0;left:0;width:2px;background:linear-gradient(90deg,rgba(60,48,34,.2) 50%,rgba(255,255,255,.6) 50%);-webkit-mask:linear-gradient(transparent,#000 16%,#000 84%,transparent);mask:linear-gradient(transparent,#000 16%,#000 84%,transparent)}
-.fv-l i{left:0;top:0;width:0;height:0}
-.fv-l i::before{left:0;width:1px;top:-5.5vh;height:11vh;background:linear-gradient(rgba(38,34,30,0),rgba(38,34,30,.62) 35%,rgba(38,34,30,.62) 65%,rgba(38,34,30,0));transition:background-color .5s}
-.fv-l.nu i::before{background:linear-gradient(rgba(255,250,240,0),rgba(255,250,240,.8) 35%,rgba(255,250,240,.8) 65%,rgba(255,250,240,0))}
+.fv-a,.fv-u{position:absolute;left:0;top:0;width:400px;height:100vh}
+.fv-a{display:flex;flex-direction:column;align-items:flex-start;box-sizing:border-box;padding:calc(48px + 2vh) 0 3vh}
+.fv-a>*{margin-left:var(--fv-x)!important}
+.fv-s{position:relative;flex:1 1 0;min-height:10px;width:2px;background:linear-gradient(90deg,rgba(60,48,34,.2) 50%,rgba(255,255,255,.65) 50%)}
+.fv-s i{position:absolute;left:0;top:0;bottom:0;width:1px;background:rgba(38,34,30,.5);transform:scaleY(0);transform-origin:0 0}
+.fv-s:first-child{-webkit-mask:linear-gradient(transparent,#000);mask:linear-gradient(transparent,#000)}
+.fv-s:last-child{-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent)}
+.fv-u::before{content:"";position:absolute;left:var(--fv-x);top:calc(48px + 2vh);bottom:3vh;width:1px;background:rgba(255,250,240,.5);box-shadow:1px 0 0 rgba(40,28,14,.16)}
 
-/* les noms, à la verticale, et la partie que l'on regarde à côté */
-.fv-c{position:absolute;inset:0}
-.fv-r{position:absolute;left:calc(var(--fv-x) + 11px)}
-.fv-r p{position:absolute;top:0;margin:0;writing-mode:vertical-rl;white-space:nowrap;cursor:pointer;pointer-events:auto;transition:color .7s,opacity .7s,transform .9s cubic-bezier(.2,.7,.2,1)}
-.fv-n{left:0;font:400 clamp(13.5px,1.05vw,17px)/1.2 'Libre Caslon Display','Noto Serif SC',serif;letter-spacing:.05em;color:#B9AD97}
-.fv-e{left:clamp(19px,1.55vw,25px);font:italic 400 clamp(12px,.93vw,15px)/1.2 'EB Garamond','Noto Serif SC',serif;letter-spacing:.015em;color:#7D7263;opacity:0;visibility:hidden;transform:translateY(-10px)}
-.fv-r.on .fv-n,.fv-n:hover{color:#26221E}
-.fv-e.ici{opacity:1;visibility:visible;transform:none}
-/* sur les images claires : la partie en cours, seule */
-.fv-ec .fv-r{opacity:0;visibility:hidden;transition:opacity .5s}
-.fv-ec .fv-r.on{opacity:1;visibility:visible}
-.fv-ec .fv-r:not(.on) p{visibility:hidden;pointer-events:none}
+/* les mots, centrés sur l'axe */
+.fv-a p{margin:0;writing-mode:vertical-rl;white-space:nowrap;cursor:pointer;pointer-events:auto;flex:none}
+.fv-n{position:relative;transform:translateX(-46%);padding:clamp(9px,1.3vh,15px) 4px!important;font:400 clamp(15px,1.24vw,19px)/1 'Libre Caslon Display','Noto Serif SC',serif;letter-spacing:.045em;color:#B3A68E;transition:color .7s}
+.fv-n.lu{color:#8C8070}
+.fv-n.on,.fv-a p:hover{color:#26221E}
+.fv-o{display:grid;grid-template-rows:0fr;flex:none;opacity:0;transform:translateX(-46%);transition:grid-template-rows .9s cubic-bezier(.3,.7,.15,1),opacity .5s}
+.fv-o>div{overflow:hidden;min-height:0}
+.fv-o.on{grid-template-rows:1fr;opacity:1;transition:grid-template-rows .9s cubic-bezier(.3,.7,.15,1),opacity .8s .25s}
+.fv-e{padding:0 4px clamp(9px,1.3vh,15px)!important;font:italic 400 clamp(13.5px,1.08vw,16.5px)/1 'EB Garamond','Noto Serif SC',serif;letter-spacing:.015em;color:#5E564A}
 
-/* 2 · un seul nom, celui de la rubrique en cours ; les autres reviennent quand la souris vient sur le trait */
-.fv2 .fv-pa .fv-r:not(.on) .fv-n{opacity:0}
-.fv2 .fv-pa:hover .fv-r .fv-n{opacity:1}
+/* 2 · petites capitales espacées */
+.fv2 .fv-n{font-size:clamp(10.5px,.84vw,13px);letter-spacing:.2em;text-transform:uppercase}
