@@ -61,3 +61,4 @@ body:has(.nts) :is(.astres,.lune-fiche){display:none}}
 @media (max-width:899px){.nt-qui a{display:block;padding:36px var(--p)}.nt-qui a>*{display:block;padding:0}.nt-qui b{margin-top:8px}}
 @media (max-width:760px){.nl-ab{display:block}nav.glass-nav .nav-strip .nav-links a.ns-ab{display:none}}
 body:has(.nt-moi) :is(.astres,.lune-fiche){display:none}
+.nt-qui{position:relative;z-index:1}@media (max-width:899px){.nt-qui em{display:block}}
