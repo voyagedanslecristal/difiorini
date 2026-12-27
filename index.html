@@ -9,7 +9,7 @@
   <meta name="description" content="Research, strategy and creation for jewellery and watchmaking Maisons. Laura-Rachel Dubos di Fiorini, Creative & Strategic Director, Art & Jewellery Historian. Selected works for De Beers, Cartier, and Chopard." />
   <!-- polices et bibliothèques servies par le site lui-même : la page ne dépend plus de serveurs tiers pour s'afficher -->
   <link rel="preload" href="/lib/fonts/eb-garamond-r-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link id="app-pre" rel="preload" as="script" href="/app/d3cf5fff.js">
+  <link id="app-pre" rel="preload" as="script" href="/app/83de744d.js">
   <style>
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -619,7 +619,7 @@
     }
   </style>
 
-<link rel="stylesheet" href="/registre.css?v=23">
+<link rel="stylesheet" href="/registre.css?v=25">
 <style id="strip-css">
 /* ===== Bandeau supérieur : manchette en Garamond italique (langues à gauche, LinkedIn et courriel à droite) ===== */
 :root{--sth:36px}
@@ -2632,7 +2632,7 @@ const RG = {
   },
 };
 const RG_MAIL = "mailto:laurarachel.dubos@gmail.com";
-function useRG() { const lang = React.useContext(LangContext); const tr = useT(); return { L: RG[lang] || RG.en, lang, t: s => String(tr(s)).replace(/'/g, '’') }; }
+function useRG() { const lang = React.useContext(LangContext); const tr = useT(); return { L: RG[lang] || RG.en, lang, t: s => String(tr(s)).replace(/'/g, '’').replace(/ ([:;?!])/g, '\u00a0$1') }; }
 const rgStill = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 function Rv({ as = 'div', className = '', children, ...p }) {
   const r = useRef(null); const [on, setOn] = useState(rgStill);
@@ -2648,9 +2648,9 @@ function Courbe({ k, setK }) {
     const b = box.current, sv = b.querySelector('svg'), pb = sv.querySelector('.b'), pf = sv.querySelector('.f'), lu = sv.querySelector('.l'), nd = [...b.querySelectorAll('.kw-nd')], still = rgStill();
     let T = 1, stop = [0, 1, 1, 1], top = 0, cur = still ? 1 : 0, raf = 0, last = 0, n = -1;
     const mes = () => {
-      const w = b.clientWidth, h = b.clientHeight, ph = window.innerWidth < 900, H = ph ? 78 : h - 104, x = [0, 1, 2, 3].map(i => 6 + (ph ? i * (w - 14) / 3 : i * w / 4)), y = [0, 1, 2, 3].map(i => 8 + H * (1 - i / 3));
+      const w = b.clientWidth, h = b.clientHeight, ph = window.innerWidth < 900, H = ph ? h - 80 : h - 104, x = [0, 1, 2, 3].map(i => 6 + (ph ? i * (w - 14) / 3 : i * w / 4)), y = [0, 1, 2, 3].map(i => 8 + H * (1 - i / 3));
       const to = m => { let d = 'M' + x[0] + ',' + y[0]; for (let a = 1; a <= m; a++) { const g = (x[a] - x[a - 1]) * .52; d += ' C' + [x[a - 1] + g, y[a - 1], x[a] - g, y[a], x[a], y[a]]; } return d; };
-      sv.setAttribute('width', w); sv.setAttribute('height', h); nd.forEach((e, i) => { e.style.left = (x[i] - 6) + 'px'; e.style.top = (y[i] - 6) + 'px'; });
+      sv.setAttribute('width', w); sv.setAttribute('height', h); nd.forEach((e, i) => { e.style.left = (x[i] - 6) + 'px'; e.style.top = (y[i] - 6) + 'px'; e.style.setProperty('--d', (h - y[i]) + 'px'); });
       stop = [0, 1, 2, 3].map(m => { if (!m) return 0; pf.setAttribute('d', to(m)); return pf.getTotalLength(); }); T = stop[3]; stop = stop.map(v => v / T); pb.setAttribute('d', to(3)); pf.style.strokeDasharray = T; top = b.getBoundingClientRect().top + window.scrollY; put(performance.now());
     };
     const put = now => {
@@ -2658,7 +2658,7 @@ function Courbe({ k, setK }) {
       const u = cur < 1 ? cur : still ? -1 : (now / 5200) % 1.5; if (u < 0 || u > 1) lu.style.opacity = 0; else { const q = pf.getPointAtLength(T * u); lu.setAttribute('transform', 'translate(' + q.x + ',' + q.y + ')'); lu.style.opacity = cur < 1 ? (cur > .01 ? 1 : 0) : Math.sin(Math.PI * u); }
     };
     const loop = now => {
-      raf = requestAnimationFrame(loop); const h = window.innerHeight, y = top - window.scrollY; if (y > h || y < -b.clientHeight) { last = now; return; }
+      raf = requestAnimationFrame(loop); const h = window.innerHeight, y = top - window.scrollY; if (y < -b.clientHeight && cur < 1) { cur = 1; put(now); } if (y > h || y < -b.clientHeight) { last = now; return; }
       const g = Math.min(1, Math.max(0, (h * .8 - y) / (h * .52))), dt = Math.min(400, now - last); last = now; if (g > cur) cur = Math.min(g, cur + (g - cur) * (1 - Math.exp(-dt / 420)) + .0006); put(now);
     };
     mes(); const ro = new ResizeObserver(mes); ro.observe(b); ro.observe(document.body); if (!still) raf = requestAnimationFrame(loop);
@@ -2667,7 +2667,7 @@ function Courbe({ k, setK }) {
   return (
     <div className="nt-c" ref={box}>
       <svg aria-hidden="true"><defs><linearGradient id="ntg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stopColor="#a08250" /><stop offset="1" stopColor="#f6ead0" /></linearGradient><radialGradient id="ntl"><stop offset="0" stopColor="#fff6de" /><stop offset=".25" stopColor="#f3dda8" stopOpacity=".55" /><stop offset="1" stopColor="#f3dda8" stopOpacity="0" /></radialGradient></defs><path className="b" /><path className="f" /><circle className="l" r="13" fill="url(#ntl)" /></svg>
-      {KW_PATH.concat([["Result", "Result"]]).map((p, i) => <div key={i} className={"kw-nd" + (i === 3 ? " endn" : "") + (i <= k ? " done" : "") + (i === k ? " on" : "")}><i className="kw-dot"></i>{i < 3 && <small>{t(p[0])}</small>}<h3>{t(p[1])}</h3></div>)}
+      {KW_PATH.concat([["Result", "Result"]]).map((p, i) => <div key={i} className={"kw-nd" + (i === 3 ? " endn" : "") + (i <= k ? " done" : "") + (i === k ? " on" : "")}><u></u><i className="kw-dot"></i>{i < 3 && <small>{t(p[0])}</small>}<h3>{t(p[1])}</h3></div>)}
     </div>
   );
 }
@@ -2680,16 +2680,32 @@ function Notice({ id, ti, n, children }) {
 }
 function Rang({ la, children, className = '' }) { return <Rv className={"nt-r " + className}><h4>{la}</h4><div>{children}</div></Rv>; }
 /* le jour se lève quand la partie désignée entre dans l'écran */
-function useJour() {
+function useJour(de = .78, a = .34) {
   const jour = useRef(null);
   useEffect(() => {
-    const set = () => { if (!jour.current) return; const y = jour.current.getBoundingClientRect().top + window.scrollY, h = window.innerHeight; window.__jour = { a: y - h * .78, b: y - h * .34 }; window.dispatchEvent(new Event('scroll')); };
+    const set = () => { if (!jour.current) return; const y = jour.current.getBoundingClientRect().top + window.scrollY, h = window.innerHeight; window.__jour = { a: y - h * de, b: y - h * a }; window.dispatchEvent(new Event('scroll')); };
     set(); const ro = new ResizeObserver(set); ro.observe(document.body); window.addEventListener('resize', set);
     return () => { ro.disconnect(); window.removeEventListener('resize', set); window.__jour = null; };
   }, []);
   return jour;
 }
 const allerA = id => e => { e.preventDefault(); const el = document.getElementById(id); el && window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - (window.innerWidth < 900 ? 190 : 130), behavior: rgStill() ? 'auto' : 'smooth' }); };
+/* le fil : une verticale continue, dorée jusqu'à l'endroit où en est la lecture ; un point à chaque partie */
+function Fil() {
+  const box = useRef(null); const [pts, setPts] = useState([]);
+  useEffect(() => {
+    const b = box.current, page = b.parentElement, or = b.querySelector('b'), lu = b.querySelector('em'), still = rgStill(); let H = 1, y0 = 0, cur = 0, raf = 0, last = 0, ys = [];
+    const mes = () => { H = b.offsetHeight; y0 = b.getBoundingClientRect().top + window.scrollY; ys = [...page.querySelectorAll('.nt:not(.nt-nom),.nt-qui')].map(e => Math.round(e.getBoundingClientRect().top + window.scrollY - y0)); setPts(p => p.join() === ys.join() ? p : ys); };
+    const put = () => { or.style.transform = 'scaleY(' + cur / H + ')'; lu.style.transform = 'translateY(' + cur + 'px)'; b.querySelectorAll('i').forEach((e, i) => e.classList.toggle('vu', ys[i] <= cur + 1)); };
+    const loop = now => {
+      const h = window.innerHeight, fin = document.documentElement.scrollHeight - h, but = window.scrollY > fin - 4 ? H : Math.min(H, Math.max(0, window.scrollY + h * .62 - y0)), dt = Math.min(200, now - last); last = now;
+      cur = still ? but : Math.abs(but - cur) < .4 ? but : cur + (but - cur) * (1 - Math.exp(-dt / 260)); put(); raf = requestAnimationFrame(loop);
+    };
+    mes(); const ro = new ResizeObserver(mes); ro.observe(document.body); ro.observe(page); raf = requestAnimationFrame(loop);
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); };
+  }, []);
+  return <div className="nt-fil" ref={box} aria-hidden="true"><b></b>{pts.map((y, i) => <i key={i} style={{ top: y + 'px' }}></i>)}<em></em></div>;
+}
 function Sommaire({ items, style }) { return <nav className="nt-s" style={style}><div>{items.map(([id, x]) => <a key={id} href={"#" + id} onClick={allerA(id)}>{x}</a>)}</div></nav>; }
 function Profile({ onNav }) {
   const r = useReveal(6, 100); const { L, t, lang } = useRG(); const [k, setK] = useState(rgStill() ? 3 : 0); const jour = useJour();
@@ -2698,11 +2714,11 @@ function Profile({ onNav }) {
   return (
     <div className="page-wrap about-wrap nts">
       <div className="nt-v" aria-hidden="true"><i /><i /></div>
+      <Fil />
       <section className="nt nt-nom nt-ag">
-        <header></header>
+        <header><Sommaire style={fa(r, 2)} items={[['offre', L.offers], ['expertise', t("Expertise")], ['clients', t("Clients")]]} /></header>
         <div className="nt-b" style={fa(r, 0)}><h1>Di Fiorini</h1><p className="nt-t">Research<i>•</i>Strategy<i>•</i>Creation</p></div>
       </section>
-      <Sommaire style={fa(r, 2)} items={[['offre', L.offers], ['expertise', t("Expertise")], ['clients', t("Clients")]]} />
       <Notice id="offre" ti={L.offers} n={1}>
         <Rv as="p" className="nt-d">{L.doText}</Rv>
         <div className="nt-2">
@@ -2725,15 +2741,15 @@ function Profile({ onNav }) {
 
 /* ===== À propos : qui elle est ===== */
 function About() {
-  const r = useReveal(6, 100); const { L, t, lang } = useRG(); const jour = useJour(); const ed = lang === "fr" ? "Formations" : t("Education");
+  const r = useReveal(6, 100); const { L, t, lang } = useRG(); const jour = useJour(.5, .2); const ed = lang === "fr" ? "Formations" : t("Education");
   return (
     <div className="page-wrap about-wrap nts">
       <div className="nt-v" aria-hidden="true"><i /><i /></div>
+      <Fil />
       <section className="nt nt-nom nt-moi">
-        <header><div style={fa(r, 1)}><p className="nt-t">{t("Creative & Strategic Director")}</p><p className="nt-t">{t("Art & Jewellery Historian")}</p><p className="nt-f">{t(RG_FACTS).split('﹒')[0].trim()}</p></div></header>
-        <div className="nt-b" style={fa(r, 0)}><h1>Laura-Rachel <em>Dubos di Fiorini</em></h1></div>
+        <header><Sommaire style={fa(r, 2)} items={[['auteure', L.sole], ['formations', ed], ['langues', t("Languages")]]} /></header>
+        <div className="nt-b" style={fa(r, 0)}><h1>Laura-Rachel <em>Dubos di Fiorini</em></h1><div className="nt-ti"><p className="nt-t">{t("Creative & Strategic Director")}</p><p className="nt-t">{t("Art & Jewellery Historian")}</p><p className="nt-f">{t(RG_FACTS).split('﹒')[0].trim()}</p></div></div>
       </section>
-      <Sommaire style={fa(r, 2)} items={[['auteure', L.sole], ['formations', ed], ['langues', t("Languages")]]} />
       <Notice id="auteure" ti={L.sole}>
         <Rv as="p" className="nt-d">{t("A single author, from the source to the final cut.")}</Rv>
         <div className="nt-w"><Rv as="p">{t("Because the same person reads the archives, writes the strategy and directs the film, nothing is lost between understanding a Maison and expressing it. The insight drawn from research reaches the final image intact, without being rewritten by successive teams.")}</Rv><Rv as="p">{t("Decisions are taken in one conversation instead of passing through a chain of approvals, which shortens every timeline and keeps costs legible. The Maison deals with a single interlocutor who answers for the whole, and confidential material never leaves that circle.")}</Rv></div>
