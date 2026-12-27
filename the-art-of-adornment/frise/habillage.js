@@ -545,6 +545,7 @@
     var dip = Math.round(cap * VQ), pied = dip;
     /* les caractères chinois descendent sous la ligne de base : c'est la même part de leur hauteur vraie qui passe derrière le verre, comme pour les capitales */
     if (cj) { var A = mt.actualBoundingBoxAscent || F * .84, D = mt.actualBoundingBoxDescent || F * .08; haut = A; dip = Math.round(VQ * (A + D) - D); pied = Math.round(VQ * (A + D)); }
+    if (ga && ga.rang) { dip = Math.round((ga.rang + cap) / 2); pied = 0; }      // sur un seul rang : le titre à mi-hauteur de la vitre, qui couvre ses dernières lettres
     var x0 = ga ? ga.x + (mt.actualBoundingBoxLeft || 0) : 0; [BG, GV].forEach(function (e) { e.style.textAlign = ga ? 'left' : ''; e.style.paddingLeft = ga ? x0.toFixed(2) + 'px' : ''; e.style.boxSizing = 'border-box'; });
     GV.style.transformOrigin = ga ? (x0 + BG.firstChild.getBoundingClientRect().width / 2).toFixed(1) + 'px 72%' : '';
     BG.style.marginTop = ((ga ? Math.max(0, ga.haut - (haut - dip)) : 0) - ((yb - haut) - rg.top)).toFixed(1) + 'px'; BG.style.marginBottom = (-((rg.bottom - yb) + dip)).toFixed(1) + 'px';
