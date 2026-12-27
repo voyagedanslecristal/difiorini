@@ -1,0 +1,29 @@
+/* Le fil de verre, à gauche : voir fil.js. --fv-x : où passe le fil ; --fv-s : la place prise aux blocs ; --fv-z : leur échelle. */
+.fv-b{display:none}
+@media (min-width:1100px){
+  html.fv .pv-ct>.fv-d{zoom:var(--fv-z,1);margin-left:calc((var(--fv-m,0px) + var(--fv-s,0px))/var(--fv-z,1))!important}
+  html.fv .pv-ct>.tg-at.fv-d{zoom:1;margin-left:calc(var(--fv-m,0px) + var(--fv-s,0px))!important}
+  html.fv .fv-b{display:block;position:fixed;left:0;top:0;width:400px;height:100vh;z-index:30;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s}
+  html.fv-vu .fv-b{opacity:1;visibility:visible;transition:opacity .6s}
+}
+/* le fil : une baguette de verre, un filet de lumière à gauche, l'épaisseur à droite, une ombre à peine posée */
+.fv-l{position:absolute;left:var(--fv-x);width:5px;border-radius:5px;overflow:hidden;
+  background:linear-gradient(90deg,rgba(255,255,255,.95),rgba(255,255,255,.35) 30%,rgba(150,122,80,.12) 58%,rgba(128,100,60,.42) 86%,rgba(255,255,255,.75));
+  -webkit-backdrop-filter:blur(2px) brightness(1.08) saturate(1.5);backdrop-filter:blur(2px) brightness(1.08) saturate(1.5);
+  box-shadow:0 0 0 .5px rgba(128,100,60,.16),3px 3px 7px rgba(92,66,28,.2)}
+.fv-l i{position:absolute;left:0;right:0;top:0;border-radius:4px;background:linear-gradient(90deg,rgba(255,246,224,.9),rgba(196,152,82,.62) 34%,rgba(160,112,42,.78) 80%,rgba(255,238,200,.8))}
+.fv2 .fv-l{background:linear-gradient(90deg,rgba(255,255,255,.7),rgba(70,56,40,.2) 32%,rgba(50,38,26,.34) 80%,rgba(255,255,255,.45))}
+.fv2 .fv-l i{background:linear-gradient(90deg,rgba(255,255,255,.6),rgba(52,40,30,.72) 34%,rgba(34,26,20,.86) 80%,rgba(255,255,255,.35))}
+
+.fv-c{position:absolute;inset:0}
+.fv-r{position:absolute;left:calc(var(--fv-x) + 19px)}
+.fv-r p{margin:0;width:max-content;white-space:nowrap;cursor:pointer;pointer-events:auto;transition:color .6s,opacity .7s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.fv-n{font:400 clamp(15px,1.24vw,20px)/1.2 'Libre Caslon Display','Noto Serif SC',serif;letter-spacing:.01em;color:#B9A077}
+.fv-e{font:italic 400 clamp(12.5px,1.02vw,16.5px)/1.2 'EB Garamond','Noto Serif SC',serif;color:#8C744B;padding-top:.36em;opacity:0;transform:translateY(-5px);visibility:hidden}
+.fv-e.vu{opacity:1;transform:none;visibility:visible}
+.fv-r.lu .fv-n{color:#8C744B}
+.fv-r.on .fv-n,.fv-e.ici,.fv-r p:hover{color:#26221E}
+/* sur les images claires : la partie en cours, seule */
+.fv-ec .fv-r{opacity:0;visibility:hidden;transition:opacity .5s}
+.fv-ec .fv-r.on{opacity:1;visibility:visible}
+.fv-ec .fv-r:not(.on) p{visibility:hidden;pointer-events:none}
