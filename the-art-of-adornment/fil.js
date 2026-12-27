@@ -1,7 +1,8 @@
 /* The Art of Adornment · LE FIL DE VERRE, à gauche (27 décembre 2026). Essai, sans effet sans ?fv=.
    Demandé par Laura-Rachel : « sur le côté, ultra fin, ultra élégant, à gauche, comme une ligne de verre délicate avec les noms des rubriques,
    et au fur et à mesure qu'on avance on voit les différentes parties », puis « les noms à la verticale, la ligne mille fois plus élégante ».
-   ?fv=1 un trait de lumière   ?fv=2 un trait de verre */
+   puis « pas kitsch, plus élégant, plus discret » : ni or ni lueur.
+   ?fv=1 les cinq noms, à peine teintés   ?fv=2 le nom de la rubrique en cours, seul */
 (function () {
   'use strict';
   var B = window.TAOA, FV = (location.search.match(/[?&]fv=([12])/) || [])[1]; if (!B || !B.host || !FV) return;

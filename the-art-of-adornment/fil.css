@@ -4,35 +4,27 @@
   html.fv .fv-b{display:block;position:fixed;left:0;top:0;width:400px;height:100vh;z-index:30;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s}
   html.fv-vu .fv-b{opacity:1;visibility:visible;transition:opacity .6s}
 }
-/* b : le trait, qui naît et s'éteint sans bout ; i : la lumière, là où l'on est (son centre est à zéro) */
+/* b : un cheveu de verre, une arête d'ombre et une arête de clarté, qui naît et s'éteint sans bout ; i : le passage où l'on est, un peu plus dense (son centre est à zéro). Ni or, ni lueur. */
 .fv-l{position:absolute;left:var(--fv-x);width:0}
-.fv-l b,.fv-l i,.fv-l i::before,.fv-l i::after{position:absolute;display:block;content:""}
-.fv-l b{top:0;bottom:0;-webkit-mask:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+.fv-l b,.fv-l i,.fv-l i::before{position:absolute;display:block;content:""}
+.fv-l b{top:0;bottom:0;left:0;width:2px;background:linear-gradient(90deg,rgba(60,48,34,.2) 50%,rgba(255,255,255,.6) 50%);-webkit-mask:linear-gradient(transparent,#000 16%,#000 84%,transparent);mask:linear-gradient(transparent,#000 16%,#000 84%,transparent)}
 .fv-l i{left:0;top:0;width:0;height:0}
-
-.fv-l i::before{transition:opacity .6s}
-.fv-l.nu i::before{opacity:.22}
-
-/* 1 · la lumière */
-.fv1 .fv-l b{left:-.5px;width:1px;background:rgba(172,134,72,.42)}
-.fv1 .fv-l i::before{left:-22px;width:44px;top:-17vh;height:34vh;background:radial-gradient(closest-side,rgba(255,255,250,.95),rgba(255,246,222,.55) 34%,rgba(255,236,196,0))}
-.fv1 .fv-l i::after{left:-1px;width:2px;top:-15vh;height:30vh;border-radius:50%;background:linear-gradient(rgba(190,140,60,0),#C99B4C 30%,#FFFDF4 47%,#FFFDF4 53%,#C99B4C 70%,rgba(190,140,60,0));filter:drop-shadow(0 0 3px rgba(214,160,72,.7))}
-
-/* 2 · le verre : une fibre claire, son arête, et la lumière qu'elle jette sur le papier */
-.fv2 .fv-l b{left:-1.5px;width:3px;background:linear-gradient(90deg,rgba(255,255,255,.95) 0 34%,rgba(214,226,224,.5) 34% 66%,rgba(112,104,84,.5) 66%);box-shadow:2px 1px 4px rgba(92,66,28,.13)}
-.fv2 .fv-l i::before{left:1.5px;width:30px;top:-16vh;height:32vh;background:linear-gradient(90deg,rgba(255,255,252,.98),rgba(255,248,228,.5) 32%,rgba(255,244,214,0));-webkit-mask:radial-gradient(100% 50% at 0 50%,#000,transparent);mask:radial-gradient(100% 50% at 0 50%,#000,transparent)}
-.fv2 .fv-l i::after{left:-1.5px;width:3px;top:-14vh;height:28vh;background:linear-gradient(rgba(255,255,255,0),#fff 50%,rgba(255,255,255,0));filter:drop-shadow(1px 0 1px rgba(150,112,48,.55))}
+.fv-l i::before{left:0;width:1px;top:-5.5vh;height:11vh;background:linear-gradient(rgba(38,34,30,0),rgba(38,34,30,.62) 35%,rgba(38,34,30,.62) 65%,rgba(38,34,30,0));transition:background-color .5s}
+.fv-l.nu i::before{background:linear-gradient(rgba(255,250,240,0),rgba(255,250,240,.8) 35%,rgba(255,250,240,.8) 65%,rgba(255,250,240,0))}
 
 /* les noms, à la verticale, et la partie que l'on regarde à côté */
 .fv-c{position:absolute;inset:0}
 .fv-r{position:absolute;left:calc(var(--fv-x) + 11px)}
 .fv-r p{position:absolute;top:0;margin:0;writing-mode:vertical-rl;white-space:nowrap;cursor:pointer;pointer-events:auto;transition:color .7s,opacity .7s,transform .9s cubic-bezier(.2,.7,.2,1)}
-.fv-n{left:0;font:400 clamp(14.5px,1.16vw,19px)/1.2 'Libre Caslon Display','Noto Serif SC',serif;letter-spacing:.035em;color:#BFA880}
-.fv-e{left:clamp(19px,1.55vw,25px);font:italic 400 clamp(12.5px,1vw,16px)/1.2 'EB Garamond','Noto Serif SC',serif;letter-spacing:.015em;color:#8A7148;opacity:0;visibility:hidden;transform:translateY(-10px)}
+.fv-n{left:0;font:400 clamp(13.5px,1.05vw,17px)/1.2 'Libre Caslon Display','Noto Serif SC',serif;letter-spacing:.05em;color:#B9AD97}
+.fv-e{left:clamp(19px,1.55vw,25px);font:italic 400 clamp(12px,.93vw,15px)/1.2 'EB Garamond','Noto Serif SC',serif;letter-spacing:.015em;color:#7D7263;opacity:0;visibility:hidden;transform:translateY(-10px)}
 .fv-r.on .fv-n,.fv-n:hover{color:#26221E}
 .fv-e.ici{opacity:1;visibility:visible;transform:none}
-.fv-r.lu .fv-n{color:#9C855B}
 /* sur les images claires : la partie en cours, seule */
 .fv-ec .fv-r{opacity:0;visibility:hidden;transition:opacity .5s}
 .fv-ec .fv-r.on{opacity:1;visibility:visible}
 .fv-ec .fv-r:not(.on) p{visibility:hidden;pointer-events:none}
+
+/* 2 · un seul nom, celui de la rubrique en cours ; les autres reviennent quand la souris vient sur le trait */
+.fv2 .fv-pa .fv-r:not(.on) .fv-n{opacity:0}
+.fv2 .fv-pa:hover .fv-r .fv-n{opacity:1}
