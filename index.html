@@ -9,7 +9,7 @@
   <meta name="description" content="Research, strategy and creation for jewellery and watchmaking Maisons. Laura-Rachel Dubos di Fiorini, Creative & Strategic Director, Art & Jewellery Historian. Selected works for De Beers, Cartier, and Chopard." />
   <!-- polices et bibliothèques servies par le site lui-même : la page ne dépend plus de serveurs tiers pour s'afficher -->
   <link rel="preload" href="/lib/fonts/eb-garamond-r-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link id="app-pre" rel="preload" as="script" href="/app/ad931615.js">
+  <link id="app-pre" rel="preload" as="script" href="/app/d3cf5fff.js">
   <style>
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -2717,7 +2717,7 @@ function Profile({ onNav }) {
       </Notice>
       <div ref={jour}>
         <Notice id="clients" ti={t("Clients")}>{KEY_LOGOS.map(([sec, list]) => <Rang la={t(sec)} key={sec} className="lo">{list.map(([n, f, h]) => <img key={n} src={f} alt={n} style={{ height: Math.round(h * 1.75) + "px" }} />)}</Rang>)}</Notice>
-        <Rv className="nt-qui"><a href="/about" onClick={e => { e.preventDefault(); onNav("About"); window.scrollTo(0, 0); }}><span>{t("About")}</span><b>Laura-Rachel <em>Dubos di Fiorini</em></b></a></Rv>
+        <div className="nt-qui"><a href="/about" onClick={e => { e.preventDefault(); onNav("About"); window.scrollTo(0, 0); }}><span>{t("About")}</span><b>Laura-Rachel <em>Dubos di Fiorini</em></b></a></div>
       </div>
     </div>
   );
