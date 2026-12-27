@@ -530,12 +530,14 @@
   /* 8 : le corps du grand titre (il tient dans la largeur, sans dépasser une part de la hauteur) et sa pose : le haut des lettres au ras de la marge, leurs pieds derrière le verre */
   function geant() {
     var t = (TIT[LG] || '').toUpperCase(), cs = getComputedStyle(BB), av = BB.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight),
-      k = t + '|' + innerWidth + '|' + innerHeight + '|' + (document.fonts ? document.fonts.status : '');
+      k = t + '|' + innerWidth + '|' + innerHeight + '|' + (document.fonts ? document.fonts.status : '') + '|' + (SOC && SOC.mots ? SOC.mots() : '');
     if (k === gk || !(av > 0)) return; gk = k;
     var cj = /[\u2e80-\u9fff\uf900-\ufaff]/.test(t); BG.classList.toggle('cj', cj); GV.classList.toggle('cj', cj); BG.style.clipPath = BG.style.webkitClipPath = 'none';
     BG.style.fontSize = '100px'; BG.style.marginTop = BG.style.marginBottom = '0px';
     /* au téléphone, le titre s'arrête un peu avant les bords de la vitre */
-    var tel = innerWidth <= 760, w = BG.firstChild.getBoundingClientRect().width || 1, bas2 = !tel && innerHeight <= 800, F = Math.max(tel ? 24 : 30, Math.min(100 * (av - (tel ? 12 : 0)) / w, innerHeight * (tel ? .052 : SOC ? .056 : .062), tel ? 40 : 84));   // 24 décembre : « la glace du bas et le fil des âges prennent trop de place » : le titre deux fois plus petit
+    var tel = innerWidth <= 760, w = BG.firstChild.getBoundingClientRect().width || 1, bas2 = !tel && innerHeight <= 800,
+      ga = SOC && SOC.gauche ? SOC.gauche(tel, bas2, w) : null,      // 27 décembre, 13 h 52, Laura-Rachel : « le fil des âges à gauche, un peu plus petit » : vitre.js dit où il commence, son corps, et la hauteur que ses voisins demandent au-dessus du verre
+      F = ga ? ga.corps : Math.max(tel ? 24 : 30, Math.min(100 * (av - (tel ? 12 : 0)) / w, innerHeight * (tel ? .052 : SOC ? .056 : .062), tel ? 40 : 84));   // 24 décembre : « la glace du bas et le fil des âges prennent trop de place » : le titre deux fois plus petit
     BG.style.fontSize = F.toFixed(1) + 'px';
     var c = geant.c || (geant.c = document.createElement('canvas').getContext('2d')); c.font = '400 ' + F.toFixed(1) + 'px ' + (cj ? CJK : CAS);
     var mt = c.measureText(t), cap = c.measureText('E').actualBoundingBoxAscent || F * .68, haut = Math.max(cap, mt.actualBoundingBoxAscent || 0),
@@ -543,7 +545,9 @@
     var dip = Math.round(cap * VQ), pied = dip;
     /* les caractères chinois descendent sous la ligne de base : c'est la même part de leur hauteur vraie qui passe derrière le verre, comme pour les capitales */
     if (cj) { var A = mt.actualBoundingBoxAscent || F * .84, D = mt.actualBoundingBoxDescent || F * .08; haut = A; dip = Math.round(VQ * (A + D) - D); pied = Math.round(VQ * (A + D)); }
-    BG.style.marginTop = (-((yb - haut) - rg.top)).toFixed(1) + 'px'; BG.style.marginBottom = (-((rg.bottom - yb) + dip)).toFixed(1) + 'px';
+    var x0 = ga ? ga.x + (mt.actualBoundingBoxLeft || 0) : 0; [BG, GV].forEach(function (e) { e.style.textAlign = ga ? 'left' : ''; e.style.paddingLeft = ga ? x0.toFixed(2) + 'px' : ''; e.style.boxSizing = 'border-box'; });
+    GV.style.transformOrigin = ga ? (x0 + BG.firstChild.getBoundingClientRect().width / 2).toFixed(1) + 'px 72%' : '';
+    BG.style.marginTop = ((ga ? Math.max(0, ga.haut - (haut - dip)) : 0) - ((yb - haut) - rg.top)).toFixed(1) + 'px'; BG.style.marginBottom = (-((rg.bottom - yb) + dip)).toFixed(1) + 'px';
     /* dans la plaque, les onglets commencent sous les pieds des lettres */
     /* le petit socle : à l'ordinateur, les époques se rangent à la hauteur des pieds des lettres, cinq de chaque côté du titre ; dessous, un seul rang d'œuvres.
        Au téléphone, un seul rang : l'époque entre ses deux flèches et le bouton de la vue immersive */
