@@ -59,7 +59,7 @@
       c.style.visibility = z > y ? '' : 'hidden'; c.style.clipPath = 'inset(' + y.toFixed(1) + 'px 0 ' + (h - nh - z).toFixed(1) + 'px 0)'; });
     if (RP === '2') { var x = 0; for (var k = 1; k < 5; k++) { var g = cl((h * .85 - T[k]) / (h * .6)); x += g * g * (3 - 2 * g); }
       [].forEach.call(b, function (c, k) { var u = k - x, w = Math.abs(u); c.style.transform = 'rotate(' + (u * 17).toFixed(2) + 'deg)'; c.style.opacity = Math.max(0, w < 1 ? 1 - .45 * w : .55 * (1 - (w - 1) / 1.6)).toFixed(3); c.style.visibility = w > 2.5 ? 'hidden' : ''; }); }
-    if (RP === '3') { var sp = b[i].firstChild, Y = b[i].offsetTop + sp.offsetTop - 22, Z = sp.offsetHeight + 44; if (!lu) lu = [Y, Z]; else { lu[0] += (Y - lu[0]) * a; lu[1] += (Z - lu[1]) * a; }
+    if (RP === '3') { var sp = b[i].firstChild, Y = b[i].offsetTop + sp.offsetTop - 16, Z = sp.offsetHeight + 32; if (!lu) lu = [Y, Z]; else { lu[0] += (Y - lu[0]) * a; lu[1] += (Z - lu[1]) * a; }
       var ve = q('.ve', box), o = box.firstChild.offsetHeight; ve.style.transform = 'translateY(' + lu[0].toFixed(1) + 'px)'; ve.style.height = lu[1].toFixed(1) + 'px';
       q('.lo', box).style.clipPath = 'inset(' + lu[0].toFixed(1) + 'px 0 ' + (o - lu[0] - lu[1]).toFixed(1) + 'px 0)'; q('.nm', box).style.clipPath = 'path(evenodd,"M0 0H200V' + o + 'H0zM0 ' + lu[0].toFixed(1) + 'H200V' + (lu[0] + lu[1]).toFixed(1) + 'H0z")'; }
     /* la frise et la grande peinture, à fond perdu, passent devant le repère : jamais de lettres sur une image */
