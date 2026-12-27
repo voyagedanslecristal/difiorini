@@ -18,8 +18,11 @@ html.mtl-act nav.tb .hd-b:focus,html.mtl-act nav.tb .hd-b:focus-visible{outline:
 /* les sept noms */
 .mtl .mtl-r{flex:1 1 auto;display:flex;flex-direction:column;align-items:flex-start;margin:0 var(--mg);padding:min(4.4vh,40px) 0 min(2vh,18px)}
 .mtl .mtl-n{display:flex;align-items:center;width:100%;min-height:44px;height:calc(var(--n)*1.7);font:400 var(--n)/1 var(--cd);letter-spacing:-.012em;white-space:nowrap}
-.mtl .mtl-n1{margin-top:min(4vh,34px)}
+/* les deux ouvrages de référence, sous un filet noir et en italique (choisi le 26 décembre 2026) */
+.mtl .mtl-n1{margin-top:min(3.4vh,28px);padding-top:min(3.4vh,28px);height:calc(var(--n)*1.7 + min(3.4vh,28px));border-top:1px solid var(--ink)}
+.mtl .mtl-n1,.mtl .mtl-n1+.mtl-n{font-family:var(--g);font-style:italic;letter-spacing:-.015em}
 .mtl[lang^=zh] .mtl-n{letter-spacing:.02em;font-size:calc(var(--n)*.86)}
+.mtl[lang^=zh] .mtl-n1,.mtl[lang^=zh] .mtl-n1+.mtl-n{letter-spacing:.02em;font-style:normal}
 
 /* le pied : la revue et les langues */
 .mtl .mtl-b{flex:none;display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 var(--mg);padding-bottom:min(2vh,16px);white-space:nowrap}
