@@ -1,14 +1,14 @@
-/* Accueil de la Bibliothèque : essais d'une aquarelle renforcée (27 décembre 2026). Rien n'est actif sans ?aq= dans l'adresse.
-   1 : la tache d'aujourd'hui, avec plus de pigment ; 2 : un lavis qui a séché, au bord cerné ; 3 : deux pigments mouillés qui se rejoignent.
-   Les bijoux, le titre et le papier ne changent pas. Les taches sont des images peintes d'avance (img/aq/) : le cœur d'abord, puis le bord ;
-   seuls l'opacité et l'échelle bougent, ni masque animé ni flou. À charger avant telephone.js. */
+/* Accueil de la Bibliothèque : l'aquarelle « plus de pigment », choisie par Laura-Rachel le 27 décembre 2026 (?aq=0 : l'ancienne).
+   La même tache qu'avant, plus dense et plus large. Les bijoux, le titre et le papier ne changent pas. Les taches sont des images
+   peintes d'avance (img/aq/) : le cœur d'abord, puis le bord ; seuls l'opacité et l'échelle bougent, ni masque animé ni flou.
+   À charger avant telephone.js. */
 (function(){
- var v=new URLSearchParams(location.search).get('aq');if(!/^[123]$/.test(v||''))return;
+ if(new URLSearchParams(location.search).get('aq')==='0')return;
  var H=document.documentElement,tl=H.classList.contains('tl');
- /* dans l'ordre des sept bijoux de l'accueil : nom, puis taille de la tache par rapport à celle d'aujourd'hui */
- var N=[['oudjat',1.1],['bulla',1.12],['serpent',1.15],['palmettes',1.15],['nasal',1.15],['cosme',1.04],['triton',1.6]];
- var F=function(i,s){return 'img/aq/'+v+'_'+N[i][0]+s+'.webp'};
- H.setAttribute('data-aq',v);
+ /* dans l'ordre des sept bijoux de l'accueil : pigment, puis taille de la tache par rapport à celle d'aujourd'hui */
+ var N=[['or',1.1],['or',1.12],['or',1.15],['or',1.15],['or',1.15],['ard',1.04],['or',1.6]];
+ var F=function(i,s){return 'img/aq/'+N[i][0]+s+'.webp'};
+ H.setAttribute('data-aq','1');
  var st=document.createElement('style');
  st.textContent='html[data-aq]:not(.tl) .hero .s7a{width:calc(var(--t)*var(--k));height:calc(var(--t)*var(--k));left:calc(var(--x) - var(--t)*(var(--k) - 1)/2);top:calc(var(--y) - var(--t)*(var(--k) - 1)/2);opacity:1;scale:none;-webkit-mask-image:none;mask-image:none;transition:none}'
   +'html[data-aq]:not(.tl) .hero .s7a img{filter:none;opacity:0;scale:.9;transition:opacity 1.7s ease,scale 2.6s cubic-bezier(.16,.8,.2,1)}'
