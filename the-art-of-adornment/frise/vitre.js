@@ -38,7 +38,7 @@
     '.vt-e sup{font-size:.6em;line-height:0;position:relative;top:-.5em;vertical-align:baseline;margin:0 .06em 0 .02em}' +
     '.vt-d{position:absolute;left:0;top:0;margin:0;white-space:nowrap;pointer-events:none;font:italic 400 14.5px/1 ' + GAR + ';color:#86591A}.vt-d small{font-size:1em}' +
     /* 1 : les dates s'en vont avant les œuvres, et ne reviennent qu'une fois les œuvres parties : jamais l'un sur l'autre */
-    '.vt-e.fd .vt-d{transition:opacity .3s ease .17s}.vt-e.fd.oe .vt-d{transition:opacity .13s ease}' +
+    '.vt-e.fd .vt-d{transition:opacity .3s ease .17s}.vt-e.fd.vt-oe .vt-d{transition:opacity .13s ease}' +
     '.vt-s{display:inline-block;width:0;height:0;vertical-align:baseline}' +
     /* les œuvres d'une époque, à la place des dates */
     '.vt-g{position:absolute;left:0;top:0;opacity:0;visibility:hidden;transition:opacity .16s ease,visibility 0s .16s}.vt-g.on{opacity:1;visibility:visible;transition:opacity .34s ease .15s}' +
@@ -192,7 +192,7 @@
         k = sx < 0 || dr && dr.on ? -1 : gs >= 0 && sy > yN + 7 && bijou(sx) >= 0 ? gs : epoDe(sx); if (fo >= 0 && k < 0) k = fo;
         if (k !== he) { he = k; tq = t0; } if (he !== pk && t0 - tq > (he < 0 ? 320 : 110)) pk = he;
         if (sx >= 0 && !(dr && dr.on) && gs >= 0 && sy > yN + 7) o = bijou(sx);
-        k = dr && dr.on ? (BIJ ? c : -1) : pk >= 0 ? pk : BIJ ? c : -1; if (k !== gs) { gs = k; E.classList.toggle('oe', k >= 0); GR.forEach(function (e, i) { e.classList.toggle('on', i === gs); }); ok = -2; }
+        k = dr && dr.on ? (BIJ ? c : -1) : pk >= 0 ? pk : BIJ ? c : -1; if (k !== gs) { gs = k; E.classList.toggle('vt-oe', k >= 0); GR.forEach(function (e, i) { e.classList.toggle('on', i === gs); }); ok = -2; }
       }
       if (dr && dr.on) o = Math.round(dr.f);
       if (o !== ov) { if (OB[ov]) OB[ov].classList.remove('vu'); ov = o; if (OB[ov]) OB[ov].classList.add('vu'); }
