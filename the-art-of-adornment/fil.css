@@ -4,18 +4,20 @@
   html.fv .fv-b{display:block;position:fixed;left:0;top:0;width:400px;height:100vh;z-index:30;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s}
   html.fv-vu .fv-b{opacity:1;visibility:visible;transition:opacity .6s}
 }
-.fv-a,.fv-u{position:absolute;left:0;top:0;width:400px;height:100vh}
+.fv-a{position:absolute;left:0;top:0;width:400px;height:100vh}
 .fv-a{display:flex;flex-direction:column;align-items:flex-start;box-sizing:border-box;padding:calc(48px + 2vh) 0 3vh}
 .fv-a>*{margin-left:var(--fv-x)!important}
 .fv-s{position:relative;flex:1 1 0;min-height:10px;width:2px;background:linear-gradient(90deg,rgba(60,48,34,.2) 50%,rgba(255,255,255,.65) 50%)}
 .fv-s i{position:absolute;left:0;top:0;bottom:0;width:1px;background:rgba(38,34,30,.5);transform:scaleY(0);transform-origin:0 0}
 .fv-s:first-child{-webkit-mask:linear-gradient(transparent,#000);mask:linear-gradient(transparent,#000)}
 .fv-s:last-child{-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent)}
-.fv-u::before{content:"";position:absolute;left:var(--fv-x);top:calc(48px + 2vh);bottom:3vh;width:1px;background:rgba(255,250,240,.5);box-shadow:1px 0 0 rgba(40,28,14,.16)}
 
 /* les mots, centrés sur l'axe */
-.fv-a p{margin:0;writing-mode:vertical-rl;white-space:nowrap;cursor:pointer;pointer-events:auto;flex:none}
-.fv-n{position:relative;transform:translateX(-46%);padding:clamp(9px,1.3vh,15px) 4px!important;font:400 clamp(15px,1.24vw,19px)/1 'Libre Caslon Display','Noto Serif SC',serif;letter-spacing:.045em;color:#B3A68E;transition:color .7s}
+.fv-a p{margin:0;writing-mode:vertical-rl;white-space:nowrap;cursor:pointer;pointer-events:auto;flex:none;position:relative;transition:color .6s}
+.fv-a p::after{content:"";position:absolute;left:46%;top:0;bottom:0;width:2px;background:linear-gradient(90deg,rgba(60,48,34,.2) 50%,rgba(255,255,255,.65) 50%);opacity:0;transition:opacity .6s}
+.fv-b .fv-a p.nu{color:transparent;pointer-events:none}
+.fv-a p.nu::after{opacity:1}
+.fv-n{position:relative;transform:translateX(-46%);padding:clamp(9px,1.3vh,15px) 4px!important;font:400 clamp(15px,1.24vw,19px)/1 'Libre Caslon Display','Noto Serif SC',serif;letter-spacing:.045em;color:#B3A68E}
 .fv-n.lu{color:#8C8070}
 .fv-n.on,.fv-a p:hover{color:#26221E}
 .fv-o{display:grid;grid-template-rows:0fr;flex:none;opacity:0;transform:translateX(-46%);transition:grid-template-rows .9s cubic-bezier(.3,.7,.15,1),opacity .5s}

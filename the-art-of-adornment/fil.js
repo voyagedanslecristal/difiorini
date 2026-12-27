@@ -19,7 +19,7 @@
     ['clients', '.vit', { fr: 'Cabinet de curiosités', en: 'Cabinet of Curiosities', it: 'Gabinetto delle curiosità', zh: '珍奇柜' }]];
   function q(s, r) { return (r || document).querySelector(s); }
   function nom(r) { var a = q('.hd-2 a[data-sec="' + r + '"]'); return a ? a.textContent.trim() : ''; }
-  var P = [], box, ax, nu, sig = '', der = '';
+  var P = [], box, ax, M = [], sig = '', der = '';
 
   /* le but est relu à chaque image : les blocs traversés prennent leur hauteur en route, ou juste après l'arrivée ; le moindre geste rend la main */
   function aller(e) {
@@ -39,7 +39,7 @@
     if (s === sig && box && box.isConnected && L.every(function (p, i) { return p.el === P[i].el && p.e.every(function (e, j) { return e.el === P[i].e[j].el; }); })) return;
     P = L; sig = s; der = '';
     if (box) box.remove(); box = document.createElement('div'); box.className = 'fv-b'; box.setAttribute('aria-hidden', 'true');
-    ax = document.createElement('div'); ax.className = 'fv-a'; nu = document.createElement('div'); nu.className = 'fv-u'; box.appendChild(nu); box.appendChild(ax);
+    ax = document.createElement('div'); ax.className = 'fv-a'; M = []; box.appendChild(ax);
     trait(null);
     P.forEach(function (p) {
       p.m = mot('fv-n', p.n, p.el); ax.appendChild(p.m);
@@ -51,7 +51,7 @@
     var ct = q('.pv-ct', host), g = ct.getBoundingClientRect(), mg = g.left + parseFloat(getComputedStyle(ct).paddingLeft) * g.width / ct.offsetWidth; H.style.setProperty('--fv-x', Math.max(22, Math.round(mg - 46)) + 'px');
   }
   function trait(p) { var d = document.createElement('div'); d.className = 'fv-s'; d.innerHTML = '<i></i>'; ax.appendChild(d); if (p) p.t = d.firstChild; }
-  function mot(c, t, e) { var x = document.createElement('p'); x.className = c; x.textContent = t; x.addEventListener('click', function () { aller(e); }); return x; }
+  function mot(c, t, e) { var x = document.createElement('p'); x.className = c; x.textContent = t; x.addEventListener('click', function () { aller(e); }); M.push(x); return x; }
 
   function pas() {
     requestAnimationFrame(pas); if (!box || !P.length || !large.matches) return;
@@ -61,10 +61,12 @@
     if (der !== i + '|' + j) { der = i + '|' + j; P.forEach(function (p, n) { p.m.classList.toggle('on', n === i); p.m.classList.toggle('lu', n < i); p.e.forEach(function (e, z) { e.o.classList.toggle('on', n === i && z === j); }); }); }
     /* entre deux noms, le trait se dessine à mesure que l'on descend */
     P.forEach(function (p, n) { var b = n < 4 ? T[n + 1] : fin - h, u = Math.max(0, Math.min(1, -T[n] / Math.max(1, b - T[n]))); p.t.style.transform = 'scaleY(' + u.toFixed(4) + ')'; });
-    /* sur les peintures, un simple trait clair, sans mots ; tout commence avec la feuille de la première rubrique */
-    var t0 = (q(':scope > .gp-fe', P[0].el) || P[0].el).getBoundingClientRect().top, d = ''; box.style.clipPath = t0 > 0 ? 'inset(' + t0.toFixed(1) + 'px 0 0 0)' : 'none';
-    ['.tf iframe', '.vtb'].forEach(function (x) { var e = q(x, host), r = e && e.getBoundingClientRect(); if (!r || !r.height) return; var t = Math.max(0, r.top), z = Math.min(h, r.bottom); if (z > t) d += 'M0 ' + t.toFixed(1) + 'H400V' + z.toFixed(1) + 'H0z'; });
-    ax.style.clipPath = d ? 'path(evenodd,"M0 0H400V' + h + 'H0z' + d + '")' : 'none'; nu.style.clipPath = 'path("' + (d || 'M0 0z') + '")';
+    /* tout commence avec la feuille de la première rubrique ; sur les peintures, chaque mot se dissout dans le trait, puis revient */
+    var t0 = haut(P[0].el), a = q('.tf iframe', host), b = q('.pv-ct .vtb', host), Z = []; box.style.clipPath = t0 > 0 ? 'inset(' + t0.toFixed(1) + 'px 0 0 0)' : 'none';
+    if (a) { a = a.getBoundingClientRect(); if (a.height) Z.push([a.top, Math.min(a.bottom, haut(P[1].el))]); }
+    if (b) { b = b.getBoundingClientRect(); if (b.height) Z.push([b.top, b.bottom]); }
+    M.forEach(function (x) { var r = x.getBoundingClientRect(); x.classList.toggle('nu', Z.some(function (z) { return r.bottom > z[0] - 6 && r.top < z[1] + 6; })); });
   }
+  function haut(e) { return (q(':scope > .gp-fe', e) || e).getBoundingClientRect().top; }
   setInterval(lire, 700); lire(); pas();
 })();
