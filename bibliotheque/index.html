@@ -780,7 +780,7 @@ body[data-xe=satin] .col .ap b{display:block;font:italic 400 min(calc(var(--wm)*
 body[data-qbn=oui][data-xe=satin] .col[aria-pressed] .bk{background:linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,0) 48%),rgba(10,13,24,.76)!important;box-shadow:inset 0 0 0 1px rgba(238,232,216,.12),1px 1px 0 rgba(0,0,0,.25)!important;color:#EEE8D8} body[data-qbn=oui][data-xe=satin] .col[aria-pressed] .bk .lab{color:#B9A47A!important} body[data-qbn=oui][data-xe=satin] .col[aria-pressed] .bk h2,body[data-qbn=oui][data-xe=satin] .col[aria-pressed] .bk .rs b{color:#F3EEE2!important} body[data-qbn=oui][data-xe=satin] .col[aria-pressed] .bk .d{color:rgba(238,232,216,.8)!important} body[data-qbn=oui][data-xe=satin] .col[aria-pressed] .bk .rs em{color:rgba(238,232,216,.62)!important} body[data-qbn=oui][data-xe=satin] .col[aria-pressed] .bk .rs li{border-top-color:rgba(238,232,216,.16)!important} body[data-qbn=oui][data-xe=satin] .col[aria-pressed] .bk .rs li:hover em{color:#F3EEE2!important} body[data-qbn=oui][data-xe=satin] .col[aria-pressed] .bk .rs li::after{color:#B9A47A} body[data-qbn=oui][data-xe=satin] .col[aria-pressed] .bk .go{color:#F3EEE2!important;border-bottom-color:rgba(238,232,216,.6)!important} body[data-qbn=oui][data-xe=satin] .col[aria-pressed] .bk .go::before{background:#EEE8D8} body[data-qbn=oui][data-xe=satin] .pn[aria-pressed=true] .bk .go:hover{color:#0A0D18!important}
 body[data-qbm=oui][data-xe=satin] .col[aria-pressed=true] .bk{animation:kfBm 1s cubic-bezier(.2,.7,.2,1) 1.15s backwards}
 body[data-qca=oui] .col .ca{display:flex;align-items:center;position:absolute;right:0;top:0;height:var(--bh,24px);padding:0 14px;background:#F4F1EA;color:#14110e;font:500 8px/1 var(--of);letter-spacing:.22em;text-transform:uppercase;white-space:nowrap;opacity:0;transition:opacity .3s ease;pointer-events:none} body[data-qca=oui] .col[aria-pressed=true] .ca{opacity:1;transition:opacity .7s ease .9s} body[data-qca=oui] .col .mc.ct{display:none}
-body[data-qts=oui].ouv .col[aria-pressed=false]:hover .pe{opacity:.14;transition-duration:.35s} body[data-qts=oui].ouv .col[aria-pressed=false]:hover .vtt{color:var(--fg)!important;transition-duration:.35s}
+body[data-qts=oui].ouv:not(.fixe) .col[aria-pressed=false]:hover .pe{opacity:.14;transition-duration:.35s} body[data-qts=oui].ouv:not(.fixe) .col[aria-pressed=false]:hover .vtt{color:var(--fg)!important;transition-duration:.35s}
 }
 body[data-xe=satin] .pn{--fil:rgba(44,38,34,.34)!important}
 @keyframes kfEn{from{opacity:0}to{opacity:1}} @keyframes kfGt{from{translate:0 .12em}to{translate:0 0}} @keyframes kfAp{from{opacity:0;translate:0 .22em}to{opacity:1;translate:0 0}} @keyframes kfIs{from{scale:1.075}to{scale:1}} @keyframes kfBm{from{translate:0 101%}to{translate:0 0}}
@@ -802,7 +802,7 @@ body[data-qam=oui] .pn .pe{background:var(--amb,#0A0D18);transition:opacity .7s 
 body.pau #gr::before{animation-play-state:paused}
 /* tranche annoncée, tranche de la ronde, tranche désignée par le sommaire ou par une nouveauté (classe lu) : le voile se lève et l'image retrouve ses couleurs, comme la tranche survolée */
 .pn.nx[aria-pressed=false] .pe,.pn.xn[aria-pressed=false] .pe,.pn.lu[aria-pressed=false] .pe{opacity:.12!important;transition-duration:.45s} body.ouv .col.nx[aria-pressed=false] .vtt,body.ouv .col.lu[aria-pressed=false] .vtt{color:var(--fg)!important}
-.stage.home .col.nx .im,.stage.home .col.xn .im,.stage.home .col.lu .im,body[data-qtc=oui] .col.nx[aria-pressed=false] .im,body[data-qtc=oui] .col.lu[aria-pressed=false] .im,body[data-qtc=oui] .col[aria-pressed=false]:hover .im{filter:none;opacity:.92}
+.stage.home .col.nx .im,.stage.home .col.xn .im,.stage.home .col.lu .im,body[data-qtc=oui] .col.nx[aria-pressed=false] .im,body[data-qtc=oui] .col.lu[aria-pressed=false] .im,body[data-qtc=oui]:not(.fixe) .col[aria-pressed=false]:hover .im{filter:none;opacity:.92}
 /* ——— nouveautés à l'essai ——— */
 /* la console : l'onglet de pause se déplie */
 #cs,#ch,#pa,#sl{display:flex;align-items:stretch;flex:none;overflow:hidden;white-space:nowrap;box-shadow:0 -1px 2px rgba(10,13,24,.14)}
@@ -1228,7 +1228,7 @@ body.lzo #cur{opacity:0!important}
 @media (min-width:761px){
 body[data-xco=oui]:not(.seu) .stage.home .col[aria-pressed=false] .im{filter:none;opacity:.92}
 body[data-xco=oui][data-xe=satin]:not(.seu) .stage.home .col[aria-pressed=false] .pe{opacity:.34;background:var(--am1,#0A0D18)}
-body[data-xco=oui][data-xe=satin]:not(.seu) .stage.home .col[aria-pressed=false]:hover .pe{opacity:.08;transition-duration:.35s}
+body[data-xco=oui][data-xe=satin]:not(.seu):not(.fixe) .stage.home .col[aria-pressed=false]:hover .pe{opacity:.08;transition-duration:.35s}
 body[data-xco=oui]:not(.seu) .stage.home .col[aria-pressed=false] .vtt{z-index:71;color:#EFE9DA!important}
 body[data-xen=nui] .hero{--ha:#1C2541}
 body[data-xen=neg] .hero .hl:not(.hk):not(.hg),body[data-xen=neg] .hero .wm{color:#fff;mix-blend-mode:difference}
@@ -2831,6 +2831,8 @@ void main(){
  addEventListener('resize',()=>{if(cur>=0)place(cur)});
  setTimeout(sync,1200);
 })();
+ /* souris immobile : les volets qui glissent dessous ne s'allument pas, le survol ne compte qu'après un vrai mouvement */
+ {let fx=null,fy=null;addEventListener('pointermove',e=>{if(e.screenX===fx&&e.screenY===fy)return;fx=e.screenX;fy=e.screenY;B.classList.remove('fixe')},{passive:true})}
  addEventListener('pointermove',wake,{passive:true});addEventListener('pointerdown',wake,{passive:true});addEventListener('keydown',wake);addEventListener('wheel',wake,{passive:true});
  let wl=0,wa=0,wt=0;
  stage.addEventListener('wheel',e=>{if(MM||opt('qwh'))return;const t=performance.now(),d=Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX;if(t-wt>260)wa=0;wt=t;if(t-wl<1000){wa=0;return}wa+=d;if(Math.abs(wa)>46){const j=act+(wa>0?1:-1),en=wa>0;wa=0;if(SE){if(en){wl=t;seEnter()}}else if(j>=0&&j<N){wl=t;go(j)}}},{passive:true});
@@ -2852,7 +2854,8 @@ void main(){
    else{prog=el/8000;if(el>6850&&nxt!==act)lit=nxt}}
   else if(vi&&now-t0>D&&SE){nx=now}else if(vi&&now-t0>D){const j=(act+1)%N;nx=now;go(act+1);place(1.9);if(j===0){B.classList.add('fini');setPau(true,true);pzSay(2600);if(opt('qfv')&&bar){bar.classList.add('open');setTimeout(()=>{if(!bar.dataset.m==='ch'&&!bar.dataset.m==='pa')bar.classList.remove('open')},12000)}}}
   else if(vi&&idle>700){prog=(now-t0)/D;if(now-t0>D-1150)lit=(act+1)%N;if(act===0){const k=Math.floor((now-t0-900)/((D-1500)/7));if(k>=0&&k<7)lit=k+1}}
-  if(lit!==litP){if(litP>=0)P[litP].classList.remove('nx');if(lit>=0)P[lit].classList.add('nx');litP=lit;litHook(lit)}
+  /* la visite n'allume plus d'avance le volet suivant : à chaque passage, c'était un éclair */
+  if(lit!==litP){litP=lit;litHook(lit)}
   prog=Math.max(0,Math.min(1,prog));
   if(fp){fp.style.transition=prog>lastP&&lastP>0?'transform .26s linear':'none';fp.style.transform='scaleX('+prog.toFixed(3)+')';lastP=prog}
   const sl2=!!curEl&&now-tmM>(pres?2500:3000)&&(pres||(vi&&opt('qcm')));if(sl2!==curH){curH=sl2;curEl.classList.toggle('dort',sl2)}
@@ -2896,7 +2899,7 @@ void main(){
   if(b.dataset.k){const ch=B.dataset[b.dataset.k]!==b.dataset.v;put({[b.dataset.k]:b.dataset.v});if(ch)demo(b.dataset.k,b.dataset.v)}});
  }
  let lastO=null;
- const st=()=>{const o=document.querySelector('.col[aria-pressed=true]');if(ex)ex.classList.toggle('home',!o);B.classList.toggle('ouv',!!o);if(o===lastO)return;lastO=o;if(o&&C[o.dataset.i-1]&&C[o.dataset.i-1].am)stage.style.setProperty('--amb',C[o.dataset.i-1].am);else stage.style.removeProperty('--amb');P.forEach(p=>{p.classList.remove('apon','apk','apg')});tm=performance.now();krClear();if(tour&&!tourNav)tourEnd();tourNav=false;if(o){o.classList.add('deja');xnSet(0);mtClose();ixClose()}if(rpOn&&!rpNav)rpClose(true);rpNav=false;exDock();gmOff();smvShow(0);objHover(-1e4,-1e4);if(LP.kt>0)lampAim();P.forEach((p,i)=>{if(i)lisOf(i).forEach(l=>{l.tabIndex=p===o?0:-1})});pzLab()};
+ const st=()=>{const o=document.querySelector('.col[aria-pressed=true]');if(ex)ex.classList.toggle('home',!o);B.classList.toggle('ouv',!!o);if(o===lastO)return;lastO=o;B.classList.add('fixe');if(o&&C[o.dataset.i-1]&&C[o.dataset.i-1].am)stage.style.setProperty('--amb',C[o.dataset.i-1].am);else stage.style.removeProperty('--amb');P.forEach(p=>{p.classList.remove('apon','apk','apg')});tm=performance.now();krClear();if(tour&&!tourNav)tourEnd();tourNav=false;if(o){o.classList.add('deja');xnSet(0);mtClose();ixClose()}if(rpOn&&!rpNav)rpClose(true);rpNav=false;exDock();gmOff();smvShow(0);objHover(-1e4,-1e4);if(LP.kt>0)lampAim();P.forEach((p,i)=>{if(i)lisOf(i).forEach(l=>{l.tabIndex=p===o?0:-1})});pzLab()};
  new MutationObserver(st).observe(stage,{attributes:true,subtree:true,attributeFilter:['aria-pressed']});st();
  try{if(matchMedia('(prefers-reduced-motion:reduce)').matches)setPau(true,true)}catch(e){}
  if(!MM&&innerWidth>760)setTimeout(()=>{if(SE)seHint=true;else pzSay(7000,true)},3400);
@@ -3007,10 +3010,9 @@ body #gr::before{animation:none!important}
 .stage .col[aria-pressed=true] .gy,body.seu .stage .col .gy{opacity:.46;visibility:visible;transition:opacity 1.6s ease}
 /* l'œuvre annoncée s'éclaire et s'éteint en fondu */
 body[data-xe=satin] .pn[aria-pressed=false] .pe{transition:opacity 1.3s ease-in-out,background-color 1.2s ease}
-body[data-xe=satin] .pn.nx[aria-pressed=false] .pe{transition-duration:1.3s,1.2s}
 /* d'un dossier à l'autre : celui qu'on quitte garde son cartel, et sa couleur, le temps d'être recouvert ;
    avant, le cartel sombre s'effaçait d'abord et la peinture claire restait un instant à nu, comme un éclair */
-body.ouv[data-xe=satin] .pn[aria-pressed=false]:not(.nx) .pe{transition:opacity .5s ease,background-color 1.2s ease}
+body.ouv[data-xe=satin] .pn[aria-pressed=false] .pe{transition:opacity .5s ease,background-color 1.2s ease}
 body[data-qam=oui][data-qbn=oui][data-xe=satin][data-xe] .stage .col[aria-pressed] .bk{background:linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,0) 48%),color-mix(in srgb,var(--am1,#0A0D18) 80%,transparent)!important}
 body[data-xe=satin][data-xe] .stage .col[aria-pressed=false] .bk{transition:opacity .3s ease .4s!important}
 /* le cartel arrive avec son volet : en fondu, pas en animation, pour qu'un passage interrompu ne le fasse pas surgir */
