@@ -1,12 +1,12 @@
 /* The Art of Adornment · LE TRAIT, à gauche de la une (choisi par Laura-Rachel le 28 décembre 2026 : « L'encre dans les lettres »).
    Les cinq rubriques à la verticale, en petites capitales, posées dans un trait d'un demi-point qui s'ouvre pour elles. À mesure que l'on descend,
    l'encre suit le trait puis passe dans les lettres de la rubrique suivante ; son encart (Lexique, Atlas…) paraît dessous dès qu'elle s'ouvre, en italique, et s'écrit à son tour jusqu'à ce qu'on y arrive.
-   Homo adornatus en a trois : ils se succèdent. Essais : ?fw=2 la rubrique en cours grandit, ?fw=3 le trait s'efface au loin.
+   Homo adornatus en a trois : ils se succèdent. Le trait et les noms s'effacent loin de la rubrique en cours.
    Ni or ni lueur. À partir de 1100 px ; le téléphone n'en a pas. ?fv=0 le retire. */
 (function () {
   'use strict';
   var B = window.TAOA, H = document.documentElement; if (!B || !B.host || /[?&]fv=0/.test(location.search)) return;
-  var host = B.host, large = matchMedia('(min-width:1100px)'); H.classList.add('fv'); var FW = (location.search.match(/[?&]fw=([23])/) || [])[1]; if (FW) H.classList.add('fw' + FW);
+  var host = B.host, large = matchMedia('(min-width:1100px)'); H.classList.add('fv');
   window.TAOA_SEUIL = function () { return large.matches ? innerHeight * .45 : B.nav.getBoundingClientRect().height + 110; };
   var R = ['heritage', 'diamonds', 'markets', 'maisons', 'clients'], EN = [
     ['heritage', '.tf', { fr: 'Le Fil des âges', en: 'The Thread of Ages', it: 'Il filo delle età', zh: '时光之线' }],
@@ -51,7 +51,7 @@
   }
   /* la place : dans une fenêtre basse, on serre les blancs et les lettres, en deux crans */
   function tenue() {
-    var c = getComputedStyle(ax), d = innerHeight - parseFloat(c.paddingTop) - parseFloat(c.paddingBottom) - 6 * 18 - (FW === '2' ? 60 : 0);
+    var c = getComputedStyle(ax), d = innerHeight - parseFloat(c.paddingTop) - parseFloat(c.paddingBottom) - 6 * 18;
     function tient() { var N = 0, X = 0; P.forEach(function (p) { N += p.m.offsetHeight; p.e.forEach(function (e) { X = Math.max(X, e.o.firstChild.firstChild.offsetHeight); }); }); return N + X <= d; }
     H.classList.remove('fv-tass', 'fv-mini'); if (!tient()) H.classList.add('fv-tass'); if (!tient()) H.classList.add('fv-mini');
   }
@@ -74,8 +74,8 @@
       var b = n < 4 ? T[n + 1] - A : fin - h, u = Math.max(0, Math.min(1, -T[n] / Math.max(1, b - T[n]))); p.t.style.transform = 'scaleY(' + u.toFixed(4) + ')';
       p.m.style.setProperty('--u', (n ? Math.max(0, Math.min(1, 1 - T[n] / A)) * 130 - 15 : 115).toFixed(1) + '%');
     });
-    /* ?fw=3 : la clarté suit la rubrique en cours, le reste du trait s'efface doucement */
-    if (FW === '3') { var C = P.map(function (p) { var o = p.e.filter(function (e) { return e.o.classList.contains('on'); })[0], c = p.m.getBoundingClientRect(); return (c.top + (o ? o.o.getBoundingClientRect().bottom : c.bottom)) / 2; }), k = i < 4 ? Math.max(0, 1 - T[i + 1] / (h * .22)) : 0; k = k * k * (3 - 2 * k); ax.style.setProperty('--y', (C[i] + (C[Math.min(4, i + 1)] - C[i]) * k).toFixed(1) + 'px'); }
+    /* la clarté suit la rubrique en cours, le reste du trait s'efface doucement */
+    var C = P.map(function (p) { var o = p.e.filter(function (e) { return e.o.classList.contains('on'); })[0], c = p.m.getBoundingClientRect(); return (c.top + (o ? o.o.getBoundingClientRect().bottom : c.bottom)) / 2; }), k = i < 4 ? Math.max(0, 1 - T[i + 1] / (h * .22)) : 0; k = k * k * (3 - 2 * k); ax.style.setProperty('--y', (C[i] + (C[Math.min(4, i + 1)] - C[i]) * k).toFixed(1) + 'px');
     /* tout commence avec la feuille de la première rubrique ; sur les peintures, chaque mot se dissout dans le trait, puis revient */
     var t0 = haut(P[0].el), a = q('.tf iframe', host), b = q('.pv-ct .vtb', host), Z = []; box.style.clipPath = t0 > 0 ? 'inset(' + t0.toFixed(1) + 'px 0 0 0)' : 'none';
     if (a) { a = a.getBoundingClientRect(); if (a.height) Z.push([a.top, Math.min(a.bottom, haut(P[1].el))]); }
