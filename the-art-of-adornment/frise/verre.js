@@ -30,9 +30,9 @@
   }
 
   /* ───────── les deux actions ───────── */
-  /* C : la capsule (centre, demi-taille) ; P : la lentille ; D : pixels par point ; N : la nuit ; L : d'où vient la lumière ; B : où passe le reflet ;
+  /* C : la capsule (centre, demi-taille) ; P : la lentille ; D : pixels par point ; N : la nuit ; L : d'où vient la lumière ;
      V : la brume qui couvre le paysage quand on regarde une œuvre de près (sa couleur, sa force) */
-  var CAP = 'uniform sampler2D S;uniform vec2 R,L;uniform vec4 C,P,V;uniform float D,N,B;' + CADRE +
+  var CAP = 'uniform sampler2D S;uniform vec2 R,L;uniform vec4 C,P,V;uniform float D,N;' + CADRE +
     'vec3 tx(vec2 p){return texture2D(S,clamp(p/R,.001,.999)).rgb;}' +
     /* le paysage au travers : à peine adouci, et ses trois couleurs un rien séparées là où le verre le courbe */
     'vec3 vu(vec2 p,vec2 o,float b,float k){vec3 c=vec3(0.);float w=0.;for(int i=0;i<13;i++){float f=float(i),a=f*2.39996,r=sqrt(f/12.)*b,g=1.-.04*f;vec2 q=p+vec2(cos(a),sin(a))*r;' +
@@ -47,30 +47,29 @@
     ' vec3 c=vu(C.xy+(p-C.xy)/1.015,n*m*m*30.*D,mix(1.6,.5,m)*D,.16);c=mix(c,mix(vec3(1.,.996,.988),vec3(.70,.78,.97),N),mix(.20,.06,m)*mix(1.,.55,N));' +
     /* la nuit, les étoiles pâlissent derrière les mots : elles ne gardent leur éclat qu'au bord du verre */
     ' c=mix(c,c*vec3(.46,.52,.64)+vec3(.03,.045,.09),N*smoothstep(.1,.95,t));' +
-    ' c*=1.-.13*exp(min(d,0.)/(3.*D))*(.35+.65*bas);' +
+    ' c*=1.-mix(vec3(.20,.16,.17),vec3(.13),N)*exp(min(d,0.)/(3.4*D))*(.42+.58*bas);' +
     /* la tranche du verre, au bas : elle verdit un peu, comme celle de la vitre de la frise */
     ' c=mix(c,mix(vec3(.80,.88,.83),vec3(.55,.66,.86),N),.42*smoothstep(-4.4*D,-2.4*D,d)*smoothstep(.35,.95,n.y));' +
     ' float fil=exp(-pow((d+.85*D)/(.55*D),2.));c+=fil*(1.*pow(haut,1.4)+.62*pow(bas,2.2)+.12)*mix(1.,.62,N);' +
-    /* un reflet de fenêtre, en biais, qui glisse quand la main ou le paysage bougent */
-    ' float w=(p.x-C.x)+(p.y-C.y)*.62-B*D,rl=smoothstep(-58.*D,-40.*D,w)*(1.-smoothstep(-14.*D,-8.*D,w))+.5*smoothstep(-2.*D,1.*D,w)*(1.-smoothstep(5.*D,9.*D,w)),vt=1.-.7*smoothstep(-1.,1.,(p.y-C.y)/C.w);' +
-    /* et sur la lentille, le même reflet, plus loin : deux lames, deux reflets */
-    ' float w2=(p.x-P.x)+(p.y-P.y)*.62-(B*.35-P.z*.30)*1.,r2=smoothstep(-34.*D,-20.*D,w2)*(1.-smoothstep(10.*D,17.*D,w2))+.45*smoothstep(22.*D,25.*D,w2)*(1.-smoothstep(29.*D,34.*D,w2)),v2=(p.y-P.y)/P.w;' +
-    ' c+=.10*rl*vt*mix(1.,.45,N);' +
+    /* 28 décembre, 13 h 52, Laura-Rachel : « je ne veux pas le pseudo rayon de lumière » : pas de reflet en biais ; la lumière vient d'en haut, égale d'un bout à l'autre */
+    ' float v1=(p.y-C.y)/C.w,v2=(p.y-P.y)/P.w;c+=mix(.045,.02,N)*(1.-smoothstep(-1.,.35,v1));' +
     /* la lentille : une seconde lame, plus claire, posée sur la première. Elle grossit un peu ce qu'elle couvre ; la nuit, elle blanchit */
     ' vec3 h=cad(p-P.xy,P.zw,P.w);float d2=h.x,i2=min(d2,0.),t2=clamp(-d2/(11.*D),0.,1.),m2=1.-t2;vec2 n2=h.yz;float ha=max(dot(n2,L),0.),ba=max(dot(n2,-L),0.);' +
     ' c*=1.-.15*exp(-max(d2,0.)/(2.6*D))*smoothstep(-1.,1.,d2);' +
     ' if(d2<1.){vec3 q=vu(P.xy+(p-P.xy)/1.05,n2*m2*m2*26.*D,mix(mix(1.,3.2,N),.4,m2)*D,.16);' +
-    ' q=mix(q,mix(vec3(1.,.998,.99),vec3(.97,.965,.955),N),mix(mix(.52,.84,N),mix(.30,.55,N),m2));q+=.05*(1.-smoothstep(-1.,.4,v2));q*=1.-.12*exp(i2/(2.4*D))*(.3+.7*ba);q+=mix(.13,.05,N)*r2*(1.-.85*smoothstep(-1.,.9,v2));' +
+    /* le jour, elle reste claire sur un ciel clair, et ne blanchit que ce qui est sombre derrière le mot */
+    ' float li=smoothstep(.84,.44,dot(q,vec3(.3,.59,.11))),wl=mix(mix(.30,.60,li),.84,N);q=mix(q,mix(vec3(1.,.998,.99),vec3(.97,.965,.955),N),wl*mix(1.,.6,m2));q+=.05*(1.-smoothstep(-1.,.4,v2));' +
+    ' q*=1.-mix(vec3(.19,.15,.16),vec3(.12),N)*exp(i2/(2.6*D))*(.42+.58*ba);' +
     ' float f2=exp(-pow((d2+.8*D)/(.52*D),2.));q+=f2*(pow(ha,1.5)+.6*pow(ba,2.2)+.06);' +
     ' c=mix(c,q,clamp(.5-d2,0.,1.));}float a=clamp(.5-d,0.,1.);gl_FragColor=vec4(clamp(c,0.,1.)*a,a)+ex*(1.-a);}';
 
   function capsule(cv) {
-    var T = toile(cv, CAP, ['S', 'R', 'L', 'C', 'P', 'V', 'D', 'N', 'B']); if (!T) return null;
+    var T = toile(cv, CAP, ['S', 'R', 'L', 'C', 'P', 'V', 'D', 'N']); if (!T) return null;
     var F = document.createElement('canvas'), f = F.getContext('2d'), A = document.createElement('canvas'), a = A.getContext('2d'), Z = document.createElement('canvas'), z = Z.getContext('2d'), der = '', etat = '', pret = false, fait = false, prix = 0, pas = 1, att = 0, vieux = false, dem = false;
     /* le verre, sur l'image qu'il a déjà reçue */
     function peint(e, D, w, h) {
       var gl = T.gl, U = T.U, l = Math.sqrt(e.L[0] * e.L[0] + e.L[1] * e.L[1]); etat = e.k; gl.uniform1i(U.S, 0); gl.uniform2f(U.R, w, h); gl.uniform2f(U.L, e.L[0] / l, e.L[1] / l);
-      gl.uniform4f(U.C, e.C[0] * D, e.C[1] * D, e.C[2] * D, e.C[3] * D); gl.uniform4f(U.P, e.P[0] * D, e.P[1] * D, e.P[2] * D, e.P[3] * D); gl.uniform1f(U.D, D); gl.uniform1f(U.N, e.N); gl.uniform1f(U.B, e.B); gl.uniform4fv(U.V, e.V || [0, 0, 0, 0]); T.tire(); fait = true;
+      gl.uniform4f(U.C, e.C[0] * D, e.C[1] * D, e.C[2] * D, e.C[3] * D); gl.uniform4f(U.P, e.P[0] * D, e.P[1] * D, e.P[2] * D, e.P[3] * D); gl.uniform1f(U.D, D); gl.uniform1f(U.N, e.N); gl.uniform4fv(U.V, e.V || [0, 0, 0, 0]); T.tire(); fait = true;
     }
     return {
       mort: function () { return T.mort; }, la: function () { return fait; },
