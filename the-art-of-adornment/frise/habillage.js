@@ -24,7 +24,7 @@
     /* le bouton du voyage ne nomme plus « la frise » */
     window.ZVOYL = { fr: 'Voyager dans le temps', en: 'Travel through time', it: 'Viaggiare nel tempo', zh: '穿越时间' };
   }
-  var LG = (location.search.match(/[?&]l=([a-z]{2})/) || [])[1] || (de.lang || 'fr').slice(0, 2); if (!TIT[LG]) LG = 'fr';
+  var LG = (location.search.match(/[?&]l=([a-z]{2})/) || [])[1] || (de.lang || 'fr').slice(0, 2); if (!TIT[LG]) LG = 'fr'; window.ZLG = LG;
   de.classList.add('hb', 'hb' + HB); if (DH) de.classList.add('dh', 'vr' + VR); if (NX) de.classList.add('nx');
   var OR = '#9C7C46', ORV = '#7C5E2C', ENC = '#2A241E', GAR = '"EB Garamond",serif', COR = '"Cormorant Garamond",serif', OUT = 'Outfit,sans-serif', CAS = '"Libre Caslon Display","Noto Serif SC",serif';
   var CJK = '"Noto Serif SC","Songti SC","STSong","Source Han Serif SC","SimSun",serif';   // le titre en chinois : un caractère à empattements, comme ailleurs dans la revue
@@ -360,14 +360,14 @@
   document.head.appendChild(css);
 
   var S = null, K = null, EB = [], IB = [], TIP = null, W3 = null, T1 = null, ek = -1, pk = -1, cur = -2, lastW = 0, lastH = 0, sh = -1, tq = 0, ti = 0;
-  var BG = null, GV = null, PB = null, DY = null, FY = null, fq = -1, FL = null, FS = null, FZ = null, FC = null, FI = [], FP = 118, FW = 0, gk = '';
+  var SOC = null, BG = null, GV = null, PB = null, DY = null, FY = null, fq = -1, FL = null, FS = null, FZ = null, FC = null, FI = [], FP = 118, FW = 0, gk = '';
   var BT = null, BB = null, BM = null, BL = null, NB = null, TT = [], PP = [], DHM = '', dk = '', yk = '', enr = 0, tdc = 0, ME = null, NOW = new Date().getFullYear();
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }
   function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   /* les siècles en chiffres romains gardent leur « e » en exposant, même en capitales */
   function ord(t) { return esc(t).replace(/(^|[^A-Za-zÀ-ÿ])([IVX]{2,}|[VX])e(?![A-Za-zÀ-ÿ])/g, '$1$2<sup>e</sup>').replace(/(^|[^A-Za-zÀ-ÿ])Ier(?![A-Za-zÀ-ÿ])/g, '$1I<sup>er</sup>'); }
   function nom(k) { var b = window.__zst().k[k].n.querySelector('b'); return (b ? b.textContent : '').replace(/^(la |le |les |l[’'])\s*/i, ''); }
-  function titre() { var t = TIT[LG]; if (T1) T1.textContent = t; if (W3) W3.textContent = t; TT.forEach(function (e) { e.textContent = t; }); if (HB === '2') grave(t); }
+  function titre() { var t = TIT[LG]; if (T1) T1.textContent = t; if (W3) W3.textContent = t; TT.forEach(function (e) { e.textContent = t; }); if (SOC) SOC.titre(); if (HB === '2') grave(t); }
   /* ——— les essais à l'extérieur (4, 5, 6) ——— */
   function mil(n) { n = String(n); return n.length > 4 ? n.replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f') : n; }     // une année de quatre chiffres s'écrit d'un trait
   function ilya(v) { var n = NOW - v; if (n > 20000) n = Math.round(n / 1000) * 1000; return 'il y a ' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f') + (n > 1 ? ' ans' : ' an'); }   // au-delà de vingt mille ans, à mille ans près
@@ -382,6 +382,10 @@
     TT = [].slice.call(d.querySelectorAll('.dhT')); PP = { 4: BT.querySelector('.dhp'), 5: BL.querySelector('.dhp'), 6: BM.querySelector('.dhp') };
     ME = BM.querySelector('.dhd');
     if (NX) nxBuild();
+    /* 25 décembre : le bandeau redessiné (bandeau.js, ?so=1 à 3) ; il prend la place du titre, de la plaque et de la ligne du dessous.
+       27 décembre : la même vitre, mise au net (vitre.js, ?vt=1 ou 2) : le titre et le verre restent, ce qui est écrit dessus change */
+    if (HB === '8' && window.__socle) SOC = window.__socle({ bb: BB, K: K, titreBoite: function () { return BG.firstChild.getBoundingClientRect(); }, nom: nom, ord: ord, mil: mil, ilya: function (v) { var s = ilya(v), n = s.replace(/[^\d\u202f]/g, ''), u = n === '1'; return LG === 'en' ? n + (u ? ' year ago' : ' years ago') : LG === 'it' ? n + (u ? ' anno fa' : ' anni fa') : LG === 'zh' ? n + ' 年前' : s; }, titre: function () { return TIT[LG]; }, va: function (z) { var t = window.__zst(); if (t.go) t.go(z); }, pp: function (e) { PP[8] = e; },
+      per: function (k) { var s = window.__zst().k[k].n.querySelector('small'); return s ? s.textContent : ''; }, mots: function () { return SOM[LG] || SOM.fr; } });
     /* l'invitation de départ, hors de la scène : sous la plaque, jusqu'au premier geste */
     var hi = S.querySelector('.zhi'); NB._h = (hi ? hi.textContent : '').replace(/Un clic sur la frise, et/, 'Un clic sur le paysage, et'); NB.textContent = NB._h; NB._i = hi;
     if (NB._h && !(hi && hi.classList.contains('off'))) NB.classList.add('on');
@@ -389,6 +393,12 @@
     [BT, BB, BM].forEach(function (b) { b.addEventListener('click', function (e) { e.stopPropagation(); }); });
     requestAnimationFrame(function () { [BT, BB, BM].forEach(function (b) { b.classList.add('pret'); }); });
   }
+  var SOM = {
+    fr: { av: 'avant notre ère', ap: 'de notre ère', fri: 'Glissez sur le verre pour voyager', avt: 'avant #', dep: 'depuis #', tel: 'Glissez de côté pour voyager' },
+    en: { av: 'BCE', ap: 'CE', fri: 'Slide along the glass to travel', avt: 'before #', dep: 'since #', tel: 'Swipe sideways to travel' },
+    it: { av: 'avanti Cristo', ap: 'dopo Cristo', fri: 'Scorrete sul vetro per viaggiare', avt: 'prima del #', dep: 'dal #', tel: 'Scorrete di lato per viaggiare' },
+    zh: { av: '公元前', ap: '公元', fri: '在玻璃上滑动，穿越时间', avt: '# 以前', dep: '# 至今', tel: '左右滑动，穿越时间' }
+  };
   /* la mise en place : 4 au téléphone et sur une fenêtre étroite, quel que soit l'essai ; les bandeaux mesurés, la scène prend le reste */
   /* au téléphone, il n'y a pas de ligne sous la plaque : jusqu'au premier geste, l'invitation prend dans le verre la place du nom de la première œuvre
      (les coquillages de Bizmoune, que le texte d'ouverture nomme déjà dans le paysage) */
@@ -430,18 +440,18 @@
     }
     de.classList.toggle('cy', m === '8' && tel);
     var L = m === '6' ? Math.round(Math.max(236, Math.min(304, innerWidth * .18))) : 0; de.style.setProperty('--dhl', L + 'px');
-    if (m === '8') geant(); if (m === '9') filPose();
-    var T = m === '4' || m === '7' || m === '9' ? BT.offsetHeight : m === '6' ? 12 : 0, B = BB.offsetHeight, r = K.getBoundingClientRect(), V2 = VR === '2',
+    if (m === '8') { if (!SOC || SOC.plaque) geant(); if (SOC) SOC.pose(); } if (m === '9') filPose();
+    var T = m === '4' || m === '7' || m === '9' ? BT.offsetHeight : m === '6' ? 12 : 0, B = BB.offsetHeight, r = K.getBoundingClientRect(), V2 = VR === '2', FO = m === '8' && !!(SOC && SOC.fond),      // FO : la frise est sur une vitre posée au pied du paysage, qui se prolonge derrière elle (bandeau.js)
       k = m + '|' + T + '|' + B + '|' + L + '|' + innerWidth + '|' + innerHeight + '|' + Math.round(r.left) + '|' + Math.round(r.top) + '|' + Math.round(r.width) + '|' + Math.round(r.height);
     if (k === dk) return; dk = k;
-    de.style.setProperty('--dht', T + 'px'); de.style.setProperty('--dhb', (V2 ? 0 : B) + 'px'); S.style.setProperty('--hbb', '0px');
+    de.style.setProperty('--dht', T + 'px'); de.style.setProperty('--dhb', (V2 || FO ? 0 : B) + 'px'); S.style.setProperty('--hbb', '0px');
     /* verre 2 : la scène descend jusqu'au bas du cadre ; hors de la plaque, le papier la masque. Ses œuvres s'arrêtent au-dessus du bandeau (ZBAS) */
     if (V2) {
       var w = Math.round(r.width), h = Math.round(r.height), rx = parseFloat(getComputedStyle(K).borderTopLeftRadius) || 30;
       S.style.setProperty('--dhf', B + 'px'); S.style.setProperty('--dhvs', w + 'px ' + h + 'px'); S.style.setProperty('--dhvp', Math.round(r.left - L) + 'px ' + Math.round(r.top - T) + 'px');
       S.style.setProperty('--dhv', 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '"><rect width="' + w + '" height="' + h + '" rx="' + rx + '"/></svg>') + '")');
     }
-    window.ZDEH = [T, V2 ? 0 : B]; window.ZBAS = V2 ? B + (tel ? 12 : 44) : tel ? 12 : 18; window.ZHAUT = 12;
+    window.ZDEH = [T, V2 || FO ? 0 : B]; window.ZBAS = V2 ? B + (tel ? 12 : 44) : tel ? 12 : 18; window.ZHAUT = 12;
     /* au téléphone, l'œuvre s'arrête assez haut pour que son cartel tienne sous elle */
     var H = Math.max(220, innerHeight - T - B), e = V2 ? H / (H + B) : 1, pc = (window.ZPAY && window.ZPAY.cam) || [.5, .37];
     window.ZCAMT = tel ? [.3 * e, Math.max(.17, Math.min(.33, (H - 152) / H - .3)) * e] : null;
@@ -520,12 +530,14 @@
   /* 8 : le corps du grand titre (il tient dans la largeur, sans dépasser une part de la hauteur) et sa pose : le haut des lettres au ras de la marge, leurs pieds derrière le verre */
   function geant() {
     var t = (TIT[LG] || '').toUpperCase(), cs = getComputedStyle(BB), av = BB.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight),
-      k = t + '|' + innerWidth + '|' + innerHeight + '|' + (document.fonts ? document.fonts.status : '');
+      k = t + '|' + innerWidth + '|' + innerHeight + '|' + (document.fonts ? document.fonts.status : '') + '|' + (SOC && SOC.mots ? SOC.mots() : '');
     if (k === gk || !(av > 0)) return; gk = k;
     var cj = /[\u2e80-\u9fff\uf900-\ufaff]/.test(t); BG.classList.toggle('cj', cj); GV.classList.toggle('cj', cj); BG.style.clipPath = BG.style.webkitClipPath = 'none';
     BG.style.fontSize = '100px'; BG.style.marginTop = BG.style.marginBottom = '0px';
     /* au téléphone, le titre s'arrête un peu avant les bords de la vitre */
-    var tel = innerWidth <= 760, w = BG.firstChild.getBoundingClientRect().width || 1, bas2 = !tel && innerHeight <= 800, F = Math.max(tel ? 24 : 30, Math.min(100 * (av - (tel ? 12 : 0)) / w, innerHeight * (tel ? .052 : .062), tel ? 40 : 84));   // 24 décembre : « la glace du bas et le fil des âges prennent trop de place » : le titre deux fois plus petit
+    var tel = innerWidth <= 760, w = BG.firstChild.getBoundingClientRect().width || 1, bas2 = !tel && innerHeight <= 800,
+      ga = SOC && SOC.gauche ? SOC.gauche(tel, bas2, w) : null,      // 27 décembre, 13 h 52, Laura-Rachel : « le fil des âges à gauche, un peu plus petit » : vitre.js dit où il commence, son corps, et la hauteur que ses voisins demandent au-dessus du verre
+      F = ga ? ga.corps : Math.max(tel ? 24 : 30, Math.min(100 * (av - (tel ? 12 : 0)) / w, innerHeight * (tel ? .052 : SOC ? .056 : .062), tel ? 40 : 84));   // 24 décembre : « la glace du bas et le fil des âges prennent trop de place » : le titre deux fois plus petit
     BG.style.fontSize = F.toFixed(1) + 'px';
     var c = geant.c || (geant.c = document.createElement('canvas').getContext('2d')); c.font = '400 ' + F.toFixed(1) + 'px ' + (cj ? CJK : CAS);
     var mt = c.measureText(t), cap = c.measureText('E').actualBoundingBoxAscent || F * .68, haut = Math.max(cap, mt.actualBoundingBoxAscent || 0),
@@ -533,12 +545,17 @@
     var dip = Math.round(cap * VQ), pied = dip;
     /* les caractères chinois descendent sous la ligne de base : c'est la même part de leur hauteur vraie qui passe derrière le verre, comme pour les capitales */
     if (cj) { var A = mt.actualBoundingBoxAscent || F * .84, D = mt.actualBoundingBoxDescent || F * .08; haut = A; dip = Math.round(VQ * (A + D) - D); pied = Math.round(VQ * (A + D)); }
-    BG.style.marginTop = (-((yb - haut) - rg.top)).toFixed(1) + 'px'; BG.style.marginBottom = (-((rg.bottom - yb) + dip)).toFixed(1) + 'px';
+    if (ga && ga.rang) { dip = Math.round((ga.rang + cap) / 2); pied = 0; }      // sur un seul rang : le titre à mi-hauteur de la vitre, qui couvre ses dernières lettres
+    if (ga && ga.sur) { dip = -Math.round(ga.sur); pied = 0; }      // 28 décembre, au téléphone : le titre, petit, se tient tout entier au-dessus du nom de l'époque, qui a pris sa place derrière le verre
+    var x0 = ga ? ga.x + (mt.actualBoundingBoxLeft || 0) : 0; [BG, GV].forEach(function (e) { e.style.textAlign = ga ? 'left' : ''; e.style.paddingLeft = ga ? x0.toFixed(2) + 'px' : ''; e.style.boxSizing = 'border-box'; });
+    GV.style.transformOrigin = ga ? (x0 + BG.firstChild.getBoundingClientRect().width / 2).toFixed(1) + 'px 72%' : '';
+    BG.style.marginTop = ((ga ? Math.max(0, ga.haut - (haut - dip)) : 0) - ((yb - haut) - rg.top)).toFixed(1) + 'px'; BG.style.marginBottom = (-((rg.bottom - yb) + dip)).toFixed(1) + 'px';
     /* dans la plaque, les onglets commencent sous les pieds des lettres */
     /* le petit socle : à l'ordinateur, les époques se rangent à la hauteur des pieds des lettres, cinq de chaque côté du titre ; dessous, un seul rang d'œuvres.
        Au téléphone, un seul rang : l'époque entre ses deux flèches et le bouton de la vue immersive */
     var pas = K._e.classList.contains('pas'), hp = tel ? pied + 2 : pas ? pied + 27 : Math.max(pied + 3, 28), hk = tel ? hp + 31 : hp + (bas2 ? 41 : 46);
     K._e.style.setProperty('--tw', Math.round(BG.firstChild.getBoundingClientRect().width + (innerWidth < 1200 ? 36 : 56)) + 'px'); BB.style.setProperty('--tl', Math.round(BG.firstChild.getBoundingClientRect().width / 2) + 'px');
+    if (SOC && SOC.plaque) hk = SOC.plaque(pied, tel, bas2);                    // 27 décembre : la vitre mise au net (vitre.js) dit sa hauteur
     K.style.paddingTop = hp + 'px'; K.style.height = hk + 'px'; BB.style.setProperty('--hk', hk + 'px');
     verre(F);
   }
@@ -602,7 +619,7 @@
      sa profondeur sont choisies à l'écran (un peu moins de la moitié de la scène, des lettres qui gardent leur dessin), puis traduites en profondeur */
   function place() {
     var T = window.ZTSOL; if (!T || !S) return;
-    var st = window.__zst(), W = S.clientWidth, H = S.clientHeight, tel = !!window.FRISE_SITE && W <= 760, cam = tel ? [.3, .33] : window.__zcam || (window.ZPAY && window.ZPAY.cam) || [.5, .37],
+    var st = window.__zst(), W = S.clientWidth, H = S.clientHeight - (window.ZVITRE ? window.ZVITRE.h : 0), tel = !!window.FRISE_SITE && W <= 760, cam = tel ? [.3, .33] : window.__zcam || (window.ZPAY && window.ZPAY.cam) || [.5, .37],
       k = st.o.zfoc === 'grand' ? 1.05 : st.o.zfoc === 'longue' ? 2.8 : 1.7, VY = H * cam[0], CH = H * cam[1], hi = S.querySelector('.zhi'), top = H - (window.ZBAS || 178) - 66;
     if (hi) { var r = hi.getBoundingClientRect(), rs = S.getBoundingClientRect(); if (r.height > 4 && r.top - rs.top > VY) top = r.top - rs.top - 26; }
     var yN = Math.min(VY + CH * .795, top), sN = Math.max(.2, (yN - VY) / CH), wN = Math.min(800, Math.max(W * .477, Math.min(240, W * .7))), sF = Math.max(sN * .56, sN - wN / 7.3 / CH), dN = k / sN - k, dF = k / sF - k;
@@ -727,9 +744,9 @@
     }
     requestAnimationFrame(function () { K.classList.add('pret'); });
     addEventListener('resize', function () { if (enr) return; lastW = 0; if (HB === '2') setTimeout(place, 120); });
-    addEventListener('message', function (e) { var d = e.data; if (d && d.frise === 'lang' && TIT[d.l]) { LG = d.l; titre(); lastW = 0; dk = ''; } });
+    addEventListener('message', function (e) { var d = e.data; if (d && d.frise === 'lang' && TIT[d.l] && d.l !== LG) { window.ZLG = LG = d.l; if (window.__voyMaj) window.__voyMaj(); titre(); lastW = 0; dk = ''; } });
     window.__hbRe = function () { lastW = 0; dk = ''; };                    // immersion.js : le bandeau s'en va ou revient, tout se remesure
-    (function tick() { suit(); requestAnimationFrame(tick); })();
+    (function tick(t) { suit(t); requestAnimationFrame(tick); })(performance.now());
   }
   function tip(b, y, t) {
     if (!TIP) { TIP = el('div', 'hbtip'); S.appendChild(TIP); }
@@ -745,6 +762,7 @@
   }
   /* la largeur des vignettes et leur écart, selon le nombre d'œuvres de l'époque et la place ; le corps des onglets, s'ils ne tiennent pas */
   function mesure(n) {
+    if (SOC) { dehors(); return; }
     var w = K._w, E = K._e, tel = innerWidth <= 760, lg = n <= 3, trop = function () { if (HB === '8' && !tel) { var gg = E.querySelectorAll('.hbg'); return gg[0].scrollWidth > gg[0].clientWidth + 1 || gg[1].scrollWidth > gg[1].clientWidth + 1; } return E.scrollWidth > E.clientWidth + 1; }, corps = function (v) { E.style.setProperty('--hbf', v + 'px'); }, marge = DH && DHM === '6';
     /* d'abord les époques : dix onglets s'ils tiennent en un corps lisible ; sinon l'époque seule, entre deux flèches (et pour 3, le titre monte à leur rang :
        les œuvres gardent toute la largeur). L'essai se fait toujours dans la même mise en place, le titre à sa place large : le choix ne dépend que de la largeur */
@@ -790,14 +808,14 @@
     var hb = 0; [T1, S.querySelector('.zpil')].forEach(function (e) { if (e && e.offsetParent) hb = Math.max(hb, e.getBoundingClientRect().bottom - rs.top); });
     hb = Math.round(hb); if (hb > 0 && window.ZHAUT !== hb) { window.ZHAUT = hb; dispatchEvent(new Event('scroll')); }
   }
-  function suit() {
+  function suit(t) {
     var st = window.__zst(); if (!st.on) return; var z = st.z, ke = 0, c = -1;
     st.k.forEach(function (o) { if (z >= o.z - .3) ke = o.k; });
     st.it.forEach(function (o, q) { if (o.z <= z + .05) c = q; });
     if (st.nr != null && st.nr >= 0) c = st.nr;
     if (ke !== ek) { ek = ke; EB.forEach(function (b, q) { b.classList.toggle('on', q === ke); }); montre(); if (DH) dehorsEp(); }
     if (c !== cur) { cur = c; IB.forEach(function (b, q) { b.classList.toggle('cur', q === c); }); if (DH && innerWidth <= 760) centre(); }
-    if (FS) fil();
+    if (FS) fil(); if (SOC) SOC.suit(st, t);
     if (DH) { dehorsDate(); if (NB._i && NB._h && NB.textContent === NB._h && NB._i.classList.contains('off')) { NB._h = ''; NB.classList.remove('on'); } if (NX) { invTel(); invite(); } }
     if (innerWidth !== lastW || (DH && innerHeight !== lastH)) { lastW = innerWidth; lastH = innerHeight; if (DH) dk = ''; else haut(); var n = 0; IB.forEach(function (b) { if (b._k === sh) n++; }); if (sh >= 0) mesure(n); else if (DH) dehors(); }
   }
