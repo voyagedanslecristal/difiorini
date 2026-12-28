@@ -2077,6 +2077,8 @@ const replay=()=>{const run0=()=>{arrHook();if(wh)wh.replay(...heroC());stage.cl
 {SE=true;B.classList.add('seu','sea');setTimeout(()=>B.classList.remove('sea'),900)}
 pal();fit();
 requestAnimationFrame(()=>requestAnimationFrame(()=>{place(1.15,true);setTimeout(()=>{if(SE)return;intro();stage.classList.remove('pre')},900);setTimeout(()=>place(.95),2300)}));
+/* la page du site ne montre la bibliothèque qu'une fois les sept œuvres décodées : elle apparaît d'un seul fondu */
+if(window.top!==window){const pret=()=>{try{parent.postMessage('bib:pret',location.origin)}catch(e){}};Promise.race([Promise.all([document.fonts.ready,...C.filter(c=>c.bi).map(c=>{const m=new Image();m.src='img/'+c.bi;return m.decode().catch(()=>{})})]),new Promise(r=>setTimeout(r,3500))]).then(()=>requestAnimationFrame(()=>requestAnimationFrame(pret)))}
 /* au téléphone (telephone.js) la page défile et sa hauteur change sans cesse : seule la largeur compte */
 let tlW=0;new ResizeObserver(()=>{if(document.documentElement.classList.contains('tl')&&!SE&&tlW===innerWidth)return;tlW=innerWidth;fit()}).observe(stage);
 stage.addEventListener('scroll',()=>{if(stage.scrollLeft||stage.scrollTop){stage.scrollLeft=0;stage.scrollTop=0}});
@@ -2401,7 +2403,7 @@ vr.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   lnDraw(on);
   LP.sk.forEach((el,j)=>{if(!el)return;if(!on){if(el.style.transform)el.style.transform='';return}const o=OBJ[j],vx=o[0]-LX,vy=o[1]-LY,m=o[2]/Math.sqrt(vx*vx+vy*vy+LHS*LHS),s=SH0[j];el.style.transform='translate3d('+((s[0]+(vx*m-s[0])*k)*u).toFixed(2)+'px,'+((s[1]+(vy*m-s[1])*k)*u).toFixed(2)+'px,0)'});
   if(LP.pn){const pen=(B.dataset.xla==='pen'&&(!LP.auto||LP.auto.pen))||(LP.auto&&LP.auto.pen2)?k*(LP.auto&&LP.auto.pen2?.8:1):0;LP.pn.style.opacity=pen.toFixed(3);if(pen>0){const z=LP.pw*3.3;LP.pn.style.transform='translate3d('+(LP.px0+LP.x*u-z/2).toFixed(1)+'px,'+(LP.py0+LP.y*u-z/2).toFixed(1)+'px,0)'}}};
- const lampTick=now=>{LP.raf=0;let run=false;
+ const lampTick=now=>{LP.raf=0;if(LP.auto&&LP.auto.idle&&now-(LP.td||0)<30){LP.raf=requestAnimationFrame(lampTick);return}LP.td=now;let run=false;
   if(LP.auto){const r=LP.auto(now);if(r){LP.x=LP.tx=r[0];LP.y=LP.ty=r[1];LP.k=LP.kt=r[2];run=true}else{LP.auto=null;lampAim()}}
   if(!LP.auto){LP.x+=(LP.tx-LP.x)*.16;LP.y+=(LP.ty-LP.y)*.16;LP.k+=(LP.kt-LP.k)*(LP.kt>LP.k?.1:.07);if(Math.abs(LP.tx-LP.x)+Math.abs(LP.ty-LP.y)>.2||Math.abs(LP.kt-LP.k)>.003)run=true;else{LP.x=LP.tx;LP.y=LP.ty;LP.k=LP.kt}}
   {const tw=LP.wnT=opt('xfe')&&LP.auto?1:0;LP.wn+=(tw-LP.wn)*.06;if(Math.abs(tw-LP.wn)>.004)run=true;else LP.wn=tw}
@@ -2415,7 +2417,7 @@ vr.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(HOV){P[0].addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;if(!LP.ins||e.timeStamp-LP.tf>350){LP.tf=e.timeStamp;lampFit()}LP.ins=true;LP.tx=(e.clientX-LP.rl)/LP.u;LP.ty=(e.clientY-LP.rt)/LP.u;if(LP.auto&&LP.auto.idle&&lampWant())LP.auto=null;if(!LP.auto)lampAim()},{passive:true});
   P[0].addEventListener('pointerleave',()=>{LP.ins=false;if(!LP.auto)lampAim()})}
  /* rai de lumière à l'arrivée ; jour qui tourne lentement quand rien ne bouge */
- const lampSweep=()=>{if(!lampCan())return;lampFit();lampGL();const t0=performance.now()+450,D=3800;const f=now=>{const t=(now-t0)/D;if(t>=1||!lampCan())return null;if(t<0)return[940,110,0];const e=t*t*(3-2*t);return[940-e*1120,110+e*330,Math.max(0,Math.min(1,t*7,(1-t)*3.4))]};f.pen2=true;LP.auto=f;lampKick()};
+ const lampSweep=()=>{if(!lampCan())return;lampFit();lampGL();const t0=performance.now()+450,D=3800;const f=now=>{const t=(now-t0)/D;if(t>=1||!lampCan())return null;if(t<0)return[940,110,0];const e=t*t*(3-2*t);return[940-e*1120,110+e*330,Math.max(0,Math.min(1,t*7,(1-t)*3.4))]};LP.auto=f;lampKick()};
  const lampIdleOK=()=>opt('xjo')&&lampCan()&&!(LP.ins&&lampWant())&&!pau&&!document.hidden;
  const lampIdle=dur=>{if(LP.auto||!(dur?lampCan():lampIdleOK()))return;lampFit();lampGL();const t0=performance.now(),a0=LP.k;const f=now=>{if(dur?(now-t0>dur||!lampCan()):!lampIdleOK())return null;const t=(now-t0)/1000,a=t*.21;const hc=opt('xhe')?hourSun():null,cx=hc?hc[0]:387,cy=hc?hc[1]:250,rx=hc?150:330,ry=hc?95:170;return[cx+Math.cos(a+3.6)*rx,cy+Math.sin(a*1.3+3.6)*ry,Math.min(.9,a0+t*.25)]};f.idle=true;LP.auto=f;lampKick()};
  setInterval(()=>{if(!LP.auto&&opt('xjo'))lampIdle();else if(LP.kt>0&&!lampCan())lampAim()},1400);
@@ -2768,7 +2770,7 @@ void main(){
  let cv=null,gl=null,pr=null,U={},raf=0,t0=performance.now(),tAcc=0,last=0;
  const MD={ani:0,ond:1,eau:2,ray:3,res:4},SP={len:.55,ref:1,viv:1.8};
  const want=()=>Bd.dataset.xcp&&Bd.dataset.xcp!=='non'&&Bd.dataset.xcm&&Bd.dataset.xcm!=='fix';
- const home=()=>{const s=document.getElementById('stage');return !s||s.classList.contains('home')};
+ const home=()=>{const s=document.getElementById('stage');return (!s||s.classList.contains('home'))&&!Bd.classList.contains('seu')};
  const init=()=>{const pg=document.querySelector('.hero .pg');if(!pg)return false;if(cv&&cv.isConnected)return !!gl;
   cv=document.createElement('canvas');cv.className='cpc';cv.setAttribute('aria-hidden','true');pg.insertBefore(cv,pg.firstChild);
   gl=cv.getContext('webgl',{alpha:false,antialias:false,premultipliedAlpha:false,preserveDrawingBuffer:true});if(!gl){cv.remove();cv=null;return false}
@@ -2781,7 +2783,7 @@ void main(){
   new ResizeObserver(()=>{size();draw()}).observe(pg);size();cv.classList.add('on');return true};
  const size=()=>{if(!cv)return;const r=cv.getBoundingClientRect(),q=Math.min(devicePixelRatio||1,1.5);const w=Math.max(2,Math.round(r.width*q)),h=Math.max(2,Math.round(r.height*q));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;gl.viewport(0,0,w,h)}};
  const draw=()=>{if(!gl)return;const T=window.__cpT!=null?window.__cpT:tAcc;gl.uniform2f(U.R,cv.width,cv.height);gl.uniform1f(U.T,T);gl.uniform1f(U.M,MD[Bd.dataset.xcm]??0);gl.uniform1f(U.PP,(Bd.dataset.xpz&&Bd.dataset.xpz!=='non')?1:0);gl.uniform1f(U.FL,(Bd.dataset.xlf==='oui'||Bd.dataset.xft==='oui')?1:0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)};
- const tick=now=>{raf=0;if(!want()||!home()||document.hidden)return;const dt=Math.min(.1,(now-(last||now))/1000);last=now;tAcc+=dt*(SP[Bd.dataset.xcs]||1);draw();if(!RM.matches)raf=requestAnimationFrame(tick)};
+ const tick=now=>{raf=0;if(!want()||!home()||document.hidden)return;if(last&&now-last<30){raf=requestAnimationFrame(tick);return}const dt=Math.min(.1,(now-(last||now))/1000);last=now;tAcc+=dt*(SP[Bd.dataset.xcs]||1);draw();if(!RM.matches)raf=requestAnimationFrame(tick)};
  const kick=()=>{if(!want())return;if(!init())return;size();if(RM.matches){draw();return}if(!raf){last=0;raf=requestAnimationFrame(tick)}};
  new MutationObserver(kick).observe(Bd,{attributes:true,attributeFilter:['data-xcp','data-xcm','data-xcs','data-xpz','class']});
  const st=document.getElementById('stage');if(st)new MutationObserver(kick).observe(st,{attributes:true,attributeFilter:['class']});
@@ -2991,6 +2993,47 @@ body.sept.s7on .hero .hl .m{opacity:0!important}
 })();
 </script>
 
+<script src="aquarelle.js?v=2"></script>
+<!-- 27 décembre 2026 : plus d'éclairs sur ordinateur. Le dessin ne change pas, seuls les mouvements sont adoucis. -->
+<style>
+@media (min-width:761px){
+/* le grain du papier reste, il ne sautille plus neuf fois par seconde */
+body #gr::before{animation:none!important}
+/* la lueur des œuvres respire au lieu de vaciller */
+@keyframes kfLs{from{opacity:.36}to{opacity:.56}}
+.lz{animation:kfLs 9s ease-in-out infinite alternate!important}
+/* sur les volets, elle se lève et se retire en fondu : elle s'allumait et s'éteignait d'un coup à chaque passage */
+.stage .col .gy{display:block!important;animation:none!important;opacity:0;visibility:hidden;transition:opacity 1.2s ease,visibility 0s 1.2s}
+.stage .col[aria-pressed=true] .gy,body.seu .stage .col .gy{opacity:.46;visibility:visible;transition:opacity 1.6s ease}
+/* l'œuvre annoncée s'éclaire et s'éteint en fondu */
+body[data-xe=satin] .pn[aria-pressed=false] .pe{transition:opacity 1.3s ease-in-out,background-color 1.2s ease}
+body[data-xe=satin] .pn.nx[aria-pressed=false] .pe{transition-duration:1.3s,1.2s}
+/* d'un dossier à l'autre : celui qu'on quitte garde son cartel, et sa couleur, le temps d'être recouvert ;
+   avant, le cartel sombre s'effaçait d'abord et la peinture claire restait un instant à nu, comme un éclair */
+body.ouv[data-xe=satin] .pn[aria-pressed=false]:not(.nx) .pe{transition:opacity .5s ease,background-color 1.2s ease}
+body[data-qam=oui][data-qbn=oui][data-xe=satin][data-xe] .stage .col[aria-pressed] .bk{background:linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,0) 48%),color-mix(in srgb,var(--am1,#0A0D18) 80%,transparent)!important}
+body[data-xe=satin][data-xe] .stage .col[aria-pressed=false] .bk{transition:opacity .3s ease .4s!important}
+/* le cartel arrive avec son volet : en fondu, pas en animation, pour qu'un passage interrompu ne le fasse pas surgir */
+body[data-qbm=oui][data-xe=satin][data-xe] .stage .col[aria-pressed=true] .bk{animation:none!important;transition:opacity .2s ease!important}
+/* couches stables : le navigateur ne les refait pas au milieu du passage */
+.stage .col .pe,.stage .col .bk,.stage .col .gt{will-change:opacity}
+.stage .col .im{will-change:scale,translate}
+/* le grand titre arrive en fondu */
+body[data-xe=satin] .stage .col[aria-pressed=true]:not(.apk) .gt{transition:opacity .6s ease .3s}
+/* la souris qui traverse les volets les éclaire doucement */
+body[data-qts=oui][data-xe=satin].ouv .col[aria-pressed=false]:hover .pe,body.seu[data-xe=satin] .col[aria-pressed=false]:hover .pe,body[data-xco=oui][data-xe=satin]:not(.seu) .stage.home .col[aria-pressed=false]:hover .pe{transition-duration:.8s}
+/* cartel de verre : l'opacité est portée par le cartel lui-même ; sur son parent, elle coupait net le flou du verre */
+#se,body.seu #se{opacity:1!important;transition:visibility 0s .5s}
+body.seu #se{transition:none}
+#se .sei{opacity:0;transition:opacity .45s ease}
+body.seu #se .sei{opacity:1;transition:opacity 1.1s ease .5s}
+body.sea #se .sei{opacity:0;transition:none}
+/* l'accueil reste en place pendant que le volet glisse : plus de vide gris entre les deux */
+body[data-eh=oui][data-gv=pap] .stage:not(.home) .hero .pg{transition:opacity .3s ease .42s}
+body[data-eh=oui][data-gv=pap] .stage.home .hero .pg{transition:opacity .3s ease}
+}
+@media (prefers-reduced-motion:reduce){.gy,.lz{animation:none!important}}
+</style>
 <script src="telephone.js?v=8"></script>
 </body>
 </html>

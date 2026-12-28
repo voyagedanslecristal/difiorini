@@ -1,17 +1,7 @@
-Les lettres des noms d'époque du Fil des âges (vitre.js), et celle des deux boutons.
+Les lettres du bandeau du Fil des âges (vitre.js) : celle des noms d'époque et du bandeau, et celle des deux boutons.
 
-Toutes ces polices sont sous licence SIL Open Font License 1.1 (https://openfontlicense.org), récupérées par les paquets @fontsource de npm.
-Les fichiers fil-0 à fil-9 sont réduits aux seules lettres des noms (français, anglais, italien) et renommés « Fil des ages 0 » à « Fil des ages 9 »,
-comme la licence le demande pour une version modifiée. L'onciale (fil-2) est en outre amincie.
+Cinzel est sous licence SIL Open Font License 1.1 (https://openfontlicense.org), récupérée par les paquets @fontsource de npm.
+fil-romain est Cinzel aux traits affinés, réduite aux seules lettres des noms (français, anglais, italien) et renommée « Fil romain », comme la licence le demande pour une version modifiée.
 
-fil-0-prehistoire        Josefin Sans, 200
-fil-1-antiquite          Cinzel, 400
-fil-2-moyen-age          Uncial Antiqua, 400, amincie
-fil-3-renaissance        Cormorant, 300 italique
-fil-4-grand-siecle       Cormorant, 500
-fil-5-lumieres           Baskervville, 400
-fil-6-xixe-siecle        Bodoni Moda, 400
-fil-7-art-deco           Poiret One, 400
-fil-8-trente-glorieuses  Jost, 400
-fil-9-temps-present      Italiana, 400
+fil-romain               Cinzel, 400, traits affinés
 cinzel-latin-500-normal  Cinzel, 500, telle quelle

@@ -7,7 +7,7 @@
    Sans WebGL, vitre.js garde le verre des feuilles de style. */
 (function () {
   'use strict';
-  if (!/[?&]vt=6/.test(location.search)) return;
+  if (/[?&]vt=0/.test(location.search) || !/[?&]hb=8/.test(location.search)) return;
   var VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}', TETE = 'precision highp float;';
   /* un rectangle aux coins ronds : la distance à son bord (négative dedans) et la direction du bord le plus proche */
   var CADRE = 'vec3 cad(vec2 p,vec2 h,float r){vec2 q=abs(p)-h+r,s=vec2(p.x<0.?-1.:1.,p.y<0.?-1.:1.),m=max(q,0.);float l=length(m);' +

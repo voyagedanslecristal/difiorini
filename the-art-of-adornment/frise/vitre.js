@@ -1,4 +1,4 @@
-/* The Art of Adornment · Le Fil des âges : LES CRÉATIONS EN PETIT DANS LE VERRE (?vt=6 ; sans ce paramètre, rien ne change).
+/* The Art of Adornment · Le Fil des âges : LES CRÉATIONS EN PETIT DANS LE VERRE (?vt=0 rend le bandeau d'avant).
    28 décembre 2026, 14 h 09, Laura-Rachel : « En fait, il faut garder les créations à cet endroit. Mais en plus petit, il faut que cette partie soit assez élégante.
    Et tu gardes le fil du temps et tu gardes Antiquité. Mais il faut que ce soit petit et élégant surtout. » 13 h 52 : « je ne veux pas le pseudo rayon de lumière ».
    10 h 27 : « Pour la partie en haut à droite, les deux boutons, propose une amélioration de la V1. Il faut l'aspect vitré. »
@@ -12,7 +12,7 @@
    vitre), pose() (mise en place), suit() (à chaque image) et titre() (autre langue). decors.js appelle ZAPRES à chaque image, juste après avoir peint le paysage. */
 (function () {
   'use strict';
-  if (!/[?&]vt=6/.test(location.search) || !/[?&]hb=8/.test(location.search)) return;
+  if (/[?&]vt=0/.test(location.search) || !/[?&]hb=8/.test(location.search)) return;
   var d = document, de = d.documentElement, GAR = '"EB Garamond","Noto Serif SC",Georgia,serif', CAS = '"Libre Caslon Display","Noto Serif SC",serif', CIN = 'Cinzel,"Noto Serif SC",Georgia,serif', MO = matchMedia('(prefers-reduced-motion:reduce)').matches;
   function el(t, c, h) { var e = d.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }
   function cl(v, a, b) { return v < a ? a : v > b ? b : v; }
