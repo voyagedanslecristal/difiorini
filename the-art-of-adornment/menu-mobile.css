@@ -1,7 +1,7 @@
 /* The Art of Adornment · le menu du téléphone, « la feuille qui glisse » (menu-mobile.js), choisi le 24 décembre 2026 */
 .mtl{--cd:'Libre Caslon Display','EB Garamond','Noto Serif SC','Songti SC',serif;--g:'EB Garamond','Noto Serif SC','Songti SC',serif;--o:Outfit,'Noto Sans SC','PingFang SC',sans-serif;
---ink:#26221E;--sec:#5b503f;--mg:clamp(22px,6.4vw,40px);--n:min(9.1vw,5vh,52px);
-position:fixed;inset:0;height:100dvh;z-index:100000;display:none;flex-direction:column;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;color:var(--ink);background:#F7F2E8;opacity:0;transition:opacity .35s ease;-webkit-tap-highlight-color:transparent;outline:0;padding-bottom:env(safe-area-inset-bottom)}
+--ink:#26221E;--sec:#5b503f;--mg:clamp(22px,6.4vw,40px);--n:clamp(25px,min(9.6vw,4.9vh),52px);--p:clamp(13.5px,min(4.2vw,2.2vh),21px);--ec:min(2.7vh,28px);
+position:fixed;inset:0;height:100dvh;z-index:100000;display:none;flex-direction:column;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;color:var(--ink);background:#F7F2E8;opacity:0;transition:opacity .35s ease;-webkit-tap-highlight-color:transparent;outline:0}
 .mtl.on{opacity:1}
 .mtl *{box-sizing:border-box}
 .mtl a,.mtl button{color:inherit;text-decoration:none;background:none;border:0;padding:0;margin:0;cursor:pointer;-webkit-appearance:none;appearance:none}
@@ -15,20 +15,27 @@ html.mtl-act nav.tb .hd-b:focus,html.mtl-act nav.tb .hd-b:focus-visible{outline:
 .mtl-x i{position:absolute;left:11px;top:21.5px;width:22px;height:1.2px;background:currentColor;rotate:45deg}.mtl-x i+i{rotate:-45deg}
 .mtl-l{display:block}.mtl-l svg{display:block!important;width:min(196px,50vw);height:auto;fill:currentColor}.mtl-l svg path{fill:currentColor!important}
 
-/* les sept noms */
-.mtl .mtl-r{flex:1 1 auto;display:flex;flex-direction:column;align-items:flex-start;margin:0 var(--mg);padding:min(4.4vh,40px) 0 min(2vh,18px)}
-.mtl .mtl-n{display:flex;align-items:center;width:100%;min-height:44px;height:calc(var(--n)*1.7);font:400 var(--n)/1 var(--cd);letter-spacing:-.012em;white-space:nowrap}
-/* les deux ouvrages de référence, sous un filet noir et en italique (choisi le 26 décembre 2026) */
-.mtl .mtl-n1{margin-top:min(3.4vh,28px);padding-top:min(3.4vh,28px);height:calc(var(--n)*1.7 + min(3.4vh,28px));border-top:1px solid var(--ink)}
-.mtl .mtl-n1,.mtl .mtl-n1+.mtl-n{font-family:var(--g);font-style:italic;letter-spacing:-.015em}
-.mtl[lang^=zh] .mtl-n{letter-spacing:.02em;font-size:calc(var(--n)*.86)}
-.mtl[lang^=zh] .mtl-n1,.mtl[lang^=zh] .mtl-n1+.mtl-n{letter-spacing:.02em;font-style:normal}
+/* les cinq rubriques et leur phrase */
+.mtl .mtl-r,.mtl .mtl-w{display:flex;flex-direction:column;justify-content:space-between;gap:var(--ec);margin:0 var(--mg)}
+.mtl .mtl-r{flex:1 0 auto;padding:min(2vh,20px) 0 min(2.8vh,26px)}
+.mtl .mtl-n{display:block;min-height:44px;font:400 var(--n)/1.06 var(--cd);letter-spacing:-.012em;white-space:nowrap}
+.mtl .mtl-n b{display:block;font-weight:400}
+.mtl .mtl-n small{display:block;margin-top:min(.45vh,5px);font:italic 400 var(--p)/1.3 var(--g);letter-spacing:0;color:var(--sec)}
+/* la feuille claire : l'Encyclopédie et le Lexique en italique, leur sous-titre en romain, puis le pied */
+.mtl .mtl-v{flex:none;position:relative;padding-bottom:env(safe-area-inset-bottom);background:linear-gradient(#FFFCF4,#FBF6EB);box-shadow:0 -1px 0 #fff,0 -2px 2px rgba(84,64,32,.1),0 -9px 20px -4px rgba(84,64,32,.12)}
+.mtl .mtl-w{padding:min(2.9vh,28px) 0 min(1.4vh,14px)}
+.mtl .mtl-w .mtl-n{font-family:var(--g);font-style:italic;letter-spacing:-.015em}
+.mtl .mtl-w small{font-style:normal}
+.mtl[lang^=zh] .mtl-n{letter-spacing:.02em;font-size:calc(var(--n)*.86);font-style:normal}
+.mtl[lang^=zh] .mtl-n small{font-style:normal;margin-top:min(.9vh,8px)}
 
 /* le pied : la revue et les langues */
 .mtl .mtl-b{flex:none;display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 var(--mg);padding-bottom:min(2vh,16px);white-space:nowrap}
 .mtl .mtl-p{display:flex;gap:clamp(14px,5vw,30px)}.mtl .mtl-g{display:flex;gap:2px;margin-right:-6px}
 .mtl .mtl-p a,.mtl .mtl-g button{font:400 clamp(12.5px,3.2vw,15px)/1 var(--o);padding:15px 0}
 .mtl .mtl-g button{padding:15px 5px;color:#7A6F5E}.mtl .mtl-g button.on{color:var(--ink);font-weight:500}
+
+@media (max-width:345px){.mtl .mtl-b{gap:6px}.mtl .mtl-p{gap:11px}.mtl .mtl-p a,.mtl .mtl-g button{font-size:11.5px}.mtl .mtl-g button{padding:15px 3.5px}.mtl .mtl-g{gap:0;margin-right:-3.5px}}
 
 /* la feuille : elle laisse voir le bord du menu, qu'on touche pour revenir */
 .mtl .mtl-o{position:fixed;inset:60px 0 0;z-index:5;display:none}.mtl.mtl-s1 .mtl-o{display:block}
@@ -44,6 +51,7 @@ html.mtl-act nav.tb .hd-b:focus,html.mtl-act nav.tb .hd-b:focus-visible{outline:
 .mtl[lang^=zh] .mtl-ph,.mtl[lang^=zh] .mtl-t span{font-style:normal;font-size:15.5px;line-height:1.55}
 .mtl[lang^=zh] .mtl-s h2{letter-spacing:.02em;font-size:min(11.5vw,50px)}
 
+@media (max-height:640px){.mtl{--ec:1.6vh}.mtl .mtl-r{padding-top:.6vh;padding-bottom:1.8vh}.mtl .mtl-w{padding-top:1.8vh;padding-bottom:0}}
 @media (max-height:720px){.mtl .mtl-s h2{margin-top:14px;font-size:min(12vw,48px)}.mtl .mtl-ph{margin:10px 0 22px}.mtl .mtl-t{padding:14px 0 15px}}
 
 .mtl.mtl-fixe .mtl-s{transition:none!important}
@@ -51,10 +59,12 @@ html.mtl-act nav.tb .hd-b:focus,html.mtl-act nav.tb .hd-b:focus-visible{outline:
 @media (prefers-reduced-motion:no-preference){
 .mtl.on:not(.mtl-fixe):not(.mtl-vu) .mtl-b,.mtl.on:not(.mtl-fixe):not(.mtl-vu) .mtl-l{animation:mtl-f .6s .3s ease backwards}
 .mtl.on:not(.mtl-fixe):not(.mtl-vu) .mtl-x i{animation:mtl-x .45s ease backwards}
+.mtl.on:not(.mtl-fixe):not(.mtl-vu) .mtl-v{animation:mtl-v .8s .12s cubic-bezier(.2,.75,.15,1) backwards}
 .mtl.on:not(.mtl-fixe):not(.mtl-vu) .mtl-n{animation:mtl-m .7s calc(.05s + var(--i)*.045s) cubic-bezier(.2,.75,.15,1) backwards}
 .mtl.mtl-s1:not(.mtl-fixe) .mtl-s>*{animation:mtl-g .6s calc(.1s + var(--j)*.04s) cubic-bezier(.2,.75,.15,1) backwards}
 }
 @keyframes mtl-f{from{opacity:0}}
+@keyframes mtl-v{from{transform:translateY(70px)}}
 @keyframes mtl-x{from{rotate:0deg}}
 @keyframes mtl-m{from{opacity:0;transform:translateY(14px)}}
 @keyframes mtl-g{from{opacity:0;transform:translateX(26px)}}

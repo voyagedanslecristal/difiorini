@@ -1,5 +1,5 @@
 /* The Art of Adornment · le menu du téléphone, « la feuille qui glisse », choisi par Laura-Rachel le 24 décembre 2026.
-   Sept grands noms sur le lin clair, sans image. Toucher une rubrique fait glisser sa feuille : sa phrase, ses essais et leur résumé, puis « Toute la rubrique ».
+   Sept grands noms, chacun avec sa phrase, sans image : les cinq rubriques sur le lin, l'Encyclopédie et le Lexique sur une feuille plus claire (« Chacun sa phrase », choisi le 28 décembre 2026). Toucher une rubrique fait glisser sa feuille : sa phrase, ses essais et leur résumé, puis « Toute la rubrique ».
    Les liens restent ceux du menu d'origine (.hd-m), que ce fichier relit à chaque ouverture ; les essais viennent de perspectives-<langue>.txt : rien à tenir à jour ici. Styles : menu-mobile.css.
    Sans effet au-dessus de 900 px. ?mt=0 rend la liste d'origine. */
 (function () {
@@ -9,6 +9,8 @@
   var petit = matchMedia('(max-width:900px)'), calme = matchMedia('(prefers-reduced-motion:reduce)');
   var OR = ['heritage', 'diamonds', 'markets', 'maisons', 'clients'];
   var UI = { fr: ['Menu', 'Fermer le menu', 'Rechercher', 'Langue', 'Toute la rubrique'], en: ['Menu', 'Close the menu', 'Search', 'Language', 'The whole section'], it: ['Menu', 'Chiudi il menu', 'Cerca', 'Lingua', 'Tutta la sezione'], zh: ['菜单', '关闭菜单', '搜索', '语言', '查看整个栏目'] };
+  /* le sous-titre des deux ouvrages de référence, celui de leur page */
+  var RF = { fr: ['Les mots de la parure', 'De la plus dure à la plus tendre'], en: ['The words of adornment', 'From the hardest to the softest'], it: ['Le parole dell’ornamento', 'Dalla più dura alla più tenera'], zh: ['装饰的词汇', '由最硬到最软'] };
   var LG = [['en', 'EN', 'English'], ['fr', 'FR', 'Français'], ['it', 'IT', 'Italiano'], ['zh', '中文', '中文']];
   var ES = {}, f = null, ouvert = false, rub = '';
   function q1(q) { return f.querySelector(q); }
@@ -35,14 +37,15 @@
     var petits = [].slice.call(src.querySelectorAll('a')).filter(function (a) { return !a.dataset.sec; });
     /* les deux ouvrages de référence ont la taille des rubriques ; la une et les pages de la revue sont au pied */
     function ref(a) { return a.classList.contains('tb-xm'); }
-    function li(a, c) { return '<a' + (c ? ' class="' + c + '"' : '') + ' href="' + esc(a.getAttribute('href')) + '" data-i="' + petits.indexOf(a) + '">' + esc(a.textContent.trim()) + '</a>'; }
+    function dit(n, p) { return '<b>' + esc(n.trim()) + '</b>' + (p ? '<small>' + esc(p) + '</small>' : ''); }
+    function li(a, c, p) { return '<a' + (c ? ' class="' + c + '"' : '') + ' href="' + esc(a.getAttribute('href')) + '" data-i="' + petits.indexOf(a) + '">' + (c ? dit(a.textContent, p) : esc(a.textContent.trim())) + '</a>'; }
     rub = ''; f.classList.remove('mtl-s1'); f.lang = l === 'zh' ? 'zh-Hans' : l; f.setAttribute('aria-label', u[0]);
     f.innerHTML = '<div class="mtl-h"><button type="button" class="mtl-x" aria-label="' + u[1] + '"><i></i><i></i></button><a class="mtl-l" href="./" aria-label="The Art of Adornment">' + (logo ? logo.outerHTML : 'The Art of Adornment') + '</a><button type="button" class="mtl-f" aria-label="' + u[2] + '">' + (loupe ? loupe.outerHTML : '') + '</button></div>' +
       '<nav class="mtl-r">' + OR.map(function (k) {
-        var a = lien('a[data-sec="' + k + '"]'); return a ? '<a class="mtl-n" data-k="' + k + '" aria-expanded="false" href="' + esc(a.getAttribute('href')) + '">' + esc(a.textContent.trim()) + '</a>' : '';
-      }).join('') + petits.filter(ref).map(function (a, i) { return li(a, 'mtl-n' + (i ? '' : ' mtl-n1')); }).join('') + '</nav>' +
+        var a = lien('a[data-sec="' + k + '"]'); return a ? '<a class="mtl-n" data-k="' + k + '" aria-expanded="false" href="' + esc(a.getAttribute('href')) + '">' + dit(a.textContent, B.ph && B.ph(k, l)) + '</a>' : '';
+      }).join('') + '</nav><div class="mtl-v"><nav class="mtl-w">' + petits.filter(ref).map(function (a, i) { return li(a, 'mtl-n' + (i ? '' : ' mtl-n1'), RF[l][i]); }).join('') + '</nav>' +
       '<div class="mtl-b"><div class="mtl-p">' + petits.filter(function (a) { return !ref(a); }).map(function (a) { return li(a); }).join('') + '</div>' +
-      '<div class="mtl-g" role="group" aria-label="' + u[3] + '">' + LG.map(function (x) { return '<button type="button" data-l="' + x[0] + '" aria-label="' + x[2] + '" aria-pressed="' + (x[0] === l) + '"' + (x[0] === l ? ' class="on"' : '') + '>' + x[1] + '</button>'; }).join('') + '</div></div>' +
+      '<div class="mtl-g" role="group" aria-label="' + u[3] + '">' + LG.map(function (x) { return '<button type="button" data-l="' + x[0] + '" aria-label="' + x[2] + '" aria-pressed="' + (x[0] === l) + '"' + (x[0] === l ? ' class="on"' : '') + '>' + x[1] + '</button>'; }).join('') + '</div></div></div>' +
       '<div class="mtl-o"></div><section class="mtl-s" tabindex="-1" inert></section>';
     [].forEach.call(f.querySelectorAll('.mtl-n'), function (n, i) { n.style.setProperty('--i', i); });
     f._p = petits; f._s = signe(); essais(l); glisse(); if (avant) feuille(avant); /* la feuille ouverte le reste */
@@ -56,7 +59,7 @@
       L.map(function (e) { return '<a class="mtl-t" href="#" data-e="' + esc(e[0]) + '"><b>' + esc(e[1]) + '</b><span>' + esc(e[2]) + '</span></a>'; }).join('') + '<a class="mtl-tt" href="' + esc(a.getAttribute('href')) + '" data-r="' + k + '">' + u[4] + '</a>';
     [].forEach.call(s.children, function (n, i) { n.style.setProperty('--j', i); });
   }
-  function arriere(non) { ['.mtl-r', '.mtl-b', '.mtl-l', '.mtl-f'].forEach(function (q) { q1(q).toggleAttribute('inert', non); }); q1('.mtl-s').toggleAttribute('inert', !non); }
+  function arriere(non) { ['.mtl-r', '.mtl-v', '.mtl-l', '.mtl-f'].forEach(function (q) { q1(q).toggleAttribute('inert', non); }); q1('.mtl-s').toggleAttribute('inert', !non); }
   function feuille(k) {
     var l = lg(); rub = k; remplir(k); q1('.mtl-s').scrollTop = 0; arriere(true); f.scrollTop = 0; f.classList.add('mtl-s1'); q1('.mtl-n[data-k="' + k + '"]').setAttribute('aria-expanded', 'true');
     q1('.mtl-s').focus({ preventScroll: true });
