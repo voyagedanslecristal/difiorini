@@ -9,7 +9,7 @@
   <meta name="description" content="Research, strategy and creation for jewellery and watchmaking Maisons. Laura-Rachel Dubos di Fiorini, Creative & Strategic Director, Art & Jewellery Historian. Selected works for De Beers, Cartier, and Chopard." />
   <!-- polices et bibliothèques servies par le site lui-même : la page ne dépend plus de serveurs tiers pour s'afficher -->
   <link rel="preload" href="/lib/fonts/eb-garamond-r-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link id="app-pre" rel="preload" as="script" href="/app/dfbf4550.js">
+  <link id="app-pre" rel="preload" as="script" href="/app/3351b453.js">
   <style>
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -619,7 +619,7 @@
     }
   </style>
 
-<link rel="stylesheet" href="/registre.css?v=59">
+<link rel="stylesheet" href="/registre.css?v=61">
 <style id="strip-css">
 /* ===== Bandeau supérieur : manchette en Garamond italique (langues à gauche, LinkedIn et courriel à droite) ===== */
 :root{--sth:41px}
@@ -2797,44 +2797,24 @@ function Fil4({ k, vers, t, doux }) {
   );
 }
 const NV_NOMS = [["Source", "Research"], ["Method", "Strategy"], ["Form", "Creation"], ["", "Result"]];
-/* hauteur où la ligne vit dans l'écran : assez bas pour voir encore le niveau précédent au-dessus */
-const glPlace = () => window.innerWidth < 760 ? window.innerHeight * .25 : Math.min(420, window.innerHeight * .33);
+/* hauteur où se pose un niveau dans l'écran quand on clique sur son nom */
+const glPlace = () => window.innerWidth < 760 ? 20 : Math.min(150, window.innerHeight * .13);
 const nvAller = i => { const gl = document.querySelectorAll('.gl-s'), tel = window.innerWidth < 760, nav = tel ? 72 : 96, bn = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--navh')) || 96; if (gl[i]) window.scrollTo({ top: gl[i].getBoundingClientRect().top + window.scrollY - (window.scrollY < 40 ? Math.max(0, bn - nav) : 0) /* le menu se replie en descendant */ - nav - glPlace(), behavior: 'smooth' }); };
 function NvTexte({ i, t }) {
   const g = KW_PATH[i];
   return i < 3 ? <><KwLead a={t(g[2][0])} b={t(g[2][1])} /><ul className="kw-sk">{g[3].map(x => <li key={x}>{t(x)}</li>)}</ul></>
     : <><KwLead a={t("Integrated authorship,")} b={t("a strategic advantage from insight to execution.")} /><div className="kw-why"><p>{t("Because the same person reads the archives, writes the strategy and directs the film, nothing is lost between understanding a Maison and expressing it. The insight drawn from research reaches the final image intact, without being rewritten by successive teams.")}</p><p>{t("Decisions are taken in one conversation instead of passing through a chain of approvals, which shortens every timeline and keeps costs legible. The Maison deals with a single interlocutor who answers for the whole, and confidential material never leaves that circle.")}</p></div></>;
 }
-const scMix = (a, b, f) => a.map((x, i) => x + (b[i] - x) * f);
-/* une seule ligne : elle glisse vers le bas, d'un niveau à l'autre, et le fil se remplit pendant qu'elle descend */
-/* du bleu nuit au doré, sans passer par un bleu clair */
-const GL_BG = [[0, 7, 12, 26, .82], [.9, 11, 16, 32, .82], [1.7, 17, 21, 38, .82], [2.2, 26, 27, 41, .81], [2.55, 40, 37, 45, .8], [2.84, 68, 58, 55, .78], [2.95, 118, 100, 82, .76], [3.05, 174, 154, 125, .78], [3.2, 219, 204, 177, .82], [3.42, 241, 234, 219, .86], [3.8, 250, 248, 245, .88]];
+/* quatre niveaux, le même schéma à chacun : il reste à sa place, et son fil avance jusqu'au niveau quand on y arrive.
+   Les deux premiers sont sur le verre de nuit, les deux suivants sur le verre de jour : les mêmes que #night-panel et #day-zone */
 function Glisse() {
-  const { t } = useRG(); const box = useRef(null), L = useRef(0); const [k, setK] = useState(0), [jr, setJr] = useState(false);
-  useEffect(() => {
-    const b = box.current, f = b.querySelector('.gl-f'), E = [...b.querySelectorAll('.gl-e')], S = [...b.querySelectorAll('.gl-s')], M = S.map(s => [...s.querySelectorAll('.gl-n,.kw-lead,.kw-sk li,.kw-why p')]);
-    const calme = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; let raf = 0, y = -1, avant = 0, cle = '', Y = [], P = [], fh = 0;
-    const mes = () => { const o = b.getBoundingClientRect().top; fh = f.offsetHeight; Y = S.map(s => s.getBoundingClientRect().top - o); P = M.map(l => l.map(e => { const r = e.getBoundingClientRect(); return [r.top - o, r.bottom - o]; })); const H = b.offsetHeight, en = v => { const n = Math.min(3, Math.floor(v)), p = n < 3 ? Y[n + 1] - Y[n] : 620; return Y[n] + (v - n) * p; }; b.style.backgroundImage = 'linear-gradient(' + GL_BG.map(c => 'rgba(' + c.slice(1).join() + ') ' + Math.round(c[0] === 0 ? 0 : Math.min(H, en(c[0]))) + 'px').join() + ')'; };
-    const tour = now => {
-      raf = requestAnimationFrame(tour); const dt = Math.min(80, now - avant || 16); avant = now; const r = b.getBoundingClientRect(); if (y >= 0 && (r.bottom < -100 || r.top > window.innerHeight + 100)) return;
-      const c = b.offsetHeight + 'x' + b.offsetWidth; if (c !== cle) { cle = c; mes(); }
-      const nav = window.innerWidth < 760 ? 72 : 96, lec = nav + glPlace(), q = lec - r.top, n0 = q < Y[1] ? 0 : q < Y[2] ? 1 : 2, u = Math.max(0, Math.min(3, n0 + (q - Y[n0]) / (Y[n0 + 1] - Y[n0]))), i = Math.min(2, Math.floor(u)), g = Math.min(1, Math.max(0, (u - i - .16) / .62)), but = i + g * g * (3 - 2 * g);
-      y = y < 0 || calme ? but : Math.abs(but - y) < .0005 ? but : y + (but - y) * (1 - Math.exp(-dt / 90)); L.current = y;
-      const j = Math.min(2, Math.floor(y)), top = Y[j] + (Y[j + 1] - Y[j]) * (y - j); f.style.transform = 'translate3d(0,' + top.toFixed(1) + 'px,0)';
-      /* le schéma reste en place à chaque niveau déjà passé, rempli jusque-là */
-      E.forEach((e, n) => { const d = top - Y[n]; e.style.opacity = d < 1 ? 0 : (.3 + .7 * Math.min(1, d / (fh * .8))).toFixed(3); e.style.visibility = d < 1 ? 'hidden' : 'visible'; });
-      const or = Math.min(1, Math.max(0, (y - 2.8) / .16)); f.style.setProperty('--l', scMix([236, 231, 221], [44, 38, 34], or).map(Math.round).join());
-      /* le texte s'efface là où la ligne passe et se devine à peine derrière elle ; celui du niveau suivant attend son arrivée */
-      M.forEach((l, n) => { const la = Math.min(1, Math.max(0, (y - n + .3) / .26)); l.forEach((e, m) => { const [a, z] = P[n][m], d = a > top + fh / 2 ? a - top - fh : top - z; e.style.opacity = (la * (.1 + .9 * Math.max(0, Math.min(1, (d + 6) / 40)))).toFixed(3); }); });
-      setK(Math.round(y)); setJr(y > 2.88);
-    };
-    mes(); if (document.fonts) document.fonts.ready.then(mes); raf = requestAnimationFrame(tour); return () => cancelAnimationFrame(raf);
-  }, []);
+  const { t } = useRG();
+  const vers = i => (r, h) => { const v = Math.min(1, Math.max(0, (h * .74 - r.top) / (h * .3))); return i === 0 ? 0 : i - 1 + v * v * (3 - 2 * v); };
+  const niveau = i => <section key={i} className="gl-s"><Fil4 k={i} vers={vers(i)} t={t} /><h3 className="gl-n">{t(NV_NOMS[i][1])}</h3><NvTexte i={i} t={t} /></section>;
   return (
-    <div className="nv gl" ref={box}>
-      <div className="nv-t">{t("Expertise")}</div><p className="nv-p">{t("A single author, from the source to the final cut.")}</p>
-      <div className={"gl-f t" + (jr ? 2 : 0)}><Fil4 k={k} vers={() => L.current} t={t} /></div>
-      {[0, 1, 2, 3].map(i => <section key={i} className={"gl-s" + (i > 2 ? " fin" : i > 1 ? " av" : "")}>{i < 3 && <div className="gl-e" aria-hidden="true"><Fil4 k={i} vers={i} t={t} doux /></div>}<h3 className="gl-n">{t(NV_NOMS[i][1])}</h3><NvTexte i={i} t={t} /></section>)}
+    <div className="nv gl">
+      <div className="gl-p"><div className="nv-t">{t("Expertise")}</div><p className="nv-p">{t("A single author, from the source to the final cut.")}</p>{[0, 1].map(niveau)}</div>
+      <div className="gl-p jour t2">{[2, 3].map(niveau)}</div>
     </div>
   );
 }
