@@ -9,7 +9,7 @@
   <meta name="description" content="Research, strategy and creation for jewellery and watchmaking Maisons. Laura-Rachel Dubos di Fiorini, Creative & Strategic Director, Art & Jewellery Historian. Selected works for De Beers, Cartier, and Chopard." />
   <!-- polices et bibliothèques servies par le site lui-même : la page ne dépend plus de serveurs tiers pour s'afficher -->
   <link rel="preload" href="/lib/fonts/eb-garamond-r-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link id="app-pre" rel="preload" as="script" href="/app/d28761df.js">
+  <link id="app-pre" rel="preload" as="script" href="/app/900b3db8.js">
   <style>
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -619,7 +619,7 @@
     }
   </style>
 
-<link rel="stylesheet" href="/registre.css?v=80">
+<link rel="stylesheet" href="/registre.css?v=82">
 <style id="strip-css">
 /* ===== Bandeau supérieur : manchette en Garamond italique (langues à gauche, LinkedIn et courriel à droite) ===== */
 :root{--sth:41px}
@@ -2797,23 +2797,25 @@ const ET_VUES = [[.145, .62, .13, .5, 1.42], [.43, .36, .17, .42, 1.3], [.69, .4
 function etPhoto() {
   let c = document.getElementById('et-photo');
   if (!c) { c = document.createElement('div'); c.id = 'et-photo'; c.setAttribute('aria-hidden', 'true'); const u = new Image(); u.src = 'bg.jpg'; u.alt = ''; const p = c.appendChild(document.createElement('p')); p.appendChild(document.createElement('div')).appendChild(u); c.appendChild(document.createElement('b')); document.body.insertBefore(c, document.body.firstChild);
-    /* profondeur : la photo recule un peu à l'opposé de la souris */
-    if (window.matchMedia && matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) { let X = 0, Y = 0, x = 0, y = 0, raf = 0; const pas = () => { x += (X - x) * .06; y += (Y - y) * .06; p.style.transform = 'translate3d(' + (-x * 16).toFixed(2) + 'px,' + (-y * 11).toFixed(2) + 'px,0) scale(1.03)'; raf = Math.abs(X - x) + Math.abs(Y - y) > .002 ? requestAnimationFrame(pas) : 0; }; window.addEventListener('pointermove', e => { if (!c.classList.contains('on')) return; X = e.clientX / window.innerWidth * 2 - 1; Y = e.clientY / window.innerHeight * 2 - 1; if (!raf) raf = requestAnimationFrame(pas); }, { passive: true }); }
+    /* la photo en relief : chargée quand la page est prête, posée sur la photo plate */
+    const o = document.createElement('script'); o.src = 'et-relief.js?v=1'; o.onload = () => { try { c.relief = window.EtRelief(c, window.ET_SRC || ['bg.jpg', 'et-prof.png?v=1', 'et-fond.jpg?v=1']); } catch (e) { } if (c.relief) { c.cadre && c.relief.vue(...c.cadre, true); c.relief.entre(c.classList.contains('on')); } }; document.head.appendChild(o);
+    if (window.matchMedia && matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) window.addEventListener('pointermove', e => { c.relief && c.classList.contains('on') && c.relief.souris(e.clientX / window.innerWidth * 2 - 1, e.clientY / window.innerHeight * 2 - 1); }, { passive: true });
   }
   return c;
 }
-function etVue(k) {
+function etVue(k, saut) {
   const c = etPhoto(), W = window.innerWidth, H = window.innerHeight, tel = W < 760, v = ET_VUES[k], z = v[4] * (tel ? .8 : 1), w = Math.max(W, H * 1.5) * z, h = w / 1.5, bx = tel ? .5 : v[2], by = tel ? .4 : v[3];
-  const x = Math.max(W - w, Math.min(0, bx * W - v[0] * w)), y = Math.max(H - h, Math.min(0, by * H - v[1] * h)), base = Math.max(W, H * 1.5) * 1.42, d = c.querySelector('div'), l = c.lastChild, L = (tel ? [[.2, .3], [.4, .34], [.62, .3], [.85, .22]] : [[.1, .46], [.2, .36], [.84, .52], [.88, .3]])[k];
+  const x = Math.max(W - w, Math.min(0, bx * W - v[0] * w)), y = Math.max(H - h, Math.min(0, by * H - v[1] * h)), base = Math.max(W, H * 1.5) * 1.42, d = c.querySelector('div'), l = c.querySelector('b'), L = (tel ? [[.2, .3], [.4, .34], [.62, .3], [.85, .22]] : [[.1, .46], [.2, .36], [.84, .52], [.88, .3]])[k];
   c.style.setProperty('--lum', (tel ? [.56, .6, .66, .78] : [.58, .62, .7, .84])[k]);
   /* la lumière se pose sur le détail de la photo qui répond à l'étape */
   l.style.transform = 'translate3d(' + (L[0] * W).toFixed(0) + 'px,' + (L[1] * H).toFixed(0) + 'px,0)';
+  c.cadre = [x, y, w, h, k]; c.relief && c.relief.vue(x, y, w, h, k, saut);
   d.style.width = base + 'px'; d.style.height = base / 1.5 + 'px'; d.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) scale(' + (w / base).toFixed(4) + ')';
 }
 /* les quatre étapes sur un seul carré : on clique un nom, le fil se remplit, le trait d'or glisse sous le nom et le texte change */
 const ET_MOT = { en: ["Next step", "Previous step", "Back to the start"], fr: ["Étape suivante", "Étape précédente", "Revenir au début"], it: ["Passo successivo", "Passo precedente", "Torna all’inizio"], zh: ["下一步", "上一步", "回到开头"] };
 const EtFleche = ({ g }) => <svg className={"et-f" + (g ? " g" : "")} width="46" height="12" viewBox="0 0 46 12" aria-hidden="true"><path d="M0 6H45M39.5.8 45 6 39.5 11.2" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" /></svg>;
-function Etapes({ im }) {
+function Etapes() {
   const { t } = useRG(); const M = ET_MOT[React.useContext(LangContext)] || ET_MOT.en; const [k, setK] = useState(0); const box = useRef(null), tx = useRef(null), kk = useRef(0), souligne = useRef(null);
   kk.current = k;
   const aller = i => { setK(Math.max(0, Math.min(3, i))); const y = box.current.getBoundingClientRect().top, h = window.innerWidth < 760 ? 84 : 104; if (y < h - 30) window.scrollTo({ top: window.scrollY + y - h, behavior: 'smooth' }); };
@@ -2822,15 +2824,15 @@ function Etapes({ im }) {
     const haut = () => { T.style.height = window.innerWidth < 760 ? T.children[kk.current].offsetHeight + 'px' : '';  };
     const trait = () => { const n = b.querySelector('.et-c.ici span'), v = b.querySelector('.et-v'), O = v.parentNode.getBoundingClientRect(), q = n.getBoundingClientRect(); v.style.transform = 'translateX(' + (q.left - O.left).toFixed(1) + 'px)'; v.style.width = q.width.toFixed(1) + 'px'; }; souligne.current = trait;
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => box.current && trait());
-    haut(); trait(); const ro = new ResizeObserver(() => { haut(); trait(); }); [...T.children, b, ...b.querySelectorAll('.et-c span')].forEach(e => ro.observe(e)); const cadre = () => etVue(kk.current); cadre(); window.addEventListener('resize', cadre); window.addEventListener('resize', haut);
-    const io = new IntersectionObserver(l => { document.documentElement.classList.toggle('et-vu', l[0].isIntersecting); etPhoto().classList.toggle('on', l[0].isIntersecting); if (l[0].isIntersecting) b.querySelector('.et-fil').dataset.la = '1'; }, { threshold: .35 }); io.observe(b);
-    return () => { ro.disconnect(); io.disconnect(); window.removeEventListener('resize', haut); window.removeEventListener('resize', cadre); const c = document.getElementById('et-photo'); c && c.classList.remove('on'); };
+    haut(); trait(); const ro = new ResizeObserver(() => { haut(); trait(); }); [...T.children, b, ...b.querySelectorAll('.et-c span')].forEach(e => ro.observe(e)); const cadre = () => etVue(kk.current, true); cadre(); window.addEventListener('resize', cadre); window.addEventListener('resize', haut);
+    const io = new IntersectionObserver(l => { document.documentElement.classList.toggle('et-vu', l[0].isIntersecting); const c = etPhoto(); c.classList.toggle('on', l[0].isIntersecting); c.relief && c.relief.entre(l[0].isIntersecting); if (l[0].isIntersecting) b.querySelector('.et-fil').dataset.la = '1'; }, { threshold: .35 }); io.observe(b);
+    return () => { ro.disconnect(); io.disconnect(); window.removeEventListener('resize', haut); window.removeEventListener('resize', cadre); const c = document.getElementById('et-photo'); if (c) { c.classList.remove('on'); c.relief && c.relief.entre(false); } };
   }, []);
   useEffect(() => { souligne.current && souligne.current(); const T = box.current.querySelector('.et-tx'); if (window.innerWidth < 760) T.style.height = T.children[k].offsetHeight + 'px'; etVue(k); }, [k]);
   useEffect(() => () => document.documentElement.classList.remove('et-vu'), []);
   const nom = i => t(NV_NOMS[i][1]), glisse = { onTouchStart: e => { tx.current = [e.touches[0].clientX, e.touches[0].clientY]; }, onTouchEnd: e => { if (!tx.current) return; const dx = e.changedTouches[0].clientX - tx.current[0], dy = e.changedTouches[0].clientY - tx.current[1]; tx.current = null; if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy) * 1.4) aller(k + (dx < 0 ? 1 : -1)); } };
   return (
-    <div className={"nv et et-k" + k + (im === 2 ? " et-net" : "")} ref={box} role="group" aria-label={t("Expertise")} onKeyDown={e => { if (e.key === 'ArrowRight') aller(k + 1); if (e.key === 'ArrowLeft') aller(k - 1); }} {...glisse}>
+    <div className={"nv et et-k" + k} ref={box} role="group" aria-label={t("Expertise")} onKeyDown={e => { if (e.key === 'ArrowRight') aller(k + 1); if (e.key === 'ArrowLeft') aller(k - 1); }} {...glisse}>
       <div className="gl-nu" />
       <div className="et-p t0">
         <div className="nv-t">{t("Expertise")}</div><p className="nv-p">{t("A single author, from the source to the final cut.")}</p>
@@ -2842,8 +2844,6 @@ function Etapes({ im }) {
     </div>
   );
 }
-/* essai : ?im=1 (verre de nuit) | 2 (verre plus transparent), à retirer après le choix */
-function EtEssai() { const [m, setM] = useState(+(/[?&]im=([12])/.exec(window.location.search) || [0, 1])[1]); useEffect(() => { window.__et = setM; }, []); return <Etapes key={m} im={m} />; }
 /* l'agence */
 function Profile() {
   const { L, t } = useRG(); const ag = (RG[React.useContext(LangContext)] || RG.en).ag;
@@ -2855,7 +2855,7 @@ function Profile() {
   ];
   return (
     <Calques nuit={<h1 style={{ fontFamily: "'EB Garamond',serif", fontSize: "clamp(46px, 6vw, 80px)", fontWeight: 400, fontStyle: "italic", lineHeight: 1.1, margin: 0, letterSpacing: "0.02em", textAlign: "center" }}>Di Fiorini</h1>} sous={<span className="ag-st">Research<i>•</i>Strategy<i>•</i>Creation</span>} phrase={L.phrase} intro={L.doText} titre={ag}>
-      <EtEssai />
+      <Etapes />
       <AboutSections sections={parts} tabs={[L.offers, L.atout, t("Clients")]} />
     </Calques>
   );
