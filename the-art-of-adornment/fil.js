@@ -1,11 +1,12 @@
 /* The Art of Adornment · LE TRAIT, à gauche de la une (choisi par Laura-Rachel le 28 décembre 2026 : « L'encre dans les lettres »).
    Les cinq rubriques à la verticale, en petites capitales, posées dans un trait d'un demi-point qui s'ouvre pour elles. À mesure que l'on descend,
-   l'encre suit le trait puis passe dans les lettres de la rubrique suivante ; l'encart que l'on regarde paraît dessous, en italique.
+   l'encre suit le trait puis passe dans les lettres de la rubrique suivante ; son encart (Lexique, Atlas…) paraît dessous dès qu'elle s'ouvre, en italique, et s'écrit à son tour jusqu'à ce qu'on y arrive.
+   Homo adornatus en a trois : ils se succèdent. Essais : ?fw=2 la rubrique en cours grandit, ?fw=3 le trait s'efface au loin.
    Ni or ni lueur. À partir de 1100 px ; le téléphone n'en a pas. ?fv=0 le retire. */
 (function () {
   'use strict';
   var B = window.TAOA, H = document.documentElement; if (!B || !B.host || /[?&]fv=0/.test(location.search)) return;
-  var host = B.host, large = matchMedia('(min-width:1100px)'); H.classList.add('fv');
+  var host = B.host, large = matchMedia('(min-width:1100px)'); H.classList.add('fv'); var FW = (location.search.match(/[?&]fw=([23])/) || [])[1]; if (FW) H.classList.add('fw' + FW);
   window.TAOA_SEUIL = function () { return large.matches ? innerHeight * .45 : B.nav.getBoundingClientRect().height + 110; };
   var R = ['heritage', 'diamonds', 'markets', 'maisons', 'clients'], EN = [
     ['heritage', '.tf', { fr: 'Le Fil des âges', en: 'The Thread of Ages', it: 'Il filo delle età', zh: '时光之线' }],
@@ -62,7 +63,10 @@
     var h = innerHeight, m = h * .45, v = q('.pv-ct .vit', host), fin = v ? v.getBoundingClientRect().bottom : 1e6, T = P.map(function (p) { return p.el.getBoundingClientRect().top - m; });
     var vis = H.classList.contains('nv-une') && T[0] < h * .2 && fin > h * .55; H.classList.toggle('fv-vu', vis); if (!vis) return;
     var nh = Math.round(B.nav.getBoundingClientRect().bottom); if (nh !== nav) { nav = nh; H.style.setProperty('--fv-h', Math.max(48, nh) + 'px'); tenue(); }
-    var i = 0, j = -1; T.forEach(function (t, k) { if (t <= 0) i = k; }); P[i].e.forEach(function (e, k) { if (e.el.getBoundingClientRect().top <= m) j = k; });
+    var i = 0, j = 0; T.forEach(function (t, k) { if (t <= 0) i = k; });
+    /* l'encart de la rubrique : le premier dès l'ouverture, puis le suivant quand le précédent est passé ; son encre avance jusqu'à ce qu'on y arrive */
+    var E = P[i].e.map(function (e) { return e.el.getBoundingClientRect(); }); E.forEach(function (b, k) { if (k && E[k - 1].bottom <= m) j = k; });
+    if (E[j]) { var d0 = j ? E[j - 1].bottom - m : T[i], d1 = E[j].top - m; P[i].e[j].o.style.setProperty('--u', (Math.max(0, Math.min(1, d1 <= d0 ? 1 : -d0 / (d1 - d0))) * 130 - 15).toFixed(1) + '%'); }
     if (der !== i + '|' + j) { der = i + '|' + j; P.forEach(function (p, n) { p.m.classList.toggle('on', n === i); p.m.classList.toggle('lu', n < i); p.e.forEach(function (e, z) { e.o.classList.toggle('on', n === i && z === j); }); }); }
     /* entre deux noms, le trait se dessine à mesure que l'on descend */
     var A = h * .3;   /* le trait arrive au nom un peu avant la rubrique, puis l'encre descend dans les lettres */
@@ -70,6 +74,8 @@
       var b = n < 4 ? T[n + 1] - A : fin - h, u = Math.max(0, Math.min(1, -T[n] / Math.max(1, b - T[n]))); p.t.style.transform = 'scaleY(' + u.toFixed(4) + ')';
       p.m.style.setProperty('--u', (n ? Math.max(0, Math.min(1, 1 - T[n] / A)) * 130 - 15 : 115).toFixed(1) + '%');
     });
+    /* ?fw=3 : la clarté suit la rubrique en cours, le reste du trait s'efface doucement */
+    if (FW === '3') { var C = P.map(function (p) { var o = p.e.filter(function (e) { return e.o.classList.contains('on'); })[0], c = p.m.getBoundingClientRect(); return (c.top + (o ? o.o.getBoundingClientRect().bottom : c.bottom)) / 2; }), k = i < 4 ? Math.max(0, 1 - T[i + 1] / (h * .22)) : 0; k = k * k * (3 - 2 * k); ax.style.setProperty('--y', (C[i] + (C[Math.min(4, i + 1)] - C[i]) * k).toFixed(1) + 'px'); }
     /* tout commence avec la feuille de la première rubrique ; sur les peintures, chaque mot se dissout dans le trait, puis revient */
     var t0 = haut(P[0].el), a = q('.tf iframe', host), b = q('.pv-ct .vtb', host), Z = []; box.style.clipPath = t0 > 0 ? 'inset(' + t0.toFixed(1) + 'px 0 0 0)' : 'none';
     if (a) { a = a.getBoundingClientRect(); if (a.height) Z.push([a.top, Math.min(a.bottom, haut(P[1].el))]); }

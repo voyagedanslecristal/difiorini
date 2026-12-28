@@ -36,8 +36,9 @@
 .fv-o{width:calc(clamp(13.5px,1.06vw,16px) + 8px);display:grid;grid-template-columns:100%;grid-template-rows:0fr;flex:none;opacity:0;transform:translateX(-46%);transition:grid-template-rows .9s cubic-bezier(.3,.7,.15,1),opacity .5s}
 .fv-o>div{overflow:hidden;min-height:0}
 .fv-o.on{grid-template-rows:1fr;opacity:1;transition:grid-template-rows .9s cubic-bezier(.3,.7,.15,1),opacity .8s .25s}
-.fv-e{padding:0 4px clamp(11px,1.6vh,19px)!important;font:italic 400 clamp(13.5px,1.06vw,16px)/1 'EB Garamond','Noto Serif SC',serif;letter-spacing:.03em;color:#5E564A;transition:color .6s}
-.fv-e:hover{color:#1F1B17}
+.fv-e{padding:0 4px clamp(11px,1.6vh,19px)!important;font:italic 400 clamp(13.5px,1.06vw,16px)/1 'EB Garamond','Noto Serif SC',serif;letter-spacing:.03em;color:#5E564A}
+.fv-e span{background:linear-gradient(180deg,#5E564A calc(var(--u,0%) - 14%),#A3957E calc(var(--u,0%) + 14%));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.fv-e:hover span{-webkit-text-fill-color:#1F1B17}
 .fv-a p:lang(zh){letter-spacing:.2em}
 
 /* fenêtres basses */
@@ -45,3 +46,11 @@
 .fv-tass .fv-e{letter-spacing:.01em;font-size:clamp(13px,1vw,15px);padding-bottom:9px!important}
 .fv-mini .fv-n{font-size:10px;letter-spacing:.1em;padding:6px 4px calc(6px - .1em)!important}
 .fv-mini .fv-e{font-size:12.5px;letter-spacing:0;padding-bottom:7px!important}
+
+/* essai ?fw=2 : la rubrique en cours grandit */
+.fw2 .fv-n{transition:--fa .9s,font-size .9s cubic-bezier(.3,.7,.15,1),letter-spacing .9s cubic-bezier(.3,.7,.15,1)}
+.fw2 .fv-n.on{font-size:clamp(15px,1.24vw,19px);letter-spacing:.17em}
+.fw2 .fv-e{font-size:clamp(14px,1.14vw,17.5px)}
+.fw2 .fv-o{width:calc(clamp(14px,1.14vw,17.5px) + 8px)}
+/* essai ?fw=3 : le trait s'efface au loin */
+.fw3 .fv-a{-webkit-mask:linear-gradient(rgba(0,0,0,.18) calc(var(--y) - 40vh),#000 calc(var(--y) - 11vh),#000 calc(var(--y) + 11vh),rgba(0,0,0,.18) calc(var(--y) + 40vh));mask:linear-gradient(rgba(0,0,0,.18) calc(var(--y) - 40vh),#000 calc(var(--y) - 11vh),#000 calc(var(--y) + 11vh),rgba(0,0,0,.18) calc(var(--y) + 40vh))}
