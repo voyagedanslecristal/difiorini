@@ -1,12 +1,12 @@
 /* The Art of Adornment · LE TRAIT, à gauche de la une (choisi par Laura-Rachel le 28 décembre 2026 : « L'encre dans les lettres »).
-   Les cinq rubriques à la verticale, en petites capitales, posées dans un trait d'un demi-point qui s'ouvre pour elles. À mesure que l'on descend,
+   Les cinq rubriques à la verticale, en petites capitales, posées dans un trait fin qui s'ouvre pour elles. À mesure que l'on descend,
    l'encre suit le trait puis passe dans les lettres de la rubrique suivante ; son encart (Lexique, Atlas…) paraît dessous dès qu'elle s'ouvre, en italique, et s'écrit à son tour jusqu'à ce qu'on y arrive.
-   Homo adornatus en a trois : ils se succèdent. Le trait et les noms s'effacent loin de la rubrique en cours.
+   Homo adornatus en a trois : ils se succèdent. Rien ne pâlit : « pas suffisamment visible », puis « Tout à l'encre » (28 décembre au soir).
    Ni or ni lueur. À partir de 1100 px ; le téléphone n'en a pas. ?fv=0 le retire. */
 (function () {
   'use strict';
   var B = window.TAOA, H = document.documentElement; if (!B || !B.host || /[?&]fv=0/.test(location.search)) return;
-  var host = B.host, large = matchMedia('(min-width:1100px)'); H.classList.add('fv'); var FX = (location.search.match(/[?&]fx=([123])/) || [0, '1'])[1]; H.classList.add('fx' + FX);   /* 28 décembre au soir : « pas suffisamment visible » ; essais ?fx=1 à 3 */
+  var host = B.host, large = matchMedia('(min-width:1100px)'); H.classList.add('fv');
   window.TAOA_SEUIL = function () { return large.matches ? innerHeight * .45 : B.nav.getBoundingClientRect().height + 110; };
   var R = ['heritage', 'diamonds', 'markets', 'maisons', 'clients'], EN = [
     ['heritage', '.tf', { fr: 'Le Fil des âges', en: 'The Thread of Ages', it: 'Il filo delle età', zh: '时光之线' }],
@@ -41,7 +41,7 @@
     ax = document.createElement('div'); ax.className = 'fv-a'; M = []; box.appendChild(ax);
     trait(null);
     P.forEach(function (p) {
-      p.m = mot('fv-n', p.n, p.el); ax.appendChild(p.m); p.g = mesure(p.n, ''); p.a = mesure(p.n, ' on');
+      p.m = mot('fv-n', p.n, p.el); ax.appendChild(p.m);
       p.e.forEach(function (e) { var o = document.createElement('div'); o.className = 'fv-o'; o.appendChild(document.createElement('div')).appendChild(mot('fv-e', e.n, e.el)); ax.appendChild(o); e.o = o; });
       trait(p);
     });
@@ -53,10 +53,9 @@
   function tenue() {
     var c = getComputedStyle(ax), d = innerHeight - parseFloat(c.paddingTop) - parseFloat(c.paddingBottom) - 6 * 12;
     function regle(a, b) { box.style.setProperty('--s', a.toFixed(3)); box.style.setProperty('--k', b.toFixed(3)); }
-    function besoin() { var N = 0, X = 0; P.forEach(function (p) { N += p.g.offsetHeight; var x = p.a.offsetHeight - p.g.offsetHeight; p.e.forEach(function (e) { X = Math.max(X, x + e.o.firstChild.firstChild.offsetHeight); }); }); return N + X; }
+    function besoin() { var N = 0, X = 0; P.forEach(function (p) { N += p.m.offsetHeight; p.e.forEach(function (e) { X = Math.max(X, e.o.firstChild.firstChild.offsetHeight); }); }); return N + X; }
     regle(1, 1); var a = besoin(); if (a <= d) return; regle(.15, 1); var b = besoin(); if (b <= d) regle(.15 + .85 * (d - b) / Math.max(1, a - b), 1); else regle(.15, Math.max(.8, d / b));
   }
-  function mesure(t, c) { var x = document.createElement('p'); x.className = 'fv-n fv-mes' + c; x.appendChild(document.createElement('span')).textContent = t; box.appendChild(x); return x; }
   function trait(p) { var d = document.createElement('div'); d.className = 'fv-s'; d.innerHTML = '<i></i>'; ax.appendChild(d); if (p) p.t = d.firstChild; }
   function mot(c, t, e) { var x = document.createElement('p'); x.className = c; x.appendChild(document.createElement('span')).textContent = t; x.addEventListener('click', function () { aller(e); }); M.push(x); return x; }
 

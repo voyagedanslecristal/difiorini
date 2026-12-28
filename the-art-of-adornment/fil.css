@@ -39,12 +39,3 @@
 .fv-e span{background:linear-gradient(180deg,#2E2822 calc(var(--u,0%) - 14%),#7B6E5B calc(var(--u,0%) + 14%));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .fv-e:hover span{-webkit-text-fill-color:#1F1B17}
 .fv-n:lang(zh){--l:.2em}
-.fv-mes{position:absolute!important;left:0;top:0;margin:0;writing-mode:vertical-rl;white-space:nowrap;visibility:hidden;pointer-events:none;transition:none!important}
-
-/* essai 2 : le rouge de la barre du haut, sur le trait et la rubrique en cours */
-.fx2 .fv-s i{background:#A12C1C}
-.fx2 .fv-n.on{--fa:#A12C1C}
-/* essai 3 : la rubrique en cours en grand */
-.fx3 .fv-n{transition:--fa .9s,font-size .9s cubic-bezier(.3,.7,.15,1),letter-spacing .9s cubic-bezier(.3,.7,.15,1)}
-.fx3 .fv-n{--c:clamp(11.5px,.9vw,14.5px);--l:.17em;--p:clamp(6px,.9vh,12px)}
-.fx3 .fv-n.on{font-family:'Libre Caslon Display','Noto Serif SC',serif;--c:clamp(23px,1.85vw,29px);--l:.09em}
