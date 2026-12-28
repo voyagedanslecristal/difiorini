@@ -63,7 +63,7 @@
     ' vec3 qc=mix(q,mix(vec3(1.,.998,.99),vec3(.97,.965,.955),N),mix(mix(.52,.84,N),mix(.30,.55,N),m2));qc+=.05*(1.-smoothstep(-1.,.4,(p.y-P.y)/P.w));qc*=1.-.12*exp(i2/(2.4*D))*(.3+.7*ba);' +
     /* le verre teinté : la lumière entre par le haut, traverse, et s'amasse au pied */
     ' q=mix(q,q*q*1.12,.85)*pow(T,vec3(mix(.78,1.,smoothstep(0.,.6,t2))+.10*(1.-v2)));q+=A*(.26*exp(i2/(2.6*D))*pow(ba,1.3)+.05*exp(i2/(3.*D))+.075*smoothstep(-.1,1.,v2)*smoothstep(-.1,1.,v2));' +
-    ' q+=mix(vec3(1.),A,.25)*(.17*r2*(1.-.8*smoothstep(-1.,.9,v2))+.055*(1.-smoothstep(-1.,-.15,v2)));q=mix(q,qc,I);' +
+    ' q+=mix(vec3(1.),A,.25)*(.17*r2*(1.-.8*smoothstep(-1.,.9,v2))+.055*(1.-smoothstep(-1.,-.15,v2)));qc+=mix(.13,.05,N)*r2*(1.-.85*smoothstep(-1.,.9,v2));q=mix(q,qc,I);' +
     ' float f2=exp(-pow((d2+.8*D)/(.52*D),2.));q+=f2*(mix(.62,1.,I)*pow(ha,1.5)+mix(.34,.6,I)*pow(ba,2.2)+.06);' +
     ' c=mix(c,q,clamp(.5-d2,0.,1.));}float a=clamp(.5-d,0.,1.);gl_FragColor=vec4(clamp(c,0.,1.)*a,a)+ex*(1.-a);}';
 

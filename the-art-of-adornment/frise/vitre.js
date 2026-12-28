@@ -7,7 +7,7 @@
    aux traits affinés, à moitié derrière le verre : ses lettres s'y brisent, comme derrière une vraie vitre (verre.js). Quand on change d'époque, une lumière passe dans le verre,
    le nom descend tout entier derrière lui et le suivant en monte. Dans le verre : le fil des années, à gauche, et les dates de l'époque, sous son nom. Aucun bijou, aucun nom d'œuvre.
    La main tire le fil des années, une flèche en montre la suite, un clic mène à l'année ; le nom de l'époque, quand on le touche, ouvre à la place des années la liste des dix.
-   Les deux actions tiennent sur une seule lame de verre clair, en haut à droite : le paysage se voit et se courbe au travers ; une lentille de verre fumé glisse sous celle que l'on désigne.
+   Les deux actions tiennent sur une seule lame de verre clair, en haut à droite : le paysage se voit et se courbe au travers ; une lentille de cristal glisse sous celle que l'on désigne.
    habillage.js garde la main sur la scène, le titre et le verre ; il appelle gauche() (la place et le corps du titre, ce qu'il faut au-dessus du verre), plaque() (la hauteur de la
    vitre), pose() (mise en place), suit() (à chaque image) et titre() (autre langue). decors.js appelle ZAPRES à chaque image, juste après avoir peint le paysage. */
 (function () {
@@ -22,14 +22,10 @@
   /* le nom des époques : une seule lettre, la capitale romaine (Cinzel aux traits affinés, réduite aux signes des dix noms). CAP : la hauteur de ses capitales pour un corps de 1 ;
      HC : leur hauteur dans une fenêtre de 1262 pixels de haut ; PD : la part qui passe derrière le verre (l'arête passe entre la barre du E, dessous, et le haut des boucles : jamais au ras d'une barre) ; AP : l'approche */
   var CAP = .701, HC = 60, PD = .57, AP = .035, ROM = '"Fil romain","Noto Serif SC",Georgia,serif', ZV = window.ZVERRE;
-  /* la lentille des deux actions : sa teinte, celle que prend la lumière à son bord, et si elle est claire (1 : verre fumé ; ?va=2 : bleu nuit ; ?va=3 : cristal) */
-  var VA = +(/[?&]va=([1-3])/.exec(location.search) || [0, 1])[1], TE, EN;
-  function choix(v) {
-    VA = v; TE = [[[.21, .17, .14], [1, .75, .48], 0], [[.13, .175, .36], [.5, .66, 1], 0], [[.9, .9, .9], [1, 1, 1], 1]][v - 1];
-    EN = v === 2 ? ['#1B2549', [.09, .125, .27]] : ['#241C15', [.15, .11, .075]];      // l'encre du nom, à l'air libre et derrière le verre
-    de.style.setProperty('--vn', EN[0]); de.classList.toggle('cri', !!TE[2]);
-  }
-  choix(VA);
+  /* la lentille des deux actions, en cristal (choisi le 28 décembre, à 12 h 46, devant trois verres : fumé, bleu nuit, cristal) : sa teinte, celle que prend la lumière à son bord, et si elle est claire (1).
+     EN : l'encre du nom, à l'air libre et derrière le verre */
+  var TE = [[.9, .9, .9], [1, 1, 1], 1], EN = ['#241C15', [.15, .11, .075]];
+  de.style.setProperty('--vn', EN[0]); de.classList.add('cri');
   /* les dates de chaque époque, celles du voyage lui-même (temps.js), et les noms dans les autres langues de la revue */
   var BD = [[0, -3000], [-3000, 476], [476, 1492], [1492, 1600], [1600, 1715], [1715, 1789], [1789, 1914], [1910, 1940], [1945, 1975], [1975, 0]],
     DA = { fr: ['avant #', 'de # à %', 'depuis #'], en: ['before #', '# to %', 'since #'], it: ['prima del #', 'dal # al %', 'dal #'], zh: ['# 以前', '# 至 %', '# 至今'] },
@@ -228,7 +224,6 @@
     }
     IM.addEventListener('pointerdown', function () { apv = 1; }); ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (e) { IM.addEventListener(e, function () { apv = 0; if (e === 'pointerleave') mx0 = null; }); }); IM.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') mx0 = e.clientX; });
     /* le verre des actions, et celui de « Sortir » en immersion : la même toile passe de l'un à l'autre. Appelé par decors.js à chaque image, le paysage à peine peint */
-    window.__va = function (v) { choix(v); mt = ''; };                // le temps des essais : passer d'un verre à l'autre sans recharger
     if (VH) window.ZAPRES = function (cv, L, st, LS, HS) {
       var i = de.classList.contains('imm'), h = i ? d.querySelector('button.zso') : IM, r, k = ++vk, D, m, N, b; if (!h) return;
       if (VH.mort()) { if (hote) hote.classList.remove('ve'); hote = null; window.ZAPRES = null; return; }
@@ -238,7 +233,7 @@
       b = m.x + ',' + (r.left - m.x).toFixed(2) + ',' + m.w; if (CV._p !== b + i) { CV._p = b + i; CV.style.left = (m.x - r.left).toFixed(3) + 'px'; CV.style.top = (m.y - r.top).toFixed(3) + 'px'; CV.style.width = m.w + 'px'; CV.style.height = m.h + 'px'; }
       N = sm(171.2, 172.1, st.z); b = mx0 != null && !i ? (mx0 - r.left - r.width / 2) * .55 + 34 : -r.width * .5 + 88 + 26 * Math.sin(st.z * .55); RB = vers(RB, b, 260); if (Math.abs(RB - b) < .2) RB = b;
       b = r.height / 2 - (tel ? 4 : r.height > 53 ? 6 : 5) - .9 * ap; var c0 = r.left - m.x, cy = r.top - m.y + r.height / 2, P = i || !PX ? [-500, cy, 10, 10] : [c0 + (PX[0] + PX[1]) / 2, cy, (PX[1] - PX[0]) / 2 - 1.3 * ap, b], I = Math.max(TE[2], N);
-      var re = VH.tire(cv, L, st.it, m, LS, HS, D, { k: [P.map(function (v) { return v.toFixed(2); }), RB.toFixed(1), N.toFixed(3), i, VA].join(), C: [c0 + r.width / 2, cy, r.width / 2, r.height / 2], P: P, L: [-.45, -.9], B: RB, N: N, I: I, T: TE[0], A: TE[1] });
+      var re = VH.tire(cv, L, st.it, m, LS, HS, D, { k: [P.map(function (v) { return v.toFixed(2); }), RB.toFixed(1), N.toFixed(3), i].join(), C: [c0 + r.width / 2, cy, r.width / 2, r.height / 2], P: P, L: [-.45, -.9], B: RB, N: N, I: I, T: TE[0], A: TE[1] });
       if (VH.la() && !h.classList.contains('ve')) h.classList.add('ve'); return re;
     };
     IM.addEventListener('pointerover', function (e) { if (e.pointerType !== 'mouse') return; var b = e.target.closest && e.target.closest('button'); if (b && b !== su) { su = b; pilule(); } }); IM.addEventListener('pointerleave', function () { if (su) { su = null; pilule(); } });
