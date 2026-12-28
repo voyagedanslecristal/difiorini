@@ -145,7 +145,7 @@
     /* la place du titre, et ce que le nom de l'époque demande au-dessus du verre ; w1 : la largeur du titre à 100 pixels. Au téléphone, le titre, petit, se tient au-dessus du nom */
     function gauche(t, b, w1) {
       var L = K.clientWidth; tel = t; W = L; PQ = t ? .43 : PD; s = t ? cl(Math.min(innerHeight / 763, L / 416), .8, 1.1) : cl(Math.min(innerHeight / 1262, L / 1100), .62, 1.12); GA = t ? 16 : Math.round(36 * Math.max(.7, Math.min(1, L / 1100)));
-      return t ? { x: GA, corps: 15 * s, haut: 0, sur: SU = 27 * s } : { x: GA, corps: Math.min(47.5 * s, 38 * L / w1), haut: 48 * s };
+      return t ? { x: GA, corps: 15 * s, haut: 0, sur: SU = 27.5 * s } : { x: GA, corps: Math.min(47.5 * s, 38 * L / w1), haut: 48 * s };
     }
     function plaque() { ck = ''; HK = Math.round(tel ? 43 * s : 9 + 66 * s); return HK; }
     function pose() {
@@ -153,10 +153,10 @@
       tb = A.titreBoite().right - kr.left; L0 = GA; yB = HK - (tel ? 11.5 * s : 8 + 7 * s); m = tel ? .5 * s : s;
       /* le nom de l'époque, à droite, sa dernière lettre à l'aplomb des dates ; au téléphone, à gauche, sous le titre */
       h = kr.top - br.top + .7 + 60; H.style.left = (kr.left - br.left).toFixed(2) + 'px'; H.style.width = kr.width.toFixed(2) + 'px'; H.style.top = '-60px'; H.style.height = h.toFixed(2) + 'px'; V.style.setProperty('--vf', (tel ? 1.15 : cl(1.7 * s, 1.2, 1.9)).toFixed(2) + 'px');
-      z = tel ? W - 2 * GA : W - GA - Math.max(tb + 56 * s, W * .4);
+      z = tel ? W - 2 * GA : W - GA - Math.max(tb + 56 * s, W * .4); var sin = langue() === 'zh';      // un caractère chinois emplit presque son corps et descend sous la ligne : son pied se pose là où se posent les capitales
       for (k = 0; k < n; k++) {
-        a2(MH[k], nomEp(k)); a2(MV[k], nomEp(k)); y = HC * m; f = y / CAP; MH[k].style.fontSize = f.toFixed(2) + 'px'; q = bords(MH[k].textContent, f); w = larg(MH[k]) - AP * f - q[1]; if (w > z) { f *= z / w; y *= z / w; q[0] *= z / w; w = z; } MH[k].style.fontSize = MV[k].style.fontSize = f.toFixed(2) + 'px';
-        x = tel ? GA - q[0] : W - GA - w; b = ligne(MH[k]); pose1(MH[k], x, h + y * PQ - b); pose1(MV[k], x, y * PQ - b); HA[k] = y * (1 - PQ) + y * .36 + 3; BX[k] = [x, w, y * (1 - PQ) + y * .3, y * PQ];
+        a2(MH[k], nomEp(k)); a2(MV[k], nomEp(k)); y = HC * m; f = y / (sin ? .9 : CAP); MH[k].style.fontSize = f.toFixed(2) + 'px'; q = bords(MH[k].textContent, f); w = larg(MH[k]) - AP * f - q[1]; if (w > z) { f *= z / w; y *= z / w; q[0] *= z / w; w = z; } MH[k].style.fontSize = MV[k].style.fontSize = f.toFixed(2) + 'px';
+        x = tel ? GA - q[0] : W - GA - w; b = ligne(MH[k]) + (sin ? f * .08 : 0); pose1(MH[k], x, h + y * PQ - b); pose1(MV[k], x, y * PQ - b); HA[k] = y * (1 - PQ) + y * .36 + 3; BX[k] = [x, w, y * (1 - PQ) + y * .3, y * PQ];
       }
       /* le fil des années, à gauche, sous le titre : un même pas, un peu plus d'air entre deux époques ; à droite, les dates de l'époque */
       f = tel ? 14.5 * s : 10.6 + 6.4 * s; P = tel ? Math.max(50, 56 * s) : 14 + 58 * s;
