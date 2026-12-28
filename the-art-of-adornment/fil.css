@@ -30,6 +30,9 @@
 .fv-n span{background:linear-gradient(180deg,var(--fa) calc(var(--u,0%) - 14%),#6F6352 calc(var(--u,0%) + 14%));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .fv-n:hover span{-webkit-text-fill-color:#1F1B17}
 
+/* le fond des lettres déborde sur les côtés : sans cela, Safari rogne les accents et les jambages */
+.fv-n span,.fv-e span{padding-left:5px;padding-right:5px}
+
 /* l'encart que l'on regarde */
 /* sa largeur est donnée : Safari la calcule mal pour un texte vertical */
 .fv-o{width:calc(clamp(15px,1.24vw,19px) + 8px);display:grid;grid-template-columns:100%;grid-template-rows:0fr;flex:none;opacity:0;transform:translateX(-46%);transition:grid-template-rows .9s cubic-bezier(.3,.7,.15,1),opacity .5s}
@@ -39,3 +42,44 @@
 .fv-e span{background:linear-gradient(180deg,#2E2822 calc(var(--u,0%) - 14%),#7B6E5B calc(var(--u,0%) + 14%));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .fv-e:hover span{-webkit-text-fill-color:#1F1B17}
 .fv-n:lang(zh){--l:.2em}
+
+/* ───── À l'essai : « clairement serré à gauche, et mieux fait ». ?fz=1, 2, 3 (classes fv-z et fz1…fz3 sur <html> ; pas « fz », que essai.css emploie) ; sans ?fz=, rien de ce qui suit ne joue.
+   En commun : une lettre de 12 px à 1380, l'italique à sa mesure, une encre de 1,5 px, des noms jamais pâles (5,4:1 au moins), l'approche seule se resserre dans les fenêtres basses,
+   et l'italique ne paraît que s'il a la place (.fv-se). --fv-x : le fil ; --fv-n : le bord gauche des noms. */
+.fv-l{display:none}
+html.fv-z .fv-a{padding:calc(var(--fv-h,48px) + 24px) 0 28px}
+html.fv-z .fv-n{--c:clamp(11.5px,.87vw,13.5px);--l:calc(.09em + .09em*var(--s,1));letter-spacing:var(--l)}
+html.fv-z .fv-n span{background-image:linear-gradient(180deg,var(--fa) calc(var(--u,0%) - 14%),#63584A calc(var(--u,0%) + 14%))}
+html.fv-z .fv-e{font-size:calc(clamp(14.5px,1.12vw,17px)*var(--k,1));letter-spacing:.02em}
+html.fv-z .fv-e span{background-image:linear-gradient(180deg,#2E2822 calc(var(--u,0%) - 14%),#6B5F4F calc(var(--u,0%) + 14%))}
+html.fv-z .fv-e:lang(zh){font-size:calc(clamp(12.5px,.94vw,14.5px)*var(--k,1))}
+html.fv-z .fv-o{width:calc(clamp(14.5px,1.12vw,17px) + 8px)}
+html.fv-z .fv-se .fv-o{display:none}
+html.fv-z .fv-s i{left:-.25px;width:1.5px}
+html.fv-z .fv-s:first-child,html.fv-z .fv-s:last-child{flex:none;min-height:0}
+
+/* ?fz=2 · le trait dans les noms, ramené à gauche : les mêmes blancs autour de chaque mot, des tirets qui gardent leur longueur */
+html.fz2 .fv-s{min-height:20px}
+html.fz2 .fv-n{transform:translateX(-52%);padding:10px 4px calc(10px - var(--l))!important}
+html.fz2 .fv-n::after{left:52%}
+html.fz2 .fv-e{padding:1px 4px 10px!important}
+
+/* ?fz=1 et 3 · le fil d'une seule venue au bord de la fenêtre, les noms contre lui */
+html.fz1 .fv-l,html.fz3 .fv-l{display:block;position:absolute;left:var(--fv-x);top:calc(var(--fv-h,48px) + 24px);bottom:28px;width:1px;background:rgba(60,48,34,.42)}
+.fv-l i{position:absolute;left:-.25px;top:0;bottom:0;width:1.5px;background:#1F1B17;transform:scaleY(0);transform-origin:0 0}
+html.fz1 .fv-a>*,html.fz3 .fv-a>*{margin-left:calc(var(--fv-n) - 4px)!important}
+html.fz1 .fv-s,html.fz3 .fv-s{background:none;-webkit-mask:none;mask:none;min-height:16px}
+html.fz1 .fv-s i,html.fz3 .fv-s i,html.fz1 .fv-a p::after,html.fz3 .fv-a p::after{display:none}
+html.fz1 .fv-n,html.fz3 .fv-n{transform:none;padding:0 4px!important;margin-bottom:calc(-1*var(--l))}
+html.fz1 .fv-o{transform:translateX(-1px)}
+html.fz1 .fv-e{padding:11px 4px 0!important}
+
+/* ?fz=3 · comme le dos d'un livre français : les noms se lisent de bas en haut, à place fixe, et l'encart s'écrit en seconde ligne sous le sien (fil.js le cale sur son pied) ; rien ne bouge */
+html.fz3 .fv-s{min-height:20px}
+html.fz3 .fv-n{transform:rotate(180deg);margin:calc(-1*var(--l)) 0 0}
+html.fz3 .fv-n span,html.fz3 .fv-e span{background-image:linear-gradient(0deg,var(--fa,#2E2822) calc(var(--u,0%) - 14%),#63584A calc(var(--u,0%) + 14%))}
+html.fz3 .fv-o{position:absolute;left:15px;transform:none;grid-template-rows:1fr}
+html.fz3 .fv-e{padding:0 4px!important;transform:rotate(180deg)}
+/* le chinois s'écrit debout : il garde son sens, de haut en bas */
+html.fz3 .fv-n:lang(zh),html.fz3 .fv-e:lang(zh){transform:none}
+html.fz3 .fv-n:lang(zh) span,html.fz3 .fv-e:lang(zh) span{background-image:linear-gradient(180deg,var(--fa,#2E2822) calc(var(--u,0%) - 14%),#63584A calc(var(--u,0%) + 14%))}
