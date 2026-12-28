@@ -9,7 +9,7 @@
   <meta name="description" content="Research, strategy and creation for jewellery and watchmaking Maisons. Laura-Rachel Dubos di Fiorini, Creative & Strategic Director, Art & Jewellery Historian. Selected works for De Beers, Cartier, and Chopard." />
   <!-- polices et bibliothèques servies par le site lui-même : la page ne dépend plus de serveurs tiers pour s'afficher -->
   <link rel="preload" href="/lib/fonts/eb-garamond-r-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link id="app-pre" rel="preload" as="script" href="/app/b1fe96b7.js">
+  <link id="app-pre" rel="preload" as="script" href="/app/4f8e8e5a.js">
   <style>
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -619,7 +619,7 @@
     }
   </style>
 
-<link rel="stylesheet" href="/registre.css?v=62">
+<link rel="stylesheet" href="/registre.css?v=67">
 <style id="strip-css">
 /* ===== Bandeau supérieur : manchette en Garamond italique (langues à gauche, LinkedIn et courriel à droite) ===== */
 :root{--sth:41px}
@@ -2770,14 +2770,14 @@ function Calques({ nuit, sous, phrase, intro, children, titre }) {
 }
 /* recherche, stratégie, création, résultat : quatre fois le même schéma ; en descendant, le fil lumineux gagne le niveau suivant */
 const NV_X = [0, 1 / 3, 2 / 3, 1];
-function Fil4({ k, vers, t, doux }) {
+function Fil4({ k, vers, t, doux, aller, xs }) {
   const box = useRef(null);
   const but = useRef(0); but.current = vers;
   useEffect(() => {
     const b = box.current, sv = b.querySelector('svg'), pb = sv.querySelector('.b'), pf = sv.querySelector('.f'), lu = sv.querySelector('.l'), nd = [...b.querySelectorAll('.nv-nd')], still = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
     let T = 1, L = [0, 1, 1, 1], cur = -1, raf = 0, last = 0;
     const mes = () => {
-      const w = b.clientWidth - 12, s = window.innerWidth < 900 ? 24 : 38, x = NV_X.map(v => 6 + v * w), y = [3, 2, 1, 0].map(v => 8 + v * s);
+      const w = b.clientWidth - 12, s = window.innerWidth < 900 ? 24 : 38, x = (xs || NV_X).map(v => 6 + v * w), y = [3, 2, 1, 0].map(v => 8 + v * s);
       const to = n => { let d = 'M' + x[0] + ',' + y[0]; for (let a = 1; a <= n; a++) { const g = (x[a] - x[a - 1]) * .55; d += ' C' + [x[a - 1] + g, y[a - 1], x[a] - g, y[a], x[a], y[a]]; } return d; };
       sv.setAttribute('width', w + 12); sv.setAttribute('height', 3 * s + 16); b.style.height = (3 * s + 76) + 'px';
       nd.forEach((e, i) => { e.style.left = x[i] + 'px'; e.style.top = y[i] + 'px'; });
@@ -2792,47 +2792,73 @@ function Fil4({ k, vers, t, doux }) {
   return (
     <div className="nv-f" ref={box}>
       <svg aria-hidden="true"><defs><radialGradient id="nvl"><stop offset="0" stopColor="#fff6de" /><stop offset=".22" stopColor="#f3dda8" stopOpacity=".75" /><stop offset="1" stopColor="#e9c987" stopOpacity="0" /></radialGradient></defs><path className="b" /><path className="f" /><circle className="l" r="17" fill="url(#nvl)" /></svg>
-      {NV_NOMS.map((n, i) => <button key={n[1]} className={"nv-nd n" + i} /* vu et ici sont posés par la boucle : la classe ne doit pas changer ici */ aria-current={i === k ? "step" : undefined} onClick={() => nvAller(i)}><i></i><small>{n[0] ? t(n[0]) : "\u00a0"}</small><span>{t(n[1])}</span></button>)}
+      {NV_NOMS.map((n, i) => <button key={n[1]} className={"nv-nd n" + i} /* vu et ici sont posés par la boucle : la classe ne doit pas changer ici */ aria-current={i === k ? "step" : undefined} onClick={() => aller(i)}><i></i><small>{n[0] ? t(n[0]) : "\u00a0"}</small><span>{t(n[1])}</span></button>)}
     </div>
   );
 }
 const NV_NOMS = [["Source", "Research"], ["Method", "Strategy"], ["Form", "Creation"], ["", "Result"]];
-/* hauteur où se pose un niveau dans l'écran quand on clique sur son nom */
-const glPlace = () => window.innerWidth < 760 ? 20 : Math.min(150, window.innerHeight * .13);
-const nvAller = i => { const gl = document.querySelectorAll('.gl-s'), tel = window.innerWidth < 760, nav = tel ? 72 : 96, bn = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--navh')) || 96; if (gl[i]) window.scrollTo({ top: gl[i].getBoundingClientRect().top + window.scrollY - (window.scrollY < 40 ? Math.max(0, bn - nav) : 0) /* le menu se replie en descendant */ - nav - glPlace(), behavior: 'smooth' }); };
 function NvTexte({ i, t }) {
   const g = KW_PATH[i];
   return i < 3 ? <><KwLead a={t(g[2][0])} b={t(g[2][1])} /><ul className="kw-sk">{g[3].map(x => <li key={x}>{t(x)}</li>)}</ul></>
     : <><KwLead a={t("Integrated authorship,")} b={t("a strategic advantage from insight to execution.")} /><div className="kw-why"><p>{t("Because the same person reads the archives, writes the strategy and directs the film, nothing is lost between understanding a Maison and expressing it. The insight drawn from research reaches the final image intact, without being rewritten by successive teams.")}</p><p>{t("Decisions are taken in one conversation instead of passing through a chain of approvals, which shortens every timeline and keeps costs legible. The Maison deals with a single interlocutor who answers for the whole, and confidential material never leaves that circle.")}</p></div></>;
 }
-/* quatre niveaux sur un seul carré, le même schéma à chacun : il reste à sa place, son fil avance quand on y arrive et le texte s'éclaire avec lui.
-   Fond : a = le verre de nuit devient peu à peu le verre de jour pendant la descente ; b = tout sur le verre de nuit ; c = tout sur le verre de jour (ceux de #night-panel et #day-zone) */
-function Glisse({ fond }) {
-  const { t } = useRG(); const box = useRef(null); const [jour, setJour] = useState(fond === 'c');
+/* les quatre étapes sur un seul carré : on clique, le fil avance et le texte change.
+   1 = la courbe et un grand bouton « étape suivante » ; 2 = quatre onglets de verre ; 3 = le voyage : la courbe défile, le mot grandit, le carré s'éclaire */
+const ET_MOT = { en: ["Next step", "Previous step", "Back to the start"], fr: ["Étape suivante", "Étape précédente", "Revenir au début"], it: ["Passo successivo", "Passo precedente", "Torna all’inizio"], zh: ["下一步", "上一步", "回到开头"] };
+const EtFleche = ({ g }) => <svg className={"et-f" + (g ? " g" : "")} width="46" height="12" viewBox="0 0 46 12" aria-hidden="true"><path d="M0 6H45M39.5.8 45 6 39.5 11.2" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+function EtVoyage({ k, invite, aller, t }) {
+  const box = useRef(null), kk = useRef(0); kk.current = k;
   useEffect(() => {
-    const b = box.current, S = [...b.querySelectorAll('.gl-s')], nu = b.querySelector('.gl-nu'), jo = b.querySelector('.gl-jo'); let raf = 0;
-    const doux = v => { v = Math.min(1, Math.max(0, v)); return v * v * (3 - 2 * v); };
-    const on = () => {
-      raf = 0; const h = window.innerHeight, Y = S.map(s => s.getBoundingClientRect().top);
-      S.forEach((s, i) => s.style.setProperty('--a', i ? (.16 + .84 * doux((h * .7 - Y[i]) / (h * .24))).toFixed(3) : 1));
-      if (fond !== 'a') return;
-      /* de Stratégie bien installée à Création bien installée */
-      const y0 = Y[1] - h * .34, y1 = Y[2] - h * .34, x = doux(-y0 / Math.max(1, y1 - y0));
-      nu.style.opacity = (1 - x).toFixed(3); jo.style.opacity = x.toFixed(3); setJour(x > .62);
+    const b = box.current, S = q => b.querySelector(q), N = [...b.querySelectorAll('.vo-n')], calme = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; let raf = 0, x = -1, avant = 0, G = null;
+    const mes = () => { const W = b.clientWidth, tel = W < 500; G = { W, pas: W * (tel ? .36 : .37), dy: tel ? 22 : 34, y: tel ? 96 : 122 }; x = -1; };
+    const pt = i => [i * G.pas, G.y - i * G.dy], P = p => p[0].toFixed(1) + ' ' + p[1].toFixed(1), seg = i => { const a = pt(i), c = pt(i + 1), m = G.pas * .5; return [a, [a[0] + m, a[1]], [c[0] - m, c[1]], c]; };
+    const dessin = () => {
+      const i = Math.min(2, Math.floor(x)), f = x - i, L = (a, c) => [a[0] + (c[0] - a[0]) * f, a[1] + (c[1] - a[1]) * f], [a, c, d, e] = seg(i), ac = L(a, c), cd = L(c, d), de = L(d, e), u = L(ac, cd), v = L(cd, de), m = L(u, v), deb = 'M' + P([-G.W, G.y]) + ' L' + P(pt(0));
+      let g = deb, z = deb; for (let n = 0; n < 3; n++) { const w = ' C' + seg(n).slice(1).map(P).join(' '); z += w; if (n < i) g += w; }
+      S('.b').setAttribute('d', z); S('.f').setAttribute('d', g + ' C' + [ac, u, m].map(P).join(' ')); S('.l').setAttribute('cx', m[0]); S('.l').setAttribute('cy', m[1]);
+      S('.vo-r').style.transform = 'translate3d(' + (G.W / 2 - m[0]).toFixed(1) + 'px,' + (x * G.dy * .55).toFixed(1) + 'px,0)';
+      N.forEach((n, q) => { const [X, Y] = pt(q), o = Math.min(1, Math.abs(x - q)); n.style.transform = 'translate(' + X.toFixed(1) + 'px,' + Y.toFixed(1) + 'px)'; n.style.setProperty('--e', (1 - o * .58).toFixed(3)); n.style.opacity = (1 - o * .42 - Math.max(0, Math.min(1, Math.abs(x - q) - 1)) * .58).toFixed(3); n.classList.toggle('vu', x > q - .03); });
     };
-    const dem = () => { if (!raf) raf = requestAnimationFrame(on); }; on(); window.addEventListener('scroll', dem, { passive: true }); window.addEventListener('resize', dem); const ro = new ResizeObserver(dem); ro.observe(b);
-    return () => { cancelAnimationFrame(raf); ro.disconnect(); window.removeEventListener('scroll', dem); window.removeEventListener('resize', dem); };
+    const tour = now => { raf = requestAnimationFrame(tour); const dt = Math.min(80, now - avant || 16); avant = now; const but = kk.current + invite.current(now), n = x < 0 || calme ? but : Math.abs(but - x) < .0006 ? but : x + (but - x) * (1 - Math.exp(-dt / 260)); if (n !== x) { x = n; dessin(); } };
+    mes(); const ro = new ResizeObserver(mes); ro.observe(b); raf = requestAnimationFrame(tour); return () => { cancelAnimationFrame(raf); ro.disconnect(); };
   }, []);
-  const vers = i => (r, h) => { const v = Math.min(1, Math.max(0, (h * .74 - r.top) / (h * .3))); return i === 0 ? 0 : i - 1 + v * v * (3 - 2 * v); };
+  return <div className="vo" ref={box}><div className="vo-r"><svg aria-hidden="true"><defs><radialGradient id="vol"><stop offset="0" stopColor="#fff6de" /><stop offset=".22" stopColor="#f3dda8" stopOpacity=".75" /><stop offset="1" stopColor="#e9c987" stopOpacity="0" /></radialGradient></defs><path className="b" /><path className="f" /><circle className="l" r="22" fill="url(#vol)" /></svg>
+    {NV_NOMS.map((n, i) => <button key={n[1]} className={"vo-n n" + i} aria-current={i === k ? "step" : undefined} onClick={() => aller(i)}><i></i><span>{t(n[1])}</span></button>)}</div></div>;
+}
+function Etapes({ mode }) {
+  const { t } = useRG(); const M = ET_MOT[React.useContext(LangContext)] || ET_MOT.en; const [k, setK] = useState(0); const box = useRef(null), tx = useRef(null), kk = useRef(0), vu = useRef(0), touche = useRef(false);
+  kk.current = k;
+  const aller = i => { touche.current = true; setK(Math.max(0, Math.min(3, i))); const y = box.current.getBoundingClientRect().top, h = window.innerWidth < 760 ? 84 : 104; if (y < h - 30) window.scrollTo({ top: window.scrollY + y - h, behavior: 'smooth' }); };
+  /* tant qu'on n'a pas cliqué, le fil part un peu vers l'étape suivante et revient : il invite à avancer */
+  const invite = useRef(now => { if (touche.current || !vu.current) return 0; const p = ((now - vu.current) % 4600) / 1500; return p < 1 ? Math.sin(p * Math.PI) * .2 : 0; });
+  useEffect(() => {
+    const b = box.current, T = b.querySelector('.et-tx');
+    const haut = () => { T.style.height = window.innerWidth < 760 ? T.children[kk.current].offsetHeight + 'px' : ''; };
+    haut(); const ro = new ResizeObserver(haut); [...T.children].forEach(e => ro.observe(e)); window.addEventListener('resize', haut);
+    const io = new IntersectionObserver(l => { if (l[0].isIntersecting && !vu.current) vu.current = performance.now() + 700; }, { threshold: .35 }); io.observe(b);
+    return () => { ro.disconnect(); io.disconnect(); window.removeEventListener('resize', haut); };
+  }, []);
+  useEffect(() => { const T = box.current.querySelector('.et-tx'); if (window.innerWidth < 760) T.style.height = T.children[k].offsetHeight + 'px'; if (mode === 3) { const R = document.documentElement; R.style.setProperty('--vox', (-1.6 * k) + '%'); R.classList.add('vo-on'); } }, [k]);
+  useEffect(() => () => document.documentElement.classList.remove('vo-on'), []);
+  const jour = mode === 3 && k > 1, nom = i => t(NV_NOMS[i][1]), glisse = { onTouchStart: e => { tx.current = [e.touches[0].clientX, e.touches[0].clientY]; }, onTouchEnd: e => { if (!tx.current) return; const dx = e.changedTouches[0].clientX - tx.current[0], dy = e.changedTouches[0].clientY - tx.current[1]; tx.current = null; if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy) * 1.4) aller(k + (dx < 0 ? 1 : -1)); } };
+  const vers = () => k + invite.current(performance.now());
   return (
-    <div className={"nv gl gl-" + fond + (jour ? " jr" : "")} ref={box}>
+    <div className={"nv et et" + mode + " et-k" + k} ref={box} role="group" aria-label={t("Expertise")} onKeyDown={e => { if (e.key === 'ArrowRight') aller(k + 1); if (e.key === 'ArrowLeft') aller(k - 1); }} {...glisse}>
       <div className="gl-nu" /><div className="gl-jo" />
-      <div className={"gl-p " + (jour ? "t2" : "t0")}><div className="nv-t">{t("Expertise")}</div><p className="nv-p">{t("A single author, from the source to the final cut.")}</p>
-        {[0, 1, 2, 3].map(i => <section key={i} className="gl-s"><Fil4 k={i} vers={vers(i)} t={t} /><div className="gl-x"><h3 className="gl-n">{t(NV_NOMS[i][1])}</h3><NvTexte i={i} t={t} /></div></section>)}
+      <div className={"et-p " + (jour ? "t2" : "t0")}>
+        <div className="nv-t">{t("Expertise")}</div>{mode !== 3 && <p className="nv-p">{t("A single author, from the source to the final cut.")}</p>}
+        {mode === 1 && <Fil4 k={k} vers={vers} t={t} doux aller={aller} />}
+        {mode === 2 && <div className="et-on"><b className="et-v" /><Fil4 k={k} vers={vers} t={t} doux aller={aller} xs={[.125, .375, .625, .875]} />{NV_NOMS.map((n, i) => <button key={n[1]} className={"et-c" + (i === k ? " ici" : "")} aria-current={i === k ? "step" : undefined} onClick={() => aller(i)}><small>{i + 1}</small><span>{nom(i)}</span></button>)}</div>}
+        {mode === 3 && <EtVoyage k={k} invite={invite} aller={aller} t={t} />}
+        <div className="et-b"><div className="et-tx" aria-live="polite">{[0, 1, 2, 3].map(i => <div key={i} className={i === k ? "on" : i < k ? "av" : "ap"} aria-hidden={i !== k}>{mode === 1 && <h3 className="gl-n">{nom(i)}</h3>}<NvTexte i={i} t={t} /></div>)}</div>
+          <div className="et-n"><button className="et-a" disabled={!k} onClick={() => aller(k - 1)}><small>{M[1]}</small><span><EtFleche g />{nom(Math.max(0, k - 1))}</span></button><em aria-hidden="true">{NV_NOMS.map((n, i) => <i key={i} className={i <= k ? "on" : ""} />)}</em>
+            <button className="et-s" onClick={() => aller(k === 3 ? 0 : k + 1)}><small>{k === 3 ? M[2] : M[0]}</small><span>{nom(k === 3 ? 0 : k + 1)}<EtFleche /></span></button></div></div>
       </div>
     </div>
   );
 }
+/* essai : ?et=1|2|3, à retirer après le choix */
+function EtEssai() { const [m, setM] = useState(+(/[?&]et=([123])/.exec(window.location.search) || [0, 1])[1]); useEffect(() => { window.__et = setM; }, []); return <Etapes key={m} mode={m} />; }
 /* l'agence */
 function Profile() {
   const { L, t } = useRG(); const ag = (RG[React.useContext(LangContext)] || RG.en).ag;
@@ -2844,7 +2870,7 @@ function Profile() {
   ];
   return (
     <Calques nuit={<h1 style={{ fontFamily: "'EB Garamond',serif", fontSize: "clamp(46px, 6vw, 80px)", fontWeight: 400, fontStyle: "italic", lineHeight: 1.1, margin: 0, letterSpacing: "0.02em", textAlign: "center" }}>Di Fiorini</h1>} sous={<span className="ag-st">Research<i>•</i>Strategy<i>•</i>Creation</span>} phrase={L.phrase} intro={L.doText} titre={ag}>
-      <Glisse fond={(/[?&]fd=([abc])/.exec(window.location.search) || [0, 'a'])[1]} />
+      <EtEssai />
       <AboutSections sections={parts} tabs={[L.offers, L.atout, t("Clients")]} />
     </Calques>
   );
