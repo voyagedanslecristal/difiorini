@@ -293,7 +293,7 @@
         var el = D.t.ell || [1, 1, 1]; gl.uniform3f(U.EL, el[0], el[1], el[2]); gl.uniform1f(U.ES, e.e); gl.uniform1f(U.EF, e.fe);
         var c = D.c || [1, 1, 1]; gl.uniform3f(U.COL, c[0], c[1], c[2]); var c2 = D.c2 || c; gl.uniform3f(U.COL2, c2[0], c2[1], c2[2]); gl.uniform1f(U.IOR, D.ior || 1.5); gl.uniform1f(U.DISP, D.disp || 0); gl.uniform1f(U.AB, D.ab || 0);
         gl.uniform1f(U.BX, D.bx); gl.uniform1f(U.RND, D.rd || 0); gl.uniform1f(U.LU, D.lu || 0); gl.uniform4fv(U.ST, D.st || [0, 0, 0, 0]); gl.uniform4fv(U.CR, D.cr || [0, 0, 0, 0]);
-        gl.uniform1f(U.PX, 2 / w); gl.uniform1f(U.ZO, D.z0 + ((window.LP_ZO || 1.22) - D.z0) * ease(t / .7)); gl.uniform1i(U.MAT, D.m); gl.uniform1i(U.AA, aa || 2);
+        gl.uniform1f(U.PX, 2 / w); gl.uniform1f(U.ZO, D.z0 + (1.22 - D.z0) * ease(t / .7)); gl.uniform1i(U.MAT, D.m); gl.uniform1i(U.AA, aa || 2);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
         var x = cible.getContext('2d'); x.clearRect(0, 0, w, h); x.drawImage(cv, 0, 0);
       }
