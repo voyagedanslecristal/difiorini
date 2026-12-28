@@ -238,8 +238,8 @@
       b = m.x + ',' + (r.left - m.x).toFixed(2) + ',' + m.w; if (CV._p !== b + i) { CV._p = b + i; CV.style.left = (m.x - r.left).toFixed(3) + 'px'; CV.style.top = (m.y - r.top).toFixed(3) + 'px'; CV.style.width = m.w + 'px'; CV.style.height = m.h + 'px'; }
       N = sm(171.2, 172.1, st.z); b = mx0 != null && !i ? (mx0 - r.left - r.width / 2) * .55 + 34 : -r.width * .5 + 88 + 26 * Math.sin(st.z * .55); RB = vers(RB, b, 260); if (Math.abs(RB - b) < .2) RB = b;
       b = r.height / 2 - (tel ? 4 : r.height > 53 ? 6 : 5) - .9 * ap; var c0 = r.left - m.x, cy = r.top - m.y + r.height / 2, P = i || !PX ? [-500, cy, 10, 10] : [c0 + (PX[0] + PX[1]) / 2, cy, (PX[1] - PX[0]) / 2 - 1.3 * ap, b], I = Math.max(TE[2], N);
-      VH.tire(cv, L, st.it, m, LS, HS, D, { k: [P.map(function (v) { return v.toFixed(2); }), RB.toFixed(1), N.toFixed(3), i, VA].join(), C: [c0 + r.width / 2, cy, r.width / 2, r.height / 2], P: P, L: [-.45, -.9], B: RB, N: N, I: I, T: TE[0], A: TE[1] });
-      if (VH.la() && !h.classList.contains('ve')) h.classList.add('ve');
+      var re = VH.tire(cv, L, st.it, m, LS, HS, D, { k: [P.map(function (v) { return v.toFixed(2); }), RB.toFixed(1), N.toFixed(3), i, VA].join(), C: [c0 + r.width / 2, cy, r.width / 2, r.height / 2], P: P, L: [-.45, -.9], B: RB, N: N, I: I, T: TE[0], A: TE[1] });
+      if (VH.la() && !h.classList.contains('ve')) h.classList.add('ve'); return re;
     };
     IM.addEventListener('pointerover', function (e) { if (e.pointerType !== 'mouse') return; var b = e.target.closest && e.target.closest('button'); if (b && b !== su) { su = b; pilule(); } }); IM.addEventListener('pointerleave', function () { if (su) { su = null; pilule(); } });
     IM.addEventListener('focusin', function (e) { if (e.target.matches(':focus-visible')) { su = e.target; pilule(); } }); IM.addEventListener('focusout', function () { su = null; pilule(); });

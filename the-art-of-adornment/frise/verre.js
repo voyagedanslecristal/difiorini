@@ -69,31 +69,39 @@
 
   function capsule(cv) {
     var T = toile(cv, CAP, ['S', 'R', 'L', 'C', 'P', 'D', 'N', 'B', 'I', 'T', 'A']); if (!T) return null;
-    var F = document.createElement('canvas'), f = F.getContext('2d'), A = document.createElement('canvas'), a = A.getContext('2d'), Z = document.createElement('canvas'), z = Z.getContext('2d'), der = '', pret = false, fait = false;
+    var F = document.createElement('canvas'), f = F.getContext('2d'), A = document.createElement('canvas'), a = A.getContext('2d'), Z = document.createElement('canvas'), z = Z.getContext('2d'), der = '', etat = '', pret = false, fait = false, prix = 0, pas = 1, att = 0, vieux = false, dem = false;
+    /* le verre, sur l'image qu'il a déjà reçue */
+    function peint(e, D, w, h) {
+      var gl = T.gl, U = T.U, l = Math.sqrt(e.L[0] * e.L[0] + e.L[1] * e.L[1]); etat = e.k; gl.uniform1i(U.S, 0); gl.uniform2f(U.R, w, h); gl.uniform2f(U.L, e.L[0] / l, e.L[1] / l);
+      gl.uniform4f(U.C, e.C[0] * D, e.C[1] * D, e.C[2] * D, e.C[3] * D); gl.uniform4f(U.P, e.P[0] * D, e.P[1] * D, e.P[2] * D, e.P[3] * D); gl.uniform1f(U.D, D); gl.uniform1f(U.N, e.N); gl.uniform1f(U.B, e.B); gl.uniform1f(U.I, e.I); gl.uniform3fv(U.T, e.T); gl.uniform3fv(U.A, e.A); T.tire(); fait = true;
+    }
     return {
       mort: function () { return T.mort; }, la: function () { return fait; },
-      /* fond : la toile du paysage, quand elle vient d'être peinte (sinon null) ; r : la place du verre et de ses alentours dans la scène ; e : l'état du verre */
+      /* fond : la toile du paysage, quand elle vient d'être peinte (sinon null) ; r : la place du verre et de ses alentours dans la scène ; e : l'état du verre.
+         Recopier le paysage ne pèse presque rien sur une carte graphique ; là où cela pèse, le verre ne le recopie plus qu'une image sur deux, sur trois ou sur quatre : le voyage, lui, reste fluide.
+         Rend « vrai » quand le paysage s'est arrêté sur une image que le verre n'a pas encore : decors.js la repeint alors une fois. */
       tire: function (fond, L, it, r, W, HT, D, e) {
-        var w = Math.round(r.w * D), h = Math.round(r.h * D), i, q, k = '', oe = []; if (w < 8 || h < 8) return;
-        if (cv.width !== w || cv.height !== h) { cv.width = A.width = Z.width = F.width = w; cv.height = A.height = Z.height = F.height = h; der = ''; pret = false; }
-        if (fond) { var kx = fond.width / W, ky = fond.height / HT; f.drawImage(fond, r.x * kx, r.y * ky, r.w * kx, r.h * ky, 0, 0, w, h); pret = true; }
-        if (!pret) return;
+        var W0 = Math.round(r.w * D), H0 = Math.round(r.h * D), E = Math.min(D, 1.5), w = Math.round(r.w * E), h = Math.round(r.h * E), i, q, k = '', oe = [], t = 0; if (w < 8 || h < 8) return;      // le paysage est toujours vu un peu adouci : une fois et demie suffit pour le recopier
+        if (cv.width !== W0 || cv.height !== H0) { cv.width = W0; cv.height = H0; A.width = Z.width = F.width = w; A.height = Z.height = F.height = h; der = etat = ''; pret = false; }
+        if (fond && pret && !dem && ++att < pas) { vieux = true; if (etat !== e.k) peint(e, D, W0, H0); return; }
+        if (fond) { t = performance.now(); att = 0; vieux = dem = false; var kx = fond.width / W, ky = fond.height / HT; f.drawImage(fond, r.x * kx, r.y * ky, r.w * kx, r.h * ky, 0, 0, w, h); pret = true; }
+        if (!pret) return; if (vieux) { if (etat !== e.k) peint(e, D, W0, H0); return dem = true; }
         /* les pièces plantées et les œuvres qui passent là, dans l'ordre où la scène les empile */
         for (i = 0; i < L.length; i++) { q = L[i]; if (q.on && q.el && q.X0 < r.x + r.w && q.X0 + q.Wp > r.x && q.Y0 < r.y + r.h && q.Y0 + q.Hp > r.y) { oe.push([+q.el.style.zIndex || 0, q]); k += [q.X0.toFixed(1), q.Y0.toFixed(1), q.Hp.toFixed(1), q.op, q.hz.toFixed(2), (q.ro || 0).toFixed(1)].join() + ';'; } }
         it.forEach(function (o) { var n = o.n, v = n && n._v ? n.style.opacity === '' ? 1 : +n.style.opacity : 0; if (!(v > .02)) return; var m = n.querySelector('img'), b = m && m.complete && m.naturalWidth && m.getBoundingClientRect(); if (b && b.width && b.left < r.x + r.w && b.right > r.x && b.top < r.y + r.h && b.bottom > r.y) { oe.push([+n.style.zIndex || 0, null, m, b, v]); k += [b.left.toFixed(1), b.top.toFixed(1), b.width.toFixed(1), v].join() + ':'; } });
-        k += e.k; if (k === der && !fond) return; der = k;
+        if (k === der && !fond) { if (etat !== e.k) peint(e, D, W0, H0); return; } der = k;
         a.globalAlpha = 1; a.setTransform(1, 0, 0, 1, 0, 0); a.drawImage(F, 0, 0);
         oe.sort(function (x, y) { return x[0] - y[0]; }).forEach(function (o) {
-          var q = o[1]; if (!q) { a.globalAlpha = Math.min(1, o[4]); a.drawImage(o[2], (o[3].left - r.x) * D, (o[3].top - r.y) * D, o[3].width * D, o[3].height * D); return; }
+          var q = o[1]; if (!q) { a.globalAlpha = Math.min(1, o[4]); a.drawImage(o[2], (o[3].left - r.x) * E, (o[3].top - r.y) * E, o[3].width * E, o[3].height * E); return; }
           var im = q.im || (q.im = q.el.querySelector('img')); if (!im || !im.complete || !im.naturalWidth) return;
           z.setTransform(1, 0, 0, 1, 0, 0); z.globalCompositeOperation = 'source-over'; z.clearRect(0, 0, w, h);
-          z.setTransform(D, 0, 0, D, (q.X0 - r.x + q.Wp / 2) * D, (q.Y0 - r.y + q.Hp / 2) * D); if (q.ro && (q.c.vo || q.c.y != null)) z.rotate(q.ro * Math.PI / 180); if (q.c.r) z.scale(-1, 1); z.drawImage(im, -q.Wp / 2, -q.Hp / 2, q.Wp, q.Hp);
+          z.setTransform(E, 0, 0, E, (q.X0 - r.x + q.Wp / 2) * E, (q.Y0 - r.y + q.Hp / 2) * E); if (q.ro && (q.c.vo || q.c.y != null)) z.rotate(q.ro * Math.PI / 180); if (q.c.r) z.scale(-1, 1); z.drawImage(im, -q.Wp / 2, -q.Hp / 2, q.Wp, q.Hp);
           /* l'air du lointain, tel que decors.js le pose sur la pièce */
           if (q.hz > .004) { z.setTransform(1, 0, 0, 1, 0, 0); z.globalCompositeOperation = 'source-atop'; z.fillStyle = q.c.nu ? 'rgba(0,0,0,' + (.62 * q.hz).toFixed(3) + ')' : 'rgba(227,227,227,' + q.hz.toFixed(3) + ')'; z.fillRect(0, 0, w, h); }
           a.globalAlpha = +q.op; a.drawImage(Z, 0, 0);
         });
-        var gl = T.gl, U = T.U, l = Math.sqrt(e.L[0] * e.L[0] + e.L[1] * e.L[1]); T.image(0, A); gl.uniform1i(U.S, 0); gl.uniform2f(U.R, w, h); gl.uniform2f(U.L, e.L[0] / l, e.L[1] / l);
-        gl.uniform4f(U.C, e.C[0] * D, e.C[1] * D, e.C[2] * D, e.C[3] * D); gl.uniform4f(U.P, e.P[0] * D, e.P[1] * D, e.P[2] * D, e.P[3] * D); gl.uniform1f(U.D, D); gl.uniform1f(U.N, e.N); gl.uniform1f(U.B, e.B); gl.uniform1f(U.I, e.I); gl.uniform3fv(U.T, e.T); gl.uniform3fv(U.A, e.A); T.tire(); fait = true;
+        T.image(0, A); peint(e, D, W0, H0);
+        if (t) { prix += (Math.min(40, performance.now() - t) - prix) * .15; pas = prix < 2.5 ? 1 : prix < 5 ? 2 : prix < 9 ? 3 : 4; }
       }
     };
   }

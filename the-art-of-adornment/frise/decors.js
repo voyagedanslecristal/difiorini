@@ -511,7 +511,7 @@
     });
     if (glok && EAUX.length) { eaux(z, st.k, W, H, st.it); if (EN) vit(z); }
     fond(S, st.k, z, W, H, cm, HT);                              // le sol se peint après les pièces : il porte leur ombre
-    if (window.ZAPRES) window.ZAPRES(PEINT ? cvs : null, L, st, W, HT); PEINT = 0;
+    if (window.ZAPRES && window.ZAPRES(PEINT ? cvs : null, L, st, W, HT)) dirty = 1; PEINT = 0;
     var t = (tg === 2 ? 'g' : '') + (td === 2 ? 'd' : '') + (tt === 2 ? 't' : '');
     if (vu !== mist) { mist = vu; S.classList.toggle('zdk', !!vu); }
     if (t !== tone) { tone = t; S.classList.toggle('zdkg', t.indexOf('g') >= 0); S.classList.toggle('zdkd', t.indexOf('d') >= 0); S.classList.toggle('zdkt', t.indexOf('t') >= 0); }
