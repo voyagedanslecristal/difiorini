@@ -1,0 +1,92 @@
+/* Encart du lexique sur la page principale : essais ?ec=1 à 3 (pierres-essais.js). Sans le paramètre, rien ne s'applique. */
+@property --lp-c{syntax:'<color>';inherits:true;initial-value:#B9A98F}
+html.ec.lp .up-pi{transition:--lp-c 1.4s}
+html.ec.lp .lp-p::before{opacity:.8}
+/* des pierres un peu plus lumineuses */
+html.ec .lp-p canvas{filter:brightness(1.32) contrast(.93) saturate(1.06)}
+
+/* 1 · la lumière de la pierre : la feuille prend sa couleur, le nom va d'un bord à l'autre, le texte respire dessous */
+html.gp-cq7.lp.ec-1 .up-pi>.gp-fe.gp-sec{background:radial-gradient(58% 62% at 50% 46%,color-mix(in srgb,var(--lp-c) 10%,transparent),color-mix(in srgb,var(--lp-c) 4%,transparent) 55%,transparent 100%),linear-gradient(178deg,#F6F0E4,#F2EADA)}
+html.ec-1.lp-s .lp-gn{color:color-mix(in srgb,var(--lp-c) 21%,#E6DCC8);transition:none}
+html.ec-1.lp .lp-p::after{opacity:.5}
+@media (min-width:761px){
+  html.ec-1.lp-s .lp-sn{height:404px;margin-top:-8px}
+  html.ec-1.lp-s .up-rg.lp-rg .lp-sn>.lp-p{width:390px;top:164px;translate:-50% -50%}
+  html.ec-1.lp-s .lp-gn{top:156px;max-height:none}
+  html.ec-1.lp-s .lp-et{bottom:12px;width:270px}
+  html.ec-1.lp-s .lp-tx{width:min(420px,38%);height:112px}
+  html.ec-1.lp-s .up-rg.lp-rg .lp-ec{margin-top:18px}
+}
+
+/* 2 · le collier : les treize pierres pendent à la règle devenue courbe, la pierre choisie en est le pendentif */
+html.ec-2 .ec-fil{display:block;position:absolute;left:0;width:100%;overflow:visible;pointer-events:none}
+html.ec-2 .ec-fil path{fill:none;stroke:rgba(38,34,30,.5);stroke-width:.6}
+html.ec-2.lp-s .up-rg.lp-rg.lp-rg{position:relative}
+html.ec-2.lp-s .up-rg.lp-rg.lp-rg .lp-ec{display:block;position:absolute;left:0;right:0;margin:0;height:0;border:0;background:none;z-index:3}
+html.ec-2.lp-s .up-rg.lp-rg.lp-rg .lp-ec li{position:absolute;left:0;top:0;width:0;height:0;container-type:normal}
+html.ec-2.lp-s .up-rg.lp-rg .lp-ec li::before{display:none}
+html.ec-2.lp-s .up-rg.lp-rg.lp-rg .lp-ec a{position:absolute;left:0;top:0;width:var(--t);height:var(--t);translate:-50% -50%;padding:0}
+html.ec-2.lp-s .up-rg.lp-rg.lp-rg .lp-ec .lp-v{display:block;position:absolute;inset:0;height:auto}
+html.ec-2.lp-s .up-rg.lp-rg.lp-rg .lp-ec .lp-v img{display:block;position:absolute;left:50%;bottom:auto;top:50%;width:100%;translate:-50% -66%;scale:1;filter:drop-shadow(0 3px 3px rgba(38,34,30,.2));transition:scale .45s cubic-bezier(.2,.7,.2,1)}
+html.ec-2.lp-s .up-rg.lp-rg.lp-rg .lp-ec a:hover .lp-v img{scale:1.14}
+html.ec-2.lp-s .up-rg.lp-rg.lp-rg .lp-ec a>img,html.ec-2.lp-s .up-rg.lp-rg.lp-rg .lp-ec a>span{display:none}
+html.ec-2.lp-s .up-rg.lp-rg.lp-rg .lp-ec b{position:absolute;left:50%;top:50%;width:max-content;height:auto;margin:0;clip-path:none;overflow:visible;opacity:1;translate:0 -50%;transform:translate(calc(var(--nx)*(var(--t)*.5 + 14px)),calc(var(--ny)*(var(--t)*.36 + 16px)));color:#62584E}
+html.ec-2.lp-s .up-rg.lp-rg.lp-rg .lp-ec .g b{translate:-100% -50%}
+html.ec-2.lp-s .up-rg.lp-rg.lp-rg .lp-ec a:hover b{color:#A12C1C}
+html.ec-2 .ec-fil{-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+@media (min-width:761px){
+  html.ec-2.lp .up-hd.lp-hd{position:relative;z-index:4;padding-top:22px;height:0}
+  html.ec-2.lp-s .up-rg.lp-rg .ec-fil,html.ec-2.lp-s .up-rg.lp-rg.lp-rg .lp-ec{top:34px}
+  html.ec-2.lp-s .lp-sn{height:640px;margin:0}
+  html.ec-2.lp-s .up-rg.lp-rg .lp-sn>.lp-p{width:380px;top:404px;translate:-50% -50%}
+  html.ec-2.lp-s .lp-gn{top:436px;max-height:none;font-size:min(var(--gn,150px),150px)!important}
+  html.ec-2.lp-s .lp-et{bottom:10px;width:270px}
+  html.ec-2.lp-s .lp-tx{width:min(400px,36%);height:128px;bottom:0}
+}
+
+/* 3 · la ronde : les cinquante-sept pierres par couleur, la pierre choisie au centre */
+html.ec-3.lp-s .up-rg.lp-rg.lp-rg .lp-ec{display:block;position:absolute;margin:0;border:0;background:none;z-index:3;aspect-ratio:1;height:auto;pointer-events:none;touch-action:pan-y}
+html.ec-3.lp-s .up-rg.lp-rg.lp-rg .lp-ec li{position:absolute;left:calc(50% + var(--x)*var(--r)*var(--D));top:calc(50% + var(--y)*var(--r)*var(--D));width:var(--t);height:var(--t);translate:-50% -50%;container-type:normal}
+html.ec-3.lp-s .up-rg.lp-rg .lp-ec li::before{display:none}
+html.ec-3.lp-s .up-rg.lp-rg.lp-rg .lp-ec a{position:absolute;inset:0;padding:0;height:auto;pointer-events:auto}
+html.ec-3.lp-s .up-rg.lp-rg.lp-rg .lp-ec a>img{display:block;position:static;width:100%;height:100%;translate:none;scale:1;filter:drop-shadow(0 2px 2px rgba(38,34,30,.18));transition:scale .45s cubic-bezier(.2,.7,.2,1)}
+html.ec-3.lp-s .up-rg.lp-rg.lp-rg .lp-ec a:hover>img{scale:1.25}
+html.ec-3.lp-s .up-rg.lp-rg.lp-rg .lp-ec a.on>img{scale:1.4}
+html.ec-3.lp-s .up-rg.lp-rg.lp-rg .lp-ec a>span,html.ec-3.lp-s .up-rg.lp-rg.lp-rg .lp-ec .lp-v,html.ec-3.lp-s .up-rg.lp-rg.lp-rg .lp-ec b{display:none}
+html.ec-3.lp-s .lp-gn{color:color-mix(in srgb,var(--lp-c) 62%,#26221E);text-transform:none;transition:none}
+html.ec-3 .up-pi{--D:640px;--t:50px}
+@media (min-width:761px){
+  html.ec-3 .up-pi{--D:min(640px,54vw);--t:calc(var(--D)*.074)}
+  html.ec-3.lp .up-hd.lp-hd{position:relative;z-index:4;height:0;padding:0;display:block}
+  html.ec-3.lp .lp-h{position:absolute;left:0;top:74px;text-align:left;white-space:normal;width:5.4em;font-size:clamp(38px,4.3vw,62px);line-height:1.04;letter-spacing:0;text-transform:none}
+  html.ec-3.lp .lp-h span:first-child{display:block}
+  html.ec-3.lp .lp-h{white-space:nowrap}
+  html.ec-3.lp .lp-ss{text-align:left}
+  html.ec-3.lp .lp-h em{font:inherit;margin:0;top:0}
+  html.ec-3.lp .lp-ss{position:absolute;left:0;top:calc(74px + clamp(38px,4.3vw,62px)*2.08 + 18px);max-width:23ch}
+  html.ec-3.lp .lp-hd .up-to{position:absolute;left:0;top:calc(74px + clamp(38px,4.3vw,62px)*2.08 + 84px);margin:0}
+  html.ec-3.lp-s .lp-sn{height:calc(var(--D) + 40px);margin:0;position:relative}
+  html.ec-3.lp-s .up-rg.lp-rg.lp-rg{position:relative}
+  html.ec-3.lp-s .up-rg.lp-rg.lp-rg .lp-ec{right:0;top:20px;width:var(--D)}
+  html.ec-3.lp-s .up-rg.lp-rg .lp-sn>.lp-p{left:auto;right:calc(var(--D)/2);top:calc(20px + var(--D)/2);width:calc(var(--D)*.54);translate:50% -52%;z-index:4}
+  html.ec-3.lp-s .lp-gn{left:0;top:auto;bottom:182px;translate:none;font-size:44px!important;max-height:none}
+  html.ec-3.lp-s .lp-tx{left:0;right:auto;width:min(380px,34%);height:132px;bottom:34px}
+  html.ec-3.lp-s .lp-et{left:auto;right:calc(var(--D)/2 - 105px);width:210px;bottom:calc(var(--D)*.255)}
+}
+
+@media (max-width:760px){
+  html.ec-1.lp-s .up-rg.lp-rg .lp-sn>.lp-p{width:290px;margin:0 0 -14px}
+  html.ec-1.lp-s .up-rg.lp-rg .lp-gn{order:0;margin:12px 0 -96px;color:color-mix(in srgb,var(--lp-c) 21%,#E6DCC8);text-transform:uppercase;font-size:var(--gn,64px)!important}
+  html.ec-1.lp-s .up-rg.lp-rg .lp-tx{margin-top:20px}
+
+  html.ec-2.lp-s .up-rg.lp-rg{padding-top:128px!important}
+  html.ec-2.lp-s .up-rg.lp-rg .ec-fil,html.ec-2.lp-s .up-rg.lp-rg.lp-rg .lp-ec{top:26px}
+  html.ec-2.lp-s .up-rg.lp-rg.lp-rg .lp-ec b{display:none}
+  html.ec-2.lp-s .up-rg.lp-rg .lp-sn>.lp-p{width:264px;margin-top:-22px}
+
+  html.ec-3 .up-pi{--D:min(346px,100vw - 44px);--t:29px}
+  html.ec-3.lp-s .up-rg.lp-rg.lp-rg{position:relative;padding-top:calc(var(--D) + 12px)}
+  html.ec-3.lp-s .up-rg.lp-rg.lp-rg .lp-ec{left:50%;translate:-50% 0;top:6px;width:var(--D)}
+  html.ec-3.lp-s .up-rg.lp-rg .lp-sn>.lp-p{position:absolute;left:50%;top:calc(6px + var(--D)/2);width:calc(var(--D)*.6);translate:-50% -52%;z-index:4}
+  html.ec-3.lp-s .up-rg.lp-rg .lp-gs{margin:8px 0 0}
+}
