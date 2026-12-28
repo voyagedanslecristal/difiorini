@@ -45,6 +45,8 @@
     ' if(d>1.){gl_FragColor=ex;return;}' +
     /* la lame : plate et claire, elle ne courbe le paysage qu'à son bord */
     ' vec3 c=vu(C.xy+(p-C.xy)/1.015,n*m*m*30.*D,mix(1.6,.5,m)*D,.16);c=mix(c,mix(vec3(1.,.996,.988),vec3(.70,.78,.97),N),mix(.20,.06,m)*mix(1.,.55,N));' +
+    /* la nuit, les étoiles pâlissent derrière les mots : elles ne gardent leur éclat qu'au bord du verre */
+    ' c=mix(c,c*vec3(.46,.52,.64)+vec3(.03,.045,.09),N*smoothstep(.1,.95,t));' +
     ' c*=1.-.13*exp(min(d,0.)/(3.*D))*(.35+.65*bas);' +
     /* la tranche du verre, au bas : elle verdit un peu, comme celle de la vitre de la frise */
     ' c=mix(c,mix(vec3(.80,.88,.83),vec3(.55,.66,.86),N),.42*smoothstep(-4.4*D,-2.4*D,d)*smoothstep(.35,.95,n.y));' +
