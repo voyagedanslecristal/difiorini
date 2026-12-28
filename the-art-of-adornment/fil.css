@@ -1,0 +1,51 @@
+/* Le trait à gauche de la une : voir fil.js. --fv-x : son axe, --fv-h : le bas de la barre du haut. Ni or, ni lueur : une arête d'ombre, une arête de clarté. */
+@property --fa{syntax:'<color>';inherits:true;initial-value:#1F1B17}
+.fv-b{display:none}
+@media (min-width:1100px){
+  html.fv .fv-b{display:block;position:fixed;left:0;top:0;width:400px;height:100vh;z-index:30;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s}
+  html.fv-vu .fv-b{opacity:1;visibility:visible;transition:opacity .6s}
+  html.fv.tf-im .fv-b{display:none}
+}
+.fv-a{position:absolute;left:0;top:0;width:400px;height:100vh;display:flex;flex-direction:column;align-items:flex-start;box-sizing:border-box;padding:calc(var(--fv-h,48px) + 2vh) 0 3vh}
+.fv-a>*{margin-left:var(--fv-x)!important}
+
+/* le trait : un demi-point, l'encre par-dessus */
+.fv-s{position:relative;flex:1 1 0;min-height:10px;width:1px}
+.fv-s,.fv-a p::after{background:linear-gradient(90deg,rgba(60,48,34,.42) 50%,rgba(255,255,255,.7) 50%)}
+.fv-s i{position:absolute;left:0;top:0;bottom:0;width:.5px;background:rgba(31,27,23,.8);transform:scaleY(0);transform-origin:0 0}
+.fv-s:first-child{-webkit-mask:linear-gradient(transparent,#000);mask:linear-gradient(transparent,#000)}
+.fv-s:last-child{-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent)}
+@media (max-resolution:1.4dppx){.fv-s,.fv-a p::after{background:rgba(60,48,34,.24)}.fv-s i{background:rgba(31,27,23,.62)}}
+
+/* les mots, centrés sur l'axe ; sur les peintures (.nu) ils se dissolvent dans le trait */
+.fv-a p{margin:0;writing-mode:vertical-rl;white-space:nowrap;cursor:pointer;pointer-events:auto;flex:none;position:relative}
+.fv-a p::after{content:"";position:absolute;left:46%;top:0;bottom:0;width:1px;opacity:0;transition:opacity .6s}
+.fv-a p span{transition:opacity .6s}
+.fv-a p.nu{pointer-events:none}
+.fv-a p.nu span{opacity:0}
+.fv-a p.nu::after{opacity:1}
+
+/* les rubriques : l'encre (--u, posé par fil.js) descend de lettre en lettre ; l'approche de la dernière est reprise pour des blancs égaux */
+.fv-n{--fa:#1F1B17;transform:translateX(-46%);padding:clamp(11px,1.6vh,19px) 4px calc(clamp(11px,1.6vh,19px) - .27em)!important;font:400 clamp(10.5px,.84vw,13px)/1 'Libre Caslon Display','Noto Serif SC',serif;letter-spacing:.27em;text-transform:uppercase;transition:--fa .9s}
+.fv-n.lu{--fa:#7F7364}
+.fv-n span{background:linear-gradient(180deg,var(--fa) calc(var(--u,0%) - 14%),#A89A82 calc(var(--u,0%) + 14%));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.fv-n:hover span{-webkit-text-fill-color:#1F1B17}
+
+/* l'encart que l'on regarde */
+/* sa largeur est donnée : Safari la calcule mal pour un texte vertical */
+.fv-o{width:calc(clamp(13.5px,1.06vw,16px) + 8px);display:grid;grid-template-columns:100%;grid-template-rows:0fr;flex:none;opacity:0;transform:translateX(-46%);transition:grid-template-rows .9s cubic-bezier(.3,.7,.15,1),opacity .5s}
+.fv-o>div{overflow:hidden;min-height:0}
+.fv-o.on{grid-template-rows:1fr;opacity:1;transition:grid-template-rows .9s cubic-bezier(.3,.7,.15,1),opacity .8s .25s}
+.fv-e{padding:0 4px clamp(11px,1.6vh,19px)!important;font:italic 400 clamp(13.5px,1.06vw,16px)/1 'EB Garamond','Noto Serif SC',serif;letter-spacing:.03em;color:#5E564A}
+.fv-e span{background:linear-gradient(180deg,#5E564A calc(var(--u,0%) - 14%),#A3957E calc(var(--u,0%) + 14%));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.fv-e:hover span{-webkit-text-fill-color:#1F1B17}
+.fv-a p:lang(zh){letter-spacing:.2em}
+
+/* fenêtres basses */
+.fv-tass .fv-n{letter-spacing:.16em;padding:8px 4px calc(8px - .16em)!important}
+.fv-tass .fv-e{letter-spacing:.01em;font-size:clamp(13px,1vw,15px);padding-bottom:9px!important}
+.fv-mini .fv-n{font-size:10px;letter-spacing:.1em;padding:6px 4px calc(6px - .1em)!important}
+.fv-mini .fv-e{font-size:12.5px;letter-spacing:0;padding-bottom:7px!important}
+
+/* le trait s'efface loin de la rubrique en cours (--y, posé par fil.js) */
+.fv-a{-webkit-mask:linear-gradient(rgba(0,0,0,.18) calc(var(--y) - 40vh),#000 calc(var(--y) - 11vh),#000 calc(var(--y) + 11vh),rgba(0,0,0,.18) calc(var(--y) + 40vh));mask:linear-gradient(rgba(0,0,0,.18) calc(var(--y) - 40vh),#000 calc(var(--y) - 11vh),#000 calc(var(--y) + 11vh),rgba(0,0,0,.18) calc(var(--y) + 40vh))}
