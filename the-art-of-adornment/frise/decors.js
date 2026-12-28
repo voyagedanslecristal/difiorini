@@ -243,6 +243,7 @@
   }
   function leve() { if (cvs.style.opacity !== '') { cvs.style.transition = 'opacity .5s'; cvs.style.opacity = ''; } }   // la première vraie image est peinte : la toile paraît
   var PASSE = 2.7;                                          // le passage vers l'époque suivante : il commence quand sa dernière œuvre s'en va, il s'achève quand le titre de la suivante arrive
+  var PEINT = 0;                                            // la toile vient d'être repeinte : verre.js, qui la recopie derrière les deux boutons, ne peut la lire qu'à cet instant
   function fond(S, Kk, z, W, H, cm) {
     if (!glok) return;
     var D = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(5.2e6 / (W * H))) * ECH, w = Math.round(W * D), h = Math.round(H * D);
@@ -263,7 +264,7 @@
     window.ZPAY.br = [0, 1, 2].map(function (q) { return Math.round(GL ? GL[4][q] : A.brume[q] + (B.brume[q] - A.brume[q]) * T); }).join();   // temps.js : la brume des seuils, au sol, est celle du paysage
     gl.viewport(0, 0, w, h); gl.clear(gl.DEPTH_BUFFER_BIT); gl.useProgram(prg);
     var gp = null; if (gr) { gp = new Float32Array(16); for (var gi = 0; gi < 16; gi++) gp[gi] = FP[gi] * (gi % 4 === 3 ? 1 : D); }
-    if (gr >= 1 && GR.dessine(gl, { w: w, h: h, W: W, H: H, D: D, cm: cm, z: z, a: 1, m: 0, fp: gp, TG: TG })) { leve(); return; }
+    if (gr >= 1 && GR.dessine(gl, { w: w, h: h, W: W, H: H, D: D, cm: cm, z: z, a: 1, m: 0, fp: gp, TG: TG })) { PEINT = 1; leve(); return; }
     if (gr) { T = 0; B = A; }
     gl.uniform2f(U.uR, w, h); gl.uniform4f(U.uC, W * .5 * D, H * cm[0] * D, H * cm[1] * D, H * D);
     gl.uniform1f(U.uZ, z); gl.uniform1f(U.uT, T); gl.uniform1f(U.uM, M); gl.uniform1f(U.uD, D);
@@ -273,7 +274,7 @@
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, B.f && TX[B.f] ? TX[B.f] : TG); gl.uniform1i(U.uB, 1);
     gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, TG); gl.uniform1i(U.uG, 2);
     pleineau(D);
-    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); PEINT = 1;
     if (gr) GR.dessine(gl, { w: w, h: h, W: W, H: H, D: D, cm: cm, z: z, a: gr, m: M, fp: gp, TG: TG });   // le passage : le grand ciel se lève par-dessus la dernière toile
     if (TG._ok && (!A.f || TX[A.f]._ok)) leve();
   }
@@ -489,7 +490,7 @@
         q.el.style.filter = q.hz <= .004 ? '' : c.nu ? 'brightness(' + (1 - .62 * q.hz).toFixed(3) + ') saturate(' + (1 - .3 * q.hz).toFixed(3) + ')'   // la nuit, le lointain est plus sombre, pas plus pâle
           : 'contrast(' + ((1 - q.hz) / (1 + .78 * q.hz)).toFixed(3) + ') brightness(' + (1 + .78 * q.hz).toFixed(3) + ') saturate(' + (1 - .35 * q.hz).toFixed(3) + ')';
       }
-      q.el.style.opacity = a.toFixed(3);
+      q.el.style.opacity = q.op = a.toFixed(3);
       if (EAUX.length && c.pi && c.y == null && q.X > 1.5) REF.push({ q: q, s: s, a: a });
       if (c.pi && !c.g && FN < 4) { var p0 = c.r ? 1 - c.pi[1] : c.pi[0], p1 = c.r ? 1 - c.pi[0] : c.pi[1], j4 = FN++ * 4; FP[j4] = q.X0 + (p0 + p1) / 2 * q.Wp; FP[j4 + 1] = q.Y0 + c.pi[2] * q.Hp; FP[j4 + 2] = c.c * (p1 - p0) / 2 * q.Wp; FP[j4 + 3] = a * (1 - .8 * q.hz); }
       if (!q.on) { q.el.style.visibility = 'visible'; q.on = 1; }
@@ -500,6 +501,7 @@
     });
     if (glok && EAUX.length) { eaux(z, st.k, W, H, st.it); if (EN) vit(z); }
     fond(S, st.k, z, W, H, cm);                              // le sol se peint après les pièces : il porte leur ombre
+    if (window.ZAPRES && window.ZAPRES(PEINT ? cvs : null, L, st, W, H)) dirty = 1; PEINT = 0;
     var t = (tg === 2 ? 'g' : '') + (td === 2 ? 'd' : '') + (tt === 2 ? 't' : '');
     if (vu !== mist) { mist = vu; S.classList.toggle('zdk', !!vu); }
     if (t !== tone) { tone = t; S.classList.toggle('zdkg', t.indexOf('g') >= 0); S.classList.toggle('zdkd', t.indexOf('d') >= 0); S.classList.toggle('zdkt', t.indexOf('t') >= 0); }
