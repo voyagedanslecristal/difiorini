@@ -307,10 +307,10 @@
   nav.addEventListener('mouseleave', function () { clearTimeout(fT); fT = setTimeout(function () { feu(''); }, 220); });
   nav.addEventListener('focusin', function (e) { var a = e.target.closest('.hd-2 a'); if (a && a.dataset.sec && a.matches(':focus-visible') && root.clientWidth > 900) feu(a.dataset.sec); });
   nav.addEventListener('keydown', function (e) { if (e.key === 'Escape') feu(''); });
-  /* au doigt : une première touche ouvre le menu, la seconde mène à la rubrique */
+  /* tablette, au doigt : une première touche ouvre le menu, la seconde mène à la rubrique ; au téléphone, la page de la rubrique s'ouvre tout de suite */
   document.addEventListener('click', function (e) {
     if (!e.target.closest || !nav.contains(e.target)) return; var a = e.target.closest('.hd-2 a'), b = e.target.closest('.lc-fe button'); if (b) { e.preventDefault(); e.stopImmediatePropagation(); if (b.dataset.sec7) { var x = q1('.hd-2 a[data-sec="' + b.dataset.sec7 + '"]', nav); feu(''); passe = true; if (x) x.click(); passe = false; return; } var i = q1('img', b), r = i.getBoundingClientRect(), c = { left: r.left, top: r.top, width: r.width, height: r.height }; feu(''); if (B.rub) B.rub(); if (root.classList.contains('nv-une') && B.une) return B.une(b.dataset.v, c); return aller(b.dataset.v); }
-    if (!a) return feu(''); if (!passe && a.dataset.sec && (!fin || root.clientWidth <= 900) && fK !== a.dataset.sec) { e.preventDefault(); e.stopImmediatePropagation(); return feu(a.dataset.sec); } feu('');
+    if (!a) return feu(''); if (!passe && a.dataset.sec && !fin && root.clientWidth > 900 && fK !== a.dataset.sec) { e.preventDefault(); e.stopImmediatePropagation(); return feu(a.dataset.sec); } feu('');
   }, true); var passe = false;
   document.addEventListener('pointerdown', function (e) { if (fK && !nav.contains(e.target)) feu(''); }); addEventListener('scroll', function () { if (fK && !fin) feu(''); }, { passive: true });
 

@@ -38,6 +38,9 @@ html.rq-on.rq-on body nav.glass-nav.tb.tb.tb.tb.tb.tb.tb.tb.tb.tb.tb.tb.tb.tb{ba
 
 .zh.rq :is(.rq-ph,em){font-style:normal}
 
+/* fenêtre étroite, téléphone couché : le texte passe sous le nom */
+@media (min-width:761px) and (max-width:1100px){.rq-p.un{align-items:start}.rq-p.un .rq-px{padding-top:calc(var(--C)*.1)}.rq-p.un.t .rq-px{padding-top:calc(var(--C)*.075)}.rq-p.un.l .rq-px{padding-top:calc(var(--C)*.06)}}
+
 /* ——— téléphone ——— */
 @media (max-width:760px){
 .rq.rq.rq{padding:0 20px 84px!important;--C:calc(100vw - 40px)}

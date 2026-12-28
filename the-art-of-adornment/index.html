@@ -110,7 +110,7 @@ window.TAOA_BASE = document.querySelector('base').getAttribute('href').replace(/
 <!-- titres-mobile.css / titres-mobile.js : sur téléphone aussi, les lettres des grands titres passent du beige à l'encre avec l'œuvre en scène (24 décembre 2026) -->
 <link rel="stylesheet" href="titres-mobile.css?v=3530">
 <!-- rubrique-page.css / rubrique-page.js : les pages de rubrique, « l'œuvre en majesté », en ligne depuis le 23 décembre 2026 -->
-<link rel="stylesheet" href="rubrique-page.css?v=2960">
+<link rel="stylesheet" href="rubrique-page.css?v=3730">
 <!-- la carte des entretiens filmés, entre Maisons et Homo adornatus -->
 <link rel="stylesheet" href="entretiens.css?v=3500">
 <!-- menu-mobile.css / menu-mobile.js : le menu du téléphone, « la feuille qui glisse » (choisi le 24 décembre 2026) ; ?mt=0 rend l'ancienne liste -->
@@ -156,8 +156,9 @@ window.TAOA_BASE = document.querySelector('base').getAttribute('href').replace(/
     var sig = '';
     function closeMenu() { menu.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); }
     function active() {
-      var cur = '', art = host.querySelector('.pv-ar');
-      if (art) { var k = art.querySelector('.pv-cap.pv-r'), t = k ? k.textContent : ''; [].forEach.call(bar.children, function (a) { if (a.dataset.sec && a.textContent === t) cur = a.dataset.sec; }); }
+      var cur = '', art = host.querySelector('.pv-ar'), rub = document.querySelector('.rp.open');   /* une page de rubrique ouverte garde son nom allumé */
+      if (rub && rub.dataset.rb) cur = rub.dataset.rb;
+      else if (art) { var k = art.querySelector('.pv-cap.pv-r'), t = k ? k.textContent : ''; [].forEach.call(bar.children, function (a) { if (a.dataset.sec && a.textContent === t) cur = a.dataset.sec; }); }
       else { cur = 'front'; var lim = nav.getBoundingClientRect().height + 110; [].forEach.call(host.querySelectorAll('[id^="pv-s-"]'), function (x) { if (x.getBoundingClientRect().top < lim) cur = x.id.slice(5); }); }
       [].forEach.call(bar.children, function (a) { var on = (a.dataset.sec || (a.dataset.front ? 'front' : '-')) === cur; if (on !== a.classList.contains('on')) { a.classList.toggle('on', on); if (on && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = a.offsetLeft - Math.max(16, (parseFloat(getComputedStyle(bar).paddingLeft) || 0) + 14); } });
     }
@@ -236,8 +237,8 @@ window.TAOA_BASE = document.querySelector('base').getAttribute('href').replace(/
 <!-- apropos.js : les liens vers la page « À propos » et « Contact » (a-propos/) -->
 <script src="apropos.js?v=2710"></script>
 <!-- lecture.js : LA LECTURE VALIDÉE par Laura-Rachel le 18 décembre 2026 (51 à 66) : ouverture des essais, marges, lecture du soir, essai suivant, carte, menu, recherche, toute la revue. Styles : lecture.css. À conserver. -->
-<script src="lecture.js?v=2970"></script>
-<script src="rubrique-page.js?v=2961"></script>
+<script src="lecture.js?v=3730"></script>
+<script src="rubrique-page.js?v=3730"></script>
 <script src="menu-mobile.js?v=3600"></script>
 <!-- fraicheur.js : un onglet resté ouvert se met à jour quand on y revient -->
 <script src="fraicheur.js?v=2930"></script>

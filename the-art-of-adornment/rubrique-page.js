@@ -84,12 +84,15 @@
   }
   function autres(k) { return '<nav class="rq-a" aria-label="' + UI[lang][2] + '">' + $('.hd-2 a[data-sec]', B.nav).filter(function (a) { return a.dataset.sec !== k; }).map(function (a) { return '<a href="#" data-sec="' + a.dataset.sec + '">' + esc(a.textContent) + '</a>'; }).join('') + '</nav>'; }
 
+  /* au téléphone, la barre glisse jusqu'au nom de la rubrique ouverte */
+  function montrer(a) { var z = a && a.closest('.hd-2'); while (z && z !== document.body && z.scrollWidth <= z.clientWidth + 2) z = z.parentElement; if (!z || z === document.body) return; var r = a.getBoundingClientRect(), t = z.getBoundingClientRect(); z.scrollTo({ left: z.scrollLeft + r.left - t.left - (t.width - r.width) / 2, behavior: calme ? 'auto' : 'smooth' }); }
+
   function composer() {
     var inn = rp.querySelector('.rp-in'), k = rp.dataset.rb; if (!inn || inn.dataset.rq || !ES[k]) return; inn.dataset.rq = 1;
     var l = B.lang(); if (!UI[l]) l = 'en'; inn.style.visibility = 'hidden';
     load(l, function () {
       if (!document.contains(inn)) return; lang = l; var a = B.nav.querySelector('.hd-2 a[data-sec="' + k + '"]'), n = a ? a.textContent : rp.getAttribute('aria-label');
-      inn.className = 'rp-in rq rq-v1' + (l === 'zh' ? ' zh' : ''); inn.lang = l === 'zh' ? 'zh-Hans' : l; inn.innerHTML = planches(k, n) + autres(k); inn.style.visibility = '';
+      inn.className = 'rp-in rq rq-v1' + (l === 'zh' ? ' zh' : ''); inn.lang = l === 'zh' ? 'zh-Hans' : l; inn.innerHTML = planches(k, n) + autres(k); inn.style.visibility = ''; montrer(a);
       tenir(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(tenir);
       if (calme || !window.IntersectionObserver) return inn.classList.add('fixe');
       if (io) io.disconnect(); io = new IntersectionObserver(function (z) { z.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('vu'); io.unobserve(x.target); } }); }, { root: rp, rootMargin: '0px 0px -12% 0px' });
