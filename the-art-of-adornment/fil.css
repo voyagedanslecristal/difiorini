@@ -9,13 +9,12 @@
 .fv-a{position:absolute;left:0;top:0;width:400px;height:100vh;display:flex;flex-direction:column;align-items:flex-start;box-sizing:border-box;padding:calc(var(--fv-h,48px) + 2vh) 0 3vh}
 .fv-a>*{margin-left:var(--fv-x)!important}
 
-/* le trait : un demi-point, l'encre par-dessus */
+/* le trait : un point, l'encre par-dessus, plus épaisse */
 .fv-s{position:relative;flex:1 1 0;min-height:10px;width:1px}
-.fv-s,.fv-a p::after{background:linear-gradient(90deg,rgba(60,48,34,.42) 50%,rgba(255,255,255,.7) 50%)}
-.fv-s i{position:absolute;left:0;top:0;bottom:0;width:.5px;background:rgba(31,27,23,.8);transform:scaleY(0);transform-origin:0 0}
+.fv-s,.fv-a p::after{background:rgba(60,48,34,.45)}
+.fv-s i{position:absolute;left:-.5px;top:0;bottom:0;width:2px;background:#1F1B17;transform:scaleY(0);transform-origin:0 0}
 .fv-s:first-child{-webkit-mask:linear-gradient(transparent,#000);mask:linear-gradient(transparent,#000)}
 .fv-s:last-child{-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent)}
-@media (max-resolution:1.4dppx){.fv-s,.fv-a p::after{background:rgba(60,48,34,.24)}.fv-s i{background:rgba(31,27,23,.62)}}
 
 /* les mots, centrés sur l'axe ; sur les peintures (.nu) ils se dissolvent dans le trait */
 .fv-a p{margin:0;writing-mode:vertical-rl;white-space:nowrap;cursor:pointer;pointer-events:auto;flex:none;position:relative}
@@ -26,26 +25,26 @@
 .fv-a p.nu::after{opacity:1}
 
 /* les rubriques : l'encre (--u, posé par fil.js) descend de lettre en lettre ; l'approche de la dernière est reprise pour des blancs égaux */
-.fv-n{--fa:#1F1B17;transform:translateX(-46%);padding:clamp(11px,1.6vh,19px) 4px calc(clamp(11px,1.6vh,19px) - .27em)!important;font:400 clamp(10.5px,.84vw,13px)/1 'Libre Caslon Display','Noto Serif SC',serif;letter-spacing:.27em;text-transform:uppercase;transition:--fa .9s}
-.fv-n.lu{--fa:#7F7364}
-.fv-n span{background:linear-gradient(180deg,var(--fa) calc(var(--u,0%) - 14%),#A89A82 calc(var(--u,0%) + 14%));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.fv-n{--fa:#1F1B17;transform:translateX(-46%);--c:clamp(12px,.96vw,15px);--l:.2em;--p:clamp(8px,1.3vh,16px);--e:calc(4px + var(--p)*var(--s,1));padding:var(--e) 4px calc(var(--e) - var(--l)*var(--s,1))!important;font:400 calc(var(--c)*var(--k,1))/1 'Libre Caslon Text','Noto Serif SC',serif;letter-spacing:calc(var(--l)*var(--s,1));text-transform:uppercase;transition:--fa .9s}
+.fv-n.lu{--fa:#5F5446}
+.fv-n span{background:linear-gradient(180deg,var(--fa) calc(var(--u,0%) - 14%),#6F6352 calc(var(--u,0%) + 14%));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .fv-n:hover span{-webkit-text-fill-color:#1F1B17}
 
 /* l'encart que l'on regarde */
 /* sa largeur est donnée : Safari la calcule mal pour un texte vertical */
-.fv-o{width:calc(clamp(13.5px,1.06vw,16px) + 8px);display:grid;grid-template-columns:100%;grid-template-rows:0fr;flex:none;opacity:0;transform:translateX(-46%);transition:grid-template-rows .9s cubic-bezier(.3,.7,.15,1),opacity .5s}
+.fv-o{width:calc(clamp(15px,1.24vw,19px) + 8px);display:grid;grid-template-columns:100%;grid-template-rows:0fr;flex:none;opacity:0;transform:translateX(-46%);transition:grid-template-rows .9s cubic-bezier(.3,.7,.15,1),opacity .5s}
 .fv-o>div{overflow:hidden;min-height:0}
 .fv-o.on{grid-template-rows:1fr;opacity:1;transition:grid-template-rows .9s cubic-bezier(.3,.7,.15,1),opacity .8s .25s}
-.fv-e{padding:0 4px clamp(11px,1.6vh,19px)!important;font:italic 400 clamp(13.5px,1.06vw,16px)/1 'EB Garamond','Noto Serif SC',serif;letter-spacing:.03em;color:#5E564A}
-.fv-e span{background:linear-gradient(180deg,#5E564A calc(var(--u,0%) - 14%),#A3957E calc(var(--u,0%) + 14%));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.fv-e{padding:0 4px calc(4px + clamp(8px,1.3vh,16px)*var(--s,1))!important;font:italic 400 calc(clamp(15px,1.24vw,19px)*var(--k,1))/1 'EB Garamond','Noto Serif SC',serif;letter-spacing:.03em;color:#2E2822}
+.fv-e span{background:linear-gradient(180deg,#2E2822 calc(var(--u,0%) - 14%),#7B6E5B calc(var(--u,0%) + 14%));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .fv-e:hover span{-webkit-text-fill-color:#1F1B17}
-.fv-a p:lang(zh){letter-spacing:.2em}
+.fv-n:lang(zh){--l:.2em}
+.fv-mes{position:absolute!important;left:0;top:0;margin:0;writing-mode:vertical-rl;white-space:nowrap;visibility:hidden;pointer-events:none;transition:none!important}
 
-/* fenêtres basses */
-.fv-tass .fv-n{letter-spacing:.16em;padding:8px 4px calc(8px - .16em)!important}
-.fv-tass .fv-e{letter-spacing:.01em;font-size:clamp(13px,1vw,15px);padding-bottom:9px!important}
-.fv-mini .fv-n{font-size:10px;letter-spacing:.1em;padding:6px 4px calc(6px - .1em)!important}
-.fv-mini .fv-e{font-size:12.5px;letter-spacing:0;padding-bottom:7px!important}
-
-/* le trait s'efface loin de la rubrique en cours (--y, posé par fil.js) */
-.fv-a{-webkit-mask:linear-gradient(rgba(0,0,0,.18) calc(var(--y) - 40vh),#000 calc(var(--y) - 11vh),#000 calc(var(--y) + 11vh),rgba(0,0,0,.18) calc(var(--y) + 40vh));mask:linear-gradient(rgba(0,0,0,.18) calc(var(--y) - 40vh),#000 calc(var(--y) - 11vh),#000 calc(var(--y) + 11vh),rgba(0,0,0,.18) calc(var(--y) + 40vh))}
+/* essai 2 : le rouge de la barre du haut, sur le trait et la rubrique en cours */
+.fx2 .fv-s i{background:#A12C1C}
+.fx2 .fv-n.on{--fa:#A12C1C}
+/* essai 3 : la rubrique en cours en grand */
+.fx3 .fv-n{transition:--fa .9s,font-size .9s cubic-bezier(.3,.7,.15,1),letter-spacing .9s cubic-bezier(.3,.7,.15,1)}
+.fx3 .fv-n{--c:clamp(11.5px,.9vw,14.5px);--l:.17em;--p:clamp(6px,.9vh,12px)}
+.fx3 .fv-n.on{font-family:'Libre Caslon Display','Noto Serif SC',serif;--c:clamp(23px,1.85vw,29px);--l:.09em}

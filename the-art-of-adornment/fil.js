@@ -6,7 +6,7 @@
 (function () {
   'use strict';
   var B = window.TAOA, H = document.documentElement; if (!B || !B.host || /[?&]fv=0/.test(location.search)) return;
-  var host = B.host, large = matchMedia('(min-width:1100px)'); H.classList.add('fv');
+  var host = B.host, large = matchMedia('(min-width:1100px)'); H.classList.add('fv'); var FX = (location.search.match(/[?&]fx=([123])/) || [0, '1'])[1]; H.classList.add('fx' + FX);   /* 28 décembre au soir : « pas suffisamment visible » ; essais ?fx=1 à 3 */
   window.TAOA_SEUIL = function () { return large.matches ? innerHeight * .45 : B.nav.getBoundingClientRect().height + 110; };
   var R = ['heritage', 'diamonds', 'markets', 'maisons', 'clients'], EN = [
     ['heritage', '.tf', { fr: 'Le Fil des âges', en: 'The Thread of Ages', it: 'Il filo delle età', zh: '时光之线' }],
@@ -41,7 +41,7 @@
     ax = document.createElement('div'); ax.className = 'fv-a'; M = []; box.appendChild(ax);
     trait(null);
     P.forEach(function (p) {
-      p.m = mot('fv-n', p.n, p.el); ax.appendChild(p.m);
+      p.m = mot('fv-n', p.n, p.el); ax.appendChild(p.m); p.g = mesure(p.n, ''); p.a = mesure(p.n, ' on');
       p.e.forEach(function (e) { var o = document.createElement('div'); o.className = 'fv-o'; o.appendChild(document.createElement('div')).appendChild(mot('fv-e', e.n, e.el)); ax.appendChild(o); e.o = o; });
       trait(p);
     });
@@ -49,12 +49,14 @@
     /* l'axe : au milieu de la marge ; sur grand écran, entre le bord des feuilles et le texte */
     var ct = q('.pv-ct', host), g = ct.getBoundingClientRect(), mg = g.left + parseFloat(getComputedStyle(ct).paddingLeft) * g.width / ct.offsetWidth; H.style.setProperty('--fv-x', Math.max(22, Math.round(mg - 46)) + 'px');
   }
-  /* la place : dans une fenêtre basse, on serre les blancs et les lettres, en deux crans */
+  /* la place : si la fenêtre est basse, on serre d'abord les blancs (--s), puis seulement un peu la lettre (--k) */
   function tenue() {
-    var c = getComputedStyle(ax), d = innerHeight - parseFloat(c.paddingTop) - parseFloat(c.paddingBottom) - 6 * 18;
-    function tient() { var N = 0, X = 0; P.forEach(function (p) { N += p.m.offsetHeight; p.e.forEach(function (e) { X = Math.max(X, e.o.firstChild.firstChild.offsetHeight); }); }); return N + X <= d; }
-    H.classList.remove('fv-tass', 'fv-mini'); if (!tient()) H.classList.add('fv-tass'); if (!tient()) H.classList.add('fv-mini');
+    var c = getComputedStyle(ax), d = innerHeight - parseFloat(c.paddingTop) - parseFloat(c.paddingBottom) - 6 * 12;
+    function regle(a, b) { box.style.setProperty('--s', a.toFixed(3)); box.style.setProperty('--k', b.toFixed(3)); }
+    function besoin() { var N = 0, X = 0; P.forEach(function (p) { N += p.g.offsetHeight; var x = p.a.offsetHeight - p.g.offsetHeight; p.e.forEach(function (e) { X = Math.max(X, x + e.o.firstChild.firstChild.offsetHeight); }); }); return N + X; }
+    regle(1, 1); var a = besoin(); if (a <= d) return; regle(.15, 1); var b = besoin(); if (b <= d) regle(.15 + .85 * (d - b) / Math.max(1, a - b), 1); else regle(.15, Math.max(.8, d / b));
   }
+  function mesure(t, c) { var x = document.createElement('p'); x.className = 'fv-n fv-mes' + c; x.appendChild(document.createElement('span')).textContent = t; box.appendChild(x); return x; }
   function trait(p) { var d = document.createElement('div'); d.className = 'fv-s'; d.innerHTML = '<i></i>'; ax.appendChild(d); if (p) p.t = d.firstChild; }
   function mot(c, t, e) { var x = document.createElement('p'); x.className = c; x.appendChild(document.createElement('span')).textContent = t; x.addEventListener('click', function () { aller(e); }); M.push(x); return x; }
 
@@ -74,8 +76,6 @@
       var b = n < 4 ? T[n + 1] - A : fin - h, u = Math.max(0, Math.min(1, -T[n] / Math.max(1, b - T[n]))); p.t.style.transform = 'scaleY(' + u.toFixed(4) + ')';
       p.m.style.setProperty('--u', (n ? Math.max(0, Math.min(1, 1 - T[n] / A)) * 130 - 15 : 115).toFixed(1) + '%');
     });
-    /* la clarté suit la rubrique en cours, le reste du trait s'efface doucement */
-    var C = P.map(function (p) { var o = p.e.filter(function (e) { return e.o.classList.contains('on'); })[0], c = p.m.getBoundingClientRect(); return (c.top + (o ? o.o.getBoundingClientRect().bottom : c.bottom)) / 2; }), k = i < 4 ? Math.max(0, 1 - T[i + 1] / (h * .22)) : 0; k = k * k * (3 - 2 * k); ax.style.setProperty('--y', (C[i] + (C[Math.min(4, i + 1)] - C[i]) * k).toFixed(1) + 'px');
     /* tout commence avec la feuille de la première rubrique ; sur les peintures, chaque mot se dissout dans le trait, puis revient */
     var t0 = haut(P[0].el), a = q('.tf iframe', host), b = q('.pv-ct .vtb', host), Z = []; box.style.clipPath = t0 > 0 ? 'inset(' + t0.toFixed(1) + 'px 0 0 0)' : 'none';
     if (a) { a = a.getBoundingClientRect(); if (a.height) Z.push([a.top, Math.min(a.bottom, haut(P[1].el))]); }
