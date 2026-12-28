@@ -51,7 +51,7 @@
   }
   /* la place : dans une fenêtre basse, on serre les blancs et les lettres, en deux crans */
   function tenue() {
-    var c = getComputedStyle(ax), d = innerHeight - parseFloat(c.paddingTop) - parseFloat(c.paddingBottom) - 6 * 18;
+    var c = getComputedStyle(ax), d = innerHeight - parseFloat(c.paddingTop) - parseFloat(c.paddingBottom) - 6 * 18 - (FW === '2' ? 60 : 0);
     function tient() { var N = 0, X = 0; P.forEach(function (p) { N += p.m.offsetHeight; p.e.forEach(function (e) { X = Math.max(X, e.o.firstChild.firstChild.offsetHeight); }); }); return N + X <= d; }
     H.classList.remove('fv-tass', 'fv-mini'); if (!tient()) H.classList.add('fv-tass'); if (!tient()) H.classList.add('fv-mini');
   }

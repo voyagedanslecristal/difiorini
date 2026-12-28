@@ -52,5 +52,9 @@
 .fw2 .fv-n.on{font-size:clamp(15px,1.24vw,19px);letter-spacing:.17em}
 .fw2 .fv-e{font-size:clamp(14px,1.14vw,17.5px)}
 .fw2 .fv-o{width:calc(clamp(14px,1.14vw,17.5px) + 8px)}
+.fw2.fv-tass .fv-n.on{font-size:clamp(12px,1vw,15px);letter-spacing:.14em}
+.fw2.fv-mini .fv-n.on{font-size:11px;letter-spacing:.08em}
+.fw2.fv-tass .fv-e{font-size:13px}
+.fw2.fv-mini .fv-e{font-size:12.5px}
 /* essai ?fw=3 : le trait s'efface au loin */
 .fw3 .fv-a{-webkit-mask:linear-gradient(rgba(0,0,0,.18) calc(var(--y) - 40vh),#000 calc(var(--y) - 11vh),#000 calc(var(--y) + 11vh),rgba(0,0,0,.18) calc(var(--y) + 40vh));mask:linear-gradient(rgba(0,0,0,.18) calc(var(--y) - 40vh),#000 calc(var(--y) - 11vh),#000 calc(var(--y) + 11vh),rgba(0,0,0,.18) calc(var(--y) + 40vh))}
