@@ -52,8 +52,8 @@ html body .nav-strip .lgs,html body .nav-strip .lgs *{cursor:pointer!important}b
 @media (prefers-reduced-motion:reduce){.nv-f .l{animation:none}}
 .gl{position:relative;box-sizing:border-box;padding:46px 56px 60px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 24px 80px rgba(0,0,0,.2)}.gl .nv-p{margin-bottom:46px}
 .gl-f{position:absolute;left:56px;right:56px;top:0;z-index:3;will-change:transform}.gl-f .nv-nd{color:rgb(var(--l))!important}
-.gl-s{box-sizing:border-box;padding-top:236px;height:880px}.gl-s.fin{height:auto;color:#2c2622;--l:44,38,34}.gl .gl-n{font:italic 400 46px/1.1 'EB Garamond',serif;margin:0 0 22px;color:inherit}
-@media (max-width:760px){.gl{padding:32px 22px 40px}.gl-f{left:22px;right:22px}.gl-s{padding-top:196px;height:760px}.gl .gl-n{font-size:34px;margin-bottom:16px}}
+.gl-s{box-sizing:border-box;padding-top:228px;padding-bottom:76px}.gl-s.fin{padding-bottom:0;color:#2c2622;--l:44,38,34}.gl .gl-n{font:italic 400 46px/1.1 'EB Garamond',serif;margin:0 0 22px;color:inherit}
+@media (max-width:760px){.gl{padding:32px 22px 40px}.gl-f{left:22px;right:22px}.gl-s{padding-top:186px;padding-bottom:60px}.gl-s.fin{padding-bottom:0}.gl .gl-n{font-size:34px;margin-bottom:16px}}
 /* les deux lignes du haut à la même échelle ; les langues descendent sur le verre de la barre, sans cadre */
 @media (min-width:721px){nav.glass-nav .nav-strip a.nav-aoa{font-size:14.5px;letter-spacing:.02em}html body nav.glass-nav .nav-strip .nav-links a.ns-ab,html body nav.glass-nav .nav-strip .nav-links a,html body nav.glass-nav .nav-strip .nav-links a span,html body nav.glass-nav .nav-strip .nav-links button,html body nav.glass-nav .nav-strip .lgs button{font:400 9.5px/1 'Outfit',sans-serif!important;letter-spacing:.2em!important;text-transform:uppercase}html body nav.glass-nav .nav-strip .lgs button[lang=zh]{font-size:11px!important;letter-spacing:.1em!important}}
 @media (max-width:760px){nav.glass-nav .nav-strip a.nav-aoa,.nav-strip .nav-links a.ns-ab span{font-size:13.5px}nav.glass-nav .nav-strip .lgs button{font-size:13px!important}}
@@ -72,3 +72,5 @@ html body nav.glass-nav .nav-left>button,html body nav.glass-nav .nav-right butt
 @media (min-width:721px) and (max-width:1180px){html body nav.glass-nav .nav-logo{font-size:36px!important}html body nav.glass-nav .nav-sub{font-size:8.5px;letter-spacing:1.2px}html body nav.glass-nav .nav-left>button,html body nav.glass-nav .nav-right button{font-size:10.5px!important;letter-spacing:1.3px!important}}
 @media (min-width:721px) and (max-width:900px){html body nav.glass-nav .nav-logo{font-size:32px!important}html body nav.glass-nav .nav-sub{font-size:8px;letter-spacing:.9px}html body nav.glass-nav .nav-left>button,html body nav.glass-nav .nav-right button{font-size:9.5px!important;letter-spacing:.9px!important}}
 @media (max-width:720px){html body nav.glass-nav .nav-logo{font-size:44px!important}html body nav.glass-nav .nav-sub{font-size:8.5px;letter-spacing:1.5px}html body nav.glass-nav .nav-left>button,html body nav.glass-nav .nav-right button{font-size:11px!important;letter-spacing:1.6px!important}}
+.gl-s.av{padding-bottom:120px}
+.gl-s{position:relative}.gl-e{position:absolute;left:0;right:0;top:0;visibility:hidden}.gl-e .l{display:none}
