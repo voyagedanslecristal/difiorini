@@ -29,6 +29,14 @@ html.mtl-act nav.tb .hd-b:focus,html.mtl-act nav.tb .hd-b:focus-visible{outline:
 .mtl[lang^=zh] .mtl-n{letter-spacing:.02em;font-size:calc(var(--n)*.86);font-style:normal}
 .mtl[lang^=zh] .mtl-n small{font-style:normal;margin-top:min(.9vh,8px)}
 
+/* l'encre gagne les noms à l'ouverture (classe mtl-enc, posée deux secondes par menu-mobile.js) */
+@property --mu{syntax:'<percentage>';inherits:true;initial-value:130%}
+@media (prefers-reduced-motion:no-preference){
+.mtl.mtl-enc .mtl-n b{width:fit-content;padding:.1em .14em .16em 0;margin:-.1em 0 -.16em;background:linear-gradient(90deg,var(--ink) calc(var(--mu) - 16%),#D2BF98 calc(var(--mu) + 16%));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:mtl-e .8s calc(.25s + var(--i)*.12s) cubic-bezier(.4,0,.3,1) both}
+.mtl.mtl-enc .mtl-n small{animation:mtl-f .7s calc(.6s + var(--i)*.12s) ease both}
+}
+@keyframes mtl-e{from{--mu:-20%}to{--mu:130%}}
+
 /* le pied : la revue et les langues */
 .mtl .mtl-b{flex:none;display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 var(--mg);padding-bottom:min(2vh,16px);white-space:nowrap}
 .mtl .mtl-p{display:flex;gap:clamp(14px,5vw,30px)}.mtl .mtl-g{display:flex;gap:2px;margin-right:-6px}
@@ -39,7 +47,7 @@ html.mtl-act nav.tb .hd-b:focus,html.mtl-act nav.tb .hd-b:focus-visible{outline:
 
 /* la feuille : elle laisse voir le bord du menu, qu'on touche pour revenir */
 .mtl .mtl-o{position:fixed;inset:60px 0 0;z-index:5;display:none}.mtl.mtl-s1 .mtl-o{display:block}
-.mtl .mtl-s{outline:0;position:fixed;z-index:6;top:0;right:0;bottom:0;left:min(64px,14.6vw);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;padding:0 clamp(20px,5.9vw,40px) calc(28px + env(safe-area-inset-bottom)) clamp(22px,7.2vw,48px);background:#FBF8F1;box-shadow:-14px 0 34px rgba(80,60,30,.16);transform:translateX(calc(100% + 50px));visibility:hidden;transition:transform .5s cubic-bezier(.22,.8,.2,1),visibility 0s .5s}
+.mtl .mtl-s{outline:0;position:fixed;z-index:6;top:0;right:0;bottom:0;left:min(64px,14.6vw);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;padding:0 clamp(20px,5.9vw,40px) calc(28px + env(safe-area-inset-bottom)) clamp(22px,7.2vw,48px);display:flex;flex-direction:column;isolation:isolate;background:#FBF8F1;box-shadow:-14px 0 34px rgba(80,60,30,.16);transform:translateX(calc(100% + 50px));visibility:hidden;transition:transform .5s cubic-bezier(.22,.8,.2,1),visibility 0s .5s}
 .mtl.mtl-s1 .mtl-s{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.22,.8,.2,1),visibility 0s}
 .mtl .mtl-rt{display:flex;align-items:center;gap:10px;height:60px;padding-right:20px;font:400 14px/1 var(--o);color:var(--sec)}.mtl-rt svg{color:var(--ink)}
 .mtl .mtl-s h2{margin:min(5.4vh,46px) 0 0;font:400 min(14vw,62px)/1 var(--cd);letter-spacing:-.02em;color:inherit;text-transform:none}
@@ -48,6 +56,11 @@ html.mtl-act nav.tb .hd-b:focus,html.mtl-act nav.tb .hd-b:focus-visible{outline:
 .mtl .mtl-t b{display:block;font:400 clamp(21px,5.7vw,27px)/1.14 var(--cd)}
 .mtl .mtl-t span{display:block;margin-top:6px;font:italic 400 clamp(16px,3.9vw,18px)/1.32 var(--g);color:var(--sec)}
 .mtl .mtl-tt{display:block;border-top:1px solid var(--ink);padding:22px 0;font:500 15px/1 var(--o)}
+.mtl .mtl-s>*{flex:none}
+/* le grand nom de la rubrique, en beige, au pied de la feuille et derrière les essais */
+.mtl .mtl-gn{display:block;position:sticky;bottom:0;height:0;margin-top:auto;z-index:-1;pointer-events:none}
+.mtl .mtl-gn::before{content:attr(data-n);position:absolute;left:-.06em;bottom:calc(-.19em - 28px - env(safe-area-inset-bottom));font:400 min(56vw,300px)/1 var(--cd);letter-spacing:-.03em;color:#EFE4CC;white-space:nowrap}
+.mtl[lang^=zh] .mtl-gn::before{font-size:min(44vw,240px);letter-spacing:0;bottom:calc(-.1em - 28px - env(safe-area-inset-bottom))}
 .mtl[lang^=zh] .mtl-ph,.mtl[lang^=zh] .mtl-t span{font-style:normal;font-size:15.5px;line-height:1.55}
 .mtl[lang^=zh] .mtl-s h2{letter-spacing:.02em;font-size:min(11.5vw,50px)}
 
@@ -61,6 +74,7 @@ html.mtl-act nav.tb .hd-b:focus,html.mtl-act nav.tb .hd-b:focus-visible{outline:
 .mtl.on:not(.mtl-fixe):not(.mtl-vu) .mtl-x i{animation:mtl-x .45s ease backwards}
 .mtl.on:not(.mtl-fixe):not(.mtl-vu) .mtl-v{animation:mtl-v .8s .12s cubic-bezier(.2,.75,.15,1) backwards}
 .mtl.on:not(.mtl-fixe):not(.mtl-vu) .mtl-n{animation:mtl-m .7s calc(.05s + var(--i)*.045s) cubic-bezier(.2,.75,.15,1) backwards}
+.mtl.mtl-s1:not(.mtl-fixe) .mtl-s>.mtl-gn{animation:mtl-f 1.1s .3s ease backwards}
 .mtl.mtl-s1:not(.mtl-fixe) .mtl-s>*{animation:mtl-g .6s calc(.1s + var(--j)*.04s) cubic-bezier(.2,.75,.15,1) backwards}
 }
 @keyframes mtl-f{from{opacity:0}}

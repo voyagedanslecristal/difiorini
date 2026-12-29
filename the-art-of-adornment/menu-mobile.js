@@ -1,5 +1,5 @@
 /* The Art of Adornment · le menu du téléphone, « la feuille qui glisse », choisi par Laura-Rachel le 24 décembre 2026.
-   Sept grands noms, chacun avec sa phrase, sans image : les cinq rubriques sur le lin, l'Encyclopédie et le Lexique sur une feuille plus claire (« Chacun sa phrase », choisi le 28 décembre 2026). Toucher une rubrique fait glisser sa feuille : sa phrase, ses essais et leur résumé, puis « Toute la rubrique ».
+   Sept grands noms, chacun avec sa phrase, sans image : les cinq rubriques sur le lin, l'Encyclopédie et le Lexique sur une feuille plus claire (« Chacun sa phrase », choisi le 28 décembre 2026). À l'ouverture les noms sont beiges, puis l'encre les gagne l'un après l'autre ; dans la feuille d'une rubrique, son nom passe en très grandes lettres beiges derrière les essais (« L'encre et le grand nom », choisi le 29 décembre 2026). Toucher une rubrique fait glisser sa feuille : sa phrase, ses essais et leur résumé, puis « Toute la rubrique ».
    Les liens restent ceux du menu d'origine (.hd-m), que ce fichier relit à chaque ouverture ; les essais viennent de perspectives-<langue>.txt : rien à tenir à jour ici. Styles : menu-mobile.css.
    Sans effet au-dessus de 900 px. ?mt=0 rend la liste d'origine. */
 (function () {
@@ -56,7 +56,7 @@
     var l = lg(), u = UI[l], a = lien('a[data-sec="' + k + '"]'), L = (ES[l] && ES[l].r[k]) || [], s = q1('.mtl-s');
     s.setAttribute('aria-label', a.textContent.trim());
     s.innerHTML = '<button type="button" class="mtl-rt"><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M18 6H1M6 1 1 6l5 5"/></svg>' + u[0] + '</button><h2>' + esc(a.textContent.trim()) + '</h2><p class="mtl-ph">' + esc(B.ph ? B.ph(k, l) : '') + '</p>' +
-      L.map(function (e) { return '<a class="mtl-t" href="#" data-e="' + esc(e[0]) + '"><b>' + esc(e[1]) + '</b><span>' + esc(e[2]) + '</span></a>'; }).join('') + '<a class="mtl-tt" href="' + esc(a.getAttribute('href')) + '" data-r="' + k + '">' + u[4] + '</a>';
+      L.map(function (e) { return '<a class="mtl-t" href="#" data-e="' + esc(e[0]) + '"><b>' + esc(e[1]) + '</b><span>' + esc(e[2]) + '</span></a>'; }).join('') + '<a class="mtl-tt" href="' + esc(a.getAttribute('href')) + '" data-r="' + k + '">' + u[4] + '</a><i class="mtl-gn" aria-hidden="true" data-n="' + esc(a.textContent.trim()) + '"></i>';
     [].forEach.call(s.children, function (n, i) { n.style.setProperty('--j', i); });
   }
   function arriere(non) { ['.mtl-r', '.mtl-v', '.mtl-l', '.mtl-f'].forEach(function (q) { q1(q).toggleAttribute('inert', non); }); q1('.mtl-s').toggleAttribute('inert', !non); }
@@ -104,8 +104,10 @@
     f.addEventListener('touchmove', tient, { passive: false });
   }
   function ouvrir() {
-    if (!f) faire(); clearTimeout(f._t); ouvert = true; rub = ''; f.classList.remove('mtl-fixe', 'mtl-vu'); f.style.display = 'flex'; composer(); f.scrollTop = 0; void f.offsetWidth; f.classList.add('on'); root.classList.add('mtl-ouv'); burger.setAttribute('aria-expanded', 'true'); f.focus({ preventScroll: true });
+    if (!f) faire(); clearTimeout(f._t); ouvert = true; rub = ''; f.classList.remove('mtl-fixe', 'mtl-vu'); f.style.display = 'flex'; composer(); encre(); f.scrollTop = 0; void f.offsetWidth; f.classList.add('on'); root.classList.add('mtl-ouv'); burger.setAttribute('aria-expanded', 'true'); f.focus({ preventScroll: true });
   }
+  /* l'encre gagne les noms : la classe ne reste que le temps du geste, après quoi les lettres redeviennent de simples lettres */
+  function encre() { clearTimeout(f._e); f.classList.remove('mtl-enc'); if (calme.matches || !window.CSS || !CSS.registerProperty) return; f.classList.add('mtl-enc'); f._e = setTimeout(function () { f.classList.remove('mtl-enc'); }, 2100); }
   function fermer(rendre) {
     if (!ouvert) return; ouvert = false; f.classList.remove('on'); root.classList.remove('mtl-ouv'); burger.setAttribute('aria-expanded', 'false'); f._t = setTimeout(function () { f.style.display = 'none'; }, calme.matches ? 0 : 420); if (rendre) burger.focus({ preventScroll: true });
   }
