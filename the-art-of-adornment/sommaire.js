@@ -46,7 +46,7 @@
   /* le mot prend de la place : les rubriques s'écartent juste de ce qu'il faut, et se resserrent un peu si elles touchent le groupe de droite */
   var att = 0;
   function place() {
-    att = 0; mot(); nav.style.removeProperty('--sm-d'); nav.style.removeProperty('--sm-m'); nav.classList.remove('sm-seul'); if (!grand.matches) return;
+    att = 0; mot(); nav.style.removeProperty('--sm-d'); nav.style.removeProperty('--sm-m'); if (nav.classList.contains('sm-seul')) nav.classList.remove('sm-seul'); if (!grand.matches) return;
     var as = [].filter.call(bar.children, function (a) { return a.dataset.sec || a.dataset.front; }); if (!as.length) return;
     function txt(a, fin) { var c = getComputedStyle(a); return fin ? a.getBoundingClientRect().right - parseFloat(c.paddingRight) : a.getBoundingClientRect().left + parseFloat(c.paddingLeft); }
     function mesure() {
