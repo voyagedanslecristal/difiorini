@@ -77,13 +77,7 @@ html body .mpanel.pj-fen{width:100vw!important;height:94dvh!important;max-height
 .light-card p.pj-calque,p.pj-calque{margin:-74px 30px 0;padding:24px 30px 23px}
 @media(max-width:760px){.pj-vue{padding:0}.pj-fond{height:190px}.light-card p.pj-calque,p.pj-calque{margin:-56px 12px 0;padding:18px 18px 17px}}
 
-/* essais d'amélioration du calque (classe pv1..pv3 sur <html>, via ?pv=) */
-html.pv1 .pj-fond{height:300px}
-html.pv1 .light-card p.pj-calque{margin:-118px 0 0 34px;width:78%;box-sizing:border-box;padding:26px 30px 25px}
-html.pv1 .light-card p.pj-calque::before{content:"";position:absolute;left:0;top:0;height:1px;width:100%;background:linear-gradient(90deg,#7d6234,#f6ead0)}
-html.pv2 .pj-fond{height:290px}
-html.pv2 .light-card p.pj-calque{margin:-132px 30px 0;background:rgba(248,245,240,.6);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);border:1px solid rgba(255,255,255,.6);box-shadow:0 18px 44px -16px rgba(10,8,20,.5);color:#2b2622!important}
-html.pv3 .pj-fond{height:310px;margin:0 -72px}
-html.pv3 .light-card p.pj-calque{margin:-96px auto 0;max-width:430px;text-align:center;padding:26px 34px 25px}
-html.pv3 .light-card p.pj-calque::before{content:"";position:absolute;left:50%;top:-1px;height:1px;width:64px;margin-left:-32px;background:linear-gradient(90deg,#7d6234,#f6ead0)}
-@media(max-width:760px){html.pv1 .pj-fond,html.pv2 .pj-fond,html.pv3 .pj-fond{height:230px}html.pv1 .light-card p.pj-calque{margin:-84px 0 0 12px;width:86%;padding:18px}html.pv2 .light-card p.pj-calque{margin:-96px 12px 0}html.pv3 .pj-fond{margin:0 -22px}html.pv3 .light-card p.pj-calque{margin:-70px 10px 0;padding:18px}}
+/* choisi le 29 déc. : verre fin, presque entier dans l'image plus haute */
+.pj-fond{height:290px}
+.light-card p.pj-calque,p.pj-calque{margin:-132px 30px 0;background:rgba(248,245,240,.6);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);border:1px solid rgba(255,255,255,.6);box-shadow:0 18px 44px -16px rgba(10,8,20,.5);color:#2b2622!important}
+@media(max-width:760px){.pj-fond{height:230px}.light-card p.pj-calque,p.pj-calque{margin:-96px 12px 0}}
