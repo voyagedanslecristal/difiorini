@@ -9,7 +9,7 @@
   <meta name="description" content="Creative & Strategic Director · Art & Jewellery Historian · Writer & Art Critic. Selected works for De Beers, Cartier, and Chopard." />
   <!-- polices et bibliothèques servies par le site lui-même : la page ne dépend plus de serveurs tiers pour s'afficher -->
   <link rel="preload" href="/lib/fonts/eb-garamond-r-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link id="app-pre" rel="preload" as="script" href="/app/548fa1ff.js">
+  <link id="app-pre" rel="preload" as="script" href="/app/0fcfd488.js">
   <style>
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -3152,22 +3152,20 @@ const Plus = () => <svg className="pj-plus" viewBox="0 0 16 16" width="15" heigh
 function ProjetEntree({ project, sections, dv, rowRef, onOpen }) {
   const tr = useT();
   if (!sections.length) return <div ref={rowRef} />;
-  const nom = tr(project.title);
-  const liens = <div className="pj-liens" ref={rowRef}>{sections.map((x, i) => <button key={x.k} onClick={() => onOpen(i)}>{dv === 2 && <Signe genre={x.genre} />}{x.nom}{dv === 1 && <i aria-hidden="true">→</i>}</button>)}</div>;
+  const nom = tr(project.title), n = sections.length, seul = n < 2;
+  const cols = n <= 4 ? n : 3, vars = { '--r': Math.ceil(n / 2), '--c': cols, '--cm': Math.min(cols, 2) };
+  const liens = <div className={"pj-liens" + (seul ? " un" : "")} ref={rowRef} style={vars}>{sections.map((x, i) => <button key={x.k} onClick={() => onOpen(i)}>{dv === 2 ? <><span className="pj-vg"><img src={seul && project.banner ? project.banner : x.img} alt="" loading="lazy" style={seul ? { objectPosition: project.bannerPos || "center" } : undefined} /></span><span className="pj-cap"><Signe genre={x.genre} />{x.nom}<i aria-hidden="true">→</i></span></> : <>{x.nom}<i aria-hidden="true">→</i></>}</button>)}</div>;
+  const bouton = t => <button className="pj-btn" onClick={e => { e.stopPropagation(); onOpen(0); }} aria-label={tr(t) + " : " + nom}><span>{tr(t)}</span><Plus /></button>;
   if (dv === 3) return (
     <div className="pj-porte">
       <div className="pj-image" onClick={() => onOpen(0)}>
         {project.banner && <img src={project.banner} alt="" style={{ objectPosition: project.bannerPos || "center" }} />}
-        <button className="pj-btn" onClick={e => { e.stopPropagation(); onOpen(0); }} aria-label={tr("Enter the project") + " : " + nom}><span>{tr("Enter the project")}</span><Plus /></button>
+        {bouton("Discover the project")}
       </div>
-      {liens}
+      {!seul && liens}
     </div>);
-  return (
-    <div className={"pj-entree"}>
-      {dv === 2 && liens}
-      <button className="pj-btn" onClick={() => onOpen(0)} aria-label={tr("Discover the project") + " : " + nom}><span>{tr(dv === 2 ? "Discover" : "Discover the project")}</span><Plus /></button>
-      {dv === 1 && sections.length > 1 && liens}
-    </div>);
+  if (dv === 2) return <div className="pj-entree">{liens}{bouton("Discover the project")}</div>;
+  return <div className="pj-entree">{bouton("Discover the project")}{!seul && liens}</div>;
 }
 
 function ProjetFenetre({ project, sections, start, forme, maison, onClose }) {
@@ -3297,7 +3295,7 @@ function ProjectCard({ project, isCreative, onPdf, boxed, onCat, curCat }) {
           <a key={i} href={l.url} target="_blank" rel="noopener noreferrer" style={{ fontFamily: "'Outfit',sans-serif", fontSize: "13px", color: "#2c2622", textDecoration: "none", borderBottom: "0.5px solid #d6cec6", paddingBottom: "3px", fontWeight: 350, transition: "border-color 0.3s", maxWidth: "600px" }} onMouseEnter={e => e.target.style.borderColor = "#2c2622"} onMouseLeave={e => e.target.style.borderColor = "#d6cec6"}>{tr(l.label)} →</a>
         ))}</div>}
       </div>}
-      {project.banner && essai.dv !== 3 && <div className="pbanner" style={{ marginTop: "32px", height: project.bannerHeight || "110px" }}><img src={project.banner} alt="" style={{ objectPosition: project.bannerPos || "center" }} /></div>}
+      {project.banner && !(essai.dv >= 2 && sections.length) && <div className="pbanner" style={{ marginTop: "32px", height: project.bannerHeight || "110px" }}><img src={project.banner} alt="" style={{ objectPosition: project.bannerPos || "center" }} /></div>}
       {(isCreative ? PROJ_TYPES : RES_TYPES)[project.title] && <p className="pm pm-cats">{(isCreative ? PROJ_TYPES : RES_TYPES)[project.title].map(c => <button key={c} className={curCat === c ? "on" : ""} onClick={() => onCat && onCat(c)}>{tr(c)}</button>)}</p>}
     </div>
   );
