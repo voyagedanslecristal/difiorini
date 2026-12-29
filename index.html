@@ -9,7 +9,7 @@
   <meta name="description" content="Research, strategy and creation for jewellery and watchmaking Maisons. Laura-Rachel Dubos di Fiorini, Creative & Strategic Director, Art & Jewellery Historian. Selected works for De Beers, Cartier, and Chopard." />
   <!-- polices et bibliothèques servies par le site lui-même : la page ne dépend plus de serveurs tiers pour s'afficher -->
   <link rel="preload" href="/lib/fonts/eb-garamond-r-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link id="app-pre" rel="preload" as="script" href="/app/65e11494.js">
+  <link id="app-pre" rel="preload" as="script" href="/app/1bd09138.js">
   <style>
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -619,7 +619,7 @@
     }
   </style>
 
-<link rel="stylesheet" href="/registre.css?v=87">
+<link rel="stylesheet" href="/registre.css?v=88">
 <link rel="stylesheet" href="/projets.css?v=1">
 <style id="strip-css">
 /* ===== Bandeau supérieur : manchette en Garamond italique (langues à gauche, LinkedIn et courriel à droite) ===== */
@@ -2758,7 +2758,7 @@ const RG = {
 function useRG() { const lang = React.useContext(LangContext); const tr = useT(); return { L: RG[lang] || RG.en, lang, t: s => String(tr(s)).replace(/'/g, '’').replace(/ ([:;?!])/g, '\u00a0$1') }; }
 const RG_FACTS = "French-Italian, based in Paris ﹒ Fifteen years of experience in luxury creative strategy for high jewellery, gemmology and watchmaking ﹒ Senior expertise in living heritage, history, myths and tales around the art of adornment ﹒ Fluent in French, Italian, English and German — with rudiments of Ancient Greek and Latin.";
 /* la page : panneau de nuit, boutons, feuille de jour */
-function Calques({ nuit, sous, phrase, intro, children, titre, bas, pad, avant, apres }) {
+function Calques({ nuit, sous, phrase, intro, children, titre, bas, pad, avant, apres, sansFleche }) {
   const r = useReveal(6, 100);
   /* page courte : le jour doit quand même se lever avant la fin */
   useEffect(() => {
@@ -2770,12 +2770,12 @@ function Calques({ nuit, sous, phrase, intro, children, titre, bas, pad, avant, 
     <div style={{ maxWidth: "660px", margin: "72px auto 0", padding: "80px 0 0" }} className="page-wrap about-wrap">
       <div id="night-panel" className="content-card" style={{ padding: "64px 56px 56px", marginBottom: "14px" }}>
         <div style={{ ...fa(r, 0), textAlign: "center" }}>{nuit}</div>
-        <div style={fa(r, 1)}><p style={{ fontFamily: "'EB Garamond',serif", fontStyle: "normal", fontSize: "22px", letterSpacing: "0.04em", lineHeight: "1.8", fontWeight: 400, margin: phrase ? "0 0 34px" : "0 0 48px", textAlign: "center" }}>{sous}</p>{phrase && <p className="ag-ph">{phrase}</p>}</div>
+        {(sous || phrase) && <div style={fa(r, 1)}><p style={{ fontFamily: "'EB Garamond',serif", fontStyle: "normal", fontSize: "22px", letterSpacing: "0.04em", lineHeight: "1.8", fontWeight: 400, margin: phrase ? "0 0 34px" : "0 0 48px", textAlign: "center" }}>{sous}</p>{phrase && <p className="ag-ph">{phrase}</p>}</div>}
         {intro && <div style={fa(r, 2)}>{typeof intro === "string" ? <p id="profile-intro" style={{ fontFamily: "'Outfit',sans-serif", fontSize: "14px", fontWeight: 300, lineHeight: 2, letterSpacing: "0.02em", margin: "0", textAlign: "center" }}>{intro}</p> : intro}</div>}
       </div>
       <div style={fa(r, 3)}>{children[0]}</div>
       {avant && <div style={fa(r, 3)}>{avant}</div>}
-      <ScrollCue show={r.includes(5)} />
+      {!sansFleche && <ScrollCue show={r.includes(5)} />}
       <div id="day-zone" className={"content-card light-card" + (bas ? " ag-bas" : "")} style={{ padding: pad || (bas ? "50px 56px 0" : "56px 56px 120px") }}>
         <div style={fa(r, 3)}>
           {titre && <h2 style={{ fontFamily: "'EB Garamond',serif", fontSize: "44px", fontWeight: 400, fontStyle: "italic", color: "#2c2622", margin: "0 0 18px", letterSpacing: "0.02em" }}>{titre}</h2>}
@@ -2845,47 +2845,64 @@ function Etapes() {
 /* ===== l'agence : l'encart qui dit l'offre, puis Services, Avantages, Clients. Essais : ?en=1|2|3 (encart), ?su=1|2|3 (suite) ===== */
 const AG_TX = {
   en: {
-    pour: "For the executive leadership of major luxury, jewellery and watchmaking Maisons",
-    def: "Strategic consulting and creative\u00a0direction for major luxury, jewellery and watchmaking\u00a0Maisons.",
+    h1: "Strategic consulting and creative\u00a0direction for major luxury, jewellery and watchmaking\u00a0Maisons.",
+    hp: "The agency works with executive leadership. It develops high-level marketing and communication frameworks grounded in historical depth, cultural legitimacy and intellectual coherence, then conceives and produces the works that embody them: films, art books, identities, installations, digital worlds.",
     cta: "Make an enquiry",
-    th: "Everything can be imitated, except a history.",
-    tht: "It has never been easier to produce images, nor rarer to give them meaning.",
-    sv: [["Editorial research", "Original studies and documented dossiers on the history of a Maison, a creation or a motif."], ["Strategic consulting", "Positioning, long-term narrative, marketing and communication frameworks."], ["Creative direction", "Brand identity, editorial, installations and digital worlds."], ["Filmmaking", "Brand films, campaigns, motion design and artistic films."], ["Lectures", "Talks for the Maison’s teams, clients and audiences."]],
-    app: [["Historical depth", "Every narrative rests on established sources, which the Maison can cite and stand behind."], ["Cultural legitimacy", "The Maison takes its place in the history of art and ideas, beyond its own sector."], ["Intellectual coherence", "From one year to the next, every statement proceeds from the same vision."]],
+    svl: "Five forms of engagement, commissioned together or separately.",
+    sv: [["Editorial research", "Original studies conducted from primary sources. They establish the history of a Maison, a creation or a motif, and place it within the history of art and jewellery.", ["Documented study", "Chronology", "Iconographic corpus"]],
+      ["Strategic consulting", "Positioning and long-term narrative, for the Maison or for a collection. Marketing and communication guidelines proceed directly from the research.", ["Strategic platform", "Brand narrative", "Recommendations"]],
+      ["Creative direction", "Conception and art direction of each project, from the founding idea to the coherence of every medium.", ["Brand identity", "Editorial", "Installations", "Digital worlds"]],
+      ["Filmmaking", "Writing, direction, cinematography, editing and animation, carried out within the agency.", ["Brand films", "Campaigns", "Motion design", "Artistic films"]],
+      ["Lectures", "Talks drawn from the research, for the Maison’s teams, clients and audiences.", ["French", "Italian", "English", "German"]]],
+    avl: "Images have never been so easy to produce, nor so alike. What a Maison truly owns, and what no one can borrow from it, is its history.",
+    avp: "It must still be established with a historian’s rigour, turned into a strategy, then given a form worthy of it. Conducted with that rigour, marketing ceases to be a dressing: it becomes a central vector of cultural construction within the Maison.",
+    app: [["Vision", "A long-term narrative that guides decisions well beyond a collection or a season."], ["Meaning", "Statements grounded in sources, which the Maison can cite and stand behind."], ["Projection", "A desirability that rests on what the Maison alone possesses."]],
   },
   fr: {
-    pour: "Auprès des directions générales des grandes Maisons du luxe, de la joaillerie et de l’horlogerie",
-    def: "Conseil stratégique et direction\u00a0créative pour les grandes Maisons du\u00a0luxe, de\u00a0la\u00a0joaillerie et de\u00a0l’horlogerie.",
+    h1: "Conseil stratégique et direction\u00a0créative pour les grandes Maisons du\u00a0luxe, de\u00a0la\u00a0joaillerie et de\u00a0l’horlogerie.",
+    hp: "L’agence intervient auprès des directions générales. Elle élabore des cadres de marketing et de communication de haut niveau, fondés sur la profondeur historique, la légitimité culturelle et la cohérence intellectuelle, puis conçoit et réalise les œuvres qui les incarnent : films, livres d’art, identités, installations, mondes numériques.",
     cta: "Prendre contact",
-    th: "Tout s’imite, sauf une histoire.",
-    tht: "Jamais il n’a été aussi facile de produire des images, ni aussi rare de leur donner un sens.",
-    sv: [["Recherche éditoriale", "Études originales et dossiers documentés sur l’histoire d’une Maison, d’une création ou d’un motif."], ["Conseil stratégique", "Positionnement, récit de long terme, cadres de marketing et de communication."], ["Direction créative", "Identité de marque, éditorial, installations et mondes numériques."], ["Réalisation", "Films de marque, campagnes, motion design et films d’auteur."], ["Conférences", "Interventions auprès des équipes, des clients et des publics de la Maison."]],
-    app: [["Profondeur historique", "Chaque récit repose sur des sources établies, que la Maison peut citer et défendre."], ["Légitimité culturelle", "La Maison prend place dans l’histoire de l’art et des idées, au-delà de son seul secteur."], ["Cohérence intellectuelle", "D’une année à l’autre, chaque prise de parole procède de la même vision."]],
+    svl: "Cinq formes d’intervention, confiées ensemble ou séparément.",
+    sv: [["Recherche éditoriale", "Études originales conduites aux sources premières. Elles établissent l’histoire d’une Maison, d’une création ou d’un motif, et la situent dans l’histoire de l’art et de la joaillerie.", ["Étude documentée", "Chronologie", "Corpus iconographique"]],
+      ["Conseil stratégique", "Positionnement et récit de long terme, pour la Maison ou pour une collection. Les orientations de marketing et de communication procèdent directement de la recherche.", ["Plateforme stratégique", "Récit de marque", "Recommandations"]],
+      ["Direction créative", "Conception et direction artistique de chaque projet, de l’idée fondatrice à la cohérence de tous les supports.", ["Identité de marque", "Éditorial", "Installations", "Mondes numériques"]],
+      ["Réalisation", "Écriture, réalisation, prise de vues, montage et animation, conduits au sein de l’agence.", ["Films de marque", "Campagnes", "Motion design", "Films d’auteur"]],
+      ["Conférences", "Interventions issues des travaux de recherche, pour les équipes, les clients et les publics de la Maison.", ["Français", "Italien", "Anglais", "Allemand"]]],
+    avl: "Jamais les images n’ont été aussi faciles à produire, ni aussi semblables entre elles. Ce qu’une Maison possède en propre, et que nul ne peut lui emprunter, c’est son histoire.",
+    avp: "Encore faut-il l’établir avec la rigueur de l’historien, en tirer une stratégie, puis lui donner une forme à sa mesure. Conduit avec cette exigence, le marketing cesse d’être un habillage : il devient un vecteur central de construction culturelle au sein de la Maison.",
+    app: [["Vision", "Un récit de long terme, qui oriente les décisions bien après une collection ou une saison."], ["Sens", "Des prises de parole fondées sur des sources, que la Maison peut citer et défendre."], ["Projection", "Une désirabilité qui tient à ce que la Maison est seule à posséder."]],
   },
 };
-/* règle de la page : chaque chose est dite une seule fois. Le nom, les trois métiers et l'auteure unique sont déjà dans le panneau et dans Expertise */
+/* règles de la page : le nom n'est pas redit (la barre le porte), chaque chose est dite une seule fois ; l'écriture et la composition suivent la feuille À propos et les fiches de projet */
 const AgBouton = ({ A, onNav }) => <button className="ag-bt" onClick={() => { onNav && onNav("Contact"); window.scrollTo({ top: 0 }); }}><span>{A.cta}</span><EtFleche /></button>;
-/* la suite, en planches : la conviction sur le verre de nuit, puis trois planches claires, chacune un nom et un tableau strict (le nom à gauche, le texte à droite) */
-const AgChapeau = ({ A }) => <header className="ag-h"><h2>{A.th}</h2><p>{A.tht}</p></header>;
-const AgTitre = ({ n, nom }) => <h3 className="ag-pt"><i>{n}</i><span>{nom}</span></h3>;
-const AgTable = ({ l }) => <dl className="ag-tb">{l.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>;
+/* le panneau de nuit : ce que propose l'agence, une explication, puis le sommaire de la page */
+const AgHaut = ({ A, noms }) => {
+  /* la barre du haut se replie en route : on vise, puis, le défilement fini, on rectifie tant que la planche n'est pas à sa place, sauf si la personne a repris la main */
+  const vers = i => { const e = document.querySelector(["#ag-et", "#day-zone", "#ag-p1", "#ag-p2"][i]); if (!e) return; let libre = true, y0 = -1, n = 0; const stop = () => { libre = false; };
+    const ecart = () => { const b = document.querySelector('nav.glass-nav'); return e.getBoundingClientRect().top - (b ? b.getBoundingClientRect().bottom : 90) - 14; };
+    const va = () => window.scrollTo({ top: window.scrollY + ecart(), behavior: "smooth" });
+    va(); ['wheel', 'touchstart', 'keydown'].forEach(k => window.addEventListener(k, stop, { once: true, passive: true }));
+    const t = setInterval(() => { if (!libre || ++n > 14) return clearInterval(t); if (window.scrollY === y0) { if (Math.abs(ecart()) > 5) va(); else clearInterval(t); } y0 = window.scrollY; }, 220); };
+  return <div className="ag-haut"><h1>{A.h1}</h1><p>{A.hp}</p><nav className="ag-som">{noms.map((n, i) => <button key={i} onClick={() => vers(i)}><span>{n}</span><i>→</i></button>)}</nav></div>;
+};
+const AgTitre = ({ nom }) => <h3 className="ag-pt">{nom}</h3>;
+/* comme sur À propos : le point entre deux mots disparaît quand la ligne se coupe à cet endroit */
+const agMots = el => { if (!el) return; const run = () => el.querySelectorAll('i').forEach(d => { const a = d.previousElementSibling, b = d.nextElementSibling; d.style.display = ''; d.style.display = (a && b && a.offsetTop === b.offsetTop) ? '' : 'none'; }); run(); setTimeout(run, 400); if (!el._kw) { el._kw = 1; window.addEventListener('resize', run); if (document.fonts && document.fonts.ready) document.fonts.ready.then(run); } };
+const AgMots = ({ l }) => <p className="ag-kw" ref={agMots}>{l.map((x, j) => <React.Fragment key={x}>{j > 0 && <>{" "}<i>·</i>{" "}</>}<span>{x}</span></React.Fragment>)}</p>;
+const AgLignes = ({ l }) => <div className="ag-sv">{l.map(([a, b, k]) => <article key={a}><h4>{a}</h4><div><p className="ag-tx">{b}</p>{k && <AgMots l={k} />}</div></article>)}</div>;
 /* les logos très gras sont un peu réduits, pour que tous pèsent le même poids */
 const AG_LOGO = { Havas: .8, McCann: .78, Bilan: .76, Mediobanca: .9, Chopard: .94 };
 const AgMur = () => <ul className="ag-mu">{KEY_LOGOS.reduce((l, x) => l.concat(x[1]), []).map(([n, f, h]) => <li key={n}><img src={f} alt={n} style={{ height: Math.round(h * 1.6 * (AG_LOGO[n] || 1)) + "px" }} /></li>)}</ul>;
 const AgContact = ({ A, t, onNav }) => <div className="ag-ct"><p>{t("Based in Paris. Working across France and internationally.")}</p><AgBouton A={A} onNav={onNav} /></div>;
-const AgPlanche = ({ n, nom, id, children }) => <section className="content-card light-card ag-pl" id={id}><AgTitre n={n} nom={nom} />{children}</section>;
+const AgPlanche = ({ nom, id, children }) => <section className="content-card light-card ag-pl" id={id}><AgTitre nom={nom} />{children}</section>;
 /* l'agence */
 function Profile({ onNav }) {
-  const { L, t, lang } = useRG(); const A = AG_TX[lang] || AG_TX.en;
-  /* essai : ?en=1 sa phrase puis pour qui, ?en=2 une définition à la place de sa phrase ; l'aperçu le change sans recharger */
-  const q = new URLSearchParams(location.search); const [en, setEn] = useState(window.__agEssai || +q.get('en') || 1);
-  useEffect(() => { const f = e => setEn(e.detail); window.addEventListener('ag-essai', f); return () => window.removeEventListener('ag-essai', f); }, []);
+  const { L, t, lang } = useRG(); const A = AG_TX[lang] || AG_TX.en, noms = [t("Expertise"), L.offers, L.atout, t("Clients")];
   return (
-    <Calques nuit={<h1 style={{ fontFamily: "'EB Garamond',serif", fontSize: "clamp(46px, 6vw, 80px)", fontWeight: 400, fontStyle: "italic", lineHeight: 1.1, margin: 0, letterSpacing: "0.02em", textAlign: "center" }}>Di Fiorini</h1>} sous={<span className="ag-st">Research<i>•</i>Strategy<i>•</i>Creation</span>} phrase={en === 2 ? <span className="ag-df">{A.def}</span> : L.phrase} intro={en === 2 ? null : <p className="ag-pq">{A.pour}</p>} titre={null} pad="50px 56px 54px"
-      avant={<div className="nv ag-nu"><div className="gl-nu" /><div className="ag-np"><AgChapeau A={A} /></div></div>}
-      apres={<><AgPlanche n="02" nom={L.atout} id="ag-p1"><AgTable l={A.app} /></AgPlanche><AgPlanche n="03" nom={t("Clients")} id="ag-p2"><AgMur /><AgContact A={A} t={t} onNav={onNav} /></AgPlanche></>}>
-      <Etapes />
-      <div id="ag-p0"><AgTitre n="01" nom={L.offers} /><AgTable l={A.sv} /></div>
+    <Calques nuit={<AgHaut A={A} noms={noms} />} titre={null} pad="50px 56px 54px" sansFleche
+      apres={<><AgPlanche nom={noms[2]} id="ag-p1"><p className="ag-ld">{A.avl}</p><p className="ag-tx">{A.avp}</p><AgLignes l={A.app} /></AgPlanche><AgPlanche nom={noms[3]} id="ag-p2"><AgMur /><AgContact A={A} t={t} onNav={onNav} /></AgPlanche></>}>
+      <div id="ag-et"><Etapes /></div>
+      <div id="ag-p0"><AgTitre nom={noms[1]} /><p className="ag-ld">{A.svl}</p><AgLignes l={A.sv} /></div>
     </Calques>
   );
 }

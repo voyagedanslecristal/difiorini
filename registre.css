@@ -91,34 +91,42 @@ html body nav.glass-nav .nav-left>button,html body nav.glass-nav .nav-right butt
 .et-fil path.av,.et-fil path.b,.et-fil path.ap:not(.o){stroke-dasharray:1 1.02;stroke-dashoffset:1.01}.et-fil i{opacity:0}
 .et-fil[data-la] path.av,.et-fil[data-la] path.b,.et-fil[data-la] path.ap:not(.o){stroke-dashoffset:0}.et-fil[data-la] path.av{transition:stroke-dashoffset 1.3s cubic-bezier(.5,0,.4,1) .3s}.et-fil[data-la] path.b{transition:stroke-dashoffset 2.2s cubic-bezier(.37,0,.63,1) 1.4s}.et-fil[data-la] path.ap:not(.o){transition:stroke-dashoffset 1.1s cubic-bezier(.2,.5,.4,1) 3.5s}
 .et-fil[data-la] i{opacity:1;transition:background .6s,box-shadow .6s,opacity .7s 1.4s}.et-fil[data-la] i:nth-of-type(2){transition:background .6s,box-shadow .6s,opacity .7s 2.1s}.et-fil[data-la] i:nth-of-type(3){transition:background .6s,box-shadow .6s,opacity .7s 2.8s}.et-fil[data-la] i:nth-of-type(4){transition:background .6s,box-shadow .6s,opacity .7s 3.4s}
-/* ===== l'agence : l'encart, une seule chose sous le nom ===== */
-/* 1, sa phrase, puis pour qui, sous un filet d'or */
-#night-panel p.ag-pq{position:relative;font:300 11.5px/2.05 'Outfit',sans-serif;letter-spacing:.21em;text-transform:uppercase;color:#d9c391;text-align:center;max-width:480px;margin:32px auto 0;padding:30px 0 0 .21em;text-wrap:balance}
-#night-panel p.ag-pq::before{content:"";position:absolute;left:50%;top:0;width:46px;margin-left:-23px;border-top:1px solid rgba(203,176,119,.75)}
-/* 2, une définition à la place de sa phrase */
-.ag-ph:has(.ag-df){font-size:27px;line-height:1.36;max-width:540px;margin-bottom:6px}.ag-df{display:block}
+/* ===== l'agence : le panneau de nuit dit l'offre (le nom est dans la barre) ===== */
+#night-panel:has(.ag-haut){padding:60px 56px 46px!important}
+.ag-haut{text-align:left}
+.ag-haut h1{font:400 39px/1.17 'EB Garamond',serif;letter-spacing:0;color:#f3ecdd;margin:0 0 28px;text-wrap:balance}
+#night-panel .ag-haut p{font:300 15px/1.95 'Outfit',sans-serif;letter-spacing:.02em;color:#cfc7b5;margin:0;max-width:526px}
+/* le sommaire de la page : celui des projets, numéroté d'or, un filet qui se remplit */
+.ag-som{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:1fr;column-gap:40px;margin-top:34px;counter-reset:s}
+.ag-som button{-webkit-appearance:none;counter-increment:s;position:relative;display:flex;align-items:baseline;gap:14px;background:none;border:0;border-radius:0;border-bottom:1px solid rgba(236,231,221,.24);padding:15px 2px 12px;cursor:pointer;text-align:left;color:#f0e9da!important;font:italic 400 20px/1.2 'EB Garamond',serif;letter-spacing:.2px}
+.ag-som button span{color:inherit!important}
+.ag-som button::before{content:counter(s,decimal-leading-zero);font:400 12px/1 'EB Garamond',serif;font-style:normal;letter-spacing:2px;color:#cbb077;flex:none}
+.ag-som button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1.5px;background:linear-gradient(90deg,#7d6234,#f6ead0);transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.22,.61,.36,1)}
+.ag-som button:hover::after,.ag-som button:focus-visible::after{transform:none}
+.ag-som i{margin-left:auto;font:400 14px/1 'Outfit',sans-serif;font-style:normal;color:#cbb077;transition:transform .5s ease}.ag-som button:hover i{transform:translateX(4px)}
+.ag-som button:focus-visible{outline:1.5px solid #cbb077;outline-offset:3px}
 /* ===== l'agence : la suite, en planches ===== */
-/* la conviction, sur le verre de nuit */
-.ag-nu{position:relative}.ag-nu .gl-nu{background:rgba(7,12,26,.74);backdrop-filter:blur(1.5px);-webkit-backdrop-filter:blur(1.5px)}.ag-np{position:relative;padding:58px 56px 56px;text-shadow:0 0 14px rgba(5,9,21,.75)}
-.ag-h{margin:0}.ag-h h2{font:400 54px/1.06 'EB Garamond',serif;font-style:normal;letter-spacing:-.005em;margin:0 0 24px;text-wrap:balance;color:#f0e9da}
-.ag-h p{font:400 21px/1.5 'EB Garamond',serif;letter-spacing:0;margin:0;max-width:470px;color:#d8d0bf}
-/* une planche : son numéro et son nom, puis un tableau strict (le nom à gauche, le texte à droite) */
+/* une planche : son numéro et son nom, une phrase d'entrée, puis le contenu. Écriture de la feuille À propos : Garamond pour l'entrée, Outfit léger pour le texte, italique pour les mots */
 .content-card.ag-pl{background:rgba(250,248,245,.36)!important;backdrop-filter:blur(30px) saturate(.35) brightness(1.7)!important;-webkit-backdrop-filter:blur(30px) saturate(.35) brightness(1.7)!important;padding:50px 56px 54px;margin-top:14px}
-.ag-pt{display:flex;align-items:baseline;gap:16px;margin:0 0 26px}.ag-pt i{font:400 11px/1 'Outfit',sans-serif;font-style:normal;letter-spacing:.22em;color:#8a6b38}.light-card .ag-pt span{font:italic 400 40px/1.1 'EB Garamond',serif;color:#2c2622!important}
-.ag-tb{margin:0;border-top:1px solid rgba(34,28,24,.6)}
-.ag-tb>div{display:grid;grid-template-columns:218px 1fr;column-gap:24px;align-items:baseline;padding:22px 0 23px;border-bottom:1px solid rgba(44,38,34,.16)}.ag-tb>div:last-child{border-bottom-color:rgba(34,28,24,.6)}
-.ag-tb dt{font:400 22px/1.2 'EB Garamond',serif;color:#221c18}.ag-tb dd{margin:0;font:400 18px/1.5 'EB Garamond',serif;color:#3a332d}
+.ag-pt{font:italic 400 44px/1.1 'EB Garamond',serif;letter-spacing:.02em;color:#2c2622;margin:0 0 20px}
+.light-card p.ag-ld{font:400 21px/1.5 'EB Garamond',serif;letter-spacing:0;color:#2c2622!important;margin:0 0 20px}
+.light-card p.ag-tx{font:300 14.5px/1.8 'Outfit',sans-serif;letter-spacing:.01em;color:#58504a!important;margin:0}
+.light-card p.ag-kw{font:italic 400 16.5px/1.6 'EB Garamond',serif;letter-spacing:.02em;color:#58504a!important;margin:9px 0 0}.ag-kw i{font-style:normal;color:#aaa29a;margin:0 7px}.ag-kw span{white-space:nowrap;color:inherit!important}
+/* les cinq services : le nom à gauche, le texte et ses mots à droite */
+.ag-sv{margin-top:26px;border-top:1px solid rgba(44,38,34,.55)}
+.ag-sv article{display:grid;grid-template-columns:186px 1fr;column-gap:26px;align-items:baseline;padding:22px 0 23px;border-bottom:1px solid rgba(44,38,34,.18)}.ag-sv article:last-child{border-bottom-color:rgba(44,38,34,.55)}.ag-sv article>div{min-width:0}
+.ag-sv h4{font:italic 400 23px/1.2 'EB Garamond',serif;letter-spacing:.01em;color:#2c2622;margin:0}.light-card p.ag-tx+.ag-sv{margin-top:28px}
 /* le mur des clients, puis le contact */
-.ag-mu{list-style:none;display:grid;grid-template-columns:1fr 1fr;margin:0;padding:0;border-top:1px solid rgba(34,28,24,.6)}
-.ag-mu li{display:flex;align-items:center;justify-content:center;height:86px;border-bottom:1px solid rgba(44,38,34,.16)}.ag-mu li:nth-child(odd){border-right:1px solid rgba(44,38,34,.16)}.ag-mu li:nth-last-child(-n+2){border-bottom-color:rgba(34,28,24,.6)}
+.ag-mu{list-style:none;display:grid;grid-template-columns:1fr 1fr;margin:6px 0 0;padding:0;border-top:1px solid rgba(44,38,34,.55)}
+.ag-mu li{display:flex;align-items:center;justify-content:center;height:86px;border-bottom:1px solid rgba(44,38,34,.18)}.ag-mu li:nth-child(odd){border-right:1px solid rgba(44,38,34,.18)}.ag-mu li:nth-last-child(-n+2){border-bottom-color:rgba(44,38,34,.55)}
 .ag-mu img{max-width:150px;object-fit:contain;filter:grayscale(1) brightness(0);opacity:.78}
 .ag-ct{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px 0 0}.light-card .ag-ct p{font:italic 400 19.5px/1.35 'EB Garamond',serif;letter-spacing:0;color:#2c2622!important;margin:0;max-width:260px;text-wrap:balance}
 .ag-bt{flex:none;display:inline-flex;align-items:center;gap:16px;background:none;border:1px solid rgba(44,38,34,.62);border-radius:0;padding:17px 22px 17px 24px;cursor:pointer;color:#2c2622!important;transition:background .5s,color .5s,border-color .5s}
 .ag-bt span{font:400 10.5px/1 'Outfit',sans-serif;letter-spacing:.26em;text-transform:uppercase;color:inherit!important;white-space:nowrap}
 .ag-bt .et-f{width:34px}.ag-bt:hover{background:#131a30;border-color:#131a30;color:#f0e6cf!important}.ag-bt:hover .et-f{transform:translateX(5px)}
-@media (max-width:760px){#night-panel p.ag-pq{font-size:9.5px;letter-spacing:.17em;padding:24px 0 0 .17em;margin-top:24px;line-height:2}.ag-ph:has(.ag-df){font-size:22.5px}
-.ag-np{padding:38px 22px 36px}.ag-h h2{font-size:38px;margin-bottom:16px}.ag-h p{font-size:18.5px}
-.content-card.ag-pl{padding:34px 22px 38px!important}.ag-pt{margin-bottom:20px;gap:12px}.light-card .ag-pt span{font-size:32px}
-.ag-tb>div{grid-template-columns:1fr;padding:17px 0 18px}.ag-tb dd{padding-top:5px;font-size:17px}
+@media (max-width:760px){#night-panel:has(.ag-haut){padding:38px 22px 30px!important}.ag-haut h1{font-size:28px;line-height:1.2;margin-bottom:20px}#night-panel .ag-haut p{font-size:14px;line-height:1.85}
+.ag-som{grid-auto-flow:row;grid-template-rows:none;grid-template-columns:1fr;margin-top:22px}.ag-som button{padding:13px 2px 11px;font-size:19px}
+.content-card.ag-pl{padding:34px 22px 38px!important}.ag-pt{margin-bottom:14px;font-size:34px}.light-card p.ag-ld{font-size:19px;margin-bottom:16px}.light-card p.ag-tx{font-size:13.5px;line-height:1.75}.light-card p.ag-kw{font-size:15.5px}.ag-kw i{margin:0 5px}
+.ag-sv{margin-top:20px}.ag-sv article{grid-template-columns:1fr;padding:18px 0 19px}.ag-sv h4{margin-bottom:7px}
 .ag-mu li{height:74px}.ag-mu img{max-width:116px;transform:scale(.84)}.ag-ct{flex-direction:column;align-items:stretch;gap:16px;padding-top:22px;text-align:center}.light-card .ag-ct p{max-width:none;font-size:18px}.ag-bt{justify-content:center;padding:16px 18px}}
-@media (prefers-reduced-motion:reduce){.ag-bt{transition:none!important}}
+@media (prefers-reduced-motion:reduce){.ag-bt,.ag-som button::after,.ag-som i{transition:none!important}}
