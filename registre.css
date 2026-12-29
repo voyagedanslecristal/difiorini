@@ -95,7 +95,7 @@ html body nav.glass-nav .nav-left>button,html body nav.glass-nav .nav-right butt
 #night-panel:has(.ag-haut){padding:60px 56px 46px!important}
 .ag-haut{text-align:left}
 .ag-haut h1{font:400 39px/1.17 'EB Garamond',serif;letter-spacing:0;color:#f3ecdd;margin:0 0 28px;text-wrap:balance}
-#night-panel .ag-haut p{font:300 15px/1.95 'Outfit',sans-serif;letter-spacing:.02em;color:#cfc7b5;margin:0;max-width:526px}
+#night-panel .ag-haut p{font:300 15px/1.95 'Outfit',sans-serif;letter-spacing:.02em;color:#cfc7b5;margin:0;max-width:526px;text-wrap:pretty}
 /* le sommaire de la page : celui des projets, numéroté d'or, un filet qui se remplit */
 .ag-som{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:1fr;column-gap:40px;margin-top:34px;counter-reset:s}
 .ag-som button{-webkit-appearance:none;counter-increment:s;position:relative;display:flex;align-items:baseline;gap:14px;background:none;border:0;border-radius:0;border-bottom:1px solid rgba(236,231,221,.24);padding:15px 2px 12px;cursor:pointer;text-align:left;color:#f0e9da!important;font:italic 400 20px/1.2 'EB Garamond',serif;letter-spacing:.2px}
@@ -109,8 +109,8 @@ html body nav.glass-nav .nav-left>button,html body nav.glass-nav .nav-right butt
 /* une planche : son numéro et son nom, une phrase d'entrée, puis le contenu. Écriture de la feuille À propos : Garamond pour l'entrée, Outfit léger pour le texte, italique pour les mots */
 .content-card.ag-pl{background:rgba(250,248,245,.36)!important;backdrop-filter:blur(30px) saturate(.35) brightness(1.7)!important;-webkit-backdrop-filter:blur(30px) saturate(.35) brightness(1.7)!important;padding:50px 56px 54px;margin-top:14px}
 .ag-pt{font:italic 400 44px/1.1 'EB Garamond',serif;letter-spacing:.02em;color:#2c2622;margin:0 0 20px}
-.light-card p.ag-ld{font:400 21px/1.5 'EB Garamond',serif;letter-spacing:0;color:#2c2622!important;margin:0 0 20px}
-.light-card p.ag-tx{font:300 14.5px/1.8 'Outfit',sans-serif;letter-spacing:.01em;color:#58504a!important;margin:0}
+.light-card p.ag-ld{font:400 21px/1.5 'EB Garamond',serif;letter-spacing:0;color:#2c2622!important;margin:0 0 20px;text-wrap:pretty}
+.light-card p.ag-tx{font:300 14.5px/1.8 'Outfit',sans-serif;letter-spacing:.01em;color:#58504a!important;margin:0;text-wrap:pretty}
 .light-card p.ag-kw{font:italic 400 16.5px/1.6 'EB Garamond',serif;letter-spacing:.02em;color:#58504a!important;margin:9px 0 0}.ag-kw i{font-style:normal;color:#aaa29a;margin:0 3px 0 8px}.ag-kw span{white-space:nowrap;color:inherit!important}
 /* les cinq services : le nom à gauche, le texte et ses mots à droite */
 .ag-sv{margin-top:26px;border-top:1px solid rgba(44,38,34,.55)}
