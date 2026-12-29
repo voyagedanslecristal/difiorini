@@ -1123,7 +1123,7 @@ html .zst[data-zfond],html .zst[data-zbords]{-webkit-mask-image:none!important;m
 <div class="sec"><em>Repères</em><div class="ar"><button id="pv" aria-label="Date précédente">←</button><button id="nx" aria-label="Date suivante">→</button></div></div>
 <div class="cl" id="cl" data-dis="nature" data-per="titres" data-lay="fit" data-img="ink" data-bg="none" data-dt="fin" data-fl="pt" data-pa="lin" data-mv="viv" data-fd="calme" data-ia="fondu" data-da="filet">
 <div class="cl-pap"></div><canvas class="cl-fd" id="fdc" aria-hidden="true"></canvas>
-<span class="cl-side a">The Art of Adornment</span><span class="cl-side b">Repères · 70 dates</span>
+<span class="cl-side a">The Art of Adornment</span><span class="cl-side b">Repères · 179 dates</span>
 <div class="cl-vit" aria-hidden="true"></div><div class="cl-vp" id="vp"><div class="cl-bg" id="bgl"></div><div class="cl-tr" id="tr"></div></div>
 </div>
 <p class="how"><b>Base retenue</b>Tout d’un regard · encre, couleur au survol · sans formes de fond · années taillées dans l’œuvre · filet pointillé · lin · mouvement vivant.</p>
@@ -1492,8 +1492,8 @@ html.zon .pg>.zw{margin-top:0!important}
 /* 20 décembre : la frise voyage en elle-même ; la page de la revue ne la mène plus, elle la laisse passer */
 function go(y,sm){oTo({top:Math.max(0,y),behavior:sm?'smooth':'auto'})}
 window.scrollTo=function(a,b){var o=a&&typeof a==='object',y=o?a.top:b;if(y==null)return;go(y,o&&a.behavior==='smooth')};
-/* un geste de côté porte loin : une largeur de fenêtre passe une douzaine d'œuvres, quel qu'en soit le nombre (400 pixels font un pas du voyage) */
-function KX(){return Math.max(1,Math.min((document.documentElement.scrollHeight-innerHeight)/(innerWidth*6),10400/innerWidth))}
+/* 400 pixels font un pas du voyage, qui compte cent soixante-dix-neuf dates : un glissé de côté en passe cinq ou six au téléphone, une dizaine d'un bord à l'autre d'un ordinateur ; un cran de molette, une seule */
+function KX(){return Math.max(1,Math.min((document.documentElement.scrollHeight-innerHeight)/(innerWidth*6),(innerWidth<=760?4200:7600)/innerWidth))}
 /* après 1910, on entre dans de vrais lieux : le même geste y fait moins de chemin, pour qu'on ait le temps de les traverser */
 function lent(){if(!window.ZLIEUX)return 1;var z=scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)*171.5,t=Math.max(0,Math.min(1,(z-141)/6));return 1-(TOUCH?.8:.65)*t*t*(3-2*t)}
 window.scrollBy=function(a,b){var o=a&&typeof a==='object',dy=o?(a.top||0):b;go(scrollY+dy,o&&a.behavior==='smooth')};window.__KX=KX;
@@ -1517,7 +1517,7 @@ addEventListener('message',function(e){var d=e.data;if(d&&d.frise==='cap'&&e.sou
 addEventListener('click',function(e){if(window.FRMODE!=='5'||ACT||TOUCH||dgm||PLEIN())return;var t=e.target;if(!t.closest||!t.closest('.zst')||t.closest('button,a,input,.zi,.zk,.zlnv,.zdock,.zsl,canvas.zln,.zca'))return;voy(true)},true);
 /* la souris quitte la frise (vers le menu, vers la fenêtre) : la molette revient à la page */
 document.documentElement.addEventListener('mouseleave',function(){if(!PLEIN())voy(false)});
-function KY(){return Math.max(1,Math.min((document.documentElement.scrollHeight-innerHeight)/(innerHeight*10),6800/innerHeight))}
+function KY(){return Math.max(1,Math.min((document.documentElement.scrollHeight-innerHeight)/(innerHeight*10),5200/innerHeight))}
 addEventListener('wheel',function(e){var dx=e.deltaX,dy=e.deltaY;if(e.ctrlKey||!dy||Math.abs(dx)>Math.abs(dy))return;
  var FS=PLEIN();
  if((window.FRMODE==='5'&&CAP&&ACT)||FS){var k0=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1,mx=document.documentElement.scrollHeight-innerHeight,yy=scrollY;

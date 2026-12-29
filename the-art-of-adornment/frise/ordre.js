@@ -1,7 +1,7 @@
 /* Le Fil des âges · les images dans l'ordre du voyage (23 décembre 2026 au téléphone, 29 décembre partout, quand le voyage est passé de soixante-dix à cent soixante-dix-neuf dates).
    L'image d'une œuvre n'est demandée qu'à son approche : une quinzaine de pas devant soi, un peu moins derrière ; quand on vole vers une époque ou une œuvre, celles de l'arrivée partent les premières.
    Au téléphone, l'œuvre paraît d'abord dans sa vignette (a/v/), puis prend sa pleine finesse quand on est près d'elle.
-   Les pièces du décor se chargent de proche en proche, à partir de l'endroit où l'on est. */
+   Les pièces du décor se chargent de proche en proche, à partir de l'endroit où l'on est, cinquante pas devant soi. */
 (function () {
   'use strict';
   var TEL = matchMedia('(max-width:760px)').matches, SITE = !!window.FRISE_SITE, A = [], EC = 0, vu = true, MAX = TEL ? 3 : 6, LOIN = TEL ? 11 : 16;
@@ -29,7 +29,7 @@
         if (o.pl || !o.e) return; var d = ecart(o.z - c), n = TEL && !o._im ? 1 : 2; if (o._im >= n || d > (n === 1 ? 26 : LOIN)) return;
         d = n === 1 ? d * .5 : TEL ? d + 1 : d; if (d < bd) { bd = d; b = [o, n]; }
       });
-      A.forEach(function (q) { var d = ecart(q.z() - c); if (d < bd && (!TEL || d < 60)) { bd = d; b = q; } });
+      A.forEach(function (q) { var d = ecart(q.z() - c); if (d < bd && d < 50) { bd = d; b = q; } });
       if (!b || !vu && bd > 12) return;
       if (b.length) { b[0]._im = b[1]; f = met(b[0], b[1] === 1 ? window.FRISE_IMG(b[0].e) : 'a/' + b[0].e, b[1]); } else { A.splice(A.indexOf(b), 1); f = b.f; }
       EC++; f((function () { var k = 0; return function () { if (!k) { k = 1; EC--; } }; })());
