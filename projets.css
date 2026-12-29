@@ -10,10 +10,12 @@
 .pj-liens button{-webkit-appearance:none;border-radius:0;background:none;border:0;padding:0;cursor:pointer;color:#2c2622;text-align:left;position:relative}
 .pj-liens i{font-style:normal}.pj-signe{flex:none}
 .proj-list .pj-liens.has-hl>*:not(.hl){opacity:.4}
-/* les catégories du bas ne ressemblent plus à des boutons */
-.pc p.pm-cats{gap:18px}
-.pc p.pm-cats button{border:0;padding:4px 0;color:#857a6d}
-.pc p.pm-cats button.on{background:none;color:#8a6f42;text-decoration:underline;text-underline-offset:5px}
+/* le texte du projet sur un calque posé par-dessus son image */
+.pj-vue{margin:26px 0 30px}
+.pj-vue .pbanner{height:230px}
+.light-card p.pj-calque,p.pj-calque{position:relative;margin:-74px 30px 0;padding:24px 30px 23px;background:rgba(248,245,240,.84);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);box-shadow:0 18px 44px -14px rgba(30,20,10,.3),inset 0 1px 0 rgba(255,255,255,.5);font:300 14px/1.85 'Outfit',sans-serif;color:#4a423c!important}
+.pj-vue.nu p.pj-calque{margin:0}
+@media(max-width:760px){.pj-vue{margin:22px 0 26px}.pj-vue .pbanner{height:190px}.light-card p.pj-calque,p.pj-calque{margin:-56px 12px 0;padding:18px 18px 17px;font-size:13.5px;line-height:1.75}}
 
 /* 1 : le sommaire du projet, numéroté d'or, un filet qui se remplit */
 .pj-liens{display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--r),auto);grid-auto-columns:1fr;column-gap:40px;margin-top:10px;counter-reset:s}
