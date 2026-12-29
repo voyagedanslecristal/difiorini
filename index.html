@@ -9,7 +9,7 @@
   <meta name="description" content="Creative & Strategic Director · Art & Jewellery Historian · Writer & Art Critic. Selected works for De Beers, Cartier, and Chopard." />
   <!-- polices et bibliothèques servies par le site lui-même : la page ne dépend plus de serveurs tiers pour s'afficher -->
   <link rel="preload" href="/lib/fonts/eb-garamond-r-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link id="app-pre" rel="preload" as="script" href="/app/0fcfd488.js">
+  <link id="app-pre" rel="preload" as="script" href="/app/989f1674.js">
   <style>
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -1190,8 +1190,6 @@ const I18N = { fr: {
 "Previous page": "Page précédente",
 "Discover the project": "Découvrir le projet",
 "Project Presentation": "Présentation",
-"Discover": "Découvrir",
-"Enter the project": "Entrer dans le projet",
 "Next": "Suivant",
 "In this project": "Dans ce projet",
 "Conference": "Conférence",
@@ -1587,8 +1585,6 @@ const I18N = { fr: {
 "Previous page": "Pagina precedente",
 "Discover the project": "Scoprire il progetto",
 "Project Presentation": "Presentazione",
-"Discover": "Scoprire",
-"Enter the project": "Entrare nel progetto",
 "Next": "Avanti",
 "In this project": "In questo progetto",
 "Conference": "Conferenza",
@@ -1962,8 +1958,6 @@ const I18N = { fr: {
 "Previous page": "上一页",
 "Discover the project": "探索项目",
 "Project Presentation": "项目介绍",
-"Discover": "探索",
-"Enter the project": "走进项目",
 "Next": "下一项",
 "In this project": "项目内容",
 "Conference": "讲座",
@@ -3124,9 +3118,9 @@ function Mosaic({ items, label, cols, strips, masonry, free, groups, films, onCl
   );
 }
 
-/* 29 décembre 2026 : entrée d'un projet (bouton + liens) et fenêtre à sous-menus. Essais : ?dv=1 à 3 (entrée), ?pm=1 ou 2 (fenêtre) ; ?dv=0 = les liens d'avant. */
+/* 29 décembre 2026 : entrée d'un projet (bouton + liens) et fenêtre à sous-menus. Entrée choisie le 29 décembre : le sommaire numéroté. Essai restant : ?pm=1 ou 2 (fenêtre) ; ?dv=0 = les liens d'avant. */
 function useEssaiProjet() {
-  const lire = () => { const q = new URLSearchParams(location.search), n = (k, d) => q.has(k) ? +q.get(k) : d; return window.__essaiProjet || { dv: n('dv', 1), pm: n('pm', 1) }; };
+  const lire = () => { const q = new URLSearchParams(location.search), n = (k, d) => q.has(k) ? +q.get(k) : d; return window.__essaiProjet || { dv: n('dv', 1) ? 1 : 0, pm: n('pm', 1) }; };
   const [e, setE] = useState(lire);
   useEffect(() => { const f = () => setE(lire()); window.addEventListener('essai-projet', f); return () => window.removeEventListener('essai-projet', f); }, []);
   return e;
@@ -3149,23 +3143,14 @@ function projSections(p, tr) {
 const Signe = ({ genre }) => <svg className="pj-signe" viewBox="0 0 14 14" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1">{genre === "film" ? <path d="M3 1.8 L12 7 L3 12.2 Z" strokeLinejoin="round" /> : genre === "texte" ? <path d="M2.5 1 H8.5 L11.5 4 V13 H2.5 Z M4.8 6.5 H9.2 M4.8 9.2 H9.2" /> : <path d="M1 2 H13 V12 H1 Z M1 10 L5 6 L8 9 L10 7.2 L13 10" />}</svg>;
 const Plus = () => <svg className="pj-plus" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1"><path d="M8 1.5 V14.5 M1.5 8 H14.5" /></svg>;
 
-function ProjetEntree({ project, sections, dv, rowRef, onOpen }) {
+function ProjetEntree({ project, sections, rowRef, onOpen }) {
   const tr = useT();
   if (!sections.length) return <div ref={rowRef} />;
-  const nom = tr(project.title), n = sections.length, seul = n < 2;
-  const cols = n <= 4 ? n : 3, vars = { '--r': Math.ceil(n / 2), '--c': cols, '--cm': Math.min(cols, 2) };
-  const liens = <div className={"pj-liens" + (seul ? " un" : "")} ref={rowRef} style={vars}>{sections.map((x, i) => <button key={x.k} onClick={() => onOpen(i)}>{dv === 2 ? <><span className="pj-vg"><img src={seul && project.banner ? project.banner : x.img} alt="" loading="lazy" style={seul ? { objectPosition: project.bannerPos || "center" } : undefined} /></span><span className="pj-cap"><Signe genre={x.genre} />{x.nom}<i aria-hidden="true">→</i></span></> : <>{x.nom}<i aria-hidden="true">→</i></>}</button>)}</div>;
-  const bouton = t => <button className="pj-btn" onClick={e => { e.stopPropagation(); onOpen(0); }} aria-label={tr(t) + " : " + nom}><span>{tr(t)}</span><Plus /></button>;
-  if (dv === 3) return (
-    <div className="pj-porte">
-      <div className="pj-image" onClick={() => onOpen(0)}>
-        {project.banner && <img src={project.banner} alt="" style={{ objectPosition: project.bannerPos || "center" }} />}
-        {bouton("Discover the project")}
-      </div>
-      {!seul && liens}
+  return (
+    <div className="pj-entree">
+      <button className="pj-btn" onClick={() => onOpen(0)} aria-label={tr("Discover the project") + " : " + tr(project.title)}><span>{tr("Discover the project")}</span><Plus /></button>
+      {sections.length > 1 && <div className="pj-liens" ref={rowRef} style={{ '--r': Math.ceil(sections.length / 2) }}>{sections.map((x, i) => <button key={x.k} onClick={() => onOpen(i)}>{x.nom}<i aria-hidden="true">→</i></button>)}</div>}
     </div>);
-  if (dv === 2) return <div className="pj-entree">{liens}{bouton("Discover the project")}</div>;
-  return <div className="pj-entree">{bouton("Discover the project")}{!seul && liens}</div>;
 }
 
 function ProjetFenetre({ project, sections, start, forme, maison, onClose }) {
@@ -3278,7 +3263,7 @@ function ProjectCard({ project, isCreative, onPdf, boxed, onCat, curCat }) {
       <p className="pm pm-role" style={{ margin: "5px 0 20px" }}>{tr(project.role)}</p>
       <p style={{ fontFamily: "'Outfit',sans-serif", fontSize: "14px", lineHeight: 1.85, color: "#58504a", fontWeight: 300, margin: "0 0 20px", maxWidth: "740px" }}>{tr(project.text)}</p>
       {false && project.tags && <div style={{ display: "flex", gap: "8px", flexWrap: "nowrap", overflow: "hidden", marginBottom: "18px" }}>{project.tags.map(t => (<span key={t} style={{ fontFamily: "'Outfit',sans-serif", fontSize: "9px", letterSpacing: "2px", textTransform: "uppercase", color: "#a69e94", background: "rgba(44,38,34,0.035)", padding: "5px 14px", borderRadius: "14px", fontWeight: 400 }}>{tr(t)}</span>))}</div>}
-      {essai.dv ? <ProjetEntree project={project} sections={sections} dv={essai.dv} rowRef={rowRef} onOpen={setOuvert} /> : <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+      {essai.dv ? <ProjetEntree project={project} sections={sections} rowRef={rowRef} onOpen={setOuvert} /> : <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
         <div className="pl-row" ref={rowRef} style={{ display: "flex", flexWrap: "wrap", gap: "10px 32px" }}>
         {project.linkOrder && <span style={{ flexBasis: "100%", height: 0, order: project.linkOrder.indexOf("|") }} />}
         {videos.map((v, i) => <a key={i} href={v.url} onClick={e => { e.preventDefault(); setShowVideo(v); }} style={{ order: ord("v:" + v.label), fontFamily: "'Outfit',sans-serif", fontSize: "10.5px", letterSpacing: "2.5px", textTransform: "uppercase", color: "#2c2622", textDecoration: "none", borderBottom: "1px solid #2c2622", paddingBottom: "3px", fontWeight: 450, display: "inline-block", alignSelf: "flex-start" }}>{tr(v.label)} →</a>)}
@@ -3295,7 +3280,7 @@ function ProjectCard({ project, isCreative, onPdf, boxed, onCat, curCat }) {
           <a key={i} href={l.url} target="_blank" rel="noopener noreferrer" style={{ fontFamily: "'Outfit',sans-serif", fontSize: "13px", color: "#2c2622", textDecoration: "none", borderBottom: "0.5px solid #d6cec6", paddingBottom: "3px", fontWeight: 350, transition: "border-color 0.3s", maxWidth: "600px" }} onMouseEnter={e => e.target.style.borderColor = "#2c2622"} onMouseLeave={e => e.target.style.borderColor = "#d6cec6"}>{tr(l.label)} →</a>
         ))}</div>}
       </div>}
-      {project.banner && !(essai.dv >= 2 && sections.length) && <div className="pbanner" style={{ marginTop: "32px", height: project.bannerHeight || "110px" }}><img src={project.banner} alt="" style={{ objectPosition: project.bannerPos || "center" }} /></div>}
+      {project.banner && <div className="pbanner" style={{ marginTop: "32px", height: project.bannerHeight || "110px" }}><img src={project.banner} alt="" style={{ objectPosition: project.bannerPos || "center" }} /></div>}
       {(isCreative ? PROJ_TYPES : RES_TYPES)[project.title] && <p className="pm pm-cats">{(isCreative ? PROJ_TYPES : RES_TYPES)[project.title].map(c => <button key={c} className={curCat === c ? "on" : ""} onClick={() => onCat && onCat(c)}>{tr(c)}</button>)}</p>}
     </div>
   );
