@@ -9,7 +9,7 @@
   <meta name="description" content="Research, strategy and creation for jewellery and watchmaking Maisons. Laura-Rachel Dubos di Fiorini, Creative & Strategic Director, Art & Jewellery Historian. Selected works for De Beers, Cartier, and Chopard." />
   <!-- polices et bibliothèques servies par le site lui-même : la page ne dépend plus de serveurs tiers pour s'afficher -->
   <link rel="preload" href="/lib/fonts/eb-garamond-r-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link id="app-pre" rel="preload" as="script" href="/app/f3ef5d4f.js">
+  <link id="app-pre" rel="preload" as="script" href="/app/d054aefe.js">
   <style>
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -619,7 +619,7 @@
     }
   </style>
 
-<link rel="stylesheet" href="/registre.css?v=83">
+<link rel="stylesheet" href="/registre.css?v=84">
 <style id="strip-css">
 /* ===== Bandeau supérieur : manchette en Garamond italique (langues à gauche, LinkedIn et courriel à droite) ===== */
 :root{--sth:41px}
@@ -2742,7 +2742,7 @@ const RG = {
 function useRG() { const lang = React.useContext(LangContext); const tr = useT(); return { L: RG[lang] || RG.en, lang, t: s => String(tr(s)).replace(/'/g, '’').replace(/ ([:;?!])/g, '\u00a0$1') }; }
 const RG_FACTS = "French-Italian, based in Paris ﹒ Fifteen years of experience in luxury creative strategy for high jewellery, gemmology and watchmaking ﹒ Senior expertise in living heritage, history, myths and tales around the art of adornment ﹒ Fluent in French, Italian, English and German — with rudiments of Ancient Greek and Latin.";
 /* la page : panneau de nuit, boutons, feuille de jour */
-function Calques({ nuit, sous, phrase, intro, children, titre }) {
+function Calques({ nuit, sous, phrase, intro, children, titre, bas }) {
   const r = useReveal(6, 100);
   /* page courte : le jour doit quand même se lever avant la fin */
   useEffect(() => {
@@ -2755,13 +2755,13 @@ function Calques({ nuit, sous, phrase, intro, children, titre }) {
       <div id="night-panel" className="content-card" style={{ padding: "64px 56px 56px", marginBottom: "14px" }}>
         <div style={{ ...fa(r, 0), textAlign: "center" }}>{nuit}</div>
         <div style={fa(r, 1)}><p style={{ fontFamily: "'EB Garamond',serif", fontStyle: "normal", fontSize: "22px", letterSpacing: "0.04em", lineHeight: "1.8", fontWeight: 400, margin: phrase ? "0 0 34px" : "0 0 48px", textAlign: "center" }}>{sous}</p>{phrase && <p className="ag-ph">{phrase}</p>}</div>
-        {intro && <div style={fa(r, 2)}><p id="profile-intro" style={{ fontFamily: "'Outfit',sans-serif", fontSize: "14px", fontWeight: 300, lineHeight: 2, letterSpacing: "0.02em", margin: "0", textAlign: "center" }}>{intro}</p></div>}
+        {intro && <div style={fa(r, 2)}>{typeof intro === "string" ? <p id="profile-intro" style={{ fontFamily: "'Outfit',sans-serif", fontSize: "14px", fontWeight: 300, lineHeight: 2, letterSpacing: "0.02em", margin: "0", textAlign: "center" }}>{intro}</p> : intro}</div>}
       </div>
       <div style={fa(r, 3)}>{children[0]}</div>
       <ScrollCue show={r.includes(5)} />
-      <div id="day-zone" className="content-card light-card" style={{ padding: "56px 56px 120px" }}>
+      <div id="day-zone" className={"content-card light-card" + (bas ? " ag-bas" : "")} style={{ padding: bas ? "50px 56px 0" : "56px 56px 120px" }}>
         <div style={fa(r, 3)}>
-          <h2 style={{ fontFamily: "'EB Garamond',serif", fontSize: "44px", fontWeight: 400, fontStyle: "italic", color: "#2c2622", margin: "0 0 18px", letterSpacing: "0.02em" }}>{titre}</h2>
+          {titre && <h2 style={{ fontFamily: "'EB Garamond',serif", fontSize: "44px", fontWeight: 400, fontStyle: "italic", color: "#2c2622", margin: "0 0 18px", letterSpacing: "0.02em" }}>{titre}</h2>}
           {children[1]}
         </div>
       </div>
@@ -2824,19 +2824,119 @@ function Etapes() {
     </div>
   );
 }
-/* l'agence */
-function Profile() {
-  const { L, t } = useRG(); const ag = (RG[React.useContext(LangContext)] || RG.en).ag;
-  const liste = l => <ul className="ag-av">{l.map(([a, b]) => <li key={a}><b>{t(a)}</b><span>{t(b)}</span></li>)}</ul>;
-  const parts = [
-    [L.offers, "", [], liste(L.offer)],
-    [L.gains, "", [], liste(KW_ADV)],
-    [t("Clients"), "", [], <div className="ag-lo">{KEY_LOGOS.map(([sec, list]) => <React.Fragment key={sec}><h4>{t(sec)}</h4><div>{list.map(([n, f, h]) => <img key={n} src={f} alt={n} style={{ height: Math.round(h * 1.5) + "px" }} />)}</div></React.Fragment>)}</div>],
-  ];
+/* ===== l'agence : l'encart qui dit l'offre, puis Services, Avantages, Clients. Essais : ?en=1|2|3 (encart), ?su=1|2|3 (suite) ===== */
+const AG_TX = {
+  en: {
+    fi: [["For whom", "Jewellery, watchmaking and luxury Maisons."], ["What", "Historical studies, brand strategies, films, texts and art books."], ["How", "Everything is conceived, written and produced by the same hand, from the archive to the final image."], ["Why", "To give a Maison the depth and legitimacy of its origins."]],
+    e2: "Three disciplines usually kept apart, brought together in the service of jewellery and watchmaking Maisons.",
+    met: [["I", "Research", "Historical studies drawn from primary sources."], ["II", "Strategy", "A positioning and a brand narrative."], ["III", "Creation", "Films, texts and art books."]],
+    e2f: "Everything is conceived, written and produced by the same hand.",
+    e3: "Di Fiorini studies the history of a Maison, defines its strategy and creates its images.",
+    ch: [["15", "years", "in the service of high jewellery and watchmaking"], ["3", "disciplines", "research, strategy, creation"], ["1", "author", "from the first brief to delivery"], ["4", "languages", "French, English, German, Italian"]],
+    auj: "It has never been easier to produce images, nor rarer to give them meaning.",
+    auj2: ["It has never been easier to produce images.", "It has never been rarer to give them meaning."],
+    aujt: "What sets a Maison apart cannot be invented: its history, its sources, its symbols. They still have to be found, then carried faithfully into the strategy and into the image. That is the work of Di Fiorini.",
+    sv: "What Di Fiorini does for a Maison.",
+    recu: ["The Maison receives a body of knowledge it can claim as its own.", "The Maison receives a course and a narrative for the years to come.", "The Maison receives the finished work, ready to be shown."],
+    dif: ["Ordinarily, three providers follow one another.", "Here, a single author holds the thread."],
+    ord: "Ordinarily", avec: "With Di Fiorini",
+    cmp: [["The idea", "Rewritten at every handover", "Intact, from the archive to the final image"], ["The interlocutor", "One per provider", "A single one, accountable for the whole"], ["Time", "Approvals in a chain", "A single conversation"], ["Budget", "Layers of coordination", "A legible cost"], ["Discretion", "Documents that circulate", "A single circle of trust"]],
+    cl: "They have called on Di Fiorini.",
+    cta: "Discuss a project", suite: "Next", debut: "Back to the start",
+    chap: ["Today", "The difference", "Services", "Clients"],
+    q: ["What does Di Fiorini offer?", "What makes it unique?", "Why is it essential today?", "Who has trusted Di Fiorini?"],
+  },
+  fr: {
+    fi: [["Pour qui", "Les Maisons de joaillerie, d’horlogerie et de luxe."], ["Quoi", "Des études historiques, des stratégies de marque, des films, des textes et des livres d’art."], ["Comment", "Tout est conçu, écrit et produit par la même main, de l’archive à l’image finale."], ["Pourquoi", "Pour donner à une Maison la profondeur et la légitimité de ses origines."]],
+    e2: "Trois métiers d’ordinaire séparés, réunis au service des Maisons de joaillerie et d’horlogerie.",
+    met: [["I", "Recherche", "Des études historiques menées aux sources premières."], ["II", "Stratégie", "Un positionnement et un récit de marque."], ["III", "Création", "Des films, des textes et des livres d’art."]],
+    e2f: "Tout est conçu, écrit et produit par la même main.",
+    e3: "Di Fiorini étudie l’histoire d’une Maison, définit sa stratégie et réalise ses images.",
+    ch: [["15", "ans", "au service de la haute joaillerie et de l’horlogerie"], ["3", "métiers", "recherche, stratégie, création"], ["1", "auteure", "du premier brief à la livraison"], ["4", "langues", "français, anglais, allemand, italien"]],
+    auj: "Jamais il n’a été aussi facile de produire des images, ni aussi rare de leur donner un sens.",
+    auj2: ["Jamais il n’a été aussi facile de produire des images.", "Jamais il n’a été aussi rare de leur donner un sens."],
+    aujt: "Ce qui distingue une Maison ne s’invente pas : son histoire, ses sources, ses symboles. Encore faut-il les retrouver, puis les porter sans les trahir jusque dans la stratégie et dans l’image. C’est le métier de Di Fiorini.",
+    sv: "Ce que Di Fiorini réalise pour une Maison.",
+    recu: ["La Maison reçoit un savoir qu’elle peut faire sien.", "La Maison reçoit un cap et un récit pour les années à venir.", "La Maison reçoit l’œuvre achevée, prête à être montrée."],
+    dif: ["D’ordinaire, trois prestataires se succèdent.", "Ici, une seule auteure tient le fil."],
+    ord: "D’ordinaire", avec: "Avec Di Fiorini",
+    cmp: [["L’idée", "Réécrite à chaque passage de relais", "Intacte, de l’archive à l’image finale"], ["L’interlocuteur", "Un par prestataire", "Un seul, responsable de l’ensemble"], ["Le temps", "Des validations en chaîne", "Une seule conversation"], ["Le budget", "Des strates de coordination", "Un coût lisible"], ["La discrétion", "Des documents qui circulent", "Un seul cercle de confiance"]],
+    cl: "Ils ont fait appel à Di Fiorini.",
+    cta: "Parler d’un projet", suite: "Suite", debut: "Revenir au début",
+    chap: ["Aujourd’hui", "La différence", "Services", "Clients"],
+    q: ["Que propose Di Fiorini ?", "En quoi est-ce unique ?", "Pourquoi est-ce essentiel aujourd’hui ?", "Qui lui a fait confiance ?"],
+  },
+};
+function AgEncart({ v, A }) {
+  if (v === 2) return <div className="ag-e"><p className="ag-el">{A.e2}</p><ol className="ag-m3">{A.met.map(([n, a, b]) => <li key={n}><i>{n}</i><b>{a}</b><span>{b}</span></li>)}</ol><p className="ag-ef">{A.e2f}</p></div>;
+  if (v === 3) return <div className="ag-e"><p className="ag-el g">{A.e3}</p><ul className="ag-ch">{A.ch.map(([n, a, b]) => <li key={a}><b>{n}</b><i>{a}</i><span>{b}</span></li>)}</ul></div>;
+  return <dl className="ag-e ag-fi">{A.fi.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>;
+}
+const AgDit = ({ a, b }) => <p className="ag-dit"><b>{a}</b>{b && <em>{b}</em>}</p>;
+const AgServices = ({ A, L }) => <ol className="ag-sv">{L.offer.map(([a, b], i) => <li key={a}><i>{["I", "II", "III"][i]}</i><b>{a}</b><p>{b}</p><em>{A.recu[i]}</em></li>)}</ol>;
+const AgCompare = ({ A }) => <div className="ag-cp" role="table">
+  <div className="ag-ct" role="row"><span /><div><small>{A.ord}</small><u className="a"><s /><s /><s /></u></div><div><small>{A.avec}</small><u className="b"><s /></u></div></div>
+  {A.cmp.map(([a, b, c]) => <div key={a} role="row"><b>{a}</b><span>{b}</span><strong>{c}</strong></div>)}
+</div>;
+/* les logos très gras sont un peu réduits, pour que tous pèsent le même poids */
+const AG_LOGO = { Havas: .8, McCann: .78, Bilan: .76, Mediobanca: .9, Chopard: .94 };
+const AgClients = ({ t }) => <div className="ag-cl">{KEY_LOGOS.map(([sec, list]) => <div key={sec}><h4>{t(sec)}</h4><p>{list.map(([n, f, h]) => <img key={n} src={f} alt={n} style={{ height: Math.round(h * 1.5 * (AG_LOGO[n] || 1)) + "px" }} />)}</p></div>)}</div>;
+const AgCta = ({ A, onNav }) => <button className="ag-cta" onClick={() => { onNav && onNav("Contact"); }}><span>{A.cta}</span><EtFleche /></button>;
+/* 1 : trois écrans. On clique un nom, le trait glisse dessous et l'écran change, comme pour Expertise */
+function AgEcrans({ A, L, t, ag, onNav }) {
+  const [k, setK] = useState(0); const box = useRef(null), tx = useRef(null), kk = useRef(0), sl = useRef(null); kk.current = k;
+  const noms = [L.offers, L.atout, t("Clients")];
+  const aller = i => { setK((i + 3) % 3); const y = box.current.getBoundingClientRect().top, h = window.innerWidth < 760 ? 84 : 104; if (y < h - 30) window.scrollTo({ top: window.scrollY + y - h, behavior: 'smooth' }); };
+  useEffect(() => {
+    const b = box.current, T = b.querySelector('.ag-tx');
+    const haut = () => { T.style.height = window.innerWidth < 760 ? T.children[kk.current].offsetHeight + 'px' : ''; };
+    const trait = () => { const n = b.querySelector('.ag-o.ici span'), v = b.querySelector('.ag-v'), O = v.parentNode.getBoundingClientRect(), q = n.getBoundingClientRect(); v.style.transform = 'translateX(' + (q.left - O.left).toFixed(1) + 'px)'; v.style.width = q.width.toFixed(1) + 'px'; }; sl.current = trait;
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => box.current && trait());
+    haut(); trait(); const ro = new ResizeObserver(() => { haut(); trait(); }); [...T.children, b].forEach(e => ro.observe(e)); window.addEventListener('resize', haut);
+    return () => { ro.disconnect(); window.removeEventListener('resize', haut); };
+  }, []);
+  useEffect(() => { sl.current && sl.current(); const T = box.current.querySelector('.ag-tx'); if (window.innerWidth < 760) T.style.height = T.children[k].offsetHeight + 'px'; }, [k]);
+  const glisse = { onTouchStart: e => { tx.current = [e.touches[0].clientX, e.touches[0].clientY]; }, onTouchEnd: e => { if (!tx.current) return; const dx = e.changedTouches[0].clientX - tx.current[0], dy = e.changedTouches[0].clientY - tx.current[1]; tx.current = null; if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy) * 1.4 && k + (dx < 0 ? 1 : -1) >= 0 && k + (dx < 0 ? 1 : -1) < 3) aller(k + (dx < 0 ? 1 : -1)); } };
   return (
-    <Calques nuit={<h1 style={{ fontFamily: "'EB Garamond',serif", fontSize: "clamp(46px, 6vw, 80px)", fontWeight: 400, fontStyle: "italic", lineHeight: 1.1, margin: 0, letterSpacing: "0.02em", textAlign: "center" }}>Di Fiorini</h1>} sous={<span className="ag-st">Research<i>•</i>Strategy<i>•</i>Creation</span>} phrase={L.phrase} intro={L.doText} titre={ag}>
+    <div className={"ag-ec ag-k" + k} ref={box} role="group" aria-label={ag} onKeyDown={e => { if (e.key === 'ArrowRight' && k < 2) aller(k + 1); if (e.key === 'ArrowLeft' && k) aller(k - 1); }} {...glisse}>
+      <div className="ag-t">{ag}</div><p className="ag-p">{A.auj}</p>
+      <div className="ag-on">{noms.map((n, i) => <button key={i} className={"ag-o" + (i === k ? " ici" : "")} aria-current={i === k ? "step" : undefined} onClick={() => aller(i)}><span>{n}</span></button>)}<b className="ag-v" /></div>
+      <div className="ag-tx" aria-live="polite">
+        <div className={k === 0 ? "on" : ""} aria-hidden={k !== 0}><AgDit a={A.sv} /><AgServices A={A} L={L} /></div>
+        <div className={k === 1 ? "on" : ""} aria-hidden={k !== 1}><AgDit a={A.dif[0]} b={A.dif[1]} /><AgCompare A={A} /></div>
+        <div className={k === 2 ? "on" : ""} aria-hidden={k !== 2}><AgDit a={A.cl} /><AgClients t={t} /><AgCta A={A} onNav={onNav} /></div>
+      </div>
+      <div className="ag-n"><button className="ag-s" onClick={() => aller(k + 1)}><small>{k === 2 ? A.debut : A.suite}</small><span key={k}>{noms[(k + 1) % 3]}<EtFleche /></span></button></div>
+    </div>
+  );
+}
+/* 2 : le récit en quatre chapitres, à faire défiler, avec son sommaire */
+function AgRecit({ A, L, t, onNav }) {
+  const secs = [
+    [A.chap[0], "", [], <><AgDit a={A.auj2[0]} b={A.auj2[1]} /><p className="ag-tt">{A.aujt}</p></>],
+    [A.chap[1], "", [], <><AgDit a={A.dif[0]} b={A.dif[1]} /><AgCompare A={A} /></>],
+    [A.chap[2], "", [], <><AgDit a={A.sv} /><AgServices A={A} L={L} /></>],
+    [A.chap[3], "", [], <><AgDit a={A.cl} /><AgClients t={t} /><AgCta A={A} onNav={onNav} /></>],
+  ];
+  return <div className="ag-r"><AboutSections sections={secs} tabs={A.chap} /></div>;
+}
+/* 3 : les questions d'une Maison, une seule réponse ouverte à la fois */
+function AgQuestions({ A, L, t, onNav }) {
+  const [o, setO] = useState(0);
+  const rep = [<AgServices A={A} L={L} />, <><AgDit a={A.dif[0]} b={A.dif[1]} /><AgCompare A={A} /></>, <><AgDit a={A.auj2[0]} b={A.auj2[1]} /><p className="ag-tt">{A.aujt}</p></>, <AgClients t={t} />];
+  return <div className="ag-q">{A.q.map((x, i) => <section key={i} className={o === i ? "o" : ""}><button aria-expanded={o === i} onClick={() => setO(o === i ? -1 : i)}><span>{x}</span><i /></button><div><div><div className="ag-qr">{rep[i]}</div></div></div></section>)}<AgCta A={A} onNav={onNav} /></div>;
+}
+/* l'agence */
+function Profile({ onNav }) {
+  const { L, t, lang } = useRG(); const ag = L.ag, A = AG_TX[lang] || AG_TX.en;
+  /* essais : ?en= pour l'encart, ?su= pour la suite ; l'aperçu les change sans recharger */
+  const q = new URLSearchParams(location.search); const [es, setEs] = useState(window.__agEssai || [+q.get('en') || 1, +q.get('su') || 1]);
+  useEffect(() => { const f = e => setEs(e.detail); window.addEventListener('ag-essai', f); return () => window.removeEventListener('ag-essai', f); }, []);
+  const p = { A, L, t, onNav };
+  return (
+    <Calques nuit={<h1 style={{ fontFamily: "'EB Garamond',serif", fontSize: "clamp(46px, 6vw, 80px)", fontWeight: 400, fontStyle: "italic", lineHeight: 1.1, margin: 0, letterSpacing: "0.02em", textAlign: "center" }}>Di Fiorini</h1>} sous={<span className="ag-st">Research<i>•</i>Strategy<i>•</i>Creation</span>} phrase={L.phrase} intro={<AgEncart v={es[0]} A={A} />} titre={es[1] === 1 ? null : ag} bas={es[1] === 1}>
       <Etapes />
-      <AboutSections sections={parts} tabs={[L.offers, L.atout, t("Clients")]} />
+      {es[1] === 2 ? <AgRecit key="r" {...p} /> : es[1] === 3 ? <AgQuestions key="q" {...p} /> : <AgEcrans key="e" {...p} ag={ag} />}
     </Calques>
   );
 }
