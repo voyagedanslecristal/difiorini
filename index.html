@@ -9,7 +9,7 @@
   <meta name="description" content="Creative & Strategic Director · Art & Jewellery Historian · Writer & Art Critic. Selected works for De Beers, Cartier, and Chopard." />
   <!-- polices et bibliothèques servies par le site lui-même : la page ne dépend plus de serveurs tiers pour s'afficher -->
   <link rel="preload" href="/lib/fonts/eb-garamond-r-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link id="app-pre" rel="preload" as="script" href="/app/53c51e6a.js">
+  <link id="app-pre" rel="preload" as="script" href="/app/548fa1ff.js">
   <style>
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -620,6 +620,7 @@
   </style>
 
 <link rel="stylesheet" href="/registre.css?v=1">
+<link rel="stylesheet" href="/projets.css?v=1">
 <style id="strip-css">
 /* ===== Bandeau supérieur : manchette en Garamond italique (langues à gauche, LinkedIn et courriel à droite) ===== */
 :root{--sth:36px}
@@ -1187,6 +1188,13 @@ const I18N = { fr: {
 "An open world conceived as a landscape to explore.": "Un monde ouvert conçu comme un paysage à explorer.",
 "Cover": "Couverture",
 "Previous page": "Page précédente",
+"Discover the project": "Découvrir le projet",
+"Project Presentation": "Présentation",
+"Discover": "Découvrir",
+"Enter the project": "Entrer dans le projet",
+"Next": "Suivant",
+"In this project": "Dans ce projet",
+"Conference": "Conférence",
 "Next page": "Page suivante",
 "Open the book": "Ouvrir le livre",
 "Animations": "Animations",
@@ -1577,6 +1585,13 @@ const I18N = { fr: {
 "An open world conceived as a landscape to explore.": "Un mondo aperto concepito come un paesaggio da esplorare.",
 "Cover": "Copertina",
 "Previous page": "Pagina precedente",
+"Discover the project": "Scoprire il progetto",
+"Project Presentation": "Presentazione",
+"Discover": "Scoprire",
+"Enter the project": "Entrare nel progetto",
+"Next": "Avanti",
+"In this project": "In questo progetto",
+"Conference": "Conferenza",
 "Next page": "Pagina successiva",
 "Open the book": "Apri il libro",
 "Animations": "Animazioni",
@@ -1945,6 +1960,13 @@ const I18N = { fr: {
 "An open world conceived as a landscape to explore.": "一个被构思为可供探索之景观的开放世界。",
 "Cover": "封面",
 "Previous page": "上一页",
+"Discover the project": "探索项目",
+"Project Presentation": "项目介绍",
+"Discover": "探索",
+"Enter the project": "走进项目",
+"Next": "下一项",
+"In this project": "项目内容",
+"Conference": "讲座",
 "Next page": "下一页",
 "Open the book": "打开书册",
 "Animations": "动画",
@@ -2762,17 +2784,19 @@ function PdfViewer({ url }) {
       const first = await doc.getPage(1);
       const v1 = first.getViewport({ scale: 1 });
       const sw = Math.min(v1.width, v1.height * 0.8), box = boxRef.current;
+      /* une diapositive 16/9 se montre entière ; seules les doubles pages de livre se coupent en deux */
+      const entier = KEEP_SPREADS.indexOf(url) >= 0 || Math.abs(v1.width / v1.height - 16 / 9) < .03;
       const narrowLeft = (NARROW_LEFT[url] || []);
       const nums = Array.from({ length: doc.numPages }, (_, i) => i + 1);
       const vps = await Promise.all(nums.map(n => (n === 1 ? Promise.resolve(first) : doc.getPage(n)).then(pg => pg.getViewport({ scale: 1 }))));
       if (cancelled) return;
       const views = [];
       nums.forEach((n, i) => { const v = vps[i];
-        if (v.width > sw * 1.35 && KEEP_SPREADS.indexOf(url) < 0) { const lw = narrowLeft.indexOf(n) >= 0 ? v.width - sw : sw;
+        if (v.width > sw * 1.35 && !entier) { const lw = narrowLeft.indexOf(n) >= 0 ? v.width - sw : sw;
           views.push({ p: n, x0: 0, w: lw, r: v.height / lw }, { p: n, x0: lw, w: v.width - lw, r: v.height / (v.width - lw) }); }
         else views.push({ p: n, x0: 0, w: v.width, r: v.height / v.width });
       });
-      const w = Math.min((box ? box.clientWidth : 900) - 96, KEEP_SPREADS.indexOf(url) >= 0 ? 1180 : 760);
+      const w = Math.min((box ? box.clientWidth : 900) - (window.innerWidth < 760 ? 28 : 96), entier ? 1180 : 760);
       setPages({ views, w });
     }).catch(() => setFailed(true));
     });
@@ -2792,14 +2816,14 @@ function PdfViewer({ url }) {
         const c = document.createElement('canvas');
         c.width = Math.round(view.w * sc); c.height = Math.round(vp.height);
         c.style.cssText = 'width:100%;height:auto;display:block';
-        page.render({ canvasContext: c.getContext('2d'), viewport: vp, transform: [1, 0, 0, 1, -view.x0 * sc, 0] }).promise.then(() => { el.style.height = 'auto'; el.innerHTML = ''; el.appendChild(c); });
+        page.render({ canvasContext: c.getContext('2d'), viewport: vp, transform: [1, 0, 0, 1, -view.x0 * sc, 0] }).promise.then(() => { el.style.height = 'auto'; el.innerHTML = ''; el.appendChild(c); }).catch(() => {});
       });
     }), { root: boxRef.current, rootMargin: '1200px 0px' });
     boxRef.current.querySelectorAll('[data-i]').forEach(el => obs.observe(el));
     return () => obs.disconnect();
   }, [pages]);
   return (
-    <div ref={boxRef} style={{ flex: 1, minHeight: 0, overflowY: 'auto', padding: '40px 48px 56px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '28px' }}>
+    <div ref={boxRef} style={{ flex: 1, minHeight: 0, overflowY: 'auto', padding: window.innerWidth < 760 ? '18px 14px 28px' : '40px 48px 56px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '28px' }}>
       {failed && <a href={url} target="_blank" rel="noopener noreferrer" style={{ fontFamily: "'Outfit',sans-serif", fontSize: '10.5px', letterSpacing: '2.5px', textTransform: 'uppercase', color: '#2c2622', borderBottom: '1px solid #2c2622', paddingBottom: '3px', textDecoration: 'none', marginTop: '40px' }}>{tr("Open the document")} →</a>}
       {!pages && !failed && <p style={{ fontFamily: "'Outfit',sans-serif", fontSize: '10px', letterSpacing: '3px', textTransform: 'uppercase', color: '#8a8078', marginTop: '40px' }}>Loading…</p>}
       {pages && PDF_COVER[url] && <img src={PDF_COVER[url]} alt="" style={{ width: pages.w + 'px', maxWidth: '100%', height: 'auto', display: 'block', boxShadow: '0 10px 36px rgba(44,38,34,0.16)', flexShrink: 0 }} />}
@@ -3017,7 +3041,7 @@ function JustifiedRows({ items, cols, onOpen }) {
   );
 }
 
-function Mosaic({ items, label, cols, strips, masonry, free, groups, films, onClose }) {
+function Mosaic({ items, label, cols, strips, masonry, free, groups, films, onClose, bare }) {
   const [zoom, setZoom] = useState(null);
   const [vid, setVid] = useState(null);
   const imgs = items.filter(it => !it.video);
@@ -3028,17 +3052,11 @@ function Mosaic({ items, label, cols, strips, masonry, free, groups, films, onCl
     return () => clearInterval(id);
   }, [vid]);
   useEffect(() => {
-    const onKey = e => { if (e.key === 'Escape' && zoom === null && vid === null) onClose(); };
+    const onKey = e => { if (!bare && e.key === 'Escape' && zoom === null && vid === null) onClose(); };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [zoom, vid]);
-  return ReactDOM.createPortal(
-    <div onClick={onClose} style={{ position: 'fixed', inset: 0, background: 'rgba(5,8,18,0.35)', zIndex: 9999, display: 'flex', alignItems: 'center', justifyContent: 'center', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)' }}>
-      <div className="mpanel" onClick={e => e.stopPropagation()} style={{ width: 'min(90vw, 1240px)', height: (strips || free || groups || films) ? 'auto' : '88vh', maxHeight: '88vh', background: films ? '#e8e4de' : 'rgba(240,237,232,0.55)', backdropFilter: 'blur(24px) saturate(180%)', WebkitBackdropFilter: 'blur(24px) saturate(180%)', borderRadius: '2px', display: 'flex', flexDirection: 'column', overflow: 'hidden', boxShadow: '0 24px 60px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.15)', border: '0.5px solid rgba(255,255,255,0.2)' }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px 28px', borderBottom: '0.5px solid rgba(214,206,198,0.4)', flexShrink: 0, background: 'rgba(200,196,190,0.4)' }}>
-          <span style={{ fontFamily: "'Outfit',sans-serif", fontSize: '10px', letterSpacing: '3px', textTransform: 'uppercase', color: '#2c2622', fontWeight: 400 }}>{label}</span>
-          <button onClick={onClose} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '15px', color: '#2c2622', padding: '0 0 0 28px', fontFamily: "'Outfit',sans-serif" }}>✕</button>
-        </div>
+  const corps = (
         <div ref={rootRef} style={{ flex: 1, minHeight: 0, overflowY: 'auto', padding: '28px', background: films ? '#e8e4de' : undefined }}>
           {films ? <div className={"fv " + (window.__FV || "fv2")}>
             {items.map((it, i) => (
@@ -3085,12 +3103,133 @@ function Mosaic({ items, label, cols, strips, masonry, free, groups, films, onCl
             ))}
           </div>}
         </div>
-      </div>
+  );
+  const dessus = <>
       {zoom !== null && <Gallery images={imgs.map(it => it.full || it.src)} label={label} start={zoom} onClose={() => setZoom(null)} />}
       {vid !== null && <VideoModal url={vid.video} ratio={vid.ratio} label={label + ' · ' + (vid.label || 'Film')} onClose={() => setVid(null)} />}
+    </>;
+  if (bare) return <>{corps}{dessus}</>;
+  return ReactDOM.createPortal(
+    <div onClick={onClose} style={{ position: 'fixed', inset: 0, background: 'rgba(5,8,18,0.35)', zIndex: 9999, display: 'flex', alignItems: 'center', justifyContent: 'center', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)' }}>
+      <div className="mpanel" onClick={e => e.stopPropagation()} style={{ width: 'min(90vw, 1240px)', height: (strips || free || groups || films) ? 'auto' : '88vh', maxHeight: '88vh', background: films ? '#e8e4de' : 'rgba(240,237,232,0.55)', backdropFilter: 'blur(24px) saturate(180%)', WebkitBackdropFilter: 'blur(24px) saturate(180%)', borderRadius: '2px', display: 'flex', flexDirection: 'column', overflow: 'hidden', boxShadow: '0 24px 60px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.15)', border: '0.5px solid rgba(255,255,255,0.2)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px 28px', borderBottom: '0.5px solid rgba(214,206,198,0.4)', flexShrink: 0, background: 'rgba(200,196,190,0.4)' }}>
+          <span style={{ fontFamily: "'Outfit',sans-serif", fontSize: '10px', letterSpacing: '3px', textTransform: 'uppercase', color: '#2c2622', fontWeight: 400 }}>{label}</span>
+          <button onClick={onClose} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '15px', color: '#2c2622', padding: '0 0 0 28px', fontFamily: "'Outfit',sans-serif" }}>✕</button>
+        </div>
+        {corps}
+      </div>
+      {dessus}
     </div>,
     document.body
   );
+}
+
+/* 29 décembre 2026 : entrée d'un projet (bouton + liens) et fenêtre à sous-menus. Essais : ?dv=1 à 3 (entrée), ?pm=1 ou 2 (fenêtre) ; ?dv=0 = les liens d'avant. */
+function useEssaiProjet() {
+  const lire = () => { const q = new URLSearchParams(location.search), n = (k, d) => q.has(k) ? +q.get(k) : d; return window.__essaiProjet || { dv: n('dv', 1), pm: n('pm', 1) }; };
+  const [e, setE] = useState(lire);
+  useEffect(() => { const f = () => setE(lire()); window.addEventListener('essai-projet', f); return () => window.removeEventListener('essai-projet', f); }, []);
+  return e;
+}
+const PROJ_VIGNETTE = { "voyage-presentation.pdf": "world-g-05-moon.jpg", "labyrinth-creative-direction.pdf": "lab-paper-palace.jpg", "origin-brand-book-excerpts.pdf": "origin-bb-cover.jpg", "origin-book.pdf": "obook-p00.jpg", "https://www.youtube.com/watch?v=h8Md9xaytuQ": "vs-02.jpg", "https://www.youtube.com/watch?v=dldoGX0GERg": "lab-clip-1.jpg", "https://www.youtube.com/watch?v=j68485v3Y74": "panther-x01.jpg" };
+/* toutes les parties d'un projet, dans l'ordre des liens de la page */
+function projSections(p, tr) {
+  const out = [], vg = u => PROJ_VIGNETTE[u] || p.banner, chap = (p.mosaics || []).find(m => m.label === "Chapters");
+  const vids = p.videos || (p.video ? [{ label: p.videoLabel || "Film", url: p.video, ratio: p.videoRatio }] : []);
+  vids.forEach(v => out.push({ k: "v:" + v.label, genre: "film", nom: tr(v.label), video: v, chapters: chap ? chap.items : null, img: vg(v.url) }));
+  if (p.images && p.images.length) out.push({ k: "g", genre: "images", nom: tr(p.galleryLabel || "Gallery"), images: p.images, img: p.images[0] });
+  const doc = d => out.push({ k: "d:" + d.label, genre: "texte", nom: tr(d.label), pdf: d.url, img: vg(d.url) });
+  (p.docs || []).filter(d => !d.last).forEach(doc);
+  (p.mosaics || []).forEach(m => { if (!m.hidden) out.push({ k: "m:" + m.label, genre: m.items.every(x => x.video) ? "film" : "images", nom: tr(m.label), mosaic: m, img: m.items[0].poster || m.items[0].src }); });
+  (p.docs || []).filter(d => d.last).forEach(doc);
+  (p.links || []).forEach((l, i) => { const t = tr(l.label), c = l.label.match(/^Conference (\d)/); out.push({ k: "l:" + i, genre: l.pdf ? "texte" : "film", nom: c ? tr("Conference") + " " + c[1] : t, long: c ? t.replace(/^[^—]*—\s*/, "").replace(/\s*·[^·]*$/, "") : null, ...(l.pdf ? { pdf: l.url } : { video: { label: l.label, url: l.url } }), img: vg(l.url) }); });
+  const o = p.linkOrder, rang = x => { const i = o ? o.indexOf(x.k) : 0; return i < 0 ? 50 : i; };
+  return out.map((x, i) => [x, i]).sort((a, b) => rang(a[0]) - rang(b[0]) || a[1] - b[1]).map(x => x[0]);
+}
+const Signe = ({ genre }) => <svg className="pj-signe" viewBox="0 0 14 14" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1">{genre === "film" ? <path d="M3 1.8 L12 7 L3 12.2 Z" strokeLinejoin="round" /> : genre === "texte" ? <path d="M2.5 1 H8.5 L11.5 4 V13 H2.5 Z M4.8 6.5 H9.2 M4.8 9.2 H9.2" /> : <path d="M1 2 H13 V12 H1 Z M1 10 L5 6 L8 9 L10 7.2 L13 10" />}</svg>;
+const Plus = () => <svg className="pj-plus" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1"><path d="M8 1.5 V14.5 M1.5 8 H14.5" /></svg>;
+
+function ProjetEntree({ project, sections, dv, rowRef, onOpen }) {
+  const tr = useT();
+  if (!sections.length) return <div ref={rowRef} />;
+  const nom = tr(project.title);
+  const liens = <div className="pj-liens" ref={rowRef}>{sections.map((x, i) => <button key={x.k} onClick={() => onOpen(i)}>{dv === 2 && <Signe genre={x.genre} />}{x.nom}{dv === 1 && <i aria-hidden="true">→</i>}</button>)}</div>;
+  if (dv === 3) return (
+    <div className="pj-porte">
+      <div className="pj-image" onClick={() => onOpen(0)}>
+        {project.banner && <img src={project.banner} alt="" style={{ objectPosition: project.bannerPos || "center" }} />}
+        <button className="pj-btn" onClick={e => { e.stopPropagation(); onOpen(0); }} aria-label={tr("Enter the project") + " : " + nom}><span>{tr("Enter the project")}</span><Plus /></button>
+      </div>
+      {liens}
+    </div>);
+  return (
+    <div className={"pj-entree"}>
+      {dv === 2 && liens}
+      <button className="pj-btn" onClick={() => onOpen(0)} aria-label={tr("Discover the project") + " : " + nom}><span>{tr(dv === 2 ? "Discover" : "Discover the project")}</span><Plus /></button>
+      {dv === 1 && sections.length > 1 && liens}
+    </div>);
+}
+
+function ProjetFenetre({ project, sections, start, forme, maison, onClose }) {
+  const tr = useT();
+  const [i, setI] = useState(start || 0);
+  const barre = React.useRef(null), trait = React.useRef(null);
+  const x = sections[i], suite = sections[i + 1];
+  useEffect(() => {
+    const onKey = e => { if (document.querySelectorAll('.mpanel').length > 1) return; if (e.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', onKey);
+    const ov = document.documentElement.style.overflow; document.documentElement.style.overflow = 'hidden';
+    return () => { window.removeEventListener('keydown', onKey); document.documentElement.style.overflow = ov; };
+  }, []);
+  useEffect(() => {
+    const f = () => { const b = barre.current, el = b && b.children[i]; if (!el || !trait.current) return; trait.current.style.width = el.offsetWidth + 'px'; trait.current.style.transform = 'translateX(' + el.offsetLeft + 'px)'; };
+    f(); const b = barre.current, el = b && b.children[i];
+    if (el) b.scrollTo({ left: el.offsetLeft - (b.clientWidth - el.offsetWidth) / 2, top: el.offsetTop - (b.clientHeight - el.offsetHeight) / 2, behavior: 'smooth' });
+    if (document.fonts) document.fonts.ready.then(f); window.addEventListener('resize', f); return () => window.removeEventListener('resize', f);
+  }, [i]);
+  const seul = sections.length < 2;
+  return ReactDOM.createPortal(
+    <div className="pj-voile" onClick={onClose}>
+      <div className={"mpanel pj-fen f" + forme + (seul ? " seul" : "")} role="dialog" aria-modal="true" aria-label={tr(project.title)} onClick={e => e.stopPropagation()}>
+        <header className="pj-tete"><h3>{tr(project.title)}</h3><em>{maison}</em><button className="pj-x" onClick={onClose}><span>{tr("Close")}</span><b aria-hidden="true">✕</b></button></header>
+        <div className="pj-corps">
+          {!seul && <div className="pj-menu" ref={barre} aria-label={tr("In this project")}>
+            {sections.map((y, k) => <button key={y.k} className={k === i ? "on" : ""} aria-current={k === i ? "true" : undefined} onClick={() => setI(k)}>{forme === 2 && <span className="pj-vg"><img src={y.img} alt="" /></span>}<Signe genre={y.genre} /><span>{y.nom}</span></button>)}
+            {forme === 1 && <u className="pj-trait" ref={trait} />}
+          </div>}
+          <div className="pj-page" key={x.k}>
+            {x.long && <p className="pj-long">{x.long}</p>}
+            {x.pdf ? (FLIPBOOKS[x.pdf] ? <BookReader {...FLIPBOOKS[x.pdf]} /> : <PdfViewer url={x.pdf} />)
+              : x.video ? <div className="pj-video"><div style={{ width: 'min(100%, calc(58vh * ' + (x.video.ratio || '16 / 9') + '))' }}><VideoCorps url={x.video.url} ratio={x.video.ratio} label={x.nom} chapters={x.chapters} /></div></div>
+              : x.mosaic ? <Mosaic bare {...x.mosaic} label={jl(tr(project.title), tr(x.mosaic.title))} />
+              : <PlancheImages images={x.images} label={tr(project.title)} />}
+          </div>
+        </div>
+        {!seul && <footer className="pj-pied"><span>{i + 1} / {sections.length}</span>{suite ? <button onClick={() => setI(i + 1)}><small>{tr("Next")}</small>{suite.nom}<i aria-hidden="true">→</i></button> : <button onClick={() => setI(0)}><i aria-hidden="true">←</i>{sections[0].nom}</button>}</footer>}
+      </div>
+    </div>,
+    document.body
+  );
+}
+function PlancheImages({ images, label }) {
+  const [z, setZ] = useState(null);
+  return <div className="pj-planche">{images.map((s, i) => <img key={s} src={s} alt="" onClick={() => setZ(i)} />)}{z !== null && <Gallery images={images} label={label} start={z} onClose={() => setZ(null)} />}</div>;
+}
+/* le film et ses chapitres, dans la fenêtre du projet */
+function VideoCorps({ url: url0, ratio: ratio0, label, chapters }) {
+  const [cur, setCur] = useState(null);
+  const tr = useT();
+  const url = cur ? cur.video : url0, ratio = cur ? '1920 / 380' : ratio0;
+  const m = url.match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/);
+  return <>
+    <div style={{ position: 'relative', width: '100%', aspectRatio: ratio || '16 / 9', background: '#000', flexShrink: 0 }}>
+      {m ? <YTPlayer id={m[1]} label={label} /> : <video key={url} src={url} controls autoPlay playsInline style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', background: '#000' }} />}
+    </div>
+    {chapters && <div className="vm-chap" style={{ padding: '18px 0 8px', overflow: 'visible' }}>
+      <div className="vm-chap-h">{cur ? <button onClick={() => setCur(null)}>← {tr("Full Film")}</button> : <span>{tr("Chapters")}</span>}</div>
+      {chapters.map((c, k) => <button key={k} className={"vm-ch" + (cur === c ? " on" : "")} onClick={() => setCur(c)}><img src={c.poster} alt="" /><span>{c.label}</span></button>)}
+    </div>}
+  </>;
 }
 
 function ProjectCard({ project, isCreative, onPdf, boxed, onCat, curCat }) {
@@ -3118,9 +3257,13 @@ function ProjectCard({ project, isCreative, onPdf, boxed, onCat, curCat }) {
   const ord = k => { const o = project.linkOrder; if (!o) return 0; const i = o.indexOf(k); return i < 0 ? 50 : i; };
   const chapMz = (project.mosaics || []).find(m => m.label === "Chapters");
   const [linkVideo, setLinkVideo] = useState(null);
+  const essai = useEssaiProjet();
+  const [ouvert, setOuvert] = useState(null);
+  const sections = projSections(project, tr);
   return (
-    <div style={{ borderTop: boxed ? "none" : "0.5px solid #d6cec6", padding: "40px 0 48px" }}>
+    <div className={'pc dv' + essai.dv} style={{ borderTop: boxed ? "none" : "0.5px solid #d6cec6", padding: "40px 0 48px" }}>
       {showVideo && <VideoModal url={showVideo.url} ratio={showVideo.ratio} label={jl(tr(project.title), tr(showVideo.label))} chapters={chapMz ? chapMz.items : null} onClose={() => setShowVideo(null)} />}
+      {ouvert !== null && <ProjetFenetre project={project} sections={sections} start={ouvert} forme={essai.pm} maison={isCreative ? project.house : tr(project.publication)} onClose={() => setOuvert(null)} />}
       {linkVideo && <VideoModal url={linkVideo.url} label={linkVideo.label} onClose={() => setLinkVideo(null)} />}
       {mosaic !== null && project.mosaics && <Mosaic items={project.mosaics[mosaic].items} cols={project.mosaics[mosaic].cols} strips={project.mosaics[mosaic].strips} masonry={project.mosaics[mosaic].masonry} groups={project.mosaics[mosaic].groups} films={project.mosaics[mosaic].films} free={project.mosaics[mosaic].free} label={jl(tr(project.title), tr(project.mosaics[mosaic].title))} onClose={() => setMosaic(null)} />}
       {showGallery && project.images && project.images.length > 0 && <Gallery images={project.images} label={tr(project.title) + (project.house ? ' · ' + project.house : '')} onClose={() => setShowGallery(false)} />}
@@ -3137,7 +3280,7 @@ function ProjectCard({ project, isCreative, onPdf, boxed, onCat, curCat }) {
       <p className="pm pm-role" style={{ margin: "5px 0 20px" }}>{tr(project.role)}</p>
       <p style={{ fontFamily: "'Outfit',sans-serif", fontSize: "14px", lineHeight: 1.85, color: "#58504a", fontWeight: 300, margin: "0 0 20px", maxWidth: "740px" }}>{tr(project.text)}</p>
       {false && project.tags && <div style={{ display: "flex", gap: "8px", flexWrap: "nowrap", overflow: "hidden", marginBottom: "18px" }}>{project.tags.map(t => (<span key={t} style={{ fontFamily: "'Outfit',sans-serif", fontSize: "9px", letterSpacing: "2px", textTransform: "uppercase", color: "#a69e94", background: "rgba(44,38,34,0.035)", padding: "5px 14px", borderRadius: "14px", fontWeight: 400 }}>{tr(t)}</span>))}</div>}
-      <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+      {essai.dv ? <ProjetEntree project={project} sections={sections} dv={essai.dv} rowRef={rowRef} onOpen={setOuvert} /> : <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
         <div className="pl-row" ref={rowRef} style={{ display: "flex", flexWrap: "wrap", gap: "10px 32px" }}>
         {project.linkOrder && <span style={{ flexBasis: "100%", height: 0, order: project.linkOrder.indexOf("|") }} />}
         {videos.map((v, i) => <a key={i} href={v.url} onClick={e => { e.preventDefault(); setShowVideo(v); }} style={{ order: ord("v:" + v.label), fontFamily: "'Outfit',sans-serif", fontSize: "10.5px", letterSpacing: "2.5px", textTransform: "uppercase", color: "#2c2622", textDecoration: "none", borderBottom: "1px solid #2c2622", paddingBottom: "3px", fontWeight: 450, display: "inline-block", alignSelf: "flex-start" }}>{tr(v.label)} →</a>)}
@@ -3153,8 +3296,8 @@ function ProjectCard({ project, isCreative, onPdf, boxed, onCat, curCat }) {
         ) : (
           <a key={i} href={l.url} target="_blank" rel="noopener noreferrer" style={{ fontFamily: "'Outfit',sans-serif", fontSize: "13px", color: "#2c2622", textDecoration: "none", borderBottom: "0.5px solid #d6cec6", paddingBottom: "3px", fontWeight: 350, transition: "border-color 0.3s", maxWidth: "600px" }} onMouseEnter={e => e.target.style.borderColor = "#2c2622"} onMouseLeave={e => e.target.style.borderColor = "#d6cec6"}>{tr(l.label)} →</a>
         ))}</div>}
-      </div>
-      {project.banner && <div className="pbanner" style={{ marginTop: "32px", height: project.bannerHeight || "110px" }}><img src={project.banner} alt="" style={{ objectPosition: project.bannerPos || "center" }} /></div>}
+      </div>}
+      {project.banner && essai.dv !== 3 && <div className="pbanner" style={{ marginTop: "32px", height: project.bannerHeight || "110px" }}><img src={project.banner} alt="" style={{ objectPosition: project.bannerPos || "center" }} /></div>}
       {(isCreative ? PROJ_TYPES : RES_TYPES)[project.title] && <p className="pm pm-cats">{(isCreative ? PROJ_TYPES : RES_TYPES)[project.title].map(c => <button key={c} className={curCat === c ? "on" : ""} onClick={() => onCat && onCat(c)}>{tr(c)}</button>)}</p>}
     </div>
   );
