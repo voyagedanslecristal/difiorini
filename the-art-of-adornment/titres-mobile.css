@@ -1,0 +1,20 @@
+/* The Art of Adornment · le jeu de couleurs des grands titres sur téléphone (demande de Laura-Rachel, 24 décembre 2026 ; voir titres-mobile.js).
+   Comme sur ordinateur : le mot est beige, et les lettres de l'essai en scène passent à l'encre. */
+@media (max-width:760px){
+/* Opinion */
+html.tm .nv.nv.nv .op0 .mot i{color:#CDB88F!important;transition:color .6s!important}
+html.tm .nv.nv.nv .op0[data-tm=gold] .mot .g1,html.tm .nv.nv.nv .op0[data-tm=self] .mot .g2,html.tm .nv.nv.nv .op0[data-tm=icon] .mot .g3{color:#26221E!important}
+html.tm .nv.nv.nv .op0 .sc img{transform-origin:50% 100%;transition:scale .8s cubic-bezier(.2,.7,.2,1)!important}
+html.tm .nv.nv.nv .op0[data-tm=gold] .sc .o-couronne,html.tm .nv.nv.nv .op0[data-tm=icon] .sc .o-montre{scale:1.08!important}
+html.tm .nv.nv.nv .op0[data-tm=self] .sc .o-rembrandt{scale:1.03!important}
+html.tm .nv.nv.nv .op0 .n-tx.n-tx>span,html.tm .nv.nv.nv .op0 .n-tx.n-tx::after{transition:opacity .6s!important}
+html.tm .nv.nv.nv .op0[data-tm] .n-tx.n-tx:not(.tm-on)>span,html.tm .nv.nv.nv .op0[data-tm] .n-tx.n-tx:not(.tm-on)::after{opacity:.55!important}
+/* les grandes rubriques : l'œuvre qui passe encre ses lettres (classes f0 à f2 et rm-on posées par rubriques-mobile.js) */
+html.tm .nv.nv.nv .n-rk .mj i{transition:color .6s,transform 1.1s cubic-bezier(.2,.7,.2,1),opacity .9s!important}
+html.tm .nv.nv.nv .n-rk .mj i.rm-on{color:#26221E!important}
+}
+/* « Réduire les animations » : les couleurs changent toujours, rien ne bouge */
+@media (max-width:760px) and (prefers-reduced-motion:reduce){
+html.tm .nv.nv.nv .op0[data-tm] .sc img.o-couronne,html.tm .nv.nv.nv .op0[data-tm] .sc img.o-montre,html.tm .nv.nv.nv .op0[data-tm] .sc img.o-rembrandt{scale:1!important;transition:none!important}
+html.tm .nv.nv.nv .n-rk .mj i{transition:color .6s!important}
+}

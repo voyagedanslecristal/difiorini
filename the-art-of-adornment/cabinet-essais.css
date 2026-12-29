@@ -333,3 +333,9 @@ html.cb.cds3 .vit .cb-nf.cb-tr .cb-tx{opacity:0}
 @media (max-width:760px){
   html.cb.cds3 .vit .cb-nf{left:16px;right:16px;top:330px;bottom:auto;width:auto;padding:30px 24px 24px}
 }
+
+/* ───── les pieds du cabinet passent devant la ligne du sol : elle les coupe à mi-hauteur, le meuble est posé en avant ─────
+   --pied : de combien le meuble descend sous la ligne, en proportion de sa largeur (un pied fait 3,5 % de la largeur) ; rendu au-dessous, pour que le texte garde sa distance */
+html.cbu .vit .cb-v2{--cbk:clamp(calc(640*var(--u)),calc((100vh - 56px - 400*var(--u))*1.421),calc(980*var(--u)));--pied:calc(var(--cbk)*.022)}
+html.cbu .vit .cb-v2 .cb-sol{margin-top:calc(-1*var(--pied));margin-bottom:var(--pied)}
+@media (max-width:760px){html.cbu .vit .cb-v2{--pied:2.2vw}}

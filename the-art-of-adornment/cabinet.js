@@ -152,9 +152,9 @@
   /* ───── l'étagère de Chippendale : les objets viennent se poser quand on arrive ; survol = l'étiquette au bord du plateau ───── */
   function vueEtagere(B, retour) {
     var u = B.u, tx = B.tx, el = document.createElement('div'); el.className = 'cb-vue cb-v1';
-    var h = '<div class="cb-sc cb-et" style="--gr:' + (GH / GW) + '"><img class="cb-dz" src="' + D + 'etagere.webp" width="2791" height="2602" alt="" decoding="async">';
+    var h = '<div class="cb-sc cb-et" style="--gr:' + (GH / GW) + '"><img class="cb-dz" src="' + D + 'etagere.webp" width="2791" height="2602" alt="" loading="lazy" decoding="async">';
     O.forEach(function (o, i) { var p = PA[o[0]], hh = p[3], ww = hh * o[1] / o[2], x = p[0] - ww / 2, y = p[1] === 'p' ? p[2] - hh : p[2], t = tx(o);
-      h += '<button type="button" class="cb-o cb-' + p[1] + '" data-k="' + o[0] + '" data-c="' + p[4] + '" aria-label="' + esc(t[0]) + '" style="left:' + (x / GW * 100).toFixed(3) + '%;top:' + (y / GH * 100).toFixed(3) + '%;width:' + (ww / GW * 100).toFixed(3) + '%;--i:' + i + ';--c:' + p[4] + '"><span class="cb-om"></span><img src="' + D + o[0] + '-s.webp" width="' + o[1] + '" height="' + o[2] + '" alt="" decoding="async" draggable="false">' + (p[2] > 1080 ? '' : '<span class="cb-eq"><b>' + esc(t[0]) + '</b><span>' + esc(t[1]) + '</span></span>') + '</button>'; });
+      h += '<button type="button" class="cb-o cb-' + p[1] + '" data-k="' + o[0] + '" data-c="' + p[4] + '" aria-label="' + esc(t[0]) + '" style="left:' + (x / GW * 100).toFixed(3) + '%;top:' + (y / GH * 100).toFixed(3) + '%;width:' + (ww / GW * 100).toFixed(3) + '%;--i:' + i + ';--c:' + p[4] + '"><span class="cb-om"></span><img src="' + D + o[0] + '-s.webp" width="' + o[1] + '" height="' + o[2] + '" alt="" loading="lazy" decoding="async" draggable="false">' + (p[2] > 1080 ? '' : '<span class="cb-eq"><b>' + esc(t[0]) + '</b><span>' + esc(t[1]) + '</span></span>') + '</button>'; });
     h += '<div class="cb-lg" aria-live="polite"><p class="cb-l0 on"><b>' + esc(nb(u.i0)) + '</b><span>' + esc(nb(u.i1)) + '</span></p>' + O.map(function (o) { var t = tx(o); return PA[o[0]][2] > 1080 ? '<p data-k="' + o[0] + '"><b>' + esc(t[0]) + '</b><span>' + esc(t[1]) + '</span></p>' : ''; }).join('') + '</div><p class="cb-cr">' + esc(nb(u.c1)) + '</p><span class="cb-sol"></span></div>';
     if (retour) h += '<p class="cb-tv"><button type="button" class="cb-bt cb-re">' + esc(nb(u.b2)) + '</button></p>';
     el.innerHTML = h; B.wr.appendChild(el);
@@ -250,7 +250,7 @@
       q1('.cb-re', eta.el).addEventListener('click', function (e) { e.stopPropagation(); basculer(cab); });
       /* les images de l'étagère sont prêtes avant qu'on les demande */
       function avance() { if (pre) return; var r = cab.sc.getBoundingClientRect(); if (r.top < innerHeight * 1.2 && r.bottom > 0) { pre = true; removeEventListener('scroll', avance); [D + 'etagere.webp'].concat(O.map(function (o) { return D + o[0] + '-s.webp'; })).forEach(function (s) { new Image().src = s; }); } }
-      addEventListener('scroll', avance, { passive: true }); avance();
+      if (window.TAOA_PRES) TAOA_PRES(cab.sc, 1200, function () { addEventListener('scroll', avance, { passive: true }); avance(); }); else { addEventListener('scroll', avance, { passive: true }); avance(); }
       window.CB_TOUT = function (b) { basculer(b ? eta : cab); }; B.cab = cab; B.eta = eta; B.dessin = function () { return vue === eta; };
     }
     if (REU) window.CB_ESSAIS(B);

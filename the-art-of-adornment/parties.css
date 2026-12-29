@@ -231,6 +231,8 @@ html.gp-cq7 .gp-fe:not(.gp-sec){background:rgba(242,235,220,calc(.5 + .44*var(--
 html.gp-cq7 .gp-fe.gp-sec.gp-cl{background:rgba(244,237,223,calc(.56 + .38*var(--gp-a,0)));-webkit-backdrop-filter:blur(1.4px);backdrop-filter:blur(1.4px)}
 /* pas de flou sous les encarts lourds (frise, globe, paroi) : le défilement reste fluide */
 html.gp-cq7 :is(.tf,.tg-at,.nv:has(>.phr))>.gp-fe.gp-sec.gp-cl{-webkit-backdrop-filter:none;backdrop-filter:none}
+/* l'atlas (23 décembre au soir : « il faut voir le titre Atlas ») : le calque ne reste translucide qu'à son bord ; dès le titre il est plein, la fin de Marchés ne transparaît plus sous les lettres */
+html.gp-cq7 .tg-at>.gp-fe.gp-sec.gp-cl{background:linear-gradient(rgba(244,237,223,calc(.56 + .38*var(--gp-a,0))),#F4EDDF 32px)}
 /* son ombre sur la page de dessous : douce, sans trait, ample quand il est haut, plus proche quand il se pose */
 html.gp-cq7 .gp-cq>.gp-om{height:calc(30px + (1 - var(--gp-a,0))*50px);
   background:linear-gradient(to bottom,rgba(70,46,16,0),rgba(70,46,16,.012) 25%,rgba(70,46,16,.036) 50%,rgba(70,46,16,.075) 75%,rgba(70,46,16,.13))}
