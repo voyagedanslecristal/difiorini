@@ -1,0 +1,169 @@
+/* The Art of Adornment · les feuillets : quatre pages à part, ouvertes depuis le pied de page, qui partagent ce script et feuillets.css.
+   La page est dite par <html data-pg="…"> : index (l'Index), mentions (Mentions légales), confidentialite (Confidentialité), credits (Crédits des images).
+   · L'Index : « il faudrait une page INDEX accessible à partir d'un lien dans le pied de page » (Laura-Rachel, 28 décembre 2026). Tout ce que la revue range par nom, par ordre
+     alphabétique : les essais (perspectives-<langue>.txt), les mots de l'Encyclopédie et les pierres du Lexique (lexique/lexique.json). Rien n'est recopié ici : un essai, un mot
+     ou une pierre ajoutés à la revue entrent d'eux-mêmes dans l'Index. L'Encyclopédie et le Lexique sont écrits en français : leurs entrées le restent dans les quatre langues.
+   · Les pages légales : « il faut aussi des informations légales » (29 décembre 2026). Les faits qu'elles énoncent ont été vérifiés dans le code le 29 décembre 2026 : aucun cookie,
+     aucune mesure d'audience ; dans le navigateur, la langue et des réglages d'affichage ; l'hébergeur est GitHub ; des caractères viennent de Google Fonts.
+     ÉDITEUR : la page Mentions légales ne nomme personne tant que Laura-Rachel n'a pas dit qui elle doit nommer (article 1-1 de la loi du 21 juin 2004).
+   La langue est celle choisie sur la revue (taoa-lang). Anglais, italien et chinois : traductions de Claude, à relire. */
+(function () {
+  'use strict';
+  var H = document.documentElement, PG = H.getAttribute('data-pg') || 'index', M = document.querySelector('main'), DOM = 'adornment.art', MAJ = [2026, 12, 29];
+  var RUB = ['heritage', 'diamonds', 'markets', 'maisons', 'clients'];
+  var TX = {
+    fr: { une: 'À la une', t: { index: 'Index', mentions: 'Mentions légales', confidentialite: 'Confidentialité', credits: 'Crédits des images' },
+      ix: ['Les {e} essais, les {m} mots de l’Encyclopédie et les {p} pierres du Lexique, par ordre alphabétique.', ['Tout', 'Essais', 'Mots de l’Encyclopédie', 'Pierres'], ['essai', 'mot', 'pierre'], 'Les essais', 'L’Index n’a pas pu être chargé. Rechargez la page.'],
+      rub: ['Héritage vivant', 'Gemmes', 'Marchés', 'Maisons', 'Homo adornatus'], maj: 'Dernière mise à jour : {d}',
+      mentions: ['Qui publie cette revue, qui l’héberge, et ce que l’on peut en reprendre.', [
+        ['Éditeur', ['<em>The Art of Adornment</em> est une revue en ligne, publiée à titre non professionnel. Comme le permet l’article 1-1 de la loi du 21 juin 2004 pour la confiance dans l’économie numérique, l’identité de son éditeur est connue de l’hébergeur du site.', 'Pour écrire à la rédaction : {ed}.']],
+        ['Hébergement', ['GitHub, Inc.<br>88 Colin P. Kelly Jr. Street<br>San Francisco, CA 94107, États-Unis<br>github.com']],
+        ['Droits d’auteur', ['Les textes de la revue sont protégés par le droit d’auteur et ne peuvent être reproduits sans autorisation. Les courtes citations sont libres, à condition de nommer la revue et le titre de l’essai.', 'Pour toute autre reprise : {pr}.']],
+        ['Images', ['Les œuvres reproduites et leurs sources sont décrites à la page <a href="../credits/">Crédits des images</a>.']],
+        ['Signaler une erreur', ['Une erreur, une attribution à corriger, un contenu à signaler : {ed}.']]]],
+      confidentialite: ['Ce que le site enregistre, et ce qu’il ne fait pas.', [
+        ['Ni cookie ni mesure d’audience', ['Ce site ne dépose aucun cookie, ne mesure pas son audience et ne contient ni publicité ni traceur.']],
+        ['Dans votre navigateur', ['Pour votre confort, le site garde en mémoire dans votre navigateur, et nulle part ailleurs, la langue choisie et quelques réglages d’affichage. Ces informations ne sont transmises à personne ; elles s’effacent depuis les réglages de votre navigateur.']],
+        ['Hébergement et services tiers', ['Les pages sont servies par GitHub Pages : comme tout hébergeur, GitHub reçoit l’adresse IP de chaque visiteur et peut la conserver dans ses journaux techniques.', 'Certains caractères typographiques sont chargés depuis Google Fonts, qui reçoit alors cette même adresse. Les liens de partage vers LinkedIn et X ne transmettent rien tant que vous ne les suivez pas.']],
+        ['Vos messages', ['Si vous écrivez à la revue, votre adresse et votre message ne servent qu’à vous répondre ; ils ne sont ni cédés ni utilisés à d’autres fins.', 'Vous pouvez en demander la communication, la correction ou l’effacement à {ed} et, en cas de difficulté, saisir la CNIL (cnil.fr).']]]],
+      credits: ['D’où viennent les œuvres reproduites dans la revue.', [
+        ['Les œuvres', ['La plupart des œuvres reproduites appartiennent aux collections du Metropolitan Museum of Art, New York, qui les met en libre accès (programme Open Access, licence Creative Commons Zero). Les autres viennent des collections nommées dans leur légende.']],
+        ['Les légendes', ['Chaque image porte sa légende : l’auteur, le titre, la date et la collection qui conserve l’œuvre. Sauf mention contraire dans la légende, les œuvres reproduites sont dans le domaine public.', 'Quelques photographies viennent de Wikimedia Commons, sous licence Creative Commons : leur légende nomme alors le photographe et la licence.']],
+        ['Les caractères', ['La revue est composée en Libre Caslon Display, EB Garamond et Outfit, trois caractères publiés sous licence libre (SIL Open Font License).']],
+        ['Corriger un crédit', ['Pour signaler une attribution inexacte ou demander le retrait d’une image : {pr}.']]]] },
+    en: { une: 'Front page', t: { index: 'Index', mentions: 'Legal notice', confidentialite: 'Privacy', credits: 'Image credits' },
+      ix: ['The {e} essays, the {m} words of the Encyclopaedia and the {p} stones of the Lexicon, in alphabetical order. The Encyclopaedia and the Lexicon are written in French.', ['All', 'Essays', 'Words of the Encyclopaedia', 'Stones'], ['essay', 'word', 'stone'], 'The essays', 'The Index could not be loaded. Please reload the page.'],
+      rub: ['Living Heritage', 'Gems', 'Markets', 'Maisons', 'Homo adornatus'], maj: 'Last updated: {d}',
+      mentions: ['Who publishes this review, who hosts it, and what may be reused.', [
+        ['Publisher', ['<em>The Art of Adornment</em> is an online review, published on a non-professional basis. As permitted by article 1-1 of the French law of 21 June 2004 on confidence in the digital economy, the identity of its publisher is known to the host of the site.', 'To write to the editorial team: {ed}.']],
+        ['Hosting', ['GitHub, Inc.<br>88 Colin P. Kelly Jr. Street<br>San Francisco, CA 94107, United States<br>github.com']],
+        ['Copyright', ['The texts of the review are protected by copyright and may not be reproduced without permission. Short quotations are free, provided the review and the title of the essay are named.', 'For any other use: {pr}.']],
+        ['Images', ['The works reproduced and their sources are described on the <a href="../credits/">Image credits</a> page.']],
+        ['Reporting an error', ['An error, an attribution to correct, content to report: {ed}.']]]],
+      confidentialite: ['What the site records, and what it does not do.', [
+        ['No cookies, no audience measurement', ['This site sets no cookies, does not measure its audience and contains neither advertising nor trackers.']],
+        ['In your browser', ['For your convenience, the site keeps in your browser, and nowhere else, the language you chose and a few display settings. This information is sent to no one; you can erase it from your browser settings.']],
+        ['Hosting and third-party services', ['The pages are served by GitHub Pages: like any host, GitHub receives each visitor’s IP address and may keep it in its technical logs.', 'Some typefaces are loaded from Google Fonts, which then receives the same address. The sharing links to LinkedIn and X transmit nothing until you follow them.']],
+        ['Your messages', ['If you write to the review, your address and your message are used only to answer you; they are neither passed on nor used for any other purpose.', 'You may ask to see, correct or erase them at {ed} and, if a difficulty remains, contact the French data protection authority, the CNIL (cnil.fr).']]]],
+      credits: ['Where the works reproduced in the review come from.', [
+        ['The works', ['Most of the works reproduced belong to the collections of The Metropolitan Museum of Art, New York, which makes them freely available (Open Access programme, Creative Commons Zero licence). The others come from the collections named in their captions.']],
+        ['The captions', ['Each image carries its caption: the maker, the title, the date and the collection that holds the work. Unless the caption says otherwise, the works reproduced are in the public domain.', 'A few photographs come from Wikimedia Commons under a Creative Commons licence: their caption then names the photographer and the licence.']],
+        ['The typefaces', ['The review is set in Libre Caslon Display, EB Garamond and Outfit, three typefaces published under a free licence (SIL Open Font License).']],
+        ['Correcting a credit', ['To report an inaccurate attribution or ask for an image to be removed: {pr}.']]]] },
+    it: { une: 'Prima pagina', t: { index: 'Indice', mentions: 'Note legali', confidentialite: 'Privacy', credits: 'Crediti delle immagini' },
+      ix: ['I {e} saggi, le {m} voci dell’Enciclopedia e le {p} pietre del Lessico, in ordine alfabetico. L’Enciclopedia e il Lessico sono scritti in francese.', ['Tutto', 'Saggi', 'Voci dell’Enciclopedia', 'Pietre'], ['saggio', 'voce', 'pietra'], 'I saggi', 'Non è stato possibile caricare l’Indice. Ricaricate la pagina.'],
+      rub: ['Patrimonio vivente', 'Gemme', 'Mercati', 'Maison', 'Homo adornatus'], maj: 'Ultimo aggiornamento: {d}',
+      mentions: ['Chi pubblica questa rivista, chi la ospita e che cosa se ne può riprendere.', [
+        ['Editore', ['<em>The Art of Adornment</em> è una rivista online, pubblicata a titolo non professionale. Come consente l’articolo 1-1 della legge francese del 21 giugno 2004 per la fiducia nell’economia digitale, l’identità del suo editore è nota all’hosting provider del sito.', 'Per scrivere alla redazione: {ed}.']],
+        ['Hosting', ['GitHub, Inc.<br>88 Colin P. Kelly Jr. Street<br>San Francisco, CA 94107, Stati Uniti<br>github.com']],
+        ['Diritto d’autore', ['I testi della rivista sono protetti dal diritto d’autore e non possono essere riprodotti senza autorizzazione. Le brevi citazioni sono libere, purché si indichino la rivista e il titolo del saggio.', 'Per ogni altro uso: {pr}.']],
+        ['Immagini', ['Le opere riprodotte e le loro fonti sono descritte nella pagina <a href="../credits/">Crediti delle immagini</a>.']],
+        ['Segnalare un errore', ['Un errore, un’attribuzione da correggere, un contenuto da segnalare: {ed}.']]]],
+      confidentialite: ['Che cosa il sito registra, e che cosa non fa.', [
+        ['Né cookie né misurazione del pubblico', ['Questo sito non installa alcun cookie, non misura il proprio pubblico e non contiene né pubblicità né tracciatori.']],
+        ['Nel vostro browser', ['Per comodità di lettura, il sito conserva nel vostro browser, e in nessun altro luogo, la lingua scelta e alcune impostazioni di visualizzazione. Queste informazioni non sono trasmesse a nessuno; si cancellano dalle impostazioni del browser.']],
+        ['Hosting e servizi di terzi', ['Le pagine sono servite da GitHub Pages: come ogni hosting provider, GitHub riceve l’indirizzo IP di ciascun visitatore e può conservarlo nei propri registri tecnici.', 'Alcuni caratteri tipografici sono caricati da Google Fonts, che riceve allora lo stesso indirizzo. I link di condivisione verso LinkedIn e X non trasmettono nulla finché non li seguite.']],
+        ['I vostri messaggi', ['Se scrivete alla rivista, il vostro indirizzo e il vostro messaggio servono soltanto a rispondervi; non sono ceduti né utilizzati per altri fini.', 'Potete chiederne la comunicazione, la rettifica o la cancellazione a {ed} e, in caso di difficoltà, rivolgervi all’autorità francese per la protezione dei dati, la CNIL (cnil.fr).']]]],
+      credits: ['Da dove provengono le opere riprodotte nella rivista.', [
+        ['Le opere', ['La maggior parte delle opere riprodotte appartiene alle collezioni del Metropolitan Museum of Art di New York, che le rende liberamente accessibili (programma Open Access, licenza Creative Commons Zero). Le altre provengono dalle collezioni indicate nelle rispettive didascalie.']],
+        ['Le didascalie', ['Ogni immagine ha la sua didascalia: l’autore, il titolo, la data e la collezione che conserva l’opera. Salvo diversa indicazione nella didascalia, le opere riprodotte sono di pubblico dominio.', 'Alcune fotografie provengono da Wikimedia Commons, con licenza Creative Commons: la didascalia indica allora il fotografo e la licenza.']],
+        ['I caratteri', ['La rivista è composta in Libre Caslon Display, EB Garamond e Outfit, tre caratteri pubblicati con licenza libera (SIL Open Font License).']],
+        ['Correggere un credito', ['Per segnalare un’attribuzione inesatta o chiedere la rimozione di un’immagine: {pr}.']]]] },
+    zh: { une: '头版', t: { index: '索引', mentions: '法律声明', confidentialite: '隐私', credits: '图片来源' },
+      ix: ['{e} 篇文章，以及按字母顺序排列的 {m} 个百科词条与 {p} 种宝石。百科与宝石词汇以法文撰写。', ['全部', '文章', '百科词条', '宝石'], ['文章', '词条', '宝石'], '文章', '索引未能载入，请刷新页面。'],
+      rub: ['活态传承', '宝石', '市场', '世家', '人与饰'], maj: '最后更新：{d}',
+      mentions: ['本刊由谁出版、由谁托管，以及哪些内容可以引用。', [
+        ['出版者', ['The Art of Adornment 是一份非职业性质的网络刊物。依照法国2004年6月21日《数字经济信任法》第1-1条，出版者的身份已告知本站的托管服务商。', '致信编辑部：{ed}。']],
+        ['托管', ['GitHub, Inc.<br>88 Colin P. Kelly Jr. Street<br>San Francisco, CA 94107，美国<br>github.com']],
+        ['著作权', ['本刊文字受著作权保护，未经许可不得转载。简短引用无需许可，但须注明本刊名称与文章标题。', '其他用途请联系：{pr}。']],
+        ['图片', ['所用作品及其来源见<a href="../credits/">“图片来源”</a>页。']],
+        ['报告错误', ['如有错误、署名需更正或内容需反映，请致信：{ed}。']]]],
+      confidentialite: ['本站记录什么，不做什么。', [
+        ['不使用 Cookie，不统计访问量', ['本站不设置任何 Cookie，不统计访问量，也不含广告或追踪器。']],
+        ['在您的浏览器中', ['为方便阅读，本站仅在您的浏览器中保存所选语言和少量显示设置，不存于他处。这些信息不会传给任何人；您可在浏览器设置中清除。']],
+        ['托管与第三方服务', ['网页由 GitHub Pages 提供：与所有托管服务商一样，GitHub 会接收每位访问者的 IP 地址，并可能保存在技术日志中。', '部分字体从 Google Fonts 加载，Google 因此也会接收该地址。指向 LinkedIn 和 X 的分享链接，在您点击之前不传送任何信息。']],
+        ['您的来信', ['如您致信本刊，您的地址与来信内容仅用于回复，不会转交他人或另作他用。', '您可致信 {ed} 要求查阅、更正或删除；如仍有争议，可向法国数据保护机构 CNIL（cnil.fr）申诉。']]]],
+      credits: ['本刊所用作品的来源。', [
+        ['作品', ['本刊所用作品大多来自纽约大都会艺术博物馆的馆藏，该馆以开放获取（Open Access，CC0 许可）的方式提供。其余作品来自各图注所列的藏品机构。']],
+        ['图注', ['每幅图片均有图注：作者、标题、年代与收藏机构。除图注另有说明者外，所用作品均属公有领域。', '少数照片来自维基共享资源（Wikimedia Commons），采用知识共享（Creative Commons）许可，其图注注明摄影者与许可。']],
+        ['字体', ['本刊使用 Libre Caslon Display、EB Garamond 与 Outfit 三种字体，均以开放许可（SIL Open Font License）发布。']],
+        ['更正署名', ['如需指出署名有误或要求撤下图片，请致信：{pr}。']]]] }
+  };
+  var l = '', filtre = 0, LX = null, ES = {}, tour = 0;
+  try { l = localStorage.getItem('taoa-lang') || ''; } catch (e) {}
+  if (!TX[l]) { l = (navigator.language || 'en').slice(0, 2).toLowerCase(); if (!TX[l]) l = 'en'; }
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+  function mel(n) { var a = n + '@' + DOM; return '<a href="mailto:' + a + '">' + a + '</a>'; }
+  /* les espaces fines du français, comme dans le reste de la revue */
+  function ty(s) { return l === 'fr' ? s.replace(/ ([:;!?»])/g, '\u00a0$1').replace(/« /g, '«\u00a0') : s; }
+
+  /* ───────── l'Index ───────── */
+  function sansAccent(s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/œ/g, 'oe').replace(/æ/g, 'ae'); }
+  function slug(s) { return sansAccent(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+  /* l'ordre alphabétique ignore l'article qui ouvre un titre, dans la langue de ce titre */
+  var ART = { fr: /^(?:(?:les|le|la|une|un|des)\s+|l[’'])/, en: /^(?:the|an|a)\s+/, it: /^(?:(?:gli|il|lo|la|le|i|una|uno|un)\s+|(?:l|un)[’'])/ };
+  function cle(n, lang) { var s = sansAccent(n).replace(/[«»"“”]/g, '').trim(), a = ART[lang]; if (a && a.test(s) && s.replace(a, '').length > 1) s = s.replace(a, ''); return s.replace(/[^a-z0-9\u3400-\u9fff ]+/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function essais(lang) {
+    if (ES[lang]) return Promise.resolve(ES[lang]);
+    return fetch('../perspectives-' + lang + '.txt').then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) {
+      var e = [], s = '', r = '';
+      t.split('\n').forEach(function (x) { var m; if ((m = x.match(/^=== *([a-z0-9-]+)/))) { s = m[1]; r = ''; } else if (s && (m = x.match(/^rubric: *(\S+)/))) r = m[1]; else if (s && r && (m = x.match(/^title: *(.+)/))) { e.push([s, m[1].trim(), r]); s = ''; } });
+      return (ES[lang] = e);
+    });
+  }
+  function lexique() { return LX ? Promise.resolve(LX) : fetch('../lexique/lexique.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { return (LX = d); }); }
+  function entrees(E, D) {
+    var t = TX[l], u = t.ix[2], o = [];
+    E.forEach(function (e) { var k = cle(e[1], l), i = RUB.indexOf(e[2]); o.push({ n: e[1], t: 0, s: u[0] + ' · ' + (i < 0 ? '' : t.rub[i]), h: '../' + e[0], k: k, L: l === 'zh' ? '' : (k.charAt(0) || '').toUpperCase() }); });
+    (D.mots || []).forEach(function (m) { var k = cle(m.n, 'fr'); o.push({ n: m.n, t: 1, s: u[1] + ' · ' + m.f, h: '../lexique/#mot-' + slug(m.n), k: k, L: k.charAt(0).toUpperCase(), fr: 1 }); });
+    (D.registre || []).forEach(function (p) { var k = cle(p[0], 'fr'); o.push({ n: p[0], t: 2, s: u[2] + ' · ' + p[1], h: '../lexique/pierres/#pierre-' + slug(p[0]), k: k, L: k.charAt(0).toUpperCase(), fr: 1 }); });
+    return o.sort(function (a, b) { return a.L === b.L ? a.k.localeCompare(b.k, 'fr') : !a.L ? -1 : !b.L ? 1 : a.L < b.L ? -1 : 1; });
+  }
+  function liste(o) {
+    var t = TX[l], vus = {}, h = '', az = '', cur = null, A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+    o.forEach(function (e) {
+      if (filtre && e.t !== filtre - 1) return;
+      if (e.L !== cur) { if (cur !== null) h += '</section>'; cur = e.L; vus[cur] = 1; h += '<section id="ix-' + (cur || '0') + '"><h2' + (cur ? '' : ' lang="' + H.lang + '"') + '>' + (cur || esc(t.ix[3])) + '</h2>'; }
+      h += '<a class="ix-e" href="' + esc(e.h) + '"' + (e.fr && l !== 'fr' ? ' lang="fr"' : '') + '><b>' + esc(ty(e.n)) + '</b>\u2002<i>' + esc(e.s) + '</i></a>';
+    });
+    if (cur !== null) h += '</section>';
+    A.forEach(function (c) { az += vus[c] ? '<a href="#ix-' + c + '">' + c + '</a>' : '<span aria-hidden="true">' + c + '</span>'; });
+    M.querySelector('.ix-g').innerHTML = h; M.querySelector('.ix-az').innerHTML = az;
+    [].forEach.call(M.querySelectorAll('.ix-f button'), function (b, i) { b.setAttribute('aria-pressed', i === filtre ? 'true' : 'false'); });
+  }
+  function index() {
+    var t = TX[l], moi = ++tour, lang = l;
+    M.innerHTML = '<section class="ix"><h1 class="ix-t">' + t.t.index + '</h1><p class="ix-i"></p>' +
+      '<div class="ix-b"><div class="ix-f" role="group" aria-label="' + t.t.index + '">' + t.ix[1].map(function (x, i) { return '<button type="button" data-f="' + i + '">' + x + '</button>'; }).join('') + '</div><div class="ix-az" lang="fr"></div></div>' +
+      '<div class="ix-g"></div></section>';
+    Promise.all([essais(lang), lexique()]).then(function (r) {
+      if (moi !== tour) return; var o = entrees(r[0], r[1]);
+      M.querySelector('.ix-i').textContent = ty(t.ix[0].replace('{e}', r[0].length).replace('{m}', (r[1].mots || []).length).replace('{p}', (r[1].registre || []).length));
+      M.querySelector('.ix-f').onclick = function (ev) { var b = ev.target.closest('button'); if (!b) return; filtre = +b.dataset.f; liste(o); };
+      liste(o); vise();
+    }).catch(function () { if (moi === tour) M.querySelector('.ix-g').innerHTML = '<p class="ix-v">' + t.ix[4] + '</p>'; });
+  }
+
+  /* ───────── les pages légales ───────── */
+  function jour() { var d = new Date(Date.UTC(MAJ[0], MAJ[1] - 1, MAJ[2], 12)); try { return new Intl.DateTimeFormat({ fr: 'fr-FR', en: 'en-GB', it: 'it-IT', zh: 'zh-CN' }[l], { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(d); } catch (e) { return MAJ[2] + '/' + MAJ[1] + '/' + MAJ[0]; } }
+  function legale() {
+    var t = TX[l], p = t[PG];
+    function txt(s) { return ty(s).replace('{ed}', mel('editorial')).replace('{pr}', mel('press')); }
+    M.innerHTML = '<section class="lx"><h1 class="lx-t">' + t.t[PG] + '</h1><p class="lx-i">' + ty(p[0]) + '</p><div class="lx-s">' +
+      p[1].map(function (s) { return '<div><h2>' + s[0] + '</h2><div>' + s[1].map(function (x) { return '<p>' + txt(x) + '</p>'; }).join('') + '</div></div>'; }).join('') +
+      '</div><p class="lx-d">' + ty(t.maj.replace('{d}', jour())) + '</p></section>';
+  }
+
+  function vise() { var e = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (e) e.scrollIntoView({ block: 'start' }); }
+  function page() {
+    var t = TX[l]; if (!t.t[PG]) PG = 'index';
+    H.lang = l === 'zh' ? 'zh-Hans' : l; document.title = t.t[PG] + ' · The Art of Adornment';
+    /* la barre : la une, puis la page où l'on est, à l'encre */
+    document.querySelector('.b nav').innerHTML = '<a href="../">' + t.une + '</a><a href="#" aria-current="page">' + t.t[PG] + '</a>';
+    [].forEach.call(document.querySelectorAll('.lg button'), function (b) { b.setAttribute('aria-pressed', b.dataset.l === l ? 'true' : 'false'); });
+    if (PG === 'index') index(); else legale();
+  }
+  document.querySelector('.lg').addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (!b || !TX[b.dataset.l]) return; l = b.dataset.l; try { localStorage.setItem('taoa-lang', l); } catch (e) {} page(); });
+  document.querySelector('.b nav').addEventListener('click', function (ev) { var a = ev.target.closest('a[aria-current]'); if (a) { ev.preventDefault(); scrollTo(0, 0); } });
+  page();
+})();
