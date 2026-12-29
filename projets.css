@@ -70,3 +70,9 @@ html body .mpanel.pj-fen{width:100vw!important;height:94dvh!important;max-height
 .pj-planche{gap:16px}.pj-planche img{height:auto;width:44%;min-height:0}
 }
 @media(prefers-reduced-motion:reduce){.pj-voile,.pj-page{animation:none}.pj-btn::after,.pj-trait,.pj-plus,.pj-liens button::after{transition:none}}
+
+/* retour à l'emplacement d'avant : l'image en bandeau, le calque du texte à cheval sur son bord bas */
+.pj-vue{padding:0;overflow:visible;background:none}
+.pj-fond{position:relative;inset:auto;height:230px;background:#0d1f44}
+.light-card p.pj-calque,p.pj-calque{margin:-74px 30px 0;padding:24px 30px 23px}
+@media(max-width:760px){.pj-vue{padding:0}.pj-fond{height:190px}.light-card p.pj-calque,p.pj-calque{margin:-56px 12px 0;padding:18px 18px 17px}}
