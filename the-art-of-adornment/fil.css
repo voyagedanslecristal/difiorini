@@ -54,6 +54,7 @@
 .fv-o.on .fv-e span{background-image:linear-gradient(180deg,#A12C1C calc(var(--u,0%) - 14%),#6B5F4F calc(var(--u,0%) + 14%))}
 .fv-n.on:hover span,.fv-o.on .fv-e:hover span{-webkit-text-fill-color:#A12C1C}
 
-/* le calque derrière la ligne (29 décembre, « un très léger fond, comme un calque, semi transparent, derrière cette ligne de menu ») :
-   une bande de lin clair, à peine dépolie, du bord de la fenêtre jusqu'après les noms, sur toute la hauteur du fil */
-.fv-b::before{content:'';position:absolute;left:0;top:var(--fv-h,48px);bottom:0;width:calc(var(--fv-n) + 27px);background:rgba(248,243,233,.13);-webkit-backdrop-filter:blur(1.2px);backdrop-filter:blur(1.2px);box-shadow:none}   /* allégé de moitié à sa demande (« Plus léger encore ») */
+/* le fond de la ligne (29 décembre, « un très léger fond, comme un calque, semi transparent, derrière cette ligne de menu » ; choisi : « La matière de la barre ») :
+   la barre du haut se prolonge à gauche, dans le même verre dépoli, du bord de la fenêtre jusqu'après les noms : le menu forme une équerre.
+   Refusés : la bande de lin plus ou moins claire, le calque fondu, le calque sous la seule partie ouverte, la feuille posée avec son ombre. */
+.fv-b::before{content:'';position:absolute;left:0;top:var(--fv-h,48px);bottom:0;width:calc(var(--fv-n) + 27px);background:rgba(239,229,211,.72);-webkit-backdrop-filter:blur(16px) saturate(1.15);backdrop-filter:blur(16px) saturate(1.15);box-shadow:1px 0 0 rgba(60,48,34,.1)}
