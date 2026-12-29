@@ -1,7 +1,7 @@
 /* The Art of Adornment · LE SOMMAIRE (29 décembre 2026, « on est vite perdu. Il faut comprendre comment le site est organisé »).
    Dans la barre du haut, le mot « Sommaire » prend la place de la loupe et ouvre « le tableau de la revue », choisi par Laura-Rachel :
    une feuille claire, texte seul, en trois étages. À la une (la couverture, Opinion, Sélection) ; les cinq rubriques, chacune avec sa phrase,
-   ses essais et son encart ; à part, Voyage dans un tableau, Cabinet de curiosités et l'Encyclopédie (« Voyage dans un tableau et cabinet de
+   ses essais et son encart, sur une seule grille (« rends encore plus pro. Pas la peine de mettre I II III IV et V ») ; à part, Voyage dans un tableau, Cabinet de curiosités et l'Encyclopédie (« Voyage dans un tableau et cabinet de
    curiosité est séparé, et ne doit pas être relié à Homo adornatus »). La recherche est en tête de la feuille.
    Ordinateur seulement (à partir de 901 px) : le téléphone garde son menu. ?so=0 rend la loupe. */
 (function () {
@@ -9,15 +9,15 @@
   var B = window.TAOA, H = document.documentElement; if (!B || !B.host || !B.nav || /[?&]so=0/.test(location.search)) return;
   var host = B.host, nav = B.nav, R = window.TAOA_BASE || '', grand = matchMedia('(min-width:901px)'), calme = matchMedia('(prefers-reduced-motion:reduce)');
   var btn = nav.querySelector('.hd-s'), bar = nav.querySelector('.hd-2'); if (!btn || !bar) return;
-  var RUB = ['heritage', 'diamonds', 'markets', 'maisons', 'clients'], CH = ['I', 'II', 'III', 'IV', 'V'];
+  var RUB = ['heritage', 'diamonds', 'markets', 'maisons', 'clients'];
   var T = {
-    fr: { so: 'Sommaire', fe: 'Fermer', ch: 'Rechercher un essai', une: 'À la une', rub: 'Les cinq <br>rubriques', enc: 'Son encart', part: 'À part', ap: 'À propos', co: 'Contact',
+    fr: { so: 'Sommaire', fe: 'Fermer', ch: 'Rechercher un essai', une: 'À la une', rub: 'Les cinq <br>rubriques', enc: 'Leurs <br>encarts', part: 'À part', ap: 'À propos', co: 'Contact',
       cv: ['En couverture', 'Cinq essais, un par rubrique'], op: 'Trois partis pris, hors rubriques', se: 'Cinq essais à lire d’abord' },
-    en: { so: 'Contents', fe: 'Close', ch: 'Search the essays', une: 'Front page', rub: 'The five <br>sections', enc: 'Its feature', part: 'Apart', ap: 'About', co: 'Contact',
+    en: { so: 'Contents', fe: 'Close', ch: 'Search the essays', une: 'Front page', rub: 'The five <br>sections', enc: 'Their <br>features', part: 'Apart', ap: 'About', co: 'Contact',
       cv: ['On the cover', 'Five essays, one from each section'], op: 'Three points of view, outside the sections', se: 'Five essays to read first' },
-    it: { so: 'Sommario', fe: 'Chiudi', ch: 'Cerca un saggio', une: 'Prima pagina', rub: 'Le cinque <br>sezioni', enc: 'Il suo inserto', part: 'A parte', ap: 'Chi siamo', co: 'Contatti',
+    it: { so: 'Sommario', fe: 'Chiudi', ch: 'Cerca un saggio', une: 'Prima pagina', rub: 'Le cinque <br>sezioni', enc: 'I loro <br>inserti', part: 'A parte', ap: 'Chi siamo', co: 'Contatti',
       cv: ['In copertina', 'Cinque saggi, uno per sezione'], op: 'Tre prese di posizione, fuori sezione', se: 'Cinque saggi da leggere per primi' },
-    zh: { so: '目录', fe: '关闭', ch: '搜索文章', une: '头版', rub: '五个栏目', enc: '专页', part: '另设', ap: '关于', co: '联系',
+    zh: { so: '目录', fe: '关闭', ch: '搜索文章', une: '头版', rub: '五个栏目', enc: '各栏专页', part: '另设', ap: '关于', co: '联系',
       cv: ['封面', '五篇文章，每栏一篇'], op: '三篇立场鲜明的文章，不属任何栏目', se: '先读这五篇' }
   };
   /* les encarts : le bloc de la une, son nom, sa phrase */
@@ -31,7 +31,7 @@
   var PART = [
     ['.vtb', '', { fr: ['Voyage dans un tableau', 'Huit peintures où l’on entre'], en: ['Into a Painting', 'Eight paintings to walk into'], it: ['Viaggio in un quadro', 'Otto dipinti in cui entrare'], zh: ['走进一幅画', '八幅可以走进去的画'] }],
     ['.vit', '', { fr: ['Cabinet de curiosités', 'Ouvrez un tiroir, au hasard'], en: ['Cabinet of Curiosities', 'Open a drawer, at random'], it: ['Gabinetto delle curiosità', 'Aprite un cassetto, a caso'], zh: ['珍奇柜', '随手拉开一只抽屉'] }],
-    ['', R + '/lexique/#encyclopedie', { fr: ['Encyclopédie', 'Les cinquante-trois mots de la parure'], en: ['Encyclopaedia', 'The fifty-three words of adornment'], it: ['Enciclopedia', 'Le cinquantatré parole dell’ornamento'], zh: ['百科', '饰物的五十三个词'] }]
+    ['', R + '/lexique/#encyclopedie', { fr: ['Encyclopédie', 'Les 53 mots de la parure'], en: ['Encyclopaedia', 'The 53 words of adornment'], it: ['Enciclopedia', 'Le 53 parole dell’ornamento'], zh: ['百科', '饰物的五十三个词'] }]
   ];
   var TROIS = '<svg class="sm-3" width="17" height="11" viewBox="0 0 17 11" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 .6h17M0 5.5h17M0 10.4h17"/></svg>';
   var LOUPE = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M21 21l-6-6"/></svg>';
@@ -97,19 +97,19 @@
     var opn = q('.pv-ct > .nv .mot', host), sen = q('.pv-ct > .nv .n-sel .n-sn > p', host);
     var une = [[t.cv[0], t.cv[1], 'data-g="haut"'], [opn ? opn.getAttribute('aria-label') : (l === 'it' ? 'Opinione' : l === 'zh' ? '观点' : 'Opinion'), t.op, 'data-g="op"'], [sen ? sen.textContent.trim() : (l === 'en' ? 'Selection' : l === 'it' ? 'Selezione' : l === 'zh' ? '精选' : 'Sélection'), t.se, 'data-g="se"']];
     var h = '<div class="sm-hd"><span class="sm-t">' + TROIS + '<span>' + esc(t.so) + '</span></span><button type="button" class="sm-ch">' + LOUPE + '<span>' + esc(t.ch) + '</span></button><button type="button" class="sm-x">' + esc(t.fe) + ' <i aria-hidden="true">✕</i></button></div>';
-    h += '<div class="sm-g sm-a"><p class="sm-lb">' + esc(t.une) + '</p><div class="sm-t3">' + une.map(function (u) { return '<a href="#" ' + u[2] + '><span class="sm-n">' + esc(u[0]) + '</span><span class="sm-p">' + esc(u[1]) + '</span></a>'; }).join('') + '</div></div>';
-    h += '<div class="sm-g sm-b"><p class="sm-lb">' + t.rub + '</p><div class="sm-5">' + RUB.map(function (r, i) {
-      var x = EN[r], xn = x[1][l] || x[1].en;
-      return '<div><i class="sm-no" aria-hidden="true">' + CH[i] + '</i><a href="#" class="sm-n" data-r="' + r + '">' + esc(nom(r)) + '</a><p class="sm-ph">' + esc(p[r] || '') + '</p>' +
-        '<div class="sm-es">' + (e ? e[r].map(function (y) { return '<a href="' + R + '/' + y[0] + '" data-e="' + y[0] + '">' + esc(y[1]) + '</a>'; }).join('') : '') + '</div>' +
-        '<div class="sm-en"><span class="sm-k">' + esc(t.enc) + '</span><a href="#" data-g="' + x[0] + '"><span class="sm-xn">' + esc(xn[0]) + '</span><span class="sm-xp">' + esc(xn[1]) + '</span></a></div></div>';
-    }).join('') + '</div></div>';
-    h += '<div class="sm-g sm-c"><p class="sm-lb">' + esc(t.part) + '</p><div class="sm-t3">' + PART.map(function (x) { var n = x[2][l] || x[2].en; return '<a ' + (x[0] ? 'href="#" data-g="' + x[0] + '"' : 'href="' + x[1] + '"') + '><span class="sm-n">' + esc(n[0]) + '</span><span class="sm-p">' + esc(n[1]) + '</span></a>'; }).join('') + '</div></div>';
+    /* une seule grille : l'étiquette à gauche, puis cinq colonnes ; les entrées de « À la une » et de « À part » tombent sur les colonnes 1, 3 et 5 */
+    function trois(c, x, i) { return '<a class="sm-i ' + c + ' sm-c' + (i * 2 + 1) + '" ' + x[2] + '><span class="sm-n">' + esc(x[0]) + '</span><span class="sm-p">' + esc(x[1]) + '</span></a>'; }
+    h += '<div class="sm-gr">';
+    h += '<p class="sm-lb sm-ra">' + esc(t.une) + '</p>' + une.map(function (u, i) { return trois('sm-ra', [u[0], u[1], 'href="#" ' + u[2]], i); }).join('');
+    h += '<i class="sm-hr sm-h1"></i><p class="sm-lb sm-rb">' + t.rub + '</p>';
+    h += RUB.map(function (r, i) { return '<div class="sm-rb sm-k' + (i + 1) + '"><a href="#" class="sm-n" data-r="' + r + '">' + esc(nom(r)) + '</a><p class="sm-ph">' + esc(p[r] || '') + '</p></div>'; }).join('');
+    h += '<i class="sm-hr sm-h2"></i>' + RUB.map(function (r, i) { return '<div class="sm-es sm-re sm-k' + (i + 1) + '">' + (e ? e[r].map(function (y) { return '<a href="' + R + '/' + y[0] + '" data-e="' + y[0] + '">' + esc(y[1]) + '</a>'; }).join('') : '') + '</div>'; }).join('');
+    h += '<i class="sm-hr sm-h2"></i><p class="sm-lb sm-rn">' + t.enc + '</p>';
+    h += RUB.map(function (r, i) { var x = EN[r], xn = x[1][l] || x[1].en; return '<a class="sm-en sm-rn sm-k' + (i + 1) + '" href="#" data-g="' + x[0] + '"><span class="sm-xn">' + esc(xn[0]) + '</span><span class="sm-xp">' + esc(xn[1]) + '</span></a>'; }).join('');
+    h += '<i class="sm-hr sm-h1"></i><p class="sm-lb sm-rc">' + esc(t.part) + '</p>' + PART.map(function (x, i) { var n = x[2][l] || x[2].en; return trois('sm-rc', [n[0], n[1], x[0] ? 'href="#" data-g="' + x[0] + '"' : 'href="' + x[1] + '"'], i); }).join('');
+    h += '</div>';
     h += '<div class="sm-ft"><span><a href="' + R + '/a-propos/">' + esc(t.ap) + '</a><a href="' + R + '/a-propos/#contact">' + esc(t.co) + '</a></span><span class="sm-la">' + ['en', 'fr', 'it', 'zh'].map(function (c, i) { return '<button type="button" data-l="' + c + '" lang="' + c + '"' + (c === B.lang() ? ' class="on" aria-current="true"' : '') + '>' + ['EN', 'FR', 'IT', '中文'][i] + '</button>'; }).join('') + '</span></div>';
     sig = signe(); f.innerHTML = h; f.lang = l === 'zh' ? 'zh-Hans' : l;
-    /* les trois essais de chaque colonne occupent la même hauteur : les encarts s'alignent */
-    var es = f.querySelectorAll('.sm-es'), m = 0; [].forEach.call(es, function (x) { m = Math.max(m, x.offsetHeight); }); [].forEach.call(es, function (x) { x.style.minHeight = m + 'px'; });
-    var ph = f.querySelectorAll('.sm-ph'); m = 0; [].forEach.call(ph, function (x) { m = Math.max(m, x.offsetHeight); }); [].forEach.call(ph, function (x) { x.style.minHeight = m + 'px'; });
   }
   function signe() { var ph = host.querySelectorAll('.pv-ct .m-ph'); return B.lang() + '|' + bar.textContent + '|' + !!q('.pv-ct', host) + '|' + !!ES[L()] + '|' + ph.length + (ph[0] ? ph[0].textContent : ''); }
   /* aller à un bloc de la une : si l'on est dans un essai, on revient d'abord à la une */
