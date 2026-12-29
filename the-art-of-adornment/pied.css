@@ -66,7 +66,7 @@ footer.pp a.on{color:var(--ac)}
 .pp-cr>i{color:var(--ink);white-space:nowrap}
 .pp-ml{display:flex;gap:30px;flex:none}
 footer.pp .pp-ml a{font:500 10.5px/1 var(--o);letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;color:var(--ink)}
-footer.pp .pp-ml a:hover{color:var(--ac)}
+footer.pp .pp-ml a:hover,footer.pp .pp-ml a.on{color:var(--ac)}
 footer.pp .pp-ml .pp-hp{margin-left:18px;margin-right:-.2em;color:var(--dk)}
 .pp-c p{margin-top:5px}
 

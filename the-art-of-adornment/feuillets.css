@@ -1,0 +1,82 @@
+/* The Art of Adornment · les feuillets : l'Index (index/), les Mentions légales (mentions-legales/), la Confidentialité (confidentialite/) et les Crédits des images (credits/).
+   Quatre pages à part, ouvertes depuis le pied de page (29 décembre 2026). Laura-Rachel, le 28 décembre : « il faudrait une page INDEX accessible à partir d'un lien dans le pied
+   de page » ; le 29 : « il faut aussi des informations légales ».
+   Le lin clair du pied de page, la barre de la maison (celle d'À propos et de l'Encyclopédie), le grand titre en Caslon ; chaque page finit par le pied de page de la revue (pied.js).
+   Textes et langues : feuillets.js. */
+@font-face{font-family:'Outfit';font-weight:400;font-display:swap;src:url(outfit-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Outfit';font-weight:500;font-display:swap;src:url(outfit-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'EB Garamond';font-weight:400;font-display:swap;src:url(eb-garamond-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'EB Garamond';font-style:italic;font-weight:400;font-display:swap;src:url(eb-garamond-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Libre Caslon Display';font-weight:400;font-display:swap;src:url(libre-caslon-display-latin-400-normal.woff2) format('woff2')}
+:root{--ink:#26221E;--dk:#62584E;--red:#A12C1C;--tan:rgb(200,178,140);--l2:rgba(38,34,30,.34);--cd:'Libre Caslon Display','EB Garamond','Noto Serif SC','Songti SC',serif;--g:'EB Garamond',Georgia,'Noto Serif SC','Songti SC',serif;--o:Outfit,'Noto Sans SC','PingFang SC',system-ui,sans-serif;
+  --L:min(1284px,calc(100vw - 80px))}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:#F4EEE1;color:var(--ink);font:400 19px/1.55 var(--g);-webkit-font-smoothing:antialiased;overflow-x:clip;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+main{flex:1 0 auto}
+a{color:inherit;text-decoration:none;transition:color .25s}a:hover{color:var(--red)}
+button{all:unset;cursor:pointer}:is(a,button):focus-visible{outline:1.5px solid var(--red);outline-offset:4px}
+/* la barre de la maison */
+.b{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;height:58px;padding:0 40px;border-bottom:1px solid var(--ink)}
+.b nav{display:flex;gap:30px;font-size:17px;color:var(--dk)}.b nav a{padding:8px 0;white-space:nowrap}.b nav a[aria-current]{color:var(--ink)}.b nav a:hover{color:var(--red)}
+.wm{font:400 22px/1 var(--cd);letter-spacing:.13em;margin-right:-.13em;text-transform:uppercase;white-space:nowrap}
+.wm i{font:italic 400 .95em/1 var(--g);letter-spacing:0;text-transform:none;margin:0 .1em 0 .02em}
+.lg{justify-self:end;display:flex;gap:18px;font:400 11px/1 var(--o);letter-spacing:.16em;text-transform:uppercase;color:var(--dk)}
+.lg button{padding:8px 0}.lg button:hover{color:var(--red)}.lg [aria-pressed=true]{color:var(--ink);font-weight:500}
+main>section{width:var(--L);margin:0 auto}
+
+/* ───── l'Index ───── */
+.ix{padding:64px 0 110px}
+.ix-t,.lx-t{font:400 clamp(64px,11.4vw,148px)/.92 var(--cd);letter-spacing:-.012em;margin-left:-.04em}
+.ix-i,.lx-i{font-style:italic;font-size:21.5px;line-height:1.42;color:var(--dk);max-width:31em;margin-top:30px;text-wrap:pretty}
+/* les familles à gauche, l'alphabet à droite, entre deux filets d'encre */
+.ix-b{display:flex;justify-content:space-between;align-items:center;gap:14px 40px;flex-wrap:wrap;margin-top:44px;padding:13px 0 12px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.ix-f{display:flex;gap:6px 26px;flex-wrap:wrap;font-size:18.5px;line-height:1.5;color:var(--dk)}
+.ix-f button{white-space:nowrap;transition:color .25s}.ix-f button:hover,.ix-f [aria-pressed=true]{color:var(--red)}
+.ix-az{display:flex;flex-wrap:wrap;font:400 18.5px/1.5 var(--cd);letter-spacing:.02em}
+.ix-az :is(a,span){width:28px;text-align:center}.ix-az span{color:rgba(38,34,30,.2)}
+.ix-az a:last-child,.ix-az span:last-child{margin-right:-7px}
+/* les entrées, lettre après lettre, sur quatre colonnes */
+.ix-g{columns:4;column-gap:44px;margin-top:8px;min-height:50vh}
+.ix-g section{break-inside:avoid;padding-top:34px;scroll-margin-top:12px}
+.ix-g h2{font:400 46px/1 var(--cd);color:var(--tan);padding-bottom:11px;margin-bottom:13px;border-bottom:.5px solid var(--l2)}
+.ix-e{display:block;font-size:19px;line-height:25px;padding:3.5px 0;text-wrap:pretty}
+.ix-e b{font-weight:400;transition:color .25s}
+.ix-e i{font-size:15px;color:#857A6C;white-space:nowrap;transition:color .25s}
+.ix-e:hover{color:inherit}.ix-e:hover b{color:var(--red)}
+.ix-v{font-style:italic;color:var(--dk);padding-top:40px}
+
+/* ───── les pages légales : le titre de chaque partie à gauche, son texte à droite ───── */
+.lx{padding:64px 0 110px}
+.lx-t{font-size:clamp(46px,7.4vw,96px);line-height:.98}
+.lx-s{margin-top:48px;border-top:1px solid var(--ink)}
+.lx-s>div{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);column-gap:76px;padding:30px 0 32px;border-bottom:.5px solid var(--l2)}
+.lx-s h2{font:400 30px/1.14 var(--cd);text-wrap:balance}
+.lx-s p{font-size:20px;line-height:1.52;max-width:34em;text-wrap:pretty}.lx-s p+p{margin-top:.7em}
+.lx-s p a{border-bottom:1px solid rgba(38,34,30,.4);transition:color .25s,border-color .25s}.lx-s p a:hover{border-color:var(--red)}
+.lx-d{font:500 10.5px/1.4 var(--o);letter-spacing:.2em;text-transform:uppercase;color:var(--dk);margin-top:26px}
+
+/* le chinois ne se compose jamais en italique dans la revue */
+:lang(zh) :is(.ix-i,.lx-i,.ix-e i,.ix-v){font-style:normal}
+:lang(zh) .ix-i,:lang(zh) .lx-i{font-size:19px;line-height:1.6}
+:lang(zh) .lx-t{font-size:clamp(40px,6.2vw,80px);letter-spacing:.02em;line-height:1.1}:lang(zh) .ix-t{letter-spacing:.02em;line-height:1.05}
+:lang(zh) .ix-f{font-size:17px}:lang(zh) .lx-s h2{font-size:26px}:lang(zh) .lx-s p{font-size:18px;line-height:1.75}
+:lang(zh) .lx-d{font-size:12px;letter-spacing:.14em}
+
+@media (max-width:1180px){.ix-g{columns:3}.lx-s>div{grid-template-columns:minmax(0,270px) minmax(0,1fr);column-gap:48px}}
+@media (max-width:860px){.ix-g{columns:2;column-gap:32px}.lx-s>div{display:block}.lx-s h2{margin-bottom:12px}}
+@media (max-width:760px){
+  :root{--L:calc(100vw - 40px)}
+  .b{grid-template-columns:1fr auto;height:auto;gap:0;padding:0 20px}.wm{grid-area:1/1;font-size:min(4.3vw,18px);padding:17px 0}.lg{grid-area:1/2;gap:13px;font-size:10.5px;letter-spacing:.1em}
+  .b nav{grid-area:2/1/3/3;margin:0 -20px;padding:4px 20px;border-top:.5px solid rgba(38,34,30,.3);gap:26px;font-size:16px}
+  .ix,.lx{padding:36px 0 70px}
+  .ix-i,.lx-i{font-size:19px;margin-top:20px}
+  .ix-b{margin-top:28px;padding:10px 0}
+  .ix-f{font-size:17.5px;gap:4px 20px}
+  .ix-az{font-size:17px;margin:0 -6px}.ix-az :is(a,span){width:calc((100vw - 28px)/13);line-height:34px}.ix-az a:last-child,.ix-az span:last-child{margin-right:0}
+  .ix-g section{padding-top:26px}.ix-g h2{font-size:38px}
+  .ix-e{font-size:18px;line-height:24px;padding:5px 0}
+  .lx-s{margin-top:30px}.lx-s>div{padding:22px 0 24px}.lx-s h2{font-size:26px}.lx-s p{font-size:19px}
+}
+@media (max-width:520px){.ix-g{columns:1}}
