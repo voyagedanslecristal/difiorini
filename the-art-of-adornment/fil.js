@@ -1,8 +1,7 @@
-/* The Art of Adornment · LE TRAIT, à gauche de la une (choisi par Laura-Rachel le 28 décembre 2026 : « L'encre dans les lettres »).
-   Les cinq rubriques à la verticale, en petites capitales, posées dans un trait fin qui s'ouvre pour elles. À mesure que l'on descend,
-   l'encre suit le trait puis passe dans les lettres de la rubrique suivante ; son encart (Lexique, Atlas…) paraît dessous dès qu'elle s'ouvre, en italique, et s'écrit à son tour jusqu'à ce qu'on y arrive.
-   Homo adornatus en a trois : ils se succèdent. Rien ne pâlit : « pas suffisamment visible », puis « Tout à l'encre » (28 décembre au soir).
-   Ni or ni lueur. À partir de 1100 px ; le téléphone n'en a pas. ?fv=0 le retire. */
+/* The Art of Adornment · LE FIL, au bord gauche de la une (choisi par Laura-Rachel le 29 décembre 2026 : « Le fil au bord »).
+   Un trait fin et continu contre la fenêtre ; les cinq rubriques à la verticale, en petites capitales, juste à côté. À mesure que l'on descend,
+   l'encre longe le trait et passe dans les lettres de la rubrique ; son encart (Lexique, Atlas…) paraît à la suite dès qu'elle s'ouvre, en italique, et s'écrit jusqu'à ce qu'on y arrive.
+   Homo adornatus en a trois : ils se succèdent. Rien ne pâlit. Ni or ni lueur. À partir de 1100 px ; le téléphone n'en a pas. ?fv=0 le retire. */
 (function () {
   'use strict';
   var B = window.TAOA, H = document.documentElement; if (!B || !B.host || /[?&]fv=0/.test(location.search)) return;
@@ -18,7 +17,7 @@
     ['clients', '.vit', { fr: 'Cabinet de curiosités', en: 'Cabinet of Curiosities', it: 'Gabinetto delle curiosità', zh: '珍奇柜' }]];
   function q(s, r) { return (r || document).querySelector(s); }
   function nom(r) { var a = q('.hd-2 a[data-sec="' + r + '"]'); return a ? a.textContent.trim() : ''; }
-  var P = [], nav = 0, box, ax, M = [], sig = '', der = '';
+  var P = [], nav = 0, box, ax, fil, M = [], sig = '', der = '';
 
   /* le but est relu à chaque image : les blocs traversés prennent leur hauteur en route, ou juste après l'arrivée ; le moindre geste rend la main */
   function aller(e) {
@@ -34,29 +33,34 @@
     if (!large.matches || !q('.pv-ct', host)) return; var lg = B.lang(), L = [];
     R.forEach(function (r) { var e = q('.pv-ct > .pv-rs[data-rb="' + r + '"]', host); if (e) L.push({ el: e, n: nom(r), e: EN.filter(function (x) { return x[0] === r; }).map(function (x) { return { el: q('.pv-ct ' + x[1], host), n: x[2][lg] || x[2].en }; }).filter(function (x) { return x.el; }) }); });
     if (L.length < 5) return;
-    var s = [lg, innerWidth, innerHeight, document.fonts.status].join() + L.map(function (p) { return p.n + p.e.length; }).join();
+    var ct = q('.pv-ct', host), fe = q('.gp-fe.gp-cl', ct), bf = fe ? Math.round(fe.getBoundingClientRect().left) : 0;   /* le bord gauche des feuilles des encarts : aucune lettre ne doit l'enjamber */
+    var s = [lg, innerWidth, innerHeight, document.fonts.status, bf].join() + L.map(function (p) { return p.n + p.e.length; }).join();
     if (s === sig && box && box.isConnected && L.every(function (p, i) { return p.el === P[i].el && p.e.every(function (e, j) { return e.el === P[i].e[j].el; }); })) return;
     P = L; sig = s; der = '';
     if (box) box.remove(); box = document.createElement('div'); box.className = 'fv-b'; box.setAttribute('aria-hidden', 'true');
     ax = document.createElement('div'); ax.className = 'fv-a'; M = []; box.appendChild(ax);
-    trait(null);
+    fil = document.createElement('div'); fil.className = 'fv-l'; fil.innerHTML = '<i></i>'; box.appendChild(fil);
+    blanc();
     P.forEach(function (p) {
       p.m = mot('fv-n', p.n, p.el); ax.appendChild(p.m);
       p.e.forEach(function (e) { var o = document.createElement('div'); o.className = 'fv-o'; o.appendChild(document.createElement('div')).appendChild(mot('fv-e', e.n, e.el)); ax.appendChild(o); e.o = o; });
-      trait(p);
+      blanc();
     });
-    document.body.appendChild(box); tenue();
-    /* l'axe : au milieu de la marge ; sur grand écran, entre le bord des feuilles et le texte */
-    var ct = q('.pv-ct', host), g = ct.getBoundingClientRect(), mg = g.left + parseFloat(getComputedStyle(ct).paddingLeft) * g.width / ct.offsetWidth; H.style.setProperty('--fv-x', Math.max(22, Math.round(mg - 46)) + 'px');
+    document.body.appendChild(box);
+    /* tout contre la fenêtre : le fil dans la gouttière et les noms sur la feuille, ou tout du même côté de son bord si elle est trop étroite ou trop large */
+    var x = 9, n = 21; if (bf >= 16 && bf <= 25) { x = Math.round(bf / 2); n = bf + 5; } else if (bf > 4 && bf < 39) { x = bf + 6; n = x + 12; }
+    H.style.setProperty('--fv-x', x + 'px'); H.style.setProperty('--fv-n', n + 'px'); tenue();
   }
   /* la place : si la fenêtre est basse, on serre d'abord les blancs (--s), puis seulement un peu la lettre (--k) */
   function tenue() {
-    var c = getComputedStyle(ax), d = innerHeight - parseFloat(c.paddingTop) - parseFloat(c.paddingBottom) - 6 * 12;
+    var c = getComputedStyle(ax), d = innerHeight - parseFloat(c.paddingTop) - parseFloat(c.paddingBottom) - 64, sans = false;
     function regle(a, b) { box.style.setProperty('--s', a.toFixed(3)); box.style.setProperty('--k', b.toFixed(3)); }
-    function besoin() { var N = 0, X = 0; P.forEach(function (p) { N += p.m.offsetHeight; p.e.forEach(function (e) { X = Math.max(X, e.o.firstChild.firstChild.offsetHeight); }); }); return N + X; }
-    regle(1, 1); var a = besoin(); if (a <= d) return; regle(.15, 1); var b = besoin(); if (b <= d) regle(.15 + .85 * (d - b) / Math.max(1, a - b), 1); else regle(.15, Math.max(.8, d / b));
+    function besoin() { var N = 0, X = 0; P.forEach(function (p) { N += p.m.offsetHeight; p.e.forEach(function (e) { X = Math.max(X, e.o.firstChild.firstChild.offsetHeight); }); }); return N + (sans ? 0 : X); }
+    function ajuste() { regle(1, 1); var a = besoin(); if (a <= d) return true; regle(.15, 1); var b = besoin(); if (b <= d) regle(.15 + .85 * (d - b) / Math.max(1, a - b), 1); else regle(.15, Math.max(.87, d / b)); return besoin() <= d + 1; }
+    /* l'italique seulement s'il a la place (.fv-se : sans encart) */
+    box.classList.remove('fv-se'); if (!ajuste()) { sans = true; box.classList.add('fv-se'); ajuste(); }
   }
-  function trait(p) { var d = document.createElement('div'); d.className = 'fv-s'; d.innerHTML = '<i></i>'; ax.appendChild(d); if (p) p.t = d.firstChild; }
+  function blanc() { var d = document.createElement('div'); d.className = 'fv-s'; ax.appendChild(d); }
   function mot(c, t, e) { var x = document.createElement('p'); x.className = c; x.appendChild(document.createElement('span')).textContent = t; x.addEventListener('click', function () { aller(e); }); M.push(x); return x; }
 
   function pas() {
@@ -69,12 +73,15 @@
     var E = P[i].e.map(function (e) { return e.el.getBoundingClientRect(); }); E.forEach(function (b, k) { if (k && E[k - 1].bottom <= m) j = k; });
     if (E[j]) { var d0 = j ? E[j - 1].bottom - m : T[i], d1 = E[j].top - m; P[i].e[j].o.style.setProperty('--u', (Math.max(0, Math.min(1, d1 <= d0 ? 1 : -d0 / (d1 - d0))) * 130 - 15).toFixed(1) + '%'); }
     if (der !== i + '|' + j) { der = i + '|' + j; P.forEach(function (p, n) { p.m.classList.toggle('on', n === i); p.m.classList.toggle('lu', n < i); p.e.forEach(function (e, z) { e.o.classList.toggle('on', n === i && z === j); }); }); }
-    /* entre deux noms, le trait se dessine à mesure que l'on descend */
     var A = h * .3;   /* le trait arrive au nom un peu avant la rubrique, puis l'encre descend dans les lettres */
     P.forEach(function (p, n) {
-      var b = n < 4 ? T[n + 1] - A : fin - h, u = Math.max(0, Math.min(1, -T[n] / Math.max(1, b - T[n]))); p.t.style.transform = 'scaleY(' + u.toFixed(4) + ')';
+      var b = n < 4 ? T[n + 1] - A : fin - h, u = Math.max(0, Math.min(1, -T[n] / Math.max(1, b - T[n]))); p.u = u;
       p.m.style.setProperty('--u', (n ? Math.max(0, Math.min(1, 1 - T[n] / A)) * 130 - 15 : 115).toFixed(1) + '%');
     });
+    /* l'encre longe le nom pendant qu'elle le remplit, puis descend vers le suivant au pas de la rubrique */
+    var k = 0; P.forEach(function (p, n) { if (n && T[n] < A) k = n; });
+    var o = P[0].m.offsetTop, L = fil.offsetHeight, c = P[k].m, y = c.offsetTop - o, f = k < 4 ? P[k + 1].m.offsetTop - o : L, bas = y + c.offsetHeight - 2;
+    fil.firstChild.style.transform = 'scaleY(' + ((k ? y + Math.min(1, 1 - T[k] / A) * (bas - y) : bas) + P[k].u * (f - bas)) / L + ')';
     /* tout commence avec la feuille de la première rubrique ; sur les peintures, chaque mot se dissout dans le trait, puis revient */
     var t0 = haut(P[0].el), a = q('.tf iframe', host), b = q('.pv-ct .vtb', host), Z = []; box.style.clipPath = t0 > 0 ? 'inset(' + t0.toFixed(1) + 'px 0 0 0)' : 'none';
     if (a) { a = a.getBoundingClientRect(); if (a.height) Z.push([a.top, Math.min(a.bottom, haut(P[1].el))]); }
