@@ -506,7 +506,7 @@
     st.it.forEach(function (it) {
       var d = D[it.i] || {}, im = it.n.querySelector('img'), cp = st.cap && st.cap[it.i], tl = cp ? cp[1] : '', b = el('button', 'dhfi'); b.type = 'button';
       b.setAttribute('aria-label', (d.y || '') + (tl ? ' · ' + tl : ''));
-      if (it.pl || !im) b.appendChild(el('i', 'dhfb')); else { var i2 = el('img', ''); i2.alt = ''; i2.draggable = false; i2.decoding = 'async'; i2.src = im.getAttribute('src'); b.appendChild(i2); }
+      if (it.pl || !im) b.appendChild(el('i', 'dhfb')); else { var i2 = el('img', ''); i2.alt = ''; i2.draggable = false; i2.decoding = 'async'; i2.loading = 'lazy'; i2.src = window.FRISE_IMG(it.e); b.appendChild(i2); }
       var y = el('small', ''); y.textContent = d.y || ''; b.appendChild(y);
       b.onclick = function (e) { e.stopPropagation(); va(it.z); };
       b.onmouseenter = function () { dehorsNom(b, d.y || '', tl); }; b.onmouseleave = function () { dehorsNom(null); };
@@ -725,7 +725,7 @@
       var d = D[it.i] || {}, im = it.n.querySelector('img'), cp = st.cap && st.cap[it.i], tl = cp ? cp[1] : '', b = el('button', 'hbi' + (it.pl ? ' pl' : '')); b.type = 'button'; b._k = it.k;
       b.setAttribute('aria-label', (d.y || '') + (tl ? ' · ' + tl : ''));
       if (it.pl || !im) { var yy = el('i', 'hby'); yy.textContent = d.y || ''; b.appendChild(yy); }
-      else { var i2 = el('img', ''); i2.alt = ''; i2.draggable = false; i2.decoding = 'async'; i2.src = im.getAttribute('src'); b.appendChild(i2); }
+      else { var i2 = el('img', ''); i2.alt = ''; i2.draggable = false; i2.decoding = 'async'; i2.loading = 'lazy'; i2.src = window.FRISE_IMG(it.e); b.appendChild(i2); }
       var x = el('span', 'hbx'), y = el('small', ''), t = el('em', ''); y.textContent = d.y || ''; t.textContent = tl; x.appendChild(y); x.appendChild(t); b.appendChild(x);
       b.onclick = function (e) { e.stopPropagation(); va(it.z); };
       b.onmouseenter = function () { if (DH) { if (!Wk.classList.contains('lg')) dehorsNom(b, d.y || '', tl); } else if (!Wk.classList.contains('lg')) tip(b, d.y || '', tl); };

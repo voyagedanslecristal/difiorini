@@ -314,7 +314,7 @@
     });
     if (!EN) return;
     /* les caps vont aux quatre pièces les plus proches devant nous : aucune ne doit marcher sur l'eau. Au bout d'un bassin, une pièce est déjà sur la terre : la margelle reste droite */
-    L.filter(function (q) { var Z = q.zp + K, d = Z - z; return q.c.pi && (q.X >= 1.5 || q.c.cap) && q.c.y == null && d > -1 && d < 60 && cote.some(function (e) { return q.k >= e[3] && q.k <= e[4] && e[0] === q.c.c && Z > e[1] - 3 && Z < e[2] + e[5]; }); })
+    L.filter(function (q) { var Z = q.zp + K, d = Z - z; return q.c.pi && !q.c.nage && (q.X >= 1.5 || q.c.cap) && q.c.y == null && d > -1 && d < 60 && cote.some(function (e) { return q.k >= e[3] && q.k <= e[4] && e[0] === q.c.c && Z > e[1] - 3 && Z < e[2] + e[5]; }); })
       .sort(function (a, b) { return a.zp - b.zp; }).slice(0, 4).forEach(function (q) {
       var Z = q.zp + K, j = n++ * 4; if (q.X < 1.5) { EI[j] = q.X + .04; EI[j + 1] = Z + .12; EI[j + 2] = .34; } else { EI[j] = q.X + .5; EI[j + 1] = Z + .5; EI[j + 2] = .95; } EI[j + 3] = q.c.c * (q.c.cap || 2.2);   // cap : une pièce proche, au bord de l'eau, a sa langue de terre, de cette demi-profondeur
     });
@@ -367,7 +367,15 @@
      e : part de sa hauteur enfoncée sous la ligne du sol (son pied s'y fond) · u : sa place dans l'époque (0 au seuil, 1 à la fin)
      r : retournée · k : son côté extérieur est une coupe de feuille : elle ne paraît qu'une fois ce côté hors de l'écran
      h : part haute de l'image qui doit rester au-dessus de l'écran (une voûte, un haut de feuille coupé) · X : son écart à l'axe (LARG par défaut) */
-  function build(S, Kk) {
+  /* Une pièce liée à une œuvre (w : le nom de l'image de l'œuvre) la suit partout, quel que soit le nombre d'œuvres : elle a son portrait dz après elle, de son côté (cs : -1 pour l'autre côté).
+     Si l'œuvre a changé de côté, ce qui borde le chemin et ce qui vole se retourne avec elle ; un monument change seulement de côté. Au bord d'une eau, une pièce proche reçoit sa langue de terre */
+  /* nage : 1, ce qui est sur l'eau (un cygne, un navire) : ni langue de terre ni ombre au sol, mais son reflet */
+  function lie(c, it) {
+    var o = (it || []).filter(function (o) { return o.e && o.e.replace(/\.\w+$/, '') === c.w; })[0], nc; if (!o) return null;
+    nc = (o.lx < 0 ? -1 : 1) * (c.cs || 1); if (nc !== c.c) { c.c = nc; if (c.pr || c.y != null) c.r = c.r ? 0 : 1; }
+    return o.z + (c.dz || 0);
+  }
+  function build(S, Kk, it) {
     box = document.createElement('div'); box.className = 'zdec6'; S.classList.add('zdc6');
     var air = document.createElement('div'); air.className = 'zair'; S.appendChild(air);
     S.insertBefore(box, S.querySelector('.zcv') || S.querySelector('.zly') || null);   // sous le dessin de la frise : la barre des vignettes reste devant
@@ -376,8 +384,9 @@
       var i = PICK.charCodeAt(k) - 97; if (!(i >= 0 && i < DEC[k].length)) i = 0;
       var D = DEC[k][i], z0 = Kk[k].z, z1 = k < Kk.length - 1 ? Kk[k + 1].z : z0 + 24, n = D.pl.length;
       D.pl.forEach(function (c, j) {                       // chaque pièce une seule fois : aucun doublon
-        var X = c.X || LARG, ua = c.ua || .36, zc = c.zc != null ? c.zc : c.zr != null ? z0 + c.zr : z0 + 2.4 + (c.u != null ? c.u : (n > 1 ? j / (n - 1) : .5)) * Math.max(0, z1 - z0 - 6.6);
-        var o = info(c.f, z0 - 3);
+        var X = c.X || LARG, ua = c.ua || .36, zw = c.w ? lie(c, it) : null, zc = zw != null ? zw : c.zc != null ? c.zc : c.zr != null ? z0 + c.zr : z0 + 2.4 + (c.u != null ? c.u : (n > 1 ? j / (n - 1) : .5)) * Math.max(0, z1 - z0 - 6.6);
+        if (c.w && c.pr && !c.cap && !c.nage && EAUX.some(function (e) { var ze = Kk[e.k].z; return e.c === c.c && zc > ze + e.de - 1 && zc < ze + e.a + 1; })) c.cap = .9;
+        var o = info(c.f, window.FRISE_SITE ? zc - 6 : z0 - 3);
         if (c.h) {                                         // quand le haut de l'image reste hors de l'écran, son bord intérieur est celui de ce qui reste visible
           var fn = function (o) {
             var N = 32, r0 = Math.min(N - 2, Math.floor(c.h * N)), dr = (c.c < 0) !== !!c.r, e = dr ? -1 : N, y, x;
@@ -386,7 +395,7 @@
           };
           if (o.a) fn(o); else o.cb = fn;
         }
-        L.push({ c: c, k: k, X: X, ua: ua, an: c.an == null ? .5 : c.an, zp: zc + K * X / ua - K, hw: c.t * X / ua, z0: k || c.zr != null ? z0 : -1e9, z1: z1, lg: PASSE, el: null, on: 0, hh: -1 });   // zc : l'instant de son portrait
+        L.push({ c: c, k: k, X: X, ua: ua, an: c.an == null ? .5 : c.an, zp: zc + K * X / ua - K, hw: c.t * X / ua, z0: k || c.zr != null || c.w ? z0 : -1e9, z1: z1, lg: PASSE, el: null, on: 0, hh: -1 });   // zc : l'instant de son portrait
       });
     });
   }
@@ -465,7 +474,7 @@
     requestAnimationFrame(frame);
     var st = window.__zst && window.__zst(); if (!st || !st.on || !st.s || !st.k || !st.k.length) return;
     var S = st.s, W = S.clientWidth, H = S.clientHeight, z = st.z;
-    if (!box) { build(S, st.k); fond0(S); if (window.IntersectionObserver) new IntersectionObserver(function (e) { VUE = e[e.length - 1].isIntersecting ? 1 : 0; }).observe(S); }
+    if (!box) { build(S, st.k, st.it); fond0(S); if (window.IntersectionObserver) new IntersectionObserver(function (e) { VUE = e[e.length - 1].isIntersecting ? 1 : 0; }).observe(S); }
     var cm = window.__zcam || CAM;
     FP.fill(0); FN = 0; REF = [];
     if (H !== H0) { L.forEach(function (q) { if (q.el) { box.removeChild(q.el); q.el = null; q.on = 0; } }); H0 = H; }
@@ -518,8 +527,8 @@
           : 'contrast(' + ((1 - q.hz) / (1 + .78 * q.hz)).toFixed(3) + ') brightness(' + (1 + .78 * q.hz).toFixed(3) + ') saturate(' + (1 - .35 * q.hz).toFixed(3) + ')';
       }
       q.el.style.opacity = q.op = a.toFixed(3);
-      if (EAUX.length && c.pi && c.y == null && q.X > 1.5) REF.push({ q: q, s: s, a: a });
-      if (c.pi && !c.g && FN < 4) { var p0 = c.r ? 1 - c.pi[1] : c.pi[0], p1 = c.r ? 1 - c.pi[0] : c.pi[1], j4 = FN++ * 4; FP[j4] = q.X0 + (p0 + p1) / 2 * q.Wp; FP[j4 + 1] = q.Y0 + c.pi[2] * q.Hp; FP[j4 + 2] = c.c * (p1 - p0) / 2 * q.Wp; FP[j4 + 3] = a * (1 - .8 * q.hz); }
+      if (EAUX.length && c.pi && c.y == null && (q.X > 1.5 || c.nage)) REF.push({ q: q, s: s, a: a });
+      if (c.pi && !c.g && !c.nage && FN < 4) { var p0 = c.r ? 1 - c.pi[1] : c.pi[0], p1 = c.r ? 1 - c.pi[0] : c.pi[1], j4 = FN++ * 4; FP[j4] = q.X0 + (p0 + p1) / 2 * q.Wp; FP[j4 + 1] = q.Y0 + c.pi[2] * q.Hp; FP[j4 + 2] = c.c * (p1 - p0) / 2 * q.Wp; FP[j4 + 3] = a * (1 - .8 * q.hz); }
       if (!q.on) { q.el.style.visibility = 'visible'; q.on = 1; }
       var t;                                               // la pièce la plus proche derrière chaque titre décide de sa couleur
       if (-di > zg && (t = couvre(q, RG))) { zg = -di; tg = t; }
