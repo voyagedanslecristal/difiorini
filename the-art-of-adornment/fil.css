@@ -44,3 +44,12 @@
 .fv-a .fv-s.fv-sq{min-height:46px}
 .fv-o.fv-q .fv-e{padding-top:0!important}
 .fv-aq .fv-s:last-child{height:2px}
+
+/* le trait en segments, la partie ouverte en rouge (29 décembre) : le rouge de la barre du haut, sur le segment, le nom et son encart ; l'encre qui longeait le trait n'a plus lieu d'être */
+.fv-l{background:none!important}
+.fv-l i{display:none}
+.fv-l b{position:absolute;left:0;width:1px;background:rgba(60,48,34,.5);transition:background-color .5s,width .3s,left .3s}
+.fv-l b.on{left:-.5px;width:2px;background:#A12C1C}
+.fv-a .fv-n.on{--fa:#A12C1C}
+.fv-o.on .fv-e span{background-image:linear-gradient(180deg,#A12C1C calc(var(--u,0%) - 14%),#6B5F4F calc(var(--u,0%) + 14%))}
+.fv-n.on:hover span,.fv-o.on .fv-e:hover span{-webkit-text-fill-color:#A12C1C}

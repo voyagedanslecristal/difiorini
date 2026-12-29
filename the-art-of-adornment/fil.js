@@ -20,7 +20,7 @@
     ['', '.vit', { fr: 'Cabinet de curiosités', en: 'Cabinet of Curiosities', it: 'Gabinetto delle curiosità', zh: '珍奇柜' }]];
   function q(s, r) { return (r || document).querySelector(s); }
   function nom(r) { var a = q('.hd-2 a[data-sec="' + r + '"]'); return a ? a.textContent.trim() : ''; }
-  var P = [], Q = [], nav = 0, box, ax, fil, M = [], sig = '', der = '';
+  var P = [], Q = [], SG = [], nav = 0, box, ax, fil, M = [], sig = '', der = '';
 
   /* le but est relu à chaque image : les blocs traversés prennent leur hauteur en route, ou juste après l'arrivée ; le moindre geste rend la main */
   function aller(e) {
@@ -48,6 +48,7 @@
     if (box) box.remove(); box = document.createElement('div'); box.className = 'fv-b'; box.setAttribute('aria-hidden', 'true');
     ax = document.createElement('div'); ax.className = 'fv-a'; M = []; box.appendChild(ax);
     fil = document.createElement('div'); fil.className = 'fv-l'; fil.innerHTML = '<i></i>'; box.appendChild(fil);
+    SG = []; for (var ns = 0; ns < L.length + (K.length ? 1 : 0); ns++) SG.push(fil.appendChild(document.createElement('b')));   /* un segment du trait par partie, et un pour les deux visites */
     blanc();
     P.forEach(function (p) {
       p.m = mot('fv-n', p.n, p.el); ax.appendChild(p.m);
@@ -86,6 +87,12 @@
     if (der !== i + '|' + j + '|' + g) { der = i + '|' + j + '|' + g; P.forEach(function (p, n) { p.m.classList.toggle('on', n === i && !g); p.m.classList.toggle('lu', n < i || !!g); p.e.forEach(function (e, y) { e.o.classList.toggle('on', n === i && y === j && !g); }); }); }
     /* la queue : chaque nom prend l'encre quand on arrive à lui */
     Q.forEach(function (x, k) { x.o.classList.toggle('on', g === k + 1); x.o.style.setProperty('--u', (Math.max(0, Math.min(1, .35 - TQ[k] / (h * .3))) * 130 - 15).toFixed(1) + '%'); });
+    /* le trait en segments (choisi le 29 décembre, « Rouge comme ailleurs ») : chaque partie a le sien, coupé à mi-chemin du blanc qui la sépare de la suivante ;
+       celui de la partie ouverte est plus épais et rouge, du rouge qui souligne la rubrique dans la barre du haut */
+    var o0 = P[0].m.offsetTop, LL = fil.offsetHeight, GR = P.map(function (p) { var t = p.m.offsetTop - o0, b = t + p.m.offsetHeight; p.e.forEach(function (e) { if (e.o.offsetHeight > 1) b = e.o.offsetTop - o0 + e.o.offsetHeight; }); return [t, b]; });
+    var qt = Q.length ? Q[0].o.offsetTop - o0 : LL, c0 = 0;
+    GR.forEach(function (r, n) { var c1 = n < z ? (r[1] + GR[n + 1][0]) / 2 : Q.length ? Math.min(qt - 10, (r[1] + qt) / 2 + 8) : LL, sg = SG[n]; if (!sg) return; sg.style.top = (c0 + (n ? 4 : 0)).toFixed(1) + 'px'; sg.style.height = Math.max(0, c1 - c0 - (n ? 8 : 4)).toFixed(1) + 'px'; sg.classList.toggle('on', n === i && !g); c0 = c1; });
+    if (Q.length && SG[P.length]) { var sq = SG[P.length]; sq.style.top = (c0 + 4).toFixed(1) + 'px'; sq.style.height = Math.max(0, LL - c0 - 4).toFixed(1) + 'px'; sq.classList.toggle('on', !!g); }
     var A = h * .3;   /* le trait arrive au nom un peu avant la rubrique, puis l'encre descend dans les lettres */
     P.forEach(function (p, n) {
       var b = n < z ? T[n + 1] - A : Q.length ? TQ[0] - A : fin - h, u = Math.max(0, Math.min(1, -T[n] / Math.max(1, b - T[n]))); p.u = u;
