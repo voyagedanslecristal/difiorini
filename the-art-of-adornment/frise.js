@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var B = window.TAOA; if (!B || !B.host || !window.MutationObserver || !window.postMessage) return;
-  var host = B.host, DIR = (window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment') + '/', Q = '?v=1378';
+  var host = B.host, DIR = (window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment') + '/', Q = '?v=1388';
   var SK = { en: 'Skip The Thread of Ages', fr: 'Passer Le Fil des âges', it: 'Salta Il filo dei secoli', zh: '跳过岁月之线' };
   var UI = { en: ['The Thread of Ages'], fr: ['Le Fil des âges'], it: ['Il filo dei secoli'], zh: ['岁月之线'] };
   var box, sp, fr, sl, sk, lang = '', H = 0, S = 0, Z = true, ready = false, raf = 0, lastY = -1;
@@ -62,7 +62,7 @@
      C'est désormais la frise du site, à l'ordinateur comme au téléphone ; ?hb=1 montre l'habillage d'avant (le titre dans le ciel), ?hb=0 celui d'avant encore,
      ?hb=4 à 7 et 9 les essais écartés ; ?nt= essaie un autre titre */
   var HB = (location.search.match(/[?&]hb=([0-9])/) || [])[1] || '8'; if (HB === '0') HB = '';
-  var HBX = ((location.search.match(/[?&]nt=[^&]*/) || [''])[0] + (location.search.match(/[?&]vr=[12]/) || [''])[0]).replace(/\?/g, '&');
+  var HBX = ((location.search.match(/[?&]nt=[^&]*/) || [''])[0] + (location.search.match(/[?&]vr=[12]/) || [''])[0] + (location.search.match(/[?&]vt=0/) || [''])[0]).replace(/\?/g, '&');
   if (FR === '2') LIBRE = false;
   function course() { if (LIBRE) return 0; var fh = frameH(); return ready && Z ? Math.min(Math.max(0, H - fh), Math.round(fh * (FR === '2' ? 1 : 3.5))) : 0; }
   function y0() { return parseFloat(fr.style.top) || navH(); }
@@ -150,27 +150,31 @@
     }
     box = el('div', 'tf'); var hd = el('div', 'pv-sec pv-cap'); sl = el('span', 'pv-sl'); hd.appendChild(sl); box.appendChild(hd); if (HB) hd.style.display = 'none';
     sp = el('div', 'tf-sp'); fr = el('iframe', 'tf-fr'); fr.title = 'The Art of Adornment'; fr.setAttribute('loading', 'lazy'); fr.setAttribute('scrolling', 'no'); fr.setAttribute('allow', 'fullscreen'); fr.setAttribute('allowfullscreen', '');
+    fr.addEventListener('load', function () { if (HB && lang && fr.contentWindow) fr.contentWindow.postMessage({ frise: 'lang', l: lang }, '*'); });      // la langue changée pendant que le cadre se recharge : il la prend en arrivant
     fr.style.height = (innerHeight - navH()) + 'px'; sp.appendChild(fr); box.appendChild(sp);
     /* au doigt : la page défile sans que le cadre la retienne, et chaque toucher est transmis à la frise */
     /* au doigt, un glissé de côté sur la frise la fait voyager ; un glissé vers le haut ou le bas reste à la page */
     if (doigt) { var tx0 = null, ty0 = 0, txl = 0, hz = null;
+      /* un doigt posé dans la vitre du bandeau la tient : elle suit le doigt, au lieu de faire voyager la scène */
+      var vr = false, verre = function (q, t) { try { var w = fr.contentWindow, r = fr.getBoundingClientRect(); return !!(w && w.__verre && w.__verre(q, t.clientX - r.left, t.clientY - r.top)); } catch (_) { return false; } };
       /* la vue immersive : la page ne bouge plus dessous, le doigt voyage de côté comme de bas en haut ; lâché en mouvement, il laisse un élan qui s'éteint */
       var tyl = 0, ve = 0, tv = 0, el0 = 0, dit = function (v) { if (fr.contentWindow) fr.contentWindow.postMessage({ frise: 'dx', dx: v }, '*'); };
       sp.addEventListener('touchstart', function (e) { if (!im) return; el0++; ve = 0; tv = e.timeStamp; tyl = e.touches[0].clientY; if (e.touches[0].clientX < 18) e.preventDefault(); }, { passive: false });
       sp.addEventListener('touchmove', function (e) {
         if (!im || tx0 == null) return; e.preventDefault(); if (e.touches.length > 1) return; var t = e.touches[0], dx = t.clientX - tx0, dy = t.clientY - ty0;
         if (hz == null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) hz = Math.abs(dx) > Math.abs(dy);
-        if (hz != null) { var v = (hz ? txl - t.clientX : tyl - t.clientY) * .5, dt = Math.max(1, e.timeStamp - tv); ve = ve * .6 + v / dt * .4; tv = e.timeStamp; dit(v); } txl = t.clientX; tyl = t.clientY;
+        if (vr) { if (hz) verre('tire', t); } else if (hz != null) { var v = (hz ? txl - t.clientX : tyl - t.clientY) * .5, dt = Math.max(1, e.timeStamp - tv); ve = ve * .6 + v / dt * .4; tv = e.timeStamp; dit(v); } txl = t.clientX; tyl = t.clientY;
       }, { passive: false });
       sp.addEventListener('touchend', function (e) {
-        if (!im || hz == null || e.timeStamp - tv > 90 || Math.abs(ve) < .05) return; var g = ++el0, v = Math.max(-.85, Math.min(.85, ve)), t0 = performance.now();
+        if (!im || vr || hz == null || e.timeStamp - tv > 90 || Math.abs(ve) < .05) return; var g = ++el0, v = Math.max(-.85, Math.min(.85, ve)), t0 = performance.now();
         requestAnimationFrame(function k(t) { if (g !== el0 || !im) return; var dt = Math.min(50, Math.max(0, t - t0)); t0 = t; v *= Math.exp(-dt / 260); if (Math.abs(v) < .006) return; dit(v * dt); requestAnimationFrame(k); });
       }, { passive: true });
-      sp.addEventListener('touchstart', function (e) { var t = e.touches[0]; tx0 = txl = t.clientX; ty0 = t.clientY; hz = null; }, { passive: true });
+      sp.addEventListener('touchstart', function (e) { var t = e.touches[0]; tx0 = txl = t.clientX; ty0 = t.clientY; hz = null; if (vr) verre('non', t); vr = e.touches.length < 2 && verre('pris', t); }, { passive: true });
       sp.addEventListener('touchmove', function (e) { if (tx0 == null || im) return; var t = e.touches[0], dx = t.clientX - tx0, dy = t.clientY - ty0;
         if (hz == null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) hz = Math.abs(dx) > Math.abs(dy) * 1.2;
-        if (hz && fr.contentWindow) { fr.contentWindow.postMessage({ frise: 'dx', dx: (txl - t.clientX) * 2.2 }, '*'); txl = t.clientX; } }, { passive: true });
-      sp.addEventListener('touchend', function () { tx0 = null; }, { passive: true }); }
+        if (hz && vr) verre('tire', t); else if (hz && fr.contentWindow) { fr.contentWindow.postMessage({ frise: 'dx', dx: (txl - t.clientX) * 2.2 }, '*'); txl = t.clientX; } }, { passive: true });
+      sp.addEventListener('touchend', function (e) { if (vr) verre(hz ? 'leve' : 'non', e.changedTouches[0]); vr = false; tx0 = null; }, { passive: true });
+      sp.addEventListener('touchcancel', function (e) { if (vr) verre('non', e.changedTouches[0]); vr = false; tx0 = null; }, { passive: true }); }
     if (doigt) { fr.style.pointerEvents = 'none'; sp.addEventListener('click', function (e) { var r = fr.getBoundingClientRect(); if (fr.contentWindow) fr.contentWindow.postMessage({ frise: 'tap', x: e.clientX - r.left, y: e.clientY - r.top }, '*'); }); }
     sk = el('button', 'tf-sk'); sk.type = 'button'; box.appendChild(sk);
     sk.addEventListener('click', function () { var n = box.nextElementSibling; if (n) window.scrollTo({ top: Math.round(scrollY + n.getBoundingClientRect().top - navH()), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); });
@@ -189,7 +193,7 @@
     /* le titre vit dans la frise. Quand la une se recompose, le cadre reprend sa place et se recharge : il repart dans la langue du moment */
     if (HB && fr && fr.getAttribute('src')) {
       var a = fr.getAttribute('src'), n = a.replace(/([?&]l=)[a-z]{2}/, '$1' + lang);
-      if (n !== a) fr.src = n; else if (fr.contentWindow) fr.contentWindow.postMessage({ frise: 'lang', l: lang }, '*');
+      if (n !== a) { if (fr.contentWindow) fr.removeAttribute('loading'); fr.src = n; } else if (fr.contentWindow) fr.contentWindow.postMessage({ frise: 'lang', l: lang }, '*');
     }
   }
   /* la une se recompose à chaque changement de langue et à chaque retour d'un essai : le bloc, gardé entier, y reprend sa place */
