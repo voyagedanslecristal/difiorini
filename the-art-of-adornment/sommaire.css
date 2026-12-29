@@ -1,0 +1,90 @@
+/* Le sommaire : voir sommaire.js. Texte seul, feuille claire, Caslon et Garamond italique, alignements stricts ; aucune image, aucun ornement. */
+
+/* ───── le mot dans la barre, à la place de la loupe ───── */
+@media (min-width:901px){
+  html.sm body nav.tb.tb.tb .hd-s{width:auto;display:inline-flex;align-items:center;gap:10px;white-space:nowrap;overflow:visible;cursor:pointer}
+  html.sm body nav.tb.tb.tb .hd-s .sm-3{display:block;flex:none}
+  html.sm body nav.tb.tb.tb .hd-s .sm-w{font:500 10.5px/1 Outfit,'Noto Sans SC',sans-serif;letter-spacing:2.4px;text-transform:uppercase;color:#26221E!important}
+  html.sm.ovh body nav.tb.tb.tb.ov .hd-s .sm-w{color:#fff!important}
+  html.sm body nav.tb.tb.tb .hd-s:lang(zh) .sm-w{font-size:12.5px;letter-spacing:3px}
+  html.sm body nav.tb.tb.tb.sm-seul .hd-s .sm-w{display:none}
+  html.sm body nav.tb.tb.tb .hd-2{transform:translateX(var(--sm-d,0px))}
+  html.sm body nav.tb.tb.tb .hd-2>a[data-sec],html.sm body nav.tb.tb.tb .hd-2>a[data-front]{margin-left:var(--sm-m,0px);margin-right:var(--sm-m,0px)}
+}
+
+/* ───── la feuille ───── */
+.sm-v{display:none;position:fixed;inset:0;z-index:8999;background:rgba(239,229,211,.55);opacity:0;transition:opacity .45s}
+.sm-f{display:none;position:fixed;left:0;right:0;top:0;z-index:9000;max-height:100vh;overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;padding:0 var(--sm-x,107px);background:#F8F3E9;color:#26221E;
+  box-shadow:0 1px 0 rgba(38,34,30,.10),0 30px 60px -30px rgba(60,45,25,.38);font-family:'EB Garamond','Noto Serif SC','Songti SC',serif;font-feature-settings:'onum' 1;text-align:left;outline:0;
+  transform:translateY(-102%);transition:transform .46s cubic-bezier(.3,.7,.15,1)}
+html.sm-ouv .sm-v{opacity:1}
+html.sm-ouv .sm-f{transform:none}
+@media (prefers-reduced-motion:reduce){.sm-f{transition:opacity .2s;transform:none;opacity:0}html.sm-ouv .sm-f{opacity:1}}
+.sm-f *{box-sizing:border-box;margin:0}
+.sm-f a{color:inherit;text-decoration:none}
+.sm-f button{background:none;border:0;padding:0;color:inherit;cursor:pointer;font:inherit}
+.sm-f a:focus-visible,.sm-f button:focus-visible{outline:1px solid #26221E;outline-offset:4px}
+
+/* la tête : le mot, la recherche, fermer */
+.sm-hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:48px;border-bottom:1px solid #26221E}
+.sm-t{display:flex;align-items:center;gap:10px;font:500 10.5px/1 Outfit,'Noto Sans SC',sans-serif;letter-spacing:2.4px;text-transform:uppercase}
+.sm-f .sm-ch{display:flex;align-items:center;gap:10px;min-width:330px;margin-top:6px;padding:0 2px 6px;border-bottom:.5px solid rgba(38,34,30,.4);font:italic 400 17px/1 'EB Garamond','Noto Serif SC',serif;color:#62584E;text-align:left}
+.sm-f .sm-ch:hover{color:#26221E;border-bottom-color:#26221E}
+.sm-f .sm-x{justify-self:end;font:400 10.5px/1 Outfit,'Noto Sans SC',sans-serif;letter-spacing:2.4px;text-transform:uppercase;color:#62584E}
+.sm-f .sm-x i{font-style:normal;margin-left:8px}
+.sm-f .sm-x:hover{color:#26221E}
+
+/* les trois étages : une étiquette à gauche, le contenu à droite */
+.sm-g{display:grid;grid-template-columns:132px 1fr;column-gap:30px}
+.sm-lb{font:400 10.5px/1.75 Outfit,'Noto Sans SC',sans-serif;letter-spacing:2.6px;text-transform:uppercase;color:#8F7A55;padding-top:7px}
+.sm-t3{display:grid;grid-template-columns:repeat(3,1fr);column-gap:30px}
+.sm-t3 a{display:block}
+.sm-n{display:block;font:400 27px/1.12 'Libre Caslon Display','Libre Caslon Text','Noto Serif SC',serif;letter-spacing:-.1px}
+.sm-p{display:block;font:italic 400 16.5px/1.3 'EB Garamond','Noto Serif SC',serif;color:#62584E;margin-top:4px}
+.sm-f a:hover>.sm-n,.sm-f a.sm-n:hover,.sm-f a:hover>.sm-xn,.sm-es a:hover{text-decoration:underline;text-decoration-thickness:.5px;text-underline-offset:4px}
+.sm-a{padding:24px 0 22px}
+
+/* les cinq rubriques : numéro, nom, phrase, trois essais, l'encart */
+.sm-b{padding:24px 0 26px;border-top:1px solid #26221E;border-bottom:1px solid #26221E}
+.sm-5{display:grid;grid-template-columns:repeat(5,1fr)}
+.sm-5>div{padding:0 18px;border-left:.5px solid rgba(38,34,30,.26);min-width:0}
+.sm-5>div:first-child{padding-left:0;border-left:0}
+.sm-5>div:last-child{padding-right:0}
+.sm-no{display:block;font:italic 400 15px/1 'EB Garamond',serif;color:#8F7A55;margin-bottom:9px}
+.sm-5 .sm-n{font-size:25px;white-space:nowrap}
+.sm-ph{font:italic 400 15px/1.28 'EB Garamond','Noto Serif SC',serif;color:#62584E;margin-top:6px;text-wrap:balance}
+.sm-es{margin-top:12px;padding-top:4px;border-top:.5px solid rgba(38,34,30,.26)}
+.sm-es a{display:block;font:400 16.5px/1.24 'EB Garamond','Noto Serif SC',serif;margin-top:9px;text-wrap:balance}
+.sm-en{margin-top:16px}
+.sm-k{display:block;font:400 9px/1 Outfit,'Noto Sans SC',sans-serif;letter-spacing:2.2px;text-transform:uppercase;color:#8F7A55;margin-bottom:7px}
+.sm-en a{display:block}
+.sm-xn{display:block;font:italic 400 18.5px/1.25 'EB Garamond','Noto Serif SC',serif}
+.sm-xp{display:block;font:italic 400 14.5px/1.25 'EB Garamond','Noto Serif SC',serif;color:#62584E;margin-top:2px;text-wrap:balance}
+
+/* à part : en italique, comme tout ce qui n'est pas une rubrique */
+.sm-c{padding:22px 0 26px}
+.sm-c .sm-n{font:italic 400 26px/1.1 'EB Garamond','Noto Serif SC',serif;letter-spacing:0}
+.sm-c .sm-p{font-size:16px;margin-top:3px}
+
+/* le pied */
+.sm-ft{display:flex;justify-content:space-between;align-items:baseline;border-top:.5px solid rgba(38,34,30,.34);padding:15px 0 17px;font:400 10.5px/1 Outfit,'Noto Sans SC',sans-serif;letter-spacing:2.4px;text-transform:uppercase;color:#62584E}
+.sm-ft a{margin-right:34px}
+.sm-ft a:hover,.sm-la button:hover{color:#26221E}
+.sm-la button{margin-left:16px;letter-spacing:2.4px}
+.sm-la button.on{color:#26221E;font-weight:500}
+
+:lang(zh).sm-f .sm-n{letter-spacing:.04em}
+:lang(zh).sm-f .sm-p,:lang(zh).sm-f .sm-ph,:lang(zh).sm-f .sm-xn,:lang(zh).sm-f .sm-xp,:lang(zh).sm-f .sm-c .sm-n{font-style:normal}
+
+/* fenêtres étroites : l'étiquette passe au-dessus, les noms se resserrent */
+@media (max-width:1240px){
+  .sm-g{grid-template-columns:1fr;row-gap:12px}
+  .sm-lb{padding-top:0}.sm-lb br{display:none}
+  .sm-5 .sm-n{font-size:22px}.sm-5>div{padding:0 13px}
+}
+@media (max-width:1020px){
+  .sm-5 .sm-n{font-size:19px}.sm-es a{font-size:15.5px}.sm-n{font-size:24px}.sm-f .sm-ch{min-width:250px}
+}
+@media (max-height:760px){
+  .sm-a{padding:16px 0 15px}.sm-b{padding:16px 0 18px}.sm-c{padding:15px 0 17px}.sm-es a{margin-top:7px}.sm-en{margin-top:11px}.sm-hd{height:44px}
+}

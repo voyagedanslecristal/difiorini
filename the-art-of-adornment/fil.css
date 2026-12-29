@@ -39,3 +39,8 @@
 .fv-e:lang(zh){font-size:calc(clamp(12.5px,.94vw,14.5px)*var(--k,1))}
 .fv-e span{background:linear-gradient(180deg,#2E2822 calc(var(--u,0%) - 14%),#6B5F4F calc(var(--u,0%) + 14%));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .fv-e:hover span{-webkit-text-fill-color:#1F1B17}
+
+/* la queue du fil : Voyage dans un tableau puis Cabinet de curiosités, à part de toute rubrique : après un blanc plus grand que celui d'un encart */
+.fv-a .fv-s.fv-sq{min-height:46px}
+.fv-o.fv-q .fv-e{padding-top:0!important}
+.fv-aq .fv-s:last-child{height:2px}

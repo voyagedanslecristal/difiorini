@@ -116,7 +116,8 @@ window.TAOA_BASE = document.querySelector('base').getAttribute('href').replace(/
 <!-- menu-mobile.css / menu-mobile.js : le menu du téléphone, « la feuille qui glisse » (choisi le 24 décembre 2026) ; ?mt=0 rend l'ancienne liste -->
 <link rel="stylesheet" href="menu-mobile.css?v=3610">
 <!-- fil.css / fil.js : le trait à gauche, avec les noms des rubriques (?fv=0 le retire) -->
-<link rel="stylesheet" href="fil.css?v=41">
+<link rel="stylesheet" href="fil.css?v=42">
+<link rel="stylesheet" href="sommaire.css?v=1">
 </head>
 <body>
 <nav class="glass-nav tb" aria-label="The Art of Adornment">
@@ -160,7 +161,7 @@ window.TAOA_BASE = document.querySelector('base').getAttribute('href').replace(/
     function active() {
       var cur = '', art = host.querySelector('.pv-ar');
       if (art) { var k = art.querySelector('.pv-cap.pv-r'), t = k ? k.textContent : ''; [].forEach.call(bar.children, function (a) { if (a.dataset.sec && a.textContent === t) cur = a.dataset.sec; }); }
-      else { cur = 'front'; var lim = window.TAOA_SEUIL ? window.TAOA_SEUIL() : nav.getBoundingClientRect().height + 110; [].forEach.call(host.querySelectorAll('[id^="pv-s-"]'), function (x) { if (x.getBoundingClientRect().top < lim) cur = x.id.slice(5); }); }
+      else { cur = 'front'; var lim = window.TAOA_SEUIL ? window.TAOA_SEUIL() : nav.getBoundingClientRect().height + 110; [].forEach.call(host.querySelectorAll('[id^="pv-s-"]'), function (x) { if (x.getBoundingClientRect().top < lim) cur = x.id.slice(5); }); var hors = host.querySelector('.pv-ct .vtb'); if (hors && hors.getBoundingClientRect().top < lim) cur = ''; /* Voyage dans un tableau et le Cabinet ne sont d'aucune rubrique */ }
       [].forEach.call(bar.children, function (a) { var on = (a.dataset.sec || (a.dataset.front ? 'front' : '-')) === cur; if (on !== a.classList.contains('on')) { a.classList.toggle('on', on); if (on && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = a.offsetLeft - Math.max(16, (parseFloat(getComputedStyle(bar).paddingLeft) || 0) + 14); } });
     }
     function align() {
@@ -241,7 +242,8 @@ window.TAOA_BASE = document.querySelector('base').getAttribute('href').replace(/
 <script src="lecture.js?v=2970"></script>
 <script src="rubrique-page.js?v=2961"></script>
 <script src="menu-mobile.js?v=3600"></script>
-<script src="fil.js?v=41"></script>
+<script src="fil.js?v=42"></script>
+<script src="sommaire.js?v=1"></script>
 <!-- fraicheur.js : un onglet resté ouvert se met à jour quand on y revient -->
 <script src="fraicheur.js?v=2930"></script>
 </body>
