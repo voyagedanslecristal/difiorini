@@ -9,6 +9,8 @@
   html.sm body nav.tb.tb.tb .hd-s:lang(zh) .sm-w{font-size:12.5px;letter-spacing:3px}
   html.sm body nav.tb.tb.tb.sm-seul .hd-s .sm-w{display:none}
   html.sm body nav.tb.tb.tb .hd-2{transform:translateX(var(--sm-d,0px))}
+  /* la rangée décalée est plus large que ses liens : sans cela, sa partie vide dépasse la fenêtre et la page déborde de quelques pixels sur le côté (1100 à 1200 px, en couverture) */
+  html.sm body nav.tb.tb.tb{overflow-x:clip}
   html.sm body nav.tb.tb.tb .hd-2>a[data-sec],html.sm body nav.tb.tb.tb .hd-2>a[data-front]{margin-left:var(--sm-m,0px);margin-right:var(--sm-m,0px)}
 }
 
