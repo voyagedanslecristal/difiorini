@@ -9,7 +9,7 @@
   <meta name="description" content="Research, strategy and creation for jewellery and watchmaking Maisons. Laura-Rachel Dubos di Fiorini, Creative & Strategic Director, Art & Jewellery Historian. Selected works for De Beers, Cartier, and Chopard." />
   <!-- polices et bibliothèques servies par le site lui-même : la page ne dépend plus de serveurs tiers pour s'afficher -->
   <link rel="preload" href="/lib/fonts/eb-garamond-r-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link id="app-pre" rel="preload" as="script" href="/app/d054aefe.js">
+  <link id="app-pre" rel="preload" as="script" href="/app/87c52736.js">
   <style>
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -2565,7 +2565,7 @@ function Nav({ current, onChange, lang, setLang }) {
     <nav className={"glass-nav" + (scrolled ? " nav-scrolled" : "")} style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 100, display: "grid", gridTemplateColumns: "1fr auto 1fr", alignItems: "center", padding: "0 48px", height: "auto" }}>
       <div className="nav-strip">
         <Langues lang={lang} setLang={setLang} />
-        <a className="nav-aoa" href="/the-art-of-adornment/" lang="en">The Art of Adornment</a>
+        <a className="nav-aoa" href="https://adornment.art/" target="_blank" rel="noopener" lang="en">The Art of Adornment</a>
         <span className="nav-links">
           <a className={"ns-ab" + (current === "About" ? " on" : "")} href="/about" onClick={e => { e.preventDefault(); onChange("About"); window.scrollTo({ top: 0, behavior: "smooth" }); }}><span>{tr("About")}</span></a>
           <a href="https://www.linkedin.com/in/difiorini" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg><span className="nl-w">LinkedIn</span></a>
@@ -3460,9 +3460,9 @@ function ResearchLibrary() {
   const [top, setTop] = useState(132);
   /* téléphone : la bibliothèque annonce sa version mobile ; le cadre part alors de la barre repliée et la barre se replie dès l'entrée */
   const [tel, setTel] = useState(false);
-  /* la bibliothèque apparaît en fondu quand elle se dit prête (au plus tard après 5 s) */
+  /* la bibliothèque apparaît en fondu quand elle se dit prête (au plus tard après 7,5 s) */
   const [pret, setPret] = useState(false);
-  useEffect(() => { const t = setTimeout(() => setPret(true), 5000); return () => clearTimeout(t); }, []);
+  useEffect(() => { const t = setTimeout(() => setPret(true), 7500); return () => clearTimeout(t); }, []);
   const cadre = React.useRef(null), barre = React.useRef(0), pli = React.useRef(96);
   useEffect(() => {
     const dire = () => { try { cadre.current.contentDocument.documentElement.style.setProperty("--barre", Math.max(0, barre.current - pli.current) + "px"); } catch (e) {} };
@@ -3487,9 +3487,9 @@ function ResearchLibrary() {
     return () => { ro.disconnect(); window.removeEventListener("resize", f); document.body.style.overflow = ov; document.body.classList.remove("paper"); st.remove(); els.forEach(el => { el.style.color = ""; }); };
   }, []);
   const box = { position: "fixed", left: 0, right: 0, bottom: 0, top, width: "100%", height: "calc(100% - " + top + "px)", border: 0, zIndex: 5 }, haut = tel ? pli.current : top;
-  /* le titre se lit tout de suite, sous le cadre transparent, pendant que la bibliothèque se charge ; sur ordinateur, en clair sur le fond sombre du site : un aplat ivoire ferait un éclair avant les œuvres */
+  /* le titre se lit tout de suite, sous le cadre transparent, pendant que la bibliothèque se charge ; sur ordinateur, rien qu'un fond sombre uni, qui cache la photo du site : la bibliothèque apparaît d'un seul fondu, avec son propre titre */
   const etroit = window.matchMedia("(max-width:760px)").matches;
-  return <><div aria-hidden="true" style={{ ...box, background: etroit || pret ? "#EBE4D7" : "transparent", transition: etroit ? "none" : "background-color 0s 1s", display: "flex", alignItems: "center", justifyContent: "center", textAlign: "center", padding: "0 24px", boxSizing: "border-box", font: "400 clamp(30px,5vw,54px)/1.1 'EB Garamond',Georgia,serif", color: etroit ? "#2C2622" : "#F4EEDD" }}><span style={etroit ? null : { opacity: pret ? 0 : 1, transition: "opacity .4s ease" }}>Bibliothèque <i>de</i> recherche</span></div>
+  return <><div aria-hidden="true" style={{ ...box, background: etroit ? "#EBE4D7" : "#0A0D18", display: "flex", alignItems: "center", justifyContent: "center", textAlign: "center", padding: "0 24px", boxSizing: "border-box", font: "400 clamp(30px,5vw,54px)/1.1 'EB Garamond',Georgia,serif", color: "#2C2622" }}>{etroit && <span>Bibliothèque <i>de</i> recherche</span>}</div>
     <iframe ref={cadre} title="Research" src={"/bibliotheque/" + location.search} style={{ ...box, top: haut, height: "calc(100% - " + haut + "px)", background: "transparent", opacity: pret ? 1 : 0, transition: tel ? "none" : "opacity .8s ease" }} /></>;
 }
 
@@ -4152,7 +4152,7 @@ function App() {
   const TITLES = { Profile: "Di Fiorini", About: "Laura-Rachel Dubos di Fiorini · Di Fiorini", Direction: "Creative Direction · Di Fiorini", Research: "Research · Di Fiorini", Writing: "Writing · Di Fiorini", Perspectives: "The Art of Adornment · Di Fiorini", "cat:Film": "Film · Di Fiorini", "cat:Editorial": "Editorial · Di Fiorini", "cat:Brand Identity": "Brand Identity · Di Fiorini", "cat:Installation": "Installation · Di Fiorini", "cat:Digital Worlds": "Digital Worlds · Di Fiorini" };
   const fromPath = () => { const p = location.pathname.replace(/\/+$/, "") || "/"; if (/^\/writing\/[a-z0-9-]+$/.test(p)) return "Writing"; if (/^\/(?:the-art-of-adornment|kaleidoscope|perspectives)(?:\/[a-z0-9-]+)?$/.test(p)) return "Perspectives"; return Object.keys(ROUTES).find(k => ROUTES[k] === p) || "Profile"; };
   const [page, setPageRaw] = useState(fromPath);
-  const setPage = p => { if (p === "Perspectives") { location.assign("/the-art-of-adornment/"); return; } if (p === "Research" && page === "Research") { const f = document.querySelector('iframe[title="Research"]'); if (f) f.contentWindow.postMessage("bib:accueil", location.origin); return; } setPageRaw(p); if (ROUTES[p] && location.pathname !== ROUTES[p]) history.pushState({ page: p }, "", ROUTES[p]); };
+  const setPage = p => { if (p === "Perspectives") { window.open("https://adornment.art/", "_blank", "noopener"); return; } if (p === "Research" && page === "Research") { const f = document.querySelector('iframe[title="Research"]'); if (f) f.contentWindow.postMessage("bib:accueil", location.origin); return; } setPageRaw(p); if (ROUTES[p] && location.pathname !== ROUTES[p]) history.pushState({ page: p }, "", ROUTES[p]); };
   useEffect(() => { const f = () => setPageRaw(fromPath()); window.addEventListener("popstate", f); return () => window.removeEventListener("popstate", f); }, []);
   useEffect(() => { const b = document.body.classList; b.toggle('rga', page === "Profile" || page === "About"); const f = () => b.toggle('rg-bas', window.scrollY > 60); f(); window.addEventListener('scroll', f, { passive: true }); window.dispatchEvent(new Event('scroll')); return () => { window.removeEventListener('scroll', f); }; }, [page]);
   useEffect(() => { document.title = TITLES[page] || "Di Fiorini"; }, [page]);
