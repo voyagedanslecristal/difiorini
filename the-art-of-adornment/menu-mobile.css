@@ -47,7 +47,7 @@ html.mtl-act nav.tb .hd-b:focus,html.mtl-act nav.tb .hd-b:focus-visible{outline:
 
 /* la feuille : elle laisse voir le bord du menu, qu'on touche pour revenir */
 .mtl .mtl-o{position:fixed;inset:60px 0 0;z-index:5;display:none}.mtl.mtl-s1 .mtl-o{display:block}
-.mtl .mtl-s{outline:0;position:fixed;z-index:6;top:0;right:0;bottom:0;left:min(64px,14.6vw);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;padding:0 clamp(20px,5.9vw,40px) calc(28px + env(safe-area-inset-bottom)) clamp(22px,7.2vw,48px);display:flex;flex-direction:column;isolation:isolate;background:#FBF8F1;box-shadow:-14px 0 34px rgba(80,60,30,.16);transform:translateX(calc(100% + 50px));visibility:hidden;transition:transform .5s cubic-bezier(.22,.8,.2,1),visibility 0s .5s}
+.mtl .mtl-s{outline:0;position:fixed;z-index:6;top:0;right:0;bottom:0;left:min(64px,14.6vw);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;padding:0 clamp(20px,5.9vw,40px) 0 clamp(22px,7.2vw,48px);display:flex;flex-direction:column;isolation:isolate;background:#FBF8F1;box-shadow:-14px 0 34px rgba(80,60,30,.16);transform:translateX(calc(100% + 50px));visibility:hidden;transition:transform .5s cubic-bezier(.22,.8,.2,1),visibility 0s .5s}
 .mtl.mtl-s1 .mtl-s{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.22,.8,.2,1),visibility 0s}
 .mtl .mtl-rt{display:flex;align-items:center;gap:10px;height:60px;padding-right:20px;font:400 14px/1 var(--o);color:var(--sec)}.mtl-rt svg{color:var(--ink)}
 .mtl .mtl-s h2{margin:min(5.4vh,46px) 0 0;font:400 min(14vw,62px)/1 var(--cd);letter-spacing:-.02em;color:inherit;text-transform:none}
@@ -55,12 +55,12 @@ html.mtl-act nav.tb .hd-b:focus,html.mtl-act nav.tb .hd-b:focus-visible{outline:
 .mtl .mtl-t{display:block;border-top:1px solid #D9CDB6;padding:19px 0 21px;text-wrap:balance}
 .mtl .mtl-t b{display:block;font:400 clamp(21px,5.7vw,27px)/1.14 var(--cd)}
 .mtl .mtl-t span{display:block;margin-top:6px;font:italic 400 clamp(16px,3.9vw,18px)/1.32 var(--g);color:var(--sec)}
-.mtl .mtl-tt{display:block;border-top:1px solid var(--ink);padding:22px 0;font:500 15px/1 var(--o)}
+.mtl .mtl-tt{display:block;margin-bottom:calc(28px + env(safe-area-inset-bottom));border-top:1px solid var(--ink);padding:22px 0;font:500 15px/1 var(--o)}
 .mtl .mtl-s>*{flex:none}
 /* le grand nom de la rubrique, en beige, au pied de la feuille et derrière les essais */
 .mtl .mtl-gn{display:block;position:sticky;bottom:0;height:0;margin-top:auto;z-index:-1;pointer-events:none}
-.mtl .mtl-gn::before{content:attr(data-n);position:absolute;left:-.06em;bottom:calc(-.19em - 28px - env(safe-area-inset-bottom));font:400 min(56vw,300px)/1 var(--cd);letter-spacing:-.03em;color:#EFE4CC;white-space:nowrap}
-.mtl[lang^=zh] .mtl-gn::before{font-size:min(44vw,240px);letter-spacing:0;bottom:calc(-.1em - 28px - env(safe-area-inset-bottom))}
+.mtl .mtl-gn::before{content:attr(data-n);position:absolute;left:-.06em;bottom:0;width:100vw;height:.72em;overflow:hidden;font:400 min(56vw,300px)/1 var(--cd);letter-spacing:-.03em;color:#EFE4CC;white-space:nowrap}
+.mtl[lang^=zh] .mtl-gn::before{font-size:min(44vw,240px);letter-spacing:0;height:.74em}
 .mtl[lang^=zh] .mtl-ph,.mtl[lang^=zh] .mtl-t span{font-style:normal;font-size:15.5px;line-height:1.55}
 .mtl[lang^=zh] .mtl-s h2{letter-spacing:.02em;font-size:min(11.5vw,50px)}
 

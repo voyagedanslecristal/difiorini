@@ -18,7 +18,7 @@
   function lg() { var l = B.lang(); return UI[l] ? l : 'en'; }
   function ty(s, l) { s = String(s || '').replace(/'/g, '’'); return l === 'fr' ? s.replace(/ ([?!:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0') : s; }
   function lien(q) { return src.querySelector(q); }
-  function signe() { return [].map.call(src.querySelectorAll('a'), function (a) { return a.textContent.trim(); }).join('|'); }
+  function signe() { return [].map.call(src.querySelectorAll('a'), function (a) { return a.textContent.trim(); }).sort().join('|'); } /* triés : le menu d'origine déplace ses liens en s'ouvrant, sans changer un mot */
 
   /* les essais de chaque rubrique, dans l'ordre du fichier : [identifiant, titre, résumé] */
   function essais(l, cb) {
@@ -91,7 +91,7 @@
       if (c.contains('mtl-x')) return fermer(true); if (c.contains('mtl-rt')) return retour(); if (t.dataset.k) { f.classList.remove('mtl-fixe'); f.classList.add('mtl-vu'); return feuille(t.dataset.k); }
       if (c.contains('mtl-f')) { fermer(); var s = nav.querySelector('.hd-s2'); return s && s.click(); }
       if (t.dataset.e) { fermer(); return essai(t.dataset.e); }
-      var o = c.contains('mtl-l') ? lien('a[data-front]') : t.dataset.r ? lien('a[data-sec="' + t.dataset.r + '"]') : f._p[+t.dataset.i];
+      var o = c.contains('mtl-l') ? lien('a[data-front]') : t.dataset.r ? lien('a[data-sec="' + t.dataset.r + '"]') : [].filter.call(src.querySelectorAll('a'), function (a) { return !a.dataset.sec && a.getAttribute('href') === t.getAttribute('href') && a.textContent.trim() === f._p[+t.dataset.i].textContent.trim(); })[0] || f._p[+t.dataset.i];
       if (o) o.click(); fermer();
     }, true);
     f.addEventListener('keydown', function (e) {
