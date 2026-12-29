@@ -75,5 +75,5 @@
   function bouge() { if (doigt) return; de.classList.remove('calme'); clearTimeout(tc); if (on) tc = setTimeout(function () { if (on && !S.matches(':hover,:focus-visible')) de.classList.add('calme'); }, 3200); }
   addEventListener('mousemove', bouge, { passive: true }); addEventListener('keydown', bouge); addEventListener('resize', pose);
   window.__imm = { entre: entre, sort: sort };
-  var n = 0; (function att() { if (d.querySelector('.hbk .hbm')) { ecris(); if (d.fonts && d.fonts.ready) d.fonts.ready.then(pose); if (seul && /[?&]im=1/.test(location.search)) regle(true); } else if (n++ < 300) setTimeout(att, 100); })();
+  var n = 0; (function att() { if (d.querySelector('.hbk .hbm')) { ecris(); if (d.fonts && d.fonts.ready) d.fonts.ready.then(pose); if (seul && /[?&]im=1/.test(location.search)) regle(true); } else if (n++ < 3e3) setTimeout(att, n < 300 ? 100 : 400); /* 29 déc. : sur un réseau lent, le bouton attend sa place aussi longtemps qu'il faut */ })();
 })();

@@ -22,7 +22,7 @@
    Puis, d'époque en époque : au Moyen Âge, la licorne passe près de la broche « amor » et l'arbre penché se tient près du pendentif de Kiev à l'arbre de vie ;
    à la Renaissance, les orchis, que les anciens herbiers vouaient à Vénus, près de la Vénus de Lotto, et un éléphant près du masque d'ivoire de la reine mère Idia
    (« The Elephant », gravure de Martin Schongauer, 1470-1491, 336141 : le personnage et le fanion du haut de la tour, coupés par le bord de la feuille, sont retirés) ;
-   le lévrier a quitté la Renaissance ;
+   le lévrier a quitté la Renaissance (il y est revenu le soir, près du pendentif au chien) ;
    au Grand Siècle, la vasque de Versailles près de la perle de Neptune, et le Taj Mahal au bout du bassin, derrière les deux portraits de Shah Jahan, qui le fit bâtir
    (« A View of the Taj Mahal », dessin de Koodrutoollah, plume, encre et aquarelle, 1880, 910558) ; aux Lumières, le ballon de 1784 près du portrait de Lavoisier ;
    au XIXe siècle, le chardon près du camée de l'Écossais James Tassie, et une rose de Redouté (Rosa turbinata, « Les Roses », 1817-1824, 762055) près de l'ornement
