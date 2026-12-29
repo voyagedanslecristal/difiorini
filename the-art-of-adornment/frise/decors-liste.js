@@ -8,6 +8,27 @@
    Au bord de l'eau, trois œuvres du Metropolitan Museum of Art, domaine public : les pierres d'un paysage de rivière d'Eduard Peithner von Lichtenfels (382507),
    la pierre aux lichens d'un dessinateur anglais du début du XIXe siècle (343295), la touffe de papyrus du palais d'Amenhotep III,
    relevée par William J. Palmer-Jones (557750).
+   Le 28 décembre : un ciel peint derrière chaque paysage (voir __FONDS, n), les bêtes posées au bord du chemin avec l'ombre de chaque patte, et des plantes, toutes peintes ou dessinées par des artistes,
+   Metropolitan Museum of Art, domaine public : le palmier et le sycomore du jardin de Nakhtmin, tombe thébaine, relevés au début du XXe siècle (544601),
+   les orchis de Jacques Le Moyne de Morgues, XVIe siècle (364533), les tulipes de Jacob Marrel, vers 1635-1645 (337769), l'arbuste en fleur de Maria Moninckx, 1695 (426478),
+   dans un vase de bronze des jardins de Versailles, Claude Ballin l'Ancien (676597), une plante de Christian Wilhelm Ernst Dietrich, XVIIIe siècle (372758), le chardon bleu de James Sowerby, avant 1822 (359630), le laurier-rose d'Adolf Senff, 1828 (372776) ;
+   les pierres viennent de la même rivière de Lichtenfels (382507), le gros rocher d'un dessin anglais (363695).
+   Le 29 décembre, « il faut que les décors soient plus en lien avec les objets précieux montrés » : chaque décor vient du monde du bijou qu'il accompagne, du même côté que lui.
+   La Préhistoire : la mer et sa falaise (Cicéri, 359046), le rivage où furent ramassés les coquillages de Bizmoune, et des coquillages peints à l'aquarelle
+   (anonyme d'après Herman Henstenburgh, fin XVIIe-milieu XVIIIe siècle, 414249). L'Antiquité : le faucon d'Horus vole au-dessus du pectoral aux deux faucons ; le sycomore, arbre d'Hathor,
+   près du collier menat ; le temple de Dendour, en Nubie, derrière le bélier d'Amon des rois de Koush (Frederick Arthur Bridgman, aquarelle, 1874, 16890) ; l'olivier près de la couronne de feuillage
+   des Étrusques ; le temple de Junon à Agrigente près du diadème grec en forme de fronton (William Stanley Haseltine, aquarelle et gouache, 1881, 14917) ; la ruine romaine près du camée d'Auguste.
+   Les agaves et le figuier de Barbarie, plantes d'Amérique, ont quitté l'Antiquité ; la glace, le bison et la bruyère ont quitté la Préhistoire.
+   Puis, d'époque en époque : au Moyen Âge, la licorne passe près de la broche « amor » et l'arbre penché se tient près du pendentif de Kiev à l'arbre de vie ;
+   à la Renaissance, les orchis, que les anciens herbiers vouaient à Vénus, près de la Vénus de Lotto, et un éléphant près du masque d'ivoire de la reine mère Idia
+   (« The Elephant », gravure de Martin Schongauer, 1470-1491, 336141 : le personnage et le fanion du haut de la tour, coupés par le bord de la feuille, sont retirés) ;
+   le lévrier a quitté la Renaissance ;
+   au Grand Siècle, la vasque de Versailles près de la perle de Neptune, et le Taj Mahal au bout du bassin, derrière les deux portraits de Shah Jahan, qui le fit bâtir
+   (« A View of the Taj Mahal », dessin de Koodrutoollah, plume, encre et aquarelle, 1880, 910558) ; aux Lumières, le ballon de 1784 près du portrait de Lavoisier ;
+   au XIXe siècle, le chardon près du camée de l'Écossais James Tassie, et une rose de Redouté (Rosa turbinata, « Les Roses », 1817-1824, 762055) près de l'ornement
+   de corsage en fleurs de diamants ; un saule penché sur une urne, le motif même des bijoux de deuil, près de la broche de deuil de 1868 (« Weeping willow and urn »,
+   eau-forte coloriée, 1794-1815, 825571 : sorti de son médaillon ovale, le second tronc retiré, le tronc du saule prolongé jusqu'au sol), et le bosquet à la statue
+   un peu plus loin, près du collier archéologique des Castellani. Tout est au Metropolitan Museum of Art, domaine public.
    Règles du 22 décembre : chaque pièce ne passe qu'une fois (aucun doublon, aucun miroir d'une même pièce) ; un bord coupé de feuille
    ne se voit jamais ; les pièces restent sur les côtés, le milieu est libre ; tout appartient à son époque. */
 (function () {
@@ -18,7 +39,7 @@
   /* les pièces qui ont leur ancrage au sol (images s-…, fabriquées par outils/sol.py) : l'ombre de contact et la terre qui tiennent leur pied dans le paysage */
   var ANCRE = ' 359108 ';
   /* où leur pied touche le sol : du bord gauche au bord droit (parts de la largeur de l'image) et à quelle hauteur ; le sol peint y porte leur ombre */
-  var PIED = { bison: [.04, .97, .975], oieA: [.36, .72, .985], oieB: [.16, .75, .985], licorne: [.16, .82, .985], levrier: [.3, .77, .97], vasque: [.24, .78, .985], '387300a': [0, 1, .981], 358706: [0, 1, .952], '387300b': [.01, 1, .971], 359052: [0, 1, .968], 358697: [0, 1, .963], 359108: [.02, .98, .965], 387301: [.67, 1, .971], '358941R': [.43, 1, .984],
+  var PIED = { coquillages: [.14, .96, .922], elephantS: [.38, .86, .886], taj: [0, 1, .994], saule: [.21, 1, .995], dendour: [0, 1, .99], agrigente: [0, .98, .99], bisonS: [.04, .78, .891], oieAS: [.34, .64, .865], oieBS: [.15, .7, .863], levrierS: [.41, .8, .844], bruyere: [.07, .91, .872], orchis: [0, .73, .872], tulipes: [.01, .64, .871], chardon: [.26, .71, .872], laurier: [.1, .6, .871], vase: [.17, .35, .871], licorneP: [0, .87, .876], aiguille: [0, .98, .873], dietrich: [.07, .83, .872], rocher: [0, .89, .876], galets: [0, .98, .849], cailloux: [0, .97, .883], sycomore: [.26, .35, .871], sand: [.28, .61, .872], palme: [.22, .28, .872], vasque: [.24, .78, .985], '387300a': [0, 1, .981], 358706: [0, 1, .952], '387300b': [.01, 1, .971], 359052: [0, 1, .968], 358697: [0, 1, .963], 359108: [.02, .98, .965], 387301: [.67, 1, .971], '358941R': [.43, 1, .984],
     357991: [0, .98, .898], '387352G': [.18, 1, .974], '387352D': [.05, .86, .98], '387312G': [0, .59, .971], '387312D': [.37, 1, .971], '359274a': [.15, 1, .976], 359273: [0, 1, .987], 'grotteG': [0, .464, .987], 'grotteD': [.02, 1, .987], '12306D': [.05, .99, .939], '12306G': [0, .67, .94], 11131: [0, 1, .981], 358987: [.03, 1, .982], '12106G': [.06, .97, .965], '12106D': [.04, 1, .98], 'fluteG': [0, .36, .985], 'fluteD': [.5, 1, .985], '395714T': [.03, .98, .985], '395714R': [.02, .98, .975], 'glaceG': [0, .53, .985], 'glaceD': [.47, 1, .985] };
   /* un portique entier : la maquette telle que Cicéri l'a découpée, voûte comprise, en deux moitiés qui se recouvrent (la droite passe devant). On passe dessous.
      po : a (son bord gauche, compté depuis l'axe du passage), m (la demi-ouverture de ce côté), r (de combien cette moitié peut se rapprocher sur un écran étroit),
@@ -30,32 +51,36 @@
   function air(f, c, zr, t, y, o) { o = o || {}; o.zr = zr; o.y = y; o.e = 0; o.an = o.an == null ? .5 : o.an; o.lp = o.lp || .4; return p(f, c, .3, t, o); }
   /* ce qui borde le chemin et l'eau, à notre échelle : pierres, plantes de rive. zr : l'instant de son portrait, compté depuis le titre de l'époque ; t : sa hauteur alors ; X : son écart à l'axe, en largeurs de scène */
   function rive(f, c, zr, t, X, o) { o = o || {}; o.zr = zr; o.X = X; o.an = 0; o.e = o.e == null ? .02 : o.e; o.pr = 1; o.sa = o.sa || .05; o.hz = .5; o.lp = o.lp || .34; return p(f, c, .3, t, o); }
+  /* la part de l'image que prend l'ombre portée du côté du chemin : la pièce se place par elle-même, pas par son ombre */
+  var OMBRE = { coquillages: .03, palme: .43, sycomore: .39, galets: .02, cailloux: .03, vase: .48, tulipes: .25, dietrich: .17, chardon: .29, rosier: .32, laurier: .35 };
+  /* ce qui vit au bord même du chemin, à notre taille : une bête, une touffe de fleurs derrière ses pierres. zr : l'instant où l'on passe à sa hauteur, compté depuis le titre de l'époque ; t : sa hauteur alors ; X : son écart à l'axe */
+  function bord(f, c, zr, t, X, o) { o = o || {}; o.zr = zr; o.X = X; o.an = o.an != null ? o.an : OMBRE[f] || 0; o.e = o.e == null ? .02 : o.e; o.pr = 1; o.sa = o.sa || .05; o.hz = o.hz || .4; o.lp = o.lp || .6; return p(f, c, X, t, o); }
   function plat(l) { return [].concat.apply([], l); }
   window.__DECORS = {
-    0: [{ n: 'La grotte', pl: [porte('grotteG', -1, -.3, 1.05, { a: -.766, m: .44, r: .2, x: .74, z: -.3 }), porte('grotteD', 1, -.3, 1.05, { a: .173, m: .5, r: .1, x: .8, z: -.3 }), p('bison', 1, .3, .17, { an: 0, r: 1, e: .03, zr: 2.6 }), rive('lichens', 1, 1.5, .1, .64)] }],
-    1: [{ n: 'Palmiers, olivier et temple', pl: [
-      p('387300a', -1, .297, .502, { an: 0, u: 0 }), p(358706, 1, .3, .366, { an: 0, u: .22 }), p('387300b', -1, .26, .52, { an: 0, u: .45 }),
-      p(359052, 1, .3, .561, { an: 0, u: .68 }), p(358697, -1, .289, .421, { an: 0, u: .92 }),
-      p('oieA', 1, .3, .066, { an: 0, e: .03, zr: 4.9 }), p('oieB', 1, .3, .085, { an: 0, e: .03, zr: 3.3 }), rive('papyrus', 1, 9.2, .2, .66), rive('pierresA', 1, 1.2, .085, .6), rive('pierresD', 1, 26.4, .062, .62), air('faucon', 1, 16.9, .17, .26)] }],
-    2: [{ n: 'La licorne, l\u2019arbre et l\u2019arche au lierre', pl: [p('licorne', -1, .3, .35, { an: 0, r: 1, e: .02, zr: 6.4, hz: .42 }), p(387301, 1, .284, .506, { an: 0, r: 1, u: .42 }), p('358941R', -1, .3, .55, { an: 0, r: 1, u: .8, tr: .43, lp: .3 }), rive('pierresB', -1, 10.2, .115, .62)] }],
-    3: [{ n: 'La villa et les pins', pl: [p(357991, 1, .3, .367, { an: 0, u: .05 }), p('387352G', -1, .287, .553, { an: 0, u: .5, tr: .267 }), p('387352D', 1, .3, .562, { an: 0, u: 1, tr: .3 }), p('levrier', -1, .3, .14, { an: 0, r: 1, e: .02, zr: 7.8, hz: .5 }), rive('pierresC', 1, 6.2, .075, .62)] }],
-    4: [{ n: 'Le rideau', pl: [p('387324G', -1, .36, 1.75, { an: .55, h: .3, zr: 1.5, X: 6, g: 30.5, e: 0, bi: 0 }), p('387324D', 1, .36, 1.75, { an: .55, h: .3, zr: 1.5, X: 6, g: 30.5, e: 0, bi: 0 }), p('vasque', 1, .3, .36, { an: 0, e: .012, zr: 7.9 })] }],
-    5: [{ n: 'Le bosquet', pl: [p('387312G', -1, .275, .537, { an: 0, r: 1, u: .1 }), p('387312D', 1, .265, .537, { an: 0, r: 1, u: .85 }), air('ballon', -1, 4.6, .3, .2)] }],
+    0: [{ n: 'La grotte', pl: [porte('grotteG', -1, -.3, 1.05, { a: -.766, m: .44, r: .2, x: .74, z: -.3 }), porte('grotteD', 1, -.3, 1.05, { a: .173, m: .5, r: .1, x: .8, z: -.3 }), rive('lichens', 1, .4, .1, .64), bord('coquillages', -1, 1.7, .18, .5)] }],
+    1: [{ n: 'Palmiers, temple de Nubie, olivier, temple grec et ruine romaine', pl: [
+      p('387300a', -1, .297, .502, { an: 0, u: 0 }), p('dendour', 1, .3, .42, { an: 0, e: .012, zr: 16.2 }), p('387300b', 1, .26, .52, { an: 0, r: 1, zr: 20.7 }),
+      p('agrigente', -1, .3, .38, { an: 0, r: 1, e: .012, zr: 26 }), p(359052, 1, .3, .561, { an: 0, zr: 36 }),
+      bord('oieBS', 1, 5.6, .175, .46, { cap: .9 }), bord('oieAS', 1, 6.9, .15, .5, { cap: .9 }), bord('palme', -1, 10.3, .5, .5), bord('sycomore', -1, 7.8, .44, .48), bord('galets', -1, 27.6, .05, .56), bord('cailloux', -1, 39.3, .075, .54), rive('papyrus', 1, 9.2, .2, .66), rive('pierresA', 1, 1.2, .085, .6), rive('pierresD', 1, 26.4, .062, .62), air('faucon', -1, 4.5, .17, .26)] }],
+    2: [{ n: 'La licorne, l\u2019arbre et l\u2019arche au lierre', pl: [bord('licorneP', 1, 28.95, .5, .46), bord('rocher', 1, 9.3, .15, .54), p(387301, 1, .284, .506, { an: 0, r: 1, zr: 17.6 }), p('358941R', -1, .3, .55, { an: 0, r: 1, u: .8, tr: .43, lp: .3 }), rive('pierresB', -1, 10.2, .115, .62)] }],
+    3: [{ n: 'La villa et les pins', pl: [p(357991, 1, .3, .367, { an: 0, u: .05 }), p('387352G', -1, .287, .553, { an: 0, u: .5, tr: .267 }), p('387352D', 1, .3, .562, { an: 0, u: 1, tr: .3 }), bord('orchis', 1, 1.35, .42, .5, { cap: .9 }), bord('elephantS', 1, 8.84, .58, .5, { cap: .9, an: .08 }), rive('pierresC', 1, 6.2, .075, .62)] }],
+    4: [{ n: 'Le rideau', pl: [p('rideauG', -1, .36, 2.117, { an: .55, h: .248, zr: 1.5, X: 6, g: 47, e: 0, bi: 0 }), p('rideauD', 1, .36, 2.117, { an: .55, h: .248, zr: 1.5, X: 6, g: 47, e: 0, bi: 0, du: -.05 }), bord('vase', -1, 2.9, .5, .46), p('vasque', 1, .3, .36, { an: 0, e: .012, zr: 2.6 }), p('taj', 1, .3, .34, { an: 0, e: .012, zr: 9, X: 1.6, hz: .38 }), bord('tulipes', -1, 10.3, .34, .46)] }],
+    5: [{ n: 'Le bosquet', pl: [p('387312G', -1, .275, .537, { an: 0, r: 1, u: .1 }), bord('dietrich', -1, 5.5, .36, .48), p('387312D', 1, .265, .537, { an: 0, r: 1, u: .85 }), air('ballon', -1, 9.3, .3, .2)] }],
     /* le XIXe siècle : une promenade sous les platanes, le long d'une balustrade à vases, puis un bosquet qui abrite une statue de jardin.
        L'allée se voit tout entière : quatre arbres, leur balustrade, leurs ombres au sol (contour repris à la main sur la photographie du musée le 25 décembre).
        Le bosquet est une petite maquette entière (découpe de Cicéri à gauche, contour repris à la main à droite) : il se voit tout entier */
-    6: [{ n: 'L\u2019allée de platanes et le bosquet à la statue', pl: [p('359274a', -1, .239, .66, { an: 0, e: .07, u: .125 }), p(359273, 1, .3, .606, { an: 0, e: .016, u: .62 }), air('hiro', -1, 15.6, .12, .3), air('hirondelle', -1, 17.2, .1, .24)] }],
+    6: [{ n: 'L\u2019allée de platanes et le bosquet à la statue', pl: [p('359274a', -1, .239, .66, { an: 0, e: .07, u: .125 }), p('saule', -1, .3, .4, { an: 0, e: .012, zr: 14.4 }), bord('chardon', -1, 2.4, .44, .5), bord('rosier', -1, 20.4, .5, .5), p(359273, 1, .3, .606, { an: 0, e: .016, u: .807 }), air('hiro', -1, 15.6, .12, .3), air('hirondelle', -1, 17.2, .1, .24)] }],
     /* l'Art déco : les rivages de Floride et des Bahamas : le palmier dans le vent (Winslow Homer, aquarelle, 1898, Met 11131), puis l'urne de la terrasse de la villa Vizcaya (John Singer Sargent, aquarelle, 1917, Met 12306) ; une aigrette passe au-dessus de l'eau (Félix Bracquemond, décor d'assiette, Met 384918) */
     7: [{ n: 'La terrasse sur la mer', pl: [p(11131, -1, .261, .628, { an: 0, e: .015, zr: 3.4 }), p('12306D', 1, .3, .624, { an: 0, e: .06, zr: 7.4 }), air('aigrette', 1, .8, .15, .3)] }],
     /* les Trente Glorieuses : Grenade, pour l'Alhambra de 1968, et une porte mauresque (Cicéri, Met 358987, teintée d'ocre rose) */
-    8: [{ n: 'La porte de Grenade', pl: [p(358987, 1, .3, .62, { an: 0, e: .03, zr: 2.6 })] }],
+    8: [{ n: 'La porte de Grenade', pl: [p(358987, 1, .3, .62, { an: 0, e: .03, zr: 2.6 }), bord('laurier', -1, 2.9, .46, .5)] }],
     /* le temps présent : la voûte étoilée, et rien d'autre */
     9: [{ n: 'La vo\u00fbte \u00e9toil\u00e9e', pl: [] }]
   };
   /* L'eau de chaque époque, dans le sol (voir decors.js) : le chemin la longe, d'un âge à l'autre */
   window.__EAUX = [
-    { k: 0, kk: 1, c: 1, de: .4, a: 50.03, b: .62, m: .1, h: .03, ph: 9.927, col: [140, 160, 168], col2: [112, 142, 146] },      // de la Préhistoire à l'Antiquité, une seule eau : la fonte des glaces, où le bison vient boire, devient le Nil
-    { k: 2, c: -1, de: 1.2, a: 22.4, b: .64, m: .1, h: .03, col: [112, 134, 124] },     // le Moyen Âge : l’étang de la licorne ; l’arche au lierre se dresse sur l’autre rive
+    { k: 0, kk: 1, c: 1, de: .4, a: 50.03, b: .62, m: .1, h: .03, ph: 9.927, col: [140, 160, 168], col2: [112, 142, 146] },      // de la Préhistoire à l'Antiquité, une seule eau : la mer de Bizmoune devient le Nil
+    { k: 2, c: -1, de: 1.2, a: 22.4, b: .64, m: .1, h: .03, col: [112, 134, 124] },     // le Moyen Âge : un étang ; l’arche au lierre se dresse sur l’autre rive, la licorne passe en face
     { k: 3, c: 1, de: .2, a: 11.4, b: .64, m: .09, h: .028, col: [118, 146, 152] },     // la Renaissance : la rivière au pied de la villa
     { k: 4, c: 1, de: 3.6, a: 11.2, b: .82, x: 2.35, t: 1, h: .03, col: [122, 142, 136] },   // le Grand Siècle : un bassin de Versailles
     { k: 5, c: 1, de: .2, a: 10, b: .62, m: .1, h: .028, col: [116, 140, 130] },        // les Lumières : le lac du parc
@@ -66,17 +91,17 @@
   ];
   /* Les toiles de fond : f (fichier), a (largeur / hauteur), vh (ligne d'horizon, part de la hauteur de la toile), w (largeur à l'écran, en largeurs de scène),
      cx (décalage, idem), fl, ft (fondus des côtés et du haut, parts de la toile, pour une toile plus étroite que la scène), fb (bande de sol lointain sous l'horizon, part de la hauteur de scène),
-     v (voile d'air), vb (voile de plus vers le bas), ciel (haut du ciel), brume (l'air de l'horizon), sol (au loin, devant nous) */
+     n (le ciel peint derrière elle, voir decors.js), v (voile d'air), vb (voile de plus vers le bas), ciel (haut du ciel), brume (l'air de l'horizon), sol (au loin, devant nous) */
   window.__FONDS = [
-    { f: 'f-387372', a: 1.8619, vh: .8327, w: .8, cx: 0, fl: .17, ft: .38, fb: .07, v: .1, vb: .55, ciel: [224, 222, 212], brume: [237, 236, 226], sol: [[224, 221, 206], [190, 177, 150]] },   // la Préhistoire : les glaces (Cicéri, 387372)
-    { f: 'f-357876', a: 1.5915, vh: .7322, w: 1.1, cx: 0, fl: 0, ft: 0, fb: .1, v: .12, vb: .5, ciel: [214, 218, 216], brume: [237, 235, 224], sol: [[220, 211, 182], [205, 181, 138]] },   // l'Antiquité : la plaine aux palmiers et les monts (Cicéri, 357876)
-    { f: 'f-341084', a: 4.4598, vh: .9604, w: 1.04, cx: 0, fl: 0, ft: 0, fb: .03, v: .2, vb: .45, ciel: [208, 213, 211], brume: [234, 233, 223], sol: [[208, 208, 178], [164, 160, 120]] },   // le Moyen Âge : le château sur sa colline (Cotman, 341084), sans son ciel d'orage ; ses collines prolongées sur toute la largeur
-    { f: 'f-387327', a: 1.9769, vh: .75, w: 1.1, cx: 0, fl: 0, ft: 0, fb: .05, v: .1, vb: .5, ciel: [234, 228, 218], brume: [242, 238, 227], sol: [[228, 216, 192], [208, 187, 150]] },      // la Renaissance : la côte italienne (Cicéri, 387327)
+    { f: 'f-359046', n: { f: 'n-436830', a: 2.171, h: .95, q: .85, b: .5 }, a: 4.5272, vh: .5674, w: 1.5, cx: .13, fl: 0, ft: 0, fb: .085, v: .05, vb: .45, ciel: [224, 222, 212], brume: [238, 234, 222], sol: [[224, 216, 192], [200, 182, 146]], p: { cx: .32 } },   // la Préhistoire : la mer et sa falaise (Cicéri, 359046) : le rivage où furent ramassés les coquillages de Bizmoune
+    { f: 'f-357876n', n: { f: 'n-435962', a: 3.319, h: 1, q: 1, b: .45 }, a: 1.5915, vh: .7322, w: 1.1, cx: 0, fl: 0, ft: 0, fb: .1, v: .12, vb: .5, ciel: [214, 218, 216], brume: [237, 235, 224], sol: [[220, 211, 182], [205, 181, 138]] },   // l'Antiquité : la plaine aux palmiers et les monts (Cicéri, 357876)
+    { f: 'f-341084', n: { f: 'n-816789', a: 2.011, h: .95, q: .85, b: .4 }, a: 4.4598, vh: .9604, w: 1.04, cx: 0, fl: 0, ft: 0, fb: .03, v: .2, vb: .45, ciel: [208, 213, 211], brume: [216, 220, 200], sol: [[208, 208, 178], [164, 160, 120]] },   // le Moyen Âge : le château sur sa colline (Cotman, 341084), sans son ciel d'orage ; ses collines prolongées sur toute la largeur
+    { f: 'f-387327n', n: { f: 'n-438642', a: 1.267, h: .8, q: .75, b: .5 }, a: 1.9769, vh: .7677, w: 1.1, cx: 0, fl: 0, ft: 0, fb: .05, v: .1, vb: .5, ciel: [234, 228, 218], brume: [242, 238, 227], sol: [[228, 216, 192], [208, 187, 150]] },      // la Renaissance : la côte italienne (Cicéri, 387327)
     { f: 'f-337694', a: 2.2409, vh: .9627, w: 1.1, cx: 0, fl: 0, ft: 0, fb: .02, v: .22, vb: .4, ciel: [206, 214, 208], brume: [234, 230, 218], sol: [[228, 220, 202], [206, 193, 166]] },        // le Grand Siècle : Versailles vu des jardins (Lespinasse, 337694)
-    { f: 'f-387326', a: 2.0117, vh: .7405, w: 1.1, cx: 0, fl: 0, ft: 0, fb: .07, v: .06, vb: .5, ciel: [226, 221, 208], brume: [234, 233, 221], sol: [[216, 215, 188], [174, 174, 132]] },   // les Lumières : le lac du parc (Cicéri, 387326)
+    { f: 'f-387326n', n: { f: 'n-436595', a: 2.717, h: 1, q: 1, b: .5 }, a: 2.0117, vh: .7405, w: 1.1, cx: 0, fl: 0, ft: 0, fb: .07, v: .06, vb: .5, ciel: [226, 221, 208], brume: [234, 233, 221], sol: [[216, 215, 188], [174, 174, 132]] },   // les Lumières : le lac du parc (Cicéri, 387326)
     { f: 'f-437314', a: 2.5267, vh: .9085, w: 1.2, cx: -.09, fl: 0, ft: .3, fb: .04, v: .18, vb: .45, ciel: [214, 216, 211], brume: [232, 229, 220], sol: [[222, 214, 198], [200, 187, 162]] },    // le XIXe siècle : le ciel et les toits de Paris au-dessus des Tuileries (Pissarro, 437314)
     { f: 'f-12239', a: 1.7279, vh: .7223, w: 1.14, cx: 0, fl: 0, ft: 0, fb: .06, v: .05, vb: .4, ciel: [186, 192, 200], brume: [238, 230, 212], sol: [[232, 222, 200], [212, 196, 164]] },      // l'Art déco : le soir sur la mer (John Singer Sargent, aquarelle, 1905-1906, Met 12239)
-    { f: 'f-alhambra', a: 2.879, vh: .7486, vm: .6, hc: .08, w: .519, cx: -.32, fl: 0, ft: 0, fb: .03, v: .2, vb: .36, lu: .42, ciel: [190, 204, 214], brume: [240, 231, 212], sol: [[232, 220, 194], [212, 192, 156]], p: { w: .66, cx: -.195 } },      // les Trente Glorieuses : la colline de l'Alhambra et la ville à ses pieds (Samuel Colman, huile, 1865, Met 10508), découpées sur le ciel
+    { f: 'f-alhambra', n: { f: 'n-12295', a: 1.517, h: 1, q: .62, b: .55 }, a: 2.879, vh: .7486, vm: .6, hc: .08, w: .519, cx: -.32, fl: 0, ft: 0, fb: .03, v: .2, vb: .36, lu: .42, ciel: [190, 204, 214], brume: [240, 231, 212], sol: [[232, 220, 194], [212, 192, 156]], p: { w: .66, cx: -.195 } },      // les Trente Glorieuses : la colline de l'Alhambra et la ville à ses pieds (Samuel Colman, huile, 1865, Met 10508), découpées sur le ciel
     { f: PETIT ? 'f-voute-m' : 'f-voute', a: 2.6, vh: .985, vm: .56, hc: 0, w: 1.05, cx: 0, fl: 0, ft: 0, fb: .03, v: 0, vb: 0, lu: .92, nuit: 1, ciel: [24, 37, 64], brume: [226, 206, 186], sol: [[214, 198, 176], [178, 164, 146]],
       p: { f: 'f-voute-p', a: 1.664, w: .672, lu: .7, brume: [128, 134, 158], sol: [[126, 128, 146], [160, 150, 142]] } }       // le temps présent : la voûte étoilée de la Reine de la Nuit (Karl Friedrich Schinkel, décor de La Flûte enchantée, Met 359883) : ses étoiles, sur leur dôme retracé, sans les nuées ; le jour se lève à l'horizon
   ];
