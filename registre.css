@@ -23,16 +23,9 @@ nav.glass-nav .nav-strip .lgs .lg-p button{padding:9px 0!important;opacity:0;tra
 .key-tiles.k2{grid-template-columns:repeat(2,1fr)}.key-tiles.k2 .key-tile{aspect-ratio:auto;height:58px}
 #night-panel .pt{font-style:normal;font-size:.6em;vertical-align:.22em;margin:0 .85em;opacity:.7}
 .light-card p.ab2-kw.fixe{cursor:inherit}
-.ag-av{list-style:none;margin:22px 0 0;padding:0;border-top:1px solid rgba(44,38,34,.2)}.ag-av li{display:grid;grid-template-columns:132px 1fr;gap:0 18px;padding:13px 0;border-bottom:1px solid rgba(44,38,34,.13);align-items:baseline}.ag-av li:last-child{border-bottom:0}
-.light-card .ag-av b{font:italic 400 19px/1.3 'EB Garamond',serif;color:#2c2622}.light-card .ag-av span{font:300 14.5px/1.7 'Outfit',sans-serif}
-.ag-x{padding:34px 56px 38px!important;margin-bottom:14px;color:#ece7dd}.ag-x .kw-top{margin-bottom:22px}.ag-x .kw-body{display:block}.ag-x ul{list-style:none;padding:0;margin:0}.ag-x .kw-fn,.ag-x .kw-cap sup{display:none}
-.ag-x .kw-nd span{font-size:22px!important}.ag-x .kw-adv{padding-top:6px;margin-top:20px}
-.ag-lo h4{font:400 10px/1.6 'Outfit',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#6e665e;text-align:center;margin:26px 0 16px}.ag-lo>div{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:24px 34px}.ag-lo img{max-width:130px;object-fit:contain;filter:grayscale(1) brightness(0);opacity:.72}
-@media (max-width:760px){.ag-av li{grid-template-columns:1fr}.ag-x{padding:28px 22px 30px!important}.ag-x .kw-nd span{font-size:16px!important}.nav-left{gap:26px!important}#night-panel .pt{margin:0 .5em}}
+@media (max-width:760px){.nav-left{gap:26px!important}#night-panel .pt{margin:0 .5em}}
 nav.glass-nav .nav-strip .lgs .lg-t{display:flex;align-items:center;gap:8px;margin-right:0}.lg-t svg{flex:none;opacity:.85}
 html body .nav-strip .lgs,html body .nav-strip .lgs *{cursor:pointer!important}body:has(.nav-strip .lgs:hover) #cur{opacity:0!important}
-.ag-x .kw-adv{display:none}.ag-x .kw-why p:last-child{margin-bottom:0}
-@media (min-width:900px){.ag-x .kw-nd.endn small{transform:translateY(12px)}}
 /* ===== l'agence : quatre niveaux, du bleu nuit au clair ===== */
 .nv{--or1:#8a6b38;--or2:#f3e3bd;--l:236,231,221;color:#ece7dd;margin-bottom:14px}
 .t0{--fd:rgba(7,12,26,.82)}.t1{--fd:rgba(27,37,66,.8)}.t2{--fd:rgba(203,202,210,.8)}.t3{--fd:rgba(250,248,245,.88)}
@@ -51,9 +44,8 @@ html body .nav-strip .lgs,html body .nav-strip .lgs *{cursor:pointer!important}b
 nav.glass-nav .nav-strip .lgs .lg-p button{padding:9px 14px 9px 0!important;transform:translateY(-12px)}
 .nav-strip .lgs::before{height:14px;transition:height .6s cubic-bezier(.3,.7,.2,1),background-color .5s}.nav-strip .lgs.o::before{height:112px;background:rgba(238,232,216,.4)}
 .nav-right{transition:opacity .45s ease!important}@media (min-width:721px){body:has(.lgs.o) .nav-right{opacity:0!important;pointer-events:none}}
-.ag-st{display:inline-block;font:300 13px/1.7 'Outfit',sans-serif;letter-spacing:.24em;margin-right:-.24em;text-transform:uppercase;white-space:nowrap}.ag-st i{font-style:normal;font-size:.55em;vertical-align:.25em;margin:0 1.3em 0 .9em;opacity:.7}
 .ag-ph{font:400 29px/1.32 'EB Garamond',serif;color:#f0e8d8;text-align:center;margin:0 auto 20px;max-width:490px;text-wrap:balance}#profile-intro{text-wrap:balance}
-@media (max-width:760px){.ag-st{font-size:clamp(9.5px,2.75vw,12px);letter-spacing:.18em;margin-right:-.18em}.ag-ph{font-size:24px}}
+@media (max-width:760px){.ag-ph{font-size:24px}}
 /* deuxième barre plus grande : nom, sous-titre, menu */
 html body nav.glass-nav .nav-logo{font-size:52px!important}html body nav.glass-nav .nav-sub{font-size:10px;letter-spacing:1.9px;margin-top:6px}
 html body nav.glass-nav .nav-left>button,html body nav.glass-nav .nav-right button{font-size:13px!important}

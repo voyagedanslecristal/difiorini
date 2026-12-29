@@ -9,7 +9,7 @@
   <meta name="description" content="Research, strategy and creation for jewellery and watchmaking Maisons. Laura-Rachel Dubos di Fiorini, Creative & Strategic Director, Art & Jewellery Historian. Selected works for De Beers, Cartier, and Chopard." />
   <!-- polices et bibliothèques servies par le site lui-même : la page ne dépend plus de serveurs tiers pour s'afficher -->
   <link rel="preload" href="/lib/fonts/eb-garamond-r-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link id="app-pre" rel="preload" as="script" href="/app/13997d50.js">
+  <link id="app-pre" rel="preload" as="script" href="/app/5561df5e.js">
   <style>
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -619,7 +619,7 @@
     }
   </style>
 
-<link rel="stylesheet" href="/registre.css?v=89">
+<link rel="stylesheet" href="/registre.css?v=90">
 <link rel="stylesheet" href="/projets.css?v=1">
 <style id="strip-css">
 /* ===== Bandeau supérieur : manchette en Garamond italique (langues à gauche, LinkedIn et courriel à droite) ===== */
@@ -2734,26 +2734,10 @@ function ScrollCue({ show }) {
 
 /* ===== le style d'origine : calques semi-transparents sur la photo, une colonne, des boutons, une feuille à onglets ===== */
 const RG = {
-  en: {
-    atout: "Benefits", ag: "The Agency", does: "In practice", write: "Write to me", offers: "Services", sole: "One hand", fil: "From the archive to the final image, a single thread.", gains: "What a Maison gains",
-    phrase: "Seek the meaning, trace the strategy, create the image.", doText: "Di Fiorini brings three disciplines together in the service of jewellery and watchmaking Maisons, so that nothing is lost between the idea born in the archives and the final image.",
-    offer: [["Research", "Original studies in the history of art, jewellery, myths and symbols, drawn from primary sources."], ["Strategy", "Positioning, brand narrative, identity and communications, for the Maison or for a collection."], ["Creation", "Creative direction, films, texts, art books and installations, through to delivery."]],
-  },
-  fr: {
-    atout: "Avantages", ag: "L’Agence", does: "Concrètement", write: "M’écrire", offers: "Services", sole: "Une seule main", fil: "De l’archive à l’image finale, un seul fil.", gains: "Ce qu’une Maison y gagne",
-    phrase: "Chercher le sens, tracer la stratégie, créer l’image.", doText: "Di Fiorini réunit trois métiers au service des Maisons de joaillerie et d’horlogerie, pour que rien ne se perde entre l’idée née dans les archives et l’image finale.",
-    offer: [["Recherche", "Études originales en histoire de l’art, du bijou, des mythes et des symboles, menées aux sources premières."], ["Stratégie", "Positionnement, récit de marque, identité et communication, pour la Maison ou pour une collection."], ["Création", "Direction créative, films, textes, livres d’art et installations, jusqu’à la livraison."]],
-  },
-  it: {
-    atout: "Vantaggi", ag: "L’Agenzia", does: "In concreto", write: "Scrivimi", offers: "Servizi", sole: "Una sola mano", fil: "Dall’archivio all’immagine finale, un solo filo.", gains: "Che cosa ci guadagna una Maison",
-    phrase: "Cercare il senso, tracciare la strategia, creare l’immagine.", doText: "Di Fiorini riunisce tre mestieri al servizio delle Maison di gioielleria e orologeria, perché nulla vada perduto tra l’idea nata negli archivi e l’immagine finale.",
-    offer: [["Ricerca", "Studi originali di storia dell’arte, del gioiello, dei miti e dei simboli, condotti sulle fonti primarie."], ["Strategia", "Posizionamento, racconto di marca, identità e comunicazione, per la Maison o per una collezione."], ["Creazione", "Direzione creativa, film, testi, libri d’arte e installazioni, fino alla consegna."]],
-  },
-  zh: {
-    atout: "优势", ag: "事务所", does: "具体而言", write: "写信给我", offers: "服务", sole: "出自一人之手", fil: "从档案到最终影像，一脉相承。", gains: "品牌从中获得什么",
-    phrase: "探寻意义，勾勒战略，创造影像。", doText: "Di Fiorini 汇聚三种专业，服务于珠宝与钟表世家，让诞生于档案中的构想完整抵达最终的影像。",
-    offer: [["研究", "基于一手资料，对艺术史、珠宝、神话与象征展开原创研究。"], ["策略", "为品牌或单个系列制定定位、品牌叙事、形象与传播。"], ["创作", "创意指导、影片、文本、艺术书籍与装置，直至交付。"]],
-  },
+  en: { atout: "Benefits", ag: "The Agency", offers: "Services" },
+  fr: { atout: "Avantages", ag: "L’Agence", offers: "Services" },
+  it: { atout: "Vantaggi", ag: "L’Agenzia", offers: "Servizi" },
+  zh: { atout: "优势", ag: "事务所", offers: "服务" },
 };
 function useRG() { const lang = React.useContext(LangContext); const tr = useT(); return { L: RG[lang] || RG.en, lang, t: s => String(tr(s)).replace(/'/g, '’').replace(/ ([:;?!])/g, '\u00a0$1') }; }
 const RG_FACTS = "French-Italian, based in Paris ﹒ Fifteen years of experience in luxury creative strategy for high jewellery, gemmology and watchmaking ﹒ Senior expertise in living heritage, history, myths and tales around the art of adornment ﹒ Fluent in French, Italian, English and German — with rudiments of Ancient Greek and Latin.";
@@ -2842,7 +2826,7 @@ function Etapes() {
     </div>
   );
 }
-/* ===== l'agence : l'encart qui dit l'offre, puis Services, Avantages, Clients. Essais : ?en=1|2|3 (encart), ?su=1|2|3 (suite) ===== */
+/* ===== l'agence : le panneau de nuit dit l'offre (le nom est dans la barre) et porte le sommaire ; puis Expertise, et trois planches claires : Services, Avantages, Clients ===== */
 const AG_TX = {
   en: {
     h1: "Strategic consulting and creative\u00a0direction for major luxury, jewellery and watchmaking\u00a0Maisons.",
