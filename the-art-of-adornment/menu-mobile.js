@@ -12,6 +12,10 @@
   /* le sous-titre des deux ouvrages de référence, celui de leur page */
   var RF = { fr: ['Les mots de la parure', 'De la plus dure à la plus tendre'], en: ['The words of adornment', 'From the hardest to the softest'], it: ['Le parole dell’ornamento', 'Dalla più dura alla più tenera'], zh: ['装饰的词汇', '由最硬到最软'] };
   var LG = [['en', 'EN', 'English'], ['fr', 'FR', 'Français'], ['it', 'IT', 'Italiano'], ['zh', '中文', '中文']];
+  /* le tableau de la revue, comme sur ordinateur : ses mots et ses encarts sont ceux de sommaire.js. ?ms=1, 2, 3 : les trois dessins d'essai */
+  var MS = (location.search.match(/[?&]ms=([123])/) || [0, '1'])[1], SON = { fr: 'Son encart', en: 'Its feature', it: 'Il suo inserto', zh: '本栏专页' };
+  function som() { return window.TAOA_SOMMAIRE || {}; }
+  function br(s) { return String(s || '').replace(/<br>/g, ''); }
   var ES = {}, f = null, ouvert = false, rub = '';
   function q1(q) { return f.querySelector(q); }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
@@ -32,21 +36,35 @@
     }).catch(function () { delete ES[l]; });
   }
 
+  var TR = '<svg width="17" height="11" viewBox="0 0 17 11" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 .6h17M0 5.5h17M0 10.4h17"/></svg>';
+  function clos(l) { var t = som().T; return '<button type="button" class="mtl-x" aria-label="' + UI[l][1] + '"><span>' + esc(t ? t[l].fe : '') + '</span><i></i><i></i></button>'; }
+  /* l'encart de la rubrique : le bloc de la une qui la suit */
+  function encart(k, l) { var x = som().EN && som().EN[k]; if (!x) return ''; var n = x[1][l] || x[1].en; return '<a class="mtl-en" href="#" data-g="' + x[0] + '"><small>' + SON[l] + '</small><b>' + esc(n[0]) + '</b><span>' + esc(n[1]) + '</span></a>'; }
+
   function composer() {
-    var avant = rub, l = lg(), u = UI[l], logo = nav.querySelector('.hd-t svg.tt-p') || nav.querySelector('.hd-t svg.tt-c'), loupe = nav.querySelector('.hd-s2 svg');
+    var avant = rub, l = lg(), u = UI[l], S = som(), t = S.T && S.T[l], loupe = nav.querySelector('.hd-s2 svg'), h0 = f.scrollTop;
     var petits = [].slice.call(src.querySelectorAll('a')).filter(function (a) { return !a.dataset.sec; });
-    /* les deux ouvrages de référence ont la taille des rubriques ; la une et les pages de la revue sont au pied */
     function ref(a) { return a.classList.contains('tb-xm'); }
     function dit(n, p) { return '<b>' + esc(n.trim()) + '</b>' + (p ? '<small>' + esc(p) + '</small>' : ''); }
     function li(a, c, p) { return '<a' + (c ? ' class="' + c + '"' : '') + ' href="' + esc(a.getAttribute('href')) + '" data-i="' + petits.indexOf(a) + '">' + (c ? dit(a.textContent, p) : esc(a.textContent.trim())) + '</a>'; }
-    rub = ''; f.classList.remove('mtl-s1'); f.lang = l === 'zh' ? 'zh-Hans' : l; f.setAttribute('aria-label', u[0]);
-    f.innerHTML = '<div class="mtl-h"><button type="button" class="mtl-x" aria-label="' + u[1] + '"><i></i><i></i></button><a class="mtl-l" href="./" aria-label="The Art of Adornment">' + (logo ? logo.outerHTML : 'The Art of Adornment') + '</a><button type="button" class="mtl-f" aria-label="' + u[2] + '">' + (loupe ? loupe.outerHTML : '') + '</button></div>' +
-      '<nav class="mtl-r">' + OR.map(function (k) {
-        var a = lien('a[data-sec="' + k + '"]'); return a ? '<a class="mtl-n" data-k="' + k + '" aria-expanded="false" href="' + esc(a.getAttribute('href')) + '">' + dit(a.textContent, B.ph && B.ph(k, l)) + '</a>' : '';
-      }).join('') + '</nav><div class="mtl-v"><nav class="mtl-w">' + petits.filter(ref).map(function (a, i) { return li(a, 'mtl-n' + (i ? '' : ' mtl-n1'), RF[l][i]); }).join('') + '</nav>' +
-      '<div class="mtl-b"><div class="mtl-p">' + petits.filter(function (a) { return !ref(a); }).map(function (a) { return li(a); }).join('') + '</div>' +
+    function bl(g, n, p) { return '<a class="mtl-n" href="#" data-g="' + g + '">' + dit(n, p) + '</a>'; }
+    function lb(x) { return '<p class="mtl-lb">' + esc(br(x)) + '</p>'; }
+    var opn = document.querySelector('.pv-ct > .nv .mot'), sen = document.querySelector('.pv-ct > .nv .n-sel .n-sn > p');
+    var une = t ? '<nav class="mtl-u">' + lb(t.une) + '<div>' + bl('haut', t.cv[0], t.cv[1]) + bl('op', opn ? opn.getAttribute('aria-label') : { it: 'Opinione', zh: '观点' }[l] || 'Opinion', t.op) + bl('se', sen ? sen.textContent.trim() : { fr: 'Sélection', it: 'Selezione', zh: '精选' }[l] || 'Selection', t.se) + '</div></nav>' : '';
+    var part = (S.PART || []).filter(function (x) { return x[0]; }).map(function (x) { var n = x[2][l] || x[2].en; return bl(x[0], n[0], n[1]); }).join('');
+    rub = ''; f.classList.remove('mtl-s1'); f.lang = l === 'zh' ? 'zh-Hans' : l; f.setAttribute('aria-label', t ? t.so : u[0]);
+    f.innerHTML = '<div class="mtl-h"><span class="mtl-so">' + TR + '<span>' + esc(t ? t.so : u[0]) + '</span></span>' + clos(l) + '</div>' +
+      '<button type="button" class="mtl-f">' + (loupe ? loupe.outerHTML : '') + '<span>' + esc(t ? t.ch : u[2]) + '</span></button>' + une +
+      '<nav class="mtl-r">' + lb(t ? t.rub : '') + '<div>' + OR.map(function (k) {
+        var a = lien('a[data-sec="' + k + '"]'); if (!a) return '';
+        var n = '<a class="mtl-n" data-k="' + k + '"' + (MS === '3' ? '' : ' aria-expanded="false"') + ' href="' + esc(a.getAttribute('href')) + '">' + dit(a.textContent, B.ph && B.ph(k, l)) + '</a>';
+        return MS === '3' ? '<div class="mtl-gp">' + n + ((ES[l] && ES[l].r[k]) || []).map(function (e) { return '<a class="mtl-e" href="#" data-e="' + esc(e[0]) + '">' + esc(e[1]) + '</a>'; }).join('') + encart(k, l) + '</div>' : n;
+      }).join('') + '</div></nav><div class="mtl-v"><nav class="mtl-w">' + lb(t ? t.part : '') + '<div>' + petits.filter(ref).map(function (a, i) { return li(a, 'mtl-n', RF[l][i]); }).join('') + part + '</div></nav>' +
+      '<div class="mtl-b"><div class="mtl-p">' + petits.filter(function (a) { return !ref(a) && !(t && a.hasAttribute('data-front')); }).map(function (a) { return li(a); }).join('') + '</div>' +
       '<div class="mtl-g" role="group" aria-label="' + u[3] + '">' + LG.map(function (x) { return '<button type="button" data-l="' + x[0] + '" aria-label="' + x[2] + '" aria-pressed="' + (x[0] === l) + '"' + (x[0] === l ? ' class="on"' : '') + '>' + x[1] + '</button>'; }).join('') + '</div></div></div>' +
       '<div class="mtl-o"></div><section class="mtl-s" tabindex="-1" inert></section>';
+    if (MS === '3' && !(ES[l] && ES[l].ok)) essais(l, function () { if (ouvert && !rub && lg() === l) { f.classList.add('mtl-fixe'); composer(); } });
+    f.scrollTop = h0;
     [].forEach.call(f.querySelectorAll('.mtl-n'), function (n, i) { n.style.setProperty('--i', i); });
     f._p = petits; f._s = signe(); essais(l); glisse(); if (avant) feuille(avant); /* la feuille ouverte le reste */
   }
@@ -55,13 +73,13 @@
   function remplir(k) {
     var l = lg(), u = UI[l], a = lien('a[data-sec="' + k + '"]'), L = (ES[l] && ES[l].r[k]) || [], s = q1('.mtl-s');
     s.setAttribute('aria-label', a.textContent.trim());
-    s.innerHTML = '<button type="button" class="mtl-rt"><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M18 6H1M6 1 1 6l5 5"/></svg>' + u[0] + '</button><h2>' + esc(a.textContent.trim()) + '</h2><p class="mtl-ph">' + esc(B.ph ? B.ph(k, l) : '') + '</p>' +
-      L.map(function (e) { return '<a class="mtl-t" href="#" data-e="' + esc(e[0]) + '"><b>' + esc(e[1]) + '</b><span>' + esc(e[2]) + '</span></a>'; }).join('') + '<a class="mtl-tt" href="' + esc(a.getAttribute('href')) + '" data-r="' + k + '">' + u[4] + '</a><i class="mtl-gn" aria-hidden="true" data-n="' + esc(a.textContent.trim()) + '"></i>';
+    s.innerHTML = '<button type="button" class="mtl-rt"><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M18 6H1M6 1 1 6l5 5"/></svg>' + esc(som().T ? som().T[l].so : u[0]) + '</button>' + clos(l) + '<h2>' + esc(a.textContent.trim()) + '</h2><p class="mtl-ph">' + esc(B.ph ? B.ph(k, l) : '') + '</p>' +
+      L.map(function (e) { return '<a class="mtl-t" href="#" data-e="' + esc(e[0]) + '"><b>' + esc(e[1]) + '</b><span>' + esc(e[2]) + '</span></a>'; }).join('') + encart(k, l) + '<a class="mtl-tt" href="' + esc(a.getAttribute('href')) + '" data-r="' + k + '">' + u[4] + '</a><i class="mtl-gn" aria-hidden="true" data-n="' + esc(a.textContent.trim()) + '"></i>';
     [].forEach.call(s.children, function (n, i) { n.style.setProperty('--j', i); });
   }
-  function arriere(non) { ['.mtl-r', '.mtl-v', '.mtl-l', '.mtl-f'].forEach(function (q) { q1(q).toggleAttribute('inert', non); }); q1('.mtl-s').toggleAttribute('inert', !non); }
+  function arriere(non) { ['.mtl-h', '.mtl-f', '.mtl-u', '.mtl-r', '.mtl-v'].forEach(function (q) { var n = q1(q); if (n) n.toggleAttribute('inert', non); }); q1('.mtl-s').toggleAttribute('inert', !non); }
   function feuille(k) {
-    var l = lg(); rub = k; remplir(k); q1('.mtl-s').scrollTop = 0; arriere(true); f.scrollTop = 0; f.classList.add('mtl-s1'); q1('.mtl-n[data-k="' + k + '"]').setAttribute('aria-expanded', 'true');
+    var l = lg(); rub = k; remplir(k); q1('.mtl-s').scrollTop = 0; arriere(true); f.classList.add('mtl-s1'); q1('.mtl-n[data-k="' + k + '"]').setAttribute('aria-expanded', 'true');
     q1('.mtl-s').focus({ preventScroll: true });
     if (!ES[l] || !ES[l].ok) essais(l, function () { if (ouvert && rub === k && lg() === l) remplir(k); });
   }
@@ -81,17 +99,18 @@
   function essai(e) { if (B.rub) B.rub(); var h = document.getElementById('host'), p = h && (h.querySelector('.pv') || h); if (!p) return; var a = document.createElement('a'); a.dataset.slug = e; a.href = '#'; a.style.display = 'none'; p.appendChild(a); a.click(); a.remove(); scrollTo(0, 0); }
 
   function faire() {
-    f = document.createElement('div'); f.className = 'mtl'; f.setAttribute('role', 'dialog'); f.setAttribute('aria-modal', 'true'); f.tabIndex = -1; document.body.appendChild(f);
+    f = document.createElement('div'); f.className = 'mtl'; f.dataset.ms = MS; f.setAttribute('role', 'dialog'); f.setAttribute('aria-modal', 'true'); f.tabIndex = -1; document.body.appendChild(f);
     /* pris avant tout le monde, sur window : le mot du jour (motdef.js) réagit à l'endroit touché, même recouvert par le menu */
     addEventListener('click', function (e) {
       if (!ouvert || !f.contains(e.target)) return; e.stopImmediatePropagation();
       if (e.metaKey || e.ctrlKey || e.shiftKey) return; if (e.target.classList.contains('mtl-o')) return retour(); var t = e.target.closest('a,button'); if (!t || !f.contains(t)) return;
       if (t.dataset.l) { var b = nav.querySelector('.tb-l button[data-l="' + t.dataset.l + '"]'); if (b) b.click(); return setTimeout(function () { f.classList.add('mtl-fixe'); composer(); var o = q1('.mtl-g .on'); if (o) o.focus({ preventScroll: true }); }, 140); }
       e.preventDefault(); var c = t.classList;
-      if (c.contains('mtl-x')) return fermer(true); if (c.contains('mtl-rt')) return retour(); if (t.dataset.k) { f.classList.remove('mtl-fixe'); f.classList.add('mtl-vu'); return feuille(t.dataset.k); }
+      if (c.contains('mtl-x')) return fermer(true); if (c.contains('mtl-rt')) return retour(); if (t.dataset.k && MS === '3') t.dataset.r = t.dataset.k; else if (t.dataset.k) { f.classList.remove('mtl-fixe'); f.classList.add('mtl-vu'); return feuille(t.dataset.k); }
       if (c.contains('mtl-f')) { fermer(); var s = nav.querySelector('.hd-s2'); return s && s.click(); }
       if (t.dataset.e) { fermer(); return essai(t.dataset.e); }
-      var o = c.contains('mtl-l') ? lien('a[data-front]') : t.dataset.r ? lien('a[data-sec="' + t.dataset.r + '"]') : [].filter.call(src.querySelectorAll('a'), function (a) { return !a.dataset.sec && a.getAttribute('href') === t.getAttribute('href') && a.textContent.trim() === f._p[+t.dataset.i].textContent.trim(); })[0] || f._p[+t.dataset.i];
+      if (t.dataset.g) { fermer(); return som().aller(t.dataset.g); }
+      var o = t.dataset.r ? lien('a[data-sec="' + t.dataset.r + '"]') : [].filter.call(src.querySelectorAll('a'), function (a) { return !a.dataset.sec && a.getAttribute('href') === t.getAttribute('href') && a.textContent.trim() === f._p[+t.dataset.i].textContent.trim(); })[0] || f._p[+t.dataset.i];
       if (o) o.click(); fermer();
     }, true);
     f.addEventListener('keydown', function (e) {
@@ -115,5 +134,6 @@
   addEventListener('click', function (e) { if (!petit.matches || !e.target.closest || !e.target.closest('nav.tb .hd-b')) return; e.preventDefault(); e.stopImmediatePropagation(); ouvrir(); }, true);
   /* après un changement de langue, le menu d'origine change ses mots un peu plus tard : la feuille se relit dès qu'ils diffèrent */
   var rl = 0; new MutationObserver(function () { if (ouvert && !rl) rl = setTimeout(function () { rl = 0; if (ouvert && signe() !== f._s) { f.classList.add('mtl-fixe'); composer(); } }, 60); }).observe(src, { childList: true, subtree: true, characterData: true });
+  setInterval(function () { if (ouvert && signe() !== f._s) { f.classList.add('mtl-fixe'); composer(); } }, 500);   /* un lien arrivé en retard */
   addEventListener('resize', function () { if (ouvert && !petit.matches) fermer(); });
 })();

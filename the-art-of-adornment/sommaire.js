@@ -162,5 +162,5 @@
   var rl = 0; new MutationObserver(function () { if (ouvert && !rl) rl = setTimeout(function () { rl = 0; if (ouvert && signe() !== sig) composer(); }, 80); }).observe(bar, { childList: true, subtree: true, characterData: true });
   setInterval(function () { if (ouvert && signe() !== sig) composer(); }, 500);   /* la une se recompose un peu après un changement de langue */
   addEventListener('resize', function () { if (ouvert && !grand.matches) fermer(); });
-  window.TAOA_SOMMAIRE = { ouvrir: ouvrir, fermer: fermer };
+  window.TAOA_SOMMAIRE = { ouvrir: ouvrir, fermer: fermer, T: T, EN: EN, PART: PART, aller: aller };   /* le menu du téléphone (menu-mobile.js) reprend ces mots */
 })();
