@@ -9,7 +9,7 @@
   <meta name="description" content="Research, strategy and creation for jewellery and watchmaking Maisons. Laura-Rachel Dubos di Fiorini, Creative & Strategic Director, Art & Jewellery Historian. Selected works for De Beers, Cartier, and Chopard." />
   <!-- polices et bibliothèques servies par le site lui-même : la page ne dépend plus de serveurs tiers pour s'afficher -->
   <link rel="preload" href="/lib/fonts/eb-garamond-r-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link id="app-pre" rel="preload" as="script" href="/app/5c894187.js">
+  <link id="app-pre" rel="preload" as="script" href="/app/dd790062.js">
   <style>
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -620,7 +620,7 @@
   </style>
 
 <link rel="stylesheet" href="/registre.css?v=93">
-<link rel="stylesheet" href="/projets.css?v=6">
+<link rel="stylesheet" href="/projets.css?v=7">
 <style id="strip-css">
 /* ===== Bandeau supérieur : manchette en Garamond italique (langues à gauche, LinkedIn et courriel à droite) ===== */
 :root{--sth:41px}
@@ -3361,17 +3361,17 @@ function projSections(p, tr) {
 const Signe = ({ genre }) => <svg className="pj-signe" viewBox="0 0 14 14" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1">{genre === "film" ? <path d="M3 1.8 L12 7 L3 12.2 Z" strokeLinejoin="round" /> : genre === "texte" ? <path d="M2.5 1 H8.5 L11.5 4 V13 H2.5 Z M4.8 6.5 H9.2 M4.8 9.2 H9.2" /> : <path d="M1 2 H13 V12 H1 Z M1 10 L5 6 L8 9 L10 7.2 L13 10" />}</svg>;
 const Plus = () => <svg className="pj-plus" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1"><path d="M8 1.5 V14.5 M1.5 8 H14.5" /></svg>;
 
-/* derrière le calque du texte, une seule image qui bouge : un extrait de film (extrait-<nom>.mp4 et .jpg, 9 s, 960 px, sans son) ou, sans film, une image qui dérive lentement */
+/* derrière le calque du texte, le visuel choisi pour chaque projet le 30 déc. : un extrait de film (extrait-<nom>.mp4 et .jpg) ou une image fixe, qui ne bouge pas (fond-<nom>.jpg) */
 const PROJ_FOND = {
-  "Voyage through the Diamond Realm": { film: "voyage" }, "ORIGIN Brand Identity": { film: "origin" }, "ORIGIN Christmas Campaign": { film: "noel" }, "Diamond Cutting & Polishing Films": { film: "taille" }, "Mythological Labyrinth Metaverse": { film: "labyrinthe" },
-  "Art Book on the Origins of Diamonds": { img: "book-01-slipcase.jpg" }, "The Panther Myth Film": { img: "panther-x01.jpg", pos: "50% 30%" }, "Living Heritage Tarot": { img: "tarot-01-artisan.jpg", pos: "50% 35%" }, "Living Heritage Cosmogony": { img: "world-02-blossom-tree.jpg", pos: "70% 50%" },
-  "Salvador Dalí": { img: "fond-dali.jpg", pos: "50% 20%" }, "Renaissance Tarot Research": { img: "fond-tarot.jpg", pos: "50% 22%" }, "A Diamond is Forever": { pos: "96% 0%" }, "Ukiyo-e: Art & Philosophy Conference": { pos: "40% 50%" }, "Birth of a Diamond": { pos: "0% 0%" }
+  "Voyage through the Diamond Realm": { film: "voyage" }, "Art Book on the Origins of Diamonds": { img: "livre" }, "ORIGIN Brand Identity": { film: "origin" }, "ORIGIN Christmas Campaign": { film: "noel" }, "Diamond Cutting & Polishing Films": { film: "taille" }, "Mythological Labyrinth Metaverse": { film: "labyrinthe" },
+  "The Panther Myth Film": { img: "panthere" }, "Living Heritage Tarot": { img: "tarot" }, "Living Heritage Cosmogony": { img: "cosmogonie" }, "Love & Jewels": { img: "love" }, "A Diamond is Forever": { img: "forever" }, "Birth of a Diamond": { film: "naissance" }, "Salvador Dalí": { film: "dali" },
+  "Living Heritage Conferences": { img: "conferences" }, "Renaissance Tarot Research": { img: "tarotrecherche" }, "Ars Electronica Trend Report": { img: "ars" }, "Ukiyo-e: Art & Philosophy Conference": { img: "ukiyo" }
 };
 function ProjetFond({ project }) {
-  const f = PROJ_FOND[project.title] || {}, img = f.img || project.banner;
-  if (f.film && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) return <div className="pj-fond"><LiveVideo cls="pj-film" src={"/extrait-" + f.film + ".mp4"} poster={"/extrait-" + f.film + ".jpg"} /></div>;
-  if (f.film) return <div className="pj-fond"><img src={"/extrait-" + f.film + ".jpg"} alt="" /></div>;
-  return img ? <div className="pj-fond"><img className="pj-derive" src={img} alt="" loading="lazy" style={{ objectPosition: f.pos || project.bannerPos || "center" }} /></div> : null;
+  const f = PROJ_FOND[project.title] || {};
+  if (f.film && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) return <div className="pj-fond"><LiveVideo cls="pj-film" src={"/extrait-" + f.film + ".mp4?v=2"} poster={"/extrait-" + f.film + ".jpg?v=2"} /></div>;
+  const src = f.film ? "/extrait-" + f.film + ".jpg?v=2" : f.img ? "/fond-" + f.img + ".jpg?v=2" : project.banner;
+  return src ? <div className="pj-fond"><img src={src} alt="" loading="lazy" /></div> : null;
 }
 function ProjetEntree({ project, sections, rowRef, onOpen }) {
   const tr = useT();
