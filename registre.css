@@ -154,3 +154,22 @@ html:lang(zh) .ag-som button,html:lang(zh) .ag-pt,html:lang(zh) .ag-sv h4,html:l
 .ag-sv{margin-top:20px}.ag-sv article{grid-template-columns:1fr;padding:18px 0 19px}.ag-dir b{font-size:17.5px}.ag-dir{flex-direction:column;gap:12px;margin-top:22px;padding-top:18px}.light-card .ag-dir p{max-width:none;font-size:13px}.ag-sv h4{margin-bottom:7px}
 .ag-mu li{height:74px}.ag-mu img{max-width:116px;transform:scale(.84)}.ag-ct{flex-direction:column;align-items:stretch;gap:16px;padding-top:22px;text-align:center}.light-card .ag-ct p{max-width:none;font-size:18px}.ag-bt{justify-content:center;padding:16px 18px}}
 @media (prefers-reduced-motion:reduce){.ag-bt,.ag-som button::after,.ag-som i,.ag-rail,.ag-rail button,.ag-rail button::before{transition:none!important}}
+/* 30 décembre : le menu dit Research, Strategy, Creation. Les trois mots sous le nom ne se montrent plus que là où les liens sont repliés (téléphone, page descendue) : jamais écrits deux fois */
+@media (min-width:721px){html body nav.glass-nav .nav-sub{display:none}}
+@media (max-width:720px){html body nav.glass-nav:not(.nav-scrolled) .nav-sub{display:none}
+/* menu du téléphone : les deux pages rangées sous Research */
+.mmenu>button.sous{padding:8px 0 8px 24px;font-size:21px}
+/* le menu compte deux lignes de plus : sur un écran court, il se resserre pour garder les langues en vue */
+@media (max-height:720px){.mmenu{padding-top:112px!important}.mmenu>button{padding:11px 0 9px}.mmenu>button.sous{padding:7px 0 6px 24px}}
+/* la Bibliothèque garde tout l'écran du téléphone : ses pages sœurs sont dans le menu */
+body.bib-page .cd-bar{display:none!important}
+/* les trois mots de Research tiennent dans l'écran : pas de fondu au bord droit, qui laisserait voir le papier de la page Écriture */
+.cd-bar.cd-Research{-webkit-mask-image:none;mask-image:none}}
+@media (max-width:340px){.cd-bar.cd-Research{gap:13px;padding:0 12px}}
+/* sur les pages de papier (Bibliothèque, Écriture), la seconde barre prend le noir plein de la barre du haut */
+@media (min-width:721px){html body.paper .cd-bar{background:#0c0b0a!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
+/* entre téléphone et grand écran, la seconde barre se resserre pour tenir entière (ses deux bouts étaient coupés vers 800 px) ; si elle dépasse encore, elle part du bord gauche et se fait défiler */
+@media (min-width:721px) and (max-width:960px){html body .cd-bar{gap:14px;padding:0 20px;justify-content:flex-start;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+html body .cd-bar::-webkit-scrollbar{display:none}html body .cd-bar .dot{display:none}
+html body .cd-bar>:first-child{margin-left:auto}html body .cd-bar>:last-child{margin-right:auto}
+html body .cd-bar button:not(.aw){letter-spacing:2.2px}}
