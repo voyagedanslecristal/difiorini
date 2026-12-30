@@ -27,6 +27,9 @@
   var R = { balance: { f: 13, a: .95, p: 'main' }, main: { f: 22, a: .6, t: 1 }, medee: { f: 7, a: .9, r: 1 }, cosimo: { f: 9, a: .85 }, rubens: { f: 10, a: 1 }, pearce: { f: 18, a: .9, t: 1 }, lavoisier: { f: 9, a: .95 } };
   var tc = document.createElement('canvas'), x = tc.getContext('2d'), nuit = document.createElement('i'), tr = null, cadre = 0, avant = 0, M = 50, large = matchMedia('(min-width:1100px),(min-width:1020px) and (orientation:landscape)');
   [nuit, tc].forEach(function (e) { e.className = 'hr-lu'; e.setAttribute('aria-hidden', 'true'); });
+  /* essai ?am=1 : plus de temps, contour plus souple ; ?am=2 : et le nom de l'objet, en légende (30 décembre 2026, « propose des améliorations ») */
+  var AM = +((/[?&]am=([12])/.exec(location.search) || [])[1] || 0), nm = null,
+    N = { rubens: ['La couronne', 'The crown', 'La corona', '王冠', .5, 1.12, 0], lavoisier: ['L’appareil de verre', 'The glass apparatus', 'L’apparecchio di vetro', '玻璃仪器', -.12, .8, 1], balance: ['La balance', 'The balance', 'La bilancia', '天平', -.18, .42, 1], pearce: ['La main du joaillier', 'The jeweller’s hand', 'La mano del gioielliere', '匠人之手', .5, 1.08, 0], medee: ['Les rangs de corail', 'The strands of coral', 'I fili di corallo', '珊瑚串', .5, 1.04, 0], cosimo: ['Les perles tressées', 'The braided pearls', 'Le perle intrecciate', '发间珍珠', 1.1, .5, 2], main: 0 };
   function doux(v) { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); }
   function chemin(q, ouvert, c, u) {
     var P = [q[0], q[1]], k, d = [0], n = 0, C = [], N;
@@ -35,6 +38,7 @@
     N = P.length; if (ouvert) C.push(P[0], P[1]);
     for (k = 0; k < (ouvert ? N - 2 : N); k += 2) { var w = (k + 2) % N, zx = P[w] - P[k], zy = P[w + 1] - P[k + 1]; C.push(P[k] + zx / 4, P[k + 1] + zy / 4, P[k] + zx * .75, P[k + 1] + zy * .75); }
     if (ouvert) C.push(P[N - 2], P[N - 1]); else C.push(C[0], C[1]);
+    if (AM) for (var t = 0; t < 2; t++) { var c2 = [C[0], C[1]]; for (k = 0; k < C.length - 2; k += 2) c2.push(C[k] * .75 + C[k + 2] * .25, C[k + 1] * .75 + C[k + 3] * .25, C[k] * .25 + C[k + 2] * .75, C[k + 1] * .25 + C[k + 3] * .75); c2.push(C[C.length - 2], C[C.length - 1]); C = c2; }
     for (k = 2; k < C.length; k += 2) { n += Math.hypot(C[k] - C[k - 2], C[k + 1] - C[k - 1]); d.push(n); }
     return { P: C, d: d, n: n };
   }
@@ -43,7 +47,7 @@
     var h = e.detail.une, im = e.detail.image, d = im.parentNode, c = T[(im.src.split('/').pop() || '').split('.')[0]]; finir(); if (!c) return;
     var g = R[c[0]], L = traits(c[0], c), nt = L.length; L = L.concat(g.p ? traits(g.p, c) : []); var b = [9, 9, -9, -9];
     L.forEach(function (l) { for (var k = 0; k < l.P.length; k += 2) { b[0] = Math.min(b[0], l.P[k]); b[1] = Math.min(b[1], l.P[k + 1]); b[2] = Math.max(b[2], l.P[k]); b[3] = Math.max(b[3], l.P[k + 1]); } });
-    tr = { nt: nt, g: g, t: -.1, f: 1, off: 0, L: L, b: b, h: h, d: d, im: im, obj: null }; tc.style.visibility = 'hidden'; nuit.style.cssText = 'opacity:0';
+    tr = { c: c[0], nt: nt, g: g, t: -.1, f: 1, off: 0, L: L, b: b, h: h, d: d, im: im, obj: null }; tc.style.visibility = 'hidden'; nuit.style.cssText = 'opacity:0';
     d.insertBefore(nuit, im); if (tc.parentNode !== h) h.appendChild(tc);   /* l'ombre dans le cadre du tableau ; la lumière au-dessus des voiles de la une, sinon ils l'éteignent */
     approche(); avant = 0; if (!cadre) cadre = requestAnimationFrame(pas);
   }
@@ -53,11 +57,11 @@
     d.style.transformOrigin = parseFloat(s.left) + (tr.b[0] + tr.b[2]) / 2 * k + 'px ' + (parseFloat(s.top) + (tr.b[1] + tr.b[3]) / 2 * k) + 'px'; d.animate([{ scale: 1 }, { scale: 1.035 }], { duration: 7000, easing: 'cubic-bezier(.35,0,.4,1)', fill: 'forwards' });
   }
   function eteint() { if (tr) tr.off = 1; }
-  function finir() { tr = null; tc.style.visibility = 'hidden'; nuit.style.opacity = 0; }
+  function finir() { tr = null; tc.style.visibility = 'hidden'; nuit.style.opacity = 0; if (nm) nm.style.opacity = 0; }
   function pas(t) {
     cadre = 0; if (!tr) return; var dt = avant ? Math.min(.1, (t - avant) / 1000) : 0; avant = t;
     if (!tr.im.isConnected || !tr.h.isConnected) return finir();
-    tr.t += dt; if (tr.off || tr.t > 3.3) tr.f -= dt / (tr.off ? .6 : 1.3); if (tr.f <= 0) return finir();
+    tr.t += dt; if (tr.off || tr.t > (AM ? 4.7 : 3.3)) tr.f -= dt / (tr.off ? .6 : 1.3); if (tr.f <= 0) return finir();
     if (tr.t > 0) eclaire(); cadre = requestAnimationFrame(pas);
   }
   /* l'objet, repris dans la peinture : les clairs montent, les ombres restent */
@@ -75,7 +79,7 @@
   }
   /* le tracé : un cœur ivoire net, une lueur courte autour, et une pointe plus vive qui le dessine puis s'éteint */
   function fil(l, ox, oy, k, a) {
-    var q = Math.min(1, tr.t / 2.2), av = q < .5 ? 2 * q * q : 1 - 2 * (1 - q) * (1 - q), vif = 1 - doux((tr.t - 1.9) / .7), y;
+    var q = Math.min(1, tr.t / (AM ? 2.6 : 2.2)), av = q < .5 ? 2 * q * q : 1 - 2 * (1 - q) * (1 - q), vif = 1 - doux((tr.t - (AM ? 2.3 : 1.9)) / .7), y;
     function bout(u, v) {
       var m = 1, N = l.d.length; u *= l.n; v *= l.n;
       function pt(i, o) { var g = (o - l.d[i - 1]) / (l.d[i] - l.d[i - 1] || 1); return [ox + k * (l.P[2 * i - 2] + (l.P[2 * i] - l.P[2 * i - 2]) * g), oy + k * (l.P[2 * i - 1] + (l.P[2 * i + 1] - l.P[2 * i - 1]) * g)]; }
@@ -84,6 +88,13 @@
     function encre(e, o) { x.lineWidth = e; x.strokeStyle = 'rgba(255,' + (e > 2 ? '238,208,' : '250,238,') + o * a + ')'; x.stroke(); }
     bout(0, av); encre(9, .05); encre(5.5, .08); encre(3, .14); encre(1.1, .92);
     if (vif > 0) for (y = 0; y < 6; y++) { bout(Math.max(0, av - .2 * Math.pow(1 - y / 6, 1.6)), av); encre(11, .025 * vif); encre(6, .045 * vif); encre(1.9, .3 * vif); }
+  }
+  /* la légende : le nom de l'objet, posé près de lui quand le trait s'achève */
+  function nomme(e, z, r, hr, k) {
+    var q = N[tr.c]; if (AM < 2 || !q || large.matches && tr.g.t) return; if (!nm) { nm = document.createElement('span'); nm.className = 'hr-lu'; nm.setAttribute('aria-hidden', 'true'); }
+    if (nm.parentNode !== tr.h) tr.h.appendChild(nm); var i = Math.max(0, ['fr', 'en', 'it', 'zh'].indexOf(window.TAOA ? TAOA.lang() : 'fr')), b = tr.b, u = doux((tr.t - 2.1) / 1.1) * doux(tr.f); if (nm.textContent !== q[i]) nm.textContent = q[i];
+    var X = (r.left - hr.left) / z + (b[0] + (b[2] - b[0]) * q[4]) * k * e, Y = (r.top - hr.top) / z + (b[1] + (b[3] - b[1]) * q[5]) * k * e;
+    nm.style.cssText = 'z-index:1;left:0;top:0;white-space:nowrap;font:italic 400 ' + (large.matches ? 19 : 16) + 'px/1.2 "EB Garamond","Noto Serif SC",serif;letter-spacing:.01em;color:#FFFAEE;text-shadow:0 0 10px rgba(10,7,5,.85),0 0 3px rgba(10,7,5,.6);opacity:' + u.toFixed(3) + ';transform:translate(' + X.toFixed(1) + 'px,' + (Y + 6 * (1 - u)).toFixed(1) + 'px) translateX(' + [-50, -100, 0][q[6]] + '%)';
   }
   function eclaire() {
     var s = tr.im.style, W = tr.d.offsetWidth, H = tr.d.offsetHeight, z = tr.h.offsetWidth ? tr.h.getBoundingClientRect().width / tr.h.offsetWidth : 1, n = Math.min(2.5, (devicePixelRatio || 1) * z), k = parseFloat(s.width), gx = parseFloat(s.left), gy = parseFloat(s.top), b = tr.b;
@@ -98,11 +109,12 @@
       var v = 1 - Math.pow(1 - Math.min(1, tr.t / 2.4), 3), T2 = 1.6;
       nuit.style.cssText = 'z-index:4;left:' + (cx - W * T2) + 'px;top:' + (cy - H * T2) + 'px;width:' + 2 * W * T2 + 'px;height:' + 2 * H * T2 + 'px;will-change:transform,opacity;opacity:' + (doux(tr.t / 1.6) * a).toFixed(3) + ';transform:translate(' + (-(1 - v) * W * .6).toFixed(2) + 'px,' + (-(1 - v) * H * .32).toFixed(2) + 'px);background:radial-gradient(ellipse ' + (W * .95).toFixed(0) + 'px ' + (H * .62).toFixed(0) + 'px at 50% 50%,rgba(10,7,5,0) 12%,rgba(10,7,5,.07) 34%,rgba(10,7,5,.2) 62%,rgba(10,7,5,.32) 100%)';
     }
+    nomme(e, z, r, hr, k);
     var o = tr.obj || (tr.obj = objet(n, w, h, ox, oy, k)), p = doux((tr.t - .9) / 1.9);
     x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, tc.width, tc.height); x.globalAlpha = tr.g.a * a; x.drawImage(o, 0, 0); x.globalAlpha = 1; x.setTransform(n, 0, 0, n, 0, 0); x.globalCompositeOperation = 'destination-in';
     /* la lumière gagne l'objet de biais, d'un bord à l'autre */
     if (p < 1) { var ux = .8, uy = .6, D = w * ux + h * uy, F = D * .7, q = p * (D + F) - F, g = x.createLinearGradient(q * ux, q * uy, (q + F) * ux, (q + F) * uy); for (var i = 0; i <= 6; i++) g.addColorStop(i / 6, 'rgba(0,0,0,' + (1 - doux(i / 6)).toFixed(3) + ')'); x.fillStyle = g; x.fillRect(0, 0, w, h); }
-    x.globalCompositeOperation = 'source-over'; x.lineJoin = x.lineCap = 'round'; for (i = 0; i < (large.matches && tr.g.t ? 0 : tr.nt); i++) fil(tr.L[i], ox, oy, k, a * (1 - doux((tr.t - 2.9) / 1))); x.globalCompositeOperation = 'destination-in';
+    x.globalCompositeOperation = 'source-over'; x.lineJoin = x.lineCap = 'round'; for (i = 0; i < (large.matches && tr.g.t ? 0 : tr.nt); i++) fil(tr.L[i], ox, oy, k, a * (1 - doux((tr.t - (AM ? 4.2 : 2.9)) / 1.1))); x.globalCompositeOperation = 'destination-in';
     /* sur grand écran, elle s'éteint avant la bande des titres */
     var bd = large.matches && tr.h.querySelector('.hr-l'), yb = bd ? (bd.getBoundingClientRect().top - tr.h.getBoundingClientRect().top) / z - y0 : 0;
     if (bd && yb < h) { g = x.createLinearGradient(0, yb - 80, 0, yb - 8); g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, w, h); }
