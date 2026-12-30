@@ -2,15 +2,15 @@
    « plus élégante, plus immersive, plus impressionnante », la liste des trois textes sous les œuvres ne plaisait pas).
    Son choix du 30 décembre : « Un seul titre » (les trois œuvres restent ensemble, un seul titre centré à la fois, qui change avec l'œuvre). C'est la présentation par défaut.
    ?om=0 rend l'ancienne liste · essais gardés : ?om=2 l'œuvre en grand · ?om=3 le mot traversé · ?om=4 le mot en trois.
-   Apparition du titre et du sous-titre, à l'essai (30 décembre 2026) : ?oa=1 l'encre gagne · ?oa=2 derrière le trait · ?oa=3 sous le doigt · ?oa=4 du lointain. Sans ?oa=, rien ne change.
+   Apparition du titre et du sous-titre : « L'encre gagne » (son choix du 30 décembre 2026) ; ?oa=0 rend l'ancienne. Essais abandonnés : voir git c43aaab.
    Au-dessus de 760 px, rien ne change. Le bloc d'origine reste dans la page (caché) : ses boutons ouvrent toujours les essais.
    Styles : opinion-mobile.css. */
 (function () {
   'use strict';
   var B = window.TAOA, m = /[?&]om=([0-4])/.exec(location.search), V = m ? +m[1] : 1; if (!V || !B || !B.host || !window.MutationObserver) return;
   var root = document.documentElement, petit = matchMedia('(max-width:760px)'), host = B.host, K = ['gold', 'self', 'icon'], IO = { gold: '.o-couronne', self: '.o-rembrandt', icon: '.o-montre' };
-  var ma = /[?&]oa=([1-4])/.exec(location.search), OA = V === 1 && ma ? +ma[1] : 0;
-  root.classList.add('om', 'om-' + V); if (OA) root.classList.add('oa', 'oa-' + OA);
+  var OA = V === 1 && !/[?&]oa=0/.test(location.search);
+  root.classList.add('om', 'om-' + V); if (OA) root.classList.add('oa');
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function poser(op) {
     var q = op.querySelector(':scope > .q13'); if (!q) return;
@@ -32,8 +32,8 @@
     o.innerHTML = h; op.appendChild(o);
     var k = -1, vu = false, suite = 0, PAS = OA ? 4800 : 3400, REPOS = 7000, T = [].slice.call(o.querySelectorAll('.om-tx')), O = [].slice.call(o.querySelectorAll('.om-o')), D = [].slice.call(o.querySelectorAll('.om-ti i')), stop = [];
     var pl = o.querySelector('.om-pl'), ts = 0;
-    /* l'essai qui part garde la classe « sort » le temps de sa sortie ; data-p : sa place à gauche ou à droite de celui qui est en scène */
-    function place(n) { T.forEach(function (x, j) { x.classList.toggle('sort', k >= 0 && j === k && k !== n); x.dataset.p = [0, 1, -1][(j - n + 3) % 3]; }); clearTimeout(ts); ts = setTimeout(function () { T.forEach(function (x) { x.classList.remove('sort'); }); }, 950); }
+    /* l'essai qui part garde la classe « sort » le temps de sa sortie */
+    function place(n) { T.forEach(function (x, j) { x.classList.toggle('sort', k >= 0 && j === k && k !== n); }); clearTimeout(ts); ts = setTimeout(function () { T.forEach(function (x) { x.classList.remove('sort'); }); }, 950); }
     function va(n) { if (OA) place(n); k = n; o.dataset.k = K[n]; T.forEach(function (x) { x.classList.toggle('on', +x.dataset.n === n); }); O.forEach(function (x) { x.classList.toggle('on', +x.dataset.n === n); }); D.forEach(function (x, j) { x.classList.toggle('on', j === n); }); }
     function ouvrir(n) { Bt[n].click(); }
     o.addEventListener('click', function (e) { var t = e.target.closest('.om-tx,.om-o'); if (!t) return; ouvrir(+t.dataset.n); });
@@ -45,12 +45,6 @@
         var la = function () { o.classList.add('vu'); suite = Date.now() + PAS; };
         if (window.IntersectionObserver) { var ia = new IntersectionObserver(function (l) { if (l[l.length - 1].isIntersecting) { la(); ia.disconnect(); } }, { threshold: .6 }); ia.observe(pl); stop.push(function () { ia.disconnect(); }); } else la();
         stop.push(function () { clearTimeout(ts); });
-      }
-      if (OA === 3) {
-        /* le texte suit le doigt */
-        o.addEventListener('touchmove', function (e) { if (x0 == null) return; var t = e.touches[0], dx = t.clientX - x0; if (!o.classList.contains('dr')) { if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(t.clientY - y0)) return; o.classList.add('dr'); } suite = Date.now() + REPOS; pl.style.setProperty('--dx', dx.toFixed(1) + 'px'); }, { passive: true });
-        var fin = function () { if (!o.classList.contains('dr')) return; o.classList.remove('dr'); o.classList.add('lib'); pl.style.setProperty('--dx', '0px'); setTimeout(function () { o.classList.remove('lib'); }, 700); };
-        o.addEventListener('touchend', fin, { passive: true }); o.addEventListener('touchcancel', function () { x0 = null; fin(); }, { passive: true });
       }
       o.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
       o.addEventListener('touchend', function (e) { if (x0 == null) return; var t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null; if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return; suite = Date.now() + REPOS; o.dataset.sens = dx < 0 ? '1' : '-1'; va((k + (dx < 0 ? 1 : 2)) % 3); }, { passive: true });
