@@ -23,16 +23,9 @@ nav.glass-nav .nav-strip .lgs .lg-p button{padding:9px 0!important;opacity:0;tra
 .key-tiles.k2{grid-template-columns:repeat(2,1fr)}.key-tiles.k2 .key-tile{aspect-ratio:auto;height:58px}
 #night-panel .pt{font-style:normal;font-size:.6em;vertical-align:.22em;margin:0 .85em;opacity:.7}
 .light-card p.ab2-kw.fixe{cursor:inherit}
-.ag-av{list-style:none;margin:22px 0 0;padding:0;border-top:1px solid rgba(44,38,34,.2)}.ag-av li{display:grid;grid-template-columns:132px 1fr;gap:0 18px;padding:13px 0;border-bottom:1px solid rgba(44,38,34,.13);align-items:baseline}.ag-av li:last-child{border-bottom:0}
-.light-card .ag-av b{font:italic 400 19px/1.3 'EB Garamond',serif;color:#2c2622}.light-card .ag-av span{font:300 14.5px/1.7 'Outfit',sans-serif}
-.ag-x{padding:34px 56px 38px!important;margin-bottom:14px;color:#ece7dd}.ag-x .kw-top{margin-bottom:22px}.ag-x .kw-body{display:block}.ag-x ul{list-style:none;padding:0;margin:0}.ag-x .kw-fn,.ag-x .kw-cap sup{display:none}
-.ag-x .kw-nd span{font-size:22px!important}.ag-x .kw-adv{padding-top:6px;margin-top:20px}
-.ag-lo h4{font:400 10px/1.6 'Outfit',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#6e665e;text-align:center;margin:26px 0 16px}.ag-lo>div{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:24px 34px}.ag-lo img{max-width:130px;object-fit:contain;filter:grayscale(1) brightness(0);opacity:.72}
-@media (max-width:760px){.ag-av li{grid-template-columns:1fr}.ag-x{padding:28px 22px 30px!important}.ag-x .kw-nd span{font-size:16px!important}.nav-left{gap:26px!important}#night-panel .pt{margin:0 .5em}}
+@media (max-width:760px){.nav-left{gap:26px!important}#night-panel .pt{margin:0 .5em}}
 nav.glass-nav .nav-strip .lgs .lg-t{display:flex;align-items:center;gap:8px;margin-right:0}.lg-t svg{flex:none;opacity:.85}
 html body .nav-strip .lgs,html body .nav-strip .lgs *{cursor:pointer!important}body:has(.nav-strip .lgs:hover) #cur{opacity:0!important}
-.ag-x .kw-adv{display:none}.ag-x .kw-why p:last-child{margin-bottom:0}
-@media (min-width:900px){.ag-x .kw-nd.endn small{transform:translateY(12px)}}
 /* ===== l'agence : quatre niveaux, du bleu nuit au clair ===== */
 .nv{--or1:#8a6b38;--or2:#f3e3bd;--l:236,231,221;color:#ece7dd;margin-bottom:14px}
 .t0{--fd:rgba(7,12,26,.82)}.t1{--fd:rgba(27,37,66,.8)}.t2{--fd:rgba(203,202,210,.8)}.t3{--fd:rgba(250,248,245,.88)}
@@ -51,9 +44,8 @@ html body .nav-strip .lgs,html body .nav-strip .lgs *{cursor:pointer!important}b
 nav.glass-nav .nav-strip .lgs .lg-p button{padding:9px 14px 9px 0!important;transform:translateY(-12px)}
 .nav-strip .lgs::before{height:14px;transition:height .6s cubic-bezier(.3,.7,.2,1),background-color .5s}.nav-strip .lgs.o::before{height:112px;background:rgba(238,232,216,.4)}
 .nav-right{transition:opacity .45s ease!important}@media (min-width:721px){body:has(.lgs.o) .nav-right{opacity:0!important;pointer-events:none}}
-.ag-st{display:inline-block;font:300 13px/1.7 'Outfit',sans-serif;letter-spacing:.24em;margin-right:-.24em;text-transform:uppercase;white-space:nowrap}.ag-st i{font-style:normal;font-size:.55em;vertical-align:.25em;margin:0 1.3em 0 .9em;opacity:.7}
 .ag-ph{font:400 29px/1.32 'EB Garamond',serif;color:#f0e8d8;text-align:center;margin:0 auto 20px;max-width:490px;text-wrap:balance}#profile-intro{text-wrap:balance}
-@media (max-width:760px){.ag-st{font-size:clamp(9.5px,2.75vw,12px);letter-spacing:.18em;margin-right:-.18em}.ag-ph{font-size:24px}}
+@media (max-width:760px){.ag-ph{font-size:24px}}
 /* deuxième barre plus grande : nom, sous-titre, menu */
 html body nav.glass-nav .nav-logo{font-size:52px!important}html body nav.glass-nav .nav-sub{font-size:10px;letter-spacing:1.9px;margin-top:6px}
 html body nav.glass-nav .nav-left>button,html body nav.glass-nav .nav-right button{font-size:13px!important}
@@ -91,3 +83,42 @@ html body nav.glass-nav .nav-left>button,html body nav.glass-nav .nav-right butt
 .et-fil path.av,.et-fil path.b,.et-fil path.ap:not(.o){stroke-dasharray:1 1.02;stroke-dashoffset:1.01}.et-fil i{opacity:0}
 .et-fil[data-la] path.av,.et-fil[data-la] path.b,.et-fil[data-la] path.ap:not(.o){stroke-dashoffset:0}.et-fil[data-la] path.av{transition:stroke-dashoffset 1.3s cubic-bezier(.5,0,.4,1) .3s}.et-fil[data-la] path.b{transition:stroke-dashoffset 2.2s cubic-bezier(.37,0,.63,1) 1.4s}.et-fil[data-la] path.ap:not(.o){transition:stroke-dashoffset 1.1s cubic-bezier(.2,.5,.4,1) 3.5s}
 .et-fil[data-la] i{opacity:1;transition:background .6s,box-shadow .6s,opacity .7s 1.4s}.et-fil[data-la] i:nth-of-type(2){transition:background .6s,box-shadow .6s,opacity .7s 2.1s}.et-fil[data-la] i:nth-of-type(3){transition:background .6s,box-shadow .6s,opacity .7s 2.8s}.et-fil[data-la] i:nth-of-type(4){transition:background .6s,box-shadow .6s,opacity .7s 3.4s}
+/* ===== l'agence : le panneau de nuit dit l'offre (le nom est dans la barre) ===== */
+#night-panel:has(.ag-haut){padding:60px 56px 46px!important}
+.ag-haut{text-align:left}
+.ag-haut h1{font:400 39px/1.17 'EB Garamond',serif;letter-spacing:0;color:#f3ecdd;margin:0 0 28px;text-wrap:balance}
+#night-panel .ag-haut p{font:300 15px/1.95 'Outfit',sans-serif;letter-spacing:.02em;color:#cfc7b5;margin:0;max-width:526px;text-wrap:pretty}
+/* le sommaire de la page : celui des projets, numéroté d'or, un filet qui se remplit */
+.ag-som{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:1fr;column-gap:40px;margin-top:34px;counter-reset:s}
+.ag-som button{-webkit-appearance:none;counter-increment:s;position:relative;display:flex;align-items:baseline;gap:14px;background:none;border:0;border-radius:0;border-bottom:1px solid rgba(236,231,221,.24);padding:15px 2px 12px;cursor:pointer;text-align:left;color:#f0e9da!important;font:italic 400 20px/1.2 'EB Garamond',serif;letter-spacing:.2px}
+.ag-som button span{color:inherit!important}
+.ag-som button::before{content:counter(s,decimal-leading-zero);font:400 12px/1 'EB Garamond',serif;font-style:normal;letter-spacing:2px;color:#cbb077;flex:none}
+.ag-som button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1.5px;background:linear-gradient(90deg,#7d6234,#f6ead0);transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.22,.61,.36,1)}
+.ag-som button:hover::after,.ag-som button:focus-visible::after{transform:none}
+.ag-som i{margin-left:auto;font:400 14px/1 'Outfit',sans-serif;font-style:normal;color:#cbb077;transition:transform .5s ease}.ag-som button:hover i{transform:translateX(4px)}
+.ag-som button:focus-visible{outline:1.5px solid #cbb077;outline-offset:3px}
+/* ===== l'agence : la suite, en planches ===== */
+/* une planche : son numéro et son nom, une phrase d'entrée, puis le contenu. Écriture de la feuille À propos : Garamond pour l'entrée, Outfit léger pour le texte, italique pour les mots */
+.content-card.ag-pl{background:rgba(250,248,245,.36)!important;backdrop-filter:blur(30px) saturate(.35) brightness(1.7)!important;-webkit-backdrop-filter:blur(30px) saturate(.35) brightness(1.7)!important;padding:50px 56px 54px;margin-top:14px}
+.ag-pt{font:italic 400 44px/1.1 'EB Garamond',serif;letter-spacing:.02em;color:#2c2622;margin:0 0 20px}
+.light-card p.ag-ld{font:400 21px/1.5 'EB Garamond',serif;letter-spacing:0;color:#2c2622!important;margin:0 0 20px;text-wrap:pretty}
+.light-card p.ag-tx{font:300 14.5px/1.8 'Outfit',sans-serif;letter-spacing:.01em;color:#58504a!important;margin:0;text-wrap:pretty}
+.light-card p.ag-kw{font:italic 400 16.5px/1.6 'EB Garamond',serif;letter-spacing:.02em;color:#58504a!important;margin:9px 0 0}.ag-kw i{font-style:normal;color:#aaa29a;margin:0 3px 0 8px}.ag-kw span{white-space:nowrap;color:inherit!important}
+/* les cinq services : le nom à gauche, le texte et ses mots à droite */
+.ag-sv{margin-top:26px;border-top:1px solid rgba(44,38,34,.55)}
+.ag-sv article{display:grid;grid-template-columns:186px 1fr;column-gap:26px;align-items:baseline;padding:22px 0 23px;border-bottom:1px solid rgba(44,38,34,.18)}.ag-sv article:last-child{border-bottom-color:rgba(44,38,34,.55)}.ag-sv article>div{min-width:0}
+.ag-sv h4{font:italic 400 23px/1.2 'EB Garamond',serif;letter-spacing:.01em;color:#2c2622;margin:0}.light-card p.ag-tx+.ag-sv{margin-top:28px}
+/* le mur des clients, puis le contact */
+.ag-mu{list-style:none;display:grid;grid-template-columns:1fr 1fr;margin:6px 0 0;padding:0;border-top:1px solid rgba(44,38,34,.55)}
+.ag-mu li{display:flex;align-items:center;justify-content:center;height:86px;border-bottom:1px solid rgba(44,38,34,.18)}.ag-mu li:nth-child(odd){border-right:1px solid rgba(44,38,34,.18)}.ag-mu li:nth-last-child(-n+2){border-bottom-color:rgba(44,38,34,.55)}
+.ag-mu img{max-width:150px;object-fit:contain;filter:grayscale(1) brightness(0);opacity:.78}
+.ag-ct{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px 0 0}.light-card .ag-ct p{font:italic 400 19.5px/1.35 'EB Garamond',serif;letter-spacing:0;color:#2c2622!important;margin:0;max-width:260px;text-wrap:balance}
+.ag-bt{flex:none;display:inline-flex;align-items:center;gap:16px;background:none;border:1px solid rgba(44,38,34,.62);border-radius:0;padding:17px 22px 17px 24px;cursor:pointer;color:#2c2622!important;transition:background .5s,color .5s,border-color .5s}
+.ag-bt span{font:400 10.5px/1 'Outfit',sans-serif;letter-spacing:.26em;text-transform:uppercase;color:inherit!important;white-space:nowrap}
+.ag-bt .et-f{width:34px}.ag-bt:hover{background:#131a30;border-color:#131a30;color:#f0e6cf!important}.ag-bt:hover .et-f{transform:translateX(5px)}
+@media (max-width:760px){#night-panel:has(.ag-haut){padding:38px 22px 30px!important}.ag-haut h1{font-size:28px;line-height:1.2;margin-bottom:20px}#night-panel .ag-haut p{font-size:14px;line-height:1.85}
+.ag-som{grid-auto-flow:row;grid-template-rows:none;grid-template-columns:1fr;margin-top:22px}.ag-som button{padding:13px 2px 11px;font-size:19px}
+.content-card.ag-pl{padding:34px 22px 38px!important}.ag-pt{margin-bottom:14px;font-size:34px}.light-card p.ag-ld{font-size:19px;margin-bottom:16px}.light-card p.ag-tx{font-size:13.5px;line-height:1.75}.light-card p.ag-kw{font-size:15.5px}.ag-kw i{margin:0 2px 0 6px}
+.ag-sv{margin-top:20px}.ag-sv article{grid-template-columns:1fr;padding:18px 0 19px}.ag-sv h4{margin-bottom:7px}
+.ag-mu li{height:74px}.ag-mu img{max-width:116px;transform:scale(.84)}.ag-ct{flex-direction:column;align-items:stretch;gap:16px;padding-top:22px;text-align:center}.light-card .ag-ct p{max-width:none;font-size:18px}.ag-bt{justify-content:center;padding:16px 18px}}
+@media (prefers-reduced-motion:reduce){.ag-bt,.ag-som button::after,.ag-som i{transition:none!important}}
