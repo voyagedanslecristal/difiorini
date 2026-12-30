@@ -22,11 +22,15 @@
   function ease(x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
   function rgb(c, k) { return 'rgb(' + c.map(function (v) { return Math.round(255 * Math.pow(Math.min(1, v * (k || 1)), 1 / 2.2)); }).join(',') + ')'; }
 
+  /* 30 décembre 2026 (« les parties qui sautent ») : le bandeau attend ses données ; sa place lui est gardée dès le début (sa hauteur à la dernière visite, sinon celle mesurée), pour que la suite de la page ne descende pas d'un coup */
+  function cleH() { return 'taoa-lexique-h-' + innerWidth + '-' + (document.documentElement.lang || ''); }
+  function garder(pi) { if (pi._lpG) return; pi._lpG = 1; var v = 0; try { v = +localStorage.getItem(cleH()) || 0; } catch (e) {} if (!(v > 300 && v < 1500)) v = innerWidth <= 760 ? 799 : 667; pi.style.boxSizing = 'border-box'; pi.style.minHeight = v + 'px'; }
+  function rendre(pi) { pi.style.minHeight = pi.style.boxSizing = ''; setTimeout(function () { try { if (pi.isConnected && pi.offsetHeight) localStorage.setItem(cleH(), String(pi.offsetHeight)); } catch (e) {} }, 4000); }
   function construire() {
     var pi = document.querySelector('.up-pi'), rg = pi && pi.querySelector('.up-rg'), hd = pi && pi.querySelector('.up-hd'); if (!rg || rg.classList.contains('lp-rg')) return;
-    if (!window.TAOAPierre3D) return;
-    if (!DATA) { if (DATA === null) { DATA = 0; fetch(BASE + 'lexique.json').then(function (r) { return r.json(); }).then(function (d) { DATA = d; construire(); }); } return; }
-    if (!MOTEUR) MOTEUR = window.TAOAPierre3D.creer(); if (!MOTEUR) return;
+    if (!window.TAOAPierre3D) return; garder(pi);
+    if (!DATA) { if (DATA === null) { DATA = 0; fetch(BASE + 'lexique.json').then(function (r) { return r.json(); }).then(function (d) { DATA = d; construire(); }).catch(function () { rendre(pi); }); } return; }
+    if (!MOTEUR) MOTEUR = window.TAOAPierre3D.creer(); if (!MOTEUR) { rendre(pi); return; }
     document.documentElement.classList.add('lp', 'lp-' + V);
     var P = {}; DATA.pierres.forEach(function (p) { P[p.n] = p; });
     var L = RANG.filter(function (n) { return P[n]; });
@@ -51,7 +55,7 @@
       h = '<div class="lp-rv"><div class="lp-nb" aria-hidden="true">' + L.map(function (n) { return '<b>' + esc(n) + '</b>'; }).join('') + '</div>' +
         '<div class="lp-tr">' + L.map(function (n, i) { return '<a href="' + lien(n) + '" data-i="' + i + '"><span class="lp-p"><canvas data-n="' + esc(n) + '" data-px="270"></canvas></span><b>' + esc(n) + '</b><small>dureté ' + esc(dur(P[n])) + '</small></a>'; }).join('') + '</div></div>';
     }
-    rg.innerHTML = h; rg.classList.add('lp-rg');
+    rg.innerHTML = h; rg.classList.add('lp-rg'); rendre(pi);
     [60, 600, 1500].forEach(function (t) { setTimeout(function () { window.dispatchEvent(new Event('resize')); }, t); });
     lancer(pi, L);
   }

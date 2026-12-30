@@ -1335,10 +1335,11 @@
     var z = zoomOf(ct), r = ct.getBoundingClientRect(), pl = parseFloat(getComputedStyle(ct).paddingLeft) || 0, left = r.left + pl * z;
     h.style.width = (document.documentElement.clientWidth / z) + 'px'; h.style.marginLeft = (-left / z) + 'px'; h.style.setProperty('--hrx', (left / z) + 'px');
     var over = overActive(), top = over ? 0 : parseFloat(getComputedStyle(ct).getPropertyValue('--pv-top')) || nav.getBoundingClientRect().height;
-    var small = window.innerWidth <= 900, free = window.innerHeight - top - bar.offsetHeight;   /* ce qui reste visible au-dessus du panneau d'essai */
+    var small = window.innerWidth <= 900, ec = window.TAOA_GLISSE ? TAOA_GLISSE.H() : window.innerHeight,   /* 30 décembre 2026 : la couverture ne grandit plus quand la barre du navigateur se replie ; elle poussait toute la page de 86 px au début de la descente */
+      free = ec - top - bar.offsetHeight;   /* ce qui reste visible au-dessus du panneau d'essai */
     var nh = nav.getBoundingClientRect().height; if (over && nav.classList.contains('ov')) navOv = nh;
     var tb = h.querySelector('.hr-b'), need = (tb ? tb.offsetHeight : 260) * z + 40 * z + (over ? Math.max(nh, navOv) + 30 : 70);   /* la place que demande le texte posé sur l'image, comptée avec l'en-tête déployé : la une ne change pas de hauteur quand il se replie */
-    var vis = Math.max(small ? 320 : 400, need, Math.min(860, small && !tall && !over ? Math.min(free, window.innerHeight * .72) : free));
+    var vis = Math.max(small ? 320 : 400, need, Math.min(860, small && !tall && !over ? Math.min(free, ec * .72) : free));
     h.style.height = (vis / z) + 'px'; h.style.marginTop = '';
     var gap = h.getBoundingClientRect().top + window.scrollY - top;
     if (gap > .5 && gap < 400) h.style.marginTop = (-gap / z) + 'px';
@@ -1803,7 +1804,8 @@
   var pvT = host.style.getPropertyValue('--pv-top');
   new MutationObserver(function () { var v = host.style.getPropertyValue('--pv-top'); if (v !== pvT) { pvT = v; hero(); } }).observe(host, { attributes: true, attributeFilter: ['style'] });
   window.addEventListener('scroll', scrolled, { passive: true });
-  window.addEventListener('resize', function () { setTimeout(function () { hero(); wides(); relay(); fitWm(); size(); scrolled(); rpPlace(); }, 90); });
+  var larg0 = window.innerWidth;
+  window.addEventListener('resize', function (ev) { if (ev.isTrusted && window.TAOA_GLISSE && TAOA_GLISSE.tactile && window.innerWidth === larg0 && root.classList.contains('nv-une')) return;   /* seule la barre du navigateur a bougé : rien à refaire */ larg0 = window.innerWidth; setTimeout(function () { hero(); wides(); relay(); fitWm(); size(); scrolled(); rpPlace(); }, 90); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitWm(); hero(); wides(); odM = {}; relay(); });
   panel(); apply();
 })();

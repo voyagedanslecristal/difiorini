@@ -10,7 +10,7 @@
   var box, sp, fr, sl, sk, lang = '', H = 0, S = 0, Z = true, ready = false, raf = 0, lastY = -1;
   function L() { var l = B.lang ? B.lang() : 'en'; return UI[l] ? l : 'en'; }
   function el(t, c) { var e = document.createElement(t); if (c) e.className = c; return e; }
-  function navH() { return B.nav ? Math.round(B.nav.getBoundingClientRect().bottom) : 0; }
+  function navH() { if (!B.nav) return 0; var b = Math.round(B.nav.getBoundingClientRect().bottom); return b > 0 ? b : innerWidth <= 760 ? 51 : 48; }   /* page rouverte à mi-chemin : le grand en-tête est encore loin au-dessus ; sans cela la frise prenait des milliers de pixels pendant deux secondes */
   /* le cadre occupe tout l'écran sous l'en-tête, d'un bord à l'autre de la fenêtre */
   /* au téléphone, la barre du navigateur se replie et se déploie : on garde la plus petite hauteur vue, pour que rien ne saute */
   var doigt = !!(window.matchMedia && matchMedia('(hover:none)').matches), vw0 = 0, vh0 = 0, nv0 = 0;

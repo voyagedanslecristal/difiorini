@@ -48,19 +48,32 @@
       var y = c.pied - c.h * .36 - r.top; e._ev = y; e._em = M; if (o.k) e._evb = o.k[tel ? 0 : 1]; var s = o.s ? q(':scope>.ev-s', e) : q(':scope>.gp-fe', e); if (o.s && !s) { s = document.createElement('div'); s.className = 'ev-s'; s.setAttribute('aria-hidden', 'true'); e.insertBefore(s, e.firstChild); }
       if (!s) return; o.v = s; o.y = y; px(s, '--ev-h', (c.h * .36 + (tel ? 12 : 26)) / z); px(s, '--ev-f', o.f[tel ? 0 : 1] / z);
       if (o.s) { px(s, 'left', (M - r.left) / z); px(s, 'width', (W - 2 * M) / z); px(s, 'top', y / z); px(s, 'bottom', -(tel ? 15 : 12) / z); }
-      if (o.a) { var u = q('.bz-lum', e), ur = u && u.getBoundingClientRect(); if (u) { px(u, '--ev-d', (r.top + y - ur.top + (o.d || 0) * z) / z); px(u, '--ev-g', Math.max(0, M - ur.left) / z); px(u, '--ev-r', Math.max(0, ur.right - W + M) / z); } }
+      if (o.a) { var u = q('.bz-lum', e), ur = u && u.getBoundingClientRect(); if (u) { px(u, '--ev-d', (r.top + y - ur.top + (GL && GL.ok ? GL.tr(u) : o.d || 0) * z) / z); px(u, '--ev-g', Math.max(0, M - ur.left) / z); px(u, '--ev-r', Math.max(0, ur.right - W + M) / z); } }
       o.m2 = [s].concat([].slice.call(e.querySelectorAll(o.m))); o.cle = cle;
     });
     var pin = q('.vtb .tb-pin'); if (pin && !q('.ev-t', pin)) { var v = document.createElement('div'); v.className = 'ev-t'; v.setAttribute('aria-hidden', 'true'); pin.appendChild(v); }
     if (window.GP_POSE) window.GP_POSE(); monte();
   }
   /* la lame monte avec ce qu'elle porte, et passe devant le pied des lettres, qui ne bougent pas : tout est en place quand le titre est à mi-hauteur de l'écran */
+  var GL = window.TAOA_GLISSE;
   function monte() {
     var h = innerHeight;
+    if (GL && GL.ok) return monteLie();
     E.forEach(function (o) {
       if (!o.e || !o.m2) return; var r = o.e.getBoundingClientRect(); if (!o.pr && !loin(r)) bientot(); if (r.bottom < -100 || r.top > h * 1.3) return;
       var k = cl((h * .98 - r.top - o.y) / (h * .5)), z = r.width / o.e.offsetWidth || 1, d = calme.matches ? 0 : Math.pow(1 - k, 3) * Math.min(132, h * .17) / z;
       if (Math.abs(d - o.d) < .15 && (d || !o.d)) return; o.d = d; var t = d ? '0 ' + d.toFixed(1) + 'px' : ''; o.m2.forEach(function (x) { x.style.translate = t; });
+    });
+  }
+  /* 30 décembre : la montée est tenue par le défilement lui-même (glisse.js), sans image de retard. Mêmes distances, même courbe. Une fois la lame en place, le mouvement est retiré */
+  function monteLie() {
+    var h = GL.H(), y = scrollY;
+    E.forEach(function (o) {
+      if (!o.e || !o.m2) return; var r = o.e.getBoundingClientRect(); if (!o.pr && !loin(r)) bientot(); if (r.bottom < -innerHeight) return;
+      var z = r.width / o.e.offsetWidth || 1, s0 = r.top - GL.dec(o.e) * z + y + o.y - h * .98, s1 = s0 + h * .5, pose = calme.matches || y > s1 + 4;
+      if (o.gl && o.gl !== o.m2) o.gl.forEach(function (x) { if (pose || o.m2.indexOf(x) < 0) GL.non(x, 'lame'); });
+      if (pose) { if (o.gl) o.m2.forEach(function (x) { GL.non(x, 'lame'); }); o.gl = null; return; }
+      o.m2.forEach(function (x) { GL.va(x, 'lame', 'translate', Math.min(132, h * .17) / z, 0, s0, s1, function (k) { return 1 - Math.pow(1 - k, 3); }); }); o.gl = o.m2;
     });
   }
   var a = 0, n = 0;

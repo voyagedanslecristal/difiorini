@@ -1,5 +1,6 @@
 /* Le mot du jour, dans la ligne de tête de la une (choisi le 21 décembre 2026), voir motjour.js */
 /* la feuille du mot du jour, après le bandeau du lexique, n'est plus montrée */
+html.mj-on .up-pi .up-mj{display:none!important}   /* 30 décembre : il passait un instant dans le Lexique et le faisait grandir de 214 px */
 html.mj-on .gp-mot{display:none!important}
 
 .mjx{position:absolute;z-index:6;display:flex;align-items:baseline;gap:14px;transform:translateY(-50%);text-decoration:none;color:rgba(239,229,211,.82);white-space:nowrap}

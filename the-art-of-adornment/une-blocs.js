@@ -157,7 +157,7 @@
   }
 
   /* ---------- le défilement ---------- */
-  var tk = 0, tire = null;
+  var tk = 0, tire = null, tP = -1;
   function mix(a, c, t) { return 'rgb(' + a.map(function (x, i) { return Math.round(x + (c[i] - x) * t); }).join(',') + ')'; }
   function defile() {
     tk = 0; if (!op || !document.contains(op)) return; var H = innerHeight, t = 0;
@@ -166,8 +166,8 @@
     t += .3 * cl((H - v.top) / (H * .9));
     var f = phr.getBoundingClientRect(); phr.style.setProperty('--w', calme ? 1 : cl((H * .92 - f.top) / (H * .62)).toFixed(3));
     if (fin) { var d = vt.scrollWidth - root.clientWidth; vt.style.setProperty('--vx', (tire !== null ? tire : -d * cl((H * 1.02 - v.top) / (v.height * 1.02 + 60))).toFixed(1)); }
-    if (PP === null) PP = '#EFE5D3';
-    root.style.setProperty('--pp', mix([239, 229, 211], [226, 209, 178], t)); root.style.setProperty('--nv-mo', mix([208, 187, 150], [190, 164, 118], t)); root.style.setProperty('--nv-dk', mix([98, 88, 78], [80, 70, 59], t));
+    if (PP === null) { PP = '#EFE5D3'; tP = -1; }
+    t = Math.round(t * 40) / 40; if (t === tP && PP !== '') return; tP = t; /* la teinte du papier : par petits pas, car chaque changement fait repeindre toute la page */ root.style.setProperty('--pp', mix([239, 229, 211], [226, 209, 178], t)); root.style.setProperty('--nv-mo', mix([208, 187, 150], [190, 164, 118], t)); root.style.setProperty('--nv-dk', mix([98, 88, 78], [80, 70, 59], t));
   }
   /* hors de la une, le papier reprend sa teinte */
   var PP = null; function lin() { if (PP === null) return; if (PP) root.style.setProperty('--pp', PP); else root.style.removeProperty('--pp'); root.style.removeProperty('--nv-mo'); root.style.removeProperty('--nv-dk'); PP = null; }

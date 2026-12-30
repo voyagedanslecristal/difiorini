@@ -128,7 +128,7 @@
     var p = c.w.parentNode, r = p.getBoundingClientRect(), cw = document.documentElement.clientWidth, x0 = 0, x1 = cw, g = r.left, s = 1, m, q, col;
     if (FL && c.nv) { m = /scale\(([\d.]+)\)/.exec(c.nv.style.transform || ''); s = m && +m[1] || 1; if (s !== 1) { q = c.nv.getBoundingClientRect(); q = q.left + q.width / 2; g = q + (r.left - q) / s; } }
     if (FL && innerWidth > 760 && document.documentElement.classList.contains('gpl') && (col = q1('.pv-ct'))) { col = col.getBoundingClientRect(); x0 = Math.max(0, col.left - 48); x1 = Math.min(cw, col.right + 48); }
-    var z = r.width / s / (p.offsetWidth || 1) || 1, W = (x1 - x0) / z, V = innerHeight / z;
+    var z = r.width / s / (p.offsetWidth || 1) || 1, W = (x1 - x0) / z, V = (window.TAOA_GLISSE ? TAOA_GLISSE.H() : innerHeight) / z;
     c.w.style.width = W.toFixed(1) + 'px'; c.w.style.marginLeft = ((x0 - g) / z).toFixed(1) + 'px';
     /* la feuille, en hauteur : elle dépasse le bloc en haut et en bas. T : ce qu'il y a de feuille au-dessus du bloc ; Hs : sa hauteur. La lueur de la flamme s'y peint tout entière (tl : sa toile est à retailler,
        et les grains étalés à recalculer). Posée, on la mesure, avec le bloc : ce qui les déplace tous deux (le calque suivant qui monte) ne change pas leur écart.

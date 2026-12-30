@@ -25,7 +25,7 @@ html.rm3.ra-1 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .m-su button{padding:10px 0!importan
 /* ───── ?ra=2 · le sommaire : les trois titres toujours lisibles, beiges comme le grand mot, à l'encre pour l'essai en scène ;
    son chapeau et « Lire l'article » s'ouvrent dessous ; les œuvres sont sur une même ligne et suivent le doigt ───── */
 html.rm3.ra-2 .nv.nv.nv.nv.nv.nv .n-rk.n-rk{overflow-x:clip!important}
-html.rm3.ra-2 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .ca.ca{touch-action:pan-y!important;transition:padding-bottom .55s cubic-bezier(.3,.7,.2,1)!important}
+html.rm3.ra-2 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .ca.ca{touch-action:pan-y!important;box-sizing:border-box!important;align-content:start!important}
 html.rm3.ra-2 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es .im.im{opacity:1!important;--px:0px;translate:calc(var(--px) + var(--dx,0px)) 0!important;transition:translate .75s cubic-bezier(.3,.75,.2,1)!important;pointer-events:none!important}
 html.rm3.ra-2 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es .im.im.ra-d{--px:104vw}
 html.rm3.ra-2 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es .im.im.ra-g{--px:-104vw}

@@ -15,15 +15,35 @@
     box = document.createElement('div'); box.className = 'tg tg-at'; box.id = 'atlas';
     /* 21 décembre (Laura-Rachel) : « Atlas » s'écrit comme les titres des rubriques, en grandes capitales sur toute la largeur */
     hd = document.createElement('div'); hd.className = 'at-hd'; hd.innerHTML = '<h2 class="at-mj" aria-label="Atlas"></h2>'; box.appendChild(hd);
-    fr = document.createElement('iframe'); fr.title = 'Atlas'; fr.setAttribute('loading', 'lazy'); fr.setAttribute('allowtransparency', 'true'); box.appendChild(fr);
+    fr = document.createElement('iframe'); fr.title = 'Atlas'; fr.setAttribute('loading', 'lazy'); fr.setAttribute('allowtransparency', 'true'); box.appendChild(fr); reserve();
     if (window.TAOA_PRES && matchMedia('(max-width:760px)').matches) TAOA_PRES(box, 2600, load); else if (window.IntersectionObserver) { io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) load(); }, { rootMargin: '1200px 0px' }); io.observe(box); } else load();
   }
   function load() { if (on) return; on = true; if (io) { io.disconnect(); io = null; } var xp = (location.search.match(/[?&](ep|rg|al|tt|ci|tl|fz|bg|vp|fy|lb)=[0-9a-z]+/g) || []).map(function (x) { return x.slice(1); }).join('&'); if (TV !== 'L' && !/[?&]tl=/.test(location.search)) xp += (xp ? '&' : '') + 'tl=0'; fr.src = DIR + 'atlas/?une=1&v=3721' + (/[12]/.test(window.TAOA_EV) ? '&encre=bleu' : '') + (xp ? '&' + xp : ''); fr.addEventListener('load', langue); }
+  /* 30 décembre 2026 (« les parties qui sautent ») : en se préparant, l'atlas annonçait cinq hauteurs de suite (917, 925, 979, 1 518, 1 566 px au téléphone) et la suite de la page sautait à chacune.
+     Sa hauteur finale lui est réservée d'avance (celle de la dernière visite, sinon celle mesurée pour cette largeur). Une fois calme, il prend sa hauteur exacte, hors de l'écran si l'on peut ; ensuite, il la change comme avant */
+  var haut = 0, dit = 0, calmeT = 0, pose = false, bouge = 0, ne = 0; addEventListener('scroll', function () { bouge = Date.now(); }, { passive: true });
+  function cle() { return 'taoa-atlas-h-' + innerWidth + '-' + L(); }
+  function reserve() { var v = 0; try { v = +localStorage.getItem(cle()) || 0; } catch (e) {} if (!(v > 600 && v < 3000)) { var w = innerWidth; v = w <= 760 ? 1572 : w < 1200 ? 994 : 1101; } met(v); }
+  function met(v) { if (haut === v) return; haut = v; fr.style.height = v + 'px'; }
+  function hauteur(v) {
+    if (!ne) ne = Date.now(); dit = v; if (pose) { met(v); return retient(); }
+    if (v > haut) met(v); clearTimeout(calmeT); calmeT = setTimeout(regle, 9000);
+  }
+  function retient() { try { localStorage.setItem(cle(), String(haut)); } catch (e) {} }
+  function regle() {
+    if (dit < haut * .95 && Date.now() - ne < 40000) { calmeT = setTimeout(regle, 2000); return; }   /* il n'a pas fini de se préparer */
+    var r = box.getBoundingClientRect(), d = Math.abs(dit - haut);
+    if (d > 1 && !(r.top > innerHeight || r.bottom < 0 && Date.now() - bouge > 500)) { calmeT = setTimeout(regle, 700); return; }   /* il est à l'écran : on attend qu'il n'y soit plus */
+    var n = box.nextElementSibling, y = n && n.getBoundingClientRect().top; met(dit); if (r.bottom < 0 && n) { y = n.getBoundingClientRect().top - y; if (Math.abs(y) > 1) window.scrollBy({ top: y, behavior: 'instant' }); }
+    pose = true; retient();
+  }
+  /* une main posée sur l'atlas (une fiche ouverte, une liste) : il prend tout de suite la hauteur qu'il demande */
+  addEventListener('blur', function () { if (box && document.activeElement === fr && !pose && dit) { clearTimeout(calmeT); pose = true; } });
   function langue() { if (fr && fr.contentWindow) fr.contentWindow.postMessage({ taoaAtlas: 'l', l: L() }, location.origin); }
   window.addEventListener('message', function (ev) {
     if (ev.origin !== location.origin || !fr || ev.source !== fr.contentWindow || !ev.data) return;
     var d = ev.data;
-    if (d.taoaAtlas === 'h' && d.h > 200) { var v = d.h + 'px'; if (fr.style.height !== v) fr.style.height = v; }
+    if (d.taoaAtlas === 'h' && d.h > 200) hauteur(d.h);
     if (d.taoaAtlas === 'w') { var dy = +d.dy || 0, dx = +d.dx || 0; if (dy || dx) window.scrollBy({ left: dx, top: dy, behavior: d.doux ? 'smooth' : 'auto' }); }   /* la molette sur l'atlas fait défiler la page */
     if (d.taoaAtlas === 'e' && /^[a-z0-9-]{1,80}$/.test(d.slug)) { var t = document.createElement('a'); t.href = DIR + d.slug; t.dataset.slug = d.slug; t.style.display = 'none'; host.appendChild(t); t.click(); if (t.parentNode) t.parentNode.removeChild(t); }
   });

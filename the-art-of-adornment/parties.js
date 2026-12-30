@@ -373,7 +373,7 @@
     /* le mot du jour devient une feuille à lui : il sort du bandeau du lexique, avec la même mise en page */
     var mj = ct.querySelector('.up-pi .up-mj');
     if (mj && !ct.querySelector('.gp-mot')) { var w = document.createElement('div'); w.className = 'gp-mot'; w.innerHTML = '<div class="up-st"></div>'; w.firstChild.appendChild(mj); var pi = ct.querySelector('.up-pi'); pi.parentNode.insertBefore(w, pi.nextSibling); }
-    CQ_N = ct.children.length; CQ.forEach(function (c) { c.els.forEach(function (e) { e.style.transform = e.style.translate = e.style.opacity = ''; }); });
+    CQ_N = ct.children.length; CQ.forEach(function (c) { c.els.forEach(function (e) { e.style.transform = e.style.translate = e.style.opacity = ''; if (GL) { GL.non(e, 'entre'); GL.non(e, 'sous'); } }); });
     var cur = null; CQ = [];
     Array.prototype.forEach.call(ct.children, function (e) {
       if (e.querySelector('.vit') || e.classList.contains('pv-ft')) cur = false;
@@ -393,8 +393,11 @@
      le bord de chaque feuille est à la même distance de son titre ; combien la feuille dépasse au-dessus de son bloc, selon le bloc */
   function petitE() { return innerWidth <= 760; }
   function EV() { return H.classList.contains('ev'); }
+  /* 30 décembre : les mouvements des feuilles sont tenus par le défilement lui-même (glisse.js), quand le navigateur sait le faire et que les encarts sont sous verre */
+  var GL = window.TAOA_GLISSE; function lie() { return !!(GL && GL.ok && EV()); }
   /* le haut et le bas d'un bloc au repos, sans les décalages en cours */
-  function repos(e) { var q = e.getBoundingClientRect(), k = q.width / (e.offsetWidth || q.width) || 1, t = e.style.transform.match(/translateY\(([-\d.]+)/), l = e.style.translate.split(' ')[1], d = ((t ? +t[1] : 0) + (parseFloat(l) || 0)) * k; return { h: q.height, haut: q.top - d, bas: q.bottom - d, z: k }; }
+  function repos(e) { if (lie()) { var g = e.getBoundingClientRect(), w = g.width / (e.offsetWidth || g.width) || 1, o = GL.dec(e) * w; return { h: g.height, haut: g.top - o, bas: g.bottom - o, z: w }; }
+     var q = e.getBoundingClientRect(), k = q.width / (e.offsetWidth || q.width) || 1, t = e.style.transform.match(/translateY\(([-\d.]+)/), l = e.style.translate.split(' ')[1], d = ((t ? +t[1] : 0) + (parseFloat(l) || 0)) * k; return { h: q.height, haut: q.top - d, bas: q.bottom - d, z: k }; }
   /* sous la lame d'un encart, ce qu'elle dépasse de son bloc (encart-verre.js) */
   function sousLame(e) { return e._evb != null ? e._evb : petitE() ? 14 : 20; }
   /* la partie d'avant qui se voit : le mot du jour, caché sur la une, ne compte pas */
@@ -406,10 +409,10 @@
   function poseCalques() {
     CQ.forEach(function (c, i) { if (!c.f) return; var e = c.els[0], av = avant(i), D = c.d = depasse(c, av), pt = petitE();
       if (!c.sec) { var ici = pt || (av && av.sec && av.els[0]._ev != null) ? -D + 'px' : ''; c.f.style.top = ici; if (c.om) c.om.style.top = ici; }
-      var r = e.getBoundingClientRect(), z = r.width / (e.offsetWidth || r.width) || 1, b = { bottom: r.bottom };
+      var r = e.getBoundingClientRect(), z = r.width / (e.offsetWidth || r.width) || 1, b = { bottom: r.bottom }, o = lie() ? GL.dec(e) * z : 0;   /* o : le décalage en cours, retiré des places retenues : la hauteur des feuilles ne varie plus pendant qu'on défile */
       c.els.forEach(function (x) { var q = x.getBoundingClientRect(); if (q.height > 0 && q.bottom > b.bottom) b = q; });
       /* la mesure se fait sans les décalages en cours */
-      c.z = z; c.h = b.bottom - r.top; c.t0 = r.top; c.b0 = b.bottom;
+      c.z = z; c.h = b.bottom - r.top; c.t0 = r.top - o; c.b0 = b.bottom - o; c.T = c.t0 + scrollY; c.B = c.b0 + scrollY;
       if (!c.sec) { c.f.style.height = (c.h / z + D) + 'px'; return; }
       /* les ajouts : une feuille plus petite, dans les marges de la page */
       var col = document.querySelector('.pv-ct').getBoundingClientRect(), m = CQM[CQ_V] || 48, L = col.left - m, W = col.width + 2 * m;
@@ -429,8 +432,30 @@
       /* 23 décembre (Laura-Rachel) : « il y a une tranche plus claire bizarre ici » : après ses encarts, le grand calque s'arrêtait en fondu juste au-dessus du calque suivant, la page nue entre les deux faisait une marche. Il se prolonge maintenant sous le calque suivant et s'y fond. */
       var gs = CQ[j]; if (bas != null && gs && gs.f && !gs.sec && gs.t0 != null && gs.t0 > c.t0) { c.f.style.height = ((gs.t0 - c.t0 + 330) / c.z + c.d) + 'px'; return; }
       if (bas != null && bas > c.b0) c.f.style.height = ((bas - c.t0 + 80) / c.z + c.d) + 'px'; });
+    if (lie()) reperes(); derY = null;
+  }
+  /* 30 décembre 2026 : à quels défilements chaque feuille arrive, et à quels défilements celle de dessous ralentit. Mêmes distances et même courbe que pasCalques, sans retard d'image */
+  function reperes() {
+    var H = GL.H(), y = derR = scrollY;
+    /* seules les parties voisines de l'écran ont un mouvement en cours : loin de lui, il est retiré, et la mémoire du téléphone reste libre */
+    var pres = function (c) { return c.T - y < 3.5 * H && c.B - y > -2.5 * H; };
+    CQ.forEach(function (c, i) { if (!c.f || c.T == null) return; c.y0 = c.T - (c.d || 0); c.S = 0;
+      if (!pres(c)) c.els.forEach(function (e) { GL.non(e, 'entre'); GL.non(e, 'sous'); });
+      if (c.sec) return;
+      if (pres(c)) c.els.forEach(function (e) { GL.va(e, 'entre', 'transform', 34, 0, c.y0 - H, c.y0, ease); });
+      var sous = petitE() ? avant(i) : CQ[i - 1]; if (!sous) return;
+      var S = c.S = Math.max(H * 0.3, Math.min(H * 0.62, (sous.sec ? H * 0.5 : (sous.h || H) - H * 0.06))), K = Math.min(S * 0.55, (c.h || H) * 0.8, sous.sec ? (sous.h || H) * 0.25 : H);
+      if (pres(sous)) sous.els.forEach(function (e) { GL.va(e, 'sous', 'translate', 0, Math.round(K), c.y0 - S, c.y0, ease); });
+    });
+  }
+  /* il ne reste au script que la clarté des feuilles, par centièmes, et seulement quand la page a bougé */
+  var derY = null, derR = 0;
+  function pasClarte() {
+    if (scrollY === derY) return; derY = scrollY; var H = GL.H(); if (Math.abs(derY - derR) > H * .5) reperes();
+    CQ.forEach(function (c) { if (!c.f || c.y0 == null) return; var top = c.y0 - derY, a = (c.S ? ease((c.S - top) / c.S) : ease((H - top) / H)).toFixed(2); if (a === c.a) return; c.a = a; c.f.style.setProperty('--gp-a', a); if (c.om) c.om.style.setProperty('--gp-a', a); });
   }
   function pasCalques() {
+    if (lie()) return pasClarte();
     var H = innerHeight;
     CQ.forEach(function (c, i) { if (!c.f) return;
       var top = c.els[0].getBoundingClientRect().top - (c.d == null ? depasse(c, avant(i)) : c.d);
@@ -507,6 +532,8 @@
     if (M === 'f') { nuit(); setInterval(nuit, 1600); }
     pret = true; window.GP_PAS = pas; if (M === 'l') window.GP_POSE = poseCalques; pas();
     setInterval(mesure, 1500); addEventListener('resize', mesure);
+    /* une partie change de hauteur (caractères, atlas) : les repères suivent dans la même image */
+    if (M === 'l' && lie() && window.ResizeObserver) { var ro = new ResizeObserver(function () { poseCalques(); }), vus = []; var suivre = function () { CQ.forEach(function (c) { c.els.forEach(function (e) { if (vus.indexOf(e) < 0) { vus.push(e); ro.observe(e); } }); }); }; suivre(); setInterval(suivre, 1000); }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', depart); else depart();
 })();
