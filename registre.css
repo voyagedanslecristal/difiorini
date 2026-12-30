@@ -167,15 +167,12 @@ html:lang(zh) .ag-som button,html:lang(zh) .ag-pt,html:lang(zh) .ag-sv h4,html:l
 /* 30 décembre : le menu dit Research, Strategy, Creation. Les trois mots sous le nom ne se montrent plus que là où les liens sont repliés (téléphone, page descendue) : jamais écrits deux fois */
 @media (min-width:721px){html body nav.glass-nav .nav-sub{display:none}}
 @media (max-width:720px){html body nav.glass-nav:not(.nav-scrolled) .nav-sub{display:none}
-/* menu du téléphone : les deux pages rangées sous Research */
+/* menu du téléphone : Études rangée sous Strategy, Écriture sous Creation */
 .mmenu>button.sous{padding:8px 0 8px 24px;font-size:21px}
 /* le menu compte deux lignes de plus : sur un écran court, il se resserre pour garder les langues en vue */
 @media (max-height:720px){.mmenu{padding-top:112px!important}.mmenu>button{padding:11px 0 9px}.mmenu>button.sous{padding:7px 0 6px 24px}}
-/* la Bibliothèque garde tout l'écran du téléphone : ses pages sœurs sont dans le menu */
-body.bib-page .cd-bar{display:none!important}
-/* les trois mots de Research tiennent dans l'écran : pas de fondu au bord droit, qui laisserait voir le papier de la page Écriture */
-.cd-bar.cd-Research{-webkit-mask-image:none;mask-image:none}}
-@media (max-width:340px){.cd-bar.cd-Research{gap:13px;padding:0 12px}}
+/* les deux mots de Strategy tiennent dans l'écran : pas de fondu au bord droit ; pas de fondu non plus sur les pages de papier (Écriture), il laisserait voir le papier */
+.cd-bar.cd-Strategy,body.paper .cd-bar{-webkit-mask-image:none;mask-image:none}}
 /* sur les pages de papier (Bibliothèque, Écriture), la seconde barre prend le noir plein de la barre du haut */
 @media (min-width:721px){html body.paper .cd-bar{background:#0c0b0a!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
 /* entre téléphone et grand écran, la seconde barre se resserre pour tenir entière (ses deux bouts étaient coupés vers 800 px) ; si elle dépasse encore, elle part du bord gauche et se fait défiler */
@@ -183,3 +180,8 @@ body.bib-page .cd-bar{display:none!important}
 html body .cd-bar::-webkit-scrollbar{display:none}html body .cd-bar .dot{display:none}
 html body .cd-bar>:first-child{margin-left:auto}html body .cd-bar>:last-child{margin-right:auto}
 html body .cd-bar button:not(.aw){letter-spacing:2.2px}}
+/* avec Écriture au bout, la barre de Création se resserre encore sous 800 px, puis sous 740 px, pour tenir entière */
+@media (min-width:721px) and (max-width:800px){html body .cd-bar{gap:12px;padding:0 16px}html body .cd-bar button:not(.aw){letter-spacing:2px;font-size:9.5px}html body .cd-bar button.aw{font-size:16px}}
+@media (min-width:721px) and (max-width:740px){html body .cd-bar{gap:10px;padding:0 14px}}
+/* la barre de Strategy n'a que deux mots : elle garde son air et son point, à toutes les largeurs */
+@media (min-width:721px) and (max-width:960px){html body .cd-bar.cd-Strategy{gap:26px}html body .cd-bar.cd-Strategy .dot{display:inline}html body .cd-bar.cd-Strategy button{letter-spacing:2.8px;font-size:10px}}
