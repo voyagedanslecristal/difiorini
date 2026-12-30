@@ -53,7 +53,7 @@
     } else {
       P = L; Q = K; cle = c; mes = ''; M = []; I = J = V = 0; if (box) box.remove();
       box = bloc('fv-b'); box.setAttribute('aria-hidden', 'true'); fond = box.appendChild(bloc('fv-g')); ax = box.appendChild(bloc('fv-a')); fil = ax.appendChild(bloc('fv-l')); rouge = ax.appendChild(bloc('fv-r'));
-      P.forEach(function (p) { p.m = mot('fv-n', p.n, p); p.e.forEach(function (e) { e.o = mot('fv-e', e.n, e); }); }); Q.forEach(function (x) { x.o = mot('fv-e', x.n, x); });
+      P.forEach(function (p) { p.m = mot('fv-n', p.n, p); p.e.forEach(function (e) { e.o = mot('fv-e', e.n, e); e.o.fixe = true; }); }); Q.forEach(function (x) { x.o = mot('fv-e', x.n, x); x.o.fixe = true; });
       document.body.appendChild(box);
     }
     var k = [w, innerHeight, nav, bf].join(); if (k !== mes) { mes = k; mesure(bf); }
@@ -62,15 +62,17 @@
   function mot(c, t, e) { var x = document.createElement('p'); x.className = c; x.appendChild(document.createElement('span')).textContent = t; x.addEventListener('click', function () { aller(e); }); ax.appendChild(x); var m = { x: x, y: 0, b: 0, v: 0, h: 0 }; M.push(m); return m; }
 
   /* la place, une fois pour toutes : tout contre la fenêtre, le fil dans la gouttière et les noms sur la feuille, ou tout du même côté de son bord si elle est trop étroite ou trop large.
-     Si la fenêtre est basse, on serre d'abord les blancs (--s), puis un peu la lettre (--k), puis l'italique s'en va (.fv-se) */
+     Si la fenêtre est basse, on serre d'abord les blancs (--s), puis à peine la lettre (--k) ; et si cela ne suffit pas, l'encart s'écrit en seconde ligne, à côté de son nom (.fv-se) :
+     il est toujours là (« les encarts indiqués en italiques n'apparaissent plus », 30 décembre) */
   function mesure(bf) {
+    if (!ax.offsetHeight) { mes = ''; return; }   /* barre masquée (la frise en immersion) : rien à mesurer, on y revient */
     var x = 9, n = 21; if (bf >= 16 && bf <= 25) { x = Math.round(bf / 2); n = bf + 5; } else if (bf > 4 && bf < 39) { x = bf + 6; n = x + 12; }
     H.style.setProperty('--fv-x', x + 'px'); H.style.setProperty('--fv-n', n + 'px');
     var N = P.length - 1, d, sans = false, noms, enc, fin;
     function regle(a, b) { box.style.setProperty('--s', a.toFixed(3)); box.style.setProperty('--k', b.toFixed(3)); }
-    function besoin() { M.forEach(function (m) { m.h = m.x.offsetHeight; }); noms = enc = fin = 0; P.forEach(function (p) { noms += p.m.h; p.e.forEach(function (e) { enc = Math.max(enc, e.o.h); }); }); Q.forEach(function (x) { fin = Math.max(fin, x.o.h); }); return noms + (sans ? 0 : Math.max(enc, fin + 30)); }
-    function ajuste() { regle(1, 1); var a = besoin(); if (a <= d) return true; regle(.15, 1); var b = besoin(); if (b <= d) regle(.15 + .85 * (d - b) / Math.max(1, a - b), 1); else regle(.15, Math.max(.87, d / b)); return besoin() <= d + 1; }
-    X = innerHeight - Math.max(48, nav) - 52; d = X - 16 * N;
+    function besoin() { M.forEach(function (m) { m.h = m.x.offsetHeight; }); noms = enc = fin = 0; P.forEach(function (p) { noms += p.m.h; p.e.forEach(function (e) { enc = Math.max(enc, e.o.h); }); }); Q.forEach(function (x) { fin = Math.max(fin, x.o.h); }); return noms + (sans ? 0 : Math.max(enc, fin + 18)); }
+    function ajuste() { regle(1, 1); var a = besoin(); if (a <= d) return true; regle(.15, 1); var b = besoin(); if (b <= d) regle(.15 + .85 * (d - b) / Math.max(1, a - b), 1); else regle(.15, Math.max(sans ? .87 : .95, d / b)); return besoin() <= d + 1; }
+    X = innerHeight - Math.max(48, nav) - 52; d = X - 14 * N;
     box.classList.remove('fv-se'); if (!ajuste()) { sans = true; box.classList.add('fv-se'); ajuste(); }
     blancs = Math.max(12, Math.floor((X - noms - (sans ? 0 : enc)) / N)); fil.style.height = X + 'px'; places(); pose = false;
   }
@@ -78,14 +80,16 @@
   function places() {
     var y = 0, sans = box.classList.contains('fv-se'), g = blancs, N = P.length - 1, r0 = 0, r1 = X, S = 0;
     /* la visite, au pied : si elle manque de place, les blancs se resserrent pour elle */
-    if (V && !sans) { S = P.reduce(function (t, p) { return t + p.m.h; }, 0); g = Math.max(12, Math.min(g, Math.floor((X - S - 30 - Q[V - 1].o.h) / N))); }
+    if (V && !sans) { S = P.reduce(function (t, p) { return t + p.m.h; }, 0); g = Math.max(12, Math.min(g, Math.floor((X - S - 18 - Q[V - 1].o.h) / N))); }
     P.forEach(function (p, n) {
-      var on = n === I && !V, y0 = y; p.m.b = y; y += p.m.h; p.e.forEach(function (e, j) { e.o.b = y; e.on = on && j === J; }); if (on && !sans && p.e[J]) y += p.e[J].o.h;
+      var on = n === I && !V, y0 = y; p.m.b = y; y += p.m.h; p.e.forEach(function (e, j) { e.o.b = sans ? Math.max(0, Math.min(y0, X - e.o.h)) : y; e.on = on && j === J; }); if (on && !sans && p.e[J]) y += p.e[J].o.h;
       if (on) { r0 = n ? y0 - g / 2 : 0; r1 = n < N ? y + g / 2 : X; } y += g;
     });
-    Q.forEach(function (x) { x.o.b = y - g + Math.max(30, Math.min(46, X - y + g - x.o.h)); });
-    if (V) { r0 = y - g + 12; r1 = X; }
+    Q.forEach(function (x) { x.o.b = sans ? X - x.o.h : y - g + Math.max(18, Math.min(46, X - y + g - x.o.h)); });
+    if (V) { r0 = sans ? X - Q[V - 1].o.h : y - g + 9; r1 = X; }
     G = [{ b: Math.round(r0) }, { b: Math.round(r1) }].map(function (n, i) { return { b: n.b, y: rouge.G ? rouge.G[i].y : n.b, v: rouge.G ? rouge.G[i].v : 0 }; }); rouge.G = G;
+    /* l'italique ne glisse pas : il s'écrit à sa place, et n'en change que lorsqu'il s'ouvre */
+    P.forEach(function (p) { p.e.forEach(function (e) { if (e.on) e.o.x.style.top = e.o.b + 'px'; }); }); if (V) Q[V - 1].o.x.style.top = Q[V - 1].o.b + 'px';
     P.forEach(function (p, n) { p.m.x.classList.toggle('on', n === I && !V); p.m.x.classList.toggle('lu', n < I || !!V); p.e.forEach(function (e) { e.o.x.classList.toggle('on', e.on); }); }); Q.forEach(function (x, k) { x.o.x.classList.toggle('on', V === k + 1); });
   }
   /* le glissement : un ressort sans rebond, qui repart de là où il est si l'on change d'avis en route ; à l'arrivée, le pixel juste */
@@ -113,7 +117,7 @@
     if (E[j]) { var d0 = j ? E[j - 1].bottom - m : T[i], d1 = E[j].top - m; encre(P[i].e[j].o, d1 <= d0 ? 1 : borne(-d0 / (d1 - d0))); }
     Q.forEach(function (x, k) { encre(x.o, borne(.35 - TQ[k] / (h * .3))); }); P.forEach(function (p, n) { encre(p.m, n ? borne(1 - T[n] / (h * .3)) : 1); });
     if (!pose) { M.concat(G).forEach(function (o) { o.y = o.b; o.v = 0; }); }
-    M.forEach(function (o) { if (glisse(o, dt) || !pose) o.x.style.transform = 'translate3d(0,' + o.y.toFixed(2) + 'px,0)'; });
+    M.forEach(function (o) { if (o.fixe) return; if (glisse(o, dt) || !pose) o.x.style.transform = 'translate3d(0,' + o.y.toFixed(2) + 'px,0)'; });
     var a = glisse(G[0], dt), b = glisse(G[1], dt); if (a || b || !pose) rouge.style.transform = 'translate3d(0,' + G[0].y.toFixed(2) + 'px,0) scaleY(' + Math.max(0, G[1].y - G[0].y).toFixed(2) + ')'; pose = true;
     /* tout commence avec la feuille de la première partie */
     var c = Math.max(0, Math.round(t0)); if (c !== box.c) { box.c = c; var o = Math.max(48, nav); fond.style.transform = 'translate3d(0,' + Math.max(0, c - o) + 'px,0)'; ax.style.clipPath = c > o + 24 ? 'inset(' + (c - o - 24) + 'px 0 0 0)' : 'none'; }

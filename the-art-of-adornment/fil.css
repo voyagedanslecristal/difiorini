@@ -15,7 +15,8 @@ html.fv-vu :is(.fv-g,.fv-a){opacity:1}
 .fv-l,.fv-r{position:absolute;left:var(--fv-x);top:0;width:1px;background:rgba(60,48,34,.42)}
 /* le rouge de la partie ouverte, celui de la barre du haut : un seul trait, qui glisse d'une partie à l'autre */
 .fv-r{margin-left:-.5px;width:2px;height:1px;background:#A12C1C;transform-origin:0 0;will-change:transform}
-.fv-a p{position:absolute;top:0;left:calc(var(--fv-n) - 4px);margin:0;writing-mode:vertical-rl;white-space:nowrap;cursor:pointer;will-change:transform}
+.fv-a p{position:absolute;top:0;left:calc(var(--fv-n) - 4px);margin:0;writing-mode:vertical-rl;white-space:nowrap;cursor:pointer}
+.fv-a .fv-n{will-change:transform}
 html.fv-vu .fv-n,html.fv-vu .fv-e.on{pointer-events:auto}
 /* le fond des lettres déborde sur les côtés : sans cela, Safari rogne les accents et les jambages */
 .fv-n span,.fv-e span{padding-left:5px;padding-right:5px}
@@ -26,10 +27,13 @@ html.fv-vu .fv-n,html.fv-vu .fv-e.on{pointer-events:auto}
 .fv-n span{background:linear-gradient(180deg,var(--fa) calc(var(--u,0%) - 14%),#63584A calc(var(--u,0%) + 14%));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .fv-n:hover span{-webkit-text-fill-color:#1F1B17}
 
-/* l'encart que l'on regarde, en italique après sa rubrique, s'il a la place (.fv-se : sans) ; il paraît quand les noms se sont écartés, et s'en va avant qu'ils reviennent ; sa largeur est donnée : Safari la calcule mal pour un texte vertical */
+/* l'encart que l'on regarde, en italique après sa rubrique, s'il a la place (sinon .fv-se, plus bas) ; il paraît quand les noms se sont écartés, et s'en va avant qu'ils reviennent ; sa largeur est donnée : Safari la calcule mal pour un texte vertical */
 .fv-a .fv-e{box-sizing:border-box;width:calc(clamp(14.5px,1.12vw,17px) + 8px);margin-left:-1px;padding:11px 4px 0!important;font:italic 400 calc(clamp(14.5px,1.12vw,17px)*var(--k,1))/1 'EB Garamond','Noto Serif SC',serif;letter-spacing:.02em;opacity:0;transition:opacity .16s}
 .fv-a .fv-e.on{opacity:1;transition:opacity .5s .32s}
-.fv-se .fv-e{display:none}
+/* fenêtre basse : en seconde ligne, à côté du nom, et le fond s'élargit d'autant */
+.fv-a{--fv-2:calc(clamp(11.5px,.87vw,13.5px) + 5px)}
+.fv-se .fv-a .fv-e{padding-top:0!important;margin-left:var(--fv-2)}
+.fv-b.fv-se .fv-g{width:calc(var(--fv-n) + 44px)}
 .fv-a .fv-e:lang(zh){font-size:calc(clamp(12.5px,.94vw,14.5px)*var(--k,1))}
 .fv-e span{background:linear-gradient(180deg,#2E2822 calc(var(--u,0%) - 14%),#6B5F4F calc(var(--u,0%) + 14%));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 
