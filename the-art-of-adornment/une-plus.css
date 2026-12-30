@@ -516,17 +516,14 @@ html body nav.tb.tb.tb.tb .hd-2 a{margin-bottom:0}
 html body nav.tb.tb.tb.tb .hd-2 a.tb-xb:not(.tb-xb+.tb-xb)::before{bottom:0}
 }
 
-/* 30 décembre 2026, sur téléphone : le menu et la loupe, au trait fin, posés sur la ligne du titre et à la hauteur de ses capitales ; ils se tracent une fois, à l'arrivée sur la page */
+/* 30 décembre 2026, sur téléphone : le menu et la loupe, au trait fin, au milieu de l'en-tête (entete-mobile.css) ; ils se tracent une fois, à l'arrivée sur la page */
 @media (max-width:900px){
 nav.tb .hd-b,nav.tb .hd-s2{-webkit-tap-highlight-color:transparent}
 nav.tb .hd-b:active svg,nav.tb .hd-s2:active svg{opacity:.5}
 }
-@media (max-width:760px){
-html.tt-on nav.tb.tb:not(.sc) .hd-b,html.tt-on nav.tb.tb:not(.sc) .hd-s2{align-self:start;height:34px;margin-top:calc(min(76vw,100vw - 92px,430px)*.0379 - 17.5px)}
-}
 @media (max-width:900px) and (prefers-reduced-motion:no-preference){
 nav.tb .hd-b path,nav.tb .hd-s2 circle,nav.tb .hd-s2 path{animation:hd-trace .7s .25s cubic-bezier(.3,.6,.2,1) backwards}
-nav.tb .hd-b path:nth-child(2){animation-delay:.35s}nav.tb .hd-b path:nth-child(3){animation-delay:.45s}
+nav.tb .hd-b path:nth-child(2){animation-delay:.35s}
 nav.tb .hd-s2 path{animation-duration:.35s;animation-delay:.85s}
 }
 @keyframes hd-trace{from{stroke-dasharray:1 1.1;stroke-dashoffset:1.05;opacity:0}20%{opacity:1}to{stroke-dasharray:1 1.1;stroke-dashoffset:0;opacity:1}}

@@ -19,7 +19,7 @@
 /* Le pli de l'en-tête, en douceur (demande du 22 décembre 2026 : « le menu ne doit pas sauter et disparaître d'un coup »).
    Sur ordinateur, le grand en-tête de la une ne disparaît plus au premier tour de molette : il monte avec la page, comme imprimé sur le tableau,
    jusqu'à ce que sa ligne des rubriques touche le haut de l'écran (window.TAOA_PLI, lu par essai.js) ; là, la barre repliée prend sa place
-   en fondu. En remontant, le grand en-tête redescend de même. Au téléphone, rien ne change. */
+   en fondu. En remontant, le grand en-tête redescend de même. Au téléphone : entete-mobile.js. */
 (function () {
   var H = document.documentElement, mq = window.matchMedia('(min-width:901px)'), nav = null, pli = 0, f = 0;
   function trouve() { return nav || (nav = document.querySelector('nav.glass-nav.tb')); }
@@ -32,6 +32,7 @@
     if (v > 60) pli = v;
   }
   function regle() {
+    if (!mq.matches && H.classList.contains('em')) return;   /* au téléphone, la une a son propre pli : entete-mobile.js */
     window.TAOA_PLI = mq.matches && pli ? pli : 0;
     var n = trouve(); if (!n) return;
     var ov = n.classList.contains('ov') && mq.matches && H.classList.contains('nv-une');
