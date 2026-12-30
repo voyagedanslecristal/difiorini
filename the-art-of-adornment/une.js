@@ -103,8 +103,11 @@
     var h = host.querySelector('.hr-f'), sl = h && h.querySelector('.hr-sl'); if (!sl || sl.firstChild) return;
     sl.appendChild(mq.matches ? image(cur) : diapo(cur)); fig.textContent = ''; fig.appendChild(figure(cur));
     var n = el('div', 'hr-n'); O.forEach(function (o, i) { var b = el('button'); b.type = 'button'; b.setAttribute('aria-label', credit(o)); b.addEventListener('click', function (e) { e.stopPropagation(); if (mq.matches) tenu = true; else repos = REPOS; aller(i); }); n.appendChild(b); }); h.appendChild(n);
-    legende(h, cur); prevoir(); court(h); doigt(h);
+    legende(h, cur); prevoir(); court(h); doigt(h); var pi = sl.querySelector('img'); if (pi.complete && pi.naturalWidth) posee(); else pi.addEventListener('load', posee);
   }
+  /* pour lumiere.js : le tableau est en place, ou il s'en va */
+  function posee() { if (scrollY > innerHeight * .6 || document.hidden) return; var h = host.querySelector('.hr-f'), l = h ? h.querySelectorAll('.hr-sl img') : []; if (l.length) dispatchEvent(new CustomEvent('une-posee', { detail: { une: h, image: l[l.length - 1] } })); }
+  function part() { dispatchEvent(new CustomEvent('une-part')); }
   /* au téléphone, une phrase suffit sous le titre */
   function court(h) { var s = h.querySelector('.hr-s'), n = host.querySelector('.pv-lw .pv-sd .pv-n'); if (!s || !n || s.querySelector('.hr-cx')) return; var a = el('span', 'hr-lx'), b = el('span', 'hr-cx'); while (s.firstChild) a.appendChild(s.firstChild); b.textContent = n.textContent; s.appendChild(a); s.appendChild(b); }
   function aller(i, seul) {
@@ -112,8 +115,8 @@
     var h = host.querySelector('.hr-f'), sl = h && h.querySelector('.hr-sl'); if (!sl) return; clearTimeout(minuteur); /* un choix de la main n'est jamais doublé par le passage automatique */ var j = ++jeton, im = image(i, 'une-in'), mk = new Image(), mf = new Image(); mk.src = 'une-' + O[i].k + '-tete.webp'; mf.src = 'une-' + O[i].k + '-fil.webp?v=2210';
     Promise.all([im.decode ? im.decode() : 0, mq.matches && mk.decode ? mk.decode() : 0, mq.matches && mf.decode ? mf.decode().catch(function () {}) : 0]).then(function () {
       if (j !== jeton || !sl.isConnected) return; if (i === cur) { prevoir(); return; } cur = i; dispatchEvent(new CustomEvent('une-tableau', { detail: { seul: seul, essai: O[i].e } }));
-      [].forEach.call(fig.querySelectorAll(':scope > i'), function (e) { e.className = 'une-out'; }); fig.appendChild(figure(i, 'une-in')); sl.appendChild(im); legende(h, i); ranger(); prevoir();
-      clearTimeout(attente); attente = setTimeout(function () { while (sl.children.length > 1) sl.removeChild(sl.firstChild); var vx = fig.querySelectorAll(':scope > i'); for (var q = 0; q < vx.length - 1; q++) { if (vx[q]._fil) vx[q]._fil.remove(); fig.removeChild(vx[q]); } }, FONDU + 150);
+      part(); [].forEach.call(fig.querySelectorAll(':scope > i'), function (e) { e.className = 'une-out'; }); fig.appendChild(figure(i, 'une-in')); sl.appendChild(im); legende(h, i); ranger(); prevoir();
+      clearTimeout(attente); attente = setTimeout(function () { while (sl.children.length > 1) sl.removeChild(sl.firstChild); var vx = fig.querySelectorAll(':scope > i'); for (var q = 0; q < vx.length - 1; q++) { if (vx[q]._fil) vx[q]._fil.remove(); fig.removeChild(vx[q]); } posee(); }, FONDU + 150);
     }, function () { if (j === jeton) prevoir(); });
   }
   /* TÉLÉPHONE (24 décembre 2026, « il faut que les articles à la une défilent ») : les essais glissent de droite à gauche, seuls ou sous le doigt, le titre avec son tableau.
@@ -134,10 +137,10 @@
   function passer(h, i, im, sens, x, ms, seul) {
     var sl = h.querySelector('.hr-sl'), W = h.offsetWidth, vieux = [].filter.call(sl.children, function (o) { return o !== im; }), tx = h.querySelector('.hr-t'), ct = h.querySelector('.hr-c'), c = ms > 600 ? DOUX : VIF, o0 = Math.max(0, 1 - Math.abs(x) / W * 1.8);
     var doux = calme && ms > 600;   /* « Réduire les animations » sur le téléphone : la une avance quand même, en fondu ; sous le doigt, elle glisse */
-    passe = true; cur = i; clearTimeout(minuteur);
+    passe = true; cur = i; clearTimeout(minuteur); part();
     if (doux) sens = 0; else vieux.forEach(function (o) { decale(o, -sens * W); anime(o, [{ translate: x + 'px' }, { translate: -sens * W + 'px' }], ms, c); anime(mot(o), [{ translate: x * LOIN + 'px' }, { translate: -sens * W * LOIN + 'px' }], ms, c); });
     if (!doux) anime(mot(im), [{ translate: (x + sens * W) * LOIN + 'px' }, { translate: '0px' }], ms * 1.5, c);
-    decale(im, 0); anime(im, doux ? [{ opacity: 0 }, { opacity: 1 }] : [{ translate: x + sens * W + 'px' }, { translate: '0px' }], ms, doux ? 'ease' : c).then(function () { vieux.forEach(function (o) { o.remove(); }); passe = false; prevoir(); });
+    decale(im, 0); anime(im, doux ? [{ opacity: 0 }, { opacity: 1 }] : [{ translate: x + sens * W + 'px' }, { translate: '0px' }], ms, doux ? 'ease' : c).then(function () { vieux.forEach(function (o) { o.remove(); }); passe = false; prevoir(); posee(); });
     anime(ct, [{ opacity: o0 }, { opacity: 0 }], ms * .35, 'linear').then(function () { legende(h, i); anime(ct, [{ opacity: 0 }, { opacity: 1 }], ms * .5, 'ease'); });
     [].forEach.call(h.querySelectorAll('.hr-n button'), function (b, k) { b.setAttribute('aria-current', k === i ? 'true' : 'false'); });
     anime(tx, [{ opacity: o0, translate: x * .6 + 'px' }, { opacity: 0, translate: -sens * W * .35 + 'px' }], ms * .35, 'ease-in').then(function () {
@@ -157,7 +160,7 @@
     h.addEventListener('touchstart', function (e) { bouge = 0; if (mq.matches || passe || main || e.touches.length > 1) return; var t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; t0 = Date.now(); dx = axe = 0; vo = null; main = true; }, { passive: true });
     h.addEventListener('touchmove', function (e) {
       if (!main) return; var t = e.touches[0], ax = t.clientX - x0, ay = t.clientY - y0;
-      if (!axe) { if (Math.abs(ax) < 8 && Math.abs(ay) < 8) return; axe = Math.abs(ax) > Math.abs(ay) ? 1 : 2; if (axe === 2) { main = false; prevoir(); return; } x0 += ax > 0 ? 8 : -8; ax = t.clientX - x0; bouge = 1; }
+      if (!axe) { if (Math.abs(ax) < 8 && Math.abs(ay) < 8) return; axe = Math.abs(ax) > Math.abs(ay) ? 1 : 2; if (axe === 2) { main = false; prevoir(); return; } x0 += ax > 0 ? 8 : -8; ax = t.clientX - x0; bouge = 1; part(); }
       if (e.cancelable) e.preventDefault(); dx = ax; if (dx) voisin(dx < 0 ? 1 : -1); suivre();
     }, { passive: false });
     function lache(annule) {

@@ -36,3 +36,6 @@ html.bd .hr-sl .hr-fg{inset:0;filter:drop-shadow(-5px 3px 9px rgba(10,7,4,.62)) 
 html.bd .hr-sl .hr-fg{display:block;z-index:3}
 html.bd .hr-f .hr-sl::after{display:none}html.bd .hr-sl .hr-vo{position:absolute;z-index:1;left:0;right:0;top:0;height:300px}
 }
+
+/* le trait de lumière sur les tableaux de la une (lumiere.js) : au-dessus du tableau et de son voile, sous les textes */
+.hr-f>.hr-lu{position:absolute;z-index:1;pointer-events:none;max-width:none}
