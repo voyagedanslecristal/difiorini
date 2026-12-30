@@ -1,6 +1,6 @@
 /* LA LUMIÈRE SUR LES TABLEAUX DE LA UNE, 30 décembre 2026.
-   (Laura-Rachel : « à chaque image, un tracé de lumière vient mettre en avant ce qui est important dans l'image », puis « propose plus élégant », puis « améliore encore ».)
-   Aucun trait : le tableau baisse à peine, un jour venu d'en haut à gauche le traverse et se pose sur l'objet qui compte ; les parties claires (métal, verre, perles, peau) prennent la lumière, les ombres restent des ombres. Au téléphone, le tableau se rapproche en même temps, très lentement.
+   (Laura-Rachel : « à chaque image, un tracé de lumière vient mettre en avant ce qui est important dans l'image », puis « propose plus élégant », puis « améliore encore », puis « je vois toujours pas le tracé lumineux ».)
+   Un trait ivoire très fin fait le tour de l'objet, puis l'objet s'éclaire : le tableau baisse à peine, un jour venu d'en haut à gauche le traverse et se pose sur l'objet qui compte ; les parties claires (métal, verre, perles, peau) prennent la lumière, les ombres restent des ombres. Au téléphone, le tableau se rapproche en même temps, très lentement.
    Quand un tableau est posé, une.js envoie « une-posee » ; quand il part ou que le doigt le prend, « une-part ».
    Pour ajouter un tableau : son contour dans O (dix-millièmes de la largeur de l'image, premier point puis écarts), sa ligne dans T, son réglage dans R. Un contour revient à son départ, sauf ceux de OUVERTS. */
 (function () {
@@ -23,8 +23,8 @@
     'une-pearce-m': ['pearce'], 'une-pearce': ['pearce', 1.0006, -.0004, -.0586],          /* la main qui sait */
     'une-medee-m': ['medee'], 'une-cosimo': ['cosimo']                                     /* les rangs de corail ; les perles dans la tresse */
   };
-  /* fondu des bords en points, force, option : r = seul le rouge s'allume (les coraux, pas la robe) ; + = un second contour à éclairer */
-  var R = { balance: { f: 13, a: .95, p: 'main' }, main: { f: 22, a: .6 }, medee: { f: 7, a: .9, r: 1 }, cosimo: { f: 9, a: .85 }, rubens: { f: 10, a: 1 }, pearce: { f: 18, a: .9 }, lavoisier: { f: 9, a: .95 } };
+  /* fondu des bords en points, force, option : r = seul le rouge s'allume (les coraux, pas la robe) ; p = un second contour à éclairer, sans trait ; t = pas de trait sur grand écran, où le titre passe dessus */
+  var R = { balance: { f: 13, a: .95, p: 'main' }, main: { f: 22, a: .6, t: 1 }, medee: { f: 7, a: .9, r: 1 }, cosimo: { f: 9, a: .85 }, rubens: { f: 10, a: 1 }, pearce: { f: 18, a: .9, t: 1 }, lavoisier: { f: 9, a: .95 } };
   var tc = document.createElement('canvas'), x = tc.getContext('2d'), nuit = document.createElement('i'), tr = null, cadre = 0, avant = 0, M = 50, large = matchMedia('(min-width:1100px),(min-width:1020px) and (orientation:landscape)');
   [nuit, tc].forEach(function (e) { e.className = 'hr-lu'; e.setAttribute('aria-hidden', 'true'); });
   function doux(v) { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); }
@@ -41,9 +41,9 @@
   function traits(k, c) { return O[k].map(function (q, i) { var o = (OUVERTS[k] || [])[i], l = chemin(q, o, c, 1e4 * (FINS[k] || 1)); l.o = o; return l; }); }
   function allume(e) {
     var h = e.detail.une, im = e.detail.image, d = im.parentNode, c = T[(im.src.split('/').pop() || '').split('.')[0]]; finir(); if (!c) return;
-    var g = R[c[0]], L = traits(c[0], c).concat(g.p ? traits(g.p, c) : []), b = [9, 9, -9, -9];
+    var g = R[c[0]], L = traits(c[0], c), nt = L.length; L = L.concat(g.p ? traits(g.p, c) : []); var b = [9, 9, -9, -9];
     L.forEach(function (l) { for (var k = 0; k < l.P.length; k += 2) { b[0] = Math.min(b[0], l.P[k]); b[1] = Math.min(b[1], l.P[k + 1]); b[2] = Math.max(b[2], l.P[k]); b[3] = Math.max(b[3], l.P[k + 1]); } });
-    tr = { g: g, t: -.1, f: 1, off: 0, L: L, b: b, h: h, d: d, im: im, obj: null }; tc.style.visibility = 'hidden'; nuit.style.cssText = 'opacity:0';
+    tr = { nt: nt, g: g, t: -.1, f: 1, off: 0, L: L, b: b, h: h, d: d, im: im, obj: null }; tc.style.visibility = 'hidden'; nuit.style.cssText = 'opacity:0';
     d.insertBefore(nuit, im); if (tc.parentNode !== h) h.appendChild(tc);   /* l'ombre dans le cadre du tableau ; la lumière au-dessus des voiles de la une, sinon ils l'éteignent */
     approche(); avant = 0; if (!cadre) cadre = requestAnimationFrame(pas);
   }
@@ -73,6 +73,18 @@
     }
     g.putImageData(D, 0, 0); return m;
   }
+  /* le tracé : un cœur ivoire net, une lueur courte autour, et une pointe plus vive qui le dessine puis s'éteint */
+  function fil(l, ox, oy, k, a) {
+    var q = Math.min(1, tr.t / 2.2), av = q < .5 ? 2 * q * q : 1 - 2 * (1 - q) * (1 - q), vif = 1 - doux((tr.t - 1.9) / .7), y;
+    function bout(u, v) {
+      var m = 1, N = l.d.length; u *= l.n; v *= l.n;
+      function pt(i, o) { var g = (o - l.d[i - 1]) / (l.d[i] - l.d[i - 1] || 1); return [ox + k * (l.P[2 * i - 2] + (l.P[2 * i] - l.P[2 * i - 2]) * g), oy + k * (l.P[2 * i - 1] + (l.P[2 * i + 1] - l.P[2 * i - 1]) * g)]; }
+      while (m < N - 1 && l.d[m] < u) m++; var g = pt(m, u); x.beginPath(); x.moveTo(g[0], g[1]); while (m < N - 1 && l.d[m] < v) { x.lineTo(ox + k * l.P[2 * m], oy + k * l.P[2 * m + 1]); m++; } g = pt(m, v); x.lineTo(g[0], g[1]);
+    }
+    function encre(e, o) { x.lineWidth = e; x.strokeStyle = 'rgba(255,' + (e > 2 ? '238,208,' : '250,238,') + o * a + ')'; x.stroke(); }
+    bout(0, av); encre(9, .05); encre(5.5, .08); encre(3, .14); encre(1.1, .92);
+    if (vif > 0) for (y = 0; y < 6; y++) { bout(Math.max(0, av - .2 * Math.pow(1 - y / 6, 1.6)), av); encre(11, .025 * vif); encre(6, .045 * vif); encre(1.9, .3 * vif); }
+  }
   function eclaire() {
     var s = tr.im.style, W = tr.d.offsetWidth, H = tr.d.offsetHeight, z = tr.h.offsetWidth ? tr.h.getBoundingClientRect().width / tr.h.offsetWidth : 1, n = Math.min(2.5, (devicePixelRatio || 1) * z), k = parseFloat(s.width), gx = parseFloat(s.left), gy = parseFloat(s.top), b = tr.b;
     var x0 = Math.max(gx + b[0] * k - M, -M), y0 = gy + b[1] * k - M, w = Math.ceil(Math.min((b[2] - b[0]) * k + 2 * M, W + 2 * M)), h = Math.ceil((b[3] - b[1]) * k + 2 * M), ox = gx - x0, oy = gy - y0, a = doux(tr.f);
@@ -86,10 +98,11 @@
       var v = 1 - Math.pow(1 - Math.min(1, tr.t / 2.4), 3), T2 = 1.6;
       nuit.style.cssText = 'z-index:4;left:' + (cx - W * T2) + 'px;top:' + (cy - H * T2) + 'px;width:' + 2 * W * T2 + 'px;height:' + 2 * H * T2 + 'px;will-change:transform,opacity;opacity:' + (doux(tr.t / 1.6) * a).toFixed(3) + ';transform:translate(' + (-(1 - v) * W * .6).toFixed(2) + 'px,' + (-(1 - v) * H * .32).toFixed(2) + 'px);background:radial-gradient(ellipse ' + (W * .95).toFixed(0) + 'px ' + (H * .62).toFixed(0) + 'px at 50% 50%,rgba(10,7,5,0) 12%,rgba(10,7,5,.07) 34%,rgba(10,7,5,.2) 62%,rgba(10,7,5,.32) 100%)';
     }
-    var o = tr.obj || (tr.obj = objet(n, w, h, ox, oy, k)), p = doux((tr.t - .55) / 1.9);
+    var o = tr.obj || (tr.obj = objet(n, w, h, ox, oy, k)), p = doux((tr.t - .9) / 1.9);
     x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, tc.width, tc.height); x.globalAlpha = tr.g.a * a; x.drawImage(o, 0, 0); x.globalAlpha = 1; x.setTransform(n, 0, 0, n, 0, 0); x.globalCompositeOperation = 'destination-in';
     /* la lumière gagne l'objet de biais, d'un bord à l'autre */
     if (p < 1) { var ux = .8, uy = .6, D = w * ux + h * uy, F = D * .7, q = p * (D + F) - F, g = x.createLinearGradient(q * ux, q * uy, (q + F) * ux, (q + F) * uy); for (var i = 0; i <= 6; i++) g.addColorStop(i / 6, 'rgba(0,0,0,' + (1 - doux(i / 6)).toFixed(3) + ')'); x.fillStyle = g; x.fillRect(0, 0, w, h); }
+    x.globalCompositeOperation = 'source-over'; x.lineJoin = x.lineCap = 'round'; for (i = 0; i < (large.matches && tr.g.t ? 0 : tr.nt); i++) fil(tr.L[i], ox, oy, k, a * (1 - doux((tr.t - 2.9) / 1))); x.globalCompositeOperation = 'destination-in';
     /* sur grand écran, elle s'éteint avant la bande des titres */
     var bd = large.matches && tr.h.querySelector('.hr-l'), yb = bd ? (bd.getBoundingClientRect().top - tr.h.getBoundingClientRect().top) / z - y0 : 0;
     if (bd && yb < h) { g = x.createLinearGradient(0, yb - 80, 0, yb - 8); g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, w, h); }
