@@ -8,7 +8,7 @@
   var B = window.TAOA, m = /[?&]ra=([0-4])/.exec(location.search), V = m ? +m[1] : 2; if (!V || !B || !B.host || !window.MutationObserver) return;
   var root = document.documentElement, petit = matchMedia('(max-width:760px)'), host = B.host;
   root.classList.add('ra', 'ra-' + V);
-  /* ?li=1 à 3 : trois dessins pour les liens, sans aucun bouton (Laura-Rachel, 30 décembre, 14 h 10 : « bien mieux, plus élégant », après des soulignés rouges puis des boutons) · 1 romain, puis italique · 2 le fil · 3 les petites capitales */
+  /* ?li=1 à 3 : trois dessins pour les liens, sans aucun bouton (Laura-Rachel, 30 décembre, 14 h 10 : « bien mieux, plus élégant », après des soulignés rouges puis des boutons) · 14 h 20 : « J'aime bien le B et le C [le trait jusqu'au bord, les petites capitales], mais encore plus beau » · 1 le trait qui emporte les mots · 2 le fil de l'œuvre · 3 l'horizon */
   var LV = +((/[?&]li=([1-3])/.exec(location.search) || [])[1] || 1); if (V === 2) root.classList.add('li-' + LV);
   var CL = { archive: 1, rarity: 1 };
   function $(q, r) { return [].slice.call(r.querySelectorAll(q)); }
@@ -38,8 +38,12 @@
       /* les œuvres sont côte à côte sur une même ligne : celle d'avant à gauche, la suivante à droite ; celle qui change de côté le fait sans traverser l'écran */
       var place = function (k) { IMG.forEach(function (im, j) { var r = (j - k + n) % n, c = r === 0 ? 'ra-c' : r === 1 ? 'ra-d' : 'ra-g', a = im.dataset.ra; if (a === c) return; if (a && a !== 'ra-c' && c !== 'ra-c') { im.classList.add('ra-saut'); setTimeout(function () { im.classList.remove('ra-saut'); }, 60); } if (a) im.classList.remove(a); im.classList.add(c); im.dataset.ra = c; }); };
       /* le titre en scène est en grand, les deux autres réduits (même composition, à l'échelle) ; la hauteur totale ne bouge jamais */
+      /* ?li=2 : le fil part du pied de l'œuvre, suit la marge et se pose sous « Lire l'article » de l'essai en scène ; il se trace une fois les titres posés */
+      var FI = null, kf = -1; if (LV === 2) { FI = document.createElement('i'); FI.className = 'ra-fi'; FI.setAttribute('aria-hidden', 'true'); ca.appendChild(FI); }
+      var tf = 0, fil = function (k) { if (!FI) return; if (kf !== k) { kf = k; FI.classList.remove('tr'); } clearTimeout(tf); tf = setTimeout(function () { var l = es[k].querySelector('.ra-li'); if (!l || act() !== k) return; var c = ca.getBoundingClientRect(), r = l.getBoundingClientRect(), y0 = (parseFloat(getComputedStyle(ca).gridTemplateRows) || 0) + 7;
+        FI.style.top = y0.toFixed(1) + 'px'; FI.style.height = (r.bottom - c.top - y0).toFixed(1) + 'px'; FI.style.left = (r.left - c.left).toFixed(1) + 'px'; void FI.offsetWidth; FI.classList.add('tr'); }, 780); };
       var mes = function () { if (!petit.matches) { /* à l'ordinateur, rien de tout cela : on rend aux textes leur mise en page */ P.forEach(function (p) { if (p) p.style.height = ''; }); H4.forEach(function (h) { h.style.marginBottom = ''; }); ca.style.paddingBottom = ''; return; } var k = act(), H = P.map(function (p) { return p ? p.scrollHeight : 0; }), T = H4.map(function (h) { return h.offsetHeight; }), tot = function (q) { return H[q] + T[q] * (1 - S); }, mx = Math.max.apply(0, es.map(function (e, q) { return tot(q); }));
-        P.forEach(function (p, j) { if (p) p.style.height = (j === k ? H[j] : 0) + 'px'; }); H4.forEach(function (h, j) { h.style.marginBottom = (j === k ? 0 : -T[j] * (1 - S)).toFixed(1) + 'px'; }); ca.style.paddingBottom = (mx - tot(k)).toFixed(1) + 'px'; };
+        P.forEach(function (p, j) { if (p) p.style.height = (j === k ? H[j] : 0) + 'px'; }); H4.forEach(function (h, j) { h.style.marginBottom = (j === k ? 0 : -T[j] * (1 - S)).toFixed(1) + 'px'; }); ca.style.paddingBottom = (mx - tot(k)).toFixed(1) + 'px'; fil(k); };
       suivre.push(place, mes); addEventListener('resize', mes); if (document.fonts && document.fonts.ready) document.fonts.ready.then(mes); if (petit.addEventListener) petit.addEventListener('change', mes);
       /* l'œuvre suit le doigt ; rubriques-mobile.js décide au lâcher si l'on passe à la suivante */
       var x0 = null, y0 = 0, sens = 0, avant = 0;
