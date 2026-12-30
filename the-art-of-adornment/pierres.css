@@ -185,3 +185,16 @@ html.lp .lp-gs,html.lp .lp-ec img,html.lp .lp-ec .lp-v{display:none}
   html.lp-s .up-rg.lp-rg .lp-ec a.on b,html.lp-s .up-rg.lp-rg .lp-ec a:hover b{opacity:1}
   html.lp-s .up-rg.lp-rg .lp-ec:has(a:hover) a.on:not(:hover) b{opacity:0}
 }
+
+/* téléphone, 30 décembre : le texte sous la pierre, au centre (choix de Laura-Rachel) : le nom, ce qu'est la pierre, la phrase entière, la notice */
+html.lp-s .lp-fa{display:none}
+@media (max-width:760px){
+  html.lp .up-pi{padding-bottom:50px}
+  html.lp-s .up-rg.lp-rg .lp-gn{margin:26px 0 0;font-size:44px!important}
+  html.lp-s .up-rg.lp-rg .lp-tx{display:grid;height:auto}
+  html.lp-s .up-rg.lp-rg .lp-tx>div{position:relative;inset:auto;grid-area:1/1;display:flex;flex-direction:column;align-items:center}
+  html.lp-s .up-rg.lp-rg .lp-tx em{display:none}
+  html.lp-s .up-rg.lp-rg .lp-fa{display:block;margin:0 0 16px;font:italic 400 18px/1.25 'EB Garamond',serif;color:#62584E}
+  html.lp-s .up-rg.lp-rg .lp-tx p{display:block;overflow:visible;margin:0;max-width:21em;font-size:18px;line-height:1.42;text-wrap:balance}
+  html.lp-s .up-rg.lp-rg .lp-tx a{padding:18px 0 12px;font-size:11px;text-align:center}
+}
