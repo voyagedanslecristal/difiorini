@@ -2,59 +2,43 @@
 @property --fa{syntax:'<color>';inherits:true;initial-value:#1F1B17}
 .fv-b{display:none}
 @media (min-width:1100px){
-  html.fv .fv-b{display:block;position:fixed;left:0;top:0;width:400px;height:100vh;z-index:30;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s}
-  html.fv-vu .fv-b{opacity:1;visibility:visible;transition:opacity .6s}
+  html.fv .fv-b{display:block;position:fixed;left:0;top:0;width:0;height:0;z-index:30;visibility:hidden;transition:visibility 0s .6s}
+  html.fv-vu .fv-b{visibility:visible;transition:none}
   html.fv.tf-im .fv-b{display:none}
 }
+/* l'apparition se fait sur le fond et sur les mots, jamais sur leur conteneur : un parent transparent ou découpé éteint le verre dépoli, qui revenait d'un coup */
+.fv-g,.fv-a{opacity:0;transition:opacity .6s;pointer-events:none}
+html.fv-vu :is(.fv-g,.fv-a){opacity:1}
 
-/* le fil, d'une seule venue au bord de la fenêtre ; l'encre par-dessus, un peu plus épaisse */
-.fv-l{position:absolute;left:var(--fv-x);top:calc(var(--fv-h,48px) + 24px);bottom:28px;width:1px;background:rgba(60,48,34,.42)}
-.fv-l i{position:absolute;left:-.25px;top:0;bottom:0;width:1.5px;background:#1F1B17;transform:scaleY(0);transform-origin:0 0}
-
-/* les noms, contre le fil ; entre eux (.fv-s), des blancs égaux */
-.fv-a{position:absolute;left:0;top:0;width:400px;height:100vh;display:flex;flex-direction:column;align-items:flex-start;box-sizing:border-box;padding:calc(var(--fv-h,48px) + 24px) 0 28px}
-.fv-a>*{margin-left:calc(var(--fv-n) - 4px)!important}
-.fv-s{flex:1 1 0;min-height:16px;width:1px}
-.fv-s:first-child,.fv-s:last-child{flex:none;min-height:0}
-.fv-a p{margin:0;writing-mode:vertical-rl;white-space:nowrap;cursor:pointer;pointer-events:auto;flex:none;position:relative}
-.fv-a p span{transition:opacity .6s}
-/* sur les peintures (.nu), les mots s'effacent : seul le fil demeure */
-.fv-a p.nu{pointer-events:none}
-.fv-a p.nu span{opacity:0}
+/* tout est posé par transform (fil.js), depuis le haut du trait */
+.fv-a{position:absolute;left:0;top:calc(var(--fv-h,48px) + 24px);width:200px;height:calc(100vh - var(--fv-h,48px) - 24px)}
+.fv-l,.fv-r{position:absolute;left:var(--fv-x);top:0;width:1px;background:rgba(60,48,34,.42)}
+/* le rouge de la partie ouverte, celui de la barre du haut : un seul trait, qui glisse d'une partie à l'autre */
+.fv-r{margin-left:-.5px;width:2px;height:1px;background:#A12C1C;transform-origin:0 0;will-change:transform}
+.fv-a p{position:absolute;top:0;left:calc(var(--fv-n) - 4px);margin:0;writing-mode:vertical-rl;white-space:nowrap;cursor:pointer;will-change:transform}
+html.fv-vu .fv-n,html.fv-vu .fv-e.on{pointer-events:auto}
 /* le fond des lettres déborde sur les côtés : sans cela, Safari rogne les accents et les jambages */
 .fv-n span,.fv-e span{padding-left:5px;padding-right:5px}
 
 /* les rubriques : l'encre (--u, posé par fil.js) descend de lettre en lettre ; jamais pâles (5,4:1 au moins) ; l'approche seule se resserre (--s) dans les fenêtres basses */
-.fv-a .fv-n{--fa:#1F1B17;--l:calc(.09em + .09em*var(--s,1));margin-bottom:calc(-1*var(--l));padding:0 4px!important;font:400 calc(clamp(11.5px,.87vw,13.5px)*var(--k,1))/1 'Libre Caslon Text','Noto Serif SC',serif;letter-spacing:var(--l);text-transform:uppercase;transition:--fa .9s}
+.fv-a .fv-n{--fa:#1F1B17;--l:calc(.09em + .09em*var(--s,1));padding:0 4px!important;font:400 calc(clamp(11.5px,.87vw,13.5px)*var(--k,1))/1 'Libre Caslon Text','Noto Serif SC',serif;letter-spacing:var(--l);text-transform:uppercase;transition:--fa .9s}
 .fv-a .fv-n.lu{--fa:#5F5446}
 .fv-n span{background:linear-gradient(180deg,var(--fa) calc(var(--u,0%) - 14%),#63584A calc(var(--u,0%) + 14%));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .fv-n:hover span{-webkit-text-fill-color:#1F1B17}
 
-/* l'encart que l'on regarde, en italique après sa rubrique, s'il a la place (.fv-se : sans) ; sa largeur est donnée : Safari la calcule mal pour un texte vertical */
-.fv-o{width:calc(clamp(14.5px,1.12vw,17px) + 8px);display:grid;grid-template-columns:100%;grid-template-rows:0fr;flex:none;opacity:0;transform:translateX(-1px);transition:grid-template-rows .9s cubic-bezier(.3,.7,.15,1),opacity .5s}
-.fv-se .fv-o{display:none}
-.fv-o>div{overflow:hidden;min-height:0}
-.fv-o.on{grid-template-rows:1fr;opacity:1;transition:grid-template-rows .9s cubic-bezier(.3,.7,.15,1),opacity .8s .25s}
-.fv-e{padding:11px 4px 0!important;font:italic 400 calc(clamp(14.5px,1.12vw,17px)*var(--k,1))/1 'EB Garamond','Noto Serif SC',serif;letter-spacing:.02em}
-.fv-e:lang(zh){font-size:calc(clamp(12.5px,.94vw,14.5px)*var(--k,1))}
+/* l'encart que l'on regarde, en italique après sa rubrique, s'il a la place (.fv-se : sans) ; il paraît quand les noms se sont écartés, et s'en va avant qu'ils reviennent ; sa largeur est donnée : Safari la calcule mal pour un texte vertical */
+.fv-a .fv-e{box-sizing:border-box;width:calc(clamp(14.5px,1.12vw,17px) + 8px);margin-left:-1px;padding:11px 4px 0!important;font:italic 400 calc(clamp(14.5px,1.12vw,17px)*var(--k,1))/1 'EB Garamond','Noto Serif SC',serif;letter-spacing:.02em;opacity:0;transition:opacity .16s}
+.fv-a .fv-e.on{opacity:1;transition:opacity .5s .32s}
+.fv-se .fv-e{display:none}
+.fv-a .fv-e:lang(zh){font-size:calc(clamp(12.5px,.94vw,14.5px)*var(--k,1))}
 .fv-e span{background:linear-gradient(180deg,#2E2822 calc(var(--u,0%) - 14%),#6B5F4F calc(var(--u,0%) + 14%));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.fv-e:hover span{-webkit-text-fill-color:#1F1B17}
 
-/* la queue du fil : Voyage dans un tableau puis Cabinet de curiosités, à part de toute rubrique : après un blanc plus grand que celui d'un encart */
-.fv-a .fv-s.fv-sq{min-height:46px}
-.fv-o.fv-q .fv-e{padding-top:0!important}
-.fv-aq .fv-s:last-child{height:2px}
-
-/* le trait en segments, la partie ouverte en rouge (29 décembre) : le rouge de la barre du haut, sur le segment, le nom et son encart ; l'encre qui longeait le trait n'a plus lieu d'être */
-/* « c'était mieux quand c'était une ligne » (29 décembre, 17 h 30) : le trait reste d'une seule venue, seul le rouge de la partie ouverte s'y pose */
-.fv-l i{display:none}
-.fv-l b{position:absolute;left:0;width:1px;background:rgba(161,44,28,0);transition:background-color .5s,width .3s,left .3s}
-.fv-l b.on{left:-.5px;width:2px;background:#A12C1C}
+/* la partie ouverte : le rouge de la barre du haut, sur le nom et son encart */
 .fv-a .fv-n.on{--fa:#A12C1C}
-.fv-o.on .fv-e span{background-image:linear-gradient(180deg,#A12C1C calc(var(--u,0%) - 14%),#6B5F4F calc(var(--u,0%) + 14%))}
-.fv-n.on:hover span,.fv-o.on .fv-e:hover span{-webkit-text-fill-color:#A12C1C}
+.fv-e span{background-image:linear-gradient(180deg,#A12C1C calc(var(--u,0%) - 14%),#6B5F4F calc(var(--u,0%) + 14%))}
+.fv-n.on:hover span,.fv-e.on:hover span{-webkit-text-fill-color:#A12C1C}
 
 /* le fond de la ligne (29 décembre, « un très léger fond, comme un calque, semi transparent, derrière cette ligne de menu » ; choisi : « La matière de la barre ») :
    la barre du haut se prolonge à gauche, dans le même verre dépoli, du bord de la fenêtre jusqu'après les noms : le menu forme une équerre.
    Refusés : la bande de lin plus ou moins claire, le calque fondu, le calque sous la seule partie ouverte, la feuille posée avec son ombre. */
-.fv-b::before{content:'';position:absolute;left:0;top:var(--fv-h,48px);bottom:0;width:calc(var(--fv-n) + 27px);background:rgba(239,229,211,.72);-webkit-backdrop-filter:blur(16px) saturate(1.15);backdrop-filter:blur(16px) saturate(1.15);box-shadow:1px 0 0 rgba(60,48,34,.1)}
+.fv-g{position:absolute;left:0;top:var(--fv-h,48px);height:calc(100vh - var(--fv-h,48px));width:calc(var(--fv-n) + 27px);background:rgba(239,229,211,.84);-webkit-backdrop-filter:blur(16px) saturate(1.15);backdrop-filter:blur(16px) saturate(1.15);box-shadow:1px 0 0 rgba(60,48,34,.1)}
