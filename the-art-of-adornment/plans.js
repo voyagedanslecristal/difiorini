@@ -33,27 +33,38 @@
   function cle(s) { return (s.split('/').pop() || '').split('.')[0]; }
   function nom(s) { return cle(s).replace(/^une-|-m$/g, ''); }
   function charge(s) { return new Promise(function (ok, non) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = non; i.src = s; }); }
-  function Toile() {
-    var cv = document.createElement('canvas'), gl = cv.getContext('webgl2', { alpha: false, antialias: false, depth: false, powerPreference: 'low-power' }), t = this; if (!gl) throw 0;
-    cv.className = 'hr-pl'; cv.setAttribute('aria-hidden', 'true'); cv.style.cssText = 'position:absolute;z-index:1;left:0;top:0;width:100%;height:100%;pointer-events:none;visibility:hidden;max-width:none';
+  /* Un seul moteur WebGL, jamais posé dans la page : Safari montre noire une toile WebGL qu'on déplace d'un tableau à l'autre (30 décembre 2026, « sur mobile je vois rien »).
+     Chaque tableau reçoit une toile ordinaire, transparente tant que rien n'y est peint, où l'image calculée est recopiée ; si elle est noire, on l'efface et la peinture dessous reste visible. */
+  var E = null, tm = document.createElement('canvas'), tx = null; tm.width = tm.height = 6;
+  function moteur() {
+    var cv = document.createElement('canvas'), gl = cv.getContext('webgl2', { alpha: false, antialias: false, depth: false, preserveDrawingBuffer: true }), e = { cv: cv, gl: gl, u: {} }; if (!gl) throw 0;
     var P = gl.createProgram(); [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]].forEach(function (x) { var s = gl.createShader(x[0]); gl.shaderSource(s, x[1]); gl.compileShader(s); gl.attachShader(P, s); });
     gl.linkProgram(P); if (!gl.getProgramParameter(P, gl.LINK_STATUS)) throw gl.getProgramInfoLog(P); gl.useProgram(P);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); var a = gl.getAttribLocation(P, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-    t.u = {}; ['I', 'M', 'B', 'G', 'r', 'c', 'd', 'h', 'k'].forEach(function (n) { t.u[n] = gl.getUniformLocation(P, n); });
-    t.x = [0, 1, 2, 3].map(function (i) { var x = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, x); [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(function (w) { gl.texParameteri(gl.TEXTURE_2D, w, i ? gl.CLAMP_TO_EDGE : gl.MIRRORED_REPEAT); }); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, i < 2 ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); gl.uniform1i(t.u['IMBG'[i]], i); return x; });
-    t.cv = cv; t.gl = gl; t.cle = ''; t.hote = null; t.im = null; t.a = 0; t.pret = false; t.mort = false;
-    cv.addEventListener('webglcontextlost', function () { t.mort = true; t.pret = false; cv.remove(); });
+    ['I', 'M', 'B', 'G', 'r', 'c', 'd', 'h', 'k'].forEach(function (n) { e.u[n] = gl.getUniformLocation(P, n); }); [0, 1, 2, 3].forEach(function (i) { gl.uniform1i(e.u['IMBG'[i]], i); });
+    cv.addEventListener('webglcontextlost', function () { eteins(); });
+    return e;
   }
+  /* plus de relief : les tableaux redeviennent des images */
+  function eteins() { mort = true; S.forEach(function (t) { t.pret = false; t.cv.remove(); }); S = []; }
+  function Toile() {
+    if (!E) E = moteur(); var cv = document.createElement('canvas'), gl = E.gl, t = this;
+    cv.className = 'hr-pl'; cv.setAttribute('aria-hidden', 'true'); cv.style.cssText = 'position:absolute;z-index:1;left:0;top:0;width:100%;height:100%;pointer-events:none;visibility:hidden;max-width:none';
+    t.x = [0, 1, 2, 3].map(function (i) { var x = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, x); [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(function (w) { gl.texParameteri(gl.TEXTURE_2D, w, i ? gl.CLAMP_TO_EDGE : gl.MIRRORED_REPEAT); }); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, i < 2 ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); return x; });
+    t.cv = cv; t.c2 = cv.getContext('2d'); t.cle = ''; t.hote = null; t.im = null; t.a = 0; t.pret = false; t.n = 0;
+  }
+  Toile.prototype.lie = function () { var gl = E.gl; this.x.forEach(function (x, i) { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, x); }); };
   Toile.prototype.libre = function () { return !this.hote || !this.hote.isConnected; };
   Toile.prototype.prepare = function (s) {
     var t = this, k = cle(s), n = nom(s), L = T[n]; if (t.cle === k) return t.job; if (!L) return Promise.reject();
     t.cle = k; t.pret = false; t.hote = t.im = null; t.cv.remove(); t.cv.style.visibility = 'hidden';
     return t.job = Promise.all([charge(s), charge('une-' + n + '-plans.webp' + V), charge('une-' + n + '-fond.webp' + V)]).then(function (l) {
-      if (t.cle !== k || t.mort) throw 0; var gl = t.gl;
+      if (t.cle !== k || mort) throw 0; var gl = E.gl; t.lie();
       l.forEach(function (i, j) { gl.activeTexture(gl.TEXTURE0 + j); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, i); if (j < 2) gl.generateMipmap(gl.TEXTURE_2D); });
       gl.activeTexture(gl.TEXTURE3); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG16F, 40, 40, 0, gl.RG, gl.FLOAT, champ(L));
       var h = l[0].naturalHeight / l[0].naturalWidth, c = /-m$/.test(k) || !C[n] ? [1, 0, 0, h] : C[n]; t.nat = l[0].naturalWidth; t.h = h;
-      gl.uniform4f(t.u.c, c[0], c[1], c[2], c[3]); gl.uniform1f(t.u.h, h); gl.uniform1f(t.u.k, L.n ? .5 : 1); t.pret = true;
+      t.c = c; t.k = L.n ? .5 : 1; t.n = 0; t.pret = !gl.getError();
+      if (!t.pret) throw 0;
     }).catch(function (e) { if (t.cle === k) t.cle = ''; throw e; });
   };
   /* les quelques points de T deviennent une nappe continue */
@@ -64,14 +75,17 @@
   }
   Toile.prototype.pose = function (d, im, a) { this.hote = d; this.im = im; this.a = a; d.insertBefore(this.cv, d.firstChild); tourne(); };
   Toile.prototype.dessine = function (x, y, dt) {
-    var t = this, gl = t.gl, d = t.hote, W = d.clientWidth, H = d.clientHeight, s = t.im.style, l = parseFloat(s.left), o = parseFloat(s.top), w = parseFloat(s.width); if (!W || !w) return;
-    var z = Math.min((devicePixelRatio || 1) * d.getBoundingClientRect().width / W, t.nat / w, 2.5) * fin, cw = Math.round(W * z), ch = Math.round(H * z); if (t.cv.width !== cw || t.cv.height !== ch) { t.cv.width = cw; t.cv.height = ch; }
-    t.a = Math.min(1, t.a + dt / 1.6); var e = t.a * t.a * (3 - 2 * t.a), A = Math.min((grand.matches ? 7 * W / 1440 : 4.5) / w, .0115) * e;
-    gl.viewport(0, 0, cw, ch); gl.uniform4f(t.u.r, -l / w, -o / w, W / w, H / w); gl.uniform2f(t.u.d, x * A, y * A); gl.drawArrays(gl.TRIANGLES, 0, 3); s = t.cv.style; if (s.visibility) s.visibility = '';
+    var t = this, gl = E.gl, u = E.u, d = t.hote, W = d.clientWidth, H = d.clientHeight, s = t.im.style, l = parseFloat(s.left), o = parseFloat(s.top), w = parseFloat(s.width); if (!W || !w) return;
+    var z = Math.min((devicePixelRatio || 1) * d.getBoundingClientRect().width / W, t.nat / w, 2.5) * fin, cw = Math.round(W * z), ch = Math.round(H * z); if (E.cv.width !== cw || E.cv.height !== ch) { E.cv.width = cw; E.cv.height = ch; } if (t.cv.width !== cw || t.cv.height !== ch) { t.cv.width = cw; t.cv.height = ch; }
+    t.a = Math.min(1, t.a + dt / 1.6); var e = t.a * t.a * (3 - 2 * t.a), A = Math.min((grand.matches ? 7 * W / 1440 : 4.5) / w, .0115) * e, c = t.c;
+    t.lie(); gl.viewport(0, 0, cw, ch); gl.uniform4f(u.c, c[0], c[1], c[2], c[3]); gl.uniform1f(u.h, t.h); gl.uniform1f(u.k, t.k); gl.uniform4f(u.r, -l / w, -o / w, W / w, H / w); gl.uniform2f(u.d, x * A, y * A); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    /* l'image calculée est-elle bien là ? contrôlée avant d'être montrée, puis de temps en temps */
+    if (t.n++ % 40 === 0) { tx = tx || tm.getContext('2d', { willReadFrequently: true }); tx.clearRect(0, 0, 6, 6); tx.drawImage(E.cv, 0, 0, 6, 6); var q = tx.getImageData(0, 0, 6, 6).data, m = 0; for (var i = 0; i < 144; i++) if (i % 4 < 3) m = Math.max(m, q[i]); if (m < 12) { t.cv.style.visibility = 'hidden'; t.noir = (t.noir || 0) + 1; t.n = 0; if (t.noir > 3) eteins(); return; } t.noir = 0; }
+    t.c2.drawImage(E.cv, 0, 0); s = t.cv.style; if (s.visibility) s.visibility = '';
   };
   var S = [], mort = false;
   function toile(k) {   /* la toile qui porte déjà ce tableau, sinon une toile libre */
-    var i, t; S = S.filter(function (q) { return !q.mort; }); for (i = 0; i < S.length; i++) if (S[i].cle === k && S[i].libre()) return S[i]; for (i = 0; i < S.length; i++) if (S[i].libre()) return S[i];
+    var i, t; if (mort) return null; for (i = 0; i < S.length; i++) if (S[i].cle === k && S[i].libre()) return S[i]; for (i = 0; i < S.length; i++) if (S[i].libre()) return S[i];
     if (S.length < 2 && !mort) try { t = new Toile(); S.push(t); return t; } catch (e) { mort = true; } return null;
   }
   function porte(d) { return S.some(function (t) { return t.hote === d; }); }
