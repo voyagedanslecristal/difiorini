@@ -38,4 +38,4 @@ html.bd .hr-f .hr-sl::after{display:none}html.bd .hr-sl .hr-vo{position:absolute
 }
 
 /* le trait de lumière sur les tableaux de la une (lumiere.js) : au-dessus du tableau et de son voile, sous les textes */
-.hr-f>.hr-lu{position:absolute;z-index:1;pointer-events:none;max-width:none}
+.hr-f .hr-lu{position:absolute;pointer-events:none;max-width:none}
