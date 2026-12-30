@@ -1,0 +1,80 @@
+/* The Art of Adornment · Opinion sur téléphone, quatre présentations à l'essai (30 décembre 2026 ; voir opinion-mobile.js).
+   Rien ne s'applique sans ?om= ni au-dessus de 760 px. */
+.om-b{display:none}
+@media (max-width:760px){
+html.om .nv.nv .op0>.q13{display:none!important}
+html.om .nv.nv .op0{padding-left:0!important;padding-right:0!important;padding-bottom:34px!important}
+html.om .op0 .om-b{display:block;position:relative;color:#26221E;--be:#CDB88F;--e:cubic-bezier(.2,.7,.2,1)}
+html.om .op0 .om-b i{font-style:normal}
+html.om .op0 .om-b img{display:block;max-width:none;height:auto;padding:0;-webkit-user-drag:none;user-select:none}
+/* le mot */
+html.om .op0 .om-mot{margin:0;font:400 20.4vw/1 var(--cd);display:flex;justify-content:space-between;color:var(--be);letter-spacing:0}
+html.om .op0 .om-mot i,html.om .op0 .om-l i{color:var(--be);transition:color .7s}
+html.om .op0 .om-b[data-k=gold] .om-mot .g1,html.om .op0 .om-b[data-k=self] .om-mot .g2,html.om .op0 .om-b[data-k=icon] .om-mot .g3{color:#26221E}
+/* le texte d'un essai */
+html.om .op0 .om-tx{all:unset;box-sizing:border-box;display:block;width:100%;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;padding:0 26px}
+html.om .op0 .om-tx span{display:block}
+html.om .op0 .om-r{font:400 11px/1 Outfit,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#62584E}
+html.om .op0 .om-t{font:400 33px/1.08 var(--cd);letter-spacing:-.005em;margin-top:13px;text-wrap:balance}
+html.om .op0 .om-d{font:italic 400 18px/1.36 var(--ct);color:#4A423A;margin:9px auto 0;max-width:19em;text-wrap:balance}
+/* les trois tirets, ceux de la une */
+html.om .op0 .om-ti{display:flex;justify-content:center;gap:8px;margin-top:22px}
+html.om .op0 .om-ti i{display:block;width:26px;height:1px;background:rgba(38,34,30,.28);transition:background .5s,height .5s}
+html.om .op0 .om-ti i.on{background:#26221E;height:2px;margin-top:-.5px}
+
+/* ── 1 et 2 : une scène, un seul titre à la fois ── */
+html.om-1 .op0 .om-sc,html.om-2 .op0 .om-sc{position:relative;margin:0 24px;border-bottom:1px solid #26221E}
+html.om-1 .op0 .om-mot,html.om-2 .op0 .om-mot{position:absolute;left:0;right:0;top:0}
+html.om-1 .op0 .om-o,html.om-2 .op0 .om-o{position:absolute;bottom:0;transform-origin:50% 100%}
+html.om-1 .op0 .om-pl,html.om-2 .op0 .om-pl{display:grid;margin-top:26px}
+html.om-1 .op0 .om-pl .om-tx,html.om-2 .op0 .om-pl .om-tx{grid-area:1/1;align-self:start;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .45s,transform .7s var(--e),visibility 0s .45s}
+html.om-1 .op0 .om-pl .om-tx.on,html.om-2 .op0 .om-pl .om-tx.on{opacity:1;visibility:visible;transform:none;transition:opacity .7s .25s,transform .9s .25s var(--e),visibility 0s}
+/* 1 · les trois œuvres restent ensemble, celle dont c'est le tour s'avance */
+html.om-1 .op0 .om-sc{height:64vw}
+html.om-1 .op0 .om-o{transition:transform .9s var(--e),opacity .7s}
+html.om-1 .op0 .om-self{width:43vw;left:50%;margin-left:-21.5vw}
+html.om-1 .op0 .om-gold{width:29vw;left:-2vw;bottom:2vw}
+html.om-1 .op0 .om-icon{width:18vw;right:0;bottom:2vw}
+html.om-1 .op0 .om-o.on{transform:scale(1.07)}
+html.om-1 .op0 .om-self.on{transform:scale(1.035)}
+/* 2 · une seule œuvre, en grand, devant le mot */
+html.om-2 .op0 .om-sc{height:94vw;margin:0 24px}
+html.om-2 .op0 .om-mot{top:5vw}
+html.om-2 .op0 .om-o{left:50%;opacity:0;transform:translateX(calc(var(--s,1)*9vw));transition:opacity .55s,transform .9s var(--e)}
+html.om-2 .op0 .om-b[data-sens="-1"] .om-o{--s:-1}
+html.om-2 .op0 .om-o.on{opacity:1;transform:none;transition:opacity .8s .15s,transform 1.1s .15s var(--e)}
+html.om-2 .op0 .om-self{width:66vw;margin-left:-33vw}
+html.om-2 .op0 .om-gold{width:80vw;margin-left:-40vw;bottom:3vw}
+html.om-2 .op0 .om-icon{width:47vw;margin-left:-23.5vw;bottom:3vw}
+
+/* ── 3 · le mot traversé ── */
+html.om-3 .op0 .om-sc{position:relative;overflow:hidden}
+html.om-3 .op0 .om-mot{position:absolute;left:0;top:2vw;width:max-content;display:block;white-space:nowrap;font-size:56vw;letter-spacing:.05em;will-change:transform}
+html.om-3 .op0 .om-mot i{display:inline-block}
+html.om-3 .op0 .om-df{position:relative;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
+html.om-3 .op0 .om-df::-webkit-scrollbar{display:none}
+html.om-3 .op0 .om-pn{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;padding-bottom:4px}
+html.om-3 .op0 .om-pi{position:relative;height:96vw;margin:0 24px;border-bottom:1px solid #26221E}
+html.om-3 .op0 .om-pn+.om-pn .om-pi,html.om-3 .op0 .om-pn:first-child .om-pi{margin:0}
+html.om-3 .op0 .om-pn:first-child .om-pi{margin-left:24px}
+html.om-3 .op0 .om-pn:last-child .om-pi{margin-right:24px}
+html.om-3 .op0 .om-o{position:absolute;bottom:0;left:50%}
+html.om-3 .op0 .om-self{width:65vw;margin-left:-32.5vw}
+html.om-3 .op0 .om-gold{width:78vw;margin-left:-39vw;bottom:3vw}
+html.om-3 .op0 .om-icon{width:46vw;margin-left:-23vw;bottom:3vw}
+html.om-3 .op0 .om-tx{margin-top:26px}
+
+/* ── 4 · le mot en trois ── */
+html.om-4 .nv.nv .op0{padding-bottom:10px!important}
+html.om-4 .op0 .om-s{position:relative;padding-bottom:15vw}
+html.om-4 .op0 .om-l{position:absolute;left:0;right:0;top:0;text-align:center;font:400 56vw/1 var(--cd);white-space:nowrap;letter-spacing:.04em;text-indent:.04em;transform:translate3d(0,calc(var(--p,0)*-14vw),0);will-change:transform}
+html.om-4 .op0 .om-s[data-n="1"] .om-l{letter-spacing:.1em;text-indent:.1em}
+html.om-4 .op0 .om-s.on .om-l i{color:#26221E}
+html.om-4 .op0 .om-pi{position:relative;height:100vw;margin:0 24px;border-bottom:1px solid #26221E}
+html.om-4 .op0 .om-o{position:absolute;bottom:0;left:50%;transform:translate3d(0,calc(var(--p,0)*5vw),0)}
+html.om-4 .op0 .om-pi{overflow:clip}
+html.om-4 .op0 .om-self{width:60vw;margin-left:-30vw}
+html.om-4 .op0 .om-gold{width:76vw;margin-left:-38vw;bottom:2vw}
+html.om-4 .op0 .om-icon{width:43vw;margin-left:-21.5vw;bottom:2vw}
+html.om-4 .op0 .om-tx{margin-top:24px}
+}
