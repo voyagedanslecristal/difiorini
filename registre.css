@@ -84,14 +84,14 @@ html body nav.glass-nav .nav-left>button,html body nav.glass-nav .nav-right butt
 .et-fil[data-la] path.av,.et-fil[data-la] path.b,.et-fil[data-la] path.ap:not(.o){stroke-dashoffset:0}.et-fil[data-la] path.av{transition:stroke-dashoffset 1.3s cubic-bezier(.5,0,.4,1) .3s}.et-fil[data-la] path.b{transition:stroke-dashoffset 2.2s cubic-bezier(.37,0,.63,1) 1.4s}.et-fil[data-la] path.ap:not(.o){transition:stroke-dashoffset 1.1s cubic-bezier(.2,.5,.4,1) 3.5s}
 .et-fil[data-la] i{opacity:1;transition:background .6s,box-shadow .6s,opacity .7s 1.4s}.et-fil[data-la] i:nth-of-type(2){transition:background .6s,box-shadow .6s,opacity .7s 2.1s}.et-fil[data-la] i:nth-of-type(3){transition:background .6s,box-shadow .6s,opacity .7s 2.8s}.et-fil[data-la] i:nth-of-type(4){transition:background .6s,box-shadow .6s,opacity .7s 3.4s}
 /* ===== l'agence : le panneau de nuit dit l'offre (le nom est dans la barre) ===== */
-#night-panel:has(.ag-haut){padding:60px 56px 46px!important}
+#night-panel:has(.ag-som){padding:5px 56px 7px!important}
 .ag-haut{text-align:left}
 /* tour 6 : le titre dit d'abord l'offre, en grand, puis pour qui */
 .ag-haut h1{font:400 25px/1.32 'EB Garamond',serif;letter-spacing:0;color:#ece4d3;margin:0 0 28px;text-wrap:balance}
 .ag-haut h1 .ag-h1a{display:block;font-size:52px;line-height:1.1;letter-spacing:-.004em;color:#f6efe0;margin:0 0 17px}
 .ag-haut h1 .ag-h1b{display:block}
 html:lang(zh) .ag-haut h1 .ag-h1a{font-size:44px;letter-spacing:.05em;line-height:1.2}html:lang(zh) .ag-haut h1{font-size:21px;line-height:1.6;letter-spacing:.04em}
-#night-panel .ag-haut p{font:300 15px/1.95 'Outfit',sans-serif;letter-spacing:.02em;color:#cfc7b5;margin:0;max-width:526px;text-wrap:pretty}
+.ag-dev .ag-haut p{font:300 15px/1.95 'Outfit',sans-serif;letter-spacing:.02em;color:#d8d0bf;margin:0;max-width:526px;text-wrap:pretty}
 /* le sommaire de la page : celui des projets (numéros d'or, filet qui se remplit), sur une colonne, avec ce qu'on trouve dans chaque partie */
 .ag-haut h1 em{font-style:italic}
 .ag-som{display:block;margin-top:32px;counter-reset:s;background:linear-gradient(rgba(236,231,221,.24),rgba(236,231,221,.24)) left top/100% 1px no-repeat;padding-top:1px}
@@ -158,7 +158,7 @@ html:lang(zh) .ag-som button,html:lang(zh) .ag-pt,html:lang(zh) .ag-sv h4,html:l
 @keyframes ag-trait{from{background-size:0 1px}to{background-size:100% 1px}}
 @keyframes ag-trait2{from{background-size:0 1px}to{background-size:100% 1px}}
 @keyframes ag-vient{from{opacity:0}to{opacity:1}}
-@media (max-width:760px){#night-panel:has(.ag-haut){padding:38px 22px 30px!important}.ag-haut h1{font-size:19px;line-height:1.36;margin-bottom:20px}.ag-haut h1 .ag-h1a{font-size:min(33px,8.6vw);line-height:1.14;margin-bottom:12px}html:lang(zh) .ag-haut h1 .ag-h1a{font-size:min(30px,7.8vw)}html:lang(zh) .ag-haut h1{font-size:17px}#night-panel .ag-haut p{font-size:14px;line-height:1.85}
+@media (max-width:760px){#night-panel:has(.ag-som){padding:3px 22px 5px!important}.ag-haut h1{font-size:19px;line-height:1.36;margin-bottom:20px}.ag-haut h1 .ag-h1a{font-size:min(33px,8.6vw);line-height:1.14;margin-bottom:12px}html:lang(zh) .ag-haut h1 .ag-h1a{font-size:min(30px,7.8vw)}html:lang(zh) .ag-haut h1{font-size:17px}.ag-dev .ag-haut p{font-size:14px;line-height:1.85}
 .ag-som{margin-top:22px}.ag-som button{grid-template-columns:32px 1fr 20px;padding:12px 2px 11px;font-size:20px}.ag-som button em{grid-column:2;grid-row:2;text-align:left;padding:4px 0 0;font-size:12px}.ag-som i{grid-column:3;grid-row:1}
 .content-card.ag-pl{padding:34px 22px 38px!important}.ag-pt{margin-bottom:14px;font-size:34px}.light-card p.ag-ld{font-size:19px;margin-bottom:16px}.light-card p.ag-tx{font-size:13.5px;line-height:1.75}.light-card p.ag-kw{font-size:15.5px}.ag-kw i{margin:0 2px 0 6px}
 .ag-sv{margin-top:20px}.ag-sv article{grid-template-columns:1fr;grid-template-areas:"n" "d" "k";grid-template-rows:auto;padding:18px 0 19px}.ag-sv h4{font-size:23px}.ag-pt .ag-no{margin-bottom:12px}.light-card p.ag-ld.ag-th{font-size:21.5px;line-height:1.38;margin-bottom:18px}.ag-dir b{font-size:17.5px}.ag-dir{flex-direction:column;gap:12px;margin-top:22px;padding-top:18px}.light-card .ag-dir p{max-width:none;font-size:13px}.ag-sv h4{margin-bottom:7px}
@@ -305,3 +305,25 @@ html:lang(zh) .mf-btn{font-size:12.5px;letter-spacing:.34em}
 .page-wrap .cat-nav{margin-top:-2px;margin-bottom:40px;column-gap:27px}
 .page-wrap .cat-nav .dot{display:none}
 @media (max-width:720px){.page-wrap .cat-nav{margin-top:0;margin-bottom:30px;column-gap:18px}}
+/* ===== 30 décembre : le titre et l'explication à même la photo, le sommaire seul sur son calque ; les quatre parties titrées de la même façon ; un encart d'explication à chaque étape ===== */
+.ag-dev{box-sizing:border-box;padding:34px 56px 46px;text-shadow:0 0 24px rgba(5,9,21,.92),0 0 6px rgba(5,9,21,.5)}
+/* comme le panneau de nuit dont il sort, ce bloc s'efface à mesure qu'on descend (même animation, même course) */
+.ag-dev{animation:night-fade linear both;animation-timeline:scroll(root);animation-range:150px 1100px}
+#night-panel .ag-som{margin-top:0;padding-top:0;background:none;animation:none}
+#night-panel .ag-som button:last-child{background:none;animation:none}
+/* Expertise porte le même titre que les planches : son numéro, puis son nom */
+.et .ag-pt{color:#f6efe0;margin:0 0 18px}.et .ag-pt .ag-no{color:#cbb077!important}
+.et p.nv-p{font:400 21px/1.5 'EB Garamond',serif;font-style:normal;letter-spacing:0;margin:0 0 30px;text-wrap:balance}
+/* l'encart : un calque plus clair dans le carré, sous les compétences */
+.et-enc{box-sizing:border-box;margin:26px 0 0;padding:21px 26px 22px;background:rgba(236,231,221,.085)}
+.et .et-enc p{font:400 17.5px/1.55 'EB Garamond',serif;letter-spacing:0;color:#e4dfd4;margin:0;text-wrap:pretty}.et .et-enc p+p{margin-top:12px}
+.et-tx .et-enc{opacity:0;transform:translateY(10px);transition:opacity .25s ease,transform 0s .3s}
+.et-tx>.on .et-enc{opacity:1;transform:none;transition:opacity .9s ease .62s,transform 1s cubic-bezier(.2,.65,.2,1) .62s}
+/* sur grand écran, les deux colonnes de compétences ont un nombre de rangs fixé : la hauteur du carré ne dépend plus de l'équilibrage des colonnes, que le moteur de Safari recalcule quand les lignes sont décalées */
+@media (min-width:761px){.et .et-tx .kw-sk{display:grid;columns:auto!important;grid-auto-flow:column;grid-template-rows:repeat(var(--r,2),auto);grid-template-columns:1fr 1fr;column-gap:36px}
+.et-tx>div{display:flex;flex-direction:column;align-self:stretch}.et-tx>div>.kw-why{margin-top:0}.et-tx .et-enc{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center}html:lang(zh) .et-tx .et-enc{flex:0 0 auto}}
+/* essai ?num=0 : sans les numéros */
+html.ag-sn .ag-som button::before{content:none}html.ag-sn .ag-som button{grid-template-columns:auto 1fr 26px}html.ag-sn .ag-no{display:none!important}
+@media (max-width:760px){.ag-dev{padding:20px 22px 30px}.et .ag-pt{margin-bottom:12px}.et p.nv-p{font-size:19px;margin:0 0 22px}
+.et-enc{margin-top:20px;padding:16px 18px 17px}.et .et-enc p{font-size:16.5px}
+html.ag-sn .ag-som button{grid-template-columns:1fr 20px}html.ag-sn .ag-som button em{grid-column:1}html.ag-sn .ag-som i{grid-column:2}}
