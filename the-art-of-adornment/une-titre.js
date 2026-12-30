@@ -1,18 +1,17 @@
-/* une-titre.js : essais du titre de la une au téléphone (?tu=1 à 3). Styles : une-titre.css. */
+/* une-titre.js : la une au téléphone, « Le titre en grand » (choix du 30 décembre 2026). La référence de l'œuvre est recopiée sous le tableau, sur le papier.
+   Styles : une-titre.css. ?tu=0 rend l'ancienne présentation. */
 (function () {
-  var m = /[?&]tu=([1-3])/.exec(location.search), host = document.getElementById('host'), root = document.documentElement; if (!m || !host) return;
-  root.classList.add('tu-' + m[1]);
-  var cr = null;
+  var host = document.getElementById('host'), root = document.documentElement; if (!host || /[?&]tu=0/.test(location.search)) return;
+  root.classList.add('tu-3');
+  var cr = null, att = 0;
   function mes() {
-    var hr = host.querySelector('.hr.hr-f'); if (!hr) return;
-    var b = hr.querySelector('.hr-b'), c = hr.querySelector('.hr-c');
-    if (m[1] === '2' && b) hr.style.setProperty('--tu-h', b.offsetHeight + 'px');
-    if (m[1] === '3' && c) {
-      if (!cr || !cr.isConnected) { cr = document.createElement('p'); cr.className = 'tu-cr'; hr.parentNode.insertBefore(cr, hr.nextSibling); }
-      if (cr.textContent !== c.textContent) cr.textContent = c.textContent;
-    }
+    var hr = host.querySelector('.hr.hr-f'), c = hr && hr.querySelector('.hr-c'); if (!c) return;
+    if (!cr || !cr.isConnected || cr.previousSibling !== hr) { if (cr) cr.remove(); cr = document.createElement('p'); cr.className = 'tu-cr'; hr.parentNode.insertBefore(cr, hr.nextSibling); }
+    if (cr.textContent !== c.textContent) cr.textContent = c.textContent;
+    /* un titre long prend un corps plus petit, pour ne pas monter jusqu'au nom de la rubrique */
+    [].forEach.call(hr.querySelectorAll('.hr-h'), function (h) { var l = h.textContent.length > 30; if (h.classList.contains('tu-l') !== l) h.classList.toggle('tu-l', l); });
   }
-  var att = 0; function plus_tard() { if (att) return; att = requestAnimationFrame(function () { att = 0; mes(); }); }
-  new MutationObserver(plus_tard).observe(host, { childList: true, subtree: true, characterData: true });
-  addEventListener('resize', plus_tard); addEventListener('une-tableau', function () { setTimeout(mes, 60); setTimeout(mes, 700); }); mes();
+  function plus_tard() { if (att) return; att = requestAnimationFrame(function () { att = 0; mes(); }); }
+  new MutationObserver(plus_tard).observe(host, { childList: true, subtree: true, characterData: true, attributes: false });
+  addEventListener('une-tableau', function () { setTimeout(mes, 60); setTimeout(mes, 700); }); mes();
 })();
