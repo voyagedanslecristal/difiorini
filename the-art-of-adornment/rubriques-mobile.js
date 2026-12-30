@@ -37,6 +37,10 @@
       var tm = setInterval(function () { if (!document.contains(rk)) return clearInterval(tm); if (!vu || !petit.matches || document.hidden || Date.now() < suite) return; var k = (+rk.dataset.act + 1) % es.length, g = IM[k]; if (g && !(g.complete && g.naturalWidth)) return; suite = Date.now() + PAS; choisir(rk, k); }, 60);
     }
   }
-  var f = 0; function tout() { f = 0; $('.n-rk', host).forEach(poser); }
+  /* 30 décembre 2026 (« quand on glisse vers le bas, il faut que le titre disparaisse légèrement derrière l'image, le même effet que sur la version web ») :
+     à mesure que la rubrique monte dans l'écran, le grand titre descend peu à peu derrière l'œuvre (--rt, de 0 à 1) ; son haut reste toujours visible */
+  var fg = 0; function glisse() { fg = 0; if (!petit.matches) return; var H = innerHeight; $('.n-rk', host).forEach(function (rk) { var r = rk.getBoundingClientRect(); if (r.bottom < -50 || r.top > H + 50) return; var q = Math.max(0, Math.min(1, (H * .66 - r.top) / (H * .52))); rk.style.setProperty('--rt', (q * q * (3 - 2 * q)).toFixed(3)); }); }
+  addEventListener('scroll', function () { if (!fg) fg = requestAnimationFrame(glisse); }, { passive: true }); addEventListener('resize', glisse);
+  var f = 0; function tout() { f = 0; $('.n-rk', host).forEach(poser); glisse(); }
   new MutationObserver(function () { if (!f) f = requestAnimationFrame(tout); }).observe(host, { childList: true, subtree: true }); tout();
 })();
