@@ -22,10 +22,16 @@
     if (V === 2) {
       /* le sommaire, repris le 30 décembre (« plus immersif, pas nécessairement de 1, 2, 3 » ; glisser l'image ; toucher un titre change l'image ; « lire l'article » apparaît) */
       var n = es.length, IMG = es.map(function (e) { return e.querySelector('.im'); }), P = es.map(function (e) { return e.querySelector(':scope > div > p'); }), lg = (root.lang || 'en').slice(0, 2), LI = { fr: 'Lire l’article', en: 'Read the article', it: 'Leggi l’articolo', zh: '阅读文章' }[lg] || 'Read the article';
-      P.forEach(function (p) { if (p && !p.querySelector('.ra-li')) { var l = document.createElement('span'); l.className = 'ra-li'; l.textContent = LI + ' →'; p.appendChild(l); } });
+      /* le chapeau et « Lire l'article » ont chacun leur entrée ; le cartel de l'œuvre (son auteur) se lit sous elle, comme dans Opinion la rubrique */
+      P.forEach(function (p) { if (p && !p.querySelector('.ra-li')) { var t = document.createElement('span'); t.className = 'ra-tx'; while (p.firstChild) t.appendChild(p.firstChild); p.appendChild(t); var l = document.createElement('span'); l.className = 'ra-li'; l.innerHTML = '<i></i>'; l.firstChild.textContent = LI; l.appendChild(document.createTextNode(' →')); p.appendChild(l); } });
+      var H4 = es.map(function (e) { return e.querySelector('h4'); }), S = .66, ct = document.createElement('div'); ct.className = 'ra-ct'; ct.setAttribute('aria-hidden', 'true');
+      es.forEach(function (e) { var b = e.querySelector('.ct b'), sp = document.createElement('span'); sp.textContent = b ? b.textContent : ''; ct.appendChild(sp); }); ca.appendChild(ct);
+      suivre.push(function (k) { [].forEach.call(ct.children, function (c, j) { c.classList.toggle('on', j === k); }); });
       /* les œuvres sont côte à côte sur une même ligne : celle d'avant à gauche, la suivante à droite ; celle qui change de côté le fait sans traverser l'écran */
       var place = function (k) { IMG.forEach(function (im, j) { var r = (j - k + n) % n, c = r === 0 ? 'ra-c' : r === 1 ? 'ra-d' : 'ra-g', a = im.dataset.ra; if (a === c) return; if (a && a !== 'ra-c' && c !== 'ra-c') { im.classList.add('ra-saut'); setTimeout(function () { im.classList.remove('ra-saut'); }, 60); } if (a) im.classList.remove(a); im.classList.add(c); im.dataset.ra = c; }); };
-      var mes = function () { var k = act(), H = P.map(function (p) { return p ? p.scrollHeight : 0; }), mx = Math.max.apply(0, H); P.forEach(function (p, j) { if (p) p.style.height = (j === k ? H[j] : 0) + 'px'; }); ca.style.paddingBottom = (mx - H[k]) + 'px'; };
+      /* le titre en scène est en grand, les deux autres réduits (même composition, à l'échelle) ; la hauteur totale ne bouge jamais */
+      var mes = function () { var k = act(), H = P.map(function (p) { return p ? p.scrollHeight : 0; }), T = H4.map(function (h) { return h.offsetHeight; }), tot = function (q) { return H[q] + T[q] * (1 - S); }, mx = Math.max.apply(0, es.map(function (e, q) { return tot(q); }));
+        P.forEach(function (p, j) { if (p) p.style.height = (j === k ? H[j] : 0) + 'px'; }); H4.forEach(function (h, j) { h.style.marginBottom = (j === k ? 0 : -T[j] * (1 - S)).toFixed(1) + 'px'; }); ca.style.paddingBottom = (mx - tot(k)).toFixed(1) + 'px'; };
       suivre.push(place, mes); addEventListener('resize', mes); if (document.fonts && document.fonts.ready) document.fonts.ready.then(mes);
       /* l'œuvre suit le doigt ; rubriques-mobile.js décide au lâcher si l'on passe à la suivante */
       var x0 = null, y0 = 0, sens = 0, avant = 0;
@@ -36,8 +42,9 @@
       ca.addEventListener('touchend', fin, { passive: true }); ca.addEventListener('touchcancel', fin, { passive: true });
       /* toucher un titre met son œuvre en scène et ouvre son chapeau ; l'essai s'ouvre par « Lire l'article », par l'œuvre, ou en touchant de nouveau le titre en scène */
       ca.addEventListener('click', function (e) { var d = e.target.closest('.es > div'), k = d ? es.indexOf(d.parentNode) : -1; if (k < 0 || k === avant) return; e.preventDefault(); e.stopPropagation(); rk._rmVa(k, 9000); }, true);
-      /* à l'arrivée, l'œuvre fait un pas de côté : on voit la suivante au bord, on comprend qu'elle se glisse */
-      if (window.IntersectionObserver) { var io = new IntersectionObserver(function (l) { if (l[l.length - 1].intersectionRatio < .6 || !petit.matches) return; io.disconnect(); if (matchMedia('(prefers-reduced-motion:reduce)').matches) return; setTimeout(function () { if (x0 != null) return; ca.style.setProperty('--dx', '-58px'); setTimeout(function () { if (x0 == null) ca.style.setProperty('--dx', '0px'); }, 430); }, 250); }, { threshold: .6 }); io.observe(ca); }
+/* à l'arrivée de la rubrique : l'œuvre se pose, puis le cartel et les trois titres montent l'un après l'autre ; ensuite l'œuvre fait un pas de côté, on comprend qu'elle se glisse */
+      var entrer = function () { ca.classList.add('ra-vu', 'ra-en'); setTimeout(function () { ca.classList.remove('ra-en'); }, 1900); if (matchMedia('(prefers-reduced-motion:reduce)').matches) return; setTimeout(function () { if (x0 != null) return; ca.style.setProperty('--dx', '-58px'); setTimeout(function () { if (x0 == null) ca.style.setProperty('--dx', '0px'); }, 430); }, 1500); rk._rmVa(act(), 3600); };
+      if (window.IntersectionObserver) { var io = new IntersectionObserver(function (l) { if (l[l.length - 1].intersectionRatio < .3 || !petit.matches) return; io.disconnect(); entrer(); }, { threshold: .3 }); io.observe(ca); } else ca.classList.add('ra-vu');
     }
     if (V === 3) {
       /* les trois œuvres en petit, toujours là : on touche celle que l'on veut voir */

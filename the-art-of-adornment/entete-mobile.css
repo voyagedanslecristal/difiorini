@@ -34,3 +34,11 @@ html.up-lg:not(.em) nav.tb.tb.tb.sc .tt-a{display:flex;height:0;margin-top:0;opa
 }
 /* tablette : l'en-tête garde de l'air sous le sous-titre */
 @media (min-width:761px) and (max-width:900px){html.em nav.tb.tb.ov .hd-1{padding-bottom:26px}}
+/* le soulignage de la rubrique est posé sur la ligne fine, qu'il recouvre : plus aucun jour entre les deux (Laura-Rachel, 30 décembre : « plus collée à la ligne fine »).
+   La ligne est une ombre intérieure et non plus une bordure : une bordure resterait hors d'atteinte du soulignage, coupé par le défilement. */
+@media (max-width:900px){
+html.em.nv-une body nav.tb.tb.tb.tb .hd-2{border-bottom-width:0;box-shadow:inset 0 -1px 0 transparent;transition:border-color .45s ease,box-shadow .45s ease!important}
+html.em.nv-une body nav.tb.tb.tb.tb.ov .hd-2{box-shadow:inset 0 -1px 0 rgba(255,255,255,.72)}
+html.em.nv-une body nav.tb.tb.tb.tb .hd-2 a{border-bottom-width:4px}
+html.em.nv-une body nav.tb.tb.tb.tb.ov .hd-2 a{border-bottom-width:3px;padding-bottom:1px!important}
+}
