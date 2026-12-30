@@ -14,6 +14,7 @@
   var LG = [['en', 'EN', 'English'], ['fr', 'FR', 'Français'], ['it', 'IT', 'Italiano'], ['zh', '中文', '中文']];
   /* le tableau de la revue, comme sur ordinateur : ses mots et ses encarts sont ceux de sommaire.js. ?ms=1, 2, 3 : les trois dessins d'essai */
   var MS = (location.search.match(/[?&]ms=([123])/) || [0, '1'])[1], SON = { fr: 'Son encart', en: 'Its feature', it: 'Il suo inserto', zh: '本栏专页' };
+  var BE = (location.search.match(/[?&]be=([abc])/) || [0, 'a'])[1];
   function som() { return window.TAOA_SOMMAIRE || {}; }
   function br(s) { return String(s || '').replace(/<br>/g, ''); }
   var ES = {}, f = null, ouvert = false, rub = '';
@@ -43,7 +44,7 @@
 
   function composer() {
     var avant = rub, l = lg(), u = UI[l], S = som(), t = S.T && S.T[l], loupe = nav.querySelector('.hd-s2 svg'), h0 = f.scrollTop;
-    var petits = [].slice.call(src.querySelectorAll('a')).filter(function (a) { return !a.dataset.sec; });
+    var logo = nav.querySelector('.hd-t svg.tt-p') || nav.querySelector('.hd-t svg.tt-c'), petits = [].slice.call(src.querySelectorAll('a')).filter(function (a) { return !a.dataset.sec; });
     function ref(a) { return a.classList.contains('tb-xm'); }
     function dit(n, p) { return '<b>' + esc(n.trim()) + '</b>' + (p ? '<small>' + esc(p) + '</small>' : ''); }
     function li(a, c, p) { return '<a' + (c ? ' class="' + c + '"' : '') + ' href="' + esc(a.getAttribute('href')) + '" data-i="' + petits.indexOf(a) + '">' + (c ? dit(a.textContent, p) : esc(a.textContent.trim())) + '</a>'; }
@@ -53,7 +54,7 @@
     var une = t ? '<nav class="mtl-u">' + lb(t.une) + '<div>' + bl('haut', t.cv[0], t.cv[1]) + bl('op', opn ? opn.getAttribute('aria-label') : { it: 'Opinione', zh: '观点' }[l] || 'Opinion', t.op) + bl('se', sen ? sen.textContent.trim() : { fr: 'Sélection', it: 'Selezione', zh: '精选' }[l] || 'Selection', t.se) + '</div></nav>' : '';
     var part = (S.PART || []).filter(function (x) { return x[0]; }).map(function (x) { var n = x[2][l] || x[2].en; return bl(x[0], n[0], n[1]); }).join('');
     rub = ''; f.classList.remove('mtl-s1'); f.lang = l === 'zh' ? 'zh-Hans' : l; f.setAttribute('aria-label', t ? t.so : u[0]);
-    f.innerHTML = '<div class="mtl-h"><span class="mtl-so">' + TR + '<span>' + esc(t ? t.so : u[0]) + '</span></span>' + clos(l) + '</div>' +
+    f.innerHTML = '<div class="mtl-h"><span class="mtl-so">' + TR + '<span>' + esc(t ? t.so : u[0]) + '</span></span><span class="mtl-l" aria-hidden="true">' + (logo ? logo.outerHTML : '') + '</span>' + clos(l) + '</div>' +
       '<button type="button" class="mtl-f">' + (loupe ? loupe.outerHTML : '') + '<span>' + esc(t ? t.ch : u[2]) + '</span></button>' + une +
       '<nav class="mtl-r">' + lb(t ? t.rub : '') + '<div>' + OR.map(function (k) {
         var a = lien('a[data-sec="' + k + '"]'); if (!a) return '';
@@ -99,7 +100,7 @@
   function essai(e) { if (B.rub) B.rub(); var h = document.getElementById('host'), p = h && (h.querySelector('.pv') || h); if (!p) return; var a = document.createElement('a'); a.dataset.slug = e; a.href = '#'; a.style.display = 'none'; p.appendChild(a); a.click(); a.remove(); scrollTo(0, 0); }
 
   function faire() {
-    f = document.createElement('div'); f.className = 'mtl'; f.dataset.ms = MS; f.setAttribute('role', 'dialog'); f.setAttribute('aria-modal', 'true'); f.tabIndex = -1; document.body.appendChild(f);
+    f = document.createElement('div'); f.className = 'mtl'; f.dataset.ms = MS; f.dataset.be = MS === '1' ? BE : ''; f.setAttribute('role', 'dialog'); f.setAttribute('aria-modal', 'true'); f.tabIndex = -1; document.body.appendChild(f);
     /* pris avant tout le monde, sur window : le mot du jour (motdef.js) réagit à l'endroit touché, même recouvert par le menu */
     addEventListener('click', function (e) {
       if (!ouvert || !f.contains(e.target)) return; e.stopImmediatePropagation();

@@ -129,3 +129,34 @@ html.mtl-act nav.tb .hd-b:focus,html.mtl-act nav.tb .hd-b:focus-visible{outline:
 /* petits écrans : le tableau tient encore dans la fenêtre */
 @media (max-height:700px){[data-ms="1"].mtl .mtl-h{height:48px}[data-ms="1"].mtl .mtl-x{height:48px}[data-ms="1"].mtl .mtl-h .mtl-x i{top:23.5px}[data-ms="1"].mtl .mtl-f{height:42px}}
 @media (max-width:345px){[data-ms="1"] .mtl-w .mtl-n{font-size:16.5px}[data-ms="1"] .mtl-w>div{column-gap:8px}}
+
+/* l'option A, affinée (30 décembre 2026 : « encore plus élégante et plus belle ») : la recherche n'est plus qu'une loupe, un seul filet, des noms plus grands. ?be=a, b, c */
+.mtl .mtl-l{display:none}
+.mtl:not([data-be=""]){--n:clamp(25px,min(8.6vw,4.85vh),46px);--p:clamp(13.5px,min(3.75vw,2.05vh),19px);--n2:clamp(17.5px,min(5vw,2.9vh),25px)}
+.mtl:not([data-be=""]) .mtl-h{height:58px;border:0}
+.mtl:not([data-be=""]) .mtl-h .mtl-x{width:44px;height:58px;padding:0;margin-right:-14px}
+.mtl:not([data-be=""]) .mtl-h .mtl-x span{display:none}
+.mtl:not([data-be=""]) .mtl-h .mtl-x i{right:13px;width:19px;height:1.1px;top:28.5px}
+.mtl:not([data-be=""]) .mtl-f{position:sticky;top:0;z-index:4;align-self:flex-end;width:44px;height:58px;margin:-58px calc(var(--mg) + 34px) 0 0;justify-content:center}
+.mtl:not([data-be=""]) .mtl-f svg{width:18px;height:18px;stroke-width:1.3}
+.mtl:not([data-be=""]) .mtl-f span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.mtl:not([data-be=""]) .mtl-lb{font-size:9.5px;letter-spacing:.26em;color:#8A744C}
+.mtl:not([data-be=""]) .mtl-u{border:0;padding:min(1.2vh,12px) 0 min(1.5vh,14px)}
+.mtl:not([data-be=""]) .mtl-r{border-top:.5px solid rgba(38,34,30,.45);padding-top:min(2.2vh,20px)}
+.mtl:not([data-be=""]) .mtl-w{padding-top:min(2.3vh,22px)}
+.mtl:not([data-be=""]) .mtl-w .mtl-n{font-size:clamp(18.5px,min(5.05vw,3.1vh),27px)}
+.mtl:not([data-be=""]) .mtl-p a,.mtl:not([data-be=""]) .mtl-g button{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--sec)}
+.mtl:not([data-be=""]) .mtl-g button.on{color:var(--ink)}
+/* b : le titre de la revue en tête */
+.mtl[data-be=b] .mtl-so{display:none}
+.mtl[data-be=b] .mtl-h{height:76px}.mtl[data-be=b] .mtl-l{display:block;position:absolute;left:0;top:50%;translate:0 -50%}
+.mtl[data-be=b] .mtl-l svg{display:block!important;width:min(190px,46vw);height:auto;fill:currentColor}.mtl[data-be=b] .mtl-l path{fill:currentColor!important}
+.mtl[data-be=b] .mtl-h .mtl-x{height:76px;margin-left:auto}.mtl[data-be=b] .mtl-h .mtl-x i{top:37.5px}.mtl[data-be=b] .mtl-f{height:76px;margin-top:-76px}
+/* c : trois papiers posés l'un sur l'autre */
+.mtl[data-be=c],.mtl[data-be=c] .mtl-h,.mtl[data-be=c] .mtl-h::before,.mtl[data-be=c] .mtl-h::after{background:#EFE5D3}
+.mtl[data-be=c] .mtl-u{padding-bottom:min(2vh,18px)}
+.mtl[data-be=c] .mtl-lb{color:#7B643B}
+.mtl[data-be=c] .mtl-r{margin:0;padding-left:var(--mg);padding-right:var(--mg);border:0;background:linear-gradient(#F9F4EA,#F5EFE3);box-shadow:0 -1px 0 #FFFCF4,0 -2px 2px rgba(84,64,32,.1),0 -9px 20px -4px rgba(84,64,32,.14)}
+.mtl:not([data-be=""])[lang=it] .mtl-w .mtl-n{font-size:clamp(16px,min(4.75vw,3vh),26px)}
+@media (max-width:345px){.mtl:not([data-be=""]) .mtl-w .mtl-n{font-size:16px}.mtl:not([data-be=""]) .mtl-p a,.mtl:not([data-be=""]) .mtl-g button{font-size:9.5px;letter-spacing:.08em}}
+@media (max-height:700px){.mtl[data-be=b] .mtl-h,.mtl[data-be=b] .mtl-h .mtl-x,.mtl[data-be=b] .mtl-f{height:62px}.mtl[data-be=b] .mtl-f{margin-top:-62px}.mtl[data-be=b] .mtl-h .mtl-x i{top:30.5px}}
