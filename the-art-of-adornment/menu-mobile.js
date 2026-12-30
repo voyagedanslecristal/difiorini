@@ -14,7 +14,7 @@
   var LG = [['en', 'EN', 'English'], ['fr', 'FR', 'Français'], ['it', 'IT', 'Italiano'], ['zh', '中文', '中文']];
   /* le tableau de la revue, comme sur ordinateur : ses mots et ses encarts sont ceux de sommaire.js. ?ms=1, 2, 3 : les trois dessins d'essai */
   var MS = (location.search.match(/[?&]ms=([123])/) || [0, '1'])[1], SON = { fr: 'Son encart', en: 'Its feature', it: 'Il suo inserto', zh: '本栏专页' };
-  var BE = (location.search.match(/[?&]be=([a-i])/) || [0, 'g'])[1];
+  var BE = (location.search.match(/[?&]be=([a-k])/) || [0, 'k'])[1], EC = /[jk]/.test(BE) ? BE : ''; if (EC) BE = 'g';   /* EC : l'ouverture de l'encart, j ou k */
   /* où l'on est dans la revue : ce nom passe en rouge, comme sur la ligne de gauche de l'ordinateur (fil.js) */
   function ici() {
     var ct = document.querySelector('.pv-ct'), y = innerHeight * .45, o = 'haut';
@@ -65,12 +65,12 @@
       '<button type="button" class="mtl-f">' + (loupe ? loupe.outerHTML : '') + '<span>' + esc(t ? t.ch : u[2]) + '</span></button>' + une +
       '<nav class="mtl-r">' + lb(t ? t.rub : '') + '<div>' + OR.map(function (k) {
         var a = lien('a[data-sec="' + k + '"]'); if (!a) return '';
-        var n = '<a class="mtl-n" data-k="' + k + '"' + (MS === '3' ? '' : ' aria-expanded="false"') + ' href="' + esc(a.getAttribute('href')) + '">' + dit(a.textContent, B.ph && B.ph(k, l)) + '</a>';
+        var n = '<a class="mtl-n" data-k="' + k + '"' + (MS === '3' ? '' : ' aria-expanded="false"') + ' href="' + esc(a.getAttribute('href')) + '">' + dit(a.textContent, B.ph && B.ph(k, l)) + (EC ? '<svg class="mtl-fl" width="8" height="15" viewBox="0 0 8 15" fill="none" stroke="currentColor" stroke-width=".9" aria-hidden="true"><path d="M.7.7 7 7.5.7 14.3"/></svg>' : '') + '</a>';
         return MS === '3' ? '<div class="mtl-gp">' + n + ((ES[l] && ES[l].r[k]) || []).map(function (e) { return '<a class="mtl-e" href="#" data-e="' + esc(e[0]) + '">' + esc(e[1]) + '</a>'; }).join('') + encart(k, l) + '</div>' : n;
       }).join('') + '</div></nav><div class="mtl-v"><nav class="mtl-w">' + lb(t ? t.part : '') + '<div>' + petits.filter(ref).map(function (a, i) { return li(a, 'mtl-n', RF[l][i]); }).join('') + part + '</div></nav>' +
       '<div class="mtl-b"><div class="mtl-p">' + petits.filter(function (a) { return !ref(a) && !(t && a.hasAttribute('data-front')); }).map(function (a) { return li(a); }).join('') + '</div>' +
       '<div class="mtl-g" role="group" aria-label="' + u[3] + '">' + LG.map(function (x) { return '<button type="button" data-l="' + x[0] + '" aria-label="' + x[2] + '" aria-pressed="' + (x[0] === l) + '"' + (x[0] === l ? ' class="on"' : '') + '>' + x[1] + '</button>'; }).join('') + '</div></div></div>' +
-      '<div class="mtl-o"></div><section class="mtl-s" tabindex="-1" inert></section>';
+      (EC === 'k' ? '<nav class="mtl-ra" inert><i></i>' + OR.map(function (k) { var a = lien('a[data-sec="' + k + '"]'); return a ? '<a href="#" data-k="' + k + '"><span>' + esc(a.textContent.trim()) + '</span></a>' : ''; }).join('') + '</nav>' : '') + '<div class="mtl-o"></div><section class="mtl-s" tabindex="-1" inert></section>';
     if (MS === '3' && !(ES[l] && ES[l].ok)) essais(l, function () { if (ouvert && !rub && lg() === l) { f.classList.add('mtl-fixe'); composer(); } });
     f.scrollTop = h0;
     [].forEach.call(f.querySelectorAll('.mtl-n'), function (n, i) { n.style.setProperty('--i', i); });
@@ -86,9 +86,13 @@
       L.map(function (e) { return '<a class="mtl-t" href="#" data-e="' + esc(e[0]) + '"><b>' + esc(e[1]) + '</b><span>' + esc(e[2]) + '</span></a>'; }).join('') + encart(k, l) + '<a class="mtl-tt" href="' + esc(a.getAttribute('href')) + '" data-r="' + k + '">' + u[4] + '</a><i class="mtl-gn" aria-hidden="true" data-n="' + esc(a.textContent.trim()) + '"></i>';
     [].forEach.call(s.children, function (n, i) { n.style.setProperty('--j', i); });
   }
-  function arriere(non) { ['.mtl-h', '.mtl-f', '.mtl-u', '.mtl-r', '.mtl-v'].forEach(function (q) { var n = q1(q); if (n) n.toggleAttribute('inert', non); }); q1('.mtl-s').toggleAttribute('inert', !non); }
+  function arriere(non) { ['.mtl-h', '.mtl-f', '.mtl-u', '.mtl-r', '.mtl-v'].forEach(function (q) { var n = q1(q); if (n) n.toggleAttribute('inert', non); }); q1('.mtl-s').toggleAttribute('inert', !non); if (q1('.mtl-ra')) q1('.mtl-ra').toggleAttribute('inert', !non); }
+  /* le trait à gauche de l'encart, celui de la une sur ordinateur (fil.js) : la rubrique ouverte est rouge, toucher un autre nom change l'encart */
+  function trait(k) {
+    var ra = q1('.mtl-ra'); if (!ra) return; [].forEach.call(ra.querySelectorAll('a'), function (a) { var o = a.dataset.k === k; a.classList.toggle('on', o); if (o) { a.setAttribute('aria-current', 'true'); var i = ra.querySelector('i'); i.style.top = a.offsetTop + 'px'; i.style.height = a.offsetHeight + 'px'; } else a.removeAttribute('aria-current'); });
+  }
   function feuille(k) {
-    var l = lg(); rub = k; remplir(k); q1('.mtl-s').scrollTop = 0; arriere(true); f.classList.add('mtl-s1'); q1('.mtl-n[data-k="' + k + '"]').setAttribute('aria-expanded', 'true');
+    var l = lg(), n0 = rub && q1('.mtl-n[data-k="' + rub + '"]'); if (n0) n0.setAttribute('aria-expanded', 'false'); if (rub === k && f.classList.contains('mtl-s1')) return; f.classList.toggle('mtl-ch', !!n0); rub = k; remplir(k); trait(k); q1('.mtl-s').scrollTop = 0; arriere(true); f.classList.add('mtl-s1'); q1('.mtl-n[data-k="' + k + '"]').setAttribute('aria-expanded', 'true');
     q1('.mtl-s').focus({ preventScroll: true });
     if (!ES[l] || !ES[l].ok) essais(l, function () { if (ouvert && rub === k && lg() === l) remplir(k); });
   }
@@ -108,7 +112,7 @@
   function essai(e) { if (B.rub) B.rub(); var h = document.getElementById('host'), p = h && (h.querySelector('.pv') || h); if (!p) return; var a = document.createElement('a'); a.dataset.slug = e; a.href = '#'; a.style.display = 'none'; p.appendChild(a); a.click(); a.remove(); scrollTo(0, 0); }
 
   function faire() {
-    f = document.createElement('div'); f.className = 'mtl'; f.dataset.ms = MS; f.dataset.be = MS === '1' ? BE : ''; f.setAttribute('role', 'dialog'); f.setAttribute('aria-modal', 'true'); f.tabIndex = -1; document.body.appendChild(f);
+    f = document.createElement('div'); f.className = 'mtl'; f.dataset.ms = MS; f.dataset.be = MS === '1' ? BE : ''; f.dataset.ec = EC; f.setAttribute('role', 'dialog'); f.setAttribute('aria-modal', 'true'); f.tabIndex = -1; document.body.appendChild(f);
     /* pris avant tout le monde, sur window : le mot du jour (motdef.js) réagit à l'endroit touché, même recouvert par le menu */
     addEventListener('click', function (e) {
       if (!ouvert || !f.contains(e.target)) return; e.stopImmediatePropagation();

@@ -237,3 +237,27 @@ html.mtl-act nav.tb .hd-b:focus,html.mtl-act nav.tb .hd-b:focus-visible{outline:
 .mtl:is([data-be=g],[data-be=h],[data-be=i]) .mtl-en{border-top:.5px solid var(--fil)}
 .mtl:is([data-be=g],[data-be=h],[data-be=i]) :is(.mtl-t b,.mtl-en b){font-size:clamp(19px,5.1vw,25px)}.mtl:is([data-be=g],[data-be=h],[data-be=i]) :is(.mtl-t span,.mtl-en span){font-size:clamp(14.5px,3.6vw,17px)}
 .mtl:not([data-be=i]) .mtl-co,.mtl .mtl-u .mtl-co,.mtl .mtl-w .mtl-co{display:none}
+
+/* l'encart qui s'ouvre sur la droite (« il faut aussi garder l'effet où un encart s'ouvrait sur la droite ») : une flèche fine l'annonce, le menu recule quand il arrive. ?be=j : on voit le menu derrière ; ?be=k : à sa gauche, le trait de la une et ses noms verticaux */
+.mtl .mtl-r .mtl-n{position:relative}
+.mtl .mtl-fl{position:absolute;right:1px;top:50%;margin-top:-8px;color:var(--sec);transition:transform .4s,color .3s}
+.mtl .mtl-r .mtl-n:active .mtl-fl{transform:translateX(5px);color:#A12C1C}
+.mtl:is([data-ec=j],[data-ec=k])>:is(.mtl-h,.mtl-f,.mtl-u,.mtl-r,.mtl-v){transition:transform .62s cubic-bezier(.22,.8,.2,1),opacity .5s ease}
+.mtl.mtl-s1:is([data-ec=j],[data-ec=k])>:is(.mtl-h,.mtl-f,.mtl-u,.mtl-r,.mtl-v){transform:translateX(-34px);opacity:.42}
+.mtl.mtl-s1[data-ec=k]>:is(.mtl-h,.mtl-f,.mtl-u,.mtl-r,.mtl-v){transform:translateX(-90px);opacity:0}
+.mtl:is([data-ec=j],[data-ec=k]) .mtl-s{transition:transform .62s cubic-bezier(.22,.8,.2,1),visibility 0s .62s;background:#FBF8F0;box-shadow:-.5px 0 0 rgba(60,48,30,.22),-18px 0 44px -8px rgba(80,60,30,.15)}
+.mtl.mtl-s1:is([data-ec=j],[data-ec=k]) .mtl-s{transition:transform .62s cubic-bezier(.22,.8,.2,1),visibility 0s}
+.mtl[data-ec=k]{--ra:clamp(44px,12.6vw,62px)}
+.mtl[data-ec=k] .mtl-s{left:var(--ra)}
+.mtl .mtl-ra{position:fixed;z-index:6;left:0;top:0;bottom:0;width:var(--ra);display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:calc(3vh + 6px) 0 calc(3vh + 6px + env(safe-area-inset-bottom)) calc(var(--ra)*.2);background:#F0E7D6;opacity:0;visibility:hidden;transform:translateX(-24px);transition:opacity .4s,transform .62s cubic-bezier(.22,.8,.2,1),visibility 0s .62s}
+.mtl.mtl-s1 .mtl-ra{opacity:1;visibility:visible;transform:none;transition:opacity .5s .1s,transform .62s cubic-bezier(.22,.8,.2,1),visibility 0s}
+.mtl .mtl-ra::before{content:"";position:absolute;left:calc(var(--ra)*.2);top:3vh;bottom:calc(3vh + env(safe-area-inset-bottom));width:1px;background:rgba(60,48,34,.36)}
+.mtl .mtl-ra i{position:absolute;left:calc(var(--ra)*.2 - .5px);width:2px;background:#A12C1C;transition:top .55s cubic-bezier(.3,.7,.15,1),height .55s cubic-bezier(.3,.7,.15,1)}
+.mtl .mtl-ra a{flex:0 1 auto;width:calc(var(--ra)*.8);padding:8px 0 8px calc(var(--ra)*.17);display:flex;align-items:center;color:#63584A;transition:color .5s}
+.mtl .mtl-ra a.on{color:#A12C1C}
+.mtl .mtl-ra span{writing-mode:vertical-rl;white-space:nowrap;font:400 clamp(9.6px,min(2.75vw,1.62vh),13px)/1.2 'Libre Caslon Text','Noto Serif SC',serif;letter-spacing:.15em;text-transform:uppercase}
+.mtl[lang^=zh] .mtl-ra span{font-size:13px;letter-spacing:.3em}
+@media (prefers-reduced-motion:reduce){.mtl>:is(.mtl-h,.mtl-f,.mtl-u,.mtl-r,.mtl-v),.mtl.mtl-s1>:is(.mtl-h,.mtl-f,.mtl-u,.mtl-r,.mtl-v),.mtl .mtl-ra,.mtl.mtl-s1 .mtl-ra{transform:none!important;transition:opacity .3s ease}.mtl.mtl-s1 .mtl-ra{visibility:visible}}
+.mtl.mtl-fixe,.mtl.mtl-fixe *{transition:none!important}
+.mtl:is([data-be=g],[data-be=h],[data-be=i]) .mtl-gn::before{color:#F3EAD7}
+.mtl.mtl-ch.mtl-s1 .mtl-s>:is(.mtl-rt,.mtl-x){animation:none}
