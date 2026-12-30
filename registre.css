@@ -108,7 +108,7 @@ html body nav.glass-nav .nav-left>button,html body nav.glass-nav .nav-right butt
 .light-card p.ag-tx{font:300 14.5px/1.8 'Outfit',sans-serif;letter-spacing:.01em;color:#58504a!important;margin:0;text-wrap:pretty}
 .light-card p.ag-kw{font:italic 400 16.5px/1.6 'EB Garamond',serif;letter-spacing:.02em;color:#58504a!important;margin:9px 0 0}.ag-kw i{font-style:normal;color:#aaa29a;margin:0 3px 0 8px}.ag-kw span{white-space:nowrap;color:inherit!important}
 /* les cinq services : le nom à gauche, le texte et ses mots à droite */
-.ag-sv,.ag-tv{margin-top:26px;padding-top:1px;background:linear-gradient(rgba(44,38,34,.55),rgba(44,38,34,.55)) left top/100% 1px no-repeat}
+.ag-sv{margin-top:26px;padding-top:1px;background:linear-gradient(rgba(44,38,34,.55),rgba(44,38,34,.55)) left top/100% 1px no-repeat}
 .ag-sv article{display:grid;grid-template-columns:186px 1fr;column-gap:26px;align-items:baseline;padding:22px 0 23px;border-bottom:1px solid rgba(44,38,34,.18)}.ag-sv article:last-child{border-bottom-color:rgba(44,38,34,.55)}.ag-sv article>div{min-width:0}
 .ag-sv h4{font:italic 400 23px/1.2 'EB Garamond',serif;letter-spacing:.01em;color:#2c2622;margin:0}.light-card p.ag-tx+.ag-sv{margin-top:28px}
 /* le mur des clients, puis le contact */
@@ -119,25 +119,13 @@ html body nav.glass-nav .nav-left>button,html body nav.glass-nav .nav-right butt
 .ag-bt{flex:none;display:inline-flex;align-items:center;gap:16px;background:none;border:1px solid rgba(44,38,34,.62);border-radius:0;padding:17px 22px 17px 24px;cursor:pointer;color:#2c2622!important;transition:background .5s,color .5s,border-color .5s}
 .ag-bt span{font:400 10.5px/1 'Outfit',sans-serif;letter-spacing:.26em;text-transform:uppercase;color:inherit!important;white-space:nowrap}
 .ag-bt .et-f{width:34px}.ag-bt:hover{background:#131a30;border-color:#131a30;color:#f0e6cf!important}.ag-bt:hover .et-f{transform:translateX(5px)}
-/* travaux choisis : la grammaire du sommaire des projets (numéro d'or, titre en italique, filet qui se remplit, flèche), avec la nature et la date */
-.ag-tv{counter-reset:t}
-.ag-tv button{-webkit-appearance:none;counter-increment:t;position:relative;display:grid;grid-template-columns:38px 1fr 26px;align-items:baseline;width:100%;background:none;border:0;border-bottom:1px solid rgba(44,38,34,.18);border-radius:0;margin:0;padding:17px 0 16px;cursor:pointer;text-align:left;color:#2c2622}
-.ag-tv button:last-child{border-bottom-color:rgba(44,38,34,.55)}
-.ag-tv button::before{content:counter(t,decimal-leading-zero);font:400 12px/1 'EB Garamond',serif;letter-spacing:2px;color:#a88c5c}
-.ag-tv b{display:block;font:italic 400 21px/1.25 'EB Garamond',serif;letter-spacing:.01em;color:#2c2622}
-.ag-tv small{display:block;grid-column:2;font:300 12.5px/1.6 'Outfit',sans-serif;letter-spacing:.02em;color:#6b635b;margin-top:4px}
-.ag-tv i,.ag-tt i,.ag-dir i{font:400 14px/1 'Outfit',sans-serif;font-style:normal;color:#a88c5c;transition:transform .5s ease}
-.ag-tv i{grid-column:3;grid-row:1;justify-self:end}
-.ag-tv button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1.5px;background:linear-gradient(90deg,#7d6234,#cbb791);transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.22,.61,.36,1)}
-.ag-tv button:hover::after,.ag-tv button:focus-visible::after{transform:none}.ag-tv button:hover i,.ag-tt:hover i,.ag-dir button:hover i{transform:translateX(4px)}
-.ag-tt,.ag-dir button{-webkit-appearance:none;display:flex;align-items:baseline;gap:12px;background:none;border:0;border-radius:0;padding:0;cursor:pointer;color:#2c2622;white-space:nowrap}
-.ag-tt{margin:20px 0 0 auto}.ag-tt b,.ag-dir b{font:italic 400 18.5px/1.2 'EB Garamond',serif;letter-spacing:.01em}
-.ag-tv button:focus-visible,.ag-tt:focus-visible,.ag-dir button:focus-visible{outline:1.5px solid #a88c5c;outline-offset:3px}
+/* la ligne de direction, à la fin de Clients : un texte, puis un lien en italique et sa flèche */
+.ag-dir i{font:400 14px/1 'Outfit',sans-serif;font-style:normal;color:#a88c5c;transition:transform .5s ease}.ag-dir button:hover i{transform:translateX(4px)}.ag-dir button{-webkit-appearance:none;display:flex;align-items:baseline;gap:12px;background:none;border:0;border-radius:0;padding:0;cursor:pointer;color:#2c2622;white-space:nowrap}.ag-dir b{font:italic 400 18.5px/1.2 'EB Garamond',serif;letter-spacing:.01em}.ag-dir button:focus-visible{outline:1.5px solid #a88c5c;outline-offset:3px}
 /* qui dirige l'agence, et le lien vers À propos */
 .ag-dir{display:flex;align-items:baseline;justify-content:space-between;gap:28px;margin-top:26px;padding-top:20px;border-top:1px solid rgba(44,38,34,.18)}
 .light-card .ag-dir p{font:300 13.5px/1.75 'Outfit',sans-serif;letter-spacing:.01em;color:#58504a!important;margin:0;max-width:372px;text-wrap:pretty}
 /* en chinois, pas d'italique : les caractères ne seraient que penchés */
-html:lang(zh) .ag-som button,html:lang(zh) .ag-pt,html:lang(zh) .ag-sv h4,html:lang(zh) .light-card p.ag-kw,html:lang(zh) .ag-tv b,html:lang(zh) .ag-tt b,html:lang(zh) .ag-dir b,html:lang(zh) .light-card .ag-ct p{font-style:normal}
+html:lang(zh) .ag-som button,html:lang(zh) .ag-pt,html:lang(zh) .ag-sv h4,html:lang(zh) .light-card p.ag-kw,html:lang(zh) .ag-dir b,html:lang(zh) .light-card .ag-ct p{font-style:normal}
 /* le fil au bord de la fenêtre : même écriture que « Haut de page », même couleur qui suit le jour */
 .ag-rail{position:fixed;left:22px;top:calc(50% - 24px);z-index:30;display:flex;flex-direction:column;transform:translateY(-50%);color:var(--tpc,#f8f3e9);opacity:0;visibility:hidden;transition:opacity .6s ease,visibility .6s}
 .ag-rail.on{opacity:1;visibility:visible}
@@ -163,6 +151,6 @@ html:lang(zh) .ag-som button,html:lang(zh) .ag-pt,html:lang(zh) .ag-sv h4,html:l
 @media (max-width:760px){#night-panel:has(.ag-haut){padding:38px 22px 30px!important}.ag-haut h1{font-size:28px;line-height:1.2;margin-bottom:20px}#night-panel .ag-haut p{font-size:14px;line-height:1.85}
 .ag-som{margin-top:22px}.ag-som button{grid-template-columns:32px 1fr 20px;padding:12px 2px 11px;font-size:20px}.ag-som button em{grid-column:2;grid-row:2;text-align:left;padding:4px 0 0;font-size:12px}.ag-som i{grid-column:3;grid-row:1}
 .content-card.ag-pl{padding:34px 22px 38px!important}.ag-pt{margin-bottom:14px;font-size:34px}.light-card p.ag-ld{font-size:19px;margin-bottom:16px}.light-card p.ag-tx{font-size:13.5px;line-height:1.75}.light-card p.ag-kw{font-size:15.5px}.ag-kw i{margin:0 2px 0 6px}
-.ag-sv,.ag-tv{margin-top:20px}.ag-sv article{grid-template-columns:1fr;padding:18px 0 19px}.ag-tv button{grid-template-columns:32px 1fr 20px;padding:15px 0 14px}.ag-tv b{font-size:19px}.ag-tv small{font-size:12px}.ag-tt{margin-top:16px}.ag-tt b,.ag-dir b{font-size:17.5px}.ag-dir{flex-direction:column;gap:12px;margin-top:22px;padding-top:18px}.light-card .ag-dir p{max-width:none;font-size:13px}.ag-sv h4{margin-bottom:7px}
+.ag-sv{margin-top:20px}.ag-sv article{grid-template-columns:1fr;padding:18px 0 19px}.ag-dir b{font-size:17.5px}.ag-dir{flex-direction:column;gap:12px;margin-top:22px;padding-top:18px}.light-card .ag-dir p{max-width:none;font-size:13px}.ag-sv h4{margin-bottom:7px}
 .ag-mu li{height:74px}.ag-mu img{max-width:116px;transform:scale(.84)}.ag-ct{flex-direction:column;align-items:stretch;gap:16px;padding-top:22px;text-align:center}.light-card .ag-ct p{max-width:none;font-size:18px}.ag-bt{justify-content:center;padding:16px 18px}}
-@media (prefers-reduced-motion:reduce){.ag-bt,.ag-som button::after,.ag-som i,.ag-tv button::after,.ag-tv i,.ag-rail,.ag-rail button,.ag-rail button::before{transition:none!important}}
+@media (prefers-reduced-motion:reduce){.ag-bt,.ag-som button::after,.ag-som i,.ag-rail,.ag-rail button,.ag-rail button::before{transition:none!important}}
