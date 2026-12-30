@@ -78,3 +78,24 @@ html.om-4 .op0 .om-gold{width:76vw;margin-left:-38vw;bottom:2vw}
 html.om-4 .op0 .om-icon{width:43vw;margin-left:-21.5vw;bottom:2vw}
 html.om-4 .op0 .om-tx{margin-top:24px}
 }
+
+/* ── L'apparition du titre et du sous-titre, « L'encre gagne », choisie le 30 décembre 2026 (?oa=0 rend l'ancienne) ──
+   Rien ne se déplace : elle reste la même quand le téléphone réduit les animations.
+   Trois états : en attente (rien), en scène (.vu .on), qui part (.sort). Le titre vient toujours entier, jamais lettre à lettre. */
+@media (max-width:760px){
+html.oa .nv.nv .op0 .om-pl.om-pl .om-tx{opacity:1;transform:none;visibility:hidden;transition:none!important}
+html.oa .nv.nv .op0 .om-pl.om-pl .om-tx.sort{visibility:visible;pointer-events:none}
+html.oa .nv.nv .op0 .om-b.vu .om-pl.om-pl .om-tx.on{visibility:visible}
+html.oa .nv.nv .op0 .om-pl .om-tx>span{opacity:0;transition:none!important}
+html.oa .nv.nv .op0 .om-pl .om-tx.sort>span{opacity:0;transition:opacity .4s!important}
+html.oa .nv.nv .op0 .om-b.vu .om-pl .om-tx.on>span{opacity:1}
+html.oa .nv.nv .op0 .om-b.vu .om-pl .om-tx.on .om-r{transition:opacity .7s .2s!important}
+
+/* l'encre gagne : la phrase entière passe du beige à l'encre, comme les lettres du grand mot */
+html.oa .nv.nv .op0 .om-pl .om-tx :is(.om-t,.om-d){--c:#26221E;color:transparent;background:linear-gradient(97deg,var(--c) 0 36%,#CDB88F 50%,rgba(205,184,143,0) 64%) 100% 0/300% 100% no-repeat;-webkit-background-clip:text;background-clip:text;padding:.12em .2em .22em;margin-bottom:-.22em}
+html.oa .nv.nv .op0 .om-pl .om-tx .om-t{margin-top:calc(13px - .12em)}
+html.oa .nv.nv .op0 .om-pl .om-tx .om-d{--c:#4A423A;margin-top:calc(9px - .12em);max-width:19.4em}
+html.oa .nv.nv .op0 .om-pl .om-tx.sort :is(.om-t,.om-d){background-position:0 0}
+html.oa .nv.nv .op0 .om-b.vu .om-pl .om-tx.on :is(.om-t,.om-d){background-position:0 0;transition:background-position 1.7s .3s cubic-bezier(.35,.1,.3,1)!important}
+html.oa .nv.nv .op0 .om-b.vu .om-pl .om-tx.on .om-d{transition-delay:.95s!important}
+}
