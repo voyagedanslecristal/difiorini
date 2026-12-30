@@ -527,3 +527,18 @@ nav.tb .hd-b path:nth-child(2){animation-delay:.35s}
 nav.tb .hd-s2 path{animation-duration:.35s;animation-delay:.85s}
 }
 @keyframes hd-trace{from{stroke-dasharray:1 1.1;stroke-dashoffset:1.05;opacity:0}20%{opacity:1}to{stroke-dasharray:1 1.1;stroke-dashoffset:0;opacity:1}}
+
+/* ───────── Sélection : le titre sous chaque objet, sans numéro (30 décembre 2026) ───────── */
+.nv.nv.nv .sx-fin .sx-s{height:auto;padding-bottom:6px}
+.nv.nv.nv .sx-fin .sx-J{position:relative;width:max-content;height:auto;align-items:flex-start}
+.nv.nv.nv .sx-fin .sx-a{width:max(calc(290*var(--u)),250px)}
+.nv.nv.nv .sx-fin .sx-J{gap:calc(176*var(--u))}
+.nv.nv.nv .sx-fin .sx-n{display:block;margin-top:14px;text-align:center;white-space:nowrap;color:var(--ink);font:400 25px/1.16 var(--cd)}
+.nv.nv.nv .sx-fin .sx-n>span{display:block}
+.nv.nv.nv .sx-fin .sx-n2{font:italic 400 21px/1.25 var(--g);color:var(--dk)}
+@media (max-width:760px){
+.nv.nv.nv .sx-fin .sx-a{width:62vw}
+.nv.nv.nv .sx-fin .sx-J{gap:10vw}
+.nv.nv.nv .sx-fin .sx-n{margin-top:12px;font-size:23px}
+.nv.nv.nv .sx-fin .sx-n2{font-size:19px}
+}
