@@ -8,8 +8,7 @@
   var B = window.TAOA, m = /[?&]ra=([0-4])/.exec(location.search), V = m ? +m[1] : 2; if (!V || !B || !B.host || !window.MutationObserver) return;
   var root = document.documentElement, petit = matchMedia('(max-width:760px)'), host = B.host;
   root.classList.add('ra', 'ra-' + V);
-  /* ?li=1 ou 2 : la page entière recomposée autour des liens (Laura-Rachel, 30 décembre, 16 h 10 : « propose mieux », après des soulignés, des boutons et des traits). 1 la grande page · 2 une seule ligne */
-  var LV = +((/[?&]li=([12])/.exec(location.search) || [])[1] || 1); if (V === 2) root.classList.add('li-' + LV);
+  /* les liens (Laura-Rachel, 30 décembre) : « Les liens face à face », choisi à 16 h 23, après des soulignés, des boutons et des traits : « Lire l'article » et « Toute la rubrique » se répondent au pied, l'encre gagne leurs lettres */
   var CL = { archive: 1, rarity: 1 };
   function $(q, r) { return [].slice.call(r.querySelectorAll(q)); }
   function poser(rk) {
@@ -39,24 +38,15 @@
       var place = function (k) { IMG.forEach(function (im, j) { var r = (j - k + n) % n, c = r === 0 ? 'ra-c' : r === 1 ? 'ra-d' : 'ra-g', a = im.dataset.ra; if (a === c) return; if (a && a !== 'ra-c' && c !== 'ra-c') { im.classList.add('ra-saut'); setTimeout(function () { im.classList.remove('ra-saut'); }, 60); } if (a) im.classList.remove(a); im.classList.add(c); im.dataset.ra = c; }); };
       /* le titre en scène est en grand, les deux autres réduits (même composition, à l'échelle) ; la hauteur totale ne bouge jamais */
       /* « Art déco » ne se coupe pas */ H4.forEach(function (h) { var a = h.querySelector('a') || h; if (!a.children.length) a.textContent = a.textContent.replace(/Art (d[ée]co)/gi, function (x) { return x.replace(' ', '\u00a0'); }); });
-      H4.forEach(function (h) { h.classList.toggle('ra-lg', h.textContent.trim().length > 30); });
-      if (LV === 1) {
-        /* les deux autres essais, sous le lien : on touche, ils viennent en scène */
-        var au = document.createElement('div'); au.className = 'ra-au'; au.innerHTML = '<button type="button"></button><button type="button"></button>'; ca.appendChild(au); [].forEach.call(au.children, function (b) { b.style.fontFamily = getComputedStyle(H4[0]).fontFamily; });
-        var ecrits = -1, autres = function (k) { [1, 2].forEach(function (d, i) { var b = au.children[i], q = (k + d) % n; b.dataset.k = q; b.textContent = H4[q] ? H4[q].textContent.trim() : ''; b.hidden = d >= n; }); if (petit.matches) { var h = au.offsetHeight; if (h > hm) { hm = h; au.style.minHeight = h + 'px'; } } }, hm = 0;
-        var fixer = function () { if (!petit.matches || !H4[0]) return; hm = 0; au.style.minHeight = ''; for (var q = 0; q < n; q++) autres(q); autres(act()); }; if (document.fonts && document.fonts.ready) document.fonts.ready.then(fixer); var lz = innerWidth; addEventListener('resize', function () { if (innerWidth !== lz) { lz = innerWidth; fixer(); } });
-        suivre.push(function (k) { if (ecrits === k) return; if (ecrits < 0) autres(k); else { au.classList.add('ch'); setTimeout(function () { autres(act()); au.classList.remove('ch'); }, 360); } ecrits = k; });
-        au.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; e.preventDefault(); e.stopPropagation(); rk._rmVa(+b.dataset.k, 9000); });
-      }
-      if (LV === 2 && mb) {
+      if (mb) {
         /* « Lire l'article » se tient au pied, en face de « Toute la rubrique » ; il ouvre l'essai en scène */
         var ar = document.createElement('button'); ar.type = 'button'; ar.className = 'ra-art'; ecrit(ar, LI); mb.parentNode.insertBefore(ar, mb);
         ar.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); avant = act(); var a = es[act()].querySelector('h4 a'); if (a) a.click(); });
         suivre.push(function (k) { ar.setAttribute('aria-label', LI + ' : ' + H4[k].textContent.trim()); ar.classList.remove('ra-lu'); void ar.offsetWidth; ar.classList.add('ra-lu'); });
       }
-      var mes = function () { if (!petit.matches || LV === 1) { /* à l'ordinateur, rien de tout cela : on rend aux textes leur mise en page */ P.forEach(function (p) { if (p) p.style.height = ''; }); H4.forEach(function (h) { h.style.marginBottom = ''; }); ca.style.paddingBottom = ''; return; } var k = act(), H = P.map(function (p) { var t = p && p.querySelector('.ra-tx'); return t ? t.offsetHeight : 0; }), T = H4.map(function (h) { return h.offsetHeight; }), tot = function (q) { return H[q] + T[q] * (1 - S); }, mx = Math.max.apply(0, es.map(function (e, q) { return tot(q); }));
+      var mes = function () { if (!petit.matches) { /* à l'ordinateur, rien de tout cela : on rend aux textes leur mise en page */ P.forEach(function (p) { if (p) p.style.height = ''; }); H4.forEach(function (h) { h.style.marginBottom = ''; }); ca.style.paddingBottom = ''; return; } var k = act(), H = P.map(function (p) { var t = p && p.querySelector('.ra-tx'); return t ? t.offsetHeight : 0; }), T = H4.map(function (h) { return h.offsetHeight; }), tot = function (q) { return H[q] + T[q] * (1 - S); }, mx = Math.max.apply(0, es.map(function (e, q) { return tot(q); }));
         P.forEach(function (p, j) { if (p) p.style.height = (j === k ? H[j] : 0) + 'px'; }); H4.forEach(function (h, j) { h.style.marginBottom = (j === k ? 0 : -T[j] * (1 - S)).toFixed(1) + 'px'; }); ca.style.setProperty('padding-bottom', (mx - tot(k)).toFixed(1) + 'px', 'important'); };
-      suivre.push(place, mes); addEventListener('resize', mes); if (document.fonts && document.fonts.ready) document.fonts.ready.then(mes); if (petit.addEventListener) petit.addEventListener('change', mes);
+      suivre.push(place, mes); /* une police arrivée après coup change les lignes : on remesure */ if (window.ResizeObserver) { var ro = new ResizeObserver(function () { mes(); }); H4.concat(P.map(function (p) { return p && p.querySelector('.ra-tx'); })).forEach(function (x) { if (x) ro.observe(x); }); } addEventListener('resize', mes); if (document.fonts && document.fonts.ready) document.fonts.ready.then(mes); if (petit.addEventListener) petit.addEventListener('change', mes);
       /* l'œuvre suit le doigt ; rubriques-mobile.js décide au lâcher si l'on passe à la suivante */
       var x0 = null, y0 = 0, sens = 0, avant = 0;
       ca.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; sens = 0; avant = act(); rk._rmVa(avant, 60000); /* rien ne change tout seul sous le doigt */ }, { passive: true, capture: true });
