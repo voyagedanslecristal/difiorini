@@ -393,11 +393,19 @@
      le bord de chaque feuille est à la même distance de son titre ; combien la feuille dépasse au-dessus de son bloc, selon le bloc */
   function petitE() { return innerWidth <= 760; }
   function EV() { return H.classList.contains('ev'); }
-  function depasse(c) { var e = c.els[0]; if (c.sec && e._ev != null) return -e._ev;   /* les encarts sous verre (encart-verre.js) : la feuille est une lame, son bord passe au bas des lettres du titre */
+  /* le haut et le bas d'un bloc au repos, sans les décalages en cours */
+  function repos(e) { var q = e.getBoundingClientRect(), k = q.width / (e.offsetWidth || q.width) || 1, t = e.style.transform.match(/translateY\(([-\d.]+)/), l = e.style.translate.split(' ')[1], d = ((t ? +t[1] : 0) + (parseFloat(l) || 0)) * k; return { h: q.height, haut: q.top - d, bas: q.bottom - d, z: k }; }
+  /* sous la lame d'un encart, ce qu'elle dépasse de son bloc (encart-verre.js) */
+  function sousLame(e) { return e._evb != null ? e._evb : petitE() ? 14 : 20; }
+  /* la partie d'avant qui se voit : le mot du jour, caché sur la une, ne compte pas */
+  function avant(i) { for (i--; i >= 0 && !CQ[i].els[0].offsetHeight; i--); return CQ[i]; }
+  function depasse(c, av) { var e = c.els[0]; if (c.sec && e._ev != null) return -e._ev;   /* les encarts sous verre (encart-verre.js) : la feuille est une lame, son bord passe au bas des lettres du titre */
+    /* la rubrique qui suit une lame commence 26 px sous elle, pour que le verre et son ombre restent entiers */
+    if (!petitE() && !c.sec && av && av.sec && av.els[0]._ev != null) { var n = repos(e), b = -1e9; av.els.forEach(function (x) { var q = repos(x); if (q.h > 0) b = Math.max(b, q.bas); }); return Math.max(8, Math.min(70, Math.round((n.haut - b - sousLame(av.els[0]) - 26) / n.z))); }
     if (!petitE()) return c.sec ? 36 : 70; return c.sec ? (e.classList.contains('tf') ? 0 : 36) : c.sel ? 29 : e.querySelector('.mj.n2') ? 6 : 2; }
   function poseCalques() {
-    CQ.forEach(function (c) { if (!c.f) return; var e = c.els[0], D = c.d = depasse(c), pt = petitE();
-      if (!c.sec) { c.f.style.top = pt ? -D + 'px' : ''; if (c.om) c.om.style.top = pt ? -D + 'px' : ''; }
+    CQ.forEach(function (c, i) { if (!c.f) return; var e = c.els[0], av = avant(i), D = c.d = depasse(c, av), pt = petitE();
+      if (!c.sec) { var ici = pt || (av && av.sec && av.els[0]._ev != null) ? -D + 'px' : ''; c.f.style.top = ici; if (c.om) c.om.style.top = ici; }
       var r = e.getBoundingClientRect(), z = r.width / (e.offsetWidth || r.width) || 1, b = { bottom: r.bottom };
       c.els.forEach(function (x) { var q = x.getBoundingClientRect(); if (q.height > 0 && q.bottom > b.bottom) b = q; });
       /* la mesure se fait sans les décalages en cours */
@@ -410,7 +418,7 @@
       if (innerWidth <= 760 && !e.classList.contains('tf')) { L = 8; W = innerWidth - 16; }
       if (e._em) { L = e._em; W = H.clientWidth - 2 * L; }
       c.f.style.left = ((L - r.left) / z) + 'px'; c.f.style.width = (W / z) + 'px'; c.f.style.marginLeft = '0';
-      c.f.style.top = (-D / z) + 'px'; c.f.style.height = ((c.h + (e._ev != null ? (pt ? 14 : 20) : 36) + D) / z) + 'px'; });
+      c.f.style.top = (-D / z) + 'px'; c.f.style.height = ((c.h + (e._ev != null ? sousLame(e) : 36) + D) / z) + 'px'; });
     /* 22 décembre (Laura-Rachel) : « derrière atlas il ne faut pas ce changement de couleur ». Le grand calque d'une rubrique se prolonge
        derrière les encarts qui la suivent (atlas, frise, lexique…), jusqu'au grand calque suivant : plus de marche de couleur derrière un encart. */
     CQ.forEach(function (c, i) { if (!c.f || c.sec || c.t0 == null) return; var bas = null;
@@ -425,7 +433,7 @@
   function pasCalques() {
     var H = innerHeight;
     CQ.forEach(function (c, i) { if (!c.f) return;
-      var top = c.els[0].getBoundingClientRect().top - (c.d == null ? depasse(c) : c.d);
+      var top = c.els[0].getBoundingClientRect().top - (c.d == null ? depasse(c, avant(i)) : c.d);
       var t = cl((H - top) / H), a = ease(t), sous = CQ[i - 1];
       if (petitE()) { /* le mot du jour, caché sur la une, ne compte pas : la partie de dessous est la dernière qui se voit */
         if (!c.els[0].offsetHeight) return;

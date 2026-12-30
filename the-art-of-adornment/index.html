@@ -6,7 +6,7 @@
 <script>/* la revue vit à deux adresses : difiorini.com/the-art-of-adornment, et adornment.art où elle est à la racine */
 window.TAOA_BASE = document.querySelector('base').getAttribute('href').replace(/\/$/, '');
 /* les encarts de la une (encart-verre.js) : 1 sous verre et à l'encre bleue, 2 à l'encre bleue, 3 sous verre, 0 comme avant ; ?ev= pour comparer */
-window.TAOA_EV = (location.search.match(/[?&]ev=([0-3])/) || [])[1] || '0';</script>
+window.TAOA_EV = (location.search.match(/[?&]ev=([0-3])/) || [])[1] || '1';</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Art of Adornment</title>
 <meta name="description" content="The Art of Adornment. Thoughts on the first of the arts and the luxury market: essays on jewellery, gems, heritage, Maisons and markets, in English, French, Italian and Chinese.">
@@ -129,7 +129,7 @@ window.TAOA_EV = (location.search.match(/[?&]ev=([0-3])/) || [])[1] || '0';</scr
 <!-- fil.css / fil.js : le trait à gauche, avec les noms des rubriques (?fv=0 le retire) -->
 <link rel="stylesheet" href="fil.css?v=48">
 <link rel="stylesheet" href="sommaire.css?v=3">
-<link rel="stylesheet" href="encart-verre.css?v=1">
+<link rel="stylesheet" href="encart-verre.css?v=2">
 </head>
 <body>
 <nav class="glass-nav tb" aria-label="The Art of Adornment">
@@ -239,7 +239,7 @@ window.TAOA_EV = (location.search.match(/[?&]ev=([0-3])/) || [])[1] || '0';</scr
 <script src="opinion-mobile.js?v=4"></script>
 <script src="articles-mobile.js?v=5"></script>
 <script src="une-titre.js?v=2"></script>
-<script src="parties.js?v=3111"></script>
+<script src="parties.js?v=3112"></script>
 <script src="motjour.js?v=2520"></script>
 <script src="motdef.js?v=2270"></script>
 <script src="voyages.js?v=2940"></script>
@@ -262,7 +262,7 @@ window.TAOA_EV = (location.search.match(/[?&]ev=([0-3])/) || [])[1] || '0';</scr
 <script src="volet-mobile.js?v=2"></script>
 <script src="fil.js?v=45"></script>
 <script src="sommaire.js?v=5"></script>
-<script src="encart-verre.js?v=1"></script>
+<script src="encart-verre.js?v=2"></script>
 <!-- fraicheur.js : un onglet resté ouvert se met à jour quand on y revient -->
 <script src="fraicheur.js?v=2930"></script>
 </body>

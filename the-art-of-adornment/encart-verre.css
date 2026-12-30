@@ -24,7 +24,9 @@ html.ev-v.gp-cq7 #host .gp-cq:not(.tf)>.gp-fe.gp-sec.gp-cl::before,html.ev-v #ho
 /* la lumière sur l'arête */
 html.ev-v.gp-cq7 #host .gp-cq:not(.tf)>.gp-fe.gp-sec.gp-cl::after,html.ev-v #host .ev-s::after{content:"";display:block;position:absolute;inset:0;opacity:1;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,.28) 0,rgba(255,255,255,0) 14px);
   box-shadow:inset 0 0 0 .6px rgba(255,255,255,.7),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.66),inset 0 -2.4px 1.4px -1.2px rgba(255,255,255,.45),inset 0 -14px 14px -14px rgba(92,70,38,.2)}
-@media (min-width:761px){html.ev-v.gp-cq7 #host .gp-cq:not(.tf)>.gp-fe.gp-sec.gp-cl,html.ev-v.gp-cq7 #host .gp-cq:not(.tf)>.gp-fe.gp-sec.gp-cl::after,html.ev-v #host .ev-s,html.ev-v #host .ev-s::after{border-radius:14px}}
+@media (min-width:761px){html.ev-v.gp-cq7 #host .gp-cq:not(.tf)>.gp-fe.gp-sec.gp-cl,html.ev-v.gp-cq7 #host .gp-cq:not(.tf)>.gp-fe.gp-sec.gp-cl::after,html.ev-v #host .ev-s,html.ev-v #host .ev-s::after{border-radius:14px}
+  /* la feuille de la rubrique suivante commence 26 à 34 px sous la lame : l'ombre finit avant, elle n'est pas coupée en ligne droite */
+  html.ev-v.gp-cq7 #host .gp-cq:not(.tf)>.gp-fe.gp-sec.gp-cl{box-shadow:0 1px 1.5px rgba(74,52,26,.24),0 2.5px 2px -1px rgba(255,255,255,.5),0 5px 10px -4px rgba(74,52,26,.18),0 11px 19px -11px rgba(74,52,26,.36)}}
 
 /* l'ordre des choses : le titre au fond, la lame devant lui, l'objet et les textes posés dessus */
 html.ev-v #host .up-pi .lp-h{position:relative;z-index:-2}
