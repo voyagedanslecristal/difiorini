@@ -1,0 +1,13 @@
+/* une-titre.css : le titre de la une au téléphone, « Le titre en grand » (choix du 30 décembre 2026).
+   À gauche, sur deux lignes ; le sous-titre plus discret, en lignes égales ; la référence de l'œuvre sort du tableau, en légende sur le papier
+   (« il faut que le titre de l'œuvre soit ailleurs parce que sinon on est confus »). ?tu=0 rend l'ancienne présentation. Script : une-titre.js. */
+.tu-cr{display:none}
+@media (max-width:900px){
+html.tu-3 #host#host .hr-f .hr-b{bottom:50px!important}
+html.tu-3 #host#host .hr-f .hr-h{font-size:clamp(44px,12.6vw,56px)!important;line-height:.98!important;letter-spacing:-.005em;max-width:9.5em;text-wrap:balance}
+html.tu-3 #host#host .hr-f .hr-h.tu-l{font-size:clamp(35px,10vw,44px)!important;line-height:1.02!important;max-width:none}
+html.tu-3 #host#host .hr-f .hr-s{margin-top:16px;font-size:17px;line-height:1.36;max-width:21em;color:rgba(255,250,238,.86);text-wrap:balance}
+html.tu-3 #host#host .hr-f .hr-n{bottom:12px!important}
+html.tu-3 #host#host .hr-f .hr-c{display:none!important}
+html.tu-3 .tu-cr{display:block;margin:0;padding:9px 16px 0 30%;text-align:right;text-wrap:balance;font:400 9px/1.5 'Outfit','Noto Sans SC',sans-serif;letter-spacing:.04em;color:rgba(38,34,30,.62)}
+}

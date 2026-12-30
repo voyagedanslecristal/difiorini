@@ -8,8 +8,8 @@
   var B = window.TAOA, m = /[?&]ra=([0-4])/.exec(location.search), V = m ? +m[1] : 2; if (!V || !B || !B.host || !window.MutationObserver) return;
   var root = document.documentElement, petit = matchMedia('(max-width:760px)'), host = B.host;
   root.classList.add('ra', 'ra-' + V);
-  /* ?li=1 à 3 : trois dessins pour les liens, sans aucun bouton (Laura-Rachel, 30 décembre, 14 h 10 : « bien mieux, plus élégant », après des soulignés rouges puis des boutons) · 14 h 20 : « J'aime bien le B et le C [le trait jusqu'au bord, les petites capitales], mais encore plus beau » · 1 le trait qui emporte les mots · 2 le fil de l'œuvre · 3 l'horizon */
-  var LV = +((/[?&]li=([1-3])/.exec(location.search) || [])[1] || 1); if (V === 2) root.classList.add('li-' + LV);
+  /* ?li=1 ou 2 : la page entière recomposée autour des liens (Laura-Rachel, 30 décembre, 16 h 10 : « propose mieux », après des soulignés, des boutons et des traits). 1 la grande page · 2 une seule ligne */
+  var LV = +((/[?&]li=([12])/.exec(location.search) || [])[1] || 1); if (V === 2) root.classList.add('li-' + LV);
   var CL = { archive: 1, rarity: 1 };
   function $(q, r) { return [].slice.call(r.querySelectorAll(q)); }
   function poser(rk) {
@@ -29,7 +29,7 @@
       P.forEach(function (p) { if (p && !p.querySelector('.ra-li')) { var t = document.createElement('span'); t.className = 'ra-tx'; while (p.firstChild) t.appendChild(p.firstChild); p.appendChild(t); var l = document.createElement('span'); l.className = 'ra-li'; l.innerHTML = '<i></i>'; l.firstChild.textContent = LI; l.appendChild(document.createTextNode(' →')); p.appendChild(l); } });
       var H4 = es.map(function (e) { return e.querySelector('h4'); }), S = .66;
       /* la référence de l'œuvre (auteur, titre, date), dans le visuel, en bas à droite (Laura-Rachel, 30 décembre) : elle se glisse avec lui. CL : les tableaux clairs dans ce coin, où elle est à l'encre */
-      es.forEach(function (e, j) { var c = e.querySelector('.ct'), im = IMG[j]; if (!c || !im || im.querySelector('.ra-ct')) return; var sp = document.createElement('span'); sp.className = 'ra-ct' + (CL[e.dataset.e] || im.classList.contains('jo') ? ' cl' : ''); sp.innerHTML = c.innerHTML.replace(/([\wÀ-ÿ]+-[\wÀ-ÿ]+)(?![^<]*>)/g, '<span class="ins">$1</span>'); im.appendChild(sp); });
+      es.forEach(function (e, j) { var c = e.querySelector('.ct'), im = IMG[j]; if (!c || !im || im.querySelector('.ra-ct')) return; var sp = document.createElement('span'); sp.className = 'ra-ct' + (CL[e.dataset.e] || im.classList.contains('jo') ? ' cl' : ''); sp.innerHTML = c.innerHTML.replace(/([\wÀ-ÿ]+\.?-[\wÀ-ÿ]+\.?)(?![^<]*>)/g, '<span class="ins">$1</span>'); im.appendChild(sp); });
       /* les deux liens : le premier mot en romain, la suite en italique, puis la flèche */
       var mots = function (t) { var i = t.indexOf(' '), e = document.createElement('span'), q = document.createElement('span'); e.className = 'ra-mo'; q.className = 'ra-it'; if (i < 0) e.textContent = t; else { e.textContent = t.slice(0, i + 1); q.textContent = t.slice(i + 1); e.appendChild(q); } return e; };
       var ecrit = function (l, t) { var f = document.createElement('i'); f.className = 'ra-fl'; l.textContent = ''; l.appendChild(mots(t)); l.appendChild(f); };
@@ -38,12 +38,24 @@
       /* les œuvres sont côte à côte sur une même ligne : celle d'avant à gauche, la suivante à droite ; celle qui change de côté le fait sans traverser l'écran */
       var place = function (k) { IMG.forEach(function (im, j) { var r = (j - k + n) % n, c = r === 0 ? 'ra-c' : r === 1 ? 'ra-d' : 'ra-g', a = im.dataset.ra; if (a === c) return; if (a && a !== 'ra-c' && c !== 'ra-c') { im.classList.add('ra-saut'); setTimeout(function () { im.classList.remove('ra-saut'); }, 60); } if (a) im.classList.remove(a); im.classList.add(c); im.dataset.ra = c; }); };
       /* le titre en scène est en grand, les deux autres réduits (même composition, à l'échelle) ; la hauteur totale ne bouge jamais */
-      /* ?li=2 : le fil part du pied de l'œuvre, suit la marge et se pose sous « Lire l'article » de l'essai en scène ; il se trace une fois les titres posés */
-      var FI = null, kf = -1; if (LV === 2) { FI = document.createElement('i'); FI.className = 'ra-fi'; FI.setAttribute('aria-hidden', 'true'); ca.appendChild(FI); }
-      var tf = 0, fil = function (k) { if (!FI) return; if (kf !== k) { kf = k; FI.classList.remove('tr'); } clearTimeout(tf); tf = setTimeout(function () { var l = es[k].querySelector('.ra-li'); if (!l || act() !== k) return; var c = ca.getBoundingClientRect(), r = l.getBoundingClientRect(), y0 = (parseFloat(getComputedStyle(ca).gridTemplateRows) || 0) + 7;
-        FI.style.top = y0.toFixed(1) + 'px'; FI.style.height = (r.bottom - c.top - y0).toFixed(1) + 'px'; FI.style.left = (r.left - c.left).toFixed(1) + 'px'; void FI.offsetWidth; FI.classList.add('tr'); }, 780); };
-      var mes = function () { if (!petit.matches) { /* à l'ordinateur, rien de tout cela : on rend aux textes leur mise en page */ P.forEach(function (p) { if (p) p.style.height = ''; }); H4.forEach(function (h) { h.style.marginBottom = ''; }); ca.style.paddingBottom = ''; return; } var k = act(), H = P.map(function (p) { return p ? p.scrollHeight : 0; }), T = H4.map(function (h) { return h.offsetHeight; }), tot = function (q) { return H[q] + T[q] * (1 - S); }, mx = Math.max.apply(0, es.map(function (e, q) { return tot(q); }));
-        P.forEach(function (p, j) { if (p) p.style.height = (j === k ? H[j] : 0) + 'px'; }); H4.forEach(function (h, j) { h.style.marginBottom = (j === k ? 0 : -T[j] * (1 - S)).toFixed(1) + 'px'; }); ca.style.paddingBottom = (mx - tot(k)).toFixed(1) + 'px'; fil(k); };
+      /* « Art déco » ne se coupe pas */ H4.forEach(function (h) { var a = h.querySelector('a') || h; if (!a.children.length) a.textContent = a.textContent.replace(/Art (d[ée]co)/gi, function (x) { return x.replace(' ', '\u00a0'); }); });
+      H4.forEach(function (h) { h.classList.toggle('ra-lg', h.textContent.trim().length > 30); });
+      if (LV === 1) {
+        /* les deux autres essais, sous le lien : on touche, ils viennent en scène */
+        var au = document.createElement('div'); au.className = 'ra-au'; au.innerHTML = '<button type="button"></button><button type="button"></button>'; ca.appendChild(au); [].forEach.call(au.children, function (b) { b.style.fontFamily = getComputedStyle(H4[0]).fontFamily; });
+        var ecrits = -1, autres = function (k) { [1, 2].forEach(function (d, i) { var b = au.children[i], q = (k + d) % n; b.dataset.k = q; b.textContent = H4[q] ? H4[q].textContent.trim() : ''; b.hidden = d >= n; }); if (petit.matches) { var h = au.offsetHeight; if (h > hm) { hm = h; au.style.minHeight = h + 'px'; } } }, hm = 0;
+        var fixer = function () { if (!petit.matches || !H4[0]) return; hm = 0; au.style.minHeight = ''; for (var q = 0; q < n; q++) autres(q); autres(act()); }; if (document.fonts && document.fonts.ready) document.fonts.ready.then(fixer); var lz = innerWidth; addEventListener('resize', function () { if (innerWidth !== lz) { lz = innerWidth; fixer(); } });
+        suivre.push(function (k) { if (ecrits === k) return; if (ecrits < 0) autres(k); else { au.classList.add('ch'); setTimeout(function () { autres(act()); au.classList.remove('ch'); }, 360); } ecrits = k; });
+        au.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; e.preventDefault(); e.stopPropagation(); rk._rmVa(+b.dataset.k, 9000); });
+      }
+      if (LV === 2 && mb) {
+        /* « Lire l'article » se tient au pied, en face de « Toute la rubrique » ; il ouvre l'essai en scène */
+        var ar = document.createElement('button'); ar.type = 'button'; ar.className = 'ra-art'; ecrit(ar, LI); mb.parentNode.insertBefore(ar, mb);
+        ar.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); avant = act(); var a = es[act()].querySelector('h4 a'); if (a) a.click(); });
+        suivre.push(function (k) { ar.setAttribute('aria-label', LI + ' : ' + H4[k].textContent.trim()); ar.classList.remove('ra-lu'); void ar.offsetWidth; ar.classList.add('ra-lu'); });
+      }
+      var mes = function () { if (!petit.matches || LV === 1) { /* à l'ordinateur, rien de tout cela : on rend aux textes leur mise en page */ P.forEach(function (p) { if (p) p.style.height = ''; }); H4.forEach(function (h) { h.style.marginBottom = ''; }); ca.style.paddingBottom = ''; return; } var k = act(), H = P.map(function (p) { var t = p && p.querySelector('.ra-tx'); return t ? t.offsetHeight : 0; }), T = H4.map(function (h) { return h.offsetHeight; }), tot = function (q) { return H[q] + T[q] * (1 - S); }, mx = Math.max.apply(0, es.map(function (e, q) { return tot(q); }));
+        P.forEach(function (p, j) { if (p) p.style.height = (j === k ? H[j] : 0) + 'px'; }); H4.forEach(function (h, j) { h.style.marginBottom = (j === k ? 0 : -T[j] * (1 - S)).toFixed(1) + 'px'; }); ca.style.setProperty('padding-bottom', (mx - tot(k)).toFixed(1) + 'px', 'important'); };
       suivre.push(place, mes); addEventListener('resize', mes); if (document.fonts && document.fonts.ready) document.fonts.ready.then(mes); if (petit.addEventListener) petit.addEventListener('change', mes);
       /* l'œuvre suit le doigt ; rubriques-mobile.js décide au lâcher si l'on passe à la suivante */
       var x0 = null, y0 = 0, sens = 0, avant = 0;
