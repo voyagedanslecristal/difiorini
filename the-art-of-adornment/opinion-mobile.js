@@ -1,12 +1,13 @@
-/* The Art of Adornment · Opinion sur téléphone, quatre présentations à l'essai (demande de Laura-Rachel, 30 décembre 2026 :
-   « plus élégante, plus immersive, plus impressionnante », la liste des trois textes sous les œuvres ne plaît pas).
-   ?om=1 un seul titre · ?om=2 l'œuvre en grand · ?om=3 le mot traversé · ?om=4 le mot en trois.
-   Sans ?om=, ou au-dessus de 760 px, rien ne change. Le bloc d'origine reste dans la page (caché) : ses boutons ouvrent toujours les essais.
+/* The Art of Adornment · Opinion sur téléphone (demande de Laura-Rachel, 30 décembre 2026 :
+   « plus élégante, plus immersive, plus impressionnante », la liste des trois textes sous les œuvres ne plaisait pas).
+   Son choix du 30 décembre : « Un seul titre » (les trois œuvres restent ensemble, un seul titre centré à la fois, qui change avec l'œuvre). C'est la présentation par défaut.
+   ?om=0 rend l'ancienne liste · essais gardés : ?om=2 l'œuvre en grand · ?om=3 le mot traversé · ?om=4 le mot en trois.
+   Au-dessus de 760 px, rien ne change. Le bloc d'origine reste dans la page (caché) : ses boutons ouvrent toujours les essais.
    Styles : opinion-mobile.css. */
 (function () {
   'use strict';
-  var B = window.TAOA, m = /[?&]om=([1-4])/.exec(location.search); if (!m || !B || !B.host || !window.MutationObserver) return;
-  var V = +m[1], root = document.documentElement, petit = matchMedia('(max-width:760px)'), host = B.host, K = ['gold', 'self', 'icon'], IO = { gold: '.o-couronne', self: '.o-rembrandt', icon: '.o-montre' };
+  var B = window.TAOA, m = /[?&]om=([0-4])/.exec(location.search), V = m ? +m[1] : 1; if (!V || !B || !B.host || !window.MutationObserver) return;
+  var root = document.documentElement, petit = matchMedia('(max-width:760px)'), host = B.host, K = ['gold', 'self', 'icon'], IO = { gold: '.o-couronne', self: '.o-rembrandt', icon: '.o-montre' };
   root.classList.add('om', 'om-' + V);
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function poser(op) {

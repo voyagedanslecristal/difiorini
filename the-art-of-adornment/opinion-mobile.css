@@ -1,5 +1,5 @@
-/* The Art of Adornment · Opinion sur téléphone, quatre présentations à l'essai (30 décembre 2026 ; voir opinion-mobile.js).
-   Rien ne s'applique sans ?om= ni au-dessus de 760 px. */
+/* The Art of Adornment · Opinion sur téléphone, « Un seul titre », choisi le 30 décembre 2026 (voir opinion-mobile.js ; 2 à 4 : essais gardés).
+   Rien ne s'applique avec ?om=0 ni au-dessus de 760 px. */
 .om-b{display:none}
 @media (max-width:760px){
 html.om .nv.nv .op0>.q13{display:none!important}
