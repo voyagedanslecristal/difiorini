@@ -1,7 +1,7 @@
 /* The Art of Adornment · les articles des grandes rubriques sur téléphone : essais de présentation du 30 décembre 2026 (voir articles-mobile.js).
    Sans ?ra=, rien ici ne s'applique. Les œuvres gardent leur taille et leur place (rubriques-mobile.css) : seuls les textes changent. */
 /* ce que le script ajoute pour le téléphone ne se voit pas ailleurs */
-.n-rk .ra-li,.n-rk .ra-ct,.n-rk .ra-ti,.n-rk .ra-vg{display:none}
+.n-rk .ra-li,.n-rk .ra-ct,.n-rk .ra-vb,.n-rk .ra-ti,.n-rk .ra-vg{display:none}
 @media (max-width:760px){
 
 /* ───── ?ra=1 · un seul titre : l'œuvre, puis son titre seul, centré, qui change avec elle ───── */
