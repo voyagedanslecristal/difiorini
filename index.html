@@ -9,7 +9,7 @@
   <meta name="description" content="Research, strategy and creation for jewellery and watchmaking Maisons. Laura-Rachel Dubos di Fiorini, Creative & Strategic Director, Art & Jewellery Historian. Selected works for De Beers, Cartier, and Chopard." />
   <!-- polices et bibliothèques servies par le site lui-même : la page ne dépend plus de serveurs tiers pour s'afficher -->
   <link rel="preload" href="/lib/fonts/eb-garamond-r-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link id="app-pre" rel="preload" as="script" href="/app/88f16027.js">
+  <link id="app-pre" rel="preload" as="script" href="/app/acf4112c.js">
   <style>
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -619,7 +619,7 @@
     }
   </style>
 
-<link rel="stylesheet" href="/registre.css?v=102">
+<link rel="stylesheet" href="/registre.css?v=103">
 <link rel="stylesheet" href="/projets.css?v=7">
 <style id="strip-css">
 /* ===== Bandeau supérieur : manchette en Garamond italique (langues à gauche, LinkedIn et courriel à droite) ===== */
@@ -3142,10 +3142,57 @@ const AgDirection = ({ A, t, onNav }) => <div className="ag-dir"><p>{A.dir}</p><
 const AgPlanche = ({ nom, n, id, children }) => <section className="content-card light-card ag-pl" id={id}><AgTitre nom={nom} n={n} />{children}</section>;
 /* essai du 30 décembre : ?num=0 montre la page sans les numéros des parties */
 const AG_SN = /[?&]num=0\b/.test(location.search);
+/* essais du 30 décembre au soir, haut de page : ?haut=1 la lumière, ?haut=2 le grand titre, ?haut=3 les deux.
+   La photo du fond ne bouge jamais : un second tirage de la même photo, posé exactement dessus, n'apparaît que dans un rond de lumière.
+   À l'arrivée la chapelle est éclairée tout entière, puis la nuit tombe et la lumière se rassemble sur la fresque ; elle suit ensuite la souris. */
+const AG_HAUT = { n: +((location.search.match(/[?&]haut=([0-3])\b/) || [])[1] || 0) };
+const agLum = (() => {
+  const R = document.documentElement, calme = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let el = null, on = false, lum = false, raf = 0, t1 = 0, ouv = null, souris = null, cx = 0, cy = 0, cr = 0, ck = 0, tx = 0, ty = 0, tr = 0, tk = 0, mins = [], vu = false;
+  /* le repos : la fresque de la coupole (le haut de la corniche dorée sur un téléphone), à sa place réelle dans la photo */
+  const repos = () => { const W = window.innerWidth, H = window.innerHeight, s = Math.max(W / 1920, H / 1280), tel = W <= 760, u = tel ? .66 : .8, v = tel ? .28 : .22;
+    return { x: (W - 1920 * s) / 2 + u * 1920 * s, y: (H - 1280 * s) / 2 + v * 1280 * s, r: tel ? H * .55 : Math.max(500, Math.min(W, H) * .68), k: tel ? .7 : .8 }; };
+  const pose = () => { if (!el) return; const st = el.style; st.setProperty('--lx', cx.toFixed(1) + 'px'); st.setProperty('--ly', cy.toFixed(1) + 'px'); st.setProperty('--lr', cr.toFixed(1) + 'px'); st.setProperty('--lk', ck.toFixed(3)); };
+  /* où va la lumière : sous la souris, plus douce à mesure qu'elle approche du texte, qui doit rester lisible */
+  const vise = () => { const P = repos(); if (!souris) { tx = P.x; ty = P.y; tr = P.r; tk = P.k; return; }
+    tx = souris.x; ty = souris.y; tr = Math.max(400, Math.min(window.innerWidth, window.innerHeight) * .52);
+    let d = 1e4; document.querySelectorAll('.ag-haut .ag-h1a, .ag-haut .ag-h1b, .ag-dev .ag-haut p').forEach(b => { const g = document.createRange(); g.selectNodeContents(b);
+      for (const q of g.getClientRects()) if (q.width > 4 && q.bottom > 0) d = Math.min(d, Math.hypot(Math.max(q.left - tx, 0, tx - q.right), Math.max(q.top - ty, 0, ty - q.bottom))); });
+    const u = Math.min(1, d / 300), w = u * u * (3 - 2 * u); tk = .36 + .4 * w; };
+  const va = () => { if (on && lum && !raf) raf = requestAnimationFrame(pas); };
+  const pas = t => { raf = 0; if (!on || !lum) return; const dt = Math.min(64, t - (t1 || t)); t1 = t; let encore = true;
+    if (ouv) { const P = repos(), e = t - ouv.t0, p = Math.min(1, Math.max(0, (e - 650) / 2700)), q = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2, f = Math.min(1, Math.max(0, e / 480));
+      cx = P.x; cy = P.y; cr = ouv.rf * Math.pow(P.r / ouv.rf, q); ck = (.94 + (P.k - .94) * q) * f * (2 - f); if (p >= 1) ouv = null; }
+    else { vise(); const a = 1 - Math.exp(-dt / 190); cx += (tx - cx) * a; cy += (ty - cy) * a; cr += (tr - cr) * a; ck += (tk - ck) * a;
+      encore = Math.abs(tx - cx) > .4 || Math.abs(ty - cy) > .4 || Math.abs(tr - cr) > .5 || Math.abs(tk - ck) > .003; }
+    pose(); if (encore) raf = requestAnimationFrame(pas); else t1 = 0; };
+  const bouge = e => { if (e.pointerType && e.pointerType !== 'mouse') return; souris = { x: e.clientX, y: e.clientY }; va(); };
+  const sort = () => { souris = null; va(); };
+  const taille = () => { va(); };
+  const plus = (f, ms) => mins.push(setTimeout(f, ms));
+  function demonte() { on = false; mins.forEach(clearTimeout); mins = []; if (raf) cancelAnimationFrame(raf); raf = 0; t1 = 0; ouv = null; souris = null;
+    window.removeEventListener('pointermove', bouge); R.removeEventListener('mouseleave', sort); window.removeEventListener('resize', taille); window.removeEventListener('scroll', taille);
+    if (el) { el.remove(); el = null; } R.classList.remove('ag-gt', 'ag-lu', 'ag-fx', 'ag-in', 'ag-fait'); }
+  function monte(rejoue) { demonte(); const n = AG_HAUT.n; if (!n) return; on = true; lum = n === 1 || n === 3; const anime = !calme();
+    R.classList.toggle('ag-gt', n >= 2); R.classList.toggle('ag-lu', lum); R.classList.toggle('ag-fx', anime);
+    if (lum) { el = document.createElement('div'); el.className = 'ag-lum'; el.setAttribute('aria-hidden', 'true'); document.body.insertBefore(el, document.getElementById('root'));
+      const P = repos(); cx = P.x; cy = P.y; cr = P.r; ck = P.k;
+      window.addEventListener('pointermove', bouge, { passive: true }); R.addEventListener('mouseleave', sort); window.addEventListener('resize', taille); window.addEventListener('scroll', taille, { passive: true });
+      if (anime && (rejoue || !vu)) { ck = 0; pose(); let parti = false;
+        const part = () => { if (parti || !on || !el) return; parti = true; ouv = { t0: performance.now(), rf: Math.hypot(window.innerWidth, window.innerHeight) * 4 }; t1 = 0; va(); plus(() => R.classList.add('ag-in'), 1050); plus(() => R.classList.add('ag-fait'), 4400); };
+        const im = new Image(); im.onload = part; im.onerror = part; im.src = 'bg.jpg'; plus(part, 1300); }
+      else { pose(); R.classList.add('ag-in', 'ag-fait'); } }
+    else if (anime) { plus(() => R.classList.add('ag-in'), 260); plus(() => R.classList.add('ag-fait'), 3300); }
+    vu = true; }
+  return { monte, demonte };
+})();
+if (AG_HAUT.n) { const R = document.documentElement; R.classList.toggle('ag-gt', AG_HAUT.n >= 2); R.classList.toggle('ag-lu', AG_HAUT.n !== 2); if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) R.classList.add('ag-fx'); }
+window.__agHaut = n => { AG_HAUT.n = n; if (document.querySelector('.ag-som')) agLum.monte(true); };
 /* l'agence */
 function Profile({ onNav }) {
   const { L, t, lang } = useRG(); const A = AG_TX[lang] || AG_TX.en, noms = [t("Expertise"), L.offers, L.atout, t("Clients")];
   useEffect(() => { const H = document.documentElement; H.classList.toggle('ag-sn', AG_SN); return () => H.classList.remove('ag-sn'); }, []);
+  useEffect(() => { agLum.monte(); return () => agLum.demonte(); }, []);
   /* les planches s'écrivent à l'arrivée : le filet se trace, les lignes suivent ; rien n'est caché si le navigateur ne sait pas observer, ni quand les animations sont réduites */
   useEffect(() => { if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; const R = document.documentElement; R.classList.add('ag-anim');
     const o = new IntersectionObserver(l => l.forEach(x => { if (x.isIntersecting) { x.target.classList.add('vu'); o.unobserve(x.target); } }), { rootMargin: "0px 0px -9% 0px" }); document.querySelectorAll('.ag-ap').forEach(e => o.observe(e));
