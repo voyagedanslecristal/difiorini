@@ -189,53 +189,101 @@ html:lang(zh) .mmenu>button.mm-taa{font-style:italic}
 /* sur les pages de papier (Bibliothèque, Écriture), la seconde barre prend le noir plein de la barre du haut */
 @media (min-width:721px){html body.paper .cd-bar{background:#0c0b0a!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
 
-/* 30 décembre : la fenêtre des trois mots. Un clic sur Research, Strategy ou Creation l'ouvre : le nom en grand, ce que c'est en une phrase, puis en quelques lignes, et un seul bouton pour entrer dans la partie ; en pied, le mot d'avant et le mot d'après. Aucun projet, aucun client n'y est cité (« Je ne veux PAS que mes projets soient visibles ici », 13 h 32). Le verre clair des autres fenêtres du site, le bouton au filet d'or des projets */
-.mf-voile{position:fixed;inset:0;z-index:9998;background:rgba(5,8,18,.46);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;padding:24px;animation:mfv .45s ease}
+/* 30 décembre : la fenêtre des trois mots. Un clic sur Research, Strategy ou Creation l'ouvre. « Il faut que tu ajoutes des choses, que tu enrichisses, que ce soit 1000 fois plus professionnel » (13 h 59) : en tête les trois mots numérotés, chacun avec son rôle, et le fil d'or qui va jusqu'au mot ouvert ; à gauche ce que c'est, à droite un tableau de quatre lignes à filets, la grammaire des planches Services et Avantages. Aucun projet, aucun client n'y est cité (« Je ne veux PAS que mes projets soient visibles ici », 13 h 32). Le verre clair des autres fenêtres du site, le bouton au filet d'or des projets */
+.mf-voile{position:fixed;inset:0;z-index:9998;background:rgba(5,8,18,.5);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;padding:24px;animation:mfv .45s ease}
 @keyframes mfv{from{opacity:0}}
-.mf-fen{position:relative;width:min(100%,740px);max-height:calc(100dvh - 48px);overflow-y:auto;overscroll-behavior:contain;background:rgba(240,237,232,.8);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:.5px solid rgba(255,255,255,.28);border-radius:2px;box-shadow:0 24px 60px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.25);color:#2c2622;outline:0;animation:mff .7s cubic-bezier(.22,.68,0,1)}
+.mf-fen{position:relative;display:flex;flex-direction:column;width:min(100%,1040px);max-height:calc(100dvh - 48px);overflow:hidden;background:rgba(240,237,232,.8);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:.5px solid rgba(255,255,255,.28);border-radius:2px;box-shadow:0 24px 60px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.25);color:#2c2622;outline:0;animation:mff .7s cubic-bezier(.22,.68,0,1)}
 @keyframes mff{from{opacity:0;transform:translateY(16px)}}
-.mf-x{-webkit-appearance:none;position:absolute;right:34px;top:26px;z-index:1;background:none;border:0;color:#2c2622;cursor:pointer;display:flex;align-items:center;gap:12px;font:400 10px/1 'Outfit',sans-serif;letter-spacing:3px;text-transform:uppercase;padding:10px 0;white-space:nowrap}
+/* en tête : les trois mots, leur numéro d'or et leur rôle ; sous eux le filet, et le fil d'or jusqu'au mot ouvert */
+.mf-tete{flex:none;position:relative;padding:48px 60px 0}
+.mf-x{-webkit-appearance:none;position:absolute;right:36px;top:22px;z-index:1;background:none;border:0;color:#2c2622;cursor:pointer;display:flex;align-items:center;gap:12px;font:400 10px/1 'Outfit',sans-serif;letter-spacing:3px;text-transform:uppercase;padding:10px 0;white-space:nowrap}
 .mf-x b{font-weight:300;font-size:15px}
-.mf-page{padding:60px 52px 0;animation:mfp .7s ease}
+.mf-mots{position:relative;display:flex;align-items:flex-end;padding-bottom:26px;border-bottom:1px solid rgba(44,38,34,.2)}
+.mf-mots button{-webkit-appearance:none;background:none;border:0;border-radius:0;margin:0;padding:0 92px 0 0;cursor:pointer;display:grid;justify-items:start;text-align:left;color:rgba(44,38,34,.38);transition:color .5s ease}
+.mf-mots button:last-of-type{padding-right:0}
+.mf-mots button b{font:400 13.5px/1 'EB Garamond',serif;letter-spacing:2.6px;color:#7d6234;margin:0 0 14px;opacity:.62;transition:opacity .5s ease}
+.mf-mots button span{font:italic 400 46px/1 'EB Garamond',serif;letter-spacing:.01em;white-space:nowrap}
+.mf-mots button em{font:300 12.5px/1 'Outfit',sans-serif;font-style:normal;letter-spacing:.07em;margin:14px 0 0;color:#5d544c;opacity:.62;transition:opacity .5s ease}
+.mf-mots button:hover{color:rgba(44,38,34,.72)}
+.mf-mots button.on{color:#2c2622;cursor:default}
+.mf-mots button.on b,.mf-mots button.on em,.mf-mots button:hover b,.mf-mots button:hover em{opacity:1}
+.mf-fil{position:absolute;left:0;bottom:-1.5px;height:2px;background:linear-gradient(90deg,#7d6234,#c9ad74);transition:width 1s cubic-bezier(.22,.61,.36,1);pointer-events:none}
+/* le corps : à gauche le texte et le bouton, à droite le tableau */
+.mf-corps{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;display:grid}
+/* les trois pages occupent la même case : la fenêtre garde la hauteur de la plus longue, elle ne saute pas d'un mot à l'autre */
+.mf-page{grid-area:1/1;display:grid;grid-template-columns:minmax(0,9fr) minmax(0,12fr);column-gap:80px;padding:44px 60px 58px;visibility:hidden;pointer-events:none}
+.mf-page.on{visibility:visible;pointer-events:auto;animation:mfp .6s ease}
 @keyframes mfp{from{opacity:0}}
-.mf-page h2{font:italic 400 64px/1 'EB Garamond',serif;letter-spacing:.3px;margin:0 0 34px;padding-right:130px;color:#2c2622}
-.mf-chapo{font:400 25px/1.36 'EB Garamond',serif;letter-spacing:.1px;color:#2c2622;margin:0 0 16px;max-width:600px;animation:mfe .8s cubic-bezier(.22,.68,0,1) .08s both}
-.mf-tx{font:300 15.5px/1.85 'Outfit',sans-serif;color:#3d3631;margin:0 0 40px;max-width:600px;animation:mfe .8s cubic-bezier(.22,.68,0,1) .16s both}
+.mf-g{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.mf-chapo{font:400 33px/1.22 'EB Garamond',serif;letter-spacing:-.004em;color:#2c2622;margin:-7px 0 22px;text-wrap:balance}.mf-chapo em{font-style:italic}
+.mf-page.on .mf-chapo{animation:mfe .8s cubic-bezier(.22,.68,0,1) .06s both}
+.mf-tx{font:300 15.5px/1.85 'Outfit',sans-serif;color:#3d3631;margin:0 0 38px;text-wrap:pretty}
+.mf-page.on .mf-tx{animation:mfe .8s cubic-bezier(.22,.68,0,1) .14s both}
 @keyframes mfe{from{opacity:0;transform:translateY(8px)}}
+.mf-faits{margin:0;padding:0;display:flex;flex-direction:column}
+.mf-faits div{flex:1 0 auto;display:grid;grid-template-columns:128px minmax(0,1fr);column-gap:26px;align-items:baseline;align-content:center;padding:16px 0 17px;border-bottom:1px solid rgba(44,38,34,.2)}
+.mf-faits div:first-child{padding-top:4px;align-content:start}
+.mf-faits div:last-child{border-bottom-color:rgba(44,38,34,.5)}
+.mf-page.on .mf-faits div{animation:mfe .8s cubic-bezier(.22,.68,0,1) both;animation-delay:calc(.2s + var(--i,0)*.09s)}
+.mf-faits dt{font:italic 400 21px/1.25 'EB Garamond',serif;letter-spacing:.01em;color:#2c2622}
+.mf-faits dd{margin:0;font:300 14.5px/1.72 'Outfit',sans-serif;color:#3d3631;text-wrap:balance}
 /* le bouton : celui des projets (« Découvrir le projet »), son cadre fin et son filet d'or au survol */
-.mf-btn{-webkit-appearance:none;border-radius:0;display:inline-flex;align-items:center;gap:26px;cursor:pointer;background:transparent;border:1px solid #2c2622;color:#2c2622;font:400 10.5px/1 'Outfit',sans-serif;letter-spacing:3.2px;text-transform:uppercase;padding:15px 18px 14px 20px;position:relative;transition:background .45s ease,color .45s ease,border-color .45s ease;animation:mfe .8s cubic-bezier(.22,.68,0,1) .24s both}
+.mf-btn{-webkit-appearance:none;border-radius:0;display:inline-flex;align-items:center;gap:26px;cursor:pointer;background:transparent;border:1px solid #2c2622;color:#2c2622;font:400 10.5px/1 'Outfit',sans-serif;letter-spacing:3.2px;text-transform:uppercase;padding:15px 18px 14px 20px;position:relative;transition:background .45s ease,color .45s ease,border-color .45s ease}
+.mf-b1{margin-top:auto}
+.mf-page.on .mf-b1{animation:mfe .8s cubic-bezier(.22,.68,0,1) .24s both}
 .mf-btn::after{content:"";position:absolute;left:-1px;right:-1px;bottom:-1px;height:2px;background:linear-gradient(90deg,#7d6234,#e6cf9f);transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.22,.61,.36,1)}
 .mf-btn i{position:relative;top:-1px;font-style:normal;font-size:14px;letter-spacing:0;color:#8a6f42;transition:transform .5s ease,color .45s ease}
 .mf-btn:hover{background:#0d1f44;border-color:#0d1f44;color:#f3ecdf}
 .mf-btn:hover::after,.mf-btn:focus-visible::after{transform:none}
 .mf-btn:hover i{transform:translateX(5px);color:#e6cf9f}
-/* en pied : le mot d'avant, le mot d'après */
-.mf-pied{display:flex;justify-content:space-between;align-items:center;margin:46px 52px 0;padding:18px 0 24px;border-top:1px solid rgba(44,38,34,.3)}
-.mf-pied button{-webkit-appearance:none;background:none;border:0;border-radius:0;cursor:pointer;display:flex;align-items:center;gap:12px;padding:8px 0;font:400 10.5px/1 'Outfit',sans-serif;letter-spacing:2.8px;text-transform:uppercase;color:#6d6358;transition:color .4s ease}
-.mf-pied button:hover{color:#2c2622}
-.mf-pied i{position:relative;top:-1.5px;font-style:normal;font-size:14px;letter-spacing:0;color:#8a6f42;transition:transform .5s ease}
-.mf-pied .mf-ap:hover i{transform:translateX(4px)}.mf-pied .mf-av:hover i{transform:translateX(-4px)}
-.mf-x:focus-visible,.mf-btn:focus-visible,.mf-pied button:focus-visible{outline:1.5px solid #a88c5c;outline-offset:3px}
+.mf-pied{display:none}
+.mf-x:focus-visible,.mf-btn:focus-visible,.mf-mots button:focus-visible{outline:1.5px solid #a88c5c;outline-offset:4px}
+/* écran d'ordinateur bas : la fenêtre se resserre avant de défiler */
+@media (min-width:981px) and (max-height:760px){.mf-tete{padding-top:36px}.mf-mots{padding-bottom:20px}.mf-mots button span{font-size:40px}.mf-mots button b{margin-bottom:11px}.mf-mots button em{margin-top:11px}.mf-page{padding-top:32px;padding-bottom:40px}.mf-faits div{padding:13px 0 14px}.mf-tx{margin-bottom:28px}}
+/* fenêtre étroite : une seule colonne, le bouton en pied */
+@media (max-width:980px){
+.mf-fen{width:min(100%,700px)}
+.mf-tete{padding:46px 46px 0}
+.mf-mots button{padding-right:44px}.mf-mots button span{font-size:40px}
+.mf-corps{display:block}
+.mf-page{display:none;padding:34px 46px 34px}.mf-page.on{display:block}
+.mf-chapo{margin-top:0;font-size:30px;margin-bottom:18px}
+.mf-tx{margin-bottom:28px}
+.mf-btn.mf-b1{display:none}
+.mf-faits{display:block}.mf-faits div{padding:14px 0 15px}.mf-faits div:first-child{padding-top:14px;border-top:1px solid rgba(44,38,34,.5)}
+.mf-faits div:last-child{border-bottom-color:transparent;padding-bottom:0}
+.mf-pied{display:block;flex:none;padding:18px 46px 24px;border-top:1px solid rgba(44,38,34,.3)}
+}
 @media (max-width:760px){
 .mf-voile{padding:0;align-items:flex-end}
 .mf-fen{width:100%;max-height:92dvh;border-radius:0;border-width:.5px 0 0;animation-name:mft}
 @keyframes mft{from{opacity:0;transform:translateY(36px)}}
-.mf-x{right:8px;top:12px;padding:14px}.mf-x span{display:none}
-.mf-page{padding:42px 24px 0}
-.mf-page h2{font-size:48px;margin-bottom:24px;padding-right:44px}
-.mf-chapo{font-size:22px;line-height:1.34;margin-bottom:14px}
-.mf-tx{font-size:14.5px;line-height:1.8;margin-bottom:30px}
+.mf-tete{padding:52px 22px 0}
+.mf-x{right:8px;top:4px;padding:14px}.mf-x span{display:none}
+.mf-mots{justify-content:space-between;padding-bottom:19px}
+.mf-mots button{padding-right:0}
+.mf-mots button b{font-size:11.5px;letter-spacing:2.2px;margin-bottom:10px}
+.mf-mots button span{font-size:26px}
+.mf-mots button em{font-size:11px;letter-spacing:.05em;margin-top:9px}
+.mf-page{padding:26px 22px 28px}
+.mf-chapo{font-size:23px;line-height:1.3;margin:0 0 14px}
+.mf-tx{font-size:14.5px;line-height:1.8;margin-bottom:26px}
+.mf-faits div{grid-template-columns:1fr;row-gap:5px;padding:15px 0 16px}
+.mf-faits dt{font-size:20px}
+.mf-faits dd{font-size:14px;line-height:1.7;text-wrap:pretty}
+.mf-pied{padding:12px 22px calc(14px + env(safe-area-inset-bottom,0px))}
 .mf-btn{display:flex;justify-content:space-between;width:100%;padding:17px 16px 16px 18px;letter-spacing:2.8px}
-.mf-pied{margin:30px 24px 0;padding:10px 0 calc(16px + env(safe-area-inset-bottom,0px))}
-.mf-pied button{font-size:10px;letter-spacing:2.4px;padding:10px 0}
 }
-@media (max-width:350px){.mf-page{padding-left:18px;padding-right:18px}.mf-pied{margin-left:18px;margin-right:18px}.mf-page h2{font-size:42px}.mf-chapo{font-size:20.5px}}
+@media (max-width:350px){.mf-tete{padding-left:18px;padding-right:18px}.mf-page{padding-left:18px;padding-right:18px}.mf-pied{padding-left:18px;padding-right:18px}.mf-mots button span{font-size:23px}.mf-chapo{font-size:21px}}
 /* en chinois : pas d'italique penché, des corps accordés aux idéogrammes */
-html:lang(zh) .mf-page h2{font-style:normal;font-size:50px;letter-spacing:.06em}
-html:lang(zh) .mf-chapo{font-size:22px;letter-spacing:.05em;line-height:1.6}
-html:lang(zh) .mf-btn{font-size:12.5px;letter-spacing:.34em}html:lang(zh) .mf-pied button{font-size:12px;letter-spacing:.3em}
-@media (max-width:760px){html:lang(zh) .mf-page h2{font-size:40px}html:lang(zh) .mf-chapo{font-size:19.5px}}
-@media (prefers-reduced-motion:reduce){.mf-voile,.mf-fen,.mf-page,.mf-chapo,.mf-tx,.mf-btn{animation:none}.mf-btn,.mf-btn::after,.mf-btn i,.mf-pied i{transition:none}}
+html:lang(zh) .mf-mots button span,html:lang(zh) .mf-faits dt,html:lang(zh) .mf-chapo em{font-style:normal}
+html:lang(zh) .mf-mots button span{font-size:38px;letter-spacing:.08em}
+html:lang(zh) .mf-mots button em{font-size:13px;letter-spacing:.2em}
+html:lang(zh) .mf-chapo{font-size:25px;letter-spacing:.05em;line-height:1.5}
+html:lang(zh) .mf-faits dt{font-size:18px;letter-spacing:.08em}
+html:lang(zh) .mf-btn{font-size:12.5px;letter-spacing:.34em}
+@media (max-width:760px){html:lang(zh) .mf-mots button span{font-size:25px}html:lang(zh) .mf-mots button em{font-size:12px}html:lang(zh) .mf-chapo{font-size:20px}html:lang(zh) .mf-faits dt{font-size:17px}}
+@media (prefers-reduced-motion:reduce){.mf-voile,.mf-fen,.mf-page.on,.mf-page.on .mf-chapo,.mf-page.on .mf-tx,.mf-page.on .mf-b1,.mf-page.on .mf-faits div{animation:none}.mf-btn,.mf-btn::after,.mf-btn i,.mf-fil,.mf-mots button,.mf-mots button b,.mf-mots button em{transition:none}}
 
 
 /* en tête de chaque galerie (Film, Éditorial, …) : la ligne des disciplines, dans les fines capitales de la seconde barre, qui n'a plus que deux mots. Ses encres suivent la page, de la nuit au jour */
