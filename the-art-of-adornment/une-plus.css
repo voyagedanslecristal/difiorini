@@ -505,7 +505,7 @@ html:lang(zh) body nav.tb.tb.tb.tb .hd-2 a.tb-xb{font-style:normal!important;fon
 /* 24 décembre 2026, sur téléphone : le sous-titre tient sur une seule ligne, l'esperluette entre ses deux moitiés ; le corps suit la largeur de l'écran et la longueur de la phrase (--tta-n) */
 @media (max-width:900px){
 html.up-lg nav.tb .hd-t{overflow:visible}
-html.up-lg nav.tb .tt-a{gap:.62em;font-size:min(10.5px,calc((100vw - 40px)/(var(--tta-n,52)*.86)));letter-spacing:.1em;line-height:1;margin:11px -60px 0;height:17px}
+html.up-lg nav.tb .tt-a{gap:.62em;font-size:min(10.5px,calc((100vw - 40px)/(var(--tta-n,52)*.86)));letter-spacing:.1em;line-height:1;margin:2px -60px 0;height:17px}
 html.up-lg nav.tb .tt-a br{display:none}
 html.up-lg nav.tb .tt-a i{font-size:2.3em;translate:-.075em -.05em}
 /* 30 décembre 2026 : le sous-titre commence et finit exactement avec le titre ; --tta-f et --tta-x sont mesurés dans une-plus.js (caler) */
