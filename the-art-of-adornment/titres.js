@@ -47,7 +47,7 @@
     '}',
     /* petit écran */
     '@media ' + PETIT + '{',
-    T + '.tt-p{display:block;width:min(76vw,100vw - 92px,430px)}',
+    T + '.tt-p{display:block;width:min(72vw,100vw - 108px,430px)}',
     T + '.tt-s{font-size:clamp(12.5px,2vw,15px);margin-top:9px}',
     R + '.tt-p{display:none}' + R + '.tt-e{display:block;width:min(64vw,300px)}',
     'html.tt-cote .hr-f .hr-t{max-width:var(--tt-l,none)!important}',

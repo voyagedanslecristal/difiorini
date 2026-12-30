@@ -1,0 +1,35 @@
+/* L'en-tête de la une au téléphone, 30 décembre 2026 (Laura-Rachel : « il ne faut pas que le menu saute d'un coup, il faut vraiment une transition douce » ;
+   « le menu burger et la loupe à la fois plus élégants, moins collés au reste et mieux centrés »). Voir entete-mobile.js.
+   Le titre monte avec le tableau ; le menu et la loupe restent en place ; la ligne des rubriques se glisse entre eux, puis le lin arrive en fondu.
+   --em-q va de 0 (en-tête déployé) à 1 (barre repliée), au rythme du doigt ; --em-y est le milieu des deux icônes. */
+@media (max-width:900px){
+html.em{--em-h:46px}
+/* les mots changent d'encre vite, au milieu du fondu : ils restent lisibles d'un bout à l'autre */
+/* le papier est un calque à part : il apparaît et s'efface en fondu, dans les deux sens */
+html.em.nv-une body nav.glass-nav.tb.tb.tb.tb.tb.tb.tb.tb{background:none!important}
+html.em body nav.glass-nav.tb.tb.tb.ov{position:absolute}
+html.em nav.tb.tb::before{content:"";position:absolute;inset:0;z-index:-1;background-color:var(--pp,#EFE5D3);background-image:var(--gr);opacity:1;transition:opacity .45s ease!important;pointer-events:none}
+html.em nav.tb.tb.ov::before{opacity:0}
+html.em nav.tb.tb.tb::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:#26221E;opacity:1;transition:opacity .45s ease!important}
+html.em nav.tb.tb.tb.ov::after{opacity:0}
+/* la ligne des rubriques : même hauteur, même place des mots, déployée ou repliée */
+html.em.nv-une body nav.tb.tb.tb.tb .hd-2{height:var(--em-h);margin:0 -16px;padding:0 calc(5px + 53px*var(--em-q,0));scroll-padding:0 58px;border-top:1px solid;border-bottom:1px solid;border-color:transparent;align-items:stretch;
+  -webkit-mask-image:linear-gradient(90deg,transparent calc(46px*var(--em-q,0)),#000 calc(58px*var(--em-q,0)),#000 calc(100% - 58px*var(--em-q,0)),transparent calc(100% - 46px*var(--em-q,0)));mask-image:linear-gradient(90deg,transparent calc(46px*var(--em-q,0)),#000 calc(58px*var(--em-q,0)),#000 calc(100% - 58px*var(--em-q,0)),transparent calc(100% - 46px*var(--em-q,0)));transition:border-color .45s ease!important}
+html.em.nv-une body nav.tb.tb.tb.tb.ov .hd-2{border-top-color:rgba(255,255,255,.4);border-bottom-color:rgba(255,255,255,.72)}
+html.em.nv-une body nav.tb.tb.tb.tb .hd-2 a{display:flex;align-items:center;margin:0;padding:3px 11px 0!important;transition:color .14s .15s linear,border-color .45s ease!important}
+html.em.nv-une body nav.tb.tb.tb.tb .hd-2 a.tb-xb:not(.tb-xb+.tb-xb){padding-left:26px!important}
+html.em.nv-une body nav.tb.tb.tb.tb .hd-2 a.tb-xb+.tb-xb{padding-right:24px!important}
+/* le menu et la loupe ne partent jamais : ils glissent du milieu du titre au milieu de la barre */
+html.em nav.tb.tb .hd-1{transition:none!important}
+html.em nav.tb.tb .hd-t{grid-column:1/-1}
+html.em nav.tb.tb .hd-b,html.em nav.tb.tb .hd-s2{position:fixed;z-index:4;top:calc(var(--em-y,37px) - 22px);width:44px;height:44px;margin:0;padding:0;justify-content:center;transition:color .14s .15s linear!important}
+html.em nav.tb.tb .hd-b{left:4px}
+html.em nav.tb.tb .hd-s2{right:2.5px}
+/* les autres pages (essais, rubriques) : seul le sous-titre se retire, en douceur ; le titre garde sa taille et sa place */
+html.tt-on:not(.em) nav.tb.tb.tb.sc .tt-p{display:block}
+html.tt-on:not(.em) nav.tb.tb.tb.sc .tt-e{display:none}
+html.up-lg:not(.em) nav.tb.tb .tt-a{transition:height .45s cubic-bezier(.3,.1,.2,1),margin-top .45s cubic-bezier(.3,.1,.2,1),opacity .3s ease!important}
+html.up-lg:not(.em) nav.tb.tb.tb.sc .tt-a{display:flex;height:0;margin-top:0;opacity:0}
+}
+/* tablette : l'en-tête garde de l'air sous le sous-titre */
+@media (min-width:761px) and (max-width:900px){html.em nav.tb.tb.ov .hd-1{padding-bottom:26px}}

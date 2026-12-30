@@ -828,6 +828,7 @@
     var nav = document.querySelector('nav.glass-nav'); if (!nav || !st.el) return;
     var h = Math.round(nav.getBoundingClientRect().height); if (!h) return;
     if (nav.classList.contains('nav-scrolled')) { st.navMin = h; if (st.top) return; }
+    if (nav.dataset.pli && h < st.top) return;   /* l'en-tête se redéploie en douceur au téléphone (entete-mobile.js) : la page ne suit pas ses hauteurs de passage */
     if (h !== st.top) { st.top = h; st.el.style.setProperty('--pv-top', h + 'px'); }
   }
   /* le menu resserre son espacement quand les intitulés sont longs (hors téléphone, où il défile) */

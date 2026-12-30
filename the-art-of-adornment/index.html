@@ -80,7 +80,7 @@ window.TAOA_BASE = document.querySelector('base').getAttribute('href').replace(/
 <!-- air.css (19 décembre 2026) : titres réduits, aucun aplat blanc, le globe fondu dans la page. À garder en dernier. -->
 <link rel="stylesheet" href="air.css?v=1958">
 <!-- une-plus.css (19 décembre 2026, soir) : Sélection en sommaire illustré, Vitrine en cabinet, bandeau des pierres après Gemmes. Après air.css. -->
-<link rel="stylesheet" href="une-plus.css?v=3832">
+<link rel="stylesheet" href="une-plus.css?v=3840">
 <!-- bande.css / bande.js : « à tour de rôle », la une passe d'un essai à l'autre, la bande reste au pied, en retrait (choisi le 22 décembre 2026) -->
 <link rel="stylesheet" href="bande.css?v=3650">
 <!-- parties.css : les calques (grandes parties en papier calque dépoli, ajouts en feuilles de vélin posées), choisis le 21 décembre 2026 ; le filet d'encre reste derrière ?pt=h -->
@@ -104,6 +104,8 @@ window.TAOA_BASE = document.querySelector('base').getAttribute('href').replace(/
 <link rel="stylesheet" href="opinion-ligne.css?v=2400">
 <!-- logo.css / logo.js : le logo reste en haut quand on descend sur la une, sur la ligne des rubriques, barre semi-transparente (choisi le 22 décembre 2026) -->
 <link rel="stylesheet" href="logo.css?v=2570">
+<!-- entete-mobile.css / .js : l'en-tête de la une au téléphone, qui se replie en douceur (30 décembre 2026) -->
+<link rel="stylesheet" href="entete-mobile.css?v=3840">
 <link rel="stylesheet" href="rubriques-mobile.css?v=3620">
 <!-- pied.css / pied.js : le pied de page de la une et des pages de rubrique, « Un seul filet » (choix du 29 décembre 2026 ; avant lui, le ciel de Paris, du 23 au 29 décembre) ; ?pp=0 rend le pied d'origine -->
 <link rel="stylesheet" href="pied.css?v=3870">
@@ -125,18 +127,18 @@ window.TAOA_BASE = document.querySelector('base').getAttribute('href').replace(/
 <body>
 <nav class="glass-nav tb" aria-label="The Art of Adornment">
   <div class="hd-1">
-    <button type="button" class="hd-i hd-b" aria-label="Menu" aria-expanded="false"><svg width="22" height="16" viewBox="0 0 22 16" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><path pathLength="1" d="M0 1h22"/><path pathLength="1" d="M0 8h22"/><path pathLength="1" d="M0 15h22"/></svg></button>
+    <button type="button" class="hd-i hd-b" aria-label="Menu" aria-expanded="false"><svg width="20" height="9" viewBox="0 0 20 9" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path pathLength="1" d="M0 1h20"/><path pathLength="1" d="M0 8h20"/></svg></button>
     <button type="button" class="hd-i hd-s" data-find="1" aria-label="Search"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M21 21l-6-6"/></svg></button>
     <a class="hd-t" href="./" data-front="1"><span class="hd-n">The Art of Adornment</span><span class="hd-g"></span></a>
     <span class="tb-l" role="group" aria-label="Language"><button type="button" data-l="en">en</button><button type="button" data-l="fr">fr</button><button type="button" data-l="it">it</button><button type="button" data-l="zh">中文</button></span>
-    <button type="button" class="hd-i hd-s2" data-find="1" aria-label="Search"><svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" aria-hidden="true"><circle pathLength="1" cx="7.6" cy="7.6" r="6.1"/><path pathLength="1" d="M12.1 12.1l4.6 4.6"/></svg></button>
+    <button type="button" class="hd-i hd-s2" data-find="1" aria-label="Search"><svg viewBox="0 0 17 17" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><circle pathLength="1" cx="7" cy="7" r="5.8"/><path pathLength="1" d="M11.2 11.2l4.8 4.8"/></svg></button>
   </div>
   <div class="hd-2" role="navigation"></div>
   <div class="hd-m"><span class="tb-l" role="group" aria-label="Language"><button type="button" data-l="en">en</button><button type="button" data-l="fr">fr</button><button type="button" data-l="it">it</button><button type="button" data-l="zh">中文</button></span></div>
 </nav>
 <div id="host"></div>
 <noscript><p style="padding:80px 24px;font:18px Georgia,serif">The Art of Adornment. Thoughts on the first of the arts and the luxury market. This review needs JavaScript to be read.</p></noscript>
-<script src="perspectives.js?v=1225"></script>
+<script src="perspectives.js?v=3840"></script>
 <script>
   (function () {
     var R = window.TAOA_BASE, host = document.getElementById('host'), P = window.DFPerspectives, lang = '';
@@ -204,7 +206,7 @@ window.TAOA_BASE = document.querySelector('base').getAttribute('href').replace(/
     canon(); if (window.MutationObserver) new MutationObserver(canon).observe(t, { childList: true, characterData: true, subtree: true });
   })();
 </script>
-<script src="essai.js?v=3300"></script>
+<script src="essai.js?v=3840"></script>
 <!-- ordre.js : sur téléphone, les images se chargent dans l'ordre de la lecture. -->
 <script src="ordre.js?v=3300"></script>
 <script src="atlas-une.js?v=3720"></script>
@@ -212,7 +214,7 @@ window.TAOA_BASE = document.querySelector('base').getAttribute('href').replace(/
 <script src="frise.js?v=3329"></script>
 <script src="frise-titre.js?v=1"></script>
 <!-- titres.js : LE TITRE VALIDÉ par Laura-Rachel le 17 décembre 2026. Grand écran : ADORNMENT sur toute la largeur, « THE ART of » au-dessus, A penchés. Petit écran et en-tête replié : une seule ligne. À conserver. -->
-<script src="titres.js?v=3830"></script>
+<script src="titres.js?v=3840"></script>
 <!-- une.js : la une, quatre œuvres en fondu ; une figure passe toujours devant les lettres d’ADORNMENT. À conserver. -->
 <script src="une.js?v=3650"></script>
 <!-- une-blocs.js : LA UNE VALIDÉE par Laura-Rachel le 18 décembre 2026 : Opinion, rubriques, phrase autour du collier, vitrine, pied de page. Styles : une.css, images : une/. À conserver. -->
@@ -239,7 +241,8 @@ window.TAOA_BASE = document.querySelector('base').getAttribute('href').replace(/
 <script src="pierres.js?v=3710"></script>
 <script src="opinion-fond.js?v=2400"></script>
 <script src="opinion-ligne.js?v=2400"></script>
-<script src="logo.js?v=2570"></script>
+<script src="logo.js?v=3840"></script>
+<script src="entete-mobile.js?v=3840"></script>
 <script src="pied.js?v=3870"></script>
 <!-- apropos.js : les liens vers les pages « À propos » (a-propos/) et « Contact » (contact/) -->
 <script src="apropos.js?v=3730"></script>
