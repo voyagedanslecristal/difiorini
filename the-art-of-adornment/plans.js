@@ -1,0 +1,96 @@
+/* LES TABLEAUX DE LA UNE EN RELIEF, 30 décembre 2026.
+   (Laura-Rachel : « les différents éléments sont découpés et bougent les uns sur les autres, mais très subtilement, comme dans Voyage dans un tableau ».)
+   Trois plans par tableau : la figure principale, qui ne bouge jamais (le nom de la rubrique, les filets et le trait de lumière restent calés sur elle), le fond qui glisse derrière, le premier plan qui glisse devant, à l'inverse.
+   une-<clé>-plans.webp : le détourage (rouge : la figure ; vert : le premier plan) ; une-<clé>-fond.webp : la peinture refaite derrière les contours (en haut derrière tout, en bas derrière le premier plan).
+   Pour ajouter un tableau : ces deux images (outils dans les fichiers du projet, une-relief/), puis sa ligne dans T. f et n : de combien bougent le fond et le premier plan en quelques points [x, y, part], en part de l'image ; 0 = immobile, là où les choses se touchent.
+   Sans WebGL 2, ou si une image manque, le tableau reste tel quel. */
+(function () {
+  'use strict';
+  var T = {
+    rubens: { f: [.15, .2, 1, .35, .3, .8, .5, .1, .9, .57, .1, .5, .6, .28, 0, .63, .35, 0, .72, .3, 0, .77, .3, 0, .65, .5, 0, .7, .08, .3, .9, .1, .6, .97, .4, .7, .65, .65, 0, .1, .38, .6, .3, .42, .5, .45, .45, .3, .5, .7, -.1, .87, .8, 0, .97, .75, .2, .5, .92, -.6, .8, .93, -.9, .1, .97, -.8],
+      n: [.4, .15, .7, .55, .22, .7, .05, .5, .6, .3, .5, .6, .35, .75, .65, .2, .97, .8, .34, .95, .8, .7, .92, .9, .79, .85, .9, .79, .97, .95] },
+    lavoisier: { f: [.1, .1, 1, .5, .1, 1, .9, .1, 1, .1, .4, 1, .6, .35, 1, .95, .35, 1, .05, .65, .6, .3, .95, -.1, .7, .955, -.4, .52, .85, 0, .9, .98, -1, .05, .97, -.2],
+      n: [.85, .4, 0, .85, .5, 0, .8, .56, 0, .55, .62, 0, .65, .62, .05, .97, .45, .15, .6, .75, .25, .95, .65, .5, .5, .9, .1, .85, .92, 1, .97, .88, 1] },
+    vermeer: { f: [.05, .15, 1.2, .3, .15, 1, .7, .1, 1, .95, .2, 1, .65, .35, .9, .3, .4, .8, .47, .47, 0, .55, .56, 0, .48, .56, 0, .98, .6, .4, .7, .8, 0, .9, .8, 0, .85, .97, 0, .45, .85, -.2, .2, .97, -1],
+      n: [.05, .55, .9, .2, .75, 1, .08, .95, 1.2, .35, .62, .35, .47, .62, 0, .6, .62, 0, .38, .86, .4] },
+    pearce: { f: [.1, .1, 1, .5, .05, 1, .9, .1, 1, .9, .4, 1, .1, .45, .9, .98, .62, .5, .4, .75, 0, .6, .85, 0, .85, .76, 0, .85, .88, -.4, .2, .97, -.9, .8, .98, -.8],
+      n: [.09, .65, .1, .3, .68, .2, .05, .7, .3, .06, .8, .6, .2, .85, .95, .35, .85, .8] },
+    medee: { f: [.1, .1, 1, .5, .02, 1, .9, .1, 1, .1, .35, .9, .9, .35, .9, .05, .55, .6, .95, .55, .6],
+      n: [.4, .76, .15, .66, .76, .15, .53, .88, .4, .05, .8, .5, .2, .9, .9, .85, .84, .7, .5, .98, 1, .05, .97, 1, .95, .97, 1] },
+    cosimo: { f: [.1, .1, 1, .9, .1, 1, .5, .02, 1, .1, .9, .7, .95, .9, .7] }
+  };
+  /* le cadrage des images d'ordinateur par rapport aux images en hauteur : échelle, décalage x et y, hauteur de l'image en hauteur, en part de la largeur (les mêmes valeurs que dans lumiere.js) */
+  var C = { lavoisier: [1, 0, -.252, 2258 / 1700], vermeer: [.9957, .0029, -.0814, 1922 / 1700], pearce: [1.0006, -.0004, -.0586, 2213 / 1700] };
+  var V = '?v=1', dernier = null, cadre = 0, lent = 0, avant = 0, fin = 1, vx = 0, vy = 0, sx = 0, sy = 0, grand = matchMedia('(min-width:1100px),(min-width:1020px) and (orientation:landscape)');
+  var VS = '#version 300 es\nin vec2 a;out vec2 p;void main(){p=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}',
+    FS = '#version 300 es\nprecision highp float;in vec2 p;out vec4 o;uniform sampler2D I,M,B,G;uniform vec4 r,c;uniform vec2 d;uniform float h,k;' +
+      /* q : le point, x et y en part de la largeur de l'image affichée ; m() passe au cadrage du détourage */
+      'vec2 m(vec2 q){return (q-c.yz)/c.x/vec2(1.,c.w);}vec3 im(vec2 q){return texture(I,q/vec2(1.,h),-.6).rgb;}vec3 fo(vec2 u,float e){u=clamp(u,.002,.998);return texture(B,vec2(u.x,(u.y+e)*k)).rgb;}' +
+      'void main(){vec2 q=r.xy+p*r.zw,u=m(q),g=texture(G,u).rg,a=q-d*g.x,b=q+d*g.y,ua=m(a),ub=m(b);' +
+      'vec2 t=textureLod(M,ua,3.).rg,v=textureLod(M,u,3.).rg;float f=smoothstep(.015,.16,max(t.x,t.y)),e=smoothstep(.015,.16,v.y);' +
+      'vec3 z=f>0.?mix(im(a),fo(ua,0.),f):im(a);float s=texture(M,u,-.5).r;if(s>0.)z=mix(z,e>0.?mix(im(q),fo(u,1.),e):im(q),s);' +
+      'float n=texture(M,ub,-.5).g;if(n>0.)z=mix(z,im(b),n);o=vec4(z,1.);}';
+  function cle(s) { return (s.split('/').pop() || '').split('.')[0]; }
+  function nom(s) { return cle(s).replace(/^une-|-m$/g, ''); }
+  function charge(s) { return new Promise(function (ok, non) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = non; i.src = s; }); }
+  function Toile() {
+    var cv = document.createElement('canvas'), gl = cv.getContext('webgl2', { alpha: false, antialias: false, depth: false, powerPreference: 'low-power' }), t = this; if (!gl) throw 0;
+    cv.className = 'hr-pl'; cv.setAttribute('aria-hidden', 'true'); cv.style.cssText = 'position:absolute;z-index:1;left:0;top:0;width:100%;height:100%;pointer-events:none;visibility:hidden;max-width:none';
+    var P = gl.createProgram(); [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]].forEach(function (x) { var s = gl.createShader(x[0]); gl.shaderSource(s, x[1]); gl.compileShader(s); gl.attachShader(P, s); });
+    gl.linkProgram(P); if (!gl.getProgramParameter(P, gl.LINK_STATUS)) throw gl.getProgramInfoLog(P); gl.useProgram(P);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); var a = gl.getAttribLocation(P, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+    t.u = {}; ['I', 'M', 'B', 'G', 'r', 'c', 'd', 'h', 'k'].forEach(function (n) { t.u[n] = gl.getUniformLocation(P, n); });
+    t.x = [0, 1, 2, 3].map(function (i) { var x = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, x); [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(function (w) { gl.texParameteri(gl.TEXTURE_2D, w, i ? gl.CLAMP_TO_EDGE : gl.MIRRORED_REPEAT); }); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, i < 2 ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); gl.uniform1i(t.u['IMBG'[i]], i); return x; });
+    t.cv = cv; t.gl = gl; t.cle = ''; t.hote = null; t.im = null; t.a = 0; t.pret = false; t.mort = false;
+    cv.addEventListener('webglcontextlost', function () { t.mort = true; t.pret = false; cv.remove(); });
+  }
+  Toile.prototype.libre = function () { return !this.hote || !this.hote.isConnected; };
+  Toile.prototype.prepare = function (s) {
+    var t = this, k = cle(s), n = nom(s), L = T[n]; if (t.cle === k) return t.job; if (!L) return Promise.reject();
+    t.cle = k; t.pret = false; t.hote = t.im = null; t.cv.remove(); t.cv.style.visibility = 'hidden';
+    return t.job = Promise.all([charge(s), charge('une-' + n + '-plans.webp' + V), charge('une-' + n + '-fond.webp' + V)]).then(function (l) {
+      if (t.cle !== k || t.mort) throw 0; var gl = t.gl;
+      l.forEach(function (i, j) { gl.activeTexture(gl.TEXTURE0 + j); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, i); if (j < 2) gl.generateMipmap(gl.TEXTURE_2D); });
+      gl.activeTexture(gl.TEXTURE3); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG16F, 40, 40, 0, gl.RG, gl.FLOAT, champ(L));
+      var h = l[0].naturalHeight / l[0].naturalWidth, c = /-m$/.test(k) || !C[n] ? [1, 0, 0, h] : C[n]; t.nat = l[0].naturalWidth; t.h = h;
+      gl.uniform4f(t.u.c, c[0], c[1], c[2], c[3]); gl.uniform1f(t.u.h, h); gl.uniform1f(t.u.k, L.n ? .5 : 1); t.pret = true;
+    }).catch(function (e) { if (t.cle === k) t.cle = ''; throw e; });
+  };
+  /* les quelques points de T deviennent une nappe continue */
+  function champ(L) {
+    var N = 40, o = new Float32Array(N * N * 2);
+    for (var j = 0; j < N; j++) for (var i = 0; i < N; i++) [L.f, L.n || [0, 0, 0]].forEach(function (q, e) { var s = 0, w = 0; for (var k = 0; k < q.length; k += 3) { var x = (i + .5) / N - q[k], y = (j + .5) / N - q[k + 1], v = 1 / Math.pow(x * x + y * y + .002, 1.6); s += v * q[k + 2]; w += v; } o[(j * N + i) * 2 + e] = s / w; });
+    return o;
+  }
+  Toile.prototype.pose = function (d, im, a) { this.hote = d; this.im = im; this.a = a; d.insertBefore(this.cv, d.firstChild); tourne(); };
+  Toile.prototype.dessine = function (x, y, dt) {
+    var t = this, gl = t.gl, d = t.hote, W = d.clientWidth, H = d.clientHeight, s = t.im.style, l = parseFloat(s.left), o = parseFloat(s.top), w = parseFloat(s.width); if (!W || !w) return;
+    var z = Math.min((devicePixelRatio || 1) * d.getBoundingClientRect().width / W, t.nat / w, 2.5) * fin, cw = Math.round(W * z), ch = Math.round(H * z); if (t.cv.width !== cw || t.cv.height !== ch) { t.cv.width = cw; t.cv.height = ch; }
+    t.a = Math.min(1, t.a + dt / 1.6); var e = t.a * t.a * (3 - 2 * t.a), A = Math.min((grand.matches ? 7 * W / 1440 : 4.5) / w, .0115) * e;
+    gl.viewport(0, 0, cw, ch); gl.uniform4f(t.u.r, -l / w, -o / w, W / w, H / w); gl.uniform2f(t.u.d, x * A, y * A); gl.drawArrays(gl.TRIANGLES, 0, 3); s = t.cv.style; if (s.visibility) s.visibility = '';
+  };
+  var S = [], mort = false;
+  function toile(k) {   /* la toile qui porte déjà ce tableau, sinon une toile libre */
+    var i, t; S = S.filter(function (q) { return !q.mort; }); for (i = 0; i < S.length; i++) if (S[i].cle === k && S[i].libre()) return S[i]; for (i = 0; i < S.length; i++) if (S[i].libre()) return S[i];
+    if (S.length < 2 && !mort) try { t = new Toile(); S.push(t); return t; } catch (e) { mort = true; } return null;
+  }
+  function porte(d) { return S.some(function (t) { return t.hote === d; }); }
+  /* un tableau entre en scène : en relief tout de suite s'il était prêt, sinon le relief vient doucement */
+  function arrive(e) {
+    var d = e.detail.hote, im = e.detail.image, k = cle(im.src); if (!d || porte(d)) return; var t = toile(k); if (!t) return;
+    if (t.cle === k && t.pret) { t.pose(d, im, 1); return; }
+    if (e.type !== 'une-posee') return; t.prepare(im.src).then(function () { if (d.isConnected && !porte(d) && t.libre()) t.pose(d, im, 0); }).catch(function () {});
+  }
+  function bientot(e) { dernier = e.detail.src; setTimeout(function () { var t = dernier === e.detail.src && scrollY < innerHeight && toile(cle(dernier)); if (t) t.prepare(dernier).catch(function () {}); }, grand.matches ? 2600 : 1100); }
+  function tourne() { if (!cadre) { avant = 0; cadre = requestAnimationFrame(pas); } }
+  function pas(m) {
+    cadre = 0; var v = S.filter(function (t) { return t.pret && t.hote && t.hote.isConnected; }); if (!v.length || document.hidden || scrollY > innerHeight * 1.1) return;
+    var dt = avant ? Math.min(.1, (m - avant) / 1000) : 0; if (avant) { lent = lent * .95 + (m - avant) * .05; if (lent > 30 && fin === 1) { fin = .7; lent = 0; } } avant = m;
+    /* une respiration lente, comme un regard qui se déplace ; sur ordinateur, la souris s'y ajoute */
+    sx += (vx - sx) * Math.min(1, dt * 2); sy += (vy - sy) * Math.min(1, dt * 2); var x = Math.sin(m / 1000 * .75) + sx, y = Math.sin(m / 1000 * .53 + 1) * .35 + sy; x = Math.max(-1.3, Math.min(1.3, x));
+    v.forEach(function (t) { t.dessine(x, y, dt); }); cadre = requestAnimationFrame(pas);
+  }
+  addEventListener('une-arrive', arrive); addEventListener('une-posee', arrive); addEventListener('une-bientot', bientot);
+  addEventListener('scroll', function () { if (S.length && scrollY <= innerHeight) tourne(); }, { passive: true }); document.addEventListener('visibilitychange', function () { if (!document.hidden) tourne(); });
+  addEventListener('mousemove', function (e) { if (grand.matches) { vx = (e.clientX / innerWidth - .5) * 1.2; vy = (e.clientY / innerHeight - .5) * .5; } }, { passive: true });
+})();
