@@ -120,7 +120,7 @@
     var n = 0; if (!bloc(g) && front) front.click();
     (function essaie() {
       var e = bloc(g); if (!e) { if (++n < 40) setTimeout(essaie, 100); return; }
-      function but() { return Math.max(0, Math.round(e.getBoundingClientRect().top + scrollY - 60)); }
+      function but() { return Math.max(0, Math.round(e.getBoundingClientRect().top + scrollY - 60 - (e._evl || 0))); }   /* _evl : la petite ligne au-dessus d'un encart (encart-verre.js) reste à l'écran */
       var stop = false, S = ['wheel', 'touchstart', 'keydown', 'pointerdown']; function st() { stop = true; S.forEach(function (k) { removeEventListener(k, st); }); } S.forEach(function (k) { addEventListener(k, st, { passive: true }); });
       scrollTo({ top: but(), behavior: calme.matches ? 'auto' : 'smooth' });
       /* les blocs traversés prennent leur hauteur en route, ou juste après l'arrivée : on tient le but tant que la page bouge, sauf si la main a repris (comme le fil) */

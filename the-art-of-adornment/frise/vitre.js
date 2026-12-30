@@ -26,7 +26,7 @@
   var AP = .085, AT = .16, CR = window.ZCREA || { o: {} };
   var CAP = .701, ROM = '"Fil romain","Noto Serif SC",Georgia,serif', ZV = window.ZVERRE;
   /* l'encre du nom de l'époque, à l'air libre et derrière le verre. Le verre des actions est le cristal, choisi le 28 décembre, à 12 h 46, devant trois verres : fumé, bleu nuit, cristal */
-  var EN = ['#241C15', [.15, .11, .075]]; de.style.setProperty('--vn', EN[0]);
+  var BLEU = /[?&]encre=bleu/.test(location.search), EN = BLEU ? ['#23385C', [.137, .22, .361]] : ['#241C15', [.15, .11, .075]]; de.style.setProperty('--vn', EN[0]);
   /* les dates de chaque époque, celles du voyage lui-même (temps.js), et les noms dans les autres langues de la revue */
   var BD = [[0, -3000], [-3000, 476], [476, 1492], [1492, 1600], [1600, 1715], [1715, 1789], [1789, 1914], [1910, 1940], [1945, 1975], [1975, 0]],
     DA = { fr: ['avant #', '# à %', 'depuis #'], en: ['before #', '# to %', 'since #'], it: ['prima del #', 'dal # al %', 'dal #'], zh: ['# 以前', '# 至 %', '# 至今'] },
@@ -94,7 +94,7 @@
     'html.vt.tl .vt-l.gl{-webkit-mask:linear-gradient(90deg,transparent 2px,#000 14px,#000 calc(100% - 40px),transparent calc(100% - 8px));mask:linear-gradient(90deg,transparent 2px,#000 14px,#000 calc(100% - 40px),transparent calc(100% - 8px))}' +
     '.vt-b{display:none}html.vt.tl .vt-b{display:block;position:absolute;left:0;right:0;height:0;pointer-events:none}.vt-b p{position:absolute;left:0;right:0;top:0;margin:0;text-align:center;white-space:nowrap;line-height:1;opacity:0;transition:opacity .16s ease}.vt-b.o0 .vt-b0,.vt-b.o1 .vt-b1{opacity:1;transition:opacity .5s ease .2s}' +
     '.vt-b0{font:italic 400 15.5px/1 ' + GAR + ';color:#5E4A2C}.vt-b0:lang(zh){font-style:normal}.vt-b1{font:500 9.5px/1 ' + CIN + ';letter-spacing:.34em;text-indent:.34em;text-transform:uppercase;color:#8A6224}';
-  d.head.appendChild(css);
+  if (BLEU) css.textContent += 'html.nx[data-dh="8"] .dhG:not(.dhGv){color:#23385C}html.nx[data-dh="8"] .dhG.dhGv{color:rgba(35,56,92,.4);text-shadow:0 0 var(--fl,1.5px) rgba(35,56,92,.8)}'; d.head.appendChild(css);
 
   window.__socle = function (A) {
     var K = A.K, BB = A.bb, GL = K.querySelector('.dhv'), H = el('div', 'vt-h'), V = el('div', 'vt-v'), Q = el('button', 'vt-q'), E = el('div', 'vt-e'), R = el('div', 'vt-r'), Y = el('div', 'vt-y'), LI = el('div', 'vt-l'), LG = el('div', 'vt-i'), LB = el('div', 'vt-b', '<p class="vt-b0"></p><p class="vt-b1"></p>'),
@@ -235,7 +235,7 @@
     /* le nom à sa hauteur ; ce qui est passé derrière le verre s'efface en descendant */
     function descend() {
       var q = (pN * pN * pN * HA[cu]).toFixed(2), f = 1 - sm(.25, .8, pN); if (mt === q) return; mt = q; MH[cu].style.transform = 'translate3d(0,' + q + 'px,0)';
-      if (VB && !VB.mort()) { VB.tire({ D: DB, K: parseFloat(getComputedStyle(K).borderTopLeftRadius) || 0, M: MH0, O: +q, F: f * .92, G: tel ? .34 : .65 + .35 * s, Y: Math.max(bq, 4), H: (tel ? .8 : 1.5) * s, Z: tel ? bq + 4 * s : 1e3, R: zones(+q), U: [.53, .40, .20], W: EN[1] }); if (!GL._ve) { GL._ve = 1; GL.classList.add('ve'); } return; }
+      if (VB && !VB.mort()) { VB.tire({ D: DB, K: parseFloat(getComputedStyle(K).borderTopLeftRadius) || 0, M: MH0, O: +q, F: f * .92, G: tel ? .34 : .65 + .35 * s, Y: Math.max(bq, 4), H: (tel ? .8 : 1.5) * s, Z: tel ? bq + 4 * s : 1e3, R: zones(+q), U: BLEU ? EN[1] : [.53, .40, .20], W: EN[1] }); if (!GL._ve) { GL._ve = 1; GL.classList.add('ve'); } return; }
       if (GL && GL._ve) { GL._ve = 0; GL.classList.remove('ve'); } MV[cu].style.transform = 'translate3d(0,' + q + 'px,0) scale(1.004,1.03)'; MV[cu].style.opacity = f.toFixed(3);
     }
 

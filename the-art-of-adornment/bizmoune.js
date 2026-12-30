@@ -468,7 +468,7 @@
       if (!LT) return;
       var fx = c.fx, fy = c.fy, fi = c.fi * c.fm, R = c.fr * 1.45, Ry = R * RG.ry, i, o, x, y, ex, ey, v, k, f;
       if (lt && Math.abs(fx - lt[0]) < .5 && Math.abs(fy - lt[1]) < .5 && Math.abs(fi - lt[2]) < .01 && Math.abs(dy - lt[3]) < .5 && R === lt[4]) return; lt = [fx, fy, fi, dy, R];
-      if (Math.abs(fi - nf) >= .01) { nf = fi; np = []; for (k = 0; k <= 10; k++) { f = k < 2 ? k * .58 : .58 + (k - 1) * .42 / 9; np.push('rgba(38,34,30,' + ((f <= .58 ? 1 : 1 - ease((f - .58) / .42)) * fi).toFixed(3) + ') ' + (f * 100).toFixed(1) + '%'); } np = np.join(','); }
+      if (Math.abs(fi - nf) >= .01) { nf = fi; np = []; for (k = 0; k <= 10; k++) { f = k < 2 ? k * .58 : .58 + (k - 1) * .42 / 9; np.push('rgba(' + (window.TAOA_ENCRE || '38,34,30') + ',' + ((f <= .58 ? 1 : 1 - ease((f - .58) / .42)) * fi).toFixed(3) + ') ' + (f * 100).toFixed(1) + '%'); } np = np.join(','); }
       for (i = 0; i < LT.length; i++) {
         o = LT[i]; x = fx - o.x; y = fy - o.y - (o.g ? dy : 0); ex = Math.max(0, -x, x - o.w) / R; ey = Math.max(0, -y, y - o.h) / Ry;
         /* hors de portée de la flamme : le texte garde son beige, rien à peindre */

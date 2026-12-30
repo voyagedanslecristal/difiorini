@@ -42,3 +42,6 @@ html.em.nv-une body nav.tb.tb.tb.tb.ov .hd-2{box-shadow:inset 0 -1px 0 rgba(255,
 html.em.nv-une body nav.tb.tb.tb.tb .hd-2 a{border-bottom-width:4px}
 html.em.nv-une body nav.tb.tb.tb.tb.ov .hd-2 a{border-bottom-width:3px;padding-bottom:1px!important}
 }
+/* 30 décembre : dans Chrome, au téléphone et à la tablette, le bas du tableau du Voyage s'effaçait à mesure qu'on descendait. La barre était tout à fait opaque : Chrome retire alors des toiles en relief
+   la part qui passe dessous, et la retirait du mauvais bout. À peine moins qu'opaque, elle se voit pareil et ne le trompe plus. */
+@media (max-width:1000px){nav.glass-nav.tb{opacity:.998}}

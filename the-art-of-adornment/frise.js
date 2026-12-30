@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var B = window.TAOA; if (!B || !B.host || !window.MutationObserver || !window.postMessage) return;
-  var host = B.host, DIR = (window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment') + '/', Q = '?v=1391';
+  var host = B.host, DIR = (window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment') + '/', Q = '?v=1392';
   var SK = { en: 'Skip The Thread of Ages', fr: 'Passer Le Fil des âges', it: 'Salta Il filo dei secoli', zh: '跳过岁月之线' };
   var UI = { en: ['The Thread of Ages'], fr: ['Le Fil des âges'], it: ['Il filo dei secoli'], zh: ['岁月之线'] };
   var box, sp, fr, sl, sk, lang = '', H = 0, S = 0, Z = true, ready = false, raf = 0, lastY = -1;
@@ -181,7 +181,7 @@
     if (doigt) { fr.style.pointerEvents = 'none'; sp.addEventListener('click', function (e) { var r = fr.getBoundingClientRect(); if (fr.contentWindow) fr.contentWindow.postMessage({ frise: 'tap', x: e.clientX - r.left, y: e.clientY - r.top }, '*'); }); }
     sk = el('button', 'tf-sk'); sk.type = 'button'; box.appendChild(sk);
     sk.addEventListener('click', function () { var n = box.nextElementSibling; if (n) window.scrollTo({ top: Math.round(scrollY + n.getBoundingClientRect().top - navH()), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); });
-    var go = function () { if (!fr.src) fr.src = DIR + 'frise/' + Q + (FR ? '&fr=' + FR : '') + (!HB && /[?&]tfr=3/.test(location.search) ? '&ti=3&l=' + L() : '') + (HB ? '&hb=' + HB + '&l=' + L() + (+HB >= 4 ? HBX : '') : ''); };
+    var go = function () { if (!fr.src) fr.src = DIR + 'frise/' + Q + (FR ? '&fr=' + FR : '') + (!HB && /[?&]tfr=3/.test(location.search) ? '&ti=3&l=' + L() : '') + (HB ? '&hb=' + HB + '&l=' + L() + (+HB >= 4 ? HBX : '') : '') + (/[12]/.test(window.TAOA_EV) ? '&encre=bleu' : ''); };
     if (FR === '3' || FR === '5') fr.style.position = 'relative';
     if (FR === '5') { sk.style.display = 'none'; if (+HB >= 4) box.classList.add('tf-so'); else box.style.marginBottom = '0'; }
     /* le bas de la frise se fond dans la page, sans bord : la suite se devine dessous. Avec le socle, le bas du cadre est déjà le papier de la page :

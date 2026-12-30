@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <base href="/the-art-of-adornment/">
 <script>/* la revue vit à deux adresses : difiorini.com/the-art-of-adornment, et adornment.art où elle est à la racine */
-window.TAOA_BASE = document.querySelector('base').getAttribute('href').replace(/\/$/, '');</script>
+window.TAOA_BASE = document.querySelector('base').getAttribute('href').replace(/\/$/, '');
+/* les encarts de la une (encart-verre.js) : 1 sous verre et à l'encre bleue, 2 à l'encre bleue, 3 sous verre, 0 comme avant ; ?ev= pour comparer */
+window.TAOA_EV = (location.search.match(/[?&]ev=([0-3])/) || [])[1] || '0';</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Art of Adornment</title>
 <meta name="description" content="The Art of Adornment. Thoughts on the first of the arts and the luxury market: essays on jewellery, gems, heritage, Maisons and markets, in English, French, Italian and Chinese.">
@@ -105,7 +107,7 @@ window.TAOA_BASE = document.querySelector('base').getAttribute('href').replace(/
 <!-- logo.css / logo.js : le logo reste en haut quand on descend sur la une, sur la ligne des rubriques, barre semi-transparente (choisi le 22 décembre 2026) -->
 <link rel="stylesheet" href="logo.css?v=2570">
 <!-- entete-mobile.css / .js : l'en-tête de la une au téléphone, qui se replie en douceur (30 décembre 2026) -->
-<link rel="stylesheet" href="entete-mobile.css?v=3842">
+<link rel="stylesheet" href="entete-mobile.css?v=3843">
 <link rel="stylesheet" href="rubriques-mobile.css?v=3630">
 <!-- pied.css / pied.js : le pied de page de la une et des pages de rubrique, « Un seul filet » (choix du 29 décembre 2026 ; avant lui, le ciel de Paris, du 23 au 29 décembre) ; ?pp=0 rend le pied d'origine -->
 <link rel="stylesheet" href="pied.css?v=3870">
@@ -127,6 +129,7 @@ window.TAOA_BASE = document.querySelector('base').getAttribute('href').replace(/
 <!-- fil.css / fil.js : le trait à gauche, avec les noms des rubriques (?fv=0 le retire) -->
 <link rel="stylesheet" href="fil.css?v=48">
 <link rel="stylesheet" href="sommaire.css?v=3">
+<link rel="stylesheet" href="encart-verre.css?v=1">
 </head>
 <body>
 <nav class="glass-nav tb" aria-label="The Art of Adornment">
@@ -213,9 +216,9 @@ window.TAOA_BASE = document.querySelector('base').getAttribute('href').replace(/
 <script src="essai.js?v=3840"></script>
 <!-- ordre.js : sur téléphone, les images se chargent dans l'ordre de la lecture. -->
 <script src="ordre.js?v=3300"></script>
-<script src="atlas-une.js?v=3920"></script>
+<script src="atlas-une.js?v=3921"></script>
 <!-- frise.js : la frise validée, le voyage dans la profondeur du temps, posée après la première rubrique de la une. -->
-<script src="frise.js?v=3329"></script>
+<script src="frise.js?v=3330"></script>
 <script src="frise-titre.js?v=1"></script>
 <!-- titres.js : LE TITRE VALIDÉ par Laura-Rachel le 17 décembre 2026. Grand écran : ADORNMENT sur toute la largeur, « THE ART of » au-dessus, A penchés. Petit écran et en-tête replié : une seule ligne. À conserver. -->
 <script src="titres.js?v=3840"></script>
@@ -230,13 +233,13 @@ window.TAOA_BASE = document.querySelector('base').getAttribute('href').replace(/
 <!-- rubriques-mobile.js : les grandes rubriques sur téléphone, une œuvre à la fois et trois titres (choix du 23 décembre) -->
 <script src="rubriques-mobile.js?v=3630"></script>
 <script src="bande.js?v=3540"></script>
-<script src="bizmoune.js?v=3920"></script>
+<script src="bizmoune.js?v=3921"></script>
 <script src="entretiens.js?v=3500"></script>
 <script src="titres-mobile.js?v=3530"></script>
 <script src="opinion-mobile.js?v=4"></script>
 <script src="articles-mobile.js?v=5"></script>
 <script src="une-titre.js?v=2"></script>
-<script src="parties.js?v=3110"></script>
+<script src="parties.js?v=3111"></script>
 <script src="motjour.js?v=2520"></script>
 <script src="motdef.js?v=2270"></script>
 <script src="voyages.js?v=2940"></script>
@@ -257,8 +260,9 @@ window.TAOA_BASE = document.querySelector('base').getAttribute('href').replace(/
 <script src="rubrique-page.js?v=2961"></script>
 <script src="menu-mobile.js?v=3870"></script>
 <script src="volet-mobile.js?v=2"></script>
-<script src="fil.js?v=44"></script>
-<script src="sommaire.js?v=4"></script>
+<script src="fil.js?v=45"></script>
+<script src="sommaire.js?v=5"></script>
+<script src="encart-verre.js?v=1"></script>
 <!-- fraicheur.js : un onglet resté ouvert se met à jour quand on y revient -->
 <script src="fraicheur.js?v=2930"></script>
 </body>

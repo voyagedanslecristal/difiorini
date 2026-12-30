@@ -392,7 +392,9 @@
   /* téléphone, 23 décembre (Laura-Rachel : « il y a souvent beaucoup d'espace perdu au dessus des titres, il faut harmoniser ») :
      le bord de chaque feuille est à la même distance de son titre ; combien la feuille dépasse au-dessus de son bloc, selon le bloc */
   function petitE() { return innerWidth <= 760; }
-  function depasse(c) { var e = c.els[0]; if (!petitE()) return c.sec ? 36 : 70; return c.sec ? (e.classList.contains('tf') ? 0 : 36) : c.sel ? 29 : e.querySelector('.mj.n2') ? 6 : 2; }
+  function EV() { return H.classList.contains('ev'); }
+  function depasse(c) { var e = c.els[0]; if (c.sec && e._ev != null) return -e._ev;   /* les encarts sous verre (encart-verre.js) : la feuille est une lame, son bord passe au bas des lettres du titre */
+    if (!petitE()) return c.sec ? 36 : 70; return c.sec ? (e.classList.contains('tf') ? 0 : 36) : c.sel ? 29 : e.querySelector('.mj.n2') ? 6 : 2; }
   function poseCalques() {
     CQ.forEach(function (c) { if (!c.f) return; var e = c.els[0], D = c.d = depasse(c), pt = petitE();
       if (!c.sec) { c.f.style.top = pt ? -D + 'px' : ''; if (c.om) c.om.style.top = pt ? -D + 'px' : ''; }
@@ -406,8 +408,9 @@
       if (CQ_V === '3') { if (c.f.dataset.s === '1') { W = innerWidth - L; } else { W = col.right + m; L = 0; } }
       /* sur téléphone, la feuille des ajouts se voit aussi : elle s'arrête un peu avant les bords de l'écran */
       if (innerWidth <= 760 && !e.classList.contains('tf')) { L = 8; W = innerWidth - 16; }
+      if (e._em) { L = e._em; W = H.clientWidth - 2 * L; }
       c.f.style.left = ((L - r.left) / z) + 'px'; c.f.style.width = (W / z) + 'px'; c.f.style.marginLeft = '0';
-      c.f.style.top = (-D / z) + 'px'; c.f.style.height = ((c.h + 36 + D) / z) + 'px'; });
+      c.f.style.top = (-D / z) + 'px'; c.f.style.height = ((c.h + (e._ev != null ? (pt ? 14 : 20) : 36) + D) / z) + 'px'; });
     /* 22 décembre (Laura-Rachel) : « derrière atlas il ne faut pas ce changement de couleur ». Le grand calque d'une rubrique se prolonge
        derrière les encarts qui la suivent (atlas, frise, lexique…), jusqu'au grand calque suivant : plus de marche de couleur derrière un encart. */
     CQ.forEach(function (c, i) { if (!c.f || c.sec || c.t0 == null) return; var bas = null;
@@ -430,6 +433,7 @@
       }
       c.f.style.setProperty('--gp-a', a.toFixed(4)); if (c.om) c.om.style.setProperty('--gp-a', a.toFixed(4));
       var sx = c.sec && CQ_V === '4' ? (c.f.dataset.s === '1' ? 1 : -1) : 0;
+      if (EV() && c.sec) return;   /* encart-verre.js : l'encart est sur le papier de sa rubrique, rien ne glisse par-dessus rien ; seule sa lame monte */
       /* 5, 6 · la feuille se dépose : elle arrive un peu plus près de l'œil, puis descend sur la page */
       if (c.sec && CQ_P) { c.els.forEach(function (e) { e.style.transformOrigin = '50% 0'; e.style.transform = a < 1 ? 'translateY(' + ((1 - a) * 30).toFixed(2) + 'px) scale(' + (1 + (1 - a) * 0.04).toFixed(4) + ')' : ''; }); }
       else c.els.forEach(function (e) { e.style.transform = a < 1 ? (sx ? 'translateX(' + ((1 - a) * 90 * sx).toFixed(2) + 'px)' : 'translateY(' + ((1 - a) * (c.sec ? 20 : 34)).toFixed(2) + 'px)') : ''; });
@@ -493,7 +497,7 @@
     if (M === 'l') { calques(); setInterval(function () { var ct = document.querySelector('.pv-ct'); if (ct && ct.children.length !== CQ_N) calques(); else poseCalques(); }, 1000); }
     if (M === 'e') { couche(); journee(); setInterval(journee, 1600); }
     if (M === 'f') { nuit(); setInterval(nuit, 1600); }
-    pret = true; window.GP_PAS = pas; pas();
+    pret = true; window.GP_PAS = pas; if (M === 'l') window.GP_POSE = poseCalques; pas();
     setInterval(mesure, 1500); addEventListener('resize', mesure);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', depart); else depart();

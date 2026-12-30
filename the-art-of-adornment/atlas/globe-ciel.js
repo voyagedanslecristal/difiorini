@@ -12,7 +12,7 @@ var D2R=Math.PI/180,TAU=Math.PI*2,KS=1.75,DPR=Math.min(2,window.devicePixelRatio
 var O={as:'val',pn:'non',pl:'tour',nm:'cap',sv:'non',cs:'val',cm:'non',cn:'oui',cg:'non',tw:'non',co:'val'},CF=window.CIEL_CONF||{},LG=CF.lang||'fr';
 Object.keys(CF.o||{}).forEach(function(k){if(k in O)O[k]=CF.o[k]});
 if(CF.query)location.search.replace(/[?&](\w+)=([\w-]+)/g,function(_,k,v){if(k in O)O[k]=v});
-var GOLD='164,130,63',GOLD2='134,102,40',SUNC='192,154,62',INK='38,34,30',BLUES=['27,56,116','40,74,142','70,106,178','112,142,202'];
+var GOLD='164,130,63',GOLD2='134,102,40',SUNC='192,154,62',INK=window.TAOA_ENCRE||'38,34,30',BLUES=['27,56,116','40,74,142','70,106,178','112,142,202'];
 var TX={
  fr:{sun:'soleil',moon:'lune',kick:function(n){return 'Atlas · '+n+' lieux'},st:{jour:'il fait jour',nuit:'il fait nuit',aube:'le jour se lève',soir:'le jour tombe'},rs:['lever du soleil à ','coucher du soleil à '],sep:', ',w:'O',read:'Lire l’essai',
   ph:['nouvelle lune','premier croissant de lune','premier quartier de lune','lune gibbeuse croissante','pleine lune','lune gibbeuse décroissante','dernier quartier de lune','dernier croissant de lune'],
