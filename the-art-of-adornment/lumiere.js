@@ -28,8 +28,8 @@
   var tc = document.createElement('canvas'), x = tc.getContext('2d'), nuit = document.createElement('i'), tr = null, cadre = 0, avant = 0, M = 50, large = matchMedia('(min-width:1100px),(min-width:1020px) and (orientation:landscape)');
   [nuit, tc].forEach(function (e) { e.className = 'hr-lu'; e.setAttribute('aria-hidden', 'true'); });
   /* essai ?am=1 : plus de temps, contour plus souple ; ?am=2 : et le nom de l'objet, en légende (30 décembre 2026, « propose des améliorations ») */
-  var AM = +((/[?&]am=([12])/.exec(location.search) || [])[1] || 0), nm = null,
-    N = { rubens: ['La couronne', 'The crown', 'La corona', '王冠', .5, 1.12, 0], lavoisier: ['L’appareil de verre', 'The glass apparatus', 'L’apparecchio di vetro', '玻璃仪器', -.12, .8, 1], balance: ['La balance', 'The balance', 'La bilancia', '天平', -.18, .42, 1], pearce: ['La main du joaillier', 'The jeweller’s hand', 'La mano del gioielliere', '匠人之手', .5, 1.08, 0], medee: ['Les rangs de corail', 'The strands of coral', 'I fili di corallo', '珊瑚串', .5, 1.04, 0], cosimo: ['Les perles tressées', 'The braided pearls', 'Le perle intrecciate', '发间珍珠', 1.1, .5, 2], main: 0 };
+  var AM = +((/[?&]am=([12])/.exec(location.search) || [])[1] || 1), nm = null,
+    N = { rubens: ['La couronne', 'The crown', 'La corona', '王冠', .5, 1.12, 0], lavoisier: ['L’appareil de verre', 'The glass apparatus', 'L’apparecchio di vetro', '玻璃仪器', -.12, .8, 1], balance: ['La balance', 'The balance', 'La bilancia', '天平', 1.12, .42, 2], pearce: ['La main du joaillier', 'The jeweller’s hand', 'La mano del gioielliere', '匠人之手', .5, 1.08, 0], medee: ['Les rangs de corail', 'The strands of coral', 'I fili di corallo', '珊瑚串', .5, 1.04, 0], cosimo: ['Les perles tressées', 'The braided pearls', 'Le perle intrecciate', '发间珍珠', 1.1, .5, 2], main: 0 };
   function doux(v) { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); }
   function chemin(q, ouvert, c, u) {
     var P = [q[0], q[1]], k, d = [0], n = 0, C = [], N;

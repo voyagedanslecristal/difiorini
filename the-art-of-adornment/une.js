@@ -18,7 +18,7 @@
   ], PAS = 6500, FONDU = 1900;
   var mq = window.matchMedia('(min-width:1100px),(min-width:1020px) and (orientation:landscape)'), calme = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
   var cur = +(new URLSearchParams(location.search).get('hbi') || 0) % O.length, jeton = 0, minuteur = 0, tenu = calme || /[?&]hbi=/.test(location.search), cadre = 0, attente = 0,
-    fige = /[?&]hbi=/.test(location.search), PASM = /[?&]am=[12]/.test(location.search) ? 6200 : 4500, REPOS = 8000, repos = 0, main = false, passe = false;   /* téléphone : le pas, le temps laissé après un geste, le doigt posé, le passage en cours */
+    fige = /[?&]hbi=/.test(location.search), PASM = 6200, REPOS = 8000, repos = 0, main = false, passe = false;   /* téléphone : le pas, le temps laissé après un geste, le doigt posé, le passage en cours */
   function el(t, c) { var e = document.createElement(t); if (c) e.className = c; return e; }
   function lg() { return Math.max(0, ['fr', 'en', 'it', 'zh'].indexOf(window.TAOA ? TAOA.lang() : 'fr')); }
   function credit(o) { return (!mq.matches && o.cm || o.c)[lg()]; }
