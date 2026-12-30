@@ -75,5 +75,5 @@
   function bouge() { if (doigt) return; de.classList.remove('calme'); clearTimeout(tc); if (on) tc = setTimeout(function () { if (on && !S.matches(':hover,:focus-visible')) de.classList.add('calme'); }, 3200); }
   addEventListener('mousemove', bouge, { passive: true }); addEventListener('keydown', bouge); addEventListener('resize', pose);
   window.__imm = { entre: entre, sort: sort };
-  var n = 0; (function att() { if (d.querySelector('.hbk .hbm')) { ecris(); if (d.fonts && d.fonts.ready) d.fonts.ready.then(pose); if (seul && /[?&]im=1/.test(location.search)) regle(true); } else if (n++ < 3e3) setTimeout(att, n < 300 ? 100 : 400); /* 29 déc. : sur un réseau lent, le bouton attend sa place aussi longtemps qu'il faut */ })();
+  var n = 0; (function att() { var ici = d.querySelector('.hbk .hbm'); if (ici && !B._l) { ecris(); if (d.fonts && d.fonts.ready) d.fonts.ready.then(pose); if (seul && /[?&]im=1/.test(location.search)) regle(true); } else if (ici) pose(); if (!B.parentNode && n++ < 3e3) setTimeout(att, n < 300 ? 100 : 400); /* 29 déc. : sur un réseau lent, le bouton attend sa place aussi longtemps qu'il faut ; 30 déc. : jusqu'à ce qu'il y soit vraiment (au téléphone, la plaque pouvait être là avant l'endroit où il se pose) */ })();
 })();

@@ -1,4 +1,4 @@
-/* The Art of Adornment · le menu du téléphone, « la feuille qui glisse » (menu-mobile.js), choisi le 24 décembre 2026 */
+/* The Art of Adornment · le menu du téléphone, le tableau de la revue et la feuille qui glisse (menu-mobile.js), choisi le 30 décembre 2026 */
 .mtl{--cd:'Libre Caslon Display','EB Garamond','Noto Serif SC','Songti SC',serif;--g:'EB Garamond','Noto Serif SC','Songti SC',serif;--o:Outfit,'Noto Sans SC','PingFang SC',sans-serif;
 --ink:#26221E;--sec:#5b503f;--mg:clamp(22px,6.4vw,40px);--n:clamp(25px,min(9.6vw,4.9vh),52px);--p:clamp(13.5px,min(4.2vw,2.2vh),21px);--ec:min(2.7vh,28px);
 position:fixed;inset:0;height:100dvh;z-index:100000;display:none;flex-direction:column;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;color:var(--ink);background:#F7F2E8;opacity:0;transition:opacity .35s ease;-webkit-tap-highlight-color:transparent;outline:0}
@@ -9,25 +9,47 @@ position:fixed;inset:0;height:100dvh;z-index:100000;display:none;flex-direction:
 /* plus de cadre rouge autour du bouton quand on l'a touché */
 html.mtl-act nav.tb .hd-b:focus,html.mtl-act nav.tb .hd-b:focus-visible{outline:0}html.mtl-act nav.tb .hd-b:focus-visible{box-shadow:0 0 0 1px currentColor}
 
-/* l'en-tête */
-.mtl-h{flex:none;display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 calc(var(--mg) - 13px)}
-.mtl .mtl-x,.mtl .mtl-f{width:44px;height:44px;display:grid;place-items:center;position:relative}
-.mtl-x i{position:absolute;left:11px;top:21.5px;width:22px;height:1.2px;background:currentColor;rotate:45deg}.mtl-x i+i{rotate:-45deg}
-.mtl-l{display:block}.mtl-l svg{display:block!important;width:min(196px,50vw);height:auto;fill:currentColor}.mtl-l svg path{fill:currentColor!important}
-
-/* les cinq rubriques et leur phrase */
-.mtl .mtl-r,.mtl .mtl-w{display:flex;flex-direction:column;justify-content:space-between;gap:var(--ec);margin:0 var(--mg)}
-.mtl .mtl-r{flex:1 0 auto;padding:min(2vh,20px) 0 min(2.8vh,26px)}
-.mtl .mtl-n{display:block;min-height:44px;font:400 var(--n)/1.06 var(--cd);letter-spacing:-.012em;white-space:nowrap}
+/* l'en-tête et le tableau de la revue : les mêmes trois étages que le sommaire sur ordinateur (sommaire.css) */
+.mtl{--lab:400 10.5px/1.5 var(--o);--n2:clamp(17px,min(4.9vw,2.8vh),23px)}
+.mtl .mtl-h{flex:none;position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;height:54px;margin:0 var(--mg);background:#F7F2E8;border-bottom:1px solid var(--ink)}
+.mtl .mtl-h::before,.mtl .mtl-h::after{content:"";position:absolute;top:0;bottom:-1px;width:var(--mg);background:#F7F2E8;left:calc(var(--mg)*-1)}.mtl .mtl-h::after{left:auto;right:calc(var(--mg)*-1)}
+.mtl .mtl-so,.mtl .mtl-x{display:flex;align-items:center;gap:11px;font:500 11px/1 var(--o);letter-spacing:.2em;text-transform:uppercase}
+.mtl .mtl-x{position:relative;height:54px;padding:0 21px 0 20px;font-weight:400;color:var(--sec)}
+.mtl .mtl-x i{position:absolute;right:-1px;top:26.5px;width:14px;height:1.2px;background:var(--ink);rotate:45deg}.mtl .mtl-x i+i{rotate:-45deg}
+.mtl .mtl-f{flex:none;display:flex;align-items:center;gap:10px;height:46px;margin:0 var(--mg);font:italic 400 17px/1 var(--g);color:var(--sec);text-align:left}
+.mtl .mtl-f svg{width:15px;height:15px;color:var(--ink)}
+.mtl .mtl-lb{margin:0;font:var(--lab);letter-spacing:.22em;text-transform:uppercase;color:#80693F}
+.mtl .mtl-n{display:block;font:400 var(--n)/1.08 var(--cd);letter-spacing:-.01em}
 .mtl .mtl-n b{display:block;font-weight:400}
-.mtl .mtl-n small{display:block;margin-top:min(.45vh,5px);font:italic 400 var(--p)/1.3 var(--g);letter-spacing:0;color:var(--sec)}
-/* la feuille claire : l'Encyclopédie et le Lexique en italique, leur sous-titre en romain, puis le pied */
+.mtl .mtl-n small{display:block;margin-top:min(.4vh,4px);font:italic 400 var(--p)/1.25 var(--g);letter-spacing:0;color:var(--sec)}
+.mtl .mtl-u,.mtl .mtl-r,.mtl .mtl-w{margin:0 var(--mg)}
+.mtl .mtl-u{flex:none;border-top:.5px solid rgba(38,34,30,.3)}
+.mtl .mtl-r{border-top:1px solid var(--ink)}
 .mtl .mtl-v{flex:none;position:relative;padding-bottom:env(safe-area-inset-bottom);background:linear-gradient(#FFFCF4,#FBF6EB);box-shadow:0 -1px 0 #fff,0 -2px 2px rgba(84,64,32,.1),0 -9px 20px -4px rgba(84,64,32,.12)}
-.mtl .mtl-w{padding:min(2.9vh,28px) 0 min(1.4vh,14px)}
-.mtl .mtl-w .mtl-n{font-family:var(--g);font-style:italic;letter-spacing:-.015em}
-.mtl .mtl-w small{font-style:normal}
-.mtl[lang^=zh] .mtl-n{letter-spacing:.02em;font-size:calc(var(--n)*.86);font-style:normal}
-.mtl[lang^=zh] .mtl-n small{font-style:normal;margin-top:min(.9vh,8px)}
+.mtl .mtl-w .mtl-n{font-family:var(--g);font-style:italic}
+
+/* 1 · tout le site sur un seul écran */
+.mtl.mtx{--n:clamp(23px,min(7.4vw,4.1vh),38px);--p:clamp(13.5px,min(3.6vw,2vh),18px)}
+.mtx .mtl-u{padding:min(1.7vh,15px) 0 min(1vh,9px)}
+.mtx .mtl-u>div{display:flex;justify-content:space-between}
+.mtx .mtl-u .mtl-n{font-size:var(--n2);padding:9px 0 10px;white-space:nowrap}
+.mtx .mtl-u small{display:none}
+.mtx .mtl-r{flex:1 0 auto;display:flex;flex-direction:column;padding:min(1.8vh,16px) 0 min(1.8vh,18px)}
+.mtx .mtl-r>div{flex:1;display:flex;flex-direction:column;justify-content:space-between;margin-top:min(1vh,9px)}
+.mtx .mtl-r .mtl-n{padding:min(.7vh,7px) 0;white-space:nowrap}
+.mtx .mtl-w{padding:min(1.8vh,16px) 0 0}
+.mtx .mtl-w>div{display:grid;grid-template-columns:auto auto;justify-content:space-between;column-gap:14px;margin-top:3px}
+.mtx .mtl-w .mtl-n{font-size:clamp(18.5px,min(5.3vw,3vh),26px);padding:min(1vh,9px) 0;white-space:nowrap}
+.mtx .mtl-w small{display:none}
+
+/* l'encart d'une rubrique */
+.mtl .mtl-en{display:block;padding:16px 0 20px;border-top:1px solid #D9CDB6}
+.mtl .mtl-en small{display:block;margin-bottom:6px;font:var(--lab);letter-spacing:.22em;text-transform:uppercase;color:#80693F}
+.mtl .mtl-en b{display:block;font:italic 400 clamp(21px,5.7vw,27px)/1.14 var(--g)}
+.mtl .mtl-en span{display:block;text-wrap:balance;margin-top:5px;font:italic 400 clamp(15.5px,3.8vw,18px)/1.32 var(--g);color:var(--sec)}
+
+.mtl[lang^=zh] .mtl-n,.mtl[lang^=zh] .mtl-n small,.mtl[lang^=zh] .mtl-en b,.mtl[lang^=zh] .mtl-en span,.mtl[lang^=zh] .mtl-f{font-style:normal}
+.mtl[lang^=zh] .mtl-n{letter-spacing:.02em}
 
 /* l'encre gagne les noms à l'ouverture (classe mtl-enc, posée deux secondes par menu-mobile.js) */
 @property --mu{syntax:'<percentage>';inherits:true;initial-value:130%}
@@ -49,7 +71,8 @@ html.mtl-act nav.tb .hd-b:focus,html.mtl-act nav.tb .hd-b:focus-visible{outline:
 .mtl .mtl-o{position:fixed;inset:60px 0 0;z-index:5;display:none}.mtl.mtl-s1 .mtl-o{display:block}
 .mtl .mtl-s{outline:0;position:fixed;z-index:6;top:0;right:0;bottom:0;left:min(64px,14.6vw);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;padding:0 clamp(20px,5.9vw,40px) 0 clamp(22px,7.2vw,48px);display:flex;flex-direction:column;isolation:isolate;background:#FBF8F1;box-shadow:-14px 0 34px rgba(80,60,30,.16);transform:translateX(calc(100% + 50px));visibility:hidden;transition:transform .5s cubic-bezier(.22,.8,.2,1),visibility 0s .5s}
 .mtl.mtl-s1 .mtl-s{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.22,.8,.2,1),visibility 0s}
-.mtl .mtl-rt{display:flex;align-items:center;gap:10px;height:60px;padding-right:20px;font:400 14px/1 var(--o);color:var(--sec)}.mtl-rt svg{color:var(--ink)}
+.mtl .mtl-s>.mtl-x{position:absolute;right:clamp(20px,5.9vw,40px);top:0;height:60px}.mtl .mtl-s>.mtl-x i{top:29.5px}
+.mtl .mtl-rt{align-self:flex-start;display:flex;align-items:center;gap:10px;height:60px;padding-right:20px;font:400 14px/1 var(--o);color:var(--sec)}.mtl-rt svg{color:var(--ink)}
 .mtl .mtl-s h2{margin:min(5.4vh,46px) 0 0;font:400 min(14vw,62px)/1 var(--cd);letter-spacing:-.02em;color:inherit;text-transform:none}
 .mtl .mtl-ph{margin:14px 0 min(4.6vh,40px);font:italic 400 clamp(17.5px,4.5vw,21px)/1.3 var(--g);color:var(--sec);text-wrap:balance}
 .mtl .mtl-t{display:block;border-top:1px solid #D9CDB6;padding:19px 0 21px;text-wrap:balance}
@@ -64,13 +87,12 @@ html.mtl-act nav.tb .hd-b:focus,html.mtl-act nav.tb .hd-b:focus-visible{outline:
 .mtl[lang^=zh] .mtl-ph,.mtl[lang^=zh] .mtl-t span{font-style:normal;font-size:15.5px;line-height:1.55}
 .mtl[lang^=zh] .mtl-s h2{letter-spacing:.02em;font-size:min(11.5vw,50px)}
 
-@media (max-height:640px){.mtl{--ec:1.6vh}.mtl .mtl-r{padding-top:.6vh;padding-bottom:1.8vh}.mtl .mtl-w{padding-top:1.8vh;padding-bottom:0}}
 @media (max-height:720px){.mtl .mtl-s h2{margin-top:14px;font-size:min(12vw,48px)}.mtl .mtl-ph{margin:10px 0 22px}.mtl .mtl-t{padding:14px 0 15px}}
 
 .mtl.mtl-fixe .mtl-s{transition:none!important}
 /* l'arrivée : les noms montent, puis le texte de la feuille la suit */
 @media (prefers-reduced-motion:no-preference){
-.mtl.on:not(.mtl-fixe):not(.mtl-vu) .mtl-b,.mtl.on:not(.mtl-fixe):not(.mtl-vu) .mtl-l{animation:mtl-f .6s .3s ease backwards}
+.mtl.on:not(.mtl-fixe):not(.mtl-vu) .mtl-b,.mtl.on:not(.mtl-fixe):not(.mtl-vu) .mtl-lb{animation:mtl-f .6s .3s ease backwards}
 .mtl.on:not(.mtl-fixe):not(.mtl-vu) .mtl-x i{animation:mtl-x .45s ease backwards}
 .mtl.on:not(.mtl-fixe):not(.mtl-vu) .mtl-v{animation:mtl-v .8s .12s cubic-bezier(.2,.75,.15,1) backwards}
 .mtl.on:not(.mtl-fixe):not(.mtl-vu) .mtl-n{animation:mtl-m .7s calc(.05s + var(--i)*.045s) cubic-bezier(.2,.75,.15,1) backwards}
@@ -84,3 +106,85 @@ html.mtl-act nav.tb .hd-b:focus,html.mtl-act nav.tb .hd-b:focus-visible{outline:
 @keyframes mtl-g{from{opacity:0;transform:translateX(26px)}}
 /* mouvements réduits : la feuille paraît en fondu, sans glisser */
 @media (prefers-reduced-motion:reduce){.mtl .mtl-s,.mtl.mtl-s1 .mtl-s{transform:none;transition:opacity .3s ease,visibility 0s}.mtl .mtl-s{opacity:0;transition:opacity .25s ease,visibility 0s .25s}.mtl.mtl-s1 .mtl-s{opacity:1}}
+
+.mtx[lang=it] .mtl-w .mtl-n{font-size:clamp(16px,min(4.9vw,3vh),26px)}
+/* petits écrans : le tableau tient encore dans la fenêtre */
+@media (max-height:700px){.mtx.mtl .mtl-h{height:48px}.mtx.mtl .mtl-x{height:48px}.mtx.mtl .mtl-h .mtl-x i{top:23.5px}.mtx.mtl .mtl-f{height:42px}}
+@media (max-width:345px){.mtx .mtl-w .mtl-n{font-size:16.5px}.mtx .mtl-w>div{column-gap:8px}}
+
+/* l'option A, affinée (30 décembre 2026 : « encore plus élégante et plus belle ») : la recherche n'est plus qu'une loupe, un seul filet, des noms plus grands. */
+
+.mtl.mtx{--n:clamp(25px,min(8.6vw,4.85vh),46px);--p:clamp(13.5px,min(3.75vw,2.05vh),19px);--n2:clamp(17.5px,min(5vw,2.9vh),25px)}
+.mtl.mtx .mtl-h{height:58px;border:0}
+.mtl.mtx .mtl-h .mtl-x{width:44px;height:58px;padding:0;margin-right:-14px}
+.mtl.mtx .mtl-h .mtl-x span{display:none}
+.mtl.mtx .mtl-h .mtl-x i{right:13px;width:19px;height:1.1px;top:28.5px}
+.mtl.mtx .mtl-f{position:sticky;top:0;z-index:4;align-self:flex-end;width:44px;height:58px;margin:-58px calc(var(--mg) + 34px) 0 0;justify-content:center}
+.mtl.mtx .mtl-f svg{width:18px;height:18px;stroke-width:1.3}
+.mtl.mtx .mtl-f span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.mtl.mtx .mtl-lb{font-size:9.5px;letter-spacing:.26em;color:#8A744C}
+.mtl.mtx .mtl-u{border:0;padding:min(1.2vh,12px) 0 min(1.5vh,14px)}
+.mtl.mtx .mtl-r{border-top:.5px solid rgba(38,34,30,.45);padding-top:min(2.2vh,20px)}
+.mtl.mtx .mtl-w{padding-top:min(2.3vh,22px)}
+.mtl.mtx .mtl-w .mtl-n{font-size:clamp(18.5px,min(5.05vw,3.1vh),27px)}
+.mtl.mtx .mtl-p a,.mtl.mtx .mtl-g button{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--sec)}
+.mtl.mtx .mtl-g button.on{color:var(--ink)}
+
+.mtl.mtx[lang=it] .mtl-w .mtl-n{font-size:clamp(16px,min(4.75vw,3vh),26px)}
+@media (max-width:345px){.mtl.mtx .mtl-w .mtl-n{font-size:16px}.mtl.mtx .mtl-p a,.mtl.mtx .mtl-g button{font-size:9.5px;letter-spacing:.08em}}
+
+/* deuxième série de finitions (« Encore des retouches »). Le nom où l'on se trouve est rouge, comme sur l'ordinateur */
+.mtl .mtl-n.ici b{color:#A12C1C;--ink:#A12C1C}
+
+/* troisième série, d'après « une seule colonne » (« encore un peu grossier »). Lettres plus petites, marges plus larges, petites capitales de Garamond, traits d'un demi-pixel, plus de feuille à ombre */
+.mtl.mtx{--mg:clamp(26px,8.6vw,56px);--ink:#2B2621;--sec:#7A6E5C;--fil:rgba(60,48,30,.26);--n:clamp(22px,min(7vw,3.85vh),38px);--p:clamp(12.5px,min(3.4vw,1.9vh),17px);--n2:clamp(16px,min(4.45vw,2.5vh),22px);background:#F8F4EB}
+.mtl.mtx :is(.mtl-h,.mtl-h::before,.mtl-h::after){background:#F8F4EB}
+
+.mtl.mtx :is(.mtl-so,.mtl-lb,.mtl-p a,.mtl-g button){font-family:var(--g);font-weight:400;font-variant-caps:all-small-caps;text-transform:none}
+.mtl.mtx .mtl-so{font-size:16.5px;letter-spacing:.17em}
+.mtl.mtx .mtl-lb{font-size:13.5px;line-height:1.2;letter-spacing:.15em;color:#857148}
+.mtl.mtx :is(.mtl-p a,.mtl-g button){font-size:14.5px;letter-spacing:.1em}
+.mtl.mtx .mtl-g button[data-l=zh]{font-size:11.5px;letter-spacing:.04em}
+.mtl.mtx .mtl-g button.on{font-weight:500;color:var(--ink)}
+.mtl.mtx .mtl-h .mtl-x i{width:17px;height:.8px;right:13px}
+.mtl.mtx .mtl-f svg{width:16px;height:16px;stroke-width:1.05}
+.mtl.mtx .mtl-v{background:none;box-shadow:none}
+.mtl.mtx :is(.mtl-r,.mtl-w){border-top:.5px solid var(--fil)}
+.mtl.mtx .mtl-r{padding:min(2.3vh,20px) 0 min(2.6vh,24px)}
+.mtl.mtx .mtl-w{padding:min(2.3vh,20px) 0 min(.8vh,8px)}
+.mtl.mtx .mtl-u{padding-bottom:min(2vh,18px)}
+.mtl.mtx .mtl-n small{line-height:1.28}
+.mtl.mtx .mtl-w>div{margin-top:min(.8vh,7px)}
+.mtl.mtx .mtl-w .mtl-n{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:min(.68vh,6px) 0;font-size:clamp(16.5px,min(4.65vw,2.6vh),23px)}
+.mtl.mtx .mtl-w small{display:block;margin:0;font:italic 400 clamp(12px,min(3.25vw,1.85vh),16px)/1.2 var(--g)}
+.mtl.mtx .mtl-u .mtl-n{padding:min(1vh,8px) 0 0}
+
+.mtl.mtx .mtl-w>div{display:block}
+.mtl.mtx .mtl-h::before,.mtl.mtx .mtl-h::after{background:#F8F4EB}
+
+.mtl[lang^=zh].mtx :is(.mtl-so,.mtl-lb){font-size:12.5px}.mtl[lang^=zh].mtx .mtl-w small{font-style:normal}
+@media (max-height:700px){.mtl.mtx :is(.mtl-h,.mtl-h .mtl-x,.mtl-f){height:50px}.mtl.mtx .mtl-f{margin-top:-50px}.mtl.mtx .mtl-h .mtl-x i{top:24.5px}}
+@media (max-width:345px){.mtl.mtx{--mg:20px}.mtl.mtx .mtl-w small{font-size:11px}}
+/* la feuille d'une rubrique suit la même main */
+.mtl.mtx :is(.mtl-rt,.mtl-tt,.mtl-en small){font-family:var(--g);font-weight:400;font-variant-caps:all-small-caps;letter-spacing:.15em}
+.mtl.mtx .mtl-rt{font-size:16.5px}.mtl.mtx .mtl-tt{font-size:17px}.mtl.mtx .mtl-en small{font-size:13.5px;line-height:1.2;color:#857148}
+.mtl.mtx .mtl-s>.mtl-x{right:calc(clamp(20px,5.9vw,40px) - 13px);width:44px;padding:0}.mtl.mtx .mtl-s>.mtl-x span{display:none}.mtl.mtx .mtl-s>.mtl-x i{right:13px;width:17px;height:.8px}
+.mtl.mtx .mtl-s h2{font-size:min(11.4vw,52px)}
+.mtl.mtx .mtl-t{border-top:.5px solid var(--fil)}.mtl.mtx .mtl-tt{border-top:.5px solid var(--ink)}
+.mtl.mtx .mtl-en{border-top:.5px solid var(--fil)}
+.mtl.mtx :is(.mtl-t b,.mtl-en b){font-size:clamp(19px,5.1vw,25px)}.mtl.mtx :is(.mtl-t span,.mtl-en span){font-size:clamp(14.5px,3.6vw,17px)}
+
+/* l'encart qui s'ouvre sur la droite (« il faut aussi garder l'effet où un encart s'ouvrait sur la droite ») : une flèche fine l'annonce, le menu recule quand il arrive. On voit le menu, pâli, derrière lui (choisi le 30 décembre 2026) */
+.mtl .mtl-r .mtl-n{position:relative}
+.mtl .mtl-fl{position:absolute;right:1px;top:50%;margin-top:-8px;color:var(--sec);transition:transform .4s,color .3s}
+.mtl .mtl-r .mtl-n:active .mtl-fl{transform:translateX(5px);color:#A12C1C}
+.mtl.mtx>:is(.mtl-h,.mtl-f,.mtl-u,.mtl-r,.mtl-v){transition:transform .62s cubic-bezier(.22,.8,.2,1),opacity .5s ease}
+.mtl.mtl-s1.mtx>:is(.mtl-h,.mtl-f,.mtl-u,.mtl-r,.mtl-v){transform:translateX(-34px);opacity:.42}
+
+.mtl.mtx .mtl-s{transition:transform .62s cubic-bezier(.22,.8,.2,1),visibility 0s .62s;background:#FBF8F0;box-shadow:-.5px 0 0 rgba(60,48,30,.22),-18px 0 44px -8px rgba(80,60,30,.15)}
+.mtl.mtl-s1.mtx .mtl-s{transition:transform .62s cubic-bezier(.22,.8,.2,1),visibility 0s}
+
+@media (prefers-reduced-motion:reduce){.mtl>:is(.mtl-h,.mtl-f,.mtl-u,.mtl-r,.mtl-v),.mtl.mtl-s1>:is(.mtl-h,.mtl-f,.mtl-u,.mtl-r,.mtl-v){transform:none!important;transition:opacity .3s ease}}
+.mtl.mtl-fixe,.mtl.mtl-fixe *{transition:none!important}
+.mtl.mtx .mtl-gn::before{color:#F3EAD7}
+

@@ -242,7 +242,16 @@
     var nv = document.querySelector('nav.tb'), bo = nv && nv.querySelector('.tt'), so = bo && bo.querySelector('.tt-s'); if (!so) return;
     var a = document.createElement('span'); a.className = 'tt-a'; a.setAttribute('aria-hidden', 'true'); bo.appendChild(a);
     function deux(t, k) { var w = t.split(' '), best = 1, d = 1e9, i; if (k && w.length > k) { best = k; d = -1; } for (i = 1; i < w.length; i++) { var x = Math.abs(w.slice(0, i).join(' ').length - w.slice(i).join(' ').length); if (x < d) { d = x; best = i; } } return w.length < 2 ? esc(t) : esc(w.slice(0, best).join(' ')) + ' <br>' + esc(w.slice(best).join(' ')); }
-    function ecrire() { var t = so.textContent.trim(), m = t.match(/^(.+?)\s(et|and|e|und|y)\s(.+)$/); document.documentElement.classList.toggle('up-lg', !!m); if (!m) { a.innerHTML = ''; return; } a.style.setProperty('--tta-n', t.length); a.innerHTML = '<span class="a1">' + deux(m[1], 2) + '</span><i>&amp;</i><span class="a2">' + deux(m[3]) + '</span>'; }
+    function ecrire() { var t = so.textContent.trim(), m = t.match(/^(.+?)\s(et|and|e|und|y)\s(.+)$/); document.documentElement.classList.toggle('up-lg', !!m); if (!m) { a.innerHTML = ''; return; } a.style.setProperty('--tta-n', t.length); a.innerHTML = '<span class="a1">' + deux(m[1], 2) + '</span><i>&amp;</i><span class="a2">' + deux(m[3]) + '</span>'; caler(); if (ro) $('span', a).forEach(function (s) { ro.observe(s); }); }
+    /* 30 déc. 2026, sur téléphone : le sous-titre prend exactement la largeur du titre, de la première à la dernière lettre */
+    var petit = matchMedia('(max-width:900px)'), ro = window.ResizeObserver && new ResizeObserver(function () { caler(); });
+    function caler() {
+      var p = bo.querySelector('.tt-p path'), a1 = a.querySelector('.a1'), a2 = a.querySelector('.a2'), r = p && p.getBoundingClientRect();
+      if (!petit.matches || !a1 || !r || !r.width) { if (!petit.matches) a.classList.remove('cale'); return; }
+      var z = bo.getBoundingClientRect().width / bo.offsetWidth || 1, f = parseFloat(getComputedStyle(a).fontSize), l = a2.getBoundingClientRect().right - a1.getBoundingClientRect().left - .1 * f * z; if (!(l > 0)) return;
+      a.style.setProperty('--tta-f', (f * r.width / l).toFixed(3) + 'px'); a.style.setProperty('--tta-x', ((r.left - bo.getBoundingClientRect().left) / z).toFixed(2) + 'px'); a.classList.add('cale');
+    }
+    if (ro) ro.observe(bo.querySelector('.tt-p')); addEventListener('resize', caler); if (document.fonts && document.fonts.ready) document.fonts.ready.then(caler);
     new MutationObserver(ecrire).observe(so, { childList: true, characterData: true, subtree: true }); ecrire();
   })();
   var t = 0;
