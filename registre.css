@@ -174,69 +174,54 @@ html body .cd-bar{-webkit-mask-image:none;mask-image:none}}
 /* sur les pages de papier (Bibliothèque, Écriture), la seconde barre prend le noir plein de la barre du haut */
 @media (min-width:721px){html body.paper .cd-bar{background:#0c0b0a!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
 
-/* 30 décembre : la fenêtre des trois mots. Un clic sur Research, Strategy ou Creation l'ouvre : le nom en grand, ce que c'est, puis ses entrées, une phrase chacune ; en pied, le mot d'avant et le mot d'après. Le verre clair des autres fenêtres du site, le sommaire numéroté et le filet d'or des projets */
+/* 30 décembre : la fenêtre des trois mots. Un clic sur Research, Strategy ou Creation l'ouvre : le nom en grand, ce que c'est en une phrase, puis en quelques lignes, et un seul bouton pour entrer dans la partie ; en pied, le mot d'avant et le mot d'après. Aucun projet, aucun client n'y est cité (« Je ne veux PAS que mes projets soient visibles ici », 13 h 32). Le verre clair des autres fenêtres du site, le bouton au filet d'or des projets */
 .mf-voile{position:fixed;inset:0;z-index:9998;background:rgba(5,8,18,.46);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;padding:24px;animation:mfv .45s ease}
 @keyframes mfv{from{opacity:0}}
-.mf-fen{position:relative;width:min(100%,800px);max-height:calc(100dvh - 48px);overflow-y:auto;overscroll-behavior:contain;background:rgba(240,237,232,.8);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:.5px solid rgba(255,255,255,.28);border-radius:2px;box-shadow:0 24px 60px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.25);color:#2c2622;outline:0;animation:mff .7s cubic-bezier(.22,.68,0,1)}
+.mf-fen{position:relative;width:min(100%,740px);max-height:calc(100dvh - 48px);overflow-y:auto;overscroll-behavior:contain;background:rgba(240,237,232,.8);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:.5px solid rgba(255,255,255,.28);border-radius:2px;box-shadow:0 24px 60px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.25);color:#2c2622;outline:0;animation:mff .7s cubic-bezier(.22,.68,0,1)}
 @keyframes mff{from{opacity:0;transform:translateY(16px)}}
 .mf-x{-webkit-appearance:none;position:absolute;right:34px;top:26px;z-index:1;background:none;border:0;color:#2c2622;cursor:pointer;display:flex;align-items:center;gap:12px;font:400 10px/1 'Outfit',sans-serif;letter-spacing:3px;text-transform:uppercase;padding:10px 0;white-space:nowrap}
 .mf-x b{font-weight:300;font-size:15px}
-.mf-page{padding:58px 46px 0;animation:mfp .7s ease}
+.mf-page{padding:60px 52px 0;animation:mfp .7s ease}
 @keyframes mfp{from{opacity:0}}
-.mf-page h2{font:italic 400 64px/1 'EB Garamond',serif;letter-spacing:.3px;margin:0 0 28px;padding-right:130px;color:#2c2622}
-.mf-tx{font:300 15.5px/1.85 'Outfit',sans-serif;color:#3d3631;margin:0 0 42px;max-width:640px}
-.mf-liste{border-top:1px solid rgba(44,38,34,.3)}
-.mf-ent{position:relative;border-bottom:1px solid rgba(44,38,34,.3);animation:mfe .8s cubic-bezier(.22,.68,0,1) both}
-.mf-ent:nth-child(1){animation-delay:.12s}.mf-ent:nth-child(2){animation-delay:.24s}.mf-ent:nth-child(3){animation-delay:.36s}
+.mf-page h2{font:italic 400 64px/1 'EB Garamond',serif;letter-spacing:.3px;margin:0 0 34px;padding-right:130px;color:#2c2622}
+.mf-chapo{font:400 25px/1.36 'EB Garamond',serif;letter-spacing:.1px;color:#2c2622;margin:0 0 16px;max-width:600px;animation:mfe .8s cubic-bezier(.22,.68,0,1) .08s both}
+.mf-tx{font:300 15.5px/1.85 'Outfit',sans-serif;color:#3d3631;margin:0 0 40px;max-width:600px;animation:mfe .8s cubic-bezier(.22,.68,0,1) .16s both}
 @keyframes mfe{from{opacity:0;transform:translateY(8px)}}
-.mf-lien{-webkit-appearance:none;background:none;border:0;border-radius:0;cursor:pointer;color:#2c2622;text-align:left;width:100%;display:grid;grid-template-columns:44px 218px 1fr auto;align-items:baseline;padding:23px 2px 20px}
-.mf-lien b{font:400 12px/1 'EB Garamond',serif;letter-spacing:2px;color:#8c7038}
-.mf-nom{font:italic 400 27px/1.15 'EB Garamond',serif;letter-spacing:.2px}
-.mf-ph{font:300 14px/1.5 'Outfit',sans-serif;color:#58504a;padding-right:22px}
-.mf-lien i{font:400 15px/1 'Outfit',sans-serif;font-style:normal;color:#8a6f42;transition:transform .5s ease}
-.mf-lien:hover i{transform:translateX(5px)}
-.mf-lien::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1.5px;background:linear-gradient(90deg,#7d6234,#cbb791);transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.22,.61,.36,1);pointer-events:none}
-.mf-lien:hover::after,.mf-lien:focus-visible::after{transform:none}
-.mf-liste.seul .mf-lien{grid-template-columns:auto 1fr auto;column-gap:30px}.mf-liste.seul .mf-lien b{display:none}
-.mf-sous{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding:0 2px 23px 44px;margin-top:-4px}
-.mf-sous button{-webkit-appearance:none;position:relative;background:none;border:0;border-radius:0;padding:5px 0 4px;cursor:pointer;font:400 10px/1.2 'Outfit',sans-serif;letter-spacing:2.6px;text-transform:uppercase;color:#5f564d;transition:color .4s ease}
-.mf-sous button::after{content:"";position:absolute;left:0;right:2.6px;bottom:0;height:1px;background:#8c7038;transform:scaleX(0);transform-origin:left;transition:transform .5s ease}
-.mf-sous button:hover{color:#2c2622}.mf-sous button:hover::after,.mf-sous button:focus-visible::after{transform:none}
-.mf-sous span{font:400 10px/1 'Outfit',sans-serif;color:#a2978a}
+/* le bouton : celui des projets (« Découvrir le projet »), son cadre fin et son filet d'or au survol */
+.mf-btn{-webkit-appearance:none;border-radius:0;display:inline-flex;align-items:center;gap:26px;cursor:pointer;background:transparent;border:1px solid #2c2622;color:#2c2622;font:400 10.5px/1 'Outfit',sans-serif;letter-spacing:3.2px;text-transform:uppercase;padding:15px 18px 14px 20px;position:relative;transition:background .45s ease,color .45s ease,border-color .45s ease;animation:mfe .8s cubic-bezier(.22,.68,0,1) .24s both}
+.mf-btn::after{content:"";position:absolute;left:-1px;right:-1px;bottom:-1px;height:2px;background:linear-gradient(90deg,#7d6234,#e6cf9f);transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.22,.61,.36,1)}
+.mf-btn i{position:relative;top:-1px;font-style:normal;font-size:14px;letter-spacing:0;color:#8a6f42;transition:transform .5s ease,color .45s ease}
+.mf-btn:hover{background:#0d1f44;border-color:#0d1f44;color:#f3ecdf}
+.mf-btn:hover::after,.mf-btn:focus-visible::after{transform:none}
+.mf-btn:hover i{transform:translateX(5px);color:#e6cf9f}
 /* en pied : le mot d'avant, le mot d'après */
-.mf-pied{display:flex;justify-content:space-between;align-items:center;padding:26px 46px 30px}
+.mf-pied{display:flex;justify-content:space-between;align-items:center;margin:46px 52px 0;padding:18px 0 24px;border-top:1px solid rgba(44,38,34,.3)}
 .mf-pied button{-webkit-appearance:none;background:none;border:0;border-radius:0;cursor:pointer;display:flex;align-items:center;gap:12px;padding:8px 0;font:400 10.5px/1 'Outfit',sans-serif;letter-spacing:2.8px;text-transform:uppercase;color:#6d6358;transition:color .4s ease}
 .mf-pied button:hover{color:#2c2622}
 .mf-pied i{position:relative;top:-1.5px;font-style:normal;font-size:14px;letter-spacing:0;color:#8a6f42;transition:transform .5s ease}
 .mf-pied .mf-ap:hover i{transform:translateX(4px)}.mf-pied .mf-av:hover i{transform:translateX(-4px)}
-.mf-x:focus-visible,.mf-lien:focus-visible,.mf-sous button:focus-visible,.mf-pied button:focus-visible{outline:1.5px solid #a88c5c;outline-offset:3px}
-@media (max-width:900px){.mf-sous{column-gap:20px}.mf-sous span{display:none}}
+.mf-x:focus-visible,.mf-btn:focus-visible,.mf-pied button:focus-visible{outline:1.5px solid #a88c5c;outline-offset:3px}
 @media (max-width:760px){
 .mf-voile{padding:0;align-items:flex-end}
 .mf-fen{width:100%;max-height:92dvh;border-radius:0;border-width:.5px 0 0;animation-name:mft}
 @keyframes mft{from{opacity:0;transform:translateY(36px)}}
 .mf-x{right:8px;top:12px;padding:14px}.mf-x span{display:none}
-.mf-page{padding:40px 22px 0}
-.mf-page h2{font-size:48px;margin-bottom:20px;padding-right:44px}
+.mf-page{padding:42px 24px 0}
+.mf-page h2{font-size:48px;margin-bottom:24px;padding-right:44px}
+.mf-chapo{font-size:22px;line-height:1.34;margin-bottom:14px}
 .mf-tx{font-size:14.5px;line-height:1.8;margin-bottom:30px}
-.mf-lien,.mf-liste.seul .mf-lien{grid-template-columns:34px 1fr auto;column-gap:0;padding:18px 2px 16px}
-.mf-liste.seul .mf-lien{grid-template-columns:1fr auto}
-.mf-nom{font-size:25px}
-.mf-ph{grid-column:2;grid-row:2;font-size:13.5px;padding:5px 0 0}
-.mf-liste.seul .mf-ph{grid-column:1}
-.mf-lien i{grid-column:3;grid-row:1}.mf-liste.seul .mf-lien i{grid-column:2}
-.mf-sous{padding:0 2px 19px 34px;margin-top:-5px;gap:5px 11px}
-.mf-sous button{font-size:9.5px;letter-spacing:2.2px;padding:6px 0 5px}
-.mf-pied{padding:18px 22px calc(22px + env(safe-area-inset-bottom,0px))}
+.mf-btn{display:flex;justify-content:space-between;width:100%;padding:17px 16px 16px 18px;letter-spacing:2.8px}
+.mf-pied{margin:30px 24px 0;padding:10px 0 calc(16px + env(safe-area-inset-bottom,0px))}
 .mf-pied button{font-size:10px;letter-spacing:2.4px;padding:10px 0}
 }
-@media (max-width:350px){.mf-page{padding-left:18px;padding-right:18px}.mf-pied{padding-left:18px;padding-right:18px}.mf-page h2{font-size:42px}}
+@media (max-width:350px){.mf-page{padding-left:18px;padding-right:18px}.mf-pied{margin-left:18px;margin-right:18px}.mf-page h2{font-size:42px}.mf-chapo{font-size:20.5px}}
 /* en chinois : pas d'italique penché, des corps accordés aux idéogrammes */
 html:lang(zh) .mf-page h2{font-style:normal;font-size:50px;letter-spacing:.06em}
-html:lang(zh) .mf-nom{font-style:normal;font-size:23px;letter-spacing:.04em}
-html:lang(zh) .mf-sous button{font-size:12px;letter-spacing:.2em}html:lang(zh) .mf-pied button{font-size:12px;letter-spacing:.3em}
-@media (max-width:760px){html:lang(zh) .mf-page h2{font-size:40px}html:lang(zh) .mf-nom{font-size:21px}}
-@media (prefers-reduced-motion:reduce){.mf-voile,.mf-fen,.mf-page,.mf-ent{animation:none}.mf-lien::after,.mf-lien i,.mf-pied i{transition:none}}
+html:lang(zh) .mf-chapo{font-size:22px;letter-spacing:.05em;line-height:1.6}
+html:lang(zh) .mf-btn{font-size:12.5px;letter-spacing:.34em}html:lang(zh) .mf-pied button{font-size:12px;letter-spacing:.3em}
+@media (max-width:760px){html:lang(zh) .mf-page h2{font-size:40px}html:lang(zh) .mf-chapo{font-size:19.5px}}
+@media (prefers-reduced-motion:reduce){.mf-voile,.mf-fen,.mf-page,.mf-chapo,.mf-tx,.mf-btn{animation:none}.mf-btn,.mf-btn::after,.mf-btn i,.mf-pied i{transition:none}}
+
 
 /* en tête de chaque galerie (Film, Éditorial, …) : la ligne des disciplines, dans les fines capitales de la seconde barre, qui n'a plus que deux mots. Ses encres suivent la page, de la nuit au jour */
 .cat-nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin:-8px 0 56px;padding:0 4px}
@@ -253,3 +238,7 @@ html:lang(zh) .mf-sous button{font-size:12px;letter-spacing:.2em}html:lang(zh) .
 @media (max-width:720px){.cat-nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:18px;margin:-4px -14px 38px;padding:0 18px}.cat-nav::-webkit-scrollbar{display:none}.cat-nav>*{flex:none}.cat-nav .dot{display:none}.cat-nav button{font-size:9.5px;letter-spacing:2.6px}
 /* la ligne se fait défiler au doigt : son bord droit s'efface pour le dire */
 .cat-nav{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 46px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 46px),transparent)}.cat-nav::after{content:"";flex:none;width:30px;height:1px}}
+/* la même ligne sur la page Projets, à la place des puces : les cinq galeries seules, sans points, dans la colonne de 660 px */
+.page-wrap .cat-nav{margin-top:-2px;margin-bottom:40px;column-gap:27px}
+.page-wrap .cat-nav .dot{display:none}
+@media (max-width:720px){.page-wrap .cat-nav{margin-top:0;margin-bottom:30px;column-gap:18px}}
