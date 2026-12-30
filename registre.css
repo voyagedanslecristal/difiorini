@@ -340,6 +340,11 @@ html.ag-fx.ag-in .ag-haut h1 .ag-h1b{animation:ag-gagne 1.3s cubic-bezier(.33,.6
 html.ag-fx.ag-in .ag-dev .ag-haut p{animation:ag-gagne 1.4s cubic-bezier(.33,.6,.25,1) var(--ag-d3,.95s) both}
 html.ag-lu{--ag-d2:.55s;--ag-d3:1.25s;--ag-d4:1s}
 @keyframes ag-gagne{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
+/* filet de sécurité : si le programme ne donnait jamais le départ, le texte paraît seul au bout de cinq secondes */
+@keyframes ag-secours{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
+html.ag-fx:not(.ag-in) .ag-haut h1 .ag-h1a,html.ag-fx:not(.ag-in) .ag-haut h1 .ag-h1b,html.ag-fx:not(.ag-in) .ag-dev .ag-haut p{animation:ag-secours .9s ease 5s both}
+html.ag-gt.ag-fx:not(.ag-in) .ag-haut h1::after{animation:ag-filet .9s ease 5s both}
+@keyframes ag-filet{from{transform:scaleX(0)}to{transform:none}}
 html.ag-fait .ag-haut h1 .ag-h1a,html.ag-fait .ag-haut h1 .ag-h1b,html.ag-fait .ag-dev .ag-haut p{-webkit-mask-image:none!important;mask-image:none!important;animation:none!important}
 /* le grand titre : le premier écran lui revient, la liste des parties affleure en bas */
 html.ag-gt .ag-haut h1::after{content:"";display:block;width:64px;height:1px;background:#cbb077;margin-top:36px;transform-origin:0 50%}
