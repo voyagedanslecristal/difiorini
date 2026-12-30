@@ -160,3 +160,31 @@ html.mtl-act nav.tb .hd-b:focus,html.mtl-act nav.tb .hd-b:focus-visible{outline:
 .mtl:not([data-be=""])[lang=it] .mtl-w .mtl-n{font-size:clamp(16px,min(4.75vw,3vh),26px)}
 @media (max-width:345px){.mtl:not([data-be=""]) .mtl-w .mtl-n{font-size:16px}.mtl:not([data-be=""]) .mtl-p a,.mtl:not([data-be=""]) .mtl-g button{font-size:9.5px;letter-spacing:.08em}}
 @media (max-height:700px){.mtl[data-be=b] .mtl-h,.mtl[data-be=b] .mtl-h .mtl-x,.mtl[data-be=b] .mtl-f{height:62px}.mtl[data-be=b] .mtl-f{margin-top:-62px}.mtl[data-be=b] .mtl-h .mtl-x i{top:30.5px}}
+
+/* deuxième série de finitions (« Encore des retouches ») : ?be=d, e, f. Le nom où l'on se trouve est rouge, comme sur l'ordinateur */
+.mtl .mtl-n.ici b{color:#A12C1C;--ink:#A12C1C}
+/* d : le grand air, des noms seuls et très grands */
+.mtl[data-be=d]{--n:clamp(34px,min(11.8vw,6.6vh),64px)}
+.mtl[data-be=d] .mtl-r small{display:none}
+.mtl[data-be=d] .mtl-r .mtl-n{padding:0;line-height:1.12;letter-spacing:-.022em}
+/* e et f : une seule colonne, les noms à gauche, ce qu'on y trouve à droite sur la même ligne */
+.mtl:is([data-be=e],[data-be=f]) .mtl-w>div{display:block;margin-top:min(.6vh,5px)}
+.mtl:is([data-be=e],[data-be=f]) .mtl-w .mtl-n{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:min(.62vh,6px) 0;font-size:clamp(18.5px,min(5.35vw,3vh),27px)}
+.mtl:is([data-be=e],[data-be=f]) .mtl-w small{display:block;margin:0;font:italic 400 clamp(12.5px,min(3.45vw,1.95vh),17px)/1.2 var(--g)}
+.mtl:is([data-be=e],[data-be=f]) .mtl-r .mtl-n{padding:min(.45vh,5px) 0}
+.mtl[data-be=e]{--n:clamp(25px,min(8.4vw,4.55vh),45px)}
+/* f : la page de titre, le nom de la revue sur toute la largeur, puis les noms seuls */
+.mtl[data-be=f]{--n:clamp(28px,min(9.4vw,5.1vh),50px)}
+.mtl[data-be=f] .mtl-h{height:calc(58px + 11vw)}
+.mtl[data-be=f] .mtl-so{align-self:flex-start;height:58px}
+.mtl[data-be=f] .mtl-h .mtl-x{align-self:flex-start}
+.mtl[data-be=f] .mtl-l{display:block;position:absolute;left:0;right:0;top:58px}
+.mtl[data-be=f] .mtl-l svg{display:block!important;width:100%;height:auto;fill:currentColor}.mtl[data-be=f] .mtl-l path{fill:currentColor!important}
+.mtl[data-be=f] .mtl-f{margin-top:calc(-58px - 11vw);margin-bottom:11vw}
+.mtl[data-be=f] .mtl-r small{display:none}
+.mtl[data-be=f] .mtl-u{border-top:.5px solid rgba(38,34,30,.45);padding-top:min(1.9vh,17px)}
+.mtl[data-be=d] .mtl-r{padding-bottom:min(3vh,28px)}
+.mtl[data-be=f] .mtl-l{top:66px}.mtl[data-be=f] .mtl-h{height:calc(72px + 11vw)}.mtl[data-be=f] .mtl-f{margin-top:calc(-72px - 11vw);margin-bottom:calc(14px + 11vw)}
+.mtl[lang^=zh]:is([data-be=e],[data-be=f]) .mtl-w small{font-style:normal}
+@media (max-width:345px){.mtl:is([data-be=e],[data-be=f]) .mtl-w .mtl-n{font-size:17px}.mtl:is([data-be=e],[data-be=f]) .mtl-w small{font-size:11.5px}}
+@media (max-height:700px){.mtl[data-be=e] .mtl-h,.mtl[data-be=e] .mtl-h .mtl-x,.mtl[data-be=e] .mtl-f{height:48px}.mtl[data-be=e] .mtl-f{margin-top:-48px}.mtl[data-be=e] .mtl-h .mtl-x i{top:23.5px}.mtl[data-be=e] .mtl-r{padding-top:1.6vh;padding-bottom:1.4vh}}

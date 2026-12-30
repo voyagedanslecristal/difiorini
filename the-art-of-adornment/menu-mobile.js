@@ -14,7 +14,14 @@
   var LG = [['en', 'EN', 'English'], ['fr', 'FR', 'Français'], ['it', 'IT', 'Italiano'], ['zh', '中文', '中文']];
   /* le tableau de la revue, comme sur ordinateur : ses mots et ses encarts sont ceux de sommaire.js. ?ms=1, 2, 3 : les trois dessins d'essai */
   var MS = (location.search.match(/[?&]ms=([123])/) || [0, '1'])[1], SON = { fr: 'Son encart', en: 'Its feature', it: 'Il suo inserto', zh: '本栏专页' };
-  var BE = (location.search.match(/[?&]be=([abc])/) || [0, 'a'])[1];
+  var BE = (location.search.match(/[?&]be=([a-f])/) || [0, 'e'])[1];
+  /* où l'on est dans la revue : ce nom passe en rouge, comme sur la ligne de gauche de l'ordinateur (fil.js) */
+  function ici() {
+    var ct = document.querySelector('.pv-ct'), y = innerHeight * .45, o = 'haut';
+    if (!ct || !ct.offsetHeight) { var h = document.querySelector('#host [data-rb]'); return h ? h.dataset.rb : ''; }
+    [['op', '.pv-ct > .nv .mot'], ['se', '.pv-ct > .nv .n-sel']].concat(OR.map(function (k) { return [k, '.pv-rs[data-rb="' + k + '"]']; }), [['.vtb', '.pv-ct .vtb'], ['.vit', '.pv-ct .vit']]).forEach(function (b) { var e = document.querySelector(b[1]); if (e && e.offsetHeight && e.getBoundingClientRect().top < y) o = b[0]; });
+    return o;
+  }
   function som() { return window.TAOA_SOMMAIRE || {}; }
   function br(s) { return String(s || '').replace(/<br>/g, ''); }
   var ES = {}, f = null, ouvert = false, rub = '';
@@ -67,6 +74,7 @@
     if (MS === '3' && !(ES[l] && ES[l].ok)) essais(l, function () { if (ouvert && !rub && lg() === l) { f.classList.add('mtl-fixe'); composer(); } });
     f.scrollTop = h0;
     [].forEach.call(f.querySelectorAll('.mtl-n'), function (n, i) { n.style.setProperty('--i', i); });
+    var ou = ici(), la = ou && [].filter.call(f.querySelectorAll('.mtl-n'), function (n) { return n.dataset.k === ou || n.dataset.g === ou; })[0]; if (la) { la.classList.add('ici'); la.setAttribute('aria-current', 'true'); }
     f._p = petits; f._s = signe(); essais(l); glisse(); if (avant) feuille(avant); /* la feuille ouverte le reste */
   }
 
