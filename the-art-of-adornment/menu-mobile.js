@@ -14,7 +14,7 @@
   var LG = [['en', 'EN', 'English'], ['fr', 'FR', 'Français'], ['it', 'IT', 'Italiano'], ['zh', '中文', '中文']];
   /* le tableau de la revue, comme sur ordinateur : ses mots et ses encarts sont ceux de sommaire.js. ?ms=1, 2, 3 : les trois dessins d'essai */
   var MS = (location.search.match(/[?&]ms=([123])/) || [0, '1'])[1], SON = { fr: 'Son encart', en: 'Its feature', it: 'Il suo inserto', zh: '本栏专页' };
-  var BE = (location.search.match(/[?&]be=([a-f])/) || [0, 'e'])[1];
+  var BE = (location.search.match(/[?&]be=([a-i])/) || [0, 'g'])[1];
   /* où l'on est dans la revue : ce nom passe en rouge, comme sur la ligne de gauche de l'ordinateur (fil.js) */
   function ici() {
     var ct = document.querySelector('.pv-ct'), y = innerHeight * .45, o = 'haut';
@@ -53,7 +53,7 @@
     var avant = rub, l = lg(), u = UI[l], S = som(), t = S.T && S.T[l], loupe = nav.querySelector('.hd-s2 svg'), h0 = f.scrollTop;
     var logo = nav.querySelector('.hd-t svg.tt-p') || nav.querySelector('.hd-t svg.tt-c'), petits = [].slice.call(src.querySelectorAll('a')).filter(function (a) { return !a.dataset.sec; });
     function ref(a) { return a.classList.contains('tb-xm'); }
-    function dit(n, p) { return '<b>' + esc(n.trim()) + '</b>' + (p ? '<small>' + esc(p) + '</small>' : ''); }
+    function dit(n, p) { return '<b>' + esc(n.trim()) + '</b>' + (p ? '<small>' + esc(p).replace(', ', ', <br class="mtl-co">').replace('une Maison', 'une\u00a0Maison') + '</small>' : ''); }
     function li(a, c, p) { return '<a' + (c ? ' class="' + c + '"' : '') + ' href="' + esc(a.getAttribute('href')) + '" data-i="' + petits.indexOf(a) + '">' + (c ? dit(a.textContent, p) : esc(a.textContent.trim())) + '</a>'; }
     function bl(g, n, p) { return '<a class="mtl-n" href="#" data-g="' + g + '">' + dit(n, p) + '</a>'; }
     function lb(x) { return '<p class="mtl-lb">' + esc(br(x)) + '</p>'; }
