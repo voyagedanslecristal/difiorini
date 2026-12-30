@@ -164,3 +164,144 @@ html:lang(zh) .ag-som button,html:lang(zh) .ag-pt,html:lang(zh) .ag-sv h4,html:l
 .ag-sv{margin-top:20px}.ag-sv article{grid-template-columns:1fr;grid-template-areas:"n" "d" "k";grid-template-rows:auto;padding:18px 0 19px}.ag-sv h4{font-size:23px}.ag-pt .ag-no{margin-bottom:12px}.light-card p.ag-ld.ag-th{font-size:21.5px;line-height:1.38;margin-bottom:18px}.ag-dir b{font-size:17.5px}.ag-dir{flex-direction:column;gap:12px;margin-top:22px;padding-top:18px}.light-card .ag-dir p{max-width:none;font-size:13px}.ag-sv h4{margin-bottom:7px}
 .ag-mu li{height:74px}.ag-mu img{max-width:116px;transform:scale(.84)}.ag-ct{flex-direction:column;align-items:stretch;gap:16px;padding-top:22px;text-align:center}.light-card .ag-ct p{max-width:none;font-size:18px}.ag-bt{justify-content:center;padding:16px 18px}}
 @media (prefers-reduced-motion:reduce){.ag-bt,.ag-som button::after,.ag-som i,.ag-rail,.ag-rail button,.ag-rail button::before{transition:none!important}}
+/* 30 décembre : le menu dit Research, Strategy, Creation. Les trois mots sous le nom ne se montrent plus que là où les liens sont repliés (téléphone, page descendue) : jamais écrits deux fois */
+@media (min-width:721px){html body nav.glass-nav .nav-sub{display:none}}
+@media (max-width:720px){html body nav.glass-nav:not(.nav-scrolled) .nav-sub{display:none}
+/* la seconde barre n'a plus que deux mots, qui tiennent dans l'écran : pas de fondu au bord droit */
+html body .cd-bar{-webkit-mask-image:none;mask-image:none}}
+/* menu du téléphone sur un écran court : il se resserre pour garder les langues en vue */
+/* le menu du téléphone en trois parties (30 décembre, 13 h 59) : L'Agence et À propos côte à côte ; puis Research, Strategy, Creation, en grand ; The Art of Adornment tout en bas, comme un plus */
+@media (max-width:720px){
+html body .mmenu{display:flex;flex-direction:column;padding:136px 34px calc(24px + env(safe-area-inset-bottom,0px))}
+.mm-a{display:flex;align-items:baseline;gap:36px;padding:0 0 15px;border-bottom:.6px solid rgba(44,38,34,.25);opacity:0;transform:translateY(6px);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.mmenu.open .mm-a{opacity:1;transform:none}
+.mm-a button{-webkit-appearance:none;background:none;border:0;border-radius:0;padding:8px 0;font:400 23px/1.2 'EB Garamond',serif;letter-spacing:0;color:#2c2622}
+.mm-a button.on{font-style:italic}
+.mmenu>button{font-size:40px;line-height:1.1;padding:17px 0 15px}
+.mmenu .mlang{padding-top:26px;padding-bottom:26px}
+.mmenu>button.mm-taa{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;border-bottom:0;border-top:.6px solid rgba(44,38,34,.25);padding:15px 0 0;font:italic 400 20px/1.2 'EB Garamond',serif;color:#7d6234}
+.mm-taa i{font:400 15px/1 'Outfit',sans-serif;font-style:normal;color:#8a6f42}
+body.mm-open .cd-bar{pointer-events:none}
+.mmenu.open>button:nth-child(2){transition-delay:.06s}.mmenu.open>button:nth-child(3){transition-delay:.12s}.mmenu.open>button:nth-child(4){transition-delay:.18s}.mmenu.open>button.mm-taa{transition-delay:.3s}
+}
+@media (max-width:720px) and (max-height:640px){html body .mmenu{padding-top:100px}.mmenu>button{font-size:33px;padding:11px 0 10px}.mm-a{padding-bottom:9px}.mmenu .mlang{padding-top:18px;padding-bottom:16px}.mmenu>button.mm-taa{padding-top:12px}}
+html:lang(zh) .mmenu>button.mm-taa{font-style:italic}
+/* sur les pages de papier (Bibliothèque, Écriture), la seconde barre prend le noir plein de la barre du haut */
+@media (min-width:721px){html body.paper .cd-bar{background:#0c0b0a!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
+
+/* 30 décembre : la fenêtre des trois mots. Un clic sur Research, Strategy ou Creation l'ouvre. « Il faut que tu ajoutes des choses, que tu enrichisses, que ce soit 1000 fois plus professionnel » (13 h 59) : en tête les trois mots numérotés, chacun avec son rôle, et le fil d'or qui va jusqu'au mot ouvert ; à gauche ce que c'est, à droite un tableau de quatre lignes à filets, la grammaire des planches Services et Avantages. Aucun projet, aucun client n'y est cité (« Je ne veux PAS que mes projets soient visibles ici », 13 h 32). Le verre clair des autres fenêtres du site, le bouton au filet d'or des projets */
+.mf-voile{position:fixed;inset:0;z-index:9998;background:rgba(5,8,18,.5);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;padding:24px;animation:mfv .45s ease}
+@keyframes mfv{from{opacity:0}}
+.mf-fen{position:relative;display:flex;flex-direction:column;width:min(100%,1040px);max-height:calc(100dvh - 48px);overflow:hidden;background:rgba(240,237,232,.8);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:.5px solid rgba(255,255,255,.28);border-radius:2px;box-shadow:0 24px 60px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.25);color:#2c2622;outline:0;animation:mff .7s cubic-bezier(.22,.68,0,1)}
+@keyframes mff{from{opacity:0;transform:translateY(16px)}}
+/* en tête : les trois mots, leur numéro d'or et leur rôle ; sous eux le filet, et le fil d'or jusqu'au mot ouvert */
+.mf-tete{flex:none;position:relative;padding:48px 60px 0}
+.mf-x{-webkit-appearance:none;position:absolute;right:36px;top:22px;z-index:1;background:none;border:0;color:#2c2622;cursor:pointer;display:flex;align-items:center;gap:12px;font:400 10px/1 'Outfit',sans-serif;letter-spacing:3px;text-transform:uppercase;padding:10px 0;white-space:nowrap}
+.mf-x b{font-weight:300;font-size:15px}
+.mf-mots{position:relative;display:flex;align-items:flex-end;padding-bottom:26px;border-bottom:1px solid rgba(44,38,34,.2)}
+.mf-mots button{-webkit-appearance:none;background:none;border:0;border-radius:0;margin:0;padding:0 92px 0 0;cursor:pointer;display:grid;justify-items:start;text-align:left;color:rgba(44,38,34,.38);transition:color .5s ease}
+.mf-mots button:last-of-type{padding-right:0}
+.mf-mots button b{font:400 13.5px/1 'EB Garamond',serif;letter-spacing:2.6px;color:#7d6234;margin:0 0 14px;opacity:.62;transition:opacity .5s ease}
+.mf-mots button span{font:italic 400 46px/1 'EB Garamond',serif;letter-spacing:.01em;white-space:nowrap}
+.mf-mots button em{font:300 12.5px/1 'Outfit',sans-serif;font-style:normal;letter-spacing:.07em;margin:14px 0 0;color:#5d544c;opacity:.62;transition:opacity .5s ease}
+.mf-mots button:hover{color:rgba(44,38,34,.72)}
+.mf-mots button.on{color:#2c2622;cursor:default}
+.mf-mots button.on b,.mf-mots button.on em,.mf-mots button:hover b,.mf-mots button:hover em{opacity:1}
+.mf-fil{position:absolute;left:0;bottom:-1.5px;height:2px;background:linear-gradient(90deg,#7d6234,#c9ad74);transition:width 1s cubic-bezier(.22,.61,.36,1);pointer-events:none}
+/* le corps : à gauche le texte et le bouton, à droite le tableau */
+.mf-corps{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;display:grid}
+/* les trois pages occupent la même case : la fenêtre garde la hauteur de la plus longue, elle ne saute pas d'un mot à l'autre */
+.mf-page{grid-area:1/1;display:grid;grid-template-columns:minmax(0,9fr) minmax(0,12fr);column-gap:80px;padding:44px 60px 58px;visibility:hidden;pointer-events:none}
+.mf-page.on{visibility:visible;pointer-events:auto;animation:mfp .6s ease}
+@keyframes mfp{from{opacity:0}}
+.mf-g{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.mf-chapo{font:400 33px/1.22 'EB Garamond',serif;letter-spacing:-.004em;color:#2c2622;margin:-7px 0 22px;text-wrap:balance}.mf-chapo em{font-style:italic}
+.mf-page.on .mf-chapo{animation:mfe .8s cubic-bezier(.22,.68,0,1) .06s both}
+.mf-tx{font:300 15.5px/1.85 'Outfit',sans-serif;color:#3d3631;margin:0 0 38px;text-wrap:pretty}
+.mf-page.on .mf-tx{animation:mfe .8s cubic-bezier(.22,.68,0,1) .14s both}
+@keyframes mfe{from{opacity:0;transform:translateY(8px)}}
+.mf-faits{margin:0;padding:0;display:flex;flex-direction:column}
+.mf-faits div{flex:1 0 auto;display:grid;grid-template-columns:128px minmax(0,1fr);column-gap:26px;align-items:baseline;align-content:center;padding:16px 0 17px;border-bottom:1px solid rgba(44,38,34,.2)}
+.mf-faits div:first-child{padding-top:4px;align-content:start}
+.mf-faits div:last-child{border-bottom-color:rgba(44,38,34,.5)}
+.mf-page.on .mf-faits div{animation:mfe .8s cubic-bezier(.22,.68,0,1) both;animation-delay:calc(.2s + var(--i,0)*.09s)}
+.mf-faits dt{font:italic 400 21px/1.25 'EB Garamond',serif;letter-spacing:.01em;color:#2c2622}
+.mf-faits dd{margin:0;font:300 14.5px/1.72 'Outfit',sans-serif;color:#3d3631;text-wrap:balance}
+/* le bouton : celui des projets (« Découvrir le projet »), son cadre fin et son filet d'or au survol */
+.mf-btn{-webkit-appearance:none;border-radius:0;display:inline-flex;align-items:center;gap:26px;cursor:pointer;background:transparent;border:1px solid #2c2622;color:#2c2622;font:400 10.5px/1 'Outfit',sans-serif;letter-spacing:3.2px;text-transform:uppercase;padding:15px 18px 14px 20px;position:relative;transition:background .45s ease,color .45s ease,border-color .45s ease}
+.mf-b1{margin-top:auto}
+.mf-page.on .mf-b1{animation:mfe .8s cubic-bezier(.22,.68,0,1) .24s both}
+.mf-btn::after{content:"";position:absolute;left:-1px;right:-1px;bottom:-1px;height:2px;background:linear-gradient(90deg,#7d6234,#e6cf9f);transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.22,.61,.36,1)}
+.mf-btn i{position:relative;top:-1px;font-style:normal;font-size:14px;letter-spacing:0;color:#8a6f42;transition:transform .5s ease,color .45s ease}
+.mf-btn:hover{background:#0d1f44;border-color:#0d1f44;color:#f3ecdf}
+.mf-btn:hover::after,.mf-btn:focus-visible::after{transform:none}
+.mf-btn:hover i{transform:translateX(5px);color:#e6cf9f}
+.mf-pied{display:none}
+.mf-x:focus-visible,.mf-btn:focus-visible,.mf-mots button:focus-visible{outline:1.5px solid #a88c5c;outline-offset:4px}
+/* écran d'ordinateur bas : la fenêtre se resserre avant de défiler */
+@media (min-width:981px) and (max-height:760px){.mf-tete{padding-top:36px}.mf-mots{padding-bottom:20px}.mf-mots button span{font-size:40px}.mf-mots button b{margin-bottom:11px}.mf-mots button em{margin-top:11px}.mf-page{padding-top:32px;padding-bottom:40px}.mf-faits div{padding:13px 0 14px}.mf-tx{margin-bottom:28px}}
+/* fenêtre étroite : une seule colonne, le bouton en pied */
+@media (max-width:980px){
+.mf-fen{width:min(100%,700px)}
+.mf-tete{padding:46px 46px 0}
+.mf-mots button{padding-right:44px}.mf-mots button span{font-size:40px}
+.mf-corps{display:block}
+.mf-page{display:none;padding:34px 46px 34px}.mf-page.on{display:block}
+.mf-chapo{margin-top:0;font-size:30px;margin-bottom:18px}
+.mf-tx{margin-bottom:28px}
+.mf-btn.mf-b1{display:none}
+.mf-faits{display:block}.mf-faits div{padding:14px 0 15px}.mf-faits div:first-child{padding-top:14px;border-top:1px solid rgba(44,38,34,.5)}
+.mf-faits div:last-child{border-bottom-color:transparent;padding-bottom:0}
+.mf-pied{display:block;flex:none;padding:18px 46px 24px;border-top:1px solid rgba(44,38,34,.3)}
+}
+@media (max-width:760px){
+.mf-voile{padding:0;align-items:flex-end}
+.mf-fen{width:100%;max-height:92dvh;border-radius:0;border-width:.5px 0 0;animation-name:mft}
+@keyframes mft{from{opacity:0;transform:translateY(36px)}}
+.mf-tete{padding:52px 22px 0}
+.mf-x{right:8px;top:4px;padding:14px}.mf-x span{display:none}
+.mf-mots{justify-content:space-between;padding-bottom:19px}
+.mf-mots button{padding-right:0}
+.mf-mots button b{font-size:11.5px;letter-spacing:2.2px;margin-bottom:10px}
+.mf-mots button span{font-size:26px}
+.mf-mots button em{font-size:11px;letter-spacing:.05em;margin-top:9px}
+.mf-page{padding:26px 22px 28px}
+.mf-chapo{font-size:23px;line-height:1.3;margin:0 0 14px}
+.mf-tx{font-size:14.5px;line-height:1.8;margin-bottom:26px}
+.mf-faits div{grid-template-columns:1fr;row-gap:5px;padding:15px 0 16px}
+.mf-faits dt{font-size:20px}
+.mf-faits dd{font-size:14px;line-height:1.7;text-wrap:pretty}
+.mf-pied{padding:12px 22px calc(14px + env(safe-area-inset-bottom,0px))}
+.mf-btn{display:flex;justify-content:space-between;width:100%;padding:17px 16px 16px 18px;letter-spacing:2.8px}
+}
+@media (max-width:350px){.mf-tete{padding-left:18px;padding-right:18px}.mf-page{padding-left:18px;padding-right:18px}.mf-pied{padding-left:18px;padding-right:18px}.mf-mots button span{font-size:23px}.mf-chapo{font-size:21px}}
+/* en chinois : pas d'italique penché, des corps accordés aux idéogrammes */
+html:lang(zh) .mf-mots button span,html:lang(zh) .mf-faits dt,html:lang(zh) .mf-chapo em{font-style:normal}
+html:lang(zh) .mf-mots button span{font-size:38px;letter-spacing:.08em}
+html:lang(zh) .mf-mots button em{font-size:13px;letter-spacing:.2em}
+html:lang(zh) .mf-chapo{font-size:25px;letter-spacing:.05em;line-height:1.5}
+html:lang(zh) .mf-faits dt{font-size:18px;letter-spacing:.08em}
+html:lang(zh) .mf-btn{font-size:12.5px;letter-spacing:.34em}
+@media (max-width:760px){html:lang(zh) .mf-mots button span{font-size:25px}html:lang(zh) .mf-mots button em{font-size:12px}html:lang(zh) .mf-chapo{font-size:20px}html:lang(zh) .mf-faits dt{font-size:17px}}
+@media (prefers-reduced-motion:reduce){.mf-voile,.mf-fen,.mf-page.on,.mf-page.on .mf-chapo,.mf-page.on .mf-tx,.mf-page.on .mf-b1,.mf-page.on .mf-faits div{animation:none}.mf-btn,.mf-btn::after,.mf-btn i,.mf-fil,.mf-mots button,.mf-mots button b,.mf-mots button em{transition:none}}
+
+
+/* en tête de chaque galerie (Film, Éditorial, …) : la ligne des disciplines, dans les fines capitales de la seconde barre, qui n'a plus que deux mots. Ses encres suivent la page, de la nuit au jour */
+.cat-nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin:-8px 0 56px;padding:0 4px}
+.cat-nav button{-webkit-appearance:none;position:relative;background:none;border:0;border-radius:0;padding:6px 0;cursor:pointer;font:400 10px/1 'Outfit',sans-serif;letter-spacing:2.8px;text-transform:uppercase;color:var(--tx2,#ddd3c2);transition:color .3s ease;white-space:nowrap}
+.cat-nav button::after{content:"";position:absolute;left:0;right:2.6px;bottom:0;height:.8px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .4s ease}
+.cat-nav button:hover,.cat-nav button.on,.cat-nav button.aw{color:var(--tx1,#f4eee3)}.cat-nav button.on{font-weight:500}
+.cat-nav button.on::after,.cat-nav button:hover::after{transform:scaleX(1)}
+.cat-nav button.aw{font:italic 400 17px/1 'EB Garamond',serif;letter-spacing:.5px;text-transform:none;padding:2px 0 4px}
+.cat-nav button.aw::after{right:0}
+.cat-nav .aw-rule{width:.6px;height:18px;background:rgba(var(--lnc,238,232,220),.35)}
+.cat-nav .dot{font:400 10px/1 'Outfit',sans-serif;color:rgba(var(--lnc,238,232,220),.45)}
+.cat-nav button:focus-visible{outline:1.5px solid #a88c5c;outline-offset:3px}
+@media (max-width:1000px){.cat-nav{column-gap:26px}.cat-nav .dot{display:none}}
+@media (max-width:720px){.cat-nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:18px;margin:-4px -14px 38px;padding:0 18px}.cat-nav::-webkit-scrollbar{display:none}.cat-nav>*{flex:none}.cat-nav .dot{display:none}.cat-nav button{font-size:9.5px;letter-spacing:2.6px}
+/* la ligne se fait défiler au doigt : son bord droit s'efface pour le dire */
+.cat-nav{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 46px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 46px),transparent)}.cat-nav::after{content:"";flex:none;width:30px;height:1px}}
+/* la même ligne sur la page Projets, à la place des puces : les cinq galeries seules, sans points, dans la colonne de 660 px */
+.page-wrap .cat-nav{margin-top:-2px;margin-bottom:40px;column-gap:27px}
+.page-wrap .cat-nav .dot{display:none}
+@media (max-width:720px){.page-wrap .cat-nav{margin-top:0;margin-bottom:30px;column-gap:18px}}
