@@ -186,34 +186,15 @@ html.lp .lp-gs,html.lp .lp-ec img,html.lp .lp-ec .lp-v{display:none}
   html.lp-s .up-rg.lp-rg .lp-ec:has(a:hover) a.on:not(:hover) b{opacity:0}
 }
 
-/* téléphone, 30 décembre : le texte sous la pierre, remis en ordre (essais ?tx=1 à 3). Le nom, ce qu'est la pierre, la phrase entière, la notice. */
-html.lp-s .lp-fa,html.lp-s .lp-dl{display:none}
+/* téléphone, 30 décembre : le texte sous la pierre, au centre (choix de Laura-Rachel) : le nom, ce qu'est la pierre, la phrase entière, la notice */
+html.lp-s .lp-fa{display:none}
 @media (max-width:760px){
-  html.tx.lp .up-pi{padding-bottom:50px}
-  html.tx.lp-s .up-rg.lp-rg .lp-tx{display:grid;height:auto;text-align:left}
-  html.tx.lp-s .up-rg.lp-rg .lp-tx>div{position:relative;inset:auto;grid-area:1/1;display:flex;flex-direction:column;align-items:flex-start}
-  html.tx.lp-s .up-rg.lp-rg .lp-tx em{display:none}
-  html.tx.lp-s .up-rg.lp-rg .lp-gn{justify-self:start;margin:26px 0 0;font-size:44px!important}
-  html.tx.lp-s .up-rg.lp-rg .lp-fa{display:block;font:italic 400 18px/1.25 'EB Garamond',serif;color:#62584E}
-  html.tx.lp-s .up-rg.lp-rg .lp-tx p{display:block;overflow:visible;margin:0;font-size:18px;line-height:1.42;text-wrap:pretty}
-  html.tx.lp-s .up-rg.lp-rg .lp-tx a{padding:18px 0 12px;font-size:11px}
-  /* 1 · la fiche : trois repères en colonnes, puis la phrase */
-  html.tx-1.lp-s .up-rg.lp-rg .lp-fa{margin-top:0}
-  html.tx-1.lp-s .up-rg.lp-rg .lp-dl{display:grid;grid-template-columns:.8fr 1.35fr 1fr;gap:0 14px;width:100%;margin:20px 0 18px}
-  html.tx-1.lp-s .up-rg.lp-rg .lp-dl>span{font:400 17px/1.2 'EB Garamond',serif;color:#26221E}
-  html.tx-1.lp-s .up-rg.lp-rg .lp-dl small{display:block;margin-bottom:5px;font:400 13.5px/1.2 'EB Garamond',serif;color:#7A6E60}
-  /* 2 · au centre : le nom, sa famille et sa dureté, la phrase */
-  html.tx-2.lp-s .up-rg.lp-rg .lp-gn{justify-self:center}
-  html.tx-2.lp-s .up-rg.lp-rg .lp-tx,html.tx-2.lp-s .up-rg.lp-rg .lp-tx a{text-align:center}
-  html.tx-2.lp-s .up-rg.lp-rg .lp-tx>div{align-items:center}
-  html.tx-2.lp-s .up-rg.lp-rg .lp-fa{margin:0 0 16px}
-  html.tx-2.lp-s .up-rg.lp-rg .lp-tx p{text-wrap:balance;max-width:21em}
-  /* 3 · la ligne : la dureté en face du nom, la famille en face de la notice */
-  html.tx-3.lp-s .up-rg.lp-rg .lp-tx p{order:1;margin-top:14px}
-  html.tx-3.lp-s .up-rg.lp-rg .lp-dl{display:block;position:absolute;right:0;bottom:100%;margin-bottom:15px}
-  html.tx-3.lp-s .up-rg.lp-rg .lp-dl>span{font:italic 400 18px/1 'EB Garamond',serif;color:#62584E}
-  html.tx-3.lp-s .up-rg.lp-rg .lp-dl small{font:inherit}
-  html.tx-3.lp-s .up-rg.lp-rg .lp-dl>span+span{display:none}
-  html.tx-3.lp-s .up-rg.lp-rg .lp-fa{margin-top:0}
-  html.tx-3.lp-s .up-rg.lp-rg .lp-tx a{order:2}
+  html.lp .up-pi{padding-bottom:50px}
+  html.lp-s .up-rg.lp-rg .lp-gn{margin:26px 0 0;font-size:44px!important}
+  html.lp-s .up-rg.lp-rg .lp-tx{display:grid;height:auto}
+  html.lp-s .up-rg.lp-rg .lp-tx>div{position:relative;inset:auto;grid-area:1/1;display:flex;flex-direction:column;align-items:center}
+  html.lp-s .up-rg.lp-rg .lp-tx em{display:none}
+  html.lp-s .up-rg.lp-rg .lp-fa{display:block;margin:0 0 16px;font:italic 400 18px/1.25 'EB Garamond',serif;color:#62584E}
+  html.lp-s .up-rg.lp-rg .lp-tx p{display:block;overflow:visible;margin:0;max-width:21em;font-size:18px;line-height:1.42;text-wrap:balance}
+  html.lp-s .up-rg.lp-rg .lp-tx a{padding:18px 0 12px;font-size:11px;text-align:center}
 }

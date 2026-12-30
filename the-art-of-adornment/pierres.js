@@ -16,15 +16,9 @@
   function lien(n) { return BASE + 'pierres/#pierre-' + slug(n); }
   function formes(p) { var a = (p.pl || '').split(','); return { taille: (a[0] || '').trim(), brut: (a[1] || '').trim() }; }
   function dur(p) { var m = p.m.match(/dureté ([0-9,]+)(?: à ([0-9,]+))?/); return m ? (m[2] ? m[1] + '–' + m[2] : m[1]) : ''; }
-  /* téléphone, 30 décembre : le texte sous la pierre, remis en ordre ; essais ?tx=1 à 3 */
-  var TX = (location.search.match(/[?&]tx=([1-3])/) || [])[1] || '';
+  /* ce qu'est la pierre, en une ligne sous son nom (téléphone) : « Corindon, pierre précieuse » */
   var SING = { 'pierres précieuses': 'pierre précieuse', 'pierres fines': 'pierre fine', 'gemmes organiques': 'gemme organique' };
-  function maj(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
-  function ordre(p, m) {
-    var q = p.m.split(' · '), f = formes(p), perle = p.n === 'Perle';
-    var x = [[m[0], dur(p).replace('–', ' à ')], [m[1], perle ? 'Perle' : maj(f.brut)], [m[2], perle ? 'Aucune' : maj(f.taille.replace(/^taille /, ''))]];
-    return '<span class="lp-fa">' + esc(q[0]) + ', ' + esc(SING[q[1]] || q[1]) + '</span><span class="lp-dl">' + x.map(function (c) { return '<span><small>' + esc(c[0]) + '</small> ' + esc(c[1]) + '</span>'; }).join('') + '</span>';
-  }
+  function famille(p) { var q = p.m.split(' · '); return q[0] + ', ' + (SING[q[1]] || q[1]); }
   function ease(x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
   function rgb(c, k) { return 'rgb(' + c.map(function (v) { return Math.round(255 * Math.pow(Math.min(1, v * (k || 1)), 1 / 2.2)); }).join(',') + ')'; }
 
@@ -39,8 +33,6 @@
     /* les mots de l'interface suivent la langue du bandeau (les noms et les notices du lexique restent en français, comme sa page) */
     var nmEl = hd && hd.querySelector('.up-nm'), titre = nmEl ? nmEl.textContent.trim() : 'Lexique des pierres', mots = titre.split(/\s+/);
     var T = ({ Lexicon: ['Rough', 'Cut', 'Polished', 'Read the entry', 'Turn it with your finger'], Lessico: ['Il grezzo', 'Il taglio', 'La politura', 'Leggi la voce', 'Falla girare con il dito'], Lexique: ['Le brut', 'La taille', 'Le poli', 'Lire la notice', 'Tournez-la du doigt'] })[mots[0]] || ['原石', '切割', '抛光', '阅读词条', '用手指转动'];
-    var M = ({ Lexicon: ['Hardness', 'In the rough', 'Cut'], Lessico: ['Durezza', 'Allo stato grezzo', 'Taglio'], Lexique: ['Dureté', 'À l’état brut', 'Taille'] })[mots[0]] || ['硬度', '原石', '切割'];
-    if (TX) document.documentElement.classList.add('tx', 'tx-' + TX);
     /* le titre : LEXIQUE des PIERRES, capitales Caslon et « des » en italique, comme THE ART of ADORNMENT */
     /* essais de titre du bandeau (22 décembre) : ?lt=1 à gauche comme la page du lexique, ?lt=2 centré en colonne, ?lt=3 dans la scène */
     var LT = (location.search.match(/[?&]lt=([0-3])/) || [])[1] || '2'; if (LT !== '0') document.documentElement.classList.add('lt-' + LT);
@@ -53,7 +45,7 @@
     if (V === 's') {
       h = '<div class="lp-sn"><b class="lp-gn" aria-hidden="true"></b><span class="lp-p"><canvas data-px="460"></canvas></span><small class="lp-gs">' + T[4] + '</small>' +
         '<div class="lp-et"><span>' + T[0] + '</span><span>' + T[1] + '</span><span>' + T[2] + '</span><i></i></div>' +
-        '<div class="lp-tx">' + L.map(function (n, i) { var f = formes(P[n]); return '<div data-i="' + i + '"><em>' + esc(f.brut) + ', puis ' + esc(f.taille) + '</em>' + ordre(P[n], M) + '<p>' + esc(phrase(P[n])) + '</p><a href="' + lien(n) + '">' + T[3] + ' →</a></div>'; }).join('') + '</div></div>' +
+        '<div class="lp-tx">' + L.map(function (n, i) { var f = formes(P[n]); return '<div data-i="' + i + '"><em>' + esc(f.brut) + ', puis ' + esc(f.taille) + '</em><span class="lp-fa">' + esc(famille(P[n])) + '</span><p>' + esc(phrase(P[n])) + '</p><a href="' + lien(n) + '">' + T[3] + ' →</a></div>'; }).join('') + '</div></div>' +
         '<ol class="lp-ec">' + L.map(function (n, i) { return '<li><a href="' + lien(n) + '" data-i="' + i + '"><span>' + esc(dur(P[n])) + '</span><img src="' + BASE + 'pierres/v/' + slug(n) + '.webp" alt="" width="40" height="40" loading="lazy"><i class="lp-v"><img src="' + BASE + 'pierres/v/r/' + slug(n) + '.webp" alt="" width="240" height="240" loading="lazy"></i><b>' + esc(n) + '</b></a></li>'; }).join('') + '</ol>';
     } else {
       h = '<div class="lp-rv"><div class="lp-nb" aria-hidden="true">' + L.map(function (n) { return '<b>' + esc(n) + '</b>'; }).join('') + '</div>' +
