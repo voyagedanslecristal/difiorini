@@ -422,7 +422,7 @@
     var y = c.querySelector('.zy'), g = c.querySelector('.zag'), p = c.querySelector('.zp'), c2 = c.querySelector('.zc2'), r = c.querySelector('.zr');
     st.it.forEach(function (o) {
       var d = D[o.i] || {}, cp = (st.cap && st.cap[o.i]) || ['', '', ''];
-      if (y) y.textContent = d.y || ''; if (g) g.textContent = 'il y a\u00a0144\u202f000\u00a0ans'; if (p) p.textContent = nb(d.f);
+      if (y) y.textContent = d.y || ''; if (g) g.textContent = 'il y a\u00a0142\u202f000\u00a0ans'; if (p) p.textContent = nb(d.f);
       if (c2) c2.textContent = nb((cp[0] ? cp[0] + ', ' : '') + (cp[1] || '') + (cp[2] ? ' · ' + cp[2] : '')); if (r) r.textContent = d.r || '';
       m = Math.max(m, c.offsetHeight);
     });
