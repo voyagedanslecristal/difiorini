@@ -3,12 +3,6 @@
    Aucun aplat de couleur, aucun voile : le papier continue sous l'encart. La lame est celle du Fil des âges au téléphone (frise/vitre.js). */
 html.ev{--ev-e:#23385C;--ev-e2:#3A4B68}   /* l'encre bleue, et la même, un peu plus légère, pour les petits textes */
 
-/* ───────── la petite ligne au-dessus du titre : « En plus de Gemmes », ou « À part » ───────── */
-html.ev #host#host .ev-l{position:absolute;z-index:3;margin:0!important;padding:0!important;font:italic 400 16.5px/1 'EB Garamond','Noto Serif SC','Songti SC',serif!important;letter-spacing:0;color:#5E4A2C!important;white-space:nowrap;text-align:center;pointer-events:none}
-html.ev-b #host#host .ev-l{color:var(--ev-e)!important}
-html.ev #host#host .ev-l:lang(zh){font-style:normal!important;font-size:15px!important}
-@media (min-width:761px){html.ev #host#host .ev-l{font-size:20px!important}html.ev #host#host .ev-l:lang(zh){font-size:17px!important}}
-
 /* ───────── la feuille des encarts s'efface : le papier de la rubrique continue dessous ───────── */
 html.ev.gp-cq7 #host .gp-cq>.gp-fe.gp-sec.gp-cl{background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 html.ev.gp-cq7 #host .gp-cq>.gp-fe.gp-sec.gp-cl::before,html.ev.gp-cq7 #host .gp-cq>.gp-fe.gp-sec.gp-cl::after{display:none}
@@ -52,9 +46,8 @@ html.ev-v.tb #host .nv.nv .vtb.tbv :is(.tb-bas,.tb-sr button){color:#26221E}html
 
 /* ───────── au téléphone ───────── */
 @media (max-width:760px){
-  /* une bande de papier de 42 px au-dessus du paysage et du tableau, pour la petite ligne */
-  html.ev.gpl.nv-une #host#host .pv-ct>.tf{padding-top:42px!important}
-  html.ev #host#host .pv-ct>.nv:has(>.vtb){padding-top:42px!important}
+  /* un peu de papier entre « Lire l'article », souligné, et le paysage du Fil des âges */
+  html.ev.gpl.nv-une #host#host .pv-ct>.tf{margin-top:18px!important}
   /* dans la lame, une marge de plus de chaque côté */
   html.ev-v #host .up-pi .up-rg.lp-rg{padding-left:9px;padding-right:9px}
   html.ev-v #host .tg-at .at-ls{padding-left:9px}html.ev-v #host .tg-at iframe{width:calc(100% - 18px)!important;margin-left:9px!important}
