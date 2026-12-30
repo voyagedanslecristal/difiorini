@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var B = window.TAOA; if (!B || !B.host || !window.MutationObserver || !window.postMessage) return;
-  var host = B.host, DIR = (window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment') + '/', Q = '?v=1390';
+  var host = B.host, DIR = (window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment') + '/', Q = '?v=1391';
   var SK = { en: 'Skip The Thread of Ages', fr: 'Passer Le Fil des âges', it: 'Salta Il filo dei secoli', zh: '跳过岁月之线' };
   var UI = { en: ['The Thread of Ages'], fr: ['Le Fil des âges'], it: ['Il filo dei secoli'], zh: ['岁月之线'] };
   var box, sp, fr, sl, sk, lang = '', H = 0, S = 0, Z = true, ready = false, raf = 0, lastY = -1;
@@ -15,7 +15,9 @@
   /* au téléphone, la barre du navigateur se replie et se déploie : on garde la plus petite hauteur vue, pour que rien ne saute */
   var doigt = !!(window.matchMedia && matchMedia('(hover:none)').matches), vw0 = 0, vh0 = 0, nv0 = 0;
   /* 22 décembre : « la frise doit prendre plus de place » : elle occupe tout l'écran sous l'en-tête, d'un bord à l'autre */
-  function frameH() { return rawH(); }
+  /* 30 décembre : au téléphone, sous le verre, une ligne porte l'invitation puis le titre. Elle prend le vide qui séparait la frise de la suite : le paysage garde sa hauteur, la page sa longueur */
+  function plus() { return HB !== '8' || innerWidth > 760 ? 0 : Math.round(30 * Math.max(.8, Math.min(1.1, (rawH() + 28) / 763, (innerWidth - 24) / 416))); }
+  function frameH() { return rawH() + plus(); }
   function rawH() {
     if (!doigt) return Math.max(360, innerHeight - navH());
     if (vw0 !== innerWidth) { vw0 = innerWidth; vh0 = innerHeight; nv0 = 0; } vh0 = Math.min(vh0, innerHeight); if (scrollY > 200) nv0 = navH();
@@ -41,7 +43,8 @@
     if (FR === '5') box.style.marginBottom = f ? '44px' : '0';
   }
   function lay() {
-    if (!box || !box.parentNode) return; large(); var fh = frameH();
+    if (!box || !box.parentNode) return; large(); var fh = frameH(), q = plus();
+    if (q !== (box._q || 0)) { box._q = q; box.style.setProperty('padding-bottom', q ? '0' : '', q ? 'important' : ''); box.style.setProperty('margin-bottom', q ? Math.round(-.2 * q) + 'px' : '0', q ? 'important' : ''); }
     fr.style.height = fh + 'px'; fr.style.top = (FR === '3' || FR === '5') ? '0' : navH() + 'px'; sp.style.height = (fh + course()) + 'px'; push();
   }
   /* 19 décembre : le voyage se fait toujours en défilant la page, mais sur trois écrans et demi au plus, et non plus sur trente :

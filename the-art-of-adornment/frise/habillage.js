@@ -433,9 +433,10 @@
   }
   function dehors() {
     var tel = innerWidth <= 760, m = NX ? HB : tel || (HB === '6' && innerWidth < 1040) || (HB === '5' && innerWidth < 980) ? '4' : HB, E = K._e, M = K.querySelector('.hbm'), pz = window.__zpil || document.querySelector('.zpil');
+    /* 30 décembre : sur un réseau lent, la présentation peut être montée avant que la ligne des boutons n'existe : elle y prend sa place dès qu'elle est là */
+    if (pz && PP[m] && pz.parentNode !== PP[m]) PP[m].appendChild(pz);
     if (m !== DHM) {
       DHM = m; de.setAttribute('data-dh', m);
-      if (pz && PP[m] && pz.parentNode !== PP[m]) PP[m].appendChild(pz);
       if (m === '6') BM.insertBefore(E, ME); else if (m === '9') BT.appendChild(E); else if (E.parentNode !== M) M.insertBefore(E, M.firstChild);
     }
     de.classList.toggle('cy', m === '8' && tel);
