@@ -507,7 +507,9 @@ html:lang(zh) body nav.tb.tb.tb.tb .hd-2 a.tb-xb{font-style:normal!important;fon
 html.up-lg nav.tb .hd-t{overflow:visible}
 html.up-lg nav.tb .tt-a{gap:.62em;font-size:min(10.5px,calc((100vw - 40px)/(var(--tta-n,52)*.86)));letter-spacing:.1em;line-height:1;margin:11px -60px 0;height:17px}
 html.up-lg nav.tb .tt-a br{display:none}
-html.up-lg nav.tb .tt-a i{font-size:2.3em;translate:0 -.05em}
+html.up-lg nav.tb .tt-a i{font-size:2.3em;translate:-.075em -.05em}
+/* 30 décembre 2026 : le sous-titre commence et finit exactement avec le titre ; --tta-f et --tta-x sont mesurés dans une-plus.js (caler) */
+html.up-lg nav.tb .tt-a.cale{justify-content:flex-start;width:max-content;font-size:var(--tta-f);margin-left:var(--tta-x);margin-right:0}
 /* « il doit seulement bouger de gauche à droite » : la barre des rubriques débordait d'un point en hauteur, assez pour que l'iPhone la laisse monter et descendre sous le doigt */
 html body nav.tb.tb.tb.tb .hd-2{overflow-x:auto;overflow-y:hidden;touch-action:pan-x;overscroll-behavior:contain}
 html body nav.tb.tb.tb.tb .hd-2 a{margin-bottom:0}
