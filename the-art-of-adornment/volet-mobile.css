@@ -1,4 +1,4 @@
-/* The Art of Adornment · le volet des rubriques au téléphone (volet-mobile.js), trois propositions du 30 décembre 2026 */
+/* The Art of Adornment · le volet des rubriques au téléphone (volet-mobile.js), « le grand tableau », choisi le 30 décembre 2026 */
 @property --vj{syntax:'<percentage>';inherits:true;initial-value:140%}
 .vo{--cd:'Libre Caslon Display','EB Garamond','Noto Serif SC','Songti SC',serif;--g:'EB Garamond','Noto Serif SC','Songti SC',serif;--o:Outfit,'Noto Sans SC','PingFang SC',sans-serif;--mg:clamp(24px,7.2vw,56px);
 --ink:#2B2621;--sec:#6E6250;--fil:rgba(60,48,30,.26);--fd:#F8F4EB;
@@ -13,7 +13,6 @@ position:fixed;left:0;right:0;top:var(--nb,46px);bottom:0;display:none;overflow:
 .vo-ph{font:italic 400 clamp(18px,3.4cqh,25px)/1.28 var(--g);color:var(--sec);text-wrap:balance}
 .vo-es a{display:block;border-top:.5px solid var(--fil)}
 .vo-es b{display:block;font:400 clamp(21px,3.9cqh,29px)/1.14 var(--cd);letter-spacing:-.005em;text-wrap:balance}
-.vo-es small{display:block;margin-top:5px;font:italic 400 clamp(15.5px,2.65cqh,19px)/1.3 var(--g);color:var(--sec);text-wrap:balance}
 /* le pied : la rubrique entière, et refermer */
 .vo-b{flex:none;position:relative;display:flex;justify-content:space-between;margin:0 var(--mg);padding-bottom:env(safe-area-inset-bottom);border-top:.5px solid var(--ink)}
 .vo-b :is(a,button){display:flex;align-items:center;gap:10px;height:54px;font:400 16.5px/1 var(--g);font-variant-caps:all-small-caps;letter-spacing:.13em}
@@ -24,7 +23,7 @@ html.vo-ouv body nav.tb.tb.tb.tb.tb .hd-2 a.on:not(.vo-on){border-bottom-color:t
 html.vo-ouv body nav.tb.tb.tb.tb.tb .hd-2 a.vo-on{border-bottom-color:#A12C1C!important}
 html.vo-ouv body nav.tb.tb.tb.tb.tb.ov .hd-2 a.vo-on{border-bottom-color:#fff!important}
 
-/* ——— 1 · le tableau de la rubrique ——— */
+/* ——— le tableau de la rubrique ——— */
 .vo-1{--ink:#fff;--sec:rgba(255,255,255,.8);--fil:rgba(255,255,255,.3);--fd:#110C08;transition:clip-path .42s cubic-bezier(.5,0,.3,1)}
 .vo-1.vo-haut{top:0}
 .vo-1 .vo-p{background:#110C08}.vo-1 [data-k=clients]{background:#131310}.vo-1 [data-k=heritage]{background:#12130D}.vo-1 [data-k=maisons]{background:#14110D}.vo-1 [data-k=markets]{background:#120C08}
@@ -41,44 +40,22 @@ html.vo-ouv body nav.tb.tb.tb.tb.tb.ov .hd-2 a.vo-on{border-bottom-color:#fff!im
 /* le visage reste au-dessus du nom */
 .vo-1 :is([data-k=diamonds],[data-k=maisons]){--h:61cqh}.vo-1 [data-k=clients]{--h:68cqh}
 
-/* ——— 2 · la feuille claire ——— */
-.vo-2 .vo-ph{padding:min(5cqh,40px) 0 min(4.4cqh,36px);font-size:clamp(21px,4.1cqh,31px);line-height:1.2;color:var(--ink)}
-.vo-2 .vo-es a{padding:min(2.7cqh,22px) 0 min(3cqh,24px)}
-.vo-2 .vo-gn{position:absolute;z-index:-1;left:calc(var(--mg) - .05em);bottom:calc(54px + env(safe-area-inset-bottom));height:.7em;overflow:hidden;font:400 min(50vw,31cqh)/1 var(--cd);letter-spacing:-.03em;color:#EFE5CF;white-space:nowrap}
-
-@container (max-height:530px){.vo-2 .vo-gn{display:none}}
-
-/* ——— 3 · les trois œuvres ——— */
-.vo-3{--fd:#EFE6D5}
-.vo-3 .vo-ph{padding:min(3.4cqh,26px) 0 min(1cqh,8px);text-align:center}
-.vo-3 .vo-es{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
-.vo-3 .vo-es a{border:0;display:flex;align-items:center;gap:20px}
-.vo-3 .vo-es a:nth-child(2){flex-direction:row-reverse}
-.vo-3 .vo-es span{flex:1}
-.vo-3 .vo-o{flex:none;width:41%;height:23.5cqh;display:block}
-.vo-3 .vo-o.la{width:47%}
-.vo-3 .vo-o img{display:block;width:100%;height:100%;object-fit:contain}
-.vo-3 .vo-es a:nth-child(odd) .vo-o{margin-left:-6px}.vo-3 .vo-es a:nth-child(2) .vo-o{margin-right:-6px}
-
-.vo[lang^=zh] :is(.vo-ph,small){font-style:normal}
+.vo[lang^=zh] .vo-ph{font-style:normal}
 .vo[lang^=zh] .vo-es b{letter-spacing:.02em}
 
 /* ——— mouvements ——— */
 @media (prefers-reduced-motion:no-preference){
 .vo-t>:is(h2,.vo-ph){animation:vo-m .75s .2s cubic-bezier(.2,.75,.15,1) backwards}
 .vo-es a{animation:vo-m .75s calc(.3s + var(--i)*.08s) cubic-bezier(.2,.75,.15,1) backwards}
-.vo-b,.vo-gn{animation:vo-f .8s .45s ease backwards}
+.vo-b{animation:vo-f .8s .45s ease backwards}
 .vo-1 .vo-im img{animation:vo-jour 2s .1s cubic-bezier(.35,.05,.3,1) backwards,vo-pose 6s cubic-bezier(.16,.6,.2,1) backwards;transform-origin:50% 40%}
-.vo-3 .vo-o img{animation:vo-o .95s calc(.2s + var(--i)*.1s) cubic-bezier(.2,.75,.15,1) backwards}
 .vo-p.vo-v{animation:vo-v .46s cubic-bezier(.22,.75,.15,1)}
 .vo-p.vo-s{animation:vo-s .46s cubic-bezier(.22,.75,.15,1) forwards}
 }
 @media (prefers-reduced-motion:reduce){.vo{clip-path:none;opacity:0;transition:opacity .25s}.vo.on{clip-path:none;opacity:1;transition:opacity .25s}}
 @keyframes vo-m{from{opacity:0;transform:translateY(16px)}}
 @keyframes vo-f{from{opacity:0}}
-@keyframes vo-o{from{opacity:0;transform:translateY(12px) scale(.93)}}
 @keyframes vo-jour{from{--vj:-26%}}
 @keyframes vo-pose{from{transform:scale(1.06)}}
 @keyframes vo-v{from{transform:translateX(calc(var(--s)*100%))}}
 @keyframes vo-s{to{transform:translateX(calc(var(--s)*-100%))}}
-.vo-3 .mul img{mix-blend-mode:multiply}
