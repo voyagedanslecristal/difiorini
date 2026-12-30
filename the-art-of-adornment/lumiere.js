@@ -40,15 +40,34 @@
     var h = e.detail.une, im = e.detail.image, c = T[(im.src.split('/').pop() || '').split('.')[0]]; finir(); if (!c) return;
     var L = O[c[0]].map(function (q, i) { return chemin(q, (OUVERTS[c[0]] || [])[i], c, 1e4 * (FINS[c[0]] || 1)); }), b = [9, 9, -9, -9];
     L.forEach(function (l) { for (var k = 0; k < l.P.length; k += 2) { b[0] = Math.min(b[0], l.P[k]); b[1] = Math.min(b[1], l.P[k + 1]); b[2] = Math.max(b[2], l.P[k]); b[3] = Math.max(b[3], l.P[k + 1]); } });
-    tr = { t: -.25, f: 1, off: 0, L: L, b: b, h: h, im: im }; tc.style.visibility = 'hidden'; if (tc.parentNode !== h) h.appendChild(tc);
+    tr = { c: c[0], t: -.25, f: 1, off: 0, L: L, b: b, h: h, im: im }; tc.style.visibility = 'hidden'; if (tc.parentNode !== h) h.appendChild(tc);
     avant = 0; if (!cadre) cadre = requestAnimationFrame(pas);
   }
+  /* 30 décembre 2026, « propose plus élégant » : ?tl=1 le reflet, un éclat très fin qui parcourt le contour ; ?tl=2 le clair-obscur, le tableau baisse et l'objet s'éclaire, sans trait ; ?tl=3 le reflet passe, l'objet s'éclaire derrière lui */
+  var TL = +((/[?&]tl=([1-3])/.exec(location.search) || [])[1] || 0), nuit = null, obj = null; if (TL > 1) M = 60;
+  /* fondu des bords, force de la lumière, et si seul le rouge s'allume (les coraux, pas la robe) */
+  var RG = { balance: [30, .62], main: [24, .5], medee: [7, .8, 1], cosimo: [9, .8], rubens: [10, .9], pearce: [18, .85], lavoisier: [9, .9] };
+  function voile(c, o) {
+    if (!nuit) { nuit = document.createElement('i'); nuit.className = 'hr-lu'; nuit.setAttribute('aria-hidden', 'true'); }
+    if (nuit.parentNode !== tr.h) tr.h.insertBefore(nuit, tc);
+    nuit.style.cssText = 'inset:0;opacity:' + o.toFixed(3) + ';background:radial-gradient(ellipse ' + c[2].toFixed(0) + 'px ' + c[3].toFixed(0) + 'px at ' + c[0].toFixed(0) + 'px ' + c[1].toFixed(0) + 'px,rgba(9,6,4,0) 30%,rgba(9,6,4,.2) 72%,rgba(9,6,4,.36) 100%)';
+  }
+  /* l'objet, repris dans le tableau sans les voiles qui l'assombrissent, dans une forme aux bords fondus */
+  function objet(n, w, h, ox, oy, k) {
+    var cl = tr.b.join() + n + '/' + w + '/' + h; if (obj && obj.cl === cl) return obj; var W = Math.round(w * n), H = Math.round(h * n), m = document.createElement('canvas'), g = m.getContext('2d'), f = RG[tr.c][0]; m.width = W; m.height = H;
+    g.setTransform(n, 0, 0, n, 0, 0); g.shadowColor = '#000'; g.shadowBlur = f * n; g.shadowOffsetX = 4 * W; g.lineJoin = g.lineCap = 'round'; g.translate(-4 * w, 0);
+    tr.L.forEach(function (l) { g.beginPath(); for (var i = 0; i < l.P.length; i += 2) g.lineTo(ox + k * l.P[i], oy + k * l.P[i + 1]); g.lineWidth = f * .6; g.fill(); g.stroke(); });
+    g.shadowColor = 'transparent'; g.setTransform(n, 0, 0, n, 0, 0); g.globalCompositeOperation = 'source-in'; g.drawImage(tr.im, ox, oy, k, k * tr.im.naturalHeight / tr.im.naturalWidth); m.cl = cl;
+    if (RG[tr.c][2]) { var D = g.getImageData(0, 0, W, H), d = D.data; for (var j = 0; j < d.length; j += 4) d[j + 3] *= doux((d[j] - Math.max(d[j + 1], d[j + 2]) - 55) / 45); g.putImageData(D, 0, 0); }
+    /* un peu plus de lumière, dans la même forme */
+    var q = document.createElement('canvas'); q.width = W; q.height = H; q.getContext('2d').drawImage(m, 0, 0); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'lighter'; g.globalAlpha = .14; g.drawImage(q, 0, 0); return obj = m;
+  }
   function eteint() { if (tr) tr.off = 1; }
-  function finir() { tr = null; tc.style.visibility = 'hidden'; }
+  function finir() { tr = null; tc.style.visibility = 'hidden'; if (nuit) nuit.style.opacity = 0; }
   function pas(t) {
     cadre = 0; if (!tr) return; var dt = avant ? Math.min(.05, (t - avant) / 1000) : 0; avant = t;
     if (!tr.im.isConnected || !tr.h.isConnected) return finir();
-    tr.t += dt; if (tr.off || tr.t > 2.9) tr.f -= dt / (tr.off ? .3 : 1.1); if (tr.f <= 0) return finir();
+    tr.t += dt; if (tr.off || tr.t > (TL ? 3.3 : 2.9)) tr.f -= dt / (tr.off ? .5 : TL ? 1.2 : 1.1); if (tr.f <= 0) return finir();
     if (tr.t > 0) trait(); cadre = requestAnimationFrame(pas);
   }
   function trait() {
@@ -60,7 +79,14 @@
     x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, tc.width, tc.height); x.setTransform(n, 0, 0, n, 0, 0); x.lineJoin = x.lineCap = 'round';
     var q = Math.min(1, tr.t / 2.1), av = q < .5 ? 2 * q * q : 1 - 2 * (1 - q) * (1 - q), a = tr.f * tr.f * (3 - 2 * tr.f), vive = 1 - doux((tr.t - 1.7) / .6);
     function encre(e, c) { x.lineWidth = e; x.strokeStyle = c; x.stroke(); }
-    tr.L.forEach(function (l) {
+    if (TL) {
+      if (TL > 1) {
+        var lu = doux((tr.t - (TL === 3 ? .7 : 0)) / 1.5) * a, ex = (b[2] - b[0]) * k / 2, ey = (b[3] - b[1]) * k / 2, E = Math.max(ex, ey);
+        if (innerWidth <= 900) voile([(r.left - hr.left + (b[0] + b[2]) / 2 * k) / z, (r.top - hr.top + (b[1] + b[3]) / 2 * k) / z, (ex + E + 150) / z, (ey + E + 170) / z], lu);
+        x.globalAlpha = lu * RG[tr.c][1]; x.drawImage(objet(n, w, h, ox, oy, k), 0, 0, w, h); x.globalAlpha = 1;
+      }
+      if (TL !== 2) tr.L.forEach(function (l) { reflet(l, Math.min(1.35, Math.max(0, tr.t) / 2.3 * 1.35)); });
+    } else tr.L.forEach(function (l) {
       function bout(u, v) {
         var m = 1, N = l.d.length, g; u *= l.n; v *= l.n;
         function pt(i, o) { g = (o - l.d[i - 1]) / (l.d[i] - l.d[i - 1] || 1); return [ox + k * (l.P[2 * i - 2] + (l.P[2 * i] - l.P[2 * i - 2]) * g), oy + k * (l.P[2 * i - 1] + (l.P[2 * i + 1] - l.P[2 * i - 1]) * g)]; }
@@ -70,7 +96,17 @@
       bout(0, av); [16, 12.5, 9.5, 7, 5, 3.4].forEach(function (e, y) { encre(e, 'rgba(255,226,166,' + (.028 + .012 * y) * a + ')'); }); encre(1.7, 'rgba(255,236,194,' + .26 * a + ')'); encre(.9, 'rgba(255,249,228,' + .88 * a + ')');
       if (vive > 0) for (var y = 0; y < 9; y++) { bout(Math.max(0, av - .26 * Math.pow(1 - y / 9, 1.6)), av); encre(20, 'rgba(255,230,176,' + .008 * a * vive + ')'); encre(13, 'rgba(255,230,176,' + .014 * a * vive + ')'); encre(7, 'rgba(255,236,192,' + .026 * a * vive + ')'); encre(1.35, 'rgba(255,253,244,' + .2 * a * vive + ')'); }
     });
-    /* sur grand écran, la lumière s'éteint avant la bande des titres */
+    /* un éclat : fin aux deux bouts, clair au milieu, sans halo ; le fil qu'il laisse s'efface derrière lui */
+    function reflet(l, av) {
+      var Q = .34, N = l.d.length, i, m = 1, vx, vy, T = Math.max(8, Math.round(l.n * k / 1.4)); x.lineCap = 'butt';
+      function al(u) { var e = (av - u) / Q; return e <= 0 || e >= 1 ? 0 : Math.pow(e < .16 ? e / .16 : (1 - e) / .84, e < .16 ? 1 : 1.7); }
+      for (i = 0; i <= T; i++) {
+        var o = l.n * i / T; while (m < N - 1 && l.d[m] < o) m++; var g = (o - l.d[m - 1]) / (l.d[m] - l.d[m - 1] || 1), nx = ox + k * (l.P[2 * m - 2] + (l.P[2 * m] - l.P[2 * m - 2]) * g), ny = oy + k * (l.P[2 * m - 1] + (l.P[2 * m + 1] - l.P[2 * m - 1]) * g), e = al(i / T);
+        if (i && e > .01) { x.beginPath(); x.moveTo(vx, vy); x.lineTo(nx, ny); x.lineWidth = 3.2; x.strokeStyle = 'rgba(255,248,232,' + .07 * e * a + ')'; x.stroke(); x.lineWidth = .45 + .75 * e; x.strokeStyle = 'rgba(255,251,240,' + .95 * e * a + ')'; x.stroke(); }
+        vx = nx; vy = ny;
+      }
+    }
+    /* sur grand écran, le tableau ne baisse pas (la figure du titre, elle, resterait claire) et la lumière s'éteint avant la bande des titres */
     var bd = innerWidth > 900 && tr.h.querySelector('.hr-l'), yb = bd ? bd.getBoundingClientRect().top - r.top - b[1] * k + M : 0;
     if (bd && yb < h) { var g = x.createLinearGradient(0, yb - 80, 0, yb - 8); g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.globalCompositeOperation = 'destination-in'; x.fillStyle = g; x.fillRect(0, 0, w, h); x.globalCompositeOperation = 'source-over'; }
   }
