@@ -86,7 +86,11 @@ html body nav.glass-nav .nav-left>button,html body nav.glass-nav .nav-right butt
 /* ===== l'agence : le panneau de nuit dit l'offre (le nom est dans la barre) ===== */
 #night-panel:has(.ag-haut){padding:60px 56px 46px!important}
 .ag-haut{text-align:left}
-.ag-haut h1{font:400 39px/1.17 'EB Garamond',serif;letter-spacing:0;color:#f3ecdd;margin:0 0 28px;text-wrap:balance}
+/* tour 6 : le titre dit d'abord l'offre, en grand, puis pour qui */
+.ag-haut h1{font:400 25px/1.32 'EB Garamond',serif;letter-spacing:0;color:#ece4d3;margin:0 0 28px;text-wrap:balance}
+.ag-haut h1 .ag-h1a{display:block;font-size:52px;line-height:1.1;letter-spacing:-.004em;color:#f6efe0;margin:0 0 17px}
+.ag-haut h1 .ag-h1b{display:block}
+html:lang(zh) .ag-haut h1 .ag-h1a{font-size:44px;letter-spacing:.05em;line-height:1.2}html:lang(zh) .ag-haut h1{font-size:21px;line-height:1.6;letter-spacing:.04em}
 #night-panel .ag-haut p{font:300 15px/1.95 'Outfit',sans-serif;letter-spacing:.02em;color:#cfc7b5;margin:0;max-width:526px;text-wrap:pretty}
 /* le sommaire de la page : celui des projets (numéros d'or, filet qui se remplit), sur une colonne, avec ce qu'on trouve dans chaque partie */
 .ag-haut h1 em{font-style:italic}
@@ -104,13 +108,19 @@ html body nav.glass-nav .nav-left>button,html body nav.glass-nav .nav-right butt
 /* une planche : son numéro et son nom, une phrase d'entrée, puis le contenu. Écriture de la feuille À propos : Garamond pour l'entrée, Outfit léger pour le texte, italique pour les mots */
 .content-card.ag-pl{background:rgba(250,248,245,.36)!important;backdrop-filter:blur(30px) saturate(.35) brightness(1.7)!important;-webkit-backdrop-filter:blur(30px) saturate(.35) brightness(1.7)!important;padding:50px 56px 54px;margin-top:14px}
 .ag-pt{font:italic 400 44px/1.1 'EB Garamond',serif;letter-spacing:.02em;color:#2c2622;margin:0 0 20px}
-.light-card p.ag-ld{font:400 21px/1.5 'EB Garamond',serif;letter-spacing:0;color:#2c2622!important;margin:0 0 20px;text-wrap:pretty}
+.light-card .ag-pt .ag-no,.ag-pt .ag-no{display:block;font:400 13px/1 'EB Garamond',serif;font-style:normal;letter-spacing:2.6px;color:#8c7038!important;margin:0 0 15px}
+/* la thèse d'Avantages : la phrase qui dit pourquoi, en grand */
+.light-card p.ag-ld.ag-th{font-size:27px;line-height:1.3;letter-spacing:-.003em;margin:-4px 0 24px;text-wrap:balance}.ag-th em{font-style:italic}html:lang(zh) .ag-th em{font-style:normal}
+.light-card p.ag-ld{font:400 21px/1.5 'EB Garamond',serif;letter-spacing:0;color:#2c2622!important;margin:0 0 20px;text-wrap:balance}
 .light-card p.ag-tx{font:300 14.5px/1.8 'Outfit',sans-serif;letter-spacing:.01em;color:#58504a!important;margin:0;text-wrap:pretty}
 .light-card p.ag-kw{font:italic 400 16.5px/1.6 'EB Garamond',serif;letter-spacing:.02em;color:#58504a!important;margin:9px 0 0}.ag-kw i{font-style:normal;color:#aaa29a;margin:0 3px 0 8px}.ag-kw span{white-space:nowrap;color:inherit!important}
 /* les cinq services : le nom à gauche, le texte et ses mots à droite */
 .ag-sv{margin-top:26px;padding-top:1px;background:linear-gradient(rgba(44,38,34,.55),rgba(44,38,34,.55)) left top/100% 1px no-repeat}
-.ag-sv article{display:grid;grid-template-columns:186px 1fr;column-gap:26px;align-items:baseline;padding:22px 0 23px;border-bottom:1px solid rgba(44,38,34,.18)}.ag-sv article:last-child{border-bottom-color:rgba(44,38,34,.55)}.ag-sv article>div{min-width:0}
-.ag-sv h4{font:italic 400 23px/1.2 'EB Garamond',serif;letter-spacing:.01em;color:#2c2622;margin:0}.light-card p.ag-tx+.ag-sv{margin-top:28px}
+.ag-sv article{display:grid;grid-template-columns:206px 1fr;grid-template-areas:"n d" "k d";grid-template-rows:auto 1fr;column-gap:28px;align-items:baseline;padding:24px 0 25px;border-bottom:1px solid rgba(44,38,34,.18)}.ag-sv article:last-child{border-bottom-color:rgba(44,38,34,.55)}.ag-sv article>*{min-width:0}
+.ag-sv h4{grid-area:n;font:italic 400 24.5px/1.2 'EB Garamond',serif;letter-spacing:.01em;color:#2c2622;margin:0}.light-card p.ag-tx+.ag-sv{margin-top:28px}
+.ag-sv p.ag-tx{grid-area:d}.ag-sv p.ag-kw{grid-area:k;align-self:start}
+/* grand écran : ce qui est remis se lit en colonne, sous le nom */
+@media (min-width:761px){.light-card .ag-sv p.ag-kw{margin:10px 0 0;font-size:15.5px;line-height:1.52;color:#6a6159!important}.ag-sv .ag-kw span{display:block;white-space:normal}.ag-sv .ag-kw i{display:none}}
 /* le mur des clients, puis le contact */
 .ag-mu{list-style:none;display:grid;grid-template-columns:1fr 1fr;margin:6px 0 0;padding:1px 0 0;background:linear-gradient(rgba(44,38,34,.55),rgba(44,38,34,.55)) left top/100% 1px no-repeat}
 .ag-mu li{display:flex;align-items:center;justify-content:center;height:86px;border-bottom:1px solid rgba(44,38,34,.18)}.ag-mu li:nth-child(odd){border-right:1px solid rgba(44,38,34,.18)}.ag-mu li:nth-last-child(-n+2){border-bottom-color:rgba(44,38,34,.55)}
@@ -148,10 +158,10 @@ html:lang(zh) .ag-som button,html:lang(zh) .ag-pt,html:lang(zh) .ag-sv h4,html:l
 @keyframes ag-trait{from{background-size:0 1px}to{background-size:100% 1px}}
 @keyframes ag-trait2{from{background-size:0 1px}to{background-size:100% 1px}}
 @keyframes ag-vient{from{opacity:0}to{opacity:1}}
-@media (max-width:760px){#night-panel:has(.ag-haut){padding:38px 22px 30px!important}.ag-haut h1{font-size:28px;line-height:1.2;margin-bottom:20px}#night-panel .ag-haut p{font-size:14px;line-height:1.85}
+@media (max-width:760px){#night-panel:has(.ag-haut){padding:38px 22px 30px!important}.ag-haut h1{font-size:19px;line-height:1.36;margin-bottom:20px}.ag-haut h1 .ag-h1a{font-size:min(33px,8.6vw);line-height:1.14;margin-bottom:12px}html:lang(zh) .ag-haut h1 .ag-h1a{font-size:min(30px,7.8vw)}html:lang(zh) .ag-haut h1{font-size:17px}#night-panel .ag-haut p{font-size:14px;line-height:1.85}
 .ag-som{margin-top:22px}.ag-som button{grid-template-columns:32px 1fr 20px;padding:12px 2px 11px;font-size:20px}.ag-som button em{grid-column:2;grid-row:2;text-align:left;padding:4px 0 0;font-size:12px}.ag-som i{grid-column:3;grid-row:1}
 .content-card.ag-pl{padding:34px 22px 38px!important}.ag-pt{margin-bottom:14px;font-size:34px}.light-card p.ag-ld{font-size:19px;margin-bottom:16px}.light-card p.ag-tx{font-size:13.5px;line-height:1.75}.light-card p.ag-kw{font-size:15.5px}.ag-kw i{margin:0 2px 0 6px}
-.ag-sv{margin-top:20px}.ag-sv article{grid-template-columns:1fr;padding:18px 0 19px}.ag-dir b{font-size:17.5px}.ag-dir{flex-direction:column;gap:12px;margin-top:22px;padding-top:18px}.light-card .ag-dir p{max-width:none;font-size:13px}.ag-sv h4{margin-bottom:7px}
+.ag-sv{margin-top:20px}.ag-sv article{grid-template-columns:1fr;grid-template-areas:"n" "d" "k";grid-template-rows:auto;padding:18px 0 19px}.ag-sv h4{font-size:23px}.ag-pt .ag-no{margin-bottom:12px}.light-card p.ag-ld.ag-th{font-size:21.5px;line-height:1.38;margin-bottom:18px}.ag-dir b{font-size:17.5px}.ag-dir{flex-direction:column;gap:12px;margin-top:22px;padding-top:18px}.light-card .ag-dir p{max-width:none;font-size:13px}.ag-sv h4{margin-bottom:7px}
 .ag-mu li{height:74px}.ag-mu img{max-width:116px;transform:scale(.84)}.ag-ct{flex-direction:column;align-items:stretch;gap:16px;padding-top:22px;text-align:center}.light-card .ag-ct p{max-width:none;font-size:18px}.ag-bt{justify-content:center;padding:16px 18px}}
 @media (prefers-reduced-motion:reduce){.ag-bt,.ag-som button::after,.ag-som i,.ag-rail,.ag-rail button,.ag-rail button::before{transition:none!important}}
 /* 30 décembre : le menu dit Research, Strategy, Creation. Les trois mots sous le nom ne se montrent plus que là où les liens sont repliés (téléphone, page descendue) : jamais écrits deux fois */
