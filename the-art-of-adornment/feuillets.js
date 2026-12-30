@@ -9,7 +9,7 @@
    La langue est celle choisie sur la revue (taoa-lang). Anglais, italien et chinois : traductions de Claude, à relire. */
 (function () {
   'use strict';
-  var H = document.documentElement, PG = H.getAttribute('data-pg') || 'index', M = document.querySelector('main'), DOM = 'adornment.art', MAJ = [2026, 12, 29];
+  var H = document.documentElement, PG = H.getAttribute('data-pg') || 'index', M = document.querySelector('main'), DOM = 'adornment.art', MAJ = { mentions: [2026, 12, 29], confidentialite: [2026, 12, 29], credits: [2026, 12, 30] };
   var RUB = ['heritage', 'diamonds', 'markets', 'maisons', 'clients'];
   var TX = {
     fr: { une: 'À la une', t: { index: 'Index', mentions: 'Mentions légales', confidentialite: 'Confidentialité', credits: 'Crédits des images' },
@@ -145,7 +145,7 @@
   }
 
   /* ───────── les pages légales ───────── */
-  function jour() { var d = new Date(Date.UTC(MAJ[0], MAJ[1] - 1, MAJ[2], 12)); try { return new Intl.DateTimeFormat({ fr: 'fr-FR', en: 'en-GB', it: 'it-IT', zh: 'zh-CN' }[l], { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(d); } catch (e) { return MAJ[2] + '/' + MAJ[1] + '/' + MAJ[0]; } }
+  function jour() { var j = MAJ[PG] || MAJ.mentions, d = new Date(Date.UTC(j[0], j[1] - 1, j[2], 12)); try { return new Intl.DateTimeFormat({ fr: 'fr-FR', en: 'en-GB', it: 'it-IT', zh: 'zh-CN' }[l], { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(d); } catch (e) { return j[2] + '/' + j[1] + '/' + j[0]; } }
   function legale() {
     var t = TX[l], p = t[PG];
     function txt(s) { return ty(s).replace('{ed}', mel('editorial')).replace('{pr}', mel('press')); }
