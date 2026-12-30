@@ -1,10 +1,11 @@
 /* The Art of Adornment · les articles des grandes rubriques sur téléphone : essais de présentation
    (demande de Laura-Rachel, 30 décembre 2026 : « de meilleures façons de présenter les articles, plus beau et plus facile à naviguer »).
-   Sans ?ra=, rien ne change. ?ra=1 un seul titre · ?ra=2 le sommaire · ?ra=3 les trois vignettes · ?ra=4 trois scènes.
+   Son choix du 30 décembre : « Le sommaire », repris à sa demande (sans chiffres, l'œuvre suit le doigt, toucher un titre change l'œuvre, « Lire l'article »). C'est la présentation par défaut.
+   ?ra=0 rend l'ancienne liste · essais gardés : ?ra=1 un seul titre · ?ra=3 les trois vignettes · ?ra=4 trois scènes.
    S'appuie sur rubriques-mobile.js (l'œuvre en scène, le doigt, le rythme). Styles : articles-mobile.css. Au-dessus de 760 px, rien. */
 (function () {
   'use strict';
-  var B = window.TAOA, m = /[?&]ra=([1-4])/.exec(location.search), V = m ? +m[1] : 0; if (!V || !B || !B.host || !window.MutationObserver) return;
+  var B = window.TAOA, m = /[?&]ra=([0-4])/.exec(location.search), V = m ? +m[1] : 2; if (!V || !B || !B.host || !window.MutationObserver) return;
   var root = document.documentElement, petit = matchMedia('(max-width:760px)'), host = B.host;
   root.classList.add('ra', 'ra-' + V);
   function $(q, r) { return [].slice.call(r.querySelectorAll(q)); }
@@ -19,10 +20,24 @@
       suivre.push(function (k) { $('button', ti).forEach(function (b, j) { b.classList.toggle('on', j === k); }); });
     }
     if (V === 2) {
-      /* le chapeau ne s'ouvre que sous le titre en scène ; la hauteur totale ne bouge pas */
-      var P = es.map(function (e) { return e.querySelector(':scope > div > p'); });
+      /* le sommaire, repris le 30 décembre (« plus immersif, pas nécessairement de 1, 2, 3 » ; glisser l'image ; toucher un titre change l'image ; « lire l'article » apparaît) */
+      var n = es.length, IMG = es.map(function (e) { return e.querySelector('.im'); }), P = es.map(function (e) { return e.querySelector(':scope > div > p'); }), lg = (root.lang || 'en').slice(0, 2), LI = { fr: 'Lire l’article', en: 'Read the article', it: 'Leggi l’articolo', zh: '阅读文章' }[lg] || 'Read the article';
+      P.forEach(function (p) { if (p && !p.querySelector('.ra-li')) { var l = document.createElement('span'); l.className = 'ra-li'; l.textContent = LI + ' →'; p.appendChild(l); } });
+      /* les œuvres sont côte à côte sur une même ligne : celle d'avant à gauche, la suivante à droite ; celle qui change de côté le fait sans traverser l'écran */
+      var place = function (k) { IMG.forEach(function (im, j) { var r = (j - k + n) % n, c = r === 0 ? 'ra-c' : r === 1 ? 'ra-d' : 'ra-g', a = im.dataset.ra; if (a === c) return; if (a && a !== 'ra-c' && c !== 'ra-c') { im.classList.add('ra-saut'); setTimeout(function () { im.classList.remove('ra-saut'); }, 60); } if (a) im.classList.remove(a); im.classList.add(c); im.dataset.ra = c; }); };
       var mes = function () { var k = act(), H = P.map(function (p) { return p ? p.scrollHeight : 0; }), mx = Math.max.apply(0, H); P.forEach(function (p, j) { if (p) p.style.height = (j === k ? H[j] : 0) + 'px'; }); ca.style.paddingBottom = (mx - H[k]) + 'px'; };
-      suivre.push(mes); addEventListener('resize', mes); if (document.fonts && document.fonts.ready) document.fonts.ready.then(mes);
+      suivre.push(place, mes); addEventListener('resize', mes); if (document.fonts && document.fonts.ready) document.fonts.ready.then(mes);
+      /* l'œuvre suit le doigt ; rubriques-mobile.js décide au lâcher si l'on passe à la suivante */
+      var x0 = null, y0 = 0, sens = 0, avant = 0;
+      ca.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; sens = 0; avant = act(); rk._rmVa(avant, 60000); /* rien ne change tout seul sous le doigt */ }, { passive: true, capture: true });
+      ca.addEventListener('mousedown', function () { avant = act(); }, true);
+      ca.addEventListener('touchmove', function (e) { if (x0 == null || sens < 0) return; var dx = e.touches[0].clientX - x0, dy = e.touches[0].clientY - y0; if (!sens) { if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return; sens = Math.abs(dx) > Math.abs(dy) * 1.2 ? 1 : -1; if (sens < 0) return; ca.classList.add('ra-dr'); } ca.style.setProperty('--dx', dx.toFixed(1) + 'px'); }, { passive: true });
+      var fin = function () { x0 = null; ca.classList.remove('ra-dr'); ca.style.setProperty('--dx', '0px'); rk._rmVa(act(), 6000); };
+      ca.addEventListener('touchend', fin, { passive: true }); ca.addEventListener('touchcancel', fin, { passive: true });
+      /* toucher un titre met son œuvre en scène et ouvre son chapeau ; l'essai s'ouvre par « Lire l'article », par l'œuvre, ou en touchant de nouveau le titre en scène */
+      ca.addEventListener('click', function (e) { var d = e.target.closest('.es > div'), k = d ? es.indexOf(d.parentNode) : -1; if (k < 0 || k === avant) return; e.preventDefault(); e.stopPropagation(); rk._rmVa(k, 9000); }, true);
+      /* à l'arrivée, l'œuvre fait un pas de côté : on voit la suivante au bord, on comprend qu'elle se glisse */
+      if (window.IntersectionObserver) { var io = new IntersectionObserver(function (l) { if (l[l.length - 1].intersectionRatio < .6 || !petit.matches) return; io.disconnect(); if (matchMedia('(prefers-reduced-motion:reduce)').matches) return; setTimeout(function () { if (x0 != null) return; ca.style.setProperty('--dx', '-58px'); setTimeout(function () { if (x0 == null) ca.style.setProperty('--dx', '0px'); }, 430); }, 250); }, { threshold: .6 }); io.observe(ca); }
     }
     if (V === 3) {
       /* les trois œuvres en petit, toujours là : on touche celle que l'on veut voir */
