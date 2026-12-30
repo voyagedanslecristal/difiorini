@@ -170,7 +170,22 @@ html:lang(zh) .ag-som button,html:lang(zh) .ag-pt,html:lang(zh) .ag-sv h4,html:l
 /* la seconde barre n'a plus que deux mots, qui tiennent dans l'écran : pas de fondu au bord droit */
 html body .cd-bar{-webkit-mask-image:none;mask-image:none}}
 /* menu du téléphone sur un écran court : il se resserre pour garder les langues en vue */
-@media (max-width:720px) and (max-height:640px){.mmenu{padding-top:104px!important}.mmenu>button{padding:10px 0 8px}}
+/* le menu du téléphone en trois parties (30 décembre, 13 h 59) : L'Agence et À propos côte à côte ; puis Research, Strategy, Creation, en grand ; The Art of Adornment tout en bas, comme un plus */
+@media (max-width:720px){
+html body .mmenu{display:flex;flex-direction:column;padding:136px 34px calc(24px + env(safe-area-inset-bottom,0px))}
+.mm-a{display:flex;align-items:baseline;gap:36px;padding:0 0 15px;border-bottom:.6px solid rgba(44,38,34,.25);opacity:0;transform:translateY(6px);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.mmenu.open .mm-a{opacity:1;transform:none}
+.mm-a button{-webkit-appearance:none;background:none;border:0;border-radius:0;padding:8px 0;font:400 23px/1.2 'EB Garamond',serif;letter-spacing:0;color:#2c2622}
+.mm-a button.on{font-style:italic}
+.mmenu>button{font-size:40px;line-height:1.1;padding:17px 0 15px}
+.mmenu .mlang{padding-top:26px;padding-bottom:26px}
+.mmenu>button.mm-taa{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;border-bottom:0;border-top:.6px solid rgba(44,38,34,.25);padding:15px 0 0;font:italic 400 20px/1.2 'EB Garamond',serif;color:#7d6234}
+.mm-taa i{font:400 15px/1 'Outfit',sans-serif;font-style:normal;color:#8a6f42}
+body.mm-open .cd-bar{pointer-events:none}
+.mmenu.open>button:nth-child(2){transition-delay:.06s}.mmenu.open>button:nth-child(3){transition-delay:.12s}.mmenu.open>button:nth-child(4){transition-delay:.18s}.mmenu.open>button.mm-taa{transition-delay:.3s}
+}
+@media (max-width:720px) and (max-height:640px){html body .mmenu{padding-top:100px}.mmenu>button{font-size:33px;padding:11px 0 10px}.mm-a{padding-bottom:9px}.mmenu .mlang{padding-top:18px;padding-bottom:16px}.mmenu>button.mm-taa{padding-top:12px}}
+html:lang(zh) .mmenu>button.mm-taa{font-style:italic}
 /* sur les pages de papier (Bibliothèque, Écriture), la seconde barre prend le noir plein de la barre du haut */
 @media (min-width:721px){html body.paper .cd-bar{background:#0c0b0a!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
 
