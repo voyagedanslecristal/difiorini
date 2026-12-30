@@ -1,7 +1,7 @@
 Les lettres du bandeau du Fil des âges (vitre.js) : celle des noms d'époque et du bandeau, et celle des deux boutons.
 
 Cinzel est sous licence SIL Open Font License 1.1 (https://openfontlicense.org), récupérée par les paquets @fontsource de npm.
-fil-romain est Cinzel aux traits affinés, réduite aux seules lettres des noms (français, anglais, italien) et renommée « Fil romain », comme la licence le demande pour une version modifiée.
+fil-romain est Cinzel aux traits affinés, réduite aux capitales du titre et des noms (français, anglais, italien) et aux chiffres et renommée « Fil romain », comme la licence le demande pour une version modifiée.
 
 fil-romain               Cinzel, 400, traits affinés
 cinzel-latin-500-normal  Cinzel, 500, telle quelle

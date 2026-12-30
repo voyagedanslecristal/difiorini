@@ -80,13 +80,13 @@ window.TAOA_BASE = document.querySelector('base').getAttribute('href').replace(/
 <!-- air.css (19 décembre 2026) : titres réduits, aucun aplat blanc, le globe fondu dans la page. À garder en dernier. -->
 <link rel="stylesheet" href="air.css?v=1958">
 <!-- une-plus.css (19 décembre 2026, soir) : Sélection en sommaire illustré, Vitrine en cabinet, bandeau des pierres après Gemmes. Après air.css. -->
-<link rel="stylesheet" href="une-plus.css?v=3660">
+<link rel="stylesheet" href="une-plus.css?v=3832">
 <!-- bande.css / bande.js : « à tour de rôle », la une passe d'un essai à l'autre, la bande reste au pied, en retrait (choisi le 22 décembre 2026) -->
 <link rel="stylesheet" href="bande.css?v=3650">
 <!-- parties.css : les calques (grandes parties en papier calque dépoli, ajouts en feuilles de vélin posées), choisis le 21 décembre 2026 ; le filet d'encre reste derrière ?pt=h -->
 <link rel="stylesheet" href="parties.css?v=3300">
 <!-- motjour.css / motjour.js : le mot du jour dans la ligne de tête de la une, avec un filet fin (choisi le 21 décembre 2026) -->
-<link rel="stylesheet" href="motjour.css?v=2520">
+<link rel="stylesheet" href="motjour.css?v=3832">
 <!-- motdef.css / motdef.js : un clic sur le mot du jour ouvre sa définition dans une plaque de verre, à la place du titre (choisie le 22 décembre 2026) -->
 <link rel="stylesheet" href="motdef.css?v=2270">
 <!-- pierres.css / pierres.js : le lexique des pierres après Gemmes en pierres 3D, du brut au poli (scènes ?lp=s la scène, ?lp=r la rivière ; moteur lexique/pierre3d.js), inactif sans le paramètre -->
@@ -109,6 +109,7 @@ window.TAOA_BASE = document.querySelector('base').getAttribute('href').replace(/
 <link rel="stylesheet" href="pied.css?v=3870">
 <!-- titres-mobile.css / titres-mobile.js : sur téléphone aussi, les lettres des grands titres passent du beige à l'encre avec l'œuvre en scène (24 décembre 2026) -->
 <link rel="stylesheet" href="titres-mobile.css?v=3530">
+<link rel="stylesheet" href="opinion-mobile.css?v=2">
 <!-- rubrique-page.css / rubrique-page.js : les pages de rubrique, « l'œuvre en majesté », en ligne depuis le 23 décembre 2026 -->
 <link rel="stylesheet" href="rubrique-page.css?v=2960">
 <!-- la carte des entretiens filmés, entre Maisons et Homo adornatus -->
@@ -122,11 +123,11 @@ window.TAOA_BASE = document.querySelector('base').getAttribute('href').replace(/
 <body>
 <nav class="glass-nav tb" aria-label="The Art of Adornment">
   <div class="hd-1">
-    <button type="button" class="hd-i hd-b" aria-label="Menu" aria-expanded="false"><svg width="19" height="14" viewBox="0 0 19 14" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 1h19M0 7h19M0 13h19"/></svg></button>
+    <button type="button" class="hd-i hd-b" aria-label="Menu" aria-expanded="false"><svg width="22" height="16" viewBox="0 0 22 16" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><path pathLength="1" d="M0 1h22"/><path pathLength="1" d="M0 8h22"/><path pathLength="1" d="M0 15h22"/></svg></button>
     <button type="button" class="hd-i hd-s" data-find="1" aria-label="Search"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M21 21l-6-6"/></svg></button>
     <a class="hd-t" href="./" data-front="1"><span class="hd-n">The Art of Adornment</span><span class="hd-g"></span></a>
     <span class="tb-l" role="group" aria-label="Language"><button type="button" data-l="en">en</button><button type="button" data-l="fr">fr</button><button type="button" data-l="it">it</button><button type="button" data-l="zh">中文</button></span>
-    <button type="button" class="hd-i hd-s2" data-find="1" aria-label="Search"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M21 21l-6-6"/></svg></button>
+    <button type="button" class="hd-i hd-s2" data-find="1" aria-label="Search"><svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" aria-hidden="true"><circle pathLength="1" cx="7.6" cy="7.6" r="6.1"/><path pathLength="1" d="M12.1 12.1l4.6 4.6"/></svg></button>
   </div>
   <div class="hd-2" role="navigation"></div>
   <div class="hd-m"><span class="tb-l" role="group" aria-label="Language"><button type="button" data-l="en">en</button><button type="button" data-l="fr">fr</button><button type="button" data-l="it">it</button><button type="button" data-l="zh">中文</button></span></div>
@@ -206,23 +207,24 @@ window.TAOA_BASE = document.querySelector('base').getAttribute('href').replace(/
 <script src="ordre.js?v=3300"></script>
 <script src="atlas-une.js?v=3720"></script>
 <!-- frise.js : la frise validée, le voyage dans la profondeur du temps, posée après la première rubrique de la une. -->
-<script src="frise.js?v=3327"></script>
+<script src="frise.js?v=3329"></script>
 <script src="frise-titre.js?v=1"></script>
 <!-- titres.js : LE TITRE VALIDÉ par Laura-Rachel le 17 décembre 2026. Grand écran : ADORNMENT sur toute la largeur, « THE ART of » au-dessus, A penchés. Petit écran et en-tête replié : une seule ligne. À conserver. -->
-<script src="titres.js?v=2570"></script>
+<script src="titres.js?v=3830"></script>
 <!-- une.js : la une, quatre œuvres en fondu ; une figure passe toujours devant les lettres d’ADORNMENT. À conserver. -->
 <script src="une.js?v=3650"></script>
 <!-- une-blocs.js : LA UNE VALIDÉE par Laura-Rachel le 18 décembre 2026 : Opinion, rubriques, phrase autour du collier, vitrine, pied de page. Styles : une.css, images : une/. À conserver. -->
 <script src="une-blocs.js?v=3200"></script>
 <!-- une-plus.js : la Sélection, la Vitrine et le bandeau des pierres (lexique/). Styles : une-plus.css. -->
 <script src="lexique/gemme.js?v=1900"></script>
-<script src="une-plus.js?v=3660"></script>
+<script src="une-plus.js?v=3830"></script>
 <!-- rubriques-mobile.js : les grandes rubriques sur téléphone, une œuvre à la fois et trois titres (choix du 23 décembre) -->
 <script src="rubriques-mobile.js?v=3620"></script>
 <script src="bande.js?v=3540"></script>
 <script src="bizmoune.js?v=3300"></script>
 <script src="entretiens.js?v=3500"></script>
 <script src="titres-mobile.js?v=3530"></script>
+<script src="opinion-mobile.js?v=2"></script>
 <script src="parties.js?v=3110"></script>
 <script src="motjour.js?v=2520"></script>
 <script src="motdef.js?v=2270"></script>
