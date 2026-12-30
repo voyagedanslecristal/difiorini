@@ -4,6 +4,7 @@
    --em-q va de 0 (en-tête déployé) à 1 (barre repliée), au rythme du doigt ; --em-y est le milieu des deux icônes. */
 @media (max-width:900px){
 html.em{--em-h:46px}
+html.em nav.tb.sc{--em-q:1;--em-y:23px}   /* place des icônes dans la barre repliée, même avant la première mesure */
 /* les mots changent d'encre vite, au milieu du fondu : ils restent lisibles d'un bout à l'autre */
 /* le papier est un calque à part : il apparaît et s'efface en fondu, dans les deux sens */
 html.em.nv-une body nav.glass-nav.tb.tb.tb.tb.tb.tb.tb.tb{background:none!important}
