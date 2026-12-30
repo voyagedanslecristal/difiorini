@@ -103,6 +103,19 @@
   /* la phrase de la Sélection en deux moitiés, de part et d'autre du mot */
   var DEUX = { fr: ['cinq essais', 'à lire d’abord'], en: ['five essays', 'to read first'], it: ['cinque saggi', 'da leggere per primi'], zh: ['先读', '这五篇'] };
 
+  /* Le titre sous chaque objet de la Sélection, sans numéro (« Pas de I, II, III », 30 décembre 2026) : ?ts=1 deux voix, 2 le titre et sa phrase, 3 les petites capitales, 4 le grand titre */
+  var LG = (location.search.match(/[?&]ts=([1-4])/) || [])[1] || '1';
+  function moities(t) {
+    var i = t.search(/[,，:：]/); if (i > 0 && i < t.length - 2) return [t.slice(0, i + 1), t.slice(i + 1).trim()];
+    var m = t.length / 2, b = -1; for (var j = 0; j < t.length; j++) if (t[j] === ' ' && !/[?!:;]/.test(t[j + 1]) && (b < 0 || Math.abs(j - m) < Math.abs(b - m))) b = j;
+    var p = b < 0 ? null : t.slice(0, b).match(/ (après|after|dopo|de|du|des|of|di)$/i); if (p) b = p.index; /* « La rareté / après la rareté » */
+    return b < 0 ? [t] : [t.slice(0, b), t.slice(b + 1)];
+  }
+  function legende(x) {
+    var m = moities(x.t), t = '<span class="sx-n"><span>' + esc(m[0]) + '</span>' + (m[1] ? ' <span class="sx-n2">' + esc(m[1]) + '</span>' : '') + '</span>', r = '<span class="sx-r">' + esc(x.r) + '</span>';
+    return LG === '2' ? t + '<span class="sx-d">' + esc(x.d) + '</span>' : LG === '3' ? r + t : LG === '4' ? t + r : t;
+  }
+
   /* Effets : c l'orbite, d le croisement, e la loupe */
   function scene(s, E, nom, u, R) {
     s.classList.add('up', 'up-8'); var hd = '<div class="up-hd"><span class="up-nm">' + esc(nom) + '</span><span class="up-ss">' + esc(u.selp) + '</span></div>', n, N = E.length;
@@ -123,7 +136,8 @@
       addEventListener('resize', pose); pose(); window.__so = va;
     } else if (SV === 'd') {
       n = el('div', 'up-sel sx', hd + '<div class="sx-s"><div class="sx-T">' + E.map(function (x) { return '<span>' + esc(x.t) + '</span>'; }).join('') + '</div><div class="sx-J">' +
-        E.map(function (x, i) { return '<a class="sx-a" href="' + esc(x.h) + '" data-up="' + x.e + '">' + im(x) + cap(x, i) + '<span class="sx-n">' + esc(x.t) + '</span></a>'; }).join('') + '</div></div>');
+        E.map(function (x) { return '<a class="sx-a" href="' + esc(x.h) + '" data-up="' + x.e + '">' + im(x) + legende(x) + '</a>'; }).join('') + '</div></div>');
+      s.classList.add('sx-l' + LG);
       s.appendChild(n);
       var sT = q1('.sx-T', n), sJ = q1('.sx-J', n), sS = q1('.sx-s', n);
       /* sur ordinateur, la scène est fine et basse, et défile librement avec la page (« gigantesque, on perd énormément de place » ; « on ne doit pas être bloqué par la section », 22 décembre) */
