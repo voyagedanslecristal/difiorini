@@ -1,0 +1,25 @@
+/* The Art of Adornment · les encarts des rubriques au survol du menu : le texte en colonne à gauche, le tableau libre (choisi par Laura-Rachel le 31 décembre 2026 ; script : menu-encart.js) */
+@media (min-width:901px){
+/* plus de chiffres, plus de « Trois essais », plus de filet en travers de la figure, des tableaux plus clairs, et le titre survolé qui s'encre */
+html.me.up-mnj nav.tb .lc-fe .tj-k,html.me.up-mnj nav.tb .lc-fe .fi::after,html.me.up-mnj nav.tb .lc-fe .fi button[data-v] b::before{display:none}
+html.me nav.tb .tj-bg img[data-r=diamonds]{filter:brightness(1.24)}
+html.me.up-mnj body nav.tb.tb.tb.tb .lc-fe .fi button[data-v]{padding-top:0;opacity:1!important}
+html.me.up-mnj nav.tb .lc-fe .fi button[data-v] b{font:400 calc(var(--w)*.0192)/1.2 'Libre Caslon Text','EB Garamond','Noto Serif SC',serif}
+html.me nav.tb .me-t{color:transparent;background:linear-gradient(90deg,#fff 0 50%,rgba(255,250,240,.74) 54% 100%) 100% 0/210% 100% no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-position .7s cubic-bezier(.3,.6,.2,1)}
+html.me nav.tb button:hover .me-t,html.me nav.tb button:focus-visible .me-t{background-position:0 0}
+html.me nav.tb .me-d{display:block;margin-top:calc(var(--w)*.005);max-width:21em;font:italic 400 calc(var(--w)*.0148)/1.34 'EB Garamond','Noto Serif SC',serif;letter-spacing:0;text-transform:none;color:rgba(255,250,240,.8);text-wrap:balance}
+html.me nav.tb .tj-bg::after{z-index:3}
+
+/* la colonne : tout le texte à gauche, le tableau libre */
+html.me.up-mnj nav.tb .lc-fe .fi{--w:min(var(--hw,min(1166px,calc(100vw - 96px))),calc((var(--tjh,800px) - var(--tjn,293px))*2.5));display:block;width:calc(var(--w)*.42)}
+html.me.up-mnj nav.tb .lc-fe .tj-h{display:block;margin:0;white-space:nowrap;font-size:calc(var(--w)*.072)}
+html.me.up-mnj body nav.tb.tb.tb.tb .lc-fe .fp{display:block;max-width:none;margin:calc(var(--w)*.01) 0 calc(var(--w)*.034)}
+html.me.up-mnj body nav.tb.tb.tb.tb .lc-fe .fi button[data-v]{margin-top:calc(var(--w)*.015);width:100%}
+html.me.up-mnj nav.tb .lc-fe .fi button[data-v] b{font-size:calc(var(--w)*.0205);max-width:none}
+html.me nav.tb .me-d{max-width:none;margin-top:calc(var(--w)*.002)}
+html.me.up-mnj nav.tb .tj-bg::after{background:linear-gradient(90deg,rgba(16,12,9,.62) 0,rgba(16,12,9,.4) 34%,rgba(16,12,9,0) 56%),linear-gradient(180deg,rgba(16,12,9,0) 86%,rgba(16,12,9,.72) 100%)!important}
+html.me nav.tb .lc-fe .fp.fp{text-wrap:balance}
+html.me nav.tb .tj-bg img[data-r=markets]{--bw:54%!important;--fl:12%!important}html.me nav.tb .tj-bg img[data-r=maisons]{filter:brightness(1.24)}
+html.me.up-mnj nav.tb .lc-fe .tj-c{left:0;right:auto;width:calc(100vw - var(--hx,48px) - 17px);text-align:right}
+}
+@media (prefers-reduced-motion:reduce){html.me nav.tb .me-t{transition:none!important}}

@@ -11,13 +11,13 @@
   var btn = nav.querySelector('.hd-s'), bar = nav.querySelector('.hd-2'); if (!btn || !bar) return;
   var RUB = ['heritage', 'diamonds', 'markets', 'maisons', 'clients'];
   var T = {
-    fr: { so: 'Sommaire', sr: 'Sommaire raisonné', fe: 'Fermer', ch: 'Rechercher un essai', une: 'À la une', rub: 'Les cinq <br>rubriques', enc: 'En regard', part: 'Hors-texte', ap: 'À propos', co: 'Contact',
+    fr: { so: 'Sommaire', fe: 'Fermer', ch: 'Rechercher un essai', une: 'À la une', rub: 'Les cinq <br>rubriques', enc: 'En regard', part: 'Hors-texte', ap: 'À propos', co: 'Contact',
       cv: ['En couverture', 'Cinq essais, un par rubrique'], op: 'Trois partis pris, hors rubriques', se: 'Cinq essais à lire d’abord' },
-    en: { so: 'Contents', sr: 'Analytical contents', fe: 'Close', ch: 'Search the essays', une: 'Front page', rub: 'The five <br>sections', enc: 'Alongside', part: 'Plates', ap: 'About', co: 'Contact',
+    en: { so: 'Contents', fe: 'Close', ch: 'Search the essays', une: 'Front page', rub: 'The five <br>sections', enc: 'Alongside', part: 'Plates', ap: 'About', co: 'Contact',
       cv: ['On the cover', 'Five essays, one from each section'], op: 'Three points of view, outside the sections', se: 'Five essays to read first' },
-    it: { so: 'Sommario', sr: 'Sommario ragionato', fe: 'Chiudi', ch: 'Cerca un saggio', une: 'Prima pagina', rub: 'Le cinque <br>sezioni', enc: 'A fronte', part: 'Fuori testo', ap: 'Chi siamo', co: 'Contatti',
+    it: { so: 'Sommario', fe: 'Chiudi', ch: 'Cerca un saggio', une: 'Prima pagina', rub: 'Le cinque <br>sezioni', enc: 'A fronte', part: 'Fuori testo', ap: 'Chi siamo', co: 'Contatti',
       cv: ['In copertina', 'Cinque saggi, uno per sezione'], op: 'Tre prese di posizione, fuori sezione', se: 'Cinque saggi da leggere per primi' },
-    zh: { so: '目录', sr: '分类目录', fe: '关闭', ch: '搜索文章', une: '头版', rub: '五个栏目', enc: '对页', part: '插页', ap: '关于', co: '联系',
+    zh: { so: '目录', fe: '关闭', ch: '搜索文章', une: '头版', rub: '五个栏目', enc: '对页', part: '插页', ap: '关于', co: '联系',
       cv: ['封面', '五篇文章，每栏一篇'], op: '三篇立场鲜明的文章，不属任何栏目', se: '先读这五篇' }
   };
   /* les encarts : le bloc de la une, son nom, sa phrase */
@@ -33,7 +33,8 @@
     ['.vit', '', { fr: ['Cabinet de curiosités', 'Ouvrez un tiroir, au hasard'], en: ['Cabinet of Curiosities', 'Open a drawer, at random'], it: ['Gabinetto delle curiosità', 'Aprite un cassetto, a caso'], zh: ['珍奇柜', '随手拉开一只抽屉'] }],
     ['', R + '/lexique/#encyclopedie', { fr: ['Encyclopédie', 'Les 53 mots de la parure'], en: ['Encyclopaedia', 'The 53 words of adornment'], it: ['Enciclopedia', 'Le 53 parole dell’ornamento'], zh: ['百科', '饰物的五十三个词'] }]
   ];
-  var TROIS = '<svg class="sm-3" width="17" height="11" viewBox="0 0 17 11" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 .6h17M0 5.5h17M0 10.4h17"/></svg>';
+  /* le signe : une table des matières, des lignes inégales et leurs numéros de page (choisi le 31 décembre 2026, à la place des trois traits) */
+  var SIGNE = '<svg class="sm-3" width="18" height="13" viewBox="0 0 18 13" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M0 1.5h12M0 6.5h8.5M0 11.5h12"/><path d="M16 1.5h1.6M16 6.5h1.6M16 11.5h1.6" stroke-width="1.6"/></svg>';
   var LOUPE = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M21 21l-6-6"/></svg>';
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function L() { var l = B.lang(); return T[l] ? l : 'en'; }
@@ -41,8 +42,8 @@
 
   /* ───── le mot dans la barre ───── */
   H.classList.add('sm');
-  btn.innerHTML = TROIS + '<span class="sm-w"></span><i class="sm-wr"></i>'; btn.removeAttribute('data-find'); btn.setAttribute('aria-haspopup', 'dialog'); btn.setAttribute('aria-expanded', 'false');
-  function mot() { var t = T[L()].so, w = q('.sm-w', btn), r = q('.sm-wr', btn); if (w.textContent !== t) { w.textContent = t; r.textContent = T[L()].sr; r.lang = L() === 'zh' ? 'zh-Hans' : L(); btn.setAttribute('aria-label', T[L()].sr); } }
+  btn.innerHTML = SIGNE + '<span class="sm-w"></span>'; btn.removeAttribute('data-find'); btn.setAttribute('aria-haspopup', 'dialog'); btn.setAttribute('aria-expanded', 'false');
+  function mot() { var t = T[L()].so, w = q('.sm-w', btn); if (w.textContent !== t) { w.textContent = t; btn.setAttribute('aria-label', t); } }
   /* le mot prend de la place : les rubriques s'écartent juste de ce qu'il faut, et se resserrent un peu si elles touchent le groupe de droite */
   var att = 0;
   function place() {
@@ -58,7 +59,7 @@
       return [d, trop / (2 * as.length - 1)];
     }
     var r = mesure(); if (!r) return;
-    /* s'il n'y a vraiment pas la place (fenêtre étroite, langue aux noms longs), les trois traits restent seuls */
+    /* s'il n'y a vraiment pas la place (fenêtre étroite, langue aux noms longs), le signe reste seul */
     if (r[1] > 9) { nav.classList.add('sm-seul'); r = mesure() || r; }
     if (r[0]) nav.style.setProperty('--sm-d', r[0].toFixed(1) + 'px'); if (r[1] > 0) nav.style.setProperty('--sm-m', (-Math.min(9, r[1])).toFixed(2) + 'px');
   }
@@ -85,7 +86,7 @@
     lire(); var l = L(), t = T[l], p = PH[l] || {};
     var opn = q('.pv-ct > .nv .mot', host), sen = q('.pv-ct > .nv .n-sel .n-sn > p', host);
     var une = [[t.cv[0], t.cv[1], 'data-g="haut"'], [opn ? opn.getAttribute('aria-label') : (l === 'it' ? 'Opinione' : l === 'zh' ? '观点' : 'Opinion'), t.op, 'data-g="op"'], [sen ? sen.textContent.trim() : (l === 'en' ? 'Selection' : l === 'it' ? 'Selezione' : l === 'zh' ? '精选' : 'Sélection'), t.se, 'data-g="se"']];
-    var h = '<div class="sm-hd"><span class="sm-t">' + TROIS + '<i>' + esc(t.sr) + '</i></span><button type="button" class="sm-ch">' + LOUPE + '<span>' + esc(t.ch) + '</span></button><button type="button" class="sm-x">' + esc(t.fe) + ' <i aria-hidden="true">✕</i></button></div>';
+    var h = '<div class="sm-hd"><span class="sm-t">' + SIGNE + '<i>' + esc(t.so) + '</i></span><button type="button" class="sm-ch">' + LOUPE + '<span>' + esc(t.ch) + '</span></button><button type="button" class="sm-x">' + esc(t.fe) + ' <i aria-hidden="true">✕</i></button></div>';
     /* une seule grille : l'étiquette à gauche, puis cinq colonnes ; les entrées de « À la une » et de « À part » tombent sur les colonnes 1, 3 et 5 */
     function trois(c, x, i) { return '<a class="sm-i ' + c + ' sm-c' + (i * 2 + 1) + '" ' + x[2] + '><span class="sm-n">' + esc(x[0]) + '</span><span class="sm-p">' + esc(x[1]) + '</span></a>'; }
     h += '<div class="sm-gr">';
