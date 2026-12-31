@@ -8,17 +8,10 @@
   var q = location.search, H = document.documentElement, V = {};
   /* validé par Laura-Rachel le 22 décembre (« je valide ») : sa frise des époques en grand, seule chronologie, l'époque survolée s'ouvre (ep=b) ;
      le ciel emplit toute la section (ci=1) ; trois légendes sous le globe (al=4). Sur écran large seulement : le téléphone garde l'atlas d'avant. */
-  var DEF = { ep: 'b', /* al : le 22 décembre au soir, Laura-Rachel revient à l'almanach compact (?al=4 remet les trois légendes) */ tl: '2', fz: '5', bg: '1', vp: '2', fy: '1', lb: '1', gt: '2' };   /* lb : l'étiquette de la frise · 1 sous l'étoile, reliée par un fil · 2 une ligne fixe sous les années */   /* fy 1 : « l'étoile », finition de la frise choisie par Laura-Rachel le 23 décembre */   /* bg 1 : « une seule ligne », choisie par Laura-Rachel le 23 décembre (?bg=0 : l'almanach d'avant) */   /* 22 décembre, 12 h 05 (Laura-Rachel) : « les étoiles autour du globe ne doivent pas dépasser partout ailleurs, finalement, car ça gêne la lecture » : le ciel reste autour du globe (?ci=1 le fait déborder) · fz 5 : « la poussière d'étoiles », choisie par Laura-Rachel le 22 décembre */
-  ['ep', 'rg', 'al', 'ci', 'tl', 'fz', 'bg', 'vp', 'fy', 'lb', 'gt'].forEach(function (k) { var m = q.match(new RegExp('[?&]' + k + '=([0-9a-z]+)')), v = m ? m[1] : DEF[k]; if (v && v !== '0') { V[k] = v; H.classList.add('v21-' + k + v); } });
+  var DEF = { ep: 'b', /* al : le 22 décembre au soir, Laura-Rachel revient à l'almanach compact (?al=4 remet les trois légendes) */ tl: '2', fz: '5', bg: '1', vp: '2', fy: '1', lb: '1' };   /* lb : l'étiquette de la frise · 1 sous l'étoile, reliée par un fil · 2 une ligne fixe sous les années */   /* fy 1 : « l'étoile », finition de la frise choisie par Laura-Rachel le 23 décembre */   /* bg 1 : « une seule ligne », choisie par Laura-Rachel le 23 décembre (?bg=0 : l'almanach d'avant) */   /* 22 décembre, 12 h 05 (Laura-Rachel) : « les étoiles autour du globe ne doivent pas dépasser partout ailleurs, finalement, car ça gêne la lecture » : le ciel reste autour du globe (?ci=1 le fait déborder) · fz 5 : « la poussière d'étoiles », choisie par Laura-Rachel le 22 décembre */
+  ['ep', 'rg', 'al', 'ci', 'tl', 'fz', 'bg', 'vp', 'fy', 'lb'].forEach(function (k) { var m = q.match(new RegExp('[?&]' + k + '=([0-9a-z]+)')), v = m ? m[1] : DEF[k]; if (v && v !== '0') { V[k] = v; H.classList.add('v21-' + k + v); } });
   if (V.ep === '6' || V.ep === '7') H.classList.add('v21-ep4');                /* quatrième tour : mêmes bases que le 4, bijoux beaucoup plus grands */
   function root() { var h = document.querySelector('#host .tg-h'); return h && h.shadowRoot; }
-  /* 31 décembre (Laura-Rachel) : « propose un design avec la terre en plus grand ». choisi à 9 h 49 : la terre au centre, seule sur toute la largeur ; le texte et la carte gravée dessous, côte à côte (?gt=0 : la terre d'avant, à droite du texte) */
-  if (V.gt) { var igt = setInterval(function () {
-    var r = root(); if (!r || !r.getElementById('stage')) return; clearInterval(igt); var st = document.createElement('style'); st.id = 'v21-gt';
-    st.textContent = '@media (min-width:861px){' + '.atl{grid-template-columns:minmax(0,1fr)!important}#atlas #stage#stage{order:-1;width:900px;height:900px!important;margin:0}#atlas #stage#stage .hlw{right:-72px!important}#atlas #stage#stage .tools{right:-72px!important}#atlas #card{margin-top:72px!important;padding-top:0!important}#card #nc{display:grid;grid-template-columns:minmax(0,1fr) 460px;column-gap:64px;grid-template-rows:auto auto 1fr auto}#card #nc>*{grid-column:1}#card #nc .nn{grid-row:1}#card #nc #mp-ad{grid-row:2}#card #nc .nt{grid-row:3}#card #nc #mp-ai{grid-area:1/2/4/3!important;margin:0!important;align-self:center;width:460px!important;height:218px!important}#card #nc .v21v{grid-area:4/2!important}}' +
-      '@media (min-width:760px) and (max-width:860px){#atlas #stage#stage{height:760px!important}}@media (min-width:600px) and (max-width:759px){#atlas #stage#stage{height:830px!important}}@media (max-width:599px){#atlas #stage#stage{height:max(660px,calc(660px + (100vw - 400px)*.64))!important}}';
-    r.appendChild(st);
-  }, 100); }
   /* 22 décembre : en-tête léger (?tl=) ; le nom du lieu, dans la fiche, descend de 73 à 54 px */
   if (V.tl) { var itl = setInterval(function () { var r = root(); if (!r) return; clearInterval(itl); var st = document.createElement('style'); st.textContent = '#nc .nk{display:none!important}#nc .nn{font-size:54px!important;margin-top:12px!important}' +   /* 24 décembre (Laura-Rachel) : « supprime ATLAS 148 LIEUX » */
       /* 22 décembre, 19 h 41 (Laura-Rachel) : « la typographie du texte à gauche est un peu grande » : un cran de moins sur ordinateur (lieu 46, date 20, texte 18,5) ;
@@ -249,7 +242,7 @@
     var SOL = '<svg class="so" viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="#C09A3E" stroke-width=".7"/><circle cx="10" cy="10" r="5" fill="#D2A94B"/></svg>';
     /* 24 décembre (« corrige le bug ici ») : en fenêtre étroite, le globe et le Soleil descendaient entre les deux filets. Le rayon tient compte de la bande d'infos (lu par le moteur, le ciel et la vue de près),
        et rien de ce qui est dessiné ne passe sous le premier filet, même globe agrandi */
-    if (B === '1') window.V21R = function (W, H) { return Math.max(90, Math.min(W * (V.gt && TEL() ? .44 : .41), H * .385, H * .52 - (TEL() ? 172 : 124))); };
+    if (B === '1') window.V21R = function (W, H) { return Math.max(90, Math.min(W * .41, H * .385, H * .52 - (TEL() ? 172 : 124))); };
     function borne(r) {
       var st = r.getElementById('stage'), hw = st && st.querySelector('.hlw'); if (!hw || !hw.offsetHeight) return; var F = hw.offsetTop;
       [].forEach.call(st.children, function (e) {
@@ -332,20 +325,14 @@
         hl.innerHTML = '<span class="v21p">' + (ok ? '<span>' + P1[0] + '</span>' : '') + '<span>' + P1[1] + '</span></span>';
       } else hl.innerHTML = '';
     };
-    /* 31 décembre : l'index se demande désormais sous le globe et s'ouvre par-dessus lui ; la page remonte jusqu'à son début s'il est hors de l'écran */
-    document.addEventListener('click', function (e) {
-      if (!e.target.closest || !e.target.closest('.mp-ixb')) return;
-      setTimeout(function () {
-        var ix = document.querySelector('#host .tg > .mp-ix.open'); if (!ix) return;
-        try { var y = window.frameElement.getBoundingClientRect(), h = ix.getBoundingClientRect().top * (y.width / window.innerWidth) + y.top; if (h < 70) window.parent.postMessage({ taoaAtlas: 'w', dy: h - 90, dx: 0, doux: true }, location.origin); } catch (x) {}
-      }, 60);
-    }, true);
     setInterval(function () {
       var r = root(); if (!r) return; var at = r.getElementById('atlas'), z = r.getElementById('mp-czb'), lg = (H.lang || 'fr').slice(0, 2);
       if (!r.getElementById('v21-bg')) { var s = document.createElement('style'); s.id = 'v21-bg'; s.textContent = CSS.replace(/(^|[},{])(#stage|#mp-czb)/g, '$1#atlas $2'); r.appendChild(s); }
       var tg = document.querySelector('#host .tg'), era = tg && tg.querySelector('.mp-era');
       var voy = tg && tg.querySelector('.mp-voy'), fl = tg && tg.querySelector('.gl-n');
-      if (voy && era && fl) {                                                 /* 31 décembre : la grille de v21.css tient les commandes sur leur ligne, sous le globe */
+      if (voy && era && fl) {                                                 /* le bouton se cale sur la ligne des flèches (ordinateur) ou juste au-dessus de la frise (téléphone) */
+        var mid = function (e) { var q = e.getBoundingClientRect(); return q.top + q.height / 2; }, cible = TEL() ? era.getBoundingClientRect().top - 34 : mid(fl), ec = cible - mid(voy);
+        if (Math.abs(ec) > .6) tg.style.setProperty('--v21-voy', ((parseFloat(tg.style.getPropertyValue('--v21-voy')) || 88) + ec).toFixed(1) + 'px');
         var tw = tg.clientWidth + 'px'; if (tg.style.getPropertyValue('--v21-w') !== tw) tg.style.setProperty('--v21-w', tw);
       }
       if (B === '1') borne(r);

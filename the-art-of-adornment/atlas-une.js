@@ -18,12 +18,12 @@
     fr = document.createElement('iframe'); fr.title = 'Atlas'; fr.setAttribute('loading', 'lazy'); fr.setAttribute('allowtransparency', 'true'); box.appendChild(fr); reserve();
     if (window.TAOA_PRES && matchMedia('(max-width:760px)').matches) TAOA_PRES(box, 2600, load); else if (window.IntersectionObserver) { io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) load(); }, { rootMargin: '1200px 0px' }); io.observe(box); } else load();
   }
-  function load() { if (on) return; on = true; if (io) { io.disconnect(); io = null; } var xp = (location.search.match(/[?&](ep|rg|al|tt|ci|tl|fz|bg|vp|fy|lb|gt)=[0-9a-z]+/g) || []).map(function (x) { return x.slice(1); }).join('&'); if (TV !== 'L' && !/[?&]tl=/.test(location.search)) xp += (xp ? '&' : '') + 'tl=0'; fr.src = DIR + 'atlas/?une=1&v=3950' + (/[12]/.test(window.TAOA_EV) ? '&encre=bleu' : '') + (xp ? '&' + xp : ''); fr.addEventListener('load', langue); }
+  function load() { if (on) return; on = true; if (io) { io.disconnect(); io = null; } var xp = (location.search.match(/[?&](ep|rg|al|tt|ci|tl|fz|bg|vp|fy|lb)=[0-9a-z]+/g) || []).map(function (x) { return x.slice(1); }).join('&'); if (TV !== 'L' && !/[?&]tl=/.test(location.search)) xp += (xp ? '&' : '') + 'tl=0'; fr.src = DIR + 'atlas/?une=1&v=3960' + (/[12]/.test(window.TAOA_EV) ? '&encre=bleu' : '') + (xp ? '&' + xp : ''); fr.addEventListener('load', langue); }
   /* 30 décembre 2026 (« les parties qui sautent ») : en se préparant, l'atlas annonçait cinq hauteurs de suite (917, 925, 979, 1 518, 1 566 px au téléphone) et la suite de la page sautait à chacune.
      Sa hauteur finale lui est réservée d'avance (celle de la dernière visite, sinon celle mesurée pour cette largeur). Une fois calme, il prend sa hauteur exacte, hors de l'écran si l'on peut ; ensuite, il la change comme avant */
   var haut = 0, dit = 0, calmeT = 0, pose = false, bouge = 0, ne = 0; addEventListener('scroll', function () { bouge = Date.now(); }, { passive: true });
-  function cle() { return 'taoa-atlas-h2-' + innerWidth + '-' + L(); }
-  function reserve() { var v = 0; try { v = +localStorage.getItem(cle()) || 0; } catch (e) {} if (!(v > 600 && v < 3000)) { var w = innerWidth; v = w < 600 ? 1677 : w <= 760 ? 1837 : w < 1080 ? 1960 : 1837; } met(v); }
+  function cle() { return 'taoa-atlas-h-' + innerWidth + '-' + L(); }
+  function reserve() { var v = 0; try { v = +localStorage.getItem(cle()) || 0; } catch (e) {} if (!(v > 600 && v < 3000)) { var w = innerWidth; v = w <= 760 ? 1572 : w < 1200 ? 994 : 1101; } met(v); }
   function met(v) { if (haut === v) return; haut = v; fr.style.height = v + 'px'; }
   function hauteur(v) {
     if (!ne) ne = Date.now(); dit = v; if (pose) { met(v); return retient(); }
