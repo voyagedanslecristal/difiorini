@@ -34,8 +34,7 @@
     { b: '.pv-ct>.up-pi', t: '.lp-h', m: '.lp-ss,.up-to,.up-rg', f: [.7, 1], k: [-22, 4] },
     { b: '.pv-ct>.tg-at', t: '.at-lt', m: '.at-ls,iframe', f: [.7, 1], k: [-22, 8] },
     { b: '.pv-ct>.iv', t: '.iv-m', m: '.iv-p', f: [1.1, 1.8] },
-    { b: '.pv-ct>.nv.bz-nv', t: '.bz-l1', m: '.bz-lum,.bz-mur,.bz-l2,.bz-bas,.bz-pp,.bz-ca', f: [1.1, 1.8], a: 1 },
-    { b: '.pv-ct .vit', t: '.st .mj', m: '.cb-wr', f: [1.1, 1.8], s: 1 }
+    { b: '.pv-ct>.nv.bz-nv', t: '.bz-l1', m: '.bz-lum,.bz-mur,.bz-l2,.bz-bas,.bz-pp,.bz-ca', f: [1.1, 1.8], a: 1 }
   ];
   function q(s, r) { return (r || host).querySelector(s); }
   function cl(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
