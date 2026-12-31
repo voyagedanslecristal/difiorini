@@ -8,6 +8,11 @@
   html.sm.ovh body nav.tb.tb.tb.ov .hd-s .sm-w{color:#fff!important}
   html.sm body nav.tb.tb.tb .hd-s:lang(zh) .sm-w{font-size:12.5px;letter-spacing:3px}
   html.sm body nav.tb.tb.tb.sm-seul .hd-s .sm-w{display:none}
+  /* hors de la couverture (barre repliée, rubriques, essais) : « Sommaire raisonné », en italique (choisi le 31 décembre 2026) */
+  html.sm body nav.tb.tb.tb .hd-s .sm-wr{display:none}
+  html.sm body nav.tb.tb.tb:not(.ov) .hd-s .sm-w{display:none}
+  html.sm body nav.tb.tb.tb:not(.ov) .hd-s .sm-wr{display:block;font:italic 400 18px/1 'EB Garamond','Noto Serif SC','Songti SC',serif;letter-spacing:.1px;text-transform:none;color:#26221E!important}
+  html.sm body nav.tb.tb.tb:not(.ov) .hd-s .sm-wr:lang(zh){font-style:normal;font-size:16px;letter-spacing:.08em}
   html.sm body nav.tb.tb.tb .hd-2{transform:translateX(var(--sm-d,0px))}
   /* la rangée décalée est plus large que ses liens : sans cela, sa partie vide dépasse la fenêtre et la page déborde de quelques pixels sur le côté (1100 à 1200 px, en couverture) */
   html.sm body nav.tb.tb.tb{overflow-x:clip}
@@ -28,8 +33,10 @@ html.sm-ouv .sm-f{transform:none}
 .sm-f a:focus-visible,.sm-f button:focus-visible{outline:1px solid #26221E;outline-offset:4px}
 
 /* la tête : le mot, la recherche, fermer */
-.sm-hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:48px;border-bottom:1px solid #26221E}
+.sm-hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:58px;border-bottom:1px solid #26221E}
 .sm-t{display:flex;align-items:center;gap:10px;font:500 10.5px/1 Outfit,'Noto Sans SC',sans-serif;letter-spacing:2.4px;text-transform:uppercase}
+.sm-t i{font:italic 400 18px/1 'EB Garamond','Noto Serif SC','Songti SC',serif;letter-spacing:.1px;text-transform:none}
+:lang(zh).sm-f .sm-t i{font-style:normal;font-size:16px;letter-spacing:.08em}
 .sm-f .sm-ch{display:flex;align-items:center;gap:10px;min-width:330px;margin-top:6px;padding:0 2px 6px;border-bottom:.5px solid rgba(38,34,30,.4);font:italic 400 17px/1 'EB Garamond','Noto Serif SC',serif;color:#62584E;text-align:left}
 .sm-f .sm-ch:hover{color:#26221E;border-bottom-color:#26221E}
 .sm-f .sm-x{justify-self:end;font:400 10.5px/1 Outfit,'Noto Sans SC',sans-serif;letter-spacing:2.4px;text-transform:uppercase;color:#62584E}
@@ -47,16 +54,14 @@ html.sm-ouv .sm-f{transform:none}
 .sm-n{display:block;font:400 25px/1.14 'Libre Caslon Display','Libre Caslon Text','Noto Serif SC',serif;letter-spacing:-.1px}
 .sm-p,.sm-ph,.sm-xp{display:block;font:italic 400 15.5px/1.3 'EB Garamond','Noto Serif SC',serif;color:#62584E;text-wrap:balance}
 .sm-p{margin-top:5px}
-.sm-f a:hover>.sm-n,.sm-f a.sm-n:hover,.sm-f a:hover>.sm-xn,.sm-es a:hover{text-decoration:underline;text-decoration-thickness:.5px;text-underline-offset:4px}
+.sm-f a:hover>.sm-n,.sm-f a.sm-n:hover,.sm-f a:hover>.sm-xn{text-decoration:underline;text-decoration-thickness:.5px;text-underline-offset:4px}
 .sm-ra{margin:26px 0 24px}
 .sm-lb.sm-ra,.sm-lb.sm-rc{margin-top:26px}
-/* les cinq rubriques : le nom et sa phrase ; les trois essais ; l'encart */
+/* les cinq rubriques : le nom et sa phrase ; l'encart */
 .sm-rb{margin:26px 0 18px}
 .sm-lb.sm-rb{margin-top:26px}
 .sm-rb .sm-n{white-space:nowrap}
 .sm-ph{margin-top:6px}
-.sm-es{padding:9px 0 18px}
-.sm-es a{display:block;font:400 17px/1.24 'EB Garamond','Noto Serif SC',serif;margin-top:8px;text-wrap:balance}
 .sm-en{display:block;margin:16px 0 26px}
 .sm-lb.sm-rn{margin:10px 0 0}
 .sm-xn{display:block;font:italic 400 19px/1.22 'EB Garamond','Noto Serif SC',serif}
@@ -79,12 +84,12 @@ html.sm-ouv .sm-f{transform:none}
 @media (max-width:1240px){
   .sm-gr{grid-template-columns:96px repeat(5,minmax(0,1fr));column-gap:20px}
   .sm-lb{font-size:9.5px;letter-spacing:2px}
-  .sm-n{font-size:21px}.sm-rc .sm-n{font-size:22px}.sm-es a{font-size:16px}.sm-xn{font-size:17.5px}.sm-p,.sm-ph,.sm-xp{font-size:14.5px}
+  .sm-n{font-size:21px}.sm-rc .sm-n{font-size:22px}.sm-xn{font-size:17.5px}.sm-p,.sm-ph,.sm-xp{font-size:14.5px}
 }
 @media (max-width:1020px){
   .sm-gr{grid-template-columns:78px repeat(5,minmax(0,1fr));column-gap:16px}
-  .sm-n{font-size:18px}.sm-rc .sm-n{font-size:19px}.sm-es a{font-size:15px}.sm-xn{font-size:16px}.sm-f .sm-ch{min-width:250px}
+  .sm-n{font-size:18px}.sm-rc .sm-n{font-size:19px}.sm-xn{font-size:16px}.sm-f .sm-ch{min-width:250px}
 }
 @media (max-height:760px){
-  .sm-ra,.sm-lb.sm-ra,.sm-lb.sm-rc,.sm-lb.sm-rb{margin-top:17px}.sm-ra{margin-bottom:16px}.sm-rb{margin:17px 0 12px}.sm-es{padding:5px 0 12px}.sm-es a{margin-top:6px}.sm-en{margin:11px 0 17px}.sm-lb.sm-rn{margin-top:5px}.sm-rc{margin:16px 0 18px}.sm-hd{height:44px}
+  .sm-ra,.sm-lb.sm-ra,.sm-lb.sm-rc,.sm-lb.sm-rb{margin-top:17px}.sm-ra{margin-bottom:16px}.sm-rb{margin:17px 0 12px}.sm-en{margin:11px 0 17px}.sm-lb.sm-rn{margin-top:5px}.sm-rc{margin:16px 0 18px}.sm-hd{height:58px}
 }
