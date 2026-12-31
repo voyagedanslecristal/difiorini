@@ -25,7 +25,7 @@
   /* 31 décembre 2026, Laura-Rachel : « pour la barre en verre, propose des alternatives plus élégantes » ; elle choisit « Époque en grand au milieu ». À l'ordinateur aussi, donc : le nom de
      l'époque en grand au milieu, son pied derrière une lame de verre fine, « Le Fil des âges » en petit dessous. Classe « lam » : la lame, partout ; « tl » : la composition centrée ;
      « lo » : ce qui est propre à l'ordinateur (BA). doigt : on est au téléphone */
-  var BA = 0, MO2 = 0;
+  var BA = 0, MO2 = 0, MA = +((/[?&]ba=(\d)/.exec(location.search + (parent !== window ? parent.location.search : '')) || [])[1] || 0); if (MA) de.classList.add('m' + MA);
 
   /* le nom des époques : une seule lettre, la capitale romaine (Cinzel aux traits affinés, réduite aux signes des dix noms). CAP : la hauteur de ses capitales pour un corps de 1  */
   var AP = .085, AT = .16, CR = window.ZCREA || { o: {} };
@@ -105,6 +105,13 @@
      31 décembre, 10 h 38, Laura-Rachel : « la barre doit, comme la frise, prendre tout l'espace de gauche à droite, et être très légèrement superposée au bas de la frise ».
      Elle va d'un bord à l'autre et mord de MO2 points sur le paysage ; le nom de l'époque se tient sur le sol, son pied derrière le verre */
   css.textContent += 'html.vt.lo.dh.nx.vr1[data-dh="8"] .hbk{border-radius:0;box-shadow:0 1px 1.5px rgba(74,52,26,.3)}html.vt.lo .dhb::before{content:"";position:absolute;left:0;right:0;top:calc(var(--hk,64px) - var(--mo,14px));height:22px;pointer-events:none;background:linear-gradient(180deg,rgba(74,52,26,.2),rgba(74,52,26,.08) 34%,rgba(74,52,26,0))}html.vt.lo .dhv::after{left:-2px;right:-2px}html.vt.lo .hbk.ve{box-shadow:none!important}html.vt.lo .dhb:has(.hbk.ve)::before{display:none}html.vt.lo[data-dh="8"] .hbk.ve .dhv{background:none}html.vt.lo .hbk.ve .dhv::after{display:none}html.vt.lo .vt-k{z-index:-1;-webkit-mask-image:linear-gradient(#000 calc(100% - 30px),rgba(0,0,0,.55) calc(100% - 29px),transparent);mask-image:linear-gradient(#000 calc(100% - 30px),rgba(0,0,0,.55) calc(100% - 29px),transparent)}html.vt.lo .vt-h .vt-w{-webkit-text-stroke:.45px currentColor}html.vt.lo .vt-j small{color:#6B4C1E}html.vt.lo[data-dh="8"] .dhb{padding:0}html.vt.lo .dhG:not(.dhGv){position:absolute}';
+  if (MA) { var LO = 'html.vt.lo.m' + MA, L8 = LO + '[data-dh="8"]'; css.textContent += LO + '.dh.nx.vr1[data-dh="8"] .hbk{box-shadow:none}' + LO + ' .dhv::after{background:none!important;box-shadow:none!important}' + [,
+    /* 1, le calque */
+    L8 + ' .dhv{background:linear-gradient(180deg,rgba(247,241,229,.76),rgba(246,240,228,.93) var(--mo),#F5EFE3 calc(var(--mo) + 1px),#F3EDE0)}' + LO + ' .dhv::after{border-top:.7px solid rgba(255,253,246,.5);border-bottom:.7px solid rgba(158,122,62,.42)}' + LO + '.dh.nx.vr1[data-dh="8"] .hbk{box-shadow:0 -1px 5px -1px rgba(74,52,26,.22)}' + LO + ' .dhb::before{height:12px;opacity:.55}',
+    /* 2, la nacre */
+    L8 + ' .dhv{background:url(a/nacre.webp) 50% 50%/cover}' + LO + ' .dhv::after{border-top:1px solid #B8955A;border-bottom:1px solid #B8955A}' + LO + '.dh.nx.vr1[data-dh="8"] .hbk{box-shadow:0 -1px 6px rgba(74,52,26,.24)}' + LO + ' .dhb::before{height:12px;opacity:.6}',
+    /* 3, le montage à la française : papier, filets à la plume, bande de lavis */
+    L8 + ' .dhv{background:linear-gradient(180deg,#F6F0E4 0 4px,#A98549 4px 5px,#F6F0E4 5px 7px,#D3D8D0 7px 11px,#F6F0E4 11px 13px,rgba(58,44,28,.42) 13px 13.7px,#F6F0E4 13.7px)}' + LO + ' .dhv::after{border-bottom:.7px solid rgba(58,44,28,.45)}' + LO + '.dh.nx.vr1[data-dh="8"] .hbk{box-shadow:0 -1px 4px rgba(74,52,26,.26)}' + LO + ' .dhb::before{display:none}'][MA]; }
   window.__socle = function (A) {
     var K = A.K, BB = A.bb, GL = K.querySelector('.dhv'), H = el('div', 'vt-h'), V = el('div', 'vt-v'), Q = el('button', 'vt-q'), E = el('div', 'vt-e'), R = el('div', 'vt-r'), Y = el('div', 'vt-y'), LI = el('div', 'vt-l'), LG = el('div', 'vt-i'), LB = el('div', 'vt-b', '<p class="vt-b0"></p><p class="vt-b1"></p>'),
       IM = el('div', 'bd-im'), PI = el('i', 'bd-p'), PT = el('i', 'bd-t'), CV = el('canvas', 'bd-v'), CL = el('canvas', 'vt-c'), st0 = window.__zst(), D = window.__D || [], n = st0.k.length, NP = st0.it.length, MH = [], MV = [], NX = [], OB = [], PRE = [], PAR = [], X = [], OF = [], OC = [], HA = [], BX = [], VH = ZV && ZV.capsule(CV), VB = ZV && GL && ZV.lettres(CL), TI = BB.querySelector('.dhG').firstChild, IT = el('canvas'), IN = el('canvas'),
@@ -176,7 +183,7 @@
       s = t ? cl(Math.min(innerHeight / 763, L / 416), .8, 1.1) : cl(Math.min(innerHeight / 1000, L / 1060), .8, 1.12); GA = t ? 16 : Math.round(78 + 50 * cl((L - 156) / 1060, .6, 1.1)); MO2 = t ? 0 : Math.round(20 * s); K.style.marginTop = t ? '' : -MO2 + 'px'; BB.style.setProperty('--mo', MO2 + 'px');
       BB.style.paddingBottom = Math.round((t ? 31 : 34) * s) + 'px'; return { x: GA, corps: 10, haut: t ? Math.round(31 * s) : 0 };
     }
-    function plaque() { ck = ''; HK = Math.round((BA ? 82 : 60) * s); return HK; }
+    function plaque() { ck = ''; HK = Math.round((BA ? MA === 3 ? 92 : 82 : 60) * s); return HK; }
     function pose() {
       var c = cle(), kr, br, tb, k, j, q, e, w, f, x, y, z, m, b, h; if (c === ck || K.offsetParent === null) return; ck = c; off = null; W = K.clientWidth; kr = K.getBoundingClientRect(); br = BB.getBoundingClientRect();
       tb = A.titreBoite().right - kr.left; L0 = GA; WR = W - GA; yB = HK - (BA ? 14 * s : tel ? 8.4 * s : 5 + 6 * s); yL = HK * .5 + 9 * s;
@@ -184,7 +191,7 @@
       h = kr.top - br.top + .7 + 60; H.style.left = (kr.left - br.left).toFixed(2) + 'px'; H.style.width = kr.width.toFixed(2) + 'px'; H.style.top = '-60px'; H.style.height = h.toFixed(2) + 'px'; V.style.setProperty('--vf', (tel ? 1.15 : cl(1.7 * s, 1.2, 1.9)).toFixed(2) + 'px');
       var sin = langue() === 'zh', ti = TI.parentNode, F = parseFloat(getComputedStyle(ti).fontSize), cx = bords.x || (bords.x = el('canvas').getContext('2d'));      // un caractère chinois emplit presque son corps et descend sous la ligne : son pied se pose là où se posent les capitales
       cx.font = '400 100px ' + CAS; m = F * (sin ? .9 : cx.measureText('E').actualBoundingBoxAscent / 100);
-      bq = tel ? 6 * s : ti.lastChild.getBoundingClientRect().top - kr.top; z = tel ? W - 2 * GA - 14 : W - GA - tb - 56 * s; if (tel) m = (BA ? 41 : 25.5) * s * CAP; if (BA) bq = 9 * s;      // bq : la ligne du titre, sous l'arête du verre
+      bq = tel ? 6 * s : ti.lastChild.getBoundingClientRect().top - kr.top; z = tel ? W - 2 * GA - 14 : W - GA - tb - 56 * s; if (tel) m = (BA ? 41 : 25.5) * s * CAP; if (BA) bq = (MA > 1 ? -14 : 9) * s;      // bq : la ligne du titre, sous l'arête du verre
       for (k = 0; k <= n; k++) {
         x = k < n ? nomEp(k) : A.titre(); a2(MH[k], x); a2(MV[k], x); y = m; f = y / (sin ? .9 : CAP); MH[k].style.fontSize = f.toFixed(2) + 'px'; q = bords(MH[k].textContent, f); w = larg(MH[k]) - (tel ? AT : AP) * f - q[1]; if (w > z) { f *= z / w; y *= z / w; q[0] *= z / w; w = z; } MH[k].style.fontSize = MV[k].style.fontSize = f.toFixed(2) + 'px';
         x = tel ? (W - w - q[0]) / 2 : W - GA - w; b = ligne(MH[k]); pose1(MH[k], x, h + bq - b); pose1(MV[k], x, bq - b); HA[k] = y * 1.36 - bq + 3; BX[k] = [x, w, y * 1.3 - bq, bq];
@@ -282,7 +289,7 @@
       /* devant une œuvre, la toile garde la place des deux actions : le verre se resserre autour de « Fermer » et se rouvre ensuite, sans attendre que le paysage soit repeint */
       r = HR; w = r.width; if (!f && !i) LZ = w; l = Math.max(w, i ? 200 : f ? LZ : 0); LV = glis ? vers(LV, w, 105) : w; if (Math.abs(LV - w) < .4) { LV = w; glis = false; }
       VO = MO ? +f : vers(VO, +f, 150); if (Math.abs(VO - f) < .01) VO = +f;
-      var rb = BA && !i ? cristal(cv, L, st, LS, HS) : 0, tel = innerWidth <= 760; D = Math.min(3, Math.max(1, devicePixelRatio || 1)); m = { x: Math.floor(r.right - l - 24), y: Math.max(0, Math.floor(r.top - 14)) }; m.w = Math.min(LS, Math.ceil(r.right + 24)) - m.x; m.h = Math.ceil(r.bottom + 36) - m.y;
+      var rb = BA && !i && !MA ? cristal(cv, L, st, LS, HS) : 0, tel = innerWidth <= 760; D = Math.min(3, Math.max(1, devicePixelRatio || 1)); m = { x: Math.floor(r.right - l - 24), y: Math.max(0, Math.floor(r.top - 14)) }; m.w = Math.min(LS, Math.ceil(r.right + 24)) - m.x; m.h = Math.ceil(r.bottom + 36) - m.y;
       b = m.x + ',' + (r.left - m.x).toFixed(2) + ',' + m.w; if (CV._p !== b + i) { CV._p = b + i; CV.style.left = (m.x - r.left).toFixed(3) + 'px'; CV.style.top = (m.y - r.top).toFixed(3) + 'px'; CV.style.width = m.w + 'px'; CV.style.height = m.h + 'px'; }
       N = sm(NUIT - .45, NUIT + .45, st.z);/* 29 déc. : la nuit suit sa place dans le voyage, comme le reste */
       b = r.height / 2 - (tel ? 4 : r.height > 53 ? 6 : 5) - .9 * ap; var c0 = r.left - m.x, cy = r.top - m.y + r.height / 2, P = i || f || !PX ? [-500, cy, 10, 10] : SE ? [c0 + w - LV / 2, cy, LV / 2, r.height / 2] : [c0 + (PX[0] + PX[1]) / 2, cy, (PX[1] - PX[0]) / 2 - 1.3 * ap, b], V = VO ? ((window.ZPAY && window.ZPAY.br) || '236,229,214').split(',').map(function (v) { return v / 255; }).concat(.85 * VO) : [0, 0, 0, 0];
@@ -332,7 +339,7 @@
       if (t === 'pris') { if (x < r.left || x > r.right || y < r.top - 30 || y > r.bottom) return false; prend(x - r.left); return true; }
       if (dr) { if (t === 'tire') tire(x - r.left); else if (t === 'leve' && dr.on) lache(); else dr = null; } return true;
     };
-    return { monte: function () { return BA ? MO2 + Math.round(26 * s) : 0; }, plaque: plaque, gauche: gauche, mots: function () { return langue(); }, pose: pose, titre: function () { ck = ''; },
+    return { monte: function () { return BA ? MO2 + Math.round((MA > 1 ? 43 : 26) * s) : 0; }, plaque: plaque, gauche: gauche, mots: function () { return langue(); }, pose: pose, titre: function () { ck = ''; },
       suit: function (st, t) { dt = MO ? 1e4 : cl(t - t0, 0, 70) || 0; t0 = t; var u = st.z > NUIT; if (u !== nu) { nu = u; de.classList.toggle('nui', u); }
         lentille();
         /* en immersion, aucune œuvre ne s'arrête derrière « Sortir » */
