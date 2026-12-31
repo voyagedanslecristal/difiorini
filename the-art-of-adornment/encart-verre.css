@@ -40,14 +40,6 @@ html.ev-v #host .iv .iv-n{position:relative;z-index:-2}
 html.ev-v #host .nv .bz-tt{z-index:auto}html.ev-v #host .nv .bz-l1{z-index:-2}html.ev-v #host .nv .bz-l2{z-index:1}
 /* la paroi et ses grains commencent sous le pied des lettres, pour qu'on les voie dans la vitre */
 html.ev-v #host .nv .bz-lum{clip-path:inset(0 var(--ev-r,0px) var(--ev-k,0px) var(--ev-g,0px) round 0 0 14px 14px);-webkit-mask-image:linear-gradient(180deg,transparent calc(var(--ev-d,60px) + 6px),#000 calc(var(--ev-d,60px) + 76px));mask-image:linear-gradient(180deg,transparent calc(var(--ev-d,60px) + 6px),#000 calc(var(--ev-d,60px) + 76px))}
-/* le nom de la pierre, évidé dans la lame (filtre dans encart-verre.js) ; au téléphone, il est écrit à l'encre sous la pierre et ne change pas */
-@media (min-width:761px){html.ev-v.lp-s #host .up-pi .lp-gn{filter:url(#ev-coupe)}
-  /* la découpe calculée (nom-verre.js) prend sa place */
-  html.ev-v.lp-s #host .up-pi .nv-ok .lp-gn{filter:none;visibility:hidden}}
-#host .lp-nv{position:absolute;display:none;pointer-events:none;opacity:0}#host .nv-ok .lp-nv{display:block}#host .lp-nv.la{opacity:1;transition:opacity .7s}
-#host .lp-p .lp-tv{position:absolute;left:0;top:0;width:100%;height:100%;z-index:2;pointer-events:none;opacity:.82}
-@keyframes nv-trace{from{clip-path:inset(0 50%)}to{clip-path:inset(0 0)}}
-@media (prefers-reduced-motion:no-preference){#host .lp-nv.la{animation:nv-trace 1.7s cubic-bezier(.3,0,.12,1) both}}
 /* pendant la mesure, les lettres sont à leur place finale */
 html.ev .ev-m :is(.iv-m i,.bz-l1,.bz-l1 i,.mj,.mj i){transform:none!important;translate:none!important;transition:none!important}
 
