@@ -25,7 +25,7 @@
   /* 31 décembre 2026, Laura-Rachel : « pour la barre en verre, propose des alternatives plus élégantes » ; elle choisit « Époque en grand au milieu ». À l'ordinateur aussi, donc : le nom de
      l'époque en grand au milieu, son pied derrière une lame de verre fine, « Le Fil des âges » en petit dessous. Classe « lam » : la lame, partout ; « tl » : la composition centrée ;
      « lo » : ce qui est propre à l'ordinateur (BA). doigt : on est au téléphone */
-  var BA = 0;
+  var BA = 0, MO2 = 0;
 
   /* le nom des époques : une seule lettre, la capitale romaine (Cinzel aux traits affinés, réduite aux signes des dix noms). CAP : la hauteur de ses capitales pour un corps de 1  */
   var AP = .085, AT = .16, CR = window.ZCREA || { o: {} };
@@ -101,8 +101,10 @@
     '.vt-b0{font:italic 400 15.5px/1 ' + GAR + ';color:#5E4A2C}.vt-b0:lang(zh){font-style:normal}.vt-b1{font:500 9.5px/1 ' + CIN + ';letter-spacing:.34em;text-indent:.34em;text-transform:uppercase;color:#8A6224}';
   if (BLEU) css.textContent += 'html.nx[data-dh="8"] .dhG:not(.dhGv){color:#23385C}html.nx[data-dh="8"] .dhG.dhGv{color:rgba(35,56,92,.4);text-shadow:0 0 var(--fl,1.5px) rgba(35,56,92,.8)}'; d.head.appendChild(css);
 
-  /* ——— la lame, à l'ordinateur ——— */
-  css.textContent += 'html.vt.lo.dh.nx.vr1[data-dh="8"] .hbk{border-radius:14px}html.vt.lo[data-dh="8"] .dhb{padding-left:78px;padding-right:78px}';
+  /* ——— la lame, à l'ordinateur ———
+     31 décembre, 10 h 38, Laura-Rachel : « la barre doit, comme la frise, prendre tout l'espace de gauche à droite, et être très légèrement superposée au bas de la frise ».
+     Elle va d'un bord à l'autre et mord de MO2 points sur le paysage ; le nom de l'époque se tient sur le sol, son pied derrière le verre */
+  css.textContent += 'html.vt.lo.dh.nx.vr1[data-dh="8"] .hbk{border-radius:0;box-shadow:0 1px 1.5px rgba(74,52,26,.3)}html.vt.lo .dhb::before{content:"";position:absolute;left:0;right:0;top:calc(var(--hk,64px) - var(--mo,14px));height:22px;pointer-events:none;background:linear-gradient(180deg,rgba(74,52,26,.2),rgba(74,52,26,.08) 34%,rgba(74,52,26,0))}html.vt.lo .dhv::after{left:-2px;right:-2px}html.vt.lo[data-dh="8"] .dhb{padding:0}html.vt.lo .dhG:not(.dhGv){position:absolute}';
   window.__socle = function (A) {
     var K = A.K, BB = A.bb, GL = K.querySelector('.dhv'), H = el('div', 'vt-h'), V = el('div', 'vt-v'), Q = el('button', 'vt-q'), E = el('div', 'vt-e'), R = el('div', 'vt-r'), Y = el('div', 'vt-y'), LI = el('div', 'vt-l'), LG = el('div', 'vt-i'), LB = el('div', 'vt-b', '<p class="vt-b0"></p><p class="vt-b1"></p>'),
       IM = el('div', 'bd-im'), PI = el('i', 'bd-p'), PT = el('i', 'bd-t'), CV = el('canvas', 'bd-v'), CL = el('canvas', 'vt-c'), st0 = window.__zst(), D = window.__D || [], n = st0.k.length, NP = st0.it.length, MH = [], MV = [], NX = [], OB = [], PRE = [], PAR = [], X = [], OF = [], OC = [], HA = [], BX = [], VH = ZV && ZV.capsule(CV), VB = ZV && GL && ZV.lettres(CL), TI = BB.querySelector('.dhG').firstChild, IT = el('canvas'), IN = el('canvas'),
@@ -171,8 +173,8 @@
     /* la place du titre, et la hauteur que le nom de l'époque demande au-dessus du verre ; w1 : la largeur du titre à 100 pixels. Au téléphone, le titre se tient au-dessus du verre dès que la période est là */
     function gauche(t, b, w1) {
       var L = K.clientWidth; W = L; doigt = t; BA = t ? 0 : 1; de.classList.add('lam', 'tl'); de.classList.toggle('lo', !t);
-      s = t ? cl(Math.min(innerHeight / 763, L / 416), .8, 1.1) : cl(Math.min(innerHeight / 1000, L / 1060), .8, 1.12); GA = t ? 16 : Math.round(54 * cl(L / 1060, .7, 1.1));
-      BB.style.paddingBottom = Math.round((t ? 31 : 32) * s) + 'px'; return { x: GA, corps: 10, haut: Math.round((t ? 31 : 36) * s) };
+      s = t ? cl(Math.min(innerHeight / 763, L / 416), .8, 1.1) : cl(Math.min(innerHeight / 1000, L / 1060), .8, 1.12); GA = t ? 16 : Math.round(78 + 50 * cl((L - 156) / 1060, .6, 1.1)); MO2 = t ? 0 : Math.round(15 * s); K.style.marginTop = t ? '' : -MO2 + 'px'; BB.style.setProperty('--mo', MO2 + 'px');
+      BB.style.paddingBottom = Math.round((t ? 31 : 34) * s) + 'px'; return { x: GA, corps: 10, haut: t ? Math.round(31 * s) : 0 };
     }
     function plaque() { ck = ''; HK = Math.round((BA ? 68 : 60) * s); return HK; }
     function pose() {
@@ -199,7 +201,7 @@
       /* la place de l'année où l'on est avance dans le verre avec le voyage : au bord gauche au départ, au bord droit à l'arrivée. OC : le fil sous la main ; OF : au repos, toujours rangé sur une année.
          Au téléphone, elle se tient au milieu, sous le nom de l'époque ; aux deux bouts du voyage le fil s'arrête, et le verre reste plein */
       z = (N - 1) / 2; for (j = 0; j < NP; j++) { OC[j] = tel ? P * (j < 2 * z ? j / 2 : j > NP - N ? NP - N - (NP - 1 - j) / 2 : j - z) : X[j] * (1 - L1 / X[NP - 1]); OF[j] = X[tel ? cl(j - z, 0, NP - N) : Math.round(OC[j] / P)]; }
-      [FP, FN].forEach(function (e) { e.style.display = doigt ? 'none' : ''; e.style.top = (yJ - 17).toFixed(1) + 'px'; e.style.height = '34px'; }); q = BA ? GA - 26 * s : GA - Math.max(GA * .45, 13); FP.style.left = (L0 - q - 17).toFixed(1) + 'px'; FN.style.left = (WR + q - 17).toFixed(1) + 'px';
+      [FP, FN].forEach(function (e) { e.style.display = doigt ? 'none' : ''; e.style.top = (yJ - 17).toFixed(1) + 'px'; e.style.height = '34px'; }); q = BA ? 46 * s : GA - Math.max(GA * .45, 13); FP.style.left = (L0 - q - 17).toFixed(1) + 'px'; FN.style.left = (WR + q - 17).toFixed(1) + 'px';
       /* la liste des dix : d'un bord à l'autre ; au téléphone elle glisse sous le doigt */
       x = 0; y = BA ? 12.4 * s : tel ? 11.6 * s : 10.6 + 6.4 * s; NX.forEach(function (e, i) { a2(e, nomEp(i)); }); for (b = 0; b < 2; b++) { w = 0; NX.forEach(function (e) { e.style.fontSize = y.toFixed(2) + 'px'; w += larg(e); }); if (doigt || w + 9 * 15 <= WR - L0) break; y *= (WR - L0 - 9 * 15) / w; }
       z = doigt ? 22 : (WR - L0 - w) / 9; NX.forEach(function (e) { w = larg(e); e._x = x; e._l = w; e.style.left = (L0 + x).toFixed(2) + 'px'; aplomb(e); x += w + z; }); lm = doigt ? Math.max(0, x - z - (WR - L0)) : 0; lo = cl(lo, 0, lm); glisse(); LI.classList.toggle('gl', lm > 0);
@@ -319,7 +321,7 @@
       if (t === 'pris') { if (x < r.left || x > r.right || y < r.top - 30 || y > r.bottom) return false; prend(x - r.left); return true; }
       if (dr) { if (t === 'tire') tire(x - r.left); else if (t === 'leve' && dr.on) lache(); else dr = null; } return true;
     };
-    return { plaque: plaque, gauche: gauche, mots: function () { return langue(); }, pose: pose, titre: function () { ck = ''; },
+    return { monte: function () { return BA ? MO2 + Math.round(22 * s) : 0; }, plaque: plaque, gauche: gauche, mots: function () { return langue(); }, pose: pose, titre: function () { ck = ''; },
       suit: function (st, t) { dt = MO ? 1e4 : cl(t - t0, 0, 70) || 0; t0 = t; var u = st.z > NUIT; if (u !== nu) { nu = u; de.classList.toggle('nui', u); }
         lentille();
         /* en immersion, aucune œuvre ne s'arrête derrière « Sortir » */
