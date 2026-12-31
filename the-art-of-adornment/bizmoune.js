@@ -471,7 +471,7 @@
       /* l'encre gagne tout le texte (fn : de 0, la nappe de la flamme, à 1, le bloc entier). Une fois qu'elle a tout gagné, elle ne suit plus la souris : rien à repeindre */
       R += (c.W * 2.6 - R) * fn * fn; Ry = R * RG.ry; if (fn >= 1) { fx = c.W / 2; fy = G.H / 2; dy = 0; }
       if (lt && Math.abs(fx - lt[0]) < .5 && Math.abs(fy - lt[1]) < .5 && Math.abs(fi - lt[2]) < .01 && Math.abs(dy - lt[3]) < .5 && R === lt[4]) return; lt = [fx, fy, fi, dy, R];
-      if (Math.abs(fi - nf) >= .01) { nf = fi; np = []; for (k = 0; k <= 10; k++) { f = k < 2 ? k * .58 : .58 + (k - 1) * .42 / 9; np.push('rgba(' + '38,34,30' + ',' + ((f <= .58 ? 1 : 1 - ease((f - .58) / .42)) * fi).toFixed(3) + ') ' + (f * 100).toFixed(1) + '%'); } np = np.join(','); }
+      if (Math.abs(fi - nf) >= .01) { nf = fi; np = []; for (k = 0; k <= 10; k++) { f = k < 2 ? k * .58 : .58 + (k - 1) * .42 / 9; np.push('rgba(' + (/[?&]bo=1/.test(location.search) ? '146,56,24' : '38,34,30') + ',' + ((f <= .58 ? 1 : 1 - ease((f - .58) / .42)) * fi).toFixed(3) + ') ' + (f * 100).toFixed(1) + '%'); } np = np.join(','); }
       for (i = 0; i < LT.length; i++) {
         o = LT[i]; x = fx - o.x; y = fy - o.y - (o.g ? dy : 0); ex = Math.max(0, -x, x - o.w) / R; ey = Math.max(0, -y, y - o.h) / Ry;
         /* hors de portée de la flamme : le texte garde son beige, rien à peindre */
