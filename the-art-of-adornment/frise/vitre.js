@@ -104,7 +104,7 @@
   /* ——— la lame, à l'ordinateur ———
      31 décembre, 10 h 38, Laura-Rachel : « la barre doit, comme la frise, prendre tout l'espace de gauche à droite, et être très légèrement superposée au bas de la frise ».
      Elle va d'un bord à l'autre et mord de MO2 points sur le paysage ; le nom de l'époque se tient sur le sol, son pied derrière le verre */
-  css.textContent += 'html.vt.lo.dh.nx.vr1[data-dh="8"] .hbk{border-radius:0;box-shadow:0 1px 1.5px rgba(74,52,26,.3)}html.vt.lo .dhb::before{content:"";position:absolute;left:0;right:0;top:calc(var(--hk,64px) - var(--mo,14px));height:22px;pointer-events:none;background:linear-gradient(180deg,rgba(74,52,26,.2),rgba(74,52,26,.08) 34%,rgba(74,52,26,0))}html.vt.lo .dhv::after{left:-2px;right:-2px}html.vt.lo[data-dh="8"] .dhb{padding:0}html.vt.lo .dhG:not(.dhGv){position:absolute}';
+  css.textContent += 'html.vt.lo.dh.nx.vr1[data-dh="8"] .hbk{border-radius:0;box-shadow:0 1px 1.5px rgba(74,52,26,.3)}html.vt.lo .dhb::before{content:"";position:absolute;left:0;right:0;top:calc(var(--hk,64px) - var(--mo,14px));height:22px;pointer-events:none;background:linear-gradient(180deg,rgba(74,52,26,.2),rgba(74,52,26,.08) 34%,rgba(74,52,26,0))}html.vt.lo .dhv::after{left:-2px;right:-2px}html.vt.lo .hbk.ve{box-shadow:none!important}html.vt.lo .dhb:has(.hbk.ve)::before{display:none}html.vt.lo[data-dh="8"] .hbk.ve .dhv{background:none}html.vt.lo .hbk.ve .dhv::after{display:none}html.vt.lo .vt-k{z-index:-1;-webkit-mask-image:linear-gradient(#000 calc(100% - 30px),rgba(0,0,0,.55) calc(100% - 29px),transparent);mask-image:linear-gradient(#000 calc(100% - 30px),rgba(0,0,0,.55) calc(100% - 29px),transparent)}html.vt.lo .vt-h .vt-w{-webkit-text-stroke:.45px currentColor}html.vt.lo .vt-j small{color:#6B4C1E}html.vt.lo[data-dh="8"] .dhb{padding:0}html.vt.lo .dhG:not(.dhGv){position:absolute}';
   window.__socle = function (A) {
     var K = A.K, BB = A.bb, GL = K.querySelector('.dhv'), H = el('div', 'vt-h'), V = el('div', 'vt-v'), Q = el('button', 'vt-q'), E = el('div', 'vt-e'), R = el('div', 'vt-r'), Y = el('div', 'vt-y'), LI = el('div', 'vt-l'), LG = el('div', 'vt-i'), LB = el('div', 'vt-b', '<p class="vt-b0"></p><p class="vt-b1"></p>'),
       IM = el('div', 'bd-im'), PI = el('i', 'bd-p'), PT = el('i', 'bd-t'), CV = el('canvas', 'bd-v'), CL = el('canvas', 'vt-c'), st0 = window.__zst(), D = window.__D || [], n = st0.k.length, NP = st0.it.length, MH = [], MV = [], NX = [], OB = [], PRE = [], PAR = [], X = [], OF = [], OC = [], HA = [], BX = [], VH = ZV && ZV.capsule(CV), VB = ZV && GL && ZV.lettres(CL), TI = BB.querySelector('.dhG').firstChild, IT = el('canvas'), IN = el('canvas'),
@@ -173,26 +173,26 @@
     /* la place du titre, et la hauteur que le nom de l'époque demande au-dessus du verre ; w1 : la largeur du titre à 100 pixels. Au téléphone, le titre se tient au-dessus du verre dès que la période est là */
     function gauche(t, b, w1) {
       var L = K.clientWidth; W = L; doigt = t; BA = t ? 0 : 1; de.classList.add('lam', 'tl'); de.classList.toggle('lo', !t);
-      s = t ? cl(Math.min(innerHeight / 763, L / 416), .8, 1.1) : cl(Math.min(innerHeight / 1000, L / 1060), .8, 1.12); GA = t ? 16 : Math.round(78 + 50 * cl((L - 156) / 1060, .6, 1.1)); MO2 = t ? 0 : Math.round(15 * s); K.style.marginTop = t ? '' : -MO2 + 'px'; BB.style.setProperty('--mo', MO2 + 'px');
+      s = t ? cl(Math.min(innerHeight / 763, L / 416), .8, 1.1) : cl(Math.min(innerHeight / 1000, L / 1060), .8, 1.12); GA = t ? 16 : Math.round(78 + 50 * cl((L - 156) / 1060, .6, 1.1)); MO2 = t ? 0 : Math.round(20 * s); K.style.marginTop = t ? '' : -MO2 + 'px'; BB.style.setProperty('--mo', MO2 + 'px');
       BB.style.paddingBottom = Math.round((t ? 31 : 34) * s) + 'px'; return { x: GA, corps: 10, haut: t ? Math.round(31 * s) : 0 };
     }
-    function plaque() { ck = ''; HK = Math.round((BA ? 68 : 60) * s); return HK; }
+    function plaque() { ck = ''; HK = Math.round((BA ? 82 : 60) * s); return HK; }
     function pose() {
       var c = cle(), kr, br, tb, k, j, q, e, w, f, x, y, z, m, b, h; if (c === ck || K.offsetParent === null) return; ck = c; off = null; W = K.clientWidth; kr = K.getBoundingClientRect(); br = BB.getBoundingClientRect();
-      tb = A.titreBoite().right - kr.left; L0 = GA; WR = W - GA; yB = HK - (BA ? 10.5 * s : tel ? 8.4 * s : 5 + 6 * s); yL = HK * .5 + 9 * s;
+      tb = A.titreBoite().right - kr.left; L0 = GA; WR = W - GA; yB = HK - (BA ? 14 * s : tel ? 8.4 * s : 5 + 6 * s); yL = HK * .5 + 9 * s;
       /* le nom de l'époque, à droite, sur la ligne du titre et à la hauteur de ses capitales ; au téléphone, au milieu et seul, le tiers du bas de ses lettres derrière le verre ; l'arête passe sous la barre du E, du F et du H, qu'elle effacerait */
       h = kr.top - br.top + .7 + 60; H.style.left = (kr.left - br.left).toFixed(2) + 'px'; H.style.width = kr.width.toFixed(2) + 'px'; H.style.top = '-60px'; H.style.height = h.toFixed(2) + 'px'; V.style.setProperty('--vf', (tel ? 1.15 : cl(1.7 * s, 1.2, 1.9)).toFixed(2) + 'px');
       var sin = langue() === 'zh', ti = TI.parentNode, F = parseFloat(getComputedStyle(ti).fontSize), cx = bords.x || (bords.x = el('canvas').getContext('2d'));      // un caractère chinois emplit presque son corps et descend sous la ligne : son pied se pose là où se posent les capitales
       cx.font = '400 100px ' + CAS; m = F * (sin ? .9 : cx.measureText('E').actualBoundingBoxAscent / 100);
-      bq = tel ? 6 * s : ti.lastChild.getBoundingClientRect().top - kr.top; z = tel ? W - 2 * GA - 14 : W - GA - tb - 56 * s; if (tel) m = (BA ? 34 : 25.5) * s * CAP; if (BA) bq = 8 * s;      // bq : la ligne du titre, sous l'arête du verre
+      bq = tel ? 6 * s : ti.lastChild.getBoundingClientRect().top - kr.top; z = tel ? W - 2 * GA - 14 : W - GA - tb - 56 * s; if (tel) m = (BA ? 41 : 25.5) * s * CAP; if (BA) bq = 9 * s;      // bq : la ligne du titre, sous l'arête du verre
       for (k = 0; k <= n; k++) {
         x = k < n ? nomEp(k) : A.titre(); a2(MH[k], x); a2(MV[k], x); y = m; f = y / (sin ? .9 : CAP); MH[k].style.fontSize = f.toFixed(2) + 'px'; q = bords(MH[k].textContent, f); w = larg(MH[k]) - (tel ? AT : AP) * f - q[1]; if (w > z) { f *= z / w; y *= z / w; q[0] *= z / w; w = z; } MH[k].style.fontSize = MV[k].style.fontSize = f.toFixed(2) + 'px';
         x = tel ? (W - w - q[0]) / 2 : W - GA - w; b = ligne(MH[k]); pose1(MH[k], x, h + bq - b); pose1(MV[k], x, bq - b); HA[k] = y * 1.36 - bq + 3; BX[k] = [x, w, y * 1.3 - bq, bq];
       }
       /* le fil du temps, d'un bord à l'autre : un même pas ; chaque création, et son année dessous, sur le même axe ; une date sans œuvre met son année à la place de la création. La première est à l'aplomb du titre, la dernière à celui du nom de l'époque */
-      f = BA ? Math.max(9.6, 10.8 * s) : tel ? Math.max(9.2, 9.9 * s) : 9 + 5 * s; var ta = BA ? cl(1.1 * s, .8, 1.2) : tel ? cl(1.06 * s, .84, 1.16) : cl(.35 + .65 * s, .7, 1.06), cw = 0, L1, yJ = BA ? yB - f * .7 - 5.5 * s - 12 * ta : tel ? 27.4 * s : yB - f * .65 - 6 * s - 12 * ta;
+      f = BA ? Math.max(10.4, 11.8 * s) : tel ? Math.max(9.2, 9.9 * s) : 9 + 5 * s; var ta = BA ? cl(1.3 * s, 1, 1.42) : tel ? cl(1.06 * s, .84, 1.16) : cl(.35 + .65 * s, .7, 1.06), cw = 0, L1, yJ = BA ? yB - f * .7 - 5.5 * s - 12 * ta : tel ? 27.4 * s : yB - f * .65 - 6 * s - 12 * ta;
       for (j = 0; j < NP; j++) { q = OB[j]; z = q._i ? 1 : 1.22; q._g.style.fontSize = (f * z).toFixed(2) + 'px'; q._n.style.fontSize = (f * 1.16 * z).toFixed(2) + 'px'; q._l = larg(q._n); if (j) cw = Math.max(cw, q._l); }
-      L1 = WR - L0 - cw; N = BA ? 1 + 2 * Math.round(L1 / (184 * s)) : tel ? Math.max(5, 1 + 2 * Math.round(L1 / (164 * s))) : Math.max(4, 1 + Math.round(L1 / Math.max(86, 6 + 88 * s))); P = L1 / (N - 1); y = Math.round(Math.max(bq, 0) + 2);
+      L1 = WR - L0 - cw; N = BA ? 1 + 2 * Math.round(L1 / (200 * s)) : tel ? Math.max(5, 1 + 2 * Math.round(L1 / (164 * s))) : Math.max(4, 1 + Math.round(L1 / Math.max(86, 6 + 88 * s))); P = L1 / (N - 1); y = Math.round(Math.max(bq, 0) + 2);
       for (j = 0; j < NP; j++) {
         q = OB[j]; X[j] = j * P; q.style.left = (L0 + X[j] + cw / 2 - P / 2).toFixed(2) + 'px'; q.style.width = P.toFixed(2) + 'px'; q.style.top = y + 'px'; q.style.height = (HK - y) + 'px';
         w = q._l; if (w > P * .84) { q._n.style.fontSize = (f * 1.16 * P * .84 / w).toFixed(2) + 'px'; q._g.style.fontSize = (f * P * .78 / larg(q._g)).toFixed(2) + 'px'; w = larg(q._n); } b = q._i ? yB : yJ + f * .4; x = j && j < NP - 1 ? 0 : Math.max(0, (w - cw) / 2) * (j ? -1 : 1); [q._g, q._n].forEach(function (e) { pose1(e, (P - larg(e)) / 2 + x, b - y - ligne(e)); });
@@ -263,6 +263,17 @@
     }
     IM.addEventListener('pointerdown', function () { apv = 1; }); ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (e) { IM.addEventListener(e, function () { apv = 0; }); });
     /* le verre des actions, celui de « Sortir » en immersion et celui de « Fermer » devant une œuvre : la même toile passe de l'un à l'autre. Appelé par decors.js à chaque image, le paysage à peine peint */
+    /* la barre, dans le même cristal que « Voir en immersion » : le bas du paysage passe vraiment au travers et se courbe à son arête ; dessous, le papier de la page. Ses deux bouts sont hors du cadre */
+    var CS = null, VS = null, SR = null;
+    function cristal(cv, L, st, LS, HS) {
+      if (!VS) { if (VS === 0) return; CS = el('canvas', 'bd-v vt-k'); CS.setAttribute('aria-hidden', 'true'); VS = ZV.capsule(CS) || 0; if (!VS) return; K.insertBefore(CS, K.firstChild); }
+      if (VS.mort() || !ck) { if (VS.mort()) K.classList.remove('ve'); return; }
+      var k = ck + '|' + HK + '|' + BB.offsetHeight, r; if (!SR || SR.k !== k) { r = K.getBoundingClientRect(); if (!r.width) return; SR = { k: k, y: r.top, w: r.width, h: r.height }; }
+      var D = Math.min(2, Math.max(1, devicePixelRatio || 1)), y = Math.floor(SR.y - 8), m = { x: 0, y: y, w: Math.ceil(SR.w), h: Math.ceil(SR.y + SR.h + 30) - y }, cy = SR.y - y + SR.h / 2;
+      if (CS._k !== k) { CS._k = k; CS.style.left = '0'; CS.style.top = (y - SR.y) + 'px'; CS.style.width = m.w + 'px'; CS.style.height = m.h + 'px'; }
+      r = VS.tire(cv, L, st.it, m, LS, HS, D, { k: k, C: [SR.w / 2, cy, SR.w / 2 + 90, SR.h / 2], P: [-900, cy, 10, 10], L: [0, -1], N: 0, V: [.985, .968, .93, .3], papier: '#ECE5D6' });
+      if (VS.la()) K.classList.add('ve'); return r;
+    }
     if (VH) de.classList.add('vtgl'); if (VH) window.ZAPRES = function (cv, L, st, LS, HS) {
       var i = de.classList.contains('imm'), f = de.classList.contains('oeo'), h = f ? d.querySelector('button.oex') : i ? d.querySelector('button.zso') : IM, r, k = ++vk, D, m, N, b, l, w; if (!h) return;
       if (VH.mort()) { if (hote) hote.classList.remove('ve'); hote = null; window.ZAPRES = null; de.classList.remove('vtgl'); return; }
@@ -271,12 +282,12 @@
       /* devant une œuvre, la toile garde la place des deux actions : le verre se resserre autour de « Fermer » et se rouvre ensuite, sans attendre que le paysage soit repeint */
       r = HR; w = r.width; if (!f && !i) LZ = w; l = Math.max(w, i ? 200 : f ? LZ : 0); LV = glis ? vers(LV, w, 105) : w; if (Math.abs(LV - w) < .4) { LV = w; glis = false; }
       VO = MO ? +f : vers(VO, +f, 150); if (Math.abs(VO - f) < .01) VO = +f;
-      var tel = innerWidth <= 760; D = Math.min(3, Math.max(1, devicePixelRatio || 1)); m = { x: Math.floor(r.right - l - 24), y: Math.max(0, Math.floor(r.top - 14)) }; m.w = Math.min(LS, Math.ceil(r.right + 24)) - m.x; m.h = Math.ceil(r.bottom + 36) - m.y;
+      var rb = BA && !i ? cristal(cv, L, st, LS, HS) : 0, tel = innerWidth <= 760; D = Math.min(3, Math.max(1, devicePixelRatio || 1)); m = { x: Math.floor(r.right - l - 24), y: Math.max(0, Math.floor(r.top - 14)) }; m.w = Math.min(LS, Math.ceil(r.right + 24)) - m.x; m.h = Math.ceil(r.bottom + 36) - m.y;
       b = m.x + ',' + (r.left - m.x).toFixed(2) + ',' + m.w; if (CV._p !== b + i) { CV._p = b + i; CV.style.left = (m.x - r.left).toFixed(3) + 'px'; CV.style.top = (m.y - r.top).toFixed(3) + 'px'; CV.style.width = m.w + 'px'; CV.style.height = m.h + 'px'; }
       N = sm(NUIT - .45, NUIT + .45, st.z);/* 29 déc. : la nuit suit sa place dans le voyage, comme le reste */
       b = r.height / 2 - (tel ? 4 : r.height > 53 ? 6 : 5) - .9 * ap; var c0 = r.left - m.x, cy = r.top - m.y + r.height / 2, P = i || f || !PX ? [-500, cy, 10, 10] : SE ? [c0 + w - LV / 2, cy, LV / 2, r.height / 2] : [c0 + (PX[0] + PX[1]) / 2, cy, (PX[1] - PX[0]) / 2 - 1.3 * ap, b], V = VO ? ((window.ZPAY && window.ZPAY.br) || '236,229,214').split(',').map(function (v) { return v / 255; }).concat(.85 * VO) : [0, 0, 0, 0];
       var re = VH.tire(cv, L, st.it, m, LS, HS, D, { k: [P.map(function (v) { return v.toFixed(2); }), N.toFixed(3), LV.toFixed(2), +SE, V.map(function (v) { return v.toFixed(3); }), i, f].join(), C: [c0 + w - LV / 2, cy, LV / 2, r.height / 2], P: P, L: [-.45, -.9], N: N, V: V });
-      if (VH.la() && !h.classList.contains('ve')) h.classList.add('ve'); return re;
+      if (VH.la() && !h.classList.contains('ve')) h.classList.add('ve'); return re || rb;
     };
     IM.addEventListener('pointerover', function (e) { if (e.pointerType !== 'mouse') return; var b = e.target.closest && e.target.closest('button'); if (b && b !== su) { su = b; pilule(); } }); IM.addEventListener('pointerleave', function () { if (su) { su = null; pilule(); } });
     IM.addEventListener('focusin', function (e) { if (e.target.matches(':focus-visible')) { su = e.target; pilule(); } }); IM.addEventListener('focusout', function () { su = null; pilule(); });
@@ -321,7 +332,7 @@
       if (t === 'pris') { if (x < r.left || x > r.right || y < r.top - 30 || y > r.bottom) return false; prend(x - r.left); return true; }
       if (dr) { if (t === 'tire') tire(x - r.left); else if (t === 'leve' && dr.on) lache(); else dr = null; } return true;
     };
-    return { monte: function () { return BA ? MO2 + Math.round(22 * s) : 0; }, plaque: plaque, gauche: gauche, mots: function () { return langue(); }, pose: pose, titre: function () { ck = ''; },
+    return { monte: function () { return BA ? MO2 + Math.round(26 * s) : 0; }, plaque: plaque, gauche: gauche, mots: function () { return langue(); }, pose: pose, titre: function () { ck = ''; },
       suit: function (st, t) { dt = MO ? 1e4 : cl(t - t0, 0, 70) || 0; t0 = t; var u = st.z > NUIT; if (u !== nu) { nu = u; de.classList.toggle('nui', u); }
         lentille();
         /* en immersion, aucune œuvre ne s'arrête derrière « Sortir » */
