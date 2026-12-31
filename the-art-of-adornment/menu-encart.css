@@ -20,6 +20,6 @@ html.me nav.tb .me-d{max-width:none;margin-top:calc(var(--w)*.002)}
 html.me.up-mnj nav.tb .tj-bg::after{background:linear-gradient(90deg,rgba(16,12,9,.62) 0,rgba(16,12,9,.4) 34%,rgba(16,12,9,0) 56%),linear-gradient(180deg,rgba(16,12,9,0) 86%,rgba(16,12,9,.72) 100%)!important}
 html.me nav.tb .lc-fe .fp.fp{text-wrap:balance}
 html.me nav.tb .tj-bg img[data-r=markets]{--bw:54%!important;--fl:12%!important}html.me nav.tb .tj-bg img[data-r=maisons]{filter:brightness(1.24)}
-html.me.up-mnj nav.tb .lc-fe .tj-c{left:auto;left:0;right:auto;width:calc(100vw - var(--hx,48px) - 17px);text-align:right}
+html.me.up-mnj nav.tb .lc-fe .tj-c{left:0;right:auto;width:calc(100vw - var(--hx,48px) - 17px);text-align:right}
 }
 @media (prefers-reduced-motion:reduce){html.me nav.tb .me-t{transition:none!important}}

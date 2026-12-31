@@ -8,11 +8,9 @@
   html.sm.ovh body nav.tb.tb.tb.ov .hd-s .sm-w{color:#fff!important}
   html.sm body nav.tb.tb.tb .hd-s:lang(zh) .sm-w{font-size:12.5px;letter-spacing:3px}
   html.sm body nav.tb.tb.tb.sm-seul .hd-s .sm-w{display:none}
-  /* hors de la couverture (barre repliée, rubriques, essais) : « Sommaire raisonné », en italique (choisi le 31 décembre 2026) */
-  html.sm body nav.tb.tb.tb .hd-s .sm-wr{display:none}
-  html.sm body nav.tb.tb.tb:not(.ov) .hd-s .sm-w{display:none}
-  html.sm body nav.tb.tb.tb:not(.ov) .hd-s .sm-wr{display:block;font:italic 400 18px/1 'EB Garamond','Noto Serif SC','Songti SC',serif;letter-spacing:.1px;text-transform:none;color:#26221E!important}
-  html.sm body nav.tb.tb.tb:not(.ov) .hd-s .sm-wr:lang(zh){font-style:normal;font-size:16px;letter-spacing:.08em}
+  /* hors de la couverture (barre repliée, rubriques, essais) : le mot en italique (31 décembre 2026) */
+  html.sm body nav.tb.tb.tb:not(.ov) .hd-s .sm-w{font:italic 400 18px/1 'EB Garamond','Noto Serif SC','Songti SC',serif;letter-spacing:.1px;text-transform:none}
+  html.sm body nav.tb.tb.tb:not(.ov) .hd-s:lang(zh) .sm-w{font-style:normal;font-size:16px;letter-spacing:.08em}
   html.sm body nav.tb.tb.tb .hd-2{transform:translateX(var(--sm-d,0px))}
   /* la rangée décalée est plus large que ses liens : sans cela, sa partie vide dépasse la fenêtre et la page déborde de quelques pixels sur le côté (1100 à 1200 px, en couverture) */
   html.sm body nav.tb.tb.tb{overflow-x:clip}

@@ -6,7 +6,6 @@ html.ev{--ev-e:#23385C;--ev-e2:#3A4B68}   /* l'encre bleue, et la même, un peu 
 /* ───────── la feuille des encarts s'efface : le papier de la rubrique continue dessous ───────── */
 html.ev.gp-cq7 #host .gp-cq>.gp-fe.gp-sec.gp-cl{background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 html.ev.gp-cq7 #host .gp-cq>.gp-fe.gp-sec.gp-cl::before,html.ev.gp-cq7 #host .gp-cq>.gp-fe.gp-sec.gp-cl::after{display:none}
-html.ev #host .nv.nv.nv .vit{overflow:visible;isolation:isolate}
 
 /* ───────── ou devient une lame de verre : elle garde la place que lui donne parties.js, son bord passe au bas des lettres du titre ───────── */
 html.ev-v.gp-cq7 #host .gp-cq:not(.tf)>.gp-fe.gp-sec.gp-cl,html.ev-v #host .ev-s{border-radius:12px;
@@ -23,15 +22,22 @@ html.ev-v.gp-cq7 #host .gp-cq:not(.tf)>.gp-fe.gp-sec.gp-cl::after,html.ev-v #hos
   /* la feuille de la rubrique suivante commence 26 à 34 px sous la lame : l'ombre finit avant, elle n'est pas coupée en ligne droite */
   html.ev-v.gp-cq7 #host .gp-cq:not(.tf)>.gp-fe.gp-sec.gp-cl{box-shadow:0 1px 1.5px rgba(74,52,26,.3),0 2.5px 2px -1px rgba(255,255,255,.5),0 5px 10px -4px rgba(74,52,26,.18),0 11px 19px -11px rgba(74,52,26,.36)}}
 
+/* ───────── la lame va d'un bord à l'autre, comme les calques. Plus de cadre ni d'angles : le verre se reconnaît à ses deux arêtes, celle du haut, où passe le titre, et celle du bas, épaisse ───────── */
+html.ev-v.ev-pl.gp-cq7 #host .gp-cq:not(.tf)>.gp-fe.gp-sec.gp-cl,html.ev-v.ev-pl.gp-cq7 #host .gp-cq:not(.tf)>.gp-fe.gp-sec.gp-cl::before,html.ev-v.ev-pl.gp-cq7 #host .gp-cq:not(.tf)>.gp-fe.gp-sec.gp-cl::after,html.ev-v.ev-pl #host .ev-s,html.ev-v.ev-pl #host .ev-s::before,html.ev-v.ev-pl #host .ev-s::after{border-radius:0}
+html.ev-v.ev-pl.gp-cq7 #host .gp-cq:not(.tf)>.gp-fe.gp-sec.gp-cl,html.ev-v.ev-pl #host .ev-s{background:linear-gradient(180deg,rgba(253,253,251,.36) 0,rgba(251,252,250,.22) 110px,rgba(250,252,250,.22) calc(100% - 160px),rgba(250,252,250,.36) 100%);
+  box-shadow:0 -1px 1.5px rgba(74,52,26,.12),0 -9px 18px -8px rgba(74,52,26,.12),0 .5px 1px rgba(74,52,26,.34),0 5px 9px -4px rgba(74,52,26,.18),0 22px 30px -16px rgba(74,52,26,.26)}
+/* en haut : un fil de lumière ; en bas : la tranche, un fil clair, le vert du verre qui se fond vers le haut, une seconde arête à peine visible */
+html.ev-v.ev-pl.gp-cq7 #host .gp-cq:not(.tf)>.gp-fe.gp-sec.gp-cl::after,html.ev-v.ev-pl #host .ev-s::after{box-shadow:none;background:
+  linear-gradient(180deg,rgba(255,255,255,.98) 0,rgba(255,255,255,.9) 1px,rgba(255,255,255,.26) 1.6px,rgba(255,255,255,0) 22px) 0 0/100% 22px no-repeat,
+  linear-gradient(0deg,rgba(255,255,255,.98) 0,rgba(255,255,255,.92) 1px,rgba(142,168,154,.4) 1.6px,rgba(170,190,178,.2) 4.4px,rgba(255,255,255,.6) 4.8px,rgba(255,255,255,.14) 5.8px,rgba(255,255,255,0) 34px) 0 100%/100% 34px no-repeat}
+#host .ev-r{position:absolute;left:-260px;top:-1px;width:520px;height:9px;pointer-events:none;opacity:.95;will-change:transform;
+  background:radial-gradient(50% 1.6px at 50% 1.5px,#fff 0,rgba(255,255,255,.9) 35%,rgba(255,255,255,0) 100%),radial-gradient(38% 8px at 50% 1px,rgba(255,255,255,.75),rgba(255,255,255,0))}
+html.ev-pl #host .nv .bz-lum{clip-path:none}
 /* l'ordre des choses : le titre au fond, la lame devant lui, l'objet et les textes posés dessus */
 html.ev-v #host .up-pi .lp-h{position:relative;z-index:-2}
 html.ev-v #host .tg-at .at-hd{z-index:auto!important}html.ev-v #host .tg-at .at-lt{position:relative;z-index:-2}
 html.ev-v #host .iv .iv-n{position:relative;z-index:-2}
 html.ev-v #host .nv .bz-tt{z-index:auto}html.ev-v #host .nv .bz-l1{z-index:-2}html.ev-v #host .nv .bz-l2{z-index:1}
-html.ev-v #host .nv.nv .vit .st{z-index:-2}html.ev-v #host .nv.nv .vit .st .mj{z-index:auto}
-/* le Cabinet : la ligne du sol va d'un bord de la lame à l'autre, pas au-delà ; le crédit garde une marge */
-html.ev-v #host .nv.nv.nv .vit .cb-v2 .cb-sol{width:calc(100vw - 2*var(--ev-m,18px));margin-left:auto;margin-right:auto}
-html.ev-v #host .nv.nv.nv .vit .cb-v1 .cb-sol{width:calc(100vw - 2*var(--ev-m,18px));margin-left:calc(var(--ev-m,18px) - 50vw)}
 /* la paroi et ses grains commencent sous le pied des lettres, pour qu'on les voie dans la vitre */
 html.ev-v #host .nv .bz-lum{clip-path:inset(0 var(--ev-r,0px) var(--ev-k,0px) var(--ev-g,0px) round 0 0 14px 14px);-webkit-mask-image:linear-gradient(180deg,transparent calc(var(--ev-d,60px) + 6px),#000 calc(var(--ev-d,60px) + 76px));mask-image:linear-gradient(180deg,transparent calc(var(--ev-d,60px) + 6px),#000 calc(var(--ev-d,60px) + 76px))}
 /* pendant la mesure, les lettres sont à leur place finale */
@@ -81,8 +87,6 @@ html.ev-v #host .vtb .tb-len{position:absolute;z-index:0;left:0;top:50%;height:c
   html.ev-v #host .tg-at .at-ls{padding-left:9px}html.ev-v #host .tg-at iframe{width:calc(100% - 18px)!important;margin-left:9px!important}
   html.ev-v #host .iv .iv-px{padding-left:9px;padding-right:9px}
   html.ev-v #host .vtb .ev-t{bottom:10px;height:108px;border-radius:12px;--vf:2.6px}
-  html.ev-v #host .nv.nv.nv .vit .cb-v1 .cb-sol{left:var(--ev-m,10px);width:calc(100% - 2*var(--ev-m,10px));margin-left:0}
-  html.ev-v #host .nv.nv.nv .vit .cb-v2 .cb-cr{padding-left:34px;padding-right:34px}
   html.ev-v.tb #host .nv.nv .vtb.tbv .tb-bas{left:26px;right:26px;width:auto;height:auto;bottom:75px;align-items:center}
   html.ev-v.tb #host .nv.nv .vtb.tbv .tb-e1{min-width:12.5em}
   html.ev-v.tb #host .nv.nv .vtb.tbv .tb-sr{left:11px;right:11px;width:auto;margin-left:0;height:54px;bottom:14px;padding:0 5px;justify-content:flex-start;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 46px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 46px),transparent)}
@@ -94,7 +98,7 @@ html.ev-v #host .vtb .tb-len{position:absolute;z-index:0;left:0;top:50%;height:c
 }
 
 /* ───────── l'encre bleue : tout ce qui est écrit dans un encart. Le rouge reste celui de ce qu'on choisit, l'ivoire celui de ce qui est écrit sur une peinture ───────── */
-html.ev-b #host .pv-ct :is(.up-pi,.tg-at,.iv,.iv>.iv-in,.nv.bz-nv,.phr,.bz,.vit,.vtb){--ink:var(--ev-e);--mo:var(--ev-e);--dk:var(--ev-e2);--dim:var(--ev-e2)}
+html.ev-b #host .pv-ct :is(.up-pi,.tg-at,.iv,.iv>.iv-in,.nv.bz-nv,.phr,.bz,.vtb){--ink:var(--ev-e);--mo:var(--ev-e);--dk:var(--ev-e2);--dim:var(--ev-e2)}
 /* le Lexique */
 html.ev-b #host#host .up-pi :is(.lp-h,.lp-h span,.lp-h em,.up-to,.lp-tx a,.lp-tx p,.lp-ec b,.lp-et span){color:var(--ev-e)!important}
 html.ev-b #host#host .up-pi :is(.lp-ss,.lp-gs,.lp-fa,.lp-tx em,.lp-ec span){color:var(--ev-e2)!important}
@@ -107,10 +111,11 @@ html.ev-b #host .iv :is(.iv-t,.iv-ph,.iv-k,.iv-c,.iv-c b,.iv-c sup){color:var(--
 /* À quoi sert un bijou ? */
 html.ev-b #host .nv .bz-lu:not(.bz-lf) :is(.bz-g,.bz-q){color:var(--ev-e)}
 html.ev-b #host .nv .bz-lu:not(.bz-lf) :is(.bz-ca,.bz-ca b){color:var(--ev-e2)}
-/* le Cabinet */
-html.ev-b #host .nv.nv .vit :is(.mj,.mj i){color:var(--ev-e)!important}html.ev-b.cb #host .nv.nv .vit .cb-cr{color:var(--ev-e2)}
+/* le Cabinet : 31 décembre, 10 h 36, « pas sur verre, et texte noir ». Ni lame ni encre bleue : le meuble est posé à même le papier, tout est écrit en noir */
+html.ev #host .pv-ct .vit{--ink:#171412;--mo:#171412;--dk:#26211D;--dim:#26211D}
+html.ev #host .nv.nv .vit :is(.mj,.mj i){color:#171412!important}html.ev.cb #host .nv.nv .vit .cb-cr{color:#26211D}
 /* sur les cartes du Voyage, posées à même la peinture, un bleu plus profond : il se lit aussi sur le rouge */
 html.ev-b #host .pv-ct .vtb .tb-fi{--ink:#1A2B48;--dk:#24344F}
 /* au verre seul, les grands titres passent du sable à l'encre noire, pour se lire dans la vitre */
-html.ev-v:not(.ev-b) #host .pv-ct :is(.iv,.nv.bz-nv,.vit){--mo:#26221E}
-html.ev-v:not(.ev-b) #host#host :is(.tg-at .at-lt,.tg-at .at-lt em,.vit .mj,.vit .mj i,.bz-lu:not(.bz-lf) .bz-g){color:#26221E!important}
+html.ev-v:not(.ev-b) #host .pv-ct :is(.iv,.nv.bz-nv){--mo:#26221E}
+html.ev-v:not(.ev-b) #host#host :is(.tg-at .at-lt,.tg-at .at-lt em,.bz-lu:not(.bz-lf) .bz-g){color:#26221E!important}
