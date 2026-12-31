@@ -9,7 +9,8 @@
   /* 9 h 57, « propose plus beau » : ?nv=2 taillé à facettes, ?nv=3 traversé par la lumière de la pierre, ?nv=4 coupé par le bord d'une vitre ; 1, la découpe droite */
   /* 10 h 08, « fais plus élégant » : ?nv=5 plein au-dessus du verre, au trait dessous ; ?nv=6 tout au trait. Ni flou ni relief ; le nom est remonté, il ne touche plus le texte de droite */
   /* 10 h 16, « j'aime le trait, propose mieux » : ?nv=7 le trait continue à travers la pierre, ?nv=8 le double filet, ?nv=9 la taille-douce ; le trait se dessine en partant de la pierre */
-  var MODE = +((location.search.match(/[?&]nv=([1-9])/) || [])[1] || 1);
+  /* 10 h 31, « non, propose mieux : la couleur initiale avec un effet impression gravé dans le verre » : ?nv=10 gravé mat, ?nv=11 taillé en creux, ?nv=12 gravé, cerné d'un trait incisé */
+  var MODE = +((location.search.match(/[?&]nv=(\d+)/) || [])[1] || 10);
   var host = B.host, large = matchMedia('(min-width:761px)');
   function calcul() {
     onmessage = function (m) {
@@ -25,6 +26,7 @@
       var G = flou(A, Math.max(1, Math.round(1.1 * u))), O = flou(A, Math.max(1, Math.round(2.4 * u))), O2 = flou(A, Math.max(2, Math.round(6 * u)));
       var out = new Uint8ClampedArray(N * 4);
       if (o.m === 2) { facettes(); return fin(); }
+      if (o.m > 9) { grave(); return fin(); }
       if (o.m > 4) { trait(); return fin(); }
       if (o.m === 4) { vitre(); return fin(); }
       var c = o.c, vx = o.vx, vy = o.vy, K = o.k, P = 8, LX = -.42, LY = -.91;
@@ -76,6 +78,22 @@
           }
           if (!tout) { var bd = Math.min(1, Math.min(x, W - 1 - x) / (200 * u)); bd = bd * bd * (3 - 2 * bd); var w = d >= 0 && d < 1 ? .9 * bd : 0, om = d < 0 && d > -7 ? .1 * Math.exp(d / 2) * bd : 0, k = w || om, q = w ? [255, 254, 250] : [74, 60, 40];
             if (k) { var zz = z * (1 - k) + k; r = (r * z * (1 - k) + q[0] * k) / zz; v = (v * z * (1 - k) + q[1] * k) / zz; b = (b * z * (1 - k) + q[2] * k) / zz; z = zz; } }
+          i *= 4; out[i] = r; out[i + 1] = v; out[i + 2] = b; out[i + 3] = z * 255;
+        }
+      }
+      /* gravé dans le verre : la couleur d'origine, posée au fond d'un creux peu profond. Le bord tourné vers le jour fait une ombre fine à l'intérieur ; le bord d'en face prend un fil de lumière, juste au dehors */
+      function grave() {
+        var D = distance(), S1 = flou(D, Math.max(1, Math.round(1.2 * u))), c = o.c, C = o.v, V = o.m === 11, T = o.m === 12, LX = -.5, LY = -.866, k = Math.max(1, Math.round(u));
+        for (var y = 2; y < Ht - 2; y++) for (var x = 2; x < W - 2; x++) {
+          var i = y * W + x, a = A[i], g = G[i]; if (g < .004) continue; var d = D[i] / u, r = 0, v = 0, b = 0, z = 0, nx, ny, l, f;
+          if (a > 0) {
+            var o1 = 1 - lit(G, x + LX * 1.5 * u, y + LY * 1.5 * u), o2 = 1 - lit(O2, x + LX * 5 * u, y + LY * 5 * u), om = .3 * o1 + .2 * o2 * o2, cl = 0;
+            if (V) { var gx = (S1[i + k] || 0) - (S1[i - k] || 0), gy = (S1[i + W * k] || 0) - (S1[i - W * k] || 0); l = Math.sqrt(gx * gx + gy * gy) / k; f = (gx * LX + gy * LY) / (l * k + 1e-4) * Math.min(1, l / 1.5); om = .1 * o1 + (f < 0 ? -f * .27 : 0); cl = f > 0 ? f * .42 : 0; }
+            if (T) { om = .12 * o1 + .12 * o2 * o2; var li = Math.max(0, Math.min(1, (.6 - Math.abs(d - 3.6)) * u + .5)), lb = Math.max(0, Math.min(1, (.6 - Math.abs(d - 4.7)) * u + .5)); om += .34 * li; cl = .6 * lb * (1 - li); }
+            var gr = (((x * 73856093) ^ (y * 19349663)) >>> 0) % 997 / 997 - .5; cl += .05 * gr; om -= .03 * gr;   /* le grain du verre dépoli */
+            r = c[0] * (1 - om) + C[0] * om; v = c[1] * (1 - om) + C[1] * om; b = c[2] * (1 - om) + C[2] * om; if (cl > 0) { r += (255 - r) * cl; v += (254 - v) * cl; b += (250 - b) * cl; } z = a;
+          }
+          if (a < 1) { nx = G[i + 1] - G[i - 1]; ny = G[i + W] - G[i - W]; l = Math.sqrt(nx * nx + ny * ny) + 1e-5; f = (nx * LX + ny * LY) / l; if (f > 0) { var h = Math.min(1, g * 3) * (1 - a) * f, zz = z + h * (1 - z); if (zz > 0) { r = (r * z + 255 * h * (1 - z)) / zz; v = (v * z + 254 * h * (1 - z)) / zz; b = (b * z + 251 * h * (1 - z)) / zz; } z = zz; } }
           i *= 4; out[i] = r; out[i + 1] = v; out[i + 2] = b; out[i + 3] = z * 255;
         }
       }
