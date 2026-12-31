@@ -141,3 +141,4 @@ html.tb .tbv .tb-anc.fin{opacity:0}
   html.tb .tbv .tb-sr button{flex:none;font-size:17px;padding:10px 0}
   html.tb .tbv:has(.tb-sr) .tb-bas{bottom:62px}
 }
+html.tb:not(.ev-v) .tbv .tb-len{display:none}
