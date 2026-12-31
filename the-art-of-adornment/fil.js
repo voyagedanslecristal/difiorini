@@ -107,7 +107,9 @@
     /* d'abord tout lire */
     var h = innerHeight, m = h * .45, v = q('.pv-ct .vit', host), fin = v ? v.getBoundingClientRect().bottom : 1e6, T = P.map(function (p) { return p.el.getBoundingClientRect().top - m; });
     /* la barre paraît, d'un fondu, quand la feuille de la première partie touche la barre du haut */
-    var vis = H.classList.contains('nv-une') && haut(P[0].el) <= Math.max(48, nav) + (H.classList.contains('fv-vu') ? 40 : 24) && fin > h * .55; H.classList.toggle('fv-vu', vis); if (!vis) { pose = false; return; }
+    /* « quand on rentre dans le tableau, les menus de côté doivent disparaître » (31 décembre) : tb-dep, posé par tableau.js dès que l'on avance dans la peinture ; elle revient quand on en ressort ou que le tableau s'en va */
+    var tb = q('.pv-ct .vtb.tb-dep', host), rt = tb && tb.getBoundingClientRect(), dedans = rt && rt.top < h * .5 && rt.bottom > h * .5;
+    var vis = !dedans && H.classList.contains('nv-une') && haut(P[0].el) <= Math.max(48, nav) + (H.classList.contains('fv-vu') ? 40 : 24) && fin > h * .55; H.classList.toggle('fv-vu', vis); if (!vis) { pose = false; return; }
     var nh = Math.round(B.nav.getBoundingClientRect().bottom), TQ = Q.map(function (x) { return x.el.getBoundingClientRect().top - m; });
     /* on n'ouvre une partie, et on n'en ressort, qu'après 12 px : à la frontière, rien ne clignote */
     var i = 0, j = 0, g = 0; T.forEach(function (y, k) { if (y <= (k <= I ? 12 : 0)) i = k; }); TQ.forEach(function (y, k) { if (y <= (k < V ? 12 : 0)) g = k + 1; });
