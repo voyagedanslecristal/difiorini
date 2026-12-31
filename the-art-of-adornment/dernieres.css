@@ -45,4 +45,38 @@ html.bd.dq3 #host .hr-f .hr-lt{display:inline;margin:0;font-family:'EB Garamond'
 html.bd.dq3 #host .hr-f .hr-l a.on .hr-lt{display:block;font-family:'Libre Caslon Display','EB Garamond','Noto Serif SC',serif;font-style:normal;font-size:clamp(34px,min(3.9vw,7vh),60px);line-height:1.06;letter-spacing:-.5px;white-space:nowrap}
 html.bd.dq3 #host .hr-f .dq-s{display:none;font:italic 21px/1.4 'EB Garamond','Noto Serif SC',serif;color:rgba(255,255,255,.93);margin-top:12px}
 html.bd.dq3 #host .hr-f .hr-l a.on .dq-s{display:block}
+
+/* ---- deuxième tour (31 déc.) : plus fin ---- */
+/* l'intitulé en petites capitales de Garamond, comme « Lire l'article » */
+html.dq4 #host .hr-f .dq-e span,html.dq5 #host .hr-f .dq-e span{font:500 13px 'EB Garamond','Noto Serif SC',serif;letter-spacing:.24em;color:#FFFAEE}
+html.bd.dq4 #host .hr-f .hr-l a::before,html.bd.dq5 #host .hr-f .hr-l a::before,html.bd.dq6 #host .hr-f .hr-l a::before{display:none}
+html.bd.dq4 #host .hr-f .hr-l a,html.bd.dq5 #host .hr-f .hr-l a,html.bd.dq6 #host .hr-f .hr-l a{color:rgba(255,250,238,.56);transition:color .9s ease}
+html.bd.dq4 #host .hr-f .hr-l a.on,html.bd.dq5 #host .hr-f .hr-l a.on,html.bd.dq6 #host .hr-f .hr-l a.on,html.bd.dq4 #host .hr-f .hr-l a:hover,html.bd.dq5 #host .hr-f .hr-l a:hover,html.bd.dq6 #host .hr-f .hr-l a:hover{color:#fff}
+html.bd.dq4 #host .hr-f .hr-lk,html.bd.dq5 #host .hr-f .hr-lk,html.bd.dq6 #host .hr-f .hr-lk{opacity:.6;transition:opacity .9s ease}
+html.bd.dq4 #host .hr-f .hr-l a.on .hr-lk,html.bd.dq5 #host .hr-f .hr-l a.on .hr-lk,html.bd.dq6 #host .hr-f .hr-l a.on .hr-lk{opacity:1}
+
+/* 4. sous verre : une plaque de verre claire posée au pied du tableau */
+html.bd.dq4 #host .hr-f .hr-b{bottom:52px!important}
+html.dq4 #host .hr-f .dq-e{position:relative;margin-top:44px}
+html.dq4 #host .hr-f .dq-e::after{display:none}
+html.dq4 #host .hr-f .dq-e::before{content:'';position:absolute;z-index:-1;left:-26px;right:-26px;top:-19px;height:calc(100% + var(--dqh,70px) + 38px);border-radius:10px;background:linear-gradient(180deg,rgba(255,250,238,.13),rgba(255,250,238,.06));-webkit-backdrop-filter:blur(9px) brightness(1.16);backdrop-filter:blur(9px) brightness(1.16);box-shadow:inset 0 0 0 .6px rgba(255,255,255,.34),inset 0 1px 0 rgba(255,255,255,.72),inset 0 -1px 0 rgba(255,255,255,.3),0 16px 30px -14px rgba(8,5,2,.7)}
+html.bd.dq4 #host .hr-f .hr-l{position:relative;display:flex;justify-content:space-between;gap:18px;padding-top:13px}
+html.bd.dq4 #host .hr-f .hr-lt{font-size:calc(19.5px*var(--bde,1))}
+
+/* 5. le cartouche : tout est centré, l'intitulé coupe le filet en son milieu */
+html.dq5 #host .hr-f .dq-e{justify-content:center;gap:22px;margin-top:30px}
+html.dq5 #host .hr-f .dq-e::before{content:'';flex:1;height:1px;background:rgba(255,255,255,.4)}
+html.bd.dq5 #host .hr-f .hr-l{display:flex;justify-content:space-between;gap:18px;padding-top:18px;text-align:center}
+html.bd.dq5 #host .hr-f .hr-lt{font-size:calc(19.5px*var(--bde,1));margin-top:8px}
+html.bd.dq5 #host .hr-f .hr-l a::after{content:'';position:absolute;left:50%;bottom:-11px;width:34px;margin-left:-17px;height:1px;background:#fff;transform:scaleX(0);transition:transform .9s cubic-bezier(.3,.6,.2,1)}
+html.bd.dq5 #host .hr-f .hr-l a.on::after{transform:none}
+html.bd.dq5 #host .hr-f .hr-b{bottom:46px!important}
+
+/* 6. l'intitulé en italique : une ligne écrite, puis les titres en romain */
+html.dq6 #host .hr-f .dq-e{display:block;margin-top:30px;padding-bottom:11px;border-bottom:1px solid rgba(255,255,255,.4)}
+html.dq6 #host .hr-f .dq-e::after{display:none}
+html.dq6 #host .hr-f .dq-e span{font:italic 400 25px/1 'EB Garamond','Noto Serif SC',serif;letter-spacing:0;text-transform:none;color:#FFFAEE}
+html.bd.dq6 #host .hr-f .hr-l{display:flex;justify-content:space-between;gap:18px;padding-top:15px}
+html.bd.dq6 #host .hr-f .hr-lt{font-family:'Libre Caslon Text','EB Garamond','Noto Serif SC',serif;font-style:normal;font-size:calc(16.5px*var(--bde,1));line-height:1.3;letter-spacing:-.1px;margin-top:8px}
+html.bd.dq6 #host .hr-f .hr-b{bottom:42px!important}
 }
