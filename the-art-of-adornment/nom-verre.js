@@ -8,7 +8,8 @@
   var B = window.TAOA, H = document.documentElement; if (!B || !B.host || !window.Worker || !window.MutationObserver || !H.classList.contains('ev-v')) return;
   /* 9 h 57, « propose plus beau » : ?nv=2 taillé à facettes, ?nv=3 traversé par la lumière de la pierre, ?nv=4 coupé par le bord d'une vitre ; 1, la découpe droite */
   /* 10 h 08, « fais plus élégant » : ?nv=5 plein au-dessus du verre, au trait dessous ; ?nv=6 tout au trait. Ni flou ni relief ; le nom est remonté, il ne touche plus le texte de droite */
-  var MODE = +((location.search.match(/[?&]nv=([1-6])/) || [])[1] || 1);
+  /* 10 h 16, « j'aime le trait, propose mieux » : ?nv=7 le trait continue à travers la pierre, ?nv=8 le double filet, ?nv=9 la taille-douce ; le trait se dessine en partant de la pierre */
+  var MODE = +((location.search.match(/[?&]nv=([1-9])/) || [])[1] || 1);
   var host = B.host, large = matchMedia('(min-width:761px)');
   function calcul() {
     onmessage = function (m) {
@@ -60,12 +61,18 @@
         return F;
       }
       function trait() {
-        var D = distance(), Y = o.y, C = o.v, tout = o.m === 6; for (var y = 0; y < Ht; y++) for (var x = 0; x < W; x++) {
+        var D = distance(), Y = o.y, C = o.v, tout = o.m >= 6, Q = o.m === 9 ? flou(D, Math.max(1, Math.round(1.4 * u))) : null; for (var y = 0; y < Ht; y++) for (var x = 0; x < W; x++) {
           var i = y * W + x, a = A[i], d = (y - Y) / u, z = 0, r = C[0], v = C[1], b = C[2];
           if (a > 0) {
             var c = a * Math.max(0, Math.min(1, (1.15 - D[i] / u) * u + .5)), sous = tout ? 1 : Math.max(0, Math.min(1, d * u + .5));
             var plein = .3 + .16 * Math.max(0, Math.min(1, 1 + d / (o.cap / u * .64)));   /* la teinte se dépose vers le bord du verre */
             z = a * plein * (1 - sous) + (c * .62 + (a - c) * (tout ? .05 : .035)) * sous;
+            if (o.m >= 7) {
+              var pres = Math.exp(-Math.pow((x - W / 2) / u / 430, 2)), e = D[i] / u, enc = c;
+              if (o.m === 8) enc = Math.max(c, .8 * a * Math.max(0, Math.min(1, (.5 - Math.abs(e - 4.1)) * u + .5)));
+              if (o.m === 9) { var gx = Q[i + 1] - Q[i - 1] || 0, gy = Q[i + W] - Q[i - W] || 0, l = Math.sqrt(gx * gx + gy * gy) + 1e-4, f = (gx * -.7 + gy * -.7) / l * Math.min(1, l / 1.2), om9 = Math.max(.1, Math.min(.62, .33 - .34 * f)), ph = Math.abs(((y / u) % 3.2) - 1.6); enc = Math.max(c, .86 * a * Math.max(0, Math.min(1, (om9 * 1.6 - ph) * u + .5))); }
+              z = enc * (.52 + .3 * pres);
+            }
           }
           if (!tout) { var bd = Math.min(1, Math.min(x, W - 1 - x) / (200 * u)); bd = bd * bd * (3 - 2 * bd); var w = d >= 0 && d < 1 ? .9 * bd : 0, om = d < 0 && d > -7 ? .1 * Math.exp(d / 2) * bd : 0, k = w || om, q = w ? [255, 254, 250] : [74, 60, 40];
             if (k) { var zz = z * (1 - k) + k; r = (r * z * (1 - k) + q[0] * k) / zz; v = (v * z * (1 - k) + q[1] * k) / zz; b = (b * z * (1 - k) + q[2] * k) / zz; z = zz; } }
@@ -105,8 +112,22 @@
   var cle = '', num = 0, cv, att = 0, brouillon = document.createElement('canvas');
   tr.onmessage = function (m) {
     var o = m.data; if (o.n !== num || !cv || !cv._p) return; var p = cv._p; cv.width = o.w; cv.height = o.h; cv.getContext('2d').putImageData(new ImageData(o.d, o.w, o.h), 0, 0);
-    ['left', 'top', 'width', 'height'].forEach(function (k, i) { cv.style[k] = p[i] + 'px'; }); cv.classList.add('la'); cv.parentNode.classList.add('nv-ok');
+    ['left', 'top', 'width', 'height'].forEach(function (k, i) { cv.style[k] = p[i] + 'px'; }); cv.classList.add('la'); cv.parentNode.classList.add('nv-ok'); if (MODE === 7) travers();
   };
+  /* le trait qui continue sur la pierre : à chaque image, le même contour, clair sur une pierre sombre et foncé sur une pierre claire, découpé par la silhouette de la pierre */
+  var tv, clair = document.createElement('canvas'), tourne = 0, teint = [255, 250, 238];
+  function travers() {
+    var x = clair.getContext('2d'); clair.width = cv.width; clair.height = cv.height; x.drawImage(cv, 0, 0); x.drawImage(cv, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = 'rgb(' + teint.map(Math.round) + ')'; x.fillRect(0, 0, clair.width, clair.height);
+    if (!tourne) { tourne = 1; image(); }
+  }
+  function image() {
+    var sn = cv && cv.parentNode, p = sn && sn.querySelector('.lp-p'); if (!p || !document.contains(p) || !large.matches) { tourne = 0; if (tv) tv.remove(); return; }
+    requestAnimationFrame(image); var g = p.querySelector('canvas'), a = p.getBoundingClientRect(); if (a.bottom < 0 || a.top > innerHeight || !a.width) return;
+    if (!tv || tv.parentNode !== p) { tv = document.createElement('canvas'); tv.className = 'lp-tv'; tv.setAttribute('aria-hidden', 'true'); p.appendChild(tv); }
+    if (tv.width !== g.width) { tv.width = g.width; tv.height = g.height; }
+    var b = sn.getBoundingClientRect(), q = cv._p, z = b.width / sn.offsetWidth || 1, e = tv.width / a.width, x = tv.getContext('2d'); x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, tv.width, tv.height);
+    if (!cv.classList.contains('la')) return; x.drawImage(clair, (b.left + q[0] * z - a.left) * e, (b.top + q[1] * z - a.top) * e, q[2] * z * e, q[3] * z * e); x.globalCompositeOperation = 'destination-in'; x.drawImage(g, 0, 0);
+  }
   tr.onerror = function () { num = -1; if (cv && cv.parentNode) cv.parentNode.classList.remove('nv-ok'); };
   function teinte(s) { var m = (s || '').match(/[\d.]+/g); return m && m.length > 2 ? m.slice(0, 3).map(Number) : [185, 169, 143]; }
   /* la couleur du cœur de la pierre : sombre, un peu éteinte, jamais criarde */
@@ -125,7 +146,8 @@
     w = Math.ceil((gn.offsetWidth + 2 * Mx) * u);
     brouillon.width = w; brouillon.height = h; x.font = '400 ' + fs * u + 'px ' + st.fontFamily; x.textBaseline = 'alphabetic'; var mt = x.measureText('E'), as = mt.fontBoundingBoxAscent, de = mt.fontBoundingBoxDescent, cap = mt.actualBoundingBoxAscent, pied = (M + haut) * u + (gn.offsetHeight * u - as - de) / 2 + as;
     x.fillText(gn.textContent.toLocaleUpperCase(B.lang ? B.lang() : 'fr'), (Mx + gn.offsetWidth * (1 - plafond) / 2) * u, pied);
-    var c = teinte(col), src = x.getImageData(0, 0, w, h).data;
+    var c = teinte(col); if (c[0] * .3 + c[1] * .59 + c[2] * .11 > 165) teint = profonde(c); else teint = [255, 250, 238];
+    var src = x.getImageData(0, 0, w, h).data;
     cv._p = [(r.left - s.left) / z - Mx, (r.top - s.top) / z - M - haut - lift, w / u, h / u];
     /* le papier au fond, à peine teinté de la pierre ; la tranche, le vert gris du verre mêlé à la même teinte */
     tr.postMessage({ m: MODE, p: [236, 227, 209], v: profonde(c), y: pied - cap * (MODE > 4 ? .42 : .36), cap: cap, n: ++num, w: w, h: h, src: src, u: u, k: .0078, vx: w / 2, vy: h * .5 - fs * u * 1.35, c: [224, 213, 192].map(function (v, i) { return v * .86 + c[i] * .14; }), t: [192, 199, 187].map(function (v, i) { return v * .82 + c[i] * .18; }) }, [src.buffer]);
