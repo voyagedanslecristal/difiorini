@@ -367,6 +367,7 @@
     /* le texte à la lueur (sa demande du 22 décembre au soir : « le texte doit être beige et passer au noir quand la souris (et la flamme) passent ») :
        avec une souris, chaque lettre du titre, la phrase et les légendes portent une nappe d'encre que le script tient sous la flamme (bizmoune.css, .bz-lf) ; quand la souris mène la flamme,
        le texte est donc noir là où tombe sa lumière, beige ailleurs. Tant que la flamme suit son chemin le long du collier, sans la souris, tout le texte reste beige.
+       Depuis le 31 décembre (« ce texte doit devenir noir quand on passe dessus », puis « ou rendre rouge ocre », choisi), l'encre part de la flamme et gagne tout le texte, et elle a le rouge ocre de la paroi, même quand les autres encarts sont à l'encre bleue.
        LT : ces textes et leur place dans la scène ; lt : la dernière nappe posée.
        Sans souris, rien de cela : le titre reste beige, la phrase et les légendes passent à l'encre dès qu'elles sont montées dans l'écran (.mid).
        Il en va de même sur la mise en page étroite, celle du téléphone (.bz-te), même avec une souris (une fenêtre d'ordinateur resserrée) : le texte y est petit devant le faisceau, la flamme
@@ -466,9 +467,11 @@
     /* la nappe d'encre : pleine au cœur du faisceau, elle s'efface vers son bord, comme la lumière sur la roche ; dy : ce dont les grandes lettres ont glissé (la profondeur) */
     function encre(dy) {
       if (!LT) return;
-      var fx = c.fx, fy = c.fy, fi = c.fi * c.fm, R = c.fr * 1.45, Ry = R * RG.ry, i, o, x, y, ex, ey, v, k, f;
+      var fx = c.fx, fy = c.fy, fi = c.fi * c.fm, fn = c.fn || 0, R = c.fr * 1.45, Ry, i, o, x, y, ex, ey, v, k, f;
+      /* l'encre gagne tout le texte (fn : de 0, la nappe de la flamme, à 1, le bloc entier). Une fois qu'elle a tout gagné, elle ne suit plus la souris : rien à repeindre */
+      R += (c.W * 2.6 - R) * fn * fn; Ry = R * RG.ry; if (fn >= 1) { fx = c.W / 2; fy = G.H / 2; dy = 0; }
       if (lt && Math.abs(fx - lt[0]) < .5 && Math.abs(fy - lt[1]) < .5 && Math.abs(fi - lt[2]) < .01 && Math.abs(dy - lt[3]) < .5 && R === lt[4]) return; lt = [fx, fy, fi, dy, R];
-      if (Math.abs(fi - nf) >= .01) { nf = fi; np = []; for (k = 0; k <= 10; k++) { f = k < 2 ? k * .58 : .58 + (k - 1) * .42 / 9; np.push('rgba(' + (window.TAOA_ENCRE || '38,34,30') + ',' + ((f <= .58 ? 1 : 1 - ease((f - .58) / .42)) * fi).toFixed(3) + ') ' + (f * 100).toFixed(1) + '%'); } np = np.join(','); }
+      if (Math.abs(fi - nf) >= .01) { nf = fi; np = []; for (k = 0; k <= 10; k++) { f = k < 2 ? k * .58 : .58 + (k - 1) * .42 / 9; np.push('rgba(' + '146,56,24' + ',' + ((f <= .58 ? 1 : 1 - ease((f - .58) / .42)) * fi).toFixed(3) + ') ' + (f * 100).toFixed(1) + '%'); } np = np.join(','); }
       for (i = 0; i < LT.length; i++) {
         o = LT[i]; x = fx - o.x; y = fy - o.y - (o.g ? dy : 0); ex = Math.max(0, -x, x - o.w) / R; ey = Math.max(0, -y, y - o.h) / Ry;
         /* hors de portée de la flamme : le texte garde son beige, rien à peindre */
@@ -539,9 +542,11 @@
       /* la souris a bougé sur la feuille (mx, my : sa place dans la scène) : la flamme vient à elle et la suit de près, où qu'elle aille, sur la roche, le titre, la phrase ou les légendes.
          Si la page défile ensuite d'un quart d'écran sans que la souris bouge, ou si la souris quitte la feuille, la flamme reprend son chemin */
       if (MS.on && Math.abs(window.pageYOffset - MS.sy) > innerHeight * .22) MS.on = 0;
-      var ms = MS.on && mx >= 0 && mx <= c.W && my >= -c.T && my <= c.Hs - c.T ? 1 : 0; if (ms) { X = mx; Y = my; v = 11; }
+      var ms = MS.on && mx >= 0 && mx <= c.W && my >= Math.min(-c.T, LT && LT.length ? LT[0].y : 0) && my <= c.Hs - c.T ? 1 : 0; if (ms) { X = mx; Y = my; v = 11; }
       /* fm : la flamme est à la souris (de 0 à 1, en un quart de seconde) ; c'est alors seulement que le texte passe à l'encre sous elle (encre()) */
       if (c.fx == null || calme || (window.BZ_T != null && !window.BZ_F)) { c.fx = X; c.fy = Y; c.fm = ms; } else { k = 1 - Math.exp(-dt * v); c.fx += (X - c.fx) * k; c.fy += (Y - c.fy) * k; c.fm += (ms - c.fm) * (1 - Math.exp(-dt * 6)); if (Math.abs(ms - c.fm) < .004) c.fm = ms; }
+      /* fn : l'encre qui gagne, en trois quarts de seconde ; quand la souris s'en va, tout le texte s'éclaircit ensemble, et la nappe ne se resserre qu'une fois effacée */
+      if (calme || (window.BZ_T != null && !window.BZ_F)) c.fn = ms; else if (ms) c.fn = Math.min(1, (c.fn || 0) + dt / .75); else if (c.fm <= .01) c.fn = 0;
       c.fr = c.W * (G.tel ? RG.R * 1.55 : RG.R); c.fi = calme ? 1 : ease(p / .07);
       if (gf) { gf.setAttribute('cx', c.fx.toFixed(1)); gf.setAttribute('cy', c.fy.toFixed(1)); gf.setAttribute('r', (c.fr * 1.7).toFixed(1)); }
     }

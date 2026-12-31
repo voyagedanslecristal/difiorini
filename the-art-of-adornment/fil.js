@@ -1,13 +1,16 @@
 /* The Art of Adornment · LE FIL, au bord gauche de la une (choisi par Laura-Rachel le 29 décembre 2026 : « Le fil au bord »).
    Un trait fin et continu contre la fenêtre ; les cinq rubriques à la verticale, en petites capitales, juste à côté. À mesure que l'on descend,
-   l'encre longe le trait et passe dans les lettres de la rubrique ; son encart (Lexique, Atlas…) paraît à la suite dès qu'elle s'ouvre, en italique, et s'écrit jusqu'à ce qu'on y arrive.
+   le rouge glisse jusqu'à la rubrique ; son encart (Lexique, Atlas…) paraît à la suite dès qu'elle s'ouvre, en italique.
    Rien ne pâlit. Ni or ni lueur. À partir de 1100 px ; le téléphone n'en a pas. ?fv=0 le retire.
    29 décembre, pour que l'on comprenne l'organisation de la revue : le fil commence dès la une, « À la une » en petites capitales, puis Opinion et Sélection en italique
    (elles sont à part des rubriques, comme des encarts) ; et, sur ses mots, « Voyage dans un tableau et Cabinet de curiosités est séparé, et ne doit pas être relié
    à Homo adornatus » : après un blanc, chacun de ces deux noms s'écrit seul au pied du fil quand on y arrive (Q), Homo adornatus ne garde que « À quoi sert un bijou ? ».
    30 décembre, « la barre sur la gauche bug un peu, corrige les sursauts et les bugs » : la barre n'est construite qu'une fois (elle se refaisait à chaque frémissement d'une feuille) ;
    ses mots sont posés par transform, sur des places calculées, et y glissent d'un mouvement continu ; au-dessus de la partie ouverte rien ne bouge ;
-   depuis que la barre a son fond, les mots ne s'effacent plus sur les peintures. */
+   depuis que la barre a son fond, les mots ne s'effacent plus sur les peintures.
+   31 décembre, « des mots qui disparaissent » (Héritage vivant, dans Safari, à sa place mais invisible) : les lettres étaient peintes par un fond découpé à leur forme (background-clip:text),
+   sur des calques à part ; Safari oublie parfois de les repeindre. RÈGLE : ici, rien que du texte ordinaire, d'une couleur pleine, jamais de fond découpé, de will-change ni de translate3d.
+   L'encre qui descendait de lettre en lettre s'arrête donc : le nom de la partie ouverte passe au rouge d'un seul fondu. */
 (function () {
   'use strict';
   var B = window.TAOA, H = document.documentElement; if (!B || !B.host || /[?&]fv=0/.test(location.search)) return;
@@ -97,30 +100,26 @@
     if (m.y === m.b && !m.v) return false; var w = 8.5, e = m.y - m.b, t = m.v + w * e, k = Math.exp(-w * dt); m.y = m.b + (e + t * dt) * k; m.v = (m.v - w * t * dt) * k;
     if (Math.abs(m.y - m.b) < .08 && Math.abs(m.v) < 2) { m.y = m.b; m.v = 0; } return true;
   }
-  function encre(m, u) { u = (u * 130 - 15).toFixed(1) + '%'; if (m.u !== u) { m.u = u; m.x.style.setProperty('--u', u); } }
-  function borne(u) { return Math.max(0, Math.min(1, u)); }
 
   function pas(t) {
     requestAnimationFrame(pas); if (!box || !P.length || !large.matches) return;
     var dt = Math.min(.25, (t - der) / 1000 || 0); der = t;
     /* d'abord tout lire */
     var h = innerHeight, m = h * .45, v = q('.pv-ct .vit', host), fin = v ? v.getBoundingClientRect().bottom : 1e6, T = P.map(function (p) { return p.el.getBoundingClientRect().top - m; });
-    var vis = H.classList.contains('nv-une') && T[0] < h * .2 && fin > h * .55; H.classList.toggle('fv-vu', vis); if (!vis) { pose = false; return; }
-    var nh = Math.round(B.nav.getBoundingClientRect().bottom), t0 = haut(P[0].el), TQ = Q.map(function (x) { return x.el.getBoundingClientRect().top - m; });
+    /* la barre paraît, d'un fondu, quand la feuille de la première partie touche la barre du haut */
+    var vis = H.classList.contains('nv-une') && haut(P[0].el) <= Math.max(48, nav) + (H.classList.contains('fv-vu') ? 40 : 24) && fin > h * .55; H.classList.toggle('fv-vu', vis); if (!vis) { pose = false; return; }
+    var nh = Math.round(B.nav.getBoundingClientRect().bottom), TQ = Q.map(function (x) { return x.el.getBoundingClientRect().top - m; });
     /* on n'ouvre une partie, et on n'en ressort, qu'après 12 px : à la frontière, rien ne clignote */
     var i = 0, j = 0, g = 0; T.forEach(function (y, k) { if (y <= (k <= I ? 12 : 0)) i = k; }); TQ.forEach(function (y, k) { if (y <= (k < V ? 12 : 0)) g = k + 1; });
-    /* l'encart de la rubrique : le premier dès l'ouverture, puis le suivant quand le précédent est passé ; son encre avance jusqu'à ce qu'on y arrive */
+    /* l'encart de la rubrique : le premier dès l'ouverture, puis le suivant quand le précédent est passé */
     var E = P[i].e.map(function (e) { return e.el.getBoundingClientRect(); }); E.forEach(function (b, k) { if (k && E[k - 1].bottom <= m + (i === I && k <= J ? 12 : 0)) j = k; });
     /* puis écrire */
     if (nh !== nav) { nav = nh; H.style.setProperty('--fv-h', Math.max(48, nh) + 'px'); }
     if (i !== I || j !== J || g !== V) { I = i; J = j; V = g; places(); }
-    if (E[j]) { var d0 = j ? E[j - 1].bottom - m : T[i], d1 = E[j].top - m; encre(P[i].e[j].o, d1 <= d0 ? 1 : borne(-d0 / (d1 - d0))); }
-    Q.forEach(function (x, k) { encre(x.o, borne(.35 - TQ[k] / (h * .3))); }); P.forEach(function (p, n) { encre(p.m, n ? borne(1 - T[n] / (h * .3)) : 1); });
     if (!pose) { M.concat(G).forEach(function (o) { o.y = o.b; o.v = 0; }); }
-    M.forEach(function (o) { if (o.fixe) return; if (glisse(o, dt) || !pose) o.x.style.transform = 'translate3d(0,' + o.y.toFixed(2) + 'px,0)'; });
-    var a = glisse(G[0], dt), b = glisse(G[1], dt); if (a || b || !pose) rouge.style.transform = 'translate3d(0,' + G[0].y.toFixed(2) + 'px,0) scaleY(' + Math.max(0, G[1].y - G[0].y).toFixed(2) + ')'; pose = true;
-    /* tout commence avec la feuille de la première partie */
-    var c = Math.max(0, Math.round(t0)); if (c !== box.c) { box.c = c; var o = Math.max(48, nav); fond.style.transform = 'translate3d(0,' + Math.max(0, c - o) + 'px,0)'; ax.style.clipPath = c > o + 24 ? 'inset(' + (c - o - 24) + 'px 0 0 0)' : 'none'; }
+    /* en route par transform, à l'arrivée par top : au repos, un texte ordinaire */
+    M.forEach(function (o) { if (o.fixe) return; if (glisse(o, dt) || !pose) { var la = o.y === o.b; o.x.style.top = la ? o.b + 'px' : '0'; o.x.style.transform = la ? 'none' : 'translate(0,' + o.y.toFixed(2) + 'px)'; } });
+    var a = glisse(G[0], dt), b = glisse(G[1], dt); if (a || b || !pose) rouge.style.transform = 'translate(0,' + G[0].y.toFixed(2) + 'px) scaleY(' + Math.max(0, G[1].y - G[0].y).toFixed(2) + ')'; pose = true;
   }
   function haut(e) { return (q(':scope > .gp-fe', e) || e).getBoundingClientRect().top; }
   setInterval(lire, 700); lire(); pas(0);
