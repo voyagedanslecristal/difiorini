@@ -33,7 +33,8 @@
     ['.vit', '', { fr: ['Cabinet de curiosités', 'Ouvrez un tiroir, au hasard'], en: ['Cabinet of Curiosities', 'Open a drawer, at random'], it: ['Gabinetto delle curiosità', 'Aprite un cassetto, a caso'], zh: ['珍奇柜', '随手拉开一只抽屉'] }],
     ['', R + '/lexique/#encyclopedie', { fr: ['Encyclopédie', 'Les 53 mots de la parure'], en: ['Encyclopaedia', 'The 53 words of adornment'], it: ['Enciclopedia', 'Le 53 parole dell’ornamento'], zh: ['百科', '饰物的五十三个词'] }]
   ];
-  var TROIS = '<svg class="sm-3" width="17" height="11" viewBox="0 0 17 11" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 .6h17M0 5.5h17M0 10.4h17"/></svg>';
+  /* le signe : une table des matières, des lignes inégales et leurs numéros de page (choisi le 31 décembre 2026, à la place des trois traits) */
+  var SIGNE = '<svg class="sm-3" width="18" height="13" viewBox="0 0 18 13" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M0 1.5h12M0 6.5h8.5M0 11.5h12"/><path d="M16 1.5h1.6M16 6.5h1.6M16 11.5h1.6" stroke-width="1.6"/></svg>';
   var LOUPE = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M21 21l-6-6"/></svg>';
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function L() { var l = B.lang(); return T[l] ? l : 'en'; }
@@ -41,7 +42,7 @@
 
   /* ───── le mot dans la barre ───── */
   H.classList.add('sm');
-  btn.innerHTML = TROIS + '<span class="sm-w"></span>'; btn.removeAttribute('data-find'); btn.setAttribute('aria-haspopup', 'dialog'); btn.setAttribute('aria-expanded', 'false');
+  btn.innerHTML = SIGNE + '<span class="sm-w"></span>'; btn.removeAttribute('data-find'); btn.setAttribute('aria-haspopup', 'dialog'); btn.setAttribute('aria-expanded', 'false');
   function mot() { var t = T[L()].so, w = q('.sm-w', btn); if (w.textContent !== t) { w.textContent = t; btn.setAttribute('aria-label', t); } }
   /* le mot prend de la place : les rubriques s'écartent juste de ce qu'il faut, et se resserrent un peu si elles touchent le groupe de droite */
   var att = 0;
@@ -58,7 +59,7 @@
       return [d, trop / (2 * as.length - 1)];
     }
     var r = mesure(); if (!r) return;
-    /* s'il n'y a vraiment pas la place (fenêtre étroite, langue aux noms longs), les trois traits restent seuls */
+    /* s'il n'y a vraiment pas la place (fenêtre étroite, langue aux noms longs), le signe reste seul */
     if (r[1] > 9) { nav.classList.add('sm-seul'); r = mesure() || r; }
     if (r[0]) nav.style.setProperty('--sm-d', r[0].toFixed(1) + 'px'); if (r[1] > 0) nav.style.setProperty('--sm-m', (-Math.min(9, r[1])).toFixed(2) + 'px');
   }
@@ -85,7 +86,7 @@
     lire(); var l = L(), t = T[l], p = PH[l] || {};
     var opn = q('.pv-ct > .nv .mot', host), sen = q('.pv-ct > .nv .n-sel .n-sn > p', host);
     var une = [[t.cv[0], t.cv[1], 'data-g="haut"'], [opn ? opn.getAttribute('aria-label') : (l === 'it' ? 'Opinione' : l === 'zh' ? '观点' : 'Opinion'), t.op, 'data-g="op"'], [sen ? sen.textContent.trim() : (l === 'en' ? 'Selection' : l === 'it' ? 'Selezione' : l === 'zh' ? '精选' : 'Sélection'), t.se, 'data-g="se"']];
-    var h = '<div class="sm-hd"><span class="sm-t">' + TROIS + '<i>' + esc(t.so) + '</i></span><button type="button" class="sm-ch">' + LOUPE + '<span>' + esc(t.ch) + '</span></button><button type="button" class="sm-x">' + esc(t.fe) + ' <i aria-hidden="true">✕</i></button></div>';
+    var h = '<div class="sm-hd"><span class="sm-t">' + SIGNE + '<i>' + esc(t.so) + '</i></span><button type="button" class="sm-ch">' + LOUPE + '<span>' + esc(t.ch) + '</span></button><button type="button" class="sm-x">' + esc(t.fe) + ' <i aria-hidden="true">✕</i></button></div>';
     /* une seule grille : l'étiquette à gauche, puis cinq colonnes ; les entrées de « À la une » et de « À part » tombent sur les colonnes 1, 3 et 5 */
     function trois(c, x, i) { return '<a class="sm-i ' + c + ' sm-c' + (i * 2 + 1) + '" ' + x[2] + '><span class="sm-n">' + esc(x[0]) + '</span><span class="sm-p">' + esc(x[1]) + '</span></a>'; }
     h += '<div class="sm-gr">';
