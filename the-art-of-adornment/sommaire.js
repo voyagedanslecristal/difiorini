@@ -11,13 +11,13 @@
   var btn = nav.querySelector('.hd-s'), bar = nav.querySelector('.hd-2'); if (!btn || !bar) return;
   var RUB = ['heritage', 'diamonds', 'markets', 'maisons', 'clients'];
   var T = {
-    fr: { so: 'Sommaire', sr: 'Sommaire raisonné', fe: 'Fermer', ch: 'Rechercher un essai', une: 'À la une', rub: 'Les cinq <br>rubriques', enc: 'En regard', part: 'Hors-texte', ap: 'À propos', co: 'Contact',
+    fr: { so: 'Sommaire', fe: 'Fermer', ch: 'Rechercher un essai', une: 'À la une', rub: 'Les cinq <br>rubriques', enc: 'En regard', part: 'Hors-texte', ap: 'À propos', co: 'Contact',
       cv: ['En couverture', 'Cinq essais, un par rubrique'], op: 'Trois partis pris, hors rubriques', se: 'Cinq essais à lire d’abord' },
-    en: { so: 'Contents', sr: 'Analytical contents', fe: 'Close', ch: 'Search the essays', une: 'Front page', rub: 'The five <br>sections', enc: 'Alongside', part: 'Plates', ap: 'About', co: 'Contact',
+    en: { so: 'Contents', fe: 'Close', ch: 'Search the essays', une: 'Front page', rub: 'The five <br>sections', enc: 'Alongside', part: 'Plates', ap: 'About', co: 'Contact',
       cv: ['On the cover', 'Five essays, one from each section'], op: 'Three points of view, outside the sections', se: 'Five essays to read first' },
-    it: { so: 'Sommario', sr: 'Sommario ragionato', fe: 'Chiudi', ch: 'Cerca un saggio', une: 'Prima pagina', rub: 'Le cinque <br>sezioni', enc: 'A fronte', part: 'Fuori testo', ap: 'Chi siamo', co: 'Contatti',
+    it: { so: 'Sommario', fe: 'Chiudi', ch: 'Cerca un saggio', une: 'Prima pagina', rub: 'Le cinque <br>sezioni', enc: 'A fronte', part: 'Fuori testo', ap: 'Chi siamo', co: 'Contatti',
       cv: ['In copertina', 'Cinque saggi, uno per sezione'], op: 'Tre prese di posizione, fuori sezione', se: 'Cinque saggi da leggere per primi' },
-    zh: { so: '目录', sr: '分类目录', fe: '关闭', ch: '搜索文章', une: '头版', rub: '五个栏目', enc: '对页', part: '插页', ap: '关于', co: '联系',
+    zh: { so: '目录', fe: '关闭', ch: '搜索文章', une: '头版', rub: '五个栏目', enc: '对页', part: '插页', ap: '关于', co: '联系',
       cv: ['封面', '五篇文章，每栏一篇'], op: '三篇立场鲜明的文章，不属任何栏目', se: '先读这五篇' }
   };
   /* les encarts : le bloc de la une, son nom, sa phrase */
@@ -41,8 +41,8 @@
 
   /* ───── le mot dans la barre ───── */
   H.classList.add('sm');
-  btn.innerHTML = TROIS + '<span class="sm-w"></span><i class="sm-wr"></i>'; btn.removeAttribute('data-find'); btn.setAttribute('aria-haspopup', 'dialog'); btn.setAttribute('aria-expanded', 'false');
-  function mot() { var t = T[L()].so, w = q('.sm-w', btn), r = q('.sm-wr', btn); if (w.textContent !== t) { w.textContent = t; r.textContent = T[L()].sr; r.lang = L() === 'zh' ? 'zh-Hans' : L(); btn.setAttribute('aria-label', T[L()].sr); } }
+  btn.innerHTML = TROIS + '<span class="sm-w"></span>'; btn.removeAttribute('data-find'); btn.setAttribute('aria-haspopup', 'dialog'); btn.setAttribute('aria-expanded', 'false');
+  function mot() { var t = T[L()].so, w = q('.sm-w', btn); if (w.textContent !== t) { w.textContent = t; btn.setAttribute('aria-label', t); } }
   /* le mot prend de la place : les rubriques s'écartent juste de ce qu'il faut, et se resserrent un peu si elles touchent le groupe de droite */
   var att = 0;
   function place() {
@@ -85,7 +85,7 @@
     lire(); var l = L(), t = T[l], p = PH[l] || {};
     var opn = q('.pv-ct > .nv .mot', host), sen = q('.pv-ct > .nv .n-sel .n-sn > p', host);
     var une = [[t.cv[0], t.cv[1], 'data-g="haut"'], [opn ? opn.getAttribute('aria-label') : (l === 'it' ? 'Opinione' : l === 'zh' ? '观点' : 'Opinion'), t.op, 'data-g="op"'], [sen ? sen.textContent.trim() : (l === 'en' ? 'Selection' : l === 'it' ? 'Selezione' : l === 'zh' ? '精选' : 'Sélection'), t.se, 'data-g="se"']];
-    var h = '<div class="sm-hd"><span class="sm-t">' + TROIS + '<i>' + esc(t.sr) + '</i></span><button type="button" class="sm-ch">' + LOUPE + '<span>' + esc(t.ch) + '</span></button><button type="button" class="sm-x">' + esc(t.fe) + ' <i aria-hidden="true">✕</i></button></div>';
+    var h = '<div class="sm-hd"><span class="sm-t">' + TROIS + '<i>' + esc(t.so) + '</i></span><button type="button" class="sm-ch">' + LOUPE + '<span>' + esc(t.ch) + '</span></button><button type="button" class="sm-x">' + esc(t.fe) + ' <i aria-hidden="true">✕</i></button></div>';
     /* une seule grille : l'étiquette à gauche, puis cinq colonnes ; les entrées de « À la une » et de « À part » tombent sur les colonnes 1, 3 et 5 */
     function trois(c, x, i) { return '<a class="sm-i ' + c + ' sm-c' + (i * 2 + 1) + '" ' + x[2] + '><span class="sm-n">' + esc(x[0]) + '</span><span class="sm-p">' + esc(x[1]) + '</span></a>'; }
     h += '<div class="sm-gr">';

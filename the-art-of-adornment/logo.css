@@ -20,7 +20,7 @@ html.nv-une.lg-a nav.tb.tb.tb:not(.ov) .hd-s,html.nv-une.lg-b nav.tb.tb.tb:not(.
 html.nv-une.lg-a nav.tb.tb.tb:not(.ov) .tb-l,html.nv-une.lg-b nav.tb.tb.tb:not(.ov) .tb-l{position:absolute;right:0;top:calc(100% + 24px);bottom:auto;margin:0;transform:translateY(-50%);z-index:3}
 html.nv-une.lg-a nav.tb.tb.tb:not(.ov) .hd-2,html.nv-une.lg-b nav.tb.tb.tb:not(.ov) .hd-2{border-top:.5px solid rgba(38,34,30,.22)}
 
-/* n : le logo seul au centre, « Sommaire raisonné » à gauche, la langue à droite ; les rubriques quittent la barre (la ligne de gauche et le sommaire les donnent). Choisi le 31 décembre 2026 */
+/* n : le logo seul au centre, « Sommaire » à gauche, la langue à droite ; les rubriques quittent la barre (la ligne de gauche et le sommaire les donnent). Choisi le 31 décembre 2026 */
 html.nv-une.lg-n nav.tb.tb.tb:not(.ov) .hd-1{height:58px}
 html.nv-une.lg-n nav.tb.tb.tb:not(.ov) .hd-2{height:58px;visibility:hidden}
 html.nv-une.lg-n nav.tb.tb.tb:not(.ov) .hd-t{display:block!important;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);line-height:0}
