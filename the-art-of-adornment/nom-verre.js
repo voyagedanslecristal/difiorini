@@ -1,0 +1,73 @@
+/* The Art of Adornment · la une, Lexique : LE NOM DE LA PIERRE EST DÉCOUPÉ DANS LA VITRE (31 décembre 2026).
+   9 h 40, Laura-Rachel : « donner l'impression que le texte a été coupé à travers le verre, de façon élégante (le texte = nom de la pierre) » ; 9 h 49 : « plus réaliste et élégant ».
+   La découpe est calculée comme une vraie : la lame a une épaisseur, l'œil est au milieu de l'encart, un peu au-dessus. Le contour du bas de la lame est donc celui du haut, resserré vers ce point :
+   à gauche du nom on voit les tranches de gauche, à droite celles de droite, et le pied des lettres prend la lumière. Au fond, le papier nu, avec l'ombre du bord et la couleur de la pierre.
+   Le calcul se fait à part (Worker), une fois par nom : la pierre qui tourne n'attend pas. Sans Worker, le filtre #ev-coupe (encart-verre.js) reste. Au téléphone, le nom est à l'encre, rien ne change. */
+(function () {
+  'use strict';
+  var B = window.TAOA, H = document.documentElement; if (!B || !B.host || !window.Worker || !window.MutationObserver || !H.classList.contains('ev-v')) return;
+  var host = B.host, large = matchMedia('(min-width:761px)');
+  function calcul() {
+    onmessage = function (m) {
+      var o = m.data, W = o.w, Ht = o.h, S = o.src, u = o.u, N = W * Ht, A = new Float32Array(N), i, x, y;
+      for (i = 0; i < N; i++) A[i] = S[i * 4 + 3] / 255;
+      function flou(src, r) { /* trois passes de moyenne : presque une gaussienne */
+        var a = src, b = new Float32Array(N), t, n = 2 * r + 1, p, s, q, k; for (p = 0; p < 2; p++) {
+          t = new Float32Array(N); for (y = 0; y < Ht; y++) { s = 0; q = y * W; for (x = -r; x < W; x++) { if (x + r < W) s += a[q + x + r]; if (x - r - 1 >= 0) s -= a[q + x - r - 1]; if (x >= 0) t[q + x] = s / n; } }
+          b = new Float32Array(N); for (x = 0; x < W; x++) { s = 0; for (y = -r; y < Ht; y++) { if (y + r < Ht) s += t[(y + r) * W + x]; k = y - r - 1; if (k >= 0) s -= t[k * W + x]; if (y >= 0) b[y * W + x] = s / n; } } a = b; }
+        return a;
+      }
+      function lit(T, fx, fy) { if (fx < 0 || fy < 0 || fx >= W - 1 || fy >= Ht - 1) return 0; var a = fx | 0, b = fy | 0, p = fx - a, q = fy - b, k = b * W + a; return (T[k] * (1 - p) + T[k + 1] * p) * (1 - q) + (T[k + W] * (1 - p) + T[k + W + 1] * p) * q; }
+      var G = flou(A, Math.max(1, Math.round(1.1 * u))), O = flou(A, Math.max(1, Math.round(2.4 * u))), O2 = flou(A, Math.max(2, Math.round(6 * u)));
+      var out = new Uint8ClampedArray(N * 4), c = o.c, vx = o.vx, vy = o.vy, K = o.k, P = 8, LX = -.42, LY = -.91;
+      for (y = 1; y < Ht - 1; y++) for (x = 1; x < W - 1; x++) {
+        i = y * W + x; var g = G[i]; if (g < .004) continue;
+        var a = A[i], nx = G[i + 1] - G[i - 1], ny = G[i + W] - G[i - W], l = Math.sqrt(nx * nx + ny * ny) + 1e-5; nx /= l; ny /= l;   /* vers l'intérieur de la lettre */
+        var f = nx * LX + ny * LY, r = 0, v = 0, b = 0, z = 0;   /* f > 0 : la tranche regarde la lumière */
+        if (a > 0) {
+          /* jusqu'où descend le regard avant de toucher la tranche : 1, il atteint le papier */
+          var t = 0, dernier = 1; for (var j = 1; j <= P; j++) { var s = 1 - K * j / P, q = lit(A, vx + (x - vx) / s, vy + (y - vy) / s) / (a || 1); q = q > 1 ? 1 : q; dernier *= q; t += dernier; } t /= P;
+          var fond = dernier;
+          /* le papier : la teinte de la pierre, l'ombre du bord, nette près de lui puis très douce */
+          var o1 = 1 - lit(O, x + LX * 3.2 * u, y + LY * 3.2 * u), o2 = 1 - lit(O2, x + LX * 9 * u, y + LY * 9 * u), om = Math.min(1, .2 * o1 * o1 + .3 * o2);
+          var pr = c[0] * (1 - om), pv = c[1] * (1 - om * .98), pb = c[2] * (1 - om * .93);
+          /* la tranche polie : claire vers la lumière, plus dense à l'opposé, un reflet au milieu de l'épaisseur, une ligne sombre là où elle touche le papier */
+          var L = .9 + .17 * f + .16 * Math.exp(-Math.pow((t - .42) / .16, 2)) * (.5 + .5 * f) - .16 * t * t, bl = Math.max(0, f) * .5 * (1 - t * .7);
+          var tr = o.t[0] * L, tv = o.t[1] * L, tb = o.t[2] * L; tr += (255 - tr) * bl; tv += (255 - tv) * bl; tb += (255 - tb) * bl;
+          r = pr * fond + tr * (1 - fond); v = pv * fond + tv * (1 - fond); b = pb * fond + tb * (1 - fond); z = a * (.86 * fond + .96 * (1 - fond));
+        }
+        /* l'arête du dessus, rodée : un fil de lumière là où elle se tourne vers le jour, presque rien ailleurs */
+        if (a < 1) { var e = Math.min(1, g * 2.6) * (1 - a), h = f > 0 ? .7 * f : .1 * -f, bl2 = f > 0 ? 255 : 96, z2 = e * h, zz = z + z2 * (1 - z); if (zz > 0) { r = (r * z + bl2 * z2 * (1 - z)) / zz; v = (v * z + bl2 * z2 * (1 - z)) / zz; b = (b * z + (bl2 - 4) * z2 * (1 - z)) / zz; } z = zz; }
+        i *= 4; out[i] = r; out[i + 1] = v; out[i + 2] = b; out[i + 3] = z * 255;
+      }
+      postMessage({ n: o.n, w: W, h: Ht, d: out }, [out.buffer]);
+    };
+  }
+  var tr; try { tr = new Worker(URL.createObjectURL(new Blob(['(' + calcul + ')()'], { type: 'text/javascript' }))); } catch (e) { return; }
+  var cle = '', num = 0, cv, att = 0, brouillon = document.createElement('canvas');
+  tr.onmessage = function (m) {
+    var o = m.data; if (o.n !== num || !cv || !cv._p) return; var p = cv._p; cv.width = o.w; cv.height = o.h; cv.getContext('2d').putImageData(new ImageData(o.d, o.w, o.h), 0, 0);
+    ['left', 'top', 'width', 'height'].forEach(function (k, i) { cv.style[k] = p[i] + 'px'; }); cv.classList.add('la'); cv.parentNode.classList.add('nv-ok');
+  };
+  tr.onerror = function () { num = -1; if (cv && cv.parentNode) cv.parentNode.classList.remove('nv-ok'); };
+  function teinte(s) { var m = (s || '').match(/[\d.]+/g); return m && m.length > 2 ? m.slice(0, 3).map(Number) : [185, 169, 143]; }
+  function faire() {
+    att = 0; if (num < 0) return; var gn = host.querySelector('.pv-ct>.up-pi .lp-gn'); if (!gn) return; var sn = gn.parentNode;
+    if (!large.matches) { sn.classList.remove('nv-ok'); cle = ''; return; }
+    var pi = gn.closest('.up-pi'), r = gn.getBoundingClientRect(); if (!r.width || !gn.textContent) return;
+    var z = r.width / gn.offsetWidth || 1, D = Math.min(2, window.devicePixelRatio || 1), st = getComputedStyle(gn), fs = parseFloat(st.fontSize), col = pi.style.getPropertyValue('--lp-c'), k = [gn.textContent, Math.round(r.width), Math.round(r.height), D, col, document.fonts && document.fonts.status].join('|');
+    if (cv && cv.parentNode === sn && k === cle) return; cle = k;
+    if (!cv || cv.parentNode !== sn) { cv = document.createElement('canvas'); cv.className = 'lp-nv'; cv.setAttribute('aria-hidden', 'true'); sn.insertBefore(cv, gn.nextSibling); }
+    cv.classList.remove('la');
+    var u = z * D, M = 14, hc = gn.offsetHeight, w = Math.ceil((gn.offsetWidth + 2 * M) * u), haut = fs * .12, h = Math.ceil((hc + haut + 2 * M) * u), x = brouillon.getContext('2d', { willReadFrequently: true });
+    brouillon.width = w; brouillon.height = h; x.font = '400 ' + fs * u + 'px ' + st.fontFamily; x.textBaseline = 'alphabetic'; var mt = x.measureText('E'), as = mt.fontBoundingBoxAscent, de = mt.fontBoundingBoxDescent;
+    x.fillText(gn.textContent.toLocaleUpperCase(B.lang ? B.lang() : 'fr'), M * u, (M + haut) * u + (fs * u - as - de) / 2 + as);
+    var c = teinte(col), s = sn.getBoundingClientRect(), src = x.getImageData(0, 0, w, h).data;
+    cv._p = [(r.left - s.left) / z - M, (r.top - s.top) / z - M - haut, w / u, h / u];
+    /* le papier au fond, à peine teinté de la pierre ; la tranche, le vert gris du verre mêlé à la même teinte */
+    tr.postMessage({ n: ++num, w: w, h: h, src: src, u: u, k: .0078, vx: w / 2, vy: h * .5 - fs * u * 1.35, c: [224, 213, 192].map(function (v, i) { return v * .86 + c[i] * .14; }), t: [192, 199, 187].map(function (v, i) { return v * .82 + c[i] * .18; }) }, [src.buffer]);
+  }
+  function bientot() { if (!att) att = requestAnimationFrame(faire); }
+  new MutationObserver(bientot).observe(host, { childList: true, subtree: true });
+  addEventListener('resize', bientot); if (document.fonts && document.fonts.ready) document.fonts.ready.then(bientot); bientot();
+})();
