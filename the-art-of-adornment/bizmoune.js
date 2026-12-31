@@ -367,7 +367,7 @@
     /* le texte à la lueur (sa demande du 22 décembre au soir : « le texte doit être beige et passer au noir quand la souris (et la flamme) passent ») :
        avec une souris, chaque lettre du titre, la phrase et les légendes portent une nappe d'encre que le script tient sous la flamme (bizmoune.css, .bz-lf) ; quand la souris mène la flamme,
        le texte est donc noir là où tombe sa lumière, beige ailleurs. Tant que la flamme suit son chemin le long du collier, sans la souris, tout le texte reste beige.
-       Depuis le 31 décembre (« ce texte doit devenir noir quand on passe dessus »), l'encre part de la flamme et gagne tout le texte, et elle est noire, même quand les autres encarts sont à l'encre bleue.
+       Depuis le 31 décembre (« ce texte doit devenir noir quand on passe dessus », puis « ou rendre rouge ocre », choisi), l'encre part de la flamme et gagne tout le texte, et elle a le rouge ocre de la paroi, même quand les autres encarts sont à l'encre bleue.
        LT : ces textes et leur place dans la scène ; lt : la dernière nappe posée.
        Sans souris, rien de cela : le titre reste beige, la phrase et les légendes passent à l'encre dès qu'elles sont montées dans l'écran (.mid).
        Il en va de même sur la mise en page étroite, celle du téléphone (.bz-te), même avec une souris (une fenêtre d'ordinateur resserrée) : le texte y est petit devant le faisceau, la flamme
@@ -471,7 +471,7 @@
       /* l'encre gagne tout le texte (fn : de 0, la nappe de la flamme, à 1, le bloc entier). Une fois qu'elle a tout gagné, elle ne suit plus la souris : rien à repeindre */
       R += (c.W * 2.6 - R) * fn * fn; Ry = R * RG.ry; if (fn >= 1) { fx = c.W / 2; fy = G.H / 2; dy = 0; }
       if (lt && Math.abs(fx - lt[0]) < .5 && Math.abs(fy - lt[1]) < .5 && Math.abs(fi - lt[2]) < .01 && Math.abs(dy - lt[3]) < .5 && R === lt[4]) return; lt = [fx, fy, fi, dy, R];
-      if (Math.abs(fi - nf) >= .01) { nf = fi; np = []; for (k = 0; k <= 10; k++) { f = k < 2 ? k * .58 : .58 + (k - 1) * .42 / 9; np.push('rgba(' + (/[?&]bo=1/.test(location.search) ? '146,56,24' : '38,34,30') + ',' + ((f <= .58 ? 1 : 1 - ease((f - .58) / .42)) * fi).toFixed(3) + ') ' + (f * 100).toFixed(1) + '%'); } np = np.join(','); }
+      if (Math.abs(fi - nf) >= .01) { nf = fi; np = []; for (k = 0; k <= 10; k++) { f = k < 2 ? k * .58 : .58 + (k - 1) * .42 / 9; np.push('rgba(' + '146,56,24' + ',' + ((f <= .58 ? 1 : 1 - ease((f - .58) / .42)) * fi).toFixed(3) + ') ' + (f * 100).toFixed(1) + '%'); } np = np.join(','); }
       for (i = 0; i < LT.length; i++) {
         o = LT[i]; x = fx - o.x; y = fy - o.y - (o.g ? dy : 0); ex = Math.max(0, -x, x - o.w) / R; ey = Math.max(0, -y, y - o.h) / Ry;
         /* hors de portée de la flamme : le texte garde son beige, rien à peindre */
