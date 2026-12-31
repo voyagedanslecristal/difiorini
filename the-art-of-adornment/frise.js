@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var B = window.TAOA; if (!B || !B.host || !window.MutationObserver || !window.postMessage) return;
-  var host = B.host, DIR = (window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment') + '/', Q = '?v=1392';
+  var host = B.host, DIR = (window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment') + '/', Q = '?v=1393';
   var SK = { en: 'Skip The Thread of Ages', fr: 'Passer Le Fil des âges', it: 'Salta Il filo dei secoli', zh: '跳过岁月之线' };
   var UI = { en: ['The Thread of Ages'], fr: ['Le Fil des âges'], it: ['Il filo dei secoli'], zh: ['岁月之线'] };
   var box, sp, fr, sl, sk, lang = '', H = 0, S = 0, Z = true, ready = false, raf = 0, lastY = -1;
@@ -65,7 +65,7 @@
      C'est désormais la frise du site, à l'ordinateur comme au téléphone ; ?hb=1 montre l'habillage d'avant (le titre dans le ciel), ?hb=0 celui d'avant encore,
      ?hb=4 à 7 et 9 les essais écartés ; ?nt= essaie un autre titre */
   var HB = (location.search.match(/[?&]hb=([0-9])/) || [])[1] || '8'; if (HB === '0') HB = '';
-  var HBX = ((location.search.match(/[?&]nt=[^&]*/) || [''])[0] + (location.search.match(/[?&]vr=[12]/) || [''])[0] + (location.search.match(/[?&]vt=0/) || [''])[0] + (location.search.match(/[?&]ba=[0-3]/) || [''])[0]).replace(/\?/g, '&');
+  var HBX = ((location.search.match(/[?&]nt=[^&]*/) || [''])[0] + (location.search.match(/[?&]vr=[12]/) || [''])[0] + (location.search.match(/[?&]vt=0/) || [''])[0]).replace(/\?/g, '&');
   if (FR === '2') LIBRE = false;
   function course() { if (LIBRE) return 0; var fh = frameH(); return ready && Z ? Math.min(Math.max(0, H - fh), Math.round(fh * (FR === '2' ? 1 : 3.5))) : 0; }
   function y0() { return parseFloat(fr.style.top) || navH(); }

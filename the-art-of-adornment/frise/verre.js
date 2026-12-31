@@ -80,14 +80,13 @@
         var W0 = Math.round(r.w * D), H0 = Math.round(r.h * D), E = Math.min(D, 1.5), w = Math.round(r.w * E), h = Math.round(r.h * E), i, q, k = '', oe = [], t = 0; if (w < 8 || h < 8) return;      // le paysage est toujours vu un peu adouci : une fois et demie suffit pour le recopier
         if (cv.width !== W0 || cv.height !== H0) { cv.width = W0; cv.height = H0; A.width = Z.width = F.width = w; A.height = Z.height = F.height = h; der = etat = ''; pret = false; }
         if (fond && pret && !dem && ++att < pas) { vieux = true; if (etat !== e.k) peint(e, D, W0, H0); return; }
-        if (fond) { t = performance.now(); att = 0; vieux = dem = false; var kx = fond.width / W, ky = fond.height / HT; if (e.papier) { f.fillStyle = e.papier; f.fillRect(0, 0, w, h); } f.drawImage(fond, r.x * kx, r.y * ky, r.w * kx, r.h * ky, 0, 0, w, h); pret = true; }
+        if (fond) { t = performance.now(); att = 0; vieux = dem = false; var kx = fond.width / W, ky = fond.height / HT; f.drawImage(fond, r.x * kx, r.y * ky, r.w * kx, r.h * ky, 0, 0, w, h); pret = true; }
         if (!pret) return; if (vieux) { if (etat !== e.k) peint(e, D, W0, H0); return dem = true; }
         /* les pièces plantées et les œuvres qui passent là, dans l'ordre où la scène les empile */
         for (i = 0; i < L.length; i++) { q = L[i]; if (q.on && q.el && q.X0 < r.x + r.w && q.X0 + q.Wp > r.x && q.Y0 < r.y + r.h && q.Y0 + q.Hp > r.y) { oe.push([+q.el.style.zIndex || 0, q]); k += [q.X0.toFixed(1), q.Y0.toFixed(1), q.Hp.toFixed(1), q.op, q.hz.toFixed(2), (q.ro || 0).toFixed(1)].join() + ';'; } }
         it.forEach(function (o) { var n = o.n, v = n && n._v ? n.style.opacity === '' ? 1 : +n.style.opacity : 0; if (!(v > .02)) return; var m = n.querySelector('img'), b = m && m.complete && m.naturalWidth && m.getBoundingClientRect(); if (b && b.width && b.left < r.x + r.w && b.right > r.x && b.top < r.y + r.h && b.bottom > r.y) { oe.push([+n.style.zIndex || 0, null, m, b, v]); k += [b.left.toFixed(1), b.top.toFixed(1), b.width.toFixed(1), v].join() + ':'; } });
         if (k === der && !fond) { if (etat !== e.k) peint(e, D, W0, H0); return; } der = k;
         a.globalAlpha = 1; a.setTransform(1, 0, 0, 1, 0, 0); a.drawImage(F, 0, 0);
-        if (e.papier) { a.save(); a.beginPath(); a.rect(0, 0, w, (HT - r.y) * E); a.clip(); }      // la scène s'arrête d'un trait : dessous, le papier de la page
         oe.sort(function (x, y) { return x[0] - y[0]; }).forEach(function (o) {
           var q = o[1]; if (!q) { a.globalAlpha = Math.min(1, o[4]); a.drawImage(o[2], (o[3].left - r.x) * E, (o[3].top - r.y) * E, o[3].width * E, o[3].height * E); return; }
           var im = q.im || (q.im = q.el.querySelector('img')); if (!im || !im.complete || !im.naturalWidth) return;
@@ -97,7 +96,6 @@
           if (q.hz > .004) { z.setTransform(1, 0, 0, 1, 0, 0); z.globalCompositeOperation = 'source-atop'; z.fillStyle = q.c.nu ? 'rgba(0,0,0,' + (.62 * q.hz).toFixed(3) + ')' : 'rgba(227,227,227,' + q.hz.toFixed(3) + ')'; z.fillRect(0, 0, w, h); }
           a.globalAlpha = +q.op; a.drawImage(Z, 0, 0);
         });
-        if (e.papier) a.restore();
         T.image(0, A); peint(e, D, W0, H0);
         if (t) { prix += (Math.min(40, performance.now() - t) - prix) * .15; pas = prix < 2.5 ? 1 : prix < 5 ? 2 : prix < 9 ? 3 : 4; }
       }
