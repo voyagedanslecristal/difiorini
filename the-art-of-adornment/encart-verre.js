@@ -14,6 +14,18 @@
   var host = B.host, H = document.documentElement, calme = matchMedia('(prefers-reduced-motion:reduce)'), petit = matchMedia('(max-width:760px)'), verre = V !== '2', bleu = V !== '3';
   H.classList.add('ev'); H.classList.toggle('ev-v', verre); H.classList.toggle('ev-b', bleu); if (bleu) window.TAOA_ENCRE = '35,56,92';
   if (!verre) return;   /* à l'encre bleue seule, tout est dans la feuille de style */
+  /* 31 décembre, Laura-Rachel : « donner l'impression que le texte a été coupé à travers le verre, de façon élégante (le texte = nom de la pierre) ». Au grand écran, le nom de la pierre est
+     évidé dans la lame : t, la tranche du verre, en haut et à gauche de chaque lettre ; o, l'ombre qu'elle porte au fond ; l, la lumière sur l'arête d'en face. Tout suit la teinte de la pierre */
+  var dec = document.createElement('div'); dec.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden'; dec.setAttribute('aria-hidden', 'true');
+  dec.innerHTML = '<svg width="0" height="0"><filter id="ev-coupe" x="-2%" y="-12%" width="104%" height="124%" color-interpolation-filters="sRGB">' +
+    '<feOffset in="SourceAlpha" dx=".9" dy="1.5" result="d"/><feComposite in="SourceGraphic" in2="d" operator="out" result="b"/>' +
+    '<feColorMatrix in="b" values=".66 0 0 0 0  0 .7 0 0 0  0 0 .69 0 0  0 0 0 .8 0" result="t"/>' +
+    '<feOffset in="SourceAlpha" dx="3" dy="7" result="e"/><feGaussianBlur in="e" stdDeviation="5" result="f"/><feComposite in="SourceGraphic" in2="f" operator="out" result="g"/>' +
+    '<feColorMatrix in="g" values=".62 0 0 0 0  0 .62 0 0 0  0 0 .62 0 0  0 0 0 .5 0" result="o"/>' +
+    '<feOffset in="SourceAlpha" dx=".8" dy="1.2" result="h"/><feComposite in="h" in2="SourceAlpha" operator="out" result="i"/>' +
+    '<feColorMatrix in="i" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .95 0" result="l"/>' +
+    '<feMerge><feMergeNode in="l"/><feMergeNode in="SourceGraphic"/><feMergeNode in="o"/><feMergeNode in="t"/></feMerge></filter></svg>';
+  document.body.appendChild(dec);
   /* b : le bloc ; t : le mot dont le pied passe derrière le verre ; m : ce qui monte avec le verre ; f : la force du flou, au téléphone et à l'ordinateur ;
      k : de combien la lame dépasse le bas du bloc, au téléphone et à l'ordinateur (14 et 20 px sinon). Le Fil des âges et le Voyage ont leur lame au pied de l'image (frise/vitre.js, .ev-t) */
   var E = [
