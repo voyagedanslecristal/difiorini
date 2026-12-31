@@ -287,6 +287,8 @@ function around(g,v,th,br){var h=Math.hypot(v[0],v[1]);if(h<.05)return null;var 
 function skyPos(g,v){if(v[2]>-.02)return null;var h=Math.hypot(v[0],v[1]),rs=KS*h*g.R;if(rs<g.R*1.05)return null;var ux=v[0]/h,uy=-v[1]/h,x=g.cx+ux*rs,y=g.cy+uy*rs,m=g.sm?12:18,a=sm(g.R*1.05,g.R*1.14,rs)*sm(0,m,x-5+g.ex)*sm(0,m,g.W+g.ex-5-x)*sm(0,m,y-5+g.ey)*sm(0,m,g.H+g.ey-5-y);
  for(var n=0;n<KEEP.length;n++){var k=KEEP[n];if(x+9>k[0]&&x-9<k[2]&&y+9>k[1])a=0}if(a<.05)return null;
  return {x:x,y:y,th:Math.atan2(uy,ux),rho:rs,a:a,back:true,sky:true}}
+/* la vue en grand (31 décembre) : la terre touche presque le haut et le bas de l'écran ; les astres se répartissent sur ses deux côtés, pas sur la frise ni sur les commandes */
+function cotes(g,q){if(!window.__IMM||window.innerWidth<760)return q;var rh=g.R*1.1,s=Math.sin(q.th),c=Math.cos(q.th),b=s>0?Math.asin(Math.max(.2,Math.min(1,(g.H-(c>0?290:104)-g.cy)/rh))):Math.asin(Math.max(.2,Math.min(1,(g.cy-44)/rh))),t=Math.asin(Math.min(1,Math.abs(s)))*b/(Math.PI/2)*(s<0?-1:1);return around(g,q.v,c<0?Math.PI-t:t,0)||q}
 /* trop serrés sur l'anneau, les astres s'écartent un peu ; le soleil et la lune ne bougent pas */
 function fan(g,L,k){if(L.length<2)return;var D=DES[O.as]||DES.val,it,i;L.sort(function(a,b){return a.th-b.th});
  for(it=0;it<14;it++){var moved=false;for(i=0;i<L.length;i++){var a=L[i],b=L[(i+1)%L.length];if(a===b)continue;var da=b.th-a.th;if(i===L.length-1)da+=TAU;if(L.length===2&&da>Math.PI)continue;
@@ -294,7 +296,7 @@ function fan(g,L,k){if(L.length<2)return;var D=DES[O.as]||DES.val,it,i;L.sort(fu
  L.forEach(function(q){if(q.i<2&&q.th0===q.th)return;var n=around(g,q.v,q.th,D.R(q.i,k));if(n){q.x=n.x;q.y=n.y;q.rho=n.rho}})}
 var NOW=[];
 function bodies(g){var L=[],k=g.sm?.82:1,DD=DES[O.as]||DES.val;if(!AS)return L;
- BOD.forEach(function(n,i){if(i>1&&O.pn!=='oui')return;var e=AS.b[n],v=pj(g,e.lat,e.lon),q=O.pl==='ciel'?skyPos(g,v):around(g,v,null,DD.R(i,k));if(!q)return;q.i=i;q.n=n;q.v=v;q.th0=q.th;q.k=e.k;L.push(q)});
+ BOD.forEach(function(n,i){if(i>1&&O.pn!=='oui')return;var e=AS.b[n],v=pj(g,e.lat,e.lon),q=O.pl==='ciel'?skyPos(g,v):around(g,v,null,DD.R(i,k));if(!q)return;if(O.pl!=='ciel'){q.v=v;q=cotes(g,q)}q.i=i;q.n=n;q.v=v;q.th0=q.th;q.k=e.k;L.push(q)});
  if(O.pl!=='ciel')fan(g,L,k);
  var s=null,sv=pj(g,AS.b.Sun.lat,AS.b.Sun.lon);L.forEach(function(q){if(q.i===0)s=q});L.forEach(function(q){q.ang=q.i!==1?0:O.pl!=='ciel'&&s?Math.atan2(s.y-q.y,s.x-q.x):Math.atan2(-(sv[1]-q.v[1]),sv[0]-q.v[0])});
  L.sort(function(a,b){return a.i-b.i});return L}
