@@ -455,32 +455,3 @@ html.v21-lb1.v21-fy1 #host .tg > .mp-era.v19 .en:nth-of-type(-n+2) .nm{left:0;tr
 html.v21-lb1.v21-fy1 #host .tg > .mp-era.v19 .en:nth-last-of-type(-n+2) .nm{left:auto;right:0;translate:none}
 html.v21-lb1.v21-fy1 #host .tg > .mp-era.v19 .en .nm::after{content:', ' attr(data-r);font-size:15px;color:#8A682C}
 }
-
-/* ═══ 31 décembre (Laura-Rachel, capture de la frise et de sa ligne de commandes) : « ça tu le places sous la sphère et sa carte gravée ».
-   Le globe et sa fiche ouvrent l'atlas ; dessous, « Voyager dans le temps », l'index et les flèches, puis la frise. Au téléphone, l'index et les flèches restent sous la frise.
-   Une grille range le tout : plus aucune hauteur mesurée à la main. ═══ */
-html[data-une] #host .tg.mp-atw{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto;align-items:center}
-html[data-une] #host .tg.mp-atw > .pv-cap{display:none!important}
-html[data-une] #host .tg.mp-atw > .tg-h{grid-area:1/1/2/-1;min-width:0;margin-top:0!important;border-top:0!important}
-html[data-une] #host .tg.mp-atw > .mp-rule.v19{grid-area:2/1;justify-self:start;position:relative!important;top:0!important;margin:0!important}
-html[data-une] #host .tg.mp-atw > .mp-ixb{grid-area:2/2;position:relative!important;top:auto;right:auto;margin:0!important;translate:none}
-html[data-une] #host .tg.mp-atw > .gl-n{grid-area:2/3;position:relative!important;top:auto!important;right:auto;transform:none}
-html[data-une] #host .tg.mp-atw > .mp-era.v19{grid-area:3/1/4/-1;min-width:0}
-html[data-une] #host .tg.mp-atw > .mp-erp{grid-area:4/1/5/-1}
-/* 31 décembre, 9 h 39 (Laura-Rachel) : « un peu plus espacé, pour que ce soit bien aéré » */
-@media (min-width:760px){
-html[data-une] #host .tg.mp-atw{padding:22px 0 26px}
-html[data-une] #host .tg.mp-atw > :is(.mp-rule.v19,.mp-ixb,.gl-n){margin-top:88px!important}
-html[data-une] #host .tg.mp-atw > .gl-n{margin-left:54px}
-html[data-une] #host .tg.mp-atw > .mp-era.v19{margin:72px 0 0!important}
-}
-@media (max-width:759px){
-html[data-une] #host .tg.mp-atw{grid-template-columns:minmax(0,1fr) auto;padding:8px 0 14px}
-html[data-une] #host .tg.mp-atw > .mp-rule.v19{margin-top:58px!important}
-html[data-une] #host .tg.mp-atw > .mp-era.v19{margin:32px 0 0!important}
-html[data-une] #host .tg.mp-atw > .mp-erp{grid-row:4}
-html[data-une] #host .tg.mp-atw > .mp-ixb{grid-area:5/1;justify-self:start;margin-top:40px!important}
-html[data-une] #host .tg.mp-atw > .gl-n{grid-area:5/2;margin-top:40px}
-}
-/* l'index ouvert ne recouvre plus la phrase du titre sur écran étroit */
-@media (max-width:759px){html[data-une] #host .tg.mp-atw > .mp-ix{top:44px}}
