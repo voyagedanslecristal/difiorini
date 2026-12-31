@@ -452,7 +452,7 @@
       S.style.setProperty('--dhf', B + 'px'); S.style.setProperty('--dhvs', w + 'px ' + h + 'px'); S.style.setProperty('--dhvp', Math.round(r.left - L) + 'px ' + Math.round(r.top - T) + 'px');
       S.style.setProperty('--dhv', 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '"><rect width="' + w + '" height="' + h + '" rx="' + rx + '"/></svg>') + '")');
     }
-    window.ZDEH = [T, V2 || FO ? 0 : B]; window.ZBAS = V2 ? B + (tel ? 12 : 44) : tel ? 12 : 18; window.ZHAUT = 12;
+    window.ZDEH = [T, V2 || FO ? 0 : B]; window.ZBAS = V2 ? B + (tel ? 12 : 44) : (tel ? 12 : 18) + (SOC && SOC.monte ? SOC.monte() : 0); window.ZHAUT = 12;
     /* au téléphone, l'œuvre s'arrête assez haut pour que son cartel tienne sous elle */
     var H = Math.max(220, innerHeight - T - B), e = V2 ? H / (H + B) : 1, pc = (window.ZPAY && window.ZPAY.cam) || [.5, .37];
     window.ZCAMT = tel ? [.3 * e, Math.max(.17, Math.min(.33, (H - 152) / H - .3)) * e] : null;
