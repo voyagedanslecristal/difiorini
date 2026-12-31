@@ -50,19 +50,19 @@
     var as = [].filter.call(bar.children, function (a) { return a.dataset.sec || a.dataset.front; }); if (!as.length) return;
     function txt(a, fin) { var c = getComputedStyle(a); return fin ? a.getBoundingClientRect().right - parseFloat(c.paddingRight) : a.getBoundingClientRect().left + parseFloat(c.paddingLeft); }
     function mesure() {
+      H.style.setProperty('--lgs', Math.ceil(btn.getBoundingClientRect().width) + 'px');
       var b = btn.getBoundingClientRect(), a0 = as[0].getBoundingClientRect(), d = 0, trop = 0; if (!b.width || !a0.width) return null;
-      if (b.left < a0.left) {
-        d = Math.max(0, b.right + 26 - txt(as[0]));
-        /* à droite : l'Encyclopédie et le Lexique (couverture), ou la fin de la barre */
-        var x = q('.tb-x a, a.tb-xb', nav), lim = x && x.getBoundingClientRect().width ? x.getBoundingClientRect().left - 34 : nav.getBoundingClientRect().right - 20; trop = txt(as[as.length - 1], true) + d - lim;
-      } else {
-        /* barre repliée : les rubriques tiennent entre le logo, à gauche, et le mot, à droite. Elles se resserrent d'abord, puis se décalent (31 décembre : à 1280 px, « À la une » passait sur le logo) */
-        var g = txt(as[0]), w = txt(as[as.length - 1], true) - g, c = g + w / 2, fin = b.left - 30, deb = -1e4, lo = q('.tt-c', nav), k = 2 * as.length - 2;
-        lo = lo && lo.getBoundingClientRect(); if (lo && lo.width && lo.right < b.left && lo.bottom > a0.top && lo.top < a0.bottom) deb = lo.right + 28;
+      var lo = q('.tt-c', nav), k = 2 * as.length - 2; lo = lo && lo.getBoundingClientRect();
+      if (lo && lo.width && lo.left > b.left && lo.bottom > a0.top && lo.top < a0.bottom) {
+        /* barre repliée, tout sur une ligne : sommaire, logo, rubriques, langue. Les rubriques tiennent entre le logo et la langue ; elles se resserrent d'abord, puis se décalent (31 décembre : à 1280 px, « À la une » passait sur le logo) */
+        var g = txt(as[0]), w = txt(as[as.length - 1], true) - g, c = g + w / 2, la = q('.hd-1 .tb-l', nav).getBoundingClientRect(), fin = la.left - 18, deb = lo.right + 28;
         var m = Math.max(0, (w - (fin - deb)) / k); w -= k * Math.min(9, m);
         d = Math.min(0, fin - c - w / 2); d += Math.max(0, deb - (c - w / 2 + d));
         return [d, m, 6.5];
       }
+      d = Math.max(0, b.right + 26 - txt(as[0]));
+      /* à droite : l'Encyclopédie et le Lexique (couverture), ou la fin de la barre */
+      var x = q('.tb-x a, a.tb-xb', nav), lim = x && x.getBoundingClientRect().width ? x.getBoundingClientRect().left - 34 : nav.getBoundingClientRect().right - 20; trop = txt(as[as.length - 1], true) + d - lim;
       return [d, trop / (2 * as.length - 1)];
     }
     var r = mesure(); if (!r) return;
