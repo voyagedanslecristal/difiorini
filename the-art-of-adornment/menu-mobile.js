@@ -14,7 +14,7 @@
   var RF = { fr: ['Les mots de la parure', 'De la plus dure à la plus tendre'], en: ['The words of adornment', 'From the hardest to the softest'], it: ['Le parole dell’ornamento', 'Dalla più dura alla più tenera'], zh: ['装饰的词汇', '由最硬到最软'] };
   var LG = [['en', 'EN', 'English'], ['fr', 'FR', 'Français'], ['it', 'IT', 'Italiano'], ['zh', '中文', '中文']];
   /* le tableau de la revue, comme sur ordinateur : ses mots et ses encarts sont ceux de sommaire.js */
-  var SON = { fr: 'Son encart', en: 'Its feature', it: 'Il suo inserto', zh: '本栏专页' };
+  var SON = { fr: 'En regard', en: 'Alongside', it: 'A fronte', zh: '对页' };
   /* où l'on est dans la revue : ce nom passe en rouge, comme sur la ligne de gauche de l'ordinateur (fil.js) */
   function ici() {
     var ct = document.querySelector('.pv-ct'), y = innerHeight * .45, o = 'haut';
