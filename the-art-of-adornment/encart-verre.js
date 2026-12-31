@@ -13,8 +13,8 @@
   var V = window.TAOA_EV || '0', B = window.TAOA; if (V === '0' || !B || !B.host || !window.MutationObserver) return;
   var host = B.host, H = document.documentElement, calme = matchMedia('(prefers-reduced-motion:reduce)'), petit = matchMedia('(max-width:760px)'), verre = V !== '2', bleu = V !== '3';
   H.classList.add('ev'); H.classList.toggle('ev-v', verre); H.classList.toggle('ev-b', bleu); if (bleu) window.TAOA_ENCRE = '35,56,92';
-  /* 31 décembre, 10 h 19 : « la partie en verre est étrangement centrée. Propose une alternative où c'est du verre, mais où ça recouvre de gauche à droite comme les calques. L'élément qui distingue serait alors le fait que c'est du verre. »  ?pl=1 : la lame va d'un bord à l'autre ; le bandeau du Voyage garde sa marge */
-  var PLEIN = (location.search.match(/[?&]pl=([01])/) || [])[1] === '1' && verre; H.classList.toggle('ev-pl', PLEIN);
+  /* 31 décembre, 10 h 19 : « la partie en verre est étrangement centrée. Propose une alternative où c'est du verre, mais où ça recouvre de gauche à droite comme les calques. L'élément qui distingue serait alors le fait que c'est du verre. »  Choisi à 10 h 27 : la lame va d'un bord à l'autre ; le bandeau du Voyage garde sa marge (?pl=0 : l'ancienne lame centrée) */
+  var PLEIN = (location.search.match(/[?&]pl=([01])/) || [])[1] !== '0' && verre; H.classList.toggle('ev-pl', PLEIN);
   if (!verre) return;   /* à l'encre bleue seule, tout est dans la feuille de style */
   /* 31 décembre, Laura-Rachel : « donner l'impression que le texte a été coupé à travers le verre, de façon élégante (le texte = nom de la pierre) ». Au grand écran, le nom de la pierre est
      évidé dans la lame : t, la tranche du verre, en haut et à gauche de chaque lettre ; o, l'ombre qu'elle porte au fond ; l, la lumière sur l'arête d'en face. Tout suit la teinte de la pierre */
@@ -60,13 +60,24 @@
       var r = e.getBoundingClientRect(); if ((o.pr = !loin(r)) === false && o.cle === cle) return; var z = r.width / e.offsetWidth || 1;
       var t = q(o.t, e); if (!t) return; e.classList.add('ev-m'); var c = mot(t); e.classList.remove('ev-m'); if (!c) return;
       var y = c.pied - c.h * .36 - r.top; e._ev = y; e._em = M; if (o.k) e._evb = o.k[tel ? 0 : 1]; var s = o.s ? q(':scope>.ev-s', e) : q(':scope>.gp-fe', e); if (o.s && !s) { s = document.createElement('div'); s.className = 'ev-s'; s.setAttribute('aria-hidden', 'true'); e.insertBefore(s, e.firstChild); }
-      if (!s) return; o.v = s; o.y = y; px(s, '--ev-h', (c.h * .36 + (tel ? 12 : 26)) / z); px(s, '--ev-f', o.f[tel ? 0 : 1] / z);
+      if (!s) return; o.v = s; o.y = y; px(s, '--ev-h', (c.h * .36 + (tel ? 12 : 26)) / z); px(s, '--ev-f', o.f[tel ? 0 : 1] * (PLEIN ? .5 : 1) / z); if (PLEIN) reflet(s, o);
       if (o.s) { px(s, 'left', (M - r.left) / z); px(s, 'width', (W - 2 * M) / z); px(s, 'top', y / z); px(s, 'bottom', -(tel ? 15 : 12) / z); }
       if (o.a) { var u = q('.bz-lum', e), ur = u && u.getBoundingClientRect(); if (u) { px(u, '--ev-d', (r.top + y - ur.top + (GL && GL.ok ? GL.tr(u) : o.d || 0) * z) / z); px(u, '--ev-g', Math.max(0, M - ur.left) / z); px(u, '--ev-r', Math.max(0, ur.right - W + M) / z); } }
       o.m2 = [s].concat([].slice.call(e.querySelectorAll(o.m))); o.cle = cle;
     });
     var pin = q('.vtb .tb-pin'); if (pin && !q('.ev-t', pin)) { var v = document.createElement('div'); v.className = 'ev-t'; v.setAttribute('aria-hidden', 'true'); pin.appendChild(v); }
-    if (window.GP_POSE) window.GP_POSE(); monte();
+    if (window.GP_POSE) window.GP_POSE(); monte(); luire();
+  }
+  /* 10 h 27, « c'est bien, améliore encore » : sur l'arête du haut, un reflet étroit suit la souris, et glisse avec la page quand il n'y a pas de souris. Il ne bouge que par transform : rien n'est repeint */
+  var sx = null;
+  function reflet(s, o) { if (o.r && o.r.parentNode === s) return; o.rx = null; o.r = document.createElement('i'); o.r.className = 'ev-r'; o.r.setAttribute('aria-hidden', 'true'); s.appendChild(o.r); }
+  function luire() {
+    if (!PLEIN) return; var h = innerHeight, W = H.clientWidth, w = [];
+    E.forEach(function (o) {   /* on mesure tout, puis on écrit tout */
+      if (!o.e || !o.r || !o.v) return; var r = o.v.getBoundingClientRect(); if (r.top < -40 || r.top > h + 40) return;
+      var x = calme.matches ? W * .3 : sx != null ? sx : W * (.12 + .76 * (1 - cl(r.top / h))); if (o.rx != null && Math.abs(o.rx - x) < .5) return; w.push([o, x, (x - r.left) / (r.width / o.v.offsetWidth || 1)]);
+    });
+    w.forEach(function (k) { k[0].rx = k[1]; k[0].r.style.transform = 'translate3d(' + k[2].toFixed(1) + 'px,0,0)'; });
   }
   /* la lame monte avec ce qu'elle porte, et passe devant le pied des lettres, qui ne bougent pas : tout est en place quand le titre est à mi-hauteur de l'écran */
   var GL = window.TAOA_GLISSE;
@@ -92,7 +103,8 @@
   }
   var a = 0, n = 0;
   function bientot() { if (!n) n = requestAnimationFrame(function () { n = 0; pose(); }); }
-  addEventListener('scroll', function () { if (!a) a = requestAnimationFrame(function () { a = 0; monte(); }); }, { passive: true });
+  addEventListener('scroll', function () { if (!a) a = requestAnimationFrame(function () { a = 0; monte(); luire(); }); }, { passive: true });
+  var ms = 0; if (PLEIN && matchMedia('(hover:hover) and (pointer:fine)').matches) addEventListener('mousemove', function (e) { sx = e.clientX; if (!ms) ms = requestAnimationFrame(function () { ms = 0; luire(); }); }, { passive: true });
   addEventListener('resize', bientot); addEventListener('load', bientot);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { FM = {}; E.forEach(function (o) { o.cle = 0; }); bientot(); });
   new MutationObserver(bientot).observe(host, { childList: true, subtree: true });
