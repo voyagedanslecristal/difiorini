@@ -73,13 +73,13 @@ html.gpl .nv.bz-nv.bz-cq{overflow-x:visible}
 .nv .bz-lm{display:block;width:100%;height:100%}
 .nv .bz-lu .bz-ca{position:relative;z-index:3}
 /* le texte à la lueur (.bz-lf : avec une souris) : beige, il passe à l'encre là où tombe la lumière. Chaque lettre du titre, la phrase et chaque légende portent leur beige en fond,
-   rogné à la forme des lettres, et le script y tient une nappe d'encre sous la flamme. La boîte de chaque lettre déborde un peu (sans rien déplacer) : le pied du J et l'accent du À y tiennent.
+   rogné à la forme des lettres, et le script y tient une nappe d'encre qui part de la flamme et gagne tout le texte, en noir (31 décembre 2026). La boîte de chaque lettre déborde un peu (sans rien déplacer) : le pied du J et l'accent du À y tiennent.
    Au clavier, tout passe à l'encre. Les crédits gardent leur gris. */
 .nv .bz-lf .bz-g i:not(.sp){padding:.3em .18em;margin:-.3em -.18em;background:rgb(208,187,150) none no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent}
 .nv .bz-lf .bz-q{box-sizing:content-box;padding:.15em .3em;margin:-.15em -.3em;background:#B39B72 none no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;transition:none}
 .nv .bz-lf .bz-ca p{background:#A8946F none no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent}
 .nv .bz-lf .bz-ca b{color:inherit}
-.nv .bz-lf:focus-visible .bz-g i:not(.sp),.nv .bz-lf:focus-visible .bz-q,.nv .bz-lf:focus-visible .bz-ca p{color:var(--ink)}
+.nv .bz-lf:focus-visible .bz-g i:not(.sp),.nv .bz-lf:focus-visible .bz-q,.nv .bz-lf:focus-visible .bz-ca p{color:#26221E}
 
 /* ───────── sur téléphone (23 décembre 2026, sa capture : « sur mobile cela apparaît bizarrement ») ─────────
    Trois défauts de la mise en page étroite (moins de 700 px ; le script lui donne .bz-te), sur un vrai téléphone comme dans une fenêtre d'ordinateur resserrée :
