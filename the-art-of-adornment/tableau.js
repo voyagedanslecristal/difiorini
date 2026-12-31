@@ -90,6 +90,8 @@
     v.className = 'bk vtb tbv' + (X.clair ? ' tb-clair' : ''); v.setAttribute('aria-label', u.l);
     /* un long titre se coupe en deux lignes, près du milieu */
     function deux(s) { if (s.length < 12) return [s]; var m = s.length / 2, b = -1; for (var i = 0; i < s.length; i++) if (/\s/.test(s[i]) && (b < 0 || Math.abs(i - m) < Math.abs(b - m))) b = i; return b < 0 ? [s] : [s.slice(0, b), s.slice(b + 1)]; }
+    /* le lieu, puis l'année : sous verre, l'année passe dessous, plus petite (encart-verre.css) */
+    function lieu(s) { var m = s.match(/^(.*?)(\s*[,，]\s*)(\d+.*)$/); return m ? '<span class="tb-li">' + esc(m[1]) + '</span><span class="tb-vi">' + esc(m[2]) + '</span><span class="tb-da">' + esc(m[3]) + '</span>' : '<span class="tb-li">' + esc(s) + '</span>'; }
     function mot(s) { return s.split('').map(function (c) { return c === ' ' ? '<i class="sp"></i>' : '<i>' + c + '</i>'; }).join(''); }
     v.innerHTML = '<div class="tb-pin">' + '<h2 class="tb-ti" aria-label="' + esc(u.l) + '">' + (lin ? '<span class="tb-l1">' + mot(u.a) + '</span><span class="tb-l2">' + mot(u.b) + '</span>' : '') + '</h2>' +
       '<canvas class="tb-cv" role="img" aria-label="' + esc(u.c) + '"></canvas>' +
@@ -97,7 +99,7 @@
       '<div class="tb-an" aria-hidden="true"><span></span></div>' +
       LI.map(function (t, i) { var x = tx(t), po = POSE[t[0]] || ['gm', .668, .5]; return '<div class="cb-fi tb-fi tb-' + po[0].charAt(0) + ' tb-' + po[0].charAt(1) + '" data-i="' + i + '"' + (defile ? '' : ' role="dialog" aria-label="' + esc(x[0]) + '"') + '><div class="cb-fe"></div>' + (defile ? '' : '<button type="button" class="cb-x" aria-label="' + esc(u.x) + '"></button>') +
         '<div class="cb-tx"><p class="cb-no">' + esc(u.n.replace('{i}', i + 1).replace('{n}', N)) + '</p><h3>' + (EC === 3 ? deux(x[0]).map(esc).join('<br>') : esc(x[0])) + '</h3><p class="cb-ac">' + esc(x[1]) + '</p><p class="cb-ex">' + esc(x[2]) + '</p>' + (defile ? '' : '<p class="cb-nv"><button type="button" class="cb-pr">' + esc(u.p) + '</button><button type="button" class="cb-su">' + esc(SERIE && i === N - 1 ? u.ts : u.s) + '</button></p>') + '</div></div>'; }).join('') +
-      '<button type="button" class="tb-pa">' + esc(defile ? u.z : u.x) + '</button>' + (SERIE ? '<div class="tb-sr" role="group" aria-label="' + esc(u.sr) + '">' + SERIE.map(function (t, i) { return '<button type="button"' + (i === no ? ' aria-current="true"' : '') + '>' + esc(t.lieu[L]) + '</button>'; }).join('') + '</div>' : '') + '<p class="tb-cr">' + esc(u.c) + '</p></div>';
+      '<button type="button" class="tb-pa">' + esc(defile ? u.z : u.x) + '</button>' + (SERIE ? '<div class="tb-sr" role="group" aria-label="' + esc(u.sr) + '">' + SERIE.map(function (t, i) { return '<button type="button"' + (i === no ? ' aria-current="true"' : '') + '>' + lieu(t.lieu[L]) + '</button>'; }).join('') + '<i class="tb-len" aria-hidden="true"></i></div>' : '') + '<p class="tb-cr">' + esc(u.c) + '</p></div>';
     var nv = v.parentElement.classList.contains('nv') ? v.parentElement : null; if (nv) nv.style.zIndex = '20';
     var pin = q1('.tb-pin', v), cv = q1('.tb-cv', v), fis = $('.tb-fi', v), an = q1('.tb-an', v);
     var g = cv.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false }); if (!g) return false;
@@ -223,7 +225,13 @@
     function change(n) { if (mort || n === no) return; sale = true; dessine(); var o = document.createElement('canvas'), y0 = v.getBoundingClientRect().top; o.className = 'tb-anc'; o.width = cv.width; o.height = cv.height; o.getContext('2d').drawImage(cv, 0, 0); o.style.height = Hh + 'px'; mort = true; cancelAnimationFrame(raf);
       var pe = g.getExtension('WEBGL_lose_context'); if (pe) pe.loseContext(); v.classList.remove('tb-dep', 'tb-ded', 'tb-la'); B.pret = function () { o.classList.add('fin'); setTimeout(function () { o.remove(); }, 1500); };
       monte(v, B, n); q1('.tb-pin', v).appendChild(o); var bt = $('.tb-sr button', v)[n]; if (bt) bt.focus({ preventScroll: true }); if (Math.abs(y0 - haut()) < innerHeight) scrollBy({ top: v.getBoundingClientRect().top - haut(), behavior: calme ? 'auto' : 'smooth' }); }
-    if (SERIE) { var sr = q1('.tb-sr', v), la1 = q1('[aria-current]', sr); sr.scrollLeft = la1.offsetLeft - (sr.clientWidth - la1.offsetWidth) / 2; $('.tb-sr button', v).forEach(function (b, i) { b.addEventListener('click', function () { change(i); }); }); window.TB_CHANGE = change; }
+    if (SERIE) { var sr = q1('.tb-sr', v), la1 = q1('[aria-current]', sr); sr.scrollLeft = la1.offsetLeft - (sr.clientWidth - la1.offsetWidth) / 2; $('.tb-sr button', v).forEach(function (b, i) { b.addEventListener('click', function () { change(i); }); }); window.TB_CHANGE = change; lentille(sr, la1); }
+    /* 31 décembre : une lentille de cristal sous le tableau où l'on est ; elle glisse sous celui que l'on désigne, et repart de là quand le tableau change */
+    function lentille(sr, la) { var e = q1('.tb-len', sr);
+      function va(b) { if (mort || !b.offsetWidth) return; e.style.width = b.offsetWidth + 'px'; e.style.transform = 'translateX(' + b.offsetLeft + 'px)'; B.lentille = [b.offsetLeft, b.offsetWidth]; }
+      if (B.lentille) { e.style.width = B.lentille[1] + 'px'; e.style.transform = 'translateX(' + B.lentille[0] + 'px)'; e.offsetWidth; }
+      va(la); $('button', sr).forEach(function (b) { b.addEventListener('pointerenter', function (x) { if (x.pointerType !== 'touch') va(b); }); b.addEventListener('focus', function () { va(b); }); b.addEventListener('blur', function () { va(la); }); });
+      sr.addEventListener('pointerleave', function () { va(la); }); if (window.ResizeObserver) new ResizeObserver(function () { va(la); }).observe(la); }
     pin.addEventListener('pointermove', function (e) { if (e.pointerType === 'touch' && (calme || e.target !== cv)) return; var r = pin.getBoundingClientRect(); sur = true; souris.x = (e.clientX - r.left) / r.width * 2 - 1; souris.y = (e.clientY - r.top) / r.height * 2 - 1; });
     pin.addEventListener('pointerleave', function () { sur = false; }); pin.addEventListener('pointercancel', function () { sur = false; });      /* au doigt : on se penche en faisant glisser, le regard flotte de nouveau quand on lâche */
 
