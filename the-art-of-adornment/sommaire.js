@@ -11,13 +11,13 @@
   var btn = nav.querySelector('.hd-s'), bar = nav.querySelector('.hd-2'); if (!btn || !bar) return;
   var RUB = ['heritage', 'diamonds', 'markets', 'maisons', 'clients'];
   var T = {
-    fr: { so: 'Sommaire', fe: 'Fermer', ch: 'Rechercher un essai', une: 'À la une', rub: 'Les cinq <br>rubriques', enc: 'Leurs <br>encarts', part: 'À part', ap: 'À propos', co: 'Contact',
+    fr: { so: 'Sommaire', sr: 'Sommaire raisonné', fe: 'Fermer', ch: 'Rechercher un essai', une: 'À la une', rub: 'Les cinq <br>rubriques', enc: 'Leurs <br>encarts', part: 'À part', ap: 'À propos', co: 'Contact',
       cv: ['En couverture', 'Cinq essais, un par rubrique'], op: 'Trois partis pris, hors rubriques', se: 'Cinq essais à lire d’abord' },
-    en: { so: 'Contents', fe: 'Close', ch: 'Search the essays', une: 'Front page', rub: 'The five <br>sections', enc: 'Their <br>features', part: 'Apart', ap: 'About', co: 'Contact',
+    en: { so: 'Contents', sr: 'Analytical contents', fe: 'Close', ch: 'Search the essays', une: 'Front page', rub: 'The five <br>sections', enc: 'Their <br>features', part: 'Apart', ap: 'About', co: 'Contact',
       cv: ['On the cover', 'Five essays, one from each section'], op: 'Three points of view, outside the sections', se: 'Five essays to read first' },
-    it: { so: 'Sommario', fe: 'Chiudi', ch: 'Cerca un saggio', une: 'Prima pagina', rub: 'Le cinque <br>sezioni', enc: 'I loro <br>inserti', part: 'A parte', ap: 'Chi siamo', co: 'Contatti',
+    it: { so: 'Sommario', sr: 'Sommario ragionato', fe: 'Chiudi', ch: 'Cerca un saggio', une: 'Prima pagina', rub: 'Le cinque <br>sezioni', enc: 'I loro <br>inserti', part: 'A parte', ap: 'Chi siamo', co: 'Contatti',
       cv: ['In copertina', 'Cinque saggi, uno per sezione'], op: 'Tre prese di posizione, fuori sezione', se: 'Cinque saggi da leggere per primi' },
-    zh: { so: '目录', fe: '关闭', ch: '搜索文章', une: '头版', rub: '五个栏目', enc: '各栏专页', part: '另设', ap: '关于', co: '联系',
+    zh: { so: '目录', sr: '分类目录', fe: '关闭', ch: '搜索文章', une: '头版', rub: '五个栏目', enc: '各栏专页', part: '另设', ap: '关于', co: '联系',
       cv: ['封面', '五篇文章，每栏一篇'], op: '三篇立场鲜明的文章，不属任何栏目', se: '先读这五篇' }
   };
   /* les encarts : le bloc de la une, son nom, sa phrase */
@@ -41,21 +41,20 @@
 
   /* ───── le mot dans la barre ───── */
   H.classList.add('sm');
-  btn.innerHTML = TROIS + '<span class="sm-w"></span>'; btn.removeAttribute('data-find'); btn.setAttribute('aria-haspopup', 'dialog'); btn.setAttribute('aria-expanded', 'false');
-  function mot() { var t = T[L()].so, w = q('.sm-w', btn); if (w.textContent !== t) { w.textContent = t; btn.setAttribute('aria-label', t); } }
+  btn.innerHTML = TROIS + '<span class="sm-w"></span><i class="sm-wr"></i>'; btn.removeAttribute('data-find'); btn.setAttribute('aria-haspopup', 'dialog'); btn.setAttribute('aria-expanded', 'false');
+  function mot() { var t = T[L()].so, w = q('.sm-w', btn), r = q('.sm-wr', btn); if (w.textContent !== t) { w.textContent = t; r.textContent = T[L()].sr; r.lang = L() === 'zh' ? 'zh-Hans' : L(); btn.setAttribute('aria-label', T[L()].sr); } }
   /* le mot prend de la place : les rubriques s'écartent juste de ce qu'il faut, et se resserrent un peu si elles touchent le groupe de droite */
   var att = 0;
   function place() {
     att = 0; mot(); nav.style.removeProperty('--sm-d'); nav.style.removeProperty('--sm-m'); if (nav.classList.contains('sm-seul')) nav.classList.remove('sm-seul'); if (!grand.matches) return;
+    if (H.classList.contains('lg-n') && H.classList.contains('nv-une') && !nav.classList.contains('ov')) return;   /* barre repliée : le logo seul, sans les rubriques (logo.css) */
     var as = [].filter.call(bar.children, function (a) { return a.dataset.sec || a.dataset.front; }); if (!as.length) return;
     function txt(a, fin) { var c = getComputedStyle(a); return fin ? a.getBoundingClientRect().right - parseFloat(c.paddingRight) : a.getBoundingClientRect().left + parseFloat(c.paddingLeft); }
     function mesure() {
       var b = btn.getBoundingClientRect(), a0 = as[0].getBoundingClientRect(), d = 0, trop = 0; if (!b.width || !a0.width) return null;
-      if (b.left < a0.left) {
-        d = Math.max(0, b.right + 26 - txt(as[0]));
-        /* à droite : l'Encyclopédie et le Lexique (couverture), ou la fin de la barre */
-        var x = q('.tb-x a, a.tb-xb', nav), lim = x && x.getBoundingClientRect().width ? x.getBoundingClientRect().left - 34 : nav.getBoundingClientRect().right - 20; trop = txt(as[as.length - 1], true) + d - lim;
-      } else d = -Math.max(0, txt(as[as.length - 1], true) + 30 - b.left);
+      d = Math.max(0, b.right + 26 - txt(as[0]));
+      /* à droite : l'Encyclopédie et le Lexique (couverture), ou la fin de la barre */
+      var x = q('.tb-x a, a.tb-xb', nav), lim = x && x.getBoundingClientRect().width ? x.getBoundingClientRect().left - 34 : nav.getBoundingClientRect().right - 20; trop = txt(as[as.length - 1], true) + d - lim;
       return [d, trop / (2 * as.length - 1)];
     }
     var r = mesure(); if (!r) return;
@@ -65,7 +64,10 @@
   }
   function plus() { if (!att) att = requestAnimationFrame(place); }
   new MutationObserver(plus).observe(bar, { childList: true, subtree: true, characterData: true });
-  new MutationObserver(plus).observe(nav, { attributes: true, attributeFilter: ['class'] });
+  /* dès que la barre change d'état (grande, repliée), tout de suite, pour qu'aucune image ne montre les mots mal placés ; sm-seul, posé par place(), ne compte pas */
+  function etat() { return nav.className.replace(/\bsm-seul\b/, '').replace(/\s+/g, ' ').trim(); }
+  var et = etat();
+  new MutationObserver(function () { var e = etat(); if (e === et) return; et = e; place(); plus(); }).observe(nav, { attributes: true, attributeFilter: ['class'] });
   addEventListener('resize', plus); if (document.fonts && document.fonts.ready) document.fonts.ready.then(plus); setTimeout(plus, 600); setTimeout(plus, 2500); place();
 
   /* ───── les essais : lus dans la une quand elle est là, sinon dans le fichier de la langue ───── */
@@ -96,7 +98,7 @@
     if (!e) charger(l, function () { if (ouvert) composer(); });
     var opn = q('.pv-ct > .nv .mot', host), sen = q('.pv-ct > .nv .n-sel .n-sn > p', host);
     var une = [[t.cv[0], t.cv[1], 'data-g="haut"'], [opn ? opn.getAttribute('aria-label') : (l === 'it' ? 'Opinione' : l === 'zh' ? '观点' : 'Opinion'), t.op, 'data-g="op"'], [sen ? sen.textContent.trim() : (l === 'en' ? 'Selection' : l === 'it' ? 'Selezione' : l === 'zh' ? '精选' : 'Sélection'), t.se, 'data-g="se"']];
-    var h = '<div class="sm-hd"><span class="sm-t">' + TROIS + '<span>' + esc(t.so) + '</span></span><button type="button" class="sm-ch">' + LOUPE + '<span>' + esc(t.ch) + '</span></button><button type="button" class="sm-x">' + esc(t.fe) + ' <i aria-hidden="true">✕</i></button></div>';
+    var h = '<div class="sm-hd"><span class="sm-t">' + TROIS + '<i>' + esc(t.sr) + '</i></span><button type="button" class="sm-ch">' + LOUPE + '<span>' + esc(t.ch) + '</span></button><button type="button" class="sm-x">' + esc(t.fe) + ' <i aria-hidden="true">✕</i></button></div>';
     /* une seule grille : l'étiquette à gauche, puis cinq colonnes ; les entrées de « À la une » et de « À part » tombent sur les colonnes 1, 3 et 5 */
     function trois(c, x, i) { return '<a class="sm-i ' + c + ' sm-c' + (i * 2 + 1) + '" ' + x[2] + '><span class="sm-n">' + esc(x[0]) + '</span><span class="sm-p">' + esc(x[1]) + '</span></a>'; }
     h += '<div class="sm-gr">';

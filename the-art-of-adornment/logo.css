@@ -1,9 +1,7 @@
 /* Le logo reste en haut quand on descend sur la une (demande de Laura-Rachel, 21 décembre 2026).
    Jusqu'ici l'en-tête replié de la une n'avait qu'une ligne, sans logo (mobile.css, 18 déc.).
-   Trois façons de le garder, au choix par ?lg= :
-   c est la forme choisie le 22 décembre 2026 (par défaut) ; a « comme les autres pages » : la ligne THE ART of ADORNMENT au milieu, les rubriques dessous ;
-   b « le logo empilé » : THE ART of au-dessus d'ADORNMENT, petit, au milieu, les rubriques dessous ;
-   c « sur la ligne » (par défaut) : le logo en une ligne à gauche, dans la même barre que les rubriques (pas plus haute). */
+   n (par défaut, 31 décembre 2026) : le logo seul au centre. Avant, le logo était à gauche sur la ligne des rubriques et « À la une » finissait par passer dessus.
+   ?lg=a : la ligne THE ART of ADORNMENT au milieu, les rubriques dessous ; ?lg=b : le logo empilé, les rubriques dessous ; ?lg=0 : l'en-tête d'avant, sans logo. */
 
 /* ——— grand écran ——— */
 @media (min-width:901px){
@@ -22,14 +20,14 @@ html.nv-une.lg-a nav.tb.tb.tb:not(.ov) .hd-s,html.nv-une.lg-b nav.tb.tb.tb:not(.
 html.nv-une.lg-a nav.tb.tb.tb:not(.ov) .tb-l,html.nv-une.lg-b nav.tb.tb.tb:not(.ov) .tb-l{position:absolute;right:0;top:calc(100% + 24px);bottom:auto;margin:0;transform:translateY(-50%);z-index:3}
 html.nv-une.lg-a nav.tb.tb.tb:not(.ov) .hd-2,html.nv-une.lg-b nav.tb.tb.tb:not(.ov) .hd-2{border-top:.5px solid rgba(38,34,30,.22)}
 
-/* c : une seule ligne, le logo à gauche, la recherche passe à droite près des langues */
-html.nv-une.lg-c nav.tb.tb.tb:not(.ov) .hd-t{display:block!important;position:absolute;left:0;top:50%;transform:translateY(-50%);line-height:0}
-html.nv-une.lg-c nav.tb.tb.tb:not(.ov) .tt-g,html.nv-une.lg-c nav.tb.tb.tb:not(.ov) .tt-m,html.nv-une.lg-c nav.tb.tb.tb:not(.ov) .tt-ms,html.nv-une.lg-c nav.tb.tb.tb:not(.ov) .tt-a{display:none!important}
-html.nv-une.lg-c nav.tb.tb.tb:not(.ov) .tt-c{display:block!important;width:clamp(150px,14vw,210px);margin:0}
-html.nv-une.lg-c nav.tb.tb.tb:not(.ov) .hd-s{position:absolute;right:calc(var(--lgl,150px) + 14px);margin:0}
-html.nv-une.lg-c nav.tb.tb.tb:not(.ov) .tb-l{margin-left:auto}
-html.nv-une.lg-c nav.tb.tb.tb:not(.ov) .hd-2{justify-content:center;padding-left:calc(clamp(150px,14vw,210px) + 20px)!important;padding-right:calc(var(--lgl,150px) + 50px)!important}
-html.nv-une.lg-c nav.tb.tb.tb:not(.ov) .hd-2 a{padding-left:clamp(6px,1vw,16px)!important;padding-right:clamp(6px,1vw,16px)!important}
+/* n : le logo seul au centre, « Sommaire raisonné » à gauche, la langue à droite ; les rubriques quittent la barre (la ligne de gauche et le sommaire les donnent). Choisi le 31 décembre 2026 */
+html.nv-une.lg-n nav.tb.tb.tb:not(.ov) .hd-1{height:58px}
+html.nv-une.lg-n nav.tb.tb.tb:not(.ov) .hd-2{height:58px;visibility:hidden}
+html.nv-une.lg-n nav.tb.tb.tb:not(.ov) .hd-t{display:block!important;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);line-height:0}
+html.nv-une.lg-n nav.tb.tb.tb:not(.ov) .tt>:not(.tt-c){display:none!important}
+html.nv-une.lg-n nav.tb.tb.tb:not(.ov) .tt-c{display:block!important;width:300px;margin:0}
+html.nv-une.lg-n nav.tb.tb.tb:not(.ov) .hd-s{position:absolute;left:0;right:auto;margin:0;padding-left:0;padding-right:0}
+html.nv-une.lg-n nav.tb.tb.tb:not(.ov) .tb-l{margin-left:auto}
 }
 
 /* ——— téléphone : la barre d'avant, sans logo, opaque (préférée par Laura-Rachel le 22 décembre 2026) ——— */

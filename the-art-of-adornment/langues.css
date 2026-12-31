@@ -1,0 +1,21 @@
+/* Les langues, sur ordinateur : la langue lue, seule, et un petit chevron, comme sur difiorini.com (demande de Laura-Rachel, 31 décembre 2026). Voir langues.js. */
+.lg-t{display:none}
+@media (min-width:901px){
+  :where(nav.tb .hd-1) .tb-l{position:relative}
+  html.lgu nav.tb .hd-1 .tb-l{gap:0;margin-right:0}
+  html.lgu body nav.tb.tb .hd-1 .tb-l .lg-t{display:inline-flex;align-items:center;gap:9px;padding:8px 0 8px 10px;font:500 10.5px/1 Outfit,'Noto Sans SC',sans-serif;letter-spacing:2.2px;text-transform:uppercase;white-space:nowrap;color:#26221E!important;cursor:pointer}
+  html.lgu.ovh body nav.tb.tb.ov .hd-1 .tb-l .lg-t{color:#fff!important}
+  html.lgu body nav.tb.tb .hd-1 .tb-l .lg-t span{color:inherit!important}
+  .lg-t svg{display:block;flex:none;transition:transform .3s}
+  .lg-t[aria-expanded=true] svg{transform:rotate(180deg)}
+  html.lgu nav.tb .hd-1 .tb-l .lg-m{position:absolute;left:-12px;right:auto;top:calc(100% + 6px);z-index:5;display:flex;flex-direction:column;align-items:stretch;padding:8px 0;background:#F1E8D8;box-shadow:0 18px 34px -20px rgba(60,45,25,.45);
+    opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .25s,transform .25s,visibility 0s .25s}
+  html.lgu nav.tb .hd-1 .tb-l.lg-o .lg-m{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .25s}
+  html.lgu.ovh nav.tb.ov .hd-1 .tb-l .lg-m{background:#1B1511;box-shadow:none}
+  html.lgu nav.tb .hd-1 .tb-l .lg-m button{padding:9px 26px 9px 22px;text-align:left;font-size:10.5px;white-space:nowrap}
+  html.lgu nav.tb .hd-1 .tb-l .lg-m button.on{display:none}
+  html.lgu body nav.tb.tb .hd-1 .tb-l .lg-m button:hover{color:#26221E!important}
+  html.lgu.ovh body nav.tb.tb.ov .hd-1 .tb-l .lg-m button:hover{color:#fff!important}
+  html.lgu nav.tb .lg-t:focus-visible,html.lgu nav.tb .lg-m button:focus-visible{outline:1px solid currentColor;outline-offset:2px}
+}
+@media (prefers-reduced-motion:reduce){html.lgu nav.tb .hd-1 .tb-l .lg-m,.lg-t svg{transition:none!important}}
