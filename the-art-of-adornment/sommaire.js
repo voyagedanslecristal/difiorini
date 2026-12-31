@@ -1,7 +1,7 @@
 /* The Art of Adornment · LE SOMMAIRE (29 décembre 2026, « on est vite perdu. Il faut comprendre comment le site est organisé »).
    Dans la barre du haut, le mot « Sommaire » prend la place de la loupe et ouvre « le tableau de la revue », choisi par Laura-Rachel :
    une feuille claire, texte seul, en trois étages. À la une (la couverture, Opinion, Sélection) ; les cinq rubriques, chacune avec sa phrase,
-   ses essais et son encart, sur une seule grille (« rends encore plus pro. Pas la peine de mettre I II III IV et V ») ; à part, Voyage dans un tableau, Cabinet de curiosités et l'Encyclopédie (« Voyage dans un tableau et cabinet de
+   et son encart (sans les titres d'essais : « ne mets pas les articles, ainsi ce sera plus clair », 31 décembre), sur une seule grille (« rends encore plus pro. Pas la peine de mettre I II III IV et V ») ; à part, Voyage dans un tableau, Cabinet de curiosités et l'Encyclopédie (« Voyage dans un tableau et cabinet de
    curiosité est séparé, et ne doit pas être relié à Homo adornatus »). La recherche est en tête de la feuille.
    Ordinateur seulement (à partir de 901 px) : le téléphone garde son menu. ?so=0 rend la loupe. */
 (function () {
@@ -70,32 +70,19 @@
   new MutationObserver(function () { var e = etat(); if (e === et) return; et = e; place(); plus(); }).observe(nav, { attributes: true, attributeFilter: ['class'] });
   addEventListener('resize', plus); if (document.fonts && document.fonts.ready) document.fonts.ready.then(plus); setTimeout(plus, 600); setTimeout(plus, 2500); place();
 
-  /* ───── les essais : lus dans la une quand elle est là, sinon dans le fichier de la langue ───── */
-  var ES = {}, PH = {};
+  /* ───── la phrase de chaque rubrique : lue dans la une, et gardée pour les pages d'essai ───── */
+  var PH = {};
   function lire() {
-    var l = L(), ct = q('.pv-ct', host); if (!ct) return;
-    var e = {}, p = {}, ok = true;
-    RUB.forEach(function (r) {
-      var rs = q('.pv-rs[data-rb="' + r + '"]', ct); if (!rs) { ok = false; return; }
-      var vus = {}; e[r] = [].map.call(rs.querySelectorAll('a[data-slug]'), function (a) { var t = q('.pv-hl', a) || (a.closest('h4') ? a : null); return t && !vus[a.dataset.slug] ? (vus[a.dataset.slug] = 1, [a.dataset.slug, t.textContent.trim()]) : null; }).filter(Boolean).slice(0, 3);
-      var ph = q('.m-ph', rs); p[r] = ph ? ph.textContent.trim() : ''; if (e[r].length < 1) ok = false;
-    });
-    if (ok) { ES[l] = e; PH[l] = p; }
-  }
-  function charger(l, puis) {
-    fetch(R + '/perspectives-' + l + '.txt').then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
-      if (!t || ES[l]) return; var e = {}, s = '', r = '';
-      t.split('\n').forEach(function (x) { var m; if ((m = x.match(/^=== *([a-z0-9-]+)/))) { s = m[1]; r = ''; } else if (s && (m = x.match(/^rubric: *(\S+)/))) r = m[1]; else if (s && r && (m = x.match(/^title: *(.+)/))) { (e[r] = e[r] || []).push([s, m[1].trim()]); s = ''; } });
-      if (RUB.every(function (k) { return e[k]; })) { ES[l] = e; puis(); }
-    }).catch(function () {});
+    var l = L(), ct = q('.pv-ct', host); if (!ct) return; var p = {};
+    RUB.forEach(function (r) { var ph = q('.pv-rs[data-rb="' + r + '"] .m-ph', ct); p[r] = ph ? ph.textContent.trim() : ''; });
+    if (p.heritage) PH[l] = p;
   }
 
   /* ───── la feuille ───── */
   var f, v, ouvert = false, sig = '';
   function nom(r) { var a = q('a[data-sec="' + r + '"]', bar); return a ? a.textContent.trim() : ''; }
   function composer() {
-    lire(); var l = L(), t = T[l], e = ES[l], p = PH[l] || {};
-    if (!e) charger(l, function () { if (ouvert) composer(); });
+    lire(); var l = L(), t = T[l], p = PH[l] || {};
     var opn = q('.pv-ct > .nv .mot', host), sen = q('.pv-ct > .nv .n-sel .n-sn > p', host);
     var une = [[t.cv[0], t.cv[1], 'data-g="haut"'], [opn ? opn.getAttribute('aria-label') : (l === 'it' ? 'Opinione' : l === 'zh' ? '观点' : 'Opinion'), t.op, 'data-g="op"'], [sen ? sen.textContent.trim() : (l === 'en' ? 'Selection' : l === 'it' ? 'Selezione' : l === 'zh' ? '精选' : 'Sélection'), t.se, 'data-g="se"']];
     var h = '<div class="sm-hd"><span class="sm-t">' + TROIS + '<i>' + esc(t.sr) + '</i></span><button type="button" class="sm-ch">' + LOUPE + '<span>' + esc(t.ch) + '</span></button><button type="button" class="sm-x">' + esc(t.fe) + ' <i aria-hidden="true">✕</i></button></div>';
@@ -105,7 +92,6 @@
     h += '<p class="sm-lb sm-ra">' + esc(t.une) + '</p>' + une.map(function (u, i) { return trois('sm-ra', [u[0], u[1], 'href="#" ' + u[2]], i); }).join('');
     h += '<i class="sm-hr sm-h1"></i><p class="sm-lb sm-rb">' + t.rub + '</p>';
     h += RUB.map(function (r, i) { return '<div class="sm-rb sm-k' + (i + 1) + '"><a href="#" class="sm-n" data-r="' + r + '">' + esc(nom(r)) + '</a><p class="sm-ph">' + esc(p[r] || '') + '</p></div>'; }).join('');
-    h += '<i class="sm-hr sm-h2"></i>' + RUB.map(function (r, i) { return '<div class="sm-es sm-re sm-k' + (i + 1) + '">' + (e ? e[r].map(function (y) { return '<a href="' + R + '/' + y[0] + '" data-e="' + y[0] + '">' + esc(y[1]) + '</a>'; }).join('') : '') + '</div>'; }).join('');
     h += '<i class="sm-hr sm-h2"></i><p class="sm-lb sm-rn">' + t.enc + '</p>';
     h += RUB.map(function (r, i) { var x = EN[r], xn = x[1][l] || x[1].en; return '<a class="sm-en sm-rn sm-k' + (i + 1) + '" href="#" data-g="' + x[0] + '"><span class="sm-xn">' + esc(xn[0]) + '</span><span class="sm-xp">' + esc(xn[1]) + '</span></a>'; }).join('');
     h += '<i class="sm-hr sm-h1"></i><p class="sm-lb sm-rc">' + esc(t.part) + '</p>' + PART.map(function (x, i) { var n = x[2][l] || x[2].en; return trois('sm-rc', [n[0], n[1], x[0] ? 'href="#" data-g="' + x[0] + '"' : 'href="' + x[1] + '"'], i); }).join('');
@@ -113,7 +99,7 @@
     h += '<div class="sm-ft"><span><a href="' + R + '/a-propos/">' + esc(t.ap) + '</a><a href="' + R + '/a-propos/#contact">' + esc(t.co) + '</a></span><span class="sm-la">' + ['en', 'fr', 'it', 'zh'].map(function (c, i) { return '<button type="button" data-l="' + c + '" lang="' + c + '"' + (c === B.lang() ? ' class="on" aria-current="true"' : '') + '>' + ['EN', 'FR', 'IT', '中文'][i] + '</button>'; }).join('') + '</span></div>';
     sig = signe(); f.innerHTML = h; f.lang = l === 'zh' ? 'zh-Hans' : l;
   }
-  function signe() { var ph = host.querySelectorAll('.pv-ct .m-ph'); return B.lang() + '|' + bar.textContent + '|' + !!q('.pv-ct', host) + '|' + !!ES[L()] + '|' + ph.length + (ph[0] ? ph[0].textContent : ''); }
+  function signe() { var ph = host.querySelectorAll('.pv-ct .m-ph'); return B.lang() + '|' + bar.textContent + '|' + !!q('.pv-ct', host) + '|' + ph.length + (ph[0] ? ph[0].textContent : ''); }
   /* aller à un bloc de la une : si l'on est dans un essai, on revient d'abord à la une */
   function bloc(g) { var ct = q('.pv-ct', host), m; if (!ct) return null; if (g === 'op') { m = q(':scope > .nv .mot', ct); return m ? m.closest('.nv') : null; } return g === 'se' ? q(':scope > .nv .n-sel', ct) : q(g, ct); }
   function aller(g) {
@@ -130,7 +116,6 @@
       setTimeout(function () { if (stop) return; tenir(); var ro = new ResizeObserver(tenir), ct = q('.pv-ct', host); if (ct) ro.observe(ct); var iv = setInterval(function () { if (stop) { clearInterval(iv); ro.disconnect(); } else tenir(); }, 250); setTimeout(st, 12000); }, calme.matches ? 0 : 950);
     })();
   }
-  function essai(s) { if (B.rub) B.rub(); var p = q('.pv', host) || host, a = document.createElement('a'); a.dataset.slug = s; a.href = '#'; a.style.display = 'none'; p.appendChild(a); a.click(); a.remove(); scrollTo(0, 0); }
   function faire() {
     v = document.createElement('div'); v.className = 'sm-v'; document.body.appendChild(v); v.addEventListener('click', function () { fermer(); });
     f = document.createElement('div'); f.className = 'sm-f'; f.setAttribute('role', 'dialog'); f.setAttribute('aria-modal', 'true'); f.tabIndex = -1; document.body.appendChild(f);
@@ -139,7 +124,6 @@
       if (c.contains('sm-x')) return fermer(true);
       if (c.contains('sm-ch')) { fermer(); var front = q('a[data-front]', bar); if (!q('.pv-sb', host) && front) front.click(); scrollTo(0, 0); return setTimeout(function () { var sb = q('.pv-sb', host); if (sb) sb.click(); }, 60); }
       if (d.l) { var b = q('.tb-l button[data-l="' + d.l + '"]', nav); if (b) b.click(); return setTimeout(function () { composer(); var o = q('.sm-la .on', f); if (o) o.focus({ preventScroll: true }); }, 160); }
-      if (d.e) { e.preventDefault(); fermer(); return essai(d.e); }
       if (d.r) { e.preventDefault(); fermer(); var a = q('a[data-sec="' + d.r + '"]', bar); return a && a.click(); }
       if (d.g) { e.preventDefault(); fermer(); return aller(d.g); }
       fermer();
