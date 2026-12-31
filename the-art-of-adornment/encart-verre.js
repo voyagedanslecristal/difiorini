@@ -13,6 +13,8 @@
   var V = window.TAOA_EV || '0', B = window.TAOA; if (V === '0' || !B || !B.host || !window.MutationObserver) return;
   var host = B.host, H = document.documentElement, calme = matchMedia('(prefers-reduced-motion:reduce)'), petit = matchMedia('(max-width:760px)'), verre = V !== '2', bleu = V !== '3';
   H.classList.add('ev'); H.classList.toggle('ev-v', verre); H.classList.toggle('ev-b', bleu); if (bleu) window.TAOA_ENCRE = '35,56,92';
+  /* 31 décembre, 10 h 19 : « la partie en verre est étrangement centrée. Propose une alternative où c'est du verre, mais où ça recouvre de gauche à droite comme les calques. L'élément qui distingue serait alors le fait que c'est du verre. »  ?pl=1 : la lame va d'un bord à l'autre ; le bandeau du Voyage garde sa marge */
+  var PLEIN = (location.search.match(/[?&]pl=([01])/) || [])[1] === '1' && verre; H.classList.toggle('ev-pl', PLEIN);
   if (!verre) return;   /* à l'encre bleue seule, tout est dans la feuille de style */
   /* 31 décembre, Laura-Rachel : « donner l'impression que le texte a été coupé à travers le verre, de façon élégante (le texte = nom de la pierre) ». Au grand écran, le nom de la pierre est
      évidé dans la lame : t, la tranche du verre, en haut et à gauche de chaque lettre ; o, l'ombre qu'elle porte au fond ; l, la lumière sur l'arête d'en face. Tout suit la teinte de la pierre */
@@ -52,7 +54,7 @@
   /* la place de chaque lame ; un encart déjà placé et loin de l'écran n'est pas mesuré de nouveau avant qu'on s'en approche */
   function loin(r) { return r.bottom < -innerHeight || r.top > 2 * innerHeight; }
   function pose() {
-    var l = B.lang ? B.lang() : 'en', tel = petit.matches, W = H.clientWidth, M = marge(tel), cle = l + W + '|' + M; px(H, '--ev-m', M);
+    var l = B.lang ? B.lang() : 'en', tel = petit.matches, W = H.clientWidth, M = marge(tel), cle = l + W + '|' + M; px(H, '--ev-m', M); if (PLEIN) M = -20;   /* un peu au-delà de l’écran : l’ombre ne s’amincit pas aux deux bouts */
     E.forEach(function (o) {
       var e = q(o.b); if (!e || !e.offsetWidth) { o.e = null; return; } if (o.e !== e) { o.e = e; o.d = 0; o.cle = 0; if (getComputedStyle(e).position === 'static') e.style.position = 'relative'; }
       var r = e.getBoundingClientRect(); if ((o.pr = !loin(r)) === false && o.cle === cle) return; var z = r.width / e.offsetWidth || 1;

@@ -419,7 +419,7 @@
       if (CQ_V === '3') { if (c.f.dataset.s === '1') { W = innerWidth - L; } else { W = col.right + m; L = 0; } }
       /* sur téléphone, la feuille des ajouts se voit aussi : elle s'arrête un peu avant les bords de l'écran */
       if (innerWidth <= 760 && !e.classList.contains('tf')) { L = 8; W = innerWidth - 16; }
-      if (e._em) { L = e._em; W = H.clientWidth - 2 * L; }
+      if (e._em != null) { L = e._em; W = H.clientWidth - 2 * L; }
       c.f.style.left = ((L - r.left) / z) + 'px'; c.f.style.width = (W / z) + 'px'; c.f.style.marginLeft = '0';
       c.f.style.top = (-D / z) + 'px'; c.f.style.height = ((c.h + (e._ev != null ? sousLame(e) : 36) + D) / z) + 'px'; });
     /* 22 décembre (Laura-Rachel) : « derrière atlas il ne faut pas ce changement de couleur ». Le grand calque d'une rubrique se prolonge
