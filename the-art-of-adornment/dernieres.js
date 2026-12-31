@@ -4,10 +4,12 @@
   var host = document.getElementById('host'), root = document.documentElement, v = new URLSearchParams(location.search).get('dp');
   if (!host || !v || !/^[1-9]$/.test(v)) return;
   root.classList.add('dq', 'dq' + v);
+  var PARU = { fr: 'Vient de paraître', en: 'Just published', it: 'Appena pubblicato', zh: '新近刊出' };
   var MOTS = { fr: 'Dernières publications', en: 'Latest publications', it: 'Ultime pubblicazioni', zh: '最新刊文' };
   function lg() { return window.TAOA && TAOA.lang ? TAOA.lang() : 'fr'; }
   function poser() {
     var hr = host.querySelector('.hr.hr-f'), l = hr && hr.querySelector('.hr-l'); if (!l || !l.querySelector('a[data-slug]')) return;
+    root.style.setProperty('--dqm', '"' + (PARU[lg()] || PARU.fr) + '"');
     var e = hr.querySelector('.dq-e'), mot = MOTS[lg()] || MOTS.fr;
     if (!e) { e = document.createElement('div'); e.className = 'dq-e'; e.appendChild(document.createElement('span')); l.parentNode.insertBefore(e, l); }
     if (e.firstChild.textContent !== mot) { e.firstChild.textContent = mot; setTimeout(function () { dispatchEvent(new Event('resize')); }, 60); }
