@@ -23,7 +23,7 @@
      Sa hauteur finale lui est réservée d'avance (celle de la dernière visite, sinon celle mesurée pour cette largeur). Une fois calme, il prend sa hauteur exacte, hors de l'écran si l'on peut ; ensuite, il la change comme avant */
   var haut = 0, dit = 0, calmeT = 0, pose = false, bouge = 0, ne = 0; addEventListener('scroll', function () { bouge = Date.now(); }, { passive: true });
   function cle() { return 'taoa-atlas-h2-' + innerWidth + '-' + L(); }
-  function reserve() { var v = 0; try { v = +localStorage.getItem(cle()) || 0; } catch (e) {} if (!(v > 600 && v < 3000)) { var w = innerWidth; v = w <= 760 ? 1572 : w < 1080 ? 1720 : 1112; } met(v); }
+  function reserve() { var v = 0; try { v = +localStorage.getItem(cle()) || 0; } catch (e) {} if (!(v > 600 && v < 3000)) { var w = innerWidth; v = w < 600 ? 1677 : w <= 760 ? 1837 : w < 1080 ? 1960 : 1837; } met(v); }
   function met(v) { if (haut === v) return; haut = v; fr.style.height = v + 'px'; }
   function hauteur(v) {
     if (!ne) ne = Date.now(); dit = v; if (pose) { met(v); return retient(); }
