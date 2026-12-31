@@ -325,14 +325,20 @@
         hl.innerHTML = '<span class="v21p">' + (ok ? '<span>' + P1[0] + '</span>' : '') + '<span>' + P1[1] + '</span></span>';
       } else hl.innerHTML = '';
     };
+    /* 31 décembre : l'index se demande désormais sous le globe et s'ouvre par-dessus lui ; la page remonte jusqu'à son début s'il est hors de l'écran */
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest || !e.target.closest('.mp-ixb')) return;
+      setTimeout(function () {
+        var ix = document.querySelector('#host .tg > .mp-ix.open'); if (!ix) return;
+        try { var y = window.frameElement.getBoundingClientRect(), h = ix.getBoundingClientRect().top * (y.width / window.innerWidth) + y.top; if (h < 70) window.parent.postMessage({ taoaAtlas: 'w', dy: h - 90, dx: 0, doux: true }, location.origin); } catch (x) {}
+      }, 60);
+    }, true);
     setInterval(function () {
       var r = root(); if (!r) return; var at = r.getElementById('atlas'), z = r.getElementById('mp-czb'), lg = (H.lang || 'fr').slice(0, 2);
       if (!r.getElementById('v21-bg')) { var s = document.createElement('style'); s.id = 'v21-bg'; s.textContent = CSS.replace(/(^|[},{])(#stage|#mp-czb)/g, '$1#atlas $2'); r.appendChild(s); }
       var tg = document.querySelector('#host .tg'), era = tg && tg.querySelector('.mp-era');
       var voy = tg && tg.querySelector('.mp-voy'), fl = tg && tg.querySelector('.gl-n');
-      if (voy && era && fl) {                                                 /* le bouton se cale sur la ligne des flèches (ordinateur) ou juste au-dessus de la frise (téléphone) */
-        var mid = function (e) { var q = e.getBoundingClientRect(); return q.top + q.height / 2; }, cible = TEL() ? era.getBoundingClientRect().top - 34 : mid(fl), ec = cible - mid(voy);
-        if (Math.abs(ec) > .6) tg.style.setProperty('--v21-voy', ((parseFloat(tg.style.getPropertyValue('--v21-voy')) || 88) + ec).toFixed(1) + 'px');
+      if (voy && era && fl) {                                                 /* 31 décembre : la grille de v21.css tient les commandes sur leur ligne, sous le globe */
         var tw = tg.clientWidth + 'px'; if (tg.style.getPropertyValue('--v21-w') !== tw) tg.style.setProperty('--v21-w', tw);
       }
       if (B === '1') borne(r);
