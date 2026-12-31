@@ -7,7 +7,8 @@
   'use strict';
   var B = window.TAOA, H = document.documentElement; if (!B || !B.host || !window.Worker || !window.MutationObserver || !H.classList.contains('ev-v')) return;
   /* 9 h 57, « propose plus beau » : ?nv=2 taillé à facettes, ?nv=3 traversé par la lumière de la pierre, ?nv=4 coupé par le bord d'une vitre ; 1, la découpe droite */
-  var MODE = +((location.search.match(/[?&]nv=([1-4])/) || [])[1] || 1);
+  /* 10 h 08, « fais plus élégant » : ?nv=5 plein au-dessus du verre, au trait dessous ; ?nv=6 tout au trait. Ni flou ni relief ; le nom est remonté, il ne touche plus le texte de droite */
+  var MODE = +((location.search.match(/[?&]nv=([1-6])/) || [])[1] || 1);
   var host = B.host, large = matchMedia('(min-width:761px)');
   function calcul() {
     onmessage = function (m) {
@@ -23,6 +24,7 @@
       var G = flou(A, Math.max(1, Math.round(1.1 * u))), O = flou(A, Math.max(1, Math.round(2.4 * u))), O2 = flou(A, Math.max(2, Math.round(6 * u)));
       var out = new Uint8ClampedArray(N * 4);
       if (o.m === 2) { facettes(); return fin(); }
+      if (o.m > 4) { trait(); return fin(); }
       if (o.m === 4) { vitre(); return fin(); }
       var c = o.c, vx = o.vx, vy = o.vy, K = o.k, P = 8, LX = -.42, LY = -.91;
       for (y = 1; y < Ht - 1; y++) for (x = 1; x < W - 1; x++) {
@@ -56,6 +58,19 @@
         for (x = 0; x < W; x++) { for (y = 0; y < Ht; y++) f[y] = F[y * W + x]; passe(Ht); for (q = 0; q < Ht; q++) { while (zz[k + 1] < q) k++; F[q * W + x] = (q - v[k]) * (q - v[k]) + f[v[k]]; } }
         for (y = 0; y < Ht; y++) { for (x = 0; x < W; x++) f[x] = F[y * W + x]; passe(W); for (q = 0; q < W; q++) { while (zz[k + 1] < q) k++; F[y * W + q] = Math.sqrt((q - v[k]) * (q - v[k]) + f[v[k]]); } }
         return F;
+      }
+      function trait() {
+        var D = distance(), Y = o.y, C = o.v, tout = o.m === 6; for (var y = 0; y < Ht; y++) for (var x = 0; x < W; x++) {
+          var i = y * W + x, a = A[i], d = (y - Y) / u, z = 0, r = C[0], v = C[1], b = C[2];
+          if (a > 0) {
+            var c = a * Math.max(0, Math.min(1, (1.15 - D[i] / u) * u + .5)), sous = tout ? 1 : Math.max(0, Math.min(1, d * u + .5));
+            var plein = .3 + .16 * Math.max(0, Math.min(1, 1 + d / (o.cap / u * .64)));   /* la teinte se dépose vers le bord du verre */
+            z = a * plein * (1 - sous) + (c * .62 + (a - c) * (tout ? .05 : .035)) * sous;
+          }
+          if (!tout) { var bd = Math.min(1, Math.min(x, W - 1 - x) / (200 * u)); bd = bd * bd * (3 - 2 * bd); var w = d >= 0 && d < 1 ? .9 * bd : 0, om = d < 0 && d > -7 ? .1 * Math.exp(d / 2) * bd : 0, k = w || om, q = w ? [255, 254, 250] : [74, 60, 40];
+            if (k) { var zz = z * (1 - k) + k; r = (r * z * (1 - k) + q[0] * k) / zz; v = (v * z * (1 - k) + q[1] * k) / zz; b = (b * z * (1 - k) + q[2] * k) / zz; z = zz; } }
+          i *= 4; out[i] = r; out[i + 1] = v; out[i + 2] = b; out[i + 3] = z * 255;
+        }
       }
       /* taillé à facettes : deux biseaux par trait, qui se rejoignent en arête au milieu, comme une gravure sur cristal */
       function facettes() {
@@ -104,15 +119,16 @@
     if (cv && cv.parentNode === sn && k === cle) return; cle = k;
     if (!cv || cv.parentNode !== sn) { cv = document.createElement('canvas'); cv.className = 'lp-nv'; cv.setAttribute('aria-hidden', 'true'); sn.insertBefore(cv, gn.nextSibling); }
     cv.classList.remove('la');
+    var plafond = MODE > 4 ? Math.min(1, 205 / fs) : 1, lift = MODE > 4 ? 30 : 0; fs *= plafond;
     var u = z * D, M = 14, hc = gn.offsetHeight, Mx = M, haut = fs * .12, w, h = Math.ceil((hc + haut + 2 * M) * u), x = brouillon.getContext('2d', { willReadFrequently: true });
-    var s = sn.getBoundingClientRect(); if (MODE === 4) { var fe = pi.querySelector(':scope>.gp-fe'), fr = fe && fe.getBoundingClientRect(); if (fr) Mx = Math.max(M, (r.left - fr.left) / z); }
+    var s = sn.getBoundingClientRect(); if (MODE === 4 || MODE === 5) { var fe = pi.querySelector(':scope>.gp-fe'), fr = fe && fe.getBoundingClientRect(); if (fr) Mx = Math.max(M, (r.left - fr.left) / z); }
     w = Math.ceil((gn.offsetWidth + 2 * Mx) * u);
-    brouillon.width = w; brouillon.height = h; x.font = '400 ' + fs * u + 'px ' + st.fontFamily; x.textBaseline = 'alphabetic'; var mt = x.measureText('E'), as = mt.fontBoundingBoxAscent, de = mt.fontBoundingBoxDescent, cap = mt.actualBoundingBoxAscent, pied = (M + haut) * u + (fs * u - as - de) / 2 + as;
-    x.fillText(gn.textContent.toLocaleUpperCase(B.lang ? B.lang() : 'fr'), Mx * u, pied);
+    brouillon.width = w; brouillon.height = h; x.font = '400 ' + fs * u + 'px ' + st.fontFamily; x.textBaseline = 'alphabetic'; var mt = x.measureText('E'), as = mt.fontBoundingBoxAscent, de = mt.fontBoundingBoxDescent, cap = mt.actualBoundingBoxAscent, pied = (M + haut) * u + (gn.offsetHeight * u - as - de) / 2 + as;
+    x.fillText(gn.textContent.toLocaleUpperCase(B.lang ? B.lang() : 'fr'), (Mx + gn.offsetWidth * (1 - plafond) / 2) * u, pied);
     var c = teinte(col), src = x.getImageData(0, 0, w, h).data;
-    cv._p = [(r.left - s.left) / z - Mx, (r.top - s.top) / z - M - haut, w / u, h / u];
+    cv._p = [(r.left - s.left) / z - Mx, (r.top - s.top) / z - M - haut - lift, w / u, h / u];
     /* le papier au fond, à peine teinté de la pierre ; la tranche, le vert gris du verre mêlé à la même teinte */
-    tr.postMessage({ m: MODE, p: [236, 227, 209], v: profonde(c), y: pied - cap * .36, n: ++num, w: w, h: h, src: src, u: u, k: .0078, vx: w / 2, vy: h * .5 - fs * u * 1.35, c: [224, 213, 192].map(function (v, i) { return v * .86 + c[i] * .14; }), t: [192, 199, 187].map(function (v, i) { return v * .82 + c[i] * .18; }) }, [src.buffer]);
+    tr.postMessage({ m: MODE, p: [236, 227, 209], v: profonde(c), y: pied - cap * (MODE > 4 ? .42 : .36), cap: cap, n: ++num, w: w, h: h, src: src, u: u, k: .0078, vx: w / 2, vy: h * .5 - fs * u * 1.35, c: [224, 213, 192].map(function (v, i) { return v * .86 + c[i] * .14; }), t: [192, 199, 187].map(function (v, i) { return v * .82 + c[i] * .18; }) }, [src.buffer]);
   }
   function bientot() { if (!att) att = requestAnimationFrame(faire); }
   new MutationObserver(bientot).observe(host, { childList: true, subtree: true });
