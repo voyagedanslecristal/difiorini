@@ -55,17 +55,27 @@
         d = Math.max(0, b.right + 26 - txt(as[0]));
         /* à droite : l'Encyclopédie et le Lexique (couverture), ou la fin de la barre */
         var x = q('.tb-x a, a.tb-xb', nav), lim = x && x.getBoundingClientRect().width ? x.getBoundingClientRect().left - 34 : nav.getBoundingClientRect().right - 20; trop = txt(as[as.length - 1], true) + d - lim;
-      } else d = -Math.max(0, txt(as[as.length - 1], true) + 30 - b.left);
+      } else {
+        /* barre repliée : les rubriques tiennent entre le logo, à gauche, et le mot, à droite. Elles se resserrent d'abord, puis se décalent (31 décembre : à 1280 px, « À la une » passait sur le logo) */
+        var g = txt(as[0]), w = txt(as[as.length - 1], true) - g, c = g + w / 2, fin = b.left - 30, deb = -1e4, lo = q('.tt-c', nav), k = 2 * as.length - 2;
+        lo = lo && lo.getBoundingClientRect(); if (lo && lo.width && lo.right < b.left && lo.bottom > a0.top && lo.top < a0.bottom) deb = lo.right + 28;
+        var m = Math.max(0, (w - (fin - deb)) / k); w -= k * Math.min(9, m);
+        d = Math.min(0, fin - c - w / 2); d += Math.max(0, deb - (c - w / 2 + d));
+        return [d, m, 6.5];
+      }
       return [d, trop / (2 * as.length - 1)];
     }
     var r = mesure(); if (!r) return;
     /* s'il n'y a vraiment pas la place (fenêtre étroite, langue aux noms longs), les trois traits restent seuls */
-    if (r[1] > 9) { nav.classList.add('sm-seul'); r = mesure() || r; }
+    if (r[1] > (r[2] || 9)) { nav.classList.add('sm-seul'); r = mesure() || r; }
     if (r[0]) nav.style.setProperty('--sm-d', r[0].toFixed(1) + 'px'); if (r[1] > 0) nav.style.setProperty('--sm-m', (-Math.min(9, r[1])).toFixed(2) + 'px');
   }
   function plus() { if (!att) att = requestAnimationFrame(place); }
   new MutationObserver(plus).observe(bar, { childList: true, subtree: true, characterData: true });
-  new MutationObserver(plus).observe(nav, { attributes: true, attributeFilter: ['class'] });
+  /* dès que la barre change d'état (grande, repliée), tout de suite, pour qu'aucune image ne montre les mots mal placés ; sm-seul, posé par place(), ne compte pas */
+  function etat() { return nav.className.replace(/\bsm-seul\b/, '').replace(/\s+/g, ' ').trim(); }
+  var et = etat();
+  new MutationObserver(function () { var e = etat(); if (e === et) return; et = e; place(); plus(); }).observe(nav, { attributes: true, attributeFilter: ['class'] });
   addEventListener('resize', plus); if (document.fonts && document.fonts.ready) document.fonts.ready.then(plus); setTimeout(plus, 600); setTimeout(plus, 2500); place();
 
   /* ───── les essais : lus dans la une quand elle est là, sinon dans le fichier de la langue ───── */
