@@ -226,7 +226,7 @@
       var pe = g.getExtension('WEBGL_lose_context'); if (pe) pe.loseContext(); v.classList.remove('tb-dep', 'tb-ded', 'tb-la'); B.pret = function () { o.classList.add('fin'); setTimeout(function () { o.remove(); }, 1500); };
       monte(v, B, n); q1('.tb-pin', v).appendChild(o); var bt = $('.tb-sr button', v)[n]; if (bt) bt.focus({ preventScroll: true }); if (Math.abs(y0 - haut()) < innerHeight) scrollBy({ top: v.getBoundingClientRect().top - haut(), behavior: calme ? 'auto' : 'smooth' }); }
     if (SERIE) { var sr = q1('.tb-sr', v), la1 = q1('[aria-current]', sr); sr.scrollLeft = la1.offsetLeft - (sr.clientWidth - la1.offsetWidth) / 2; $('.tb-sr button', v).forEach(function (b, i) { b.addEventListener('click', function () { change(i); }); }); window.TB_CHANGE = change; lentille(sr, la1); }
-    /* 31 décembre : une lentille de cristal sous le tableau où l'on est ; elle glisse sous celui que l'on désigne, et repart de là quand le tableau change */
+    /* 31 décembre : une lueur sous le tableau où l'on est ; elle glisse sous celui que l'on désigne, et repart de là quand le tableau change */
     function lentille(sr, la) { var e = q1('.tb-len', sr);
       function va(b) { if (mort || !b.offsetWidth) return; e.style.width = b.offsetWidth + 'px'; e.style.transform = 'translateX(' + b.offsetLeft + 'px)'; B.lentille = [b.offsetLeft, b.offsetWidth]; }
       if (B.lentille) { e.style.width = B.lentille[1] + 'px'; e.style.transform = 'translateX(' + B.lentille[0] + 'px)'; e.offsetWidth; }

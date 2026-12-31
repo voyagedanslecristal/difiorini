@@ -39,25 +39,25 @@ html.ev .ev-m :is(.iv-m i,.bz-l1,.bz-l1 i,.mj,.mj i){transform:none!important;tr
 
 /* ───────── le Voyage : une lame de cristal au pied du tableau. 31 décembre, Laura-Rachel : « l'encart en bas doit être plus beau, et plus transparent ».
    Plus aucun lait : la peinture passe au travers, avec ses couleurs, à peine adoucie et un peu plus sombre ; on y écrit en ivoire, comme le titre. Une seule ligne, donc une lame plus fine :
-   l'enseigne à gauche, les huit lieux et leur année dessous, l'entrée à droite. Une lentille glisse sous le tableau où l'on est (tableau.js) ───────── */
+   l'enseigne à gauche, les huit lieux et leur année dessous, l'entrée à droite. Une lueur, sans bord, glisse sous le tableau où l'on est (tableau.js) ───────── */
 html.ev-v #host .vtb{--iv:#FBF5E8;--vl:calc(100% - 2*var(--ev-m,18px) - 76*var(--tu,1px))}
 /* fenêtre basse : la bande de gauche s'élargit pour l'encart écrit en seconde ligne (fil.js) ; la lame commence après elle */
 html.ev-v.fv:has(.fv-b.fv-se) #host .vtb{--ev-m:calc(var(--fv-n) + 56px)}
 html.ev-v #host .vtb .ev-t{position:absolute;z-index:3;left:var(--ev-m,18px);right:var(--ev-m,18px);bottom:calc(16*var(--tu,1px));height:calc(86*var(--tu,1px));border-radius:14px;pointer-events:none;opacity:0;transition:opacity .9s;
-  background:linear-gradient(180deg,rgba(255,250,240,.12),rgba(30,20,12,.04) 38%,rgba(30,20,12,.1));-webkit-backdrop-filter:blur(var(--vf,3.6px)) brightness(.64) saturate(1.3);backdrop-filter:blur(var(--vf,3.6px)) brightness(.64) saturate(1.3);box-shadow:0 1px 1.5px rgba(20,10,4,.3),0 16px 26px -14px rgba(20,10,4,.6)}
-/* la lumière sur l'arête : vive en haut à gauche et en bas à droite, presque éteinte ailleurs */
-html.ev-v #host .vtb .ev-t::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(115deg,rgba(255,255,255,.95),rgba(255,248,232,.34) 24%,rgba(255,248,232,.2) 62%,rgba(255,255,255,.8));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+  background:linear-gradient(180deg,rgba(30,20,12,.02),rgba(30,20,12,.1));-webkit-backdrop-filter:blur(var(--vf,3.6px)) brightness(.64) saturate(1.3);backdrop-filter:blur(var(--vf,3.6px)) brightness(.64) saturate(1.3);box-shadow:0 0 22px rgba(20,10,4,.22)}
+/* 9 h 44, Laura-Rachel : « il y a un trait blanc étrange autour ». Aucun contour : le verre se devine à la peinture qui s'y adoucit, à son ombre, et à une lueur diffuse qui descend du haut */
+html.ev-v #host .vtb .ev-t::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(70% 90% at 22% 0,rgba(255,246,228,.13),rgba(255,246,228,0)),radial-gradient(50% 80% at 88% 100%,rgba(255,246,228,.07),rgba(255,246,228,0))}
 html.ev-v #host .vtb.tb-la .ev-t{opacity:1;transition:opacity 1s 1s}html.ev-v #host .vtb.tb-dep .ev-t{opacity:0;transition:opacity .35s}
 html.ev-v.tb #host .nv.nv .vtb.tbv .tb-pin::after{display:none}
 html.ev-v.tb #host .nv.nv .vtb.tbv :is(.tb-bas,.tb-sr button){color:var(--iv);text-shadow:0 0 calc(9*var(--tu)) rgba(18,10,4,.5),0 1px 2px rgba(18,10,4,.4)}
 html.ev-v.tb #host .nv.nv .vtb.tbv .tb-bas{width:var(--vl);font-size:max(10px,calc(12.5*var(--tu)));height:calc(86*var(--tu));bottom:calc(16*var(--tu));align-items:center}
 html.ev-v.tb #host .nv.nv .vtb.tbv .tb-e1{width:min-content;min-width:14em;line-height:1.6}
-html.ev-v.tb #host .nv.nv .vtb.tbv .tb-en{white-space:nowrap;border-bottom-color:rgba(251,245,232,.55);transition:border-color .3s}html.ev-v.tb #host .nv.nv .vtb.tbv .tb-en:hover{letter-spacing:.2em;border-bottom-color:var(--iv)}
+html.ev-v.tb #host .nv.nv .vtb.tbv .tb-en{white-space:nowrap;border-bottom-color:transparent;transition:border-color .3s}html.ev-v.tb #host .nv.nv .vtb.tbv .tb-en:hover{letter-spacing:.2em;border-bottom-color:var(--iv)}
 html.ev-v.tb #host .nv.nv .vtb.tbv .tb-sr{width:max-content;margin-left:calc(-38*var(--tu));bottom:calc(16*var(--tu));height:calc(86*var(--tu));align-items:center;justify-content:center;gap:0}
-html.ev-v.tb #host .nv.nv .vtb.tbv .tb-sr button{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:calc(5*var(--tu));padding:calc(9*var(--tu)) calc(15*var(--tu)) calc(10*var(--tu));opacity:.92;text-decoration:none;font-size:max(15px,calc(22*var(--tu)))}
+html.ev-v.tb #host .nv.nv .vtb.tbv .tb-sr button{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:calc(5*var(--tu));padding:calc(9*var(--tu)) calc(15*var(--tu)) calc(10*var(--tu));opacity:.86;text-decoration:none;font-size:max(15px,calc(24*var(--tu)))}
 html.ev-v.tb #host .nv.nv .vtb.tbv .tb-sr button:is(:hover,[aria-current]){opacity:1}
 html.ev-v #host .vtb .tb-vi{display:none}html.ev-v #host .vtb .tb-da{font:italic 400 max(12px,calc(15.5*var(--tu)))/1 var(--g);letter-spacing:.04em}
-html.ev-v #host .vtb .tb-len{position:absolute;z-index:0;left:0;top:50%;height:calc(62*var(--tu));margin-top:calc(-31*var(--tu));border-radius:10px;pointer-events:none;background:linear-gradient(180deg,rgba(255,252,244,.13),rgba(255,252,244,.04));box-shadow:inset 0 0 0 .7px rgba(255,250,238,.4),inset 0 1px 0 rgba(255,255,255,.55);transition:transform .55s cubic-bezier(.2,.7,.2,1),width .55s cubic-bezier(.2,.7,.2,1)}
+html.ev-v #host .vtb .tb-len{position:absolute;z-index:0;left:0;top:50%;height:calc(62*var(--tu));margin-top:calc(-31*var(--tu));pointer-events:none;background:radial-gradient(closest-side,rgba(255,238,205,.22),rgba(255,238,205,.09) 55%,rgba(255,238,205,0));transition:transform .55s cubic-bezier(.2,.7,.2,1),width .55s cubic-bezier(.2,.7,.2,1)}
 @media (prefers-reduced-motion:reduce){html.ev-v #host .vtb .tb-len{transition:none}}
 
 /* tablette : deux rangées, comme au téléphone, les huit lieux tiennent sans défiler */
