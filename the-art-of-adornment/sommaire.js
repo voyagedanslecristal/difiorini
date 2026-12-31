@@ -11,13 +11,13 @@
   var btn = nav.querySelector('.hd-s'), bar = nav.querySelector('.hd-2'); if (!btn || !bar) return;
   var RUB = ['heritage', 'diamonds', 'markets', 'maisons', 'clients'];
   var T = {
-    fr: { so: 'Sommaire', sr: 'Sommaire raisonné', fe: 'Fermer', ch: 'Rechercher un essai', une: 'À la une', rub: 'Les cinq <br>rubriques', enc: 'Leurs <br>encarts', part: 'À part', ap: 'À propos', co: 'Contact',
+    fr: { so: 'Sommaire', sr: 'Sommaire raisonné', fe: 'Fermer', ch: 'Rechercher un essai', une: 'À la une', rub: 'Les cinq <br>rubriques', enc: 'En regard', part: 'Hors-texte', ap: 'À propos', co: 'Contact',
       cv: ['En couverture', 'Cinq essais, un par rubrique'], op: 'Trois partis pris, hors rubriques', se: 'Cinq essais à lire d’abord' },
-    en: { so: 'Contents', sr: 'Analytical contents', fe: 'Close', ch: 'Search the essays', une: 'Front page', rub: 'The five <br>sections', enc: 'Their <br>features', part: 'Apart', ap: 'About', co: 'Contact',
+    en: { so: 'Contents', sr: 'Analytical contents', fe: 'Close', ch: 'Search the essays', une: 'Front page', rub: 'The five <br>sections', enc: 'Alongside', part: 'Plates', ap: 'About', co: 'Contact',
       cv: ['On the cover', 'Five essays, one from each section'], op: 'Three points of view, outside the sections', se: 'Five essays to read first' },
-    it: { so: 'Sommario', sr: 'Sommario ragionato', fe: 'Chiudi', ch: 'Cerca un saggio', une: 'Prima pagina', rub: 'Le cinque <br>sezioni', enc: 'I loro <br>inserti', part: 'A parte', ap: 'Chi siamo', co: 'Contatti',
+    it: { so: 'Sommario', sr: 'Sommario ragionato', fe: 'Chiudi', ch: 'Cerca un saggio', une: 'Prima pagina', rub: 'Le cinque <br>sezioni', enc: 'A fronte', part: 'Fuori testo', ap: 'Chi siamo', co: 'Contatti',
       cv: ['In copertina', 'Cinque saggi, uno per sezione'], op: 'Tre prese di posizione, fuori sezione', se: 'Cinque saggi da leggere per primi' },
-    zh: { so: '目录', sr: '分类目录', fe: '关闭', ch: '搜索文章', une: '头版', rub: '五个栏目', enc: '各栏专页', part: '另设', ap: '关于', co: '联系',
+    zh: { so: '目录', sr: '分类目录', fe: '关闭', ch: '搜索文章', une: '头版', rub: '五个栏目', enc: '对页', part: '插页', ap: '关于', co: '联系',
       cv: ['封面', '五篇文章，每栏一篇'], op: '三篇立场鲜明的文章，不属任何栏目', se: '先读这五篇' }
   };
   /* les encarts : le bloc de la une, son nom, sa phrase */
