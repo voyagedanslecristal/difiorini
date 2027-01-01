@@ -56,20 +56,12 @@ html.fv-vu .fv-of{pointer-events:auto;cursor:pointer}
 .fv-li{fill:none;stroke:rgba(70,54,36,.3);stroke-width:.6}
 .on .fv-li{stroke:rgba(70,54,36,.44)}
 /* à l'essai */
-html:is(.fvz1,.fvz2) .fv-a .fv-n{--l:calc(.12em + .07em*var(--s,1));font-size:calc(clamp(10px,.73vw,11.5px)*var(--k,1));color:#4A4036}
+html:is(.fvz1,.fvz2) .fv-a .fv-n{--l:calc(.13em + .07em*var(--s,1));font-size:calc(clamp(10px,.72vw,11.2px)*var(--k,1));color:#43392F}
 html:is(.fvz1,.fvz2) .fv-a .fv-n.on{color:#A12C1C}
-html:is(.fvz1,.fvz2) :is(.fv-oh,.fv-o3){display:none}
-html.fvz2 .fv-o2{stroke:rgba(60,42,22,.05);stroke-width:2;transform:translate(.5px,1px)}
-html.fvz2 .fv-of{fill:url(#fvp)}
-html.fvz2 .fv-oh{display:block;stroke:url(#fvb);stroke-width:1;transform:translate(-.8px,0)}
-html.fvz2 .fv-a .fv-n:not(.on){color:#3B322A}
-html.fvz2 .fv-on{fill:#FFFDF8}
-html.fvz2 .fv-li{stroke:rgba(70,54,36,.36);stroke-width:.55}
-html.fvz1 .fv-on{display:none}
-html.fvz1 .fv-o2{stroke:rgba(58,44,28,.17);stroke-width:2;transform:none}
-html.fvz1 .fv-a .fv-n:not(.on){color:#3B322A}
-html.fvz1 .fv-li{stroke:url(#fvb);stroke-width:1}
-html.fvz1 .fv-of{fill:transparent}
-.fv-v{position:absolute;left:0;top:-30px;width:60px;height:calc(100% + 60px);background:linear-gradient(90deg,rgba(250,244,232,.84),rgba(250,245,235,.74) 32px);-webkit-backdrop-filter:blur(18px) saturate(1.05) brightness(1.38);backdrop-filter:blur(18px) saturate(1.05) brightness(1.38);transition:background-color .5s}
-.fv-v.on{background-color:rgba(255,253,248,.9)}
+html:is(.fvz1,.fvz2) :is(.fv-oh,.fv-on,.fv-o3,.fv-o2){display:none}
+html:is(.fvz1,.fvz2) .fv-of{fill:transparent}
+html:is(.fvz1,.fvz2) .fv-li{stroke:url(#fvb);stroke-width:.6}
+html:is(.fvz1,.fvz2) .on .fv-li{stroke:url(#fvr);stroke-width:.9}
+.fv-v{position:absolute;left:0;top:-30px;width:60px;height:calc(100% + 60px);background:rgba(247,241,229,.92);-webkit-backdrop-filter:blur(16px) saturate(1.1) brightness(1.35);backdrop-filter:blur(16px) saturate(1.1) brightness(1.35);transition:background-color .5s}
+.fv-v.on{background-color:rgba(255,253,248,.96)}
 .fv-v.no{display:none}
