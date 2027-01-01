@@ -19,10 +19,9 @@ html.gr.gp #host .pv-ct>.pv-rs>.gp-fe{background:rgba(242,235,220,calc(.5 + .5*v
 /* le Voyage garde son verre transparent et ses lettres ivoire (encart-verre.css), la peinture va jusqu'en bas. 1er janvier : la barre grège, « pas joli le bas » ; les vignettes et les extraits, « j'aime pas du tout, garde les noms des lieux et entrer dans un tableau comme avant » (17 h 40) */
 /* Le Fil des âges reste sur le papier clair, 1er janvier, 16 h 47 : « pas de gris derrière la frise » */
 html.gr #host .pv-ct>.tf{overflow:visible!important}
-/* la frise se fond derrière la feuille qui suit (Gemmes) : le haut de cette feuille s'estompe, sans arête ni ombre */
-html.gr.gp #host .pv-ct>.tf+.pv-rs>.gp-fe{--hf:130px;-webkit-mask:linear-gradient(transparent,#000 var(--hf)),linear-gradient(to top,transparent,#000 260px);-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 var(--hf)),linear-gradient(to top,transparent,#000 260px);mask-composite:intersect}
-html.gr.gpl #host .pv-ct>.tf+.pv-rs>.gp-om{display:none!important}
-@media (max-width:760px){html.gr.gp #host .pv-ct>.tf+.pv-rs>.gp-fe{--hf:70px}}
+/* la feuille qui suit la frise (Gemmes), 1er janvier, 18 h 31 : « on ne voit pas le haut du calque » : son bord est net et porte son ombre, comme les autres ;
+   l'ombre ne vient qu'en montant sur la frise, pour ne pas griser le papier sous la barre */
+html.gr.gpl #host .pv-ct>.tf+.pv-rs>.gp-om{opacity:clamp(0,calc(var(--gp-a,0)*10),1)}
 /* « À quoi sert un bijou ? » : en noir partout, avec ou sans souris */
 html.gr #host .nv .bz-lf :is(.bz-g i:not(.sp),.bz-q,.bz-ca p){background-color:#171412}
 /* les cartes du Voyage */
