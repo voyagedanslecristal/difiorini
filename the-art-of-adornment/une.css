@@ -168,7 +168,7 @@
 .nv.k3 .n-tx[aria-pressed="true"] .d{opacity: 0;}
 .nv.k4 .n-rk .ca{transform: translateY(calc((1 - var(--p,1))*calc(110*var(--u))));}
 .nv .es{transition: opacity 0.5s;}
-.nv.k7 .ca:hover .es:not(:hover){opacity: 0.34;}
+.nv.k7 .n-rk[data-foc="0"] .es:not(:nth-child(1)),.nv.k7 .n-rk[data-foc="1"] .es:not(:nth-child(2)),.nv.k7 .n-rk[data-foc="2"] .es:not(:nth-child(3)){opacity: 0.34;}
 .nv.k8 .n-rk .es h4{font: 400 calc(32*var(--u))/1.08 var(--cd); letter-spacing: -0.005em;}
 .nv.k8 .n-rk .es p{margin-top: calc(9*var(--u));}
 .nv .es .im{display: block; overflow: hidden;}

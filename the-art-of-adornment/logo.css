@@ -35,19 +35,23 @@ html.nv-une.lg-n nav.tb.tb.tb:not(.ov) .tb-l{margin-left:auto}
 @media (min-width:901px){
 /* ——— la barre repliée de la une en semi-transparence (demande du 22 décembre 2026) : le lin laisse voir, flouté, ce qui passe dessous ——— */
 html.lg-on.nv-une body nav.glass-nav.tb.tb.tb.tb.tb.tb:not(.ov),
-html.lg-on.nv-une.fx body.pv-on:not(.mm-open) nav.glass-nav.tb.tb.tb.tb.tb.tb:not(.ov){background-color:rgba(239,229,211,.72)!important;-webkit-backdrop-filter:blur(16px) saturate(1.15);backdrop-filter:blur(16px) saturate(1.15)}
+html.lg-on.nv-une.fx body.pv-on:not(.mm-open) nav.glass-nav.tb.tb.tb.tb.tb.tb:not(.ov){background-color:rgba(239,229,211,.6)!important;-webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15)}
 
 /* ——— barre repliée de la une : sans ligne noire dessous (22 décembre 2026) ; le soulignement rouge de la rubrique est gardé (elle l’a redemandé le 22 décembre) ——— */
 html.lg-on.nv-une body nav.glass-nav.tb.tb.tb.tb:not(.ov) .hd-2{border-bottom-color:transparent!important;border-top-color:transparent!important}
 html.lg-on.nv-une body nav.glass-nav.tb.tb.tb.tb:not(.ov)::after{display:none!important}
 }
 
-/* ——— le pli en douceur (22 décembre 2026) : la barre repliée arrive en fondu, le logo et les rubriques un rien après ——— */
+/* ——— le pli en douceur (22 décembre 2026 ; plus lent le 1er janvier 2027 : « la barre de menu doit apparaître plus doucement quand on descend, et avec une légère transparence ») :
+   le grand en-tête est entièrement sorti de l'écran (logo.js) ; la barre arrive alors de rien, d'abord son voile, puis le logo et les mots.
+   En remontant, le voile (.lg-adieu) s'efface au lieu de disparaître d'un coup ——— */
+.lg-adieu{display:none}
 @media (min-width:901px) and (prefers-reduced-motion:no-preference){
-@keyframes lg-voile{from{opacity:.55}to{opacity:1}}
-@keyframes lg-glisse{from{opacity:.3}to{opacity:1}}
-html.lg-entre.nv-une body nav.glass-nav.tb:not(.ov){animation:lg-voile .25s ease-out both}
-html.lg-entre.nv-une body nav.glass-nav.tb:not(.ov) .hd-1>*,html.lg-entre.nv-une body nav.glass-nav.tb:not(.ov) .hd-2{animation:lg-glisse .3s ease-out both}
+@keyframes lg-voile{from{opacity:0}to{opacity:1}}
+@keyframes lg-part{from{opacity:1}to{opacity:0}}
+html.lg-entre.nv-une body nav.glass-nav.tb:not(.ov){animation:lg-voile .9s cubic-bezier(.4,0,.3,1) both}
+html.lg-entre.nv-une body nav.glass-nav.tb:not(.ov) .hd-1>*{animation:lg-voile .8s .25s cubic-bezier(.4,0,.3,1) both}
+html.lg-sort .lg-adieu{display:block;position:fixed;left:0;right:0;top:0;height:58px;z-index:101;pointer-events:none;background:rgba(239,229,211,.6);-webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15);animation:lg-part .5s ease-out both}
 }
 /* la barre prend son lin tout de suite (la transition de couleur de lecture.css la laissait sombre une demi-seconde), et les rubriques ne glissent pas de côté */
 @media (min-width:901px){
@@ -62,11 +66,19 @@ html nav.tb{--bd:min(28px,var(--hx,32px));--ec:calc(var(--bd) - var(--hx,32px))}
 html.lg-on body nav.tb.tb.tb .hd-s{margin-left:var(--ec)!important;padding-left:0;padding-right:0}
 html.lg-on body nav.tb.tb.tb .hd-1 .tb-l{margin-right:var(--ec)!important}
 }
+/* au début de la une, avant de descendre, la ligne de tête a la largeur du titre et des rubriques ; la barre repliée, ensuite, prend toute la fenêtre
+   (« quand on est au début du site, il faut que la ligne prenne le même espace que le titre et le reste. Ensuite, elle prend l'ensemble », 1er janvier 2027).
+   « Sommaire » n'y est pas montré : il arrive avec la barre repliée (« il ne faut pas que sommaire apparaisse là ») ; la date et l'extrait reprennent sa place, à gauche */
+@media (min-width:901px){
+html.lg-on.sm.nv-une body nav.tb.tb.tb.ov .hd-1 .hd-s{visibility:hidden!important}
+html.lg-on.sm.nv-une.ovh .mjx{justify-content:flex-start}
+}
 /* la couverture : « Sommaire » monte sur la ligne de tête, en face de la langue ; la date et l'extrait au milieu (motjour) ; les rubriques partent du bord de la colonne */
 @media (min-width:1100px),(min-width:1020px) and (orientation:landscape){
+html.lg-on.nv-une.ovh body nav.tb.tb.tb.ov{--ec:0px}   /* pas dans la forme étroite : « Votre compte » toucherait le logo */
 html.lg-on.sm.tt-on.ovh body nav.tb.tb.tb.ov .hd-1 .hd-s{top:14px;bottom:auto}
 html.lg-on.sm.tt-on.ovh body nav.tb.tb.tb.ov .hd-2{justify-content:flex-start;padding-left:0}
-html.lg-on.sm.ovh .mjx{box-sizing:border-box;width:var(--mt-w,auto);justify-content:center;pointer-events:none}
+html.lg-on.sm.ovh .mjx{box-sizing:border-box;width:var(--mt-w,auto);pointer-events:none}
 html.lg-on.sm.ovh .mjx>*{pointer-events:auto}
 }
 /* entre les deux formes (901 à 1099 px) : la date et l'extrait tombaient sur le logo et sur « Sommaire », ils ne sont pas montrés */

@@ -28,8 +28,8 @@ html.fv-vu .fv-n,html.fv-vu .fv-e.on{pointer-events:auto}
 .fv-a .fv-e{box-sizing:border-box;width:calc(clamp(13.5px,.98vw,15px) + 8px);margin-left:-1px;padding:11px 4px 0!important;font:italic 400 calc(clamp(13.5px,.98vw,15px)*var(--k,1))/1 'EB Garamond','Noto Serif SC',serif;letter-spacing:.02em;color:#3A322A;opacity:0;transition:opacity .16s}
 .fv-a .fv-e.on{opacity:1;transition:opacity .5s .32s}
 /* fenêtre basse : en seconde ligne, à côté du nom, et le fond s'élargit d'autant */
-.fv-se .fv-a .fv-e{padding-top:0!important;margin-left:18px}
-.fv-b.fv-se .fv-g{width:calc(var(--fv-n) + 33px)}
+.fv-se .fv-a .fv-e{padding-top:0!important;margin-left:22px}
+.fv-b.fv-se .fv-g{width:calc(var(--fv-n) + 42px)}
 .fv-a .fv-e:lang(zh){font-size:calc(clamp(12.5px,.94vw,14.5px)*var(--k,1))}
 
 /* la partie ouverte : le rouge de la barre du haut, sur le nom seul : l'encart, plus petit, reste à l'encre, comme une sous-entrée */
@@ -38,4 +38,32 @@ html.fv-vu .fv-n,html.fv-vu .fv-e.on{pointer-events:auto}
 /* le fond de la ligne (29 décembre, « un très léger fond, comme un calque, semi transparent, derrière cette ligne de menu » ; choisi : « La matière de la barre ») :
    la barre du haut se prolonge à gauche, dans le même verre dépoli, du bord de la fenêtre jusqu'après les noms : le menu forme une équerre.
    Refusés : la bande de lin plus ou moins claire, le calque fondu, le calque sous la seule partie ouverte, la feuille posée avec son ombre. */
-.fv-g{position:absolute;left:0;top:var(--fv-h,48px);height:calc(100vh - var(--fv-h,48px));width:calc(var(--fv-n) + 21px);background:rgba(239,229,211,.84);-webkit-backdrop-filter:blur(16px) saturate(1.15);backdrop-filter:blur(16px) saturate(1.15);box-shadow:1px 0 0 rgba(60,48,34,.1)}
+.fv-g{position:absolute;left:0;top:var(--fv-h,48px);height:calc(100vh - var(--fv-h,48px));width:calc(var(--fv-n) + 25px);background:rgba(239,229,211,.84);-webkit-backdrop-filter:blur(16px) saturate(1.15);backdrop-filter:blur(16px) saturate(1.15);box-shadow:1px 0 0 rgba(60,48,34,.1)}
+
+/* les onglets (1er janvier, « avec des étiquettes comme d'un dossier » ; « il faut qu'en haut ça ne touche pas la barre de menu ») */
+.fv-l,.fv-r{display:none}
+.fv-g{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
+.fv-a{top:calc(var(--fv-h,48px) + 44px)!important;height:calc(100vh - var(--fv-h,48px) - 44px)!important}
+.fv-t{position:absolute;left:0;top:0;width:60px;height:100%;overflow:visible;pointer-events:none}
+.fv-t .no{display:none}
+html.fv-vu .fv-of{pointer-events:auto;cursor:pointer}
+.fv-on{opacity:0;transition:opacity .5s}
+.on .fv-on{opacity:1}
+.fv-li{fill:none}
+/* onglets de dossier en papier, séparés, aux bords penchés, presque de la couleur de la page ; l'encart a le sien, plus petit, qui se déplie sous sa rubrique (1er janvier, 18 h 33, « super publie ») */
+html.fv .fv-a .fv-n{--l:calc(.13em + .07em*var(--s,1));font-size:calc(clamp(10px,.71vw,11px)*var(--k,1));color:#43392F}
+html.fv .fv-a .fv-n.on{color:#A12C1C}
+html.fv .fv-a .fv-e{font-size:calc(clamp(11.5px,.83vw,13px)*var(--k,1));margin-left:-3px;color:#4A3F34}
+html.fv .fv-se .fv-a .fv-e{margin-left:23px}
+html.fv .fv-t{filter:drop-shadow(0 .5px .5px rgba(52,38,22,.16)) drop-shadow(0 2px 4px rgba(52,38,22,.07))}
+html.fv .fv-of{fill:#F0E8D9}
+html.fv .fv-on{fill:#F9F4E9}
+html.fv .fv-li{stroke:rgba(255,255,255,.5);stroke-width:.6}
+html.fv .fv-en .fv-of{fill:#E9DFCD;pointer-events:none}
+html.fv .fv-en .fv-li{stroke:rgba(70,54,36,.14);stroke-width:.5}
+html.fv .fv-a .fv-e:lang(zh){font-size:calc(clamp(11px,.8vw,12.5px)*var(--k,1));margin-left:-6px}
+html.fv .fv-se .fv-a .fv-e:lang(zh){margin-left:21px}
+/* dans l'encart même, son onglet s'éclaire */
+.fv-en .fv-of{transition:fill .5s}
+html.fv .fv-en.ici .fv-of{fill:#F5EEE0}
+html.fv.fv-la .fv-a .fv-e.on{color:#A12C1C}
