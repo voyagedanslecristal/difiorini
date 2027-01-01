@@ -170,6 +170,36 @@
       '</div><p class="lx-d">' + ty(t.maj.replace('{d}', jour())) + '</p></section>';
   }
 
+  /* la rétractation en ligne (Code de la consommation, L. 221-21 et D. 221-5) : déclaration, relecture, « Confirmer la rétractation », accusé de réception par e-mail.
+     VT.retrait : adresse du service qui reçoit la déclaration et envoie l'accusé (POST nom, email, formule, date, langue, declaration, envoi). Vide : la page n'existe pas et « Votre compte » ouvre un e-mail. */
+  var RT = {
+    fr: { t: 'Rétractation', i: 'Renoncer à l’abonnement dans les quatorze jours qui suivent la souscription, sans motif et sans frais.', a: 'Votre déclaration', n: 'Nom et prénom', e: 'Adresse e-mail de l’abonnement', en: 'L’accusé de réception est envoyé à cette adresse.', f: 'Formule', F: ['Annuelle, 50 €', 'Mensuelle, 5 €', 'Étudiante, 25 €'], d: 'Date de souscription (facultatif)', s: 'Continuer', b: 'Relire et confirmer', x: 'Je renonce à mon abonnement à The Art of Adornment.', c: 'Confirmer la rétractation', m: 'Modifier', w: 'Envoi en cours', o: 'Rétractation enregistrée', q: 'Déclaration envoyée le {d}. Un accusé de réception part à l’adresse {e}. La somme versée est remboursée dans les quatorze jours, par le moyen de paiement utilisé.', k: 'L’envoi n’a pas abouti. Vérifiez la connexion et recommencez, ou écrivez à {ed} : votre message a la même valeur.' },
+    en: { t: 'Withdrawal', i: 'Withdraw from the subscription within fourteen days of subscribing, without reason and free of charge.', a: 'Your statement', n: 'Full name', e: 'Email address of the subscription', en: 'The acknowledgement of receipt is sent to this address.', f: 'Plan', F: ['Annual, €50', 'Monthly, €5', 'Student, €25'], d: 'Date of subscription (optional)', s: 'Continue', b: 'Review and confirm', x: 'I withdraw from my subscription to The Art of Adornment.', c: 'Confirm withdrawal', m: 'Edit', w: 'Sending', o: 'Withdrawal recorded', q: 'Statement sent on {d}. An acknowledgement of receipt is on its way to {e}. The amount paid is refunded within fourteen days, by the means of payment used.', k: 'The statement could not be sent. Check the connection and try again, or write to {ed}: your message has the same effect.' },
+    it: { t: 'Recesso', i: 'Recedere dall’abbonamento entro quattordici giorni dalla sottoscrizione, senza motivazione e senza spese.', a: 'La sua dichiarazione', n: 'Nome e cognome', e: 'Indirizzo e-mail dell’abbonamento', en: 'L’avviso di ricevimento è inviato a questo indirizzo.', f: 'Formula', F: ['Annuale, 50 €', 'Mensile, 5 €', 'Studenti, 25 €'], d: 'Data di sottoscrizione (facoltativa)', s: 'Continua', b: 'Rileggere e confermare', x: 'Recedo dal mio abbonamento a The Art of Adornment.', c: 'Conferma recesso', m: 'Modifica', w: 'Invio in corso', o: 'Recesso registrato', q: 'Dichiarazione inviata il {d}. Un avviso di ricevimento è in arrivo all’indirizzo {e}. La somma versata è rimborsata entro quattordici giorni, con il mezzo di pagamento utilizzato.', k: 'L’invio non è riuscito. Verifichi la connessione e riprovi, oppure scriva a {ed}: il messaggio ha lo stesso valore.' },
+    zh: { t: '撤回合同', i: '订阅后十四天内可撤回，无须说明理由，亦不收取费用。', a: '您的声明', n: '姓名', e: '订阅所用电子邮箱', en: '收讫确认将发送至此邮箱。', f: '方案', F: ['年度，50 欧元', '月度，5 欧元', '学生，25 欧元'], d: '订阅日期（选填）', s: '继续', b: '核对并确认', x: '本人撤回对 The Art of Adornment 的订阅。', c: '确认撤回', m: '修改', w: '正在发送', o: '撤回已登记', q: '声明发送时间：{d}。收讫确认将发送至 {e}。已付款项将在十四天内按原支付方式退还。', k: '发送未成功。请检查网络后重试，或致信 {ed}，效力相同。' }
+  }, RD = null;
+  Object.keys(RT).forEach(function (k) { TX[k].t.retrait = RT[k].t; });
+  function retrait(etat) {
+    var r = RT[l], D = RD || (RD = { f: 0, n: '', e: '', d: '' });
+    function champ(k, lab, attr, note) { return '<label for="rt-' + k + '">' + ty(lab) + '</label><input id="rt-' + k + '" name="' + k + '" value="' + esc(D[k]) + '" ' + attr + (note ? ' aria-describedby="rt-' + k + 'n"' : '') + '>' + (note ? '<small id="rt-' + k + 'n">' + note + '</small>' : ''); }
+    function quand(d) { return new Intl.DateTimeFormat({ fr: 'fr-FR', en: 'en-GB', it: 'it-IT', zh: 'zh-CN' }[l], { dateStyle: 'long', timeStyle: 'short' }).format(d); }
+    var corps = etat === 2 ? '<h2 tabindex="-1">' + r.o + '</h2><div role="status"><p>' + ty(r.q).replace('{d}', quand(D.h)).replace('{e}', function () { return esc(D.e); }) + '</p></div>' :
+      etat === 1 ? '<h2 tabindex="-1">' + r.b + '</h2><div><p>' + r.x + '</p><dl class="rt-r">' + [[r.n, D.n], [r.e, D.e], [r.f, r.F[D.f]], D.d && [r.d.replace(/ ?[（(].*/, ''), D.d.split('-').reverse().join('/')]].filter(Boolean).map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + esc(x[1]) + '</dd></div>'; }).join('') + '</dl><p class="rt-k" role="alert"></p><button type="button" class="rt-b" data-ok>' + r.c + '</button><button type="button" class="rt-m" data-mo>' + r.m + '</button></div>' :
+      '<h2 tabindex="-1">' + r.a + '</h2><form class="rt-f">' + champ('n', r.n, 'required autocomplete="name" maxlength="120" pattern=".*\\S.*"') + champ('e', r.e, 'type="email" required autocomplete="email" maxlength="200"', r.en) + '<label for="rt-f">' + r.f + '</label><select id="rt-f" name="f">' + r.F.map(function (x, i) { return '<option value="' + i + '"' + (i === +D.f ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '</select>' + champ('d', r.d, 'type="date"') + '<button class="rt-b">' + r.s + '</button></form>';
+    M.innerHTML = '<section class="lx"><h1 class="lx-t">' + r.t + '</h1><p class="lx-i">' + ty(r.i) + '</p><div class="lx-s"><div>' + corps + '</div></div></section>';
+    var f = M.querySelector('form'), lit = function () { ['n', 'e', 'f', 'd'].forEach(function (k) { D[k] = f.elements[k].value.trim(); }); };
+    D.etat = etat || 0; if (etat) M.querySelector('h2').focus({ preventScroll: true });
+    if (f) { f.addEventListener('input', lit); f.addEventListener('submit', function (ev) { ev.preventDefault(); lit(); retrait(1); }); }
+    if (etat !== 1) return;
+    M.querySelector('[data-mo]').addEventListener('click', function () { retrait(0); M.querySelector('input').focus(); });
+    M.querySelector('[data-ok]').addEventListener('click', function (ev) {
+      var b = ev.currentTarget, h = new Date(); if (b.disabled) return; b.disabled = true; b.textContent = r.w;
+      fetch(VT.retrait, { method: 'POST', body: new URLSearchParams({ nom: D.n, email: D.e, formule: RT.fr.F[D.f], date: D.d, langue: l, declaration: r.x, envoi: h.toISOString() }) })
+        .then(function (x) { if (!x.ok) throw 0; D.h = h; retrait(2); })
+        .catch(function () { b.disabled = false; b.textContent = r.c; M.querySelector('.rt-k').innerHTML = ty(r.k).replace('{ed}', mel('editorial')); });
+    });
+  }
+
   function vise() { var e = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (e) e.scrollIntoView({ block: 'start' }); }
   function page() {
     var t = TX[l]; if (!t.t[PG]) PG = 'index';
@@ -177,7 +207,7 @@
     /* la barre : la une, puis la page où l'on est, à l'encre */
     document.querySelector('.b nav').innerHTML = '<a href="../">' + t.une + '</a><a href="#" aria-current="page">' + t.t[PG] + '</a>';
     [].forEach.call(document.querySelectorAll('.lg button'), function (b) { b.setAttribute('aria-pressed', b.dataset.l === l ? 'true' : 'false'); });
-    if (PG === 'index') index(); else legale();
+    if (PG === 'index') index(); else if (PG === 'retrait') retrait(RD && RD.etat); else legale();
   }
   document.querySelector('.lg').addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (!b || !TX[b.dataset.l]) return; l = b.dataset.l; try { localStorage.setItem('taoa-lang', l); } catch (e) {} page(); });
   document.querySelector('.b nav').addEventListener('click', function (ev) { var a = ev.target.closest('a[aria-current]'); if (a) { ev.preventDefault(); scrollTo(0, 0); } });

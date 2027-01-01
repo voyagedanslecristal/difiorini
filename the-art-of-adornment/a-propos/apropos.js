@@ -50,7 +50,7 @@
       (OUV ? '<div class="ra ve">' + a.f.map(function (x, i) { return '<div><b>' + x[0] + '</b><span>' + x[1] + '</span><a class="bt" href="' + (i ? VT.mois : VT.an) + '" aria-label="' + a.ch + ', ' + x[0] + '">' + a.ch + '</a></div>'; }).join('') + '</div><p class="no">' + a.pa + ' <a href="../conditions-de-vente/">' + a.cv + '</a>' + (VT.etu ? ' · <a href="' + VT.etu + '">' + a.et + '</a>' : '') + '</p>' :
       '<dl class="ra">' + a.f.map(li).join('') + '</dl><div class="ou"><h2>' + a.ou + '</h2><p>' + a.no + '</p><a class="bt" href="mailto:editorial@' + DOM + '?subject=' + encodeURIComponent(a.s) + '">' + a.b + '</a></div>') +
       '</div><figure><img src="../grand-trust.jpg" width="2290" height="1526" alt=""></figure></div>' +
-      (OUV ? '<section class="co ge"><h2>' + a.g + '</h2><div>' + ge(VT.portail, a.ga) + ge(VT.portail, a.re) + ge('mailto:editorial@' + DOM + '?subject=' + encodeURIComponent(a.rs) + '&body=' + encodeURIComponent(a.rc), a.rt) + '</div></section>' : '') +
+      (OUV ? '<section class="co ge"><h2>' + a.g + '</h2><div>' + ge(VT.portail, a.ga) + ge(VT.portail, a.re) + ge(VT.retrait ? '../retractation/' : 'mailto:editorial@' + DOM + '?subject=' + encodeURIComponent(a.rs) + '&body=' + encodeURIComponent(a.rc), a.rt) + '</div></section>' : '') +
       '<section class="co"><h2>' + a.c + '</h2><dl>' + a.d.map(li).join('') + '</dl></section>'; }
   var VILLE = { fr: ', Paris', en: ', Paris', it: ', Parigi', zh: '，巴黎' };
   var H = document.documentElement, M = document.querySelector('main'), F = document.querySelector('footer.f'), l = '';
