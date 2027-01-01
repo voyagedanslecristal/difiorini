@@ -60,6 +60,8 @@
     lancer(pi, L);
   }
 
+  /* essais du 1er janvier, « plus élégant » : ?np=1 la pierre posée sur son nom, ?np=2 le nom en regard */
+  var NP = (location.search.match(/[?&]np=([12])/) || [])[1]; if (NP) document.documentElement.classList.add('np-' + NP);
   function lancer(pi, L) {
     if (scene) scene.fin = true;
     var S = scene = { fin: false, vu: false, cur: 0, dep: 0, mx: 0, my: 0, ax: 0, ay: 0, ang: null, inc: .72, va: .5, vi: 0, tire: false, main: false, lache: -99, px: 0, py: 0, der: null };
@@ -77,6 +79,10 @@
     function sel(i, t) {
       if (i !== S.cur) { S.inc = .72; S.va = .5; S.vi = 0; S.main = false; }
       S.cur = i; S.dep = t; [].forEach.call(pi.querySelectorAll('[data-i]'), function (e) { e.classList.toggle('on', +e.dataset.i === i); });
+      if (gn && NP && innerWidth > 760) {
+        var fa = pi.querySelector('.lp-tx .on .lp-fa');
+        gn.style.fontSize = ''; gn.innerHTML = '<span>' + esc(L[i]) + '</span>' + (fa ? '<small>' + esc(fa.textContent) + '</small>' : '');
+      } else
       if (gn) { gn.textContent = L[i]; gn.style.fontSize = '100px'; var w = gn.offsetWidth, W = sn.clientWidth || sn.parentNode.clientWidth; gn.style.fontSize = Math.min(250, 100 * W * .985 / w) + 'px'; }
       teinte(L[i]);
     }
