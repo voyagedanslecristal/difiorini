@@ -6,11 +6,11 @@ html.amp .hr-f.hr-f::after{background:linear-gradient(180deg,rgba(16,12,9,0) 46%
 html.amp.bd #host#host .hr-f .hr-b{bottom:84px!important}
 html.amp.bd #host .hr-f .hr-h{font-size:clamp(40px,3.7vw,58px)!important;line-height:1.04}
 html.amp.bd #host .hr-f .hr-s{font-size:19px;margin-top:10px}
-html.amp-1.bd #host#host .hr-f .hr-k{display:none}
+html.amp-1.bd #host#host .hr-f:not(.amp-sans) .hr-k{display:none}
 html.amp.bd #host#host .hr-f .hr-n{display:flex;align-items:center;gap:12px;bottom:34px}
 html.amp #host .hr-f .hr-n button{width:52px;height:30px}html.amp #host .hr-f .hr-n button::after{top:14px}
 html.amp #host .hr-f .hr-n .amp-in{display:block;order:9;margin-left:14px;font:500 11.5px/1 Outfit,'Noto Sans SC',sans-serif;letter-spacing:2.4px;text-transform:uppercase;color:#FFFAEE}
 .hr-tb .amp-mot{position:absolute;z-index:2;white-space:nowrap;font:400 1em/1 'Libre Caslon Display','Noto Serif SC',serif;color:#FFFAEE;text-shadow:0 0 22px rgba(16,12,9,.38);transition:opacity .7s ease}
-.hr-tb .amp-mot b{display:block;font-weight:400;line-height:.93}
+.hr-tb .amp-mot b{position:absolute;display:block;font-weight:400;line-height:1}
 .hr-tb .amp-dv{position:absolute;z-index:3;inset:0;filter:drop-shadow(-5px 3px 9px rgba(10,7,4,.55)) drop-shadow(5px 2px 12px rgba(10,7,4,.35))}
 }
