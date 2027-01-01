@@ -2,7 +2,9 @@
 .amp-in{display:none}
 @media (min-width:1100px),(min-width:1020px) and (orientation:landscape){
 html.amp.bd #host#host .hr-f .hr-l{display:none}
-html.amp .hr-f.hr-f::after{background:linear-gradient(180deg,rgba(16,12,9,0) 46%,rgba(16,12,9,.5) 70%,rgba(16,12,9,.88) 100%)!important}
+/* le même voile sert au tableau et aux figures posées sur la barre (une.js) : deux voiles différents dessinent un bord net sous le menu */
+html.amp{--une-voile:linear-gradient(180deg,rgba(16,12,9,0) 46%,rgba(16,12,9,.5) 70%,rgba(16,12,9,.88) 100%)}
+html.amp .hr-f.hr-f::after{background:var(--une-voile)!important}
 html.amp.bd #host#host .hr-f .hr-b{bottom:84px!important}
 html.amp.bd #host .hr-f .hr-h{font-size:clamp(40px,3.7vw,58px)!important;line-height:1.04}
 html.amp.bd #host .hr-f .hr-s{font-size:19px;margin-top:10px}

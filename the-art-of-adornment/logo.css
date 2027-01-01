@@ -62,11 +62,19 @@ html nav.tb{--bd:min(28px,var(--hx,32px));--ec:calc(var(--bd) - var(--hx,32px))}
 html.lg-on body nav.tb.tb.tb .hd-s{margin-left:var(--ec)!important;padding-left:0;padding-right:0}
 html.lg-on body nav.tb.tb.tb .hd-1 .tb-l{margin-right:var(--ec)!important}
 }
+/* au début de la une, avant de descendre, la ligne de tête a la largeur du titre et des rubriques ; la barre repliée, ensuite, prend toute la fenêtre
+   (« quand on est au début du site, il faut que la ligne prenne le même espace que le titre et le reste. Ensuite, elle prend l'ensemble », 1er janvier 2027).
+   « Sommaire » n'y est pas montré : il arrive avec la barre repliée (« il ne faut pas que sommaire apparaisse là ») ; la date et l'extrait reprennent sa place, à gauche */
+@media (min-width:901px){
+html.lg-on.sm.nv-une body nav.tb.tb.tb.ov .hd-1 .hd-s{visibility:hidden!important}
+html.lg-on.sm.nv-une.ovh .mjx{justify-content:flex-start}
+}
 /* la couverture : « Sommaire » monte sur la ligne de tête, en face de la langue ; la date et l'extrait au milieu (motjour) ; les rubriques partent du bord de la colonne */
 @media (min-width:1100px),(min-width:1020px) and (orientation:landscape){
+html.lg-on.nv-une.ovh body nav.tb.tb.tb.ov{--ec:0px}   /* pas dans la forme étroite : « Votre compte » toucherait le logo */
 html.lg-on.sm.tt-on.ovh body nav.tb.tb.tb.ov .hd-1 .hd-s{top:14px;bottom:auto}
 html.lg-on.sm.tt-on.ovh body nav.tb.tb.tb.ov .hd-2{justify-content:flex-start;padding-left:0}
-html.lg-on.sm.ovh .mjx{box-sizing:border-box;width:var(--mt-w,auto);justify-content:center;pointer-events:none}
+html.lg-on.sm.ovh .mjx{box-sizing:border-box;width:var(--mt-w,auto);pointer-events:none}
 html.lg-on.sm.ovh .mjx>*{pointer-events:auto}
 }
 /* entre les deux formes (901 à 1099 px) : la date et l'extrait tombaient sur le logo et sur « Sommaire », ils ne sont pas montrés */

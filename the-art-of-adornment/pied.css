@@ -1,6 +1,6 @@
 /* Le pied de page de la une et des pages de rubrique : « Un seul filet » (pied.js), choisi par Laura-Rachel le 29 décembre 2026.
    Sur le lin, le nom de la revue et sa devise, puis les cinq rubriques en grand, d'un bord à l'autre, chacune avec sa phrase ; sur une feuille plus claire, cinq listes rangées
-   sous les cinq noms (une seule grille) et un filet fin, continu, sous leurs titres ; tout en bas, les mentions légales.
+   sous les cinq noms (une seule grille) et un filet fin, continu, sous leurs titres ; tout en bas, les mentions légales, puis la notice de droits, à part (1er janvier 2027).
    Le pied d'origine n'est masqué que lorsque pied.js a construit celui-ci (classe pp-on) ; avec ?pp=0, rien ne change. Toutes les classes sont en pp-, pour ne rien croiser dans la page.
    Ses règles : fond clair, pas d'image, pas d'essais, compact, mentions légales en bas et jamais en colonne. Le ciel de Paris, en ligne du 23 au 29 décembre, reste dans l'historique du dépôt.
    Trois compositions : les cinq colonnes (celle du choix) ; .pp-m, les noms l'un sous l'autre, que pied.js pose quand les cinq colonnes ne tiennent plus dans la fenêtre ; le téléphone. */
@@ -10,133 +10,117 @@ html.pp-on.nv-une #host .nv-pied,html.pp-on.nv-une #host .pv-ft,html.pp-on.nv-un
 
 .pp{--bg:#F4EEE1;--fe:#FCF9F1;--ink:#26221E;--dk:#62584E;--ac:#A12C1C;--l2:rgba(38,34,30,.34);
   --cd:'Libre Caslon Display','EB Garamond','Noto Serif SC','Songti SC',serif;--g:'EB Garamond','Noto Serif SC','Songti SC',serif;--o:'Outfit','Noto Sans SC','PingFang SC',sans-serif;
-  /* les marges sont celles de la barre du haut (--hx, que pied.js recopie) ; --nf et --pf, le corps des noms et de leurs phrases, sont mesurés par pied.js ; --a : le blanc d'une partie à l'autre */
-  --pd:var(--hx,max(24px,calc((100vw - 1286px)/2)));--nf:36px;--pf:17px;--a:clamp(38px,3.27vw,54px);
+  /* les marges sont celles de la barre du haut (--hx, que pied.js recopie) ; les noms rapetissent avec la fenêtre ; --pf : le corps des phrases, que pied.js peut réduire d'un point */
+  --pd:var(--hx,max(24px,calc((100vw - 1286px)/2)));--nf:clamp(34px,calc((100vw - 2*var(--pd))*.0358),46px);--pf:17px;
   position:relative;z-index:2;display:block;background:var(--bg);color:var(--ink);border-top:1px solid var(--ink);font:400 18px/29px var(--g);letter-spacing:0;text-align:left;text-transform:none;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .pp[hidden]{display:none!important}
 .pp,.pp *{box-sizing:border-box;margin:0;padding:0}
 /* footer.pp a : plus précis que « .rp a » (essai.css), qui colore tous les liens d'une page de rubrique */
 footer.pp a{display:block;color:inherit;text-decoration:none;cursor:pointer;transition:color .25s}
-footer.pp a:hover,footer.pp a.on{color:var(--ac)}
+footer.pp a:hover{color:var(--ac)}
 footer.pp a:focus-visible{outline:1px solid var(--ac);outline-offset:3px}
 .pp b{font-weight:400}.pp i,.pp em{font-style:italic}
-.pp-w,.pp-q,.pp-b{padding:0 var(--pd)}
+.pp-w{padding:0 var(--pd)}
 
-/* le nom de la revue, sa devise, un filet d'encre ; si la devise ne tient pas à droite du nom (italien, fenêtre étroite), elle passe dessous */
-.pp-t{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:9px 30px;padding:calc(var(--a) - 4px) 0 20px;border-bottom:1px solid var(--ink)}
+/* le nom de la revue, sa devise, un filet d'encre */
+/* si la devise ne tient pas à droite du nom (italien, fenêtre étroite), elle passe dessous */
+.pp-t{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:9px 30px;min-height:74px;padding:30px 0 14px;border-bottom:1px solid var(--ink)}
 footer.pp .pp-nm{font:400 27px/1 var(--cd);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
 footer.pp .pp-nm:hover{color:inherit}
 .pp-nm em{font:italic 400 .95em/1 var(--g);letter-spacing:0;text-transform:none}
 .pp-dv{font:italic 400 18.5px/1 var(--g);color:var(--dk);white-space:nowrap}
 
-/* les cinq noms, chacun avec sa phrase */
-.pp-n{padding-top:var(--a)}
-.pp-r b{display:block;font:400 var(--nf)/1.135 var(--cd);letter-spacing:-.016em;white-space:nowrap;margin-left:-1.5px;transition:color .25s}
+/* les cinq noms : cinq colonnes, quatre intervalles égaux entre elles. Chaque colonne prend la mesure de son nom, donnée par un double invisible (.pp-z) ;
+   le nom et sa phrase occupent leur colonne et l'intervalle qui suit, sans peser sur la grille (width:0 ; min-width:100 %). */
+.pp-q{display:grid;grid-template-columns:max-content 1fr max-content 1fr max-content 1fr max-content 1fr max-content;padding:0 var(--pd)}
+.pp-z{display:block;grid-row:1;height:0;overflow:hidden;visibility:hidden;pointer-events:none;white-space:nowrap}
+.pp-z{font:400 var(--nf)/1 var(--cd);letter-spacing:-.016em;margin-left:-2px}
+.pp-c1{grid-column:1}.pp-c2{grid-column:3}.pp-c3{grid-column:5}.pp-c4{grid-column:7}.pp-c5{grid-column:9}
+.pp-r{grid-row:1;width:0;min-width:100%;padding:25px 14px 31px 0}
+.pp-r1{grid-column:1/span 2}.pp-r2{grid-column:3/span 2}.pp-r3{grid-column:5/span 2}.pp-r4{grid-column:7/span 2}.pp-r5{grid-column:9;padding-right:0}
+.pp-r b{display:block;font:400 var(--nf)/1.13 var(--cd);letter-spacing:-.016em;white-space:nowrap;margin-left:-2px;transition:color .25s}
 .pp-r i{display:block;font:italic 400 var(--pf)/1.353 var(--g);color:var(--dk);margin-top:6px}
 /* une phrase trop longue pour sa colonne perd sa coupe à la virgule et se partage d'elle-même en deux lignes égales (pied.js) */
 .pp-r i.pp-l{text-wrap:balance}.pp-r i.pp-l br{display:none}
-footer.pp .pp-r:hover,footer.pp .pp-r.on{color:inherit}footer.pp :is(.pp-r:hover,.pp-r.on) b{color:var(--ac)}
+footer.pp .pp-r.on b{color:var(--ac)}
 
-/* les listes */
-.pp-ks{padding:var(--a) 0}
-.pp-h{font:500 10.5px/1 var(--o);letter-spacing:.2em;text-transform:uppercase;color:var(--dk);margin-bottom:13px;white-space:nowrap}
+/* la feuille plus claire, son bord net et son ombre douce : la grammaire du menu du téléphone */
+.pp-fe{grid-row:2;grid-column:1/-1;margin:0 calc(-1*var(--pd));background:var(--fe);box-shadow:0 -1px 0 rgba(38,34,30,.07),0 -18px 30px -20px rgba(92,68,24,.34)}
+/* les listes ont leur propre rangée : chacune à sa mesure, le même blanc entre toutes (31 décembre 2026) */
+.pp-ks{grid-row:2;grid-column:1/-1;position:relative;z-index:1;display:flex;justify-content:space-between;padding:27px 0}
+/* un seul filet, d'un bord à l'autre, sous les cinq titres */
+.pp-ks::after{content:'';position:absolute;left:0;right:0;top:48px;border-top:.5px solid var(--l2)}
+.pp-h{font:500 10.5px/1 var(--o);letter-spacing:.2em;text-transform:uppercase;color:var(--dk);padding-bottom:11px;margin-bottom:9px;white-space:nowrap}
 footer.pp .pp-h a{display:inline}
-.pp-k>a{white-space:nowrap;line-height:29px}
-/* chaque adresse se tient sous son intitulé, un peu plus près de lui que de la suivante */
-.pp-k5>a{line-height:25px}.pp-k5>a+a{margin-top:6px}
-.pp-k a i{display:block;font:italic 400 16.5px/28px var(--g);color:var(--dk);margin-bottom:-4px}
+.pp-k>a{white-space:nowrap}
+.pp-k a i{display:block;font:italic 400 17px/29px var(--g);color:var(--dk)}
+footer.pp a.on{color:var(--ac)}
 
-/* la notice de droits, seule sur une feuille plus claire, avec les pages légales (1er janvier 2027 : « la notion légale sur les textes, les contenus, les idées doit être un peu plus séparée, et plus complète » ;
-   la mention du Met quitte le pied de page pour les Crédits des images) */
-/* la seconde ombre prolonge la feuille de 2 px sous le pied : au bas de la page, aucune fraction de pixel du fond ne se voit sur un écran fin */
-.pp-b{background:var(--fe);box-shadow:inset 0 12px 14px -14px rgba(70,54,30,.3),0 2px 0 var(--fe)}
-.pp-d{padding-top:calc(var(--a) - 2px)}
-.pp-dh{font:400 clamp(24px,2.05vw,30px)/1.134 var(--cd);letter-spacing:-.008em;white-space:nowrap}
-.pp-an{font:400 16px/24px var(--g);color:var(--dk);margin-top:6px}.pp-an span,.pp-p:not(.pp-m) .pp-an{white-space:nowrap}
-.pp-dx{font:400 17px/27px var(--g);text-wrap:pretty}
-.pp-ml{padding:calc(var(--a) - 14px) 0 30px;align-items:baseline}
-footer.pp .pp-ml a{font:400 16px/22px var(--g);white-space:nowrap;justify-self:start}
-footer.pp .pp-ml .pp-hp{color:var(--dk)}footer.pp .pp-ml .pp-hp:hover{color:var(--ac)}
-
-/* g · une seule grille : les noms, les listes, les langues, la notice et les pages légales se tiennent sur les cinq mêmes verticales */
-.pp-g:not(.pp-m) :is(.pp-n,.pp-ks,.pp-k4,.pp-ml){display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
-.pp-g:not(.pp-m) .pp-r i{padding-right:24px}
-.pp-g:not(.pp-m) .pp-k4{grid-column:1/-1;align-items:baseline;padding-top:26px}.pp-g:not(.pp-m) .pp-k4 .pp-h{margin:0}.pp-g:not(.pp-m) .pp-k4>a{justify-self:start}
-.pp-g:not(.pp-m) .pp-d{display:grid;grid-template-columns:40% minmax(0,1fr);align-items:baseline}.pp-g:not(.pp-m) .pp-dt{padding-right:30px}.pp-g:not(.pp-m) .pp-dx{max-width:690px}
-.pp-g:not(.pp-m) .pp-hp{grid-column:1/3}
-
-/* p · deux parties, du haut en bas : à gauche les noms, le titre de la notice ; à droite les listes, son texte, les pages légales, sur trois colonnes au même pas */
-.pp-p:not(.pp-m) :is(.pp-q,.pp-d){display:grid;grid-template-columns:minmax(0,1fr) var(--z)}
-.pp-p:not(.pp-m) .pp-q{padding-top:calc(var(--a) - 4px);padding-bottom:var(--a)}.pp-p:not(.pp-m) :is(.pp-n,.pp-ks){padding:0}
-.pp-p:not(.pp-m) .pp-r+.pp-r{margin-top:12px}.pp-p:not(.pp-m) .pp-r b{line-height:1.08}.pp-p:not(.pp-m) .pp-r i{margin-top:1px;line-height:22px;white-space:nowrap}.pp-p:not(.pp-m) .pp-r i br{display:none}
-.pp-p:not(.pp-m) .pp-ks{display:grid;grid-template-columns:var(--p) var(--p) minmax(0,1fr);align-content:space-between;padding:9px 0 4px}
-.pp-p:not(.pp-m) .pp-d{align-items:baseline}.pp-p:not(.pp-m) .pp-dx{font-size:16.5px;line-height:25.5px}
-.pp-p:not(.pp-m) .pp-ml{display:grid;grid-template-columns:minmax(0,1fr) var(--p) var(--p) calc(var(--z) - 2*var(--p))}
-
-/* a · tout sur l'axe, comme la page de titre d'À propos */
-.pp-a :is(.pp-t,.pp-q,.pp-b){text-align:center}
-.pp-a .pp-t{display:block;padding-bottom:0;border:0}
-footer.pp.pp-a .pp-nm{display:inline-block;font-size:clamp(28px,2.6vw,42px);margin-right:-.12em}
-.pp-ba{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:24px;height:46px;margin-top:25px;border:solid var(--ink);border-width:1px 0}
-.pp-ba .pp-h{color:var(--ink);margin:0;text-align:left}.pp-ba .pp-dv{font-size:20px;color:var(--ink)}
-.pp-lc{display:flex;justify-content:flex-end;gap:16px;font:500 10.5px/1 var(--o);letter-spacing:.2em;text-transform:uppercase}.pp-lc a:last-child{margin-right:-.2em}
-.pp-a:not(.pp-m) :is(.pp-n,.pp-ks){display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
-.pp-a .pp-r b{margin-left:0}.pp-a:not(.pp-m) .pp-r i{padding:0 8px}
-.pp-a:not(.pp-m) .pp-k4{display:none}
-.pp-a .pp-dh{margin-bottom:10px}
-.pp-a:not(.pp-m) .pp-dx{font-size:16.5px;line-height:26px;max-width:930px;margin:0 auto;text-wrap:balance}
-.pp-a:not(.pp-m) .pp-ml{display:flex;justify-content:center;gap:36px;padding:calc(var(--a) - 20px) 0 0}
-.pp-a .pp-an{margin-top:4px;padding-bottom:30px}
+/* tout en bas : les mentions légales, sous un filet d'encre */
+.pp-b{background:var(--fe)}
+.pp-c{border-top:1px solid var(--ink);padding:15px 0 22px;font:italic 400 15px/22px var(--g);color:var(--dk)}
+.pp-cr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px 40px}
+.pp-cr>i{color:var(--ink);white-space:nowrap}
+.pp-ml{display:flex;gap:30px;flex:none}
+footer.pp .pp-ml a{font:500 10.5px/1 var(--o);letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;color:var(--ink)}
+footer.pp .pp-ml a:hover,footer.pp .pp-ml a.on{color:var(--ac)}
+footer.pp .pp-ml .pp-hp{margin-left:18px;margin-right:-.2em;color:var(--dk)}
+/* la notice de droits, à part, sous la ligne légale : trois textes courts en trois colonnes, la dernière sous Contact (--dc et --dg, mesurés par pied.js) */
+.pp-d{display:grid;grid-template-columns:var(--dc,minmax(0,1fr)) var(--dc,minmax(0,1fr)) minmax(0,1fr);column-gap:var(--dg,56px);margin-top:36px;padding-bottom:10px;font:400 15.5px/23px var(--g);color:var(--dk)}
+.pp-d p{text-wrap:pretty}.pp-d .pp-dh{font:italic 400 17px/24px var(--g);color:var(--ink);margin-bottom:3px}
 
 /* le chinois ne se compose jamais en italique dans la revue ; ses petites capitales grossissent d'un cran */
-.pp[lang^=zh] :is(i,em){font-style:normal}
+.pp[lang^=zh] :is(i,em,.pp-c,.pp-dh){font-style:normal}
 .pp[lang^=zh] .pp-nm em{font-style:italic}
 .pp[lang^=zh] .pp-dv{font-size:16.5px;letter-spacing:.04em}
-.pp[lang^=zh] .pp-r b{letter-spacing:.02em;margin-left:0}
+.pp[lang^=zh] :is(.pp-r b,.pp-z){letter-spacing:.02em;margin-left:0}
 .pp[lang^=zh] .pp-r i{font-size:calc(var(--pf) - 1.5px);line-height:1.5;letter-spacing:.02em;text-wrap:balance}
-.pp[lang^=zh] .pp-h{font-size:12px;letter-spacing:.16em}
+.pp[lang^=zh] .pp-h,footer.pp[lang^=zh] .pp-ml a{font-size:12px;letter-spacing:.16em}
 .pp[lang^=zh] .pp-k a i{font-size:15.5px}
-.pp[lang^=zh] .pp-dh{font-size:25px;letter-spacing:.02em}
-footer.pp[lang^=zh] :is(.pp-dx,.pp-an,.pp-ml a){font-size:15px;letter-spacing:.02em}
+.pp[lang^=zh] .pp-c{font-size:14px;letter-spacing:.02em}
 
-/* .pp-s : des marges de 40 px, quand celles de la barre du haut ne laissent pas la place aux colonnes ; .pp-seul : sur une page à part (Index, mentions légales…), les marges de ces pages */
-.pp.pp-seul{--pd:max(40px,calc((100vw - 1284px)/2))}
+/* .pp-s : des marges de 40 px, quand celles de la barre du haut ne laissent pas la place aux cinq colonnes */
 .pp.pp-s{--pd:40px}
+/* .pp-seul : sur une page à part (Index, mentions légales…), les marges de ces pages */
+.pp.pp-seul{--pd:max(40px,calc((100vw - 1284px)/2))}
 
-/* les noms l'un sous l'autre, chacun avec sa phrase sur sa ligne ; les listes par trois */
-.pp.pp-m{--pd:max(24px,var(--hx,24px));--nf:33px}.pp.pp-seul.pp-m{--pd:40px}
-.pp-m .pp-r{display:grid;grid-template-columns:minmax(250px,34%) minmax(0,1fr);align-items:baseline;padding-bottom:7px}
-.pp-m .pp-r b{line-height:42px}.pp-m .pp-r i{margin-top:0}.pp-m .pp-r i br{display:none}
-.pp-m .pp-ks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 28px;padding-top:calc(var(--a) - 7px)}
-.pp-m .pp-k1,.pp-m .pp-k2,.pp-m .pp-k3{order:0}.pp-m .pp-k5{order:1}.pp-m .pp-k6{order:2}.pp-m .pp-k4{order:3}
-.pp-m .pp-dx{margin-top:16px}
-.pp-m .pp-ml{display:flex;flex-wrap:wrap;gap:6px 30px;padding-top:26px}footer.pp.pp-m .pp-ml .pp-hp{order:1;margin-left:auto}
-.pp-m .pp-ba{display:block;height:auto;padding:14px 0 15px}.pp-m .pp-ba :is(.pp-h,.pp-lc){display:none}
-.pp-a.pp-m .pp-r{display:block;padding-bottom:16px}.pp-a.pp-m .pp-dx{text-align:left}
+/* les noms l'un sous l'autre, chacun avec sa phrase sur sa ligne ; les listes par trois, puis deux */
+.pp.pp-m{--pd:max(24px,var(--hx,24px))}.pp.pp-seul.pp-m{--pd:40px}
+.pp-m .pp-q{grid-template-columns:repeat(6,minmax(0,1fr));column-gap:28px}
+.pp-m .pp-z{display:none}
+.pp-m .pp-ks{display:contents}.pp-m .pp-ks::after{display:none}.pp-m .pp-h{border-bottom:.5px solid var(--l2)}
+.pp-m .pp-r{grid-column:1/-1;width:auto;min-width:0;display:grid;grid-template-columns:minmax(250px,34%) minmax(0,1fr);align-items:baseline;padding:0 0 7px}
+.pp-m .pp-r1{grid-row:1;padding-top:22px}.pp-m .pp-r2{grid-row:2}.pp-m .pp-r3{grid-row:3}.pp-m .pp-r4{grid-row:4}.pp-m .pp-r5{grid-row:5;padding-bottom:24px}
+.pp-m .pp-r b{font-size:33px;line-height:42px;margin-left:-1px}
+.pp-m .pp-r i{margin-top:0;font-size:17px}.pp-m .pp-r i br{display:none}
+.pp-m .pp-fe{grid-area:6/1/8/-1}
+.pp-m .pp-k{position:relative;z-index:1;min-width:0;padding:26px 0 0}
+.pp-m .pp-k1{grid-area:6/1/7/3}.pp-m .pp-k2{grid-area:6/3/7/5}.pp-m .pp-k3{grid-area:6/5/7/7}.pp-m .pp-k4{grid-area:7/1/8/3;padding-bottom:26px}.pp-m .pp-k5{grid-area:7/3/8/5;padding-bottom:26px}.pp-m .pp-k6{grid-area:7/5/8/7;padding-bottom:26px}
+.pp-m .pp-cr{display:block}.pp-m .pp-cr>i{white-space:normal}.pp-m .pp-ml{flex-wrap:wrap;gap:10px 26px;margin-top:12px}footer.pp.pp-m .pp-ml .pp-hp{margin-left:0}
+.pp-m .pp-d{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:28px}
+.pp-m[lang^=zh] .pp-r i{font-size:15.5px}
 
 /* téléphone */
 @media (max-width:760px){
   /* la dernière partie de la une respire avant le pied (demande du 23 décembre 2026 : « trop collé ») : sur téléphone, mobile.css lui retire toute marge basse */
   html.pp-on.nv-une #host .pv{padding-bottom:76px!important}
-  .pp.pp-m{--pd:22px;--a:40px;--nf:31px;--pf:16px}.pp.pp-seul.pp-m{--pd:20px}
-  .pp-t{display:block;padding:38px 0 22px}
-  footer.pp .pp-nm,footer.pp.pp-a .pp-nm{font-size:min(23px,5.9vw)}
-  .pp-dv{display:block;margin-top:12px;font-size:16.5px;line-height:1.2;white-space:normal}
-  .pp-m .pp-r{display:block;padding-bottom:18px}
-  .pp-m .pp-r b{line-height:36px;white-space:normal}.pp-m .pp-r i{margin-top:3px;line-height:23px}
-  .pp-m .pp-ks{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px 24px;padding-top:22px}
-  .pp-m .pp-k6{order:0}.pp-m .pp-k5,.pp-m .pp-k4{grid-column:1/-1}
+  .pp.pp-m{--pd:22px}.pp.pp-seul.pp-m{--pd:20px}
+  .pp-t{display:block;min-height:0;padding:30px 0 18px}
+  footer.pp .pp-nm{font-size:min(23px,5.9vw)}
+  .pp-dv{display:block;margin-top:11px;font-size:16.5px;line-height:1.2;white-space:normal}
+  .pp-m .pp-q{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px}
+  .pp-m .pp-r{display:block;padding:0 0 16px}
+  .pp-m .pp-r1{padding-top:24px}.pp-m .pp-r5{padding-bottom:26px}
+  .pp-m .pp-r b{font-size:31px;line-height:36px;white-space:normal}
+  .pp-m .pp-r i{margin-top:3px;font-size:16px;line-height:23px}
+  .pp-m .pp-fe{grid-area:6/1/10/-1}
+  .pp-m .pp-k{padding:24px 0 0}
+  .pp-m .pp-k1{grid-area:6/1/7/2}.pp-m .pp-k2{grid-area:6/2/7/3}.pp-m .pp-k3{grid-area:7/1/8/2}.pp-m .pp-k4{grid-area:7/2/8/3;padding-bottom:0}.pp-m .pp-k5{grid-area:8/1/9/-1}.pp-m .pp-k6{grid-area:9/1/10/-1;padding-bottom:22px}
   .pp-m .pp-k>a{white-space:normal}
-  .pp-m .pp-k5>a{display:flex;align-items:baseline;gap:12px;white-space:nowrap;line-height:30px}.pp-m .pp-k5>a+a{margin-top:0}.pp-m .pp-k5>a i{flex:none;min-width:118px;margin-bottom:0}
-  /* les quatre langues sur une même ligne */
-  .pp-m .pp-k4{display:flex;flex-wrap:wrap;gap:0 26px}.pp-m .pp-k4 .pp-h{flex:0 0 100%}
-  .pp-dh{font-size:27px;line-height:31px;white-space:normal;text-wrap:balance}
-  .pp-an{font-size:15px;line-height:22px}
-  .pp-m .pp-dx{font-size:16px;line-height:24px;margin-top:14px}
-  .pp-m .pp-ml{gap:8px 24px;padding:24px 0 32px}footer.pp.pp-m .pp-ml .pp-hp{margin-left:0}
-  /* l'axe, au téléphone : la devise entre ses deux filets, le reste au centre, la notice alignée à gauche */
-  .pp-m .pp-ba{margin-top:18px;padding:12px 0 13px}.pp-ba .pp-dv{margin:0;font-size:17px}
-  .pp-a.pp-m .pp-k5>a{justify-content:center}.pp-a.pp-m .pp-k5>a i{min-width:0}.pp-a.pp-m .pp-k4{justify-content:center}.pp-a.pp-m .pp-ml{justify-content:center}
-  .pp-a .pp-an{padding-bottom:34px}.pp-a.pp-m .pp-ml{padding-bottom:0}
+  .pp-m .pp-k5>a{display:flex;align-items:baseline;gap:12px;white-space:nowrap}.pp-m .pp-k5>a i{flex:none;min-width:118px}
+  .pp-c{padding:16px 0 24px;font-size:14.5px;line-height:21px}
+  .pp-m .pp-ml{gap:10px 22px;margin-top:14px}
+  .pp-m .pp-d{display:block;margin-top:26px;font-size:15px;line-height:22px}.pp-m .pp-d>div+div{margin-top:12px}.pp-m .pp-d .pp-dh{font-size:16.5px}
+  .pp-m[lang^=zh] .pp-r i{font-size:15px}
 }
 @media (max-width:359.98px){.pp-m .pp-k5>a{display:block}.pp-m .pp-k5>a i{min-width:0}}

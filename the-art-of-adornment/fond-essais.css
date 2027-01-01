@@ -28,6 +28,14 @@ html.fo.gp #host .pv-ct>.pv-rs:has(.m-heritage)>.gp-fe{background:rgba(242,235,2
    r-rarity-trait.webp n'a gardé que le dessin */
 html.fo .nv.nv.nv .sx-fin .sx-J .mul{mix-blend-mode:normal!important}
 html.fo .nv.nv.nv .sx-fin .sx-J .mul img[src*="r-rarity"]{content:url(une/r-rarity-trait.webp);filter:none!important}
+/* les grands titres qui défilent derrière les bijoux : « l'encre au passage », ivoire sur les côtés, encre au centre, comme dans Opinion (choix de Laura-Rachel, 1er janvier 2027).
+   Le passage est court exprès : un long fondu traverserait la couleur du fond et les lettres y disparaîtraient */
+.nv .sx-W{position:absolute;inset:0;z-index:0;pointer-events:none}
+.nv .sx-We{display:none}
+html.fo .nv .sx-We{display:block;-webkit-mask:linear-gradient(90deg,transparent 25%,#000 31%,#000 69%,transparent 75%);mask:linear-gradient(90deg,transparent 25%,#000 31%,#000 69%,transparent 75%)}
+html.fo .nv .sx-W:not(.sx-We){-webkit-mask:linear-gradient(90deg,#000 25%,transparent 31%,transparent 69%,#000 75%);mask:linear-gradient(90deg,#000 25%,transparent 31%,transparent 69%,#000 75%)}
+html.fo .nv.nv.nv .sx-fin .sx-T{color:var(--fm)}
+html.fo .nv.nv.nv .sx-fin .sx-We .sx-T{color:var(--fe)}
 /* téléphone : « Un seul titre » et les lettres qui s'encrent */
 @media (max-width:760px){
 html.fo #host .pv-ct>.nv:has(>.op0)::before{top:-80px}

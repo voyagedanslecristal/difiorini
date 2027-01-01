@@ -16,10 +16,7 @@ html.gr.gpl #host .pv-ct>:is(.up-pi,.tg-at,.iv,.nv.bz-nv)>.gp-om{display:block!i
 html.gr.gpl #host .pv-ct>.tf>:is(.gp-om,.gp-fe){display:none!important}
 /* la catégorie qui suit passe de même sur le grège */
 html.gr.gp #host .pv-ct>.pv-rs>.gp-fe{background:rgba(242,235,220,calc(.5 + .5*var(--gp-a,1)))!important}
-/* le Voyage : sa barre, au pied du tableau, en grège plein, écrite à l'encre */
-html.gr.ev-v #host .vtb .ev-t{background:var(--gr);-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:0;box-shadow:none}
-html.gr.ev-v #host .vtb .ev-t::after{display:block;content:"";position:absolute;inset:0 -80px -40px;background:var(--gr);box-shadow:none;border:0;padding:0;-webkit-mask:none;mask:none;z-index:-1}
-html.gr.ev-v.tb #host .nv.nv .vtb.tbv :is(.tb-bas,.tb-sr button){color:var(--ev-e);text-shadow:none!important}
+/* le Voyage garde son verre transparent et ses lettres ivoire (encart-verre.css), la peinture va jusqu'en bas. 1er janvier : la barre grège, « pas joli le bas » ; les vignettes et les extraits, « j'aime pas du tout, garde les noms des lieux et entrer dans un tableau comme avant » (17 h 40) */
 /* Le Fil des âges reste sur le papier clair, 1er janvier, 16 h 47 : « pas de gris derrière la frise » */
 html.gr #host .pv-ct>.tf{overflow:visible!important}
 /* la frise se fond derrière la feuille qui suit (Gemmes) : le haut de cette feuille s'estompe, sans arête ni ombre */
@@ -34,3 +31,7 @@ html.gr.ev-b #host .pv-ct .vtb .tb-fi{--ink:#171412;--dk:#26211D}
 html.gr #host .pv-ct>:is(.up-pi,.tg-at,.iv,.nv.bz-nv)::before{content:none!important}
 /* 1er janvier, 17 h 27, Laura-Rachel : « barre colorée en trop ». La feuille d'« À quoi sert un bijou » s'effaçait au pied et laissait voir le papier clair, puis le grège du Voyage reprenait net : elle reste pleine jusqu'au tableau */
 html.gr #host .pv-ct>.nv.bz-nv.gp-cq>.gr-f{-webkit-mask:none;mask:none}
+/* 1er janvier, 17 h 51, Laura-Rachel, sur « Lexique des pierres » : « Le titre était mieux avant, il débordait ». Comme au temps du verre, le bord de la feuille passe au bas des lettres du titre, qui dépasse au-dessus d'elle ; --gr-y est mesuré sur les lettres (encart-verre.js) */
+html.gr #host .pv-ct>.up-pi.gp-cq>.gr-f,html.gr.gpl #host .pv-ct>.up-pi>.gp-om{top:var(--gr-y,-36px)!important}
+/* 1er janvier, 18 h 04, Laura-Rachel, sous la règle du Lexique : « il faut plus d'espace sous les pierres ». Les autres parties : respiration.css */
+@media (min-width:761px){html.gr.gr.gr #host#host .pv-ct>.up-pi{padding-bottom:50px!important}}
