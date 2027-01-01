@@ -185,14 +185,15 @@
     function pose() {
       var c = cle(), kr, br, tb, k, j, q, e, w, f, x, y, z, m, b, h; if (c === ck || K.offsetParent === null) return; ck = c; off = null; W = K.clientWidth; kr = K.getBoundingClientRect(); br = BB.getBoundingClientRect();
       tb = A.titreBoite().right - kr.left; L0 = GA; WR = W - GA; yB = HK - (BA ? 14 * s : tel ? 8.4 * s : 5 + 6 * s); yL = HK * .5 + 9 * s;
-      /* le nom de l'époque, à droite, sur la ligne du titre et à la hauteur de ses capitales ; au téléphone, au milieu et seul, le tiers du bas de ses lettres derrière le verre ; l'arête passe sous la barre du E, du F et du H, qu'elle effacerait */
+      /* le nom de l'époque, à droite, sur la ligne du titre et à la hauteur de ses capitales ; au téléphone, au milieu et seul, le tiers du bas de ses lettres derrière le verre ; l'arête passe sous la barre du E, du F et du H, qu'elle effacerait.
+         1er janvier 2027, 18 h 08, Laura-Rachel : « préhistoire etc écrit à gauche » : à l'ordinateur, à l'aplomb de la première année */
       h = kr.top - br.top + .7 + 120; H.style.left = (kr.left - br.left).toFixed(2) + 'px'; H.style.width = kr.width.toFixed(2) + 'px'; H.style.top = '-120px'; H.style.height = h.toFixed(2) + 'px'; V.style.setProperty('--vf', (tel ? 1.15 : cl(1.7 * s, 1.2, 1.9)).toFixed(2) + 'px');
       var sin = langue() === 'zh', ti = TI.parentNode, F = parseFloat(getComputedStyle(ti).fontSize), cx = bords.x || (bords.x = el('canvas').getContext('2d'));      // un caractère chinois emplit presque son corps et descend sous la ligne : son pied se pose là où se posent les capitales
       cx.font = '400 100px ' + CAS; m = F * (sin ? .9 : cx.measureText('E').actualBoundingBoxAscent / 100);
       bq = tel ? 6 * s : ti.lastChild.getBoundingClientRect().top - kr.top; z = tel ? W - 2 * GA - 14 : W - GA - tb - 56 * s; if (tel) m = (BA ? 41 : 25.5) * s * CAP; if (BA) bq = 9 * s;      // bq : la ligne du titre, sous l'arête du verre
       for (k = 0; k <= n; k++) {
         x = k < n ? nomEp(k) : A.titre(); a2(MH[k], x); a2(MV[k], x); y = m; f = y / (sin ? .9 : CAP); MH[k].style.fontSize = f.toFixed(2) + 'px'; q = bords(MH[k].textContent, f); w = larg(MH[k]) - (tel ? AT : AP) * f - q[1]; if (w > z) { f *= z / w; y *= z / w; q[0] *= z / w; w = z; } MH[k].style.fontSize = MV[k].style.fontSize = f.toFixed(2) + 'px';
-        x = tel ? (W - w - q[0]) / 2 : W - GA - w; b = ligne(MH[k]); pose1(MH[k], x, h + bq - b); pose1(MV[k], x, bq - b); HA[k] = y * 1.36 - bq + 3; BX[k] = [x, w, y * 1.3 - bq, bq];
+        x = BA ? GA - q[0] : tel ? (W - w - q[0]) / 2 : W - GA - w; b = ligne(MH[k]); pose1(MH[k], x, h + bq - b); pose1(MV[k], x, bq - b); HA[k] = y * 1.36 - bq + 3; BX[k] = [x, w, y * 1.3 - bq, bq];
       }
       /* le fil du temps, d'un bord à l'autre : un même pas ; chaque création, et son année dessous, sur le même axe ; une date sans œuvre met son année à la place de la création. La première est à l'aplomb du titre, la dernière à celui du nom de l'époque */
       f = BA ? Math.max(10.4, 11.8 * s) : tel ? Math.max(9.2, 9.9 * s) : 9 + 5 * s; var ta = BA ? cl(1.3 * s, 1, 1.42) : tel ? cl(1.06 * s, .84, 1.16) : cl(.35 + .65 * s, .7, 1.06), cw = 0, L1, yJ = BA ? yB - f * .7 - 5.5 * s - 12 * ta : tel ? 27.4 * s : yB - f * .65 - 6 * s - 12 * ta;
