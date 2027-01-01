@@ -1,16 +1,14 @@
-/* The Art of Adornment · Opinion et Sélection sur leur propre fond, pour les distinguer des catégories (demande de Laura-Rachel, 1er janvier 2027).
-   À l'essai, rien ne change sans ?fo= (1 ivoire, 2 gris perle, 3 noir chaud, 4 bleu nuit ; classe posée sur <html> dans index.html).
+/* The Art of Adornment · Opinion et Sélection sur un fond gris perle, pour les distinguer des catégories
+   (demande et choix de Laura-Rachel, 1er janvier 2027). Classe « fo » posée sur <html> dans index.html ; ?fo=0 rend la page d'avant.
    Un seul fond pour les deux, d'un bord à l'autre de l'écran ; la catégorie qui suit garde son calque beige. */
-html.fo{--fo:#DCD8CF;--fm:#B7AE9C;--fe:#26221E;--fs:#4A453E;--fl:rgba(38,34,30,.75)}
-html.fo-1{--fo:#FAF6ED;--fm:#D6C4A0}
-html.fo-2{--fo:#D9D7D1;--fm:#F4F0E7}
-html.fo-3{--fo:#1C1916;--fm:#6E5C3F;--fe:#F1E8D6;--fs:#C6B89E;--fl:rgba(214,196,160,.55)}
-html.fo-4{--fo:#1F2C40;--fm:#5C6B80;--fe:#F1E8D6;--fs:#C3C4C0;--fl:rgba(214,196,160,.55)}
+html.fo{--fo:#D9D7D1;--fm:#F4F0E7;--fe:#26221E;--fs:#4A453E;--fl:rgba(38,34,30,.75)}
 /* le fond : sous Opinion, prolongé sous la Sélection ; celui de la Sélection est sa propre feuille, qui monte avec elle */
 html.fo #host .pv-ct>.nv:has(>.op0)::before{content:"";position:absolute;left:50%;width:400vw;margin-left:-200vw;top:-60px;bottom:-130px;z-index:-1;background:var(--fo);pointer-events:none}
-html.fo.gp #host .pv-ct>.gp-cq:has(>.n-sel)>.gp-fe{background:var(--fo)!important;-webkit-mask:none!important;mask:none!important;height:auto!important;bottom:-40px!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.fo.gp #host .pv-ct>.gp-cq:has(>.n-sel)>.gp-fe{background:var(--fo)!important;-webkit-mask:none!important;mask:none!important;height:auto!important;bottom:-100px!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html.fo.gp #host .pv-ct>.gp-cq:has(>.n-sel)>.gp-fe::before{display:none}
 html.fo.gp #host .pv-ct>.gp-cq:has(>.n-sel)>.gp-om{display:none}
+/* Safari coupe aussi en hauteur ce qui dépasse d'un bloc en overflow-x:clip : une bande beige restait au pied de la Sélection ; la page, au-dessus, retient déjà la largeur */
+html.fo #host .pv-ct>.nv:is(:has(>.op0),:has(>.n-sel)){overflow:visible!important}
 html.fo .nv.nv.nv .op0{background-image:none!important}
 html.fo .nv.nv.nv .op0 .hal{display:none!important}
 /* le voile sable qui montait derrière l'œuvre choisie ferait une tache beige sur un autre fond */
@@ -25,12 +23,10 @@ html.fo .nv.nv.nv .op0 .sc{border-bottom-color:var(--fl)!important}
 html.fo .nv.nv.nv .sx-fin .up-ss{color:var(--fs)}
 /* la feuille de la catégorie qui suit est pleine : la couleur ne transparaît pas en bande sale à son bord */
 html.fo.gp #host .pv-ct>.pv-rs:has(.m-heritage)>.gp-fe{background:#F2EBDC!important}
-/* sur fond sombre : le dessin du collier (une estampe sur papier clair) se lit en clair */
-html:is(.fo-3,.fo-4) .nv.nv.nv .sx-fin .sx-J .mul{mix-blend-mode:screen!important}
-html:is(.fo-3,.fo-4) .nv.nv.nv .sx-fin .sx-J .mul img{filter:grayscale(1) invert(1) contrast(1.5) brightness(.95) sepia(.35)!important}
-/* la barre et le trait de gauche restent du beige de la page, sans se griser sur le fond sombre */
-@media (min-width:761px){html.fo.fo:is(.fo-3,.fo-4):is(.fx,:not(.fx)) body.pv-on.pv-on:not(.mm-open) nav.glass-nav.glass-nav.tb.tb.nav-scrolled:not(.ov){background-color:rgb(239,229,211)!important}
-html.fo:is(.fo-3,.fo-4) .fv-b .fv-g{background-color:rgba(239,229,211,.97)!important}}
+/* le collier de perles est une estampe sur papier crème : son papier faisait un rectangle sur le gris (Safari ne fond pas l'image dans la page) ;
+   r-rarity-trait.webp n'a gardé que le dessin */
+html.fo .nv.nv.nv .sx-fin .sx-J .mul{mix-blend-mode:normal!important}
+html.fo .nv.nv.nv .sx-fin .sx-J .mul img[src*="r-rarity"]{content:url(une/r-rarity-trait.webp);filter:none!important}
 /* téléphone : « Un seul titre » et les lettres qui s'encrent */
 @media (max-width:760px){
 html.fo #host .pv-ct>.nv:has(>.op0)::before{top:-80px}
@@ -45,10 +41,3 @@ html.fo .nv.nv.nv .op0 .om-b .om-t{color:var(--fe)!important}
 html.fo #host .pv-ct .tu-cr{color:var(--fs)!important}
 html.fo .nv.nv.nv .sx-fin .sx-J{z-index:auto;will-change:auto}html.fo .nv.nv.nv .sx-fin .sx-T{z-index:0}
 }
-/* l'argent (Laura-Rachel, 1er janvier : « Gris perle en plus élégant, plus proche de l'argenté ») : un gris froid, où la lumière glisse d'un bord à l'autre.
-   Le dégradé est horizontal et à la largeur de l'écran : Opinion et la Sélection se raccordent sans couture, quelle que soit leur hauteur.
-   Un seul reflet, très large, et un grain fin qui évite les bandes. 5 mots en argent profond ; 6 mots en blanc */
-html.fo-5,html.fo-6{--fs:#45464A;--fl:rgba(38,38,42,.6);--fo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .4 0 0 0 0 .42 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E") 50% 0/220px 220px,linear-gradient(90deg,#C9CACC 0.0%,#CCCDCF 8.3%,#D3D4D5 16.7%,#DCDDDD 25.0%,#E4E4E4 33.3%,#E7E7E7 41.7%,#E6E6E6 50.0%,#E2E2E2 58.3%,#DBDCDD 66.7%,#D5D5D7 75.0%,#CFD0D1 83.3%,#CBCBCD 91.7%,#C9CACC 100.0%) 50% 0/100vw 100% repeat-x}
-html.fo-5{--fm:#A3A5A9}
-html.fo-6{--fm:#FDFDFC}
-@media (max-width:760px){html.fo-5,html.fo-6{--fo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .4 0 0 0 0 .42 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E") 50% 0/220px 220px,linear-gradient(90deg,#CFD0D2 0.0%,#D1D2D3 8.3%,#D5D6D7 16.7%,#DBDCDD 25.0%,#E1E1E1 33.3%,#E4E4E4 41.7%,#E4E4E4 50.0%,#E1E1E2 58.3%,#DDDDDE 66.7%,#D8D9DA 75.0%,#D3D4D6 83.3%,#D0D1D3 91.7%,#CFD0D2 100.0%) 50% 0/100vw 100% repeat-x}}
