@@ -69,10 +69,9 @@
     var gn = pi.querySelector('.lp-gn'), et = pi.querySelector('.lp-et'), sn = pi.querySelector('.lp-sn');
     /* la couleur du nom géant : celle d'origine (la pierre fondue dans le crème), plus soutenue, à la même force pour les treize,
        pour qu'elle se voie sur le grège (1er janvier, Laura-Rachel : « les couleurs étaient super, il fallait juste qu'elles soient plus visibles ») */
-    var NC = (location.search.match(/[?&]nc=([1-4])/) || [])[1] || '1', FORCE = { 1: [.36, .26], 2: [.28, .32], 3: [.42, .25], 4: [.48, .24] }[NC];
     function nom(c) {
-      var v = c.map(function (x, i) { var s = Math.pow(Math.min(1, x * 1.1), 1 / 2.2), m = s * FORCE[1] + [.878, .835, .753][i] * (1 - FORCE[1]); return Math.pow(m, 2.2); }), y = .2126 * v[0] + .7152 * v[1] + .0722 * v[2];
-      return rgb(v, FORCE[0] / y);
+      var v = c.map(function (x, i) { var s = Math.pow(Math.min(1, x * 1.1), 1 / 2.2), m = s * .24 + [.878, .835, .753][i] * .76; return Math.pow(m, 2.2); }), y = .2126 * v[0] + .7152 * v[1] + .0722 * v[2];
+      return rgb(v, .48 / y);
     }
     function teinte(n) { var c = MOTEUR.couleur(n); pi.style.setProperty('--lp-c', rgb(c, 1.1)); pi.style.setProperty('--lp-n', nom(c)); }
     function sel(i, t) {
