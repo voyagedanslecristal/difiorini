@@ -188,3 +188,8 @@ html.mtl-act nav.tb .hd-b:focus,html.mtl-act nav.tb .hd-b:focus-visible{outline:
 .mtl.mtl-fixe,.mtl.mtl-fixe *{transition:none!important}
 .mtl.mtx .mtl-gn::before{color:#F3EAD7}
 
+
+/* « Votre compte » suit Contact (1er janvier 2027) : les trois liens sur une ligne, les langues sur la leur */
+.mtl.mtx .mtl-b{flex-wrap:wrap;row-gap:0}
+.mtl.mtx :is(.mtl-p,.mtl-g){flex:1 0 100%;justify-content:space-between;margin:0}
+.mtl.mtx .mtl-p a{padding:3px 0 4px}.mtl.mtx .mtl-g button{padding:4px 0}

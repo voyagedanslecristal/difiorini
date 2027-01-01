@@ -71,3 +71,9 @@ html.deb :is(.p figure,.sc){animation:ap-f 1.3s cubic-bezier(.2,.7,.2,1) .3s bot
 @media (max-width:380px){.wm{font-size:4vw}.lg{gap:10px}.sc{width:72px}}   /* les petits téléphones : la marque ne touche plus les langues, ni l'améthyste l'adresse */
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 @media print{.b nav,.lg,.sc{display:none}.g{color:var(--ink)}body{background:#fff}.p figure img{box-shadow:none}}
+
+/* « Votre compte » (votre-compte/) : la phrase, et le fermail du XIIIe siècle */
+.v .m{width:auto;max-width:13em;line-height:1.14;font-size:calc(58*var(--u));text-wrap:balance}.v .sc{width:calc(300*var(--u));right:calc(120*var(--u));top:calc(250*var(--u));rotate:-9deg;filter:drop-shadow(0 16px 16px rgba(70,48,20,.32))}
+.vl{border-bottom:.5px solid currentColor;padding-bottom:2px}.v .cq p:last-child{margin-top:22px}
+@media (max-width:760px){.v .m{font-size:min(34px,8.8vw)}.v .sc{width:172px;right:6px;top:auto;bottom:44px}.v .cq>div:last-child p{padding-right:0}.v{padding-bottom:230px}}
+@media (max-width:760px){.b nav{gap:22px}}

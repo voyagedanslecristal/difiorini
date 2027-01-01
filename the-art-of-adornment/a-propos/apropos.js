@@ -6,7 +6,8 @@
    Contact : le registre d'une revue, et non une offre de services (« trop CV… plus axé pro média… on dirait que je me vends ») : la rédaction, la presse et les médias. */
 (function () {
   'use strict';
-  var PG = document.documentElement.getAttribute('data-pg') === 'contact';
+  /* « Votre compte » (votre-compte/, data-pg="compte", 1er janvier 2027) : la page d'attente de la partie abonnés. Rien d'annoncé : ni date, ni prix, ni contenu. */
+  var CPT = document.documentElement.getAttribute('data-pg') === 'compte', PG = document.documentElement.getAttribute('data-pg') === 'contact';
   /* l'ancienne adresse du contact, a-propos/#contact, mène à sa page */
   function ancien() { if (!PG && location.hash === '#contact') { location.replace('../contact/' + location.search); return true; } }
   if (ancien()) return; addEventListener('hashchange', ancien);
@@ -31,6 +32,13 @@
     it: [["Redazione", "editorial", "Commentare un saggio, suggerire una fonte, inviare un comunicato o un invito."], ["Stampa e media", "press", "Citare o riprodurre un saggio, chiedere un’intervista."]],
     zh: [["编辑部", "editorial", "回应文章、提供资料来源、寄送新闻稿或邀请函。"], ["媒体", "press", "引用或转载文章、预约采访。"]]
   };
+  /* Votre compte : le titre, l'intitulé, la phrase, le lien, le crédit du fermail (celui de l'essai « Les vertus des pierres ») */
+  var VC = {
+    fr: ['Votre compte', 'Abonnés', 'L’espace des abonnés ouvrira prochainement.', 'Écrire à la rédaction', 'Broche aux saphirs et aux grenats, Angleterre ou France, 1250-1300. The Metropolitan Museum of Art, New York. Domaine public.'],
+    en: ['Your account', 'Subscribers', 'The subscribers’ area will open soon.', 'Write to the editors', 'Ring brooch with sapphires and garnets, British or French, 1250–1300. The Metropolitan Museum of Art, New York. Public domain.'],
+    it: ['Il tuo account', 'Abbonati', 'Lo spazio degli abbonati aprirà prossimamente.', 'Scrivere alla redazione', 'Spilla con zaffiri e granati, Inghilterra o Francia, 1250-1300. The Metropolitan Museum of Art, New York. Pubblico dominio.'],
+    zh: ['我的账户', '订阅读者', '订阅读者专区即将开放。', '致信编辑部', '镶蓝宝石与石榴石环形胸针，英国或法国，1250–1300年。纽约大都会艺术博物馆。公有领域。']
+  };
   var VILLE = { fr: ', Paris', en: ', Paris', it: ', Parigi', zh: '，巴黎' };
   var H = document.documentElement, M = document.querySelector('main'), F = document.querySelector('footer.f'), l = '';
   var CALME = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -40,10 +48,11 @@
   function contact() { return CT[l].map(function (c) { return '<div><p class="et">' + c[0] + '</p><a class="m" href="mailto:' + c[1] + '@' + DOM + '">' + c[1] + '<wbr>@' + DOM + '</a><p>' + c[2] + '</p></div>'; }).join(''); }
   function page() {
     var t = TX[l], u = t.ui, x = FX[l];
-    H.lang = l === 'zh' ? 'zh-Hans' : l; document.title = u[PG ? 1 : 0] + ' · The Art of Adornment';
+    H.lang = l === 'zh' ? 'zh-Hans' : l; document.title = (CPT ? VC[l][0] : u[PG ? 1 : 0]) + ' · The Art of Adornment';
     /* la barre : les deux pages, celle où l'on est à l'encre */
-    document.querySelector('.b nav').innerHTML = '<a href="' + (PG ? '../a-propos/"' : '#a-propos" aria-current="page"') + '>' + u[0] + '</a><a href="' + (PG ? '#contact" aria-current="page"' : '../contact/"') + '>' + u[1] + '</a>';
-    M.innerHTML = PG ? '<section class="c">' + grand(u[1], 'contact', 'h1') + '<img class="sc" src="../une/v-intaille.webp" width="571" height="790" alt="">' +
+    document.querySelector('.b nav').innerHTML = '<a href="' + (PG || CPT ? '../a-propos/"' : '#a-propos" aria-current="page"') + '>' + u[0] + '</a><a href="' + (PG ? '#contact" aria-current="page"' : '../contact/"') + '>' + u[1] + '</a><a href="' + (CPT ? '#votre-compte" aria-current="page"' : '../votre-compte/"') + '>' + VC[l][0] + '</a>';
+    M.innerHTML = CPT ? '<section class="c v">' + grand(VC[l][0], 'votre-compte', 'h1') + '<img class="sc" src="../une/v-fermail.webp" width="717" height="721" alt="">' +
+      '<div class="cq"><div><p class="et">' + VC[l][1] + '</p><p class="m">' + VC[l][2] + '</p><p><a class="vl" href="../contact/">' + VC[l][3] + '</a></p></div></div></section>' : PG ? '<section class="c">' + grand(u[1], 'contact', 'h1') + '<img class="sc" src="../une/v-intaille.webp" width="571" height="790" alt="">' +
       '<div class="cq">' + contact() + '</div></section>' :
       '<section class="p">' + grand(u[0], 'a-propos', 'h1') +
       '<figure><img src="../une/ap-portrait.webp" srcset="../une/ap-portrait-m.webp 900w, ../une/ap-portrait.webp 1500w" sizes="(max-width:760px) 92vw, 40vw" width="1500" height="1875" alt="' + x[5] + '"></figure>' +
@@ -51,7 +60,7 @@
       '<section class="s">' + t.suite.map(function (s) { return '<div><h3>' + s[0] + '</h3><div>' + s[1].map(function (p) { return '<p>' + p + '</p>'; }).join('') + '</div></div>'; }).join('') + '</section>';
     F.innerHTML = '<a class="wm" href="../" aria-label="The Art of Adornment">The Art <i>of</i> Adornment</a>' +
       '<p class="li"><a href="../">' + x[0] + '</a><a href="../lexique/#encyclopedie">' + x[1] + '</a><a href="../lexique/pierres/">' + x[2] + '</a><a href="' + (PG ? '../a-propos/' : '../contact/') + '">' + u[PG ? 0 : 1] + '</a></p>' +
-      '<div class="fc">' + (PG ? '<p>' + x[3] + '</p>' : '') + '<p>' + x[4] + '</p><p>© The Art of Adornment' + VILLE[l] + '</p></div>';
+      '<div class="fc">' + (CPT ? '<p>' + VC[l][4] + '</p>' : PG ? '<p>' + x[3] + '</p>' : '') + '<p>' + x[4] + '</p><p>© The Art of Adornment' + VILLE[l] + '</p></div>';
     document.querySelectorAll('.lg button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.l === l ? 'true' : 'false'); });
     ajuste();
   }

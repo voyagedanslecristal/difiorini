@@ -22,26 +22,26 @@
   var RV = window.TAOA_BASE != null ? window.TAOA_BASE : moi && moi.src ? new URL('.', moi.src).pathname.replace(/\/$/, '') : '';
   var OR = ['heritage', 'diamonds', 'markets', 'maisons', 'clients'], AN = 2026, DOM = 'adornment.art', ANC = { 'fil-des-ages': '.tf', 'cabinet-de-curiosites': '.vit', 'voyage-dans-un-tableau': '.vtb', 'a-quoi-sert-un-bijou': '.phr' };
   var LG = [['en', 'English'], ['fr', 'Français'], ['it', 'Italiano'], ['zh', '中文']], calme = matchMedia('(prefers-reduced-motion:reduce)');
-  /* t : les cinq titres ; o : en regard ; p : hors-texte (31 décembre 2026 : « il faut que les titres soient les mêmes que dans le sommaire », donc ceux de sommaire.js) ; r : la revue ; c : contact ; l : la ligne légale ; d : droits ; x : reproduction ; i : crédit des images ; n, m : noms des deux navigations ;
+  /* t : les six titres ; o : en regard ; p : hors-texte (31 décembre 2026 : « il faut que les titres soient les mêmes que dans le sommaire », donc ceux de sommaire.js) ; r : la revue ; c : contact ; v : votre compte ; l : la ligne légale ; d : droits ; x : reproduction ; i : crédit des images ; n, m : noms des deux navigations ;
      k : les rubriques, ph : leurs phrases (celles de lecture.js), dv : la devise. Dans la une, k, ph, dv, i et les deux premiers mots de r sont relus dans la page.
      Anglais, italien et chinois de t, o, c, l, d, x, n, m : traductions de Claude, à relire. */
   var MOTS = {
-    fr: { t: ['En regard', 'Hors-texte', 'La revue', 'Langues', 'Contact'], o: ['Le Fil des âges', 'Lexique des pierres', 'Atlas de la parure', 'Entretiens', 'À quoi sert un bijou\u00a0?'], p: ['Voyage dans un tableau', 'Cabinet de curiosités', 'Encyclopédie'], r: ['À la une', 'Tous les essais', 'À propos', 'Index'], c: ['Rédaction', 'Presse et médias'],
+    fr: { t: ['En regard', 'Hors-texte', 'La revue', 'Langues', 'Contact', 'Votre compte'], o: ['Le Fil des âges', 'Lexique des pierres', 'Atlas de la parure', 'Entretiens', 'À quoi sert un bijou\u00a0?'], p: ['Voyage dans un tableau', 'Cabinet de curiosités', 'Encyclopédie'], r: ['À la une', 'Tous les essais', 'À propos', 'Index'], c: ['Rédaction', 'Presse et médias'], v: ['Se connecter', 'S’abonner'],
       l: ['Mentions légales', 'Confidentialité', 'Crédits des images', 'Haut de page'], d: '© {a} The Art of Adornment, écrit à Paris. Tous droits réservés.', x: 'Les textes de la revue ne peuvent être reproduits sans autorisation.',
       i: 'Images\u00a0: The Metropolitan Museum of Art, New York, et collections citées en légende. Œuvres du domaine public, sauf licence indiquée.', n: 'Plan de la revue', m: 'Informations légales',
       k: ['Héritage vivant', 'Gemmes', 'Marchés', 'Maisons', 'Homo adornatus'], dv: 'Réflexions sur le premier des arts & le marché du luxe',
       ph: ['Des œuvres que l’on garde, et qui nous regardent.', 'Les profondeurs de la terre, ramenées à la lumière.', 'Ce que vaut la beauté, une fois pesée.', 'L’art de guider une Maison à travers le temps.', 'Ce que le corps confie au bijou.'] },
-    en: { t: ['Alongside', 'Plates', 'The review', 'Languages', 'Contact'], o: ['The Thread of Ages', 'Lexicon of Stones', 'Atlas of Adornment', 'Interviews', 'What Is a Jewel For?'], p: ['Into a Painting', 'Cabinet of Curiosities', 'Encyclopaedia'], r: ['Front page', 'All essays', 'About', 'Index'], c: ['Editorial', 'Press and media'],
+    en: { t: ['Alongside', 'Plates', 'The review', 'Languages', 'Contact', 'Your account'], o: ['The Thread of Ages', 'Lexicon of Stones', 'Atlas of Adornment', 'Interviews', 'What Is a Jewel For?'], p: ['Into a Painting', 'Cabinet of Curiosities', 'Encyclopaedia'], r: ['Front page', 'All essays', 'About', 'Index'], c: ['Editorial', 'Press and media'], v: ['Sign in', 'Subscribe'],
       l: ['Legal notice', 'Privacy', 'Image credits', 'Back to top'], d: '© {a} The Art of Adornment, written in Paris. All rights reserved.', x: 'The texts of the review may not be reproduced without permission.',
       i: 'Images: The Metropolitan Museum of Art, New York, and collections named in the captions. Public-domain works, unless a licence is given.', n: 'Map of the review', m: 'Legal information',
       k: ['Living Heritage', 'Gems', 'Markets', 'Maisons', 'Homo adornatus'], dv: 'Thoughts on the first of the arts & the luxury market',
       ph: ['Works that we keep, and that keep watch over us.', 'The depths of the earth, brought back to the light.', 'What beauty is worth, once it has been weighed.', 'The art of guiding a Maison through time.', 'What the body confides to the jewel.'] },
-    it: { t: ['A fronte', 'Fuori testo', 'La rivista', 'Lingue', 'Contatti'], o: ['Il filo delle età', 'Lessico delle pietre', 'Atlante dell’ornamento', 'Interviste', 'A che serve un gioiello?'], p: ['Viaggio in un quadro', 'Gabinetto delle curiosità', 'Enciclopedia'], r: ['Prima pagina', 'Tutti i saggi', 'Profilo', 'Indice'], c: ['Redazione', 'Stampa e media'],
+    it: { t: ['A fronte', 'Fuori testo', 'La rivista', 'Lingue', 'Contatti', 'Il tuo account'], o: ['Il filo delle età', 'Lessico delle pietre', 'Atlante dell’ornamento', 'Interviste', 'A che serve un gioiello?'], p: ['Viaggio in un quadro', 'Gabinetto delle curiosità', 'Enciclopedia'], r: ['Prima pagina', 'Tutti i saggi', 'Profilo', 'Indice'], c: ['Redazione', 'Stampa e media'], v: ['Accedi', 'Abbonati'],
       l: ['Note legali', 'Privacy', 'Crediti delle immagini', 'Torna su'], d: '© {a} The Art of Adornment, scritto a Parigi. Tutti i diritti riservati.', x: 'I testi della rivista non possono essere riprodotti senza autorizzazione.',
       i: 'Immagini: The Metropolitan Museum of Art, New York, e collezioni citate nelle didascalie. Opere di pubblico dominio, salvo licenza indicata.', n: 'Mappa della rivista', m: 'Informazioni legali',
       k: ['Patrimonio vivente', 'Gemme', 'Mercati', 'Maison', 'Homo adornatus'], dv: 'Riflessioni sulla prima delle arti & sul mercato del lusso',
       ph: ['Opere che custodiamo, e che ci guardano.', 'Le profondità della terra, riportate alla luce.', 'Quanto vale la bellezza, una volta pesata.', 'L’arte di guidare una Maison attraverso il tempo.', 'Ciò che il corpo confida al gioiello.'] },
-    zh: { t: ['对页', '插页', '本刊', '语言', '联系'], o: ['时光之线', '宝石词汇', '装饰地图集', '影像访谈', '珠宝何用？'], p: ['走进一幅画', '珍奇柜', '百科'], r: ['头版', '全部文章', '简介', '索引'], c: ['编辑部', '媒体'],
+    zh: { t: ['对页', '插页', '本刊', '语言', '联系', '我的账户'], o: ['时光之线', '宝石词汇', '装饰地图集', '影像访谈', '珠宝何用？'], p: ['走进一幅画', '珍奇柜', '百科'], r: ['头版', '全部文章', '简介', '索引'], c: ['编辑部', '媒体'], v: ['登录', '订阅'],
       l: ['法律声明', '隐私', '图片来源', '回到顶部'], d: '© {a} The Art of Adornment，写于巴黎。版权所有。', x: '未经许可，不得转载本刊文字。',
       i: '图片：纽约大都会艺术博物馆及图注所列藏品机构。除注明许可者外，均为公有领域作品。', n: '本刊导览', m: '法律信息',
       k: ['活态传承', '宝石', '市场', '世家', '人与饰'], dv: '关于最初的艺术与奢侈品市场的随想',
@@ -99,7 +99,9 @@
     var haut = OR.map(function (k, i) { return '<a class="pp-r pp-r' + (i + 1) + (k === ici ? ' on' : '') + '" href="' + esc(une + '#rubrique-' + k) + '" data-k="' + k + '"' + (k === ici ? ' aria-current="page"' : '') + '><b>' + esc(w.n[i]) + '</b><i>' + coupe(w.ph[i]) + '</i></a>'; }).join('');
     var bas = listes.map(function (c, i) { return '<div class="pp-k pp-k' + (i + 1) + '"><p class="pp-h">' + m.t[i] + '</p>' + c.map(lien).join('') + '</div>'; }).join('') +
       /* les deux adresses de la revue, celles de sa page Contact */
-      '<div class="pp-k pp-k5"><p class="pp-h">' + lien([RV + '/contact/', m.t[4]]) + '</p>' + ad.map(function (x, i) { return '<a href="mailto:' + x + '"><i>' + m.c[i] + '</i>' + x + '</a>'; }).join('') + '</div>';
+      '<div class="pp-k pp-k5"><p class="pp-h">' + lien([RV + '/contact/', m.t[4]]) + '</p>' + ad.map(function (x, i) { return '<a href="mailto:' + x + '"><i>' + m.c[i] + '</i>' + x + '</a>'; }).join('') + '</div>' +
+      /* la future partie abonnés (1er janvier 2027) : tant qu'elle n'est pas ouverte, tout mène à sa page d'attente, votre-compte/ */
+      '<div class="pp-k pp-k6"><p class="pp-h">' + lien([RV + '/votre-compte/', m.t[5]]) + '</p>' + m.v.map(function (x) { return lien([RV + '/votre-compte/', x]); }).join('') + '</div>';
     return '<div class="pp-w"><div class="pp-t"><a class="pp-nm" href="' + esc(une) + '" data-a="une" aria-label="The Art of Adornment">The Art <em>of</em> Adornment</a>' + (w.dv ? '<i class="pp-dv">' + esc(w.dv) + '</i>' : '') + '</div></div>' +
       '<div class="pp-q" role="navigation" aria-label="' + m.n + '">' + mesures + haut + '<span class="pp-fe" aria-hidden="true"></span><div class="pp-ks">' + bas + '</div></div>' +
       '<div class="pp-b"><div class="pp-w"><div class="pp-c"><div class="pp-cr"><i>' + m.d.replace('{a}', an > AN ? AN + '–' + an : AN) + '</i><div class="pp-ml" role="navigation" aria-label="' + m.m + '">' +
@@ -110,7 +112,7 @@
 
   /* ───────── la composition : cinq colonnes si elles tiennent, sinon les noms l'un sous l'autre ─────────
      Les cinq noms se répartissent d'un bord à l'autre ; les cinq listes aussi, chacune à sa propre mesure, avec le même blanc entre elles (31 décembre 2026 : rangées sous les noms,
-     elles laissaient « un très grand espace entre ouvrages et parcours »). Il faut toujours 40 px au moins entre deux colonnes, et chaque phrase en deux lignes : coupée à sa virgule, sinon partagée d'elle-même,
+     elles laissaient « un très grand espace entre ouvrages et parcours »). Il faut toujours 40 px au moins entre deux noms, 30 entre deux listes, et chaque phrase en deux lignes : coupée à sa virgule, sinon partagée d'elle-même,
      sinon un demi-point plus petite, jusqu'à 15,5 px ; à défaut, trois lignes. Si rien ne passe avec les marges de la barre du haut, on essaie des marges de 40 px (.pp-s).
      Le calcul se refait à chaque largeur, chaque langue, et quand les caractères sont chargés. */
   function large(e) { var g = document.createRange(); g.selectNodeContents(e); return g.getBoundingClientRect().width; }
@@ -119,7 +121,7 @@
     var z = $('.pp-z', f), i;
     for (i = 0; i < z.length - 1; i++) if (z[i + 1].getBoundingClientRect().left + 2 - z[i].getBoundingClientRect().right < 40) return false;
     var s = 0, g = q('.pp-ks', f); $('.pp-k', g).forEach(function (k) { s += k.getBoundingClientRect().width; });
-    return s + 4 * 40 <= g.getBoundingClientRect().width;
+    return s + 5 * 30 <= g.getBoundingClientRect().width;
   }
   function phrases(f, max) {
     var ok = true;

@@ -11,13 +11,13 @@
   var btn = nav.querySelector('.hd-s'), bar = nav.querySelector('.hd-2'); if (!btn || !bar) return;
   var RUB = ['heritage', 'diamonds', 'markets', 'maisons', 'clients'];
   var T = {
-    fr: { so: 'Sommaire', fe: 'Fermer', ch: 'Rechercher un essai', une: 'À la une', rub: 'Les cinq <br>rubriques', enc: 'En regard', part: 'Hors-texte', ap: 'À propos', co: 'Contact',
+    fr: { so: 'Sommaire', fe: 'Fermer', ch: 'Rechercher un essai', une: 'À la une', rub: 'Les cinq <br>rubriques', enc: 'En regard', part: 'Hors-texte', ap: 'À propos', co: 'Contact', vc: 'Votre compte',
       cv: ['En couverture', 'Cinq essais, un par rubrique'], op: 'Trois partis pris, hors rubriques', se: 'Cinq essais à lire d’abord' },
-    en: { so: 'Contents', fe: 'Close', ch: 'Search the essays', une: 'Front page', rub: 'The five <br>sections', enc: 'Alongside', part: 'Plates', ap: 'About', co: 'Contact',
+    en: { so: 'Contents', fe: 'Close', ch: 'Search the essays', une: 'Front page', rub: 'The five <br>sections', enc: 'Alongside', part: 'Plates', ap: 'About', co: 'Contact', vc: 'Your account',
       cv: ['On the cover', 'Five essays, one from each section'], op: 'Three points of view, outside the sections', se: 'Five essays to read first' },
-    it: { so: 'Sommario', fe: 'Chiudi', ch: 'Cerca un saggio', une: 'Prima pagina', rub: 'Le cinque <br>sezioni', enc: 'A fronte', part: 'Fuori testo', ap: 'Chi siamo', co: 'Contatti',
+    it: { so: 'Sommario', fe: 'Chiudi', ch: 'Cerca un saggio', une: 'Prima pagina', rub: 'Le cinque <br>sezioni', enc: 'A fronte', part: 'Fuori testo', ap: 'Chi siamo', co: 'Contatti', vc: 'Il tuo account',
       cv: ['In copertina', 'Cinque saggi, uno per sezione'], op: 'Tre prese di posizione, fuori sezione', se: 'Cinque saggi da leggere per primi' },
-    zh: { so: '目录', fe: '关闭', ch: '搜索文章', une: '头版', rub: '五个栏目', enc: '对页', part: '插页', ap: '关于', co: '联系',
+    zh: { so: '目录', fe: '关闭', ch: '搜索文章', une: '头版', rub: '五个栏目', enc: '对页', part: '插页', ap: '关于', co: '联系', vc: '我的账户',
       cv: ['封面', '五篇文章，每栏一篇'], op: '三篇立场鲜明的文章，不属任何栏目', se: '先读这五篇' }
   };
   /* les encarts : le bloc de la une, son nom, sa phrase */
@@ -98,7 +98,7 @@
     h += RUB.map(function (r, i) { var x = EN[r], xn = x[1][l] || x[1].en; return '<a class="sm-en sm-rn sm-k' + (i + 1) + '" href="#" data-g="' + x[0] + '"><span class="sm-xn">' + esc(xn[0]) + '</span><span class="sm-xp">' + esc(xn[1]) + '</span></a>'; }).join('');
     h += '<i class="sm-hr sm-h1"></i><p class="sm-lb sm-rc">' + esc(t.part) + '</p>' + PART.map(function (x, i) { var n = x[2][l] || x[2].en; return trois('sm-rc', [n[0], n[1], x[0] ? 'href="#" data-g="' + x[0] + '"' : 'href="' + x[1] + '"'], i); }).join('');
     h += '</div>';
-    h += '<div class="sm-ft"><span><a href="' + R + '/a-propos/">' + esc(t.ap) + '</a><a href="' + R + '/a-propos/#contact">' + esc(t.co) + '</a></span><span class="sm-la">' + ['en', 'fr', 'it', 'zh'].map(function (c, i) { return '<button type="button" data-l="' + c + '" lang="' + c + '"' + (c === B.lang() ? ' class="on" aria-current="true"' : '') + '>' + ['EN', 'FR', 'IT', '中文'][i] + '</button>'; }).join('') + '</span></div>';
+    h += '<div class="sm-ft"><span><a href="' + R + '/a-propos/">' + esc(t.ap) + '</a><a href="' + R + '/contact/">' + esc(t.co) + '</a><a href="' + R + '/votre-compte/">' + esc(t.vc) + '</a></span><span class="sm-la">' + ['en', 'fr', 'it', 'zh'].map(function (c, i) { return '<button type="button" data-l="' + c + '" lang="' + c + '"' + (c === B.lang() ? ' class="on" aria-current="true"' : '') + '>' + ['EN', 'FR', 'IT', '中文'][i] + '</button>'; }).join('') + '</span></div>';
     sig = signe(); f.innerHTML = h; f.lang = l === 'zh' ? 'zh-Hans' : l;
   }
   function signe() { var ph = host.querySelectorAll('.pv-ct .m-ph'); return B.lang() + '|' + bar.textContent + '|' + !!q('.pv-ct', host) + '|' + ph.length + (ph[0] ? ph[0].textContent : ''); }
