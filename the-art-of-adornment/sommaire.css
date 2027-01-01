@@ -68,13 +68,6 @@ html.sm-ouv .sm-f{transform:none}
 .sm-rc{margin:24px 0 28px}
 .sm-rc .sm-n{font:italic 400 26px/1.1 'EB Garamond','Noto Serif SC',serif;letter-spacing:0}
 
-/* le pied */
-.sm-ft{display:flex;justify-content:space-between;align-items:baseline;border-top:.5px solid rgba(38,34,30,.34);padding:15px 0 17px;font:400 10.5px/1 Outfit,'Noto Sans SC',sans-serif;letter-spacing:2.4px;text-transform:uppercase;color:#62584E}
-.sm-ft a{margin-right:34px}
-.sm-ft a:hover,.sm-la button:hover{color:#26221E}
-.sm-la button{margin-left:16px;letter-spacing:2.4px}
-.sm-la button.on{color:#26221E;font-weight:500}
-
 :lang(zh).sm-f .sm-n{letter-spacing:.04em}
 :lang(zh).sm-f .sm-p,:lang(zh).sm-f .sm-ph,:lang(zh).sm-f .sm-xn,:lang(zh).sm-f .sm-xp,:lang(zh).sm-f .sm-rc .sm-n{font-style:normal}
 
