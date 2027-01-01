@@ -147,7 +147,7 @@
   }
   /* les marges de la barre du haut : le pied de la une s'aligne sur elle à toutes les largeurs (celui d'une page de rubrique les reçoit de cette page) */
   function cale() {
-    ra = 0; if (U && UNE) { var n = q('nav.tb'), h = n ? getComputedStyle(n).getPropertyValue('--hx').trim() : ''; if (h) U.style.setProperty('--hx', h); else U.style.removeProperty('--hx'); }
+    ra = 0; if (U && UNE) { var n = q('nav.tb'), h = n ? getComputedStyle(n).getPropertyValue('--hx').trim() : ''; if (h) { U.style.setProperty('--hx', h); document.documentElement.style.setProperty('--pp-hx', h); /* la légende du cabinet s'aligne dessus */ } else U.style.removeProperty('--hx'); }
     regle(U); regle(R);
   }
   function recale() { if (!ra) ra = requestAnimationFrame(cale); }
