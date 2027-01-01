@@ -1,4 +1,4 @@
-/* La une de l'ordinateur dans le style du téléphone, essai ?amp=1 et ?amp=2. Voir ampleur.js. */
+/* La une de l'ordinateur dans le style du téléphone (1er janvier 2027). Voir ampleur.js. */
 .amp-in{display:none}
 @media (min-width:1100px),(min-width:1020px) and (orientation:landscape){
 html.amp.bd #host#host .hr-f .hr-l{display:none}

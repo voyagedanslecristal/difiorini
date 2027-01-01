@@ -1,15 +1,17 @@
-/* ESSAI (1er janvier 2027) : « propose le même style pour la version site web, et une alternative où les gros titres en haut ne s'affichent pas ».
-   La une de l'ordinateur dans le style du téléphone. ?amp=1 : le nom de la rubrique, en grand, derrière la figure ; ?amp=2 : sans lui. Sans ce paramètre, rien ne change.
-   une-<clé>-devant.webp : ce qui passe devant le mot, au cadrage de l'image d'ordinateur. Styles : ampleur.css. */
+/* LA UNE DE L'ORDINATEUR DANS LE STYLE DU TÉLÉPHONE (choisie par Laura-Rachel le 1er janvier 2027) : un seul titre au pied du tableau, une phrase, cinq tirets, « Derniers articles » ;
+   ils remplacent la bande des cinq titres (bande.js, qui change toujours le titre avec le tableau). Styles : ampleur.css.
+   ?amp=1 : essai, pas en ligne par défaut : le nom de la rubrique, en grand, derrière la figure ; une-<clé>-devant.webp est ce qui passe devant le mot. ?amp=0 : l'ancienne bande. */
 (function () {
-  var v = (/[?&]amp=([12])/.exec(location.search) || [])[1], host = document.getElementById('host'), nav = document.querySelector('nav.tb'), root = document.documentElement; if (!v || !host || !nav) return;
+  var v = (/[?&]amp=([012])/.exec(location.search) || [0, '2'])[1], host = document.getElementById('host'), nav = document.querySelector('nav.tb'), root = document.documentElement; if (v === '0' || !host || !nav) return;
   var grand = matchMedia('(min-width:1100px),(min-width:1020px) and (orientation:landscape)'), S = ['heritage', 'diamonds', 'markets', 'maisons', 'clients'], K = ['rubens', 'lavoisier', 'vermeer', 'pearce', 'cosimo'];
-  var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'ampleur.css?v=1'; document.head.appendChild(l); root.classList.add('amp', 'amp-' + v);
+  root.classList.add('amp', 'amp-' + v);
   var INTITULE = { fr: 'Derniers articles', en: 'Latest articles', it: 'Ultimi articoli', zh: '最新文章' }, toile = document.createElement('canvas').getContext('2d'), cadre = 0;
   function el(t, c) { var e = document.createElement(t); e.className = c; return e; }
   function poser() {
     cadre = 0; var h = host.querySelector('.hr-f'), n = h && h.querySelector('.hr-n'); if (!h || !n) return;
     if (!n.querySelector('.amp-in')) { var s = n.appendChild(el('span', 'amp-in')); s.textContent = INTITULE[window.TAOA ? TAOA.lang() : 'fr'] || INTITULE.fr; }
+    /* chaque tiret porte le titre de son essai */
+    [].forEach.call(n.querySelectorAll('button'), function (b, i) { var a = h.querySelector('.hr-l a[data-slug="' + TAOA_UNE.essais[i] + '"]'); if (a && a.dataset.t && b.title !== a.dataset.t) { b.title = a.dataset.t; b.setAttribute('aria-label', a.getAttribute('aria-label')); } });
     if (v !== '1' || !grand.matches) return;
     var r = h.getBoundingClientRect(), z = r.width / h.offsetWidth || 1, W = r.width, hw = parseFloat(nav.style.getPropertyValue('--hw')) || Math.min(W - 64, 1284), b = nav.querySelector('.hd-2');
     /* la hauteur du mot : entre la barre des rubriques et le titre ; figée une fois la une dépliée, pour ne pas suivre la barre qui se replie */
