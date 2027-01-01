@@ -68,12 +68,12 @@
   if (!TX[l]) { l = (navigator.language || 'en').slice(0, 2).toLowerCase(); if (!TX[l]) l = 'en'; }
   function grand(s, id, h) { var n = 0; return '<' + h + ' class="g" id="' + id + '" aria-label="' + s + '">' + Array.from(s.toLocaleUpperCase()).map(function (c) { return c === ' ' ? '<i class="sp"></i>' : '<i style="--i:' + (n++) + '">' + c + '</i>'; }).join('') + '</' + h + '>'; }
   function contact() { return CT[l].map(function (c) { return '<div><p class="et">' + c[0] + '</p><a class="m" href="mailto:' + c[1] + '@' + DOM + '">' + c[1] + '<wbr>@' + DOM + '</a><p>' + c[2] + '</p></div>'; }).join(''); }
-  /* Contact : ESSAIS ?ct=1 à 3 (janvier 2027, cinquième tour), un autre camée à la place de l'intaille ; sans ?ct, l'intaille */
-  var ESS = PG && /[?&]ct=([1-3])/.exec(location.search), OV = [0, ['beryl', 765, 1200], ['cornaline', 1027, 1200], ['cristal', 1409, 1090]], OC = ESS && {
-    fr: ['L’impératrice Julia Domna, intaille sur béryl. Rome, vers 200-210.', 'Portrait d’homme, intaille sur cornaline. Rome, vers 15 av. J.-C. – 68 apr. J.-C.', 'Annibale Fontana, Hercule et Nessus, cristal de roche gravé, monture d’or et d’émail, avant 1584.'],
-    en: ['The empress Julia Domna, beryl intaglio. Roman, ca. 200–210 CE.', 'Portrait of a man, carnelian intaglio. Roman, ca. 15 BCE–68 CE.', 'Annibale Fontana, Hercules and Nessus, engraved rock crystal, gold and enamel frame, before 1584.'],
-    it: ['L’imperatrice Giulia Domna, intaglio su berillo. Roma, 200-210 circa.', 'Ritratto d’uomo, intaglio su corniola. Roma, 15 a.C. – 68 d.C. circa.', 'Annibale Fontana, Ercole e Nesso, cristallo di rocca inciso, cornice in oro e smalto, prima del 1584.'],
-    zh: ['尤利娅·多姆娜皇后，绿柱石凹雕。罗马，约公元200至210年。', '男子肖像，红玉髓凹雕。罗马，约公元前15年至公元68年。', '安尼巴莱·丰塔纳，赫拉克勒斯与涅索斯，雕刻水晶，金与珐琅边框，1584年以前。']
+  /* Contact : ESSAIS ?ct=1 à 4 (janvier 2027, sixième tour), un autre camée à la place de l'intaille ; sans ?ct, l'intaille */
+  var ESS = PG && /[?&]ct=([1-4])/.exec(location.search), OV = [0, ['calcedoine', 955, 1200], ['hauser', 717, 1100], ['opale', 968, 1200], ['beryl', 765, 1200]], OC = ESS && {
+    fr: ['Profil de femme, intaille sur calcédoine bleue. Art grec, IIe siècle av. J.-C.', 'Ferdinand Hauser, broche, or, émail et pierres de lune, vers 1912-1913.', 'Marcus and Co., broche, or, opale et émail, vers 1900.', 'L’impératrice Julia Domna, intaille sur béryl. Rome, vers 200-210.'],
+    en: ['Profile of a woman, blue chalcedony intaglio. Greek, 2nd century BCE.', 'Ferdinand Hauser, brooch, gold, enamel and moonstones, ca. 1912–13.', 'Marcus and Co., brooch, gold, opal and enamel, ca. 1900.', 'The empress Julia Domna, beryl intaglio. Roman, ca. 200–210 CE.'],
+    it: ['Profilo di donna, intaglio su calcedonio blu. Arte greca, II secolo a.C.', 'Ferdinand Hauser, spilla, oro, smalto e pietre di luna, 1912-1913 circa.', 'Marcus and Co., spilla, oro, opale e smalto, 1900 circa.', 'L’imperatrice Giulia Domna, intaglio su berillo. Roma, 200-210 circa.'],
+    zh: ['女子侧面像，蓝玉髓凹雕。希腊，公元前2世纪。', '费迪南德·豪泽，胸针，金、珐琅与月光石，约1912至1913年。', '马库斯公司，胸针，金、欧泊与珐琅，约1900年。', '尤利娅·多姆娜皇后，绿柱石凹雕。罗马，约公元200至210年。']
   }, OM = { fr: ' The Metropolitan Museum of Art, New York. Domaine public.', en: ' The Metropolitan Museum of Art, New York. Public domain.', it: ' The Metropolitan Museum of Art, New York. Pubblico dominio.', zh: '纽约大都会艺术博物馆藏。公有领域。' };
   function oeuvre() {
     var o = ESS ? OV[ESS[1]] : 0;
