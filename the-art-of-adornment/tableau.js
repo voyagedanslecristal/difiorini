@@ -139,7 +139,7 @@
     function titres() { if (lin) return; var c = plein(), x0 = c.x - W * c.s / 2, y0 = c.y - Hh * c.s / 2, m = Math.max(tel ? 22 : 24, (W - 1284 * unite) / 2) * c.s, l = W * c.s - 2 * m;
       /* le plan du titre est plus loin que le sujet : on compense pour qu'il tombe juste à l'écran au repos */
       var h = ecris('A', u.a, l, Math.min(l * .12, 310)); RA = [x0 + m, y0 + 22 * c.s, l, h];
-      var h2 = ecris('B', u.b, l, l * .07); RB = [x0 + m, y0 + Hh * c.s - h2 - (SERIE ? tel ? 128 : 132 : tel ? 96 : 92) * c.s, l, h2]; }
+      var h2 = ecris('B', u.b, l, l * .07); RB = [x0 + m, y0 + Hh * c.s - h2 - (SERIE ? tel || W < 1001 ? 148 : 132 : tel ? 96 : 92) * c.s, l, h2]; }
 
     /* le bouton « Entrer dans le tableau », en cristal (voyage-verre.js) */
     var VR = EC === 8 && !lin && document.documentElement.classList.contains('ev-v') && window.TB_VERRE ? window.TB_VERRE(q1('.tb-en', v), cv) : null;

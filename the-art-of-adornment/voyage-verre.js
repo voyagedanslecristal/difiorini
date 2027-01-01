@@ -16,7 +16,7 @@
       /* son ombre : claire au milieu, plus dense sous son bord */
       ' vec3 s=cad(p-C.xy-vec2(0.,6.*D),C.zw-vec2(4.*D,2.*D),C.w-2.*D);float om=(.34*exp(-max(s.x,0.)/(7.*D))+.3*exp(-pow(max(d,0.)/(1.5*D),1.2)))*smoothstep(-1.,1.,d)*(1.-smoothstep(9.*D,18.*D,d));vec4 ex=vec4(vec3(.05,.03,.02)*om,om);' +
       ' if(d>1.){gl_FragColor=ex;return;}' +
-      ' vec3 c=vu(C.xy+(p-C.xy)/1.08,n*m*m*30.*D,mix(2.6,.5,m)*D);' +
+      ' vec3 c=vu(C.xy+(p-C.xy)/1.08,n*m*m*30.*D*min(1.,pow(C.w/(28.*D),3.)),mix(2.6,.5,m)*D);' +
       /* derrière les mots, la peinture baisse un peu la voix : l'ivoire s'y lit toujours ; au bord, elle garde tout son éclat */
       ' float lu=dot(c,vec3(.3,.59,.11)),z=smoothstep(.15,.95,t);c*=1.-z*(.24+.36*smoothstep(.22,.75,lu))*(1.-.22*H);c=mix(c,vec3(1.,.985,.95),.05+.05*H);' +
       ' c*=1.-vec3(.30,.27,.27)*exp(min(d,0.)/(3.6*D))*(.35+.65*ba);' +
