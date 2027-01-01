@@ -45,12 +45,14 @@ html.fv-vu .fv-n,html.fv-vu .fv-e.on{pointer-events:auto}
    Rien que de la typographie : la rubrique ouverte est seule en rouge ; l'encart, plus petit, à l'encre, se lit comme une sous-entrée. Refusés : la lame de verre, le signe + (« pas élégant »). */
 html.fv-z .fv-a p:not(:lang(zh)){-webkit-text-orientation:sideways;text-orientation:sideways}
 html.fv-z .fv-a .fv-n{--l:calc(.07em + .08em*var(--s,1))}
-html.fv-z .fv-b.fv-se .fv-g{width:calc(var(--fv-n) + 42px)}
-html.fv-z .fv-b.fv-se .fv-a .fv-e{margin-left:calc(var(--fv-2) + 4px)}
-/* 1 · deux colonnes */
+html.fv-z .fv-a .fv-n{font-size:calc(clamp(11px,.8vw,12.5px)*var(--k,1))}
+html.fv-z .fv-a .fv-e:not(:lang(zh)){font-size:calc(clamp(13.5px,.98vw,15px)*var(--k,1))}
+html.fv-z .fv-a .fv-e{width:calc(clamp(13.5px,.98vw,15px) + 8px)}
+html.fv-z .fv-g{width:calc(var(--fv-n) + 21px)}
+html.fv-z .fv-b.fv-se .fv-g{width:calc(var(--fv-n) + 33px)}
+html.fv-z .fv-b.fv-se .fv-a .fv-e{margin-left:18px}
+/* 1 · deux colonnes, dans la largeur actuelle */
 html.fvz1 .fv-a .fv-e.vu{opacity:1;color:#5A4F42;pointer-events:auto;transition:opacity .5s .2s,color .5s}
 html.fvz1 .fv-a .fv-e.on{color:#A12C1C;transition:opacity .5s .2s,color .5s}
-/* 2 · les cases */
-.fv-pt{position:absolute;left:9px;width:calc(var(--fv-n) + 33px);height:1px;background:rgba(60,48,34,.24);transition:top .7s cubic-bezier(.3,0,.1,1)}
-.fv-ca{position:absolute;left:9px;width:calc(var(--fv-n) + 33px);background:rgba(255,254,249,.62);transition:top .7s cubic-bezier(.3,0,.1,1),height .7s cubic-bezier(.3,0,.1,1),opacity .4s}
+/* 2 · une seule colonne, plus fine ; l'encart à l'encre */
 html.fvz2 .fv-a .fv-e{color:#3A322A}
