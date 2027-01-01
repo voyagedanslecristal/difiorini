@@ -21,6 +21,7 @@
      des onglets de papier tenus au bord de la fenêtre, un par rubrique, un blanc entre eux ; l'ouvert passe en ivoire, avance un peu et porte son encart.
      Refusés : les onglets ronds et ombrés, les fiches en biais, les encoches, les petites étiquettes droites, le trait continu, la feuille ondulée, les onglets qui se touchent. */
   var D = { u: { y: 0, v: 0, b: 1 } }, O = [];
+  var la = false;   /* est-on dans l'encart même ? son onglet s'éclaire alors (1er janvier, 18 h 48) */
   window.TAOA_SEUIL = function () { return large.matches ? innerHeight * .45 : B.nav.getBoundingClientRect().height + 110; };
   var R = ['heritage', 'diamonds', 'markets', 'maisons', 'clients'], EN = [
     ['heritage', '.tf', { fr: 'Le Fil des âges', en: 'The Thread of Ages', it: 'Il filo delle età', zh: '时光之线' }],
@@ -133,6 +134,7 @@
     var o = O[I], e = !V && P[I].e[J], d = '', u = D.u.y; if (!D.v || !o) return;
     if (e && u > .002) { var sans = D.sans, f = o.f.y, w = o.w.y;
       if (sans) d = penche(o.t.y + 2, Math.max(o.f.y - 2, o.t.y + 2 + D.l), w - 4 + 24 * u, 9, 6); else d = penche(f - 34, f + 2 + D.l * u, D.w, 8, 6); }
+    D.v.setAttribute('class', 'fv-en' + (la ? ' ici' : ''));
     for (var b = D.v.firstChild; b; b = b.nextSibling) b.setAttribute('d', d);
   }
   function f2(x) { return x.toFixed(2); }
@@ -161,6 +163,8 @@
     var i = 0, j = 0, g = 0; T.forEach(function (y, k) { if (y <= (k <= I ? 12 : 0)) i = k; }); TQ.forEach(function (y, k) { if (y <= (k < V ? 12 : 0)) g = k + 1; });
     /* l'encart de la rubrique : le premier dès l'ouverture, puis le suivant quand le précédent est passé */
     var E = P[i].e.map(function (e) { return e.el.getBoundingClientRect(); }); E.forEach(function (b, k) { if (k && E[k - 1].bottom <= m + (i === I && k <= J ? 12 : 0)) j = k; });
+    /* et si l'on est dans cet encart */
+    var lb = !g && !!E[j] && E[j].top <= m && E[j].bottom > m; if (lb !== la) { la = lb; H.classList.toggle('fv-la', la); D.neuf = true; }
     /* puis écrire */
     if (nh !== nav) { nav = nh; H.style.setProperty('--fv-h', Math.max(48, nh) + 'px'); }
     if (i !== I || j !== J || g !== V) { I = i; J = j; V = g; places(); }
