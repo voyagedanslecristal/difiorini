@@ -45,28 +45,21 @@ html.fv-vu .fv-n,html.fv-vu .fv-e.on{pointer-events:auto}
 .fv-g{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
 .fv-a{top:calc(var(--fv-h,48px) + 44px)!important;height:calc(100vh - var(--fv-h,48px) - 44px)!important}
 .fv-t{position:absolute;left:0;top:0;width:60px;height:100%;overflow:visible;pointer-events:none}
-.fv-o3,.fv-o2{fill:none;stroke:rgba(60,42,22,.02);stroke-width:7;transform:translate(1px,2px)}
-.fv-o2{stroke:rgba(60,42,22,.045);stroke-width:3}
 .fv-t .no{display:none}
 html.fv-vu .fv-of{pointer-events:auto;cursor:pointer}
-.fv-of{fill:url(#fvp)}
-.fv-on{opacity:0;fill:#FFFCF4;transition:opacity .5s}
+.fv-on{opacity:0;transition:opacity .5s}
 .on .fv-on{opacity:1}
-.fv-oh{fill:none;stroke:rgba(255,255,255,.8);stroke-width:.8;transform:translate(-.9px,0)}
-.fv-li{fill:none;stroke:rgba(70,54,36,.3);stroke-width:.6}
-.on .fv-li{stroke:rgba(70,54,36,.44)}
-/* à l'essai : le papier penché, plus discret, et l'encart sur son propre onglet, qui se déplie ; 1 au plus près de la page, 2 un peu plus de relief */
-html:is(.fvz1,.fvz2) .fv-a .fv-n{--l:calc(.13em + .07em*var(--s,1));font-size:calc(clamp(10px,.71vw,11px)*var(--k,1));color:#43392F}
-html:is(.fvz1,.fvz2) .fv-a .fv-n.on{color:#A12C1C}
-html:is(.fvz1,.fvz2) .fv-a .fv-e{font-size:calc(clamp(11.5px,.83vw,13px)*var(--k,1));margin-left:-3px;color:#4A3F34}
-html:is(.fvz1,.fvz2) .fv-se .fv-a .fv-e{margin-left:23px}
-html:is(.fvz1,.fvz2) :is(.fv-oh,.fv-o3,.fv-o2){display:none}
-html:is(.fvz1,.fvz2) .fv-t{filter:drop-shadow(0 .5px .5px rgba(52,38,22,.16)) drop-shadow(0 2px 4px rgba(52,38,22,.07))}
-html:is(.fvz1,.fvz2) .fv-of{fill:#F0E8D9}
-html:is(.fvz1,.fvz2) .fv-on{fill:#F9F4E9}
-html:is(.fvz1,.fvz2) .fv-li{stroke:rgba(255,255,255,.5);stroke-width:.6}
-html:is(.fvz1,.fvz2) .fv-en .fv-of{fill:#E9DFCD;pointer-events:none}
-html:is(.fvz1,.fvz2) .fv-en .fv-li{stroke:rgba(70,54,36,.14);stroke-width:.5}
-html.fvz2 .fv-of{fill:#EDE4D3}
-html.fvz2 .fv-on{fill:#FFFDF8}
-html.fvz2 .fv-en .fv-of{fill:#F7F1E5}
+.fv-li{fill:none}
+/* onglets de dossier en papier, séparés, aux bords penchés, presque de la couleur de la page ; l'encart a le sien, plus petit, qui se déplie sous sa rubrique (1er janvier, 18 h 33, « super publie ») */
+html.fv .fv-a .fv-n{--l:calc(.13em + .07em*var(--s,1));font-size:calc(clamp(10px,.71vw,11px)*var(--k,1));color:#43392F}
+html.fv .fv-a .fv-n.on{color:#A12C1C}
+html.fv .fv-a .fv-e{font-size:calc(clamp(11.5px,.83vw,13px)*var(--k,1));margin-left:-3px;color:#4A3F34}
+html.fv .fv-se .fv-a .fv-e{margin-left:23px}
+html.fv .fv-t{filter:drop-shadow(0 .5px .5px rgba(52,38,22,.16)) drop-shadow(0 2px 4px rgba(52,38,22,.07))}
+html.fv .fv-of{fill:#F0E8D9}
+html.fv .fv-on{fill:#F9F4E9}
+html.fv .fv-li{stroke:rgba(255,255,255,.5);stroke-width:.6}
+html.fv .fv-en .fv-of{fill:#E9DFCD;pointer-events:none}
+html.fv .fv-en .fv-li{stroke:rgba(70,54,36,.14);stroke-width:.5}
+html.fv .fv-a .fv-e:lang(zh){font-size:calc(clamp(11px,.8vw,12.5px)*var(--k,1));margin-left:-6px}
+html.fv .fv-se .fv-a .fv-e:lang(zh){margin-left:21px}
