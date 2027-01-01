@@ -198,3 +198,6 @@ html.lp-s .lp-fa{display:none}
   html.lp-s .up-rg.lp-rg .lp-tx p{display:block;overflow:visible;margin:0;max-width:21em;font-size:18px;line-height:1.42;text-wrap:balance}
   html.lp-s .up-rg.lp-rg .lp-tx a{padding:18px 0 12px;font-size:11px;text-align:center}
 }
+
+/* 1er janvier : la couleur du nom géant, seule chose changée */
+@media (min-width:761px){html.lp-s .lp-gn{color:var(--lp-n,color-mix(in srgb,var(--lp-c) 14%,#E0D5C0))}}

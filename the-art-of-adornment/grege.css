@@ -6,13 +6,14 @@ html.gr.ev{--ev-e:#171412;--ev-e2:#26211D}
 html.gr.ev-v.gp-cq7 #host .gp-cq:not(.tf)>.gp-fe.gp-sec.gp-cl{background:none;box-shadow:none}
 html.gr.ev-v.gp-cq7 #host .gp-cq:not(.tf)>.gp-fe.gp-sec.gp-cl::after{display:none}
 html.gr #host .ev-r{display:none}
-html.gr #host .pv-ct>.nv:has(.vit)::before{content:"";display:block;position:absolute;left:50%;width:400vw;margin:0 0 0 -200vw;top:-36px;bottom:-90px;z-index:-3;background:var(--gr);pointer-events:none}
+html.gr #host .pv-ct>.nv:has(.vit)::before{content:"";display:block;position:absolute;left:50%;width:400vw;margin:0 0 0 -200vw;top:-36px;bottom:-300px;z-index:-3;background:var(--gr);pointer-events:none}/* -300px : le grège passe sous le pied de page, sinon une bande du papier beige paraît entre les deux */
 html.gr #host .pv-ct>:is(.up-pi,.tg-at,.iv,.nv.bz-nv),html.gr #host .pv-ct>.nv:has(.vit){overflow:visible!important}
 /* un calque volant : la feuille grège (.gr-f, grege.js) monte, translucide, sur la fin de sa rubrique (parties.js tient --gp-a), puis devient pleine ; une ombre douce au-dessus d'elle, jamais de trait */
 html.gr #host .pv-ct>.gp-cq>.gr-f{position:absolute;left:50%;width:400vw;margin:0 0 0 -200vw;top:-36px;bottom:-90px;z-index:-3;-webkit-mask:linear-gradient(to top,transparent,#000 85px);mask:linear-gradient(to top,transparent,#000 85px);background:rgba(215,206,191,calc(.5 + .5*var(--gp-a,1)));pointer-events:none}
 html.gr #host .pv-ct>:is(.up-pi,.iv)>.gr-f{-webkit-backdrop-filter:blur(1.4px);backdrop-filter:blur(1.4px)}
 html.gr.gpl #host .pv-ct>:is(.up-pi,.tg-at,.iv,.nv.bz-nv)>.gp-om{display:block!important;top:-36px;z-index:-3}
-html.gr.gpl #host .pv-ct>.tf>.gp-om{display:block!important;top:-24px;z-index:-3}
+/* « il ne faut pas d'encart de plus là, la frise EST l'encart » : ni feuille ni ombre derrière son titre */
+html.gr.gpl #host .pv-ct>.tf>:is(.gp-om,.gp-fe){display:none!important}
 /* la catégorie qui suit passe de même sur le grège */
 html.gr.gp #host .pv-ct>.pv-rs>.gp-fe{background:rgba(242,235,220,calc(.5 + .5*var(--gp-a,1)))!important}
 /* le Voyage, 1er janvier, 17 h 21, Laura-Rachel : « au lieu des encarts carrés tu mets un extrait. et entrer dans un tableau en haut à droite. Et voyage dans un tableau doit prendre tout l'espace ».
