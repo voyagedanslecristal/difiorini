@@ -15,34 +15,37 @@ html.gr.gpl #host .pv-ct>:is(.up-pi,.tg-at,.iv,.nv.bz-nv)>.gp-om{display:block!i
 html.gr.gpl #host .pv-ct>.tf>.gp-om{display:block!important;top:-24px;z-index:-3}
 /* la catégorie qui suit passe de même sur le grège */
 html.gr.gp #host .pv-ct>.pv-rs>.gp-fe{background:rgba(242,235,220,calc(.5 + .5*var(--gp-a,1)))!important}
-/* le Voyage, 1er janvier, 17 h 13, Laura-Rachel : « pas joli le bas, propose mieux ». L'entrée remonte dans la peinture, sous le titre et à ses deux bords ; dessous, d'un bord à l'autre,
-   les huit tableaux, chacun par un détail de bijou, son lieu et son année ; un trait rouge, celui de la barre de gauche, glisse au-dessus de celui où l'on est (tableau.js, lentille) */
-html.gr #host .vtb{--bh:108px}
-html.gr.ev-v #host .vtb .ev-t{left:0;right:0;bottom:0;height:var(--bh);background:var(--gr);-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:0;box-shadow:none}
-/* une ombre légère au pied de la peinture, pour que l'enseigne s'y lise même sur Delhi */
-html.gr.ev-v #host .vtb .ev-t::after{display:block;content:"";position:absolute;inset:auto 0 100%;height:96px;border-radius:0;background:linear-gradient(rgba(16,10,5,0),rgba(16,10,5,.42))}
-html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-bas{width:calc(1284*var(--tu) - 30px);height:56px;bottom:calc(var(--bh) + 16px);align-items:center;color:var(--iv);text-shadow:0 0 10px rgba(18,10,4,.75),0 0 3px rgba(18,10,4,.6),0 1px 2px rgba(18,10,4,.5)}
+/* le Voyage, 1er janvier, 17 h 21, Laura-Rachel : « au lieu des encarts carrés tu mets un extrait. et entrer dans un tableau en haut à droite. Et voyage dans un tableau doit prendre tout l'espace ».
+   En haut, l'enseigne à gauche et l'entrée à droite ; le titre d'un bord à l'autre (tableau.js, titres) ; en bas, les lieux et leur année sur le grège, et sous chacun un large extrait de son tableau,
+   bord à bord. Le trait rouge glisse au-dessus du tableau où l'on est (lentille) */
+html.gr #host .vtb{--bt:46px;--bi:104px;--ml:74px;--mr:36px;--hb:56px;--yb:20px}
+/* pas tout à fait opaque : sous un aplat plein, Chromium cesse de peindre la même hauteur en haut de la toile */
+html.gr.ev-v #host .vtb .ev-t{left:0;right:0;bottom:0;height:calc(var(--bt) + var(--bi));background:rgba(215,206,191,.995);-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:0;box-shadow:none}
+html.gr.ev-v #host .vtb .ev-t::after{content:none}
+html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-bas{left:var(--ml);right:var(--mr);top:var(--yb);bottom:auto;width:auto;height:var(--hb);transform:none;align-items:center;color:var(--iv);text-shadow:0 0 10px rgba(18,10,4,.75),0 0 3px rgba(18,10,4,.6),0 1px 2px rgba(18,10,4,.5)}
 html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-e1{width:auto;min-width:0;font-size:11.5px}
 html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-en{margin-right:0}
-html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-sr{left:calc(var(--ev-m,18px) + 14px);right:32px;width:auto;margin:0;transform:none;bottom:0;height:var(--bh);display:grid;grid-template-columns:repeat(8,auto);justify-content:space-between;align-items:stretch}
-html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-sr button{display:grid;grid-template-columns:auto auto;grid-template-rows:1fr auto auto 1fr;column-gap:12px;row-gap:5px;align-items:center;justify-items:start;padding:0 2px;color:var(--ev-e);text-shadow:none;opacity:1;font-size:20px}
-html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-mi{grid-row:1/5;width:60px;height:60px;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-li{grid-row:2;grid-column:2}html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-da{grid-row:3;grid-column:2;font-size:15px}
-html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-sr button:hover .tb-mi{transform:scale(1.1)}
+html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-sr{left:calc(var(--ml) - 38px);right:0;width:auto;margin:0;transform:none;bottom:0;height:calc(var(--bt) + var(--bi));display:grid;grid-template-columns:repeat(8,minmax(0,1fr));align-items:stretch;justify-content:stretch}
+html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-sr button{display:grid;grid-template-columns:auto 1fr;grid-template-rows:var(--bt) var(--bi);column-gap:9px;align-items:center;justify-items:start;gap:0 9px;padding:0;overflow:hidden;color:var(--ev-e);text-shadow:none;opacity:1;font-size:20px}
+html.gr.ev-v.tb.fv:has(.fv-b.fv-se) #host#host .nv.nv .vtb.tbv .tb-sr{left:calc(var(--ml) - 26px)}
+html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-li{grid-area:1/1;padding-left:14px}html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-da{grid-area:1/2;font-size:15px;padding-top:3px}
+html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-mi{grid-area:2/1/3/3;width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-sr button:hover .tb-mi{transform:scale(1.06)}
+html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-li,html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-da{position:relative;z-index:1}
+html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-sr button:focus-visible{outline:2px solid #171412;outline-offset:-3px}
 html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-len{top:0;height:2px;margin:0;background:#A12C1C}
 @media (min-width:761px) and (max-width:1300px){
-  html.gr #host .vtb{--bh:120px}
-  html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-sr button{grid-template-columns:auto;grid-template-rows:auto auto auto;align-content:center;justify-items:center;font-size:17px;row-gap:4px}
-  html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-mi{grid-row:1;width:50px;height:50px;margin-bottom:4px}html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv :is(.tb-li,.tb-da){grid-column:1}html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-da{font-size:13.5px}
+  html.gr #host .vtb{--bt:54px;--bi:84px;--hb:44px}
+  html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-sr button{grid-template-rows:31px 23px var(--bi);grid-template-columns:1fr;font-size:18px;row-gap:0}
+  html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-li{grid-area:1/1;align-self:end;padding-left:10px}html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-da{grid-area:2/1;padding:0 0 0 10px;font-size:13.5px}html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-mi{grid-area:3/1}
 }
-@media (min-width:761px) and (max-width:1000px){html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-bas{height:44px;bottom:calc(var(--bh) + 14px)}}
+@media (min-width:761px) and (max-width:1000px){html.gr #host .vtb{--ml:32px;--mr:32px}html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-sr{left:0}}
 @media (max-width:760px){
-  html.gr #host .vtb{--bh:92px}
-  html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-bas{left:22px;right:22px;width:auto;height:44px;bottom:calc(var(--bh) + 12px)}
+  html.gr #host .vtb{--bt:40px;--bi:84px;--ml:18px;--mr:18px;--hb:44px;--yb:14px}
   html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-e1{width:min-content;min-width:11.5em;font-size:10px}
-  html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-sr{left:0;right:0;display:flex;gap:22px;justify-content:flex-start;padding:0 20px;-webkit-mask-image:none;mask-image:none}
-  html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-sr button{flex:none;font-size:18px;column-gap:10px;padding:0}html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-sr button:last-of-type{margin-right:0}
-  html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-mi{width:54px;height:54px}html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-da{font-size:14px}
+  html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-sr{left:0;display:flex;gap:0;padding:0;-webkit-mask-image:none;mask-image:none}
+  html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-sr button{flex:0 0 42vw;font-size:18px}html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-sr button:last-of-type{margin-right:0}
+  html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-da{font-size:14px}
 }
 /* Le Fil des âges reste sur le papier clair, 1er janvier, 16 h 47 : « pas de gris derrière la frise » */
 html.gr #host .pv-ct>.tf{overflow:visible!important}
