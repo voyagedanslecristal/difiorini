@@ -119,6 +119,8 @@
     }
     fr.contentWindow.postMessage({ frise: 'im', on: im }, '*');
   }
+  /* la page à part (fil-des-ages/) s'ouvre directement dans la vue : page-seule.js le demande (1er janvier 2027) */
+  window.addEventListener('taoa-im', function (e) { if (fr && fr.contentWindow) immersion(!!e.detail); });
   /* sortie par le système (le geste retour d'Android) : on sort de la vue aussi */
   document.addEventListener('fullscreenchange', function () { if (im && !document.fullscreenElement && /Android/i.test(navigator.userAgent)) immersion(false); });
   var nh = -1;

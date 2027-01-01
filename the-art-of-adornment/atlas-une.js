@@ -93,6 +93,8 @@ window.TAOA_VERRE = (function () {
     }
     fr.contentWindow.postMessage({ taoaAtlas: 'im', on: im }, location.origin);
   }
+  /* la page à part (atlas-de-la-parure/) s'ouvre directement dans la vue : page-seule.js le demande (1er janvier 2027) */
+  window.addEventListener('taoa-im', function (e) { if (fr && fr.contentWindow) immersion(!!e.detail); });
   /* le vrai plein écran fait parfois remonter la page : elle est rendue où elle était */
   var plY = 0; document.addEventListener('fullscreenchange', function () { if (document.fullscreenElement || !plY) return; var y = plY, n = 0; plY = 0; (function k() { if (Math.abs(scrollY - y) > 1) window.scrollTo({ top: y, behavior: 'instant' }); if (++n < 40) requestAnimationFrame(k); })(); });
   /* la une se recompose à chaque changement de langue et à chaque retour d'un essai : le cadre, gardé entier, y reprend sa place */

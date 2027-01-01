@@ -6,7 +6,7 @@
   window.TAOA_BASE = location.pathname.replace(/\/(atlas-de-la-parure|fil-des-ages)(\/.*)?$/, '');
   /* la une, le nom de la page, son titre écrit, sa ligne */
   var UNE = { fr: 'À la une', en: 'Front page', it: 'Prima pagina', zh: '头版' }, T = {
-    atlas: { fr: ['Atlas de la parure'], en: ['Atlas of Adornment'], it: ['Atlante dell’ornamento'], zh: ['装饰地图集'] },
+    atlas: { fr: ['Atlas de la parure', 'Atlas <em>de la</em> parure'], en: ['Atlas of Adornment', 'Atlas <em>of</em> Adornment'], it: ['Atlante dell’ornamento', 'Atlante <em>dell’</em>ornamento'], zh: ['装饰地图集', '装饰地图集'] },
     frise: { fr: ['Le Fil des âges', 'Le Fil <em>des</em> âges', 'La parure, de la préhistoire à nos jours'], en: ['The Thread of Ages', 'The Thread <em>of</em> Ages', 'Adornment, from prehistory to today'],
       it: ['Il filo dei secoli', 'Il filo <em>dei</em> secoli', 'L’ornamento, dalla preistoria a oggi'], zh: ['岁月之线', '岁月之线', '从史前到今天的饰物'] }
   }[PG];
@@ -41,4 +41,19 @@
     window.TAOA.nav = barre;
     var refait = function () { dispatchEvent(new Event('resize')); }; if (document.fonts && document.fonts.ready) document.fonts.ready.then(refait); addEventListener('load', refait);
   }
+
+  /* 1er janvier 2027, Laura-Rachel : « il faut que lorsqu'on clique dessus cela ouvre en immersion ». La page arrive sous une feuille de papier qui porte son nom ; l'encart passe dans sa vue
+     immersive dessous, et la feuille se lève. « Sortir » (ou Échap) rend la page, sa barre et son pied. C'est toute la fenêtre, pas le plein écran du navigateur :
+     il ne s'ouvre que sur un geste fait dans la page même. ?im=0 : la page, sans la vue */
+  if (/[?&]im=0/.test(location.search)) return;
+  var V = document.createElement('div'), ouvert = false, calme = matchMedia('(prefers-reduced-motion:reduce)').matches; V.className = 'ps-v'; V.innerHTML = '<p>' + T[lang][1] + '</p>'; V.setAttribute('aria-hidden', 'true'); document.body.appendChild(V);
+  function dessus() { if (!V.showPopover) return; V.setAttribute('popover', 'manual'); try { if (V.matches(':popover-open')) V.hidePopover(); V.showPopover(); } catch (e) {} }   /* la vue est dans la couche du dessus : la feuille s'y remet par-dessus */
+  function vue(on) { dispatchEvent(new CustomEvent('taoa-im', { detail: on })); }
+  function leve() { V.classList.add('ps-l'); setTimeout(function () { V.remove(); }, calme ? 0 : 1000); }
+  var garde = setTimeout(leve, 12000);   /* réseau très lent : la page paraît, la vue s'ouvrira quand l'encart sera là */
+  host.addEventListener('load', function (e) {
+    var f = e.target, h = ''; if (ouvert || f.tagName !== 'IFRAME') return; try { h = f.contentWindow.location.href; } catch (x) {} if (!/^http/.test(h)) return;
+    ouvert = true; clearTimeout(garde); vue(true); if (V.isConnected) dessus(); f.contentWindow.focus(); setTimeout(leve, PG === 'atlas' ? 1500 : 900);
+  }, true);
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' && /\b(tf|at)-im\b/.test(D.className)) vue(false); });
 })();
