@@ -1,0 +1,39 @@
+name: Mise en ligne (sites fermés)
+# Les deux sites sont fermés par mot de passe (1er janvier 2027) : tout est chiffré avant la mise en ligne.
+# Le mot de passe est le secret VERROU_MOT_DE_PASSE. S'il manque, rien n'est publié.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  actions: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.mise.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Chiffrer
+        env:
+          VERROU_MOT_DE_PASSE: ${{ secrets.VERROU_MOT_DE_PASSE }}
+        run: bash verrou/fermer.sh . /tmp/site
+      - uses: actions/upload-pages-artifact@v3
+        id: paquet
+        with:
+          path: /tmp/site
+      - uses: actions/deploy-pages@v4
+        id: mise
+      - name: Jeter le paquet
+        if: always() && steps.paquet.outputs.artifact_id
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X DELETE "repos/${{ github.repository }}/actions/artifacts/${{ steps.paquet.outputs.artifact_id }}"

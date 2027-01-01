@@ -1,0 +1,26 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><title>Accès réservé</title>
+<style>html,body{height:100%;margin:0}body{background:#F1ECE1;color:#1f1c18;font-family:Garamond,"EB Garamond","Hoefler Text",Georgia,serif;display:grid;place-items:center}
+form{width:min(22rem,82vw);text-align:center}h1{font-weight:400;font-size:1.9rem;margin:0 0 2rem}label{position:absolute;clip-path:inset(50%)}
+input{box-sizing:border-box;width:100%;font:inherit;font-size:1.15rem;text-align:center;color:inherit;background:none;border:0;border-bottom:1px solid currentColor;border-radius:0;padding:.6rem 0;outline-offset:6px}
+button{font:inherit;font-size:1.1rem;color:#F1ECE1;background:#1f1c18;border:0;margin-top:1.6rem;padding:.7rem 2.2rem;min-height:44px;cursor:pointer}button:disabled{opacity:.6}p{min-height:1.5em;margin:1.2rem 0 0}</style></head><body>
+<form><h1>Accès réservé</h1><input type="text" autocomplete="username" value="acces" hidden><label for="m">Mot de passe</label><input id="m" type="password" autocomplete="current-password" placeholder="Mot de passe" required autofocus><button>Entrer</button><p role="status"></p></form>
+<script>(function(){
+var V=/*REGLAGES*/,f=document.forms[0],m=document.getElementById('m'),b=f.querySelector('button'),d=f.querySelector('p'),q=new URLSearchParams(location.search);
+var oct=function(h){return new Uint8Array(h.match(/../g).map(function(x){return parseInt(x,16)}))};
+function ranger(c){return new Promise(function(ok,non){var r=indexedDB.open('verrou',1);r.onupgradeneeded=function(){r.result.createObjectStore('c')};r.onerror=non;r.onsuccess=function(){var t=r.result.transaction('c','readwrite');c?t.objectStore('c').put(c,'cles'):t.objectStore('c').delete('cles');t.oncomplete=function(){r.result.close();ok()};t.onerror=non}})}
+function prevenir(w){return new Promise(function(ok){var c=new MessageChannel();c.port1.onmessage=ok;w.postMessage('relire',[c.port2]);setTimeout(ok,1500)})}
+if(q.get('verrou')==='fermer'){ranger(null).then(function(){return navigator.serviceWorker&&navigator.serviceWorker.getRegistration('/')}).then(function(r){if(r&&r.active)return prevenir(r.active)}).then(function(){history.replaceState(null,'','/');d.textContent='Cet appareil est de nouveau fermé.'})}
+f.onsubmit=async function(e){e.preventDefault();b.disabled=true;d.textContent='Ouverture…';
+ try{
+  if(!('serviceWorker' in navigator)||!crypto.subtle)throw new Error('navigateur');
+  var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(m.value.normalize('NFC')),'PBKDF2',false,['deriveBits']);
+  var bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:oct(V.sel),iterations:V.tours},base,512);
+  var lire=await crypto.subtle.importKey('raw',bits.slice(0,32),'AES-GCM',false,['decrypt']),nom=await crypto.subtle.importKey('raw',bits.slice(32),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+  var t=oct(V.temoin);
+  try{await crypto.subtle.decrypt({name:'AES-GCM',iv:t.slice(0,12)},lire,t.slice(12))}catch(_){d.textContent='Ce mot de passe n’ouvre pas le site.';b.disabled=false;m.select();return}
+  await ranger({lire:lire,nom:nom});
+  await navigator.serviceWorker.register('/sw-verrou.js',{scope:'/',updateViaCache:'none'});
+  var r=await navigator.serviceWorker.ready;await prevenir(r.active);
+  location.reload()
+ }catch(x){d.textContent=x.message==='navigateur'?'Ce navigateur ne peut pas ouvrir le site. Essaie hors de la navigation privée.':'L’ouverture a échoué. Réessaie.';b.disabled=false}}
+})()</script></body></html>
