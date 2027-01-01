@@ -2,7 +2,7 @@
    Essais : ?dq=1 en tête de bande, 2 vient de paraître. Sans ?dq=, rien ne change. Styles : dernieres.css. */
 (function () {
   var host = document.getElementById('host'), root = document.documentElement, v = new URLSearchParams(location.search).get('dq');
-  if (!host || !/^[12]$/.test(v || '')) return;
+  if (!host || !/^[1-4]$/.test(v || '')) return;
   root.classList.add('dq', 'dq' + v);
   var ART = { fr: 'Derniers articles', en: 'Latest articles', it: 'Ultimi articoli', zh: '最新文章' }, PARU = { fr: 'Vient de paraître', en: 'Just published', it: 'Appena pubblicato', zh: '新近刊出' };
   function poser() {

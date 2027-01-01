@@ -24,3 +24,21 @@ html.dq2 #host .hr-f .hr-t .hr-h{margin-top:4px}
 @media (min-width:901px) and (max-width:1240px){
 html.dq1 #host .hr-f .dq-e{font-size:25px}html.bd.dq1 #host .hr-f .hr-l{padding-left:132px;column-gap:16px}html.bd.dq1 #host .hr-f .hr-l::after{left:113px}html.bd.dq1 #host .hr-f .hr-lk{letter-spacing:1.1px}html.bd.dq1 #host .hr-f .hr-lt{font-size:17px}
 }
+/* ---- « plus professionnel » (1er janvier) : la grille du sommaire, une marge d'intitulé et cinq colonnes égales ---- */
+@media (min-width:901px){
+html.dq3,html.dq4{--dqg:128px}
+html.bd:is(.dq3,.dq4) #host .hr-f .hr-l{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:13px;margin-left:0;padding:18px 0 0 var(--dqg)}
+html:is(.dq3,.dq4) #host .hr-f .dq-e{position:absolute;left:0;top:18px;width:calc(var(--dqg) - 20px);font:500 10.5px/1.7 Outfit,'Noto Sans SC',sans-serif;letter-spacing:2.4px;text-transform:uppercase;color:#FFFAEE}
+html:is(.dq3,.dq4) #host .hr-f .dq-e span{display:block;width:min-content}
+html:is(.dq3,.dq4) #host .hr-f .dq-e:lang(zh) span{width:auto}
+html.bd:is(.dq3,.dq4) #host .hr-f .hr-lt{font-family:'EB Garamond','Noto Serif SC',serif;font-style:normal;font-size:16.2px;letter-spacing:-.12px;line-height:1.26;white-space:normal;text-wrap:balance}
+html.bd:is(.dq3,.dq4) #host .hr-f .hr-lk{font-size:9.5px;line-height:1.88;letter-spacing:1.9px}
+html.bd:is(.dq3,.dq4) #host .hr-f .hr-lt{margin-top:5px}
+/* 4. toute la une sur la même grille : la catégorie dans la marge, le grand titre sur la première colonne */
+html.dq4 #host .hr-f .hr-t{padding-left:var(--dqg)}
+html.dq4 #host .hr-f .hr-t>.bd-et{left:var(--dqg)!important}
+html.dq4 #host .hr-f .hr-t .hr-k{position:absolute;left:0;bottom:auto;margin-top:calc(clamp(52px,5vw,78px)*.52);white-space:nowrap}
+html.dq4 #host .hr-f .hr-t .bd-et .hr-k{left:calc(var(--dqg)*-1)}
+html.dq4 #host .hr-f .hr-t .hr-h{margin-top:0}
+}
+@media (min-width:901px) and (max-width:1240px){html:is(.dq3,.dq4){--dqg:112px}html.bd:is(.dq3,.dq4) #host .hr-f .hr-l{column-gap:14px}html.bd:is(.dq3,.dq4) #host .hr-f .hr-lk{letter-spacing:.9px}html.bd:is(.dq3,.dq4) #host .hr-f .hr-lt{font-size:15.5px}}
