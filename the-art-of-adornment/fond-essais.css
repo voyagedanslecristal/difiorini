@@ -28,6 +28,8 @@ html.fo.gp #host .pv-ct>.pv-rs:has(.m-heritage)>.gp-fe{background:rgba(242,235,2
    r-rarity-trait.webp n'a gardé que le dessin */
 html.fo .nv.nv.nv .sx-fin .sx-J .mul{mix-blend-mode:normal!important}
 html.fo .nv.nv.nv .sx-fin .sx-J .mul img[src*="r-rarity"]{content:url(une/r-rarity-trait.webp);filter:none!important}
+/* les grands titres qui défilent derrière les bijoux : ivoire, comme le mot Sélection (« autre chose que noir », choix de Laura-Rachel, 1er janvier 2027) */
+html.fo .nv.nv.nv .sx-fin .sx-T{color:var(--fm)}
 /* téléphone : « Un seul titre » et les lettres qui s'encrent */
 @media (max-width:760px){
 html.fo #host .pv-ct>.nv:has(>.op0)::before{top:-80px}

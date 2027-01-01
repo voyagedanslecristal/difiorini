@@ -67,11 +67,17 @@
     C.forEach(function (c) { c.width = c.height = Math.min(820, Math.round((innerWidth < 761 ? Math.min(280, +c.dataset.px) : +c.dataset.px) * dpr)); });
     var horloge = function () { return window.LP_CLOCK != null ? window.LP_CLOCK : performance.now() / 1000; };
     var gn = pi.querySelector('.lp-gn'), et = pi.querySelector('.lp-et'), sn = pi.querySelector('.lp-sn');
-    /* la couleur du nom géant : plus claire que le grège, à peine teintée par sa pierre, à la même clarté pour les treize
-       (1er janvier, choix de Laura-Rachel : « clair, à peine teinté ») */
+    /* la couleur du nom géant : plus claire que le grège, à peine teintée par sa pierre (1er janvier, choix de Laura-Rachel : « clair, à peine teinté »).
+       Calcul en OKLCH : même clarté et même force pour toutes, et la teinte exacte de la pierre ; fondue dans le crème,
+       elle virait au saumon pour les rouges et les violets, au gris pour les bleus. Les pierres sans couleur restent ivoire. */
     function nom(c) {
-      var v = c.map(function (x, i) { var s = Math.pow(Math.min(1, x * 1.1), 1 / 2.2), m = s * .1 + [.878, .835, .753][i] * .9; return Math.pow(m, 2.2); }), y = .2126 * v[0] + .7152 * v[1] + .0722 * v[2];
-      return rgb(v, .81 / y);
+      var q = function (a, b, d) { return Math.cbrt(a * c[0] + b * c[1] + d * c[2]); },
+        l = q(.4122214708, .5363325363, .0514459929), m = q(.2119034982, .6806995451, .1073969566), s = q(.0883024619, .2817188376, .6299787005),
+        x = 1.9779984951 * l - 2.428592205 * m + .4505937099 * s, y = .0259040371 * l + .7827717662 * m - .808675766 * s, r = Math.sqrt(x * x + y * y);
+      if (r < .04) return '#F5EEE0';
+      var L = .935, C = .024; x *= C / r; y = y * C / r + .004;   /* un rien de crème, pour rester dans les tons du papier */
+      l = Math.pow(L + .3963377774 * x + .2158037573 * y, 3); m = Math.pow(L - .1055613458 * x - .0638541728 * y, 3); s = Math.pow(L - .0894841775 * x - 1.291485548 * y, 3);
+      return rgb([4.0767416621 * l - 3.3077115913 * m + .2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - .3413193965 * s, -.0041960863 * l - .7034186147 * m + 1.707614701 * s].map(function (v) { return Math.max(0, v); }));
     }
     function teinte(n) { var c = MOTEUR.couleur(n); pi.style.setProperty('--lp-c', rgb(c, 1.1)); pi.style.setProperty('--lp-n', nom(c)); }
     function sel(i, t) {
