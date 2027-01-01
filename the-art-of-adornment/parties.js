@@ -443,7 +443,7 @@
       if (!pres(c)) c.els.forEach(function (e) { GL.non(e, 'entre'); GL.non(e, 'sous'); });
       /* 1er janvier 2027, sur le fond grège (« il n'y a plus le calque ») : la feuille d'une partie en plus passe de nouveau par-dessus la fin de sa rubrique, qui ralentit dessous */
       if (c.sec) { var p0 = window.TAOA_EV === '4' && (petitE() ? avant(i) : CQ[i - 1]); if (!p0) return; c.S = H * .55; var k0 = Math.min(petitE() ? 60 : 90, (p0.h || H) * .2);
-        if (pres(p0)) p0.els.forEach(function (e) { GL.va(e, 'sous', 'translate', 0, Math.round(k0), c.y0 - c.S, c.y0, ease); }); return; }
+        if (!c.els[0].matches('.tf') && pres(p0)) p0.els.forEach(function (e) { GL.va(e, 'sous', 'translate', 0, Math.round(k0), c.y0 - c.S, c.y0, ease); }); return; }
       if (pres(c)) c.els.forEach(function (e) { GL.va(e, 'entre', 'transform', 34, 0, c.y0 - H, c.y0, ease); });
       var sous = petitE() ? avant(i) : CQ[i - 1]; if (!sous) return;
       var S = c.S = Math.max(H * 0.3, Math.min(H * 0.62, (sous.sec ? H * 0.5 : (sous.h || H) - H * 0.06))), K = Math.min(S * 0.55, (c.h || H) * 0.8, sous.sec ? (sous.h || H) * 0.25 : H);
@@ -468,7 +468,7 @@
       }
       c.f.style.setProperty('--gp-a', a.toFixed(4)); if (c.om) c.om.style.setProperty('--gp-a', a.toFixed(4));
       var sx = c.sec && CQ_V === '4' ? (c.f.dataset.s === '1' ? 1 : -1) : 0;
-      if (c.sec && window.TAOA_EV === '4') { if (!sous) return; var s4 = H * .55, d4 = ease(cl((s4 - top) / s4)), g4 = c.els[0].querySelector(':scope>.gr-f'); if (g4) g4.style.setProperty('--gp-a', d4.toFixed(4)); if (c.om) c.om.style.setProperty('--gp-a', d4.toFixed(4));
+      if (c.sec && window.TAOA_EV === '4') { if (!sous) return; if (c.els[0].matches('.tf')) return; /* la frise est l'encart : pas de feuille, donc rien ne ralentit dessous */ var s4 = H * .55, d4 = ease(cl((s4 - top) / s4)), g4 = c.els[0].querySelector(':scope>.gr-f'); if (g4) g4.style.setProperty('--gp-a', d4.toFixed(4)); if (c.om) c.om.style.setProperty('--gp-a', d4.toFixed(4));
         sous.els.forEach(function (e) { e.style.translate = d4 > 0 ? '0 ' + (d4 * Math.min(petitE() ? 60 : 90, (sous.h || H) * .2)).toFixed(1) + 'px' : ''; }); return; }   /* sur le fond grège : comme dans reperes() */
       if (EV() && c.sec) return;   /* encart-verre.js : l'encart est sur le papier de sa rubrique, rien ne glisse par-dessus rien ; seule sa lame monte */
       /* 5, 6 · la feuille se dépose : elle arrive un peu plus près de l'œil, puis descend sur la page */
