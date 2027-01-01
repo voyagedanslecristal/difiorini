@@ -1,0 +1,26 @@
+/* Les derniers articles (1er janvier 2027). Voir dernieres.js. */
+.dq-e{display:none}
+@media (min-width:901px){
+html.dq #host .hr-f .hr-k,html.dq #host .hr-f .hr-lk{color:#FFFAEE!important}
+html.dq #host .hr-f .hr-t .hr-lx{display:none}html.dq #host .hr-f .hr-t .hr-cx{display:block}
+html.bd.dq #host .hr-f .hr-lk{opacity:.62}
+html.bd.dq #host .hr-f .hr-lt{background-image:linear-gradient(90deg,#fff 0,#fff 47%,rgba(255,250,238,.66) 53%,rgba(255,250,238,.66) 100%)}
+html.dq #host .hr-f .dq-e{display:block;pointer-events:none;color:#FFFAEE;font-family:'Libre Caslon Display','EB Garamond','Noto Serif SC',serif}
+
+/* 1. en tête de bande : l'intitulé ouvre la ligne, en deux lignes, puis un fin filet et les cinq titres */
+html.dq1 #host .hr-f .dq-e{position:absolute;left:0;top:14px;width:150px;font-size:29px;line-height:1.06;letter-spacing:-.2px}
+html.dq1 #host .hr-f .dq-e span{display:block;width:min-content}
+html.zh.dq1 #host .hr-f .dq-e span,html:lang(zh).dq1 #host .hr-f .dq-e span{width:2.2em}
+html.bd.dq1 #host .hr-f .hr-l{margin-left:0;padding-left:172px;gap:0;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.62fr) minmax(0,1.15fr) minmax(0,.8fr) minmax(0,.98fr);column-gap:24px}
+html.bd.dq1 #host .hr-f .hr-l::after{content:'';position:absolute;left:147px;top:17px;bottom:2px;width:1px;background:rgba(255,255,255,.35)}
+html.bd.dq1 #host .hr-f .hr-lt{white-space:normal;text-wrap:balance;font-size:18.5px;line-height:1.2;margin-top:7px}
+html.bd.dq1 #host .hr-f .hr-lk{letter-spacing:1.7px}
+
+/* 2. vient de paraître : la mention remplace la catégorie, déjà dite dans la bande */
+html.dq2 #host .hr-f .hr-t .hr-k{font-size:0;letter-spacing:0;text-transform:none}
+html.dq2 #host .hr-f .hr-t .hr-k::before{content:var(--dqm);font:italic 400 29px/1.1 'EB Garamond','Noto Serif SC',serif}
+html.dq2 #host .hr-f .hr-t .hr-h{margin-top:4px}
+}
+@media (min-width:901px) and (max-width:1240px){
+html.dq1 #host .hr-f .dq-e{font-size:25px}html.bd.dq1 #host .hr-f .hr-l{padding-left:132px;column-gap:16px}html.bd.dq1 #host .hr-f .hr-l::after{left:113px}html.bd.dq1 #host .hr-f .hr-lk{letter-spacing:1.1px}html.bd.dq1 #host .hr-f .hr-lt{font-size:17px}
+}
