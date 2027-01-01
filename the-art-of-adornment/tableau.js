@@ -138,9 +138,9 @@
     function ecris(n, txt, larg, cap) { var c = document.createElement('canvas'), x = c.getContext('2d'), w = 2048, F = '400 200px "Libre Caslon Display"'; x.font = F; var hc = x.measureText('H').actualBoundingBoxAscent, ls = txt.split(''), ws = ls.map(function (l) { return l === ' ' ? 78 : x.measureText(l).width; }), som = ws.reduce(function (a, b) { return a + b; }, 0), sc = cap * w / larg / hc, trou = (w - 8 - som * sc) / (ls.length - 1);
       if (trou < 0) { sc = (w - 8) / som; trou = 0; } c.width = w; c.height = Math.ceil(hc * sc * 1.14); x.font = '400 ' + 200 * sc + 'px "Libre Caslon Display"'; x.fillStyle = '#fff'; var p = 4; ls.forEach(function (l, i) { x.fillText(l, p, hc * sc * 1.05); p += ws[i] * sc + trou; }); pose(n, c); return c.height * larg / w; }
     function titres() { if (lin) return; var c = plein(), x0 = c.x - W * c.s / 2, y0 = c.y - Hh * c.s / 2, m = Math.max(tel ? 22 : 24, (W - 1284 * unite) / 2) * c.s, l = W * c.s - 2 * m;
-      if (GR && !tel) { m = (W < 1001 ? 32 : 74) * c.s; l = W * c.s - m - (W < 1001 ? 32 : 36) * c.s; }
+      if (GR && !tel) { m = (W < 1001 ? 32 : 74) * c.s; l = W * c.s - m - (W < 1001 ? 32 : 36) * c.s; if (/[?&]vl=6/.test(location.search)) { m = 68 * c.s; l = W * c.s - m - 34 * c.s; } }
       /* le plan du titre est plus loin que le sujet : on compense pour qu'il tombe juste à l'écran au repos */
-      var h = ecris('A', u.a, l, Math.min(l * .12, 310)); RA = [x0 + m, y0 + 22 * c.s, l, h];
+      var h = ecris('A', u.a, l, Math.min(l * .12, 310)); if (/[?&]vl=5/.test(location.search)) RA = [x0 + m, y0 + 62 * c.s, l, h]; else RA = [x0 + m, y0 + 22 * c.s, l, h];
       var h2 = ecris('B', u.b, l, l * .07); if (GR && !tel) { m += 16 * c.s; l -= 32 * c.s; }
       RB = [x0 + m, y0 + Hh * c.s - h2 - (SERIE ? tel || W < 1001 ? 148 : 132 : tel ? 96 : 92) * c.s, l, h2]; }
 
@@ -195,7 +195,7 @@
     function total() { return N * (ALLER + ARRET) + .25; }
     function hautDe() { return Hh * .72 * (tel ? .8 : 1); }
     function lireDefil() { var r = v.getBoundingClientRect(), p = (Math.min(innerHeight - Hh * k, haut()) - r.top) / k / hautDe(); prog = Math.max(0, Math.min(total(), p)); }
-    function haut() { return innerWidth < 760 ? 52 : 48; }
+    function haut() { return /[?&]vl=5/.test(location.search) ? 0 : innerWidth < 760 ? 52 : 48; }
     /* la feuille volante (volantes.css) réduit le tableau autour de son centre : le haut qu'il aura une fois déployé */
     function cime() { var r = v.getBoundingClientRect(); return (r.top + r.bottom - v.offsetHeight * k) / 2; }
     function scene(p) { var pas = ALLER + ARRET, i = Math.min(N - 1, Math.floor(p / pas)), q = Math.min(1, (p - i * pas) / ALLER), a = i ? but(i - 1) : depart(), b = but(i), c = entre(a, b, q);
