@@ -96,7 +96,7 @@
       var on = n === I && !V, y0 = y; p.m.b = y; y += p.m.h; p.e.forEach(function (e, j) { e.o.b = sans ? Math.max(0, Math.min(y0, X - e.o.h)) : y; e.on = on && j === J; }); if (on && !sans && p.e[J]) y += p.e[J].o.h; if (on) y += ex;
       if (on) { r0 = n ? y0 - g / 2 : 0; r1 = n < N ? y + g / 2 : X; } y += g;
     });
-    Q.forEach(function (x) { x.o.b = sans ? X - x.o.h : y - g + Math.max(18, Math.min(46, X - y + g - x.o.h)); });
+    Q.forEach(function (x) { x.o.b = sans ? X - x.o.h : y - g + Math.max(Z ? 27 : 18, Math.min(46, X - y + g - x.o.h)); });
     if (V) { r0 = sans ? X - Q[V - 1].o.h - 8 : y - g + 9; r1 = X; }
     etiquettes(g, sans);
     G = [{ b: Math.round(r0) }, { b: Math.round(r1) }].map(function (n, i) { return { b: n.b, y: rouge.G ? rouge.G[i].y : n.b, v: rouge.G ? rouge.G[i].v : 0 }; }); rouge.G = G;
@@ -109,7 +109,7 @@
     var ns = 'http://www.w3.org/2000/svg';
     if (!O.length) {
       var sv = ax.insertBefore(document.createElementNS(ns, 'svg'), ax.firstChild); sv.setAttribute('class', 'fv-t');
-      sv.innerHTML = '<defs><linearGradient id="fvp" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="36" y2="0"><stop offset="0" stop-color="#E9DFCC"/><stop offset=".7" stop-color="#F2EBDC"/><stop offset="1" stop-color="#F6F0E4"/></linearGradient><linearGradient id="fvi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFCF4" stop-opacity="0"/><stop offset=".14" stop-color="#FFFCF4"/><stop offset=".86" stop-color="#FFFCF4"/><stop offset="1" stop-color="#FFFCF4" stop-opacity="0"/></linearGradient></defs>';
+      sv.innerHTML = '<defs><linearGradient id="fvp" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="36" y2="0"><stop offset="0" stop-color="#EBE2D0"/><stop offset=".7" stop-color="#F2EBDC"/><stop offset="1" stop-color="#F6F0E4"/></linearGradient><linearGradient id="fvi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFCF4" stop-opacity="0"/><stop offset=".14" stop-color="#FFFCF4"/><stop offset=".86" stop-color="#FFFCF4"/><stop offset="1" stop-color="#FFFCF4" stop-opacity="0"/></linearGradient><linearGradient id="fvb" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="32" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".55" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff"/></linearGradient></defs>';
       P.concat([null]).forEach(function (p) { var v = sv.appendChild(document.createElementNS(ns, 'g')); ['fv-o3', 'fv-o2', 'fv-of', 'fv-on', 'fv-oh', 'fv-li'].forEach(function (c) { v.appendChild(document.createElementNS(ns, 'path')).setAttribute('class', c); }); if (p) v.addEventListener('click', function () { aller(p); }); var gl = Z === 1 ? ax.insertBefore(document.createElement('div'), sv) : null; if (gl) gl.className = 'fv-v'; O.push({ v: v, g: gl, t: { y: 0, v: 0 }, f: { y: 0, v: 0 }, w: { y: 0, v: 0 } }); });
     }
     var c = Math.min(16, (g - Math.min(Z ? 9 : 11, g * .3)) / 2);
@@ -126,7 +126,7 @@
     var t = o.t.y, f = o.f.y, w = o.w.y, h = Math.min(22, Math.max(8, o.h * 1.5), (f - t) / 2.5), d = '';
     if (w > 8) d = 'M-3 ' + f2(t) + 'C6 ' + f2(t + h * .3) + ' ' + f2(w - 12) + ' ' + f2(t + h * .26) + ' ' + f2(w - 5) + ' ' + f2(t + h * .52) + 'Q' + f2(w) + ' ' + f2(t + h * .7) + ' ' + f2(w) + ' ' + f2(t + h) + 'V' + f2(f - h) + 'Q' + f2(w) + ' ' + f2(f - h * .7) + ' ' + f2(w - 5) + ' ' + f2(f - h * .52) + 'C' + f2(w - 12) + ' ' + f2(f - h * .26) + ' 6 ' + f2(f - h * .3) + ' -3 ' + f2(f);
     if (Z && w > 8) {   /* un onglet de dossier, mince, aux deux bords penchés (17 h 52, « plus comme des onglets, avec bordure penchée ») ; 1 : verre, 2 : papier fin */
-      var a = t - 3, z = f + 3, p = Math.min(13, Math.max(6, o.h * .9)), L = Math.hypot(w, p), R = 6, ux = w / L * R, uy = p / L * R;
+      var a = t - 3, z = f + 3, p = Math.min(13, Math.max(6, o.h * .9)), L = Math.hypot(w, p), R = 7.5, ux = w / L * R, uy = p / L * R;
       var forme = function (a, z) { return 'M-3 ' + f2(a - 3 * p / w) + 'L' + f2(w - ux) + ' ' + f2(a + p - uy) + 'Q' + f2(w) + ' ' + f2(a + p) + ' ' + f2(w) + ' ' + f2(a + p + R) + 'V' + f2(z - p - R) + 'Q' + f2(w) + ' ' + f2(z - p) + ' ' + f2(w - ux) + ' ' + f2(z - p + uy) + 'L-3 ' + f2(z + 3 * p / w); }; d = forme(a, z);
       if (Z === 1) { o.g.style.clipPath = o.g.style.webkitClipPath = 'path("' + forme(a + 30, z + 30) + 'Z")'; }
     }
