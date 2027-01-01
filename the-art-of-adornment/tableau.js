@@ -71,6 +71,7 @@
     'float al=1.;if(uLib>0.){vec2 b=min(q,P-q)/uS;al=clamp(min(b.x,b.y)+.5,0.,1.);}o=vec4(c*al,al);}';
 
   /* la série (voyages.js) : un tableau est monté à la fois ; celui que l'on quitte s'efface sur le suivant */
+  var GR = H.classList.contains('gr');   /* le bas sur fond grège : l'entrée dans la peinture, les huit tableaux en vignettes dessous */
   var SERIE = V === '3' && EC === 8 && window.TB_SERIE || null;
   function choisis(t) {
     if (!t || !t.T) { PW = 3159; PH = 3671; D = 'cabinet/orfevre/'; return { T: window.CT_DATA.T, POSE: window.CT_DATA.POSE, LOIN: LOIN, CAL: CAL, ET: ETAPES, det: true, y0: 0, x0: 0, fs: FS }; }
@@ -99,7 +100,7 @@
       '<div class="tb-an" aria-hidden="true"><span></span></div>' +
       LI.map(function (t, i) { var x = tx(t), po = POSE[t[0]] || ['gm', .668, .5]; return '<div class="cb-fi tb-fi tb-' + po[0].charAt(0) + ' tb-' + po[0].charAt(1) + '" data-i="' + i + '"' + (defile ? '' : ' role="dialog" aria-label="' + esc(x[0]) + '"') + '><div class="cb-fe"></div>' + (defile ? '' : '<button type="button" class="cb-x" aria-label="' + esc(u.x) + '"></button>') +
         '<div class="cb-tx"><p class="cb-no">' + esc(u.n.replace('{i}', i + 1).replace('{n}', N)) + '</p><h3>' + (EC === 3 ? deux(x[0]).map(esc).join('<br>') : esc(x[0])) + '</h3><p class="cb-ac">' + esc(x[1]) + '</p><p class="cb-ex">' + esc(x[2]) + '</p>' + (defile ? '' : '<p class="cb-nv"><button type="button" class="cb-pr">' + esc(u.p) + '</button><button type="button" class="cb-su">' + esc(SERIE && i === N - 1 ? u.ts : u.s) + '</button></p>') + '</div></div>'; }).join('') +
-      '<button type="button" class="tb-pa">' + esc(defile ? u.z : u.x) + '</button>' + (SERIE ? '<div class="tb-sr" role="group" aria-label="' + esc(u.sr) + '">' + SERIE.map(function (t, i) { return '<button type="button"' + (i === no ? ' aria-current="true"' : '') + '>' + lieu(t.lieu[L]) + '</button>'; }).join('') + '<i class="tb-len" aria-hidden="true"></i></div>' : '') + '<p class="tb-cr">' + esc(u.c) + '</p></div>';
+      '<button type="button" class="tb-pa">' + esc(defile ? u.z : u.x) + '</button>' + (SERIE ? '<div class="tb-sr" role="group" aria-label="' + esc(u.sr) + '">' + SERIE.map(function (t, i) { return '<button type="button"' + (i === no ? ' aria-current="true"' : '') + '>' + (GR ? '<img class="tb-mi" loading="lazy" src="cabinet/vignettes/' + t.k + '.webp" alt="" width="180" height="180" decoding="async">' : '') + lieu(t.lieu[L]) + '</button>'; }).join('') + '<i class="tb-len" aria-hidden="true"></i></div>' : '') + '<p class="tb-cr">' + esc(u.c) + '</p></div>';
     var nv = v.parentElement.classList.contains('nv') ? v.parentElement : null; if (nv) nv.style.zIndex = '20';
     var pin = q1('.tb-pin', v), cv = q1('.tb-cv', v), fis = $('.tb-fi', v), an = q1('.tb-an', v);
     var g = cv.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false }); if (!g) return false;
@@ -139,7 +140,7 @@
     function titres() { if (lin) return; var c = plein(), x0 = c.x - W * c.s / 2, y0 = c.y - Hh * c.s / 2, m = Math.max(tel ? 22 : 24, (W - 1284 * unite) / 2) * c.s, l = W * c.s - 2 * m;
       /* le plan du titre est plus loin que le sujet : on compense pour qu'il tombe juste à l'écran au repos */
       var h = ecris('A', u.a, l, Math.min(l * .12, 310)); RA = [x0 + m, y0 + 22 * c.s, l, h];
-      var h2 = ecris('B', u.b, l, l * .07); RB = [x0 + m, y0 + Hh * c.s - h2 - (SERIE ? tel || W < 1001 ? 148 : 132 : tel ? 96 : 92) * c.s, l, h2]; }
+      var h2 = ecris('B', u.b, l, l * .07); RB = [x0 + m, y0 + Hh * c.s - h2 - (SERIE ? GR ? tel ? 166 : W < 1001 ? 196 : W < 1301 ? 212 : 206 : tel || W < 1001 ? 148 : 132 : tel ? 96 : 92) * c.s, l, h2]; }
 
     /* le bouton « Entrer dans le tableau », en cristal (voyage-verre.js) */
     var VR = EC === 8 && !lin && document.documentElement.classList.contains('ev-v') && window.TB_VERRE ? window.TB_VERRE(q1('.tb-en', v), cv) : null;
