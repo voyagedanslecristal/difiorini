@@ -41,8 +41,12 @@
     var z = parseFloat(te.style.zoom) || 1, pc = innerWidth > 760, b = t.querySelector('i'); if (!b) { b = el('i'); b.style.cssText = 'display:inline-block;width:0;height:0'; t.appendChild(b); }
     if (HT === 2 && pc) w = Math.min(w, innerWidth * .6 / z - parseFloat(c.paddingLeft));      // il s'arrête avant les deux boutons
     t.style.marginBottom = '0'; t.style.fontSize = '100px'; var k = g.offsetWidth; if (!k) return; var f = Math.min(w / k * 100, pc ? innerHeight * .24 : 1e3); t.style.fontSize = f.toFixed(1) + 'px';
-    t.style.marginBottom = -(t.offsetHeight - (b.offsetTop - t.offsetTop + (b.offsetParent === t ? t.offsetTop : 0)) + (HT === 1 ? (pc ? 17 : 7) / z : pc ? f * .22 : -3)).toFixed(1) + 'px';
+    var bas = b.getBoundingClientRect().bottom, r0 = t.getBoundingClientRect(), E = +(location.search.match(/[?&]sp=([\d.]+)/) || [])[1] || .22, ov = (pc ? f * E * z : -2);      // ov : de combien le pied des lettres descend dans le paysage
+    t.style.marginBottom = (-(r0.bottom - bas + ov) / z).toFixed(2) + 'px';
+    /* le pied des lettres se peint dans la scène elle-même, entre le ciel et les pièces du décor (frise/vitre.js) : rochers, feuillages et rideaux passent devant lui */
+    window.TAOA_FIL = { h: g.innerHTML, l: lang, x: r0.left, y: r0.top - (bas - ov), f: f * z, s: c.letterSpacing };
   }
+
   /* 21 décembre : quand la frise est posée sur une feuille de la une (parties.js), son cadre prend exactement la largeur de la feuille :
      les textes de gauche et de droite, la ligne du bas restent dans la feuille au lieu d'en dépasser. Et la feuille suivante,
      qui remonte sur le bas de celle-ci, ne recouvre plus la ligne du bas : la frise garde une marge sous elle */
@@ -154,7 +158,7 @@
         '.tf-sk{display:block;margin:10px var(--tfx,24px) 0 auto;background:none;border:0;border-bottom:1px solid currentColor;padding:6px 0 3px;font:500 10.5px/1 Outfit,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#26221E;cursor:pointer}.tf-sk:hover{color:#A12C1C}' +
         '@media (max-width:560px){.tf{margin-bottom:26px}}' +
         '.tf-te{position:relative;box-sizing:border-box;padding-top:26px;padding-bottom:22px}.tf-ti{position:relative;margin:0;font:400 58px/1.05 "Libre Caslon Display","EB Garamond","Noto Serif SC",serif;color:#26221E;letter-spacing:-.005em}.tf-ti em{font:italic 400 1.02em/1 "EB Garamond","Noto Serif SC",serif}.tf-st{margin:20px 0 0;font:italic 400 23px/1.3 "EB Garamond","Noto Serif SC",serif;color:#62584E}.tf-st:lang(zh){font-style:normal}' +
-        '.tf-te.ht1,.tf-te.ht2{padding-top:22px;padding-bottom:0;text-align:center}.tf-te.ht1 .tf-ti,.tf-te.ht2 .tf-ti{line-height:1;white-space:nowrap;letter-spacing:.01em}.tf-te.ht1 .tf-ti span,.tf-te.ht2 .tf-ti span{display:inline-block}.tf-te.ht2{text-align:left}.tf-te.ht2 .tf-ti{letter-spacing:-.005em}.tf-te.ht3{text-align:center;padding-top:30px}.tf-te.ht3 .tf-ti{font-size:38px;letter-spacing:.2em;text-indent:.2em;text-transform:uppercase}.tf-te.ht3 .tf-ti em{text-transform:none;letter-spacing:0;margin:0 .1em 0 -.1em}' +
+        '.tf-te.ht1,.tf-te.ht2{padding-top:22px;padding-bottom:0;text-align:center}.tf-te.ht1 .tf-ti,.tf-te.ht2 .tf-ti{line-height:1;white-space:nowrap;letter-spacing:.01em}.tf-te.ht1 .tf-ti span,.tf-te.ht2 .tf-ti span{display:inline-block}.tf-te.ht2{text-align:left;overflow:hidden}.tf-te.ht2 .tf-ti{letter-spacing:-.005em}.tf-te.ht3{text-align:center;padding-top:30px}.tf-te.ht3 .tf-ti{font-size:38px;letter-spacing:.2em;text-indent:.2em;text-transform:uppercase}.tf-te.ht3 .tf-ti em{text-transform:none;letter-spacing:0;margin:0 .1em 0 -.1em}' +
         '@media (max-width:759px){.tf-te.ht3.ht3 .tf-ti{font-size:24px}.tf-te{padding-top:8px;padding-bottom:16px}.tf-ti{font-size:40px;white-space:nowrap}.tf-st{font-size:19px;margin-top:12px}}' +
         /* le socle : la feuille de la rubrique suivante, qui monte sur la fin de chaque partie, se pose sous la ligne des boutons, au lieu de la couper */
         '.tf.tf-so{padding-bottom:72px}@media (max-width:760px){.tf.tf-so{padding-bottom:20px}}' +
