@@ -1,12 +1,12 @@
 /* La une à tour de rôle (22 décembre 2026) : cinq essais, cinq tableaux. Chaque tableau parle du sujet de son essai (une.js, champ e) ;
    quand le tableau change, le titre change avec lui. Le passage est celui de la une, jamais l'effet du menu
    (« je ne veux pas qu'on ait le même effet que quand on passe sur le menu »).
-   Styles : bande.css. Captures : ?hbi=0 à 4 tient un essai. La bande : la catégorie et le titre de chaque essai, sur une ligne (choisi le 23 décembre). */
+   Styles : bande.css. Captures : ?hbi=0 à 4 tient un essai. La bande : « Derniers articles » en marge, puis cinq colonnes égales, sur la grille du sommaire (choisi le 1er janvier 2027). */
 (function () {
   var host = document.getElementById('host'), root = document.documentElement;
   if (!host || !window.TAOA_UNE) return;
   root.classList.add('bd');
-  var bande = null, survol = false;
+  var bande = null, survol = false, INTITULE = { fr: 'Derniers articles', en: 'Latest articles', it: 'Ultimi articoli', zh: '最新文章' };
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; }
   function montrer(slug) {
     var hr = host.querySelector('.hr.hr-f'), l = hr && hr.querySelector('.hr-l'), tx = hr && hr.querySelector('.hr-t'), go = hr && hr.querySelector('.hr-go'); if (!l || !tx) return;
@@ -37,15 +37,10 @@
       a.addEventListener('mouseenter', va); a.addEventListener('focus', va);
     });
     l.addEventListener('mouseleave', function () { survol = false; }); l.addEventListener('focusout', function (e) { if (!l.contains(e.relatedTarget)) survol = false; });
-    montrer(TAOA_UNE.essai()); tenir();
+    /* l'intitulé, en marge de la grille (choisi le 1er janvier 2027) */
+    var lg = window.TAOA && TAOA.lang ? TAOA.lang() : 'fr', e = el('div', 'bd-in'); e.appendChild(el('span', '', INTITULE[lg] || INTITULE.fr)); l.insertBefore(e, l.firstChild);
+    montrer(TAOA_UNE.essai());
   }
-  /* les titres tiennent toujours sur une ligne, dans toutes les langues ; le corps se règle sur la place disponible */
-  function tenir() {
-    if (!bande) return; bande.style.setProperty('--bde', 1); if (innerWidth <= 1040) return; var t = 0, n = bande.children.length;
-    function large() { t = 0; [].forEach.call(bande.children, function (x) { t += x.offsetWidth; }); return bande.clientWidth - 18 * (n - 1) - t; }
-    for (var k = 1; large() < 0 && k > .6;) { k -= .02; bande.style.setProperty('--bde', k.toFixed(2)); }
-  }
-  addEventListener('resize', tenir); if (document.fonts && document.fonts.ready) document.fonts.ready.then(tenir);
   addEventListener('une-tableau', function (e) { montrer(e.detail.essai); });
   /* tant que la souris tient un titre, le tableau ne change pas */
   window.TAOA_UNE_TENUE = function () { return survol; };
