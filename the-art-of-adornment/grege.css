@@ -17,13 +17,13 @@ html.gr.gpl #host .pv-ct>.tf>:is(.gp-om,.gp-fe){display:none!important}
 /* la catégorie qui suit passe de même sur le grège */
 html.gr.gp #host .pv-ct>.pv-rs>.gp-fe{background:rgba(242,235,220,calc(.5 + .5*var(--gp-a,1)))!important}
 /* le Voyage, 1er janvier, 17 h 21, Laura-Rachel : « au lieu des encarts carrés tu mets un extrait. et entrer dans un tableau en haut à droite. Et voyage dans un tableau doit prendre tout l'espace ».
-   En haut, l'enseigne à gauche et l'entrée à droite ; le titre d'un bord à l'autre (tableau.js, titres) ; en bas, les lieux et leur année sur le grège, et sous chacun un large extrait de son tableau,
+   17 h 35, sur l'entrée en haut : « en bas était mieux » : l'enseigne à gauche et l'entrée à droite, sous le titre ; le titre d'un bord à l'autre (tableau.js, titres) ; en bas, les lieux et leur année sur le grège, et sous chacun un large extrait de son tableau,
    bord à bord. Le trait rouge glisse au-dessus du tableau où l'on est (lentille) */
-html.gr #host .vtb{--bt:46px;--bi:104px;--ml:74px;--mr:36px;--hb:56px;--yb:20px}
+html.gr #host .vtb{--bt:44px;--bi:92px;--ml:74px;--mr:36px;--hb:56px;--yb:14px}
 /* pas tout à fait opaque : sous un aplat plein, Chromium cesse de peindre la même hauteur en haut de la toile */
 html.gr.ev-v #host .vtb .ev-t{left:0;right:0;bottom:0;height:calc(var(--bt) + var(--bi));background:rgba(215,206,191,.995);-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:0;box-shadow:none}
 html.gr.ev-v #host .vtb .ev-t::after{content:none}
-html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-bas{left:var(--ml);right:var(--mr);top:var(--yb);bottom:auto;width:auto;height:var(--hb);transform:none;align-items:center;color:var(--iv);text-shadow:0 0 10px rgba(18,10,4,.75),0 0 3px rgba(18,10,4,.6),0 1px 2px rgba(18,10,4,.5)}
+html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-bas{left:var(--ml);right:var(--mr);top:auto;bottom:calc(var(--bt) + var(--bi) + var(--yb));width:auto;height:var(--hb);transform:none;align-items:center;color:var(--iv);text-shadow:0 0 10px rgba(18,10,4,.75),0 0 3px rgba(18,10,4,.6),0 1px 2px rgba(18,10,4,.5)}
 html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-e1{width:auto;min-width:0;font-size:11.5px}
 html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-en{margin-right:0}
 html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-sr{left:calc(var(--ml) - 38px);right:0;width:auto;margin:0;transform:none;bottom:0;height:calc(var(--bt) + var(--bi));display:grid;grid-template-columns:repeat(8,minmax(0,1fr));align-items:stretch;justify-content:stretch}
@@ -42,7 +42,7 @@ html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-len{top:0;height:2px;margin:0;bac
 }
 @media (min-width:761px) and (max-width:1000px){html.gr #host .vtb{--ml:32px;--mr:32px}html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-sr{left:0}}
 @media (max-width:760px){
-  html.gr #host .vtb{--bt:40px;--bi:84px;--ml:18px;--mr:18px;--hb:44px;--yb:14px}
+  html.gr #host .vtb{--bt:40px;--bi:84px;--ml:18px;--mr:18px;--hb:44px;--yb:10px}
   html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-e1{width:min-content;min-width:11.5em;font-size:10px}
   html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-sr{left:0;display:flex;gap:0;padding:0;-webkit-mask-image:none;mask-image:none}
   html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-sr button{flex:0 0 42vw;font-size:18px}html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-sr button:last-of-type{margin-right:0}
