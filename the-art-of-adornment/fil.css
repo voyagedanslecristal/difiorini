@@ -41,10 +41,13 @@ html.fv-vu .fv-n,html.fv-vu .fv-e.on{pointer-events:auto}
 .fv-g{position:absolute;left:0;top:var(--fv-h,48px);height:calc(100vh - var(--fv-h,48px));width:calc(var(--fv-n) + 21px);background:rgba(239,229,211,.84);-webkit-backdrop-filter:blur(16px) saturate(1.15);backdrop-filter:blur(16px) saturate(1.15);box-shadow:1px 0 0 rgba(60,48,34,.1)}
 
 /* ───── à l'essai, 1er janvier : « une alternative tout aussi élégante, avec des étiquettes comme d'un dossier ». Des onglets de papier, tenus au bord de la fenêtre ; ni bande, ni trait */
-html.fv-o .fv-g{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+html.fvo1 .fv-g{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+html.fvo2 .fv-g{width:calc(var(--fv-n) + 25px)}
 html.fv-o :is(.fv-l,.fv-r){display:none}
 .fv-t{position:absolute;left:0;top:0;width:60px;height:100%;overflow:visible;pointer-events:none}
 html.fv-vu .fv-t path{pointer-events:auto;cursor:pointer}
-.fv-of{fill:#EFE6D4;stroke:rgba(70,54,36,.34);stroke-width:.75;transition:fill .5s}
-.fv-t g:hover .fv-of{fill:#F5EEDF}
-.fv-t .on .fv-of{fill:#FCF9F0;stroke:rgba(70,54,36,.5)}
+.fv-of{fill:#F1E8D7;fill-opacity:.985;stroke:rgba(70,54,36,.42);stroke-width:.75;transition:fill .5s}
+html.fvo2 .fv-t>.fv-of{display:none}
+html.fvo2 .fv-of{fill:rgba(255,252,244,.34);stroke:rgba(70,54,36,.3)}
+html.fvo2 .fv-t g:hover .fv-of{fill:rgba(255,252,244,.7)}
+html.fvo2 .fv-t .on .fv-of{fill:#FDFAF2;stroke:rgba(70,54,36,.5)}
