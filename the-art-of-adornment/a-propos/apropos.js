@@ -68,12 +68,25 @@
   if (!TX[l]) { l = (navigator.language || 'en').slice(0, 2).toLowerCase(); if (!TX[l]) l = 'en'; }
   function grand(s, id, h) { var n = 0; return '<' + h + ' class="g" id="' + id + '" aria-label="' + s + '">' + Array.from(s.toLocaleUpperCase()).map(function (c) { return c === ' ' ? '<i class="sp"></i>' : '<i style="--i:' + (n++) + '">' + c + '</i>'; }).join('') + '</' + h + '>'; }
   function contact() { return CT[l].map(function (c) { return '<div><p class="et">' + c[0] + '</p><a class="m" href="mailto:' + c[1] + '@' + DOM + '">' + c[1] + '<wbr>@' + DOM + '</a><p>' + c[2] + '</p></div>'; }).join(''); }
+  /* Contact : l'œuvre à la place de l'intaille, ESSAIS ?ct=1 à 4 (janvier 2027) ; sans ?ct, l'intaille */
+  var ESS = PG && /[?&]ct=([1-4])/.exec(location.search), OV = [0, ['mains', 1500, 722], ['plume', 700, 1831], ['ecrit', 1300, 1778], ['oeil', 1000, 1370]];
+  var OC = ESS && {
+    fr: ['Harriet Hosmer, Les Mains jointes de Robert et Elizabeth Barrett Browning, bronze, 1853.', 'Broche en plume de paon, argent, or, diamants, rubis et émeraude, dernier quart du XIXe siècle.', 'Maître des demi-figures féminines, Marie-Madeleine écrivant une lettre, huile sur bois, XVIe siècle.', 'Médaillon à l’œil, aquarelle sur ivoire, or et pierres, sans doute Angleterre, vers 1840.'],
+    en: ['Harriet Hosmer, Clasped Hands of Robert and Elizabeth Barrett Browning, bronze, 1853.', 'Peacock feather brooch, silver, gold, diamonds, rubies and emerald, last quarter of the 19th century.', 'Master of the Female Half-Lengths, Mary Magdalen Writing a Letter, oil on wood, 16th century.', 'Lover’s Eye locket, watercolour on ivory, gold and stones, probably British, ca. 1840.'],
+    it: ['Harriet Hosmer, Le mani intrecciate di Robert ed Elizabeth Barrett Browning, bronzo, 1853.', 'Spilla a piuma di pavone, argento, oro, diamanti, rubini e smeraldo, ultimo quarto del XIX secolo.', 'Maestro delle mezze figure femminili, Maria Maddalena che scrive una lettera, olio su tavola, XVI secolo.', 'Medaglione con occhio, acquerello su avorio, oro e pietre, probabilmente Gran Bretagna, 1840 circa.'],
+    zh: ['哈丽雅特·霍斯默，《罗伯特与伊丽莎白·巴雷特·勃朗宁交握的手》，青铜，1853年。', '孔雀羽毛胸针，银、金、钻石、红宝石与祖母绿，19世纪最后二十五年。', '半身女像大师，《写信的抹大拉的马利亚》，木板油画，16世纪。', '“情人之眼”吊坠盒，象牙水彩、金与宝石，可能为英国，约1840年。']
+  }, OM = { fr: ' The Metropolitan Museum of Art, New York. Domaine public.', en: ' The Metropolitan Museum of Art, New York. Public domain.', it: ' The Metropolitan Museum of Art, New York. Pubblico dominio.', zh: '纽约大都会艺术博物馆藏。公有领域。' };
+  function oeuvre() {
+    if (!ESS) return '<img class="sc" src="../une/v-intaille.webp" width="571" height="790" alt="">';
+    var o = OV[ESS[1]], im = function (n) { return '<img src="c-' + n + '.webp" width="' + o[1] + '" height="' + o[2] + '" alt="">'; };
+    return '<div class="sc sc-' + o[0] + '">' + (o[0] === 'ecrit' ? '<span>' + im('ecrit') + '</span>' + im('ecrit-tete') : im(o[0])) + '</div>';
+  }
   function page() {
     var t = TX[l], u = t.ui, x = FX[l];
     H.lang = l === 'zh' ? 'zh-Hans' : l; document.title = (CPT ? VC[l][0] : u[PG ? 1 : 0]) + ' · The Art of Adornment';
     /* la barre : les deux pages, celle où l'on est à l'encre */
     document.querySelector('.b nav').innerHTML = '<a href="' + (PG || CPT ? '../a-propos/"' : '#a-propos" aria-current="page"') + '>' + u[0] + '</a><a href="' + (PG ? '#contact" aria-current="page"' : '../contact/"') + '>' + u[1] + '</a><a href="' + (CPT ? '#votre-compte" aria-current="page"' : '../votre-compte/"') + '>' + VC[l][0] + '</a>';
-    M.innerHTML = CPT ? offre() : PG ? '<section class="c">' + grand(u[1], 'contact', 'h1') + '<img class="sc" src="../une/v-intaille.webp" width="571" height="790" alt="">' +
+    M.innerHTML = CPT ? offre() : PG ? '<section class="c">' + grand(u[1], 'contact', 'h1') + oeuvre() +
       '<div class="cq">' + contact() + '</div></section>' :
       '<section class="p">' + grand(u[0], 'a-propos', 'h1') +
       '<figure><img src="../une/ap-portrait.webp" srcset="../une/ap-portrait-m.webp 900w, ../une/ap-portrait.webp 1500w" sizes="(max-width:760px) 92vw, 40vw" width="1500" height="1875" alt="' + x[5] + '"></figure>' +
@@ -81,7 +94,7 @@
       '<section class="s">' + t.suite.map(function (s) { return '<div><h3>' + s[0] + '</h3><div>' + s[1].map(function (p) { return '<p>' + p + '</p>'; }).join('') + '</div></div>'; }).join('') + '</section>';
     F.innerHTML = '<a class="wm" href="../" aria-label="The Art of Adornment">The Art <i>of</i> Adornment</a>' +
       '<p class="li"><a href="../">' + x[0] + '</a><a href="../lexique/#encyclopedie">' + x[1] + '</a><a href="../lexique/pierres/">' + x[2] + '</a><a href="' + (PG ? '../a-propos/' : '../contact/') + '">' + u[PG ? 0 : 1] + '</a></p>' +
-      '<div class="fc">' + (CPT ? '<p>' + VC[l][1] + '</p>' : PG ? '<p>' + x[3] + '</p>' : '') + '<p>' + x[4] + '</p><p>© The Art of Adornment' + VILLE[l] + '</p></div>';
+      '<div class="fc">' + (CPT ? '<p>' + VC[l][1] + '</p>' : PG ? '<p>' + (ESS ? OC[l][ESS[1] - 1] + OM[l] : x[3]) + '</p>' : '') + '<p>' + x[4] + '</p><p>© The Art of Adornment' + VILLE[l] + '</p></div>';
     document.querySelectorAll('.lg button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.l === l ? 'true' : 'false'); });
     ajuste();
   }
