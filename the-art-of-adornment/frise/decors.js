@@ -70,7 +70,7 @@
   var VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
   var FS = '#extension GL_OES_standard_derivatives : enable\nprecision highp float;' +
     'uniform vec2 uR;uniform vec4 uC;uniform float uZ,uT,uM,uD;uniform sampler2D uA,uB,uG;' +
-    'uniform vec4 uPA,uPB,uQA,uQB;uniform vec3 uCA,uCB,uHA,uHB,uSA,uSB,uNA,uNB;uniform vec3 uVA,uVB;uniform vec2 uE;uniform vec4 uF[4];float TE=0.,TA=0.,OM=0.,LA=0.,NF=1.;uniform sampler2D uTx;uniform vec4 uTr,uTc;uniform float uTg;' +
+    'uniform vec4 uPA,uPB,uQA,uQB;uniform vec3 uCA,uCB,uHA,uHB,uSA,uSB,uNA,uNB;uniform vec3 uVA,uVB;uniform vec2 uE;uniform vec4 uF[4];float TE=0.,TA=0.,OM=0.,LA=0.,NF=1.;uniform sampler2D uTx;uniform vec4 uTr,uTc;uniform float uTg;uniform vec4 uTs;' +
     'uniform vec4 uW[2],uX[2],uY[2],uI[4],uN[3],uJ[2],uK[2];uniform float uV;uniform sampler2D uP,uO;' +
     'uniform sampler2D uLA,uLB;uniform vec4 uOA,uOB;uniform vec2 uGA,uGB;' +          // le ciel peint de chaque époque : le tableau, sa place, sa présence et la brume à son pied
     /* le pied des pièces plantées, uF : centre, ligne du sol, demi-largeur (son signe dit le côté de l'écran), présence. TE : la terre s'affirme autour du pied, l'air de l'horizon ne le noie plus (TA : elle y couvre aussi le pied de la toile, derrière une pièce) ; OM : l'ombre couchée sur le sol. Une présence négative : le pied d'une toile, des tours par exemple */
@@ -154,6 +154,11 @@
     ' g=mix(gc,g,step(0.,dy));' +
     ' if(dy>0.)pieds(p+vec2((g.r-.5)*.09,(gr-.5)*.014)*uC.w);' +                           // le bord de l'ombre suit la matière du sol
     ' vec3 c=ab(p,g,gr);' +
+    /* le nom creusé dans le sol : la même perspective que lui ; on marche dessus. Le bord d'en haut est dans l'ombre, celui d'en bas prend la lumière */
+    ' if(uTs.x>0.&&dy>0.){float dp=1.05/s;vec2 q=vec2(w.x/uTs.w*.5+.5,(uTs.z-dp)/(uTs.z-uTs.y));if(q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.){' +
+    '  vec2 o=vec2(.0016,.03);float t=texture2D(uTx,q).a,h=texture2D(uTx,q-o).a,b=texture2D(uTx,q+o).a;' +
+    '  float cr=t*(.62+.16*(1.-h)+(gr-.5)*.12),lu=(1.-t)*texture2D(uTx,q-o*.8).a;' +
+    '  c=mix(c,c*vec3(.36,.30,.25),cr*uTs.x);c=mix(c,min(c*1.22+.05,vec3(1.)),lu*.75*uTs.x);}}' +
     ' if(dy>-4.){if(uW[0].z!=0.){vec3 k=eau(c,p,s,w,gc,gr,uW[0],uX[0],uY[0]);if(dy>0.)c=k;}if(uW[1].z!=0.){vec3 k=eau(c,p,s,w,gc,gr,uW[1],uX[1],uY[1]);if(dy>0.)c=k;}}' +
     ' c=mix(c,mix(uHA,uHB,uT)*1.02,uM*(1.-.55*smoothstep(0.,.9,dy/uC.w))*mix(1.,smoothstep(-.25,.6,p.y/uC.y),max(uGA.x*(1.-uT),uGB.x*uT)));' +               // le passage d'une époque à l'autre se fait dans la brume ; en haut, un ciel peint devient l'autre sans blanchir
     ' c*=1.+(texture2D(uG,gl_FragCoord.xy/(512.*uD)).g-.5)*.07;' +                          // le grain du papier, partout
@@ -197,7 +202,7 @@
     gl.useProgram(prg);
     var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
     var l = gl.getAttribLocation(prg, 'p'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
-    ['uR', 'uC', 'uZ', 'uT', 'uM', 'uD', 'uA', 'uB', 'uG', 'uPA', 'uPB', 'uQA', 'uQB', 'uCA', 'uCB', 'uHA', 'uHB', 'uSA', 'uSB', 'uNA', 'uNB', 'uVA', 'uVB', 'uE', 'uF[0]', 'uW[0]', 'uX[0]', 'uY[0]', 'uI[0]', 'uN[0]', 'uJ[0]', 'uK[0]', 'uV', 'uP', 'uO', 'uLA', 'uLB', 'uOA', 'uOB', 'uGA', 'uGB', 'uTx', 'uTr', 'uTc', 'uTg'].forEach(function (n) { U[n] = gl.getUniformLocation(prg, n); });
+    ['uR', 'uC', 'uZ', 'uT', 'uM', 'uD', 'uA', 'uB', 'uG', 'uPA', 'uPB', 'uQA', 'uQB', 'uCA', 'uCB', 'uHA', 'uHB', 'uSA', 'uSB', 'uNA', 'uNB', 'uVA', 'uVB', 'uE', 'uF[0]', 'uW[0]', 'uX[0]', 'uY[0]', 'uI[0]', 'uN[0]', 'uJ[0]', 'uK[0]', 'uV', 'uP', 'uO', 'uLA', 'uLB', 'uOA', 'uOB', 'uGA', 'uGB', 'uTx', 'uTr', 'uTc', 'uTg', 'uTs'].forEach(function (n) { U[n] = gl.getUniformLocation(prg, n); });
     TG = tex('d/lavis.webp?v=1', 1);
     cvs.addEventListener('webglcontextlost', function (e) { e.preventDefault(); glok = 0; });
     cvs.addEventListener('webglcontextrestored', function () { location.reload(); });
@@ -217,10 +222,12 @@
   /* window.ZNOM (ouverture.js) : cv, le nom dessiné à sa taille d'écran ; n, son numéro ; x, y, w, h en points ; c, sa couleur ; a, sa présence ; g, ce qui en reste derrière le paysage */
   var TN = null, TNn = -1;
   function nomDerriere(D) {
+    gl.uniform4f(U.uTs, 0, 1, 2, 1);
     var o = window.ZNOM; if (!o || !(o.a > 0)) { gl.uniform4f(U.uTc, 0, 0, 0, 0); gl.activeTexture(gl.TEXTURE7); gl.bindTexture(gl.TEXTURE_2D, TG); gl.uniform1i(U.uTx, 7); return; }
     gl.activeTexture(gl.TEXTURE7); if (!TN) TN = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, TN); gl.uniform1i(U.uTx, 7);
     if (TNn !== o.n) { TNn = o.n; gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, o.cv);
       [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(function (q) { gl.texParameteri(gl.TEXTURE_2D, q[0], q[1]); }); }
+    if (o.s) { gl.uniform4f(U.uTc, 0, 0, 0, 0); gl.uniform4f(U.uTs, o.a, o.s[0], o.s[1], o.s[2]); return; }
     gl.uniform4f(U.uTr, Math.round(o.x * D), Math.round(o.y * D), o.w * D, o.h * D); gl.uniform4f(U.uTc, o.c[0] / 255, o.c[1] / 255, o.c[2] / 255, o.a); gl.uniform1f(U.uTg, o.g);
   }
   function v3(u, c) { gl.uniform3f(u, c[0] / 255, c[1] / 255, c[2] / 255); }
@@ -285,7 +292,7 @@
     PORT = W < H * .82; var zq = z - Kk[Kk.length - 1].z; ARC = zq < 2.5 ? 1.5 : 1; OUV = zq < 2.5 ? sm2((zq + 1.7) / .9) * (1 - sm2((zq - .1) / 1)) : sm2((zq - 4.3) / 2.6);
     var z0 = i ? Kk[i].z : -1, z1 = Kk[i + 1] ? Kk[i + 1].z : z0 + 30, pa = cla((z - z0 + .6) / (z1 - z0)), A = fd(i), B = fd(i + 1);
     if (!gr && (EN || cielok(A) || T && cielok(B))) vit(z);  // l'eau, les nuages : le paysage se redessine même à l'arrêt
-    var key = [w, h, cm[0], cm[1], z.toFixed(4), i, T.toFixed(4), A.f && TX[A.f] ? TX[A.f]._ok : 0, B.f && TX[B.f] ? TX[B.f]._ok : 0, cielok(A), cielok(B), TG._ok, gr.toFixed(4), FN, window.ZNOM ? [ZNOM.n, ZNOM.y.toFixed(1), ZNOM.a.toFixed(3)] : 0].concat(FN ? Array.prototype.map.call(FP, function (v) { return v.toFixed(3); }) : []).join();
+    var key = [w, h, cm[0], cm[1], z.toFixed(4), i, T.toFixed(4), A.f && TX[A.f] ? TX[A.f]._ok : 0, B.f && TX[B.f] ? TX[B.f]._ok : 0, cielok(A), cielok(B), TG._ok, gr.toFixed(4), FN, window.ZNOM ? [ZNOM.n, ZNOM.y.toFixed(1), ZNOM.a.toFixed(3), ZNOM.s ? ZNOM.s[0].toFixed(3) : 0] : 0].concat(FN ? Array.prototype.map.call(FP, function (v) { return v.toFixed(3); }) : []).join();
     if (key === last && !dirty) return; last = key; dirty = 0;
     var nu = GL ? GL[11] > .5 : ((A.nuit ? 1 - T : 0) + (B.nuit ? T : 0)) * (1 - M) > .45; if (nu !== NUIT) { NUIT = nu; S.classList.toggle('znuit', nu); }
     var no = !!GL && GL[11] > .84; if (no !== NOIR) { NOIR = no; S.classList.toggle('znoir', no); }
