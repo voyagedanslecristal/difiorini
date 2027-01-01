@@ -21,15 +21,15 @@ html.fv-vu .fv-n,html.fv-vu .fv-e.on{pointer-events:auto}
 .fv-n span,.fv-e span{padding-left:5px;padding-right:5px}
 
 /* les rubriques, jamais pâles ; l'approche seule se resserre (--s) dans les fenêtres basses */
-.fv-a .fv-n{color:#5A4F42;--l:calc(.07em + .08em*var(--s,1));padding:0 4px!important;font:400 calc(clamp(11px,.8vw,12.5px)*var(--k,1))/1 'Libre Caslon Text','Noto Serif SC',serif;letter-spacing:var(--l);text-transform:uppercase;transition:color .5s}
+.fv-a .fv-n{color:#5A4F42;--l:calc(.07em + .08em*var(--s,1));padding:0 4px!important;font:400 calc(clamp(11.5px,.87vw,13.5px)*var(--k,1))/1 'Libre Caslon Text','Noto Serif SC',serif;letter-spacing:var(--l);text-transform:uppercase;transition:color .5s}
 .fv-a .fv-n:hover{color:#1F1B17}
 
 /* l'encart que l'on regarde, en italique après sa rubrique, s'il a la place (sinon .fv-se, plus bas) ; il paraît quand les noms se sont écartés, et s'en va avant qu'ils reviennent ; sa largeur est donnée : Safari la calcule mal pour un texte vertical */
-.fv-a .fv-e{box-sizing:border-box;width:calc(clamp(13.5px,.98vw,15px) + 8px);margin-left:-1px;padding:11px 4px 0!important;font:italic 400 calc(clamp(13.5px,.98vw,15px)*var(--k,1))/1 'EB Garamond','Noto Serif SC',serif;letter-spacing:.02em;color:#3A322A;opacity:0;transition:opacity .16s}
+.fv-a .fv-e{box-sizing:border-box;width:calc(clamp(14px,1.06vw,16px) + 8px);margin-left:-1px;padding:11px 4px 0!important;font:italic 400 calc(clamp(14px,1.06vw,16px)*var(--k,1))/1 'EB Garamond','Noto Serif SC',serif;letter-spacing:.02em;color:#3A322A;opacity:0;transition:opacity .16s}
 .fv-a .fv-e.on{opacity:1;transition:opacity .5s .32s}
 /* fenêtre basse : en seconde ligne, à côté du nom, et le fond s'élargit d'autant */
 .fv-se .fv-a .fv-e{padding-top:0!important;margin-left:18px}
-.fv-b.fv-se .fv-g{width:calc(var(--fv-n) + 33px)}
+.fv-b.fv-se .fv-g{width:calc(var(--fv-n) + 36px)}
 .fv-a .fv-e:lang(zh){font-size:calc(clamp(12.5px,.94vw,14.5px)*var(--k,1))}
 
 /* la partie ouverte : le rouge de la barre du haut, sur le nom seul : l'encart, plus petit, reste à l'encre, comme une sous-entrée */
@@ -38,4 +38,8 @@ html.fv-vu .fv-n,html.fv-vu .fv-e.on{pointer-events:auto}
 /* le fond de la ligne (29 décembre, « un très léger fond, comme un calque, semi transparent, derrière cette ligne de menu » ; choisi : « La matière de la barre ») :
    la barre du haut se prolonge à gauche, dans le même verre dépoli, du bord de la fenêtre jusqu'après les noms : le menu forme une équerre.
    Refusés : la bande de lin plus ou moins claire, le calque fondu, le calque sous la seule partie ouverte, la feuille posée avec son ombre. */
-.fv-g{position:absolute;left:0;top:var(--fv-h,48px);height:calc(100vh - var(--fv-h,48px));width:calc(var(--fv-n) + 21px);background:rgba(239,229,211,.84);-webkit-backdrop-filter:blur(16px) saturate(1.15);backdrop-filter:blur(16px) saturate(1.15);box-shadow:1px 0 0 rgba(60,48,34,.1)}
+.fv-g{position:absolute;left:0;top:var(--fv-h,48px);height:calc(100vh - var(--fv-h,48px));width:calc(var(--fv-n) + 27px);background:rgba(239,229,211,.84);-webkit-backdrop-filter:blur(16px) saturate(1.15);backdrop-filter:blur(16px) saturate(1.15);box-shadow:1px 0 0 rgba(60,48,34,.1)}
+/* les sections : 1 le trait s'interrompt entre elles, chacune a le sien (il suit son nom) ; 2 un filet les sépare */
+html.fvz1 .fv-l{display:none}
+html.fvz1 .fv-n::before{content:"";position:absolute;top:0;bottom:0;left:calc(var(--fv-x) - var(--fv-n) + 4px);width:1px;background:rgba(60,48,34,.5)}
+html.fvz2 .fv-n + .fv-e ~ .fv-n::before{content:"";position:absolute;top:calc(-1*var(--fv-g,16px));left:calc(var(--fv-x) - var(--fv-n) + 4px);width:39px;height:1px;background:rgba(60,48,34,.34)}
