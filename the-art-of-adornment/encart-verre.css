@@ -120,9 +120,3 @@ html.ev-b #host .pv-ct .vtb .tb-fi{--ink:#1A2B48;--dk:#24344F}
 /* au verre seul, les grands titres passent du sable à l'encre noire, pour se lire dans la vitre */
 html.ev-v:not(.ev-b) #host .pv-ct :is(.iv,.nv.bz-nv){--mo:#26221E}
 html.ev-v:not(.ev-b) #host#host :is(.tg-at .at-lt,.tg-at .at-lt em,.bz-lu:not(.bz-lf) .bz-g){color:#26221E!important}
-
-/* Le Fil des âges, 1er janvier 2027 : « pas dans l'image, dans le même style que pour les autres ». Titre, ligne et cristal de l'Atlas ; la vitre descend jusqu'au paysage, elle n'a donc ni tranche ni ombre en bas */
-html.ev-v #host .tf-te .tf-ti{z-index:-2}html.ev-v #host .tf-te .tf-st{position:relative}
-html.ev-v #host .tf-te .ev-s{position:absolute;z-index:-1;pointer-events:none;border-radius:0;background:linear-gradient(180deg,rgba(249,251,248,.3),rgba(249,251,248,.13) 90px);box-shadow:0 0 24px -3px rgba(44,46,36,.14),inset 0 18px 54px -18px rgba(152,178,164,.15),inset 0 10px 10px -10px rgba(255,255,255,.4);clip-path:inset(-40px -40px 0 -40px)}
-html.ev-v #host .tf-te .ev-s::after{content:"";position:absolute;inset:0;padding:1.1px 1.1px 0;background:radial-gradient(44% 150px at 0 0,#fff 0,rgba(255,255,255,.9) 30%,rgba(255,255,255,0) 100%),linear-gradient(180deg,rgba(255,255,255,.62) 0,rgba(118,142,127,.34) 34px,rgba(108,132,117,.42) 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-html.ev-b #host#host .tf-te :is(.tf-ti,.tf-ti em){color:var(--ev-e)}html.ev-b #host#host .tf-te .tf-st{color:var(--ev-e2)}
