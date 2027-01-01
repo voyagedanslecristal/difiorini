@@ -13,8 +13,8 @@
   var V = window.TAOA_EV || '0', B = window.TAOA; if (V === '0' || !B || !B.host || !window.MutationObserver) return;
   var host = B.host, H = document.documentElement, calme = matchMedia('(prefers-reduced-motion:reduce)'), petit = matchMedia('(max-width:760px)'), verre = V !== '2', bleu = V !== '3';
   H.classList.add('ev'); H.classList.toggle('ev-v', verre); H.classList.toggle('ev-b', bleu); if (bleu) window.TAOA_ENCRE = '35,56,92';
-  /* 31 décembre, 10 h 19 : « la partie en verre est étrangement centrée. Propose une alternative où c'est du verre, mais où ça recouvre de gauche à droite comme les calques. L'élément qui distingue serait alors le fait que c'est du verre. »  Choisi à 10 h 27 : la lame va d'un bord à l'autre ; le bandeau du Voyage garde sa marge (?pl=0 : l'ancienne lame centrée) */
-  var PLEIN = (location.search.match(/[?&]pl=([01])/) || [])[1] !== '0' && verre; H.classList.toggle('ev-pl', PLEIN);
+  /* 31 décembre : « la partie en verre est étrangement centrée » ; la lame est allée un jour d'un bord à l'autre. 1er janvier 2027, Laura-Rachel : « c'était mieux avant, quand la vitre était séparée, mais améliore la. Peut-être sans coins arrondis ».
+     La vitre est de nouveau détachée, à angles droits, avec le même écart des deux côtés de ce qu'on voit : à gauche depuis la bande des rubriques, à droite depuis le bord de la fenêtre. */
   if (!verre) return;   /* à l'encre bleue seule, tout est dans la feuille de style */
   /* b : le bloc ; t : le mot dont le pied passe derrière le verre ; m : ce qui monte avec le verre ; f : la force du flou, au téléphone et à l'ordinateur ;
      k : de combien la lame dépasse le bas du bloc, au téléphone et à l'ordinateur (14 et 20 px sinon). Le Fil des âges et le Voyage ont leur lame au pied de l'image (frise/vitre.js, .ev-t) */
@@ -38,18 +38,19 @@
   function px(e, k, v) { v = v.toFixed(1) + 'px'; if (e.style.getPropertyValue(k) !== v) e.style.setProperty(k, v); }
   /* la marge de chaque côté des lames : au grand écran, elles passent à côté du trait et des noms de gauche (fil.js), et gardent la même marge à droite */
   function marge(tel) { if (tel) return 10; if (innerWidth < 1100 || !H.classList.contains('fv')) return 18; return (parseFloat(getComputedStyle(H).getPropertyValue('--fv-n')) || 23) + 27 + 12; }
+  function ecart(tel) { var g = tel ? 10 : 20; return [!tel && innerWidth >= 1100 && H.classList.contains('fv') ? (parseFloat(getComputedStyle(H).getPropertyValue('--fv-n')) || 23) + (document.querySelector('.fv-b.fv-se') ? 44 : 27) + g : g, g]; }   /* la bande s'élargit quand l'encart s'écrit en seconde ligne (fil.css) */
   /* la place de chaque lame ; un encart déjà placé et loin de l'écran n'est pas mesuré de nouveau avant qu'on s'en approche */
   function loin(r) { return r.bottom < -innerHeight || r.top > 2 * innerHeight; }
   function pose() {
-    var l = B.lang ? B.lang() : 'en', tel = petit.matches, W = H.clientWidth, M = marge(tel), cle = l + W + '|' + M; px(H, '--ev-m', M); if (PLEIN) M = -20;   /* un peu au-delà de l’écran : l’ombre ne s’amincit pas aux deux bouts */
+    var l = B.lang ? B.lang() : 'en', tel = petit.matches, W = H.clientWidth, M = marge(tel), G = ecart(tel), cle = l + W + '|' + G; px(H, '--ev-m', M);
     E.forEach(function (o) {
       var e = q(o.b); if (!e || !e.offsetWidth) { o.e = null; return; } if (o.e !== e) { o.e = e; o.d = 0; o.cle = 0; if (getComputedStyle(e).position === 'static') e.style.position = 'relative'; }
       var r = e.getBoundingClientRect(); if ((o.pr = !loin(r)) === false && o.cle === cle) return; var z = r.width / e.offsetWidth || 1;
       var t = q(o.t, e); if (!t) return; e.classList.add('ev-m'); var c = mot(t); e.classList.remove('ev-m'); if (!c) return;
-      var y = c.pied - c.h * .36 - r.top; e._ev = y; e._em = M; if (o.k) e._evb = o.k[tel ? 0 : 1]; var s = o.s ? q(':scope>.ev-s', e) : q(':scope>.gp-fe', e); if (o.s && !s) { s = document.createElement('div'); s.className = 'ev-s'; s.setAttribute('aria-hidden', 'true'); e.insertBefore(s, e.firstChild); }
-      if (!s) return; o.v = s; o.y = y; px(s, '--ev-h', (c.h * .36 + (tel ? 12 : 26)) / z); px(s, '--ev-f', o.f[tel ? 0 : 1] * (PLEIN ? .5 : 1) / z); if (PLEIN) reflet(s, o);
-      if (o.s) { px(s, 'left', (M - r.left) / z); px(s, 'width', (W - 2 * M) / z); px(s, 'top', y / z); px(s, 'bottom', -(tel ? 15 : 12) / z); }
-      if (o.a) { var u = q('.bz-lum', e), ur = u && u.getBoundingClientRect(); if (u) { px(u, '--ev-d', (r.top + y - ur.top + (GL && GL.ok ? GL.tr(u) : o.d || 0) * z) / z); px(u, '--ev-g', Math.max(0, M - ur.left) / z); px(u, '--ev-r', Math.max(0, ur.right - W + M) / z); } }
+      var y = c.pied - c.h * .36 - r.top; e._ev = y; e._em = G[0]; e._emr = G[1]; if (o.k) e._evb = o.k[tel ? 0 : 1]; var s = o.s ? q(':scope>.ev-s', e) : q(':scope>.gp-fe', e); if (o.s && !s) { s = document.createElement('div'); s.className = 'ev-s'; s.setAttribute('aria-hidden', 'true'); e.insertBefore(s, e.firstChild); }
+      if (!s) return; o.v = s; o.y = y; px(s, '--ev-h', (c.h * .36 + (tel ? 12 : 26)) / z); px(s, '--ev-f', o.f[tel ? 0 : 1] * .5 / z); reflet(s, o);
+      if (o.s) { px(s, 'left', (G[0] - r.left) / z); px(s, 'width', (W - G[0] - G[1]) / z); px(s, 'top', y / z); px(s, 'bottom', -(tel ? 15 : 12) / z); }
+      if (o.a) { var u = q('.bz-lum', e), ur = u && u.getBoundingClientRect(); if (u) { px(u, '--ev-d', (r.top + y - ur.top + (GL && GL.ok ? GL.tr(u) : o.d || 0) * z) / z); px(u, '--ev-g', Math.max(0, G[0] - ur.left) / z); px(u, '--ev-r', Math.max(0, ur.right - W + G[1]) / z); } }
       o.m2 = [s].concat([].slice.call(e.querySelectorAll(o.m))); o.cle = cle;
     });
     var pin = q('.vtb .tb-pin'); if (pin && !q('.ev-t', pin)) { var v = document.createElement('div'); v.className = 'ev-t'; v.setAttribute('aria-hidden', 'true'); pin.appendChild(v); }
@@ -59,10 +60,11 @@
   var sx = null;
   function reflet(s, o) { if (o.r && o.r.parentNode === s) return; o.rx = null; o.r = document.createElement('i'); o.r.className = 'ev-r'; o.r.setAttribute('aria-hidden', 'true'); s.appendChild(o.r); }
   function luire() {
-    if (!PLEIN) return; var h = innerHeight, W = H.clientWidth, w = [];
+    var h = innerHeight, W = H.clientWidth, w = [];
     E.forEach(function (o) {   /* on mesure tout, puis on écrit tout */
       if (!o.e || !o.r || !o.v) return; var r = o.v.getBoundingClientRect(); if (r.top < -40 || r.top > h + 40) return;
-      var x = calme.matches ? W * .3 : sx != null ? sx : W * (.12 + .76 * (1 - cl(r.top / h))); if (o.rx != null && Math.abs(o.rx - x) < .5) return; w.push([o, x, (x - r.left) / (r.width / o.v.offsetWidth || 1)]);
+      var z = r.width / o.v.offsetWidth || 1, d = o.r.offsetWidth * z / 2, x = calme.matches ? W * .3 : sx != null ? sx : W * (.12 + .76 * (1 - cl(r.top / h))); x = Math.max(r.left + d, Math.min(r.right - d, x));   /* le reflet reste sur la vitre */
+      if (o.rx != null && Math.abs(o.rx - x) < .5) return; w.push([o, x, (x - r.left) / z]);
     });
     w.forEach(function (k) { k[0].rx = k[1]; k[0].r.style.transform = 'translate3d(' + k[2].toFixed(1) + 'px,0,0)'; });
   }
@@ -88,11 +90,11 @@
       o.m2.forEach(function (x) { GL.va(x, 'lame', 'translate', Math.min(132, h * .17) / z, 0, s0, s1, function (k) { return 1 - Math.pow(1 - k, 3); }); }); o.gl = o.m2;
     });
   }
-  var a = 0, n = 0;
+  var a = 0, n = 0, tb = 0;
   function bientot() { if (!n) n = requestAnimationFrame(function () { n = 0; pose(); }); }
   addEventListener('scroll', function () { if (!a) a = requestAnimationFrame(function () { a = 0; monte(); luire(); }); }, { passive: true });
-  var ms = 0; if (PLEIN && matchMedia('(hover:hover) and (pointer:fine)').matches) addEventListener('mousemove', function (e) { sx = e.clientX; if (!ms) ms = requestAnimationFrame(function () { ms = 0; luire(); }); }, { passive: true });
-  addEventListener('resize', bientot); addEventListener('load', bientot);
+  var ms = 0; if (matchMedia('(hover:hover) and (pointer:fine)').matches) addEventListener('mousemove', function (e) { sx = e.clientX; if (!ms) ms = requestAnimationFrame(function () { ms = 0; luire(); }); }, { passive: true });
+  addEventListener('resize', function () { bientot(); clearTimeout(tb); tb = setTimeout(bientot, 400); }); addEventListener('load', bientot);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { FM = {}; E.forEach(function (o) { o.cle = 0; }); bientot(); });
   new MutationObserver(bientot).observe(host, { childList: true, subtree: true });
   setInterval(pose, 1500); pose();
