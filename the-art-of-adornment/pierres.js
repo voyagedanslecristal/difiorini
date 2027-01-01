@@ -67,7 +67,13 @@
     C.forEach(function (c) { c.width = c.height = Math.min(820, Math.round((innerWidth < 761 ? Math.min(280, +c.dataset.px) : +c.dataset.px) * dpr)); });
     var horloge = function () { return window.LP_CLOCK != null ? window.LP_CLOCK : performance.now() / 1000; };
     var gn = pi.querySelector('.lp-gn'), et = pi.querySelector('.lp-et'), sn = pi.querySelector('.lp-sn');
-    function teinte(n) { var c = MOTEUR.couleur(n); pi.style.setProperty('--lp-c', rgb(c, 1.1)); }
+    /* le nom géant garde la teinte de sa pierre, mais toujours à la même profondeur : 4 pour 1 environ sur le grège, du diamant à la perle (1er janvier) */
+    function encre(c) {
+      var Y = .12, y = .2126 * c[0] + .7152 * c[1] + .0722 * c[2], gris = [1.14, .98, .78].map(function (v) { return v * Y; }), k = .6, t = c.map(function (v) { return v * Y / y; }), m = Math.max.apply(0, t);
+      if (m > .4) k = Math.min(k, (.4 - Y) / (m - Y));
+      return t.map(function (v, i) { return v * k + gris[i] * (1 - k); });
+    }
+    function teinte(n) { var c = MOTEUR.couleur(n); pi.style.setProperty('--lp-c', rgb(c, 1.1)); pi.style.setProperty('--lp-n', rgb(encre(c))); }
     function sel(i, t) {
       if (i !== S.cur) { S.inc = .72; S.va = .5; S.vi = 0; S.main = false; }
       S.cur = i; S.dep = t; [].forEach.call(pi.querySelectorAll('[data-i]'), function (e) { e.classList.toggle('on', +e.dataset.i === i); });
