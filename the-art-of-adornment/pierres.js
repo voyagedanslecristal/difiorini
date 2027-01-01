@@ -67,7 +67,13 @@
     C.forEach(function (c) { c.width = c.height = Math.min(820, Math.round((innerWidth < 761 ? Math.min(280, +c.dataset.px) : +c.dataset.px) * dpr)); });
     var horloge = function () { return window.LP_CLOCK != null ? window.LP_CLOCK : performance.now() / 1000; };
     var gn = pi.querySelector('.lp-gn'), et = pi.querySelector('.lp-et'), sn = pi.querySelector('.lp-sn');
-    function teinte(n) { var c = MOTEUR.couleur(n); pi.style.setProperty('--lp-c', rgb(c, 1.1)); }
+    /* la couleur du nom géant : celle d'origine (la pierre fondue dans le crème), plus soutenue, à la même force pour les treize,
+       pour qu'elle se voie sur le grège (1er janvier, Laura-Rachel : « les couleurs étaient super, il fallait juste qu'elles soient plus visibles ») */
+    function nom(c) {
+      var v = c.map(function (x, i) { var s = Math.pow(Math.min(1, x * 1.1), 1 / 2.2), m = s * .24 + [.878, .835, .753][i] * .76; return Math.pow(m, 2.2); }), y = .2126 * v[0] + .7152 * v[1] + .0722 * v[2];
+      return rgb(v, .48 / y);
+    }
+    function teinte(n) { var c = MOTEUR.couleur(n); pi.style.setProperty('--lp-c', rgb(c, 1.1)); pi.style.setProperty('--lp-n', nom(c)); }
     function sel(i, t) {
       if (i !== S.cur) { S.inc = .72; S.va = .5; S.vi = 0; S.main = false; }
       S.cur = i; S.dep = t; [].forEach.call(pi.querySelectorAll('[data-i]'), function (e) { e.classList.toggle('on', +e.dataset.i === i); });
