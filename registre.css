@@ -760,111 +760,56 @@ html:lang(zh) .mw-e span,html:lang(zh) .mw-o span{letter-spacing:.1em;font-size:
 @media (prefers-reduced-motion:reduce){.mw,.mw *{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}}
 /* ===== fin des essais de la fenêtre ===== */
 /* ===== essais du 31 décembre : compositions de la page d'accueil, à l'adresse privée /?propositions (l'adresse normale ne change pas) =====
-   Quatrième série : « Il faut proposer quelque chose de mille fois mieux, là c'est ennuyeux encore, et pas tout à fait convaincant »
-   Ce qui rendait les notices ennuyeuses : un grand rectangle presque opaque cachait la chapelle, tout était écrit petit, rien ne vivait.
-   Cinquième série (1er janvier), sur la première de la quatrième, « La fresque à travers le verre » : « A très bien, mais propose mieux ! »
-   La chapelle reprend sa place, sur la mesure large acquise (html.ag-lg, dès 1180 px de fenêtre : tous les encarts sur la même largeur, réglés sur quatre colonnes, --agq) :
-   trois verres, où la fresque paraît plus claire à travers la vitre qu'autour et où son or gagne le titre : 1 le verre clair, toute la chapelle se voit au travers ; 2 le verre dépoli, qui s'ouvre sur la coupole ; 3 le même, au bord biseauté comme une glace ; 4 celle d'hier.
-   Dans chacun : le titre, la phrase d'entrée, le paragraphe, puis la liste. La photo ne bouge pas ; aucune lumière ne suit la souris. */
-/* le verre de nuit des calques du site */
-.ag-gl{box-sizing:border-box;background:rgba(7,12,26,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-/* longueur du titre en cadratins (mesurée) : la plus longue de ses deux lignes (--agtl), le titre sur une seule ligne (--agt1) */
-html.ag-ax{--agvh:100vh;--agtl:8.15;--agt1:15.55}
-html.ag-ax:lang(fr){--agtl:7.4;--agt1:14.55}
-html.ag-ax:lang(it){--agt1:15.7}
-html.ag-ax:lang(zh){--agtl:5.2;--agt1:9.7}
+   Sixième série (1er janvier, 13 h 18) : « pas de fioriture, je veux que ce soit pro, et que tu améliores les contenus ».
+   Plus de biseau, plus d'or dans les lettres, plus de fil doré, plus d'arrivée en scène : une seule encre ivoire, des filets fins et droits, le titre en romain, la chapelle à travers un verre de nuit qui s'éclaircit devant la fresque.
+   Contenus réécrits et plus précis. Cinq mises en page du même texte : 1 la notice ; 2 deux colonnes ; 3 le tableau ; 4 le titre sans fond, posé sur la photo ; 5 deux planches, la présentation puis la notice.
+   Mesure large acquise (html.ag-lg, dès 1180 px de fenêtre : tous les encarts sur la même largeur, réglés sur quatre colonnes, --agq). La photo ne bouge pas ; aucune lumière ne suit la souris. */
+html.ag-ax{--agvh:100vh;--dni:#f7f1e5;--dn2:#dcd5c7;--dn3:#b8b1a3;--dnl:rgba(236,231,221,.22);--dnf:rgba(236,231,221,.62)}
 @supports (height:100svh){html.ag-ax{--agvh:100svh}}
 /* le bloc du haut ne s'efface plus lui-même en descendant : le calque le fait, sans quoi son verre dépoli ne verrait pas la photo */
 html.ag-ax .ag-dev{padding:0;text-shadow:none;margin-bottom:14px;animation:none}
 html.ag-ax .ag-dev>div{opacity:1!important;transform:none!important;transition:none!important}
-@supports (animation-timeline:scroll()){html.ag-ax .ag-ac{animation:night-fade linear both;animation-timeline:scroll(root);animation-range:150px 1100px}}
-.ag-ac{position:relative;box-sizing:border-box;text-align:left;padding:44px 56px 30px;box-shadow:0 24px 80px rgba(0,0,0,.35),inset 0 0 0 1px rgba(236,231,221,.11)}
-.ag-ac h1{margin:0;font-weight:400}
-.ag-ac em{font-style:italic}
-/* le titre : les deux métiers en italique, puis pour qui */
-.ag-t{font:400 22px/1.42 'EB Garamond',serif;letter-spacing:0;color:#e2d9c6}
-.ag-t .ag-ta{display:block;font-size:50px;line-height:1.08;letter-spacing:-.004em;color:#f6efe0;margin:0 0 18px}
-.ag-t .ag-tb{display:block;text-wrap:balance}
-html:lang(zh) .ag-ac em,html:lang(zh) .ag-nt dt,html:lang(zh) .ag-nl{font-style:normal}
-html:lang(zh) .ag-t .ag-ta{letter-spacing:.05em;line-height:1.2}
-html:lang(zh) .ag-t{letter-spacing:.04em;line-height:1.6}
-/* la phrase d'entrée : ce qui distingue l'agence, dans la voix du titre ; le mot qui porte, en italique doré */
-.ag-pe{margin:28px 0 0;font:400 22px/1.42 'EB Garamond',serif;letter-spacing:0;color:#f3ecdc;text-wrap:pretty}
-.ag-pe em{color:#f0dcae}
-html:lang(zh) .ag-pe{letter-spacing:.05em;line-height:1.65}
-/* le paragraphe : la même voix, plus bas (tout le calque est composé en Garamond, comme une page de livre) */
-.ag-pr{margin:14px 0 0;font:400 18.5px/1.5 'EB Garamond',serif;letter-spacing:.003em;color:#ded6c4;text-wrap:pretty}
-html:lang(zh) .ag-pr{font-size:16px;letter-spacing:.06em;line-height:1.9}
-/* la liste : le mot en italique, en face ce qu'il recouvre ; le fil d'or en tête */
-.ag-nt{position:relative;margin:34px 0 0;display:flex;flex-direction:column;--agl:206px;--agc:28px}
-.ag-nt::before{content:"";position:absolute;left:0;right:0;top:0;height:1.5px;background:linear-gradient(90deg,#7d6234,#f6ead0);transform-origin:0 50%}
-.ag-nt>div{flex:1 1 auto;display:grid;grid-template-columns:var(--agl) minmax(0,1fr);column-gap:var(--agc);align-items:baseline;align-content:center;padding:13px 0 14px;background:linear-gradient(rgba(236,231,221,.2),rgba(236,231,221,.2)) left bottom/100% 1px no-repeat}
-.ag-nt dt{font:italic 400 19.5px/1.35 'EB Garamond',serif;letter-spacing:.005em;color:#d9c79b}
-.ag-nt dd{margin:0;font:400 18.5px/1.42 'EB Garamond',serif;letter-spacing:.003em;color:#e8e0cd;text-wrap:pretty}
-html:lang(zh) .ag-nt dd{font-size:16px;letter-spacing:.06em;line-height:1.7}
-/* le contact, dernière ligne de la liste : un lien */
-.ag-nl{-webkit-appearance:none;appearance:none;display:inline-flex;align-items:center;gap:14px;background:none;border:0;border-radius:0;margin:0;padding:0;cursor:pointer;font:italic 400 19.5px/1.35 'EB Garamond',serif;letter-spacing:.005em;color:#f0dcae!important;text-align:left}
-.ag-nl span{color:inherit!important}
-.ag-nl .et-f{width:34px;color:#cbb077}
-.ag-nl:hover .et-f{transform:translateX(6px)}
-.ag-nl:focus-visible{outline:1.5px solid #cbb077;outline-offset:4px}
-.ag-nt>div:last-child{background:none}
-/* le sommaire part du même bord que les autres encarts */
-html.ag-ax #night-panel .ag-som button{padding-left:0;padding-right:0}
-/* ── les verres ── */
-/* celui d'hier, base de tous : le verre s'éclaircit devant la fresque éclairée : on la voit à travers (--gx, --gy : sa place par rapport au calque, page en haut ; --gr : le rayon de l'éclaircie, que la page règle pour qu'aucune ligne de texte ne s'y trouve) */
-.ag-v1.ag-gl{background:radial-gradient(circle var(--gr,560px) at var(--gx,92%) var(--gy,3%),rgba(7,12,26,.04) 0,rgba(7,12,26,.1) 30%,rgba(7,12,26,.5) 53%,rgba(7,12,26,.84) 75%,rgba(7,12,26,.88) 100%);-webkit-backdrop-filter:none;backdrop-filter:none}
-.ag-v1 .ag-t{text-shadow:0 0 26px rgba(5,9,21,.6)}
-/* les bords du verre prennent la lumière du côté de la fresque */
-.ag-v1::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(270deg,rgba(255,236,196,.46),rgba(255,236,196,0) 48%) right top/100% 1px no-repeat,linear-gradient(180deg,rgba(255,236,196,.46),rgba(255,236,196,0) 54%) right top/1px 100% no-repeat}
-/* ── cinquième série ── la vitre est faite de couches sœurs (.ag-vw) : le dépoli (.ag-vf), la lumière (.ag-vl), le biseau (.ag-vb), puis le calque teinté qui porte le texte (.ag-ac).
-   Chaque couche porte elle-même son fondu : posé sur un parent, il empêcherait leur verre de voir la photo.
-   L'ouverture a la forme de la coupole : une ellipse, une fois et demie plus haute que large (--gr : son demi-axe, réglé par la page pour qu'aucune ligne de texte ne s'y trouve) */
-.ag-vw{position:relative}
-.ag-vw>i{position:absolute;inset:0;pointer-events:none}
-@supports (animation-timeline:scroll()){html.ag-ax .ag-vw>i{animation:night-fade linear both;animation-timeline:scroll(root);animation-range:150px 1100px}}
-/* en colonne et au téléphone, la notice est plus haute que la fenêtre : elle reste pleine tant qu'on la lit et ne s'efface qu'au moment où son pied quitte l'écran ; le sommaire fait de même après elle */
-@supports (animation-timeline:view()){@media (max-width:1179px){html.ag-ax .ag-vw{view-timeline:--agv block}
-html.ag-ax .ag-ac,html.ag-ax .ag-vw>i{animation-timeline:--agv;animation-range:exit 45% exit 92%}
-html.ag-ax #night-panel{animation-timeline:view();animation-range:exit 10% exit 92%}}}
+/* le calque : un verre de nuit, légèrement dépoli (i.dn-f, couche sœur : un parent animé l'aveuglerait), clair devant la fresque éclairée.
+   --gx, --gy : sa place par rapport au calque, page en haut ; --gr, --ox, --oy : le rayon de l'éclaircie et ses proportions, que la page règle pour qu'aucune ligne de texte ne s'y trouve */
+.dn-w{position:relative}
+.dn-w+.dn-w,.dn-h+.dn-w{margin-top:14px}
+.dn-f{position:absolute;inset:0;pointer-events:none;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+.dn-w.o .dn-f{-webkit-mask-image:radial-gradient(ellipse calc(var(--gr,560px)*var(--ox,.98)) calc(var(--gr,560px)*var(--oy,1.5)) at var(--gx,92%) var(--gy,3%),transparent 0,transparent 40%,#000 66%);mask-image:radial-gradient(ellipse calc(var(--gr,560px)*var(--ox,.98)) calc(var(--gr,560px)*var(--oy,1.5)) at var(--gx,92%) var(--gy,3%),transparent 0,transparent 40%,#000 66%)}
+.dn-k{position:relative;box-sizing:border-box;text-align:left;padding:44px 56px 34px;background:rgba(7,12,26,.8);box-shadow:0 24px 80px rgba(0,0,0,.32),inset 0 0 0 1px rgba(236,231,221,.14)}
+.dn-w.o .dn-k{background:radial-gradient(ellipse calc(var(--gr,560px)*var(--ox,.98)) calc(var(--gr,560px)*var(--oy,1.5)) at var(--gx,92%) var(--gy,3%),rgba(7,12,26,.02) 0,rgba(7,12,26,.08) 32%,rgba(7,12,26,.5) 56%,rgba(7,12,26,.76) 78%,rgba(7,12,26,.8) 100%)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.dn-w:not(.o) .dn-k{background:rgba(7,12,26,.88)}}
+/* chaque calque reste plein tant qu'on le lit et ne s'efface qu'au moment où son pied quitte l'écran ; le sommaire fait de même après lui */
+@supports (animation-timeline:view()){html.ag-ax .dn-w,html.ag-ax .dn-h{view-timeline:--agv block}
+html.ag-ax .dn-k,html.ag-ax .dn-f,html.ag-ax .dn-h{animation:night-fade linear both;animation-timeline:--agv;animation-range:exit 45% exit 92%}
+html.ag-ax #night-panel{animation-timeline:view();animation-range:exit 10% exit 92%}}
 /* un navigateur qui ne connaît pas les animations liées au défilement (Safari d'avant 26, Firefox d'avant 159) jouerait ce fondu d'un coup et cacherait le sommaire : pas de fondu pour lui */
 @supports not (animation-timeline:scroll()){html.ag-ax #night-panel{animation:none}}
-.ag-v5.ag-gl{background:radial-gradient(ellipse calc(var(--gr,560px)*.98) calc(var(--gr,560px)*1.5) at var(--gx,92%) var(--gy,3%),rgba(7,12,26,0) 0,rgba(7,12,26,.04) 34%,rgba(7,12,26,.32) 56%,rgba(7,12,26,.52) 78%,rgba(7,12,26,.56) 100%)}
-/* la lumière : ce que la vitre couvre paraît plus clair à travers elle qu'autour */
-.ag-vl{-webkit-backdrop-filter:brightness(1.42) saturate(1.1);backdrop-filter:brightness(1.42) saturate(1.1);-webkit-mask-image:radial-gradient(ellipse calc(var(--gr,560px)*1.15) calc(var(--gr,560px)*1.7) at var(--gx,92%) var(--gy,3%),#000 0,#000 36%,rgba(0,0,0,.5) 62%,transparent 100%);mask-image:radial-gradient(ellipse calc(var(--gr,560px)*1.15) calc(var(--gr,560px)*1.7) at var(--gx,92%) var(--gy,3%),#000 0,#000 36%,rgba(0,0,0,.5) 62%,transparent 100%)}
-/* l'or : la lumière de la fresque gagne les lettres du titre. Le titre reste écrit en ivoire plein ; l'or est une seconde écriture, posée dessus et masquée en rond autour de la fresque (rien ne dépend du masque pour que le titre se lise) */
-.ag-v5 .ag-t{text-shadow:none}
-.ag-v5 .ag-ta{position:relative}
-.ag-or{position:absolute;inset:0;color:#fccd84;pointer-events:none;-webkit-user-select:none;user-select:none;-webkit-mask-image:radial-gradient(circle var(--to,860px) at var(--tx,140%) var(--ty,0%),#000 0,rgba(0,0,0,.94) 36%,rgba(0,0,0,.5) 56%,transparent 78%);mask-image:radial-gradient(circle var(--to,860px) at var(--tx,140%) var(--ty,0%),#000 0,rgba(0,0,0,.94) 36%,rgba(0,0,0,.5) 56%,transparent 78%)}
-/* 2 et 3. le verre dépoli : la chapelle s'y fond en lueurs, sauf devant la coupole, où il redevient clair */
-:is(.ag-w2,.ag-w3) .ag-v5.ag-gl{background:radial-gradient(ellipse calc(var(--gr,560px)*.98) calc(var(--gr,560px)*1.5) at var(--gx,92%) var(--gy,3%),rgba(7,12,26,0) 0,rgba(7,12,26,.04) 34%,rgba(7,12,26,.34) 56%,rgba(7,12,26,.5) 78%,rgba(7,12,26,.54) 100%)}
-.ag-vf{-webkit-backdrop-filter:blur(22px) saturate(1.35);backdrop-filter:blur(22px) saturate(1.35);-webkit-mask-image:radial-gradient(ellipse calc(var(--gr,560px)*.98) calc(var(--gr,560px)*1.5) at var(--gx,92%) var(--gy,3%),transparent 0,transparent 36%,#000 64%);mask-image:radial-gradient(ellipse calc(var(--gr,560px)*.98) calc(var(--gr,560px)*1.5) at var(--gx,92%) var(--gy,3%),transparent 0,transparent 36%,#000 64%)}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:is(.ag-w2,.ag-w3) .ag-v5.ag-gl{background:radial-gradient(ellipse calc(var(--gr,560px)*.98) calc(var(--gr,560px)*1.5) at var(--gx,92%) var(--gy,3%),rgba(7,12,26,0) 0,rgba(7,12,26,.04) 34%,rgba(7,12,26,.46) 56%,rgba(7,12,26,.82) 78%,rgba(7,12,26,.86) 100%)}}
-/* 3. le biseau : un bord taillé (--bi), où la photo se réfracte ; chaque côté reçoit une lumière différente, comme une glace du Grand Siècle */
-.ag-w3{--bi:10px}
-.ag-w3 .ag-vl{inset:var(--bi);-webkit-mask-position:calc(var(--bi)*-1) calc(var(--bi)*-1);mask-position:calc(var(--bi)*-1) calc(var(--bi)*-1);-webkit-mask-size:calc(100% + var(--bi)*2) calc(100% + var(--bi)*2);mask-size:calc(100% + var(--bi)*2) calc(100% + var(--bi)*2)}
-.ag-vw>.ag-vb{box-sizing:border-box;border:var(--bi) solid;border-color:rgba(255,243,217,.2) rgba(255,243,217,.1) rgba(255,243,217,.05) rgba(255,243,217,.13);-webkit-backdrop-filter:blur(5px) brightness(1.46) saturate(1.06);backdrop-filter:blur(5px) brightness(1.46) saturate(1.06);-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0)}
-.ag-w3 .ag-ac::before{content:"";position:absolute;z-index:1;inset:var(--bi);pointer-events:none;box-shadow:0 0 0 .7px rgba(255,240,212,.34),inset 0 0 0 .6px rgba(4,7,16,.5)}
-.ag-w3 .ag-ac::after{background:none;box-shadow:inset 0 0 0 .7px rgba(255,240,212,.34)}
-/* ── l'arrivée (html.ag-fx : animations permises) : la chapelle éclairée, la nuit tombe, le calque se pose, l'encre gagne le titre puis la phrase d'entrée, le fil se trace, les lignes suivent ── */
-@keyframes ag-pose{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-html.ag-fx.ag-ax:not(.ag-in) .ag-ac{animation:ag-vient .9s ease 5s both}
-html.ag-fx.ag-ax.ag-in:not(.ag-fait) .ag-ac{animation:ag-pose 1.4s cubic-bezier(.2,.7,.2,1) both}
-@supports (animation-timeline:scroll()){html.ag-fx.ag-ax.ag-in:not(.ag-fait) .ag-ac{animation:night-fade linear both,ag-pose 1.4s cubic-bezier(.2,.7,.2,1) both;animation-timeline:scroll(root),auto;animation-range:150px 1100px,normal}}
-@supports (animation-timeline:view()){@media (max-width:1179px){html.ag-fx.ag-ax.ag-in:not(.ag-fait) .ag-ac{animation-timeline:--agv,auto;animation-range:exit 45% exit 92%,normal}}}
-html.ag-fx.ag-ax:not(.ag-in) .ag-vw>i{animation:ag-vient .9s ease 5s both}
-html.ag-fx.ag-ax.ag-in:not(.ag-fait) .ag-vw>i{animation:ag-pose 1.4s cubic-bezier(.2,.7,.2,1) both}
-html.ag-fx.ag-ax.ag-in:not(.ag-fait) .ag-vw>.ag-vl{animation:ag-vient 1.9s ease 1.5s both}
-html.ag-fx.ag-ax:not(.ag-in) .ag-or{opacity:0}
-html.ag-fx.ag-ax.ag-in:not(.ag-fait) .ag-or{animation:ag-vient 1.9s ease 1.7s both}
-html.ag-fx.ag-ax:not(.ag-fait) :is(.ag-ta,.ag-tb,.ag-pe){-webkit-mask-image:linear-gradient(100deg,#000 0,#000 44%,transparent 56%,transparent 100%);mask-image:linear-gradient(100deg,#000 0,#000 44%,transparent 56%,transparent 100%);-webkit-mask-size:330% 100%;mask-size:330% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:100% 0;mask-position:100% 0}
-html.ag-fx.ag-ax:not(.ag-in) :is(.ag-ta,.ag-tb,.ag-pe){animation:ag-secours .9s ease 5s both}
-html.ag-fx.ag-ax.ag-in:not(.ag-fait) .ag-ta{animation:ag-gagne 1.5s cubic-bezier(.33,.6,.25,1) .25s both}
-html.ag-fx.ag-ax.ag-in:not(.ag-fait) .ag-tb{animation:ag-gagne 1.3s cubic-bezier(.33,.6,.25,1) .65s both}
-html.ag-fx.ag-ax.ag-in:not(.ag-fait) .ag-pe{animation:ag-gagne 1.4s cubic-bezier(.33,.6,.25,1) .95s both}
-html.ag-fx.ag-ax.ag-in:not(.ag-fait) .ag-pr{animation:ag-vient .9s ease 1.35s both}
-html.ag-fx.ag-ax.ag-in:not(.ag-fait) .ag-nt::before{animation:ag-filet 1.2s cubic-bezier(.22,.61,.36,1) 1.5s both}
-html.ag-fx.ag-ax.ag-in:not(.ag-fait) .ag-nt>div{animation:ag-vient .8s ease both;animation-delay:calc(1.7s + var(--i,0)*.07s)}
+/* l'arrivée : le texte paraît, simplement */
+@keyframes dn-vient{from{opacity:0}}
+html.ag-ax .dn-k>*,html.ag-ax .dn-h>*{animation:dn-vient .8s ease both}
+@media (prefers-reduced-motion:reduce){html.ag-ax .dn-k>*,html.ag-ax .dn-h>*{animation:none}}
+/* le titre, la présentation (ce que fait l'agence, puis comment), la notice */
+.dn-k h1,.dn-h h1{margin:0;font-weight:400}
+.dn-ta{display:block;font:400 44px/1.06 'EB Garamond',serif;letter-spacing:-.014em;color:var(--dni);text-wrap:balance}
+.dn-tb{display:block;margin-top:16px;font:400 23px/1.4 'EB Garamond',serif;letter-spacing:0;color:var(--dn2);text-wrap:balance}
+.dn-l{margin:28px 0 0;font:400 24px/1.38 'EB Garamond',serif;letter-spacing:0;color:var(--dni);text-wrap:pretty}
+.dn-p{margin:14px 0 0;font:300 15.5px/1.78 'Outfit',sans-serif;letter-spacing:.004em;color:var(--dn2);text-wrap:pretty}
+.dn-n{margin:30px 0 0;padding:0;border-top:1px solid var(--dnf);--agl:206px;--agc:28px}
+.dn-n>div{display:grid;grid-template-columns:var(--agl) minmax(0,1fr);column-gap:var(--agc);align-items:baseline;padding:11px 0 12px;border-bottom:1px solid var(--dnl)}
+.dn-n>div:last-child{border-bottom:0}
+.dn-n dt{font:italic 400 19px/1.36 'EB Garamond',serif;color:var(--dn3)}
+.dn-n dd{margin:0;font:400 19px/1.4 'EB Garamond',serif;letter-spacing:.002em;color:#efe8da;text-wrap:pretty}
+.dn-n .dn-l,.dn-n .dn-p{margin:0}
+.dn-b{-webkit-appearance:none;appearance:none;display:inline-flex;align-items:center;gap:16px;background:none;border:0;border-radius:0;margin:0;padding:0;cursor:pointer;font:400 19px/1.4 'EB Garamond',serif;color:var(--dni)!important;text-align:left}
+.dn-b span{color:inherit!important;background:linear-gradient(currentColor,currentColor) left 100%/100% .7px no-repeat;padding-bottom:1px}
+.dn-b .et-f{width:34px;color:inherit;transition:transform .5s ease}.dn-b:hover .et-f{transform:translateX(6px)}
+.dn-b:focus-visible{outline:1.5px solid var(--dni);outline-offset:4px}
+html:lang(zh) .dn-n dt{font-style:normal}
+html:lang(zh) .dn-ta{letter-spacing:.04em;line-height:1.2}html:lang(zh) .dn-tb{letter-spacing:.04em}
+html:lang(zh) .dn-l{letter-spacing:.04em;line-height:1.66}html:lang(zh) .dn-p{letter-spacing:.05em;line-height:1.9}
+html:lang(zh) .dn-n dd{font-size:16.5px;letter-spacing:.05em;line-height:1.7;text-wrap:balance}html:lang(zh) .dn-n dt{font-size:17px}
+/* le sommaire part du même bord que les autres encarts */
+html.ag-ax #night-panel .ag-som button{padding-left:0;padding-right:0}
 /* ── grand écran, mesure large : tous les encarts de la page sur la même largeur, réglés sur quatre colonnes ── */
 @media (min-width:1180px){html.ag-lg{--agw:min(1040px,calc(var(--agvw,100vw) - 380px));--agi:calc(var(--agw) - 112px);--agq:calc(var(--agi)/4);--agh:min(800px,calc(var(--agvh) - var(--navh,133px) - 54px))}
 html.ag-lg .page-wrap.about-wrap{max-width:var(--agw)!important;padding-top:calc(var(--navh,133px) + 40px)!important}
@@ -879,31 +824,51 @@ html.ag-lg #night-panel .ag-som button i{grid-column:2;grid-row:2;align-self:cen
 html.ag-lg #night-panel .ag-som button em{grid-column:1 / 3;grid-row:3;text-align:left;padding:8px 0 0;text-wrap:balance}
 html.ag-lg #night-panel .ag-som button::after{left:0;right:28px;bottom:13px}
 html.ag-lg #night-panel .ag-som button:last-child::after{right:0}
-/* la liste : les mots sur la première colonne de la grille, leur contenu sur les trois autres */
-html.ag-lg .ag-nt{--agl:calc(var(--agq) - 28px)}
-/* la notice occupe le premier écran, le sommaire commence au pli ; la liste se répartit au pied du calque */
-html.ag-lg .ag-v1{display:flex;flex-direction:column;min-height:var(--agh);--k:var(--agk,1)}
-html.ag-lg .ag-v1 .ag-nt{flex:1 1 auto}
-html.ag-lg .ag-v1 .ag-nt>div{padding:calc(7px*var(--k)) 0 calc(8px*var(--k))}
-/* fenêtre un peu basse : toute la notice se réduit d'un même rapport (--agk, posé par la page) pour tenir encore dans le premier écran */
-html.ag-lg .ag-v1 .ag-t .ag-tb{font-size:calc(23px*var(--k))}
-html.ag-lg .ag-v1 .ag-pr,html.ag-lg .ag-v1 .ag-nt dd{font-size:calc(18.5px*var(--k))}
-html.ag-lg .ag-v1 .ag-nt dt,html.ag-lg .ag-v1 .ag-nl{font-size:calc(19.5px*var(--k))}
-html.ag-lg:lang(zh) .ag-v1 .ag-pr,html.ag-lg:lang(zh) .ag-v1 .ag-nt dd{font-size:calc(16px*var(--k))}
-/* 1. le titre sur deux lignes à gauche ; à droite, la fresque à travers le verre */
-html.ag-lg .ag-v1{padding:calc(38px*var(--k)) 56px calc(20px*var(--k))}
-html.ag-lg .ag-v1 .ag-t .ag-ta{font-size:min(calc(68px*var(--k)),calc(var(--agi)*.66/var(--agtl)));line-height:1.06;max-width:calc(var(--agi)*.7);margin-bottom:calc(13px*var(--k))}
-html.ag-lg:lang(zh) .ag-v1 .ag-t .ag-ta{font-size:min(calc(60px*var(--k)),calc(var(--agi)*.66/var(--agt1)));white-space:nowrap}
-html.ag-lg .ag-v1 .ag-t .ag-tb{max-width:calc(var(--agi)*.7)}
-html.ag-lg .ag-v1 .ag-pe{margin-top:calc(22px*var(--k));font-size:calc(23px*var(--k));max-width:calc(var(--agi)*.72)}
-html.ag-lg .ag-v1 .ag-pr{margin-top:calc(11px*var(--k));max-width:calc(var(--agi)*.82)}
-html.ag-lg .ag-v1 .ag-nt{margin-top:calc(24px*var(--k))}
-/* cinquième série : le titre un peu plus grand, le texte sur une mesure plus étroite, pour que la coupole se voie jusqu'à sa corniche */
-html.ag-lg .ag-v5 .ag-t .ag-ta{font-size:min(calc(76px*var(--k)),calc(var(--agi)*.66/var(--agtl)));max-width:calc(var(--agi)*.74)}
-html.ag-lg:lang(zh) .ag-v5 .ag-t .ag-ta{font-size:min(calc(66px*var(--k)),calc(var(--agi)*.66/var(--agt1)))}
-html.ag-lg .ag-v5 .ag-pe{font-size:calc(25px*var(--k));max-width:calc(var(--agi)*.69)}
-html.ag-lg .ag-v5 .ag-pr{max-width:calc(var(--agi)*.69);text-wrap:balance}
-html.ag-lg .ag-v5 .ag-nt dd{text-wrap:balance}
+/* la notice : les mots sur la première colonne de la grille, leur contenu sur les trois autres ; --k : toute la notice se réduit d'un même rapport pour tenir dans le premier écran d'une fenêtre un peu basse */
+html.ag-lg .dn-n{--agl:calc(var(--agq) - 28px)}
+html.ag-lg .dn-k,html.ag-lg .dn-h{--k:var(--agk,1)}
+html.ag-lg .dn-k{padding:calc(42px*var(--k)) 56px calc(26px*var(--k))}
+html.ag-lg .dn-ta{font-size:calc(min(66px,var(--agi)*.0745)*var(--k));max-width:calc(var(--agi)*.72)}
+html.ag-lg .dn-tb{font-size:calc(23.5px*var(--k));margin-top:calc(15px*var(--k));max-width:calc(var(--agi)*.72)}
+html.ag-lg .dn-l{font-size:calc(25px*var(--k))}
+html.ag-lg .dn-p{font-size:max(14px,calc(15.5px*var(--k)))}
+html.ag-lg .dn-n dt,html.ag-lg .dn-n dd,html.ag-lg .dn-b{font-size:max(16.5px,calc(19px*var(--k)))}
+html.ag-lg:lang(zh) .dn-ta{font-size:calc(56px*var(--k))}html.ag-lg:lang(zh) .dn-l{font-size:calc(22px*var(--k))}html.ag-lg:lang(zh) .dn-n dt,html.ag-lg:lang(zh) .dn-n dd{font-size:max(15px,calc(16.5px*var(--k)))}
+/* 1. la notice : tout dans une seule colonne de lecture, puis la liste sur toute la largeur */
+html.ag-lg .dn1 .dn-l{margin-top:calc(28px*var(--k));max-width:calc(var(--agi)*.68)}
+html.ag-lg .dn1 .dn-p{margin-top:calc(12px*var(--k));max-width:calc(var(--agi)*.68)}
+html.ag-lg .dn1 .dn-n{margin-top:calc(26px*var(--k))}
+html.ag-lg .dn1 .dn-n>div{padding:calc(8px*var(--k)) 0 calc(9px*var(--k))}
+/* 2. deux colonnes : la présentation à gauche, le contact à son pied ; la notice à droite, sous le même filet */
+html.ag-lg .dn2 .dn-2{display:grid;grid-template-columns:calc(var(--agq)*1.7) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"g n" "c n";column-gap:64px;margin-top:calc(32px*var(--k));border-top:1px solid var(--dnf);padding-top:calc(22px*var(--k))}
+html.ag-lg .dn2 .dn-g{grid-area:g}html.ag-lg .dn2 .dn-n{grid-area:n}html.ag-lg .dn2 .dn-c{grid-area:c;align-self:end;margin:0;padding-bottom:calc(10px*var(--k))}
+html.ag-lg .dn2 .dn-l{margin-top:calc(-4px*var(--k))}
+html.ag-lg .dn2 .dn-p{margin-top:calc(15px*var(--k))}
+html.ag-lg .dn2 .dn-n{margin:calc(-9px*var(--k)) 0 0;border-top:0;--agl:112px;--agc:16px}
+html.ag-lg .dn2 .dn-n>div{padding:calc(8.5px*var(--k)) 0 calc(9.5px*var(--k))}
+html.ag-lg .dn2 .dn-n dt,html.ag-lg .dn2 .dn-n dd,html.ag-lg .dn2 .dn-b{font-size:max(16.5px,calc(18.5px*var(--k)))}
+/* 3. le tableau : la présentation entre dans la même grille que la notice ; rangs serrés, pour que tout tienne dans le premier écran */
+html.ag-lg .dn3.dn-k{padding-top:calc(36px*var(--k))}
+html.ag-lg .dn3 .dn-ta{font-size:calc(min(62px,var(--agi)*.07)*var(--k))}html.ag-lg:lang(zh) .dn3 .dn-ta{font-size:calc(54px*var(--k))}
+html.ag-lg .dn3 .dn-n{margin-top:calc(26px*var(--k))}
+html.ag-lg .dn3 .dn-n>div{padding:calc(7.5px*var(--k)) 0 calc(8.5px*var(--k))}
+html.ag-lg .dn3 .dn-n .r1{padding:calc(15px*var(--k)) 0 calc(17px*var(--k))}html.ag-lg .dn3 .dn-n .r2{padding:calc(12px*var(--k)) 0 calc(14px*var(--k))}
+html.ag-lg .dn3 .dn-n .dn-l{max-width:calc(var(--agq)*3 - 30px)}
+/* 4. le titre et la phrase d'entrée sur la photo même ; le calque ne porte que la suite */
+html.ag-lg .dn-h{padding:30px 56px 44px}
+html.ag-lg .dn-h .dn-ta{font-size:min(74px,calc(var(--agi)*.0835));max-width:none}html.ag-lg .dn-h .dn-tb{font-size:25px;margin-top:18px}
+html.ag-lg .dn-h .dn-l{font-size:26px;margin-top:34px;max-width:calc(var(--agi)*.7)}
+html.ag-lg:lang(zh) .dn-h .dn-ta{font-size:60px}html.ag-lg:lang(zh) .dn-h .dn-l{font-size:22px}
+html.ag-lg .dn4.dn-k{padding:22px 56px 16px}
+html.ag-lg .dn4 .dn-n{margin:0;border-top:0}
+html.ag-lg .dn4 .dn-n>div{padding:11px 0 12px}html.ag-lg .dn4 .dn-n .r2{padding:16px 0 18px}
+/* 5. deux planches : la présentation, avec de l'air, puis la notice */
+html.ag-lg .dn5.dn-k{display:flex;flex-direction:column;justify-content:flex-end;min-height:min(700px,calc(var(--agvh) - var(--navh,133px) - 90px));padding:56px 56px 52px}
+html.ag-lg .dn5 .dn-ta{font-size:min(72px,calc(var(--agi)*.081))}html.ag-lg .dn5 .dn-tb{font-size:25px;margin-top:18px}
+html.ag-lg .dn5 .dn-d{display:grid;grid-template-columns:calc(var(--agq)*2 - 14px) minmax(0,1fr);column-gap:60px;margin-top:46px;border-top:1px solid var(--dnf);padding-top:28px;align-items:start}
+html.ag-lg .dn5 .dn-l{margin:-5px 0 0;font-size:26px}html.ag-lg .dn5 .dn-p{margin:0;font-size:16px;line-height:1.8}
+html.ag-lg .dn6.dn-k{padding:26px 56px 18px}html.ag-lg .dn6 .dn-n{margin:0;border-top:0}html.ag-lg .dn6 .dn-n>div{padding:14px 0 15px}
+html.ag-lg:lang(zh) .dn5 .dn-ta{font-size:58px}html.ag-lg:lang(zh) .dn5 .dn-l{font-size:22px}
 /* Expertise sur la mesure large : l'entrée et les compétences à gauche, l'encart d'explication en face */
 html.ag-lg .et-tx>div{display:grid;grid-template-columns:calc(var(--agq)*2 - 28px) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:28px}
 html.ag-lg .et-tx>div>.kw-lead{grid-area:1/1}
@@ -923,25 +888,22 @@ html.ag-lg .ag-mu li:nth-child(5n){border-right:0}
 html.ag-lg .ag-mu li:nth-last-child(-n+5){border-bottom-color:rgba(44,38,34,.55)}
 html.ag-lg .light-card .ag-ct p{max-width:none}
 html.ag-lg .light-card .ag-dir p{max-width:calc(var(--agq)*3 - 28px)}}
+/* le titre et la phrase d'entrée posés sur la photo : derrière eux la nuit est un peu plus dense, sans bord ni forme visible, pour que la pierre claire ne gêne pas la lecture */
+.dn-h{position:relative;isolation:isolate;text-align:left;padding:20px 56px 34px;text-shadow:0 0 22px rgba(4,7,17,.6),0 1px 2px rgba(4,7,17,.45)}
+.dn-h::before{content:"";position:absolute;z-index:-1;inset:-70px -60px -50px -170px;pointer-events:none;background:radial-gradient(ellipse 50% 50% at 43% 50%,rgba(5,9,20,.56) 0,rgba(5,9,20,.5) 40%,rgba(5,9,20,.24) 72%,rgba(5,9,20,0) 100%)}
+.dn-c{margin:14px 0 0}
+.dn4 .dn-n,.dn6 .dn-n{margin-top:0;border-top:0}
+.dn4.dn-k,.dn6.dn-k{padding-top:20px;padding-bottom:16px}
 /* ── téléphone ── */
-@media (max-width:760px){.ag-ac{padding:32px 22px 22px}
-.ag-t{font-size:19px;line-height:1.38}
-.ag-t .ag-ta{font-size:min(33px,8.6vw);line-height:1.14;margin-bottom:14px}
-html:lang(zh) .ag-t .ag-ta{font-size:min(30px,7.8vw)}
-.ag-pe{margin-top:22px;font-size:20px;line-height:1.4}
-.ag-v5 .ag-pe{text-wrap:balance}
-.ag-pr{margin-top:12px;font-size:17px;line-height:1.5}
-.ag-nt{margin-top:26px}
-.ag-nt>div{grid-template-columns:minmax(0,1fr);row-gap:3px;padding:13px 0 14px}
-.ag-nt dt,.ag-nl{font-size:17.5px}
-.ag-nt dd{font-size:17px}
-/* 1. au téléphone la lumière est au bord droit : le verre s'éclaircit moins, le titre reste lisible */
-.ag-v1.ag-gl{background:radial-gradient(circle var(--gr,180px) at var(--gx,100%) var(--gy,0%),rgba(7,12,26,.3) 0,rgba(7,12,26,.4) 30%,rgba(7,12,26,.66) 55%,rgba(7,12,26,.86) 80%,rgba(7,12,26,.88) 100%)}
-.ag-v5.ag-gl,:is(.ag-w2,.ag-w3) .ag-v5.ag-gl{background:radial-gradient(circle var(--gr,180px) at var(--gx,100%) var(--gy,0%),rgba(7,12,26,.2) 0,rgba(7,12,26,.3) 30%,rgba(7,12,26,.5) 55%,rgba(7,12,26,.6) 80%,rgba(7,12,26,.62) 100%)}
-.ag-vf{-webkit-mask-image:radial-gradient(circle var(--gr,180px) at var(--gx,100%) var(--gy,0%),transparent 0,transparent 30%,#000 66%);mask-image:radial-gradient(circle var(--gr,180px) at var(--gx,100%) var(--gy,0%),transparent 0,transparent 30%,#000 66%)}
-.ag-vl{-webkit-mask-image:radial-gradient(circle calc(var(--gr,180px)*1.1) at var(--gx,100%) var(--gy,0%),#000 0,rgba(0,0,0,.6) 50%,transparent 100%);mask-image:radial-gradient(circle calc(var(--gr,180px)*1.1) at var(--gx,100%) var(--gy,0%),#000 0,rgba(0,0,0,.6) 50%,transparent 100%)}
-.ag-or{--to:430px}
-.ag-w3{--bi:6px}}
+@media (max-width:760px){.dn-k{padding:32px 22px 20px}.dn4.dn-k,.dn6.dn-k{padding-top:10px;padding-bottom:10px}.dn-h{padding:16px 22px 28px}.dn-h::before{inset:-40px -14px -10px;background:linear-gradient(90deg,rgba(5,9,20,.54) 0,rgba(5,9,20,.5) 62%,rgba(5,9,20,.16) 100%);-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 84%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 84%,transparent)}
+.dn-ta{font-size:min(36px,9.4vw);line-height:1.1}.dn-tb{font-size:19px;line-height:1.38;margin-top:13px}
+html:lang(zh) .dn-ta{font-size:min(31px,8vw)}
+.dn-l{margin-top:22px;font-size:20.5px;line-height:1.38}.dn-p{margin-top:12px;font-size:15px;line-height:1.72}
+.dn-n{margin-top:24px}.dn-n>div{grid-template-columns:minmax(0,1fr);row-gap:2px;padding:12px 0 13px}
+.dn-n dt{font-size:17px}.dn-n dd,.dn-b{font-size:17.5px}
+/* la lumière est au bord droit : le verre s'éclaircit moins, le titre reste lisible */
+.dn-w.o .dn-k{background:radial-gradient(circle var(--gr,180px) at var(--gx,100%) var(--gy,0%),rgba(7,12,26,.24) 0,rgba(7,12,26,.34) 30%,rgba(7,12,26,.6) 55%,rgba(7,12,26,.78) 80%,rgba(7,12,26,.8) 100%)}
+.dn-w.o .dn-f{-webkit-mask-image:radial-gradient(circle var(--gr,180px) at var(--gx,100%) var(--gy,0%),transparent 0,transparent 30%,#000 66%);mask-image:radial-gradient(circle var(--gr,180px) at var(--gx,100%) var(--gy,0%),transparent 0,transparent 30%,#000 66%)}}
 /* le sélecteur des propositions : un outil, pas une partie de la page ; une liste au bord droit, une barre au bas sur petit écran */
 .ag-ch{position:fixed;right:10px;top:calc(50% + var(--navh,133px)/2);transform:translateY(-50%);z-index:900;box-sizing:border-box;width:170px;padding:10px 0 8px;background:rgba(8,12,25,.96);border:1px solid rgba(203,176,119,.5);box-shadow:0 14px 44px rgba(0,0,0,.55);font:400 11.5px/1.25 'Outfit',sans-serif;letter-spacing:.02em;color:#cfc7b6;text-align:left}
 .ag-ch button{-webkit-appearance:none;appearance:none;display:block;box-sizing:border-box;background:none;border:0;border-radius:0;margin:0;color:inherit;font:inherit;letter-spacing:inherit;text-align:left;padding:0;cursor:pointer;transition:color .3s,background .3s}
