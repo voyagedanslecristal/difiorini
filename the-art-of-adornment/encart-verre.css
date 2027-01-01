@@ -48,7 +48,7 @@ html.ev .ev-m :is(.iv-m i,.bz-l1,.bz-l1 i,.mj,.mj i){transform:none!important;tr
    l'enseigne à gauche, les huit lieux et leur année dessous, l'entrée à droite. Une lueur, sans bord, glisse sous le tableau où l'on est (tableau.js) ───────── */
 html.ev-v #host .vtb{--iv:#FBF5E8;--vl:calc(100% - 2*var(--ev-m,18px) - 76*var(--tu,1px))}
 /* fenêtre basse : la bande de gauche s'élargit pour l'encart écrit en seconde ligne (fil.js) ; la lame commence après elle */
-html.ev-v.fv:has(.fv-b.fv-se) #host .vtb{--ev-m:calc(var(--fv-n) + 56px)}
+html.ev-v.fv:has(.fv-b.fv-se) #host .vtb{--ev-m:calc(var(--fv-n) + 45px)}
 html.ev-v #host .vtb .ev-t{position:absolute;z-index:3;left:var(--ev-m,18px);right:var(--ev-m,18px);bottom:calc(16*var(--tu,1px));height:calc(86*var(--tu,1px));border-radius:14px;pointer-events:none;opacity:0;transition:opacity .9s;
   background:linear-gradient(180deg,rgba(30,20,12,.02),rgba(30,20,12,.1));-webkit-backdrop-filter:blur(var(--vf,3.6px)) brightness(.64) saturate(1.3);backdrop-filter:blur(var(--vf,3.6px)) brightness(.64) saturate(1.3);box-shadow:0 0 22px rgba(20,10,4,.22)}
 /* 9 h 44, Laura-Rachel : « il y a un trait blanc étrange autour ». Aucun contour : le verre se devine à la peinture qui s'y adoucit, à son ombre, et à une lueur diffuse qui descend du haut */
@@ -66,7 +66,10 @@ html.ev-v.tb #host .nv.nv .vtb.tbv .tb-en{position:relative;white-space:nowrap;b
   background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.03) 46%,rgba(255,255,255,.12));-webkit-backdrop-filter:blur(1.6px) saturate(1.1) brightness(1.3);backdrop-filter:blur(1.6px) saturate(1.1) brightness(1.3);
   box-shadow:inset 0 0 0 1.3px rgba(255,255,255,.9),inset 0 1.5px 2px rgba(255,255,255,.55),inset 0 -4px 3px -2px rgba(204,224,212,.42),inset 0 0 12px rgba(255,255,255,.16),0 12px 20px -12px rgba(20,10,4,.8),0 2px 5px rgba(20,10,4,.35);transition:background-color .35s,box-shadow .35s,color .35s}
 html.ev-v.tb #host .nv.nv .vtb.tbv .tb-en::after{content:none}
+/* 11 h 33 : le vrai verre de la frise (voyage-verre.js) prend la place de celui-ci dès sa première image */
+html.ev-v.tb #host .nv.nv .vtb.tbv .tb-en{isolation:isolate}html.ev-v.tb #host .nv.nv .vtb.tbv .tb-en .tb-vr{position:absolute;z-index:-1;left:-20px;top:-20px;width:calc(100% + 40px);height:calc(100% + 40px);max-width:none;pointer-events:none;visibility:hidden}html.ev-v.tb #host .nv.nv .vtb.tbv .tb-en.vr .tb-vr{visibility:visible}
 html.ev-v.tb #host .nv.nv .vtb.tbv .tb-en:hover{letter-spacing:.1em;color:#fff;background-color:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1.5px #fff,inset 0 1.5px 2px rgba(255,255,255,.7),inset 0 -4px 3px -2px rgba(204,224,212,.55),inset 0 0 18px rgba(255,255,255,.4),0 14px 24px -12px rgba(20,10,4,.85),0 2px 5px rgba(20,10,4,.35)}
+html.ev-v.tb #host .nv.nv .vtb.tbv .tb-en.vr,html.ev-v.tb #host .nv.nv .vtb.tbv .tb-en.vr:hover{background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 html.ev-v.tb #host .nv.nv .vtb.tbv .tb-en:focus-visible{outline:2px solid #F8F0DF;outline-offset:3px}
 html.ev-v.tb #host .nv.nv .vtb.tbv .tb-sr{width:max-content;margin-left:calc(-38*var(--tu));bottom:calc(16*var(--tu));height:calc(86*var(--tu));align-items:center;justify-content:center;gap:0}
 html.ev-v.tb #host .nv.nv .vtb.tbv .tb-sr button{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:calc(5*var(--tu));padding:calc(9*var(--tu)) calc(15*var(--tu)) calc(10*var(--tu));opacity:.86;text-decoration:none;font-size:max(15px,calc(24*var(--tu)))}

@@ -141,6 +141,10 @@
       var h = ecris('A', u.a, l, Math.min(l * .12, 310)); RA = [x0 + m, y0 + 22 * c.s, l, h];
       var h2 = ecris('B', u.b, l, l * .07); RB = [x0 + m, y0 + Hh * c.s - h2 - (SERIE ? tel ? 128 : 132 : tel ? 96 : 92) * c.s, l, h2]; }
 
+    /* le bouton « Entrer dans le tableau », en cristal (voyage-verre.js) */
+    var VR = EC === 8 && !lin && document.documentElement.classList.contains('ev-v') && window.TB_VERRE ? window.TB_VERRE(q1('.tb-en', v), cv) : null;
+    if (VR && calme) ['pointerenter', 'pointerleave'].forEach(function (n) { q1('.tb-en', v).addEventListener(n, function () { sale = true; marche(); }); });
+    if (VR && window.ResizeObserver) new ResizeObserver(function () { if (!mort) { sale = true; marche(); } }).observe(q1('.tb-en', v));
     function dessine() { if (!cam || !tex.P.ok || !tex.D.ok || !tex.G.ok || !tex.H.ok) return; sale = false; var c = cam, px = c.s / dpr;
       g.viewport(0, 0, cv.width, cv.height); g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT);
       var s0 = Math.min(PW / W, PH / Hh), z = Math.max(0, Math.log(s0 / c.s) / Math.log(3)), am = tel ? 26 : c.l ? 60 : 84;                          /* z : à quel point on est entré */
@@ -205,7 +209,7 @@
       /* on se penche avec la souris ; sans elle, le regard flotte */
       var cx = calme ? 0 : -souris.x, cy = calme ? 0 : -souris.y; if (!sur && !calme) { cx = Math.sin(temps / 2.6) * .42; cy = Math.cos(temps / 3.4) * .3; }
       if (Math.abs(cx - pen.x) + Math.abs(cy - pen.y) > .001) { var f = 1 - Math.exp(-dt * 3.2); pen.x += (cx - pen.x) * f; pen.y += (cy - pen.y) * f; bouge = true; }
-      if (bouge || sale) dessine(); if (vu && !calme || bouge) raf = requestAnimationFrame(pas); }
+      if (bouge || sale) { dessine(); if (VR && !sale && (cur < 0 || vol)) VR.tire(); } if (vu && !calme || bouge) raf = requestAnimationFrame(pas); }
     var sur = false; function marche() { if (!raf && (vu || calme)) { if (window.TB_T == null) t0 = performance.now(); raf = requestAnimationFrame(pas); } }
 
     /* ───── au clic : treize étapes ───── */
@@ -222,7 +226,7 @@
       addEventListener('keydown', function (e) { if (mort || cur < 0) return; if (e.key === 'Escape') aller(-1); if (e.key === 'ArrowRight') aller((cur + 1) % N); if (e.key === 'ArrowLeft') aller((cur + N - 1) % N); });
     }
     /* d'un tableau à l'autre : l'ancien reste affiché, le temps que le suivant soit prêt, puis s'efface */
-    function change(n) { if (mort || n === no) return; sale = true; dessine(); var o = document.createElement('canvas'), y0 = v.getBoundingClientRect().top; o.className = 'tb-anc'; o.width = cv.width; o.height = cv.height; o.getContext('2d').drawImage(cv, 0, 0); o.style.height = Hh + 'px'; mort = true; cancelAnimationFrame(raf);
+    function change(n) { if (mort || n === no) return; sale = true; dessine(); var o = document.createElement('canvas'), y0 = v.getBoundingClientRect().top; o.className = 'tb-anc'; o.width = cv.width; o.height = cv.height; o.getContext('2d').drawImage(cv, 0, 0); o.style.height = Hh + 'px'; mort = true; cancelAnimationFrame(raf); if (VR) VR.meurt();
       var pe = g.getExtension('WEBGL_lose_context'); if (pe) pe.loseContext(); v.classList.remove('tb-dep', 'tb-ded', 'tb-la'); B.pret = function () { o.classList.add('fin'); setTimeout(function () { o.remove(); }, 1500); };
       monte(v, B, n); q1('.tb-pin', v).appendChild(o); var bt = $('.tb-sr button', v)[n]; if (bt) bt.focus({ preventScroll: true }); if (Math.abs(y0 - haut()) < innerHeight) scrollBy({ top: v.getBoundingClientRect().top - haut(), behavior: calme ? 'auto' : 'smooth' }); }
     if (SERIE) { var sr = q1('.tb-sr', v), la1 = q1('[aria-current]', sr); sr.scrollLeft = la1.offsetLeft - (sr.clientWidth - la1.offsetWidth) / 2; $('.tb-sr button', v).forEach(function (b, i) { b.addEventListener('click', function () { change(i); }); }); window.TB_CHANGE = change; lentille(sr, la1); }
