@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var B = window.TAOA; if (!B || !B.host || !window.MutationObserver || !window.postMessage) return;
-  var host = B.host, DIR = (window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment') + '/', Q = '?v=1399';
+  var host = B.host, DIR = (window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment') + '/', Q = '?v=1400';
   var SK = { en: 'Skip The Thread of Ages', fr: 'Passer Le Fil des âges', it: 'Salta Il filo dei secoli', zh: '跳过岁月之线' };
   var UI = { en: ['The Thread of Ages'], fr: ['Le Fil des âges'], it: ['Il filo dei secoli'], zh: ['岁月之线'] };
   /* 1er janvier 2027, Laura-Rachel : « le fil des âges doit être écrit en haut, comme pour les autres ». Le titre et sa ligne se tiennent au-dessus du paysage, écrits et posés comme ceux de l'Atlas ;
@@ -26,7 +26,7 @@
     if (vw0 !== innerWidth) { vw0 = innerWidth; vh0 = innerHeight; nv0 = 0; } vh0 = Math.min(vh0, innerHeight); if (scrollY > 200) nv0 = navH();
     return Math.max(360, vh0 - (nv0 || Math.min(navH(), 51)));
   }
-  /* de combien le titre et la phrase passent derrière le paysage : un tiers de la hauteur de leurs capitales (13 h 32 : « un tiers caché mais légèrement visible ») */
+  /* de combien le titre et la phrase mordent sur le paysage, devant lui : un tiers de la hauteur de leurs capitales */
   var MO = .34;
   function derriere() {
     var L = [te.firstChild, te.lastChild]; if (!L[0] || !te.clientWidth) return; var z = parseFloat(te.style.zoom) || 1, c = getComputedStyle(te), w = te.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight);
@@ -154,9 +154,9 @@
       s.textContent = '.tf{position:relative;margin:0 0 34px;max-width:none}.tf>.pv-sec{margin-left:var(--tfx,0)!important;margin-right:var(--tfx,0)!important}.tf-sp{position:relative}.tf-fr{position:sticky;display:block;width:100%;border:0;background:transparent}' +
         '.tf-sk{display:block;margin:10px var(--tfx,24px) 0 auto;background:none;border:0;border-bottom:1px solid currentColor;padding:6px 0 3px;font:500 10.5px/1 Outfit,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#26221E;cursor:pointer}.tf-sk:hover{color:#A12C1C}' +
         '@media (max-width:560px){.tf{margin-bottom:26px}}' +
-        /* 1er janvier, 13 h 28 : « sans le verre, il faut que le fil des âges et la parure de la préhistoire etc. apparaisse à moitié derrière » : le titre et sa phrase, sur une même ligne, passent derrière le haut du paysage (derriere) ; le tiers caché transparaît à peine : --tfo, sur les --tfp derniers pixels, qui débordent sur l’image */
-        '.tf-te{position:relative;box-sizing:border-box;padding-top:26px;display:flex;align-items:flex-end;gap:36px;overflow:hidden;white-space:nowrap;z-index:1;pointer-events:none;--tfp:46px;--tfo:.3;padding-bottom:var(--tfp);margin-bottom:calc(-1*var(--tfp));-webkit-mask-image:linear-gradient(0deg,rgba(0,0,0,var(--tfo)) var(--tfp),#000 var(--tfp));mask-image:linear-gradient(0deg,rgba(0,0,0,var(--tfo)) var(--tfp),#000 var(--tfp))}html.tf-im .tf-te{visibility:hidden}.tf-ti{flex:none;margin:0;font:400 80px/1.1 "Libre Caslon Display","EB Garamond","Noto Serif SC",serif;color:#26221E;letter-spacing:-.005em}.tf-ti em{font:italic 400 1.02em/1 "EB Garamond","Noto Serif SC",serif}.tf-st{flex:none;margin:0;font:italic 400 32px/1.3 "EB Garamond","Noto Serif SC",serif;color:#62584E}.tf-st:lang(zh){font-style:normal}.tf-st br{display:none}html.ev-b .tf-ti{color:var(--ev-e,#23385C)}html.ev-b .tf-st{color:var(--ev-e2,#3E5072)}' +
-        '@media (max-width:759px){.tf-te{padding-top:8px;gap:13px;--tfp:22px}.tf-ti{font-size:36px}.tf-st{font-size:15.5px;line-height:1.12}.tf-st br{display:inline}}' +
+        /* 1er janvier, 13 h 28 : « sans le verre, il faut que le fil des âges et la parure de la préhistoire etc. apparaisse à moitié derrière » : le titre et sa phrase, sur une même ligne, passent derrière le haut du paysage (derriere) ; 18 h 34 : « le titre plus petit et par dessus » : il est maintenant devant l’image, entier, le pied des lettres sur elle ; --tfp : ce qui déborde sur l’image */
+        '.tf-te{position:relative;box-sizing:border-box;padding-top:26px;display:flex;align-items:flex-end;gap:36px;overflow:hidden;white-space:nowrap;z-index:1;pointer-events:none;--tfp:34px;padding-bottom:var(--tfp);margin-bottom:calc(-1*var(--tfp))}html.tf-im .tf-te{visibility:hidden}.tf-ti{flex:none;margin:0;font:400 56px/1.1 "Libre Caslon Display","EB Garamond","Noto Serif SC",serif;color:#26221E;letter-spacing:-.005em}.tf-ti em{font:italic 400 1.02em/1 "EB Garamond","Noto Serif SC",serif}.tf-st{flex:none;margin:0;font:italic 400 24px/1.3 "EB Garamond","Noto Serif SC",serif;color:#62584E}.tf-st:lang(zh){font-style:normal}.tf-st br{display:none}html.ev-b .tf-ti{color:var(--ev-e,#23385C)}html.ev-b .tf-st{color:var(--ev-e2,#3E5072)}' +
+        '@media (max-width:759px){.tf-te{padding-top:8px;gap:12px;--tfp:18px}.tf-ti{font-size:30px}.tf-st{font-size:14px;line-height:1.12}.tf-st br{display:inline}}' +
         /* le socle : la feuille de la rubrique suivante, qui monte sur la fin de chaque partie, se pose sous la ligne des boutons, au lieu de la couper */
         '.tf.tf-so{padding-bottom:72px}@media (max-width:760px){.tf.tf-so{padding-bottom:20px}}' +
         /* la vue immersive (24 décembre) : le cadre passe devant toute la page. Le reste s'efface, pour qu'on n'en voie rien autour, ni sous les barres du navigateur */

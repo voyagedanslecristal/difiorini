@@ -9,18 +9,18 @@
       /* un rectangle aux bouts ronds : la distance à son bord (négative dedans) et la direction du bord le plus proche */
       'vec3 cad(vec2 p,vec2 h,float r){vec2 q=abs(p)-h+r,s=vec2(p.x<0.?-1.:1.,p.y<0.?-1.:1.),m=max(q,0.);float l=length(m);return vec3(l+min(max(q.x,q.y),0.)-r,s*(l>.001?m/l:q.x>q.y?vec2(1.,0.):vec2(0.,1.)));}' +
       'vec3 tx(vec2 p){return texture2D(S,clamp(p/R,.002,.998)).rgb;}' +
-      /* la peinture au travers : à peine adoucie, ses trois couleurs un rien séparées là où le verre la courbe */
-      'vec3 vu(vec2 p,vec2 o,float b){vec3 c=vec3(0.);float w=0.;for(int i=0;i<13;i++){float f=float(i),a=f*2.39996,r=sqrt(f/12.)*b,g=1.-.04*f;vec2 q=p+vec2(cos(a),sin(a))*r;c+=g*vec3(tx(q+o*.84).r,tx(q+o).g,tx(q+o*1.16).b);w+=g;}return c/w;}' +
-      /* 1er janvier 2027, Laura-Rachel : « tous les onglets en verre doivent être identiques, et plus élégants », carrés, sans bords arrondis : la plaque du Fil des âges (frise/verre.js, CAP), trait pour trait */
-      'float omb(vec2 p,vec4 q){vec3 a=cad(p-q.xy-vec2(0.,8.*D),q.zw-vec2(7.*D,3.*D),0.),b=cad(p-q.xy-vec2(0.,1.*D),q.zw,0.);return .2*exp(-max(a.x,0.)/(8.*D))+.16*exp(-max(b.x,0.)/(.9*D));}' +
-      'void main(){vec2 p=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y);vec3 g=cad(p-C.xy,C.zw,0.);float d=g.x;vec2 n=g.yz,e=(p-C.xy)/C.zw;' +
-      ' float om=omb(p,C)*smoothstep(-.5,.5,d)*(1.-smoothstep(12.*D,19.*D,d));vec4 ex=vec4(vec3(.20,.15,.10)*om,om);if(d>1.){gl_FragColor=ex;return;}' +
-      ' float t=clamp(-d/(7.*D),0.,1.),m=1.-t;vec3 c=vu(C.xy+(p-C.xy)/1.02,n*m*m*15.*D,mix(2.2,.5,m)*D);' +
-      /* la plaque ne blanchit que ce qui est sombre derrière le mot */
-      ' float lu=dot(c,vec3(.3,.59,.11)),li=smoothstep(.84,.44,lu);c=mix(c,vec3(1.,.98,.94),(.16+.34*li+.2*smoothstep(.4,.1,lu)+.12*H)*mix(1.,.88,m));' +
-      ' c*=1.-.13*exp(min(d,0.)/(2.2*D))*(.35+.65*max(n.y,0.));c=mix(c,vec3(.80,.88,.83),.38*smoothstep(-3.*D,-1.6*D,d)*smoothstep(.35,.95,n.y));' +
-      ' float u=abs(e.x+e.y)*.5,f=exp(-pow((d+.6*D)/(.46*D),2.));c+=f*mix(.14+.86*u*u*u*u,1.,.75*H);' +
-      ' float a=clamp(.5-d,0.,1.);gl_FragColor=vec4(clamp(c,0.,1.)*a,a)+ex*(1.-a);}';
+      /* la plaque lumineuse du Fil des âges (frise/verre.js, CAP), trait pour trait : « Verre seul et flèche », choisi par Laura-Rachel le 1er janvier 2027, 18 h 33 */
+    'vec3 vu(vec2 p,vec2 o,float H){vec3 c=vec3(0.),g=vec3(0.);float w=0.,v=0.;for(int i=0;i<12;i++){float f=float(i),a=f*2.39996,k=exp(-f/7.);vec2 q=p+o+vec2(cos(a),sin(a))*sqrt(f/11.)*3.6*D;c+=k*tx(q);w+=k;}' +
+    'for(int i=0;i<26;i++){float f=float(i)+.5,a=f*2.39996,k=exp(-f/13.);vec2 q=p+o+vec2(cos(a),sin(a))*sqrt(f/26.)*14.*D;g+=k*tx(q);v+=k;}return mix(c/w*.45+g/v*.55,c/w,H);}' +
+    'vec4 omb(vec2 p,vec4 q,float n){vec2 e=(p-q.xy)/q.zw;vec3 a=cad(p-q.xy-vec2(0.,6.*D),q.zw-vec2(6.*D,0.),0.);float s=.21*(1.-smoothstep(-9.*D,10.*D,a.x))*mix(1.,1.7,n),y=(p.y-q.y-q.w)/D-3.,u=e.x*.5+.5,k=.26*exp(-pow((u-.64)/.16,2.))*exp(-y*y/8.)*(1.-.7*n);' +
+    'return vec4(mix(vec3(.20,.14,.08),vec3(.01,.02,.06),n)*s,s)*(1.-k)+vec4(vec3(1.,.94,.80)*k,k);}' +
+    'vec3 mat(vec3 c,vec2 p,vec4 C,float M,float n){vec3 W=vec3(1.,.988,.962);vec2 h=C.zw/D,q=(p-C.xy)/D;float u=q.x/h.x*.5+.5,z=q.y/h.y*.5+.5,t=q.y+h.y,b=h.y-q.y,j=1.-n;' +
+    'float l=dot(c,vec3(.333));c=clamp(vec3(l)+(c-l)*mix(1.9,1.,n),0.,1.);float x=pow((u-.5)/.62,2.)+pow((z-.42)/.72,2.);c=mix(c,W,(.50+.20*exp(-x*1.1)+.10*M)*j);c=mix(c,c*vec3(.44,.50,.62)+vec3(.03,.045,.09)+.07*M,n);' +
+    'float o=u+.28*(1.-z),s=(.42*exp(-pow((o-.34)/.17,2.))+.20*exp(-pow((o-.80)/.035,2.)))*(.95-.6*z);c=mix(c,W,s*mix(1.,.3,n));' +
+    'c=mix(c,W,exp(-t/1.1)*(.25+.65*exp(-pow((u-.25)/.28,2.)))*mix(1.,.55,n));c=mix(c,W,exp(-pow((b-2.3)/1.1,2.))*(.10+.75*exp(-pow((u-.66)/.17,2.))+.15*M)*mix(1.,.6,n));' +
+    'return c*(1.-.8*clamp(1.-b/.8,0.,1.)*(1.-vec3(.58,.68,.64))*j);}' +
+    'void main(){vec2 p=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y);float d=cad(p-C.xy,C.zw,0.).x;vec4 ex=omb(p,C,0.)*(1.-smoothstep(13.*D,19.*D,d));if(d>1.){gl_FragColor=ex;return;}' +
+    'vec2 q=(p-C.xy)/D,h=C.zw/D,r=max(1.-(h-abs(q))/6.5,0.),o=sign(q)*r*r*vec2(17.,15.)*D;vec3 c=mat(vu(p,o,0.),p,C,H,0.);float a=clamp(.5-d,0.,1.);gl_FragColor=vec4(clamp(c,0.,1.)*a,a)+ex*(1.-a);}';
 
   window.TB_VERRE = function (bt, src) {
     var cv = document.createElement('canvas'), gl = null, U = {}, mort = false, F = document.createElement('canvas'), f = F.getContext('2d'), h = 0, but = 0, calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
