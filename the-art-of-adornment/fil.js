@@ -125,9 +125,10 @@
   function trace(o) {
     var t = o.t.y, f = o.f.y, w = o.w.y, h = Math.min(22, Math.max(8, o.h * 1.5), (f - t) / 2.5), d = '';
     if (w > 8) d = 'M-3 ' + f2(t) + 'C6 ' + f2(t + h * .3) + ' ' + f2(w - 12) + ' ' + f2(t + h * .26) + ' ' + f2(w - 5) + ' ' + f2(t + h * .52) + 'Q' + f2(w) + ' ' + f2(t + h * .7) + ' ' + f2(w) + ' ' + f2(t + h) + 'V' + f2(f - h) + 'Q' + f2(w) + ' ' + f2(f - h * .7) + ' ' + f2(w - 5) + ' ' + f2(f - h * .52) + 'C' + f2(w - 12) + ' ' + f2(f - h * .26) + ' 6 ' + f2(f - h * .3) + ' -3 ' + f2(f);
-    if (Z && w > 8) {   /* un onglet mince aux deux angles souples ; 1 : une lame de verre, 2 : un papier fin */
-      if (Z === 1) { o.g.style.cssText = 'top:' + f2(t) + 'px;height:' + f2(f - t) + 'px;width:' + f2(w) + 'px'; }
-      var R = Math.min(13, (f - t) / 3), q1 = R * .28; d = 'M-3 ' + f2(t) + 'H' + f2(w - R) + 'C' + f2(w - q1) + ' ' + f2(t) + ' ' + f2(w) + ' ' + f2(t + q1) + ' ' + f2(w) + ' ' + f2(t + R) + 'V' + f2(f - R) + 'C' + f2(w) + ' ' + f2(f - q1) + ' ' + f2(w - q1) + ' ' + f2(f) + ' ' + f2(w - R) + ' ' + f2(f) + 'H-3';
+    if (Z && w > 8) {   /* un onglet de dossier, mince, aux deux bords penchés (17 h 52, « plus comme des onglets, avec bordure penchée ») ; 1 : verre, 2 : papier fin */
+      var a = t - 3, z = f + 3, p = Math.min(13, Math.max(6, o.h * .9)), L = Math.hypot(w, p), R = 6, ux = w / L * R, uy = p / L * R;
+      var forme = function (a, z) { return 'M-3 ' + f2(a - 3 * p / w) + 'L' + f2(w - ux) + ' ' + f2(a + p - uy) + 'Q' + f2(w) + ' ' + f2(a + p) + ' ' + f2(w) + ' ' + f2(a + p + R) + 'V' + f2(z - p - R) + 'Q' + f2(w) + ' ' + f2(z - p) + ' ' + f2(w - ux) + ' ' + f2(z - p + uy) + 'L-3 ' + f2(z + 3 * p / w); }; d = forme(a, z);
+      if (Z === 1) { o.g.style.clipPath = o.g.style.webkitClipPath = 'path("' + forme(a + 30, z + 30) + 'Z")'; }
     }
     for (var b = o.v.firstChild; b; b = b.nextSibling) b.setAttribute('d', d);
   }

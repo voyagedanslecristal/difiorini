@@ -62,9 +62,10 @@ html:is(.fvz1,.fvz2) :is(.fv-oh,.fv-o3){display:none}
 html.fvz2 .fv-o2{stroke:rgba(60,42,22,.05);stroke-width:2;transform:translate(.5px,1px)}
 html.fvz2 .fv-of{fill:#F4EEE1}
 html.fvz2 .fv-on{fill:#FFFDF8}
-html.fvz2 .fv-li{stroke:rgba(70,54,36,.28);stroke-width:.5}
-html.fvz1 :is(.fv-o2,.fv-li,.fv-on){display:none}
+html.fvz2 .fv-li{stroke:rgba(70,54,36,.36);stroke-width:.55}
+html.fvz1 :is(.fv-o2,.fv-on){display:none}
+html.fvz1 .fv-li{stroke:rgba(255,255,255,.95);stroke-width:1.1}
 html.fvz1 .fv-of{fill:transparent}
-.fv-v{position:absolute;left:0;box-sizing:border-box;border-radius:0 11px 11px 0;background:linear-gradient(90deg,rgba(248,243,233,.8),rgba(250,246,238,.68));-webkit-backdrop-filter:blur(14px) saturate(1.2) brightness(1.3);backdrop-filter:blur(14px) saturate(1.2) brightness(1.3);box-shadow:inset -.8px 0 0 rgba(255,255,255,.95),inset 0 .8px 0 rgba(255,255,255,.8),inset 0 -.6px 0 rgba(255,255,255,.4),0 0 0 .5px rgba(74,62,46,.2),1px 3px 9px -3px rgba(44,36,26,.3);transition:background-color .5s}
+.fv-v{position:absolute;left:0;top:-30px;width:60px;height:calc(100% + 60px);background:rgba(249,244,235,.74);-webkit-backdrop-filter:blur(14px) saturate(1.2) brightness(1.3);backdrop-filter:blur(14px) saturate(1.2) brightness(1.3);transition:background-color .5s}
 .fv-v.on{background-color:rgba(255,253,248,.86)}
 .fv-v.no{display:none}
