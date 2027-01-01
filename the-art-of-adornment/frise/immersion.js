@@ -10,6 +10,8 @@
   if (!/[?&]hb=8/.test(location.search) || !window.__zst) return;
   var T = { fr: ['Voir en immersion', 'Immersion', 'Sortir', 'Échap'], en: ['Immersive view', 'Immersion', 'Exit', 'Esc'], it: ['Vista immersiva', 'Immersione', 'Esci', 'Esc'], zh: ['沉浸观看', '沉浸', '退出', 'Esc'] };
   var LG = (location.search.match(/[?&]l=([a-z]{2})/) || [])[1] || 'fr';
+  /* le premier mot en romain, la suite en italique, comme les titres */
+  function dit(t) { return '<span>' + t.replace(/^(\S+) (.+)$/, '$1 <em>$2</em>') + '</span>'; }
   function mots() { return T[LG] || T.fr; }
   function el(t, c) { var e = d.createElement(t); if (c) e.className = c; return e; }
   var css = el('style'); css.textContent =
@@ -32,14 +34,14 @@
   var B = el('button', 'zim'), S = el('button', 'zso'), V = el('i', 'zvo'), on = false, f0 = -1, tv = 0, tc = 0; B.type = S.type = 'button';
   function ecris() {
     var m = mots(), kb = !doigt && !seul ? '<kbd>' + m[3] + '</kbd>' : '';
-    B._l = [m[0], m[1]]; B.textContent = m[0]; B.setAttribute('aria-label', m[0]); S.innerHTML = '<span>' + m[2] + '</span>' + kb; S.setAttribute('aria-label', m[2]); pose();
+    B._l = [m[0], m[1]]; B.innerHTML = dit(m[0]); B.setAttribute('aria-label', m[0]); S.innerHTML = '<span>' + m[2] + '</span>' + kb; S.setAttribute('aria-label', m[2]); pose();
   }
   d.body.appendChild(V); d.body.appendChild(S);
   /* sa place : la plaque au téléphone, la ligne sous la plaque ailleurs. Au téléphone, le libellé se raccourcit si les deux ne tiennent pas sur le rang */
   function pose() {
     var tel = innerWidth <= 760, M = d.querySelector('.hbk .hbm'), z = window.__zpil; if (!M || !B._l) return;
     if (tel && !window.__socle) { if (B.parentNode !== M) M.appendChild(B); var E = M.querySelector('.hbe'); B.textContent = B._l[0]; if (E && B.offsetWidth && B.offsetLeft < E.offsetLeft + E.offsetWidth + 6) B.textContent = B._l[1]; }
-    else if (z) { if (B.parentNode !== z) z.appendChild(B); var t = B._l[tel && !window.__socle ? 1 : 0]; if (B.textContent !== t) B.textContent = t; }
+    else if (z) { if (B.parentNode !== z) z.appendChild(B); var t = B._l[tel && !window.__socle ? 1 : 0]; if (B.textContent !== t) B.innerHTML = dit(t); }
   }
   /* la brume : la couleur de celle du paysage où l'on est */
   function brume() { var c = window.ZPAY && window.ZPAY.br; V.style.background = c ? 'rgb(' + c + ')' : ''; V.classList.add('on'); clearTimeout(tv); tv = setTimeout(leve, 2600); }
