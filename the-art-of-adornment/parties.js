@@ -402,9 +402,9 @@
   function sousLame(e) { return e._evb != null ? e._evb : petitE() ? 14 : 20; }
   /* la partie d'avant qui se voit : le mot du jour, caché sur la une, ne compte pas */
   function avant(i) { for (i--; i >= 0 && !CQ[i].els[0].offsetHeight; i--); return CQ[i]; }
-  function depasse(c, av) { var e = c.els[0]; if (c.sec && e._ev != null) return -e._ev;   /* les encarts sous verre (encart-verre.js) : la feuille est une lame, son bord passe au bas des lettres du titre */
+  function depasse(c, av) { var e = c.els[0]; if (c.sec && window.TAOA_EV === '4') return 36; if (c.sec && e._ev != null) return -e._ev;   /* les encarts sous verre (encart-verre.js) : la feuille est une lame, son bord passe au bas des lettres du titre */
     /* la rubrique qui suit une lame commence 26 px sous elle, pour que le verre et son ombre restent entiers */
-    if (!petitE() && !c.sec && av && av.sec && av.els[0]._ev != null) { var n = repos(e), b = -1e9; av.els.forEach(function (x) { var q = repos(x); if (q.h > 0) b = Math.max(b, q.bas); }); return Math.max(8, Math.min(70, Math.round((n.haut - b - sousLame(av.els[0]) - 26) / n.z))); }
+    if (!petitE() && !c.sec && av && av.sec && av.els[0]._ev != null) { var n = repos(e), b = -1e9; av.els.forEach(function (x) { var q = repos(x); if (q.h > 0) b = Math.max(b, q.bas); }); return Math.max(8, Math.min(70, Math.round((n.haut - b - (window.TAOA_EV === '4' ? 0 : sousLame(av.els[0])) - 26) / n.z))); }
     if (!petitE()) return c.sec ? 36 : 70; return c.sec ? (e.classList.contains('tf') ? 0 : 36) : c.sel ? 29 : e.querySelector('.mj.n2') ? 6 : 2; }
   function poseCalques() {
     CQ.forEach(function (c, i) { if (!c.f) return; var e = c.els[0], av = avant(i), D = c.d = depasse(c, av), pt = petitE();
@@ -441,7 +441,9 @@
     var pres = function (c) { return c.T - y < 3.5 * H && c.B - y > -2.5 * H; };
     CQ.forEach(function (c, i) { if (!c.f || c.T == null) return; c.y0 = c.T - (c.d || 0); c.S = 0;
       if (!pres(c)) c.els.forEach(function (e) { GL.non(e, 'entre'); GL.non(e, 'sous'); });
-      if (c.sec) return;
+      /* 1er janvier 2027, sur le fond grège (« il n'y a plus le calque ») : la feuille d'une partie en plus passe de nouveau par-dessus la fin de sa rubrique, qui ralentit dessous */
+      if (c.sec) { var p0 = window.TAOA_EV === '4' && (petitE() ? avant(i) : CQ[i - 1]); if (!p0) return; c.S = H * .55; var k0 = Math.min(petitE() ? 60 : 90, (p0.h || H) * .2);
+        if (pres(p0)) p0.els.forEach(function (e) { GL.va(e, 'sous', 'translate', 0, Math.round(k0), c.y0 - c.S, c.y0, ease); }); return; }
       if (pres(c)) c.els.forEach(function (e) { GL.va(e, 'entre', 'transform', 34, 0, c.y0 - H, c.y0, ease); });
       var sous = petitE() ? avant(i) : CQ[i - 1]; if (!sous) return;
       var S = c.S = Math.max(H * 0.3, Math.min(H * 0.62, (sous.sec ? H * 0.5 : (sous.h || H) - H * 0.06))), K = Math.min(S * 0.55, (c.h || H) * 0.8, sous.sec ? (sous.h || H) * 0.25 : H);
@@ -452,7 +454,7 @@
   var derY = null, derR = 0;
   function pasClarte() {
     if (scrollY === derY) return; derY = scrollY; var H = GL.H(); if (Math.abs(derY - derR) > H * .5) reperes();
-    CQ.forEach(function (c) { if (!c.f || c.y0 == null) return; var top = c.y0 - derY, a = (c.S ? ease((c.S - top) / c.S) : ease((H - top) / H)).toFixed(2); if (a === c.a) return; c.a = a; c.f.style.setProperty('--gp-a', a); if (c.om) c.om.style.setProperty('--gp-a', a); });
+    CQ.forEach(function (c) { if (!c.f || c.y0 == null) return; var top = c.y0 - derY, a = (c.S ? ease((c.S - top) / c.S) : ease((H - top) / H)).toFixed(2); if (a === c.a) return; c.a = a; c.f.style.setProperty('--gp-a', a); if (c.om) c.om.style.setProperty('--gp-a', a); var g = c.sec && c.els[0].querySelector(':scope>.gr-f'); if (g) g.style.setProperty('--gp-a', a); });
   }
   function pasCalques() {
     if (lie()) return pasClarte();
@@ -466,6 +468,8 @@
       }
       c.f.style.setProperty('--gp-a', a.toFixed(4)); if (c.om) c.om.style.setProperty('--gp-a', a.toFixed(4));
       var sx = c.sec && CQ_V === '4' ? (c.f.dataset.s === '1' ? 1 : -1) : 0;
+      if (c.sec && window.TAOA_EV === '4') { if (!sous) return; var s4 = H * .55, d4 = ease(cl((s4 - top) / s4)), g4 = c.els[0].querySelector(':scope>.gr-f'); if (g4) g4.style.setProperty('--gp-a', d4.toFixed(4)); if (c.om) c.om.style.setProperty('--gp-a', d4.toFixed(4));
+        sous.els.forEach(function (e) { e.style.translate = d4 > 0 ? '0 ' + (d4 * Math.min(petitE() ? 60 : 90, (sous.h || H) * .2)).toFixed(1) + 'px' : ''; }); return; }   /* sur le fond grège : comme dans reperes() */
       if (EV() && c.sec) return;   /* encart-verre.js : l'encart est sur le papier de sa rubrique, rien ne glisse par-dessus rien ; seule sa lame monte */
       /* 5, 6 · la feuille se dépose : elle arrive un peu plus près de l'œil, puis descend sur la page */
       if (c.sec && CQ_P) { c.els.forEach(function (e) { e.style.transformOrigin = '50% 0'; e.style.transform = a < 1 ? 'translateY(' + ((1 - a) * 30).toFixed(2) + 'px) scale(' + (1 + (1 - a) * 0.04).toFixed(4) + ')' : ''; }); }

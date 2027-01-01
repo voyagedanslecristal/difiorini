@@ -5,9 +5,10 @@
    data-mots, sur la balise : seulement les mots, et les ors écrits restent des ors (le Fil des âges). */
 (function () {
   'use strict';
-  if (!/[?&]encre=bleu/.test(location.search)) return;
-  window.TAOA_ENCRE = '35,56,92'; var MOTS = document.currentScript && document.currentScript.hasAttribute('data-mots');
-  var A = [35, 56, 92], B = [92, 108, 136], C = /#[0-9a-f]{6}\b|#[0-9a-f]{3}\b|rgba?\([^()]*\)/gi, ECRIT = /^(color|-webkit-text-fill-color|caret-color|text-decoration-color)$/, TRAIT = /^(--|fill$|stroke$|background|border|outline|column-rule)/;
+  /* 1er janvier 2027 : ?encre=noir fait de même avec le noir des encarts sur fond grège (grege.css) ; les dates dorées, trop pâles sur le grège, s'écrivent en noir aussi */
+  var NOIR = /[?&]encre=noir/.test(location.search); if (!NOIR && !/[?&]encre=bleu/.test(location.search)) return;
+  window.TAOA_ENCRE = NOIR ? '23,20,18' : '35,56,92'; var MOTS = document.currentScript && document.currentScript.hasAttribute('data-mots');
+  var A = NOIR ? [23, 20, 18] : [35, 56, 92], B = NOIR ? [66, 58, 50] : [92, 108, 136], C = /#[0-9a-f]{6}\b|#[0-9a-f]{3}\b|rgba?\([^()]*\)/gi, ECRIT = /^(color|-webkit-text-fill-color|caret-color|text-decoration-color)$/, TRAIT = /^(--|fill$|stroke$|background|border|outline|column-rule)/;
   function bleu(t, ecrit) {
     var m, a = null; if (t.charAt(0) === '#') { m = t.slice(1); if (m.length === 3) m = m.replace(/./g, '$&$&'); m = [parseInt(m.slice(0, 2), 16), parseInt(m.slice(2, 4), 16), parseInt(m.slice(4), 16)]; }
     else { m = t.match(/[\d.]+/g); if (!m || m.length < 3) return t; a = m[3] === undefined ? null : m[3]; m = m.slice(0, 3).map(Number); }

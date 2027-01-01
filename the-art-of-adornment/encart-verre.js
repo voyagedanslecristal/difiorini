@@ -12,7 +12,7 @@
   'use strict';
   var V = window.TAOA_EV || '0', B = window.TAOA; if (V === '0' || !B || !B.host || !window.MutationObserver) return;
   var host = B.host, H = document.documentElement, calme = matchMedia('(prefers-reduced-motion:reduce)'), petit = matchMedia('(max-width:760px)'), verre = V !== '2', bleu = V !== '3';
-  H.classList.add('ev'); H.classList.toggle('ev-v', verre); H.classList.toggle('ev-b', bleu); if (bleu) window.TAOA_ENCRE = '35,56,92';
+  H.classList.add('ev'); H.classList.toggle('ev-v', verre); H.classList.toggle('ev-b', bleu); if (bleu && V !== '4') window.TAOA_ENCRE = '35,56,92';
   /* 31 décembre : « la partie en verre est étrangement centrée » ; la lame est allée un jour d'un bord à l'autre. 1er janvier 2027, Laura-Rachel : « c'était mieux avant, quand la vitre était séparée, mais améliore la. Peut-être sans coins arrondis ».
      La vitre est de nouveau détachée, à angles droits, avec le même écart des deux côtés de ce qu'on voit : à gauche depuis la bande des rubriques, à droite depuis le bord de la fenêtre. */
   if (!verre) return;   /* à l'encre bleue seule, tout est dans la feuille de style */
