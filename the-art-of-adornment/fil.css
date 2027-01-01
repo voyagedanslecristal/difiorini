@@ -39,3 +39,14 @@ html.fv-vu .fv-n,html.fv-vu .fv-e.on{pointer-events:auto}
    la barre du haut se prolonge à gauche, dans le même verre dépoli, du bord de la fenêtre jusqu'après les noms : le menu forme une équerre.
    Refusés : la bande de lin plus ou moins claire, le calque fondu, le calque sous la seule partie ouverte, la feuille posée avec son ombre. */
 .fv-g{position:absolute;left:0;top:var(--fv-h,48px);height:calc(100vh - var(--fv-h,48px));width:calc(var(--fv-n) + 21px);background:rgba(239,229,211,.84);-webkit-backdrop-filter:blur(16px) saturate(1.15);backdrop-filter:blur(16px) saturate(1.15);box-shadow:1px 0 0 rgba(60,48,34,.1)}
+
+/* ───── à l'essai, 1er janvier : « une alternative tout aussi élégante, avec des étiquettes comme d'un dossier ». Des onglets de papier, tenus au bord de la fenêtre ; ni bande, ni trait */
+html.fv-o .fv-g{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+html.fv-o :is(.fv-l,.fv-r){display:none}
+.fv-t{position:absolute;left:0;top:0;width:60px;height:100%;overflow:visible;pointer-events:none}
+html.fv-vu .fv-t path{pointer-events:auto;cursor:pointer}
+.fv-of{fill:#E9DEC8;stroke:rgba(70,54,36,.3);stroke-width:1;transition:fill .5s}
+.fv-om{fill:rgba(50,36,20,.08);transform:translate(1.5px,2px)}
+.fv-t g:hover .fv-of{fill:#EFE6D3}
+.fv-t .on .fv-of{fill:#FBF7EC;stroke:rgba(70,54,36,.36)}
+.fv-t .on .fv-om{fill:rgba(50,36,20,.13);transform:translate(2px,3px)}
