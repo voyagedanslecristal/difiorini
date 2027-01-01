@@ -12,7 +12,8 @@ html.gr #host .pv-ct>:is(.up-pi,.tg-at,.iv,.nv.bz-nv),html.gr #host .pv-ct>.nv:h
 html.gr #host .pv-ct>.gp-cq>.gr-f{position:absolute;left:50%;width:400vw;margin:0 0 0 -200vw;top:-36px;bottom:-90px;z-index:-3;-webkit-mask:linear-gradient(to top,transparent,#000 85px);mask:linear-gradient(to top,transparent,#000 85px);background:rgba(215,206,191,calc(.5 + .5*var(--gp-a,1)));pointer-events:none}
 html.gr #host .pv-ct>:is(.up-pi,.iv)>.gr-f{-webkit-backdrop-filter:blur(1.4px);backdrop-filter:blur(1.4px)}
 html.gr.gpl #host .pv-ct>:is(.up-pi,.tg-at,.iv,.nv.bz-nv)>.gp-om{display:block!important;top:-36px;z-index:-3}
-html.gr.gpl #host .pv-ct>.tf>.gp-om{display:block!important;top:-24px;z-index:-3}
+/* « il ne faut pas d'encart de plus là, la frise EST l'encart » : ni feuille ni ombre derrière son titre */
+html.gr.gpl #host .pv-ct>.tf>:is(.gp-om,.gp-fe){display:none!important}
 /* la catégorie qui suit passe de même sur le grège */
 html.gr.gp #host .pv-ct>.pv-rs>.gp-fe{background:rgba(242,235,220,calc(.5 + .5*var(--gp-a,1)))!important}
 /* le Voyage : sa barre, au pied du tableau, en grège plein, écrite à l'encre */
