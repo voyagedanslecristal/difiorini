@@ -40,15 +40,19 @@ html.fv-vu .fv-n,html.fv-vu .fv-e.on{pointer-events:auto}
    Refusés : la bande de lin plus ou moins claire, le calque fondu, le calque sous la seule partie ouverte, la feuille posée avec son ombre. */
 .fv-g{position:absolute;left:0;top:var(--fv-h,48px);height:calc(100vh - var(--fv-h,48px));width:calc(var(--fv-n) + 25px);background:rgba(239,229,211,.84);-webkit-backdrop-filter:blur(16px) saturate(1.15);backdrop-filter:blur(16px) saturate(1.15);box-shadow:1px 0 0 rgba(60,48,34,.1)}
 
-/* les étiquettes (1er janvier, « avec des étiquettes comme d'un dossier ») : un filet fin autour de chaque rubrique, l'ivoire pour celle qui est ouverte ; elles remplacent le trait */
+/* les onglets (1er janvier, « avec des étiquettes comme d'un dossier », « les onglets de tout à l'heure sont mieux, mais rends les plus beaux ») */
 .fv-l,.fv-r{display:none}
+.fv-g{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
 .fv-t{position:absolute;left:0;top:0;width:60px;height:100%;overflow:visible;pointer-events:none}
-html.fv-vu .fv-t path{pointer-events:auto;cursor:pointer}
-.fv-of{fill:rgba(255,252,244,.34);stroke:rgba(70,54,36,.3);stroke-width:.75;transition:fill .5s}
-.fv-t g:hover .fv-of{fill:rgba(255,252,244,.7)}
-.fv-t .on .fv-of{fill:#FDFAF2;stroke:rgba(70,54,36,.5)}
-/* à l'essai */
-html.fvz1 .fv-g{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
-html.fvz1 .fv-of{fill:#F3EBDB;stroke:rgba(70,54,36,.34)}
-html.fvz4 .fv-t g:not(.on) .fv-of{fill:transparent;stroke:transparent}
-html.fvz3 .fv-of{stroke-width:.6}
+.fv-do{fill:#E6DBC6}
+.fv-li,.fv-of{stroke:rgba(70,54,36,.36);stroke-width:.75}
+.fv-li{fill:none}
+html.fvz1 .fv-t g :is(.fv-o3,.fv-o2,.fv-oh){display:none}
+html.fvz1 .fv-t g .fv-of{stroke:none!important}
+.fv-of{fill:url(#fvp)}
+html.fv-vu .fv-of{pointer-events:auto;cursor:pointer}
+/* l'ombre, sans filtre : deux traits larges, à peine teintés ; et un fil de lumière à l'intérieur du bord */
+.fv-o3,.fv-o2{fill:none;stroke:rgba(60,42,22,.035);stroke-width:9;transform:translate(.5px,1.5px)}
+.fv-o2{stroke:rgba(60,42,22,.06);stroke-width:4}
+.fv-oh{fill:none;stroke:rgba(255,255,255,.75);stroke-width:1;transform:translate(-1px,0)}
+.fv-t .on .fv-of{fill:url(#fvi);stroke:rgba(70,54,36,.5)}

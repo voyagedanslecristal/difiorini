@@ -19,7 +19,7 @@
      Choisi : une seule colonne, plus fine, de grands blancs, la rubrique ouverte seule en rouge, l'encart plus petit, à l'encre. Refusés : la lame de verre, le signe +, le filet, les parenthèses, la branche, les points, les deux colonnes, les cases. */
   /* puis, 1er janvier, « avec des étiquettes comme d'un dossier » : « j'aime bien les étiquettes », de petites étiquettes droites d'un filet fin, une par rubrique, ivoire pour celle qui est ouverte, son encart dedans.
      Refusés : les onglets ronds et ombrés, les fiches en biais, la feuille à encoches. Non choisi : l'onglet d'un seul trait. */
-  var O = [], Z = +(/[?&]sz=([1-4])/.exec(location.search) || [])[1] || 0; if (Z) H.classList.add('fvz' + Z);   /* à l'essai : 1 sans bande, 2 coins coupés, 3 double filet, 4 la seule partie ouverte */
+  var O = [], Z = +(/[?&]sz=([12])/.exec(location.search) || [])[1] || 1, SP = Z === 1 ? 6 : 0; if (Z) H.classList.add('fvz' + Z);   /* à l'essai, « les onglets de tout à l'heure sont mieux, mais rends les plus beaux » : 1 un seul trait qui dessine tous les onglets, 2 des onglets glissés l'un sous l'autre */
   window.TAOA_SEUIL = function () { return large.matches ? innerHeight * .45 : B.nav.getBoundingClientRect().height + 110; };
   var R = ['heritage', 'diamonds', 'markets', 'maisons', 'clients'], EN = [
     ['heritage', '.tf', { fr: 'Le Fil des âges', en: 'The Thread of Ages', it: 'Il filo delle età', zh: '时光之线' }],
@@ -106,22 +106,26 @@
   /* les étiquettes : une par rubrique, et une au pied pour la visite ; l'ouverte, plus claire, porte son encart */
   function etiquettes(g, sans) {
     var ns = 'http://www.w3.org/2000/svg';
-    if (!O.length) { var sv = document.createElementNS(ns, 'svg'); sv.setAttribute('class', 'fv-t'); ax.insertBefore(sv, ax.firstChild); P.concat([null]).forEach(function (p) { var gr = document.createElementNS(ns, 'g'), b = gr.appendChild(document.createElementNS(ns, 'path')); b.setAttribute('class', 'fv-of'); sv.appendChild(gr); if (p) gr.addEventListener('click', function () { aller(p); }); O.push({ gr: gr, b: b, t: { y: 0, v: 0 }, f: { y: 0, v: 0 }, w: { y: 0, v: 0 }, neuf: true }); }); }
-    var c = Math.min(10, g / 2 - 2);
+    if (!O.length) { var sv = document.createElementNS(ns, 'svg'); sv.setAttribute('class', 'fv-t'); ax.insertBefore(sv, ax.firstChild);
+      sv.innerHTML = '<defs><linearGradient id="fvp" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="34" y2="0"><stop offset="0" stop-color="#E6DBC6"/><stop offset="1" stop-color="#F0E8D9"/></linearGradient><linearGradient id="fvi" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="34" y2="0"><stop offset="0" stop-color="' + (Z === 1 ? '#E6DBC6' : '#F7F1E4') + '"/><stop offset=".42" stop-color="#FBF7ED"/><stop offset="1" stop-color="#FFFDF7"/></linearGradient></defs><path class="fv-do"/><path class="fv-o3 fv-c"/><path class="fv-o2 fv-c"/>'; P.concat([null]).forEach(function (p) { var gr = document.createElementNS(ns, 'g'), pp = ['fv-o3', 'fv-o2', 'fv-of', 'fv-oh'].map(function (c) { var b = gr.appendChild(document.createElementNS(ns, 'path')); b.setAttribute('class', c); return b; }); sv.appendChild(gr); if (p) gr.addEventListener('click', function () { aller(p); }); O.push({ gr: gr, pp: pp, t: { y: 0, v: 0 }, f: { y: 0, v: 0 }, w: { y: 0, v: 0 }, neuf: true }); }); }
+    var c = Z === 2 ? g / 2 + Math.min(8, g / 5) : g / 2 - 1.5;
     O.forEach(function (o, n) {
       var p = P[n], on = p ? n === I && !V : !!V, m = p ? p.m : V ? Q[V - 1].o : null, e = on && p && p.e[J]; o.on = on; if (!m) { o.w.b = 0; o.t.b = X + 10; o.f.b = X + 26; } else {
-        o.t.b = m.b - (p ? c : 0); o.f.b = m.b + m.h + (p ? c : Math.min(c, 20)); if (e) o.f.b = Math.max(o.f.b, e.o.b + e.o.h + (sans ? 8 : c)); o.w.b = on && sans ? 47 : 30; }
+        o.t.b = m.b - (p ? c : 10); o.f.b = m.b + m.h + (p ? c : Math.min(c, 18)); if (e) o.f.b = Math.max(o.f.b, e.o.b + e.o.h + (sans ? 8 : c)); o.w.b = on ? sans ? 50 : 42 : 34; }
       o.gr.setAttribute('class', on ? 'on' : '');
     });
+    var sv0 = O[0].gr.parentNode; for (var k = O.length; k--;) sv0.appendChild(O[k].gr); sv0.appendChild(O[V ? P.length : I].gr); if (Z === 1) ['fv-li', 'fv-oh'].forEach(function (c) { var l = q('.' + c + '.fv-c', sv0) || document.createElementNS(ns, 'path'); l.setAttribute('class', c + ' fv-c'); sv0.appendChild(l); });
   }
   function f2(x) { return x.toFixed(2); }
-  function carre(x, t, w, f) { return 'M' + x + ' ' + f2(t) + 'H' + f2(w) + 'V' + f2(f) + 'H' + x + 'z'; }
+  /* l'onglet : une courbe longue, tangente au bord en haut comme en bas */
   function trace(o) {
-    var t = o.t.y, f = o.f.y, w = o.w.y, d = '';
-    if (w > 8) { if (Z === 2) d = 'M12 ' + f2(t) + 'H' + f2(w - 4.5) + 'l4.5 4.5V' + f2(f - 4.5) + 'l-4.5 4.5H12l-4.5 -4.5V' + f2(t + 4.5) + 'z';
-      else if (Z === 3) d = carre(6.5, t - 1, w + 1, f + 1) + carre(8.5, t + 1, w - 1, f - 1);
-      else d = 'M8.5 ' + f2(t) + 'H' + f2(w - 1) + 'q1 0 1 1V' + f2(f - 1) + 'q0 1 -1 1H8.5q-1 0 -1 -1V' + f2(t + 1) + 'q0 -1 1 -1z'; }
-    o.b.setAttribute('d', d);
+    var t = o.t.y, f = o.f.y, w = o.w.y, h = Math.min(Z === 2 ? 26 : 24, (f - t) / 2.6), x = SP - (Z === 2 ? 2 : 0), d = '';
+    if (w > 8) d = 'M' + x + ' ' + f2(t) + 'C' + x + ' ' + f2(t + h * .62) + ' ' + f2(w) + ' ' + f2(t + h * .3) + ' ' + f2(w) + ' ' + f2(t + h) + 'V' + f2(f - h) + 'C' + f2(w) + ' ' + f2(f - h * .3) + ' ' + x + ' ' + f2(f - h * .62) + ' ' + x + ' ' + f2(f);
+    o.d = d; o.pp.forEach(function (b) { b.setAttribute('d', d); });
+  }
+  function dos() {   /* le dos du dossier, et son trait entre les onglets */
+    if (Z !== 1) return; var sv = O[0].gr.parentNode, d = 'M' + SP + ' -24'; O.forEach(function (o, n) { if (n < P.length || V) d += (o.d || '').replace('M', 'L'); });
+    d += 'V' + (X + 40); q('.fv-do', sv).setAttribute('d', 'M-2 -24H' + SP + 'V' + (X + 40) + 'H-2z'); sv.querySelectorAll('.fv-c').forEach(function (b) { b.setAttribute('d', d); });
   }
   /* le glissement : un ressort sans rebond, qui repart de là où il est si l'on change d'avis en route ; à l'arrivée, le pixel juste */
   function glisse(m, dt) {
@@ -149,7 +153,7 @@
     if (!pose) { M.concat(G).forEach(function (o) { o.y = o.b; o.v = 0; }); }
     /* en route par transform, à l'arrivée par top : au repos, un texte ordinaire */
     M.forEach(function (o) { if (o.fixe) return; if (glisse(o, dt) || !pose) { var la = o.y === o.b; o.x.style.top = la ? o.b + 'px' : '0'; o.x.style.transform = la ? 'none' : 'translate(0,' + o.y.toFixed(2) + 'px)'; } });
-    O.forEach(function (o) { if (!pose) ['t', 'f', 'w'].forEach(function (k) { o[k].y = o[k].b; o[k].v = 0; }); var z = [glisse(o.t, dt), glisse(o.f, dt), glisse(o.w, dt)]; if (z[0] || z[1] || z[2] || !pose || o.vu !== o.on) { o.vu = o.on; trace(o); } });
+    var bo = false; O.forEach(function (o) { if (!pose) ['t', 'f', 'w'].forEach(function (k) { o[k].y = o[k].b; o[k].v = 0; }); var z = [glisse(o.t, dt), glisse(o.f, dt), glisse(o.w, dt)]; if (z[0] || z[1] || z[2] || !pose || o.vu !== o.on) { o.vu = o.on; trace(o); bo = true; } }); if (bo) dos();
     var a = glisse(G[0], dt), b = glisse(G[1], dt); if (a || b || !pose) rouge.style.transform = 'translate(0,' + G[0].y.toFixed(2) + 'px) scaleY(' + Math.max(0, G[1].y - G[0].y).toFixed(2) + ')'; pose = true;
   }
   function haut(e) { return (q(':scope > .gp-fe', e) || e).getBoundingClientRect().top; }
