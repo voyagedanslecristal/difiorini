@@ -4,9 +4,10 @@
 html.fo{--fo:#D7CEBF;--fm:#F5EEE0;--fe:#26221E;--fs:#4A453E;--fl:rgba(38,34,30,.75)}
 /* le fond : sous Opinion, prolongé sous la Sélection ; celui de la Sélection est sa propre feuille, qui monte avec elle */
 html.fo #host .pv-ct>.nv:has(>.op0)::before{content:"";position:absolute;left:50%;width:400vw;margin-left:-200vw;top:-60px;bottom:-130px;z-index:-1;background:var(--fo);pointer-events:none}
-html.fo.gp #host .pv-ct>.gp-cq:has(>.n-sel)>.gp-fe{background:var(--fo)!important;-webkit-mask:none!important;mask:none!important;height:auto!important;bottom:-100px!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.fo.gp #host .pv-ct>.gp-cq:has(>.n-sel)>.gp-fe{background:rgba(215,206,191,calc(.5 + .5*var(--gp-a,1)))!important;-webkit-mask:linear-gradient(to top,transparent,#000 95px)!important;mask:linear-gradient(to top,transparent,#000 95px)!important;height:auto!important;bottom:-100px!important}
 html.fo.gp #host .pv-ct>.gp-cq:has(>.n-sel)>.gp-fe::before{display:none}
-html.fo.gp #host .pv-ct>.gp-cq:has(>.n-sel)>.gp-om{display:none}
+/* le calque (« il n'y a plus le calque ») : la feuille grège reste translucide tant qu'elle monte sur Opinion, une ombre douce au-dessus d'elle */
+html.fo.gp #host .pv-ct>.gp-cq>.gp-om{height:54px;background:linear-gradient(to bottom,rgba(60,46,24,0),rgba(60,46,24,.035) 55%,rgba(60,46,24,.1))}
 /* Safari coupe aussi en hauteur ce qui dépasse d'un bloc en overflow-x:clip : une bande beige restait au pied de la Sélection ; la page, au-dessus, retient déjà la largeur */
 html.fo #host .pv-ct>.nv:is(:has(>.op0),:has(>.n-sel)){overflow:visible!important}
 html.fo .nv.nv.nv .op0{background-image:none!important}
@@ -21,8 +22,8 @@ html.fo .nv.nv.nv .op0 .n-tx .t{color:var(--fe)!important}
 html.fo .nv.nv.nv .op0 .n-tx :is(.r,.d){color:var(--fs)!important}
 html.fo .nv.nv.nv .op0 .sc{border-bottom-color:var(--fl)!important}
 html.fo .nv.nv.nv .sx-fin .up-ss{color:var(--fs)}
-/* la feuille de la catégorie qui suit est pleine : la couleur ne transparaît pas en bande sale à son bord */
-html.fo.gp #host .pv-ct>.pv-rs:has(.m-heritage)>.gp-fe{background:#F2EBDC!important}
+/* la feuille de la catégorie qui suit laisse voir le grège tant qu'elle monte ; une fois posée elle est pleine, sans bande sale à son bord */
+html.fo.gp #host .pv-ct>.pv-rs:has(.m-heritage)>.gp-fe{background:rgba(242,235,220,calc(.5 + .5*var(--gp-a,1)))!important}
 /* le collier de perles est une estampe sur papier crème : son papier faisait un rectangle sur le gris (Safari ne fond pas l'image dans la page) ;
    r-rarity-trait.webp n'a gardé que le dessin */
 html.fo .nv.nv.nv .sx-fin .sx-J .mul{mix-blend-mode:normal!important}
