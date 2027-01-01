@@ -4,8 +4,9 @@
    du menu du téléphone), « Cinq colonnes alignées » (une seule grille, cinq listes rangées sous les cinq noms), « Un seul filet » (un filet fin et continu sous les cinq titres).
    Ses règles : fond clair ; aucune image ; aucun essai (« quand il y en aura plein ce sera fouilli ») ; compact ; les mentions légales en bas, jamais en colonne ;
    Contact est la page de la revue, rien ne la nomme elle (« il ne faut pas que ce soit ma pub »).
-   Le 1er janvier 2027 : « il faut juste ajouter la partie droits ». Rien d'autre n'a bougé : la ligne en italique (reproduction, crédit du Met) est devenue une notice à part, sous la ligne légale
-   (les textes, les contenus, les idées). Le crédit du Met est à la page Crédits des images (feuillets.js), et nulle part dans le pied (« plus dissimulé »).
+   Le 1er janvier 2027 : « non c'est super comme c'est actuellement, il faut juste ajouter la partie droits », puis « fais encore plus professionnel » et, sur trois finitions, « Comme les listes ».
+   Au-dessus du filet d'encre, rien n'a bougé. La partie droits (MOTS.x) s'écrit comme les listes, ses titres sur un filet ; la ligne du copyright et les pages légales ferment la page.
+   Le crédit du Met est à la page Crédits des images (feuillets.js), et nulle part dans le pied (« plus dissimulé »).
    Trois places :
    · la une, après #host ; le pied d'origine n'est masqué que lorsque celui-ci est construit ;
    · les pages de rubrique (« il faut le sommaire et le pied de page sur les pages dédiées aux rubriques aussi », 29 décembre) : il y prend la place de la ligne
@@ -23,8 +24,8 @@
   /* la racine de la revue : '' sur adornment.art ; la une la donne (TAOA_BASE), une page à part la lit dans l'adresse de ce script */
   var RV = window.TAOA_BASE != null ? window.TAOA_BASE : moi && moi.src ? new URL('.', moi.src).pathname.replace(/\/$/, '') : '';
   var OR = ['heritage', 'diamonds', 'markets', 'maisons', 'clients'], AN = 2026, DOM = 'adornment.art', ANC = { 'fil-des-ages': '.tf', 'cabinet-de-curiosites': '.vit', 'voyage-dans-un-tableau': '.vtb', 'a-quoi-sert-un-bijou': '.phr' };
-  var LG = [['en', 'English'], ['fr', 'Français'], ['it', 'Italiano'], ['zh', '中文']], calme = matchMedia('(prefers-reduced-motion:reduce)'), V = (/[?&]pd=([23])/.exec(location.search) || [])[1];
-  /* t : les six titres ; o : en regard ; p : hors-texte (31 décembre 2026 : « il faut que les titres soient les mêmes que dans le sommaire », donc ceux de sommaire.js) ; r : la revue ; c : contact ; v : votre compte ; l : la ligne légale ; d : la ligne du copyright ; x : la notice de droits (titre, texte) ; n, m : noms des deux navigations ;
+  var LG = [['en', 'English'], ['fr', 'Français'], ['it', 'Italiano'], ['zh', '中文']], calme = matchMedia('(prefers-reduced-motion:reduce)');
+  /* t : les six titres ; o : en regard ; p : hors-texte (31 décembre 2026 : « il faut que les titres soient les mêmes que dans le sommaire », donc ceux de sommaire.js) ; r : la revue ; c : contact ; v : votre compte ; l : la ligne légale ; d : la ligne du copyright ; x : la partie droits (d'abord son titre entier, la loi, la demande d'autorisation, son titre court ; puis trois titres et leurs textes) ; n, m : noms des deux navigations ;
      k : les rubriques, ph : leurs phrases (celles de lecture.js), dv : la devise. Dans la une, k, ph, dv et les deux premiers mots de r sont relus dans la page.
      Anglais, italien et chinois de t, o, c, l, d, x, n, m : traductions de Claude, à relire. */
   var MOTS = {
@@ -119,14 +120,14 @@
     return '<div class="pp-w"><div class="pp-t"><a class="pp-nm" href="' + esc(une) + '" data-a="une" aria-label="The Art of Adornment">The Art <em>of</em> Adornment</a>' + (w.dv ? '<i class="pp-dv">' + esc(w.dv) + '</i>' : '') + '</div></div>' +
       '<div class="pp-q" role="navigation" aria-label="' + m.n + '">' + mesures + haut + '<span class="pp-fe" aria-hidden="true"></span><div class="pp-ks">' + bas + '</div></div>' +
       '<div class="pp-b"><div class="pp-w"><div class="pp-c">' +
-      /* la partie droits : son titre, la loi, la demande d'autorisation, puis les textes, les contenus, les idées */
-      '<div class="pp-d"><div class="pp-d0"><p class="pp-dn">' + (V === '2' ? '<b>' + m.x[0][3] + '</b><span>' + m.x[0][0] + '</span>' : m.x[0][0]) + '</p><div class="pp-ds"><i>' + m.x[0][1].replace(/L\.\u00a0[\d-]+/, '<span class="pp-nb">$&</span>') + '</i>' + lien([RV + '/mentions-legales/#autorisation', m.x[0][2]]) + '</div></div>' +
+      /* la partie droits : son titre (le mot seul, en petites capitales, quand elle tient en quatre colonnes ; en entier dans une fenêtre étroite et sur téléphone), la loi, la demande d'autorisation, puis les textes, les contenus, les idées */
+      '<div class="pp-d"><div class="pp-d0"><p class="pp-dn">' + '<b>' + m.x[0][3] + '</b><span>' + m.x[0][0] + '</span>' + '</p><div class="pp-ds"><i>' + m.x[0][1].replace(/L\.\u00a0[\d-]+/, '<span class="pp-nb">$&</span>') + '</i>' + lien([RV + '/mentions-legales/#autorisation', m.x[0][2]]) + '</div></div>' +
       m.x.slice(1).map(function (x) { return '<div><p class="pp-dh">' + x[0] + '</p><p class="pp-dx">' + x[1] + '</p></div>'; }).join('') + '</div>' +
       '<div class="pp-cr"><i>' + m.d.replace('{a}', an > AN ? AN + '–' + an : AN) + '</i><div class="pp-ml" role="navigation" aria-label="' + m.m + '">' +
       lien([RV + '/mentions-legales/', m.l[0]]) + lien([RV + '/confidentialite/', m.l[1]]) + lien([RV + '/credits/', m.l[2]]) + lien(['#', m.l[3] + ' ↑', ' class="pp-hp" data-a="haut"']) +
       '</div></div></div></div></div>';
   }
-  function neuf(f) { f = f || document.createElement('footer'); f.classList.add('pp'); if (V) f.classList.add(V === '2' ? 'pp-tb' : 'pp-vf'); f.addEventListener('click', clic); return f; }
+  function neuf(f) { f = f || document.createElement('footer'); f.classList.add('pp'); f.addEventListener('click', clic); return f; }
 
   /* ───────── la composition : cinq colonnes si elles tiennent, sinon les noms l'un sous l'autre ─────────
      Les cinq noms se répartissent d'un bord à l'autre ; les cinq listes aussi, chacune à sa propre mesure, avec le même blanc entre elles (31 décembre 2026 : rangées sous les noms,
@@ -163,7 +164,7 @@
     f.classList.remove('pp-m');
     if (innerWidth > 760 && tient(f)) aligne(f); else { f.classList.add('pp-m', 'pp-de'); f.classList.remove('pp-s'); f.style.removeProperty('--pf'); $('.pp-r i', f).forEach(function (e) { e.classList.remove('pp-l'); }); }
   }
-  /* la partie droits : son titre sous la première liste, ses trois textes sous la deuxième et sous Contact, le troisième à égale distance des deux. Trop étroite, elle passe sur trois colonnes, le titre au-dessus (.pp-de). */
+  /* la partie droits : ses quatre titres à l'aplomb des listes (En regard, Hors-texte, à mi-chemin, Contact). Trop étroite, elle passe sur trois colonnes, son titre au-dessus (.pp-de). */
   function aligne(f) {
     var g = q('.pp-ks', f).getBoundingClientRect().left, a = q('.pp-k2', f).getBoundingClientRect().left - g, b = (q('.pp-k5', f).getBoundingClientRect().left - g - a) / 2;
     f.classList.remove('pp-de'); f.classList.toggle('pp-de', b < 262 || large(q('.pp-dn', f)) + 22 > a); f.style.setProperty('--da', a.toFixed(2) + 'px'); f.style.setProperty('--db', b.toFixed(2) + 'px');
