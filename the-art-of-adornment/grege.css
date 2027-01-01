@@ -32,3 +32,5 @@ html.gr #host .nv .bz-lf :is(.bz-g i:not(.sp),.bz-q,.bz-ca p){background-color:#
 html.gr.ev-b #host .pv-ct .vtb .tb-fi{--ink:#171412;--dk:#26211D}
 /* le fond est uni : pas de lueur propre à l'encart (celle de l'Atlas, réglée pour le papier beige, faisait des nuées) */
 html.gr #host .pv-ct>:is(.up-pi,.tg-at,.iv,.nv.bz-nv)::before{content:none!important}
+/* 1er janvier, 17 h 27, Laura-Rachel : « barre colorée en trop ». La feuille d'« À quoi sert un bijou » s'effaçait au pied et laissait voir le papier clair, puis le grège du Voyage reprenait net : elle reste pleine jusqu'au tableau */
+html.gr #host .pv-ct>.nv.bz-nv.gp-cq>.gr-f{-webkit-mask:none;mask:none}
