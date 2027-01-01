@@ -13,6 +13,8 @@ html.fo.gp #host .pv-ct>.gp-cq:has(>.n-sel)>.gp-fe::before{display:none}
 html.fo.gp #host .pv-ct>.gp-cq:has(>.n-sel)>.gp-om{display:none}
 html.fo .nv.nv.nv .op0{background-image:none!important}
 html.fo .nv.nv.nv .op0 .hal{display:none!important}
+/* le voile sable qui montait derrière l'œuvre choisie ferait une tache beige sur un autre fond */
+html.fo .nv.nv.nv .op0::before{display:none!important}
 /* les encres */
 html.fo .nv.nv.nv .op0 .mot,html.fo .nv.nv.nv .sx-fin .up-nm{--mo:var(--fm);color:var(--fm)}
 html.fo .nv.nv.nv .op0{--mo:var(--fm);--ink:var(--fe);--dk:var(--fs);--sec:var(--fs);color:var(--fe)}
@@ -43,3 +45,10 @@ html.fo .nv.nv.nv .op0 .om-b .om-t{color:var(--fe)!important}
 html.fo #host .pv-ct .tu-cr{color:var(--fs)!important}
 html.fo .nv.nv.nv .sx-fin .sx-J{z-index:auto;will-change:auto}html.fo .nv.nv.nv .sx-fin .sx-T{z-index:0}
 }
+/* l'argent (Laura-Rachel, 1er janvier : « Gris perle en plus élégant, plus proche de l'argenté ») : un gris froid, où la lumière glisse d'un bord à l'autre.
+   Le dégradé est horizontal et à la largeur de l'écran : Opinion et la Sélection se raccordent sans couture, quelle que soit leur hauteur.
+   Un seul reflet, très large, et un grain fin qui évite les bandes. 5 mots en argent profond ; 6 mots en blanc */
+html.fo-5,html.fo-6{--fs:#45464A;--fl:rgba(38,38,42,.6);--fo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .4 0 0 0 0 .42 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E") 50% 0/220px 220px,linear-gradient(90deg,#C9CACC 0.0%,#CCCDCF 8.3%,#D3D4D5 16.7%,#DCDDDD 25.0%,#E4E4E4 33.3%,#E7E7E7 41.7%,#E6E6E6 50.0%,#E2E2E2 58.3%,#DBDCDD 66.7%,#D5D5D7 75.0%,#CFD0D1 83.3%,#CBCBCD 91.7%,#C9CACC 100.0%) 50% 0/100vw 100% repeat-x}
+html.fo-5{--fm:#A3A5A9}
+html.fo-6{--fm:#FDFDFC}
+@media (max-width:760px){html.fo-5,html.fo-6{--fo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .4 0 0 0 0 .42 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E") 50% 0/220px 220px,linear-gradient(90deg,#CFD0D2 0.0%,#D1D2D3 8.3%,#D5D6D7 16.7%,#DBDCDD 25.0%,#E1E1E1 33.3%,#E4E4E4 41.7%,#E4E4E4 50.0%,#E1E1E2 58.3%,#DDDDDE 66.7%,#D8D9DA 75.0%,#D3D4D6 83.3%,#D0D1D3 91.7%,#CFD0D2 100.0%) 50% 0/100vw 100% repeat-x}}
