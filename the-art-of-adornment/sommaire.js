@@ -139,6 +139,8 @@
   }
   function ouvrir() {
     if (!f) faire(); clearTimeout(f._t); ouvert = true; var r = q('.hd-1', nav).getBoundingClientRect(); f.style.setProperty('--sm-x', Math.max(24, Math.round(r.left)) + 'px');
+    /* ouvert depuis le haut de la une, son en-tête garde la largeur de la ligne d'où il s'ouvre ; ailleurs, les deux bords de la fenêtre */
+    f.style.setProperty('--sm-bd', nav.classList.contains('ov') ? '9999px' : '28px');
     f.style.display = 'block'; v.style.display = 'block'; composer(); f.scrollTop = 0; void f.offsetWidth; H.classList.add('sm-ouv'); btn.setAttribute('aria-expanded', 'true'); f.focus({ preventScroll: true });
   }
   function fermer(rendre) {

@@ -62,6 +62,11 @@ html nav.tb{--bd:min(28px,var(--hx,32px));--ec:calc(var(--bd) - var(--hx,32px))}
 html.lg-on body nav.tb.tb.tb .hd-s{margin-left:var(--ec)!important;padding-left:0;padding-right:0}
 html.lg-on body nav.tb.tb.tb .hd-1 .tb-l{margin-right:var(--ec)!important}
 }
+/* au début de la une, avant de descendre, toute la ligne de tête (« Sommaire », la date, la langue et leur filet) a la largeur du titre et des rubriques ;
+   la barre repliée, ensuite, prend toute la fenêtre (« quand on est au début du site, il faut que la ligne prenne le même espace que le titre et le reste. Ensuite, elle prend l'ensemble », 1er janvier 2027) */
+@media (min-width:901px){
+html.lg-on.nv-une body nav.tb.tb.tb.ov{--ec:0px}
+}
 /* la couverture : « Sommaire » monte sur la ligne de tête, en face de la langue ; la date et l'extrait au milieu (motjour) ; les rubriques partent du bord de la colonne */
 @media (min-width:1100px),(min-width:1020px) and (orientation:landscape){
 html.lg-on.sm.tt-on.ovh body nav.tb.tb.tb.ov .hd-1 .hd-s{top:14px;bottom:auto}
