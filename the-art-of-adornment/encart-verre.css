@@ -8,38 +8,21 @@ html.ev.gp-cq7 #host .gp-cq>.gp-fe.gp-sec.gp-cl{background:none;box-shadow:none;
 html.ev.gp-cq7 #host .gp-cq>.gp-fe.gp-sec.gp-cl::before,html.ev.gp-cq7 #host .gp-cq>.gp-fe.gp-sec.gp-cl::after{display:none}
 
 /* ───────── ou devient une lame de verre : elle garde la place que lui donne parties.js, son bord passe au bas des lettres du titre ───────── */
-html.ev-v.gp-cq7 #host .gp-cq:not(.tf)>.gp-fe.gp-sec.gp-cl,html.ev-v #host .ev-s{border-radius:12px;
-  background:linear-gradient(180deg,rgba(253,253,251,.32) 0,rgba(251,252,250,.17) 60px);   /* 31 décembre : « davantage un effet VERRE donc un peu plus transparent » (c'était .62 et .42) */
-  box-shadow:0 1px 1.5px rgba(74,52,26,.3),0 2.5px 2px -1px rgba(255,255,255,.5),0 6px 14px -5px rgba(74,52,26,.18),0 20px 34px -16px rgba(74,52,26,.34)}
-html.ev-v #host .ev-s{position:absolute;z-index:-1;pointer-events:none}
-/* le flou de la vitre ne se calcule que là où des lettres passent derrière elle : une bande étroite, le reste n'a que du papier dessous */
-html.ev-v.gp-cq7 #host .gp-cq:not(.tf)>.gp-fe.gp-sec.gp-cl::before,html.ev-v #host .ev-s::before{content:"";display:block;position:absolute;left:0;right:0;top:0;bottom:auto;height:var(--ev-h,60px);opacity:1;border-radius:12px 12px 0 0;mix-blend-mode:normal;background:none;-webkit-backdrop-filter:blur(var(--ev-f,1.1px));backdrop-filter:blur(var(--ev-f,1.1px))}
-/* la lumière sur l'arête */
-html.ev-v.gp-cq7 #host .gp-cq:not(.tf)>.gp-fe.gp-sec.gp-cl::after,html.ev-v #host .ev-s::after{content:"";display:block;position:absolute;inset:0;opacity:1;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,.2) 0,rgba(255,255,255,0) 12px);
-  /* la vitre étant plus claire, c'est sa tranche qui la dessine : l'arête vive, puis l'épaisseur du verre, à peine verte, et la lumière qui y revient en bas */
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.85),inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -1.5px 0 rgba(255,255,255,.9),inset 0 -4.5px 0 -.5px rgba(120,138,122,.14),inset 0 0 0 3.5px rgba(120,138,122,.055),inset 0 0 16px rgba(255,255,255,.42),inset 0 -16px 16px -14px rgba(92,70,38,.16)}
-@media (min-width:761px){html.ev-v.gp-cq7 #host .gp-cq:not(.tf)>.gp-fe.gp-sec.gp-cl,html.ev-v.gp-cq7 #host .gp-cq:not(.tf)>.gp-fe.gp-sec.gp-cl::after,html.ev-v #host .ev-s,html.ev-v #host .ev-s::after{border-radius:14px}
-  /* la feuille de la rubrique suivante commence 26 à 34 px sous la lame : l'ombre finit avant, elle n'est pas coupée en ligne droite */
-  html.ev-v.gp-cq7 #host .gp-cq:not(.tf)>.gp-fe.gp-sec.gp-cl{box-shadow:0 1px 1.5px rgba(74,52,26,.3),0 2.5px 2px -1px rgba(255,255,255,.5),0 5px 10px -4px rgba(74,52,26,.18),0 11px 19px -11px rgba(74,52,26,.36)}}
-
-/* ───────── la lame va d'un bord à l'autre, comme les calques. Plus de cadre ni d'angles : le verre se reconnaît à ses deux arêtes, celle du haut, où passe le titre, et celle du bas, épaisse ───────── */
-html.ev-v.ev-pl.gp-cq7 #host .gp-cq:not(.tf)>.gp-fe.gp-sec.gp-cl,html.ev-v.ev-pl.gp-cq7 #host .gp-cq:not(.tf)>.gp-fe.gp-sec.gp-cl::before,html.ev-v.ev-pl.gp-cq7 #host .gp-cq:not(.tf)>.gp-fe.gp-sec.gp-cl::after,html.ev-v.ev-pl #host .ev-s,html.ev-v.ev-pl #host .ev-s::before,html.ev-v.ev-pl #host .ev-s::after{border-radius:0}
-html.ev-v.ev-pl.gp-cq7 #host .gp-cq:not(.tf)>.gp-fe.gp-sec.gp-cl,html.ev-v.ev-pl #host .ev-s{background:linear-gradient(180deg,rgba(253,253,251,.36) 0,rgba(251,252,250,.22) 110px,rgba(250,252,250,.22) calc(100% - 160px),rgba(250,252,250,.36) 100%);
-  box-shadow:0 -1px 1.5px rgba(74,52,26,.12),0 -9px 18px -8px rgba(74,52,26,.12),0 .5px 1px rgba(74,52,26,.34),0 5px 9px -4px rgba(74,52,26,.18),0 22px 30px -16px rgba(74,52,26,.26)}
-/* en haut : un fil de lumière ; en bas : la tranche, un fil clair, le vert du verre qui se fond vers le haut, une seconde arête à peine visible */
-html.ev-v.ev-pl.gp-cq7 #host .gp-cq:not(.tf)>.gp-fe.gp-sec.gp-cl::after,html.ev-v.ev-pl #host .ev-s::after{box-shadow:none;background:
-  linear-gradient(180deg,rgba(255,255,255,.98) 0,rgba(255,255,255,.9) 1px,rgba(255,255,255,.26) 1.6px,rgba(255,255,255,0) 22px) 0 0/100% 22px no-repeat,
-  linear-gradient(0deg,rgba(255,255,255,.98) 0,rgba(255,255,255,.92) 1px,rgba(142,168,154,.4) 1.6px,rgba(170,190,178,.2) 4.4px,rgba(255,255,255,.6) 4.8px,rgba(255,255,255,.14) 5.8px,rgba(255,255,255,0) 34px) 0 100%/100% 34px no-repeat}
+/* 1er janvier 2027 : « c'était mieux avant, quand la vitre était séparée, mais améliore la. Peut-être sans coins arrondis », puis « plus beau » : le cristal (choisi à 11 h 32).
+   Plus claire que le papier, la vitre passait pour une carte. Le verre est limpide, les lettres restent nettes dessous ; c'est sa teinte qui le dit, plus dense vers les bords comme dans une vraie plaque, et la lumière ne prend qu'à deux coins. Aucun flou à calculer */
+html.ev-v.gp-cq7 #host .gp-cq:not(.tf)>.gp-fe.gp-sec.gp-cl{border-radius:0;background:linear-gradient(180deg,rgba(249,251,248,.3),rgba(249,251,248,.13) 90px,rgba(249,251,248,.05) 50%,rgba(249,251,248,.12));box-shadow:0 2px 3px -1px rgba(44,46,36,.26),0 11px 15px -8px rgba(44,46,36,.32),0 24px 28px -17px rgba(44,46,36,.42),0 0 24px -3px rgba(44,46,36,.14),inset 0 0 54px rgba(152,178,164,.15),inset 0 0 10px rgba(255,255,255,.4)}
+html.ev-v.gp-cq7 #host .gp-cq:not(.tf)>.gp-fe.gp-sec.gp-cl::before{display:none}
+html.ev-v.gp-cq7 #host .gp-cq:not(.tf)>.gp-fe.gp-sec.gp-cl::after{content:"";display:block;position:absolute;inset:0;opacity:1;border-radius:0;bottom:0;box-shadow:none;padding:1.1px;background:radial-gradient(44% 150px at 0 0,#fff 0,rgba(255,255,255,.9) 30%,rgba(255,255,255,0) 100%),radial-gradient(40% 130px at 100% 100%,#fff 0,rgba(255,255,255,.85) 30%,rgba(255,255,255,0) 100%),linear-gradient(180deg,rgba(255,255,255,.62) 0,rgba(118,142,127,.34) 34px,rgba(108,132,117,.42) 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 #host .ev-r{position:absolute;left:-260px;top:-1px;width:520px;height:9px;pointer-events:none;opacity:.95;will-change:transform;
   background:radial-gradient(50% 1.6px at 50% 1.5px,#fff 0,rgba(255,255,255,.9) 35%,rgba(255,255,255,0) 100%),radial-gradient(38% 8px at 50% 1px,rgba(255,255,255,.75),rgba(255,255,255,0))}
-html.ev-pl #host .nv .bz-lum{clip-path:none}
+@media (max-width:760px){#host .ev-r{left:-110px;width:220px}}
 /* l'ordre des choses : le titre au fond, la lame devant lui, l'objet et les textes posés dessus */
 html.ev-v #host .up-pi .lp-h{position:relative;z-index:-2}
 html.ev-v #host .tg-at .at-hd{z-index:auto!important}html.ev-v #host .tg-at .at-lt{position:relative;z-index:-2}
 html.ev-v #host .iv .iv-n{position:relative;z-index:-2}
 html.ev-v #host .nv .bz-tt{z-index:auto}html.ev-v #host .nv .bz-l1{z-index:-2}html.ev-v #host .nv .bz-l2{z-index:1}
 /* la paroi et ses grains commencent sous le pied des lettres, pour qu'on les voie dans la vitre */
-html.ev-v #host .nv .bz-lum{clip-path:inset(0 var(--ev-r,0px) var(--ev-k,0px) var(--ev-g,0px) round 0 0 14px 14px);-webkit-mask-image:linear-gradient(180deg,transparent calc(var(--ev-d,60px) + 6px),#000 calc(var(--ev-d,60px) + 76px));mask-image:linear-gradient(180deg,transparent calc(var(--ev-d,60px) + 6px),#000 calc(var(--ev-d,60px) + 76px))}
+html.ev-v #host .nv .bz-lum{clip-path:inset(0 var(--ev-r,0px) var(--ev-k,0px) var(--ev-g,0px));-webkit-mask-image:linear-gradient(180deg,transparent calc(var(--ev-d,60px) + 6px),#000 calc(var(--ev-d,60px) + 76px));mask-image:linear-gradient(180deg,transparent calc(var(--ev-d,60px) + 6px),#000 calc(var(--ev-d,60px) + 76px))}
 /* pendant la mesure, les lettres sont à leur place finale */
 html.ev .ev-m :is(.iv-m i,.bz-l1,.bz-l1 i,.mj,.mj i){transform:none!important;translate:none!important;transition:none!important}
 
