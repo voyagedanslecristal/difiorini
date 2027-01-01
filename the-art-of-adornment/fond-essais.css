@@ -1,7 +1,7 @@
-/* The Art of Adornment · Opinion et Sélection sur un fond gris perle, pour les distinguer des catégories
+/* The Art of Adornment · Opinion et Sélection sur un fond grège, pour les distinguer des catégories
    (demande et choix de Laura-Rachel, 1er janvier 2027). Classe « fo » posée sur <html> dans index.html ; ?fo=0 rend la page d'avant.
    Un seul fond pour les deux, d'un bord à l'autre de l'écran ; la catégorie qui suit garde son calque beige. */
-html.fo{--fo:#D9D7D1;--fm:#F4F0E7;--fe:#26221E;--fs:#4A453E;--fl:rgba(38,34,30,.75)}
+html.fo{--fo:#D7CEBF;--fm:#F5EEE0;--fe:#26221E;--fs:#4A453E;--fl:rgba(38,34,30,.75)}
 /* le fond : sous Opinion, prolongé sous la Sélection ; celui de la Sélection est sa propre feuille, qui monte avec elle */
 html.fo #host .pv-ct>.nv:has(>.op0)::before{content:"";position:absolute;left:50%;width:400vw;margin-left:-200vw;top:-60px;bottom:-130px;z-index:-1;background:var(--fo);pointer-events:none}
 html.fo.gp #host .pv-ct>.gp-cq:has(>.n-sel)>.gp-fe{background:var(--fo)!important;-webkit-mask:none!important;mask:none!important;height:auto!important;bottom:-100px!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}

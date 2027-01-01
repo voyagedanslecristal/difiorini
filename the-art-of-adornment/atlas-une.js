@@ -3,6 +3,20 @@
    l'index des lieux, la date en tête de fiche, la règle du temps, « Voir de près », les planètes, les dessins des lieux).
    Il vit dans sa propre page (atlas/), montrée dans un cadre à la place du globe des quinze lieux du 15 décembre.
    ?atlas=15 remontre l'ancien globe (globe.js), pour comparer. */
+/* LE VERRE DES BOUTONS. 1er janvier 2027, Laura-Rachel : « Les boutons de verre doivent tous avoir le même style ». Une seule recette, celle des deux boutons du Fil des âges (frise/vitre.js : VC, AR) :
+   verre transparent, sans blanc dedans (elle l'a demandé le même jour pour le Voyage), tranche un peu verte en bas, trait de lumière qui en fait le tour et tourne sous la main, ombre douce, capitales Cinzel. Le cadre de l'atlas la lit ici (parent.TAOA_VERRE), pour « Voir … de près », « Revenir au globe » et « Sortir ».
+   Les mesures sont celles de la frise, à l'écran : --vz défait l'agrandissement de la page (1,1 à 1,32 sur grand écran). Un nouveau bouton de verre la prend aussi. */
+window.TAOA_VERRE = (function () {
+  'use strict';
+  function n(v) { return 'calc(' + v + 'px/var(--vz,1))'; }
+  function W(q, r) { return q + '{border:0!important;border-radius:' + n(r) + '!important;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.02) 42%,rgba(255,255,255,.1))!important;-webkit-backdrop-filter:blur(3.5px) saturate(1.15)!important;backdrop-filter:blur(3.5px) saturate(1.15)!important;box-shadow:inset 0 -5px 7px -5px rgba(112,132,112,.5),inset 0 5px 8px -5px rgba(255,255,255,.95),0 0 0 .7px rgba(96,72,38,.26),0 20px 30px -20px rgba(70,50,24,.6),0 8px 14px -9px rgba(70,50,24,.4)!important}' + W.bord(q + '::before') + '@media (hover:hover){' + q + ':hover::before{--vta:570deg}}'; }
+  W.n = n;
+  W.bord = function (q) { return q + '{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.4px;pointer-events:none;background:conic-gradient(from var(--vta,210deg),#fff,rgba(214,228,240,.95) 12%,#fff 22%,rgba(246,220,190,.95) 34%,#fff 48%,rgba(206,226,214,.95) 60%,#fff 72%,rgba(240,214,218,.9) 84%,#fff);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);transition:--vta 1.5s cubic-bezier(.25,.6,.2,1)}'; };
+  W.lentille = 'background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.04) 50%,rgba(255,255,255,.16));box-shadow:inset 0 -4px 6px -4px rgba(112,132,112,.5),0 0 0 .6px rgba(96,72,38,.24),0 7px 10px -7px rgba(70,50,24,.5)';
+  W.mots = function (q, c) { return q + '{font:500 ' + n(c) + '/1 Cinzel,"Noto Serif SC",Georgia,serif;letter-spacing:.1em;text-transform:none;white-space:nowrap;color:#1E1711}'; };
+  W.font = function (u) { return '@font-face{font-family:Cinzel;font-weight:500;font-display:swap;src:url(' + u + 'cinzel-latin-500-normal.woff2) format("woff2")}@property --vta{syntax:"<angle>";inherits:false;initial-value:210deg}'; };
+  return W;
+})();
 (function () {
   'use strict';
   var DIR = (window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment') + '/', Q = '?v=1950';
@@ -18,17 +32,18 @@
     hd = document.createElement('div'); hd.className = 'at-hd'; hd.innerHTML = '<h2 class="at-mj" aria-label="Atlas"></h2>'; box.appendChild(hd);
     /* 1er janvier 2027, Laura-Rachel : « sur le globe ces deux liens doivent être comme pour la frise, en haut à droite » : « Voyager dans le temps » et « Voir en immersion » sur une seule pastille
        de verre, à la hauteur du titre (au téléphone, sur la ligne au-dessus de la frise). Le cadre (atlas/immersion.js) en donne les mots et fait ce qu'ils demandent */
-    var ps = document.createElement('style'); ps.textContent = '@font-face{font-family:Cinzel;font-weight:500;font-display:swap;src:url(' + DIR + 'frise/f/cinzel-latin-500-normal.woff2) format("woff2")}' +
-      '.tg-at .at-ps{position:absolute;z-index:3;right:var(--at-pr,0px);top:52px;display:flex;padding:5px;border-radius:25px;background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,254,250,.26) 46%,rgba(255,255,255,.42));-webkit-backdrop-filter:blur(3px) saturate(1.4);backdrop-filter:blur(3px) saturate(1.4);box-shadow:inset 0 0 0 1px rgba(255,255,255,.95),inset 0 -2px 3px -1px rgba(150,120,70,.22),0 0 0 .6px rgba(96,72,38,.26),0 16px 24px -16px rgba(70,50,24,.55),0 6px 12px -8px rgba(70,50,24,.3);transition:opacity .5s}.tg-at .at-ps[hidden]{display:none}' +
-      '.tg-at .at-ps button{appearance:none;margin:0;border:0;height:39px;padding:0 23px;border-radius:20px;background:none;color:#1E1711;font:500 13px/1 Cinzel,"Noto Serif SC",Georgia,serif;letter-spacing:.1em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .35s,box-shadow .35s}.tg-at .at-ps.bl button{color:#23385C}' +
-      '.tg-at .at-ps button+button,.tg-at .at-ps button:hover{background:rgba(255,255,255,.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.95),0 0 0 .6px rgba(96,72,38,.24),0 5px 10px -6px rgba(70,50,24,.45)}.tg-at .at-ps:hover button:not(:hover){background:none;box-shadow:none}.tg-at .at-ps button:focus-visible{outline:1px solid #8A6224;outline-offset:3px}' +
-      '.tg-at .at-ps.tl{top:auto;margin-top:50px}@media (max-width:599px){.tg-at .at-ps.tl{margin-top:54px;padding:4px;border-radius:22px}.tg-at .at-ps button{height:36px;padding:0 14px;font-size:11px;letter-spacing:.06em}}@media (max-width:359px){.tg-at .at-ps button{padding:0 9px;font-size:10px}}'; document.head.appendChild(ps);
+    var ps = document.createElement('style'), A = '.tg-at .at-ps', W = window.TAOA_VERRE, n = W.n;
+    ps.textContent = W.font(DIR + 'frise/f/') + W(A, 28) + A + '{position:absolute;z-index:3;right:var(--at-pr,0px);top:' + n(58) + ';display:flex;padding:' + n(6) + ';transition:opacity .5s}' + A + '[hidden]{display:none}' +
+      W.mots(A + ' button', 14.5) + A + ' button{position:relative;appearance:none;margin:0;border:0;height:' + n(44) + ';padding:0 ' + n(28) + ';border-radius:' + n(22) + ';background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:box-shadow .35s,background .35s}' + A + '.bl button{color:#23385C}' +
+      /* la lentille, sous celui qu'on désigne ; au repos, sous « Voir en immersion » */
+      W.bord(A + ' button+button::before,' + A + ' button:hover::before') + A + ' button+button,' + A + ' button:hover{' + W.lentille + '}' + A + ':hover button:not(:hover){background:none;box-shadow:none}' + A + ':hover button:not(:hover)::before{display:none}' + A + ' button:focus{outline:none}' + A + ' button:focus-visible{outline:1px solid #8A6224;outline-offset:3px}' +
+      A + '.tl{top:auto;margin-top:46px}@media (max-width:760px){' + A + '{padding:4px;border-radius:22px}' + A + '.tl{margin-top:54px}' + A + ' button{height:36px;padding:0 14px;font-size:11.5px;letter-spacing:.06em}}@media (max-width:374px){' + A + ' button{padding:0 9px;font-size:10px}}'; document.head.appendChild(ps);
     ps = pastille = document.createElement('div'); ps.className = 'at-ps' + (/[12]/.test(window.TAOA_EV) ? ' bl' : ''); ps.hidden = true; ps.innerHTML = '<button type="button"></button><button type="button"></button>'; box.appendChild(ps);
     [0, 1].forEach(function (i) { ps.children[i].addEventListener('click', function () { var w = fr.contentWindow; if (i) plY = scrollY; try { w.TAOA_ACT(i); } catch (e) {} }); });
     fr = document.createElement('iframe'); fr.title = 'Atlas'; fr.setAttribute('loading', 'lazy'); fr.setAttribute('allow', 'fullscreen'); fr.setAttribute('allowfullscreen', ''); fr.setAttribute('allowtransparency', 'true'); box.appendChild(fr); reserve();
     if (window.TAOA_PRES && matchMedia('(max-width:760px)').matches) TAOA_PRES(box, 2600, load); else if (window.IntersectionObserver) { io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) load(); }, { rootMargin: '1200px 0px' }); io.observe(box); } else load();
   }
-  function load() { if (on) return; on = true; if (io) { io.disconnect(); io = null; } var xp = (location.search.match(/[?&](ep|rg|al|tt|ci|tl|fz|bg|vp|fy|lb)=[0-9a-z]+/g) || []).map(function (x) { return x.slice(1); }).join('&'); if (TV !== 'L' && !/[?&]tl=/.test(location.search)) xp += (xp ? '&' : '') + 'tl=0'; fr.src = DIR + 'atlas/?une=1&v=4010' + (/[12]/.test(window.TAOA_EV) ? '&encre=bleu' : '') + (xp ? '&' + xp : ''); fr.addEventListener('load', langue); }
+  function load() { if (on) return; on = true; if (io) { io.disconnect(); io = null; } var xp = (location.search.match(/[?&](ep|rg|al|tt|ci|tl|fz|bg|vp|fy|lb)=[0-9a-z]+/g) || []).map(function (x) { return x.slice(1); }).join('&'); if (TV !== 'L' && !/[?&]tl=/.test(location.search)) xp += (xp ? '&' : '') + 'tl=0'; fr.src = DIR + 'atlas/?une=1&v=4030' + (/[12]/.test(window.TAOA_EV) ? '&encre=bleu' : '') + (xp ? '&' + xp : ''); fr.addEventListener('load', langue); }
   /* 30 décembre 2026 (« les parties qui sautent ») : en se préparant, l'atlas annonçait cinq hauteurs de suite (917, 925, 979, 1 518, 1 566 px au téléphone) et la suite de la page sautait à chacune.
      Sa hauteur finale lui est réservée d'avance (celle de la dernière visite, sinon celle mesurée pour cette largeur). Une fois calme, il prend sa hauteur exacte, hors de l'écran si l'on peut ; ensuite, il la change comme avant */
   var haut = 0, dit = 0, calmeT = 0, pose = false, bouge = 0, ne = 0; addEventListener('scroll', function () { bouge = Date.now(); }, { passive: true });
@@ -54,7 +69,7 @@
     if (ev.origin !== location.origin || !fr || ev.source !== fr.contentWindow || !ev.data) return;
     var d = ev.data;
     if (d.taoaAtlas === 'h' && d.h > 200 && !im) hauteur(d.h);
-    if (d.taoaAtlas === 'act' && pastille) { [0, 1].forEach(function (i) { var b = pastille.children[i], t = String(d.t[i] || ''); if (b.textContent !== t) b.textContent = t; }); pastille.hidden = !d.t[0]; pastille.classList.toggle('tl', !!d.tl); pastille.style.setProperty('--at-pr', Math.max(0, box.clientWidth - fr.offsetLeft - fr.offsetWidth) + 'px'); }   /* ses mots suivent la langue, et le voyage en cours */
+    if (d.taoaAtlas === 'act' && pastille) { [0, 1].forEach(function (i) { var b = pastille.children[i], t = String(d.t[i] || ''); if (b.textContent !== t) b.textContent = t; }); pastille.hidden = !d.t[0]; pastille.classList.toggle('tl', !!d.tl); pastille.style.setProperty('--vz', (fr.getBoundingClientRect().width / (fr.offsetWidth || 1) || 1).toFixed(3)); pastille.style.setProperty('--at-pr', Math.max(0, box.clientWidth - fr.offsetLeft - fr.offsetWidth) + 'px'); }   /* ses mots suivent la langue, et le voyage en cours */
     if (d.taoaAtlas === 'y') plY = scrollY;
     if (d.taoaAtlas === 'im') immersion(!!d.on);
     if (d.taoaAtlas === 'w') { var dy = +d.dy || 0, dx = +d.dx || 0; if (dy || dx) window.scrollBy({ left: dx, top: dy, behavior: d.doux ? 'smooth' : 'auto' }); }   /* la molette sur l'atlas fait défiler la page */
