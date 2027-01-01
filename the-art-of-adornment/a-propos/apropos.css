@@ -80,8 +80,7 @@ html.deb :is(.p figure,.sc){animation:ap-f 1.3s cubic-bezier(.2,.7,.2,1) .3s bot
 :lang(zh) .v .g{gap:0}
 
 /* Contact : essais ?ct=1 à 4, un autre camée à la place de l'intaille */
-.sc-auguste{width:calc(246*var(--u));right:calc(182*var(--u));top:calc(236*var(--u));rotate:5deg}
-.sc-tassie{width:calc(246*var(--u));right:calc(182*var(--u));top:calc(236*var(--u));rotate:5deg}
-.sc-meduse{width:calc(300*var(--u));right:calc(150*var(--u));top:calc(206*var(--u));rotate:4deg}
-.sc-aurore{width:calc(372*var(--u));right:calc(110*var(--u));top:calc(250*var(--u));rotate:-5deg}
-@media (max-width:760px){.ct .cq>div:last-child p{padding-right:0}.ct.c{padding-bottom:258px}.ct .sc{top:auto;bottom:40px;width:156px;right:calc(50% - 78px)}.ct .sc-meduse{width:172px;right:calc(50% - 86px)}.ct .sc-aurore{width:262px;right:calc(50% - 131px);bottom:46px}}
+.ct .sc{rotate:5deg;right:calc(156*var(--u))}
+.ct .sc-vierge{width:calc(284*var(--u));top:calc(192*var(--u))}.ct .sc-minerve{width:calc(262*var(--u));top:calc(222*var(--u))}
+.ct .sc-thalie{width:calc(274*var(--u));top:calc(228*var(--u))}.ct .sc-cosme{width:calc(282*var(--u));top:calc(228*var(--u))}
+@media (max-width:760px){.ct .cq>div:last-child p{padding-right:0}.ct.c{padding-bottom:306px}.ct img.sc{top:auto;bottom:44px;width:170px;right:calc(50% - 85px)}}
