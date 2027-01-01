@@ -16,38 +16,7 @@ html.gr.gpl #host .pv-ct>:is(.up-pi,.tg-at,.iv,.nv.bz-nv)>.gp-om{display:block!i
 html.gr.gpl #host .pv-ct>.tf>:is(.gp-om,.gp-fe){display:none!important}
 /* la catégorie qui suit passe de même sur le grège */
 html.gr.gp #host .pv-ct>.pv-rs>.gp-fe{background:rgba(242,235,220,calc(.5 + .5*var(--gp-a,1)))!important}
-/* le Voyage, 1er janvier, 17 h 21, Laura-Rachel : « au lieu des encarts carrés tu mets un extrait. et entrer dans un tableau en haut à droite. Et voyage dans un tableau doit prendre tout l'espace ».
-   17 h 35, sur l'entrée en haut : « en bas était mieux » : l'enseigne à gauche et l'entrée à droite, sous le titre ; le titre d'un bord à l'autre (tableau.js, titres) ; en bas, les lieux et leur année sur le grège, et sous chacun un large extrait de son tableau,
-   bord à bord. Le trait rouge glisse au-dessus du tableau où l'on est (lentille) */
-html.gr #host .vtb{--bt:44px;--bi:92px;--ml:74px;--mr:36px;--hb:56px;--yb:14px}
-/* pas tout à fait opaque : sous un aplat plein, Chromium cesse de peindre la même hauteur en haut de la toile */
-html.gr.ev-v #host .vtb .ev-t{left:0;right:0;bottom:0;height:calc(var(--bt) + var(--bi));background:rgba(215,206,191,.995);-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:0;box-shadow:none}
-html.gr.ev-v #host .vtb .ev-t::after{content:none}
-html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-bas{left:var(--ml);right:var(--mr);top:auto;bottom:calc(var(--bt) + var(--bi) + var(--yb));width:auto;height:var(--hb);transform:none;align-items:center;color:var(--iv);text-shadow:0 0 10px rgba(18,10,4,.75),0 0 3px rgba(18,10,4,.6),0 1px 2px rgba(18,10,4,.5)}
-html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-e1{width:auto;min-width:0;font-size:11.5px}
-html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-en{margin-right:0}
-html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-sr{left:calc(var(--ml) - 38px);right:0;width:auto;margin:0;transform:none;bottom:0;height:calc(var(--bt) + var(--bi));display:grid;grid-template-columns:repeat(8,minmax(0,1fr));align-items:stretch;justify-content:stretch}
-html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-sr button{display:grid;grid-template-columns:auto 1fr;grid-template-rows:var(--bt) var(--bi);column-gap:9px;align-items:center;justify-items:start;gap:0 9px;padding:0;overflow:hidden;color:var(--ev-e);text-shadow:none;opacity:1;font-size:20px}
-html.gr.ev-v.tb.fv:has(.fv-b.fv-se) #host#host .nv.nv .vtb.tbv .tb-sr{left:calc(var(--ml) - 26px)}
-html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-li{grid-area:1/1;padding-left:14px}html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-da{grid-area:1/2;font-size:15px;padding-top:3px}
-html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-mi{grid-area:2/1/3/3;width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
-html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-sr button:hover .tb-mi{transform:scale(1.06)}
-html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-li,html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-da{position:relative;z-index:1}
-html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-sr button:focus-visible{outline:2px solid #171412;outline-offset:-3px}
-html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-len{top:0;height:2px;margin:0;background:#A12C1C}
-@media (min-width:761px) and (max-width:1300px){
-  html.gr #host .vtb{--bt:54px;--bi:84px;--hb:44px}
-  html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-sr button{grid-template-rows:31px 23px var(--bi);grid-template-columns:1fr;font-size:18px;row-gap:0}
-  html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-li{grid-area:1/1;align-self:end;padding-left:10px}html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-da{grid-area:2/1;padding:0 0 0 10px;font-size:13.5px}html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-mi{grid-area:3/1}
-}
-@media (min-width:761px) and (max-width:1000px){html.gr #host .vtb{--ml:32px;--mr:32px}html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-sr{left:0}}
-@media (max-width:760px){
-  html.gr #host .vtb{--bt:40px;--bi:84px;--ml:18px;--mr:18px;--hb:44px;--yb:10px}
-  html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-e1{width:min-content;min-width:11.5em;font-size:10px}
-  html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-sr{left:0;display:flex;gap:0;padding:0;-webkit-mask-image:none;mask-image:none}
-  html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-sr button{flex:0 0 42vw;font-size:18px}html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-sr button:last-of-type{margin-right:0}
-  html.gr.ev-v.tb #host#host .nv.nv .vtb.tbv .tb-da{font-size:14px}
-}
+/* le Voyage garde son verre transparent et ses lettres ivoire (encart-verre.css), la peinture va jusqu'en bas. 1er janvier : la barre grège, « pas joli le bas » ; les vignettes et les extraits, « j'aime pas du tout, garde les noms des lieux et entrer dans un tableau comme avant » (17 h 40) */
 /* Le Fil des âges reste sur le papier clair, 1er janvier, 16 h 47 : « pas de gris derrière la frise » */
 html.gr #host .pv-ct>.tf{overflow:visible!important}
 /* la frise se fond derrière la feuille qui suit (Gemmes) : le haut de cette feuille s'estompe, sans arête ni ombre */
