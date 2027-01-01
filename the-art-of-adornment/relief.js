@@ -20,7 +20,8 @@
     $('.nv .n-rk').forEach(function (rk) { var p = place(rk), c = p.T + p.h / 2, haut = [22, 40, 30]; if (!p.h) return;
       va(rk.querySelector('.ca'), 110, 0, p.T - H, p.T - H * .38);
       if (!rk.classList.contains('up-h')) return;
-      va(rk.querySelector('.mj'), 44, -44, c - 1.5 * H, c + .5 * H);
+      /* ± 12 px et non plus 44 : au-delà, le blanc au-dessus du titre ne valait plus celui du bas de la partie d'avant (respiration.css) */
+      va(rk.querySelector('.mj'), 12, -12, c - 1.5 * H, c + .5 * H);
       $('.es', rk).forEach(function (x, i) { if (haut[i]) va(x.querySelector('.im'), -haut[i], haut[i], c - 1.5 * H, c + .5 * H); }); });
     var op = document.querySelector('.nv .op0'), nav = document.querySelector('nav.tb'); if (op) { var t = place(op).T - (nav ? nav.offsetHeight : 90);
       va(op.querySelector('.mot'), 0, 86, t, t + H); va(op.querySelector('.o-couronne'), 0, -34, t, t + H); va(op.querySelector('.o-montre'), 0, -70, t, t + H); }

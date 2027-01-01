@@ -414,7 +414,7 @@
   function titreY(e) { var x = e.querySelector(HAUT); if (!x || !x.offsetHeight) return null; return posee(x, e).haut + metrique(x).cap - e.getBoundingClientRect().top; }
   function pied(x) { var s = getComputedStyle(x); TC.font = '400 200px ' + s.fontFamily; return TC.measureText('E').fontBoundingBoxDescent * parseFloat(s.fontSize) / 200 * (x.offsetHeight ? x.getBoundingClientRect().height / x.offsetHeight : 1); }
   function finY(e) {
-    var t = e.getBoundingClientRect().top, b = null; if (e.matches('.tf,.tg-at')) { var f = e.querySelector('iframe'); return f ? f.getBoundingClientRect().bottom - t - (e.matches('.tg-at') ? parseFloat(getComputedStyle(H).getPropertyValue('--re-atlas')) || 0 : 0) : null; }
+    var t = e.getBoundingClientRect().top, b = null; if (e.matches('.tf,.tg-at')) { var f = e.querySelector('iframe'); return f ? posee(f, e).bas - t - (e.matches('.tg-at') ? parseFloat(getComputedStyle(H).getPropertyValue('--re-atlas')) || 0 : 0) : null; }
     $(BAS, e).forEach(function (x) { if (!x.offsetHeight) return; var g = document.createRange(); g.selectNodeContents(x); var y = posee(x, e).bas - x.getBoundingClientRect().bottom + g.getBoundingClientRect().bottom - pied(x) - t; if (b == null || y > b) b = y; }); return b;
   }
   /* l'écart entre deux parties : il ne change que pour une partie encore sous l'écran, pour que rien ne bouge sous les yeux */
@@ -476,7 +476,8 @@
       /* 1er janvier 2027, sur le fond grège (« il n'y a plus le calque ») : la feuille d'une partie en plus passe de nouveau par-dessus la fin de sa rubrique, qui ralentit dessous */
       if (c.sec) { var p0 = window.TAOA_EV === '4' && avant(i); if (!p0) return; c.S = H * .55; var k0 = Math.min(petitE() ? 60 : 90, (p0.h || H) * .2);
         if (!c.els[0].matches('.tf') && pres(p0)) p0.els.forEach(function (e) { GL.va(e, 'sous', 'translate', 0, Math.round(k0), c.y0 - c.S, c.y0, ease); }); return; }
-      if (pres(c)) c.els.forEach(function (e) { GL.va(e, 'entre', 'transform', 34, 0, c.y0 - H, c.y0, ease); });
+      /* à l'ordinateur la feuille n'arrive plus de 34 px plus bas : tant qu'elle montait, le blanc du bas de la partie d'avant paraissait plus grand que celui du haut */
+      if (re()) c.els.forEach(function (e) { GL.non(e, 'entre'); }); else if (pres(c)) c.els.forEach(function (e) { GL.va(e, 'entre', 'transform', 34, 0, c.y0 - H, c.y0, ease); });
       var sous = avant(i); if (!sous) return;
       var S = c.S = Math.max(H * 0.3, Math.min(H * 0.62, (sous.sec ? H * 0.5 : (sous.h || H) - H * 0.06))), K = Math.min(S * 0.55, (c.h || H) * 0.8, sous.sec ? (sous.h || H) * 0.25 : H);
       if (pres(sous)) sous.els.forEach(function (e) { GL.va(e, 'sous', 'translate', 0, Math.round(K), c.y0 - S, c.y0, ease); });
@@ -505,7 +506,7 @@
       if (EV() && c.sec) return;   /* encart-verre.js : l'encart est sur le papier de sa rubrique, rien ne glisse par-dessus rien ; seule sa lame monte */
       /* 5, 6 · la feuille se dépose : elle arrive un peu plus près de l'œil, puis descend sur la page */
       if (c.sec && CQ_P) { c.els.forEach(function (e) { e.style.transformOrigin = '50% 0'; e.style.transform = a < 1 ? 'translateY(' + ((1 - a) * 30).toFixed(2) + 'px) scale(' + (1 + (1 - a) * 0.04).toFixed(4) + ')' : ''; }); }
-      else c.els.forEach(function (e) { e.style.transform = a < 1 ? (sx ? 'translateX(' + ((1 - a) * 90 * sx).toFixed(2) + 'px)' : 'translateY(' + ((1 - a) * (c.sec ? 20 : 34)).toFixed(2) + 'px)') : ''; });
+      else c.els.forEach(function (e) { e.style.transform = a < 1 ? (sx ? 'translateX(' + ((1 - a) * 90 * sx).toFixed(2) + 'px)' : 'translateY(' + ((1 - a) * (re() ? 0 : c.sec ? 20 : 34)).toFixed(2) + 'px)') : ''; });
       /* téléphone, 23 décembre (« on ne sent pas trop l'effet calque, il faut le ressentir davantage ») : les encarts aussi glissent par-dessus
          la fin de la partie d'avant, qui ralentit dessous sans jamais s'arrêter ni s'effacer */
       if (sous && c.sec && petitE()) {
