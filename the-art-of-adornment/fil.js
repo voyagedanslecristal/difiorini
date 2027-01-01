@@ -17,9 +17,10 @@
   var host = B.host, large = matchMedia('(min-width:1100px)'); H.classList.add('fv');
   /* 1er janvier : « éloigne davantage les titres entre eux, qu'on comprenne que ce sont des sections », « que ce qui est en italique est un encart en plus », « il faut pas que ça prenne trop de place ».
      Choisi : une seule colonne, plus fine, de grands blancs, la rubrique ouverte seule en rouge, l'encart plus petit, à l'encre. Refusés : la lame de verre, le signe +, le filet, les parenthèses, la branche, les points, les deux colonnes, les cases. */
-  /* puis, 1er janvier, « avec des étiquettes comme d'un dossier » : « j'aime bien les étiquettes », de petites étiquettes droites d'un filet fin, une par rubrique, ivoire pour celle qui est ouverte, son encart dedans.
-     Refusés : les onglets ronds et ombrés, les fiches en biais, la feuille à encoches. Non choisi : l'onglet d'un seul trait. */
-  var O = [], Z = +(/[?&]sz=([12])/.exec(location.search) || [])[1] || 1, SP = 27; if (Z) H.classList.add('fvz' + Z);   /* à l'essai, « les onglets de tout à l'heure sont mieux, mais rends les plus beaux » : puis « beaucoup plus beau, et il faut qu'en haut ça ne touche pas la barre de menu » : « les onglets doivent être séparés. Améliore la version 1 » : 1 aux épaules douces, 2 aux coins ronds */
+  /* puis, 1er janvier, « avec des étiquettes comme d'un dossier », « beaucoup plus beau, et il faut qu'en haut ça ne touche pas la barre de menu », « les onglets doivent être séparés » :
+     des onglets de papier tenus au bord de la fenêtre, un par rubrique, un blanc entre eux ; l'ouvert passe en ivoire, avance un peu et porte son encart.
+     Refusés : les onglets ronds et ombrés, les fiches en biais, les encoches, les petites étiquettes droites, le trait continu, la feuille ondulée, les onglets qui se touchent. */
+  var O = [];
   window.TAOA_SEUIL = function () { return large.matches ? innerHeight * .45 : B.nav.getBoundingClientRect().height + 110; };
   var R = ['heritage', 'diamonds', 'markets', 'maisons', 'clients'], EN = [
     ['heritage', '.tf', { fr: 'Le Fil des âges', en: 'The Thread of Ages', it: 'Il filo delle età', zh: '时光之线' }],
@@ -80,8 +81,8 @@
     function regle(a, b) { box.style.setProperty('--s', a.toFixed(3)); box.style.setProperty('--k', b.toFixed(3)); }
     function besoin() { M.forEach(function (m) { m.h = m.x.offsetHeight; }); noms = enc = fin = 0; P.forEach(function (p) { noms += p.m.h; p.e.forEach(function (e) { enc = Math.max(enc, e.o.h); }); }); Q.forEach(function (x) { fin = Math.max(fin, x.o.h); }); return noms + (sans ? 0 : Math.max(enc, fin + 18)); }
     function ajuste() { regle(1, 1); var a = besoin(); if (a <= d) return true; regle(.15, 1); var b = besoin(); if (b <= d) regle(.15 + .85 * (d - b) / Math.max(1, a - b), 1); else regle(.15, Math.max(sans ? .87 : .95, d / b)); return besoin() <= d + 1; }
-    X = innerHeight - Math.max(48, nav) - 92;
-    box.classList.remove('fv-se'); if (![44, 38, 32, 25, 19, 14].some(function (b) { d = X - b * N; return ajuste(); })) { sans = true; box.classList.add('fv-se'); ajuste(); }
+    X = innerHeight - Math.max(48, nav) - 84;
+    box.classList.remove('fv-se'); if (![44, 38, 32, 25, 19, 14].some(function (b) { d = X - b * N; return ajuste(); })) { sans = true; box.classList.add('fv-se'); [28, 22, 14].some(function (b) { d = X - b * N; return ajuste(); }); }
     blancs = Math.max(12, Math.min(84, Math.floor((X - noms - (sans ? 0 : enc)) / N))); fil.style.height = X + 'px'; places(); pose = false;
   }
   /* où va chaque mot pour la partie ouverte (I), son encart (J) ou la visite (V) : les blancs sont égaux, les noms du dessous s'écartent juste de la longueur de l'encart */
@@ -111,20 +112,19 @@
       sv.innerHTML = '<defs><linearGradient id="fvp" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="36" y2="0"><stop offset="0" stop-color="#E9DFCC"/><stop offset=".7" stop-color="#F2EBDC"/><stop offset="1" stop-color="#F6F0E4"/></linearGradient><linearGradient id="fvi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFCF4" stop-opacity="0"/><stop offset=".14" stop-color="#FFFCF4"/><stop offset=".86" stop-color="#FFFCF4"/><stop offset="1" stop-color="#FFFCF4" stop-opacity="0"/></linearGradient></defs>';
       P.concat([null]).forEach(function (p) { var v = sv.appendChild(document.createElementNS(ns, 'g')); ['fv-o3', 'fv-o2', 'fv-of', 'fv-on', 'fv-oh', 'fv-li'].forEach(function (c) { v.appendChild(document.createElementNS(ns, 'path')).setAttribute('class', c); }); if (p) v.addEventListener('click', function () { aller(p); }); O.push({ v: v, t: { y: 0, v: 0 }, f: { y: 0, v: 0 }, w: { y: 0, v: 0 } }); });
     }
-    var c = (g - Math.min(11, g * .3)) / 2;
+    var c = Math.min(16, (g - Math.min(11, g * .3)) / 2);
     O.forEach(function (o, n) {
       var p = P[n], on = p ? n === I && !V : !!V, m = p ? p.m : V ? Q[V - 1].o : null, e = on && p && p.e[J]; o.on = on; if (!m) { o.w.b = 0; o.t.b = X + 10; o.f.b = X + 26; } else {
-        o.t.b = m.b - (p ? c : Math.min(10, c)); o.h = c; o.f.b = m.b + m.h + Math.min(c, 18); if (p && n < P.length - 1) o.f.b = m.b + m.h + c; if (e) o.f.b = Math.max(o.f.b, e.o.b + e.o.h + (sans ? 8 : c)); o.w.b = on ? sans ? 51 : 41 : 35; }
+        o.t.b = m.b - (p ? c : Math.min(10, c)); o.h = c; o.f.b = m.b + m.h + Math.min(c, 18); if (p && n < P.length - 1) o.f.b = m.b + m.h + c; if (e) o.f.b = Math.max(o.f.b, e.o.b + e.o.h + (sans ? 8 : c)); o.w.b = on ? sans ? 55 : 41 : 35; }
       o.v.setAttribute('class', (on ? 'on' : '') + (m ? '' : ' no'));
     });
-    /* chacun passe devant le suivant ; l'ouvert, devant tous */
-    var sv0 = q('.fv-t', ax); for (var k = O.length; k--;) sv0.appendChild(O[k].v); sv0.appendChild(O[V ? P.length : I].v);
+    /* l'ouvert, devant tous ; en fenêtre basse, celui de la visite dépasse derrière Homo adornatus */
+    var sv0 = q('.fv-t', ax); for (var k = O.length; k--;) sv0.appendChild(O[k].v); if (V && sans) sv0.insertBefore(O[P.length].v, O[P.length - 1].v); else sv0.appendChild(O[V ? P.length : I].v);
   }
   function f2(x) { return x.toFixed(2); }
   function trace(o) {
     var t = o.t.y, f = o.f.y, w = o.w.y, h = Math.min(22, Math.max(8, o.h * 1.5), (f - t) / 2.5), d = '';
-    if (w > 8) d = Z === 2 ? 'M-3 ' + f2(t) + 'H' + f2(w - 10) + 'C' + f2(w - 3) + ' ' + f2(t) + ' ' + f2(w) + ' ' + f2(t + 3) + ' ' + f2(w) + ' ' + f2(t + 10) + 'V' + f2(f - 10) + 'C' + f2(w) + ' ' + f2(f - 3) + ' ' + f2(w - 3) + ' ' + f2(f) + ' ' + f2(w - 10) + ' ' + f2(f) + 'H-3'
-      : 'M-3 ' + f2(t) + 'C6 ' + f2(t + h * .3) + ' ' + f2(w - 12) + ' ' + f2(t + h * .26) + ' ' + f2(w - 5) + ' ' + f2(t + h * .52) + 'Q' + f2(w) + ' ' + f2(t + h * .7) + ' ' + f2(w) + ' ' + f2(t + h) + 'V' + f2(f - h) + 'Q' + f2(w) + ' ' + f2(f - h * .7) + ' ' + f2(w - 5) + ' ' + f2(f - h * .52) + 'C' + f2(w - 12) + ' ' + f2(f - h * .26) + ' 6 ' + f2(f - h * .3) + ' -3 ' + f2(f);
+    if (w > 8) d = 'M-3 ' + f2(t) + 'C6 ' + f2(t + h * .3) + ' ' + f2(w - 12) + ' ' + f2(t + h * .26) + ' ' + f2(w - 5) + ' ' + f2(t + h * .52) + 'Q' + f2(w) + ' ' + f2(t + h * .7) + ' ' + f2(w) + ' ' + f2(t + h) + 'V' + f2(f - h) + 'Q' + f2(w) + ' ' + f2(f - h * .7) + ' ' + f2(w - 5) + ' ' + f2(f - h * .52) + 'C' + f2(w - 12) + ' ' + f2(f - h * .26) + ' 6 ' + f2(f - h * .3) + ' -3 ' + f2(f);
     for (var b = o.v.firstChild; b; b = b.nextSibling) b.setAttribute('d', d);
   }
   /* le glissement : un ressort sans rebond, qui repart de là où il est si l'on change d'avis en route ; à l'arrivée, le pixel juste */

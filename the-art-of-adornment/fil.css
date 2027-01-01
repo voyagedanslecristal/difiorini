@@ -28,8 +28,8 @@ html.fv-vu .fv-n,html.fv-vu .fv-e.on{pointer-events:auto}
 .fv-a .fv-e{box-sizing:border-box;width:calc(clamp(13.5px,.98vw,15px) + 8px);margin-left:-1px;padding:11px 4px 0!important;font:italic 400 calc(clamp(13.5px,.98vw,15px)*var(--k,1))/1 'EB Garamond','Noto Serif SC',serif;letter-spacing:.02em;color:#3A322A;opacity:0;transition:opacity .16s}
 .fv-a .fv-e.on{opacity:1;transition:opacity .5s .32s}
 /* fenêtre basse : en seconde ligne, à côté du nom, et le fond s'élargit d'autant */
-.fv-se .fv-a .fv-e{padding-top:0!important;margin-left:18px}
-.fv-b.fv-se .fv-g{width:calc(var(--fv-n) + 41px)}
+.fv-se .fv-a .fv-e{padding-top:0!important;margin-left:22px}
+.fv-b.fv-se .fv-g{width:calc(var(--fv-n) + 42px)}
 .fv-a .fv-e:lang(zh){font-size:calc(clamp(12.5px,.94vw,14.5px)*var(--k,1))}
 
 /* la partie ouverte : le rouge de la barre du haut, sur le nom seul : l'encart, plus petit, reste à l'encre, comme une sous-entrée */
@@ -43,18 +43,15 @@ html.fv-vu .fv-n,html.fv-vu .fv-e.on{pointer-events:auto}
 /* les onglets (1er janvier, « avec des étiquettes comme d'un dossier » ; « il faut qu'en haut ça ne touche pas la barre de menu ») */
 .fv-l,.fv-r{display:none}
 .fv-g{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
-.fv-a{top:calc(var(--fv-h,48px) + 52px)!important;height:calc(100vh - var(--fv-h,48px) - 52px)!important}
+.fv-a{top:calc(var(--fv-h,48px) + 44px)!important;height:calc(100vh - var(--fv-h,48px) - 44px)!important}
 .fv-t{position:absolute;left:0;top:0;width:60px;height:100%;overflow:visible;pointer-events:none}
-.fv-of{fill:#F3ECDD}
-.fv-li{fill:none;stroke:rgba(70,54,36,.34);stroke-width:.7}
 .fv-o3,.fv-o2{fill:none;stroke:rgba(60,42,22,.02);stroke-width:7;transform:translate(1px,2px)}
 .fv-o2{stroke:rgba(60,42,22,.045);stroke-width:3}
-/* 2 · les onglets serrés */
 .fv-t .no{display:none}
 html.fv-vu .fv-of{pointer-events:auto;cursor:pointer}
-.fv-of{fill:url(#fvp);fill-opacity:1}
+.fv-of{fill:url(#fvp)}
 .fv-on{opacity:0;fill:#FFFCF4;transition:opacity .5s}
 .on .fv-on{opacity:1}
 .fv-oh{fill:none;stroke:rgba(255,255,255,.8);stroke-width:.8;transform:translate(-.9px,0)}
-.fv-li{stroke:rgba(70,54,36,.3);stroke-width:.6}
+.fv-li{fill:none;stroke:rgba(70,54,36,.3);stroke-width:.6}
 .on .fv-li{stroke:rgba(70,54,36,.44)}
