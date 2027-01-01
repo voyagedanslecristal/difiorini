@@ -6,7 +6,7 @@
    Contact : le registre d'une revue, et non une offre de services (« trop CV… plus axé pro média… on dirait que je me vends ») : la rédaction, la presse et les médias. */
 (function () {
   'use strict';
-  /* « Votre compte » (votre-compte/, data-pg="compte", 1er janvier 2027) : la page d'attente de la partie abonnés. Rien d'annoncé : ni date, ni prix, ni contenu. */
+  /* « Votre compte » (votre-compte/, data-pg="compte", 1er janvier 2027) : la page de l'abonnement (offre, tarifs, conditions) ; sa feuille : votre-compte/abonnement.css. */
   var CPT = document.documentElement.getAttribute('data-pg') === 'compte', PG = document.documentElement.getAttribute('data-pg') === 'contact';
   /* l'ancienne adresse du contact, a-propos/#contact, mène à sa page */
   function ancien() { if (!PG && location.hash === '#contact') { location.replace('../contact/' + location.search); return true; } }
@@ -32,13 +32,35 @@
     it: [["Redazione", "editorial", "Commentare un saggio, suggerire una fonte, inviare un comunicato o un invito."], ["Stampa e media", "press", "Citare o riprodurre un saggio, chiedere un’intervista."]],
     zh: [["编辑部", "editorial", "回应文章、提供资料来源、寄送新闻稿或邀请函。"], ["媒体", "press", "引用或转载文章、预约采访。"]]
   };
-  /* Votre compte : le titre, l'intitulé, la phrase, le lien, le crédit du fermail (celui de l'essai « Les vertus des pierres ») */
+  /* Votre compte : [0] le nom dans la barre, [1] le crédit du tableau ; puis la page de l'offre (1er janvier 2027). Le paiement n'existe pas encore : « Ouverture prochaine » et l'adresse de la rédaction. */
   var VC = {
-    fr: ['Votre compte', 'Abonnés', 'L’espace des abonnés ouvrira prochainement.', 'Écrire à la rédaction', 'Broche aux saphirs et aux grenats, Angleterre ou France, 1250-1300. The Metropolitan Museum of Art, New York. Domaine public.'],
-    en: ['Your account', 'Subscribers', 'The subscribers’ area will open soon.', 'Write to the editors', 'Ring brooch with sapphires and garnets, British or French, 1250–1300. The Metropolitan Museum of Art, New York. Public domain.'],
-    it: ['Il tuo account', 'Abbonati', 'Lo spazio degli abbonati aprirà prossimamente.', 'Scrivere alla redazione', 'Spilla con zaffiri e granati, Inghilterra o Francia, 1250-1300. The Metropolitan Museum of Art, New York. Pubblico dominio.'],
-    zh: ['我的账户', '订阅读者', '订阅读者专区即将开放。', '致信编辑部', '镶蓝宝石与石榴石环形胸针，英国或法国，1250–1300年。纽约大都会艺术博物馆。公有领域。']
+    fr: ['Votre compte', 'Petrus Christus, <i>Un orfèvre dans son atelier</i>, 1449, détail. The Metropolitan Museum of Art, New York. Domaine public.'],
+    en: ['Your account', 'Petrus Christus, <i>A Goldsmith in His Shop</i>, 1449, detail. The Metropolitan Museum of Art, New York. Public domain.'],
+    it: ['Il tuo account', 'Petrus Christus, <i>Un orafo nella sua bottega</i>, 1449, particolare. The Metropolitan Museum of Art, New York. Pubblico dominio.'],
+    zh: ['我的账户', '彼得鲁斯·克里斯图斯，《工坊中的金匠》，1449年，局部。纽约大都会艺术博物馆。公有领域。']
   };
+  var AB = {
+    fr: { t: 'S’abonner à la revue', p: 'L’histoire du bijou, des gemmes et des Maisons, en essais illustrés, avec les outils pour les relire et les citer.',
+      o: [['Essais et archives', 'L’ensemble des textes de la revue'], ['Bibliothèque', 'Essais, mots et pierres réunis au même endroit'], ['Passages', 'Vos citations, avec leur référence'], ['Lettres', 'Les parutions, par e-mail']],
+      f: [['Annuelle', '50 € par an'], ['Mensuelle', '5 € par mois']], lf: 'Les formules', ou: 'Ouverture prochaine', no: 'Écrivez à la rédaction pour être averti de l’ouverture.', b: 'Écrire à la rédaction', s: 'Abonnement à la revue', c: 'Conditions',
+      d: [['Renouvellement', 'Un e-mail annoncera chaque échéance annuelle, avec la date et le montant.'], ['Résiliation', 'Elle se fera en ligne, à tout moment. La lecture restera ouverte jusqu’au terme de la période réglée.'], ['Étudiants', '25 € par an, sur présentation d’un justificatif en cours de validité.'], ['Maisons, écoles, bibliothèques', 'Un accès pour plusieurs lecteurs, avec une seule facture. Le tarif est établi sur demande.']] },
+    en: { t: 'Subscribe to the review', p: 'The history of jewellery, gemstones and the great Maisons, in illustrated essays, with the tools to reread and cite them.',
+      o: [['Essays and archive', 'Every text published in the review'], ['Library', 'Essays, words and stones kept in one place'], ['Passages', 'Your quotations, with their references'], ['Letters', 'New publications, by email']],
+      f: [['Annual', '€50 per year'], ['Monthly', '€5 per month']], lf: 'Plans', ou: 'Opening soon', no: 'Write to the editors to be notified when subscriptions open.', b: 'Write to the editors', s: 'Subscription to the review', c: 'Terms',
+      d: [['Renewal', 'An email will announce each annual renewal, with its date and amount.'], ['Cancellation', 'Online, at any time. Access will continue until the end of the period paid for.'], ['Students', '€25 per year, on presentation of valid proof of enrolment.'], ['Maisons, schools, libraries', 'Access for several readers on a single invoice. Price on request.']] },
+    it: { t: 'Abbonarsi alla rivista', p: 'La storia del gioiello, delle gemme e delle Maison, in saggi illustrati, con gli strumenti per rileggerli e citarli.',
+      o: [['Saggi e archivio', 'Tutti i testi della rivista'], ['Biblioteca', 'Saggi, parole e pietre riuniti in un solo luogo'], ['Passi', 'Le citazioni scelte, con il loro riferimento'], ['Lettere', 'Le nuove pubblicazioni, per e-mail']],
+      f: [['Annuale', '50 € all’anno'], ['Mensile', '5 € al mese']], lf: 'Le formule', ou: 'Prossima apertura', no: 'Scrivere alla redazione per essere avvisati dell’apertura.', b: 'Scrivere alla redazione', s: 'Abbonamento alla rivista', c: 'Condizioni',
+      d: [['Rinnovo', 'Un’e-mail annuncerà ogni scadenza annuale, con la data e l’importo.'], ['Disdetta', 'Online, in qualsiasi momento. La lettura resterà aperta fino al termine del periodo pagato.'], ['Studenti', '25 € all’anno, su presentazione di un documento d’iscrizione valido.'], ['Maison, scuole, biblioteche', 'Un accesso per più lettori, con una sola fattura. Tariffa su richiesta.']] },
+    zh: { t: '订阅本刊', p: '以图文并茂的文章讲述珠宝、宝石与世家的历史，并提供重读与引用的工具。',
+      o: [['文章与往期', '本刊发表的全部文章'], ['书房', '文章、词条与宝石汇集一处'], ['摘录', '您摘录的文句及其出处'], ['通讯', '以电子邮件告知新刊内容']],
+      f: [['年度订阅', '每年 50 欧元'], ['月度订阅', '每月 5 欧元']], lf: '订阅方案', ou: '即将开放', no: '请致信编辑部，订阅开放时将通知您。', b: '致信编辑部', s: '订阅本刊', c: '订阅条款',
+      d: [['续订', '每次年度续订前，将以电子邮件告知日期与金额。'], ['取消订阅', '可随时在线办理。已付费期限内仍可继续阅读。'], ['学生', '每年 25 欧元，须出示有效的在读证明。'], ['世家、学校、图书馆', '多位读者共用，统一开具发票。价格备询。']] }
+  };
+  function offre() { var a = AB[l], li = function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>'; };
+    return '<div class="of"><div class="ox"><h1>' + a.t + '</h1><p class="ch">' + a.p + '</p><dl class="ol">' + a.o.map(li).join('') + '</dl><h2 class="lf">' + a.lf + '</h2><dl class="ra">' + a.f.map(li).join('') + '</dl>' +
+      '<div class="ou"><h2>' + a.ou + '</h2><p>' + a.no + '</p><a class="bt" href="mailto:editorial@' + DOM + '?subject=' + encodeURIComponent(a.s) + '">' + a.b + '</a></div></div><figure><img src="../grand-trust.jpg" width="2290" height="1526" alt=""></figure></div>' +
+      '<section class="co"><h2>' + a.c + '</h2><dl>' + a.d.map(li).join('') + '</dl></section>'; }
   var VILLE = { fr: ', Paris', en: ', Paris', it: ', Parigi', zh: '，巴黎' };
   var H = document.documentElement, M = document.querySelector('main'), F = document.querySelector('footer.f'), l = '';
   var CALME = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -51,8 +73,7 @@
     H.lang = l === 'zh' ? 'zh-Hans' : l; document.title = (CPT ? VC[l][0] : u[PG ? 1 : 0]) + ' · The Art of Adornment';
     /* la barre : les deux pages, celle où l'on est à l'encre */
     document.querySelector('.b nav').innerHTML = '<a href="' + (PG || CPT ? '../a-propos/"' : '#a-propos" aria-current="page"') + '>' + u[0] + '</a><a href="' + (PG ? '#contact" aria-current="page"' : '../contact/"') + '>' + u[1] + '</a><a href="' + (CPT ? '#votre-compte" aria-current="page"' : '../votre-compte/"') + '>' + VC[l][0] + '</a>';
-    M.innerHTML = CPT ? '<section class="c v">' + grand(VC[l][0], 'votre-compte', 'h1') + '<img class="sc" src="../une/v-fermail.webp" width="717" height="721" alt="">' +
-      '<div class="cq"><div><p class="et">' + VC[l][1] + '</p><p class="m">' + VC[l][2] + '</p><p><a class="vl" href="../contact/">' + VC[l][3] + '</a></p></div></div></section>' : PG ? '<section class="c">' + grand(u[1], 'contact', 'h1') + '<img class="sc" src="../une/v-intaille.webp" width="571" height="790" alt="">' +
+    M.innerHTML = CPT ? offre() : PG ? '<section class="c">' + grand(u[1], 'contact', 'h1') + '<img class="sc" src="../une/v-intaille.webp" width="571" height="790" alt="">' +
       '<div class="cq">' + contact() + '</div></section>' :
       '<section class="p">' + grand(u[0], 'a-propos', 'h1') +
       '<figure><img src="../une/ap-portrait.webp" srcset="../une/ap-portrait-m.webp 900w, ../une/ap-portrait.webp 1500w" sizes="(max-width:760px) 92vw, 40vw" width="1500" height="1875" alt="' + x[5] + '"></figure>' +
@@ -60,7 +81,7 @@
       '<section class="s">' + t.suite.map(function (s) { return '<div><h3>' + s[0] + '</h3><div>' + s[1].map(function (p) { return '<p>' + p + '</p>'; }).join('') + '</div></div>'; }).join('') + '</section>';
     F.innerHTML = '<a class="wm" href="../" aria-label="The Art of Adornment">The Art <i>of</i> Adornment</a>' +
       '<p class="li"><a href="../">' + x[0] + '</a><a href="../lexique/#encyclopedie">' + x[1] + '</a><a href="../lexique/pierres/">' + x[2] + '</a><a href="' + (PG ? '../a-propos/' : '../contact/') + '">' + u[PG ? 0 : 1] + '</a></p>' +
-      '<div class="fc">' + (CPT ? '<p>' + VC[l][4] + '</p>' : PG ? '<p>' + x[3] + '</p>' : '') + '<p>' + x[4] + '</p><p>© The Art of Adornment' + VILLE[l] + '</p></div>';
+      '<div class="fc">' + (CPT ? '<p>' + VC[l][1] + '</p>' : PG ? '<p>' + x[3] + '</p>' : '') + '<p>' + x[4] + '</p><p>© The Art of Adornment' + VILLE[l] + '</p></div>';
     document.querySelectorAll('.lg button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.l === l ? 'true' : 'false'); });
     ajuste();
   }

@@ -10,8 +10,8 @@
      « Les autres rubriques », dont il tient le rôle ; la rubrique ouverte y est en rouge, comme dans la barre ;
    · une page à part (Index, mentions légales…) qui charge ce script : le pied se pose dans son <footer class="pp">, ou à la fin de la page.
    Dans la une, les mots viennent de la page partout où elle les écrit (rubriques, phrases, devise, « À la une », « Tous les essais », crédit des images) ; MOTS dit le reste,
-   et tout sur une page à part. Une rubrique ouvre sa page, comme dans la barre ; « Le Fil des âges », « Cabinet de curiosités » et « Voyage dans un tableau » mènent à leur
-   place dans la une. Depuis une page à part, ces liens portent une ancre (#rubrique-maisons, #fil-des-ages, #tous-les-essais…) que ce script lit à l'arrivée dans la une.
+   et tout sur une page à part. Une rubrique ouvre sa page, comme dans la barre ; « Cabinet de curiosités » et « Voyage dans un tableau » mènent à leur
+   place dans la une ; les cinq noms d'« En regard », à leur page (1er janvier 2027), celle d'« À quoi sert un bijou ? » étant l'essai. Depuis une page à part, ces liens portent une ancre (#rubrique-maisons, #fil-des-ages, #tous-les-essais…) que ce script lit à l'arrivée dans la une.
    ?pp=0 rend le pied d'origine, qui reste aussi en place si ce script ne peut rien construire. Styles : pied.css.
    Le pied précédent (le ciel de Paris à l'heure réelle, en ligne du 23 au 29 décembre 2026) reste dans l'historique du dépôt. */
 (function () {
@@ -87,7 +87,7 @@
   function compose(l, ici, w) {
     var m = MOTS[l], an = new Date().getFullYear(), une = RV + '/', ad = ['editorial@' + DOM, 'press@' + DOM];
     var listes = [
-      [[une + '#fil-des-ages', m.o[0], ' data-b=".tf"'], [RV + '/lexique/pierres/', m.o[1]], [RV + '/atlas-de-la-parure/', m.o[2]], [RV + '/entretiens/', m.o[3]], [une + '#a-quoi-sert-un-bijou', m.o[4], ' data-b=".phr"']],
+      [[RV + '/fil-des-ages/', m.o[0]], [RV + '/lexique/pierres/', m.o[1]], [RV + '/atlas-de-la-parure/', m.o[2]], [RV + '/entretiens/', m.o[3]], [une + '?p=/purpose', m.o[4], ' data-e="purpose"']],
       [[une + '#voyage-dans-un-tableau', m.p[0], ' data-b=".vtb"'], [une + '#cabinet-de-curiosites', m.p[1], ' data-b=".vit"'], [RV + '/lexique/#encyclopedie', m.p[2]]],
       [[une, w.une, ' data-a="une"'], [une + '#tous-les-essais', w.tous, ' data-a="tous"'], [RV + '/index/', m.r[3]], [RV + '/a-propos/', m.r[2]]],
       LG.map(function (x) { return ['#', x[1], ' data-l="' + x[0] + '" lang="' + (x[0] === 'zh' ? 'zh-Hans' : x[0]) + '"' + (x[0] === l ? ' class="on" aria-current="true"' : '')]; })
@@ -219,6 +219,7 @@
     else if (d.a === 'une') { e.preventDefault(); alaune(); scrollTo(0, 0); }
     else if (d.a === 'tous') { e.preventDefault(); tous(); }
     else if (d.b) { e.preventDefault(); vers(d.b); }
+    else if (d.e && window.TAOA_SOMMAIRE) { e.preventDefault(); window.TAOA_SOMMAIRE.essai(d.e); }
   }
   /* l'arrivée dans la une par un lien du pied d'une autre page : l'ancre dit où aller, puis s'efface de l'adresse */
   function arrive() {

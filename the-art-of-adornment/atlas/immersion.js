@@ -30,6 +30,8 @@
     /* téléphone : la terre d'abord, la frise dessous, puis le lieu ; la vue défile en elle-même */
     '@media (max-width:759px){html.imm body{overflow:hidden!important}html.imm #host{position:fixed;inset:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0 0 40px;box-sizing:border-box}' +
     G + '{margin:0 20px!important}' + G + '>.mp-ix{position:fixed;inset:0}' + '.aso{right:14px;top:14px}}';
+  /* 1er janvier 2027 : hors de la vue, les deux liens sont sur la pastille de verre de la revue, à la hauteur du titre (atlas-une.js) ; la place de l'ancienne ligne reste mesurée */
+  css.textContent += 'html:not(.imm) #host .tg>.mp-rule.v19 .mp-voy{visibility:hidden}#host .tg>button.aim{display:none!important}@font-face{font-family:Cinzel;font-weight:500;font-display:swap;src:url(../frise/f/cinzel-latin-500-normal.woff2) format("woff2")}';
   d.head.appendChild(css);
   /* le globe et la fiche vivent dans leur propre racine */
   var DED = ':host(.imm) .z,:host(.imm) #atlas{height:100%!important}' +
@@ -49,6 +51,15 @@
     /* tablette tenue droite : la terre en haut, le lieu et l'heure dessous */
     '@media (min-width:760px) and (max-aspect-ratio:1/1){:host(.imm) #atlas #stage#stage{inset:20px 0 auto!important;height:68vw!important;-webkit-mask-image:none;mask-image:none}:host(.imm){--cw:46vw}:host(.imm) #atlas #card{top:calc(20px + 65vw);translate:none}:host(.imm) #atlas #stage#stage .hlw{bottom:-210px!important}:host(.imm) #atlas #stage#stage .tools{bottom:-262px!important}:host(.imm) #atlas #mp-czb#mp-czb{bottom:14px!important}}' +
     '@media (max-width:759px){:host(.imm) .z,:host(.imm) #atlas{height:auto!important}:host(.imm) #atlas #stage#stage{height:540px!important}}';
+  /* « il faut qu'on comprenne que c'est un bouton pour cliquer » (Voir Paris de près) : la pastille de verre posée sur le bas de la carte gravée, choisie par Laura-Rachel le 1er janvier 2027
+     devant la même sous la carte et les lettres cerclées d'un trait. Sans la gravure (petits écrans, vue en grand), elle suit le texte */
+  DED += '#atlas #nc#nc .v21v{position:relative;z-index:2;cursor:pointer;border-radius:26px;padding:16px 28px 15px!important;margin-top:-62px!important;margin-bottom:22px!important;transition:translate .35s;background:linear-gradient(180deg,rgba(252,248,240,.9),rgba(250,245,235,.74) 46%,rgba(252,248,240,.86))!important;-webkit-backdrop-filter:blur(3px) saturate(1.4);backdrop-filter:blur(3px) saturate(1.4);box-shadow:inset 0 0 0 1px rgba(255,255,255,.95),inset 0 -2px 3px -1px rgba(150,120,70,.22),0 0 0 .6px rgba(96,72,38,.26),0 16px 24px -16px rgba(70,50,24,.55),0 6px 12px -8px rgba(70,50,24,.3)}' +
+    '#atlas #nc#nc .v21v .t0,#atlas #nc#nc .v21v .t0 *{font:500 14px/1 Cinzel,"Noto Serif SC",Georgia,serif!important;letter-spacing:.08em!important;color:#1E1711!important;margin:0!important}' +
+    '#atlas #nc#nc .v21v:focus-visible{outline:1px solid #8A6224;outline-offset:3px}@media (hover:hover){#atlas #nc#nc .v21v:hover{translate:0 -1px}}' +
+    /* un nom long (Faubourg Saint-Honoré) : lettres et marges plus serrées, pour tenir dans la colonne */
+    '#atlas #nc#nc .v21v.lg{padding-left:15px!important;padding-right:15px!important}#atlas #nc#nc .v21v.lg .t0,#atlas #nc#nc .v21v.lg .t0 *{font-size:12px!important;letter-spacing:.03em!important}' +
+    '@media (max-width:759px){#atlas #nc#nc .nn{white-space:normal!important}}' +
+    ':host(.imm) #atlas #nc#nc .v21v{margin-bottom:0!important}:host(.imm.court) #atlas #nc#nc .v21v{margin-top:16px!important}:host(.imm.serre) #atlas #nc#nc .v21v{padding:12px 20px 11px!important}:host(.imm.serre:not(.court)) #atlas #nc#nc .v21v{margin-top:-42px!important}';
   function hote() { return d.querySelector('#host .tg-h'); }
   function dedans() { var h = hote(), r = h && h.shadowRoot; if (!r) return; h.classList.toggle('imm', on); if (!r.getElementById('at-imm')) { var s = el('style'); s.id = 'at-imm'; s.textContent = DED; r.appendChild(s); } }
 
@@ -68,7 +79,12 @@
     var w = c.offsetWidth, t = r.querySelector('#nc .nn'), k = t ? t.textContent + innerWidth + 'x' + innerHeight : ''; if (h.__k !== k) { h.__k = k; h.classList.remove('serre', 'court'); var trop = function () { var q = h.getBoundingClientRect(); return [].some.call(r.querySelectorAll('#nc .nt,#nc #mp-ai,#nc .v21v'), function (e) { var u = e.getBoundingClientRect(); return u.height && u.bottom > q.bottom - (innerHeight < innerWidth ? 58 : 66); }) || c.getBoundingClientRect().top < q.top + 8; }; { if (trop()) h.classList.add('serre'); if (trop()) h.classList.add('court'); } }
     var i = tg.querySelector('.mp-ixb'), f = tg.querySelector('.gl-n'); if (i && f) { var a = i.getBoundingClientRect(), b = f.getBoundingClientRect(), e = a.top + a.height / 2 - b.top - b.height / 2; if (Math.abs(e) > .6) tg.style.setProperty('--aim-i', ((parseFloat(tg.style.getPropertyValue('--aim-i')) || 0) + e).toFixed(1) + 'px'); }
   }
-  setInterval(pose, 250);
+  /* les mots des deux liens, donnés à la revue quand ils changent, et rappelés de temps en temps (la pastille peut naître après) */
+  var dit = '', nd = 0;
+  function annonce() { var v = d.querySelector('#host .tg .mp-voy'), m = T[lg()] || T.fr; if (!v) return; var t = [v.textContent, m[innerWidth < 760 ? 1 : 0]], k = t.join('|'); if (k === dit && ++nd % 8) return; dit = k; P.postMessage({ taoaAtlas: 'act', t: t, tl: innerWidth < 760 }, location.origin); }
+  window.TAOA_ACT = function (i) { if (i) entre(); else { var v = d.querySelector('#host .tg .mp-voy'); if (v) v.click(); } };
+  function serre() { var h = hote(), r = h && h.shadowRoot, v = r && r.querySelector('.v21v'), c = v && r.getElementById('nc'), t = v && v.textContent + c.clientWidth + on; if (!v || !v.offsetWidth || v.__t === t) return; v.__t = t; v.classList.remove('lg'); v.classList.toggle('lg', v.offsetWidth > c.clientWidth - 2); }
+  setInterval(function () { pose(); annonce(); serre(); }, 250);
   function brume() { V.classList.add('on'); clearTimeout(tv); tv = setTimeout(leve, 2200); }
   function leve() { clearTimeout(tv); V.classList.remove('on'); }
   function regle(v) {
@@ -87,6 +103,6 @@
   function fsc() { regle(vrai()); }
   d.addEventListener('fullscreenchange', fsc); d.addEventListener('webkitfullscreenchange', fsc);
   addEventListener('message', function (e) { if (e.origin === location.origin && e.source === P && e.data && e.data.taoaAtlas === 'im') regle(!!e.data.on); });
-  B.addEventListener('click', function (e) { e.stopPropagation(); entre(); }); S.addEventListener('click', function (e) { e.stopPropagation(); sort(); });
+  S.addEventListener('click', function (e) { e.stopPropagation(); sort(); });
   addEventListener('keydown', function (e) { if (e.key !== 'Escape' || !on || vrai()) return; if (d.querySelector('.mp-ix.open')) return; e.preventDefault(); sort(); });
 })();

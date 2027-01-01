@@ -15,7 +15,6 @@
   H.classList.add('ev'); H.classList.toggle('ev-v', verre); H.classList.toggle('ev-b', bleu); if (bleu) window.TAOA_ENCRE = '35,56,92';
   /* 31 décembre : « la partie en verre est étrangement centrée » ; la lame est allée un jour d'un bord à l'autre. 1er janvier 2027, Laura-Rachel : « c'était mieux avant, quand la vitre était séparée, mais améliore la. Peut-être sans coins arrondis ».
      La vitre est de nouveau détachée, à angles droits, avec le même écart des deux côtés de ce qu'on voit : à gauche depuis la bande des rubriques, à droite depuis le bord de la fenêtre. */
-  H.classList.add('ve' + ((location.search.match(/[?&]ve=(\d)/) || [])[1] || 3));
   if (!verre) return;   /* à l'encre bleue seule, tout est dans la feuille de style */
   /* b : le bloc ; t : le mot dont le pied passe derrière le verre ; m : ce qui monte avec le verre ; f : la force du flou, au téléphone et à l'ordinateur ;
      k : de combien la lame dépasse le bas du bloc, au téléphone et à l'ordinateur (14 et 20 px sinon). Le Fil des âges et le Voyage ont leur lame au pied de l'image (frise/vitre.js, .ev-t) */
@@ -38,8 +37,9 @@
   }
   function px(e, k, v) { v = v.toFixed(1) + 'px'; if (e.style.getPropertyValue(k) !== v) e.style.setProperty(k, v); }
   /* la marge de chaque côté des lames : au grand écran, elles passent à côté du trait et des noms de gauche (fil.js), et gardent la même marge à droite */
-  function marge(tel) { if (tel) return 10; if (innerWidth < 1100 || !H.classList.contains('fv')) return 18; return (parseFloat(getComputedStyle(H).getPropertyValue('--fv-n')) || 23) + 27 + 12; }
-  function ecart(tel) { var g = tel ? 10 : 20; return [!tel && innerWidth >= 1100 && H.classList.contains('fv') ? (parseFloat(getComputedStyle(H).getPropertyValue('--fv-n')) || 23) + (document.querySelector('.fv-b.fv-se') ? 44 : 27) + g : g, g]; }   /* la bande s'élargit quand l'encart s'écrit en seconde ligne (fil.css) */
+  function marge(tel) { if (tel) return 10; if (innerWidth < 1100 || !H.classList.contains('fv')) return 18; return (parseFloat(getComputedStyle(H).getPropertyValue('--fv-n')) || 15) + 21 + 12; }
+  /* l'écart entre la vitre et ce qu'on voit autour : le même à gauche, depuis la bande des rubriques (fil.js, mesurée : sa largeur change), et à droite, depuis le bord de la fenêtre */
+  function ecart(tel) { var g = tel ? 10 : 20, b = !tel && innerWidth >= 1100 && H.classList.contains('fv') && document.querySelector('.fv-g'); return [(b ? b.getBoundingClientRect().right : 0) + g, g]; }
   /* la place de chaque lame ; un encart déjà placé et loin de l'écran n'est pas mesuré de nouveau avant qu'on s'en approche */
   function loin(r) { return r.bottom < -innerHeight || r.top > 2 * innerHeight; }
   function pose() {

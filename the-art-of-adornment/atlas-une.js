@@ -8,7 +8,7 @@
   var DIR = (window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment') + '/', Q = '?v=1950';
   if (/[?&]atlas=15\b/.test(location.search)) { var g = document.createElement('script'); g.src = DIR + 'globe.js?v=1250'; document.head.appendChild(g); return; }
   var B = window.TAOA; if (!B || !B.host || !window.MutationObserver || !window.postMessage) return;
-  var host = B.host, box, hd, fr, io, lang = '', on = false;
+  var pastille = null, host = B.host, box, hd, fr, io, lang = '', on = false;
   function L() { return B.lang ? B.lang() : 'en'; }
   function make() {
     if (!document.getElementById('at-une-css')) { var s = document.createElement('style'); s.id = 'at-une-css'; s.textContent = 'html.at-im{overflow:hidden!important}html.at-im body{visibility:hidden}.tg-at iframe.at-plein{visibility:visible;position:fixed!important;inset:0!important;z-index:2147483000!important;width:calc(100vw*var(--at-z,1))!important;max-width:none;height:calc(100dvh*var(--at-z,1))!important;margin:0!important;padding:0;border:0;background:#F1EBDE!important;mix-blend-mode:normal!important;transform:none}.tg-at iframe:fullscreen{mix-blend-mode:normal!important}.tg-at iframe:-webkit-full-screen{mix-blend-mode:normal!important}.tg-at iframe::backdrop{background:#F1EBDE}' +
@@ -16,10 +16,19 @@
     box = document.createElement('div'); box.className = 'tg tg-at'; box.id = 'atlas';
     /* 21 décembre (Laura-Rachel) : « Atlas » s'écrit comme les titres des rubriques, en grandes capitales sur toute la largeur */
     hd = document.createElement('div'); hd.className = 'at-hd'; hd.innerHTML = '<h2 class="at-mj" aria-label="Atlas"></h2>'; box.appendChild(hd);
+    /* 1er janvier 2027, Laura-Rachel : « sur le globe ces deux liens doivent être comme pour la frise, en haut à droite » : « Voyager dans le temps » et « Voir en immersion » sur une seule pastille
+       de verre, à la hauteur du titre (au téléphone, sur la ligne au-dessus de la frise). Le cadre (atlas/immersion.js) en donne les mots et fait ce qu'ils demandent */
+    var ps = document.createElement('style'); ps.textContent = '@font-face{font-family:Cinzel;font-weight:500;font-display:swap;src:url(' + DIR + 'frise/f/cinzel-latin-500-normal.woff2) format("woff2")}' +
+      '.tg-at .at-ps{position:absolute;z-index:3;right:var(--at-pr,0px);top:52px;display:flex;padding:5px;border-radius:25px;background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,254,250,.26) 46%,rgba(255,255,255,.42));-webkit-backdrop-filter:blur(3px) saturate(1.4);backdrop-filter:blur(3px) saturate(1.4);box-shadow:inset 0 0 0 1px rgba(255,255,255,.95),inset 0 -2px 3px -1px rgba(150,120,70,.22),0 0 0 .6px rgba(96,72,38,.26),0 16px 24px -16px rgba(70,50,24,.55),0 6px 12px -8px rgba(70,50,24,.3);transition:opacity .5s}.tg-at .at-ps[hidden]{display:none}' +
+      '.tg-at .at-ps button{appearance:none;margin:0;border:0;height:39px;padding:0 23px;border-radius:20px;background:none;color:#1E1711;font:500 13px/1 Cinzel,"Noto Serif SC",Georgia,serif;letter-spacing:.1em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .35s,box-shadow .35s}.tg-at .at-ps.bl button{color:#23385C}' +
+      '.tg-at .at-ps button+button,.tg-at .at-ps button:hover{background:rgba(255,255,255,.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.95),0 0 0 .6px rgba(96,72,38,.24),0 5px 10px -6px rgba(70,50,24,.45)}.tg-at .at-ps:hover button:not(:hover){background:none;box-shadow:none}.tg-at .at-ps button:focus-visible{outline:1px solid #8A6224;outline-offset:3px}' +
+      '.tg-at .at-ps.tl{top:auto;margin-top:50px}@media (max-width:599px){.tg-at .at-ps.tl{margin-top:54px;padding:4px;border-radius:22px}.tg-at .at-ps button{height:36px;padding:0 14px;font-size:11px;letter-spacing:.06em}}@media (max-width:359px){.tg-at .at-ps button{padding:0 9px;font-size:10px}}'; document.head.appendChild(ps);
+    ps = pastille = document.createElement('div'); ps.className = 'at-ps' + (/[12]/.test(window.TAOA_EV) ? ' bl' : ''); ps.hidden = true; ps.innerHTML = '<button type="button"></button><button type="button"></button>'; box.appendChild(ps);
+    [0, 1].forEach(function (i) { ps.children[i].addEventListener('click', function () { var w = fr.contentWindow; if (i) plY = scrollY; try { w.TAOA_ACT(i); } catch (e) {} }); });
     fr = document.createElement('iframe'); fr.title = 'Atlas'; fr.setAttribute('loading', 'lazy'); fr.setAttribute('allow', 'fullscreen'); fr.setAttribute('allowfullscreen', ''); fr.setAttribute('allowtransparency', 'true'); box.appendChild(fr); reserve();
     if (window.TAOA_PRES && matchMedia('(max-width:760px)').matches) TAOA_PRES(box, 2600, load); else if (window.IntersectionObserver) { io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) load(); }, { rootMargin: '1200px 0px' }); io.observe(box); } else load();
   }
-  function load() { if (on) return; on = true; if (io) { io.disconnect(); io = null; } var xp = (location.search.match(/[?&](ep|rg|al|tt|ci|tl|fz|bg|vp|fy|lb)=[0-9a-z]+/g) || []).map(function (x) { return x.slice(1); }).join('&'); if (TV !== 'L' && !/[?&]tl=/.test(location.search)) xp += (xp ? '&' : '') + 'tl=0'; fr.src = DIR + 'atlas/?une=1&v=3970' + (/[12]/.test(window.TAOA_EV) ? '&encre=bleu' : '') + (xp ? '&' + xp : ''); fr.addEventListener('load', langue); }
+  function load() { if (on) return; on = true; if (io) { io.disconnect(); io = null; } var xp = (location.search.match(/[?&](ep|rg|al|tt|ci|tl|fz|bg|vp|fy|lb)=[0-9a-z]+/g) || []).map(function (x) { return x.slice(1); }).join('&'); if (TV !== 'L' && !/[?&]tl=/.test(location.search)) xp += (xp ? '&' : '') + 'tl=0'; fr.src = DIR + 'atlas/?une=1&v=4010' + (/[12]/.test(window.TAOA_EV) ? '&encre=bleu' : '') + (xp ? '&' + xp : ''); fr.addEventListener('load', langue); }
   /* 30 décembre 2026 (« les parties qui sautent ») : en se préparant, l'atlas annonçait cinq hauteurs de suite (917, 925, 979, 1 518, 1 566 px au téléphone) et la suite de la page sautait à chacune.
      Sa hauteur finale lui est réservée d'avance (celle de la dernière visite, sinon celle mesurée pour cette largeur). Une fois calme, il prend sa hauteur exacte, hors de l'écran si l'on peut ; ensuite, il la change comme avant */
   var haut = 0, dit = 0, calmeT = 0, pose = false, bouge = 0, ne = 0; addEventListener('scroll', function () { bouge = Date.now(); }, { passive: true });
@@ -45,6 +54,7 @@
     if (ev.origin !== location.origin || !fr || ev.source !== fr.contentWindow || !ev.data) return;
     var d = ev.data;
     if (d.taoaAtlas === 'h' && d.h > 200 && !im) hauteur(d.h);
+    if (d.taoaAtlas === 'act' && pastille) { [0, 1].forEach(function (i) { var b = pastille.children[i], t = String(d.t[i] || ''); if (b.textContent !== t) b.textContent = t; }); pastille.hidden = !d.t[0]; pastille.classList.toggle('tl', !!d.tl); pastille.style.setProperty('--at-pr', Math.max(0, box.clientWidth - fr.offsetLeft - fr.offsetWidth) + 'px'); }   /* ses mots suivent la langue, et le voyage en cours */
     if (d.taoaAtlas === 'y') plY = scrollY;
     if (d.taoaAtlas === 'im') immersion(!!d.on);
     if (d.taoaAtlas === 'w') { var dy = +d.dy || 0, dx = +d.dx || 0; if (dy || dx) window.scrollBy({ left: dx, top: dy, behavior: d.doux ? 'smooth' : 'auto' }); }   /* la molette sur l'atlas fait défiler la page */
