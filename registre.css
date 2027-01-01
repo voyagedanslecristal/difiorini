@@ -674,7 +674,7 @@ html.ec-pg{--fo:#080D1C;--en:#F4EDDE;--co:#DDD7CA;--gr:#B8B3A8;--fi:rgba(244,237
 html.ec-ch{--bas:58px}
 html.ec-f5{--fo:#F3F1EB;--en:#1B1A19;--co:#2C2A28;--gr:#5C5852;--fi:rgba(27,26,25,.19);--fm:rgba(27,26,25,.5)}
 html.ec-pg body{background:var(--fo)!important}html.ec-pg body::before{opacity:0!important}
-html.ec-pg:not(.ec-f5) nav.glass-nav:not(.nav-scrolled){background:rgba(8,13,28,.46)!important}
+html.ec-pg:not(.ec-f5,.ec-f3) nav.glass-nav:not(.nav-scrolled){background:rgba(8,13,28,.46)!important}
 html.ec-f3 nav.glass-nav:not(.nav-scrolled){background:rgba(8,13,28,.8)!important}
 html.ec-pg:not(.ec-f5) #root>div>footer p{color:#b7b3ac!important}html.ec-pg:not(.ec-f5) #root>div>footer{border-top-color:transparent!important}
 .ec{position:relative;color:var(--en);font:400 19.5px/1.56 var(--gar);letter-spacing:0;text-align:left;-webkit-font-smoothing:antialiased}
