@@ -1,6 +1,6 @@
 /* LES TABLEAUX DE LA UNE EN RELIEF, 30 décembre 2026.
    (Laura-Rachel : « les différents éléments sont découpés et bougent les uns sur les autres, mais très subtilement, comme dans Voyage dans un tableau ».)
-   Trois plans par tableau : la figure principale, qui ne bouge jamais (le nom de la rubrique, les filets et le trait de lumière restent calés sur elle), le fond qui glisse derrière, le premier plan qui glisse devant, à l'inverse.
+   Trois plans par tableau : la figure principale, qui ne bouge jamais (le nom de la rubrique et les filets restent calés sur elle), le fond qui glisse derrière, le premier plan qui glisse devant, à l'inverse.
    une-<clé>-plans.webp : le détourage (rouge : la figure ; vert : le premier plan) ; une-<clé>-fond.webp : la peinture refaite derrière les contours (en haut derrière tout, en bas derrière le premier plan).
    Pour ajouter un tableau : ces deux images (outils dans les fichiers du projet, une-relief/), puis sa ligne dans T. f et n : de combien bougent le fond et le premier plan en quelques points [x, y, part], en part de l'image ; 0 = immobile, là où les choses se touchent.
    Sans WebGL 2, ou si une image manque, le tableau reste tel quel. */
@@ -19,7 +19,7 @@
       n: [.4, .76, .15, .66, .76, .15, .53, .88, .4, .05, .8, .5, .2, .9, .9, .85, .84, .7, .5, .98, 1, .05, .97, 1, .95, .97, 1] },
     cosimo: { f: [.1, .1, 1, .9, .1, 1, .5, .02, 1, .1, .9, .7, .95, .9, .7] }
   };
-  /* le cadrage des images d'ordinateur par rapport aux images en hauteur : échelle, décalage x et y, hauteur de l'image en hauteur, en part de la largeur (les mêmes valeurs que dans lumiere.js) */
+  /* le cadrage des images d'ordinateur par rapport aux images en hauteur : échelle, décalage x et y, hauteur de l'image en hauteur, en part de la largeur */
   var C = { lavoisier: [1, 0, -.252, 2258 / 1700], vermeer: [.9957, .0029, -.0814, 1922 / 1700], pearce: [1.0006, -.0004, -.0586, 2213 / 1700] };
   var AMP = +(/[?&]rel=([\d.]+)/.exec(location.search) || [0, 1])[1], V = '?v=2', dernier = null, cadre = 0, lent = 0, avant = 0, fin = 1, vx = 0, vy = 0, sx = 0, sy = 0, grand = matchMedia('(min-width:1100px),(min-width:1020px) and (orientation:landscape)');
   var VS = '#version 300 es\nin vec2 a;out vec2 p;void main(){p=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}',

@@ -19,7 +19,7 @@ html.bd #host .hr-f .hr-l .hr-lk{white-space:nowrap}
 html.bd #host .hr-f .hr-lt{display:block;margin:7px 0 0;font-family:'EB Garamond','Noto Serif SC',serif;font-style:italic;font-size:calc(17px*var(--bde,1));letter-spacing:0;white-space:nowrap}
 html.bd #host .hr-f .hr-l a::before{content:'';position:absolute;left:0;right:0;top:-16px;height:2px;background:#fff;transform:scaleX(0);transform-origin:0 50%;transition:transform 1.1s cubic-bezier(.3,.6,.2,1)}
 html.bd #host .hr-f .hr-l a.on::before{transform:none}
-/* l'encre gagne (choisi par Laura-Rachel le 31 décembre 2026) : plus de trait au-dessus de l'essai affiché ; son titre blanchit lettre après lettre, le temps de son tableau, les autres restent en retrait. Jamais d'intitulé « Dernières publications » sur la bande. */
+/* l'encre gagne (choisi par Laura-Rachel le 31 décembre 2026) : plus de trait au-dessus de l'essai affiché ; son titre blanchit lettre après lettre, le temps de son tableau, les autres restent en retrait. */
 html.bd #host .hr-f .hr-l a::before{display:none}
 html.bd #host .hr-f .hr-lk{opacity:.55;transition:opacity .9s ease}
 html.bd #host .hr-f .hr-l a.on .hr-lk,html.bd #host .hr-f .hr-l a:hover .hr-lk,html.bd #host .hr-f .hr-l a:focus-visible .hr-lk{opacity:1}
@@ -27,9 +27,18 @@ html.bd #host .hr-f .hr-lt{font-size:calc(19px*var(--bde,1));color:transparent;b
 html.bd #host .hr-f .hr-l a.on .hr-lt{background-position:0 0;transition:background-position 5.6s linear .5s}
 html.bd #host .hr-f .hr-l a:hover .hr-lt,html.bd #host .hr-f .hr-l a:focus-visible .hr-lt{background-position:0 0;transition:background-position .9s ease}
 @media (prefers-reduced-motion:reduce){html.bd #host .hr-f .hr-l a.on .hr-lt{transition:none}}
+/* la grille du sommaire (choisi par Laura-Rachel le 1er janvier 2027) : « Derniers articles » en marge, cinq colonnes égales, titres en romain ; ivoire partout, plus de rose saumon ; le chapeau court pour tous les essais */
+html.bd #host .hr-f{--bdg:128px}
+html.bd #host .hr-f .hr-k,html.bd #host .hr-f .hr-lk{color:#FFFAEE!important}
+html.bd #host .hr-f .hr-t .hr-lx{display:none}html.bd #host .hr-f .hr-t .hr-cx{display:block}
+html.bd #host .hr-f .hr-l{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:13px;padding:18px 0 0 var(--bdg)}
+html.bd #host .hr-f .bd-in{position:absolute;left:0;top:18px;width:calc(var(--bdg) - 20px);font:500 10.5px/1.7 Outfit,'Noto Sans SC',sans-serif;letter-spacing:2.4px;text-transform:uppercase;color:#FFFAEE;pointer-events:none}
+html.bd #host .hr-f .bd-in span{display:block;width:min-content}html.bd #host .hr-f .bd-in:lang(zh) span{width:auto}
+html.bd #host .hr-f .hr-l a .hr-lk{font-size:9.5px;line-height:1.88;letter-spacing:1.9px;opacity:.62}
+html.bd #host .hr-f .hr-l a.on .hr-lk,html.bd #host .hr-f .hr-l a:hover .hr-lk,html.bd #host .hr-f .hr-l a:focus-visible .hr-lk{opacity:1}
+html.bd #host .hr-f .hr-l .hr-lt{margin-top:5px;font-family:'EB Garamond','Noto Serif SC',serif;font-style:normal;font-size:16.2px;letter-spacing:-.12px;line-height:1.26;white-space:normal;text-wrap:balance;background-image:linear-gradient(90deg,#fff 0,#fff 47%,rgba(255,250,238,.66) 53%,rgba(255,250,238,.66) 100%)}
 }
-/* fenêtre étroite : les titres longs passent sur deux lignes */
-@media (min-width:901px) and (max-width:1040px){html.bd #host .hr-f .hr-l a{flex:0 1 auto}html.bd #host .hr-f .hr-lt{white-space:normal;line-height:1.2;text-wrap:balance}}
+@media (min-width:901px) and (max-width:1240px){html.bd #host .hr-f{--bdg:112px}html.bd #host .hr-f .hr-l{column-gap:14px}html.bd #host .hr-f .hr-l a .hr-lk{letter-spacing:.9px}html.bd #host .hr-f .hr-l .hr-lt{font-size:15.5px}}
 
 /* téléphone : le titre glisse avec son tableau (une.js, passer()) ; l'échange des deux textes se fait d'un coup, pendant qu'ils sont effacés */
 @media (max-width:1019.98px),(max-width:1099.98px) and (orientation:portrait){
@@ -45,5 +54,3 @@ html.bd .hr-sl .hr-fg{display:block;z-index:3}
 html.bd .hr-f .hr-sl::after{display:none}html.bd .hr-sl .hr-vo{position:absolute;z-index:1;left:0;right:0;top:0;height:300px}
 }
 
-/* le trait de lumière sur les tableaux de la une (lumiere.js) : au-dessus du tableau et de son voile, sous les textes */
-.hr-f .hr-lu{position:absolute;pointer-events:none;max-width:none}

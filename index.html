@@ -9,7 +9,7 @@
   <meta name="description" content="Research, strategy and creation for jewellery and watchmaking Maisons. Laura-Rachel Dubos di Fiorini, Creative & Strategic Director, Art & Jewellery Historian. Selected works for De Beers, Cartier, and Chopard." />
   <!-- polices et bibliothèques servies par le site lui-même : la page ne dépend plus de serveurs tiers pour s'afficher -->
   <link rel="preload" href="/lib/fonts/eb-garamond-r-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link id="app-pre" rel="preload" as="script" href="/app/14d90974.js">
+  <link id="app-pre" rel="preload" as="script" href="/app/bdb73518.js">
   <style>
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -619,7 +619,7 @@
     }
   </style>
 
-<link rel="stylesheet" href="/registre.css?v=127">
+<link rel="stylesheet" href="/registre.css?v=144">
 <link rel="stylesheet" href="/projets.css?v=7">
 <style id="strip-css">
 /* ===== Bandeau supérieur : manchette en Garamond italique (langues à gauche, LinkedIn et courriel à droite) ===== */
@@ -2654,8 +2654,8 @@ const CAT_NAV = [["cat:Film", "Film"], ["cat:Editorial", "Editorial"], ["cat:Bra
    10 h 02 « il faut que cela apparaisse par dessus la page recherche, et qu'on comprenne qu'on doit entrer. Donc semi opacité, et on voit derrière » : la fenêtre d'un mot s'ouvre par-dessus sa page (MotSeuil) ;
    10 h 06 « ce que tu as mis dans stratégie [...] devrait aller dans recherches » : Études et Conférences passent sous Recherche ;
    10 h 07 « une page ultra professionnelle qui décrit en quoi je fais de la stratégie » : Strategie.
-   ?menu : verre de nuit ; ?menu=2 : verre clair */
-const NM = (() => { const m = location.search.match(/[?&]menu(?:=(\d?))?(?=&|$)/); return m ? { v: m[1] === "2" ? 2 : 1, q: m[1] === "2" ? "?menu=2" : "?menu" } : null; })();
+   ?menu=<n> : la présentation de la fenêtre (MotVitre, MotChoix) */
+const NM = (() => { const m = location.search.match(/[?&]menu(?:=(\d?))?(?=&|$)/); return m ? { v: m[1] && +m[1] <= 8 ? +m[1] : 1, get q() { return "?menu=" + this.v; } } : null; })();
 const NAV_SUB = {
   ...(NM ? { Research: [["Research", "Library"], ["Studies", "Studies"], ["Conferences", "Conferences"]] } : { Strategy: [["Studies", "Studies"], ["Conferences", "Conferences"]] }),
   Direction: [["Direction", "All Projects"]].concat(CAT_NAV, [["Writing", "Writing"]])
@@ -2683,14 +2683,14 @@ function MotSeuil({ mot, aller, onEntrer, onClose, onPage, lang }) {
   const tr = useT(), M = MOT_TX[mot], i0 = MOTS.indexOf(mot), calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const voile = React.useRef(null), fen = React.useRef(null), corps = React.useRef(null), rang = React.useRef(null), parti = React.useRef(false);
   const [fil, setFil] = useState(0), [part, setPart] = useState(false), [neuf, setNeuf] = useState(true);
-  const cours = React.useRef(mot); cours.current = mot;
+  const cours = React.useRef(mot), va = React.useRef(aller); cours.current = mot; va.current = aller;
   const sortir = entre => { if (parti.current) return; parti.current = true; setPart(true); document.documentElement.classList.remove('mf-la'); if (entre) onEntrer(cours.current); setTimeout(onClose, calme ? 0 : 700); };
   useEffect(() => {
     const venu = document.activeElement, t = setTimeout(() => setNeuf(false), 2400);
     const onKey = e => {
       if (e.key === 'Escape') sortir(false);
       else if (e.key === 'Enter' && e.target === fen.current) sortir(true);
-      else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const k = MOTS[MOTS.indexOf(cours.current) + (e.key === 'ArrowRight' ? 1 : -1)]; if (k) aller(k); }
+      else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const k = MOTS[MOTS.indexOf(cours.current) + (e.key === 'ArrowRight' ? 1 : -1)]; if (k) va.current(k); }
     };
     window.addEventListener('keydown', onKey);
     const ov = document.documentElement.style.overflow; document.documentElement.style.overflow = 'hidden';
@@ -2701,7 +2701,7 @@ function MotSeuil({ mot, aller, onEntrer, onClose, onPage, lang }) {
   /* la place de la vitre : sous la barre et sa seconde ligne quand la fenêtre est assez haute, sinon sous la barre, sinon sur toute la hauteur ; la même pour les trois mots */
   React.useLayoutEffect(() => {
     const mes = () => { const v = voile.current, f = fen.current, c = corps.current, n = document.querySelector('nav.glass-nav'); if (!v || !f || !c || !n) return;
-      const H = window.innerHeight, tel = window.innerWidth <= 760, bas = Math.round(n.getBoundingClientRect().height);
+      const H = window.innerHeight - 44, tel = window.innerWidth <= 760, bas = Math.round(n.getBoundingClientRect().height);
       let besoin = c.scrollHeight; [...f.children].forEach(e => { if (e !== c) besoin += e.offsetHeight; });
       const sec = H - bas - 58, [haut, marge] = tel ? [bas, 0] : sec - 36 >= besoin ? [bas + 58, 18] : sec - 16 >= besoin ? [bas + 58, 8] : H - bas - 32 >= besoin ? [bas, 16] : [0, 18];
       v.style.setProperty('--mfh', haut + 'px'); v.style.setProperty('--mfp', marge + 'px'); document.documentElement.classList.toggle('mf-sb', !tel && haut <= bas); };
@@ -2717,7 +2717,7 @@ function MotSeuil({ mot, aller, onEntrer, onClose, onPage, lang }) {
     return () => { if (ro) ro.disconnect(); window.removeEventListener('resize', mesure); };
   }, [mot, lang]);
   return ReactDOM.createPortal(
-    <div className={"mf-voile mfx mfx" + NM.v + " m" + i0 + (neuf ? " neuf" : "") + (part ? " part" : "")} ref={voile} onClick={() => sortir(true)}>
+    <div className={"mf-voile mfx mfx2 m" + i0 + (neuf ? " neuf" : "") + (part ? " part" : "")} ref={voile} onClick={() => sortir(true)}>
       <i className="mf-ombre" aria-hidden="true" />
       <div className="mf-fen" ref={fen} tabIndex={-1} role="dialog" aria-label={tr(M.nom)} onClick={e => e.stopPropagation()}>
         <header className="mf-tete">
@@ -2804,6 +2804,98 @@ function MotFenetre({ mot, setMot, onGo, onClose, lang }) {
     document.body
   );
 }
+/* 1er janvier, 13 h 19 : « verre clair bien, floute légèrement ce qui est derrière. Et améliore le design. Propose plein d'options et je teste en live ».
+   Huit présentations de la même fenêtre, en verre clair, à l'adresse privée ?menu=<n> ; une barre au pied de l'écran passe de l'une à l'autre (0 : celle du matin, avec la seule page floutée).
+   La page derrière est légèrement floutée (i.mw-fl) ; le verre (i.mw-g) est une couche à part, sœur du texte : un parent animé l'aveuglerait.
+   Les trois mots se trouvent déjà dans la barre du site, nette au-dessus : la fenêtre ne les répète pas, le mot ouvert lui sert de titre. Un clic sur un autre mot de la barre change la page et la fenêtre.
+   --u : l'unité de toutes les mesures ; la page la réduit jusqu'à ce que la fenêtre tienne sous la barre, sans descendre sous 0,8. Textes de Claude, à relire. */
+const MV_NOMS = ["Celle de ce matin", "La fiche", "Le tableau", "Le volet", "La lame", "Le bandeau", "Les trois colonnes", "La pleine page", "L’ouverture"];
+const MV_TX = {
+  en: { def: "Definition", app: "Approach", x: "Close",
+    Research: ["The study, from primary sources, of what a Maison is founded upon: its history, its gems, its motifs, its symbols."],
+    Strategy: ["The choice of what a Maison asserts, and of the place it alone can hold.", 0, "Brand, marketing, storytelling, communications, visual identity, digital strategy, luxury markets."],
+    Direction: ["The conception and production of the works that give the narrative of a Maison its form.", "Each work is carried through in its entirety, from the founding idea to the final result. A single creative vision guides every stage, with no break between conception and execution. Writing carries the same thinking further.", "Creative direction, writing, filmmaking, video production, visual content, 3D and motion design."] },
+  fr: { def: "Définition", app: "Démarche", x: "Fermer",
+    Research: ["L’étude, sur les sources, de ce qui fonde une Maison\u00a0: son histoire, ses gemmes, ses motifs, ses symboles."],
+    Strategy: ["Le choix de ce qu’une Maison affirme, et de la place qu’elle est seule à pouvoir tenir.", 0, "Marque, marketing, storytelling, communication, identité visuelle, stratégie digitale, marchés du luxe."],
+    Direction: ["La conception et la réalisation des œuvres qui donnent une forme au récit de la Maison.", "Chaque œuvre est conduite en son entier, de l’idée fondatrice au résultat final. Une même vision créative la porte à chaque étape, sans rupture entre la conception et l’exécution. L’écriture en prolonge la pensée.", "Direction créative, écriture, réalisation, production vidéo, contenus visuels, design 3D, motion design."] },
+  it: { def: "Definizione", app: "Metodo", x: "Chiudere",
+    Research: ["Lo studio, sulle fonti, di ciò che fonda una Maison: la sua storia, le sue gemme, i suoi motivi, i suoi simboli."],
+    Strategy: ["La scelta di ciò che una Maison afferma, e del posto che essa sola può occupare.", 0, "Marca, marketing, storytelling, comunicazione, identità visiva, strategia digitale, mercati del lusso."],
+    Direction: ["L’ideazione e la realizzazione delle opere che danno forma al racconto della Maison.", "Ogni opera è condotta nella sua interezza, dall’idea fondatrice al risultato finale. Un’unica visione creativa la guida in ogni fase, senza frattura tra la concezione e l’esecuzione. La scrittura ne prolunga il pensiero.", "Direzione creativa, scrittura, regia, produzione video, contenuti visivi, design 3D, motion design."] },
+  zh: { def: "定义", app: "方法", x: "关闭",
+    Research: ["以第一手文献为据，研究一个世家的根基：它的历史、宝石、纹样与象征。"],
+    Strategy: ["抉择一个世家所主张的内容，以及唯有它能够占据的位置。", 0, "品牌、营销、叙事、传播、视觉形象、数字战略、奢侈品市场。"],
+    Direction: ["构思并制作作品，赋予世家的叙事以形式。", "每一件作品皆由始至终完整推进，从最初构想到最终成果。同一创意愿景贯穿每个阶段，构思与执行之间没有断裂。写作则延续同一思考。"] }
+};
+function MotVitre({ v, mot, aller, onEntrer, onClose, onPage, lang, vite }) {
+  const tr = useT(), X = MV_TX[lang] || MV_TX.en, i0 = MOTS.indexOf(mot), calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rac = React.useRef(null), boite = React.useRef(null), parti = React.useRef(false), cours = React.useRef(mot), va = React.useRef(aller); cours.current = mot; va.current = aller;
+  const [part, setPart] = useState("");
+  const sortir = entre => { if (parti.current) return; parti.current = true; setPart(entre ? " part entre" : " part"); document.documentElement.classList.remove('mf-la'); if (entre) onEntrer(cours.current); setTimeout(onClose, calme ? 0 : v === 8 && entre ? 1000 : 700); };
+  useEffect(() => {
+    const venu = document.activeElement;
+    const onKey = e => {
+      if (e.key === 'Escape') sortir(false);
+      else if (e.key === 'Enter' && e.target === boite.current) sortir(true);
+      else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const k = MOTS[MOTS.indexOf(cours.current) + (e.key === 'ArrowRight' ? 1 : -1)]; if (k) va.current(k); }
+    };
+    window.addEventListener('keydown', onKey);
+    const ov = document.documentElement.style.overflow; document.documentElement.style.overflow = 'hidden';
+    if (boite.current) boite.current.focus({ preventScroll: true });
+    return () => { window.removeEventListener('keydown', onKey); document.documentElement.style.overflow = ov; if (venu && venu.focus && document.contains(venu)) venu.focus({ preventScroll: true }); };
+  }, []);
+  useEffect(() => { if (rac.current) rac.current.querySelectorAll('.mw-r').forEach(r => { r.scrollTop = 0; }); }, [mot]);
+  /* la place : sous la barre du site, et sous sa seconde ligne quand la page en a une (Création) ; l'unité --u se règle sur la hauteur la plus courte, pour que le corps des lettres reste le même d'un mot à l'autre */
+  React.useLayoutEffect(() => {
+    document.documentElement.dataset.mw = v;
+    const mes = () => { const r = rac.current, b = boite.current, n = document.querySelector('nav.glass-nav'); if (!r || !b || !n) return;
+      const W = document.documentElement.clientWidth, tel = W <= 760, cd = document.querySelector('.cd-bar'), bas = Math.round(n.getBoundingClientRect().bottom), sec = tel || !cd ? 0 : cd.offsetHeight;
+      const c = getComputedStyle(r), reste = window.innerHeight - parseFloat(c.bottom) - parseFloat(c.paddingTop) - parseFloat(c.paddingBottom), max = Math.min(v === 1 || v === 2 ? 1.08 : 1.3, Math.max(1, W / 1380));
+      let haut = bas + sec, u = 1;
+      if (W > 980) { r.classList.add('mes');
+        /* la hauteur de la boîte à chaque taille, puis la première place où elle tient : sous la seconde ligne de la barre, sous la barre, sur toute la hauteur (fenêtre très basse) */
+        const h = []; for (u = max; u >= .795; u -= .02) { r.style.setProperty('--u', u.toFixed(3) + 'px'); h.push([u, b.offsetHeight]); if (h[h.length - 1][1] <= reste - haut + .5) break; }
+        r.classList.remove('mes'); const va = x => h.find(e => e[1] <= reste - x + .5); const p = [haut, bas, 0].find(va); haut = p === undefined ? 0 : p; u = (va(haut) || h[h.length - 1])[0]; }
+      else if (!tel && reste - haut < 420) haut = 0;
+      r.style.setProperty('--u', u.toFixed(3) + 'px'); r.style.setProperty('--mwh', (haut === bas + sec && mot !== "Direction" ? bas : haut) + 'px'); document.documentElement.classList.toggle('mf-sb', !tel && haut <= bas); };
+    mes(); const o = new ResizeObserver(mes), n = document.querySelector('nav.glass-nav'); if (n) o.observe(n);
+    window.addEventListener('resize', mes); if (document.fonts && document.fonts.ready) document.fonts.ready.then(mes);
+    return () => { o.disconnect(); window.removeEventListener('resize', mes); };
+  }, [lang, mot, v]);
+  const entree = j => (MOT_ENTRE[lang] || MOT_ENTRE.en)[j];
+  const aussi = k => <nav className="mw-a">{(k === "Research" ? ["Studies", "Conferences"] : []).map(x => <button key={x} onClick={() => onPage(x)}>{tr(x)}</button>)}{MOTS.filter(x => x !== k).map(x => <button key={x} onClick={() => aller(x)}>{tr(MOT_TX[x].nom)}</button>)}</nav>;
+  const croix = <button className="mw-x" onClick={() => sortir(false)} aria-label={X.x}><i aria-hidden="true" /></button>;
+  const page = (k, j) => { const P = MOT_TX[k], on = k === mot, [d, t, l1] = X[k], texte = t || tr(P.tx), t0 = on ? 0 : -1;
+    const T = <h2 className="mw-t" id={"mw-t" + j}>{tr(P.nom)}</h2>, D = <p className="mw-d">{d}</p>, Tx = <p className="mw-p">{texte}</p>;
+    const E = <button className="mw-e" tabIndex={t0} onClick={() => sortir(true)}><span>{entree(j)}</span><i aria-hidden="true" /></button>;
+    const F = <dl className="mw-f">{v === 2 && <><div className="d1"><dt>{X.def}</dt><dd>{D}</dd></div><div className="d2"><dt>{X.app}</dt><dd>{Tx}</dd></div></>}{P.faits.map(([n, f], q) => <div key={n}><dt>{tr(n)}</dt><dd>{!q && l1 || tr(f)}</dd></div>)}</dl>;
+    return <section className={"mw-s" + (on ? " on" : "")} key={k} aria-hidden={!on} aria-labelledby={"mw-t" + j}>{T}<div className="mw-r">{v !== 2 && <div className="mw-c">{D}{Tx}</div>}{F}{aussi(k)}</div>{E}</section>; };
+  return ReactDOM.createPortal(
+    <div className={"mw mw" + v + " m" + i0 + (vite ? " vite" : "") + part} ref={rac} onClick={() => sortir(true)}>
+      <i className="mw-fl" aria-hidden="true" />
+      <div className="mw-b" ref={boite} tabIndex={-1} role="dialog" aria-label={tr(MOT_TX[mot].nom)} onClick={e => e.stopPropagation()}>
+        <i className="mw-g" aria-hidden="true" />
+        {v === 6
+          ? <div className="mw-i mw-k">{MOTS.map((k, j) => <div className={"mw-kc" + (k === mot ? " on" : "")} key={k}><button className="mw-kt" onClick={() => aller(k)} aria-expanded={k === mot} tabIndex={k === mot ? -1 : 0}><span>{tr(MOT_TX[k].nom)}</span></button><div className="mw-kp">{page(k, j)}{k === mot && croix}</div></div>)}</div>
+          : <div className="mw-i">{MOTS.map(page)}</div>}
+        {v === 8 && <button className="mw-o" onClick={() => sortir(true)}><span>{entree(i0)}</span><i aria-hidden="true" /></button>}
+        {v !== 6 && croix}
+      </div>
+    </div>,
+    document.body
+  );
+}
+/* la barre d'essai, au pied de l'écran : hors de la fenêtre, pour ne rien en couvrir */
+function MotChoix({ v, regle, ferme }) {
+  const n = MV_NOMS.length;
+  return ReactDOM.createPortal(<div className="mw-ch" role="group" aria-label="Présentations de la fenêtre">
+    <b>Fenêtre</b>
+    <div className="mw-chn">{MV_NOMS.map((x, i) => <button key={i} className={i === v ? "ici" : ""} aria-pressed={i === v} onClick={() => regle(i)}><i>{i}</i>{x}</button>)}</div>
+    <div className="mw-chb"><button onClick={() => regle((v + n - 1) % n)} aria-label="Présentation précédente">‹</button><span><i>{v}</i>{MV_NOMS[v]}</span><button onClick={() => regle((v + 1) % n)} aria-label="Présentation suivante">›</button></div>
+    <button className="mw-chx" onClick={ferme} aria-label="Masquer la barre d’essai">×</button>
+  </div>, document.body);
+}
 function Nav({ current, onChange, lang, setLang }) {
   const tr = useT();
   const isOn = s => navGroupe(current) === s;
@@ -2815,6 +2907,11 @@ function Nav({ current, onChange, lang, setLang }) {
   /* à l'essai : la page derrière sait qu'une vitre est posée devant elle ; quitter la page referme la vitre */
   useEffect(() => { if (!NM) return; window.__mfo = !!mot; document.documentElement.classList.toggle('mf-la', !!mot); window.dispatchEvent(new Event('mf')); window.dispatchEvent(new Event('scroll')); }, [mot]);
   useEffect(() => { if (NM && mot && current !== MOT_TX[mot].vers) setMot(null); }, [current]);
+  /* la présentation à l'essai : la barre du bas la change ; l'adresse suit. On arrive sur une des trois pages : sa fenêtre s'ouvre */
+  const [mv, setMv] = useState(NM ? NM.v : 0), [mvc, setMvc] = useState(!!NM), mvv = React.useRef(false);
+  const regleMv = n => { NM.v = n; mvv.current = !!mot; setMv(n); history.replaceState(history.state, "", location.pathname + NM.q); if (!mot) ouvreMot(MOTS.find(k => MOT_TX[k].vers === current) || "Research"); };
+  useEffect(() => { document.documentElement.classList.toggle('mw-es', mvc); }, [mvc]);
+  useEffect(() => { if (!NM) return; const k = MOTS.find(x => MOT_TX[x].vers === current); if (!k) return; const t = setTimeout(() => setMot(k), 900); return () => clearTimeout(t); }, []);
   const [icon, setIcon] = useState(null); const [icoOut, setIcoOut] = useState(false); const icK = React.useRef(0); const icT = React.useRef(null); const icT2 = React.useRef(null); const starsRef = React.useRef(null);
   const spawnStars = k => { const L = starsRef.current; if (!L) return; L.innerHTML = ''; const g = ({ Writing: .8, Research: .5, Direction: .3, About: .93, Perspectives: 1.3 })[k] || 1; const Z = [[3, 30, 34, 90], [70, 97, 34, 90], [36, 84, 6, 22]]; const r = (a, b) => a + Math.random() * (b - a); let h = ''; for (let i = 0; i < 3; i++) { const z = Z[(i + Math.floor(Math.random() * 3)) % 3]; h += '<i style="left:' + r(z[0], z[1]).toFixed(1) + '%;top:' + r(z[2], z[3]).toFixed(1) + '%;--t:' + (g + i * .18).toFixed(2) + 's;--o:' + r(.85, 1).toFixed(2) + '"></i>'; } L.innerHTML = h; };
   const showIcon = k => { clearTimeout(icT.current); clearTimeout(icT2.current); setIcoOut(false); if (icon !== k) icK.current = Date.now(); if (icon !== k) spawnStars(k); setIcon(k); const d = ({ Writing: 3300, Research: 3300, Direction: 3400, About: 3400, Perspectives: 3400 })[k] || 3400; icT2.current = setTimeout(() => setIcoOut(true), d - 1050); icT.current = setTimeout(() => { setIcon(null); setIcoOut(false); }, d); };
@@ -2915,7 +3012,8 @@ function Nav({ current, onChange, lang, setLang }) {
       <div className="mlang">{['en','fr','it','zh'].map(l => <button key={l} className={lang === l ? 'on' : ''} onClick={() => setLang(l)}>{l === "zh" ? "中文" : l}</button>)}</div>
       <button className="mm-taa" onClick={() => { setMOpen(false); onChange("Perspectives"); }}><span>{tr("The Art of Adornment")}</span><i aria-hidden="true">↗</i></button>
     </div>
-    {mot && NM && <MotSeuil mot={mot} aller={ouvreMot} lang={lang} onClose={() => setMot(null)} onPage={k => { setMot(null); onChange(k); window.scrollTo({ top: 0 }); }} onEntrer={k => { if (k === "Research") { window.__mfe = true; window.dispatchEvent(new Event('mf')); } }} />}
+    {mot && NM && React.createElement(mv ? MotVitre : MotSeuil, { key: mv, v: mv, vite: mvv.current, mot, aller: ouvreMot, lang, onClose: () => { mvv.current = false; setMot(null); }, onPage: k => { setMot(null); onChange(k); window.scrollTo({ top: 0 }); }, onEntrer: k => { if (k === "Research") { window.__mfe = true; window.dispatchEvent(new Event('mf')); } } })}
+    {NM && mvc && <MotChoix v={mv} regle={regleMv} ferme={() => setMvc(false)} />}
     {mot && !NM && <MotFenetre mot={mot} setMot={setMot} lang={lang} onClose={() => setMot(null)} onGo={k => { setMot(null); onChange(k); window.scrollTo({ top: 0 }); }} />}
     <div className={"float-ui" + (scrolled ? " on" : "")}>
       <button className="float-btn float-top top-word" onClick={() => window.scrollTo({top:0,behavior:"smooth"})} aria-label="Back to top"><i /><b className={lang === "zh" ? "zh" : ""}>{tr("Back to top")}</b></button>
@@ -3139,9 +3237,9 @@ const AG_TX = {
     hp: "The agency works with executive leadership. It develops high-level marketing and communication frameworks grounded in historical depth, cultural legitimacy and intellectual coherence, then conceives and produces the works that embody them: films, art books, identities, installations, digital worlds.",
     cta: "Make an enquiry",
     ec: "Write to the agency",
-    pl: "One principle sets the agency apart: every recommendation and every creation proceeds from _research in art history_.",
-    pp: "Conducted from primary sources, this research establishes what the Maison alone possesses; strategy follows from it, and the works then give it form. A single direction answers for the whole: the Maison thus holds a narrative that is accurate, coherent and lasting, and that it alone can claim.",
-    no: [["Mission", "To develop high-level marketing and communication frameworks, then to conceive and produce the works that embody them."], ["Foundation", "Historical depth, cultural legitimacy and intellectual coherence."], ["Interlocutors", "The executive leadership of Maisons and of their groups."], ["Works", "Films, art books, identities, installations, digital worlds."], ["Location", "Paris. Working across France and internationally."]],
+    pl: "The agency shapes the strategy, the narrative and the communications of Maisons, then conceives and produces the works that express them.",
+    pp: "Every engagement opens with research in the history of art and jewellery: the study of archives, motifs, gemstones and symbols establishes what the Maison alone possesses. Strategy draws from it a positioning and a narrative; creation gives them form. A single direction leads the whole, from the first source to the delivery of the works.",
+    dt: ["Overview", "Method"], no: [["Mission", "To establish the narrative that a Maison alone can claim, and to sustain it over time."], ["Foundation", "Historical depth, cultural legitimacy and intellectual coherence."], ["Fields", "Brand strategy, marketing, storytelling, communications, digital strategy, luxury markets."], ["Works", "Films, art books, visual identities, installations, digital worlds."], ["Interlocutors", "Executive leadership; directors of marketing, communications, heritage and creation."], ["Experience", "Fifteen years of creative strategy for high jewellery, gemmology and watchmaking."], ["Location", "Paris. Engagements in France and internationally, in French, Italian, English and German."]],
     svl: "Five forms of engagement, commissioned together or separately.",
     sv: [["Editorial research", "Original studies conducted from primary sources. They establish the history of a Maison, a creation or a motif, and place it within the history of art and jewellery.", ["Documented study", "Chronology", "Iconographic corpus"]],
       ["Strategic consulting", "Positioning and long-term narrative, for the Maison or for a collection. Marketing and communication guidelines proceed directly from the research.", ["Strategic platform", "Brand narrative", "Recommendations"]],
@@ -3159,9 +3257,9 @@ const AG_TX = {
     hp: "L’agence intervient auprès des directions générales. Elle élabore des cadres de marketing et de communication de haut niveau, fondés sur la profondeur historique, la légitimité culturelle et la cohérence intellectuelle, puis conçoit et réalise les œuvres qui les incarnent\u00a0: films, livres d’art, identités, installations, mondes numériques.",
     cta: "Prendre contact",
     ec: "Écrire à l’agence",
-    pl: "L’agence se distingue par un principe : toute recommandation et toute création procèdent d’une _recherche en histoire de l’art_.",
-    pp: "Conduite sur les sources, cette recherche établit ce que la Maison possède en propre ; la stratégie en découle, puis les œuvres lui donnent forme. Une seule direction répond de l’ensemble : la Maison dispose ainsi d’un discours exact, cohérent et durable, qu’elle est seule à pouvoir tenir.",
-    no: [["Mission", "Élaborer des cadres de marketing et de communication de haut niveau, puis concevoir et réaliser les œuvres qui les incarnent."], ["Fondement", "La profondeur historique, la légitimité culturelle et la cohérence intellectuelle."], ["Interlocuteurs", "Les directions générales des Maisons et de leurs groupes."], ["Œuvres", "Films, livres d’art, identités, installations, mondes numériques."], ["Siège", "Paris. Interventions en France et à l’international."]],
+    pl: "L’agence élabore la stratégie, le récit et la communication des Maisons, puis conçoit et réalise les œuvres qui les expriment.",
+    pp: "Chaque mission s’ouvre sur une recherche en histoire de l’art et du bijou\u00a0: l’étude des archives, des motifs, des gemmes et des symboles établit ce que la Maison possède en propre. La stratégie en tire un positionnement et un récit\u00a0; la création leur donne une forme. Une même direction conduit l’ensemble, de la première source à la remise des œuvres.",
+    dt: ["Présentation", "Méthode"], no: [["Mission", "Établir le discours qu’une Maison est seule à pouvoir tenir, puis le porter dans la durée."], ["Fondement", "La profondeur historique, la légitimité culturelle et la cohérence intellectuelle."], ["Domaines", "Stratégie de marque, marketing, storytelling, communication, stratégie digitale, marchés du\u00a0luxe."], ["Œuvres", "Films, livres d’art, identités visuelles, installations, mondes numériques."], ["Interlocuteurs", "Directions générales, du marketing, de la communication, du patrimoine et de la création."], ["Expérience", "Quinze ans de stratégie créative pour la haute joaillerie, la gemmologie et l’horlogerie."], ["Siège", "Paris. Missions en France et à l’international, en français, italien, anglais et allemand."]],
     svl: "Cinq formes d’intervention, confiées ensemble ou séparément.",
     sv: [["Recherche éditoriale", "Études originales conduites aux sources premières. Elles établissent l’histoire d’une Maison, d’une création ou d’un motif, et la situent dans l’histoire de l’art et de la joaillerie.", ["Étude documentée", "Chronologie", "Corpus iconographique"]],
       ["Conseil stratégique", "Positionnement et récit de long terme, pour la Maison ou pour une collection. Les orientations de marketing et de communication procèdent directement de la recherche.", ["Plateforme stratégique", "Récit de marque", "Recommandations"]],
@@ -3178,9 +3276,9 @@ const AG_TX = {
     hp: "L’agenzia opera al fianco delle direzioni generali. Elabora quadri di marketing e di comunicazione di alto profilo, fondati sulla profondità storica, sulla legittimità culturale e sulla coerenza intellettuale, quindi concepisce e realizza le opere che li incarnano: film, libri d’arte, identità, installazioni, mondi digitali.",
     cta: "Prendere contatto",
     ec: "Scrivere all’agenzia",
-    pl: "L’agenzia si distingue per un principio: ogni raccomandazione e ogni creazione procedono da una _ricerca in storia dell’arte_.",
-    pp: "Condotta sulle fonti, questa ricerca stabilisce ciò che la Maison possiede in proprio; la strategia ne discende, quindi le opere le danno forma. Un’unica direzione risponde dell’insieme: la Maison dispone così di un discorso esatto, coerente e duraturo, che essa sola può sostenere.",
-    no: [["Missione", "Elaborare quadri di marketing e di comunicazione di alto profilo, quindi concepire e realizzare le opere che li incarnano."], ["Fondamento", "La profondità storica, la legittimità culturale e la coerenza intellettuale."], ["Interlocutori", "Le direzioni generali delle Maison e dei loro gruppi."], ["Opere", "Film, libri d’arte, identità, installazioni, mondi digitali."], ["Sede", "Parigi. Attiva in Francia e a livello internazionale."]],
+    pl: "L’agenzia elabora la strategia, il racconto e la comunicazione delle Maison, quindi concepisce e realizza le opere che li esprimono.",
+    pp: "Ogni incarico si apre con una ricerca in storia dell’arte e del gioiello: lo studio degli archivi, dei motivi, delle gemme e dei simboli stabilisce ciò che la Maison possiede in proprio. La strategia ne trae un posizionamento e un racconto; la creazione dà loro una forma. Un’unica direzione conduce l’insieme, dalla prima fonte alla consegna delle opere.",
+    dt: ["Presentazione", "Metodo"], no: [["Missione", "Definire il discorso che una Maison è la sola a poter sostenere, e custodirlo nel tempo."], ["Fondamento", "La profondità storica, la legittimità culturale e la coerenza intellettuale."], ["Ambiti", "Strategia di marca, marketing, storytelling, comunicazione, strategia digitale, mercati del\u00a0lusso."], ["Opere", "Film, libri d’arte, identità visive, installazioni, mondi digitali."], ["Interlocutori", "Direzioni generali, marketing, comunicazione, patrimonio e creazione."], ["Esperienza", "Quindici anni di strategia creativa per l’alta gioielleria, la gemmologia e l’orologeria."], ["Sede", "Parigi. Incarichi in Francia e all’estero, in francese, italiano, inglese e tedesco."]],
     svl: "Cinque forme di intervento, affidate insieme o separatamente.",
     sv: [["Ricerca editoriale", "Studi originali condotti sulle fonti primarie. Stabiliscono la storia di una Maison, di una creazione o di un motivo, e la collocano nella storia dell’arte e della gioielleria.", ["Studio documentato", "Cronologia", "Corpus iconografico"]],
       ["Consulenza strategica", "Posizionamento e narrazione di lungo periodo, per la Maison o per una collezione. Gli orientamenti di marketing e di comunicazione discendono direttamente dalla ricerca.", ["Piattaforma strategica", "Narrazione di marca", "Raccomandazioni"]],
@@ -3198,9 +3296,9 @@ const AG_TX = {
     hp: "事务所直接服务于品牌的最高管理层，构建以历史深度、文化正当性与思想连贯性为根基的高端营销与传播框架，继而构思并制作将其具象呈现的作品：影片、艺术书、品牌形象、装置与数字世界。",
     cta: "取得联系",
     ec: "致函事务所",
-    pl: "事务所的独特之处在于一项原则：每一项建议、每一件创作，皆源自_艺术史研究_。",
-    pp: "这项研究以第一手文献为依据，厘清世家所独有之物；战略由此而生，作品继而赋予其形式。全程由同一主持者负责：世家由此获得一套准确、连贯而持久的叙事，且唯其自身方能言说。",
-    no: [["使命", "构建高端营销与传播框架，继而构思并制作将其具象呈现的作品。"], ["根基", "历史深度、文化正当性与思想连贯性。"], ["服务对象", "各大世家及其所属集团的最高管理层。"], ["作品", "影片、艺术书、品牌形象、装置与数字世界。"], ["所在地", "巴黎。工作遍及法国及世界各地。"]],
+    pl: "事务所为世家制定战略、叙事与传播，继而构思并制作将其呈现于世的作品。",
+    pp: "每一项委托皆始于艺术史与珠宝史研究：研读档案、纹样、宝石与象征，厘清世家所独有之物。战略由此确立定位与叙事，创作赋予其形式。从最初的文献到作品的交付，全程由同一主持者统领。",
+    dt: ["概述", "方法"], no: [["使命", "确立唯有该世家方能言说的叙事，并使之历久延续。"], ["根基", "历史深度、文化正当性与思想连贯性。"], ["领域", "品牌战略、市场营销、品牌叙事、传播、数字战略、奢侈品市场。"], ["作品", "影片、艺术书、视觉形象、装置与数字世界。"], ["服务对象", "最高管理层，以及市场、传播、品牌遗产与创意部门的负责人。"], ["经验", "十五年创意战略经验，专注于高级珠宝、宝石学与钟表领域。"], ["所在地", "巴黎。项目遍及法国与世界各地，工作语言为法语、意大利语、英语与德语。"]],
     svl: "五种合作形式，可整体委托，亦可单独委托。",
     sv: [["编辑研究", "依据第一手文献开展的原创研究，厘清一个世家、一件作品或一种纹样的历史，并将其置于艺术史与珠宝史之中。", ["文献研究", "年表", "图像资料集"]],
       ["战略咨询", "为世家或某一系列确立定位与长期叙事。营销与传播的方向，直接源自研究成果。", ["战略平台", "品牌叙事", "建议方案"]],
@@ -3265,7 +3363,7 @@ const AG_HAUT = { n: +((location.search.match(/[?&]haut=([0-3])\b/) || [])[1] ||
    Dans chacun : le titre, une phrase d'entrée qui dit ce qui distingue l'agence, un paragraphe, puis la liste. À la première arrivée la chapelle paraît éclairée, la nuit tombe, la notice s'écrit.
    Un sélecteur passe de l'un à l'autre : /?propositions=<n>.
    Sans ce mot dans l'adresse, rien de tout cela ne s'active. */
-const AG_ES_NOMS = ["La page en ligne", "Le verre clair", "Le verre dépoli", "Le verre biseauté", "Celle d’hier"];
+const AG_ES_NOMS = ["La page en ligne", "La notice", "Deux colonnes", "Le tableau", "Le titre sur la photo", "Deux planches"];
 const AG_ES = (() => { const m = location.search.match(/[?&]propositions(?:=(\d+))?(?=&|$)/), on = !!m; let a = m && m[1] ? +m[1] : 1;
   if (!(a >= 0 && a < AG_ES_NOMS.length)) a = 1; return { on, a }; })();
 const agLum = (() => {
@@ -3321,20 +3419,21 @@ const agLum = (() => {
 })();
 if (AG_HAUT.n && !(AG_ES.on && AG_ES.a)) { const R = document.documentElement; R.classList.toggle('ag-gt', AG_HAUT.n >= 2); R.classList.toggle('ag-lu', AG_HAUT.n !== 2); if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) R.classList.add('ag-fx'); }
 window.__agHaut = n => { AG_HAUT.n = n; if (document.querySelector('.ag-som')) agLum.monte(true); };
-/* la notice : le mot en italique et, en face, ce qu'il recouvre (la grammaire des fenêtres Recherche, Stratégie, Création) ; `fin` : une dernière ligne, le contact */
-const AgNotice = ({ A, fin }) => <dl className="ag-nt">{A.no.map(([a, b], i) => <div key={a} style={{ "--i": i }}><dt>{a}</dt><dd>{b}</dd></div>)}{fin}</dl>;
-/* les hauts de page à l'essai : le titre, la phrase d'entrée, le paragraphe, puis la liste, sur un calque de verre ; la photo ne bouge pas.
-   `ag-w<n>` : la vitre, faite de couches sœurs (dépoli, lumière, biseau) sous le calque teinté qui porte le texte ; 4 : celle d'hier, sans couche. L'or du titre est une seconde écriture, cachée aux lecteurs d'écran */
+/* la notice : un mot et, en face, ce qu'il recouvre.
+   Les hauts de page à l'essai (sixième série, 1er janvier, 13 h 18 : « pas de fioriture, je veux que ce soit pro, et que tu améliores les contenus ») : une seule encre, des filets fins, aucun ornement.
+   Le même texte partout : le titre, la présentation (ce que fait l'agence, puis comment), la notice, le contact. 1 : une colonne ; 2 : la présentation à gauche et le contact à son pied, la notice à droite ; 3 : tout dans le même tableau ;
+   4 : le titre et la phrase d'entrée posés sur la photo, la suite en tableau ; 5 : deux planches. Calque `.dn-w.o` : le verre s'éclaircit devant la fresque ; son dépoli (i.dn-f) est une couche sœur */
 function AgEssai({ A, a, ct, onNav }) {
-  const [t1, t2] = A.h1.split("|"), va = () => { onNav && onNav("Contact"); window.scrollTo({ top: 0 }); }, neuf = a < 4;
-  return <div className={"ag-vw ag-w" + a}>
-    {(a === 2 || a === 3) && <i className="ag-vf" aria-hidden="true" />}{neuf && <i className="ag-vl" aria-hidden="true" />}{a === 3 && <i className="ag-vb" aria-hidden="true" />}
-    <div className={"ag-ac ag-gl ag-v1" + (neuf ? " ag-v5" : "")}>
-      <h1 className="ag-t"><span className="ag-ta">{agItal(t1)}{neuf && <span className="ag-or" aria-hidden="true">{agItal(t1)}</span>}</span>{" "}<span className="ag-tb">{t2}</span></h1>
-      <p className="ag-pe">{agItal(A.pl)}</p><p className="ag-pr">{A.pp}</p>
-      <AgNotice A={A} fin={<div className="ag-nc" style={{ "--i": A.no.length }}><dt>{ct}</dt><dd><button className="ag-nl" onClick={va}><span>{A.ec}</span><EtFleche /></button></dd></div>} />
-    </div>
-  </div>;
+  const [t1, t2] = A.h1.replace(/_/g, "").split("|"), va = () => { onNav && onNav("Contact"); window.scrollTo({ top: 0 }); };
+  const T = <h1><span className="dn-ta">{t1}</span>{" "}<span className="dn-tb">{t2}</span></h1>, L = <p className="dn-l">{A.pl}</p>, P = <p className="dn-p">{A.pp}</p>;
+  const B = <button className="dn-b" onClick={va}><span>{A.ec}</span><EtFleche /></button>, M = <div className="r2"><dt>{A.dt[1]}</dt><dd>{P}</dd></div>;
+  const N = (tete, seule) => <dl className="dn-n">{tete}{A.no.map(([x, y]) => <div key={x}><dt>{x}</dt><dd>{y}</dd></div>)}{!seule && <div><dt>{ct}</dt><dd>{B}</dd></div>}</dl>;
+  const K = (c, x, b) => <div className={"dn-w " + (b ? "b" : "o")}><i className="dn-f" aria-hidden="true" /><div className={"dn-k " + c}>{x}</div></div>;
+  if (a === 1) return K("dn1", <>{T}{L}{P}{N()}</>);
+  if (a === 2) return K("dn2", <>{T}<div className="dn-2"><div className="dn-g">{L}{P}</div>{N(null, true)}<p className="dn-c">{B}</p></div></>);
+  if (a === 3) return K("dn3", <>{T}{N(<><div className="r1"><dt>{A.dt[0]}</dt><dd>{L}</dd></div>{M}</>)}</>);
+  if (a === 4) return <><div className="dn-h">{T}{L}</div>{K("dn4", N(M), true)}</>;
+  return <>{K("dn5", <>{T}<div className="dn-d">{L}{P}</div></>)}{K("dn6", N(), true)}</>;
 }
 /* le sélecteur : un outil pour elle, visible à l'adresse privée seulement */
 function AgChoix({ es, regle, ferme }) {
@@ -3356,22 +3455,21 @@ function Profile({ onNav }) {
     /* toute proposition suit la mesure large (html.ag-lg, grand écran) ; la largeur réelle de la fenêtre entre dans son calcul.
        --gx, --gy, --gr : où se trouve la fresque éclairée par rapport à la notice quand la page est en haut (le verre s'éclaircit là, et reste ainsi quand on descend : le texte ne passe jamais sur du verre clair) */
     const H = document.documentElement; let vivant = true;
-    const maj = () => { if (!vivant) return; H.style.setProperty('--agvw', H.clientWidth + 'px'); const pl = document.querySelector('.ag-ac'), P = agLum.repos(); if (!pl) return;
-      /* grand écran : si la fenêtre est un peu basse, toute la notice se réduit d'un même rapport (--agk, jamais moins de 0,88) pour tenir encore dans le premier écran */
-      if (window.innerWidth >= 1180) { H.style.setProperty('--agk', '1'); pl.style.minHeight = '0'; const nat = pl.offsetHeight; pl.style.minHeight = ''; const nh = parseFloat(getComputedStyle(H).getPropertyValue('--navh')) || 138;
+    const maj = () => { if (!vivant) return; H.style.setProperty('--agvw', H.clientWidth + 'px'); const pl = document.querySelector('.dn-k'), P = agLum.repos(); if (!pl) return;
+      /* grand écran, 1 à 3 : si la fenêtre est un peu basse, toute la notice se réduit d'un même rapport (--agk, jamais moins de 0,88) pour tenir encore dans le premier écran */
+      if (window.innerWidth >= 1180 && ea < 4) { H.style.setProperty('--agk', '1'); const nat = pl.offsetHeight, nh = parseFloat(getComputedStyle(H).getPropertyValue('--navh')) || 138;
         H.style.setProperty('--agk', Math.max(.88, Math.min(1, (window.innerHeight - nh - 58) / nat)).toFixed(4)); } else H.style.removeProperty('--agk');
+      if (!pl.parentNode.classList.contains('o')) return;
       let x = 0, y = 0; for (let e = pl; e; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; }
       H.style.setProperty('--gx', (P.x - x).toFixed(1) + 'px'); H.style.setProperty('--gy', (P.y - y).toFixed(1) + 'px');
-      /* le rayon de l'éclaircie : celui de la lumière, réduit autant qu'il le faut pour qu'aucune ligne (titre, sous-titre, phrase d'entrée, paragraphe, liste) ne se trouve sur du verre clair, quelles que soient la langue et la fenêtre */
-      const tel = window.innerWidth <= 760, [ox, oy] = ea < 4 && !tel ? [.98, 1.5] : [1, 1], /* la coupole : une ouverture plus haute que large */
-        lim = tel ? [.62, .59, .59, .66, .66, .76] : ea < 4 ? [.9, .56, .56, .565, .57, .64] : [.9, .56, .56, .565, .57, .68], sy = window.scrollY, dy = pl.getBoundingClientRect().top + sy - y; let gr = P.r * lim[0];
-      ['.ag-ta', '.ag-tb', '.ag-pe', '.ag-pr', '.ag-nt'].forEach((q, i) => { const e = pl.querySelector(q); if (!e) return; const rg = document.createRange(), w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT), ls = []; while (w.nextNode()) { if (!w.currentNode.data.trim()) continue; rg.selectNodeContents(w.currentNode); ls.push(...rg.getClientRects()); }
+      /* le rayon de l'éclaircie : celui de la lumière, réduit autant qu'il le faut pour qu'aucune ligne de texte ne se trouve sur du verre clair, quelles que soient la langue et la fenêtre */
+      const tel = window.innerWidth <= 760, [ox, oy] = tel ? [1, 1] : ea === 2 || ea === 3 ? [1.25, .95] : [.98, 1.5], /* la coupole : une ouverture plus haute que large, ou large et basse quand le texte commence juste en dessous (2, 3) */
+        lim = tel ? [.62, .59, .59, .66, .66, .76] : ea === 2 || ea === 3 ? [.9, .58, .58, .5, .5, .5] : [.9, .58, .6, .6, .62, .62], sy = window.scrollY, dy = pl.getBoundingClientRect().top + sy - y; let gr = P.r * lim[0];
+      ['.dn-ta', '.dn-tb', '.dn-l', '.dn-p', '.dn-n'].forEach((q, i) => { const e = pl.querySelector(q); if (!e) return; const rg = document.createRange(), w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT), ls = []; while (w.nextNode()) { if (!w.currentNode.data.trim()) continue; rg.selectNodeContents(w.currentNode); ls.push(...rg.getClientRects()); }
         for (const t of ls) { if (t.width < 3) continue; const h = t.top + sy - dy; gr = Math.min(gr, Math.hypot(Math.max(t.left - P.x, 0, P.x - t.right) / ox, Math.max(h - P.y, 0, P.y - h - t.height) / oy) / lim[i + 1]); } });
-      H.style.setProperty('--gr', gr.toFixed(1) + 'px');
-      /* l'or du titre vient de la fresque : sa place, comptée depuis le titre */
-      const ta = pl.querySelector('.ag-ta'), q = ta.getBoundingClientRect(), p = pl.getBoundingClientRect(); ta.style.setProperty('--tx', (P.x - x - q.left + p.left).toFixed(1) + 'px'); ta.style.setProperty('--ty', (P.y - y - q.top + p.top).toFixed(1) + 'px'); };
+      H.style.setProperty('--gr', gr.toFixed(1) + 'px'); H.style.setProperty('--ox', ox); H.style.setProperty('--oy', oy); };
     H.classList.add('ag-ax', 'ag-lg', 'ag-a' + ea); maj(); window.addEventListener('resize', maj); const tm = [400, 1600, 3200].map(d => setTimeout(maj, d)); if (document.fonts && document.fonts.ready) document.fonts.ready.then(maj); agLum.fixe();
-    return () => { vivant = false; agLum.demonte(); tm.forEach(clearTimeout); H.classList.remove('ag-ax', 'ag-lg', 'ag-a' + ea); window.removeEventListener('resize', maj); ['--agvw', '--gx', '--gy', '--gr', '--agk'].forEach(k => H.style.removeProperty(k)); }; }, [ea]);
+    return () => { vivant = false; agLum.demonte(); tm.forEach(clearTimeout); H.classList.remove('ag-ax', 'ag-lg', 'ag-a' + ea); window.removeEventListener('resize', maj); ['--agvw', '--gx', '--gy', '--gr', '--ox', '--oy', '--agk'].forEach(k => H.style.removeProperty(k)); }; }, [ea]);
   useEffect(() => { if (es && location.pathname === '/') history.replaceState(history.state, '', '/?propositions=' + es.a); }, [es]);
   /* les planches s'écrivent à l'arrivée : le filet se trace, les lignes suivent ; rien n'est caché si le navigateur ne sait pas observer, ni quand les animations sont réduites */
   useEffect(() => { if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; const R = document.documentElement; R.classList.add('ag-anim');
