@@ -102,7 +102,7 @@
   }
 
   /* ——— la bande ——— */
-  var EH = { 1: [166, 158], 2: [128, 196], 3: [150, 214] }[G], sup = [EH[0] - 80, EH[1] - 80], A = '#atlas#atlas ', I = ':host(.imm) #atlas#atlas#atlas ';
+  var EH = { 1: [166, 158], 2: [128, 206], 3: [150, 214] }[G], sup = [EH[0] - 80, EH[1] - 80], A = '#atlas#atlas ', I = ':host(.imm) #atlas#atlas#atlas ';
   var CSS = A + '.hl.alm{height:' + EH[0] + 'px;align-items:stretch}' + A + '#stage .hlw{bottom:' + -sup[0] + 'px!important}' + A + '#stage{margin-bottom:' + sup[0] + 'px}' + A + '#stage .tools{bottom:84px!important}' +
     '.v21e{display:flex;width:100%;box-sizing:border-box;color:' + 'rgb(' + INK + ');font:400 16px/1.25 "EB Garamond","Noto Serif SC",serif;font-variant-numeric:lining-nums}.v21e svg{overflow:visible;width:auto;height:auto}.v21e p{margin:0;white-space:nowrap}.v21e .n{font:400 18px/1.25 "Libre Caslon Display","EB Garamond","Noto Serif SC",serif;letter-spacing:.02em}.v21e .g{font:400 .95em/1 "EB Garamond",serif;margin-right:-.1em}.v21e .d{color:#5E554C}.v21e .i{font-style:italic}.v21e text{font:500 7.5px/1 Outfit,sans-serif;fill:' + encre(.62) + '}.zh .v21e .i{font-style:normal}' +
     '@keyframes v21o{from{opacity:0}to{opacity:1}}.v21e.nv>*{animation:v21o .9s ease both}@media (prefers-reduced-motion:reduce){.v21e.nv>*{animation:none}}#atlas[data-cz="1"] .v21e svg{filter:none!important}' +
