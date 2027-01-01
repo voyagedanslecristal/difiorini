@@ -107,7 +107,13 @@
     var n = el('div', 'hr-n'); O.forEach(function (o, i) { var b = el('button'); b.type = 'button'; b.setAttribute('aria-label', credit(o)); b.addEventListener('click', function (e) { e.stopPropagation(); if (mq.matches) tenu = true; else repos = REPOS; aller(i); }); n.appendChild(b); }); h.appendChild(n);
     legende(h, cur); prevoir(); court(h); doigt(h); var pi = sl.querySelector('img'); if (pi.complete && pi.naturalWidth) posee(); else pi.addEventListener('load', posee);
   }
-  /* pour lumiere.js : le tableau est en place, ou il s'en va */
+  /* au téléphone, le regard s'avance très lentement vers ce qui compte dans le tableau (x et y en part de la largeur de l'image) ; le tracé lumineux, lui, a été retiré le 1er janvier 2027 à la demande de Laura-Rachel */
+  var VERS = { rubens: [.628, .175], lavoisier: [.841, .642], vermeer: [.535, .562], pearce: [.405, .514], medee: [.52, .63] };
+  addEventListener('une-posee', function (e) {
+    var im = e.detail.image, d = im.parentNode, s = im.style, k = parseFloat(s.width), v = VERS[(im.src.split('/').pop() || '').replace(/^une-|(-m)?\..*$/g, '')]; if (mq.matches || !v || !k || !d.animate || d._va) return; d._va = 1;
+    d.style.transformOrigin = parseFloat(s.left) + v[0] * k + 'px ' + (parseFloat(s.top) + v[1] * k) + 'px'; d.animate([{ scale: 1 }, { scale: 1.035 }], { duration: 7000, easing: 'cubic-bezier(.35,0,.4,1)', fill: 'forwards' });
+  });
+  /* pour plans.js : le tableau est en place, ou il s'en va */
   function posee() { if (scrollY > innerHeight * .6 || document.hidden) return; var h = host.querySelector('.hr-f'), l = h ? h.querySelectorAll('.hr-sl img') : []; if (l.length) dispatchEvent(new CustomEvent('une-posee', { detail: { une: h, image: l[l.length - 1], hote: l[l.length - 1].parentNode } })); }
   function arrive(d) { dispatchEvent(new CustomEvent('une-arrive', { detail: { hote: d, image: d.querySelector('img') } })); }
   function part() { dispatchEvent(new CustomEvent('une-part')); }
