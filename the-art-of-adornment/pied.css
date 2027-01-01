@@ -65,8 +65,8 @@ footer.pp a.on{color:var(--ac)}
 footer.pp .pp-ml a{font:500 10.5px/1 var(--o);letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;color:var(--ink)}
 footer.pp .pp-ml a:hover,footer.pp .pp-ml a.on{color:var(--ac)}
 footer.pp .pp-ml .pp-hp{margin-left:18px;margin-right:-.2em;color:var(--dk)}
-/* la notice de droits, à part, sous la ligne légale : trois textes courts en trois colonnes, la dernière sous Contact (--dc et --dg, mesurés par pied.js) */
-.pp-d{display:grid;grid-template-columns:var(--dc,minmax(0,1fr)) var(--dc,minmax(0,1fr)) minmax(0,1fr);column-gap:var(--dg,56px);margin-top:36px;padding-bottom:10px;font:400 15.5px/23px var(--g);color:var(--dk)}
+/* la notice de droits, à part, sous la ligne légale : trois textes courts en trois colonnes, la dernière sous Contact (--dc et --dg, mesurés par pied.js) ; autant de blanc au-dessus qu'au-dessous */
+.pp-d{display:grid;grid-template-columns:var(--dc,minmax(0,1fr)) var(--dc,minmax(0,1fr)) minmax(0,1fr);column-gap:var(--dg,56px);margin-top:36px;padding-bottom:20px;font:400 15.5px/23px var(--g);color:var(--dk)}
 .pp-d p{text-wrap:pretty}.pp-d .pp-dh{font:italic 400 17px/24px var(--g);color:var(--ink);margin-bottom:3px}
 
 /* le chinois ne se compose jamais en italique dans la revue ; ses petites capitales grossissent d'un cran */
@@ -120,7 +120,7 @@ footer.pp .pp-ml .pp-hp{margin-left:18px;margin-right:-.2em;color:var(--dk)}
   .pp-m .pp-k5>a{display:flex;align-items:baseline;gap:12px;white-space:nowrap}.pp-m .pp-k5>a i{flex:none;min-width:118px}
   .pp-c{padding:16px 0 24px;font-size:14.5px;line-height:21px}
   .pp-m .pp-ml{gap:10px 22px;margin-top:14px}
-  .pp-m .pp-d{display:block;margin-top:26px;font-size:15px;line-height:22px}.pp-m .pp-d>div+div{margin-top:12px}.pp-m .pp-d .pp-dh{font-size:16.5px}
+  .pp-m .pp-d{display:block;margin-top:34px;padding-bottom:13px;font-size:15px;line-height:22px}.pp-m .pp-d>div+div{margin-top:12px}.pp-m .pp-d .pp-dh{font-size:16.5px}
   .pp-m[lang^=zh] .pp-r i{font-size:15px}
 }
 @media (max-width:359.98px){.pp-m .pp-k5>a{display:block}.pp-m .pp-k5>a i{min-width:0}}
