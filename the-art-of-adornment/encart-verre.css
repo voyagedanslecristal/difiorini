@@ -58,12 +58,15 @@ html.ev-v.tb #host .nv.nv .vtb.tbv .tb-pin::after{display:none}
 html.ev-v.tb #host .nv.nv .vtb.tbv :is(.tb-bas,.tb-sr button){color:var(--iv);text-shadow:0 0 calc(9*var(--tu)) rgba(18,10,4,.5),0 1px 2px rgba(18,10,4,.4)}
 html.ev-v.tb #host .nv.nv .vtb.tbv .tb-bas{width:var(--vl);font-size:max(10px,calc(12.5*var(--tu)));height:calc(86*var(--tu));bottom:calc(16*var(--tu));align-items:center}
 html.ev-v.tb #host .nv.nv .vtb.tbv .tb-e1{width:min-content;min-width:14em;line-height:1.6}
-/* 1er janvier, Laura-Rachel : « entrer dans le tableau doit être mis en évidence davantage ». La seule pièce pleine de l'encart : ivoire, lettres à l'encre bleue, sans contour ; au survol la flèche avance */
-html.ev-v.tb #host .nv.nv .vtb.tbv .tb-en{white-space:nowrap;border:0;border-radius:99px;padding:calc(17*var(--tu)) calc(28*var(--tu)) calc(17*var(--tu)) calc(30*var(--tu));margin-right:calc(-16*var(--tu));font-size:max(11.5px,calc(14*var(--tu)));letter-spacing:.16em;color:#1A2B48;text-shadow:none;background:#F8F0DF;box-shadow:0 6px 18px -6px rgba(20,10,4,.55);transition:background .3s,box-shadow .3s}
-html.ev-v.tb #host .nv.nv .vtb.tbv .tb-en::after{display:inline-block;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
-html.ev-v.tb #host .nv.nv .vtb.tbv .tb-en:hover{letter-spacing:.16em;background:#FFFBF1;box-shadow:0 8px 22px -6px rgba(20,10,4,.7)}html.ev-v.tb #host .nv.nv .vtb.tbv .tb-en:hover::after{transform:translateX(5px)}
+/* 1er janvier, Laura-Rachel : « entrer dans le tableau doit être mis en évidence davantage », puis « même design que pour la frise, non ? » : la lentille de cristal de « Voir en immersion »
+   (frise/vitre.js, verre.js) : verre clair, arête blanche, lueur à l'intérieur, petites capitales romaines à l'encre bleue, sans flèche */
+@font-face{font-family:"Cinzel encart";font-weight:500;font-display:swap;src:url(frise/f/cinzel-latin-500-normal.woff2) format("woff2")}
+html.ev-v.tb #host .nv.nv .vtb.tbv .tb-en{position:relative;white-space:nowrap;border:0;border-radius:99px;padding:0 calc(30*var(--tu));height:calc(50*var(--tu));margin-right:calc(-18*var(--tu));font:500 max(12.5px,calc(16*var(--tu)))/1 "Cinzel encart","Noto Serif SC",Georgia,serif;letter-spacing:.1em;text-transform:none;color:#1F355A;text-shadow:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.86),rgba(250,246,240,.76) 46%,rgba(255,255,255,.82));-webkit-backdrop-filter:blur(5px) saturate(.9) brightness(1.7);backdrop-filter:blur(5px) saturate(.9) brightness(1.7);
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.95),inset 0 0 14px rgba(255,255,255,.55),inset 0 -7px 10px -7px rgba(70,80,96,.35),0 10px 20px -10px rgba(20,10,4,.7),0 2px 5px rgba(20,10,4,.28);transition:background-color .35s,box-shadow .35s,color .35s}
+html.ev-v.tb #host .nv.nv .vtb.tbv .tb-en::after{content:none}
+html.ev-v.tb #host .nv.nv .vtb.tbv .tb-en:hover{letter-spacing:.1em;color:#14233F;background-color:rgba(255,255,255,.4);box-shadow:inset 0 0 0 1.5px #fff,inset 0 0 18px rgba(255,255,255,.85),inset 0 -7px 10px -7px rgba(70,80,96,.25),0 12px 24px -10px rgba(20,10,4,.8),0 2px 5px rgba(20,10,4,.3)}
 html.ev-v.tb #host .nv.nv .vtb.tbv .tb-en:focus-visible{outline:2px solid #F8F0DF;outline-offset:3px}
-@media (prefers-reduced-motion:reduce){html.ev-v.tb #host .nv.nv .vtb.tbv .tb-en::after{transition:none}}
 html.ev-v.tb #host .nv.nv .vtb.tbv .tb-sr{width:max-content;margin-left:calc(-38*var(--tu));bottom:calc(16*var(--tu));height:calc(86*var(--tu));align-items:center;justify-content:center;gap:0}
 html.ev-v.tb #host .nv.nv .vtb.tbv .tb-sr button{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:calc(5*var(--tu));padding:calc(9*var(--tu)) calc(15*var(--tu)) calc(10*var(--tu));opacity:.86;text-decoration:none;font-size:max(15px,calc(24*var(--tu)))}
 html.ev-v.tb #host .nv.nv .vtb.tbv .tb-sr button:is(:hover,[aria-current]){opacity:1}
@@ -76,7 +79,7 @@ html.ev-v #host .vtb .tb-len{position:absolute;z-index:0;left:0;top:50%;height:c
 /* tablette : deux rangées, comme au téléphone, les huit lieux tiennent sans défiler */
 @media (min-width:761px) and (max-width:1000px){
   html.ev-v #host .vtb .ev-t{height:102px}
-  html.ev-v.tb #host .nv.nv .vtb.tbv .tb-en{font-size:12px;padding:10px 18px 10px 20px;margin-right:0}
+  html.ev-v.tb #host .nv.nv .vtb.tbv .tb-en{font-size:13px;height:36px;padding:0 20px;margin-right:0}
   html.ev-v.tb #host .nv.nv .vtb.tbv .tb-bas{height:auto;bottom:calc(16*var(--tu) + 63px)}
   html.ev-v.tb #host .nv.nv .vtb.tbv .tb-e1{width:auto}
   html.ev-v.tb #host .nv.nv .vtb.tbv .tb-sr{width:var(--vl);margin-left:0;height:56px;bottom:calc(16*var(--tu) + 5px);justify-content:space-between}
@@ -96,7 +99,7 @@ html.ev-v #host .vtb .tb-len{position:absolute;z-index:0;left:0;top:50%;height:c
   html.ev-v #host .vtb .ev-t{bottom:10px;height:108px;border-radius:12px;--vf:2.6px}
   html.ev-v.tb #host .nv.nv .vtb.tbv .tb-bas{left:26px;right:26px;width:auto;height:auto;bottom:75px;align-items:center}
   html.ev-v.tb #host .nv.nv .vtb.tbv .tb-e1{min-width:11.5em;letter-spacing:.1em}
-  html.ev-v.tb #host .nv.nv .vtb.tbv .tb-en{font-size:11px;letter-spacing:.1em;padding:10px 14px 10px 16px;margin-right:-6px}
+  html.ev-v.tb #host .nv.nv .vtb.tbv .tb-en{font-size:12px;letter-spacing:.06em;height:38px;padding:0 16px;margin-right:-6px}
   html.ev-v.tb #host .nv.nv .vtb.tbv .tb-sr{left:11px;right:11px;width:auto;margin-left:0;height:54px;bottom:14px;padding:0 5px;justify-content:flex-start;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 46px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 46px),transparent)}
   html.ev-v.tb #host .nv.nv .vtb.tbv .tb-sr button{font-size:18px;gap:4px;padding:6px 11px 7px}
   html.ev-v.tb #host .nv.nv .vtb.tbv .tb-sr button:last-of-type{margin-right:42px}
@@ -105,7 +108,7 @@ html.ev-v #host .vtb .tb-len{position:absolute;z-index:0;left:0;top:50%;height:c
   html.ev-v #host .vtb .tb-len{height:50px;margin-top:-25px}
 }
 
-@media (max-width:379px){html.ev-v.tb #host .nv.nv .vtb.tbv .tb-en{font-size:10.5px;letter-spacing:.05em;padding:10px 12px}}
+@media (max-width:379px){html.ev-v.tb #host .nv.nv .vtb.tbv .tb-en{font-size:11px;letter-spacing:.03em;padding:0 12px}}
 
 /* ───────── l'encre bleue : tout ce qui est écrit dans un encart. Le rouge reste celui de ce qu'on choisit, l'ivoire celui de ce qui est écrit sur une peinture ───────── */
 html.ev-b #host .pv-ct :is(.up-pi,.tg-at,.iv,.iv>.iv-in,.nv.bz-nv,.phr,.bz,.vtb){--ink:var(--ev-e);--mo:var(--ev-e);--dk:var(--ev-e2);--dim:var(--ev-e2)}
