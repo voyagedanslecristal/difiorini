@@ -29,4 +29,6 @@ html.gr-2 #host .pv-ct .vit .cb-sol{margin-left:76px;margin-right:20px;width:aut
 /* « À quoi sert un bijou ? » sur le grège uni : les lettres claires d'Opinion, les petites lignes plus foncées ; l'encre sous la flamme ne change pas */
 html.gr-1 #host .nv .bz-lf .bz-g i:not(.sp){background-color:#F5EEE0}
 html.gr #host .nv .bz-lf :is(.bz-q,.bz-ca p){background-color:#6B5C42}
-html.gr-1 #host .tf iframe{background:#D7CEBF!important}
+/* Le Fil des âges : le grège derrière le titre et sous la barre, jamais derrière le paysage, que son cadre multiplie avec ce qu'il y a dessous (--gh et --gb : grege.js) */
+html.gr-1 #host .pv-ct>.tf::before{content:"";display:block;position:absolute;left:50%;width:400vw;margin:0 0 0 -200vw;top:-24px;bottom:-60px;z-index:-3;background:linear-gradient(var(--gr) 0 0) 0 0/100% calc(var(--gh,0px) + 24px) no-repeat,linear-gradient(var(--gr) 0 0) 0 100%/100% var(--gb,0px) no-repeat;pointer-events:none}
+html.gr-1 #host .pv-ct>.tf{overflow:visible!important}
