@@ -34,3 +34,5 @@ html.gr #host .pv-ct>.nv.bz-nv.gp-cq>.gr-f{-webkit-mask:none;mask:none}
 /* 1er janvier, 17 h 51, Laura-Rachel, sur « Lexique des pierres » : « Le titre était mieux avant, il débordait ». Comme au temps du verre, le bord de la feuille passe au bas des lettres du titre, qui dépasse au-dessus d'elle ; --gr-y est mesuré sur les lettres (encart-verre.js) */
 /* 18 h 05, sur l'Atlas : « le titre dépassait du cadre ». Même effet */
 html.gr #host .pv-ct>:is(.up-pi,.tg-at).gp-cq>.gr-f,html.gr.gpl #host .pv-ct>:is(.up-pi,.tg-at)>.gp-om{top:var(--gr-y,-36px)!important}
+/* 1er janvier, 18 h 04, Laura-Rachel, sous la règle du Lexique : « il faut plus d'espace sous les pierres ». Les autres parties : respiration.css */
+@media (min-width:761px){html.gr.gr.gr #host#host .pv-ct>.up-pi{padding-bottom:50px!important}}
