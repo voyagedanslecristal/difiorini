@@ -10,6 +10,7 @@
   /* 1er janvier 2027, Laura-Rachel : « le fil des âges doit être écrit en haut, comme pour les autres ». Le titre et sa ligne se tiennent au-dessus du paysage, écrits et posés comme ceux de l'Atlas ;
      le bord de la lame de verre passe au bas des lettres (encart-verre.js). Il n'est donc plus répété sous la barre (frise/vitre.js) */
   var TT = { en: ['The Thread <em>of</em> Ages', 'Adornment, from prehistory to today'], fr: ['Le Fil <em>des</em> âges', 'La parure, de la préhistoire à nos jours'], it: ['Il filo <em>dei</em> secoli', 'L’ornamento, dalla preistoria a oggi'], zh: ['岁月之线', '从史前到今天的饰物'] };
+  var HT = +(location.search.match(/[?&]ht=([1-3])/) || [])[1] || 0, GR = { en: 'The Thread of Ages', fr: 'Le Fil des âges', it: 'Il filo dei secoli', zh: '岁月之线' };   /* essais : 1 capitales géantes qui entrent dans le ciel, 2 le même titre en grand, romain et italique, 3 petites capitales au milieu */
   var te, box, sp, fr, sl, sk, lang = '', H = 0, S = 0, Z = true, ready = false, raf = 0, lastY = -1;
   function L() { var l = B.lang ? B.lang() : 'en'; return UI[l] ? l : 'en'; }
   function el(t, c) { var e = document.createElement(t); if (c) e.className = c; return e; }
@@ -31,7 +32,16 @@
     box.style.zoom = Math.abs(z - 1) > .002 ? (1 / z).toFixed(5) : ''; box.style.width = W + 'px'; box.style.marginLeft = -(r.left + parseFloat(cs.paddingLeft) * z).toFixed(2) + 'px';
     box.style.setProperty('--tfx', Math.max(0, r.left + parseFloat(cs.paddingLeft) * z).toFixed(1) + 'px');
     if (te) { te.style.zoom = z.toFixed(5); te.style.paddingLeft = te.style.paddingRight = (Math.max(0, r.left / z + parseFloat(cs.paddingLeft))).toFixed(2) + 'px'; }
+    if (te && (HT === 1 || HT === 2)) geant();
     feuille();
+  }
+  /* le titre va d'une marge à l'autre ; le pied de ses lettres descend dans le paysage, qui se peint par-dessus (il est multiplié : l'encre y reste) */
+  function geant() {
+    var t = te.querySelector('.tf-ti'), g = t && t.firstChild; if (!g || !te.clientWidth) return; var c = getComputedStyle(te), w = te.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight);
+    var z = parseFloat(te.style.zoom) || 1, pc = innerWidth > 760, b = t.querySelector('i'); if (!b) { b = el('i'); b.style.cssText = 'display:inline-block;width:0;height:0'; t.appendChild(b); }
+    if (HT === 2 && pc) w = Math.min(w, innerWidth * .6 / z - parseFloat(c.paddingLeft));      // il s'arrête avant les deux boutons
+    t.style.marginBottom = '0'; t.style.fontSize = '100px'; var k = g.offsetWidth; if (!k) return; var f = Math.min(w / k * 100, pc ? innerHeight * .24 : 1e3); t.style.fontSize = f.toFixed(1) + 'px';
+    t.style.marginBottom = -(t.offsetHeight - (b.offsetTop - t.offsetTop + (b.offsetParent === t ? t.offsetTop : 0)) + (HT === 1 ? (pc ? 17 : 7) / z : pc ? f * .22 : -3)).toFixed(1) + 'px';
   }
   /* 21 décembre : quand la frise est posée sur une feuille de la une (parties.js), son cadre prend exactement la largeur de la feuille :
      les textes de gauche et de droite, la ligne du bas restent dans la feuille au lieu d'en dépasser. Et la feuille suivante,
@@ -144,7 +154,8 @@
         '.tf-sk{display:block;margin:10px var(--tfx,24px) 0 auto;background:none;border:0;border-bottom:1px solid currentColor;padding:6px 0 3px;font:500 10.5px/1 Outfit,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#26221E;cursor:pointer}.tf-sk:hover{color:#A12C1C}' +
         '@media (max-width:560px){.tf{margin-bottom:26px}}' +
         '.tf-te{position:relative;box-sizing:border-box;padding-top:26px;padding-bottom:22px}.tf-ti{position:relative;margin:0;font:400 58px/1.05 "Libre Caslon Display","EB Garamond","Noto Serif SC",serif;color:#26221E;letter-spacing:-.005em}.tf-ti em{font:italic 400 1.02em/1 "EB Garamond","Noto Serif SC",serif}.tf-st{margin:20px 0 0;font:italic 400 23px/1.3 "EB Garamond","Noto Serif SC",serif;color:#62584E}.tf-st:lang(zh){font-style:normal}' +
-        '@media (max-width:759px){.tf-te{padding-top:8px;padding-bottom:16px}.tf-ti{font-size:40px;white-space:nowrap}.tf-st{font-size:19px;margin-top:12px}}' +
+        '.tf-te.ht1,.tf-te.ht2{padding-top:22px;padding-bottom:0;text-align:center}.tf-te.ht1 .tf-ti,.tf-te.ht2 .tf-ti{line-height:1;white-space:nowrap;letter-spacing:.01em}.tf-te.ht1 .tf-ti span,.tf-te.ht2 .tf-ti span{display:inline-block}.tf-te.ht2{text-align:left}.tf-te.ht2 .tf-ti{letter-spacing:-.005em}.tf-te.ht3{text-align:center;padding-top:30px}.tf-te.ht3 .tf-ti{font-size:38px;letter-spacing:.2em;text-indent:.2em;text-transform:uppercase}.tf-te.ht3 .tf-ti em{text-transform:none;letter-spacing:0;margin:0 .1em 0 -.1em}' +
+        '@media (max-width:759px){.tf-te.ht3.ht3 .tf-ti{font-size:24px}.tf-te{padding-top:8px;padding-bottom:16px}.tf-ti{font-size:40px;white-space:nowrap}.tf-st{font-size:19px;margin-top:12px}}' +
         /* le socle : la feuille de la rubrique suivante, qui monte sur la fin de chaque partie, se pose sous la ligne des boutons, au lieu de la couper */
         '.tf.tf-so{padding-bottom:72px}@media (max-width:760px){.tf.tf-so{padding-bottom:20px}}' +
         /* la vue immersive (24 décembre) : le cadre passe devant toute la page. Le reste s'efface, pour qu'on n'en voie rien autour, ni sous les barres du navigateur */
@@ -198,7 +209,7 @@
     if (window.TAOA_PRES && matchMedia('(max-width:760px)').matches) TAOA_PRES(box, 1500, go); else arme();
   }
   function label() {
-    var u = UI[lang]; sl.textContent = u[0]; if (te) te.innerHTML = '<h2 class="tf-ti">' + TT[lang][0] + '</h2><p class="tf-st">' + TT[lang][1] + '</p>'; sk.textContent = SK[lang] + ' ↓';
+    var u = UI[lang]; sl.textContent = u[0]; if (te) te.className = 'tf-te' + (HT ? ' ht' + HT : ''); if (te && HT && HT < 3) { te.innerHTML = '<h2 class="tf-ti"><span>' + (HT === 1 ? GR[lang].toUpperCase() : TT[lang][0]) + '</span></h2>'; large(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(large); } else if (te) te.innerHTML = '<h2 class="tf-ti">' + TT[lang][0] + '</h2><p class="tf-st">' + TT[lang][1] + '</p>'; sk.textContent = SK[lang] + ' ↓';
     /* le titre vit dans la frise. Quand la une se recompose, le cadre reprend sa place et se recharge : il repart dans la langue du moment */
     if (HB && fr && fr.getAttribute('src')) {
       var a = fr.getAttribute('src'), n = a.replace(/([?&]l=)[a-z]{2}/, '$1' + lang);

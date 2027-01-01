@@ -20,7 +20,7 @@
      k : de combien la lame dépasse le bas du bloc, au téléphone et à l'ordinateur (14 et 20 px sinon). Le Fil des âges et le Voyage ont leur lame au pied de l'image (frise/vitre.js, .ev-t) */
   var E = [
     { b: '.pv-ct>.up-pi', t: '.lp-h', m: '.lp-ss,.up-to,.up-rg', f: [.7, 1], k: [-22, 4] },
-    { b: '.pv-ct>.tf>.tf-te', t: '.tf-ti', m: '.tf-st', f: [.7, 1], s: 1, p: 0 },   /* 1er janvier : Le Fil des âges porte son titre en haut ; sa lame s'arrête au paysage */
+    { b: '.pv-ct>.tf>.tf-te:not(.ht1):not(.ht2)', t: '.tf-ti', m: '.tf-st', f: [.7, 1], s: 1, p: 0 },   /* 1er janvier : Le Fil des âges porte son titre en haut ; sa lame s'arrête au paysage */
     { b: '.pv-ct>.tg-at', t: '.at-lt', m: '.at-ls,iframe', f: [.7, 1], k: [-22, 8] },
     { b: '.pv-ct>.iv', t: '.iv-m', m: '.iv-p', f: [1.1, 1.8] },
     { b: '.pv-ct>.nv.bz-nv', t: '.bz-l1', m: '.bz-lum,.bz-mur,.bz-l2,.bz-bas,.bz-pp,.bz-ca', f: [1.1, 1.8], a: 1 }

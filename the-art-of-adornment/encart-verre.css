@@ -38,7 +38,7 @@ html.ev-v #host .up-pi .lp-h{position:relative;z-index:-2}
 html.ev-v #host .tg-at .at-hd{z-index:auto!important}html.ev-v #host .tg-at .at-lt{position:relative;z-index:-2}
 html.ev-v #host .iv .iv-n{position:relative;z-index:-2}
 /* Le Fil des âges : la lame descend jusqu'au paysage, qui la recouvre ; elle n'a donc ni tranche ni ombre en bas */
-html.ev-v #host .tf-te .tf-ti{z-index:-2}html.ev-v #host .tf-te .tf-st{position:relative}
+html.ev-v #host .tf-te:not(.ht1):not(.ht2) .tf-ti{z-index:-2}html.ev-v #host .tf-te .tf-st{position:relative}
 html.ev-v.ev-pl #host .tf-te .ev-s{background:linear-gradient(180deg,rgba(253,253,251,.36),rgba(251,252,250,.22));box-shadow:0 -1px 1.5px rgba(74,52,26,.12),0 -9px 18px -8px rgba(74,52,26,.12)}
 html.ev-v.ev-pl #host .tf-te .ev-s::after{background:linear-gradient(180deg,rgba(255,255,255,.98) 0,rgba(255,255,255,.9) 1px,rgba(255,255,255,.26) 1.6px,rgba(255,255,255,0) 22px) 0 0/100% 22px no-repeat}
 /* pas de flou ici : sur un téléphone, Chrome ramenait au bord gauche un reste de lettre. Un voile clair suffit */
