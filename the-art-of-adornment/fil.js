@@ -15,9 +15,9 @@
   'use strict';
   var B = window.TAOA, H = document.documentElement; if (!B || !B.host || /[?&]fv=0/.test(location.search)) return;
   var host = B.host, large = matchMedia('(min-width:1100px)'); H.classList.add('fv');
-  /* à l'essai (1er janvier) : les titres écartés, l'encart dans sa propre colonne ; ?sz=1 dans l'axe, après un filet ; ?sz=2 entre parenthèses.
-     Refusés le 1er janvier (« pas élégant ») : la lame de verre, le signe + */
-  var Z = +(/[?&]sz=([12])/.exec(location.search) || [])[1] || 0; if (Z) H.classList.add('fv-z', 'fvz' + Z);
+  /* à l'essai (1er janvier) : les titres écartés, l'encart dans sa propre colonne ; ?sz=1 le trait se dédouble et porte l'encart ; ?sz=2 un point par rubrique, un anneau pour l'encart.
+     Refusés le 1er janvier : la lame de verre, le signe + (« pas élégant »), le filet, les parenthèses (« propose mieux ») */
+  var Z = +(/[?&]sz=([12])/.exec(location.search) || [])[1] || 0, BR, PT; if (Z) H.classList.add('fv-z', 'fvz' + Z);
   window.TAOA_SEUIL = function () { return large.matches ? innerHeight * .45 : B.nav.getBoundingClientRect().height + 110; };
   var R = ['heritage', 'diamonds', 'markets', 'maisons', 'clients'], EN = [
     ['heritage', '.tf', { fr: 'Le Fil des âges', en: 'The Thread of Ages', it: 'Il filo delle età', zh: '时光之线' }],
@@ -58,7 +58,7 @@
       L.forEach(function (p, i) { P[i].el = p.el; p.e.forEach(function (e, j) { P[i].e[j].el = e.el; }); }); K.forEach(function (x, i) { Q[i].el = x.el; });
     } else {
       P = L; Q = K; cle = c; mes = ''; M = []; I = J = V = 0; if (box) box.remove();
-      box = bloc('fv-b'); box.setAttribute('aria-hidden', 'true'); fond = box.appendChild(bloc('fv-g')); ax = box.appendChild(bloc('fv-a')); fil = ax.appendChild(bloc('fv-l')); rouge = ax.appendChild(bloc('fv-r'));
+      box = bloc('fv-b'); box.setAttribute('aria-hidden', 'true'); fond = box.appendChild(bloc('fv-g')); ax = box.appendChild(bloc('fv-a')); fil = ax.appendChild(bloc('fv-l')); rouge = ax.appendChild(bloc('fv-r')); if (Z === 1) { BR = ax.appendChild(bloc('fv-br')); } PT = [];
       P.forEach(function (p) { p.m = mot('fv-n', p.n, p); p.e.forEach(function (e) { e.o = mot('fv-e', e.n, e); e.o.fixe = true; }); }); Q.forEach(function (x) { x.o = mot('fv-e', x.n, x); x.o.fixe = true; });
       document.body.appendChild(box);
     }
@@ -79,7 +79,7 @@
     function besoin() { M.forEach(function (m) { m.h = m.x.offsetHeight; }); noms = enc = fin = 0; P.forEach(function (p) { noms += p.m.h; p.e.forEach(function (e) { enc = Math.max(enc, e.o.h); }); }); Q.forEach(function (x) { fin = Math.max(fin, x.o.h); }); return noms + (sans ? 0 : Math.max(enc, fin + 18)); }
     function ajuste() { regle(1, 1); var a = besoin(); if (a <= d) return true; regle(.15, 1); var b = besoin(); if (b <= d) regle(.15 + .85 * (d - b) / Math.max(1, a - b), 1); else regle(.15, Math.max(sans ? .87 : .95, d / b)); return besoin() <= d + 1; }
     X = innerHeight - Math.max(48, nav) - 52; d = X - 14 * N;
-     box.classList.remove('fv-se'); if (!(Z ? [42, 34, 27, 21] : [14]).some(function (b) { d = X - b * N; return ajuste(); })) { sans = true; box.classList.add('fv-se'); if (Z) d = X - 30 * N; ajuste(); }
+     box.classList.remove('fv-se'); if (Z === 1) { sans = true; box.classList.add('fv-se'); d = X - 36 * N; ajuste(); } else if (!(Z ? [42, 34, 27, 21] : [14]).some(function (b) { d = X - b * N; return ajuste(); })) { sans = true; box.classList.add('fv-se'); if (Z) d = X - 30 * N; ajuste(); }
     blancs = Math.max(12, Math.min(Z ? 84 : 1e3, Math.floor((X - noms - (sans ? 0 : enc)) / N))); fil.style.height = X + 'px'; places(); pose = false;
   }
   /* où va chaque mot pour la partie ouverte (I), son encart (J) ou la visite (V) : les blancs sont égaux, les noms du dessous s'écartent juste de la longueur de l'encart */
@@ -92,11 +92,21 @@
       if (on) { r0 = n ? y0 - g / 2 : 0; r1 = n < N ? y + g / 2 : X; } y += g;
     });
     Q.forEach(function (x) { x.o.b = sans ? X - x.o.h : y - g + Math.max(18, Math.min(46, X - y + g - x.o.h)); });
+    if (Z) signes(sans);
     if (V) { r0 = sans ? X - Q[V - 1].o.h - (Z ? 8 : 0) : y - g + 9; r1 = X; }
+    if (Z === 1 && V) r0 = Q[V - 1].o.b - 24; if (Z === 1 && !V && I === 0) r0 = -22;
     G = [{ b: Math.round(r0) }, { b: Math.round(r1) }].map(function (n, i) { return { b: n.b, y: rouge.G ? rouge.G[i].y : n.b, v: rouge.G ? rouge.G[i].v : 0 }; }); rouge.G = G;
     /* l'italique ne glisse pas : il s'écrit à sa place, et n'en change que lorsqu'il s'ouvre */
     P.forEach(function (p) { p.e.forEach(function (e) { if (e.on) e.o.x.style.top = e.o.b + 'px'; }); }); if (V) Q[V - 1].o.x.style.top = Q[V - 1].o.b + 'px';
     P.forEach(function (p, n) { p.m.x.classList.toggle('on', n === I && !V); p.m.x.classList.toggle('lu', n < I || !!V); p.e.forEach(function (e) { e.o.x.classList.toggle('on', e.on); }); }); Q.forEach(function (x, k) { x.o.x.classList.toggle('on', V === k + 1); });
+  }
+  function signes(sans) {
+    var e = V ? Q[V - 1].o : P[I].e[J] && P[I].e[J].o;
+    if (Z === 1 && e) {   /* la branche quitte le trait au-dessus du nom, passe de l'autre côté et descend le long de l'encart */
+      var st = getComputedStyle(H), x0 = parseFloat(st.getPropertyValue('--fv-x')) + .5, x1 = parseFloat(st.getPropertyValue('--fv-n')) + P[0].m.x.offsetWidth - 3 + .5, y = 24, c = I + '|' + J + '|' + V + '|' + e.b + '|' + e.h; if (c === BR.c) return; BR.c = c;
+      BR.style.top = e.b - 24 + 'px'; BR.innerHTML = '<svg width="80" height="' + (e.h + 30) + '" fill="none"><path pathLength="1" d="M' + x0 + ' 0C' + x0 + ' 15 ' + x1 + ' 7 ' + x1 + ' ' + y + 'V' + (y + e.h) + '"/></svg>';
+    }
+    if (Z === 2) { while (PT.length < P.length + 1) PT.push(ax.appendChild(bloc('fv-pt'))); P.forEach(function (p, n) { PT[n].style.top = p.m.b + 'px'; PT[n].classList.toggle('on', n === I && !V); }); var a = PT[P.length]; a.className = 'fv-pt fv-an'; a.style.top = (e ? e.b + (sans ? 0 : 20) : 0) + 'px'; }
   }
   /* le glissement : un ressort sans rebond, qui repart de là où il est si l'on change d'avis en route ; à l'arrivée, le pixel juste */
   function glisse(m, dt) {
