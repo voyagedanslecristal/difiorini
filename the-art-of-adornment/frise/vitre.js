@@ -46,8 +46,6 @@
     VN = 'background:linear-gradient(180deg,rgba(226,234,255,.3),rgba(206,218,250,.12) 46%,rgba(226,234,255,.2));box-shadow:0 20px 30px -20px rgba(4,8,22,.9),0 8px 16px -10px rgba(4,8,22,.6)',
     AR = 'content:"";position:absolute;inset:0;padding:1px;pointer-events:none;background:linear-gradient(105deg,#fff,rgba(255,255,255,.62) 14%,rgba(255,255,255,.08) 42%,rgba(255,255,255,.08) 58%,rgba(255,255,255,.62) 86%,#fff),rgba(255,255,255,0);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);transition:background-color .35s';
   var BO = ['html.vt .bd-im button.zvyb', 'html.vt .bd-im button.zim', 'html.vt button.zso', 'html.vt button.oex'], SEUL = BO.slice(2);
-  /* deux plaques séparées ; d'un seul tenant, partagées par un trait, avec ?vb=2 (essai) */
-  var UNI = false; try { UNI = /[?&]vb=2/.test(location.search + parent.location.search); } catch (e) { }
   function B(q, i) { return (i || BO).map(function (b) { return b + q; }).join(','); }
   var css = el('style'); css.textContent = '@font-face{font-family:"Fil romain";font-display:block;src:url(f/fil-romain.woff2?v=2) format("woff2")}' +
     '@font-face{font-family:Cinzel;font-weight:500;font-display:swap;src:url(f/cinzel-latin-500-normal.woff2) format("woff2")}' +
@@ -76,11 +74,10 @@
     '.vt-y{transition:opacity .26s ease .13s}' +
     /* les deux actions. 1er janvier 2027, Laura-Rachel : « tous les onglets en verre doivent être identiques, et plus élégants », carrés, sans bords arrondis : deux plaques de même taille, du même
        verre, aux angles droits ; celle que la main désigne s'éclaire. Les mêmes mesures et le même verre que l'atlas (atlas-une.js, TAOA_VERRE) et le Voyage (voyage-verre.js) */
-    '.bd-im{position:fixed;z-index:1100;right:28px;top:26px}html.imm .bd-im{display:none}.bd-im .zpil{position:relative!important;top:auto!important;left:auto!important;transform:none!important;display:grid!important;grid-auto-flow:column;grid-auto-columns:1fr;gap:' + (UNI ? 0 : 10) + 'px}' +
+    '.bd-im{position:fixed;z-index:1100;right:28px;top:26px}html.imm .bd-im{display:none}.bd-im .zpil{position:relative!important;top:auto!important;left:auto!important;transform:none!important;display:grid!important;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px}' +
     '.bd-v{position:absolute;z-index:-1;pointer-events:none;visibility:hidden}.ve>.bd-v{visibility:visible}' +
     B('') + '{position:relative;isolation:auto;box-sizing:border-box;display:flex;align-items:center;justify-content:center;margin:0;border:0;border-radius:0;opacity:1;transform:none;cursor:pointer;overflow:visible;white-space:nowrap;height:52px;padding:0 28px;font:500 14px/1 ' + CIN + ';letter-spacing:.11em;text-transform:none;color:#1E1711;' + VC + ';-webkit-tap-highlight-color:transparent;transition:color .35s,opacity .6s}' +
     B('::before') + '{' + AR + '}' + B(':hover::before') + '{background-color:rgba(255,255,255,.7)}' + B(':hover') + '{color:#1E1711;' + VC + '}html.vt .bd-im button.zap{color:#1E1711;transform:none;' + VC + '}' + B(':focus') + '{outline:none}' + B(':focus-visible') + '{outline:1px solid #8A6224;outline-offset:4px}.bd-im .zvyb svg{display:none}' +
-    (UNI ? 'html.vt .bd-im button.zvyb+button.zim{border-left:1px solid rgba(96,72,38,.34)}' : '') +
     B(' kbd') + '{font:italic 400 16px/1 ' + GAR + ';letter-spacing:0;text-transform:none;color:inherit;background:none;border:0;box-shadow:none;padding:0;margin:-2px 0 0 .8em;opacity:.72}html.vt.zvoy .bd-im button.zim{display:none}' +
     /* « Sortir », et « Fermer » quand on regarde une œuvre de près (oeuvre.js) : le même verre, à la même place ; les mots y viennent d'un souffle, le temps que le verre prenne leur mesure */
     'html.vt button.oex{z-index:2}html.vt .oe:not(.on) button.oex,html.vt.vtgl button.oex:not(.ve){visibility:hidden}@keyframes vtm{from{opacity:0}}@keyframes vtn{from{color:rgba(30,23,17,0)}}.bd-im .zpil{animation:vtm .4s ease .12s backwards}html.vt button.oex{animation:vtn .4s ease .12s backwards}@media (prefers-reduced-motion:reduce){.bd-im .zpil,html.vt button.oex{animation:none}}' +
@@ -88,7 +85,7 @@
     ['zvyb', 'zim', 'zso', 'oex'].map(function (c) { return 'html.vt.nui button.' + c + '.' + c; }).join() + '{color:#FBF5E9;' + VN + '}' +
     /* le verre de verre.js, sous les mots ; il prend la place du verre des feuilles de style dès sa première image */
     ['html.vt .bd-im.ve.ve button.zvyb', 'html.vt .bd-im.ve.ve button.zim', 'html.vt button.zso.ve.ve', 'html.vt button.oex.ve.ve'].map(function (q) { return q + ',' + q + ':hover'; }).join() + '{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;border:0}.bd-im.ve button::before,' + B('.ve::before', SEUL) + '{display:none!important}' +
-    '@media (max-width:760px){.bd-im{right:12px;top:12px}.bd-im .zpil{gap:' + (UNI ? 0 : 6) + 'px}' + B('') + '{height:44px;padding:0 18px;font-size:12px;letter-spacing:.08em}' + B('', SEUL) + '{right:12px;top:12px}}' +
+    '@media (max-width:760px){.bd-im{right:12px;top:12px}.bd-im .zpil{gap:6px}' + B('') + '{height:44px;padding:0 18px;font-size:12px;letter-spacing:.08em}' + B('', SEUL) + '{right:12px;top:12px}}' +
     '@media (min-width:761px) and (max-width:1100px){' + B('') + '{height:48px;padding:0 22px;font-size:13px;letter-spacing:.08em}}';
   /* ——— au téléphone ——— */
   css.textContent += 'html.vt.tl .dhG{visibility:hidden}html.vt.tl[data-dh="8"] .dhb{padding-top:0;padding-bottom:0}' +
@@ -272,9 +269,9 @@
       b = m.x + ',' + (r.left - m.x).toFixed(2) + ',' + m.w; if (CV._p !== b + i) { CV._p = b + i; CV.style.left = (m.x - r.left).toFixed(3) + 'px'; CV.style.top = (m.y - r.top).toFixed(3) + 'px'; CV.style.width = m.w + 'px'; CV.style.height = m.h + 'px'; }
       N = sm(NUIT - .45, NUIT + .45, st.z);/* 29 déc. : la nuit suit sa place dans le voyage, comme le reste */
       var cy = r.top - m.y + r.height / 2, hh = r.height / 2, deux = PL.length > 1 && !i && !f, V = VO ? ((window.ZPAY && window.ZPAY.br) || '236,229,214').split(',').map(function (v) { return v / 255; }).concat(.85 * VO) : [0, 0, 0, 0],
-        A = deux && !UNI ? [PL[0][1] - m.x, cy, PL[0][2], hh] : [r.left - m.x + w - LV / 2, cy, LV / 2, hh], B2 = deux ? [PL[1][1] - m.x, cy, PL[1][2], hh] : null, X = deux ? (PL[0][1] + PL[0][2] + PL[1][1] - PL[1][2]) / 2 - m.x : 1e5, su1 = su || (h.matches(':hover') && !deux && matchMedia('(hover:hover)').matches ? h : null);
+        A = deux ? [PL[0][1] - m.x, cy, PL[0][2], hh] : [r.left - m.x + w - LV / 2, cy, LV / 2, hh], B2 = deux ? [PL[1][1] - m.x, cy, PL[1][2], hh] : null, X = deux ? (PL[0][1] + PL[0][2] + PL[1][1] - PL[1][2]) / 2 - m.x : 1e5, su1 = su || (h.matches(':hover') && !deux && matchMedia('(hover:hover)').matches ? h : null);
       GM = [0, 1].map(function (n) { var o = vers(GM[n], su1 && (deux ? PL[n][0] === su1 : !n) ? 1 : 0, 90); return Math.abs(o - Math.round(o)) < .01 ? Math.round(o) : o; });
-      var re = VH.tire(cv, L, st.it, m, LS, HS, D, { k: [A, B2, X, GM].join() + [N.toFixed(3), LV.toFixed(2), V.map(function (v) { return v.toFixed(3); }), i, f].join(), A: A, B: B2, X: X, J: UNI ? 1 : 0, G: GM, N: N, V: V });
+      var re = VH.tire(cv, L, st.it, m, LS, HS, D, { k: [A, B2, X, GM].join() + [N.toFixed(3), LV.toFixed(2), V.map(function (v) { return v.toFixed(3); }), i, f].join(), A: A, B: B2, X: X, G: GM, N: N, V: V });
       if (VH.la() && !h.classList.contains('ve')) h.classList.add('ve'); return re;
     };
     IM.addEventListener('pointerover', function (e) { if (e.pointerType !== 'mouse') return; var b = e.target.closest && e.target.closest('button'); if (b !== su) su = b; }); IM.addEventListener('pointerleave', function () { su = null; });
