@@ -199,7 +199,7 @@
     if (doigt) { fr.style.pointerEvents = 'none'; sp.addEventListener('click', function (e) { var r = fr.getBoundingClientRect(); if (fr.contentWindow) fr.contentWindow.postMessage({ frise: 'tap', x: e.clientX - r.left, y: e.clientY - r.top }, '*'); }); }
     sk = el('button', 'tf-sk'); sk.type = 'button'; box.appendChild(sk);
     sk.addEventListener('click', function () { var n = box.nextElementSibling; if (n) window.scrollTo({ top: Math.round(scrollY + n.getBoundingClientRect().top - navH()), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); });
-    var go = function () { if (!fr.src) fr.src = DIR + 'frise/' + Q + (FR ? '&fr=' + FR : '') + (!HB && /[?&]tfr=3/.test(location.search) ? '&ti=3&l=' + L() : '') + (HB ? '&hb=' + HB + '&l=' + L() + (+HB >= 4 ? HBX : '') : '') + (/[12]/.test(window.TAOA_EV) ? '&encre=bleu' : ''); };
+    var go = function () { if (!fr.src) fr.src = DIR + 'frise/' + Q + (FR ? '&fr=' + FR : '') + (!HB && /[?&]tfr=3/.test(location.search) ? '&ti=3&l=' + L() : '') + (HB ? '&hb=' + HB + '&l=' + L() + (+HB >= 4 ? HBX : '') : '') + (/[12]/.test(window.TAOA_EV) ? '&encre=bleu' : window.TAOA_EV === '4' ? '&encre=noir' : ''); };
     if (FR === '3' || FR === '5') fr.style.position = 'relative';
     if (FR === '5') { sk.style.display = 'none'; if (+HB >= 4) box.classList.add('tf-so'); else box.style.marginBottom = '0'; }
     /* le bas de la frise se fond dans la page, sans bord : la suite se devine dessous. Avec le socle, le bas du cadre est déjà le papier de la page :
