@@ -110,7 +110,6 @@
     'html.vt.lo .vt-h .vt-w{-webkit-text-stroke:.45px currentColor}html.vt.lo .vt-j small{color:#6B4C1E}html.vt.lo[data-dh="8"] .dhb{padding:0}html.vt.lo .dhG:not(.dhGv){position:absolute}';
   /* 1er janvier 2027, Laura-Rachel : « le fil des âges doit être écrit en haut, comme pour les autres ». Le titre est désormais au-dessus du paysage, sur la page (frise.js) : il n'est plus répété
      sous la barre ; au téléphone, l'ouverture porte le nom de la première époque, comme à l'ordinateur, et l'invitation reste */
-  css.textContent += '.vt-fil{position:absolute;z-index:0;pointer-events:none;white-space:nowrap;font-family:"Libre Caslon Display","EB Garamond","Noto Serif SC",serif;font-weight:400;line-height:1;letter-spacing:-.005em;color:' + (BLEU ? '#263E6E' : '#26221E') + '}.vt-fil span{display:inline-block}.vt-fil em{font:italic 400 1.02em/1 "EB Garamond","Noto Serif SC",serif}html.imm .vt-fil,html.oeo .vt-fil{visibility:hidden}.vt-fil{left:0;right:0;text-align:center;transition:color .7s}html .zst.znuit .vt-fil{color:#F3EAD8}';
   window.__socle = function (A) {
     var K = A.K, BB = A.bb, GL = K.querySelector('.dhv'), H = el('div', 'vt-h'), V = el('div', 'vt-v'), Q = el('button', 'vt-q'), E = el('div', 'vt-e'), R = el('div', 'vt-r'), Y = el('div', 'vt-y'), LI = el('div', 'vt-l'), LG = el('div', 'vt-i'), LB = el('div', 'vt-b', '<p class="vt-b0"></p><p class="vt-b1"></p>'),
       IM = el('div', 'bd-im'), PI = el('i', 'bd-p'), PT = el('i', 'bd-t'), CV = el('canvas', 'bd-v'), CL = el('canvas', 'vt-c'), st0 = window.__zst(), D = window.__D || [], n = st0.k.length, NP = st0.it.length, MH = [], MV = [], NX = [], OB = [], PRE = [], PAR = [], X = [], OF = [], OC = [], HA = [], BX = [], VH = ZV && ZV.capsule(CV), VB = ZV && GL && ZV.lettres(CL), TI = BB.querySelector('.dhG').firstChild, IT = el('canvas'), IN = el('canvas'),
@@ -291,18 +290,8 @@
     /* ——— à chaque image ——— */
     function la(q, x) { var u = tel ? .2 : .36, a = cl((x - L0 + P * (u + .04)) / (P * u), 0, 1), b = cl((L0 + (N - .96 + u) * P - x) / (P * u), 0, 1), m = Math.min(a, b), o = Math.min(m, vers(q._o, m < 1 ? 0 : 1, m < 1 ? 60 : 90)); return q._o = o < .01 ? 0 : o > .99 ? 1 : o; }
     function mot(e, o) { o = o.toFixed(2); if (e._v !== o) { e._v = o; e.style.opacity = o; e.style.visibility = o > 0 ? 'visible' : 'hidden'; } }
-    /* 1er janvier 2027, 11 h 09, Laura-Rachel, sur le grand titre posé au bord du paysage : « ça c'est bien, mais il doit passer derrière ou moins superposer », puis, à 11 h 31 : « Pas convaincue ».
-       Le titre est maintenant écrit tout entier dans le ciel, juste au-dessus de la toile peinte : les rochers, les arbres et les bijoux passent devant lui. Les mots des époques se tiennent sous lui (ZTIB, lu par temps.js) */
-    var TF = null, TV = '';
-    function fil(S) {
-      var t = null; try { t = parent !== window && parent.TAOA_FIL; } catch (_) { } if (!t) return; var w = S.clientWidth, h = S.clientHeight, im = de.classList.contains('imm'), q = IM.getBoundingClientRect(), v = [w, h, t.l, im, q.bottom | 0, pret].join(); if (v === TV || !w) return; TV = v;
-      if (!TF) { TF = el('div', 'vt-fil'); TF.setAttribute('aria-hidden', 'true'); S.insertBefore(TF, S.firstChild.nextSibling); if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { TV = ''; }); }
-            TF.lang = t.l; TF.innerHTML = '<span>' + t.h + '</span>'; TF.style.fontSize = '100px'; var k = TF.firstChild.offsetWidth; if (!k) { TV = ''; return; }
-      var m = w <= 760, f = Math.min((m ? .9 : .54) * w / k * 100, h * (m ? .15 : .175)), y = m ? q.bottom + 2 : h > w ? h * .25 : Math.max(h * .078, q.bottom - f * .1); TF.style.fontSize = f.toFixed(1) + 'px'; TF.style.top = y.toFixed(1) + 'px'; window.ZTIB = y + f * (m ? 1.06 : 1); dispatchEvent(new Event('scroll'));
-    }
     function suit(st) {
       var j, q, x, o, e, c, v;
-      if (st.s && st.s.querySelector('.zfd')) fil(st.s);
       /* la place du verre d'en haut, relue de temps en temps : aucune œuvre ne s'arrête derrière lui (temps.js) */
       if (t0 - tP > 400) { tP = t0; q = IM.getBoundingClientRect(); if (q.width) window.ZPLA = [q.left - 12, q.bottom + (doigt ? 8 : 14)]; }
       q = de.className + (IM.querySelector('.zap') ? '!' : ''); if (q !== pe) { pe = q; pilule(); }
@@ -341,7 +330,7 @@
       suit: function (st, t) { dt = MO ? 1e4 : cl(t - t0, 0, 70) || 0; t0 = t; var u = st.z > NUIT; if (u !== nu) { nu = u; de.classList.toggle('nui', u); }
         lentille();
         /* en immersion, aucune œuvre ne s'arrête derrière « Sortir » */
-        if (t - tP > 400 && de.classList.contains('imm')) { tP = t; if (window.ZTIB) { window.ZTIB = 0; TV = ''; } var so = d.querySelector('button.zso'), r = so && so.getBoundingClientRect(); if (r && r.width) window.ZPLA = [r.left - 12, r.bottom + (innerWidth <= 760 ? 8 : 14)]; }
+        if (t - tP > 400 && de.classList.contains('imm')) { tP = t; var so = d.querySelector('button.zso'), r = so && so.getBoundingClientRect(); if (r && r.width) window.ZPLA = [r.left - 12, r.bottom + (innerWidth <= 760 ? 8 : 14)]; }
         if (K.offsetParent !== null) { if (ck && cle() === ck) suit(st); else pose(); } } };
   };
 })();

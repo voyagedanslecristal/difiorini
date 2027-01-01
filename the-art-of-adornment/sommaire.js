@@ -20,14 +20,13 @@
     zh: { so: '目录', fe: '关闭', ch: '搜索文章', une: '头版', rub: '五个栏目', enc: '对页', part: '插页', ap: '关于', co: '联系', vc: '我的账户',
       cv: ['封面', '五篇文章，每栏一篇'], op: '三篇立场鲜明的文章，不属任何栏目', se: '先读这五篇' }
   };
-  /* les encarts : le bloc de la une, son nom, sa phrase, sa page. 1er janvier 2027 : « quand on clique sur ces pages, il faut que cela ne nous mène pas à l'encart sur le site,
-     mais à une page dédiée ». « À quoi sert un bijou ? » est un essai (purpose) : sa page est l'essai lui-même, comme lorsqu'on touche son encart */
+  /* les encarts : le bloc de la une, son nom, sa phrase. Chaque nom mène à sa partie de la une : Laura-Rachel, 1er janvier 2027 à 13 h, après l'essai de pages dédiées, « il faut que ça amène comme initialement vers la partie de la page principale » */
   var EN = {
-    heritage: ['.tf', { fr: ['Le Fil des âges', 'La parure, de la préhistoire à nos jours'], en: ['The Thread of Ages', 'Adornment, from prehistory to today'], it: ['Il filo delle età', 'L’ornamento, dalla preistoria a oggi'], zh: ['时光之线', '从史前到今天的饰物'] }, R + '/fil-des-ages/'],
-    diamonds: ['.up-pi', { fr: ['Lexique des pierres', 'Cinquante-sept pierres, de la plus dure à la plus tendre'], en: ['Lexicon of Stones', 'Fifty-seven stones, from the hardest to the softest'], it: ['Lessico delle pietre', 'Cinquantasette pietre, dalla più dura alla più tenera'], zh: ['宝石词汇', '五十七种宝石，由硬到软'] }, R + '/lexique/pierres/'],
-    markets: ['.tg-at', { fr: ['Atlas de la parure', 'Les lieux où la parure a fait l’histoire'], en: ['Atlas of Adornment', 'The places where adornment made history'], it: ['Atlante dell’ornamento', 'I luoghi in cui l’ornamento ha fatto la storia'], zh: ['装饰地图集', '饰物写下历史的地方'] }, R + '/atlas-de-la-parure/'],
-    maisons: ['.iv', { fr: ['Entretiens', 'Les acteurs du luxe devant la caméra, bientôt'], en: ['Interviews', 'The people of luxury on camera, soon'], it: ['Interviste', 'I protagonisti del lusso davanti alla cinepresa, presto'], zh: ['影像访谈', '奢侈品业界人士出镜，即将推出'] }, R + '/entretiens/'],
-    clients: ['.phr', { fr: ['À quoi sert un bijou ?', 'Trente-trois coquillages, cent quarante-deux mille ans'], en: ['What Is a Jewel For?', 'Thirty-three shells, one hundred and forty-two thousand years'], it: ['A che serve un gioiello?', 'Trentatré conchiglie, centoquarantaduemila anni'], zh: ['珠宝何用？', '三十三枚贝壳，十四万二千年'] }, R + '/?p=/purpose', 'purpose']
+    heritage: ['.tf', { fr: ['Le Fil des âges', 'La parure, de la préhistoire à nos jours'], en: ['The Thread of Ages', 'Adornment, from prehistory to today'], it: ['Il filo delle età', 'L’ornamento, dalla preistoria a oggi'], zh: ['时光之线', '从史前到今天的饰物'] }],
+    diamonds: ['.up-pi', { fr: ['Lexique des pierres', 'Cinquante-sept pierres, de la plus dure à la plus tendre'], en: ['Lexicon of Stones', 'Fifty-seven stones, from the hardest to the softest'], it: ['Lessico delle pietre', 'Cinquantasette pietre, dalla più dura alla più tenera'], zh: ['宝石词汇', '五十七种宝石，由硬到软'] }],
+    markets: ['.tg-at', { fr: ['Atlas de la parure', 'Les lieux où la parure a fait l’histoire'], en: ['Atlas of Adornment', 'The places where adornment made history'], it: ['Atlante dell’ornamento', 'I luoghi in cui l’ornamento ha fatto la storia'], zh: ['装饰地图集', '饰物写下历史的地方'] }],
+    maisons: ['.iv', { fr: ['Entretiens', 'Les acteurs du luxe devant la caméra, bientôt'], en: ['Interviews', 'The people of luxury on camera, soon'], it: ['Interviste', 'I protagonisti del lusso davanti alla cinepresa, presto'], zh: ['影像访谈', '奢侈品业界人士出镜，即将推出'] }],
+    clients: ['.phr', { fr: ['À quoi sert un bijou ?', 'Trente-trois coquillages, cent quarante-deux mille ans'], en: ['What Is a Jewel For?', 'Thirty-three shells, one hundred and forty-two thousand years'], it: ['A che serve un gioiello?', 'Trentatré conchiglie, centoquarantaduemila anni'], zh: ['珠宝何用？', '三十三枚贝壳，十四万二千年'] }]
   };
   var PART = [
     ['.vtb', '', { fr: ['Voyage dans un tableau', 'Huit peintures où l’on entre'], en: ['Into a Painting', 'Eight paintings to walk into'], it: ['Viaggio in un quadro', 'Otto dipinti in cui entrare'], zh: ['走进一幅画', '八幅可以走进去的画'] }],
@@ -96,7 +95,7 @@
     h += '<i class="sm-hr sm-h1"></i><p class="sm-lb sm-rb">' + t.rub + '</p>';
     h += RUB.map(function (r, i) { return '<div class="sm-rb sm-k' + (i + 1) + '"><a href="#" class="sm-n" data-r="' + r + '">' + esc(nom(r)) + '</a><p class="sm-ph">' + esc(p[r] || '') + '</p></div>'; }).join('');
     h += '<i class="sm-hr sm-h2"></i><p class="sm-lb sm-rn">' + t.enc + '</p>';
-    h += RUB.map(function (r, i) { var x = EN[r], xn = x[1][l] || x[1].en; return '<a class="sm-en sm-rn sm-k' + (i + 1) + '" href="' + x[2] + '"' + (x[3] ? ' data-e="' + x[3] + '"' : '') + '><span class="sm-xn">' + esc(xn[0]) + '</span><span class="sm-xp">' + esc(xn[1]) + '</span></a>'; }).join('');
+    h += RUB.map(function (r, i) { var x = EN[r], xn = x[1][l] || x[1].en; return '<a class="sm-en sm-rn sm-k' + (i + 1) + '" href="#" data-g="' + x[0] + '"><span class="sm-xn">' + esc(xn[0]) + '</span><span class="sm-xp">' + esc(xn[1]) + '</span></a>'; }).join('');
     h += '<i class="sm-hr sm-h1"></i><p class="sm-lb sm-rc">' + esc(t.part) + '</p>' + PART.map(function (x, i) { var n = x[2][l] || x[2].en; return trois('sm-rc', [n[0], n[1], x[0] ? 'href="#" data-g="' + x[0] + '"' : 'href="' + x[1] + '"'], i); }).join('');
     h += '</div>';
     h += '<div class="sm-ft"><span><a href="' + R + '/a-propos/">' + esc(t.ap) + '</a><a href="' + R + '/contact/">' + esc(t.co) + '</a><a href="' + R + '/votre-compte/">' + esc(t.vc) + '</a></span><span class="sm-la">' + ['en', 'fr', 'it', 'zh'].map(function (c, i) { return '<button type="button" data-l="' + c + '" lang="' + c + '"' + (c === B.lang() ? ' class="on" aria-current="true"' : '') + '>' + ['EN', 'FR', 'IT', '中文'][i] + '</button>'; }).join('') + '</span></div>';
@@ -119,8 +118,6 @@
       setTimeout(function () { if (stop) return; tenir(); var ro = new ResizeObserver(tenir), ct = q('.pv-ct', host); if (ct) ro.observe(ct); var iv = setInterval(function () { if (stop) { clearInterval(iv); ro.disconnect(); } else tenir(); }, 250); setTimeout(st, 12000); }, calme.matches ? 0 : 950);
     })();
   }
-  /* ouvrir un essai sans quitter la revue : le même chemin que partout ailleurs, un lien data-slug dans la page */
-  function essai(e) { if (B.rub) B.rub(); var p = q('.pv', host) || host, a = document.createElement('a'); a.dataset.slug = e; a.href = R + '/' + e; a.style.display = 'none'; p.appendChild(a); a.click(); a.remove(); scrollTo(0, 0); }
   function faire() {
     v = document.createElement('div'); v.className = 'sm-v'; document.body.appendChild(v); v.addEventListener('click', function () { fermer(); });
     f = document.createElement('div'); f.className = 'sm-f'; f.setAttribute('role', 'dialog'); f.setAttribute('aria-modal', 'true'); f.tabIndex = -1; document.body.appendChild(f);
@@ -131,7 +128,6 @@
       if (d.l) { var b = q('.tb-l button[data-l="' + d.l + '"]', nav); if (b) b.click(); return setTimeout(function () { composer(); var o = q('.sm-la .on', f); if (o) o.focus({ preventScroll: true }); }, 160); }
       if (d.r) { e.preventDefault(); fermer(); var a = q('a[data-sec="' + d.r + '"]', bar); return a && a.click(); }
       if (d.g) { e.preventDefault(); fermer(); return aller(d.g); }
-      if (d.e) { e.preventDefault(); fermer(); return essai(d.e); }
       fermer();
     });
     f.addEventListener('keydown', function (e) {
@@ -154,5 +150,5 @@
   var rl = 0; new MutationObserver(function () { if (ouvert && !rl) rl = setTimeout(function () { rl = 0; if (ouvert && signe() !== sig) composer(); }, 80); }).observe(bar, { childList: true, subtree: true, characterData: true });
   setInterval(function () { if (ouvert && signe() !== sig) composer(); }, 500);   /* la une se recompose un peu après un changement de langue */
   addEventListener('resize', function () { if (ouvert && !grand.matches) fermer(); });
-  window.TAOA_SOMMAIRE = { ouvrir: ouvrir, fermer: fermer, T: T, EN: EN, PART: PART, aller: aller, essai: essai };   /* le menu du téléphone (menu-mobile.js) reprend ces mots */
+  window.TAOA_SOMMAIRE = { ouvrir: ouvrir, fermer: fermer, T: T, EN: EN, PART: PART, aller: aller };   /* le menu du téléphone (menu-mobile.js) reprend ces mots */
 })();
