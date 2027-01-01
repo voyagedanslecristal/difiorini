@@ -79,8 +79,9 @@ html.deb :is(.p figure,.sc){animation:ap-f 1.3s cubic-bezier(.2,.7,.2,1) .3s bot
 @media (max-width:760px){.b nav{gap:22px}}
 :lang(zh) .v .g{gap:0}
 
-/* Contact : essais ?ct=1 à 4, un autre camée à la place de l'intaille */
-.ct .sc{rotate:5deg;right:calc(156*var(--u))}
-.ct .sc-vierge{width:calc(284*var(--u));top:calc(192*var(--u))}.ct .sc-minerve{width:calc(262*var(--u));top:calc(222*var(--u))}
-.ct .sc-thalie{width:calc(274*var(--u));top:calc(228*var(--u))}.ct .sc-cosme{width:calc(282*var(--u));top:calc(228*var(--u))}
-@media (max-width:760px){.ct .cq>div:last-child p{padding-right:0}.ct.c{padding-bottom:306px}.ct img.sc{top:auto;bottom:44px;width:170px;right:calc(50% - 85px)}}
+/* Contact : essais ?ct=1 à 3, une autre gemme à la place de l'intaille */
+.ct .sc{rotate:6deg;right:calc(176*var(--u))}
+.ct .sc-beryl{width:calc(238*var(--u));top:calc(206*var(--u));filter:drop-shadow(0 18px 18px rgba(20,66,82,.36))}
+.ct .sc-cornaline{width:calc(268*var(--u));top:calc(222*var(--u));filter:drop-shadow(0 18px 18px rgba(122,40,8,.36))}
+.ct .sc-cristal{width:calc(428*var(--u));top:calc(228*var(--u));right:calc(84*var(--u));rotate:-4deg;filter:drop-shadow(0 16px 16px rgba(52,42,38,.34))}
+@media (max-width:760px){.ct .cq>div:last-child p{padding-right:0}.ct.c{padding-bottom:300px}.ct img.sc{top:auto;bottom:46px;width:144px;right:calc(50% - 72px)}.ct img.sc-cornaline{width:172px;right:calc(50% - 86px)}.ct img.sc-cristal{width:280px;right:calc(50% - 140px)}}

@@ -68,12 +68,12 @@
   if (!TX[l]) { l = (navigator.language || 'en').slice(0, 2).toLowerCase(); if (!TX[l]) l = 'en'; }
   function grand(s, id, h) { var n = 0; return '<' + h + ' class="g" id="' + id + '" aria-label="' + s + '">' + Array.from(s.toLocaleUpperCase()).map(function (c) { return c === ' ' ? '<i class="sp"></i>' : '<i style="--i:' + (n++) + '">' + c + '</i>'; }).join('') + '</' + h + '>'; }
   function contact() { return CT[l].map(function (c) { return '<div><p class="et">' + c[0] + '</p><a class="m" href="mailto:' + c[1] + '@' + DOM + '">' + c[1] + '<wbr>@' + DOM + '</a><p>' + c[2] + '</p></div>'; }).join(''); }
-  /* Contact : ESSAIS ?ct=1 à 4 (janvier 2027, quatrième tour), un autre camée à la place de l'intaille ; sans ?ct, l'intaille */
-  var ESS = PG && /[?&]ct=([1-4])/.exec(location.search), OV = [0, ['vierge', 830, 1200], ['minerve', 884, 1200], ['thalie', 964, 1200], ['cosme', 1010, 1200]], OC = ESS && {
-    fr: ['Ottavio Miseroni, tête de la Vierge, héliotrope, monture d’or émaillé. Prague, début du XVIIe siècle.', 'Elena Pistrucci, Minerve, camée sur onyx ou agate, vers 1870-1880.', 'Giuseppe Girometti, Thalie, camée sur onyx, deuxième quart du XIXe siècle.', 'Cosme de Médicis, camée sur lapis-lazuli. Ateliers grand-ducaux de Florence, vers 1567-1569.'],
-    en: ['Ottavio Miseroni, head of the Virgin, heliotrope, enamelled gold mount. Prague, early 17th century.', 'Elena Pistrucci, Minerva, onyx or agate cameo, ca. 1870–80.', 'Giuseppe Girometti, Thalia, onyx cameo, second quarter of the 19th century.', 'Cosimo de’ Medici, lapis lazuli cameo. Grand-ducal workshops, Florence, ca. 1567–69.'],
-    it: ['Ottavio Miseroni, testa della Vergine, eliotropio, montatura in oro smaltato. Praga, inizio del XVII secolo.', 'Elena Pistrucci, Minerva, cammeo in onice o agata, 1870-1880 circa.', 'Giuseppe Girometti, Talia, cammeo in onice, secondo quarto del XIX secolo.', 'Cosimo de’ Medici, cammeo in lapislazzuli. Botteghe granducali di Firenze, 1567-1569 circa.'],
-    zh: ['奥塔维奥·米塞罗尼，圣母头像，血石，珐琅金镶座。布拉格，17世纪初。', '埃莱娜·皮斯特鲁奇，密涅瓦，缟玛瑙或玛瑙浮雕，约1870至1880年。', '朱塞佩·吉罗梅蒂，塔利亚，缟玛瑙浮雕，19世纪第二个二十五年。', '科西莫·德·美第奇，青金石浮雕。佛罗伦萨大公作坊，约1567至1569年。']
+  /* Contact : ESSAIS ?ct=1 à 3 (janvier 2027, cinquième tour), un autre camée à la place de l'intaille ; sans ?ct, l'intaille */
+  var ESS = PG && /[?&]ct=([1-3])/.exec(location.search), OV = [0, ['beryl', 765, 1200], ['cornaline', 1027, 1200], ['cristal', 1409, 1090]], OC = ESS && {
+    fr: ['L’impératrice Julia Domna, intaille sur béryl. Rome, vers 200-210.', 'Portrait d’homme, intaille sur cornaline. Rome, vers 15 av. J.-C. – 68 apr. J.-C.', 'Annibale Fontana, Hercule et Nessus, cristal de roche gravé, monture d’or et d’émail, avant 1584.'],
+    en: ['The empress Julia Domna, beryl intaglio. Roman, ca. 200–210 CE.', 'Portrait of a man, carnelian intaglio. Roman, ca. 15 BCE–68 CE.', 'Annibale Fontana, Hercules and Nessus, engraved rock crystal, gold and enamel frame, before 1584.'],
+    it: ['L’imperatrice Giulia Domna, intaglio su berillo. Roma, 200-210 circa.', 'Ritratto d’uomo, intaglio su corniola. Roma, 15 a.C. – 68 d.C. circa.', 'Annibale Fontana, Ercole e Nesso, cristallo di rocca inciso, cornice in oro e smalto, prima del 1584.'],
+    zh: ['尤利娅·多姆娜皇后，绿柱石凹雕。罗马，约公元200至210年。', '男子肖像，红玉髓凹雕。罗马，约公元前15年至公元68年。', '安尼巴莱·丰塔纳，赫拉克勒斯与涅索斯，雕刻水晶，金与珐琅边框，1584年以前。']
   }, OM = { fr: ' The Metropolitan Museum of Art, New York. Domaine public.', en: ' The Metropolitan Museum of Art, New York. Public domain.', it: ' The Metropolitan Museum of Art, New York. Pubblico dominio.', zh: '纽约大都会艺术博物馆藏。公有领域。' };
   function oeuvre() {
     var o = ESS ? OV[ESS[1]] : 0;
