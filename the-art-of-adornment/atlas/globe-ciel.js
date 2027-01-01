@@ -44,8 +44,9 @@ function vn(x,y){var i=Math.floor(x),j=Math.floor(y),u=x-i,v=y-j;u=u*u*(3-2*u);v
 function fbm(x,y){return .5*vn(x,y)+.3*vn(x*2.1+5.2,y*2.1+1.3)+.2*vn(x*4.3+9.1,y*4.3+3.7)}
 
 /* ——— géométrie du globe (lue dans le moteur, sans le toucher) ——— */
-function geom(){var s=window.__state?window.__state():{lon0:12,lat0:24,zoom:1},W=stage.clientWidth,H=stage.clientHeight,R0=window.V21R?window.V21R(W,H):Math.min(W*.41,H*.385);
- return {W:W,H:H,lon0:s.lon0,l0:s.lon0*D2R,c0:Math.cos(s.lat0*D2R),s0:Math.sin(s.lat0*D2R),R0:R0,R:R0*s.zoom,cx:W*(W<600?.5:.54),cy:H*.48,sm:W<600,mx:window.V21SKY?window.V21SKY[0]:W<600?22:70,my:window.V21SKY?window.V21SKY[1]:W<600?36:64,ex:window.V21SKY?window.V21SKY[0]:0,ey:window.V21SKY?window.V21SKY[1]:0,key:[s.lon0.toFixed(2),s.lat0.toFixed(2),s.zoom.toFixed(3),W,H].join('|')}}
+/* dr : ce qui sépare la scène du bord droit de l'écran (v21.js, « jusqu'au bord »), 0 si le ciel reste autour du globe ; mr : la marge droite du dessin */
+function geom(){var DR=window.V21DR||0;var s=window.__state?window.__state():{lon0:12,lat0:24,zoom:1},W=stage.clientWidth,H=stage.clientHeight,R0=window.V21R?window.V21R(W,H):Math.min(W*.41,H*.385);
+ return {W:W,H:H,lon0:s.lon0,l0:s.lon0*D2R,c0:Math.cos(s.lat0*D2R),s0:Math.sin(s.lat0*D2R),R0:R0,R:R0*s.zoom,cx:W*(W<600?.5:.54),cy:H*.48,sm:W<600,mx:window.V21SKY?window.V21SKY[0]:W<600?22:70,my:window.V21SKY?window.V21SKY[1]:W<600?36:64,dr:DR,mr:Math.max(window.V21SKY?window.V21SKY[0]:W<600?22:70,DR),ex:window.V21SKY?window.V21SKY[0]:0,ey:window.V21SKY?window.V21SKY[1]:0,key:[s.lon0.toFixed(2),s.lat0.toFixed(2),s.zoom.toFixed(3),W,H,DR].join('|')}}
 function pj(g,lat,lon){var d=lon*D2R-g.l0,cp=Math.cos(lat*D2R),sp=Math.sin(lat*D2R),cd=Math.cos(d);return [cp*Math.sin(d),g.c0*sp-g.s0*cp*cd,g.s0*sp+g.c0*cp*cd]}
 
 /* ——— les astres, en temps réel ——— */
@@ -70,14 +71,14 @@ var CMX=-1e4,CMY=-1e4,CMA=ZID.map(function(){return .2}),CMS=ZID.map(function(){
 
 /* ——— le fondu des bords : rien n'atteint les coins ——— */
 var MK=document.createElement('canvas'),mkK='';
-function mask(g){var WW=g.W+2*g.mx,HH=g.H+2*g.my,k=WW+'x'+HH;if(k===mkK)return MK;mkK=k;var w=Math.ceil(WW/4),h=Math.ceil(HH/4),m=Math.min(g.W,g.H)*(g.sm?.06:.075)/4;MK.width=w;MK.height=h;var x=MK.getContext('2d'),im=x.createImageData(w,h),d=im.data;
- for(var j=0;j<h;j++)for(var i=0;i<w;i++){var a=sm(0,m,i+.5)*sm(0,m,w-i-.5)*sm(0,m,j+.5)*sm(0,m,h-j-.5);d[(j*w+i)*4+3]=Math.round(255*a)}x.putImageData(im,0,0);return MK}
+function mask(g){var WW=g.W+g.mx+g.mr,HH=g.H+2*g.my,k=WW+'x'+HH+(g.dr?'d':'');if(k===mkK)return MK;mkK=k;var w=Math.ceil(WW/4),h=Math.ceil(HH/4),m=Math.min(g.W,g.H)*(g.sm?.06:.075)/4;MK.width=w;MK.height=h;var x=MK.getContext('2d'),im=x.createImageData(w,h),d=im.data;
+ for(var j=0;j<h;j++)for(var i=0;i<w;i++){var a=sm(0,m,i+.5)*(g.dr?1:sm(0,m,w-i-.5))*sm(0,m,j+.5)*sm(0,m,h-j-.5);d[(j*w+i)*4+3]=Math.round(255*a)}x.putImageData(im,0,0);return MK}
 
 /* ——— étoiles : le ciel vrai, en or ——— */
 var TT=0;
 function trueStars(c,g){if(!AS)return;var r=rot(g),o=[0,0,0],kr=KS*g.R,tw=O.tw==='oui';
- var FX=g.ex?Math.max(0,Math.hypot(g.W+g.ex,g.H+g.ey)/kr-1):0;
- for(var i=0;i<VST.length;i+=4){tv(g,r,VST[i],VST[i+1],VST[i+2],o);if(o[2]>-.02){if(!FX)continue;var hh=Math.hypot(o[0],o[1])||1e-6,rd=(1+(1-hh)*FX)/hh;o[0]*=rd;o[1]*=rd}if(window.V21BG&&KEEP.length){var kx=g.cx+kr*o[0],ky=g.cy-kr*o[1],kz=false;for(var kn=0;kn<KEEP.length;kn++){var kk=KEEP[kn];if(kx>kk[0]-6&&kx<kk[2]+6&&ky>kk[1]&&ky<kk[3]+60)kz=true}if(kz)continue}var mg=VST[i+3],rr=Math.max(.5,2.5-.4*mg),al=Math.max(.34,1.05-.13*mg);
+ var FX=g.ex?Math.max(0,Math.hypot(g.W+g.ex,g.H+g.ey)/kr-1):0;var DX=!g.ex&&g.dr?Math.max(0,Math.hypot(g.W+g.dr-g.cx,g.H*.56)/kr-1):0;   /* le ciel prolongé : au-delà du disque d'étoiles, celles de l'autre moitié du ciel, du seul côté droit */
+ for(var i=0;i<VST.length;i+=4){tv(g,r,VST[i],VST[i+1],VST[i+2],o);if(o[2]>-.02){if(!FX&&!DX)continue;var hh=Math.hypot(o[0],o[1])||1e-6,rd=(1+(1-hh)*(FX||DX))/hh;o[0]*=rd;o[1]*=rd;if(!FX&&g.cx+kr*o[0]<g.W+6)continue}if(window.V21BG&&KEEP.length){var kx=g.cx+kr*o[0],ky=g.cy-kr*o[1],kz=false;for(var kn=0;kn<KEEP.length;kn++){var kk=KEEP[kn];if(kx>kk[0]-6&&kx<kk[2]+6&&ky>kk[1]&&ky<kk[3]+60)kz=true}if(kz)continue}var mg=VST[i+3],rr=Math.max(.5,2.5-.4*mg),al=Math.max(.34,1.05-.13*mg);
   if(tw&&(i>>2)%3===0)al*=.62+.38*(.5+.5*Math.sin(TT*(.7+((i*7919)%997)/997*1.6)+i));
   c.fillStyle='rgba('+GOLD2+','+Math.min(1,al).toFixed(2)+')';c.beginPath();c.arc(g.cx+kr*o[0],g.cy-kr*o[1],rr,0,TAU);c.fill()}}
 
@@ -96,7 +97,7 @@ function comets(c,g,T){var dt=Math.min(.05,Math.max(0,T-lastT));lastT=T;
 /* ——— voie lactée : poussière fine ——— */
 /* 22 décembre (Laura-Rachel) : « la galaxie bleue ne doit pas dépasser » : elle reste autour du globe ; étoiles et comètes, elles, sortent du cadre */
 var MWF={n:150000,r0:.22,r1:.6,a0:.2,a1:.62,sig:[5,26],gold:.025,big:.0011,rift:.72};
-function axis(g){var an=-.44,ca=Math.cos(an),sa=Math.sin(an);return {ca:ca,sa:sa,Lr:Math.min((g.W-g.cx)*.98/ca,g.cy*.98/Math.abs(sa)),Ll:Math.min(g.cx*.98/ca,(g.H-g.cy)*.98/Math.abs(sa))}}
+function axis(g){var an=-.44,ca=Math.cos(an),sa=Math.sin(an);return {ca:ca,sa:sa,Lr:Math.min((g.W-g.cx+g.dr*1.25)*.98/ca,g.cy*.98/Math.abs(sa)),Ll:Math.min(g.cx*.98/ca,(g.H-g.cy)*.98/Math.abs(sa))}}
 function band(c,g,P){seed=7;var A=axis(g),k=g.sm?.62:1;
  function pos(t,o){var L=t>0?A.Lr:A.Ll,s=t*L;return [g.cx+A.ca*s-A.sa*o,g.cy+A.sa*s+A.ca*o]}
  function len(t){return t*(t>0?A.Lr:A.Ll)}
@@ -106,7 +107,7 @@ function band(c,g,P){seed=7;var A=axis(g),k=g.sm?.62:1;
   if(u2>dens)continue;var p=pos(t,o),gold=u3<P.gold,big=u4<P.big,al=(big?.9:P.a0+u5*(P.a1-P.a0))*(.55+.45*cl)*(.55+.45*env),col=gold?GOLD2:BLUES[Math.floor(Math.pow(u6,1.5)*4)],r=big?.85+u5*.5:P.r0+u6*(P.r1-P.r0);if(gold&&!big){al=Math.min(.95,al*1.35);r*=1.2}
   c.fillStyle='rgba('+col+','+al.toFixed(3)+')';c.beginPath();c.arc(p[0],p[1],r,0,TAU);c.fill();if(big){c.fillStyle='rgba('+col+','+(al*.1).toFixed(3)+')';c.beginPath();c.arc(p[0],p[1],r*2.8,0,TAU);c.fill()}}}
 var MWC=document.createElement('canvas'),mwK='';
-function milky(c,g){var EW=g.W+2*g.ex,EH=g.H+2*g.ey,k=EW+'|'+EH;if(k!==mwK){mwK=k;MWC.width=Math.round(EW*DPR);MWC.height=Math.round(EH*DPR);var x=MWC.getContext('2d');x.setTransform(DPR,0,0,DPR,g.ex*DPR,g.ey*DPR);x.clearRect(-g.ex,-g.ey,EW,EH);band(x,g,MWF)}c.drawImage(MWC,-g.ex,-g.ey,EW,EH)}
+function milky(c,g){var EW=g.W+2*g.ex+g.dr,EH=g.H+2*g.ey,k=EW+'|'+EH;if(k!==mwK){mwK=k;MWC.width=Math.round(EW*DPR);MWC.height=Math.round(EH*DPR);var x=MWC.getContext('2d');x.setTransform(DPR,0,0,DPR,g.ex*DPR,g.ey*DPR);x.clearRect(-g.ex,-g.ey,EW,EH);band(x,g,MWF)}c.drawImage(MWC,-g.ex,-g.ey,EW,EH)}
 
 /* ——— constellations : le zodiaque seul, nommé ——— */
 function cjk(){return LG==='zh'}
@@ -264,7 +265,7 @@ function armR(g){var R=g.R*1.2,pad=g.sm?14:20;R=Math.min(R,g.cy-pad,g.H-g.cy-pad
 DES.arm={R:function(i,k){return i===0?9*k:i===1?8.5*k:(3+1.4*PSZ[i])*k},
  pre:function(c,g,L,k){var R=armR(g),n,an;ARM=R;c.save();
   /* la ligne de l'heure et les boutons restent nets : le cercle passe derrière eux sans les toucher */
-  c.beginPath();c.rect(-g.mx,-g.my,g.W+2*g.mx,g.H+2*g.my);KEEP.forEach(function(q){c.rect(q[0]-4,q[1]-4,q[2]-q[0]+8,q[3]-q[1]+8)});c.clip('evenodd');
+  c.beginPath();c.rect(-g.mx,-g.my,g.W+g.mx+g.mr,g.H+2*g.my);KEEP.forEach(function(q){c.rect(q[0]-4,q[1]-4,q[2]-q[0]+8,q[3]-q[1]+8)});c.clip('evenodd');
   c.strokeStyle='rgba('+GOLD2+',.55)';c.lineWidth=.55;ring(c,g.cx,g.cy,R);ring(c,g.cx,g.cy,R+5.5);
   c.beginPath();for(n=0;n<180;n++){an=n*TAU/180;var tl=n%15===0?5.5:n%5===0?3.6:1.8;c.moveTo(g.cx+R*Math.cos(an),g.cy+R*Math.sin(an));c.lineTo(g.cx+(R+tl)*Math.cos(an),g.cy+(R+tl)*Math.sin(an))}
   c.strokeStyle='rgba('+GOLD2+',.5)';c.lineWidth=.45;c.stroke();
@@ -368,15 +369,15 @@ stage.addEventListener('pointerleave',function(){CMX=CMY=-1e4});
 
 /* ——— la boucle ——— */
 var SK=document.createElement('canvas'),skK='',kF='',t0=performance.now(),vis=true;
-function size(c,g,big){var ex=big?2*g.mx:0,ey=big?2*g.my:0,w=Math.round((g.W+ex)*DPR),h=Math.round((g.H+ey)*DPR);if(c.width!==w||c.height!==h){c.width=w;c.height=h;kF='';skK='';if(big&&c.style){c.style.left=-g.mx+'px';c.style.top=-g.my+'px';c.style.width='calc(100% + '+ex+'px)';c.style.height='calc(100% + '+ey+'px)'}}}
+function size(c,g,big){var ex=big?g.mx+g.mr:0,ey=big?2*g.my:0,w=Math.round((g.W+ex)*DPR),h=Math.round((g.H+ey)*DPR);if(c.width!==w||c.height!==h){c.width=w;c.height=h;kF='';skK='';if(big&&c.style){c.style.left=-g.mx+'px';c.style.top=-g.my+'px';c.style.width='calc(100% + '+ex+'px)';c.style.height='calc(100% + '+ey+'px)'}}}
 function frame(now){requestAnimationFrame(frame);if(!vis||!stage.isConnected)return;var g=geom();if(!g.W)return;var T_=(now-t0)/1000;if(!AS||now-asT>15000){AS=astro()||AS;asT=now;hour()}
- size(cB,g,1);size(cF,g);size(SK,g,1);var EW=g.W+2*g.mx,EH=g.H+2*g.my;var c=xB,L=bodies(g);
+ size(cB,g,1);size(cF,g);size(SK,g,1);var EW=g.W+g.mx+g.mr,EH=g.H+2*g.my;var c=xB,L=bodies(g);
  TT=T_;if(O.cm==='oui')cmStep(g);var k1=g.key+'|'+LG+'|'+(AS?AS.n:0)+'|'+O.as+O.pn+O.pl+O.cs+O.cm+O.cn+O.cg+O.tw+(O.tw==='oui'?Math.floor(T_*10):'')+(O.cm==='oui'?CMK:'');if(k1!==skK){skK=k1;var x=SK.getContext('2d');x.setTransform(DPR,0,0,DPR,g.mx*DPR,g.my*DPR);x.clearRect(-g.mx,-g.my,EW,EH);milky(x,g);trueStars(x,g);consts(x,g,L)}
  var k2=g.key+'|'+(AS?AS.n:0);if(k2!==kF){kF=k2;xF.setTransform(DPR,0,0,DPR,0,0);xF.clearRect(0,0,g.W,g.H);night(xF,g)}
  c.setTransform(DPR,0,0,DPR,g.mx*DPR,g.my*DPR);c.clearRect(-g.mx,-g.my,EW,EH);c.drawImage(SK,-g.mx,-g.my,EW,EH);if(O.co!=='non')comets(c,g,T_);
  c.save();c.globalCompositeOperation='destination-in';c.drawImage(mask(g),-g.mx,-g.my,EW,EH);c.restore();
  if(AS)lights(c,g,L);
- c.save();c.globalCompositeOperation='destination-out';var gg=c.createRadialGradient(g.cx,g.cy,g.R*.99,g.cx,g.cy,g.R*1.03);gg.addColorStop(0,'rgba(0,0,0,1)');gg.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=gg;c.beginPath();c.arc(g.cx,g.cy,g.R*1.03,0,TAU);c.fill();c.restore()}
+ c.save();c.globalCompositeOperation='destination-out';var gg=c.createRadialGradient(g.cx,g.cy,g.R*.99,g.cx,g.cy,g.R*1.03);gg.addColorStop(0,'rgba(0,0,0,1)');gg.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=gg;c.beginPath();c.arc(g.cx,g.cy,g.R*1.03,0,TAU);c.fill();c.restore();if(g.dr&&window.V21BORD)window.V21BORD(cB,g,DPR)}
 if(window.IntersectionObserver)new IntersectionObserver(function(en){vis=en[0].isIntersecting},{rootMargin:'200px'}).observe(stage);
 
 /* ——— la fiche du lieu : le lieu, ses coordonnées, l'heure, le texte ; l'essai détaché, au pied de la colonne ——— */

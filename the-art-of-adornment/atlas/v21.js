@@ -176,6 +176,63 @@
     var mx = Math.max(70, Math.round(b.left)), my = Math.max(64, Math.round(b.top)); if (!window.V21SKY || window.V21SKY[0] !== mx || window.V21SKY[1] !== my) window.V21SKY = [mx, my];
   }, 400);
 
+  /* ——— 1er janvier 2027, Laura-Rachel : « l'image animée du globe est coupée sur la droite, elle doit aller jusqu'au bord extrême de l'écran ».
+     Le cadre garde sa largeur (le texte, la frise et le globe ne bougent pas). Le ciel se dessine plus large que lui, du seul côté droit, et la une en montre la suite sur une toile posée
+     entre le cadre et le bord de l'écran (atlas-une.js, TAOA_BORD), recopiée à chaque image. À gauche, rien ne change (sa règle du 22 décembre : le ciel ne gêne pas la lecture).
+     Pas au téléphone ni dans la vue en grand. ——— */
+  if (V.ci !== '1' && window.parent !== window) (function () {
+    var P = null, st = null, LU = []; try { P = window.parent.TAOA_BORD; } catch (e) {} if (!P) return;
+    function moitie(c, x0, x1, H, rx) {
+      if (!(LU[2] > 0 && rx > 0)) return; c.save(); c.beginPath(); c.rect(x0, 0, x1 - x0, H); c.clip(); c.translate(LU[0], LU[1]); c.scale(rx / LU[2], 1);
+      var q = c.createRadialGradient(0, 0, 0, 0, 0, LU[2]); q.addColorStop(0, '#fff'); q.addColorStop(.56, '#fff'); q.addColorStop(.78, 'rgba(255,255,255,.5)'); q.addColorStop(1, 'rgba(255,255,255,0)');
+      c.fillStyle = q; c.fillRect(-LU[2], -LU[2], 2 * LU[2], 2 * LU[2]); c.restore();
+    }
+    function f() {
+      var r = root(); st = r && r.getElementById('stage'); if (!st) return; var b = st.getBoundingClientRect(), z = b.width / (st.offsetWidth || 1); if (!b.width) return;
+      var w = window.__IMM || window.innerWidth < 760 ? 0 : P.large(), dr = w ? Math.ceil((window.innerWidth - b.right + w / P.echelle()) / z) : 0;
+      if (dr) {
+        /* la lumière du globe : à gauche, la même qu'avant ; la moitié droite s'étire jusqu'au bord. Peinte d'un seul tenant (deux fonds CSS côte à côte laissent un filet entre eux) */
+        if (!r.getElementById('v21-dr')) { var s = document.createElement('style'); s.id = 'v21-dr'; s.textContent = '#stage.v21dr{background:none!important}#v21lum{position:absolute;left:0;top:0;width:calc(100% + 8px);height:100%;pointer-events:none;display:none}#stage.v21dr #v21lum{display:block}'; r.appendChild(s); }
+        var cs = getComputedStyle(st), n = function (p) { return parseFloat(cs.getPropertyValue(p)) || 0; }, W = st.offsetWidth, H = st.offsetHeight, l = r.getElementById('v21lum');
+        LU = [Math.round(n('--mp-cx') || W / 2), n('--mp-cy'), n('--mp-ry'), n('--mp-rx')]; LU.push(W - LU[0] + dr); var k = LU.join('|') + '|' + W + '|' + H;
+        if (!l) { l = document.createElement('canvas'); l.id = 'v21lum'; st.insertBefore(l, st.firstChild); }
+        if (l._k !== k) { l._k = k; l.width = W + 8; l.height = H; var x = l.getContext('2d'); moitie(x, 0, LU[0], H, LU[3]); moitie(x, LU[0], W + 8, H, LU[4]); }
+      }
+      if (st.classList.contains('v21dr') !== !!dr) st.classList.toggle('v21dr', !!dr);
+      var ho = r.host, ox = dr ? 'visible' : ''; if (ho && ho.style.overflowX !== ox) ho.style.overflowX = ox;   /* le cadre coupe lui-même à son bord, au pixel près */
+      if ((window.V21DR || 0) !== dr) window.V21DR = dr; if (!dr) P.cache();
+    }
+    /* la carte de près (« Voir … de près ») se poursuit elle aussi : ses planches (.rl), leurs teintes et leur fondu rond, redits sur la toile ; les noms restent dans le cadre */
+    var OF = document.createElement('canvas'), TM = { tm: [262, [240, 166, 104, .3], [240, 166, 104, .07], [96, 110, 170, .13]], te: [98, [226, 118, 76, .32], [226, 118, 76, .09], [70, 66, 128, .2]] };
+    function carte(c, b, z, x0, w, g, dpr) {
+      var m = st.querySelector('#mp-cz'); if (!m) return; var cm = getComputedStyle(m), om = +cm.opacity, bas = (cm.clipPath.match(/-?[\d.]+px/g) || [])[2]; if (!(om > 0) || cm.visibility === 'hidden' || cm.display === 'none') return;
+      bas = Math.max(0, parseFloat(bas) || 0);
+      m.querySelectorAll('.rl').forEach(function (e) {
+        var ce = getComputedStyle(e), oe = +ce.opacity, q = e.getBoundingClientRect(); if (!(oe > .004) || q.right <= window.innerWidth) return;
+        var X = (q.left - b.left) / z - x0, Y = (q.top - b.top) / z, L = q.width / z, h = q.height / z, o = OF.getContext('2d'); if (OF.width !== c.canvas.width || OF.height !== c.canvas.height) { OF.width = c.canvas.width; OF.height = c.canvas.height; }
+        o.setTransform(1, 0, 0, 1, 0, 0); o.globalCompositeOperation = 'source-over'; o.globalAlpha = 1; o.clearRect(0, 0, OF.width, OF.height); o.setTransform(dpr, 0, 0, dpr, 0, g.my * dpr);
+        for (var i = 0; i < e.children.length; i++) {
+          var k = e.children[i], ck = getComputedStyle(k), ok = +ck.opacity, t = TM[k.className]; if (!(ok > .004)) continue; o.globalAlpha = ok; o.globalCompositeOperation = ck.mixBlendMode === 'multiply' ? 'multiply' : 'source-over'; if ('filter' in o) o.filter = ck.filter || 'none';
+          if (/^(IMG|CANVAS)$/.test(k.tagName)) { try { if (k.width) o.drawImage(k, X, Y, L, h); } catch (er) {} }
+          else if (t && m.classList.contains('lt')) { var a = t[0] * Math.PI / 180, sx = Math.sin(a), sy = -Math.cos(a), d = (Math.abs(L * sx) + Math.abs(h * sy)) / 2, lg = o.createLinearGradient(X + L / 2 - sx * d, Y + h / 2 - sy * d, X + L / 2 + sx * d, Y + h / 2 + sy * d); [0, .46, 1].forEach(function (p, n) { lg.addColorStop(p, 'rgba(' + t[n + 1].join(',') + ')'); }); o.fillStyle = lg; o.fillRect(X, Y, L, h); }
+        }
+        if ('filter' in o) o.filter = 'none'; o.globalAlpha = 1; var mk = ce.maskImage || ce.webkitMaskImage || '', re = /(rgba?\([^)]*\)|transparent|#000) ([\d.]+)%/g, v; if (mk.indexOf('radial') === 0) {
+          var rg = o.createRadialGradient(X + L / 2, Y + h / 2, 0, X + L / 2, Y + h / 2, Math.min(L, h) / 2); while ((v = re.exec(mk))) rg.addColorStop(Math.min(1, v[2] / 100), v[1]); o.globalCompositeOperation = 'destination-in'; o.fillStyle = rg; o.fillRect(-9, -g.my - 9, w + 18, g.H + 2 * g.my + 18); }
+        c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.beginPath(); c.rect(0, 0, c.canvas.width, Math.round((g.my + g.H - bas) * dpr)); c.clip(); c.globalAlpha = om * oe; c.drawImage(OF, 0, 0); c.restore();
+      });
+    }
+    /* globe-ciel.js, à la fin de chaque image : ce qui dépasse du cadre passe sur la toile de la une */
+    window.V21BORD = function (ciel, g, dpr) {
+      if (!st || !g.dr || !window.V21DR) return; var b = st.getBoundingClientRect(), z = b.width / g.W, x0 = (window.innerWidth - b.left) / z, H = g.H + 2 * g.my, w = g.W + g.dr - x0; if (w < 1) return;
+      var c = P.toile(b.top - g.my * z, H * z, Math.round(w * dpr), Math.round(H * dpr)); if (!c) return;
+      c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, c.canvas.width, c.canvas.height);
+      c.setTransform(dpr, 0, 0, dpr, -x0 * dpr, g.my * dpr); moitie(c, x0, x0 + w, g.H, LU[4]); c.setTransform(1, 0, 0, 1, 0, 0);
+      var o = +getComputedStyle(ciel).opacity; c.globalAlpha = isNaN(o) ? 1 : o; c.drawImage(ciel, -(x0 + g.mx) * dpr, 0); c.globalAlpha = 1;
+      carte(c, b, z, x0, w, g, dpr);
+    };
+    setInterval(f, 300); f();
+  })();
+
   /* ——— le coin d'informations : le globe (globe-ciel.js) confie ses données, la proposition les dessine ——— */
   var ALCSS = '.hl.alm{display:block!important;max-width:none!important}.hlw{left:8px!important}' +
     '.v21a{display:flex;align-items:center;gap:26px;padding:14px 34px 14px 0;text-transform:none;letter-spacing:0;color:#26221E}' +
