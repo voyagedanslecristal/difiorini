@@ -79,10 +79,8 @@ html.deb :is(.p figure,.sc){animation:ap-f 1.3s cubic-bezier(.2,.7,.2,1) .3s bot
 @media (max-width:760px){.b nav{gap:22px}}
 :lang(zh) .v .g{gap:0}
 
-/* Contact : essais ?ct=1 à 4, une autre pièce à la place de l'intaille */
-.ct .sc{rotate:6deg;right:calc(176*var(--u))}
-.ct .sc-calcedoine{width:calc(272*var(--u));top:calc(216*var(--u));filter:drop-shadow(0 18px 18px rgba(38,52,92,.38))}
-.ct .sc-hauser{width:calc(262*var(--u));top:calc(196*var(--u));rotate:0deg;filter:drop-shadow(0 14px 12px rgba(28,34,60,.3))}
-.ct .sc-opale{width:calc(312*var(--u));top:calc(196*var(--u));right:calc(148*var(--u));rotate:4deg;filter:drop-shadow(0 16px 16px rgba(70,48,20,.34))}
-.ct .sc-beryl{width:calc(238*var(--u));top:calc(206*var(--u));filter:drop-shadow(0 18px 18px rgba(20,66,82,.36))}
-@media (max-width:760px){.ct .cq>div:last-child p{padding-right:0}.ct.c{padding-bottom:304px}.ct img.sc{top:auto;bottom:46px;width:160px;right:calc(50% - 80px)}.ct img.sc-hauser{width:148px;right:calc(50% - 74px);bottom:40px}.ct img.sc-opale{width:178px;right:calc(50% - 89px);bottom:42px}.ct img.sc-beryl{width:144px;right:calc(50% - 72px)}}
+/* Contact : essais ?ct=1 à 3 */
+.ct .sc-calcedoine{rotate:6deg;right:calc(176*var(--u));width:calc(272*var(--u));top:calc(216*var(--u));filter:drop-shadow(0 18px 18px rgba(38,52,92,.38))}
+.fc p:empty{display:none}
+.ct-3 .cq{width:100%;grid-template-columns:1fr 1fr;column-gap:var(--gt);padding-top:calc(84*var(--u))}.ct-3.c{padding-bottom:calc(150*var(--u))}
+@media (max-width:760px){.ct .cq>div:last-child p{padding-right:0}.ct-1.c{padding-bottom:304px}.ct img.sc{top:auto;bottom:46px;width:160px;right:calc(50% - 80px)}.ct-3 .cq{grid-template-columns:1fr;padding-top:28px}.ct-3.c{padding-bottom:80px}}

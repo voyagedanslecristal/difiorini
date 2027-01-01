@@ -68,14 +68,15 @@
   if (!TX[l]) { l = (navigator.language || 'en').slice(0, 2).toLowerCase(); if (!TX[l]) l = 'en'; }
   function grand(s, id, h) { var n = 0; return '<' + h + ' class="g" id="' + id + '" aria-label="' + s + '">' + Array.from(s.toLocaleUpperCase()).map(function (c) { return c === ' ' ? '<i class="sp"></i>' : '<i style="--i:' + (n++) + '">' + c + '</i>'; }).join('') + '</' + h + '>'; }
   function contact() { return CT[l].map(function (c) { return '<div><p class="et">' + c[0] + '</p><a class="m" href="mailto:' + c[1] + '@' + DOM + '">' + c[1] + '<wbr>@' + DOM + '</a><p>' + c[2] + '</p></div>'; }).join(''); }
-  /* Contact : ESSAIS ?ct=1 à 4 (janvier 2027, sixième tour), un autre camée à la place de l'intaille ; sans ?ct, l'intaille */
-  var ESS = PG && /[?&]ct=([1-4])/.exec(location.search), OV = [0, ['calcedoine', 955, 1200], ['hauser', 717, 1100], ['opale', 968, 1200], ['beryl', 765, 1200]], OC = ESS && {
-    fr: ['Profil de femme, intaille sur calcédoine bleue. Art grec, IIe siècle av. J.-C.', 'Ferdinand Hauser, broche, or, émail et pierres de lune, vers 1912-1913.', 'Marcus and Co., broche, or, opale et émail, vers 1900.', 'L’impératrice Julia Domna, intaille sur béryl. Rome, vers 200-210.'],
-    en: ['Profile of a woman, blue chalcedony intaglio. Greek, 2nd century BCE.', 'Ferdinand Hauser, brooch, gold, enamel and moonstones, ca. 1912–13.', 'Marcus and Co., brooch, gold, opal and enamel, ca. 1900.', 'The empress Julia Domna, beryl intaglio. Roman, ca. 200–210 CE.'],
-    it: ['Profilo di donna, intaglio su calcedonio blu. Arte greca, II secolo a.C.', 'Ferdinand Hauser, spilla, oro, smalto e pietre di luna, 1912-1913 circa.', 'Marcus and Co., spilla, oro, opale e smalto, 1900 circa.', 'L’imperatrice Giulia Domna, intaglio su berillo. Roma, 200-210 circa.'],
-    zh: ['女子侧面像，蓝玉髓凹雕。希腊，公元前2世纪。', '费迪南德·豪泽，胸针，金、珐琅与月光石，约1912至1913年。', '马库斯公司，胸针，金、欧泊与珐琅，约1900年。', '尤利娅·多姆娜皇后，绿柱石凹雕。罗马，约公元200至210年。']
+  /* Contact : ESSAIS ?ct=1 à 3 (janvier 2027, septième tour) : 1 une calcédoine à la place de l'intaille, 2 rien, 3 rien et les adresses côte à côte ; sans ?ct, l'intaille */
+  var ESS = PG && /[?&]ct=([1-3])/.exec(location.search), OV = [0, ['calcedoine', 955, 1200]], OC = ESS && {
+    fr: ['Profil de femme, intaille sur calcédoine bleue. Art grec, IIe siècle av. J.-C.'],
+    en: ['Profile of a woman, blue chalcedony intaglio. Greek, 2nd century BCE.'],
+    it: ['Profilo di donna, intaglio su calcedonio blu. Arte greca, II secolo a.C.'],
+    zh: ['女子侧面像，蓝玉髓凹雕。希腊，公元前2世纪。']
   }, OM = { fr: ' The Metropolitan Museum of Art, New York. Domaine public.', en: ' The Metropolitan Museum of Art, New York. Public domain.', it: ' The Metropolitan Museum of Art, New York. Pubblico dominio.', zh: '纽约大都会艺术博物馆藏。公有领域。' };
   function oeuvre() {
+    if (ESS && !OV[ESS[1]]) return '';
     var o = ESS ? OV[ESS[1]] : 0;
     return o ? '<img class="sc sc-' + o[0] + '" src="c-' + o[0] + '.webp" width="' + o[1] + '" height="' + o[2] + '" alt="">' : '<img class="sc" src="../une/v-intaille.webp" width="571" height="790" alt="">';
   }
@@ -84,7 +85,7 @@
     H.lang = l === 'zh' ? 'zh-Hans' : l; document.title = (CPT ? VC[l][0] : u[PG ? 1 : 0]) + ' · The Art of Adornment';
     /* la barre : les deux pages, celle où l'on est à l'encre */
     document.querySelector('.b nav').innerHTML = '<a href="' + (PG || CPT ? '../a-propos/"' : '#a-propos" aria-current="page"') + '>' + u[0] + '</a><a href="' + (PG ? '#contact" aria-current="page"' : '../contact/"') + '>' + u[1] + '</a><a href="' + (CPT ? '#votre-compte" aria-current="page"' : '../votre-compte/"') + '>' + VC[l][0] + '</a>';
-    M.innerHTML = CPT ? offre() : PG ? '<section class="c' + (ESS ? ' ct' : '') + '">' + grand(u[1], 'contact', 'h1') + oeuvre() +
+    M.innerHTML = CPT ? offre() : PG ? '<section class="c' + (ESS ? ' ct ct-' + ESS[1] : '') + '">' + grand(u[1], 'contact', 'h1') + oeuvre() +
       '<div class="cq">' + contact() + '</div></section>' :
       '<section class="p">' + grand(u[0], 'a-propos', 'h1') +
       '<figure><img src="../une/ap-portrait.webp" srcset="../une/ap-portrait-m.webp 900w, ../une/ap-portrait.webp 1500w" sizes="(max-width:760px) 92vw, 40vw" width="1500" height="1875" alt="' + x[5] + '"></figure>' +
@@ -92,7 +93,7 @@
       '<section class="s">' + t.suite.map(function (s) { return '<div><h3>' + s[0] + '</h3><div>' + s[1].map(function (p) { return '<p>' + p + '</p>'; }).join('') + '</div></div>'; }).join('') + '</section>';
     F.innerHTML = '<a class="wm" href="../" aria-label="The Art of Adornment">The Art <i>of</i> Adornment</a>' +
       '<p class="li"><a href="../">' + x[0] + '</a><a href="../lexique/#encyclopedie">' + x[1] + '</a><a href="../lexique/pierres/">' + x[2] + '</a><a href="' + (PG ? '../a-propos/' : '../contact/') + '">' + u[PG ? 0 : 1] + '</a></p>' +
-      '<div class="fc">' + (CPT ? '<p>' + VC[l][1] + '</p>' : PG ? '<p>' + (ESS ? OC[l][ESS[1] - 1] + OM[l] : x[3]) + '</p>' : '') + '<p>' + x[4] + '</p><p>© The Art of Adornment' + VILLE[l] + '</p></div>';
+      '<div class="fc">' + (CPT ? '<p>' + VC[l][1] + '</p>' : PG ? '<p>' + (ESS ? (ESS[1] === '1' ? OC[l][0] + OM[l] : '') : x[3]) + '</p>' : '') + '<p>' + x[4] + '</p><p>© The Art of Adornment' + VILLE[l] + '</p></div>';
     document.querySelectorAll('.lg button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.l === l ? 'true' : 'false'); });
     ajuste();
   }
