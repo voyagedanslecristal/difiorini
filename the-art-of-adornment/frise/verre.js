@@ -1,7 +1,7 @@
 /* The Art of Adornment · Le Fil des âges : LE VERRE.
    28 décembre 2026, 10 h 27, Laura-Rachel : « le deuxième est le mieux, mais propose encore plus beau. Pour la partie en haut à droite, les deux boutons, propose une amélioration
    de la V1. Il faut l'aspect vitré. » Deux dessins, chacun sur sa petite toile WebGL, partagés avec vitre.js :
-   ZVERRE.capsule : les deux plaques de verre clair des actions, égales, aux angles droits. Le paysage passe vraiment au travers : il est recopié là où se tient
+   ZVERRE.capsule : les deux plaques de verre clair des actions, aux angles droits. Le paysage passe vraiment au travers : il est recopié là où se tient
    le verre (la toile peinte de decors.js, les pièces plantées, les œuvres qui passent), puis courbé au bord, comme dans une lame aux arêtes polies.
    ZVERRE.lettres : le titre et le nom de l'époque vus à travers la vitre du bas : brisés à son arête, un peu agrandis, de plus en plus doux en descendant.
    Sans WebGL, vitre.js garde le verre des feuilles de style. */
@@ -36,24 +36,19 @@
      V : la brume qui couvre le paysage quand on regarde une œuvre de près (sa couleur, sa force) */
   var CAP = 'uniform sampler2D S;uniform vec2 R,G;uniform vec4 A,B,V;uniform float D,N,X;' + CADRE +
     'vec3 tx(vec2 p){return texture2D(S,clamp(p/R,.001,.999)).rgb;}' +
-    /* le paysage au travers : à peine adouci, et ses trois couleurs un rien séparées là où le verre le courbe */
-    'vec3 vu(vec2 p,vec2 o,float b,float k){vec3 c=vec3(0.);float w=0.;for(int i=0;i<13;i++){float f=float(i),a=f*2.39996,r=sqrt(f/12.)*b,g=1.-.04*f;vec2 q=p+vec2(cos(a),sin(a))*r;' +
-    'c+=g*vec3(tx(q+o*(1.-k)).r,tx(q+o).g,tx(q+o*(1.+k)).b);w+=g;}return mix(c/w,V.rgb,V.a);}' +
-    /* son ombre : courte et douce, un filet de contact sous l'arête */
-    'float omb(vec2 p,vec4 q){vec3 a=cad(p-q.xy-vec2(0.,8.*D),q.zw-vec2(7.*D,3.*D),0.),b=cad(p-q.xy-vec2(0.,1.*D),q.zw,0.);return .2*exp(-max(a.x,0.)/(8.*D))+.16*exp(-max(b.x,0.)/(.9*D));}' +
-    'void main(){vec2 p=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y);bool dr=p.x>X&&B.z>0.;vec4 C=dr?B:A;float M=dr?G.y:G.x;' +
-    ' vec3 g=cad(p-C.xy,C.zw,0.);float d=g.x;vec2 n=g.yz,e=(p-C.xy)/C.zw;float om=omb(p,A);if(B.z>0.)om=max(om,omb(p,B));om*=smoothstep(-.5,.5,d)*mix(1.,1.8,N);' +
-    ' vec4 ex=vec4(mix(vec3(.20,.15,.10),vec3(.01,.02,.06),N)*om,om);if(d>1.){gl_FragColor=ex;return;}' +
-    /* la plaque : plate, elle ne courbe le paysage que dans son biseau, étroit */
-    ' float t=clamp(-d/(7.*D),0.,1.),m=1.-t;vec3 c=vu(C.xy+(p-C.xy)/1.02,n*m*m*15.*D,mix(mix(2.2,3.,N),.5,m)*D,.16);' +
-    /* le jour, elle reste claire sur un ciel clair, et ne blanchit que ce qui est sombre derrière le mot ; la nuit, les étoiles y pâlissent */
-    ' float lu=dot(c,vec3(.3,.59,.11)),li=smoothstep(.84,.44,lu);c=mix(c,vec3(1.,.98,.94),(.16+.34*li+.2*smoothstep(.4,.1,lu)+.12*M)*mix(1.,.88,m)*(1.-N));' +
-    ' c=mix(c,c*vec3(.46,.52,.64)+vec3(.03,.045,.09)+.07*M,N*smoothstep(.1,.95,t));' +
-    /* l'épaisseur : une ombre fine au pied, qui verdit à peine, comme la tranche d'une vitre */
-    ' c*=1.-.13*exp(min(d,0.)/(2.2*D))*(.35+.65*max(n.y,0.));c=mix(c,mix(vec3(.80,.88,.83),vec3(.55,.66,.86),N),.38*smoothstep(-3.*D,-1.6*D,d)*smoothstep(.35,.95,n.y));' +
-    /* l'arête : un seul trait de lumière, très fin, vif à deux angles opposés, presque éteint entre les deux ; il s'allume tout entier sous la main */
-    ' float u=abs(e.x+e.y)*.5,fi=exp(-pow((d+.6*D)/(.46*D),2.));c+=fi*mix(.14+.86*u*u*u*u,1.,.75*M)*mix(1.,.62,N);' +
-    ' float a=clamp(.5-d,0.,1.);gl_FragColor=vec4(clamp(c,0.,1.)*a,a)+ex*(1.-a);}';
+    /* 1er janvier 2027, 18 h 33 : « Verre seul et flèche », choisi par Laura-Rachel. Un verre lumineux : les couleurs de ce qui est derrière restent vives et fondues, le coeur s'éclaire sous les mots,
+       deux nappes de lumière le traversent en biais, une lueur rase son haut, un éclat court à son pied, et la lumière qu'il laisse passer tombe juste dessous. d : distance au bord ; e : place dans la plaque, de -1 à 1 */
+    'vec3 vu(vec2 p,vec2 o,float H){vec3 c=vec3(0.),g=vec3(0.);float w=0.,v=0.;for(int i=0;i<12;i++){float f=float(i),a=f*2.39996,k=exp(-f/7.);vec2 q=p+o+vec2(cos(a),sin(a))*sqrt(f/11.)*3.6*D;c+=k*tx(q);w+=k;}' +
+    'for(int i=0;i<26;i++){float f=float(i)+.5,a=f*2.39996,k=exp(-f/13.);vec2 q=p+o+vec2(cos(a),sin(a))*sqrt(f/26.)*14.*D;g+=k*tx(q);v+=k;}return mix(c/w*.45+g/v*.55,c/w,H);}' +
+    'vec4 omb(vec2 p,vec4 q,float n){vec2 e=(p-q.xy)/q.zw;vec3 a=cad(p-q.xy-vec2(0.,6.*D),q.zw-vec2(6.*D,0.),0.);float s=.21*(1.-smoothstep(-9.*D,10.*D,a.x))*mix(1.,1.7,n),y=(p.y-q.y-q.w)/D-3.,u=e.x*.5+.5,k=.26*exp(-pow((u-.64)/.16,2.))*exp(-y*y/8.)*(1.-.7*n);' +
+    'return vec4(mix(vec3(.20,.14,.08),vec3(.01,.02,.06),n)*s,s)*(1.-k)+vec4(vec3(1.,.94,.80)*k,k);}' +
+    'vec3 mat(vec3 c,vec2 p,vec4 C,float M,float n){vec3 W=vec3(1.,.988,.962);vec2 h=C.zw/D,q=(p-C.xy)/D;float u=q.x/h.x*.5+.5,z=q.y/h.y*.5+.5,t=q.y+h.y,b=h.y-q.y,j=1.-n;' +
+    'float l=dot(c,vec3(.333));c=clamp(vec3(l)+(c-l)*mix(1.9,1.,n),0.,1.);float x=pow((u-.5)/.62,2.)+pow((z-.42)/.72,2.);c=mix(c,W,(.50+.20*exp(-x*1.1)+.10*M)*j);c=mix(c,c*vec3(.44,.50,.62)+vec3(.03,.045,.09)+.07*M,n);' +
+    'float o=u+.28*(1.-z),s=(.42*exp(-pow((o-.34)/.17,2.))+.20*exp(-pow((o-.80)/.035,2.)))*(.95-.6*z);c=mix(c,W,s*mix(1.,.3,n));' +
+    'c=mix(c,W,exp(-t/1.1)*(.25+.65*exp(-pow((u-.25)/.28,2.)))*mix(1.,.55,n));c=mix(c,W,exp(-pow((b-2.3)/1.1,2.))*(.10+.75*exp(-pow((u-.66)/.17,2.))+.15*M)*mix(1.,.6,n));' +
+    'return c*(1.-.8*clamp(1.-b/.8,0.,1.)*(1.-vec3(.58,.68,.64))*j);}' +
+    'void main(){vec2 p=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y);bool dr=p.x>X&&B.z>0.;vec4 C=dr?B:A;float M=dr?G.y:G.x,d=cad(p-C.xy,C.zw,0.).x;vec4 ex=omb(p,C,N);if(d>1.){gl_FragColor=ex;return;}' +
+    'vec2 q=(p-C.xy)/D,h=C.zw/D,r=max(1.-(h-abs(q))/6.5,0.),o=sign(q)*r*r*vec2(17.,15.)*D;vec3 c=mix(vu(p,o,.6*N),V.rgb,V.a);c=mat(c,p,C,M,N);float a=clamp(.5-d,0.,1.);gl_FragColor=vec4(clamp(c,0.,1.)*a,a)+ex*(1.-a);}';
 
   function capsule(cv) {
     var T = toile(cv, CAP, ['S', 'R', 'G', 'A', 'B', 'V', 'D', 'N', 'X']); if (!T) return null;
