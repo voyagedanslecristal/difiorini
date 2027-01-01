@@ -138,9 +138,9 @@
     function ecris(n, txt, larg, cap) { var c = document.createElement('canvas'), x = c.getContext('2d'), w = 2048, F = '400 200px "Libre Caslon Display"'; x.font = F; var hc = x.measureText('H').actualBoundingBoxAscent, ls = txt.split(''), ws = ls.map(function (l) { return l === ' ' ? 78 : x.measureText(l).width; }), som = ws.reduce(function (a, b) { return a + b; }, 0), sc = cap * w / larg / hc, trou = (w - 8 - som * sc) / (ls.length - 1);
       if (trou < 0) { sc = (w - 8) / som; trou = 0; } c.width = w; c.height = Math.ceil(hc * sc * 1.14); x.font = '400 ' + 200 * sc + 'px "Libre Caslon Display"'; x.fillStyle = '#fff'; var p = 4; ls.forEach(function (l, i) { x.fillText(l, p, hc * sc * 1.05); p += ws[i] * sc + trou; }); pose(n, c); return c.height * larg / w; }
     function titres() { if (lin) return; var c = plein(), x0 = c.x - W * c.s / 2, y0 = c.y - Hh * c.s / 2, m = Math.max(tel ? 22 : 24, (W - 1284 * unite) / 2) * c.s, l = W * c.s - 2 * m;
-      if (GR && !tel) { m = (W < 1001 ? 32 : 74) * c.s; l = W * c.s - m - (W < 1001 ? 32 : 36) * c.s; if (/[?&]vl=6/.test(location.search)) { m = 68 * c.s; l = W * c.s - m - 34 * c.s; } }
+      if (GR && !tel) { m = (W < 1001 ? 32 : 74) * c.s; l = W * c.s - m - (W < 1001 ? 32 : 36) * c.s; }
       /* le plan du titre est plus loin que le sujet : on compense pour qu'il tombe juste à l'écran au repos */
-      var h = ecris('A', u.a, l, Math.min(l * .12, 310)); if (/[?&]vl=5/.test(location.search)) RA = [x0 + m, y0 + 62 * c.s, l, h]; else RA = [x0 + m, y0 + 22 * c.s, l, h];
+      var h = ecris('A', u.a, l, Math.min(l * .12, 310)); RA = [x0 + m, y0 + 22 * c.s, l, h];
       var h2 = ecris('B', u.b, l, l * .07); if (GR && !tel) { m += 16 * c.s; l -= 32 * c.s; }
       RB = [x0 + m, y0 + Hh * c.s - h2 - (SERIE ? tel || W < 1001 ? 148 : 132 : tel ? 96 : 92) * c.s, l, h2]; }
 
@@ -195,9 +195,10 @@
     function total() { return N * (ALLER + ARRET) + .25; }
     function hautDe() { return Hh * .72 * (tel ? .8 : 1); }
     function lireDefil() { var r = v.getBoundingClientRect(), p = (Math.min(innerHeight - Hh * k, haut()) - r.top) / k / hautDe(); prog = Math.max(0, Math.min(total(), p)); }
-    function haut() { return /[?&]vl=5/.test(location.search) ? 0 : innerWidth < 760 ? 52 : 48; }
-    /* la feuille volante (volantes.css) réduit le tableau autour de son centre : le haut qu'il aura une fois déployé */
-    function cime() { var r = v.getBoundingClientRect(); return (r.top + r.bottom - v.offsetHeight * k) / 2; }
+    function haut() { return innerWidth < 760 ? 52 : 48; }
+    /* le haut du tableau une fois la feuille du dessus levée (dessous.css) ; sans elle, son bord réel */
+    var DS = document.documentElement.classList.contains('vl') && nv;
+    function cime() { var r = v.getBoundingClientRect(); return DS ? r.bottom - Hh * k : r.top; }
     function scene(p) { var pas = ALLER + ARRET, i = Math.min(N - 1, Math.floor(p / pas)), q = Math.min(1, (p - i * pas) / ALLER), a = i ? but(i - 1) : depart(), b = but(i), c = entre(a, b, q);
       /* à l'arrêt, on continue d'avancer, à peine ; devant le miroir, on y entre */
       var ar = Math.max(0, Math.min(1, (p - i * pas - ALLER) / ARRET)), gl = i === N - 1 && EC !== 1 && !CQ ? .2 : .05; function pousse(c, a) { if (!a) return c; c.s *= 1 - gl * a; return borne(c); }
@@ -220,12 +221,12 @@
     /* ───── au clic : treize étapes ───── */
     function aller(i) { var a = cam, b = i < 0 ? depart() : but(i), d = Math.hypot(a.x - b.x, a.y - b.y) / (W * a.s) + Math.abs(Math.log(a.s / b.s)); cur = i; decoupe(i); decoupe(i + 1); feuille(-1); an.classList.remove('on'); v.classList.toggle('tb-dep', i >= 0); vol = { a: { x: a.x, y: a.y, s: a.s, f: a.f, t: a.t, l: a.l, r: a.r }, b: b, q: 0, d: calme ? .01 : Math.min(3, 1.5 + d * .75) };
       charge2(); var ci = cime(); if (i >= 0 && Math.abs(ci - haut()) > 3) scrollBy({ top: ci - haut(), behavior: calme ? 'auto' : 'smooth' }); marche(); }
-    function sous(e) { var r = cv.getBoundingClientRect(), kv = r.width / W || k, x = cam.x + ((e.clientX - r.left) / kv - W / 2) * cam.s, y = cam.y + ((e.clientY - r.top) / kv - Hh / 2) * cam.s, m = -1, dm = 1.5; LI.forEach(function (t, i) { var a = (x - t[1]) / t[3], b = (y - t[2]) / t[4], d = a * a + b * b; if (d < dm) { dm = d; m = i; } }); return m; }
+    function sous(e) { var r = cv.getBoundingClientRect(), x = cam.x + ((e.clientX - r.left) / k - W / 2) * cam.s, y = cam.y + ((e.clientY - r.top) / k - Hh / 2) * cam.s, m = -1, dm = 1.5; LI.forEach(function (t, i) { var a = (x - t[1]) / t[3], b = (y - t[2]) / t[4], d = a * a + b * b; if (d < dm) { dm = d; m = i; } }); return m; }
     q1('.tb-pa', v).addEventListener('click', function () { if (defile) scrollBy({ top: v.getBoundingClientRect().bottom - haut(), behavior: 'auto' }); else aller(-1); });
     if (!defile) {
       q1('.tb-en', v).addEventListener('click', function (e) { e.stopPropagation(); aller(0); });
       cv.addEventListener('click', function (e) { var i = sous(e); if (i >= 0 && i !== cur) aller(i); else if (cur >= 0) aller(-1); });
-      cv.addEventListener('pointermove', function (e) { if (e.pointerType === 'touch' || vol) return; var i = sous(e); cv.style.cursor = i >= 0 ? 'pointer' : cur >= 0 ? 'zoom-out' : ''; if (i >= 0 && i !== cur && cur < 0) { var r = pin.getBoundingClientRect(); an.firstChild.textContent = tx(LI[i])[0]; an.style.transform = 'translate(' + (e.clientX - r.left) * W / r.width + 'px,' + (e.clientY - r.top) * W / r.width + 'px)'; an.classList.add('on'); } else an.classList.remove('on'); });
+      cv.addEventListener('pointermove', function (e) { if (e.pointerType === 'touch' || vol) return; var i = sous(e); cv.style.cursor = i >= 0 ? 'pointer' : cur >= 0 ? 'zoom-out' : ''; if (i >= 0 && i !== cur && cur < 0) { var r = pin.getBoundingClientRect(); an.firstChild.textContent = tx(LI[i])[0]; an.style.transform = 'translate(' + (e.clientX - r.left) / k + 'px,' + (e.clientY - r.top) / k + 'px)'; an.classList.add('on'); } else an.classList.remove('on'); });
       cv.addEventListener('pointerleave', function () { an.classList.remove('on'); });
       fis.forEach(function (f, i) { q1('.cb-x', f).addEventListener('click', function () { aller(-1); }); q1('.cb-pr', f).addEventListener('click', function () { aller((i + N - 1) % N); }); q1('.cb-su', f).addEventListener('click', function () { if (SERIE && i === N - 1) change((no + 1) % SERIE.length); else aller((i + 1) % N); }); });
       addEventListener('keydown', function (e) { if (mort || cur < 0) return; if (e.key === 'Escape') aller(-1); if (e.key === 'ArrowRight') aller((cur + 1) % N); if (e.key === 'ArrowLeft') aller((cur + N - 1) % N); });
@@ -248,14 +249,14 @@
     /* au téléphone, la hauteur de la fenêtre quand la barre du navigateur est dépliée : elle ne change pas pendant qu'on défile */
     function petite() { var s = document.createElement('div'); s.style.cssText = 'position:fixed;left:0;top:0;width:0;height:100vh;height:100svh;visibility:hidden'; document.body.appendChild(s); var h = Math.min(s.offsetHeight || innerHeight, innerHeight); s.remove(); return h; }
     var larg = 0;
-    function geo() { if (mort) return; k = v.parentNode.getBoundingClientRect().width / v.parentNode.offsetWidth || 1; tel = innerWidth < 760; var h = ((tel ? petite() : innerHeight) - haut()) / k; larg = innerWidth; pin.style.height = h + 'px'; pin.style.top = haut() / k + 'px'; W = pin.clientWidth; Hh = h; unite = tel ? W / 700 : W / 1626 * (W / Hh > 1.55 ? .86 : 1); v.style.setProperty('--tu', unite + 'px');
+    function geo() { if (mort) return; k = v.getBoundingClientRect().width / v.offsetWidth || 1; tel = innerWidth < 760; var h = ((tel ? petite() : innerHeight) - haut()) / k; larg = innerWidth; pin.style.height = h + 'px'; pin.style.top = haut() / k + 'px'; if (DS) { nv.style.setProperty('--vl-h', h + 'px'); nv.style.setProperty('--vl-t', haut() / k + 'px'); } W = pin.clientWidth; Hh = h; unite = tel ? W / 700 : W / 1626 * (W / Hh > 1.55 ? .86 : 1); v.style.setProperty('--tu', unite + 'px');
       dpr = Math.min(tel ? 1.6 : 1.5, (devicePixelRatio || 1) * k); if (window.TB_DPR) dpr = window.TB_DPR; cv.width = Math.round(W * dpr); cv.height = Math.round(Hh * dpr);
       if (defile) v.style.height = Hh + total() * hautDe() + 'px'; if (cur < 0) { cam = depart(); vol = null; } else { cam = but(cur); vol = null; } titres(); feuillets(); pages(); lis = -1; sale = true; voir(); }
     function voir() { if (mort) return; var r = v.getBoundingClientRect(), vh = innerHeight; vu = r.bottom > -40 && r.top < vh + 40; if (!defile && !vu && cur >= 0) { cur = -1; vol = null; feuille(-1); cam = depart(); v.classList.remove('tb-dep'); sale = true; }   /* quand on est passé à la suite, le tableau se referme */
       if (!p0 && r.top < vh * 2.6) { p0 = true; charge('D', 'profondeur'); charge('G', 'fond'); charge('H', 'fond-profondeur'); if ((EC === 1 || EC === 2 || EC === 8) && !tel && !Object.keys(DEV).length) charge('M', 'devant'); if (EC === 7 && !tel) charge('T', 'trait'); charge('P', 'tableau-m', function () { charge('P', 'tableau-g'); }); }
-      if (r.top < vh * .55 && r.bottom > 0) { if (!la) { la = true; v.classList.add('tb-la'); } if (defile || EC === 8) charge2(); }
+      if ((DS ? cime() < vh * .8 : r.top < vh * .55) && r.bottom > 0) { if (!la) { la = true; v.classList.add('tb-la'); } if (defile || EC === 8) charge2(); }
       /* la partie passe devant la feuille précédente (20) seulement tant que son haut est à l'écran : sur téléphone et tablette, une fois ce haut sorti, la garder devant fait disparaître la toile dans Chrome */
-      if (nv && (tel || innerHeight > innerWidth)) { var zn = r.top > 8 ? '20' : ''; if (nv.style.zIndex !== zn) nv.style.zIndex = zn; }
+      if (nv && !DS && (tel || innerHeight > innerWidth)) { var zn = r.top > 8 ? '20' : ''; if (nv.style.zIndex !== zn) nv.style.zIndex = zn; }
       if (defile) lireDefil(); marche(); }
     var p0 = false, tm = 0; addEventListener('scroll', voir, { passive: true }); addEventListener('resize', function () { clearTimeout(tm);
       if (tel && innerWidth === larg) { voir(); return; }                                                        /* la barre du navigateur se replie ou se déplie : refaire la scène couperait le vol en cours et ferait sauter la page */

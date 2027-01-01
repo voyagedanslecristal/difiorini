@@ -402,7 +402,7 @@
   function sousLame(e) { return e._evb != null ? e._evb : petitE() ? 14 : 20; }
   /* la partie d'avant qui se voit : le mot du jour, caché sur la une, ne compte pas */
   function avant(i) { for (i--; i >= 0 && !CQ[i].els[0].offsetHeight; i--); return CQ[i]; }
-  function depasse(c, av) { var e = c.els[0]; if (c.sec && window.TAOA_EV === '4') return e.matches('.up-pi') && e._ev != null ? -e._ev : 36; if (c.sec && e._ev != null) return -e._ev;   /* les encarts sous verre (encart-verre.js) : la feuille est une lame, son bord passe au bas des lettres du titre */
+  function depasse(c, av) { var e = c.els[0]; if (c.sec && window.TAOA_EV === '4') return e.matches('.up-pi,.tg-at') && e._ev != null ? -e._ev : 36; if (c.sec && e._ev != null) return -e._ev;   /* les encarts sous verre (encart-verre.js) : la feuille est une lame, son bord passe au bas des lettres du titre */
     /* la rubrique qui suit une lame commence 26 px sous elle, pour que le verre et son ombre restent entiers */
     if (!petitE() && !c.sec && av && av.sec && av.els[0]._ev != null) { var n = repos(e), b = -1e9; av.els.forEach(function (x) { var q = repos(x); if (q.h > 0) b = Math.max(b, q.bas); }); return Math.max(8, Math.min(70, Math.round((n.haut - b - (window.TAOA_EV === '4' ? 0 : sousLame(av.els[0])) - 26) / n.z))); }
     if (!petitE()) return c.sec ? 36 : 70; return c.sec ? (e.classList.contains('tf') ? 0 : 36) : c.sel ? 29 : e.querySelector('.mj.n2') ? 6 : 2; }
@@ -439,13 +439,13 @@
     var H = GL.H(), y = derR = scrollY;
     /* seules les parties voisines de l'écran ont un mouvement en cours : loin de lui, il est retiré, et la mémoire du téléphone reste libre */
     var pres = function (c) { return c.T - y < 3.5 * H && c.B - y > -2.5 * H; };
-    CQ.forEach(function (c, i) { if (!c.f || c.T == null) return; c.y0 = c.T - (c.d || 0); c.S = 0;
+    CQ.forEach(function (c, i) { if (!c.f || c.T == null) return; if (!c.els[0].offsetHeight) { c.y0 = null; return; }   /* une feuille cachée (le mot du jour) n'a pas de place : elle poussait le Lexique de 108 px vers le bas, vide au-dessus de son titre, noms des pierres sous Marchés (1er janvier, 18 h 10) */ c.y0 = c.T - (c.d || 0); c.S = 0;
       if (!pres(c)) c.els.forEach(function (e) { GL.non(e, 'entre'); GL.non(e, 'sous'); });
       /* 1er janvier 2027, sur le fond grège (« il n'y a plus le calque ») : la feuille d'une partie en plus passe de nouveau par-dessus la fin de sa rubrique, qui ralentit dessous */
-      if (c.sec) { var p0 = window.TAOA_EV === '4' && (petitE() ? avant(i) : CQ[i - 1]); if (!p0) return; c.S = H * .55; var k0 = Math.min(petitE() ? 60 : 90, (p0.h || H) * .2);
+      if (c.sec) { var p0 = window.TAOA_EV === '4' && avant(i); if (!p0) return; c.S = H * .55; var k0 = Math.min(petitE() ? 60 : 90, (p0.h || H) * .2);
         if (!c.els[0].matches('.tf') && pres(p0)) p0.els.forEach(function (e) { GL.va(e, 'sous', 'translate', 0, Math.round(k0), c.y0 - c.S, c.y0, ease); }); return; }
       if (pres(c)) c.els.forEach(function (e) { GL.va(e, 'entre', 'transform', 34, 0, c.y0 - H, c.y0, ease); });
-      var sous = petitE() ? avant(i) : CQ[i - 1]; if (!sous) return;
+      var sous = avant(i); if (!sous) return;
       var S = c.S = Math.max(H * 0.3, Math.min(H * 0.62, (sous.sec ? H * 0.5 : (sous.h || H) - H * 0.06))), K = Math.min(S * 0.55, (c.h || H) * 0.8, sous.sec ? (sous.h || H) * 0.25 : H);
       if (pres(sous)) sous.els.forEach(function (e) { GL.va(e, 'sous', 'translate', 0, Math.round(K), c.y0 - S, c.y0, ease); });
     });
@@ -462,7 +462,7 @@
     CQ.forEach(function (c, i) { if (!c.f) return;
       var top = c.els[0].getBoundingClientRect().top - (c.d == null ? depasse(c, avant(i)) : c.d);
       var t = cl((H - top) / H), a = ease(t), sous = CQ[i - 1];
-      if (petitE()) { /* le mot du jour, caché sur la une, ne compte pas : la partie de dessous est la dernière qui se voit */
+      { /* le mot du jour, caché sur la une, ne compte pas : la partie de dessous est la dernière qui se voit */
         if (!c.els[0].offsetHeight) return;
         for (var v = i - 1; v >= 0 && !CQ[v].els[0].offsetHeight; v--); sous = CQ[v];
       }

@@ -1,0 +1,17 @@
+/* The Art of Adornment · VOYAGE ET CABINET SOUS LA REVUE, 1er janvier 2027. Laura-Rachel : « on passe à des sections "volantes", indépendantes de toute grande catégorie. Comment le signifier visuellement ? »
+   Choisi : « Dessous, la revue se lève ». La dernière feuille (« À quoi sert un bijou ? ») monte et découvre le tableau, immobile dessous ; puis le tableau monte et découvre le Cabinet.
+   Refusés : les deux feuilles détachées, la barre réduite à leurs noms, la double page, le plein cadre.
+   --vl-r : ce que la feuille peut en cacher, si elle est moins haute que lui (dessous.js). Rien n'est tenu par script : position sticky seule, chaque coup de molette découvre, et la page garde sa longueur. --vl-h : la hauteur du tableau (tableau.js, geo). Classe vl posée par index.html ; ?vl=0 la retire. */
+html.vl #host .pv-ct>.nv:has(.vtb.tbv){position:relative;z-index:0!important;margin-top:calc(-1*var(--vl-r,0px))!important}
+html.vl #host .pv-ct>.nv:has(.vtb.tbv)::after{content:"";display:block;height:var(--vl-h,0px)}
+html.vl.tb #host .nv.nv.nv .vtb.tbv{z-index:2;height:calc(var(--vl-h,0px) + var(--vl-r,0px));margin-bottom:calc(-1*var(--vl-h,0px));pointer-events:none}
+html.vl #host .vtb.tbv>*{pointer-events:auto}
+html.vl.cb #host .nv.nv.nv .vit{position:sticky;top:var(--vl-t,48px);z-index:1}
+/* la feuille qui se lève : pleine jusqu'à son bord, et son ombre sur ce qu'elle découvre */
+html.vl.gr #host .pv-ct>.nv.bz-nv{z-index:3}
+html.vl.gr #host .pv-ct>.nv.bz-nv.gp-cq>.gr-f{bottom:0}
+/* elle monte d'abord, translucide, sur sa rubrique : d'ici là le tableau ne se devine pas au travers */
+html.vl #host .pv-ct>.nv.vl-c :is(.vtb,.vit){visibility:hidden}
+/* le papier d'Homo adornatus descendait, fondu, plus bas qu'elle : il voilait la peinture */
+html.vl.gr.gp #host .pv-ct>.pv-rs[data-rb="clients"]>.gp-fe{clip-path:inset(-200px 0 240px)}
+html.vl #host .pv-ct>.nv.bz-nv>.gr-f::after,html.vl #host .vtb.tbv::after{content:"";position:absolute;left:0;right:0;top:100%;height:70px;pointer-events:none;background:linear-gradient(rgba(20,12,4,.42),rgba(20,12,4,.14) 38%,transparent);opacity:var(--vl-o,1)}

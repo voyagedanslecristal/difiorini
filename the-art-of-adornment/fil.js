@@ -33,7 +33,7 @@
   /* le but est relu à chaque image : les blocs traversés prennent leur hauteur en route, ou juste après l'arrivée ; le moindre geste rend la main */
   function aller(e) {
     var a = scrollY, t0 = performance.now(), D = matchMedia('(prefers-reduced-motion:reduce)').matches ? 1 : 1300, fini = false, ro, S = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
-    function but() { return e.el.getBoundingClientRect().top - 60; }
+    function but() { return (window.TAOA_HAUT ? TAOA_HAUT(e.el) : e.el.getBoundingClientRect().top) - 60; }
     function stop() { fini = true; S.forEach(function (k) { removeEventListener(k, stop); }); if (ro) ro.disconnect(); } S.forEach(function (k) { addEventListener(k, stop, { passive: true }); });
     function tenir() { if (fini) return; ro = new ResizeObserver(function () { var b = but(); if (!fini && Math.abs(b) > 1) scrollTo({ top: scrollY + b, behavior: 'instant' }); }); ro.observe(q('.pv-ct', host)); setTimeout(stop, 20000); }
     (function f(n) { if (fini) return; var u = Math.min(1, Math.max(0, n - t0) / D), g = u < .5 ? 4 * u * u * u : 1 - Math.pow(2 - 2 * u, 3) / 2; scrollTo({ top: a + (scrollY + but() - a) * g, behavior: 'instant' }); if (u < 1) requestAnimationFrame(f); else tenir(); })(t0);
@@ -112,7 +112,7 @@
     /* « quand on rentre dans le tableau, les menus de côté doivent disparaître » (31 décembre) : tb-dep, posé par tableau.js dès que l'on avance dans la peinture ; elle revient quand on en ressort ou que le tableau s'en va */
     var tb = q('.pv-ct .vtb.tb-dep', host), rt = tb && tb.getBoundingClientRect(), dedans = rt && rt.top < h * .5 && rt.bottom > h * .5;
     var vis = !dedans && H.classList.contains('nv-une') && haut(P[0].el) <= Math.max(48, nav) + (H.classList.contains('fv-vu') ? 40 : 24) && fin > h * .55; H.classList.toggle('fv-vu', vis); if (!vis) { pose = false; return; }
-    var nh = Math.round(B.nav.getBoundingClientRect().bottom), TQ = Q.map(function (x) { return x.el.getBoundingClientRect().top - m; });
+    var nh = Math.round(B.nav.getBoundingClientRect().bottom), TQ = Q.map(function (x) { return (window.TAOA_HAUT ? TAOA_HAUT(x.el) : x.el.getBoundingClientRect().top) - m; });
     /* on n'ouvre une partie, et on n'en ressort, qu'après 12 px : à la frontière, rien ne clignote */
     var i = 0, j = 0, g = 0; T.forEach(function (y, k) { if (y <= (k <= I ? 12 : 0)) i = k; }); TQ.forEach(function (y, k) { if (y <= (k < V ? 12 : 0)) g = k + 1; });
     /* l'encart de la rubrique : le premier dès l'ouverture, puis le suivant quand le précédent est passé */
