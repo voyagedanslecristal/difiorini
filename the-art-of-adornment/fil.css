@@ -45,8 +45,6 @@ html.fv-o .fv-g{background:none;-webkit-backdrop-filter:none;backdrop-filter:non
 html.fv-o :is(.fv-l,.fv-r){display:none}
 .fv-t{position:absolute;left:0;top:0;width:60px;height:100%;overflow:visible;pointer-events:none}
 html.fv-vu .fv-t path{pointer-events:auto;cursor:pointer}
-.fv-of{fill:#E9DEC8;stroke:rgba(70,54,36,.3);stroke-width:1;transition:fill .5s}
-.fv-om{fill:rgba(50,36,20,.08);transform:translate(1.5px,2px)}
-.fv-t g:hover .fv-of{fill:#EFE6D3}
-.fv-t .on .fv-of{fill:#FBF7EC;stroke:rgba(70,54,36,.36)}
-.fv-t .on .fv-om{fill:rgba(50,36,20,.13);transform:translate(2px,3px)}
+.fv-of{fill:#EFE6D4;stroke:rgba(70,54,36,.34);stroke-width:.75;transition:fill .5s}
+.fv-t g:hover .fv-of{fill:#F5EEDF}
+.fv-t .on .fv-of{fill:#FCF9F0;stroke:rgba(70,54,36,.5)}
