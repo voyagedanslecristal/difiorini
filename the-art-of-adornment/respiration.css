@@ -1,0 +1,38 @@
+/* The Art of Adornment · la une : LA RESPIRATION DES PARTIES, 1er janvier 2027.
+   18 h 04, Laura-Rachel : « veille à bien aérer » ; 18 h 09 : « égalise les espaces en haut et en bas de chaque partie (parfois c'est trop, parfois trop peu) » ; 18 h 21 : « il faut que partout il soit identique ».
+   Une seule mesure, --re : du dernier mot d'une partie au bord de la feuille suivante, et de ce bord au titre. 120 px à l'ordinateur (celle du Lexique des pierres), 96 sur tablette.
+   Les écarts de base sont ici ; parties.js (respire(), depasse()) les ajuste au pixel sur les lettres, dans chaque langue et à chaque largeur (--ra, --gr-h).
+   Le Lexique et l'Atlas, dont le titre passe sur le bord de sa feuille, et Le Fil des âges, qui n'a pas de feuille : --re du dernier mot au titre.
+   Voyage et Cabinet, découverts sous la dernière feuille (dessous.css, classe vl), gardent leurs propres places.
+   Le Lexique a ses propres valeurs (grege.css). À charger après toutes les feuilles de la une. */
+html.nv-une{--re:120px;--re-atlas:62px}
+@media (min-width:761px){
+  html.gpl.nv-une #host#host .pv-ct>.nv:has(>.n-sel){margin-top:calc(126px + var(--ra,0px))!important}
+  html.gpl.nv-une #host#host .pv-ct>.pv-rs[data-rb=heritage]{margin-top:calc(104px + var(--ra,0px))!important}
+  html.gpl.nv-une #host#host .pv-ct>.tf{margin-top:calc(12px + var(--ra,0px))!important}
+  html.gpl.nv-une #host#host .pv-ct>.pv-rs[data-rb=diamonds]{margin-top:calc(-60px + var(--ra,0px))!important}
+  html.gpl.nv-une #host#host .pv-ct>.pv-rs[data-rb=markets]{margin-top:calc(10px + var(--ra,0px))!important}
+  html.gpl.nv-une #host#host .pv-ct>.tg-at{margin-top:calc(-15px + var(--ra,0px))!important}
+  html.gpl.nv-une #host#host .pv-ct>.pv-rs[data-rb=maisons]{margin-top:calc(60px + var(--ra,0px))!important}
+  html.gpl.nv-une #host#host .pv-ct>.iv{margin-top:calc(130px + var(--ra,0px))!important}
+  html.gpl.nv-une #host#host .pv-ct>.pv-rs[data-rb=clients]{margin-top:var(--ra,0px)!important}
+  html.gpl.nv-une #host#host .pv-ct>.nv.bz-nv{margin-top:calc(130px + var(--ra,0px))!important}
+  html.gpl.nv-une:not(.vl) #host#host .pv-ct>.nv:has(>.vtb){margin-top:calc(45px + var(--ra,0px))!important}
+  html.gpl.nv-une:not(.vl) #host#host .pv-ct>.nv>.vit{margin-top:calc(40px + var(--ra,0px))!important}
+  /* la dernière feuille, qui se lève sur le Voyage : le même blanc sous ses légendes */
+  html.vl.nv-une #host#host .pv-ct>.nv.bz-nv{padding-bottom:107px!important}
+  /* le fond de chaque partie va jusque sous la feuille suivante : son fondu ne se voit plus dans le blanc du bas */
+  html.gr.gr #host#host .pv-ct>.gp-cq:not(.bz-nv)>.gr-f{bottom:-260px;-webkit-mask:linear-gradient(to top,transparent,#000 110px);mask:linear-gradient(to top,transparent,#000 110px)}
+  html.fo.gp.gp #host#host .pv-ct>.gp-cq:has(>.n-sel)>.gp-fe{bottom:-260px!important;-webkit-mask:linear-gradient(to top,transparent,#000 110px)!important;mask:linear-gradient(to top,transparent,#000 110px)!important}
+  html.fo #host#host .pv-ct>.nv:has(>.op0)::before{bottom:-260px}
+}
+@media (min-width:761px) and (max-width:1099px){html.nv-une{--re:96px}html.vl.nv-une #host#host .pv-ct>.nv.bz-nv{padding-bottom:88px!important}}
+/* ——— au téléphone ——— : 50 px partout, à deux ou trois près */
+@media (max-width:760px){
+  html.gpl.nv-une #host#host .pv-ct>.tg-at{margin-top:36px!important}
+  html.gpl.nv-une #host#host .pv-ct>.iv{margin-top:66px!important}
+  html.gpl.nv-une #host#host .pv-ct>.nv.bz-nv{margin-top:66px!important}
+  html.gpl.nv-une #host#host .pv-ct>.pv-rs[data-rb=maisons]{margin-top:-70px!important}
+  html.gpl.nv-une:not(.vl) #host#host .pv-ct>.nv>.vit{margin-top:-16px!important;margin-bottom:-30px!important}
+  html.vl.nv-une #host#host .pv-ct>.nv.bz-nv{padding-bottom:46px!important}
+}
