@@ -41,7 +41,7 @@
     var z = parseFloat(te.style.zoom) || 1, pc = innerWidth > 760, b = t.querySelector('i'); if (!b) { b = el('i'); b.style.cssText = 'display:inline-block;width:0;height:0'; t.appendChild(b); }
     if (pc) w = Math.min(w, innerWidth * .6 / z - parseFloat(c.paddingLeft));      // il s'arrête avant les deux boutons
     t.style.marginBottom = '0'; t.style.fontSize = '100px'; var k = g.offsetWidth; if (!k) return; var f = Math.min(w / k * 100, pc ? innerHeight * .24 : 1e3); t.style.fontSize = f.toFixed(1) + 'px';
-    var bas = b.getBoundingClientRect().bottom, r0 = t.getBoundingClientRect(), ov = pc ? f * SP * z : -2;      // ov : de combien le pied des lettres descend dans le paysage
+    var bas = b.getBoundingClientRect().bottom, r0 = t.getBoundingClientRect(), ov = (pc ? f * SP * z : -2) - (lang === 'zh' ? f * .115 * z : 0);      // ov : de combien le pied des lettres descend dans le paysage
     t.style.marginBottom = (-(r0.bottom - bas + ov) / z).toFixed(2) + 'px';
     /* le pied des lettres se peint dans la scène elle-même, entre le ciel et les pièces du décor (frise/vitre.js) : rochers, feuillages et rideaux passent devant lui */
     window.TAOA_FIL = { h: g.innerHTML, l: lang, x: r0.left, y: r0.top - (bas - ov), f: f * z, s: c.letterSpacing };
