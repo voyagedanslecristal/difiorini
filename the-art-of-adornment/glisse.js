@@ -2,7 +2,7 @@
    (Laura-Rachel : « quand on descend, il y a souvent un peu des bugs, les images qui sautent, les parties qui sautent ».)
    Avant, un script lisait le défilement puis déplaçait les parties : sur un téléphone, la page avance sans attendre les scripts, et chaque partie prenait une image ou deux de retard.
    Ici, le navigateur fait avancer le mouvement avec la page, dans le même geste (animations liées au défilement : Safari 26 et suivants, Chrome).
-   TAOA_GLISSE.va(e, cle, prop, de, a, s0, s1, courbe) : « prop » va de « de » à « a » pendant que la page défile de s0 à s1 (px) ; rappelée avec les mêmes valeurs, elle ne fait rien.
+   TAOA_GLISSE.va(e, cle, prop, de, a, s0, s1, courbe) : « prop » va de « de » à « a » pendant que la page défile de s0 à s1 (px) ; rappelée avec les mêmes valeurs, elle ne fait rien ; « plus » : le mouvement s'ajoute à celui de la feuille de style.
    TAOA_GLISSE.non(e, cle) l'enlève. TAOA_GLISSE.H() : une hauteur d'écran qui ne change pas quand la barre du navigateur se replie. TAOA_GLISSE.ok : le navigateur sait le faire. */
 (function () {
   'use strict';
@@ -20,14 +20,14 @@
   function lancer(g) {
     var n = 16, K = [], i, o, q, z = agrandi(g.e), m = z ? longueur() : 1, u = z ? '%' : 'px', f = z ? 100 / m : 1; g.z = z;
     for (i = 0; i <= n; i++) { q = (g.de + (g.a - g.de) * g.c(i / n)).toFixed(2) + 'px'; o = { offset: i / n }; o[g.p] = g.p === 'transform' ? 'translateY(' + q + ')' : '0 ' + q; K.push(o); }
-    var an = g.e.animate(K, { fill: 'both', easing: 'linear', timeline: tl, rangeStart: (g.s0 * f).toFixed(5) + u, rangeEnd: (Math.max(g.s0 + 1, g.s1) * f).toFixed(5) + u });
+    var an = g.e.animate(K, { fill: 'both', easing: 'linear', timeline: tl, rangeStart: (g.s0 * f).toFixed(5) + u, rangeEnd: (Math.max(g.s0 + 1, g.s1) * f).toFixed(5) + u, composite: g.plus ? 'add' : 'replace' });
     if (g.an) g.an.cancel(); g.an = an;
   }
-  function va(e, cle, prop, de, a, s0, s1, courbe) {
+  function va(e, cle, prop, de, a, s0, s1, courbe, plus) {
     var G = e._gl || (e._gl = {}), g = G[cle], v = [prop, de, a].join('|');
     if (g && g.v === v && Math.abs(g.s0 - s0) < .6 && Math.abs(g.s1 - s1) < .6) return;
     if (!g) { g = G[cle] = { e: e }; T.push(g); }
-    g.v = v; g.p = prop; g.de = de; g.a = a; g.s0 = s0; g.s1 = s1; g.c = courbe; try { lancer(g); } catch (x) { non(e, cle); }
+    g.v = v; g.p = prop; g.de = de; g.a = a; g.s0 = s0; g.s1 = s1; g.c = courbe; g.plus = !!plus; try { lancer(g); } catch (x) { non(e, cle); }
   }
   function non(e, cle) { var g = e._gl && e._gl[cle]; if (!g) return; if (g.an) g.an.cancel(); delete e._gl[cle]; T.splice(T.indexOf(g), 1); }
   function revoir() { var l = longueur(); if (l === long0) return; long0 = l; T.forEach(function (g) { if (g.z) lancer(g); }); }
