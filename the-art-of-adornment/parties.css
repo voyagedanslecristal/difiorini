@@ -116,7 +116,9 @@ html.gpk .gp-b:not(:first-child)::before{content:"";position:absolute;left:0;rig
 html.gpl,html.gpl body{overflow-x:clip}
 html.gpl .gp-cq{position:relative}
 /* la feuille : un Lin translucide, comme un papier calque, d'un bord à l'autre ; on lit à travers ce qui passe dessous */
-html.gpl .gp-fe{position:absolute;left:50%;top:-70px;width:400vw;margin-left:-200vw;z-index:-1;pointer-events:none;
+/* 1er janvier 2027, Laura-Rachel : « La frise n'apparait pas » (Atlas). Les feuilles faisaient quatre fois la largeur de l'écran (5 884 à 7 061 px, une quinzaine, floutées et masquées) : sur un écran Retina,
+   Chrome n'avait plus la mémoire de tout peindre et laissait des morceaux vides (la frise, les boutons, la carte gravée, un pan du globe). 120vw suffit à couvrir l'écran : ne jamais les élargir */
+html.gpl .gp-fe{position:absolute;left:50%;top:-70px;width:120vw;margin-left:-60vw;z-index:-1;pointer-events:none;
   background:rgba(240,231,214,.6);box-shadow:inset 0 1px 0 rgba(255,253,247,.95),inset 0 2px 0 rgba(255,253,247,.4)}
 /* l'ombre portée sur la feuille de dessous : large quand la feuille arrive, serrée quand elle se pose */
 html.gpl .gp-om{position:absolute;left:0;right:0;bottom:100%;height:calc(10px + (1 - var(--gp-a,0))*90px);
@@ -210,7 +212,7 @@ html.gp-cq7 .gp-fe.gp-avant{-webkit-mask-image:linear-gradient(to top,transparen
 /* la feuille qui suit la Sélection commence juste sous ses légendes, sans les voiler */
 html.gpl .gp-fe.gp-apres{top:-12px}
 /* 22 décembre (Laura-Rachel) : aucune bordure au bord des calques ; seule une ombre douce, posée juste au-dessus de la feuille */
-html.gpl .gp-cq > .gp-om{left:50%;right:auto;width:400vw;margin-left:-200vw;top:-70px;bottom:auto;translate:0 -100%;z-index:-1;pointer-events:none}
+html.gpl .gp-cq > .gp-om{left:50%;right:auto;width:120vw;margin-left:-60vw;top:-70px;bottom:auto;translate:0 -100%;z-index:-1;pointer-events:none}
 html.gpl .gp-cq > .gp-om.gp-apres{top:-12px}
 /* sur téléphone, le grand calque voile un peu plus : le titre qui passe sur un texte reste facile à lire */
 @media (max-width:760px){html.gp-cq7 .gp-fe:not(.gp-sec){background:rgba(240,232,216,calc(.66 + .3*var(--gp-a,0)))}}

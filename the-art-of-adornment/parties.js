@@ -423,7 +423,7 @@
     CQ.forEach(function (c, i) { var e = c.els[0]; if (!c.f || !e.offsetHeight || e.matches('.up-pi')) return; var n = repos(e); if (n.haut < innerHeight) return;
       var p = i ? avant(i) && avant(i).els[0] : document.querySelector('.pv-ct>.nv>.op0'); if (p && !i) p = p.parentNode; if (!p) return;
       var t = titreY(e), b = finY(p); if (t == null || b == null) return;
-      var nu = e.matches('.tf') || p.matches('.tf'), v = (n.haut + t) - (repos(p).haut + b), d = (nu ? R : 2 * R) - v, a = parseFloat(e.style.getPropertyValue('--ra')) || 0; if (Math.abs(d) < 1) return;
+      var nu = e.matches('.tf,.tg-at') || p.matches('.tf'), v = (n.haut + t) - (repos(p).haut + b), d = (nu ? R : 2 * R) - v, a = parseFloat(e.style.getPropertyValue('--ra')) || 0; if (Math.abs(d) < 1) return;
       e.style.setProperty('--ra', (a + d / n.z).toFixed(1) + 'px'); });
     /* le tableau du Voyage après la dernière rubrique, puis le mot Cabinet sous le tableau */
     var vt = document.querySelector('.pv-ct>.nv>.vtb'), vi = document.querySelector('.pv-ct>.nv>.vit'), bz = CQ.length && CQ[CQ.length - 1].els[0];
@@ -431,9 +431,9 @@
     if (vi && vt && vi.offsetHeight && vi.getBoundingClientRect().top > innerHeight) { var tv = vi.querySelector('.mj'), lt = tv && (tv.querySelector('i,span') || tv); if (lt && lt.offsetHeight) cran(vi, R - (posee(lt, vi).haut + metrique(lt).cap - vt.getBoundingClientRect().bottom)); }
   }
   function cran(e, d) { if (Math.abs(d) < 1) return; e.style.setProperty('--ra', ((parseFloat(e.style.getPropertyValue('--ra')) || 0) + d / (e.getBoundingClientRect().width / e.offsetWidth || 1)).toFixed(1) + 'px'); }
-  function depasse(c, av) { var e = c.els[0], Re = re(), ti = Re && !e.matches('.up-pi,.tf') && !(av && av.els[0].matches('.tf')) ? titreY(e) : null;
+  function depasse(c, av) { var e = c.els[0], Re = re(), ti = Re && !e.matches('.up-pi,.tg-at,.tf') && !(av && av.els[0].matches('.tf')) ? titreY(e) : null;
     if (ti != null) { var dr = Re - ti; if (c.sec) e.style.setProperty('--gr-h', (-dr / repos(e).z).toFixed(1) + 'px'); return Math.round(c.sec ? dr : dr / repos(e).z); }
-    e.style.removeProperty('--gr-h'); if (c.sec && window.TAOA_EV === '4') return e.matches('.up-pi') && e._ev != null ? -e._ev : 36; if (c.sec && e._ev != null) return -e._ev;   /* les encarts sous verre (encart-verre.js) : la feuille est une lame, son bord passe au bas des lettres du titre */
+    e.style.removeProperty('--gr-h'); if (c.sec && window.TAOA_EV === '4') return e.matches('.up-pi,.tg-at') && e._ev != null ? -e._ev : 36; if (c.sec && e._ev != null) return -e._ev;   /* les encarts sous verre (encart-verre.js) : la feuille est une lame, son bord passe au bas des lettres du titre */
     /* la rubrique qui suit une lame commence 26 px sous elle, pour que le verre et son ombre restent entiers */
     if (!petitE() && !c.sec && av && av.sec && av.els[0]._ev != null) { var n = repos(e), b = -1e9; av.els.forEach(function (x) { var q = repos(x); if (q.h > 0) b = Math.max(b, q.bas); }); return Math.max(8, Math.min(70, Math.round((n.haut - b - (window.TAOA_EV === '4' ? 0 : sousLame(av.els[0])) - 26) / n.z))); }
     if (!petitE()) return c.sec ? 36 : 70; return c.sec ? (e.classList.contains('tf') ? 0 : 36) : c.sel ? 29 : e.querySelector('.mj.n2') ? 6 : 2; }
