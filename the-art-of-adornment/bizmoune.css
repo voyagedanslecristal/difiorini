@@ -25,13 +25,12 @@
 .nv .bz-bas{position:absolute;left:0;right:0;z-index:3;text-align:center;pointer-events:none}
 .nv .bz-q{display:inline-block;margin:0;font:italic 400 19.5px/1.3 var(--g);color:#4E443A;text-wrap:balance}
 
-/* le collier : les coquillages (leur ombre portée vient du script), et le fil, une fibre claire et fine, avec son ombre sur la roche et un nœud à chaque paume */
+/* le collier : les coquillages (leur ombre portée vient du script), et le fil : un trait fin, sans nœud ni bout qui pend, qui s'efface au-delà de chaque paume (1er janvier 2027), avec son ombre légère sur la roche */
 .nv .bz-pp{position:absolute;inset:0;z-index:4}
 .nv .bz-pp img{position:absolute;left:0;top:0;width:auto;max-width:none;display:block;will-change:transform,opacity;pointer-events:none;user-select:none}
 .nv .bz-fl{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;z-index:1}
-.nv .bz-fl path{fill:none;stroke:#EFE2C8;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
-.nv .bz-fl path.bz-om{stroke:rgba(34,12,4,.5);stroke-width:2;transform:translate(1.5px,4.5px);filter:blur(1.3px)}
-.nv .bz-fl path.bz-nd{stroke-width:3.2}
+.nv .bz-fl path{fill:none;stroke:#4A3322;stroke-width:.9;stroke-linecap:round;stroke-linejoin:round}
+.nv .bz-fl path.bz-om{stroke:rgba(34,12,4,.2);stroke-width:1.2;transform:translate(.8px,2.6px);filter:blur(1px)}
 
 /* les deux légendes, sous la scène : les coquillages à gauche, la paroi à droite, chacune avec son crédit et sa licence */
 .nv .bz-ca{display:flex;justify-content:space-between;gap:28px;margin:10px auto 0;width:min(1166px,84%);font:500 9.5px/1.5 var(--o);letter-spacing:.17em;text-transform:uppercase;color:#8E6F3C;white-space:nowrap}
@@ -60,7 +59,7 @@ html.gpl .nv.nv.bz-cq .phr.bz-on{padding-bottom:calc(12*var(--u))!important}
 .nv .bz-lu .bz-q{color:#B39B72;transition:color .7s}
 .nv .bz-lu .bz-ca,.nv .bz-lu .bz-ca b{color:#A8946F;transition:color .7s}
 .nv .bz-lu:not(.bz-lf):not(.bz-te):hover .bz-q,.nv .bz-lu:focus-visible .bz-q,.nv .bz-lu.mid .bz-q,.nv .bz-lu:not(.bz-lf):not(.bz-te):hover .bz-ca,.nv .bz-lu:focus-visible .bz-ca,.nv .bz-lu.mid .bz-ca,.nv .bz-lu:not(.bz-lf):not(.bz-te):hover .bz-ca b,.nv .bz-lu:focus-visible .bz-ca b,.nv .bz-lu.mid .bz-ca b{color:var(--ink)}
-/* le fil : clair là où la flamme l'éclaire sur la roche, plus soutenu sur le papier, pour qu'on le suive jusqu'aux mains */
+/* le fil : un trait de sépia, qui se lit sur la roche comme sur le papier (clair, il se perdait sur l'ocre et sur la feuille) */
 .nv .bz-lu .bz-fl path:not(.bz-om){stroke:url(#bz-gf)}
 
 /* ───────── la flamme sous la souris, l'ocre étalé, le texte à la lueur (ses demandes du 22 décembre 2026 au soir) ─────────
