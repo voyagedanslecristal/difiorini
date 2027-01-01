@@ -76,7 +76,9 @@
       var hd2 = document.querySelector('nav.glass-nav .hd-2'), h2 = hd2 && hd2.getBoundingClientRect(), W = document.documentElement.clientWidth;
       var haut = r.top + r.height / 2 + 17.2 * z + scrollY, h = Math.max(190, (h2 && h2.height ? h2.top : haut + 216 * u) - haut - 1), mg = Math.round(9 * u);
       var cd = Math.max(r.left, W - (h2 && h2.width ? h2.right : W - r.left));
-      box.style.left = (r.left + scrollX) + 'px'; box.style.width = (W - r.left - cd) + 'px'; box.style.top = (haut + mg) + 'px'; box.style.height = (h - 2 * mg) + 'px';
+      /* la date est au milieu depuis le 1er janvier 2027 : la gauche vient de la barre des rubriques, non de la date */
+      var cg = h2 && h2.width ? h2.left : r.left; cd = h2 && h2.width ? W - h2.right : cd;
+      box.style.left = (cg + scrollX) + 'px'; box.style.width = (W - cg - cd) + 'px'; box.style.top = (haut + mg) + 'px'; box.style.height = (h - 2 * mg) + 'px';
     }
     box.classList.remove('mt-lg'); ajuste();
   }

@@ -53,7 +53,7 @@
     function txt(a, fin) { var c = getComputedStyle(a); return fin ? a.getBoundingClientRect().right - parseFloat(c.paddingRight) : a.getBoundingClientRect().left + parseFloat(c.paddingLeft); }
     function mesure() {
       var b = btn.getBoundingClientRect(), a0 = as[0].getBoundingClientRect(), d = 0, trop = 0; if (!b.width || !a0.width) return null;
-      d = Math.max(0, b.right + 26 - txt(as[0]));
+      if (b.bottom > a0.top && b.top < a0.bottom) d = Math.max(0, b.right + 26 - txt(as[0]));   /* seulement s'il est sur la ligne des rubriques (fenêtre étroite) ; sinon il est tout en haut, en face de la langue */
       /* à droite : l'Encyclopédie et le Lexique (couverture), ou la fin de la barre */
       var x = q('.tb-x a, a.tb-xb', nav), lim = x && x.getBoundingClientRect().width ? x.getBoundingClientRect().left - 34 : nav.getBoundingClientRect().right - 20; trop = txt(as[as.length - 1], true) + d - lim;
       return [d, trop / (2 * as.length - 1)];
@@ -62,6 +62,7 @@
     /* s'il n'y a vraiment pas la place (fenêtre étroite, langue aux noms longs), le signe reste seul */
     if (r[1] > 9) { nav.classList.add('sm-seul'); r = mesure() || r; }
     if (r[0]) nav.style.setProperty('--sm-d', r[0].toFixed(1) + 'px'); if (r[1] > 0) nav.style.setProperty('--sm-m', (-Math.min(9, r[1])).toFixed(2) + 'px');
+    if (window.TAOA_MOTJOUR) window.TAOA_MOTJOUR();
   }
   function plus() { if (!att) att = requestAnimationFrame(place); }
   new MutationObserver(plus).observe(bar, { childList: true, subtree: true, characterData: true });

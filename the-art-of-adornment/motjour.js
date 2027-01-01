@@ -36,9 +36,13 @@
     var a = document.querySelector('.pv-ct > .hr > .mjx'), hr = document.querySelector('.pv-ct > .hr'), hd = document.querySelector('.hd-1'); if (!a || !hr || !hd) return;
     var r = hr.getBoundingClientRect(), z = r.width / (hr.offsetWidth || r.width) || 1, b = hd.getBoundingClientRect(), l = document.querySelector('.hd-1 .tb-l'), lr = l && l.getBoundingClientRect();
     if (!b.width || r.top < -5) return;
+    /* « Sommaire » et la langue sur la même ligne, aux deux bords de la fenêtre : le filet va de l'un à l'autre, la date et le mot sont au milieu (logo.css) */
+    var so = document.querySelector('.hd-1 .hd-s'), sr = so && so.getBoundingClientRect();
+    if (innerWidth > 900 && sr && sr.width && lr && lr.width && Math.abs(sr.top + sr.height / 2 - lr.top - lr.height / 2) < 8) b = { left: sr.left, width: lr.right - sr.left };
     a.style.left = ((b.left - r.left) / z) + 'px';
     a.style.top = (lr && lr.height ? (lr.top + lr.height / 2 - r.top) / z : 14) + 'px';
     a.style.setProperty('--mt-w', (b.width / z) + 'px');
   }
+  window.TAOA_MOTJOUR = place;
   setInterval(pose, 700); addEventListener('resize', place);
 })();
