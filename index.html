@@ -9,7 +9,7 @@
   <meta name="description" content="Research, strategy and creation for jewellery and watchmaking Maisons. Laura-Rachel Dubos di Fiorini, Creative & Strategic Director, Art & Jewellery Historian. Selected works for De Beers, Cartier, and Chopard." />
   <!-- polices et bibliothèques servies par le site lui-même : la page ne dépend plus de serveurs tiers pour s'afficher -->
   <link rel="preload" href="/lib/fonts/eb-garamond-r-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link id="app-pre" rel="preload" as="script" href="/app/aea078bb.js">
+  <link id="app-pre" rel="preload" as="script" href="/app/f42466a7.js">
   <style>
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -619,7 +619,7 @@
     }
   </style>
 
-<link rel="stylesheet" href="/registre.css?v=165">
+<link rel="stylesheet" href="/registre.css?v=180">
 <link rel="stylesheet" href="/projets.css?v=7">
 <style id="strip-css">
 /* ===== Bandeau supérieur : manchette en Garamond italique (langues à gauche, LinkedIn et courriel à droite) ===== */
@@ -3434,6 +3434,124 @@ function Strategie({ onNav }) {
       <div className="sv-fe"><i className="sv-ve" aria-hidden="true" />{notice}{parties}</div>
     </article></div></div>;
 }
+/* ===== 1er janvier, 17 h 40 : L'École d'Athènes est choisie, « propose un peu mieux quand même ». =====
+   Cinq versions reprises, à l'adresse privée /strategy?strategie=<n> ; l'adresse normale ne change pas. Chaque partie s'ouvre sur le groupe de philosophes qui lui correspond dans la gravure.
+   1 planches de verre sur la gravure fixe · 2 plein écran, un groupe par partie · 3 le diptyque · 4 le livre de planches, sur fond de nuit · 5 sur papier. */
+const EC_NOMS = ["La page en ligne", "Planches sur la gravure", "Plein écran", "Le diptyque", "Le livre de planches", "Sur papier"];
+const EC = (() => { const m = location.search.match(/[?&]strategie(?:=(\d*))?(?=&|$)/); let a = m && m[1] ? +m[1] : 1; if (!(a >= 0 && a < EC_NOMS.length)) a = 1; return { on: !!m, a }; })();
+/* les philosophes de la gravure, un groupe par partie, et le texte repris en une phrase d'ouverture suivie de son développement. Textes de Claude, à relire.
+   Identifications : Musées du Vatican (Platon et le Timée, Aristote et l'Éthique, Pythagore, Euclide, Ptolémée, Zoroastre) ; Socrate d'après ses portraits antiques ; Aristote, Métaphysique, M, 4, 1078 b (la définition universelle). */
+const EC_TX = {
+  fr: { ph: ["Socrate", "Platon et Aristote", "Euclide", "Ptolémée et Zoroastre", "Pythagore"],
+    vo: "Raphaël réunit au Vatican les penseurs de l’Antiquité. Chaque partie de cette page s’ouvre sur ceux qui lui correspondent.",
+    le: ["Appliquée à une Maison, la stratégie désigne l’ensemble des choix qui ordonnent son expression.", "Le langage du luxe se forme dans l’histoire de l’art.", "La mission progresse en quatre étapes, conclues chacune par une décision de la direction générale.", "Le conseil porte sur sept domaines, tenus par une même ligne.", "La méthode s’appuie sur des travaux d’histoire de l’art, d’histoire, de sociologie et de gestion."],
+    co: [["Le mot vient du grec _stratêgia_, dérivé de _stratêgos_, « chef d’armée ». Son emploi s’est étendu de la conduite de la guerre à celle de toute entreprise : l’art de concevoir, de conduire et de coordonner des actions en vue d’un but précis.{1}",
+        "Michael E. Porter en a énoncé le principe : son essence consiste à choisir ce que l’on ne fera pas.{2} Une Maison se reconnaît à ce qu’elle affirme autant qu’à ce qu’elle écarte."],
+      ["Une pierre, un motif ou un geste d’atelier portent des significations souvent plus anciennes que la Maison qui les emploie. L’iconologie, telle qu’Erwin Panofsky l’a définie, permet de les identifier : elle rapporte chaque forme aux idées et à la culture qui l’ont produite.{3}", 1],
+      ["Chaque étape poursuit un objectif précis et donne lieu à la remise de documents de référence."],
+      ["Vincent Bastien et Jean-Noël Kapferer ont montré que le luxe obéit à des règles distinctes de celles du marketing courant.{6} Chaque domaine reçoit donc un traitement propre aux Maisons."], []],
+    cp: ["Socrate énumère ses arguments sur ses doigts. Aristote lui attribue la recherche de la définition universelle.", "Platon, le _Timée_ à la main, désigne le ciel ; Aristote tient l’_Éthique_ et étend la main devant lui : l’idée et l’expérience, selon la lecture la plus courante.", "Euclide démontre une figure au compas ; ses élèves suivent le raisonnement.", "Ptolémée porte le globe terrestre, Zoroastre la sphère céleste.", "Pythagore rédige un traité ; à ses côtés, un savant en prend copie."],
+    cr: "Gravure : Giovanni Volpato, d’après Raphaël, _L’École d’Athènes_, vers 1781. New York, The Metropolitan Museum of Art. Les philosophes portent ici les noms que la tradition leur donne." },
+  en: { ph: ["Socrates", "Plato and Aristotle", "Euclid", "Ptolemy and Zoroaster", "Pythagoras"],
+    vo: "In the Vatican, Raphael gathers the thinkers of Antiquity. Each part of this page opens with those who correspond to it.",
+    le: ["Applied to a Maison, strategy designates the set of choices that order its expression.", "The language of luxury takes shape within the history of art.", "The engagement advances in four stages, each concluded by a decision of executive leadership.", "The counsel covers seven fields, held by a single line.", "The method draws on works of art history, history, sociology and management."],
+    co: [["The word derives from the Greek _stratēgia_, itself from _stratēgos_, “army leader”. Its use has extended from the conduct of war to that of any enterprise: the art of conceiving, conducting and coordinating actions towards a precise end.{1}",
+        "Michael E. Porter stated the principle: “The essence of strategy is choosing what not to do.”{2} A Maison is recognised by what it affirms as much as by what it sets aside."],
+      ["A stone, a motif or a gesture of the workshop often carries meanings older than the Maison that employs it. Iconology, as Erwin Panofsky defined it, makes it possible to identify them: it relates each form to the ideas and the culture that produced it.{3}", 1],
+      ["Each stage pursues a precise aim and results in the delivery of reference documents."],
+      ["Jean-Noël Kapferer and Vincent Bastien have shown that luxury obeys rules distinct from those of ordinary marketing.{6} Each field therefore receives a treatment proper to Maisons."], []],
+    cp: ["Socrates counts his arguments on his fingers. Aristotle credits him with the search for universal definition.", "Plato, the _Timaeus_ in hand, points to the heavens; Aristotle holds the _Ethics_ and extends his hand before him: the idea and experience, in the most common reading.", "Euclid demonstrates a figure with the compass; his pupils follow the reasoning.", "Ptolemy carries the terrestrial globe, Zoroaster the celestial sphere.", "Pythagoras writes a treatise; beside him, a scholar copies it."],
+    cr: "Engraving: Giovanni Volpato, after Raphael, _The School of Athens_, about 1781. New York, The Metropolitan Museum of Art. The philosophers bear the names that tradition has given them." },
+  it: { ph: ["Socrate", "Platone e Aristotele", "Euclide", "Tolomeo e Zoroastro", "Pitagora"],
+    vo: "In Vaticano Raffaello riunisce i pensatori dell’Antichità. Ogni parte di questa pagina si apre su quelli che le corrispondono.",
+    le: ["Applicata a una Maison, la strategia designa l’insieme delle scelte che ordinano la sua espressione.", "Il linguaggio del lusso si forma nella storia dell’arte.", "L’incarico procede in quattro fasi, ciascuna conclusa da una decisione della direzione generale.", "La consulenza riguarda sette ambiti, tenuti da una stessa linea.", "Il metodo si fonda su studi di storia dell’arte, di storia, di sociologia e di gestione."],
+    co: [["La parola viene dal greco _stratēgía_, derivato di _stratēgós_, «capo dell’esercito». Il suo uso si è esteso dalla condotta della guerra a quella di ogni impresa: l’arte di concepire, condurre e coordinare azioni in vista di uno scopo preciso.{1}",
+        "Michael E. Porter ne ha enunciato il principio: la sua essenza consiste nello scegliere ciò che non si farà.{2} Una Maison si riconosce da ciò che afferma quanto da ciò che esclude."],
+      ["Una pietra, un motivo o un gesto di bottega portano significati spesso più antichi della Maison che li impiega. L’iconologia, come Erwin Panofsky l’ha definita, permette di identificarli: riconduce ogni forma alle idee e alla cultura che l’hanno prodotta.{3}", 1],
+      ["Ogni fase persegue un obiettivo preciso e dà luogo alla consegna di documenti di riferimento."],
+      ["Vincent Bastien e Jean-Noël Kapferer hanno mostrato che il lusso obbedisce a regole distinte da quelle del marketing corrente.{6} Ogni ambito riceve quindi un trattamento proprio alle Maison."], []],
+    cp: ["Socrate enumera i suoi argomenti sulle dita. Aristotele gli attribuisce la ricerca della definizione universale.", "Platone, il _Timeo_ in mano, indica il cielo; Aristotele tiene l’_Etica_ e stende la mano davanti a sé: l’idea e l’esperienza, secondo la lettura più comune.", "Euclide dimostra una figura con il compasso; i suoi allievi seguono il ragionamento.", "Tolomeo porta il globo terrestre, Zoroastro la sfera celeste.", "Pitagora redige un trattato; al suo fianco, uno studioso ne trae copia."],
+    cr: "Incisione: Giovanni Volpato, da Raffaello, _La Scuola di Atene_, 1781 circa. New York, The Metropolitan Museum of Art. I filosofi portano qui i nomi che la tradizione attribuisce loro." },
+  zh: { ph: ["苏格拉底", "柏拉图与亚里士多德", "欧几里得", "托勒密与琐罗亚斯德", "毕达哥拉斯"],
+    vo: "拉斐尔在梵蒂冈将古代思想家汇聚一堂。本页的每一部分，均以与之相应的人物开篇。",
+    le: ["就世家而言，战略是指统摄其表达的全部取舍。", "奢侈品的语言形成于艺术史之中。", "委托分四个阶段推进，每一阶段均以最高管理层的决策告终。", "咨询涵盖七个领域，以同一方向贯穿始终。", "这一方法以艺术史、历史学、社会学与管理学的研究为依据。"],
+    co: [["“战略”一词源自希腊语 stratēgia，由 stratēgos（军队统帅）派生而来。其用法由指挥战争扩展至一切事业：为达成明确目标而构思、推行并协调各项行动的艺术。{1}",
+        "迈克尔·波特（Michael E. Porter）阐明了其中的原则：战略的本质在于选择不做什么。{2}世家之为世家，既在于其所主张，亦在于其所舍弃。"],
+      ["一颗宝石、一种纹样、一道工坊技艺所承载的意义，往往比使用它们的世家更为古老。欧文·潘诺夫斯基（Erwin Panofsky）所界定的图像学使这些意义得以辨识：它将每一种形式归结于孕育它的思想与文化。{3}", 1],
+      ["每一阶段针对一个明确的目标，并交付相应的参考文件。"],
+      ["樊尚·巴斯蒂安（Vincent Bastien）与让-诺埃尔·卡普费雷（Jean-Noël Kapferer）指出，奢侈品所遵循的规律有别于一般营销。{6}因此，每个领域均以适合世家的方式处理。"], []],
+    cp: ["苏格拉底以手指逐一列举论点。亚里士多德认为，对普遍定义的探求始于苏格拉底。", "柏拉图手持《蒂迈欧篇》，指向天空；亚里士多德手持《伦理学》，伸手向前。通常的解读认为，二者分别代表理念与经验。", "欧几里得以圆规演示图形，学生们循其推理。", "托勒密手持地球仪，琐罗亚斯德手持天球仪。", "毕达哥拉斯正在著述，身旁的学者在一旁抄录。"],
+    cr: "版画：乔瓦尼·沃尔帕托（Giovanni Volpato），仿拉斐尔《雅典学院》，约1781年。纽约，大都会艺术博物馆。图中哲学家的名称依传统说法。" }
+};
+/* où se tient chaque groupe dans la gravure entière (en % : x, y, demi-largeur, demi-hauteur) : le nom survolé dans le plan éclaire le sien */
+const EC_OU = { salle: [[32.6, 60, 12, 24], [49.8, 62, 13, 24], [78.6, 82, 15, 24], [91.6, 76, 12, 30], [20.6, 82, 15, 25]], frise: [[32, 22.5, 11, 44], [49.6, 28.7, 12, 46], [79, 67.6, 14, 46], [92.4, 55.3, 11, 56], [19.7, 67.6, 14, 46]] };
+const EcPhilo = ({ n, ton, grand, alt }) => <picture>{grand && <source media="(min-width:1000px)" srcSet={"/ec-" + ton + "-" + n + "g.webp"} />}<img src={"/ec-" + ton + "-" + n + ".webp"} alt={alt || ""} loading={grand ? "eager" : "lazy"} decoding="async" /></picture>;
+/* aller à une partie : la barre du haut sera repliée à l'arrivée (ecart null : le haut de la partie au haut de la fenêtre) */
+const ecVers = (id, ecart) => { const e = document.getElementById(id); if (e) window.scrollTo({ top: e.getBoundingClientRect().top + window.scrollY - (ecart === null ? 0 : (window.innerWidth <= 760 ? 89 : 97) + ecart), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };
+function Ecole({ a, onNav }) {
+  const { t, lang } = useRG(), S = SV_TX[lang] || SV_TX.en, E = EC_TX[lang] || EC_TX.en, A = AG_TX[lang] || AG_TX.en, [vise, setVise] = useState(0), [vu, setVu] = useState(1), page = useRef(null), ton = a === 5 ? "p" : "n";
+  /* la barre du haut se replie au premier défilement : le texte garde sa place (--sv0 : la hauteur de la barre dépliée) */
+  useEffect(() => { const H = document.documentElement, N = document.querySelector("nav.glass-nav"); if (!N || !window.ResizeObserver) return; let l = 0, m = 0;
+    const o = new ResizeObserver(() => { if (window.innerWidth !== l) { l = window.innerWidth; m = 0; } if (m && window.scrollY > 40) return; m = Math.max(m, N.getBoundingClientRect().height); H.style.setProperty("--sv0", m + "px"); }); o.observe(N);
+    return () => { o.disconnect(); H.style.removeProperty("--sv0"); }; }, []);
+  useEffect(() => { const H = document.documentElement, B = document.body; H.classList.add("ec-pg", "ec-f" + a); if (a === 5) B.classList.add("paper");
+    /* le jour ne se lève pas ici : la barre du haut garde ses couleurs claires sur fond sombre */
+    window.__jour = { a: 1e9, b: 2e9 }; window.scrollTo(0, 0); window.dispatchEvent(new Event("scroll"));
+    let f = 0; const b = x => Math.min(1, Math.max(0, x)), v = () => { f = 0; const h = window.innerHeight; if (a === 1) return H.style.setProperty("--svd", b((window.scrollY - 120) / (h * .5)).toFixed(3));
+      /* 2 : les gravures ne bougent pas. L'une s'efface dans la nuit, la suivante en sort, au rythme du défilement seul */
+      if (!page.current) return; const T = [...page.current.querySelectorAll(".ec-e")].map(e => e.getBoundingClientRect().top), L = page.current.querySelectorAll(".ec-ly"); T.forEach((t, i) => { const o = (i ? b((.7 * h - t) / (.3 * h)) : 1) * (i < 5 ? 1 - b((.98 * h - T[i + 1]) / (.28 * h)) : 1); L[i].style.opacity = o.toFixed(3); L[i].style.visibility = o ? "visible" : "hidden"; }); const n = T.filter(t => t < 1.6 * h).length; setVu(k => Math.max(k, n)); }, sc = () => { if (!f) f = requestAnimationFrame(v); }; if (a < 3) { v(); window.addEventListener("scroll", sc, { passive: true }); window.addEventListener("resize", sc); }
+    return () => { H.classList.remove("ec-pg", "ec-f" + a); B.classList.remove("paper"); H.style.removeProperty("--svd"); window.removeEventListener("scroll", sc); window.removeEventListener("resize", sc); cancelAnimationFrame(f); window.__jour = null; window.dispatchEvent(new Event("scroll")); }; }, [a]);
+  const titres = <div className="ec-t"><h1>{S.h}</h1><p className="ec-so">{S.so}</p></div>, intro = <p className="ec-in">{S.in}</p>;
+  const notice = <dl className="ec-nt">{S.nt.map(([x, y]) => <div key={x}><dt>{x}</dt><dd>{y}</dd></div>)}</dl>, voici = <p className="ec-vt">{E.vo}</p>;
+  const plan = <div className="ec-pl" role="navigation" aria-label={{ fr: "Plan de la page", en: "Plan of the page", it: "Piano della pagina", zh: "页面目录" }[lang]} onMouseLeave={() => setVise(0)}>{S.pl.map((x, i) => <button key={x} onMouseEnter={() => setVise(i + 1)} onFocus={() => setVise(i + 1)} onBlur={() => setVise(0)} onClick={() => { setVise(0); setVu(5); ecVers("sv-" + (i + 1), a === 2 ? null : a === 3 ? (window.innerWidth < 1000 ? 0 : null) : 34); }}><i>{SV_ROM[i]}</i><b>{x}</b><span>{E.ph[i]}</span></button>)}</div>;
+  const voiles = k => EC_OU[k].map(([x, y, l, h], i) => <i key={i} className={"ec-vo" + (vise === i + 1 ? " la" : "")} aria-hidden="true" style={{ "--x": x + "%", "--y": y + "%", "--l": l + "%", "--h": h + "%" }} />);
+  const sol = <div className="ec-bo"><picture><source media="(max-width:760px)" srcSet={"/ec-" + ton + "-salle-t.webp"} /><img src={"/ec-" + ton + "-salle.webp"} alt="" /></picture>{voiles("salle")}</div>, salle = <div className="ec-fond">{sol}</div>;
+  const titre = i => <h2><i>{SV_ROM[i]}</i><span>{S.pl[i]}</span></h2>;
+  const par = (s, k) => <p key={k}>{svTexte(s)}</p>;
+  const etapes = <ol className="ec-ta">{S.q.map(([n, o, w, d], i) => <li key={n}><h3><i>{i + 1}</i>{n}</h3><p className="o">{o}</p><p className="w">{w}</p><ul>{d.map(x => <li key={x}>{x}</li>)}</ul></li>)}</ol>;
+  const domaines = <dl className="ec-do">{S.d.map(([x, y]) => <div key={x}><dt>{x}</dt><dd>{y}</dd></div>)}</dl>;
+  const refs = <ol className="ec-nl">{S.n.map((x, i) => <li key={i} id={"sv-n" + (i + 1)}><b>{i + 1}</b><span>{svTexte(x)}</span></li>)}</ol>;
+  const texte = i => <div className="ec-b"><p className="ec-le">{E.le[i]}</p>{i === 2 && par(S.s3[1])}{E.co[i].map((s, k) => par(s === 1 ? S.s2[1] : s, k))}</div>;
+  const fin = <p className="ec-cr">{svTexte(E.cr)}</p>, pied = <footer className="ec-ft"><AgContact A={A} t={t} onNav={onNav} /><AgDirection A={A} t={t} onNav={onNav} /></footer>;
+  const texte2 = i => <div className="ec-b ec-b2"><p className="ec-le">{E.le[i]}</p><div>{i === 2 && par(S.s3[1])}{E.co[i].map((s, k) => par(s === 1 ? S.s2[1] : s, k))}{i === 4 && refs}{i === 4 && fin}</div></div>;
+  const legende = i => <p className="ec-lg">{svTexte(E.cp[i])}</p>;
+  const planche = i => <figure className="ec-fg"><EcPhilo n={i + 1} ton={ton} alt={E.ph[i]} /><figcaption>{legende(i)}</figcaption></figure>;
+  const C = [0, 1, 2, 3, 4];
+  /* 1 : la gravure fixe, des planches de verre ; 4 et 5 : la frise des philosophes, puis un fond uni */
+  if (a === 1 || a >= 4) return <div className={"ec ec" + a}>
+    {a === 1 && salle}
+    {a === 1 ? <header className="ec-h ec-ha">{titres}{plan}</header>
+      : <header className="ec-h ec-hb"><div className="ec-fr"><picture><source media="(max-width:760px)" srcSet={"/ec-" + ton + "-salle-t.webp"} /><img src={"/ec-" + ton + "-frise.webp"} alt="" /></picture>{voiles("frise")}</div><div className="ec-w ec-bd">{titres}{intro}</div><div className="ec-w">{plan}</div></header>}
+    <div className="ec-w ec-co">
+      <section className="ec-ca ec-int">{a === 1 && intro}{notice}{voici}</section>
+      {C.map(i => <section key={i} id={"sv-" + (i + 1)} className={"ec-ca ec-s ec-s" + (i + 1)}>{planche(i)}<div className="ec-tx">{titre(i)}{texte(i)}{i === 3 && domaines}{i === 4 && refs}{i === 4 && fin}</div>{i === 2 && etapes}</section>)}
+      <div className="ec-ca ec-cf">{pied}</div>
+    </div></div>;
+  /* 2 : chaque partie devant son groupe, en plein écran ; l'image reste immobile, le nom puis la feuille de verre passent devant elle */
+  if (a === 2) return <div className="ec ec2" ref={page}>
+    <div className="ec-fond">{[0, ...C.map(i => i + 1)].map(i => <div key={i} className="ec-ly" style={i ? { opacity: 0 } : null}>{i ? i <= vu && <EcPhilo n={i} ton={ton} grand alt={E.ph[i - 1]} /> : sol}</div>)}</div>
+    <section className="ec-e ec-e0"><header className="ec-h ec-ha">{titres}{plan}</header><div className="ec-nu"><div className="ec-w ec-co"><div className="ec-ca ec-int">{intro}{notice}{voici}</div></div></div></section>
+    {C.map(i => <section key={i} id={"sv-" + (i + 1)} className={"ec-e ec-e" + (i + 1)}><div className="ec-ti"><div className="ec-w">{titre(i)}{legende(i)}</div></div>
+      <div className="ec-nu"><div className="ec-w ec-co"><div className="ec-ca">{texte2(i)}{i === 2 && etapes}{i === 3 && domaines}{i === 4 && pied}</div></div></div></section>)}
+  </div>;
+  /* 3 : le diptyque, l'image à gauche, immobile, le texte à droite */
+  return <div className="ec ec3">
+    <section className="ec-d ec-d0"><div className="ec-fond"><picture><img src={"/ec-" + ton + "-salle-t.webp"} alt="" /></picture></div><div className="ec-tx">{titres}{intro}{notice}{voici}</div></section>
+    {C.map(i => <section key={i} id={"sv-" + (i + 1)} className={"ec-d ec-d" + (i + 1)}><div className="ec-fond"><EcPhilo n={i + 1} ton={ton} alt={E.ph[i]} />{legende(i)}</div>
+      <div className="ec-tx">{titre(i)}{texte(i)}{i === 2 && etapes}{i === 3 && domaines}{i === 4 && refs}{i === 4 && fin}{i === 4 && pied}</div></section>)}
+  </div>;
+}
+/* la page Stratégie : celle qui est en ligne ; à l'adresse privée, ses versions reprises et leur sélecteur */
+function PageStrategie({ onNav }) {
+  const [a, setA] = useState(EC.on ? EC.a : 0), [choix, setChoix] = useState(EC.on), n = EC_NOMS.length, va = i => { EC.a = i; setA(i); window.scrollTo(0, 0); };
+  useEffect(() => { if (EC.on && /^\/strategy\/?$/.test(location.pathname)) history.replaceState(history.state, "", "/strategy?strategie=" + a); }, [a]);
+  useEffect(() => { const H = document.documentElement; H.classList.toggle("ec-ch", choix); return () => H.classList.remove("ec-ch"); }, [choix]);
+  return <>{a ? <Ecole key={a} a={a} onNav={onNav} /> : <Strategie onNav={onNav} />}
+    {choix && <div className="ag-ch sv-ch" role="group" aria-label="Propositions de page Stratégie"><b className="ag-chh">Stratégie</b>
+      <div className="ag-chn">{EC_NOMS.map((x, i) => <button key={i} className={i === a ? "ici" : ""} onClick={() => va(i)} aria-pressed={i === a}><i>{i}</i><span>{x}</span></button>)}</div>
+      <div className="ag-chb"><button className="ag-chf" onClick={() => va((a + n - 1) % n)} aria-label="Proposition précédente">‹</button><b>{a}</b><span>{EC_NOMS[a]}</span><button className="ag-chf" onClick={() => va((a + 1) % n)} aria-label="Proposition suivante">›</button></div>
+      <button className="ag-chx" onClick={() => setChoix(false)} aria-label="Masquer le sélecteur">×</button></div>}</>;
+}
 /* à propos : qui elle est, avec la feuille d'origine */
 function About() {
   const { t } = useRG(); const [anim, setAnim] = useState(null);
@@ -4777,7 +4895,7 @@ function App() {
         {page === "Profile" && <Profile onNav={setPage} />}
         {page === "About" && <About />}
         {page === "Direction" && <CreativeDirection onPdf={(url, label) => { setPdfUrl(url); setPdfLabel(label); }} onGalerie={c => { setPage("cat:" + c); window.scrollTo({ top: 0, behavior: "smooth" }); }} />}
-        {page === "Strategy" && <Strategie onNav={setPage} />}
+        {page === "Strategy" && <PageStrategie onNav={setPage} />}
         {page === "Studies" && <Studies onPdf={(url, label) => { setPdfUrl(url); setPdfLabel(label); }} />}
         {page === "Conferences" && <Conferences onPdf={(url, label) => { setPdfUrl(url); setPdfLabel(label); }} />}
         {page === "Research" && <ResearchLibrary />}
