@@ -17,7 +17,7 @@
     var y0 = h._ampy || W * .21;
     [].forEach.call(h.querySelectorAll('.hr-tb'), function (d) {
       var im = d.querySelector('img'), i = +im.dataset.i, mo = d.querySelector('.amp-mot'), dv = d.querySelector('.amp-dv'), a = nav.querySelector('.hd-2 a[data-sec="' + S[i] + '"]'), t = a ? a.textContent.toUpperCase() : ''; if (!t) return;
-      if (!mo) { mo = d.appendChild(el('span', 'amp-mot')); mo.setAttribute('aria-hidden', 'true'); dv = d.appendChild(el('i', 'amp-dv')); dv.appendChild(el('i', '')); }
+      if (!mo) { mo = d.appendChild(el('span', 'amp-mot')); mo.setAttribute('aria-hidden', 'true'); dv = d.appendChild(el('i', 'amp-dv')); dv.appendChild(document.createElement('canvas')); mo.style.opacity = 0; }
       /* le mot a la largeur d'ADORNMENT : ses lettres s'espacent pour aller d'un bord à l'autre du journal. Devant la grande tête de Piero di Cosimo, il se pose sur deux lignes. */
       var deux = K[i] === 'cosimo' && /\s/.test(t), L = deux ? t.split(/\s+/) : [t], f = hw * (deux ? .102 : .165); toile.font = '400 100px "Libre Caslon Display","Noto Serif SC",serif';
       /* écran bas : le mot rapetisse pour ne jamais toucher le titre de l'essai (mesuré à l'arrivée du tableau) ; trop petit, il s'efface */
@@ -26,14 +26,24 @@
       function large(x) { return toile.measureText(x).width / 100; }
       var lm = Math.max.apply(null, L.map(large)), n = L[L.length - 1].length; if (f * lm > hw) f = hw / lm; var e = Math.min((hw - f * lm) / Math.max(1, n - 1), f * .6);
       if (mo.textContent !== L.join('')) { mo.textContent = ''; L.forEach(function (x) { var b = mo.appendChild(el('b', '')); b.textContent = x; }); }
-      mo.style.cssText = 'font-size:' + f / z + 'px;letter-spacing:' + e / z + 'px;left:' + (W - hw) / 2 / z + 'px;top:' + (y0 + hw * (deux ? .034 : .048) * jeu - f * .14) / z + 'px' + (cache ? ';display:none' : '');
+      mo.style.cssText = (d._pret ? '' : 'opacity:0;') + 'font-size:' + f / z + 'px;letter-spacing:' + e / z + 'px;left:' + (W - hw) / 2 / z + 'px;top:' + (y0 + hw * (deux ? .034 : .048) * jeu - f * .14) / z + 'px' + (cache ? ';display:none' : '');
       if (deux) mo.firstChild.style.letterSpacing = 0;
-      var m = 'url(une-' + K[i] + '-devant.webp?v=1) 0 0/100% 100% no-repeat'; dv.firstChild.style.cssText = im.style.cssText + ';position:absolute;background:url(' + im.src + ') 0 0/100% 100% no-repeat;-webkit-mask:' + m + ';mask:' + m;
+      peindre(d, mo, dv, im, K[i], z);
     });
+  }
+  /* la figure est peinte une fois dans une toile, détourée, et le mot ne paraît qu'avec elle : un masque CSS arrive en retard, et le mot passait un instant devant les visages */
+  var M = {};
+  function masque(k) { return M[k] = M[k] || new Promise(function (ok, non) { var i = new Image(); i.onload = function () { (i.decode ? i.decode().catch(function () {}) : Promise.resolve()).then(function () { ok(i); }); }; i.onerror = function () { delete M[k]; non(); }; i.src = 'une-' + k + '-devant.webp?v=1'; }); }
+  function peindre(d, mo, dv, im, k, z) {
+    var c = dv.firstChild, w = Math.round(Math.min(2800, parseFloat(im.style.width) * z * Math.min(2, devicePixelRatio || 1))), hh = Math.round(w * parseFloat(im.style.height) / parseFloat(im.style.width)); c.style.cssText = im.style.cssText + ';position:absolute;display:block'; if (!w || c._w === w) return; c._w = w;
+    masque(k).then(function (m) { if (!im.complete || !im.naturalWidth) return new Promise(function (ok) { im.addEventListener('load', function () { ok(m); }); }); return m; }).then(function (m) {
+      if (c._w !== w) return; c.width = w; c.height = hh; var x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(m, 0, 0, w, hh); x.globalCompositeOperation = 'source-in'; x.drawImage(im, 0, 0, w, hh);
+      if (!d._pret) { d._pret = 1; requestAnimationFrame(function () { mo.style.opacity = ''; }); }
+    }).catch(function () {});
   }
   function bientot() { if (!cadre) cadre = requestAnimationFrame(function () { cadre = requestAnimationFrame(poser); }); }
   new MutationObserver(bientot).observe(host, { childList: true, subtree: true }); new MutationObserver(bientot).observe(nav, { attributes: true, attributeFilter: ['class', 'style'] });
   addEventListener('resize', bientot); addEventListener('une-tableau', bientot); if (document.fonts) { document.fonts.load('400 40px "Libre Caslon Display"').then(bientot, bientot); document.fonts.ready.then(bientot); }
-  K.forEach(function (k, i) { if (v === '1' && grand.matches) setTimeout(function () { new Image().src = 'une-' + k + '-devant.webp?v=1'; }, 1500 + i * 300); });
+  K.forEach(function (k, i) { if (v === '1' && grand.matches) setTimeout(function () { masque(k).catch(function () {}); }, 1500 + i * 300); });
   bientot(); setTimeout(bientot, 500); setTimeout(bientot, 1600);
 })();
