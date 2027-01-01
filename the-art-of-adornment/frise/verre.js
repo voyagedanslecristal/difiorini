@@ -1,7 +1,7 @@
 /* The Art of Adornment · Le Fil des âges : LE VERRE.
    28 décembre 2026, 10 h 27, Laura-Rachel : « le deuxième est le mieux, mais propose encore plus beau. Pour la partie en haut à droite, les deux boutons, propose une amélioration
    de la V1. Il faut l'aspect vitré. » Deux dessins, chacun sur sa petite toile WebGL, partagés avec vitre.js :
-   ZVERRE.capsule : la lame de verre clair des deux actions, et la lentille de cristal posée sous celle qu'on désigne. Le paysage passe vraiment au travers : il est recopié là où se tient
+   ZVERRE.capsule : les deux plaques de verre clair des actions, égales, aux angles droits. Le paysage passe vraiment au travers : il est recopié là où se tient
    le verre (la toile peinte de decors.js, les pièces plantées, les œuvres qui passent), puis courbé au bord, comme dans une lame aux arêtes polies.
    ZVERRE.lettres : le titre et le nom de l'époque vus à travers la vitre du bas : brisés à son arête, un peu agrandis, de plus en plus doux en descendant.
    Sans WebGL, vitre.js garde le verre des feuilles de style. */
@@ -30,46 +30,40 @@
   }
 
   /* ───────── les deux actions ───────── */
-  /* C : la capsule (centre, demi-taille) ; P : la lentille ; D : pixels par point ; N : la nuit ; L : d'où vient la lumière ;
+  /* 1er janvier 2027, Laura-Rachel : « tous les onglets en verre doivent être identiques, et plus élégants », carrés, sans bords arrondis. Plus de lentille dans la lame : deux plaques égales,
+     aux angles droits. A, B : les plaques (centre, demi-taille ; B.z nul : une seule) ; J : 1 quand la lame est d'un seul tenant, partagée en deux par un trait ; X : où passe le partage ;
+     G : la main posée sur l'une, sur l'autre ; D : pixels par point ; N : la nuit ;
      V : la brume qui couvre le paysage quand on regarde une œuvre de près (sa couleur, sa force) */
-  var CAP = 'uniform sampler2D S;uniform vec2 R,L;uniform vec4 C,P,V;uniform float D,N;' + CADRE +
+  var CAP = 'uniform sampler2D S;uniform vec2 R,G;uniform vec4 A,B,V;uniform float D,N,X,J;' + CADRE +
     'vec3 tx(vec2 p){return texture2D(S,clamp(p/R,.001,.999)).rgb;}' +
     /* le paysage au travers : à peine adouci, et ses trois couleurs un rien séparées là où le verre le courbe */
     'vec3 vu(vec2 p,vec2 o,float b,float k){vec3 c=vec3(0.);float w=0.;for(int i=0;i<13;i++){float f=float(i),a=f*2.39996,r=sqrt(f/12.)*b,g=1.-.04*f;vec2 q=p+vec2(cos(a),sin(a))*r;' +
     'c+=g*vec3(tx(q+o*(1.-k)).r,tx(q+o).g,tx(q+o*(1.+k)).b);w+=g;}return mix(c/w,V.rgb,V.a);}' +
-    'void main(){vec2 p=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y);vec3 g=cad(p-C.xy,C.zw,C.w);float d=g.x;vec2 n=g.yz;' +
-    ' float t=clamp(-d/(13.*D),0.,1.),m=1.-t,haut=max(dot(n,L),0.),bas=max(dot(n,-L),0.);' +
-    /* son ombre, claire en son milieu, plus dense sous son bord : celle d'un verre, pas d'un carton */
-    ' vec3 gs=cad(p-C.xy-vec2(0.,7.*D),C.zw-vec2(4.*D,2.*D),C.w-2.*D);float om=(.17*exp(-max(gs.x,0.)/(10.*D))+.15*exp(-pow(max(d,0.)/(1.3*D),1.2)))*smoothstep(-1.,1.,d);' +
-    ' vec4 ex=vec4(mix(vec3(.20,.15,.10),vec3(.01,.02,.06),N)*om*mix(1.,1.8,N),om*mix(1.,1.8,N));' +
-    ' if(d>1.){gl_FragColor=ex;return;}' +
-    /* la lame : plate et claire, elle ne courbe le paysage qu'à son bord */
-    ' vec3 c=vu(C.xy+(p-C.xy)/1.015,n*m*m*30.*D,mix(1.6,.5,m)*D,.16);c=mix(c,mix(vec3(1.,.996,.988),vec3(.70,.78,.97),N),mix(.20,.06,m)*mix(1.,.55,N));' +
-    /* la nuit, les étoiles pâlissent derrière les mots : elles ne gardent leur éclat qu'au bord du verre */
-    ' c=mix(c,c*vec3(.46,.52,.64)+vec3(.03,.045,.09),N*smoothstep(.1,.95,t));' +
-    ' c*=1.-mix(vec3(.20,.16,.17),vec3(.13),N)*exp(min(d,0.)/(3.4*D))*(.42+.58*bas);' +
-    /* la tranche du verre, au bas : elle verdit un peu, comme celle de la vitre de la frise */
-    ' c=mix(c,mix(vec3(.80,.88,.83),vec3(.55,.66,.86),N),.42*smoothstep(-4.4*D,-2.4*D,d)*smoothstep(.35,.95,n.y));' +
-    ' float fil=exp(-pow((d+.85*D)/(.55*D),2.));c+=fil*(1.*pow(haut,1.4)+.62*pow(bas,2.2)+.12)*mix(1.,.62,N);' +
-    /* 28 décembre, 13 h 52, Laura-Rachel : « je ne veux pas le pseudo rayon de lumière » : pas de reflet en biais ; la lumière vient d'en haut, égale d'un bout à l'autre */
-    ' float v1=(p.y-C.y)/C.w,v2=(p.y-P.y)/P.w;c+=mix(.045,.02,N)*(1.-smoothstep(-1.,.35,v1));' +
-    /* la lentille : une seconde lame, plus claire, posée sur la première. Elle grossit un peu ce qu'elle couvre ; la nuit, elle blanchit */
-    ' vec3 h=cad(p-P.xy,P.zw,P.w);float d2=h.x,i2=min(d2,0.),t2=clamp(-d2/(11.*D),0.,1.),m2=1.-t2;vec2 n2=h.yz;float ha=max(dot(n2,L),0.),ba=max(dot(n2,-L),0.);' +
-    ' c*=1.-.15*exp(-max(d2,0.)/(2.6*D))*smoothstep(-1.,1.,d2);' +
-    ' if(d2<1.){vec3 q=vu(P.xy+(p-P.xy)/1.05,n2*m2*m2*26.*D,mix(mix(1.,3.2,N),.4,m2)*D,.16);' +
-    /* le jour, elle reste claire sur un ciel clair, et ne blanchit que ce qui est sombre derrière le mot */
-    ' float li=smoothstep(.84,.44,dot(q,vec3(.3,.59,.11))),wl=mix(mix(.30,.60,li),.84,N);q=mix(q,mix(vec3(1.,.998,.99),vec3(.97,.965,.955),N),wl*mix(1.,.6,m2));q+=.05*(1.-smoothstep(-1.,.4,v2));' +
-    ' q*=1.-mix(vec3(.19,.15,.16),vec3(.12),N)*exp(i2/(2.6*D))*(.42+.58*ba);' +
-    ' float f2=exp(-pow((d2+.8*D)/(.52*D),2.));q+=f2*(pow(ha,1.5)+.6*pow(ba,2.2)+.06);' +
-    ' c=mix(c,q,clamp(.5-d2,0.,1.));}float a=clamp(.5-d,0.,1.);gl_FragColor=vec4(clamp(c,0.,1.)*a,a)+ex*(1.-a);}';
+    /* son ombre : courte et douce, un filet de contact sous l'arête */
+    'float omb(vec2 p,vec4 q){vec3 a=cad(p-q.xy-vec2(0.,8.*D),q.zw-vec2(7.*D,3.*D),0.),b=cad(p-q.xy-vec2(0.,1.*D),q.zw,0.);return .2*exp(-max(a.x,0.)/(8.*D))+.16*exp(-max(b.x,0.)/(.9*D));}' +
+    'void main(){vec2 p=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y);bool dr=p.x>X&&B.z>0.;vec4 C=dr&&J<.5?B:A;float M=dr?G.y:G.x;' +
+    ' vec3 g=cad(p-C.xy,C.zw,0.);float d=g.x;vec2 n=g.yz,e=(p-C.xy)/C.zw;float om=omb(p,A);if(B.z>0.&&J<.5)om=max(om,omb(p,B));om*=smoothstep(-.5,.5,d)*mix(1.,1.8,N);' +
+    ' vec4 ex=vec4(mix(vec3(.20,.15,.10),vec3(.01,.02,.06),N)*om,om);if(d>1.){gl_FragColor=ex;return;}' +
+    /* la plaque : plate, elle ne courbe le paysage que dans son biseau, étroit */
+    ' float t=clamp(-d/(7.*D),0.,1.),m=1.-t;vec3 c=vu(C.xy+(p-C.xy)/1.02,n*m*m*15.*D,mix(mix(2.2,3.,N),.5,m)*D,.16);' +
+    /* le jour, elle reste claire sur un ciel clair, et ne blanchit que ce qui est sombre derrière le mot ; la nuit, les étoiles y pâlissent */
+    ' float li=smoothstep(.84,.44,dot(c,vec3(.3,.59,.11)));c=mix(c,vec3(1.,.996,.985),(mix(.16,.50,li)+.14*M)*mix(1.,.72,m)*(1.-N));' +
+    ' c=mix(c,c*vec3(.46,.52,.64)+vec3(.03,.045,.09)+.07*M,N*smoothstep(.1,.95,t));' +
+    /* l'épaisseur : une ombre fine au pied, qui verdit à peine, comme la tranche d'une vitre */
+    ' c*=1.-.13*exp(min(d,0.)/(2.2*D))*(.35+.65*max(n.y,0.));c=mix(c,mix(vec3(.80,.88,.83),vec3(.55,.66,.86),N),.38*smoothstep(-3.*D,-1.6*D,d)*smoothstep(.35,.95,n.y));' +
+    /* l'arête : un seul trait de lumière, très fin, vif à deux angles opposés, presque éteint entre les deux ; il s'allume tout entier sous la main */
+    ' float u=abs(e.x+e.y)*.5,fi=exp(-pow((d+.6*D)/(.46*D),2.));c+=fi*mix(.14+.86*u*u*u*u,1.,.75*M)*mix(1.,.62,N);' +
+    /* d'un seul tenant : le trait de partage, gravé */
+    ' if(J>.5&&B.z>0.){float h=smoothstep(.94,.5,abs(e.y));c*=1.-.5*h*smoothstep(.8*D,.3*D,abs(p.x-X));c+=.34*h*smoothstep(.8*D,.3*D,abs(p.x-X-D));}' +
+    ' float a=clamp(.5-d,0.,1.);gl_FragColor=vec4(clamp(c,0.,1.)*a,a)+ex*(1.-a);}';
 
   function capsule(cv) {
-    var T = toile(cv, CAP, ['S', 'R', 'L', 'C', 'P', 'V', 'D', 'N']); if (!T) return null;
+    var T = toile(cv, CAP, ['S', 'R', 'G', 'A', 'B', 'V', 'D', 'N', 'X', 'J']); if (!T) return null;
     var F = document.createElement('canvas'), f = F.getContext('2d'), A = document.createElement('canvas'), a = A.getContext('2d'), Z = document.createElement('canvas'), z = Z.getContext('2d'), der = '', etat = '', pret = false, fait = false, prix = 0, pas = 1, att = 0, vieux = false, dem = false;
     /* le verre, sur l'image qu'il a déjà reçue */
     function peint(e, D, w, h) {
-      var gl = T.gl, U = T.U, l = Math.sqrt(e.L[0] * e.L[0] + e.L[1] * e.L[1]); etat = e.k; gl.uniform1i(U.S, 0); gl.uniform2f(U.R, w, h); gl.uniform2f(U.L, e.L[0] / l, e.L[1] / l);
-      gl.uniform4f(U.C, e.C[0] * D, e.C[1] * D, e.C[2] * D, e.C[3] * D); gl.uniform4f(U.P, e.P[0] * D, e.P[1] * D, e.P[2] * D, e.P[3] * D); gl.uniform1f(U.D, D); gl.uniform1f(U.N, e.N); gl.uniform4fv(U.V, e.V || [0, 0, 0, 0]); T.tire(); fait = true;
+      var gl = T.gl, U = T.U, q = function (v) { return v ? [v[0] * D, v[1] * D, v[2] * D, v[3] * D] : [0, 0, 0, 0]; }; etat = e.k; gl.uniform1i(U.S, 0); gl.uniform2f(U.R, w, h); gl.uniform2fv(U.G, e.G);
+      gl.uniform4fv(U.A, q(e.A)); gl.uniform4fv(U.B, q(e.B)); gl.uniform1f(U.X, e.X * D); gl.uniform1f(U.J, e.J); gl.uniform1f(U.D, D); gl.uniform1f(U.N, e.N); gl.uniform4fv(U.V, e.V || [0, 0, 0, 0]); T.tire(); fait = true;
     }
     return {
       mort: function () { return T.mort; }, la: function () { return fait; },

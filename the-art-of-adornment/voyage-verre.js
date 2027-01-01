@@ -1,6 +1,6 @@
 /* The Art of Adornment · « Voyage dans un tableau » : LE VERRE DU BOUTON « Entrer dans le tableau ».
    1er janvier 2027, 11 h 33, Laura-Rachel : « rends encore plus beau effet vitré comme pour frise et globe ». Le même verre que les boutons du Fil des âges (frise/verre.js, ZVERRE.capsule) :
-   le tableau est recopié là où se tient le bouton, puis agrandi un peu et courbé au bord, comme dans une lame de cristal aux arêtes polies. Le tableau respire et suit la souris : le verre vit avec lui.
+   le tableau est recopié là où se tient le bouton, à peine adouci et courbé dans un biseau étroit, comme derrière une plaque de verre aux angles droits. Le tableau respire et suit la souris : le verre vit avec lui.
    TB_VERRE(bouton, toile du tableau) rend { tire, meurt } ; tableau.js appelle tire() juste après avoir peint. Sans WebGL, le verre de encart-verre.css reste. */
 (function () {
   'use strict';
@@ -11,22 +11,15 @@
       'vec3 tx(vec2 p){return texture2D(S,clamp(p/R,.002,.998)).rgb;}' +
       /* la peinture au travers : à peine adoucie, ses trois couleurs un rien séparées là où le verre la courbe */
       'vec3 vu(vec2 p,vec2 o,float b){vec3 c=vec3(0.);float w=0.;for(int i=0;i<13;i++){float f=float(i),a=f*2.39996,r=sqrt(f/12.)*b,g=1.-.04*f;vec2 q=p+vec2(cos(a),sin(a))*r;c+=g*vec3(tx(q+o*.84).r,tx(q+o).g,tx(q+o*1.16).b);w+=g;}return c/w;}' +
-      'void main(){vec2 p=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y),L=normalize(vec2(-.45,-.9));vec3 g=cad(p-C.xy,C.zw,C.w);float d=g.x;vec2 n=g.yz;' +
-      ' float t=clamp(-d/(13.*D),0.,1.),m=1.-t,ha=max(dot(n,L),0.),ba=max(dot(n,-L),0.);' +
-      /* son ombre : claire au milieu, plus dense sous son bord */
-      ' vec3 s=cad(p-C.xy-vec2(0.,6.*D),C.zw-vec2(4.*D,2.*D),C.w-2.*D);float om=(.34*exp(-max(s.x,0.)/(7.*D))+.3*exp(-pow(max(d,0.)/(1.5*D),1.2)))*smoothstep(-1.,1.,d)*(1.-smoothstep(9.*D,18.*D,d));vec4 ex=vec4(vec3(.05,.03,.02)*om,om);' +
-      ' if(d>1.){gl_FragColor=ex;return;}' +
-      ' vec3 c=vu(C.xy+(p-C.xy)/1.08,n*m*m*30.*D*min(1.,pow(C.w/(28.*D),3.)),mix(2.6,.5,m)*D);' +
-      /* derrière les mots, la peinture baisse un peu la voix : l'ivoire s'y lit toujours ; au bord, elle garde tout son éclat */
-      ' float lu=dot(c,vec3(.3,.59,.11)),z=smoothstep(.15,.95,t);c*=1.-z*(.24+.36*smoothstep(.22,.75,lu))*(1.-.22*H);c=mix(c,vec3(1.,.985,.95),.05+.05*H);' +
-      ' c*=1.-vec3(.30,.27,.27)*exp(min(d,0.)/(3.6*D))*(.35+.65*ba);' +
-      /* la tranche du verre, au bas : elle verdit un peu */
-      ' c=mix(c,vec3(.78,.88,.82),.4*smoothstep(-4.6*D,-2.4*D,d)*smoothstep(.35,.95,n.y));' +
-      /* l'arête polie : vive en haut à gauche, plus douce en bas à droite, presque éteinte entre les deux */
-      ' float f=exp(-pow((d+.9*D)/(.58*D),2.));c+=f*(1.05*pow(ha,1.3)+.72*pow(ba,2.)+.2+.2*H);' +
-      ' c+=(.10+.05*H)*pow(m,2.5)*(.3+.7*ha);' +
-      /* la lumière vient d'en haut, égale d'un bout à l'autre */
-      ' c+=(.085+.05*H)*(1.-smoothstep(-1.,.25,(p.y-C.y)/C.w))*vec3(1.,.97,.9);' +
+      /* 1er janvier 2027, Laura-Rachel : « tous les onglets en verre doivent être identiques, et plus élégants », carrés, sans bords arrondis : la plaque du Fil des âges (frise/verre.js, CAP), trait pour trait */
+      'float omb(vec2 p,vec4 q){vec3 a=cad(p-q.xy-vec2(0.,8.*D),q.zw-vec2(7.*D,3.*D),0.),b=cad(p-q.xy-vec2(0.,1.*D),q.zw,0.);return .2*exp(-max(a.x,0.)/(8.*D))+.16*exp(-max(b.x,0.)/(.9*D));}' +
+      'void main(){vec2 p=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y);vec3 g=cad(p-C.xy,C.zw,0.);float d=g.x;vec2 n=g.yz,e=(p-C.xy)/C.zw;' +
+      ' float om=omb(p,C)*smoothstep(-.5,.5,d)*(1.-smoothstep(12.*D,19.*D,d));vec4 ex=vec4(vec3(.20,.15,.10)*om,om);if(d>1.){gl_FragColor=ex;return;}' +
+      ' float t=clamp(-d/(7.*D),0.,1.),m=1.-t;vec3 c=vu(C.xy+(p-C.xy)/1.02,n*m*m*15.*D,mix(2.2,.5,m)*D);' +
+      /* la plaque ne blanchit que ce qui est sombre derrière le mot */
+      ' float li=smoothstep(.84,.44,dot(c,vec3(.3,.59,.11)));c=mix(c,vec3(1.,.996,.985),(mix(.16,.50,li)+.14*H)*mix(1.,.72,m));' +
+      ' c*=1.-.13*exp(min(d,0.)/(2.2*D))*(.35+.65*max(n.y,0.));c=mix(c,vec3(.80,.88,.83),.38*smoothstep(-3.*D,-1.6*D,d)*smoothstep(.35,.95,n.y));' +
+      ' float u=abs(e.x+e.y)*.5,f=exp(-pow((d+.6*D)/(.46*D),2.));c+=f*mix(.14+.86*u*u*u*u,1.,.75*H);' +
       ' float a=clamp(.5-d,0.,1.);gl_FragColor=vec4(clamp(c,0.,1.)*a,a)+ex*(1.-a);}';
 
   window.TB_VERRE = function (bt, src) {
