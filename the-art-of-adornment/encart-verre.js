@@ -15,7 +15,7 @@
   H.classList.add('ev'); H.classList.toggle('ev-v', verre); H.classList.toggle('ev-b', bleu); if (bleu) window.TAOA_ENCRE = '35,56,92';
   /* 31 décembre : « la partie en verre est étrangement centrée » ; la lame est allée un jour d'un bord à l'autre. 1er janvier 2027, Laura-Rachel : « c'était mieux avant, quand la vitre était séparée, mais améliore la. Peut-être sans coins arrondis ».
      La vitre est de nouveau détachée, à angles droits, avec le même écart des deux côtés de ce qu'on voit : à gauche depuis la bande des rubriques, à droite depuis le bord de la fenêtre. */
-  H.classList.add('ve' + ((location.search.match(/[?&]ve=(\d)/) || [])[1] || 1));
+  H.classList.add('ve' + ((location.search.match(/[?&]ve=(\d)/) || [])[1] || 3));
   if (!verre) return;   /* à l'encre bleue seule, tout est dans la feuille de style */
   /* b : le bloc ; t : le mot dont le pied passe derrière le verre ; m : ce qui monte avec le verre ; f : la force du flou, au téléphone et à l'ordinateur ;
      k : de combien la lame dépasse le bas du bloc, au téléphone et à l'ordinateur (14 et 20 px sinon). Le Fil des âges et le Voyage ont leur lame au pied de l'image (frise/vitre.js, .ev-t) */
