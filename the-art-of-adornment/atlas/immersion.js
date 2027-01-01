@@ -6,6 +6,7 @@
 (function () {
   'use strict';
   var d = document, de = d.documentElement, P = window.parent; if (P === window || !/[?&]une=1/.test(location.search)) return;
+  var W = P.TAOA_VERRE, n; if (!W) return; n = W.n;   /* le verre des boutons, le même partout (atlas-une.js) */
   var doigt = matchMedia('(hover:none)').matches, on = false, tv = 0;
   var T = { fr: ['Voir en immersion', 'Immersion', 'Sortir', 'Échap'], en: ['Immersive view', 'Immersion', 'Exit', 'Esc'], it: ['Vista immersiva', 'Immersione', 'Esci', 'Esc'], zh: ['沉浸观看', '沉浸', '退出', 'Esc'] };
   function el(t, c) { var e = d.createElement(t); if (c) e.className = c; return e; }
@@ -14,8 +15,8 @@
     '#host .tg>button.aim{appearance:none;display:inline-flex;align-items:center;border:0;margin:0;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent;font:500 9.5px/1 Outfit,"Noto Serif SC",sans-serif;letter-spacing:.17em;text-transform:uppercase;color:#F6F0E4;background:#1F2B4D;border-radius:20px;padding:9px 16px 8px;transition:background .3s;position:absolute;z-index:9;left:var(--aim-x,0);top:var(--aim-y,0)}' +
     '#host .tg>button.aim:hover{background:#7C5E2C}#host .tg>button.aim::after{content:"";position:absolute;inset:-9px}#host .tg>button.aim:focus-visible{outline:1px solid #7C5E2C;outline-offset:4px}' +
     '#host .tg:has(>.mp-ix.open)>button.aim,html.imm #host .tg>button.aim{display:none}' +
-    '.aso{position:fixed;z-index:1200;right:22px;top:20px;display:none;align-items:center;gap:10px;border:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent;font:500 10.5px/1 Outfit,"Noto Serif SC",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#26221E;padding:13px 17px 12px;border-radius:24px;background:rgba(250,247,240,.6);-webkit-backdrop-filter:blur(9px) saturate(1.15);backdrop-filter:blur(9px) saturate(1.15);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 8px 18px -12px rgba(60,44,22,.6);transition:background .3s}' +
-    'html.imm .aso{display:inline-flex}html.imm:has(.mp-ix.open) .aso{display:none}.aso:hover{background:rgba(253,251,246,.92)}.aso::after{content:"";position:absolute;inset:-8px}.aso:focus-visible{outline:1px solid #7C5E2C;outline-offset:3px}.aso kbd{font:500 8.5px/1 Outfit,sans-serif;letter-spacing:.14em;opacity:.62}' +
+    '.aso{position:fixed!important;z-index:1200;right:'+n(28)+';top:'+n(26)+';height:'+n(56)+';padding:0 '+n(32)+';box-sizing:border-box;display:none;align-items:center;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}'+W('.aso',28)+W.mots('.aso',14.5)+W.font('../frise/f/') +
+    'html.imm .aso{display:inline-flex}html.imm:has(.mp-ix.open) .aso{display:none}.aso::after{content:"";position:absolute;inset:-8px}.aso:focus-visible{outline:1px solid #7C5E2C;outline-offset:3px}.aso kbd{font:italic 400 '+n(16)+'/1 "EB Garamond","Noto Serif SC",serif;letter-spacing:0;margin:-2px 0 0 .8em;opacity:.72}' +
     '.avo{position:fixed;inset:0;z-index:1190;pointer-events:none;opacity:0;background:#EFE8DA;transition:opacity .7s ease}.avo.on{opacity:1;transition:opacity .2s ease}@media (prefers-reduced-motion:reduce){.avo,.avo.on{transition:none!important}}' +
     'html::backdrop{background:#EFE8DA}html.imm[data-une],html.imm[data-une] body{background:#F1EBDE!important}' +
     /* ordinateur : tout tient dans l'écran, rien ne défile */
@@ -29,9 +30,9 @@
     G + '>.mp-ix{inset:0;padding:84px 48px 48px}' + G + '>.mp-ix .mp-ixc{top:34px;right:48px}}' +
     /* téléphone : la terre d'abord, la frise dessous, puis le lieu ; la vue défile en elle-même */
     '@media (max-width:759px){html.imm body{overflow:hidden!important}html.imm #host{position:fixed;inset:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0 0 40px;box-sizing:border-box}' +
-    G + '{margin:0 20px!important}' + G + '>.mp-ix{position:fixed;inset:0}' + '.aso{right:14px;top:14px}}';
+    G + '{margin:0 20px!important}' + G + '>.mp-ix{position:fixed;inset:0}' + '.aso{right:12px;top:12px;height:44px;padding:0 24px;font-size:12px;letter-spacing:.08em}}';
   /* 1er janvier 2027 : hors de la vue, les deux liens sont sur la pastille de verre de la revue, à la hauteur du titre (atlas-une.js) ; la place de l'ancienne ligne reste mesurée */
-  css.textContent += 'html:not(.imm) #host .tg>.mp-rule.v19 .mp-voy{visibility:hidden}#host .tg>button.aim{display:none!important}@font-face{font-family:Cinzel;font-weight:500;font-display:swap;src:url(../frise/f/cinzel-latin-500-normal.woff2) format("woff2")}';
+  css.textContent += 'html:not(.imm) #host .tg>.mp-rule.v19 .mp-voy{visibility:hidden}#host .tg>button.aim{display:none!important}';
   d.head.appendChild(css);
   /* le globe et la fiche vivent dans leur propre racine */
   var DED = ':host(.imm) .z,:host(.imm) #atlas{height:100%!important}' +
@@ -53,15 +54,20 @@
     '@media (max-width:759px){:host(.imm) .z,:host(.imm) #atlas{height:auto!important}:host(.imm) #atlas #stage#stage{height:540px!important}}';
   /* « il faut qu'on comprenne que c'est un bouton pour cliquer » (Voir Paris de près) : la pastille de verre posée sur le bas de la carte gravée, choisie par Laura-Rachel le 1er janvier 2027
      devant la même sous la carte et les lettres cerclées d'un trait. Sans la gravure (petits écrans, vue en grand), elle suit le texte */
-  DED += '#atlas #nc#nc .v21v{position:relative;z-index:2;cursor:pointer;border-radius:26px;padding:16px 28px 15px!important;margin-top:-62px!important;margin-bottom:22px!important;transition:translate .35s;background:linear-gradient(180deg,rgba(252,248,240,.9),rgba(250,245,235,.74) 46%,rgba(252,248,240,.86))!important;-webkit-backdrop-filter:blur(3px) saturate(1.4);backdrop-filter:blur(3px) saturate(1.4);box-shadow:inset 0 0 0 1px rgba(255,255,255,.95),inset 0 -2px 3px -1px rgba(150,120,70,.22),0 0 0 .6px rgba(96,72,38,.26),0 16px 24px -16px rgba(70,50,24,.55),0 6px 12px -8px rgba(70,50,24,.3)}' +
-    '#atlas #nc#nc .v21v .t0,#atlas #nc#nc .v21v .t0 *{font:500 14px/1 Cinzel,"Noto Serif SC",Georgia,serif!important;letter-spacing:.08em!important;color:#1E1711!important;margin:0!important}' +
-    '#atlas #nc#nc .v21v:focus-visible{outline:1px solid #8A6224;outline-offset:3px}@media (hover:hover){#atlas #nc#nc .v21v:hover{translate:0 -1px}}' +
+  var VP = '#atlas #nc#nc .v21v', CB = '#atlas #mp-czb#mp-czb#mp-czb';
+  DED += W(VP, 28) + W.mots(VP + ' .t0,' + VP + ' .t0 *', 14.5).replace(/;/g, '!important;').replace('}', '!important}') + VP + ' .t0 *{margin:0!important}' +
+    VP + '{position:relative;z-index:2;cursor:pointer;display:flex!important;align-items:center;justify-content:center;box-sizing:border-box;height:' + n(56) + ';padding:0 ' + n(32) + '!important;margin-top:calc(-17px - 56px/var(--vz,1))!important;margin-bottom:22px!important}' + VP + '[hidden]{display:none!important}' +
+    /* sans cela, Chromium repeint la carte masquée, nette, par-dessus le verre */ '#atlas #nc #mp-ai{isolation:isolate}' +
+    VP + ':focus-visible,' + CB + ':focus-visible{outline:1px solid #8A6224;outline-offset:3px}' +
+    /* « Revenir au globe » */
+    W(CB, 28) + W.mots(CB + ',' + CB + ' .t', 14.5).replace(/;/g, '!important;').replace('}', '!important}') + CB + '{height:' + n(56) + '!important;padding:0 ' + n(32) + '!important}' + CB + ' .i{display:none!important}' + CB + ' .t{border:0!important;padding:0!important}' +
     /* un nom long (Faubourg Saint-Honoré) : lettres et marges plus serrées, pour tenir dans la colonne */
-    '#atlas #nc#nc .v21v.lg{padding-left:15px!important;padding-right:15px!important}#atlas #nc#nc .v21v.lg .t0,#atlas #nc#nc .v21v.lg .t0 *{font-size:12px!important;letter-spacing:.03em!important}' +
-    '@media (max-width:759px){#atlas #nc#nc .nn{white-space:normal!important}}' +
-    ':host(.imm) #atlas #nc#nc .v21v{margin-bottom:0!important}:host(.imm.court) #atlas #nc#nc .v21v{margin-top:16px!important}:host(.imm.serre) #atlas #nc#nc .v21v{padding:12px 20px 11px!important}:host(.imm.serre:not(.court)) #atlas #nc#nc .v21v{margin-top:-42px!important}';
+    VP + '.lg{padding:0 15px!important}' + VP + '.lg .t0,' + VP + '.lg .t0 *{font-size:12px!important;letter-spacing:.03em!important}' +
+    /* au téléphone, et dans la vue en grand, la taille que la frise prend au téléphone */
+    ':host(.imm) ' + VP + '{height:44px;padding:0 24px!important;margin:-44px auto 0!important}:host(.imm) ' + VP + ' .t0,:host(.imm) ' + VP + ' .t0 *{font-size:12px!important;letter-spacing:.08em!important}:host(.imm.court) ' + VP + '{margin-top:16px!important}:host(.imm) ' + CB + '{height:44px!important;padding:0 24px!important;font-size:12px!important}:host(.imm) ' + CB + ' .t{font-size:12px!important}' +
+    '@media (max-width:759px){#atlas #nc#nc .nn{white-space:normal!important}' + VP + '{height:44px;padding:0 24px!important;margin-top:-58px!important}' + VP + ' .t0,' + VP + ' .t0 *,' + CB + ',' + CB + ' .t{font-size:12px!important;letter-spacing:.08em!important}' + CB + '{height:44px!important;padding:0 24px!important}}';
   function hote() { return d.querySelector('#host .tg-h'); }
-  function dedans() { var h = hote(), r = h && h.shadowRoot; if (!r) return; h.classList.toggle('imm', on); if (!r.getElementById('at-imm')) { var s = el('style'); s.id = 'at-imm'; s.textContent = DED; r.appendChild(s); } }
+  function dedans() { try { var z = (frameElement.getBoundingClientRect().width / innerWidth || 1).toFixed(3); if (de.style.getPropertyValue('--vz') !== z) de.style.setProperty('--vz', z); } catch (e) {} var h = hote(), r = h && h.shadowRoot; if (!r) return; h.classList.toggle('imm', on); if (!r.getElementById('at-imm')) { var s = el('style'); s.id = 'at-imm'; s.textContent = DED; r.appendChild(s); } }
 
   var B = el('button', 'aim'), S = el('button', 'aso'), V = el('i', 'avo'), mt = ''; B.type = S.type = 'button';
   function ecris() { var m = T[lg()] || T.fr, b = m[innerWidth < 760 ? 1 : 0]; if (mt === b) return; mt = b; B.textContent = b; B.setAttribute('aria-label', m[0]); S.innerHTML = '<span>' + m[2] + '</span>' + (doigt ? '' : '<kbd>' + m[3] + '</kbd>'); S.setAttribute('aria-label', m[2]); }
