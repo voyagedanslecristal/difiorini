@@ -40,19 +40,23 @@ html.fv-vu .fv-n,html.fv-vu .fv-e.on{pointer-events:auto}
    Refusés : la bande de lin plus ou moins claire, le calque fondu, le calque sous la seule partie ouverte, la feuille posée avec son ombre. */
 .fv-g{position:absolute;left:0;top:var(--fv-h,48px);height:calc(100vh - var(--fv-h,48px));width:calc(var(--fv-n) + 25px);background:rgba(239,229,211,.84);-webkit-backdrop-filter:blur(16px) saturate(1.15);backdrop-filter:blur(16px) saturate(1.15);box-shadow:1px 0 0 rgba(60,48,34,.1)}
 
-/* les onglets (1er janvier, « avec des étiquettes comme d'un dossier », « les onglets de tout à l'heure sont mieux, mais rends les plus beaux ») */
+/* les onglets (1er janvier, « avec des étiquettes comme d'un dossier » ; « il faut qu'en haut ça ne touche pas la barre de menu ») */
 .fv-l,.fv-r{display:none}
 .fv-g{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
+.fv-a{top:calc(var(--fv-h,48px) + 52px)!important;height:calc(100vh - var(--fv-h,48px) - 52px)!important}
 .fv-t{position:absolute;left:0;top:0;width:60px;height:100%;overflow:visible;pointer-events:none}
-.fv-do{fill:#E6DBC6}
-.fv-li,.fv-of{stroke:rgba(70,54,36,.36);stroke-width:.75}
-.fv-li{fill:none}
-html.fvz1 .fv-t g :is(.fv-o3,.fv-o2,.fv-oh){display:none}
-html.fvz1 .fv-t g .fv-of{stroke:none!important}
-.fv-of{fill:url(#fvp)}
-html.fv-vu .fv-of{pointer-events:auto;cursor:pointer}
-/* l'ombre, sans filtre : deux traits larges, à peine teintés ; et un fil de lumière à l'intérieur du bord */
-.fv-o3,.fv-o2{fill:none;stroke:rgba(60,42,22,.035);stroke-width:9;transform:translate(.5px,1.5px)}
-.fv-o2{stroke:rgba(60,42,22,.06);stroke-width:4}
-.fv-oh{fill:none;stroke:rgba(255,255,255,.75);stroke-width:1;transform:translate(-1px,0)}
-.fv-t .on .fv-of{fill:url(#fvi);stroke:rgba(70,54,36,.5)}
+html.fvz1 .fv-t g,html.fvz2 .fv-t>path{display:none}
+.fv-of{fill:#F3ECDD;fill-opacity:.97}
+.fv-on{fill:url(#fvi)}
+.fv-li{fill:none;stroke:rgba(70,54,36,.34);stroke-width:.7}
+.fv-o3,.fv-o2{fill:none;stroke:rgba(60,42,22,.02);stroke-width:7;transform:translate(1px,2px)}
+.fv-o2{stroke:rgba(60,42,22,.045);stroke-width:3}
+/* 2 · les onglets serrés */
+.fv-t .no{display:none}
+html.fvz2.fv-vu .fv-of{pointer-events:auto;cursor:pointer}
+html.fvz2 .fv-of{fill:url(#fvp);fill-opacity:1}
+html.fvz2 .fv-on{opacity:0;fill:#FFFCF4;transition:opacity .5s}
+html.fvz2 .on .fv-on{opacity:1}
+html.fvz2 .fv-oh{fill:none;stroke:rgba(255,255,255,.8);stroke-width:.8;transform:translate(-.9px,0)}
+html.fvz2 .fv-li{stroke:rgba(70,54,36,.3);stroke-width:.6}
+html.fvz2 .on .fv-li{stroke:rgba(70,54,36,.44)}
