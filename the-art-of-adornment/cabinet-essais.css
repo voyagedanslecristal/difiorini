@@ -339,3 +339,11 @@ html.cb.cds3 .vit .cb-nf.cb-tr .cb-tx{opacity:0}
 html.cbu .vit .cb-v2{--cbk:clamp(calc(640*var(--u)),calc((100vh - 56px - 400*var(--u))*1.421),calc(980*var(--u)));--pied:calc(var(--cbk)*.022)}
 html.cbu .vit .cb-v2 .cb-sol{margin-top:calc(-1*var(--pied));margin-bottom:var(--pied)}
 @media (max-width:760px){html.cbu .vit .cb-v2{--pied:2.2vw}}
+/* ───── la légende du cabinet, posée sur la ligne du sol, à droite (Laura-Rachel, 1er janvier 2027) ; son bord droit est celui du pied de page. Au téléphone, pas de place à côté du meuble : elle reste au-dessous, centrée ───── */
+@media (min-width:761px){
+  html.cb .vit .cb-v2 .cb-crs{position:relative;width:100vw;height:0;margin:0}
+  html.cb .vit .cb-v2 .cb-crs span{position:absolute;right:var(--pp-hx,max(24px,calc((100vw - 1286px)/2)));bottom:calc(var(--pied,0px) + 8px);text-align:right;white-space:nowrap}
+  /* l'étagère (« Tout voir ») remplit parfois toute la largeur : sa légende, qui couvrait le cartel, passe juste sous la ligne, du même côté */
+  html.cb .vit .cb-v1 .cb-cr{left:auto;width:max-content;right:calc(50% - 50vw + var(--pp-hx,max(24px,(100vw - 1286px)/2)));bottom:auto;top:calc(100% + 9px);text-align:right;text-wrap:wrap}
+}
+@media (max-width:760px){html.cb .vit .cb-v2 .cb-crs{order:9}html.cb .vit .cb-v2 .cb-crs br{display:none}}
