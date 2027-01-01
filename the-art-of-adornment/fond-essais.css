@@ -1,7 +1,7 @@
 /* The Art of Adornment · Opinion et Sélection sur un fond grège, pour les distinguer des catégories
    (demande et choix de Laura-Rachel, 1er janvier 2027). Classe « fo » posée sur <html> dans index.html ; ?fo=0 rend la page d'avant.
    Un seul fond pour les deux, d'un bord à l'autre de l'écran ; la catégorie qui suit garde son calque beige. */
-html.fo{--fo:#D7CEBF;--fm:#FFFDF8;--fe:#26221E;--fs:#4A453E;--fl:rgba(38,34,30,.75)}
+html.fo{--fo:#D7CEBF;--fm:#F5EEE0;--fe:#26221E;--fs:#4A453E;--fl:rgba(38,34,30,.75)}
 /* le fond : sous Opinion, prolongé sous la Sélection ; celui de la Sélection est sa propre feuille, qui monte avec elle */
 html.fo #host .pv-ct>.nv:has(>.op0)::before{content:"";position:absolute;left:50%;width:400vw;margin-left:-200vw;top:-60px;bottom:-130px;z-index:-1;background:var(--fo);pointer-events:none}
 html.fo.gp #host .pv-ct>.gp-cq:has(>.n-sel)>.gp-fe{background:rgba(215,206,191,calc(.5 + .5*var(--gp-a,1)))!important;-webkit-mask:linear-gradient(to top,transparent,#000 95px)!important;mask:linear-gradient(to top,transparent,#000 95px)!important;height:auto!important;bottom:-100px!important}
@@ -16,7 +16,7 @@ html.fo .nv.nv.nv .op0 .hal{display:none!important}
 html.fo .nv.nv.nv .op0::before{display:none!important}
 /* le résumé de l'essai survolé tient entier au-dessus de la feuille de la Sélection, qui en cachait les dernières lignes */
 @media (min-width:761px){html.fo #host .pv-ct>.nv:has(>.op0){padding-bottom:var(--op-pb,56px)}}
-/* les encres : le blanc des grands mots, lumineux (F5EEE0 d'abord, « peux-tu rendre le blanc plus lumineux ? ») */
+/* les encres */
 html.fo .nv.nv.nv .op0 .mot,html.fo .nv.nv.nv .sx-fin .up-nm{--mo:var(--fm);color:var(--fm)}
 html.fo .nv.nv.nv .op0{--mo:var(--fm);--ink:var(--fe);--dk:var(--fs);--sec:var(--fs);color:var(--fe)}
 html.fo .nv.nv.nv .n-sel{--mo:var(--fm);--ink:var(--fe);--dk:var(--fs);--sec:var(--fs);color:var(--fe)}
