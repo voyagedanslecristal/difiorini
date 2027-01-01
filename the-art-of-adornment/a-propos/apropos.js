@@ -19,10 +19,10 @@
   };
   /* la fin de page : la revue et ses ouvrages, le crédit de l'intaille (page Contact), les caractères ; puis le texte de remplacement du portrait */
   var FX = {
-    fr: ["À la une", "Encyclopédie", "Lexique des pierres", "Portrait d’homme, intaille sur améthyste. Rome, vers 50-40 av. J.-C. The Metropolitan Museum of Art, New York. Domaine public.", "Caractères : Libre Caslon Display, EB Garamond, Outfit.", "Portrait de Laura-Rachel Dubos di Fiorini"],
-    en: ["Front page", "Encyclopaedia", "Lexicon of stones", "Portrait of a man, amethyst intaglio. Roman, ca. 50–40 BCE. The Metropolitan Museum of Art, New York. Public domain.", "Typefaces: Libre Caslon Display, EB Garamond, Outfit.", "Portrait of Laura-Rachel Dubos di Fiorini"],
-    it: ["Prima pagina", "Enciclopedia", "Lessico delle pietre", "Ritratto d’uomo, intaglio su ametista. Roma, 50-40 a.C. circa. The Metropolitan Museum of Art, New York. Pubblico dominio.", "Caratteri: Libre Caslon Display, EB Garamond, Outfit.", "Ritratto di Laura-Rachel Dubos di Fiorini"],
-    zh: ["头版", "百科", "宝石词汇", "男子肖像，紫水晶凹雕。罗马，约公元前50–40年。纽约大都会艺术博物馆。公有领域。", "字体：Libre Caslon Display、EB Garamond、Outfit。", "Laura-Rachel Dubos di Fiorini 肖像"]
+    fr: ["À la une", "Encyclopédie", "Lexique des pierres", "Profil de femme, intaille sur calcédoine bleue. Art grec, IIe siècle av. J.-C. The Metropolitan Museum of Art, New York. Domaine public.", "Caractères : Libre Caslon Display, EB Garamond, Outfit.", "Portrait de Laura-Rachel Dubos di Fiorini"],
+    en: ["Front page", "Encyclopaedia", "Lexicon of stones", "Profile of a woman, blue chalcedony intaglio. Greek, 2nd century BCE. The Metropolitan Museum of Art, New York. Public domain.", "Typefaces: Libre Caslon Display, EB Garamond, Outfit.", "Portrait of Laura-Rachel Dubos di Fiorini"],
+    it: ["Prima pagina", "Enciclopedia", "Lessico delle pietre", "Profilo di donna, intaglio su calcedonio blu. Arte greca, II secolo a.C. The Metropolitan Museum of Art, New York. Pubblico dominio.", "Caratteri: Libre Caslon Display, EB Garamond, Outfit.", "Ritratto di Laura-Rachel Dubos di Fiorini"],
+    zh: ["头版", "百科", "宝石词汇", "女子侧面像，蓝玉髓凹雕。希腊，公元前2世纪。纽约大都会艺术博物馆。公有领域。", "字体：Libre Caslon Display、EB Garamond、Outfit。", "Laura-Rachel Dubos di Fiorini 肖像"]
   };
   /* Contact : la page de la revue, et non celle de Laura-Rachel (« il ne faut pas que ce soit ma pub », 23 décembre 2026) : ni son adresse personnelle, ni son LinkedIn, ni rien sur elle.
      Deux adresses, comme dans une rédaction : editorial@ et press@, son choix du même jour, les mêmes dans les quatre langues. L'intitulé, l'adresse, à quoi elle sert. */
@@ -64,7 +64,7 @@
     H.lang = l === 'zh' ? 'zh-Hans' : l; document.title = (CPT ? VC[l][0] : u[PG ? 1 : 0]) + ' · The Art of Adornment';
     /* la barre : les deux pages, celle où l'on est à l'encre */
     document.querySelector('.b nav').innerHTML = '<a href="' + (PG || CPT ? '../a-propos/"' : '#a-propos" aria-current="page"') + '>' + u[0] + '</a><a href="' + (PG ? '#contact" aria-current="page"' : '../contact/"') + '>' + u[1] + '</a><a href="' + (CPT ? '#votre-compte" aria-current="page"' : '../votre-compte/"') + '>' + VC[l][0] + '</a>';
-    M.innerHTML = CPT ? offre() : PG ? '<section class="c">' + grand(u[1], 'contact', 'h1') + '<img class="sc" src="../une/v-intaille.webp" width="571" height="790" alt="">' +
+    M.innerHTML = CPT ? offre() : PG ? '<section class="c">' + grand(u[1], 'contact', 'h1') + '<img class="sc" src="c-calcedoine.webp" width="955" height="1200" alt="">' +
       '<div class="cq">' + contact() + '</div></section>' :
       '<section class="p">' + grand(u[0], 'a-propos', 'h1') +
       '<figure><img src="../une/ap-portrait.webp" srcset="../une/ap-portrait-m.webp 900w, ../une/ap-portrait.webp 1500w" sizes="(max-width:760px) 92vw, 40vw" width="1500" height="1875" alt="' + x[5] + '"></figure>' +
