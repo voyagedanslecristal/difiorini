@@ -136,6 +136,9 @@ window.TAOA_EV = (location.search.match(/[?&]ev=([0-3])/) || [])[1] || '1';</scr
 <!-- Opinion et Sélection sur un fond grège (1er janvier 2027) ; ?fo=0 : la page d'avant -->
 <link rel="stylesheet" href="fond-essais.css?v=4">
 <script>if(!/[?&]fo=0/.test(location.search))document.documentElement.classList.add('fo')</script>
+<!-- à l'essai : les parties en plus sur un fond grège (?gr=1) ou sous un verre grège (?gr=2) -->
+<link rel="stylesheet" href="grege.css?v=1">
+<script>(function(){var n=(location.search.match(/[?&]gr=([12])/)||[])[1];if(n)document.documentElement.classList.add('gr','gr-'+n)})()</script>
 </head>
 <body>
 <nav class="glass-nav tb" aria-label="The Art of Adornment">
@@ -274,6 +277,7 @@ window.TAOA_EV = (location.search.match(/[?&]ev=([0-3])/) || [])[1] || '1';</scr
 <script src="fil.js?v=60"></script>
 <script src="sommaire.js?v=15"></script>
 <script src="encart-verre.js?v=15"></script>
+<script src="grege.js?v=1"></script>
 <!-- fraicheur.js : un onglet resté ouvert se met à jour quand on y revient -->
 <script src="fraicheur.js?v=3940"></script>
 </body>

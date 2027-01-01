@@ -1,0 +1,32 @@
+/* The Art of Adornment · à l'essai, 1er janvier 2027 (Laura-Rachel : « toutes les parties en plus sur ce fond grège, au lieu du verre », puis « sur du verre couleur grège »).
+   Rien ne change sans ?gr= : 1 le fond grège uni d'Opinion, d'un bord à l'autre ; 2 le verre des encarts, teinté de grège. Classe posée dans index.html, script grege.js (la barre de la frise, dans son cadre). */
+html.gr{--gr:#D7CEBF}
+/* ───────── 1. le fond uni : plus de lame, le grège va d'un bord à l'autre, titre compris ───────── */
+html.gr-1.ev-v.gp-cq7 #host .gp-cq:not(.tf)>.gp-fe.gp-sec.gp-cl{background:none;box-shadow:none}
+html.gr-1.ev-v.gp-cq7 #host .gp-cq:not(.tf)>.gp-fe.gp-sec.gp-cl::after{display:none}
+html.gr-1 #host .ev-r{display:none}
+html.gr-1 #host .pv-ct>:is(.up-pi,.tg-at,.iv,.nv.bz-nv)::before,html.gr-1 #host .pv-ct>.nv:has(.vit)::before{content:"";display:block;position:absolute;left:50%;width:400vw;margin:0 0 0 -200vw;top:-36px;bottom:-90px;z-index:-3;background:var(--gr);pointer-events:none}
+html.gr-1 #host .pv-ct>:is(.up-pi,.tg-at,.iv,.nv.bz-nv),html.gr-1 #host .pv-ct>.nv:has(.vit){overflow:visible!important}
+/* la feuille de la catégorie qui suit est pleine */
+html.gr-1.gp #host .pv-ct>.pv-rs>.gp-fe{background:#F2EBDC!important}
+html.gr-1 #host .nv.bz-nv .bz-lu:not(.bz-lf) .bz-g{color:#F5EEE0}
+/* le Voyage : sa barre, au pied du tableau, en grège plein, écrite à l'encre */
+html.gr-1.ev-v #host .vtb .ev-t{background:var(--gr);-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:0;box-shadow:none}
+html.gr-1.ev-v #host .vtb .ev-t::after{display:block;content:"";position:absolute;inset:0 -80px -40px;background:var(--gr);box-shadow:none;border:0;padding:0;-webkit-mask:none;mask:none;z-index:-1}
+html.gr-1.ev-v.tb #host .nv.nv .vtb.tbv :is(.tb-bas,.tb-sr button){color:var(--ev-e);text-shadow:none!important}
+/* ───────── 2. le verre grège ───────── */
+html.gr-2.ev-v.gp-cq7 #host .gp-cq:not(.tf)>.gp-fe.gp-sec.gp-cl{background:linear-gradient(180deg,rgba(196,187,172,.56),rgba(196,187,172,.66) 120px,rgba(196,187,172,.6) 50%,rgba(188,178,162,.72));box-shadow:0 2px 3px -1px rgba(60,48,30,.26),0 11px 15px -8px rgba(60,48,30,.3),0 24px 28px -17px rgba(60,48,30,.4),0 0 24px -3px rgba(60,48,30,.13),inset 0 0 60px rgba(150,136,114,.18),inset 0 0 10px rgba(255,250,240,.45)}
+html.gr-2.ev-v.gp-cq7 #host .gp-cq:not(.tf)>.gp-fe.gp-sec.gp-cl::after{background:radial-gradient(44% 150px at 0 0,#fff 0,rgba(255,255,255,.9) 30%,rgba(255,255,255,0) 100%),radial-gradient(40% 130px at 100% 100%,#fff 0,rgba(255,255,255,.85) 30%,rgba(255,255,255,0) 100%),linear-gradient(180deg,rgba(255,252,244,.7) 0,rgba(150,130,98,.36) 34px,rgba(140,120,88,.44) 100%)}
+html.gr-2.ev-v #host .vtb .ev-t{background:linear-gradient(180deg,rgba(215,206,191,.58),rgba(215,206,191,.72));-webkit-backdrop-filter:blur(7px) saturate(1.1);backdrop-filter:blur(7px) saturate(1.1)}
+html.gr-2.ev-v #host .vtb .ev-t::after{display:none}
+html.gr-2.ev-v.tb #host .nv.nv .vtb.tbv :is(.tb-bas,.tb-sr button){color:#1A2B48;text-shadow:none!important}
+/* le Cabinet, pour cet essai seulement : la même lame que les autres, son nom à demi derrière */
+html.gr-2 #host .pv-ct .vit::before{content:"";display:block;position:absolute;z-index:-1;left:76px;right:20px;top:150px;bottom:-8px;pointer-events:none;background:linear-gradient(180deg,rgba(203,197,188,.66),rgba(203,197,188,.78) 120px,rgba(203,197,188,.72) 50%,rgba(194,187,177,.82));box-shadow:0 2px 3px -1px rgba(60,48,30,.26),0 11px 15px -8px rgba(60,48,30,.3),0 24px 28px -17px rgba(60,48,30,.4),0 0 24px -3px rgba(60,48,30,.13),inset 0 0 60px rgba(150,136,114,.18),inset 0 0 10px rgba(255,250,240,.45)}
+html.gr-2 #host .pv-ct .vit .mj{z-index:-2}
+@media(max-width:760px){html.gr-2 #host .pv-ct .vit::before{left:10px;right:10px;top:84px}html.gr-2 #host .pv-ct .vit .mj{position:relative}}
+html.gr-2 #host .pv-ct .vit .cb-sol{margin-left:76px;margin-right:20px;width:auto}
+@media(max-width:760px){html.gr-2 #host .pv-ct .vit .cb-sol{margin-left:10px;margin-right:10px}}
+/* « À quoi sert un bijou ? » sur le grège uni : les lettres claires d'Opinion, les petites lignes plus foncées ; l'encre sous la flamme ne change pas */
+html.gr-1 #host .nv .bz-lf .bz-g i:not(.sp){background-color:#F5EEE0}
+html.gr #host .nv .bz-lf :is(.bz-q,.bz-ca p){background-color:#6B5C42}
+html.gr-1 #host .tf iframe{background:#D7CEBF!important}
