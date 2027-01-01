@@ -19,9 +19,12 @@ html.gr.gp #host .pv-ct>.pv-rs>.gp-fe{background:rgba(242,235,220,calc(.5 + .5*v
 html.gr.ev-v #host .vtb .ev-t{background:var(--gr);-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:0;box-shadow:none}
 html.gr.ev-v #host .vtb .ev-t::after{display:block;content:"";position:absolute;inset:0 -80px -40px;background:var(--gr);box-shadow:none;border:0;padding:0;-webkit-mask:none;mask:none;z-index:-1}
 html.gr.ev-v.tb #host .nv.nv .vtb.tbv :is(.tb-bas,.tb-sr button){color:var(--ev-e);text-shadow:none!important}
-/* Le Fil des âges : le grège derrière le titre et sous la barre, jamais derrière le paysage, que son cadre multiplie avec ce qu'il y a dessous (--gh et --gb : grege.js) */
-html.gr #host .pv-ct>.tf::before{content:"";display:block;position:absolute;left:50%;width:400vw;margin:0 0 0 -200vw;top:-24px;bottom:-60px;z-index:-3;background:linear-gradient(var(--gr) 0 0) 0 0/100% calc(var(--gh,0px) + 24px) no-repeat,linear-gradient(var(--gr) 0 0) 0 100%/100% var(--gb,0px) no-repeat;pointer-events:none}
+/* Le Fil des âges reste sur le papier clair, 1er janvier, 16 h 47 : « pas de gris derrière la frise » */
 html.gr #host .pv-ct>.tf{overflow:visible!important}
+/* la frise se fond derrière la feuille qui suit (Gemmes) : le haut de cette feuille s'estompe, sans arête ni ombre */
+html.gr.gp #host .pv-ct>.tf+.pv-rs>.gp-fe{--hf:130px;-webkit-mask:linear-gradient(transparent,#000 var(--hf)),linear-gradient(to top,transparent,#000 260px);-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 var(--hf)),linear-gradient(to top,transparent,#000 260px);mask-composite:intersect}
+html.gr.gpl #host .pv-ct>.tf+.pv-rs>.gp-om{display:none!important}
+@media (max-width:760px){html.gr.gp #host .pv-ct>.tf+.pv-rs>.gp-fe{--hf:70px}}
 /* « À quoi sert un bijou ? » : en noir partout, avec ou sans souris */
 html.gr #host .nv .bz-lf :is(.bz-g i:not(.sp),.bz-q,.bz-ca p){background-color:#171412}
 /* les cartes du Voyage */
