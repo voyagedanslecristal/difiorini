@@ -20,7 +20,6 @@
      k : de combien la lame dépasse le bas du bloc, au téléphone et à l'ordinateur (14 et 20 px sinon). Le Fil des âges et le Voyage ont leur lame au pied de l'image (frise/vitre.js, .ev-t) */
   var E = [
     { b: '.pv-ct>.up-pi', t: '.lp-h', m: '.lp-ss,.up-to,.up-rg', f: [.7, 1], k: [-22, 4] },
-    { b: '.pv-ct>.tf>.tf-te:not(.ht1):not(.ht2)', t: '.tf-ti', m: '.tf-st', f: [.7, 1], s: 1, p: 0 },   /* 1er janvier : Le Fil des âges porte son titre en haut ; sa lame s'arrête au paysage */
     { b: '.pv-ct>.tg-at', t: '.at-lt', m: '.at-ls,iframe', f: [.7, 1], k: [-22, 8] },
     { b: '.pv-ct>.iv', t: '.iv-m', m: '.iv-p', f: [1.1, 1.8] },
     { b: '.pv-ct>.nv.bz-nv', t: '.bz-l1', m: '.bz-lum,.bz-mur,.bz-l2,.bz-bas,.bz-pp,.bz-ca', f: [1.1, 1.8], a: 1 }
@@ -49,7 +48,7 @@
       var t = q(o.t, e); if (!t) return; e.classList.add('ev-m'); var c = mot(t); e.classList.remove('ev-m'); if (!c) return;
       var y = c.pied - c.h * .36 - r.top; e._ev = y; e._em = M; if (o.k) e._evb = o.k[tel ? 0 : 1]; var s = o.s ? q(':scope>.ev-s', e) : q(':scope>.gp-fe', e); if (o.s && !s) { s = document.createElement('div'); s.className = 'ev-s'; s.setAttribute('aria-hidden', 'true'); e.insertBefore(s, e.firstChild); }
       if (!s) return; o.v = s; o.y = y; px(s, '--ev-h', (c.h * .36 + (tel ? 12 : 26)) / z); px(s, '--ev-f', o.f[tel ? 0 : 1] * (PLEIN ? .5 : 1) / z); if (PLEIN) reflet(s, o);
-      if (o.s) { px(s, 'left', (M - r.left) / z); px(s, 'width', (W - 2 * M) / z); px(s, 'top', y / z); px(s, 'bottom', (o.p != null ? o.p : -(tel ? 15 : 12)) / z); }
+      if (o.s) { px(s, 'left', (M - r.left) / z); px(s, 'width', (W - 2 * M) / z); px(s, 'top', y / z); px(s, 'bottom', -(tel ? 15 : 12) / z); }
       if (o.a) { var u = q('.bz-lum', e), ur = u && u.getBoundingClientRect(); if (u) { px(u, '--ev-d', (r.top + y - ur.top + (GL && GL.ok ? GL.tr(u) : o.d || 0) * z) / z); px(u, '--ev-g', Math.max(0, M - ur.left) / z); px(u, '--ev-r', Math.max(0, ur.right - W + M) / z); } }
       o.m2 = [s].concat([].slice.call(e.querySelectorAll(o.m))); o.cle = cle;
     });

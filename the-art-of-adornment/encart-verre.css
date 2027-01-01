@@ -37,13 +37,6 @@ html.ev-pl #host .nv .bz-lum{clip-path:none}
 html.ev-v #host .up-pi .lp-h{position:relative;z-index:-2}
 html.ev-v #host .tg-at .at-hd{z-index:auto!important}html.ev-v #host .tg-at .at-lt{position:relative;z-index:-2}
 html.ev-v #host .iv .iv-n{position:relative;z-index:-2}
-/* Le Fil des âges : la lame descend jusqu'au paysage, qui la recouvre ; elle n'a donc ni tranche ni ombre en bas */
-html.ev-v #host .tf-te:not(.ht1):not(.ht2) .tf-ti{z-index:-2}html.ev-v #host .tf-te .tf-st{position:relative}
-html.ev-v.ev-pl #host .tf-te .ev-s{background:linear-gradient(180deg,rgba(253,253,251,.36),rgba(251,252,250,.22));box-shadow:0 -1px 1.5px rgba(74,52,26,.12),0 -9px 18px -8px rgba(74,52,26,.12)}
-html.ev-v.ev-pl #host .tf-te .ev-s::after{background:linear-gradient(180deg,rgba(255,255,255,.98) 0,rgba(255,255,255,.9) 1px,rgba(255,255,255,.26) 1.6px,rgba(255,255,255,0) 22px) 0 0/100% 22px no-repeat}
-/* pas de flou ici : sur un téléphone, Chrome ramenait au bord gauche un reste de lettre. Un voile clair suffit */
-html.ev-v.ev-pl #host .tf-te .ev-s::before{-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(180deg,rgba(253,253,251,.08) 45%,rgba(253,253,251,0))}
-html.ev-b #host#host .tf-te :is(.tf-ti,.tf-ti em){color:var(--ev-e)}html.ev-b #host#host .tf-te .tf-st{color:var(--ev-e2)}
 html.ev-v #host .nv .bz-tt{z-index:auto}html.ev-v #host .nv .bz-l1{z-index:-2}html.ev-v #host .nv .bz-l2{z-index:1}
 /* la paroi et ses grains commencent sous le pied des lettres, pour qu'on les voie dans la vitre */
 html.ev-v #host .nv .bz-lum{clip-path:inset(0 var(--ev-r,0px) var(--ev-k,0px) var(--ev-g,0px) round 0 0 14px 14px);-webkit-mask-image:linear-gradient(180deg,transparent calc(var(--ev-d,60px) + 6px),#000 calc(var(--ev-d,60px) + 76px));mask-image:linear-gradient(180deg,transparent calc(var(--ev-d,60px) + 6px),#000 calc(var(--ev-d,60px) + 76px))}
