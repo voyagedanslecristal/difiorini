@@ -55,3 +55,10 @@ html.fv-vu .fv-of{pointer-events:auto;cursor:pointer}
 .fv-oh{fill:none;stroke:rgba(255,255,255,.8);stroke-width:.8;transform:translate(-.9px,0)}
 .fv-li{fill:none;stroke:rgba(70,54,36,.3);stroke-width:.6}
 .on .fv-li{stroke:rgba(70,54,36,.44)}
+/* à l'essai */
+html:is(.fvz1,.fvz2) .fv-a .fv-n{--l:calc(.1em + .07em*var(--s,1));font-size:calc(clamp(10.5px,.76vw,12px)*var(--k,1))}
+html:is(.fvz1,.fvz2) :is(.fv-o3,.fv-o2,.fv-oh){display:none}
+html:is(.fvz1,.fvz2) .fv-of{fill:#F0E8D8;fill-opacity:.94}
+html:is(.fvz1,.fvz2) .fv-li{stroke:rgba(70,54,36,.26);stroke-width:.6}
+html:is(.fvz1,.fvz2) .on .fv-li{stroke:rgba(70,54,36,.38)}
+html:is(.fvz1,.fvz2) .fv-on{fill:#FBF7EC}
