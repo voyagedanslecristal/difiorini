@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+<script>/* la fenêtre du menu du site est posée devant la page : elle tient lieu de cartel dès l'ouverture */try{if(parent!==window&&parent.__mfo&&!parent.__mfe)document.documentElement.classList.add('vitre')}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Research · Di Fiorini</title>
@@ -987,7 +988,8 @@ body.seu #se{opacity:1;visibility:visible;transition:opacity 1.1s ease .5s}
 #se .sek span{display:block;transition:opacity .35s ease} #se .sek .k1{position:absolute;left:50%;top:0;translate:-50% 0;white-space:nowrap;opacity:0}
 #se.hv .sek .k0{opacity:0} #se.hv .sek .k1{opacity:1}
 #se .set{margin:0;font:400 clamp(40px,4.6vw,78px)/.94 'EB Garamond',Georgia,serif;letter-spacing:-.024em;color:inherit;text-wrap:balance} #se .set i{font-style:italic}
-#se .seb{margin:2.6em 0 0;padding:14px 26px 13px;border:.8px solid var(--cb);border-radius:0;background:none;color:var(--cb);font:500 9.5px/1 var(--of);letter-spacing:.34em;text-indent:.34em;text-transform:uppercase;transition:background-color .3s ease,color .3s ease,border-color .3s ease} #se .seb:hover,#se .seb:focus-visible{background:var(--cb);color:var(--cf);outline:0}
+#se .seb{margin:2.6em 0 0;padding:14px 26px 13px;border:.8px solid var(--cb);border-radius:0;background:none;color:var(--cb);font:500 9.5px/1 var(--of);letter-spacing:.34em;text-indent:.34em;text-transform:uppercase;transition:background-color .3s ease,color .3s ease,border-color .3s ease} /* la fenêtre du menu du site est posée devant la page : elle tient lieu de cartel */ html.vitre body.seu #se{opacity:0!important;visibility:hidden!important;transition:none!important}
+#se .seb:hover,#se .seb:focus-visible{background:var(--cb);color:var(--cf);outline:0}
 /* à l'essai : d'autres cartels, semi-transparents */
 body[data-yc=vel] #se .sei{background:linear-gradient(115deg,rgba(255,255,255,.2) 0%,rgba(255,255,255,0) 38%),rgba(240,236,229,.56);-webkit-backdrop-filter:blur(18px) saturate(1.25);backdrop-filter:blur(18px) saturate(1.25);box-shadow:inset 0 0 0 .7px rgba(31,27,23,.55),0 24px 70px rgba(10,13,24,.34);--ck:#5f5440}
 body[data-yc=nui] #se .sei{background:linear-gradient(115deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.07) 22%,rgba(255,255,255,0) 34%,rgba(255,255,255,0) 70%,rgba(255,255,255,.04) 82%,rgba(255,255,255,0) 90%),rgba(16,24,46,.5);-webkit-backdrop-filter:blur(12px) saturate(1.2) contrast(1.05);backdrop-filter:blur(12px) saturate(1.2) contrast(1.05);box-shadow:inset 0 1px 1px rgba(255,255,255,.12),inset 0 -1px 1px rgba(0,0,0,.35),inset 0 0 40px rgba(0,0,0,.25),0 24px 70px rgba(0,0,0,.5);color:#ece7dd;--ck:#D9C79C;--cb:#ece7dd;--cf:#10182e}
