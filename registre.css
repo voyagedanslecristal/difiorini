@@ -371,7 +371,9 @@ html.ag-gt .ag-dev .ag-haut p{font-size:15px;line-height:1.85}}
 /* ===== essai du 1er janvier : le menu (adresse privée ?menu) ===== */
 /* ── la fenêtre d'un mot, posée devant sa page : une vitre. « semi opacité, et on voit derrière » : la page reste nette autour, et se devine à travers le verre ── */
 .mf-voile.mfx{top:var(--mfh,0px);background:none;-webkit-backdrop-filter:none;backdrop-filter:none;animation:none;padding:var(--mfp,18px) 24px;cursor:pointer}
-.mfx .mf-ombre{position:absolute;inset:0;background:rgba(5,8,18,.14);animation:mfv .8s ease .1s both}
+/* la page, derrière, légèrement floutée (1er janvier, 13 h 19), depuis le bas de la barre (--mfo), ou de la seconde barre quand elle est là */
+body.cd-bar-vis .mfx .mf-ombre{top:0}
+.mfx .mf-ombre{position:absolute;inset:var(--mfo,0px) 0 0;background:rgba(5,8,18,.14);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);transition:top .4s ease;animation:mfv .8s ease .1s both}
 .mfx .mf-fen{--l:rgba(243,236,223,.26);--or:#e0c48d;--h:rgba(243,236,223,.07);--lu:rgba(224,196,141,.15);--sol:rgba(8,13,28,.2);cursor:default;max-height:100%;border:0;border-radius:2px;color:#f3ecdf;animation:mfx-pose .95s cubic-bezier(.22,.68,0,1) .38s both}
 @keyframes mfx-pose{from{opacity:0;transform:translateY(20px)}}
 @keyframes mfx-passe{to{opacity:0;transform:scale(1.045)}}
