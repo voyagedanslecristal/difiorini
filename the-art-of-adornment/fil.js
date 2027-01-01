@@ -78,7 +78,10 @@
     function besoin() { M.forEach(function (m) { m.h = m.x.offsetHeight; }); noms = enc = fin = 0; P.forEach(function (p) { noms += p.m.h; p.e.forEach(function (e) { enc = Math.max(enc, e.o.h); }); }); Q.forEach(function (x) { fin = Math.max(fin, x.o.h); }); return noms + (sans ? 0 : Math.max(enc, fin + 18)); }
     function ajuste() { regle(1, 1); var a = besoin(); if (a <= d) return true; regle(.15, 1); var b = besoin(); if (b <= d) regle(.15 + .85 * (d - b) / Math.max(1, a - b), 1); else regle(.15, Math.max(sans ? .87 : .95, d / b)); return besoin() <= d + 1; }
     X = innerHeight - Math.max(48, nav) - 52;
+    P.forEach(function (p) { p.m.x.classList.remove('on'); });
     box.classList.remove('fv-se'); if (![40, 32, 25].some(function (b) { d = X - b * N; return ajuste(); })) { sans = true; box.classList.add('fv-se'); ajuste(); }
+    /* le nom ouvert passe en gras : on resserre à peine ses lettres, pour qu'il garde sa longueur et que rien ne bouge autour */
+    P.forEach(function (p) { var x = p.m.x; x.style.removeProperty('--g'); x.classList.add('on'); var e = x.offsetHeight - p.m.h; x.classList.remove('on'); x.style.setProperty('--g', (-e / Math.max(1, x.textContent.length)).toFixed(3) + 'px'); });
     blancs = Math.max(12, Math.min(84, Math.floor((X - noms - (sans ? 0 : enc)) / N))); fil.style.height = X + 'px'; places(); pose = false;
   }
   /* où va chaque mot pour la partie ouverte (I), son encart (J) ou la visite (V) : les blancs sont égaux, les noms du dessous s'écartent juste de la longueur de l'encart */

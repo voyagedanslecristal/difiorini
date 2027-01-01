@@ -12,8 +12,8 @@ html.fv-vu :is(.fv-g,.fv-a){opacity:1}
 /* tout est posé par transform (fil.js), depuis le haut du trait */
 .fv-a{position:absolute;left:0;top:calc(var(--fv-h,48px) + 24px);width:200px;height:calc(100vh - var(--fv-h,48px) - 24px)}
 .fv-l,.fv-r{position:absolute;left:var(--fv-x);top:0;width:1px;background:rgba(60,48,34,.42)}
-/* le rouge de la partie ouverte, celui de la barre du haut : un seul trait, qui glisse d'une partie à l'autre */
-.fv-r{margin-left:-.5px;width:2px;height:1px;background:#A12C1C;transform-origin:0 0}
+/* la partie ouverte, en noir : un seul trait, qui glisse d'une partie à l'autre */
+.fv-r{margin-left:-.5px;width:2px;height:1px;background:#171412;transform-origin:0 0}
 .fv-a p{position:absolute;top:0;left:calc(var(--fv-n) - 4px);margin:0;writing-mode:vertical-rl;white-space:nowrap;cursor:pointer}
 .fv-a p:not(:lang(zh)){-webkit-text-orientation:sideways;text-orientation:sideways}
 html.fv-vu .fv-n,html.fv-vu .fv-e.on{pointer-events:auto}
@@ -32,8 +32,8 @@ html.fv-vu .fv-n,html.fv-vu .fv-e.on{pointer-events:auto}
 .fv-b.fv-se .fv-g{width:calc(var(--fv-n) + 33px)}
 .fv-a .fv-e:lang(zh){font-size:calc(clamp(12.5px,.94vw,14.5px)*var(--k,1))}
 
-/* la partie ouverte : le rouge de la barre du haut, sur le nom seul : l'encart, plus petit, reste à l'encre, comme une sous-entrée */
-.fv-a .fv-n.on{color:#A12C1C}
+/* la partie ouverte : en gras noir, sur le nom seul : l'encart, plus petit, reste à l'encre, comme une sous-entrée */
+.fv-a .fv-n.on{color:#171412;font-weight:700;letter-spacing:calc(var(--l) + var(--g,0px))}
 
 /* le fond de la ligne (29 décembre, « un très léger fond, comme un calque, semi transparent, derrière cette ligne de menu » ; choisi : « La matière de la barre ») :
    la barre du haut se prolonge à gauche, dans le même verre dépoli, du bord de la fenêtre jusqu'après les noms : le menu forme une équerre.
