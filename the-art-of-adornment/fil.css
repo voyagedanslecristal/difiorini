@@ -29,7 +29,7 @@ html.fv-vu .fv-n,html.fv-vu .fv-e.on{pointer-events:auto}
 .fv-a .fv-e.on{opacity:1;transition:opacity .5s .32s}
 /* fenêtre basse : en seconde ligne, à côté du nom, et le fond s'élargit d'autant */
 .fv-se .fv-a .fv-e{padding-top:0!important;margin-left:18px}
-.fv-b.fv-se .fv-g{width:calc(var(--fv-n) + 33px)}
+.fv-b.fv-se .fv-g{width:calc(var(--fv-n) + 41px)}
 .fv-a .fv-e:lang(zh){font-size:calc(clamp(12.5px,.94vw,14.5px)*var(--k,1))}
 
 /* la partie ouverte : le rouge de la barre du haut, sur le nom seul : l'encart, plus petit, reste à l'encre, comme une sous-entrée */
@@ -38,16 +38,17 @@ html.fv-vu .fv-n,html.fv-vu .fv-e.on{pointer-events:auto}
 /* le fond de la ligne (29 décembre, « un très léger fond, comme un calque, semi transparent, derrière cette ligne de menu » ; choisi : « La matière de la barre ») :
    la barre du haut se prolonge à gauche, dans le même verre dépoli, du bord de la fenêtre jusqu'après les noms : le menu forme une équerre.
    Refusés : la bande de lin plus ou moins claire, le calque fondu, le calque sous la seule partie ouverte, la feuille posée avec son ombre. */
-.fv-g{position:absolute;left:0;top:var(--fv-h,48px);height:calc(100vh - var(--fv-h,48px));width:calc(var(--fv-n) + 21px);background:rgba(239,229,211,.84);-webkit-backdrop-filter:blur(16px) saturate(1.15);backdrop-filter:blur(16px) saturate(1.15);box-shadow:1px 0 0 rgba(60,48,34,.1)}
+.fv-g{position:absolute;left:0;top:var(--fv-h,48px);height:calc(100vh - var(--fv-h,48px));width:calc(var(--fv-n) + 25px);background:rgba(239,229,211,.84);-webkit-backdrop-filter:blur(16px) saturate(1.15);backdrop-filter:blur(16px) saturate(1.15);box-shadow:1px 0 0 rgba(60,48,34,.1)}
 
-/* ───── à l'essai, 1er janvier : « une alternative tout aussi élégante, avec des étiquettes comme d'un dossier ». Des onglets de papier, tenus au bord de la fenêtre ; ni bande, ni trait */
-html.fvo1 .fv-g{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
-html.fvo2 .fv-g{width:calc(var(--fv-n) + 25px)}
-html.fv-o :is(.fv-l,.fv-r){display:none}
+/* les étiquettes (1er janvier, « avec des étiquettes comme d'un dossier ») : un filet fin autour de chaque rubrique, l'ivoire pour celle qui est ouverte ; elles remplacent le trait */
+.fv-l,.fv-r{display:none}
 .fv-t{position:absolute;left:0;top:0;width:60px;height:100%;overflow:visible;pointer-events:none}
 html.fv-vu .fv-t path{pointer-events:auto;cursor:pointer}
-.fv-of{fill:#F1E8D7;fill-opacity:.985;stroke:rgba(70,54,36,.42);stroke-width:.75;transition:fill .5s}
-html.fvo2 .fv-t>.fv-of{display:none}
-html.fvo2 .fv-of{fill:rgba(255,252,244,.34);stroke:rgba(70,54,36,.3)}
-html.fvo2 .fv-t g:hover .fv-of{fill:rgba(255,252,244,.7)}
-html.fvo2 .fv-t .on .fv-of{fill:#FDFAF2;stroke:rgba(70,54,36,.5)}
+.fv-of{fill:rgba(255,252,244,.34);stroke:rgba(70,54,36,.3);stroke-width:.75;transition:fill .5s}
+.fv-t g:hover .fv-of{fill:rgba(255,252,244,.7)}
+.fv-t .on .fv-of{fill:#FDFAF2;stroke:rgba(70,54,36,.5)}
+/* à l'essai */
+html.fvz1 .fv-g{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+html.fvz1 .fv-of{fill:#F3EBDB;stroke:rgba(70,54,36,.34)}
+html.fvz4 .fv-t g:not(.on) .fv-of{fill:transparent;stroke:transparent}
+html.fvz3 .fv-of{stroke-width:.6}
