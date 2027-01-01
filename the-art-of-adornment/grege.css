@@ -31,3 +31,5 @@ html.gr.ev-b #host .pv-ct .vtb .tb-fi{--ink:#171412;--dk:#26211D}
 html.gr #host .pv-ct>:is(.up-pi,.tg-at,.iv,.nv.bz-nv)::before{content:none!important}
 /* 1er janvier, 17 h 27, Laura-Rachel : « barre colorée en trop ». La feuille d'« À quoi sert un bijou » s'effaçait au pied et laissait voir le papier clair, puis le grège du Voyage reprenait net : elle reste pleine jusqu'au tableau */
 html.gr #host .pv-ct>.nv.bz-nv.gp-cq>.gr-f{-webkit-mask:none;mask:none}
+/* 1er janvier, 17 h 51, Laura-Rachel, sur « Lexique des pierres » : « Le titre était mieux avant, il débordait ». Comme au temps du verre, le bord de la feuille passe au bas des lettres du titre, qui dépasse au-dessus d'elle ; --gr-y est mesuré sur les lettres (encart-verre.js) */
+html.gr #host .pv-ct>.up-pi.gp-cq>.gr-f,html.gr.gpl #host .pv-ct>.up-pi>.gp-om{top:var(--gr-y,-36px)!important}
