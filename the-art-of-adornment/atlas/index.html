@@ -208,6 +208,9 @@
     st.textContent = U + ',' + U + 'body,' + U + 'body::before,' + U + 'body::after,' + U + '#host .pv,' + U + '#host .pv-fr,' + U + '#host .pv-ct{background:transparent!important;background-image:none!important}' +
       U + 'body{padding:0!important;overflow:hidden}' + U + '#host .pv{padding:0!important}' + U + '#host .pv-fr,' + U + '#host .pv-sh{max-width:none!important;width:auto!important;margin:0!important}' + U + '#host .pv-ct{padding:0!important}' + U + '.mp-bg,' + U + '#host .pv::before{display:none!important}';
     document.head.appendChild(st);
+    /* sous la page agrandie (zoom), WebKit donne au cadre sa largeur à l'écran sans la diviser : l'atlas débordait à droite (XXe siècle, flèches coupés). Il reprend la largeur du cadre */
+    function large() { var h = document.documentElement, s = h.style; s.width = ''; if (!window.__IMM && h.clientWidth > innerWidth * 1.03) s.width = innerWidth + 'px'; }
+    large(); addEventListener('resize', large); addEventListener('load', large);
     function haut() { if (window.__IMM) return; var h = document.getElementById('host'); if (h) parent.postMessage({ taoaAtlas: 'h', h: Math.ceil(h.getBoundingClientRect().height) }, location.origin); }
     window.addEventListener('load', function () { var h = document.getElementById('host'); if (window.ResizeObserver && h) new ResizeObserver(haut).observe(h); haut(); setInterval(haut, 1500); });
     window.addEventListener('message', function (ev) {
