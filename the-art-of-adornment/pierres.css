@@ -200,4 +200,4 @@ html.lp-s .lp-fa{display:none}
 }
 
 /* 1er janvier : la couleur du nom géant, seule chose changée */
-@media (min-width:761px){html.lp-s .lp-gn{color:var(--lp-n,color-mix(in srgb,var(--lp-c) 14%,#E0D5C0))}}
+@media (min-width:761px){html.lp-s .lp-gn{color:var(--lp-n,color-mix(in srgb,var(--lp-c) 14%,#E0D5C0));transition:none}}

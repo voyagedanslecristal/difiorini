@@ -1,0 +1,34 @@
+/* La référence de l'œuvre dans les grandes rubriques, à l'ordinateur : voir reference.js */
+.rf-ct{display:none}
+@media (min-width:1280px){
+  html.rf .nv.nv .n-rk .es .ct{display:none}
+  html.rf .nv .n-rk .es .im{position:relative}
+  html.rf .nv .n-rk .rf-ct{display:block;position:absolute;z-index:3;font:italic 400 max(12.5px,calc(13*var(--u)))/1.2 'EB Garamond','Noto Serif SC',serif;letter-spacing:.1px;color:#FBF6EA;pointer-events:none;opacity:0;transition:opacity .6s .12s}
+  html.rf .nv .n-rk .es:hover .rf-ct,html.rf .nv .n-rk .es:focus-within .rf-ct{opacity:1}
+  html.rf .nv .n-rk .rf-ct b{font-weight:400;font-style:normal;color:inherit}
+  html.rf .nv .n-rk .rf-ct .ins{white-space:nowrap}
+  html.rf .nv .n-rk .rf-ct sup{font-size:.7em;line-height:0}
+  html.rf .nv .n-rk .rf-ct.cl{color:#26221E}
+  /* 1 · dans l'œuvre, en bas à droite ; le coin du tableau s'assombrit ou s'éclaircit à peine, sans bord */
+  html.rf-1 .nv .n-rk .rf-ct{right:12px;bottom:9px;max-width:64%;text-align:right;text-wrap:balance}
+  html.rf-1 .nv .n-rk .im:not(.jo) .rf-ct{text-shadow:0 0 2px rgba(20,14,8,.6),0 0 9px rgba(20,14,8,.7)}
+  html.rf-1 .nv .n-rk .im:not(.jo) .rf-ct::before{content:'';position:absolute;z-index:-1;inset:-34px -12px -9px -60px;background:radial-gradient(100% 100% at 100% 100%,rgba(20,14,8,.62),rgba(20,14,8,.44) 45%,rgba(20,14,8,0) 100%)}
+  html.rf-1 .nv .n-rk .im:not(.jo) .rf-ct.cl{text-shadow:0 0 2px #F1E9DA,0 0 6px #F1E9DA,0 0 12px #F1E9DA}
+  html.rf-1 .nv .n-rk .im:not(.jo) .rf-ct.cl::before{background:radial-gradient(100% 100% at 100% 100%,rgba(232,222,205,.97),rgba(232,222,205,.86) 52%,rgba(232,222,205,0) 100%)}
+  html.rf-1 .nv .n-rk [data-e=art-deco-india] .rf-ct{max-width:45%}
+  html.rf-1 .nv .n-rk [data-e=art-deco-india] .im:not(.jo) .rf-ct::before{inset:-40px -12px -9px -50px;background:linear-gradient(to right,rgba(8,7,6,0),rgba(8,7,6,.78) 34%,rgba(8,7,6,.8));-webkit-mask:linear-gradient(transparent,#000 60%);mask:linear-gradient(transparent,#000 60%)}
+  /* les bijoux détourés : rien devant eux. La référence se pose à leur pied, à droite de leur contour (--x, mesuré sur chaque image) */
+  html.rf-1 .nv .n-rk .im.jo .rf-ct{left:var(--x,74%);right:auto;bottom:6%;width:max-content;max-width:max(128px,calc(146*var(--u)));min-width:0;text-align:left}
+  html.rf .nv .n-rk [data-e=lab-grown]{--x:62%}
+  html.rf .nv .n-rk [data-e=forever]{--x:67%}
+  html.rf .nv .n-rk [data-e=inclusion]{--x:75%}
+  html.rf .nv .n-rk [data-e=gold]{--x:90%}
+  html.rf .nv .n-rk [data-e=icon]{--x:74%}
+  html.rf .nv .n-rk [data-e=time]{--x:75%}
+  html.rf .nv .n-rk [data-e=virtues]{--x:73%}
+  /* troisième œuvre d'une bande qui va au bord de la fenêtre : la référence s'arrête avant lui */
+  html.rf-1 .nv .n-rk .lg .es:last-child .im.jo .rf-ct{right:12px;width:auto;max-width:none}
+  html.rf-1 .nv .n-rk [data-e=purpose] .im.jo .rf-ct{left:auto;right:4%;bottom:-3%;max-width:none;text-align:right}
+}
+@media (min-width:1280px) and (hover:none){html.rf .nv .n-rk .rf-ct{opacity:1}}
+@media (prefers-reduced-motion:reduce){html.rf .nv .n-rk .rf-ct{transition:none}}

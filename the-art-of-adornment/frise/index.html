@@ -1487,7 +1487,7 @@ html.zon .pg>.zw{margin-top:0!important}
 <script src="temps.js?v=1384"></script>
 <script src="titre.js?v=1"></script>
 <script src="decors-liste.js?v=55"></script><script src="decors.js?v=82"></script>
-<script src="verre.js?v=9"></script><script src="creations.js?v=4"></script><script src="vitre.js?v=33"></script><script src="oeuvre.js?v=3"></script><script src="habillage.js?v=35"></script>
+<script src="verre.js?v=10"></script><script src="creations.js?v=4"></script><script src="vitre.js?v=35"></script><script src="oeuvre.js?v=3"></script><script src="habillage.js?v=35"></script>
 <script>
 /* la frise vit dans la page de la revue : celle-ci mène le défilement, la frise lui renvoie ses propres déplacements */
 (function(){if(window.parent===window)return;var oTo=window.scrollTo.bind(window),P=window.parent;
@@ -1561,11 +1561,12 @@ if(window.parent===window||window.FRMODE!=='5'||!window.__voy||(window.matchMedi
 var b=d.createElement('button');b.type='button';b.className='zvyb';
 var L={fr:['Voyager dans la frise','Reprendre la revue','Un clic : la molette vous fait voyager dans le temps','Échap'],en:['Travel through the frieze','Back to the review','One click: the wheel takes you through time','Esc'],it:['Viaggiare nel fregio','Tornare alla rivista','Un clic: la rotella vi fa viaggiare nel tempo','Esc'],zh:['进入时间长廊','回到杂志','点击一下：滚轮带您穿越时间','Esc']};
 function lg(){var l=window.ZLG||(de.lang||'fr').slice(0,2);return L[l]?l:'fr'}
-function maj(){var on=window.__voyOn(),k=lg(),l=L[k];b.innerHTML=on?'<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 12V2M3 6l4-4 4 4"/></svg><span>'+l[1]+'</span><kbd>'+l[3]+'</kbd>':'<svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.2"/><path d="M7 4.2v3l2 1.4"/></svg><span>'+((window.ZVOYL&&window.ZVOYL[k])||l[0])+'</span>';b.setAttribute('aria-pressed',on);b.title=on?'':l[2]}
+function dit(t){return t.replace(/^(\S+) (.+)$/,'$1 <em>$2</em>')}
+function maj(){var on=window.__voyOn(),k=lg(),l=L[k];b.innerHTML=on?'<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 12V2M3 6l4-4 4 4"/></svg><span>'+dit(l[1])+'</span><kbd>'+l[3]+'</kbd>':'<svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.2"/><path d="M7 4.2v3l2 1.4"/></svg><span>'+dit((window.ZVOYL&&window.ZVOYL[k])||l[0])+'</span>';b.setAttribute('aria-pressed',on);b.title=on?'':l[2]}
 b.addEventListener('click',function(e){e.stopPropagation();window.__voy(!window.__voyOn())});
 window.__voyMaj=maj;var th=0;window.__voyHint=function(){if(th)return;b.classList.add('zap');th=setTimeout(function(){b.classList.remove('zap');th=0},1500)};
 maj();bx.appendChild(b);new MutationObserver(maj).observe(de,{attributes:true,attributeFilter:['lang']})})();
 </script>
-<script src="ouverture.js?v=1"></script><script src="immersion.js?v=7"></script>
+<script src="ouverture.js?v=1"></script><script src="immersion.js?v=8"></script>
 </body>
 </html>

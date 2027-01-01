@@ -48,7 +48,7 @@
     if (zi) zi.setAttribute('aria-label', u[3]); if (zo) zo.setAttribute('aria-label', u[4]);
     if (window.__gname) window.__gname(); if (window.__sky && window.__sky.lang) window.__sky.lang(lang);
   }
-  function script(src, then, fail) { var s = el('script'); s.src = DIR + src + (src === 'globe-ciel.js' ? '?v=2209' : Q); s.onload = then; s.onerror = fail; document.head.appendChild(s); }
+  function script(src, then, fail) { var s = el('script'); s.src = DIR + src + (src === 'globe-ciel.js' ? '?v=2250' : Q); s.onload = then; s.onerror = fail; document.head.appendChild(s); }
   function load() {
     if (state) return; state = 1; if (io) { io.disconnect(); io = null; }
     var fail = function () { state = 3; if (box && box.parentNode) box.parentNode.removeChild(box); };

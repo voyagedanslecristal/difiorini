@@ -11,7 +11,7 @@
 
 /* Le pli de l'en-tête, en douceur (demande du 22 décembre 2026 : « le menu ne doit pas sauter et disparaître d'un coup »).
    Sur ordinateur, le grand en-tête de la une ne disparaît plus au premier tour de molette : il monte avec la page, comme imprimé sur le tableau,
-   jusqu'à ce que sa ligne des rubriques touche le haut de l'écran (window.TAOA_PLI, lu par essai.js) ; là, la barre repliée prend sa place
+   jusqu'à ce que sa ligne des rubriques soit sortie par le haut de l'écran (window.TAOA_PLI, lu par essai.js) ; là, la barre repliée prend sa place
    en fondu. En remontant, le grand en-tête redescend de même. Au téléphone : entete-mobile.js. */
 (function () {
   var H = document.documentElement, mq = window.matchMedia('(min-width:901px)'), nav = null, pli = 0, f = 0;
@@ -20,7 +20,7 @@
     var n = trouve(); if (!n || !n.classList.contains('ov')) return;
     var r = n.querySelector('.hd-2'); if (!r) return;
     var t = n.style.transform; n.style.transform = 'none';
-    var v = Math.round(r.getBoundingClientRect().top - n.getBoundingClientRect().top);
+    var v = Math.round(r.getBoundingClientRect().bottom - n.getBoundingClientRect().top);
     n.style.transform = t;
     if (v > 60) pli = v;
   }
@@ -35,7 +35,7 @@
   }
   function tour() { f = 0; regle(); }
   function demande() { if (!f) f = requestAnimationFrame(tour); }
-  var avant = null;
+  var avant = null, adieu = null;
   function surveille() {
     var n = trouve(); if (!n || !window.MutationObserver) return;
     avant = n.classList.contains('ov');
@@ -43,8 +43,12 @@
       var ov = n.classList.contains('ov');
       if (ov === avant) return;
       if (avant && !ov && mq.matches && H.classList.contains('nv-une') && scrollY > 0) {   /* la barre repliée arrive : en fondu */
-        H.classList.remove('lg-entre'); void n.offsetWidth; H.classList.add('lg-entre');
-        clearTimeout(surveille.t); surveille.t = setTimeout(function () { H.classList.remove('lg-entre'); }, 700);
+        H.classList.remove('lg-entre', 'lg-sort'); void n.offsetWidth; H.classList.add('lg-entre');
+        clearTimeout(surveille.t); surveille.t = setTimeout(function () { H.classList.remove('lg-entre'); }, 1150);
+      } else if (!avant && ov && mq.matches && H.classList.contains('nv-une') && scrollY > 60) {   /* en remontant : le voile de la barre s'efface doucement */
+        if (!adieu) { adieu = document.createElement('div'); adieu.className = 'lg-adieu'; adieu.setAttribute('aria-hidden', 'true'); document.body.appendChild(adieu); }
+        H.classList.remove('lg-entre', 'lg-sort'); void adieu.offsetWidth; H.classList.add('lg-sort');
+        clearTimeout(surveille.s); surveille.s = setTimeout(function () { H.classList.remove('lg-sort'); }, 520);
       }
       avant = ov; if (ov) mesure(); regle();
     }).observe(n, { attributes: true, attributeFilter: ['class'] });
