@@ -4,7 +4,7 @@
    3 : la phrase seule, en grand, au sol ; le nom reste celui de la barre, en bas */
 (function () {
   'use strict';
-  var V = +(/[?&]oe=([1-7])/.exec(location.search) || [0, 0])[1]; if (!V) return;
+  var V = +(/[?&]oe=(10|[1-9])/.exec(location.search) || [0, 0])[1]; if (!V) return;
   var d = document, K = null, S = null, cle = '', n = 0;
   var F = window.__FONDS || []; if (V === 1) [4, 6].forEach(function (k) { if (F[k] && !F[k].ma) { F[k].f += 'a'; F[k].ma = 2; } });   // Versailles, Paris : la même image, où la ville est distinguée de son ciel
   if (V === 1) { if (F[7]) F[7].ma = 3; if (F[9]) F[9].ma = 4; }   // la mer de Sargent : tout ce qui est au-dessus de son horizon est ciel ; la voûte étoilée : tout est ciel
@@ -17,13 +17,19 @@
     (V === 2 ? z + ' .ovr-t{display:grid;grid-template-columns:auto fit-content(calc(560px*var(--os)));justify-content:space-between;column-gap:calc(64px*var(--os));align-items:last baseline;text-align:left}' + z + ' small{grid-column:1;grid-row:1}' +
       z + ' b{grid-column:1;grid-row:2;font-size:calc(var(--on)*var(--os))!important;line-height:1!important;letter-spacing:.06em!important;padding:0!important;margin:calc(12px*var(--os)) 0 0;white-space:nowrap;color:#241E18!important;text-shadow:none!important}' +
       z + ' p{grid-column:2;grid-row:2;margin:0!important;max-width:calc(620px*var(--os))!important;font-size:calc(29px*var(--os))!important}' : '') +
-    (V === 4 || V > 5 ? '@media(min-width:761px){' + z + ' .ovr-t{width:var(--ol,1100px);left:50%;right:auto;margin-left:calc(var(--ol,1100px)/-2);padding:0;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:48px;align-items:first baseline;text-align:left}' + z + ' small{white-space:nowrap}' + z + ' small.lg{white-space:normal;max-width:272px}' + z + ' p{margin:0!important;max-width:calc(690px*var(--os))!important;font-size:calc(30px*var(--os))!important}}' : '') +
+    (V === 4 || V === 6 || V === 7 ? '@media(min-width:761px){' + z + ' .ovr-t{width:var(--ol,1100px);left:50%;right:auto;margin-left:calc(var(--ol,1100px)/-2);padding:0;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:48px;align-items:first baseline;text-align:left}' + z + ' small{white-space:nowrap}' + z + ' small.lg{white-space:normal;max-width:272px}' + z + ' p{margin:0!important;max-width:calc(690px*var(--os))!important;font-size:calc(30px*var(--os))!important}}' : '') +
     (V === 3 ? z + ' p{font-size:calc(50px*var(--os))!important;line-height:1.22!important;max-width:calc(1120px*var(--os))!important;font-style:normal!important;letter-spacing:-.005em}' : '') +
     /* le nom n'est pas écrit deux fois : celui de la barre attend que l'ouverture soit passée */
     (V !== 3 ? '.vt-h,.vt-c,.vt-v{transition:opacity .5s}html.ovr-la .vt-h,html.ovr-la .vt-c,html.ovr-la .vt-v{opacity:0!important}' : '') +
-    '@media(max-width:760px){html .zst.znuit.znuit .zk.ovr.ovr small,html .zst.znuit.znuit .zk.ovr.ovr p,html .zst.znuit.znuit .zk.ovr.ovr b{color:#F8F1E3!important}' + z + ' .ovr-t{padding:0 26px}' + z + ' small{font-size:17px!important}' + z + ' p{font-size:21px!important;line-height:1.34!important;max-width:340px!important;margin-top:10px!important}' +
+    '@media(max-width:760px){html .zst.znuit.znuit .zk.ovr.ovr small,html .zst.znuit.znuit .zk.ovr.ovr p,html .zst.znuit.znuit .zk.ovr.ovr b,html .zst.znuit.znuit .zk.ovr.ovr .ovr-u{color:#F8F1E3!important}' + z + ' .ovr-t{padding:0 26px}' + z + ' small{font-size:17px!important}' + z + ' p{font-size:21px!important;line-height:1.34!important;max-width:340px!important;margin-top:10px!important}' +
     (V === 2 ? z + ' .ovr-t{display:block}' + z + ' b{font-size:var(--op)!important;margin-top:8px}' : '') +
     (V === 3 ? z + ' p{font-size:26px!important;line-height:1.25!important}' : '') + '}';
+  /* 8 : une seule phrase, d'une seule taille : le nom en romain, la suite en italique · 9 : un texte à la fois, le nom et ses dates, puis la phrase seule · 10 : le nom à un bord, les dates à l'autre, la phrase entre les deux */
+  if (V > 7) css.textContent += z + ' .ovr-t{display:block;text-align:center;padding:0 max(7vw,84px)}' + z + ' b{position:static!important;width:auto;height:auto;clip-path:none;overflow:visible;color:#241E18!important;text-shadow:none!important;padding:0!important;text-transform:none!important}' +
+    (V === 8 ? z + ' .ovr-u{margin:0 auto!important;padding-top:calc(18px*var(--os));max-width:calc(880px*var(--os));font:italic 400 calc(38px*var(--os))/1.32 "EB Garamond",serif;color:#241E18;text-wrap:balance}' + z + ' .ovr-u b{display:inline!important;font:400 1em/1 "EB Garamond",serif!important;letter-spacing:0!important}' : '') +
+    (V === 9 ? z + ' b{display:block;font:300 calc(84px*var(--os))/1.1 "Cormorant Garamond",serif!important;letter-spacing:.02em!important}' + z + ' small{margin-top:calc(12px*var(--os))!important}' + z + ' p{position:absolute;left:0;right:0;top:0;margin:0 auto!important;max-width:calc(780px*var(--os))!important;font-size:calc(36px*var(--os))!important}' : '') +
+    (V === 10 ? z + ' .ovr-t{display:grid;grid-template-columns:1fr minmax(0,auto) 1fr;column-gap:48px;align-items:first baseline;padding:0 78px}' + z + ' b{text-align:left;font:300 calc(44px*var(--os))/1 "Cormorant Garamond",serif!important;letter-spacing:.01em!important;white-space:nowrap}' + z + ' p{margin:0!important;max-width:calc(560px*var(--os))!important;font-size:calc(27px*var(--os))!important}' + z + ' small{text-align:right;justify-self:end;max-width:250px}' : '') +
+    '@media(max-width:760px){' + z + ' .ovr-t{padding:0 26px}' + z + ' .ovr-u{font-size:25px;max-width:340px}' + (V === 9 ? z + ' b{font-size:46px!important}' + z + ' p{font-size:25px!important;max-width:336px!important;margin:0 auto!important}' : '') + (V === 10 ? z + ' .ovr-t{display:grid;grid-template-columns:auto 1fr;column-gap:20px;row-gap:18px}' + z + ' b{font-size:31px!important}' + z + ' small{grid-column:2;grid-row:1;max-width:150px;font-size:15px!important}' + z + ' p{grid-column:1/3;text-align:left;max-width:none!important;margin:0!important}' : '') + '}';
   d.head.appendChild(css);
   function sm(a, b, x) { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); }
   function court(t) { return t.replace(/^(La |Le |Les |L[’'])/, ''); }
@@ -34,6 +40,8 @@
       o._nom = court(b.textContent); [c.querySelector('small'), b, c.querySelector('p')].forEach(function (e) { t.appendChild(e); });
       if (V === 2) b.innerHTML = b.innerHTML.replace(/^(La |Le |Les |L[’'])/, '');
       var sm0 = t.firstElementChild; if (sm0.textContent.length > 26) sm0.classList.add('lg'); sm0.innerHTML = sm0.innerHTML.replace(/av\. J/, 'av.\u00a0J');
+      if (V > 7) { var nm = b.innerHTML; if (V !== 8) t.insertBefore(b, t.firstChild); if (V === 10) t.appendChild(sm0);
+        if (V === 8) { var u = el('div', 'ovr-u'), ph = t.querySelector('p').innerHTML; u.innerHTML = '<b>' + nm + '.</b> ' + ph; t.textContent = ''; t.appendChild(sm0); t.appendChild(u); u.style.marginTop = '14px'; } }
       c.appendChild(t); c.classList.add('ovr');
       if (V === 2) { var l = o._nom.length; t.style.setProperty('--on', (l > 14 ? 58 : 78) + 'px'); t.style.setProperty('--op', Math.min(40, 470 / l) + 'px'); }
     });
@@ -132,7 +140,9 @@
     var ba = H * .955, os = Math.min(1.15, H / 833, W / 1380), t = o.n.firstElementChild;      // le texte : au milieu du sol laissé libre
     if (pet) os = 1; S.style.setProperty('--os', os.toFixed(3));
     if (!o._h || o._hk !== W + '|' + H) { o._hk = W + '|' + H; o._h = t.offsetHeight; }
-    t.style.setProperty('--oy', (hy + (ba - hy) * (V === 1 ? .46 : V === 5 ? .73 : V === 4 ? .66 : .5) - o._h / 2).toFixed(1) + 'px'); t.style.setProperty('--od', (26 * sm(0, 2.2, dd)).toFixed(1) + 'px');
+    t.style.setProperty('--oy', (hy + (ba - hy) * (V === 10 ? .42 : V > 7 ? .5 : V === 1 ? .46 : V === 5 ? .73 : V === 4 ? .66 : .5) - o._h / 2).toFixed(1) + 'px'); t.style.setProperty('--od', (26 * sm(0, 2.2, dd)).toFixed(1) + 'px');
+    if (V === 9) { var p9 = t.querySelector('p'), e1 = sm(.42, .72, dd) * (1 - sm(1.9, 2.5, dd)), e2 = (1 - sm(.12, .38, dd)) * (1 - sm(.3, .6, -dd)); o.n.style.opacity = 1; [0, 1].forEach(function (q) { t.children[q].style.opacity = e1.toFixed(3); }); p9.style.opacity = e2.toFixed(3); }
+    if (V > 7) return;
     if (!POLICE) return; if (V > 5) return bijou(o, i, W, H, cm, dd, a); if (V === 4) return lettres(o, i, st, W, H, cm, dd, a); if (V === 5) return creuse(o, i, W, H, dd, a); if (V !== 1) return;
     var D = Math.min(window.devicePixelRatio || 1, 2), k = [i, W, H, D].join(); if (k !== cle) { cle = k; var q = dessine(o, W, H, hy, D, lieu(i, pet)); q.a = 0; q.y = 0; window.ZNOM = q; }
     var N = window.ZNOM, r = lieu(i, pet), nu = S.classList.contains('znuit'); N.c = nu ? [248, 241, 227] : [42, 36, 30]; N.g = r.g || .26; N.a = a * .94;
