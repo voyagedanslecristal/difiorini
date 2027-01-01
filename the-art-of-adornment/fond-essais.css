@@ -1,0 +1,43 @@
+/* The Art of Adornment · Opinion et Sélection sur un fond grège, pour les distinguer des catégories
+   (demande et choix de Laura-Rachel, 1er janvier 2027). Classe « fo » posée sur <html> dans index.html ; ?fo=0 rend la page d'avant.
+   Un seul fond pour les deux, d'un bord à l'autre de l'écran ; la catégorie qui suit garde son calque beige. */
+html.fo{--fo:#D7CEBF;--fm:#F5EEE0;--fe:#26221E;--fs:#4A453E;--fl:rgba(38,34,30,.75)}
+/* le fond : sous Opinion, prolongé sous la Sélection ; celui de la Sélection est sa propre feuille, qui monte avec elle */
+html.fo #host .pv-ct>.nv:has(>.op0)::before{content:"";position:absolute;left:50%;width:400vw;margin-left:-200vw;top:-60px;bottom:-130px;z-index:-1;background:var(--fo);pointer-events:none}
+html.fo.gp #host .pv-ct>.gp-cq:has(>.n-sel)>.gp-fe{background:var(--fo)!important;-webkit-mask:none!important;mask:none!important;height:auto!important;bottom:-100px!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.fo.gp #host .pv-ct>.gp-cq:has(>.n-sel)>.gp-fe::before{display:none}
+html.fo.gp #host .pv-ct>.gp-cq:has(>.n-sel)>.gp-om{display:none}
+/* Safari coupe aussi en hauteur ce qui dépasse d'un bloc en overflow-x:clip : une bande beige restait au pied de la Sélection ; la page, au-dessus, retient déjà la largeur */
+html.fo #host .pv-ct>.nv:is(:has(>.op0),:has(>.n-sel)){overflow:visible!important}
+html.fo .nv.nv.nv .op0{background-image:none!important}
+html.fo .nv.nv.nv .op0 .hal{display:none!important}
+/* le voile sable qui montait derrière l'œuvre choisie ferait une tache beige sur un autre fond */
+html.fo .nv.nv.nv .op0::before{display:none!important}
+/* les encres */
+html.fo .nv.nv.nv .op0 .mot,html.fo .nv.nv.nv .sx-fin .up-nm{--mo:var(--fm);color:var(--fm)}
+html.fo .nv.nv.nv .op0{--mo:var(--fm);--ink:var(--fe);--dk:var(--fs);--sec:var(--fs);color:var(--fe)}
+html.fo .nv.nv.nv .n-sel{--mo:var(--fm);--ink:var(--fe);--dk:var(--fs);--sec:var(--fs);color:var(--fe)}
+html.fo .nv.nv.nv .op0 .n-tx .t{color:var(--fe)!important}
+html.fo .nv.nv.nv .op0 .n-tx :is(.r,.d){color:var(--fs)!important}
+html.fo .nv.nv.nv .op0 .sc{border-bottom-color:var(--fl)!important}
+html.fo .nv.nv.nv .sx-fin .up-ss{color:var(--fs)}
+/* la feuille de la catégorie qui suit est pleine : la couleur ne transparaît pas en bande sale à son bord */
+html.fo.gp #host .pv-ct>.pv-rs:has(.m-heritage)>.gp-fe{background:#F2EBDC!important}
+/* le collier de perles est une estampe sur papier crème : son papier faisait un rectangle sur le gris (Safari ne fond pas l'image dans la page) ;
+   r-rarity-trait.webp n'a gardé que le dessin */
+html.fo .nv.nv.nv .sx-fin .sx-J .mul{mix-blend-mode:normal!important}
+html.fo .nv.nv.nv .sx-fin .sx-J .mul img[src*="r-rarity"]{content:url(une/r-rarity-trait.webp);filter:none!important}
+/* téléphone : « Un seul titre » et les lettres qui s'encrent */
+@media (max-width:760px){
+html.fo #host .pv-ct>.nv:has(>.op0)::before{top:-80px}
+html.fo .nv.nv.nv .op0 .om-b{--be:var(--fm);color:var(--fe)}
+html.fo .nv.nv.nv .op0 .om-b .om-mot i{color:var(--fm)!important}
+html.fo .nv.nv.nv .op0 .om-b[data-k=gold] .om-mot .g1,html.fo .nv.nv.nv .op0 .om-b[data-k=self] .om-mot .g2,html.fo .nv.nv.nv .op0 .om-b[data-k=icon] .om-mot .g3{color:var(--fe)!important}
+html.fo .nv.nv.nv .op0 .om-b :is(.om-r,.om-d){color:var(--fs)}
+html.fo .nv.nv.nv .op0 .om-b .om-sc{border-bottom-color:var(--fl)}
+html.fo .nv.nv.nv .op0 .om-ti i{background:var(--fs);opacity:.45}
+html.fo .nv.nv.nv .op0 .om-ti i.on{background:var(--fe);opacity:1}
+html.fo .nv.nv.nv .op0 .om-b .om-t{color:var(--fe)!important}
+html.fo #host .pv-ct .tu-cr{color:var(--fs)!important}
+html.fo .nv.nv.nv .sx-fin .sx-J{z-index:auto;will-change:auto}html.fo .nv.nv.nv .sx-fin .sx-T{z-index:0}
+}
