@@ -79,14 +79,9 @@ html.deb :is(.p figure,.sc){animation:ap-f 1.3s cubic-bezier(.2,.7,.2,1) .3s bot
 @media (max-width:760px){.b nav{gap:22px}}
 :lang(zh) .v .g{gap:0}
 
-/* Contact : essais ?ct=1 à 3, deuxième tour */
-.ct.c{padding-bottom:calc(110*var(--u))}.ct .cq p{max-width:calc(655*var(--u))}
-.ct-im{position:absolute;top:0;bottom:0;right:calc((var(--L) - 100vw)/2);width:calc(430*var(--u) + (100vw - var(--L))/2);overflow:hidden}.ct-im img{display:block;width:100%;height:100%;object-fit:cover}
-.ct:is(.ct-1,.ct-2){min-height:calc(690*var(--u));margin-bottom:0}.ct:is(.ct-1,.ct-2) .g{width:calc(790*var(--u))}.ct-1 .ct-im img{object-position:45% 20%}.ct-2 .ct-im img{object-position:54% 50%}
-.ct:is(.ct-1,.ct-2) .cq{padding-top:calc(84*var(--u))}
-body:has(.ct-im) .f{margin-top:0}
-.ct-3 .cq{width:100%;row-gap:calc(40*var(--u));padding-top:calc(56*var(--u))}.ct-3 .m{font-size:calc(128*var(--u));line-height:1;margin:calc(10*var(--u)) 0 calc(16*var(--u))}
-@media (max-width:760px){.ct.c{padding-bottom:56px}.ct .cq p{max-width:none;padding-right:0!important}.ct:is(.ct-1,.ct-2) .cq{padding-top:28px}
-  .ct .ct-im{position:relative;right:auto;width:100vw;margin:36px -20px -56px;height:112vw;order:3}.ct:is(.ct-1,.ct-2) .g{width:auto}
-  .ct:is(.ct-1,.ct-2){display:flex;flex-direction:column}.ct-2 .ct-im img{object-position:58% 50%}
-  .ct-3 .cq{padding-top:30px;row-gap:40px}.ct-3 .m{font-size:9.6vw;margin:6px 0 10px}}
+/* Contact : essais ?ct=1 à 4, un autre camée à la place de l'intaille */
+.sc-auguste{width:calc(246*var(--u));right:calc(182*var(--u));top:calc(236*var(--u));rotate:5deg}
+.sc-tassie{width:calc(246*var(--u));right:calc(182*var(--u));top:calc(236*var(--u));rotate:5deg}
+.sc-meduse{width:calc(300*var(--u));right:calc(150*var(--u));top:calc(206*var(--u));rotate:4deg}
+.sc-aurore{width:calc(372*var(--u));right:calc(110*var(--u));top:calc(250*var(--u));rotate:-5deg}
+@media (max-width:760px){.ct .cq>div:last-child p{padding-right:0}.ct.c{padding-bottom:258px}.ct .sc{top:auto;bottom:40px;width:156px;right:calc(50% - 78px)}.ct .sc-meduse{width:172px;right:calc(50% - 86px)}.ct .sc-aurore{width:262px;right:calc(50% - 131px);bottom:46px}}

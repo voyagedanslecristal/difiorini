@@ -68,23 +68,23 @@
   if (!TX[l]) { l = (navigator.language || 'en').slice(0, 2).toLowerCase(); if (!TX[l]) l = 'en'; }
   function grand(s, id, h) { var n = 0; return '<' + h + ' class="g" id="' + id + '" aria-label="' + s + '">' + Array.from(s.toLocaleUpperCase()).map(function (c) { return c === ' ' ? '<i class="sp"></i>' : '<i style="--i:' + (n++) + '">' + c + '</i>'; }).join('') + '</' + h + '>'; }
   function contact() { return CT[l].map(function (c) { return '<div><p class="et">' + c[0] + '</p><a class="m" href="mailto:' + c[1] + '@' + DOM + '">' + c[1] + '<wbr>@' + DOM + '</a><p>' + c[2] + '</p></div>'; }).join(''); }
-  /* Contact : ESSAIS ?ct=1 à 3 (janvier 2027, deuxième tour) ; sans ?ct, l'intaille. 1 les mains de la princesse de Broglie, 2 la chambre au clair de lune, 3 rien que les adresses */
-  var ESS = PG && /[?&]ct=([1-3])/.exec(location.search), OC = ESS && {
-    fr: ['Jean-Auguste-Dominique Ingres, La Princesse de Broglie, détail, huile sur toile, 1851-1853.', 'Vilhelm Hammershøi, Clair de lune, Strandgade 30, huile sur toile, 1900-1906.'],
-    en: ['Jean Auguste Dominique Ingres, Princesse de Broglie, detail, oil on canvas, 1851–53.', 'Vilhelm Hammershøi, Moonlight, Strandgade 30, oil on canvas, 1900–1906.'],
-    it: ['Jean-Auguste-Dominique Ingres, La principessa de Broglie, particolare, olio su tela, 1851-1853.', 'Vilhelm Hammershøi, Chiaro di luna, Strandgade 30, olio su tela, 1900-1906.'],
-    zh: ['让-奥古斯特-多米尼克·安格尔，《布罗伊公主》（局部），布面油画，1851至1853年。', '维尔海姆·哈莫修依，《月光，斯特兰德街30号》，布面油画，1900至1906年。']
+  /* Contact : ESSAIS ?ct=1 à 4 (janvier 2027, troisième tour), un autre camée à la place de l'intaille ; sans ?ct, l'intaille */
+  var ESS = PG && /[?&]ct=([1-4])/.exec(location.search), OV = [0, ['auguste', 933, 1200], ['meduse', 1043, 1200], ['tassie', 892, 1100], ['aurore', 1200, 833]], OC = ESS && {
+    fr: ['L’empereur Auguste, camée sur sardonyx. Rome, vers 41-54.', 'Benedetto Pistrucci, tête de Méduse, camée sur jaspe rouge, 1840-1850, monture de Carlo Giuliano, vers 1860.', 'James Tassie, le tsarévitch Paul et Maria Feodorovna, camée de verre, 1791.', 'L’Aurore conduisant son char, camée sur sardonyx. Rome, Ier siècle av. J.-C. – Ier siècle.'],
+    en: ['The emperor Augustus, sardonyx cameo. Roman, ca. 41–54 CE.', 'Benedetto Pistrucci, head of Medusa, red jasper cameo, 1840–50, mount by Carlo Giuliano, ca. 1860.', 'James Tassie, Tsarevich Paul and Maria Feodorovna, glass cameo, 1791.', 'Aurora driving her chariot, sardonyx cameo. Roman, 1st century BCE–1st century CE.'],
+    it: ['L’imperatore Augusto, cammeo in sardonica. Roma, 41-54 circa.', 'Benedetto Pistrucci, testa di Medusa, cammeo in diaspro rosso, 1840-1850, montatura di Carlo Giuliano, 1860 circa.', 'James Tassie, lo zarevič Paolo e Maria Feodorovna, cammeo in vetro, 1791.', 'L’Aurora sul suo carro, cammeo in sardonica. Roma, I secolo a.C. – I secolo d.C.'],
+    zh: ['奥古斯都皇帝，缠丝玛瑙浮雕。罗马，约公元41至54年。', '贝内代托·皮斯特鲁奇，美杜莎头像，红碧玉浮雕，1840至1850年；卡洛·朱利亚诺镶座，约1860年。', '詹姆斯·塔西，保罗皇储与玛丽亚·费奥多罗芙娜，玻璃浮雕，1791年。', '驾车的曙光女神，缠丝玛瑙浮雕。罗马，公元前1世纪至公元1世纪。']
   }, OM = { fr: ' The Metropolitan Museum of Art, New York. Domaine public.', en: ' The Metropolitan Museum of Art, New York. Public domain.', it: ' The Metropolitan Museum of Art, New York. Pubblico dominio.', zh: '纽约大都会艺术博物馆藏。公有领域。' };
   function oeuvre() {
-    if (!ESS) return '<img class="sc" src="../une/v-intaille.webp" width="571" height="790" alt="">';
-    return ESS[1] === '1' ? '<div class="ct-im"><img src="c-broglie.webp" width="1400" height="1766" alt=""></div>' : ESS[1] === '2' ? '<div class="ct-im"><img src="c-lune.webp" width="2600" height="2062" alt=""></div>' : '';
+    var o = ESS ? OV[ESS[1]] : 0;
+    return o ? '<img class="sc sc-' + o[0] + '" src="c-' + o[0] + '.webp" width="' + o[1] + '" height="' + o[2] + '" alt="">' : '<img class="sc" src="../une/v-intaille.webp" width="571" height="790" alt="">';
   }
   function page() {
     var t = TX[l], u = t.ui, x = FX[l];
     H.lang = l === 'zh' ? 'zh-Hans' : l; document.title = (CPT ? VC[l][0] : u[PG ? 1 : 0]) + ' · The Art of Adornment';
     /* la barre : les deux pages, celle où l'on est à l'encre */
     document.querySelector('.b nav').innerHTML = '<a href="' + (PG || CPT ? '../a-propos/"' : '#a-propos" aria-current="page"') + '>' + u[0] + '</a><a href="' + (PG ? '#contact" aria-current="page"' : '../contact/"') + '>' + u[1] + '</a><a href="' + (CPT ? '#votre-compte" aria-current="page"' : '../votre-compte/"') + '>' + VC[l][0] + '</a>';
-    M.innerHTML = CPT ? offre() : PG ? '<section class="c' + (ESS ? ' ct ct-' + ESS[1] : '') + '">' + grand(u[1], 'contact', 'h1') + oeuvre() +
+    M.innerHTML = CPT ? offre() : PG ? '<section class="c' + (ESS ? ' ct' : '') + '">' + grand(u[1], 'contact', 'h1') + oeuvre() +
       '<div class="cq">' + contact() + '</div></section>' :
       '<section class="p">' + grand(u[0], 'a-propos', 'h1') +
       '<figure><img src="../une/ap-portrait.webp" srcset="../une/ap-portrait-m.webp 900w, ../une/ap-portrait.webp 1500w" sizes="(max-width:760px) 92vw, 40vw" width="1500" height="1875" alt="' + x[5] + '"></figure>' +
@@ -92,7 +92,7 @@
       '<section class="s">' + t.suite.map(function (s) { return '<div><h3>' + s[0] + '</h3><div>' + s[1].map(function (p) { return '<p>' + p + '</p>'; }).join('') + '</div></div>'; }).join('') + '</section>';
     F.innerHTML = '<a class="wm" href="../" aria-label="The Art of Adornment">The Art <i>of</i> Adornment</a>' +
       '<p class="li"><a href="../">' + x[0] + '</a><a href="../lexique/#encyclopedie">' + x[1] + '</a><a href="../lexique/pierres/">' + x[2] + '</a><a href="' + (PG ? '../a-propos/' : '../contact/') + '">' + u[PG ? 0 : 1] + '</a></p>' +
-      '<div class="fc">' + (CPT ? '<p>' + VC[l][1] + '</p>' : PG ? '<p>' + (ESS ? (OC[l][ESS[1] - 1] || '') + (OC[l][ESS[1] - 1] ? OM[l] : '') : x[3]) + '</p>' : '') + '<p>' + x[4] + '</p><p>© The Art of Adornment' + VILLE[l] + '</p></div>';
+      '<div class="fc">' + (CPT ? '<p>' + VC[l][1] + '</p>' : PG ? '<p>' + (ESS ? OC[l][ESS[1] - 1] + OM[l] : x[3]) + '</p>' : '') + '<p>' + x[4] + '</p><p>© The Art of Adornment' + VILLE[l] + '</p></div>';
     document.querySelectorAll('.lg button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.l === l ? 'true' : 'false'); });
     ajuste();
   }
