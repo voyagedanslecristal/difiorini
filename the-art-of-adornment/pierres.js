@@ -60,8 +60,6 @@
     lancer(pi, L);
   }
 
-  /* essais du 1er janvier, « plus élégant » : ?np=1 la pierre posée sur son nom, ?np=2 le nom en regard */
-  var NP = (location.search.match(/[?&]np=([12])/) || [])[1]; if (NP) document.documentElement.classList.add('np-' + NP);
   function lancer(pi, L) {
     if (scene) scene.fin = true;
     var S = scene = { fin: false, vu: false, cur: 0, dep: 0, mx: 0, my: 0, ax: 0, ay: 0, ang: null, inc: .72, va: .5, vi: 0, tire: false, main: false, lache: -99, px: 0, py: 0, der: null };
@@ -69,20 +67,21 @@
     C.forEach(function (c) { c.width = c.height = Math.min(820, Math.round((innerWidth < 761 ? Math.min(280, +c.dataset.px) : +c.dataset.px) * dpr)); });
     var horloge = function () { return window.LP_CLOCK != null ? window.LP_CLOCK : performance.now() / 1000; };
     var gn = pi.querySelector('.lp-gn'), et = pi.querySelector('.lp-et'), sn = pi.querySelector('.lp-sn');
-    /* le nom géant garde la teinte de sa pierre, mais toujours à la même profondeur : 4 pour 1 environ sur le grège, du diamant à la perle (1er janvier) */
-    function encre(c) {
-      var Y = .12, y = .2126 * c[0] + .7152 * c[1] + .0722 * c[2], gris = [1.14, .98, .78].map(function (v) { return v * Y; }), k = .6, t = c.map(function (v) { return v * Y / y; }), m = Math.max.apply(0, t);
-      if (m > .4) k = Math.min(k, (.4 - Y) / (m - Y));
+    /* la teinte du nom géant : la couleur de la pierre, adoucie de gris, ramenée à la même profondeur pour les treize (Y : clarté, k : part de la couleur) */
+    function encre(c, Y, k) {
+      var y = .2126 * c[0] + .7152 * c[1] + .0722 * c[2], gris = [1.14, .98, .78].map(function (v) { return v * Y; }), t = c.map(function (v) { return v * Y / y; }), m = Math.max.apply(0, t);
+      if (m > .62) k = Math.min(k, (.62 - Y) / (m - Y));
       return t.map(function (v, i) { return v * k + gris[i] * (1 - k); });
     }
-    function teinte(n) { var c = MOTEUR.couleur(n); pi.style.setProperty('--lp-c', rgb(c, 1.1)); pi.style.setProperty('--lp-n', rgb(encre(c))); }
+    /* essais de couleur du 1er janvier : ?nc=1 teinte douce, 2 teinte sombre presque noire, 3 noir, 4 ivoire d'Opinion, 5 grège profond */
+    var NC = (location.search.match(/[?&]nc=([1-5])/) || [])[1];
+    function teinte(n) {
+      var c = MOTEUR.couleur(n); pi.style.setProperty('--lp-c', rgb(c, 1.1));
+      if (NC) pi.style.setProperty('--lp-n', { 1: rgb(encre(c, .27, .5)), 2: rgb(encre(c, .035, .6)), 3: '#171412', 4: '#F5EEE0', 5: '#8E8475' }[NC]);
+    }
     function sel(i, t) {
       if (i !== S.cur) { S.inc = .72; S.va = .5; S.vi = 0; S.main = false; }
       S.cur = i; S.dep = t; [].forEach.call(pi.querySelectorAll('[data-i]'), function (e) { e.classList.toggle('on', +e.dataset.i === i); });
-      if (gn && NP && innerWidth > 760) {
-        var fa = pi.querySelector('.lp-tx .on .lp-fa');
-        gn.style.fontSize = ''; gn.innerHTML = '<span>' + esc(L[i]) + '</span>' + (fa ? '<small>' + esc(fa.textContent) + '</small>' : '');
-      } else
       if (gn) { gn.textContent = L[i]; gn.style.fontSize = '100px'; var w = gn.offsetWidth, W = sn.clientWidth || sn.parentNode.clientWidth; gn.style.fontSize = Math.min(250, 100 * W * .985 / w) + 'px'; }
       teinte(L[i]);
     }
