@@ -48,7 +48,7 @@ html.ev .ev-m :is(.iv-m i,.bz-l1,.bz-l1 i,.mj,.mj i){transform:none!important;tr
    l'enseigne à gauche, les huit lieux et leur année dessous, l'entrée à droite. Une lueur, sans bord, glisse sous le tableau où l'on est (tableau.js) ───────── */
 html.ev-v #host .vtb{--iv:#FBF5E8;--vl:calc(100% - 2*var(--ev-m,18px) - 76*var(--tu,1px))}
 /* fenêtre basse : la bande de gauche s'élargit pour l'encart écrit en seconde ligne (fil.js) ; la lame commence après elle */
-html.ev-v.fv:has(.fv-b.fv-se) #host .vtb{--ev-m:calc(var(--fv-n) + 56px)}
+html.ev-v.fv:has(.fv-b.fv-se) #host .vtb{--ev-m:calc(var(--fv-n) + 45px)}
 html.ev-v #host .vtb .ev-t{position:absolute;z-index:3;left:var(--ev-m,18px);right:var(--ev-m,18px);bottom:calc(16*var(--tu,1px));height:calc(86*var(--tu,1px));border-radius:14px;pointer-events:none;opacity:0;transition:opacity .9s;
   background:linear-gradient(180deg,rgba(30,20,12,.02),rgba(30,20,12,.1));-webkit-backdrop-filter:blur(var(--vf,3.6px)) brightness(.64) saturate(1.3);backdrop-filter:blur(var(--vf,3.6px)) brightness(.64) saturate(1.3);box-shadow:0 0 22px rgba(20,10,4,.22)}
 /* 9 h 44, Laura-Rachel : « il y a un trait blanc étrange autour ». Aucun contour : le verre se devine à la peinture qui s'y adoucit, à son ombre, et à une lueur diffuse qui descend du haut */
