@@ -196,6 +196,8 @@
     function hautDe() { return Hh * .72 * (tel ? .8 : 1); }
     function lireDefil() { var r = v.getBoundingClientRect(), p = (Math.min(innerHeight - Hh * k, haut()) - r.top) / k / hautDe(); prog = Math.max(0, Math.min(total(), p)); }
     function haut() { return innerWidth < 760 ? 52 : 48; }
+    /* la feuille volante (volantes.css) réduit le tableau autour de son centre : le haut qu'il aura une fois déployé */
+    function cime() { var r = v.getBoundingClientRect(); return (r.top + r.bottom - v.offsetHeight * k) / 2; }
     function scene(p) { var pas = ALLER + ARRET, i = Math.min(N - 1, Math.floor(p / pas)), q = Math.min(1, (p - i * pas) / ALLER), a = i ? but(i - 1) : depart(), b = but(i), c = entre(a, b, q);
       /* à l'arrêt, on continue d'avancer, à peine ; devant le miroir, on y entre */
       var ar = Math.max(0, Math.min(1, (p - i * pas - ALLER) / ARRET)), gl = i === N - 1 && EC !== 1 && !CQ ? .2 : .05; function pousse(c, a) { if (!a) return c; c.s *= 1 - gl * a; return borne(c); }
@@ -217,21 +219,21 @@
 
     /* ───── au clic : treize étapes ───── */
     function aller(i) { var a = cam, b = i < 0 ? depart() : but(i), d = Math.hypot(a.x - b.x, a.y - b.y) / (W * a.s) + Math.abs(Math.log(a.s / b.s)); cur = i; decoupe(i); decoupe(i + 1); feuille(-1); an.classList.remove('on'); v.classList.toggle('tb-dep', i >= 0); vol = { a: { x: a.x, y: a.y, s: a.s, f: a.f, t: a.t, l: a.l, r: a.r }, b: b, q: 0, d: calme ? .01 : Math.min(3, 1.5 + d * .75) };
-      charge2(); var r = v.getBoundingClientRect(); if (i >= 0 && Math.abs(r.top - haut()) > 3) scrollBy({ top: r.top - haut(), behavior: calme ? 'auto' : 'smooth' }); marche(); }
-    function sous(e) { var r = cv.getBoundingClientRect(), x = cam.x + ((e.clientX - r.left) / k - W / 2) * cam.s, y = cam.y + ((e.clientY - r.top) / k - Hh / 2) * cam.s, m = -1, dm = 1.5; LI.forEach(function (t, i) { var a = (x - t[1]) / t[3], b = (y - t[2]) / t[4], d = a * a + b * b; if (d < dm) { dm = d; m = i; } }); return m; }
+      charge2(); var ci = cime(); if (i >= 0 && Math.abs(ci - haut()) > 3) scrollBy({ top: ci - haut(), behavior: calme ? 'auto' : 'smooth' }); marche(); }
+    function sous(e) { var r = cv.getBoundingClientRect(), kv = r.width / W || k, x = cam.x + ((e.clientX - r.left) / kv - W / 2) * cam.s, y = cam.y + ((e.clientY - r.top) / kv - Hh / 2) * cam.s, m = -1, dm = 1.5; LI.forEach(function (t, i) { var a = (x - t[1]) / t[3], b = (y - t[2]) / t[4], d = a * a + b * b; if (d < dm) { dm = d; m = i; } }); return m; }
     q1('.tb-pa', v).addEventListener('click', function () { if (defile) scrollBy({ top: v.getBoundingClientRect().bottom - haut(), behavior: 'auto' }); else aller(-1); });
     if (!defile) {
       q1('.tb-en', v).addEventListener('click', function (e) { e.stopPropagation(); aller(0); });
       cv.addEventListener('click', function (e) { var i = sous(e); if (i >= 0 && i !== cur) aller(i); else if (cur >= 0) aller(-1); });
-      cv.addEventListener('pointermove', function (e) { if (e.pointerType === 'touch' || vol) return; var i = sous(e); cv.style.cursor = i >= 0 ? 'pointer' : cur >= 0 ? 'zoom-out' : ''; if (i >= 0 && i !== cur && cur < 0) { var r = pin.getBoundingClientRect(); an.firstChild.textContent = tx(LI[i])[0]; an.style.transform = 'translate(' + (e.clientX - r.left) / k + 'px,' + (e.clientY - r.top) / k + 'px)'; an.classList.add('on'); } else an.classList.remove('on'); });
+      cv.addEventListener('pointermove', function (e) { if (e.pointerType === 'touch' || vol) return; var i = sous(e); cv.style.cursor = i >= 0 ? 'pointer' : cur >= 0 ? 'zoom-out' : ''; if (i >= 0 && i !== cur && cur < 0) { var r = pin.getBoundingClientRect(); an.firstChild.textContent = tx(LI[i])[0]; an.style.transform = 'translate(' + (e.clientX - r.left) * W / r.width + 'px,' + (e.clientY - r.top) * W / r.width + 'px)'; an.classList.add('on'); } else an.classList.remove('on'); });
       cv.addEventListener('pointerleave', function () { an.classList.remove('on'); });
       fis.forEach(function (f, i) { q1('.cb-x', f).addEventListener('click', function () { aller(-1); }); q1('.cb-pr', f).addEventListener('click', function () { aller((i + N - 1) % N); }); q1('.cb-su', f).addEventListener('click', function () { if (SERIE && i === N - 1) change((no + 1) % SERIE.length); else aller((i + 1) % N); }); });
       addEventListener('keydown', function (e) { if (mort || cur < 0) return; if (e.key === 'Escape') aller(-1); if (e.key === 'ArrowRight') aller((cur + 1) % N); if (e.key === 'ArrowLeft') aller((cur + N - 1) % N); });
     }
     /* d'un tableau à l'autre : l'ancien reste affiché, le temps que le suivant soit prêt, puis s'efface */
-    function change(n) { if (mort || n === no) return; sale = true; dessine(); var o = document.createElement('canvas'), y0 = v.getBoundingClientRect().top; o.className = 'tb-anc'; o.width = cv.width; o.height = cv.height; o.getContext('2d').drawImage(cv, 0, 0); o.style.height = Hh + 'px'; mort = true; cancelAnimationFrame(raf); if (VR) VR.meurt();
+    function change(n) { if (mort || n === no) return; sale = true; dessine(); var o = document.createElement('canvas'), y0 = cime(); o.className = 'tb-anc'; o.width = cv.width; o.height = cv.height; o.getContext('2d').drawImage(cv, 0, 0); o.style.height = Hh + 'px'; mort = true; cancelAnimationFrame(raf); if (VR) VR.meurt();
       var pe = g.getExtension('WEBGL_lose_context'); if (pe) pe.loseContext(); v.classList.remove('tb-dep', 'tb-ded', 'tb-la'); B.pret = function () { o.classList.add('fin'); setTimeout(function () { o.remove(); }, 1500); };
-      monte(v, B, n); q1('.tb-pin', v).appendChild(o); var bt = $('.tb-sr button', v)[n]; if (bt) bt.focus({ preventScroll: true }); if (Math.abs(y0 - haut()) < innerHeight) scrollBy({ top: v.getBoundingClientRect().top - haut(), behavior: calme ? 'auto' : 'smooth' }); }
+      monte(v, B, n); q1('.tb-pin', v).appendChild(o); var bt = $('.tb-sr button', v)[n]; if (bt) bt.focus({ preventScroll: true }); if (Math.abs(y0 - haut()) < innerHeight) scrollBy({ top: cime() - haut(), behavior: calme ? 'auto' : 'smooth' }); }
     if (SERIE) { var sr = q1('.tb-sr', v), la1 = q1('[aria-current]', sr); sr.scrollLeft = la1.offsetLeft - (sr.clientWidth - la1.offsetWidth) / 2; $('.tb-sr button', v).forEach(function (b, i) { b.addEventListener('click', function () { change(i); }); }); window.TB_CHANGE = change; lentille(sr, la1); }
     /* 31 décembre : une lueur sous le tableau où l'on est ; elle glisse sous celui que l'on désigne, et repart de là quand le tableau change */
     function lentille(sr, la) { var e = q1('.tb-len', sr);
@@ -246,7 +248,7 @@
     /* au téléphone, la hauteur de la fenêtre quand la barre du navigateur est dépliée : elle ne change pas pendant qu'on défile */
     function petite() { var s = document.createElement('div'); s.style.cssText = 'position:fixed;left:0;top:0;width:0;height:100vh;height:100svh;visibility:hidden'; document.body.appendChild(s); var h = Math.min(s.offsetHeight || innerHeight, innerHeight); s.remove(); return h; }
     var larg = 0;
-    function geo() { if (mort) return; k = v.getBoundingClientRect().width / v.offsetWidth || 1; tel = innerWidth < 760; var h = ((tel ? petite() : innerHeight) - haut()) / k; larg = innerWidth; pin.style.height = h + 'px'; pin.style.top = haut() / k + 'px'; W = pin.clientWidth; Hh = h; unite = tel ? W / 700 : W / 1626 * (W / Hh > 1.55 ? .86 : 1); v.style.setProperty('--tu', unite + 'px');
+    function geo() { if (mort) return; k = v.parentNode.getBoundingClientRect().width / v.parentNode.offsetWidth || 1; tel = innerWidth < 760; var h = ((tel ? petite() : innerHeight) - haut()) / k; larg = innerWidth; pin.style.height = h + 'px'; pin.style.top = haut() / k + 'px'; W = pin.clientWidth; Hh = h; unite = tel ? W / 700 : W / 1626 * (W / Hh > 1.55 ? .86 : 1); v.style.setProperty('--tu', unite + 'px');
       dpr = Math.min(tel ? 1.6 : 1.5, (devicePixelRatio || 1) * k); if (window.TB_DPR) dpr = window.TB_DPR; cv.width = Math.round(W * dpr); cv.height = Math.round(Hh * dpr);
       if (defile) v.style.height = Hh + total() * hautDe() + 'px'; if (cur < 0) { cam = depart(); vol = null; } else { cam = but(cur); vol = null; } titres(); feuillets(); pages(); lis = -1; sale = true; voir(); }
     function voir() { if (mort) return; var r = v.getBoundingClientRect(), vh = innerHeight; vu = r.bottom > -40 && r.top < vh + 40; if (!defile && !vu && cur >= 0) { cur = -1; vol = null; feuille(-1); cam = depart(); v.classList.remove('tb-dep'); sale = true; }   /* quand on est passé à la suite, le tableau se referme */

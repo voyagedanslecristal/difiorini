@@ -1,22 +1,13 @@
 /* The Art of Adornment · LES FEUILLES VOLANTES, 1er janvier 2027. Laura-Rachel : « quand on arrive sur voyage puis cabinet, on passe à des sections "volantes", indépendantes de toute grande catégorie. Comment le signifier visuellement ? »
-   Les rubriques et leurs encarts vont d'un bord à l'autre de la fenêtre ; ces deux visites n'y touchent plus : deux feuilles détachées, posées l'une après l'autre sur le papier clair (vl-f).
-   Dans la barre de gauche, les cinq rubriques se retirent et laissent la place à ces deux noms, de même rang (vl-b, volantes.js). À partir de 1100 px. ?vl=1 : les feuilles, ?vl=2 : la barre, ?vl=3 : les deux. */
-@media (min-width:1100px){
-  html.vl-f{--vl-s:.925}
-  /* le papier clair des rubriques remonte derrière les deux feuilles, comme un nouveau calque */
-  html.vl-f.gr #host .pv-ct>.nv:has(.vit)::before{top:0;background:#F0E7D6;box-shadow:0 -10px 30px -12px rgba(70,48,20,.22)}
-  html.vl-f #host .pv-ct>.nv:has(.vit) :is(.vtb,.vit){transform:translateX(calc(var(--fv-n,15px)*1.1)) scale(var(--vl-s));transform-origin:50% 50%;transition:transform 1s cubic-bezier(.3,.1,.2,1),box-shadow .8s;box-shadow:0 2px 5px rgba(60,40,15,.16),0 26px 60px -18px rgba(60,40,15,.42)}
-  html.vl-f #host .pv-ct>.nv:has(.vit) .vit{background:var(--gr,#D7CEBF)!important;margin-top:-28px!important}
-  /* entré dans le tableau, la peinture reprend toute la fenêtre */
-  html.vl-f #host .pv-ct>.nv:has(.vit) .vtb.tb-dep{transform:none;box-shadow:none}
-  /* la barre */
-  html.vl-b .fv-a :is(.fv-n,.fv-e,.fv-r){transition:opacity .45s}
-  html.vl-ici .fv-a :is(.fv-n,.fv-e,.fv-r){opacity:0!important;pointer-events:none!important}
-  .fv-a .vl-n{color:#5A4F42;padding:0 4px!important;font:400 clamp(11px,.8vw,12.5px)/1 'Libre Caslon Text','Noto Serif SC',serif;letter-spacing:.15em;text-transform:uppercase;opacity:0;pointer-events:none;transition:opacity .45s,color .5s}
-  html.vl-ici.fv-vu .fv-a .vl-n{opacity:1;pointer-events:auto;transition:opacity .6s .3s,color .5s}
-  .fv-a .vl-n span{padding:0 5px}
-  .fv-a .vl-n.on{color:#A12C1C}
-  .fv-a .vl-r{position:absolute;left:calc(var(--fv-x) - .5px);top:0;width:2px;height:1px;background:#A12C1C;transform-origin:0 0;opacity:0;transition:opacity .4s,transform .9s cubic-bezier(.3,.1,.2,1)}
-  html.vl-ici .fv-a .vl-r{opacity:1}
-}
-@media (prefers-reduced-motion:reduce){html.vl-f #host .pv-ct>.nv:has(.vit) :is(.vtb,.vit){transition:none}}
+   Choisi : « Feuilles détachées seules ». Les rubriques et leurs encarts vont d'un bord à l'autre de la fenêtre ; ces deux visites n'y touchent plus : deux feuilles posées l'une après l'autre sur le papier clair.
+   La barre de gauche ne change pas (refusé : elle n'affichait plus que ces deux noms). Classe vl posée par index.html ; ?vl=0 la retire. */
+html.vl{--vl-s:.95;--vl-x:0px;--vl-m:-10px}
+@media (min-width:761px){html.vl{--vl-s:.925;--vl-m:-28px}}
+@media (min-width:1100px){html.vl.fv{--vl-x:calc(var(--fv-n,15px)*1.1)}html.vl.fv:has(.fv-b.fv-se){--vl-x:calc(var(--fv-n,15px)*1.5)}}
+/* le papier clair des rubriques remonte derrière les deux feuilles, comme un nouveau calque */
+html.vl.gr #host .pv-ct>.nv:has(.vit)::before{top:0;background:#F0E7D6;box-shadow:0 -10px 30px -12px rgba(70,48,20,.22)}
+html.vl #host .pv-ct>.nv:has(.vit) :is(.vtb,.vit){transform:translateX(var(--vl-x)) scale(var(--vl-s));transform-origin:50% 50%;transition:transform 1s cubic-bezier(.3,.1,.2,1),box-shadow .8s;box-shadow:0 2px 5px rgba(60,40,15,.16),0 26px 60px -18px rgba(60,40,15,.42)}
+html.vl #host .pv-ct>.nv:has(.vit) .vit{background:var(--gr,#D7CEBF)!important;margin-top:var(--vl-m)!important}
+/* entré dans le tableau, la peinture reprend toute la fenêtre */
+html.vl #host .pv-ct>.nv:has(.vit) .vtb.tb-dep{transform:none;box-shadow:none}
+@media (prefers-reduced-motion:reduce){html.vl #host .pv-ct>.nv:has(.vit) :is(.vtb,.vit){transition:none}}
