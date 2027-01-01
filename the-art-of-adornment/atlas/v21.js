@@ -187,6 +187,20 @@
       var q = c.createRadialGradient(0, 0, 0, 0, 0, LU[2]); q.addColorStop(0, '#fff'); q.addColorStop(.56, '#fff'); q.addColorStop(.78, 'rgba(255,255,255,.5)'); q.addColorStop(1, 'rgba(255,255,255,0)');
       c.fillStyle = q; c.fillRect(-LU[2], -LU[2], 2 * LU[2], 2 * LU[2]); c.restore();
     }
+    /* le raccord : sur ses douze derniers pixels, la lumière du cadre s'éteint pendant que celle de la toile s'allume, et les deux superposées redonnent exactement la même clarté.
+       Bord à bord, il restait un filet vertical, clair ou sombre selon la façon dont le navigateur arrondit le bord du cadre (« le bas semble être coupé ») */
+    var RA = 12;
+    /* vu de près, la carte couvre la scène : la toile n'entre pas dans le cadre (sa lumière passerait par-dessus la carte), elle part de son bord */
+    function pres() { var m = st && st.querySelector('#mp-cz'); if (!m) return false; var c = getComputedStyle(m); return c.display !== 'none' && c.visibility !== 'hidden' && +c.opacity > 0; }
+    function fondu(x0, H, sens) {   /* sens : la largeur de la toile, ou 0 pour le cadre */
+      var a = Math.floor(x0 - RA), w = sens || RA + 12, o = document.createElement('canvas'), x = o.getContext('2d'), d, i, j; if (sens) a = x0 - RA; o.width = w; o.height = H; o._x = a; d = x.createImageData(w, H);
+      for (j = 0; j < H; j++) for (i = 0; i < w; i++) {
+        var t = Math.max(0, Math.min(1, (a + i + .5 - x0 + RA) / RA)), q = Math.hypot((a + i + .5 - LU[0]) / LU[4], (j + .5 - LU[1]) / LU[2]), l = q < .56 ? 1 : q < .78 ? 1 - (q - .56) / .44 : q < 1 ? (1 - q) / .44 : 0, n = (j * w + i) * 4;
+        d.data[n] = d.data[n + 1] = d.data[n + 2] = 255; d.data[n + 3] = Math.round(255 * (1 - Math.pow(1 - l, sens ? t : 1 - t)));
+      }
+      x.putImageData(d, 0, 0); return o;
+    }
+    var FB = null, FK = '';
     function f() {
       var r = root(); st = r && r.getElementById('stage'); if (!st) return; var b = st.getBoundingClientRect(), z = b.width / (st.offsetWidth || 1); if (!b.width) return;
       var w = window.__IMM || window.innerWidth < 760 ? 0 : P.large(), dr = w ? Math.ceil((window.innerWidth - b.right + w / P.echelle()) / z) : 0;
@@ -194,9 +208,9 @@
         /* la lumière du globe : à gauche, la même qu'avant ; la moitié droite s'étire jusqu'au bord. Peinte d'un seul tenant (deux fonds CSS côte à côte laissent un filet entre eux) */
         if (!r.getElementById('v21-dr')) { var s = document.createElement('style'); s.id = 'v21-dr'; s.textContent = '#stage.v21dr{background:none!important}#v21lum{position:absolute;left:0;top:0;width:calc(100% + 8px);height:100%;pointer-events:none;display:none}#stage.v21dr #v21lum{display:block}'; r.appendChild(s); }
         var cs = getComputedStyle(st), n = function (p) { return parseFloat(cs.getPropertyValue(p)) || 0; }, W = st.offsetWidth, H = st.offsetHeight, l = r.getElementById('v21lum');
-        LU = [Math.round(n('--mp-cx') || W / 2), n('--mp-cy'), n('--mp-ry'), n('--mp-rx')]; LU.push(W - LU[0] + dr); var k = LU.join('|') + '|' + W + '|' + H;
+        LU = [Math.round(n('--mp-cx') || W / 2), n('--mp-cy'), n('--mp-ry'), n('--mp-rx')]; LU.push(W - LU[0] + dr); var x0 = (window.innerWidth - b.left) / z, k = LU.join('|') + '|' + W + '|' + H + '|' + x0.toFixed(2) + '|' + (RA = pres() ? 0 : 12);
         if (!l) { l = document.createElement('canvas'); l.id = 'v21lum'; st.insertBefore(l, st.firstChild); }
-        if (l._k !== k) { l._k = k; l.width = W + 8; l.height = H; var x = l.getContext('2d'); moitie(x, 0, LU[0], H, LU[3]); moitie(x, LU[0], W + 8, H, LU[4]); }
+        if (l._k !== k) { l._k = k; l.width = W + 8; l.height = H; var x = l.getContext('2d'); moitie(x, 0, LU[0], H, LU[3]); moitie(x, LU[0], W + 8, H, LU[4]); if (RA && x0 > LU[0] + RA + 1) { var ba = fondu(x0, H, 0); x.clearRect(ba._x, 0, W + 9, H); x.drawImage(ba, ba._x, 0); } }
       }
       if (st.classList.contains('v21dr') !== !!dr) st.classList.toggle('v21dr', !!dr);
       var ho = r.host, ox = dr ? 'visible' : ''; if (ho && ho.style.overflowX !== ox) ho.style.overflowX = ox;   /* le cadre coupe lui-même à son bord, au pixel près */
@@ -223,12 +237,14 @@
     }
     /* globe-ciel.js, à la fin de chaque image : ce qui dépasse du cadre passe sur la toile de la une */
     window.V21BORD = function (ciel, g, dpr) {
-      if (!st || !g.dr || !window.V21DR) return; var b = st.getBoundingClientRect(), z = b.width / g.W, x0 = (window.innerWidth - b.left) / z, H = g.H + 2 * g.my, w = g.W + g.dr - x0; if (w < 1) return;
-      var c = P.toile(b.top - g.my * z, H * z, Math.round(w * dpr), Math.round(H * dpr)); if (!c) return;
+      if (!st || !g.dr || !window.V21DR) return; if (pres() !== !RA) f(); var b = st.getBoundingClientRect(), z = b.width / g.W, xc = (window.innerWidth - b.left) / z, x0 = xc - RA, H = g.H + 2 * g.my, w = g.W + g.dr - x0; if (w < RA + 1) return;
+      var c = P.toile(b.top - g.my * z, H * z, Math.round(w * dpr), Math.round(H * dpr), RA * z); if (!c) return;
       c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, c.canvas.width, c.canvas.height);
-      c.setTransform(dpr, 0, 0, dpr, -x0 * dpr, g.my * dpr); moitie(c, x0, x0 + w, g.H, LU[4]); c.setTransform(1, 0, 0, 1, 0, 0);
+      c.setTransform(dpr, 0, 0, dpr, -x0 * dpr, g.my * dpr);
+      var k = LU.join('|') + '|' + g.H + '|' + xc.toFixed(2) + '|' + Math.ceil(w) + '|' + RA; if (FK !== k) { FK = k; FB = fondu(xc, g.H, Math.ceil(w) + 1); } c.drawImage(FB, x0, 0); c.setTransform(1, 0, 0, 1, 0, 0);
+      c.beginPath(); c.rect(Math.round(RA * dpr), 0, c.canvas.width, c.canvas.height); c.save(); c.clip();   /* les astres et la carte, eux, commencent au bord du cadre */
       var o = +getComputedStyle(ciel).opacity; c.globalAlpha = isNaN(o) ? 1 : o; c.drawImage(ciel, -(x0 + g.mx) * dpr, 0); c.globalAlpha = 1;
-      carte(c, b, z, x0, w, g, dpr);
+      carte(c, b, z, x0, w, g, dpr); c.restore();
     };
     setInterval(f, 300); f();
   })();
@@ -303,7 +319,7 @@
     function borne(r) {
       var st = r.getElementById('stage'), hw = st && st.querySelector('.hlw'); if (!hw || !hw.offsetHeight) return; var F = hw.offsetTop;
       [].forEach.call(st.children, function (e) {
-        if (e.tagName !== 'CANVAS' && e.id !== 'pins') return;
+        if (e.tagName !== 'CANVAS' && e.id !== 'pins' || e.id === 'v21lum') return;   /* la lumière du globe finit de s'éteindre sous le filet : coupée là, le bas paraissait tranché (Laura-Rachel, 1er janvier 2027) */
         var b = window.__IMM && !TEL() ? 0 : Math.max(0, Math.round(e.offsetTop + e.offsetHeight - F)); if (e.__borne === b) return; e.__borne = b;
         e.style.clipPath = 'inset(-600px -600px ' + b + 'px -600px)';
       });

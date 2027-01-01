@@ -211,7 +211,7 @@
   /* le but est relu à chaque image : les blocs traversés prennent leur hauteur en route ; le moindre geste rend la main (comme le trait de gauche, fil.js) */
   function aller(e) {
     var a = scrollY, t0 = performance.now(), D = calme.matches ? 1 : 1300, fini = false, ro, S = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
-    function but() { return e ? e.getBoundingClientRect().top - 60 : -scrollY; }
+    function but() { return e ? (window.TAOA_HAUT ? TAOA_HAUT(e) : e.getBoundingClientRect().top) - 60 : -scrollY; }
     function stop() { fini = true; S.forEach(function (k) { removeEventListener(k, stop); }); if (ro) ro.disconnect(); } S.forEach(function (k) { addEventListener(k, stop, { passive: true }); });
     function tenir() { var c = q('.pv-ct', host); if (fini || !e || !c || !window.ResizeObserver) return stop(); ro = new ResizeObserver(function () { var b = but(); if (!fini && Math.abs(b) > 1) scrollTo({ top: scrollY + b, behavior: 'instant' }); }); ro.observe(c); setTimeout(stop, 20000); }
     (function f(n) { if (fini) return; var u = Math.min(1, Math.max(0, n - t0) / D), g = u < .5 ? 4 * u * u * u : 1 - Math.pow(2 - 2 * u, 3) / 2; scrollTo({ top: a + (scrollY + but() - a) * g, behavior: 'instant' }); if (u < 1) requestAnimationFrame(f); else tenir(); })(t0);

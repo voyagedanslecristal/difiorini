@@ -35,19 +35,23 @@ html.nv-une.lg-n nav.tb.tb.tb:not(.ov) .tb-l{margin-left:auto}
 @media (min-width:901px){
 /* ——— la barre repliée de la une en semi-transparence (demande du 22 décembre 2026) : le lin laisse voir, flouté, ce qui passe dessous ——— */
 html.lg-on.nv-une body nav.glass-nav.tb.tb.tb.tb.tb.tb:not(.ov),
-html.lg-on.nv-une.fx body.pv-on:not(.mm-open) nav.glass-nav.tb.tb.tb.tb.tb.tb:not(.ov){background-color:rgba(239,229,211,.72)!important;-webkit-backdrop-filter:blur(16px) saturate(1.15);backdrop-filter:blur(16px) saturate(1.15)}
+html.lg-on.nv-une.fx body.pv-on:not(.mm-open) nav.glass-nav.tb.tb.tb.tb.tb.tb:not(.ov){background-color:rgba(239,229,211,.6)!important;-webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15)}
 
 /* ——— barre repliée de la une : sans ligne noire dessous (22 décembre 2026) ; le soulignement rouge de la rubrique est gardé (elle l’a redemandé le 22 décembre) ——— */
 html.lg-on.nv-une body nav.glass-nav.tb.tb.tb.tb:not(.ov) .hd-2{border-bottom-color:transparent!important;border-top-color:transparent!important}
 html.lg-on.nv-une body nav.glass-nav.tb.tb.tb.tb:not(.ov)::after{display:none!important}
 }
 
-/* ——— le pli en douceur (22 décembre 2026) : la barre repliée arrive en fondu, le logo et les rubriques un rien après ——— */
+/* ——— le pli en douceur (22 décembre 2026 ; plus lent le 1er janvier 2027 : « la barre de menu doit apparaître plus doucement quand on descend, et avec une légère transparence ») :
+   le grand en-tête est entièrement sorti de l'écran (logo.js) ; la barre arrive alors de rien, d'abord son voile, puis le logo et les mots.
+   En remontant, le voile (.lg-adieu) s'efface au lieu de disparaître d'un coup ——— */
+.lg-adieu{display:none}
 @media (min-width:901px) and (prefers-reduced-motion:no-preference){
-@keyframes lg-voile{from{opacity:.55}to{opacity:1}}
-@keyframes lg-glisse{from{opacity:.3}to{opacity:1}}
-html.lg-entre.nv-une body nav.glass-nav.tb:not(.ov){animation:lg-voile .25s ease-out both}
-html.lg-entre.nv-une body nav.glass-nav.tb:not(.ov) .hd-1>*,html.lg-entre.nv-une body nav.glass-nav.tb:not(.ov) .hd-2{animation:lg-glisse .3s ease-out both}
+@keyframes lg-voile{from{opacity:0}to{opacity:1}}
+@keyframes lg-part{from{opacity:1}to{opacity:0}}
+html.lg-entre.nv-une body nav.glass-nav.tb:not(.ov){animation:lg-voile .9s cubic-bezier(.4,0,.3,1) both}
+html.lg-entre.nv-une body nav.glass-nav.tb:not(.ov) .hd-1>*{animation:lg-voile .8s .25s cubic-bezier(.4,0,.3,1) both}
+html.lg-sort .lg-adieu{display:block;position:fixed;left:0;right:0;top:0;height:58px;z-index:101;pointer-events:none;background:rgba(239,229,211,.6);-webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15);animation:lg-part .5s ease-out both}
 }
 /* la barre prend son lin tout de suite (la transition de couleur de lecture.css la laissait sombre une demi-seconde), et les rubriques ne glissent pas de côté */
 @media (min-width:901px){
