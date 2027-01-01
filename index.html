@@ -9,7 +9,7 @@
   <meta name="description" content="Research, strategy and creation for jewellery and watchmaking Maisons. Laura-Rachel Dubos di Fiorini, Creative & Strategic Director, Art & Jewellery Historian. Selected works for De Beers, Cartier, and Chopard." />
   <!-- polices et bibliothèques servies par le site lui-même : la page ne dépend plus de serveurs tiers pour s'afficher -->
   <link rel="preload" href="/lib/fonts/eb-garamond-r-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link id="app-pre" rel="preload" as="script" href="/app/4bc27a4a.js">
+  <link id="app-pre" rel="preload" as="script" href="/app/61a83282.js">
   <style>
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -619,7 +619,7 @@
     }
   </style>
 
-<link rel="stylesheet" href="/registre.css?v=112">
+<link rel="stylesheet" href="/registre.css?v=114">
 <link rel="stylesheet" href="/projets.css?v=7">
 <style id="strip-css">
 /* ===== Bandeau supérieur : manchette en Garamond italique (langues à gauche, LinkedIn et courriel à droite) ===== */
@@ -2637,13 +2637,15 @@ function Langues({ lang, setLang }) {
 }
 /* 30 décembre 2026 : le menu dit la méthode. Research = la Bibliothèque ; Strategy = le conseil et les études ; Creation = les créations, leurs familles et l'écriture
    (« Étude devrait plutôt être dans stratégie à mon avis et écriture dans création », 11 h 42). Une seconde barre donne les pages de Strategy et de Creation. */
-/* 30 décembre 2026 : sous chaque mot, deux entrées nommées. Les cinq disciplines sont des galeries de Projets : on y entre par la ligne en tête de la page Projets et de chaque galerie. */
+/* 30 décembre 2026 : sous chaque mot, des entrées nommées.
+   1er janvier, 10 h 04 : « pour la partie création, tu as supprimé le menu qui détaillait les types de création. Il faut le garder ! » :
+   sous Création, la barre retrouve les cinq types de création, entre ses deux entrées nommées (Tous les projets, Écriture). */
+const CAT_NAV = [["cat:Film", "Film"], ["cat:Editorial", "Editorial"], ["cat:Brand Identity", "Brand Identity"], ["cat:Installation", "Installation"], ["cat:Digital Worlds", "Digital Worlds"]];
 const NAV_SUB = {
   Strategy: [["Studies", "Studies"], ["Conferences", "Conferences"]],
-  Direction: [["Direction", "Projects"], ["Writing", "Writing"]]
+  Direction: [["Direction", "All Projects"]].concat(CAT_NAV, [["Writing", "Writing"]])
 };
 const navGroupe = p => p === "Research" ? "Research" : p === "Studies" || p === "Conferences" ? "Strategy" : p === "Direction" || p === "Writing" || String(p).startsWith("cat:") ? "Direction" : null;
-const CAT_NAV = [["cat:Film", "Film"], ["cat:Editorial", "Editorial"], ["cat:Brand Identity", "Brand Identity"], ["cat:Installation", "Installation"], ["cat:Digital Worlds", "Digital Worlds"]];
 /* la fenêtre des trois mots. 30 décembre, 13 h 59, sur la fenêtre réduite à un nom, une phrase et un bouton : « Il faut que tu ajoutes des choses, que tu enrichisses, que ce soit 1000 fois plus professionnel. »
    En tête, les trois mots numérotés, chacun avec son rôle (le vocabulaire d'Expertise : la source, la méthode, la forme) ; le fil d'or va de la marge jusqu'au mot ouvert, et l'on passe de l'un à l'autre.
    À gauche ce que c'est, en une phrase puis en quelques lignes ; à droite un tableau de quatre lignes, les mêmes d'un mot à l'autre : le savoir-faire, le principe, les formes, ce que la Maison y gagne.
@@ -2805,10 +2807,11 @@ function Nav({ current, onChange, lang, setLang }) {
       <span className="nav-stars" ref={starsRef} />
     </nav>
     <div className={"cd-bar" + (barKey ? " open" : "") + (scrolled ? " sc" : "") + " cd-" + barMem.current} onMouseEnter={() => openDd(barMem.current)} onMouseLeave={closeDd}>
-      {barItems.map(([k, l], i) => <React.Fragment key={k}>
-        <button className={current === k || (k === "Direction" && String(current).startsWith("cat:")) ? "on" : ""} onClick={() => { onChange(k); window.scrollTo({ top: 0, behavior: "smooth" }); }}>{tr(l)}</button>
-        {i < barItems.length - 1 && <span className="dot">·</span>}
-      </React.Fragment>)}
+      {barItems.map(([k, l], i) => { const n = barItems.length, cr = barMem.current === "Direction"; /* Création : les deux entrées nommées en italique, les cinq types entre deux filets */
+        return <React.Fragment key={k}>
+        <button className={(current === k ? "on" : "") + (cr && (i === 0 || i === n - 1) ? " aw" : "")} onClick={() => { onChange(k); window.scrollTo({ top: 0, behavior: "smooth" }); }}>{tr(l)}</button>
+        {i < n - 1 && (cr && (i === 0 || i === n - 2) ? <span className="aw-rule" /> : <span className="dot">·</span>)}
+      </React.Fragment>; })}
     </div>
     {/* 30 décembre, 13 h 59 : « dans le menu, il faut l'agence, à propos, qui sont une partie. Après, il y a recherche, stratégie, création, qui sont hyper importants. Et The Art of Adornment, c'est un plus qui doit être vraiment tout en bas. » */}
     <div className={"mmenu" + (mOpen && scrolled ? " open" : "")}>
@@ -3885,7 +3888,6 @@ function PageSection({ title, sub, items, isCreative, onPdf, sansFiltres, onGale
         <h2>{tr(title)}</h2>
         <p>{tr(sub)}</p>
       </div>
-      {onGalerie && <CatNav cur="All" onCat={c => { if (c !== "All") onGalerie(c); }} style={fa(r, 1)} />}
       {!sansFiltres && !onGalerie && avail.length > 1 && <div className="pfilters" style={fa(r, 1)}>{avail.map(x => <button key={x} className={f === x ? "on" : ""} onClick={() => pickCat(x)}>{tr(FILTER_LABEL[x] || x)}</button>)}</div>}
       <div className="content-card light-card proj-list" style={{ ...fa(r, 1) }}>
         {items.map((w, i) => <div key={i} className={"proj-item" + (show(w) ? "" : " pf-hide")} data-n={String(i + 1).padStart(2, '0')}><ProjectCard project={w} isCreative={isCreative} boxed onPdf={onPdf} onCat={pickCat} curCat={f} /></div>)}
@@ -4491,7 +4493,6 @@ function CategoryPage({ cat, onCat }) {
         <h2 style={{ fontStyle: "italic", fontSize: "64px" }}>{tr(cat)}</h2>
         <p>{tr(CAT_INTRO[cat])}</p>
       </div>
-      <CatNav cur={cat} onCat={onCat} style={fa(r, 1)} />
       {cat === "Film"
         ? <div style={fa(r, 2)}>{["Brand Film", "Motion Design", "Artistic Film"].map(sc => { const its = items.filter(it => filmSub(it) === sc); return its.length ? (
             <section key={sc} className="cat-sec">
