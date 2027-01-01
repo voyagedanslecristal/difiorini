@@ -96,7 +96,7 @@
     function mot(s) { return s.split('').map(function (c) { return c === ' ' ? '<i class="sp"></i>' : '<i>' + c + '</i>'; }).join(''); }
     v.innerHTML = '<div class="tb-pin">' + '<h2 class="tb-ti" aria-label="' + esc(u.l) + '">' + (lin ? '<span class="tb-l1">' + mot(u.a) + '</span><span class="tb-l2">' + mot(u.b) + '</span>' : '') + '</h2>' +
       '<canvas class="tb-cv" role="img" aria-label="' + esc(u.c) + '"></canvas>' +
-      (lin ? '<p class="tb-ey">' + esc(u.e) + '</p>' : '') + '<div class="tb-bas"><span class="tb-e1">' + esc(lin ? u.d : u.e) + '</span>' + (defile ? '<span class="tb-de">' + esc(u.de) + '</span>' : '<button type="button" class="tb-en">' + esc(u.en) + '</button>') + '</div>' +
+      (lin ? '<p class="tb-ey">' + esc(u.e) + '</p>' : '') + '<div class="tb-bas"><span class="tb-e1">' + esc(lin ? u.d : u.e) + '</span>' + (defile ? '<span class="tb-de">' + esc(u.de) + '</span>' : '<button type="button" class="tb-en"><span>' + esc(u.en).replace(/^(\S+) (.+)$/, '$1 <em>$2</em>') + '</span></button>') + '</div>' +
       '<div class="tb-an" aria-hidden="true"><span></span></div>' +
       LI.map(function (t, i) { var x = tx(t), po = POSE[t[0]] || ['gm', .668, .5]; return '<div class="cb-fi tb-fi tb-' + po[0].charAt(0) + ' tb-' + po[0].charAt(1) + '" data-i="' + i + '"' + (defile ? '' : ' role="dialog" aria-label="' + esc(x[0]) + '"') + '><div class="cb-fe"></div>' + (defile ? '' : '<button type="button" class="cb-x" aria-label="' + esc(u.x) + '"></button>') +
         '<div class="cb-tx"><p class="cb-no">' + esc(u.n.replace('{i}', i + 1).replace('{n}', N)) + '</p><h3>' + (EC === 3 ? deux(x[0]).map(esc).join('<br>') : esc(x[0])) + '</h3><p class="cb-ac">' + esc(x[1]) + '</p><p class="cb-ex">' + esc(x[2]) + '</p>' + (defile ? '' : '<p class="cb-nv"><button type="button" class="cb-pr">' + esc(u.p) + '</button><button type="button" class="cb-su">' + esc(SERIE && i === N - 1 ? u.ts : u.s) + '</button></p>') + '</div></div>'; }).join('') +
@@ -196,6 +196,9 @@
     function hautDe() { return Hh * .72 * (tel ? .8 : 1); }
     function lireDefil() { var r = v.getBoundingClientRect(), p = (Math.min(innerHeight - Hh * k, haut()) - r.top) / k / hautDe(); prog = Math.max(0, Math.min(total(), p)); }
     function haut() { return innerWidth < 760 ? 52 : 48; }
+    /* le haut du tableau une fois la feuille du dessus levée (dessous.css) ; sans elle, son bord réel */
+    var DS = document.documentElement.classList.contains('vl') && nv;
+    function cime() { var r = v.getBoundingClientRect(); return DS ? r.bottom - Hh * k : r.top; }
     function scene(p) { var pas = ALLER + ARRET, i = Math.min(N - 1, Math.floor(p / pas)), q = Math.min(1, (p - i * pas) / ALLER), a = i ? but(i - 1) : depart(), b = but(i), c = entre(a, b, q);
       /* à l'arrêt, on continue d'avancer, à peine ; devant le miroir, on y entre */
       var ar = Math.max(0, Math.min(1, (p - i * pas - ALLER) / ARRET)), gl = i === N - 1 && EC !== 1 && !CQ ? .2 : .05; function pousse(c, a) { if (!a) return c; c.s *= 1 - gl * a; return borne(c); }
@@ -217,7 +220,7 @@
 
     /* ───── au clic : treize étapes ───── */
     function aller(i) { var a = cam, b = i < 0 ? depart() : but(i), d = Math.hypot(a.x - b.x, a.y - b.y) / (W * a.s) + Math.abs(Math.log(a.s / b.s)); cur = i; decoupe(i); decoupe(i + 1); feuille(-1); an.classList.remove('on'); v.classList.toggle('tb-dep', i >= 0); vol = { a: { x: a.x, y: a.y, s: a.s, f: a.f, t: a.t, l: a.l, r: a.r }, b: b, q: 0, d: calme ? .01 : Math.min(3, 1.5 + d * .75) };
-      charge2(); var r = v.getBoundingClientRect(); if (i >= 0 && Math.abs(r.top - haut()) > 3) scrollBy({ top: r.top - haut(), behavior: calme ? 'auto' : 'smooth' }); marche(); }
+      charge2(); var ci = cime(); if (i >= 0 && Math.abs(ci - haut()) > 3) scrollBy({ top: ci - haut(), behavior: calme ? 'auto' : 'smooth' }); marche(); }
     function sous(e) { var r = cv.getBoundingClientRect(), x = cam.x + ((e.clientX - r.left) / k - W / 2) * cam.s, y = cam.y + ((e.clientY - r.top) / k - Hh / 2) * cam.s, m = -1, dm = 1.5; LI.forEach(function (t, i) { var a = (x - t[1]) / t[3], b = (y - t[2]) / t[4], d = a * a + b * b; if (d < dm) { dm = d; m = i; } }); return m; }
     q1('.tb-pa', v).addEventListener('click', function () { if (defile) scrollBy({ top: v.getBoundingClientRect().bottom - haut(), behavior: 'auto' }); else aller(-1); });
     if (!defile) {
@@ -229,9 +232,9 @@
       addEventListener('keydown', function (e) { if (mort || cur < 0) return; if (e.key === 'Escape') aller(-1); if (e.key === 'ArrowRight') aller((cur + 1) % N); if (e.key === 'ArrowLeft') aller((cur + N - 1) % N); });
     }
     /* d'un tableau à l'autre : l'ancien reste affiché, le temps que le suivant soit prêt, puis s'efface */
-    function change(n) { if (mort || n === no) return; sale = true; dessine(); var o = document.createElement('canvas'), y0 = v.getBoundingClientRect().top; o.className = 'tb-anc'; o.width = cv.width; o.height = cv.height; o.getContext('2d').drawImage(cv, 0, 0); o.style.height = Hh + 'px'; mort = true; cancelAnimationFrame(raf); if (VR) VR.meurt();
+    function change(n) { if (mort || n === no) return; sale = true; dessine(); var o = document.createElement('canvas'), y0 = cime(); o.className = 'tb-anc'; o.width = cv.width; o.height = cv.height; o.getContext('2d').drawImage(cv, 0, 0); o.style.height = Hh + 'px'; mort = true; cancelAnimationFrame(raf); if (VR) VR.meurt();
       var pe = g.getExtension('WEBGL_lose_context'); if (pe) pe.loseContext(); v.classList.remove('tb-dep', 'tb-ded', 'tb-la'); B.pret = function () { o.classList.add('fin'); setTimeout(function () { o.remove(); }, 1500); };
-      monte(v, B, n); q1('.tb-pin', v).appendChild(o); var bt = $('.tb-sr button', v)[n]; if (bt) bt.focus({ preventScroll: true }); if (Math.abs(y0 - haut()) < innerHeight) scrollBy({ top: v.getBoundingClientRect().top - haut(), behavior: calme ? 'auto' : 'smooth' }); }
+      monte(v, B, n); q1('.tb-pin', v).appendChild(o); var bt = $('.tb-sr button', v)[n]; if (bt) bt.focus({ preventScroll: true }); if (Math.abs(y0 - haut()) < innerHeight) scrollBy({ top: cime() - haut(), behavior: calme ? 'auto' : 'smooth' }); }
     if (SERIE) { var sr = q1('.tb-sr', v), la1 = q1('[aria-current]', sr); sr.scrollLeft = la1.offsetLeft - (sr.clientWidth - la1.offsetWidth) / 2; $('.tb-sr button', v).forEach(function (b, i) { b.addEventListener('click', function () { change(i); }); }); window.TB_CHANGE = change; lentille(sr, la1); }
     /* 31 décembre : une lueur sous le tableau où l'on est ; elle glisse sous celui que l'on désigne, et repart de là quand le tableau change */
     function lentille(sr, la) { var e = q1('.tb-len', sr);
@@ -246,14 +249,14 @@
     /* au téléphone, la hauteur de la fenêtre quand la barre du navigateur est dépliée : elle ne change pas pendant qu'on défile */
     function petite() { var s = document.createElement('div'); s.style.cssText = 'position:fixed;left:0;top:0;width:0;height:100vh;height:100svh;visibility:hidden'; document.body.appendChild(s); var h = Math.min(s.offsetHeight || innerHeight, innerHeight); s.remove(); return h; }
     var larg = 0;
-    function geo() { if (mort) return; k = v.getBoundingClientRect().width / v.offsetWidth || 1; tel = innerWidth < 760; var h = ((tel ? petite() : innerHeight) - haut()) / k; larg = innerWidth; pin.style.height = h + 'px'; pin.style.top = haut() / k + 'px'; W = pin.clientWidth; Hh = h; unite = tel ? W / 700 : W / 1626 * (W / Hh > 1.55 ? .86 : 1); v.style.setProperty('--tu', unite + 'px');
+    function geo() { if (mort) return; k = v.getBoundingClientRect().width / v.offsetWidth || 1; tel = innerWidth < 760; var h = ((tel ? petite() : innerHeight) - haut()) / k; larg = innerWidth; pin.style.height = h + 'px'; pin.style.top = haut() / k + 'px'; if (DS) { nv.style.setProperty('--vl-h', h + 'px'); nv.style.setProperty('--vl-t', haut() / k + 'px'); } W = pin.clientWidth; Hh = h; unite = tel ? W / 700 : W / 1626 * (W / Hh > 1.55 ? .86 : 1); v.style.setProperty('--tu', unite + 'px');
       dpr = Math.min(tel ? 1.6 : 1.5, (devicePixelRatio || 1) * k); if (window.TB_DPR) dpr = window.TB_DPR; cv.width = Math.round(W * dpr); cv.height = Math.round(Hh * dpr);
       if (defile) v.style.height = Hh + total() * hautDe() + 'px'; if (cur < 0) { cam = depart(); vol = null; } else { cam = but(cur); vol = null; } titres(); feuillets(); pages(); lis = -1; sale = true; voir(); }
     function voir() { if (mort) return; var r = v.getBoundingClientRect(), vh = innerHeight; vu = r.bottom > -40 && r.top < vh + 40; if (!defile && !vu && cur >= 0) { cur = -1; vol = null; feuille(-1); cam = depart(); v.classList.remove('tb-dep'); sale = true; }   /* quand on est passé à la suite, le tableau se referme */
       if (!p0 && r.top < vh * 2.6) { p0 = true; charge('D', 'profondeur'); charge('G', 'fond'); charge('H', 'fond-profondeur'); if ((EC === 1 || EC === 2 || EC === 8) && !tel && !Object.keys(DEV).length) charge('M', 'devant'); if (EC === 7 && !tel) charge('T', 'trait'); charge('P', 'tableau-m', function () { charge('P', 'tableau-g'); }); }
-      if (r.top < vh * .55 && r.bottom > 0) { if (!la) { la = true; v.classList.add('tb-la'); } if (defile || EC === 8) charge2(); }
+      if ((DS ? cime() < vh * .8 : r.top < vh * .55) && r.bottom > 0) { if (!la) { la = true; v.classList.add('tb-la'); } if (defile || EC === 8) charge2(); }
       /* la partie passe devant la feuille précédente (20) seulement tant que son haut est à l'écran : sur téléphone et tablette, une fois ce haut sorti, la garder devant fait disparaître la toile dans Chrome */
-      if (nv && (tel || innerHeight > innerWidth)) { var zn = r.top > 8 ? '20' : ''; if (nv.style.zIndex !== zn) nv.style.zIndex = zn; }
+      if (nv && !DS && (tel || innerHeight > innerWidth)) { var zn = r.top > 8 ? '20' : ''; if (nv.style.zIndex !== zn) nv.style.zIndex = zn; }
       if (defile) lireDefil(); marche(); }
     var p0 = false, tm = 0; addEventListener('scroll', voir, { passive: true }); addEventListener('resize', function () { clearTimeout(tm);
       if (tel && innerWidth === larg) { voir(); return; }                                                        /* la barre du navigateur se replie ou se déplie : refaire la scène couperait le vol en cours et ferait sauter la page */

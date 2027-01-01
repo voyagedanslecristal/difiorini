@@ -426,6 +426,7 @@
       var nu = e.matches('.tf,.tg-at') || p.matches('.tf'), v = (n.haut + t) - (repos(p).haut + b), d = (nu ? R : 2 * R) - v, a = parseFloat(e.style.getPropertyValue('--ra')) || 0; if (Math.abs(d) < 1) return;
       e.style.setProperty('--ra', (a + d / n.z).toFixed(1) + 'px'); });
     /* le tableau du Voyage après la dernière rubrique, puis le mot Cabinet sous le tableau */
+    if (H.classList.contains('vl')) return;   /* dessous.css : ils ont leurs propres places */
     var vt = document.querySelector('.pv-ct>.nv>.vtb'), vi = document.querySelector('.pv-ct>.nv>.vit'), bz = CQ.length && CQ[CQ.length - 1].els[0];
     if (vt && vt.offsetHeight && bz && vt.getBoundingClientRect().top > innerHeight) { var fb = finY(bz); if (fb != null) cran(vt.parentNode, R - (vt.getBoundingClientRect().top - repos(bz).haut - fb)); }
     if (vi && vt && vi.offsetHeight && vi.getBoundingClientRect().top > innerHeight) { var tv = vi.querySelector('.mj'), lt = tv && (tv.querySelector('i,span') || tv); if (lt && lt.offsetHeight) cran(vi, R - (posee(lt, vi).haut + metrique(lt).cap - vt.getBoundingClientRect().bottom)); }
