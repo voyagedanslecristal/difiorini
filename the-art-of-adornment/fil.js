@@ -21,6 +21,7 @@
      des onglets de papier tenus au bord de la fenêtre, un par rubrique, un blanc entre eux ; l'ouvert passe en ivoire, avance un peu et porte son encart.
      Refusés : les onglets ronds et ombrés, les fiches en biais, les encoches, les petites étiquettes droites, le trait continu, la feuille ondulée, les onglets qui se touchent. */
   var D = { u: { y: 0, v: 0, b: 1 } }, O = [];
+  var Z = +(/[?&]sz=([123])/.exec(location.search) || [])[1] || 0, lu = 0, la = false;   /* à l'essai, après « propose ensuite des améliorations » : 1 l'onglet de l'encart s'éclaire quand on y est, 2 un filet rouge suit la lecture, 3 les deux, et l'onglet avance sous la souris */
   window.TAOA_SEUIL = function () { return large.matches ? innerHeight * .45 : B.nav.getBoundingClientRect().height + 110; };
   var R = ['heritage', 'diamonds', 'markets', 'maisons', 'clients'], EN = [
     ['heritage', '.tf', { fr: 'Le Fil des âges', en: 'The Thread of Ages', it: 'Il filo delle età', zh: '时光之线' }],
@@ -111,7 +112,7 @@
       var sv = ax.insertBefore(document.createElementNS(ns, 'svg'), ax.firstChild); sv.setAttribute('class', 'fv-t');
       
       D.v = sv.appendChild(document.createElementNS(ns, 'g')); D.v.setAttribute('class', 'fv-en'); ['fv-of', 'fv-li'].forEach(function (c) { D.v.appendChild(document.createElementNS(ns, 'path')).setAttribute('class', c); });
-      P.concat([null]).forEach(function (p) { var v = sv.appendChild(document.createElementNS(ns, 'g')); ['fv-of', 'fv-on', 'fv-li'].forEach(function (c) { v.appendChild(document.createElementNS(ns, 'path')).setAttribute('class', c); }); if (p) v.addEventListener('click', function () { aller(p); }); O.push({ v: v, t: { y: 0, v: 0 }, f: { y: 0, v: 0 }, w: { y: 0, v: 0 } }); });
+      P.concat([null]).forEach(function (p) { var v = sv.appendChild(document.createElementNS(ns, 'g')); ['fv-of', 'fv-on', 'fv-li'].forEach(function (c) { v.appendChild(document.createElementNS(ns, 'path')).setAttribute('class', c); }); if (p) v.addEventListener('click', function () { aller(p); }); if (p && Z === 3) [v, p.m.x].forEach(function (x) { ['mouseenter', 'mouseleave'].forEach(function (t, k) { x.addEventListener(t, function () { var o = O[P.indexOf(p)]; if (o && !o.on) o.w.b = k ? 27 : 31; }); }); }); O.push({ v: v, t: { y: 0, v: 0 }, f: { y: 0, v: 0 }, w: { y: 0, v: 0 } }); });
     }
     var c = Math.min(16, (g - Math.min(9, g * .3)) / 2);
     O.forEach(function (o, n) {
@@ -120,8 +121,9 @@
       o.v.setAttribute('class', (on ? 'on' : '') + (m ? '' : ' no'));
     });
     var en = !V && P[I].e[J], cl = I + '/' + J + '/' + V + sans; D.sans = sans; D.w = 21.5; if (en) D.l = sans ? en.o.h + 2 * c + 9 : en.o.b + en.o.h + c - 5 - (P[I].m.b + P[I].m.h + c); if (D.cl !== cl) { D.cl = cl; D.u.y = D.u.v = 0; D.u.b = 1; } D.neuf = true;
+    if (Z & 2 && !D.r) { D.r = document.createElementNS(ns, 'path'); D.r.setAttribute('class', 'fv-lc'); } 
     /* l'ouvert, devant tous ; en fenêtre basse, celui de la visite dépasse derrière Homo adornatus */
-    var sv0 = q('.fv-t', ax); for (var k = O.length; k--;) sv0.appendChild(O[k].v); if (V && sans) sv0.insertBefore(O[P.length].v, O[P.length - 1].v); else sv0.appendChild(O[V ? P.length : I].v);
+    var sv0 = q('.fv-t', ax); for (var k = O.length; k--;) sv0.appendChild(O[k].v); if (V && sans) sv0.insertBefore(O[P.length].v, O[P.length - 1].v); else sv0.appendChild(O[V ? P.length : I].v); if (D.r) sv0.appendChild(D.r);
   }
   /* un onglet de dossier, mince, aux deux bords penchés */
   function penche(a, z, w, p, R) {
@@ -133,7 +135,13 @@
     var o = O[I], e = !V && P[I].e[J], d = '', u = D.u.y; if (!D.v || !o) return;
     if (e && u > .002) { var sans = D.sans, f = o.f.y, w = o.w.y;
       if (sans) d = penche(o.t.y + 2, Math.max(o.f.y - 2, o.t.y + 2 + D.l), w - 4 + 24 * u, 9, 6); else d = penche(f - 34, f + 2 + D.l * u, D.w, 8, 6); }
+    D.v.setAttribute('class', 'fv-en' + (la && Z & 1 ? ' ici' : ''));
     for (var b = D.v.firstChild; b; b = b.nextSibling) b.setAttribute('d', d);
+  }
+  /* le filet de lecture, sur la tranche de l'onglet ouvert */
+  function lecture() {
+    var o = O[V ? P.length : I], c = D.r; if (!c || !o || !(Z & 2)) return; var p = Math.min(12, Math.max(6, o.h * .9)) + 7, a = o.t.y - 2.5 + p, z = o.f.y + 2.5 - p;
+    c.setAttribute('d', lu > .01 ? 'M' + f2(o.w.y - .5) + ' ' + f2(a) + 'V' + f2(a + (z - a) * lu) : '');
   }
   function f2(x) { return x.toFixed(2); }
   function trace(o) {
@@ -161,6 +169,8 @@
     var i = 0, j = 0, g = 0; T.forEach(function (y, k) { if (y <= (k <= I ? 12 : 0)) i = k; }); TQ.forEach(function (y, k) { if (y <= (k < V ? 12 : 0)) g = k + 1; });
     /* l'encart de la rubrique : le premier dès l'ouverture, puis le suivant quand le précédent est passé */
     var E = P[i].e.map(function (e) { return e.el.getBoundingClientRect(); }); E.forEach(function (b, k) { if (k && E[k - 1].bottom <= m + (i === I && k <= J ? 12 : 0)) j = k; });
+    /* où l'on en est : la part lue de la rubrique, et si l'on est dans son encart */
+    if (Z) { var fn = i < P.length - 1 ? T[i + 1] : TQ.length ? TQ[0] : fin - m, lx = g ? 0 : Math.max(0, Math.min(1, -T[i] / Math.max(1, fn - T[i]))), lb = !g && E[j] && E[j].top <= m && E[j].bottom > m; if (Math.abs(lx - lu) > .002 || lb !== la) { lu = lx; if (lb !== la) { la = lb; H.classList.toggle('fv-la', !!la && !!(Z & 1)); } D.neuf = true; } }
     /* puis écrire */
     if (nh !== nav) { nav = nh; H.style.setProperty('--fv-h', Math.max(48, nh) + 'px'); }
     if (i !== I || j !== J || g !== V) { I = i; J = j; V = g; places(); }
@@ -168,7 +178,7 @@
     /* en route par transform, à l'arrivée par top : au repos, un texte ordinaire */
     M.forEach(function (o) { if (o.fixe) return; if (glisse(o, dt) || !pose) { var la = o.y === o.b; o.x.style.top = la ? o.b + 'px' : '0'; o.x.style.transform = la ? 'none' : 'translate(0,' + o.y.toFixed(2) + 'px)'; } });
     O.forEach(function (o) { if (!pose) ['t', 'f', 'w'].forEach(function (k) { o[k].y = o[k].b; o[k].v = 0; }); var z = [glisse(o.t, dt), glisse(o.f, dt), glisse(o.w, dt)]; if (z[0] || z[1] || z[2] || !pose || o.vu !== o.on) { o.vu = o.on; trace(o); D.neuf = true; } });
-    if (!pose) { D.u.y = 1; D.u.v = 0; } var gu = glisse(D.u, dt); if (gu || D.neuf) { D.neuf = false; deplie(); }
+    if (!pose) { D.u.y = 1; D.u.v = 0; } var gu = glisse(D.u, dt); if (gu || D.neuf) { D.neuf = false; deplie(); lecture(); }
     var a = glisse(G[0], dt), b = glisse(G[1], dt); if (a || b || !pose) rouge.style.transform = 'translate(0,' + G[0].y.toFixed(2) + 'px) scaleY(' + Math.max(0, G[1].y - G[0].y).toFixed(2) + ')'; pose = true;
   }
   function haut(e) { return (q(':scope > .gp-fe', e) || e).getBoundingClientRect().top; }
