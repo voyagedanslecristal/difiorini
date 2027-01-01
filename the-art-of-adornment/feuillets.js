@@ -5,11 +5,13 @@
      ou une pierre ajoutés à la revue entrent d'eux-mêmes dans l'Index. L'Encyclopédie et le Lexique sont écrits en français : leurs entrées le restent dans les quatre langues.
    · Les pages légales : « il faut aussi des informations légales » (29 décembre 2026). Les faits qu'elles énoncent ont été vérifiés dans le code le 29 décembre 2026 : aucun cookie,
      aucune mesure d'audience ; dans le navigateur, la langue et des réglages d'affichage ; l'hébergeur est GitHub ; des caractères viennent de Google Fonts.
+     LES DROITS (1er janvier 2027) : « la notion légale sur les textes, les contenus, les idées doit être un peu plus séparée, et plus complète ». Le pied de page (pied.js) en dit l'essentiel,
+     la page Mentions légales le détail ; les articles cités ont été relus le même jour (WIPO Lex). Le Metropolitan Museum n'est plus nommé qu'aux Crédits des images.
      ÉDITEUR : la page Mentions légales ne nomme personne tant que Laura-Rachel n'a pas dit qui elle doit nommer (article 1-1 de la loi du 21 juin 2004).
    La langue est celle choisie sur la revue (taoa-lang). Anglais, italien et chinois : traductions de Claude, à relire. */
 (function () {
   'use strict';
-  var H = document.documentElement, PG = H.getAttribute('data-pg') || 'index', M = document.querySelector('main'), DOM = 'adornment.art', MAJ = { mentions: [2026, 12, 29], confidentialite: [2026, 12, 29], credits: [2026, 12, 30], ventes: [2027, 1, 1] };
+  var H = document.documentElement, PG = H.getAttribute('data-pg') || 'index', M = document.querySelector('main'), DOM = 'adornment.art', MAJ = { mentions: [2027, 1, 1], confidentialite: [2026, 12, 29], credits: [2026, 12, 30], ventes: [2027, 1, 1] };
   var RUB = ['heritage', 'diamonds', 'markets', 'maisons', 'clients'];
   var TX = {
     fr: { une: 'À la une', t: { index: 'Index', mentions: 'Mentions légales', confidentialite: 'Confidentialité', credits: 'Crédits des images' },
@@ -18,8 +20,13 @@
       mentions: ['Qui publie cette revue, qui l’héberge, et ce que l’on peut en reprendre.', [
         ['Éditeur', ['<em>The Art of Adornment</em> est une revue en ligne, publiée à titre non professionnel. Comme le permet l’article 1-1 de la loi du 21 juin 2004 pour la confiance dans l’économie numérique, l’identité de son éditeur est connue de l’hébergeur du site.', 'Pour écrire à la rédaction : {ed}.']],
         ['Hébergement', ['GitHub, Inc.<br>88 Colin P. Kelly Jr. Street<br>San Francisco, CA 94107, États-Unis<br>github.com']],
-        ['Droits d’auteur', ['Les textes de la revue sont protégés par le droit d’auteur et ne peuvent être reproduits sans autorisation. Les courtes citations sont libres, à condition de nommer la revue et le titre de l’essai.', 'Pour toute autre reprise : {pr}.']],
-        ['Images', ['Les œuvres reproduites et leurs sources sont décrites à la page <a href="../credits/">Crédits des images</a>.']],
+        ['Les textes', ['Les essais, les notices, les définitions et leurs traductions sont des œuvres de l’esprit, protégées du seul fait de leur création (articles L.\u00a0111-1, L.\u00a0112-2 et L.\u00a0112-3 du Code de la propriété intellectuelle). Leurs titres le sont également lorsqu’ils présentent un caractère original (article L.\u00a0112-4).', 'Toute reproduction, représentation, traduction ou adaptation, intégrale ou partielle, faite sans autorisation est illicite (article L.\u00a0122-4) et constitue une contrefaçon (article L.\u00a0335-3).']],
+        ['Les contenus', ['La composition des pages, les créations visuelles et animées et le code écrit pour la revue relèvent de la même protection.', 'L’Index, l’Encyclopédie, le Lexique des pierres, l’Atlas de la parure et <em>Le Fil des âges</em> sont protégés pour le choix et la disposition de leurs matières (article L.\u00a0112-3).']],
+        ['Les idées', ['Le droit d’auteur protège l’expression des idées, leur enchaînement et leur mise en forme ; une idée seule demeure libre. La revue demande que toute reprise d’une thèse, d’une analyse ou d’un concept éditorial en nomme la source.', 'Une exploitation parasitaire du travail de la revue expose à une action en responsabilité (article 1240 du Code civil).']],
+        ['Les citations', ['Les courtes citations sont libres lorsqu’elles servent la critique, l’enseignement, la recherche ou l’information, à condition d’indiquer la signature de l’essai, son titre et le nom de la revue (article L.\u00a0122-5).']],
+        ['Intelligence artificielle', ['La revue s’oppose à la fouille de ses textes et de ses données, notamment pour l’entraînement de systèmes d’intelligence artificielle, dans les conditions de l’article L.\u00a0122-5-3 du Code de la propriété intellectuelle.']],
+        ['Les œuvres reproduites', ['Les œuvres d’art reproduites ne relèvent pas de ces droits. Leur statut, leurs collections et leurs licences sont décrits à la page <a href="../credits/">Crédits des images</a>.']],
+        ['Demander une autorisation', ['Toute demande de reproduction, de traduction ou d’adaptation s’adresse à {pr}. L’autorisation est donnée par écrit.']],
         ['Signaler une erreur', ['Une erreur, une attribution à corriger, un contenu à signaler : {ed}.']]]],
       confidentialite: ['Ce que le site enregistre, et ce qu’il ne fait pas.', [
         ['Ni cookie ni mesure d’audience', ['Ce site ne dépose aucun cookie, ne mesure pas son audience et ne contient ni publicité ni traceur.']],
@@ -37,8 +44,13 @@
       mentions: ['Who publishes this review, who hosts it, and what may be reused.', [
         ['Publisher', ['<em>The Art of Adornment</em> is an online review, published on a non-professional basis. As permitted by article 1-1 of the French law of 21 June 2004 on confidence in the digital economy, the identity of its publisher is known to the host of the site.', 'To write to the editorial team: {ed}.']],
         ['Hosting', ['GitHub, Inc.<br>88 Colin P. Kelly Jr. Street<br>San Francisco, CA 94107, United States<br>github.com']],
-        ['Copyright', ['The texts of the review are protected by copyright and may not be reproduced without permission. Short quotations are free, provided the review and the title of the essay are named.', 'For any other use: {pr}.']],
-        ['Images', ['The works reproduced and their sources are described on the <a href="../credits/">Image credits</a> page.']],
+        ['The texts', ['The essays, the notes, the definitions and their translations are works of the mind, protected by the mere fact of their creation (articles L.\u00a0111-1, L.\u00a0112-2 and L.\u00a0112-3 of the French Intellectual Property Code). Their titles are protected as well when they are original (article L.\u00a0112-4).', 'Any reproduction, communication, translation or adaptation, in whole or in part, made without permission is unlawful (article L.\u00a0122-4) and constitutes infringement (article L.\u00a0335-3).']],
+        ['The contents', ['The page design, the visual and animated creations and the code written for the review enjoy the same protection.', 'The Index, the Encyclopaedia, the Lexicon of Stones, the Atlas of Adornment and <em>The Thread of Ages</em> are protected for the selection and arrangement of their contents (article L.\u00a0112-3).']],
+        ['The ideas', ['Copyright protects the expression of ideas, their sequence and their form; an idea alone remains free. The review asks that any use of an argument, an analysis or an editorial concept name its source.', 'Free-riding on the work of the review may give rise to civil liability (article 1240 of the French Civil Code).']],
+        ['Quotations', ['Short quotations are free when they serve criticism, teaching, research or information, provided that the author, the title of the essay and the name of the review are given (article L.\u00a0122-5).']],
+        ['Artificial intelligence', ['The review objects to the mining of its texts and data, in particular to train artificial intelligence systems, under the terms of article L.\u00a0122-5-3 of the French Intellectual Property Code.']],
+        ['The works reproduced', ['The works of art reproduced are not covered by these rights. Their status, collections and licences are described on the <a href="../credits/">Image credits</a> page.']],
+        ['Asking for permission', ['Requests to reproduce, translate or adapt should be sent to {pr}. Permission is given in writing.']],
         ['Reporting an error', ['An error, an attribution to correct, content to report: {ed}.']]]],
       confidentialite: ['What the site records, and what it does not do.', [
         ['No cookies, no audience measurement', ['This site sets no cookies, does not measure its audience and contains neither advertising nor trackers.']],
@@ -56,8 +68,13 @@
       mentions: ['Chi pubblica questa rivista, chi la ospita e che cosa se ne può riprendere.', [
         ['Editore', ['<em>The Art of Adornment</em> è una rivista online, pubblicata a titolo non professionale. Come consente l’articolo 1-1 della legge francese del 21 giugno 2004 per la fiducia nell’economia digitale, l’identità del suo editore è nota all’hosting provider del sito.', 'Per scrivere alla redazione: {ed}.']],
         ['Hosting', ['GitHub, Inc.<br>88 Colin P. Kelly Jr. Street<br>San Francisco, CA 94107, Stati Uniti<br>github.com']],
-        ['Diritto d’autore', ['I testi della rivista sono protetti dal diritto d’autore e non possono essere riprodotti senza autorizzazione. Le brevi citazioni sono libere, purché si indichino la rivista e il titolo del saggio.', 'Per ogni altro uso: {pr}.']],
-        ['Immagini', ['Le opere riprodotte e le loro fonti sono descritte nella pagina <a href="../credits/">Crediti delle immagini</a>.']],
+        ['I testi', ['I saggi, le schede, le definizioni e le loro traduzioni sono opere dell’ingegno, protette per il solo fatto della loro creazione (articoli L.\u00a0111-1, L.\u00a0112-2 e L.\u00a0112-3 del Codice francese della proprietà intellettuale). Lo sono anche i titoli, quando presentano un carattere originale (articolo L.\u00a0112-4).', 'Ogni riproduzione, comunicazione, traduzione o adattamento, integrale o parziale, senza autorizzazione è illecito (articolo L.\u00a0122-4) e costituisce contraffazione (articolo L.\u00a0335-3).']],
+        ['I contenuti', ['La composizione delle pagine, le creazioni visive e animate e il codice scritto per la rivista godono della stessa protezione.', 'L’Indice, l’Enciclopedia, il Lessico delle pietre, l’Atlante dell’ornamento e <em>Il filo delle età</em> sono protetti per la scelta e la disposizione delle materie (articolo L.\u00a0112-3).']],
+        ['Le idee', ['Il diritto d’autore protegge l’espressione delle idee, la loro concatenazione e la loro forma; un’idea da sola resta libera. La rivista chiede che ogni ripresa di una tesi, di un’analisi o di un concetto editoriale ne indichi la fonte.', 'Uno sfruttamento parassitario del lavoro della rivista può dar luogo a responsabilità civile (articolo 1240 del Codice civile francese).']],
+        ['Le citazioni', ['Le brevi citazioni sono libere quando servono la critica, l’insegnamento, la ricerca o l’informazione, purché si indichino la firma del saggio, il suo titolo e il nome della rivista (articolo L.\u00a0122-5).']],
+        ['Intelligenza artificiale', ['La rivista si oppone all’estrazione di testo e di dati dai suoi contenuti, in particolare per l’addestramento di sistemi di intelligenza artificiale, alle condizioni dell’articolo L.\u00a0122-5-3 del Codice francese della proprietà intellettuale.']],
+        ['Le opere riprodotte', ['Le opere d’arte riprodotte non rientrano in questi diritti. Il loro statuto, le loro collezioni e le loro licenze sono descritti nella pagina <a href="../credits/">Crediti delle immagini</a>.']],
+        ['Chiedere un’autorizzazione', ['Ogni richiesta di riproduzione, di traduzione o di adattamento va indirizzata a {pr}. L’autorizzazione è data per iscritto.']],
         ['Segnalare un errore', ['Un errore, un’attribuzione da correggere, un contenuto da segnalare: {ed}.']]]],
       confidentialite: ['Che cosa il sito registra, e che cosa non fa.', [
         ['Né cookie né misurazione del pubblico', ['Questo sito non installa alcun cookie, non misura il proprio pubblico e non contiene né pubblicità né tracciatori.']],
@@ -75,8 +92,13 @@
       mentions: ['本刊由谁出版、由谁托管，以及哪些内容可以引用。', [
         ['出版者', ['The Art of Adornment 是一份非职业性质的网络刊物。依照法国2004年6月21日《数字经济信任法》第1-1条，出版者的身份已告知本站的托管服务商。', '致信编辑部：{ed}。']],
         ['托管', ['GitHub, Inc.<br>88 Colin P. Kelly Jr. Street<br>San Francisco, CA 94107，美国<br>github.com']],
-        ['著作权', ['本刊文字受著作权保护，未经许可不得转载。简短引用无需许可，但须注明本刊名称与文章标题。', '其他用途请联系：{pr}。']],
-        ['图片', ['所用作品及其来源见<a href="../credits/">“图片来源”</a>页。']],
+        ['文字', ['本刊的文章、词条、释义及其译文均为智力作品，自创作完成之时起即受保护（法国《知识产权法典》第 L.\u00a0111-1、L.\u00a0112-2 与 L.\u00a0112-3 条）。具有独创性的标题同样受保护（第 L.\u00a0112-4 条）。', '未经许可而全部或部分复制、传播、翻译或改编，均属违法（第 L.\u00a0122-4 条），并构成侵权（第 L.\u00a0335-3 条）。']],
+        ['内容', ['版面设计、视觉与动态创作以及为本刊编写的代码受同等保护。', '索引、百科、宝石词汇、装饰地图集与《时光之线》因其材料的选择与编排而受保护（第 L.\u00a0112-3 条）。']],
+        ['观点', ['著作权保护观点的表达、论证的脉络与形式；观点本身不受限制。凡援用本刊的论点、分析或编辑构想，请注明出处。', '不当利用本刊的劳动成果，可引起民事责任（法国《民法典》第 1240 条）。']],
+        ['引用', ['用于评论、教学、研究或信息传播的简短引用无需许可，但须注明文章署名、标题与本刊名称（第 L.\u00a0122-5 条）。']],
+        ['人工智能', ['依照法国《知识产权法典》第 L.\u00a0122-5-3 条，本刊反对对其文本与数据进行挖掘，包括用于训练人工智能系统。']],
+        ['所载艺术作品', ['所载艺术作品不在上述权利之列。其权利状态、收藏机构与许可见<a href="../credits/">“图片来源”</a>页。']],
+        ['申请许可', ['复制、翻译或改编的申请请致信：{pr}。许可以书面形式给予。']],
         ['报告错误', ['如有错误、署名需更正或内容需反映，请致信：{ed}。']]]],
       confidentialite: ['本站记录什么，不做什么。', [
         ['不使用 Cookie，不统计访问量', ['本站不设置任何 Cookie，不统计访问量，也不含广告或追踪器。']],
@@ -162,7 +184,8 @@
   function jour() { var j = MAJ[PG] || MAJ.mentions, d = new Date(Date.UTC(j[0], j[1] - 1, j[2], 12)); try { return new Intl.DateTimeFormat({ fr: 'fr-FR', en: 'en-GB', it: 'it-IT', zh: 'zh-CN' }[l], { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(d); } catch (e) { return j[2] + '/' + j[1] + '/' + j[0]; } }
   function legale() {
     var t = TX[l], p = t[PG];
-    function txt(s) { return ty(s).replace('{ed}', mel('editorial')).replace('{pr}', mel('press')); }
+    /* un numéro d'article ne se coupe jamais au bout d'une ligne */
+    function txt(s) { return ty(s).replace(/(?:article |articolo )?L\.\u00a0[\d-]+\)?/g, '<span style="white-space:nowrap">$&</span>').replace('{ed}', mel('editorial')).replace('{pr}', mel('press')); }
     M.innerHTML = '<section class="lx"><h1 class="lx-t">' + t.t[PG] + '</h1><p class="lx-i">' + ty(p[0]) + '</p><div class="lx-s">' +
       p[1].map(function (s) { return '<div><h2>' + s[0] + '</h2><div>' + s[1].map(function (x) { return '<p>' + txt(x) + '</p>'; }).join('') + '</div></div>'; }).join('') +
       '</div><p class="lx-d">' + ty(t.maj.replace('{d}', jour())) + '</p></section>';

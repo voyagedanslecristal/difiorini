@@ -2,6 +2,9 @@
    Laura-Rachel, le 24 décembre 2026, devant le ciel de Paris alors en ligne : « j'aime pas, finalement. Propose un autre design bien plus beau. »
    Son choix du 29 décembre 2026, en trois temps : « Les grands noms » (les cinq rubriques en grand, chacune avec sa phrase, puis une feuille plus claire : la grammaire
    du menu du téléphone), « Cinq colonnes alignées » (une seule grille, cinq listes rangées sous les cinq noms), « Un seul filet » (un filet fin et continu sous les cinq titres).
+   Le 1er janvier 2027 : « rends encore plus élégant, dans la façon d'aérer. la notion légale sur les textes, les contenus, les idées doit être un peu plus séparée, et plus complète. la mention Met
+   ne sera pas là mais ailleurs ». D'où une seule mesure de blanc d'une partie à l'autre, une notice de droits à part, en trois textes courts (le détail est à la page Mentions légales, feuillets.js),
+   et le crédit des images à sa seule page, credits/.
    Ses règles : fond clair ; aucune image ; aucun essai (« quand il y en aura plein ce sera fouilli ») ; compact ; les mentions légales en bas, jamais en colonne ;
    Contact est la page de la revue, rien ne la nomme elle (« il ne faut pas que ce soit ma pub »).
    Trois places :
@@ -9,7 +12,7 @@
    · les pages de rubrique (« il faut le sommaire et le pied de page sur les pages dédiées aux rubriques aussi », 29 décembre) : il y prend la place de la ligne
      « Les autres rubriques », dont il tient le rôle ; la rubrique ouverte y est en rouge, comme dans la barre ;
    · une page à part (Index, mentions légales…) qui charge ce script : le pied se pose dans son <footer class="pp">, ou à la fin de la page.
-   Dans la une, les mots viennent de la page partout où elle les écrit (rubriques, phrases, devise, « À la une », « Tous les essais », crédit des images) ; MOTS dit le reste,
+   Dans la une, les mots viennent de la page partout où elle les écrit (rubriques, phrases, devise, « À la une », « Tous les essais ») ; MOTS dit le reste,
    et tout sur une page à part. Une rubrique ouvre sa page, comme dans la barre ; « Le Fil des âges », « Cabinet de curiosités » et « Voyage dans un tableau » mènent à leur
    place dans la une. Depuis une page à part, ces liens portent une ancre (#rubrique-maisons, #fil-des-ages, #tous-les-essais…) que ce script lit à l'arrivée dans la une.
    ?pp=0 rend le pied d'origine, qui reste aussi en place si ce script ne peut rien construire. Styles : pied.css.
@@ -22,28 +25,36 @@
   var RV = window.TAOA_BASE != null ? window.TAOA_BASE : moi && moi.src ? new URL('.', moi.src).pathname.replace(/\/$/, '') : '';
   var OR = ['heritage', 'diamonds', 'markets', 'maisons', 'clients'], AN = 2026, DOM = 'adornment.art', ANC = { 'fil-des-ages': '.tf', 'cabinet-de-curiosites': '.vit', 'voyage-dans-un-tableau': '.vtb', 'a-quoi-sert-un-bijou': '.phr' };
   var LG = [['en', 'English'], ['fr', 'Français'], ['it', 'Italiano'], ['zh', '中文']], calme = matchMedia('(prefers-reduced-motion:reduce)');
-  /* t : les six titres ; o : en regard ; p : hors-texte (31 décembre 2026 : « il faut que les titres soient les mêmes que dans le sommaire », donc ceux de sommaire.js) ; r : la revue ; c : contact ; v : votre compte ; l : la ligne légale ; d : droits ; x : reproduction ; i : crédit des images ; n, m : noms des deux navigations ;
-     k : les rubriques, ph : leurs phrases (celles de lecture.js), dv : la devise. Dans la une, k, ph, dv, i et les deux premiers mots de r sont relus dans la page.
+  /* t : les six titres ; o : en regard ; p : hors-texte (31 décembre 2026 : « il faut que les titres soient les mêmes que dans le sommaire », donc ceux de sommaire.js) ; r : la revue ; c : contact ; v : votre compte ; l : la ligne légale ; d : droits ; x : la notice de droits, trois fois [titre, texte] ; n, m : noms des deux navigations ;
+     k : les rubriques, ph : leurs phrases (celles de lecture.js), dv : la devise. Dans la une, k, ph, dv et les deux premiers mots de r sont relus dans la page.
      Anglais, italien et chinois de t, o, c, l, d, x, n, m : traductions de Claude, à relire. */
   var MOTS = {
     fr: { t: ['En regard', 'Hors-texte', 'La revue', 'Langues', 'Contact', 'Votre compte'], o: ['Le Fil des âges', 'Lexique des pierres', 'Atlas de la parure', 'Entretiens', 'À quoi sert un bijou\u00a0?'], p: ['Voyage dans un tableau', 'Cabinet de curiosités', 'Encyclopédie'], r: ['À la une', 'Tous les essais', 'À propos', 'Index'], c: ['Rédaction', 'Presse et médias'], v: ['Se connecter', 'S’abonner'],
-      l: ['Mentions légales', 'Confidentialité', 'Crédits des images', 'Haut de page'], d: '© {a} The Art of Adornment, écrit à Paris. Tous droits réservés.', x: 'Les textes de la revue ne peuvent être reproduits sans autorisation.',
-      i: 'Images\u00a0: The Metropolitan Museum of Art, New York, et collections citées en légende. Œuvres du domaine public, sauf licence indiquée.', n: 'Plan de la revue', m: 'Informations légales',
+      l: ['Mentions légales', 'Confidentialité', 'Crédits des images', 'Haut de page'], d: '© {a} The Art of Adornment, écrit à Paris. <span>Tous droits réservés.</span>',
+      x: [['Les textes', 'Les essais, les notices, leurs titres et leurs traductions sont protégés par le droit d’auteur. Toute reproduction, représentation, traduction ou adaptation, même partielle, requiert une autorisation écrite.'],
+        ['Les contenus', 'La composition des pages, les ouvrages de référence et les créations visuelles relèvent de la même protection. Les\u00a0œuvres reproduites font l’objet de crédits distincts.'],
+        ['Les idées', 'Toute citation, toute reprise d’une thèse ou d’une analyse nomme la revue et le titre de l’essai. La fouille de textes et de\u00a0données, notamment pour entraîner une intelligence artificielle, est réservée.']], n: 'Plan de la revue', m: 'Informations légales',
       k: ['Héritage vivant', 'Gemmes', 'Marchés', 'Maisons', 'Homo adornatus'], dv: 'Réflexions sur le premier des arts & le marché du luxe',
       ph: ['Des œuvres que l’on garde, et qui nous regardent.', 'Les profondeurs de la terre, ramenées à la lumière.', 'Ce que vaut la beauté, une fois pesée.', 'L’art de guider une Maison à travers le temps.', 'Ce que le corps confie au bijou.'] },
     en: { t: ['Alongside', 'Plates', 'The review', 'Languages', 'Contact', 'Your account'], o: ['The Thread of Ages', 'Lexicon of Stones', 'Atlas of Adornment', 'Interviews', 'What Is a Jewel For?'], p: ['Into a Painting', 'Cabinet of Curiosities', 'Encyclopaedia'], r: ['Front page', 'All essays', 'About', 'Index'], c: ['Editorial', 'Press and media'], v: ['Sign in', 'Subscribe'],
-      l: ['Legal notice', 'Privacy', 'Image credits', 'Back to top'], d: '© {a} The Art of Adornment, written in Paris. All rights reserved.', x: 'The texts of the review may not be reproduced without permission.',
-      i: 'Images: The Metropolitan Museum of Art, New York, and collections named in the captions. Public-domain works, unless a licence is given.', n: 'Map of the review', m: 'Legal information',
+      l: ['Legal notice', 'Privacy', 'Image credits', 'Back to top'], d: '© {a} The Art of Adornment, written in Paris. <span>All rights reserved.</span>',
+      x: [['The texts', 'The essays, the notes, their titles and their translations are protected by copyright. Any reproduction, communication, translation or adaptation, even in part, requires written permission.'],
+        ['The contents', 'The page design, the reference works and the visual creations enjoy the same protection. The works reproduced are credited separately.'],
+        ['The ideas', 'Any quotation, and any use of an argument or an analysis, names the review and the title of the essay. Text and data mining, in particular to train artificial intelligence, is reserved.']], n: 'Map of the review', m: 'Legal information',
       k: ['Living Heritage', 'Gems', 'Markets', 'Maisons', 'Homo adornatus'], dv: 'Thoughts on the first of the arts & the luxury market',
       ph: ['Works that we keep, and that keep watch over us.', 'The depths of the earth, brought back to the light.', 'What beauty is worth, once it has been weighed.', 'The art of guiding a Maison through time.', 'What the body confides to the jewel.'] },
     it: { t: ['A fronte', 'Fuori testo', 'La rivista', 'Lingue', 'Contatti', 'Il tuo account'], o: ['Il filo delle età', 'Lessico delle pietre', 'Atlante dell’ornamento', 'Interviste', 'A che serve un gioiello?'], p: ['Viaggio in un quadro', 'Gabinetto delle curiosità', 'Enciclopedia'], r: ['Prima pagina', 'Tutti i saggi', 'Profilo', 'Indice'], c: ['Redazione', 'Stampa e media'], v: ['Accedi', 'Abbonati'],
-      l: ['Note legali', 'Privacy', 'Crediti delle immagini', 'Torna su'], d: '© {a} The Art of Adornment, scritto a Parigi. Tutti i diritti riservati.', x: 'I testi della rivista non possono essere riprodotti senza autorizzazione.',
-      i: 'Immagini: The Metropolitan Museum of Art, New York, e collezioni citate nelle didascalie. Opere di pubblico dominio, salvo licenza indicata.', n: 'Mappa della rivista', m: 'Informazioni legali',
+      l: ['Note legali', 'Privacy', 'Crediti delle immagini', 'Torna su'], d: '© {a} The Art of Adornment, scritto a Parigi. <span>Tutti i diritti riservati.</span>',
+      x: [['I testi', 'I saggi, le schede, i loro titoli e le loro traduzioni sono protetti dal diritto d’autore. Ogni riproduzione, comunicazione, traduzione o adattamento, anche parziale, richiede un’autorizzazione scritta.'],
+        ['I contenuti', 'La composizione delle pagine, le opere di consultazione e le creazioni visive godono della stessa protezione. Le opere riprodotte sono oggetto di crediti distinti.'],
+        ['Le idee', 'Ogni citazione, ogni ripresa di una tesi o di un’analisi indica la rivista e il titolo del saggio. L’estrazione di testo e di dati, in particolare per addestrare un’intelligenza artificiale, è riservata.']], n: 'Mappa della rivista', m: 'Informazioni legali',
       k: ['Patrimonio vivente', 'Gemme', 'Mercati', 'Maison', 'Homo adornatus'], dv: 'Riflessioni sulla prima delle arti & sul mercato del lusso',
       ph: ['Opere che custodiamo, e che ci guardano.', 'Le profondità della terra, riportate alla luce.', 'Quanto vale la bellezza, una volta pesata.', 'L’arte di guidare una Maison attraverso il tempo.', 'Ciò che il corpo confida al gioiello.'] },
     zh: { t: ['对页', '插页', '本刊', '语言', '联系', '我的账户'], o: ['时光之线', '宝石词汇', '装饰地图集', '影像访谈', '珠宝何用？'], p: ['走进一幅画', '珍奇柜', '百科'], r: ['头版', '全部文章', '简介', '索引'], c: ['编辑部', '媒体'], v: ['登录', '订阅'],
-      l: ['法律声明', '隐私', '图片来源', '回到顶部'], d: '© {a} The Art of Adornment，写于巴黎。版权所有。', x: '未经许可，不得转载本刊文字。',
-      i: '图片：纽约大都会艺术博物馆及图注所列藏品机构。除注明许可者外，均为公有领域作品。', n: '本刊导览', m: '法律信息',
+      l: ['法律声明', '隐私', '图片来源', '回到顶部'], d: '© {a} The Art of Adornment，写于巴黎。<span>版权所有。</span>',
+      x: [['文字', '本刊的文章、词条及其标题与译文均受著作权保护。任何复制、传播、翻译或改编，即使仅涉及部分内容，均须取得书面许可。'],
+        ['内容', '版面设计、参考工具与视觉创作受同等保护。所载艺术作品的来源另行注明。'],
+        ['观点', '凡引用本刊或援用其论点与分析，须注明刊名与文章标题。本刊保留文本与数据挖掘的权利，包括用于训练人工智能。']], n: '本刊导览', m: '法律信息',
       k: ['活态传承', '宝石', '市场', '世家', '人与饰'], dv: '关于最初的艺术与奢侈品市场的随想',
       ph: ['我们守护的作品，也在凝视我们。', '大地深处，重见光明。', '美，一经称量，价值几何。', '引领世家穿越时间的艺术。', '身体向珠宝倾诉的一切。'] }
   };
@@ -63,13 +74,13 @@
   /* ───────── les mots : ceux de MOTS, et ceux que la une écrit déjà ───────── */
   function noms() { var n = {}; $('nav.tb .hd-2 a[data-sec]').forEach(function (a) { n[a.dataset.sec] = pur(a.textContent); }); return n; }
   function lire(l) {
-    var m = MOTS[l], w = { n: m.k.slice(), ph: m.ph, dv: m.dv, une: m.r[0], tous: m.r[1], cr: m.i }; if (!UNE) return w;
-    var t = T(), n = noms(), a = q('nav .tt-a'), f = q('nav.tb .hd-2 a[data-front]'), al = q('.pv-ft a[data-lc-all]', host), cr = q('.cr', host), dv;
+    var m = MOTS[l], w = { n: m.k.slice(), ph: m.ph, dv: m.dv, une: m.r[0], tous: m.r[1] }; if (!UNE) return w;
+    var t = T(), n = noms(), a = q('nav .tt-a'), f = q('nav.tb .hd-2 a[data-front]'), al = q('.pv-ft a[data-lc-all]', host), dv;
     w.n = OR.map(function (k, i) { return n[k] || m.k[i]; }); if (t.ph) w.ph = OR.map(function (k, i) { return t.ph(k, l) || m.ph[i]; });
     /* la devise telle que la couverture la compose, avec son esperluette ; sinon celle de la barre */
     if (a && q('.a1', a) && q('.a2', a)) dv = pur(q('.a1', a).textContent) + ' & ' + pur(q('.a2', a).textContent); else dv = pur(((q('nav.tb .hd-g') || {}).textContent || '').replace(/[{}]/g, ''));
     if (dv) w.dv = dv.charAt(0).toUpperCase() + dv.slice(1);
-    if (f && pur(f.textContent)) w.une = pur(f.textContent); if (al && pur(al.textContent)) w.tous = pur(al.textContent); if (cr && pur(cr.textContent)) w.cr = pur(cr.textContent);
+    if (f && pur(f.textContent)) w.une = pur(f.textContent); if (al && pur(al.textContent)) w.tous = pur(al.textContent);
     return w;
   }
   /* la phrase d'une rubrique tient sur deux lignes : coupée après la virgule la plus proche du milieu ; sans virgule, à l'espace le plus proche du milieu qui ne suit pas un petit mot */
@@ -104,9 +115,11 @@
       '<div class="pp-k pp-k6"><p class="pp-h">' + lien([RV + '/votre-compte/', m.t[5]]) + '</p>' + m.v.map(function (x) { return lien([RV + '/votre-compte/', x]); }).join('') + '</div>';
     return '<div class="pp-w"><div class="pp-t"><a class="pp-nm" href="' + esc(une) + '" data-a="une" aria-label="The Art of Adornment">The Art <em>of</em> Adornment</a>' + (w.dv ? '<i class="pp-dv">' + esc(w.dv) + '</i>' : '') + '</div></div>' +
       '<div class="pp-q" role="navigation" aria-label="' + m.n + '">' + mesures + haut + '<span class="pp-fe" aria-hidden="true"></span><div class="pp-ks">' + bas + '</div></div>' +
-      '<div class="pp-b"><div class="pp-w"><div class="pp-c"><div class="pp-cr"><i>' + m.d.replace('{a}', an > AN ? AN + '–' + an : AN) + '</i><div class="pp-ml" role="navigation" aria-label="' + m.m + '">' +
+      /* la notice de droits, à part, sur le lin : les textes, les contenus, les idées ; puis la dernière ligne */
+      '<div class="pp-b"><div class="pp-w"><div class="pp-d">' + m.x.map(function (x) { return '<div><p class="pp-dh">' + x[0] + '</p> <p>' + x[1] + '</p></div>'; }).join('') + '</div>' +
+      '<div class="pp-c"><p>' + m.d.replace('{a}', an > AN ? AN + '–' + an : AN) + '</p><div class="pp-ml" role="navigation" aria-label="' + m.m + '">' +
       lien([RV + '/mentions-legales/', m.l[0]]) + lien([RV + '/confidentialite/', m.l[1]]) + lien([RV + '/credits/', m.l[2]]) + lien(['#', m.l[3] + ' ↑', ' class="pp-hp" data-a="haut"']) +
-      '</div></div><p>' + m.x + ' ' + esc(w.cr) + '</p></div></div></div>';
+      '</div></div></div></div>';
   }
   function neuf(f) { f = f || document.createElement('footer'); f.classList.add('pp'); f.addEventListener('click', clic); return f; }
 
@@ -123,27 +136,35 @@
     var s = 0, g = q('.pp-ks', f); $('.pp-k', g).forEach(function (k) { s += k.getBoundingClientRect().width; });
     return s + 5 * 30 <= g.getBoundingClientRect().width;
   }
-  function phrases(f, max) {
+  function phrases(f, max, libre) {
     var ok = true;
-    $('.pp-r i', f).forEach(function (e) { e.classList.remove('pp-l'); if (lignes(e) > 2) { e.classList.add('pp-l'); if (lignes(e) > max) ok = false; } });
+    $('.pp-r i', f).forEach(function (e) { e.classList.remove('pp-l'); if (lignes(e) > 2) { if (libre) e.classList.add('pp-l'); if (!libre || lignes(e) > max) ok = false; } });
     return ok;
   }
   function tient(f) {
-    var C = [17, 16.5, 16, 15.5], N = [], s, c, n;
+    var C = [17, 16.5, 16, 15.5], N = [], s, c, n, g;
     function mets(x) { f.classList.toggle('pp-s', !!x[0]); }
     f.classList.remove('pp-s'); f.style.removeProperty('--pf');
     var serre = parseFloat(getComputedStyle(q('.pp-w', f)).paddingLeft) > 44;
     for (s = 0; s < (serre ? 2 : 1); s++) { mets([s]); if (colonnes(f)) N.push([s]); }
     for (s = 0; s < 2; s++) {
-      for (c = 0; c < C.length; c++) for (n = 0; n < N.length; n++) if (N[n][0] === s) { mets(N[n]); f.style.setProperty('--pf', C[c] + 'px'); if (phrases(f, 2)) return true; }
-      for (n = 0; n < N.length; n++) if (N[n][0] === s) { mets(N[n]); f.style.setProperty('--pf', '16px'); if (phrases(f, 3)) return true; }
+      /* d'abord avec 36 px de blanc entre chaque phrase et le nom voisin, à sa coupe puis partagée d'elle-même ; si rien ne passe, avec 14 */
+      for (g = 0; g < 4; g++) for (c = 0; c < C.length; c++) for (n = 0; n < N.length; n++) if (N[n][0] === s) { mets(N[n]); f.style.setProperty('--pg', g < 2 ? '36px' : '14px'); f.style.setProperty('--pf', C[c] + 'px'); if (phrases(f, 2, g % 2)) return true; }
+      for (n = 0; n < N.length; n++) if (N[n][0] === s) { mets(N[n]); f.style.setProperty('--pf', '16px'); if (phrases(f, 3, 1)) return true; }
     }
     return false;
   }
   function regle(f) {
     if (!f || f.hidden || !f.firstChild || !f.getBoundingClientRect().width) return;
     f.classList.remove('pp-m');
-    if (innerWidth <= 760 || !tient(f)) { f.classList.add('pp-m'); f.classList.remove('pp-s'); f.style.removeProperty('--pf'); $('.pp-r i', f).forEach(function (e) { e.classList.remove('pp-l'); }); }
+    if (innerWidth > 760 && tient(f)) return aligne(f);
+    f.classList.add('pp-m'); f.classList.remove('pp-s'); f.style.removeProperty('--pf'); f.style.removeProperty('--pg');
+    $('.pp-r i', f).forEach(function (e) { e.classList.remove('pp-l'); });
+  }
+  /* la notice de droits : trois colonnes égales, la troisième exactement sous Contact ; dans une fenêtre étroite, le blanc entre elles garde 44 px et les deux premières se resserrent un peu */
+  function aligne(f) {
+    var g = q('.pp-ks', f).getBoundingClientRect(), c = q('.pp-k5', f).getBoundingClientRect().left - g.left, b = Math.max(44, 1.5 * c - g.width);
+    f.style.setProperty('--dg', b.toFixed(2) + 'px'); f.style.setProperty('--dc', (c / 2 - b).toFixed(2) + 'px');
   }
   /* les marges de la barre du haut : le pied de la une s'aligne sur elle à toutes les largeurs (celui d'une page de rubrique les reçoit de cette page) */
   function cale() {
