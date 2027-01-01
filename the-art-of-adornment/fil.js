@@ -15,7 +15,8 @@
   'use strict';
   var B = window.TAOA, H = document.documentElement; if (!B || !B.host || /[?&]fv=0/.test(location.search)) return;
   var host = B.host, large = matchMedia('(min-width:1100px)'); H.classList.add('fv');
-  /* à l'essai (1er janvier) : les titres écartés, l'encart dans sa propre colonne ; ?sz=1 sur une lame de verre, ?sz=2 précédé d'un + */
+  /* à l'essai (1er janvier) : les titres écartés, l'encart dans sa propre colonne ; ?sz=1 dans l'axe, après un filet ; ?sz=2 entre parenthèses.
+     Refusés le 1er janvier (« pas élégant ») : la lame de verre, le signe + */
   var Z = +(/[?&]sz=([12])/.exec(location.search) || [])[1] || 0; if (Z) H.classList.add('fv-z', 'fvz' + Z);
   window.TAOA_SEUIL = function () { return large.matches ? innerHeight * .45 : B.nav.getBoundingClientRect().height + 110; };
   var R = ['heritage', 'diamonds', 'markets', 'maisons', 'clients'], EN = [
@@ -77,8 +78,8 @@
     function regle(a, b) { box.style.setProperty('--s', a.toFixed(3)); box.style.setProperty('--k', b.toFixed(3)); }
     function besoin() { M.forEach(function (m) { m.h = m.x.offsetHeight; }); noms = enc = fin = 0; P.forEach(function (p) { noms += p.m.h; p.e.forEach(function (e) { enc = Math.max(enc, e.o.h); }); }); Q.forEach(function (x) { fin = Math.max(fin, x.o.h); }); return noms + (sans ? 0 : Math.max(enc, fin + 18)); }
     function ajuste() { regle(1, 1); var a = besoin(); if (a <= d) return true; regle(.15, 1); var b = besoin(); if (b <= d) regle(.15 + .85 * (d - b) / Math.max(1, a - b), 1); else regle(.15, Math.max(sans ? .87 : .95, d / b)); return besoin() <= d + 1; }
-    X = innerHeight - Math.max(48, nav) - 52; d = X - (Z ? 30 : 14) * N;
-    if (Z) sans = true; box.classList.toggle('fv-se', sans); if (!ajuste() && !sans) { sans = true; box.classList.add('fv-se'); ajuste(); }
+    X = innerHeight - Math.max(48, nav) - 52; d = X - 14 * N;
+     box.classList.remove('fv-se'); if (!(Z ? [42, 34, 27, 21] : [14]).some(function (b) { d = X - b * N; return ajuste(); })) { sans = true; box.classList.add('fv-se'); if (Z) d = X - 30 * N; ajuste(); }
     blancs = Math.max(12, Math.min(Z ? 84 : 1e3, Math.floor((X - noms - (sans ? 0 : enc)) / N))); fil.style.height = X + 'px'; places(); pose = false;
   }
   /* où va chaque mot pour la partie ouverte (I), son encart (J) ou la visite (V) : les blancs sont égaux, les noms du dessous s'écartent juste de la longueur de l'encart */
