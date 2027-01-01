@@ -244,7 +244,7 @@
        et rien de ce qui est dessiné ne passe sous le premier filet, même globe agrandi */
     if (B === '1') window.V21R = function (W, H) { if (window.__IMM) return TEL() ? W * .45 : innerHeight > innerWidth ? Math.min(W * .4, H * .46) : Math.max(90, Math.min(W * .3, H * .472, W * .54 - 62 - Math.max(236, Math.min(400, W * .24)))); return Math.max(90, Math.min(W * .41, H * .385, H * .52 - (TEL() ? 172 : 124))); };
     function borne(r) {
-      var st = r.getElementById('stage'), hw = st && st.querySelector('.hlw'); if (!hw || !hw.offsetHeight) return; var F = window.V21ARC ? 1e5 : hw.offsetTop;
+      var st = r.getElementById('stage'), hw = st && st.querySelector('.hlw'); if (!hw || !hw.offsetHeight) return; var F = hw.offsetTop;
       [].forEach.call(st.children, function (e) {
         if (e.tagName !== 'CANVAS' && e.id !== 'pins') return;
         var b = window.__IMM && !TEL() ? 0 : Math.max(0, Math.round(e.offsetTop + e.offsetHeight - F)); if (e.__borne === b) return; e.__borne = b;
