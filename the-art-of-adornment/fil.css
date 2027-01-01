@@ -45,18 +45,16 @@ html.fv-vu .fv-n,html.fv-vu .fv-e.on{pointer-events:auto}
 .fv-g{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
 .fv-a{top:calc(var(--fv-h,48px) + 52px)!important;height:calc(100vh - var(--fv-h,48px) - 52px)!important}
 .fv-t{position:absolute;left:0;top:0;width:60px;height:100%;overflow:visible;pointer-events:none}
-html.fvz1 .fv-t g,html.fvz2 .fv-t>path{display:none}
-.fv-of{fill:#F3ECDD;fill-opacity:.97}
-.fv-on{fill:url(#fvi)}
+.fv-of{fill:#F3ECDD}
 .fv-li{fill:none;stroke:rgba(70,54,36,.34);stroke-width:.7}
 .fv-o3,.fv-o2{fill:none;stroke:rgba(60,42,22,.02);stroke-width:7;transform:translate(1px,2px)}
 .fv-o2{stroke:rgba(60,42,22,.045);stroke-width:3}
 /* 2 · les onglets serrés */
 .fv-t .no{display:none}
-html.fvz2.fv-vu .fv-of{pointer-events:auto;cursor:pointer}
-html.fvz2 .fv-of{fill:url(#fvp);fill-opacity:1}
-html.fvz2 .fv-on{opacity:0;fill:#FFFCF4;transition:opacity .5s}
-html.fvz2 .on .fv-on{opacity:1}
-html.fvz2 .fv-oh{fill:none;stroke:rgba(255,255,255,.8);stroke-width:.8;transform:translate(-.9px,0)}
-html.fvz2 .fv-li{stroke:rgba(70,54,36,.3);stroke-width:.6}
-html.fvz2 .on .fv-li{stroke:rgba(70,54,36,.44)}
+html.fv-vu .fv-of{pointer-events:auto;cursor:pointer}
+.fv-of{fill:url(#fvp);fill-opacity:1}
+.fv-on{opacity:0;fill:#FFFCF4;transition:opacity .5s}
+.on .fv-on{opacity:1}
+.fv-oh{fill:none;stroke:rgba(255,255,255,.8);stroke-width:.8;transform:translate(-.9px,0)}
+.fv-li{stroke:rgba(70,54,36,.3);stroke-width:.6}
+.on .fv-li{stroke:rgba(70,54,36,.44)}
