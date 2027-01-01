@@ -37,10 +37,10 @@ window.TAOA_VERRE = (function () {
     hd = document.createElement('div'); hd.className = 'at-hd'; hd.innerHTML = '<h2 class="at-mj" aria-label="Atlas"></h2>'; box.appendChild(hd);
     /* 1er janvier 2027, Laura-Rachel : « sur le globe ces deux liens doivent être comme pour la frise, en haut à droite » : « Voyager dans le temps » et « Voir en immersion » sur une seule pastille
        de verre, à la hauteur du titre (au téléphone, sur la ligne au-dessus de la frise). Le cadre (atlas/immersion.js) en donne les mots et fait ce qu'ils demandent */
-    /* 87px : le milieu des lettres du titre, où se centrent les deux vitres (« les boutons ne sont pas à même niveau que le titre ») */
+    /* 152px : le milieu de la phrase sous le titre, où se centrent les deux vitres. 1er janvier, 18 h 32, Laura-Rachel : « le lien ne doit pas être superposé sur la tranche, juste le titre » */
     var ps = document.createElement('style'), A = '.tg-at .at-ps', W = window.TAOA_VERRE, n = W.n;
     var BT = A + ' button';
-    ps.textContent = A + '{position:absolute;z-index:3;right:var(--at-pr,0px);top:calc(87px - 28px/var(--vz,1));display:grid;grid-auto-flow:column;grid-auto-columns:auto;gap:' + n(12) + ';transition:opacity .5s}' + A + '[hidden]{display:none}' +
+    ps.textContent = A + '{position:absolute;z-index:3;right:var(--at-pr,0px);top:calc(152px - 28px/var(--vz,1));display:grid;grid-auto-flow:column;grid-auto-columns:auto;gap:' + n(12) + ';transition:opacity .5s}' + A + '[hidden]{display:none}' +
       W(BT) + W.mots(BT, 20.5) + W.fleche(BT) + BT + '{position:relative;display:flex;align-items:center;justify-content:center;appearance:none;margin:0;border:0;border-radius:0;height:' + n(56) + ';padding:0 ' + n(25) + ' 0 ' + n(28) + ';cursor:pointer;-webkit-tap-highlight-color:transparent}' + A + '.bl button{color:#23385C}' +
       BT + ':focus{outline:none}' + BT + ':focus-visible{outline:1px solid #8A6224;outline-offset:3px}' +
       A + '.tl{top:auto;margin-top:46px}@media (max-width:760px){' + A + '{gap:8px}' + A + '.tl{margin-top:52px;width:calc(100% - 2*var(--at-pr,0px))}' + BT + '{height:48px;padding:0 8px;font-size:16.5px}' + BT + '::after{width:20px;height:7px;margin-left:10px}}@media (max-width:379px){' + BT + '{font-size:14.5px;padding:0 5px}' + BT + '::after{width:16px;height:6px;margin-left:7px}}'; document.head.appendChild(ps);
@@ -49,7 +49,7 @@ window.TAOA_VERRE = (function () {
     fr = document.createElement('iframe'); fr.title = 'Atlas'; fr.setAttribute('loading', 'lazy'); fr.setAttribute('allow', 'fullscreen'); fr.setAttribute('allowfullscreen', ''); fr.setAttribute('allowtransparency', 'true'); box.appendChild(fr); reserve();
     if (window.TAOA_PRES && matchMedia('(max-width:760px)').matches) TAOA_PRES(box, 2600, load); else if (window.IntersectionObserver) { io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) load(); }, { rootMargin: '1200px 0px' }); io.observe(box); } else load();
   }
-  function load() { if (on) return; on = true; if (io) { io.disconnect(); io = null; } var xp = (location.search.match(/[?&](ep|rg|al|tt|ci|tl|fz|bg|vp|fy|lb)=[0-9a-z]+/g) || []).map(function (x) { return x.slice(1); }).join('&'); if (TV !== 'L' && !/[?&]tl=/.test(location.search)) xp += (xp ? '&' : '') + 'tl=0'; fr.src = DIR + 'atlas/?une=1&v=4061' + (/[12]/.test(window.TAOA_EV) ? '&encre=bleu' : window.TAOA_EV === '4' ? '&encre=noir' : '') + (xp ? '&' + xp : ''); fr.addEventListener('load', langue); }
+  function load() { if (on) return; on = true; if (io) { io.disconnect(); io = null; } var xp = (location.search.match(/[?&](ep|rg|al|tt|ci|tl|fz|bg|vp|fy|lb)=[0-9a-z]+/g) || []).map(function (x) { return x.slice(1); }).join('&'); if (TV !== 'L' && !/[?&]tl=/.test(location.search)) xp += (xp ? '&' : '') + 'tl=0'; fr.src = DIR + 'atlas/?une=1&v=4063' + (/[12]/.test(window.TAOA_EV) ? '&encre=bleu' : window.TAOA_EV === '4' ? '&encre=noir' : '') + (xp ? '&' + xp : ''); fr.addEventListener('load', langue); }
   /* 30 décembre 2026 (« les parties qui sautent ») : en se préparant, l'atlas annonçait cinq hauteurs de suite (917, 925, 979, 1 518, 1 566 px au téléphone) et la suite de la page sautait à chacune.
      Sa hauteur finale lui est réservée d'avance (celle de la dernière visite, sinon celle mesurée pour cette largeur). Une fois calme, il prend sa hauteur exacte, hors de l'écran si l'on peut ; ensuite, il la change comme avant */
   var haut = 0, dit = 0, calmeT = 0, pose = false, bouge = 0, ne = 0; addEventListener('scroll', function () { bouge = Date.now(); }, { passive: true });
@@ -77,11 +77,11 @@ window.TAOA_VERRE = (function () {
     echelle: function () { return fr.getBoundingClientRect().width / (fr.contentWindow.innerWidth || 1) || 1; },
     large: function () { return im || document.fullscreenElement || innerWidth < 760 ? 0 : Math.max(0, document.documentElement.clientWidth - fr.getBoundingClientRect().right); },
     cache: function () { if (toile) toile.style.display = 'none'; },
-    toile: function (haut, h, W, H) {
+    toile: function (haut, h, W, H, av) {   /* av : de combien elle entre dans le cadre, le temps du raccord (V21BORD) */
       var w = this.large(); if (!w) { this.cache(); return null; }
       if (!toile) { toile = document.createElement('canvas'); toile.className = 'at-bord'; toile.setAttribute('aria-hidden', 'true'); toile.style.cssText = 'position:absolute;z-index:1;pointer-events:none;max-width:none'; }
       if (toile.parentNode !== box) box.appendChild(toile);
-      var z = fr.getBoundingClientRect().width / (fr.offsetWidth || 1) || 1, k = this.echelle() / z, s = toile.style, v = { display: 'block', left: (fr.offsetLeft + fr.offsetWidth + (Math.floor(fr.getBoundingClientRect().right * devicePixelRatio) / devicePixelRatio - fr.getBoundingClientRect().right) / z).toFixed(3) + 'px', top: (fr.offsetTop + haut * k).toFixed(1) + 'px', width: (w / z + 1).toFixed(1) + 'px', height: (h * k).toFixed(1) + 'px', mixBlendMode: getComputedStyle(fr).mixBlendMode };
+      var z = fr.getBoundingClientRect().width / (fr.offsetWidth || 1) || 1, k = this.echelle() / z, s = toile.style, v = { display: 'block', left: (fr.offsetLeft + fr.offsetWidth + (Math.floor(fr.getBoundingClientRect().right * devicePixelRatio) / devicePixelRatio - fr.getBoundingClientRect().right) / z - (av || 0) * k).toFixed(3) + 'px', top: (fr.offsetTop + haut * k).toFixed(1) + 'px', width: (w / z + 1 + (av || 0) * k).toFixed(1) + 'px', height: (h * k).toFixed(1) + 'px', mixBlendMode: getComputedStyle(fr).mixBlendMode };
       for (var n in v) if (toile['_' + n] !== v[n] || n === 'display' && s.display !== 'block') s[n] = toile['_' + n] = v[n];
       if (toile.width !== W || toile.height !== H) { toile.width = W; toile.height = H; }
       return toile.getContext('2d');
