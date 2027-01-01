@@ -25,7 +25,7 @@ html.vl5 #host .pv-ct>.nv:has(.vit) .vit{min-height:100vh;min-height:calc(100vh*
   html.vl6 #host .vit .vl-p .mj{margin-top:26px!important}
   html.vl6 #host .vit .vl-p .cb-wr{zoom:1.5}
   html.vl6 #host .vit .vl-p .cb-sol{display:none!important}
-  html.vl6 #host .vit .vl-p .cb-crs{transform:translate(-150px,150px)}
+  html.vl6 #host .vit .vl-p .cb-crs{transform:translate(-210px,360px)}
   html.vl6.ev-v.tb #host .nv.nv .vtb.tbv :is(.tb-sr,.ev-t,.tb-e1){display:none!important}
   html.vl6.ev-v.tb #host .nv.nv .vtb.tbv .tb-bas{left:0;right:0;width:auto;transform:none;justify-content:center;padding-left:36px;bottom:34px}
   html.vl6.ev-v.tb #host .nv.nv .vtb.tbv .tb-en{margin:0}
