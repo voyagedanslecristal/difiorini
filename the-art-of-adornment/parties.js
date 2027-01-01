@@ -404,7 +404,7 @@
   function avant(i) { for (i--; i >= 0 && !CQ[i].els[0].offsetHeight; i--); return CQ[i]; }
   function depasse(c, av) { var e = c.els[0]; if (c.sec && window.TAOA_EV === '4') return 36; if (c.sec && e._ev != null) return -e._ev;   /* les encarts sous verre (encart-verre.js) : la feuille est une lame, son bord passe au bas des lettres du titre */
     /* la rubrique qui suit une lame commence 26 px sous elle, pour que le verre et son ombre restent entiers */
-    if (!petitE() && !c.sec && window.TAOA_EV !== '4' && av && av.sec && av.els[0]._ev != null) { var n = repos(e), b = -1e9; av.els.forEach(function (x) { var q = repos(x); if (q.h > 0) b = Math.max(b, q.bas); }); return Math.max(8, Math.min(70, Math.round((n.haut - b - sousLame(av.els[0]) - 26) / n.z))); }
+    if (!petitE() && !c.sec && av && av.sec && av.els[0]._ev != null) { var n = repos(e), b = -1e9; av.els.forEach(function (x) { var q = repos(x); if (q.h > 0) b = Math.max(b, q.bas); }); return Math.max(8, Math.min(70, Math.round((n.haut - b - (window.TAOA_EV === '4' ? 0 : sousLame(av.els[0])) - 26) / n.z))); }
     if (!petitE()) return c.sec ? 36 : 70; return c.sec ? (e.classList.contains('tf') ? 0 : 36) : c.sel ? 29 : e.querySelector('.mj.n2') ? 6 : 2; }
   function poseCalques() {
     CQ.forEach(function (c, i) { if (!c.f) return; var e = c.els[0], av = avant(i), D = c.d = depasse(c, av), pt = petitE();

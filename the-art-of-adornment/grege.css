@@ -26,3 +26,5 @@ html.gr #host .pv-ct>.tf{overflow:visible!important}
 html.gr #host .nv .bz-lf :is(.bz-g i:not(.sp),.bz-q,.bz-ca p){background-color:#171412}
 /* les cartes du Voyage */
 html.gr.ev-b #host .pv-ct .vtb .tb-fi{--ink:#171412;--dk:#26211D}
+/* le fond est uni : pas de lueur propre à l'encart (celle de l'Atlas, réglée pour le papier beige, faisait des nuées) */
+html.gr #host .pv-ct>:is(.up-pi,.tg-at,.iv,.nv.bz-nv)::before{content:none!important}
