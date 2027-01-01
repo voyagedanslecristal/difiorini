@@ -39,3 +39,21 @@ html.fv-vu .fv-n,html.fv-vu .fv-e.on{pointer-events:auto}
    la barre du haut se prolonge à gauche, dans le même verre dépoli, du bord de la fenêtre jusqu'après les noms : le menu forme une équerre.
    Refusés : la bande de lin plus ou moins claire, le calque fondu, le calque sous la seule partie ouverte, la feuille posée avec son ombre. */
 .fv-g{position:absolute;left:0;top:var(--fv-h,48px);height:calc(100vh - var(--fv-h,48px));width:calc(var(--fv-n) + 27px);background:rgba(239,229,211,.84);-webkit-backdrop-filter:blur(16px) saturate(1.15);backdrop-filter:blur(16px) saturate(1.15);box-shadow:1px 0 0 rgba(60,48,34,.1)}
+
+
+/* ───── à l'essai, 1er janvier : « éloigne davantage les titres entre eux, qu'on comprenne que ce sont des sections » et « que ce qui est en italique est un encart en plus ».
+   Les titres prennent toute la hauteur ; l'encart sort de leur colonne et prend l'encre bleue des encarts de la page (encart-verre.css). */
+html.fv-z .fv-a .fv-n{--l:calc(.08em + .07em*var(--s,1))}
+html.fv-z .fv-a .fv-e{color:#23385C}
+html.fv-z .fv-n.on:hover,html.fv-z .fv-e:hover{opacity:1}
+html.fv-z .fv-b.fv-se .fv-g{width:calc(var(--fv-n) + 27px)}
+/* 1 · la lame de verre : la même que sous les encarts de la page, en petit ; elle dépasse du menu comme un feuillet glissé dedans */
+html.fvz1 .fv-b.fv-se .fv-a .fv-e{width:auto;margin:-9px 0 0 calc(var(--fv-2) + 3px);padding:9px 4px 10px!important;border-radius:6px;background:linear-gradient(90deg,rgba(249,246,237,.97),rgba(253,251,245,.97));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.95),0 1px 1.5px rgba(74,52,26,.28),0 5px 12px -4px rgba(74,52,26,.34)}
+html.fvz1 .fv-e span{padding-left:3px;padding-right:3px}
+/* 2 · le signe + */
+html.fvz2 .fv-b.fv-se .fv-a .fv-e{margin-left:calc(var(--fv-2) + 4px)}
+html.fvz2 .fv-e::before{content:"+";font:400 1.02em/1 'Outfit',sans-serif;display:inline-block;margin-bottom:.34em;padding:0 5px}
+html.fvz2 .fv-b.fv-se .fv-g{width:calc(var(--fv-n) + 38px)}
+/* l'apostrophe couchée comme les autres lettres (« dell’ornamento ») ; le chinois reste debout */
+html.fv-z .fv-a p:not(:lang(zh)){-webkit-text-orientation:sideways;text-orientation:sideways}

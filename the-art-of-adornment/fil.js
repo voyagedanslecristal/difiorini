@@ -15,6 +15,8 @@
   'use strict';
   var B = window.TAOA, H = document.documentElement; if (!B || !B.host || /[?&]fv=0/.test(location.search)) return;
   var host = B.host, large = matchMedia('(min-width:1100px)'); H.classList.add('fv');
+  /* à l'essai (1er janvier) : les titres écartés, l'encart dans sa propre colonne ; ?sz=1 sur une lame de verre, ?sz=2 précédé d'un + */
+  var Z = +(/[?&]sz=([12])/.exec(location.search) || [])[1] || 0; if (Z) H.classList.add('fv-z', 'fvz' + Z);
   window.TAOA_SEUIL = function () { return large.matches ? innerHeight * .45 : B.nav.getBoundingClientRect().height + 110; };
   var R = ['heritage', 'diamonds', 'markets', 'maisons', 'clients'], EN = [
     ['heritage', '.tf', { fr: 'Le Fil des âges', en: 'The Thread of Ages', it: 'Il filo delle età', zh: '时光之线' }],
@@ -75,21 +77,21 @@
     function regle(a, b) { box.style.setProperty('--s', a.toFixed(3)); box.style.setProperty('--k', b.toFixed(3)); }
     function besoin() { M.forEach(function (m) { m.h = m.x.offsetHeight; }); noms = enc = fin = 0; P.forEach(function (p) { noms += p.m.h; p.e.forEach(function (e) { enc = Math.max(enc, e.o.h); }); }); Q.forEach(function (x) { fin = Math.max(fin, x.o.h); }); return noms + (sans ? 0 : Math.max(enc, fin + 18)); }
     function ajuste() { regle(1, 1); var a = besoin(); if (a <= d) return true; regle(.15, 1); var b = besoin(); if (b <= d) regle(.15 + .85 * (d - b) / Math.max(1, a - b), 1); else regle(.15, Math.max(sans ? .87 : .95, d / b)); return besoin() <= d + 1; }
-    X = innerHeight - Math.max(48, nav) - 52; d = X - 14 * N;
-    box.classList.remove('fv-se'); if (!ajuste()) { sans = true; box.classList.add('fv-se'); ajuste(); }
-    blancs = Math.max(12, Math.floor((X - noms - (sans ? 0 : enc)) / N)); fil.style.height = X + 'px'; places(); pose = false;
+    X = innerHeight - Math.max(48, nav) - 52; d = X - (Z ? 30 : 14) * N;
+    if (Z) sans = true; box.classList.toggle('fv-se', sans); if (!ajuste() && !sans) { sans = true; box.classList.add('fv-se'); ajuste(); }
+    blancs = Math.max(12, Math.min(Z ? 84 : 1e3, Math.floor((X - noms - (sans ? 0 : enc)) / N))); fil.style.height = X + 'px'; places(); pose = false;
   }
   /* où va chaque mot pour la partie ouverte (I), son encart (J) ou la visite (V) : les blancs sont égaux, les noms du dessous s'écartent juste de la longueur de l'encart */
   function places() {
     var y = 0, sans = box.classList.contains('fv-se'), g = blancs, N = P.length - 1, r0 = 0, r1 = X, S = 0;
     /* la visite, au pied : si elle manque de place, les blancs se resserrent pour elle */
-    if (V && !sans) { S = P.reduce(function (t, p) { return t + p.m.h; }, 0); g = Math.max(12, Math.min(g, Math.floor((X - S - 18 - Q[V - 1].o.h) / N))); }
+    if (V && (!sans || Z)) { S = P.reduce(function (t, p) { return t + p.m.h; }, 0); g = Math.min(g, Math.floor((X - S - 26 - Q[V - 1].o.h) / N)); if (g < 12) g = Z ? blancs : 12; }
     P.forEach(function (p, n) {
       var on = n === I && !V, y0 = y; p.m.b = y; y += p.m.h; p.e.forEach(function (e, j) { e.o.b = sans ? Math.max(0, Math.min(y0, X - e.o.h)) : y; e.on = on && j === J; }); if (on && !sans && p.e[J]) y += p.e[J].o.h;
       if (on) { r0 = n ? y0 - g / 2 : 0; r1 = n < N ? y + g / 2 : X; } y += g;
     });
     Q.forEach(function (x) { x.o.b = sans ? X - x.o.h : y - g + Math.max(18, Math.min(46, X - y + g - x.o.h)); });
-    if (V) { r0 = sans ? X - Q[V - 1].o.h : y - g + 9; r1 = X; }
+    if (V) { r0 = sans ? X - Q[V - 1].o.h - (Z ? 8 : 0) : y - g + 9; r1 = X; }
     G = [{ b: Math.round(r0) }, { b: Math.round(r1) }].map(function (n, i) { return { b: n.b, y: rouge.G ? rouge.G[i].y : n.b, v: rouge.G ? rouge.G[i].v : 0 }; }); rouge.G = G;
     /* l'italique ne glisse pas : il s'écrit à sa place, et n'en change que lorsqu'il s'ouvre */
     P.forEach(function (p) { p.e.forEach(function (e) { if (e.on) e.o.x.style.top = e.o.b + 'px'; }); }); if (V) Q[V - 1].o.x.style.top = Q[V - 1].o.b + 'px';
