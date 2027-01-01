@@ -77,3 +77,4 @@ html.deb :is(.p figure,.sc){animation:ap-f 1.3s cubic-bezier(.2,.7,.2,1) .3s bot
 .vl{border-bottom:.5px solid currentColor;padding-bottom:2px}.v .cq p:last-child{margin-top:22px}
 @media (max-width:760px){.v .m{font-size:min(34px,8.8vw)}.v .sc{width:172px;right:6px;top:auto;bottom:44px}.v .cq>div:last-child p{padding-right:0}.v{padding-bottom:230px}}
 @media (max-width:760px){.b nav{gap:22px}}
+:lang(zh) .v .g{gap:0}
