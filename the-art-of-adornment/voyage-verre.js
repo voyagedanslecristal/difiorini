@@ -17,7 +17,7 @@
       ' float om=omb(p,C)*smoothstep(-.5,.5,d)*(1.-smoothstep(12.*D,19.*D,d));vec4 ex=vec4(vec3(.20,.15,.10)*om,om);if(d>1.){gl_FragColor=ex;return;}' +
       ' float t=clamp(-d/(7.*D),0.,1.),m=1.-t;vec3 c=vu(C.xy+(p-C.xy)/1.02,n*m*m*15.*D,mix(2.2,.5,m)*D);' +
       /* la plaque ne blanchit que ce qui est sombre derrière le mot */
-      ' float lu=dot(c,vec3(.3,.59,.11)),li=smoothstep(.84,.44,lu);c=mix(c,vec3(1.,.985,.955),(.16+.34*li+.2*smoothstep(.4,.1,lu)+.12*H)*mix(1.,.72,m));' +
+      ' float lu=dot(c,vec3(.3,.59,.11)),li=smoothstep(.84,.44,lu);c=mix(c,vec3(1.,.98,.94),(.16+.34*li+.2*smoothstep(.4,.1,lu)+.12*H)*mix(1.,.88,m));' +
       ' c*=1.-.13*exp(min(d,0.)/(2.2*D))*(.35+.65*max(n.y,0.));c=mix(c,vec3(.80,.88,.83),.38*smoothstep(-3.*D,-1.6*D,d)*smoothstep(.35,.95,n.y));' +
       ' float u=abs(e.x+e.y)*.5,f=exp(-pow((d+.6*D)/(.46*D),2.));c+=f*mix(.14+.86*u*u*u*u,1.,.75*H);' +
       ' float a=clamp(.5-d,0.,1.);gl_FragColor=vec4(clamp(c,0.,1.)*a,a)+ex*(1.-a);}';

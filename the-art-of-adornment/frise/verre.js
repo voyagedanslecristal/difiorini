@@ -47,7 +47,7 @@
     /* la plaque : plate, elle ne courbe le paysage que dans son biseau, étroit */
     ' float t=clamp(-d/(7.*D),0.,1.),m=1.-t;vec3 c=vu(C.xy+(p-C.xy)/1.02,n*m*m*15.*D,mix(mix(2.2,3.,N),.5,m)*D,.16);' +
     /* le jour, elle reste claire sur un ciel clair, et ne blanchit que ce qui est sombre derrière le mot ; la nuit, les étoiles y pâlissent */
-    ' float lu=dot(c,vec3(.3,.59,.11)),li=smoothstep(.84,.44,lu);c=mix(c,vec3(1.,.985,.955),(.16+.34*li+.2*smoothstep(.4,.1,lu)+.12*M)*mix(1.,.72,m)*(1.-N));' +
+    ' float lu=dot(c,vec3(.3,.59,.11)),li=smoothstep(.84,.44,lu);c=mix(c,vec3(1.,.98,.94),(.16+.34*li+.2*smoothstep(.4,.1,lu)+.12*M)*mix(1.,.88,m)*(1.-N));' +
     ' c=mix(c,c*vec3(.46,.52,.64)+vec3(.03,.045,.09)+.07*M,N*smoothstep(.1,.95,t));' +
     /* l'épaisseur : une ombre fine au pied, qui verdit à peine, comme la tranche d'une vitre */
     ' c*=1.-.13*exp(min(d,0.)/(2.2*D))*(.35+.65*max(n.y,0.));c=mix(c,mix(vec3(.80,.88,.83),vec3(.55,.66,.86),N),.38*smoothstep(-3.*D,-1.6*D,d)*smoothstep(.35,.95,n.y));' +
