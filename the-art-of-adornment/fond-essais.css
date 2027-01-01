@@ -3,7 +3,7 @@
    Un seul fond pour les deux, d'un bord à l'autre de l'écran ; la catégorie qui suit garde son calque beige. */
 html.fo{--fo:#D7CEBF;--fm:#F5EEE0;--fe:#26221E;--fs:#4A453E;--fl:rgba(38,34,30,.75)}
 /* le fond : sous Opinion, prolongé sous la Sélection ; celui de la Sélection est sa propre feuille, qui monte avec elle */
-html.fo #host .pv-ct>.nv:has(>.op0)::before{content:"";position:absolute;left:50%;width:400vw;margin-left:-200vw;top:-60px;bottom:-130px;z-index:-1;background:var(--fo);pointer-events:none}
+html.fo #host .pv-ct>.nv:has(>.op0)::before{content:"";position:absolute;left:50%;width:120vw;margin-left:-60vw;top:-60px;bottom:-130px;z-index:-1;background:var(--fo);pointer-events:none}
 html.fo.gp #host .pv-ct>.gp-cq:has(>.n-sel)>.gp-fe{background:rgba(215,206,191,calc(.5 + .5*var(--gp-a,1)))!important;-webkit-mask:linear-gradient(to top,transparent,#000 95px)!important;mask:linear-gradient(to top,transparent,#000 95px)!important;height:auto!important;bottom:-100px!important}
 html.fo.gp #host .pv-ct>.gp-cq:has(>.n-sel)>.gp-fe::before{display:none}
 /* le calque (« il n'y a plus le calque ») : la feuille grège reste translucide tant qu'elle monte sur Opinion, une ombre douce au-dessus d'elle */
@@ -28,6 +28,8 @@ html.fo.gp #host .pv-ct>.pv-rs:has(.m-heritage)>.gp-fe{background:rgba(242,235,2
    r-rarity-trait.webp n'a gardé que le dessin */
 html.fo .nv.nv.nv .sx-fin .sx-J .mul{mix-blend-mode:normal!important}
 html.fo .nv.nv.nv .sx-fin .sx-J .mul img[src*="r-rarity"]{content:url(une/r-rarity-trait.webp);filter:none!important}
+/* les grands titres qui défilent derrière les bijoux : ton sur ton, à peine plus sombres que le fond (« très léger, plus proche de la couleur de fond », choix de Laura-Rachel, 1er janvier 2027) */
+html.fo .nv.nv.nv .sx-fin .sx-T{color:#C5BBAB}
 /* téléphone : « Un seul titre » et les lettres qui s'encrent */
 @media (max-width:760px){
 html.fo #host .pv-ct>.nv:has(>.op0)::before{top:-80px}
