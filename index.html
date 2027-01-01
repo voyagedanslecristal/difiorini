@@ -9,7 +9,7 @@
   <meta name="description" content="Research, strategy and creation for jewellery and watchmaking Maisons. Laura-Rachel Dubos di Fiorini, Creative & Strategic Director, Art & Jewellery Historian. Selected works for De Beers, Cartier, and Chopard." />
   <!-- polices et bibliothèques servies par le site lui-même : la page ne dépend plus de serveurs tiers pour s'afficher -->
   <link rel="preload" href="/lib/fonts/eb-garamond-r-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link id="app-pre" rel="preload" as="script" href="/app/13dcd403.js">
+  <link id="app-pre" rel="preload" as="script" href="/app/2fca4434.js">
   <style>
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -619,7 +619,7 @@
     }
   </style>
 
-<link rel="stylesheet" href="/registre.css?v=151">
+<link rel="stylesheet" href="/registre.css?v=162">
 <link rel="stylesheet" href="/projets.css?v=7">
 <style id="strip-css">
 /* ===== Bandeau supérieur : manchette en Garamond italique (langues à gauche, LinkedIn et courriel à droite) ===== */
@@ -3400,6 +3400,153 @@ function Strategie({ onNav }) {
     </Calques>
   );
 }
+/* ===== 1er janvier, 16 h 49 : « pour stratégie il faut un truc ultra professionnel, académique, pas le fond actuel. » =====
+   La page Stratégie en notice savante, sur d'autres fonds, à l'adresse privée /strategy?strategie=<n>. L'adresse normale ne change pas.
+   1 l'édition savante (le lin et le plan des études de la Bibliothèque) · 2 la page imprimée (une feuille blanche, deux colonnes) · 3 le traité gravé (un solide de Wenzel Jamnitzer, orfèvre)
+   4 le tableau (la méthode en premier, à l'encre bleue) · 5 la nuit (bleu uni, le plan reste à gauche) · 6 la bibliothèque idéale (Boullée, qui dit l'avoir tirée de l'École d'Athènes) · 7 l'École d'Athènes (gravée par Volpato). */
+const SV_NOMS = ["La page en ligne", "L’édition savante", "La page imprimée", "Le traité gravé", "Le tableau", "La nuit", "La bibliothèque idéale", "L’École d’Athènes"];
+const SV = (() => { const m = location.search.match(/[?&]strategie(?:=(\d*))?(?=&|$)/); let a = m && m[1] ? +m[1] : 1; if (!(a >= 0 && a < SV_NOMS.length)) a = 1; return { on: !!m, a }; })();
+/* la page Stratégie, savante : une notice, quatre parties et ses références, dans les quatre langues. Textes de Claude, à relire ; les faits (expérience, formation, langues) viennent de la page À propos ;
+   les références ont été vérifiées le 1er janvier 2027 (Académie française, Harvard Business Review, Gallimard, Annales, Actes de la recherche, Éditions d'Organisation). Aucun projet, aucun client.
+   _mot_ : italique ; {n} : appel de note. */
+const SV_TX = {
+  fr: { h: "Stratégie", so: "Conseil aux Maisons, fondé sur la recherche en histoire de l’art", pn: "Plan de la page",
+    in: "La stratégie établit ce qu’une Maison affirme, ce qu’elle réserve et la ligne qu’elle tient dans le temps. L’agence fonde ces choix sur une recherche en histoire de l’art, puis les traduit en un positionnement, un récit et des priorités que chaque équipe peut appliquer.",
+    nt: [["Objet", "Positionnement, récit et communication des Maisons de luxe"], ["Méthode", "Quatre étapes : diagnostic, positionnement, récit, déploiement"], ["Interlocuteurs", "Direction générale, puis directions du marketing, de la communication, du patrimoine et de la création"], ["Expérience", "Quinze années de stratégie créative pour la haute joaillerie, la gemmologie et l’horlogerie"],
+      ["Formation", "Histoire de l’art et du bijou : Sotheby’s Institute of Art, Christie’s Education, université de Lille. Management, communication et marketing digital : ESTRI, université Lumière Lyon 2, INSEEC"], ["Langues", "Français, italien, anglais et allemand ; notions de grec ancien et de latin"]],
+    pl: ["Définition", "Fondement", "Méthode", "Domaines", "Références"],
+    s1: ["Le mot vient du grec _stratêgia_, dérivé de _stratêgos_, « chef d’armée ». Son emploi s’est étendu de la conduite de la guerre à celle de toute entreprise : l’art de concevoir, de conduire et de coordonner des actions en vue d’un but précis.{1}",
+      "Appliquée à une Maison, la stratégie désigne l’ensemble des choix qui ordonnent son expression. Michael E. Porter en a énoncé le principe : son essence consiste à choisir ce que l’on ne fera pas.{2} Une Maison se reconnaît à ce qu’elle affirme autant qu’à ce qu’elle écarte."],
+    s2: ["Le langage du luxe se forme dans l’histoire de l’art. Une pierre, un motif ou un geste d’atelier portent des significations souvent plus anciennes que la Maison qui les emploie. L’iconologie, telle qu’Erwin Panofsky l’a définie, permet de les identifier : elle rapporte chaque forme aux idées et à la culture qui l’ont produite.{3}",
+      "Cette recherche distingue, sources à l’appui, ce qui appartient en propre à la Maison de ce qui relève du répertoire commun. Elle donne aussi à la stratégie son échelle de temps : la longue durée, que Fernand Braudel distingue du temps court de l’événement, convient à une Maison mieux que la durée d’une campagne.{4}"],
+    s3: ["La mission progresse en quatre étapes. Chacune poursuit un objectif précis, se conclut par une décision de la direction générale et donne lieu à la remise de documents de référence.",
+      "La valeur d’une signature repose, selon Pierre Bourdieu et Yvette Delsaut, sur une croyance collective.{5} Chaque prise de parole la confirme ou l’affaiblit. La cohérence constitue dès lors la première exigence de la méthode."],
+    tt: "Les quatre étapes de la mission", th: ["Étape", "Objectif", "Travail conduit", "Documents remis"],
+    q: [["Diagnostic", "Établir ce que la Maison est seule à posséder.", "Étude des archives, des créations et des récits fondateurs, puis lecture comparée du discours des autres Maisons.", ["Note de diagnostic", "Analyse des discours", "Inventaire des thèmes propres"]],
+      ["Positionnement", "Déterminer la place qu’elle seule peut tenir.", "Choix d’une idée directrice, des principes qui en découlent et des sujets auxquels la Maison renonce.", ["Plateforme stratégique", "Principes de la Maison"]],
+      ["Récit", "Formuler ce qu’elle transmet, pour plusieurs années.", "Rédaction d’un récit de long terme, avec ses thèmes, ses preuves et son vocabulaire, commun à la direction, aux boutiques, à la presse et aux équipes numériques.", ["Récit de marque", "Lexique", "Argumentaires de collection"]],
+      ["Déploiement", "Décider où, quand et sous quelle forme elle prend la parole.", "Répartition des priorités par marché, par public et par saison, avec un objectif et un cahier des charges pour chaque action.", ["Recommandations par marché", "Calendrier", "Cahiers des charges"]]],
+    s4: "Vincent Bastien et Jean-Noël Kapferer ont montré que le luxe obéit à des règles distinctes de celles du marketing courant.{6} Le conseil porte ainsi sur sept domaines, tenus par une même ligne.",
+    d: [["Stratégie de marque", "Idée directrice, principes et territoire d’expression de la Maison."], ["Stratégie marketing", "Publics, priorités et calendrier, par collection et par marché."], ["Storytelling", "Récit fondateur, thèmes et preuves, inscrits dans la durée."], ["Communication", "Ligne éditoriale et prises de parole de la Maison, de la direction à la presse."], ["Identité visuelle et institutionnelle", "Principes graphiques et iconographiques issus du répertoire de la Maison."], ["Stratégie digitale", "Rôle de chaque canal, formats et expériences numériques."], ["Marchés du luxe", "Lecture des usages, des cultures et des attentes, marché par marché."]],
+    nc: ["_Dictionnaire de l’Académie française_, « stratégie ».", "M. E. Porter, « What Is Strategy? », 1996.", "E. Panofsky, _Essais d’iconologie_, 1939.", "F. Braudel, « La longue durée », 1958.", "P. Bourdieu et Y. Delsaut, « Le couturier et sa griffe », 1975.", "V. Bastien et J.-N. Kapferer, _Luxe oblige_, 2008."],
+    n: ["« Stratégie », _Dictionnaire de l’Académie française_, neuvième édition.", "Michael E. Porter, « What Is Strategy? », _Harvard Business Review_, novembre-décembre 1996, p. 61-78.", "Erwin Panofsky, _Essais d’iconologie_ [1939], traduit par Claude Herbette et Bernard Teyssèdre, Paris, Gallimard, 1967.", "Fernand Braudel, « Histoire et sciences sociales : la longue durée », _Annales E.S.C._, vol. 13, n° 4, 1958, p. 725-753.", "Pierre Bourdieu et Yvette Delsaut, « Le couturier et sa griffe : contribution à une théorie de la magie », _Actes de la recherche en sciences sociales_, n° 1, 1975, p. 7-36.", "Vincent Bastien et Jean-Noël Kapferer, _Luxe oblige_, Paris, Éditions d’Organisation, 2008."],
+    fg: ["Wenzel Jamnitzer, orfèvre à Nuremberg, _Perspectiva corporum regularium_, 1568, planche F. VI, gravée par Jost Amman. New York, The Metropolitan Museum of Art.", "Étienne-Louis Boullée, vue intérieure de la salle projetée pour la Bibliothèque du Roi, vers 1785. Paris, Bibliothèque nationale de France.", "Giovanni Volpato, d’après Raphaël, _L’École d’Athènes_, vers 1781. New York, The Metropolitan Museum of Art."], im: "Image", fi: "Fig. 1" },
+  en: { h: "Strategy", so: "Counsel to Maisons, grounded in art-historical research", pn: "Plan of the page",
+    in: "Strategy determines what a Maison affirms, what it withholds and the line it holds over time. The agency grounds these choices in art-historical research, then translates them into a positioning, a narrative and priorities that every team can apply.",
+    nt: [["Subject", "Positioning, narrative and communications of luxury Maisons"], ["Method", "Four stages: diagnosis, positioning, narrative, deployment"], ["Interlocutors", "Executive leadership, then the directors of marketing, communications, heritage and creation"], ["Experience", "Fifteen years of creative strategy for high jewellery, gemmology and watchmaking"],
+      ["Training", "History of art and jewellery: Sotheby’s Institute of Art, Christie’s Education, Université de Lille. Management, communications and digital marketing: ESTRI, Université Lumière Lyon 2, INSEEC"], ["Languages", "French, Italian, English and German; foundations of Ancient Greek and Latin"]],
+    pl: ["Definition", "Foundation", "Method", "Fields", "References"],
+    s1: ["The word derives from the Greek _stratēgia_, itself from _stratēgos_, “army leader”. Its use has extended from the conduct of war to that of any enterprise: the art of conceiving, conducting and coordinating actions towards a precise end.{1}",
+      "Applied to a Maison, strategy designates the set of choices that order its expression. Michael E. Porter stated the principle: “The essence of strategy is choosing what not to do.”{2} A Maison is recognised by what it affirms as much as by what it sets aside."],
+    s2: ["The language of luxury takes shape within the history of art. A stone, a motif or a gesture of the workshop often carries meanings older than the Maison that employs it. Iconology, as Erwin Panofsky defined it, makes it possible to identify them: it relates each form to the ideas and the culture that produced it.{3}",
+      "This research distinguishes, with supporting sources, what belongs to the Maison from what belongs to the common repertoire. It also gives strategy its scale of time: the _longue durée_, which Fernand Braudel distinguishes from the short time of the event, suits a Maison better than the span of a campaign.{4}"],
+    s3: ["The engagement advances in four stages. Each pursues a precise aim, concludes with a decision by executive leadership and results in the delivery of reference documents.",
+      "The value of a signature rests, according to Pierre Bourdieu and Yvette Delsaut, on a collective belief.{5} Each public statement confirms or weakens it. Coherence is therefore the first requirement of the method."],
+    tt: "The four stages of the engagement", th: ["Stage", "Aim", "Work conducted", "Documents delivered"],
+    q: [["Diagnosis", "To establish what the Maison alone possesses.", "A study of the archives, the creations and the founding narratives, followed by a comparative reading of the discourse of other Maisons.", ["Diagnostic report", "Analysis of discourses", "Inventory of its own themes"]],
+      ["Positioning", "To determine the place it alone can hold.", "The choice of a governing idea, of the principles that follow from it and of the subjects the Maison renounces.", ["Strategic platform", "Principles of the Maison"]],
+      ["Narrative", "To formulate what it transmits, for years to come.", "The writing of a long-term narrative, with its themes, its evidence and its vocabulary, shared by leadership, boutiques, press relations and digital teams.", ["Brand narrative", "Lexicon", "Collection narratives"]],
+      ["Deployment", "To decide where, when and in what form it speaks.", "The allocation of priorities by market, by audience and by season, with an objective and a brief for each action.", ["Recommendations by market", "Calendar", "Briefs"]]],
+    s4: "Jean-Noël Kapferer and Vincent Bastien have shown that luxury obeys rules distinct from those of ordinary marketing.{6} The counsel therefore covers seven fields, held by a single line.",
+    d: [["Brand strategy", "The governing idea, the principles and the territory of expression of the Maison."], ["Marketing strategy", "Audiences, priorities and calendar, by collection and by market."], ["Storytelling", "The founding narrative, its themes and its evidence, sustained over time."], ["Communications", "The editorial line and the public voice of the Maison, from leadership to the press."], ["Visual and corporate identity", "Graphic and iconographic principles drawn from the repertoire of the Maison."], ["Digital strategy", "The role of each channel, its formats and its digital experiences."], ["Luxury markets", "A reading of customs, cultures and expectations, market by market."]],
+    nc: ["_Dictionnaire de l’Académie française_, “stratégie”.", "M. E. Porter, “What Is Strategy?”, 1996.", "E. Panofsky, _Studies in Iconology_, 1939.", "F. Braudel, “La longue durée”, 1958.", "P. Bourdieu and Y. Delsaut, “Le couturier et sa griffe”, 1975.", "J.-N. Kapferer and V. Bastien, _The Luxury Strategy_."],
+    n: ["“Stratégie”, _Dictionnaire de l’Académie française_, 9th edition.", "Michael E. Porter, “What Is Strategy?”, _Harvard Business Review_, November–December 1996, pp. 61–78.", "Erwin Panofsky, _Studies in Iconology_, New York, Oxford University Press, 1939.", "Fernand Braudel, “Histoire et sciences sociales : la longue durée”, _Annales E.S.C._, vol. 13, no. 4, 1958, pp. 725–753.", "Pierre Bourdieu and Yvette Delsaut, “Le couturier et sa griffe : contribution à une théorie de la magie”, _Actes de la recherche en sciences sociales_, no. 1, 1975, pp. 7–36.", "Jean-Noël Kapferer and Vincent Bastien, _The Luxury Strategy_, 2nd edition, London, Kogan Page, 2012."],
+    fg: ["Wenzel Jamnitzer, goldsmith in Nuremberg, _Perspectiva corporum regularium_, 1568, plate F. VI, etched by Jost Amman. New York, The Metropolitan Museum of Art.", "Étienne-Louis Boullée, interior view of the reading room projected for the Bibliothèque du Roi, about 1785. Paris, Bibliothèque nationale de France.", "Giovanni Volpato, after Raphael, _The School of Athens_, about 1781. New York, The Metropolitan Museum of Art."], im: "Image", fi: "Fig. 1" },
+  it: { h: "Strategia", so: "Consulenza alle Maison, fondata sulla ricerca in storia dell’arte", pn: "Piano della pagina",
+    in: "La strategia stabilisce ciò che una Maison afferma, ciò che riserva e la linea che mantiene nel tempo. L’agenzia fonda queste scelte su una ricerca in storia dell’arte, poi le traduce in un posizionamento, una narrazione e priorità che ogni team può applicare.",
+    nt: [["Oggetto", "Posizionamento, narrazione e comunicazione delle Maison del lusso"], ["Metodo", "Quattro fasi: diagnosi, posizionamento, narrazione, attuazione"], ["Interlocutori", "Direzione generale, poi direzioni marketing, comunicazione, patrimonio e creazione"], ["Esperienza", "Quindici anni di strategia creativa per l’alta gioielleria, la gemmologia e l’orologeria"],
+      ["Formazione", "Storia dell’arte e del gioiello: Sotheby’s Institute of Art, Christie’s Education, Université de Lille. Management, comunicazione e marketing digitale: ESTRI, Université Lumière Lyon 2, INSEEC"], ["Lingue", "Francese, italiano, inglese e tedesco; nozioni di greco antico e di latino"]],
+    pl: ["Definizione", "Fondamento", "Metodo", "Ambiti", "Riferimenti"],
+    s1: ["La parola viene dal greco _stratēgía_, derivato di _stratēgós_, «capo dell’esercito». Il suo uso si è esteso dalla condotta della guerra a quella di ogni impresa: l’arte di concepire, condurre e coordinare azioni in vista di uno scopo preciso.{1}",
+      "Applicata a una Maison, la strategia designa l’insieme delle scelte che ordinano la sua espressione. Michael E. Porter ne ha enunciato il principio: la sua essenza consiste nello scegliere ciò che non si farà.{2} Una Maison si riconosce da ciò che afferma quanto da ciò che esclude."],
+    s2: ["Il linguaggio del lusso si forma nella storia dell’arte. Una pietra, un motivo o un gesto di bottega portano significati spesso più antichi della Maison che li impiega. L’iconologia, come Erwin Panofsky l’ha definita, permette di identificarli: riconduce ogni forma alle idee e alla cultura che l’hanno prodotta.{3}",
+      "Questa ricerca distingue, fonti alla mano, ciò che appartiene alla Maison da ciò che rientra nel repertorio comune. Dà inoltre alla strategia la sua scala temporale: la lunga durata, che Fernand Braudel distingue dal tempo breve dell’evento, conviene a una Maison più della durata di una campagna.{4}"],
+    s3: ["L’incarico procede in quattro fasi. Ciascuna persegue un obiettivo preciso, si conclude con una decisione della direzione generale e dà luogo alla consegna di documenti di riferimento.",
+      "Il valore di una firma poggia, secondo Pierre Bourdieu e Yvette Delsaut, su una credenza collettiva.{5} Ogni presa di parola la conferma o la indebolisce. La coerenza costituisce dunque la prima esigenza del metodo."],
+    tt: "Le quattro fasi dell’incarico", th: ["Fase", "Obiettivo", "Lavoro svolto", "Documenti consegnati"],
+    q: [["Diagnosi", "Stabilire ciò che la Maison è la sola a possedere.", "Studio degli archivi, delle creazioni e dei racconti fondatori, poi lettura comparata del discorso delle altre Maison.", ["Nota diagnostica", "Analisi dei discorsi", "Inventario dei temi propri"]],
+      ["Posizionamento", "Determinare il posto che essa sola può occupare.", "Scelta di un’idea guida, dei principi che ne derivano e dei temi ai quali la Maison rinuncia.", ["Piattaforma strategica", "Principi della Maison"]],
+      ["Narrazione", "Formulare ciò che trasmette, per gli anni a venire.", "Redazione di una narrazione di lungo periodo, con i suoi temi, le sue prove e il suo vocabolario, comune a direzione, boutique, stampa e team digitali.", ["Narrazione di marca", "Lessico", "Argomentari di collezione"]],
+      ["Attuazione", "Decidere dove, quando e in quale forma prende la parola.", "Ripartizione delle priorità per mercato, per pubblico e per stagione, con un obiettivo e un capitolato per ogni azione.", ["Raccomandazioni per mercato", "Calendario", "Capitolati"]]],
+    s4: "Vincent Bastien e Jean-Noël Kapferer hanno mostrato che il lusso obbedisce a regole distinte da quelle del marketing corrente.{6} La consulenza riguarda quindi sette ambiti, tenuti da una stessa linea.",
+    d: [["Strategia di marca", "Idea guida, principi e territorio espressivo della Maison."], ["Strategia di marketing", "Pubblici, priorità e calendario, per collezione e per mercato."], ["Storytelling", "Racconto fondatore, temi e prove, iscritti nella durata."], ["Comunicazione", "Linea editoriale e voce pubblica della Maison, dalla direzione alla stampa."], ["Identità visiva e aziendale", "Principi grafici e iconografici tratti dal repertorio della Maison."], ["Strategia digitale", "Ruolo di ogni canale, formati ed esperienze digitali."], ["Mercati del lusso", "Lettura degli usi, delle culture e delle attese, mercato per mercato."]],
+    nc: ["_Dictionnaire de l’Académie française_, «stratégie».", "M. E. Porter, «What Is Strategy?», 1996.", "E. Panofsky, _Studies in Iconology_, 1939.", "F. Braudel, «La longue durée», 1958.", "P. Bourdieu e Y. Delsaut, «Le couturier et sa griffe», 1975.", "V. Bastien e J.-N. Kapferer, _Luxe oblige_, 2008."],
+    n: ["«Stratégie», _Dictionnaire de l’Académie française_, 9ª edizione.", "Michael E. Porter, «What Is Strategy?», _Harvard Business Review_, novembre-dicembre 1996, pp. 61-78.", "Erwin Panofsky, _Studies in Iconology_, New York, Oxford University Press, 1939.", "Fernand Braudel, «Histoire et sciences sociales : la longue durée», _Annales E.S.C._, vol. 13, n. 4, 1958, pp. 725-753.", "Pierre Bourdieu e Yvette Delsaut, «Le couturier et sa griffe : contribution à une théorie de la magie», _Actes de la recherche en sciences sociales_, n. 1, 1975, pp. 7-36.", "Vincent Bastien e Jean-Noël Kapferer, _Luxe oblige_, Parigi, Éditions d’Organisation, 2008."],
+    fg: ["Wenzel Jamnitzer, orafo a Norimberga, _Perspectiva corporum regularium_, 1568, tavola F. VI, incisa da Jost Amman. New York, The Metropolitan Museum of Art.", "Étienne-Louis Boullée, veduta interna della sala progettata per la Bibliothèque du Roi, 1785 circa. Parigi, Bibliothèque nationale de France.", "Giovanni Volpato, da Raffaello, _La Scuola di Atene_, 1781 circa. New York, The Metropolitan Museum of Art."], im: "Immagine", fi: "Fig. 1" },
+  zh: { h: "战略", so: "以艺术史研究为根基的世家咨询", pn: "页面目录",
+    in: "战略确定世家主张什么、保留什么，以及长久坚守怎样的方向。事务所以艺术史研究为依据作出这些取舍，再将其转化为定位、叙事与各团队均可执行的优先事项。",
+    nt: [["对象", "奢侈品世家的定位、叙事与传播"], ["方法", "四个阶段：诊断、定位、叙事、部署"], ["对接人", "最高管理层，以及市场、传播、遗产与创意部门负责人"], ["经验", "十五年高级珠宝、宝石学与制表领域的创意战略经验"],
+      ["教育背景", "艺术史与珠宝史：Sotheby’s Institute of Art、Christie’s Education、里尔大学。管理、传播与数字营销：ESTRI、里昂第二大学、INSEEC"], ["语言", "法语、意大利语、英语、德语；古希腊语与拉丁语基础"]],
+    pl: ["定义", "根基", "方法", "领域", "参考文献"],
+    s1: ["“战略”一词源自希腊语 stratēgia，由 stratēgos（军队统帅）派生而来。其用法由指挥战争扩展至一切事业：为达成明确目标而构思、推行并协调各项行动的艺术。{1}",
+      "就世家而言，战略是指统摄其表达的全部取舍。迈克尔·波特（Michael E. Porter）阐明了其中的原则：战略的本质在于选择不做什么。{2}世家之为世家，既在于其所主张，亦在于其所舍弃。"],
+    s2: ["奢侈品的语言形成于艺术史之中。一颗宝石、一种纹样、一道工坊技艺所承载的意义，往往比使用它们的世家更为古老。欧文·潘诺夫斯基（Erwin Panofsky）所界定的图像学使这些意义得以辨识：它将每一种形式归结于孕育它的思想与文化。{3}",
+      "这项研究以史料为据，将世家独有之物与共通的语汇加以区分，并赋予战略应有的时间尺度：费尔南·布罗代尔（Fernand Braudel）将“长时段”与事件的短时段相区分，对世家而言，前者比一次营销活动的周期更为适宜。{4}"],
+    s3: ["委托分四个阶段推进。每一阶段针对一个明确的目标，以最高管理层的决策告终，并交付相应的参考文件。",
+      "皮埃尔·布尔迪厄（Pierre Bourdieu）与伊薇特·德尔索（Yvette Delsaut）指出，签名的价值建立在集体信念之上。{5}每一次公开表达都在巩固或削弱这一信念。因此，连贯一致是这一方法的首要要求。"],
+    tt: "委托的四个阶段", th: ["阶段", "目标", "工作内容", "交付文件"],
+    q: [["诊断", "确立世家独有之物。", "研究档案、作品与创始叙事，继而比较解读其他世家的话语。", ["诊断报告", "话语分析", "自有主题清单"]],
+      ["定位", "确定唯有它能够占据的位置。", "选定一个主导理念，以及由此而来的原则，并明确世家放弃的议题。", ["战略平台", "世家原则"]],
+      ["叙事", "写定它在未来多年所要传达的内容。", "撰写长期叙事，包含主题、依据与用语，为管理层、门店、媒体关系与数字团队所共用。", ["品牌叙事", "用语手册", "系列叙事"]],
+      ["部署", "决定在何处、何时、以何种形式发声。", "按市场、受众与季节分配优先事项，每一项行动都有明确的目标与任务书。", ["各市场建议", "日程", "任务书"]]],
+    s4: "樊尚·巴斯蒂安（Vincent Bastien）与让-诺埃尔·卡普费雷（Jean-Noël Kapferer）指出，奢侈品遵循有别于一般营销的规则。{6}因此，咨询涵盖七个领域，方向始终如一。",
+    d: [["品牌战略", "世家的主导理念、原则与表达疆域。"], ["营销战略", "受众、优先事项与日程，按系列、按市场制定。"], ["品牌叙事", "创始叙事、主题与依据，持续贯穿。"], ["传播", "编辑方针与世家的公开表达，从管理层到媒体。"], ["视觉与企业形象", "源自世家自身语汇的图形与图像原则。"], ["数字战略", "各渠道的角色、形式与数字体验。"], ["奢侈品市场", "逐一解读各市场的习俗、文化与期待。"]],
+    nc: ["《法兰西学术院词典》，“stratégie”。", "M. E. Porter，“What Is Strategy?”，1996。", "E. Panofsky，_Studies in Iconology_，1939。", "F. Braudel，“La longue durée”，1958。", "P. Bourdieu、Y. Delsaut，“Le couturier et sa griffe”，1975。", "J.-N. Kapferer、V. Bastien，_The Luxury Strategy_。"],
+    n: ["“Stratégie”，《法兰西学术院词典》（_Dictionnaire de l’Académie française_），第九版。", "Michael E. Porter，“What Is Strategy?”，_Harvard Business Review_，1996年11—12月，第61—78页。", "Erwin Panofsky，_Studies in Iconology_，纽约，Oxford University Press，1939。", "Fernand Braudel，“Histoire et sciences sociales : la longue durée”，_Annales E.S.C._，第13卷第4期，1958，第725—753页。", "Pierre Bourdieu、Yvette Delsaut，“Le couturier et sa griffe : contribution à une théorie de la magie”，_Actes de la recherche en sciences sociales_，第1期，1975，第7—36页。", "Jean-Noël Kapferer、Vincent Bastien，_The Luxury Strategy_，第二版，伦敦，Kogan Page，2012。"],
+    fg: ["文策尔·雅姆尼策（Wenzel Jamnitzer，纽伦堡金匠），_Perspectiva corporum regularium_，1568，图版 F. VI，约斯特·安曼刻。纽约，大都会艺术博物馆。", "艾蒂安-路易·布雷（Étienne-Louis Boullée），皇家图书馆阅览厅设计内景，约1785。巴黎，法国国家图书馆。", "乔瓦尼·沃尔帕托（Giovanni Volpato），仿拉斐尔《雅典学院》，约1781。纽约，大都会艺术博物馆。"], im: "图像", fi: "图 1" },
+};
+/* le texte : _mot_ en italique, {n} appel de note (un lien vers la référence) ; un nom propre ne se coupe pas */
+const svVers = id => { const e = document.getElementById(id); if (!e) return; const nh = (document.querySelector('nav.glass-nav') || { offsetHeight: 133 }).offsetHeight; window.scrollTo({ top: e.getBoundingClientRect().top + window.scrollY - nh - 34, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+const svTexte = s => { const o = []; s.split(/(_[^_]+_|\{\d\}|Michael E\.\u00a0Porter|Erwin Panofsky|Fernand Braudel|Pierre Bourdieu|Yvette Delsaut|Vincent Bastien|Jean-Noël Kapferer)/).forEach((x, i) => { if (!x) return;
+    if (i % 2 === 0) return o.push(x); if (x[0] === "_") return o.push(<em key={i}>{x.slice(1, -1)}</em>); if (x[0] !== "{") return o.push(<span key={i} className="nh">{x}</span>);
+    /* l'appel de note ne quitte jamais le mot qui le porte */
+    const p = typeof o[o.length - 1] === "string" ? o.pop() : "", e = p.lastIndexOf(" ") + 1, k = e > 0 && p.length - e < 22 ? e : Math.max(0, p.length - 2); o.push(p.slice(0, k));
+    o.push(<span key={i} className="na">{p.slice(k)}<sup><button onClick={() => svVers("sv-n" + x[1])} aria-label={"Note " + x[1]}>{x[1]}</button></sup></span>); }); return o; };
+const SV_ROM = ["I", "II", "III", "IV", "V"];
+function Savante({ a, onNav }) {
+  const { t, lang } = useRG(), S = SV_TX[lang] || SV_TX.en, A = AG_TX[lang] || AG_TX.en, [ici, setIci] = useState(0);
+  /* le fond : uni (1 à 5) ou une image fixe (6, 7) ; la barre du haut reste sombre, comme sur les autres pages à fond uni */
+  useEffect(() => { const H = document.documentElement, B = document.body, papier = a <= 4; H.classList.add("sv-pg", "sv-f" + a); if (papier) B.classList.add("paper");
+    /* le jour ne se lève pas ici : la barre du haut garde ses couleurs claires sur fond sombre */
+    window.__jour = { a: 1e9, b: 2e9 }; window.scrollTo(0, 0); window.dispatchEvent(new Event("scroll"));
+    let f = 0; const v = () => { f = 0; H.style.setProperty("--svd", Math.min(1, Math.max(0, (window.scrollY - 240) / (window.innerHeight * .45))).toFixed(3)); }, sc = () => { if (!f) f = requestAnimationFrame(v); };
+    if (a >= 6) { v(); window.addEventListener("scroll", sc, { passive: true }); }
+    return () => { H.classList.remove("sv-pg", "sv-f" + a); H.style.removeProperty("--svd"); window.removeEventListener("scroll", sc); cancelAnimationFrame(f); if (papier) B.classList.remove("paper"); window.__jour = null; window.dispatchEvent(new Event("scroll")); }; }, [a]);
+  /* le plan : la partie que l'on lit */
+  useEffect(() => { let f = 0; const maj = () => { f = 0; let c = 0; for (let i = 1; i <= 5; i++) { const e = document.getElementById("sv-" + i); if (e && e.getBoundingClientRect().top < window.innerHeight * .45) c = i - 1; } if (window.scrollY + window.innerHeight > document.documentElement.scrollHeight - 140) c = 4; setIci(c); };
+    const sc = () => { if (!f) f = requestAnimationFrame(maj); }; window.addEventListener("scroll", sc, { passive: true }); window.addEventListener("resize", sc); maj();
+    return () => { window.removeEventListener("scroll", sc); window.removeEventListener("resize", sc); cancelAnimationFrame(f); }; }, [a, lang]);
+  const par = (s, i) => { const n = (s.match(/\{\d\}/g) || []).map(x => +x[1]); return <div className="sv-p" key={i || 0}><p>{svTexte(s)}</p>{n.length > 0 && <div className="sv-mn" aria-hidden="true">{n.map(k => <p key={k}><b>{k}</b>{svTexte(S.nc[k - 1])}</p>)}</div>}</div>; };
+  const titre = i => <h2><i>{SV_ROM[i]}</i><span>{S.pl[i]}</span></h2>;
+  const plan = <div className="sv-plan" role="navigation" aria-label={S.pn}>{S.pl.map((x, i) => <button key={x} className={i === ici ? "on" : ""} aria-current={i === ici ? "true" : undefined} onClick={() => svVers("sv-" + (i + 1))}><i>{SV_ROM[i]}</i><span>{x}</span></button>)}</div>;
+  const notice = <dl className="sv-nt">{S.nt.map(([x, y]) => <div key={x}><dt>{x}</dt><dd>{y}</dd></div>)}</dl>;
+  const titres = <div className="sv-t"><h1>{S.h}</h1><p className="sv-so">{S.so}</p></div>, intro = <p className="sv-in">{S.in}</p>;
+  const etapes = <div className="sv-ta"><p className="sv-tt">{S.tt}</p><div className="sv-th" aria-hidden="true">{S.th.map(x => <span key={x}>{x}</span>)}</div>
+    <ol>{S.q.map(([n, o, w, d], i) => <li key={n} style={{ "--i": i }}><h3><i>{i + 1}</i>{n}</h3><p className="o">{o}</p><p className="w">{w}</p><div className="d"><b>{S.th[3]}</b><ul>{d.map(x => <li key={x}>{x}</li>)}</ul></div></li>)}</ol></div>;
+  const parties = [
+    <section key="1" id="sv-1" className="sv-s sv-s1">{titre(0)}<div className="sv-b">{S.s1.map(par)}</div></section>,
+    <section key="2" id="sv-2" className="sv-s sv-s2">{titre(1)}<div className="sv-b">{S.s2.map(par)}</div></section>,
+    <section key="3" id="sv-3" className="sv-s sv-s3">{titre(2)}<div className="sv-b">{par(S.s3[0])}</div>{etapes}<div className="sv-b sv-b2">{par(S.s3[1])}</div></section>,
+    <section key="4" id="sv-4" className="sv-s sv-s4">{titre(3)}<div className="sv-b">{par(S.s4)}</div><dl className="sv-do">{S.d.map(([x, y]) => <div key={x}><dt>{x}</dt><dd>{y}</dd></div>)}</dl></section>,
+    <section key="5" id="sv-5" className="sv-s sv-s5">{titre(4)}<ol className="sv-nl">{S.n.map((x, i) => <li key={i} id={"sv-n" + (i + 1)}><b>{i + 1}</b><span>{svTexte(x)}</span></li>)}</ol>{a >= 6 && <p className="sv-cr">{S.im} : {svTexte(S.fg[a - 5])}</p>}</section>,
+    <footer key="6" className="sv-ft"><AgContact A={A} t={t} onNav={onNav} /><AgDirection A={A} t={t} onNav={onNav} /></footer>];
+  const fig = a === 3 && <figure className="sv-fg"><img src="/sv-jamnitzer.webp" width="1180" height="1840" alt={S.fg[0].replace(/_/g, "")} /><figcaption><b>{S.fi}</b> {svTexte(S.fg[0])}</figcaption></figure>;
+  return <div className={"sv sv" + a}><div className="sv-w">{a === 5 ? <div className="sv-g">{titres}{plan}</div> : plan}
+    <article className="sv-c">
+      <header className="sv-h">{a !== 5 && titres}{fig}{intro}{a < 6 && a !== 4 && notice}</header>
+      {a < 6 ? (a === 4 ? [parties[2], parties[0], parties[1], parties[3], <div key="n" className="sv-nn">{notice}</div>, parties[4], parties[5]] : parties) : <div className="sv-fe"><i className="sv-ve" aria-hidden="true" />{notice}{parties}</div>}
+    </article></div></div>;
+}
+/* la page Stratégie : celle qui est en ligne ; à l'adresse privée, les versions savantes et leur sélecteur */
+function PageStrategie({ onNav }) {
+  const [a, setA] = useState(SV.on ? SV.a : 0), [choix, setChoix] = useState(SV.on), n = SV_NOMS.length, va = i => { SV.a = i; setA(i); window.scrollTo(0, 0); };
+  useEffect(() => { if (SV.on && /^\/strategy\/?$/.test(location.pathname)) history.replaceState(history.state, "", "/strategy?strategie=" + a); }, [a]);
+  return <>{a ? <Savante key={a} a={a} onNav={onNav} /> : <Strategie onNav={onNav} />}
+    {choix && <div className="ag-ch sv-ch" role="group" aria-label="Propositions de page Stratégie"><b className="ag-chh">Stratégie</b>
+      <div className="ag-chn">{SV_NOMS.map((x, i) => <button key={i} className={i === a ? "ici" : ""} onClick={() => va(i)} aria-pressed={i === a}><i>{i}</i><span>{x}</span></button>)}</div>
+      <div className="ag-chb"><button className="ag-chf" onClick={() => va((a + n - 1) % n)} aria-label="Proposition précédente">‹</button><b>{a}</b><span>{SV_NOMS[a]}</span><button className="ag-chf" onClick={() => va((a + 1) % n)} aria-label="Proposition suivante">›</button></div>
+      <button className="ag-chx" onClick={() => setChoix(false)} aria-label="Masquer le sélecteur">×</button></div>}</>;
+}
 /* à propos : qui elle est, avec la feuille d'origine */
 function About() {
   const { t } = useRG(); const [anim, setAnim] = useState(null);
@@ -4743,7 +4890,7 @@ function App() {
         {page === "Profile" && <Profile onNav={setPage} />}
         {page === "About" && <About />}
         {page === "Direction" && <CreativeDirection onPdf={(url, label) => { setPdfUrl(url); setPdfLabel(label); }} onGalerie={c => { setPage("cat:" + c); window.scrollTo({ top: 0, behavior: "smooth" }); }} />}
-        {page === "Strategy" && <Strategie onNav={setPage} />}
+        {page === "Strategy" && <PageStrategie onNav={setPage} />}
         {page === "Studies" && <Studies onPdf={(url, label) => { setPdfUrl(url); setPdfLabel(label); }} />}
         {page === "Conferences" && <Conferences onPdf={(url, label) => { setPdfUrl(url); setPdfLabel(label); }} />}
         {page === "Research" && <ResearchLibrary />}
