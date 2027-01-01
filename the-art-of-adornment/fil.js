@@ -91,9 +91,9 @@
     /* la visite, au pied : si elle manque de place, les blancs se resserrent pour elle */
     if (V) { S = P.reduce(function (t, p) { return t + p.m.h; }, 0); g = Math.min(g, Math.floor((X - S - 26 - Q[V - 1].o.h) / N)); if (g < 12) g = blancs; }
     /* un onglet ouvert, en fenêtre basse, tient son encart à côté du nom : les suivants lui laissent la place */
-    var ex = sans && !V && P[I].e[J] ? Math.max(0, P[I].e[J].o.h + (Z ? 9 : 0) - P[I].m.h) : 0; if (ex) g = Math.min(g, Math.floor((X - ex - P.reduce(function (t, p) { return t + p.m.h; }, 0)) / N));
+    var ex = sans && !V && P[I].e[J] ? Math.max(0, P[I].e[J].o.h + (Z ? 13 : 0) - P[I].m.h) : 0; if (ex) g = Math.min(g, Math.floor((X - ex - P.reduce(function (t, p) { return t + p.m.h; }, 0)) / N));
     P.forEach(function (p, n) {
-      var on = n === I && !V, y0 = y; p.m.b = y; y += p.m.h; p.e.forEach(function (e, j) { e.o.b = sans ? Math.max(0, Math.min(y0 + (Z ? 7 : 0), X - e.o.h)) : y + (Z ? 14 : 0); e.on = on && j === J; }); if (on && !sans && p.e[J]) y += p.e[J].o.h + (Z ? 14 : 0); if (on) y += ex;
+      var on = n === I && !V, y0 = y; p.m.b = y; y += p.m.h; p.e.forEach(function (e, j) { e.o.b = sans ? Math.max(0, Math.min(y0 + (Z ? 7 : 0), X - e.o.h)) : y + (Z ? 14 : 0); e.on = on && j === J; }); if (on && !sans && p.e[J]) y += p.e[J].o.h + (Z ? 9 : 0); if (on) y += ex;
       if (on) { r0 = n ? y0 - g / 2 : 0; r1 = n < N ? y + g / 2 : X; } y += g;
     });
     Q.forEach(function (x) { x.o.b = sans ? X - x.o.h : y - g + Math.max(Z ? 28 : 18, Math.min(46, X - y + g - x.o.h)); });
@@ -119,7 +119,7 @@
         o.t.b = m.b - (p ? c : Math.min(10, c)); o.h = c; o.f.b = m.b + m.h + Math.min(c, 18); if (p && n < P.length - 1) o.f.b = m.b + m.h + c; if (e && !Z) o.f.b = Math.max(o.f.b, e.o.b + e.o.h + (sans ? 8 : c)); o.w.b = on ? Z ? sans && !p ? 54 : 30 : sans ? 55 : 41 : Z ? 27 : 35; }
       o.v.setAttribute('class', (on ? 'on' : '') + (m ? '' : ' no')); if (o.g) o.g.className = 'fv-v' + (on ? ' on' : '') + (m ? '' : ' no');
     });
-    if (Z) { var en = !V && P[I].e[J], cl = I + '/' + J + '/' + V + sans; D.sans = sans; D.w = 26; if (en) D.l = sans ? en.o.h + 2 * c + 7 : en.o.b + en.o.h + c - (P[I].m.b + P[I].m.h + c); if (D.cl !== cl) { D.cl = cl; D.u.y = D.u.v = 0; D.u.b = 1; } D.neuf = true; }
+    if (Z) { var en = !V && P[I].e[J], cl = I + '/' + J + '/' + V + sans; D.sans = sans; D.w = 21.5; if (en) D.l = sans ? en.o.h + 2 * c + 9 : en.o.b + en.o.h + c - 5 - (P[I].m.b + P[I].m.h + c); if (D.cl !== cl) { D.cl = cl; D.u.y = D.u.v = 0; D.u.b = 1; } D.neuf = true; }
     /* l'ouvert, devant tous ; en fenêtre basse, celui de la visite dépasse derrière Homo adornatus */
     var sv0 = q('.fv-t', ax); for (var k = O.length; k--;) sv0.appendChild(O[k].v); if (V && sans) sv0.insertBefore(O[P.length].v, O[P.length - 1].v); else sv0.appendChild(O[V ? P.length : I].v);
   }
@@ -132,7 +132,7 @@
   function deplie() {
     var o = O[I], e = !V && P[I].e[J], d = '', u = D.u.y; if (!D.v || !o) return;
     if (e && u > .002) { var sans = D.sans, f = o.f.y, w = o.w.y;
-      if (sans) d = penche(o.t.y + 2, Math.max(o.f.y - 2, o.t.y + 2 + D.l), w - 4 + 27 * u, 11, 7); else d = penche(f - 34, f + 2 + D.l * u, D.w, 11, 7); }
+      if (sans) d = penche(o.t.y + 2, Math.max(o.f.y - 2, o.t.y + 2 + D.l), w - 4 + 24 * u, 9, 6); else d = penche(f - 34, f + 2 + D.l * u, D.w, 8, 6); }
     for (var b = D.v.firstChild; b; b = b.nextSibling) b.setAttribute('d', d);
   }
   function f2(x) { return x.toFixed(2); }

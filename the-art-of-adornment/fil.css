@@ -58,8 +58,8 @@ html.fv-vu .fv-of{pointer-events:auto;cursor:pointer}
 /* à l'essai : le papier penché, plus discret, et l'encart sur son propre onglet, qui se déplie ; 1 au plus près de la page, 2 un peu plus de relief */
 html:is(.fvz1,.fvz2) .fv-a .fv-n{--l:calc(.13em + .07em*var(--s,1));font-size:calc(clamp(10px,.71vw,11px)*var(--k,1));color:#43392F}
 html:is(.fvz1,.fvz2) .fv-a .fv-n.on{color:#A12C1C}
-html:is(.fvz1,.fvz2) .fv-a .fv-e{font-size:calc(clamp(12.5px,.9vw,14px)*var(--k,1));margin-left:-1px;color:#4A3F34}
-html:is(.fvz1,.fvz2) .fv-se .fv-a .fv-e{margin-left:25px}
+html:is(.fvz1,.fvz2) .fv-a .fv-e{font-size:calc(clamp(11.5px,.83vw,13px)*var(--k,1));margin-left:-3px;color:#4A3F34}
+html:is(.fvz1,.fvz2) .fv-se .fv-a .fv-e{margin-left:23px}
 html:is(.fvz1,.fvz2) :is(.fv-oh,.fv-o3,.fv-o2){display:none}
 html:is(.fvz1,.fvz2) .fv-t{filter:drop-shadow(0 .5px .5px rgba(52,38,22,.16)) drop-shadow(0 2px 4px rgba(52,38,22,.07))}
 html:is(.fvz1,.fvz2) .fv-of{fill:#F0E8D9}
