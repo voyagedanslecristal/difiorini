@@ -5,7 +5,7 @@
    Ce que l'on voit. Une vraie paroi de mains soufflées à l'ocre (Cueva de las Manos, Patagonie), plus large que l'écran, jamais floutée, jamais dans une boîte :
    la roche tient le milieu, puis s'effrite en plaques, en poussière, jusqu'aux seuls grains d'ocre (poudre()). Elle ne paraît pas en fondu : elle se dépose, main après main.
    Devant elle, les vrais coquillages de Bizmoune (Tritia gibbosula percés et portés, il y a 142 000 ans), détourés un à un dans une/bizmoune/ : une main paraît, puis une seconde,
-   un fil clair se tend de l'une à l'autre et les coquillages y glissent un à un, chacun pendu par le bord de sa perforation.
+   un fil fin se tend de l'une à l'autre et les coquillages y glissent un à un, chacun pendu par le bord de sa perforation.
    Derrière elle, le titre dans la voix des rubriques, « les deux lignes » : de grandes capitales tannées réparties sur la colonne des titres, une ligne au-dessus de la paroi,
    l'autre au-dessous ; la roche et le collier passent devant elles, et la phrase vient en chapô sous la seconde. Au défilement, la paroi monte un peu plus vite que la page,
    les lettres un peu moins vite.
@@ -104,7 +104,7 @@
     /* de l'arrière vers l'avant : les grandes lettres (deMain les écrit), la paroi, le collier et son fil, la phrase ; dessous, les deux légendes, qui nomment les photographes et les licences
        (chacune : son nom, un point, la légende, le crédit ; sur une ligne à l'ordinateur, en cartel sur téléphone, où le point s'efface : bizmoune.css) */
     w.innerHTML = (FL ? '<div class="bz-lum" aria-hidden="true"><canvas class="bz-lm"></canvas></div>' : '') + '<div class="bz-st"><div class="bz-tt"><h2 class="bz-t" aria-label="' + esc(((d.t[0] || '') + ' ' + (d.t[1] || '')).trim()) + '"></h2></div><div class="bz-mur"><canvas class="bz-pm"></canvas></div>'
-      + '<div class="bz-pp"><svg class="bz-fl" aria-hidden="true">' + (FL ? '<defs><radialGradient id="bz-gf" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="100"><stop offset="0" stop-color="#F8EBCD"/><stop offset=".45" stop-color="#EDDFC1"/><stop offset="1" stop-color="#B7A27D"/></radialGradient></defs>' : '') + '<path/></svg></div><div class="bz-bas"><p class="bz-q">' + esc(d.q) + '</p></div></div>'
+      + '<div class="bz-pp"><svg class="bz-fl" aria-hidden="true">' + (FL ? '<defs><radialGradient id="bz-gf" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="100"><stop offset="0" stop-color="#4A2F1C"/><stop offset=".4" stop-color="#4A3322"/><stop offset="1" stop-color="#5E4A36"/></radialGradient></defs>' : '') + '<path/></svg></div><div class="bz-bas"><p class="bz-q">' + esc(d.q) + '</p></div></div>'
       + '<div class="bz-ca"><p><b>' + esc(u.coq) + '</b><span class="bz-pt"> · </span><span class="bz-de">' + membres(u.lieu + ', ' + u.an) + '</span><small>' + membres(u.crc, 1) + '</small></p><p><b>' + esc(mu[0]) + '</b><span class="bz-pt"> · </span><span class="bz-de">' + membres(mu.slice(1).join(' · ')) + '</span><small>' + membres(u.crm, 1) + '</small></p></div>';
     phr.appendChild(w); phr.classList.add('bz-on');
     w.addEventListener('click', function () { if (d.b) d.b.click(); });
@@ -373,7 +373,7 @@
        Il en va de même sur la mise en page étroite, celle du téléphone (.bz-te), même avec une souris (une fenêtre d'ordinateur resserrée) : le texte y est petit devant le faisceau, la flamme
        n'en noircissait que des moitiés de phrase (sa capture du 23 décembre : « sur mobile cela apparaît bizarrement »), et ce qu'on voit dans une fenêtre étroite doit être ce que montre un téléphone. */
     var LT = FL && souris && window.CSS && CSS.supports && (CSS.supports('background-clip', 'text') || CSS.supports('-webkit-background-clip', 'text')) && !matchMedia('(forced-colors: active)').matches ? [] : null, lt = null, np = '', nf = -1, so = null, ko = 1;
-    var NS = 'http://www.w3.org/2000/svg', om = document.createElementNS(NS, 'path'), nd = document.createElementNS(NS, 'path'); om.setAttribute('class', 'bz-om'); nd.setAttribute('class', 'bz-nd'); c.th.parentNode.insertBefore(om, c.th); c.th.parentNode.appendChild(nd);
+    var NS = 'http://www.w3.org/2000/svg', om = document.createElementNS(NS, 'path'), fs = q1('.bz-fl', c.w); om.setAttribute('class', 'bz-om'); c.th.parentNode.insertBefore(om, c.th);
     if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('400 80px "Libre Caslon Display"'), document.fonts.load('italic 400 80px "EB Garamond"'), document.fonts.load('500 12px Outfit')]).then(function () { c.W = 0; }, function () {});
     im.decoding = 'async'; im.onload = function () { pret = 1; der = -1; if (LU) { LU.photo(im, RG.rl); sale = 1; } };
     var paroi = function () { im.src = c.base + (document.documentElement.clientWidth * (window.devicePixelRatio || 1) > 1500 ? 'paroi.webp' : 'paroi-m.webp'); }; if (window.TAOA_PRES) TAOA_PRES(c.w, 1500, paroi); else paroi();
@@ -438,9 +438,10 @@
       var Lf = longueurs(chemin(A1, A2, fl)), Lt = Lf[Lf.length - 1], nt = CH.length + 2, K;
       do { nt -= 2; K = chute(nt, h); } while (K.len > Lt * .8 && nt > 5);
       K.forEach(function (s) { s.af = Lt / 2 - K.len / 2 + s.d; });
+      var bo = Math.max(h * .5, (Lt - K.len) / 2 * .8);
       for (i = 0; i < N; i++) if (c.E[i]) c.E[i].style.display = 'none'; K.forEach(function (s) { c.E[s.i].style.display = ''; });
       var cle = [Math.round(Wi), Hm, c.z.toFixed(3), Math.round(oc), Math.round(W), Math.round(Dt)].join('/'), Sm = G && G.cle === cle ? G.S : poudre(Wi, Hm, c.z, tel, (window.devicePixelRatio || 1) >= 1.5, D, !!LU);
-      G = { H: H, yM: yM, Hm: Hm, Hi: Hi, Wi: Wi, h: h, K: K, A1: A1, A2: A2, fl: fl, oc: oc, amp: W * (tel ? .02 : .012), pv: Math.min(22, V * .024), S: Sm, cle: cle, D: D, e: e, g: cn.getContext('2d'), tel: tel, dl: .2 / Math.max(1, K.length - 1),
+      G = { H: H, yM: yM, Hm: Hm, Hi: Hi, Wi: Wi, h: h, K: K, fu: .07, b1: bo, b2: bo, A1: A1, A2: A2, fl: fl, oc: oc, amp: W * (tel ? .02 : .012), pv: Math.min(22, V * .024), S: Sm, cle: cle, D: D, e: e, g: cn.getContext('2d'), tel: tel, dl: .2 / Math.max(1, K.length - 1),
         /* où commence la phrase et où finissent les légendes, dans la scène (pour .mid) */
         yq: P.yq, bas: H + (ca ? ca.offsetHeight + 16 : 0),
         /* pour les grains étalés : le milieu de la roche et ses demi-axes, et les deux mains du collier, dans la paroi */
@@ -529,11 +530,14 @@
       var x1 = P[0][0] - ox, y1 = P[0][1], x2 = P[n][0] - ox, y2 = P[n][1], d = 'M' + x1.toFixed(1) + ' ' + y1.toFixed(1), kn = '';
       for (k = 1; k <= n && Lg[k] < bout; k++) d += 'L' + (P[k][0] - ox).toFixed(1) + ' ' + P[k][1].toFixed(1);
       if (jet < 1) { var q = surFil(P, Lg, Math.max(.5, Math.min(Lt - .5, bout))); if (q) d += 'L' + (q[0] - ox).toFixed(1) + ' ' + q[1].toFixed(1); } else d += 'L' + x2.toFixed(1) + ' ' + y2.toFixed(1);
-      /* aux deux paumes, un nœud, et le bout du fil qui retombe, court */
-      var f1 = ease((p - .11) / .08), f2 = ease((p - .31) / .1), lb = h * .42;
-      if (f1 > 0) { kn += 'M' + x1.toFixed(1) + ' ' + y1.toFixed(1) + 'l0 .01'; if (lb) d += 'M' + x1.toFixed(1) + ' ' + y1.toFixed(1) + 'c' + (-lb * .3 * f1).toFixed(1) + ' ' + (lb * .22 * f1).toFixed(1) + ' ' + (-lb * .1 * f1).toFixed(1) + ' ' + (lb * .66 * f1).toFixed(1) + ' ' + (-lb * .38 * f1).toFixed(1) + ' ' + (lb * .96 * f1).toFixed(1); }
-      if (f2 > 0) { kn += 'M' + x2.toFixed(1) + ' ' + y2.toFixed(1) + 'l0 .01'; if (lb) d += 'M' + x2.toFixed(1) + ' ' + y2.toFixed(1) + 'c' + (lb * .28 * f2).toFixed(1) + ' ' + (lb * .2 * f2).toFixed(1) + ' ' + (lb * .08 * f2).toFixed(1) + ' ' + (lb * .62 * f2).toFixed(1) + ' ' + (lb * .34 * f2).toFixed(1) + ' ' + (lb * .9 * f2).toFixed(1); }
-      c.th.setAttribute('d', d); om.setAttribute('d', d); nd.setAttribute('d', kn || 'M0 0'); c.th.style.opacity = om.style.opacity = nd.style.opacity = f1.toFixed(3);
+      /* ni nœud ni bout qui pend (sa demande du 1er janvier 2027 : « le fil doit être moins kitch, plus élégant ») : la courbe se prolonge d'elle-même un peu au-delà de chaque paume
+         et s'y efface dans la lumière, sans qu'on voie où elle finit. fu : de chaque côté, où le fil a disparu et où il est entier (le bord du premier et du dernier coquillage) */
+      var f1 = ease((p - .11) / .08), ex = G.fu, j, g = G.fl * (.08 + .92 * ease(w)), av1 = '', av2 = '', Lx = x2 - x1;
+      function hors(u) { return (x1 + Lx * u).toFixed(1) + ' ' + (y1 + (y2 - y1) * u + g * 4 * u * (1 - u)).toFixed(1); }
+      for (j = 6; j > 0; j--) av1 += (j === 6 ? 'M' : 'L') + hors(-ex * j / 6); if (jet >= 1) for (j = 1; j <= 6; j++) av2 += 'L' + hors(1 + ex * j / 6);
+      d = av1 + 'L' + d.slice(1) + av2; var fg = x1 - Lx * ex, fd = x2 + Lx * ex, mq = 'linear-gradient(90deg,transparent ' + fg.toFixed(0) + 'px,rgba(0,0,0,.6) ' + (fg + (x1 + G.b1 - fg) * .5).toFixed(0) + 'px,#000 ' + (x1 + G.b1).toFixed(0) + 'px,#000 ' + (x2 - G.b2).toFixed(0) + 'px,rgba(0,0,0,.6) ' + (fd - (fd - x2 + G.b2) * .5).toFixed(0) + 'px,transparent ' + fd.toFixed(0) + 'px)';
+      if (mq !== c.mq) { c.mq = mq; fs.style.webkitMaskImage = mq; fs.style.maskImage = mq; }
+      c.th.setAttribute('d', d); om.setAttribute('d', d); c.th.style.opacity = om.style.opacity = f1.toFixed(3);
     }
     /* la flamme longe le collier quand on défile : devant la première main quand le bloc arrive, au milieu quand il est tout entier à l'écran, devant la seconde quand il s'en va.
        Elle suit avec un peu de retard et s'allume avec la première main. (fx, fy) : sa place dans la scène ; fr : le rayon de sa nappe ; fi : sa force */

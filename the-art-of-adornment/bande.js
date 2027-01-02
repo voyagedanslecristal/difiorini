@@ -1,12 +1,12 @@
 /* La une à tour de rôle (22 décembre 2026) : cinq essais, cinq tableaux. Chaque tableau parle du sujet de son essai (une.js, champ e) ;
    quand le tableau change, le titre change avec lui. Le passage est celui de la une, jamais l'effet du menu
    (« je ne veux pas qu'on ait le même effet que quand on passe sur le menu »).
-   Styles : bande.css. Captures : ?hbi=0 à 4 tient un essai. La bande : « Derniers articles » en marge, puis cinq colonnes égales, sur la grille du sommaire (choisi le 1er janvier 2027). */
+   Styles : bande.css. Captures : ?hbi=0 à 4 tient un essai. La bande : « Dernières parutions » en marge, puis cinq colonnes égales, sur la grille du sommaire (choisi le 1er janvier 2027). */
 (function () {
   var host = document.getElementById('host'), root = document.documentElement;
   if (!host || !window.TAOA_UNE) return;
   root.classList.add('bd');
-  var bande = null, survol = false, INTITULE = { fr: 'Derniers articles', en: 'Latest articles', it: 'Ultimi articoli', zh: '最新文章' };
+  var bande = null, survol = false, INTITULE = { fr: 'Dernières parutions', en: 'Latest publications', it: 'Ultime pubblicazioni', zh: '最新刊出' };
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; }
   function montrer(slug) {
     var hr = host.querySelector('.hr.hr-f'), l = hr && hr.querySelector('.hr-l'), tx = hr && hr.querySelector('.hr-t'), go = hr && hr.querySelector('.hr-go'); if (!l || !tx) return;

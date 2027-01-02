@@ -15,8 +15,8 @@
     '#host .tg>button.aim{appearance:none;display:inline-flex;align-items:center;border:0;margin:0;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent;font:500 9.5px/1 Outfit,"Noto Serif SC",sans-serif;letter-spacing:.17em;text-transform:uppercase;color:#F6F0E4;background:#1F2B4D;border-radius:20px;padding:9px 16px 8px;transition:background .3s;position:absolute;z-index:9;left:var(--aim-x,0);top:var(--aim-y,0)}' +
     '#host .tg>button.aim:hover{background:#7C5E2C}#host .tg>button.aim::after{content:"";position:absolute;inset:-9px}#host .tg>button.aim:focus-visible{outline:1px solid #7C5E2C;outline-offset:4px}' +
     '#host .tg:has(>.mp-ix.open)>button.aim,html.imm #host .tg>button.aim{display:none}' +
-    '.aso{position:fixed!important;z-index:1200;right:'+n(28)+';top:'+n(26)+';height:'+n(56)+';padding:0 '+n(32)+';box-sizing:border-box;display:none;align-items:center;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}'+W('.aso',28)+W.mots('.aso',14.5)+W.font('../frise/f/') +
-    'html.imm .aso{display:inline-flex}html.imm:has(.mp-ix.open) .aso{display:none}.aso::after{content:"";position:absolute;inset:-8px}.aso:focus-visible{outline:1px solid #7C5E2C;outline-offset:3px}.aso kbd{font:italic 400 '+n(16)+'/1 "EB Garamond","Noto Serif SC",serif;letter-spacing:0;margin:-2px 0 0 .8em;opacity:.72}' +
+    '.aso{position:fixed!important;z-index:1200;right:'+n(28)+';top:'+n(26)+';height:'+n(56)+';padding:0 '+n(28)+';box-sizing:border-box;display:none;align-items:center;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}'+W('.aso')+W.mots('.aso',20.5) +
+    'html.imm .aso{display:inline-flex}html.imm:has(.mp-ix.open) .aso{display:none}.aso::after{content:"";position:absolute;inset:-8px}.aso:focus-visible{outline:1px solid #7C5E2C;outline-offset:3px}.aso kbd{font:italic 400 '+n(17)+'/1 "EB Garamond","Noto Serif SC",serif;letter-spacing:0;margin:-2px 0 0 .8em;opacity:.72}' +
     '.avo{position:fixed;inset:0;z-index:1190;pointer-events:none;opacity:0;background:#EFE8DA;transition:opacity .7s ease}.avo.on{opacity:1;transition:opacity .2s ease}@media (prefers-reduced-motion:reduce){.avo,.avo.on{transition:none!important}}' +
     'html::backdrop{background:#EFE8DA}html.imm[data-une],html.imm[data-une] body{background:#F1EBDE!important}' +
     /* ordinateur : tout tient dans l'écran, rien ne défile */
@@ -30,7 +30,7 @@
     G + '>.mp-ix{inset:0;padding:84px 48px 48px}' + G + '>.mp-ix .mp-ixc{top:34px;right:48px}}' +
     /* téléphone : la terre d'abord, la frise dessous, puis le lieu ; la vue défile en elle-même */
     '@media (max-width:759px){html.imm body{overflow:hidden!important}html.imm #host{position:fixed;inset:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0 0 40px;box-sizing:border-box}' +
-    G + '{margin:0 20px!important}' + G + '>.mp-ix{position:fixed;inset:0}' + '.aso{right:12px;top:12px;height:44px;padding:0 24px;font-size:12px;letter-spacing:.08em}}';
+    G + '{margin:0 20px!important}' + G + '>.mp-ix{position:fixed;inset:0}' + '.aso{right:12px;top:12px;height:48px;padding:0 20px;font-size:17px}}';
   /* 1er janvier 2027 : hors de la vue, les deux liens sont sur la pastille de verre de la revue, à la hauteur du titre (atlas-une.js) ; la place de l'ancienne ligne reste mesurée */
   css.textContent += 'html:not(.imm) #host .tg>.mp-rule.v19 .mp-voy{visibility:hidden}#host .tg>button.aim{display:none!important}';
   d.head.appendChild(css);
@@ -52,20 +52,21 @@
     /* tablette tenue droite : la terre en haut, le lieu et l'heure dessous */
     '@media (min-width:760px) and (max-aspect-ratio:1/1){:host(.imm) #atlas #stage#stage{inset:20px 0 auto!important;height:68vw!important;-webkit-mask-image:none;mask-image:none}:host(.imm){--cw:46vw}:host(.imm) #atlas #card{top:calc(20px + 65vw);translate:none}:host(.imm) #atlas #stage#stage .hlw{bottom:-210px!important}:host(.imm) #atlas #stage#stage .tools{bottom:-262px!important}:host(.imm) #atlas #mp-czb#mp-czb{bottom:14px!important}}' +
     '@media (max-width:759px){:host(.imm) .z,:host(.imm) #atlas{height:auto!important}:host(.imm) #atlas #stage#stage{height:540px!important}}';
-  /* « il faut qu'on comprenne que c'est un bouton pour cliquer » (Voir Paris de près) : la pastille de verre posée sur le bas de la carte gravée, choisie par Laura-Rachel le 1er janvier 2027
+  /* « il faut qu'on comprenne que c'est un bouton pour cliquer » (Voir Paris de près) : la plaque de verre posée sur le bas de la carte gravée, choisie par Laura-Rachel le 1er janvier 2027
      devant la même sous la carte et les lettres cerclées d'un trait. Sans la gravure (petits écrans, vue en grand), elle suit le texte */
   var VP = '#atlas #nc#nc .v21v', CB = '#atlas #mp-czb#mp-czb#mp-czb';
-  DED += W(VP, 28) + W.mots(VP + ' .t0,' + VP + ' .t0 *', 14.5).replace(/;/g, '!important;').replace('}', '!important}') + VP + ' .t0 *{margin:0!important}' +
-    VP + '{position:relative;z-index:2;cursor:pointer;display:flex!important;align-items:center;justify-content:center;box-sizing:border-box;height:' + n(56) + ';padding:0 ' + n(32) + '!important;margin-top:calc(-17px - 56px/var(--vz,1))!important;margin-bottom:22px!important}' + VP + '[hidden]{display:none!important}' +
+  function fort(s) { return s.replace(/;/g, '!important;').replace(/\}/g, '!important}'); }
+  DED += W(VP) + fort(W.mots(VP + ' .vm', 20.5)) + W.fleche(VP) + VP + ' .vm{border:0!important;padding:0!important;margin:0!important}' +
+    VP + '{position:relative;z-index:2;cursor:pointer;display:flex!important;align-items:center;justify-content:center;gap:0!important;box-sizing:border-box;height:' + n(56) + ';padding:0 ' + n(25) + ' 0 ' + n(28) + '!important;margin-top:calc(-17px - 56px/var(--vz,1))!important;margin-bottom:22px!important}' + VP + '[hidden]{display:none!important}' +
     /* sans cela, Chromium repeint la carte masquée, nette, par-dessus le verre */ '#atlas #nc #mp-ai{isolation:isolate}' +
     VP + ':focus-visible,' + CB + ':focus-visible{outline:1px solid #8A6224;outline-offset:3px}' +
     /* « Revenir au globe » */
-    W(CB, 28) + W.mots(CB + ',' + CB + ' .t', 14.5).replace(/;/g, '!important;').replace('}', '!important}') + CB + '{height:' + n(56) + '!important;padding:0 ' + n(32) + '!important}' + CB + ' .i{display:none!important}' + CB + ' .t{border:0!important;padding:0!important}' +
+    W(CB) + fort(W.mots(CB + ' .t', 20.5)) + W.fleche(CB, 1) + CB + '{gap:0!important;height:' + n(56) + '!important;padding:0 ' + n(28) + ' 0 ' + n(25) + '!important}' + CB + ' .i{display:none!important}' + CB + ' .t{border:0!important;padding:0!important}' +
     /* un nom long (Faubourg Saint-Honoré) : lettres et marges plus serrées, pour tenir dans la colonne */
-    VP + '.lg{padding:0 15px!important}' + VP + '.lg .t0,' + VP + '.lg .t0 *{font-size:12px!important;letter-spacing:.03em!important}' +
+    VP + '.lg{padding:0 14px!important}' + VP + '.lg .vm{font-size:16px!important}' + VP + '.lg::after{margin-left:10px;width:20px;height:7px}' +
     /* au téléphone, et dans la vue en grand, la taille que la frise prend au téléphone */
-    ':host(.imm) ' + VP + '{height:44px;padding:0 24px!important;margin:-44px auto 0!important}:host(.imm) ' + VP + ' .t0,:host(.imm) ' + VP + ' .t0 *{font-size:12px!important;letter-spacing:.08em!important}:host(.imm.court) ' + VP + '{margin-top:16px!important}:host(.imm) ' + CB + '{height:44px!important;padding:0 24px!important;font-size:12px!important}:host(.imm) ' + CB + ' .t{font-size:12px!important}' +
-    '@media (max-width:759px){#atlas #nc#nc .nn{white-space:normal!important}' + VP + '{height:44px;padding:0 24px!important;margin-top:-58px!important}' + VP + ' .t0,' + VP + ' .t0 *,' + CB + ',' + CB + ' .t{font-size:12px!important;letter-spacing:.08em!important}' + CB + '{height:44px!important;padding:0 24px!important}}';
+    ':host(.imm) ' + VP + '{height:48px;padding:0 20px!important;margin:-48px auto 0!important}:host(.imm) ' + VP + ' .vm{font-size:17px!important}:host(.imm.court) ' + VP + '{margin-top:16px!important}:host(.imm) ' + CB + '{height:48px!important;padding:0 20px!important}:host(.imm) ' + CB + ' .t{font-size:17px!important}' +
+    '@media (max-width:759px){#atlas #nc#nc .nn{white-space:normal!important}' + VP + '{height:48px;padding:0 20px!important;margin-top:-62px!important}' + VP + ' .vm,' + CB + ' .t{font-size:17px!important}' + CB + '{height:48px!important;padding:0 20px!important}}';
   function hote() { return d.querySelector('#host .tg-h'); }
   function dedans() { try { var z = (frameElement.getBoundingClientRect().width / innerWidth || 1).toFixed(3); if (de.style.getPropertyValue('--vz') !== z) de.style.setProperty('--vz', z); } catch (e) {} var h = hote(), r = h && h.shadowRoot; if (!r) return; h.classList.toggle('imm', on); if (!r.getElementById('at-imm')) { var s = el('style'); s.id = 'at-imm'; s.textContent = DED; r.appendChild(s); } }
 
@@ -89,7 +90,11 @@
   var dit = '', nd = 0;
   function annonce() { var v = d.querySelector('#host .tg .mp-voy'), m = T[lg()] || T.fr; if (!v) return; var t = [v.textContent, m[innerWidth < 760 ? 1 : 0]], k = t.join('|'); if (k === dit && ++nd % 8) return; dit = k; P.postMessage({ taoaAtlas: 'act', t: t, tl: innerWidth < 760 }, location.origin); }
   window.TAOA_ACT = function (i) { if (i) entre(); else { var v = d.querySelector('#host .tg .mp-voy'); if (v) v.click(); } };
-  function serre() { var h = hote(), r = h && h.shadowRoot, v = r && r.querySelector('.v21v'), c = v && r.getElementById('nc'), t = v && v.textContent + c.clientWidth + on; if (!v || !v.offsetWidth || v.__t === t) return; v.__t = t; v.classList.remove('lg'); v.classList.toggle('lg', v.offsetWidth > c.clientWidth - 2); }
+  /* les mots de ces deux boutons, écrits comme les autres : le premier en romain, la suite en italique, chaque fois que l'atlas les change */
+  function epele(r) { var v = r.querySelector('#nc .v21v'), b = r.querySelector('#mp-czb .t'); if (v && v.textContent.trim() && !v.querySelector('.vm')) { v.innerHTML = W.dit(v.textContent.trim()); v.firstChild.className = 'vm'; } if (b && b.textContent && !b.querySelector('span')) b.innerHTML = W.dit(b.textContent); }
+  var vus = null;
+  function veille(r) { if (vus === r || !window.MutationObserver) return; vus = r; new MutationObserver(function () { epele(r); }).observe(r, { childList: true, subtree: true, characterData: true }); }
+  function serre() { var h = hote(), r = h && h.shadowRoot, v = r && r.querySelector('.v21v'), c = v && r.getElementById('nc'), t = v && v.textContent + c.clientWidth + on; if (r) { veille(r); epele(r); } if (!v || !v.offsetWidth || v.__t === t) return; v.__t = t; v.classList.remove('lg'); v.classList.toggle('lg', v.offsetWidth > c.clientWidth - 2); }
   setInterval(function () { pose(); annonce(); serre(); }, 250);
   function brume() { V.classList.add('on'); clearTimeout(tv); tv = setTimeout(leve, 2200); }
   function leve() { clearTimeout(tv); V.classList.remove('on'); }

@@ -86,7 +86,7 @@
     });
     [].forEach.call(fig.querySelectorAll(':scope > i'), function (e) {
       var o = O[+e.dataset.i], g = poser(o, W, H, hw, true), m = 'url(une-' + o.k + '-tete.webp) ' + (g.x + o.f[0] * g.w) + 'px ' + (g.y + o.f[1] * g.h) + 'px/' + o.f[2] * g.w + 'px ' + o.f[3] * g.h + 'px no-repeat';
-      e.style.cssText = 'position:absolute;display:block;left:0;top:0;width:' + W + 'px;height:' + H + 'px;background:' + V2 + ' 0 0/100% 100% no-repeat,' + V1 + ' 0 0/100% ' + 300 * z + 'px no-repeat,url(' + fichier(o) + ') ' + g.x + 'px ' + g.y + 'px/' + g.w + 'px ' + g.h + 'px no-repeat;-webkit-mask:' + m + ';mask:' + m;
+      e.style.cssText = 'position:absolute;display:block;left:0;top:0;width:' + W + 'px;height:' + H + 'px;background:var(--une-voile,' + V2 + ') 0 0/100% 100% no-repeat,' + V1 + ' 0 0/100% ' + 300 * z + 'px no-repeat,url(' + fichier(o) + ') ' + g.x + 'px ' + g.y + 'px/' + g.w + 'px ' + g.h + 'px no-repeat;-webkit-mask:' + m + ';mask:' + m;
     });
     if (nav.classList.contains('ov')) {
       var o = O[cur], g = poser(o, W, H, hw, true), hx = (W - hw) / 2, c = root.classList, a = nav.querySelectorAll('.hd-2 a'), tl = nav.querySelector('.hd-1 .tb-l'), libre = hw - 52 - (tl ? tl.offsetWidth : 0) - 30, tot = function () { var t = 0; [].forEach.call(a, function (x) { t += x.offsetWidth; }); return t; };

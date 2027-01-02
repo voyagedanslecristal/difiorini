@@ -188,14 +188,16 @@
   }
 
   /* Rubriques : les effets d'Opinion sur les grands titres (couleur du mot, lettres qui s'encrent au survol d'un essai, œuvre qui grandit, léger relief à la souris et au défilement) */
-  var RKS = [], rkt = 0, fin = matchMedia('(hover:hover)').matches || /[?&]fx=1/.test(location.search), RUB = (location.search.match(/[?&]rub=([123])/) || [])[1] || '';
+  var RL = window.TAOA_RELIEF, RKS = [], rkt = 0, fin = matchMedia('(hover:hover)').matches || /[?&]fx=1/.test(location.search), RUB = (location.search.match(/[?&]rub=([123])/) || [])[1] || '';
   function rubriques() {
     $('.n-rk').forEach(function (rk) { if (rk.dataset.fx) return; var m = q1('.mj', rk), L = m ? $('i', m).filter(function (i) { return !i.classList.contains('sp'); }) : [], es = $('.es', rk); if (!m || !es.length) return; rk.dataset.fx = '1'; rk.classList.add('up-fx'); if (fin) rk.classList.add('up-h'); if (RUB) rk.classList.add('up-r' + RUB);
       L.forEach(function (i, j) { i.classList.add('f' + Math.min(es.length - 1, Math.floor((j + .5) / L.length * es.length))); });
-      es.forEach(function (e, k) { e.addEventListener('mouseenter', function () { rk.dataset.foc = k; }); e.addEventListener('mouseleave', function () { rk.dataset.foc = ''; }); });
-      if (fin) rk.addEventListener('mousemove', function (ev) { var r = rk.getBoundingClientRect(); rk.style.setProperty('--mx', ((ev.clientX - r.left) / r.width * 2 - 1).toFixed(3)); rk.style.setProperty('--my', ((ev.clientY - r.top) / r.height * 2 - 1).toFixed(3)); });
+      if (RL) RL.survol(rk, function (c) { var k = es.indexOf(c.closest('.es')); return k < 0 ? '' : String(k); }, function (k) { rk.dataset.foc = k; });   /* relief.js : une œuvre qui passe sous la souris pendant le défilement ne grandit plus */
+      else es.forEach(function (e, k) { e.addEventListener('mouseenter', function () { rk.dataset.foc = k; }); e.addEventListener('mouseleave', function () { rk.dataset.foc = ''; }); });
+      if (fin) rk.addEventListener('mousemove', function (ev) { if (RL && !RL.reel(ev)) return; var r = rk.getBoundingClientRect(); rk.style.setProperty('--mx', ((ev.clientX - r.left) / r.width * 2 - 1).toFixed(3)); rk.style.setProperty('--my', ((ev.clientY - r.top) / r.height * 2 - 1).toFixed(3)); });
       RKS.push(rk); });
-    if (!rkt && RKS.length) { rkt = 1; var sy = function () { var H = innerHeight; RKS.forEach(function (rk) { var r = rk.getBoundingClientRect(); if (r.bottom > -100 && r.top < H + 100) rk.style.setProperty('--sy', Math.max(-1, Math.min(1, (r.top + r.height / 2 - H / 2) / H)).toFixed(3)); }); }; addEventListener('scroll', sy, { passive: true }); sy(); }
+    if (!rkt && RKS.length) { rkt = 1; var sy = function () { if (RL && !RL.ancien) return; /* relief.js s'en charge ; là où le navigateur ne sait pas le faire, les œuvres restent simplement en place */ var H = innerHeight; RKS.forEach(function (rk) { var r = rk.getBoundingClientRect(); if (r.bottom > -100 && r.top < H + 100) rk.style.setProperty('--sy', Math.max(-1, Math.min(1, (r.top + r.height / 2 - H / 2) / H)).toFixed(3)); }); }; addEventListener('scroll', sy, { passive: true }); sy(); }
+    if (RL) RL.tenir();
   }
 
   /* Menu : le tableau de la rubrique (choisi par Laura-Rachel le 20 décembre 2026 ; styles : une-plus.css).
