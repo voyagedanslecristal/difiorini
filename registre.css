@@ -760,6 +760,8 @@ html.nuit .di{--en:#F4EEE1;--co:#D5CFC2;--gr:#A9A397;--gr2:#A9A397;--fi:rgba(244
 /* Direction du 30 décembre : ses deux dernières feuilles, la nuit */
 html.nuit .content-card.ag-pl{background:rgba(11,16,31,.84)!important;-webkit-backdrop-filter:blur(24px)!important;backdrop-filter:blur(24px)!important}html.nuit .ag-pl :is(h3,h4,p,span,b,i,em,button){color:#E9E3D6!important;text-shadow:none!important}
 html.nuit .ag-pl .ag-mu{background:linear-gradient(rgba(244,238,225,.5),rgba(244,238,225,.5)) left top/100% 1px no-repeat}html.nuit .ag-pl .ag-mu li{border-color:rgba(244,238,225,.2)!important}html.nuit .ag-pl .ag-mu img{filter:grayscale(1) brightness(0) invert(1)}
-/* l'accueil la nuit : la chapelle aux lumières (« un mode nuit adapté », 2 janvier 2027, 18 h 17) */
-html.nuit .av-fo-jo .o0{background:url(chapelle-nuit.webp) 50% 50%/cover no-repeat}html.nuit .av-fo-jo .vo{background:none}
-@media(max-width:760px){html.nuit .av-fo-jo .o0{background-position:92% 0;background-size:auto 118%}}
+/* l'accueil la nuit : la chapelle sort de l'ombre, la voûte éclairée, sans feuille ni cadre (« un truc joli », 2 janvier 2027, 18 h 25) */
+html.nuit .av-fo-jo .o0{background:url(chapelle-nuit.webp) 50% 50%/cover no-repeat}
+html.nuit .cl-f{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+html.nuit .av-fo-jo .vo{background:linear-gradient(90deg,#090E1C 0,rgba(9,14,28,.97) 38%,rgba(9,14,28,.55) 60%,rgba(9,14,28,0) 84%)}
+@media(max-width:760px){html.nuit .av-fo-jo .o0{background-position:84% 0;background-size:auto 150%}html.nuit .av-fo-jo .vo{background:none}html.nuit .cl-2 :is(.cl-h,.cl-b,.cl-c){background:#090E1C}html.nuit .cl-2 .cl-h{position:relative}html.nuit .cl-2 .cl-h::after,html.nuit .cl-2 .cl-b::before{content:"";position:absolute;left:0;right:0;height:130px;pointer-events:none}html.nuit .cl-2 .cl-h::after{top:100%;background:linear-gradient(#090E1C,transparent)}html.nuit .cl-2 .cl-b{position:relative}html.nuit .cl-2 .cl-b::before{bottom:100%;background:linear-gradient(transparent,#090E1C)}}
