@@ -145,7 +145,7 @@ html.rm3.ra-2 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .ca.ca.ra-im .es .im:not(.jo){clip-p
 html.rm3.ra-2 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .ca.ca.ra-im .es .im.im img{scale:calc(1 + (1 - var(--w,1))*.2)}html.rm3.ra-2 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .ca.ca.ra-im .es .im.jo img{scale:calc(.84 + var(--w,1)*.16)}
 html.rm3.ra-2 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .ca.ca.ra-im .es .im .ra-ct{opacity:calc(var(--w,1)*3 - 2)}
 /* l'encre gagne les lettres à mesure ; une fois en place, elle passe d'un titre à l'autre avec l'œuvre */
-html.rm3.ra-2 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .ca.ca.ra-im .es h4 a{color:transparent!important;-webkit-text-fill-color:transparent;background:linear-gradient(90deg,#26221E 0 46%,#AC976E 54% 100%) 100% 0/230% 100% no-repeat;-webkit-background-clip:text;background-clip:text;transition:none!important}
+html.rm3.ra-2 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .ca.ca.ra-im .es h4 a{color:transparent!important;-webkit-text-fill-color:transparent;background:linear-gradient(90deg,#26221E 0 46%,#97825A 54% 100%) 100% 0/230% 100% no-repeat;-webkit-background-clip:text;background-clip:text;transition:none!important}
 html.rm3.ra-2 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .ca.ca.ra-im .es.rm-on h4 a{background-position:calc(100% - clamp(0,(var(--q,1) - .35)/.6,1)*100%) 0}
 html.rm3.ra-2 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .ca.ca.ra-im.ra-ar .es h4 a{transition:background-position .45s!important}
 html.rm3.ra-2 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .ca.ca.ra-im.ra-ar .es.rm-on h4 a{transition:background-position 1.1s .3s cubic-bezier(.3,.5,.3,1)!important}
@@ -154,4 +154,7 @@ html.rm3.ra-2 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .ca.ca.ra-im .es p .ra-tx,html.rm3.r
 html.rm3.ra-2 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .ca.ca.ra-im .es p .ra-tx{opacity:0;translate:0 -18px;transition:opacity .18s,translate 0s .2s}
 html.rm3.ra-2 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .ca.ca.ra-im .es.rm-on p .ra-tx{opacity:clamp(0,(var(--q,1) - .7)/.3,1);translate:0 calc((1 - clamp(0,(var(--q,1) - .6)/.4,1))*-18px);transition:none}
 html.rm3.ra-2 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .ca.ca.ra-im.ra-ar .es.rm-on p .ra-tx{transition:opacity .6s .5s,translate .8s .45s cubic-bezier(.2,.7,.2,1)}
+/* « avec des lignes » (Laura-Rachel, 2 janvier 2027) : un filet entre les titres, qui se trace à mesure qu'ils arrivent */
+html.rm3.ra-2 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .ca.ca.ra-im .es.es.es:not(.ra-un)>div{padding-top:32px!important}
+html.rm3.ra-2 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .ca.ca.ra-im .es:not(.ra-un)>div::before{content:'';position:absolute;left:24px;right:24px;top:15px;height:1px;background:#26221E;opacity:.34;transform:scaleX(clamp(0,(var(--q,1) - .25)/.75,1));transform-origin:0 50%}
 }
