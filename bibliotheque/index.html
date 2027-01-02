@@ -1837,7 +1837,7 @@ body[data-xe=satin] .col[aria-pressed] .bk .rs li{padding-top:7px!important;padd
 <script>(function(){var q=location.search,H=document.documentElement;if(window.top===window&&!/[?&]seule=1/.test(q)){location.replace('/research'+(/[?&]essais=1/.test(q)?'?essais=1':''));return}
 if(/[?&]essais=1/.test(q))H.classList.add('essais');if(!/[?&]objets=4/.test(q))H.classList.add('sept7');H.classList.add('emb');
 /* téléphone : la version à dossiers (telephone.js, telephone.css) ; ?tel=0 montre l'ancienne. Si la fenêtre passe le seuil de 760 px (téléphone tourné), la page se recharge dans l'autre version, sauf pendant la lecture d'une recherche : elle attend alors qu'on la referme. */
-var tm=matchMedia('(max-width:760px)');if(tm.matches&&!/[?&]tel=0/.test(q))H.classList.add('tl');/* versions simplifiées à l'essai, adresse privée (simple.js) */var sp=q.match(/[?&]simple=([1-4])(?:&|$)/);if(sp&&tm.matches){H.classList.remove('tl');H.setAttribute('data-sp',sp[1]);window.SPX=1}var tl0=tm.matches;(tm.addEventListener?tm.addEventListener.bind(tm,'change'):tm.addListener.bind(tm))(function(){setTimeout(function k(){if(tm.matches===tl0)return;if(window.BIB&&BIB.etat().lu){setTimeout(k,700);return}location.reload()},300)});
+var tm=matchMedia('(max-width:760px)');if(tm.matches&&!/[?&]tel=0/.test(q))H.classList.add('tl');/* la page allégée, à l'essai, adresse privée (simple.js) */var sp=q.match(/[?&]allegee=([12])(?:&|$)/);if(sp&&tm.matches){H.classList.remove('tl');H.setAttribute('data-sp',sp[1]);window.SPX=1}var tl0=tm.matches;(tm.addEventListener?tm.addEventListener.bind(tm,'change'):tm.addListener.bind(tm))(function(){setTimeout(function k(){if(tm.matches===tl0)return;if(window.BIB&&BIB.etat().lu){setTimeout(k,700);return}location.reload()},300)});
 var m=q.match(/[?&]ac=([1-7])/);if(m){H.setAttribute('data-ac',m[1]);if(m[1]>2){H.setAttribute('data-td','2');H.setAttribute('data-tc',m[1]==='7'?'ocre':'bistre')}}m=q.match(/[?&]tc=([a-z]+)/);if(m)H.setAttribute('data-tc',m[1]);m=q.match(/[?&]td=([1-3])/);if(m)H.setAttribute('data-td',m[1]);})();</script>
 <style>
 html[data-sp] #stage{display:none!important}
@@ -3058,6 +3058,6 @@ body[data-eh=oui][data-gv=pap] .stage.home .hero .pg{transition:opacity .3s ease
 @media (prefers-reduced-motion:reduce){.gy,.lz{animation:none!important}}
 </style>
 <script src="telephone.js?v=8"></script>
-<script>/* versions simplifiées à l'essai */if(document.documentElement.hasAttribute('data-sp'))document.write('<link rel="stylesheet" href="simple.css?v=1"><script src="simple.js?v=1"><\/script>')</script>
+<script>/* la page allégée, à l'essai */if(document.documentElement.hasAttribute('data-sp'))document.write('<link rel="stylesheet" href="simple.css?v=2"><script src="simple.js?v=2"><\/script>')</script>
 </body>
 </html>
