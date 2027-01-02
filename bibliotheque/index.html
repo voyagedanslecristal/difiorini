@@ -3011,6 +3011,8 @@ body.sept.s7on .hero .hl .m{opacity:0!important}
 @media (min-width:761px){
 /* la page d'accueil de la Bibliothèque prend le fond lumineux de l'accueil du site (2 janvier 2027), à la place du papier moucheté */
 html:not(.tl) body[data-xpz=fivm][data-xcp] .hero .pg::before{background:url(img/feuille-jour.webp) 0 0/100% 100% no-repeat!important}
+/* ses textes, au noir du site, #2A2521, celui de l'accueil ; les lettres crème posées sur les bijoux restent */
+html:not(.tl) body:not([data-xcp=non])[data-xci=gra] .hero :is(.hl:not(.hk):not(.hg):not(.hgo) :is(span,span *),.hs,.hs span,.hq,.wm,.wm *,.pg>.dc8){color:#2A2521!important}
 /* le grain du papier reste, il ne sautille plus neuf fois par seconde */
 body #gr::before{animation:none!important}
 /* la lueur des œuvres respire au lieu de vaciller */
