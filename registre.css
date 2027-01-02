@@ -772,14 +772,14 @@ html.nuit .mfx .mf-mots button{color:rgba(244,238,225,.62)}html.nuit .mfx .mf-mo
 html.nuit .content-card.ag-pl{background:rgba(11,16,31,.84)!important;-webkit-backdrop-filter:blur(24px)!important;backdrop-filter:blur(24px)!important}html.nuit .ag-pl :is(h3,h4,p,span,b,i,em,button){color:#E9E3D6!important;text-shadow:none!important}
 html.nuit .ag-pl .ag-mu{background:linear-gradient(rgba(244,238,225,.5),rgba(244,238,225,.5)) left top/100% 1px no-repeat}html.nuit .ag-pl .ag-mu li{border-color:rgba(244,238,225,.2)!important}html.nuit .ag-pl .ag-mu img{filter:grayscale(1) brightness(0) invert(1)}
 
-/* À propos : son portrait, petit et cadré sur le visage, au-dessus du nom (2 janvier 2027). Photographie jamais retouchée */
-#night-panel.av-photo{padding:48px 56px 56px!important}
-.av-photo .ph-i{width:140px;margin:0 auto 30px}
-.av-photo .ph-i img{display:block;width:100%;height:auto}
-@media (max-width:760px){#night-panel.av-photo{padding:30px 22px 38px!important}.av-photo .ph-i{width:116px;margin-bottom:24px}}
-.ph2 #night-panel.av-photo{display:grid;grid-template-columns:150px minmax(0,1fr);column-gap:34px;align-items:center}
-.ph2 .av-photo .ph-i{width:auto;margin:0}.ph2 .av-photo .ph-t{display:contents}
-.ph2 .av-photo .ph-t>div:nth-child(1) :is(h1){text-align:left!important;font-size:46px!important;white-space:nowrap}
-.ph2 .av-photo .ph-t>div:nth-child(1) h1:last-child{margin-bottom:0!important}
-.ph2 .av-photo .ph-t>div:nth-child(n+2){grid-column:1/-1}.ph2 .av-photo .ph-t>div:nth-child(2){padding-top:34px}.ph2 .av-photo .ph-t>div:nth-child(2) p{margin-bottom:30px!important}
-@media (max-width:760px){.ph2 #night-panel.av-photo{grid-template-columns:96px minmax(0,1fr);column-gap:18px}.ph2 .av-photo .ph-t>div:nth-child(1) h1{font-size:min(29px,7.4vw)!important}}
+/* À propos : son portrait dans le panneau de nuit, à gauche du nom ; au téléphone, au-dessus (2 janvier 2027). Photographie jamais retouchée */
+#night-panel.av-photo{padding:0!important;display:grid;grid-template-columns:272px minmax(0,1fr);overflow:hidden}
+.av-photo .ph-i{position:relative}
+.av-photo .ph-i img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.av-photo .ph-t{padding:52px 34px 46px}
+.av-photo .ph-t h1{font-size:43px!important;white-space:nowrap}
+.av-photo .ph-t>div:nth-child(2) p{font-size:19px!important;margin-bottom:30px!important}
+@media (max-width:760px){#night-panel.av-photo{display:block}
+.av-photo .ph-i{aspect-ratio:1/.84}.av-photo .ph-i img{object-position:50% 20%}
+.av-photo .ph-t{padding:32px 22px 38px}.av-photo .ph-t h1{font-size:clamp(30px,9vw,40px)!important}}
+.ph2 #night-panel.av-photo{display:block}.ph2 .av-photo .ph-i{aspect-ratio:1/.78}.ph2 .av-photo .ph-i img{object-position:50% 18%}
