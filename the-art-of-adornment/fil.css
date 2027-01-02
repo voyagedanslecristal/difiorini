@@ -103,3 +103,15 @@ html:is(.fv-z6,.fv-z7).fv .fv-om{opacity:.3}
 html:is(.fv-z6,.fv-z7).fv .fv-t{filter:drop-shadow(0 .3px .4px rgba(70,50,28,.3)) drop-shadow(1.5px 2px 4px rgba(70,50,28,.07))}
 html.fv-z7.fv .fv-t{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 19px);mask-image:linear-gradient(90deg,transparent 0,#000 19px);top:-30px;height:calc(100% + 60px)}
 html.fv-z7.fv .fv-t>g{transform:translateY(30px)}
+/* à l'essai, 2 janvier, « le gris perle pour les parties en plus, le beige crème des parties principales pour les parties principales » : les teintes mêmes de la une, crème et grège (?sz=8), ou un gris perle plus froid (?sz=9) */
+html.fv-z8{--pl:#D7CEBF;--pc:#DED6C9}
+html.fv-z9{--pl:#D6D4CF;--pc:#DEDCD8}
+html:is(.fv-z8,.fv-z9).fv .fv-t :is(.fv-of){fill:#F2EADB}
+html:is(.fv-z8,.fv-z9).fv .fv-on{fill:#FBF6EB}
+html:is(.fv-z8,.fv-z9).fv .fv-t .fv-en .fv-of{fill:var(--pl)}
+html:is(.fv-z8,.fv-z9).fv .fv-t .fv-en.ici .fv-of{fill:var(--pc)}
+html:is(.fv-z8,.fv-z9).fv .fv-t .r6 :is(.fv-of,.fv-on){fill:var(--pl)}
+html:is(.fv-z8,.fv-z9).fv .fv-om{opacity:.4}
+html:is(.fv-z8,.fv-z9).fv .fv-a .fv-e{color:#2E2821}
+html:is(.fv-z8,.fv-z9).fv.fv-la .fv-a .fv-e.on{color:#98271A}
+html:is(.fv-z8,.fv-z9).fv .fv-t{-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.12) 0,#000 15px);mask-image:linear-gradient(90deg,rgba(0,0,0,.12) 0,#000 15px)}
