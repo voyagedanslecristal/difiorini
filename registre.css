@@ -82,42 +82,15 @@ html body nav.glass-nav .nav-left>button,html body nav.glass-nav .nav-right butt
 .et-fil path.av,.et-fil path.b,.et-fil path.ap:not(.o){stroke-dasharray:1 1.02;stroke-dashoffset:1.01}.et-fil i{opacity:0}
 .et-fil[data-la] path.av,.et-fil[data-la] path.b,.et-fil[data-la] path.ap:not(.o){stroke-dashoffset:0}.et-fil[data-la] path.av{transition:stroke-dashoffset 1.3s cubic-bezier(.5,0,.4,1) .3s}.et-fil[data-la] path.b{transition:stroke-dashoffset 2.2s cubic-bezier(.37,0,.63,1) 1.4s}.et-fil[data-la] path.ap:not(.o){transition:stroke-dashoffset 1.1s cubic-bezier(.2,.5,.4,1) 3.5s}
 .et-fil[data-la] i{opacity:1;transition:background .6s,box-shadow .6s,opacity .7s 1.4s}.et-fil[data-la] i:nth-of-type(2){transition:background .6s,box-shadow .6s,opacity .7s 2.1s}.et-fil[data-la] i:nth-of-type(3){transition:background .6s,box-shadow .6s,opacity .7s 2.8s}.et-fil[data-la] i:nth-of-type(4){transition:background .6s,box-shadow .6s,opacity .7s 3.4s}
-/* ===== l'agence : le panneau de nuit dit l'offre (le nom est dans la barre) ===== */
-#night-panel:has(.ag-som){padding:5px 56px 7px!important}
 
-/* le sommaire de la page : celui des projets (numéros d'or, filet qui se remplit), sur une colonne, avec ce qu'on trouve dans chaque partie */
-
-.ag-som{display:block;margin-top:32px;counter-reset:s;background:linear-gradient(rgba(236,231,221,.24),rgba(236,231,221,.24)) left top/100% 1px no-repeat;padding-top:1px}
-.ag-som button{-webkit-appearance:none;counter-increment:s;position:relative;display:grid;grid-template-columns:38px auto 1fr 26px;align-items:baseline;width:100%;background:linear-gradient(rgba(236,231,221,.24),rgba(236,231,221,.24)) left bottom/100% 1px no-repeat;border:0;border-radius:0;padding:14px 2px 13px;cursor:pointer;text-align:left;color:#f0e9da!important;font:italic 400 23px/1.2 'EB Garamond',serif;letter-spacing:.2px}
-.ag-som button span{color:inherit!important}
-.ag-som button::before{content:counter(s,decimal-leading-zero);font:400 12px/1 'EB Garamond',serif;font-style:normal;letter-spacing:2px;color:#cbb077}
-.ag-som button em{font:300 12.5px/1.3 'Outfit',sans-serif;font-style:normal;letter-spacing:.04em;color:#a9a18f;text-align:right;padding-left:18px;transition:color .5s ease}
-.ag-som button:hover em{color:#d9d1bf}
-.ag-som button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:linear-gradient(90deg,#7d6234,#f6ead0);transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.22,.61,.36,1)}
-.ag-som button:hover::after,.ag-som button:focus-visible::after{transform:none}
-.ag-som i{justify-self:end;font:400 14px/1 'Outfit',sans-serif;font-style:normal;color:#cbb077;transition:transform .5s ease}.ag-som button:hover i{transform:translateX(4px)}
-.ag-som button:focus-visible{outline:1.5px solid #cbb077;outline-offset:3px}
 /* ===== l'agence : la suite, en planches ===== */
 /* une planche : son numéro et son nom, une phrase d'entrée, puis le contenu. Écriture de la feuille À propos : Garamond pour l'entrée, Outfit léger pour le texte, italique pour les mots */
-.content-card.ag-pl{background:rgba(250,248,245,.36)!important;backdrop-filter:blur(30px) saturate(.35) brightness(1.7)!important;-webkit-backdrop-filter:blur(30px) saturate(.35) brightness(1.7)!important;padding:50px 56px 54px;margin-top:14px}
+
 .ag-pt{font:italic 400 44px/1.1 'EB Garamond',serif;letter-spacing:.02em;color:#2c2622;margin:0 0 20px}
 .light-card .ag-pt .ag-no,.ag-pt .ag-no{display:block;font:400 13px/1 'EB Garamond',serif;font-style:normal;letter-spacing:2.6px;color:#8c7038!important;margin:0 0 15px}
-/* la thèse d'Avantages : la phrase qui dit pourquoi, en grand */
-.light-card p.ag-ld.ag-th{font-size:27px;line-height:1.3;letter-spacing:-.003em;margin:-4px 0 24px;text-wrap:balance}.ag-th em{font-style:italic}html:lang(zh) .ag-th em{font-style:normal}
-.light-card p.ag-ld{font:400 21px/1.5 'EB Garamond',serif;letter-spacing:0;color:#2c2622!important;margin:0 0 20px;text-wrap:balance}
-.light-card p.ag-tx{font:300 14.5px/1.8 'Outfit',sans-serif;letter-spacing:.01em;color:#58504a!important;margin:0;text-wrap:pretty}
-.light-card p.ag-kw{font:italic 400 16.5px/1.6 'EB Garamond',serif;letter-spacing:.02em;color:#58504a!important;margin:9px 0 0}.ag-kw i{font-style:normal;color:#aaa29a;margin:0 3px 0 8px}.ag-kw span{white-space:nowrap;color:inherit!important}
-/* les cinq services : le nom à gauche, le texte et ses mots à droite */
-.ag-sv{margin-top:26px;padding-top:1px;background:linear-gradient(rgba(44,38,34,.55),rgba(44,38,34,.55)) left top/100% 1px no-repeat}
-.ag-sv article{display:grid;grid-template-columns:206px 1fr;grid-template-areas:"n d" "k d";grid-template-rows:auto 1fr;column-gap:28px;align-items:baseline;padding:24px 0 25px;border-bottom:1px solid rgba(44,38,34,.18)}.ag-sv article:last-child{border-bottom-color:rgba(44,38,34,.55)}.ag-sv article>*{min-width:0}
-.ag-sv h4{grid-area:n;font:italic 400 24.5px/1.2 'EB Garamond',serif;letter-spacing:.01em;color:#2c2622;margin:0}.light-card p.ag-tx+.ag-sv{margin-top:28px}
-.ag-sv p.ag-tx{grid-area:d}.ag-sv p.ag-kw{grid-area:k;align-self:start}
-/* grand écran : ce qui est remis se lit en colonne, sous le nom */
-@media (min-width:761px){.light-card .ag-sv p.ag-kw{margin:10px 0 0;font-size:15.5px;line-height:1.52;color:#6a6159!important}.ag-sv .ag-kw span{display:block;white-space:normal}.ag-sv .ag-kw i{display:none}}
+
 /* le mur des clients, puis le contact */
-.ag-mu{list-style:none;display:grid;grid-template-columns:1fr 1fr;margin:6px 0 0;padding:1px 0 0;background:linear-gradient(rgba(44,38,34,.55),rgba(44,38,34,.55)) left top/100% 1px no-repeat}
-.ag-mu li{display:flex;align-items:center;justify-content:center;height:86px;border-bottom:1px solid rgba(44,38,34,.18)}.ag-mu li:nth-child(odd){border-right:1px solid rgba(44,38,34,.18)}.ag-mu li:nth-last-child(-n+2){border-bottom-color:rgba(44,38,34,.55)}
-.ag-mu img{max-width:150px;object-fit:contain;filter:grayscale(1) brightness(0);opacity:.78}
+
 .ag-ct{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px 0 0}.light-card .ag-ct p{font:italic 400 19.5px/1.35 'EB Garamond',serif;letter-spacing:0;color:#2c2622!important;margin:0;max-width:260px;text-wrap:balance}
 .ag-bt{flex:none;display:inline-flex;align-items:center;gap:16px;background:none;border:1px solid rgba(44,38,34,.62);border-radius:0;padding:17px 22px 17px 24px;cursor:pointer;color:#2c2622!important;transition:background .5s,color .5s,border-color .5s}
 .ag-bt span{font:400 10.5px/1 'Outfit',sans-serif;letter-spacing:.26em;text-transform:uppercase;color:inherit!important;white-space:nowrap}
@@ -128,35 +101,22 @@ html body nav.glass-nav .nav-left>button,html body nav.glass-nav .nav-right butt
 .ag-dir{display:flex;align-items:baseline;justify-content:space-between;gap:28px;margin-top:26px;padding-top:20px;border-top:1px solid rgba(44,38,34,.18)}
 .light-card .ag-dir p{font:300 13.5px/1.75 'Outfit',sans-serif;letter-spacing:.01em;color:#58504a!important;margin:0;max-width:372px;text-wrap:pretty}
 /* en chinois, pas d'italique : les caractères ne seraient que penchés */
-html:lang(zh) .ag-som button,html:lang(zh) .ag-pt,html:lang(zh) .ag-sv h4,html:lang(zh) .light-card p.ag-kw,html:lang(zh) .ag-dir b,html:lang(zh) .light-card .ag-ct p{font-style:normal}
-/* le fil au bord de la fenêtre : même écriture que « Haut de page », même couleur qui suit le jour */
-.ag-rail{position:fixed;left:22px;top:calc(50% - 24px);z-index:30;display:flex;flex-direction:column;transform:translateY(-50%);color:var(--tpc,#f8f3e9);opacity:0;visibility:hidden;transition:opacity .6s ease,visibility .6s}
-.ag-rail.on{opacity:1;visibility:visible}
-.ag-rail::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:currentColor;opacity:.4}
-.ag-rail button{-webkit-appearance:none;position:relative;background:none;border:0;border-radius:0;margin:0;padding:12px 6px 12px 14px;cursor:pointer;color:inherit!important;opacity:.8;transition:opacity .4s ease}
-.ag-rail button::before{content:"";position:absolute;left:-.5px;top:0;bottom:0;width:2px;background:currentColor;transform:scaleY(0);transform-origin:top;transition:transform .7s cubic-bezier(.22,.61,.36,1)}
-.ag-rail button.ici,.ag-rail button:hover{opacity:1}.ag-rail button.ici::before{transform:none}
-.ag-rail b{display:block;width:11px;font:400 9.5px/11px 'Outfit',sans-serif;letter-spacing:.32em;text-transform:uppercase;white-space:nowrap;writing-mode:vertical-rl;transform:rotate(180deg)}
-.ag-rail button.ici b{font-weight:500}.ag-rail.zh b{transform:none;width:12px;letter-spacing:.34em;font-size:11px;line-height:12px}
-@media (max-width:1099px),(max-height:779px){.ag-rail{display:none}}
+html:lang(zh) .ag-pt,html:lang(zh) .ag-dir b,html:lang(zh) .light-card .ag-ct p{font-style:normal}
+
 /* les planches s'écrivent à l'arrivée : le filet de tête se trace, les lignes suivent l'une après l'autre (une seule fois) */
 @media (prefers-reduced-motion:no-preference){
-.ag-som{animation:ag-trait 1.2s cubic-bezier(.22,.61,.36,1) .45s both}
-.ag-som button{animation:ag-trait2 1.2s cubic-bezier(.22,.61,.36,1) both;animation-delay:calc(.55s + var(--i,0)*.1s)}
-.ag-som button>*,.ag-som button::before{animation:ag-vient .9s ease both;animation-delay:calc(.65s + var(--i,0)*.1s)}
+
 .ag-ap{transition:background-size 1.2s cubic-bezier(.22,.61,.36,1)}
 .ag-ap>*{transition:opacity .75s ease,transform .85s cubic-bezier(.22,.61,.36,1);transition-delay:calc(.12s + var(--i,0)*.07s)}
 .ag-anim .ag-ap:not(.vu){background-size:0 1px}.ag-anim .ag-ap:not(.vu)>*{opacity:0;transform:translateY(12px)}
 }
-@keyframes ag-trait{from{background-size:0 1px}to{background-size:100% 1px}}
-@keyframes ag-trait2{from{background-size:0 1px}to{background-size:100% 1px}}
-@keyframes ag-vient{from{opacity:0}to{opacity:1}}
-@media (max-width:760px){#night-panel:has(.ag-som){padding:3px 22px 5px!important}
-.ag-som{margin-top:22px}.ag-som button{grid-template-columns:32px 1fr 20px;padding:12px 2px 11px;font-size:20px}.ag-som button em{grid-column:2;grid-row:2;text-align:left;padding:4px 0 0;font-size:12px}.ag-som i{grid-column:3;grid-row:1}
-.content-card.ag-pl{padding:34px 22px 38px!important}.ag-pt{margin-bottom:14px;font-size:34px}.light-card p.ag-ld{font-size:19px;margin-bottom:16px}.light-card p.ag-tx{font-size:13.5px;line-height:1.75}.light-card p.ag-kw{font-size:15.5px}.ag-kw i{margin:0 2px 0 6px}
-.ag-sv{margin-top:20px}.ag-sv article{grid-template-columns:1fr;grid-template-areas:"n" "d" "k";grid-template-rows:auto;padding:18px 0 19px}.ag-sv h4{font-size:23px}.ag-pt .ag-no{margin-bottom:12px}.light-card p.ag-ld.ag-th{font-size:21.5px;line-height:1.38;margin-bottom:18px}.ag-dir b{font-size:17.5px}.ag-dir{flex-direction:column;gap:12px;margin-top:22px;padding-top:18px}.light-card .ag-dir p{max-width:none;font-size:13px}.ag-sv h4{margin-bottom:7px}
-.ag-mu li{height:74px}.ag-mu img{max-width:116px;transform:scale(.84)}.ag-ct{flex-direction:column;align-items:stretch;gap:16px;padding-top:22px;text-align:center}.light-card .ag-ct p{max-width:none;font-size:18px}.ag-bt{justify-content:center;padding:16px 18px}}
-@media (prefers-reduced-motion:reduce){.ag-bt,.ag-som button::after,.ag-som i,.ag-rail,.ag-rail button,.ag-rail button::before{transition:none!important}}
+
+@media (max-width:760px){
+
+.ag-pt{margin-bottom:14px;font-size:34px}
+.ag-pt .ag-no{margin-bottom:12px}.ag-dir b{font-size:17.5px}.ag-dir{flex-direction:column;gap:12px;margin-top:22px;padding-top:18px}.light-card .ag-dir p{max-width:none;font-size:13px}
+.ag-ct{flex-direction:column;align-items:stretch;gap:16px;padding-top:22px;text-align:center}.light-card .ag-ct p{max-width:none;font-size:18px}.ag-bt{justify-content:center;padding:16px 18px}}
+@media (prefers-reduced-motion:reduce){.ag-bt{transition:none!important}}
 /* 30 décembre : le menu dit Research, Strategy, Creation. Les trois mots sous le nom ne se montrent plus que là où les liens sont repliés (téléphone, page descendue) : jamais écrits deux fois */
 @media (min-width:721px){html body nav.glass-nav .nav-sub{display:none}}
 @media (max-width:720px){html body nav.glass-nav:not(.nav-scrolled) .nav-sub{display:none}
@@ -292,8 +252,7 @@ html:lang(zh) .mf-faits dt{font-size:18px;letter-spacing:.08em}
 .ag-dev{animation:night-fade linear both;animation-timeline:scroll(root);animation-range:150px 1100px}
 /* les navigateurs qui ne savent pas lier une animation au défilement (Safari d'avant 26, Firefox) la jouent d'un coup : le titre, le texte et le sommaire de Direction, et le panneau de nuit d'À propos, y restaient invisibles. Là, rien ne s'efface */
 @supports not (animation-timeline:scroll()){#night-panel,.ag-dev{animation:none!important}}
-#night-panel .ag-som{margin-top:0;padding-top:0;background:none;animation:none}
-#night-panel .ag-som button:last-child{background:none;animation:none}
+
 /* Expertise porte le même titre que les planches : son numéro, puis son nom */
 .et .ag-pt{color:#f6efe0;margin:0 0 18px}.et .ag-pt .ag-no{color:#cbb077!important}
 .et p.nv-p{font:400 21px/1.5 'EB Garamond',serif;font-style:normal;letter-spacing:0;margin:0 0 30px;text-wrap:balance}
@@ -384,113 +343,7 @@ html.mf-la.mf-sb .cd-bar{opacity:0!important;pointer-events:none}
 html:lang(zh) .mf-entre span{font-style:normal;font-size:28px;letter-spacing:.08em}
 @media (prefers-reduced-motion:reduce){.mfx .mf-fen,.mfx .mf-ombre,.mfx .mf-entre span,.mfx .mf-entre i,.mfx .mf-page.on,.mfx .mf-page.on *{animation:none!important;transition:none!important}}
 /* ===== fin de la fenêtre des trois mots ===== */
-/* ===== la page Direction : le titre et la phrase d'entrée sur la photo, puis la notice en tableau ; et la mesure large =====
-   Mesure large (html.ag-lg, dès 1180 px de fenêtre) : tous les encarts sur la même largeur, réglés sur quatre colonnes, --agq. La photo ne bouge pas ; aucune lumière ne suit la souris. */
-html.ag-ax{--agvh:100vh;--dni:#f7f1e5;--dn2:#dcd5c7;--dn3:#b8b1a3;--dnl:rgba(236,231,221,.22);--dnf:rgba(236,231,221,.62)}
-@supports (height:100svh){html.ag-ax{--agvh:100svh}}
-/* le bloc du haut ne s'efface plus lui-même en descendant : le calque le fait, sans quoi son verre dépoli ne verrait pas la photo */
-html.ag-ax .ag-dev{padding:0;text-shadow:none;margin-bottom:14px;animation:none}
-html.ag-ax .ag-dev>div{opacity:1!important;transform:none!important;transition:none!important}
-/* le calque : un verre de nuit, légèrement dépoli (i.dn-f, couche sœur : un parent animé l'aveuglerait), clair devant la fresque éclairée.
-   --gx, --gy : sa place par rapport au calque, page en haut ; --gr, --ox, --oy : le rayon de l'éclaircie et ses proportions, que la page règle pour qu'aucune ligne de texte ne s'y trouve */
-.dn-w{position:relative}
-.dn-h+.dn-w{margin-top:14px}
-.dn-f{position:absolute;inset:0;pointer-events:none;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
-.dn-k{position:relative;box-sizing:border-box;text-align:left;padding:44px 56px 34px;background:rgba(7,12,26,.8);box-shadow:0 24px 80px rgba(0,0,0,.32),inset 0 0 0 1px rgba(236,231,221,.14)}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.dn-w:not(.o) .dn-k{background:rgba(7,12,26,.88)}}
-/* chaque calque reste plein tant qu'on le lit et ne s'efface qu'au moment où son pied quitte l'écran ; le sommaire fait de même après lui */
-@supports (animation-timeline:view()){html.ag-ax .dn-w,html.ag-ax .dn-h{view-timeline:--agv block}
-html.ag-ax .dn-k,html.ag-ax .dn-f,html.ag-ax .dn-h{animation:night-fade linear both;animation-timeline:--agv;animation-range:exit 45% exit 92%}
-html.ag-ax #night-panel{animation-timeline:view();animation-range:exit 10% exit 92%}}
-/* un navigateur qui ne connaît pas les animations liées au défilement (Safari d'avant 26, Firefox d'avant 159) jouerait ce fondu d'un coup et cacherait le sommaire : pas de fondu pour lui */
-@supports not (animation-timeline:scroll()){html.ag-ax #night-panel{animation:none}}
-/* l'arrivée : le texte paraît, simplement */
-@keyframes dn-vient{from{opacity:0}}
-html.ag-ax .dn-k>*,html.ag-ax .dn-h>*{animation:dn-vient .8s ease both}
-@media (prefers-reduced-motion:reduce){html.ag-ax .dn-k>*,html.ag-ax .dn-h>*{animation:none}}
-/* le titre, la présentation (ce que fait l'agence, puis comment), la notice */
-.dn-k h1,.dn-h h1{margin:0;font-weight:400}
-.dn-ta{display:block;font:400 44px/1.06 'EB Garamond',serif;letter-spacing:-.014em;color:var(--dni);text-wrap:balance}
-.dn-l{margin:28px 0 0;font:400 24px/1.38 'EB Garamond',serif;letter-spacing:0;color:var(--dni);text-wrap:pretty}
-.dn-p{margin:14px 0 0;font:300 15.5px/1.78 'Outfit',sans-serif;letter-spacing:.004em;color:var(--dn2);text-wrap:pretty}
-.dn-n{margin:30px 0 0;padding:0;border-top:1px solid var(--dnf);--agl:206px;--agc:28px}
-.dn-n>div{display:grid;grid-template-columns:var(--agl) minmax(0,1fr);column-gap:var(--agc);align-items:baseline;padding:11px 0 12px;border-bottom:1px solid var(--dnl)}
-.dn-n>div:last-child{border-bottom:0}
-.dn-n dt{font:italic 400 19px/1.36 'EB Garamond',serif;color:var(--dn3)}
-.dn-n dd{margin:0;font:400 19px/1.4 'EB Garamond',serif;letter-spacing:.002em;color:#efe8da;text-wrap:pretty}
-.dn-n .dn-l,.dn-n .dn-p{margin:0}
-.dn-b{-webkit-appearance:none;appearance:none;display:inline-flex;align-items:center;gap:16px;background:none;border:0;border-radius:0;margin:0;padding:0;cursor:pointer;font:400 19px/1.4 'EB Garamond',serif;color:var(--dni)!important;text-align:left}
-.dn-b span{color:inherit!important;background:linear-gradient(currentColor,currentColor) left 100%/100% .7px no-repeat;padding-bottom:1px}
-.dn-b .et-f{width:34px;color:inherit;transition:transform .5s ease}.dn-b:hover .et-f{transform:translateX(6px)}
-.dn-b:focus-visible{outline:1.5px solid var(--dni);outline-offset:4px}
-html:lang(zh) .dn-n dt{font-style:normal}
-html:lang(zh) .dn-ta{letter-spacing:.04em;line-height:1.2}
-html:lang(zh) .dn-l{letter-spacing:.04em;line-height:1.66}html:lang(zh) .dn-p{letter-spacing:.05em;line-height:1.9}
-html:lang(zh) .dn-n dd{font-size:16.5px;letter-spacing:.05em;line-height:1.7;text-wrap:balance}html:lang(zh) .dn-n dt{font-size:17px}
-/* le sommaire part du même bord que les autres encarts */
-html.ag-ax #night-panel .ag-som button{padding-left:0;padding-right:0}
-/* ── grand écran, mesure large : tous les encarts de la page sur la même largeur, réglés sur quatre colonnes ── */
-@media (min-width:1180px){html.ag-lg{--agw:min(1040px,calc(var(--agvw,100vw) - 380px));--agi:calc(var(--agw) - 112px);--agq:calc(var(--agi)/4);--agh:min(800px,calc(var(--agvh) - var(--navh,133px) - 54px))}
-html.ag-lg .page-wrap.about-wrap{max-width:var(--agw)!important;padding-top:calc(var(--navh,133px) + 40px)!important}
-html.ag-lg #night-panel{box-sizing:border-box;padding:0 56px!important;margin-bottom:14px!important}
-/* le sommaire en bande : quatre colonnes, celles de la grille */
-html.ag-lg #night-panel .ag-som{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-html.ag-lg #night-panel .ag-som button{grid-template-columns:minmax(0,1fr) 22px;align-items:start;align-content:start;padding:24px 28px 26px 0;background:linear-gradient(rgba(236,231,221,.16),rgba(236,231,221,.16)) right 14px center/1px calc(100% - 48px) no-repeat;font-size:26px;animation:none}
-html.ag-lg #night-panel .ag-som button:last-child{background:none;padding-right:0}
-html.ag-lg #night-panel .ag-som button::before{grid-column:1 / 3;grid-row:1;margin-bottom:13px}
-html.ag-lg #night-panel .ag-som button span{grid-column:1;grid-row:2}
-html.ag-lg #night-panel .ag-som button i{grid-column:2;grid-row:2;align-self:center}
-html.ag-lg #night-panel .ag-som button em{grid-column:1 / 3;grid-row:3;text-align:left;padding:8px 0 0;text-wrap:balance}
-html.ag-lg #night-panel .ag-som button::after{left:0;right:28px;bottom:13px}
-html.ag-lg #night-panel .ag-som button:last-child::after{right:0}
-/* la notice : les mots sur la première colonne de la grille, leur contenu sur les trois autres ; --k : toute la notice se réduit d'un même rapport pour tenir dans le premier écran d'une fenêtre un peu basse */
-html.ag-lg .dn-n{--agl:calc(var(--agq) - 28px)}
-html.ag-lg .dn-k{padding:42px 56px 26px}
-html.ag-lg .dn-ta{font-size:min(66px,var(--agi)*.0745);max-width:calc(var(--agi)*.72)}
-html.ag-lg .dn-l{font-size:25px}
-html.ag-lg .dn-p{font-size:15.5px}
-html.ag-lg .dn-n dt,html.ag-lg .dn-n dd,html.ag-lg .dn-b{font-size:19px}
-html.ag-lg:lang(zh) .dn-ta{font-size:56px}html.ag-lg:lang(zh) .dn-l{font-size:22px}html.ag-lg:lang(zh) .dn-n dt,html.ag-lg:lang(zh) .dn-n dd{font-size:16.5px}
-/* 4. le titre et la phrase d'entrée sur la photo même ; le calque ne porte que la suite */
-html.ag-lg .dn-h{padding:30px 56px 44px}
-html.ag-lg .dn-h .dn-ta{font-size:min(74px,calc(var(--agi)*.0835));max-width:none}
-html.ag-lg .dn-h .dn-l{font-size:26px;margin-top:34px;max-width:calc(var(--agi)*.7)}
-html.ag-lg:lang(zh) .dn-h .dn-ta{font-size:60px}html.ag-lg:lang(zh) .dn-h .dn-l{font-size:22px}
-html.ag-lg .dn4.dn-k{padding:22px 56px 16px}
-html.ag-lg .dn4 .dn-n{margin:0;border-top:0}
-html.ag-lg .dn4 .dn-n>div{padding:11px 0 12px}html.ag-lg .dn4 .dn-n .r2{padding:16px 0 18px}
-/* Expertise sur la mesure large : l'entrée et les compétences à gauche, l'encart d'explication en face */
-html.ag-lg .et-tx>div{display:grid;grid-template-columns:calc(var(--agq)*2 - 28px) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:28px}
-html.ag-lg .et-tx>div>.kw-lead{grid-area:1/1}
-html.ag-lg .et-tx>div>.kw-sk,html.ag-lg .et-tx>div>.kw-why{grid-area:2/1;align-self:start}
-html.ag-lg .et-tx>div>.et-enc{grid-area:1/2/3/3;margin-top:0}
-/* les compétences sur une seule colonne, en registre : aucun nom ne passe à la ligne */
-html.ag-lg .et .et-tx .kw-sk{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}
-/* Services, Avantages : le nom, le texte sur la deuxième colonne de la grille, ce qui est remis sur la quatrième */
-html.ag-lg .ag-sv article{grid-template-columns:calc(var(--agq) - 28px) minmax(0,1fr) var(--agq);grid-template-areas:"n d k";grid-template-rows:auto;column-gap:28px}
-html.ag-lg .ag-sv article p.ag-tx:last-child{grid-area:auto;grid-row:1;grid-column:2 / 4}
-html.ag-lg .light-card .ag-sv p.ag-kw{margin:0;align-self:baseline}
-html.ag-lg #ag-p1>p.ag-tx{margin-left:var(--agq)}
-/* Clients : les dix maisons sur deux rangs */
-html.ag-lg .ag-mu{grid-template-columns:repeat(5,minmax(0,1fr))}
-html.ag-lg .ag-mu li{height:98px;border-right:1px solid rgba(44,38,34,.18);border-bottom-color:rgba(44,38,34,.18)}
-html.ag-lg .ag-mu li:nth-child(5n){border-right:0}
-html.ag-lg .ag-mu li:nth-last-child(-n+5){border-bottom-color:rgba(44,38,34,.55)}
-html.ag-lg .light-card .ag-ct p{max-width:none}
-html.ag-lg .light-card .ag-dir p{max-width:calc(var(--agq)*3 - 28px)}}
-/* le titre et la phrase d'entrée posés sur la photo : derrière eux la nuit est un peu plus dense, sans bord ni forme visible, pour que la pierre claire ne gêne pas la lecture */
-.dn-h{position:relative;isolation:isolate;text-align:left;padding:20px 56px 34px;text-shadow:0 0 22px rgba(4,7,17,.6),0 1px 2px rgba(4,7,17,.45)}
-.dn-h::before{content:"";position:absolute;z-index:-1;inset:-70px -60px -50px -170px;pointer-events:none;background:radial-gradient(ellipse 50% 50% at 43% 50%,rgba(5,9,20,.56) 0,rgba(5,9,20,.5) 40%,rgba(5,9,20,.24) 72%,rgba(5,9,20,0) 100%)}
-.dn4 .dn-n{margin-top:0;border-top:0}
-.dn4.dn-k{padding-top:20px;padding-bottom:16px}
-/* ── téléphone ── */
-@media (max-width:760px){.dn-k{padding:32px 22px 20px}.dn4.dn-k{padding-top:10px;padding-bottom:10px}.dn-h{padding:16px 22px 28px}.dn-h::before{inset:-40px -14px -10px;background:linear-gradient(90deg,rgba(5,9,20,.54) 0,rgba(5,9,20,.5) 62%,rgba(5,9,20,.16) 100%);-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 84%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 84%,transparent)}
-.dn-ta{font-size:min(36px,9.4vw);line-height:1.1}
-html:lang(zh) .dn-ta{font-size:min(31px,8vw)}
-.dn-l{margin-top:22px;font-size:20.5px;line-height:1.38}.dn-p{margin-top:12px;font-size:15px;line-height:1.72}
-.dn-n{margin-top:24px}.dn-n>div{grid-template-columns:minmax(0,1fr);row-gap:2px;padding:12px 0 13px}
-.dn-n dt{font-size:17px}.dn-n dd,.dn-b{font-size:17.5px}
-/* la lumière est au bord droit : le verre s'éclaircit moins, le titre reste lisible */}
+
 /* ===== 1er janvier 2027 : la page Stratégie, L'École d'Athènes =====
    Version choisie, plein écran : chaque partie s'ouvre sur ses philosophes, en plein écran ; les gravures ne bougent pas, l'une s'efface dans la nuit, la suivante en sort.
    Une gravure, une encre, des filets, une grille. --fo le fond, --en l'encre, --co le texte courant, --gr l'encre seconde, --fi le filet léger, --fm le filet moyen. */
@@ -588,84 +441,8 @@ html.ec-pg .float-top{display:none!important}html.ec-pg body:not(.mm-open) nav.g
 }
 @media (prefers-reduced-motion:reduce){.ec-vo,.ec-pl button::before{transition:none!important}}
 
-/* ===== l'accueil (1er janvier : « fais pro, et clair », puis « tu es sur la bonne voie ») =====
-   La chapelle de nuit en plein écran, les lettres et les filets de la page Stratégie, la même grille. Le premier écran tient dans la fenêtre, les clients occupent le second. La photo ne bouge pas.
-   --m la marge, --act la hauteur des lettres du titre */
-html.ac-pg{--fo:#080D1C;--en:#F4EDDE;--co:#DDD7CA;--gr:#B8B3A8;--fi:rgba(244,237,222,.2);--fm:rgba(244,237,222,.42);--cas:'SV Caslon','EB Garamond',serif;--gar:'EB Garamond',serif;--acv:100vh;--m:max(56px,calc(50vw - 620px));--acw:calc(100vw - 2*var(--m))}
-@supports (height:100svh){html.ac-pg{--acv:100svh}}
-html.ac-pg :is(.lune-fiche,.float-ui){display:none!important}
-html.ac-pg nav.glass-nav:not(.nav-scrolled){background:rgba(8,13,28,.72)!important}
-/* la lune, dans le noir de l'arche */
-@media (min-width:1000px){html.ac-pg .astres>div:first-child{transform:translate(calc(var(--m) + 42px),calc(var(--nav0,138px) + 62px)) scale(.72)!important}}
-/* le fond : la nuit, les travées, le jour de l'arrivée */
-.ac-fo{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:calc(1 - var(--e,0))}.ac-fo i{position:absolute;inset:0;background:url(bg.jpg) center/cover no-repeat}
-.ac-fo .nu{background-image:url(chapelle-soir.webp)}
-/* fenêtre haute et étroite : le cadrage glisse vers la coupole (le même pour tous les tirages) */
-@media (max-aspect-ratio:13/20){.ac-fo i,html.ac-pg body::before{background-position:86% 50%}.ac-fo .nu{background-image:url(chapelle-soir-t.webp)}}
-.ac-fo .jo{opacity:0}.ac-fo.ar .jo{animation:ac-nuit 3.6s cubic-bezier(.45,.05,.4,1) both}@keyframes ac-nuit{0%{opacity:0}14%,20%{opacity:1}100%{opacity:0}}
-/* première arrivée : rien avant le jour ; d'une page à l'autre, un simple fondu */
-.ac-fo.att .nu{opacity:0}.ac-fo.ar .nu{animation:ac-vient .5s ease both}.ac-fo.la{animation:ac-vient .55s ease backwards}.ac-fo.part{animation:ac-part .55s ease both}@keyframes ac-part{to{opacity:0}}
-.ac-fo :is(.b0,.b1,.b2){opacity:0;transition:opacity .9s ease}
-.ac-fo.t0 .b0,.ac-fo.t1 .b1,.ac-fo.t2 .b2{opacity:.92}
-html.ac-pg .page-wrap.ac{max-width:none!important;margin:0!important;padding:0!important}
-.ac{text-align:left;-webkit-font-smoothing:antialiased}.ac *{box-sizing:border-box}
-.ac-1{position:relative;color:var(--en);display:flex;flex-direction:column;min-height:var(--acv);padding-top:var(--nav0,var(--navh,138px))}
-@keyframes ac-vient{from{opacity:0}}
-:is(.ac-h>*,.ac-d button>*){animation:ac-vient 1.2s ease var(--r,.15s) backwards}.ac-p{--r:.35s}.ac-d button>*{--r:.55s}.ac-d button:nth-child(2)>*{--r:.7s}.ac-d button:nth-child(3)>*{--r:.85s}
-.ac-h{position:relative;isolation:isolate;flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:40px var(--m) 50px}
-/* derrière le titre, la nuit est plus dense : un voile sans bord visible */
-.ac-1::before{content:"";position:absolute;inset:0 0 -30vh;pointer-events:none;opacity:var(--q,1);background:linear-gradient(90deg,rgba(14,12,12,.74),rgba(14,12,12,.6) 34%,rgba(14,12,12,.24) 62%,rgba(14,12,12,0) 80%);-webkit-mask-image:linear-gradient(transparent 15%,#000 45%,#000 76%,transparent);mask-image:linear-gradient(transparent 15%,#000 45%,#000 76%,transparent)}
-.ac-t{margin:0 0 0 -.045em;font:400 var(--act)/.98 var(--cas);letter-spacing:-.014em;color:var(--en)}.ac-t span{display:block;white-space:nowrap}
-.ac-p{margin:28px 0 0;font:italic 400 29px/1.3 var(--gar);letter-spacing:0;color:var(--en);text-wrap:balance}
-
-.ac-1 .et-f{width:34px;color:inherit;transition:transform .5s ease}.ac-d button:hover .et-f{transform:translateX(6px)}
-.ac-d{position:relative}.ac-d button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;position:relative;display:grid;color:var(--en)}
-.ac-d b{font:400 38px/1.06 var(--cas);letter-spacing:-.004em}.ac-d span{font:400 19.5px/1.36 var(--gar);color:var(--co);text-wrap:balance;max-width:300px}
-.ac-1 button:focus-visible{outline:1.5px solid var(--en);outline-offset:-3px}
-/* le titre au pied de la colonnade, la coupole libre, les trois métiers dans la bande de verre, comme le plan de la page Stratégie */
-.ac-bande{--act:min(calc(var(--acw)*.104),13.6vh)}
-.ac-bande .ac-d{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:48px;padding:0 var(--m);background:rgba(8,13,28,.6);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--fm)}
-.ac-bande .ac-d button{grid-template-columns:minmax(0,1fr) 34px;align-items:center;align-content:start;padding:25px 0 27px}.ac-bande .ac-d span{grid-column:1/3;margin-top:8px}.ac-bande .ac-d .et-f{grid-row:1;grid-column:2}
-.ac-bande .ac-d button::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--en);transform:scaleX(0);transform-origin:0 50%;transition:transform .6s ease}.ac-bande .ac-d button:is(:hover,:focus-visible)::before{transform:none}
-
-/* les clients et le contact : le second écran, au jour */
-.ac-2{position:relative;min-height:calc(var(--acv) - 108px);padding:97px var(--m) 0;display:flex;flex-direction:column;justify-content:center}
-.ac-2 .ag-pl{opacity:clamp(0,calc(var(--e,1)*2.6),1)}.ac .content-card.ag-pl{width:100%;margin:0!important;padding:48px 56px 46px!important}.ac .ag-pt{font:400 46px/1.06 var(--cas);letter-spacing:-.006em;margin-bottom:24px}
-.ac .light-card .ag-ct p{font-style:normal;font-size:20.5px;max-width:none}.ac .light-card .ag-dir p{font:400 18px/1.45 var(--gar);letter-spacing:0;color:#4a423b!important;max-width:none}
-.ac .ag-dir>span{flex:none;display:flex;gap:30px}.ac .ag-dir b{font-style:normal;font-size:19.5px;letter-spacing:0;color:#2c2622!important}.ac .ag-dir i{color:#2c2622}
-@media (min-width:900px){.ac .ag-mu{grid-template-columns:repeat(5,minmax(0,1fr))}.ac .ag-mu li{height:104px;border-right:1px solid rgba(44,38,34,.18);border-bottom-color:rgba(44,38,34,.18)}.ac .ag-mu li:nth-child(5n){border-right:0}.ac .ag-mu li:nth-last-child(-n+5){border-bottom-color:rgba(44,38,34,.55)}}
-/* fenêtre moyenne */
-@media (max-width:1179px){html.ac-pg{--m:44px}.ac-p{font-size:25px;margin-top:22px}.ac-bande .ac-d{column-gap:30px}.ac-d b{font-size:32px}.ac-d span{font-size:17.5px}.ac .content-card.ag-pl{padding:40px 40px 36px!important}}
-@media (min-width:900px) and (max-width:1179px){.ac .ag-mu img{max-width:118px}}
-/* plus étroit ou plus bas : la lune passerait derrière les mots ; les clients se resserrent pour tenir dans l'écran */
-@media (max-width:999px),(max-height:760px){html.ac-pg .astres{display:none}}
-@media (min-width:761px) and (max-height:830px){.ac .content-card.ag-pl{padding-top:32px!important;padding-bottom:30px!important}.ac .ag-pt{font-size:40px;margin-bottom:18px}.ac .ag-mu li{height:82px}.ac .light-card .ag-ct{margin-top:20px;padding-top:0}.ac .light-card .ag-dir{margin-top:18px;padding-top:16px}}
-/* fenêtre étroite : les trois métiers l'un sous l'autre */
-@media (max-width:899px){.ac-bande .ac-d{display:block}.ac-bande .ac-d button{grid-template-columns:190px minmax(0,1fr) 34px;column-gap:22px;align-items:baseline;padding:17px 0 19px}.ac-bande .ac-d button+button{border-top:1px solid var(--fi);border-left:0}.ac-bande .ac-d span{grid-column:2;grid-row:1;margin:0;max-width:none;min-height:0}.ac-bande .ac-d .et-f{grid-column:3;grid-row:1;align-self:center}}
-/* téléphone */
-@media (max-width:760px){html.ac-pg{--m:22px}html.ac-pg body:not(.mm-open) nav.glass-nav.nav-scrolled{background:rgba(8,13,28,.86)!important}
-.ac-1::before{content:none}.ac-t{position:relative}.ac-t::before{content:"";position:absolute;z-index:-1;left:calc(var(--m)*-1);right:calc(var(--m)*-1);top:-84px;height:100vh;pointer-events:none;background:linear-gradient(rgba(14,12,12,0),rgba(14,12,12,.5) 92px,rgba(14,12,12,.62) 220px,rgba(14,12,12,.8) 380px,rgba(14,12,12,.8) 76%,rgba(14,12,12,0))}
-.ac-h{padding:20px var(--m) 22px}.ac-t{--act:min(47px,12.1vw);line-height:.99}.ac-t span{white-space:normal}.ac-p{font-size:19.5px;margin-top:14px}
-.ac-bande .ac-d button{grid-template-columns:minmax(0,1fr) 30px;column-gap:14px;padding:12px 0 14px;align-items:center}.ac-bande .ac-d b{font-size:28px;letter-spacing:-.004em}.ac-bande .ac-d span{grid-column:1/3;grid-row:2;margin-top:3px;font-size:16.5px;line-height:1.3}.ac-bande .ac-d .et-f{grid-column:2;grid-row:1;width:30px}
-.ac-2{min-height:0;padding:10px 10px 0;display:block}.ac .content-card.ag-pl{padding:32px 22px 30px!important}.ac .ag-pt{font-size:36px;margin-bottom:16px}.ac .light-card .ag-dir p{font-size:17px}.ac .light-card .ag-ct p{font-size:19px}.ac .ag-dir b{font-size:18.5px}}
-/* titres anglais et italien, plus longs : deux lignes aussi */
-@media (max-width:760px){html:is(:lang(en),:lang(it)) .ac-bande .ac-t{--act:min(43px,11vw)}}
-/* en chinois : pas d'italique, des corps accordés aux idéogrammes */
-html:lang(zh) .ac-t{letter-spacing:.05em;line-height:1.14}html:lang(zh) .ac-p{font-style:normal;font-size:23px;letter-spacing:.04em}html:lang(zh) .ac-d b{letter-spacing:.06em}html:lang(zh) .ac-d span{font-size:17px;letter-spacing:.04em}
-html:lang(zh) .ac-bande{--act:min(calc(var(--acw)*.094),12vh)}
-@media (max-width:760px){html:lang(zh) .ac-t{--act:min(42px,10.8vw)}html:lang(zh) .ac-p{font-size:17px}html:lang(zh) .ac-d span{font-size:15.5px}}
-@media (prefers-reduced-motion:reduce){:is(.ac-h>*,.ac-d button>*){animation:none}.ac-d button::before,.ac-1 .et-f,.ac-fo i{transition:none}}
-/* la page Direction, dans la même chapelle de nuit : la barre plus dense, et derrière la légende de la lune la nuit entière */
-html.ag-dr nav.glass-nav:not(.nav-scrolled){background:rgba(8,13,28,.72)!important}
-html.ag-dr .ac-fo::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 340px 300px at 0 100%,rgba(14,12,12,.9),rgba(14,12,12,.74) 50%,rgba(14,12,12,0))}
-@media (max-aspect-ratio:13/20){html.ag-dr body::before{background-position:86% 50%}}
-/* la page Direction : son nom dans les lettres de la page Stratégie ; trois parties au sommaire */
-html.ag-dr .dn-ta{font-family:'SV Caslon','EB Garamond',serif;font-size:60px!important;line-height:.98;margin-left:-.04em}
-@media (min-width:1180px){html.ag-dr .dn-h .dn-ta{font-size:120px!important}html.ag-dr .dn-h .dn-l{margin-top:28px}html.ag-dr #night-panel .ag-som{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
-@media (min-width:761px) and (max-width:1179px){html.ag-dr .dn-ta{font-size:88px!important}}
-
-/* ===== essais du 2 janvier, 12 h : d'autres accueils (cl-), à l'adresse privée /?propositions=<n> =====
-   La feuille de verre clair de la page Direction, devant la chapelle ; tout dans un écran. --m le bord du texte, --tt le corps du titre */
+/* ===== l'accueil, 2 janvier 2027 (cl-) =====
+   « Côte à côte » : la feuille claire à gauche, la chapelle en lumière naturelle à droite. --m le bord du texte */
 html.av-pg{--fo:#0D0D0F;--en:#F4EEE1;--co:#D5CFC2;--gr:#A9A397;--fi:rgba(244,238,225,.17);--fm:rgba(244,238,225,.4);--cas:'SV Caslon','EB Garamond',serif;--gar:'EB Garamond',serif;--avv:100vh;--m:max(56px,calc(50vw - 620px))}
 @supports (height:100svh){html.av-pg{--avv:100svh}}
 html.av-pg body{background:var(--fo)!important}html.av-pg body::before{opacity:0!important}
@@ -685,46 +462,28 @@ html.av-pg .page-wrap.av{max-width:none!important;margin:0!important;padding:0!i
 .cl-f{flex:1;min-width:0;position:relative;color:#2A2521;background:rgba(246,243,238,.955);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);display:flex;flex-direction:column;padding:54px 64px 0 60px;--li:rgba(44,38,34,.2)}
 .cl-t{font:400 var(--tt,100px)/.99 var(--cas);letter-spacing:-.016em;color:#2A2521;margin-left:-.045em!important}.cl-t span{display:block;white-space:nowrap}
 .cl-s{font:400 27px/1.32 var(--gar);color:#2A2521;text-wrap:balance}.cl-p{font:400 22px/1.5 var(--gar);color:#3d3630;text-wrap:pretty}
-.cl h2{font:400 25px/1.2 var(--cas);color:#2A2521}
 /* les deux actions : le bouton plein, et le lien vers la présentation */
 .cl-a{display:flex;align-items:center;flex-wrap:wrap;gap:16px 34px}
 .cl-bt{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:20px;background:#2A2521;padding:15px 22px 17px 26px;transition:background .4s}.cl-bt span{font:400 20px/1.1 var(--gar);color:#F6F3EE}.cl-bt .et-f{width:30px;color:#F6F3EE;transition:transform .5s ease}.cl-bt:hover{background:#0e0c0b}.cl-bt:hover .et-f{transform:translateX(5px)}
 .cl-ln{all:unset;box-sizing:border-box;cursor:pointer;font:400 20px/1.2 var(--gar);color:#2A2521;padding:4px 0 5px;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:background-size .5s ease}.cl-ln:hover{background-size:0 1px;background-position:100% 100%}
-.cl :is(.cl-bt,.cl-ln,.cl-q button):focus-visible{outline:1.5px solid #2A2521;outline-offset:4px}
+.cl :is(.cl-bt,.cl-ln):focus-visible{outline:1.5px solid #2A2521;outline-offset:4px}
 /* les clients */
 .cl-l{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}.cl-l li{display:flex;align-items:center;height:var(--hl,86px)}.cl-l img{height:calc(var(--h)*var(--u,calc(var(--k,1.3)*1px)));max-width:86%;object-fit:contain;object-position:0 50%;filter:grayscale(1) brightness(0);opacity:.84}.cl-l img[src$=png]{opacity:1}
-.cl:is(.cl-1,.cl-4) .cl-l{grid-template-columns:repeat(10,auto);justify-content:space-between}.cl:is(.cl-1,.cl-4) .cl-l img{max-width:none}
+
 /* les dix sur une ligne : leur taille suit la largeur, l'écart entre eux reste */
-.cl:is(.cl-1,.cl-4){--u:min(1.2px,calc((var(--w) - 176px)/1013))}.cl-1{--w:calc(100vw - 2*var(--m))}.cl-4{--w:calc(100vw - 2*var(--b) - 2*var(--p,62px))}
 
 /* la chapelle en plein jour ; à la première arrivée, le jour se lève sur elle */
 .av-fo-jo .im{background:url(chapelle-jour.webp) 50% 50%/cover no-repeat;opacity:1!important;animation:none!important}.av-fo-jo .o0{background:url(chapelle-soir.webp) 50% 50%/cover no-repeat;opacity:1}.av-fo-jo.la .o0{opacity:0}.av-fo-jo.ar .o0{animation:av-nuit 2.8s cubic-bezier(.4,.05,.3,1) .1s both}
 
-/* 1 · Plein jour : la photo dans sa lumière ; au pied de l'écran, la feuille, et le titre d'un bord à l'autre */
 .cl{--m:max(56px,min(50vw - 620px,7.7vw))}
-.cl-1 .cl-u{padding:0;align-items:flex-end}.cl-1 .cl-f{padding:42px var(--m) 0}
-.cl-t.un{font-size:calc(var(--w)/var(--lt));line-height:1.06;letter-spacing:-.016em;margin-left:-.04em!important;white-space:nowrap}.cl-t.un span{display:inline}
-.cl-1 .cl-r{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr) auto;column-gap:64px;align-items:start;padding:30px 0 40px}.cl-1 .cl-s{font-size:23px;line-height:1.42}.cl-1 .cl-p{font-size:21.5px;line-height:1.5}.cl-1 .cl-a{flex-direction:column;align-items:flex-start;gap:15px;padding-top:3px}
-.cl-1 .cl-l{border-top:1px solid var(--li);--hl:94px}
 
-/* 2 · Côte à côte : la feuille à gauche, du haut en bas ; la chapelle à droite */
+/* Côte à côte : la feuille à gauche, du haut en bas ; la chapelle à droite */
 .cl-2 .cl-u{padding:var(--nav0,138px) 0 0}.cl-2 .cl-f{flex:0 0 57%;padding:7vh 4.6vw 0 var(--m);--tt:min(6.05vw,10.2vh,112px)}.cl-2 .cl-s{margin-top:24px;max-width:520px}.cl-2 .cl-p{margin-top:36px;max-width:610px}.cl-2 .cl-a{margin-top:28px}
 .cl-2 .cl-l{margin-top:auto;border-top:1px solid var(--li);padding:16px 0 20px;--hl:64px;--k:1}
 
-/* 3 · La feuille : la même que celle de la page Direction, à la même place, avec la même grille ; le nom à gauche, le contenu à droite */
-.cl-3{--g:calc((100vw - 2*var(--b))*.25094 + 8px)}.cl-3 .cl-f{--tt:min(7.1vw,11.4vh,120px)}.cl-3 .cl-r{display:grid;grid-template-columns:var(--g) minmax(0,1fr);align-items:first baseline}.cl-3 .cl-t+.cl-r{margin-top:44px}.cl-3 .cl-s{font-size:22px;line-height:1.42;max-width:min(260px,calc(var(--g) - 46px))}.cl-3 .cl-p{font-size:28px;line-height:1.36;color:#2A2521;max-width:800px;text-wrap:balance}.cl-3 .cl-a{margin-top:28px}
-.cl-3 .cl-c{margin-top:auto;border-top:1px solid var(--li);padding:20px 0 20px;align-items:start}.cl-3 .cl-c h2{line-height:74px}.cl-3 .cl-l{--hl:74px;--k:1.24}
-
-/* 4 · La courbe : les quatre temps, à l'aplomb du trait qui monte */
-.cl-4 .cl-f{--tt:min(6.1vw,10.2vh,108px)}.cl-4 .cl-h,.cl-4 .cl-a{position:relative;z-index:1}.cl-4 .cl-h{pointer-events:none}.cl-4 .cl-s{margin-top:18px}.cl-4 .cl-a{margin-top:30px;align-self:flex-start}
-.cl-cb{position:absolute;left:0;top:0;width:100%;overflow:visible;pointer-events:none}.cl-cb .tr{fill:none;stroke:#8a6a30;stroke-width:1.6;stroke-dasharray:var(--t)}.cl-cb line{stroke:rgba(44,38,34,.26);stroke-width:1}.cl-cb circle{fill:#F4F1EC;stroke:#8a6a30;stroke-width:1.6;transition:fill .4s}.cl-cb circle.ici{fill:#8a6a30}
-.cl-q{margin-top:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--li)}.cl-q button{all:unset;box-sizing:border-box;cursor:pointer;padding:18px 0 24px}.cl-q b{font:400 36px/1.1 var(--cas);color:#2A2521}
-.cl-4 .cl-l{border-top:1px solid var(--li);--hl:92px}
-
 /* l'arrivée, une fois : la feuille se pose, puis les lignes ; la courbe se trace */
-.cl.pr :is(.cl-t,.cl-s,.cl-p,.cl-a,.cl-q,.cl-l){animation:av-vient .9s ease var(--r,.7s) backwards}.cl.pr .cl-s{--r:.95s}.cl.pr .cl-p{--r:1.1s}.cl.pr .cl-a{--r:1.25s}.cl.pr :is(.cl-l,.cl-q){--r:1.45s}
-.cl.pr .cl-f{animation:cl-pose 1.25s cubic-bezier(.2,.7,.15,1) .25s backwards}@keyframes cl-pose{from{opacity:0;transform:translateY(26px)}}.cl-1.pr .cl-f{animation-name:cl-monte}@keyframes cl-monte{from{transform:translateY(100%)}}.cl-2.pr .cl-f{animation-name:cl-entre}@keyframes cl-entre{from{transform:translateX(-100%)}}
-.cl-cb .tr{animation:cl-trace 2s cubic-bezier(.45,.05,.4,1) .6s backwards}@keyframes cl-trace{from{stroke-dashoffset:var(--t)}}.cl-cb :is(line,circle){animation:av-vient .7s ease var(--d,1s) backwards}
+.cl.pr :is(.cl-t,.cl-s,.cl-p,.cl-a,.cl-l){animation:av-vient .9s ease var(--r,.7s) backwards}.cl.pr .cl-s{--r:.95s}.cl.pr .cl-p{--r:1.1s}.cl.pr .cl-a{--r:1.25s}.cl.pr .cl-l{--r:1.45s}
+.cl.pr .cl-f{animation:cl-pose 1.25s cubic-bezier(.2,.7,.15,1) .25s backwards}@keyframes cl-pose{from{opacity:0;transform:translateY(26px)}}.cl-2.pr .cl-f{animation-name:cl-entre}@keyframes cl-entre{from{transform:translateX(-100%)}}
 
 /* la barre claire, accordée à la feuille, quand la chapelle est en plein jour */
 html.av-jo{--enc:#2A2521}
@@ -737,36 +496,33 @@ html.av-jo body .cd-bar{background:rgba(246,243,238,.975)!important;border-top-c
 html.av-jo footer{display:none}
 
 /* grande fenêtre */
-@media (min-width:1560px) and (min-height:900px){.cl-s{font-size:30px}.cl-p{font-size:24px}.cl :is(.cl-bt span,.cl-ln){font-size:21.5px}.cl-1 .cl-f{padding-top:50px}.cl-1 .cl-r{padding:36px 0 48px;column-gap:80px}.cl-1 .cl-s{font-size:26px}.cl-1 .cl-p{font-size:24px}.cl-1 .cl-l{--hl:108px}.cl-2 .cl-p{max-width:680px}.cl-2 .cl-s{max-width:600px}.cl-2 .cl-l{--hl:74px;--k:1.14;padding:20px 0 26px}.cl-3 .cl-t+.cl-r{margin-top:58px}.cl-3 .cl-s{font-size:25px;max-width:min(310px,calc(var(--g) - 46px))}.cl-3 .cl-p{font-size:33px;max-width:940px}.cl-3 .cl-a{margin-top:36px}.cl-3 .cl-c{padding:28px 0 30px}.cl-3 .cl-c h2{line-height:92px;font-size:30px}.cl-3 .cl-l{--hl:92px;--k:1.44}.cl-4 .cl-q b{font-size:42px}.cl-4 .cl-l{--hl:106px}}
+@media (min-width:1560px) and (min-height:900px){.cl-s{font-size:30px}.cl-p{font-size:24px}.cl :is(.cl-bt span,.cl-ln){font-size:21.5px}.cl-2 .cl-p{max-width:680px}.cl-2 .cl-s{max-width:600px}.cl-2 .cl-l{--hl:74px;--k:1.14;padding:20px 0 26px}}
 /* fenêtre moyenne */
-@media (max-width:1279px){.cl{--m:48px}.cl{--p:48px}.cl-f{padding-left:48px;padding-right:48px}.cl-s{font-size:24px}.cl-p{font-size:20px}.cl-3 .cl-s{font-size:20px}.cl-3 .cl-p{font-size:24px}.cl-3 .cl-l{--k:1.02;--hl:66px}.cl-3 .cl-c h2{line-height:66px}.cl-1 .cl-r{column-gap:44px}.cl-1 .cl-s{font-size:21px}.cl-1 .cl-p{font-size:19.5px}.cl-2 .cl-l{--k:.86}.cl-q b{font-size:31px}}
-@media (max-width:1199px){.cl-4 .cl-l{grid-template-columns:repeat(5,auto)!important;padding:8px 0 12px;--hl:54px;--u:1px}}
-@media (max-width:1099px){.cl{--m:40px}html.av-pg .cl{--b:32px}.cl-f{padding-left:40px;padding-right:40px}.cl:is(.cl-1,.cl-4) .cl-l{grid-template-columns:repeat(5,auto);padding:10px 0 14px;--hl:62px;--u:1.04px}.cl-3 .cl-p{font-size:22px}.cl-3 .cl-l{--k:.96}.cl-1 .cl-r{grid-template-columns:minmax(0,.7fr) minmax(0,1fr)}.cl-1 .cl-a{grid-column:2;flex-direction:row;align-items:center;gap:14px 26px;padding-top:20px}
-.cl-2 .cl-l{grid-template-columns:1fr 1fr;--hl:44px;--k:.96}.cl-q b{font-size:28px}}
-@media (max-width:899px){.cl-3 .cl-l{grid-template-columns:1fr 1fr;--hl:58px;--k:1.06}.cl-3 .cl-c h2{line-height:58px}}
+@media (max-width:1279px){.cl{--m:48px}.cl{--p:48px}.cl-f{padding-left:48px;padding-right:48px}.cl-s{font-size:24px}.cl-p{font-size:20px}.cl-2 .cl-l{--k:.86}}
+
+@media (max-width:1099px){.cl{--m:40px}html.av-pg .cl{--b:32px}.cl-f{padding-left:40px;padding-right:40px}
+.cl-2 .cl-l{grid-template-columns:1fr 1fr;--hl:44px;--k:.96}}
+
 /* fenêtre basse */
-@media (min-width:761px) and (max-height:820px){.cl-u{padding-top:calc(var(--nav0,138px) + 18px);padding-bottom:30px}.cl-f{padding-top:40px}.cl-1 .cl-f{padding-top:30px}.cl-1 .cl-r{padding:20px 0 28px}.cl-1 .cl-l{--hl:76px}.cl-2 .cl-f{padding-top:5vh}.cl-2 .cl-s{margin-top:16px;font-size:23px}.cl-2 .cl-p{margin-top:22px;font-size:20px}.cl-2 .cl-a{margin-top:20px}.cl-2 .cl-l{--hl:50px;padding:10px 0 12px}.cl-3 .cl-t+.cl-r{margin-top:26px}.cl-3 .cl-s{font-size:20px}.cl-3 .cl-p{font-size:23px}.cl-3 .cl-a{margin-top:20px}.cl-3 .cl-c{padding:12px 0 12px}.cl-3 .cl-c h2{line-height:56px}.cl-3 .cl-l{--hl:56px;--k:1.06}.cl-4 .cl-s{margin-top:12px;font-size:23px}.cl-4 .cl-a{margin-top:20px}.cl-q button{padding:12px 0 15px}.cl-q b{font-size:30px}.cl-4 .cl-l{--hl:74px}}
+@media (min-width:761px) and (max-height:820px){.cl-u{padding-top:calc(var(--nav0,138px) + 18px);padding-bottom:30px}.cl-f{padding-top:40px}.cl-2 .cl-f{padding-top:5vh}.cl-2 .cl-s{margin-top:16px;font-size:23px}.cl-2 .cl-p{margin-top:22px;font-size:20px}.cl-2 .cl-a{margin-top:20px}.cl-2 .cl-l{--hl:50px;padding:10px 0 12px}}
 /* téléphone */
-@media (min-width:761px){.cl:is(.cl-1,.cl-3) .cl-s::first-letter{text-transform:uppercase}.cl-2 .cl-p{text-wrap:balance}}
+@media (min-width:761px){.cl-2 .cl-p{text-wrap:balance}}
 @media (max-width:760px){html.av-pg{--b:10px;--m:22px}html.av-pg .cl{--m:22px;--b:10px}.av-fo-jo .im{background-image:url(bg.jpg)}.av-fo-jo .o0{background-image:url(chapelle-soir-t.webp)}
 .cl-u{padding:calc(var(--nav0,159px) + 10px) 10px 14px}.cl-f{padding:30px 22px 0}.cl .cl-t{font-size:min(43px,11vw);line-height:1.02;white-space:normal}.cl .cl-t span{display:block;white-space:normal}.cl .cl-s{font-size:20px;line-height:1.36;margin-top:14px;max-width:none}.cl .cl-p{font-size:18.5px;line-height:1.5;margin-top:22px;max-width:none}.cl .cl-a{margin-top:22px;gap:14px 20px}.cl .cl-bt{padding:13px 20px 15px}.cl .cl-bt .et-f{display:none}.cl :is(.cl-bt span,.cl-ln){font-size:18.5px}
-.cl:is(.cl-1,.cl-2,.cl-3,.cl-4) .cl-l{grid-template-columns:1fr 1fr;justify-content:stretch;column-gap:20px;margin-top:30px;padding:12px 0 18px;--hl:58px;--u:1.06px}.cl:is(.cl-1,.cl-2,.cl-3,.cl-4) .cl-l img{max-width:88%}
-.cl-1 .cl-u{padding:calc(var(--nav0,159px) + 27svh) 0 0;align-items:stretch}.cl-1 .cl-f{padding:28px 22px 0}.cl-1 .cl-r{display:block;padding:0}.cl-1 .cl-a{flex-direction:row;align-items:center;padding:0}
+.cl.cl-2 .cl-l{grid-template-columns:1fr 1fr;justify-content:stretch;column-gap:20px;margin-top:30px;padding:12px 0 18px;--hl:58px;--u:1.06px}.cl.cl-2 .cl-l img{max-width:88%}
+
 /* côte à côte, l'un sous l'autre : le titre, la chapelle, puis le texte */
 .cl-2 .cl-u{padding:var(--nav0,159px) 0 0}.cl-2 .cl-f{flex:1;display:block;padding:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}.cl-2 :is(.cl-h,.cl-b,.cl-l){background:rgba(246,243,238,.955);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);padding:28px 22px 26px}.cl-2 .cl-b{margin-top:36svh;padding-bottom:30px}.cl-2 .cl-b .cl-p{margin-top:0}.page-wrap.cl-2 .cl-f .cl-l{margin-top:0;padding:0 22px 18px;border:0}.cl-2 .cl-l::before{content:"";grid-column:1/3;height:1px;background:var(--li);margin-bottom:12px}
-.cl-3 .cl-r{display:block}.cl-3 .cl-t+.cl-r{margin-top:0}.cl-3 .cl-c{margin-top:30px;padding:18px 0 0}.cl-3 .cl-c h2{line-height:1.2;font-size:25px}.page-wrap.cl-3 .cl-f .cl-l{margin-top:0;padding-top:6px}
-.cl-q{margin-top:172px;margin-left:0;margin-right:0;column-gap:4px}.cl-q button{padding:11px 0 14px}.cl-q b{font-size:min(18px,4.6vw)}.page-wrap.cl-4 .cl-f .cl-l{margin-top:0}}
+
+}
 /* le menu du téléphone s'ouvre sur une feuille vide */
 @media (max-width:760px){.cl-f>*{transition:opacity .35s ease}body.mm-open .cl-f>*{opacity:0}}
 /* en chinois : pas d'italique, des corps accordés aux idéogrammes */
-html:lang(zh) .cl .cl-t{letter-spacing:.05em;line-height:1.16}html:lang(zh) .cl .cl-t.un{letter-spacing:.06em}html:lang(zh) .cl .cl-s{font-size:22px;letter-spacing:.03em}html:lang(zh) .cl .cl-p{font-size:19px;line-height:1.75}html:lang(zh) .cl :is(.cl-bt span,.cl-ln){font-size:17px;letter-spacing:.05em}html:lang(zh) .cl .cl-q b{letter-spacing:.06em}html:lang(zh) .cl:is(.cl-2,.cl-4) .cl-f{--tt:min(5.2vw,8.8vh,92px)}
+html:lang(zh) .cl .cl-t{letter-spacing:.05em;line-height:1.16}html:lang(zh) .cl .cl-s{font-size:22px;letter-spacing:.03em}html:lang(zh) .cl .cl-p{font-size:19px;line-height:1.75}html:lang(zh) .cl :is(.cl-bt span,.cl-ln){font-size:17px;letter-spacing:.05em}html:lang(zh) .cl.cl-2 .cl-f{--tt:min(5.2vw,8.8vh,92px)}
 @media (max-width:760px){html:lang(zh) .cl .cl-t{font-size:min(40px,10.2vw)}html:lang(zh) .cl .cl-s{font-size:17.5px}html:lang(zh) .cl .cl-p{font-size:16.5px}}
 @media (prefers-reduced-motion:reduce){.page-wrap.av *{animation:none!important;transition:none!important}.av-fo i{animation:none!important;transition:none!important}}
-.ag-ch{position:fixed;right:16px;top:calc(var(--navh,138px) + 14px);z-index:900;display:flex;align-items:center;padding:3px 4px 3px 12px;background:rgba(13,13,15,.9);border:1px solid rgba(244,237,222,.3);font:400 12.5px/1 'Outfit',sans-serif;color:#b9b3a6}
-.ag-ch button{all:unset;box-sizing:border-box;cursor:pointer;padding:10px 9px;color:#b9b3a6}.ag-ch span{margin-right:5px}.ag-ch button.ici{color:#fff;background:linear-gradient(#fff,#fff) center calc(100% - 6px)/8px 1px no-repeat}.ag-ch button:hover{color:#fff}.ag-ch .ag-chx{font-size:16px;padding:8px}
-@media (max-width:760px){.ag-ch{right:6px;top:36vh;flex-direction:column;padding:2px 0}.ag-ch span{display:none}.ag-ch button{padding:9px 11px}}
 
-/* ===== essais du 2 janvier : la page Direction (dv-), à l'adresse privée /direction?propositions=<n> =====
+/* ===== la page Direction, 2 janvier 2027 =====
    Une écriture : les noms en Caslon, les phrases en Garamond ; une grille : le nom à gauche, le texte à droite ; un filet fin. Aucune capitale, aucun chiffre, aucune boîte dans une boîte. */
 html.av-pg{--b:56px;--q:88px}
 .dv p,.dv dl,.dv dd{margin:0}.dv :is(h1,h2){margin:0;font-weight:400}.dv .dv-c{font:400 20px/1.52 var(--gar);text-wrap:pretty}.dv .dv-c>p{max-width:760px}
