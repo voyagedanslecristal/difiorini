@@ -26,15 +26,15 @@
       /* pour articles-mobile.js (essais de présentation, ?ra=) : choisir une œuvre de l'extérieur ; fixe = true : le défilé s'arrête ; un nombre : il attend ce temps-là (ms) */
       rk._rmVa = function (k, fixe) { suite = fixe === true ? Infinity : Date.now() + (fixe || REPOS); choisir(rk, k); };
       /* une seule touche ouvre l'essai, comme partout au téléphone ; son œuvre prend aussitôt la scène */
-      ca.addEventListener('click', function (e) { var k = es.indexOf(e.target.closest('.es')); if (k < 0) return; suite = Date.now() + REPOS; choisir(rk, k); }, true);
+      ca.addEventListener('click', function (e) { var k = es.indexOf(e.target.closest('.es')); if (k < 0 || rk.dataset.raF) return; suite = Date.now() + REPOS; choisir(rk, k); }, true);
       ca.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
-      ca.addEventListener('touchend', function (e) { if (x0 == null) return; var t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null; if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return; suite = Date.now() + REPOS; choisir(rk, (+rk.dataset.act + (dx < 0 ? 1 : es.length - 1)) % es.length); }, { passive: true });
+      ca.addEventListener('touchend', function (e) { if (x0 == null || rk.dataset.raF) return; var t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null; if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return; suite = Date.now() + REPOS; choisir(rk, (+rk.dataset.act + (dx < 0 ? 1 : es.length - 1)) % es.length); }, { passive: true });
       if (window.IntersectionObserver) new IntersectionObserver(function (l) { var v = l[l.length - 1].intersectionRatio >= .29; if (v && !vu) suite = Math.max(suite, Date.now() + PREM); vu = v; }, { threshold: .3 }).observe(ca);
       /* les trois images se chargent dès que la rubrique approche ; on ne passe jamais à une image qui n'est pas encore là */
       var IM = es.map(function (e) { return e.querySelector('.im img'); });
       if (window.IntersectionObserver) { var ap = new IntersectionObserver(function (l) { if (!l[l.length - 1].isIntersecting || !petit.matches) return; ap.disconnect(); IM.forEach(function (g) { if (g) g.loading = 'eager'; }); }, { rootMargin: '1400px 0px' }); ap.observe(ca); }
       /* le défilé a lieu aussi quand le téléphone demande de réduire les animations (24 décembre : « les articles et images ne défilent toujours pas ») : les œuvres se remplacent alors en fondu, sans glisser */
-      var tm = setInterval(function () { if (!document.contains(rk)) return clearInterval(tm); if (!vu || !petit.matches || document.hidden || Date.now() < suite) return; var k = (+rk.dataset.act + 1) % es.length, g = IM[k]; if (g && !(g.complete && g.naturalWidth)) return; suite = Date.now() + PAS; choisir(rk, k); }, 60);
+      var tm = setInterval(function () { if (!document.contains(rk)) return clearInterval(tm); if (!vu || rk.dataset.raF || !petit.matches || document.hidden || Date.now() < suite) return; var k = (+rk.dataset.act + 1) % es.length, g = IM[k]; if (g && !(g.complete && g.naturalWidth)) return; suite = Date.now() + PAS; choisir(rk, k); }, 60);
     }
   }
   /* 30 décembre 2026 (« quand on glisse vers le bas, il faut que le titre disparaisse légèrement derrière l'image, le même effet que sur la version web ») :
