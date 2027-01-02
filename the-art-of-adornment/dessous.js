@@ -24,11 +24,11 @@
     var ct = ((G + N - c) / z).toFixed(1) + 'px', cb = (d / z).toFixed(1) + 'px'; if (n.style.getPropertyValue('--cb-t') !== ct) n.style.setProperty('--cb-t', ct); if (Math.abs(parseFloat(n.style.getPropertyValue('--cb-b')) - d / z) < 1) return; n.style.setProperty('--cb-b', cb);
   }
   /* 2 janvier 2027, Laura-Rachel : « quand on scrolle vers le haut, le tableau apparaît trop vite, il faut laisser respirer plus le cabinet ».
-     Entre la peinture et le Cabinet, six dixièmes d'écran de défilement où il est seul (--vl-d). Rien n'est figé : il descend d'un quart d'écran, au pas de la page d'abord, puis de plus en plus lentement, et la peinture ne revient qu'ensuite.
-     Sans animations liées au défilement (--vl-a) : il suit simplement la page, sur un tiers d'écran. */
+     Entre la peinture et le Cabinet, un peu plus d'un quart d'écran de défilement où il est seul (--vl-d ; six dixièmes d'abord : « too much »). Rien n'est figé : il descend d'un dixième d'écran, au pas de la page d'abord, puis de plus en plus lentement, et la peinture ne revient qu'ensuite.
+     Sans animations liées au défilement (--vl-a) : il suit simplement la page, sur un sixième d'écran. */
   function air(n, w, h, k) {
     var GL = window.TAOA_GLISSE, lie = !!(GL && GL.ok && !matchMedia('(prefers-reduced-motion:reduce)').matches), H = innerWidth < 760 && GL ? GL.H() : innerHeight;
-    var D = Math.round(H * (lie ? .6 : .34) / k), A = lie ? Math.round(H * .24 / k) : 0;
+    var D = Math.round(H * (lie ? .28 : .16) / k), A = lie ? Math.round(H * .11 / k) : 0;
     function pose(c, v) { v += 'px'; if (n.style.getPropertyValue(c) !== v) n.style.setProperty(c, v); }
     pose('--vl-d', D); pose('--vl-a', lie ? 0 : D); if (!lie) { if (GL) GL.non(w, 'air'); return; }
     var haut = n.getBoundingClientRect().top + scrollY + ((parseFloat(n.style.getPropertyValue('--vl-r')) || 0) + h) * k, s1 = haut + D * k - (parseFloat(getComputedStyle(w).top) || 0) * k;
