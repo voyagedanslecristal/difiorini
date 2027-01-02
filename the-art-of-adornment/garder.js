@@ -103,6 +103,8 @@
   /* ---------- le soutien, entre les références et « Ensuite » ----------
      les montants n'apparaissent que si vente.js donne le lien de paiement et le nom de l'éditeur ; d'ici là, « Ouverture prochaine » */
   function soutien() {
+    /* « Attendre l'ouverture du paiement », choix du 2 janvier 2027 : rien ne paraît avant */
+    if (!(window.TAOA_VENTE || {}).don || !window.TAOA_VENTE.nom) return;
     var su = q('.lc-su', ar.parentNode), x = q('.gd-f', ar.parentNode); if (!su) return; if (x && x.dataset.k === slug + L()) return; if (x) x.remove();
     var u = t(), W = window.TAOA_VENTE || {}, ou = W.don && W.nom, f = el('aside', 'gd-f'), i = el('img'), d = el('div'), h = R + '/votre-compte/#soutien-'; f.dataset.k = slug + L(); f.setAttribute('aria-label', u.s1);
     i.src = R + '/grand-trust.jpg'; i.width = 2290; i.height = 1526; i.alt = ''; i.loading = 'lazy'; i.decoding = 'async'; d.appendChild(el('h2', '', u.s1)); d.appendChild(el('p', '', u.s2));
