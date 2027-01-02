@@ -135,16 +135,3 @@ html.fv.fv.fv.fv-bs2 .fv-b:not(.fv-se) .fv-a .fv-e.co{margin-left:-4px}html.fv.f
 
 /* Opinion et Sélection : deux onglets taupe, en italique comme les encarts */
 html.fv.fv.fv.fv-z5 .fv-a .fv-x{font:italic 400 calc(clamp(11.5px,.82vw,13px)*var(--k,1))/1 'EB Garamond','Noto Serif SC',serif;letter-spacing:.03em;text-transform:none;margin-left:calc(var(--dx,0px) - 3px)}
-
-/* 2 janvier, 15 h 43, « trop petit, illisible » : des noms de 13 à 14 px (ils en faisaient 9,5), à l'encre franche, moins espacés pour tenir dans la hauteur ;
-   la largeur des onglets vient de fil.js (largeurs()), et chaque mot se centre dans le sien */
-html.fv.fv.fv.fv.fv.fv .fv-a .fv-n{--l:calc(.045em + .1em*var(--s,1));font-size:calc(clamp(13px,.97vw,15.5px)*var(--k,1));color:#2A231C;margin-left:calc(var(--w0,31px)/2 + var(--dx,0px) - 9px - .5em)}
-html.fv.fv.fv.fv.fv.fv .fv-a .fv-n.on{color:#98271A}
-html.fv.fv.fv.fv.fv.fv .fv-a .fv-n.sv:not(.on){color:#14100C}
-html.fv.fv.fv.fv.fv.fv .fv-a .fv-x{font-size:calc(clamp(14.5px,1.09vw,17px)*var(--k,1));letter-spacing:.02em}
-html.fv.fv.fv.fv.fv.fv .fv-a .fv-e{font-size:calc(clamp(14px,1.04vw,16.5px)*var(--k,1));width:calc(1em + 8px);letter-spacing:.01em;margin-left:calc(var(--w1,35px)/2 - 9px - .5em)}
-html.fv.fv.fv.fv.fv.fv .fv-a .fv-e.co{margin-left:calc(var(--we,26px)/2 - 9px - .5em)}
-html.fv.fv.fv.fv.fv.fv.fv-bs2 .fv-a .fv-e.co{margin-left:calc(var(--w0,31px)/2 - 9px - .5em)}
-html.fv.fv.fv.fv.fv.fv .fv-vs .fv-a .fv-e{margin-left:calc((var(--w0,31px) + var(--wv,60px))/2 - 9px - .5em)}
-html.fv.fv.fv.fv.fv.fv .fv-se .fv-a .fv-e.co{margin-left:calc(var(--w1,35px) - 6.5px)}
-html.fv.fv.fv.fv.fv.fv .fv-a{top:calc(var(--fv-h,48px) + 30px)!important;height:calc(100vh - var(--fv-h,48px) - 30px)!important}
