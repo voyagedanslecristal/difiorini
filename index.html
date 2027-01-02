@@ -9,7 +9,7 @@
   <meta name="description" content="Research, strategy and creation for jewellery and watchmaking Maisons. Laura-Rachel Dubos di Fiorini, Creative & Strategic Director, Art & Jewellery Historian. Selected works for De Beers, Cartier, and Chopard." />
   <!-- polices et bibliothèques servies par le site lui-même : la page ne dépend plus de serveurs tiers pour s'afficher -->
   <link rel="preload" href="/lib/fonts/eb-garamond-r-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link id="app-pre" rel="preload" as="script" href="/app/96e311d7.js">
+  <link id="app-pre" rel="preload" as="script" href="/app/39d71008.js">
   <style>
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -594,7 +594,7 @@
     }
   </style>
 
-<link rel="stylesheet" href="/registre.css?v=201">
+<link rel="stylesheet" href="/registre.css?v=203">
 <link rel="stylesheet" href="/projets.css?v=7">
 <style id="strip-css">
 /* ===== Bandeau supérieur : manchette en Garamond italique (langues à gauche, LinkedIn et courriel à droite) ===== */
@@ -645,6 +645,10 @@ nav.glass-nav .nav-strip .nav-links svg{display:none}
 .nl-icon .ni [data-gold],.nl-icon .ni [stroke="#cbb791"],.nl-icon .ni [fill="#cbb791"]{--gl:drop-shadow(0 0 1.6px rgba(232,212,160,.9)) drop-shadow(0 0 7px rgba(203,183,145,.5))}
 .nl-icon .ni [stroke="#cbb791"]{stroke:#e6d2a0}
 .nl-icon .ni [fill="#cbb791"]{fill:#e6d2a0}
+/* les icônes du 2 janvier 2027 : sur la barre claire, un or plus soutenu et sans halo */
+html.av-jo .nl-icon .ni-n > *{--gl:none!important;filter:none!important}
+html.av-jo .nl-icon .ni-n [stroke="#cbb791"]{stroke:#a47c37}
+html.av-jo .nl-icon .ni-n [fill="#cbb791"]{fill:#a47c37}
 .nl-icon .ni-fade{animation-name:niFadeG}
 @keyframes niFadeG{from{opacity:0;filter:blur(3px) var(--gl)}to{opacity:1;filter:blur(0) var(--gl)}}
 /* ===== Trois étoiles d'or sur la barre pendant l'icône ===== */
@@ -2561,10 +2565,14 @@ function NavIcon({ kind }) {
       <path d="M22 47 C 36 47, 33 36, 47 36 S 59 25, 72 25 S 86 19, 97 12" {...P} strokeWidth="1" stroke={G} pathLength="1" className="ni-draw" style={{ animationDuration: '1.7s' }} />
       <circle cx="22" cy="47" r="2.2" {...P} className="ni-fade" /><circle cx="47" cy="36" r="2.2" {...P} className="ni-fade" style={{ animationDelay: '.5s' }} /><circle cx="72" cy="25" r="2.2" {...P} className="ni-fade" style={{ animationDelay: '1s' }} />
       <path d="M97 8.4 L100.6 12 L97 15.6 L93.4 12 Z" fill="#cbb791" className="ni-fade" data-gold="1" style={{ animationDelay: '1.5s' }} /></svg>;
-  if (kind === 'Strategy') return <svg viewBox="0 0 120 60" className="ni">
-      <circle cx="60" cy="30" r="18" {...P} strokeWidth=".4" opacity=".55" pathLength="1" className="ni-draw" style={{ animationDuration: '1.1s' }} />
-      <path d="M60 4 L61.9 25.4 L69.2 20.8 L64.6 28.1 L86 30 L64.6 31.9 L69.2 39.2 L61.9 34.6 L60 56 L58.1 34.6 L50.8 39.2 L55.4 31.9 L34 30 L55.4 28.1 L50.8 20.8 L58.1 25.4 Z" {...P} pathLength="1" className="ni-draw" style={{ animationDuration: '1.4s', animationDelay: '.2s' }} />
-      <path d="M60 4 L61.9 25.4 L60 30 L58.1 25.4 Z" fill="#cbb791" className="ni-fade" data-gold="1" style={{ animationDelay: '1.3s' }} /></svg>;
+  if (kind === 'Strategy') return <svg viewBox="0 0 120 60" className="ni ni-n">
+      <path d="M54.45 54.38 A25 25 0 1 1 60.00 55.00" fill="none" stroke="currentColor" strokeWidth="0.75" strokeLinecap="round" strokeLinejoin="round" pathLength="1" className="ni-draw" style={{ animationDuration: '1.1s', animationDelay: '0.0s' }}/>
+      <path d="M60.00 49.00 A19 19 0 1 1 65.52 48.18" fill="none" stroke="currentColor" strokeWidth="0.75" strokeLinecap="round" strokeLinejoin="round" pathLength="1" className="ni-draw" style={{ animationDuration: '1.1s', animationDelay: '0.12s' }}/>
+      <path d="M54.57 41.81 A13 13 0 1 1 60.00 43.00" fill="none" stroke="currentColor" strokeWidth="0.75" strokeLinecap="round" strokeLinejoin="round" pathLength="1" className="ni-draw" style={{ animationDuration: '1.1s', animationDelay: '0.24s' }}/>
+      <path d="M60.00 37.00 A7 7 0 1 1 65.02 34.88" fill="none" stroke="currentColor" strokeWidth="0.75" strokeLinecap="round" strokeLinejoin="round" pathLength="1" className="ni-draw" style={{ animationDuration: '1.1s', animationDelay: '0.36s' }}/>
+      <path d="M60 55 V37" fill="none" stroke="currentColor" strokeWidth="0.75" strokeLinecap="round" strokeLinejoin="round" pathLength="1" className="ni-draw" style={{ animationDuration: '0.4s', animationDelay: '0.5s' }}/>
+      <path d="M57.0 59 L57.00 51.79 A22 22 0 1 1 63.00 51.79 L63.00 45.72 A16 16 0 1 0 57.00 45.72 L57.00 39.54 A10 10 0 1 1 63.00 39.54 L62.4 34 Q61.6 31 60 30" fill="none" stroke="#cbb791" strokeWidth="0.95" strokeLinecap="round" strokeLinejoin="round" pathLength="1" className="ni-draw" style={{ animationDuration: '1.5s', animationDelay: '0.3s' }}/>
+      <path d="M58.3 30 a1.7 1.7 0 1 0 3.4 0 a1.7 1.7 0 1 0 -3.4 0" fill="#cbb791" className="ni-fade" data-gold="1" style={{ animationDelay: '1.3s' }}/></svg>;
   if (kind === 'Research') return <svg viewBox="0 0 120 60" className="ni">
       <circle cx="60" cy="30" r="24" {...P} pathLength="1" className="ni-draw" style={{ animationDuration: '1.2s' }} />
       <circle cx="60" cy="30" r="16" {...P} strokeWidth=".5" opacity=".7" pathLength="1" className="ni-draw" style={{ animationDuration: '1.1s', animationDelay: '.15s' }} />
@@ -2633,7 +2641,11 @@ function MotSeuil({ mot, aller, onClose, lang }) {
   const voile = React.useRef(null), fen = React.useRef(null), corps = React.useRef(null), rang = React.useRef(null), parti = React.useRef(false);
   const [fil, setFil] = useState(0), [part, setPart] = useState(false), [neuf, setNeuf] = useState(true);
   const cours = React.useRef(mot), va = React.useRef(aller); cours.current = mot; va.current = aller;
-  const sortir = () => { if (parti.current) return; parti.current = true; setPart(true); document.documentElement.classList.remove('mf-la'); setTimeout(onClose, calme ? 0 : 700); };
+  const sortir = () => { if (parti.current) return; parti.current = true; setPart(true); document.documentElement.classList.remove('mf-la'); fin.current = setTimeout(onClose, calme ? 0 : 700); };
+  /* le mot recliqué pendant que la vitre se dissipe : elle se repose */
+  const fin = React.useRef(0); useEffect(() => { window.__mfRep = () => { if (!parti.current) return; clearTimeout(fin.current); parti.current = false; setPart(false); document.documentElement.classList.add('mf-la'); }; return () => { clearTimeout(fin.current); window.__mfRep = null; }; }, []);
+  /* sur un écran de MacBook, la vitre couvre aussi la barre du haut : un second clic sur un mot du menu va au mot, et ne referme pas la fenêtre qui vient de s'ouvrir */
+  const clicVoile = e => { const b = document.elementsFromPoint(e.clientX, e.clientY).map(x => x.closest('nav.glass-nav button, nav.glass-nav a')).find(Boolean); if (b) { b.click(); return; } sortir(); };
   useEffect(() => {
     const venu = document.activeElement, t = setTimeout(() => setNeuf(false), 2400);
     const onKey = e => {
@@ -2668,7 +2680,7 @@ function MotSeuil({ mot, aller, onClose, lang }) {
     return () => { if (ro) ro.disconnect(); window.removeEventListener('resize', mesure); };
   }, [mot, lang]);
   return ReactDOM.createPortal(
-    <div className={"mf-voile mfx m" + i0 + (neuf ? " neuf" : "") + (part ? " part" : "")} ref={voile} onClick={() => sortir()}>
+    <div className={"mf-voile mfx m" + i0 + (neuf ? " neuf" : "") + (part ? " part" : "")} ref={voile} onClick={clicVoile}>
       <i className="mf-ombre" aria-hidden="true" />
       <div className="mf-fen" ref={fen} tabIndex={-1} role="dialog" aria-label={tr(M.nom)} onClick={e => e.stopPropagation()}>
         <header className="mf-tete">
@@ -2703,7 +2715,7 @@ function Nav({ current, onChange, lang, setLang }) {
   const [scrolled, setScrolled] = useState(false);
   /* un clic sur Strategy ou Creation mène à sa page et pose devant elle la fenêtre qui dit de quoi il s'agit ; un clic sur Research mène droit à la Bibliothèque */
   const [mot, setMot] = useState(null);
-  const ouvreMot = k => { setDdHover(null); if (k === "Research") { setMot(null); onChange(k, !!mot); window.scrollTo({ top: 0 }); return; } if (k !== mot && current !== MOT_TX[k].vers) { onChange(MOT_TX[k].vers, !!mot); window.scrollTo({ top: 0 }); } setMot(k); };
+  const ouvreMot = k => { setDdHover(null); if (k === "Research") { setMot(null); onChange(k, !!mot); window.scrollTo({ top: 0 }); return; } if (k !== mot && current !== MOT_TX[k].vers) { onChange(MOT_TX[k].vers, !!mot); window.scrollTo({ top: 0 }); } if (window.__mfRep) window.__mfRep(); setMot(k); };
   useEffect(() => { window.__mot = ouvreMot; });
   /* la page derrière sait qu'une vitre est posée devant elle ; quitter la page referme la vitre */
   useEffect(() => { const d = document.documentElement.classList; if (!mot && !d.contains('mf-la') && !window.__mfo) return; window.__mfo = !!mot; d.toggle('mf-la', !!mot); window.dispatchEvent(new Event('mf')); window.dispatchEvent(new Event('scroll')); }, [mot]);
@@ -3448,6 +3460,62 @@ function Strategie({ onNav }) {
       <div className="ec-nu"><div className="ec-w ec-co"><div className="ec-ca">{texte(i)}{i === 2 && etapes}{i === 3 && domaines}{i === 4 && pied}</div></div></div></section>)}
   </div>;
 }
+/* ===== essais du 2 janvier 2027, 17 h : la page Stratégie plus courte (/strategy?strategie=1, 2 ou 3) =====
+   Une seule image, la gravure entière dans ses couleurs d'origine : elle se déplace vers les philosophes de chaque partie. 1 la feuille et la gravure (les noms ouvrent les parties), 2 la même, à lire en descendant, 3 la gravure en pleine fenêtre, dans la nuit */
+const SF_V = (() => { const m = /[?&]strategie=([0-3])/.exec(location.search); return m ? +m[1] : null; })();
+/* le cadre de chaque partie dans la gravure (en % : x et y du centre, hauteur montrée) ; en premier, la salle entière */
+const SF_OU = [[49.6, 50, 100], [31.6, 57, 42], [49.8, 59, 46], [79, 79, 42], [90.5, 72, 50], [20.6, 79, 42]];
+const SF_TX = { fr: ["La gravure de la salle entière", "Choisir une présentation", "Actuelle"], en: ["The whole engraving", "Choose a presentation", "Current"], it: ["L’incisione intera", "Scegliere una presentazione", "Attuale"], zh: ["版画全貌", "选择版式", "现行"] };
+/* en pleine fenêtre, Socrate et Pythagore se tiennent à gauche dans la gravure : le texte passe à droite */
+const SF_DR = k => k === 1 || k === 5;
+/* la gravure : une image légère de la salle, puis les carreaux en pleine définition que le cadre montre */
+function SfGravure({ k, v, alt }) {
+  const box = useRef(null), plan = useRef(null), [tu, setTu] = useState({});
+  React.useLayoutEffect(() => { const R = 2200 / 1503, pose = () => { const b = box.current; if (!b) return; const w = b.clientWidth, h = b.clientHeight, [x, y, q] = SF_OU[k], tel = window.innerWidth <= 760;
+      const libre = v === 3 && !tel ? .5 : 0 /* à gauche, la place de la feuille */, mini = Math.max(w / R / .97, h), H = Math.max(mini, h * 100 / (v === 3 && !tel ? Math.min(100, q * 1.2) : tel && k ? q * (v === 2 ? .8 : .95) : q)), W = H * R;
+      const fx = w * (libre && k ? (SF_DR(k) ? .25 : .745) : .5), fy = h * (v === 3 && tel && k ? .34 : .54), /* le bord du papier, plus sombre, reste hors du cadre */ X = Math.min(-.014 * W, Math.max(w - .984 * W, fx - W * x / 100)), Y = Math.min(0, Math.max(h - H, fy - H * y / 100));
+      const p = plan.current; p.style.transform = `translate3d(${X.toFixed(1)}px,${Y.toFixed(1)}px,0) scale(${(W / 1700).toFixed(5)})`;
+      if (W * (window.devicePixelRatio || 1) > 1800) setTu(t => { const n = { ...t }; for (let j = 0; j < 3; j++) for (let i = 0; i < 4; i++) if (X + W * (i + 1) / 4 > 0 && X + W * i / 4 < w && Y + H * (j + 1) / 3 > 0 && Y + H * j / 3 < h) n["" + j + i] = 1; return Object.keys(n).length === Object.keys(t).length ? t : n; }); };
+    pose(); const o = new ResizeObserver(pose); o.observe(box.current); return () => o.disconnect(); }, [k, v]);
+  return <div className="sf-g" ref={box} role="img" aria-label={alt}><div className="sf-p" ref={plan}><picture><source media="(max-width:760px)" srcSet="/sf-ecole-t.webp" /><img className="sf-s" src="/sf-ecole.webp" alt="" /></picture>
+    {Object.keys(tu).map(c => <img key={c} className="sf-c" src={"/sf-e" + c + ".webp"} alt="" decoding="async" style={{ left: +c[1] * 25 + "%", top: +c[0] * 100 / 3 + "%" }} onLoad={e => e.target.classList.add("la")} />)}</div></div>;
+}
+function StrategieEssai({ onNav, v }) {
+  const { t, lang } = useRG(), S = ST_TX[lang] || ST_TX.en, A = AG_TX[lang] || AG_TX.en, [k, setK] = useState(0), page = useRef(null), noms = [(DV_TX[lang] || DV_TX.en).pa, ...S.pl];
+  useNav0();
+  useEffect(() => { const H = document.documentElement, c = ["av-pg", v === 3 ? "sf-nuit" : "av-jo", "sf-pg"]; H.classList.add(...c); window.__jour = { a: 1e9, b: 2e9 }; window.dispatchEvent(new Event("scroll"));
+    return () => { H.classList.remove(...c); window.__jour = null; window.dispatchEvent(new Event("scroll")); }; }, [v]);
+  /* en lecture continue, la partie qui occupe le milieu de la fenêtre commande la gravure */
+  useEffect(() => { if (v === 1) return; let f = 0; const m = () => { f = 0; if (!page.current) return; const P = [...page.current.querySelectorAll(".sf-e")], y = window.innerHeight * .62; let n = 0; P.forEach((e, i) => { if (e.getBoundingClientRect().top < y) n = i; }); setK(n); }, s = () => { if (!f) f = requestAnimationFrame(m); };
+    m(); window.addEventListener("scroll", s, { passive: true }); window.addEventListener("resize", s); return () => { cancelAnimationFrame(f); window.removeEventListener("scroll", s); window.removeEventListener("resize", s); }; }, [v]);
+  const doux = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+  const va = i => { if (v === 1) { setK(i); if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: doux() }); return; }
+    /* la partie se pose sous tout ce qui reste en haut de la fenêtre : la barre, puis la gravure ou le rang des noms */
+    const q = c => page.current.querySelector(c).offsetHeight, tel = window.innerWidth <= 760, e = page.current.querySelectorAll(".sf-e")[i], b = v === 3 ? (tel ? 116 : 0) : tel ? 99 + q(".sf-g") : 95 + q(".sf-n"); window.scrollTo({ top: i ? e.getBoundingClientRect().top + window.scrollY - b : 0, behavior: doux() }); };
+  /* un appel de note mène aux références */
+  const note = e => { if (v === 1 && e.target.closest("sup button")) va(5); };
+  const ouvre = p => { onNav(p); window.scrollTo({ top: 0 }); }, par = (s, i) => <p key={i}>{ecTexte(s)}</p>;
+  const corps = i => i === 0 ? <><p className="sf-l">{S.so}</p><p className="sf-x">{S.in}</p><dl className="sf-d">{S.nt.slice(0, 3).map(([x, y]) => <div key={x}><dt>{x}</dt><dd>{y}</dd></div>)}</dl></>
+    : <><p className="sf-l">{S.le[i - 1]}</p>{/* la phrase sur la signature rejoint le fondement : la méthode tient en un écran */ (i === 2 ? [...S.co[1], S.co[2][0]] : i === 3 ? [] : S.co[i - 1]).map(par)}
+      {i === 3 && <ol className="sf-q">{S.q.map(([n, o, w, d]) => <li key={n}><h3>{n}</h3><div><p className="o">{o}</p><p>{w}</p></div><ul>{d.map(x => <li key={x}>{x}</li>)}</ul></li>)}</ol>}
+      {i === 4 && <dl className="sf-d">{S.d.map(([x, y]) => <div key={x}><dt>{x}</dt><dd>{y}</dd></div>)}</dl>}
+      {i === 5 && <><ol className="sf-r">{S.n.map((x, j) => <li key={j} id={"ec-n" + (j + 1)}><b>{j + 1}</b><span>{ecTexte(x)}</span></li>)}</ol><p className="sf-cr">{ecTexte(S.cr)}</p></>}</>;
+  const suite = i => i < 5 ? <button className="sf-su" onClick={() => va(i + 1)}><span>{noms[i + 1]}</span><EtFleche /></button> : null, contact = <button className="cl-bt" onClick={() => ouvre("Contact")}><span>{A.cta}</span><EtFleche /></button>;
+  const rang = <div className="sf-n" role={v === 1 ? "tablist" : "navigation"}>{noms.map((n, i) => <button key={n} role={v === 1 ? "tab" : undefined} aria-selected={v === 1 ? i === k : undefined} aria-current={v !== 1 && i === k ? "true" : undefined} className={i === k ? "ici" : ""} onClick={() => va(i)}>{n}</button>)}</div>;
+  const leg = <p className="sf-lg" key={k}>{k ? <><b>{S.ph[k - 1]}</b><span>{ecTexte(S.lg[k - 1])}</span></> : <><b>{{ fr: "L’École d’Athènes", en: "The School of Athens", it: "La Scuola di Atene", zh: "《雅典学院》" }[lang]}</b><span>{S.vo}</span></>}</p>;
+  return <div className={"sf sf-" + v + " av page-wrap"} ref={page} onClick={note}>
+    <div className={"sf-im" + (SF_DR(k) ? " dr" : "")}><SfGravure k={k} v={v} alt={k ? S.ph[k - 1] : (SF_TX[lang] || SF_TX.en)[0]} />{leg}</div>
+    <div className="sf-f"><h1>{S.h}</h1>{v !== 3 && rang}
+      {v === 1 ? <section key={k} className={"sf-e p" + k} role="tabpanel"><div className="sf-b">{corps(k)}</div><div className="sf-a">{(k === 0 || k === 5) && contact}{suite(k)}</div></section>
+        : noms.map((n, i) => <section key={n} className={"sf-e p" + i + (SF_DR(i) ? " dr" : "")}>{i > 0 && <h2>{n}</h2>}<div className="sf-b">{corps(i)}</div>{v === 3 && i === 0 && rang}{((i === 0 && v !== 3) || i === 5) && <div className="sf-a">{contact}</div>}</section>)}</div>
+  </div>;
+}
+/* le choix entre les essais, à l'adresse privée seulement */
+function StrategieChoix(p) {
+  const { lang } = useRG(), [v, setV] = useState(SF_V), T = SF_TX[lang] || SF_TX.en;
+  const va = n => { setV(n); window.scrollTo(0, 0); history.replaceState(history.state, "", "/strategy?strategie=" + n); };
+  return <>{v ? <StrategieEssai key={v} v={v} {...p} /> : <Strategie {...p} />}<div className="sf-ch" role="group" aria-label={T[1]}>{[1, 2, 3, 0].map(n => <button key={n} className={n === v ? "ici" : ""} aria-pressed={n === v} onClick={() => va(n)}>{n || T[2]}</button>)}</div></>;
+}
 /* à propos : qui elle est, avec la feuille d'origine */
 function About() {
   const { t } = useRG(); const [anim, setAnim] = useState(null);
@@ -4097,16 +4165,17 @@ function ResearchLibrary() {
     const f = () => { const h = Math.round(nav.getBoundingClientRect().height); if (nav.classList.contains("nav-scrolled")) pli.current = h; else barre.current = h; setTop(h); };
     f(); const ro = new ResizeObserver(f); ro.observe(nav); window.addEventListener("resize", f);
     const ov = document.body.style.overflow; document.body.style.overflow = "hidden"; window.scrollTo(0, 0);
-    /* même barre noire que sur Writing (body.paper) */
+    /* sur ordinateur, la barre claire de l'accueil (html.bi-jo, registre.css) ; au téléphone, la barre noire de Writing (body.paper) */
+    const large = window.matchMedia("(min-width:761px)"), clair = () => ["bi-jo", "bi-pg"].forEach(c => document.documentElement.classList.toggle(c, large.matches)); clair(); large.addEventListener("change", clair);
     document.body.classList.add("paper");
     const st = document.createElement("style"); st.id = "paper-bg"; st.textContent = ".float-top { display: none !important; } .glass-nav { background: rgba(0,0,0,0.72) !important; }"; document.head.appendChild(st);
     const els = Array.from(document.querySelectorAll("nav button, nav span, nav a")); els.forEach(el => { el.style.color = "rgb(210,200,180)"; });
-    return () => { ro.disconnect(); window.removeEventListener("resize", f); document.body.style.overflow = ov; document.body.classList.remove("paper"); st.remove(); els.forEach(el => { el.style.color = ""; }); };
+    return () => { ro.disconnect(); large.removeEventListener("change", clair); document.documentElement.classList.remove("bi-jo", "bi-pg"); window.removeEventListener("resize", f); document.body.style.overflow = ov; document.body.classList.remove("paper"); st.remove(); els.forEach(el => { el.style.color = ""; }); };
   }, []);
   const box = { position: "fixed", left: 0, right: 0, bottom: 0, top, width: "100%", height: "calc(100% - " + top + "px)", border: 0, zIndex: 5 }, haut = tel ? pli.current : top;
-  /* le titre se lit tout de suite, sous le cadre transparent, pendant que la bibliothèque se charge ; sur ordinateur, rien qu'un fond sombre uni, qui cache la photo du site : la bibliothèque apparaît d'un seul fondu, avec son propre titre */
+  /* le titre se lit tout de suite, sous le cadre transparent, pendant que la bibliothèque se charge ; sur ordinateur, rien qu'un fond clair uni, au ton de la feuille, qui cache la photo du site : la bibliothèque apparaît d'un seul fondu, avec son propre titre */
   const etroit = window.matchMedia("(max-width:760px)").matches;
-  return <><div aria-hidden="true" style={{ ...box, background: etroit ? "#EBE4D7" : "#0A0D18", display: "flex", alignItems: "center", justifyContent: "center", textAlign: "center", padding: "0 24px", boxSizing: "border-box", font: "400 clamp(30px,5vw,54px)/1.1 'EB Garamond',Georgia,serif", color: "#2C2622" }}>{etroit && <span>Bibliothèque <i>de</i> recherche</span>}</div>
+  return <><div aria-hidden="true" style={{ ...box, background: etroit ? "#EBE4D7" : "#F2EFE9", display: "flex", alignItems: "center", justifyContent: "center", textAlign: "center", padding: "0 24px", boxSizing: "border-box", font: "400 clamp(30px,5vw,54px)/1.1 'EB Garamond',Georgia,serif", color: "#2C2622" }}>{etroit && <span>Bibliothèque <i>de</i> recherche</span>}</div>
     <iframe ref={cadre} title="Research" src={"/bibliotheque/" + location.search} style={{ ...box, top: haut, height: "calc(100% - " + haut + "px)", background: "transparent", opacity: pret ? 1 : 0, transition: tel ? "none" : "opacity .8s ease" }} /></>;
 }
 
@@ -4790,7 +4859,7 @@ function App() {
         {page === "Agence" && (DIR30 ? <Page30 onNav={setPage} /> : <PageDirection />)}
         {page === "About" && <About />}
         {page === "Direction" && <CreativeDirection onPdf={(url, label) => { setPdfUrl(url); setPdfLabel(label); }} onGalerie={c => { setPage("cat:" + c); window.scrollTo({ top: 0, behavior: "smooth" }); }} />}
-        {page === "Strategy" && <Strategie onNav={setPage} />}
+        {page === "Strategy" && (SF_V === null ? <Strategie onNav={setPage} /> : <StrategieChoix onNav={setPage} />)}
         {page === "Studies" && <Studies onPdf={(url, label) => { setPdfUrl(url); setPdfLabel(label); }} />}
         {page === "Conferences" && <Conferences onPdf={(url, label) => { setPdfUrl(url); setPdfLabel(label); }} />}
         {page === "Research" && <ResearchLibrary />}
