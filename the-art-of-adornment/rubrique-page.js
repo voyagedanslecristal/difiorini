@@ -1,5 +1,6 @@
 /* The Art of Adornment · les pages de rubrique (Héritage vivant, Gemmes, Marchés, Maisons, Homo adornatus) : « l'œuvre en majesté ».
-   Le nom de la rubrique tient la largeur, puis l'œuvre de chaque essai en très grand ; la première passe devant les lettres.
+   En tête, à part : le nom de la rubrique sur toute la largeur et sa phrase, fermés par un filet (Laura-Rachel, 2 janvier 2027).
+   Dessous, l'œuvre de chaque essai en très grand ; aucune ne passe devant les lettres.
    essai.js ouvre et ferme la page (.rp) ; ce fichier en recompose le contenu. Toujours en clair, jamais en mode soir. Styles : rubrique-page.css.
    Un nouvel essai : l'ajouter à ES, son œuvre à OE, son cartel à CT (français, anglais) et à CX (italien, chinois) ; sans œuvre, la page d'origine reste affichée. */
 (function () {
@@ -78,8 +79,8 @@
   function texte(e) { var d = DATA[lang][e]; return '<h2 class="rq-t">' + esc(ty(d.title)) + '</h2><p class="rq-s">' + esc(ty(d.standfirst || d.dek)) + '</p><span class="rq-l"><u>' + UI[lang][0] + '</u>' + meta(e) + '</span>'; }
 
   function planches(k, n) {
-    return '<header class="rq-h">' + nom(n) + '</header>' + ES[k].map(function (e, i) {
-      return lien(e, 'rq-p' + (i % 2 ? ' inv' : '') + (i ? '' : ' un ' + OE[e][4] + (n.length > 10 ? ' l' : '')), '<span class="rq-pi">' + oeuvre(e) + '</span><span class="rq-px">' + (i ? '' : '<span class="rq-ph">' + esc(B.ph(k, lang)) + '</span>') + texte(e) + '<span class="rq-c">' + ct(e) + '</span></span>');
+    return '<header class="rq-h">' + nom(n) + '<p class="rq-ph">' + esc(B.ph(k, lang)) + '</p></header>' + ES[k].map(function (e, i) {
+      return lien(e, 'rq-p' + (i % 2 ? ' inv' : ''), '<span class="rq-pi">' + oeuvre(e) + '</span><span class="rq-px">' + texte(e) + '<span class="rq-c">' + ct(e) + '</span></span>');
     }).join('');
   }
   function autres(k) { return '<nav class="rq-a" aria-label="' + UI[lang][2] + '">' + $('.hd-2 a[data-sec]', B.nav).filter(function (a) { return a.dataset.sec !== k; }).map(function (a) { return '<a href="#" data-sec="' + a.dataset.sec + '">' + esc(a.textContent) + '</a>'; }).join('') + '</nav>'; }

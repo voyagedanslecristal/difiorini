@@ -21,25 +21,25 @@ html.nv-une.lg-a nav.tb.tb.tb:not(.ov) .tb-l,html.nv-une.lg-b nav.tb.tb.tb:not(.
 html.nv-une.lg-a nav.tb.tb.tb:not(.ov) .hd-2,html.nv-une.lg-b nav.tb.tb.tb:not(.ov) .hd-2{border-top:.5px solid rgba(38,34,30,.22)}
 
 /* n : le logo seul au centre, « Sommaire » à gauche, la langue à droite ; les rubriques quittent la barre (la ligne de gauche et le sommaire les donnent). Choisi le 31 décembre 2026 */
-html.nv-une.lg-n nav.tb.tb.tb:not(.ov) .hd-1{height:58px}
-html.nv-une.lg-n nav.tb.tb.tb:not(.ov) .hd-2{height:58px;visibility:hidden}
-html.nv-une.lg-n nav.tb.tb.tb:not(.ov) .hd-t{display:block!important;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);line-height:0}
-html.nv-une.lg-n nav.tb.tb.tb:not(.ov) .tt>:not(.tt-c){display:none!important}
-html.nv-une.lg-n nav.tb.tb.tb:not(.ov) .tt-c{display:block!important;width:300px;margin:0}
-html.nv-une.lg-n nav.tb.tb.tb:not(.ov) .hd-s{position:absolute;left:0;right:auto;margin:0;padding-left:0;padding-right:0}
-html.nv-une.lg-n nav.tb.tb.tb:not(.ov) .tb-l{margin-left:auto}
+html:is(.nv-une,.rq-on).lg-n nav.tb.tb.tb:not(.ov) .hd-1{height:58px}
+html:is(.nv-une,.rq-on).lg-n nav.tb.tb.tb:not(.ov) .hd-2{height:58px;visibility:hidden}
+html:is(.nv-une,.rq-on).lg-n nav.tb.tb.tb:not(.ov) .hd-t{display:block!important;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);line-height:0}
+html:is(.nv-une,.rq-on).lg-n nav.tb.tb.tb:not(.ov) .tt>:not(.tt-c){display:none!important}
+html:is(.nv-une,.rq-on).lg-n nav.tb.tb.tb:not(.ov) .tt-c{display:block!important;width:300px;margin:0}
+html:is(.nv-une,.rq-on).lg-n nav.tb.tb.tb:not(.ov) .hd-s{position:absolute;left:0;right:auto;margin:0;padding-left:0;padding-right:0}
+html:is(.nv-une,.rq-on).lg-n nav.tb.tb.tb:not(.ov) .tb-l{margin-left:auto}
 }
 
 /* ——— téléphone : la barre d'avant, sans logo, opaque (préférée par Laura-Rachel le 22 décembre 2026) ——— */
 
 @media (min-width:901px){
 /* ——— la barre repliée de la une en semi-transparence (demande du 22 décembre 2026) : le lin laisse voir, flouté, ce qui passe dessous ——— */
-html.lg-on.nv-une body nav.glass-nav.tb.tb.tb.tb.tb.tb:not(.ov),
+html.lg-on:is(.nv-une,.rq-on) body nav.glass-nav.tb.tb.tb.tb.tb.tb:not(.ov),
 html.lg-on.nv-une.fx body.pv-on:not(.mm-open) nav.glass-nav.tb.tb.tb.tb.tb.tb:not(.ov){background-color:rgba(239,229,211,.6)!important;-webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15)}
 
 /* ——— barre repliée de la une : sans ligne noire dessous (22 décembre 2026) ; le soulignement rouge de la rubrique est gardé (elle l’a redemandé le 22 décembre) ——— */
-html.lg-on.nv-une body nav.glass-nav.tb.tb.tb.tb:not(.ov) .hd-2{border-bottom-color:transparent!important;border-top-color:transparent!important}
-html.lg-on.nv-une body nav.glass-nav.tb.tb.tb.tb:not(.ov)::after{display:none!important}
+html.lg-on:is(.nv-une,.rq-on) body nav.glass-nav.tb.tb.tb.tb:not(.ov) .hd-2{border-bottom-color:transparent!important;border-top-color:transparent!important}
+html.lg-on:is(.nv-une,.rq-on) body nav.glass-nav.tb.tb.tb.tb:not(.ov)::after{display:none!important}
 }
 
 /* ——— le pli en douceur (22 décembre 2026 ; plus lent le 1er janvier 2027 : « la barre de menu doit apparaître plus doucement quand on descend, et avec une légère transparence ») :
@@ -55,8 +55,8 @@ html.lg-sort .lg-adieu{display:block;position:fixed;left:0;right:0;top:0;height:
 }
 /* la barre prend son lin tout de suite (la transition de couleur de lecture.css la laissait sombre une demi-seconde), et les rubriques ne glissent pas de côté */
 @media (min-width:901px){
-html.lg-on.nv-une body nav.glass-nav.tb.tb:not(.ov){transition:none!important}
-html.lg-on.nv-une body nav.glass-nav.tb.tb:not(.ov) .hd-2 a,html.lg-on.nv-une body nav.glass-nav.tb.tb:not(.ov) .hd-1>*{transition:none!important}
+html.lg-on:is(.nv-une,.rq-on) body nav.glass-nav.tb.tb:not(.ov){transition:none!important}
+html.lg-on:is(.nv-une,.rq-on) body nav.glass-nav.tb.tb:not(.ov) .hd-2 a,html.lg-on:is(.nv-une,.rq-on) body nav.glass-nav.tb.tb:not(.ov) .hd-1>*{transition:none!important}
 }
 
 /* ——— « Sommaire » et la langue toujours aux deux bords de la fenêtre, et non plus aux bords de la colonne (« sommaire et FR doivent toujours être sur l'extrême gauche et l'extrême droite », 1er janvier 2027) ———

@@ -48,7 +48,7 @@
   var att = 0;
   function place() {
     att = 0; mot(); nav.style.removeProperty('--sm-d'); nav.style.removeProperty('--sm-m'); if (nav.classList.contains('sm-seul')) nav.classList.remove('sm-seul'); if (!grand.matches) return;
-    if (H.classList.contains('lg-n') && H.classList.contains('nv-une') && !nav.classList.contains('ov')) return;   /* barre repliée : le logo seul, sans les rubriques (logo.css) */
+    if (H.classList.contains('lg-n') && (H.classList.contains('nv-une') || H.classList.contains('rq-on')) && !nav.classList.contains('ov')) return;   /* barre repliée : le logo seul, sans les rubriques (logo.css) */
     var as = [].filter.call(bar.children, function (a) { return a.dataset.sec || a.dataset.front; }); if (!as.length) return;
     function txt(a, fin) { var c = getComputedStyle(a); return fin ? a.getBoundingClientRect().right - parseFloat(c.paddingRight) : a.getBoundingClientRect().left + parseFloat(c.paddingLeft); }
     function mesure() {
