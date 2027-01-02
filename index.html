@@ -9,7 +9,7 @@
   <meta name="description" content="Research, strategy and creation for jewellery and watchmaking Maisons. Laura-Rachel Dubos di Fiorini, Creative & Strategic Director, Art & Jewellery Historian. Selected works for De Beers, Cartier, and Chopard." />
   <!-- polices et bibliothèques servies par le site lui-même : la page ne dépend plus de serveurs tiers pour s'afficher -->
   <link rel="preload" href="/lib/fonts/eb-garamond-r-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link id="app-pre" rel="preload" as="script" href="/app/029cfc77.js">
+  <link id="app-pre" rel="preload" as="script" href="/app/11b93897.js">
   <style>
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -619,7 +619,7 @@
     }
   </style>
 
-<link rel="stylesheet" href="/registre.css?v=192">
+<link rel="stylesheet" href="/registre.css?v=193">
 <link rel="stylesheet" href="/projets.css?v=7">
 <style id="strip-css">
 /* ===== Bandeau supérieur : manchette en Garamond italique (langues à gauche, LinkedIn et courriel à droite) ===== */
@@ -3121,48 +3121,17 @@ const AG_TX = {
 };
 /* règles de la page : le nom n'est pas redit (la barre le porte), chaque chose est dite une seule fois ; l'écriture et la composition suivent la feuille À propos et les fiches de projet */
 const AgBouton = ({ A, onNav }) => <button className="ag-bt" onClick={() => { onNav && onNav("Contact"); window.scrollTo({ top: 0 }); }}><span>{A.cta}</span><EtFleche /></button>;
-/* la barre du haut se replie en route : on vise, puis, le défilement fini, on rectifie tant que la cible n'est pas à sa place, sauf si la personne a repris la main ; `trouve` peut ne rien rendre tant que la page d'arrivée n'est pas montée */
-const agVise = trouve => { let libre = true, y0 = -1, n = 0; const stop = () => { libre = false; };
-  const ecart = e => { const b = document.querySelector('nav.glass-nav'); return e.getBoundingClientRect().top - (b ? b.getBoundingClientRect().bottom : 90) - 14; };
-  const va = () => { const e = trouve(); if (e) window.scrollTo({ top: window.scrollY + ecart(e), behavior: "smooth" }); };
-  va(); ['wheel', 'touchstart', 'keydown'].forEach(k => window.addEventListener(k, stop, { once: true, passive: true }));
-  const t = setInterval(() => { if (!libre || ++n > 24) return clearInterval(t); const e = trouve(); if (!e) return; if (window.scrollY === y0) { if (Math.abs(ecart(e)) > 5) va(); else clearInterval(t); } y0 = window.scrollY; }, 220); };
-/* les parties de la page Direction, dans l'ordre du sommaire */
-const AG_PARTS = ["#ag-et", "#day-zone", "#ag-p1"];
-const agVers = i => agVise(() => document.querySelector(AG_PARTS[i]));
 const agItal = x => x.split("_").map((y, i) => i % 2 ? <em key={i}>{y}</em> : y);
-/* le sommaire, seul sur son calque : chaque partie avec ce qu'elle contient */
-const AgSom = ({ A, noms }) => <nav className="ag-som">{noms.map((n, i) => <button key={i} style={{ "--i": i }} onClick={() => agVers(i)}><span>{n}</span><em>{A.som[i]}</em><i>→</i></button>)}</nav>;
-/* le fil au bord de la fenêtre (grand écran) : les parties, à la verticale comme « Haut de page » ; celle qu'on lit est à l'encre */
-function AgRail({ noms }) {
-  const [k, setK] = useState(-1);
-  useEffect(() => { let f = 0; const maj = () => { f = 0; const h = window.innerHeight; let c = -1; AG_PARTS.forEach((q, i) => { const e = document.querySelector(q); if (e && e.getBoundingClientRect().top < h * .5) c = i; }); setK(c); };
-    const sc = () => { if (!f) f = requestAnimationFrame(maj); }; window.addEventListener('scroll', sc, { passive: true }); window.addEventListener('resize', sc); maj();
-    return () => { window.removeEventListener('scroll', sc); window.removeEventListener('resize', sc); cancelAnimationFrame(f); }; }, []);
-  const zh = React.useContext(LangContext) === "zh";
-  return <nav className={"ag-rail" + (k >= 0 ? " on" : "") + (zh ? " zh" : "")}>{noms.map((n, i) => <button key={i} className={i === k ? "ici" : ""} onClick={() => agVers(i)}><b>{n}</b></button>)}</nav>;
-}
 /* le nom d'une planche, sous son numéro : celui du sommaire */
 const AgTitre = ({ nom, n }) => <h3 className="ag-pt">{n && <span className="ag-no">{n}</span>}{nom}</h3>;
 /* le point reste accroché au mot qui le précède ; il s'efface (sans libérer sa place, donc sans faire bouger la ligne) quand le mot suivant passe à la ligne */
 const agMots = el => { if (!el) return; const run = () => el.querySelectorAll('i').forEach(d => { const a = d.parentNode, b = a.nextElementSibling; d.style.visibility = (b && a.offsetTop === b.offsetTop) ? '' : 'hidden'; }); run(); setTimeout(run, 400); if (!el._kw) { el._kw = 1; window.addEventListener('resize', run); if (document.fonts && document.fonts.ready) document.fonts.ready.then(run); } };
-const AgMots = ({ l }) => <p className="ag-kw" ref={agMots}>{l.map((x, j) => <React.Fragment key={x}><span>{x}{j < l.length - 1 && <i>·</i>}</span>{" "}</React.Fragment>)}</p>;
-/* une table : le nom et, dessous, ce qui est remis ; en face, le texte (au téléphone : le nom, le texte, puis ce qui est remis) */
-const AgLignes = ({ l }) => <div className="ag-sv ag-ap">{l.map(([a, b, k], i) => <article key={a} style={{ "--i": i }}><h4>{a}</h4><p className="ag-tx">{b}</p>{k && <AgMots l={k} />}</article>)}</div>;
 /* les logos très gras sont un peu réduits, pour que tous pèsent le même poids */
 const AG_LOGO = { Havas: .8, McCann: .78, Bilan: .76, Mediobanca: .9, Chopard: .94 };
 const AgMur = () => <ul className="ag-mu ag-ap">{KEY_LOGOS.reduce((l, x) => l.concat(x[1]), []).map(([n, f, h], i) => <li key={n} style={{ "--i": i >> 1 }}><img src={f} alt={n} style={{ height: Math.round(h * 1.6 * (AG_LOGO[n] || 1)) + "px" }} /></li>)}</ul>;
 const AgContact = ({ A, t, onNav }) => <div className="ag-ct"><p>{t("Based in Paris. Working across France and internationally.")}</p><AgBouton A={A} onNav={onNav} /></div>;
 const AgDirection = ({ A, t, onNav }) => <div className="ag-dir"><p>{A.dir}</p><button onClick={() => { onNav && onNav("About"); window.scrollTo({ top: 0 }); }}><b>{t("About")}</b><i>→</i></button></div>;
-/* le pied de la dernière planche : où l'agence intervient et comment la joindre, puis qui la dirige */
-const AgFin = p => <><AgContact {...p} /><AgDirection {...p} /></>;
 const AgPlanche = ({ nom, n, id, children }) => <section className="content-card light-card ag-pl" id={id}><AgTitre nom={nom} n={n} />{children}</section>;
-/* la tête de la page Direction : le titre et la phrase d'entrée posés sur la photo, puis la méthode et la notice en tableau */
-function DirTete({ A, h, ct, onNav }) {
-  const va = () => { onNav && onNav("Contact"); window.scrollTo({ top: 0 }); };
-  return <><div className="dn-h"><h1><span className="dn-ta">{h}</span></h1><p className="dn-l">{A.pl}</p></div>
-    <div className="dn-w b"><i className="dn-f" aria-hidden="true" /><div className="dn-k dn4"><dl className="dn-n"><div className="r2"><dt>{A.me}</dt><dd><p className="dn-p">{A.pp}</p></dd></div>{A.no.map(([x, y]) => <div key={x}><dt>{x}</dt><dd>{y}</dd></div>)}<div><dt>{ct}</dt><dd><button className="dn-b" onClick={va}><span>{A.ec}</span><EtFleche /></button></dd></div></dl></div></div></>;
-}
 /* d : ce que chaque métier apporte, en une ligne */
 const AC_TX = {
   en: { d: ["The\u00a0history\u00a0of\u00a0the\u00a0Maison, established\u00a0from\u00a0primary\u00a0sources", "The\u00a0positioning and\u00a0brand\u00a0narrative that\u00a0follow\u00a0from\u00a0it", "Films, art books, identities, installations, digital\u00a0worlds"] },
@@ -3213,21 +3182,6 @@ function Accueil({ onNav }) {
     <div className="ac-2"><AgPlanche nom={t("Clients")} id="ag-p2"><AgMur /><AgContact A={A} t={t} onNav={onNav} />
       <div className="ag-dir"><p>{A.dir}</p><span>{[["Agence", (RG[lang] || RG.en).ag], ["About", t("About")]].map(([k, x]) => <button key={k} onClick={() => va(k)}><b>{x}</b><i>→</i></button>)}</span></div></AgPlanche></div>
   </div>;
-}
-/* la page Direction : ce qu'est l'agence, puis Expertise, Services et Avantages */
-function Agence({ onNav }) {
-  const { L, t, lang } = useRG(); const A = AG_TX[lang] || AG_TX.en, noms = [t("Expertise"), L.offers, L.atout];
-  useEffect(() => { /* la page suit la mesure large (html.ag-lg, grand écran) ; la largeur réelle de la fenêtre entre dans son calcul */
-    const H = document.documentElement, maj = () => H.style.setProperty('--agvw', H.clientWidth + 'px'); H.classList.add('ag-ax', 'ag-lg', 'ag-dr'); maj(); window.addEventListener('resize', maj); acFond.ouvre();
-    return () => { acFond.ferme(); H.classList.remove('ag-ax', 'ag-lg', 'ag-dr'); window.removeEventListener('resize', maj); H.style.removeProperty('--agvw'); }; }, []);
-  useArrivee(lang);
-  return (
-    <Calques devant={<DirTete A={A} h={(RG[lang] || RG.en).ag} ct={t("Contact")} onNav={onNav} />} nuit={<AgSom A={A} noms={noms} />} titre={null} pad="50px 56px 54px" sansFleche
-      apres={<><AgPlanche nom={noms[2]} n="03" id="ag-p1">{A.avl.split("|").map((x, i) => <p key={i} className={"ag-ld" + (i ? " ag-th" : "")}>{agItal(x)}</p>)}<p className="ag-tx">{A.avp}</p><AgLignes l={A.app} /><AgFin A={A} t={t} onNav={onNav} /></AgPlanche><AgRail noms={noms} /></>}>
-      <div id="ag-et"><Etapes /></div>
-      <div id="ag-p0"><AgTitre nom={noms[1]} n="02" /><p className="ag-ld">{A.svl}</p><AgLignes l={A.sv} /></div>
-    </Calques>
-  );
 }
 /* 1er janvier 2027, 16 h 49 : « pour stratégie il faut un truc ultra professionnel, académique, pas le fond actuel. »
    Choisie par Laura-Rachel : l'École d'Athènes, gravée par Volpato, en fond fixe, le titre devant elle, une feuille de verre de nuit par-dessus. */
@@ -3483,15 +3437,15 @@ function AccueilV({ onNav }) {
 }
 /* le petit sélecteur des essais */
 const AvChoix = ({ n, noms, regle, ferme }) => <div className="ag-ch" role="group" aria-label="Propositions"><span>Version</span>{noms.map((x, i) => i ? <button key={i} className={i === n ? "ici" : ""} title={x} aria-pressed={i === n} onClick={() => { regle(i); window.scrollTo({ top: 0 }); }}>{i}</button> : null)}<button className="ag-chx" aria-label="Fermer" onClick={ferme}>×</button></div>;
-/* ===== la page Direction en trois propositions : une seule chose à la fois, une seule écriture, rien de dit deux fois =====
-   1 L'Académie (une partie par écran, devant la gravure de Leclerc) · 2 En un écran (les noms à gauche, le contenu à droite) · 3 Les grandes lignes (cinq rangs qui s'ouvrent) */
-const DV_IM = { 1: ["/av-academie.webp", "/av-academie-t.webp"], 2: ["/chapelle-soir.webp", "/chapelle-soir-t.webp"], 3: ["/av-argo.webp", "/av-argo-t.webp"] };
+/* ===== la page Direction : une seule chose à la fois, une seule écriture, rien de dit deux fois =====
+   Une seule feuille, devant la chapelle : les noms à gauche, le contenu à droite. */
+const DV_IM = ["/chapelle-soir.webp", "/chapelle-soir-t.webp"];
 /* pa le nom de la première partie, li ce que contient chaque partie, lt les langues (le rang Contact dit déjà Paris), ac et ar les images et leur source */
 const DV_TX = {
-  en: { pa: "Overview", li: ["Mission, foundation and interlocutors", "The method in four stages", "Five forms of engagement, commissioned together or separately", "What a Maison gains", "Paris. Engagements in France and internationally"], lt: "Working languages: French, Italian, English and German.", ac: "Sébastien Leclerc, _L’Académie des sciences et des beaux-arts_, etching, 1698.", ar: "The ship Argo, engraved on the celestial globe of Gerhard Emmoser, Vienna, 1579" },
-  fr: { pa: "Présentation", li: ["Mission, fondement et interlocuteurs", "La méthode en quatre temps", "Cinq formes d’intervention, confiées ensemble ou séparément", "Ce qu’une Maison en retire", "Paris. Missions en France et à l’international"], lt: "Langues de travail : français, italien, anglais et allemand.", ac: "Sébastien Leclerc, _L’Académie des sciences et des beaux-arts_, eau-forte, 1698.", ar: "Le navire Argo, gravé sur le globe céleste de Gerhard Emmoser, Vienne, 1579" },
-  it: { pa: "Presentazione", li: ["Missione, fondamento e interlocutori", "Il metodo in quattro tempi", "Cinque forme di intervento, affidate insieme o separatamente", "Ciò che una Maison ne ricava", "Parigi. Incarichi in Francia e all’estero"], lt: "Lingue di lavoro: francese, italiano, inglese e tedesco.", ac: "Sébastien Leclerc, _L’Académie des sciences et des beaux-arts_, acquaforte, 1698.", ar: "La nave Argo, incisa sul globo celeste di Gerhard Emmoser, Vienna, 1579" },
-  zh: { pa: "概述", li: ["使命、根基与服务对象", "四个阶段的方法", "五种合作形式，可整体委托，亦可单独委托", "品牌从中获得什么", "巴黎，项目遍及法国与世界各地"], lt: "工作语言：法语、意大利语、英语与德语。", ac: "塞巴斯蒂安·勒克莱尔，《科学与美术学院》，蚀刻版画，1698年。", ar: "南船座，刻于格哈德·埃莫瑟所制天球仪，维也纳，1579年" },
+  en: { pa: "Overview" },
+  fr: { pa: "Présentation" },
+  it: { pa: "Presentazione" },
+  zh: { pa: "概述" },
 };
 const DvListe = ({ l, c }) => <dl className={"dv-l " + (c || "")}>{l.map(([x, y]) => <div key={x}><dt>{x}</dt><dd>{y}</dd></div>)}</dl>;
 /* le contenu de chaque partie ; `dit` : la phrase d'entrée de la page est déjà lue dans le titre */
@@ -3503,22 +3457,14 @@ function DvCorps({ i, A, t, lang, onNav, dit, sl }) {
   if (i === 3) { const [a, b] = A.avl.split("|"); return <><p className="dv-e p">{a}</p><p className="dv-g">{agItal(b)}</p><p>{A.avp}</p><DvListe l={A.app} c="trois" /></>; }
   return <div className="dv-k"><div><p>{sl || no[6][1]}</p><button className="av-ln" onClick={() => va("Contact")}><b>{A.cta}</b><EtFleche /></button></div><div><p>{A.dir}</p><button className="av-ln" onClick={() => va("About")}><b>{t("About")}</b><EtFleche /></button></div></div>;
 }
-function DirectionV({ onNav }) {
-  const { L, t, lang } = useRG(), A = AG_TX[lang] || AG_TX.en, D = DV_TX[lang] || DV_TX.en, G = AV_LG[lang] || AV_LG.en, [v, setV] = useState(AV_ES.d), [choix, setChoix] = useState(true), [k, setK] = useState(() => window.innerWidth < 1100 ? -1 : 0), [ou, setOu] = useState([]), [vus, setVus] = useState([]);
+function PageDirection({ onNav }) {
+  const { L, t, lang } = useRG(), A = AG_TX[lang] || AG_TX.en, D = DV_TX[lang] || DV_TX.en, [k, setK] = useState(() => window.innerWidth < 1100 ? -1 : 0);
   const nom = (RG[lang] || RG.en).ag, noms = [D.pa, t("Expertise"), L.offers, L.atout, t("Contact")], p = { A, t, lang, onNav };
-  useNav0(); useArrivee(lang + v); useAv(['', 'ac', 'ch', 'ar'][v], DV_IM[v], true);
-  useEffect(() => { AV_ES.d = v; if (location.pathname === '/direction') history.replaceState(history.state, '', '/direction?propositions=' + v); }, [v]);
+  useNav0(); useArrivee(lang); useAv('ch', DV_IM, true);
   useEffect(() => { const r = () => window.innerWidth >= 1100 && setK(x => x < 0 ? 0 : x); window.addEventListener('resize', r); return () => window.removeEventListener('resize', r); }, []);
-  const ouvre = i => { setVus(x => x.includes(i) ? x : x.concat(i)); requestAnimationFrame(() => requestAnimationFrame(() => setOu(x => x.includes(i) ? x.filter(y => y !== i) : x.concat(i)))); };
-  const tete = <><h1 className="av-t">{nom}</h1><p className="av-p">{A.pl}</p></>, cr = x => <p className="dv-cr">{avMots(x)} {G.mu}</p>;
-  return <div className={"av dv dv-v" + v + " page-wrap about-wrap"} key={v}>
-    {v === 1 && <><section className="av-1 dv-h"><div className="av-tx">{tete}</div><div className="dv-ix" role="navigation">{noms.map((n, i) => <button key={n} onClick={() => agVise(() => document.getElementById("dv-" + i))}>{n}</button>)}</div></section>
-      {noms.map((n, i) => <section key={n} id={"dv-" + i} className={"dv-p p" + i}><h2>{n}</h2><div className="dv-c"><DvCorps i={i} dit {...p} /></div>{i === 4 && cr(D.ac)}</section>)}</>}
-    {v === 2 && <section className="dv-u"><div className="dv-f"><h1>{nom}</h1><p className="dv-le">{A.pl}</p><div className="dv-n" role="tablist" aria-orientation="vertical">{noms.map((n, i) => <button key={n} role="tab" aria-selected={i === k} className={i === k ? "ici" : ""} onClick={() => setK(i)}><span>{n}</span><EtFleche /></button>)}</div>
-      {noms.map((n, i) => <div key={n} className={"dv-t" + (i === k ? " on" : "")} style={{ order: i }}><button className="dv-tb" aria-expanded={i === k} onClick={() => setK(i === k ? -1 : i)}><span>{n}</span><i className="dv-pm" /></button>{i === k && <div className={"dv-c c" + i} role="tabpanel"><DvCorps i={i} {...p} /></div>}</div>)}</div></section>}
-    {v === 3 && <><section className="av-1 dv-a"><div className="av-tx">{tete}</div></section>
-      <section className="dv-r">{noms.map((n, i) => <div key={n} className={"dv-it" + (ou.includes(i) ? " on" : "")}><button aria-expanded={ou.includes(i)} onClick={() => ouvre(i)}><h2>{n}</h2><span>{D.li[i]}</span><i className="dv-pm" /></button><div className="dv-o"><div>{vus.includes(i) && <div className={"dv-c c" + i}><DvCorps i={i} dit sl={D.lt} {...p} /></div>}</div></div></div>)}<p className="dv-cr">{D.ar}{lang === "zh" ? "。" : ". "}{G.mu}</p></section></>}
-    {choix && <AvChoix n={v} noms={DV_NOMS} regle={x => { setV(x); setK(window.innerWidth < 1100 ? -1 : 0); setOu([]); setVus([]); }} ferme={() => setChoix(false)} />}
+  return <div className="av dv dv-v2 page-wrap about-wrap">
+    <section className="dv-u"><div className="dv-f"><h1>{nom}</h1><p className="dv-le">{A.pl}</p><div className="dv-n" role="tablist" aria-orientation="vertical">{noms.map((n, i) => <button key={n} role="tab" aria-selected={i === k} className={i === k ? "ici" : ""} onClick={() => setK(i)}><span>{n}</span><EtFleche /></button>)}</div>
+      {noms.map((n, i) => <div key={n} className={"dv-t" + (i === k ? " on" : "")} style={{ order: i }}><button className="dv-tb" aria-expanded={i === k} onClick={() => setK(i === k ? -1 : i)}><span>{n}</span><i className="dv-pm" /></button>{i === k && <div className={"dv-c c" + i} role="tabpanel"><DvCorps i={i} {...p} /></div>}</div>)}</div></section>
   </div>;
 }
 /* le texte : _mot_ en italique, {n} appel de note (un lien vers la référence) ; un nom propre ne se coupe pas */
@@ -4899,7 +4845,7 @@ function App() {
       {(page === "Profile" || page === "Agence" || page === "About" || page === "Direction" || page === "Studies" || page === "Conferences" || String(page).startsWith("cat:")) && <><Astres page={page} /><LuneFiche /></>}
       <div className="site-main"><Transition page={page}>
         {page === "Profile" && (AV_ES.on ? <AccueilV onNav={setPage} /> : <Accueil onNav={setPage} />)}
-        {page === "Agence" && (AV_ES.on ? <DirectionV onNav={setPage} /> : <Agence onNav={setPage} />)}
+        {page === "Agence" && <PageDirection onNav={setPage} />}
         {page === "About" && <About />}
         {page === "Direction" && <CreativeDirection onPdf={(url, label) => { setPdfUrl(url); setPdfLabel(label); }} onGalerie={c => { setPage("cat:" + c); window.scrollTo({ top: 0, behavior: "smooth" }); }} />}
         {page === "Strategy" && <Strategie onNav={setPage} />}
