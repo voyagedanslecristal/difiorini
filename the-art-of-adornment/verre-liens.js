@@ -1,9 +1,10 @@
 /* The Art of Adornment · les liens des parties en plus, en verre (Laura-Rachel, 2 janvier 2027, 15 h 14 : « pour les liens qui sont sur les parties en plus, remets partout des liens en verre »).
-   « Tout le lexique », « Lire la notice » et « Tout voir » prennent la vitre des autres boutons : la recette d'atlas-une.js (TAOA_VERRE), ses mesures, ses mots, sa flèche. */
+   « Tout voir », sous le Cabinet, est revenu à son lien souligné (18 h 30 : « tout voir du cabinet mieux avant »).
+   « Tout le lexique » et « Lire la notice » prennent la vitre des autres boutons : la recette d'atlas-une.js (TAOA_VERRE), ses mesures, ses mots, sa flèche. */
 (function () {
   'use strict';
   var B = window.TAOA, W = window.TAOA_VERRE; if (!B || !B.host || !W) return;
-  var n = W.n, H = 'html #host#host#host ', L = ['.up-pi .lp-hd .up-to', '.up-pi .lp-tx a', '.vit .cb-tv .cb-to'], Q = L.map(function (x) { return H + x; }).join();
+  var n = W.n, H = 'html #host#host#host ', L = ['.up-pi .lp-hd .up-to', '.up-pi .lp-tx a'], Q = L.map(function (x) { return H + x; }).join();
   function tous(x, f) { return L.map(function (q) { return H + q + (x || ''); }).join() + f; }
   var s = document.createElement('style');
   s.textContent = L.map(function (x) { var q = H + x; return W(q) + W.mots(q, 18.5) + W.fleche(q); }).join('') +
