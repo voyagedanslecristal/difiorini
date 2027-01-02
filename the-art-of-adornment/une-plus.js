@@ -9,10 +9,10 @@
   var B = window.TAOA; if (!B || !B.host || !window.MutationObserver) return;
   var host = B.host, LEX = (window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment') + '/lexique/';
   var UI = {
-    fr: { selp: 'cinq essais à lire d’abord', pi: 'Lexique des pierres', pis: 'Les pierres de la parure, de la plus dure à la plus tendre', mj: 'Le mot du jour', tl: 'Tout le lexique', te: 'Toute l’encyclopédie', ln: 'Lire la notice', en: 'Encyclopédie' },
-    en: { selp: 'five essays to read first', pi: 'Lexicon of Stones', pis: 'The stones of adornment, from the hardest to the softest', mj: 'Word of the day', tl: 'The whole lexicon', te: 'The whole encyclopaedia', ln: 'Read the entry', en: 'Encyclopaedia' },
-    it: { selp: 'cinque saggi da leggere per primi', pi: 'Lessico delle pietre', pis: 'Le pietre dell’ornamento, dalla più dura alla più tenera', mj: 'La parola del giorno', tl: 'Tutto il lessico', te: 'Tutta l’enciclopedia', ln: 'Leggi la voce', en: 'Enciclopedia' },
-    zh: { selp: '先读这五篇', pi: '宝石词汇', pis: '饰物之石，由硬至软', mj: '今日一词', tl: '全部宝石', te: '全部词条', ln: '阅读词条', en: '百科' }
+    fr: { selp: 'cinq regards sur la parure', pi: 'Lexique des pierres', pis: 'Les pierres de la parure, de la plus dure à la plus tendre', mj: 'Le mot du jour', tl: 'Tout le lexique', te: 'Toute l’encyclopédie', ln: 'Lire la notice', en: 'Encyclopédie' },
+    en: { selp: 'five views on adornment', pi: 'Lexicon of Stones', pis: 'The stones of adornment, from the hardest to the softest', mj: 'Word of the day', tl: 'The whole lexicon', te: 'The whole encyclopaedia', ln: 'Read the entry', en: 'Encyclopaedia' },
+    it: { selp: 'cinque sguardi sull’ornamento', pi: 'Lessico delle pietre', pis: 'Le pietre dell’ornamento, dalla più dura alla più tenera', mj: 'La parola del giorno', tl: 'Tutto il lessico', te: 'Tutta l’enciclopedia', ln: 'Leggi la voce', en: 'Enciclopedia' },
+    zh: { selp: '五种视角看饰物', pi: '宝石词汇', pis: '饰物之石，由硬至软', mj: '今日一词', tl: '全部宝石', te: '全部词条', ln: '阅读词条', en: '百科' }
   };
   /* la rangée de pierres : de la plus dure à la plus tendre */
   var RANG = ['Diamant', 'Rubis', 'Saphir', 'Émeraude', 'Spinelle', 'Aigue-marine', 'Tourmaline', 'Améthyste', 'Grenat', 'Opale', 'Turquoise', 'Lapis-lazuli', 'Perle'];
@@ -100,8 +100,8 @@
     s.appendChild(n); $('.st,.fl-a', n).forEach(ouvre);
   }
 
-  /* la phrase de la Sélection en deux moitiés, de part et d'autre du mot */
-  var DEUX = { fr: ['cinq essais', 'à lire d’abord'], en: ['five essays', 'to read first'], it: ['cinque saggi', 'da leggere per primi'], zh: ['先读', '这五篇'] };
+  /* la phrase de la Sélection en deux moitiés, de part et d'autre du mot : « Cinq regards · Sélection · sur la parure » (choix de Laura-Rachel, 2 janvier 2027) */
+  var DEUX = { fr: ['cinq regards', 'sur la parure'], en: ['five views', 'on adornment'], it: ['cinque sguardi', 'sull’\u200bornamento'], zh: ['五种视角', '看饰物'] };
 
   /* Le titre sous chaque objet de la Sélection, sans numéro : première moitié en romain, seconde en italique (choix de Laura-Rachel, 30 décembre 2026) */
   function moities(t) {
