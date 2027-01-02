@@ -44,8 +44,8 @@
     /* 2 janvier 2027 : « Verre clair » : plus d'ombre ni d'éclat ; un voile en biais, un trait de lumière au bord, vif aux deux bouts */
     'vec3 mat(vec3 c,vec2 p,vec4 C,float M,float n){vec3 W=vec3(1.,.992,.973);vec2 h=C.zw/D,q=(p-C.xy)/D;float u=q.x/h.x*.5+.5,z=q.y/h.y*.5+.5,t=q.y+h.y,b=h.y-q.y,l=dot(c,vec3(.333));' +
     'float o=clamp(u+.06*(z-.5),0.,1.),tr=mix(1.,.6,smoothstep(0.,.36,o));tr=mix(tr,1.,smoothstep(.6,1.,o));float e=min(min(q.x+h.x,h.x-q.x),b<t?b:t),T=max(.8,1./D);' +
-    'vec3 j=clamp(vec3(l)+(c-l)*1.45,0.,1.);j=mix(j,W,.42+.20*(1.-smoothstep(0.,.38,o))+.17*smoothstep(.62,1.,o)+.16*M);j+=max(0.,.60-dot(j,vec3(.333)));' +
-    'vec3 s=c*vec3(.44,.50,.62)+vec3(.03,.045,.09)+.07*M;s=mix(s,W,.07*(1.-smoothstep(0.,.38,o))+.05*smoothstep(.62,1.,o));c=mix(j,s,n);tr*=mix(1.,.7,n);' +
+    /* 2 janvier 2027, 11 h 26, Laura-Rachel : « tous les boutons doivent être semblables » : partout le même verre pâle et les mêmes lettres noires, la nuit et sur la peinture du Voyage aussi */
+    'c=clamp(vec3(l)+(c-l)*1.5,0.,1.);c=mix(c,vec3(1.,.972,.925),.61+.14*(1.-smoothstep(0.,.38,o))+.14*smoothstep(.62,1.,o)+.10*M);c+=max(0.,.79-dot(c,vec3(.333)))*vec3(1.04,1.,.92);' +
     'return mix(c,vec3(1.),tr*.97*(1.-smoothstep(T-.5/D,T+.5/D,e)));}' +
     'void main(){vec2 p=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y);bool dr=p.x>X&&B.z>0.;vec4 C=dr?B:A;float M=dr?G.y:G.x,d=cad(p-C.xy,C.zw,0.).x;if(d>1.){gl_FragColor=vec4(0.);return;}' +
     'vec2 q=(p-C.xy)/D,h=C.zw/D,r=max(1.-(h-abs(q))/6.5,0.),o=sign(q)*r*r*vec2(9.,8.)*D;vec3 c=mix(vu(p,o,.6*N),V.rgb,V.a);c=mat(c,p,C,M,N);float a=clamp(.5-d,0.,1.);gl_FragColor=vec4(clamp(c,0.,1.)*a,a);}';

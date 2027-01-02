@@ -9,13 +9,14 @@
       /* un rectangle aux bouts ronds : la distance à son bord (négative dedans) et la direction du bord le plus proche */
       'vec3 cad(vec2 p,vec2 h,float r){vec2 q=abs(p)-h+r,s=vec2(p.x<0.?-1.:1.,p.y<0.?-1.:1.),m=max(q,0.);float l=length(m);return vec3(l+min(max(q.x,q.y),0.)-r,s*(l>.001?m/l:q.x>q.y?vec2(1.,0.):vec2(0.,1.)));}' +
       'vec3 tx(vec2 p){return texture2D(S,clamp(p/R,.002,.998)).rgb;}' +
-      /* le verre clair du Fil des âges (frise/verre.js, CAP) ; ici la peinture est sombre : le verre la garde sombre, jamais plus claire que .43, et les lettres sont ivoire */
+      /* le verre clair du Fil des âges (frise/verre.js, CAP), trait pour trait */
     'vec3 vu(vec2 p,vec2 o,float H){vec3 c=vec3(0.),g=vec3(0.);float w=0.,v=0.;for(int i=0;i<12;i++){float f=float(i),a=f*2.39996,k=exp(-f/7.);vec2 q=p+o+vec2(cos(a),sin(a))*sqrt(f/11.)*3.6*D;c+=k*tx(q);w+=k;}' +
     'for(int i=0;i<26;i++){float f=float(i)+.5,a=f*2.39996,k=exp(-f/13.);vec2 q=p+o+vec2(cos(a),sin(a))*sqrt(f/26.)*14.*D;g+=k*tx(q);v+=k;}return mix(c/w*.45+g/v*.55,c/w,H);}' +
     /* 2 janvier 2027 : « Verre clair » : plus d'ombre ni d'éclat ; un voile en biais, un trait de lumière au bord, vif aux deux bouts */
     'vec3 mat(vec3 c,vec2 p,vec4 C,float M,float n){vec3 W=vec3(1.,.992,.973);vec2 h=C.zw/D,q=(p-C.xy)/D;float u=q.x/h.x*.5+.5,z=q.y/h.y*.5+.5,t=q.y+h.y,b=h.y-q.y,l=dot(c,vec3(.333));' +
     'float o=clamp(u+.06*(z-.5),0.,1.),tr=mix(1.,.6,smoothstep(0.,.36,o));tr=mix(tr,1.,smoothstep(.6,1.,o));float e=min(min(q.x+h.x,h.x-q.x),b<t?b:t),T=max(.8,1./D);' +
-    'c=clamp(vec3(l)+(c-l)*1.35,0.,1.)*.60;c=mix(c,W,.16*(1.-smoothstep(0.,.38,o))+.03+.11*smoothstep(.62,1.,o)+.05*M);l=dot(c,vec3(.299,.587,.114));c*=min(1.,(.40+.03*M)/max(l,.01));' +
+    /* 2 janvier 2027, 11 h 26, Laura-Rachel : « tous les boutons doivent être semblables » : partout le même verre pâle et les mêmes lettres noires, la nuit et sur la peinture du Voyage aussi */
+    'c=clamp(vec3(l)+(c-l)*1.5,0.,1.);c=mix(c,vec3(1.,.972,.925),.61+.14*(1.-smoothstep(0.,.38,o))+.14*smoothstep(.62,1.,o)+.10*M);c+=max(0.,.79-dot(c,vec3(.333)))*vec3(1.04,1.,.92);' +
     'return mix(c,vec3(1.),tr*.97*(1.-smoothstep(T-.5/D,T+.5/D,e)));}' +
     'void main(){vec2 p=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y);float d=cad(p-C.xy,C.zw,0.).x;if(d>1.){gl_FragColor=vec4(0.);return;}' +
     'vec2 q=(p-C.xy)/D,h=C.zw/D,r=max(1.-(h-abs(q))/6.5,0.),o=sign(q)*r*r*vec2(9.,8.)*D;vec3 c=mat(vu(p,o,0.),p,C,H,0.);float a=clamp(.5-d,0.,1.);gl_FragColor=vec4(clamp(c,0.,1.)*a,a);}';
