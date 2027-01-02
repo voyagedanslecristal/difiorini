@@ -488,9 +488,9 @@ html.up-mnj nav.tb:not(.tj-une) .tj-bg img{--mt:linear-gradient(180deg,transpare
 .nv.nv.nv .sx-fin .up-ss{font:400 11px/1.5 var(--o);letter-spacing:.24em;text-transform:uppercase;white-space:nowrap;color:var(--dk)}
 .nv.nv.nv .sx-fin .up-ss:first-child{text-align:right}
 @media (max-width:760px){
-.nv.nv.nv .sx-fin .up-hd{gap:17px;margin:-8px 0 5px}
-.nv.nv.nv .sx-fin .up-nm{font-size:31px}
-.nv.nv.nv .sx-fin .up-ss{font-size:9px;letter-spacing:.14em;white-space:normal;text-wrap:balance}
+.nv.nv.nv .sx-fin .up-hd{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;margin:-8px 0 5px}
+.nv.nv.nv .sx-fin .up-nm{font-size:min(31px,8vw)}
+.nv.nv.nv .sx-fin .up-ss{font-size:9px;letter-spacing:.1em;white-space:normal;text-wrap:balance}
 }
 /* 23 décembre 2026 : « Encyclopédie et lexique doivent être présentés séparément, soit en italique ou autre, sur mobile, pour distinguer ». Dans la barre qui glisse, les deux ouvrages
    se lisent en capitales italiques, de la hauteur des rubriques et sur la même ligne (« la typo est plus grande et plus basse que les autres titres »), au-delà d'un filet qui prend toute la hauteur de la barre : ce ne sont pas des rubriques. */
