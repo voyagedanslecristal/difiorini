@@ -2053,7 +2053,7 @@ P.slice(1).forEach(p=>{const mk=(t,c)=>{const e=document.createElement(t);e.clas
 /* recherches atteignables au clavier ; teinte et rang de chaque carton ; lueur posée sur chaque image ; nom de collection pour le seuil ; sur l'accueil : feuillet d'index, titre de tranche, coupure du libellé, gaufrage, trait libre et notes */
 const gxHTML=i=>'',GWS=[];
 P.slice(1).forEach((p,i)=>{p.style.setProperty('--am1',C[i].am||'#0A0D18');p.style.setProperty('--i',i+1);if(innerWidth>760){const a='url(img/ap/'+C[i].bi.replace(/^f_|(_b)?\.jpg$/g,'')+'_';p.style.setProperty('--apo',a+'o.webp)');/* d'abord les sept peintures du seuil ; les volets fermés et les titres ensuite */
-const suite=()=>{p.style.setProperty('--apf',a+'f.webp)');p.style.setProperty('--api',a+'i.webp)');p.querySelector('.im').style.setProperty('--bi','url(img/'+C[i].bi+')')},im=new Image();im.onload=im.onerror=()=>setTimeout(suite,900);im.src='img/ap/'+C[i].bi.replace(/^f_|(_b)?\.jpg$/g,'')+'_o.webp'}p.querySelectorAll('.rs li').forEach(l=>{l.tabIndex=-1;l.setAttribute('role','link')});if(IMS[i+1]){const l=document.createElement('div');l.className='gy';l.setAttribute('aria-hidden','true');IMS[i+1].after(l)}
+const suite=()=>{p.style.setProperty('--apf',a+'f.webp)');p.style.setProperty('--api',a+'n.webp)');p.querySelector('.im').style.setProperty('--bi','url(img/'+C[i].bi+')')},im=new Image();im.onload=im.onerror=()=>setTimeout(suite,900);im.src='img/ap/'+C[i].bi.replace(/^f_|(_b)?\.jpg$/g,'')+'_o.webp'}p.querySelectorAll('.rs li').forEach(l=>{l.tabIndex=-1;l.setAttribute('role','link')});if(IMS[i+1]){const l=document.createElement('div');l.className='gy';l.setAttribute('aria-hidden','true');IMS[i+1].after(l)}
  const s=document.createElement('span');s.className='vts';s.setAttribute('aria-hidden','true');s.textContent=C[i].s;p.appendChild(s)});
 {const g=P[0].querySelector('.pg'),fig=g.querySelector('.fig'),lup=g.querySelector('.lup'),x=document.createElement('div');x.className='ix';x.innerHTML='<span class="mx">Fermer</span><p class="ml">Index · sept collections, trente et une recherches</p><div class="ixg">'+C.map((c,i)=>'<div><h3 data-go="'+(i+1)+'">'+c.s+'</h3>'+c.r.map((r,k)=>'<p data-r="'+(i+1)+'-'+k+'">'+r[0]+'</p>').join('')+'</div>').join('')+'</div>';g.appendChild(x);
  const v=document.createElement('span');v.className='vth';v.setAttribute('aria-hidden','true');v.innerHTML='Bibliothèque <i>de</i> recherche';P[0].appendChild(v);
@@ -2083,7 +2083,7 @@ pal();fit();
 requestAnimationFrame(()=>requestAnimationFrame(()=>{place(1.15,true);setTimeout(()=>{if(SE)return;intro();stage.classList.remove('pre')},900);setTimeout(()=>place(.95),2300)}));
 /* la page du site ne montre la bibliothèque qu'une fois les sept œuvres décodées : elle apparaît d'un seul fondu */
 /* grand titre : la même peinture, en négatif, calée derrière les lettres */
-if(innerWidth>760)P.slice(1).forEach((p,i)=>{const m=new Image(),g=p.querySelector('.gt'),pg=p.querySelector('.pg');if(!g||!pg)return;const cale=()=>{const w=pg.offsetWidth,h=pg.offsetHeight;if(!w||!m.naturalWidth)return;const k=Math.max(w/m.naturalWidth,h/m.naturalHeight),bw=m.naturalWidth*k,bh=m.naturalHeight*k;g.style.setProperty('--gs',bw.toFixed(1)+'px '+bh.toFixed(1)+'px');g.style.setProperty('--gx',((w-bw)/2-g.offsetLeft).toFixed(1)+'px');g.style.setProperty('--gy',((h-bh)*(C[i].cy??50)/100-g.offsetTop).toFixed(1)+'px')};m.onload=cale;setTimeout(()=>{m.src='img/ap/'+C[i].bi.replace(/^f_|(_b)?\.jpg$/g,'')+'_i.webp'},2500);new ResizeObserver(cale).observe(pg)});
+if(innerWidth>760)P.slice(1).forEach((p,i)=>{const m=new Image(),g=p.querySelector('.gt'),pg=p.querySelector('.pg');if(!g||!pg)return;const cale=()=>{const w=pg.offsetWidth,h=pg.offsetHeight;if(!w||!m.naturalWidth)return;const k=Math.max(w/m.naturalWidth,h/m.naturalHeight),bw=m.naturalWidth*k,bh=m.naturalHeight*k;g.style.setProperty('--gs',bw.toFixed(1)+'px '+bh.toFixed(1)+'px');g.style.setProperty('--gx',((w-bw)/2-g.offsetLeft).toFixed(1)+'px');g.style.setProperty('--gy',((h-bh)*(C[i].cy??50)/100-g.offsetTop).toFixed(1)+'px')};m.onload=cale;setTimeout(()=>{m.src='img/ap/'+C[i].bi.replace(/^f_|(_b)?\.jpg$/g,'')+'_n.webp'},2500);new ResizeObserver(cale).observe(pg)});
 if(window.top!==window){const pret=()=>{try{parent.postMessage('bib:pret',location.origin)}catch(e){}};Promise.race([Promise.all([document.fonts.ready,...C.filter(c=>c.bi&&!window.SPX).map(c=>{const m=new Image();m.src=innerWidth>760?'img/ap/'+c.bi.replace(/^f_|(_b)?\.jpg$/g,'')+'_o.webp':'img/'+c.bi;return m.decode().catch(()=>{})})]),new Promise(r=>setTimeout(r,6500))]).then(()=>requestAnimationFrame(()=>requestAnimationFrame(pret)))}
 /* au téléphone (telephone.js) la page défile et sa hauteur change sans cesse : seule la largeur compte */
 let tlW=0;new ResizeObserver(()=>{if(document.documentElement.classList.contains('tl')&&!SE&&tlW===innerWidth)return;tlW=innerWidth;fit()}).observe(stage);
@@ -3059,24 +3059,14 @@ body[data-eh=oui][data-gv=pap] .stage.home .hero .pg{transition:opacity .3s ease
 }
 @media (prefers-reduced-motion:reduce){.gy,.lz{animation:none!important}}
 </style>
-<!-- 2 janvier 2027 : grands titres des dossiers plus lisibles, deux essais (?tg=1, ?tg=2), rien sans le paramètre -->
-<script>{const t=(/[?&]tg=([12])\b/.exec(location.search+'&'+(()=>{try{return parent.location.search.slice(1)}catch(e){return''}})())||[])[1];if(t)document.documentElement.dataset.tg=t}</script>
+<!-- 2 janvier 2027 : grands titres des dossiers, le négatif gardé mais lisible (img/ap/*_n : teinte avivée, clarté resserrée) -->
 <style>
 @media (min-width:761px){
-/* 1 : lettres ivoire pleines ; le haut de la peinture prend la couleur du dossier, à demeure (aucun fondu en plus) */
-html[data-tg="1"] body[data-gn=oui][data-xe=satin][data-xe] .stage .col .gt:not(.gtc){background:none!important;color:#FBF5E6!important}
-html[data-tg="1"] .stage .col{--f:78%}html[data-tg="1"] .stage .col:nth-child(3){--f:58%}html[data-tg="1"] .stage .col:nth-child(5){--f:66%}html[data-tg="1"] .stage .col:nth-child(6){--f:56%}html[data-tg="1"] .stage .col:nth-child(7){--f:30%}html[data-tg="1"] .stage .col:nth-child(8){--f:20%}
-html[data-tg="1"] .stage .col .im::after{background:linear-gradient(to bottom,color-mix(in srgb,var(--am1) var(--f),transparent) 0,color-mix(in srgb,var(--am1) var(--f),transparent) 13%,color-mix(in srgb,var(--am1) calc(var(--f)*.84),transparent) 18%,color-mix(in srgb,var(--am1) calc(var(--f)*.5),transparent) 24.5%,color-mix(in srgb,var(--am1) calc(var(--f)*.16),transparent) 31%,transparent 37%),var(--apo) var(--cx,50%) var(--cy,50%)/cover no-repeat}
-/* 2 : le titre descend dans le cartel, la peinture reste entière */
-html[data-tg="2"] .stage .col{--tgf:min(calc(var(--wm)*.19),11vh)}
-html[data-tg="2"] .stage .col .gt{display:none!important}
-html[data-tg="2"] body[data-xe=satin][data-xe] .stage .col .bk{overflow:visible!important}
-html[data-tg="2"] body[data-xe=satin][data-xe] .stage .col .bk::before{content:attr(data-s)!important;display:block!important;position:absolute!important;inset:auto 0 100% 0!important;box-sizing:border-box;height:calc(var(--tgf)*1.12)!important;margin:0;padding:calc(var(--tgf)*.12) 0 0 calc(var(--wm)*.048);border:0!important;font:400 var(--tgf)/1 'EB Garamond',Georgia,serif;letter-spacing:-.03em;text-transform:none;white-space:nowrap;color:#FBF5E6;background:linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,0) 48%),color-mix(in srgb,var(--am1,#0A0D18) 80%,transparent)}
-html[data-tg="2"] body[data-xe=satin][data-xe] .stage .col .bk h2 .w:first-child{display:none}
-html[data-tg="2"] body[data-xe=satin][data-xe] .stage .col .bk{border-top:0!important;box-shadow:none!important}
-html[data-tg="2"] body[data-xe=satin][data-xe] .stage .col .bk .rs{grid-row:1/4!important}
-html[data-tg="2"] body[data-xe=satin][data-xe] .stage .col .bk .lab{position:absolute!important;left:auto!important;right:calc(var(--wm)*.05)!important;bottom:calc(100% + var(--tgf)*.2)!important;top:auto!important;margin:0!important}
-html[data-tg="2"] body[data-ee=oui][data-qca=oui] .stage .col .ca{bottom:calc(var(--bkh,410px) + var(--tgf)*1.12 + 13px)}
+/* la boîte descend sous la ligne : les jambages (g, y) ne sont plus coupés */
+body[data-gn=oui][data-xe=satin] .stage .col .gt:not(.gtc){padding-bottom:.24em}
+/* le haut de la peinture prend un peu de la couleur du dossier, à demeure (aucun fondu en plus) */
+.stage .col{--f:0%}.stage .col:nth-child(2){--f:56%}.stage .col:nth-child(4){--f:58%}.stage .col:nth-child(5){--f:38%}.stage .col:nth-child(6){--f:30%}
+.stage .col .im::after{background:linear-gradient(to bottom,color-mix(in srgb,var(--am1) var(--f),transparent) 0,color-mix(in srgb,var(--am1) var(--f),transparent) 15%,color-mix(in srgb,var(--am1) calc(var(--f)*.5),transparent) 23%,transparent 33%),var(--apo) var(--cx,50%) var(--cy,50%)/cover no-repeat}
 }
 </style>
 <script src="telephone.js?v=8"></script>
