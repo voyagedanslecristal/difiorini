@@ -25,7 +25,8 @@
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
     }
     var T = { gl: gl, U: U, image: image, mort: false, tire: function (R) { gl.viewport(0, 0, cv.width, cv.height); gl.disable(gl.SCISSOR_TEST); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); if (!R) return gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.enable(gl.SCISSOR_TEST); R.forEach(function (r) { gl.scissor(Math.max(0, r[0]), Math.max(0, r[1]), Math.max(0, r[2]), Math.max(0, r[3])); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }); } };
-    cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); T.mort = true; });
+    cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); T.mort = true; cv.style.visibility = 'hidden'; });
+    cv.addEventListener('webglcontextrestored', function () { location.reload(); });
     return T;
   }
 
