@@ -405,7 +405,7 @@
   /* ── 1er janvier 2027, la respiration (respiration.css). Laura-Rachel : « l'espace en haut et en bas n'est pas identique, il faut que partout il soit identique ».
      À l'ordinateur et sur tablette, tout se mesure sur les lettres, au repos (sans les mouvements en cours) : le bord de chaque feuille est à --re au-dessus de son titre, et à --re sous le dernier mot de la partie d'avant. */
   var TC = document.createElement('canvas').getContext('2d');
-  var HAUT = '.n-rk .mj i, .up-nm, .at-lt, .iv-m, .bz-l1 i, .tf-ti', BAS = '.n-tx .t, .n-tx .d, .sx-n span, .ra-tx, .es h4, .up-rg b, .iv-c, .bz-ca p, .bz-ca small';
+  var HAUT = '.n-rk .mj i, .up-nm, .at-lt, .iv-m, .bz-l1 i, .tf-ti', BAS = '.tqr-m, .n-tx .t, .n-tx .d, .sx-n span, .ra-tx, .es h4, .up-rg b, .iv-c, .bz-ca p, .bz-ca small';
   function re() { return petitE() || window.TAOA_EV !== '4' ? 0 : parseFloat(getComputedStyle(H).getPropertyValue('--re')) || 0; }
   function posee(x, e) { var r = x.getBoundingClientRect(), d = 0; for (var k = x; k && k !== e; k = k.parentElement) { var t = GL ? GL.dec(k) : 0; if (t) d += t * (k.offsetHeight ? k.getBoundingClientRect().height / k.offsetHeight : 1); } return { haut: r.top - d, bas: r.bottom - d, h: r.height }; }
   function metrique(x) { var s = getComputedStyle(x), t = x.textContent.trim().charAt(0); TC.font = '400 200px ' + s.fontFamily; var q = TC.measureText(/[\u2E80-\u9FFF]/.test(t) ? t : 'E'), a = q.fontBoundingBoxAscent, b = q.fontBoundingBoxDescent, f = parseFloat(s.fontSize) / 200, pt = parseFloat(s.paddingTop) || 0, lh = x.offsetHeight && s.display !== 'inline' ? parseFloat(s.lineHeight) || (a + b) * f : (a + b) * f, v = (lh - (a + b) * f) / 2, z = x.offsetHeight ? x.getBoundingClientRect().height / x.offsetHeight : 1;
