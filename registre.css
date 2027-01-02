@@ -441,6 +441,9 @@ html.ec-pg .float-top{display:none!important}html.ec-pg body:not(.mm-open) nav.g
 }
 @media (prefers-reduced-motion:reduce){.ec-vo,.ec-pl button::before{transition:none!important}}
 
+/* la page Contact au téléphone : une seule colonne, rien de coupé au bord */
+@media (max-width:760px){.ct-c{padding:36px 24px 56px!important}.ct-g{display:block!important}.ct-g>div+div{padding-top:30px!important}}
+
 /* ===== l'accueil, 2 janvier 2027 (cl-) =====
    « Côte à côte » : la feuille claire à gauche, la chapelle en lumière naturelle à droite. --m le bord du texte */
 html.av-pg{--fo:#0D0D0F;--en:#F4EEE1;--co:#D5CFC2;--gr:#A9A397;--fi:rgba(244,238,225,.17);--fm:rgba(244,238,225,.4);--cas:'SV Caslon','EB Garamond',serif;--gar:'EB Garamond',serif;--avv:100vh;--m:max(56px,calc(50vw - 620px))}
