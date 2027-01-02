@@ -3059,6 +3059,26 @@ body[data-eh=oui][data-gv=pap] .stage.home .hero .pg{transition:opacity .3s ease
 }
 @media (prefers-reduced-motion:reduce){.gy,.lz{animation:none!important}}
 </style>
+<!-- 2 janvier 2027 : grands titres des dossiers plus lisibles, deux essais (?tg=1, ?tg=2), rien sans le paramètre -->
+<script>{const t=(/[?&]tg=([12])\b/.exec(location.search+'&'+(()=>{try{return parent.location.search.slice(1)}catch(e){return''}})())||[])[1];if(t)document.documentElement.dataset.tg=t}</script>
+<style>
+@media (min-width:761px){
+/* 1 : lettres ivoire pleines ; le haut de la peinture prend la couleur du dossier, à demeure (aucun fondu en plus) */
+html[data-tg="1"] body[data-gn=oui][data-xe=satin][data-xe] .stage .col .gt:not(.gtc){background:none!important;color:#FBF5E6!important}
+html[data-tg="1"] .stage .col{--f:78%}html[data-tg="1"] .stage .col:nth-child(3){--f:58%}html[data-tg="1"] .stage .col:nth-child(5){--f:66%}html[data-tg="1"] .stage .col:nth-child(6){--f:56%}html[data-tg="1"] .stage .col:nth-child(7){--f:30%}html[data-tg="1"] .stage .col:nth-child(8){--f:20%}
+html[data-tg="1"] .stage .col .im::after{background:linear-gradient(to bottom,color-mix(in srgb,var(--am1) var(--f),transparent) 0,color-mix(in srgb,var(--am1) var(--f),transparent) 13%,color-mix(in srgb,var(--am1) calc(var(--f)*.84),transparent) 18%,color-mix(in srgb,var(--am1) calc(var(--f)*.5),transparent) 24.5%,color-mix(in srgb,var(--am1) calc(var(--f)*.16),transparent) 31%,transparent 37%),var(--apo) var(--cx,50%) var(--cy,50%)/cover no-repeat}
+/* 2 : le titre descend dans le cartel, la peinture reste entière */
+html[data-tg="2"] .stage .col{--tgf:min(calc(var(--wm)*.19),11vh)}
+html[data-tg="2"] .stage .col .gt{display:none!important}
+html[data-tg="2"] body[data-xe=satin][data-xe] .stage .col .bk{overflow:visible!important}
+html[data-tg="2"] body[data-xe=satin][data-xe] .stage .col .bk::before{content:attr(data-s)!important;display:block!important;position:absolute!important;inset:auto 0 100% 0!important;box-sizing:border-box;height:calc(var(--tgf)*1.12)!important;margin:0;padding:calc(var(--tgf)*.12) 0 0 calc(var(--wm)*.048);border:0!important;font:400 var(--tgf)/1 'EB Garamond',Georgia,serif;letter-spacing:-.03em;text-transform:none;white-space:nowrap;color:#FBF5E6;background:linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,0) 48%),color-mix(in srgb,var(--am1,#0A0D18) 80%,transparent)}
+html[data-tg="2"] body[data-xe=satin][data-xe] .stage .col .bk h2 .w:first-child{display:none}
+html[data-tg="2"] body[data-xe=satin][data-xe] .stage .col .bk{border-top:0!important;box-shadow:none!important}
+html[data-tg="2"] body[data-xe=satin][data-xe] .stage .col .bk .rs{grid-row:1/4!important}
+html[data-tg="2"] body[data-xe=satin][data-xe] .stage .col .bk .lab{position:absolute!important;left:auto!important;right:calc(var(--wm)*.05)!important;bottom:calc(100% + var(--tgf)*.2)!important;top:auto!important;margin:0!important}
+html[data-tg="2"] body[data-ee=oui][data-qca=oui] .stage .col .ca{bottom:calc(var(--bkh,410px) + var(--tgf)*1.12 + 13px)}
+}
+</style>
 <script src="telephone.js?v=8"></script>
 <script>/* la page allégée, à l'essai */if(document.documentElement.hasAttribute('data-sp'))document.write('<link rel="stylesheet" href="simple.css?v=2"><script src="simple.js?v=2"><\/script>')</script>
 </body>
