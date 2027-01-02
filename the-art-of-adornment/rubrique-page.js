@@ -78,7 +78,9 @@
   function meta(e) { return '<span class="rq-k">' + UI[lang][1].replace('%', DATA[lang][e].min) + '</span>'; }
   function texte(e) { var d = DATA[lang][e]; return '<h2 class="rq-t">' + esc(ty(d.title)) + '</h2><p class="rq-s">' + esc(ty(d.standfirst || d.dek)) + '</p><span class="rq-l"><u>' + UI[lang][0] + '</u>' + meta(e) + '</span>'; }
 
-  /* deux pages à comparer, dans le dessin d'À propos et de l'Encyclopédie (nom, bande entre deux filets, colonnes) : ?rt=6 tout en colonnes, 7 l'en-tête puis les grandes œuvres */
+  /* ?rt=8 : la page de revue, faite pour des centaines d'essais. Le nom et sa bande, la présentation et la dernière parution, puis le catalogue :
+     recherche, thèmes, ordre et affichage dans la marge, les essais en liste ou en vignettes, vingt-quatre à la fois. Sous dix essais, la marge n'a pas de filtres.
+     Un essai des perspectives-<langue>.txt entre ici de lui-même ; lignes facultatives : theme: (sinon TH) et date: AAAA-MM-JJ (le plus récent d'abord). ?rd=120 : essai avec 120 entrées factices. */
   var PR = {
     heritage: ['Cette rubrique étudie la transmission des joyaux : trésors publics, commandes princières, archives des Maisons. Elle examine ce qu’une époque conserve, et ce qu’elle doit à celles qui la précèdent.', 'This section studies how jewels are handed down: public treasures, princely commissions, the archives of the Maisons. It examines what an age preserves, and what it owes to those before it.', 'Questa rubrica studia la trasmissione dei gioielli: tesori pubblici, committenze principesche, archivi delle Maison. Esamina ciò che un’epoca conserva e ciò che deve a quelle che l’hanno preceduta.', '本栏目研究珠宝的传承：公共珍藏、王室定制与世家档案，并考察一个时代保存了什么，又从前代承继了什么。'],
     diamonds: ['Cette rubrique traite des pierres : leur formation, leurs inclusions, leur synthèse. L’analyse gemmologique rejoint l’histoire des idées que les gemmes ont suscitées.', 'This section is devoted to stones: their formation, their inclusions, their synthesis. Gemmological analysis meets the history of the ideas that gems have inspired.', 'Questa rubrica è dedicata alle pietre: la formazione, le inclusioni, la sintesi. L’analisi gemmologica incontra la storia delle idee che le gemme hanno suscitato.', '本栏目论述宝石：其形成、内含物与人工合成，并将宝石学分析与宝石所引发的思想史相结合。'],
@@ -87,16 +89,68 @@
     clients: ['Cette rubrique aborde la parure par celles et ceux qui la portent. Anthropologie, croyances et usages sociaux éclairent les raisons de s’orner, de la Préhistoire à nos jours.', 'This section approaches adornment through those who wear it. Anthropology, belief and social custom shed light on the reasons for adorning oneself, from prehistory to the present.', 'Questa rubrica affronta l’ornamento attraverso chi lo indossa. Antropologia, credenze e usi sociali illuminano le ragioni dell’ornarsi, dalla preistoria a oggi.', '本栏目从佩戴者出发探讨装饰，以人类学、信仰与社会习俗阐明从史前至今人们装饰自身的缘由。']
   }, LB = { fr: ['Rubrique', '% essais', 'Présentation', 'Dans cette rubrique'], en: ['Section', '% essays', 'Introduction', 'In this section'], it: ['Rubrica', '% saggi', 'Presentazione', 'In questa rubrica'], zh: ['栏目', '% 篇文章', '简介', '本栏文章'] };
   function pres(k) { return '<h2 class="rq-lb">' + LB[lang][2] + '</h2><p class="rq-pt">' + esc(ty(PR[k][['fr', 'en', 'it', 'zh'].indexOf(lang)])) + '</p>'; }
-  var RT = (/[?&]rt=([67])/.exec(location.search) || [])[1] || '0';
-  function som(k) { return '<nav class="rq-som">' + ES[k].map(function (e) { var d = DATA[lang][e]; return lien(e, 'rq-sl', '<span class="rq-st">' + esc(ty(d.title)) + '</span><span class="rq-sd">' + esc(ty(d.dek)) + '</span>'); }).join('') + '</nav>'; }
-  function planches(k, n) {
-    var ph = esc(B.ph(k, lang)), q = LB[lang];
-    if (RT !== '0') {
-      var hd = '<header class="rq-h">' + nom(n) + '<div class="rq-bd"><span>' + q[0] + '</span><em>' + ph + '</em><span>' + q[1].replace('%', ES[k].length) + '</span></div>';
-      if (RT === '6') return hd + '</header><div class="rq-co"><section class="rq-pr">' + pres(k) + '</section>' + ES[k].map(function (e) { return lien(e, 'rq-k6', oeuvre(e) + '<span class="rq-c">' + ct(e) + '</span>' + texte(e)); }).join('') + '</div>';
-      hd += '<div class="rq-d7"><section class="rq-pr">' + pres(k) + '</section><section class="rq-ds"><h2 class="rq-lb">' + q[3] + '</h2>' + som(k) + '</section></div>';
+  var RT = (/[?&]rt=(8)/.exec(location.search) || [])[1] || '0', FAUX = +(/[?&]rd=(\d+)/.exec(location.search) || [])[1] || 0, PAS = 24, SEUIL = 10;
+  var TH = {
+    'public-luxury': ['Trésors publics', 'Public treasures', 'Tesori pubblici', '公共珍藏'], 'art-deco-india': ['Commandes', 'Commissions', 'Committenze', '定制'], archive: ['Archives', 'Archives', 'Archivi', '档案'],
+    'lab-grown': ['Synthèse', 'Synthesis', 'Sintesi', '合成'], forever: ['Histoire des idées', 'History of ideas', 'Storia delle idee', '思想史'], inclusion: ['Gemmologie', 'Gemmology', 'Gemmologia', '宝石学'],
+    trust: ['Expertise', 'Appraisal', 'Perizia', '鉴定'], rarity: ['Rareté', 'Rarity', 'Rarità', '稀有'], gold: ['Métaux précieux', 'Precious metals', 'Metalli preziosi', '贵金属'],
+    icon: ['Créations', 'Designs', 'Creazioni', '创作'], hand: ['Savoir-faire', 'Craft', 'Saper fare', '技艺'], time: ['Patrimoine', 'Heritage', 'Patrimonio', '传承'],
+    virtues: ['Croyances', 'Beliefs', 'Credenze', '信仰'], 'self-purchase': ['Usages sociaux', 'Social customs', 'Usi sociali', '社会习俗'], purpose: ['Origines', 'Origins', 'Origini', '起源']
+  };
+  var CA = {
+    fr: { der: 'Dernière parution', autres: 'Également dans cette rubrique', tous: 'Tous les essais', ch: 'Rechercher', th: 'Thèmes', t0: 'Tous', or: 'Ordre', o: ['Les plus récents', 'Alphabétique'], af: 'Affichage', a: ['Liste', 'Vignettes'], min: '% min', plus: 'Afficher la suite', sur: '%a sur %b', zero: 'Aucun essai ne correspond à cette recherche.' },
+    en: { der: 'Latest publication', autres: 'Also in this section', tous: 'All essays', ch: 'Search', th: 'Themes', t0: 'All', or: 'Order', o: ['Most recent', 'Alphabetical'], af: 'View', a: ['List', 'Thumbnails'], min: '% min', plus: 'Show more', sur: '%a of %b', zero: 'No essay matches this search.' },
+    it: { der: 'Ultima pubblicazione', autres: 'Anche in questa rubrica', tous: 'Tutti i saggi', ch: 'Cercare', th: 'Temi', t0: 'Tutti', or: 'Ordine', o: ['I più recenti', 'Alfabetico'], af: 'Vista', a: ['Elenco', 'Miniature'], min: '% min', plus: 'Mostrare altri', sur: '%a su %b', zero: 'Nessun saggio corrisponde a questa ricerca.' },
+    zh: { der: '最新刊出', autres: '本栏其他文章', tous: '全部文章', ch: '搜索', th: '主题', t0: '全部', or: '排序', o: ['最新', '按标题'], af: '显示', a: ['列表', '缩略图'], min: '% 分钟', plus: '显示更多', sur: '%a / %b', zero: '没有符合搜索的文章。' }
+  };
+  function li() { return Math.max(0, ['fr', 'en', 'it', 'zh'].indexOf(lang)); }
+  function plat(t) { return String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/’/g, "'").toLowerCase(); }
+  /* les essais d'une rubrique, le plus récent d'abord */
+  function liste(k) {
+    var D = DATA[lang], s = ES[k].concat(Object.keys(D).filter(function (e) { return D[e].rubric === k && ES[k].indexOf(e) < 0; })), th = s.map(theme);
+    var r = s.map(function (e, i) { return { e: e, d: D[e], t: th[i], n: i }; }).sort(function (a, b) { return String(b.d.date || '').localeCompare(String(a.d.date || '')) || a.n - b.n; });
+    if (FAUX) for (var x = Object.keys(D), i = r.length; i < FAUX; i++) { var e = x[(i * 7) % x.length]; r.push({ e: e, d: D[e], t: th[(i * 5 + (i >> 2)) % th.length], n: i }); }
+    return r;
+  }
+  function theme(e) { return DATA[lang][e].theme || (TH[e] || [])[li()] || ''; }
+  function vig(e) { return '<span class="rq-vi"><img src="' + (OE[e] ? 'rubrique/v-' + e + '.webp' : 'met-' + e + '.jpg') + '" alt="" loading="lazy" decoding="async"></span>'; }
+  function ligne(x) { return lien(x.e, 'rq-ro', vig(x.e) + '<span class="rq-rt"><span class="rq-st">' + esc(ty(x.d.title)) + '</span><span class="rq-sd">' + esc(ty(x.d.dek)) + '</span></span><span class="rq-rh">' + esc(x.t) + '</span><span class="rq-rm">' + CA[lang].min.replace('%', x.d.min) + '</span>'); }
+  function revue(k, n, ph) {
+    var c = CA[lang], q = LB[lang], L = liste(k), g = L.length >= SEUIL, u = L[0], T = [];
+    L.forEach(function (x) { var o = T.filter(function (y) { return y[0] === x.t; })[0]; if (o) o[1]++; else if (x.t) T.push([x.t, 1]); });
+    function b(cl, v, t, on, nb) { return '<button type="button" class="' + cl + '" data-v="' + esc(v) + '" aria-pressed="' + !!on + '"><span>' + esc(t) + '</span>' + (nb ? '<i>' + nb + '</i>' : '') + '</button>'; }
+    var marge = g ? '<div class="rq-ma"><label class="rq-ch"><input type="search" placeholder="' + c.ch + '" aria-label="' + c.ch + '" autocomplete="off" spellcheck="false"></label>' +
+      '<div class="rq-fa rq-fth"><h3 class="rq-lb">' + c.th + '</h3><div>' + b('rq-bt', '', c.t0, 1, L.length) + T.map(function (x) { return b('rq-bt', x[0], x[0], 0, x[1]); }).join('') + '</div></div>' +
+      '<div class="rq-fa rq-for"><h3 class="rq-lb">' + c.or + '</h3><div>' + b('rq-bo', '0', c.o[0], 1) + b('rq-bo', '1', c.o[1]) + '</div></div>' +
+      '<div class="rq-fa rq-faf"><h3 class="rq-lb">' + c.af + '</h3><div>' + b('rq-ba', '0', c.a[0], 1) + b('rq-ba', '1', c.a[1]) + '</div></div></div>' : '';
+    return '<header class="rq-h">' + nom(n) + '<div class="rq-bd"><span>' + q[0] + '</span><em>' + ph + '</em><span>' + q[1].replace('%', L.length) + '</span></div></header>' +
+      '<div class="rq-un"><section class="rq-pr">' + pres(k) + '</section><section class="rq-de"><h2 class="rq-lb">' + c.der + '</h2>' + lien(u.e, 'rq-dl', (OE[u.e] ? oeuvre(u.e) : vig(u.e)) + '<span class="rq-dx">' + texte(u.e) + (CT[u.e] ? '<span class="rq-c">' + ct(u.e) + '</span>' : '') + '</span>') + '</section></div>' +
+      '<section class="rq-ca' + (g ? ' g' : '') + '"><div class="rq-mg"><h2 class="rq-lb">' + (g ? c.tous : c.autres) + '</h2>' + marge + '</div><div class="rq-li" aria-live="polite"></div></section>';
+  }
+  /* la liste du catalogue et ses gestes */
+  function catalogue(k) {
+    var c = CA[lang], L = liste(k), g = L.length >= SEUIL, z = rp.querySelector('.rq-li'), s = { q: '', t: '', o: 0, a: 0, n: PAS }; if (!z) return; if (!g) L = L.slice(1);
+    L.forEach(function (x) { x.p = plat([x.d.title, x.d.dek, x.d.standfirst, x.t].join(' ')); });
+    function peint() {
+      var m = plat(s.q).split(/\s+/).filter(Boolean), r = L.filter(function (x) { return (!s.t || x.t === s.t) && m.every(function (w) { return x.p.indexOf(w) >= 0; }); });
+      if (s.o) r = r.slice().sort(function (a, b) { return a.d.title.localeCompare(b.d.title, lang, { ignorePunctuation: true }); });
+      z.className = 'rq-li' + (s.a ? ' vg' : '');
+      z.innerHTML = r.slice(0, s.n).map(ligne).join('') + (r.length ? '' : '<p class="rq-ze">' + c.zero + '</p>') + (g && r.length ? '<div class="rq-su"><span>' + c.sur.replace('%a', Math.min(s.n, r.length)).replace('%b', r.length) + '</span>' + (r.length > s.n ? '<button type="button" class="rq-pl">' + c.plus + '</button>' : '') + '</div>' : '');
     }
-    return (hd || '<header class="rq-h">' + nom(n) + '<p class="rq-ph">' + ph + '</p>') + '</header><div class="rq-f">' + ES[k].map(function (e, i) {
+    function haut() { var r = rp.querySelector('.rq-ca').getBoundingClientRect().top - rp.getBoundingClientRect().top; if (r < 0) rp.scrollTop += r; }
+    rp.querySelector('.rq-ca').addEventListener('click', function (ev) {
+      var b = ev.target.closest('button'); if (!b) return;
+      if (b.classList.contains('rq-pl')) { var n = s.n; s.n += PAS; peint(); var a = z.querySelectorAll('.rq-ro')[n]; if (a) a.focus({ preventScroll: true }); return; }
+      [].forEach.call(b.parentNode.children, function (x) { x.setAttribute('aria-pressed', x === b); });
+      if (b.classList.contains('rq-bt')) s.t = b.dataset.v; else if (b.classList.contains('rq-bo')) s.o = +b.dataset.v; else s.a = +b.dataset.v;
+      s.n = PAS; peint(); haut();
+    });
+    var i = rp.querySelector('.rq-ch input'); if (i) { i.addEventListener('input', function () { s.q = i.value; s.n = PAS; peint(); haut(); }); i.addEventListener('keydown', function (ev) { if (ev.key !== 'Escape') ev.stopPropagation(); }); }
+    peint();
+  }
+  function planches(k, n) {
+    var ph = esc(B.ph(k, lang)); if (RT !== '0') return revue(k, n, ph);
+    return '<header class="rq-h">' + nom(n) + '<p class="rq-ph">' + ph + '</p></header><div class="rq-f">' + ES[k].map(function (e, i) {
       return lien(e, 'rq-p' + (i % 2 ? ' inv' : ''), '<span class="rq-pi">' + oeuvre(e) + '</span><span class="rq-px">' + texte(e) + '<span class="rq-c">' + ct(e) + '</span></span>');
     }).join('') + '</div>';
   }
@@ -107,7 +161,7 @@
     var l = B.lang(); if (!UI[l]) l = 'en'; inn.style.visibility = 'hidden';
     load(l, function () {
       if (!document.contains(inn)) return; lang = l; var a = B.nav.querySelector('.hd-2 a[data-sec="' + k + '"]'), n = a ? a.textContent : rp.getAttribute('aria-label');
-      inn.className = 'rp-in rq rq-v1 rt' + RT + (RT !== '0' ? ' cat' : '') + (l === 'zh' ? ' zh' : ''); inn.lang = l === 'zh' ? 'zh-Hans' : l; inn.innerHTML = planches(k, n) + autres(k); inn.style.visibility = '';
+      inn.className = 'rp-in rq rq-v1 rt' + RT + (RT !== '0' ? ' cat' : '') + (l === 'zh' ? ' zh' : ''); inn.lang = l === 'zh' ? 'zh-Hans' : l; inn.innerHTML = planches(k, n) + autres(k); if (RT !== '0') catalogue(k); inn.style.visibility = '';
       tenir(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(tenir);
       if (calme || !window.IntersectionObserver) return inn.classList.add('fixe');
       if (io) io.disconnect(); io = new IntersectionObserver(function (z) { z.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('vu'); io.unobserve(x.target); } }); }, { root: rp, rootMargin: '0px 0px -12% 0px' });
