@@ -9,7 +9,7 @@
   <meta name="description" content="Research, strategy and creation for jewellery and watchmaking Maisons. Laura-Rachel Dubos di Fiorini, Creative & Strategic Director, Art & Jewellery Historian. Selected works for De Beers, Cartier, and Chopard." />
   <!-- polices et bibliothèques servies par le site lui-même : la page ne dépend plus de serveurs tiers pour s'afficher -->
   <link rel="preload" href="/lib/fonts/eb-garamond-r-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link id="app-pre" rel="preload" as="script" href="/app/d57a9a12.js">
+  <link id="app-pre" rel="preload" as="script" href="/app/0b97f09f.js">
   <style>
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -619,7 +619,7 @@
     }
   </style>
 
-<link rel="stylesheet" href="/registre.css?v=189">
+<link rel="stylesheet" href="/registre.css?v=190">
 <link rel="stylesheet" href="/projets.css?v=7">
 <style id="strip-css">
 /* ===== Bandeau supérieur : manchette en Garamond italique (langues à gauche, LinkedIn et courriel à droite) ===== */
@@ -3427,6 +3427,100 @@ const EC_OU = [[32.6, 60, 12, 24], [49.8, 62, 13, 24], [78.6, 82, 15, 24], [91.6
 const EcPhilo = ({ n, alt }) => <picture><source media="(min-width:1000px)" srcSet={"/ec-n-" + n + "g.webp"} /><img src={"/ec-n-" + n + ".webp"} alt={alt} decoding="async" /></picture>;
 /* aller à une partie ou à une note : la barre du haut sera repliée à l'arrivée (ecart null : le haut de la partie au haut de la fenêtre) */
 const ecVers = (id, ecart) => { const e = document.getElementById(id); if (e) window.scrollTo({ top: e.getBoundingClientRect().top + window.scrollY - (ecart === null ? 0 : (window.innerWidth <= 760 ? 89 : 97) + ecart), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };
+/* ===== essais du 2 janvier (« propose quelque chose de mille fois mieux », « plein d'améliorations, encore trop fouilli ») =====
+   d'autres accueils à /?propositions=<1 à 4>, d'autres pages Direction à /direction?propositions=<1 à 3> ; les adresses normales ne changent pas */
+const AV_NOMS = ["", "Le globe, de près", "Le globe entier", "Versailles, 1745", "Les trois solides"], DV_NOMS = ["", "L’Académie", "En un écran", "Les grandes lignes"];
+const AV_ES = (() => { const m = location.search.match(/[?&]propositions(?:=(\d+))?(?=&|$)/), n = m && m[1] ? +m[1] : 1, d = /^\/direction|[?&]p=%2Fdirection|[?&]p=\/direction/.test(location.pathname + location.search); return { on: !!m, a: !d && AV_NOMS[n] ? n : 1, d: d && DV_NOMS[n] ? n : 1 }; })();
+const AV_IM = { 1: ["/av-globe.webp", "/av-globe-t.webp"], 2: ["/av-pegase.webp"], 3: ["/av-versailles.webp", "/av-versailles-t.webp"], 4: [] };
+/* ce que l'image montre, et d'où elle vient */
+const AV_LG = {
+  en: { g: "Celestial globe with clockwork, silver and gilded brass, Vienna, 1579", v: "The theatre built at Versailles for the Dauphin’s wedding, 1745", s: "Three states of a single solid, drawn by the goldsmith Wenzel Jamnitzer, Nuremberg, 1568", cg: "Gerhard Emmoser, _Celestial globe with clockwork_, Vienna, 1579.", cv: "Charles Nicolas Cochin the Younger, _Décoration de la salle de spectacle construite à Versailles_, etching and engraving, about 1745.", cs: "Jost Amman after Wenzel Jamnitzer, _Perspectiva Corporum Regularium_, etching, Nuremberg, 1568.", mu: "The Metropolitan Museum of Art, New York." },
+  fr: { g: "Globe céleste à mouvement d’horlogerie, argent et laiton doré, Vienne, 1579", v: "La salle de spectacle élevée à Versailles pour le mariage du Dauphin, 1745", s: "Trois états d’un même solide, dessinés par l’orfèvre Wenzel Jamnitzer, Nuremberg, 1568", cg: "Gerhard Emmoser, _Globe céleste à mouvement d’horlogerie_, Vienne, 1579.", cv: "Charles Nicolas Cochin le Jeune, _Décoration de la salle de spectacle construite à Versailles_, eau-forte et burin, vers 1745.", cs: "Jost Amman d’après Wenzel Jamnitzer, _Perspectiva Corporum Regularium_, eau-forte, Nuremberg, 1568.", mu: "The Metropolitan Museum of Art, New York." },
+  it: { g: "Globo celeste con movimento a orologeria, argento e ottone dorato, Vienna, 1579", v: "Il teatro allestito a Versailles per le nozze del Delfino, 1745", s: "Tre stati di uno stesso solido, disegnati dall’orafo Wenzel Jamnitzer, Norimberga, 1568", cg: "Gerhard Emmoser, _Globo celeste con movimento a orologeria_, Vienna, 1579.", cv: "Charles Nicolas Cochin il Giovane, _Décoration de la salle de spectacle construite à Versailles_, acquaforte e bulino, 1745 circa.", cs: "Jost Amman da Wenzel Jamnitzer, _Perspectiva Corporum Regularium_, acquaforte, Norimberga, 1568.", mu: "The Metropolitan Museum of Art, New York." },
+  zh: { g: "机械天球仪，银与鎏金黄铜，维也纳，1579年", v: "为王太子婚礼在凡尔赛搭建的剧场，1745年", s: "同一立体的三种形态，金匠文策尔·雅姆尼策尔绘，纽伦堡，1568年", cg: "格哈德·埃莫瑟，《机械天球仪》，维也纳，1579年。", cv: "小夏尔-尼古拉·科尚，《凡尔赛剧场布景》，蚀刻与雕刻版画，约1745年。", cs: "约斯特·安曼据文策尔·雅姆尼策尔绘，《正多面体透视图》，蚀刻版画，纽伦堡，1568年。", mu: "纽约大都会艺术博物馆。" },
+};
+/* le fond, fixe : l'objet ou la gravure dans la nuit ; il sort de l'ombre à la première arrivée, puis ne bouge plus. vise(i) : la partie désignée garde sa lumière */
+const avFond = (() => {
+  let el = null, vus = {};
+  const ferme = () => { if (!el) return; const x = el; el = null; x.classList.add('part'); setTimeout(() => x.remove(), 460); };
+  const ouvre = (c, l) => { ferme(); const moi = el = document.createElement('div'), calme = vus[c] || window.matchMedia('(prefers-reduced-motion: reduce)').matches; el.className = 'av-fo av-fo-' + c; el.setAttribute('aria-hidden', 'true'); el.innerHTML = '<div class="av-im"><i class="im"></i><i class="o o0"></i><i class="o o1"></i><i class="o o2"></i></div><i class="vo"></i>'; document.body.insertBefore(el, document.getElementById('root'));
+    if (calme || !l.length) { vus[c] = 1; el.classList.add('la'); return; }
+    let parti = 0; const part = () => { if (parti || el !== moi) return; parti = 1; vus[c] = 1; moi.classList.add('ar'); }, im = new Image(); im.onload = im.onerror = part; im.src = l[l.length > 1 && window.matchMedia('(max-width:760px)').matches ? 1 : 0]; setTimeout(part, 2200); };
+  const vise = i => { if (el) for (let k = 0; k < 3; k++) el.classList.toggle('v' + k, k === i); };
+  return { ouvre, ferme, vise };
+})();
+/* la nuit tient tout le premier écran ; le jour se fait quand la feuille claire arrive sous la barre */
+const useAv = (c, l, sombre) => useEffect(() => { const H = document.documentElement; H.classList.add('av-pg', 'av-' + c); avFond.ouvre(c, l);
+  const maj = () => { const s = document.querySelector('.av-2'), y = s ? s.getBoundingClientRect().top + window.scrollY : 1e9; window.__jour = sombre || !s ? { a: 1e9, b: 2e9 } : { a: y - 190, b: y - 70 }; window.dispatchEvent(new Event('scroll')); };
+  maj(); const o = new ResizeObserver(maj); o.observe(document.body); window.addEventListener('resize', maj);
+  return () => { o.disconnect(); window.removeEventListener('resize', maj); window.__jour = null; window.dispatchEvent(new Event('scroll')); avFond.ferme(); H.classList.remove('av-pg', 'av-' + c); }; }, [c]);
+const avMots = x => x.split("_").map((y, i) => i % 2 ? <em key={i}>{y}</em> : y);
+/* le second écran de l'accueil : les clients, qui dirige, le contact */
+const AvSuite = ({ A, t, lang, onNav, cr }) => { const va = k => { onNav(k); window.scrollTo({ top: 0 }); }, R = RG[lang] || RG.en;
+  return <section className="av-2"><div className="av-w"><h2>{t("Clients")}</h2><AgMur />
+    <div className="av-pi"><div><p>{A.dir}</p><span>{[["Agence", R.ag], ["About", t("About")]].map(([k, x]) => <button key={k} className="av-ln" onClick={() => va(k)}><b>{x}</b><EtFleche /></button>)}</span></div><div><p>{t("Based in Paris. Working across France and internationally.")}</p><span><button className="av-ln" onClick={() => va("Contact")}><b>{A.cta}</b><EtFleche /></button></span></div></div>
+    {cr && <p className="av-cr">{cr}</p>}</div></section>; };
+/* l'accueil : ce que fait la maison et pour qui, les trois entrées, puis les clients et le contact */
+function AccueilV({ onNav }) {
+  const { t, lang } = useRG(), A = AG_TX[lang] || AG_TX.en, S = AC_TX[lang] || AC_TX.en, G = AV_LG[lang] || AV_LG.en, [v, setV] = useState(AV_ES.a), [vi, setVi] = useState(-1), [choix, setChoix] = useState(true);
+  const [t1, t2] = A.h1.replace(/_/g, "").split("|"), lignes = lang === "zh" ? ["战略咨询", "与创意指导"] : t1.split(" ").map(x => x.replace(/\u00a0/g, " ")), sous = t2.replace(/[.。]$/, "");
+  useNav0(); useArrivee(lang + v); useAv(['', 'gl', 'pe', 've', 'so'][v], AV_IM[v]);
+  useEffect(() => { AV_ES.a = v; if (location.pathname === '/') history.replaceState(history.state, '', '/?propositions=' + v); }, [v]);
+  const sur = i => { setVi(i); avFond.vise(i); }, ev = i => ({ onPointerEnter: e => e.pointerType === 'mouse' && sur(i), onFocus: e => e.target.matches(':focus-visible') && sur(i), onBlur: () => sur(-1), onClick: () => window.__mot && window.__mot(MOTS[i]) });
+  const entrees = (avec, c) => <div className={"av-en " + c + (vi >= 0 ? " vi" : "")} role="navigation" onPointerLeave={() => sur(-1)}>{MOTS.map((k, i) => <button key={k} className={vi === i ? "ici" : ""} style={{ "--i": i }} {...ev(i)}>{avec && avec(i)}<b>{t(MOT_TX[k].nom)}</b><span>{S.d[i]}</span><EtFleche /></button>)}</div>;
+  const titre = <h1 className="av-t">{lignes.map((x, i) => <span key={i}>{x}{" "}</span>)}</h1>, moities = <h1 className="av-t">{lignes.map((x, i) => <span key={i}>{lang === "zh" ? x : x.replace(/ (?=[^ ]+$)/, "\n")}{" "}</span>)}</h1>, p = <p className="av-p">{sous}</p>;
+  const cr = v === 4 ? G.cs : v === 3 ? G.cv : G.cg;
+  return <div className={"av av-v" + v + " page-wrap about-wrap"} key={v}>
+    <section className="av-1">
+      {v === 1 && <><div className="av-tx">{titre}{p}{entrees(null, "li")}</div><p className="av-lg">{G.g}</p></>}
+      {v === 2 && <><div className="av-tx">{moities}</div><div className="av-bas">{p}{entrees(null, "ba")}</div></>}
+      {v === 3 && <><div className="av-tx">{titre}{p}</div>{entrees(null, "ba")}</>}
+      {v === 4 && <><div className="av-tx">{titre}{p}</div>{entrees(i => <i className="av-me"><img src={"/av-solide-" + (i + 1) + ".webp"} alt="" /></i>, "me")}</>}
+    </section>
+    <AvSuite A={A} t={t} lang={lang} onNav={onNav} cr={<>{avMots(cr)} {G.mu}</>} />
+    {choix && <AvChoix n={v} noms={AV_NOMS} regle={setV} ferme={() => setChoix(false)} />}
+  </div>;
+}
+/* le petit sélecteur des essais */
+const AvChoix = ({ n, noms, regle, ferme }) => <div className="ag-ch" role="group" aria-label="Propositions"><span>Version</span>{noms.map((x, i) => i ? <button key={i} className={i === n ? "ici" : ""} title={x} aria-pressed={i === n} onClick={() => { regle(i); window.scrollTo({ top: 0 }); }}>{i}</button> : null)}<button className="ag-chx" aria-label="Fermer" onClick={ferme}>×</button></div>;
+/* ===== la page Direction en trois propositions : une seule chose à la fois, une seule écriture, rien de dit deux fois =====
+   1 L'Académie (une partie par écran, devant la gravure de Leclerc) · 2 En un écran (les noms à gauche, le contenu à droite) · 3 Les grandes lignes (cinq rangs qui s'ouvrent) */
+const DV_IM = { 1: ["/av-academie.webp", "/av-academie-t.webp"], 2: ["/chapelle-soir.webp", "/chapelle-soir-t.webp"], 3: ["/av-argo.webp", "/av-argo-t.webp"] };
+/* pa le nom de la première partie, li ce que contient chaque partie, ac et ar les images et leur source */
+const DV_TX = {
+  en: { pa: "Overview", li: ["Mission, foundation and interlocutors", "The method in four stages", "Five forms of engagement, commissioned together or separately", "What a Maison gains", "Paris. Engagements in France and internationally"], ac: "Sébastien Leclerc, _L’Académie des sciences et des beaux-arts_, etching, 1698.", ar: "The ship Argo, engraved on the celestial globe of Gerhard Emmoser, Vienna, 1579" },
+  fr: { pa: "Présentation", li: ["Mission, fondement et interlocuteurs", "La méthode en quatre temps", "Cinq formes d’intervention, confiées ensemble ou séparément", "Ce qu’une Maison en retire", "Paris. Missions en France et à l’international"], ac: "Sébastien Leclerc, _L’Académie des sciences et des beaux-arts_, eau-forte, 1698.", ar: "Le navire Argo, gravé sur le globe céleste de Gerhard Emmoser, Vienne, 1579" },
+  it: { pa: "Presentazione", li: ["Missione, fondamento e interlocutori", "Il metodo in quattro tempi", "Cinque forme di intervento, affidate insieme o separatamente", "Ciò che una Maison ne ricava", "Parigi. Incarichi in Francia e all’estero"], ac: "Sébastien Leclerc, _L’Académie des sciences et des beaux-arts_, acquaforte, 1698.", ar: "La nave Argo, incisa sul globo celeste di Gerhard Emmoser, Vienna, 1579" },
+  zh: { pa: "概述", li: ["使命、根基与服务对象", "四个阶段的方法", "五种合作形式，可整体委托，亦可单独委托", "品牌从中获得什么", "巴黎，项目遍及法国与世界各地"], ac: "塞巴斯蒂安·勒克莱尔，《科学与美术学院》，蚀刻版画，1698年。", ar: "南船座，刻于格哈德·埃莫瑟所制天球仪，维也纳，1579年" },
+};
+const DvListe = ({ l, c }) => <dl className={"dv-l " + (c || "")}>{l.map(([x, y]) => <div key={x}><dt>{x}</dt><dd>{y}</dd></div>)}</dl>;
+/* le contenu de chaque partie ; `dit` : la phrase d'entrée de la page est déjà lue dans le titre */
+function DvCorps({ i, A, t, lang, onNav, dit, sl }) {
+  const va = k => { onNav(k); window.scrollTo({ top: 0 }); }, no = A.no;
+  if (i === 0) return <>{!dit && <p className="dv-e">{A.pl}</p>}<p className={dit ? "dv-e p" : ""}>{A.pp}</p><DvListe l={[no[0], no[1], no[4], no[5]]} c="deux" /></>;
+  if (i === 1) return <Etapes />;
+  if (i === 2) return <>{!sl && <p className="dv-e p">{A.svl}</p>}<dl className="dv-l sv">{A.sv.map(([x, y, z]) => <div key={x}><dt>{x}</dt><dd><p>{y}</p><p className="q" ref={agMots}>{z.map((m, j) => <React.Fragment key={m}><span>{m}{j < z.length - 1 && <i>·</i>}</span>{" "}</React.Fragment>)}</p></dd></div>)}</dl></>;
+  if (i === 3) { const [a, b] = A.avl.split("|"); return <><p className="dv-e p">{a}</p><p className="dv-g">{agItal(b)}</p><p>{A.avp}</p><DvListe l={A.app} c="trois" /></>; }
+  return <div className="dv-k"><div><p>{no[6][1]}</p><button className="av-ln" onClick={() => va("Contact")}><b>{A.cta}</b><EtFleche /></button></div><div><p>{A.dir}</p><button className="av-ln" onClick={() => va("About")}><b>{t("About")}</b><EtFleche /></button></div></div>;
+}
+function DirectionV({ onNav }) {
+  const { L, t, lang } = useRG(), A = AG_TX[lang] || AG_TX.en, D = DV_TX[lang] || DV_TX.en, G = AV_LG[lang] || AV_LG.en, [v, setV] = useState(AV_ES.d), [choix, setChoix] = useState(true), [k, setK] = useState(() => window.innerWidth < 1100 ? -1 : 0), [ou, setOu] = useState([]), [vus, setVus] = useState([]);
+  const nom = (RG[lang] || RG.en).ag, noms = [D.pa, t("Expertise"), L.offers, L.atout, t("Contact")], p = { A, t, lang, onNav };
+  useNav0(); useArrivee(lang + v); useAv(['', 'ac', 'ch', 'ar'][v], DV_IM[v], true);
+  useEffect(() => { AV_ES.d = v; if (location.pathname === '/direction') history.replaceState(history.state, '', '/direction?propositions=' + v); }, [v]);
+  useEffect(() => { const r = () => window.innerWidth >= 1100 && setK(x => x < 0 ? 0 : x); window.addEventListener('resize', r); return () => window.removeEventListener('resize', r); }, []);
+  const ouvre = i => { setVus(x => x.includes(i) ? x : x.concat(i)); requestAnimationFrame(() => requestAnimationFrame(() => setOu(x => x.includes(i) ? x.filter(y => y !== i) : x.concat(i)))); };
+  const tete = <><h1 className="av-t">{nom}</h1><p className="av-p">{A.pl}</p></>, cr = x => <p className="dv-cr">{avMots(x)} {G.mu}</p>;
+  return <div className={"av dv dv-v" + v + " page-wrap about-wrap"} key={v}>
+    {v === 1 && <><section className="av-1 dv-h"><div className="av-tx">{tete}</div><div className="dv-ix" role="navigation">{noms.map((n, i) => <button key={n} onClick={() => agVise(() => document.getElementById("dv-" + i))}>{n}</button>)}</div></section>
+      {noms.map((n, i) => <section key={n} id={"dv-" + i} className={"dv-p p" + i}><h2>{n}</h2><div className="dv-c"><DvCorps i={i} dit {...p} /></div>{i === 4 && cr(D.ac)}</section>)}</>}
+    {v === 2 && <section className="dv-u"><div className="dv-f"><h1>{nom}</h1><p className="dv-le">{A.pl}</p><div className="dv-n" role="tablist" aria-orientation="vertical">{noms.map((n, i) => <button key={n} role="tab" aria-selected={i === k} className={i === k ? "ici" : ""} onClick={() => setK(i)}><span>{n}</span><EtFleche /></button>)}</div>
+      {noms.map((n, i) => <div key={n} className={"dv-t" + (i === k ? " on" : "")} style={{ order: i }}><button className="dv-tb" aria-expanded={i === k} onClick={() => setK(i === k ? -1 : i)}><span>{n}</span><i className="dv-pm" /></button>{i === k && <div className={"dv-c c" + i} role="tabpanel"><DvCorps i={i} {...p} /></div>}</div>)}</div></section>}
+    {v === 3 && <><section className="av-1 dv-a"><div className="av-tx">{tete}</div></section>
+      <section className="dv-r">{noms.map((n, i) => <div key={n} className={"dv-it" + (ou.includes(i) ? " on" : "")}><button aria-expanded={ou.includes(i)} onClick={() => ouvre(i)}><h2>{n}</h2><span>{D.li[i]}</span><i className="dv-pm" /></button><div className="dv-o"><div>{vus.includes(i) && <div className={"dv-c c" + i}><DvCorps i={i} dit sl {...p} /></div>}</div></div></div>)}<p className="dv-cr">{D.ar}{lang === "zh" ? "。" : ". "}{G.mu}</p></section></>}
+    {choix && <AvChoix n={v} noms={DV_NOMS} regle={x => { setV(x); setK(window.innerWidth < 1100 ? -1 : 0); setOu([]); setVus([]); }} ferme={() => setChoix(false)} />}
+  </div>;
+}
 /* le texte : _mot_ en italique, {n} appel de note (un lien vers la référence) ; un nom propre ne se coupe pas */
 const ecTexte = s => { const o = []; s.split(/(_[^_]+_|\{\d\}|Michael E\.\u00a0Porter|Erwin Panofsky|Fernand Braudel|Pierre Bourdieu|Yvette Delsaut|Vincent Bastien|Jean-Noël Kapferer)/).forEach((x, i) => { if (!x) return;
     if (i % 2 === 0) return o.push(x); if (x[0] === "_") return o.push(<em key={i}>{x.slice(1, -1)}</em>); if (x[0] !== "{") return o.push(<span key={i} className="nh">{x}</span>);
@@ -4804,8 +4898,8 @@ function App() {
       <Nav current={page} onChange={setPage} lang={lang} setLang={setLang} />
       {(page === "Profile" || page === "Agence" || page === "About" || page === "Direction" || page === "Studies" || page === "Conferences" || String(page).startsWith("cat:")) && <><Astres page={page} /><LuneFiche /></>}
       <div className="site-main"><Transition page={page}>
-        {page === "Profile" && <Accueil onNav={setPage} />}
-        {page === "Agence" && <Agence onNav={setPage} />}
+        {page === "Profile" && (AV_ES.on ? <AccueilV onNav={setPage} /> : <Accueil onNav={setPage} />)}
+        {page === "Agence" && (AV_ES.on ? <DirectionV onNav={setPage} /> : <Agence onNav={setPage} />)}
         {page === "About" && <About />}
         {page === "Direction" && <CreativeDirection onPdf={(url, label) => { setPdfUrl(url); setPdfLabel(label); }} onGalerie={c => { setPage("cat:" + c); window.scrollTo({ top: 0, behavior: "smooth" }); }} />}
         {page === "Strategy" && <Strategie onNav={setPage} />}
