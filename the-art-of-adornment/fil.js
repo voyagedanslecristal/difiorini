@@ -25,9 +25,19 @@
   function large0(n) { var d = Math.abs(n - (V ? P.length : I)); if (SZ > 4) return d ? 23 : 26; return SZ === 2 ? [38, 31, 27.5, 25.5, 24.5][Math.min(4, d)] : d ? 27 : SZ > 2 ? 36 : 33; }
   function survole(n) { return SZ > 4 ? 26 : Math.min(large0(n) + 6.5, SZ > 1 ? 34 : 32.5); }
   function decale(p, w) { p.m.x.style.setProperty('--dx', Math.round(w - (SZ > 4 ? 23 : 27)) / 2 + 'px'); }   /* le nom reste au milieu de son onglet */
-  var SV = -1, K = { u: { y: 0, v: 0, b: 0 }, n: -1 };   /* l'onglet survolé (2 janvier, « quand on survole un menu qui n'est pas ouvert, il doit légèrement s'ouvrir ») : il avance, s'éclaire, et laisse paraître la tranche de son encart */
-  function survol(n) { if (n === SV) return; SV = n; O.forEach(function (o, k) { var p = P[k]; if (!p) return; var s = k === n && !o.on; if (!o.on) { o.w.b = s ? survole(k) : large0(k); decale(p, o.w.b); } o.v.classList.toggle('sv', s); p.m.x.classList.toggle('sv', s); }); var a = n >= 0 && O[n] && !O[n].on && P[n].e.length; if (a) { if (K.n !== n) { K.n = n; K.u.y = K.u.v = 0; } } K.u.b = a ? 1 : 0; D.neuf = true; }
-  function perche() { var o = O[K.n], u = K.u.y, d = o && !o.on && u > .01 ? penche(o.f.y - 34, o.f.y + 2 + (SZ > 4 ? 7 : 9) * u, SZ > 4 ? 18.5 : 21.5, 8, 10) : ''; if (K.v) K.v.setAttribute('class', 'fv-en r' + K.n); if (K.v) for (var b = K.v.firstChild; b; b = b.nextSibling) b.setAttribute('d', d); }
+  var SV = -1, K = {};   /* l'onglet survolé (2 janvier, « quand on survole un menu qui n'est pas ouvert, il doit légèrement s'ouvrir ») : il avance, s'éclaire, et laisse paraître la tranche de son encart */
+  /* derrière chaque onglet fermé, la tranche grise de son encart ; sous la souris, l'encart sort à droite avec son nom, et se clique (2 janvier, « un petit encart gris qui paraît légèrement derrière chaque encart principal, quand on survole, il apparaît ») */
+  function survol(n) { if (n === SV) return; SV = n; O.forEach(function (o, k) { var p = P[k]; if (!p) return; var s = k === n && !o.on; if (!o.on) { o.w.b = s ? survole(k) : large0(k); decale(p, o.w.b); } o.v.classList.toggle('sv', s); p.m.x.classList.toggle('sv', s); tranche(o, p, s); }); }
+  function survole1(p, L) { L.forEach(function (x) { x.onpointerenter = function (ev) { if (ev.pointerType === 'mouse') { clearTimeout(K.t); survol(P.indexOf(p)); } }; x.onpointerleave = function () { clearTimeout(K.t); K.t = setTimeout(function () { survol(-1); }, 90); }; }); }
+  function tranche(o, p, s) { var e = p.e[0]; if (!e) return; o.u.b = o.on ? -1 : s ? 1 : 0; if (s && !e.on) e.o.x.style.top = (milieu(p) - long(e) / 2).toFixed(1) + 'px'; e.o.x.classList.toggle('sv', s && !e.on); }
+  function long(e) { return e.o.h - (box.classList.contains('fv-se') ? 0 : 11); }
+  /* le nom de l'encart au milieu de celui de sa rubrique, sans jamais toucher l'encart déjà ouvert à côté, en fenêtre basse */
+  function milieu(p) { var n = P.indexOf(p), m = p.m.b + p.m.h / 2, l = long(p.e[0]) / 2, en = D.sans && !V && P[I].e[J]; if (en && n > I) m = Math.max(m, en.o.b + en.o.h + 12 + l); if (en && n < I) m = Math.min(m, en.o.b - 12 - l); return m; }
+  function perche(o, p) {
+    var e = p.e[0], u = o.u.y, d = ''; if (!e || !o.k) return;
+    if (u > -.98 && o.w.y > 8) { var v = Math.max(0, u), a = o.t.y + 4, z = o.f.y + 2, m = milieu(p), l = long(e) / 2 + 11; a += (Math.min(a, m - l) - a) * v; z += (Math.max(z, m + l) - z) * v; d = penche(a, z, o.w.y + 3.5 + 14 * v + Math.min(0, u) * 5, 8, 10); }
+    for (var b = o.k.firstChild; b; b = b.nextSibling) b.setAttribute('d', d);
+  }
   var la = false;   /* est-on dans l'encart même ? son onglet s'éclaire alors (1er janvier, 18 h 48) */
   window.TAOA_SEUIL = function () { return large.matches ? innerHeight * .45 : B.nav.getBoundingClientRect().height + 110; };
   var R = ['heritage', 'diamonds', 'markets', 'maisons', 'clients'], EN = [
@@ -95,13 +105,14 @@
   }
   /* où va chaque mot pour la partie ouverte (I), son encart (J) ou la visite (V) : les blancs sont égaux, les noms du dessous s'écartent juste de la longueur de l'encart */
   function places() {
-    var y = 0, sans = box.classList.contains('fv-se'), g = blancs, N = P.length - 1, r0 = 0, r1 = X, S = 0;
+    var y = 0, c, sans = box.classList.contains('fv-se'), g = blancs, N = P.length - 1, r0 = 0, r1 = X, S = 0;
     /* la visite, au pied : si elle manque de place, les blancs se resserrent pour elle */
     if (V) { S = P.reduce(function (t, p) { return t + p.m.h; }, 0); g = Math.min(g, Math.floor((X - S - 26 - Q[V - 1].o.h) / N)); if (g < 12) g = blancs; }
     /* un onglet ouvert, en fenêtre basse, tient son encart à côté du nom : les suivants lui laissent la place */
     var ex = sans && !V && P[I].e[J] ? Math.max(0, P[I].e[J].o.h + 13 - P[I].m.h) : 0; if (ex) g = Math.min(g, Math.floor((X - ex - P.reduce(function (t, p) { return t + p.m.h; }, 0)) / N));
+    c = Math.min(16, (g - Math.min(9, g * .3)) / 2);
     P.forEach(function (p, n) {
-      var on = n === I && !V, y0 = y; p.m.b = y; y += p.m.h; p.e.forEach(function (e, j) { e.o.b = sans ? Math.max(0, Math.min(y0 + 7, X - e.o.h)) : y + 14; e.on = on && j === J; }); if (on && !sans && p.e[J]) y += p.e[J].o.h + 9; if (on) y += ex;
+      var on = n === I && !V, y0 = y; p.m.b = y; y += p.m.h; p.e.forEach(function (e, j) { e.o.b = sans ? Math.max(0, Math.min(y0 + 7, X - e.o.h)) : y + c - 6.5; e.on = on && j === J; }); if (on && !sans && p.e[J]) y += p.e[J].o.h + 1; if (on) y += ex;
       if (on) { r0 = n ? y0 - g / 2 : 0; r1 = n < N ? y + g / 2 : X; } y += g;
     });
     Q.forEach(function (x) { x.o.b = sans ? X - x.o.h : y - g + Math.max(28, Math.min(46, X - y + g - x.o.h)); });
@@ -119,17 +130,16 @@
       var sv = ax.insertBefore(document.createElementNS(ns, 'svg'), ax.firstChild); sv.setAttribute('class', 'fv-t');
       
       sv.innerHTML = '<defs><linearGradient id="fvp"><stop offset="0" stop-color="#ECE3D2"/><stop offset=".6" stop-color="#F3ECDF"/><stop offset="1" stop-color="#F5EFE3"/></linearGradient><linearGradient id="fvo"><stop offset="0" stop-color="#F8F3E8"/><stop offset=".6" stop-color="#FDFAF3"/><stop offset="1" stop-color="#FEFCF7"/></linearGradient><linearGradient id="fvb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".5" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity=".1"/></linearGradient><linearGradient id="fve" gradientUnits="userSpaceOnUse" x1="0" x2="0"><stop offset="0" stop-color="#7A6446" stop-opacity=".3"/><stop offset=".4" stop-color="#7A6446" stop-opacity=".1"/><stop offset="1" stop-color="#7A6446" stop-opacity="0"/></linearGradient><pattern id="fvv" width="13" height="2" patternUnits="userSpaceOnUse"><path d="M0 .5H13" stroke="#7A6446" stroke-opacity=".06" stroke-width=".5"/><path d="M0 1.5H13" stroke="#fff" stroke-opacity=".22" stroke-width=".5"/><path d="M6.5 0V2" stroke="#7A6446" stroke-opacity=".05" stroke-width=".5"/></pattern></defs>';
-      K.v = sv.appendChild(document.createElementNS(ns, 'g')); K.v.setAttribute('class', 'fv-en'); ['fv-of', 'fv-tx', 'fv-li'].forEach(function (c) { K.v.appendChild(document.createElementNS(ns, 'path')).setAttribute('class', c); });
       D.v = sv.appendChild(document.createElementNS(ns, 'g')); D.v.setAttribute('class', 'fv-en'); ['fv-of', 'fv-tx', 'fv-om', 'fv-li'].forEach(function (c) { D.v.appendChild(document.createElementNS(ns, 'path')).setAttribute('class', c); });
-      P.concat([null]).forEach(function (p) { var v = sv.appendChild(document.createElementNS(ns, 'g')); ['fv-of', 'fv-on', 'fv-tx', 'fv-li'].forEach(function (c) { v.appendChild(document.createElementNS(ns, 'path')).setAttribute('class', c); }); if (p) { v.addEventListener('click', function () { aller(p); }); [v, p.m.x].forEach(function (x) { x.onpointerenter = function (ev) { if (ev.pointerType === 'mouse') { clearTimeout(K.t); survol(P.indexOf(p)); } }; x.onpointerleave = function () { clearTimeout(K.t); K.t = setTimeout(function () { survol(-1); }, 60); }; }); } O.push({ v: v, t: { y: 0, v: 0 }, f: { y: 0, v: 0 }, w: { y: 0, v: 0 } }); });
+      P.concat([null]).forEach(function (p) { var v = sv.appendChild(document.createElementNS(ns, 'g')); ['fv-of', 'fv-on', 'fv-tx', 'fv-li'].forEach(function (c) { v.appendChild(document.createElementNS(ns, 'path')).setAttribute('class', c); }); if (p) { v.addEventListener('click', function () { aller(p); }); survole1(p, [v, p.m.x]); } var k = p && p.e.length ? sv.insertBefore(document.createElementNS(ns, 'g'), sv.querySelector('g')) : null; if (k) { k.setAttribute('class', 'fv-sl'); ['fv-of', 'fv-li'].forEach(function (c) { k.appendChild(document.createElementNS(ns, 'path')).setAttribute('class', c); }); k.addEventListener('click', function () { aller(SV === P.indexOf(p) ? p.e[0] : p); }); survole1(p, [k, p.e[0].o.x]); } O.push({ k: k, u: { y: 0, v: 0, b: 0 }, v: v, t: { y: 0, v: 0 }, f: { y: 0, v: 0 }, w: { y: 0, v: 0 } }); });
     }
     var c = Math.min(16, (g - Math.min(9, g * .3)) / 2);
     O.forEach(function (o, n) {
       var p = P[n], on = p ? n === I && !V : !!V, m = p ? p.m : V ? Q[V - 1].o : null, e = on && p && p.e[J]; o.on = on; if (!m) { o.w.b = 0; o.t.b = X + 10; o.f.b = X + 26; } else {
         o.t.b = m.b - (p ? c : Math.min(10, c)); o.h = c; o.f.b = m.b + m.h + c + (sans && !p ? 6 : 0); o.w.b = on ? sans && !p ? 54 : large0(n) : n === SV ? survole(n) : large0(n); if (p) decale(p, o.w.b); }
-      o.v.setAttribute('class', (on ? 'on' : '') + (m ? '' : ' no') + (n === SV && !on ? ' sv' : '') + ' r' + n); if (p) p.m.x.classList.toggle('sv', n === SV && !on);
+      o.v.setAttribute('class', (on ? 'on' : '') + (m ? '' : ' no') + (n === SV && !on ? ' sv' : '') + ' r' + n + (o.ca ? ' ca' : '')); if (p) { p.m.x.classList.toggle('sv', n === SV && !on); tranche(o, p, n === SV && !on); }
     });
-    var en = !V && P[I].e[J], cl = I + '/' + J + '/' + V + sans; D.sans = sans; D.w = SZ > 4 ? 18.5 : 21.5; if (en) D.l = sans ? en.o.h + 2 * c + 9 : en.o.b + en.o.h + c - 5 - (P[I].m.b + P[I].m.h + c); if (D.cl !== cl) { D.cl = cl; D.u.y = D.u.v = 0; D.u.b = 1; } D.neuf = true;
+    var en = !V && P[I].e[J], cl = I + '/' + J + '/' + V + sans; D.sans = sans; D.w = SZ > 4 ? 18.5 : 21.5; if (en) D.l = sans ? en.o.h + 2 * c + 9 : en.o.h + 1; if (D.cl !== cl) { D.cl = cl; D.u.y = D.u.v = 0; D.u.b = 1; } D.neuf = true;
     /* l'ouvert, devant tous ; en fenêtre basse, celui de la visite dépasse derrière Homo adornatus */
     var sv0 = q('.fv-t', ax); for (var k = O.length; k--;) sv0.appendChild(O[k].v); if (V && sans) sv0.insertBefore(O[P.length].v, O[P.length - 1].v); else sv0.appendChild(O[V ? P.length : I].v);
   }
@@ -145,7 +155,7 @@
     var o = O[I], e = !V && P[I].e[J], d = '', u = D.u.y; if (!D.v || !o) return;
     if (e && u > .002) { var sans = D.sans, f = o.f.y, w = o.w.y;
       if (sans) d = penche(o.t.y + 2, Math.max(o.f.y - 2, o.t.y + 2 + D.l), w - 4 + (SZ > 4 ? 21.5 : 24) * u, 9, 10); else d = penche(f - 34, f + 2 + D.l * u, D.w, 8, 10); }
-    D.v.setAttribute('class', 'fv-en' + (la ? ' ici' : '') + ' r' + I);
+    D.v.setAttribute('class', 'fv-en' + (la ? ' ici' : '') + ' r' + I + (o.ca ? ' ca' : ''));
     var oe = q('#fve', ax); if (oe && o) { var ha = D.sans; oe.setAttribute('x1', ha ? o.w.y - 2 : 0); oe.setAttribute('x2', ha ? o.w.y + 9 : 0); oe.setAttribute('y1', ha ? 0 : o.f.y - 10); oe.setAttribute('y2', ha ? 0 : o.f.y + 9); }
     for (var b = D.v.firstChild; b; b = b.nextSibling) b.setAttribute('d', d);
   }
@@ -166,10 +176,10 @@
     var dt = Math.min(.25, (t - der) / 1000 || 0); der = t;
     /* d'abord tout lire */
     var h = innerHeight, m = h * .45, v = q('.pv-ct .vit', host), fin = v ? v.getBoundingClientRect().bottom : 1e6, T = P.map(function (p) { return p.el.getBoundingClientRect().top - m; });
-    /* la barre paraît, d'un fondu bref, en même temps que la barre du haut se replie (nv-une) (2 janvier, « le menu de côté doit apparaître plus rapidement » ; avant : quand elle touchait la barre du haut) */
+    /* « ça doit apparaître à partir de Opinion » (2 janvier) : la barre tient à la feuille de la revue ; la peinture de la une la cache, et ses onglets viennent l'un après l'autre à mesure que la feuille d'Opinion monte */
     /* « quand on rentre dans le tableau, les menus de côté doivent disparaître » (31 décembre) : tb-dep, posé par tableau.js dès que l'on avance dans la peinture ; elle revient quand on en ressort ou que le tableau s'en va */
     var h0 = 0, tb = q('.pv-ct .vtb.tb-dep', host), rt = tb && tb.getBoundingClientRect(), dedans = rt && rt.top < h * .5 && rt.bottom > h * .5;
-    var vis = !dedans && H.classList.contains('nv-une') && (h0 = haut(P[0].el)) <= h * (H.classList.contains('fv-vu') ? .76 : .72) && fin > h * .55; H.classList.toggle('fv-vu', vis); if (!vis) { pose = false; return; }
+    var vis = !dedans && H.classList.contains('nv-une') && (h0 = haut(P[0].el)) < h && fin > h * .55; H.classList.toggle('fv-vu', vis); if (!vis) { pose = false; return; }
     var nh = Math.round(B.nav.getBoundingClientRect().bottom), TQ = Q.map(function (x) { return (window.TAOA_HAUT ? TAOA_HAUT(x.el) : x.el.getBoundingClientRect().top) - m; });
     /* on n'ouvre une partie, et on n'en ressort, qu'après 12 px : à la frontière, rien ne clignote */
     var i = 0, j = 0, g = 0; T.forEach(function (y, k) { if (y <= (k <= I ? 12 : 0)) i = k; }); TQ.forEach(function (y, k) { if (y <= (k < V ? 12 : 0)) g = k + 1; });
@@ -177,16 +187,18 @@
     var E = P[i].e.map(function (e) { return e.el.getBoundingClientRect(); }); E.forEach(function (b, k) { if (k && E[k - 1].bottom <= m + (i === I && k <= J ? 12 : 0)) j = k; });
     /* et si l'on est dans cet encart */
     var lb = !g && !!E[j] && E[j].top <= m && E[j].bottom > m; if (lb !== la) { la = lb; H.classList.toggle('fv-la', la); D.neuf = true; }
+    /* onglet par onglet : chacun paraît, entier, dès que le bord de la peinture est passé au-dessus de lui */
+    var bp = h0 - 36 - Math.max(48, nav) - 44; O.forEach(function (o, n) { var p = P[n], ca = p ? o.t.b - 4 < bp : false; if (ca === o.ca) return; o.ca = ca; [o.v, o.k, p && p.m.x].concat(p ? p.e.map(function (e) { return e.o.x; }) : [], n ? [] : [D.v]).forEach(function (x) { if (x) x.classList.toggle('ca', ca); }); });
     /* sur une peinture, l'onglet est plein : le fondu vers le bord laisserait les noms sur le noir */
-    var de = P[P.length - 1], dd = de.e.length ? de.e[de.e.length - 1].el : de.el, pl = !!g || h0 > nav + 30 || dd.getBoundingClientRect().bottom < h - 8; if (pl !== K.pl) { K.pl = pl; H.classList.toggle('fv-pl', pl); }
+    var de = P[P.length - 1], dd = de.e.length ? de.e[de.e.length - 1].el : de.el, pl = !!g || dd.getBoundingClientRect().bottom < h - 8; if (pl !== K.pl) { K.pl = pl; H.classList.toggle('fv-pl', pl); }
     /* puis écrire */
     if (nh !== nav) { nav = nh; H.style.setProperty('--fv-h', Math.max(48, nh) + 'px'); }
     if (i !== I || j !== J || g !== V) { I = i; J = j; V = g; places(); }
     if (!pose) { M.concat(G).forEach(function (o) { o.y = o.b; o.v = 0; }); }
     /* en route par transform, à l'arrivée par top : au repos, un texte ordinaire */
     M.forEach(function (o) { if (o.fixe) return; if (glisse(o, dt) || !pose) { var la = o.y === o.b; o.x.style.top = la ? o.b + 'px' : '0'; o.x.style.transform = la ? 'none' : 'translate(0,' + o.y.toFixed(2) + 'px)'; } });
-    O.forEach(function (o) { if (!pose) ['t', 'f', 'w'].forEach(function (k) { o[k].y = o[k].b; o[k].v = 0; }); var z = [glisse(o.t, dt), glisse(o.f, dt), glisse(o.w, dt)]; if (z[0] || z[1] || z[2] || !pose || o.vu !== o.on) { o.vu = o.on; trace(o); D.neuf = true; } });
-    if (!pose) { D.u.y = 1; D.u.v = 0; } var gu = glisse(D.u, dt); if (glisse(K.u, dt) || gu || D.neuf) { D.neuf = false; deplie(); perche(); }
+    O.forEach(function (o, n) { if (!pose) ['t', 'f', 'w', 'u'].forEach(function (k) { o[k].y = o[k].b; o[k].v = 0; }); var z = [glisse(o.t, dt), glisse(o.f, dt), glisse(o.w, dt), glisse(o.u, dt)]; if (z[0] || z[1] || z[2] || z[3] || !pose || o.vu !== o.on) { o.vu = o.on; trace(o); if (P[n]) perche(o, P[n]); D.neuf = true; } });
+    if (!pose) { D.u.y = 1; D.u.v = 0; } var gu = glisse(D.u, dt); if (gu || D.neuf) { D.neuf = false; deplie(); }
     var a = glisse(G[0], dt), b = glisse(G[1], dt); if (a || b || !pose) rouge.style.transform = 'translate(0,' + G[0].y.toFixed(2) + 'px) scaleY(' + Math.max(0, G[1].y - G[0].y).toFixed(2) + ')'; pose = true;
   }
   function haut(e) { return (q(':scope > .gp-fe', e) || e).getBoundingClientRect().top; }

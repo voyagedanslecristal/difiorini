@@ -117,3 +117,15 @@ html:is(.fv-z8,.fv-z9).fv.fv-la .fv-a .fv-e.on{color:#98271A}
 @property --fvm{syntax:'<number>';inherits:false;initial-value:.12}
 html:is(.fv-z8,.fv-z9).fv .fv-t{--fvm:.12;-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,var(--fvm)) 0,#000 15px);mask-image:linear-gradient(90deg,rgba(0,0,0,var(--fvm)) 0,#000 15px);transition:--fvm .3s}
 html:is(.fv-z8,.fv-z9).fv.fv-pl .fv-t{--fvm:1}
+/* la tranche grise derrière chaque onglet, et l'encart qui sort à droite sous la souris */
+html.fv .fv-t .fv-sl .fv-of{fill:var(--pl,#D7CEBF);cursor:pointer}
+html.fv .fv-a .fv-e.sv{opacity:1;pointer-events:auto;padding-top:0!important;transition:opacity .22s .1s}
+html.fv.fv.fv .fv-a .fv-e.sv{margin-left:19.5px}
+/* « place mieux le texte sur l'encart » : au milieu de ce qu'on en voit */
+html.fv.fv-z5 .fv-b:not(.fv-se) .fv-a .fv-e:not(.sv){margin-left:-6px}
+html.fv .fv-t>g,html.fv .fv-a .fv-n{opacity:1}
+html.fv .fv-t>g{transition:opacity .25s}
+html.fv.fv.fv .fv-a .fv-n{transition:color .35s,opacity .25s,margin-left .5s cubic-bezier(.2,.7,.2,1)}
+html.fv.fv.fv.fv .fv-a .ca{opacity:0;pointer-events:none}html.fv-vu.fv.fv .fv-t .ca .fv-of{pointer-events:none}
+html.fv.fv.fv.fv .fv-a .fv-e.sv:lang(zh){margin-left:16.5px}
+html.fv.fv.fv-z5 .fv-b:not(.fv-se) .fv-a .fv-e:not(.sv):lang(zh){margin-left:-8.5px}
