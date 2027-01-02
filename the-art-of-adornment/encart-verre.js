@@ -51,7 +51,7 @@
       var y = c.pied - c.h * .36 - r.top; e._ev = y; e._em = G[0]; e._emr = G[1]; if (o.k) e._evb = o.k[tel ? 0 : 1]; if (V === '4' && e.matches('.up-pi,.tg-at')) px(e, '--gr-y', y / z);   /* le Lexique et l'Atlas sur le grège : le titre déborde de la feuille (grege.css) */ var s = o.s ? q(':scope>.ev-s', e) : q(':scope>.gp-fe', e); if (o.s && !s) { s = document.createElement('div'); s.className = 'ev-s'; s.setAttribute('aria-hidden', 'true'); e.insertBefore(s, e.firstChild); }
       if (!s) return; o.v = s; o.y = y; px(s, '--ev-h', (c.h * .36 + (tel ? 12 : 26)) / z); px(s, '--ev-f', o.f[tel ? 0 : 1] * .5 / z); reflet(s, o);
       if (o.s) { px(s, 'left', (G[0] - r.left) / z); px(s, 'width', (W - G[0] - G[1]) / z); px(s, 'top', y / z); px(s, 'bottom', -(tel ? 15 : 12) / z); }
-      if (o.a) { var u = q('.bz-lum', e), ur = u && u.getBoundingClientRect(); if (u) { px(u, '--ev-d', (r.top + y - ur.top + (GL && GL.ok ? GL.tr(u) : o.d || 0) * z) / z); px(u, '--ev-g', Math.max(0, G[0] - ur.left) / z); px(u, '--ev-r', Math.max(0, ur.right - W + G[1]) / z); } }
+      if (o.a) { var u = q('.bz-lum', e), ur = u && u.getBoundingClientRect(); if (u) { px(u, '--ev-d', (r.top + y - ur.top + (GL && GL.ok ? GL.tr(u) : o.d || 0) * z) / z); /* 2 janvier 2027, au téléphone : « Remplis jusqu'aux bords » */ var bd = innerWidth <= 760 ? 0 : 1; px(u, '--ev-g', bd * Math.max(0, G[0] - ur.left) / z); px(u, '--ev-r', bd * Math.max(0, ur.right - W + G[1]) / z); } }
       o.m2 = [s].concat([].slice.call(e.querySelectorAll(o.m))); o.cle = cle;
     });
     var pin = q('.vtb .tb-pin'); if (pin && !q('.ev-t', pin)) { var v = document.createElement('div'); v.className = 'ev-t'; v.setAttribute('aria-hidden', 'true'); pin.appendChild(v); }

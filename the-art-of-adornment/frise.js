@@ -33,8 +33,13 @@
   function derriere() {
     var L = [te.firstChild, te.lastChild]; if (!L[0] || !te.clientWidth) return; var z = parseFloat(te.style.zoom) || 1, c = getComputedStyle(te), w = te.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight);
     L.forEach(function (e) { e.style.fontSize = ''; e.style.marginBottom = '0'; });
-    /* 2 janvier, au téléphone : le titre, sa phrase dessous sur une ligne, sur le papier ; le paysage commence après, net */
-    if (innerWidth <= 759) { L.forEach(function (e) { var k = w / e.offsetWidth; if (k < 1) e.style.fontSize = (parseFloat(getComputedStyle(e).fontSize) * k * .99).toFixed(2) + 'px'; }); return; }
+    /* 2 janvier, 15 h 12, au téléphone : « le titre devrait être superposé sur l'image, comme pour tous les encarts en plus » : le bord du paysage traverse le pied des lettres, la phrase est sur l'image, à gauche du bouton */
+    if (innerWidth <= 759) {
+      var t = L[0], k0 = w / t.offsetWidth, b0 = t.querySelector('i'); if (k0 < 1) t.style.fontSize = (parseFloat(getComputedStyle(t).fontSize) * k0 * .99).toFixed(2) + 'px';
+      if (!b0) { b0 = el('i'); b0.style.cssText = 'display:inline-block;width:0;height:0'; t.appendChild(b0); }
+      te.style.setProperty('--tfp', ((te.getBoundingClientRect().bottom - b0.getBoundingClientRect().bottom) / z + parseFloat(getComputedStyle(t).fontSize) * (lang === 'zh' ? .8 : .66) * MO).toFixed(1) + 'px'); return;
+    }
+    te.style.removeProperty('--tfp');
     var g = parseFloat(c.columnGap) || 0, k = (w - g) / (L[0].offsetWidth + L[1].offsetWidth); if (k < 1) L.forEach(function (e) { e.style.fontSize = (parseFloat(getComputedStyle(e).fontSize) * k * .995).toFixed(2) + 'px'; });
     L.forEach(function (e) {
       var b = e.querySelector('i'); if (!b) { b = el('i'); b.style.cssText = 'display:inline-block;width:0;height:0'; e.appendChild(b); }
@@ -161,7 +166,7 @@
         '@media (max-width:560px){.tf{margin-bottom:26px}}' +
         /* 1er janvier, 13 h 28 : « sans le verre, il faut que le fil des âges et la parure de la préhistoire etc. apparaisse à moitié derrière » : le titre et sa phrase, sur une même ligne, passent derrière le haut du paysage (derriere) ; 18 h 34 : « le titre plus petit et par dessus » : il est maintenant devant l’image, entier, le pied des lettres sur elle ; --tfp : ce qui déborde sur l’image */
         '.tf-te{position:relative;box-sizing:border-box;padding-top:26px;display:flex;align-items:flex-end;gap:36px;overflow:hidden;white-space:nowrap;z-index:1;pointer-events:none;--tfp:34px;padding-bottom:var(--tfp);margin-bottom:calc(-1*var(--tfp))}html.tf-im .tf-te{visibility:hidden}.tf-ti{flex:none;margin:0;font:400 56px/1.1 "Libre Caslon Display","EB Garamond","Noto Serif SC",serif;color:#26221E;letter-spacing:-.005em}.tf-ti em{font:italic 400 1.02em/1 "EB Garamond","Noto Serif SC",serif}.tf-st{flex:none;margin:0;font:italic 400 24px/1.3 "EB Garamond","Noto Serif SC",serif;color:#62584E}.tf-st:lang(zh){font-style:normal}.tf-st br{display:none}html.ev-b .tf-ti{color:var(--ev-e,#23385C)}html.ev-b .tf-st{color:var(--ev-e2,#3E5072)}' +
-        '@media (max-width:759px){.tf-te{padding-top:13px;padding-bottom:12px;gap:2px;--tfp:0px;flex-direction:column;align-items:flex-start}.tf-ti{font-size:32px}.tf-st{font-size:16.5px;line-height:1.25}}' +
+        '@media (max-width:759px){.tf-te{padding-top:13px;padding-bottom:0;gap:7px;--tfp:70px;flex-direction:column;align-items:flex-start}.tf-ti{font-size:36px}.tf-st{font-size:16.5px;line-height:1.22;color:#26221E;white-space:normal;text-wrap:balance;max-width:calc(50vw - 18px)}}' +
         /* le socle : la feuille de la rubrique suivante, qui monte sur la fin de chaque partie, se pose sous la ligne des boutons, au lieu de la couper */
         '.tf.tf-so{padding-bottom:72px}@media (max-width:760px){.tf.tf-so{padding-bottom:20px}}' +
         /* la vue immersive (24 décembre) : le cadre passe devant toute la page. Le reste s'efface, pour qu'on n'en voie rien autour, ni sous les barres du navigateur */
