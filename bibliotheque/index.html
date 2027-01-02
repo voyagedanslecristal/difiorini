@@ -3009,6 +3009,8 @@ body.sept.s7on .hero .hl .m{opacity:0!important}
 <!-- 27 décembre 2026 : plus d'éclairs sur ordinateur. Le dessin ne change pas, seuls les mouvements sont adoucis. -->
 <style>
 @media (min-width:761px){
+/* la page d'accueil de la Bibliothèque prend le fond lumineux de l'accueil du site (2 janvier 2027), à la place du papier moucheté */
+html:not(.tl) body[data-xpz=fivm][data-xcp] .hero .pg::before{background:url(img/feuille-jour.webp) 0 0/100% 100% no-repeat!important}
 /* le grain du papier reste, il ne sautille plus neuf fois par seconde */
 body #gr::before{animation:none!important}
 /* la lueur des œuvres respire au lieu de vaciller */
