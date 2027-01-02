@@ -9,7 +9,7 @@
   <meta name="description" content="Research, strategy and creation for jewellery and watchmaking Maisons. Laura-Rachel Dubos di Fiorini, Creative & Strategic Director, Art & Jewellery Historian. Selected works for De Beers, Cartier, and Chopard." />
   <!-- polices et bibliothèques servies par le site lui-même : la page ne dépend plus de serveurs tiers pour s'afficher -->
   <link rel="preload" href="/lib/fonts/eb-garamond-r-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link id="app-pre" rel="preload" as="script" href="/app/51b7c0de.js">
+  <link id="app-pre" rel="preload" as="script" href="/app/409f58fe.js">
   <style>
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -594,7 +594,7 @@
     }
   </style>
 
-<link rel="stylesheet" href="/registre.css?v=221">
+<link rel="stylesheet" href="/registre.css?v=222">
 <link rel="stylesheet" href="/projets.css?v=12">
   <link rel="stylesheet" href="/creation.css?v=4">
 <style id="strip-css">
@@ -3075,8 +3075,6 @@ function EtFil({ k, loin }) {
 }
 const NV_NOMS = [["Source", "Research"], ["Method", "Strategy"], ["Form", "Creation"], ["", "Result"]];
 /* sous les compétences de chaque étape, un encart : ce que fait l'étape et ce qu'elle remet à la suivante */
-/* essai du 2 janvier, 17 h 06 (« montre moi les deux versions ») : la page Direction du 30 décembre, à l'adresse privée /direction?version=30 ; elle le reste pendant toute la visite */
-const DIR30 = !/[?&]version=(ecran|enrichie|couleur)\b/.test(location.search);
 const ET_ENC = [
   "Every engagement opens with a study, conducted before any recommendation is made. Archives, early treatises, works of art and founding narratives are gathered, then examined with the methods of art history. This study establishes the origin of forms, the meaning of materials, the symbolic reach of motifs and the place of the Maison in the history of its art. It forms a documented corpus to which strategy and then creation refer: every statement made in the name of the Maison can be traced to a verified source.",
   "Strategy retains, among the findings of the research, those that set the Maison apart from every other. From them it derives a positioning, a narrative and priorities for each market, formulated for executive leadership. Every statement, every launch and every collaboration thus follows a lasting line.",
@@ -3087,8 +3085,8 @@ const ET_ENC = [
 const etLie = x => x.split(/(\S+(?:\u00a0\S+)+)/).map((m, i) => i % 2 ? <span key={i} style={{ whiteSpace: "nowrap" }}>{m.replace(/\u00a0/g, " ")}</span> : m);
 function NvTexte({ i, t }) {
   const g = KW_PATH[i];
-  return i < 3 ? <><KwLead a={t(g[2][0])} b={t(g[2][1])} /><ul className="kw-sk" style={{ "--r": Math.ceil(g[3].length / 2) }}>{g[3].map(x => <li key={x}>{t(x)}</li>)}</ul>{!DIR30 && <div className="et-enc"><p>{etLie(t(ET_ENC[i]))}</p></div>}</>
-    : <><KwLead a={t("Integrated authorship,")} b={t("a strategic advantage from insight to execution.")} /><div className="kw-why"><p>{t("Because the same person reads the archives, writes the strategy and directs the film, nothing is lost between understanding a Maison and expressing it. The insight drawn from research reaches the final image intact, without being rewritten by successive teams.")}</p><p>{t("Decisions are taken in one conversation instead of passing through a chain of approvals, which shortens every timeline and keeps costs legible. The Maison deals with a single interlocutor who answers for the whole, and confidential material never leaves that circle.")}</p></div>{!DIR30 && <div className="et-enc"><p>{t(ET_ENC[3])}</p></div>}</>;
+  return i < 3 ? <><KwLead a={t(g[2][0])} b={t(g[2][1])} /><ul className="kw-sk" style={{ "--r": Math.ceil(g[3].length / 2) }}>{g[3].map(x => <li key={x}>{t(x)}</li>)}</ul><div className="et-enc"><p>{etLie(t(ET_ENC[i]))}</p></div></>
+    : <><KwLead a={t("Integrated authorship,")} b={t("a strategic advantage from insight to execution.")} /><div className="kw-why"><p>{t("Because the same person reads the archives, writes the strategy and directs the film, nothing is lost between understanding a Maison and expressing it. The insight drawn from research reaches the final image intact, without being rewritten by successive teams.")}</p><p>{t("Decisions are taken in one conversation instead of passing through a chain of approvals, which shortens every timeline and keeps costs legible. The Maison deals with a single interlocutor who answers for the whole, and confidential material never leaves that circle.")}</p></div><div className="et-enc"><p>{t(ET_ENC[3])}</p></div></>;
 }
 /* les quatre étapes sur un seul carré : on clique un nom, le fil se remplit, le trait d'or glisse sous le nom et le texte change */
 const ET_MOT = { en: ["Next step", "Previous step", "Back to the start"], fr: ["Étape suivante", "Étape précédente", "Revenir au début"], it: ["Passo successivo", "Passo precedente", "Torna all’inizio"], zh: ["下一步", "上一步", "回到开头"] };
@@ -3205,41 +3203,17 @@ const AG_TX = {
 };
 /* règles de la page : le nom n'est pas redit (la barre le porte), chaque chose est dite une seule fois ; l'écriture et la composition suivent la feuille À propos et les fiches de projet */
 const AgBouton = ({ A, onNav }) => <button className="ag-bt" onClick={() => { onNav && onNav("Contact"); window.scrollTo({ top: 0 }); }}><span>{A.cta}</span><EtFleche /></button>;
-/* la barre du haut se replie en route : on vise, puis, le défilement fini, on rectifie tant que la cible n'est pas à sa place, sauf si la personne a repris la main ; `trouve` peut ne rien rendre tant que la page d'arrivée n'est pas montée */
-const agVise = trouve => { let libre = true, y0 = -1, n = 0; const stop = () => { libre = false; };
-  const ecart = e => { const b = document.querySelector('nav.glass-nav'); return e.getBoundingClientRect().top - (b ? b.getBoundingClientRect().bottom : 90) - 14; };
-  const va = () => { const e = trouve(); if (e) window.scrollTo({ top: window.scrollY + ecart(e), behavior: "smooth" }); };
-  va(); ['wheel', 'touchstart', 'keydown'].forEach(k => window.addEventListener(k, stop, { once: true, passive: true }));
-  const t = setInterval(() => { if (!libre || ++n > 24) return clearInterval(t); const e = trouve(); if (!e) return; if (window.scrollY === y0) { if (Math.abs(ecart(e)) > 5) va(); else clearInterval(t); } y0 = window.scrollY; }, 220); };
-/* les cinq parties de la page, dans l'ordre du sommaire */
-const AG_PARTS = ["#ag-et", "#day-zone", "#ag-p1", "#ag-p2"];
-const agVers = i => agVise(() => document.querySelector(AG_PARTS[i]));
 /* le panneau de nuit : ce que propose la maison, en grand (les deux métiers en italique), puis pour qui ; une explication, puis le sommaire : chaque partie avec ce qu'on y trouve */
 const agItal = x => x.split("_").map((y, i) => i % 2 ? <em key={i}>{y}</em> : y);
-const AgHaut = ({ A, noms }) => <div className="ag-haut"><h1>{A.h1.split("|").map((x, i) => <span key={i} className={i ? "ag-h1b" : "ag-h1a"}>{agItal(x)}{" "}</span>)}</h1><p>{A.hp}</p>
-  <nav className="ag-som">{noms.map((n, i) => <button key={i} style={{ "--i": i }} onClick={() => agVers(i)}><span>{n}</span><em>{A.som[i]}</em><i>→</i></button>)}</nav></div>;
-/* le fil au bord de la fenêtre (grand écran) : les cinq parties, à la verticale comme « Haut de page » ; celle qu'on lit est à l'encre */
-function AgRail({ noms }) {
-  const [k, setK] = useState(-1);
-  useEffect(() => { let f = 0; const maj = () => { f = 0; const h = window.innerHeight; let c = -1; AG_PARTS.forEach((q, i) => { const e = document.querySelector(q); if (e && e.getBoundingClientRect().top < h * .5) c = i; }); setK(c); };
-    const sc = () => { if (!f) f = requestAnimationFrame(maj); }; window.addEventListener('scroll', sc, { passive: true }); window.addEventListener('resize', sc); maj();
-    return () => { window.removeEventListener('scroll', sc); window.removeEventListener('resize', sc); cancelAnimationFrame(f); }; }, []);
-  const zh = React.useContext(LangContext) === "zh";
-  return <nav className={"ag-rail" + (k >= 0 ? " on" : "") + (zh ? " zh" : "")}>{noms.map((n, i) => <button key={i} className={i === k ? "ici" : ""} onClick={() => agVers(i)}><b>{n}</b></button>)}</nav>;
-}
 /* le nom d'une planche, sous son numéro : celui du sommaire */
 const AgTitre = ({ nom, n }) => <h3 className="ag-pt">{n && <span className="ag-no">{n}</span>}{nom}</h3>;
 /* le point reste accroché au mot qui le précède ; il s'efface (sans libérer sa place, donc sans faire bouger la ligne) quand le mot suivant passe à la ligne */
 const agMots = el => { if (!el) return; const run = () => el.querySelectorAll('i').forEach(d => { const a = d.parentNode, b = a.nextElementSibling; d.style.visibility = (b && a.offsetTop === b.offsetTop) ? '' : 'hidden'; }); run(); setTimeout(run, 400); if (!el._kw) { el._kw = 1; window.addEventListener('resize', run); if (document.fonts && document.fonts.ready) document.fonts.ready.then(run); } };
-const AgMots = ({ l }) => <p className="ag-kw" ref={agMots}>{l.map((x, j) => <React.Fragment key={x}><span>{x}{j < l.length - 1 && <i>·</i>}</span>{" "}</React.Fragment>)}</p>;
-/* une table : le nom et, dessous, ce qui est remis ; en face, le texte (au téléphone : le nom, le texte, puis ce qui est remis) */
-const AgLignes = ({ l }) => <div className="ag-sv ag-ap">{l.map(([a, b, k], i) => <article key={a} style={{ "--i": i }}><h4>{a}</h4><p className="ag-tx">{b}</p>{k && <AgMots l={k} />}</article>)}</div>;
 /* les logos très gras sont un peu réduits, pour que tous pèsent le même poids */
 const AG_LOGO = { Havas: .8, McCann: .78, Bilan: .76, Mediobanca: .9, Chopard: .94 };
 const AgMur = () => <ul className="ag-mu ag-ap">{KEY_LOGOS.reduce((l, x) => l.concat(x[1]), []).map(([n, f, h], i) => <li key={n} style={{ "--i": i >> 1 }}><img src={f} alt={n} style={{ height: Math.round(h * 1.6 * (AG_LOGO[n] || 1)) + "px" }} /></li>)}</ul>;
 const AgContact = ({ A, t, onNav }) => <div className="ag-ct"><p>{t("Based in Paris. Working across France and internationally.")}</p><AgBouton A={A} onNav={onNav} /></div>;
 const AgDirection = ({ A, t, onNav }) => <div className="ag-dir"><p>{A.dir}</p><button onClick={() => { onNav && onNav("About"); window.scrollTo({ top: 0 }); }}><b>{t("About")}</b><i>→</i></button></div>;
-const AgPlanche = ({ nom, n, id, children }) => <section className="content-card light-card ag-pl" id={id}><AgTitre nom={nom} n={n} />{children}</section>;
 /* la barre du haut se replie au premier défilement : le texte garde sa place (--nav0 : la hauteur de la barre dépliée) */
 const useNav0 = () => useEffect(() => { const H = document.documentElement, N = document.querySelector("nav.glass-nav"); if (!N || !window.ResizeObserver) return; let l = 0, m = 0;
   const o = new ResizeObserver(() => { if (window.innerWidth !== l) { l = window.innerWidth; m = 0; } if (m && window.scrollY > 40) return; m = Math.max(m, N.getBoundingClientRect().height); H.style.setProperty("--nav0", m + "px"); }); o.observe(N);
@@ -3494,22 +3468,7 @@ function Accueil({ onNav }) {
     </div></section>
   </div>;
 }
-/* la page Direction du 30 décembre 2026 : un panneau de nuit (titre, texte, sommaire), puis Expertise, Services, Avantages et Clients, chacun sur sa feuille */
-function Page30({ onNav }) {
-  const { L, t, lang } = useRG(); const A = AG_TX[lang] || AG_TX.en, noms = [t("Expertise"), L.offers, L.atout, t("Clients")];
-  useArrivee(lang);
-  return (
-    <Calques nuit={<AgHaut A={A} noms={noms} />} titre={null} pad="50px 56px 54px" sansFleche
-      apres={<><AgPlanche nom={noms[2]} n="03" id="ag-p1">{A.avl.split("|").map((x, i) => <p key={i} className={"ag-ld" + (i ? " ag-th" : "")}>{agItal(x)}</p>)}<p className="ag-tx">{A.avp}</p><AgLignes l={A.app} /></AgPlanche>
-        <AgPlanche nom={noms[3]} n="04" id="ag-p2"><AgMur /><AgDirection A={A} t={t} onNav={onNav} /></AgPlanche><AgRail noms={noms} /></>}>
-      <div id="ag-et"><Etapes /></div>
-      <div id="ag-p0"><AgTitre nom={noms[1]} n="02" /><p className="ag-ld">{A.svl}</p><AgLignes l={A.sv} /></div>
-    </Calques>
-  );
-}
-/* ===== la page Direction : une seule chose à la fois, une seule écriture, rien de dit deux fois =====
-   Une seule feuille, devant la chapelle : les noms à gauche, le contenu à droite. */
-const DV_IM = ["/chapelle-soir.webp", "/chapelle-soir-t.webp"];
+/* ===== la page Direction ===== */
 /* pa le nom de la première partie, li ce que contient chaque partie, lt les langues (le rang Contact dit déjà Paris), ac et ar les images et leur source */
 const DV_TX = {
   en: { pa: "Overview" },
@@ -3520,31 +3479,13 @@ const DV_TX = {
 const DvListe = ({ l, c }) => <dl className={"dv-l " + (c || "")}>{l.map(([x, y]) => <div key={x}><dt>{x}</dt><dd>{y}</dd></div>)}</dl>;
 /* le contenu de chaque partie */
 function DvCorps({ i, A }) {
-  const no = A.no;
-  if (i === 0) return <><p className="dv-e">{A.pl}</p><p>{A.pp}</p><DvListe l={[no[0], no[1], no[4], no[5]]} c="deux" /></>;
   if (i === 1) return <Etapes />;
   if (i === 2) return <><p className="dv-e p">{A.svl}</p><dl className="dv-l sv">{A.sv.map(([x, y, z]) => <div key={x}><dt>{x}</dt><dd><p>{y}</p><p className="q" ref={agMots}>{z.map((m, j) => <React.Fragment key={m}><span>{m}{j < z.length - 1 && <i>·</i>}</span>{" "}</React.Fragment>)}</p></dd></div>)}</dl></>;
   const [a, b] = A.avl.split("|"); return <><p className="dv-e p">{a}</p><p className="dv-g">{agItal(b)}</p><p>{A.avp}</p><DvListe l={A.app} c="trois" /></>;
 }
-function PageDirection() {
-  const { L, t, lang } = useRG(), A = AG_TX[lang] || AG_TX.en, D = DV_TX[lang] || DV_TX.en, [k, setK] = useState(0), noms = useRef(null);
-  useNav0(); useArrivee(lang); useAv('ch', DV_IM, true);
-  /* sur un écran étroit, les noms passent sur une ligne, qui reste sous la barre pendant la lecture (.col : elle y est collée, et prend un fond) */
-  useEffect(() => { const n = noms.current, f = () => n.classList.toggle('col', window.innerWidth < 1100 && window.scrollY > 8 && n.getBoundingClientRect().top <= document.querySelector('nav.glass-nav').getBoundingClientRect().bottom + 1);
-    f(); window.addEventListener('scroll', f, { passive: true }); window.addEventListener('resize', f); return () => { window.removeEventListener('scroll', f); window.removeEventListener('resize', f); }; }, []);
-  /* changer de partie ramène à son début, juste sous les noms */
-  React.useLayoutEffect(() => { const n = noms.current; if (window.innerWidth >= 1100 || !n.classList.contains('col')) return;
-    window.scrollTo(0, n.previousElementSibling.getBoundingClientRect().bottom + window.scrollY + parseFloat(getComputedStyle(n).marginTop) - document.querySelector('nav.glass-nav').getBoundingClientRect().height); }, [k]);
-  return <div className="av dv dv-v2 page-wrap about-wrap">
-    <section className="dv-u"><div className="dv-f"><h1>{(RG[lang] || RG.en).ag}</h1>
-      <div className="dv-n" ref={noms} role="tablist">{[D.pa, t("Expertise"), L.offers, L.atout].map((n, i) => <button key={n} role="tab" aria-selected={i === k} className={i === k ? "ici" : ""} onClick={() => setK(i)}><span>{n}</span><EtFleche /></button>)}</div>
-      <div key={k} className="dv-t"><div className={"dv-c c" + k} role="tabpanel"><DvCorps i={k} A={A} /></div></div></div></section>
-  </div>;
-}
-/* ===== Direction, la colonne et le verre (Laura-Rachel, 2 janvier 2027, 18 h 02 : « en fait ton autre disposition était mieux mais plus ennuyeuse »), à l'essai à /direction?version=enrichie =====
+/* ===== Direction, la colonne et le verre (Laura-Rachel, 2 janvier 2027, 18 h 02 : « en fait ton autre disposition était mieux mais plus ennuyeuse ») =====
    La disposition en un écran : le titre et les cinq noms à gauche, toujours en vue ; ce que l'on lit, à droite.
    La richesse du 30 décembre : la chapelle en plein écran, des feuilles de verre, le fil d'or, la lune qui devient soleil à mesure que l'on descend. De jour et de nuit (html.nuit). */
-const DIRZ = /[?&]version=(enrichie|couleur)\b/.test(location.search), DIRZC = /[?&]version=couleur\b/.test(location.search); /* couleur : la chapelle en couleur à droite ; sinon très légère partout */
 /* la phase du jour, dessinée comme sur les autres pages */
 const diPhase = box => { const f = moonNow().el / 360, R = 40, c = 100, rx = (R * Math.abs(Math.cos(2 * Math.PI * f))).toFixed(2), wax = f < .5, gib = f > .25 && f < .75, lit = box.querySelector('.lit');
   if (lit) lit.setAttribute('d', 'M' + c + ' ' + (c - R) + ' A' + R + ' ' + R + ' 0 0 ' + (wax ? 1 : 0) + ' ' + c + ' ' + (c + R) + ' A' + rx + ' ' + R + ' 0 0 ' + (wax ? (gib ? 1 : 0) : (gib ? 0 : 1)) + ' ' + c + ' ' + (c - R) + 'Z'); };
@@ -3559,11 +3500,10 @@ function DirCiel({ onNav }) {
   const [k, setK] = useState(0), box = useRef(null), lune = useRef(null), soleil = useRef(null), fiche = useRef(null);
   useNav0(); useArrivee(lang);
   /* la barre claire et la chapelle de l'accueil ; à la première arrivée, le jour se lève */
-  useEffect(() => { const H = document.documentElement, c = ['av-pg', 'av-jo', 'dz-pg', ...(DIRZC ? ['dz-co'] : [])]; H.classList.add(...c); avFond.ouvre('jo av-fo-di', []); window.__jour = { a: 1e9, b: 2e9 }; window.dispatchEvent(new Event('scroll'));
-    const fo = document.querySelector('.av-fo-di'), o = fo && fo.querySelector('.o0'), v = fo && !DIRZC && fo.querySelector('.o1'), f = 'opacity 2.4s cubic-bezier(.4,.05,.3,1)'; let m = 0;
+  useEffect(() => { const H = document.documentElement, c = ['av-pg', 'av-jo', 'dz-pg']; H.classList.add(...c); avFond.ouvre('jo av-fo-di', []); window.__jour = { a: 1e9, b: 2e9 }; window.dispatchEvent(new Event('scroll'));
+    const fo = document.querySelector('.av-fo-di'), v = fo && fo.querySelector('.o1'), f = 'opacity 2.4s cubic-bezier(.4,.05,.3,1)'; let m = 0;
     /* très légère : elle paraît dans la lumière dès que son image est là ; la chapelle du soir n'est chargée qu'ensuite, pour la lecture de nuit */
-    if (v) { m = setTimeout(() => fo.classList.add('dz-so'), 3000); if (!calme() && !H.classList.contains('nuit')) { const g = new Image(); g.src = '/chapelle-jour-' + (window.innerWidth > 760 ? 'l' : 'tl') + '.webp'; if (!g.complete || !dzVu) { v.style.opacity = 0; const va = () => { v.getBoundingClientRect(); v.style.transition = f; v.style.opacity = ''; }; if (g.complete) va(); else g.onload = g.onerror = va; } } }
-    else if (o && !dzVu && !calme()) { o.style.opacity = 1; o.getBoundingClientRect(); o.style.transition = f; m = setTimeout(() => { o.style.transition = ''; }, 2500); } dzVu = 1;
+    if (v) { m = setTimeout(() => fo.classList.add('dz-so'), 3000); if (!calme() && !H.classList.contains('nuit')) { const g = new Image(); g.src = '/chapelle-jour-' + (window.innerWidth > 760 ? 'l' : 'tl') + '.webp'; if (!g.complete || !dzVu) { v.style.opacity = 0; const va = () => { v.getBoundingClientRect(); v.style.transition = f; v.style.opacity = ''; }; if (g.complete) va(); else g.onload = g.onerror = va; } } } dzVu = 1;
     return () => { clearTimeout(m); window.__jour = null; window.dispatchEvent(new Event('scroll')); avFond.ferme(); H.classList.remove(...c); }; }, []);
   /* en descendant : le nom de la partie que l'on lit, le filet qui avance sous lui, la lune puis le soleil, la lumière sur la chapelle */
   useEffect(() => { let f = 0; const B = box.current, V = [...B.querySelectorAll('.dz-v')], P = [...B.querySelectorAll('.dz-p')], rang = B.querySelector('.dz-n'), N = [...rang.children], barre = document.querySelector('nav.glass-nav'), borne = (x, a, b) => Math.min(b, Math.max(a, x)); B.querySelectorAll('.dz-l1').forEach(diPhase);
@@ -5029,7 +4969,7 @@ function App() {
       {(page === "Profile" || page === "Agence" || page === "About" || page === "Direction" || page === "Conferences" || page === "Writing" || String(page).startsWith("cat:")) && <><Astres page={page} /><LuneFiche /></>}
       <div className="site-main"><Transition page={page}>
         {page === "Profile" && <Accueil onNav={setPage} />}
-        {page === "Agence" && (DIR30 ? <Page30 onNav={setPage} /> : DIRZ ? <DirCiel onNav={setPage} /> : <PageDirection />)}
+        {page === "Agence" && <DirCiel onNav={setPage} />}
         {page === "About" && <About />}
         {page === "Direction" && <CreativeDirection onPdf={(url, label) => { setPdfUrl(url); setPdfLabel(label); }} go={setPage} />}
         {page === "Strategy" && <Strategie onNav={setPage} />}
