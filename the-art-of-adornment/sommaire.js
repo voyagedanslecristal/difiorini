@@ -12,13 +12,13 @@
   var RUB = ['heritage', 'diamonds', 'markets', 'maisons', 'clients'];
   var T = {
     fr: { so: 'Sommaire', fe: 'Fermer', ch: 'Rechercher un essai', une: 'À la une', rub: 'Les cinq <br>rubriques', enc: 'En regard', part: 'Hors-texte',
-      cv: ['En couverture', 'Cinq essais, un par rubrique'], op: 'Trois partis pris, hors rubriques', se: 'Cinq essais à lire d’abord' },
+      cv: ['En couverture', 'Cinq essais, un par rubrique'], op: 'Trois partis pris, hors rubriques', se: 'Cinq regards sur la parure' },
     en: { so: 'Contents', fe: 'Close', ch: 'Search the essays', une: 'Front page', rub: 'The five <br>sections', enc: 'Alongside', part: 'Plates',
-      cv: ['On the cover', 'Five essays, one from each section'], op: 'Three points of view, outside the sections', se: 'Five essays to read first' },
+      cv: ['On the cover', 'Five essays, one from each section'], op: 'Three points of view, outside the sections', se: 'Five views on adornment' },
     it: { so: 'Sommario', fe: 'Chiudi', ch: 'Cerca un saggio', une: 'Prima pagina', rub: 'Le cinque <br>sezioni', enc: 'A fronte', part: 'Fuori testo',
-      cv: ['In copertina', 'Cinque saggi, uno per sezione'], op: 'Tre prese di posizione, fuori sezione', se: 'Cinque saggi da leggere per primi' },
+      cv: ['In copertina', 'Cinque saggi, uno per sezione'], op: 'Tre prese di posizione, fuori sezione', se: 'Cinque sguardi sull’ornamento' },
     zh: { so: '目录', fe: '关闭', ch: '搜索文章', une: '头版', rub: '五个栏目', enc: '对页', part: '插页',
-      cv: ['封面', '五篇文章，每栏一篇'], op: '三篇立场鲜明的文章，不属任何栏目', se: '先读这五篇' }
+      cv: ['封面', '五篇文章，每栏一篇'], op: '三篇立场鲜明的文章，不属任何栏目', se: '五种视角看饰物' }
   };
   /* les encarts : le bloc de la une, son nom, sa phrase. Chaque nom mène à sa partie de la une : Laura-Rachel, 1er janvier 2027 à 13 h, après l'essai de pages dédiées, « il faut que ça amène comme initialement vers la partie de la page principale » */
   var EN = {
