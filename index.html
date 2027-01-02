@@ -9,7 +9,7 @@
   <meta name="description" content="Research, strategy and creation for jewellery and watchmaking Maisons. Laura-Rachel Dubos di Fiorini, Creative & Strategic Director, Art & Jewellery Historian. Selected works for De Beers, Cartier, and Chopard." />
   <!-- polices et bibliothèques servies par le site lui-même : la page ne dépend plus de serveurs tiers pour s'afficher -->
   <link rel="preload" href="/lib/fonts/eb-garamond-r-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link id="app-pre" rel="preload" as="script" href="/app/28349b08.js">
+  <link id="app-pre" rel="preload" as="script" href="/app/6de28e8f.js">
   <style>
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -595,7 +595,7 @@
   </style>
 
 <link rel="stylesheet" href="/registre.css?v=200">
-<link rel="stylesheet" href="/projets.css?v=7">
+<link rel="stylesheet" href="/projets.css?v=8">
 <style id="strip-css">
 /* ===== Bandeau supérieur : manchette en Garamond italique (langues à gauche, LinkedIn et courriel à droite) ===== */
 :root{--sth:41px}
@@ -2371,6 +2371,25 @@ const I18N = { fr: {
     c.style.setProperty('--gx',((mx-b.left)/b.width*100)+'%'); c.style.setProperty('--gy',((my-b.top)/b.height*100)+'%'); c.style.setProperty('--px',(mx-b.left)+'px'); c.style.setProperty('--py',(my-b.top)+'px'); },{passive:true}); })();
 const jl = (a, b) => { if (!b) return a; const x = String(a).toLowerCase(), y = String(b).toLowerCase().replace(/^(watch|view|voir|regarder)\s+/, ''); return x.includes(y) ? a : a + ' · ' + b; };
 const LangContext = React.createContext('en');
+/* 2 janvier 2027, 16 h 49, essai à l'adresse privée /creation?menu=<1-3>&projets=<1-3> : « ECRITURE FILM EDITORIAL IDENTITE DE MARQUE UNIVERS DIGITAUX CONFERENCE (ou propose des alternatives [...]). Il faut que tout ça soit en non italique.
+   Pour la partie Tous les projets, propose une mise en page où c'est sur plusieurs colonnes [...] et où on peut à nouveau classer par catégorie ». Sans ces paramètres, le site est inchangé. */
+const ESSAI = (() => { const q = new URLSearchParams(location.search), n = k => { const v = +q.get(k); return v >= 1 && v <= 3 ? v : 0; }, m = n("menu"), p = n("projets"); return { menu: m || (p ? 1 : 0), projets: p || (m ? 1 : 0) }; })();
+if (ESSAI.menu) document.documentElement.classList.add("crea");
+const CREA = ["Writing", "cat:Film", "cat:Editorial", "cat:Brand Identity", "cat:Digital Worlds", "Conferences"];
+const CREA_NOMS = {
+  1: { fr: ["Écriture", "Film", "Éditorial", "Identité de marque", "Univers digitaux", "Conférences"], en: ["Writing", "Film", "Editorial", "Brand Identity", "Digital Worlds", "Conferences"], it: ["Scrittura", "Film", "Editoriale", "Identità di marca", "Universi digitali", "Conferenze"], zh: ["写作", "影片", "出版", "品牌形象", "数字世界", "讲座"] },
+  2: { fr: ["Écrits", "Films", "Livres et images", "Identités de marque", "Univers digitaux", "Conférences"], en: ["Writings", "Films", "Books & Images", "Brand Identities", "Digital Worlds", "Conferences"], it: ["Scritti", "Film", "Libri e immagini", "Identità di marca", "Universi digitali", "Conferenze"], zh: ["文章", "影片", "书籍与图像", "品牌形象", "数字世界", "讲座"] },
+  3: { fr: ["Écriture", "Réalisation", "Édition", "Identité de marque", "Création digitale", "Conférences"], en: ["Writing", "Filmmaking", "Publishing", "Brand Identity", "Digital Creation", "Conferences"], it: ["Scrittura", "Regia", "Editoria", "Identità di marca", "Creazione digitale", "Conferenze"], zh: ["写作", "影片制作", "出版", "品牌形象", "数字创作", "讲座"] }
+};
+const creaNom = (k, lang) => { const i = CREA.indexOf(k), N = CREA_NOMS[ESSAI.menu]; return N && i >= 0 ? (N[lang] || N.en)[i] : null; };
+Object.assign(I18N.fr, { "The Project": "Le projet", "Sort by category": "Classer par catégorie", "See the page": "Voir la page" });
+Object.assign(I18N.it, { "The Project": "Il progetto", "Sort by category": "Ordinare per categoria", "See the page": "Vedi la pagina" });
+Object.assign(I18N.zh, { "The Project": "项目介绍", "Sort by category": "按类别浏览", "See the page": "查看页面" });
+if (ESSAI.menu) { /* ce projet n'avait pas de traduction */
+  Object.assign(I18N.fr, { "Film Series": "Série de films", "A series of short films following the natural diamond from rough to polished stone, in the cutting and polishing centres where De Beers diamonds are transformed. Each film portrays a country, its landscapes and the hands of the craftspeople who reveal the light held within the stone.": "Une série de courts films qui suivent le diamant naturel, de la pierre brute à la pierre polie, dans les centres de taille et de polissage où les diamants De Beers sont transformés. Chaque film dresse le portrait d'un pays, de ses paysages et des mains des artisans qui révèlent la lumière contenue dans la pierre." });
+  Object.assign(I18N.it, { "Film Series": "Serie di film", "A series of short films following the natural diamond from rough to polished stone, in the cutting and polishing centres where De Beers diamonds are transformed. Each film portrays a country, its landscapes and the hands of the craftspeople who reveal the light held within the stone.": "Una serie di brevi film che seguono il diamante naturale, dalla pietra grezza alla pietra lucidata, nei centri di taglio e lucidatura in cui i diamanti De Beers vengono trasformati. Ogni film ritrae un paese, i suoi paesaggi e le mani degli artigiani che rivelano la luce racchiusa nella pietra." });
+  Object.assign(I18N.zh, { "Film Series": "系列影片", "A series of short films following the natural diamond from rough to polished stone, in the cutting and polishing centres where De Beers diamonds are transformed. Each film portrays a country, its landscapes and the hands of the craftspeople who reveal the light held within the stone.": "一组短片，在戴比尔斯钻石切割与抛光的各个中心，追随天然钻石从原石到成品的历程。每部影片描绘一个国家、它的风景，以及工匠们揭示宝石内在光芒的双手。" });
+}
 function useT() { const lang = React.useContext(LangContext); return s => (lang !== 'en' && I18N[lang] && I18N[lang][s]) || s; }
 
 const SECTIONS = ["Profile", "Direction", "Research", "Writing", "Contact"];
@@ -2609,6 +2628,7 @@ const NAV_SUB = {
   Research: [["Research", "Library"], ["Studies", "Studies"]],
   Direction: [["Direction", "All Projects"]].concat(CAT_NAV, [["Conferences", "Conferences"], ["Writing", "Writing"]])
 };
+if (ESSAI.menu) NAV_SUB.Direction = [["Direction", "All Projects"]].concat(CREA.map(k => [k, k.replace("cat:", "")]));
 const navGroupe = p => p === "Research" || p === "Studies" ? "Research" : p === "Strategy" ? "Strategy" : p === "Direction" || p === "Conferences" || p === "Writing" || String(p).startsWith("cat:") ? "Direction" : null;
 /* la fenêtre des trois mots. 30 décembre, 13 h 59, sur la fenêtre réduite à un nom, une phrase et un bouton : « Il faut que tu ajoutes des choses, que tu enrichisses, que ce soit 1000 fois plus professionnel. »
    En tête, les trois mots numérotés, chacun avec son rôle (le vocabulaire d'Expertise : la source, la méthode, la forme) ; le fil d'or va de la marge jusqu'au mot ouvert, et l'on passe de l'un à l'autre.
@@ -2773,10 +2793,10 @@ function Nav({ current, onChange, lang, setLang }) {
       <span className="nav-stars" ref={starsRef} />
     </nav>
     <div className={"cd-bar" + (barKey ? " open" : "") + (scrolled ? " sc" : "") + " cd-" + barMem.current} onMouseEnter={survol(() => openDd(barMem.current))} onMouseLeave={survol(closeDd)}>
-      {barItems.map(([k, l], i) => { const n = barItems.length, cr = barMem.current === "Direction"; /* Création : les entrées nommées en italique, les cinq types entre deux filets */
+      {barItems.map(([k, l], i) => { const n = barItems.length, cr = barMem.current === "Direction" && !ESSAI.menu; /* Création : les entrées nommées en italique, les cinq types entre deux filets */
         return <React.Fragment key={k}>
-        <button className={(current === k ? "on" : "") + (cr && (i === 0 || i >= n - 2) ? " aw" : "")} onClick={() => { onChange(k); window.scrollTo({ top: 0, behavior: "smooth" }); }}>{tr(l)}</button>
-        {i < n - 1 && (cr && (i === 0 || i === n - 3) ? <span className="aw-rule" /> : <span className="dot">·</span>)}
+        <button className={(current === k ? "on" : "") + (cr && (i === 0 || i >= n - 2) ? " aw" : "")} onClick={() => { onChange(k); window.scrollTo({ top: 0, behavior: "smooth" }); }}>{creaNom(k, lang) || tr(l)}</button>
+        {i < n - 1 && (ESSAI.menu && i === 0 && barMem.current === "Direction" ? <span className="aw-rule" /> : cr && (i === 0 || i === n - 3) ? <span className="aw-rule" /> : <span className="dot">·</span>)}
       </React.Fragment>; })}
     </div>
     {mot && <MotSeuil mot={mot} aller={ouvreMot} lang={lang} onClose={() => setMot(null)} />}
@@ -3860,7 +3880,8 @@ function ProjetFenetre({ project, sections, start, maison, onClose }) {
           </div>}
           <div className="pj-page" key={x.k}>
             {x.long && <p className="pj-long">{x.long}</p>}
-            {x.pdf ? (FLIPBOOKS[x.pdf] ? <BookReader {...FLIPBOOKS[x.pdf]} /> : <PdfViewer url={x.pdf} />)
+            {x.projet ? <div className="pg-fiche"><ProjetFond project={x.projet} /><div><p className="pg-sous">{tr(x.projet.subtitle)}</p><p>{tr(x.projet.text)}</p><p className="pg-lieu">{[x.projet.locations, tr(x.projet.period)].filter(Boolean).join(", ")}</p></div></div>
+              : x.pdf ? (FLIPBOOKS[x.pdf] ? <BookReader {...FLIPBOOKS[x.pdf]} /> : <PdfViewer url={x.pdf} />)
               : x.video ? <div className="pj-video"><div style={{ width: 'min(100%, calc(58vh * ' + (x.video.ratio || '16 / 9') + '))' }}><VideoCorps url={x.video.url} ratio={x.video.ratio} label={x.nom} chapters={x.chapters} /></div></div>
               : x.mosaic ? <Mosaic bare {...x.mosaic} label={jl(tr(project.title), tr(x.mosaic.title))} />
               : <PlancheImages images={x.images} label={tr(project.title)} />}
@@ -4015,8 +4036,58 @@ function PageSection({ title, sub, items, isCreative, onPdf, sansFiltres, onGale
 const CONF_TITLES = ["Living Heritage Conferences", "Ukiyo-e: Art & Philosophy Conference"];
 const CONF_WORKS = CONF_TITLES.map(x => WRITINGS.find(w => w.title === x)).filter(Boolean);
 const STUDY_WORKS = WRITINGS.filter(w => !CONF_TITLES.includes(w.title));
+/* Tous les projets, sur plusieurs colonnes et classés par catégorie. 1 : trois colonnes ; 2 : deux colonnes avec le texte ; 3 : les catégories à gauche, les projets rangés sous chacune. */
+const PG_CAT = {
+  "Voyage through the Diamond Realm": ["cat:Film", "cat:Installation"], "Art Book on the Origins of Diamonds": ["cat:Editorial", "Writing"], "ORIGIN Brand Identity": ["cat:Brand Identity", "cat:Film", "cat:Editorial"], "ORIGIN Christmas Campaign": ["cat:Film"], "Diamond Cutting & Polishing Films": ["cat:Film"],
+  "Mythological Labyrinth Metaverse": ["cat:Digital Worlds", "Writing"], "The Panther Myth Film": ["cat:Film"], "Living Heritage Tarot": ["cat:Editorial"], "Living Heritage Cosmogony": ["cat:Digital Worlds"], "Living Heritage Conferences": ["Conferences"], "Ukiyo-e: Art & Philosophy Conference": ["Conferences"]
+};
+const PG_INTRO = "Creative direction begins with the research itself — every project is grounded in original research into history, art, sociology, anthropology, myths and tales. On this foundation, a creative vision takes shape and is carried independently through each stage of its production. From films and visuals to texts, motion design, illustrations, art books and installations, every element is conceived, written and produced by the same hand, ensuring a work of complete coherence from the first idea to the final result.";
+const PG_FILTRES = CREA.concat("cat:Installation");
+/* recadrages : sans les sous-titres ni les logos coupés au bas des extraits */
+const PG_CADRE = { "ORIGIN Brand Identity": " haut", "ORIGIN Christmas Campaign": " haut", "Diamond Cutting & Polishing Films": " haut", "Ukiyo-e: Art & Philosophy Conference": " gauche" };
+function PgCarte({ p, large, texte, onOpen }) {
+  const tr = useT(), f = PROJ_FOND[p.title] || {}, [vif, setVif] = useState(false);
+  const src = f.film ? "/extrait-" + f.film + ".jpg?v=2" : "/fond-" + f.img + ".jpg?v=2";
+  return (
+    <button className={"pg-c" + (large ? " large" : "")} onClick={() => onOpen(p)} onMouseEnter={survol(() => setVif(true))} onMouseLeave={survol(() => setVif(false))}>
+      <span className={"pg-im" + (PG_CADRE[p.title] || "")}><img src={src} alt="" loading="lazy" />{vif && f.film && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && <video src={"/extrait-" + f.film + ".mp4?v=2"} muted loop autoPlay playsInline />}</span>
+      <span className="pg-l"><span className="pg-t">{tr(p.title)}</span><span className="pg-m">{p.house || tr(p.publication)}</span></span>
+      <span className="pg-s">{tr(p.subtitle)}</span>
+      {texte && <span className="pg-x">{tr(p.text)}</span>}
+    </button>);
+}
+function ProjetsGrille({ onPage }) {
+  const tr = useT(), lang = React.useContext(LangContext), V = ESSAI.projets, r = useReveal(2, 80);
+  const [f, setF] = useState(null), [ouvert, setOuvert] = useState(null), feuille = React.useRef(null);
+  /* un choix fait en bas de page ramène au début de la feuille */
+  const choisir = k => { setF(k); const e = feuille.current, b = document.querySelector(".cd-bar"); if (!e || !b) return; const y = e.getBoundingClientRect().top - b.getBoundingClientRect().bottom; if (y < 0) window.scrollTo({ top: Math.max(0, window.scrollY + y - 12) }); };
+  const tous = CREATIVE_WORKS.concat(CONF_WORKS), nom = k => creaNom(k, lang) || tr(k.replace("cat:", ""));
+  const vus = f ? tous.filter(p => PG_CAT[p.title].includes(f)) : tous;
+  const carte = (p, large) => <PgCarte key={p.title} p={p} large={large} texte={V === 2} onOpen={setOuvert} />;
+  const sections = ouvert && [{ k: "projet", genre: "texte", nom: tr("The Project"), projet: ouvert }].concat(projSections(ouvert, tr));
+  const filtres = (
+    <div className="pg-f" role="group" aria-label={tr("Sort by category")}>
+      <button className={f ? "" : "on"} aria-pressed={!f} onClick={() => choisir(null)}>{tr("All")}</button>
+      {PG_FILTRES.map(k => <button key={k} className={f === k ? "on" : ""} aria-pressed={f === k} onClick={() => choisir(k)}>{nom(k)}</button>)}
+    </div>);
+  const groupes = PG_FILTRES.map(k => [k, tous.filter(p => PG_CAT[p.title][0] === k)]).filter(g => g[1].length);
+  return (
+    <div className={"page-wrap pg pg-" + V} style={{ maxWidth: "1240px", margin: "72px auto 0", padding: "104px 32px 120px" }}>
+      {ouvert && <ProjetFenetre project={ouvert} sections={sections} start={0} maison={ouvert.house || tr(ouvert.publication)} onClose={() => setOuvert(null)} />}
+      <div className="page-head" style={fa(r, 0)}><h2>{tr("Projects")}</h2><p>{tr(PG_INTRO)}</p></div>
+      <div ref={feuille} className="content-card light-card pg-feuille" style={fa(r, 1)}>
+        {filtres}
+        <div className="pg-corps" key={f || "tous"}>
+          {V === 3 && !f ? groupes.map(([k, ps]) => <section key={k}><h3>{nom(k)}</h3><div className="pg-g">{ps.map(p => carte(p, ps.length % 2 === 1 && p === ps[0]))}</div></section>)
+            : <div className="pg-g">{vus.map((p, i) => carte(p, !f && i === 0))}</div>}
+          {f && <button className="pg-v" onClick={() => onPage(f)}>{tr("See the page")} {nom(f)}<i aria-hidden="true">→</i></button>}
+        </div>
+      </div>
+    </div>);
+}
 function CreativeDirection({ onPdf, onGalerie }) {
-  return <PageSection title="Projects" sub="Creative direction begins with the research itself — every project is grounded in original research into history, art, sociology, anthropology, myths and tales. On this foundation, a creative vision takes shape and is carried independently through each stage of its production. From films and visuals to texts, motion design, illustrations, art books and installations, every element is conceived, written and produced by the same hand, ensuring a work of complete coherence from the first idea to the final result." items={CREATIVE_WORKS.concat(CONF_WORKS)} isCreative onPdf={onPdf} onGalerie={onGalerie} />;
+  if (ESSAI.projets) return <ProjetsGrille onPage={k => onGalerie(k.replace("cat:", ""), k)} />;
+  return <PageSection title="Projects" sub={PG_INTRO} items={CREATIVE_WORKS.concat(CONF_WORKS)} isCreative onPdf={onPdf} onGalerie={onGalerie} />;
 }
 function Studies({ onPdf }) {
   return <PageSection title="Studies" sub="Research is the ground on which every project stands. Each study draws on art history, mythology, philosophy, anthropology and the sociology of luxury, and returns to the primary sources (archives, treatises, myths and works of art) to retrace the meaning of an adornment or a symbol across centuries and cultures. From this patient inquiry emerges a body of knowledge that a Maison can claim as its own, giving a brand or a collection the depth and legitimacy of its origins, and offering creation a foundation it can build upon for years to come." items={STUDY_WORKS} isCreative={false} onPdf={onPdf} sansFiltres />;
@@ -4391,7 +4462,7 @@ function TextsEssays() {
         : <div key={a.grow} className={"wgrow g-tree" + (grow.on && grow.src === a.grow ? " on" : "")}><img className="wcm" src={a.grow} alt="" /></div>)}
         </>, document.body)}
       <div style={fa(r, 0)}>
-        <div className="wheadrow"><h2 className="whead" style={{ fontFamily: "'EB Garamond',serif", fontSize: "72px", lineHeight: 1, fontWeight: 400, color: "#2c2622", margin: 0, fontStyle: "italic" }}>{tr("Writing")}</h2><p className="wchap">{tr("Art criticism and essays, from Géricault to Turrell")}</p></div>
+        <div className="wheadrow"><h2 className="whead" style={{ fontFamily: "'EB Garamond',serif", fontSize: "72px", lineHeight: 1, fontWeight: 400, color: "#2c2622", margin: 0, fontStyle: ESSAI.menu ? "normal" : "italic" }}>{creaNom("Writing", React.useContext(LangContext)) || tr("Writing")}</h2><p className="wchap">{tr("Art criticism and essays, from Géricault to Turrell")}</p></div>
       </div>
       <div className="wgrid" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gridAutoRows: "300px", gridAutoFlow: "row dense", background: "#ede5d6", outline: "0.6px solid rgba(24,20,16,0.85)", position: "relative" }}>
         {TEXTS.map((article, i) => {
@@ -4608,7 +4679,7 @@ function CategoryPage({ cat, onCat }) {
   return (
     <div className="page-wrap catpage" style={{ maxWidth: "1180px", margin: "72px auto 0", padding: "80px 32px 120px" }}>
       <div className="page-head" style={fa(r, 0)}>
-        <h2 style={{ fontStyle: "italic", fontSize: "64px" }}>{tr(cat)}</h2>
+        <h2 style={{ fontStyle: ESSAI.menu ? "normal" : "italic", fontSize: "64px" }}>{creaNom("cat:" + cat, React.useContext(LangContext)) || tr(cat)}</h2>
         <p>{tr(CAT_INTRO[cat])}</p>
       </div>
       {cat === "Film"
@@ -4745,7 +4816,7 @@ function App() {
         {page === "Profile" && <Accueil onNav={setPage} />}
         {page === "Agence" && <PageDirection onNav={setPage} />}
         {page === "About" && <About />}
-        {page === "Direction" && <CreativeDirection onPdf={(url, label) => { setPdfUrl(url); setPdfLabel(label); }} onGalerie={c => { setPage("cat:" + c); window.scrollTo({ top: 0, behavior: "smooth" }); }} />}
+        {page === "Direction" && <CreativeDirection onPdf={(url, label) => { setPdfUrl(url); setPdfLabel(label); }} onGalerie={(c, k) => { setPage(k || "cat:" + c); window.scrollTo({ top: 0, behavior: "smooth" }); }} />}
         {page === "Strategy" && <Strategie onNav={setPage} />}
         {page === "Studies" && <Studies onPdf={(url, label) => { setPdfUrl(url); setPdfLabel(label); }} />}
         {page === "Conferences" && <Conferences onPdf={(url, label) => { setPdfUrl(url); setPdfLabel(label); }} />}
@@ -4792,7 +4863,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(<App />);
       document.addEventListener('mouseover', function(e){
         const on=!!(e.target.closest && e.target.closest(LNK));
         cp.setAttribute('fill', on ? col : 'none');
-        cur.classList.toggle('lnk', on);
+        cur.classList.toggle('lnk', on); cur.classList.toggle('mot', !!(e.target.closest && e.target.closest('.crea .cd-bar button,.crea .nav-right button,.crea .pg-f button')));
         cur.classList.toggle('wc', !!(e.target.closest && e.target.closest('.wcard')));
       });
       document.addEventListener('mouseleave', function(){ cp.setAttribute('fill','none'); cur.classList.remove('lnk'); cur.classList.remove('wc'); });
