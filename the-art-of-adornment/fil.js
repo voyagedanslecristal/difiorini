@@ -21,6 +21,9 @@
      des onglets de papier tenus au bord de la fenêtre, un par rubrique, un blanc entre eux ; l'ouvert passe en ivoire, avance un peu et porte son encart.
      Refusés : les onglets ronds et ombrés, les fiches en biais, les encoches, les petites étiquettes droites, le trait continu, la feuille ondulée, les onglets qui se touchent. */
   var D = { u: { y: 0, v: 0, b: 1 } }, O = [];
+  var SV = -1, K = { u: { y: 0, v: 0, b: 0 }, n: -1 };   /* l'onglet survolé (2 janvier, « quand on survole un menu qui n'est pas ouvert, il doit légèrement s'ouvrir ») : il avance, s'éclaire, et laisse paraître la tranche de son encart */
+  function survol(n) { if (n === SV) return; SV = n; O.forEach(function (o, k) { var p = P[k]; if (!p) return; var s = k === n && !o.on; if (!o.on) o.w.b = s ? 33 : 27; o.v.classList.toggle('sv', s); p.m.x.classList.toggle('sv', s); }); var a = n >= 0 && O[n] && !O[n].on && P[n].e.length; if (a) { if (K.n !== n) { K.n = n; K.u.y = K.u.v = 0; } } K.u.b = a ? 1 : 0; D.neuf = true; }
+  function perche() { var o = O[K.n], u = K.u.y, d = o && !o.on && u > .01 ? penche(o.f.y - 34, o.f.y + 2 + 9 * u, 21.5, 8, 6) : ''; if (K.v) for (var b = K.v.firstChild; b; b = b.nextSibling) b.setAttribute('d', d); }
   var la = false;   /* est-on dans l'encart même ? son onglet s'éclaire alors (1er janvier, 18 h 48) */
   window.TAOA_SEUIL = function () { return large.matches ? innerHeight * .45 : B.nav.getBoundingClientRect().height + 110; };
   var R = ['heritage', 'diamonds', 'markets', 'maisons', 'clients'], EN = [
@@ -111,14 +114,16 @@
     if (!O.length) {
       var sv = ax.insertBefore(document.createElementNS(ns, 'svg'), ax.firstChild); sv.setAttribute('class', 'fv-t');
       
-      D.v = sv.appendChild(document.createElementNS(ns, 'g')); D.v.setAttribute('class', 'fv-en'); ['fv-of', 'fv-li'].forEach(function (c) { D.v.appendChild(document.createElementNS(ns, 'path')).setAttribute('class', c); });
-      P.concat([null]).forEach(function (p) { var v = sv.appendChild(document.createElementNS(ns, 'g')); ['fv-of', 'fv-on', 'fv-li'].forEach(function (c) { v.appendChild(document.createElementNS(ns, 'path')).setAttribute('class', c); }); if (p) v.addEventListener('click', function () { aller(p); }); O.push({ v: v, t: { y: 0, v: 0 }, f: { y: 0, v: 0 }, w: { y: 0, v: 0 } }); });
+      sv.innerHTML = '<defs><linearGradient id="fvp"><stop offset="0" stop-color="#E9DFCD"/><stop offset=".45" stop-color="#F0E8D9"/><stop offset="1" stop-color="#F5EFE3"/></linearGradient><linearGradient id="fvo"><stop offset="0" stop-color="#F4EDDF"/><stop offset=".5" stop-color="#FBF7EE"/><stop offset="1" stop-color="#FFFDF8"/></linearGradient><linearGradient id="fvb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".3" stop-color="#fff" stop-opacity=".55"/><stop offset=".72" stop-color="#8A7558" stop-opacity=".16"/><stop offset="1" stop-color="#6B5439" stop-opacity=".42"/></linearGradient><linearGradient id="fve" gradientUnits="userSpaceOnUse" x1="0" x2="0"><stop offset="0" stop-color="#7A6446" stop-opacity=".3"/><stop offset=".4" stop-color="#7A6446" stop-opacity=".1"/><stop offset="1" stop-color="#7A6446" stop-opacity="0"/></linearGradient></defs>';
+      K.v = sv.appendChild(document.createElementNS(ns, 'g')); K.v.setAttribute('class', 'fv-en'); ['fv-of', 'fv-li'].forEach(function (c) { K.v.appendChild(document.createElementNS(ns, 'path')).setAttribute('class', c); });
+      D.v = sv.appendChild(document.createElementNS(ns, 'g')); D.v.setAttribute('class', 'fv-en'); ['fv-of', 'fv-om', 'fv-li'].forEach(function (c) { D.v.appendChild(document.createElementNS(ns, 'path')).setAttribute('class', c); });
+      P.concat([null]).forEach(function (p) { var v = sv.appendChild(document.createElementNS(ns, 'g')); ['fv-of', 'fv-on', 'fv-li'].forEach(function (c) { v.appendChild(document.createElementNS(ns, 'path')).setAttribute('class', c); }); if (p) { v.addEventListener('click', function () { aller(p); }); [v, p.m.x].forEach(function (x) { x.onpointerenter = function (ev) { if (ev.pointerType === 'mouse') { clearTimeout(K.t); survol(P.indexOf(p)); } }; x.onpointerleave = function () { clearTimeout(K.t); K.t = setTimeout(function () { survol(-1); }, 60); }; }); } O.push({ v: v, t: { y: 0, v: 0 }, f: { y: 0, v: 0 }, w: { y: 0, v: 0 } }); });
     }
     var c = Math.min(16, (g - Math.min(9, g * .3)) / 2);
     O.forEach(function (o, n) {
       var p = P[n], on = p ? n === I && !V : !!V, m = p ? p.m : V ? Q[V - 1].o : null, e = on && p && p.e[J]; o.on = on; if (!m) { o.w.b = 0; o.t.b = X + 10; o.f.b = X + 26; } else {
-        o.t.b = m.b - (p ? c : Math.min(10, c)); o.h = c; o.f.b = m.b + m.h + c + (sans && !p ? 6 : 0); o.w.b = on ? sans && !p ? 54 : 30 : 27; }
-      o.v.setAttribute('class', (on ? 'on' : '') + (m ? '' : ' no'));
+        o.t.b = m.b - (p ? c : Math.min(10, c)); o.h = c; o.f.b = m.b + m.h + c + (sans && !p ? 6 : 0); o.w.b = on ? sans && !p ? 54 : 31 : n === SV ? 33 : 27; }
+      o.v.setAttribute('class', (on ? 'on' : '') + (m ? '' : ' no') + (n === SV && !on ? ' sv' : '')); if (p) p.m.x.classList.toggle('sv', n === SV && !on);
     });
     var en = !V && P[I].e[J], cl = I + '/' + J + '/' + V + sans; D.sans = sans; D.w = 21.5; if (en) D.l = sans ? en.o.h + 2 * c + 9 : en.o.b + en.o.h + c - 5 - (P[I].m.b + P[I].m.h + c); if (D.cl !== cl) { D.cl = cl; D.u.y = D.u.v = 0; D.u.b = 1; } D.neuf = true;
     /* l'ouvert, devant tous ; en fenêtre basse, celui de la visite dépasse derrière Homo adornatus */
@@ -135,6 +140,7 @@
     if (e && u > .002) { var sans = D.sans, f = o.f.y, w = o.w.y;
       if (sans) d = penche(o.t.y + 2, Math.max(o.f.y - 2, o.t.y + 2 + D.l), w - 4 + 24 * u, 9, 6); else d = penche(f - 34, f + 2 + D.l * u, D.w, 8, 6); }
     D.v.setAttribute('class', 'fv-en' + (la ? ' ici' : ''));
+    var oe = q('#fve', ax); if (oe && o) { var ha = D.sans; oe.setAttribute('x1', ha ? o.w.y - 2 : 0); oe.setAttribute('x2', ha ? o.w.y + 9 : 0); oe.setAttribute('y1', ha ? 0 : o.f.y - 10); oe.setAttribute('y2', ha ? 0 : o.f.y + 9); }
     for (var b = D.v.firstChild; b; b = b.nextSibling) b.setAttribute('d', d);
   }
   function f2(x) { return x.toFixed(2); }
@@ -172,7 +178,7 @@
     /* en route par transform, à l'arrivée par top : au repos, un texte ordinaire */
     M.forEach(function (o) { if (o.fixe) return; if (glisse(o, dt) || !pose) { var la = o.y === o.b; o.x.style.top = la ? o.b + 'px' : '0'; o.x.style.transform = la ? 'none' : 'translate(0,' + o.y.toFixed(2) + 'px)'; } });
     O.forEach(function (o) { if (!pose) ['t', 'f', 'w'].forEach(function (k) { o[k].y = o[k].b; o[k].v = 0; }); var z = [glisse(o.t, dt), glisse(o.f, dt), glisse(o.w, dt)]; if (z[0] || z[1] || z[2] || !pose || o.vu !== o.on) { o.vu = o.on; trace(o); D.neuf = true; } });
-    if (!pose) { D.u.y = 1; D.u.v = 0; } var gu = glisse(D.u, dt); if (gu || D.neuf) { D.neuf = false; deplie(); }
+    if (!pose) { D.u.y = 1; D.u.v = 0; } var gu = glisse(D.u, dt); if (glisse(K.u, dt) || gu || D.neuf) { D.neuf = false; deplie(); perche(); }
     var a = glisse(G[0], dt), b = glisse(G[1], dt); if (a || b || !pose) rouge.style.transform = 'translate(0,' + G[0].y.toFixed(2) + 'px) scaleY(' + Math.max(0, G[1].y - G[0].y).toFixed(2) + ')'; pose = true;
   }
   function haut(e) { return (q(':scope > .gp-fe', e) || e).getBoundingClientRect().top; }
