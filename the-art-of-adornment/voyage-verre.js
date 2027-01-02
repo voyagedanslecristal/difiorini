@@ -15,8 +15,6 @@
     'vec3 mat(vec3 c,vec2 p,vec4 C,float M,float n){vec3 W=vec3(1.,.988,.955);vec2 h=C.zw/D,q=(p-C.xy)/D;float u=q.x/h.x*.5+.5,t=q.y+h.y,b=h.y-q.y,g=q.x+h.x,r=h.x-q.x,l=dot(c,vec3(.333)),T=max(.8,1./D);' +
     /* le fond garde ses formes et ses couleurs ; il s'éclaire d'autant plus qu'il est sombre, pour que les lettres noires se lisent */
     'float L=clar(p);c=clamp(vec3(l)+(c-l)*1.55,0.,1.);c=mix(c,W,mix(.67,.18,smoothstep(.10,.88,L))+.10*M);' +
-    /* deux reflets de fenêtre en biais, nets d'un côté, fondus de l'autre */
-    'float x=q.x+q.y*.55+h.x,e1=x-h.x*.52,e2=x-h.x*1.60;float s=smoothstep(0.,1.2,e1)*(1.-smoothstep(0.,h.x*.52,e1))*.27+smoothstep(0.,1.2,e2)*(1.-smoothstep(0.,h.x*.20,e2))*.18;c=mix(c,W,s);' +
     /* la tranche : lumière en haut et à gauche, un peu d'ombre verte en bas et à droite, puis le fil de lumière */
     'c=mix(c,vec3(1.),.42*exp(-t/2.6)+.26*exp(-g/2.6));c*=1.-(.16*exp(-max(b-1.,0.)/2.4)+.10*exp(-max(r-1.,0.)/2.4))*vec3(1.,.82,.90);' +
     'float e=min(min(g,r),min(t,b));return mix(c,vec3(1.),(.72+.26*exp(-pow((u-.22)/.25,2.))*step(t,b)+.2*exp(-pow((u-.72)/.2,2.))*step(b,t))*(1.-smoothstep(T-.5/D,T+.5/D,e)));}' +
