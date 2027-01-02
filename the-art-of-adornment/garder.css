@@ -1,0 +1,28 @@
+/* Les gestes de l'espace personnel dans les essais (garder.js). Les encres suivent celles de l'essai, de jour comme de nuit. */
+.gd-o{float:right;display:flex;gap:26px;margin:4px 26px 0 0}
+.gd-o button,.gd-b{font:400 9px/1.4 Outfit,'Noto Sans SC',sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:var(--ink);background:none;border:0;border-bottom:1px solid currentColor;padding:3px 0;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:7px;transition:color .2s}
+.gd-s i{font-style:normal}.gd-s svg{flex:none;width:8px;height:11px;margin-top:-1px}
+.gd-s[aria-pressed=true] svg{fill:currentColor;color:var(--ac,#A12C1C)}
+:is(.gd-o button,.gd-b):hover{color:var(--ac,#A12C1C)}
+:is(.gd-o,.gd-b,.gd-p,.gd-m) :focus-visible,.gd-b:focus-visible{outline:1.5px solid var(--ac,#A12C1C);outline-offset:3px}
+/* dans la barre de lecture, après le temps qui reste */
+.lc-bd .gd-b{pointer-events:auto;border:0;padding:8px 0;font-size:12.5px;letter-spacing:0;text-transform:none;color:var(--ink);margin-left:6px}.lc-bd .gd-b svg{width:9px;height:12px}
+.lc-bd>div>b{flex:1}
+/* la barre sous la phrase choisie : elle contient aussi la carte, dont le bouton d'origine s'efface */
+html.gd .lc-bc{visibility:hidden;pointer-events:none}
+.gd-p{position:absolute;z-index:99;display:flex;background:#26221E;color:#F4EFE6;font:500 14px/1 Outfit,'Noto Sans SC',sans-serif}.gd-p[hidden]{display:none}
+.gd-p>button,.gd-p>span{all:unset;padding:14px 17px;cursor:pointer;white-space:nowrap}.gd-p>span{cursor:default}.gd-p>button+button{border-left:.5px solid rgba(244,239,230,.32)}.gd-p>button:hover{background:#A12C1C;color:#F4EFE6}
+.gd-p.ed{background:#FDFAF3;color:#26221E;border:.5px solid rgba(38,34,30,.35);box-shadow:0 18px 34px -22px rgba(60,45,25,.55);padding:16px;width:min(400px,calc(100vw - 24px))}.gd-p form{width:100%;display:grid;gap:12px;justify-items:end}
+.gd-p textarea{width:100%;font:400 18px/1.4 'EB Garamond','Noto Serif SC',serif;color:#26221E;background:none;border:0;border-bottom:1px solid #26221E;border-radius:0;padding:4px 0 8px;resize:none;outline:0!important}.gd-p ::placeholder,.gd-m ::placeholder{color:#5F554B;opacity:1;font-style:italic}
+.gd-p form button,.gd-m form button{font:400 13.5px/1 Outfit,'Noto Sans SC',sans-serif;background:#26221E;color:#FDFAF3;border:0;padding:0 18px;height:38px;cursor:pointer}:is(.gd-p,.gd-m) form button:hover{background:#A12C1C}
+html.lc-nuit .gd-p:not(.ed){background:#F0E8DA;color:#0C1924}html.lc-nuit .gd-p>button+button{border-color:rgba(12,25,36,.3)}
+.gd-m{position:absolute;z-index:99;width:min(320px,calc(100vw - 24px));background:#FDFAF3;color:#26221E;border:.5px solid rgba(38,34,30,.35);box-shadow:0 18px 34px -22px rgba(60,45,25,.55);padding:16px 18px 18px;font:400 18px/1.3 'EB Garamond','Noto Serif SC',serif;max-height:60vh;overflow:auto}
+.gd-m label{display:flex;gap:11px;align-items:center;padding:6px 0;cursor:pointer;overflow-wrap:anywhere}.gd-m input[type=checkbox]{width:15px;height:15px;margin:0;flex:none;accent-color:#A12C1C}
+.gd-m form{display:flex;gap:10px}.gd-m label+form{margin-top:10px;padding-top:14px;border-top:.5px solid rgba(38,34,30,.2)}.gd-m input[type=text]{flex:1;min-width:0;height:38px;font:inherit;font-size:17px;color:inherit;border:0;border-bottom:1px solid #26221E;border-radius:0;background:none;padding:0;outline:0}.gd-m input[type=text]:focus{border-color:#A12C1C}
+::highlight(gd){background-color:rgba(190,152,92,.36)}html.lc-nuit ::highlight(gd){background-color:rgba(150,178,196,.3)}
+/* la taille du texte, réglée dans l'espace personnel */
+html[data-gd-t=g] #host .pv-ar .pv-tx>p:not(.xg){font-size:calc(17px*1.14)}html[data-gd-t=p] #host .pv-ar .pv-tx>p:not(.xg){font-size:calc(17px*.9)}
+@media (max-width:760px){.gd-o{float:none;clear:both;margin:0 0 32px;gap:28px}.lc-bd .gd-b i{display:none}.lc-bd .gd-b{margin:0;padding:8px 2px}.gd-p>button,.gd-p>span{padding:14px 15px}}
+@media print{.gd-o,.gd-b,.gd-p,.gd-m{display:none!important}}
+/* de nuit, « Sommaire », « Votre compte » et la langue restaient à l'encre sur le bleu */
+html.lgu.lc-nuit.lc-on body nav.tb.tb.tb .hd-1 .tb-l :is(.cp-h,.lg-t),html.sm.lc-nuit.lc-on body nav.tb.tb.tb.tb .hd-s .sm-w{color:var(--n-i)!important}

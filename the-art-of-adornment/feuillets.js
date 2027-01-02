@@ -11,7 +11,7 @@
    La langue est celle choisie sur la revue (taoa-lang). Anglais, italien et chinois : traductions de Claude, à relire. */
 (function () {
   'use strict';
-  var H = document.documentElement, PG = H.getAttribute('data-pg') || 'index', M = document.querySelector('main'), DOM = 'adornment.art', MAJ = { mentions: [2027, 1, 1], confidentialite: [2026, 12, 29], credits: [2026, 12, 30], ventes: [2027, 1, 1] };
+  var H = document.documentElement, PG = H.getAttribute('data-pg') || 'index', M = document.querySelector('main'), DOM = 'adornment.art', MAJ = { mentions: [2027, 1, 1], confidentialite: [2027, 1, 2], credits: [2026, 12, 30], ventes: [2027, 1, 1] };
   var RUB = ['heritage', 'diamonds', 'markets', 'maisons', 'clients'];
   var TX = {
     fr: { une: 'À la une', t: { index: 'Index', mentions: 'Mentions légales', confidentialite: 'Confidentialité', credits: 'Crédits des images' },
@@ -30,7 +30,7 @@
         ['Signaler une erreur', ['Une erreur, une attribution à corriger, un contenu à signaler : {ed}.']]]],
       confidentialite: ['Ce que le site enregistre, et ce qu’il ne fait pas.', [
         ['Ni cookie ni mesure d’audience', ['Ce site ne dépose aucun cookie, ne mesure pas son audience et ne contient ni publicité ni traceur.']],
-        ['Dans votre navigateur', ['Pour votre confort, le site garde en mémoire dans votre navigateur, et nulle part ailleurs, la langue choisie et quelques réglages d’affichage. Ces informations ne sont transmises à personne ; elles s’effacent depuis les réglages de votre navigateur.']],
+        ['Dans votre navigateur', ['Pour votre confort, le site garde en mémoire dans votre navigateur, et nulle part ailleurs, la langue choisie et quelques réglages d’affichage. Ces informations ne sont transmises à personne ; elles s’effacent depuis les réglages de votre navigateur.', 'Si vous vous servez de « Votre compte », les essais enregistrés, les collections, les passages et leurs notes, les mots, les pierres et l’historique de lecture sont gardés de la même façon, sur votre seul appareil. L’historique commence avec le premier essai enregistré et se désactive à tout moment. La page <a href="../votre-compte/#reglages">Réglages et données</a> permet d’en prendre une copie ou de tout effacer.']],
         ['Hébergement et services tiers', ['Les pages sont servies par GitHub Pages : comme tout hébergeur, GitHub reçoit l’adresse IP de chaque visiteur et peut la conserver dans ses journaux techniques.', 'Certains caractères typographiques sont chargés depuis Google Fonts, qui reçoit alors cette même adresse. Les liens de partage vers LinkedIn et X ne transmettent rien tant que vous ne les suivez pas.']],
         ['Vos messages', ['Si vous écrivez à la revue, votre adresse et votre message ne servent qu’à vous répondre ; ils ne sont ni cédés ni utilisés à d’autres fins.', 'Vous pouvez en demander la communication, la correction ou l’effacement à {ed} et, en cas de difficulté, saisir la CNIL (cnil.fr).']]]],
       credits: ['D’où viennent les œuvres reproduites dans la revue.', [
@@ -54,7 +54,7 @@
         ['Reporting an error', ['An error, an attribution to correct, content to report: {ed}.']]]],
       confidentialite: ['What the site records, and what it does not do.', [
         ['No cookies, no audience measurement', ['This site sets no cookies, does not measure its audience and contains neither advertising nor trackers.']],
-        ['In your browser', ['For your convenience, the site keeps in your browser, and nowhere else, the language you chose and a few display settings. This information is sent to no one; you can erase it from your browser settings.']],
+        ['In your browser', ['For your convenience, the site keeps in your browser, and nowhere else, the language you chose and a few display settings. This information is sent to no one; you can erase it from your browser settings.', 'If you use “Your account”, the essays you save, the collections, the passages and their notes, the words, the stones and the reading history are kept in the same way, on your device alone. The history starts with the first essay saved and can be switched off at any time. The <a href="../votre-compte/#reglages">Settings and data</a> page lets you take a copy or erase everything.']],
         ['Hosting and third-party services', ['The pages are served by GitHub Pages: like any host, GitHub receives each visitor’s IP address and may keep it in its technical logs.', 'Some typefaces are loaded from Google Fonts, which then receives the same address. The sharing links to LinkedIn and X transmit nothing until you follow them.']],
         ['Your messages', ['If you write to the review, your address and your message are used only to answer you; they are neither passed on nor used for any other purpose.', 'You may ask to see, correct or erase them at {ed} and, if a difficulty remains, contact the French data protection authority, the CNIL (cnil.fr).']]]],
       credits: ['Where the works reproduced in the review come from.', [
@@ -78,7 +78,7 @@
         ['Segnalare un errore', ['Un errore, un’attribuzione da correggere, un contenuto da segnalare: {ed}.']]]],
       confidentialite: ['Che cosa il sito registra, e che cosa non fa.', [
         ['Né cookie né misurazione del pubblico', ['Questo sito non installa alcun cookie, non misura il proprio pubblico e non contiene né pubblicità né tracciatori.']],
-        ['Nel vostro browser', ['Per comodità di lettura, il sito conserva nel vostro browser, e in nessun altro luogo, la lingua scelta e alcune impostazioni di visualizzazione. Queste informazioni non sono trasmesse a nessuno; si cancellano dalle impostazioni del browser.']],
+        ['Nel vostro browser', ['Per comodità di lettura, il sito conserva nel vostro browser, e in nessun altro luogo, la lingua scelta e alcune impostazioni di visualizzazione. Queste informazioni non sono trasmesse a nessuno; si cancellano dalle impostazioni del browser.', 'Se vi servite di «Il tuo account», i saggi salvati, le raccolte, i passi e le loro note, le parole, le pietre e la cronologia di lettura sono conservati allo stesso modo, solo sul vostro dispositivo. La cronologia comincia con il primo saggio salvato e si disattiva in ogni momento. La pagina <a href="../votre-compte/#reglages">Impostazioni e dati</a> permette di farne una copia o di cancellare tutto.']],
         ['Hosting e servizi di terzi', ['Le pagine sono servite da GitHub Pages: come ogni hosting provider, GitHub riceve l’indirizzo IP di ciascun visitatore e può conservarlo nei propri registri tecnici.', 'Alcuni caratteri tipografici sono caricati da Google Fonts, che riceve allora lo stesso indirizzo. I link di condivisione verso LinkedIn e X non trasmettono nulla finché non li seguite.']],
         ['I vostri messaggi', ['Se scrivete alla rivista, il vostro indirizzo e il vostro messaggio servono soltanto a rispondervi; non sono ceduti né utilizzati per altri fini.', 'Potete chiederne la comunicazione, la rettifica o la cancellazione a {ed} e, in caso di difficoltà, rivolgervi all’autorità francese per la protezione dei dati, la CNIL (cnil.fr).']]]],
       credits: ['Da dove provengono le opere riprodotte nella rivista.', [
@@ -102,7 +102,7 @@
         ['报告错误', ['如有错误、署名需更正或内容需反映，请致信：{ed}。']]]],
       confidentialite: ['本站记录什么，不做什么。', [
         ['不使用 Cookie，不统计访问量', ['本站不设置任何 Cookie，不统计访问量，也不含广告或追踪器。']],
-        ['在您的浏览器中', ['为方便阅读，本站仅在您的浏览器中保存所选语言和少量显示设置，不存于他处。这些信息不会传给任何人；您可在浏览器设置中清除。']],
+        ['在您的浏览器中', ['为方便阅读，本站仅在您的浏览器中保存所选语言和少量显示设置，不存于他处。这些信息不会传给任何人；您可在浏览器设置中清除。', '如果您使用“我的账户”，所保存的文章、专辑、摘录与批注、词条、宝石及阅读记录也以同样方式保存，仅存于您的设备。阅读记录自您保存第一篇文章时开始，可随时关闭。您可在<a href="../votre-compte/#reglages">设置与数据</a>页面保存副本或全部清除。']],
         ['托管与第三方服务', ['网页由 GitHub Pages 提供：与所有托管服务商一样，GitHub 会接收每位访问者的 IP 地址，并可能保存在技术日志中。', '部分字体从 Google Fonts 加载，Google 因此也会接收该地址。指向 LinkedIn 和 X 的分享链接，在您点击之前不传送任何信息。']],
         ['您的来信', ['如您致信本刊，您的地址与来信内容仅用于回复，不会转交他人或另作他用。', '您可致信 {ed} 要求查阅、更正或删除；如仍有争议，可向法国数据保护机构 CNIL（cnil.fr）申诉。']]]],
       credits: ['本刊所用作品的来源。', [
