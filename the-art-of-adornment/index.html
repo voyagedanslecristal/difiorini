@@ -8,6 +8,44 @@ window.TAOA_BASE = document.querySelector('base').getAttribute('href').replace(/
 /* les encarts de la une (encart-verre.js) : 1 sous verre et à l'encre bleue, 2 à l'encre bleue, 3 sous verre, 0 comme avant, 4 sur le fond grège uni, en noir (grege.css, en place depuis le 1er janvier 2027) ; ?ev= pour comparer */
 window.TAOA_EV = (location.search.match(/[?&]ev=([0-4])/) || [])[1] || '4';</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- L'ARRIVÉE SUR LA UNE, 2 janvier 2027 (Laura-Rachel : « quand on arrive sur le site cela apparaît en sursautant »).
+     L'en-tête se compose en plusieurs temps (petit titre sur papier clair, grand titre sur fond noir, tableau, polices, mot du jour).
+     Un voile de la couleur de la une couvre la page pendant ce temps ; il se lève d'un seul fondu quand plus rien ne bouge. ?ar=0 le retire. -->
+<style>html[data-arr]::after{content:"";position:fixed;inset:0;z-index:2147483000;background:#100C09;pointer-events:none;opacity:1;transition:opacity .6s ease}html[data-arr="fin"]::after{opacity:0}</style>
+<script>
+(function () {
+  var H = document.documentElement, t0 = performance.now(), R = window.TAOA_BASE, y = 0, sig = '', stable = 0, compo = 0, leve = false, im = {};
+  addEventListener('pagehide', function () { try { sessionStorage.setItem('taoa-y', Math.round(scrollY)); } catch (e) {} });
+  var nt = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0] || {}).type;
+  /* page rouverte plus bas, lien vers une partie, adresse d'un essai : pas de voile */
+  if (nt === 'reload' || nt === 'back_forward') try { y = +sessionStorage.getItem('taoa-y') || 0; } catch (e) {}
+  if (y > 200 || location.hash || /[?&](ar=0|p=)/.test(location.search) || location.pathname.replace(/\/(index\.html)?$/, '') !== R) return;
+  H.setAttribute('data-arr', '');
+  function lever() { if (leve) return; leve = true; H.setAttribute('data-arr', 'fin'); setTimeout(function () { H.removeAttribute('data-arr'); }, 800); }
+  function q(s) { return document.querySelector(s); }
+  function charge(u) { if (!im[u]) { var i = im[u] = new Image(); i.onload = i.onerror = function () { i.fini = 1; }; i.src = u; } return im[u].fini; }
+  /* les images qui font le premier tableau, avec ses détourages */
+  function images() {
+    var i = q('.hr-sl img'); if (!i || !i.complete) return false;
+    var k = (i.src.split('/').pop() || '').replace(/\..*$/, ''), m = k.replace(/-m$/, '');
+    return !i.naturalWidth || (k === m ? [charge(m + '-tete.webp'), charge(m + '-fil.webp?v=2210')].every(Boolean) : charge(m + '-devant-m.webp?v=2'));
+  }
+  function place() { return ['.hd-1', '.hd-2', '.tt-ms', '.tt-a', '.hd-1 .tb-l', '.hr-f', '.hr-t', '.hr-sl img', '.mjx'].map(function (s) { var e = q(s), r = e && e.getBoundingClientRect(); return r ? [r.left, r.top, r.width, r.height].map(Math.round).join() : ''; }).join('|'); }
+  (function voir() {
+    if (leve) return;
+    var t = performance.now(), nav = q('nav.tb'), F = document.fonts;
+    if (document.readyState !== 'loading') {
+      compo = compo || t;
+      var s = place(); if (s !== sig) { sig = s; stable = t; }
+      var pret = q('.hr-f') && nav && nav.classList.contains('ov') && (!F || F.status === 'loaded') && images() && t - stable > 120;
+      var suite = window.TAOA_FRAIS !== 0 && (innerWidth <= 900 || q('.mjx'));   /* la dernière version vérifiée (fraicheur.js), le mot du jour posé */
+      if (pret && (suite || t - compo > 900) || t - compo > 3500) return lever();
+    }
+    requestAnimationFrame(voir);
+  })();
+  setTimeout(lever, 9000);   /* quoi qu'il arrive */
+})();
+</script>
 <title>The Art of Adornment</title>
 <meta name="description" content="The Art of Adornment. Thoughts on the first of the arts and the luxury market: essays on jewellery, gems, heritage, Maisons and markets, in English, French, Italian and Chinese.">
 <meta property="og:title" content="The Art of Adornment">
@@ -74,6 +112,7 @@ window.TAOA_EV = (location.search.match(/[?&]ev=([0-4])/) || [])[1] || '4';</scr
 </style>
 <link rel="preload" as="image" href="une-rubens.webp" media="(min-width:1100px)" fetchpriority="high">
 <link rel="preload" as="image" href="une-rubens-m.webp" media="(max-width:1019.98px)" fetchpriority="high">
+<link rel="preload" as="fetch" href="lexique/lexique.json" crossorigin media="(min-width:901px)">
 <link rel="stylesheet" href="essai.css?v=4210">
 <link rel="stylesheet" href="une.css?v=4020">
 <link rel="stylesheet" href="lecture.css?v=2940">
@@ -89,7 +128,7 @@ window.TAOA_EV = (location.search.match(/[?&]ev=([0-4])/) || [])[1] || '4';</scr
 <!-- parties.css : les calques (grandes parties en papier calque dépoli, ajouts en feuilles de vélin posées), choisis le 21 décembre 2026 ; le filet d'encre reste derrière ?pt=h -->
 <link rel="stylesheet" href="parties.css?v=3301">
 <!-- motjour.css / motjour.js : le mot du jour dans la ligne de tête de la une, avec un filet fin (choisi le 21 décembre 2026) -->
-<link rel="stylesheet" href="motjour.css?v=3940">
+<link rel="stylesheet" href="motjour.css?v=3941">
 <!-- motdef.css / motdef.js : un clic sur le mot du jour ouvre sa définition dans une plaque de verre, à la place du titre (choisie le 22 décembre 2026) -->
 <link rel="stylesheet" href="motdef.css?v=2270">
 <!-- pierres.css / pierres.js : le lexique des pierres après Gemmes en pierres 3D, du brut au poli (scènes ?lp=s la scène, ?lp=r la rivière ; moteur lexique/pierre3d.js), inactif sans le paramètre -->
@@ -264,7 +303,7 @@ window.TAOA_EV = (location.search.match(/[?&]ev=([0-4])/) || [])[1] || '4';</scr
 <script src="reference.js?v=1"></script>
 <script src="une-titre.js?v=2"></script>
 <script src="parties.js?v=3961"></script>
-<script src="motjour.js?v=3951"></script>
+<script src="motjour.js?v=3952"></script>
 <script src="motdef.js?v=3951"></script>
 <script src="voyages.js?v=2940"></script>
 <script src="voyage-verre.js?v=5"></script>
@@ -292,6 +331,6 @@ window.TAOA_EV = (location.search.match(/[?&]ev=([0-4])/) || [])[1] || '4';</scr
 <script src="encart-verre.js?v=19"></script>
 <script src="grege.js?v=6"></script>
 <!-- fraicheur.js : un onglet resté ouvert se met à jour quand on y revient -->
-<script src="fraicheur.js?v=3940"></script>
+<script src="fraicheur.js?v=3941"></script>
 </body>
 </html>
