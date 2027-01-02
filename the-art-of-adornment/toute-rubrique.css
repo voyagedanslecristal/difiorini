@@ -3,27 +3,14 @@
 @media (min-width:761px){
   html.tqr #host .nv .n-rk .tqr-l{display:flex;align-items:center;width:max-content;margin:50px 0 0 auto;padding:9px 0;position:relative;z-index:4;border:0;background:none;color:#26221E;cursor:pointer;white-space:nowrap;transition:color .3s}
   html.tqr #host .nv .n-rk .A31 .tqr-l{margin-right:calc(50% - 642*var(--u))} /* Gemmes et Maisons : la bande va d'un bord à l'autre */
-  html.tqr .tqr-l em{font-style:italic}
   html.tqr #host .nv .n-rk .tqr-l:hover{color:#A12C1C}
   html.tqr .tqr-l:focus-visible{outline:1px solid #A12C1C;outline-offset:6px}
   html.tqr .tqr-l i{display:block;flex:none;font-style:normal;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
   html.tqr .tqr-l:hover i{transform:translateX(5px)}
-  /* 1 · les lettres de « Tout le lexique » */
-  html.tqr-1 #host .nv .tqr-l{font:400 10.5px/1 Outfit,'Noto Sans SC',sans-serif;letter-spacing:.2em;text-transform:uppercase}
-  html.tqr-1 .tqr-l i{margin-left:.35em}
-  /* 2 · les lettres du téléphone ; le filet sort par le bord de la fenêtre */
-  html.tqr-2 #host .nv .tqr-l{font:400 14.5px/1.2 'EB Garamond','Noto Serif SC',serif;letter-spacing:.2em;text-transform:uppercase}
-  html.tqr-2 #host .nv .tqr-m{margin-right:-.2em}
-  html.tqr-2 .tqr-l i{position:absolute;left:0;right:-50vw;bottom:0;height:1px;background:#A12C1C;transform-origin:0 50%}
-  html.tqr-2 .tqr-l:hover i{transform:translateX(22px)}
-  /* 3 · les lettres des titres et des boutons, romain puis italique */
-  html.tqr-3 #host .nv .tqr-l{font:400 23px/1.1 'Libre Caslon Display','Noto Serif SC',Georgia,serif}
-  html.tqr-3 .tqr-l em{font:italic 400 1.1em/1 'EB Garamond','Noto Serif SC',serif}
-  html.tqr-3 .tqr-m{white-space:pre}
-  /* 4 · le nom de la rubrique, et une longue flèche */
-  html.tqr-4 #host .nv .tqr-l{font:400 21px/1.2 'EB Garamond','Noto Serif SC',serif}
-  html.tqr-3 .tqr-l i,html.tqr-4 .tqr-l i{width:26px;height:9px;margin-left:16px;background:linear-gradient(currentColor,currentColor) 0 50%/100% 1px no-repeat;position:relative}
-  html.tqr-4 .tqr-l i{width:72px;margin-left:20px}
-  html.tqr-3 .tqr-l i::after,html.tqr-4 .tqr-l i::after{content:'';position:absolute;right:0;top:50%;width:6px;height:6px;border:solid currentColor;border-width:1px 1px 0 0;transform:translateY(-50%) rotate(45deg);transform-origin:50% 50%}
+  /* les lettres du téléphone ; le filet sort par le bord de la fenêtre */
+  html.tqr #host .nv .tqr-l{font:400 14.5px/1.2 'EB Garamond','Noto Serif SC',serif;letter-spacing:.2em;text-transform:uppercase}
+  html.tqr #host .nv .tqr-m{margin-right:-.2em}
+  html.tqr .tqr-l i{position:absolute;left:0;right:-50vw;bottom:0;height:1px;background:#A12C1C;transform-origin:0 50%}
+  html.tqr .tqr-l:hover i{transform:translateX(22px)}
 }
 @media (prefers-reduced-motion:reduce){html.tqr .tqr-l i{transition:none}}
