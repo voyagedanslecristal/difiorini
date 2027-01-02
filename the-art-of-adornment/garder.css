@@ -23,6 +23,23 @@ html.lc-nuit .gd-p:not(.ed){background:#F0E8DA;color:#0C1924}html.lc-nuit .gd-p>
 /* la taille du texte, réglée dans l'espace personnel */
 html[data-gd-t=g] #host .pv-ar .pv-tx>p:not(.xg){font-size:calc(17px*1.14)}html[data-gd-t=p] #host .pv-ar .pv-tx>p:not(.xg){font-size:calc(17px*.9)}
 @media (max-width:760px){.gd-o{float:none;clear:both;margin:0 0 32px;gap:28px}.lc-bd .gd-b i{display:none}.lc-bd .gd-b{margin:0;padding:8px 2px}.gd-p>button,.gd-p>span{padding:14px 15px}}
-@media print{.gd-o,.gd-b,.gd-p,.gd-m{display:none!important}}
+@media print{.gd-f,.gd-o,.gd-b,.gd-p,.gd-m{display:none!important}}
 /* de nuit, « Sommaire », « Votre compte » et la langue restaient à l'encre sur le bleu */
 html.lgu.lc-nuit.lc-on body nav.tb.tb.tb .hd-1 .tb-l :is(.cp-h,.lg-t),html.sm.lc-nuit.lc-on body nav.tb.tb.tb.tb .hd-s .sm-w{color:var(--n-i)!important}
+/* le soutien, à la fin de l'essai : l'orfèvre de Petrus Christus entier, et l'encre */
+#host .gd-f{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);background:#26221E;color:#FDFAF3;margin:72px 0 24px;padding:0;border:0}
+#host .gd-f img{display:block;width:100%;height:auto;aspect-ratio:3/2;margin:0;max-width:none}
+#host .gd-f>div{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:32px 44px}
+#host .gd-f h2{all:unset;display:block;font:400 40px/1.08 'Libre Caslon Display','EB Garamond','Noto Serif SC',serif;color:#FDFAF3;margin-bottom:12px}
+#host .gd-f p{all:unset;display:block;font:400 19px/1.42 'EB Garamond','Noto Serif SC',serif;color:#DCD3C4;text-wrap:pretty}
+#host .gd-f span{width:100%;font:400 15px/1.4 Outfit,'Noto Sans SC',sans-serif;margin:24px 0 16px;padding-top:16px;border-top:.5px solid rgba(253,250,243,.35)}
+#host .gd-f a{text-decoration:none;cursor:pointer;transition:.2s;background-image:none}
+#host .gd-f .gd-bt,#host .gd-mt a{display:block;box-sizing:border-box;text-align:center;background:#FDFAF3;color:#26221E}
+#host .gd-f .gd-bt{width:100%;font:400 15px/50px Outfit,'Noto Sans SC',sans-serif}
+#host .gd-mt{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin:24px 0 14px}#host .gd-mt a{font:400 25px/58px 'Libre Caslon Display',serif}
+#host .gd-f .gd-au{font:400 13.5px/1.5 Outfit,'Noto Sans SC',sans-serif;color:#FDFAF3;border-bottom:.5px solid rgba(253,250,243,.5);padding:3px 0}
+#host .gd-f :is(.gd-bt,.gd-mt a):hover{background:#A12C1C;color:#FDFAF3}#host .gd-f a:focus-visible{outline:1.5px solid #FDFAF3;outline-offset:3px}
+html.lc-nuit #host .gd-f{background:#F4EFE6;color:#26221E}html.lc-nuit #host .gd-f h2{color:#26221E}html.lc-nuit #host .gd-f p{color:#5F554B}html.lc-nuit #host .gd-f span{border-color:rgba(38,34,30,.35)}html.lc-nuit #host .gd-f :is(.gd-bt,.gd-mt a){background:#26221E;color:#FDFAF3}html.lc-nuit #host .gd-f .gd-au{color:#26221E;border-color:rgba(38,34,30,.5)}html.lc-nuit #host .gd-f a:focus-visible{outline-color:#26221E}
+@media (max-width:1100px){#host .gd-f>div{padding:22px 28px}#host .gd-f h2{font-size:31px}#host .gd-f p{font-size:17.5px}#host .gd-f span{margin:16px 0 12px;padding-top:12px}#host .gd-mt{margin:16px 0 10px}#host .gd-mt a{line-height:46px}}
+@media (max-width:760px){#host .gd-f{display:block;margin:44px 0 12px}#host .gd-f>div{padding:28px 20px 30px}#host .gd-f h2{font-size:33px}#host .gd-f p{font-size:18px}#host .gd-mt a{line-height:58px}}
+@media (min-width:761px){#host .gd-f>div:has(.gd-mt){padding-top:18px;padding-bottom:18px}}

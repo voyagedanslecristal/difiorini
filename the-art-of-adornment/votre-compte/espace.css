@@ -407,3 +407,4 @@ fieldset.pu{display:flex;flex-wrap:wrap;gap:4px 24px;margin:22px 0 0}.pu legend{
 @media(max-width:900px){.lt{grid-template-columns:minmax(0,1fr)}.ap{margin-top:36px}.r>.tl{grid-column:1/-1}}
 @media(max-width:480px){fieldset.fq{grid-template-columns:1fr}.fq .ra+.ra{margin:-1px 0 0}}
 @media(max-width:900px){.pe{row-gap:0}}
+.po{margin:0 0 18px}.ox .mo+.er{margin:-10px 0 14px}
