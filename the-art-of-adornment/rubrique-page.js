@@ -69,24 +69,34 @@
   function oeuvre(e) { var o = OE[e], c = cartel(e); return '<span class="rq-o g-' + o[4] + '" style="--r:' + (o[1] / o[2]).toFixed(4) + ';--hh:' + o[3] + '"><img src="' + o[0] + '" width="' + o[1] + '" height="' + o[2] + '" decoding="async"' + ' alt="' + esc(c.join(', ')) + '"></span>'; }
   /* le nom de la rubrique, en lettres qui tiennent exactement la largeur ; deux lignes au téléphone s'il a deux mots */
   function nom(n) {
-    var i = 0, z = lang === 'zh', L = (petit.matches || RT === '5') && !z ? n.split(' ') : [n];
+    var i = 0, z = lang === 'zh', L = petit.matches && RT === '0' && !z ? n.split(' ') : [n];
     return '<h1 class="rq-n" aria-label="' + esc(n) + '">' + L.map(function (w) { return '<span class="rq-m" aria-hidden="true"><span>' + w.toLocaleUpperCase(z ? 'zh' : lang).split('').map(function (c) { return '<i style="--i:' + i++ + '">' + (c === ' ' ? '&nbsp;' : esc(c)) + '</i>'; }).join('') + '</span></span>'; }).join('') + '</h1>';
   }
   function tenir() {
-    var q0 = rp.querySelector('.rq'); if (q0) q0.style.setProperty('--H', rp.clientHeight + 'px');
-    $('.rq-m').forEach(function (l) { var s = l.firstChild, W = l.clientWidth; if (!W) return; s.style.fontSize = '100px'; var w = s.getBoundingClientRect().width, mx = lang === 'zh' ? (petit.matches ? 130 : 260) : 900; var fs = Math.min(RT === '4' && !petit.matches ? rp.clientHeight * .27 : mx, 100 * W / w * .995); s.style.fontSize = fs.toFixed(2) + 'px'; if (l === l.parentNode.firstChild) rp.querySelector('.rq').style.setProperty('--fa', (/[À-Ý]/.test(s.textContent) ? fs * .2 : 0).toFixed(1) + 'px'); });
+    $('.rq-m').forEach(function (l) { var s = l.firstChild, W = l.clientWidth; if (!W) return; s.style.fontSize = '100px'; var w = s.getBoundingClientRect().width, mx = lang === 'zh' ? (petit.matches ? 130 : 260) : 900; var fs = Math.min(RT !== '0' ? (petit.matches ? 50 : W * .0895) : mx, 100 * W / w * .995); s.style.fontSize = fs.toFixed(2) + 'px'; if (l === l.parentNode.firstChild) rp.querySelector('.rq').style.setProperty('--fa', (/[À-Ý]/.test(s.textContent) ? fs * .2 : 0).toFixed(1) + 'px'); });
   }
   function meta(e) { return '<span class="rq-k">' + UI[lang][1].replace('%', DATA[lang][e].min) + '</span>'; }
   function texte(e) { var d = DATA[lang][e]; return '<h2 class="rq-t">' + esc(ty(d.title)) + '</h2><p class="rq-s">' + esc(ty(d.standfirst || d.dek)) + '</p><span class="rq-l"><u>' + UI[lang][0] + '</u>' + meta(e) + '</span>'; }
 
-  /* deux ouvertures à comparer, avec le tableau de la rubrique (celui de la une) : ?rt=4 couverture, 5 frontispice */
-  var RT = (/[?&]rt=([45])/.exec(location.search) || [])[1] || '0';
+  /* deux pages à comparer, dans le dessin d'À propos et de l'Encyclopédie (nom, bande entre deux filets, colonnes) : ?rt=6 tout en colonnes, 7 l'en-tête puis les grandes œuvres */
+  var PR = {
+    heritage: ['Cette rubrique étudie la transmission des joyaux : trésors publics, commandes princières, archives des Maisons. Elle examine ce qu’une époque conserve, et ce qu’elle doit à celles qui la précèdent.', 'This section studies how jewels are handed down: public treasures, princely commissions, the archives of the Maisons. It examines what an age preserves, and what it owes to those before it.', 'Questa rubrica studia la trasmissione dei gioielli: tesori pubblici, committenze principesche, archivi delle Maison. Esamina ciò che un’epoca conserva e ciò che deve a quelle che l’hanno preceduta.', '本栏目研究珠宝的传承：公共珍藏、王室定制与世家档案，并考察一个时代保存了什么，又从前代承继了什么。'],
+    diamonds: ['Cette rubrique traite des pierres : leur formation, leurs inclusions, leur synthèse. L’analyse gemmologique rejoint l’histoire des idées que les gemmes ont suscitées.', 'This section is devoted to stones: their formation, their inclusions, their synthesis. Gemmological analysis meets the history of the ideas that gems have inspired.', 'Questa rubrica è dedicata alle pietre: la formazione, le inclusioni, la sintesi. L’analisi gemmologica incontra la storia delle idee che le gemme hanno suscitato.', '本栏目论述宝石：其形成、内含物与人工合成，并将宝石学分析与宝石所引发的思想史相结合。'],
+    markets: ['Cette rubrique analyse la formation de la valeur. Elle étudie l’expertise des pierres, les critères de leur rareté et le devenir des métaux précieux.', 'This section analyses how value is formed. It studies the appraisal of stones, the criteria of their rarity and the afterlife of precious metals.', 'Questa rubrica analizza la formazione del valore. Studia la perizia delle pietre, i criteri della loro rarità e il destino dei metalli preziosi.', '本栏目分析价值的形成，研究宝石的鉴定、稀有性的标准以及贵金属的流转。'],
+    maisons: ['Cette rubrique étudie les Maisons de joaillerie dans la durée : la naissance de leurs modèles, la transmission des savoir-faire, le rapport qu’elles entretiennent avec leur histoire.', 'This section studies the jewellery Maisons over time: the birth of their designs, the handing down of craft, and their relationship with their own history.', 'Questa rubrica studia le Maison di gioielleria nel tempo: la nascita dei modelli, la trasmissione dei mestieri, il rapporto con la propria storia.', '本栏目从长时段研究珠宝世家：经典款式的诞生、技艺的传承，以及世家与自身历史的关系。'],
+    clients: ['Cette rubrique aborde la parure par celles et ceux qui la portent. Anthropologie, croyances et usages sociaux éclairent les raisons de s’orner, de la Préhistoire à nos jours.', 'This section approaches adornment through those who wear it. Anthropology, belief and social custom shed light on the reasons for adorning oneself, from prehistory to the present.', 'Questa rubrica affronta l’ornamento attraverso chi lo indossa. Antropologia, credenze e usi sociali illuminano le ragioni dell’ornarsi, dalla preistoria a oggi.', '本栏目从佩戴者出发探讨装饰，以人类学、信仰与社会习俗阐明从史前至今人们装饰自身的缘由。']
+  }, LB = { fr: ['Rubrique', '% essais', 'Présentation', 'Dans cette rubrique'], en: ['Section', '% essays', 'Introduction', 'In this section'], it: ['Rubrica', '% saggi', 'Presentazione', 'In questa rubrica'], zh: ['栏目', '% 篇文章', '简介', '本栏文章'] };
+  function pres(k) { return '<h2 class="rq-lb">' + LB[lang][2] + '</h2><p class="rq-pt">' + esc(ty(PR[k][['fr', 'en', 'it', 'zh'].indexOf(lang)])) + '</p>'; }
+  var RT = (/[?&]rt=([67])/.exec(location.search) || [])[1] || '0';
   function som(k) { return '<nav class="rq-som">' + ES[k].map(function (e) { var d = DATA[lang][e]; return lien(e, 'rq-sl', '<span class="rq-st">' + esc(ty(d.title)) + '</span><span class="rq-sd">' + esc(ty(d.dek)) + '</span>'); }).join('') + '</nav>'; }
   function planches(k, n) {
-    var ph = '<p class="rq-ph">' + esc(B.ph(k, lang)) + '</p>', o = RT !== '0' && (window.TAOA_TABLEAUX || []).filter(function (x) { return x.s === k; })[0], m = '';
-    if (o) { var ha = petit.matches || RT === '5', li = Math.max(0, ['fr', 'en', 'it', 'zh'].indexOf(lang));
-      m = '<div class="rq-im" data-r="' + k + '"><img src="une-' + (ha ? (o.km || o.k) + '-m' : o.k) + '.webp" alt=""><p class="rq-cr">' + esc((ha && o.cm || o.c)[li]) + '</p></div>'; }
-    return '<header class="rq-h">' + m + '<div class="rq-hb">' + nom(n) + ph + (RT === '5' ? som(k) : '') + '</div></header><div class="rq-f">' + ES[k].map(function (e, i) {
+    var ph = esc(B.ph(k, lang)), q = LB[lang];
+    if (RT !== '0') {
+      var hd = '<header class="rq-h">' + nom(n) + '<div class="rq-bd"><span>' + q[0] + '</span><em>' + ph + '</em><span>' + q[1].replace('%', ES[k].length) + '</span></div>';
+      if (RT === '6') return hd + '</header><div class="rq-co"><section class="rq-pr">' + pres(k) + '</section>' + ES[k].map(function (e) { return lien(e, 'rq-k6', oeuvre(e) + '<span class="rq-c">' + ct(e) + '</span>' + texte(e)); }).join('') + '</div>';
+      hd += '<div class="rq-d7"><section class="rq-pr">' + pres(k) + '</section><section class="rq-ds"><h2 class="rq-lb">' + q[3] + '</h2>' + som(k) + '</section></div>';
+    }
+    return (hd || '<header class="rq-h">' + nom(n) + '<p class="rq-ph">' + ph + '</p>') + '</header><div class="rq-f">' + ES[k].map(function (e, i) {
       return lien(e, 'rq-p' + (i % 2 ? ' inv' : ''), '<span class="rq-pi">' + oeuvre(e) + '</span><span class="rq-px">' + texte(e) + '<span class="rq-c">' + ct(e) + '</span></span>');
     }).join('') + '</div>';
   }
@@ -97,7 +107,7 @@
     var l = B.lang(); if (!UI[l]) l = 'en'; inn.style.visibility = 'hidden';
     load(l, function () {
       if (!document.contains(inn)) return; lang = l; var a = B.nav.querySelector('.hd-2 a[data-sec="' + k + '"]'), n = a ? a.textContent : rp.getAttribute('aria-label');
-      inn.className = 'rp-in rq rq-v1 rt' + RT + (RT !== '0' ? ' rti' : '') + (l === 'zh' ? ' zh' : ''); inn.lang = l === 'zh' ? 'zh-Hans' : l; inn.innerHTML = planches(k, n) + autres(k); inn.style.visibility = '';
+      inn.className = 'rp-in rq rq-v1 rt' + RT + (RT !== '0' ? ' cat' : '') + (l === 'zh' ? ' zh' : ''); inn.lang = l === 'zh' ? 'zh-Hans' : l; inn.innerHTML = planches(k, n) + autres(k); inn.style.visibility = '';
       tenir(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(tenir);
       if (calme || !window.IntersectionObserver) return inn.classList.add('fixe');
       if (io) io.disconnect(); io = new IntersectionObserver(function (z) { z.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('vu'); io.unobserve(x.target); } }); }, { root: rp, rootMargin: '0px 0px -12% 0px' });
