@@ -9,7 +9,7 @@ window.TAOA_BASE = document.querySelector('base').getAttribute('href').replace(/
 window.TAOA_EV = (location.search.match(/[?&]ev=([0-4])/) || [])[1] || '4';</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- L'ARRIVÉE SUR LA UNE, 2 janvier 2027 (Laura-Rachel : « quand on arrive sur le site cela apparaît en sursautant »).
-     L'en-tête se compose en plusieurs temps (petit titre sur papier clair, grand titre sur fond noir, tableau, polices, mot du jour).
+     L'en-tête se compose en plusieurs temps (petit titre sur papier clair, grand titre sur fond noir, tableau, polices).
      Un voile de la couleur de la une couvre la page pendant ce temps ; il se lève d'un seul fondu quand plus rien ne bouge. ?ar=0 le retire. -->
 <script>
 (function () {
@@ -35,7 +35,7 @@ window.TAOA_EV = (location.search.match(/[?&]ev=([0-4])/) || [])[1] || '4';</scr
     var k = (i.src.split('/').pop() || '').replace(/\..*$/, ''), m = k.replace(/-m$/, '');
     return !i.naturalWidth || (k === m ? [charge(m + '-tete.webp'), charge(m + '-fil.webp?v=2210')].every(Boolean) : charge(m + '-devant-m.webp?v=2'));
   }
-  function place() { return ['.hd-1', '.hd-2', '.tt-ms', '.tt-a', '.hd-1 .tb-l', '.hr-f', '.hr-t', '.hr-sl img', '.mjx'].map(function (s) { var e = q(s), r = e && e.getBoundingClientRect(); return r ? [r.left, r.top, r.width, r.height].map(Math.round).join() : ''; }).join('|'); }
+  function place() { return ['.hd-1', '.hd-2', '.tt-ms', '.tt-a', '.hd-1 .tb-l', '.hr-f', '.hr-t', '.hr-sl img'].map(function (s) { var e = q(s), r = e && e.getBoundingClientRect(); return r ? [r.left, r.top, r.width, r.height].map(Math.round).join() : ''; }).join('|'); }
   /* les polices de l'en-tête et du titre, sans attendre celles du bas de la page */
   var polices = !document.fonts || 0;
   function demande() { if (polices !== 0) return; polices = false; Promise.all(['400 40px "Libre Caslon Display"', '400 16px "Libre Caslon Text"', '400 12px Outfit', '500 12px Outfit', '600 12px Outfit', 'italic 400 16px "EB Garamond"', 'italic 500 16px "EB Garamond"'].map(function (f) { return document.fonts.load(f); })).then(function () { polices = true; }, function () { polices = true; }); }
@@ -48,8 +48,8 @@ window.TAOA_EV = (location.search.match(/[?&]ev=([0-4])/) || [])[1] || '4';</scr
       var s = place(); if (s !== sig) { sig = s; stable = t; }
       var ims = images(), pret = ims && H.classList.contains('nv-une') && q('.hr-f') && nav && nav.classList.contains('ov') && polices === true && t - stable > 120;
       if (pret) compo = compo || t;
-      var suite = window.TAOA_FRAIS === 1 && (innerWidth <= 900 || q('.mjx'));   /* la dernière version vérifiée (fraicheur.js), le mot du jour posé */
-      if (pret && (suite || t - compo > 600) || t - debut > 4500) return lever();
+      var suite = window.TAOA_FRAIS === 1;   /* la dernière version vérifiée (fraicheur.js). Le mot du jour, lui, paraît en douceur quand il est prêt */
+      if (pret && (suite || t - compo > 200) || t - debut > 4500) return lever();
     }
   }
   setTimeout(lever, 9000);   /* quoi qu'il arrive */
