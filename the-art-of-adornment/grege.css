@@ -20,8 +20,8 @@ html.gr.gp #host .pv-ct>.pv-rs>.gp-fe{background:rgba(242,235,220,calc(.5 + .5*v
 /* Le Fil des âges reste sur le papier clair, 1er janvier, 16 h 47 : « pas de gris derrière la frise » */
 html.gr #host .pv-ct>.tf{overflow:visible!important}
 /* la feuille qui suit la frise (Gemmes), 1er janvier, 18 h 31 : « on ne voit pas le haut du calque » : son bord est net et porte son ombre, comme les autres ;
-   l'ombre ne vient qu'en montant sur la frise, pour ne pas griser le papier sous la barre */
-html.gr.gpl #host .pv-ct>.tf+.pv-rs>.gp-om{opacity:clamp(0,calc(var(--gp-a,0)*10),1)}
+   2 janvier 2027, Laura-Rachel : « le truc taupe derrière pas super » : son ombre grisait la barre et faisait une bande taupe dessous. Plus d'ombre : le bord net suffit */
+html.gr.gpl #host .pv-ct>.tf+.pv-rs>.gp-om{display:none!important}
 /* « À quoi sert un bijou ? » : en noir partout, avec ou sans souris */
 html.gr #host .nv .bz-lf :is(.bz-g i:not(.sp),.bz-q,.bz-ca p){background-color:#171412}
 /* les cartes du Voyage */
