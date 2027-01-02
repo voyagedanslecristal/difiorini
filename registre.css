@@ -641,7 +641,8 @@ html.cr-jo:root body .nav-strip .lgs::before{background:rgba(44,38,34,.26)!impor
 html.cr-jo:root body nav.glass-nav .nav-rule{background:rgba(44,38,34,.14)}html.cr-jo:root body .nav-strip .nav-links{border-color:rgba(44,38,34,.24)!important}
 html.cr-jo:root body .cd-bar{background:rgba(246,243,238,.975)!important;border-top-color:rgba(44,38,34,.12)}html.cr-jo:root body .cd-bar :is(button,button.aw,button.on){color:#2A2521!important}html.cr-jo:root body .cd-bar .dot{color:rgba(44,38,34,.45)!important}html.cr-jo:root body .cd-bar .aw-rule{background:rgba(44,38,34,.35)!important}
 html.cr-jo body{background:#F2EFE9!important}html.cr-jo :is(#root,#root>div){background:transparent!important}
-html.cr-jo body::before{opacity:1!important;filter:none!important;background:url(bibliotheque/img/feuille-jour.webp) 0 0/100% 100% no-repeat!important}
+/* 2 janvier, 18 h 20 : « pour les fonds clairs, garde mon image, très légère, et la lune ainsi que le soleil » : la chapelle en plein jour, sous un voile clair */
+html.cr-jo{--cv:linear-gradient(rgba(248,245,240,.87),rgba(248,245,240,.87))}html.cr-jo body::before{opacity:1!important;filter:saturate(.75)!important;background:var(--cv),url(chapelle-jour.webp) 50% 50%/cover no-repeat!important}@media(max-width:760px){html.cr-jo body::before{background-image:var(--cv),url(chapelle-jour-t.webp)!important}}
 html.cr-jo{--ci:#2A2521;--ct:#3d3630;--cl:44,38,34;--cg:#7a5a22}html.cr-nu{--ci:var(--tx1);--ct:var(--tx2);--cl:var(--lnc);--cg:var(--lfc)}
 html.cr-jo .page-wrap{--tx1:#2A2521!important;--tx2:#3d3630!important;--lnc:44,38,34!important}
 html.cr .page-wrap:is(.catpage,.pg,.wide){max-width:1176px!important;padding:0 0 120px!important;margin-top:196px!important}
@@ -661,7 +662,7 @@ html.cr .catpage .bp-pdf{background:rgba(var(--cl),.05);border-color:rgba(var(--
 html:lang(zh) .cx h2{font-size:56px;letter-spacing:.04em}html:lang(zh) .cx p{font-size:18px;line-height:1.75}@media(max-width:760px){html:lang(zh) .cx h2{font-size:38px}html:lang(zh) .cx p{font-size:16.5px}}
 html.cr-jo .pg .proj-item.in-focus{transform:none;background:none;box-shadow:none}/* Écriture, 17 h 29 : « pas de fond beige » : les cases laissent voir la feuille claire de la page */html.cr .wgrid,html.cr-jo .wgrid .wcard{background:transparent!important}
 /* la lune du jour traverse la page et laisse place au soleil ; la lecture de nuit rend la chapelle de nuit */
-html.cr .astres{display:block!important}html.cr-jo .astres>div:first-child svg{filter:brightness(.8) sepia(.25) contrast(1.05);opacity:.8}html.cr #ast-sg stop:nth-child(1){stop-color:#f6dfa4}html.cr #ast-sg stop:nth-child(2){stop-color:#efcd80}html.cr #ast-sg stop:nth-child(3){stop-color:#e3b55c}html.cr #ast-sg stop:nth-child(4){stop-color:#d9a548}
+html.cr .astres{display:block!important}html.cr-jo .astres>div:first-child svg{filter:brightness(.8) sepia(.25) contrast(1.05);opacity:.95}html.cr #ast-sg stop:nth-child(1){stop-color:#f6dfa4}html.cr #ast-sg stop:nth-child(2){stop-color:#efcd80}html.cr #ast-sg stop:nth-child(3){stop-color:#e3b55c}html.cr #ast-sg stop:nth-child(4){stop-color:#d9a548}
 html.cr .lune-fiche{display:none!important}@media(min-width:1660px){html.cr .lune-fiche{display:block!important}}html.cr-jo .lune-fiche{--lfc:#5f564c}html.cr-jo .lune-fiche p{opacity:1}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.6s}
 /* la page Stratégie retouchée, choix de Laura-Rachel (2 janvier 2027, 17 h 18) : le sous-titre se lit sans effort, les parties se suivent de plus près */
