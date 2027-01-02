@@ -62,12 +62,12 @@
       var entrer = function () { if (matchMedia('(prefers-reduced-motion:reduce)').matches) return; setTimeout(function () { if (x0 != null) return; ca.style.setProperty('--dx', '-58px'); setTimeout(function () { if (x0 == null) ca.style.setProperty('--dx', '0px'); }, 430); }, 1500); rk._rmVa(act(), 3600); };
       var venu = 0;
       /* 2 janvier 2027, « une arrivée plus immersive » (choix de Laura-Rachel) : la mise en page reste ; à mesure que la rubrique monte, l'œuvre prend sa place, puis les trois titres sortent de derrière elle l'un après l'autre et l'encre gagne celui de l'œuvre en scène.
-         --q, de 0 à 1, pour chaque article ; --w pour l'œuvre. Par défaut, tout suit le doigt ; ?ta=b : tout se joue une seule fois, à l'heure */
-      ca.classList.add('ra-vu', 'ra-im'); es[0].classList.add('ra-un'); var SEULE = /[?&]ta=b/.test(location.search), sobre = matchMedia('(prefers-reduced-motion:reduce)').matches, g0 = -1, joue = 0, fa = 0;
+         --q, de 0 à 1, pour chaque article ; --w pour l'œuvre. Tout suit le doigt (son choix, avec les lignes, à 17 h 56) */
+      ca.classList.add('ra-vu', 'ra-im'); es[0].classList.add('ra-un'); var sobre = matchMedia('(prefers-reduced-motion:reduce)').matches, g0 = -1, fa = 0;
       var pose = function (g) { if (g === g0) return; g0 = g; ca.style.setProperty('--w', (1 - Math.pow(1 - Math.min(1, g / .8), 2)).toFixed(4)); es.forEach(function (e, j) { var t = Math.max(0, Math.min(1, (g - .1 - .19 * j) / .5)); e.style.setProperty('--q', (1 - Math.pow(1 - t, 2.2)).toFixed(4)); }); ca.classList.toggle('ra-ar', g >= 1); if (g >= 1 && !venu) { venu = 1; if (petit.matches) entrer(); } };
-      var avance = function () { fa = 0; if (!petit.matches || sobre) return pose(1); if (joue) return; var c = ca.getBoundingClientRect(), H = innerHeight, bas = c.top + ca.clientWidth * .667, g = Math.max(0, Math.min(1, (H + 20 - bas) / Math.min(H * .44, 300)));
+      var avance = function () { fa = 0; if (!petit.matches || sobre) return pose(1); var c = ca.getBoundingClientRect(), H = innerHeight, bas = c.top + ca.clientWidth * .667, g = Math.max(0, Math.min(1, (H + 20 - bas) / Math.min(H * .44, 300)));
         /* tant que la rubrique arrive, l'œuvre ne change pas ; elle arrive toujours avec la première */ if (g <= 0) rk._rmVa(0, 2500); else if (g < 1) rk._rmVa(act(), 2500);
-        if (!SEULE) return pose(g); if (c.bottom < 0) { joue = 1; return pose(1); } if (g < .42) return pose(0); joue = 1; rk._rmVa(act(), 4200); var t0 = 0, pas = function (t) { if (!t0) t0 = t; var x = Math.min(1, (t - t0) / 2300); pose(x); if (x < 1) requestAnimationFrame(pas); }; requestAnimationFrame(pas); };
+        pose(g); };
       addEventListener('scroll', function () { if (!fa) fa = requestAnimationFrame(avance); }, { passive: true }); addEventListener('resize', avance); avance();
     }
     if (V === 3) {
