@@ -21,13 +21,13 @@
      des onglets de papier tenus au bord de la fenêtre, un par rubrique, un blanc entre eux ; l'ouvert passe en ivoire, avance un peu et porte son encart.
      Refusés : les onglets ronds et ombrés, les fiches en biais, les encoches, les petites étiquettes droites, le trait continu, la feuille ondulée, les onglets qui se touchent. */
   var D = { u: { y: 0, v: 0, b: 1 } }, O = [];
-  var SZ = +(/[?&]sz=([1-4])/.exec(location.search) || [0, 1])[1]; H.classList.add('fv-z' + SZ);   /* à l'essai, 2 janvier : 1 papier mat ; 3 papier vergé, noms pressés dans la feuille ; 4 une teinte d'archives par rubrique, que l'encart partage ; 2 les onglets reculent à mesure qu'on s'éloigne de l'ouvert */
-  function large0(n) { var d = Math.abs(n - (V ? P.length : I)); return SZ === 2 ? [38, 31, 27.5, 25.5, 24.5][Math.min(4, d)] : d ? 27 : SZ > 2 ? 36 : 33; }
-  function survole(n) { return Math.min(large0(n) + 6.5, SZ > 1 ? 34 : 32.5); }
-  function decale(p, w) { p.m.x.style.setProperty('--dx', Math.round(w - 27) / 2 + 'px'); }   /* le nom reste au milieu de son onglet */
+  var SZ = +(/[?&]sz=([1-5])/.exec(location.search) || [0, 5])[1]; H.classList.add('fv-z' + SZ);   /* à l'essai, 2 janvier : 1 papier mat ; 3 papier vergé, noms pressés dans la feuille ; 4 une teinte d'archives par rubrique, que l'encart partage ; 2 les onglets reculent à mesure qu'on s'éloigne de l'ouvert */
+  function large0(n) { var d = Math.abs(n - (V ? P.length : I)); if (SZ > 4) return d ? 23 : 26; return SZ === 2 ? [38, 31, 27.5, 25.5, 24.5][Math.min(4, d)] : d ? 27 : SZ > 2 ? 36 : 33; }
+  function survole(n) { return SZ > 4 ? 26 : Math.min(large0(n) + 6.5, SZ > 1 ? 34 : 32.5); }
+  function decale(p, w) { p.m.x.style.setProperty('--dx', Math.round(w - (SZ > 4 ? 23 : 27)) / 2 + 'px'); }   /* le nom reste au milieu de son onglet */
   var SV = -1, K = { u: { y: 0, v: 0, b: 0 }, n: -1 };   /* l'onglet survolé (2 janvier, « quand on survole un menu qui n'est pas ouvert, il doit légèrement s'ouvrir ») : il avance, s'éclaire, et laisse paraître la tranche de son encart */
   function survol(n) { if (n === SV) return; SV = n; O.forEach(function (o, k) { var p = P[k]; if (!p) return; var s = k === n && !o.on; if (!o.on) { o.w.b = s ? survole(k) : large0(k); decale(p, o.w.b); } o.v.classList.toggle('sv', s); p.m.x.classList.toggle('sv', s); }); var a = n >= 0 && O[n] && !O[n].on && P[n].e.length; if (a) { if (K.n !== n) { K.n = n; K.u.y = K.u.v = 0; } } K.u.b = a ? 1 : 0; D.neuf = true; }
-  function perche() { var o = O[K.n], u = K.u.y, d = o && !o.on && u > .01 ? penche(o.f.y - 34, o.f.y + 2 + 9 * u, 21.5, 8, 10) : ''; if (K.v) K.v.setAttribute('class', 'fv-en r' + K.n); if (K.v) for (var b = K.v.firstChild; b; b = b.nextSibling) b.setAttribute('d', d); }
+  function perche() { var o = O[K.n], u = K.u.y, d = o && !o.on && u > .01 ? penche(o.f.y - 34, o.f.y + 2 + (SZ > 4 ? 7 : 9) * u, SZ > 4 ? 18.5 : 21.5, 8, 10) : ''; if (K.v) K.v.setAttribute('class', 'fv-en r' + K.n); if (K.v) for (var b = K.v.firstChild; b; b = b.nextSibling) b.setAttribute('d', d); }
   var la = false;   /* est-on dans l'encart même ? son onglet s'éclaire alors (1er janvier, 18 h 48) */
   window.TAOA_SEUIL = function () { return large.matches ? innerHeight * .45 : B.nav.getBoundingClientRect().height + 110; };
   var R = ['heritage', 'diamonds', 'markets', 'maisons', 'clients'], EN = [
@@ -129,7 +129,7 @@
         o.t.b = m.b - (p ? c : Math.min(10, c)); o.h = c; o.f.b = m.b + m.h + c + (sans && !p ? 6 : 0); o.w.b = on ? sans && !p ? 54 : large0(n) : n === SV ? survole(n) : large0(n); if (p) decale(p, o.w.b); }
       o.v.setAttribute('class', (on ? 'on' : '') + (m ? '' : ' no') + (n === SV && !on ? ' sv' : '') + ' r' + n); if (p) p.m.x.classList.toggle('sv', n === SV && !on);
     });
-    var en = !V && P[I].e[J], cl = I + '/' + J + '/' + V + sans; D.sans = sans; D.w = 21.5; if (en) D.l = sans ? en.o.h + 2 * c + 9 : en.o.b + en.o.h + c - 5 - (P[I].m.b + P[I].m.h + c); if (D.cl !== cl) { D.cl = cl; D.u.y = D.u.v = 0; D.u.b = 1; } D.neuf = true;
+    var en = !V && P[I].e[J], cl = I + '/' + J + '/' + V + sans; D.sans = sans; D.w = SZ > 4 ? 18.5 : 21.5; if (en) D.l = sans ? en.o.h + 2 * c + 9 : en.o.b + en.o.h + c - 5 - (P[I].m.b + P[I].m.h + c); if (D.cl !== cl) { D.cl = cl; D.u.y = D.u.v = 0; D.u.b = 1; } D.neuf = true;
     /* l'ouvert, devant tous ; en fenêtre basse, celui de la visite dépasse derrière Homo adornatus */
     var sv0 = q('.fv-t', ax); for (var k = O.length; k--;) sv0.appendChild(O[k].v); if (V && sans) sv0.insertBefore(O[P.length].v, O[P.length - 1].v); else sv0.appendChild(O[V ? P.length : I].v);
   }
@@ -144,7 +144,7 @@
   function deplie() {
     var o = O[I], e = !V && P[I].e[J], d = '', u = D.u.y; if (!D.v || !o) return;
     if (e && u > .002) { var sans = D.sans, f = o.f.y, w = o.w.y;
-      if (sans) d = penche(o.t.y + 2, Math.max(o.f.y - 2, o.t.y + 2 + D.l), w - 4 + 24 * u, 9, 10); else d = penche(f - 34, f + 2 + D.l * u, D.w, 8, 10); }
+      if (sans) d = penche(o.t.y + 2, Math.max(o.f.y - 2, o.t.y + 2 + D.l), w - 4 + (SZ > 4 ? 21.5 : 24) * u, 9, 10); else d = penche(f - 34, f + 2 + D.l * u, D.w, 8, 10); }
     D.v.setAttribute('class', 'fv-en' + (la ? ' ici' : '') + ' r' + I);
     var oe = q('#fve', ax); if (oe && o) { var ha = D.sans; oe.setAttribute('x1', ha ? o.w.y - 2 : 0); oe.setAttribute('x2', ha ? o.w.y + 9 : 0); oe.setAttribute('y1', ha ? 0 : o.f.y - 10); oe.setAttribute('y2', ha ? 0 : o.f.y + 9); }
     for (var b = D.v.firstChild; b; b = b.nextSibling) b.setAttribute('d', d);
@@ -152,7 +152,7 @@
   function f2(x) { return x.toFixed(2); }
   function trace(o) {
     var t = o.t.y, f = o.f.y, w = o.w.y, d = '';
-    if (w > 8) d = penche(t - 2.5, f + 2.5, w, Math.min(12, Math.max(6, o.h * .9)), Math.min(13, 5 + o.h * .6));
+    if (w > 8) d = penche(t - 2.5, f + 2.5, w, Math.min(12, Math.max(6, o.h * .9)), Math.min(SZ > 4 ? 9 : 13, 5 + o.h * .6));
     for (var b = o.v.firstChild; b; b = b.nextSibling) b.setAttribute('d', d);
   }
   /* le glissement : un ressort sans rebond, qui repart de là où il est si l'on change d'avis en route ; à l'arrivée, le pixel juste */

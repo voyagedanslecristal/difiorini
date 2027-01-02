@@ -82,3 +82,14 @@ html.fv-z4 .fv-tx{display:block;fill:var(--tr,none);opacity:.62;transition:opaci
 html.fv-z4 .on .fv-tx{opacity:.12}html.fv-z4 .sv .fv-tx{opacity:.38}html.fv-z4 .fv-en .fv-tx{opacity:.5}
 html.fv-z4 .fv-en .fv-of{fill:#F5EFE3}
 html.fv-z4 .r0{--tr:#DACDB5}html.fv-z4 .r1{--tr:#C3C5AD}html.fv-z4 .r2{--tr:#BCC4C4}html.fv-z4 .r3{--tr:#D8C69F}html.fv-z4 .r4{--tr:#CFB9A8}html.fv-z4 .r5{--tr:#C1B6B1}
+/* à l'essai, 2 janvier, « plus élégant, plus discret » : plus minces, fondus dans la page (?sz=5) */
+html.fv-z5.fv .fv-t{filter:drop-shadow(0 .3px .5px rgba(70,50,28,.26)) drop-shadow(1px 1.5px 3px rgba(70,50,28,.05))}
+html.fv-z5.fv .fv-li{display:none}
+html.fv-z5.fv .fv-of{fill:#F1EADD}
+html.fv-z5.fv .fv-on{fill:#FAF6EC}
+html.fv-z5.fv .fv-en .fv-of{fill:#EBE3D3}
+html.fv-z5.fv .fv-en.ici .fv-of{fill:#F3ECDF}
+html.fv-z5.fv .fv-om{opacity:.45}
+html.fv-z5.fv .fv-a .fv-n{font-size:calc(clamp(9.5px,.67vw,10.5px)*var(--k,1));margin-left:calc(var(--dx,0px) - 2px)}
+html.fv-z5.fv .fv-a .fv-e{font-size:calc(clamp(11px,.78vw,12.5px)*var(--k,1));margin-left:-4.5px}
+html.fv-z5.fv .fv-se .fv-a .fv-e{margin-left:17.5px}
