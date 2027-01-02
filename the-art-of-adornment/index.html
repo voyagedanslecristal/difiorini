@@ -11,19 +11,24 @@ window.TAOA_EV = (location.search.match(/[?&]ev=([0-4])/) || [])[1] || '4';</scr
 <!-- L'ARRIVÉE SUR LA UNE, 2 janvier 2027 (Laura-Rachel : « quand on arrive sur le site cela apparaît en sursautant »).
      L'en-tête se compose en plusieurs temps (petit titre sur papier clair, grand titre sur fond noir, tableau, polices, mot du jour).
      Un voile de la couleur de la une couvre la page pendant ce temps ; il se lève d'un seul fondu quand plus rien ne bouge. ?ar=0 le retire. -->
-<style>html[data-arr]::after{content:"";position:fixed;inset:0;z-index:2147483000;background:#100C09;pointer-events:none;opacity:1;transition:opacity .6s ease}html[data-arr="fin"]::after{opacity:0}</style>
 <script>
 (function () {
-  var H = document.documentElement, t0 = performance.now(), R = window.TAOA_BASE, y = 0, sig = '', stable = 0, compo = 0, leve = false, im = {};
+  var H = document.documentElement, t0 = performance.now(), R = window.TAOA_BASE, y = 0, sig = '', stable = 0, compo = 0, debut = 0, leve = false, im = {};
   addEventListener('pagehide', function () { try { sessionStorage.setItem('taoa-y', Math.round(scrollY)); } catch (e) {} });
   var nt = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0] || {}).type;
   /* page rouverte plus bas, lien vers une partie, adresse d'un essai : pas de voile */
   if (nt === 'reload' || nt === 'back_forward') try { y = +sessionStorage.getItem('taoa-y') || 0; } catch (e) {}
   if (y > 200 || location.hash || /[?&](ar=0|p=)/.test(location.search) || location.pathname.replace(/\/(index\.html)?$/, '') !== R) return;
-  H.setAttribute('data-arr', '');
-  function lever() { if (leve) return; leve = true; H.setAttribute('data-arr', 'fin'); setTimeout(function () { H.removeAttribute('data-arr'); }, 800); }
+  /* un vrai calque, hors de la page : son fondu ne dépend pas du travail de la page */
+  var V = document.createElement('div'); V.setAttribute('aria-hidden', 'true'); H.setAttribute('data-arr', '');
+  V.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:#100C09;pointer-events:none;will-change:opacity'; H.appendChild(V);
+  /* la dernière version du site, demandée tout de suite ; lue par fraicheur.js */
+  if (window.fetch) { window.TAOA_LUE = fetch(R + '/', { cache: 'reload' }).then(function (r) { return r.ok ? r.text() : ''; }); window.TAOA_LUE.catch(function () {}); }
+  function lever() { if (leve) return; leve = true; H.setAttribute('data-arr', 'fin'); V.style.opacity = '0'; function ote() { V.remove(); H.removeAttribute('data-arr'); } if (V.animate) V.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 600, easing: 'ease' }); setTimeout(ote, 900); }
   function q(s) { return document.querySelector(s); }
   function charge(u) { if (!im[u]) { var i = im[u] = new Image(); i.onload = i.onerror = function () { i.fini = 1; }; i.src = u; } return im[u].fini; }
+  /* les détourages du premier tableau (une.js), demandés d'avance, avec lui */
+  if (matchMedia('(min-width:1100px),(min-width:1020px) and (orientation:landscape)').matches) { charge('une-rubens-tete.webp'); charge('une-rubens-fil.webp?v=2210'); } else charge('une-rubens-devant-m.webp?v=2');
   /* les images qui font le premier tableau, avec ses détourages */
   function images() {
     var i = q('.hr-sl img'); if (!i || !i.complete) return false;
@@ -31,18 +36,22 @@ window.TAOA_EV = (location.search.match(/[?&]ev=([0-4])/) || [])[1] || '4';</scr
     return !i.naturalWidth || (k === m ? [charge(m + '-tete.webp'), charge(m + '-fil.webp?v=2210')].every(Boolean) : charge(m + '-devant-m.webp?v=2'));
   }
   function place() { return ['.hd-1', '.hd-2', '.tt-ms', '.tt-a', '.hd-1 .tb-l', '.hr-f', '.hr-t', '.hr-sl img', '.mjx'].map(function (s) { var e = q(s), r = e && e.getBoundingClientRect(); return r ? [r.left, r.top, r.width, r.height].map(Math.round).join() : ''; }).join('|'); }
-  (function voir() {
-    if (leve) return;
-    var t = performance.now(), nav = q('nav.tb'), F = document.fonts;
-    if (document.readyState !== 'loading') {
-      compo = compo || t;
+  /* les polices de l'en-tête et du titre, sans attendre celles du bas de la page */
+  var polices = !document.fonts || 0;
+  function demande() { if (polices !== 0) return; polices = false; Promise.all(['400 40px "Libre Caslon Display"', '400 16px "Libre Caslon Text"', '400 12px Outfit', '500 12px Outfit', '600 12px Outfit', 'italic 400 16px "EB Garamond"', 'italic 500 16px "EB Garamond"'].map(function (f) { return document.fonts.load(f); })).then(function () { polices = true; }, function () { polices = true; }); }
+  var guet = setInterval(voir, 40);   /* et non image par image : une page occupée en donne trop peu */
+  function voir() {
+    if (leve) { clearInterval(guet); return; }
+    var t = performance.now(), nav = q('nav.tb'); if (nav) demande();
+    if (H.classList.contains('lg-on')) {   /* logo.js est passé : l'en-tête a sa forme définitive */
+      debut = debut || t;
       var s = place(); if (s !== sig) { sig = s; stable = t; }
-      var pret = q('.hr-f') && nav && nav.classList.contains('ov') && (!F || F.status === 'loaded') && images() && t - stable > 120;
-      var suite = window.TAOA_FRAIS !== 0 && (innerWidth <= 900 || q('.mjx'));   /* la dernière version vérifiée (fraicheur.js), le mot du jour posé */
-      if (pret && (suite || t - compo > 900) || t - compo > 3500) return lever();
+      var ims = images(), pret = ims && H.classList.contains('nv-une') && q('.hr-f') && nav && nav.classList.contains('ov') && polices === true && t - stable > 120;
+      if (pret) compo = compo || t;
+      var suite = window.TAOA_FRAIS === 1 && (innerWidth <= 900 || q('.mjx'));   /* la dernière version vérifiée (fraicheur.js), le mot du jour posé */
+      if (pret && (suite || t - compo > 600) || t - debut > 4500) return lever();
     }
-    requestAnimationFrame(voir);
-  })();
+  }
   setTimeout(lever, 9000);   /* quoi qu'il arrive */
 })();
 </script>

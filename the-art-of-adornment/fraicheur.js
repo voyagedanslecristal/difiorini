@@ -11,9 +11,10 @@
   function voir(retour) {
     var y0 = scrollY;
     if (document.visibilityState === 'hidden' || !surLaUne() || Date.now() - dernier < 20000) return;
-    dernier = Date.now(); if (window.TAOA_FRAIS === undefined) window.TAOA_FRAIS = 0;   /* le voile de l'arrivée (index.html) attend la réponse : si la page doit se recharger, c'est avant de paraître */
+    dernier = Date.now();   /* TAOA_FRAIS : le voile de l'arrivée (index.html) attend un peu cette réponse ; si la page doit se recharger, c'est avant de paraître */
     /* « reload » : la réponse fraîche remplace aussi celle que le navigateur gardait */
-    fetch(DIR, { cache: 'reload' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (h) {
+    var lue = window.TAOA_LUE || fetch(DIR, { cache: 'reload' }).then(function (r) { return r.ok ? r.text() : ''; }); window.TAOA_LUE = null;
+    lue.then(function (h) {
       var L = h.match(/(?:src|href)="[^"]+\?v=\d+"/g) || [];
       var neuf = L.filter(function (x) { return !document.querySelector('[' + x + ']'); }).join();
       if (!neuf || !surLaUne()) { window.TAOA_FRAIS = 1; return; }
