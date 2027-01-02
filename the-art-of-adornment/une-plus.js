@@ -10,7 +10,7 @@
   var host = B.host, LEX = (window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment') + '/lexique/';
   var UI = {
     fr: { selp: 'cinq regards sur la parure', pi: 'Lexique des pierres', pis: 'Les pierres de la parure, de la plus dure à la plus tendre', mj: 'Le mot du jour', tl: 'Tout le lexique', te: 'Toute l’encyclopédie', ln: 'Lire la notice', en: 'Encyclopédie' },
-    en: { selp: 'five views on adornment', pi: 'Lexicon of stones', pis: 'The stones of adornment, from the hardest to the softest', mj: 'Word of the day', tl: 'The whole lexicon', te: 'The whole encyclopaedia', ln: 'Read the entry', en: 'Encyclopaedia' },
+    en: { selp: 'five views on adornment', pi: 'Lexicon of Stones', pis: 'The stones of adornment, from the hardest to the softest', mj: 'Word of the day', tl: 'The whole lexicon', te: 'The whole encyclopaedia', ln: 'Read the entry', en: 'Encyclopaedia' },
     it: { selp: 'cinque sguardi sull’ornamento', pi: 'Lessico delle pietre', pis: 'Le pietre dell’ornamento, dalla più dura alla più tenera', mj: 'La parola del giorno', tl: 'Tutto il lessico', te: 'Tutta l’enciclopedia', ln: 'Leggi la voce', en: 'Enciclopedia' },
     zh: { selp: '五种视角看饰物', pi: '宝石词汇', pis: '饰物之石，由硬至软', mj: '今日一词', tl: '全部宝石', te: '全部词条', ln: '阅读词条', en: '百科' }
   };
@@ -259,11 +259,17 @@
     function ecrire() { var t = so.textContent.trim(), m = t.match(/^(.+?)\s(et|and|e|und|y)\s(.+)$/); document.documentElement.classList.toggle('up-lg', !!m); if (!m) { a.innerHTML = ''; return; } a.style.setProperty('--tta-n', t.length); a.innerHTML = '<span class="a1">' + deux(m[1], 2) + '</span><i>&amp;</i><span class="a2">' + deux(m[3]) + '</span>'; caler(); if (ro) $('span', a).forEach(function (s) { ro.observe(s); }); }
     /* 30 déc. 2026, sur téléphone : le sous-titre prend exactement la largeur du titre, de la première à la dernière lettre */
     var petit = matchMedia('(max-width:900px)'), ro = window.ResizeObserver && new ResizeObserver(function () { caler(); });
+    /* 2 janv. 2027 : les lettres changent de largeur par crans, le calcul oscillait sans fin et le sous-titre tremblait. Cinq essais au plus par largeur de titre, puis le meilleur est gardé */
+    var tour = 0, pour = '', mieux = null;
     function caler() {
       var p = bo.querySelector('.tt-p path'), a1 = a.querySelector('.a1'), a2 = a.querySelector('.a2'), r = p && p.getBoundingClientRect();
       if (!petit.matches || !a1 || !r || !r.width) { if (!petit.matches) a.classList.remove('cale'); return; }
       var z = bo.getBoundingClientRect().width / bo.offsetWidth || 1, f = parseFloat(getComputedStyle(a).fontSize), l = a2.getBoundingClientRect().right - a1.getBoundingClientRect().left - .1 * f * z; if (!(l > 0)) return;
-      a.style.setProperty('--tta-f', (f * r.width / l).toFixed(3) + 'px'); a.style.setProperty('--tta-x', ((r.left - bo.getBoundingClientRect().left) / z).toFixed(2) + 'px'); a.classList.add('cale');
+      var k = r.width.toFixed(1) + '|' + a.textContent, e = Math.abs(r.width - l), n = f * r.width / l; if (k !== pour) { pour = k; tour = 0; mieux = null; }
+      if (a.classList.contains('cale') && (!mieux || e < mieux.e)) mieux = { e: e, f: f };
+      a.style.setProperty('--tta-x', ((r.left - bo.getBoundingClientRect().left) / z).toFixed(2) + 'px');
+      if (tour > 5) { if (e < 5) return; tour = 0; mieux = null; /* la police vient d'arriver */ } if (++tour > 5 && mieux) n = mieux.f;
+      a.style.setProperty('--tta-f', n.toFixed(3) + 'px'); a.classList.add('cale');
     }
     if (ro) ro.observe(bo.querySelector('.tt-p')); addEventListener('resize', caler); if (document.fonts && document.fonts.ready) document.fonts.ready.then(caler);
     new MutationObserver(ecrire).observe(so, { childList: true, characterData: true, subtree: true }); ecrire();
