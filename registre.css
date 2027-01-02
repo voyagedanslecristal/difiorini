@@ -807,11 +807,11 @@ html:is(.av-gl,.av-pe,.av-ve,.av-so) footer{position:relative;z-index:1;border:0
 
 /* 3 · Les grandes lignes : le navire Argo, puis cinq rangs ; un clic ouvre le rang */
 .av-fo-ar .av-im{position:absolute;right:-3vw;top:calc(var(--nav0,138px) - 22px);height:min(calc(100vh - var(--nav0,138px) - 84px),49.5vw);aspect-ratio:2000/1582}.av-fo-ar .im{background-image:url(av-argo.webp);background-size:100% 100%}.av-fo-ar.la .im,.av-fo-ar.ar .im{opacity:.86}.av-fo-ar .vo{background:linear-gradient(90deg,#0D0D0F 38%,rgba(13,13,15,0) 56%)}
-.dv-v3{--tt:min(9vw,16vh,158px)}.dv-a{min-height:calc(var(--avv) - 132px)}.dv-a .av-tx{flex:1;display:flex;flex-direction:column;justify-content:center;margin-left:var(--m);width:min(35vw,560px)}.dv-a .av-p{margin-top:26px;font-style:normal;--tp:25px;text-wrap:pretty}
-.dv-r{position:relative;z-index:1;color:var(--en);background:rgba(13,13,15,.93);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding:0 var(--m) 70px}
+.dv-v3{--tt:min(9vw,16vh,158px)}.dv-a{min-height:calc(var(--avv) - 132px)}.dv-a .av-tx{flex:1;display:flex;flex-direction:column;justify-content:center;margin-left:var(--m);width:min(35vw,560px)}.dv-a .av-p{margin-top:26px;font-style:normal;--tp:25px;text-wrap:balance}
+.dv-r{position:relative;z-index:1;color:var(--en);background:rgba(13,13,15,.955);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding:0 var(--m) 70px}
 .dv-it{border-top:1px solid var(--fi)}.dv-it:first-child{border-color:var(--fm)}.dv-it>button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;width:100%;grid-template-columns:minmax(0,.46fr) minmax(0,1fr) 22px;column-gap:40px;align-items:center;padding:38px 0 42px;color:var(--en)}.dv-it>button:focus-visible{outline:1.5px solid var(--en);outline-offset:-4px}
 .dv-it h2{font:400 46px/1.05 var(--cas);letter-spacing:-.008em}.dv-it>button span{font:400 23px/1.36 var(--gar);color:var(--co)}
-.dv-o{display:grid;grid-template-rows:0fr;transition:grid-template-rows .8s cubic-bezier(.3,.1,.2,1)}.on>.dv-o{grid-template-rows:1fr}.dv-o>div{overflow:hidden;min-height:0}.dv-it .dv-c{padding:10px 0 74px calc((100% - 102px)*.315 + 40px);opacity:0;transition:opacity .5s ease}.on .dv-c{opacity:1;transition:opacity .8s ease .3s}.dv-it .dv-c:is(.c1,.c2){padding-left:0}
+.dv-o{display:grid;grid-template-rows:0fr;transition:grid-template-rows .8s cubic-bezier(.3,.1,.2,1)}.on>.dv-o{grid-template-rows:1fr}.dv-o>div{overflow:hidden;min-height:0}.dv-it .dv-c{padding:10px 0 74px calc((100% - 102px)*.315 + 40px);opacity:0;transition:opacity .5s ease}.on .dv-c{opacity:1;transition:opacity .8s ease .3s}.dv-it .dv-c:is(.c1,.c2){padding-left:0}.dv-v3 .dv-l.sv>div{grid-template-columns:calc((100% - 102px)*.315) minmax(0,1fr);column-gap:40px}.dv-v3 .dv-k p{text-wrap:balance}
 .dv-r .dv-cr{border-top:1px solid var(--fi);padding-top:22px}
 
 /* grand écran : des corps un peu plus grands dans la feuille */
