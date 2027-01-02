@@ -9,7 +9,7 @@
   <meta name="description" content="Research, strategy and creation for jewellery and watchmaking Maisons. Laura-Rachel Dubos di Fiorini, Creative & Strategic Director, Art & Jewellery Historian. Selected works for De Beers, Cartier, and Chopard." />
   <!-- polices et bibliothèques servies par le site lui-même : la page ne dépend plus de serveurs tiers pour s'afficher -->
   <link rel="preload" href="/lib/fonts/eb-garamond-r-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link id="app-pre" rel="preload" as="script" href="/app/c022d6cf.js">
+  <link id="app-pre" rel="preload" as="script" href="/app/ac491e52.js">
   <style>
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -594,8 +594,8 @@
     }
   </style>
 
-<link rel="stylesheet" href="/registre.css?v=204">
-<link rel="stylesheet" href="/projets.css?v=7">
+<link rel="stylesheet" href="/registre.css?v=208">
+<link rel="stylesheet" href="/projets.css?v=11">
 <style id="strip-css">
 /* ===== Bandeau supérieur : manchette en Garamond italique (langues à gauche, LinkedIn et courriel à droite) ===== */
 :root{--sth:41px}
@@ -1414,6 +1414,7 @@ const I18N = { fr: {
 "Brand Identity": "Identité de marque",
 "Book on Origin Diamonds": "Livre sur les diamants ORIGIN",
 "Digital Experience": "Expérience numérique",
+"ORIGIN gives every natural diamond the story of the place it was born. Its visual universe was shaped here from the ground up, beginning with the brand platform and its photographic language and reaching the digital experience, the publications and the films.": "ORIGIN donne à chaque diamant naturel le récit du lieu qui l’a vu naître. Son univers visuel a été entièrement conçu ici, depuis la plateforme de marque et son langage photographique jusqu’à l’expérience numérique, aux publications et aux films.",
 "Conference 4 — Like the Sun, Like the Moon, Like Water, Like Gold · Excerpts": "Conférence 4 — Comme le soleil, comme la lune, comme l'eau, comme l'or · Extraits",
 "Conference 3 — Building Bridges over Blurred Borders · Excerpts": "Conférence 3 — Bâtir des ponts par-dessus des frontières floues · Extraits",
 "Conference 2 — Hidden Light of the Feminine · Excerpts": "Conférence 2 — La lumière cachée du féminin · Extraits",
@@ -1833,6 +1834,7 @@ const I18N = { fr: {
 "Brand Identity": "Identità di marca",
 "Book on Origin Diamonds": "Libro sui diamanti ORIGIN",
 "Digital Experience": "Esperienza digitale",
+"ORIGIN gives every natural diamond the story of the place it was born. Its visual universe was shaped here from the ground up, beginning with the brand platform and its photographic language and reaching the digital experience, the publications and the films.": "ORIGIN dona a ogni diamante naturale il racconto del luogo in cui è nato. Il suo universo visivo è stato interamente ideato qui, dalla piattaforma di marca e dal suo linguaggio fotografico fino all’esperienza digitale, alle pubblicazioni e ai film.",
 "Conference 4 — Like the Sun, Like the Moon, Like Water, Like Gold · Excerpts": "Conferenza 4 — Come il sole, come la luna, come l'acqua, come l'oro · Estratti",
 "Conference 3 — Building Bridges over Blurred Borders · Excerpts": "Conferenza 3 — Costruire ponti su confini sfumati · Estratti",
 "Conference 2 — Hidden Light of the Feminine · Excerpts": "Conferenza 2 — La luce nascosta del femminile · Estratti",
@@ -2231,6 +2233,7 @@ const I18N = { fr: {
 "Brand Identity": "品牌形象",
 "Book on Origin Diamonds": "ORIGIN 钻石之书",
 "Digital Experience": "数字体验",
+"ORIGIN gives every natural diamond the story of the place it was born. Its visual universe was shaped here from the ground up, beginning with the brand platform and its photographic language and reaching the digital experience, the publications and the films.": "ORIGIN 赋予每一颗天然钻石关于其诞生之地的故事。其视觉世界在此从零构建，始于品牌平台与摄影语言，延伸至数字体验、出版物与影片。",
 "Conference 4 — Like the Sun, Like the Moon, Like Water, Like Gold · Excerpts": "第四场讲座：如日，如月，如水，如金 · 节选",
 "Conference 3 — Building Bridges over Blurred Borders · Excerpts": "第三场讲座：在模糊的边界上架起桥梁 · 节选",
 "Conference 2 — Hidden Light of the Feminine · Excerpts": "第二场讲座：女性的隐秘之光 · 节选",
@@ -2375,6 +2378,30 @@ const I18N = { fr: {
     c.style.setProperty('--gx',((mx-b.left)/b.width*100)+'%'); c.style.setProperty('--gy',((my-b.top)/b.height*100)+'%'); c.style.setProperty('--px',(mx-b.left)+'px'); c.style.setProperty('--py',(my-b.top)+'px'); },{passive:true}); })();
 const jl = (a, b) => { if (!b) return a; const x = String(a).toLowerCase(), y = String(b).toLowerCase().replace(/^(watch|view|voir|regarder)\s+/, ''); return x.includes(y) ? a : a + ' · ' + b; };
 const LangContext = React.createContext('en');
+/* 2 janvier 2027 : la barre de Création, avec les titres de Laura-Rachel, sans italique ; les noms des sections des pages */
+const CREA = ["Writing", "cat:Film", "cat:Editorial", "cat:Brand Identity", "cat:Digital Worlds", "Conferences"];
+const CREA_NOMS = { fr: ["Écriture", "Film", "Éditorial", "Identité de marque", "Univers digitaux", "Conférences"], en: ["Writing", "Film", "Editorial", "Brand Identity", "Digital Worlds", "Conferences"], it: ["Scrittura", "Film", "Editoriale", "Identità di marca", "Universi digitali", "Conferenze"], zh: ["写作", "影片", "出版", "品牌形象", "数字世界", "讲座"] };
+const CREA_SEC = {
+  fr: { "Brand Stories": "Films de marque", "Motion Design": "Motion design", "Artistic Film": "Films d’auteur", "Art Books": "Livres d’art", "Brand Publications": "Publications de marque", "Illustration": "Illustration", "Visual Art": "Arts visuels", "Brand Platform": "Plateforme de marque", "Visual Language": "Langage visuel", "The Stone": "La pierre", "Digital Experience": "Expérience numérique", "Publications": "Publications", "Films & Motion": "Films et animation", "Campaigns": "Campagnes" },
+  it: { "Brand Stories": "Film di marca", "Motion Design": "Motion design", "Artistic Film": "Film d’autore", "Art Books": "Libri d’arte", "Brand Publications": "Pubblicazioni di marca", "Illustration": "Illustrazione", "Visual Art": "Arti visive", "Brand Platform": "Piattaforma di marca", "Visual Language": "Linguaggio visivo", "The Stone": "La pietra", "Digital Experience": "Esperienza digitale", "Publications": "Pubblicazioni", "Films & Motion": "Film e animazione", "Campaigns": "Campagne" },
+  zh: { "Brand Stories": "品牌影片", "Motion Design": "动态设计", "Artistic Film": "艺术影片", "Art Books": "艺术书籍", "Brand Publications": "品牌出版物", "Illustration": "插画", "Visual Art": "视觉艺术", "Brand Platform": "品牌平台", "Visual Language": "视觉语言", "The Stone": "宝石", "Digital Experience": "数字体验", "Publications": "出版物", "Films & Motion": "影片与动态", "Campaigns": "宣传活动" }
+};
+const secNom = (h, lang, tr) => (CREA_SEC[lang] || {})[h] || tr(h);
+/* le même en-tête pour toutes les pages de Création : le nom à gauche, le texte à droite, puis les sections de la page, qui mènent à leur place */
+const secVa = i => { const e = document.getElementById("cs-" + i); if (e) window.scrollTo({ top: e.getBoundingClientRect().top + window.scrollY - (document.querySelector(".cd-bar") || document.querySelector("nav.glass-nav")).getBoundingClientRect().bottom - 22, behavior: window.matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); };
+function TeteCrea({ nom, texte, secs }) {
+  const tr = useT(), lang = React.useContext(LangContext);
+  return <header className="cx"><h2>{nom}</h2><div><p>{texte}</p>{secs && secs.length > 1 && <div className="cx-l">{secs.map((h, i) => <button key={h} onClick={() => secVa(i)}>{secNom(h, lang, tr)}</button>)}</div>}</div></header>;
+}
+const creaNom = (k, lang) => { const i = CREA.indexOf(k), N = CREA_NOMS; return i >= 0 ? (N[lang] || N.en)[i] : null; };
+Object.assign(I18N.fr, { "Sort by category": "Classer par catégorie" });
+Object.assign(I18N.it, { "Sort by category": "Ordinare per categoria" });
+Object.assign(I18N.zh, { "Sort by category": "按类别浏览" });
+{ /* ce projet n'avait pas de traduction */
+  Object.assign(I18N.fr, { "Film Series": "Série de films", "A series of short films following the natural diamond from rough to polished stone, in the cutting and polishing centres where De Beers diamonds are transformed. Each film portrays a country, its landscapes and the hands of the craftspeople who reveal the light held within the stone.": "Une série de courts films qui suivent le diamant naturel, de la pierre brute à la pierre polie, dans les centres de taille et de polissage où les diamants De Beers sont transformés. Chaque film dresse le portrait d'un pays, de ses paysages et des mains des artisans qui révèlent la lumière contenue dans la pierre." });
+  Object.assign(I18N.it, { "Film Series": "Serie di film", "A series of short films following the natural diamond from rough to polished stone, in the cutting and polishing centres where De Beers diamonds are transformed. Each film portrays a country, its landscapes and the hands of the craftspeople who reveal the light held within the stone.": "Una serie di brevi film che seguono il diamante naturale, dalla pietra grezza alla pietra lucidata, nei centri di taglio e lucidatura in cui i diamanti De Beers vengono trasformati. Ogni film ritrae un paese, i suoi paesaggi e le mani degli artigiani che rivelano la luce racchiusa nella pietra." });
+  Object.assign(I18N.zh, { "Film Series": "系列影片", "A series of short films following the natural diamond from rough to polished stone, in the cutting and polishing centres where De Beers diamonds are transformed. Each film portrays a country, its landscapes and the hands of the craftspeople who reveal the light held within the stone.": "一组短片，在戴比尔斯钻石切割与抛光的各个中心，追随天然钻石从原石到成品的历程。每部影片描绘一个国家、它的风景，以及工匠们揭示宝石内在光芒的双手。" });
+}
 function useT() { const lang = React.useContext(LangContext); return s => (lang !== 'en' && I18N[lang] && I18N[lang][s]) || s; }
 
 const SECTIONS = ["Profile", "Direction", "Research", "Writing", "Contact"];
@@ -2561,10 +2588,35 @@ function NavIcon({ kind }) {
       <circle cx="26" cy="12" r="1.4" fill="currentColor" className="ni-fade" style={{ animationDelay: '.1s' }} /><circle cx="94" cy="12" r="1.4" fill="currentColor" className="ni-fade" style={{ animationDelay: '1.1s' }} />
       <path d="M60 35 V 31" {...P} strokeWidth=".6" pathLength="1" className="ni-draw" style={{ animationDuration: '.25s', animationDelay: '1.15s' }} />
       <path d="M60 35 C 54 41, 54 49, 60 52 C 66 49, 66 41, 60 35 Z" {...P} stroke={G} pathLength="1" className="ni-draw" style={{ animationDuration: '.8s', animationDelay: '1.3s' }} /></svg>;
-  if (kind === 'Profile') return <svg viewBox="14 4 92 52" className="ni">
-      <path d="M22 47 C 36 47, 33 36, 47 36 S 59 25, 72 25 S 86 19, 97 12" {...P} strokeWidth="1" stroke={G} pathLength="1" className="ni-draw" style={{ animationDuration: '1.7s' }} />
-      <circle cx="22" cy="47" r="2.2" {...P} className="ni-fade" /><circle cx="47" cy="36" r="2.2" {...P} className="ni-fade" style={{ animationDelay: '.5s' }} /><circle cx="72" cy="25" r="2.2" {...P} className="ni-fade" style={{ animationDelay: '1s' }} />
-      <path d="M97 8.4 L100.6 12 L97 15.6 L93.4 12 Z" fill="#cbb791" className="ni-fade" data-gold="1" style={{ animationDelay: '1.5s' }} /></svg>;
+  if (kind === 'Profile') return <svg viewBox="0 0 120 60" className="ni ni-n">
+      <path d="M60 11.6 L36.50 11.60 L34.42 11.97 L32.49 12.74 L30.78 13.87 L29.36 15.30 L28.28 16.96 L27.56 18.78 L27.23 20.68 L27.30 22.58 L27.74 24.40 L28.53 26.06 L29.62 27.51 L30.97 28.69 L32.50 29.56 L34.15 30.09 L35.85 30.27 L37.52 30.11 L39.11 29.62 L40.54 28.83 L41.76 27.78 L42.73 26.52 L43.41 25.12 L43.79 23.63 L43.86 22.12 L43.62 20.64 L43.10 19.27 L42.32 18.05 L41.32 17.03 L40.16 16.24 L38.88 15.71 L37.54 15.46 L36.19 15.48 L34.90 15.78 L33.72 16.32 L32.68 17.07 L31.83 18.01 L31.20 19.09 L30.80 20.25 L30.66 21.45 L30.75 22.63 L31.08 23.76 L31.63 24.78 L32.35 25.66 L33.23 26.35 L34.22 26.85 L35.27 27.14 L36.34 27.20 L37.38 27.05 L38.36 26.70 L39.23 26.16 L39.97 25.47 L40.53 24.65 L40.92 23.75 L41.11 22.81 L41.11 21.86 L40.92 20.94 L40.55 20.09 L40.03 19.35 L39.37 18.74 L38.62 18.28 L37.80 17.99 L36.96 17.87 L36.12 17.93 L35.32 18.15 L34.59 18.52 L33.96 19.03 L33.46 19.64 L33.09 20.33 L32.88 21.07 L32.82 21.83 L32.92 22.57 L33.16 23.26 L33.53 23.89 L34.01 24.41 L34.58 24.82 L35.21 25.11 L35.88 25.25 L36.55 25.26 L37.20 25.14 L37.80 24.89 L38.33 24.52" fill="none" stroke="currentColor" strokeWidth="0.85" strokeLinecap="round" strokeLinejoin="round" pathLength="1" className="ni-draw" style={{ animationDuration: '1.5s', animationDelay: '0.1s' }}/>
+      <path d="M60 13.7 L36.50 13.70 L34.93 14.00 L33.48 14.58 L32.19 15.42 L31.11 16.47 L30.26 17.69 L29.67 19.02 L29.36 20.42 L29.32 21.82 L29.54 23.18 L30.02 24.45 L30.71 25.58 L31.60 26.54 L32.63 27.30 L33.77 27.84 L34.97 28.14 L36.19 28.21 L37.37 28.04 L38.48 27.66 L39.47 27.08 L40.32 26.34 L41.00 25.46 L41.49 24.49 L41.78 23.45 L41.87 22.41 L41.75 21.38 L41.44 20.41 L40.96 19.54 L40.34 18.79 L39.59 18.18 L38.76 17.73 L37.87 17.46 L36.97 17.37 L36.08 17.45 L35.23 17.69 L34.47 18.09 L33.80 18.61 L33.26 19.24 L32.86 19.95 L32.60 20.71 L32.50 21.49 L32.55 22.27 L32.74 23.00 L33.07 23.67 L33.51 24.26 L34.04 24.74 L34.65 25.11 L35.30 25.34 L35.98 25.45 L36.65 25.42 L37.29 25.27 L37.87 25.01 L38.39 24.64 L38.82 24.19 L39.15 23.67 L39.37 23.11 L39.47 22.53 L39.46 21.95 L39.35 21.39 L39.13 20.88 L38.82 20.42 L38.44 20.04 L38.00 19.75 L37.52 19.54 L37.02 19.44 L36.52 19.43 L36.04 19.52" fill="none" stroke="currentColor" strokeWidth="0.45" strokeLinecap="round" strokeLinejoin="round" pathLength="1" className="ni-draw" style={{ animationDuration: '1.3s', animationDelay: '0.25s' }}/>
+      <path d="M34.60 22.00 a1.9 1.9 0 1 0 3.8 0 a1.9 1.9 0 1 0 -3.8 0" fill="#cbb791" className="ni-fade" data-gold="1" style={{ animationDelay: '1.25s' }}/>
+      <path d="M45.4 20 C47.4 20.2 48.6 21.4 49 23.4 M45.1 21.8 C46.6 22.2 47.4 23.2 47.6 24.8" fill="none" stroke="currentColor" strokeWidth="0.5" strokeLinecap="round" strokeLinejoin="round" pathLength="1" className="ni-draw" style={{ animationDuration: '0.4s', animationDelay: '1.1s' }}/>
+      <path d="M60 11.6 L83.50 11.60 L85.58 11.97 L87.51 12.74 L89.22 13.87 L90.64 15.30 L91.72 16.96 L92.44 18.78 L92.77 20.68 L92.70 22.58 L92.26 24.40 L91.47 26.06 L90.38 27.51 L89.03 28.69 L87.50 29.56 L85.85 30.09 L84.15 30.27 L82.48 30.11 L80.89 29.62 L79.46 28.83 L78.24 27.78 L77.27 26.52 L76.59 25.12 L76.21 23.63 L76.14 22.12 L76.38 20.64 L76.90 19.27 L77.68 18.05 L78.68 17.03 L79.84 16.24 L81.12 15.71 L82.46 15.46 L83.81 15.48 L85.10 15.78 L86.28 16.32 L87.32 17.07 L88.17 18.01 L88.80 19.09 L89.20 20.25 L89.34 21.45 L89.25 22.63 L88.92 23.76 L88.37 24.78 L87.65 25.66 L86.77 26.35 L85.78 26.85 L84.73 27.14 L83.66 27.20 L82.62 27.05 L81.64 26.70 L80.77 26.16 L80.03 25.47 L79.47 24.65 L79.08 23.75 L78.89 22.81 L78.89 21.86 L79.08 20.94 L79.45 20.09 L79.97 19.35 L80.63 18.74 L81.38 18.28 L82.20 17.99 L83.04 17.87 L83.88 17.93 L84.68 18.15 L85.41 18.52 L86.04 19.03 L86.54 19.64 L86.91 20.33 L87.12 21.07 L87.18 21.83 L87.08 22.57 L86.84 23.26 L86.47 23.89 L85.99 24.41 L85.42 24.82 L84.79 25.11 L84.12 25.25 L83.45 25.26 L82.80 25.14 L82.20 24.89 L81.67 24.52" fill="none" stroke="currentColor" strokeWidth="0.85" strokeLinecap="round" strokeLinejoin="round" pathLength="1" className="ni-draw" style={{ animationDuration: '1.5s', animationDelay: '0.1s' }}/>
+      <path d="M60 13.7 L83.50 13.70 L85.07 14.00 L86.52 14.58 L87.81 15.42 L88.89 16.47 L89.74 17.69 L90.33 19.02 L90.64 20.42 L90.68 21.82 L90.46 23.18 L89.98 24.45 L89.29 25.58 L88.40 26.54 L87.37 27.30 L86.23 27.84 L85.03 28.14 L83.81 28.21 L82.63 28.04 L81.52 27.66 L80.53 27.08 L79.68 26.34 L79.00 25.46 L78.51 24.49 L78.22 23.45 L78.13 22.41 L78.25 21.38 L78.56 20.41 L79.04 19.54 L79.66 18.79 L80.41 18.18 L81.24 17.73 L82.13 17.46 L83.03 17.37 L83.92 17.45 L84.77 17.69 L85.53 18.09 L86.20 18.61 L86.74 19.24 L87.14 19.95 L87.40 20.71 L87.50 21.49 L87.45 22.27 L87.26 23.00 L86.93 23.67 L86.49 24.26 L85.96 24.74 L85.35 25.11 L84.70 25.34 L84.02 25.45 L83.35 25.42 L82.71 25.27 L82.13 25.01 L81.61 24.64 L81.18 24.19 L80.85 23.67 L80.63 23.11 L80.53 22.53 L80.54 21.95 L80.65 21.39 L80.87 20.88 L81.18 20.42 L81.56 20.04 L82.00 19.75 L82.48 19.54 L82.98 19.44 L83.48 19.43 L83.96 19.52" fill="none" stroke="currentColor" strokeWidth="0.45" strokeLinecap="round" strokeLinejoin="round" pathLength="1" className="ni-draw" style={{ animationDuration: '1.3s', animationDelay: '0.25s' }}/>
+      <path d="M81.60 22.00 a1.9 1.9 0 1 0 3.8 0 a1.9 1.9 0 1 0 -3.8 0" fill="#cbb791" className="ni-fade" data-gold="1" style={{ animationDelay: '1.25s' }}/>
+      <path d="M74.6 20 C72.6 20.2 71.4 21.4 71 23.4 M74.9 21.8 C73.4 22.2 72.6 23.2 72.4 24.8" fill="none" stroke="currentColor" strokeWidth="0.5" strokeLinecap="round" strokeLinejoin="round" pathLength="1" className="ni-draw" style={{ animationDuration: '0.4s', animationDelay: '1.1s' }}/>
+      <path d="M33 8.6 H87 M35 8.6 V5.4 H85 V8.6 M35 5.4 L33.6 3 H86.4 L85 5.4" fill="none" stroke="#cbb791" strokeWidth="0.95" strokeLinecap="round" strokeLinejoin="round" pathLength="1" className="ni-draw" style={{ animationDuration: '1s', animationDelay: '0.8s' }}/>
+      <path d="M35.5 8.6 Q36 11 39 11.6 M84.5 8.6 Q84 11 81 11.6" fill="none" stroke="currentColor" strokeWidth="0.6" strokeLinecap="round" strokeLinejoin="round" pathLength="1" className="ni-draw" style={{ animationDuration: '0.3s', animationDelay: '0.9s' }}/>
+      <path d="M46 17.2 Q60 19.4 74 17.2" fill="none" stroke="currentColor" strokeWidth="0.6" strokeLinecap="round" strokeLinejoin="round" pathLength="1" className="ni-draw" style={{ animationDuration: '0.5s', animationDelay: '0.5s' }}/>
+      <path d="M48 18.24 C47.8 25.14 52.2 25.14 52 18.24" fill="none" stroke="currentColor" strokeWidth="0.6" strokeLinecap="round" strokeLinejoin="round" pathLength="1" className="ni-draw" style={{ animationDuration: '0.4s', animationDelay: '0.7s' }}/>
+      <path d="M52.5 18.94 V23.14" fill="none" stroke="currentColor" strokeWidth="0.45" strokeLinecap="round" strokeLinejoin="round" pathLength="1" className="ni-draw" style={{ animationDuration: '0.3s', animationDelay: '0.8s' }}/>
+      <path d="M53 18.66 C52.8 25.56 57.2 25.56 57 18.66" fill="none" stroke="currentColor" strokeWidth="0.6" strokeLinecap="round" strokeLinejoin="round" pathLength="1" className="ni-draw" style={{ animationDuration: '0.4s', animationDelay: '0.75s' }}/>
+      <path d="M57.5 19.36 V23.56" fill="none" stroke="currentColor" strokeWidth="0.45" strokeLinecap="round" strokeLinejoin="round" pathLength="1" className="ni-draw" style={{ animationDuration: '0.3s', animationDelay: '0.85s' }}/>
+      <path d="M58 18.80 C57.8 25.70 62.2 25.70 62 18.80" fill="none" stroke="currentColor" strokeWidth="0.6" strokeLinecap="round" strokeLinejoin="round" pathLength="1" className="ni-draw" style={{ animationDuration: '0.4s', animationDelay: '0.8s' }}/>
+      <path d="M62.5 19.50 V23.70" fill="none" stroke="currentColor" strokeWidth="0.45" strokeLinecap="round" strokeLinejoin="round" pathLength="1" className="ni-draw" style={{ animationDuration: '0.3s', animationDelay: '0.9s' }}/>
+      <path d="M63 18.66 C62.8 25.56 67.2 25.56 67 18.66" fill="none" stroke="currentColor" strokeWidth="0.6" strokeLinecap="round" strokeLinejoin="round" pathLength="1" className="ni-draw" style={{ animationDuration: '0.4s', animationDelay: '0.85s' }}/>
+      <path d="M67.5 19.36 V23.56" fill="none" stroke="currentColor" strokeWidth="0.45" strokeLinecap="round" strokeLinejoin="round" pathLength="1" className="ni-draw" style={{ animationDuration: '0.3s', animationDelay: '0.95s' }}/>
+      <path d="M68 18.24 C67.8 25.14 72.2 25.14 72 18.24" fill="none" stroke="currentColor" strokeWidth="0.6" strokeLinecap="round" strokeLinejoin="round" pathLength="1" className="ni-draw" style={{ animationDuration: '0.4s', animationDelay: '0.9s' }}/>
+      <path d="M47 24.6 Q60 28.4 73 24.6 M47.6 27 Q60 30.8 72.4 27" fill="none" stroke="currentColor" strokeWidth="0.6" strokeLinecap="round" strokeLinejoin="round" pathLength="1" className="ni-draw" style={{ animationDuration: '0.6s', animationDelay: '0.6s' }}/>
+      <path d="M47.6 27.00 V57" fill="none" stroke="currentColor" strokeWidth="0.85" strokeLinecap="round" strokeLinejoin="round" pathLength="1" className="ni-draw" style={{ animationDuration: '0.7s', animationDelay: '0.7s' }}/>
+      <path d="M49.90 57 V31.34 a1.3 1.3 0 0 1 2.6 0 V57" fill="none" stroke="currentColor" strokeWidth="0.5" strokeLinecap="round" strokeLinejoin="round" pathLength="1" className="ni-draw" style={{ animationDuration: '0.8s', animationDelay: '0.8s' }}/>
+      <path d="M54.20 57 V32.05 a1.3 1.3 0 0 1 2.6 0 V57" fill="none" stroke="currentColor" strokeWidth="0.5" strokeLinecap="round" strokeLinejoin="round" pathLength="1" className="ni-draw" style={{ animationDuration: '0.8s', animationDelay: '0.75s' }}/>
+      <path d="M58.70 57 V32.30 a1.3 1.3 0 0 1 2.6 0 V57" fill="none" stroke="currentColor" strokeWidth="0.5" strokeLinecap="round" strokeLinejoin="round" pathLength="1" className="ni-draw" style={{ animationDuration: '0.8s', animationDelay: '0.7s' }}/>
+      <path d="M63.20 57 V32.05 a1.3 1.3 0 0 1 2.6 0 V57" fill="none" stroke="currentColor" strokeWidth="0.5" strokeLinecap="round" strokeLinejoin="round" pathLength="1" className="ni-draw" style={{ animationDuration: '0.8s', animationDelay: '0.75s' }}/>
+      <path d="M67.50 57 V31.34 a1.3 1.3 0 0 1 2.6 0 V57" fill="none" stroke="currentColor" strokeWidth="0.5" strokeLinecap="round" strokeLinejoin="round" pathLength="1" className="ni-draw" style={{ animationDuration: '0.8s', animationDelay: '0.8s' }}/>
+      <path d="M72.4 27.00 V57" fill="none" stroke="currentColor" strokeWidth="0.85" strokeLinecap="round" strokeLinejoin="round" pathLength="1" className="ni-draw" style={{ animationDuration: '0.7s', animationDelay: '0.7s' }}/></svg>;
   if (kind === 'Strategy') return <svg viewBox="0 0 120 60" className="ni ni-n">
       <path d="M54.45 54.38 A25 25 0 1 1 60.00 55.00" fill="none" stroke="currentColor" strokeWidth="0.75" strokeLinecap="round" strokeLinejoin="round" pathLength="1" className="ni-draw" style={{ animationDuration: '1.1s', animationDelay: '0.0s' }}/>
       <path d="M60.00 49.00 A19 19 0 1 1 65.52 48.18" fill="none" stroke="currentColor" strokeWidth="0.75" strokeLinecap="round" strokeLinejoin="round" pathLength="1" className="ni-draw" style={{ animationDuration: '1.1s', animationDelay: '0.12s' }}/>
@@ -2617,6 +2669,7 @@ const NAV_SUB = {
   Research: [["Research", "Library"], ["Studies", "Studies"]],
   Direction: [["Direction", "All Projects"]].concat(CAT_NAV, [["Conferences", "Conferences"], ["Writing", "Writing"]])
 };
+NAV_SUB.Direction = [["Direction", "All Projects"]].concat(CREA.map(k => [k, k.replace("cat:", "")]));
 const navGroupe = p => p === "Research" || p === "Studies" ? "Research" : p === "Strategy" ? "Strategy" : p === "Direction" || p === "Conferences" || p === "Writing" || String(p).startsWith("cat:") ? "Direction" : null;
 /* la fenêtre des trois mots. 30 décembre, 13 h 59, sur la fenêtre réduite à un nom, une phrase et un bouton : « Il faut que tu ajoutes des choses, que tu enrichisses, que ce soit 1000 fois plus professionnel. »
    En tête, les trois mots numérotés, chacun avec son rôle (le vocabulaire d'Expertise : la source, la méthode, la forme) ; le fil d'or va de la marge jusqu'au mot ouvert, et l'on passe de l'un à l'autre.
@@ -2785,10 +2838,10 @@ function Nav({ current, onChange, lang, setLang }) {
       <span className="nav-stars" ref={starsRef} />
     </nav>
     <div className={"cd-bar" + (barKey ? " open" : "") + (scrolled ? " sc" : "") + " cd-" + barMem.current} onMouseEnter={survol(() => openDd(barMem.current))} onMouseLeave={survol(closeDd)}>
-      {barItems.map(([k, l], i) => { const n = barItems.length, cr = barMem.current === "Direction"; /* Création : les entrées nommées en italique, les cinq types entre deux filets */
+      {barItems.map(([k, l], i) => { const n = barItems.length;
         return <React.Fragment key={k}>
-        <button className={(current === k ? "on" : "") + (cr && (i === 0 || i >= n - 2) ? " aw" : "")} onClick={() => { onChange(k); window.scrollTo({ top: 0, behavior: "smooth" }); }}>{tr(l)}</button>
-        {i < n - 1 && (cr && (i === 0 || i === n - 3) ? <span className="aw-rule" /> : <span className="dot">·</span>)}
+        <button className={(current === k ? "on" : "")} onClick={() => { onChange(k); window.scrollTo({ top: 0, behavior: "smooth" }); }}>{creaNom(k, lang) || tr(l)}</button>
+        {i < n - 1 && (i === 0 && barMem.current === "Direction" ? <span className="aw-rule" /> : <span className="dot">·</span>)}
       </React.Fragment>; })}
     </div>
     {mot && <MotSeuil mot={mot} aller={ouvreMot} lang={lang} onClose={() => setMot(null)} />}
@@ -3513,64 +3566,6 @@ function Strategie({ onNav }) {
       <div className="ec-nu"><div className="ec-w ec-co"><div className="ec-ca">{texte(i)}{i === 2 && etapes}{i === 3 && domaines}{i === 4 && pied}</div></div></div></section>)}
   </div>;
 }
-/* ===== essais du 2 janvier 2027, 17 h : la page Stratégie plus courte (/strategy?strategie=1, 2 ou 3) =====
-   Une seule image, la gravure entière dans ses couleurs d'origine : elle se déplace vers les philosophes de chaque partie. 1 la feuille et la gravure (les noms ouvrent les parties), 2 la même, à lire en descendant, 3 la gravure en pleine fenêtre, dans la nuit */
-const SF_V = (() => { const m = /[?&]strategie=([0-4])/.exec(location.search); return m ? +m[1] : null; })();
-/* le cadre de chaque partie dans la gravure (en % : x et y du centre, hauteur montrée) ; en premier, la salle entière */
-const SF_OU = [[49.6, 50, 100], [31.6, 57, 42], [49.8, 59, 46], [79, 79, 42], [90.5, 72, 50], [20.6, 79, 42]];
-const SF_TX = { fr: ["La gravure de la salle entière", "Choisir une présentation", "Actuelle"], en: ["The whole engraving", "Choose a presentation", "Current"], it: ["L’incisione intera", "Scegliere una presentazione", "Attuale"], zh: ["版画全貌", "选择版式", "现行"] };
-/* en pleine fenêtre, Socrate et Pythagore se tiennent à gauche dans la gravure : le texte passe à droite */
-const SF_DR = k => k === 1 || k === 5;
-/* la gravure : une image légère de la salle, puis les carreaux en pleine définition que le cadre montre */
-function SfGravure({ k, v, alt }) {
-  const box = useRef(null), plan = useRef(null), [tu, setTu] = useState({});
-  React.useLayoutEffect(() => { const R = 2200 / 1503, pose = () => { const b = box.current; if (!b) return; const w = b.clientWidth, h = b.clientHeight, [x, y, q] = SF_OU[k], tel = window.innerWidth <= 760;
-      const libre = v === 3 && !tel ? .5 : 0 /* à gauche, la place de la feuille */, mini = Math.max(w / R / .97, h), H = Math.max(mini, h * 100 / (v === 3 && !tel ? Math.min(100, q * 1.2) : tel && k ? q * (v === 2 ? .8 : .95) : q)), W = H * R;
-      const fx = w * (libre && k ? (SF_DR(k) ? .25 : .745) : .5), fy = h * (v === 3 && tel && k ? .34 : .54), /* le bord du papier, plus sombre, reste hors du cadre */ X = Math.min(-.014 * W, Math.max(w - .984 * W, fx - W * x / 100)), Y = Math.min(0, Math.max(h - H, fy - H * y / 100));
-      const p = plan.current; p.style.transform = `translate3d(${X.toFixed(1)}px,${Y.toFixed(1)}px,0) scale(${(W / 1700).toFixed(5)})`;
-      if (W * (window.devicePixelRatio || 1) > 1800) setTu(t => { const n = { ...t }; for (let j = 0; j < 3; j++) for (let i = 0; i < 4; i++) if (X + W * (i + 1) / 4 > 0 && X + W * i / 4 < w && Y + H * (j + 1) / 3 > 0 && Y + H * j / 3 < h) n["" + j + i] = 1; return Object.keys(n).length === Object.keys(t).length ? t : n; }); };
-    pose(); const o = new ResizeObserver(pose); o.observe(box.current); return () => o.disconnect(); }, [k, v]);
-  return <div className="sf-g" ref={box} role="img" aria-label={alt}><div className="sf-p" ref={plan}><picture><source media="(max-width:760px)" srcSet="/sf-ecole-t.webp" /><img className="sf-s" src="/sf-ecole.webp" alt="" /></picture>
-    {Object.keys(tu).map(c => <img key={c} className="sf-c" src={"/sf-e" + c + ".webp"} alt="" decoding="async" style={{ left: +c[1] * 25 + "%", top: +c[0] * 100 / 3 + "%" }} onLoad={e => e.target.classList.add("la")} />)}</div></div>;
-}
-function StrategieEssai({ onNav, v }) {
-  const { t, lang } = useRG(), S = ST_TX[lang] || ST_TX.en, A = AG_TX[lang] || AG_TX.en, [k, setK] = useState(0), page = useRef(null), noms = [(DV_TX[lang] || DV_TX.en).pa, ...S.pl];
-  useNav0();
-  useEffect(() => { const H = document.documentElement, c = ["av-pg", v === 3 ? "sf-nuit" : "av-jo", "sf-pg"]; H.classList.add(...c); window.__jour = { a: 1e9, b: 2e9 }; window.dispatchEvent(new Event("scroll"));
-    return () => { H.classList.remove(...c); window.__jour = null; window.dispatchEvent(new Event("scroll")); }; }, [v]);
-  /* en lecture continue, la partie qui occupe le milieu de la fenêtre commande la gravure */
-  useEffect(() => { if (v === 1) return; let f = 0; const m = () => { f = 0; if (!page.current) return; const P = [...page.current.querySelectorAll(".sf-e")], y = window.innerHeight * .62; let n = 0; P.forEach((e, i) => { if (e.getBoundingClientRect().top < y) n = i; }); setK(n); }, s = () => { if (!f) f = requestAnimationFrame(m); };
-    m(); window.addEventListener("scroll", s, { passive: true }); window.addEventListener("resize", s); return () => { cancelAnimationFrame(f); window.removeEventListener("scroll", s); window.removeEventListener("resize", s); }; }, [v]);
-  const doux = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
-  const va = i => { if (v === 1) { setK(i); if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: doux() }); return; }
-    /* la partie se pose sous tout ce qui reste en haut de la fenêtre : la barre, puis la gravure ou le rang des noms */
-    const q = c => page.current.querySelector(c).offsetHeight, tel = window.innerWidth <= 760, e = page.current.querySelectorAll(".sf-e")[i], b = v === 3 ? (tel ? 116 : 0) : tel ? 99 + q(".sf-g") : 95 + q(".sf-n"); window.scrollTo({ top: i ? e.getBoundingClientRect().top + window.scrollY - b : 0, behavior: doux() }); };
-  /* un appel de note mène aux références */
-  const note = e => { if (v === 1 && e.target.closest("sup button")) va(5); };
-  const ouvre = p => { onNav(p); window.scrollTo({ top: 0 }); }, par = (s, i) => <p key={i}>{ecTexte(s)}</p>;
-  const corps = i => i === 0 ? <><p className="sf-l">{S.so}</p><p className="sf-x">{S.in}</p><dl className="sf-d">{S.nt.slice(0, 3).map(([x, y]) => <div key={x}><dt>{x}</dt><dd>{y}</dd></div>)}</dl></>
-    : <><p className="sf-l">{S.le[i - 1]}</p>{/* la phrase sur la signature rejoint le fondement : la méthode tient en un écran */ (i === 2 ? [...S.co[1], S.co[2][0]] : i === 3 ? [] : S.co[i - 1]).map(par)}
-      {i === 3 && <ol className="sf-q">{S.q.map(([n, o, w, d]) => <li key={n}><h3>{n}</h3><div><p className="o">{o}</p><p>{w}</p></div><ul>{d.map(x => <li key={x}>{x}</li>)}</ul></li>)}</ol>}
-      {i === 4 && <dl className="sf-d">{S.d.map(([x, y]) => <div key={x}><dt>{x}</dt><dd>{y}</dd></div>)}</dl>}
-      {i === 5 && <><ol className="sf-r">{S.n.map((x, j) => <li key={j} id={"ec-n" + (j + 1)}><b>{j + 1}</b><span>{ecTexte(x)}</span></li>)}</ol><p className="sf-cr">{ecTexte(S.cr)}</p></>}</>;
-  const suite = i => i < 5 ? <button className="sf-su" onClick={() => va(i + 1)}><span>{noms[i + 1]}</span><EtFleche /></button> : null, contact = <button className="cl-bt" onClick={() => ouvre("Contact")}><span>{A.cta}</span><EtFleche /></button>;
-  const rang = <div className="sf-n" role={v === 1 ? "tablist" : "navigation"}>{noms.map((n, i) => <button key={n} role={v === 1 ? "tab" : undefined} aria-selected={v === 1 ? i === k : undefined} aria-current={v !== 1 && i === k ? "true" : undefined} className={i === k ? "ici" : ""} onClick={() => va(i)}>{n}</button>)}</div>;
-  const leg = <p className="sf-lg" key={k}>{k ? <><b>{S.ph[k - 1]}</b><span>{ecTexte(S.lg[k - 1])}</span></> : <><b>{{ fr: "L’École d’Athènes", en: "The School of Athens", it: "La Scuola di Atene", zh: "《雅典学院》" }[lang]}</b><span>{S.vo}</span></>}</p>;
-  return <div className={"sf sf-" + v + " av page-wrap"} ref={page} onClick={note}>
-    <div className={"sf-im" + (SF_DR(k) ? " dr" : "")}><SfGravure k={k} v={v} alt={k ? S.ph[k - 1] : (SF_TX[lang] || SF_TX.en)[0]} />{leg}</div>
-    <div className="sf-f"><h1>{S.h}</h1>{v !== 3 && rang}
-      {v === 1 ? <section key={k} className={"sf-e p" + k} role="tabpanel"><div className="sf-b">{corps(k)}</div><div className="sf-a">{(k === 0 || k === 5) && contact}{suite(k)}</div></section>
-        : noms.map((n, i) => <section key={n} className={"sf-e p" + i + (SF_DR(i) ? " dr" : "")}>{i > 0 && <h2>{n}</h2>}<div className="sf-b">{corps(i)}</div>{v === 3 && i === 0 && rang}{((i === 0 && v !== 3) || i === 5) && <div className="sf-a">{contact}</div>}</section>)}</div>
-  </div>;
-}
-/* le choix entre les essais, à l'adresse privée seulement */
-function StrategieChoix(p) {
-  const { lang } = useRG(), [v, setV] = useState(SF_V), T = SF_TX[lang] || SF_TX.en;
-  const va = n => { setV(n); window.scrollTo(0, 0); history.replaceState(history.state, "", "/strategy?strategie=" + n); };
-  /* dans l'adresse : 1 la page en ligne, retouchée par la feuille de style seule ; 2, 3, 4 les présentations 1, 2, 3 de StrategieEssai */
-  useEffect(() => { document.documentElement.classList.toggle("ec-ret", v === 1); window.dispatchEvent(new Event("resize")); return () => document.documentElement.classList.remove("ec-ret"); }, [v]);
-  return <>{v > 1 ? <StrategieEssai key={v} v={v - 1} {...p} /> : <Strategie {...p} />}<div className="sf-ch" role="group" aria-label={T[1]}>{[1, 2, 3, 4, 0].map(n => <button key={n} className={n === v ? "ici" : ""} aria-pressed={n === v} onClick={() => va(n)}>{n || T[2]}</button>)}</div></>;
-}
 /* à propos : qui elle est, avec la feuille d'origine */
 function About() {
   const { t } = useRG(); const [anim, setAnim] = useState(null);
@@ -4146,7 +4141,7 @@ function CatNav({ cur, onCat, style }) {
     </div>
   );
 }
-function PageSection({ title, sub, items, isCreative, onPdf, sansFiltres, onGalerie }) {
+function PageSection({ title, sub, items, isCreative, onPdf, sansFiltres, onGalerie, crea }) {
   const r = useReveal(items.length + 1, 80);
   const tr = useT();
   const V = 'A';
@@ -4165,11 +4160,11 @@ function PageSection({ title, sub, items, isCreative, onPdf, sansFiltres, onGale
   const show = w => f === "All" || (TY[w.title] || []).includes(f);
   const avail = (isCreative ? FILTERS : RES_FILTERS).filter(x => x === "All" || items.some(w => (TY[w.title] || []).includes(x)));
   return (
-    <div style={{ maxWidth: "660px", margin: "72px auto 0", padding: "80px 0 120px" }} className={"page-wrap pv-" + V}>
-      <div className="page-head" style={fa(r, 0)}>
+    <div style={{ maxWidth: "660px", margin: "72px auto 0", padding: "80px 0 120px" }} className={"page-wrap pv-" + V + (crea ? " pg" : "")}>
+      {crea ? <div style={fa(r, 0)}><TeteCrea nom={tr(title)} texte={tr(sub)} /></div> : <div className="page-head" style={fa(r, 0)}>
         <h2>{tr(title)}</h2>
         <p>{tr(sub)}</p>
-      </div>
+      </div>}
       {!sansFiltres && !onGalerie && avail.length > 1 && <div className="pfilters" style={fa(r, 1)}>{avail.map(x => <button key={x} className={f === x ? "on" : ""} onClick={() => pickCat(x)}>{tr(FILTER_LABEL[x] || x)}</button>)}</div>}
       <div className="content-card light-card proj-list" style={{ ...fa(r, 1) }}>
         {items.map((w, i) => <div key={i} className={"proj-item" + (show(w) ? "" : " pf-hide")} data-n={String(i + 1).padStart(2, '0')}><ProjectCard project={w} isCreative={isCreative} boxed onPdf={onPdf} onCat={pickCat} curCat={f} /></div>)}
@@ -4182,14 +4177,38 @@ function PageSection({ title, sub, items, isCreative, onPdf, sansFiltres, onGale
 const CONF_TITLES = ["Living Heritage Conferences", "Ukiyo-e: Art & Philosophy Conference"];
 const CONF_WORKS = CONF_TITLES.map(x => WRITINGS.find(w => w.title === x)).filter(Boolean);
 const STUDY_WORKS = WRITINGS.filter(w => !CONF_TITLES.includes(w.title));
+/* Tous les projets, sur deux colonnes et classés par catégorie */
+const PG_CAT = {
+  "Voyage through the Diamond Realm": ["cat:Film", "cat:Installation"], "Art Book on the Origins of Diamonds": ["cat:Editorial", "Writing"], "ORIGIN Brand Identity": ["cat:Brand Identity", "cat:Film", "cat:Editorial"], "ORIGIN Christmas Campaign": ["cat:Film"], "Diamond Cutting & Polishing Films": ["cat:Film"],
+  "Mythological Labyrinth Metaverse": ["cat:Digital Worlds", "Writing"], "The Panther Myth Film": ["cat:Film"], "Living Heritage Tarot": ["cat:Editorial"], "Living Heritage Cosmogony": ["cat:Digital Worlds"], "Living Heritage Conferences": ["Conferences"], "Ukiyo-e: Art & Philosophy Conference": ["Conferences"]
+};
+const PG_INTRO = "Creative direction begins with the research itself — every project is grounded in original research into history, art, sociology, anthropology, myths and tales. On this foundation, a creative vision takes shape and is carried independently through each stage of its production. From films and visuals to texts, motion design, illustrations, art books and installations, every element is conceived, written and produced by the same hand, ensuring a work of complete coherence from the first idea to the final result.";
+const PG_FILTRES = CREA.concat("cat:Installation");
+/* 17 h 02 : « il faut garder le style actuel, juste sur plusieurs colonnes » : les mêmes cartes, la même feuille de verre, les mêmes filtres qu'avant ; seule la mise en colonnes est nouvelle */
+function ProjetsGrille({ onPdf }) {
+  const tr = useT(), lang = React.useContext(LangContext), r = useReveal(2, 80);
+  const [f, setF] = useState(null);
+  const nom = k => creaNom(k, lang) || tr(k.replace("cat:", "")), tous = CREATIVE_WORKS.concat(CONF_WORKS);
+  return (
+    <div className="page-wrap pv-A pg" style={{ maxWidth: "1240px", margin: "72px auto 0", padding: "80px 32px 120px" }}>
+      <div style={fa(r, 0)}><TeteCrea nom={tr("Projects")} texte={tr(PG_INTRO)} /></div>
+      <div className="pfilters" role="group" aria-label={tr("Sort by category")} style={fa(r, 1)}>
+        <button className={f ? "" : "on"} aria-pressed={!f} onClick={() => setF(null)}>{tr("All")}</button>
+        {PG_FILTRES.map(k => <button key={k} className={f === k ? "on" : ""} aria-pressed={f === k} onClick={() => setF(k)}>{nom(k)}</button>)}
+      </div>
+      <div className="content-card light-card proj-list" style={fa(r, 1)}>
+        {tous.map((w, i) => <div key={w.title} className={"proj-item" + (!f || PG_CAT[w.title].includes(f) ? "" : " pf-hide")} data-n={String(i + 1).padStart(2, '0')}><ProjectCard project={w} isCreative boxed onPdf={onPdf} curCat={f ? f.replace("cat:", "") : "All"} /></div>)}
+      </div>
+    </div>);
+}
 function CreativeDirection({ onPdf, onGalerie }) {
-  return <PageSection title="Projects" sub="Creative direction begins with the research itself — every project is grounded in original research into history, art, sociology, anthropology, myths and tales. On this foundation, a creative vision takes shape and is carried independently through each stage of its production. From films and visuals to texts, motion design, illustrations, art books and installations, every element is conceived, written and produced by the same hand, ensuring a work of complete coherence from the first idea to the final result." items={CREATIVE_WORKS.concat(CONF_WORKS)} isCreative onPdf={onPdf} onGalerie={onGalerie} />;
+  return <ProjetsGrille onPdf={onPdf} />;
 }
 function Studies({ onPdf }) {
   return <PageSection title="Studies" sub="Research is the ground on which every project stands. Each study draws on art history, mythology, philosophy, anthropology and the sociology of luxury, and returns to the primary sources (archives, treatises, myths and works of art) to retrace the meaning of an adornment or a symbol across centuries and cultures. From this patient inquiry emerges a body of knowledge that a Maison can claim as its own, giving a brand or a collection the depth and legitimacy of its origins, and offering creation a foundation it can build upon for years to come." items={STUDY_WORKS} isCreative={false} onPdf={onPdf} sansFiltres />;
 }
 function Conferences({ onPdf }) {
-  return <PageSection title="Conferences" sub="Conferences bring research before an audience. From the research and the writing to the programme and the event itself, each is conceived for its place and its public: a cycle of four conferences for Cartier in Hong Kong, and a conference on Japonism in Paris with Cartier and Sorbonne University." items={CONF_WORKS} isCreative={false} onPdf={onPdf} sansFiltres />;
+  return <PageSection title="Conferences" sub="Conferences bring research before an audience. From the research and the writing to the programme and the event itself, each is conceived for its place and its public: a cycle of four conferences for Cartier in Hong Kong, and a conference on Japonism in Paris with Cartier and Sorbonne University." items={CONF_WORKS} isCreative={false} onPdf={onPdf} sansFiltres crea />;
 }
 
 /* 21 décembre 2026 : Research = la Bibliothèque de recherche (bibliotheque/), affichée sous la vraie barre de menu du site. */
@@ -4481,6 +4500,7 @@ function AlphaVideo({ src, on, edge }) {
 }
 
 function TextsEssays() {
+  const lang = React.useContext(LangContext);
   const r = useReveal(TEXTS.length + 1, 60);
   const tr = useT();
   const [active, setActive] = useState(null);
@@ -4559,7 +4579,7 @@ function TextsEssays() {
         : <div key={a.grow} className={"wgrow g-tree" + (grow.on && grow.src === a.grow ? " on" : "")}><img className="wcm" src={a.grow} alt="" /></div>)}
         </>, document.body)}
       <div style={fa(r, 0)}>
-        <div className="wheadrow"><h2 className="whead" style={{ fontFamily: "'EB Garamond',serif", fontSize: "72px", lineHeight: 1, fontWeight: 400, color: "#2c2622", margin: 0, fontStyle: "italic" }}>{tr("Writing")}</h2><p className="wchap">{tr("Art criticism and essays, from Géricault to Turrell")}</p></div>
+        <TeteCrea nom={creaNom("Writing", lang) || tr("Writing")} texte={tr("Art criticism and essays, from Géricault to Turrell")} />
       </div>
       <div className="wgrid" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gridAutoRows: "300px", gridAutoFlow: "row dense", background: "#ede5d6", outline: "0.6px solid rgba(24,20,16,0.85)", position: "relative" }}>
         {TEXTS.map((article, i) => {
@@ -4773,16 +4793,14 @@ function CategoryPage({ cat, onCat }) {
   const [gal, setGal] = useState(null);
   const imgs = items.filter(i => !i.video);
   const open = it => { if (it.video) setVid(it); else setGal(imgs.indexOf(it)); };
+  const lang = React.useContext(LangContext), secs = { Film: ["Brand Stories", "Motion Design", "Artistic Film"], Editorial: ["Art Books", "Brand Publications", "Illustration", "Visual Art"], "Brand Identity": ["Brand Platform", "Visual Language", "The Stone", "Digital Experience", "Publications", "Films & Motion", "Campaigns"], "Digital Worlds": ["The Mythological Labyrinth", "Living Heritage Cosmogony"] }[cat];
   return (
     <div className="page-wrap catpage" style={{ maxWidth: "1180px", margin: "72px auto 0", padding: "80px 32px 120px" }}>
-      <div className="page-head" style={fa(r, 0)}>
-        <h2 style={{ fontStyle: "italic", fontSize: "64px" }}>{tr(cat)}</h2>
-        <p>{tr(CAT_INTRO[cat])}</p>
-      </div>
+      <div style={fa(r, 0)}><TeteCrea nom={creaNom("cat:" + cat, lang) || tr(cat)} texte={tr(CAT_INTRO[cat])} secs={secs} /></div>
       {cat === "Film"
         ? <div style={fa(r, 2)}>{["Brand Film", "Motion Design", "Artistic Film"].map(sc => { const its = items.filter(it => filmSub(it) === sc); return its.length ? (
-            <section key={sc} className="cat-sec">
-              <div className="cat-sec-h"><h3>{tr(sc === "Brand Film" ? "Brand Stories" : sc)}</h3></div>
+            <section key={sc} id={"cs-" + secs.indexOf(sc === "Brand Film" ? "Brand Stories" : sc)} className="cat-sec">
+              <div className="cat-sec-h"><h3>{secNom(sc === "Brand Film" ? "Brand Stories" : sc, lang, tr)}</h3></div>
               <p className="bi-d">{tr(SUB_DESC[sc === "Brand Film" ? "Brand Stories" : sc])}</p>
               {sc === "Artistic Film" ? <>
                 {[[1, "Geology"], [2, "Desert Diamonds"], [3, "River Diamonds"], [4, "Ice Diamonds"], [5, "Cosmic Diamonds"]].map(([n, t], j) => { const ci = its.filter(it => !(it.cap || "").startsWith("The Panther") && voyCh(it) === n); return ci.length ? <React.Fragment key={n}>{j > 0 && <div className="cat-thin" />}<p className="ch-h"><em>{tr(t)}</em></p><div className="catwall"><Collage items={ci} onOpen={open} film /></div></React.Fragment> : null; })}
@@ -4792,8 +4810,8 @@ function CategoryPage({ cat, onCat }) {
             </section>) : null; })}</div>
         : cat === "Editorial"
         ? <div style={fa(r, 2)}>{[["Art Books", /^book-/], ["Brand Publications", /^obook-/], ["Illustration", /^lab-ill-/], ["Visual Art", /^visual-/]].map(([h, re]) => { const its = items.filter(it => re.test(it.src || it.poster || "")); return its.length ? (
-            <section key={h} className="cat-sec">
-              <div className="cat-sec-h"><h3>{tr(h)}</h3></div>
+            <section key={h} id={"cs-" + secs.indexOf(h)} className="cat-sec">
+              <div className="cat-sec-h"><h3>{secNom(h, lang, tr)}</h3></div>
               <p className="bi-d">{tr(SUB_DESC[h])}</p>
               {h === "Art Books" ? <><p className="bp-t">Voyage through the Diamond Realm · <em>{tr("The Art Book")}</em></p><div className="bp-wrap"><Book3D cover="vab-cover.jpg" coverRelief="vab-cover-relief.jpg" coverFoil="vab-cover-foil.png" coverBump={0.012} cloth={0x7a654e} edge="silver" gildOnly foilMasks group="ed" ratio={496.063 / 311.811} pages={[{s:"vab-001.jpg"}, {s:"vab-002.jpg",u:[0,.5]}, {s:"vab-002.jpg",u:[.5,1],ag:1}, {s:"vab-004.jpg",u:[0,.5]}, {s:"vab-004.jpg",u:[.5,1]}, {s:"vab-005.jpg",u:[0,.53302]}, {s:"vab-005.jpg",u:[.53302,1],c:1}, {s:"vab-006.jpg",u:[0,.46698],c:1}, {s:"vab-006.jpg",u:[.46698,1],ag:1}, {s:"vab-007.jpg",u:[0,.5],ag:1}, {s:"vab-007.jpg",u:[.5,1]}, {s:"vab-008.jpg",u:[0,.5]}, {s:"vab-008.jpg",u:[.5,1]}, {s:"vab-010.jpg",u:[0,.5]}, {s:"vab-010.jpg",u:[.5,1]}, {s:"vab-011.jpg",u:[0,.5]}, {s:"vab-011.jpg",u:[.5,1],ag:1}, {s:"vab-012.jpg",u:[0,.53302],ag:1}, {s:"vab-012.jpg",u:[.53302,1],c:1}, {s:"vab-013.jpg",u:[0,.46698],c:1}, {s:"vab-013.jpg",u:[.46698,1]}, {s:"vab-014.jpg",u:[0,.5]}, {s:"vab-014.jpg",u:[.5,1]}, {s:"vab-015.jpg",u:[0,.5]}, {s:"vab-015.jpg",u:[.5,1],ag:1}, {s:"vab-016.jpg",u:[0,.5],ag:1}, {s:"vab-016.jpg",u:[.5,1]}, {s:"vab-017.jpg",u:[0,.5]}, {s:"vab-017.jpg",u:[.5,1],ag:1}, {s:"vab-020.jpg",u:[0,.53302]}, {s:"vab-020.jpg",u:[.53302,1],c:1}, {s:"vab-021.jpg",u:[0,.46698],c:1}, {s:"vab-021.jpg",u:[.46698,1],ag:1}, {s:"vab-022.jpg",u:[0,.5],ag:1}, {s:"vab-022.jpg",u:[.5,1]}, {s:"vab-023.jpg",u:[0,.5]}, {s:"vab-023.jpg",u:[.5,1]}, {s:"vab-026.jpg",u:[0,.5]}, {s:"vab-026.jpg",u:[.5,1],ag:1}, {s:"vab-027.jpg",u:[0,.53302],ag:1}, {s:"vab-027.jpg",u:[.53302,1],c:1}, {s:"vab-028.jpg",u:[0,.46698],c:1}, {s:"vab-028.jpg",u:[.46698,1]}, {s:"vab-029.jpg",u:[0,.5]}, {s:"vab-029.jpg",u:[.5,1]}, {s:"vab-030.jpg",u:[0,.5]}, {s:"vab-030.jpg",u:[.5,1],ag:1}, {s:"vab-031.jpg",u:[0,.5],ag:1}, {s:"vab-031.jpg",u:[.5,1]}, {s:"vab-032.jpg",u:[0,.5]}, {s:"vab-032.jpg",u:[.5,1],ag:2}, {s:"vab-035.jpg",u:[0,.53302]}, {s:"vab-035.jpg",u:[.53302,1],c:1}, {s:"vab-036.jpg",u:[0,.46698],c:1}, {s:"vab-036.jpg",u:[.46698,1],ag:2}, {s:"vab-037.jpg",u:[0,.5],ag:2}, {s:"vab-037.jpg",u:[.5,1]}, {s:"vab-038.jpg",u:[0,.5]}, {s:"vab-038.jpg",u:[.5,1]}, {s:"vab-041.jpg",u:[0,.5]}, {s:"vab-041.jpg",u:[.5,1],ag:2}, {s:"vab-042.jpg",u:[0,.53302],ag:2}, {s:"vab-042.jpg",u:[.53302,1],c:1}, {s:"vab-043.jpg",u:[0,.46698],c:1}, {s:"vab-043.jpg",u:[.46698,1]}, {s:"vab-044.jpg",u:[0,.5]}, {s:"vab-044.jpg",u:[.5,1]}, {s:"vab-045.jpg",u:[0,.5]}, {s:"vab-045.jpg",u:[.5,1],ag:2}, {s:"vab-049.jpg",u:[0,.5]}, {s:"vab-049.jpg",u:[.5,1]}, {s:"vab-054.jpg",u:[0,.5]}, {s:"vab-054.jpg",u:[.5,1]}, {s:"vab-056.jpg",u:[0,.5]}, {s:"vab-056.jpg",u:[.5,1]}, {s:"vab-057.jpg",u:[0,.53302]}, {s:"vab-057.jpg",u:[.53302,1],c:1}, {s:"vab-058.jpg",u:[0,.46698],c:1}, {s:"vab-058.jpg",u:[.46698,1]}, {s:"vab-061.jpg",u:[0,.5]}, {s:"vab-061.jpg",u:[.5,1]}, {s:"vab-062.jpg",u:[0,.5]}, {s:"vab-062.jpg",u:[.5,1],ag:1}, {s:"vab-064.jpg",u:[0,.5]}, {s:"vab-064.jpg",u:[.5,1]}, {s:"vab-065.jpg",u:[0,.53302]}, {s:"vab-065.jpg",u:[.53302,1],c:1}, {s:"vab-066.jpg",u:[0,.46698],c:1}, {s:"vab-066.jpg",u:[.46698,1],ag:1}, {s:"vab-067.jpg",u:[0,.5],ag:1}, {s:"vab-067.jpg",u:[.5,1]}, {s:"vab-070.jpg",u:[0,.5]}, {s:"vab-070.jpg",u:[.5,1]}, {s:"vab-071.jpg",u:[0,.5]}, {s:"vab-071.jpg",u:[.5,1],ag:1}, {s:"vab-072.jpg",u:[0,.53302],ag:1}, {s:"vab-072.jpg",u:[.53302,1],c:1}, {s:"vab-073.jpg",u:[0,.46698],c:1}, {s:"vab-073.jpg",u:[.46698,1]}, {s:"vab-075.jpg",u:[0,.5]}, {s:"vab-075.jpg",u:[.5,1],ag:1}, {s:"vab-076.jpg",u:[0,.5],ag:1}, {s:"vab-076.jpg",u:[.5,1]}, {s:"vab-077.jpg"}]} /><div className="bp-pdf"><PdfViewer url="voyage-art-book.pdf" /></div></div><div className="catwall" style={{ marginTop: 28 }}><Collage items={its} onOpen={open} film keep split={{ d: [3], m: [1, 2] }} /></div></> : h === "Illustration" ? <div className="catwall"><Collage items={its.map(it => { const k = (it.src.match(/lab-ill-(\w+)/) || [])[1]; return k ? { ...it, src: "lab-paper-" + k + ".jpg", full: "lab-paper-" + k + ".jpg", ar: LABPAPER[k] } : it; })} onOpen={open} film /></div> : h === "Brand Publications"
                 ? <><p className="bp-t">ORIGIN <i>by</i> De Beers Group · <em>{tr("The Book")}</em></p><div className="bp-wrap"><Book3D group="ed" cover="obook-p00.jpg" inside="obook-p01.jpg" insideBack="obook-p40.jpg" foil={false} pages={OBOOK_PAGES} /><div className="bp-pdf"><PdfViewer url="origin-book.pdf" /></div></div><p className="bp-t" style={{ marginTop: 56 }}>ORIGIN <i>by</i> De Beers Group · <em>{tr("The Art Notebook")}</em></p><div className="bp-wrap"><Book3D group="ed" cover="anb-001.jpg" cloth={0xa98b66} ratio={510.236 / 325.984} pages={["anb-002.jpg", "anb-003.jpg", "anb-004.jpg", "anb-015.jpg", "anb-016.jpg", "anb-017.jpg", "anb-018.jpg", "anb-035.jpg", "anb-036.jpg", "anb-049.jpg", "anb-050.jpg", "anb-067.jpg", "anb-068.jpg", "anb-079.jpg", "anb-080.jpg", "anb-081.jpg", "anb-082.jpg", "anb-099.jpg", "anb-100.jpg", "anb-131.jpg", "anb-132.jpg", "anb-143.jpg", "anb-144.jpg", "anb-146.jpg"]} /><div className="bp-pdf"><PdfViewer url="origin-notebook.pdf" /></div></div></>
@@ -4803,8 +4821,8 @@ function CategoryPage({ cat, onCat }) {
         ? <div style={fa(r, 2)}>
             <div className="bi-head"><h3>ORIGIN <i>by</i> De Beers Group</h3><p>{tr("ORIGIN gives every natural diamond the story of the place it was born. Its visual universe was shaped here from the ground up, beginning with the brand platform and its photographic language and reaching the digital experience, the publications and the films.")}</p></div>
             {[[1, "Brand Platform", "The grammar of a brand, from which everything else follows."], [2, "Visual Language", "A visual signature recognisable at first glance."], [3, "The Stone", "Each creation portrayed as the protagonist of its own image."], [4, "Digital Experience", "A brand's story, made to be discovered at the touch of a screen."], [5, "Publications", "Pages that carry a brand into the hand."], [6, "Films & Motion", "The brand, set in motion from the first frame to the last."], [7, "Campaigns", "Campaigns illustrated and set in motion for each season."]].map(([n, h, d]) => { const its = items.filter(it => it.sec === n); return its.length ? (
-            <section key={h} className="cat-sec">
-              <div className="cat-sec-h"><h3><span className="bi-n">{String(n).padStart(2, "0")}</span>{tr(h)}</h3></div>
+            <section key={h} id={"cs-" + secs.indexOf(h)} className="cat-sec">
+              <div className="cat-sec-h"><h3><span className="bi-n">{String(n).padStart(2, "0")}</span>{secNom(h, lang, tr)}</h3></div>
               <p className="bi-d">{tr(d)}</p>
               {n === 5
                 ? <div className="bi-books">
@@ -4816,8 +4834,8 @@ function CategoryPage({ cat, onCat }) {
           </div>
         : cat === "Digital Worlds"
         ? <div style={fa(r, 2)}>{[["The Mythological Labyrinth", "Mythological"], ["Living Heritage Cosmogony", "Living Heritage"]].map(([h, k]) => { const its = items.filter(it => (it.cap || "").startsWith(k)); return its.length ? (
-            <section key={h} className="cat-sec">
-              <div className="cat-sec-h"><h3>{tr(h)}</h3></div>
+            <section key={h} id={"cs-" + secs.indexOf(h)} className="cat-sec">
+              <div className="cat-sec-h"><h3>{secNom(h, lang, tr)}</h3></div>
               <p className="bi-d">{tr(SUB_DESC[h])}</p>
               <div className="catwall"><Collage items={its} onOpen={open} film /></div>
             </section>) : null; })}</div>
@@ -4898,6 +4916,8 @@ function App() {
   /* l'ancienne adresse de la page des créations mène toujours à elle, sous son nouveau nom */
   useEffect(() => { const p = location.pathname.replace(/\/+$/, ""), v = p === "/creative-direction" ? "/creation" : p === "/strategy/conferences" || p === "/research/conferences" ? "/conferences" : null; if (v) history.replaceState(history.state, "", v + location.search + location.hash); }, []);
   useEffect(() => { const b = document.body.classList; b.toggle('rga', page === "Profile" || page === "Agence" || page === "About" || page === "Strategy"); const f = () => b.toggle('rg-bas', window.scrollY > 60); f(); window.addEventListener('scroll', f, { passive: true }); window.dispatchEvent(new Event('scroll')); return () => { window.removeEventListener('scroll', f); }; }, [page]);
+  /* Création : la feuille claire et la barre de l'accueil sur toutes ses pages */
+  React.useLayoutEffect(() => { document.documentElement.classList.toggle('cr-jo', page === 'Direction' || page === 'Conferences' || page === 'Writing' || String(page).startsWith('cat:')); }, [page]);
   useEffect(() => { document.title = TITLES[page] || "Di Fiorini"; }, [page]);
   const [pdfUrl, setPdfUrl] = useState(null);
   const [pdfLabel, setPdfLabel] = useState('');
@@ -4914,7 +4934,7 @@ function App() {
         {page === "Agence" && (DIR30 ? <Page30 onNav={setPage} /> : DIRV ? <DirReunie v={DIRV} onNav={setPage} /> : <PageDirection />)}
         {page === "About" && <About />}
         {page === "Direction" && <CreativeDirection onPdf={(url, label) => { setPdfUrl(url); setPdfLabel(label); }} onGalerie={c => { setPage("cat:" + c); window.scrollTo({ top: 0, behavior: "smooth" }); }} />}
-        {page === "Strategy" && (SF_V === null ? <Strategie onNav={setPage} /> : <StrategieChoix onNav={setPage} />)}
+        {page === "Strategy" && <Strategie onNav={setPage} />}
         {page === "Studies" && <Studies onPdf={(url, label) => { setPdfUrl(url); setPdfLabel(label); }} />}
         {page === "Conferences" && <Conferences onPdf={(url, label) => { setPdfUrl(url); setPdfLabel(label); }} />}
         {page === "Research" && <ResearchLibrary />}
@@ -4960,7 +4980,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(<App />);
       document.addEventListener('mouseover', function(e){
         const on=!!(e.target.closest && e.target.closest(LNK));
         cp.setAttribute('fill', on ? col : 'none');
-        cur.classList.toggle('lnk', on);
+        cur.classList.toggle('lnk', on); cur.classList.toggle('mot', !!(e.target.closest && e.target.closest('.cr-jo .cd-bar button,.cr-jo .nav-right button')));
         cur.classList.toggle('wc', !!(e.target.closest && e.target.closest('.wcard')));
       });
       document.addEventListener('mouseleave', function(){ cp.setAttribute('fill','none'); cur.classList.remove('lnk'); cur.classList.remove('wc'); });
