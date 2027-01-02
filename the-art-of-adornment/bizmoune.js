@@ -381,7 +381,7 @@
         X = r(); Y = r(); v = r(); s = r(); an = r(); px = Q.x0 + X * Q.w; py = Q.y0 + Y * Q.h; var ux = cl(px / Q.Wi), uy = cl(py / Q.Hm), hx = px - ux * Q.Wi, hy = py - uy * Q.Hm;
         sd = S.td[(Math.min(S.mh - 1, (uy * S.mh) | 0) * S.mw + Math.min(S.mw - 1, (ux * S.mw) | 0)) * 4 + 1] / 127.5 - 1 - Math.sqrt(hx * hx + hy * hy) / Q.ax;
         fo = (.15 + .85 * Math.exp(-Math.max(.25 - sd, 0) * 3.2)) * (1 - ease((sd - .3) / .2)); dn = fo * (.12 + .88 * ease((nu(X, Y) * .6 + nv(X, Y) * .4 - .34) / .36)); if (r() > dn) continue;
-        s = (s < .82 ? .45 + .55 * s : s < .975 ? 1.05 + .5 * v : 1.6 + .9 * v) * k / Q.z; x.fillStyle = 'rgba(' + Math.round(168 + 46 * v) + ',' + Math.round(76 + 62 * v) + ',' + Math.round(36 + 34 * v) + ',' + (.6 + .4 * an).toFixed(2) + ')';
+        s = (s < .93 ? .4 + .45 * s : s < .99 ? .9 + .4 * v : 1.3 + .7 * v) * k / Q.z; x.fillStyle = 'rgba(' + Math.round(168 + 46 * v) + ',' + Math.round(76 + 62 * v) + ',' + Math.round(36 + 34 * v) + ',' + (.6 + .4 * an).toFixed(2) + ')';
         x.beginPath(); x.ellipse(X * w, Y * h, s, s * (.55 + .45 * v), an * 6.28, 0, 6.29); x.fill();
       }
     }
