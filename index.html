@@ -9,7 +9,7 @@
   <meta name="description" content="Research, strategy and creation for jewellery and watchmaking Maisons. Laura-Rachel Dubos di Fiorini, Creative & Strategic Director, Art & Jewellery Historian. Selected works for De Beers, Cartier, and Chopard." />
   <!-- polices et bibliothèques servies par le site lui-même : la page ne dépend plus de serveurs tiers pour s'afficher -->
   <link rel="preload" href="/lib/fonts/eb-garamond-r-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link id="app-pre" rel="preload" as="script" href="/app/106e6be2.js">
+  <link id="app-pre" rel="preload" as="script" href="/app/343f5e28.js">
   <style>
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -619,7 +619,7 @@
     }
   </style>
 
-<link rel="stylesheet" href="/registre.css?v=197">
+<link rel="stylesheet" href="/registre.css?v=198">
 <link rel="stylesheet" href="/projets.css?v=7">
 <style id="strip-css">
 /* ===== Bandeau supérieur : manchette en Garamond italique (langues à gauche, LinkedIn et courriel à droite) ===== */
@@ -2782,7 +2782,7 @@ function Nav({ current, onChange, lang, setLang }) {
         <span className="nav-links">
           <a className={"ns-ab" + (current === "About" ? " on" : "")} href="/about" onClick={e => { e.preventDefault(); onChange("About"); window.scrollTo({ top: 0, behavior: "smooth" }); }}><span>{tr("About")}</span></a>
           <a href="https://www.linkedin.com/in/difiorini" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg><span className="nl-w">LinkedIn</span></a>
-          <a href="mailto:laurarachel.dubos@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg><span className="nl-w">{tr("Contact")}</span></a>
+          <a className={ES.on ? "ns-ct" + (current === "Contact" ? " on" : "") : undefined} href={ES.on ? "/contact" + esQ() : "mailto:laurarachel.dubos@gmail.com"} onClick={ES.on ? e => { e.preventDefault(); onChange("Contact"); window.scrollTo({ top: 0 }); } : undefined} aria-label={ES.on ? "Contact" : "Email"}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg><span className="nl-w">{tr("Contact")}</span></a>
         </span>
       </div>
       <div className="nav-left" style={{ display: "flex", gap: "32px", alignItems: "center" }}>
@@ -3347,11 +3347,20 @@ const AV_TX = {
   it: { pr: "Una ricerca in storia dell’arte e del gioiello stabilisce ciò che distingue ogni Maison. La strategia, il racconto e la creazione ne discendono, sotto un’unica direzione.", li: "Leggere la presentazione" },
   zh: { pr: "艺术史与珠宝史研究，厘清每一世家的独到之处。战略、叙事与创作皆由此展开，始终由同一主持者统领。", li: "阅读概述" },
 };
+/* ===== essais du 2 janvier, 14 h (« Tu peux proposer encore des améliorations. ») =====
+   quatre versions plus abouties de l'accueil « Côte à côte », et les autres pages accordées à lui, à l'adresse privée /?propositions=<n> ; l'essai se garde d'une page à l'autre, les adresses normales ne changent pas */
+const ES_NOMS = ["", "Pleine hauteur", "Verre clair", "Grand titre", "Clients en bandeau"];
+const ES = (() => { const m = location.search.match(/[?&]propositions=(\d)(?=&|$)/), n = m && ES_NOMS[+m[1]] ? +m[1] : 0; return { on: !!n, n, sel: true }; })();
+const esQ = () => ES.on ? "?propositions=" + ES.n : "";
+/* la barre du navigateur (téléphone, Safari) prend la couleur du haut de la page */
+const esBarre = (() => { if (!ES.on) return () => {}; document.documentElement.classList.add("es"); const m = document.createElement("meta"); m.name = "theme-color"; document.head.appendChild(m); const f = c => { m.content = c || "#F4F1EB"; }; f(); return f; })();
+/* version 3 : le titre sur quatre lignes */
+const ES_L = { en: ["Strategic", "consulting", "and creative", "direction"], fr: ["Conseil", "stratégique", "et direction", "créative"], it: ["Consulenza", "strategica", "e direzione", "creativa"], zh: ["战略咨询", "与创意指导"] };
 /* le fond, fixe : l'objet ou la gravure dans la nuit ; il sort de l'ombre à la première arrivée, puis ne bouge plus. vise(i) : la partie désignée garde sa lumière */
 const avFond = (() => {
-  let el = null, vus = {};
-  const ferme = () => { if (!el) return; const x = el; el = null; x.classList.add('part'); setTimeout(() => x.remove(), 460); };
-  const ouvre = (c, l) => { ferme(); const moi = el = document.createElement('div'), calme = vus[c] || window.matchMedia('(prefers-reduced-motion: reduce)').matches; el.className = 'av-fo av-fo-' + c; el.setAttribute('aria-hidden', 'true'); el.innerHTML = '<div class="av-im"><i class="im"></i><i class="o o0"></i><i class="o o1"></i><i class="o o2"></i></div><i class="vo"></i>'; document.body.insertBefore(el, document.getElementById('root'));
+  let el = null, vus = {}, garde = null;
+  const ferme = () => { if (!el) return; const x = el; el = null; const f = () => { garde = null; x.classList.add('part'); setTimeout(() => x.remove(), 460); }; if (ES.on) garde = { x, t: setTimeout(f, 0) }; else f(); };
+  const ouvre = (c, l) => { if (garde && garde.x.className.split(' ').indexOf('av-fo-' + c) > 0) { clearTimeout(garde.t); el = garde.x; garde = null; return; } ferme(); const moi = el = document.createElement('div'), calme = vus[c] || window.matchMedia('(prefers-reduced-motion: reduce)').matches; el.className = 'av-fo av-fo-' + c; el.setAttribute('aria-hidden', 'true'); el.innerHTML = '<div class="av-im"><i class="im"></i><i class="o o0"></i><i class="o o1"></i><i class="o o2"></i></div><i class="vo"></i>'; document.body.insertBefore(el, document.getElementById('root'));
     if (calme || !l.length) { vus[c] = 1; el.classList.add('la'); return; }
     let parti = 0, n = 0; const part = () => { if (parti || el !== moi) return; parti = 1; vus[c] = 1; moi.classList.add('ar'); }, tel = window.matchMedia('(max-width:760px)').matches, im = [l[l.length > 1 && tel ? 1 : 0]].concat(l[2] ? (tel ? l[3] : l[2]) : []); im.forEach(u => { const i = new Image(); i.onload = i.onerror = () => ++n === im.length && part(); i.src = u; }); setTimeout(part, 2200); };
   const vise = i => { if (el) for (let k = 0; k < 3; k++) el.classList.toggle('v' + k, k === i); };
@@ -3379,6 +3388,65 @@ function Accueil({ onNav }) {
     </div></section>
   </div>;
 }
+/* le verre de la feuille, un calque à part : d'une page à l'autre, il passe de l'ancienne forme à la nouvelle, la chapelle ne bouge pas */
+let esR = null;
+const EsVerre = () => { const r = useRef(null);
+  React.useLayoutEffect(() => { const e = r.current, o = esR; esR = null;
+    if (o && e.animate && window.innerWidth > 1099 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) { const n = e.getBoundingClientRect(), p = x => x.toFixed(1) + 'px'; e.animate([{ left: p(o.left - n.left), top: p(o.top - n.top), width: p(o.width), height: p(o.height) }, { left: '0px', top: '0px', width: p(n.width), height: p(n.height) }], { duration: 850, easing: 'cubic-bezier(.35,0,.1,1)' }); }
+    return () => { esR = e.getBoundingClientRect(); }; }, []);
+  return <i className="es-v" ref={r} aria-hidden="true" />; };
+/* la version en cours se lit aussi sur html (es-1 à es-4, es-ph quand la photo monte jusqu'en haut de la fenêtre) : la barre du haut et le fond en dépendent */
+const useEs = (v, ph) => React.useLayoutEffect(() => { if (!v) return; const H = document.documentElement.classList, c = ["es-" + v].concat(ph ? "es-ph" : []); H.add(...c); const f = () => esBarre(v === 1 && ph && window.innerWidth <= 760 && window.scrollY <= 40 ? "#33281F" : ""); f(); window.addEventListener('scroll', f, { passive: true });
+  return () => { H.remove(...c); window.removeEventListener('scroll', f); esBarre(); }; }, [v]);
+function AccueilE({ onNav }) {
+  const { t, lang } = useRG(), A = AG_TX[lang] || AG_TX.en, T = AV_TX[lang] || AV_TX.en, [v, setV] = useState(ES.n), [choix, setChoix] = useState(ES.sel);
+  const [t1, t2] = A.h1.replace(/_/g, "").split("|"), lignes = v === 3 ? ES_L[lang] || ES_L.en : lang === "zh" ? ES_L.zh : t1.split(" ").map(x => x.replace(/\u00a0/g, " ")), sous = t2.replace(/[.。]$/, "");
+  const va = k => { onNav(k); window.scrollTo({ top: 0 }); };
+  useNav0(); useEs(v, true); useAv('jo', AV_IM, true); const neuf = useRef(!avVu).current; useEffect(() => { avVu = 1; }, []);
+  useEffect(() => { ES.n = v; if (location.pathname === '/') history.replaceState(history.state, '', '/?propositions=' + v); }, [v]);
+  const H = <h1 className="cl-t">{lignes.map((x, i) => <span key={i}>{x}{lang === "zh" ? "" : " "}</span>)}</h1>, P = <p className="cl-s">{sous}</p>, R = <p className="cl-p">{T.pr}</p>, L = <AvLogos nom={t("Clients")} />, B = <button className="cl-bt" onClick={() => va("Contact")}><span>{A.cta}</span><EtFleche /></button>, N = <button className="cl-ln" onClick={() => va("Agence")}>{T.li}</button>, I = <i className="cl-i" aria-hidden="true" />;
+  return <div className={"av cl es-p cl-" + (v + 4) + (neuf && v === ES.n ? " pr" : "") + " page-wrap about-wrap"} key={v}>
+    <section className="cl-u"><div className="cl-f"><EsVerre />
+      <div className="cl-h">{H}{P}</div>{v > 2 && I}<div className="cl-b">{v !== 3 && R}<div className="cl-a">{B}{N}</div></div>{v < 3 && L}
+    </div>{v > 2 && <div className="cl-n">{L}</div>}</section>
+    {choix && <EsChoix n={v} regle={setV} ferme={() => { ES.sel = false; setChoix(false); }} />}
+  </div>;
+}
+/* la page Contact, accordée à l'accueil : la même feuille, à la même place, devant la même chapelle ; ses phrases sont celles de Laura-Rachel */
+function ContactE() {
+  const { t, lang } = useRG(), v = ES.n; useNav0(); useEs(v, true); useAv('jo', AV_IM, true); useEffect(() => { avVu = 1; }, []);
+  return <div className={"av cl es-p ct cl-" + (v + 4) + " page-wrap about-wrap"}>
+    <section className="cl-u"><div className="cl-f"><EsVerre />
+      <div className="cl-h"><h1 className="cl-t"><span>{t("Let's work")}{lang === "zh" ? "" : " "}</span><span>{t("together")}</span></h1></div>{v > 2 && <i className="cl-i" aria-hidden="true" />}
+      <div className="cl-b"><p className="cl-s">{t("Available for creative direction, strategic consulting, filmmaking, editorial research, and lectures within the luxury, jewellery, and horology sectors.")}</p><p className="cl-p">{t("Based in Paris. Working across France and internationally.")}</p></div>
+      <dl className="ct-l">{[["Email", "laurarachel@difiorini.com", "mailto:laurarachel@difiorini.com"], ["Phone", "+33 6 08 27 72 27", "tel:+33608277227"]].map(([x, y, z]) => <div key={x}><dt>{t(x)}</dt><dd><a href={z}>{y}</a></dd></div>)}</dl>
+    </div></section>
+  </div>;
+}
+/* À propos, accordé à la page Direction : les textes, les faits, la formation et les langues de Laura-Rachel, tels quels ; les noms à gauche, ce que l'on a choisi à droite */
+const AB_S = [
+  ["An Authorial Practice", "Laura-Rachel Dubos di Fiorini is a French-Italian, Paris-based creative and strategic director, art historian, writer, art critic, and visual artist whose work operates at the intersection of art history, jewellery, gemmology, mythology, philosophy, and sociology.\n\nAt the core of her professional activity lies her work for the executive leadership of major luxury Maisons. She operates at the level of strategic direction, developing high-level marketing and communication frameworks grounded in historical depth, cultural legitimacy, and intellectual coherence.\n\nHer practice articulates heritage, material knowledge, and symbolic systems into long-term narratives that shape vision, meaning, and projection, positioning marketing as a central vector of cultural construction within the Maison."],
+  ["A Scholarly Foundation", "Educated in art and design at the historically renowned Bauhaus University, then in communication sciences and intercultural management in Lyon, she further specialised in the history and philosophy of art, as well as the history of jewellery and luxury markets, at Sotheby's Institute of Art and Christie's Education.\n\nShe has published art critiques in the Swiss press, offering reflections on contemporary events through the lens of major artworks, material culture, and philosophical thought, and is the author of an essay entitled The Art Island, sur le rite initiatique et la métamorphose engendrée par toute rencontre avec une œuvre d'art.\n\nHer practice spans high-level creative direction, visual creation, writing, and narrative strategy. Working at the crossroads of art and luxury, Laura-Rachel develops cultural and storytelling frameworks for major Maisons, including Cartier, Chopard, and De Beers. Her work is rooted in research-driven storytelling, where marketing is approached as a cultural discipline — one that transmits heritage, meaning, and imagination at the highest level of the luxury ecosystem."],
+  ["Narrative Strategy", "An expert in storytelling as a tool of projection and desire, she conceives narratives designed to make audiences dream while remaining anchored in intellectual rigour and historical depth.\n\nThrough immersive experiences, films, open-world digital environments, and long-form narratives, she contributes to expanding how luxury articulates itself, extending the language of art into contemporary luxury culture."],
+  ["An Independent Practice", "Alongside this strategic dimension, Laura-Rachel maintains an independent artistic practice as a writer and visual artist.\n\nHer work explores the tangible heritage of objects and the intangible heritage of narratives, engaging with themes of time, metamorphosis, cosmology, and the sublime.\n\nHer interdisciplinary approach draws on ancient myths, symbolic systems, and material history, translating complex cultural structures into visual and textual forms."],
+  ];
+function AboutE() {
+  const { t, lang } = useRG(), D = DV_TX[lang] || DV_TX.en, [k, setK] = useState(() => window.innerWidth < 1100 ? -1 : 0), [anim, setAnim] = useState(null);
+  useNav0(); useEs(ES.n); useAv('jo', AV_IM, true); useEffect(() => { avVu = 1; }, []);
+  useEffect(() => { const r = () => window.innerWidth >= 1100 && setK(x => x < 0 ? 0 : x); window.addEventListener('resize', r); return () => window.removeEventListener('resize', r); }, []);
+  const faits = t(RG_FACTS).split(/\s*﹒\s*/).map(x => x.replace(/[.。]$/, "")), noms = [D.pa, ...AB_SHORT.map(x => t(x)), t("Education"), t("Languages")];
+  const Fam = ({ l }) => l.map(([x, y]) => <section key={x} className="ab-f"><h3>{t(x)}</h3><dl className="dv-l">{y.map(([a, b]) => <div key={a}><dt>{t(a)}</dt><dd>{b && t(b)}</dd></div>)}</dl></section>);
+  const corps = i => { if (i === 0) return <ul className="ab-l">{faits.map(x => <li key={x}>{x}</li>)}</ul>; if (i === 5) return <Fam l={KW_EDU} />; if (i === 6) return <Fam l={KW_LANG} />;
+    const [titre, texte] = AB_S[i - 1], ps = String(t(texte)).split("\n\n"), w = (ABOUT_DECKS[titre] || {}).words || [];
+    return <><h2 className="ab-t">{t(titre)}</h2>{w.length > 0 && <button className="ab-k" onClick={() => setAnim(titre)}>{w.map((x, j) => <React.Fragment key={x}><span>{t(x)}{j < w.length - 1 && <i>·</i>}</span>{" "}</React.Fragment>)}</button>}{ps.map((x, j) => <p key={j} className={j ? "" : "dv-e p"}>{x}</p>)}</>; };
+  return <div className="av dv dv-v2 es-p ab page-wrap about-wrap">{anim && <AboutAnimModal title={anim} onClose={() => setAnim(null)} />}
+    <section className="dv-u"><div className="dv-f"><EsVerre /><h1><span>Laura-Rachel</span> <span>Dubos di Fiorini</span><small>{t("Creative & Strategic Director")}<br />{t("Art & Jewellery Historian")}</small></h1>
+      <div className="dv-n" role="tablist" aria-orientation="vertical">{noms.map((n, i) => <button key={n} role="tab" aria-selected={i === k} className={i === k ? "ici" : ""} onClick={() => setK(i)}><span>{n}</span><EtFleche /></button>)}</div>
+      {noms.map((n, i) => <div key={n} className={"dv-t" + (i === k ? " on" : "")} style={{ order: i }}><button className="dv-tb" aria-expanded={i === k} onClick={() => setK(i === k ? -1 : i)}><span>{n}</span><i className="dv-pm" /></button>{i === k && <div className={"dv-c ab-c c" + i} role="tabpanel">{corps(i)}</div>}</div>)}</div></section>
+  </div>;
+}
+/* le petit sélecteur des essais */
+const EsChoix = ({ n, regle, ferme }) => <div className="es-ch" role="group" aria-label="Propositions"><span>Version</span>{ES_NOMS.map((x, i) => i ? <button key={i} className={i === n ? "ici" : ""} title={x} aria-pressed={i === n} onClick={() => { regle(i); window.scrollTo({ top: 0 }); }}>{i}</button> : null)}<button className="es-chx" aria-label="Fermer" onClick={ferme}>×</button></div>;
 /* ===== la page Direction : une seule chose à la fois, une seule écriture, rien de dit deux fois =====
    Une seule feuille, devant la chapelle : les noms à gauche, le contenu à droite. */
 const DV_IM = ["/chapelle-soir.webp", "/chapelle-soir-t.webp"];
@@ -3402,10 +3470,10 @@ function DvCorps({ i, A, t, lang, onNav, dit, sl }) {
 function PageDirection({ onNav }) {
   const { L, t, lang } = useRG(), A = AG_TX[lang] || AG_TX.en, D = DV_TX[lang] || DV_TX.en, [k, setK] = useState(() => window.innerWidth < 1100 ? -1 : 0);
   const nom = (RG[lang] || RG.en).ag, noms = [D.pa, t("Expertise"), L.offers, L.atout, t("Contact")], p = { A, t, lang, onNav };
-  useNav0(); useArrivee(lang); useAv('ch', DV_IM, true);
+  useNav0(); useArrivee(lang); useEs(ES.n); useAv(ES.on ? 'jo' : 'ch', ES.on ? AV_IM : DV_IM, true);
   useEffect(() => { const r = () => window.innerWidth >= 1100 && setK(x => x < 0 ? 0 : x); window.addEventListener('resize', r); return () => window.removeEventListener('resize', r); }, []);
-  return <div className="av dv dv-v2 page-wrap about-wrap">
-    <section className="dv-u"><div className="dv-f"><h1>{nom}</h1><p className="dv-le">{A.pl}</p><div className="dv-n" role="tablist" aria-orientation="vertical">{noms.map((n, i) => <button key={n} role="tab" aria-selected={i === k} className={i === k ? "ici" : ""} onClick={() => setK(i)}><span>{n}</span><EtFleche /></button>)}</div>
+  return <div className={"av dv dv-v2" + (ES.on ? " es-p" : "") + " page-wrap about-wrap"}>
+    <section className="dv-u"><div className="dv-f">{ES.on && <EsVerre />}<h1>{nom}</h1><p className="dv-le">{A.pl}</p><div className="dv-n" role="tablist" aria-orientation="vertical">{noms.map((n, i) => <button key={n} role="tab" aria-selected={i === k} className={i === k ? "ici" : ""} onClick={() => setK(i)}><span>{n}</span><EtFleche /></button>)}</div>
       {noms.map((n, i) => <div key={n} className={"dv-t" + (i === k ? " on" : "")} style={{ order: i }}><button className="dv-tb" aria-expanded={i === k} onClick={() => setK(i === k ? -1 : i)}><span>{n}</span><i className="dv-pm" /></button>{i === k && <div className={"dv-c c" + i} role="tabpanel"><DvCorps i={i} {...p} /></div>}</div>)}</div></section>
   </div>;
 }
@@ -4765,16 +4833,17 @@ function Astres({ page }) {
 }
 
 function App() {
-  const ROUTES = { Profile: "/", Agence: "/direction", About: "/about", Direction: "/creation", Strategy: "/strategy", Research: "/research", Studies: "/research/studies", Conferences: "/conferences", Writing: "/writing", Perspectives: "/the-art-of-adornment", "cat:Film": "/film", "cat:Editorial": "/editorial", "cat:Brand Identity": "/brand-identity", "cat:Installation": "/installation", "cat:Digital Worlds": "/digital-worlds" };
+  const ROUTES = { Profile: "/", Agence: "/direction", About: "/about", Direction: "/creation", Strategy: "/strategy", Research: "/research", Studies: "/research/studies", Conferences: "/conferences", Writing: "/writing", Perspectives: "/the-art-of-adornment", "cat:Film": "/film", "cat:Editorial": "/editorial", "cat:Brand Identity": "/brand-identity", "cat:Installation": "/installation", "cat:Digital Worlds": "/digital-worlds", ...(ES.on ? { Contact: "/contact" } : {}) };
   const TITLES = { Profile: "Di Fiorini", Agence: "Direction · Di Fiorini", About: "Laura-Rachel Dubos di Fiorini · Di Fiorini", Direction: "Projects · Creation · Di Fiorini", Strategy: "Strategy · Di Fiorini", Research: "Research · Di Fiorini", Studies: "Studies · Research · Di Fiorini", Conferences: "Conferences · Creation · Di Fiorini", Writing: "Writing · Creation · Di Fiorini", Perspectives: "The Art of Adornment · Di Fiorini", "cat:Film": "Film · Di Fiorini", "cat:Editorial": "Editorial · Di Fiorini", "cat:Brand Identity": "Brand Identity · Di Fiorini", "cat:Installation": "Installation · Di Fiorini", "cat:Digital Worlds": "Digital Worlds · Di Fiorini" };
   const fromPath = () => { const p = location.pathname.replace(/\/+$/, "") || "/"; if (/^\/writing\/[a-z0-9-]+$/.test(p)) return "Writing"; if (p === "/creative-direction") return "Direction"; if (p === "/strategy/studies") return "Studies"; if (p === "/strategy/conferences" || p === "/research/conferences") return "Conferences"; /* anciennes adresses */ if (/^\/(?:the-art-of-adornment|kaleidoscope|perspectives)(?:\/[a-z0-9-]+)?$/.test(p)) return "Perspectives"; return Object.keys(ROUTES).find(k => ROUTES[k] === p) || "Profile"; };
   const [page, setPageRaw] = useState(fromPath);
-  const setPage = (p, remplace) => { if (p === "Perspectives") { window.open("https://adornment.art/", "_blank", "noopener"); return; } if (p === "Research" && page === "Research") { const f = document.querySelector('iframe[title="Research"]'); if (f) f.contentWindow.postMessage("bib:accueil", location.origin); return; } setPageRaw(p); if (ROUTES[p] && location.pathname !== ROUTES[p]) history[remplace ? "replaceState" : "pushState"]({ page: p }, "", ROUTES[p]); };
+  const setPage = (p, remplace) => { if (p === "Perspectives") { window.open("https://adornment.art/", "_blank", "noopener"); return; } if (p === "Research" && page === "Research") { const f = document.querySelector('iframe[title="Research"]'); if (f) f.contentWindow.postMessage("bib:accueil", location.origin); return; } setPageRaw(p); if (ROUTES[p] && location.pathname !== ROUTES[p]) history[remplace ? "replaceState" : "pushState"]({ page: p }, "", ROUTES[p] + esQ()); };
   useEffect(() => { const f = () => setPageRaw(fromPath()); window.addEventListener("popstate", f); return () => window.removeEventListener("popstate", f); }, []);
   /* l'ancienne adresse de la page des créations mène toujours à elle, sous son nouveau nom */
   useEffect(() => { const p = location.pathname.replace(/\/+$/, ""), v = p === "/creative-direction" ? "/creation" : p === "/strategy/conferences" || p === "/research/conferences" ? "/conferences" : null; if (v) history.replaceState(history.state, "", v + location.search + location.hash); }, []);
   useEffect(() => { const b = document.body.classList; b.toggle('rga', page === "Profile" || page === "Agence" || page === "About" || page === "Strategy"); const f = () => b.toggle('rg-bas', window.scrollY > 60); f(); window.addEventListener('scroll', f, { passive: true }); window.dispatchEvent(new Event('scroll')); return () => { window.removeEventListener('scroll', f); }; }, [page]);
   useEffect(() => { document.title = TITLES[page] || "Di Fiorini"; }, [page]);
+  React.useLayoutEffect(() => { if (!ES.on) return; const H = document.documentElement.classList, av = ["Profile", "Agence", "About", "Contact"].includes(page); H.toggle('es-c', !av); H.toggle('es-cr', ["Direction", "Studies", "Conferences"].includes(page) || page.startsWith("cat:")); }, [page]);
   const [pdfUrl, setPdfUrl] = useState(null);
   const [pdfLabel, setPdfLabel] = useState('');
   const [lang, setLang] = useState(() => { try { return localStorage.getItem('lang') || 'en'; } catch (e) { return 'en'; } });
@@ -4786,9 +4855,9 @@ function App() {
       <Nav current={page} onChange={setPage} lang={lang} setLang={setLang} />
       {(page === "Profile" || page === "Agence" || page === "About" || page === "Direction" || page === "Studies" || page === "Conferences" || String(page).startsWith("cat:")) && <><Astres page={page} /><LuneFiche /></>}
       <div className="site-main"><Transition page={page}>
-        {page === "Profile" && <Accueil onNav={setPage} />}
+        {page === "Profile" && (ES.on ? <AccueilE onNav={setPage} /> : <Accueil onNav={setPage} />)}
         {page === "Agence" && <PageDirection onNav={setPage} />}
-        {page === "About" && <About />}
+        {page === "About" && (ES.on ? <AboutE /> : <About />)}
         {page === "Direction" && <CreativeDirection onPdf={(url, label) => { setPdfUrl(url); setPdfLabel(label); }} onGalerie={c => { setPage("cat:" + c); window.scrollTo({ top: 0, behavior: "smooth" }); }} />}
         {page === "Strategy" && <Strategie onNav={setPage} />}
         {page === "Studies" && <Studies onPdf={(url, label) => { setPdfUrl(url); setPdfLabel(label); }} />}
@@ -4797,7 +4866,7 @@ function App() {
         {page === "Writing" && <TextsEssays />}
         {page === "Perspectives" && <Perspectives onNav={setPage} />}
         {page.startsWith("cat:") && <CategoryPage cat={page.slice(4)} onCat={c => { setPage(c === "All" ? "Direction" : "cat:" + c); window.scrollTo({ top: 0, behavior: "smooth" }); }} />}
-        {page === "Contact" && <Contact />}
+        {page === "Contact" && (ES.on ? <ContactE /> : <Contact />)}
       </Transition></div>
       <footer style={{ textAlign: "center", padding: "48px 56px", borderTop: "0.5px solid rgba(48,40,32,0.04)" }}>
         <p style={{ fontFamily: "'Outfit',sans-serif", fontSize: "10px", letterSpacing: "3px", color: "#58504a", fontWeight: 350, textTransform: "uppercase", margin: 0 }}>© 2027 Di Fiorini</p>
