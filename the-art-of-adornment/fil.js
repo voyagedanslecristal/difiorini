@@ -157,7 +157,7 @@
   }
   /* le glissement : un ressort sans rebond, qui repart de là où il est si l'on change d'avis en route ; à l'arrivée, le pixel juste */
   function glisse(m, dt) {
-    if (m.y === m.b && !m.v) return false; var w = 8.5, e = m.y - m.b, t = m.v + w * e, k = Math.exp(-w * dt); m.y = m.b + (e + t * dt) * k; m.v = (m.v - w * t * dt) * k;
+    if (m.y === m.b && !m.v) return false; var w = 13, e = m.y - m.b, t = m.v + w * e, k = Math.exp(-w * dt); m.y = m.b + (e + t * dt) * k; m.v = (m.v - w * t * dt) * k;
     if (Math.abs(m.y - m.b) < .08 && Math.abs(m.v) < 2) { m.y = m.b; m.v = 0; } return true;
   }
 
@@ -166,10 +166,10 @@
     var dt = Math.min(.25, (t - der) / 1000 || 0); der = t;
     /* d'abord tout lire */
     var h = innerHeight, m = h * .45, v = q('.pv-ct .vit', host), fin = v ? v.getBoundingClientRect().bottom : 1e6, T = P.map(function (p) { return p.el.getBoundingClientRect().top - m; });
-    /* la barre paraît, d'un fondu, quand la feuille de la première partie touche la barre du haut */
+    /* la barre paraît, d'un fondu bref, en même temps que la barre du haut se replie (nv-une) (2 janvier, « le menu de côté doit apparaître plus rapidement » ; avant : quand elle touchait la barre du haut) */
     /* « quand on rentre dans le tableau, les menus de côté doivent disparaître » (31 décembre) : tb-dep, posé par tableau.js dès que l'on avance dans la peinture ; elle revient quand on en ressort ou que le tableau s'en va */
-    var tb = q('.pv-ct .vtb.tb-dep', host), rt = tb && tb.getBoundingClientRect(), dedans = rt && rt.top < h * .5 && rt.bottom > h * .5;
-    var vis = !dedans && H.classList.contains('nv-une') && haut(P[0].el) <= Math.max(48, nav) + (H.classList.contains('fv-vu') ? 40 : 24) && fin > h * .55; H.classList.toggle('fv-vu', vis); if (!vis) { pose = false; return; }
+    var h0 = 0, tb = q('.pv-ct .vtb.tb-dep', host), rt = tb && tb.getBoundingClientRect(), dedans = rt && rt.top < h * .5 && rt.bottom > h * .5;
+    var vis = !dedans && H.classList.contains('nv-une') && (h0 = haut(P[0].el)) <= h * (H.classList.contains('fv-vu') ? .76 : .72) && fin > h * .55; H.classList.toggle('fv-vu', vis); if (!vis) { pose = false; return; }
     var nh = Math.round(B.nav.getBoundingClientRect().bottom), TQ = Q.map(function (x) { return (window.TAOA_HAUT ? TAOA_HAUT(x.el) : x.el.getBoundingClientRect().top) - m; });
     /* on n'ouvre une partie, et on n'en ressort, qu'après 12 px : à la frontière, rien ne clignote */
     var i = 0, j = 0, g = 0; T.forEach(function (y, k) { if (y <= (k <= I ? 12 : 0)) i = k; }); TQ.forEach(function (y, k) { if (y <= (k < V ? 12 : 0)) g = k + 1; });
@@ -178,7 +178,7 @@
     /* et si l'on est dans cet encart */
     var lb = !g && !!E[j] && E[j].top <= m && E[j].bottom > m; if (lb !== la) { la = lb; H.classList.toggle('fv-la', la); D.neuf = true; }
     /* sur une peinture, l'onglet est plein : le fondu vers le bord laisserait les noms sur le noir */
-    var de = P[P.length - 1], dd = de.e.length ? de.e[de.e.length - 1].el : de.el, pl = !!g || dd.getBoundingClientRect().bottom < h - 8; if (pl !== K.pl) { K.pl = pl; H.classList.toggle('fv-pl', pl); }
+    var de = P[P.length - 1], dd = de.e.length ? de.e[de.e.length - 1].el : de.el, pl = !!g || h0 > nav + 30 || dd.getBoundingClientRect().bottom < h - 8; if (pl !== K.pl) { K.pl = pl; H.classList.toggle('fv-pl', pl); }
     /* puis écrire */
     if (nh !== nav) { nav = nh; H.style.setProperty('--fv-h', Math.max(48, nh) + 'px'); }
     if (i !== I || j !== J || g !== V) { I = i; J = j; V = g; places(); }
