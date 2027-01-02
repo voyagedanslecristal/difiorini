@@ -103,13 +103,14 @@
       '<button type="button" class="tb-pa">' + esc(defile ? u.z : u.x) + '</button>' + (SERIE ? '<div class="tb-sr" role="group" aria-label="' + esc(u.sr) + '">' + SERIE.map(function (t, i) { return '<button type="button"' + (i === no ? ' aria-current="true"' : '') + '>' + lieu(t.lieu[L]) + '</button>'; }).join('') + '<i class="tb-len" aria-hidden="true"></i></div>' : '') + '<p class="tb-cr">' + esc(u.c) + '</p></div>';
     var nv = v.parentElement.classList.contains('nv') ? v.parentElement : null; if (nv) nv.style.zIndex = '20';
     var pin = q1('.tb-pin', v), cv = q1('.tb-cv', v), fis = $('.tb-fi', v), an = q1('.tb-an', v);
-    var g = cv.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false }); if (!g) return false;
+    var g = cv.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false }); if (!g || g.isContextLost()) return false;
     function sh(t, s) { var x = g.createShader(t); g.shaderSource(x, s); g.compileShader(x); if (!g.getShaderParameter(x, g.COMPILE_STATUS)) console.error(g.getShaderInfoLog(x)); return x; }
     var pr = g.createProgram(); g.attachShader(pr, sh(g.VERTEX_SHADER, VS)); g.attachShader(pr, sh(g.FRAGMENT_SHADER, FS)); g.linkProgram(pr); g.useProgram(pr);
     g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW); g.enableVertexAttribArray(0); g.bindAttribLocation(pr, 0, 'a'); g.vertexAttribPointer(g.getAttribLocation(pr, 'a'), 2, g.FLOAT, false, 0, 0);
     var U = {}; 'tM tS tT uMp uCq uTz uOu uBa uRs uM uMr uMe uDs uTs uTt uCt tP tD tE tF tA tB tG tH uV uC uA uS uB uF uTa uTb uE uG uLib uRa uRb'.split(' ').forEach(function (n) { U[n] = g.getUniformLocation(pr, n); });
     var tex = {}; 'P D E F A B G H M S T'.split(' ').forEach(function (n, i) { tex[n] = { i: i, t: g.createTexture(), ok: 0 }; g.activeTexture(g.TEXTURE0 + i); g.bindTexture(g.TEXTURE_2D, tex[n].t); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, 1, 1, 0, g.RGBA, g.UNSIGNED_BYTE, new Uint8Array(4)); g.uniform1i(U['t' + n], i); });
-    function pose(n, im) { var t = tex[n]; g.activeTexture(g.TEXTURE0 + t.i); g.bindTexture(g.TEXTURE_2D, t.t); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, im); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE);
+    var imP = null, mots = {}, D0 = D;
+    function pose(n, im) { if (n === 'P') imP = im; else if (n === 'A' || n === 'B') mots[n] = im; var t = tex[n]; g.activeTexture(g.TEXTURE0 + t.i); g.bindTexture(g.TEXTURE_2D, t.t); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, im); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE);
       if (n === 'D' || n === 'H') g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR); else { g.generateMipmap(g.TEXTURE_2D); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR_MIPMAP_LINEAR); } t.ok = 1; sale = true; marche(); }
     function charge(n, f, puis) { var i = new Image(); i.onload = function () { (i.decode ? i.decode() : Promise.resolve()).then(function () { if (mort) return; pose(n, i); if (puis) puis(); }, function () {}); }; i.src = D + f + '.webp'; }
 
@@ -231,6 +232,16 @@
       fis.forEach(function (f, i) { q1('.cb-x', f).addEventListener('click', function () { aller(-1); }); q1('.cb-pr', f).addEventListener('click', function () { aller((i + N - 1) % N); }); q1('.cb-su', f).addEventListener('click', function () { if (SERIE && i === N - 1) change((no + 1) % SERIE.length); else aller((i + 1) % N); }); });
       addEventListener('keydown', function (e) { if (mort || cur < 0) return; if (e.key === 'Escape') aller(-1); if (e.key === 'ArrowRight') aller((cur + 1) % N); if (e.key === 'ArrowLeft') aller((cur + N - 1) % N); });
     }
+    /* 2 janvier 2027, Laura-Rachel : « il y a un bug », la partie toute blanche. Le navigateur peut reprendre sa mémoire graphique à tout moment (carte saturée, mise en veille, trop d'onglets) ;
+       la toile reste alors vide pour toujours. La peinture simple (sans relief) prend aussitôt sa place, avec son titre, puis le tableau se remonte sur une toile neuve, à l'étape où l'on était. */
+    function simple() { var o = document.createElement('canvas'), x = o.getContext('2d'), c = cam || depart(); o.className = 'tb-anc tb-sec'; o.width = Math.round(W * dpr); o.height = Math.round(Hh * dpr); o.style.height = Hh + 'px'; var I = imP; if (!I) { I = new Image(); I.onload = trace; I.src = D0 + 'tableau-m.webp'; } else trace(); return o;
+      function trace() {
+      var z = dpr / c.s, x0 = c.x - W * c.s / 2, y0 = c.y - Hh * c.s / 2; if (!c.l) { x.fillStyle = '#17110B'; x.fillRect(0, 0, o.width, o.height); } x.drawImage(I, -x0 * z, -y0 * z, PW * z, PH * z);
+      if (!lin && c.t > 0) { x.globalAlpha = c.t; [['A', RA], ['B', RB]].forEach(function (q) { var m = mots[q[0]], r = q[1]; if (!m) return; var e = document.createElement('canvas'), y = e.getContext('2d'); e.width = m.width; e.height = m.height; y.drawImage(m, 0, 0); y.globalCompositeOperation = 'source-in'; y.fillStyle = CREME; y.fillRect(0, 0, e.width, e.height); x.drawImage(e, (r[0] - x0) * z, (r[1] - y0) * z, r[2] * z, r[3] * z); }); } } }
+    cv.addEventListener('webglcontextlost', function () { if (mort) return; var i = vol || cur >= 0 ? cur : -1, o = simple(); mort = true; cancelAnimationFrame(raf); if (VR) VR.meurt(); cv.style.visibility = 'hidden'; pin.insertBefore(o, cv.nextSibling); v.classList.add('tb-panne'); B.pertes = (B.pertes || 0) + 1; remonte(o, i, 0); });
+    function remonte(o, i, n) { if (B.pertes > 8 || n > 10) return; setTimeout(function () { if (!v.isConnected) return; var r = v.getBoundingClientRect(); if (document.hidden || r.bottom < -innerHeight || r.top > innerHeight * 2) { remonte(o, -1, n); return; }   /* loin de l'écran, rien ne presse */
+      var e = document.createElement('canvas').getContext('webgl2'), pe = e && !e.isContextLost() && e.getExtension('WEBGL_lose_context'); if (!e || e.isContextLost()) { remonte(o, i, n + 1); return; } if (pe) pe.loseContext();
+      v.classList.remove('tb-panne', 'tb-dep', 'tb-ded', 'tb-la'); B.pret = function () { o.classList.add('fin'); setTimeout(function () { o.remove(); }, 1500); }; B.reprise = i; monte(v, B, no); q1('.tb-pin', v).appendChild(o); }, 400 * (n + 1)); }
     /* d'un tableau à l'autre : l'ancien reste affiché, le temps que le suivant soit prêt, puis s'efface */
     function change(n) { if (mort || n === no) return; sale = true; dessine(); var o = document.createElement('canvas'), y0 = cime(); o.className = 'tb-anc'; o.width = cv.width; o.height = cv.height; o.getContext('2d').drawImage(cv, 0, 0); o.style.height = Hh + 'px'; mort = true; cancelAnimationFrame(raf); if (VR) VR.meurt();
       var pe = g.getExtension('WEBGL_lose_context'); if (pe) pe.loseContext(); v.classList.remove('tb-dep', 'tb-ded', 'tb-la'); B.pret = function () { o.classList.add('fin'); setTimeout(function () { o.remove(); }, 1500); };
@@ -261,7 +272,8 @@
     var p0 = false, tm = 0; addEventListener('scroll', voir, { passive: true }); addEventListener('resize', function () { clearTimeout(tm);
       if (tel && innerWidth === larg) { voir(); return; }                                                        /* la barre du navigateur se replie ou se déplie : refaire la scène couperait le vol en cours et ferait sauter la page */
       tm = setTimeout(geo, 80); });
-    geo(); (document.fonts && document.fonts.load ? document.fonts.load('400 100px "Libre Caslon Display"') : Promise.resolve()).then(geo);
+    geo(); if (B.reprise >= 0 && !defile) { cur = B.reprise; cam = but(cur); cam.r = .1; decoupe(cur); feuille(cur); v.classList.add('tb-dep'); charge2(); } B.reprise = -1;
+    (document.fonts && document.fonts.load ? document.fonts.load('400 100px "Libre Caslon Display"') : Promise.resolve()).then(geo);
     window.TB_ALLER = aller; window.TB_ETAT = function () { return { prog: prog, lis: lis, cam: cam, W: W, Hh: Hh, k: k, vis: visible, o: fe.o, total: total() * hautDe() * k, tex: Object.keys(tex).map(function (n) { return tex[n].ok; }).join('') }; };
     return true;
   }
