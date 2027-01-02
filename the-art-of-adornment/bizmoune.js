@@ -106,6 +106,7 @@
     w.innerHTML = (FL ? '<div class="bz-lum" aria-hidden="true"><canvas class="bz-lm"></canvas></div>' : '') + '<div class="bz-st"><div class="bz-tt"><h2 class="bz-t" aria-label="' + esc(((d.t[0] || '') + ' ' + (d.t[1] || '')).trim()) + '"></h2></div><div class="bz-mur"><canvas class="bz-pm"></canvas></div>'
       + '<div class="bz-pp"><svg class="bz-fl" aria-hidden="true">' + (FL ? '<defs><radialGradient id="bz-gf" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="100"><stop offset="0" stop-color="#4A2F1C"/><stop offset=".4" stop-color="#4A3322"/><stop offset="1" stop-color="#5E4A36"/></radialGradient></defs>' : '') + '<path/></svg></div><div class="bz-bas"><p class="bz-q">' + esc(d.q) + '</p></div></div>'
       + '<div class="bz-ca"><p><b>' + esc(u.coq) + '</b><span class="bz-pt"> · </span><span class="bz-de">' + membres(u.lieu + ', ' + u.an) + '</span><small>' + membres(u.crc, 1) + '</small></p><p><b>' + esc(mu[0]) + '</b><span class="bz-pt"> · </span><span class="bz-de">' + membres(mu.slice(1).join(' · ')) + '</span><small>' + membres(u.crm, 1) + '</small></p></div>';
+    if (cur && cur.fin) cur.fin();
     phr.appendChild(w); phr.classList.add('bz-on');
     w.addEventListener('click', function () { if (d.b) d.b.click(); });
     w.setAttribute('role', 'link'); w.tabIndex = 0; w.setAttribute('aria-label', (d.t.join(' ') + ' ' + d.q).trim());
@@ -223,7 +224,8 @@
      dans le faisceau, la matière a ses couleurs, un peu réchauffées, et la lumière rasante accroche le relief de la roche ; hors du faisceau, les mains restent en filigrane dans le calque.
      Rien ne s'assombrit : ce qui n'est pas éclairé pâlit. Autour de la matière, la roche se devine à travers la feuille, ton sur ton, là où passe la lumière.
      Le relief vient de la photographie elle-même (le sombre est creux), à trois échelles : le grain, les éclats, les bosses ; il est calculé une fois, à l'arrivée de l'image.
-     Sans WebGL2, la paroi est peinte comme avant, tout éclairée. */
+     Sans WebGL2, ou quand le navigateur l'a coupé, la même flamme est peinte en 2D (lueur2), et on redemande le nuanceur un peu plus tard :
+     le 2 janvier 2027, Laura-Rachel a retrouvé la paroi fixe, tout éclairée, sans flamme ni grains (« il y avait une flamme, du mouvement ») ; c'était l'ancien repli, qui durait toute la visite. */
   var VS = '#version 300 es\nin vec2 a;out vec2 v;void main(){v=a*.5+.5;gl_Position=vec4(a,0.,1.);}';
   var FN = '#version 300 es\nprecision highp float;uniform sampler2D tP;uniform vec3 uA,uW;in vec2 v;out vec4 o;\n'
     + 'float Y(vec2 u,float l){return dot(textureLod(tP,u,l).rgb,vec3(.3,.59,.11));}\n'
@@ -298,6 +300,8 @@
     g.useProgram(P); g.uniform1i(U.tP, 0); g.uniform1i(U.tN, 1); g.uniform1i(U.tM, 2); g.uniform1i(U.tT, 3); g.uniform1i(U.tG, 4);
     return {
       perdu: function () { return perdu; },
+      /* rendre la carte graphique quand le bloc est remonté (une langue, un retour à la une) : au-delà de seize contextes, le navigateur éteint les plus anciens */
+      meurt: function () { var x = g.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); },
       /* la photographie, avec ses réductions (pour le relief), puis la pente de la roche dans une texture à mi-taille */
       photo: function (im, rl) {
         var w = im.naturalWidth, h = im.naturalHeight, mx = g.getParameter(g.MAX_TEXTURE_SIZE), src = im;
@@ -336,6 +340,103 @@
     };
   }
 
+  /* ───────── la lueur, sans carte graphique ─────────
+     La même flamme, en 2D, quand WebGL2 manque. Trois images toutes prêtes, de la taille de la paroi et de ses grains : base, la roche en filigrane et les grains d'ocre ;
+     A et B, la roche éclairée, sa lumière venant de la droite ou de la gauche, et le relief deviné dans le papier. À chaque image, on ne fait que les poser : la base, puis, dans le faisceau,
+     A à gauche de la flamme et B à sa droite (la lumière rasante vient donc toujours de la flamme). plat : le nombre de points de la toile, au plus. Mêmes appels que lueur(). */
+  function lueur2() {
+    function toile(w, h) { var k = document.createElement('canvas'); if (w) { k.width = w; k.height = h; } return k; }
+    var im = null, S = null, Q = null, K = null, mk = toile(), mg = mk.getContext('2d'), md = null, base = toile(), A = toile(), B = toile(), ta = toile(), tb = toile(), gn = toile(), pa = null, pb = null, frais = 0, du = 16, fait = -1;
+    function cale(k, w, h) { if (k.width !== w || k.height !== h) { k.width = w; k.height = h; } }
+    /* les couleurs de la roche, sans son masque : en filigrane (g), éclairée de la droite (a) ou de la gauche (b) ; et le relief du papier (pa, pb). Une fois pour toutes, à la taille du masque (1400 points de large au plus) */
+    function cuire(u) {
+      var w = Math.min(1400, S.mw * 2), h = Math.round(w * u.Hm / u.Wi), n = w * h, ih = im.naturalHeight * Math.min(1, u.Hm / u.Hi), t = toile(w, h), x = t.getContext('2d', { willReadFrequently: true });
+      x.drawImage(im, 0, 0, im.naturalWidth, ih, 0, 0, w, h); var P = x.getImageData(0, 0, w, h).data;
+      /* la photographie adoucie, pour les éclats et les bosses de la roche */
+      function doux(q) { var p = toile(Math.ceil(w / q), Math.ceil(h / q)), y = toile(w, h), yx; p.getContext('2d').drawImage(t, 0, 0, p.width, p.height); yx = y.getContext('2d', { willReadFrequently: true }); yx.imageSmoothingQuality = 'high'; yx.drawImage(p, 0, 0, w, h); return yx.getImageData(0, 0, w, h).data; }
+      var D1 = doux(4), D2 = doux(12), g = x.createImageData(w, h), a = x.createImageData(w, h), b = x.createImageData(w, h), ra = x.createImageData(w, h), rb = x.createImageData(w, h), i, j, o, X, Y;
+      function Z(D, q) { return (D[q] * .3 + D[q + 1] * .59 + D[q + 2] * .11) / 255; }
+      function pente(j, i, r, D) { var l = j * w, x0 = Math.max(0, i - r), x1 = Math.min(w - 1, i + r); return Z(D, (l + x1) * 4) - Z(D, (l + x0) * 4); }
+      function pied(j, i, r, D) { return Z(D, (Math.min(h - 1, j + r) * w + i) * 4) - Z(D, (Math.max(0, j - r) * w + i) * 4); }
+      function relief(R, o, r) { var s = (r - 1) * .5; if (s < 0) { R[o] = 107; R[o + 1] = 87; R[o + 2] = 61; R[o + 3] = Math.min(.5, -s) * 255; } else { R[o] = 255; R[o + 1] = 250; R[o + 2] = 237; R[o + 3] = Math.min(.5, s * .7) * 255; } }
+      function feu(R, o, c, r) { var m = .2 + .8 * r; R[o] = Math.sqrt(c[0] * c[0] * m * 1.18) * 255 + 12; R[o + 1] = Math.sqrt(c[1] * c[1] * m * 1.01) * 255 + 7; R[o + 2] = Math.sqrt(c[2] * c[2] * m * .8) * 255 + 2; R[o + 3] = 255; }
+      var c = [0, 0, 0];
+      for (j = 0, i = 0; j < h; j++) { Y = Math.min(S.mh - 1, (j * S.mh / h) | 0) * S.mw; for (X = 0; X < w; X++, i++) {
+        o = i * 4; var q = (Y + Math.min(S.mw - 1, (X * S.mw / w) | 0)) * 4, tv = S.td[q] / 255, tA = S.td[q + 3] / 255, fa = Math.min(1, tA / .86);
+        c[0] = P[o] / 255 * (1 - tA) + (.58 + .181 * tv) * tA; c[1] = P[o + 1] / 255 * (1 - tA) + (.227 + .149 * tv) * tA; c[2] = P[o + 2] / 255 * (1 - tA) + (.118 + .078 * tv) * tA;
+        var gx = pente(j, X, 1, P) + pente(j, X, 3, D1) * .8 + pente(j, X, 9, D2) * .6, gy = pied(j, X, 1, P) + pied(j, X, 3, D1) * .8 + pied(j, X, 9, D2) * .6, nn = Math.sqrt(1 + gx * gx + gy * gy);
+        var r1 = Math.max(0, Math.min(2.2, (1 - gx * 1.5 + gy * .3) / nn)), r2 = Math.max(0, Math.min(2.2, (1 + gx * 1.5 + gy * .3) / nn));
+        feu(a.data, o, c, r1); feu(b.data, o, c, r2); relief(ra.data, o, r1); relief(rb.data, o, r2);
+        var y = c[0] * .3 + c[1] * .59 + c[2] * .11, e = ease((y - .08) / .77), v; v = [.62 + .38 * e, .51 + .46 * e, .38 + .52 * e];
+        for (q = 0; q < 3; q++) g.data[o + q] = 255 * ((v[q] * .75 + c[q] * .25) * (1 - fa) + (c[q] * .82 + [.86, .6, .4][q] * .18) * fa);
+        g.data[o + 3] = 255 * (.3 + .6 * fa);
+      } }
+      function fixe(d) { var k = toile(w, h); k.getContext('2d').putImageData(d, 0, 0); return k; }
+      K = { g: fixe(g), a: fixe(a), b: fixe(b) }; pa = fixe(ra); pb = fixe(rb);
+    }
+    /* les grains étalés jusqu'aux bords de la feuille : semés au hasard, plus serrés près de la roche, en traînées et en vides */
+    function semer(w, h) {
+      cale(gn, w, h); var x = gn.getContext('2d'), r = alea(4177), k = w / Q.w, nu = bruitN(83, 9, 6), nv = bruitN(89, 34, 22), N = Math.round(Q.w * Q.h * Q.z * Q.z / 21 * Q.gd), i, X, Y, px, py, sd, fo, dn, s, v, an; x.clearRect(0, 0, w, h);
+      for (i = 0; i < N; i++) {
+        X = r(); Y = r(); v = r(); s = r(); an = r(); px = Q.x0 + X * Q.w; py = Q.y0 + Y * Q.h; var ux = cl(px / Q.Wi), uy = cl(py / Q.Hm), hx = px - ux * Q.Wi, hy = py - uy * Q.Hm;
+        sd = S.td[(Math.min(S.mh - 1, (uy * S.mh) | 0) * S.mw + Math.min(S.mw - 1, (ux * S.mw) | 0)) * 4 + 1] / 127.5 - 1 - Math.sqrt(hx * hx + hy * hy) / Q.ax;
+        fo = (.15 + .85 * Math.exp(-Math.max(.25 - sd, 0) * 3.2)) * (1 - ease((sd - .3) / .2)); dn = fo * (.12 + .88 * ease((nu(X, Y) * .6 + nv(X, Y) * .4 - .34) / .36)); if (r() > dn) continue;
+        s = (s < .82 ? .45 + .55 * s : s < .975 ? 1.05 + .5 * v : 1.6 + .9 * v) * k / Q.z; x.fillStyle = 'rgba(' + Math.round(168 + 46 * v) + ',' + Math.round(76 + 62 * v) + ',' + Math.round(36 + 34 * v) + ',' + (.6 + .4 * an).toFixed(2) + ')';
+        x.beginPath(); x.ellipse(X * w, Y * h, s, s * (.55 + .45 * v), an * 6.28, 0, 6.29); x.fill();
+      }
+    }
+    /* les trois images, refaites quand la poudre change (pendant que la paroi se dépose) ou que la scène change de taille */
+    function composer(u, e) {
+      var w = Math.round(Q.w * e), h = Math.round(Q.h * e), k = w / Q.w, X = -Q.x0 * k, Y = -Q.y0 * k, Wi = Q.Wi * k, Hm = Q.Hm * k, ve = ease((u.p - .1) / .6), x;
+      if (!K) cuire(u); if (gn.width !== w || gn.height !== h || frais > 1) semer(w, h);
+      function pose(cible, teinte, pap) {
+        cale(cible, w, h); x = cible.getContext('2d'); x.globalCompositeOperation = 'copy'; x.imageSmoothingQuality = 'high'; x.drawImage(mk, X, Y, Wi, Hm);
+        x.globalCompositeOperation = 'source-atop'; x.drawImage(teinte, X, Y, Wi, Hm);
+        x.globalCompositeOperation = 'destination-over'; x.globalAlpha = ve; x.drawImage(gn, 0, 0); x.globalAlpha = 1;
+        /* au-delà de la photographie, la roche continue, en miroir */
+        if (pap) for (var i = -1; i < 2; i++) for (var j = -1; j < 2; j++) { x.setTransform(i ? -1 : 1, 0, 0, j ? -1 : 1, X + (i < 0 ? 0 : i ? 2 * Wi : 0), Y + (j < 0 ? 0 : j ? 2 * Hm : 0)); x.drawImage(pap, 0, 0, Wi, Hm); }
+        x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'source-over';
+      }
+      pose(A, K.a, pa); pose(B, K.b, pb);
+      /* la base : le filigrane porte sa propre transparence, il faut donc rogner l'image par le masque, et non la poser dessus */
+      cale(base, w, h); x = base.getContext('2d'); x.globalCompositeOperation = 'copy'; x.drawImage(mk, X, Y, Wi, Hm); x.globalCompositeOperation = 'source-in'; x.drawImage(K.g, X, Y, Wi, Hm);
+      x.globalCompositeOperation = 'destination-over'; x.globalAlpha = ve; x.drawImage(gn, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; frais = 0; fait = e;
+    }
+    /* la lumière s'éteint vers le bord comme dans le nuanceur : I = 1 / (1 + e³) */
+    function nappe(x, cx, cy, rx, ry, f) { var d = x.createRadialGradient(0, 0, 0, 0, 0, 1), i, e; for (i = 0; i <= 14; i++) { e = i / 14 * 2.7; d.addColorStop(i / 14, f(1 / (1 + e * e * e))); } x.setTransform(rx * 2.7, 0, 0, ry * 2.7, cx, cy); x.fillStyle = d; }
+    function couvre(x) { x.fillRect(-9, -9, 18, 18); x.setTransform(1, 0, 0, 1, 0, 0); }
+    return {
+      plat: 1.6e6,
+      perdu: function () { return 0; }, meurt: function () { [base, A, B, ta, tb, gn, mk].forEach(function (k) { k.width = k.height = 0; }); K = null; },
+      /* sans carte graphique, chaque image coûte : on laisse à la page deux fois le temps qu'elle a pris */
+      repos: function () { return Math.min(120, du * 2); },
+      photo: function (i) { im = i; K = null; frais = 2; },
+      teinte: function (s) { S = s; K = null; frais = 2; },
+      masque: function (s) {
+        var n = s.D.length, i, d; if (!md || md.width !== s.lw || md.height !== s.lh) { cale(mk, s.lw, s.lh); md = mg.createImageData(s.lw, s.lh); } d = md.data;
+        for (i = 0; i < n; i++) d[i * 4 + 3] = s.D[i]; mg.putImageData(md, 0, 0); frais = frais || 1;
+      },
+      grains: function (u) { Q = u; frais = 2; },
+      pret: function () { return im && S && Q && md; },
+      dessine: function (u, cn, g) {
+        var t0 = performance.now(), e = cn.width / u.W, w = cn.width, h = cn.height, x, y, fx = u.fx * e, fy = u.fy * e, rx = u.rx * e, ry = u.ry * e, X = Math.round((u.ox + Q.x0) * e), Y = Math.round((u.oy + Q.y0) * e), a = Math.min(1, u.I), k;
+        if (frais || fait !== e) composer(u, e);
+        g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h); g.save(); if (u.tout) { g.beginPath(); g.rect(u.ig * e, 0, w - (u.ig + u.id) * e, h); g.clip(); }
+        g.drawImage(base, X, Y);
+        /* le faisceau : B, à droite de la flamme, fondue dans A, à sa gauche ; puis rognées ensemble par la nappe de lumière, au bord irrégulier et qui respire */
+        cale(ta, w, h); cale(tb, w, h); x = ta.getContext('2d'); y = tb.getContext('2d');
+        y.globalCompositeOperation = 'copy'; y.drawImage(B, X, Y); y.globalCompositeOperation = 'destination-in'; k = y.createLinearGradient(fx - rx * .5, 0, fx + rx * .5, 0); k.addColorStop(0, 'rgba(0,0,0,0)'); k.addColorStop(1, '#000'); y.fillStyle = k; y.fillRect(0, 0, w, h);
+        x.globalCompositeOperation = 'copy'; x.drawImage(A, X, Y); x.globalCompositeOperation = 'source-over'; x.drawImage(tb, 0, 0);
+        x.globalCompositeOperation = 'destination-in'; nappe(x, fx, fy, rx, ry, function (I) { return 'rgba(0,0,0,' + ease((I * a - .05) / .55).toFixed(3) + ')'; }); couvre(x);
+        x.globalCompositeOperation = 'destination-out'; for (k = 0; k < 5; k++) { var an = k * 1.2566 + u.t * (k % 2 ? .05 : -.07) + Math.sin(u.t * .31 + k * 2) * .25; nappe(x, fx + Math.cos(an) * rx * 1.5, fy + Math.sin(an) * ry * 1.5, rx * .3, ry * .36, function (I) { return 'rgba(0,0,0,' + (I * .42 * (I < .06 ? I / .06 : 1)).toFixed(3) + ')'; }); couvre(x); }
+        x.globalCompositeOperation = 'source-over';
+        /* la lueur chaude de la flamme sur le papier, sous la roche éclairée */
+        nappe(g, fx, fy, rx, ry, function (I) { var i = I * a; return 'rgba(255,199,122,' + (u.gl * Math.max(0, i * i - .003)).toFixed(3) + ')'; }); couvre(g);
+        g.drawImage(ta, 0, 0); g.restore(); du = du * .7 + Math.min(200, performance.now() - t0) * .3;
+      }
+    };
+  }
+
   /* ───────── le collier ─────────
      Il tombe « en chute » : les plus grands coquillages au milieu, les plus petits vers les mains ; chacun pend par le bord de sa perforation, là où porte le fil,
      et s'ouvre en éventail avec la courbe. Le fil part léger, presque droit ; les coquillages glissent un à un depuis la première main, le fil se creuse sous leur poids,
@@ -362,8 +463,18 @@
        RG, ses réglages : rl, le poids des trois échelles du relief ; gh, ce qu'il reste des mains hors du faisceau ; kr, le relief sur la roche ; kp, le relief deviné dans le papier ;
        gl, la lueur chaude sur le papier ; R, le rayon du faisceau en part de la largeur (?fl=2 : serré, deux ou trois mains à la fois) ; ry, son aplatissement ; fz, la hauteur de la flamme devant la paroi ;
        gd, ce qu'il y a de grains d'ocre étalés sur la feuille ; gf, ce qu'il en reste au plus loin de la roche */
-    var RG = { rl: [1, 1.6, 2.4], gh: .3, kr: 1, kp: .5, gl: .16, R: FL === '2' ? .135 : .19, ry: .82, fz: .5, gd: 1, gf: .08 }, LU = FL ? lueur() : null, gf = q1('#bz-gf', c.w), sale = 1, lv = null, gs = 1;
-    if (!LU && lum) { lum.remove(); lum = null; }
+    var RG = { rl: [1, 1.6, 2.4], gh: .3, kr: 1, kp: .5, gl: .16, R: FL === '2' ? .135 : .19, ry: .82, fz: .5, gd: 1, gf: .08 }, LU = FL ? lueur() || lueur2() : null, gf = q1('#bz-gf', c.w), sale = 1, lv = null, gs = 1;
+    /* quand le navigateur coupe le nuanceur (carte graphique réinitialisée, sortie de veille, trop de contextes dans la page), la dernière image reste posée, et on le remplace aussitôt ;
+       s'il est refusé, la flamme en 2D prend le relais, et on le redemande de plus en plus tard, six fois au plus */
+    var rt = 0, rn = 0;
+    function change(n) { LU = n; c.tl = 1; gs = 1; sale = 1; lv = null; der = -1; mi = null; if (pret) LU.photo(im, RG.rl); if (G) LU.teinte(G.S); }
+    function veille(t) {
+      var n;
+      if (LU.perdu()) { if (rn < 6 && (n = lueur())) { rn++; change(n); } else change(lueur2()); rt = t + 3000; return; }
+      if (!LU.plat || rn >= 6) return; if (!rt) rt = t + 3000;
+      if (t > rt) { rn++; rt = t + 3000 * Math.pow(2, rn); if ((n = lueur())) { LU.meurt(); change(n); } }
+    }
+    c.fin = function () { if (LU) LU.meurt(); };
     /* le texte à la lueur (sa demande du 22 décembre au soir : « le texte doit être beige et passer au noir quand la souris (et la flamme) passent ») :
        avec une souris, chaque lettre du titre, la phrase et les légendes portent une nappe d'encre que le script tient sous la flamme (bizmoune.css, .bz-lf) ; quand la souris mène la flamme,
        le texte est donc noir là où tombe sa lumière, beige ailleurs. Tant que la flamme suit son chemin le long du collier, sans la souris, tout le texte reste beige.
@@ -451,7 +562,7 @@
     }
     /* la toile de la lueur : toute la feuille, à la finesse de l'écran (huit millions de points au plus) */
     function toile() {
-      var e = Math.min(2, window.devicePixelRatio || 1) * c.z, m = Math.sqrt(8e6 / (c.W * c.Hs)); if (e > m) e = m;
+      var e = Math.min(2, window.devicePixelRatio || 1) * c.z, m = Math.sqrt((LU.plat || 8e6) / (c.W * c.Hs)); if (e > m) e = m;
       lum.style.top = (-c.T).toFixed(1) + 'px'; lum.style.height = c.Hs.toFixed(1) + 'px'; lm.width = Math.round(c.W * e); lm.height = Math.round(c.Hs * e); c.tl = 0; sale = 1; gs = 1;
     }
     /* où se tient chaque texte dans la scène (le coin de sa boîte), pour y poser la nappe d'encre. On remonte de parent en parent (offsetLeft, offsetTop) : ces mesures ne voient
@@ -568,8 +679,7 @@
       bas.style.opacity = calme ? 1 : ease(Math.max((p - .8) / .2, G.tel ? c.lu : 0)).toFixed(3);
     }
     c.f = function (t) {
-      /* le contexte graphique est perdu (rare) : on reprend en 2D */
-      if (LU && LU.perdu()) { LU = null; G = null; if (lum) { lum.remove(); lum = null; } }
+      if (LU) veille(t);
       if (cadre(c) || !G) plan();
       if (LU && c.tl) toile();
       /* les grains étalés se recalculent quand la paroi ou la toile ont changé : toute la part de paroi que la feuille peut montrer, avec ce dont elle glisse au défilement. Moins de grains sur téléphone, où ils pèsent davantage */
@@ -593,7 +703,7 @@
         /* la flamme tremble à peine : sa force, sa place et son rayon bougent d'un rien, à des rythmes qui ne tombent jamais ensemble.
            La paroi est repeinte quand la flamme s'est déplacée ou que la poudre a changé ; pour le seul tremblement, une image sur deux suffit */
         var fk = calme ? 0 : 1, R = c.fr, fx = c.fx, fy = c.fy + c.T, wx = -ox, wy = c.T + G.yM + oy;
-        if (sale || !lv || Math.abs(fx - lv[0]) > .4 || Math.abs(fy - lv[1]) > .4 || Math.abs(c.fi - lv[2]) > .004 || (fk && Math.abs(t - lv[3]) > 30) || Math.abs(wx - lv[4]) > .2 || Math.abs(wy - lv[5]) > .2 || p !== lv[6] || Math.abs(c.ig - lv[7]) > .3 || Math.abs(c.id - lv[8]) > .3) {
+        if (!lv || t - lv[3] >= (LU.plat ? LU.repos() : 0) && (sale || Math.abs(fx - lv[0]) > .4 || Math.abs(fy - lv[1]) > .4 || Math.abs(c.fi - lv[2]) > .004 || (fk && Math.abs(t - lv[3]) > 30) || Math.abs(wx - lv[4]) > .2 || Math.abs(wy - lv[5]) > .2 || p !== lv[6] || Math.abs(c.ig - lv[7]) > .3 || Math.abs(c.id - lv[8]) > .3)) {
           /* dans la toile de la feuille : (wx, wy), le coin de la paroi, qui glisse un peu quand on défile ; la flamme ; les deux mains d'où partent les grains étalés */
           LU.dessine({ W: W, Hs: c.Hs, ox: wx, oy: wy, Wi: G.Wi, Hm: G.Hm, Hi: G.Hi, p: p, I: c.fi * (1 + fk * (.05 * Math.sin(t / 97) + .035 * Math.sin(t / 41 + 1.3) + .03 * Math.sin(t / 233 + .7))), t: fk * t / 1000,
             fx: fx + fk * R * (.035 * Math.sin(t / 1310) + .012 * Math.sin(t / 487 + 1)), fy: fy + fk * R * (.03 * Math.cos(t / 1730 + 2) + .01 * Math.sin(t / 391)), fz: R * RG.fz,
