@@ -9,7 +9,7 @@
   <meta name="description" content="Research, strategy and creation for jewellery and watchmaking Maisons. Laura-Rachel Dubos di Fiorini, Creative & Strategic Director, Art & Jewellery Historian. Selected works for De Beers, Cartier, and Chopard." />
   <!-- polices et bibliothèques servies par le site lui-même : la page ne dépend plus de serveurs tiers pour s'afficher -->
   <link rel="preload" href="/lib/fonts/eb-garamond-r-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link id="app-pre" rel="preload" as="script" href="/app/e42bd82e.js">
+  <link id="app-pre" rel="preload" as="script" href="/app/db9c24bc.js">
   <style>
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -594,7 +594,7 @@
     }
   </style>
 
-<link rel="stylesheet" href="/registre.css?v=214">
+<link rel="stylesheet" href="/registre.css?v=216">
 <link rel="stylesheet" href="/projets.css?v=12">
   <link rel="stylesheet" href="/creation.css?v=4">
 <style id="strip-css">
@@ -3079,7 +3079,7 @@ function EtFil({ k, loin }) {
 const NV_NOMS = [["Source", "Research"], ["Method", "Strategy"], ["Form", "Creation"], ["", "Result"]];
 /* sous les compétences de chaque étape, un encart : ce que fait l'étape et ce qu'elle remet à la suivante */
 /* essai du 2 janvier, 17 h 06 (« montre moi les deux versions ») : la page Direction du 30 décembre, à l'adresse privée /direction?version=30 ; elle le reste pendant toute la visite */
-const DIR30 = !/[?&]version=(ecran|1|2)\b/.test(location.search);
+const DIR30 = !/[?&]version=(ecran|enrichie)\b/.test(location.search);
 const ET_ENC = [
   "Every engagement opens with a study, conducted before any recommendation is made. Archives, early treatises, works of art and founding narratives are gathered, then examined with the methods of art history. This study establishes the origin of forms, the meaning of materials, the symbolic reach of motifs and the place of the Maison in the history of its art. It forms a documented corpus to which strategy and then creation refer: every statement made in the name of the Maison can be traced to a verified source.",
   "Strategy retains, among the findings of the research, those that set the Maison apart from every other. From them it derives a positioning, a narrative and priorities for each market, formulated for executive leadership. Every statement, every launch and every collaboration thus follows a lasting line.",
@@ -3099,7 +3099,7 @@ const EtFleche = ({ g }) => <svg className={"et-f" + (g ? " g" : "")} width="46"
 function Etapes() {
   const { t } = useRG(); const M = ET_MOT[React.useContext(LangContext)] || ET_MOT.en; const [k, setK] = useState(0); const box = useRef(null), tx = useRef(null), kk = useRef(0), souligne = useRef(null);
   kk.current = k;
-  const aller = i => { setK(Math.max(0, Math.min(3, i))); const y = box.current.getBoundingClientRect().top, d = document.querySelector('.di-n'), n = d || document.querySelector('.dv-n'), h = !n ? document.querySelector('nav.glass-nav').getBoundingClientRect().bottom + 14 : d || window.innerWidth < 1100 ? n.getBoundingClientRect().bottom + 24 : 104; if (y < h - 30) window.scrollTo({ top: window.scrollY + y - h, behavior: 'smooth' }); };
+  const aller = i => { setK(Math.max(0, Math.min(3, i))); const y = box.current.getBoundingClientRect().top, d = window.innerWidth < 1100 && document.querySelector('.dz-n'), n = d || document.querySelector('.dv-n'), h = !n ? document.querySelector('nav.glass-nav').getBoundingClientRect().bottom + 14 : d || window.innerWidth < 1100 ? n.getBoundingClientRect().bottom + 24 : 104; if (y < h - 30) window.scrollTo({ top: window.scrollY + y - h, behavior: 'smooth' }); };
   useEffect(() => {
     const b = box.current, T = b.querySelector('.et-tx');
     const haut = () => { T.style.height = window.innerWidth < 760 ? T.children[kk.current].offsetHeight + 'px' : '';  };
@@ -3542,52 +3542,44 @@ function PageDirection() {
       <div key={k} className="dv-t"><div className={"dv-c c" + k} role="tabpanel"><DvCorps i={k} A={A} /></div></div></div></section>
   </div>;
 }
-/* ===== Direction : les deux pages réunies (« Réunir les deux », 2 janvier 2027, 17 h 12), à l'essai à /direction?version=1 et 2 =====
-   Le cadre de l'accueil : la barre claire, la feuille à gauche, la chapelle à droite ; les cinq noms restent toujours en vue.
-   1 : une seule partie à la fois, dans un seul écran ; 2 : les cinq parties se suivent, on descend.
-   À mesure que l'on avance, le jour se lève sur la chapelle ; la lune, puis le soleil, passent devant elle ; le fil d'Expertise sort de la feuille et la traverse. */
-const DIRV = +((/[?&]version=([12])\b/.exec(location.search) || [])[1] || 0);
+/* ===== Direction, la colonne et le verre (Laura-Rachel, 2 janvier 2027, 18 h 02 : « en fait ton autre disposition était mieux mais plus ennuyeuse »), à l'essai à /direction?version=enrichie =====
+   La disposition en un écran : le titre et les cinq noms à gauche, toujours en vue ; ce que l'on lit, à droite.
+   La richesse du 30 décembre : la chapelle en plein écran, des feuilles de verre, le fil d'or, la lune qui devient soleil à mesure que l'on descend. De jour et de nuit (html.nuit). */
+const DIRZ = /[?&]version=enrichie\b/.test(location.search);
 /* la phase du jour, dessinée comme sur les autres pages */
 const diPhase = box => { const f = moonNow().el / 360, R = 40, c = 100, rx = (R * Math.abs(Math.cos(2 * Math.PI * f))).toFixed(2), wax = f < .5, gib = f > .25 && f < .75, lit = box.querySelector('.lit');
   if (lit) lit.setAttribute('d', 'M' + c + ' ' + (c - R) + ' A' + R + ' ' + R + ' 0 0 ' + (wax ? 1 : 0) + ' ' + c + ' ' + (c + R) + ' A' + rx + ' ' + R + ' 0 0 ' + (wax ? (gib ? 1 : 0) : (gib ? 0 : 1)) + ' ' + c + ' ' + (c - R) + 'Z'); };
 const calme = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-/* la barre claire et la chapelle de l'accueil ; ici le soir reste, et c'est la page qui lève le jour */
-const useDi = () => useEffect(() => { const H = document.documentElement, c = ['av-pg', 'av-jo', 'di-pg']; H.classList.add(...c); avFond.ouvre('jo av-fo-di', []); window.__jour = { a: 1e9, b: 2e9 }; window.dispatchEvent(new Event('scroll'));
-  return () => { window.__jour = null; window.dispatchEvent(new Event('scroll')); avFond.ferme(); H.classList.remove(...c); }; }, []);
-/* le ciel de la chapelle, de 0 (le soir, la lune) à 1 (le plein jour, le soleil) : même arc, même lune et même soleil que le 30 décembre, devant la partie visible de la chapelle */
-function useCiel(feuille, lune, soleil, fiche) {
-  const p = useRef(0), va = useRef(null);
-  if (!va.current) va.current = { pose(v) { p.current = v; const f = feuille.current, m = lune.current, s = soleil.current; if (!f || !m || !s) return; const W = document.documentElement.clientWidth, H = window.innerHeight, tel = W <= 760, x0 = tel ? 0 : Math.max(0, f.getBoundingClientRect().right), l = W - x0;
-      avFond.jour(Math.min(1, Math.max(0, (v - .03) / .8)));
-      const arc = (e, t, o) => { const a = Math.PI * (.12 + .76 * t); e.style.transform = 'translate(' + (x0 + l * (.5 - .38 * Math.cos(a))).toFixed(1) + 'px,' + (tel ? H * .63 - H * .2 * Math.sin(a) : H * .94 - H * .6 * Math.sin(a)).toFixed(1) + 'px)'; e.style.opacity = o.toFixed(3); };
-      const tm = Math.min(1, v / .5), ts = Math.min(1, Math.max(0, (v - .44) / .56)); arc(m, tm, tm < .6 ? .94 : Math.max(0, .94 * (1 - (tm - .6) / .4))); arc(s, ts * .56, .86 * Math.min(1, ts / .4));
-      if (fiche.current) fiche.current.style.opacity = Math.max(0, 1 - v / .2).toFixed(3); },
-    tend(v) { cancelAnimationFrame(this.f); const a = p.current, t0 = performance.now(); if (calme() || a === v) return this.pose(v);
-      const pas = n => { const x = Math.min(1, Math.max(0, (n - t0) / 1800)), e = x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; this.pose(a + (v - a) * e); if (x < 1) this.f = requestAnimationFrame(pas); }; this.f = requestAnimationFrame(pas); } };
-  useEffect(() => { diPhase(lune.current); const maj = () => va.current.pose(p.current); maj(); window.addEventListener('resize', maj); return () => { cancelAnimationFrame(va.current.f); window.removeEventListener('resize', maj); }; }, []);
-  return va.current;
-}
-function DirReunie({ v, onNav }) {
-  const { L, t, lang } = useRG(), A = AG_TX[lang] || AG_TX.en, D = DV_TX[lang] || DV_TX.en, no = A.no, noms = [D.pa, t("Expertise"), L.offers, L.atout, t("Clients")], n = noms.length;
-  const [k, setK] = useState(0), feuille = useRef(null), lune = useRef(null), soleil = useRef(null), fiche = useRef(null), rang = useRef(null), vu = useRef(0);
-  useNav0(); useArrivee(v === 1 ? lang + k : lang); useDi(); const ciel = useCiel(feuille, lune, soleil, fiche);
-  const barre = () => document.querySelector('nav.glass-nav').getBoundingClientRect();
-  /* le rang des noms prend un fond quand il est collé sous la barre ; dans la version 2, la partie que l'on lit s'y souligne, et donne l'heure à la chapelle */
-  useEffect(() => { let f = 0;
-    const maj = () => { f = 0; const r = rang.current; r.classList.toggle('col', window.scrollY > 8 && r.getBoundingClientRect().top <= barre().bottom + 1); if (v !== 2) return;
-      const E = [...document.querySelectorAll('.di-p')], h = window.innerHeight, max = document.documentElement.scrollHeight - h; let c = 0; E.forEach((e, i) => { if (e.getBoundingClientRect().top < h * .46) c = i; }); if (max > 0 && window.scrollY > max - 6) c = E.length - 1; setK(c); ciel.pose(max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0); };
-    const sc = () => { if (!f) f = requestAnimationFrame(maj); }; maj(); window.addEventListener('scroll', sc, { passive: true }); window.addEventListener('resize', sc); return () => { cancelAnimationFrame(f); window.removeEventListener('scroll', sc); window.removeEventListener('resize', sc); }; }, [lang]);
-  /* version 1 : chaque nom avance la journée ; la nouvelle partie commence sous les noms */
-  useEffect(() => { if (v !== 1) return; ciel.tend(k / (n - 1)); if (!vu.current) { vu.current = 1; return; }
-    const r = rang.current; if (r.classList.contains('col')) window.scrollTo(0, r.previousElementSibling.getBoundingClientRect().bottom + window.scrollY + parseFloat(getComputedStyle(r).marginTop) - barre().height); }, [k]);
-  const aller = i => { if (v === 1) return setK(i); const e = document.querySelectorAll('.di-p')[i], r = rang.current; window.scrollTo({ top: i ? e.getBoundingClientRect().top + window.scrollY - (window.innerWidth <= 720 ? 99 : 97) - r.offsetHeight + 1 : 0, behavior: calme() ? 'auto' : 'smooth' }); };
-  const corps = i => i === 0 ? <>{v === 1 && <p className="dv-e">{A.pl}</p>}<p className="di-pp">{A.pp}</p><DvListe l={[no[0], no[1], no[4], no[5]]} c="deux" /></> : i < 4 ? <DvCorps i={i} A={A} />   : <>{v === 1 && <p className="dv-e p">{A.som[3]}</p>}<AgMur /><AgDirection A={A} t={t} onNav={onNav} /></>;
-  return <div className={"av dv di di-" + v + " page-wrap about-wrap"}>
-    <div className="di-c" aria-hidden="true"><div ref={lune} dangerouslySetInnerHTML={{ __html: AST_MOON.replace(/ast-/g, 'di-a') }} /><div ref={soleil} dangerouslySetInnerHTML={{ __html: AST_SUN.replace(/ast-/g, 'di-a') }} /><div ref={fiche} className="di-fi"><LuneFiche /></div></div>
-    <div className="di-f" ref={feuille}><div className="di-h"><h1>{(RG[lang] || RG.en).ag}</h1>{v === 2 && <p className="dv-e">{A.pl}</p>}</div>
-      <div className="di-n" ref={rang} role={v === 1 ? "tablist" : "navigation"}>{noms.map((x, i) => <button key={i} role={v === 1 ? "tab" : undefined} aria-selected={v === 1 ? i === k : undefined} aria-current={v === 2 && i === k ? "true" : undefined} className={i === k ? "ici" : ""} onClick={() => aller(i)}><span>{x}</span></button>)}</div>
-      {v === 2 ? noms.map((x, i) => <section key={i} className={"di-p c" + i}>{i > 0 && <header><h2>{x}</h2><p>{A.som[i - 1]}</p></header>}<div className="dv-c">{corps(i)}</div></section>)
-        : <div className="di-t" key={k}>{<div className={"dv-c c" + k} role="tabpanel">{corps(k)}</div>}</div>}
+/* la lune entière, sous le croissant : la lumière cendrée */
+const dzLune = () => AST_MOON.replace('<image ', '<image class="ce" href="astre-lune.webp" x="60" y="60" width="80" height="80"/><image ').replace(/ast-/g, 'dz-a');
+let dzVu = 0;
+function DirCiel({ onNav }) {
+  const { L, t, lang } = useRG(), A = AG_TX[lang] || AG_TX.en, D = DV_TX[lang] || DV_TX.en, noms = [D.pa, t("Expertise"), L.offers, L.atout, t("Clients")], n = noms.length;
+  const [k, setK] = useState(0), box = useRef(null), lune = useRef(null), soleil = useRef(null), fiche = useRef(null);
+  useNav0(); useArrivee(lang);
+  /* la barre claire et la chapelle de l'accueil ; à la première arrivée, le jour se lève */
+  useEffect(() => { const H = document.documentElement, c = ['av-pg', 'av-jo', 'dz-pg']; H.classList.add(...c); avFond.ouvre('jo av-fo-di', []); window.__jour = { a: 1e9, b: 2e9 }; window.dispatchEvent(new Event('scroll'));
+    const o = document.querySelector('.av-fo-di .o0'); let m = 0; if (o && !dzVu && !calme()) { o.style.opacity = 1; o.getBoundingClientRect(); o.style.transition = 'opacity 2.4s cubic-bezier(.4,.05,.3,1)'; m = setTimeout(() => { o.style.transition = ''; }, 2500); } dzVu = 1;
+    return () => { clearTimeout(m); window.__jour = null; window.dispatchEvent(new Event('scroll')); avFond.ferme(); H.classList.remove(...c); }; }, []);
+  /* en descendant : le nom de la partie que l'on lit, le filet qui avance sous lui, la lune puis le soleil, la lumière sur la chapelle */
+  useEffect(() => { diPhase(lune.current); let f = 0; const B = box.current, P = [...B.querySelectorAll('.dz-p')], rang = B.querySelector('.dz-n'), N = [...rang.children], barre = document.querySelector('nav.glass-nav'), borne = (x, a, b) => Math.min(b, Math.max(a, x));
+    const pose = (e, x, y, o) => { e.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)'; e.style.opacity = o.toFixed(3); };
+    const maj = () => { f = 0; const W = document.documentElement.clientWidth, H = window.innerHeight, y = window.scrollY, max = Math.max(1, document.documentElement.scrollHeight - H), tel = W < 1100, r = rang.getBoundingClientRect();
+      const s = P.map((e, i) => i ? Math.min(e.getBoundingClientRect().top + y - H * .5, max - (n - i) * 50) : 0); s.push(max); let c = 0; for (let i = 1; i < n; i++) if (y >= s[i]) c = i;
+      N.forEach((b, i) => b.style.setProperty('--q', i !== c ? 0 : (.16 + .84 * borne((y - s[c]) / Math.max(1, s[c + 1] - s[c]), 0, 1)).toFixed(3))); setK(c);
+      rang.classList.toggle('col', tel && y > 8 && r.top <= barre.getBoundingClientRect().bottom + 1);
+      const p = borne(y / max, 0, 1), tm = borne(p / .5, 0, 1), ts = borne((p - .44) / .56, 0, 1), nuit = document.documentElement.classList.contains('nuit'); avFond.jour(nuit ? 0 : .93 + .07 * p);
+      if (tel) { const arc = (e, u, o) => { const a = Math.PI * (.1 + .8 * u); pose(e, W * (.5 - .4 * Math.cos(a)), H * .49 - H * .13 * Math.sin(a), o); }; arc(lune.current, tm, tm < .7 ? 1 : (1 - tm) / .3); arc(soleil.current, ts * .6, Math.min(1, ts / .3)); }
+      else { const g = P[0].getBoundingClientRect().left, x0 = r.left + 36, large = H - r.bottom > 250, bas = large ? H - 150 : H - 54, haut = Math.min(bas, r.bottom + (large ? 78 : 56)); pose(lune.current, x0 + (g + 50 - x0) * tm, bas - (bas - haut) * Math.sin(Math.PI * tm), tm < .86 ? 1 : (1 - tm) / .14); pose(soleil.current, x0 + (g * .66 - x0) * ts, bas + 60 - (bas + 60 - haut) * Math.sin(Math.PI / 2 * ts), Math.min(1, ts / .3)); }
+      fiche.current.style.opacity = tel || H - r.bottom < 250 ? 0 : borne(1 - (p - .05) / .16, 0, 1).toFixed(3); };
+    const sc = () => { if (!f) f = requestAnimationFrame(maj); }; maj(); const ro = new ResizeObserver(sc); ro.observe(B); window.addEventListener('scroll', sc, { passive: true }); window.addEventListener('resize', sc); return () => { cancelAnimationFrame(f); ro.disconnect(); window.removeEventListener('scroll', sc); window.removeEventListener('resize', sc); }; }, [lang]);
+  const aller = i => { const e = box.current.querySelectorAll('.dz-p')[i], r = box.current.querySelector('.dz-n'), tel = window.innerWidth < 1100, h = (window.innerWidth <= 720 ? 99 : 97) + (tel ? r.offsetHeight + 12 : 28); window.scrollTo({ top: i ? e.getBoundingClientRect().top + window.scrollY - h : 0, behavior: calme() ? 'auto' : 'smooth' }); };
+  const corps = i => i === 0 ? <><p className="dv-e">{A.pl}</p><p className="dz-pp">{A.pp}</p><DvListe l={A.no.slice(0, 6)} c="deux" /></> : i < 4 ? <DvCorps i={i} A={A} /> : <><AgMur /><AgDirection A={A} t={t} onNav={onNav} /></>;
+  return <div className="av dv dz page-wrap about-wrap" ref={box}>
+    <div className="dz-c" aria-hidden="true"><div ref={lune} dangerouslySetInnerHTML={{ __html: dzLune() }} /><div ref={soleil} dangerouslySetInnerHTML={{ __html: AST_SUN.replace(/ast-/g, 'dz-a') }} /><div ref={fiche} className="dz-fi"><LuneFiche /></div></div>
+    <div className="dz-g">
+      <div className="dz-i"><div><h1>{(RG[lang] || RG.en).ag}</h1><div className="dz-n" role="navigation" aria-label={(RG[lang] || RG.en).ag}>{noms.map((x, i) => <button key={i} aria-current={i === k ? "true" : undefined} className={i === k ? "ici" : ""} onClick={() => aller(i)}><span>{x}</span></button>)}</div></div></div>
+      <div className="dz-d">{noms.map((x, i) => <section key={i} className={"dz-p c" + i} aria-label={x}>{i > 0 && <header className="ag-ap"><h2>{x}</h2><p>{A.som[i - 1]}</p></header>}<div className="dv-c ag-ap">{corps(i)}</div></section>)}</div>
     </div>
   </div>;
 }
@@ -5032,7 +5024,7 @@ function App() {
       {(page === "Profile" || page === "Agence" || page === "About" || page === "Direction" || page === "Studies" || page === "Conferences" || page === "Writing" || String(page).startsWith("cat:")) && <><Astres page={page} /><LuneFiche /></>}
       <div className="site-main"><Transition page={page}>
         {page === "Profile" && <Accueil onNav={setPage} />}
-        {page === "Agence" && (DIR30 ? <Page30 onNav={setPage} /> : DIRV ? <DirReunie v={DIRV} onNav={setPage} /> : <PageDirection />)}
+        {page === "Agence" && (DIR30 ? <Page30 onNav={setPage} /> : DIRZ ? <DirCiel onNav={setPage} /> : <PageDirection />)}
         {page === "About" && <About />}
         {page === "Direction" && <CreativeDirection onPdf={(url, label) => { setPdfUrl(url); setPdfLabel(label); }} go={setPage} />}
         {page === "Strategy" && <Strategie onNav={setPage} />}
