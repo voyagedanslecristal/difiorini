@@ -1,11 +1,11 @@
-/* LA UNE DE L'ORDINATEUR DANS LE STYLE DU TÉLÉPHONE (choisie par Laura-Rachel le 1er janvier 2027) : un seul titre au pied du tableau, une phrase, cinq tirets, « Derniers articles » ;
+/* LA UNE DE L'ORDINATEUR DANS LE STYLE DU TÉLÉPHONE (choisie par Laura-Rachel le 1er janvier 2027) : un seul titre au pied du tableau, une phrase, cinq tirets, « Dernières parutions » ;
    ils remplacent la bande des cinq titres (bande.js, qui change toujours le titre avec le tableau). Styles : ampleur.css.
    ?amp=1 : essai, pas en ligne par défaut : le nom de la rubrique, en grand, derrière la figure ; une-<clé>-devant.webp est ce qui passe devant le mot. ?amp=0 : l'ancienne bande. */
 (function () {
   var v = (/[?&]amp=([012])/.exec(location.search) || [0, '2'])[1], host = document.getElementById('host'), nav = document.querySelector('nav.tb'), root = document.documentElement; if (v === '0' || !host || !nav) return;
   var grand = matchMedia('(min-width:1100px),(min-width:1020px) and (orientation:landscape)'), S = ['heritage', 'diamonds', 'markets', 'maisons', 'clients'], K = ['rubens', 'lavoisier', 'vermeer', 'pearce', 'cosimo'];
   root.classList.add('amp', 'amp-' + v);
-  var INTITULE = { fr: 'Derniers articles', en: 'Latest articles', it: 'Ultimi articoli', zh: '最新文章' }, toile = document.createElement('canvas').getContext('2d'), cadre = 0;
+  var INTITULE = { fr: 'Dernières parutions', en: 'Latest publications', it: 'Ultime pubblicazioni', zh: '最新刊出' }, toile = document.createElement('canvas').getContext('2d'), cadre = 0;
   function el(t, c) { var e = document.createElement(t); e.className = c; return e; }
   function poser() {
     cadre = 0; var h = host.querySelector('.hr-f'), n = h && h.querySelector('.hr-n'); if (!h || !n) return;

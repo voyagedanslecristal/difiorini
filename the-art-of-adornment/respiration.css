@@ -35,4 +35,8 @@ html.nv-une{--re:120px;--re-atlas:62px}
   html.gpl.nv-une #host#host .pv-ct>.pv-rs[data-rb=maisons]{margin-top:-70px!important}
   html.gpl.nv-une:not(.vl) #host#host .pv-ct>.nv>.vit{margin-top:-16px!important;margin-bottom:-30px!important}
   html.vl.nv-une #host#host .pv-ct>.nv.bz-nv{padding-bottom:46px!important}
+  html.vl.nv-une #host#host .pv-ct>.nv>.vit{padding-top:15px!important}
 }
+/* le Cabinet : autant de blanc sous « Tout voir » qu'au-dessus du mot (dessous.js, egal()) */
+html.vl.cb.nv-une #host#host .nv.nv.nv>.vit{top:var(--cb-t,var(--vl-t,48px))}
+html.vl.nv-une #host#host .pv-ct>.nv:has(>.vtb.tbv){margin-bottom:var(--cb-b,0px)!important}

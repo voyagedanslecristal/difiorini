@@ -15,8 +15,8 @@
     '#host .tg>button.aim{appearance:none;display:inline-flex;align-items:center;border:0;margin:0;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent;font:500 9.5px/1 Outfit,"Noto Serif SC",sans-serif;letter-spacing:.17em;text-transform:uppercase;color:#F6F0E4;background:#1F2B4D;border-radius:20px;padding:9px 16px 8px;transition:background .3s;position:absolute;z-index:9;left:var(--aim-x,0);top:var(--aim-y,0)}' +
     '#host .tg>button.aim:hover{background:#7C5E2C}#host .tg>button.aim::after{content:"";position:absolute;inset:-9px}#host .tg>button.aim:focus-visible{outline:1px solid #7C5E2C;outline-offset:4px}' +
     '#host .tg:has(>.mp-ix.open)>button.aim,html.imm #host .tg>button.aim{display:none}' +
-    '.aso{position:fixed!important;z-index:1200;right:'+n(28)+';top:'+n(26)+';height:'+n(56)+';padding:0 '+n(28)+';box-sizing:border-box;display:none;align-items:center;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}'+W('.aso')+W.mots('.aso',20.5) +
-    'html.imm .aso{display:inline-flex}html.imm:has(.mp-ix.open) .aso{display:none}.aso::after{content:"";position:absolute;inset:-8px}.aso:focus-visible{outline:1px solid #7C5E2C;outline-offset:3px}.aso kbd{font:italic 400 '+n(17)+'/1 "EB Garamond","Noto Serif SC",serif;letter-spacing:0;margin:-2px 0 0 .8em;opacity:.72}' +
+    '.aso{position:fixed!important;z-index:1200;right:'+n(28)+';top:'+n(26)+';height:'+n(50)+';padding:0 '+n(26)+';box-sizing:border-box;display:none;align-items:center;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}'+W('.aso',1)+W.mots('.aso',18.5) +
+    'html.imm .aso{display:inline-flex}html.imm:has(.mp-ix.open) .aso{display:none}.aso::after{content:"";position:absolute;inset:-8px}.aso:focus-visible{outline:1px solid #7C5E2C;outline-offset:3px}.aso kbd{font:italic 400 '+n(16)+'/1 "EB Garamond","Noto Serif SC",serif;letter-spacing:0;margin:-2px 0 0 .8em;opacity:.72}' +
     '.avo{position:fixed;inset:0;z-index:1190;pointer-events:none;opacity:0;background:#EFE8DA;transition:opacity .7s ease}.avo.on{opacity:1;transition:opacity .2s ease}@media (prefers-reduced-motion:reduce){.avo,.avo.on{transition:none!important}}' +
     'html::backdrop{background:#EFE8DA}html.imm[data-une],html.imm[data-une] body{background:#F1EBDE!important}' +
     /* ordinateur : tout tient dans l'écran, rien ne défile */
@@ -30,7 +30,7 @@
     G + '>.mp-ix{inset:0;padding:84px 48px 48px}' + G + '>.mp-ix .mp-ixc{top:34px;right:48px}}' +
     /* téléphone : la terre d'abord, la frise dessous, puis le lieu ; la vue défile en elle-même */
     '@media (max-width:759px){html.imm body{overflow:hidden!important}html.imm #host{position:fixed;inset:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0 0 40px;box-sizing:border-box}' +
-    G + '{margin:0 20px!important}' + G + '>.mp-ix{position:fixed;inset:0}' + '.aso{right:12px;top:12px;height:48px;padding:0 20px;font-size:17px}}';
+    G + '{margin:0 20px!important}' + G + '>.mp-ix{position:fixed;inset:0}' + '.aso{right:12px;top:12px;height:46px;padding:0 20px;font-size:16.5px}}';
   /* 1er janvier 2027 : hors de la vue, les deux liens sont sur la pastille de verre de la revue, à la hauteur du titre (atlas-une.js) ; la place de l'ancienne ligne reste mesurée */
   css.textContent += 'html:not(.imm) #host .tg>.mp-rule.v19 .mp-voy{visibility:hidden}#host .tg>button.aim{display:none!important}';
   d.head.appendChild(css);
@@ -40,7 +40,7 @@
     ':host(.imm) #atlas #stage#stage{position:absolute!important;inset:0;width:auto;height:auto!important;margin:0!important}' +
     ':host(.imm) #atlas #card{position:absolute!important;left:48px;top:calc(50% - 26px);translate:0 -50%;width:var(--cw);margin:0!important;padding:0!important;z-index:3!important;height:auto!important;max-height:100%}' +
     ':host(.imm){--cw:clamp(236px,24vw,400px)}:host(.imm) #atlas #card #nc{height:auto!important;min-height:0!important}:host(.imm) #atlas #nc #mp-ai{flex:0 0 auto;width:92%!important;height:auto!important;aspect-ratio:800/380;margin-top:22px!important}' +
-    ':host(.imm.court) #atlas #nc #mp-ai{display:none!important}:host(.imm.serre) #atlas #nc#nc .nt{font-size:17px!important;line-height:1.4!important;margin-top:22px!important}:host(.imm.serre) #atlas #nc#nc #mp-ai{margin:12px auto 0!important;width:76%!important}' +
+    ':host(.imm.court) #atlas #nc #mp-ai{display:none!important}:host(.imm.serre) #atlas #nc#nc .nt{font-size:16.5px!important;line-height:1.4!important;margin-top:22px!important}:host(.imm.serre) #atlas #nc#nc #mp-ai{margin:12px auto 0!important;width:76%!important}' +
     /* le ciel s'éteint derrière le texte */
     ':host(.imm) #atlas #stage#stage{-webkit-mask-image:linear-gradient(to right,transparent calc(38px + var(--cw)),#000 calc(118px + var(--cw)));mask-image:linear-gradient(to right,transparent calc(38px + var(--cw)),#000 calc(118px + var(--cw)))}' +
     /* l'heure, le soleil et la lune : une colonne à droite de la terre */
@@ -56,17 +56,17 @@
      devant la même sous la carte et les lettres cerclées d'un trait. Sans la gravure (petits écrans, vue en grand), elle suit le texte */
   var VP = '#atlas #nc#nc .v21v', CB = '#atlas #mp-czb#mp-czb#mp-czb';
   function fort(s) { return s.replace(/;/g, '!important;').replace(/\}/g, '!important}'); }
-  DED += W(VP) + fort(W.mots(VP + ' .vm', 20.5)) + W.fleche(VP) + VP + ' .vm{border:0!important;padding:0!important;margin:0!important}' +
-    VP + '{position:relative;z-index:2;cursor:pointer;display:flex!important;align-items:center;justify-content:center;gap:0!important;box-sizing:border-box;height:' + n(56) + ';padding:0 ' + n(25) + ' 0 ' + n(28) + '!important;margin-top:calc(-17px - 56px/var(--vz,1))!important;margin-bottom:22px!important}' + VP + '[hidden]{display:none!important}' +
+  DED += W(VP, 1) + fort(W.mots(VP + ' .vm', 18.5)) + W.fleche(VP) + VP + ' .vm{border:0!important;padding:0!important;margin:0!important}' +
+    VP + '{position:relative;z-index:2;cursor:pointer;display:flex!important;align-items:center;justify-content:center;gap:0!important;box-sizing:border-box;height:' + n(50) + ';padding:0 ' + n(24) + ' 0 ' + n(26) + '!important;margin-top:calc(-17px - 50px/var(--vz,1))!important;margin-bottom:22px!important}' + VP + '[hidden]{display:none!important}' +
     /* sans cela, Chromium repeint la carte masquée, nette, par-dessus le verre */ '#atlas #nc #mp-ai{isolation:isolate}' +
     VP + ':focus-visible,' + CB + ':focus-visible{outline:1px solid #8A6224;outline-offset:3px}' +
     /* « Revenir au globe » */
-    W(CB) + fort(W.mots(CB + ' .t', 20.5)) + W.fleche(CB, 1) + CB + '{gap:0!important;height:' + n(56) + '!important;padding:0 ' + n(28) + ' 0 ' + n(25) + '!important}' + CB + ' .i{display:none!important}' + CB + ' .t{border:0!important;padding:0!important}' +
+    W(CB, 1) + fort(W.mots(CB + ' .t', 18.5)) + W.fleche(CB, 1) + CB + '{gap:0!important;height:' + n(50) + '!important;padding:0 ' + n(26) + ' 0 ' + n(24) + '!important}' + CB + ' .i{display:none!important}' + CB + ' .t{border:0!important;padding:0!important}' +
     /* un nom long (Faubourg Saint-Honoré) : lettres et marges plus serrées, pour tenir dans la colonne */
     VP + '.lg{padding:0 14px!important}' + VP + '.lg .vm{font-size:16px!important}' + VP + '.lg::after{margin-left:10px;width:20px;height:7px}' +
     /* au téléphone, et dans la vue en grand, la taille que la frise prend au téléphone */
-    ':host(.imm) ' + VP + '{height:48px;padding:0 20px!important;margin:-48px auto 0!important}:host(.imm) ' + VP + ' .vm{font-size:17px!important}:host(.imm.court) ' + VP + '{margin-top:16px!important}:host(.imm) ' + CB + '{height:48px!important;padding:0 20px!important}:host(.imm) ' + CB + ' .t{font-size:17px!important}' +
-    '@media (max-width:759px){#atlas #nc#nc .nn{white-space:normal!important}' + VP + '{height:48px;padding:0 20px!important;margin-top:-62px!important}' + VP + ' .vm,' + CB + ' .t{font-size:17px!important}' + CB + '{height:48px!important;padding:0 20px!important}}';
+    ':host(.imm) ' + VP + '{height:46px;padding:0 20px!important;margin:-46px auto 0!important}:host(.imm) ' + VP + ' .vm{font-size:16.5px!important}:host(.imm.court) ' + VP + '{margin-top:16px!important}:host(.imm) ' + CB + '{height:46px!important;padding:0 20px!important}:host(.imm) ' + CB + ' .t{font-size:16.5px!important}' +
+    '@media (max-width:759px){#atlas #nc#nc .nn{white-space:normal!important}' + VP + '{height:46px;padding:0 20px!important;margin-top:-60px!important}' + VP + ' .vm,' + CB + ' .t{font-size:16.5px!important}' + CB + '{height:46px!important;padding:0 20px!important}}';
   function hote() { return d.querySelector('#host .tg-h'); }
   function dedans() { try { var z = (frameElement.getBoundingClientRect().width / innerWidth || 1).toFixed(3); if (de.style.getPropertyValue('--vz') !== z) de.style.setProperty('--vz', z); } catch (e) {} var h = hote(), r = h && h.shadowRoot; if (!r) return; h.classList.toggle('imm', on); if (!r.getElementById('at-imm')) { var s = el('style'); s.id = 'at-imm'; s.textContent = DED; r.appendChild(s); } }
 

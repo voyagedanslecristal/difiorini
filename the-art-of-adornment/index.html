@@ -82,7 +82,7 @@ window.TAOA_EV = (location.search.match(/[?&]ev=([0-4])/) || [])[1] || '4';</scr
 <!-- air.css (19 décembre 2026) : titres réduits, aucun aplat blanc, le globe fondu dans la page. À garder en dernier. -->
 <link rel="stylesheet" href="air.css?v=1958">
 <!-- une-plus.css (19 décembre 2026, soir) : Sélection en sommaire illustré, Vitrine en cabinet, bandeau des pierres après Gemmes. Après air.css. -->
-<link rel="stylesheet" href="une-plus.css?v=3960">
+<link rel="stylesheet" href="une-plus.css?v=3970">
 <!-- bande.css / bande.js : « à tour de rôle », la une passe d'un essai à l'autre, la bande reste au pied, en retrait (choisi le 22 décembre 2026) -->
 <link rel="stylesheet" href="bande.css?v=4100">
 <link rel="stylesheet" href="ampleur.css?v=12">
@@ -98,9 +98,9 @@ window.TAOA_EV = (location.search.match(/[?&]ev=([0-4])/) || [])[1] || '4';</scr
 <link rel="stylesheet" href="bizmoune.css?v=4010">
 <!-- cabinet.css, cabinet-essais.css et leurs .js : le cabinet de curiosités (la devinette, l'armoire d'Augsbourg, l'étagère), à la place de la Vitrine, en ligne depuis le 22 décembre 2026. ?cb=0 le retire ; ?cb=1 à 6, a, b, c : les propositions écartées. -->
 <link rel="stylesheet" href="cabinet.css?v=3100">
-<link rel="stylesheet" href="cabinet-essais.css?v=4110">
+<link rel="stylesheet" href="cabinet-essais.css?v=4310">
 <!-- tableau.css / tableau.js : « Voyage dans un tableau », juste avant le cabinet, en ligne depuis le 22 décembre 2026 -->
-<link rel="stylesheet" href="tableau.css?v=3110">
+<link rel="stylesheet" href="tableau.css?v=3190">
 <!-- opinion-fond.css / opinion-fond.js : fonds derrière Opinion, retirés le 22 décembre 2026 à sa demande ; essais seulement avec ?of= -->
 <link rel="stylesheet" href="opinion-fond.css?v=2400">
 <!-- opinion-ligne.css / opinion-ligne.js : essais de la ligne sous les trois œuvres d'Opinion (?ol=1 à 6), inactifs sans le paramètre -->
@@ -130,12 +130,12 @@ window.TAOA_EV = (location.search.match(/[?&]ev=([0-4])/) || [])[1] || '4';</scr
 <!-- volet-mobile.css / volet-mobile.js : ce qui s'ouvre au téléphone quand on touche une rubrique de la barre : le grand tableau de la rubrique (choisi le 30 décembre 2026) ; ?vo=0 rend l'ancien volet -->
 <link rel="stylesheet" href="volet-mobile.css?v=2">
 <!-- fil.css / fil.js : le trait à gauche, avec les noms des rubriques (?fv=0 le retire) -->
-<link rel="stylesheet" href="fil.css?v=93">
+<link rel="stylesheet" href="fil.css?v=99">
 <link rel="stylesheet" href="sommaire.css?v=8">
 <!-- langues.css / .js : la langue lue seule, avec un chevron, sur ordinateur (31 décembre 2026) -->
 <link rel="stylesheet" href="langues.css?v=2">
 <link rel="stylesheet" href="menu-encart.css?v=2">
-<link rel="stylesheet" href="encart-verre.css?v=18">
+<link rel="stylesheet" href="encart-verre.css?v=22">
 <!-- Opinion et Sélection sur un fond grège (1er janvier 2027) ; ?fo=0 : la page d'avant -->
 <link rel="stylesheet" href="fond-essais.css?v=11">
 <script>if(!/[?&]fo=0/.test(location.search))document.documentElement.classList.add('fo')</script>
@@ -144,7 +144,7 @@ window.TAOA_EV = (location.search.match(/[?&]ev=([0-4])/) || [])[1] || '4';</scr
 <!-- la dernière feuille de la revue se lève : Voyage et Cabinet sont dessous --><link rel="stylesheet" href="dessous.css?v=1">
 <script>if(!/[?&]vl=0/.test(location.search)&&window.CSS&&CSS.supports('position','sticky'))document.documentElement.classList.add('vl')</script>
 <!-- respiration.css : le même espace en haut et en bas de chaque partie (1er janvier 2027). À garder en dernier. -->
-<link rel="stylesheet" href="respiration.css?v=1">
+<link rel="stylesheet" href="respiration.css?v=2">
 <script>if(window.TAOA_EV==='4')document.documentElement.classList.add('gr')</script>
 </head>
 <body>
@@ -236,9 +236,9 @@ window.TAOA_EV = (location.search.match(/[?&]ev=([0-4])/) || [])[1] || '4';</scr
 <script src="essai.js?v=4210"></script>
 <!-- ordre.js : sur téléphone, les images se chargent dans l'ordre de la lecture. -->
 <script src="ordre.js?v=3300"></script>
-<script src="atlas-une.js?v=4063"></script>
+<script src="atlas-une.js?v=4230"></script>
 <!-- frise.js : la frise validée, le voyage dans la profondeur du temps, posée après la première rubrique de la une. -->
-<script src="frise.js?v=3952"></script>
+<script src="frise.js?v=3955"></script>
 <script src="frise-titre.js?v=1"></script>
 <!-- titres.js : LE TITRE VALIDÉ par Laura-Rachel le 17 décembre 2026. Grand écran : ADORNMENT sur toute la largeur, « THE ART of » au-dessus, A penchés. Petit écran et en-tête replié : une seule ligne. À conserver. -->
 <script src="titres.js?v=3840"></script>
@@ -249,31 +249,31 @@ window.TAOA_EV = (location.search.match(/[?&]ev=([0-4])/) || [])[1] || '4';</scr
 <script src="une-blocs.js?v=4020"></script>
 <!-- une-plus.js : la Sélection, la Vitrine et le bandeau des pierres (lexique/). Styles : une-plus.css. -->
 <script src="lexique/gemme.js?v=1900"></script>
-<script src="une-plus.js?v=4180"></script>
+<script src="une-plus.js?v=4190"></script>
 <script src="menu-encart.js?v=2"></script>
 <!-- rubriques-mobile.js : les grandes rubriques sur téléphone, une œuvre à la fois et trois titres (choix du 23 décembre) -->
 <script src="rubriques-mobile.js?v=3630"></script>
-<script src="bande.js?v=4100"></script>
+<script src="bande.js?v=4110"></script>
 <!-- ampleur.js : la une de l’ordinateur dans le style du téléphone, un titre et cinq tirets (choisi le 1er janvier 2027) -->
-<script src="ampleur.js?v=10"></script>
-<script src="bizmoune.js?v=4010"></script>
+<script src="ampleur.js?v=14"></script>
+<script src="bizmoune.js?v=4220"></script>
 <script src="entretiens.js?v=3500"></script>
 <script src="titres-mobile.js?v=3530"></script>
 <script src="opinion-mobile.js?v=4"></script>
 <script src="articles-mobile.js?v=13"></script>
 <script src="reference.js?v=1"></script>
 <script src="une-titre.js?v=2"></script>
-<script src="parties.js?v=3960"></script>
+<script src="parties.js?v=3961"></script>
 <script src="motjour.js?v=3951"></script>
 <script src="motdef.js?v=3951"></script>
 <script src="voyages.js?v=2940"></script>
-<script src="voyage-verre.js?v=3"></script>
-<script src="dessous.js?v=1"></script>
-<script src="tableau.js?v=3181"></script>
+<script src="voyage-verre.js?v=6"></script>
+<script src="dessous.js?v=2"></script>
+<script src="tableau.js?v=3200"></script>
 <script src="cabinet.js?v=4110"></script>
 <script src="cabinet-essais.js?v=3210"></script>
-<script src="lexique/pierre3d.js?v=2630"></script>
-<script src="pierres.js?v=4000"></script>
+<script src="lexique/pierre3d.js?v=4220"></script>
+<script src="pierres.js?v=4220"></script>
 <script src="opinion-fond.js?v=2400"></script>
 <script src="opinion-ligne.js?v=2400"></script>
 <script src="langues.js?v=2"></script>
@@ -287,8 +287,8 @@ window.TAOA_EV = (location.search.match(/[?&]ev=([0-4])/) || [])[1] || '4';</scr
 <script src="rubrique-page.js?v=2961"></script>
 <script src="menu-mobile.js?v=3983"></script>
 <script src="volet-mobile.js?v=2"></script>
-<script src="fil.js?v=97"></script>
-<script src="sommaire.js?v=17"></script>
+<script src="fil.js?v=103"></script>
+<script src="sommaire.js?v=18"></script>
 <script src="encart-verre.js?v=19"></script>
 <script src="grege.js?v=6"></script>
 <!-- fraicheur.js : un onglet resté ouvert se met à jour quand on y revient -->
