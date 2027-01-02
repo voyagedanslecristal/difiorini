@@ -9,7 +9,7 @@
   <meta name="description" content="Research, strategy and creation for jewellery and watchmaking Maisons. Laura-Rachel Dubos di Fiorini, Creative & Strategic Director, Art & Jewellery Historian. Selected works for De Beers, Cartier, and Chopard." />
   <!-- polices et bibliothèques servies par le site lui-même : la page ne dépend plus de serveurs tiers pour s'afficher -->
   <link rel="preload" href="/lib/fonts/eb-garamond-r-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link id="app-pre" rel="preload" as="script" href="/app/af7815cd.js">
+  <link id="app-pre" rel="preload" as="script" href="/app/002e833c.js">
   <style>
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -594,8 +594,9 @@
     }
   </style>
 
-<link rel="stylesheet" href="/registre.css?v=209">
-<link rel="stylesheet" href="/projets.css?v=11">
+<link rel="stylesheet" href="/registre.css?v=214">
+<link rel="stylesheet" href="/projets.css?v=12">
+  <link rel="stylesheet" href="/creation.css?v=3">
 <style id="strip-css">
 /* ===== Bandeau supérieur : manchette en Garamond italique (langues à gauche, LinkedIn et courriel à droite) ===== */
 :root{--sth:41px}
@@ -646,9 +647,9 @@ nav.glass-nav .nav-strip .nav-links svg{display:none}
 .nl-icon .ni [stroke="#cbb791"]{stroke:#e6d2a0}
 .nl-icon .ni [fill="#cbb791"]{fill:#e6d2a0}
 /* les icônes du 2 janvier 2027 : sur la barre claire, un or plus soutenu et sans halo */
-html.av-jo .nl-icon .ni-n > *{--gl:none!important;filter:none!important}
-html.av-jo .nl-icon .ni-n [stroke="#cbb791"]{stroke:#a47c37}
-html.av-jo .nl-icon .ni-n [fill="#cbb791"]{fill:#a47c37}
+html.av-jo:not(.nuit) .nl-icon .ni-n > *{--gl:none!important;filter:none!important}
+html.av-jo:not(.nuit) .nl-icon .ni-n [stroke="#cbb791"]{stroke:#a47c37}
+html.av-jo:not(.nuit) .nl-icon .ni-n [fill="#cbb791"]{fill:#a47c37}
 .nl-icon .ni-fade{animation-name:niFadeG}
 @keyframes niFadeG{from{opacity:0;filter:blur(3px) var(--gl)}to{opacity:1;filter:blur(0) var(--gl)}}
 /* ===== Trois étoiles d'or sur la barre pendant l'icône ===== */
@@ -1124,6 +1125,7 @@ function makeBook(el, opt) {
 
   </script>
   <script src="perspectives.js"></script>
+  <script src="/creation.js?v=3"></script>
   <script type="text/babel">
 const { useState, useEffect, useRef } = React;
 
@@ -2393,7 +2395,62 @@ function TeteCrea({ nom, texte, secs }) {
   const tr = useT(), lang = React.useContext(LangContext);
   return <header className="cx"><h2>{nom}</h2><div><p>{texte}</p>{secs && secs.length > 1 && <div className="cx-l">{secs.map((h, i) => <button key={h} onClick={() => secVa(i)}>{secNom(h, lang, tr)}</button>)}</div>}</div></header>;
 }
+/* lecture de nuit, 2 janvier 2027 (« pour tout le site [...] en haut, à côté de FR, une lune et un soleil ») */
+const LECTURE = { fr: ["Lecture de jour", "Lecture de nuit"], en: ["Day reading", "Night reading"], it: ["Lettura diurna", "Lettura notturna"], zh: ["日间阅读", "夜间阅读"] };
+function JourNuit({ lang, nuit, changeNuit }) {
+  const L = LECTURE[lang] || LECTURE.en;
+  return <span className="jn" role="group">{[false, true].map(n => <button key={n ? "n" : "j"} className={n === nuit ? "ici" : ""} aria-pressed={n === nuit} aria-label={L[+n]} title={L[+n]} onClick={() => n !== nuit && changeNuit()}><svg viewBox="0 0 20 20" aria-hidden="true">{n ? <path d="M15.8 12.6A7 7 0 0 1 8 3.3a7 7 0 1 0 7.8 9.3Z" /> : <><circle cx="10" cy="10" r="3.6" /><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M15.8 4.2l-1.7 1.7M5.9 14.1l-1.7 1.7" /></>}</svg></button>)}</span>;
+}
 const creaNom = (k, lang) => { const i = CREA.indexOf(k), N = CREA_NOMS; return i >= 0 ? (N[lang] || N.en)[i] : null; };
+/* ===== Création enrichie (2 janvier 2027) : textes et faits dans creation.js, dessin dans creation.css ===== */
+Object.assign(I18N.fr, { "Creative Direction, Editing & Film": "Direction créative, montage et film", "A card game conceived as a composed system of images, drawing a parallel between the tarot as a composed system and jewellery as an object of transformation: both operate through precision, symbolism, and the controlled orchestration of material and meaning.": "Un jeu de cartes conçu comme un système composé d'images, qui met en parallèle le tarot et le bijou, objet de transformation : tous deux opèrent par la précision, le symbole et l'orchestration maîtrisée de la matière et du sens." });
+Object.assign(I18N.it, { "Creative Direction, Editing & Film": "Direzione creativa, montaggio e film", "A card game conceived as a composed system of images, drawing a parallel between the tarot as a composed system and jewellery as an object of transformation: both operate through precision, symbolism, and the controlled orchestration of material and meaning.": "Un gioco di carte concepito come un sistema composto di immagini, che mette in parallelo i tarocchi e il gioiello, oggetto di trasformazione: entrambi operano attraverso la precisione, il simbolo e l'orchestrazione controllata della materia e del senso." });
+Object.assign(I18N.zh, { "Creative Direction, Editing & Film": "创意指导、剪辑与影片", "A card game conceived as a composed system of images, drawing a parallel between the tarot as a composed system and jewellery as an object of transformation: both operate through precision, symbolism, and the controlled orchestration of material and meaning.": "一套被构想为图像体系的纸牌，将塔罗与作为转化之物的珠宝相互对照：二者皆以精准、象征以及对材质与意义的从容编排而成。" });
+const CP = window.CREA_PLUS;
+/* x = { fr, en… } ou une clé de CP.MOTS */
+function useCP() { const lang = React.useContext(LangContext); return x => { const o = typeof x === "string" ? CP.MOTS[x] : x; return o ? o[lang] || o.en : ""; }; }
+const villes = (l, lang) => (l || "").split(" · ").map(v => ((CP.VILLES[lang] || {})[v] || v).replace(/ /g, "\u00a0")).join(lang === "zh" ? "、" : ", ");
+const unProjet = t => CREATIVE_WORKS.concat(CONF_WORKS).find(w => w.title === t);
+const maisonDe = (p, tr) => p.house || tr(p.publication);
+/* la fiche d'un projet : premier onglet de sa fenêtre */
+function FicheProjet({ project, sections, aller }) {
+  const tr = useT(), c = useCP(), lang = React.useContext(LangContext), e = CP.P[project.title];
+  const L = [["maison", maisonDe(project, tr)], ["annee", project.period], ["nature", tr(project.subtitle)], ["lieux", villes(project.locations, lang)], ["role", tr(project.role)]];
+  return <div className="fp"><div className="fp-g"><ProjetFond project={project} /><p>{tr(project.text)}</p></div>
+    <div className="fp-d"><dl>{L.map(([k, v]) => <div key={k}><dt>{c(k)}</dt><dd>{v}</dd></div>)}<div><dt>{c("reperes")}</dt><dd><ul>{e.r.map((x, i) => <li key={i}>{c(x)}</li>)}</ul></dd></div></dl>
+      {sections.length > 0 && <div className="fp-v"><h4>{c("voir")}</h4><div>{sections.map((x, i) => <button key={x.k} onClick={() => aller(i + 1)}>{x.nom}</button>)}</div></div>}</div></div>;
+}
+/* sous une partie de page : à quel projet elle appartient, et l'accès à sa fiche */
+function LegProjet({ titre, sansNom }) {
+  const tr = useT(), c = useCP(), lang = React.useContext(LangContext), p = unProjet(titre), [o, setO] = useState(false);
+  return <div className="lp"><p>{!sansNom && <><b>{tr(p.title)}</b><br /></>}{maisonDe(p, tr)}, {p.period}<br />{villes(p.locations, lang)}</p><button className="lp-b" onClick={() => setO(true)}>{c("dec")}</button>
+    {o && <ProjetFenetre project={p} sections={projSections(p, tr)} start={-1} maison={maisonDe(p, tr)} onClose={() => setO(false)} />}</div>;
+}
+function Tableau({ cls, rows }) { return <div className={"tb " + (cls || "")}>{rows.map(([a, b], i) => <div key={i}><h4>{a}</h4><p>{b}</p></div>)}</div>; }
+function SecPlus({ id, titre, intro, children }) { return <section id={id} className="cat-sec sp"><div className="cat-sec-h"><h3>{titre}</h3></div>{intro && <p className="bi-d">{intro}</p>}{children}</section>; }
+function Mission({ quoi, id }) { const c = useCP(), m = CP.MISSION[quoi]; return <SecPlus id={id} titre={c("mission")} intro={c(m.i)}><Tableau cls="tb-4" rows={m.l.map(([a, b]) => [c(a), c(b)])} /></SecPlus>; }
+/* au bas de chaque page : la discipline précédente et la suivante */
+function SuiteCrea({ cle, go }) {
+  const c = useCP(), lang = React.useContext(LangContext), n = CREA.length, i = CREA.indexOf(cle), tr = useT();
+  const nom = k => creaNom(k, lang) || tr(k), va = k => { go(k); window.scrollTo(0, 0); };
+  if (i < 0) return <div role="navigation" className="su"><button onClick={() => va("Direction")}><small>{c("prec")}</small>{c("tous")}</button><button onClick={() => va(CREA[0])}><small>{c("suiv")}</small>{nom(CREA[0])}</button></div>;
+  const a = i ? CREA[i - 1] : "Direction", b = i < n - 1 ? CREA[i + 1] : "Direction";
+  return <div role="navigation" className="su">{[[a, "prec"], [b, "suiv"]].map(([k, m]) => <button key={m} onClick={() => va(k)}><small>{c(m)}</small>{k === "Direction" ? c("tous") : nom(k)}</button>)}</div>;
+}
+function ListeProjets({ items, ouvrir }) {
+  const tr = useT(), c = useCP(), lang = React.useContext(LangContext), an = w => +w.period.slice(-4);
+  return <div className="lt lt-p" role="table"><div className="lt-h" role="row">{["annee", "titre", "maison", "nature", "lieux"].map(k => <span role="columnheader" key={k}>{c(k)}</span>)}</div>
+    {items.slice().sort((a, b) => an(b) - an(a)).map(w => <button role="row" key={w.title} onClick={() => ouvrir(w)}><span role="cell">{w.period}</span><span role="cell">{tr(w.title)}</span><span role="cell">{maisonDe(w, tr)}</span><span role="cell">{tr(w.subtitle)}</span><span role="cell">{villes(w.locations, lang)}</span></button>)}</div>;
+}
+function IndexTextes({ ouvrir }) {
+  const tr = useT(), c = useCP();
+  return <SecPlus titre={c("index")}><div className="lt lt-t" role="table"><div className="lt-h" role="row">{["texte", "oeuvre", "paru", "lecture"].map(k => <span role="columnheader" key={k}>{c(k)}</span>)}</div>
+    {TEXTS.map(a => <button role="row" key={a.slug} onClick={() => ouvrir(a)}><span role="cell">{tr(a.title).replace(/\s+—\s+/g, ", ")}</span><span role="cell">{tr(a.artist)}, {tr(a.work)}</span><span role="cell">{tr(a.publication)}{/\d/.test(a.period) ? ", " + a.period.replace(/^\D+/, "") : ""}</span><span role="cell">{CP.MIN[a.slug] ? CP.MIN[a.slug] + " " + c("min") : c("pdf")}</span></button>)}</div></SecPlus>;
+}
+function Presse() {
+  const c = useCP(), [z, setZ] = useState(null);
+  return <><div className="lt lt-r">{CP.PRESSE.map((x, i) => <button key={i} onClick={() => setZ(i)}><span>{x[0]}</span><span lang="en">{x[1]}</span><span>{c(x[2])}</span></button>)}</div>{z !== null && <Gallery images={CP.PRESSE.map(x => x[3])} label={c("presse")} start={z} onClose={() => setZ(null)} />}</>;
+}
 Object.assign(I18N.fr, { "Sort by category": "Classer par catégorie" });
 Object.assign(I18N.it, { "Sort by category": "Ordinare per categoria" });
 Object.assign(I18N.zh, { "Sort by category": "按类别浏览" });
@@ -2748,7 +2805,7 @@ function MotSeuil({ mot, aller, onClose, lang }) {
 /* au doigt, rien ne répond au survol : l'iPhone prendrait le premier toucher pour un survol, et il faudrait toucher deux fois */
 const SURVOL = !window.matchMedia || window.matchMedia('(hover: hover)').matches;
 const survol = f => SURVOL ? f : undefined;
-function Nav({ current, onChange, lang, setLang }) {
+function Nav({ current, onChange, lang, setLang, nuit, changeNuit }) {
   const tr = useT();
   const isOn = s => navGroupe(current) === s;
   const [scrolled, setScrolled] = useState(false);
@@ -2795,6 +2852,7 @@ function Nav({ current, onChange, lang, setLang }) {
     <nav className={"glass-nav" + (scrolled ? " nav-scrolled" : "")} style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 100, display: "grid", gridTemplateColumns: "1fr auto 1fr", alignItems: "center", padding: "0 48px", height: "auto" }}>
       <div className="nav-strip">
         <Langues lang={lang} setLang={setLang} />
+        {changeNuit && <JourNuit lang={lang} nuit={nuit} changeNuit={changeNuit} />}
         <a className="nav-aoa" href="https://adornment.art/" target="_blank" rel="noopener" lang="en">The Art of Adornment</a>
         <span className="nav-links">
           <a className={"ns-ab" + (current === "About" ? " on" : "")} href="/about" onClick={e => { e.preventDefault(); onChange("About"); window.scrollTo({ top: 0, behavior: "smooth" }); }}><span>{tr("About")}</span></a>
@@ -3002,16 +3060,18 @@ function EtFil({ k, loin }) {
 const NV_NOMS = [["Source", "Research"], ["Method", "Strategy"], ["Form", "Creation"], ["", "Result"]];
 /* sous les compétences de chaque étape, un encart : ce que fait l'étape et ce qu'elle remet à la suivante */
 /* essai du 2 janvier, 17 h 06 (« montre moi les deux versions ») : la page Direction du 30 décembre, à l'adresse privée /direction?version=30 ; elle le reste pendant toute la visite */
-const DIR30 = /[?&]version=30\b/.test(location.search);
+const DIR30 = !/[?&]version=(ecran|1|2)\b/.test(location.search);
 const ET_ENC = [
   "Every engagement opens with a study, conducted before any recommendation is made. Archives, early treatises, works of art and founding narratives are gathered, then examined with the methods of art history. This study establishes the origin of forms, the meaning of materials, the symbolic reach of motifs and the place of the Maison in the history of its art. It forms a documented corpus to which strategy and then creation refer: every statement made in the name of the Maison can be traced to a verified source.",
   "Strategy retains, among the findings of the research, those that set the Maison apart from every other. From them it derives a positioning, a narrative and priorities for each market, formulated for executive leadership. Every statement, every launch and every collaboration thus follows a lasting line.",
   "Creation gives the argument its tangible form: a film, an art book, an identity, an installation, a digital world. The medium is chosen according to the objective set by the strategy. At every stage of production, under a single direction, image, text and sound remain faithful to the facts established by the research. The result is a body of work that no other Maison could sign.",
   "At the close of the engagement, the Maison holds three lasting assets: a documented corpus, a strategic line and the works that proceed from them. Together they form a coherent heritage.",
 ];
+/* un texte sur deux colonnes ne porte pas d'espace insécable : Safari descendrait la seconde colonne d'une demi-ligne ; les mots liés restent ensemble autrement */
+const etLie = x => x.split(/(\S+(?:\u00a0\S+)+)/).map((m, i) => i % 2 ? <span key={i} style={{ whiteSpace: "nowrap" }}>{m.replace(/\u00a0/g, " ")}</span> : m);
 function NvTexte({ i, t }) {
   const g = KW_PATH[i];
-  return i < 3 ? <><KwLead a={t(g[2][0])} b={t(g[2][1])} /><ul className="kw-sk" style={{ "--r": Math.ceil(g[3].length / 2) }}>{g[3].map(x => <li key={x}>{t(x)}</li>)}</ul>{!DIR30 && <div className="et-enc"><p>{t(ET_ENC[i])}</p></div>}</>
+  return i < 3 ? <><KwLead a={t(g[2][0])} b={t(g[2][1])} /><ul className="kw-sk" style={{ "--r": Math.ceil(g[3].length / 2) }}>{g[3].map(x => <li key={x}>{t(x)}</li>)}</ul>{!DIR30 && <div className="et-enc"><p>{etLie(t(ET_ENC[i]))}</p></div>}</>
     : <><KwLead a={t("Integrated authorship,")} b={t("a strategic advantage from insight to execution.")} /><div className="kw-why"><p>{t("Because the same person reads the archives, writes the strategy and directs the film, nothing is lost between understanding a Maison and expressing it. The insight drawn from research reaches the final image intact, without being rewritten by successive teams.")}</p><p>{t("Decisions are taken in one conversation instead of passing through a chain of approvals, which shortens every timeline and keeps costs legible. The Maison deals with a single interlocutor who answers for the whole, and confidential material never leaves that circle.")}</p></div>{!DIR30 && <div className="et-enc"><p>{t(ET_ENC[3])}</p></div>}</>;
 }
 /* les quatre étapes sur un seul carré : on clique un nom, le fil se remplit, le trait d'or glisse sous le nom et le texte change */
@@ -3020,7 +3080,7 @@ const EtFleche = ({ g }) => <svg className={"et-f" + (g ? " g" : "")} width="46"
 function Etapes() {
   const { t } = useRG(); const M = ET_MOT[React.useContext(LangContext)] || ET_MOT.en; const [k, setK] = useState(0); const box = useRef(null), tx = useRef(null), kk = useRef(0), souligne = useRef(null);
   kk.current = k;
-  const aller = i => { setK(Math.max(0, Math.min(3, i))); const y = box.current.getBoundingClientRect().top, n = document.querySelector('.dv-n'), h = !n ? document.querySelector('nav.glass-nav').getBoundingClientRect().bottom + 14 : window.innerWidth < 1100 ? n.getBoundingClientRect().bottom + 24 : 104; if (y < h - 30) window.scrollTo({ top: window.scrollY + y - h, behavior: 'smooth' }); };
+  const aller = i => { setK(Math.max(0, Math.min(3, i))); const y = box.current.getBoundingClientRect().top, d = document.querySelector('.di-n'), n = d || document.querySelector('.dv-n'), h = !n ? document.querySelector('nav.glass-nav').getBoundingClientRect().bottom + 14 : d || window.innerWidth < 1100 ? n.getBoundingClientRect().bottom + 24 : 104; if (y < h - 30) window.scrollTo({ top: window.scrollY + y - h, behavior: 'smooth' }); };
   useEffect(() => {
     const b = box.current, T = b.querySelector('.et-tx');
     const haut = () => { T.style.height = window.innerWidth < 760 ? T.children[kk.current].offsetHeight + 'px' : '';  };
@@ -3374,12 +3434,12 @@ const ecVers = (id, ecart) => { const e = document.getElementById(id); if (e) wi
    « Côte à côte » : la feuille claire à gauche, la chapelle en lumière naturelle à droite ; tout dans un seul écran */
 /* le soir, puis le jour, qui se lève à la première arrivée (ordinateur, téléphone) */
 const AV_IM = ["/chapelle-soir.webp", "/chapelle-soir-t.webp", "/chapelle-jour.webp", "/bg.jpg"];
-/* pr : ce qui distingue la maison, en deux phrases (entre tirets bas, les trois mots qui ouvrent leur page : Recherche, Stratégie, Création, dans cet ordre) ; li : le lien vers la page Direction, qui s'ouvre sur sa présentation */
+/* pr : ce qui distingue la maison, en deux phrases (entre tirets bas, les trois mots qui ouvrent leur page : Recherche, Stratégie, Création, dans cet ordre) ; p2 : avec qui et où ; bt : le bouton vers les projets (page Création) ; li : le lien vers la page Direction */
 const AV_TX = {
-  en: { pr: "_Research_ in the history of art and jewellery establishes what sets each Maison apart. _Strategy_, narrative and _creation_ proceed from it, under a single direction.", li: "Read the overview" },
-  fr: { pr: "Une _recherche_ en histoire de l’art et du bijou établit ce qui distingue chaque Maison. La _stratégie_, le récit et la _création_ en procèdent, sous une seule direction.", li: "Lire la présentation" },
-  it: { pr: "Una _ricerca_ in storia dell’arte e del gioiello stabilisce ciò che distingue ogni Maison. La _strategia_, il racconto e la _creazione_ ne discendono, sotto un’unica direzione.", li: "Leggere la presentazione" },
-  zh: { pr: "艺术史与珠宝史_研究_，厘清每一世家的独到之处。_战略_、叙事与_创作_皆由此展开，始终由同一主持者统领。", li: "阅读概述" },
+  en: { pr: "_Research_, conducted from the primary sources of the history of art and jewellery, establishes what each Maison holds as its own. _Strategy_ draws from it a positioning and a long-term narrative. _Creation_ gives them form: films, art books, identities, installations, digital worlds. From the archive to the finished work, a single direction guides the whole.", p2: "Engagements bring together executive, marketing, heritage and creative leadership, in France and internationally.", bt: "Discover the projects", li: "Expertise and services" },
+  fr: { pr: "La _recherche_, conduite aux sources premières de l’histoire de l’art et du bijou, établit ce que chaque Maison possède en propre. La _stratégie_ en déduit un positionnement et un récit de long terme. La _création_ leur donne corps\u00a0: films, livres d’art, identités, installations, mondes numériques. De l’archive à l’œuvre achevée, une seule direction conduit l’ensemble.", p2: "Les missions associent les directions générales, du marketing, du patrimoine et de la création, en France et à l’international.", bt: "Découvrir les projets", li: "Expertise et services" },
+  it: { pr: "La _ricerca_, condotta sulle fonti primarie della storia dell’arte e del gioiello, stabilisce ciò che ogni Maison possiede in proprio. La _strategia_ ne deduce un posizionamento e un racconto di lungo periodo. La _creazione_ dà loro forma: film, libri d’arte, identità, installazioni, mondi digitali. Dall’archivio all’opera compiuta, un’unica direzione guida l’insieme.", p2: "Gli incarichi coinvolgono le direzioni generali, marketing, patrimonio e creazione, in Francia e all’estero.", bt: "Scoprire i progetti", li: "Competenze e servizi" },
+  zh: { pr: "_研究_立足于艺术史与珠宝史的第一手文献，厘清每一世家独有的内涵。_战略_由此确立定位与长期叙事。_创作_则赋予其形式：影片、艺术书籍、品牌形象、装置与数字世界。从档案到完成的作品，始终由同一主持者统领。", p2: "项目与各世家的管理层、市场、典藏及创意部门协作，遍及法国与国际。", bt: "浏览项目", li: "专长与服务" },
 };
 const AV_LI = [["Research", "/research"], ["Strategy", "/strategy"], ["Direction", "/creation"]];
 /* le fond, fixe : l'objet ou la gravure dans la nuit ; il sort de l'ombre à la première arrivée, puis ne bouge plus. vise(i) : la partie désignée garde sa lumière */
@@ -3390,7 +3450,9 @@ const avFond = (() => {
     if (calme || !l.length) { vus[c] = 1; el.classList.add('la'); return; }
     let parti = 0, n = 0; const part = () => { if (parti || el !== moi) return; parti = 1; vus[c] = 1; moi.classList.add('ar'); }, tel = window.matchMedia('(max-width:760px)').matches, im = [l[l.length > 1 && tel ? 1 : 0]].concat(l[2] ? (tel ? l[3] : l[2]) : []); im.forEach(u => { const i = new Image(); i.onload = i.onerror = () => ++n === im.length && part(); i.src = u; }); setTimeout(part, 2200); };
   const vise = i => { if (el) for (let k = 0; k < 3; k++) el.classList.toggle('v' + k, k === i); };
-  return { ouvre, ferme, vise };
+  /* l'heure, de 0 (le soir) à 1 (le plein jour) : la page Direction la conduit */
+  const jour = v => { const o = el && el.querySelector('.o0'); if (o) o.style.opacity = (1 - v).toFixed(3); };
+  return { ouvre, ferme, vise, jour };
 })();
 /* la nuit tient tout le premier écran ; le jour se fait quand la feuille claire arrive sous la barre */
 const useAv = (c, l, sombre) => useEffect(() => { const H = document.documentElement; H.classList.add('av-pg', 'av-' + c); avFond.ouvre(c, l);
@@ -3406,11 +3468,11 @@ function Accueil({ onNav }) {
   const [t1, t2] = A.h1.replace(/_/g, "").split("|"), lignes = lang === "zh" ? ["战略咨询", "与创意指导"] : t1.split(" ").map(x => x.replace(/\u00a0/g, " ")), sous = t2.replace(/[.。]$/, "");
   const va = k => { onNav(k); window.scrollTo({ top: 0 }); };
   useNav0(); useAv('jo', AV_IM, true); const neuf = useRef(!avVu).current; useEffect(() => { avVu = 1; }, []);
-  const H = <h1 className="cl-t">{lignes.map((x, i) => { const y = x.replace(/^(et|and|e) /, ""); return <span key={i}>{y !== x && <><i className="cl-et">&amp;</i>{" "}</>}{y}{" "}</span>; })}</h1>, P = <p className="cl-s">{sous}</p>, R = <p className="cl-p">{T.pr.split("_").map((x, i) => i % 2 ? <a key={i} href={AV_LI[i >> 1][1]} onClick={e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); va(AV_LI[i >> 1][0]); }}>{x}</a> : x)}</p>, L = <div className="cl-c"><p className="cl-k">{A.som[3]}</p><AvLogos nom={t("Clients")} /></div>;
-  const C = <div className="cl-a"><button className="cl-bt" onClick={() => va("Contact")}><span>{A.cta}</span><EtFleche /></button><button className="cl-ln" onClick={() => va("Agence")}>{T.li}</button></div>;
+  const H = <h1 className="cl-t">{lignes.map((x, i) => { const y = x.replace(/^(et|and|e) /, ""); return <span key={i}>{y !== x && <><i className="cl-et">&amp;</i>{" "}</>}{y}{" "}</span>; })}</h1>, P = <p className="cl-s">{sous}</p>, R = <p className="cl-p">{T.pr.split("_").map((x, i) => i % 2 ? <a key={i} href={AV_LI[i >> 1][1]} onClick={e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); va(AV_LI[i >> 1][0]); }}>{x}</a> : x)}</p>, R2 = <p className="cl-p cl-p2">{T.p2}</p>, L = <div className="cl-c"><p className="cl-k">{A.som[3]}</p><AvLogos nom={t("Clients")} /></div>;
+  const C = <div className="cl-a"><button className="cl-bt" onClick={() => va("Direction")}><span>{T.bt}</span><EtFleche /></button><button className="cl-ln" onClick={() => va("Agence")}>{T.li}</button></div>;
   return <div className={"av cl cl-2" + (neuf ? " pr" : "") + " page-wrap about-wrap"}>
     <section className="cl-u"><div className="cl-f">
-      <div className="cl-h">{H}{P}</div><div className="cl-b">{R}{C}</div>{L}
+      <div className="cl-h">{H}{P}</div><div className="cl-b">{R}{R2}{C}</div>{L}
     </div></section>
   </div>;
 }
@@ -3459,6 +3521,55 @@ function PageDirection() {
     <section className="dv-u"><div className="dv-f"><h1>{(RG[lang] || RG.en).ag}</h1>
       <div className="dv-n" ref={noms} role="tablist">{[D.pa, t("Expertise"), L.offers, L.atout].map((n, i) => <button key={n} role="tab" aria-selected={i === k} className={i === k ? "ici" : ""} onClick={() => setK(i)}><span>{n}</span><EtFleche /></button>)}</div>
       <div key={k} className="dv-t"><div className={"dv-c c" + k} role="tabpanel"><DvCorps i={k} A={A} /></div></div></div></section>
+  </div>;
+}
+/* ===== Direction : les deux pages réunies (« Réunir les deux », 2 janvier 2027, 17 h 12), à l'essai à /direction?version=1 et 2 =====
+   Le cadre de l'accueil : la barre claire, la feuille à gauche, la chapelle à droite ; les cinq noms restent toujours en vue.
+   1 : une seule partie à la fois, dans un seul écran ; 2 : les cinq parties se suivent, on descend.
+   À mesure que l'on avance, le jour se lève sur la chapelle ; la lune, puis le soleil, passent devant elle ; le fil d'Expertise sort de la feuille et la traverse. */
+const DIRV = +((/[?&]version=([12])\b/.exec(location.search) || [])[1] || 0);
+/* la phase du jour, dessinée comme sur les autres pages */
+const diPhase = box => { const f = moonNow().el / 360, R = 40, c = 100, rx = (R * Math.abs(Math.cos(2 * Math.PI * f))).toFixed(2), wax = f < .5, gib = f > .25 && f < .75, lit = box.querySelector('.lit');
+  if (lit) lit.setAttribute('d', 'M' + c + ' ' + (c - R) + ' A' + R + ' ' + R + ' 0 0 ' + (wax ? 1 : 0) + ' ' + c + ' ' + (c + R) + ' A' + rx + ' ' + R + ' 0 0 ' + (wax ? (gib ? 1 : 0) : (gib ? 0 : 1)) + ' ' + c + ' ' + (c - R) + 'Z'); };
+const calme = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* la barre claire et la chapelle de l'accueil ; ici le soir reste, et c'est la page qui lève le jour */
+const useDi = () => useEffect(() => { const H = document.documentElement, c = ['av-pg', 'av-jo', 'di-pg']; H.classList.add(...c); avFond.ouvre('jo av-fo-di', []); window.__jour = { a: 1e9, b: 2e9 }; window.dispatchEvent(new Event('scroll'));
+  return () => { window.__jour = null; window.dispatchEvent(new Event('scroll')); avFond.ferme(); H.classList.remove(...c); }; }, []);
+/* le ciel de la chapelle, de 0 (le soir, la lune) à 1 (le plein jour, le soleil) : même arc, même lune et même soleil que le 30 décembre, devant la partie visible de la chapelle */
+function useCiel(feuille, lune, soleil, fiche) {
+  const p = useRef(0), va = useRef(null);
+  if (!va.current) va.current = { pose(v) { p.current = v; const f = feuille.current, m = lune.current, s = soleil.current; if (!f || !m || !s) return; const W = document.documentElement.clientWidth, H = window.innerHeight, tel = W <= 760, x0 = tel ? 0 : Math.max(0, f.getBoundingClientRect().right), l = W - x0;
+      avFond.jour(Math.min(1, Math.max(0, (v - .03) / .8)));
+      const arc = (e, t, o) => { const a = Math.PI * (.12 + .76 * t); e.style.transform = 'translate(' + (x0 + l * (.5 - .38 * Math.cos(a))).toFixed(1) + 'px,' + (tel ? H * .63 - H * .2 * Math.sin(a) : H * .94 - H * .6 * Math.sin(a)).toFixed(1) + 'px)'; e.style.opacity = o.toFixed(3); };
+      const tm = Math.min(1, v / .5), ts = Math.min(1, Math.max(0, (v - .44) / .56)); arc(m, tm, tm < .6 ? .94 : Math.max(0, .94 * (1 - (tm - .6) / .4))); arc(s, ts * .56, .86 * Math.min(1, ts / .4));
+      if (fiche.current) fiche.current.style.opacity = Math.max(0, 1 - v / .2).toFixed(3); },
+    tend(v) { cancelAnimationFrame(this.f); const a = p.current, t0 = performance.now(); if (calme() || a === v) return this.pose(v);
+      const pas = n => { const x = Math.min(1, Math.max(0, (n - t0) / 1800)), e = x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; this.pose(a + (v - a) * e); if (x < 1) this.f = requestAnimationFrame(pas); }; this.f = requestAnimationFrame(pas); } };
+  useEffect(() => { diPhase(lune.current); const maj = () => va.current.pose(p.current); maj(); window.addEventListener('resize', maj); return () => { cancelAnimationFrame(va.current.f); window.removeEventListener('resize', maj); }; }, []);
+  return va.current;
+}
+function DirReunie({ v, onNav }) {
+  const { L, t, lang } = useRG(), A = AG_TX[lang] || AG_TX.en, D = DV_TX[lang] || DV_TX.en, no = A.no, noms = [D.pa, t("Expertise"), L.offers, L.atout, t("Clients")], n = noms.length;
+  const [k, setK] = useState(0), feuille = useRef(null), lune = useRef(null), soleil = useRef(null), fiche = useRef(null), rang = useRef(null), vu = useRef(0);
+  useNav0(); useArrivee(v === 1 ? lang + k : lang); useDi(); const ciel = useCiel(feuille, lune, soleil, fiche);
+  const barre = () => document.querySelector('nav.glass-nav').getBoundingClientRect();
+  /* le rang des noms prend un fond quand il est collé sous la barre ; dans la version 2, la partie que l'on lit s'y souligne, et donne l'heure à la chapelle */
+  useEffect(() => { let f = 0;
+    const maj = () => { f = 0; const r = rang.current; r.classList.toggle('col', window.scrollY > 8 && r.getBoundingClientRect().top <= barre().bottom + 1); if (v !== 2) return;
+      const E = [...document.querySelectorAll('.di-p')], h = window.innerHeight, max = document.documentElement.scrollHeight - h; let c = 0; E.forEach((e, i) => { if (e.getBoundingClientRect().top < h * .46) c = i; }); if (max > 0 && window.scrollY > max - 6) c = E.length - 1; setK(c); ciel.pose(max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0); };
+    const sc = () => { if (!f) f = requestAnimationFrame(maj); }; maj(); window.addEventListener('scroll', sc, { passive: true }); window.addEventListener('resize', sc); return () => { cancelAnimationFrame(f); window.removeEventListener('scroll', sc); window.removeEventListener('resize', sc); }; }, [lang]);
+  /* version 1 : chaque nom avance la journée ; la nouvelle partie commence sous les noms */
+  useEffect(() => { if (v !== 1) return; ciel.tend(k / (n - 1)); if (!vu.current) { vu.current = 1; return; }
+    const r = rang.current; if (r.classList.contains('col')) window.scrollTo(0, r.previousElementSibling.getBoundingClientRect().bottom + window.scrollY + parseFloat(getComputedStyle(r).marginTop) - barre().height); }, [k]);
+  const aller = i => { if (v === 1) return setK(i); const e = document.querySelectorAll('.di-p')[i], r = rang.current; window.scrollTo({ top: i ? e.getBoundingClientRect().top + window.scrollY - (window.innerWidth <= 720 ? 99 : 97) - r.offsetHeight + 1 : 0, behavior: calme() ? 'auto' : 'smooth' }); };
+  const corps = i => i === 0 ? <>{v === 1 && <p className="dv-e">{A.pl}</p>}<p className="di-pp">{A.pp}</p><DvListe l={[no[0], no[1], no[4], no[5]]} c="deux" /></> : i < 4 ? <DvCorps i={i} A={A} />   : <>{v === 1 && <p className="dv-e p">{A.som[3]}</p>}<AgMur /><AgDirection A={A} t={t} onNav={onNav} /></>;
+  return <div className={"av dv di di-" + v + " page-wrap about-wrap"}>
+    <div className="di-c" aria-hidden="true"><div ref={lune} dangerouslySetInnerHTML={{ __html: AST_MOON.replace(/ast-/g, 'di-a') }} /><div ref={soleil} dangerouslySetInnerHTML={{ __html: AST_SUN.replace(/ast-/g, 'di-a') }} /><div ref={fiche} className="di-fi"><LuneFiche /></div></div>
+    <div className="di-f" ref={feuille}><div className="di-h"><h1>{(RG[lang] || RG.en).ag}</h1>{v === 2 && <p className="dv-e">{A.pl}</p>}</div>
+      <div className="di-n" ref={rang} role={v === 1 ? "tablist" : "navigation"}>{noms.map((x, i) => <button key={i} role={v === 1 ? "tab" : undefined} aria-selected={v === 1 ? i === k : undefined} aria-current={v === 2 && i === k ? "true" : undefined} className={i === k ? "ici" : ""} onClick={() => aller(i)}><span>{x}</span></button>)}</div>
+      {v === 2 ? noms.map((x, i) => <section key={i} className={"di-p c" + i}>{i > 0 && <header><h2>{x}</h2><p>{A.som[i - 1]}</p></header>}<div className="dv-c">{corps(i)}</div></section>)
+        : <div className="di-t" key={k}>{<div className={"dv-c c" + k} role="tabpanel">{corps(k)}</div>}</div>}
+    </div>
   </div>;
 }
 /* le texte : _mot_ en italique, {n} appel de note (un lien vers la référence) ; un nom propre ne se coupe pas */
@@ -3922,14 +4033,15 @@ function ProjetEntree({ project, sections, rowRef, onOpen }) {
   if (!sections.length) return <div ref={rowRef} />;
   return (
     <div className="pj-entree">
-      <button className="pj-btn" onClick={() => onOpen(0)} aria-label={tr("Discover the project") + " : " + tr(project.title)}><span>{tr("Discover the project")}</span><Plus /></button>
+      <button className="pj-btn" onClick={() => onOpen(CP.P[project.title] ? -1 : 0)} aria-label={tr("Discover the project") + " : " + tr(project.title)}><span>{tr("Discover the project")}</span><Plus /></button>
       {sections.length > 1 && <div className="pj-liens" ref={rowRef} style={{ '--r': Math.ceil(sections.length / 2) }}>{sections.map((x, i) => <button key={x.k} onClick={() => onOpen(i)}>{x.nom}<i aria-hidden="true">→</i></button>)}</div>}
     </div>);
 }
 
-function ProjetFenetre({ project, sections, start, maison, onClose }) {
-  const tr = useT();
-  const [i, setI] = useState(start || 0);
+function ProjetFenetre({ project, sections: parts, start, maison, onClose }) {
+  const tr = useT(), c = useCP();
+  const fiche = !!CP.P[project.title], sections = fiche ? [{ k: "p", genre: "texte", nom: c("projet"), fiche: true }].concat(parts) : parts;
+  const [i, setI] = useState(Math.max(0, (start || 0) + (fiche ? 1 : 0)));
   const barre = React.useRef(null), trait = React.useRef(null);
   const x = sections[i], suite = sections[i + 1];
   useEffect(() => {
@@ -3956,7 +4068,7 @@ function ProjetFenetre({ project, sections, start, maison, onClose }) {
           </div>}
           <div className="pj-page" key={x.k}>
             {x.long && <p className="pj-long">{x.long}</p>}
-            {x.pdf ? (FLIPBOOKS[x.pdf] ? <BookReader {...FLIPBOOKS[x.pdf]} /> : <PdfViewer url={x.pdf} />)
+            {x.fiche ? <FicheProjet project={project} sections={parts} aller={setI} /> : x.pdf ? (FLIPBOOKS[x.pdf] ? <BookReader {...FLIPBOOKS[x.pdf]} /> : <PdfViewer url={x.pdf} />)
               : x.video ? <div className="pj-video"><div style={{ width: 'min(100%, calc(58vh * ' + (x.video.ratio || '16 / 9') + '))' }}><VideoCorps url={x.video.url} ratio={x.video.ratio} label={x.nom} chapters={x.chapters} /></div></div>
               : x.mosaic ? <Mosaic bare {...x.mosaic} label={jl(tr(project.title), tr(x.mosaic.title))} />
               : <PlancheImages images={x.images} label={tr(project.title)} />}
@@ -4007,7 +4119,10 @@ function ProjectCard({ project, isCreative, onPdf, boxed, onCat, curCat }) {
   const locRef = React.useRef(null);
   useEffect(() => { const el = locRef.current; if (!el) return; const fit = () => { el.style.fontSize = ''; el.style.letterSpacing = ''; const p = el.parentElement; let fs = parseFloat(getComputedStyle(p).fontSize), ls = parseFloat(getComputedStyle(p).letterSpacing) || 0; let n = 0; while (el.scrollWidth > el.clientWidth + 1 && n++ < 40) { if (ls > 0.8) ls -= 0.2; else fs -= 0.25; el.style.letterSpacing = ls + 'px'; el.style.fontSize = fs + 'px'; } }; fit(); const t = setTimeout(fit, 600); window.addEventListener('resize', fit); return () => { clearTimeout(t); window.removeEventListener('resize', fit); }; }, []);
   const tr = useT();
-  const [ouvert, setOuvert] = useState(null);
+  const fp = CP.P[project.title], lang = React.useContext(LangContext);
+  const [ouvert, setOuvert] = useState(() => fp && location.pathname === "/creation" && new URLSearchParams(location.search).get("projet") === fp.s ? -1 : null);
+  /* chaque projet a son adresse : /creation?projet=… */
+  useEffect(() => { if (!fp || location.pathname !== "/creation") return; const u = new URLSearchParams(location.search), la = u.get("projet") === fp.s; if (ouvert !== null && !la) u.set("projet", fp.s); else if (ouvert === null && la) u.delete("projet"); else return; const q = u.toString(); history.replaceState(history.state, "", "/creation" + (q ? "?" + q : "")); }, [ouvert]);
   const sections = projSections(project, tr);
   return (
     <div className="pc" style={{ borderTop: boxed ? "none" : "0.5px solid #d6cec6", padding: "40px 0 48px" }}>
@@ -4020,8 +4135,8 @@ function ProjectCard({ project, isCreative, onPdf, boxed, onCat, curCat }) {
           {isCreative && project.house || tr(project.publication)}
         </span>
       </div>
-      <p className="pm pm-sub" style={{ margin: "10px 0 0" }}>{tr(project.subtitle)}</p>
-      {project.locations && <p className="pm pm-loc" style={{ margin: "5px 0 0" }}><svg className="loc-ic" viewBox="0 0 12 16" width="8" height="11" aria-hidden="true"><path d="M6 15.2C6 15.2 1.2 9.8 1.2 6a4.8 4.8 0 0 1 9.6 0c0 3.8-4.8 9.2-4.8 9.2z" fill="none" stroke="currentColor" strokeWidth="0.9"/><circle cx="6" cy="6" r="1.5" fill="none" stroke="currentColor" strokeWidth="0.9"/></svg><span ref={locRef} className="loc-tx">{project.locations}</span></p>}
+      {fp ? <p className="pc-n">{tr(project.subtitle)}, {project.period}</p> : <p className="pm pm-sub" style={{ margin: "10px 0 0" }}>{tr(project.subtitle)}</p>}
+      {project.locations && <p className="pm pm-loc" style={{ margin: "5px 0 0" }}><svg className="loc-ic" viewBox="0 0 12 16" width="8" height="11" aria-hidden="true"><path d="M6 15.2C6 15.2 1.2 9.8 1.2 6a4.8 4.8 0 0 1 9.6 0c0 3.8-4.8 9.2-4.8 9.2z" fill="none" stroke="currentColor" strokeWidth="0.9"/><circle cx="6" cy="6" r="1.5" fill="none" stroke="currentColor" strokeWidth="0.9"/></svg><span ref={locRef} className="loc-tx">{fp ? villes(project.locations, lang).replace(/, /g, " · ") : project.locations}</span></p>}
       {/* le texte du projet sur un calque posé par-dessus son image (29 décembre 2026) ; plus de mots-clés en capitales */}
       <div className="pj-vue">
         <ProjetFond project={project} />
@@ -4119,7 +4234,8 @@ const PG_CAT = {
 const PG_INTRO = "Creative direction begins with the research itself — every project is grounded in original research into history, art, sociology, anthropology, myths and tales. On this foundation, a creative vision takes shape and is carried independently through each stage of its production. From films and visuals to texts, motion design, illustrations, art books and installations, every element is conceived, written and produced by the same hand, ensuring a work of complete coherence from the first idea to the final result.";
 const PG_FILTRES = CREA.concat("cat:Installation");
 /* 17 h 02 : « il faut garder le style actuel, juste sur plusieurs colonnes » : les mêmes cartes, la même feuille de verre, les mêmes filtres qu'avant ; seule la mise en colonnes est nouvelle */
-function ProjetsGrille({ onPdf }) {
+function ProjetsGrille({ onPdf, go }) {
+  const c = useCP(), [vue, setVue] = useState("v"), [pj, setPj] = useState(null);
   const tr = useT(), lang = React.useContext(LangContext), r = useReveal(2, 80);
   const [f, setF] = useState(null);
   const nom = k => creaNom(k, lang) || tr(k.replace("cat:", "")), tous = CREATIVE_WORKS.concat(CONF_WORKS);
@@ -4129,20 +4245,43 @@ function ProjetsGrille({ onPdf }) {
       <div className="pfilters" role="group" aria-label={tr("Sort by category")} style={fa(r, 1)}>
         <button className={f ? "" : "on"} aria-pressed={!f} onClick={() => setF(null)}>{tr("All")}</button>
         {PG_FILTRES.map(k => <button key={k} className={f === k ? "on" : ""} aria-pressed={f === k} onClick={() => setF(k)}>{nom(k)}</button>)}
+        <div className="vu" role="group" aria-label={c("aff")}>{[["v", "vign"], ["l", "liste"]].map(([k, m]) => <a key={k} role="button" tabIndex={0} className={vue === k ? "on" : ""} aria-pressed={vue === k} onKeyDown={e => { if (e.key === "Enter") setVue(k); }} onClick={() => setVue(k)}>{c(m)}</a>)}</div>
       </div>
-      <div className="content-card light-card proj-list" style={fa(r, 1)}>
+      {vue === "l" && <ListeProjets items={tous.filter(w => !f || PG_CAT[w.title].includes(f))} ouvrir={setPj} />}
+      {pj && <ProjetFenetre project={pj} sections={projSections(pj, tr)} start={-1} maison={maisonDe(pj, tr)} onClose={() => setPj(null)} />}
+      <div className="content-card light-card proj-list" style={{ ...fa(r, 1), ...(vue === "l" ? { display: "none" } : {}) }}>
         {tous.map((w, i) => <div key={w.title} className={"proj-item" + (!f || PG_CAT[w.title].includes(f) ? "" : " pf-hide")} data-n={String(i + 1).padStart(2, '0')}><ProjectCard project={w} isCreative boxed onPdf={onPdf} curCat={f ? f.replace("cat:", "") : "All"} /></div>)}
       </div>
+      <SuiteCrea cle="" go={go} />
     </div>);
 }
-function CreativeDirection({ onPdf, onGalerie }) {
-  return <ProjetsGrille onPdf={onPdf} />;
+function CreativeDirection({ onPdf, go }) {
+  return <ProjetsGrille onPdf={onPdf} go={go} />;
 }
 function Studies({ onPdf }) {
   return <PageSection title="Studies" sub="Research is the ground on which every project stands. Each study draws on art history, mythology, philosophy, anthropology and the sociology of luxury, and returns to the primary sources (archives, treatises, myths and works of art) to retrace the meaning of an adornment or a symbol across centuries and cultures. From this patient inquiry emerges a body of knowledge that a Maison can claim as its own, giving a brand or a collection the depth and legitimacy of its origins, and offering creation a foundation it can build upon for years to come." items={STUDY_WORKS} isCreative={false} onPdf={onPdf} sansFiltres />;
 }
-function Conferences({ onPdf }) {
-  return <PageSection title="Conferences" sub="Conferences bring research before an audience. From the research and the writing to the programme and the event itself, each is conceived for its place and its public: a cycle of four conferences for Cartier in Hong Kong, and a conference on Japonism in Paris with Cartier and Sorbonne University." items={CONF_WORKS} isCreative={false} onPdf={onPdf} sansFiltres crea />;
+const CONF_INTRO = "Conferences bring research before an audience. From the research and the writing to the programme and the event itself, each is conceived for its place and its public: a cycle of four conferences for Cartier in Hong Kong, and a conference on Japonism in Paris with Cartier and Sorbonne University.";
+function Conferences({ onPdf, go }) {
+  const tr = useT(), c = useCP(), lang = React.useContext(LangContext), r = useReveal(3, 90), [inv, setInv] = useState(null);
+  const secs = [c("cycle"), c("prog"), c("mission")], U = ["ukiyo-04-invitation.jpg", "ukiyo-01-programme.jpg", "ukiyo-02-conferenciers.jpg"];
+  return (
+    <div className="page-wrap catpage" style={{ maxWidth: "1180px", margin: "72px auto 0", padding: "80px 32px 120px" }}>
+      <div style={fa(r, 0)}><TeteCrea nom={creaNom("Conferences", lang) || tr("Conferences")} texte={tr(CONF_INTRO)} secs={secs} /></div>
+      <div style={fa(r, 2)}>
+        <SecPlus id="cs-0" titre={secs[0]} intro={tr(unProjet("Living Heritage Conferences").text)}>
+          <LegProjet titre="Living Heritage Conferences" />
+          <div className="cf">{CP.CONFS.map((x, i) => <article key={i}><img src={x.img} alt="" loading="lazy" /><h4><small>{c("conf")} {i + 1}</small>{c(x.n)}</h4><ul>{x.p.map((y, k) => <li key={k}>{c(y)}</li>)}</ul><button className="lp-b" onClick={() => onPdf(x.pdf, c(x.n))}>{c("lire")}</button></article>)}</div>
+        </SecPlus>
+        <SecPlus id="cs-1" titre={secs[1]} intro={tr(unProjet("Ukiyo-e: Art & Philosophy Conference").text)}>
+          <LegProjet titre="Ukiyo-e: Art & Philosophy Conference" />
+          <div className="uk"><img src={U[0]} alt="" loading="lazy" onClick={() => setInv(0)} /><div><div className="tb tb-h">{CP.UKIYO.map(([h, a, b], i) => <div key={i}><h4>{c(h)}</h4><p><b>{c(a)}</b>{b && <><br />{c(b)}</>}</p></div>)}</div><button className="lp-b" onClick={() => setInv(0)}>{c("invit")}</button></div></div>
+        </SecPlus>
+        <Mission quoi="Conferences" id="cs-2" />
+        <SuiteCrea cle="Conferences" go={go} />
+      </div>
+      {inv !== null && <Gallery images={U} label={c("invit")} start={inv} onClose={() => setInv(null)} />}
+    </div>);
 }
 
 /* 21 décembre 2026 : Research = la Bibliothèque de recherche (bibliotheque/), affichée sous la vraie barre de menu du site. */
@@ -4433,7 +4572,8 @@ function AlphaVideo({ src, on, edge }) {
   return <><video ref={vd} src={src} muted loop playsInline preload={window.matchMedia('(hover: none)').matches ? "none" : "auto"} style={{ display: 'none' }} /><canvas ref={cv} /></>;
 }
 
-function TextsEssays() {
+function TextsEssays({ go }) {
+  const c = useCP();
   const lang = React.useContext(LangContext);
   const r = useReveal(TEXTS.length + 1, 60);
   const tr = useT();
@@ -4456,20 +4596,6 @@ function TextsEssays() {
   const gMount = src => grow.src === src || outs.includes(src);
   useEffect(() => { ['grow-nympheas.svg','grow-rousseau.svg','grow-hephaistos.webp','grow-sphere.webp','grow-venus.webp','grow-bijou.webp','grow-basquiat.webp','wash-a.webp','wash-b.webp'].concat(TEXTS.map(a => a.grow).filter(g => g && /\.(png|webp|jpe?g|svg)$/.test(g))).forEach(u => { const i = new Image(); i.decoding = 'async'; i.src = u; }); }, []);
 
-  useEffect(() => {
-    document.body.classList.add('paper');
-    document.body.style.background = '#ede5d6'; document.body.style.transition = 'background-color .7s ease';
-    const style = document.createElement('style');
-    style.id = 'paper-bg';
-    style.textContent = 'body::before { opacity: 0 !important; } #root, #root > div { background: transparent !important; } .glass-nav { background: rgba(0,0,0,0.72) !important; }';
-    document.head.appendChild(style);
-    document.querySelectorAll('nav button, nav span, nav a').forEach(el => { el.style.color = 'rgb(210,200,180)'; });
-    return () => {
-      document.body.style.background = '';
-      document.body.classList.remove('paper');
-      document.getElementById('paper-bg')?.remove();
-    };
-  }, []);
   const sizes = [
     {col:'span 2',row:'span 2'},
     {col:'span 1',row:'span 1'},
@@ -4513,7 +4639,7 @@ function TextsEssays() {
         : <div key={a.grow} className={"wgrow g-tree" + (grow.on && grow.src === a.grow ? " on" : "")}><img className="wcm" src={a.grow} alt="" /></div>)}
         </>, document.body)}
       <div style={fa(r, 0)}>
-        <TeteCrea nom={creaNom("Writing", lang) || tr("Writing")} texte={tr("Art criticism and essays, from Géricault to Turrell")} />
+        <TeteCrea nom={creaNom("Writing", lang) || tr("Writing")} texte={c(CP.ECRIT)} />
       </div>
       <div className="wgrid" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gridAutoRows: "300px", gridAutoFlow: "row dense", background: "#ede5d6", outline: "0.6px solid rgba(24,20,16,0.85)", position: "relative" }}>
         {TEXTS.map((article, i) => {
@@ -4547,6 +4673,7 @@ function TextsEssays() {
           );
         })}
       </div>
+      <div className="catpage ec-b"><IndexTextes ouvrir={setActive} /><Mission quoi="Writing" /><SuiteCrea cle="Writing" go={go} /></div>
     </div>
   );
 }
@@ -4716,8 +4843,8 @@ const SIZE_KEYS = { va: { 'visual-05': 2, 'visual-06': 2, 'visual-09': 2, 'visua
 const withSize = (its, map) => its.map(it => { const n = (it.src || it.video || it.poster || ''); const k = Object.keys(map || {}).find(k => n.includes(k)); return k ? { ...it, w: map[k] } : it; });
 const MD_KEYS = ["origin-talking-gem.mp4", "origin-sym-a.mp4", "origin-sym-b.mp4", "origin-sym-b-text.mp4", "origin-travelling.mp4", "origin-craftsmanship.mp4", "origin-mtm-a.mp4", "origin-mtm-b.mp4", "origin-mtm-c.mp4"], MD_SPLIT = { d: [1, 3, 2, 3], m: [1, 2, 1, 2, 1, 2] };
 const byKeys = (its, keys) => { const ix = it => { const n = (it.src || it.video || it.poster || ''); const i = keys.findIndex(k => n.includes(k)); return i < 0 ? 99 : i; }; const r = its.map((it, j) => [it, j]); r.sort((a, b) => ix(a[0]) - ix(b[0]) || a[1] - b[1]); return r.map(x => x[0]); };
-function CategoryPage({ cat, onCat }) {
-  const tr = useT();
+function CategoryPage({ cat, onCat, go }) {
+  const tr = useT(), c = useCP(), [doc, setDoc] = useState(null);
   const r = useReveal(3, 90);
   const items = React.useMemo(() => catMedia(cat), [cat]);
   const [sub, setSub] = useState("All Films");
@@ -4727,7 +4854,7 @@ function CategoryPage({ cat, onCat }) {
   const [gal, setGal] = useState(null);
   const imgs = items.filter(i => !i.video);
   const open = it => { if (it.video) setVid(it); else setGal(imgs.indexOf(it)); };
-  const lang = React.useContext(LangContext), secs = { Film: ["Brand Stories", "Motion Design", "Artistic Film"], Editorial: ["Art Books", "Brand Publications", "Illustration", "Visual Art"], "Brand Identity": ["Brand Platform", "Visual Language", "The Stone", "Digital Experience", "Publications", "Films & Motion", "Campaigns"], "Digital Worlds": ["The Mythological Labyrinth", "Living Heritage Cosmogony"] }[cat];
+  const lang = React.useContext(LangContext), secs = { Film: ["Brand Stories", "Motion Design", "Artistic Film"], Editorial: ["Art Books", "Brand Publications", "Illustration", "Visual Art"], "Brand Identity": ["Brand Platform", "Visual Language", "The Stone", "Digital Experience", "Publications", "Films & Motion", "Campaigns"], "Digital Worlds": ["The Mythological Labyrinth", "Living Heritage Cosmogony"], Installation: [] }[cat].concat(cat === "Editorial" ? [c("cartes")] : cat === "Installation" ? ["Voyage through the Diamond Realm", c("etapes"), c("presse")] : [], c("mission"));
   return (
     <div className="page-wrap catpage" style={{ maxWidth: "1180px", margin: "72px auto 0", padding: "80px 32px 120px" }}>
       <div style={fa(r, 0)}><TeteCrea nom={creaNom("cat:" + cat, lang) || tr(cat)} texte={tr(CAT_INTRO[cat])} secs={secs} /></div>
@@ -4736,24 +4863,28 @@ function CategoryPage({ cat, onCat }) {
             <section key={sc} id={"cs-" + secs.indexOf(sc === "Brand Film" ? "Brand Stories" : sc)} className="cat-sec">
               <div className="cat-sec-h"><h3>{secNom(sc === "Brand Film" ? "Brand Stories" : sc, lang, tr)}</h3></div>
               <p className="bi-d">{tr(SUB_DESC[sc === "Brand Film" ? "Brand Stories" : sc])}</p>
+              <LegProjet titre={sc === "Brand Film" ? "Diamond Cutting & Polishing Films" : sc === "Motion Design" ? "ORIGIN Brand Identity" : "Voyage through the Diamond Realm"} />
               {sc === "Artistic Film" ? <>
                 {[[1, "Geology"], [2, "Desert Diamonds"], [3, "River Diamonds"], [4, "Ice Diamonds"], [5, "Cosmic Diamonds"]].map(([n, t], j) => { const ci = its.filter(it => !(it.cap || "").startsWith("The Panther") && voyCh(it) === n); return ci.length ? <React.Fragment key={n}>{j > 0 && <div className="cat-thin" />}<p className="ch-h"><em>{tr(t)}</em></p><div className="catwall"><Collage items={ci} onOpen={open} film /></div></React.Fragment> : null; })}
                 {(() => { const ci = its.filter(it => !(it.cap || "").startsWith("The Panther") && !voyCh(it)); return ci.length ? <><div className="cat-thin" /><div className="catwall"><Collage items={ci} onOpen={open} film /></div></> : null; })()}
-                {its.some(it => (it.cap || "").startsWith("The Panther")) && <><div className="cat-thin" /><p className="ch-h"><em>{tr("The Panther Myth")}</em> · {tr("a film on the myth of the panther")}</p><div className="catwall"><Collage items={its.filter(it => (it.cap || "").startsWith("The Panther"))} onOpen={open} film /></div></>}
+                {its.some(it => (it.cap || "").startsWith("The Panther")) && <><div className="cat-thin" /><LegProjet titre="The Panther Myth Film" /><div className="catwall"><Collage items={its.filter(it => (it.cap || "").startsWith("The Panther"))} onOpen={open} film /></div></>}
               </> : <div className="catwall">{sc === "Motion Design" ? <Collage items={byKeys(its, MD_KEYS)} onOpen={open} film keep split={MD_SPLIT} /> : <Collage items={its} onOpen={open} film hero={sc === "Brand Film" ? /antwerp/ : null} />}</div>}
+              {sc !== "Artistic Film" && <div className="fl"><span>{c("films")}</span>{unProjet(sc === "Brand Film" ? "Diamond Cutting & Polishing Films" : "ORIGIN Brand Identity").mosaics[0].items.filter(x => x.video && x.label && (sc === "Brand Film" || MD_KEYS.includes(x.video))).map(x => <button key={x.video} onClick={() => setVid({ video: x.video, ar: x.ar, cap: x.label })}>{(CP.VILLES[lang] || {})[x.label] || tr(x.label)}</button>)}</div>}
             </section>) : null; })}</div>
         : cat === "Editorial"
         ? <div style={fa(r, 2)}>{[["Art Books", /^book-/], ["Brand Publications", /^obook-/], ["Illustration", /^lab-ill-/], ["Visual Art", /^visual-/]].map(([h, re]) => { const its = items.filter(it => re.test(it.src || it.poster || "")); return its.length ? (
             <section key={h} id={"cs-" + secs.indexOf(h)} className="cat-sec">
               <div className="cat-sec-h"><h3>{secNom(h, lang, tr)}</h3></div>
               <p className="bi-d">{tr(SUB_DESC[h])}</p>
+              <LegProjet titre={{ "Art Books": "Art Book on the Origins of Diamonds", "Brand Publications": "ORIGIN Brand Identity", "Illustration": "Mythological Labyrinth Metaverse", "Visual Art": "Art Book on the Origins of Diamonds" }[h]} />
               {h === "Art Books" ? <><p className="bp-t">Voyage through the Diamond Realm · <em>{tr("The Art Book")}</em></p><div className="bp-wrap"><Book3D cover="vab-cover.jpg" coverRelief="vab-cover-relief.jpg" coverFoil="vab-cover-foil.png" coverBump={0.012} cloth={0x7a654e} edge="silver" gildOnly foilMasks group="ed" ratio={496.063 / 311.811} pages={[{s:"vab-001.jpg"}, {s:"vab-002.jpg",u:[0,.5]}, {s:"vab-002.jpg",u:[.5,1],ag:1}, {s:"vab-004.jpg",u:[0,.5]}, {s:"vab-004.jpg",u:[.5,1]}, {s:"vab-005.jpg",u:[0,.53302]}, {s:"vab-005.jpg",u:[.53302,1],c:1}, {s:"vab-006.jpg",u:[0,.46698],c:1}, {s:"vab-006.jpg",u:[.46698,1],ag:1}, {s:"vab-007.jpg",u:[0,.5],ag:1}, {s:"vab-007.jpg",u:[.5,1]}, {s:"vab-008.jpg",u:[0,.5]}, {s:"vab-008.jpg",u:[.5,1]}, {s:"vab-010.jpg",u:[0,.5]}, {s:"vab-010.jpg",u:[.5,1]}, {s:"vab-011.jpg",u:[0,.5]}, {s:"vab-011.jpg",u:[.5,1],ag:1}, {s:"vab-012.jpg",u:[0,.53302],ag:1}, {s:"vab-012.jpg",u:[.53302,1],c:1}, {s:"vab-013.jpg",u:[0,.46698],c:1}, {s:"vab-013.jpg",u:[.46698,1]}, {s:"vab-014.jpg",u:[0,.5]}, {s:"vab-014.jpg",u:[.5,1]}, {s:"vab-015.jpg",u:[0,.5]}, {s:"vab-015.jpg",u:[.5,1],ag:1}, {s:"vab-016.jpg",u:[0,.5],ag:1}, {s:"vab-016.jpg",u:[.5,1]}, {s:"vab-017.jpg",u:[0,.5]}, {s:"vab-017.jpg",u:[.5,1],ag:1}, {s:"vab-020.jpg",u:[0,.53302]}, {s:"vab-020.jpg",u:[.53302,1],c:1}, {s:"vab-021.jpg",u:[0,.46698],c:1}, {s:"vab-021.jpg",u:[.46698,1],ag:1}, {s:"vab-022.jpg",u:[0,.5],ag:1}, {s:"vab-022.jpg",u:[.5,1]}, {s:"vab-023.jpg",u:[0,.5]}, {s:"vab-023.jpg",u:[.5,1]}, {s:"vab-026.jpg",u:[0,.5]}, {s:"vab-026.jpg",u:[.5,1],ag:1}, {s:"vab-027.jpg",u:[0,.53302],ag:1}, {s:"vab-027.jpg",u:[.53302,1],c:1}, {s:"vab-028.jpg",u:[0,.46698],c:1}, {s:"vab-028.jpg",u:[.46698,1]}, {s:"vab-029.jpg",u:[0,.5]}, {s:"vab-029.jpg",u:[.5,1]}, {s:"vab-030.jpg",u:[0,.5]}, {s:"vab-030.jpg",u:[.5,1],ag:1}, {s:"vab-031.jpg",u:[0,.5],ag:1}, {s:"vab-031.jpg",u:[.5,1]}, {s:"vab-032.jpg",u:[0,.5]}, {s:"vab-032.jpg",u:[.5,1],ag:2}, {s:"vab-035.jpg",u:[0,.53302]}, {s:"vab-035.jpg",u:[.53302,1],c:1}, {s:"vab-036.jpg",u:[0,.46698],c:1}, {s:"vab-036.jpg",u:[.46698,1],ag:2}, {s:"vab-037.jpg",u:[0,.5],ag:2}, {s:"vab-037.jpg",u:[.5,1]}, {s:"vab-038.jpg",u:[0,.5]}, {s:"vab-038.jpg",u:[.5,1]}, {s:"vab-041.jpg",u:[0,.5]}, {s:"vab-041.jpg",u:[.5,1],ag:2}, {s:"vab-042.jpg",u:[0,.53302],ag:2}, {s:"vab-042.jpg",u:[.53302,1],c:1}, {s:"vab-043.jpg",u:[0,.46698],c:1}, {s:"vab-043.jpg",u:[.46698,1]}, {s:"vab-044.jpg",u:[0,.5]}, {s:"vab-044.jpg",u:[.5,1]}, {s:"vab-045.jpg",u:[0,.5]}, {s:"vab-045.jpg",u:[.5,1],ag:2}, {s:"vab-049.jpg",u:[0,.5]}, {s:"vab-049.jpg",u:[.5,1]}, {s:"vab-054.jpg",u:[0,.5]}, {s:"vab-054.jpg",u:[.5,1]}, {s:"vab-056.jpg",u:[0,.5]}, {s:"vab-056.jpg",u:[.5,1]}, {s:"vab-057.jpg",u:[0,.53302]}, {s:"vab-057.jpg",u:[.53302,1],c:1}, {s:"vab-058.jpg",u:[0,.46698],c:1}, {s:"vab-058.jpg",u:[.46698,1]}, {s:"vab-061.jpg",u:[0,.5]}, {s:"vab-061.jpg",u:[.5,1]}, {s:"vab-062.jpg",u:[0,.5]}, {s:"vab-062.jpg",u:[.5,1],ag:1}, {s:"vab-064.jpg",u:[0,.5]}, {s:"vab-064.jpg",u:[.5,1]}, {s:"vab-065.jpg",u:[0,.53302]}, {s:"vab-065.jpg",u:[.53302,1],c:1}, {s:"vab-066.jpg",u:[0,.46698],c:1}, {s:"vab-066.jpg",u:[.46698,1],ag:1}, {s:"vab-067.jpg",u:[0,.5],ag:1}, {s:"vab-067.jpg",u:[.5,1]}, {s:"vab-070.jpg",u:[0,.5]}, {s:"vab-070.jpg",u:[.5,1]}, {s:"vab-071.jpg",u:[0,.5]}, {s:"vab-071.jpg",u:[.5,1],ag:1}, {s:"vab-072.jpg",u:[0,.53302],ag:1}, {s:"vab-072.jpg",u:[.53302,1],c:1}, {s:"vab-073.jpg",u:[0,.46698],c:1}, {s:"vab-073.jpg",u:[.46698,1]}, {s:"vab-075.jpg",u:[0,.5]}, {s:"vab-075.jpg",u:[.5,1],ag:1}, {s:"vab-076.jpg",u:[0,.5],ag:1}, {s:"vab-076.jpg",u:[.5,1]}, {s:"vab-077.jpg"}]} /><div className="bp-pdf"><PdfViewer url="voyage-art-book.pdf" /></div></div><div className="catwall" style={{ marginTop: 28 }}><Collage items={its} onOpen={open} film keep split={{ d: [3], m: [1, 2] }} /></div></> : h === "Illustration" ? <div className="catwall"><Collage items={its.map(it => { const k = (it.src.match(/lab-ill-(\w+)/) || [])[1]; return k ? { ...it, src: "lab-paper-" + k + ".jpg", full: "lab-paper-" + k + ".jpg", ar: LABPAPER[k] } : it; })} onOpen={open} film /></div> : h === "Brand Publications"
                 ? <><p className="bp-t">ORIGIN <i>by</i> De Beers Group · <em>{tr("The Book")}</em></p><div className="bp-wrap"><Book3D group="ed" cover="obook-p00.jpg" inside="obook-p01.jpg" insideBack="obook-p40.jpg" foil={false} pages={OBOOK_PAGES} /><div className="bp-pdf"><PdfViewer url="origin-book.pdf" /></div></div><p className="bp-t" style={{ marginTop: 56 }}>ORIGIN <i>by</i> De Beers Group · <em>{tr("The Art Notebook")}</em></p><div className="bp-wrap"><Book3D group="ed" cover="anb-001.jpg" cloth={0xa98b66} ratio={510.236 / 325.984} pages={["anb-002.jpg", "anb-003.jpg", "anb-004.jpg", "anb-015.jpg", "anb-016.jpg", "anb-017.jpg", "anb-018.jpg", "anb-035.jpg", "anb-036.jpg", "anb-049.jpg", "anb-050.jpg", "anb-067.jpg", "anb-068.jpg", "anb-079.jpg", "anb-080.jpg", "anb-081.jpg", "anb-082.jpg", "anb-099.jpg", "anb-100.jpg", "anb-131.jpg", "anb-132.jpg", "anb-143.jpg", "anb-144.jpg", "anb-146.jpg"]} /><div className="bp-pdf"><PdfViewer url="origin-notebook.pdf" /></div></div></>
                 : <div className="catwall"><Collage items={h === "Visual Art" ? withSize(byKeys(its, ORD_KEYS.va), SIZE_KEYS.va) : its} onOpen={open} film keep={h === "Visual Art"} minH={h === "Visual Art" ? 270 : undefined} /></div>}
-            </section>) : null; })}</div>
+            </section>) : null; })}
+            <SecPlus id={"cs-" + (secs.length - 2)} titre={c("cartes")} intro={tr(unProjet("Living Heritage Tarot").text)}><LegProjet titre="Living Heritage Tarot" /><div className="ta">{["tarot-00-mat.jpg", "tarot-01-artisan.jpg"].map(x => <img key={x} src={x} alt="" loading="lazy" />)}</div></SecPlus></div>
         : cat === "Brand Identity"
         ? <div style={fa(r, 2)}>
-            <div className="bi-head"><h3>ORIGIN <i>by</i> De Beers Group</h3><p>{tr("ORIGIN gives every natural diamond the story of the place it was born. Its visual universe was shaped here from the ground up, beginning with the brand platform and its photographic language and reaching the digital experience, the publications and the films.")}</p></div>
+            <div className="bi-head"><h3>ORIGIN <i>by</i> De Beers Group</h3><p>{tr("ORIGIN gives every natural diamond the story of the place it was born. Its visual universe was shaped here from the ground up, beginning with the brand platform and its photographic language and reaching the digital experience, the publications and the films.")}</p><LegProjet titre="ORIGIN Brand Identity" sansNom /></div>
             {[[1, "Brand Platform", "The grammar of a brand, from which everything else follows."], [2, "Visual Language", "A visual signature recognisable at first glance."], [3, "The Stone", "Each creation portrayed as the protagonist of its own image."], [4, "Digital Experience", "A brand's story, made to be discovered at the touch of a screen."], [5, "Publications", "Pages that carry a brand into the hand."], [6, "Films & Motion", "The brand, set in motion from the first frame to the last."], [7, "Campaigns", "Campaigns illustrated and set in motion for each season."]].map(([n, h, d]) => { const its = items.filter(it => it.sec === n); return its.length ? (
             <section key={h} id={"cs-" + secs.indexOf(h)} className="cat-sec">
               <div className="cat-sec-h"><h3><span className="bi-n">{String(n).padStart(2, "0")}</span>{secNom(h, lang, tr)}</h3></div>
@@ -4770,10 +4901,19 @@ function CategoryPage({ cat, onCat }) {
         ? <div style={fa(r, 2)}>{[["The Mythological Labyrinth", "Mythological"], ["Living Heritage Cosmogony", "Living Heritage"]].map(([h, k]) => { const its = items.filter(it => (it.cap || "").startsWith(k)); return its.length ? (
             <section key={h} id={"cs-" + secs.indexOf(h)} className="cat-sec">
               <div className="cat-sec-h"><h3>{secNom(h, lang, tr)}</h3></div>
-              <p className="bi-d">{tr(SUB_DESC[h])}</p>
+              <p className="bi-d">{tr(unProjet(h === "Living Heritage Cosmogony" ? h : "Mythological Labyrinth Metaverse").text)}</p>
+              <LegProjet sansNom titre={h === "Living Heritage Cosmogony" ? h : "Mythological Labyrinth Metaverse"} />
               <div className="catwall"><Collage items={its} onOpen={open} film /></div>
+              <h4 className="so">{c(h === "Living Heritage Cosmogony" ? "iles" : "jardins")}</h4>
+              <Tableau cls={h === "Living Heritage Cosmogony" ? "tb-3" : "tb-4"} rows={(h === "Living Heritage Cosmogony" ? CP.ILES : CP.MONDES).map(([a, b]) => [c(a), c(b)])} />
+              {h !== "Living Heritage Cosmogony" && <div className="de">{["worlds", "pagoda", "fertility", "palace", "boat", "crypt"].map(x => <img key={x} src={"lab-ill-" + x + ".png"} alt="" loading="lazy" style={{ flex: LABPAPER[x] + " 1 0" }} />)}</div>}
+              <button className="lp-b" onClick={() => setDoc(h === "Living Heritage Cosmogony" ? ["lhc-journal.pdf", c("journal")] : ["labyrinth-creative-direction.pdf", c("dossier")])}>{c(h === "Living Heritage Cosmogony" ? "journal" : "dossier")}</button>
             </section>) : null; })}</div>
-        : <div className="catwall" style={fa(r, 2)}><Collage key={cat + sub} items={cat === "Film" && sub === "Motion Design" ? byKeys(shown, MD_KEYS) : shown} onOpen={open} film keep split={cat === "Film" && sub === "Motion Design" ? MD_SPLIT : cat === "Installation" ? { d: [3, 3], m: [2, 2, 2] } : undefined} /></div>}
+        : <div style={fa(r, 2)}><section id="cs-0" className="cat-sec"><div className="cat-sec-h"><h3>{tr("Voyage through the Diamond Realm")}</h3></div><p className="bi-d">{tr(unProjet("Voyage through the Diamond Realm").text)}</p><LegProjet sansNom titre="Voyage through the Diamond Realm" /><div className="catwall"><Collage key={cat + sub} items={cat === "Film" && sub === "Motion Design" ? byKeys(shown, MD_KEYS) : shown} onOpen={open} film keep split={cat === "Film" && sub === "Motion Design" ? MD_SPLIT : cat === "Installation" ? { d: [3, 3], m: [2, 2, 2] } : undefined} /></div></section>
+            <SecPlus id="cs-1" titre={c("etapes")}><div className="tb tb-h">{CP.ETAPES.map(([d, a, b], i) => <div key={i}><h4>{c(d)}</h4><p><b>{c(a)}</b><br />{c(b)}</p></div>)}</div></SecPlus>
+            <SecPlus id="cs-2" titre={c("presse")}><Presse /></SecPlus></div>}
+      <div style={fa(r, 2)}><Mission quoi={cat} id={"cs-" + (secs.length - 1)} /><SuiteCrea cle={"cat:" + cat} go={go} /></div>
+      {doc && <PdfModal url={doc[0]} label={doc[1]} onClose={() => setDoc(null)} />}
       {vid && <VideoModal url={vid.video} ratio={vid.yt ? '16 / 9' : (vid.ar < 1 ? '9 / 16' : '16 / 9')} label={vid.cap} onClose={() => setVid(null)} />}
       {gal !== null && <Gallery images={imgs.map(i => i.full || i.src)} label={tr(cat)} start={gal} onClose={() => setGal(null)} />}
     </div>
@@ -4828,11 +4968,14 @@ function Astres({ page }) {
     const R = 40, c = 100, rx = (R * Math.abs(Math.cos(2 * Math.PI * f))).toFixed(2), wax = f < .5, gib = f > .25 && f < .75;
     const lit = m.current.querySelector('.lit'); if (lit) lit.setAttribute('d', 'M' + c + ' ' + (c - R) + ' A' + R + ' ' + R + ' 0 0 ' + (wax ? 1 : 0) + ' ' + c + ' ' + (c + R) + ' A' + rx + ' ' + R + ' 0 0 ' + (wax ? (gib ? 1 : 0) : (gib ? 0 : 1)) + ' ' + c + ' ' + (c - R) + 'Z');
     const halo = m.current.querySelector('.halo'); if (halo) halo.setAttribute('opacity', (.25 + .75 * (1 - Math.cos(2 * Math.PI * f)) / 2).toFixed(2));
-    const place = (el, t, o, k) => { const W = window.innerWidth, H = window.innerHeight, a = Math.PI * (1 - t * .8); el.style.transform = 'translate(' + Math.round(W / 2 + (W / 2 - el.offsetWidth * .2 - 20) * Math.cos(a)) + 'px,' + Math.round(H * .87 - Math.min(H * .52, W * .9) * Math.sin(a)) + 'px)'; el.style.opacity = (o * k).toFixed(3); };
+    const place = (el, t, o, k, q) => { const W = window.innerWidth, H = window.innerHeight;
+      /* Création, sur ordinateur : la marge de gauche, du bas vers le haut ; la lune laisse sa place au soleil au milieu de la page, rien ne les cache */
+      if (W > 760 && document.documentElement.classList.contains('cr')) { const g = Math.max(40, (document.documentElement.clientWidth - 1176) / 2), z = Math.min(1, (g - 14) / 72); el.style.transform = 'translate(' + Math.round(g / 2) + 'px,' + Math.round(H * .85 - (H * .85 - 272) * q) + 'px) scale(' + z.toFixed(3) + ')'; el.style.opacity = (o * k).toFixed(3); return; }
+      const a = Math.PI * (1 - t * .8); el.style.transform = 'translate(' + Math.round(W / 2 + (W / 2 - el.offsetWidth * .2 - 20) * Math.cos(a)) + 'px,' + Math.round(H * .87 - Math.min(H * .52, W * .9) * Math.sin(a)) + 'px)'; el.style.opacity = (o * k).toFixed(3); };
     let tick = false;
-    const upd = () => { tick = false; const max = document.body.scrollHeight - window.innerHeight; const J = window.__jour, sy = window.scrollY, mi = J && (J.a + J.b) / 2; const p = J ? (sy < mi ? .48 * Math.max(0, sy) / Math.max(1, mi) : .48 + .52 * Math.min(1, (sy - mi) / Math.max(1, max - mi))) : max > 0 ? Math.min(window.scrollY / Math.max(max, 3200), 1) : 0;
-      const tm = Math.min(1, p / .44), ts = Math.min(1, Math.max(0, (p - .52) / .48));
-      place(m.current, tm, p < .44 ? Math.min(1, (1 - tm) / .3) : 0, .9); place(su.current, ts, p > .52 ? Math.min(1, ts / .25) : 0, .38); };
+    const upd = () => { tick = false; if (!m.current || !su.current) return; const max = document.body.scrollHeight - window.innerHeight; const J = window.__jour, sy = window.scrollY, mi = J && (J.a + J.b) / 2; const p = J ? (sy < mi ? .48 * Math.max(0, sy) / Math.max(1, mi) : .48 + .52 * Math.min(1, (sy - mi) / Math.max(1, max - mi))) : max > 0 ? Math.min(window.scrollY / (document.documentElement.classList.contains('cr') ? max : Math.max(max, 3200)), 1) : 0;
+      const cr = document.documentElement.classList.contains('cr'), lg = cr && window.innerWidth > 760, tm = Math.min(1, p / .44), ts = Math.min(1, Math.max(0, (p - .52) / .48)), f = Math.min(1, Math.max(0, (p - .42) / .14));
+      place(m.current, tm, lg ? 1 - f : p < .44 ? Math.min(1, (1 - tm) / .3) : 0, .9, p); place(su.current, ts, lg ? f : p > .52 ? Math.min(1, ts / .25) : 0, cr ? .95 : .38, p); };
     const on = () => { if (!tick) { tick = true; requestAnimationFrame(upd); } };
     window.addEventListener('scroll', on, { passive: true }); window.addEventListener('resize', on); upd();
     return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); };
@@ -4850,8 +4993,13 @@ function App() {
   /* l'ancienne adresse de la page des créations mène toujours à elle, sous son nouveau nom */
   useEffect(() => { const p = location.pathname.replace(/\/+$/, ""), v = p === "/creative-direction" ? "/creation" : p === "/strategy/conferences" || p === "/research/conferences" ? "/conferences" : null; if (v) history.replaceState(history.state, "", v + location.search + location.hash); }, []);
   useEffect(() => { const b = document.body.classList; b.toggle('rga', page === "Profile" || page === "Agence" || page === "About" || page === "Strategy"); const f = () => b.toggle('rg-bas', window.scrollY > 60); f(); window.addEventListener('scroll', f, { passive: true }); window.dispatchEvent(new Event('scroll')); return () => { window.removeEventListener('scroll', f); }; }, [page]);
-  /* Création : la feuille claire et la barre de l'accueil sur toutes ses pages */
-  React.useLayoutEffect(() => { document.documentElement.classList.toggle('cr-jo', page === 'Direction' || page === 'Conferences' || page === 'Writing' || String(page).startsWith('cat:')); }, [page]);
+  /* Création : la feuille claire de l'accueil le jour (cr-jo), la chapelle de nuit pour la lecture de nuit (cr-nu). Ailleurs, html.nuit suffit (registre.css, fin). Le choix est gardé d'une visite à l'autre */
+  const [lit, setLit] = useState(() => { try { return localStorage.getItem('lecture-nuit') === '1'; } catch (e) { return false; } });
+  /* l'accueil et la Recherche restent toujours de jour (Laura-Rachel, 2 janvier 2027, 17 h 48) */
+  const jourSeul = page === 'Profile' || page === 'Research' || page === 'Studies', nuit = lit && !jourSeul;
+  useEffect(() => { try { localStorage.setItem('lecture-nuit', lit ? '1' : '0'); } catch (e) {} }, [lit]);
+  const changeNuit = () => { const f = () => ReactDOM.flushSync(() => setLit(n => !n)); if (document.startViewTransition && !window.matchMedia("(prefers-reduced-motion:reduce)").matches) document.startViewTransition(f); else f(); };
+  React.useLayoutEffect(() => { const c = document.documentElement.classList, cr = page === 'Direction' || page === 'Conferences' || page === 'Writing' || String(page).startsWith('cat:'); c.toggle('nuit', nuit); c.toggle('cr', cr); c.toggle('cr-jo', cr && !nuit); c.toggle('cr-nu', cr && nuit); window.dispatchEvent(new Event('scroll')); window.dispatchEvent(new Event('resize')); }, [page, nuit]);
   useEffect(() => { document.title = TITLES[page] || "Di Fiorini"; }, [page]);
   const [pdfUrl, setPdfUrl] = useState(null);
   const [pdfLabel, setPdfLabel] = useState('');
@@ -4861,20 +5009,20 @@ function App() {
     <LangContext.Provider value={lang}>
     <div style={{ minHeight: "100vh" }}>
       {pdfUrl && <PdfModal url={pdfUrl} label={pdfLabel} onClose={() => setPdfUrl(null)} />}
-      <Nav current={page} onChange={setPage} lang={lang} setLang={setLang} />
-      {(page === "Profile" || page === "Agence" || page === "About" || page === "Direction" || page === "Studies" || page === "Conferences" || String(page).startsWith("cat:")) && <><Astres page={page} /><LuneFiche /></>}
+      <Nav current={page} onChange={setPage} lang={lang} setLang={setLang} nuit={nuit} changeNuit={jourSeul ? null : changeNuit} />
+      {(page === "Profile" || page === "Agence" || page === "About" || page === "Direction" || page === "Studies" || page === "Conferences" || page === "Writing" || String(page).startsWith("cat:")) && <><Astres page={page} /><LuneFiche /></>}
       <div className="site-main"><Transition page={page}>
         {page === "Profile" && <Accueil onNav={setPage} />}
-        {page === "Agence" && (DIR30 ? <Page30 onNav={setPage} /> : <PageDirection />)}
+        {page === "Agence" && (DIR30 ? <Page30 onNav={setPage} /> : DIRV ? <DirReunie v={DIRV} onNav={setPage} /> : <PageDirection />)}
         {page === "About" && <About />}
-        {page === "Direction" && <CreativeDirection onPdf={(url, label) => { setPdfUrl(url); setPdfLabel(label); }} onGalerie={c => { setPage("cat:" + c); window.scrollTo({ top: 0, behavior: "smooth" }); }} />}
+        {page === "Direction" && <CreativeDirection onPdf={(url, label) => { setPdfUrl(url); setPdfLabel(label); }} go={setPage} />}
         {page === "Strategy" && <Strategie onNav={setPage} />}
         {page === "Studies" && <Studies onPdf={(url, label) => { setPdfUrl(url); setPdfLabel(label); }} />}
-        {page === "Conferences" && <Conferences onPdf={(url, label) => { setPdfUrl(url); setPdfLabel(label); }} />}
+        {page === "Conferences" && <Conferences go={setPage} onPdf={(url, label) => { setPdfUrl(url); setPdfLabel(label); }} />}
         {page === "Research" && <ResearchLibrary />}
-        {page === "Writing" && <TextsEssays />}
+        {page === "Writing" && <TextsEssays go={setPage} />}
         {page === "Perspectives" && <Perspectives onNav={setPage} />}
-        {page.startsWith("cat:") && <CategoryPage cat={page.slice(4)} onCat={c => { setPage(c === "All" ? "Direction" : "cat:" + c); window.scrollTo({ top: 0, behavior: "smooth" }); }} />}
+        {page.startsWith("cat:") && <CategoryPage go={setPage} cat={page.slice(4)} onCat={c => { setPage(c === "All" ? "Direction" : "cat:" + c); window.scrollTo({ top: 0, behavior: "smooth" }); }} />}
         {page === "Contact" && <Contact />}
       </Transition></div>
       <footer style={{ textAlign: "center", padding: "48px 56px", borderTop: "0.5px solid rgba(48,40,32,0.04)" }}>
@@ -4945,7 +5093,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(<App />);
       if (document.getElementById('paper-bg')) return;
       if (document.getElementById('paper-bg')) return; // Writing page — skip
       // ease
-      const e = t < 0.5 ? 2*t*t : -1+(4-2*t)*t;
+      const e = document.documentElement.classList.contains('nuit') ? 0 : t < 0.5 ? 2*t*t : -1+(4-2*t)*t; /* lecture de nuit : la nuit reste jusqu'au bas */
 
       document.body.style.background = lerpColor(BG_NIGHT, BG_DAY, e); document.documentElement.style.setProperty('--e', e.toFixed(3));
       document.body.style.setProperty('--bgop', (0.18 + 0.22*e).toFixed(3));
@@ -4984,7 +5132,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(<App />);
       if (!ticking) {
         requestAnimationFrame(function() {
           const maxScroll = document.body.scrollHeight - window.innerHeight;
-          const J = window.__jour, t = J ? Math.min(1, Math.max(0, (window.scrollY - J.a) / (J.b - J.a))) : maxScroll > 0 ? Math.min(window.scrollY / Math.max(maxScroll, 3200), 1) : 0;
+          const J = window.__jour, t = J ? Math.min(1, Math.max(0, (window.scrollY - J.a) / (J.b - J.a))) : maxScroll > 0 ? Math.min(window.scrollY / (document.documentElement.classList.contains('cr') ? maxScroll : Math.max(maxScroll, 3200)), 1) : 0;
           applyTheme(t); { const k=Math.min(1,Math.max(0,(window.scrollY-60)/380)); const m=(a,b)=>Math.round(a+(b-a)*k); document.documentElement.style.setProperty('--ic','rgb('+m(201,74)+','+m(164,68)+','+m(94,62)+')'); }
           ticking = false;
         });
