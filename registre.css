@@ -783,9 +783,72 @@ html.ec-pg .ec .ec-ha .ec-pl{width:calc(100% - 112px);max-width:1120px;margin:0 
 html.ec-pg .ec .ec-pl button::before{top:-7px}html.ec-pg .ec .ec-e0 .ec-co{padding-top:0}html.ec-pg .ec .ec-e0 .ec-ca{padding-top:46px}}
 @media (min-width:1000px) and (max-width:1180px){html.ec-pg .ec .ec-ha .ec-pl{width:calc(100% - 80px);padding:6px 30px 4px 52px}}
 @media (prefers-reduced-motion:no-preference){.ec-ha h1{animation:ec-po 1s .1s cubic-bezier(.22,.61,.36,1) backwards}.ec-ha .ec-so{animation:ec-po 1s .28s cubic-bezier(.22,.61,.36,1) backwards}.ec-ha .ec-pl,.ec-e0 .ec-nu{animation:ec-po 1.1s .5s cubic-bezier(.22,.61,.36,1) backwards}}@keyframes ec-po{from{opacity:0;transform:translateY(26px)}}
-/* ===== Stratégie, version jour, à l'essai à /strategy?version=jour (2 janvier 2027, 18 h 23) : la même page, la gravure en encre sur papier clair ; la lune rend la version de nuit ===== */
+/* ===== Stratégie, versions jour, à l'essai à /strategy?version=jour1, jour2, jour3 (2 janvier 2027, 18 h 33 : « propose alternatives plus belles ») : aucun voile sur la gravure, aucun texte sur les figures ; la lune rend la version de nuit ===== */
 html.ec-pg{--c:244,237,222}
 html.ec-pg.ec-j:not(.nuit){--n:246,243,238;--c:44,38,34;--fo:#F6F3EE;--en:#2A2521;--co:#3a332d;--gr:#5d554c;--fi:rgba(44,38,34,.2);--fm:rgba(44,38,34,.46)}
-@media (min-width:761px){html.ec-pg.ec-j:not(.nuit) .ec .ec-ha::before{background:linear-gradient(180deg,rgba(246,243,238,.9),rgba(246,243,238,.84) 46%,rgba(246,243,238,.72) 54%,rgba(246,243,238,.16) 68%,rgba(246,243,238,0) 78%)}html.ec-pg.ec-j:not(.nuit) .ec .ec-ca,html.ec-pg.ec-j:not(.nuit) .ec .ec-ha .ec-pl{background:rgba(246,243,238,.92)}}
-html.ec-pg.ec-j:not(.nuit) .ec-ft{display:block}html.ec-pg.ec-j:not(.nuit) .ec .ag-bt:hover{background:#2A2521;border-color:#2A2521;color:#F6F3EE!important}
+html.ec-pg.ec-j:not(.nuit) .ec-ft{display:block}
+html.ec-pg.ec-j:not(.nuit) .ec .ag-bt:hover{background:#2A2521;border-color:#2A2521;color:#F6F3EE!important}
 html.ec-pg.ec-j:not(.nuit) .top-word{color:#2A2521!important}
+html.ec-pg.ec-j:not(.nuit) .ec .ec-nu{background:none}
+html.ec-pg.ec-j:not(.nuit) .ec .ec-ca,html.ec-pg.ec-j:not(.nuit) .ec .ec-ha .ec-pl{background:#F6F3EE;-webkit-backdrop-filter:none;backdrop-filter:none}
+html.ec-pg.ec-j:not(.nuit) .ec .ec-bo::after,html.ec-pg.ec-j:not(.nuit) .ec .ec-vo{display:none}
+@media (max-width:999px){
+html.ec-pg.ec-j:not(.nuit) .ec .ec-ha::before{background:linear-gradient(180deg,#F6F3EE 42%,rgba(246,243,238,0) 60%)}
+html.ec-pg.ec-j:not(.nuit) .ec .ec-ti::before{bottom:0;background:linear-gradient(180deg,rgba(246,243,238,0) 46%,#F6F3EE 66%)}
+}
+/* 1 · la frise : le titre sur le papier, les philosophes dessous, la feuille à leurs pieds */
+@media (min-width:1000px){
+html.ec-pg.ec-j1:not(.nuit) .ec .ec-ha::before{display:none}
+html.ec-pg.ec-j1:not(.nuit) .ec .ec-bo{left:0;bottom:auto;top:calc(var(--ec-0,137px) + min(12vw,200px) + 62px);width:100%;aspect-ratio:2400/902;transform:translateY(calc(-1*min(var(--sy,0px),var(--ec-0,137px) + min(12vw,200px) - 35px)));-webkit-mask-image:linear-gradient(180deg,transparent 2%,#000 17%,#000 88%,transparent);mask-image:linear-gradient(180deg,transparent 2%,#000 17%,#000 88%,transparent)}
+html.ec-pg.ec-j1:not(.nuit) .ec .ec-ha{height:calc(var(--ec-0,137px) + min(12vw,200px) + 62px + 18.6vw + 100px)}
+html.ec-pg.ec-j1:not(.nuit) .ec .ec-ha .ec-t{padding-top:calc(var(--ec-0,137px) + 14px)}
+html.ec-pg.ec-j1:not(.nuit) .ec .ec-ha .ec-so{margin-top:12px}
+html.ec-pg.ec-j1:not(.nuit) .ec .ec-ti::before{display:none}
+html.ec-pg.ec-j1:not(.nuit) .ec .ec-ly>picture{width:74%;margin-left:26%;-webkit-mask-image:linear-gradient(90deg,transparent 3%,#000 34%);mask-image:linear-gradient(90deg,transparent 3%,#000 34%)}
+}
+/* 2 · comme l'accueil : la feuille à gauche, la gravure à droite, entière et nette */
+@media (min-width:1000px){
+html.ec-pg.ec-j2:not(.nuit) .ec{--g:55%}
+html.ec-pg.ec-j2:not(.nuit) .ec .ec-ly{left:var(--g)}
+html.ec-pg.ec-j2:not(.nuit) .ec .ec-bo{inset:0;width:auto;aspect-ratio:auto;transform:none}
+html.ec-pg.ec-j2:not(.nuit) .ec .ec-ha::before,html.ec-pg.ec-j2:not(.nuit) .ec .ec-ti::before{display:none}
+html.ec-pg.ec-j2:not(.nuit) .ec .ec-e{width:var(--g);padding:0 clamp(36px,4vw,76px) 0 clamp(48px,6.2vw,140px)}
+html.ec-pg.ec-j2:not(.nuit) .ec .ec-ha{height:auto;justify-content:flex-start}
+html.ec-pg.ec-j2:not(.nuit) .ec .ec-ha .ec-t{text-align:left;padding:calc(var(--ec-0,137px) + min(5vh,46px)) 0 0}
+html.ec-pg.ec-j2:not(.nuit) .ec .ec-ha h1{font-size:min(9.4vw,19vh,170px);margin-left:-.03em}
+html.ec-pg.ec-j2:not(.nuit) .ec .ec-ha .ec-so{font-size:clamp(21px,1.75vw,29px);margin-top:min(3vh,26px)}
+html.ec-pg.ec-j2:not(.nuit) .ec .ec-ha .ec-pl{width:auto;max-width:none;margin:min(5vh,46px) 0 0;padding:0;display:block;box-shadow:none;border-top:1px solid var(--fm)}
+html.ec-pg.ec-j2:not(.nuit) .ec .ec-pl button{display:grid;width:100%;grid-template-columns:44px minmax(0,1fr) auto;padding:min(1.6vh,15px) 0 min(1.75vh,17px);border-bottom:1px solid var(--fi)}
+html.ec-pg.ec-j2:not(.nuit) .ec .ec-pl button::before{top:auto;bottom:-1px;right:0}
+html.ec-pg.ec-j2:not(.nuit) .ec .ec-pl span{grid-column:3;margin:0}
+html.ec-pg.ec-j2:not(.nuit) .ec .ec-co,html.ec-pg.ec-j2:not(.nuit) .ec .ec-e0 .ec-co{width:auto;max-width:none;padding:0 0 64px}
+html.ec-pg.ec-j2:not(.nuit) .ec .ec-ca,html.ec-pg.ec-j2:not(.nuit) .ec .ec-e0 .ec-ca{padding:0;box-shadow:none}
+html.ec-pg.ec-j2:not(.nuit) .ec .ec-e0 .ec-ca{padding-top:52px}
+html.ec-pg.ec-j2:not(.nuit) .ec .ec-e:last-child .ec-co{padding-bottom:72px}
+html.ec-pg.ec-j2:not(.nuit) .ec .ec-ti{height:auto;padding:110px 0 34px;border-top:1px solid var(--fm)}
+html.ec-pg.ec-j2:not(.nuit) .ec .ec-ti h2{font-size:clamp(64px,6.2vw,104px)}
+html.ec-pg.ec-j2:not(.nuit) .ec .ec-ti .ec-lg{max-width:none;font-size:17.5px;color:var(--gr)}
+html.ec-pg.ec-j2:not(.nuit) .ec .ec-int .ec-in{font-size:25px}
+html.ec-pg.ec-j2:not(.nuit) .ec .ec-nt{grid-template-columns:repeat(2,minmax(0,1fr))}
+html.ec-pg.ec-j2:not(.nuit) .ec .ec-b2,html.ec-pg.ec-j2:not(.nuit) .ec .ec-do div{display:block}
+html.ec-pg.ec-j2:not(.nuit) .ec .ec-b2 .ec-le+div{margin-top:22px}
+html.ec-pg.ec-j2:not(.nuit) .ec .ec-b2 .ec-nl{margin-top:26px!important;border-top:1px solid var(--fm);padding-top:16px!important}
+html.ec-pg.ec-j2:not(.nuit) .ec .ec-ta{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 36px;border-top:0}
+html.ec-pg.ec-j2:not(.nuit) .ec .ec-ta>li{border-top:1px solid var(--fm)}
+}
+/* 3 · la sanguine : rien sur la gravure, le titre en tête de la feuille */
+@media (min-width:1000px){
+html.ec-pg.ec-j3:not(.nuit) .ec .ec-ha::before,html.ec-pg.ec-j3:not(.nuit) .ec .ec-ti::before{display:none}
+html.ec-pg.ec-j3:not(.nuit) .ec .ec-ha{height:auto;padding-top:calc(var(--ec-0,137px) + 33svh);justify-content:flex-start}
+html.ec-pg.ec-j3:not(.nuit) .ec .ec-bo{bottom:auto;top:calc(var(--ec-0,137px) - 21vw);width:100%}
+html.ec-pg.ec-j3:not(.nuit) .ec .ec-ha .ec-t{width:calc(100% - 112px);max-width:1120px;margin:0 auto;padding:40px 72px 34px;background:#F6F3EE}
+html.ec-pg.ec-j3:not(.nuit) .ec .ec-ha h1{font-size:min(9.6vw,150px)}
+html.ec-pg.ec-j3:not(.nuit) .ec .ec-ha .ec-so{margin-top:16px;font-size:27px}
+html.ec-pg.ec-j3:not(.nuit) .ec .ec-ha .ec-pl{box-shadow:inset 0 1px var(--fi)}
+html.ec-pg.ec-j3:not(.nuit) .ec .ec-ti{height:72svh;padding:0;align-items:flex-end}
+html.ec-pg.ec-j3:not(.nuit) .ec .ec-ti .ec-w{width:calc(100% - 112px);background:#F6F3EE;padding:48px 72px 0;display:flex;align-items:flex-end;justify-content:space-between;gap:60px}
+html.ec-pg.ec-j3:not(.nuit) .ec .ec-ti h2{font-size:96px}
+html.ec-pg.ec-j3:not(.nuit) .ec .ec-ti .ec-lg{margin:0 0 10px;max-width:400px;font-size:17.5px;color:var(--gr)}
+html.ec-pg.ec-j3:not(.nuit) .ec .ec-e:not(.ec-e0) .ec-ca{padding-top:36px;box-shadow:none}
+}
+@media (min-width:1000px) and (max-width:1239px){html.ec-pg.ec-j3:not(.nuit) .ec :is(.ec-ha .ec-t,.ec-ti .ec-w){width:calc(100% - 80px);padding-left:52px;padding-right:52px}html.ec-pg.ec-j1:not(.nuit) .ec .ec-ly>picture{width:60%;margin-left:40%}html.ec-pg.ec-j1:not(.nuit) .ec .ec-ti .ec-lg{max-width:360px}}
