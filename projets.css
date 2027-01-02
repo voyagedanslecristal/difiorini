@@ -118,3 +118,29 @@ html.cr-jo .pg .pj-liens button{font-size:20px}
 /* sans les sous-titres coupés au bas des extraits */
 .pg .pj-fond :is([src*="extrait-origin"],[poster*="extrait-origin"],[src*="extrait-taille"],[poster*="extrait-taille"],[src*="extrait-noel"],[poster*="extrait-noel"]){transform:scale(1.24);transform-origin:50% 0}
 @media(max-width:999px){html.cr-jo .pg .proj-list{padding:0!important}html.cr-jo .pg .proj-list .proj-item{margin:0!important;padding:0!important;border-top:1px solid rgba(44,38,34,.2)}html.cr-jo .pg .proj-item::before{display:none}}
+/* la lecture de nuit : les mêmes cartes, à même la chapelle bleu nuit */
+html.cr-nu .pg .proj-list{background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.cr-nu .pg .pfilters{gap:8px 10px;margin:0 0 30px}
+html.cr-nu .pg .pfilters button{border:1px solid rgba(244,238,225,.3);color:#CFCABD;padding:10px 15px 9px;font-size:10px;letter-spacing:2.2px}
+html.cr-nu .pg .pfilters button:hover{border-color:#F1ECE0;color:#F1ECE0}
+html.cr-nu .pg .pfilters button.on{background:#F1ECE0;border-color:#F1ECE0;color:#0C1222}
+html.cr-nu .pg .pc h3+span,html.cr-nu .pg .pc>div:first-child>span{color:#A7A294!important}
+html.cr-nu .pg .pm-loc,html.cr-nu .pg .pm-loc span{color:#A7A294!important}
+html.cr-nu .pg .proj-item::before,html.cr-nu .pg .pj-liens button::before{color:#cbb791}
+html.cr-nu .pg .pj-calque{background:rgba(15,21,39,.93);box-shadow:0 16px 38px -18px rgba(244,238,225,.42)}
+@media(min-width:1000px){
+html.cr-nu .pg .proj-list{column-gap:72px;border-top:1px solid rgba(244,238,225,.2)}
+html.cr-nu .pg .proj-list .proj-item{padding:8px 0 6px!important;box-shadow:0 1px 0 rgba(244,238,225,.2)}
+html.cr-nu .pg .proj-list .proj-item:hover{transform:none;background:none}
+html.cr-nu .pg .proj-list .proj-item::before{position:static;display:none}
+html.cr-nu .pg .pc h3{font-size:30px!important}
+html.cr-nu .pg .pj-fond{height:auto;aspect-ratio:3/2}
+html.cr-nu .pg .pj-calque{margin-top:-118px}
+html.cr-nu .pg .pj-liens button{font-size:20px}
+}
+
+.pg .pj-fond :is([src*="extrait-origin"],[poster*="extrait-origin"],[src*="extrait-taille"],[poster*="extrait-taille"],[src*="extrait-noel"],[poster*="extrait-noel"]){transform:scale(1.24);transform-origin:50% 0}
+@media(max-width:999px){html.cr-nu .pg .proj-list{padding:0!important}html.cr-nu .pg .proj-list .proj-item{margin:0!important;padding:0!important;border-top:1px solid rgba(244,238,225,.2)}html.cr-nu .pg .proj-item::before{display:none}}
+html.nuit .proj-list{background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.nuit .proj-list .proj-item:is(*,:hover,.in-focus){background:none;box-shadow:0 1px 0 rgba(244,238,225,.2)}html.cr-nu .pg .proj-item.in-focus{transform:none}
+html.nuit .proj-item :is(h3,span,a,em,button){color:#F1ECE0!important}html.nuit .proj-item p{color:#CFCABD!important}html.nuit .pj-calque{background:rgba(15,21,39,.93)!important;color:#CFCABD!important;box-shadow:0 16px 38px -18px rgba(0,0,0,.6)!important}html.nuit .proj-item .pj-btn{border-color:rgba(244,238,225,.5)!important}html.nuit .pj-liens *{border-color:rgba(244,238,225,.24)!important}
