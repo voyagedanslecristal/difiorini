@@ -170,7 +170,7 @@
     /* « quand on rentre dans le tableau, les menus de côté doivent disparaître » (31 décembre) : tb-dep, posé par tableau.js dès que l'on avance dans la peinture ; elle revient quand on en ressort ou que le tableau s'en va */
     var h0 = 0, tb = q('.pv-ct .vtb.tb-dep', host), rt = tb && tb.getBoundingClientRect(), dedans = rt && rt.top < h * .5 && rt.bottom > h * .5;
     var vis = !dedans && H.classList.contains('nv-une') && (h0 = haut(P[0].el)) <= h * (H.classList.contains('fv-vu') ? .76 : .72) && fin > h * .55; H.classList.toggle('fv-vu', vis); if (!vis) { pose = false; return; }
-    var nh = Math.round(B.nav.getBoundingClientRect().bottom), TQ = Q.map(function (x) { return (window.TAOA_HAUT ? TAOA_HAUT(x.el) : x.el.getBoundingClientRect().top) - m; });
+    var nh = Math.round(B.nav.getBoundingClientRect().bottom), TQ = Q.map(function (x) { return (window.TAOA_HAUT ? TAOA_HAUT(x.el, 1) : x.el.getBoundingClientRect().top) - m; });
     /* on n'ouvre une partie, et on n'en ressort, qu'après 12 px : à la frontière, rien ne clignote */
     var i = 0, j = 0, g = 0; T.forEach(function (y, k) { if (y <= (k <= I ? 12 : 0)) i = k; }); TQ.forEach(function (y, k) { if (y <= (k < V ? 12 : 0)) g = k + 1; });
     /* l'encart de la rubrique : le premier dès l'ouverture, puis le suivant quand le précédent est passé */
