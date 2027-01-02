@@ -183,7 +183,7 @@ html:lang(zh) .mmenu>button.mm-taa{font-style:italic}
 @media (min-width:721px){html body.paper .cd-bar{background:#0c0b0a!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
 /* 1er janvier : sous Création, la barre retrouve les cinq types de création entre « Tous les projets » et « Écriture » ; fenêtre étroite : elle se resserre, puis défile comme au téléphone */
 @media (min-width:721px) and (max-width:1100px){.cd-bar.cd-Direction{gap:18px;padding:0 28px}}
-@media (min-width:721px) and (max-width:920px){.cd-bar.cd-Direction{justify-content:flex-start;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+@media (min-width:721px) and (max-width:1000px){.cd-bar.cd-Direction{justify-content:flex-start;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .cd-bar.cd-Direction::-webkit-scrollbar{display:none}.cd-bar.cd-Direction>*{flex:none}.cd-bar.cd-Direction>:first-child{margin-left:auto}.cd-bar.cd-Direction>:last-child{margin-right:auto}}
 
 /* 30 décembre : la fenêtre des trois mots. Un clic sur Research, Strategy ou Creation l'ouvre. « Il faut que tu ajoutes des choses, que tu enrichisses, que ce soit 1000 fois plus professionnel » (13 h 59) : en tête les trois mots numérotés, chacun avec son rôle, et le fil d'or qui va jusqu'au mot ouvert ; à gauche ce que c'est, à droite un tableau de quatre lignes à filets, la grammaire des planches Services et Avantages. Aucun projet, aucun client n'y est cité (« Je ne veux PAS que mes projets soient visibles ici », 13 h 32). Le verre clair des autres fenêtres du site, le bouton au filet d'or des projets */
@@ -599,9 +599,9 @@ html.ac-pg nav.glass-nav:not(.nav-scrolled){background:rgba(8,13,28,.72)!importa
 @media (min-width:1000px){html.ac-pg .astres>div:first-child{transform:translate(calc(var(--m) + 42px),calc(var(--nav0,138px) + 62px)) scale(.72)!important}}
 /* le fond : la nuit, les travées, le jour de l'arrivée */
 .ac-fo{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:calc(1 - var(--e,0))}.ac-fo i{position:absolute;inset:0;background:url(bg.jpg) center/cover no-repeat}
-.ac-fo .nu{background-image:url(chapelle-nuit.webp)}
+.ac-fo .nu{background-image:url(chapelle-soir.webp)}
 /* fenêtre haute et étroite : le cadrage glisse vers la coupole (le même pour tous les tirages) */
-@media (max-aspect-ratio:13/20){.ac-fo i,html.ac-pg body::before{background-position:86% 50%}.ac-fo .nu{background-image:url(chapelle-nuit-t.webp)}}
+@media (max-aspect-ratio:13/20){.ac-fo i,html.ac-pg body::before{background-position:86% 50%}.ac-fo .nu{background-image:url(chapelle-soir-t.webp)}}
 .ac-fo .jo{opacity:0}.ac-fo.ar .jo{animation:ac-nuit 3.6s cubic-bezier(.45,.05,.4,1) both}@keyframes ac-nuit{0%{opacity:0}14%,20%{opacity:1}100%{opacity:0}}
 /* première arrivée : rien avant le jour ; d'une page à l'autre, un simple fondu */
 .ac-fo.att .nu{opacity:0}.ac-fo.ar .nu{animation:ac-vient .5s ease both}.ac-fo.la{animation:ac-vient .55s ease backwards}.ac-fo.part{animation:ac-part .55s ease both}@keyframes ac-part{to{opacity:0}}
@@ -614,7 +614,7 @@ html.ac-pg .page-wrap.ac{max-width:none!important;margin:0!important;padding:0!i
 :is(.ac-h>*,.ac-d button>*){animation:ac-vient 1.2s ease var(--r,.15s) backwards}.ac-p{--r:.35s}.ac-d button>*{--r:.55s}.ac-d button:nth-child(2)>*{--r:.7s}.ac-d button:nth-child(3)>*{--r:.85s}
 .ac-h{position:relative;isolation:isolate;flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:40px var(--m) 50px}
 /* derrière le titre, la nuit est plus dense : un voile sans bord visible */
-.ac-1::before{content:"";position:absolute;inset:0 0 -30vh;pointer-events:none;opacity:var(--q,1);background:linear-gradient(90deg,rgba(8,13,28,.86),rgba(8,13,28,.72) 34%,rgba(8,13,28,.28) 62%,rgba(8,13,28,0) 80%);-webkit-mask-image:linear-gradient(transparent 15%,#000 45%,#000 76%,transparent);mask-image:linear-gradient(transparent 15%,#000 45%,#000 76%,transparent)}
+.ac-1::before{content:"";position:absolute;inset:0 0 -30vh;pointer-events:none;opacity:var(--q,1);background:linear-gradient(90deg,rgba(14,12,12,.74),rgba(14,12,12,.6) 34%,rgba(14,12,12,.24) 62%,rgba(14,12,12,0) 80%);-webkit-mask-image:linear-gradient(transparent 15%,#000 45%,#000 76%,transparent);mask-image:linear-gradient(transparent 15%,#000 45%,#000 76%,transparent)}
 .ac-t{margin:0 0 0 -.045em;font:400 var(--act)/.98 var(--cas);letter-spacing:-.014em;color:var(--en)}.ac-t span{display:block;white-space:nowrap}
 .ac-p{margin:28px 0 0;font:italic 400 29px/1.3 var(--gar);letter-spacing:0;color:var(--en);text-wrap:balance}
 
@@ -644,7 +644,7 @@ html.ac-pg .page-wrap.ac{max-width:none!important;margin:0!important;padding:0!i
 @media (max-width:899px){.ac-bande .ac-d{display:block}.ac-bande .ac-d button{grid-template-columns:190px minmax(0,1fr) 34px;column-gap:22px;align-items:baseline;padding:17px 0 19px}.ac-bande .ac-d button+button{border-top:1px solid var(--fi);border-left:0}.ac-bande .ac-d span{grid-column:2;grid-row:1;margin:0;max-width:none;min-height:0}.ac-bande .ac-d .et-f{grid-column:3;grid-row:1;align-self:center}}
 /* téléphone */
 @media (max-width:760px){html.ac-pg{--m:22px}html.ac-pg body:not(.mm-open) nav.glass-nav.nav-scrolled{background:rgba(8,13,28,.86)!important}
-.ac-1::before{content:none}.ac-t{position:relative}.ac-t::before{content:"";position:absolute;z-index:-1;left:calc(var(--m)*-1);right:calc(var(--m)*-1);top:-84px;height:100vh;pointer-events:none;background:linear-gradient(rgba(8,13,28,0),rgba(8,13,28,.6) 92px,rgba(8,13,28,.72) 220px,rgba(8,13,28,.86) 380px,rgba(8,13,28,.86) 76%,rgba(8,13,28,0))}
+.ac-1::before{content:none}.ac-t{position:relative}.ac-t::before{content:"";position:absolute;z-index:-1;left:calc(var(--m)*-1);right:calc(var(--m)*-1);top:-84px;height:100vh;pointer-events:none;background:linear-gradient(rgba(14,12,12,0),rgba(14,12,12,.5) 92px,rgba(14,12,12,.62) 220px,rgba(14,12,12,.8) 380px,rgba(14,12,12,.8) 76%,rgba(14,12,12,0))}
 .ac-h{padding:20px var(--m) 22px}.ac-t{--act:min(47px,12.1vw);line-height:.99}.ac-t span{white-space:normal}.ac-p{font-size:19.5px;margin-top:14px}
 .ac-bande .ac-d button{grid-template-columns:minmax(0,1fr) 30px;column-gap:14px;padding:12px 0 14px;align-items:center}.ac-bande .ac-d b{font-size:28px;letter-spacing:-.004em}.ac-bande .ac-d span{grid-column:1/3;grid-row:2;margin-top:3px;font-size:16.5px;line-height:1.3}.ac-bande .ac-d .et-f{grid-column:2;grid-row:1;width:30px}
 .ac-2{min-height:0;padding:10px 10px 0;display:block}.ac .content-card.ag-pl{padding:32px 22px 30px!important}.ac .ag-pt{font-size:36px;margin-bottom:16px}.ac .light-card .ag-dir p{font-size:17px}.ac .light-card .ag-ct p{font-size:19px}.ac .ag-dir b{font-size:18.5px}}
@@ -657,7 +657,7 @@ html:lang(zh) .ac-bande{--act:min(calc(var(--acw)*.094),12vh)}
 @media (prefers-reduced-motion:reduce){:is(.ac-h>*,.ac-d button>*){animation:none}.ac-d button::before,.ac-1 .et-f,.ac-fo i{transition:none}}
 /* la page Direction, dans la même chapelle de nuit : la barre plus dense, et derrière la légende de la lune la nuit entière */
 html.ag-dr nav.glass-nav:not(.nav-scrolled){background:rgba(8,13,28,.72)!important}
-html.ag-dr .ac-fo::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 340px 300px at 0 100%,rgba(8,13,28,.94),rgba(8,13,28,.8) 50%,rgba(8,13,28,0))}
+html.ag-dr .ac-fo::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 340px 300px at 0 100%,rgba(14,12,12,.9),rgba(14,12,12,.74) 50%,rgba(14,12,12,0))}
 @media (max-aspect-ratio:13/20){html.ag-dr body::before{background-position:86% 50%}}
 /* la page Direction : son nom dans les lettres de la page Stratégie ; trois parties au sommaire */
 html.ag-dr .dn-ta{font-family:'SV Caslon','EB Garamond',serif;font-size:60px!important;line-height:.98;margin-left:-.04em}
