@@ -9,7 +9,7 @@
   <meta name="description" content="Research, strategy and creation for jewellery and watchmaking Maisons. Laura-Rachel Dubos di Fiorini, Creative & Strategic Director, Art & Jewellery Historian. Selected works for De Beers, Cartier, and Chopard." />
   <!-- polices et bibliothèques servies par le site lui-même : la page ne dépend plus de serveurs tiers pour s'afficher -->
   <link rel="preload" href="/lib/fonts/eb-garamond-r-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link id="app-pre" rel="preload" as="script" href="/app/4c04bcfc.js">
+  <link id="app-pre" rel="preload" as="script" href="/app/8521723f.js">
   <style>
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -619,7 +619,7 @@
     }
   </style>
 
-<link rel="stylesheet" href="/registre.css?v=185">
+<link rel="stylesheet" href="/registre.css?v=186">
 <link rel="stylesheet" href="/projets.css?v=7">
 <style id="strip-css">
 /* ===== Bandeau supérieur : manchette en Garamond italique (langues à gauche, LinkedIn et courriel à droite) ===== */
@@ -3191,9 +3191,9 @@ const AG_HAUT = { n: +((location.search.match(/[?&]haut=([0-3])\b/) || [])[1] ||
 /* ===== essais du 1er janvier, 18 h 37 : l'accueil court, à l'adresse privée /?propositions=<n> (l'adresse normale ne change pas) =====
    « c'est trop compliqué pour un accueil, on est submergé. fais pro, et clair »
    L'accueil ne garde que trois choses : ce que fait l'agence et pour qui, les trois entrées du site, puis les clients et le contact. Présentation, notice, Expertise, Services et Avantages forment la page Direction (/direction).
-   Le même contenu, trois mises en page : 1 le titre et une phrase ; 2 le titre, et les trois entrées au pied ; 3 les trois mots en grand. */
-const AG_ES_NOMS = ["", "Le titre seul", "Trois entrées", "Trois mots"];
-const AG_ES = (() => { const m = location.search.match(/[?&]propositions(?:=(\d+))?(?=&|$)/), on = !!m; let a = m && m[1] ? +m[1] : 2; if (!(a >= 1 && a < AG_ES_NOMS.length)) a = 2; return { on, a }; })();
+   1er janvier, 19 h 05, « pas mal propose mieux, tu es sur la bonne voie » : la chapelle de nuit en plein écran, quatre mises en page du même contenu : 1 plein écran ; 2 trois travées ; 3 la vitre ; 4 le titre seul. */
+const AG_ES_NOMS = ["", "Plein écran", "Trois travées", "La vitre", "Le titre seul"];
+const AG_ES = (() => { const m = location.search.match(/[?&]propositions(?:=(\d+))?(?=&|$)/), on = !!m; let a = m && m[1] ? +m[1] : 1; if (!(a >= 1 && a < AG_ES_NOMS.length)) a = 1; return { on, a }; })();
 const agLum = (() => {
   const R = document.documentElement, calme = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let el = null, on = false, lum = false, ech = 1, fort = 0, raf = 0, t1 = 0, ouv = null, souris = null, cx = 0, cy = 0, cr = 0, ck = 0, tx = 0, ty = 0, tr = 0, tk = 0, mins = [], vu = false;
@@ -3253,17 +3253,29 @@ function AgEssai({ A, h, ct, onNav }) {
   return <><div className="dn-h"><h1><span className="dn-ta">{h}</span></h1><p className="dn-l">{A.pl}</p></div>
     <div className="dn-w b"><i className="dn-f" aria-hidden="true" /><div className="dn-k dn4"><dl className="dn-n"><div className="r2"><dt>{A.dt[1]}</dt><dd><p className="dn-p">{A.pp}</p></dd></div>{A.no.map(([x, y]) => <div key={x}><dt>{x}</dt><dd>{y}</dd></div>)}<div><dt>{ct}</dt><dd><button className="dn-b" onClick={va}><span>{A.ec}</span><EtFleche /></button></dd></div></dl></div></div></>;
 }
-/* l : la méthode en une phrase (1) ; d : la même, répartie entre les trois entrées (2, 3) ; ag : le lien vers la page Direction */
+/* d : ce que chaque métier apporte, en une ligne (1, 2, 3) ; l : le même propos en une phrase (4) ; ag : le lien vers la page Direction */
 const AC_TX = {
   en: { l: "From the history of each Maison, the agency draws a strategy and a narrative, then conceives and produces the works that express them.",
-    d: ["Establish the history of\u00a0the\u00a0Maison", "Draw from it a\u00a0positioning and\u00a0a\u00a0narrative", "Conceive and produce the\u00a0works\u00a0that\u00a0express\u00a0them"], ag: "Discover the agency" },
+    d: ["The\u00a0history\u00a0of\u00a0the\u00a0Maison, established\u00a0from\u00a0primary\u00a0sources", "The\u00a0positioning and\u00a0brand\u00a0narrative that\u00a0follow\u00a0from\u00a0it", "Films, art books, identities, installations, digital\u00a0worlds"], ag: "Discover the agency" },
   fr: { l: "À partir de l’histoire de chaque Maison, l’agence établit une stratégie et un récit, puis conçoit et réalise les œuvres qui les\u00a0expriment.",
-    d: ["Établir l’histoire de\u00a0la\u00a0Maison", "En\u00a0tirer\u00a0un\u00a0positionnement et\u00a0un\u00a0récit", "Concevoir et réaliser les\u00a0œuvres\u00a0qui\u00a0les\u00a0expriment"], ag: "Découvrir l’agence" },
+    d: ["L’histoire\u00a0de\u00a0la\u00a0Maison, établie\u00a0aux\u00a0sources", "Le positionnement et\u00a0le\u00a0récit de\u00a0marque qui\u00a0en\u00a0découlent", "Films, livres d’art, identités, installations, mondes\u00a0numériques"], ag: "Découvrir l’agence" },
   it: { l: "Dalla storia di ogni Maison l’agenzia trae una strategia e un racconto, quindi concepisce e realizza le opere che li\u00a0esprimono.",
-    d: ["Stabilire la storia della\u00a0Maison", "Trarne un posizionamento e\u00a0un\u00a0racconto", "Concepire e realizzare le\u00a0opere\u00a0che\u00a0li\u00a0esprimono"], ag: "Scoprire l’agenzia" },
+    d: ["La\u00a0storia\u00a0della\u00a0Maison, stabilita\u00a0sulle\u00a0fonti", "Il posizionamento e\u00a0il\u00a0racconto di\u00a0marca che\u00a0ne\u00a0derivano", "Film, libri d’arte, identità, installazioni, mondi\u00a0digitali"], ag: "Scoprire l’agenzia" },
   zh: { l: "事务所从每个世家的历史出发，确立战略与叙事，继而构思并制作将其呈现的作品。",
-    d: ["厘清世家的历史", "由此确立定位与叙事", "构思并制作将其呈现的作品"], ag: "了解事务所" },
+    d: ["以一手史料厘清世家的历史", "由此确立品牌定位与叙事", "影片、艺术书籍、视觉识别、装置、数字世界"], ag: "了解事务所" },
 };
+/* la chapelle de nuit : un tirage de la même photo, posé exactement dessus ; la pierre y passe à l'encre et à l'ivoire, la coupole garde ses couleurs. La photo ne bouge jamais.
+   À la première arrivée la chapelle paraît en plein jour, puis la nuit tombe et la coupole reste seule éclairée ; en descendant, ce tirage s'efface et le jour se lève. i.b0 à i.b2 : le plein jour, dans le cadre de l'entrée que l'on désigne */
+const acFond = (() => {
+  let el = null, vu = false, delai = 0;
+  const ferme = () => { clearTimeout(delai); if (!el) return; const x = el; el = null; x.classList.add('part'); setTimeout(() => x.remove(), 560); };
+  const ouvre = () => { ferme(); const moi = el = document.createElement('div'); el.className = 'ac-fo'; el.setAttribute('aria-hidden', 'true'); el.innerHTML = '<i class="nu"></i><i class="b0"></i><i class="b1"></i><i class="b2"></i><i class="jo"></i>'; document.body.insertBefore(el, document.getElementById('root'));
+    if (vu || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { vu = true; el.classList.add('la'); return; }
+    vu = true; el.classList.add('att'); let parti = false; const part = () => { if (parti || el !== moi) return; parti = true; clearTimeout(delai); el.classList.remove('att'); el.classList.add('ar'); }, im = new Image(); im.onload = part; im.onerror = part; im.src = 'bg.jpg'; delai = setTimeout(part, 1300); };
+  /* le jour entre dans le cadre désigné (q, à l'écran), puis le quitte */
+  const jour = (i, q, m) => { if (!el) return; el.classList.toggle('m2', m === 2); if (i >= 0) el.querySelector('.b' + i).style.clipPath = `inset(${Math.round(q.top)}px ${Math.round(window.innerWidth - q.right)}px ${Math.max(0, Math.round(window.innerHeight - q.bottom))}px ${Math.round(q.left)}px)`; for (let k = 0; k < 3; k++) el.classList.toggle('t' + k, k === i); };
+  return { ouvre, ferme, jour };
+})();
 /* la barre du haut se replie au premier défilement : le texte garde sa place (--nav0 : la hauteur de la barre dépliée) */
 const useNav0 = () => useEffect(() => { const H = document.documentElement, N = document.querySelector("nav.glass-nav"); if (!N || !window.ResizeObserver) return; let l = 0, m = 0;
   const o = new ResizeObserver(() => { if (window.innerWidth !== l) { l = window.innerWidth; m = 0; } if (m && window.scrollY > 40) return; m = Math.max(m, N.getBoundingClientRect().height); H.style.setProperty("--nav0", m + "px"); }); o.observe(N);
@@ -3278,19 +3290,21 @@ function Accueil({ onNav }) {
   const va = k => { onNav(k); window.scrollTo({ top: 0 }); };
   useNav0(); useArrivee(lang);
   const tete = useRef(null);
-  useEffect(() => { const H = document.documentElement; H.classList.add('ac-pg', 'ag-lg'); agLum.fixe(window.innerWidth <= 760 ? 1.15 : 1.5, window.innerWidth <= 760 ? .8 : .95);
+  useEffect(() => { const H = document.documentElement; H.classList.add('ac-pg'); acFond.ouvre();
     /* le jour se lève sur les clients, une fois le premier écran passé ; le titre, posé à même la photo, s'efface avant qu'elle soit claire */
-    let c = 0; const pas = () => { if (tete.current) tete.current.style.opacity = c ? Math.min(1, Math.max(0, 1 - (window.scrollY / c - .4) / .4)).toFixed(3) : 1; };
-    const maj = () => { H.style.setProperty('--agvw', H.clientWidth + 'px'); const m = H.scrollHeight - window.innerHeight; c = m > 60 ? Math.min(m, window.innerHeight * .8) : 0; window.__jour = c ? { a: c * .3, b: c * .96 } : null; window.dispatchEvent(new Event('scroll')); };
+    let c = 0; const pas = () => { const e = tete.current; if (!e) return; const k = c ? Math.min(1, Math.max(0, 1 - (window.scrollY / c - .14) / .34)).toFixed(3) : 1; e.style.opacity = k; e.parentElement.style.setProperty('--q', k); };
+    const maj = () => { H.style.setProperty('--agvw', H.clientWidth + 'px'); const m = H.scrollHeight - window.innerHeight; c = m > 60 ? Math.min(m, window.innerHeight * .86) : 0; window.__jour = c ? { a: c * .2, b: c * .74 } : null; window.dispatchEvent(new Event('scroll')); };
     window.addEventListener('scroll', pas, { passive: true }); maj(); const o = new ResizeObserver(maj); o.observe(document.body); window.addEventListener('resize', maj);
-    return () => { o.disconnect(); window.removeEventListener('resize', maj); window.removeEventListener('scroll', pas); window.__jour = null; agLum.demonte(); H.classList.remove('ac-pg', 'ag-lg'); H.style.removeProperty('--agvw'); }; }, []);
-  useEffect(() => { AG_ES.a = a; if (location.pathname === '/') history.replaceState(history.state, '', '/?propositions=' + a); }, [a]);
-  const T = <h1 className="ac-t">{lignes.map((x, i) => <span key={i}>{x}{" "}</span>)}</h1>, P = <p className="ac-p">{t2.replace(/[.。]$/, "")}</p>;
-  const D = <div className="ac-d" role="navigation">{MOTS.map((k, i) => <button key={k} aria-haspopup="dialog" onClick={() => window.__mot && window.__mot(k)}><b>{t(MOT_TX[k].nom)}</b><span>{S.d[i]}</span><EtFleche /></button>)}</div>;
+    return () => { o.disconnect(); window.removeEventListener('resize', maj); window.removeEventListener('scroll', pas); window.__jour = null; acFond.ferme(); H.classList.remove('ac-pg'); H.style.removeProperty('--agvw'); }; }, []);
+  useEffect(() => { AG_ES.a = a; acFond.jour(-1); if (location.pathname === '/') history.replaceState(history.state, '', '/?propositions=' + a); }, [a]);
+  /* l'entrée désignée à la souris ou au clavier : le jour entre dans son cadre */
+  const sur = (i, e) => acFond.jour(i, e && e.currentTarget.getBoundingClientRect(), a);
+  useEffect(() => { const f = () => acFond.jour(-1); window.addEventListener('scroll', f, { passive: true }); return () => window.removeEventListener('scroll', f); }, []);
+  const D = <div className="ac-d" role="navigation" onPointerLeave={() => sur(-1)}>{MOTS.map((k, i) => <button key={k} aria-haspopup="dialog" onPointerEnter={e => e.pointerType === 'mouse' && sur(i, e)} onFocus={e => e.target.matches(':focus-visible') && sur(i, e)} onBlur={() => sur(-1)} onClick={() => window.__mot && window.__mot(k)}><b>{t(MOT_TX[k].nom)}</b><span>{S.d[i]}</span><EtFleche /></button>)}</div>;
   return <div className="ac page-wrap about-wrap">
-    <section className={"ac-1 v" + a} key={a}><div className="ac-h" ref={tete}>{T}{P}{a === 1 && <><p className="ac-l">{S.l}</p><p className="ac-b"><button onClick={() => va("Agence")}><span>{S.ag}</span><EtFleche /></button></p></>}</div>{a > 1 && D}</section>
-    <AgPlanche nom={t("Clients")} id="ag-p2"><AgMur /><AgContact A={A} t={t} onNav={onNav} />
-      <div className="ag-dir"><p>{A.dir}</p><span>{[["Agence", (RG[lang] || RG.en).ag], ["About", t("About")]].map(([k, x]) => <button key={k} onClick={() => va(k)}><b>{x}</b><i>→</i></button>)}</span></div></AgPlanche>
+    <section className={"ac-1 v" + a} key={a}><div className="ac-h" ref={tete}><h1 className="ac-t">{lignes.map((x, i) => <span key={i}>{x}{" "}</span>)}</h1><p className="ac-p">{t2.replace(/[.。]$/, "")}</p>{a === 4 && <><p className="ac-l">{S.l}</p><p className="ac-b"><button onClick={() => va("Agence")}><span>{S.ag}</span><EtFleche /></button></p></>}</div>{a < 4 && D}</section>
+    <div className="ac-2"><AgPlanche nom={t("Clients")} id="ag-p2"><AgMur /><AgContact A={A} t={t} onNav={onNav} />
+      <div className="ag-dir"><p>{A.dir}</p><span>{[["Agence", (RG[lang] || RG.en).ag], ["About", t("About")]].map(([k, x]) => <button key={k} onClick={() => va(k)}><b>{x}</b><i>→</i></button>)}</span></div></AgPlanche></div>
     {choix && <AgChoix a={a} regle={setA} ferme={() => setChoix(false)} />}
   </div>;
 }
@@ -3302,8 +3316,8 @@ function Profile({ onNav, detail }) {
   useEffect(() => { const H = document.documentElement; H.classList.toggle('ag-sn', AG_SN); return () => H.classList.remove('ag-sn'); }, []);
   useEffect(() => { if (!detail) { agLum.monte(); return () => agLum.demonte(); }
     /* la page Direction suit la mesure large (html.ag-lg, grand écran) ; la largeur réelle de la fenêtre entre dans son calcul */
-    const H = document.documentElement, maj = () => H.style.setProperty('--agvw', H.clientWidth + 'px'); H.classList.add('ag-ax', 'ag-lg', 'ag-dr'); maj(); window.addEventListener('resize', maj); agLum.fixe();
-    return () => { agLum.demonte(); H.classList.remove('ag-ax', 'ag-lg', 'ag-dr'); window.removeEventListener('resize', maj); H.style.removeProperty('--agvw'); }; }, [detail]);
+    const H = document.documentElement, maj = () => H.style.setProperty('--agvw', H.clientWidth + 'px'); H.classList.add('ag-ax', 'ag-lg', 'ag-dr'); maj(); window.addEventListener('resize', maj); acFond.ouvre();
+    return () => { acFond.ferme(); H.classList.remove('ag-ax', 'ag-lg', 'ag-dr'); window.removeEventListener('resize', maj); H.style.removeProperty('--agvw'); }; }, [detail]);
   useArrivee(lang);
   return (
     <Calques devant={detail ? <AgEssai A={A} h={(RG[lang] || RG.en).ag} ct={t("Contact")} onNav={onNav} /> : <AgHaut A={A} />} nuit={<AgSom A={A} noms={noms} />} titre={null} pad="50px 56px 54px" sansFleche
