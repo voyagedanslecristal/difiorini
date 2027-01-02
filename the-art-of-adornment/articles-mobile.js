@@ -7,7 +7,7 @@
   'use strict';
   var B = window.TAOA, m = /[?&]ra=([0-4])/.exec(location.search), V = m ? +m[1] : 2; if (!V || !B || !B.host || !window.MutationObserver) return;
   var root = document.documentElement, petit = matchMedia('(max-width:760px)'), host = B.host;
-  root.classList.add('ra', 'ra-' + V); if (/[?&]ta=c/.test(location.search)) root.classList.add('ra-c2');
+  root.classList.add('ra', 'ra-' + V); var TA = /[?&]ta=b/.test(location.search) ? 'b' : 'a'; if (V === 2) root.classList.add('ra-t' + TA);
   /* les liens (Laura-Rachel, 30 décembre) : « Les liens face à face », choisi à 16 h 23, après des soulignés, des boutons et des traits : « Lire l'article » et « Toute la rubrique » se répondent au pied, l'encre gagne leurs lettres */
   var CL = { archive: 1, rarity: 1 };
   function $(q, r) { return [].slice.call(r.querySelectorAll(q)); }
@@ -15,7 +15,7 @@
     if (rk.dataset.ra || !rk.dataset.rm || !rk._rmVa) return; var ca = rk.querySelector('.ca'), es = $('.es', rk); if (!ca || !es.length) return; rk.dataset.ra = '1';
     var suivre = [];
     function act() { return +rk.dataset.act || 0; }
-    if (V === 1) {
+    if (V === 1 || V === 2 && TA === 'a') {
       /* trois tirets, comme sous la une : on voit où l'on est, on touche pour passer */
       var ti = document.createElement('div'); ti.className = 'ra-ti'; ti.innerHTML = es.map(function (e, j) { return '<button type="button" data-k="' + j + '" aria-label="' + (j + 1) + ' / ' + es.length + '"><i></i></button>'; }).join(''); ca.appendChild(ti);
       ti.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; e.stopPropagation(); rk._rmVa(+b.dataset.k); }, true);
@@ -35,7 +35,7 @@
       $('.ra-li', rk).forEach(function (l) { ecrit(l, LI); });
       var mb = rk.querySelector('.m-su button'); if (mb && !mb.querySelector('.ra-fl')) ecrit(mb, mb.textContent.replace(/\s*→\s*$/, ''));
       /* les œuvres sont côte à côte sur une même ligne : celle d'avant à gauche, la suivante à droite ; celle qui change de côté le fait sans traverser l'écran */
-      var place = function (k) { IMG.forEach(function (im, j) { var r = (j - k + n) % n, c = r === 0 ? 'ra-c' : r === 1 ? 'ra-d' : 'ra-g', a = im.dataset.ra; if (a === c) return; if (a && a !== 'ra-c' && c !== 'ra-c') { im.classList.add('ra-saut'); setTimeout(function () { im.classList.remove('ra-saut'); }, 60); } if (a) im.classList.remove(a); im.classList.add(c); im.dataset.ra = c; }); };
+      var place = function (k) { IMG.forEach(function (im, j) { var r = (j - k + n) % n, c = r === 0 ? 'ra-c' : r === 1 ? 'ra-d' : 'ra-g', a = im.dataset.ra; if (a === c) return; if (a && a !== 'ra-c' && c !== 'ra-c') { im.classList.add('ra-saut'); setTimeout(function () { im.classList.remove('ra-saut'); }, 60); } if (a) im.classList.remove(a); im.classList.add(c); im.dataset.ra = c; es[j].classList.remove('te-c', 'te-d', 'te-g'); es[j].classList.add('te-' + c.slice(3)); if (a && a !== 'ra-c' && c !== 'ra-c') { es[j].classList.add('te-s'); setTimeout(function () { es[j].classList.remove('te-s'); }, 60); } }); };
       /* « Art déco » ne se coupe pas */ H4.forEach(function (h) { var a = h.querySelector('a') || h; if (!a.children.length) a.textContent = a.textContent.replace(/Art (d[ée]co)/gi, function (x) { return x.replace(' ', '\u00a0'); }); });
       if (mb) {
         /* « Lire l'article » se tient au pied, en face de « Toute la rubrique » ; il ouvre l'essai en scène */
@@ -43,6 +43,7 @@
         ar.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); avant = act(); var a = es[act()].querySelector('h4 a'); if (a) a.click(); });
         suivre.push(function (k) { ar.setAttribute('aria-label', LI + ' : ' + H4[k].textContent.trim()); ar.classList.remove('ra-lu'); void ar.offsetWidth; ar.classList.add('ra-lu'); });
       }
+      H4.forEach(function (h) { h.classList.toggle('ra-lo', h.textContent.trim().length > 27); });
       suivre.push(place);
       /* l'œuvre suit le doigt ; rubriques-mobile.js décide au lâcher si l'on passe à la suivante */
       var x0 = null, y0 = 0, sens = 0, avant = 0;
