@@ -29,7 +29,7 @@
      k : les rubriques, ph : leurs phrases (celles de lecture.js), dv : la devise. Dans la une, k, ph, dv et les deux premiers mots de r sont relus dans la page.
      Anglais, italien et chinois de t, o, c, l, d, x, n, m : traductions de Claude, à relire. */
   var MOTS = {
-    fr: { t: ['En regard', 'Hors-texte', 'La revue', 'Langues', 'Contact', 'Votre compte'], o: ['Le Fil des âges', 'Lexique des pierres', 'Atlas de la parure', 'Entretiens', 'À quoi sert un bijou\u00a0?'], p: ['Voyage dans un tableau', 'Cabinet de curiosités', 'Encyclopédie'], r: ['À la une', 'Tous les essais', 'À propos', 'Index'], c: ['Rédaction', 'Presse et médias'], v: ['Se connecter', 'S’abonner'],
+    fr: { t: ['En regard', 'Hors-texte', 'La revue', 'Langues', 'Contact', 'Votre compte'], o: ['Le Fil des âges', 'Lexique des pierres', 'Atlas de la parure', 'Entretiens', 'À quoi sert un bijou\u00a0?'], p: ['Voyage dans un tableau', 'Cabinet de curiosités', 'Encyclopédie'], r: ['À la une', 'Tous les essais', 'À propos', 'Index'], c: ['Rédaction', 'Presse et médias'], v: ['À lire plus tard', 'Carnet'],
       l: ['Mentions légales', 'Confidentialité', 'Crédits des images', 'Haut de page'], d: '© {a} The Art of Adornment, écrit à Paris. Tous droits réservés.',
       x: [['Droits et autorisations', 'Code de la propriété intellectuelle, articles L.\u00a0111-1 et\u00a0suivants', 'Demander une autorisation', 'Droits'],
         ['Les textes', 'Les essais, les notices et les définitions, leurs titres et leurs traductions sont protégés par le droit d’auteur. Toute reproduction, représentation ou adaptation, intégrale ou partielle, est soumise à autorisation écrite.'],
@@ -37,7 +37,7 @@
         ['Les idées', 'Toute citation, toute reprise d’une thèse, d’une analyse ou d’un concept éditorial mentionne la revue, l’essai et son adresse. Les\u00a0droits relatifs à la fouille de textes et de\u00a0données, notamment pour l’entraînement de systèmes d’intelligence artificielle, sont expressément réservés.']], n: 'Plan de la revue', m: 'Informations légales',
       k: ['Héritage vivant', 'Gemmes', 'Marchés', 'Maisons', 'Homo adornatus'], dv: 'Réflexions sur le premier des arts & le marché du luxe',
       ph: ['Des œuvres que l’on garde, et qui nous regardent.', 'Les profondeurs de la terre, ramenées à la lumière.', 'Ce que vaut la beauté, une fois pesée.', 'L’art de guider une Maison à travers le temps.', 'Ce que le corps confie au bijou.'] },
-    en: { t: ['Alongside', 'Plates', 'The review', 'Languages', 'Contact', 'Your account'], o: ['The Thread of Ages', 'Lexicon of Stones', 'Atlas of Adornment', 'Interviews', 'What Is a Jewel For?'], p: ['Into a Painting', 'Cabinet of Curiosities', 'Encyclopaedia'], r: ['Front page', 'All essays', 'About', 'Index'], c: ['Editorial', 'Press and media'], v: ['Sign in', 'Subscribe'],
+    en: { t: ['Alongside', 'Plates', 'The review', 'Languages', 'Contact', 'Your account'], o: ['The Thread of Ages', 'Lexicon of Stones', 'Atlas of Adornment', 'Interviews', 'What Is a Jewel For?'], p: ['Into a Painting', 'Cabinet of Curiosities', 'Encyclopaedia'], r: ['Front page', 'All essays', 'About', 'Index'], c: ['Editorial', 'Press and media'], v: ['Read later', 'Notebook'],
       l: ['Legal notice', 'Privacy', 'Image credits', 'Back to top'], d: '© {a} The Art of Adornment, written in Paris. All rights reserved.',
       x: [['Rights &amp; permissions', 'French Intellectual Property Code, articles\u00a0L.\u00a0111-1 et\u00a0seq.', 'Request permission', 'Rights'],
         ['The texts', 'The essays, the notes and the definitions, their titles and their translations are protected by copyright. Any reproduction, communication or adaptation, in whole or in part, requires written permission.'],
@@ -45,7 +45,7 @@
         ['The ideas', 'Any quotation, and any use of an argument, an analysis or an editorial concept, cites the review, the essay and its address. All rights relating to text and data mining, and in particular to the training of artificial intelligence systems, are expressly reserved.']], n: 'Map of the review', m: 'Legal information',
       k: ['Living Heritage', 'Gems', 'Markets', 'Maisons', 'Homo adornatus'], dv: 'Thoughts on the first of the arts & the luxury market',
       ph: ['Works that we keep, and that keep watch over us.', 'The depths of the earth, brought back to the light.', 'What beauty is worth, once it has been weighed.', 'The art of guiding a Maison through time.', 'What the body confides to the jewel.'] },
-    it: { t: ['A fronte', 'Fuori testo', 'La rivista', 'Lingue', 'Contatti', 'Il tuo account'], o: ['Il filo delle età', 'Lessico delle pietre', 'Atlante dell’ornamento', 'Interviste', 'A che serve un gioiello?'], p: ['Viaggio in un quadro', 'Gabinetto delle curiosità', 'Enciclopedia'], r: ['Prima pagina', 'Tutti i saggi', 'Profilo', 'Indice'], c: ['Redazione', 'Stampa e media'], v: ['Accedi', 'Abbonati'],
+    it: { t: ['A fronte', 'Fuori testo', 'La rivista', 'Lingue', 'Contatti', 'Il tuo account'], o: ['Il filo delle età', 'Lessico delle pietre', 'Atlante dell’ornamento', 'Interviste', 'A che serve un gioiello?'], p: ['Viaggio in un quadro', 'Gabinetto delle curiosità', 'Enciclopedia'], r: ['Prima pagina', 'Tutti i saggi', 'Profilo', 'Indice'], c: ['Redazione', 'Stampa e media'], v: ['Da leggere', 'Taccuino'],
       l: ['Note legali', 'Privacy', 'Crediti delle immagini', 'Torna su'], d: '© {a} The Art of Adornment, scritto a Parigi. Tutti i diritti riservati.',
       x: [['Diritti e autorizzazioni', 'Codice francese della proprietà intellettuale, articoli\u00a0L.\u00a0111-1 e\u00a0seguenti', 'Chiedere un’autorizzazione', 'Diritti'],
         ['I testi', 'I saggi, le schede, le definizioni, i loro titoli e le loro traduzioni sono protetti dal diritto d’autore. Ogni riproduzione, comunicazione o adattamento, anche parziale, è soggetto ad autorizzazione scritta.'],
@@ -53,7 +53,7 @@
         ['Le idee', 'Ogni citazione, ogni ripresa di una tesi, di un’analisi o di un concetto editoriale indica la rivista, il saggio e il suo indirizzo. I\u00a0diritti relativi all’estrazione di testo e di dati, in particolare per l’addestramento di sistemi di intelligenza artificiale, sono espressamente riservati.']], n: 'Mappa della rivista', m: 'Informazioni legali',
       k: ['Patrimonio vivente', 'Gemme', 'Mercati', 'Maison', 'Homo adornatus'], dv: 'Riflessioni sulla prima delle arti & sul mercato del lusso',
       ph: ['Opere che custodiamo, e che ci guardano.', 'Le profondità della terra, riportate alla luce.', 'Quanto vale la bellezza, una volta pesata.', 'L’arte di guidare una Maison attraverso il tempo.', 'Ciò che il corpo confida al gioiello.'] },
-    zh: { t: ['对页', '插页', '本刊', '语言', '联系', '我的账户'], o: ['时光之线', '宝石词汇', '装饰地图集', '影像访谈', '珠宝何用？'], p: ['走进一幅画', '珍奇柜', '百科'], r: ['头版', '全部文章', '简介', '索引'], c: ['编辑部', '媒体'], v: ['登录', '订阅'],
+    zh: { t: ['对页', '插页', '本刊', '语言', '联系', '我的账户'], o: ['时光之线', '宝石词汇', '装饰地图集', '影像访谈', '珠宝何用？'], p: ['走进一幅画', '珍奇柜', '百科'], r: ['头版', '全部文章', '简介', '索引'], c: ['编辑部', '媒体'], v: ['稍后阅读', '笔记'],
       l: ['法律声明', '隐私', '图片来源', '回到顶部'], d: '© {a} The Art of Adornment，写于巴黎。版权所有。',
       x: [['权利与许可', '法国《知识产权法典》第L.\u00a0111-1条及后续条款', '申请许可', '权利'],
         ['文字', '本刊的文章、词条与释义，连同其标题与译文，均受著作权保护。任何全部或部分的复制、传播或改编，均须取得书面许可。'],
@@ -115,8 +115,8 @@
     var bas = listes.map(function (c, i) { return '<div class="pp-k pp-k' + (i + 1) + '"><p class="pp-h">' + m.t[i] + '</p>' + c.map(lien).join('') + '</div>'; }).join('') +
       /* les deux adresses de la revue, celles de sa page Contact */
       '<div class="pp-k pp-k5"><p class="pp-h">' + lien([RV + '/contact/', m.t[4]]) + '</p>' + ad.map(function (x, i) { return '<a href="mailto:' + x + '"><i>' + m.c[i] + '</i>' + x + '</a>'; }).join('') + '</div>' +
-      /* la future partie abonnés (1er janvier 2027) : tant qu'elle n'est pas ouverte, tout mène à sa page d'attente, votre-compte/ */
-      '<div class="pp-k pp-k6"><p class="pp-h">' + lien([RV + '/votre-compte/', m.t[5]]) + '</p>' + m.v.map(function (x) { return lien([RV + '/votre-compte/', x]); }).join('') + '</div>';
+      /* l'espace personnel (votre-compte/, 2 janvier 2027) et deux de ses pages */
+      '<div class="pp-k pp-k6"><p class="pp-h">' + lien([RV + '/votre-compte/', m.t[5]]) + '</p>' + m.v.map(function (x, i) { return lien([RV + '/votre-compte/#' + ['plus-tard', 'carnet'][i], x]); }).join('') + '</div>';
     return '<div class="pp-w"><div class="pp-t"><a class="pp-nm" href="' + esc(une) + '" data-a="une" aria-label="The Art of Adornment">The Art <em>of</em> Adornment</a>' + (w.dv ? '<i class="pp-dv">' + esc(w.dv) + '</i>' : '') + '</div></div>' +
       '<div class="pp-q" role="navigation" aria-label="' + m.n + '">' + mesures + haut + '<span class="pp-fe" aria-hidden="true"></span><div class="pp-ks">' + bas + '</div></div>' +
       '<div class="pp-b"><div class="pp-w"><div class="pp-c">' +

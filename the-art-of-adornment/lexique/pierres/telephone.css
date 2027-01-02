@@ -41,7 +41,8 @@
   .tl-r b{font:400 22px/1 var(--cd)}.tl-r small{margin-left:auto;font:italic 400 16px/1 var(--g);color:var(--dk)}.tl-r p{padding:24px 0;font:italic 400 18px/1.4 var(--g)}
 
   /* la notice : la pierre et le début de sa définition tiennent sur le premier écran */
-  html.tl :is(.sl-br,.sl-id){display:none}
+  html.tl .sl-br{display:none}
+  html.tl .sl-id{display:block;float:right;margin:20px 0 0 14px;position:relative;z-index:1}html.tl .sl-id>span,html.tl .sl-ac button:not([data-a=garde]){display:none}html.tl .sl-ac button{min-height:0!important;height:36px;padding:0 12px!important}   /* « Garder », pour le carnet de l’espace personnel */
   html.tl .cb-bl :is(.cb-rg,.sl-cp small){display:none}
   html.tl .sl-c .sl-v{margin-top:0;padding-top:0}html.tl .sl-c{padding-top:22px}html.tl .sl-c .sl-tabs{margin-top:6px}html.tl .sl-c .cb-mf{padding-top:12px}
   html.tl .cb-bl{gap:10px;padding-bottom:14px}html.tl .cb-bl .cb-st{width:min(56vw,218px)}

@@ -80,3 +80,12 @@ main>section{width:var(--L);margin:0 auto}
   .lx-s{margin-top:30px}.lx-s>div{padding:22px 0 24px}.lx-s h2{font-size:26px}.lx-s p{font-size:19px}
 }
 @media (max-width:520px){.ix-g{columns:1}}
+
+/* ───── la rétractation ───── */
+.lx-s h2:focus{outline:0}.rt-f{max-width:34rem}.rt-f label{display:block;font-size:18px;margin:0 0 6px}.rt-f small{display:block;font-size:16px;color:var(--dk);margin-top:6px}
+.rt-f :is(input,select){display:block;width:100%;height:50px;padding:0 14px;font:400 19px/1 var(--g,inherit);font-family:inherit;color:var(--ink);background:transparent;border:1px solid rgba(38,34,30,.5);border-radius:0;-webkit-appearance:none;appearance:none}.rt-f :is(input,select):focus{outline:2px solid var(--ink);outline-offset:1px}
+.rt-f :is(input,select,small)+label{margin-top:22px}
+.rt-b{display:block;width:100%;max-width:34rem;text-align:center;height:50px;margin-top:28px;border:0;border-radius:0;background:var(--ink);color:#FDFAF3;font:400 15px/1 var(--o);cursor:pointer}.rt-b:hover{background:var(--red)}.rt-b:disabled{opacity:.6;cursor:default}
+.rt-m{margin-top:18px;padding:4px 0;border:0;border-bottom:1px solid rgba(38,34,30,.4);background:none;color:var(--ink);font:inherit;font-size:18px;cursor:pointer}
+.rt-r{margin:18px 0 0;max-width:34em}.rt-r>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;padding:10px 0;border-top:.5px solid var(--l2);font-size:18px}.rt-r dt{color:var(--dk)}.rt-r dd{overflow-wrap:anywhere}.rt-k:not(:empty){margin-top:18px;color:var(--red)}
+.rt-f select{padding-right:40px;background:linear-gradient(45deg,transparent 50%,var(--ink) 50%) calc(100% - 21px) 50%/6px 6px no-repeat,linear-gradient(-45deg,transparent 50%,var(--ink) 50%) calc(100% - 15px) 50%/6px 6px no-repeat}

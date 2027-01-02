@@ -155,11 +155,13 @@
           ${p.enc.length ? `<tr><th>Encyclopédie</th><td>${p.enc.map(k => `<a href="../#mot-${mots[k]}">${esc(k)}</a>`).join(' · ')}</td></tr>` : ''}
           ${p.meme.length ? `<tr><th>Même espèce</th><td>${p.meme.map(k => lp(by[k])).join(' · ')}</td></tr>` : ''}</table></section>` : ''}`;
     }
+    /* les pierres gardées par le lecteur, dans son navigateur : elles paraissent au carnet de son espace (votre-compte/) */
+    const gardees = () => { try { return (localStorage.getItem('taoa-pierres') || '').split(',').filter(Boolean); } catch (x) { return []; } };
     function notice(p) {
       const k = list.indexOf(p), L = k < 0 ? P : list, j = k < 0 ? p.i : k, a = L[(j + L.length - 1) % L.length], b = L[(j + 1) % L.length];
       return `
         <nav class="sl-br"><span>Lexique des pierres</span><span>${esc(p.cl)}</span><span>${esc(p.n)}</span></nav>
-        <div class="sl-id"><span>Notice ${p.id}</span><span>Mise à jour le ${MAJ}</span><div class="sl-ac"><button data-a="lien" title="Copier le permalien">Permalien</button><button data-a="print" title="Imprimer la notice">Imprimer</button></div></div>
+        <div class="sl-id"><span>Notice ${p.id}</span><span>Mise à jour le ${MAJ}</span><div class="sl-ac"><button data-a="garde" aria-pressed="${gardees().includes(p.s)}" title="Garder dans le carnet"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.5h9v13l-4.5-3.2-4.5 3.2z"/></svg>${gardees().includes(p.s) ? 'Dans le carnet' : 'Garder'}</button><button data-a="lien" title="Copier le permalien">Permalien</button><button data-a="print" title="Imprimer la notice">Imprimer</button></div></div>
         <h3 class="sl-v">${esc(p.n)}</h3>
         <p class="sl-gr"><i>${esc(p.esp)}</i>${p.en ? `<span><abbr title="anglais">angl.</abbr> <b lang="en">${esc(p.en)}</b></span>` : ''}<span class="sl-dm">${esc(p.cl)}</span></p>
         <div class="sl-tabs" role="tablist">${[['notice', 'Notice'], ['donnees', 'Données'], ['citer', 'Citer']].map(([k, t]) => `<button role="tab" data-t="${k}" aria-selected="${tab === k}">${t}</button>`).join('')}</div>
@@ -281,6 +283,7 @@
       else if (a === 'citer') { tab = 'citer'; open(cur, 1); $('.et-rg').scrollIntoView({ behavior: 'smooth' }); }
       else if (a === 'raz') { inp.value = ''; Object.values(F).forEach(s => s.clear()); run(); if (!petit.matches) inp.focus(); }
       else if (a === 'aide') $('.sl-ai').hidden = false;
+      else if (a === 'garde') { const g = gardees(), on = !g.includes(cur.s); try { localStorage.setItem('taoa-pierres', (on ? [...g, cur.s] : g.filter(k => k !== cur.s)).join(',')); } catch (x) { return; } b.setAttribute('aria-pressed', on); b.lastChild.textContent = on ? 'Dans le carnet' : 'Garder'; }
       else if (a === 'lien') copy(url(cur), b);
       else if (a === 'print') window.print();
       else if (a === 'json') dl('pierre-' + cur.s + '.json', 'application/json', JSON.stringify(fiche(cur), null, 2));

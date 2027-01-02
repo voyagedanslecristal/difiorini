@@ -665,6 +665,68 @@ html.cr .lune-fiche{display:none!important}@media(min-width:1660px){html.cr .lun
 /* la page Stratégie retouchée, choix de Laura-Rachel (2 janvier 2027, 17 h 18) : le sous-titre se lit sans effort, les parties se suivent de plus près */
 @media (min-width:761px){html.ec-pg .ec-ha::before{background:linear-gradient(180deg,rgba(8,13,28,.92),rgba(8,13,28,.84) 34%,rgba(8,13,28,.76) 50%,rgba(8,13,28,.3) 62%,rgba(8,13,28,0) 74%)}html.ec-pg .ec-ha .ec-so{font-style:normal;font-size:30px;margin-top:22px}
 html.ec-pg .ec-ti{height:86vh;height:86svh;padding-bottom:44px}html.ec-pg .ec .ec-co{padding-bottom:9vh}html.ec-pg .ec .ec-ca{background:rgba(8,13,28,.86)}html.ec-pg .ec .ec-e:last-child .ec-co{padding-bottom:16vh}}
+/* ===== Direction, les deux pages réunies (« Réunir les deux », 2 janvier 2027, 17 h 12), à l'essai (di-) =====
+   Le cadre de l'accueil : la feuille claire, la chapelle. --pl la largeur de la feuille, --m et --pr ses marges */
+.di{--m:max(56px,min(50vw - 620px,7.7vw));--pl:max(64vw,720px);--pr:4.6vw;--en:#2A2521;--co:#3d3630;--gr:#6d655c;--gr2:#6d655c;--fi:rgba(44,38,34,.2);--fm:rgba(44,38,34,.5);--l:44,38,34;--or:#8a6a30}.di-2{--pl:max(57vw,640px)}
+.av-fo-di.la .o0{opacity:1}html.di-pg.av-jo.av-pg:root body nav.glass-nav:is(:not(.nav-scrolled),.nav-scrolled){background:rgba(246,243,238,.985)!important}
+.di-f{position:relative;z-index:1;width:var(--pl);min-height:var(--avv);padding:calc(var(--nav0,138px) + 36px) var(--pr) 0 var(--m);color:var(--en)}
+.di-f::before{content:"";position:fixed;z-index:-1;left:0;top:0;bottom:0;width:var(--pl);background:rgba(246,243,238,.955);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.di-f h1{font:400 min(5.1vw,8.2vh,92px)/.99 var(--cas);letter-spacing:-.016em;margin-left:-.03em}.di-h .dv-e{font-family:var(--gar)}
+/* la lune et le soleil, entre la chapelle et la feuille */
+.di-c{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}.di-c>div{position:absolute;left:0;top:0}.di-c>div:not(.di-fi){width:180px;height:180px;margin:-90px;opacity:0}.di-c svg{position:relative;display:block;width:100%;height:100%}
+.di-c>div:nth-child(2){width:280px;height:280px;margin:-140px}.di-c>div:nth-child(2)::before{content:"";position:absolute;inset:-40px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,247,226,.7) 0,rgba(255,243,212,.42) 22%,rgba(255,238,200,.17) 46%,rgba(255,236,196,.05) 72%,rgba(255,236,196,0) 100%)}
+.di-c>.di-fi{left:calc(var(--pl) + 30px);top:auto;bottom:26px}html.di-pg .di-fi .lune-fiche{display:block!important;position:static;color:#F4EEE1}.di-fi :is(.lf-n,.lf-l){opacity:1}.di-fi .lf-l{font-size:9px}
+/* les cinq noms, sur toute la largeur du texte ; ils restent sous la barre */
+.di-n{position:sticky;top:var(--navh,97px);z-index:3;display:flex;justify-content:space-between;margin:18px calc(-1*var(--pr)) 0 calc(-1*var(--m));padding:0 var(--pr) 0 var(--m)}
+.di-n::before{content:"";position:absolute;left:var(--m);right:var(--pr);bottom:0;height:1px;background:var(--fi);transition:left .5s ease,right .5s ease}.di-n.col::before{left:0;right:0}.di-n.col{background:#F5F2ED}
+.di-n button{all:unset;box-sizing:border-box;position:relative;cursor:pointer;padding:15px 0 17px;font:400 24px/1.15 var(--cas);white-space:nowrap}.di-n span{opacity:.62;transition:opacity .4s}.di-n button:is(.ici,:hover) span{opacity:1}
+.di-n button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--en);transform:scaleX(0);transform-origin:0 0;transition:transform .6s cubic-bezier(.22,.61,.36,1)}.di-n .ici::after{transform:none}.di-n button:focus-visible{outline:1.5px solid var(--en);outline-offset:3px}
+/* les phrases et les listes */
+.di .dv-c :is(.dv-e.p,.nv-p){font-size:24px;line-height:1.4}.di .dv-l.deux{margin-top:32px}.di .dv-l.deux>div{padding:17px 0 20px}.di .dv-l.deux dd{max-width:none}
+/* Expertise, le fil : sur la feuille, à l'encre et à l'or ; il continue devant la chapelle */
+.di .et-fil path{stroke:rgba(44,38,34,.42)}.di .et-fil path.f{stroke:var(--or)}.di .et-fil i{background:#F6F3EE;border-color:var(--or);box-shadow:none}.di .et-fil :is(i.fait,i.on){background:var(--or)}.di .et-v{background:var(--or)}
+.di .et-fil path.av{stroke:var(--or);stroke-width:1.2}.di .et-fil path.ap{stroke:#c7a566;stroke-width:1.1}.di .et-fil path.o{stroke:#e2c48a;stroke-width:1.9}
+.di .et p.nv-p{margin:0 0 20px}.di .et-on{height:190px;margin-top:-38px}
+/* chaque étape : l'énoncé à gauche, la suite à droite ; le texte sur deux colonnes ; les disciplines sur une rangée, sous un filet */
+.di .et-tx{grid-template-columns:minmax(0,1fr)}.di .et-b{position:relative;padding-top:24px}.di .et-tx>div:not(.et-x3){display:flex;flex-direction:column}.di .et-tx>div>.kw-lead{margin:0 0 14px;padding-right:230px}.di .et-tx>div>.et-enc{flex:none;margin-top:0}.di .et .et-enc p{columns:2;column-gap:40px}.di .et :is(.et-enc p,.kw-why p){font-size:18.5px;line-height:1.48}
+.di .et .et-tx>div>.kw-sk{order:3;align-self:stretch;grid-template-columns:repeat(4,auto);justify-content:space-between;column-gap:24px;margin-top:22px;padding-top:13px;border-top:1px solid var(--fi)}.di .et .kw-sk li{font-size:18.5px;padding:4px 0}
+.di .et-tx>div.et-x3{columns:2;column-gap:40px}.di .et-x3>.kw-lead{column-span:all}.di .et .et-x3 .et-enc p{columns:1}.di .et-x3 :is(.kw-why p,.et-enc){break-inside:auto;margin-bottom:12px}.di .et-x3 :is(.kw-why,.et-enc) p{orphans:2;widows:2;line-height:1.45}
+.di .et .et-n{position:absolute;right:0;top:29px;bottom:auto;margin:0;display:flex;align-items:center;gap:22px}.di .et-n button{display:flex;align-items:center;gap:16px;width:auto}.di .et-n .et-s small{display:block;margin:0;font:400 19px/1.2 var(--gar);letter-spacing:0;text-transform:none;color:var(--en)}.di .et-n span{font-size:0!important;gap:0}.di .et-n .et-a[disabled]{visibility:hidden}
+/* Services : le nom et ce qui est remis à gauche, le texte à droite */
+.di .dv-l.sv{margin-top:18px}.di .dv-l.sv>div{grid-template-columns:minmax(0,.36fr) minmax(0,.64fr);grid-template-rows:auto 1fr;column-gap:36px;padding:10px 0 11px}.di .dv-l.sv dd{display:contents}
+.di .dv-l.sv dt{grid-area:1/1;font-size:25px}.di .dv-l.sv .q{grid-area:2/1;margin-top:3px;font-size:17px;line-height:1.34}.di .dv-l.sv dd>p:first-child{grid-area:1/2/3/3;padding-top:4px;font-size:18.5px;line-height:1.38}
+/* Clients */
+.di .ag-mu{margin:20px 0 0}.di .ag-mu li{height:80px}.di .ag-mu+.ag-dir{padding-top:22px}.di .ag-dir p{font:400 19px/1.45 var(--gar);color:var(--co);max-width:430px}.di .ag-dir button{color:var(--en)}.di .ag-dir b{font:400 20px/1.2 var(--gar)}.di .ag-dir i{color:var(--gr)}
+
+/* 1 · une seule partie à la fois, dans un seul écran */
+.di-1 .di-f{display:flex;flex-direction:column}.di-t{flex:1;padding:29px 0 23px;animation:av-vient .7s ease backwards}
+
+/* 2 · les cinq parties se suivent sur la feuille */
+.di-2 .di-f{padding-top:calc(var(--nav0,138px) + 9vh)}.di-2 .di-f h1{font-size:min(6.05vw,10.2vh,112px)}.di-2 .di-h .dv-e{margin-top:26px;font-size:30px;max-width:620px!important}.di-2 .di-n{margin-top:42px}
+.di-p{padding:84px 0;border-top:1px solid var(--fi)}.di-p.c0{padding-top:42px;border:0}.di-p:last-child{min-height:calc(var(--avv) - 155px)}
+.di-p header{display:flex;align-items:baseline;justify-content:space-between;gap:30px;margin-bottom:28px}.di-p h2{font:400 52px/1 var(--cas);letter-spacing:-.012em;margin-left:-.03em}.di-p header p{font:400 20px/1.3 var(--gar);color:var(--gr);text-align:right}
+.di-2 .dv-c .dv-g{font-size:38px}.di-2 .et .et-tx>div:not(.et-x0)>.kw-sk{grid-template-columns:repeat(3,auto)}.di-2 .dv-l.sv>div{padding:18px 0 19px}.di-2 .ag-mu{margin:0}.di-2 .ag-mu li{height:86px}
+
+/* grande fenêtre */
+@media (min-width:1560px) and (min-height:1000px){.di-n button{font-size:28px}.di .dv-c{font-size:22px}.di-2 .di-h .dv-e{font-size:33px;max-width:720px!important}.di-1 .dv-e:not(.p){font-size:34px}.di :is(.dv-l dd,.ag-dir p),.di .dv-l.sv dd>p:first-child{font-size:20.5px}.di .dv-l dt{font-size:28px}.di .dv-c :is(.dv-e.p,.nv-p){font-size:27px}.di .et :is(.et-enc p,.kw-why p),.di .et .kw-sk li{font-size:20.5px}.di .dv-l.sv .q{font-size:18.5px}.di .ag-mu li{height:94px}.di-t{padding-top:44px}.di .dv-l.sv>div{padding:15px 0 16px}}
+/* fenêtre basse */
+@media (min-width:761px) and (max-height:860px){.di-1 .di-f{padding-top:calc(var(--nav0,138px) + 28px)}.di-1 .di-n{margin-top:14px}.di-n button{padding:12px 0 14px}.di-t{padding:24px 0 26px}.di-1 .dv-c{font-size:19px;line-height:1.46}.di-1 .dv-e:not(.p){font-size:26px}.di-1 .dv-l.deux{margin-top:28px}.di-1 .dv-l.deux>div{padding:14px 0 16px}.di-1 .dv-l.deux dd{margin-top:3px;font-size:18px}.di-1 .ag-mu li{height:68px}.di-1 .dv-c .dv-g{font-size:36px;margin:12px 0 18px}.di-1 .dv-l.trois{margin-top:28px}.di-1 .dv-l.trois>div{padding-top:14px}}
+/* fenêtre étroite */
+@media (max-width:1359px){.di .et .et-tx>div:not(.et-x0)>.kw-sk{grid-template-columns:repeat(3,auto)}}
+@media (max-width:1239px){.di-n button{font-size:22px}.di-2 .et .et-tx>div:not(.et-x0)>.kw-sk{grid-template-columns:repeat(2,auto)}.di .dv-e{font-size:27px}.di .dv-c .dv-g{font-size:34px}.di .dv-l.deux{column-gap:36px}.di .dv-l.trois{column-gap:26px}.di .et-c span{font-size:28px}}
+@media (max-width:1023px){.di .et .et-tx>div>.kw-sk,.di .et .et-tx>div:not(.et-x0)>.kw-sk{grid-template-columns:repeat(2,auto)}.di .et .et-enc p{columns:1}}
+/* téléphone : le titre, la chapelle, puis les noms et le texte, comme à l'accueil ; entre deux parties, la chapelle */
+@media (max-width:760px){.av-fo-di .im{background-image:url(chapelle-jour-t.webp)}.di{--m:22px;--pr:22px}.di .di-f{display:block;width:auto;padding:var(--nav0,159px) 0 0}.di-f::before{display:none}
+.di-h,.di-p,.di-t,.di-n{background:rgba(246,243,238,.975)}.di-n.col{background:#F5F2ED}.di-h{padding:28px 22px 26px}.di .di-f h1{font-size:54px}.di-2 .di-h .dv-e{margin-top:12px;font-size:21px;line-height:1.38}
+.di .di-n{margin:30svh 0 0;padding:0 22px}.di-n button{padding:13px 0 14px;font-size:min(19px,4.5vw)}html:lang(fr) .di-n button{font-size:min(18px,4.05vw)}html:lang(it) .di-n button{font-size:min(17px,3.85vw)}
+.di-p{padding:30px 22px 34px;border:0;margin-top:19svh}.di-p.c0{padding-top:24px;margin-top:0}.di-p:last-child{min-height:0;margin-bottom:19svh}.di-p header{display:block;margin-bottom:18px}.di-p h2{font-size:42px}.di-p header p{text-align:left;margin-top:8px;font-size:18.5px}
+.di-t{padding:24px 22px 34px;min-height:calc(var(--avv) - 147px)}.di .dv-e{font-size:22px}.di .dv-c :is(.dv-e.p,.nv-p){font-size:20px}.di .dv-c .dv-g{font-size:28px}.di .dv-l.trois{grid-template-columns:1fr}.di .dv-l.deux{margin-top:26px;column-gap:22px}
+.di .et-on{height:150px;margin:0 -8px}.di .et-c span{font-size:20px}.di .et-b{padding-top:24px}.di .et .et-n{position:static;justify-content:space-between;margin-top:20px}.di .et-tx>div>.kw-lead{padding:0;margin-bottom:14px}.di .et .et-tx>div.et-x3{columns:1}.di .et :is(.et-enc p,.kw-why p),.di .et .kw-sk li{font-size:18px}.di .et .kw-sk li{white-space:normal}.di .et .et-tx>div>.kw-sk,.di .et .et-tx>div:not(.et-x0)>.kw-sk{grid-template-columns:1fr 1fr;margin-top:16px;padding-top:10px}
+.di .dv-l.sv>div{display:block;padding:15px 0 17px}.di .dv-l.sv dd{display:block}.di .dv-l.sv dd>p:first-child{padding:0;font-size:18px}.di .dv-l.sv .q{margin-top:6px}.di .ag-mu li{height:72px}.di .ag-dir p{font-size:18px}
+.di-c>div:not(.di-fi){width:150px;height:150px;margin:-75px}.di-c>div:nth-child(2){width:220px;height:220px;margin:-110px}.di-c>.di-fi{display:none}}
+/* en chinois */
+html:lang(zh) .di .di-f h1{letter-spacing:.05em}html:lang(zh) .di-n button{letter-spacing:.04em}
+/* fin : Direction, les deux pages réunies */
 /* ===== la lecture de nuit, 2 janvier 2027 : le soleil et la lune près des langues ; l'accueil, Direction et la Bibliothèque en version de nuit ===== */
 .nav-strip .jn{order:5;margin-left:14px}@media(max-width:760px){.nav-strip .jn{margin-left:8px;margin-right:-6px}}.jn{display:inline-flex;align-items:center;gap:2px}.jn button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-items:center;width:26px;height:26px;opacity:.5;transition:opacity .3s}.jn button:is(.ici,:hover){opacity:1}.jn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}.jn .ici svg{fill:currentColor}.jn button:focus-visible{outline:1px solid currentColor;outline-offset:-1px}
 html.nuit.av-pg:root body nav.glass-nav:not(.nav-scrolled){background:rgba(9,14,28,.93)!important}
@@ -690,3 +752,6 @@ html.nuit.nuit.nuit:root body nav.glass-nav:is(.nav-scrolled,:not(.nav-scrolled)
 /* la fenêtre des trois mots, la nuit */
 html.nuit .mfx .mf-fen,html.nuit .mfx:is(.m1,.m2) .mf-fen{--l:rgba(243,236,223,.26);--or:#cbb791;--h:rgba(243,236,223,.07);color:#F4EEE1;background:rgba(11,16,31,.93);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:inset 0 0 0 .7px rgba(244,238,225,.3),0 30px 80px rgba(0,0,0,.5)}
 html.nuit .mfx .mf-mots button{color:rgba(244,238,225,.62)}html.nuit .mfx .mf-mots button.on{color:#F4EEE1}html.nuit .mfx .mf-mots button b{color:#cbb791}html.nuit .mfx .mf-mots button em{color:#CFCABD}html.nuit .mfx :is(.mf-tx,.mf-faits dd){color:#D5CFC2}html.nuit .mfx :is(.mf-chapo,.mf-faits dt){color:#F4EEE1}html.nuit .mfx .mf-entre{color:#F4EEE1;background-color:transparent}
+/* Direction réunie (à l'essai), la nuit */
+html.nuit .di{--en:#F4EEE1;--co:#D5CFC2;--gr:#A9A397;--gr2:#A9A397;--fi:rgba(244,238,225,.2);--fm:rgba(244,238,225,.5);--l:244,238,225;--or:#cbb791}html.nuit .di-f::before{background:rgba(11,16,31,.94)}html.nuit .di-n.col{background:#0C1222}html.nuit .di .et-fil path{stroke:rgba(244,238,225,.4)}html.nuit .di .et-fil path.f{stroke:var(--or)}html.nuit .di .et-fil i{background:#0C1222}html.nuit .di .et-fil :is(i.fait,i.on){background:var(--or)}
+@media(max-width:760px){html.nuit :is(.di-h,.di-p,.di-t,.di-n){background:rgba(11,16,31,.96)}}
