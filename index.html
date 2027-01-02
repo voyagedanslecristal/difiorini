@@ -9,7 +9,7 @@
   <meta name="description" content="Research, strategy and creation for jewellery and watchmaking Maisons. Laura-Rachel Dubos di Fiorini, Creative & Strategic Director, Art & Jewellery Historian. Selected works for De Beers, Cartier, and Chopard." />
   <!-- polices et bibliothèques servies par le site lui-même : la page ne dépend plus de serveurs tiers pour s'afficher -->
   <link rel="preload" href="/lib/fonts/eb-garamond-r-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link id="app-pre" rel="preload" as="script" href="/app/0b97f09f.js">
+  <link id="app-pre" rel="preload" as="script" href="/app/029cfc77.js">
   <style>
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -619,7 +619,7 @@
     }
   </style>
 
-<link rel="stylesheet" href="/registre.css?v=191">
+<link rel="stylesheet" href="/registre.css?v=192">
 <link rel="stylesheet" href="/projets.css?v=7">
 <style id="strip-css">
 /* ===== Bandeau supérieur : manchette en Garamond italique (langues à gauche, LinkedIn et courriel à droite) ===== */
@@ -3486,12 +3486,12 @@ const AvChoix = ({ n, noms, regle, ferme }) => <div className="ag-ch" role="grou
 /* ===== la page Direction en trois propositions : une seule chose à la fois, une seule écriture, rien de dit deux fois =====
    1 L'Académie (une partie par écran, devant la gravure de Leclerc) · 2 En un écran (les noms à gauche, le contenu à droite) · 3 Les grandes lignes (cinq rangs qui s'ouvrent) */
 const DV_IM = { 1: ["/av-academie.webp", "/av-academie-t.webp"], 2: ["/chapelle-soir.webp", "/chapelle-soir-t.webp"], 3: ["/av-argo.webp", "/av-argo-t.webp"] };
-/* pa le nom de la première partie, li ce que contient chaque partie, ac et ar les images et leur source */
+/* pa le nom de la première partie, li ce que contient chaque partie, lt les langues (le rang Contact dit déjà Paris), ac et ar les images et leur source */
 const DV_TX = {
-  en: { pa: "Overview", li: ["Mission, foundation and interlocutors", "The method in four stages", "Five forms of engagement, commissioned together or separately", "What a Maison gains", "Paris. Engagements in France and internationally"], ac: "Sébastien Leclerc, _L’Académie des sciences et des beaux-arts_, etching, 1698.", ar: "The ship Argo, engraved on the celestial globe of Gerhard Emmoser, Vienna, 1579" },
-  fr: { pa: "Présentation", li: ["Mission, fondement et interlocuteurs", "La méthode en quatre temps", "Cinq formes d’intervention, confiées ensemble ou séparément", "Ce qu’une Maison en retire", "Paris. Missions en France et à l’international"], ac: "Sébastien Leclerc, _L’Académie des sciences et des beaux-arts_, eau-forte, 1698.", ar: "Le navire Argo, gravé sur le globe céleste de Gerhard Emmoser, Vienne, 1579" },
-  it: { pa: "Presentazione", li: ["Missione, fondamento e interlocutori", "Il metodo in quattro tempi", "Cinque forme di intervento, affidate insieme o separatamente", "Ciò che una Maison ne ricava", "Parigi. Incarichi in Francia e all’estero"], ac: "Sébastien Leclerc, _L’Académie des sciences et des beaux-arts_, acquaforte, 1698.", ar: "La nave Argo, incisa sul globo celeste di Gerhard Emmoser, Vienna, 1579" },
-  zh: { pa: "概述", li: ["使命、根基与服务对象", "四个阶段的方法", "五种合作形式，可整体委托，亦可单独委托", "品牌从中获得什么", "巴黎，项目遍及法国与世界各地"], ac: "塞巴斯蒂安·勒克莱尔，《科学与美术学院》，蚀刻版画，1698年。", ar: "南船座，刻于格哈德·埃莫瑟所制天球仪，维也纳，1579年" },
+  en: { pa: "Overview", li: ["Mission, foundation and interlocutors", "The method in four stages", "Five forms of engagement, commissioned together or separately", "What a Maison gains", "Paris. Engagements in France and internationally"], lt: "Working languages: French, Italian, English and German.", ac: "Sébastien Leclerc, _L’Académie des sciences et des beaux-arts_, etching, 1698.", ar: "The ship Argo, engraved on the celestial globe of Gerhard Emmoser, Vienna, 1579" },
+  fr: { pa: "Présentation", li: ["Mission, fondement et interlocuteurs", "La méthode en quatre temps", "Cinq formes d’intervention, confiées ensemble ou séparément", "Ce qu’une Maison en retire", "Paris. Missions en France et à l’international"], lt: "Langues de travail : français, italien, anglais et allemand.", ac: "Sébastien Leclerc, _L’Académie des sciences et des beaux-arts_, eau-forte, 1698.", ar: "Le navire Argo, gravé sur le globe céleste de Gerhard Emmoser, Vienne, 1579" },
+  it: { pa: "Presentazione", li: ["Missione, fondamento e interlocutori", "Il metodo in quattro tempi", "Cinque forme di intervento, affidate insieme o separatamente", "Ciò che una Maison ne ricava", "Parigi. Incarichi in Francia e all’estero"], lt: "Lingue di lavoro: francese, italiano, inglese e tedesco.", ac: "Sébastien Leclerc, _L’Académie des sciences et des beaux-arts_, acquaforte, 1698.", ar: "La nave Argo, incisa sul globo celeste di Gerhard Emmoser, Vienna, 1579" },
+  zh: { pa: "概述", li: ["使命、根基与服务对象", "四个阶段的方法", "五种合作形式，可整体委托，亦可单独委托", "品牌从中获得什么", "巴黎，项目遍及法国与世界各地"], lt: "工作语言：法语、意大利语、英语与德语。", ac: "塞巴斯蒂安·勒克莱尔，《科学与美术学院》，蚀刻版画，1698年。", ar: "南船座，刻于格哈德·埃莫瑟所制天球仪，维也纳，1579年" },
 };
 const DvListe = ({ l, c }) => <dl className={"dv-l " + (c || "")}>{l.map(([x, y]) => <div key={x}><dt>{x}</dt><dd>{y}</dd></div>)}</dl>;
 /* le contenu de chaque partie ; `dit` : la phrase d'entrée de la page est déjà lue dans le titre */
@@ -3501,7 +3501,7 @@ function DvCorps({ i, A, t, lang, onNav, dit, sl }) {
   if (i === 1) return <Etapes />;
   if (i === 2) return <>{!sl && <p className="dv-e p">{A.svl}</p>}<dl className="dv-l sv">{A.sv.map(([x, y, z]) => <div key={x}><dt>{x}</dt><dd><p>{y}</p><p className="q" ref={agMots}>{z.map((m, j) => <React.Fragment key={m}><span>{m}{j < z.length - 1 && <i>·</i>}</span>{" "}</React.Fragment>)}</p></dd></div>)}</dl></>;
   if (i === 3) { const [a, b] = A.avl.split("|"); return <><p className="dv-e p">{a}</p><p className="dv-g">{agItal(b)}</p><p>{A.avp}</p><DvListe l={A.app} c="trois" /></>; }
-  return <div className="dv-k"><div><p>{no[6][1]}</p><button className="av-ln" onClick={() => va("Contact")}><b>{A.cta}</b><EtFleche /></button></div><div><p>{A.dir}</p><button className="av-ln" onClick={() => va("About")}><b>{t("About")}</b><EtFleche /></button></div></div>;
+  return <div className="dv-k"><div><p>{sl || no[6][1]}</p><button className="av-ln" onClick={() => va("Contact")}><b>{A.cta}</b><EtFleche /></button></div><div><p>{A.dir}</p><button className="av-ln" onClick={() => va("About")}><b>{t("About")}</b><EtFleche /></button></div></div>;
 }
 function DirectionV({ onNav }) {
   const { L, t, lang } = useRG(), A = AG_TX[lang] || AG_TX.en, D = DV_TX[lang] || DV_TX.en, G = AV_LG[lang] || AV_LG.en, [v, setV] = useState(AV_ES.d), [choix, setChoix] = useState(true), [k, setK] = useState(() => window.innerWidth < 1100 ? -1 : 0), [ou, setOu] = useState([]), [vus, setVus] = useState([]);
@@ -3517,7 +3517,7 @@ function DirectionV({ onNav }) {
     {v === 2 && <section className="dv-u"><div className="dv-f"><h1>{nom}</h1><p className="dv-le">{A.pl}</p><div className="dv-n" role="tablist" aria-orientation="vertical">{noms.map((n, i) => <button key={n} role="tab" aria-selected={i === k} className={i === k ? "ici" : ""} onClick={() => setK(i)}><span>{n}</span><EtFleche /></button>)}</div>
       {noms.map((n, i) => <div key={n} className={"dv-t" + (i === k ? " on" : "")} style={{ order: i }}><button className="dv-tb" aria-expanded={i === k} onClick={() => setK(i === k ? -1 : i)}><span>{n}</span><i className="dv-pm" /></button>{i === k && <div className={"dv-c c" + i} role="tabpanel"><DvCorps i={i} {...p} /></div>}</div>)}</div></section>}
     {v === 3 && <><section className="av-1 dv-a"><div className="av-tx">{tete}</div></section>
-      <section className="dv-r">{noms.map((n, i) => <div key={n} className={"dv-it" + (ou.includes(i) ? " on" : "")}><button aria-expanded={ou.includes(i)} onClick={() => ouvre(i)}><h2>{n}</h2><span>{D.li[i]}</span><i className="dv-pm" /></button><div className="dv-o"><div>{vus.includes(i) && <div className={"dv-c c" + i}><DvCorps i={i} dit sl {...p} /></div>}</div></div></div>)}<p className="dv-cr">{D.ar}{lang === "zh" ? "。" : ". "}{G.mu}</p></section></>}
+      <section className="dv-r">{noms.map((n, i) => <div key={n} className={"dv-it" + (ou.includes(i) ? " on" : "")}><button aria-expanded={ou.includes(i)} onClick={() => ouvre(i)}><h2>{n}</h2><span>{D.li[i]}</span><i className="dv-pm" /></button><div className="dv-o"><div>{vus.includes(i) && <div className={"dv-c c" + i}><DvCorps i={i} dit sl={D.lt} {...p} /></div>}</div></div></div>)}<p className="dv-cr">{D.ar}{lang === "zh" ? "。" : ". "}{G.mu}</p></section></>}
     {choix && <AvChoix n={v} noms={DV_NOMS} regle={x => { setV(x); setK(window.innerWidth < 1100 ? -1 : 0); setOu([]); setVus([]); }} ferme={() => setChoix(false)} />}
   </div>;
 }
