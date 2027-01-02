@@ -44,5 +44,7 @@
     a.style.setProperty('--mt-w', (b.width / z) + 'px');
   }
   window.TAOA_MOTJOUR = place;
-  setInterval(pose, 700); addEventListener('resize', place);
+  setInterval(pose, 700);
+  /* à l'ouverture, le mot se pose dès qu'il est connu, sans attendre le prochain tour */
+  var tot = setInterval(function () { pose(); if (document.querySelector('.pv-ct > .hr > .mjx') || performance.now() > 15000) clearInterval(tot); }, 60); addEventListener('resize', place);
 })();

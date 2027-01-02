@@ -20,3 +20,6 @@ html.mj-on .glass-nav.ov .hd-t .tt{transform:translateY(14px)}
   .mjx{display:none!important}
   html.mj-on .glass-nav.ov .hd-t .tt{transform:none}
 }
+
+/* arrivé après le reste, il paraît en douceur */
+.pv-ct>.hr>.mjx{animation:mjx-vient .6s ease both}@keyframes mjx-vient{from{opacity:0}}

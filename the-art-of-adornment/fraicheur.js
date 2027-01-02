@@ -11,18 +11,19 @@
   function voir(retour) {
     var y0 = scrollY;
     if (document.visibilityState === 'hidden' || !surLaUne() || Date.now() - dernier < 20000) return;
-    dernier = Date.now();
+    dernier = Date.now();   /* TAOA_FRAIS : le voile de l'arrivée (index.html) attend un peu cette réponse ; si la page doit se recharger, c'est avant de paraître */
     /* « reload » : la réponse fraîche remplace aussi celle que le navigateur gardait */
-    fetch(DIR, { cache: 'reload' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (h) {
+    var lue = window.TAOA_LUE || fetch(DIR, { cache: 'reload' }).then(function (r) { return r.ok ? r.text() : ''; }); window.TAOA_LUE = null;
+    lue.then(function (h) {
       var L = h.match(/(?:src|href)="[^"]+\?v=\d+"/g) || [];
       var neuf = L.filter(function (x) { return !document.querySelector('[' + x + ']'); }).join();
-      if (!neuf || !surLaUne()) return;
-      if (retour === true ? Math.abs(scrollY - y0) > 4 : scrollY > 4) return;
-      try { if (sessionStorage.getItem('taoa-maj') === neuf) return; sessionStorage.setItem('taoa-maj', neuf); } catch (e) { return; }
+      if (!neuf || !surLaUne()) { window.TAOA_FRAIS = 1; return; }
+      if (retour === true ? Math.abs(scrollY - y0) > 4 : scrollY > 4) { window.TAOA_FRAIS = 1; return; }
+      try { if (sessionStorage.getItem('taoa-maj') === neuf) { window.TAOA_FRAIS = 1; return; } sessionStorage.setItem('taoa-maj', neuf); } catch (e) { window.TAOA_FRAIS = 1; return; }
       /* un essai passe par l'adresse « ?p= » (404.html), que le navigateur garde à part : on la rafraîchit aussi */
       var ch = location.pathname.slice((window.TAOA_BASE || '').length), va = function () { location.reload(); };
       if (ch.length > 1) fetch(DIR + '?p=' + encodeURIComponent(ch), { cache: 'reload' }).then(va, va); else va();
-    }).catch(function () {});
+    }).catch(function () { window.TAOA_FRAIS = 1; });
   }
   document.addEventListener('visibilitychange', function () { voir(true); });
   window.addEventListener('pageshow', function (e) { if (e.persisted) voir(true); });
