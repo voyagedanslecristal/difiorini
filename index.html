@@ -9,7 +9,7 @@
   <meta name="description" content="Research, strategy and creation for jewellery and watchmaking Maisons. Laura-Rachel Dubos di Fiorini, Creative & Strategic Director, Art & Jewellery Historian. Selected works for De Beers, Cartier, and Chopard." />
   <!-- polices et bibliothèques servies par le site lui-même : la page ne dépend plus de serveurs tiers pour s'afficher -->
   <link rel="preload" href="/lib/fonts/eb-garamond-r-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link id="app-pre" rel="preload" as="script" href="/app/13a6edf3.js">
+  <link id="app-pre" rel="preload" as="script" href="/app/8be611dc.js">
   <style>
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -594,7 +594,7 @@
     }
   </style>
 
-<link rel="stylesheet" href="/registre.css?v=202">
+<link rel="stylesheet" href="/registre.css?v=203">
 <link rel="stylesheet" href="/projets.css?v=7">
 <style id="strip-css">
 /* ===== Bandeau supérieur : manchette en Garamond italique (langues à gauche, LinkedIn et courriel à droite) ===== */
@@ -3418,7 +3418,7 @@ function Strategie({ onNav }) {
 }
 /* ===== essais du 2 janvier 2027, 17 h : la page Stratégie plus courte (/strategy?strategie=1, 2 ou 3) =====
    Une seule image, la gravure entière dans ses couleurs d'origine : elle se déplace vers les philosophes de chaque partie. 1 la feuille et la gravure (les noms ouvrent les parties), 2 la même, à lire en descendant, 3 la gravure en pleine fenêtre, dans la nuit */
-const SF_V = (() => { const m = /[?&]strategie=([0-3])/.exec(location.search); return m ? +m[1] : null; })();
+const SF_V = (() => { const m = /[?&]strategie=([0-4])/.exec(location.search); return m ? +m[1] : null; })();
 /* le cadre de chaque partie dans la gravure (en % : x et y du centre, hauteur montrée) ; en premier, la salle entière */
 const SF_OU = [[49.6, 50, 100], [31.6, 57, 42], [49.8, 59, 46], [79, 79, 42], [90.5, 72, 50], [20.6, 79, 42]];
 const SF_TX = { fr: ["La gravure de la salle entière", "Choisir une présentation", "Actuelle"], en: ["The whole engraving", "Choose a presentation", "Current"], it: ["L’incisione intera", "Scegliere una presentazione", "Attuale"], zh: ["版画全貌", "选择版式", "现行"] };
@@ -3470,7 +3470,9 @@ function StrategieEssai({ onNav, v }) {
 function StrategieChoix(p) {
   const { lang } = useRG(), [v, setV] = useState(SF_V), T = SF_TX[lang] || SF_TX.en;
   const va = n => { setV(n); window.scrollTo(0, 0); history.replaceState(history.state, "", "/strategy?strategie=" + n); };
-  return <>{v ? <StrategieEssai key={v} v={v} {...p} /> : <Strategie {...p} />}<div className="sf-ch" role="group" aria-label={T[1]}>{[1, 2, 3, 0].map(n => <button key={n} className={n === v ? "ici" : ""} aria-pressed={n === v} onClick={() => va(n)}>{n || T[2]}</button>)}</div></>;
+  /* dans l'adresse : 1 la page en ligne, retouchée par la feuille de style seule ; 2, 3, 4 les présentations 1, 2, 3 de StrategieEssai */
+  useEffect(() => { document.documentElement.classList.toggle("ec-ret", v === 1); window.dispatchEvent(new Event("resize")); return () => document.documentElement.classList.remove("ec-ret"); }, [v]);
+  return <>{v > 1 ? <StrategieEssai key={v} v={v - 1} {...p} /> : <Strategie {...p} />}<div className="sf-ch" role="group" aria-label={T[1]}>{[1, 2, 3, 4, 0].map(n => <button key={n} className={n === v ? "ici" : ""} aria-pressed={n === v} onClick={() => va(n)}>{n || T[2]}</button>)}</div></>;
 }
 /* à propos : qui elle est, avec la feuille d'origine */
 function About() {
