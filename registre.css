@@ -641,7 +641,8 @@ html.cr-jo:root body .nav-strip .lgs::before{background:rgba(44,38,34,.26)!impor
 html.cr-jo:root body nav.glass-nav .nav-rule{background:rgba(44,38,34,.14)}html.cr-jo:root body .nav-strip .nav-links{border-color:rgba(44,38,34,.24)!important}
 html.cr-jo:root body .cd-bar{background:rgba(246,243,238,.975)!important;border-top-color:rgba(44,38,34,.12)}html.cr-jo:root body .cd-bar :is(button,button.aw,button.on){color:#2A2521!important}html.cr-jo:root body .cd-bar .dot{color:rgba(44,38,34,.45)!important}html.cr-jo:root body .cd-bar .aw-rule{background:rgba(44,38,34,.35)!important}
 html.cr-jo body{background:#F2EFE9!important}html.cr-jo :is(#root,#root>div){background:transparent!important}
-html.cr-jo body::before{opacity:1!important;filter:none!important;background:url(bibliotheque/img/feuille-jour.webp) 0 0/100% 100% no-repeat!important}
+/* 2 janvier, 18 h 20 : « pour les fonds clairs, garde mon image, très légère, et la lune ainsi que le soleil » : la chapelle en plein jour, sous un voile clair */
+html.cr-jo{--cv:linear-gradient(rgba(248,245,240,.87),rgba(248,245,240,.87))}html.cr-jo body::before{opacity:1!important;filter:saturate(.75)!important;background:var(--cv),url(chapelle-jour.webp) 50% 50%/cover no-repeat!important}@media(max-width:760px){html.cr-jo body::before{background-image:var(--cv),url(chapelle-jour-t.webp)!important}}
 html.cr-jo{--ci:#2A2521;--ct:#3d3630;--cl:44,38,34;--cg:#7a5a22}html.cr-nu{--ci:var(--tx1);--ct:var(--tx2);--cl:var(--lnc);--cg:var(--lfc)}
 html.cr-jo .page-wrap{--tx1:#2A2521!important;--tx2:#3d3630!important;--lnc:44,38,34!important}
 html.cr .page-wrap:is(.catpage,.pg,.wide){max-width:1176px!important;padding:0 0 120px!important;margin-top:196px!important}
@@ -661,74 +662,87 @@ html.cr .catpage .bp-pdf{background:rgba(var(--cl),.05);border-color:rgba(var(--
 html:lang(zh) .cx h2{font-size:56px;letter-spacing:.04em}html:lang(zh) .cx p{font-size:18px;line-height:1.75}@media(max-width:760px){html:lang(zh) .cx h2{font-size:38px}html:lang(zh) .cx p{font-size:16.5px}}
 html.cr-jo .pg .proj-item.in-focus{transform:none;background:none;box-shadow:none}/* Écriture, 17 h 29 : « pas de fond beige » : les cases laissent voir la feuille claire de la page */html.cr .wgrid,html.cr-jo .wgrid .wcard{background:transparent!important}
 /* la lune du jour traverse la page et laisse place au soleil ; la lecture de nuit rend la chapelle de nuit */
-html.cr .astres{display:block!important}html.cr-jo .astres>div:first-child svg{filter:brightness(.8) sepia(.25) contrast(1.05);opacity:.8}html.cr #ast-sg stop:nth-child(1){stop-color:#f6dfa4}html.cr #ast-sg stop:nth-child(2){stop-color:#efcd80}html.cr #ast-sg stop:nth-child(3){stop-color:#e3b55c}html.cr #ast-sg stop:nth-child(4){stop-color:#d9a548}
+html.cr .astres{display:block!important}html.cr-jo .astres>div:first-child svg{filter:brightness(.8) sepia(.25) contrast(1.05);opacity:.95}html.cr #ast-sg stop:nth-child(1){stop-color:#f6dfa4}html.cr #ast-sg stop:nth-child(2){stop-color:#efcd80}html.cr #ast-sg stop:nth-child(3){stop-color:#e3b55c}html.cr #ast-sg stop:nth-child(4){stop-color:#d9a548}
 html.cr .lune-fiche{display:none!important}@media(min-width:1660px){html.cr .lune-fiche{display:block!important}}html.cr-jo .lune-fiche{--lfc:#5f564c}html.cr-jo .lune-fiche p{opacity:1}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.6s}
 /* la page Stratégie retouchée, choix de Laura-Rachel (2 janvier 2027, 17 h 18) : le sous-titre se lit sans effort, les parties se suivent de plus près */
 @media (min-width:761px){html.ec-pg .ec-ha::before{background:linear-gradient(180deg,rgba(8,13,28,.92),rgba(8,13,28,.84) 34%,rgba(8,13,28,.76) 50%,rgba(8,13,28,.3) 62%,rgba(8,13,28,0) 74%)}html.ec-pg .ec-ha .ec-so{font-style:normal;font-size:30px;margin-top:22px}
 html.ec-pg .ec-ti{height:86vh;height:86svh;padding-bottom:44px}html.ec-pg .ec .ec-co{padding-bottom:9vh}html.ec-pg .ec .ec-ca{background:rgba(8,13,28,.86)}html.ec-pg .ec .ec-e:last-child .ec-co{padding-bottom:16vh}}
-/* ===== Direction, les deux pages réunies (« Réunir les deux », 2 janvier 2027, 17 h 12), à l'essai (di-) =====
-   Le cadre de l'accueil : la feuille claire, la chapelle. --pl la largeur de la feuille, --m et --pr ses marges */
-.di{--m:max(56px,min(50vw - 620px,7.7vw));--pl:max(64vw,720px);--pr:4.6vw;--en:#2A2521;--co:#3d3630;--gr:#6d655c;--gr2:#6d655c;--fi:rgba(44,38,34,.2);--fm:rgba(44,38,34,.5);--l:44,38,34;--or:#8a6a30}.di-2{--pl:max(57vw,640px)}
-.av-fo-di.la .o0{opacity:1}html.di-pg.av-jo.av-pg:root body nav.glass-nav:is(:not(.nav-scrolled),.nav-scrolled){background:rgba(246,243,238,.985)!important}
-.di-f{position:relative;z-index:1;width:var(--pl);min-height:var(--avv);padding:calc(var(--nav0,138px) + 36px) var(--pr) 0 var(--m);color:var(--en)}
-.di-f::before{content:"";position:fixed;z-index:-1;left:0;top:0;bottom:0;width:var(--pl);background:rgba(246,243,238,.955);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
-.di-f h1{font:400 min(5.1vw,8.2vh,92px)/.99 var(--cas);letter-spacing:-.016em;margin-left:-.03em}.di-h .dv-e{font-family:var(--gar)}
-/* la lune et le soleil, entre la chapelle et la feuille */
-.di-c{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}.di-c>div{position:absolute;left:0;top:0}.di-c>div:not(.di-fi){width:180px;height:180px;margin:-90px;opacity:0}.di-c svg{position:relative;display:block;width:100%;height:100%}
-.di-c>div:nth-child(2){width:280px;height:280px;margin:-140px}.di-c>div:nth-child(2)::before{content:"";position:absolute;inset:-40px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,247,226,.7) 0,rgba(255,243,212,.42) 22%,rgba(255,238,200,.17) 46%,rgba(255,236,196,.05) 72%,rgba(255,236,196,0) 100%)}
-.di-c>.di-fi{left:calc(var(--pl) + 30px);top:auto;bottom:26px}html.di-pg .di-fi .lune-fiche{display:block!important;position:static;color:#F4EEE1}.di-fi :is(.lf-n,.lf-l){opacity:1}.di-fi .lf-l{font-size:9px}
-/* les cinq noms, sur toute la largeur du texte ; ils restent sous la barre */
-.di-n{position:sticky;top:var(--navh,97px);z-index:3;display:flex;justify-content:space-between;margin:18px calc(-1*var(--pr)) 0 calc(-1*var(--m));padding:0 var(--pr) 0 var(--m)}
-.di-n::before{content:"";position:absolute;left:var(--m);right:var(--pr);bottom:0;height:1px;background:var(--fi);transition:left .5s ease,right .5s ease}.di-n.col::before{left:0;right:0}.di-n.col{background:#F5F2ED}
-.di-n button{all:unset;box-sizing:border-box;position:relative;cursor:pointer;padding:15px 0 17px;font:400 24px/1.15 var(--cas);white-space:nowrap}.di-n span{opacity:.62;transition:opacity .4s}.di-n button:is(.ici,:hover) span{opacity:1}
-.di-n button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--en);transform:scaleX(0);transform-origin:0 0;transition:transform .6s cubic-bezier(.22,.61,.36,1)}.di-n .ici::after{transform:none}.di-n button:focus-visible{outline:1.5px solid var(--en);outline-offset:3px}
-/* les phrases et les listes */
-.di .dv-c :is(.dv-e.p,.nv-p){font-size:24px;line-height:1.4}.di .dv-l.deux{margin-top:32px}.di .dv-l.deux>div{padding:17px 0 20px}.di .dv-l.deux dd{max-width:none}
-/* Expertise, le fil : sur la feuille, à l'encre et à l'or ; il continue devant la chapelle */
-.di .et-fil path{stroke:rgba(44,38,34,.42)}.di .et-fil path.f{stroke:var(--or)}.di .et-fil i{background:#F6F3EE;border-color:var(--or);box-shadow:none}.di .et-fil :is(i.fait,i.on){background:var(--or)}.di .et-v{background:var(--or)}
-.di .et-fil path.av{stroke:var(--or);stroke-width:1.2}.di .et-fil path.ap{stroke:#c7a566;stroke-width:1.1}.di .et-fil path.o{stroke:#e2c48a;stroke-width:1.9}
-.di .et p.nv-p{margin:0 0 20px}.di .et-on{height:190px;margin-top:-38px}
-/* chaque étape : l'énoncé à gauche, la suite à droite ; le texte sur deux colonnes ; les disciplines sur une rangée, sous un filet */
-.di .et-tx{grid-template-columns:minmax(0,1fr)}.di .et-b{position:relative;padding-top:24px}.di .et-tx>div:not(.et-x3){display:flex;flex-direction:column}.di .et-tx>div>.kw-lead{margin:0 0 14px;padding-right:230px}.di .et-tx>div>.et-enc{flex:none;margin-top:0}.di .et .et-enc p{columns:2;column-gap:40px}.di .et :is(.et-enc p,.kw-why p){font-size:18.5px;line-height:1.48}
-.di .et .et-tx>div>.kw-sk{order:3;align-self:stretch;grid-template-columns:repeat(4,auto);justify-content:space-between;column-gap:24px;margin-top:22px;padding-top:13px;border-top:1px solid var(--fi)}.di .et .kw-sk li{font-size:18.5px;padding:4px 0}
-.di .et-tx>div.et-x3{columns:2;column-gap:40px}.di .et-x3>.kw-lead{column-span:all}.di .et .et-x3 .et-enc p{columns:1}.di .et-x3 :is(.kw-why p,.et-enc){break-inside:auto;margin-bottom:12px}.di .et-x3 :is(.kw-why,.et-enc) p{orphans:2;widows:2;line-height:1.45}
-.di .et .et-n{position:absolute;right:0;top:29px;bottom:auto;margin:0;display:flex;align-items:center;gap:22px}.di .et-n button{display:flex;align-items:center;gap:16px;width:auto}.di .et-n .et-s small{display:block;margin:0;font:400 19px/1.2 var(--gar);letter-spacing:0;text-transform:none;color:var(--en)}.di .et-n span{font-size:0!important;gap:0}.di .et-n .et-a[disabled]{visibility:hidden}
+/* ===== Direction, la colonne et le verre (dz-), 2 janvier 2027 : la disposition en un écran, la richesse du 30 décembre ===== */
+.dz{--m:48px;--g:36.6vw;--en:#2A2521;--co:#3a332d;--gr:#5d554c;--gr2:#5d554c;--fi:rgba(44,38,34,.2);--fm:rgba(44,38,34,.5);--l:44,38,34;--or:#8a6a30}
+html.dz-pg.av-jo.av-pg:root body nav.glass-nav:is(:not(.nav-scrolled),.nav-scrolled){background:rgba(246,243,238,.985)!important}
+/* la chapelle, cadrée sur les colonnes et la voûte ; à gauche, sous le titre et les noms, elle est douce et claire */
+.av-fo-di .av-im{position:absolute;width:124%;height:124%;right:0;top:-8%}.av-fo-di.la .o0{opacity:1}
+.av-fo-di .o1{background:url(chapelle-jour-f.webp) 50% 50%/cover no-repeat;opacity:1;-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,1) 19.4%,rgba(0,0,0,0.98) 33.1%,rgba(0,0,0,0.88) 39.5%,rgba(0,0,0,0.68) 46.8%,rgba(0,0,0,0.38) 53.2%,rgba(0,0,0,0.14) 58.9%,rgba(0,0,0,0) 63.7%);mask-image:linear-gradient(90deg,rgba(0,0,0,1) 19.4%,rgba(0,0,0,0.98) 33.1%,rgba(0,0,0,0.88) 39.5%,rgba(0,0,0,0.68) 46.8%,rgba(0,0,0,0.38) 53.2%,rgba(0,0,0,0.14) 58.9%,rgba(0,0,0,0) 63.7%)}
+/* la lune, le soleil et la fiche de la lune : dans le ciel de la colonne, sous les noms ; ils passent derrière le verre */
+.dz-c{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}.dz-c>div{position:absolute;left:0;top:0}.dz-c>div:not(.dz-fi){width:180px;height:180px;margin:-90px;opacity:0}.dz-c svg{position:relative;display:block;width:100%;height:100%}
+.dz-c>div:nth-child(2){width:280px;height:280px;margin:-140px}.dz-c>div:nth-child(2)::before{content:"";position:absolute;inset:-70px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,240,205,.95) 0,rgba(255,232,182,.55) 24%,rgba(255,226,166,.22) 48%,rgba(255,224,160,.06) 74%,rgba(255,224,160,0) 100%)}
+.dz-c .ce{opacity:.07}html.dz-pg:not(.nuit) .dz-c .ce{opacity:.42}html.dz-pg:not(.nuit) .dz-c>div:first-child svg{filter:drop-shadow(0 3px 10px rgba(40,32,24,.28)) brightness(1.05)}html.dz-pg:not(.nuit) .dz-c>div:first-child svg>circle{fill:rgba(44,52,78,.2)}
+html.dz-pg:not(.nuit) .dz-c>div:nth-child(2)::before{background:radial-gradient(closest-side,rgba(255,250,232,1) 0,rgba(255,243,208,.98) 13%,rgba(252,222,148,.72) 19%,rgba(249,210,126,.42) 30%,rgba(249,208,122,.2) 48%,rgba(249,208,122,.06) 74%,rgba(249,208,122,0) 100%)}html.dz-pg:not(.nuit) #dz-asg stop:nth-child(1){stop-color:#fffef8}html.dz-pg:not(.nuit) #dz-asg stop:nth-child(2){stop-color:#fffaea}html.dz-pg:not(.nuit) #dz-asg stop:nth-child(3){stop-color:#fff0c6}html.dz-pg:not(.nuit) #dz-asg stop:nth-child(4){stop-color:#fde5a8}
+.dz-c>.dz-fi{left:var(--m);top:auto;bottom:26px}html.dz-pg .dz-fi .lune-fiche{display:block!important;position:static;color:#2A2521}.dz-fi :is(.lf-n,.lf-l){opacity:1}.dz-fi .lf-n{font-size:19px}.dz-fi .lf-l{font-size:9.5px}
+/* la colonne : le titre, les noms, un filet sous chacun ; le filet se remplit à mesure que l'on descend */
+.dz-g{position:relative;z-index:1;display:grid;grid-template-columns:var(--g) minmax(0,1fr);padding:0 var(--m) 0 0;color:var(--en)}
+.dz-i{position:sticky;top:97px;align-self:start;margin-top:var(--nav0,138px);padding:36px 0 0 var(--m)}.dz-i>div{width:max-content;min-width:300px}
+.dz .dz-i h1{font:400 min(8.3vw,14.4vh,146px)/.9 var(--cas);letter-spacing:-.018em;margin:0 0 0 -.035em;white-space:nowrap}
+.dz-n{margin-top:min(5vh,48px)}.dz-n button{all:unset;box-sizing:border-box;position:relative;display:block;width:100%;cursor:pointer;padding:13px 0 15px;font:400 31px/1.1 var(--cas);color:var(--en)}
+.dz-n button::before,.dz-n button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(var(--l),.3)}.dz-n button::after{height:2px;background:var(--or);transform:scaleX(var(--q,0));transform-origin:0 0}.dz-n button:not(.ici)::after{transition:transform .7s cubic-bezier(.22,.61,.36,1)}
+.dz-n span{opacity:.72;transition:opacity .45s}.dz-n button:is(.ici,:hover) span{opacity:1}.dz-n button:focus-visible{outline:1.5px solid var(--en);outline-offset:4px}
+/* les feuilles de verre */
+.dz-d{padding:var(--nav0,138px) 0 0}
+.dz-p{position:relative;padding:54px 58px 58px;margin-bottom:104px;background:rgba(250,248,244,.85);-webkit-backdrop-filter:blur(7px) saturate(.6) brightness(1.35);backdrop-filter:blur(7px) saturate(.6) brightness(1.35);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 34px 90px rgba(46,34,22,.22)}
+.dz-p.c0{margin-top:max(30px,calc(var(--avv) - var(--nav0,138px) - 480px))}.dz-p:last-child{margin-bottom:64px}
+.dz-p header{display:flex;align-items:baseline;justify-content:space-between;gap:30px;margin-bottom:30px}.dz-p h2{font:400 56px/1 var(--cas);letter-spacing:-.012em;margin-left:-.03em}.dz-p header p{font:400 20.5px/1.3 var(--gar);color:var(--gr);text-align:right}
+.dz .dz-p .dv-c{font-size:20.5px;line-height:1.52}.dz .dz-p .dv-e{font:400 34px/1.26 var(--cas);letter-spacing:-.006em;max-width:none!important}.dz .dz-pp{margin-top:20px!important;color:var(--co)}
+.dz .dv-l dd{color:var(--co)}.dz .dv-l.deux{margin-top:38px;column-gap:48px}.dz .dv-l.deux>div{padding:17px 0 21px}.dz .dv-l.deux dd{max-width:none}
+/* Expertise : le fil d'or entre par la gauche de la feuille, et sort par la droite de la fenêtre */
+.dz .et-fil path{stroke:rgba(var(--l),.42)}.dz .et-fil path.f{stroke:var(--or)}.dz .et-fil path.b{stroke:rgba(var(--l),.5);stroke-width:.9}.dz .et-fil i{background:#F6F3EE;border-color:var(--or);box-shadow:none}.dz .et-fil :is(i.fait,i.on),.dz .et-v{background:var(--or)}
+.dz .dz-p.c1>.dv-c{clip-path:inset(-200px -100vw -60px -58px)}.dz .et-fil path.av{stroke:var(--or);stroke-width:1.2}.dz .et-fil path.ap{stroke:#c7a566;stroke-width:1.1}.dz .et-fil path.o{stroke:#e2c48a;stroke-width:1.9}
+.dz .dv-c .nv-p{font-size:24px;line-height:1.4}.dz .et p.nv-p{margin:0 0 20px}.dz .et-on{height:190px;margin-top:-38px}
+.dz .et-tx{grid-template-columns:minmax(0,1fr)}.dz .et-b{position:relative;padding-top:26px}.dz .et-tx>div:not(.et-x3){display:flex;flex-direction:column}.dz .et-tx>div>.kw-lead{margin:0 0 20px;padding-right:230px}.dz .et-tx>div>.et-enc{flex:none;margin-top:0}.dz .et .et-enc p{columns:2;column-gap:40px}.dz .et :is(.et-enc p,.kw-why p){font-size:19px;line-height:1.48;color:var(--co)}
+.dz .et .et-tx>div>.kw-sk{order:3;align-self:stretch;grid-template-columns:repeat(4,auto);justify-content:space-between;column-gap:24px;margin-top:22px;padding-top:13px;border-top:1px solid var(--fi)}.dz .et .kw-sk li{font-size:19px;padding:4px 0}.dz .et .et-tx>div:not(.et-x0)>.kw-sk{grid-template-columns:repeat(3,auto)}
+.dz .et-tx>div.et-x3{columns:2;column-gap:40px}.dz .et-x3>.kw-lead{column-span:all}.dz .et .et-x3 .et-enc p{columns:1}.dz .et-x3 :is(.kw-why p,.et-enc){break-inside:auto;margin-bottom:12px}.dz .et-x3 :is(.kw-why,.et-enc) p{orphans:2;widows:2;line-height:1.45}
+.dz .et .et-n{position:absolute;right:0;top:31px;bottom:auto;margin:0;display:flex;align-items:center;gap:22px}.dz .et-n button{display:flex;align-items:center;gap:16px;width:auto}.dz .et-n .et-s small{display:block;margin:0;font:400 19px/1.2 var(--gar);letter-spacing:0;text-transform:none;color:var(--en)}.dz .et-n span{font-size:0!important;gap:0}.dz .et-n .et-a[disabled]{visibility:hidden}
 /* Services : le nom et ce qui est remis à gauche, le texte à droite */
-.di .dv-l.sv{margin-top:18px}.di .dv-l.sv>div{grid-template-columns:minmax(0,.36fr) minmax(0,.64fr);grid-template-rows:auto 1fr;column-gap:36px;padding:10px 0 11px}.di .dv-l.sv dd{display:contents}
-.di .dv-l.sv dt{grid-area:1/1;font-size:25px}.di .dv-l.sv .q{grid-area:2/1;margin-top:3px;font-size:17px;line-height:1.34}.di .dv-l.sv dd>p:first-child{grid-area:1/2/3/3;padding-top:4px;font-size:18.5px;line-height:1.38}
+.dz .dv-l.sv{margin-top:20px}.dz .dv-l.sv>div{grid-template-columns:minmax(0,.38fr) minmax(0,.62fr);grid-template-rows:auto 1fr;column-gap:36px;padding:17px 0 19px}.dz .dv-l.sv dd{display:contents}
+.dz .dv-l.sv dt{grid-area:1/1;font-size:27px}.dz .dv-l.sv .q{grid-area:2/1;margin-top:4px;font-size:17.5px;line-height:1.36}.dz .dv-l.sv dd>p:first-child{grid-area:1/2/3/3;padding-top:4px;font-size:19px;line-height:1.42;color:var(--co)}
+/* Avantages */
+.dz .dz-p.c3 .dv-e{font:400 25px/1.4 var(--gar);letter-spacing:0}.dz .dv-c .dv-g{font-size:42px;line-height:1.16;margin:16px 0 26px}
 /* Clients */
-.di .ag-mu{margin:20px 0 0}.di .ag-mu li{height:80px}.di .ag-mu+.ag-dir{padding-top:22px}.di .ag-dir p{font:400 19px/1.45 var(--gar);color:var(--co);max-width:430px}.di .ag-dir button{color:var(--en)}.di .ag-dir b{font:400 20px/1.2 var(--gar)}.di .ag-dir i{color:var(--gr)}
-
-/* 1 · une seule partie à la fois, dans un seul écran */
-.di-1 .di-f{display:flex;flex-direction:column}.di-t{flex:1;padding:29px 0 23px;animation:av-vient .7s ease backwards}
-
-/* 2 · les cinq parties se suivent sur la feuille */
-.di-2 .di-f{padding-top:calc(var(--nav0,138px) + 9vh)}.di-2 .di-f h1{font-size:min(6.05vw,10.2vh,112px)}.di-2 .di-h .dv-e{margin-top:26px;font-size:30px;max-width:620px!important}.di-2 .di-n{margin-top:42px}
-.di-p{padding:84px 0;border-top:1px solid var(--fi)}.di-p.c0{padding-top:42px;border:0}.di-p:last-child{min-height:calc(var(--avv) - 155px)}
-.di-p header{display:flex;align-items:baseline;justify-content:space-between;gap:30px;margin-bottom:28px}.di-p h2{font:400 52px/1 var(--cas);letter-spacing:-.012em;margin-left:-.03em}.di-p header p{font:400 20px/1.3 var(--gar);color:var(--gr);text-align:right}
-.di-2 .dv-c .dv-g{font-size:38px}.di-2 .et .et-tx>div:not(.et-x0)>.kw-sk{grid-template-columns:repeat(3,auto)}.di-2 .dv-l.sv>div{padding:18px 0 19px}.di-2 .ag-mu{margin:0}.di-2 .ag-mu li{height:86px}
-
+.dz .ag-mu{margin:0}.dz .ag-mu li{height:86px}.dz .ag-mu+.ag-dir{padding-top:26px}.dz .ag-dir p{font:400 19.5px/1.45 var(--gar)!important;color:var(--co)!important;max-width:440px}.dz .ag-dir button{color:var(--en)}.dz .ag-dir b{font:400 21px/1.2 var(--gar)}.dz .ag-dir i{color:var(--gr)}
+html.dz-pg footer{position:relative;z-index:1;border:0!important;padding:0 0 30px!important}html.dz-pg footer p{color:#F6F3EE!important;text-shadow:0 0 12px rgba(30,20,12,.6)}
+/* la nuit */
+html.nuit .dz{--en:#F4EEE1;--co:#DDD7CA;--gr:#B4AEA2;--gr2:#B4AEA2;--fi:rgba(244,238,225,.2);--fm:rgba(244,238,225,.5);--l:244,238,225;--or:#cbb791}
+html.nuit .av-fo-di .o1{opacity:0}html.nuit.dz-pg .av-fo-di .vo{background:linear-gradient(90deg,rgba(10,15,33,.66) 0,rgba(10,15,33,.56) 36%,rgba(10,15,33,.44) 60%,rgba(10,15,33,.42) 100%)}
+html.nuit .dz-p{background:rgba(11,16,33,.84);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(244,238,225,.1),0 34px 90px rgba(0,0,0,.4)}
+html.nuit .dz .et-fil i{background:#10172A}html.nuit .dz .et-fil :is(i.fait,i.on){background:var(--or)}html.nuit .dz .ag-mu img{filter:grayscale(1) brightness(0) invert(1)}html.nuit .dz .ag-mu{background:linear-gradient(rgba(244,238,225,.5),rgba(244,238,225,.5)) left top/100% 1px no-repeat}html.nuit .dz .ag-mu li{border-color:rgba(244,238,225,.2)!important}
+html.nuit.dz-pg .dz-fi .lune-fiche{color:#E9E3D6}
+/* l'arrivée : la première feuille monte, le titre et les noms paraissent */
+.dz-p.c0{animation:dz-monte 1.2s cubic-bezier(.22,.61,.36,1) .25s backwards}@keyframes dz-monte{from{opacity:0;transform:translateY(54px)}}.dz-i h1,.dz-n button{animation:av-vient .9s ease backwards}.dz-n button:nth-child(2){animation-delay:.08s}.dz-n button:nth-child(3){animation-delay:.16s}.dz-n button:nth-child(4){animation-delay:.24s}.dz-n button:nth-child(5){animation-delay:.32s}
 /* grande fenêtre */
-@media (min-width:1560px) and (min-height:1000px){.di-n button{font-size:28px}.di .dv-c{font-size:22px}.di-2 .di-h .dv-e{font-size:33px;max-width:720px!important}.di-1 .dv-e:not(.p){font-size:34px}.di :is(.dv-l dd,.ag-dir p),.di .dv-l.sv dd>p:first-child{font-size:20.5px}.di .dv-l dt{font-size:28px}.di .dv-c :is(.dv-e.p,.nv-p){font-size:27px}.di .et :is(.et-enc p,.kw-why p),.di .et .kw-sk li{font-size:20.5px}.di .dv-l.sv .q{font-size:18.5px}.di .ag-mu li{height:94px}.di-t{padding-top:44px}.di .dv-l.sv>div{padding:15px 0 16px}}
+@media (min-width:1560px) and (min-height:1000px){.dz-p{padding:64px 70px 68px}.dz .dz-p.c1>.dv-c{clip-path:inset(-200px -100vw -60px -70px)}.dz-n button{font-size:35px;padding:15px 0 18px}.dz-p h2{font-size:64px}.dz-p header p{font-size:22px}.dz .dz-p .dv-c{font-size:22.5px}.dz .dz-p .dv-e{font-size:39px}.dz .dv-l dt{font-size:29px}.dz .dv-l dd,.dz .dv-l.sv dd>p:first-child,.dz .et :is(.et-enc p,.kw-why p),.dz .et .kw-sk li,.dz .ag-dir p{font-size:21px!important}.dz .dv-l.sv dt{font-size:30px}.dz .dv-l.sv .q{font-size:19px}.dz .dv-c .nv-p,.dz .dz-p.c3 .dv-e{font-size:27px}.dz .dv-c .dv-g{font-size:48px}.dz .ag-mu li{height:96px}}
 /* fenêtre basse */
-@media (min-width:761px) and (max-height:860px){.di-1 .di-f{padding-top:calc(var(--nav0,138px) + 28px)}.di-1 .di-n{margin-top:14px}.di-n button{padding:12px 0 14px}.di-t{padding:24px 0 26px}.di-1 .dv-c{font-size:19px;line-height:1.46}.di-1 .dv-e:not(.p){font-size:26px}.di-1 .dv-l.deux{margin-top:28px}.di-1 .dv-l.deux>div{padding:14px 0 16px}.di-1 .dv-l.deux dd{margin-top:3px;font-size:18px}.di-1 .ag-mu li{height:68px}.di-1 .dv-c .dv-g{font-size:36px;margin:12px 0 18px}.di-1 .dv-l.trois{margin-top:28px}.di-1 .dv-l.trois>div{padding-top:14px}}
-/* fenêtre étroite */
-@media (max-width:1359px){.di .et .et-tx>div:not(.et-x0)>.kw-sk{grid-template-columns:repeat(3,auto)}}
-@media (max-width:1239px){.di-n button{font-size:22px}.di-2 .et .et-tx>div:not(.et-x0)>.kw-sk{grid-template-columns:repeat(2,auto)}.di .dv-e{font-size:27px}.di .dv-c .dv-g{font-size:34px}.di .dv-l.deux{column-gap:36px}.di .dv-l.trois{column-gap:26px}.di .et-c span{font-size:28px}}
-@media (max-width:1023px){.di .et .et-tx>div>.kw-sk,.di .et .et-tx>div:not(.et-x0)>.kw-sk{grid-template-columns:repeat(2,auto)}.di .et .et-enc p{columns:1}}
-/* téléphone : le titre, la chapelle, puis les noms et le texte, comme à l'accueil ; entre deux parties, la chapelle */
-@media (max-width:760px){.av-fo-di .im{background-image:url(chapelle-jour-t.webp)}.di{--m:22px;--pr:22px}.di .di-f{display:block;width:auto;padding:var(--nav0,159px) 0 0}.di-f::before{display:none}
-.di-h,.di-p,.di-t,.di-n{background:rgba(246,243,238,.975)}.di-n.col{background:#F5F2ED}.di-h{padding:28px 22px 26px}.di .di-f h1{font-size:54px}.di-2 .di-h .dv-e{margin-top:12px;font-size:21px;line-height:1.38}
-.di .di-n{margin:30svh 0 0;padding:0 22px}.di-n button{padding:13px 0 14px;font-size:min(19px,4.5vw)}html:lang(fr) .di-n button{font-size:min(18px,4.05vw)}html:lang(it) .di-n button{font-size:min(17px,3.85vw)}
-.di-p{padding:30px 22px 34px;border:0;margin-top:19svh}.di-p.c0{padding-top:24px;margin-top:0}.di-p:last-child{min-height:0;margin-bottom:19svh}.di-p header{display:block;margin-bottom:18px}.di-p h2{font-size:42px}.di-p header p{text-align:left;margin-top:8px;font-size:18.5px}
-.di-t{padding:24px 22px 34px;min-height:calc(var(--avv) - 147px)}.di .dv-e{font-size:22px}.di .dv-c :is(.dv-e.p,.nv-p){font-size:20px}.di .dv-c .dv-g{font-size:28px}.di .dv-l.trois{grid-template-columns:1fr}.di .dv-l.deux{margin-top:26px;column-gap:22px}
-.di .et-on{height:150px;margin:0 -8px}.di .et-c span{font-size:20px}.di .et-b{padding-top:24px}.di .et .et-n{position:static;justify-content:space-between;margin-top:20px}.di .et-tx>div>.kw-lead{padding:0;margin-bottom:14px}.di .et .et-tx>div.et-x3{columns:1}.di .et :is(.et-enc p,.kw-why p),.di .et .kw-sk li{font-size:18px}.di .et .kw-sk li{white-space:normal}.di .et .et-tx>div>.kw-sk,.di .et .et-tx>div:not(.et-x0)>.kw-sk{grid-template-columns:1fr 1fr;margin-top:16px;padding-top:10px}
-.di .dv-l.sv>div{display:block;padding:15px 0 17px}.di .dv-l.sv dd{display:block}.di .dv-l.sv dd>p:first-child{padding:0;font-size:18px}.di .dv-l.sv .q{margin-top:6px}.di .ag-mu li{height:72px}.di .ag-dir p{font-size:18px}
-.di-c>div:not(.di-fi){width:150px;height:150px;margin:-75px}.di-c>div:nth-child(2){width:220px;height:220px;margin:-110px}.di-c>.di-fi{display:none}}
+@media (min-width:1100px) and (max-height:780px){.dz-i{padding-top:26px}.dz-n{margin-top:26px}.dz-n button{font-size:28px;padding:10px 0 12px}.dz-p{padding:40px 50px 44px;margin-bottom:84px}.dz .dz-p.c1>.dv-c{clip-path:inset(-200px -100vw -60px -50px)}.dz-p header{margin-bottom:22px}.dz .ag-mu li{height:74px}}
+/* la marge de la barre du haut change avec la fenêtre : la colonne reste alignée sur elle */
+@media (min-width:1100px) and (max-width:1439px){.dz{--m:32px}}
+/* fenêtre moyenne */
+@media (min-width:1100px) and (max-width:1319px){.dz{--g:35vw}.dz-p{padding:46px 44px 50px}.dz .dz-p.c1>.dv-c{clip-path:inset(-200px -100vw -60px -44px)}.dz-n button{font-size:28px}.dz .dz-p .dv-c{font-size:19.5px}.dz .dz-p .dv-e{font-size:30px}.dz .dv-c .dv-g{font-size:36px}.dz .dz-p.c3 .dv-e{font-size:23px}.dz-p h2{font-size:50px}.dz .dv-l.trois{column-gap:28px}.dz .dv-l dd{font-size:18.5px}.dz .et-c span{font-size:29px}.dz .et .et-tx>div>.kw-sk{grid-template-columns:repeat(2,auto)!important}.dz .et :is(.et-enc p,.kw-why p),.dz .et .kw-sk li{font-size:18px}}
+/* tablette et téléphone : le titre sur la chapelle claire, la chapelle, puis les noms, qui restent sous la barre ; une feuille par partie, la chapelle entre deux */
+@media (max-width:1099px){.dz{--m:22px}.dz-g{display:block;padding:0}.dz-i,.dz-i>div{display:contents}.dz .dz-i h1{font-size:min(15vw,112px);padding:calc(var(--nav0,138px) + 30px) var(--m) 0;margin:0}
+.dz-n{position:sticky;top:var(--navh,97px);z-index:3;display:flex;justify-content:space-between;margin:24svh 0 0;padding:0 var(--m);background:rgba(247,245,240,.96)}.dz-n button{width:auto;padding:15px 0 17px;font-size:25px;white-space:nowrap}.dz-n button::before{display:none}.dz-n::before{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--fi)}
+.dz-d{padding:12px 0 0}.dz-p,.dz-p.c0{margin:0 var(--m) 20svh;padding:44px 40px 48px}.dz .dz-p.c1>.dv-c{clip-path:inset(-200px -100vw -60px -40px)}.dz-p:last-child{margin-bottom:64px}
+.av-fo-di .av-im{width:100%;height:100%;top:0}.av-fo-di .o1{-webkit-mask-image:linear-gradient(#000 0,#000 30%,rgba(0,0,0,.6) 42%,rgba(0,0,0,.2) 52%,transparent 62%);mask-image:linear-gradient(#000 0,#000 30%,rgba(0,0,0,.6) 42%,rgba(0,0,0,.2) 52%,transparent 62%)}.dz-c>.dz-fi{display:none}
+.dz .et .et-tx>div>.kw-sk{grid-template-columns:repeat(2,auto)!important}}
+@media (max-width:760px){.dz .dz-p.c1>.dv-c{clip-path:inset(-200px -100vw -60px -20px)}.dz-p{background:rgba(250,248,244,.91)}.av-fo-di .o1{-webkit-mask-image:linear-gradient(#000 0,#000 28%,rgba(0,0,0,.5) 34%,transparent 42%);mask-image:linear-gradient(#000 0,#000 28%,rgba(0,0,0,.5) 34%,transparent 42%)}.av-fo-di .im{background-image:url(chapelle-jour-t.webp)}.av-fo-di .o1{background-image:url(chapelle-jour-tf.webp)}.dz{--m:20px}.dz .dz-i h1{font-size:min(15.4vw,70px);padding-top:calc(var(--nav0,159px) + 22px)}
+.dz-n{margin-top:25svh}.dz-n button{padding:13px 0 14px;font-size:min(19px,4.5vw)}html:lang(fr) .dz-n button{font-size:min(18px,4.1vw)}html:lang(it) .dz-n button{font-size:min(17px,3.9vw)}
+.dz-d{padding-top:10px}.dz-p,.dz-p.c0{margin:0 10px 21svh;padding:28px 20px 32px}.dz-p:last-child{margin-bottom:40px}.dz-p header{display:block;margin-bottom:18px}.dz-p h2{font-size:42px}.dz-p header p{text-align:left;margin-top:8px;font-size:18.5px}
+.dz .dz-p .dv-c{font-size:18.5px;line-height:1.5}.dz .dz-p .dv-e{font-size:25px;line-height:1.26}.dz .dz-pp{margin-top:16px!important}.dz .dv-l.deux{margin-top:26px;column-gap:20px}.dz .dv-l.deux>div{padding:14px 0 17px}.dz .dv-l dd{font-size:17px}.dz .dz-p.c3 .dv-e{font-size:20px}.dz .dv-c .dv-g{font-size:28px;margin:12px 0 18px}.dz .dv-l.trois{grid-template-columns:1fr;margin-top:24px}
+.dz .dv-c .nv-p{font-size:20px}.dz .et-on{height:150px;margin:0 -8px}.dz .et-c span{font-size:20px}.dz .et-b{padding-top:24px}.dz .et .et-n{position:static;justify-content:space-between;margin-top:20px}.dz .et-tx>div>.kw-lead{padding:0;margin-bottom:14px}.dz .et .et-enc p{columns:1}.dz .et .et-tx>div.et-x3{columns:1}.dz .et :is(.et-enc p,.kw-why p),.dz .et .kw-sk li{font-size:18px}.dz .et .kw-sk li{white-space:normal}.dz .et .et-tx>div>.kw-sk{grid-template-columns:1fr 1fr!important;margin-top:16px;padding-top:10px}
+.dz .dv-l.sv>div{display:block;padding:15px 0 17px}.dz .dv-l.sv dd{display:block}.dz .dv-l.sv dt{font-size:24px}.dz .dv-l.sv dd>p:first-child{padding:0;font-size:18px}.dz .dv-l.sv .q{margin-top:6px;font-size:17px}.dz .ag-mu li{height:72px}.dz .ag-dir p{font-size:18px!important}
+.dz-c>div:not(.dz-fi){width:150px;height:150px;margin:-75px}.dz-c>div:nth-child(2){width:220px;height:220px;margin:-110px}}
+@media (max-width:1099px){html.nuit .dz-n{background:rgba(11,16,31,.96)}html.nuit.dz-pg .av-fo-di .vo{background:rgba(10,15,33,.5)}}
 /* en chinois */
-html:lang(zh) .di .di-f h1{letter-spacing:.05em}html:lang(zh) .di-n button{letter-spacing:.04em}
-/* fin : Direction, les deux pages réunies */
+html:lang(zh) .dz .dz-i h1{letter-spacing:.05em}html:lang(zh) .dz-n button{letter-spacing:.04em}
+/* fin : Direction, la colonne et le verre */
 /* ===== la lecture de nuit, 2 janvier 2027 : le soleil et la lune près des langues ; l'accueil, Direction et la Bibliothèque en version de nuit ===== */
 .nav-strip .jn{order:5;margin-left:14px}@media(max-width:760px){.nav-strip .jn{margin-left:8px;margin-right:-6px}}.jn{display:inline-flex;align-items:center;gap:2px}.jn button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-items:center;width:26px;height:26px;opacity:.5;transition:opacity .3s}.jn button:is(.ici,:hover){opacity:1}.jn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}.jn .ici svg{fill:currentColor}.jn button:focus-visible{outline:1px solid currentColor;outline-offset:-1px}
 html.nuit.av-pg:root body nav.glass-nav:not(.nav-scrolled){background:rgba(9,14,28,.93)!important}
@@ -754,9 +768,6 @@ html.nuit.nuit.nuit:root body nav.glass-nav:is(.nav-scrolled,:not(.nav-scrolled)
 /* la fenêtre des trois mots, la nuit */
 html.nuit .mfx .mf-fen,html.nuit .mfx:is(.m1,.m2) .mf-fen{--l:rgba(243,236,223,.26);--or:#cbb791;--h:rgba(243,236,223,.07);color:#F4EEE1;background:rgba(11,16,31,.93);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:inset 0 0 0 .7px rgba(244,238,225,.3),0 30px 80px rgba(0,0,0,.5)}
 html.nuit .mfx .mf-mots button{color:rgba(244,238,225,.62)}html.nuit .mfx .mf-mots button.on{color:#F4EEE1}html.nuit .mfx .mf-mots button b{color:#cbb791}html.nuit .mfx .mf-mots button em{color:#CFCABD}html.nuit .mfx :is(.mf-tx,.mf-faits dd){color:#D5CFC2}html.nuit .mfx :is(.mf-chapo,.mf-faits dt){color:#F4EEE1}html.nuit .mfx .mf-entre{color:#F4EEE1;background-color:transparent}
-/* Direction réunie (à l'essai), la nuit */
-html.nuit .di{--en:#F4EEE1;--co:#D5CFC2;--gr:#A9A397;--gr2:#A9A397;--fi:rgba(244,238,225,.2);--fm:rgba(244,238,225,.5);--l:244,238,225;--or:#cbb791}html.nuit .di-f::before{background:rgba(11,16,31,.94)}html.nuit .di-n.col{background:#0C1222}html.nuit .di .et-fil path{stroke:rgba(244,238,225,.4)}html.nuit .di .et-fil path.f{stroke:var(--or)}html.nuit .di .et-fil i{background:#0C1222}html.nuit .di .et-fil :is(i.fait,i.on){background:var(--or)}
-@media(max-width:760px){html.nuit :is(.di-h,.di-p,.di-t,.di-n){background:rgba(11,16,31,.96)}}
 /* Direction du 30 décembre : ses deux dernières feuilles, la nuit */
 html.nuit .content-card.ag-pl{background:rgba(11,16,31,.84)!important;-webkit-backdrop-filter:blur(24px)!important;backdrop-filter:blur(24px)!important}html.nuit .ag-pl :is(h3,h4,p,span,b,i,em,button){color:#E9E3D6!important;text-shadow:none!important}
 html.nuit .ag-pl .ag-mu{background:linear-gradient(rgba(244,238,225,.5),rgba(244,238,225,.5)) left top/100% 1px no-repeat}html.nuit .ag-pl .ag-mu li{border-color:rgba(244,238,225,.2)!important}html.nuit .ag-pl .ag-mu img{filter:grayscale(1) brightness(0) invert(1)}
