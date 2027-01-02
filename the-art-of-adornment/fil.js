@@ -22,17 +22,9 @@
      Refusés : les onglets ronds et ombrés, les fiches en biais, les encoches, les petites étiquettes droites, le trait continu, la feuille ondulée, les onglets qui se touchent. */
   var D = { u: { y: 0, v: 0, b: 1 } }, O = [];
   var SZ = +(/[?&]sz=([1-9])/.exec(location.search) || [0, 8])[1]; H.classList.add('fv-z' + SZ); if (SZ > 5) H.classList.add('fv-z5'); if (SZ > 7) H.classList.add('fv-z7');   /* à l'essai, 2 janvier : 1 papier mat ; 3 papier vergé, noms pressés dans la feuille ; 4 une teinte d'archives par rubrique, que l'encart partage ; 2 les onglets reculent à mesure qu'on s'éloigne de l'ouvert */
-  /* 2 janvier, 15 h 43, « trop petit, illisible » : les noms passent de 9,5 à 13,5 px environ. La largeur des onglets suit la lettre : W0 fermé, W1 ouvert ou survolé, WE l'encart, IT la taille de l'italique */
-  var W0 = 31, W1 = 35, WE = 26, IT = 15;
-  function largeurs() {
-    var t = parseFloat(getComputedStyle(P[P.length - 1].m.x).fontSize); IT = parseFloat(getComputedStyle(P[P.length - 1].e[0].o.x).fontSize);
-    W0 = Math.round(t * 1.75 + 6.5); W1 = W0 + 4; WE = Math.round(W0 - 4.5);
-    var st = box.style; st.setProperty('--w0', W0 + 'px'); st.setProperty('--w1', W1 + 'px'); st.setProperty('--we', WE + 'px'); st.setProperty('--wv', visite() + 'px');
-  }
-  function visite() { return W0 + Math.round(IT) + 14; }   /* en fenêtre basse, l'onglet de la visite dépasse derrière Homo adornatus */
-  function large0(n) { var d = Math.abs(n - (V ? P.length : I)); if (SZ > 4) return d ? W0 : W1; return SZ === 2 ? [38, 31, 27.5, 25.5, 24.5][Math.min(4, d)] : d ? 27 : SZ > 2 ? 36 : 33; }
-  function survole(n) { return SZ > 4 ? W1 : Math.min(large0(n) + 6.5, SZ > 1 ? 34 : 32.5); }
-  function decale(p, w) { p.m.x.style.setProperty('--dx', Math.round(w - (SZ > 4 ? W0 : 27)) / 2 + 'px'); }   /* le nom reste au milieu de son onglet */
+  function large0(n) { var d = Math.abs(n - (V ? P.length : I)); if (SZ > 4) return d ? 23 : 26; return SZ === 2 ? [38, 31, 27.5, 25.5, 24.5][Math.min(4, d)] : d ? 27 : SZ > 2 ? 36 : 33; }
+  function survole(n) { return SZ > 4 ? 26 : Math.min(large0(n) + 6.5, SZ > 1 ? 34 : 32.5); }
+  function decale(p, w) { p.m.x.style.setProperty('--dx', Math.round(w - (SZ > 4 ? 23 : 27)) / 2 + 'px'); }   /* le nom reste au milieu de son onglet */
   var BS = /[?&]bs=2/.test(location.search) ? 2 : 1; H.classList.add('fv-bs' + BS);   /* à l'essai, 2 janvier : l'encart glissé dessous, plus étroit (1), ou de la largeur de son onglet (2) */
   var SV = -1, K = {};   /* l'onglet survolé (2 janvier, « quand on survole un menu qui n'est pas ouvert, il doit légèrement s'ouvrir ») : il avance, s'éclaire, et laisse paraître la tranche de son encart */
   /* derrière chaque onglet fermé, la tranche grise de son encart ; sous la souris, l'encart sort à droite avec son nom, et se clique (2 janvier, « un petit encart gris qui paraît légèrement derrière chaque encart principal, quand on survole, il apparaît ») */
@@ -44,8 +36,8 @@
   function perche(o, p) {
     var e = p.e[o.on ? J : 0], u = o.u.y, d = ''; if (!e || !o.k) return;
     /* « il faut que les encarts s'ouvrent sur le bas » (2 janvier, 12 h 51) : sa tranche dépasse toujours sous l'onglet ; il descend, et son nom avec lui */
-    if (!box.classList.contains('fv-se')) { var f = o.f.y, Lv = 5 + Math.min(5, K.c * .7), W = BS > 1 ? o.w.y - 1 : WE; if (o.w.y > 8) d = penche(f - 34, f + Lv + (e.o.h + 3 - Lv) * u, W, 8, 10); e.o.x.style.top = (p.m.y + p.m.h + K.c - 6.5).toFixed(1) + 'px'; }
-    else if (o.w.y > 8) { var m = milieu(p, e), l = e.o.h / 2 + 7, a = o.t.y + 4, z = o.f.y + 2; a += (Math.min(a, m - l) - a) * u; z += (Math.max(z, m + l) - z) * u; d = penche(a, z, o.w.y + 5.5 + (IT + 1.5) * u, 8, 10); }
+    if (!box.classList.contains('fv-se')) { var f = o.f.y, Lv = 5 + Math.min(5, K.c * .7), W = BS > 1 ? o.w.y - 1 : 18.5; if (o.w.y > 8) d = penche(f - 34, f + Lv + (e.o.h + 3 - Lv) * u, W, 8, 10); e.o.x.style.top = (p.m.y + p.m.h + K.c - 6.5).toFixed(1) + 'px'; }
+    else if (o.w.y > 8) { var m = milieu(p, e), l = e.o.h / 2 + 7, a = o.t.y + 4, z = o.f.y + 2; a += (Math.min(a, m - l) - a) * u; z += (Math.max(z, m + l) - z) * u; d = penche(a, z, o.w.y + 5.5 + 12 * u, 8, 10); }
     o.k.setAttribute('class', 'fv-sl' + (o.on && la ? ' ici' : '') + (o.ca ? ' ca' : ''));
     for (var b = o.k.firstChild; b; b = b.nextSibling) b.setAttribute('d', d);
   }
@@ -109,10 +101,9 @@
     var N = P.length - 1, d, sans = false, noms, enc, fin;
     function regle(a, b) { box.style.setProperty('--s', a.toFixed(3)); box.style.setProperty('--k', b.toFixed(3)); }
     function besoin() { M.forEach(function (m) { m.h = m.x.offsetHeight; }); noms = enc = fin = 0; P.forEach(function (p) { noms += p.m.h; p.e.forEach(function (e) { enc = Math.max(enc, e.o.h + 14); }); }); Q.forEach(function (x) { fin = Math.max(fin, x.o.h); }); return noms + (sans ? 0 : bas ? enc - 13 : Math.max(enc, fin + 18)); }
-    var km = .98, ks = .87, bas = false; function ajuste() { regle(1, 1); var a = besoin(); if (a <= d) return true; regle(.15, 1); var b = besoin(); if (b <= d) regle(.15 + .85 * (d - b) / Math.max(1, a - b), 1); else regle(.15, Math.max(sans ? ks : km, d / b)); return besoin() <= d + 1; }
-    X = innerHeight - Math.max(48, nav) - 70;
-    box.classList.remove('fv-se'); if (![44, 38, 32, 25, 19, 14].some(function (b) { d = X - b * N; return ajuste(); })) if (km = .8, bas = true, ![13, 10].some(function (b) { d = X + 30 - b * N; return ajuste(); })) { sans = true; box.classList.add('fv-se'); if (![28, 22, 14].some(function (b) { d = X - b * N; return ajuste(); })) { ks = .72; d = X + 14 - 12 * N; ajuste(); } }
-    largeurs();
+    var km = .95, bas = false; function ajuste() { regle(1, 1); var a = besoin(); if (a <= d) return true; regle(.15, 1); var b = besoin(); if (b <= d) regle(.15 + .85 * (d - b) / Math.max(1, a - b), 1); else regle(.15, Math.max(sans ? .87 : km, d / b)); return besoin() <= d + 1; }
+    X = innerHeight - Math.max(48, nav) - 84;
+    box.classList.remove('fv-se'); if (![44, 38, 32, 25, 19, 14].some(function (b) { d = X - b * N; return ajuste(); })) if (km = .86, bas = true, ![16, 13, 10].some(function (b) { d = X + 30 - b * N; return ajuste(); })) { sans = true; box.classList.add('fv-se'); [28, 22, 14].some(function (b) { d = X - b * N; return ajuste(); }); }
     /* de quoi déplier deux encarts, celui de la rubrique ouverte et celui que l'on survole, si la fenêtre le permet */
     var L2 = P.map(function (p) { return Math.max.apply(0, [0].concat(p.e.map(function (e) { return e.o.h + 1; }))); }).sort(function (a, b) { return b - a; }), g1 = Math.floor((X + (bas && !sans ? 30 : 0) - noms - (sans ? 0 : bas ? enc - 13 : Math.max(enc, fin + 18))) / N), g2 = Math.floor((X + 30 - noms - Math.max(L2[0] + L2[1], fin + 18)) / N);
     blancs = Math.max(sans ? 12 : 10, Math.min(84, sans ? g1 : g2 >= 22 ? g2 : Math.min(g1, 22))); fil.style.height = X + 'px'; places(); pose = false;
@@ -121,20 +112,19 @@
   function places() {
     var y = 0, c, sans = box.classList.contains('fv-se'), g = blancs, N = P.length - 1, r0 = 0, r1 = X, S = 0;
     /* la visite, au pied : si elle manque de place, les blancs se resserrent pour elle */
-    /* et si cela ne suffit pas, son onglet se tient derrière Homo adornatus (K.vs), comme en fenêtre basse */
-    K.vs = sans; if (V) { S = P.reduce(function (t, p) { return t + p.m.h; }, 0); g = Math.min(g, Math.floor((X + 14 - S - 26 - Q[V - 1].o.h) / N)); if (g < 12) { g = blancs; K.vs = true; } } box.classList.toggle('fv-vs', !!K.vs);
+    if (V) { S = P.reduce(function (t, p) { return t + p.m.h; }, 0); g = Math.min(g, Math.floor((X - S - 26 - Q[V - 1].o.h) / N)); if (g < 12) g = blancs; }
     /* un onglet ouvert, en fenêtre basse, tient son encart à côté du nom : les suivants lui laissent la place */
     /* l'encart ouvert est sous son onglet, et pousse les suivants ; en fenêtre très basse seulement, il se tient à côté */
     function cale() { c = K.c = sans ? Math.min(16, (g - Math.min(9, g * .3)) / 2) : Math.min(14, (g - Math.min(18, g * .54)) / 2); } cale();
     var tot = function () { return P.reduce(function (t, p) { return t + p.m.h; }, 0); }, ea = !V && P[I].e[J], ex = !ea ? 0 : sans ? Math.max(0, ea.o.h + 23 - P[I].m.h - 2 * c) : ea.o.h + 1; if (ex && sans) { g = Math.min(g, Math.floor((X - ex - tot()) / N)); cale(); }
     /* l'encart survolé se déplie aussi vers le bas. S'il n'y a pas la place pour deux, celui de la rubrique ouverte, ou la visite, se replie le temps du survol */
-    var es = !sans && SV >= 0 && (V || SV !== I) && P[SV] && P[SV].e[0], ne = es ? es.o.h + 1 : 0, trop = es ? tot() + N * g + c + ex + ne + (V && !K.vs ? Q[V - 1].o.h + 34 : 0) - X - 30 : 0, mo = 0;
+    var es = !sans && SV >= 0 && (V || SV !== I) && P[SV] && P[SV].e[0], ne = es ? es.o.h + 1 : 0, trop = es ? tot() + N * g + c + ex + ne + (V ? Q[V - 1].o.h + 34 : 0) - X - 30 : 0, mo = 0;
     K.pli = trop > 0; if (K.pli && !V && SV > I) mo = Math.min(ex, trop);
     P.forEach(function (p, n) {
       var on = n === I && !V, y0 = y; p.m.b = y; y += p.m.h; p.e.forEach(function (e, j) { e.on = on && j === J; e.o.b = sans ? milieu(p, e) - e.o.h / 2 : y + c - 6.5; }); if (on) y += !K.pli ? ex : SV > I ? ex - mo : 0; if (es && n === SV) y += ne;
       if (on) { r0 = n ? y0 - g / 2 : 0; r1 = n < N ? y + g / 2 : X; } y += g;
     });
-    Q.forEach(function (x) { x.o.b = K.vs ? (sans ? X : P[N].m.b + P[N].m.h) - x.o.h : y - g + Math.max(28, Math.min(46, X - y + g - x.o.h)); });
+    Q.forEach(function (x) { x.o.b = sans ? X - x.o.h : y - g + Math.max(28, Math.min(46, X - y + g - x.o.h)); });
     if (V) { r0 = sans ? X - Q[V - 1].o.h - 8 : y - g + 9; r1 = X; }
     etiquettes(g, sans);
     G = [{ b: Math.round(r0) }, { b: Math.round(r1) }].map(function (n, i) { return { b: n.b, y: rouge.G ? rouge.G[i].y : n.b, v: rouge.G ? rouge.G[i].v : 0 }; }); rouge.G = G;
@@ -155,12 +145,12 @@
     var c = K.c;
     O.forEach(function (o, n) {
       var p = P[n], on = p ? n === I && !V : !!V, m = p ? p.m : V ? Q[V - 1].o : null, e = on && p && p.e[J]; o.on = on; if (!m) { o.w.b = 0; o.t.b = X + 10; o.f.b = X + 26; } else {
-        o.t.b = m.b - (p ? c : Math.min(10, c)); o.h = c; o.f.b = m.b + m.h + c + (K.vs && !p ? 6 : 0); o.w.b = on ? !p && K.pli ? 0 : K.vs && !p ? visite() : large0(n) : n === SV ? survole(n) : large0(n); if (p) decale(p, o.w.b); }
+        o.t.b = m.b - (p ? c : Math.min(10, c)); o.h = c; o.f.b = m.b + m.h + c + (sans && !p ? 6 : 0); o.w.b = on ? !p && K.pli ? 0 : sans && !p ? 54 : large0(n) : n === SV ? survole(n) : large0(n); if (p) decale(p, o.w.b); }
       o.v.setAttribute('class', (on ? 'on' : '') + (m ? '' : ' no') + (n === SV && !on ? ' sv' : '') + (!p || p.tp ? ' tp' : '') + ' r' + n + (o.ca ? ' ca' : '')); if (p) { p.m.x.classList.toggle('sv', n === SV && !on); tranche(o, p, n === SV && !on); }
     });
     var en = !V && P[I].e[J], cl = I + '/' + J + '/' + V + sans; D.sans = sans; D.w = SZ > 4 ? 18.5 : 21.5; if (en) D.l = sans ? en.o.h + 2 * c + 9 : en.o.h + 1; if (D.cl !== cl) { D.cl = cl; D.u.y = D.u.v = 0; D.u.b = 1; } D.neuf = true;
     /* l'ouvert, devant tous ; en fenêtre basse, celui de la visite dépasse derrière Homo adornatus */
-    var sv0 = q('.fv-t', ax); for (var k = O.length; k--;) sv0.appendChild(O[k].v); if (V && K.vs) sv0.insertBefore(O[P.length].v, O[P.length - 1].v); else sv0.appendChild(O[V ? P.length : I].v);
+    var sv0 = q('.fv-t', ax); for (var k = O.length; k--;) sv0.appendChild(O[k].v); if (V && sans) sv0.insertBefore(O[P.length].v, O[P.length - 1].v); else sv0.appendChild(O[V ? P.length : I].v);
   }
   /* un onglet de dossier, mince, aux deux bords penchés */
   function penche(a, z, w, p, R) {
@@ -207,7 +197,7 @@
     /* et si l'on est dans cet encart */
     var lb = !g && !!E[j] && E[j].top <= m && E[j].bottom > m; if (lb !== la) { la = lb; H.classList.toggle('fv-la', la); if (O[I]) O[I].vu = null; }
     /* onglet par onglet : chacun paraît, entier, dès que le bord de la peinture est passé au-dessus de lui */
-    var bp = h0 - 36 - Math.max(48, nav) - 30; O.forEach(function (o, n) { var p = P[n], ca = p ? o.t.b - 4 < bp : false; if (ca === o.ca) return; o.ca = ca; [o.v, o.k, p && p.m.x].concat(p ? p.e.map(function (e) { return e.o.x; }) : [], n ? [] : [D.v]).forEach(function (x) { if (x) x.classList.toggle('ca', ca); }); });
+    var bp = h0 - 36 - Math.max(48, nav) - 44; O.forEach(function (o, n) { var p = P[n], ca = p ? o.t.b - 4 < bp : false; if (ca === o.ca) return; o.ca = ca; [o.v, o.k, p && p.m.x].concat(p ? p.e.map(function (e) { return e.o.x; }) : [], n ? [] : [D.v]).forEach(function (x) { if (x) x.classList.toggle('ca', ca); }); });
     /* sur une peinture, l'onglet est plein : le fondu vers le bord laisserait les noms sur le noir */
     var de = P[P.length - 1], dd = de.e.length ? de.e[de.e.length - 1].el : de.el, pl = !!g || dd.getBoundingClientRect().bottom < h - 8; if (pl !== K.pl) { K.pl = pl; H.classList.toggle('fv-pl', pl); }
     /* puis écrire */
