@@ -5,12 +5,13 @@
   html.tqr #host .nv .n-rk .A31 .tqr-l{margin-right:calc(50% - 642*var(--u))} /* Gemmes et Maisons : la bande va d'un bord à l'autre */
   html.tqr #host .nv .n-rk .tqr-l:hover{color:#A12C1C}
   html.tqr .tqr-l:focus-visible{outline:1px solid #A12C1C;outline-offset:6px}
-  html.tqr .tqr-l i{display:block;flex:none;font-style:normal;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-  html.tqr .tqr-l:hover i{transform:translateX(5px)}
   /* les lettres du téléphone ; le filet sort par le bord de la fenêtre */
   html.tqr #host .nv .tqr-l{font:400 14.5px/1.2 'EB Garamond','Noto Serif SC',serif;letter-spacing:.2em;text-transform:uppercase}
   html.tqr #host .nv .tqr-m{margin-right:-.2em}
-  html.tqr .tqr-l i{position:absolute;left:0;right:-50vw;bottom:0;height:1px;background:#A12C1C;transform-origin:0 50%}
-  html.tqr .tqr-l:hover i{transform:translateX(22px)}
+  /* le filet est à l'encre ; au passage de la souris, le rouge s'y trace depuis la gauche jusqu'au bord, puis s'en va par ce bord (Laura-Rachel, 2 janvier 2027 : « trait en noir qui se trace en rouge quand on passe dessus ») */
+  html.tqr .tqr-l i{position:absolute;left:0;right:calc(642*var(--u) - 50vw - 2px);bottom:0;height:1px;background:#26221E}
+  html.tqr .tqr-l i::after{content:'';position:absolute;inset:0;background:#A12C1C;transform:scaleX(0);transform-origin:100% 50%;transition:transform .9s cubic-bezier(.4,0,.2,1)}
+  html.tqr .tqr-l:focus-visible i::after{transform:none;transform-origin:0 50%}
+  @media (hover:hover){html.tqr .tqr-l:hover i::after{transform:none;transform-origin:0 50%}}
 }
-@media (prefers-reduced-motion:reduce){html.tqr .tqr-l i{transition:none}}
+@media (prefers-reduced-motion:reduce){html.tqr .tqr-l i::after{transition:none}}
