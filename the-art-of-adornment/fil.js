@@ -177,6 +177,8 @@
     var E = P[i].e.map(function (e) { return e.el.getBoundingClientRect(); }); E.forEach(function (b, k) { if (k && E[k - 1].bottom <= m + (i === I && k <= J ? 12 : 0)) j = k; });
     /* et si l'on est dans cet encart */
     var lb = !g && !!E[j] && E[j].top <= m && E[j].bottom > m; if (lb !== la) { la = lb; H.classList.toggle('fv-la', la); D.neuf = true; }
+    /* sur une peinture, l'onglet est plein : le fondu vers le bord laisserait les noms sur le noir */
+    var de = P[P.length - 1], dd = de.e.length ? de.e[de.e.length - 1].el : de.el, pl = !!g || dd.getBoundingClientRect().bottom < h - 8; if (pl !== K.pl) { K.pl = pl; H.classList.toggle('fv-pl', pl); }
     /* puis écrire */
     if (nh !== nav) { nav = nh; H.style.setProperty('--fv-h', Math.max(48, nh) + 'px'); }
     if (i !== I || j !== J || g !== V) { I = i; J = j; V = g; places(); }
