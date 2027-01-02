@@ -69,7 +69,7 @@
   function oeuvre(e) { var o = OE[e], c = cartel(e); return '<span class="rq-o g-' + o[4] + '" style="--r:' + (o[1] / o[2]).toFixed(4) + ';--hh:' + o[3] + '"><img src="' + o[0] + '" width="' + o[1] + '" height="' + o[2] + '" decoding="async"' + ' alt="' + esc(c.join(', ')) + '"></span>'; }
   /* le nom de la rubrique, en lettres qui tiennent exactement la largeur ; deux lignes au téléphone s'il a deux mots */
   function nom(n) {
-    var i = 0, z = lang === 'zh', L = petit.matches && !z ? n.split(' ') : [n];
+    var i = 0, z = lang === 'zh', L = (petit.matches || RT === '2') && !z ? n.split(' ') : [n];
     return '<h1 class="rq-n" aria-label="' + esc(n) + '">' + L.map(function (w) { return '<span class="rq-m" aria-hidden="true"><span>' + w.toLocaleUpperCase(z ? 'zh' : lang).split('').map(function (c) { return '<i style="--i:' + i++ + '">' + (c === ' ' ? '&nbsp;' : esc(c)) + '</i>'; }).join('') + '</span></span>'; }).join('') + '</h1>';
   }
   function tenir() {
@@ -78,10 +78,13 @@
   function meta(e) { return '<span class="rq-k">' + UI[lang][1].replace('%', DATA[lang][e].min) + '</span>'; }
   function texte(e) { var d = DATA[lang][e]; return '<h2 class="rq-t">' + esc(ty(d.title)) + '</h2><p class="rq-s">' + esc(ty(d.standfirst || d.dek)) + '</p><span class="rq-l"><u>' + UI[lang][0] + '</u>' + meta(e) + '</span>'; }
 
+  /* trois ouvertures à comparer : ?rt=1 page de titre avec le sommaire de la rubrique, 2 colonne qui reste à gauche, 3 deux papiers */
+  var RT = (/[?&]rt=([1-3])/.exec(location.search) || [])[1] || '0';
+  function som(k) { return '<nav class="rq-som">' + ES[k].map(function (e) { var d = DATA[lang][e]; return lien(e, 'rq-sl', '<span class="rq-st">' + esc(ty(d.title)) + '</span><span class="rq-sd">' + esc(ty(d.dek)) + '</span>'); }).join('') + '</nav>'; }
   function planches(k, n) {
-    return '<header class="rq-h">' + nom(n) + '<p class="rq-ph">' + esc(B.ph(k, lang)) + '</p></header>' + ES[k].map(function (e, i) {
+    return '<header class="rq-h">' + nom(n) + '<p class="rq-ph">' + esc(B.ph(k, lang)) + '</p>' + (RT === '1' || RT === '2' ? som(k) : '') + '</header><div class="rq-f">' + ES[k].map(function (e, i) {
       return lien(e, 'rq-p' + (i % 2 ? ' inv' : ''), '<span class="rq-pi">' + oeuvre(e) + '</span><span class="rq-px">' + texte(e) + '<span class="rq-c">' + ct(e) + '</span></span>');
-    }).join('');
+    }).join('') + '</div>';
   }
   function autres(k) { return '<nav class="rq-a" aria-label="' + UI[lang][2] + '">' + $('.hd-2 a[data-sec]', B.nav).filter(function (a) { return a.dataset.sec !== k; }).map(function (a) { return '<a href="#" data-sec="' + a.dataset.sec + '">' + esc(a.textContent) + '</a>'; }).join('') + '</nav>'; }
 
@@ -90,7 +93,7 @@
     var l = B.lang(); if (!UI[l]) l = 'en'; inn.style.visibility = 'hidden';
     load(l, function () {
       if (!document.contains(inn)) return; lang = l; var a = B.nav.querySelector('.hd-2 a[data-sec="' + k + '"]'), n = a ? a.textContent : rp.getAttribute('aria-label');
-      inn.className = 'rp-in rq rq-v1' + (l === 'zh' ? ' zh' : ''); inn.lang = l === 'zh' ? 'zh-Hans' : l; inn.innerHTML = planches(k, n) + autres(k); inn.style.visibility = '';
+      inn.className = 'rp-in rq rq-v1 rt' + RT + (l === 'zh' ? ' zh' : ''); inn.lang = l === 'zh' ? 'zh-Hans' : l; inn.innerHTML = planches(k, n) + autres(k); inn.style.visibility = '';
       tenir(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(tenir);
       if (calme || !window.IntersectionObserver) return inn.classList.add('fixe');
       if (io) io.disconnect(); io = new IntersectionObserver(function (z) { z.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('vu'); io.unobserve(x.target); } }); }, { root: rp, rootMargin: '0px 0px -12% 0px' });
@@ -100,8 +103,9 @@
   /* au défilement : l'œuvre de la planche avance un peu moins vite que son texte */
   var f = 0;
   function glisser() {
-    f = 0; if (calme || !rp.classList.contains('open')) return; var H = rp.clientHeight, t0 = rp.getBoundingClientRect().top;
-    if (!petit.matches) $('.rq-pi').forEach(function (p, i) { var r = p.parentNode.getBoundingClientRect(), c = (r.top + r.height / 2 - t0 - H / 2) / H; p.style.transform = 'translateY(' + (Math.max(-1, Math.min(1, i ? c : Math.min(0, c))) * 34).toFixed(1) + 'px)'; });
+    f = 0; if (RT === '2') { var pl = $('.rq-p'), m = 0; pl.forEach(function (p, i) { if (p.getBoundingClientRect().top < innerHeight * .55) m = i; }); $('.rq-sl').forEach(function (a, i) { a.classList.toggle('ici', i === m); }); }
+    if (calme || !rp.classList.contains('open')) return; var H = rp.clientHeight, t0 = rp.getBoundingClientRect().top;
+    if (!petit.matches && RT !== '2') $('.rq-pi').forEach(function (p, i) { var r = p.parentNode.getBoundingClientRect(), c = (r.top + r.height / 2 - t0 - H / 2) / H; p.style.transform = 'translateY(' + (Math.max(-1, Math.min(1, i ? c : Math.min(0, c))) * 34).toFixed(1) + 'px)'; });
   }
   rp.addEventListener('scroll', function () { if (!f) f = requestAnimationFrame(glisser); }, { passive: true });
   var larg = 0; addEventListener('resize', function () { if (!rp.classList.contains('open')) return; var p = petit.matches; if (larg !== p) { larg = p; var i = rp.querySelector('.rp-in'); if (i) { delete i.dataset.rq; composer(); } } else tenir(); }); larg = petit.matches;
