@@ -119,6 +119,10 @@
       ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (n) { ec.addEventListener(n, function () { glisse = false; }); });
     }
     var DUR = 13, tr = pi.querySelector('.lp-tr'), nb = pi.querySelector('.lp-nb'), A = tr ? [].slice.call(tr.children) : [];
+    function fixe(i) {
+      var g = pi.querySelectorAll('.lp-ec .lp-v img')[i]; if (!g) return; S.fixe = i; var m = new Image();
+      m.onload = function () { if (S.fixe !== i || S.cur !== i) return; var c = C[0], x = c.getContext('2d'), k = Math.min(c.width / m.naturalWidth, c.height / m.naturalHeight) * .8, w = m.naturalWidth * k, h = m.naturalHeight * k; x.clearRect(0, 0, c.width, c.height); x.drawImage(m, (c.width - w) / 2, (c.height - h) / 2, w, h); }; m.src = g.src;
+    }
     function image() {
       if (S.fin || !document.body.contains(pi)) return; requestAnimationFrame(image);
       var r = pi.getBoundingClientRect(), vis = r.bottom > 0 && r.top < innerHeight; if (!vis && window.LP_CLOCK == null) return;
@@ -135,7 +139,9 @@
         var u = T - S.dep; if (u > DUR && !S.tire && T - S.lache > 8) { sel((S.cur + 1) % L.length, T); u = 0; }
         var t = ease((u - 1.4) / 6);
         if (et) { et.style.setProperty('--lp-t', t.toFixed(3)); et.dataset.e = t < .04 ? 0 : t < .72 ? 1 : 2; }
-        MOTEUR.dessiner(C[0], L[S.cur], t, S.ang + S.ax * .9, 2, S.inc - S.ay * .28);
+        /* le moteur ne répond plus (carte graphique reprise par le navigateur) : au bout d'une seconde, l'image de la pierre tient sa place jusqu'à son retour */
+        if (MOTEUR.dessiner(C[0], L[S.cur], t, S.ang + S.ax * .9, 2, S.inc - S.ay * .28) !== false) S.panne = S.fixe = null;
+        else { S.panne = S.panne || T; if (T - S.panne > 1 && S.fixe !== S.cur) fixe(S.cur); }
       } else {
         /* la rivière : la piste glisse vers la gauche avec le défilement ; la pierre est taillée à mesure qu'elle traverse l'écran */
         var W = innerWidth, pr = window.LP_PROG != null ? window.LP_PROG : Math.max(0, Math.min(1, (innerHeight - r.top) / (innerHeight + r.height)));
