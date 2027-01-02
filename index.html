@@ -594,7 +594,7 @@
     }
   </style>
 
-<link rel="stylesheet" href="/registre.css?v=207">
+<link rel="stylesheet" href="/registre.css?v=208">
 <link rel="stylesheet" href="/projets.css?v=11">
 <style id="strip-css">
 /* ===== Bandeau supérieur : manchette en Garamond italique (langues à gauche, LinkedIn et courriel à droite) ===== */
@@ -4840,7 +4840,7 @@ function Astres({ page }) {
       if (W > 760 && document.documentElement.classList.contains('cr')) { const g = Math.max(40, (document.documentElement.clientWidth - 1176) / 2), z = Math.min(1, (g - 14) / 72); el.style.transform = 'translate(' + Math.round(g / 2) + 'px,' + Math.round(H * .85 - (H * .85 - 272) * q) + 'px) scale(' + z.toFixed(3) + ')'; el.style.opacity = (o * k).toFixed(3); return; }
       const a = Math.PI * (1 - t * .8); el.style.transform = 'translate(' + Math.round(W / 2 + (W / 2 - el.offsetWidth * .2 - 20) * Math.cos(a)) + 'px,' + Math.round(H * .87 - Math.min(H * .52, W * .9) * Math.sin(a)) + 'px)'; el.style.opacity = (o * k).toFixed(3); };
     let tick = false;
-    const upd = () => { tick = false; const max = document.body.scrollHeight - window.innerHeight; const J = window.__jour, sy = window.scrollY, mi = J && (J.a + J.b) / 2; const p = J ? (sy < mi ? .48 * Math.max(0, sy) / Math.max(1, mi) : .48 + .52 * Math.min(1, (sy - mi) / Math.max(1, max - mi))) : max > 0 ? Math.min(window.scrollY / (document.documentElement.classList.contains('cr') ? max : Math.max(max, 3200)), 1) : 0;
+    const upd = () => { tick = false; if (!m.current || !su.current) return; const max = document.body.scrollHeight - window.innerHeight; const J = window.__jour, sy = window.scrollY, mi = J && (J.a + J.b) / 2; const p = J ? (sy < mi ? .48 * Math.max(0, sy) / Math.max(1, mi) : .48 + .52 * Math.min(1, (sy - mi) / Math.max(1, max - mi))) : max > 0 ? Math.min(window.scrollY / (document.documentElement.classList.contains('cr') ? max : Math.max(max, 3200)), 1) : 0;
       const cr = document.documentElement.classList.contains('cr'), lg = cr && window.innerWidth > 760, tm = Math.min(1, p / .44), ts = Math.min(1, Math.max(0, (p - .52) / .48)), f = Math.min(1, Math.max(0, (p - .42) / .14));
       place(m.current, tm, lg ? 1 - f : p < .44 ? Math.min(1, (1 - tm) / .3) : 0, .9, p); place(su.current, ts, lg ? f : p > .52 ? Math.min(1, ts / .25) : 0, cr ? .95 : .38, p); };
     const on = () => { if (!tick) { tick = true; requestAnimationFrame(upd); } };
@@ -4958,7 +4958,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(<App />);
       if (document.getElementById('paper-bg')) return;
       if (document.getElementById('paper-bg')) return; // Writing page — skip
       // ease
-      const e = t < 0.5 ? 2*t*t : -1+(4-2*t)*t;
+      const e = document.documentElement.classList.contains('nuit') ? 0 : t < 0.5 ? 2*t*t : -1+(4-2*t)*t; /* lecture de nuit : la nuit reste jusqu'au bas */
 
       document.body.style.background = lerpColor(BG_NIGHT, BG_DAY, e); document.documentElement.style.setProperty('--e', e.toFixed(3));
       document.body.style.setProperty('--bgop', (0.18 + 0.22*e).toFixed(3));
