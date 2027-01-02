@@ -15,7 +15,7 @@
     /* au téléphone, la Médée de Sandys, en hauteur : la main sur ses colliers de corail ; sur grand écran elle serait coupée au visage */
     { k: 'cosimo', s: 'clients', q: 0.275, e: 'virtues', r: 1873 / 2800, f: [.32026, .10909, .46502, .40045], x: .567, y: .103, g: [.33, .785], km: 'medee', m: 2283 / 1700, p: [.47, .33, .66, .33, 1], c: ['Piero di Cosimo, Portrait de femme, dit de Simonetta Vespucci, vers 1490 · Musée Condé, Chantilly', 'Piero di Cosimo, Portrait of a Woman, said to be Simonetta Vespucci, c. 1490 · Musée Condé, Chantilly', 'Piero di Cosimo, Ritratto di donna, detto di Simonetta Vespucci, 1490 circa · Musée Condé, Chantilly', '皮耶罗·迪·科西莫，《女子肖像》（传为西莫内塔·韦斯普奇），约1490年 · 孔代博物馆，尚蒂伊'],
       cm: ['Frederick Sandys, Médée, 1866-1868 · Birmingham Museum and Art Gallery', 'Frederick Sandys, Medea, 1866–1868 · Birmingham Museum and Art Gallery', 'Frederick Sandys, Medea, 1866-1868 · Birmingham Museum and Art Gallery', '弗雷德里克·桑迪斯，《美狄亚》，1866–1868年 · 伯明翰博物馆与美术馆'] }
-  ], PAS = 6500, FONDU = 1900;
+  ], PAS = 6500, FONDU = 1900; window.TAOA_TABLEAUX = O;   /* lus aussi par les pages de rubrique */
   var mq = window.matchMedia('(min-width:1100px),(min-width:1020px) and (orientation:landscape)'), calme = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
   var cur = +(new URLSearchParams(location.search).get('hbi') || 0) % O.length, jeton = 0, minuteur = 0, tenu = calme || /[?&]hbi=/.test(location.search), cadre = 0, attente = 0,
     fige = /[?&]hbi=/.test(location.search), PASM = 6200, REPOS = 8000, repos = 0, main = false, passe = false;   /* téléphone : le pas, le temps laissé après un geste, le doigt posé, le passage en cours */
