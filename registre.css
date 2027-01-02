@@ -771,3 +771,15 @@ html.nuit .mfx .mf-mots button{color:rgba(244,238,225,.62)}html.nuit .mfx .mf-mo
 /* Direction du 30 décembre : ses deux dernières feuilles, la nuit */
 html.nuit .content-card.ag-pl{background:rgba(11,16,31,.84)!important;-webkit-backdrop-filter:blur(24px)!important;backdrop-filter:blur(24px)!important}html.nuit .ag-pl :is(h3,h4,p,span,b,i,em,button){color:#E9E3D6!important;text-shadow:none!important}
 html.nuit .ag-pl .ag-mu{background:linear-gradient(rgba(244,238,225,.5),rgba(244,238,225,.5)) left top/100% 1px no-repeat}html.nuit .ag-pl .ag-mu li{border-color:rgba(244,238,225,.2)!important}html.nuit .ag-pl .ag-mu img{filter:grayscale(1) brightness(0) invert(1)}
+
+/* À propos : son portrait dans le panneau de nuit, à gauche du nom ; au téléphone, au-dessus (2 janvier 2027). Photographie jamais retouchée */
+#night-panel.av-photo{padding:0!important;display:grid;grid-template-columns:272px minmax(0,1fr);overflow:hidden}
+.av-photo .ph-i{position:relative}
+.av-photo .ph-i img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.av-photo .ph-t{padding:52px 34px 46px}
+.av-photo .ph-t h1{font-size:43px!important;white-space:nowrap}
+.av-photo .ph-t>div:nth-child(2) p{font-size:19px!important;margin-bottom:30px!important}
+@media (max-width:760px){#night-panel.av-photo{display:block}
+.av-photo .ph-i{aspect-ratio:1/.84}.av-photo .ph-i img{object-position:50% 20%}
+.av-photo .ph-t{padding:32px 22px 38px}.av-photo .ph-t h1{font-size:clamp(30px,9vw,40px)!important}}
+.ph2 #night-panel.av-photo{display:block}.ph2 .av-photo .ph-i{aspect-ratio:1/.78}.ph2 .av-photo .ph-i img{object-position:50% 18%}
