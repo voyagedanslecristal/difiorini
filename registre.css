@@ -560,3 +560,11 @@ html:is(.av-gl,.av-pe,.av-ve,.av-so) footer{position:relative;z-index:1;border:0
 html:lang(zh) .dv :is(.dv-e,.dv-g,.q,em){font-style:normal}html:lang(zh) .dv .dv-c{font-size:18px;line-height:1.75}html:lang(zh) .dv .dv-e{font-size:25px;line-height:1.6}html:lang(zh) .dv .dv-e.p{font-size:20px;line-height:1.75}html:lang(zh) .dv .dv-g{font-size:34px;line-height:1.4;letter-spacing:.02em}html:lang(zh) .dv-l dd{font-size:17px;line-height:1.7}html:lang(zh) .dv-l dt{font-size:22px}html:lang(zh) .dv .et :is(.et-enc p,.kw-why p){font-size:17px;line-height:1.75}
 @media (max-width:760px){html:lang(zh) .dv .dv-c{font-size:16.5px}html:lang(zh) .dv .dv-e{font-size:20px}html:lang(zh) .dv .dv-e.p{font-size:17.5px}html:lang(zh) .dv .dv-g{font-size:24px}html:lang(zh) .dv-l dd{font-size:16px}html:lang(zh) .dv .et :is(.et-enc p,.kw-why p){font-size:16px}}
 
+/* la Bibliothèque sur ordinateur, 2 janvier 2027 : la barre claire de l'accueil (mêmes règles que html.av-jo ; barre-jour.webp = la feuille de l'accueil sur la chapelle, peinte d'avance) */
+html.bi-jo{--enc:#2A2521}
+html.bi-jo.bi-pg:root body nav.glass-nav:is(:not(.nav-scrolled),.nav-scrolled){background:#F0EDE7 url(barre-jour.webp) 0 0/100% 100% no-repeat!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-bottom-color:rgba(44,38,34,.16)!important}
+html.bi-jo.bi-pg:root body nav.glass-nav :is(button,a,span,svg,i,b){color:#2A2521!important;text-shadow:none!important}
+html.bi-jo.bi-pg:root body nav.glass-nav .nav-strip :is(.lgs .lg-t,.lgs button){color:#2A2521!important}html.bi-jo.bi-pg:root body nav.glass-nav .nav-strip a.nav-aoa{color:#7a5a22!important}
+html.bi-jo:root body .nav-strip .lgs::before{background:rgba(44,38,34,.26)!important}html.bi-jo:root body nav.glass-nav .nav-strip .nav-links a+a::before{color:rgba(44,38,34,.5)}
+html.bi-jo:root body nav.glass-nav .nav-rule{background:rgba(44,38,34,.14)}html.bi-jo:root body .nav-strip .nav-links{border-color:rgba(44,38,34,.24)!important}
+html.bi-jo body .cd-bar{background:rgba(246,243,238,.975)!important;border-top-color:rgba(44,38,34,.12)}html.bi-jo body .cd-bar :is(button,button.aw,button.on){color:#2A2521!important}html.bi-jo body .cd-bar .dot{color:rgba(44,38,34,.45)!important}html.bi-jo body .cd-bar .aw-rule{background:rgba(44,38,34,.35)!important}
