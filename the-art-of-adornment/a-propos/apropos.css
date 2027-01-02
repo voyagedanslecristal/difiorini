@@ -63,17 +63,19 @@ html:not([data-pg]) .b .wm{visibility:hidden}   /* le nom est déjà le titre de
 .cq{display:grid;grid-template-columns:minmax(0,1fr);row-gap:calc(44*var(--u));padding-top:calc(64*var(--u));width:calc(780*var(--u))}
 .m{display:block;font:400 calc(58*var(--u))/1.1 var(--cd);width:max-content;max-width:100%;margin:8px 0 10px}
 .cq p{font-size:20.5px;line-height:1.5;text-wrap:pretty}.et,.cq .et,:is(.ap-g,.ap-b) h2{font:500 11.5px/1.4 var(--o);letter-spacing:.17em;text-transform:uppercase}
-.li{display:flex;gap:32px;padding-top:22px}.li a{white-space:nowrap;font:500 11.5px/1.4 var(--o);letter-spacing:.17em;text-transform:uppercase;padding-bottom:5px;border-bottom:1px solid rgba(38,34,30,.45)}
-/* la fin de page : la revue et ses ouvrages, les crédits, sur la grille des textes */
-.f{width:var(--L);margin:0 auto;border-top:1px solid var(--ink);padding:26px 0 64px;display:grid;grid-template-columns:var(--c1) minmax(0,1fr);column-gap:var(--gt);align-items:start}
-.f .wm{justify-self:start;grid-row:1/3}.f .li{padding-top:3px}.fc{font-size:16px;line-height:1.5;color:var(--dk);max-width:40em;margin-top:26px}.fc p+p{margin-top:.2em}
+.li{display:flex;gap:32px}.li a{white-space:nowrap;font:500 11.5px/1.4 var(--o);letter-spacing:.17em;text-transform:uppercase;padding:6px 0}
+/* la fin de page, une seule ligne (2 janvier 2027) : la revue à gauche, ses ouvrages à droite ; les crédits sont sous les œuvres et à la page Crédits des images */
+.f{width:var(--L);margin:0 auto;border-top:1px solid var(--ink);padding:20px 0 30px;display:flex;justify-content:space-between;align-items:baseline;gap:32px}
+.fc{font-size:16px;line-height:1.5;color:var(--dk);white-space:nowrap}
+.ld{font-size:16px;line-height:1.4;color:var(--dk)}.ld sup{font-size:.68em;line-height:0}
+.c .ld{position:absolute;width:calc(400*var(--u));right:calc(112*var(--u));top:calc(590*var(--u));text-align:center}
 /* l'arrivée : les lettres du grand mot se lèvent, la calcédoine et les adresses paraissent (Contact) ; le titre, puis le texte d'ouverture (À propos) */
 html.deb .ap-m h1{animation:ap-f 1.1s cubic-bezier(.2,.7,.2,1) .05s both}html.deb h1.g i{animation:ap-l 1s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*42ms + 60ms)}
-html.deb .sc{animation:ap-f 1.3s cubic-bezier(.2,.7,.2,1) .3s both}html.deb :is(.cq,.ap-g){animation:ap-f 1.2s cubic-bezier(.2,.7,.2,1) .5s both}
+html.deb :is(.sc,.c .ld){animation:ap-f 1.3s cubic-bezier(.2,.7,.2,1) .3s both}html.deb :is(.cq,.ap-g){animation:ap-f 1.2s cubic-bezier(.2,.7,.2,1) .5s both}
 @keyframes ap-l{from{opacity:0;transform:translateY(.14em)}}@keyframes ap-f{from{opacity:0;transform:translateY(16px)}}
 :lang(zh) .g{font-size:calc(210*var(--u));justify-content:flex-start;gap:.2em;line-height:1}:lang(zh) :is(.et,.ap-g h2,.ap-b h2,.li a){font-size:13px;letter-spacing:.12em}
 @media (max-width:1000px){.cq p{font-size:19px}
-  .f{display:block}.f .wm{display:inline-block}.f .li{flex-wrap:wrap;gap:14px 26px;padding-top:22px}.fc{margin-top:22px}}   /* la fin de page sur une colonne : sa marque ne tient plus dans la colonne des titres */
+  .f{flex-direction:column-reverse;gap:14px}.li{flex-wrap:wrap;gap:6px 26px}}   /* la fin de page : les ouvrages, puis la revue */
 @media (min-width:761px) and (max-width:1000px){.b{grid-template-columns:auto 1fr auto}.b .wm{justify-self:center}.b nav a,.lg button{white-space:nowrap}}   /* la tablette : depuis « Votre compte », la barre se pliait sur deux lignes */
 @media (min-width:761px) and (max-width:860px){.b{gap:18px;padding:0 24px}.b nav{gap:18px;font-size:16px}.b .wm{font-size:19px}.lg{gap:12px}}
 @media (max-width:760px){
@@ -81,8 +83,8 @@ html.deb .sc{animation:ap-f 1.3s cubic-bezier(.2,.7,.2,1) .3s both}html.deb :is(
   .b{grid-template-columns:1fr auto;height:auto;gap:0;padding:0 20px}.wm{grid-area:1/1;font-size:min(4.3vw,18px);padding:17px 0}.lg{grid-area:1/2;gap:13px;font-size:10.5px;letter-spacing:.1em}
   .b nav{grid-area:2/1/3/3;margin:0 -20px;padding:4px 20px;border-top:.5px solid rgba(38,34,30,.3);gap:26px;font-size:16px}
   .g{font-size:19vw;line-height:.86}
-  .c{padding:30px 0 304px}.sc{width:160px;right:calc(50% - 80px);top:auto;bottom:46px}.cq{width:auto;padding-top:28px;row-gap:28px}.m{font-size:min(31px,8vw);margin:0 0 8px}
-  .f{padding:22px 0 46px}.f .wm{padding:0;font-size:18px}.fc{font-size:15px}
+  .c{padding:30px 0 344px}.sc{width:160px;right:calc(50% - 80px);top:auto;bottom:104px}.c .ld{width:100%;right:0;top:auto;bottom:34px}.cq{width:auto;padding-top:28px;row-gap:28px}.m{font-size:min(31px,8vw);margin:0 0 8px}
+  .f{padding:18px 0 34px}:is(.fc,.ld){font-size:15px}
   :lang(zh) .g{font-size:26vw}
 }
 @media (max-width:380px){.wm{font-size:4vw}.lg{gap:10px}}   /* les petits téléphones : la marque ne touche plus les langues */
