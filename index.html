@@ -9,7 +9,7 @@
   <meta name="description" content="Research, strategy and creation for jewellery and watchmaking Maisons. Laura-Rachel Dubos di Fiorini, Creative & Strategic Director, Art & Jewellery Historian. Selected works for De Beers, Cartier, and Chopard." />
   <!-- polices et bibliothèques servies par le site lui-même : la page ne dépend plus de serveurs tiers pour s'afficher -->
   <link rel="preload" href="/lib/fonts/eb-garamond-r-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link id="app-pre" rel="preload" as="script" href="/app/578e27e4.js">
+  <link id="app-pre" rel="preload" as="script" href="/app/ac6f4f6e.js">
   <style>
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -594,7 +594,7 @@
     }
   </style>
 
-<link rel="stylesheet" href="/registre.css?v=215">
+<link rel="stylesheet" href="/registre.css?v=220">
 <link rel="stylesheet" href="/projets.css?v=12">
   <link rel="stylesheet" href="/creation.css?v=4">
 <style id="strip-css">
@@ -656,6 +656,8 @@ html.av-jo:not(.nuit) .nl-icon .ni-n [fill="#cbb791"]{fill:#a47c37}
 .nav-stars{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
 .nav-stars i{position:absolute;display:block;width:2.5px;height:2.5px;border-radius:50%;background:#f6e6bd;box-shadow:0 0 5px rgba(240,220,170,1),0 0 12px rgba(203,183,145,.65);opacity:0;animation:nsDot 2.4s ease-in-out var(--t,0s) forwards}
 body.paper .nav-stars i{background:#e2cc9c}
+/* sur la barre claire, l'or pâle ne se voyait plus : or soutenu, un peu plus large */
+html:is(.av-jo,.bi-jo,.cr-jo):not(.nuit) body .nav-stars i{width:3.5px;height:3.5px;background:#a8791f;box-shadow:0 0 4px rgba(176,128,38,.75),0 0 11px rgba(190,145,60,.5)}
 @keyframes nsDot{0%{opacity:0;transform:scale(.4)}40%{opacity:var(--o,.7);transform:scale(1)}100%{opacity:0;transform:scale(.6)}}
 </style>
 </head>
@@ -1337,7 +1339,6 @@ const I18N = { fr: {
 "Research": "Recherche",
 "Library": "Bibliothèque",
 "Strategic platforms, brand narratives, recommendations.": "Plateformes stratégiques, récits de marque, recommandations.",
-"Studies": "Études",
 "Conferences": "Conférences",
 "Projects": "Projets",
 "All Projects": "Tous les projets",
@@ -1766,7 +1767,6 @@ const I18N = { fr: {
 "Research": "Ricerca",
 "Library": "Biblioteca",
 "Strategic platforms, brand narratives, recommendations.": "Piattaforme strategiche, narrazioni di marca, raccomandazioni.",
-"Studies": "Studi",
 "Conferences": "Conferenze",
 "Projects": "Progetti",
 "All Projects": "Tutti i progetti",
@@ -2171,7 +2171,6 @@ const I18N = { fr: {
 "Research": "研究",
 "Library": "研究图书馆",
 "Strategic platforms, brand narratives, recommendations.": "战略平台、品牌叙事、建议。",
-"Studies": "专题研究",
 "Conferences": "讲座",
 "Projects": "项目",
 "All Projects": "全部项目",
@@ -2719,27 +2718,25 @@ function Langues({ lang, setLang }) {
   );
 }
 /* 2 janvier 2027, 10 h 35 : « Les deux conférences tu les mets dans création [...] RECHERCHE doit toujours directement mener vers le classeur que j'adore » :
-   les Conférences passent sous Création, à côté de l'Écriture ; le mot Recherche, partout, ouvre la Bibliothèque sans cartel ; depuis 18 h 02, l'encart de Recherche se pose devant elle (MotSeuil). */
+   les Conférences passent sous Création, à côté de l'Écriture ; le mot Recherche, partout, ouvre la Bibliothèque sans encart ni cartel (ouvreMot, ResearchLibrary). */
 /* 30 décembre 2026 : le menu dit la méthode, en trois mots. Sous chacun, une seconde barre donne ses pages, par des entrées nommées.
    1er janvier, 10 h 04 : « pour la partie création, tu as supprimé le menu qui détaillait les types de création. Il faut le garder ! » :
    sous Création, la barre retrouve les cinq types de création, entre ses deux entrées nommées (Tous les projets, Écriture).
    1er janvier, 10 h 06 : « ce que tu as mis dans stratégie n'est pas tout à fait de la stratégie et devrait aller dans recherches » :
-   Recherche = la Bibliothèque et les Études ; Stratégie = la page qui décrit ce conseil (Strategie). */
+   Recherche = la Bibliothèque, sans seconde barre (la page Études est retirée le 2 janvier 2027 à la demande de Laura-Rachel, ses contenus vont dans la Bibliothèque) ; Stratégie = la page qui décrit ce conseil (Strategie). */
 const CAT_NAV = [["cat:Film", "Film"], ["cat:Editorial", "Editorial"], ["cat:Brand Identity", "Brand Identity"], ["cat:Installation", "Installation"], ["cat:Digital Worlds", "Digital Worlds"]];
 const NAV_SUB = {
-  Research: [["Research", "Library"], ["Studies", "Studies"]],
   Direction: [["Direction", "All Projects"]].concat(CAT_NAV, [["Conferences", "Conferences"], ["Writing", "Writing"]])
 };
 NAV_SUB.Direction = [["Direction", "All Projects"]].concat(CREA.map(k => [k, k.replace("cat:", "")]));
-const navGroupe = p => p === "Research" || p === "Studies" ? "Research" : p === "Strategy" ? "Strategy" : p === "Direction" || p === "Conferences" || p === "Writing" || String(p).startsWith("cat:") ? "Direction" : null;
+const navGroupe = p => p === "Research" ? "Research" : p === "Strategy" ? "Strategy" : p === "Direction" || p === "Conferences" || p === "Writing" || String(p).startsWith("cat:") ? "Direction" : null;
 /* la fenêtre des trois mots. 30 décembre, 13 h 59, sur la fenêtre réduite à un nom, une phrase et un bouton : « Il faut que tu ajoutes des choses, que tu enrichisses, que ce soit 1000 fois plus professionnel. »
    En tête, les trois mots numérotés, chacun avec son rôle (le vocabulaire d'Expertise : la source, la méthode, la forme) ; le fil d'or va de la marge jusqu'au mot ouvert, et l'on passe de l'un à l'autre.
    À gauche ce que c'est, en une phrase puis en quelques lignes ; à droite un tableau de quatre lignes, les mêmes d'un mot à l'autre : le savoir-faire, le principe, les formes, ce que la Maison y gagne.
    Textes de Claude, à relire. Aucun projet, aucun client n'y est cité : « Je ne veux PAS que mes projets soient visibles ici !!!! » (13 h 32) */
 const MOTS = ["Research", "Strategy", "Direction"];
 const MOT_TX = {
-  Research: { nom: "Research", role: "Source", vers: "Research", chapo: "Everything begins with _research_.", tx: "Before any strategy and any creation, research establishes the facts: the origin of an adornment, the meaning a gem, a motif or a myth has carried from one era and one culture to the next. The Library gathers these studies in seven collections: Magic, Materials, Bestiary, Motifs, Elsewhere, Figures, Myths.",
-    faits: [["Disciplines", "Art history, jewellery art history, philosophy, mythology, anthropology, the sociology of luxury."], ["Principle", "Every inquiry returns to the primary sources: archives, treatises, myths and works of art."], ["Forms", "Documented studies, chronologies, iconographic corpora."], ["For the Maison", "A body of knowledge it can claim as its own: the depth and legitimacy of its origins."]] },
+  Research: { nom: "Research", role: "Source", vers: "Research" }, /* sans page : ce mot mène droit à la Bibliothèque (Laura-Rachel, 2 janvier 2027, 18 h 14) ; son texte est dans le commit 3e1dc86 */
   Strategy: { nom: "Strategy", role: "Method", vers: "Strategy", chapo: "Strategy gives research _its\u00a0direction_.", tx: "Conducted with the executive leadership of a Maison, it turns heritage, material knowledge and symbolic systems into a positioning and a long-term narrative, written to guide marketing, communication and creation over time.",
     faits: [["Fields", "Brand strategy, marketing strategy, storytelling, communications, visual and corporate identity, digital strategy, luxury markets."], ["Principle", "Every recommendation proceeds from the research: nothing is asserted that has not been established."], ["Forms", "Strategic platforms, brand narratives, recommendations."], ["For the Maison", "A line held over time, to which every decision can refer."]] },
   Direction: { nom: "Creation", role: "Form", vers: "Direction", chapo: "Creation gives research _a\u00a0form_.", tx: "Each work is conceived and produced in its entirety for the Maison, from the founding idea to the final result. A single creative vision carries it through every stage of its production, with no break between conception and execution. Writing carries the same thinking further.",
@@ -2749,7 +2746,7 @@ const MOT_TX = {
    13 h 19 : « verre clair bien, floute légèrement ce qui est derrière » ; 14 h 27, devant huit autres présentations : « celle de ce matin ».
    Une vitre claire posée devant la page du mot. La page arrive d'abord ; la vitre se pose ensuite, et la page, derrière, se floute légèrement (i.mf-ombre). Au pied, sur toute la largeur, « Entrer dans la recherche » :
    la vitre se dissipe et l'on est dans la page (un clic sur la page, derrière, fait de même ; la croix et Échap referment). La barre du site reste nette au-dessus. Passer d'un mot à l'autre change aussi la page derrière.
-   2 janvier, 18 h 02 : « sur recherche cette page doit apparaitre aussi » : les trois mots ont de nouveau leur page dans la vitre ; derrière celle de Recherche, le classeur est déjà ouvert, sans cartel. */
+   2 janvier, 18 h 02 : « sur recherche cette page doit apparaitre aussi » : les trois mots avaient de nouveau leur page dans la vitre. 18 h 14 : « il faut que recherche mène directement dans la bibliothèque » : Recherche n'a plus de page dans la vitre, le mot ouvre le classeur. */
 const MOT_ENTRE = { en: ["Enter Research", "Enter Strategy", "Enter Creation"], fr: ["Entrer dans la recherche", "Entrer dans la stratégie", "Entrer dans la création"], it: ["Entrare nella ricerca", "Entrare nella strategia", "Entrare nella creazione"], zh: ["进入研究", "进入战略", "进入创作"] };
 function MotSeuil({ mot, aller, onClose, lang }) {
   const tr = useT(), M = MOT_TX[mot], i0 = MOTS.indexOf(mot), calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2766,7 +2763,7 @@ function MotSeuil({ mot, aller, onClose, lang }) {
     const onKey = e => {
       if (e.key === 'Escape') sortir();
       else if (e.key === 'Enter' && e.target === fen.current) sortir();
-      else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const k = MOTS[MOTS.indexOf(cours.current) + (e.key === 'ArrowRight' ? 1 : -1)]; if (k) va.current(k); }
+      else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const k = MOTS[MOTS.indexOf(cours.current) + (e.key === 'ArrowRight' ? 1 : -1)]; if (k && k !== "Research") va.current(k); }
     };
     window.addEventListener('keydown', onKey);
     const ov = document.documentElement.style.overflow; document.documentElement.style.overflow = 'hidden';
@@ -2809,7 +2806,7 @@ function MotSeuil({ mot, aller, onClose, lang }) {
           </div>
         </header>
         <div className="mf-corps" ref={corps} onScroll={reste}>
-          {MOTS.map((k, j) => { const P = MOT_TX[k], on = k === mot; return (
+          {MOTS.map((k, j) => { const P = MOT_TX[k], on = k === mot; return P.faits && (
             <div className={"mf-page" + (on ? " on" : "")} key={k} id={"mf-p" + j} role="tabpanel" aria-labelledby={"mf-o" + j} aria-hidden={!on}>
               <div className="mf-g"><p className="mf-chapo">{agItal(tr(P.chapo))}</p><p className="mf-tx">{tr(P.tx)}</p></div>
               <dl className="mf-faits">{P.faits.map(([n, t], f) => (<div key={n} style={{ "--i": f }}><dt>{tr(n)}</dt><dd>{tr(t)}</dd></div>))}</dl>
@@ -2828,9 +2825,9 @@ function Nav({ current, onChange, lang, setLang, nuit, changeNuit }) {
   const tr = useT();
   const isOn = s => navGroupe(current) === s;
   const [scrolled, setScrolled] = useState(false);
-  /* un clic sur Research, Strategy ou Creation mène à sa page et pose devant elle la fenêtre qui dit de quoi il s'agit */
+  /* un clic sur Strategy ou Creation mène à sa page et pose devant elle la fenêtre qui dit de quoi il s'agit ; un clic sur Research mène droit à la Bibliothèque */
   const [mot, setMot] = useState(null);
-  const ouvreMot = k => { setDdHover(null); if (k !== mot && (current !== MOT_TX[k].vers || k === "Research")) { onChange(MOT_TX[k].vers, !!mot); window.scrollTo({ top: 0 }); } if (window.__mfRep) window.__mfRep(); setMot(k); };
+  const ouvreMot = k => { setDdHover(null); if (k === "Research") { setMot(null); onChange(k, !!mot); window.scrollTo({ top: 0 }); return; } if (k !== mot && current !== MOT_TX[k].vers) { onChange(MOT_TX[k].vers, !!mot); window.scrollTo({ top: 0 }); } if (window.__mfRep) window.__mfRep(); setMot(k); };
   useEffect(() => { window.__mot = ouvreMot; });
   /* la page derrière sait qu'une vitre est posée devant elle ; quitter la page referme la vitre */
   useEffect(() => { const d = document.documentElement.classList; if (!mot && !d.contains('mf-la') && !window.__mfo) return; window.__mfo = !!mot; d.toggle('mf-la', !!mot); window.dispatchEvent(new Event('mf')); window.dispatchEvent(new Event('scroll')); }, [mot]);
@@ -2842,7 +2839,7 @@ function Nav({ current, onChange, lang, setLang, nuit, changeNuit }) {
   useEffect(() => {
     if (navFirst.current) { navFirst.current = false; return; }
     if (!SURVOL) {
-      const k = (String(current).indexOf("cat:") === 0 ? "Direction" : current === "Conferences" ? "Direction" : current === "Studies" ? "Research" : current);
+      const k = (String(current).indexOf("cat:") === 0 ? "Direction" : current === "Conferences" ? "Direction" : current);
       if (["About","Direction","Research","Strategy","Writing","Perspectives"].indexOf(k) >= 0) showIcon(k);
     }
   }, [current]);
@@ -2891,7 +2888,7 @@ function Nav({ current, onChange, lang, setLang, nuit, changeNuit }) {
       </div>
       <button className={"nav-logo" + (icon && !icoOut ? " ico" : "")} onClick={() => { onChange("Profile"); window.scrollTo({top:0,behavior:"smooth"}); }} style={{ background: "none", border: "none", padding: "0 40px", fontFamily: "'EB Garamond',serif", fontSize: "40px", fontWeight: 300, fontStyle: "italic", letterSpacing: "1px", color: "#eee8d8", cursor: "pointer", display: "flex", flexDirection: "column", alignItems: "center", lineHeight: 1 }}><span className="nl-name">Di Fiorini</span>{icon && <span className="nl-icon" key={icon + icK.current} style={{ animationDelay: "0s, " + ((({ Writing: 3300, Research: 3300, Direction: 3400, About: 3400, Perspectives: 3400 })[icon] || 3400) / 1000 - 1.05) + "s" }}><NavIcon kind={icon} /></span>}</button>
       <div className="nav-right" style={{ display: "flex", gap: "36px", justifyContent: "flex-end", alignItems: "center" }}>
-        {MOTS.map(s => { const b = (<button key={s} onMouseEnter={survol(() => showIcon(s))} onClick={() => ouvreMot(s)} aria-haspopup="dialog" style={{ background: "none", border: "none", fontFamily: "'Outfit',sans-serif", fontSize: "10.5px", fontWeight: isOn(s) ? 500 : 400, letterSpacing: "3px", textTransform: "uppercase", color: "#9e948a", padding: "6px 0", position: "relative", transition: "color 0.4s ease", cursor: "pointer", whiteSpace: "nowrap" }}>
+        {MOTS.map(s => { const b = (<button key={s} onMouseEnter={survol(() => showIcon(s))} onClick={() => ouvreMot(s)} aria-haspopup={s === "Research" ? undefined : "dialog"} style={{ background: "none", border: "none", fontFamily: "'Outfit',sans-serif", fontSize: "10.5px", fontWeight: isOn(s) ? 500 : 400, letterSpacing: "3px", textTransform: "uppercase", color: "#9e948a", padding: "6px 0", position: "relative", transition: "color 0.4s ease", cursor: "pointer", whiteSpace: "nowrap" }}>
             {tr(s === "Direction" ? "Creation" : s)}
             <span style={{ position: "absolute", bottom: 0, left: "50%", transform: "translateX(-50%)", width: isOn(s) ? "100%" : "0%", height: "1px", background: "currentColor", transition: "width 0.16s ease" }} />
           </button>); return !NAV_SUB[s] ? b : (
@@ -3446,7 +3443,9 @@ const ST_TX = {
 const EC_ROM = ["I", "II", "III", "IV", "V"];
 /* où se tient chaque groupe dans la gravure (en % : x, y, demi-largeur, demi-hauteur) : le nom survolé dans le plan éclaire le sien */
 const EC_OU = [[32.6, 60, 12, 24], [49.8, 62, 13, 24], [78.6, 82, 15, 24], [91.6, 76, 12, 30], [20.6, 82, 15, 25]];
-const EcPhilo = ({ n, alt }) => <picture><source media="(min-width:1000px)" srcSet={"/ec-n-" + n + "g.webp"} /><img src={"/ec-n-" + n + ".webp"} alt={alt} decoding="async" /></picture>;
+/* la version jour de Stratégie, à l'essai à /strategy?version=jour (Laura-Rachel, 2 janvier 2027, 18 h 23 : « propose une version jour de ça ») ; elle reste pendant toute la visite, la lune rend la nuit */
+const EC_JOUR = /[?&]version=jour\b/.test(location.search);
+const EcPhilo = ({ n, alt, g }) => <picture><source media="(min-width:1000px)" srcSet={g + n + "g.webp"} /><img src={g + n + ".webp"} alt={alt} decoding="async" /></picture>;
 /* aller à une partie ou à une note : la barre du haut sera repliée à l'arrivée (ecart null : le haut de la partie au haut de la fenêtre) */
 const ecVers = (id, ecart) => { const e = document.getElementById(id); if (e) window.scrollTo({ top: e.getBoundingClientRect().top + window.scrollY - (ecart === null ? 0 : (window.innerWidth <= 720 ? 100 : 97) + ecart), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };
 /* ===== l'accueil, 2 janvier 2027 (« il faut un truc plus professionnel ») =====
@@ -3597,7 +3596,8 @@ const ecTexte = s => { const o = []; s.split(/(_[^_]+_|\{\d\}|Michael E\.\u00a0P
     const p = typeof o[o.length - 1] === "string" ? o.pop() : "", e = p.lastIndexOf(" ") + 1, k = e > 0 && p.length - e < 22 ? e : Math.max(0, p.length - 2); o.push(p.slice(0, k));
     o.push(<span key={i} className="na">{p.slice(k)}<sup><button onClick={() => ecVers("ec-n" + x[1], 34)} aria-label={"Note " + x[1]}>{x[1]}</button></sup></span>); }); return o; };
 function Strategie({ onNav }) {
-  const { t, lang } = useRG(), S = ST_TX[lang] || ST_TX.en, A = AG_TX[lang] || AG_TX.en, [vise, setVise] = useState(0), [vu, setVu] = useState(1), page = useRef(null);
+  const { t, lang } = useRG(), S = ST_TX[lang] || ST_TX.en, A = AG_TX[lang] || AG_TX.en, [vise, setVise] = useState(0), [vu, setVu] = useState(1), page = useRef(null), [jour, setJour] = useState(EC_JOUR && !document.documentElement.classList.contains("nuit")), g = jour ? "/ec-j-" : "/ec-n-";
+  useEffect(() => { if (!EC_JOUR) return; const H = document.documentElement, c = ["ec-j", "av-pg", "av-jo"], v = () => { const n = H.classList.contains("nuit"); setJour(!n); c.forEach(x => H.classList.contains(x) !== !n && H.classList.toggle(x, !n)); }, o = new MutationObserver(v); v(); o.observe(H, { attributes: true, attributeFilter: ["class"] }); return () => { o.disconnect(); H.classList.remove(...c); }; }, []);
   /* la barre du haut se replie au premier défilement : le texte garde sa place (--ec-0 : la hauteur de la barre dépliée) */
   useEffect(() => { const H = document.documentElement, N = document.querySelector("nav.glass-nav"); if (!N || !window.ResizeObserver) return; let l = 0, m = 0;
     const o = new ResizeObserver(() => { if (window.innerWidth !== l) { l = window.innerWidth; m = 0; } if (m && window.scrollY > 40) return; m = Math.max(m, N.getBoundingClientRect().height); H.style.setProperty("--ec-0", m + "px"); }); o.observe(N);
@@ -3622,7 +3622,7 @@ function Strategie({ onNav }) {
   const legende = i => <p className="ec-lg">{ecTexte(S.lg[i])}</p>, par = (s, k) => <p key={k}>{ecTexte(s)}</p>;
   const texte = i => <div className="ec-b ec-b2"><p className="ec-le">{S.le[i]}</p><div>{S.co[i].map(par)}{i === 4 && refs}{i === 4 && fin}</div></div>;
   return <div className="ec" ref={page}>
-    <div className="ec-fond"><div className="ec-ly"><div className="ec-bo"><picture><source media="(max-width:760px)" srcSet="/ec-n-salle-t.webp" /><img src="/ec-n-salle.webp" alt="" /></picture>{voiles}</div></div>{S.ph.map((x, i) => <div key={x} className="ec-ly" style={{ opacity: 0 }}>{i < vu && <EcPhilo n={i + 1} alt={x} />}</div>)}</div>
+    <div className="ec-fond"><div className="ec-ly"><div className="ec-bo"><picture><source media="(max-width:760px)" srcSet={g + "salle-t.webp"} /><img src={g + "salle.webp"} alt="" /></picture>{voiles}</div></div>{S.ph.map((x, i) => <div key={x} className="ec-ly" style={{ opacity: 0 }}>{i < vu && <EcPhilo n={i + 1} alt={x} g={g} />}</div>)}</div>
     <section className="ec-e ec-e0"><header className="ec-h ec-ha">{titres}{plan}</header><div className="ec-nu"><div className="ec-w ec-co"><div className="ec-ca ec-int">{intro}{notice}{voici}</div></div></div></section>
     {S.pl.map((x, i) => <section key={i} id={"ec-" + (i + 1)} className="ec-e">
       <div className="ec-ti"><div className="ec-w">{titre(i)}{legende(i)}</div></div>
@@ -4240,10 +4240,9 @@ function PageSection({ title, sub, items, isCreative, onPdf, sansFiltres, onGale
   );
 }
 
-/* Études, sous Recherche : les six études et rapports. Sous Création : Projets (les neuf réalisations, puis les deux conférences), Conférences et Écriture. */
+/* Les six études et rapports de WRITINGS ne sont plus affichés : leurs contenus rejoignent la Bibliothèque. Sous Création : Projets (les neuf réalisations, puis les deux conférences), Conférences et Écriture. */
 const CONF_TITLES = ["Living Heritage Conferences", "Ukiyo-e: Art & Philosophy Conference"];
 const CONF_WORKS = CONF_TITLES.map(x => WRITINGS.find(w => w.title === x)).filter(Boolean);
-const STUDY_WORKS = WRITINGS.filter(w => !CONF_TITLES.includes(w.title));
 /* Tous les projets, sur deux colonnes et classés par catégorie */
 const PG_CAT = {
   "Voyage through the Diamond Realm": ["cat:Film", "cat:Installation"], "Art Book on the Origins of Diamonds": ["cat:Editorial", "Writing"], "ORIGIN Brand Identity": ["cat:Brand Identity", "cat:Film", "cat:Editorial"], "ORIGIN Christmas Campaign": ["cat:Film"], "Diamond Cutting & Polishing Films": ["cat:Film"],
@@ -4275,9 +4274,6 @@ function ProjetsGrille({ onPdf, go }) {
 }
 function CreativeDirection({ onPdf, go }) {
   return <ProjetsGrille onPdf={onPdf} go={go} />;
-}
-function Studies({ onPdf }) {
-  return <PageSection title="Studies" sub="Research is the ground on which every project stands. Each study draws on art history, mythology, philosophy, anthropology and the sociology of luxury, and returns to the primary sources (archives, treatises, myths and works of art) to retrace the meaning of an adornment or a symbol across centuries and cultures. From this patient inquiry emerges a body of knowledge that a Maison can claim as its own, giving a brand or a collection the depth and legitimacy of its origins, and offering creation a foundation it can build upon for years to come." items={STUDY_WORKS} isCreative={false} onPdf={onPdf} sansFiltres />;
 }
 const CONF_INTRO = "Conferences bring research before an audience. From the research and the writing to the programme and the event itself, each is conceived for its place and its public: a cycle of four conferences for Cartier in Hong Kong, and a conference on Japonism in Paris with Cartier and Sorbonne University.";
 function Conferences({ onPdf, go }) {
@@ -4983,17 +4979,19 @@ function Astres({ page }) {
   }, [page]);
   useEffect(() => {
     const f = moonNow().el / 360;
-    const R = 40, c = 100, rx = (R * Math.abs(Math.cos(2 * Math.PI * f))).toFixed(2), wax = f < .5, gib = f > .25 && f < .75;
-    const lit = m.current.querySelector('.lit'); if (lit) lit.setAttribute('d', 'M' + c + ' ' + (c - R) + ' A' + R + ' ' + R + ' 0 0 ' + (wax ? 1 : 0) + ' ' + c + ' ' + (c + R) + ' A' + rx + ' ' + R + ' 0 0 ' + (wax ? (gib ? 1 : 0) : (gib ? 0 : 1)) + ' ' + c + ' ' + (c - R) + 'Z');
+    const lit = m.current.querySelector('.lit'), R = 40, c = 100; let vu = -1;
+    /* la phase du jour ; sous Création, la lune se remplit à mesure que l'on descend, puis le disque plein se dore : une seule lune qui devient le soleil, jamais deux disques l'un sur l'autre */
+    const phase = f => { if (!lit || f === vu) return; vu = f; const rx = (R * Math.abs(Math.cos(2 * Math.PI * f))).toFixed(2), wax = f < .5, gib = f > .25 && f < .75; lit.setAttribute('d', 'M' + c + ' ' + (c - R) + ' A' + R + ' ' + R + ' 0 0 ' + (wax ? 1 : 0) + ' ' + c + ' ' + (c + R) + ' A' + rx + ' ' + R + ' 0 0 ' + (wax ? (gib ? 1 : 0) : (gib ? 0 : 1)) + ' ' + c + ' ' + (c - R) + 'Z'); }; phase(f);
     const halo = m.current.querySelector('.halo'); if (halo) halo.setAttribute('opacity', (.25 + .75 * (1 - Math.cos(2 * Math.PI * f)) / 2).toFixed(2));
-    const place = (el, t, o, k, q) => { const W = window.innerWidth, H = window.innerHeight;
+    const place = (el, t, o, k, q, e = 1) => { const W = window.innerWidth, H = window.innerHeight;
       /* Création, sur ordinateur : la marge de gauche, du bas vers le haut ; la lune laisse sa place au soleil au milieu de la page, rien ne les cache */
-      if (W > 760 && document.documentElement.classList.contains('cr')) { const g = Math.max(40, (document.documentElement.clientWidth - 1176) / 2), z = Math.min(1, (g - 14) / 72); el.style.transform = 'translate(' + Math.round(g / 2) + 'px,' + Math.round(H * .85 - (H * .85 - 272) * q) + 'px) scale(' + z.toFixed(3) + ')'; el.style.opacity = (o * k).toFixed(3); return; }
+      if (W > 760 && document.documentElement.classList.contains('cr')) { const g = Math.max(40, (document.documentElement.clientWidth - 1176) / 2), z = Math.min(1, (g - 14) / 72); el.style.transform = 'translate(' + Math.round(g / 2) + 'px,' + Math.round(H * .85 - (H * .85 - 272) * q) + 'px) scale(' + (z * e).toFixed(3) + ')'; el.style.opacity = (o * k).toFixed(3); return; }
       const a = Math.PI * (1 - t * .8); el.style.transform = 'translate(' + Math.round(W / 2 + (W / 2 - el.offsetWidth * .2 - 20) * Math.cos(a)) + 'px,' + Math.round(H * .87 - Math.min(H * .52, W * .9) * Math.sin(a)) + 'px)'; el.style.opacity = (o * k).toFixed(3); };
     let tick = false;
     const upd = () => { tick = false; if (!m.current || !su.current) return; const max = document.body.scrollHeight - window.innerHeight; const J = window.__jour, sy = window.scrollY, mi = J && (J.a + J.b) / 2; const p = J ? (sy < mi ? .48 * Math.max(0, sy) / Math.max(1, mi) : .48 + .52 * Math.min(1, (sy - mi) / Math.max(1, max - mi))) : max > 0 ? Math.min(window.scrollY / (document.documentElement.classList.contains('cr') ? max : Math.max(max, 3200)), 1) : 0;
-      const cr = document.documentElement.classList.contains('cr'), lg = cr && window.innerWidth > 760, tm = Math.min(1, p / .44), ts = Math.min(1, Math.max(0, (p - .52) / .48)), f = Math.min(1, Math.max(0, (p - .42) / .14));
-      place(m.current, tm, lg ? 1 - f : p < .44 ? Math.min(1, (1 - tm) / .3) : 0, .9, p); place(su.current, ts, lg ? f : p > .52 ? Math.min(1, ts / .25) : 0, cr ? .95 : .38, p); };
+      const cr = document.documentElement.classList.contains('cr'), lg = cr && window.innerWidth > 760, tm = Math.min(1, p / .44), ts = Math.min(1, Math.max(0, (p - .52) / .48)), ph = Math.min(1, Math.max(0, (p - .06) / .36)), d = Math.min(1, Math.max(0, (p - .44) / .12));
+      phase(lg ? f + (.5 - f) * ph * ph * (3 - 2 * ph) : f);
+      place(m.current, tm, lg ? (d < 1 ? 1 : 0) : p < .44 ? Math.min(1, (1 - tm) / .3) : 0, lg ? 1 : .9, p); place(su.current, ts, lg ? d : p > .52 ? Math.min(1, ts / .25) : 0, lg ? 1 : cr ? .95 : .38, p, 36 / 32.2); };
     const on = () => { if (!tick) { tick = true; requestAnimationFrame(upd); } };
     window.addEventListener('scroll', on, { passive: true }); window.addEventListener('resize', on); upd();
     return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); };
@@ -5002,19 +5000,19 @@ function Astres({ page }) {
 }
 
 function App() {
-  const ROUTES = { Profile: "/", Agence: "/direction", About: "/about", Direction: "/creation", Strategy: "/strategy", Research: "/research", Studies: "/research/studies", Conferences: "/conferences", Writing: "/writing", Perspectives: "/the-art-of-adornment", "cat:Film": "/film", "cat:Editorial": "/editorial", "cat:Brand Identity": "/brand-identity", "cat:Installation": "/installation", "cat:Digital Worlds": "/digital-worlds" };
-  const TITLES = { Profile: "Di Fiorini", Agence: "Direction · Di Fiorini", About: "Laura-Rachel Dubos di Fiorini · Di Fiorini", Direction: "Projects · Creation · Di Fiorini", Strategy: "Strategy · Di Fiorini", Research: "Research · Di Fiorini", Studies: "Studies · Research · Di Fiorini", Conferences: "Conferences · Creation · Di Fiorini", Writing: "Writing · Creation · Di Fiorini", Perspectives: "The Art of Adornment · Di Fiorini", "cat:Film": "Film · Di Fiorini", "cat:Editorial": "Editorial · Di Fiorini", "cat:Brand Identity": "Brand Identity · Di Fiorini", "cat:Installation": "Installation · Di Fiorini", "cat:Digital Worlds": "Digital Worlds · Di Fiorini" };
-  const fromPath = () => { const p = location.pathname.replace(/\/+$/, "") || "/"; if (/^\/writing\/[a-z0-9-]+$/.test(p)) return "Writing"; if (p === "/creative-direction") return "Direction"; if (p === "/strategy/studies") return "Studies"; if (p === "/strategy/conferences" || p === "/research/conferences") return "Conferences"; /* anciennes adresses */ if (/^\/(?:the-art-of-adornment|kaleidoscope|perspectives)(?:\/[a-z0-9-]+)?$/.test(p)) return "Perspectives"; return Object.keys(ROUTES).find(k => ROUTES[k] === p) || "Profile"; };
+  const ROUTES = { Profile: "/", Agence: "/direction", About: "/about", Direction: "/creation", Strategy: "/strategy", Research: "/research", Conferences: "/conferences", Writing: "/writing", Perspectives: "/the-art-of-adornment", "cat:Film": "/film", "cat:Editorial": "/editorial", "cat:Brand Identity": "/brand-identity", "cat:Installation": "/installation", "cat:Digital Worlds": "/digital-worlds" };
+  const TITLES = { Profile: "Di Fiorini", Agence: "Direction · Di Fiorini", About: "Laura-Rachel Dubos di Fiorini · Di Fiorini", Direction: "Projects · Creation · Di Fiorini", Strategy: "Strategy · Di Fiorini", Research: "Research · Di Fiorini", Conferences: "Conferences · Creation · Di Fiorini", Writing: "Writing · Creation · Di Fiorini", Perspectives: "The Art of Adornment · Di Fiorini", "cat:Film": "Film · Di Fiorini", "cat:Editorial": "Editorial · Di Fiorini", "cat:Brand Identity": "Brand Identity · Di Fiorini", "cat:Installation": "Installation · Di Fiorini", "cat:Digital Worlds": "Digital Worlds · Di Fiorini" };
+  const fromPath = () => { const p = location.pathname.replace(/\/+$/, "") || "/"; if (/^\/writing\/[a-z0-9-]+$/.test(p)) return "Writing"; if (p === "/creative-direction") return "Direction"; if (p === "/strategy/studies" || p === "/research/studies") return "Research"; if (p === "/strategy/conferences" || p === "/research/conferences") return "Conferences"; /* anciennes adresses */ if (/^\/(?:the-art-of-adornment|kaleidoscope|perspectives)(?:\/[a-z0-9-]+)?$/.test(p)) return "Perspectives"; return Object.keys(ROUTES).find(k => ROUTES[k] === p) || "Profile"; };
   const [page, setPageRaw] = useState(fromPath);
   const setPage = (p, remplace) => { if (p === "Perspectives") { window.open("https://adornment.art/", "_blank", "noopener"); return; } if (p === "Research" && page === "Research") { const f = document.querySelector('iframe[title="Research"]'); if (f) f.contentWindow.postMessage("bib:accueil", location.origin); return; } setPageRaw(p); if (ROUTES[p] && location.pathname !== ROUTES[p]) history[remplace ? "replaceState" : "pushState"]({ page: p }, "", ROUTES[p]); };
   useEffect(() => { const f = () => setPageRaw(fromPath()); window.addEventListener("popstate", f); return () => window.removeEventListener("popstate", f); }, []);
   /* l'ancienne adresse de la page des créations mène toujours à elle, sous son nouveau nom */
-  useEffect(() => { const p = location.pathname.replace(/\/+$/, ""), v = p === "/creative-direction" ? "/creation" : p === "/strategy/conferences" || p === "/research/conferences" ? "/conferences" : null; if (v) history.replaceState(history.state, "", v + location.search + location.hash); }, []);
+  useEffect(() => { const p = location.pathname.replace(/\/+$/, ""), v = p === "/creative-direction" ? "/creation" : p === "/strategy/conferences" || p === "/research/conferences" ? "/conferences" : p === "/strategy/studies" || p === "/research/studies" ? "/research" : null; if (v) history.replaceState(history.state, "", v + location.search + location.hash); }, []);
   useEffect(() => { const b = document.body.classList; b.toggle('rga', page === "Profile" || page === "Agence" || page === "About" || page === "Strategy"); const f = () => b.toggle('rg-bas', window.scrollY > 60); f(); window.addEventListener('scroll', f, { passive: true }); window.dispatchEvent(new Event('scroll')); return () => { window.removeEventListener('scroll', f); }; }, [page]);
   /* Création : la feuille claire de l'accueil le jour (cr-jo), la chapelle de nuit pour la lecture de nuit (cr-nu). Ailleurs, html.nuit suffit (registre.css, fin). Le choix est gardé d'une visite à l'autre */
   const [lit, setLit] = useState(() => { try { return localStorage.getItem('lecture-nuit') === '1'; } catch (e) { return false; } });
   /* l'accueil et la Recherche restent toujours de jour (Laura-Rachel, 2 janvier 2027, 17 h 48) */
-  const jourSeul = page === 'Profile' || page === 'Research' || page === 'Studies', nuit = lit && !jourSeul;
+  const jourSeul = page === 'Profile' || page === 'Research', nuit = lit && !jourSeul;
   useEffect(() => { try { localStorage.setItem('lecture-nuit', lit ? '1' : '0'); } catch (e) {} }, [lit]);
   const changeNuit = () => { const f = () => ReactDOM.flushSync(() => setLit(n => !n)); if (document.startViewTransition && !window.matchMedia("(prefers-reduced-motion:reduce)").matches) document.startViewTransition(f); else f(); };
   React.useLayoutEffect(() => { const c = document.documentElement.classList, cr = page === 'Direction' || page === 'Conferences' || page === 'Writing' || String(page).startsWith('cat:'); c.toggle('nuit', nuit); c.toggle('cr', cr); c.toggle('cr-jo', cr && !nuit); c.toggle('cr-nu', cr && nuit); window.dispatchEvent(new Event('scroll')); window.dispatchEvent(new Event('resize')); }, [page, nuit]);
@@ -5028,14 +5026,13 @@ function App() {
     <div style={{ minHeight: "100vh" }}>
       {pdfUrl && <PdfModal url={pdfUrl} label={pdfLabel} onClose={() => setPdfUrl(null)} />}
       <Nav current={page} onChange={setPage} lang={lang} setLang={setLang} nuit={nuit} changeNuit={jourSeul ? null : changeNuit} />
-      {(page === "Profile" || page === "Agence" || page === "About" || page === "Direction" || page === "Studies" || page === "Conferences" || page === "Writing" || String(page).startsWith("cat:")) && <><Astres page={page} /><LuneFiche /></>}
+      {(page === "Profile" || page === "Agence" || page === "About" || page === "Direction" || page === "Conferences" || page === "Writing" || String(page).startsWith("cat:")) && <><Astres page={page} /><LuneFiche /></>}
       <div className="site-main"><Transition page={page}>
         {page === "Profile" && <Accueil onNav={setPage} />}
         {page === "Agence" && (DIR30 ? <Page30 onNav={setPage} /> : DIRZ ? <DirCiel onNav={setPage} /> : <PageDirection />)}
         {page === "About" && <About />}
         {page === "Direction" && <CreativeDirection onPdf={(url, label) => { setPdfUrl(url); setPdfLabel(label); }} go={setPage} />}
         {page === "Strategy" && <Strategie onNav={setPage} />}
-        {page === "Studies" && <Studies onPdf={(url, label) => { setPdfUrl(url); setPdfLabel(label); }} />}
         {page === "Conferences" && <Conferences go={setPage} onPdf={(url, label) => { setPdfUrl(url); setPdfLabel(label); }} />}
         {page === "Research" && <ResearchLibrary />}
         {page === "Writing" && <TextsEssays go={setPage} />}
