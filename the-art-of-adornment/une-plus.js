@@ -10,7 +10,7 @@
   var host = B.host, LEX = (window.TAOA_BASE != null ? window.TAOA_BASE : '/the-art-of-adornment') + '/lexique/';
   var UI = {
     fr: { selp: 'cinq essais à lire d’abord', pi: 'Lexique des pierres', pis: 'Les pierres de la parure, de la plus dure à la plus tendre', mj: 'Le mot du jour', tl: 'Tout le lexique', te: 'Toute l’encyclopédie', ln: 'Lire la notice', en: 'Encyclopédie' },
-    en: { selp: 'five essays to read first', pi: 'Lexicon of stones', pis: 'The stones of adornment, from the hardest to the softest', mj: 'Word of the day', tl: 'The whole lexicon', te: 'The whole encyclopaedia', ln: 'Read the entry', en: 'Encyclopaedia' },
+    en: { selp: 'five essays to read first', pi: 'Lexicon of Stones', pis: 'The stones of adornment, from the hardest to the softest', mj: 'Word of the day', tl: 'The whole lexicon', te: 'The whole encyclopaedia', ln: 'Read the entry', en: 'Encyclopaedia' },
     it: { selp: 'cinque saggi da leggere per primi', pi: 'Lessico delle pietre', pis: 'Le pietre dell’ornamento, dalla più dura alla più tenera', mj: 'La parola del giorno', tl: 'Tutto il lessico', te: 'Tutta l’enciclopedia', ln: 'Leggi la voce', en: 'Enciclopedia' },
     zh: { selp: '先读这五篇', pi: '宝石词汇', pis: '饰物之石，由硬至软', mj: '今日一词', tl: '全部宝石', te: '全部词条', ln: '阅读词条', en: '百科' }
   };
