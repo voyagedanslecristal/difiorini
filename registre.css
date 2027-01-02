@@ -757,3 +757,6 @@ html.nuit .mfx .mf-mots button{color:rgba(244,238,225,.62)}html.nuit .mfx .mf-mo
 /* Direction réunie (à l'essai), la nuit */
 html.nuit .di{--en:#F4EEE1;--co:#D5CFC2;--gr:#A9A397;--gr2:#A9A397;--fi:rgba(244,238,225,.2);--fm:rgba(244,238,225,.5);--l:244,238,225;--or:#cbb791}html.nuit .di-f::before{background:rgba(11,16,31,.94)}html.nuit .di-n.col{background:#0C1222}html.nuit .di .et-fil path{stroke:rgba(244,238,225,.4)}html.nuit .di .et-fil path.f{stroke:var(--or)}html.nuit .di .et-fil i{background:#0C1222}html.nuit .di .et-fil :is(i.fait,i.on){background:var(--or)}
 @media(max-width:760px){html.nuit :is(.di-h,.di-p,.di-t,.di-n){background:rgba(11,16,31,.96)}}
+/* Direction du 30 décembre : ses deux dernières feuilles, la nuit */
+html.nuit .content-card.ag-pl{background:rgba(11,16,31,.84)!important;-webkit-backdrop-filter:blur(24px)!important;backdrop-filter:blur(24px)!important}html.nuit .ag-pl :is(h3,h4,p,span,b,i,em,button){color:#E9E3D6!important;text-shadow:none!important}
+html.nuit .ag-pl .ag-mu{background:linear-gradient(rgba(244,238,225,.5),rgba(244,238,225,.5)) left top/100% 1px no-repeat}html.nuit .ag-pl .ag-mu li{border-color:rgba(244,238,225,.2)!important}html.nuit .ag-pl .ag-mu img{filter:grayscale(1) brightness(0) invert(1)}
