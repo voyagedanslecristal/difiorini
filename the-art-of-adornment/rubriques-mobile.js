@@ -22,7 +22,7 @@
     {
       /* le rythme (Laura-Rachel, 24 décembre : « elles doivent défiler moins vite », après 1,2 s la veille) : une œuvre toutes les 2,8 s ;
          après un geste du doigt, l'œuvre choisie reste un peu, puis le défilé reprend */
-      var PREM = 1400, PAS = 5200, REPOS = 5000, vu = 0, suite = 0, x0 = null, y0 = 0; choisir(rk, 0);
+      var PREM = 1400, PAS = 4500, REPOS = 5000, vu = 0, suite = 0, x0 = null, y0 = 0; choisir(rk, 0);
       /* pour articles-mobile.js (essais de présentation, ?ra=) : choisir une œuvre de l'extérieur ; fixe = true : le défilé s'arrête ; un nombre : il attend ce temps-là (ms) */
       rk._rmVa = function (k, fixe) { suite = fixe === true ? Infinity : Date.now() + (fixe || REPOS); choisir(rk, k); };
       /* une seule touche ouvre l'essai, comme partout au téléphone ; son œuvre prend aussitôt la scène */
