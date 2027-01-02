@@ -20,8 +20,8 @@ html.gr.gp #host .pv-ct>.pv-rs>.gp-fe{background:rgba(242,235,220,calc(.5 + .5*v
 /* Le Fil des âges reste sur le papier clair, 1er janvier, 16 h 47 : « pas de gris derrière la frise » */
 html.gr #host .pv-ct>.tf{overflow:visible!important}
 /* la feuille qui suit la frise (Gemmes), 1er janvier, 18 h 31 : « on ne voit pas le haut du calque » : son bord est net et porte son ombre, comme les autres ;
-   l'ombre ne vient qu'en montant sur la frise, pour ne pas griser le papier sous la barre */
-html.gr.gpl #host .pv-ct>.tf+.pv-rs>.gp-om{opacity:clamp(0,calc(var(--gp-a,0)*10),1)}
+   2 janvier 2027, Laura-Rachel : « le truc taupe derrière pas super » : son ombre grisait la barre et faisait une bande taupe dessous. Plus d'ombre : le bord net suffit */
+html.gr.gpl #host .pv-ct>.tf+.pv-rs>.gp-om{display:none!important}
 /* « À quoi sert un bijou ? » : en noir partout, avec ou sans souris */
 html.gr #host .nv .bz-lf :is(.bz-g i:not(.sp),.bz-q,.bz-ca p){background-color:#171412}
 /* les cartes du Voyage */
@@ -35,3 +35,6 @@ html.gr #host .pv-ct>.nv.bz-nv.gp-cq>.gr-f{-webkit-mask:none;mask:none}
 html.gr #host .pv-ct>:is(.up-pi,.tg-at).gp-cq>.gr-f,html.gr.gpl #host .pv-ct>:is(.up-pi,.tg-at)>.gp-om{top:var(--gr-y,-36px)!important}
 /* 1er janvier, 18 h 04, Laura-Rachel, sous la règle du Lexique : « il faut plus d'espace sous les pierres ». Les autres parties : respiration.css */
 @media (min-width:761px){html.gr.gr.gr #host#host .pv-ct>.up-pi{padding-bottom:50px!important}}
+/* 2 janvier 2027, Laura-Rachel, sur l'Atlas : « on distingue mal la séparation / le calque ». L'ombre finissait exactement dans le ton du grège, le bord de la feuille s'y perdait.
+   Elle se resserre maintenant au contact, plus foncée que la feuille : le bord se lit, toujours sans trait ni liseré */
+html.gr.gpl.fo.gp #host .pv-ct>:is(.up-pi,.tg-at,.iv,.nv.bz-nv)>.gp-om{height:64px;background:linear-gradient(to bottom,rgba(60,46,24,0),rgba(60,46,24,.025) 45%,rgba(60,46,24,.07) 75%,rgba(60,46,24,.13) 90%,rgba(60,46,24,.27))}

@@ -1,0 +1,77 @@
+/* Bibliothèque de recherche au téléphone, la page allégée À L'ESSAI : voir simple.js. Tout est sous html[data-sp]. */
+html[data-sp]{--enc:#26221E;--gra:#35363C;--gri:#6A5F50;--dou:#4A4238;--fil:rgba(38,34,30,.2);--cas:'Libre Caslon Display','EB Garamond',Georgia,serif;--gar:'EB Garamond',Georgia,serif;--ease:cubic-bezier(.3,.75,.2,1);--u:min(1vw,5.4px);
+ height:100%;overflow:hidden!important;background:#EBE4D7;-webkit-text-size-adjust:100%}
+html[data-sp] body{height:100%!important;min-height:0!important;overflow:hidden!important;background:#EBE4D7!important;padding:0!important}
+html[data-sp] :is(#stage,#se,#tld,#tlo,#gr,#fp,#bar,#cur,#pz){display:none!important}
+#sp,#sp *,#spd,#spd *{box-sizing:border-box}
+#sp :is(h1,h2,p,ol,li,figure),#spd :is(h1,h2,p,ol,li,figure){margin:0;padding:0;list-style:none;font-weight:400}
+#sp button,#spd button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#sp button:focus-visible,#spd button:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
+#sp :is(b,em),#spd :is(b,em){display:block;font-weight:400;font-style:normal}
+#sp,#spd .sp-pc{scrollbar-width:none}:is(#sp,#spd .sp-pc)::-webkit-scrollbar{display:none}
+#sp{position:fixed;inset:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;color:var(--enc);font-family:var(--gar);background:#EBE4D7}
+/* le papier de la bibliothèque, qui descend avec la page */
+#sp .sp-he,#sp .sp-ps{background:url(img/tl/papier.webp) 50% 0/max(100%,440px) auto}
+
+/* ——— l'ouverture : le titre entier, les sept bijoux autour, l'aquarelle sous l'un d'eux ——— */
+#sp .sp-he{position:relative;width:calc(100*var(--u));height:calc(103*var(--u));margin:0 auto}
+#sp h1{position:absolute;left:24px;top:calc(7.2*var(--u));z-index:2;font:400 calc(8.9*var(--u))/1.08 var(--gar);letter-spacing:-.014em;color:var(--gra);pointer-events:none}
+#sp h1 :is(span,i){display:block}
+#sp .sp-to{position:absolute;inset:0;z-index:0;pointer-events:none}
+@supports (overflow:clip){#sp .sp-he,#sp .sp-ps{overflow-x:clip}}
+#sp .sp-jt{position:absolute}
+#sp .sp-jo{position:absolute;z-index:1}
+#sp .sp-jo img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(1px 4px 3px rgb(35 30 18 / .2))}
+:is(#sp,#spd) .sp-aq{pointer-events:none;position:absolute;left:50%;top:50%;width:var(--a);height:var(--a);margin:calc(var(--a)/-2) 0 0 calc(var(--a)/-2);background-position:center;background-size:contain;background-repeat:no-repeat;mix-blend-mode:multiply;opacity:0;transform:rotate(var(--r)) scale(.55);transition:opacity 1.5s ease,transform 2.6s cubic-bezier(.16,.7,.2,1)}
+:is(#sp,#spd) .sp-vu .sp-aq{opacity:1;transform:rotate(var(--r))}
+:is(#sp,#spd) .sp-bj{display:block;position:relative;--a:200px}
+:is(#sp,#spd) .sp-bj img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(1px 4px 3px rgb(35 30 18 / .18))}
+
+/* ——— les dossiers ——— */
+#sp li button{display:block;width:100%}
+/* la peinture passe devant l'aquarelle de son voisin */
+#sp .sp-pe{position:relative;z-index:1;display:block;overflow:hidden;background:#D8CFBF}
+#sp .sp-pi{display:block;height:100%;background-size:cover;background-position:50% 50%;background-repeat:no-repeat;opacity:0;transition:opacity .7s ease}
+#sp .sp-pi.sp-ch{opacity:1}
+/* 1 : l'un après l'autre, le nom et son bijou sur le papier, puis la peinture */
+#sp.sp1 .sp-no{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 92px;align-items:center;gap:12px;height:118px;padding:0 24px}
+#sp.sp1 .sp-no b{position:relative;z-index:1;font:400 min(31px,7.05vw)/1.06 var(--cas);letter-spacing:-.01em;text-wrap:balance}
+#sp.sp1 .sp-no .sp-bj{--a:232px;height:82px}
+#sp.sp1 .sp-pe{height:clamp(170px,48vw,300px)}
+/* 2 : sur deux colonnes, la peinture puis son nom */
+#sp.sp2 .sp-ps{display:grid;grid-template-columns:1fr 1fr;gap:30px 16px;padding:6px 24px 44px}
+#sp.sp2 .sp-pe{aspect-ratio:4/5}
+#sp.sp2 .sp-la{grid-column:1/-1}#sp.sp2 .sp-la .sp-pe{aspect-ratio:1.78}
+#sp.sp2 li b{margin-top:11px;font:400 min(22px,5vw)/1.12 var(--cas);letter-spacing:-.006em;text-wrap:balance}
+
+/* ——— la feuille d'un dossier s'ouvre depuis sa peinture ——— */
+#spd{position:fixed;inset:0;z-index:20;background:#EBE4D7 url(img/tl/papier.webp) 50% 0/100% auto;color:var(--enc);font-family:var(--gar);clip-path:inset(0 0 0 100%);visibility:hidden;transition:clip-path .55s var(--ease),visibility 0s .55s}
+#spd.sp-on{visibility:visible;transition:clip-path .7s var(--ease)}
+#spd.sp-pose{transition:none}
+#spd .sp-pb{position:absolute;left:0;right:0;top:0;height:46px;z-index:3}
+#spd .sp-pr{display:flex;align-items:center;gap:9px;height:46px;padding:0 24px;font:400 18px/1 var(--gar)}
+#spd .sp-pc{position:absolute;inset:46px 0 0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;outline:0}
+#spd .sp-pv{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:30px 24px 0;padding:18px 0 34px;border-top:1px solid var(--enc);font:400 20px/1.15 var(--cas)}
+#spd .sp-pv button{min-height:44px}#spd .sp-su{text-align:right}
+#spd .sp-fo{height:clamp(120px,25.4vh,230px);overflow:hidden;background:#D8CFBF}
+#spd .sp-fi{display:block;height:100%;background-size:cover;background-repeat:no-repeat;opacity:0;transition:opacity .5s ease}
+#spd .sp-fi.sp-ch{opacity:1}
+#spd .sp-fh{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 92px;align-items:center;gap:10px;overflow:hidden;padding:15px 20px 15px 24px}
+#spd .sp-fh>div{position:relative;z-index:1}
+#spd .sp-fh h2{font:400 min(33px,7.5vw)/1.04 var(--cas);letter-spacing:-.01em;text-wrap:balance}
+#spd .sp-fh p{margin-top:8px;font:italic 400 17px/1.28 var(--gar);color:var(--dou);text-wrap:pretty}
+#spd .sp-fh .sp-bj{--a:230px;height:92px}
+#spd .sp-lr{margin:0 20px 0 24px;border-top:1px solid var(--enc)}
+#spd li{border-bottom:.5px solid var(--fil)}
+#spd li>*{display:block;width:100%;padding:9px 0 10px}
+#spd li b{font:400 min(22.5px,5.3vw)/1.1 var(--cas);letter-spacing:-.004em}
+#spd li em{margin-top:3px;font:italic 400 15.5px/1.24 var(--gar);color:var(--dou);text-wrap:pretty}
+#spd li button:active b{color:#A12C1C}
+#spd .sp-vl{margin:28px 20px 0 24px;font:400 18.5px/1.46 var(--gar);color:var(--dou);text-wrap:pretty}
+#spd .sp-lg{margin:20px 20px 0 24px;font:400 14.5px/1.4 var(--gar);color:var(--gri)}
+
+/* ——— la page de lecture d'une recherche, inchangée ——— */
+html[data-sp] #rp{z-index:90}
+html[data-sp] .edbar .edx{min-height:48px;display:flex;align-items:center;gap:9px;font:400 18px/1 'EB Garamond',Georgia,serif;letter-spacing:0;text-transform:none}
+html[data-sp] .edfa button{padding:8px 0 1px;border-bottom:.5px solid currentColor}
+@media (prefers-reduced-motion:reduce){#sp *,#spd,#spd *{transition-duration:.01s!important;transition-delay:0s!important}}

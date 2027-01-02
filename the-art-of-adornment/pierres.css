@@ -201,3 +201,16 @@ html.lp-s .lp-fa{display:none}
 
 /* 1er janvier : la couleur du nom géant, seule chose changée */
 @media (min-width:761px){html.lp-s .lp-gn{color:var(--lp-n,color-mix(in srgb,var(--lp-c) 14%,#E0D5C0));transition:none}}
+
+/* 2 janvier 2027, Laura-Rachel : « met le titre et le sous-titre comme pour les autres sections en plus (sur la gauche, même typo) ». Mêmes corps, mêmes écarts que l'Atlas de la parure (.at-lt, .at-ls) ; « Tout le lexique » à droite, sur la ligne du sous-titre */
+html.lt-4 .up-hd.lp-hd{grid-template-columns:minmax(0,1fr) auto;justify-items:start;align-items:baseline;text-align:left;gap:22px 30px;padding-top:31px}
+html.lt-4 .lp-h{grid-column:1/-1;grid-row:1;justify-self:start;text-align:left;font:400 58px/1.05 'Libre Caslon Display','EB Garamond','Noto Serif SC',serif;letter-spacing:-.005em;text-transform:none}
+html.lt-4 .lp-h em{font:italic 400 1.02em/1 'EB Garamond','Noto Serif SC',serif;letter-spacing:inherit;margin:0;top:0}
+html.lt-4 .lp-ss{grid-column:1;grid-row:2;justify-self:start;max-width:none;margin:0;font:italic 400 23px/1.3 'EB Garamond','Noto Serif SC',serif}
+html.lt-4 .lp-hd .up-to{grid-column:2;grid-row:2;justify-self:end;margin:0}
+@media (max-width:760px){
+  html.lt-4 .up-hd.lp-hd{grid-template-columns:minmax(0,1fr);gap:12px;padding-top:8px}
+  html.lt-4 .lp-h{font-size:40px}
+  html.lt-4 .lp-ss{font-size:19px;text-wrap:balance}
+  html.lt-4 .lp-hd .up-to{grid-column:1;grid-row:3;justify-self:start}
+}

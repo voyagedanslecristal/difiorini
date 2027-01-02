@@ -3,7 +3,7 @@
    peintes d'avance (img/aq/) : le cœur d'abord, puis le bord ; seuls l'opacité et l'échelle bougent, ni masque animé ni flou.
    À charger avant telephone.js. */
 (function(){
- if(new URLSearchParams(location.search).get('aq')==='0')return;
+ if(window.SPX||new URLSearchParams(location.search).get('aq')==='0')return;
  var H=document.documentElement,tl=H.classList.contains('tl');
  /* dans l'ordre des sept bijoux de l'accueil : pigment, puis taille de la tache par rapport à celle d'aujourd'hui */
  var N=[['or',1.1],['or',1.12],['or',1.15],['or',1.15],['or',1.15],['ard',1.04],['or',1.6]];

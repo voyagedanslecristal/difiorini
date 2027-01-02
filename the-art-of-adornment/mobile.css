@@ -2,13 +2,13 @@
    Un papier par partie (lin, puis beige chaud), les noms et les textes à l'encre, une colonne, une seule touche pour ouvrir un essai.
    Et, sur tous les écrans, l'en-tête replié de la une : le titre ne se dit qu'une fois, en grand, au sommet. */
 
-/* ——— l'en-tête replié de la une : une seule ligne, sans répéter le titre ——— */
+/* ——— l'en-tête replié de la une : une seule ligne, sans répéter le titre ; la même barre sur les pages de rubrique, d'où qu'on vienne (.rq-on, 2 janvier 2027) ——— */
 @media (min-width:901px){
-html.nv-une nav.tb.tb:not(.ov) .hd-t{display:none!important}
-html.nv-une nav.tb.tb:not(.ov) .hd-1{position:absolute;z-index:3;left:var(--hx,32px);right:var(--hx,32px);top:0;height:48px;padding:0!important;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
-html.nv-une nav.tb.tb:not(.ov) .hd-1>*{pointer-events:auto}
-html.nv-une nav.tb.tb:not(.ov) .hd-2{border-top:0;height:48px;align-items:stretch}
-html.nv-une nav.tb.tb:not(.ov) .hd-2 a{display:flex;align-items:center;padding-top:3px!important;padding-bottom:0!important}
+html:is(.nv-une,.rq-on) nav.tb.tb:not(.ov) .hd-t{display:none!important}
+html:is(.nv-une,.rq-on) nav.tb.tb:not(.ov) .hd-1{position:absolute;z-index:3;left:var(--hx,32px);right:var(--hx,32px);top:0;height:48px;padding:0!important;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+html:is(.nv-une,.rq-on) nav.tb.tb:not(.ov) .hd-1>*{pointer-events:auto}
+html:is(.nv-une,.rq-on) nav.tb.tb:not(.ov) .hd-2{border-top:0;height:48px;align-items:stretch}
+html:is(.nv-une,.rq-on) nav.tb.tb:not(.ov) .hd-2 a{display:flex;align-items:center;padding-top:3px!important;padding-bottom:0!important}
 }
 @media (max-width:900px){
 html.nv-une nav.tb.tb.sc:not(.ov) .hd-t{visibility:hidden;height:0;overflow:hidden}

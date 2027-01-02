@@ -8,6 +8,53 @@ window.TAOA_BASE = document.querySelector('base').getAttribute('href').replace(/
 /* les encarts de la une (encart-verre.js) : 1 sous verre et à l'encre bleue, 2 à l'encre bleue, 3 sous verre, 0 comme avant, 4 sur le fond grège uni, en noir (grege.css, en place depuis le 1er janvier 2027) ; ?ev= pour comparer */
 window.TAOA_EV = (location.search.match(/[?&]ev=([0-4])/) || [])[1] || '4';</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- L'ARRIVÉE SUR LA UNE, 2 janvier 2027 (Laura-Rachel : « quand on arrive sur le site cela apparaît en sursautant »).
+     L'en-tête se compose en plusieurs temps (petit titre sur papier clair, grand titre sur fond noir, tableau, polices).
+     Un voile de la couleur de la une couvre la page pendant ce temps ; il se lève d'un seul fondu quand plus rien ne bouge. ?ar=0 le retire. -->
+<script>
+(function () {
+  var H = document.documentElement, t0 = performance.now(), R = window.TAOA_BASE, y = 0, sig = '', stable = 0, compo = 0, debut = 0, leve = false, im = {};
+  addEventListener('pagehide', function () { try { sessionStorage.setItem('taoa-y', Math.round(scrollY)); } catch (e) {} });
+  var nt = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0] || {}).type;
+  /* page rouverte plus bas, lien vers une partie, adresse d'un essai : pas de voile */
+  if (nt === 'reload' || nt === 'back_forward') try { y = +sessionStorage.getItem('taoa-y') || 0; } catch (e) {}
+  if (y > 200 || location.hash || /[?&](ar=0|p=)/.test(location.search) || location.pathname.replace(/\/(index\.html)?$/, '') !== R) return;
+  /* un vrai calque, hors de la page : son fondu ne dépend pas du travail de la page */
+  var V = document.createElement('div'); V.setAttribute('aria-hidden', 'true'); H.setAttribute('data-arr', '');
+  V.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:#100C09;pointer-events:none;will-change:opacity'; H.appendChild(V);
+  /* la dernière version du site, demandée tout de suite ; lue par fraicheur.js */
+  if (window.fetch) { window.TAOA_LUE = fetch(R + '/', { cache: 'reload' }).then(function (r) { return r.ok ? r.text() : ''; }); window.TAOA_LUE.catch(function () {}); }
+  function lever() { if (leve) return; leve = true; H.setAttribute('data-arr', 'fin'); V.style.opacity = '0'; function ote() { V.remove(); H.removeAttribute('data-arr'); } if (V.animate) V.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 600, easing: 'ease' }); setTimeout(ote, 900); }
+  function q(s) { return document.querySelector(s); }
+  function charge(u) { if (!im[u]) { var i = im[u] = new Image(); i.onload = i.onerror = function () { i.fini = 1; }; i.src = u; } return im[u].fini; }
+  /* les détourages du premier tableau (une.js), demandés d'avance, avec lui */
+  if (matchMedia('(min-width:1100px),(min-width:1020px) and (orientation:landscape)').matches) { charge('une-rubens-tete.webp'); charge('une-rubens-fil.webp?v=2210'); } else charge('une-rubens-devant-m.webp?v=2');
+  /* les images qui font le premier tableau, avec ses détourages */
+  function images() {
+    var i = q('.hr-sl img'); if (!i || !i.complete) return false;
+    var k = (i.src.split('/').pop() || '').replace(/\..*$/, ''), m = k.replace(/-m$/, '');
+    return !i.naturalWidth || (k === m ? [charge(m + '-tete.webp'), charge(m + '-fil.webp?v=2210')].every(Boolean) : charge(m + '-devant-m.webp?v=2'));
+  }
+  function place() { return ['.hd-1', '.hd-2', '.tt-ms', '.tt-a', '.hd-1 .tb-l', '.hr-f', '.hr-t', '.hr-sl img'].map(function (s) { var e = q(s), r = e && e.getBoundingClientRect(); return r ? [r.left, r.top, r.width, r.height].map(Math.round).join() : ''; }).join('|'); }
+  /* les polices de l'en-tête et du titre, sans attendre celles du bas de la page */
+  var polices = !document.fonts || 0;
+  function demande() { if (polices !== 0) return; polices = false; Promise.all(['400 40px "Libre Caslon Display"', '400 16px "Libre Caslon Text"', '400 12px Outfit', '500 12px Outfit', '600 12px Outfit', 'italic 400 16px "EB Garamond"', 'italic 500 16px "EB Garamond"'].map(function (f) { return document.fonts.load(f); })).then(function () { polices = true; }, function () { polices = true; }); }
+  var guet = setInterval(voir, 40);   /* et non image par image : une page occupée en donne trop peu */
+  function voir() {
+    if (leve) { clearInterval(guet); return; }
+    var t = performance.now(), nav = q('nav.tb'); if (nav) demande();
+    if (H.classList.contains('lg-on')) {   /* logo.js est passé : l'en-tête a sa forme définitive */
+      debut = debut || t;
+      var s = place(); if (s !== sig) { sig = s; stable = t; }
+      var ims = images(), pret = ims && H.classList.contains('nv-une') && q('.hr-f') && nav && nav.classList.contains('ov') && polices === true && t - stable > 120;
+      if (pret) compo = compo || t;
+      var suite = window.TAOA_FRAIS === 1;   /* la dernière version vérifiée (fraicheur.js). Le mot du jour, lui, paraît en douceur quand il est prêt */
+      if (pret && (suite || t - compo > 200) || t - debut > 4500) return lever();
+    }
+  }
+  setTimeout(lever, 9000);   /* quoi qu'il arrive */
+})();
+</script>
 <title>The Art of Adornment</title>
 <meta name="description" content="The Art of Adornment. Thoughts on the first of the arts and the luxury market: essays on jewellery, gems, heritage, Maisons and markets, in English, French, Italian and Chinese.">
 <meta property="og:title" content="The Art of Adornment">
@@ -74,11 +121,12 @@ window.TAOA_EV = (location.search.match(/[?&]ev=([0-4])/) || [])[1] || '4';</scr
 </style>
 <link rel="preload" as="image" href="une-rubens.webp" media="(min-width:1100px)" fetchpriority="high">
 <link rel="preload" as="image" href="une-rubens-m.webp" media="(max-width:1019.98px)" fetchpriority="high">
+<link rel="preload" as="fetch" href="lexique/lexique.json" crossorigin media="(min-width:901px)">
 <link rel="stylesheet" href="essai.css?v=4210">
 <link rel="stylesheet" href="une.css?v=4020">
 <link rel="stylesheet" href="lecture.css?v=2940">
 <!-- mobile.css : la une au téléphone, un papier par partie ; et l’en-tête replié de la une, sur une ligne. -->
-<link rel="stylesheet" href="mobile.css?v=2740">
+<link rel="stylesheet" href="mobile.css?v=4320">
 <!-- air.css (19 décembre 2026) : titres réduits, aucun aplat blanc, le globe fondu dans la page. À garder en dernier. -->
 <link rel="stylesheet" href="air.css?v=1958">
 <!-- une-plus.css (19 décembre 2026, soir) : Sélection en sommaire illustré, Vitrine en cabinet, bandeau des pierres après Gemmes. Après air.css. -->
@@ -89,11 +137,11 @@ window.TAOA_EV = (location.search.match(/[?&]ev=([0-4])/) || [])[1] || '4';</scr
 <!-- parties.css : les calques (grandes parties en papier calque dépoli, ajouts en feuilles de vélin posées), choisis le 21 décembre 2026 ; le filet d'encre reste derrière ?pt=h -->
 <link rel="stylesheet" href="parties.css?v=3301">
 <!-- motjour.css / motjour.js : le mot du jour dans la ligne de tête de la une, avec un filet fin (choisi le 21 décembre 2026) -->
-<link rel="stylesheet" href="motjour.css?v=3940">
+<link rel="stylesheet" href="motjour.css?v=3941">
 <!-- motdef.css / motdef.js : un clic sur le mot du jour ouvre sa définition dans une plaque de verre, à la place du titre (choisie le 22 décembre 2026) -->
 <link rel="stylesheet" href="motdef.css?v=2270">
 <!-- pierres.css / pierres.js : le lexique des pierres après Gemmes en pierres 3D, du brut au poli (scènes ?lp=s la scène, ?lp=r la rivière ; moteur lexique/pierre3d.js), inactif sans le paramètre -->
-<link rel="stylesheet" href="pierres.css?v=4000">
+<link rel="stylesheet" href="pierres.css?v=4230">
 <!-- bizmoune.css / bizmoune.js : « À quoi sert un bijou ? », la paroi des mains et les coquillages de Bizmoune, titre sur deux lignes (choisi et mis en ligne le 21 décembre 2026), sur son calque posé et à la lueur d'une flamme (22 décembre 2026) -->
 <link rel="stylesheet" href="bizmoune.css?v=4010">
 <!-- cabinet.css, cabinet-essais.css et leurs .js : le cabinet de curiosités (la devinette, l'armoire d'Augsbourg, l'étagère), à la place de la Vitrine, en ligne depuis le 22 décembre 2026. ?cb=0 le retire ; ?cb=1 à 6, a, b, c : les propositions écartées. -->
@@ -106,7 +154,7 @@ window.TAOA_EV = (location.search.match(/[?&]ev=([0-4])/) || [])[1] || '4';</scr
 <!-- opinion-ligne.css / opinion-ligne.js : essais de la ligne sous les trois œuvres d'Opinion (?ol=1 à 6), inactifs sans le paramètre -->
 <link rel="stylesheet" href="opinion-ligne.css?v=2400">
 <!-- logo.css / logo.js : quand on descend sur la une, le logo seul au centre de la barre (choisi le 31 décembre 2026) -->
-<link rel="stylesheet" href="logo.css?v=3953">
+<link rel="stylesheet" href="logo.css?v=4320">
 <!-- entete-mobile.css / .js : l'en-tête de la une au téléphone, qui se replie en douceur (30 décembre 2026) -->
 <link rel="stylesheet" href="entete-mobile.css?v=3843">
 <link rel="stylesheet" href="rubriques-mobile.css?v=3630">
@@ -118,11 +166,11 @@ window.TAOA_EV = (location.search.match(/[?&]ev=([0-4])/) || [])[1] || '4';</scr
 <!-- articles-mobile.css / articles-mobile.js : les articles des rubriques sur téléphone, « le sommaire » (choix du 30 décembre 2026) ; ?ra=0 rend l'ancienne liste -->
 <link rel="stylesheet" href="articles-mobile.css?v=13">
 <!-- reference.css / reference.js : à l'ordinateur, la référence de l'œuvre des grandes rubriques, dans l'œuvre (choix de Laura-Rachel, 1er janvier 2027) ; ?rf=0 rend l'ancienne, sous le chapeau -->
-<link rel="stylesheet" href="reference.css?v=1">
+<link rel="stylesheet" href="reference.css?v=1"><link rel="stylesheet" href="toute-rubrique.css?v=2">
 <!-- une-titre.css / une-titre.js : le titre de la une au téléphone, « Le titre en grand », la référence de l'œuvre en légende sous le tableau (choix du 30 décembre 2026) ; ?tu=0 rend l'ancienne -->
-<link rel="stylesheet" href="une-titre.css?v=2">
-<!-- rubrique-page.css / rubrique-page.js : les pages de rubrique, « l'œuvre en majesté », en ligne depuis le 23 décembre 2026 -->
-<link rel="stylesheet" href="rubrique-page.css?v=2960">
+<link rel="stylesheet" href="une-titre.css?v=3">
+<!-- rubrique-page.css / rubrique-page.js : les pages de rubrique, « les grandes images » (choix du 2 janvier 2027) -->
+<link rel="stylesheet" href="rubrique-page.css?v=4308">
 <!-- la carte des entretiens filmés, entre Maisons et Homo adornatus -->
 <link rel="stylesheet" href="entretiens.css?v=3500">
 <!-- menu-mobile.css / menu-mobile.js : le menu du téléphone, le tableau de la revue et l'encart qui s'ouvre à droite (choisi le 30 décembre 2026) ; ?mt=0 rend l'ancienne liste -->
@@ -130,21 +178,21 @@ window.TAOA_EV = (location.search.match(/[?&]ev=([0-4])/) || [])[1] || '4';</scr
 <!-- volet-mobile.css / volet-mobile.js : ce qui s'ouvre au téléphone quand on touche une rubrique de la barre : le grand tableau de la rubrique (choisi le 30 décembre 2026) ; ?vo=0 rend l'ancien volet -->
 <link rel="stylesheet" href="volet-mobile.css?v=2">
 <!-- fil.css / fil.js : le trait à gauche, avec les noms des rubriques (?fv=0 le retire) -->
-<link rel="stylesheet" href="fil.css?v=99">
+<link rel="stylesheet" href="fil.css?v=105">
 <link rel="stylesheet" href="sommaire.css?v=8">
 <!-- langues.css / .js : la langue lue seule, avec un chevron, sur ordinateur (31 décembre 2026) -->
 <link rel="stylesheet" href="langues.css?v=2">
 <link rel="stylesheet" href="menu-encart.css?v=2">
-<link rel="stylesheet" href="encart-verre.css?v=22">
+<link rel="stylesheet" href="encart-verre.css?v=23">
 <!-- Opinion et Sélection sur un fond grège (1er janvier 2027) ; ?fo=0 : la page d'avant -->
-<link rel="stylesheet" href="fond-essais.css?v=11">
+<link rel="stylesheet" href="fond-essais.css?v=12">
 <script>if(!/[?&]fo=0/.test(location.search))document.documentElement.classList.add('fo')</script>
 <!-- les parties en plus : fond grège uni, texte en noir -->
-<link rel="stylesheet" href="grege.css?v=17">
-<!-- la dernière feuille de la revue se lève : Voyage et Cabinet sont dessous --><link rel="stylesheet" href="dessous.css?v=1">
+<link rel="stylesheet" href="grege.css?v=19">
+<!-- la dernière feuille de la revue se lève : Voyage et Cabinet sont dessous --><link rel="stylesheet" href="dessous.css?v=2">
 <script>if(!/[?&]vl=0/.test(location.search)&&window.CSS&&CSS.supports('position','sticky'))document.documentElement.classList.add('vl')</script>
 <!-- respiration.css : le même espace en haut et en bas de chaque partie (1er janvier 2027). À garder en dernier. -->
-<link rel="stylesheet" href="respiration.css?v=2">
+<link rel="stylesheet" href="respiration.css?v=3">
 <script>if(window.TAOA_EV==='4')document.documentElement.classList.add('gr')</script>
 </head>
 <body>
@@ -233,12 +281,12 @@ window.TAOA_EV = (location.search.match(/[?&]ev=([0-4])/) || [])[1] || '4';</scr
 <script src="glisse.js?v=2"></script>
 <!-- relief.js : le petit mouvement des œuvres (rubriques, Opinion) tenu par le défilement, sans retard. -->
 <script src="relief.js?v=2"></script>
-<script src="essai.js?v=4210"></script>
+<script src="essai.js?v=4320"></script>
 <!-- ordre.js : sur téléphone, les images se chargent dans l'ordre de la lecture. -->
 <script src="ordre.js?v=3300"></script>
-<script src="atlas-une.js?v=4230"></script>
+<script src="atlas-une.js?v=4233"></script>
 <!-- frise.js : la frise validée, le voyage dans la profondeur du temps, posée après la première rubrique de la une. -->
-<script src="frise.js?v=3955"></script>
+<script src="frise.js?v=3960"></script>
 <script src="frise-titre.js?v=1"></script>
 <!-- titres.js : LE TITRE VALIDÉ par Laura-Rachel le 17 décembre 2026. Grand écran : ADORNMENT sur toute la largeur, « THE ART of » au-dessus, A penchés. Petit écran et en-tête replié : une seule ligne. À conserver. -->
 <script src="titres.js?v=3840"></script>
@@ -249,7 +297,7 @@ window.TAOA_EV = (location.search.match(/[?&]ev=([0-4])/) || [])[1] || '4';</scr
 <script src="une-blocs.js?v=4020"></script>
 <!-- une-plus.js : la Sélection, la Vitrine et le bandeau des pierres (lexique/). Styles : une-plus.css. -->
 <script src="lexique/gemme.js?v=1900"></script>
-<script src="une-plus.js?v=4190"></script>
+<script src="une-plus.js?v=4231"></script>
 <script src="menu-encart.js?v=2"></script>
 <!-- rubriques-mobile.js : les grandes rubriques sur téléphone, une œuvre à la fois et trois titres (choix du 23 décembre) -->
 <script src="rubriques-mobile.js?v=3630"></script>
@@ -261,19 +309,19 @@ window.TAOA_EV = (location.search.match(/[?&]ev=([0-4])/) || [])[1] || '4';</scr
 <script src="titres-mobile.js?v=3530"></script>
 <script src="opinion-mobile.js?v=4"></script>
 <script src="articles-mobile.js?v=13"></script>
-<script src="reference.js?v=1"></script>
-<script src="une-titre.js?v=2"></script>
-<script src="parties.js?v=3961"></script>
-<script src="motjour.js?v=3951"></script>
+<script src="reference.js?v=1"></script><script src="toute-rubrique.js?v=2"></script>
+<script src="une-titre.js?v=3"></script>
+<script src="parties.js?v=3962"></script>
+<script src="motjour.js?v=3952"></script>
 <script src="motdef.js?v=3951"></script>
 <script src="voyages.js?v=2940"></script>
-<script src="voyage-verre.js?v=6"></script>
-<script src="dessous.js?v=2"></script>
+<script src="voyage-verre.js?v=8"></script>
+<script src="dessous.js?v=4"></script>
 <script src="tableau.js?v=3200"></script>
 <script src="cabinet.js?v=4110"></script>
 <script src="cabinet-essais.js?v=3210"></script>
 <script src="lexique/pierre3d.js?v=4220"></script>
-<script src="pierres.js?v=4220"></script>
+<script src="pierres.js?v=4230"></script>
 <script src="opinion-fond.js?v=2400"></script>
 <script src="opinion-ligne.js?v=2400"></script>
 <script src="langues.js?v=2"></script>
@@ -284,14 +332,16 @@ window.TAOA_EV = (location.search.match(/[?&]ev=([0-4])/) || [])[1] || '4';</scr
 <script src="apropos.js?v=3980"></script>
 <!-- lecture.js : LA LECTURE VALIDÉE par Laura-Rachel le 18 décembre 2026 (51 à 66) : ouverture des essais, marges, lecture du soir, essai suivant, carte, menu, recherche, toute la revue. Styles : lecture.css. À conserver. -->
 <script src="lecture.js?v=2970"></script>
-<script src="rubrique-page.js?v=2961"></script>
-<script src="menu-mobile.js?v=3983"></script>
+<script src="rubrique-page.js?v=4308"></script>
+<script src="menu-mobile.js?v=3984"></script>
 <script src="volet-mobile.js?v=2"></script>
-<script src="fil.js?v=103"></script>
-<script src="sommaire.js?v=18"></script>
-<script src="encart-verre.js?v=19"></script>
+<script src="fil.js?v=109"></script>
+<script src="sommaire.js?v=4321"></script>
+<script src="encart-verre.js?v=20"></script>
+<!-- verre-liens.js : les liens des parties en plus, en verre -->
+<script src="verre-liens.js?v=1"></script>
 <script src="grege.js?v=6"></script>
 <!-- fraicheur.js : un onglet resté ouvert se met à jour quand on y revient -->
-<script src="fraicheur.js?v=3940"></script>
+<script src="fraicheur.js?v=3941"></script>
 </body>
 </html>

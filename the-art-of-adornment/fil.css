@@ -1,12 +1,12 @@
 /* Le fil à gauche de la une : voir fil.js. --fv-x : le fil, --fv-n : le bord gauche des noms, --fv-h : le bas de la barre du haut. Ni or, ni lueur. */
 .fv-b{display:none}
 @media (min-width:1100px){
-  html.fv .fv-b{display:block;position:fixed;left:0;top:0;width:0;height:0;z-index:30;visibility:hidden;transition:visibility 0s .6s}
+  html.fv .fv-b{display:block;position:fixed;left:0;top:0;width:0;height:0;z-index:30;visibility:hidden;transition:visibility 0s .25s}
   html.fv-vu .fv-b{visibility:visible;transition:none}
   html.fv.tf-im .fv-b{display:none}
 }
 /* l'apparition se fait sur le fond et sur les mots, jamais sur leur conteneur : un parent transparent ou découpé éteint le verre dépoli, qui revenait d'un coup */
-.fv-g,.fv-a{opacity:0;transition:opacity .6s;pointer-events:none}
+.fv-g,.fv-a{opacity:0;transition:opacity .25s;pointer-events:none}
 html.fv-vu :is(.fv-g,.fv-a){opacity:1}
 
 /* tout est posé par transform (fil.js), depuis le haut du trait */
@@ -26,7 +26,7 @@ html.fv-vu .fv-n,html.fv-vu .fv-e.on{pointer-events:auto}
 
 /* l'encart que l'on regarde, en italique après sa rubrique, s'il a la place (sinon .fv-se, plus bas) ; il paraît quand les noms se sont écartés, et s'en va avant qu'ils reviennent ; sa largeur est donnée : Safari la calcule mal pour un texte vertical */
 .fv-a .fv-e{box-sizing:border-box;width:calc(clamp(13.5px,.98vw,15px) + 8px);margin-left:-1px;padding:11px 4px 0!important;font:italic 400 calc(clamp(13.5px,.98vw,15px)*var(--k,1))/1 'EB Garamond','Noto Serif SC',serif;letter-spacing:.02em;color:#3A322A;opacity:0;transition:opacity .16s}
-.fv-a .fv-e.on{opacity:1;transition:opacity .5s .32s}
+.fv-a .fv-e.on{opacity:1;transition:opacity .25s .1s}
 /* fenêtre basse : en seconde ligne, à côté du nom, et le fond s'élargit d'autant */
 .fv-se .fv-a .fv-e{padding-top:0!important;margin-left:22px}
 .fv-b.fv-se .fv-g{width:calc(var(--fv-n) + 42px)}
@@ -110,10 +110,41 @@ html:is(.fv-z8,.fv-z9).fv .fv-t :is(.fv-of){fill:#F2EADB}
 html:is(.fv-z8,.fv-z9).fv .fv-on{fill:#FBF6EB}
 html:is(.fv-z8,.fv-z9).fv .fv-t .fv-en .fv-of{fill:var(--pl)}
 html:is(.fv-z8,.fv-z9).fv .fv-t .fv-en.ici .fv-of{fill:var(--pc)}
-html:is(.fv-z8,.fv-z9).fv .fv-t .r6 :is(.fv-of,.fv-on){fill:var(--pl)}
+html:is(.fv-z8,.fv-z9).fv .fv-t .tp :is(.fv-of,.fv-on){fill:var(--pl)}
+html:is(.fv-z8,.fv-z9).fv .fv-t .tp:is(.on,.sv) :is(.fv-of,.fv-on){fill:var(--pc)}
 html:is(.fv-z8,.fv-z9).fv .fv-om{opacity:.4}
 html:is(.fv-z8,.fv-z9).fv .fv-a .fv-e{color:#2E2821}
 html:is(.fv-z8,.fv-z9).fv.fv-la .fv-a .fv-e.on{color:#98271A}
 @property --fvm{syntax:'<number>';inherits:false;initial-value:.12}
-html:is(.fv-z8,.fv-z9).fv .fv-t{--fvm:.12;-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,var(--fvm)) 0,#000 15px);mask-image:linear-gradient(90deg,rgba(0,0,0,var(--fvm)) 0,#000 15px);transition:--fvm .5s}
+html:is(.fv-z8,.fv-z9).fv .fv-t{--fvm:.12;-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,var(--fvm)) 0,#000 15px);mask-image:linear-gradient(90deg,rgba(0,0,0,var(--fvm)) 0,#000 15px);transition:--fvm .3s}
 html:is(.fv-z8,.fv-z9).fv.fv-pl .fv-t{--fvm:1}
+/* la tranche grise derrière chaque onglet, et l'encart qui sort à droite sous la souris */
+html.fv .fv-t .fv-sl .fv-of{fill:var(--pl,#D7CEBF);cursor:pointer}
+html.fv .fv-t .fv-sl.ici .fv-of{fill:var(--pc,#DED6C9)}
+html.fv .fv-a .fv-e.sv{opacity:1;pointer-events:auto;transition:opacity .22s .1s}
+html.fv.fv.fv.fv-z5 .fv-se .fv-a .fv-e.co{margin-left:19.5px;padding-top:0!important}
+/* les visites, au pied : au milieu de leur onglet */
+html.fv.fv-z5 .fv-b:not(.fv-se) .fv-a .fv-e{margin-left:-6px}
+html.fv .fv-t>g,html.fv .fv-a .fv-n{opacity:1}
+html.fv .fv-t>g{transition:opacity .25s}
+html.fv.fv.fv .fv-a .fv-n{transition:color .35s,opacity .25s,margin-left .5s cubic-bezier(.2,.7,.2,1)}
+html.fv.fv.fv.fv .fv-a .ca{opacity:0;pointer-events:none}html.fv-vu.fv.fv .fv-t .ca .fv-of{pointer-events:none}
+html.fv.fv.fv.fv.fv-z5 .fv-se .fv-a .fv-e.co:lang(zh){margin-left:16.5px}
+html.fv.fv.fv-z5 .fv-b:not(.fv-se) .fv-a .fv-e:lang(zh){margin-left:-8.5px}
+html.fv.fv.fv.fv-bs2 .fv-b:not(.fv-se) .fv-a .fv-e.co{margin-left:-4px}html.fv.fv.fv.fv-bs2 .fv-b:not(.fv-se) .fv-a .fv-e.co:lang(zh){margin-left:-6.5px}
+
+/* Opinion et Sélection : deux onglets taupe, en italique comme les encarts */
+html.fv.fv.fv.fv-z5 .fv-a .fv-x{font:italic 400 calc(clamp(11.5px,.82vw,13px)*var(--k,1))/1 'EB Garamond','Noto Serif SC',serif;letter-spacing:.03em;text-transform:none;margin-left:calc(var(--dx,0px) - 3px)}
+
+/* 2 janvier, 15 h 43, « trop petit, illisible » : des noms de 13 à 14 px (ils en faisaient 9,5), à l'encre franche, moins espacés pour tenir dans la hauteur ;
+   la largeur des onglets vient de fil.js (largeurs()), et chaque mot se centre dans le sien */
+html.fv.fv.fv.fv.fv.fv .fv-a .fv-n{--l:calc(.045em + .1em*var(--s,1));font-size:calc(clamp(13px,.97vw,15.5px)*var(--k,1));color:#2A231C;margin-left:calc(var(--w0,31px)/2 + var(--dx,0px) - 9px - .5em)}
+html.fv.fv.fv.fv.fv.fv .fv-a .fv-n.on{color:#98271A}
+html.fv.fv.fv.fv.fv.fv .fv-a .fv-n.sv:not(.on){color:#14100C}
+html.fv.fv.fv.fv.fv.fv .fv-a .fv-x{font-size:calc(clamp(14.5px,1.09vw,17px)*var(--k,1));letter-spacing:.02em}
+html.fv.fv.fv.fv.fv.fv .fv-a .fv-e{font-size:calc(clamp(14px,1.04vw,16.5px)*var(--k,1));width:calc(1em + 8px);letter-spacing:.01em;margin-left:calc(var(--w1,35px)/2 - 9px - .5em)}
+html.fv.fv.fv.fv.fv.fv .fv-a .fv-e.co{margin-left:calc(var(--we,26px)/2 - 9px - .5em)}
+html.fv.fv.fv.fv.fv.fv.fv-bs2 .fv-a .fv-e.co{margin-left:calc(var(--w0,31px)/2 - 9px - .5em)}
+html.fv.fv.fv.fv.fv.fv .fv-vs .fv-a .fv-e{margin-left:calc((var(--w0,31px) + var(--wv,60px))/2 - 9px - .5em)}
+html.fv.fv.fv.fv.fv.fv .fv-se .fv-a .fv-e.co{margin-left:calc(var(--w1,35px) - 6.5px)}
+html.fv.fv.fv.fv.fv.fv .fv-a{top:calc(var(--fv-h,48px) + 30px)!important;height:calc(100vh - var(--fv-h,48px) - 30px)!important}
