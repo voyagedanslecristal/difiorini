@@ -42,6 +42,5 @@ html.fo .nv.nv.nv .op0 .om-b .om-sc{border-bottom-color:var(--fl)}
 html.fo .nv.nv.nv .op0 .om-ti i{background:var(--fs);opacity:.45}
 html.fo .nv.nv.nv .op0 .om-ti i.on{background:var(--fe);opacity:1}
 html.fo .nv.nv.nv .op0 .om-b .om-t{color:var(--fe)!important}
-html.fo #host .pv-ct .tu-cr{color:var(--fs)!important}
 html.fo .nv.nv.nv .sx-fin .sx-J{z-index:auto;will-change:auto}html.fo .nv.nv.nv .sx-fin .sx-T{z-index:0}
 }

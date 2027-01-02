@@ -25,8 +25,6 @@ window.TAOA_VERRE = (function () {
   W.fl = 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 26 9\' fill=\'none\' stroke=\'%23000\' stroke-width=\'1.05\'%3E%3Cpath d=\'M0 4.5H25.4M21.9 1L25.4 4.5L21.9 8\'/%3E%3C/svg%3E")';
   /* « Voyager dans le temps » : le premier mot en romain, la suite en italique ; le chinois reste droit */
   W.dit = function (t) { t = String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); return '<span>' + t.replace(/^(\S+) (.+)$/, '$1 <em>$2</em>') + '</span>'; };
-  /* 2 janvier 2027, 12 h 02, Laura-Rachel : « je préfère le lien comme vers les pierres, fais comme ça » : le dessin de « Tout le lexique » (une-plus.css, .up-to), son filet rouge toujours là */
-  W.lien = function (q) { return q + '{appearance:none;background:none;border:0;border-bottom:1px solid #A12C1C;border-radius:0;margin:0;padding:' + n(6) + ' 0;font:400 ' + n(12.6) + '/1 Outfit,"Noto Sans SC",sans-serif;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;color:#171412;cursor:pointer;position:relative;transition:color .25s}' + q + ' em{font-style:normal}' + q + '::after{content:"\\00a0→"}' + q + '::before{content:"";position:absolute;inset:-12px -8px}@media (hover:hover){' + q + ':hover{color:#A12C1C}}'; };
   return W;
 })();
 (function () {
@@ -43,14 +41,14 @@ window.TAOA_VERRE = (function () {
     /* 21 décembre (Laura-Rachel) : « Atlas » s'écrit comme les titres des rubriques, en grandes capitales sur toute la largeur */
     hd = document.createElement('div'); hd.className = 'at-hd'; hd.innerHTML = '<h2 class="at-mj" aria-label="Atlas"></h2>'; box.appendChild(hd);
     /* 1er janvier 2027, Laura-Rachel : « sur le globe ces deux liens doivent être comme pour la frise, en haut à droite » : « Voyager dans le temps » et « Voir en immersion » sur une seule pastille
-       de verre, à la hauteur du titre (au téléphone, sur la ligne au-dessus de la frise). Le cadre (atlas/immersion.js) en donne les mots et fait ce qu'ils demandent */
+       de verre, à la hauteur du titre (au téléphone, sur la ligne au-dessus de la frise). 2 janvier 2027 : en liens soulignés de 12 h 15 à 15 h 14, puis « remets partout des liens en verre » (voir aussi verre-liens.js). Le cadre (atlas/immersion.js) en donne les mots et fait ce qu'ils demandent */
     /* 152px : le milieu de la phrase sous le titre, où se centrent les deux vitres. 1er janvier, 18 h 32, Laura-Rachel : « le lien ne doit pas être superposé sur la tranche, juste le titre » */
     var ps = document.createElement('style'), A = '.tg-at .at-ps', W = window.TAOA_VERRE, n = W.n;
     var BT = A + ' button';
-    ps.textContent = A + '{position:absolute;z-index:3;right:var(--at-pr,0px);top:calc(152px - 12.8px/var(--vz,1));display:grid;grid-auto-flow:column;grid-auto-columns:auto;gap:' + n(44) + ';transition:opacity .5s}' + A + '[hidden]{display:none}' +
-      W.lien(BT) + BT + '{-webkit-tap-highlight-color:transparent}' + A + '.bl button{color:#23385C}' +
+    ps.textContent = A + '{position:absolute;z-index:3;right:var(--at-pr,0px);top:calc(152px - 25px/var(--vz,1));display:grid;grid-auto-flow:column;grid-auto-columns:auto;gap:' + n(14) + ';transition:opacity .5s}' + A + '[hidden]{display:none}' +
+      W(BT) + W.mots(BT, 18.5) + W.fleche(BT) + BT + '{position:relative;display:flex;align-items:center;justify-content:center;appearance:none;margin:0;border:0;border-radius:0;height:' + n(50) + ';padding:0 ' + n(24) + ' 0 ' + n(26) + ';cursor:pointer;-webkit-tap-highlight-color:transparent}' + A + '.bl button{color:#23385C}' +
       BT + ':focus{outline:none}' + BT + ':focus-visible{outline:1px solid #8A6224;outline-offset:3px}' +
-      A + '.tl{top:auto;margin-top:46px}@media (max-width:760px){' + A + '{gap:12px;justify-content:space-between}' + A + '.tl{margin-top:58px;width:calc(100% - 2*var(--at-pr,0px))}' + BT + '{font-size:11px;letter-spacing:.16em}}@media (max-width:379px){' + BT + '{font-size:10px;letter-spacing:.13em}}'; document.head.appendChild(ps);
+      A + '.tl{top:auto;margin-top:46px}@media (max-width:760px){' + A + '{gap:8px}' + A + '.tl{margin-top:52px;width:calc(100% - 2*var(--at-pr,0px))}' + BT + '{height:46px;padding:0 8px;font-size:16.5px}' + BT + '::after{width:20px;height:7px;margin-left:10px}}@media (max-width:379px){' + BT + '{font-size:14.5px;padding:0 5px}' + BT + '::after{width:16px;height:6px;margin-left:7px}}'; document.head.appendChild(ps);
     ps = pastille = document.createElement('div'); ps.className = 'at-ps' + (/[12]/.test(window.TAOA_EV) ? ' bl' : ''); ps.hidden = true; ps.innerHTML = '<button type="button"></button><button type="button"></button>'; box.appendChild(ps);
     [0, 1].forEach(function (i) { ps.children[i].addEventListener('click', function () { var w = fr.contentWindow; if (i) plY = scrollY; try { w.TAOA_ACT(i); } catch (e) {} }); });
     fr = document.createElement('iframe'); fr.title = 'Atlas'; fr.setAttribute('loading', 'lazy'); fr.setAttribute('allow', 'fullscreen'); fr.setAttribute('allowfullscreen', ''); fr.setAttribute('allowtransparency', 'true'); box.appendChild(fr); reserve();

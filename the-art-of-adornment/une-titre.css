@@ -1,13 +1,11 @@
 /* une-titre.css : le titre de la une au téléphone, « Le titre en grand » (choix du 30 décembre 2026).
-   À gauche, sur deux lignes ; le sous-titre plus discret, en lignes égales ; la référence de l'œuvre sort du tableau, en légende sur le papier
-   (« il faut que le titre de l'œuvre soit ailleurs parce que sinon on est confus »). ?tu=0 rend l'ancienne présentation. Script : une-titre.js. */
-.tu-cr{display:none}
+   À gauche, sur deux lignes ; le sous-titre plus discret, en lignes égales ; la référence de l'œuvre est dans la peinture, en bas à droite, loin du titre
+   (« il faut que le titre de l'œuvre soit ailleurs parce que sinon on est confus » ; 2 janvier 2027 : « il devrait être dans la peinture en bas à droite »). ?tu=0 rend l'ancienne présentation. Script : une-titre.js. */
 @media (max-width:900px){
-html.tu-3 #host#host .hr-f .hr-b{bottom:50px!important}
+html.tu-3 #host#host .hr-f .hr-b{bottom:68px!important}
 html.tu-3 #host#host .hr-f .hr-h{font-size:clamp(44px,12.6vw,56px)!important;line-height:.98!important;letter-spacing:-.005em;max-width:9.5em;text-wrap:balance}
 html.tu-3 #host#host .hr-f .hr-h.tu-l{font-size:clamp(35px,10vw,44px)!important;line-height:1.02!important;max-width:none}
 html.tu-3 #host#host .hr-f .hr-s{margin-top:16px;font-size:17px;line-height:1.36;max-width:21em;color:rgba(255,250,238,.86);text-wrap:balance}
 html.tu-3 #host#host .hr-f .hr-n{bottom:12px!important}
-html.tu-3 #host#host .hr-f .hr-c{display:none!important}
-html.tu-3 .tu-cr{display:block;margin:0;padding:9px 16px 0 30%;text-align:right;text-wrap:balance;font:400 9px/1.5 'Outfit','Noto Sans SC',sans-serif;letter-spacing:.04em;color:rgba(38,34,30,.62)}
+html.tu-3 #host#host .hr-f .hr-c{display:block!important;left:auto!important;right:16px!important;bottom:13px!important;max-width:42%!important;min-height:0!important;text-align:right!important;text-wrap:balance;white-space:normal!important;font:400 8.5px/1.45 'Outfit','Noto Sans SC',sans-serif!important;letter-spacing:.03em!important;text-transform:none!important;color:rgba(255,250,238,.74)!important}
 }
