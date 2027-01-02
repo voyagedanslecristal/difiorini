@@ -136,6 +136,8 @@ html.tb .tbv:has(.tb-sr).tb-dep .tb-pin::after{opacity:0}
 html.tb .tbv:has(.tb-sr) .tb-bas{z-index:4}
 html.tb .tbv .tb-anc{position:absolute;left:0;top:0;width:100%;z-index:5;pointer-events:none;transition:opacity 1.4s}
 html.tb .tbv .tb-anc.fin{opacity:0}
+/* la carte graphique s'est dérobée : la peinture simple tient la place, sous l'encart ; ses commandes attendent le retour du relief */
+html.tb .tbv .tb-anc.tb-sec{z-index:2}html.tb .tbv.tb-panne :is(.tb-en,.tb-sr){pointer-events:none!important}html.tb .tbv.tb-panne .tb-en{visibility:hidden!important}
 @media (max-width:760px){
   html.tb .tbv .tb-sr{left:0;right:0;width:auto;transform:none;bottom:10px;padding:0 20px;gap:22px;overflow-x:auto;scrollbar-width:none;justify-content:flex-start}
   html.tb .tbv .tb-sr button{flex:none;font-size:17px;padding:10px 0}

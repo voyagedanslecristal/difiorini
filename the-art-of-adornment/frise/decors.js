@@ -162,7 +162,7 @@
     gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([232, 226, 214, 255]));
     im.onload = function () { if (im.decode) im.decode().then(pret, pret); else pret(); };   // décodée à côté : l'avancée ne marque aucun arrêt
     function pret() {
-      gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+      if (t._fin) return; gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
       var src2 = im, mx = gl.getParameter(gl.MAX_TEXTURE_SIZE) || 2048;
       if (im.naturalWidth > mx || im.naturalHeight > mx) { var k2 = mx / Math.max(im.naturalWidth, im.naturalHeight), c2 = document.createElement('canvas'); c2.width = Math.floor(im.naturalWidth * k2); c2.height = Math.floor(im.naturalHeight * k2); c2.getContext('2d').drawImage(im, 0, 0, c2.width, c2.height); src2 = c2; }
       try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src2); } catch (e) { return; }
@@ -197,7 +197,7 @@
     var l = gl.getAttribLocation(prg, 'p'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
     ['uR', 'uC', 'uZ', 'uT', 'uM', 'uD', 'uA', 'uB', 'uG', 'uPA', 'uPB', 'uQA', 'uQB', 'uCA', 'uCB', 'uHA', 'uHB', 'uSA', 'uSB', 'uNA', 'uNB', 'uVA', 'uVB', 'uE', 'uF[0]', 'uW[0]', 'uX[0]', 'uY[0]', 'uI[0]', 'uN[0]', 'uJ[0]', 'uK[0]', 'uV', 'uP', 'uO', 'uLA', 'uLB', 'uOA', 'uOB', 'uGA', 'uGB'].forEach(function (n) { U[n] = gl.getUniformLocation(prg, n); });
     TG = tex('d/lavis.webp?v=1', 1);
-    cvs.addEventListener('webglcontextlost', function (e) { e.preventDefault(); glok = 0; });
+    cvs.addEventListener('webglcontextlost', function (e) { e.preventDefault(); glok = 0; cvs.style.visibility = 'hidden'; });   // sans carte graphique, la toile virerait au blanc : le papier reste
     cvs.addEventListener('webglcontextrestored', function () { location.reload(); });
     if (window.ZGRAND) ZGRAND.init(gl, VS, l); if (window.ZLIEUX) ZLIEUX.init(gl);               // grand.js : le grand ciel et le sol de sable d'après 1910
     glok = 1; S.classList.add('zpay'); window.ZPAY.on = 1;
@@ -206,11 +206,18 @@
   var OUV = 0, ARC = 1;                                     // la nuit, les étoiles s'ouvrent autour des mots : le titre de l'époque, puis le dernier mot du voyage ; ARC : la hauteur de l'arche
   var PETIT = Math.min(window.innerWidth, window.innerHeight) <= 520;   // un téléphone prend les ciels légers (…-p)
   var PORT = 0;                                             // écran de téléphone tenu en hauteur : une toile peut y prendre d'autres réglages, donnés dans f.p
+  /* 2 janvier 2027 : les toiles des époques quittées restaient toutes dans la carte graphique (près de 300 Mo au bout du voyage), qui finissait par tout lâcher, ici et sur toute la page. On garde les dix dernières vues ; les autres se rechargent au retour */
+  var VUS = 0;
+  function menage() {
+    var k = Object.keys(TX); if (k.length <= 10) return; k.sort(function (a, b) { return (TX[a]._v || 0) - (TX[b]._v || 0); });
+    k.slice(0, k.length - 10).forEach(function (n) { TX[n]._fin = 1; gl.deleteTexture(TX[n]); delete TX[n]; });
+  }
   function fd(k) {
     var f = FONDS[k] || NUL, q;
     if (f.p && PORT) { if (!f._p) { f._p = {}; for (q in f) if (q !== 'p' && q !== '_p') f._p[q] = f[q]; for (q in f.p) f._p[q] = f.p[q]; } f = f._p; }
     if (f.f && !TX[f.f] && gl) TX[f.f] = tex('d/' + f.f + '.webp?v=10', 0);
-    if (f.n && !TX[f.n.f] && gl) TX[f.n.f] = tex('d/' + f.n.f + (PETIT ? '-p' : '') + '.webp?v=1', 0); return f;
+    if (f.n && !TX[f.n.f] && gl) TX[f.n.f] = tex('d/' + f.n.f + (PETIT ? '-p' : '') + '.webp?v=1', 0);
+    if (f.f && TX[f.f]) TX[f.f]._v = ++VUS; if (f.n && TX[f.n.f]) TX[f.n.f]._v = ++VUS; menage(); return f;
   }
   function v3(u, c) { gl.uniform3f(u, c[0] / 255, c[1] / 255, c[2] / 255); }
   function pose(f, sfx, W, H, D, zoom, hy) {                    // une toile : sa taille à l'écran, sa ligne d'horizon, ses fondus

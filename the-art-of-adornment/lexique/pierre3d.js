@@ -268,8 +268,21 @@
     'void main(){vec4 s=vec4(0);if(AA>1){for(int i=0;i<AA;i++)for(int j=0;j<AA;j++)s+=px(uv+(vec2(float(i),float(j))+.5-float(AA)*.5)*PX/float(AA));s/=float(AA*AA);}else s=px(uv);o=vec4(s.rgb,s.a);}'
   ].join('\n');
 
+  /* 2 janvier 2027, Laura-Rachel : « les pierres ont disparu ». Le navigateur peut reprendre sa mémoire graphique à tout moment (carte saturée, mise en veille, trop d'onglets) : tout ce que le moteur tenait est perdu, et il ne peint plus que du vide.
+     On en refait alors un neuf, et la dernière image reste affichée en attendant. dessiner rend false quand la pierre n'a pas pu être peinte. */
   function creer() {
-    var cv = document.createElement('canvas'), gl = cv.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, preserveDrawingBuffer: true }); if (!gl) return null;
+    var E = moteur(), nb = 0, t0 = 0; if (!E) return null;
+    return {
+      noms: E.noms, couleur: E.couleur,
+      dessiner: function () {
+        if (E && E.perdu()) { E = null; t0 = 0; }
+        if (!E) { var n = performance.now(); if (nb > 11 || n - t0 < 500 * (1 + nb)) return false; t0 = n; nb++; E = moteur(); if (!E) return false; }
+        var ok = E.dessiner.apply(E, arguments); return ok;
+      }
+    };
+  }
+  function moteur() {
+    var cv = document.createElement('canvas'), gl = cv.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, preserveDrawingBuffer: true }); if (!gl || gl.isContextLost()) return null;
     function sh(t, s) { var x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) { console.warn(gl.getShaderInfoLog(x)); return null; } return x; }
     var v = sh(gl.VERTEX_SHADER, VS), f = sh(gl.FRAGMENT_SHADER, FS); if (!v || !f) return null;
     var pr = gl.createProgram(); gl.attachShader(pr, v); gl.attachShader(pr, f); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { console.warn(gl.getProgramInfoLog(pr)); return null; }
@@ -277,6 +290,7 @@
     var lp = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(lp); gl.vertexAttribPointer(lp, 2, gl.FLOAT, false, 0, 0);
     var U = {}; ['PL', 'FR', 'N', 'M', 'EL', 'ES', 'EF', 'COL', 'COL2', 'IOR', 'DISP', 'AB', 'PX', 'MAT', 'AA', 'ZO', 'RND', 'LU', 'ST', 'CR', 'BX'].forEach(function (k) { U[k] = gl.getUniformLocation(pr, k); });
     return {
+      perdu: function () { return gl.isContextLost(); },
       noms: Object.keys(DEF),
       /* cible : un canvas 2D ; t de 0 (brut) à 1 (poli) ; angle : rotation sur elle-même (radians) ; aa : 1 à 3 */
       couleur: function (nom) { var D = DEF[nom]; return D.c || ({ 1: [.1, .6, .56], 2: [.75, .8, .84], 3: [.05, .12, .5], 4: [.9, .85, .8] })[D.m]; },
@@ -295,7 +309,8 @@
         gl.uniform1f(U.BX, D.bx); gl.uniform1f(U.RND, D.rd || 0); gl.uniform1f(U.LU, D.lu || 0); gl.uniform4fv(U.ST, D.st || [0, 0, 0, 0]); gl.uniform4fv(U.CR, D.cr || [0, 0, 0, 0]);
         gl.uniform1f(U.PX, 2 / w); gl.uniform1f(U.ZO, D.z0 + (1.22 - D.z0) * ease(t / .7)); gl.uniform1i(U.MAT, D.m); gl.uniform1i(U.AA, aa || 2);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-        var x = cible.getContext('2d'); x.clearRect(0, 0, w, h); x.drawImage(cv, 0, 0);
+        if (gl.isContextLost()) return false;
+        var x = cible.getContext('2d'); x.clearRect(0, 0, w, h); x.drawImage(cv, 0, 0); return true;
       }
     };
   }
