@@ -31,35 +31,26 @@ html.rm3.ra-2 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es .im.im.ra-d{--px:104vw}
 html.rm3.ra-2 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es .im.im.ra-g{--px:-104vw}
 html.rm3.ra-2 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es .im.im.ra-c{pointer-events:auto!important;z-index:2!important}
 html.rm3.ra-2 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es .im.im.ra-saut,html.rm3.ra-2 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .ca.ra-dr .es .im.im{transition:none!important}
-/* 2 janvier 2027 (« améliore l'apparition des titres et sous-titres, parce que c'est pas très clair », puis, sur la liste des trois titres, « propose mieux ») :
-   un seul essai à la fois, son titre en grand à gauche et son sous-titre, comme à la une. ?ta=a : l'encre gagne le titre, trois traits disent où l'on est ; ?ta=b : le titre glisse avec son œuvre, le suivant se devine au bord */
+/* 2 janvier 2027 (« améliore l'apparition des titres et sous-titres », « propose mieux », puis « il faut que ce soit UX friendly ») :
+   un seul essai à la fois ; titre et sous-titre se lisent tout de suite, à l'encre ; traits et flèches se touchent sur 44 px */
 html.rm3.ra-2 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .ca.ca{grid-template-rows:66.7vw auto auto!important}
 html.rm3.ra-2 .nv.nv.nv.nv.nv.nv .n-rk.n-rk:not(.rm-photo) .ca.ca{grid-template-rows:64vw auto auto!important}
-html.rm3.ra-2 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es.es.es>div{grid-area:3/1!important;align-self:start!important;margin:0!important;padding:0 24px!important;text-align:left!important;pointer-events:none!important}
-html.rm3.ra-2 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es.es.es.rm-on>div{pointer-events:auto!important}
+html.rm3.ra-2 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es.es.es>div{grid-area:3/1!important;align-self:start!important;margin:0!important;padding:0 24px!important;text-align:left!important;pointer-events:none!important;visibility:hidden;opacity:0!important;transition:opacity .2s,visibility 0s .2s!important}
+html.rm3.ra-2 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es.es.es.rm-on>div{pointer-events:auto!important;visibility:visible;opacity:1!important;transition:opacity .4s .18s,visibility 0s .18s!important}
 html.rm3.ra-2 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es h4{font-size:clamp(36px,10.2vw,46px)!important;line-height:1.01!important;letter-spacing:-.005em!important;text-wrap:balance!important;margin:0!important}
 html.rm3.ra-2 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es h4.ra-lo{font-size:clamp(31px,8.7vw,39px)!important;line-height:1.04!important}
+html.rm3.ra-2 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es h4 a{color:#26221E!important}
 html.rm3.ra-2 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es p{display:block!important;height:auto!important;overflow:visible!important;opacity:1!important;margin:11px 0 0!important;padding:0!important;font-size:19px!important;line-height:1.3!important;text-wrap:balance!important;color:#3F3931!important}
 html.rm3.ra-2 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es p :is(.ra-tx,.ra-tx *){color:inherit!important}
-/* a : l'ancien titre s'efface d'abord ; le nouveau vient en beige, l'encre le gagne, puis le sous-titre */
-html.rm3.ra-2.ra-ta .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es.es.es>div{opacity:0!important;transition:opacity .28s!important}
-html.rm3.ra-2.ra-ta .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es.es.es.rm-on>div{opacity:1!important;transition:opacity .5s .3s!important}
-html.rm3.ra-2.ra-ta .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es h4 a{color:transparent!important;-webkit-text-fill-color:transparent;background:linear-gradient(90deg,#26221E 0 46%,#C4AE84 54% 100%) 100% 0/230% 100% no-repeat;-webkit-background-clip:text;background-clip:text;transition:background-position 0s .3s!important}
-html.rm3.ra-2.ra-ta .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es.rm-on h4 a{background-position:0 0;transition:background-position 1.2s .45s cubic-bezier(.3,.5,.3,1)!important}
-html.rm3.ra-2.ra-ta .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es p{opacity:0!important;transition:opacity 0s .3s!important}html.rm3.ra-2.ra-ta .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es.rm-on p{opacity:1!important;transition:opacity .8s .95s!important}
-html.ra-2 .nv .n-rk .ra-ti{grid-area:2/1;display:flex;gap:7px;margin:14px 24px 6px;z-index:3}
-html.ra-2 .n-rk .ra-ti button{all:unset;padding:11px 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-html.ra-2 .n-rk .ra-ti i{display:block;position:relative;width:30px;height:1px;background:rgba(38,34,30,.28)}
-html.ra-2 .n-rk .ra-ti i::after{content:'';position:absolute;inset:-.5px 0;background:#26221E;transform:scaleX(0);transform-origin:0 50%;transition:transform .5s}
-html.ra-2 .n-rk .ra-ti .on i::after{transform:none;transition:transform .9s .3s cubic-bezier(.3,.6,.3,1)}
-/* b : le texte est tenu à son œuvre et suit le doigt avec elle, un peu moins vite ; le titre suivant, en beige, dépasse au bord droit */
-html.rm3.ra-2.ra-tb .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es.es.es>div{width:80vw!important;box-sizing:border-box!important;margin-top:24px!important;padding:0 0 0 24px!important;--tp:0vw;translate:calc(var(--tp) + var(--dx,0px)*.8) 0;transition:translate .75s cubic-bezier(.3,.75,.2,1),opacity .5s!important}
-html.rm3.ra-2.ra-tb .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es.es.es.te-d>div{--tp:80vw}html.rm3.ra-2.ra-tb .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es.es.es.te-g>div{--tp:-84vw;opacity:0!important}html.rm3.ra-2.ra-tb .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es.es.es:is(.te-c,.te-d)>div{opacity:1!important}
-html.rm3.ra-2.ra-tb .nv.nv.nv.nv.nv.nv .n-rk.n-rk .ca.ra-dr .es.es.es>div,html.rm3.ra-2.ra-tb .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es.es.es.te-s>div{transition:none!important}
-html.rm3.ra-2.ra-tb .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es h4{font-size:clamp(33px,9.4vw,42px)!important}html.rm3.ra-2.ra-tb .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es h4.ra-lo{font-size:clamp(29px,8vw,36px)!important}
-html.rm3.ra-2.ra-tb .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es h4 a{color:#C4AE84!important;transition:color .6s!important}html.rm3.ra-2.ra-tb .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es.rm-on h4 a{color:#26221E!important}
-html.rm3.ra-2.ra-tb .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es p{opacity:0!important;transition:opacity .3s!important}html.rm3.ra-2.ra-tb .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es.rm-on p{opacity:1!important;transition:opacity .7s .3s!important}
-html.rm3.ra-2.ra-tb .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es.te-d>div{pointer-events:auto!important}
+html.ra-2 .nv .n-rk .ra-ti{grid-area:2/1;display:flex;align-items:center;margin:2px 14px 0 24px;z-index:3}
+html.ra-2 .n-rk .ra-ti button{all:unset;box-sizing:border-box;display:flex;align-items:center;width:44px;height:48px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html.ra-2 .n-rk .ra-ti i{display:block;position:relative;width:36px;height:2px;background:rgba(38,34,30,.26)}
+html.ra-2 .n-rk .ra-ti i::after{content:'';position:absolute;inset:0;background:#26221E;transform:scaleX(0);transform-origin:0 50%;transition:transform .35s}
+html.ra-2 .n-rk .ra-ti .on i::after{transform:none}
+html.ra-2 .n-rk .ra-ti .ra-fx{width:50px;justify-content:center}html.ra-2 .n-rk .ra-ti .ra-fx[data-d="-1"]{margin-left:auto}
+html.ra-2 .n-rk .ra-fx svg{display:block;width:30px;height:14px;fill:none;stroke:#26221E;stroke-width:1.2;overflow:visible}
+html.ra-2 .n-rk :is(.ra-ti button,.m-su button):active{opacity:.45}
+html.ra-2 .n-rk :is(.ra-ti button,.m-su button):focus-visible{outline:1.5px solid #26221E;outline-offset:2px}
 /* les liens, sans aucun bouton : trois dessins (?li=1 à 3). Commun : une flèche au trait d'un demi-point */
 html.rm3.ra-2 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .m-su button{all:unset!important;box-sizing:border-box!important;display:flex!important;align-items:center!important;white-space:nowrap!important;cursor:pointer!important;color:#26221E!important;-webkit-tap-highlight-color:transparent!important;padding:12px 0!important}
 html.rm3.ra-2 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .m-su button span{display:inline!important}
@@ -70,18 +61,17 @@ html.ra-2 .n-rk .ra-fl::after{content:'';position:absolute;right:.5px;top:1.5px;
 /* la flèche se trace quand l'essai vient en scène */
 html.ra-2 .n-rk .es .ra-fl{clip-path:inset(-3px 100% -3px 0);transition:clip-path .3s}html.ra-2 .n-rk .es.rm-on .ra-fl{clip-path:inset(-3px 0 -3px 0);transition:clip-path 1.1s .75s cubic-bezier(.3,.7,.2,1)}
 /* commun : les petites capitales du menu ; elles se resserrent en arrivant */
-html.rm3.ra-2 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .m-su button{position:relative!important;font:400 12.5px/1.2 'EB Garamond','Noto Serif SC',serif!important;letter-spacing:.2em!important;text-transform:uppercase!important}
-html.ra-2 .n-rk .ra-mo{margin-right:-.2em}
-/* l'encre gagne les lettres (comme dans Opinion), le trait la suit */
-html.ra-2 .nv .n-rk .ra-mo{color:transparent!important;-webkit-text-fill-color:transparent;background:linear-gradient(90deg,#26221E 0 48%,#C4AE84 56% 100%) 100% 0/220% 100% no-repeat;-webkit-background-clip:text;background-clip:text}
-html.ra-2 .nv .n-rk .es.rm-on .ra-mo,html.ra-2 .nv .n-rk .ra-lu .ra-mo,html.ra-2 .nv .n-rk .m-su button:not(.ra-art) .ra-mo{background-position:0 0;transition:background-position 1.4s .7s cubic-bezier(.3,.6,.3,1)}
+html.rm3.ra-2 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .m-su button{position:relative!important;font:400 13.5px/1.2 'EB Garamond','Noto Serif SC',serif!important;letter-spacing:.14em!important;text-transform:uppercase!important}
+html.ra-2 .n-rk .ra-mo{margin-right:-.14em}
+/* les deux liens restent à l'encre : on sait toujours où toucher */
+html.ra-2 .nv .n-rk .ra-mo{color:#26221E!important}
 /* les liens face à face : les trois titres centrés, puis les deux liens face à face au pied, chacun sur son trait qui sort par son bord */
 html.rm3.ra-2 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es p .ra-li{display:none!important}
-html.rm3.ra-2 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .m-su button{width:auto!important;padding:12px 0 9px!important}
+html.rm3.ra-2 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .m-su button{width:auto!important;padding:16px 0 13px!important}
 html.ra-2 .n-rk .ra-fl::after{display:none}
 html.ra-2 .nv .n-rk .m-su .ra-fl{position:absolute!important;right:auto;left:0;bottom:-4px;width:calc(100% + 24px)!important}
-html.ra-2 .nv .n-rk .m-su .ra-art .ra-fl{left:-24px;clip-path:inset(-3px 100% -3px 0)}html.ra-2 .nv .n-rk .m-su .ra-art.ra-lu .ra-fl{clip-path:inset(-3px 0 -3px 0);transition:clip-path 1.3s .7s cubic-bezier(.3,.6,.3,1)}
-@media (max-width:385px){html.rm3.ra-2 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .m-su button{font-size:11.5px!important;letter-spacing:.12em!important}}
+html.ra-2 .nv .n-rk .m-su .ra-art .ra-fl{left:-24px}
+@media (max-width:385px){html.rm3.ra-2 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .m-su button{font-size:12.5px!important;letter-spacing:.09em!important}}
 /* la référence de l'œuvre : dans le visuel, en bas à droite ; ivoire sur les tableaux sombres, à l'encre sur les clairs */
 html.ra-2 .nv .n-rk .es .im .ra-ct{display:block;position:absolute;z-index:3;right:12px;bottom:10px;max-width:64vw;font:italic 400 14px/1.18 'EB Garamond','Noto Serif SC',serif;letter-spacing:.1px;text-align:right;text-wrap:balance;color:#FBF6EA;text-shadow:0 0 2px rgba(20,14,8,.75),0 0 9px rgba(20,14,8,.8),0 0 18px rgba(20,14,8,.55);pointer-events:none}
 html.ra-2 .n-rk .es .im .ra-ct b{font-weight:400;font-style:normal;color:inherit}
@@ -101,7 +91,7 @@ html.ra-2 .nv .n-rk [data-e=lab-grown] .im.jo .ra-ct{max-width:37vw}
 html.ra-2 .nv .n-rk [data-e=forever] .im.jo .ra-ct{max-width:31vw}
 html.ra-2 .nv .n-rk [data-e=time] .im.jo .ra-ct{max-width:28vw;bottom:-12px}
 html.ra-2 .nv .n-rk [data-e=purpose] .im.jo .ra-ct{bottom:-35px;max-width:64vw}
-html.rm3.ra-2 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .m-su{justify-content:space-between!important;margin:30px 24px -30px!important}
+html.rm3.ra-2 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .m-su{justify-content:space-between!important;margin:16px 24px -30px!important}
 /* l'entrée de la rubrique */
 html.rm3.ra-2 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es .im.im{scale:1;transition:translate .75s cubic-bezier(.3,.75,.2,1),opacity 1.1s,scale 1.6s cubic-bezier(.2,.7,.2,1)!important}
 html.rm3.ra-2 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .ca:not(.ra-vu) .es .im.im{opacity:0!important;scale:1.045}
@@ -110,7 +100,6 @@ html.rm3.ra-2 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .ca:not(.ra-vu)+.m-seul,html.rm3.ra-
 html.rm3.ra-2 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .ca:not(.ra-vu)+.m-seul{opacity:0}
 }
 @media (max-width:760px) and (prefers-reduced-motion:reduce){
-html.rm3.ra-2.ra-tb .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es.es.es>div{translate:calc(var(--dx,0px)*.8) 0!important;transition:opacity .4s!important}html.rm3.ra-2.ra-tb .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es.es.es.te-d>div{opacity:0!important}
 html.rm3.ra-2 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es .im.im{translate:var(--dx,0px) 0!important;opacity:0!important;scale:1!important;transition:opacity .55s!important}
 html.rm3.ra-2 .nv.nv.nv.nv.nv.nv .n-rk.n-rk .es .im.im.ra-c{opacity:1!important}
 }
