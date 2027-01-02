@@ -28,12 +28,12 @@ window.TAOA_EV = (location.search.match(/[?&]ev=([0-4])/) || [])[1] || '4';</scr
   function q(s) { return document.querySelector(s); }
   function charge(u) { if (!im[u]) { var i = im[u] = new Image(); i.onload = i.onerror = function () { i.fini = 1; }; i.src = u; } return im[u].fini; }
   /* les détourages du premier tableau (une.js), demandés d'avance, avec lui */
-  if (matchMedia('(min-width:1100px),(min-width:1020px) and (orientation:landscape)').matches) { charge('une-rubens-tete.webp'); charge('une-rubens-fil.webp?v=2210'); } else charge('une-rubens-devant-m.webp?v=2');
+  if (!matchMedia('(min-width:1100px),(min-width:1020px) and (orientation:landscape)').matches) charge('une-couronne-tel-devant-m.webp?v=2');
   /* les images qui font le premier tableau, avec ses détourages */
   function images() {
     var i = q('.hr-sl img'); if (!i || !i.complete) return false;
     var k = (i.src.split('/').pop() || '').replace(/\..*$/, ''), m = k.replace(/-m$/, '');
-    return !i.naturalWidth || (k === m ? [charge(m + '-tete.webp'), charge(m + '-fil.webp?v=2210')].every(Boolean) : charge(m + '-devant-m.webp?v=2'));
+    return !i.naturalWidth || k === m || charge(m + '-devant-m.webp?v=2');
   }
   function place() { return ['.hd-1', '.hd-2', '.tt-ms', '.tt-a', '.hd-1 .tb-l', '.hr-f', '.hr-t', '.hr-sl img'].map(function (s) { var e = q(s), r = e && e.getBoundingClientRect(); return r ? [r.left, r.top, r.width, r.height].map(Math.round).join() : ''; }).join('|'); }
   /* les polices de l'en-tête et du titre, sans attendre celles du bas de la page */
@@ -119,8 +119,8 @@ window.TAOA_EV = (location.search.match(/[?&]ev=([0-4])/) || [])[1] || '4';</scr
   @media (max-width:560px){#host .pv-ct{padding-top:0}}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<link rel="preload" as="image" href="une-rubens.webp" media="(min-width:1100px)" fetchpriority="high">
-<link rel="preload" as="image" href="une-rubens-m.webp" media="(max-width:1019.98px)" fetchpriority="high">
+<link rel="preload" as="image" href="une-couronne.webp" media="(min-width:1100px)" fetchpriority="high">
+<link rel="preload" as="image" href="une-couronne-tel-m.webp" media="(max-width:1019.98px)" fetchpriority="high">
 <link rel="preload" as="fetch" href="lexique/lexique.json" crossorigin media="(min-width:901px)">
 <link rel="stylesheet" href="essai.css?v=4210">
 <link rel="stylesheet" href="une.css?v=4020">
@@ -167,7 +167,7 @@ window.TAOA_EV = (location.search.match(/[?&]ev=([0-4])/) || [])[1] || '4';</scr
 <!-- articles-mobile.css / articles-mobile.js : les articles des rubriques sur téléphone, « le sommaire » (choix du 30 décembre 2026) ; ?ra=0 rend l'ancienne liste -->
 <link rel="stylesheet" href="articles-mobile.css?v=20">
 <!-- reference.css / reference.js : à l'ordinateur, la référence de l'œuvre des grandes rubriques, dans l'œuvre (choix de Laura-Rachel, 1er janvier 2027) ; ?rf=0 rend l'ancienne, sous le chapeau -->
-<link rel="stylesheet" href="reference.css?v=1"><link rel="stylesheet" href="toute-rubrique.css?v=2">
+<link rel="stylesheet" href="reference.css?v=1"><link rel="stylesheet" href="toute-rubrique.css?v=3">
 <!-- une-titre.css / une-titre.js : le titre de la une au téléphone, « Le titre en grand », la référence de l'œuvre en légende sous le tableau (choix du 30 décembre 2026) ; ?tu=0 rend l'ancienne -->
 <link rel="stylesheet" href="une-titre.css?v=3">
 <!-- rubrique-page.css / rubrique-page.js : les pages de rubrique, « les grandes images » (choix du 2 janvier 2027) -->
@@ -179,7 +179,7 @@ window.TAOA_EV = (location.search.match(/[?&]ev=([0-4])/) || [])[1] || '4';</scr
 <!-- volet-mobile.css / volet-mobile.js : ce qui s'ouvre au téléphone quand on touche une rubrique de la barre : le grand tableau de la rubrique (choisi le 30 décembre 2026) ; ?vo=0 rend l'ancien volet -->
 <link rel="stylesheet" href="volet-mobile.css?v=2">
 <!-- fil.css / fil.js : le trait à gauche, avec les noms des rubriques (?fv=0 le retire) -->
-<link rel="stylesheet" href="fil.css?v=106">
+<link rel="stylesheet" href="fil.css?v=107">
 <link rel="stylesheet" href="sommaire.css?v=8">
 <!-- langues.css / .js : la langue lue seule, avec un chevron, sur ordinateur (31 décembre 2026) -->
 <link rel="stylesheet" href="langues.css?v=2">
@@ -291,9 +291,9 @@ window.TAOA_EV = (location.search.match(/[?&]ev=([0-4])/) || [])[1] || '4';</scr
 <script src="frise-titre.js?v=1"></script>
 <!-- titres.js : LE TITRE VALIDÉ par Laura-Rachel le 17 décembre 2026. Grand écran : ADORNMENT sur toute la largeur, « THE ART of » au-dessus, A penchés. Petit écran et en-tête replié : une seule ligne. À conserver. -->
 <script src="titres.js?v=3840"></script>
-<!-- une.js : la une, quatre œuvres en fondu ; une figure passe toujours devant les lettres d’ADORNMENT. À conserver. -->
-<script src="une.js?v=4061"></script>
-<script src="plans.js?v=3920"></script>
+<!-- une.js : la une, cinq œuvres en fondu ; cinq détails choisis par Laura-Rachel le 2 janvier 2027. À conserver. -->
+<script src="une.js?v=4300"></script>
+<script src="plans.js?v=4300"></script>
 <!-- une-blocs.js : LA UNE VALIDÉE par Laura-Rachel le 18 décembre 2026 : Opinion, rubriques, phrase autour du collier, vitrine, pied de page. Styles : une.css, images : une/. À conserver. -->
 <script src="une-blocs.js?v=4020"></script>
 <!-- une-plus.js : la Sélection, la Vitrine et le bandeau des pierres (lexique/). Styles : une-plus.css. -->
@@ -304,7 +304,7 @@ window.TAOA_EV = (location.search.match(/[?&]ev=([0-4])/) || [])[1] || '4';</scr
 <script src="rubriques-mobile.js?v=3635"></script>
 <script src="bande.js?v=4110"></script>
 <!-- ampleur.js : la une de l’ordinateur dans le style du téléphone, un titre et cinq tirets (choisi le 1er janvier 2027) -->
-<script src="ampleur.js?v=14"></script>
+<script src="ampleur.js?v=15"></script>
 <script src="bizmoune.js?v=4220"></script>
 <script src="entretiens.js?v=3500"></script>
 <script src="titres-mobile.js?v=3530"></script>

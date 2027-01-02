@@ -1,6 +1,6 @@
 /* The Art of Adornment · à l'ordinateur, sous les trois articles de chaque grande rubrique, à droite : « Toute la rubrique »
    (demande de Laura-Rachel, 2 janvier 2027 : « en bas à droite un lien comme TOUT LE LEXIQUE flèche qui indique TOUTE LA RUBRIQUE ou semblable »).
-   « Petites capitales et filet rouge », choisi par elle le 2 janvier à 12 h 15 : les lettres du téléphone, le filet sort par le bord de la fenêtre.
+   « Petites capitales et filet », choisi par elle le 2 janvier à 12 h 15 : les lettres du téléphone, le filet (noir, rouge au survol) sort par le bord de la fenêtre.
    Le téléphone a déjà le sien (articles-mobile.js). Styles : toute-rubrique.css. parties.js compte ce lien comme dernier mot de la partie (BAS). */
 (function () {
   'use strict';
