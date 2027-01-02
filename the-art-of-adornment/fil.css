@@ -1,12 +1,12 @@
 /* Le fil à gauche de la une : voir fil.js. --fv-x : le fil, --fv-n : le bord gauche des noms, --fv-h : le bas de la barre du haut. Ni or, ni lueur. */
 .fv-b{display:none}
 @media (min-width:1100px){
-  html.fv .fv-b{display:block;position:fixed;left:0;top:0;width:0;height:0;z-index:30;visibility:hidden;transition:visibility 0s .6s}
+  html.fv .fv-b{display:block;position:fixed;left:0;top:0;width:0;height:0;z-index:30;visibility:hidden;transition:visibility 0s .25s}
   html.fv-vu .fv-b{visibility:visible;transition:none}
   html.fv.tf-im .fv-b{display:none}
 }
 /* l'apparition se fait sur le fond et sur les mots, jamais sur leur conteneur : un parent transparent ou découpé éteint le verre dépoli, qui revenait d'un coup */
-.fv-g,.fv-a{opacity:0;transition:opacity .6s;pointer-events:none}
+.fv-g,.fv-a{opacity:0;transition:opacity .25s;pointer-events:none}
 html.fv-vu :is(.fv-g,.fv-a){opacity:1}
 
 /* tout est posé par transform (fil.js), depuis le haut du trait */
@@ -26,7 +26,7 @@ html.fv-vu .fv-n,html.fv-vu .fv-e.on{pointer-events:auto}
 
 /* l'encart que l'on regarde, en italique après sa rubrique, s'il a la place (sinon .fv-se, plus bas) ; il paraît quand les noms se sont écartés, et s'en va avant qu'ils reviennent ; sa largeur est donnée : Safari la calcule mal pour un texte vertical */
 .fv-a .fv-e{box-sizing:border-box;width:calc(clamp(13.5px,.98vw,15px) + 8px);margin-left:-1px;padding:11px 4px 0!important;font:italic 400 calc(clamp(13.5px,.98vw,15px)*var(--k,1))/1 'EB Garamond','Noto Serif SC',serif;letter-spacing:.02em;color:#3A322A;opacity:0;transition:opacity .16s}
-.fv-a .fv-e.on{opacity:1;transition:opacity .5s .32s}
+.fv-a .fv-e.on{opacity:1;transition:opacity .25s .1s}
 /* fenêtre basse : en seconde ligne, à côté du nom, et le fond s'élargit d'autant */
 .fv-se .fv-a .fv-e{padding-top:0!important;margin-left:22px}
 .fv-b.fv-se .fv-g{width:calc(var(--fv-n) + 42px)}
@@ -115,5 +115,5 @@ html:is(.fv-z8,.fv-z9).fv .fv-om{opacity:.4}
 html:is(.fv-z8,.fv-z9).fv .fv-a .fv-e{color:#2E2821}
 html:is(.fv-z8,.fv-z9).fv.fv-la .fv-a .fv-e.on{color:#98271A}
 @property --fvm{syntax:'<number>';inherits:false;initial-value:.12}
-html:is(.fv-z8,.fv-z9).fv .fv-t{--fvm:.12;-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,var(--fvm)) 0,#000 15px);mask-image:linear-gradient(90deg,rgba(0,0,0,var(--fvm)) 0,#000 15px);transition:--fvm .5s}
+html:is(.fv-z8,.fv-z9).fv .fv-t{--fvm:.12;-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,var(--fvm)) 0,#000 15px);mask-image:linear-gradient(90deg,rgba(0,0,0,var(--fvm)) 0,#000 15px);transition:--fvm .3s}
 html:is(.fv-z8,.fv-z9).fv.fv-pl .fv-t{--fvm:1}
