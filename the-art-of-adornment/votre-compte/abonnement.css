@@ -13,3 +13,6 @@ main>.ge{padding-bottom:0}.ge>div{display:grid;grid-template-columns:repeat(3,1f
   .co dl{display:block}.co dl>div{padding-bottom:16px;border-bottom:.5px solid rgba(38,34,30,.3)}main>.co{width:auto;margin:0 20px;padding:10px 0 50px}}
 @media print{.of figure{display:none}}
 @media (max-width:760px){.ge>div{display:block}.ge a{display:block;padding:15px 0;border-bottom:.5px solid rgba(38,34,30,.3)}main>.ge{padding-bottom:26px}.ve .bt{font-size:14px}}
+/* la légende du tableau, sous son bord, alignée sur les textes (2 janvier 2027) */
+.of .ld{position:absolute;top:100%;right:max(20px,25vw - 240px);padding-top:10px;text-align:right}
+@media (max-width:760px){.of .ld{right:20px;left:20px;padding-top:8px}.ox{padding-top:58px}}
