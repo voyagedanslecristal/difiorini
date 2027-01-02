@@ -2,7 +2,8 @@
    L'espace personnel sans compte : tout reste dans le navigateur du lecteur (localStorage), rien n'est envoyé.
    Deux pages s'en servent : les essais (garder.js) et « Votre compte » (votre-compte/espace.js).
    taoa-espace : { l: [essais à lire plus tard], p: { essai: { c: part lue, 0 à 100, i: paragraphe, d: jour de la dernière ouverture } }, k: [collections { id, n, d, l }],
-                   c: [passages { t, s: essai, n: note, l: langue, d }], r: [rubriques suivies], h: historique gardé, t: taille du texte, -1, 0 ou 1 }
+                   c: [passages { t, s: essai, n: note, l: langue, d }], r: [rubriques suivies], h: historique gardé, t: taille du texte, -1, 0 ou 1,
+                   n: nom indiqué par le lecteur, e: { l: lettre, f: fréquence, 0 à 2, m: mot de l'Encyclopédie, i: entretiens } }
    taoa-carnet et taoa-pierres : les mots de l'Encyclopédie et les pierres du Lexique, écrits par ces deux pages. */
 (function () {
   'use strict';
@@ -19,7 +20,8 @@
     return { v: 1, l: tab(o.l, sl).filter(function (s, i, t) { return t.indexOf(s) === i; }), p: p,
       k: tab(o.k, function (c) { return c && typeof c === 'object' && tx(c.n, 60).trim(); }).map(function (c, i) { var id = Math.floor(+c.id) || i + 1; while (ids[id]) id++; ids[id] = 1; return { id: id, n: tx(c.n, 60).trim(), d: tx(c.d, 200), l: tab(c.l, sl) }; }),
       c: tab(o.c, function (c) { return c && typeof c === 'object' && sl(c.s) && tx(c.t, 600).trim(); }).map(function (c) { return { t: tx(c.t, 600).trim(), s: c.s, n: tx(c.n, 1000), l: /^(fr|en|it|zh)$/.test(c.l) ? c.l : 'fr', d: +c.d || 0 }; }),
-      r: tab(o.r, function (x) { return /^(heritage|diamonds|markets|maisons|clients)$/.test(x); }), h: o.h === true ? true : o.h === false ? false : null, t: o.t === 1 || o.t === -1 ? o.t : 0 };
+      r: tab(o.r, function (x) { return /^(heritage|diamonds|markets|maisons|clients)$/.test(x); }), h: o.h === true ? true : o.h === false ? false : null, t: o.t === 1 || o.t === -1 ? o.t : 0,
+      n: tx(o.n, 60).trim(), e: (function (e) { return { l: e.l === true, m: e.m === true, i: e.i === true, f: e.f === 0 || e.f === 1 ? e.f : 2 }; })(o.e && typeof o.e === 'object' ? o.e : {}) };
   }
   function lire() { var o = null; try { o = JSON.parse(brut(K) || 'null'); } catch (e) {} return net(o); }
   function dit() { dispatchEvent(new Event('taoa-coffre')); }
@@ -44,6 +46,7 @@
         Object.keys(n.p).forEach(function (s) { if (!o.p[s] || n.p[s].d > o.p[s].d) o.p[s] = n.p[s]; });
         n.c.forEach(function (c) { if (!o.c.some(function (y) { return y.s === c.s && y.t === c.t; })) o.c.push(c); });
         n.k.forEach(function (c) { var m = o.k.filter(function (y) { return y.n === c.n; })[0]; if (m) c.l.forEach(function (s) { if (m.l.indexOf(s) < 0) m.l.push(s); }); else { c.id = o.k.reduce(function (a, y) { return Math.max(a, y.id); }, 0) + 1; o.k.push(c); } });
+        if (!o.n) o.n = n.n; if (!o.e.l && !o.e.m && !o.e.i) o.e = n.e;
         n.r.forEach(function (r) { if (o.r.indexOf(r) < 0) o.r.push(r); });
       });
       ['mots', 'pierres'].forEach(function (k) { var l = cle(k); tab(x[k], sl).forEach(function (s) { if (l.indexOf(s) < 0) l.push(s); }); if (l.length) ok = cleMet(k, l) && ok; });
