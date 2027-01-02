@@ -9,7 +9,7 @@
   <meta name="description" content="Research, strategy and creation for jewellery and watchmaking Maisons. Laura-Rachel Dubos di Fiorini, Creative & Strategic Director, Art & Jewellery Historian. Selected works for De Beers, Cartier, and Chopard." />
   <!-- polices et bibliothèques servies par le site lui-même : la page ne dépend plus de serveurs tiers pour s'afficher -->
   <link rel="preload" href="/lib/fonts/eb-garamond-r-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link id="app-pre" rel="preload" as="script" href="/app/0ca91fa8.js">
+  <link id="app-pre" rel="preload" as="script" href="/app/e14533df.js">
   <style>
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -594,8 +594,8 @@
     }
   </style>
 
-<link rel="stylesheet" href="/registre.css?v=206">
-<link rel="stylesheet" href="/projets.css?v=7">
+<link rel="stylesheet" href="/registre.css?v=207">
+<link rel="stylesheet" href="/projets.css?v=11">
 <style id="strip-css">
 /* ===== Bandeau supérieur : manchette en Garamond italique (langues à gauche, LinkedIn et courriel à droite) ===== */
 :root{--sth:41px}
@@ -646,9 +646,9 @@ nav.glass-nav .nav-strip .nav-links svg{display:none}
 .nl-icon .ni [stroke="#cbb791"]{stroke:#e6d2a0}
 .nl-icon .ni [fill="#cbb791"]{fill:#e6d2a0}
 /* les icônes du 2 janvier 2027 : sur la barre claire, un or plus soutenu et sans halo */
-html.av-jo .nl-icon .ni-n > *{--gl:none!important;filter:none!important}
-html.av-jo .nl-icon .ni-n [stroke="#cbb791"]{stroke:#a47c37}
-html.av-jo .nl-icon .ni-n [fill="#cbb791"]{fill:#a47c37}
+html.av-jo:not(.nuit) .nl-icon .ni-n > *{--gl:none!important;filter:none!important}
+html.av-jo:not(.nuit) .nl-icon .ni-n [stroke="#cbb791"]{stroke:#a47c37}
+html.av-jo:not(.nuit) .nl-icon .ni-n [fill="#cbb791"]{fill:#a47c37}
 .nl-icon .ni-fade{animation-name:niFadeG}
 @keyframes niFadeG{from{opacity:0;filter:blur(3px) var(--gl)}to{opacity:1;filter:blur(0) var(--gl)}}
 /* ===== Trois étoiles d'or sur la barre pendant l'icône ===== */
@@ -2393,6 +2393,12 @@ function TeteCrea({ nom, texte, secs }) {
   const tr = useT(), lang = React.useContext(LangContext);
   return <header className="cx"><h2>{nom}</h2><div><p>{texte}</p>{secs && secs.length > 1 && <div className="cx-l">{secs.map((h, i) => <button key={h} onClick={() => secVa(i)}>{secNom(h, lang, tr)}</button>)}</div>}</div></header>;
 }
+/* lecture de nuit, 2 janvier 2027 (« pour tout le site [...] en haut, à côté de FR, une lune et un soleil ») */
+const LECTURE = { fr: ["Lecture de jour", "Lecture de nuit"], en: ["Day reading", "Night reading"], it: ["Lettura diurna", "Lettura notturna"], zh: ["日间阅读", "夜间阅读"] };
+function JourNuit({ lang, nuit, changeNuit }) {
+  const L = LECTURE[lang] || LECTURE.en;
+  return <span className="jn" role="group">{[false, true].map(n => <button key={n ? "n" : "j"} className={n === nuit ? "ici" : ""} aria-pressed={n === nuit} aria-label={L[+n]} title={L[+n]} onClick={() => n !== nuit && changeNuit()}><svg viewBox="0 0 20 20" aria-hidden="true">{n ? <path d="M15.8 12.6A7 7 0 0 1 8 3.3a7 7 0 1 0 7.8 9.3Z" /> : <><circle cx="10" cy="10" r="3.6" /><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M15.8 4.2l-1.7 1.7M5.9 14.1l-1.7 1.7" /></>}</svg></button>)}</span>;
+}
 const creaNom = (k, lang) => { const i = CREA.indexOf(k), N = CREA_NOMS; return i >= 0 ? (N[lang] || N.en)[i] : null; };
 Object.assign(I18N.fr, { "Sort by category": "Classer par catégorie" });
 Object.assign(I18N.it, { "Sort by category": "Ordinare per categoria" });
@@ -2762,7 +2768,7 @@ function MotSeuil({ mot, aller, onClose, lang }) {
 /* au doigt, rien ne répond au survol : l'iPhone prendrait le premier toucher pour un survol, et il faudrait toucher deux fois */
 const SURVOL = !window.matchMedia || window.matchMedia('(hover: hover)').matches;
 const survol = f => SURVOL ? f : undefined;
-function Nav({ current, onChange, lang, setLang }) {
+function Nav({ current, onChange, lang, setLang, nuit, changeNuit }) {
   const tr = useT();
   const isOn = s => navGroupe(current) === s;
   const [scrolled, setScrolled] = useState(false);
@@ -2809,6 +2815,7 @@ function Nav({ current, onChange, lang, setLang }) {
     <nav className={"glass-nav" + (scrolled ? " nav-scrolled" : "")} style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 100, display: "grid", gridTemplateColumns: "1fr auto 1fr", alignItems: "center", padding: "0 48px", height: "auto" }}>
       <div className="nav-strip">
         <Langues lang={lang} setLang={setLang} />
+        <JourNuit lang={lang} nuit={nuit} changeNuit={changeNuit} />
         <a className="nav-aoa" href="https://adornment.art/" target="_blank" rel="noopener" lang="en">The Art of Adornment</a>
         <span className="nav-links">
           <a className={"ns-ab" + (current === "About" ? " on" : "")} href="/about" onClick={e => { e.preventDefault(); onChange("About"); window.scrollTo({ top: 0, behavior: "smooth" }); }}><span>{tr("About")}</span></a>
@@ -4159,7 +4166,8 @@ function Conferences({ onPdf }) {
 }
 
 /* 21 décembre 2026 : Research = la Bibliothèque de recherche (bibliotheque/), affichée sous la vraie barre de menu du site. */
-function ResearchLibrary() {
+function ResearchLibrary({ nuit }) {
+  React.useLayoutEffect(() => { try { cadre.current.contentDocument.documentElement.classList.toggle("nuit", nuit); } catch (e) {} }, [nuit]);
   const [top, setTop] = useState(132);
   /* téléphone : la bibliothèque annonce sa version mobile ; le cadre part alors de la barre repliée et la barre se replie dès l'entrée */
   const [tel, setTel] = useState(false);
@@ -4196,7 +4204,7 @@ function ResearchLibrary() {
   const box = { position: "fixed", left: 0, right: 0, bottom: 0, top, width: "100%", height: "calc(100% - " + top + "px)", border: 0, zIndex: 5 }, haut = tel ? pli.current : top;
   /* le titre se lit tout de suite, sous le cadre transparent, pendant que la bibliothèque se charge ; sur ordinateur, rien qu'un fond clair uni, au ton de la feuille, qui cache la photo du site : la bibliothèque apparaît d'un seul fondu, avec son propre titre */
   const etroit = window.matchMedia("(max-width:760px)").matches;
-  return <><div aria-hidden="true" style={{ ...box, background: etroit ? "#EBE4D7" : "#F2EFE9", display: "flex", alignItems: "center", justifyContent: "center", textAlign: "center", padding: "0 24px", boxSizing: "border-box", font: "400 clamp(30px,5vw,54px)/1.1 'EB Garamond',Georgia,serif", color: "#2C2622" }}>{etroit && <span>Bibliothèque <i>de</i> recherche</span>}</div>
+  return <><div aria-hidden="true" style={{ ...box, background: nuit ? "#131215" : etroit ? "#EBE4D7" : "#F2EFE9", display: "flex", alignItems: "center", justifyContent: "center", textAlign: "center", padding: "0 24px", boxSizing: "border-box", font: "400 clamp(30px,5vw,54px)/1.1 'EB Garamond',Georgia,serif", color: nuit ? "#F4EEE1" : "#2C2622" }}>{etroit && <span>Bibliothèque <i>de</i> recherche</span>}</div>
     <iframe ref={cadre} title="Research" src={"/bibliotheque/" + location.search} style={{ ...box, top: haut, height: "calc(100% - " + haut + "px)", background: "transparent", opacity: pret ? 1 : 0, transition: tel ? "none" : "opacity .8s ease" }} /></>;
 }
 
@@ -4469,20 +4477,6 @@ function TextsEssays() {
   const gMount = src => grow.src === src || outs.includes(src);
   useEffect(() => { ['grow-nympheas.svg','grow-rousseau.svg','grow-hephaistos.webp','grow-sphere.webp','grow-venus.webp','grow-bijou.webp','grow-basquiat.webp','wash-a.webp','wash-b.webp'].concat(TEXTS.map(a => a.grow).filter(g => g && /\.(png|webp|jpe?g|svg)$/.test(g))).forEach(u => { const i = new Image(); i.decoding = 'async'; i.src = u; }); }, []);
 
-  useEffect(() => {
-    document.body.classList.add('paper');
-    document.body.style.background = '#ede5d6'; document.body.style.transition = 'background-color .7s ease';
-    const style = document.createElement('style');
-    style.id = 'paper-bg';
-    style.textContent = 'body::before { opacity: 0 !important; } #root, #root > div { background: transparent !important; } .glass-nav { background: rgba(0,0,0,0.72) !important; }';
-    document.head.appendChild(style);
-    document.querySelectorAll('nav button, nav span, nav a').forEach(el => { el.style.color = 'rgb(210,200,180)'; });
-    return () => {
-      document.body.style.background = '';
-      document.body.classList.remove('paper');
-      document.getElementById('paper-bg')?.remove();
-    };
-  }, []);
   const sizes = [
     {col:'span 2',row:'span 2'},
     {col:'span 1',row:'span 1'},
@@ -4841,11 +4835,14 @@ function Astres({ page }) {
     const R = 40, c = 100, rx = (R * Math.abs(Math.cos(2 * Math.PI * f))).toFixed(2), wax = f < .5, gib = f > .25 && f < .75;
     const lit = m.current.querySelector('.lit'); if (lit) lit.setAttribute('d', 'M' + c + ' ' + (c - R) + ' A' + R + ' ' + R + ' 0 0 ' + (wax ? 1 : 0) + ' ' + c + ' ' + (c + R) + ' A' + rx + ' ' + R + ' 0 0 ' + (wax ? (gib ? 1 : 0) : (gib ? 0 : 1)) + ' ' + c + ' ' + (c - R) + 'Z');
     const halo = m.current.querySelector('.halo'); if (halo) halo.setAttribute('opacity', (.25 + .75 * (1 - Math.cos(2 * Math.PI * f)) / 2).toFixed(2));
-    const place = (el, t, o, k) => { const W = window.innerWidth, H = window.innerHeight, a = Math.PI * (1 - t * .8); el.style.transform = 'translate(' + Math.round(W / 2 + (W / 2 - el.offsetWidth * .2 - 20) * Math.cos(a)) + 'px,' + Math.round(H * .87 - Math.min(H * .52, W * .9) * Math.sin(a)) + 'px)'; el.style.opacity = (o * k).toFixed(3); };
+    const place = (el, t, o, k, q) => { const W = window.innerWidth, H = window.innerHeight;
+      /* Création, sur ordinateur : la marge de gauche, du bas vers le haut ; la lune laisse sa place au soleil au milieu de la page, rien ne les cache */
+      if (W > 760 && document.documentElement.classList.contains('cr')) { const g = Math.max(40, (document.documentElement.clientWidth - 1176) / 2), z = Math.min(1, (g - 14) / 72); el.style.transform = 'translate(' + Math.round(g / 2) + 'px,' + Math.round(H * .85 - (H * .85 - 272) * q) + 'px) scale(' + z.toFixed(3) + ')'; el.style.opacity = (o * k).toFixed(3); return; }
+      const a = Math.PI * (1 - t * .8); el.style.transform = 'translate(' + Math.round(W / 2 + (W / 2 - el.offsetWidth * .2 - 20) * Math.cos(a)) + 'px,' + Math.round(H * .87 - Math.min(H * .52, W * .9) * Math.sin(a)) + 'px)'; el.style.opacity = (o * k).toFixed(3); };
     let tick = false;
-    const upd = () => { tick = false; const max = document.body.scrollHeight - window.innerHeight; const J = window.__jour, sy = window.scrollY, mi = J && (J.a + J.b) / 2; const p = J ? (sy < mi ? .48 * Math.max(0, sy) / Math.max(1, mi) : .48 + .52 * Math.min(1, (sy - mi) / Math.max(1, max - mi))) : max > 0 ? Math.min(window.scrollY / Math.max(max, 3200), 1) : 0;
-      const tm = Math.min(1, p / .44), ts = Math.min(1, Math.max(0, (p - .52) / .48));
-      place(m.current, tm, p < .44 ? Math.min(1, (1 - tm) / .3) : 0, .9); place(su.current, ts, p > .52 ? Math.min(1, ts / .25) : 0, .38); };
+    const upd = () => { tick = false; const max = document.body.scrollHeight - window.innerHeight; const J = window.__jour, sy = window.scrollY, mi = J && (J.a + J.b) / 2; const p = J ? (sy < mi ? .48 * Math.max(0, sy) / Math.max(1, mi) : .48 + .52 * Math.min(1, (sy - mi) / Math.max(1, max - mi))) : max > 0 ? Math.min(window.scrollY / (document.documentElement.classList.contains('cr') ? max : Math.max(max, 3200)), 1) : 0;
+      const cr = document.documentElement.classList.contains('cr'), lg = cr && window.innerWidth > 760, tm = Math.min(1, p / .44), ts = Math.min(1, Math.max(0, (p - .52) / .48)), f = Math.min(1, Math.max(0, (p - .42) / .14));
+      place(m.current, tm, lg ? 1 - f : p < .44 ? Math.min(1, (1 - tm) / .3) : 0, .9, p); place(su.current, ts, lg ? f : p > .52 ? Math.min(1, ts / .25) : 0, cr ? .95 : .38, p); };
     const on = () => { if (!tick) { tick = true; requestAnimationFrame(upd); } };
     window.addEventListener('scroll', on, { passive: true }); window.addEventListener('resize', on); upd();
     return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); };
@@ -4863,8 +4860,11 @@ function App() {
   /* l'ancienne adresse de la page des créations mène toujours à elle, sous son nouveau nom */
   useEffect(() => { const p = location.pathname.replace(/\/+$/, ""), v = p === "/creative-direction" ? "/creation" : p === "/strategy/conferences" || p === "/research/conferences" ? "/conferences" : null; if (v) history.replaceState(history.state, "", v + location.search + location.hash); }, []);
   useEffect(() => { const b = document.body.classList; b.toggle('rga', page === "Profile" || page === "Agence" || page === "About" || page === "Strategy"); const f = () => b.toggle('rg-bas', window.scrollY > 60); f(); window.addEventListener('scroll', f, { passive: true }); window.dispatchEvent(new Event('scroll')); return () => { window.removeEventListener('scroll', f); }; }, [page]);
-  /* Création : la feuille claire et la barre de l'accueil sur toutes ses pages */
-  React.useLayoutEffect(() => { document.documentElement.classList.toggle('cr-jo', page === 'Direction' || page === 'Conferences' || page === 'Writing' || String(page).startsWith('cat:')); }, [page]);
+  /* Création : la feuille claire de l'accueil le jour (cr-jo), la chapelle de nuit pour la lecture de nuit (cr-nu). Ailleurs, html.nuit suffit (registre.css, fin). Le choix est gardé d'une visite à l'autre */
+  const [nuit, setNuit] = useState(() => { try { return localStorage.getItem('lecture-nuit') === '1'; } catch (e) { return false; } });
+  useEffect(() => { try { localStorage.setItem('lecture-nuit', nuit ? '1' : '0'); } catch (e) {} }, [nuit]);
+  const changeNuit = () => { const f = () => ReactDOM.flushSync(() => setNuit(n => !n)); if (document.startViewTransition && !window.matchMedia("(prefers-reduced-motion:reduce)").matches) document.startViewTransition(f); else f(); };
+  React.useLayoutEffect(() => { const c = document.documentElement.classList, cr = page === 'Direction' || page === 'Conferences' || page === 'Writing' || String(page).startsWith('cat:'); c.toggle('nuit', nuit); c.toggle('cr', cr); c.toggle('cr-jo', cr && !nuit); c.toggle('cr-nu', cr && nuit); window.dispatchEvent(new Event('scroll')); window.dispatchEvent(new Event('resize')); }, [page, nuit]);
   useEffect(() => { document.title = TITLES[page] || "Di Fiorini"; }, [page]);
   const [pdfUrl, setPdfUrl] = useState(null);
   const [pdfLabel, setPdfLabel] = useState('');
@@ -4874,8 +4874,8 @@ function App() {
     <LangContext.Provider value={lang}>
     <div style={{ minHeight: "100vh" }}>
       {pdfUrl && <PdfModal url={pdfUrl} label={pdfLabel} onClose={() => setPdfUrl(null)} />}
-      <Nav current={page} onChange={setPage} lang={lang} setLang={setLang} />
-      {(page === "Profile" || page === "Agence" || page === "About" || page === "Direction" || page === "Studies" || page === "Conferences" || String(page).startsWith("cat:")) && <><Astres page={page} /><LuneFiche /></>}
+      <Nav current={page} onChange={setPage} lang={lang} setLang={setLang} nuit={nuit} changeNuit={changeNuit} />
+      {(page === "Profile" || page === "Agence" || page === "About" || page === "Direction" || page === "Studies" || page === "Conferences" || page === "Writing" || String(page).startsWith("cat:")) && <><Astres page={page} /><LuneFiche /></>}
       <div className="site-main"><Transition page={page}>
         {page === "Profile" && <Accueil onNav={setPage} />}
         {page === "Agence" && (DIR30 ? <Page30 onNav={setPage} /> : <PageDirection />)}
@@ -4884,7 +4884,7 @@ function App() {
         {page === "Strategy" && <Strategie onNav={setPage} />}
         {page === "Studies" && <Studies onPdf={(url, label) => { setPdfUrl(url); setPdfLabel(label); }} />}
         {page === "Conferences" && <Conferences onPdf={(url, label) => { setPdfUrl(url); setPdfLabel(label); }} />}
-        {page === "Research" && <ResearchLibrary />}
+        {page === "Research" && <ResearchLibrary nuit={nuit} />}
         {page === "Writing" && <TextsEssays />}
         {page === "Perspectives" && <Perspectives onNav={setPage} />}
         {page.startsWith("cat:") && <CategoryPage cat={page.slice(4)} onCat={c => { setPage(c === "All" ? "Direction" : "cat:" + c); window.scrollTo({ top: 0, behavior: "smooth" }); }} />}
@@ -4997,7 +4997,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(<App />);
       if (!ticking) {
         requestAnimationFrame(function() {
           const maxScroll = document.body.scrollHeight - window.innerHeight;
-          const J = window.__jour, t = J ? Math.min(1, Math.max(0, (window.scrollY - J.a) / (J.b - J.a))) : maxScroll > 0 ? Math.min(window.scrollY / Math.max(maxScroll, 3200), 1) : 0;
+          const J = window.__jour, t = J ? Math.min(1, Math.max(0, (window.scrollY - J.a) / (J.b - J.a))) : maxScroll > 0 ? Math.min(window.scrollY / (document.documentElement.classList.contains('cr') ? maxScroll : Math.max(maxScroll, 3200)), 1) : 0;
           applyTheme(t); { const k=Math.min(1,Math.max(0,(window.scrollY-60)/380)); const m=(a,b)=>Math.round(a+(b-a)*k); document.documentElement.style.setProperty('--ic','rgb('+m(201,74)+','+m(164,68)+','+m(94,62)+')'); }
           ticking = false;
         });

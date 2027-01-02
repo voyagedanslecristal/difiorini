@@ -95,7 +95,6 @@ html body .mpanel.pj-fen{width:100vw!important;height:94dvh!important;max-height
 .pg .proj-list .proj-item::before{left:24px!important;top:60px!important}
 .pg .proj-list .proj-item:hover{background-color:#f3efe9;box-shadow:0 26px 56px -14px rgba(30,20,10,.22)}
 }
-@media(max-width:1640px){body:has(.pg) :is(.lune-fiche,.astres){display:none}}
 /* 2 janvier 2027, 17 h 09 : « tu peux améliorer ? et peut-être avec un autre fond, qui soit plus aligné à la page d'accueil ». Sur le fond clair (html.cr-jo) : les mêmes cartes, posées à même la feuille, sans verre gris ; des images plus hautes, des textes plus foncés, les boutons à l'encre */
 html.cr-jo .pg .proj-list{background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html.cr-jo .pg .pfilters{gap:8px 10px;margin:0 0 30px}
