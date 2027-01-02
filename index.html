@@ -656,6 +656,8 @@ html.av-jo:not(.nuit) .nl-icon .ni-n [fill="#cbb791"]{fill:#a47c37}
 .nav-stars{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
 .nav-stars i{position:absolute;display:block;width:2.5px;height:2.5px;border-radius:50%;background:#f6e6bd;box-shadow:0 0 5px rgba(240,220,170,1),0 0 12px rgba(203,183,145,.65);opacity:0;animation:nsDot 2.4s ease-in-out var(--t,0s) forwards}
 body.paper .nav-stars i{background:#e2cc9c}
+/* sur la barre claire, l'or pâle ne se voyait plus : or soutenu, un peu plus large */
+html:is(.av-jo,.bi-jo,.cr-jo):not(.nuit) body .nav-stars i{width:3.5px;height:3.5px;background:#a8791f;box-shadow:0 0 4px rgba(176,128,38,.75),0 0 11px rgba(190,145,60,.5)}
 @keyframes nsDot{0%{opacity:0;transform:scale(.4)}40%{opacity:var(--o,.7);transform:scale(1)}100%{opacity:0;transform:scale(.6)}}
 </style>
 </head>
