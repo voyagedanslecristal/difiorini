@@ -9,7 +9,7 @@
   <meta name="description" content="Research, strategy and creation for jewellery and watchmaking Maisons. Laura-Rachel Dubos di Fiorini, Creative & Strategic Director, Art & Jewellery Historian. Selected works for De Beers, Cartier, and Chopard." />
   <!-- polices et bibliothèques servies par le site lui-même : la page ne dépend plus de serveurs tiers pour s'afficher -->
   <link rel="preload" href="/lib/fonts/eb-garamond-r-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link id="app-pre" rel="preload" as="script" href="/app/ac6f4f6e.js">
+  <link id="app-pre" rel="preload" as="script" href="/app/51b7c0de.js">
   <style>
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -594,7 +594,7 @@
     }
   </style>
 
-<link rel="stylesheet" href="/registre.css?v=220">
+<link rel="stylesheet" href="/registre.css?v=221">
 <link rel="stylesheet" href="/projets.css?v=12">
   <link rel="stylesheet" href="/creation.css?v=4">
 <style id="strip-css">
@@ -4979,24 +4979,24 @@ function Astres({ page }) {
   }, [page]);
   useEffect(() => {
     const f = moonNow().el / 360;
-    const lit = m.current.querySelector('.lit'), R = 40, c = 100; let vu = -1;
-    /* la phase du jour ; sous Création, la lune se remplit à mesure que l'on descend, puis le disque plein se dore : une seule lune qui devient le soleil, jamais deux disques l'un sur l'autre */
-    const phase = f => { if (!lit || f === vu) return; vu = f; const rx = (R * Math.abs(Math.cos(2 * Math.PI * f))).toFixed(2), wax = f < .5, gib = f > .25 && f < .75; lit.setAttribute('d', 'M' + c + ' ' + (c - R) + ' A' + R + ' ' + R + ' 0 0 ' + (wax ? 1 : 0) + ' ' + c + ' ' + (c + R) + ' A' + rx + ' ' + R + ' 0 0 ' + (wax ? (gib ? 1 : 0) : (gib ? 0 : 1)) + ' ' + c + ' ' + (c - R) + 'Z'); }; phase(f);
+    const lit = m.current.querySelector('.lit'), R = 40, c = 100; 
+    const rx = (R * Math.abs(Math.cos(2 * Math.PI * f))).toFixed(2), wax = f < .5, gib = f > .25 && f < .75; if (lit) lit.setAttribute('d', 'M' + c + ' ' + (c - R) + ' A' + R + ' ' + R + ' 0 0 ' + (wax ? 1 : 0) + ' ' + c + ' ' + (c + R) + ' A' + rx + ' ' + R + ' 0 0 ' + (wax ? (gib ? 1 : 0) : (gib ? 0 : 1)) + ' ' + c + ' ' + (c - R) + 'Z');
     const halo = m.current.querySelector('.halo'); if (halo) halo.setAttribute('opacity', (.25 + .75 * (1 - Math.cos(2 * Math.PI * f)) / 2).toFixed(2));
-    const place = (el, t, o, k, q, e = 1) => { const W = window.innerWidth, H = window.innerHeight;
-      /* Création, sur ordinateur : la marge de gauche, du bas vers le haut ; la lune laisse sa place au soleil au milieu de la page, rien ne les cache */
-      if (W > 760 && document.documentElement.classList.contains('cr')) { const g = Math.max(40, (document.documentElement.clientWidth - 1176) / 2), z = Math.min(1, (g - 14) / 72); el.style.transform = 'translate(' + Math.round(g / 2) + 'px,' + Math.round(H * .85 - (H * .85 - 272) * q) + 'px) scale(' + (z * e).toFixed(3) + ')'; el.style.opacity = (o * k).toFixed(3); return; }
+    const place = (el, t, o, k) => { const W = window.innerWidth, H = window.innerHeight;
       const a = Math.PI * (1 - t * .8); el.style.transform = 'translate(' + Math.round(W / 2 + (W / 2 - el.offsetWidth * .2 - 20) * Math.cos(a)) + 'px,' + Math.round(H * .87 - Math.min(H * .52, W * .9) * Math.sin(a)) + 'px)'; el.style.opacity = (o * k).toFixed(3); };
     let tick = false;
     const upd = () => { tick = false; if (!m.current || !su.current) return; const max = document.body.scrollHeight - window.innerHeight; const J = window.__jour, sy = window.scrollY, mi = J && (J.a + J.b) / 2; const p = J ? (sy < mi ? .48 * Math.max(0, sy) / Math.max(1, mi) : .48 + .52 * Math.min(1, (sy - mi) / Math.max(1, max - mi))) : max > 0 ? Math.min(window.scrollY / (document.documentElement.classList.contains('cr') ? max : Math.max(max, 3200)), 1) : 0;
-      const cr = document.documentElement.classList.contains('cr'), lg = cr && window.innerWidth > 760, tm = Math.min(1, p / .44), ts = Math.min(1, Math.max(0, (p - .52) / .48)), ph = Math.min(1, Math.max(0, (p - .06) / .36)), d = Math.min(1, Math.max(0, (p - .44) / .12));
-      phase(lg ? f + (.5 - f) * ph * ph * (3 - 2 * ph) : f);
-      place(m.current, tm, lg ? (d < 1 ? 1 : 0) : p < .44 ? Math.min(1, (1 - tm) / .3) : 0, lg ? 1 : .9, p); place(su.current, ts, lg ? d : p > .52 ? Math.min(1, ts / .25) : 0, lg ? 1 : cr ? .95 : .38, p, 36 / 32.2); };
+      /* Création : un seul arc, de la marge de gauche à celle de droite, derrière les textes et les œuvres. La lune du jour monte ; au plus haut, la lumière l'enveloppe et le soleil en sort ; il redescend */
+      if (document.documentElement.classList.contains('cr')) { const W = document.documentElement.clientWidth, H = window.innerHeight, tel = W <= 760, b = (a, z) => Math.min(1, Math.max(0, (p - a) / (z - a))), g = tel ? 44 : Math.max(58, (W - 1176) / 4), bas = H * (tel ? .8 : .84), haut = tel ? Math.max(250, H * .42) : Math.max(215, H * .33);
+        const tr = 'translate(' + (g + (W - 2 * g) * p).toFixed(1) + 'px,' + (bas - (bas - haut) * Math.sin(Math.PI * p)).toFixed(1) + 'px) scale(' + (tel ? 1 : 1.25) + ')'; m.current.style.transform = su.current.style.transform = tr;
+        m.current.style.opacity = ((tel ? .6 : 1) * (1 - b(.42, .5))).toFixed(3); su.current.style.opacity = ((document.documentElement.classList.contains('nuit') ? .5 : 1) * b(.36, .5)).toFixed(3); su.current.style.setProperty('--d', b(.44, .54).toFixed(3)); return; }
+      const tm = Math.min(1, p / .44), ts = Math.min(1, Math.max(0, (p - .52) / .48));
+      place(m.current, tm, p < .44 ? Math.min(1, (1 - tm) / .3) : 0, .9); place(su.current, ts, p > .52 ? Math.min(1, ts / .25) : 0, .38); };
     const on = () => { if (!tick) { tick = true; requestAnimationFrame(upd); } };
     window.addEventListener('scroll', on, { passive: true }); window.addEventListener('resize', on); upd();
     return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); };
   }, []);
-  return <div className="astres" ref={box} aria-hidden="true"><div ref={m} dangerouslySetInnerHTML={{ __html: AST_MOON }} /><div ref={su} dangerouslySetInnerHTML={{ __html: AST_SUN }} /></div>;
+  return <div className="astres" ref={box} aria-hidden="true"><div ref={m} dangerouslySetInnerHTML={{ __html: AST_MOON.replace('<image ', '<image class="ce" href="astre-lune.webp" x="60" y="60" width="80" height="80"/><image ') }} /><div ref={su} dangerouslySetInnerHTML={{ __html: AST_SUN }} /></div>;
 }
 
 function App() {
