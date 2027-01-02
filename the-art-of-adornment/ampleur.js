@@ -3,7 +3,7 @@
    ?amp=1 : essai, pas en ligne par défaut : le nom de la rubrique, en grand, derrière la figure ; une-<clé>-devant.webp est ce qui passe devant le mot. ?amp=0 : l'ancienne bande. */
 (function () {
   var v = (/[?&]amp=([012])/.exec(location.search) || [0, '2'])[1], host = document.getElementById('host'), nav = document.querySelector('nav.tb'), root = document.documentElement; if (v === '0' || !host || !nav) return;
-  var grand = matchMedia('(min-width:1100px),(min-width:1020px) and (orientation:landscape)'), S = ['heritage', 'diamonds', 'markets', 'maisons', 'clients'], K = ['rubens', 'lavoisier', 'vermeer', 'pearce', 'cosimo'];
+  var grand = matchMedia('(min-width:1100px),(min-width:1020px) and (orientation:landscape)'), S = ['heritage', 'diamonds', 'markets', 'maisons', 'clients'], K = ['couronne', 'instruments', 'balance', 'artisan', 'bagues'];
   root.classList.add('amp', 'amp-' + v);
   var INTITULE = { fr: 'Dernières parutions', en: 'Latest publications', it: 'Ultime pubblicazioni', zh: '最新刊出' }, toile = document.createElement('canvas').getContext('2d'), cadre = 0;
   function el(t, c) { var e = document.createElement(t); e.className = c; return e; }
@@ -21,7 +21,7 @@
       var im = d.querySelector('img'), i = +im.dataset.i, mo = d.querySelector('.amp-mot'), dv = d.querySelector('.amp-dv'), a = nav.querySelector('.hd-2 a[data-sec="' + S[i] + '"]'), t = a ? a.textContent.toUpperCase() : ''; if (!t) return;
       if (!mo) { mo = d.appendChild(el('span', 'amp-mot')); mo.setAttribute('aria-hidden', 'true'); dv = d.appendChild(el('i', 'amp-dv')); dv.appendChild(document.createElement('canvas')); mo.style.opacity = 0; }
       /* le mot a la largeur d'ADORNMENT : ses lettres s'espacent pour aller d'un bord à l'autre du journal. Devant la grande tête de Piero di Cosimo, il se pose sur deux lignes. */
-      var deux = K[i] === 'cosimo' && /\s/.test(t), L = deux ? t.split(/\s+/) : [t], f = hw * (deux ? .102 : .165); toile.font = '400 100px "Libre Caslon Display","Noto Serif SC",serif';
+      var deux = K[i] === 'bagues' && /\s/.test(t), L = deux ? t.split(/\s+/) : [t], f = hw * (deux ? .102 : .165); toile.font = '400 100px "Libre Caslon Display","Noto Serif SC",serif';
       /* écran bas : le mot rapetisse pour ne jamais toucher le titre de l'essai (mesuré à l'arrivée du tableau) ; trop petit, il s'efface */
       var cle = [W, r.height, y0, t].join(), ti = h.querySelector('.hr-t>.bd-et.on') || h.querySelector('.hr-t>.hr-h'); if (d._cle !== cle) { d._cle = cle; d._libre = ti.getBoundingClientRect().top - r.top - y0; }
       var besoin = hw * (deux ? .034 : .048) + f * (deux ? 1.65 : .76), jeu = Math.min(1, Math.max(0, d._libre - 18) / besoin); f *= jeu; var cache = jeu < .5;
