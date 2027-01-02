@@ -122,15 +122,16 @@ html:is(.fv-z8,.fv-z9).fv.fv-pl .fv-t{--fvm:1}
 html.fv .fv-t .fv-sl .fv-of{fill:var(--pl,#D7CEBF);cursor:pointer}
 html.fv .fv-t .fv-sl.ici .fv-of{fill:var(--pc,#DED6C9)}
 html.fv .fv-a .fv-e.sv{opacity:1;pointer-events:auto;transition:opacity .22s .1s}
-html.fv.fv.fv.fv-z5 .fv-a .fv-e.co{margin-left:19.5px;padding-top:0!important}
+html.fv.fv.fv.fv-z5 .fv-se .fv-a .fv-e.co{margin-left:19.5px;padding-top:0!important}
 /* les visites, au pied : au milieu de leur onglet */
-html.fv.fv-z5 .fv-b:not(.fv-se) .fv-a .fv-e:not(.co){margin-left:-6px}
+html.fv.fv-z5 .fv-b:not(.fv-se) .fv-a .fv-e{margin-left:-6px}
 html.fv .fv-t>g,html.fv .fv-a .fv-n{opacity:1}
 html.fv .fv-t>g{transition:opacity .25s}
 html.fv.fv.fv .fv-a .fv-n{transition:color .35s,opacity .25s,margin-left .5s cubic-bezier(.2,.7,.2,1)}
 html.fv.fv.fv.fv .fv-a .ca{opacity:0;pointer-events:none}html.fv-vu.fv.fv .fv-t .ca .fv-of{pointer-events:none}
-html.fv.fv.fv.fv.fv-z5 .fv-a .fv-e.co:lang(zh){margin-left:16.5px}
-html.fv.fv.fv-z5 .fv-b:not(.fv-se) .fv-a .fv-e:not(.co):lang(zh){margin-left:-8.5px}
+html.fv.fv.fv.fv.fv-z5 .fv-se .fv-a .fv-e.co:lang(zh){margin-left:16.5px}
+html.fv.fv.fv-z5 .fv-b:not(.fv-se) .fv-a .fv-e:lang(zh){margin-left:-8.5px}
+html.fv.fv.fv.fv-bs2 .fv-b:not(.fv-se) .fv-a .fv-e.co{margin-left:-4px}html.fv.fv.fv.fv-bs2 .fv-b:not(.fv-se) .fv-a .fv-e.co:lang(zh){margin-left:-6.5px}
 
 /* Opinion et Sélection : deux onglets taupe, en italique comme les encarts */
 html.fv.fv.fv.fv-z5 .fv-a .fv-x{font:italic 400 calc(clamp(11.5px,.82vw,13px)*var(--k,1))/1 'EB Garamond','Noto Serif SC',serif;letter-spacing:.03em;text-transform:none;margin-left:calc(var(--dx,0px) - 3px)}
