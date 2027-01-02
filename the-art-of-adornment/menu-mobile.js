@@ -19,7 +19,7 @@
   function ici() {
     var ct = document.querySelector('.pv-ct'), y = innerHeight * .45, o = 'haut';
     if (!ct || !ct.offsetHeight) { var h = document.querySelector('#host [data-rb]'); return h ? h.dataset.rb : ''; }
-    [['op', '.pv-ct > .nv .mot'], ['se', '.pv-ct > .nv .n-sel']].concat(OR.map(function (k) { return [k, '.pv-rs[data-rb="' + k + '"]']; }), [['.vtb', '.pv-ct .vtb'], ['.vit', '.pv-ct .vit']]).forEach(function (b) { var e = document.querySelector(b[1]); if (e && e.offsetHeight && (window.TAOA_HAUT ? TAOA_HAUT(e) : e.getBoundingClientRect().top) < y) o = b[0]; });
+    [['op', '.pv-ct > .nv .mot'], ['se', '.pv-ct > .nv .n-sel']].concat(OR.map(function (k) { return [k, '.pv-rs[data-rb="' + k + '"]']; }), [['.vtb', '.pv-ct .vtb'], ['.vit', '.pv-ct .vit']]).forEach(function (b) { var e = document.querySelector(b[1]); if (e && e.offsetHeight && (window.TAOA_HAUT ? TAOA_HAUT(e, 1) : e.getBoundingClientRect().top) < y) o = b[0]; });
     return o;
   }
   function som() { return window.TAOA_SOMMAIRE || {}; }
