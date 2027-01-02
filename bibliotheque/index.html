@@ -3059,14 +3059,14 @@ body[data-eh=oui][data-gv=pap] .stage.home .hero .pg{transition:opacity .3s ease
 }
 @media (prefers-reduced-motion:reduce){.gy,.lz{animation:none!important}}
 </style>
-<!-- 2 janvier 2027 : grands titres des dossiers, le négatif gardé mais lisible (img/ap/*_n : teinte avivée, clarté resserrée) -->
+<!-- 2 janvier 2027 : grands titres des dossiers, le négatif gardé mais lisible (img/ap/*_n : teintes de nacre, clarté resserrée) -->
 <style>
 @media (min-width:761px){
 /* la boîte descend sous la ligne : les jambages (g, y) ne sont plus coupés */
 body[data-gn=oui][data-xe=satin] .stage .col .gt:not(.gtc){padding-bottom:.24em}
 /* le haut de la peinture prend un peu de la couleur du dossier, à demeure (aucun fondu en plus) */
-.stage .col{--f:0%}.stage .col:nth-child(2){--f:56%}.stage .col:nth-child(4){--f:58%}.stage .col:nth-child(5){--f:38%}.stage .col:nth-child(6){--f:30%}
-.stage .col .im::after{background:linear-gradient(to bottom,color-mix(in srgb,var(--am1) var(--f),transparent) 0,color-mix(in srgb,var(--am1) var(--f),transparent) 15%,color-mix(in srgb,var(--am1) calc(var(--f)*.5),transparent) 23%,transparent 33%),var(--apo) var(--cx,50%) var(--cy,50%)/cover no-repeat}
+.stage .col{--f:0%;--om:color-mix(in srgb,var(--am1,#0A0D18) 45%,#000)}.stage .col:nth-child(2),.stage .col:nth-child(4){--f:50%}.stage .col:nth-child(5),.stage .col:nth-child(6){--f:30%}
+.stage .col .im::after{background:linear-gradient(to bottom,color-mix(in srgb,var(--om) var(--f),transparent) 0,color-mix(in srgb,var(--om) calc(var(--f)*.97),transparent) 9%,color-mix(in srgb,var(--om) calc(var(--f)*.82),transparent) 17%,color-mix(in srgb,var(--om) calc(var(--f)*.5),transparent) 26%,color-mix(in srgb,var(--om) calc(var(--f)*.2),transparent) 35%,transparent 46%),var(--apo) var(--cx,50%) var(--cy,50%)/cover no-repeat}
 }
 </style>
 <script src="telephone.js?v=8"></script>
