@@ -39,14 +39,14 @@ main>section{width:var(--L);margin:0 auto;position:relative}
 .ap-x p:first-child::first-letter{font:400 calc(142*var(--lu,var(--u)))/calc(103*var(--lu,var(--u))) var(--cd);float:left;padding:calc(8*var(--lu,var(--u))) calc(9*var(--lu,var(--u))) 0 0;margin-left:calc(-3*var(--lu,var(--u)))}
 :lang(it) .ap-x{font-size:calc(18.5*var(--u));line-height:1.6;text-wrap:wrap}   /* la taille du texte suit la grille : les lignes justifiées se coupent aux mêmes mots sur tous les grands écrans, sans trous */
 .ap-b{border-top:1px solid var(--ink);padding:calc(18*var(--u)) 0 calc(60*var(--u))}.ap-b h2{margin-bottom:calc(26*var(--u))}
-.ap-b dl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:30px calc(28*var(--u))}.ap-b :is(dt,dd){font-size:18.5px;line-height:1.5}.ap-b dt{font-style:italic;color:var(--dk)}.ap-b dd{margin-top:5px}
+.ap-b dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px calc(28*var(--u))}.ap-b :is(dt,dd){font-size:18.5px;line-height:1.5}.ap-b dt{font-style:italic;color:var(--dk)}.ap-b dd{margin-top:5px}
 html:not([data-pg]) .b .wm{visibility:hidden}   /* le nom est déjà le titre de la page, juste dessous ; il mène à la une */
 @media (min-width:1001px){:lang(it) .ap-g b{font-size:calc(26.4*var(--u))}}   /* « Atlante dell’ornamento » tient dans sa colonne */
 @media (max-width:1320px){.ap-x,:lang(it) .ap-x{--lu:1px;columns:auto;font-size:20px;line-height:1.53;text-align:left;text-wrap:pretty;-webkit-hyphens:manual;hyphens:manual}.ap-g li span{font-size:17px}}
 /* la tablette : le texte d'abord, sur toute la largeur, puis les rubriques et les ouvrages côte à côte */
 @media (max-width:1000px){
   .ap-g{grid-template-columns:1fr 1fr;column-gap:0;padding:28px 0 40px}.ap-g h2{margin-bottom:16px}.ap-k{grid-column:1/3;grid-row:1;border-width:0 0 1px;padding:0 0 38px;margin:0 0 26px}.ap-b{padding-top:18px}
-  .ap-g b{font-size:27px}.ap-g li span{font-size:18.5px}.ap-g .ap-k+div{border-left:1px solid var(--ink);padding-left:calc(40*var(--u))}.ap-b dl{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ap-g b{font-size:27px}.ap-g li span{font-size:18.5px}.ap-g .ap-k+div{border-left:1px solid var(--ink);padding-left:calc(40*var(--u))}.ap-b dl{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:760px){
   html:not([data-pg]) .b{grid-template-columns:1fr auto}html:not([data-pg]) .b .wm{display:none}html:not([data-pg]) .b nav{grid-area:1/1;border:0;margin:0;padding:12px 0;gap:17px}
