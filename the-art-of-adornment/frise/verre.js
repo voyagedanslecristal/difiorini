@@ -39,16 +39,16 @@
     'vec3 tx(vec2 p){return texture2D(S,clamp(p/R,.001,.999)).rgb;}' +
     /* 1er janvier 2027, 18 h 33 : « Verre seul et flèche », choisi par Laura-Rachel. Un verre lumineux : les couleurs de ce qui est derrière restent vives et fondues, le coeur s'éclaire sous les mots,
        deux nappes de lumière le traversent en biais, une lueur rase son haut, un éclat court à son pied, et la lumière qu'il laisse passer tombe juste dessous. d : distance au bord ; e : place dans la plaque, de -1 à 1 */
-    'vec3 vu(vec2 p,vec2 o,float H){vec3 c=vec3(0.);float w=0.;for(int i=0;i<14;i++){float f=float(i),a=f*2.39996,k=exp(-f/9.);vec2 q=p+vec2(cos(a),sin(a))*sqrt(f/13.)*3.1*D;c+=k*vec3(tx(q+o*.86).r,tx(q+o).g,tx(q+o*1.14).b);w+=k;}return c/w;}' +
+    'vec3 vu(vec2 p,vec2 o,float H){vec3 c=vec3(0.);float w=0.;for(int i=0;i<14;i++){float f=float(i),a=f*2.39996,k=exp(-f/9.);vec2 q=p+vec2(cos(a),sin(a))*sqrt(f/13.)*4.*D;c+=k*tx(q+o);w+=k;}return c/w;}' +
     'float clar(vec2 p){float s=0.;for(int i=0;i<12;i++){float f=float(i)+.5,a=f*2.39996;s+=dot(tx(p+vec2(cos(a),sin(a))*sqrt(f/12.)*16.*D),vec3(.3,.59,.11));}return s/12.;}' +
     'vec3 mat(vec3 c,vec2 p,vec4 C,float M,float n){vec3 W=vec3(1.,.988,.955);vec2 h=C.zw/D,q=(p-C.xy)/D;float u=q.x/h.x*.5+.5,t=q.y+h.y,b=h.y-q.y,g=q.x+h.x,r=h.x-q.x,l=dot(c,vec3(.333)),T=max(.8,1./D);' +
     /* le fond garde ses formes et ses couleurs ; il s'éclaire d'autant plus qu'il est sombre, pour que les lettres noires se lisent */
-    'float L=clar(p);c=clamp(vec3(l)+(c-l)*1.55,0.,1.);c=mix(c,W,mix(.67,.18,smoothstep(.10,.88,L))+.10*M);' +
+    'float L=clar(p);c=clamp(vec3(l)+(c-l)*1.3,0.,1.);c=mix(c,W,mix(.67,.30,smoothstep(.10,.88,L))+.10*M);' +
     /* la tranche : lumière en haut et à gauche, un peu d'ombre verte en bas et à droite, puis le fil de lumière */
     'c=mix(c,vec3(1.),.42*exp(-t/2.6)+.26*exp(-g/2.6));c*=1.-(.16*exp(-max(b-1.,0.)/2.4)+.10*exp(-max(r-1.,0.)/2.4))*vec3(1.,.82,.90);' +
     'float e=min(min(g,r),min(t,b));return mix(c,vec3(1.),(.72+.26*exp(-pow((u-.22)/.25,2.))*step(t,b)+.2*exp(-pow((u-.72)/.2,2.))*step(b,t))*(1.-smoothstep(T-.5/D,T+.5/D,e)));}' +
     'void main(){vec2 p=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y);bool dr=p.x>X&&B.z>0.;vec4 C=dr?B:A;float M=dr?G.y:G.x,d=cad(p-C.xy,C.zw,0.).x;if(d>1.){gl_FragColor=vec4(0.);return;}' +
-    'vec2 q=(p-C.xy)/D,h=C.zw/D,r=max(1.-(h-abs(q))/8.,0.),o=(sign(q)*r*r*vec2(-15.,-13.)-q*.035)*D;vec3 c=mix(vu(p,o,.6*N),V.rgb,V.a);c=mat(c,p,C,M,N);float a=clamp(.5-d,0.,1.);gl_FragColor=vec4(clamp(c,0.,1.)*a,a);}';
+    'vec2 q=(p-C.xy)/D,h=C.zw/D,r=max(1.-(h-abs(q))/8.,0.),o=(sign(q)*r*r*vec2(-7.,-6.)-q*.015)*D;vec3 c=mix(vu(p,o,.6*N),V.rgb,V.a);c=mat(c,p,C,M,N);float a=clamp(.5-d,0.,1.);gl_FragColor=vec4(clamp(c,0.,1.)*a,a);}';
 
   function capsule(cv) {
     var T = toile(cv, CAP, ['S', 'R', 'G', 'A', 'B', 'V', 'D', 'N', 'X']); if (!T) return null;
