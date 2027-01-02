@@ -9,7 +9,7 @@
   <meta name="description" content="Research, strategy and creation for jewellery and watchmaking Maisons. Laura-Rachel Dubos di Fiorini, Creative & Strategic Director, Art & Jewellery Historian. Selected works for De Beers, Cartier, and Chopard." />
   <!-- polices et bibliothèques servies par le site lui-même : la page ne dépend plus de serveurs tiers pour s'afficher -->
   <link rel="preload" href="/lib/fonts/eb-garamond-r-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link id="app-pre" rel="preload" as="script" href="/app/39d71008.js">
+  <link id="app-pre" rel="preload" as="script" href="/app/a2589c97.js">
   <style>
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -594,8 +594,8 @@
     }
   </style>
 
-<link rel="stylesheet" href="/registre.css?v=203">
-<link rel="stylesheet" href="/projets.css?v=7">
+<link rel="stylesheet" href="/registre.css?v=204">
+<link rel="stylesheet" href="/projets.css?v=10">
 <style id="strip-css">
 /* ===== Bandeau supérieur : manchette en Garamond italique (langues à gauche, LinkedIn et courriel à droite) ===== */
 :root{--sth:41px}
@@ -1414,6 +1414,7 @@ const I18N = { fr: {
 "Brand Identity": "Identité de marque",
 "Book on Origin Diamonds": "Livre sur les diamants ORIGIN",
 "Digital Experience": "Expérience numérique",
+"ORIGIN gives every natural diamond the story of the place it was born. Its visual universe was shaped here from the ground up, beginning with the brand platform and its photographic language and reaching the digital experience, the publications and the films.": "ORIGIN donne à chaque diamant naturel le récit du lieu qui l’a vu naître. Son univers visuel a été entièrement conçu ici, depuis la plateforme de marque et son langage photographique jusqu’à l’expérience numérique, aux publications et aux films.",
 "Conference 4 — Like the Sun, Like the Moon, Like Water, Like Gold · Excerpts": "Conférence 4 — Comme le soleil, comme la lune, comme l'eau, comme l'or · Extraits",
 "Conference 3 — Building Bridges over Blurred Borders · Excerpts": "Conférence 3 — Bâtir des ponts par-dessus des frontières floues · Extraits",
 "Conference 2 — Hidden Light of the Feminine · Excerpts": "Conférence 2 — La lumière cachée du féminin · Extraits",
@@ -1833,6 +1834,7 @@ const I18N = { fr: {
 "Brand Identity": "Identità di marca",
 "Book on Origin Diamonds": "Libro sui diamanti ORIGIN",
 "Digital Experience": "Esperienza digitale",
+"ORIGIN gives every natural diamond the story of the place it was born. Its visual universe was shaped here from the ground up, beginning with the brand platform and its photographic language and reaching the digital experience, the publications and the films.": "ORIGIN dona a ogni diamante naturale il racconto del luogo in cui è nato. Il suo universo visivo è stato interamente ideato qui, dalla piattaforma di marca e dal suo linguaggio fotografico fino all’esperienza digitale, alle pubblicazioni e ai film.",
 "Conference 4 — Like the Sun, Like the Moon, Like Water, Like Gold · Excerpts": "Conferenza 4 — Come il sole, come la luna, come l'acqua, come l'oro · Estratti",
 "Conference 3 — Building Bridges over Blurred Borders · Excerpts": "Conferenza 3 — Costruire ponti su confini sfumati · Estratti",
 "Conference 2 — Hidden Light of the Feminine · Excerpts": "Conferenza 2 — La luce nascosta del femminile · Estratti",
@@ -2231,6 +2233,7 @@ const I18N = { fr: {
 "Brand Identity": "品牌形象",
 "Book on Origin Diamonds": "ORIGIN 钻石之书",
 "Digital Experience": "数字体验",
+"ORIGIN gives every natural diamond the story of the place it was born. Its visual universe was shaped here from the ground up, beginning with the brand platform and its photographic language and reaching the digital experience, the publications and the films.": "ORIGIN 赋予每一颗天然钻石关于其诞生之地的故事。其视觉世界在此从零构建，始于品牌平台与摄影语言，延伸至数字体验、出版物与影片。",
 "Conference 4 — Like the Sun, Like the Moon, Like Water, Like Gold · Excerpts": "第四场讲座：如日，如月，如水，如金 · 节选",
 "Conference 3 — Building Bridges over Blurred Borders · Excerpts": "第三场讲座：在模糊的边界上架起桥梁 · 节选",
 "Conference 2 — Hidden Light of the Feminine · Excerpts": "第二场讲座：女性的隐秘之光 · 节选",
@@ -2375,6 +2378,30 @@ const I18N = { fr: {
     c.style.setProperty('--gx',((mx-b.left)/b.width*100)+'%'); c.style.setProperty('--gy',((my-b.top)/b.height*100)+'%'); c.style.setProperty('--px',(mx-b.left)+'px'); c.style.setProperty('--py',(my-b.top)+'px'); },{passive:true}); })();
 const jl = (a, b) => { if (!b) return a; const x = String(a).toLowerCase(), y = String(b).toLowerCase().replace(/^(watch|view|voir|regarder)\s+/, ''); return x.includes(y) ? a : a + ' · ' + b; };
 const LangContext = React.createContext('en');
+/* 2 janvier 2027 : la barre de Création, avec les titres de Laura-Rachel, sans italique ; les noms des sections des pages */
+const CREA = ["Writing", "cat:Film", "cat:Editorial", "cat:Brand Identity", "cat:Digital Worlds", "Conferences"];
+const CREA_NOMS = { fr: ["Écriture", "Film", "Éditorial", "Identité de marque", "Univers digitaux", "Conférences"], en: ["Writing", "Film", "Editorial", "Brand Identity", "Digital Worlds", "Conferences"], it: ["Scrittura", "Film", "Editoriale", "Identità di marca", "Universi digitali", "Conferenze"], zh: ["写作", "影片", "出版", "品牌形象", "数字世界", "讲座"] };
+const CREA_SEC = {
+  fr: { "Brand Stories": "Films de marque", "Motion Design": "Motion design", "Artistic Film": "Films d’auteur", "Art Books": "Livres d’art", "Brand Publications": "Publications de marque", "Illustration": "Illustration", "Visual Art": "Arts visuels", "Brand Platform": "Plateforme de marque", "Visual Language": "Langage visuel", "The Stone": "La pierre", "Digital Experience": "Expérience numérique", "Publications": "Publications", "Films & Motion": "Films et animation", "Campaigns": "Campagnes" },
+  it: { "Brand Stories": "Film di marca", "Motion Design": "Motion design", "Artistic Film": "Film d’autore", "Art Books": "Libri d’arte", "Brand Publications": "Pubblicazioni di marca", "Illustration": "Illustrazione", "Visual Art": "Arti visive", "Brand Platform": "Piattaforma di marca", "Visual Language": "Linguaggio visivo", "The Stone": "La pietra", "Digital Experience": "Esperienza digitale", "Publications": "Pubblicazioni", "Films & Motion": "Film e animazione", "Campaigns": "Campagne" },
+  zh: { "Brand Stories": "品牌影片", "Motion Design": "动态设计", "Artistic Film": "艺术影片", "Art Books": "艺术书籍", "Brand Publications": "品牌出版物", "Illustration": "插画", "Visual Art": "视觉艺术", "Brand Platform": "品牌平台", "Visual Language": "视觉语言", "The Stone": "宝石", "Digital Experience": "数字体验", "Publications": "出版物", "Films & Motion": "影片与动态", "Campaigns": "宣传活动" }
+};
+const secNom = (h, lang, tr) => (CREA_SEC[lang] || {})[h] || tr(h);
+/* le même en-tête pour toutes les pages de Création : le nom à gauche, le texte à droite, puis les sections de la page, qui mènent à leur place */
+const secVa = i => { const e = document.getElementById("cs-" + i); if (e) window.scrollTo({ top: e.getBoundingClientRect().top + window.scrollY - (document.querySelector(".cd-bar") || document.querySelector("nav.glass-nav")).getBoundingClientRect().bottom - 22, behavior: window.matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); };
+function TeteCrea({ nom, texte, secs }) {
+  const tr = useT(), lang = React.useContext(LangContext);
+  return <header className="cx"><h2>{nom}</h2><div><p>{texte}</p>{secs && secs.length > 1 && <div className="cx-l">{secs.map((h, i) => <button key={h} onClick={() => secVa(i)}>{secNom(h, lang, tr)}</button>)}</div>}</div></header>;
+}
+const creaNom = (k, lang) => { const i = CREA.indexOf(k), N = CREA_NOMS; return i >= 0 ? (N[lang] || N.en)[i] : null; };
+Object.assign(I18N.fr, { "Sort by category": "Classer par catégorie" });
+Object.assign(I18N.it, { "Sort by category": "Ordinare per categoria" });
+Object.assign(I18N.zh, { "Sort by category": "按类别浏览" });
+{ /* ce projet n'avait pas de traduction */
+  Object.assign(I18N.fr, { "Film Series": "Série de films", "A series of short films following the natural diamond from rough to polished stone, in the cutting and polishing centres where De Beers diamonds are transformed. Each film portrays a country, its landscapes and the hands of the craftspeople who reveal the light held within the stone.": "Une série de courts films qui suivent le diamant naturel, de la pierre brute à la pierre polie, dans les centres de taille et de polissage où les diamants De Beers sont transformés. Chaque film dresse le portrait d'un pays, de ses paysages et des mains des artisans qui révèlent la lumière contenue dans la pierre." });
+  Object.assign(I18N.it, { "Film Series": "Serie di film", "A series of short films following the natural diamond from rough to polished stone, in the cutting and polishing centres where De Beers diamonds are transformed. Each film portrays a country, its landscapes and the hands of the craftspeople who reveal the light held within the stone.": "Una serie di brevi film che seguono il diamante naturale, dalla pietra grezza alla pietra lucidata, nei centri di taglio e lucidatura in cui i diamanti De Beers vengono trasformati. Ogni film ritrae un paese, i suoi paesaggi e le mani degli artigiani che rivelano la luce racchiusa nella pietra." });
+  Object.assign(I18N.zh, { "Film Series": "系列影片", "A series of short films following the natural diamond from rough to polished stone, in the cutting and polishing centres where De Beers diamonds are transformed. Each film portrays a country, its landscapes and the hands of the craftspeople who reveal the light held within the stone.": "一组短片，在戴比尔斯钻石切割与抛光的各个中心，追随天然钻石从原石到成品的历程。每部影片描绘一个国家、它的风景，以及工匠们揭示宝石内在光芒的双手。" });
+}
 function useT() { const lang = React.useContext(LangContext); return s => (lang !== 'en' && I18N[lang] && I18N[lang][s]) || s; }
 
 const SECTIONS = ["Profile", "Direction", "Research", "Writing", "Contact"];
@@ -2617,6 +2644,7 @@ const NAV_SUB = {
   Research: [["Research", "Library"], ["Studies", "Studies"]],
   Direction: [["Direction", "All Projects"]].concat(CAT_NAV, [["Conferences", "Conferences"], ["Writing", "Writing"]])
 };
+NAV_SUB.Direction = [["Direction", "All Projects"]].concat(CREA.map(k => [k, k.replace("cat:", "")]));
 const navGroupe = p => p === "Research" || p === "Studies" ? "Research" : p === "Strategy" ? "Strategy" : p === "Direction" || p === "Conferences" || p === "Writing" || String(p).startsWith("cat:") ? "Direction" : null;
 /* la fenêtre des trois mots. 30 décembre, 13 h 59, sur la fenêtre réduite à un nom, une phrase et un bouton : « Il faut que tu ajoutes des choses, que tu enrichisses, que ce soit 1000 fois plus professionnel. »
    En tête, les trois mots numérotés, chacun avec son rôle (le vocabulaire d'Expertise : la source, la méthode, la forme) ; le fil d'or va de la marge jusqu'au mot ouvert, et l'on passe de l'un à l'autre.
@@ -2785,10 +2813,10 @@ function Nav({ current, onChange, lang, setLang }) {
       <span className="nav-stars" ref={starsRef} />
     </nav>
     <div className={"cd-bar" + (barKey ? " open" : "") + (scrolled ? " sc" : "") + " cd-" + barMem.current} onMouseEnter={survol(() => openDd(barMem.current))} onMouseLeave={survol(closeDd)}>
-      {barItems.map(([k, l], i) => { const n = barItems.length, cr = barMem.current === "Direction"; /* Création : les entrées nommées en italique, les cinq types entre deux filets */
+      {barItems.map(([k, l], i) => { const n = barItems.length;
         return <React.Fragment key={k}>
-        <button className={(current === k ? "on" : "") + (cr && (i === 0 || i >= n - 2) ? " aw" : "")} onClick={() => { onChange(k); window.scrollTo({ top: 0, behavior: "smooth" }); }}>{tr(l)}</button>
-        {i < n - 1 && (cr && (i === 0 || i === n - 3) ? <span className="aw-rule" /> : <span className="dot">·</span>)}
+        <button className={(current === k ? "on" : "")} onClick={() => { onChange(k); window.scrollTo({ top: 0, behavior: "smooth" }); }}>{creaNom(k, lang) || tr(l)}</button>
+        {i < n - 1 && (i === 0 && barMem.current === "Direction" ? <span className="aw-rule" /> : <span className="dot">·</span>)}
       </React.Fragment>; })}
     </div>
     {mot && <MotSeuil mot={mot} aller={ouvreMot} lang={lang} onClose={() => setMot(null)} />}
@@ -4091,7 +4119,7 @@ function CatNav({ cur, onCat, style }) {
     </div>
   );
 }
-function PageSection({ title, sub, items, isCreative, onPdf, sansFiltres, onGalerie }) {
+function PageSection({ title, sub, items, isCreative, onPdf, sansFiltres, onGalerie, crea }) {
   const r = useReveal(items.length + 1, 80);
   const tr = useT();
   const V = 'A';
@@ -4110,11 +4138,11 @@ function PageSection({ title, sub, items, isCreative, onPdf, sansFiltres, onGale
   const show = w => f === "All" || (TY[w.title] || []).includes(f);
   const avail = (isCreative ? FILTERS : RES_FILTERS).filter(x => x === "All" || items.some(w => (TY[w.title] || []).includes(x)));
   return (
-    <div style={{ maxWidth: "660px", margin: "72px auto 0", padding: "80px 0 120px" }} className={"page-wrap pv-" + V}>
-      <div className="page-head" style={fa(r, 0)}>
+    <div style={{ maxWidth: "660px", margin: "72px auto 0", padding: "80px 0 120px" }} className={"page-wrap pv-" + V + (crea ? " pg" : "")}>
+      {crea ? <div style={fa(r, 0)}><TeteCrea nom={tr(title)} texte={tr(sub)} /></div> : <div className="page-head" style={fa(r, 0)}>
         <h2>{tr(title)}</h2>
         <p>{tr(sub)}</p>
-      </div>
+      </div>}
       {!sansFiltres && !onGalerie && avail.length > 1 && <div className="pfilters" style={fa(r, 1)}>{avail.map(x => <button key={x} className={f === x ? "on" : ""} onClick={() => pickCat(x)}>{tr(FILTER_LABEL[x] || x)}</button>)}</div>}
       <div className="content-card light-card proj-list" style={{ ...fa(r, 1) }}>
         {items.map((w, i) => <div key={i} className={"proj-item" + (show(w) ? "" : " pf-hide")} data-n={String(i + 1).padStart(2, '0')}><ProjectCard project={w} isCreative={isCreative} boxed onPdf={onPdf} onCat={pickCat} curCat={f} /></div>)}
@@ -4127,14 +4155,38 @@ function PageSection({ title, sub, items, isCreative, onPdf, sansFiltres, onGale
 const CONF_TITLES = ["Living Heritage Conferences", "Ukiyo-e: Art & Philosophy Conference"];
 const CONF_WORKS = CONF_TITLES.map(x => WRITINGS.find(w => w.title === x)).filter(Boolean);
 const STUDY_WORKS = WRITINGS.filter(w => !CONF_TITLES.includes(w.title));
+/* Tous les projets, sur deux colonnes et classés par catégorie */
+const PG_CAT = {
+  "Voyage through the Diamond Realm": ["cat:Film", "cat:Installation"], "Art Book on the Origins of Diamonds": ["cat:Editorial", "Writing"], "ORIGIN Brand Identity": ["cat:Brand Identity", "cat:Film", "cat:Editorial"], "ORIGIN Christmas Campaign": ["cat:Film"], "Diamond Cutting & Polishing Films": ["cat:Film"],
+  "Mythological Labyrinth Metaverse": ["cat:Digital Worlds", "Writing"], "The Panther Myth Film": ["cat:Film"], "Living Heritage Tarot": ["cat:Editorial"], "Living Heritage Cosmogony": ["cat:Digital Worlds"], "Living Heritage Conferences": ["Conferences"], "Ukiyo-e: Art & Philosophy Conference": ["Conferences"]
+};
+const PG_INTRO = "Creative direction begins with the research itself — every project is grounded in original research into history, art, sociology, anthropology, myths and tales. On this foundation, a creative vision takes shape and is carried independently through each stage of its production. From films and visuals to texts, motion design, illustrations, art books and installations, every element is conceived, written and produced by the same hand, ensuring a work of complete coherence from the first idea to the final result.";
+const PG_FILTRES = CREA.concat("cat:Installation");
+/* 17 h 02 : « il faut garder le style actuel, juste sur plusieurs colonnes » : les mêmes cartes, la même feuille de verre, les mêmes filtres qu'avant ; seule la mise en colonnes est nouvelle */
+function ProjetsGrille({ onPdf }) {
+  const tr = useT(), lang = React.useContext(LangContext), r = useReveal(2, 80);
+  const [f, setF] = useState(null);
+  const nom = k => creaNom(k, lang) || tr(k.replace("cat:", "")), tous = CREATIVE_WORKS.concat(CONF_WORKS);
+  return (
+    <div className="page-wrap pv-A pg" style={{ maxWidth: "1240px", margin: "72px auto 0", padding: "80px 32px 120px" }}>
+      <div style={fa(r, 0)}><TeteCrea nom={tr("Projects")} texte={tr(PG_INTRO)} /></div>
+      <div className="pfilters" role="group" aria-label={tr("Sort by category")} style={fa(r, 1)}>
+        <button className={f ? "" : "on"} aria-pressed={!f} onClick={() => setF(null)}>{tr("All")}</button>
+        {PG_FILTRES.map(k => <button key={k} className={f === k ? "on" : ""} aria-pressed={f === k} onClick={() => setF(k)}>{nom(k)}</button>)}
+      </div>
+      <div className="content-card light-card proj-list" style={fa(r, 1)}>
+        {tous.map((w, i) => <div key={w.title} className={"proj-item" + (!f || PG_CAT[w.title].includes(f) ? "" : " pf-hide")} data-n={String(i + 1).padStart(2, '0')}><ProjectCard project={w} isCreative boxed onPdf={onPdf} curCat={f ? f.replace("cat:", "") : "All"} /></div>)}
+      </div>
+    </div>);
+}
 function CreativeDirection({ onPdf, onGalerie }) {
-  return <PageSection title="Projects" sub="Creative direction begins with the research itself — every project is grounded in original research into history, art, sociology, anthropology, myths and tales. On this foundation, a creative vision takes shape and is carried independently through each stage of its production. From films and visuals to texts, motion design, illustrations, art books and installations, every element is conceived, written and produced by the same hand, ensuring a work of complete coherence from the first idea to the final result." items={CREATIVE_WORKS.concat(CONF_WORKS)} isCreative onPdf={onPdf} onGalerie={onGalerie} />;
+  return <ProjetsGrille onPdf={onPdf} />;
 }
 function Studies({ onPdf }) {
   return <PageSection title="Studies" sub="Research is the ground on which every project stands. Each study draws on art history, mythology, philosophy, anthropology and the sociology of luxury, and returns to the primary sources (archives, treatises, myths and works of art) to retrace the meaning of an adornment or a symbol across centuries and cultures. From this patient inquiry emerges a body of knowledge that a Maison can claim as its own, giving a brand or a collection the depth and legitimacy of its origins, and offering creation a foundation it can build upon for years to come." items={STUDY_WORKS} isCreative={false} onPdf={onPdf} sansFiltres />;
 }
 function Conferences({ onPdf }) {
-  return <PageSection title="Conferences" sub="Conferences bring research before an audience. From the research and the writing to the programme and the event itself, each is conceived for its place and its public: a cycle of four conferences for Cartier in Hong Kong, and a conference on Japonism in Paris with Cartier and Sorbonne University." items={CONF_WORKS} isCreative={false} onPdf={onPdf} sansFiltres />;
+  return <PageSection title="Conferences" sub="Conferences bring research before an audience. From the research and the writing to the programme and the event itself, each is conceived for its place and its public: a cycle of four conferences for Cartier in Hong Kong, and a conference on Japonism in Paris with Cartier and Sorbonne University." items={CONF_WORKS} isCreative={false} onPdf={onPdf} sansFiltres crea />;
 }
 
 /* 21 décembre 2026 : Research = la Bibliothèque de recherche (bibliotheque/), affichée sous la vraie barre de menu du site. */
@@ -4426,6 +4478,7 @@ function AlphaVideo({ src, on, edge }) {
 }
 
 function TextsEssays() {
+  const lang = React.useContext(LangContext);
   const r = useReveal(TEXTS.length + 1, 60);
   const tr = useT();
   const [active, setActive] = useState(null);
@@ -4504,7 +4557,7 @@ function TextsEssays() {
         : <div key={a.grow} className={"wgrow g-tree" + (grow.on && grow.src === a.grow ? " on" : "")}><img className="wcm" src={a.grow} alt="" /></div>)}
         </>, document.body)}
       <div style={fa(r, 0)}>
-        <div className="wheadrow"><h2 className="whead" style={{ fontFamily: "'EB Garamond',serif", fontSize: "72px", lineHeight: 1, fontWeight: 400, color: "#2c2622", margin: 0, fontStyle: "italic" }}>{tr("Writing")}</h2><p className="wchap">{tr("Art criticism and essays, from Géricault to Turrell")}</p></div>
+        <TeteCrea nom={creaNom("Writing", lang) || tr("Writing")} texte={tr("Art criticism and essays, from Géricault to Turrell")} />
       </div>
       <div className="wgrid" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gridAutoRows: "300px", gridAutoFlow: "row dense", background: "#ede5d6", outline: "0.6px solid rgba(24,20,16,0.85)", position: "relative" }}>
         {TEXTS.map((article, i) => {
@@ -4718,16 +4771,14 @@ function CategoryPage({ cat, onCat }) {
   const [gal, setGal] = useState(null);
   const imgs = items.filter(i => !i.video);
   const open = it => { if (it.video) setVid(it); else setGal(imgs.indexOf(it)); };
+  const lang = React.useContext(LangContext), secs = { Film: ["Brand Stories", "Motion Design", "Artistic Film"], Editorial: ["Art Books", "Brand Publications", "Illustration", "Visual Art"], "Brand Identity": ["Brand Platform", "Visual Language", "The Stone", "Digital Experience", "Publications", "Films & Motion", "Campaigns"], "Digital Worlds": ["The Mythological Labyrinth", "Living Heritage Cosmogony"] }[cat];
   return (
     <div className="page-wrap catpage" style={{ maxWidth: "1180px", margin: "72px auto 0", padding: "80px 32px 120px" }}>
-      <div className="page-head" style={fa(r, 0)}>
-        <h2 style={{ fontStyle: "italic", fontSize: "64px" }}>{tr(cat)}</h2>
-        <p>{tr(CAT_INTRO[cat])}</p>
-      </div>
+      <div style={fa(r, 0)}><TeteCrea nom={creaNom("cat:" + cat, lang) || tr(cat)} texte={tr(CAT_INTRO[cat])} secs={secs} /></div>
       {cat === "Film"
         ? <div style={fa(r, 2)}>{["Brand Film", "Motion Design", "Artistic Film"].map(sc => { const its = items.filter(it => filmSub(it) === sc); return its.length ? (
-            <section key={sc} className="cat-sec">
-              <div className="cat-sec-h"><h3>{tr(sc === "Brand Film" ? "Brand Stories" : sc)}</h3></div>
+            <section key={sc} id={"cs-" + secs.indexOf(sc === "Brand Film" ? "Brand Stories" : sc)} className="cat-sec">
+              <div className="cat-sec-h"><h3>{secNom(sc === "Brand Film" ? "Brand Stories" : sc, lang, tr)}</h3></div>
               <p className="bi-d">{tr(SUB_DESC[sc === "Brand Film" ? "Brand Stories" : sc])}</p>
               {sc === "Artistic Film" ? <>
                 {[[1, "Geology"], [2, "Desert Diamonds"], [3, "River Diamonds"], [4, "Ice Diamonds"], [5, "Cosmic Diamonds"]].map(([n, t], j) => { const ci = its.filter(it => !(it.cap || "").startsWith("The Panther") && voyCh(it) === n); return ci.length ? <React.Fragment key={n}>{j > 0 && <div className="cat-thin" />}<p className="ch-h"><em>{tr(t)}</em></p><div className="catwall"><Collage items={ci} onOpen={open} film /></div></React.Fragment> : null; })}
@@ -4737,8 +4788,8 @@ function CategoryPage({ cat, onCat }) {
             </section>) : null; })}</div>
         : cat === "Editorial"
         ? <div style={fa(r, 2)}>{[["Art Books", /^book-/], ["Brand Publications", /^obook-/], ["Illustration", /^lab-ill-/], ["Visual Art", /^visual-/]].map(([h, re]) => { const its = items.filter(it => re.test(it.src || it.poster || "")); return its.length ? (
-            <section key={h} className="cat-sec">
-              <div className="cat-sec-h"><h3>{tr(h)}</h3></div>
+            <section key={h} id={"cs-" + secs.indexOf(h)} className="cat-sec">
+              <div className="cat-sec-h"><h3>{secNom(h, lang, tr)}</h3></div>
               <p className="bi-d">{tr(SUB_DESC[h])}</p>
               {h === "Art Books" ? <><p className="bp-t">Voyage through the Diamond Realm · <em>{tr("The Art Book")}</em></p><div className="bp-wrap"><Book3D cover="vab-cover.jpg" coverRelief="vab-cover-relief.jpg" coverFoil="vab-cover-foil.png" coverBump={0.012} cloth={0x7a654e} edge="silver" gildOnly foilMasks group="ed" ratio={496.063 / 311.811} pages={[{s:"vab-001.jpg"}, {s:"vab-002.jpg",u:[0,.5]}, {s:"vab-002.jpg",u:[.5,1],ag:1}, {s:"vab-004.jpg",u:[0,.5]}, {s:"vab-004.jpg",u:[.5,1]}, {s:"vab-005.jpg",u:[0,.53302]}, {s:"vab-005.jpg",u:[.53302,1],c:1}, {s:"vab-006.jpg",u:[0,.46698],c:1}, {s:"vab-006.jpg",u:[.46698,1],ag:1}, {s:"vab-007.jpg",u:[0,.5],ag:1}, {s:"vab-007.jpg",u:[.5,1]}, {s:"vab-008.jpg",u:[0,.5]}, {s:"vab-008.jpg",u:[.5,1]}, {s:"vab-010.jpg",u:[0,.5]}, {s:"vab-010.jpg",u:[.5,1]}, {s:"vab-011.jpg",u:[0,.5]}, {s:"vab-011.jpg",u:[.5,1],ag:1}, {s:"vab-012.jpg",u:[0,.53302],ag:1}, {s:"vab-012.jpg",u:[.53302,1],c:1}, {s:"vab-013.jpg",u:[0,.46698],c:1}, {s:"vab-013.jpg",u:[.46698,1]}, {s:"vab-014.jpg",u:[0,.5]}, {s:"vab-014.jpg",u:[.5,1]}, {s:"vab-015.jpg",u:[0,.5]}, {s:"vab-015.jpg",u:[.5,1],ag:1}, {s:"vab-016.jpg",u:[0,.5],ag:1}, {s:"vab-016.jpg",u:[.5,1]}, {s:"vab-017.jpg",u:[0,.5]}, {s:"vab-017.jpg",u:[.5,1],ag:1}, {s:"vab-020.jpg",u:[0,.53302]}, {s:"vab-020.jpg",u:[.53302,1],c:1}, {s:"vab-021.jpg",u:[0,.46698],c:1}, {s:"vab-021.jpg",u:[.46698,1],ag:1}, {s:"vab-022.jpg",u:[0,.5],ag:1}, {s:"vab-022.jpg",u:[.5,1]}, {s:"vab-023.jpg",u:[0,.5]}, {s:"vab-023.jpg",u:[.5,1]}, {s:"vab-026.jpg",u:[0,.5]}, {s:"vab-026.jpg",u:[.5,1],ag:1}, {s:"vab-027.jpg",u:[0,.53302],ag:1}, {s:"vab-027.jpg",u:[.53302,1],c:1}, {s:"vab-028.jpg",u:[0,.46698],c:1}, {s:"vab-028.jpg",u:[.46698,1]}, {s:"vab-029.jpg",u:[0,.5]}, {s:"vab-029.jpg",u:[.5,1]}, {s:"vab-030.jpg",u:[0,.5]}, {s:"vab-030.jpg",u:[.5,1],ag:1}, {s:"vab-031.jpg",u:[0,.5],ag:1}, {s:"vab-031.jpg",u:[.5,1]}, {s:"vab-032.jpg",u:[0,.5]}, {s:"vab-032.jpg",u:[.5,1],ag:2}, {s:"vab-035.jpg",u:[0,.53302]}, {s:"vab-035.jpg",u:[.53302,1],c:1}, {s:"vab-036.jpg",u:[0,.46698],c:1}, {s:"vab-036.jpg",u:[.46698,1],ag:2}, {s:"vab-037.jpg",u:[0,.5],ag:2}, {s:"vab-037.jpg",u:[.5,1]}, {s:"vab-038.jpg",u:[0,.5]}, {s:"vab-038.jpg",u:[.5,1]}, {s:"vab-041.jpg",u:[0,.5]}, {s:"vab-041.jpg",u:[.5,1],ag:2}, {s:"vab-042.jpg",u:[0,.53302],ag:2}, {s:"vab-042.jpg",u:[.53302,1],c:1}, {s:"vab-043.jpg",u:[0,.46698],c:1}, {s:"vab-043.jpg",u:[.46698,1]}, {s:"vab-044.jpg",u:[0,.5]}, {s:"vab-044.jpg",u:[.5,1]}, {s:"vab-045.jpg",u:[0,.5]}, {s:"vab-045.jpg",u:[.5,1],ag:2}, {s:"vab-049.jpg",u:[0,.5]}, {s:"vab-049.jpg",u:[.5,1]}, {s:"vab-054.jpg",u:[0,.5]}, {s:"vab-054.jpg",u:[.5,1]}, {s:"vab-056.jpg",u:[0,.5]}, {s:"vab-056.jpg",u:[.5,1]}, {s:"vab-057.jpg",u:[0,.53302]}, {s:"vab-057.jpg",u:[.53302,1],c:1}, {s:"vab-058.jpg",u:[0,.46698],c:1}, {s:"vab-058.jpg",u:[.46698,1]}, {s:"vab-061.jpg",u:[0,.5]}, {s:"vab-061.jpg",u:[.5,1]}, {s:"vab-062.jpg",u:[0,.5]}, {s:"vab-062.jpg",u:[.5,1],ag:1}, {s:"vab-064.jpg",u:[0,.5]}, {s:"vab-064.jpg",u:[.5,1]}, {s:"vab-065.jpg",u:[0,.53302]}, {s:"vab-065.jpg",u:[.53302,1],c:1}, {s:"vab-066.jpg",u:[0,.46698],c:1}, {s:"vab-066.jpg",u:[.46698,1],ag:1}, {s:"vab-067.jpg",u:[0,.5],ag:1}, {s:"vab-067.jpg",u:[.5,1]}, {s:"vab-070.jpg",u:[0,.5]}, {s:"vab-070.jpg",u:[.5,1]}, {s:"vab-071.jpg",u:[0,.5]}, {s:"vab-071.jpg",u:[.5,1],ag:1}, {s:"vab-072.jpg",u:[0,.53302],ag:1}, {s:"vab-072.jpg",u:[.53302,1],c:1}, {s:"vab-073.jpg",u:[0,.46698],c:1}, {s:"vab-073.jpg",u:[.46698,1]}, {s:"vab-075.jpg",u:[0,.5]}, {s:"vab-075.jpg",u:[.5,1],ag:1}, {s:"vab-076.jpg",u:[0,.5],ag:1}, {s:"vab-076.jpg",u:[.5,1]}, {s:"vab-077.jpg"}]} /><div className="bp-pdf"><PdfViewer url="voyage-art-book.pdf" /></div></div><div className="catwall" style={{ marginTop: 28 }}><Collage items={its} onOpen={open} film keep split={{ d: [3], m: [1, 2] }} /></div></> : h === "Illustration" ? <div className="catwall"><Collage items={its.map(it => { const k = (it.src.match(/lab-ill-(\w+)/) || [])[1]; return k ? { ...it, src: "lab-paper-" + k + ".jpg", full: "lab-paper-" + k + ".jpg", ar: LABPAPER[k] } : it; })} onOpen={open} film /></div> : h === "Brand Publications"
                 ? <><p className="bp-t">ORIGIN <i>by</i> De Beers Group · <em>{tr("The Book")}</em></p><div className="bp-wrap"><Book3D group="ed" cover="obook-p00.jpg" inside="obook-p01.jpg" insideBack="obook-p40.jpg" foil={false} pages={OBOOK_PAGES} /><div className="bp-pdf"><PdfViewer url="origin-book.pdf" /></div></div><p className="bp-t" style={{ marginTop: 56 }}>ORIGIN <i>by</i> De Beers Group · <em>{tr("The Art Notebook")}</em></p><div className="bp-wrap"><Book3D group="ed" cover="anb-001.jpg" cloth={0xa98b66} ratio={510.236 / 325.984} pages={["anb-002.jpg", "anb-003.jpg", "anb-004.jpg", "anb-015.jpg", "anb-016.jpg", "anb-017.jpg", "anb-018.jpg", "anb-035.jpg", "anb-036.jpg", "anb-049.jpg", "anb-050.jpg", "anb-067.jpg", "anb-068.jpg", "anb-079.jpg", "anb-080.jpg", "anb-081.jpg", "anb-082.jpg", "anb-099.jpg", "anb-100.jpg", "anb-131.jpg", "anb-132.jpg", "anb-143.jpg", "anb-144.jpg", "anb-146.jpg"]} /><div className="bp-pdf"><PdfViewer url="origin-notebook.pdf" /></div></div></>
@@ -4748,8 +4799,8 @@ function CategoryPage({ cat, onCat }) {
         ? <div style={fa(r, 2)}>
             <div className="bi-head"><h3>ORIGIN <i>by</i> De Beers Group</h3><p>{tr("ORIGIN gives every natural diamond the story of the place it was born. Its visual universe was shaped here from the ground up, beginning with the brand platform and its photographic language and reaching the digital experience, the publications and the films.")}</p></div>
             {[[1, "Brand Platform", "The grammar of a brand, from which everything else follows."], [2, "Visual Language", "A visual signature recognisable at first glance."], [3, "The Stone", "Each creation portrayed as the protagonist of its own image."], [4, "Digital Experience", "A brand's story, made to be discovered at the touch of a screen."], [5, "Publications", "Pages that carry a brand into the hand."], [6, "Films & Motion", "The brand, set in motion from the first frame to the last."], [7, "Campaigns", "Campaigns illustrated and set in motion for each season."]].map(([n, h, d]) => { const its = items.filter(it => it.sec === n); return its.length ? (
-            <section key={h} className="cat-sec">
-              <div className="cat-sec-h"><h3><span className="bi-n">{String(n).padStart(2, "0")}</span>{tr(h)}</h3></div>
+            <section key={h} id={"cs-" + secs.indexOf(h)} className="cat-sec">
+              <div className="cat-sec-h"><h3><span className="bi-n">{String(n).padStart(2, "0")}</span>{secNom(h, lang, tr)}</h3></div>
               <p className="bi-d">{tr(d)}</p>
               {n === 5
                 ? <div className="bi-books">
@@ -4761,8 +4812,8 @@ function CategoryPage({ cat, onCat }) {
           </div>
         : cat === "Digital Worlds"
         ? <div style={fa(r, 2)}>{[["The Mythological Labyrinth", "Mythological"], ["Living Heritage Cosmogony", "Living Heritage"]].map(([h, k]) => { const its = items.filter(it => (it.cap || "").startsWith(k)); return its.length ? (
-            <section key={h} className="cat-sec">
-              <div className="cat-sec-h"><h3>{tr(h)}</h3></div>
+            <section key={h} id={"cs-" + secs.indexOf(h)} className="cat-sec">
+              <div className="cat-sec-h"><h3>{secNom(h, lang, tr)}</h3></div>
               <p className="bi-d">{tr(SUB_DESC[h])}</p>
               <div className="catwall"><Collage items={its} onOpen={open} film /></div>
             </section>) : null; })}</div>
@@ -4843,6 +4894,8 @@ function App() {
   /* l'ancienne adresse de la page des créations mène toujours à elle, sous son nouveau nom */
   useEffect(() => { const p = location.pathname.replace(/\/+$/, ""), v = p === "/creative-direction" ? "/creation" : p === "/strategy/conferences" || p === "/research/conferences" ? "/conferences" : null; if (v) history.replaceState(history.state, "", v + location.search + location.hash); }, []);
   useEffect(() => { const b = document.body.classList; b.toggle('rga', page === "Profile" || page === "Agence" || page === "About" || page === "Strategy"); const f = () => b.toggle('rg-bas', window.scrollY > 60); f(); window.addEventListener('scroll', f, { passive: true }); window.dispatchEvent(new Event('scroll')); return () => { window.removeEventListener('scroll', f); }; }, [page]);
+  /* Création : la feuille claire et la barre de l'accueil sur toutes ses pages */
+  React.useLayoutEffect(() => { document.documentElement.classList.toggle('cr-jo', page === 'Direction' || page === 'Conferences' || page === 'Writing' || String(page).startsWith('cat:')); }, [page]);
   useEffect(() => { document.title = TITLES[page] || "Di Fiorini"; }, [page]);
   const [pdfUrl, setPdfUrl] = useState(null);
   const [pdfLabel, setPdfLabel] = useState('');
@@ -4905,7 +4958,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(<App />);
       document.addEventListener('mouseover', function(e){
         const on=!!(e.target.closest && e.target.closest(LNK));
         cp.setAttribute('fill', on ? col : 'none');
-        cur.classList.toggle('lnk', on);
+        cur.classList.toggle('lnk', on); cur.classList.toggle('mot', !!(e.target.closest && e.target.closest('.cr-jo .cd-bar button,.cr-jo .nav-right button')));
         cur.classList.toggle('wc', !!(e.target.closest && e.target.closest('.wcard')));
       });
       document.addEventListener('mouseleave', function(){ cp.setAttribute('fill','none'); cur.classList.remove('lnk'); cur.classList.remove('wc'); });
