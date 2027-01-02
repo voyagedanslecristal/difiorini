@@ -183,7 +183,7 @@ html:lang(zh) .mmenu>button.mm-taa{font-style:italic}
 @media (min-width:721px){html body.paper .cd-bar{background:#0c0b0a!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
 /* 1er janvier : sous Création, la barre retrouve les cinq types de création entre « Tous les projets » et « Écriture » ; fenêtre étroite : elle se resserre, puis défile comme au téléphone */
 @media (min-width:721px) and (max-width:1100px){.cd-bar.cd-Direction{gap:18px;padding:0 28px}}
-@media (min-width:721px) and (max-width:920px){.cd-bar.cd-Direction{justify-content:flex-start;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+@media (min-width:721px) and (max-width:1000px){.cd-bar.cd-Direction{justify-content:flex-start;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .cd-bar.cd-Direction::-webkit-scrollbar{display:none}.cd-bar.cd-Direction>*{flex:none}.cd-bar.cd-Direction>:first-child{margin-left:auto}.cd-bar.cd-Direction>:last-child{margin-right:auto}}
 
 /* 30 décembre : la fenêtre des trois mots. Un clic sur Research, Strategy ou Creation l'ouvre. « Il faut que tu ajoutes des choses, que tu enrichisses, que ce soit 1000 fois plus professionnel » (13 h 59) : en tête les trois mots numérotés, chacun avec son rôle, et le fil d'or qui va jusqu'au mot ouvert ; à gauche ce que c'est, à droite un tableau de quatre lignes à filets, la grammaire des planches Services et Avantages. Aucun projet, aucun client n'y est cité (« Je ne veux PAS que mes projets soient visibles ici », 13 h 32). Le verre clair des autres fenêtres du site, le bouton au filet d'or des projets */
