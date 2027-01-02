@@ -177,7 +177,7 @@
     function gauche(t, b, w1) {
       var L = K.clientWidth; W = L; doigt = t; BA = t ? 0 : 1; de.classList.add('lam', 'tl'); de.classList.toggle('lo', !t);
       s = t ? cl(Math.min(innerHeight / 763, L / 416), .8, 1.1) : cl(Math.min(innerHeight / 1000, L / 1060), .8, 1.12); GA = t ? 16 : Math.round(78 + 50 * cl((L - 156) / 1060, .6, 1.1)); MO2 = t ? 0 : Math.round(20 * s); K.style.marginTop = t ? '' : -MO2 + 'px'; BB.style.setProperty('--mo', MO2 + 'px');
-      BB.style.paddingBottom = Math.round((t ? 31 : 12) * s) + 'px'; return { x: GA, corps: 10, haut: t ? Math.round(31 * s) : 0 };
+      BB.style.paddingBottom = Math.round((t ? 31 : 12) * s) + 'px'; return { x: GA, corps: 10, haut: t ? Math.round(38 * s) : 0 };
     }
     function plaque() { ck = ''; HK = Math.round((BA ? 82 : 60) * s); return HK; }
     function pose() {
@@ -188,7 +188,8 @@
       h = kr.top - br.top + .7 + 120; H.style.left = (kr.left - br.left).toFixed(2) + 'px'; H.style.width = kr.width.toFixed(2) + 'px'; H.style.top = '-120px'; H.style.height = h.toFixed(2) + 'px'; V.style.setProperty('--vf', (tel ? 1.15 : cl(1.7 * s, 1.2, 1.9)).toFixed(2) + 'px');
       var sin = langue() === 'zh', ti = TI.parentNode, F = parseFloat(getComputedStyle(ti).fontSize), cx = bords.x || (bords.x = el('canvas').getContext('2d'));      // un caractère chinois emplit presque son corps et descend sous la ligne : son pied se pose là où se posent les capitales
       cx.font = '400 100px ' + CAS; m = F * (sin ? .9 : cx.measureText('E').actualBoundingBoxAscent / 100);
-      bq = tel ? 6 * s : ti.lastChild.getBoundingClientRect().top - kr.top; z = tel ? W - 2 * GA - 14 : W - GA - tb - 56 * s; if (tel) m = (BA ? 41 : 25.5) * s * CAP; if (BA) bq = 9 * s;      // bq : la ligne du titre, sous l'arête du verre
+      bq = tel ? 6 * s : ti.lastChild.getBoundingClientRect().top - kr.top; z = tel ? W - 2 * GA - 14 : W - GA - tb - 56 * s; if (tel) m = (BA ? 41 : 25.5) * s * CAP; if (BA) bq = 9 * s; else if (tel) bq = -7.5 * s;      // 2 janvier, au téléphone : le nom entier, au-dessus du verre ; coupé par son arête, il semblait brisé
+           // bq : la ligne du titre, sous l'arête du verre
       for (k = 0; k <= n; k++) {
         x = k < n ? nomEp(k) : A.titre(); a2(MH[k], x); a2(MV[k], x); y = m; f = y / (sin ? .9 : CAP); MH[k].style.fontSize = f.toFixed(2) + 'px'; q = bords(MH[k].textContent, f); w = larg(MH[k]) - (tel ? AT : AP) * f - q[1]; if (w > z) { f *= z / w; y *= z / w; q[0] *= z / w; w = z; } MH[k].style.fontSize = MV[k].style.fontSize = f.toFixed(2) + 'px';
         x = BA ? GA - q[0] : tel ? (W - w - q[0]) / 2 : W - GA - w; b = ligne(MH[k]); pose1(MH[k], x, h + bq - b); pose1(MV[k], x, bq - b); HA[k] = y * 1.36 - bq + 3; BX[k] = [x, w, y * 1.3 - bq, bq];
