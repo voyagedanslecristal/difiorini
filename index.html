@@ -9,7 +9,7 @@
   <meta name="description" content="Research, strategy and creation for jewellery and watchmaking Maisons. Laura-Rachel Dubos di Fiorini, Creative & Strategic Director, Art & Jewellery Historian. Selected works for De Beers, Cartier, and Chopard." />
   <!-- polices et bibliothèques servies par le site lui-même : la page ne dépend plus de serveurs tiers pour s'afficher -->
   <link rel="preload" href="/lib/fonts/eb-garamond-r-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link id="app-pre" rel="preload" as="script" href="/app/211ac7a5.js">
+  <link id="app-pre" rel="preload" as="script" href="/app/db9c24bc.js">
   <style>
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(/lib/fonts/cormorant-garamond-i-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -594,7 +594,7 @@
     }
   </style>
 
-<link rel="stylesheet" href="/registre.css?v=217">
+<link rel="stylesheet" href="/registre.css?v=216">
 <link rel="stylesheet" href="/projets.css?v=12">
   <link rel="stylesheet" href="/creation.css?v=4">
 <style id="strip-css">
@@ -3029,7 +3029,7 @@ const RG = {
 function useRG() { const lang = React.useContext(LangContext); const tr = useT(); return { L: RG[lang] || RG.en, lang, t: s => String(tr(s)).replace(/'/g, '’').replace(/ ([:;?!])/g, '\u00a0$1') }; }
 const RG_FACTS = "French-Italian, based in Paris ﹒ Fifteen years of experience in luxury creative strategy for high jewellery, gemmology and watchmaking ﹒ Senior expertise in living heritage, history, myths and tales around the art of adornment ﹒ Fluent in French, Italian, English and German — with rudiments of Ancient Greek and Latin.";
 /* la page : panneau de nuit, boutons, feuille de jour */
-function Calques({ photo, devant, nuit, sous, phrase, intro, children, titre, bas, pad, avant, apres, sansFleche }) {
+function Calques({ devant, nuit, sous, phrase, intro, children, titre, bas, pad, avant, apres, sansFleche }) {
   const r = useReveal(6, 100); useNav0();
   /* page courte : le jour doit quand même se lever avant la fin */
   useEffect(() => {
@@ -3040,13 +3040,10 @@ function Calques({ photo, devant, nuit, sous, phrase, intro, children, titre, ba
   return (
     <div style={{ maxWidth: "660px", margin: "72px auto 0", padding: "80px 0 0" }} className="page-wrap about-wrap">
       {devant && <div className="ag-dev"><div style={fa(r, 0)}>{devant}</div></div>}
-      <div id="night-panel" className={"content-card" + (photo ? " av-photo" : "")} style={{ padding: "64px 56px 56px", marginBottom: "14px" }}>
-        {photo && <div className="ph-i" style={fa(r, 0)}>{photo}</div>}
-        <div className="ph-t">
+      <div id="night-panel" className="content-card" style={{ padding: "64px 56px 56px", marginBottom: "14px" }}>
         <div style={{ ...fa(r, 0), textAlign: "center" }}>{nuit}</div>
         {(sous || phrase) && <div style={fa(r, 1)}><p style={{ fontFamily: "'EB Garamond',serif", fontStyle: "normal", fontSize: "22px", letterSpacing: "0.04em", lineHeight: "1.8", fontWeight: 400, margin: phrase ? "0 0 34px" : "0 0 48px", textAlign: "center" }}>{sous}</p>{phrase && <p className="ag-ph">{phrase}</p>}</div>}
         {intro && <div style={fa(r, 2)}>{typeof intro === "string" ? <p id="profile-intro" style={{ fontFamily: "'Outfit',sans-serif", fontSize: "14px", fontWeight: 300, lineHeight: 2, letterSpacing: "0.02em", margin: "0", textAlign: "center" }}>{intro}</p> : intro}</div>}
-        </div>
       </div>
       <div style={fa(r, 3)}>{children[0]}</div>
       {avant && <div style={fa(r, 3)}>{avant}</div>}
@@ -3627,12 +3624,11 @@ function Strategie({ onNav }) {
 }
 /* à propos : qui elle est, avec la feuille d'origine */
 function About() {
-  useEffect(() => { document.documentElement.classList.toggle('ph2', /ph=2/.test(location.search)); }, []);
   const { t } = useRG(); const [anim, setAnim] = useState(null);
   return (
     <>
     {anim && <AboutAnimModal title={anim} onClose={() => setAnim(null)} />}
-    <Calques photo={<img src="/portrait.webp" srcSet="/portrait-m.webp 900w, /portrait.webp 1500w" sizes="(max-width:760px) 100vw, 450px" width="1500" height="1875" alt="Laura-Rachel Dubos di Fiorini" />} nuit={<><h1 style={{ fontFamily: "'EB Garamond',serif", fontSize: "clamp(32px, 4.5vw, 58px)", fontWeight: 400, fontStyle: "normal", lineHeight: 1.1, margin: "0 0 12px", letterSpacing: "0.02em", textAlign: "center" }}>Laura-Rachel</h1><h1 style={{ fontFamily: "'EB Garamond',serif", fontSize: "clamp(32px, 4.5vw, 58px)", fontWeight: 400, fontStyle: "italic", lineHeight: 1.1, margin: "0 0 28px", letterSpacing: "0.02em", textAlign: "center" }}>Dubos di Fiorini</h1></>} sous={<>{t("Creative & Strategic Director")}<br />{t("Art & Jewellery Historian")}</>} intro={t(RG_FACTS)} titre={t("About")}>
+    <Calques nuit={<><h1 style={{ fontFamily: "'EB Garamond',serif", fontSize: "clamp(32px, 4.5vw, 58px)", fontWeight: 400, fontStyle: "normal", lineHeight: 1.1, margin: "0 0 12px", letterSpacing: "0.02em", textAlign: "center" }}>Laura-Rachel</h1><h1 style={{ fontFamily: "'EB Garamond',serif", fontSize: "clamp(32px, 4.5vw, 58px)", fontWeight: 400, fontStyle: "italic", lineHeight: 1.1, margin: "0 0 28px", letterSpacing: "0.02em", textAlign: "center" }}>Dubos di Fiorini</h1></>} sous={<>{t("Creative & Strategic Director")}<br />{t("Art & Jewellery Historian")}</>} intro={t(RG_FACTS)} titre={t("About")}>
       <KeyTiles ks={[2, 3]} />
           <AboutSections sections={[
             ["An Authorial Practice", "Laura-Rachel Dubos di Fiorini is a French-Italian, Paris-based creative and strategic director, art historian, writer, art critic, and visual artist whose work operates at the intersection of art history, jewellery, gemmology, mythology, philosophy, and sociology.\n\nAt the core of her professional activity lies her work for the executive leadership of major luxury Maisons. She operates at the level of strategic direction, developing high-level marketing and communication frameworks grounded in historical depth, cultural legitimacy, and intellectual coherence.\n\nHer practice articulates heritage, material knowledge, and symbolic systems into long-term narratives that shape vision, meaning, and projection, positioning marketing as a central vector of cultural construction within the Maison."],
