@@ -21,7 +21,7 @@
      des onglets de papier tenus au bord de la fenêtre, un par rubrique, un blanc entre eux ; l'ouvert passe en ivoire, avance un peu et porte son encart.
      Refusés : les onglets ronds et ombrés, les fiches en biais, les encoches, les petites étiquettes droites, le trait continu, la feuille ondulée, les onglets qui se touchent. */
   var D = { u: { y: 0, v: 0, b: 1 } }, O = [];
-  var SZ = +(/[?&]sz=([1-5])/.exec(location.search) || [0, 5])[1]; H.classList.add('fv-z' + SZ);   /* à l'essai, 2 janvier : 1 papier mat ; 3 papier vergé, noms pressés dans la feuille ; 4 une teinte d'archives par rubrique, que l'encart partage ; 2 les onglets reculent à mesure qu'on s'éloigne de l'ouvert */
+  var SZ = +(/[?&]sz=([1-7])/.exec(location.search) || [0, 7])[1]; H.classList.add('fv-z' + SZ); if (SZ > 5) H.classList.add('fv-z5');   /* à l'essai, 2 janvier : 1 papier mat ; 3 papier vergé, noms pressés dans la feuille ; 4 une teinte d'archives par rubrique, que l'encart partage ; 2 les onglets reculent à mesure qu'on s'éloigne de l'ouvert */
   function large0(n) { var d = Math.abs(n - (V ? P.length : I)); if (SZ > 4) return d ? 23 : 26; return SZ === 2 ? [38, 31, 27.5, 25.5, 24.5][Math.min(4, d)] : d ? 27 : SZ > 2 ? 36 : 33; }
   function survole(n) { return SZ > 4 ? 26 : Math.min(large0(n) + 6.5, SZ > 1 ? 34 : 32.5); }
   function decale(p, w) { p.m.x.style.setProperty('--dx', Math.round(w - (SZ > 4 ? 23 : 27)) / 2 + 'px'); }   /* le nom reste au milieu de son onglet */
@@ -135,7 +135,7 @@
   }
   /* un onglet de dossier, mince, aux deux bords penchés */
   function penche(a, z, w, p, R) {
-    R = Math.min(R, Math.max(1, (z - a) / 2 - p)); var L = Math.hypot(w, p), ux = w / L * R, uy = p / L * R;
+    if (SZ > 5) R = 4.5; R = Math.min(R, Math.max(1, (z - a) / 2 - p)); var L = Math.hypot(w, p), ux = w / L * R, uy = p / L * R;
     /* l'angle : une courbe continue, qui naît lentement de la pente et meurt lentement dans le bord */
     var k = .36, a1 = a + p, z1 = z - p;
     return 'M-3 ' + f2(a - 3 * p / w) + 'L' + f2(w - ux) + ' ' + f2(a1 - uy) + 'C' + f2(w - ux * k) + ' ' + f2(a1 - uy * k) + ' ' + f2(w) + ' ' + f2(a1 + R * k) + ' ' + f2(w) + ' ' + f2(a1 + R) + 'V' + f2(z1 - R) + 'C' + f2(w) + ' ' + f2(z1 - R * k) + ' ' + f2(w - ux * k) + ' ' + f2(z1 + uy * k) + ' ' + f2(w - ux) + ' ' + f2(z1 + uy) + 'L-3 ' + f2(z + 3 * p / w);

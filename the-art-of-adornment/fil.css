@@ -93,3 +93,13 @@ html.fv-z5.fv .fv-om{opacity:.45}
 html.fv-z5.fv .fv-a .fv-n{font-size:calc(clamp(9.5px,.67vw,10.5px)*var(--k,1));margin-left:calc(var(--dx,0px) - 2px)}
 html.fv-z5.fv .fv-a .fv-e{font-size:calc(clamp(11px,.78vw,12.5px)*var(--k,1));margin-left:-4.5px}
 html.fv-z5.fv .fv-se .fv-a .fv-e{margin-left:17.5px}
+/* à l'essai, 2 janvier, « encore plus beau, plus élégant » : coupe nette (?sz=6), et l'onglet naît de la page (?sz=7) */
+html:is(.fv-z6,.fv-z7).fv .fv-a .fv-n{--l:calc(.13em + .1em*var(--s,1))}
+html:is(.fv-z6,.fv-z7).fv .fv-of{fill:#F3EDE1}
+html:is(.fv-z6,.fv-z7).fv .fv-on{fill:#FCF9F1}
+html:is(.fv-z6,.fv-z7).fv .fv-en .fv-of{fill:#EEE7D9}
+html:is(.fv-z6,.fv-z7).fv .fv-en.ici .fv-of{fill:#F6F0E5}
+html:is(.fv-z6,.fv-z7).fv .fv-om{opacity:.3}
+html:is(.fv-z6,.fv-z7).fv .fv-t{filter:drop-shadow(0 .3px .4px rgba(70,50,28,.3)) drop-shadow(1.5px 2px 4px rgba(70,50,28,.07))}
+html.fv-z7.fv .fv-t{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 19px);mask-image:linear-gradient(90deg,transparent 0,#000 19px);top:-30px;height:calc(100% + 60px)}
+html.fv-z7.fv .fv-t>g{transform:translateY(30px)}
