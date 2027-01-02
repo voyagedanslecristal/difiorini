@@ -74,19 +74,19 @@
   }
   function tenir() {
     var q0 = rp.querySelector('.rq'); if (q0) q0.style.setProperty('--H', rp.clientHeight + 'px');
-    $('.rq-m').forEach(function (l) { var s = l.firstChild, W = l.clientWidth; if (!W) return; s.style.fontSize = '100px'; var w = s.getBoundingClientRect().width, mx = lang === 'zh' ? (petit.matches ? 130 : 260) : 900; var fs = Math.min(RT === '6' ? rp.clientHeight * .25 : mx, 100 * W / w * .995); s.style.fontSize = fs.toFixed(2) + 'px'; if (l === l.parentNode.firstChild) rp.querySelector('.rq').style.setProperty('--fa', (/[À-Ý]/.test(s.textContent) ? fs * .2 : 0).toFixed(1) + 'px'); });
+    $('.rq-m').forEach(function (l) { var s = l.firstChild, W = l.clientWidth; if (!W) return; s.style.fontSize = '100px'; var w = s.getBoundingClientRect().width, mx = lang === 'zh' ? (petit.matches ? 130 : 260) : 900; var fs = Math.min(RT === '4' && !petit.matches ? rp.clientHeight * .27 : mx, 100 * W / w * .995); s.style.fontSize = fs.toFixed(2) + 'px'; if (l === l.parentNode.firstChild) rp.querySelector('.rq').style.setProperty('--fa', (/[À-Ý]/.test(s.textContent) ? fs * .2 : 0).toFixed(1) + 'px'); });
   }
   function meta(e) { return '<span class="rq-k">' + UI[lang][1].replace('%', DATA[lang][e].min) + '</span>'; }
   function texte(e) { var d = DATA[lang][e]; return '<h2 class="rq-t">' + esc(ty(d.title)) + '</h2><p class="rq-s">' + esc(ty(d.standfirst || d.dek)) + '</p><span class="rq-l"><u>' + UI[lang][0] + '</u>' + meta(e) + '</span>'; }
 
-  /* trois ouvertures à comparer, avec le tableau de la rubrique (celui de la une) : ?rt=4 couverture, 5 frontispice, 6 la feuille devant le tableau */
-  var RT = (/[?&]rt=([4-6])/.exec(location.search) || [])[1] || '0';
+  /* deux ouvertures à comparer, avec le tableau de la rubrique (celui de la une) : ?rt=4 couverture, 5 frontispice */
+  var RT = (/[?&]rt=([45])/.exec(location.search) || [])[1] || '0';
   function som(k) { return '<nav class="rq-som">' + ES[k].map(function (e) { var d = DATA[lang][e]; return lien(e, 'rq-sl', '<span class="rq-st">' + esc(ty(d.title)) + '</span><span class="rq-sd">' + esc(ty(d.dek)) + '</span>'); }).join('') + '</nav>'; }
   function planches(k, n) {
     var ph = '<p class="rq-ph">' + esc(B.ph(k, lang)) + '</p>', o = RT !== '0' && (window.TAOA_TABLEAUX || []).filter(function (x) { return x.s === k; })[0], m = '';
     if (o) { var ha = petit.matches || RT === '5', li = Math.max(0, ['fr', 'en', 'it', 'zh'].indexOf(lang));
       m = '<div class="rq-im" data-r="' + k + '"><img src="une-' + (ha ? (o.km || o.k) + '-m' : o.k) + '.webp" alt=""><p class="rq-cr">' + esc((ha && o.cm || o.c)[li]) + '</p></div>'; }
-    return '<header class="rq-h">' + m + '<div class="rq-hb">' + nom(n) + ph + (RT === '5' || RT === '6' ? som(k) : '') + '</div></header><div class="rq-f">' + ES[k].map(function (e, i) {
+    return '<header class="rq-h">' + m + '<div class="rq-hb">' + nom(n) + ph + (RT === '5' ? som(k) : '') + '</div></header><div class="rq-f">' + ES[k].map(function (e, i) {
       return lien(e, 'rq-p' + (i % 2 ? ' inv' : ''), '<span class="rq-pi">' + oeuvre(e) + '</span><span class="rq-px">' + texte(e) + '<span class="rq-c">' + ct(e) + '</span></span>');
     }).join('') + '</div>';
   }

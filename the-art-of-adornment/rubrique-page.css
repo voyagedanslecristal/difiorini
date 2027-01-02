@@ -59,7 +59,7 @@ html.rq-on nav.tb:not(.lc-ouv) :is(.lc,.tj-bg){transition:none!important}
 .rq-px,.rq-p.inv .rq-px{max-width:none;justify-self:start;margin-top:24px}.rq-px .rq-s{margin-top:14px}.rq-px .rq-l{margin-top:20px}.rq-px .rq-c{margin-top:22px}
 }
 
-/* ——— trois ouvertures à comparer, avec le tableau de la rubrique (?rt=4, 5, 6 ; 2 janvier 2027) ——— */
+/* ——— deux ouvertures à comparer, avec le tableau de la rubrique (?rt=4, 5 ; 2 janvier 2027) ——— */
 .rq-sl.rq-sl{display:block;padding:14px 0 15px;border-top:1px solid rgba(38,34,30,.3)}
 .rq-st{display:block;font:400 clamp(20px,1.6vw,26px)/1.15 var(--cd)}.rq-sd{display:block;margin-top:5px;font:italic 400 16.5px/1.35 var(--g);color:#4A443C}.zh .rq-sd{font-style:normal}
 .rq-sl:hover .rq-st{color:#A12C1C}
@@ -73,7 +73,8 @@ html.rq-on nav.tb:not(.lc-ouv) :is(.lc,.tj-bg){transition:none!important}
 @media (prefers-reduced-motion:no-preference){@keyframes rq-t{from{opacity:0;transform:scale(1.035)}}.rti .rq-im img{animation:rq-t 1.6s cubic-bezier(.2,.7,.2,1) both}}
 /* 4 : la couverture. Le tableau tient l'écran, le nom est écrit en clair au pied */
 .rt4 .rq-h{color:#F6EEDF}.rt4 .rq-im::after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(180deg,rgba(16,12,9,0),rgba(16,12,9,.6) 46%,rgba(16,12,9,.88))}
-.rq.rt4 .rq-h .rq-ph{color:#F6EEDF;margin:30px 0 38px}
+.rq.rt4 .rq-h .rq-ph{color:#F6EEDF;margin:26px 0 36px;text-align:left}
+@media (min-width:761px){.rt4 .rq-im[data-r=maisons]{--oy:72%}.rt4 .rq-im[data-r=diamonds]{--oy:36%}.rt4 .rq-im[data-r=clients]{--oy:42%}}
 /* 5 : le frontispice. Le tableau à gauche sur toute la hauteur, la page de titre à droite */
 @media (min-width:761px){
 .rt5 .rq-im{right:52%}.rt5 .rq-h{background:#F3EBDB}
@@ -82,15 +83,11 @@ html.rq-on nav.tb:not(.lc-ouv) :is(.lc,.tj-bg){transition:none!important}
 .rt5 .rq-m+.rq-m{margin-top:.42em}
 .rq.rt5 .rq-h .rq-ph{text-align:left;margin-top:32px}.rt5 .rq-som{margin-top:auto}
 }
-/* 6 : la feuille devant le tableau. Une feuille claire, à peine transparente, alignée sur la colonne */
-.rt6 .rq-hb{bottom:30px;padding:34px 38px 26px;background:rgba(244,237,224,.9);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
-.rt6 .rq-m{line-height:0}.rt6 .rq-n{padding-top:calc(var(--fa,0px)*.75)}
-.rt6 .rq-som{display:grid;grid-template-columns:repeat(3,1fr);column-gap:34px;margin-top:28px}
-@media (min-width:761px){.rt6 .rq-hb{display:grid;grid-template-columns:auto 1fr;align-items:end;column-gap:44px}.rt6 .rq-som{grid-column:1/-1}.rq.rt6 .rq-h .rq-ph{text-align:right;margin:0}.rt6 .rq-n{min-width:0}}
 .rq-im[data-r=heritage]{--oy:30%}.rq-im[data-r=markets]{--oy:26%}
 @media (max-width:760px){
 .rti .rq-f{margin:0 -20px;padding:38px 20px 60px}.rti .rq-cr{right:20px;top:12px;max-width:80%;font-size:10px}
 .rq.rt4 .rq-h .rq-ph{margin:22px 0 26px}
 .rt5 .rq-h{height:auto;background:#F3EBDB;position:relative}.rt5 .rq-im{position:relative;inset:auto;height:calc(var(--H)*.56)}.rt5 .rq-hb{position:static;padding:calc(26px + var(--fa,0px)) 20px 22px}.rq.rt5 .rq-h .rq-ph{margin:24px 0}
-.rt6 .rq-hb{left:14px;right:14px;bottom:14px;padding:22px 20px 20px}.rt6 .rq-som{display:none}.rq.rt6 .rq-h .rq-ph{margin-top:18px}
 }
+/* écran bas : la liste garde seulement ses titres, pour ne pas toucher la phrase */
+@media (min-width:761px) and (max-height:740px){.rt5 .rq-sd{display:none}.rt5 .rq-sl.rq-sl{padding:11px 0 12px}}
